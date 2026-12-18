@@ -1,0 +1,28 @@
+{
+  "id": "content/teaser-shards-fragments",
+  "name": "Teaser shards fragments",
+  "category": "content",
+  "pattern": "teaser-shards-preview",
+  "summary": "Small named shard cards that blur a sneak peek of an unreleased site until poked, with a count of opened pieces.",
+  "tags": ["teaser", "preview", "coming-soon", "cards", "reveal", "redesign"],
+  "aesthetics": ["dreamcore", "gothic", "handmade"],
+  "provenance": "observed",
+  "sources": [{"site": "detondev.neocities.org", "url": "https://detondev.neocities.org/", "note": "Pieces of an unreleased site were shown early as small named fragments before it replaced the main site."}],
+  "tokens": {
+    "--ik-font": "body font",
+    "--ik-head-font": "heading font",
+    "--ik-bg": "panel background",
+    "--ik-ink": "text colour",
+    "--ik-dim": "secondary text",
+    "--ik-shard": "closed shard colour",
+    "--ik-shard-open": "opened shard colour",
+    "--ik-shard-open-ink": "opened shard text",
+    "--ik-glow": "accent colour",
+    "--ik-width": "panel width"
+  },
+  "slots": ["kicker", "site name", "shards (name + peek text)", "launch line"],
+  "js": true,
+  "motion": "css",
+  "a11y": "Each shard is a button with aria-expanded; hidden text is only blurred so it stays readable to screen readers; reduced motion stops the drift and the blur transition.",
+  "seen_on": []
+}

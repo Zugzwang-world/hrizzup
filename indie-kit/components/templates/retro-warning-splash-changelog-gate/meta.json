@@ -1,0 +1,27 @@
+{
+  "id": "templates/retro-warning-splash-changelog-gate",
+  "name": "Retro warning splash with changelog",
+  "category": "templates",
+  "pattern": "home-page-template",
+  "summary": "Tongue-in-cheek 90s entrance page: a loud warning heading, click-the-logo prompt, LED counter, last-updated stamp, changelog and best-viewed badges.",
+  "tags": ["template", "splash", "entrance", "retro", "changelog", "counter"],
+  "aesthetics": ["90s", "web1", "maximalist"],
+  "provenance": "observed",
+  "sources": [{"site": "tapeykatt.neocities.org", "url": "https://tapeykatt.neocities.org", "note": "Borrows the single-page entrance: a mock warning heading, a click-the-logo prompt, counter, last-updated line, changelog and a best-viewed footer."}],
+  "tokens": {
+    "--ik-bg": "page panel colour",
+    "--ik-surface": "dark inset boxes",
+    "--ik-text": "body text",
+    "--ik-accent": "yellow accent, links and caution tape",
+    "--ik-border": "cyan border and sub-heading colour",
+    "--ik-hot": "pink headline colour",
+    "--ik-led": "LED counter colour",
+    "--ik-font-head": "heading font",
+    "--ik-font-body": "body font"
+  },
+  "slots": ["warning heading", "notice", "logo enter button", "sound opt-in", "LED counter", "last updated stamp", "changelog", "badges", "best viewed line"],
+  "js": true,
+  "motion": "css",
+  "a11y": "The logo is a labelled button, sound is opt-in, the entered message is a polite live region, and wobble and bob animations stop under reduced motion.",
+  "seen_on": []
+}

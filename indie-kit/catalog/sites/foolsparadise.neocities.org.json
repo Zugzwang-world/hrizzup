@@ -1,0 +1,73 @@
+{
+ "site": "foolsparadise.neocities.org",
+ "url": "https://foolsparadise.neocities.org",
+ "title": "It's a Fool's Paradise, Anyhow!",
+ "fetched": [
+  "https://foolsparadise.neocities.org/"
+ ],
+ "summary": "Personal site centred on music and shrines with changelog and neighbour grid. Whimsical.",
+ "aesthetics": [
+  "indie-web",
+  "whimsical"
+ ],
+ "palette": [],
+ "fonts": [],
+ "layout": "Single centred column with a nav list near the top, then music, neighbours, elsewhere links, changelog and mood widget.",
+ "elements": [
+  {
+   "pattern": "navbar-button-row",
+   "category": "navigation",
+   "where": "https://foolsparadise.neocities.org/",
+   "desc": "Text links to about, musings, shrines, music, paints, guestbook, plus a bold marquees link.",
+   "standout": false
+  },
+  {
+   "pattern": "player-mini-bar",
+   "category": "audio",
+   "where": "https://foolsparadise.neocities.org/",
+   "desc": "Featured-song YouTube embed with album art and previous-songs list.",
+   "standout": false
+  },
+  {
+   "pattern": "neighbours-affiliates-list",
+   "category": "social",
+   "where": "https://foolsparadise.neocities.org/",
+   "desc": "Grid of about 21 neighbour buttons in rows of three.",
+   "standout": false
+  },
+  {
+   "pattern": "changelog-update-log",
+   "category": "content",
+   "where": "https://foolsparadise.neocities.org/",
+   "desc": "Dated update list from 2022 to 2026.",
+   "standout": false
+  },
+  {
+   "pattern": "status-mood-widget",
+   "category": "social",
+   "where": "https://foolsparadise.neocities.org/",
+   "desc": "iMood mood widget GIF under a 'whats updog?' heading.",
+   "standout": false
+  },
+  {
+   "pattern": "contact-links-card",
+   "category": "social",
+   "where": "https://foolsparadise.neocities.org/",
+   "desc": "Find-me-elsewhere text links.",
+   "standout": false
+  },
+  {
+   "pattern": "guestbook-classic",
+   "category": "social",
+   "where": "https://foolsparadise.neocities.org/",
+   "desc": "Guestbook link to external Atabook.",
+   "standout": false
+  }
+ ],
+ "third_party": [
+  "YouTube",
+  "Atabook",
+  "iMood"
+ ],
+ "notable": "Music section pairing featured embed with previous-songs list."
+}

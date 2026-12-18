@@ -1,0 +1,64 @@
+{
+ "site": "camo93.neocities.org",
+ "url": "https://camo93.neocities.org",
+ "title": "camo93 art showcase",
+ "fetched": [
+  "https://camo93.neocities.org/"
+ ],
+ "summary": "A personal artwork showcase with a plain, classic hand-coded feel. Updates are listed in a dated table.",
+ "aesthetics": [
+  "classic-neocities",
+  "plain"
+ ],
+ "palette": [],
+ "fonts": [],
+ "layout": "Image banner header, intro text, category list, updates table, footer buttons, then a navigation block.",
+ "elements": [
+  {
+   "pattern": "new-updated-badge-inline",
+   "category": "text-effects",
+   "where": "https://camo93.neocities.org/",
+   "desc": "Small red NEW gif badge beside the latest rows of a dated updates table.",
+   "standout": false
+  },
+  {
+   "pattern": "changelog-update-log",
+   "category": "content",
+   "where": "https://camo93.neocities.org/",
+   "desc": "Table headed 'updates:' with dated entries in MM.DD.YY form.",
+   "standout": false
+  },
+  {
+   "pattern": "buttons-88x31-set",
+   "category": "decorations",
+   "where": "https://camo93.neocities.org/",
+   "desc": "Footer row of small image buttons (Neocities, editor, solidarity banner, gallery button).",
+   "standout": false
+  },
+  {
+   "pattern": "footer-link-bar",
+   "category": "navigation",
+   "where": "https://camo93.neocities.org/",
+   "desc": "Block headed 'navigation' with links to home, gallery, webmaster, blog and links.",
+   "standout": false
+  },
+  {
+   "pattern": "link-directory-categorized",
+   "category": "content",
+   "where": "https://camo93.neocities.org/",
+   "desc": "Bulleted list of work categories: digital, traditional, multimedia, anything else.",
+   "standout": false
+  },
+  {
+   "pattern": "new:space-weather-widget",
+   "category": "widgets",
+   "where": "https://camo93.neocities.org/",
+   "desc": "Embedded live solar-terrestrial data image from a ham radio site, used as a decorative data widget.",
+   "standout": true
+  }
+ ],
+ "third_party": [
+  "hamqsl.com solar data image"
+ ],
+ "notable": "A live space-weather image used as an ambient widget."
+}

@@ -11,6 +11,7 @@ Our survey of popular Neocities sites saw versions of it on:
 
 - [cloverstar.neocities.org](https://cloverstar.neocities.org/) - Web Clap embed for visitors to send claps.
 - [funnyorangecat.neocities.org](https://funnyorangecat.neocities.org/) - Clap button.
+- [herotrap.neocities.org](https://herotrap.neocities.org/) - Image button linking to a web-clap page.
 - [petrapixel.neocities.org](https://petrapixel.neocities.org/) - Clap button widget.
 
 ## Anatomy

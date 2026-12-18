@@ -1,6 +1,6 @@
 {
   "category": "audio",
-  "generated": "2026-12-18T15:02:18.537Z",
+  "generated": "2026-12-18T15:15:48.263Z",
   "observed_patterns": 19,
   "patterns": [
     {
@@ -79,7 +79,7 @@
     {
       "pattern": "player-mini-bar",
       "hint": "compact play/pause, title and progress",
-      "count": 10,
+      "count": 11,
       "observations": [
         {
           "site": "14-4ml.net",
@@ -97,6 +97,12 @@
           "site": "displayman.neocities.org",
           "where": "https://displayman.neocities.org/",
           "desc": "Crescendo-style MIDI player box with play, pause and stop icons and a download link.",
+          "standout": false
+        },
+        {
+          "site": "foolsparadise.neocities.org",
+          "where": "https://foolsparadise.neocities.org/",
+          "desc": "Featured-song YouTube embed with album art and previous-songs list.",
           "standout": false
         },
         {

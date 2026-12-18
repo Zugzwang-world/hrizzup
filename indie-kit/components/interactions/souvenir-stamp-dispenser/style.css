@@ -144,6 +144,11 @@
   to { opacity: 1; transform: rotate(var(--ik-tilt, 0deg)); }
 }
 @keyframes ik-souvenir-stamp-dispenser-twirl { from { transform: rotate(0) scale(.6); } to { transform: rotate(720deg) scale(1); } }
+.ik-souvenir-stamp-dispenser__notice { display: flex; flex-wrap: wrap; gap: 12px; align-items: center; margin-top: 18px; padding: 12px 14px; background: #fff8e6; border: 2px solid var(--ik-ink); box-shadow: 4px 4px 0 var(--ik-ink); transform: rotate(-1deg); }
+.ik-souvenir-stamp-dispenser__ticket { width: 96px; height: auto; flex: none; }
+.ik-souvenir-stamp-dispenser__notice > div { flex: 1 1 160px; min-width: 0; }
+.ik-souvenir-stamp-dispenser__notice-title { margin: 0 0 4px; font: bold 15px var(--ik-hand); color: var(--ik-ink); }
+.ik-souvenir-stamp-dispenser__notice-list { margin: 0; padding-left: 18px; font-size: 13px; line-height: 1.45; color: var(--ik-ink); }
 @media (max-width: 560px) { .ik-souvenir-stamp-dispenser { grid-template-columns: 1fr; } }
 @media (prefers-reduced-motion: reduce) {
   .ik-souvenir-stamp-dispenser__card,

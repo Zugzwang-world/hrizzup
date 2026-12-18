@@ -43,6 +43,11 @@
       "note": "Six unlabelled icon links to about, a cafe, planetarium, beach and a todo page."
     },
     {
+      "site": "wygolvillage.neocities.org",
+      "url": "https://wygolvillage.neocities.org/",
+      "note": "Eleven image buttons: about, blog, arcade, gallery, library, menagerie, shrines, picture palace, links, misc, contact; themed village names."
+    },
+    {
       "site": "aliceinavocadoland.neocities.org",
       "url": "https://aliceinavocadoland.neocities.org/",
       "note": "Three framed picture buttons with captions: a computer for entry, a music player for a music blog, and leaves for about me."
@@ -51,11 +56,6 @@
       "site": "blackmagegaming.com",
       "url": "https://blackmagegaming.com/",
       "note": "Nine icon buttons: checklist, about, guestbook, frogs, games, blog, updates, goodies, links."
-    },
-    {
-      "site": "cinni.net",
-      "url": "https://cinni.net/",
-      "note": "Nav list of about 29 items each preceded by a small pixel icon."
     }
   ]
 }

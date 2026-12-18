@@ -1,0 +1,27 @@
+{
+  "id": "templates/plain-art-portfolio-updates-table",
+  "name": "Plain art portfolio with updates table",
+  "category": "templates",
+  "pattern": "home-page-template",
+  "summary": "Classic hand-coded artist home page: banner, intro, work categories, a dated updates table with NEW badges, 88x31 buttons and a footer nav.",
+  "tags": ["template", "portfolio", "artist", "updates", "plain", "home"],
+  "aesthetics": ["web1", "handmade", "minimal"],
+  "provenance": "observed",
+  "sources": [{"site": "camo93.neocities.org", "url": "https://camo93.neocities.org", "note": "Borrows the plain stacked structure: banner, intro, category list, dated updates table with NEW marks, footer buttons and a navigation block."}],
+  "tokens": {
+    "--ik-bg": "page paper colour",
+    "--ik-surface": "table and widget background",
+    "--ik-text": "body text and heavy borders",
+    "--ik-accent": "current-page and focus colour",
+    "--ik-border": "border colour",
+    "--ik-link": "link colour",
+    "--ik-new": "NEW badge colour",
+    "--ik-font-head": "heading font",
+    "--ik-font-body": "body font"
+  },
+  "slots": ["banner", "intro", "work categories", "sky report widget", "updates table", "88x31 buttons", "footer navigation"],
+  "js": true,
+  "motion": "css",
+  "a11y": "Real table with header cells, text links and buttons; the sky chart has a label; NEW badges and chart updates stop under reduced motion.",
+  "seen_on": []
+}

@@ -901,6 +901,7 @@
         "rebuilt_here": [],
         "components": [
           "social/footer-dated-line-divider",
+          "social/ledger-last-updated-stamp",
           "social/last-updated-stamp"
         ]
       },
@@ -3432,6 +3433,103 @@
     ]
   },
   {
+    "site": "wygolvillage.neocities.org",
+    "url": "https://wygolvillage.neocities.org",
+    "summary": "Whimsical gothic village hub of image-button navigation with virtual pets and widgets. Dense and cosy.",
+    "aesthetics": [
+      "gothic",
+      "whimsical",
+      "pets"
+    ],
+    "palette": [],
+    "fonts": [],
+    "layout": "Single centred column of images: logo, banner, three-per-row nav button grid, seasonal buttons, update notice, widgets, footer.",
+    "template": "templates/gothic-village-button-grid-hub",
+    "elements": [
+      {
+        "pattern": "icon-button-nav",
+        "desc": "Eleven image buttons: about, blog, arcade, gallery, library, menagerie, shrines, picture palace, links, misc, contact; themed village names.",
+        "rebuilt_here": [],
+        "components": [
+          "navigation/animated-icon-sidebar-list",
+          "navigation/eleven-button-88x31-nav",
+          "navigation/framed-picture-buttons"
+        ]
+      },
+      {
+        "pattern": "virtual-pet",
+        "desc": "Six or seven tamaNOTchi pet buttons linking to external feeding pages, plus gifypet and hammyhome.",
+        "rebuilt_here": [],
+        "components": [
+          "toys/adopt-a-puppy-kennel",
+          "toys/click-to-feed-banner-pet",
+          "toys/egg-keychain-pet"
+        ]
+      },
+      {
+        "pattern": "moon-phase",
+        "desc": "Moon Module widget.",
+        "rebuilt_here": [],
+        "components": [
+          "widgets/moon-phase"
+        ]
+      },
+      {
+        "pattern": "status-mood-widget",
+        "desc": "imood mood widget and piclog badge.",
+        "rebuilt_here": [],
+        "components": [
+          "social/microblog-mood-log",
+          "social/mood-pastel-game-status",
+          "social/mood-pixel-sprite-indicator"
+        ]
+      },
+      {
+        "pattern": "chatbox-shoutbox",
+        "desc": "cbox chatbox link.",
+        "rebuilt_here": [],
+        "components": [
+          "social/chatbox-outbound-radio-link",
+          "social/chatbox-tracker-blocked-note",
+          "social/hotel-lobby-chatbox"
+        ]
+      },
+      {
+        "pattern": "divider-gothic-set",
+        "desc": "Repeating rose and bat dividers, chains, torches, swords, skulls.",
+        "rebuilt_here": [],
+        "components": [
+          "decorations/divider-gothic-set"
+        ]
+      },
+      {
+        "pattern": "seasonal-event-buttons",
+        "desc": "Buttons for Valentine's, Easter, Halloween and Advent event pages.",
+        "rebuilt_here": [
+          "navigation/seasonal-event-buttons"
+        ],
+        "components": []
+      },
+      {
+        "pattern": "cursor-pet-follower",
+        "desc": "Neko heading linking to the webneko cat.",
+        "rebuilt_here": [],
+        "components": [
+          "interactions/cursor-pet-follower"
+        ]
+      },
+      {
+        "pattern": "tip-jar-support",
+        "desc": "Ko-fi button and RSS link.",
+        "rebuilt_here": [],
+        "components": [
+          "social/support-tiers-panel",
+          "social/tip-jar-support"
+        ]
+      }
+    ]
+  },
+  {
     "site": "xiokka.neocities.org",
     "url": "https://xiokka.neocities.org",
     "summary": "A text-heavy classic personal homepage with huge button walls, favourites lists and self-made web tools. Dense, unpolished and proudly old-web.",
@@ -4295,6 +4393,93 @@
     ]
   },
   {
+    "site": "herotrap.neocities.org",
+    "url": "https://herotrap.neocities.org",
+    "summary": "Spanish-language single-column personal hub with pixel sprite section headers over a looping video background. Retro media-fan feel.",
+    "aesthetics": [
+      "pixel",
+      "retro"
+    ],
+    "palette": [],
+    "fonts": [],
+    "layout": "Single stacked column of sections each headed by an image sprite: news, socials, reviews, status, about, gallery, stats, guestbook, footer.",
+    "template": "templates/pixel-sprite-header-review-filter-stack",
+    "elements": [
+      {
+        "pattern": "changelog-update-log",
+        "desc": "Dated DD.MM.YYYY news entries in Spanish.",
+        "rebuilt_here": [],
+        "components": [
+          "content/captains-log-updates",
+          "content/key-rabbit-latte-update-feed",
+          "content/update-label-stack"
+        ]
+      },
+      {
+        "pattern": "review-type-filter-bar",
+        "desc": "'filtrar' bar with all plus icon buttons for music, movie, TV and game reviews.",
+        "rebuilt_here": [
+          "widgets/review-type-icon-filter-bar"
+        ],
+        "components": []
+      },
+      {
+        "pattern": "status-mood-widget",
+        "desc": "Sprite-icon rows: mood, activity, song of the day, playing, watching.",
+        "rebuilt_here": [],
+        "components": [
+          "social/microblog-mood-log",
+          "social/mood-pastel-game-status",
+          "social/mood-pixel-sprite-indicator"
+        ]
+      },
+      {
+        "pattern": "hit-counter-led",
+        "desc": "Total and current visitor counters as images.",
+        "rebuilt_here": [],
+        "components": [
+          "social/hit-counter-led"
+        ]
+      },
+      {
+        "pattern": "clap-highfive-counter",
+        "desc": "Image button linking to a web-clap page.",
+        "rebuilt_here": [],
+        "components": [
+          "social/clap-highfive-counter"
+        ]
+      },
+      {
+        "pattern": "guestbook-classic",
+        "desc": "Sign link plus read-old-messages link to external guestbook.",
+        "rebuilt_here": [],
+        "components": [
+          "social/guestbook-nav-outside-host",
+          "social/guestbook-outbound-ferry-link",
+          "social/guestbook-two-hosts-notice"
+        ]
+      },
+      {
+        "pattern": "video-background-loop",
+        "desc": "Full-page looping mp4 background with unsupported-browser fallback text.",
+        "rebuilt_here": [
+          "backgrounds/looping-film-backdrop"
+        ],
+        "components": []
+      },
+      {
+        "pattern": "follow-feed-buttons",
+        "desc": "RSS icon link and sprite-headed social link list.",
+        "rebuilt_here": [],
+        "components": [
+          "social/follow-icon-footer-strip",
+          "social/follow-rss-view-source",
+          "social/follow-feed-buttons"
+        ]
+      }
+    ]
+  },
+  {
     "site": "jamesland.org",
     "url": "https://jamesland.org",
     "summary": "Huge nostalgia portal of flash games, videos and tools with random pickers, prize machine and badges. Dense and playful.",
@@ -4459,6 +4644,7 @@
         "desc": "Animated NEW GIFs beside many entries.",
         "rebuilt_here": [],
         "components": [
+          "text-effects/red-new-tag-update-rows",
           "text-effects/new-updated-badge-inline"
         ]
       },
@@ -5210,6 +5396,7 @@
         "desc": "Small NEW badge gif beside the shrines entry.",
         "rebuilt_here": [],
         "components": [
+          "text-effects/red-new-tag-update-rows",
           "text-effects/new-updated-badge-inline"
         ]
       },
@@ -5411,6 +5598,7 @@
         "rebuilt_here": [],
         "components": [
           "social/footer-dated-line-divider",
+          "social/ledger-last-updated-stamp",
           "social/last-updated-stamp"
         ]
       },
@@ -5578,6 +5766,7 @@
         "rebuilt_here": [],
         "components": [
           "social/footer-dated-line-divider",
+          "social/ledger-last-updated-stamp",
           "social/last-updated-stamp"
         ]
       },
@@ -6185,6 +6374,91 @@
     ]
   },
   {
+    "site": "foolsparadise.neocities.org",
+    "url": "https://foolsparadise.neocities.org",
+    "summary": "Personal site centred on music and shrines with changelog and neighbour grid. Whimsical.",
+    "aesthetics": [
+      "indie-web",
+      "whimsical"
+    ],
+    "palette": [],
+    "fonts": [],
+    "layout": "Single centred column with a nav list near the top, then music, neighbours, elsewhere links, changelog and mood widget.",
+    "template": "templates/whimsical-shrine-music-neighbour-column",
+    "elements": [
+      {
+        "pattern": "navbar-button-row",
+        "desc": "Text links to about, musings, shrines, music, paints, guestbook, plus a bold marquees link.",
+        "rebuilt_here": [],
+        "components": [
+          "navigation/asterisk-divider-link-row",
+          "navigation/eye-separated-link-row",
+          "navigation/mirrored-header-footer-links"
+        ]
+      },
+      {
+        "pattern": "player-mini-bar",
+        "desc": "Featured-song YouTube embed with album art and previous-songs list.",
+        "rebuilt_here": [],
+        "components": [
+          "audio/inline-release-players",
+          "audio/midi-box-controls",
+          "audio/pulled-now-playing-widget"
+        ]
+      },
+      {
+        "pattern": "neighbours-affiliates-list",
+        "desc": "Grid of about 21 neighbour buttons in rows of three.",
+        "rebuilt_here": [],
+        "components": [
+          "social/neighbour-owl-spotlight",
+          "social/neighbours-pipe-rows",
+          "social/neighbours-affiliates-list"
+        ]
+      },
+      {
+        "pattern": "changelog-update-log",
+        "desc": "Dated update list from 2022 to 2026.",
+        "rebuilt_here": [],
+        "components": [
+          "content/captains-log-updates",
+          "content/key-rabbit-latte-update-feed",
+          "content/update-label-stack"
+        ]
+      },
+      {
+        "pattern": "status-mood-widget",
+        "desc": "iMood mood widget GIF under a 'whats updog?' heading.",
+        "rebuilt_here": [],
+        "components": [
+          "social/microblog-mood-log",
+          "social/mood-pastel-game-status",
+          "social/mood-pixel-sprite-indicator"
+        ]
+      },
+      {
+        "pattern": "contact-links-card",
+        "desc": "Find-me-elsewhere text links.",
+        "rebuilt_here": [],
+        "components": [
+          "social/contact-bold-link-row",
+          "social/contact-bullet-row-envelope",
+          "social/contact-links-sticker-card"
+        ]
+      },
+      {
+        "pattern": "guestbook-classic",
+        "desc": "Guestbook link to external Atabook.",
+        "rebuilt_here": [],
+        "components": [
+          "social/guestbook-nav-outside-host",
+          "social/guestbook-outbound-ferry-link",
+          "social/guestbook-two-hosts-notice"
+        ]
+      }
+    ]
+  },
+  {
     "site": "gify.pet",
     "url": "https://gify.pet",
     "summary": "A tool page for embeddable gif virtual pets, styled as a melonland-era Geocities page. Chatty and bright.",
@@ -6352,6 +6626,89 @@
           "social/button-wall-hundred-box",
           "social/button-wall-neighbour-cabinet",
           "social/button-wall-swap-meet"
+        ]
+      }
+    ]
+  },
+  {
+    "site": "gyarutobii.neocities.org",
+    "url": "https://gyarutobii.neocities.org",
+    "summary": "Fan-centric shrine hub with fanlisting stamps, button wall and Spotify playlist. Pink and cutesy, built on a shared layout.",
+    "aesthetics": [
+      "kawaii",
+      "pink",
+      "fansite"
+    ],
+    "palette": [],
+    "fonts": [],
+    "layout": "Single centred column: row of identical images, text nav, tagline, profile, favourites, stamps, buttons, music, credits.",
+    "template": "templates/pink-stamp-wall-copy-button-column",
+    "elements": [
+      {
+        "pattern": "navbar-button-row",
+        "desc": "Text nav of six links: home, shrines, art gallery, graphics, links out, blog.",
+        "rebuilt_here": [],
+        "components": [
+          "navigation/asterisk-divider-link-row",
+          "navigation/eye-separated-link-row",
+          "navigation/mirrored-header-footer-links"
+        ]
+      },
+      {
+        "pattern": "cliques-fanlistings",
+        "desc": "About thirty linked fanlisting stamp buttons in a grid.",
+        "rebuilt_here": [],
+        "components": [
+          "social/big-banner-clique-and-chatroom",
+          "social/cliques-struck-defunct",
+          "social/fanlisting-badge-grid"
+        ]
+      },
+      {
+        "pattern": "button-wall-88x31",
+        "desc": "Grid of about 40 small buttons, several animated.",
+        "rebuilt_here": [],
+        "components": [
+          "social/button-wall-hundred-box",
+          "social/button-wall-neighbour-cabinet",
+          "social/button-wall-swap-meet"
+        ]
+      },
+      {
+        "pattern": "link-back-button-code",
+        "desc": "Featured own button with copyable HTML.",
+        "rebuilt_here": [],
+        "components": [
+          "social/button-copy-snippet-ask",
+          "social/include-my-badges-copy",
+          "social/link-me-two-sizes-code"
+        ]
+      },
+      {
+        "pattern": "favourites-media-shelf",
+        "desc": "Bold category labels with plain-text lists.",
+        "rebuilt_here": [],
+        "components": [
+          "content/faves-platform-shelf",
+          "content/favourites-media-shelf"
+        ]
+      },
+      {
+        "pattern": "divider-lace-ribbon",
+        "desc": "Pink rose divider flanking the tagline.",
+        "rebuilt_here": [],
+        "components": [
+          "decorations/lace-butterfly-dividers",
+          "decorations/lily-valley-lace-dividers",
+          "decorations/divider-lace-ribbon"
+        ]
+      },
+      {
+        "pattern": "pixel-icons-set",
+        "desc": "Row of twelve identical decorative images as header trim.",
+        "rebuilt_here": [],
+        "components": [
+          "decorations/pixel-icons-set"
         ]
       }
     ]
@@ -7427,6 +7784,79 @@
     ]
   },
   {
+    "site": "camo93.neocities.org",
+    "url": "https://camo93.neocities.org",
+    "summary": "A personal artwork showcase with a plain, classic hand-coded feel. Updates are listed in a dated table.",
+    "aesthetics": [
+      "classic-neocities",
+      "plain"
+    ],
+    "palette": [],
+    "fonts": [],
+    "layout": "Image banner header, intro text, category list, updates table, footer buttons, then a navigation block.",
+    "template": "templates/plain-art-portfolio-updates-table",
+    "elements": [
+      {
+        "pattern": "new-updated-badge-inline",
+        "desc": "Small red NEW gif badge beside the latest rows of a dated updates table.",
+        "rebuilt_here": [
+          "text-effects/red-new-tag-update-rows"
+        ],
+        "components": [
+          "text-effects/new-updated-badge-inline"
+        ]
+      },
+      {
+        "pattern": "changelog-update-log",
+        "desc": "Table headed 'updates:' with dated entries in MM.DD.YY form.",
+        "rebuilt_here": [],
+        "components": [
+          "content/captains-log-updates",
+          "content/key-rabbit-latte-update-feed",
+          "content/update-label-stack"
+        ]
+      },
+      {
+        "pattern": "buttons-88x31-set",
+        "desc": "Footer row of small image buttons (Neocities, editor, solidarity banner, gallery button).",
+        "rebuilt_here": [],
+        "components": [
+          "decorations/button-cluster-88x31",
+          "decorations/fan-site-badge-trio",
+          "decorations/link-back-button-copybox"
+        ]
+      },
+      {
+        "pattern": "footer-link-bar",
+        "desc": "Block headed 'navigation' with links to home, gallery, webmaster, blog and links.",
+        "rebuilt_here": [],
+        "components": [
+          "navigation/dagger-footer-strip",
+          "navigation/pipe-separated-footer",
+          "navigation/plain-footer-link-row"
+        ]
+      },
+      {
+        "pattern": "link-directory-categorized",
+        "desc": "Bulleted list of work categories: digital, traditional, multimedia, anything else.",
+        "rebuilt_here": [],
+        "components": [
+          "content/link-sections-icon-bullets",
+          "content/lowercase-link-lists-tooltips",
+          "content/lowercase-twin-link-lists"
+        ]
+      },
+      {
+        "pattern": "space-weather-widget",
+        "desc": "Embedded live solar-terrestrial data image from a ham radio site, used as a decorative data widget.",
+        "rebuilt_here": [
+          "widgets/solar-conditions-gauge-panel"
+        ],
+        "components": []
+      }
+    ]
+  },
+  {
     "site": "caramelfevers.neocities.org",
     "url": "https://caramelfevers.neocities.org",
     "summary": "A pixel-icon hub with a large welcome heading and a long list of icon-labelled links. Warm, cluttered and personal.",
@@ -8368,6 +8798,7 @@
           "social/footer-dated-line-divider"
         ],
         "components": [
+          "social/ledger-last-updated-stamp",
           "social/last-updated-stamp"
         ]
       },
@@ -8929,6 +9360,80 @@
     ]
   },
   {
+    "site": "tapeykatt.neocities.org",
+    "url": "https://tapeykatt.neocities.org",
+    "summary": "A splash page with a loud warning about autoplaying music and JavaScript. It feels like a deliberately retro, tongue-in-cheek entry gate.",
+    "aesthetics": [
+      "retro",
+      "splash",
+      "90s"
+    ],
+    "palette": [],
+    "fonts": [],
+    "layout": "Single entrance page: warning heading, date, notice, click-the-logo prompt, counter, changelog, footer.",
+    "template": "templates/retro-warning-splash-changelog-gate",
+    "elements": [
+      {
+        "pattern": "splash-enter-page",
+        "desc": "Click the logo to enter, with a warning about autoplaying music and JavaScript.",
+        "rebuilt_here": [],
+        "components": [
+          "layouts/caution-tape-gate",
+          "layouts/fog-door-entrance",
+          "layouts/splash-approach-gate"
+        ]
+      },
+      {
+        "pattern": "hit-counter-led",
+        "desc": "Free hosted hit counter widget.",
+        "rebuilt_here": [],
+        "components": [
+          "social/hit-counter-led"
+        ]
+      },
+      {
+        "pattern": "last-updated-stamp",
+        "desc": "'Last Updated' line with the date format spelled out in brackets.",
+        "rebuilt_here": [],
+        "components": [
+          "social/footer-dated-line-divider",
+          "social/ledger-last-updated-stamp",
+          "social/last-updated-stamp"
+        ]
+      },
+      {
+        "pattern": "changelog-update-log",
+        "desc": "Changelog section heading below the entry prompt.",
+        "rebuilt_here": [],
+        "components": [
+          "content/captains-log-updates",
+          "content/key-rabbit-latte-update-feed",
+          "content/update-label-stack"
+        ]
+      },
+      {
+        "pattern": "site-badges-made-with",
+        "desc": "A fan-teen style button plus a 'Better viewed in 800x600' footer.",
+        "rebuilt_here": [],
+        "components": [
+          "social/cause-badge-rows",
+          "social/colophon-two-buttons",
+          "social/site-badges-lava-lamps"
+        ]
+      },
+      {
+        "pattern": "badge-best-viewed",
+        "desc": "Footer line saying better viewed in 800x600.",
+        "rebuilt_here": [],
+        "components": [
+          "decorations/best-viewed-badge-stack",
+          "decorations/ingredients-label-notice",
+          "decorations/old-browser-banners"
+        ]
+      }
+    ]
+  },
+  {
     "site": "tatsumoto.neocities.org",
     "url": "https://tatsumoto.neocities.org",
     "summary": "Learning guide site for Japanese immersion with tools, Anki and articles. Documentation-style.",
@@ -9055,6 +9560,7 @@
         "rebuilt_here": [],
         "components": [
           "social/footer-dated-line-divider",
+          "social/ledger-last-updated-stamp",
           "social/last-updated-stamp"
         ]
       },
@@ -9130,6 +9636,7 @@
         "rebuilt_here": [],
         "components": [
           "social/footer-dated-line-divider",
+          "social/ledger-last-updated-stamp",
           "social/last-updated-stamp"
         ]
       },
@@ -9526,6 +10033,7 @@
           "content/index-cards-thumb-blurb-grid"
         ],
         "components": [
+          "content/teaser-fragment-cards",
           "content/index-cards"
         ]
       },
@@ -9555,6 +10063,69 @@
           "content/link-sections-icon-bullets",
           "content/lowercase-link-lists-tooltips",
           "content/lowercase-twin-link-lists"
+        ]
+      }
+    ]
+  },
+  {
+    "site": "braigwen.neocities.org",
+    "url": "https://braigwen.neocities.org",
+    "summary": "Gate page with content and access notes, blinkie button wall and an accident-free counter image. Soft blue floral.",
+    "aesthetics": [
+      "fantasy",
+      "cozy"
+    ],
+    "palette": [],
+    "fonts": [],
+    "layout": "Single column: floral divider, h1, labelled text blocks, centred link row, button wall, closing divider.",
+    "template": "templates/blue-floral-gate-blinkie-wall",
+    "elements": [
+      {
+        "pattern": "notice-warning-boxes",
+        "desc": "Bold labelled blocks Content, Access, Nonsense.",
+        "rebuilt_here": [],
+        "components": [
+          "content/be-warned-checklist",
+          "content/construction-sign-marker-note",
+          "content/double-bang-content-warning"
+        ]
+      },
+      {
+        "pattern": "button-wall-88x31",
+        "desc": "About 18 badge images including mask-up, powered-by-void and under-construction.",
+        "rebuilt_here": [],
+        "components": [
+          "social/button-wall-hundred-box",
+          "social/button-wall-neighbour-cabinet",
+          "social/button-wall-swap-meet"
+        ]
+      },
+      {
+        "pattern": "divider-lace-ribbon",
+        "desc": "Blue floral GIF dividers top and bottom.",
+        "rebuilt_here": [],
+        "components": [
+          "decorations/lace-butterfly-dividers",
+          "decorations/lily-valley-lace-dividers",
+          "decorations/divider-lace-ribbon"
+        ]
+      },
+      {
+        "pattern": "days-without-accident-sign",
+        "desc": "Image saying 4 days without an accident.",
+        "rebuilt_here": [
+          "widgets/days-without-incident-board"
+        ],
+        "components": []
+      },
+      {
+        "pattern": "splash-enter-page",
+        "desc": "Italic 'go in?' link plus pixel knight image to homepage.",
+        "rebuilt_here": [],
+        "components": [
+          "layouts/caution-tape-gate",
+          "layouts/fog-door-entrance",
+          "layouts/splash-approach-gate"
         ]
       }
     ]
@@ -9751,6 +10322,71 @@
           "decorations/holiday-bulbs-glitter-berry-dividers",
           "decorations/swaying-vine-dividers",
           "decorations/divider-animated"
+        ]
+      }
+    ]
+  },
+  {
+    "site": "devils.gay",
+    "url": "https://devils.gay",
+    "summary": "A personal art home framed as a den in a digital hellscape. Friendly and candid in tone.",
+    "aesthetics": [
+      "gothic",
+      "personal"
+    ],
+    "palette": [],
+    "fonts": [],
+    "layout": "Intro text, notices, updates list, friends section.",
+    "template": "templates/gothic-den-notice-list-home",
+    "elements": [
+      {
+        "pattern": "notice-warning-boxes",
+        "desc": "Content advisory, tech note about vanilla JS, and promise of no autoplay or flashing GIFs.",
+        "rebuilt_here": [],
+        "components": [
+          "content/be-warned-checklist",
+          "content/construction-sign-marker-note",
+          "content/double-bang-content-warning"
+        ]
+      },
+      {
+        "pattern": "changelog-update-log",
+        "desc": "'Latest updates' section.",
+        "rebuilt_here": [],
+        "components": [
+          "content/captains-log-updates",
+          "content/key-rabbit-latte-update-feed",
+          "content/update-label-stack"
+        ]
+      },
+      {
+        "pattern": "neighbours-affiliates-list",
+        "desc": "'Friends & affiliates' section with invitation to visit.",
+        "rebuilt_here": [],
+        "components": [
+          "social/neighbour-owl-spotlight",
+          "social/neighbours-pipe-rows",
+          "social/neighbours-affiliates-list"
+        ]
+      },
+      {
+        "pattern": "webring-nav-bar",
+        "desc": "Webrings and nav built with vanilla JavaScript (implied).",
+        "rebuilt_here": [],
+        "components": [
+          "social/ghostring-two-row-bar",
+          "social/ring-character-arrows",
+          "social/ring-trio-random-next"
+        ]
+      },
+      {
+        "pattern": "about-me-card",
+        "desc": "Welcome paragraph describing the site's purpose.",
+        "rebuilt_here": [],
+        "components": [
+          "content/about-me-lowercase-greeting",
+          "content/first-site-welcome",
+          "content/profile-card-icon-fields"
         ]
       }
     ]
@@ -10878,6 +11514,7 @@
         "rebuilt_here": [],
         "components": [
           "social/footer-dated-line-divider",
+          "social/ledger-last-updated-stamp",
           "social/last-updated-stamp"
         ]
       },
@@ -11034,6 +11671,72 @@
         "rebuilt_here": [],
         "components": [
           "navigation/prev-next-post-links"
+        ]
+      }
+    ]
+  },
+  {
+    "site": "slushienova.neocities.org",
+    "url": "https://slushienova.neocities.org",
+    "summary": "Desktop-first splash page with banner, content warnings and webrings. Whimsical kaomoji-and-star feel.",
+    "aesthetics": [
+      "kawaii",
+      "y2k",
+      "aero"
+    ],
+    "palette": [],
+    "fonts": [],
+    "layout": "Single column stacked with horizontal rules: banner, contact, socials, disclaimer, enter button, webrings, button, footer.",
+    "template": "templates/aero-kawaii-age-gate-splash-stack",
+    "elements": [
+      {
+        "pattern": "splash-enter-page",
+        "desc": "'Before you proceed' disclaimer covering desktop-only 1920x1080, Firefox, content warnings and 18+, then an Enter Website! link.",
+        "rebuilt_here": [],
+        "components": [
+          "layouts/caution-tape-gate",
+          "layouts/fog-door-entrance",
+          "layouts/splash-approach-gate"
+        ]
+      },
+      {
+        "pattern": "contact-links-card",
+        "desc": "Email plus bulleted socials and RSS.",
+        "rebuilt_here": [],
+        "components": [
+          "social/contact-bold-link-row",
+          "social/contact-bullet-row-envelope",
+          "social/contact-links-sticker-card"
+        ]
+      },
+      {
+        "pattern": "webring-badge-widget",
+        "desc": "Named webring entries, one rendering as null.",
+        "rebuilt_here": [],
+        "components": [
+          "social/webring-explore-label-widget",
+          "social/webring-line-plus-arrow-row",
+          "social/webring-badge-widget"
+        ]
+      },
+      {
+        "pattern": "link-back-button-code",
+        "desc": "88x31-style button with a feel-free-to-add-this invitation.",
+        "rebuilt_here": [],
+        "components": [
+          "social/button-copy-snippet-ask",
+          "social/include-my-badges-copy",
+          "social/link-me-two-sizes-code"
+        ]
+      },
+      {
+        "pattern": "decorated-unicode-headings",
+        "desc": "Headings with star glyphs and kaomoji.",
+        "rebuilt_here": [],
+        "components": [
+          "text-effects/fullwidth-wave-title",
+          "text-effects/strikethrough-ornament-prose",
+          "text-effects/underscore-bang-headings"
         ]
       }
     ]
@@ -11345,6 +12048,60 @@
     ]
   },
   {
+    "site": "asterion.neocities.org",
+    "url": "https://asterion.neocities.org",
+    "summary": "A deadpan research-lab style site about maze paths. It reads like an institutional page.",
+    "aesthetics": [
+      "research-lab",
+      "deadpan"
+    ],
+    "palette": [],
+    "fonts": [],
+    "layout": "Top nav, title, update metadata, short body.",
+    "template": null,
+    "elements": [
+      {
+        "pattern": "navbar-button-row",
+        "desc": "Links: Home, Achievements, Blog, Gallery, Learn, Resources.",
+        "rebuilt_here": [],
+        "components": [
+          "navigation/asterisk-divider-link-row",
+          "navigation/eye-separated-link-row",
+          "navigation/mirrored-header-footer-links"
+        ]
+      },
+      {
+        "pattern": "last-updated-stamp",
+        "desc": "'Last Updated' date plus 'Sections Updated' line naming changed sections.",
+        "rebuilt_here": [
+          "social/ledger-last-updated-stamp"
+        ],
+        "components": [
+          "social/footer-dated-line-divider",
+          "social/last-updated-stamp"
+        ]
+      },
+      {
+        "pattern": "changelog-update-log",
+        "desc": "Per-section update note.",
+        "rebuilt_here": [],
+        "components": [
+          "content/captains-log-updates",
+          "content/key-rabbit-latte-update-feed",
+          "content/update-label-stack"
+        ]
+      },
+      {
+        "pattern": "daily-path-status",
+        "desc": "Statement of the latest completed determined path, with a page checked for new uploads.",
+        "rebuilt_here": [
+          "content/daily-path-streak-ledger"
+        ],
+        "components": []
+      }
+    ]
+  },
+  {
     "site": "badgraph1csghost.neocities.org",
     "url": "https://badgraph1csghost.neocities.org",
     "summary": "A text link-hub of guides, shrines and neighbour lists with an anti-corporate web tone. Utilitarian.",
@@ -11449,6 +12206,57 @@
           "content/be-warned-checklist",
           "content/construction-sign-marker-note",
           "content/double-bang-content-warning"
+        ]
+      }
+    ]
+  },
+  {
+    "site": "bondiaries.neocities.org",
+    "url": "https://bondiaries.neocities.org",
+    "summary": "Plain lowercase intro page with advocacy buttons, content notes and two entry links. Warm, casual, accessibility-minded.",
+    "aesthetics": [
+      "minimal",
+      "indie-web"
+    ],
+    "palette": [],
+    "fonts": [],
+    "layout": "Single top-down column: header buttons, banner, h1, intro, notice, rule, two links.",
+    "template": null,
+    "elements": [
+      {
+        "pattern": "badge-best-viewed",
+        "desc": "Two small header buttons linking to outside causes.",
+        "rebuilt_here": [],
+        "components": [
+          "decorations/best-viewed-badge-stack",
+          "decorations/ingredients-label-notice",
+          "decorations/old-browser-banners"
+        ]
+      },
+      {
+        "pattern": "notice-warning-boxes",
+        "desc": "Intro states content rating, no flashing gifs, accessibility reporting invitation.",
+        "rebuilt_here": [],
+        "components": [
+          "content/be-warned-checklist",
+          "content/construction-sign-marker-note",
+          "content/double-bang-content-warning"
+        ]
+      },
+      {
+        "pattern": "two-path-entry",
+        "desc": "'ENTER!' versus 'just get to the point man' offering a full or shortcut route.",
+        "rebuilt_here": [
+          "navigation/enter-or-shortcut-fork"
+        ],
+        "components": []
+      },
+      {
+        "pattern": "before-you-follow-block",
+        "desc": "Bold request not to repost the site, with a ? link to FAQ text.",
+        "rebuilt_here": [],
+        "components": [
+          "content/before-you-follow-block"
         ]
       }
     ]
@@ -11638,6 +12446,7 @@
         "rebuilt_here": [],
         "components": [
           "social/footer-dated-line-divider",
+          "social/ledger-last-updated-stamp",
           "social/last-updated-stamp"
         ]
       },
@@ -11673,6 +12482,60 @@
           "content/visual-novel-dialogue-refresh",
           "content/webmaster-says-box"
         ]
+      }
+    ]
+  },
+  {
+    "site": "detondev.neocities.org",
+    "url": "https://detondev.neocities.org",
+    "summary": "An experimental art-web site that previews fragments of an upcoming redesign. The tone is literary and cryptic.",
+    "aesthetics": [
+      "experimental",
+      "literary"
+    ],
+    "palette": [],
+    "fonts": [],
+    "layout": "Text-only extraction: greeting, announcement, a few titled fragments, sign-off; styling not visible.",
+    "template": null,
+    "elements": [
+      {
+        "pattern": "about-me-card",
+        "desc": "Short first-person greeting and note about the site's history.",
+        "rebuilt_here": [],
+        "components": [
+          "content/about-me-lowercase-greeting",
+          "content/first-site-welcome",
+          "content/profile-card-icon-fields"
+        ]
+      },
+      {
+        "pattern": "webmaster-says-box",
+        "desc": "Announcement saying new experimental shards will be shown for feedback, with a 'browse on desktop' request.",
+        "rebuilt_here": [],
+        "components": [
+          "content/mascot-greeting-banner",
+          "content/mossy-monitor-mascot",
+          "content/visual-novel-dialogue-refresh"
+        ]
+      },
+      {
+        "pattern": "index-cards",
+        "desc": "Three titled fragments each with a one-line poetic caption, acting as teasers for pages.",
+        "rebuilt_here": [
+          "content/teaser-fragment-cards"
+        ],
+        "components": [
+          "content/index-cards-thumb-blurb-grid",
+          "content/index-cards"
+        ]
+      },
+      {
+        "pattern": "teaser-shards-preview",
+        "desc": "Pieces of an unreleased site shown early as small named fragments before replacing the main site.",
+        "rebuilt_here": [
+          "content/teaser-shards-fragments"
+        ],
+        "components": []
       }
     ]
   },
@@ -11951,6 +12814,62 @@
     ]
   },
   {
+    "site": "koilwood.neocities.org",
+    "url": "https://koilwood.neocities.org",
+    "summary": "A minimal archive-style site with terse navigation and small notes. It feels quiet and elegiac.",
+    "aesthetics": [
+      "minimal",
+      "archive",
+      "dark"
+    ],
+    "palette": [],
+    "fonts": [],
+    "layout": "Centred title, two rows of one-word nav links, a single image, tagline, then a short 'Notes' list.",
+    "template": null,
+    "elements": [
+      {
+        "pattern": "decorated-unicode-headings",
+        "desc": "Title framed with alchemical symbols and spaced letters.",
+        "rebuilt_here": [],
+        "components": [
+          "text-effects/fullwidth-wave-title",
+          "text-effects/strikethrough-ornament-prose",
+          "text-effects/underscore-bang-headings"
+        ]
+      },
+      {
+        "pattern": "navbar-button-row",
+        "desc": "Two rows of plain lowercase links: journal, music, works, papers, about / log, common, digest, worlds, carry.",
+        "rebuilt_here": [],
+        "components": [
+          "navigation/asterisk-divider-link-row",
+          "navigation/eye-separated-link-row",
+          "navigation/mirrored-header-footer-links"
+        ]
+      },
+      {
+        "pattern": "blog-post-list",
+        "desc": "'Notes' list of three linked items to music and papers pages.",
+        "rebuilt_here": [],
+        "components": [
+          "content/blog-dated-posts-search",
+          "content/blog-latest-post-card",
+          "content/edit-note-post-list"
+        ]
+      },
+      {
+        "pattern": "sitemap-page",
+        "desc": "Heading '† archive' above link rows, framing the site as an archive.",
+        "rebuilt_here": [],
+        "components": [
+          "layouts/craft-room-footer-text-nav",
+          "layouts/freebies-resources-text-lists",
+          "layouts/new-badge-sitemap"
+        ]
+      }
+    ]
+  },
+  {
     "site": "koy.fish",
     "url": "https://koy.fish",
     "summary": "Illustrator portfolio page with banners, illustrations, commission status and project blurbs. Only text readable.",
@@ -12032,6 +12951,7 @@
         "rebuilt_here": [],
         "components": [
           "social/footer-dated-line-divider",
+          "social/ledger-last-updated-stamp",
           "social/last-updated-stamp"
         ]
       },
@@ -12207,6 +13127,7 @@
         "rebuilt_here": [],
         "components": [
           "social/footer-dated-line-divider",
+          "social/ledger-last-updated-stamp",
           "social/last-updated-stamp"
         ]
       },
@@ -12272,6 +13193,59 @@
         "rebuilt_here": [],
         "components": [
           "backgrounds/matrix-rain-canvas"
+        ]
+      }
+    ]
+  },
+  {
+    "site": "overthesea.neocities.org",
+    "url": "https://overthesea.neocities.org",
+    "summary": "A one-word entrance page. Very sparse and mysterious.",
+    "aesthetics": [
+      "minimal",
+      "mysterious"
+    ],
+    "palette": [],
+    "fonts": [],
+    "layout": "Small badge image on top, giant ENTER link, a desktop-viewing note.",
+    "template": null,
+    "elements": [
+      {
+        "pattern": "splash-enter-page",
+        "desc": "Single large ENTER heading as the only link.",
+        "rebuilt_here": [],
+        "components": [
+          "layouts/caution-tape-gate",
+          "layouts/fog-door-entrance",
+          "layouts/splash-approach-gate"
+        ]
+      },
+      {
+        "pattern": "badge-best-viewed",
+        "desc": "'best viewed on desktop' note beneath.",
+        "rebuilt_here": [],
+        "components": [
+          "decorations/best-viewed-badge-stack",
+          "decorations/ingredients-label-notice",
+          "decorations/old-browser-banners"
+        ]
+      },
+      {
+        "pattern": "site-badges-made-with",
+        "desc": "Small linked safe-badge image at the top.",
+        "rebuilt_here": [],
+        "components": [
+          "social/cause-badge-rows",
+          "social/colophon-two-buttons",
+          "social/site-badges-lava-lamps"
+        ]
+      },
+      {
+        "pattern": "scrolling-tab-title",
+        "desc": "Poetic page title used as the tab name.",
+        "rebuilt_here": [],
+        "components": [
+          "text-effects/scrolling-tab-title"
         ]
       }
     ]
@@ -12542,6 +13516,60 @@
           "content/lowercase-link-lists-tooltips",
           "content/lowercase-twin-link-lists"
         ]
+      }
+    ]
+  },
+  {
+    "site": "sword-of-moonlight.moe",
+    "url": "https://sword-of-moonlight.moe",
+    "summary": "A personal otaku site with a gated entrance. It asks to be seen on a specific setup.",
+    "aesthetics": [
+      "otaku",
+      "anime",
+      "gate"
+    ],
+    "palette": [],
+    "fonts": [],
+    "layout": "Banner image, heading, warnings, setup list, one enter link.",
+    "template": null,
+    "elements": [
+      {
+        "pattern": "splash-enter-page",
+        "desc": "Banner, 18+ content note, then a single enter link.",
+        "rebuilt_here": [],
+        "components": [
+          "layouts/caution-tape-gate",
+          "layouts/fog-door-entrance",
+          "layouts/splash-approach-gate"
+        ]
+      },
+      {
+        "pattern": "badge-best-viewed",
+        "desc": "Recommended setup list: Windows, Firefox, 1920x1080.",
+        "rebuilt_here": [],
+        "components": [
+          "decorations/best-viewed-badge-stack",
+          "decorations/ingredients-label-notice",
+          "decorations/old-browser-banners"
+        ]
+      },
+      {
+        "pattern": "notice-warning-boxes",
+        "desc": "Notices: 18+ content and please do not copy the layout.",
+        "rebuilt_here": [],
+        "components": [
+          "content/be-warned-checklist",
+          "content/construction-sign-marker-note",
+          "content/double-bang-content-warning"
+        ]
+      },
+      {
+        "pattern": "do-not-copy-notice",
+        "desc": "Explicit no screenshots or layout copying notice.",
+        "rebuilt_here": [
+          "content/no-copying-notice-box"
+        ],
+        "components": []
       }
     ]
   },
@@ -13213,6 +14241,47 @@
     ]
   },
   {
+    "site": "leviathren.neocities.org",
+    "url": "https://leviathren.neocities.org",
+    "summary": "Minimal warning/splash page with text-bracket enter and exit links. Terse and ominous.",
+    "aesthetics": [
+      "goth",
+      "minimal"
+    ],
+    "palette": [],
+    "fonts": [],
+    "layout": "Short stack of centred lines: notice, caution gif, enter/exit pair, widget, webring bar.",
+    "template": null,
+    "elements": [
+      {
+        "pattern": "splash-enter-page",
+        "desc": "Notice about JavaScript and adult content, a caution GIF, then [[ enter ]] / [[ exit ]] text links in double brackets.",
+        "rebuilt_here": [],
+        "components": [
+          "layouts/caution-tape-gate",
+          "layouts/fog-door-entrance",
+          "layouts/splash-approach-gate"
+        ]
+      },
+      {
+        "pattern": "webring-nav-bar",
+        "desc": "Prev arrow, 'hotline webring' name, next arrow in one text row.",
+        "rebuilt_here": [],
+        "components": [
+          "social/ghostring-two-row-bar",
+          "social/ring-character-arrows",
+          "social/ring-trio-random-next"
+        ]
+      },
+      {
+        "pattern": "mobile-friendliness-note",
+        "desc": "Bracketed line saying mobile friendly but cooler on desktop.",
+        "rebuilt_here": [],
+        "components": []
+      }
+    ]
+  },
+  {
     "site": "meowco.neocities.org",
     "url": "https://meowco.neocities.org",
     "summary": "An entrance page to a trading-card-collecting site with a single ENTER button. Short and silly.",
@@ -13834,6 +14903,7 @@
         "rebuilt_here": [],
         "components": [
           "social/footer-dated-line-divider",
+          "social/ledger-last-updated-stamp",
           "social/last-updated-stamp"
         ]
       },
@@ -14015,6 +15085,39 @@
           "content/credits-art-source-lines",
           "content/footer-credits-disclaimer",
           "content/credits-list"
+        ]
+      }
+    ]
+  },
+  {
+    "site": "codecreature.neocities.org",
+    "url": "https://codecreature.neocities.org",
+    "summary": "A personal site of web experiments, art, hobbies and games. Only metadata was readable.",
+    "aesthetics": [
+      "experimental",
+      "leetspeak"
+    ],
+    "palette": [],
+    "fonts": [],
+    "layout": "Only head metadata and one link to a /warnings page were readable.",
+    "template": null,
+    "elements": [
+      {
+        "pattern": "splash-enter-page",
+        "desc": "A /warnings link implies a warning or entry gate before the main site.",
+        "rebuilt_here": [],
+        "components": [
+          "layouts/caution-tape-gate",
+          "layouts/fog-door-entrance",
+          "layouts/splash-approach-gate"
+        ]
+      },
+      {
+        "pattern": "pixel-bitmap-heading",
+        "desc": "Leetspeak title styling in the page title.",
+        "rebuilt_here": [],
+        "components": [
+          "text-effects/pixel-bitmap-heading"
         ]
       }
     ]
@@ -14229,6 +15332,38 @@
     ]
   },
   {
+    "site": "mental-labour.neocities.org",
+    "url": "https://mental-labour.neocities.org",
+    "summary": "Image-only entry page: three stacked images in a table, one linking onward. Austere, inverted-colour look.",
+    "aesthetics": [
+      "minimal",
+      "image-only"
+    ],
+    "palette": [],
+    "fonts": [],
+    "layout": "A three-row single-column table with one centred image per row.",
+    "template": null,
+    "elements": [
+      {
+        "pattern": "table-era-grid",
+        "desc": "Table of three rows each holding a single centred image.",
+        "rebuilt_here": [],
+        "components": [
+          "layouts/seasonal-banner-button-table",
+          "layouts/table-era-grid"
+        ]
+      },
+      {
+        "pattern": "image-only-doorway",
+        "desc": "The only link is a pixel-heads image leading to the real home page.",
+        "rebuilt_here": [
+          "layouts/pixel-faces-doorway"
+        ],
+        "components": []
+      }
+    ]
+  },
+  {
     "site": "nuthead.neocities.org",
     "url": "https://nuthead.neocities.org",
     "summary": "Minimal entrance page: one jittering gif, a tiny label and Enter link.",
@@ -14258,6 +15393,39 @@
           "layouts/seasonal-banner-button-table",
           "layouts/table-era-grid"
         ]
+      }
+    ]
+  },
+  {
+    "site": "phantasmablahh.neocities.org",
+    "url": "https://phantasmablahh.neocities.org",
+    "summary": "Jokey one-image entrance: a door GIF as the only link. Playful, scrappy.",
+    "aesthetics": [
+      "goofy",
+      "gif"
+    ],
+    "palette": [],
+    "fonts": [],
+    "layout": "Centred stack: welcome gif, door gif, two angel images; page scaled to 0.61 on mobile.",
+    "template": null,
+    "elements": [
+      {
+        "pattern": "splash-enter-page",
+        "desc": "Heading 'ENTER THE DOOR DUDE YOU'RE HOLDING UP THE LINE.' above a clickable door GIF.",
+        "rebuilt_here": [],
+        "components": [
+          "layouts/caution-tape-gate",
+          "layouts/fog-door-entrance",
+          "layouts/splash-approach-gate"
+        ]
+      },
+      {
+        "pattern": "door-gif-entrance",
+        "desc": "A door image as the single link into the site.",
+        "rebuilt_here": [
+          "navigation/single-door-entrance"
+        ],
+        "components": []
       }
     ]
   },
@@ -14360,6 +15528,7 @@
         "rebuilt_here": [],
         "components": [
           "social/footer-dated-line-divider",
+          "social/ledger-last-updated-stamp",
           "social/last-updated-stamp"
         ]
       }
@@ -14706,6 +15875,17 @@
     "palette": [],
     "fonts": [],
     "layout": "Unstyled text flow.",
+    "template": null,
+    "elements": []
+  },
+  {
+    "site": "atomicgothic.neocities.org",
+    "url": "https://atomicgothic.neocities.org",
+    "summary": "Not read: fetch refused (robots_disallowed).",
+    "aesthetics": [],
+    "palette": [],
+    "fonts": [],
+    "layout": "",
     "template": null,
     "elements": []
   },

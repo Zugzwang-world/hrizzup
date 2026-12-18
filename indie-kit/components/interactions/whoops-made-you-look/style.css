@@ -74,5 +74,12 @@
 .ik-whoops-made-you-look__door:hover .ik-whoops-made-you-look__ring { border-color: #fff; }
 .ik-whoops-made-you-look__tally { margin: 12px 0 0; font-size: 14px; color: #cdb892; }
 .ik-whoops-made-you-look__tally b { color: var(--ik-warn); }
+.ik-whoops-made-you-look__knot { position: absolute; right: 12%; top: 58%; display: flex; gap: 5px; align-items: center; justify-content: center; width: 40px; height: 26px; background: radial-gradient(ellipse, #0d0805 55%, var(--ik-door-dark) 60%, transparent 72%); }
+.ik-whoops-made-you-look__knot i { width: 6px; height: 6px; border-radius: 50%; background: #ffe36b; box-shadow: 0 0 6px #ffd23f; animation: ik-whoops-made-you-look-blink 4s infinite; }
+@keyframes ik-whoops-made-you-look-blink { 0%, 92%, 100% { transform: scaleY(1); } 95% { transform: scaleY(0.1); } }
+.ik-whoops-made-you-look__note { position: absolute; left: 6%; bottom: 8%; max-width: 30%; padding: 6px 8px; font: 12px/1.3 var(--ik-font); text-align: left; color: #2a1a0c; background: #fdf3c4; box-shadow: 2px 3px 0 rgba(0, 0, 0, 0.45); transform: rotate(-4deg); }
+.ik-whoops-made-you-look__door[aria-expanded="true"] .ik-whoops-made-you-look__knot { visibility: hidden; }
+@media (prefers-reduced-motion: reduce) { .ik-whoops-made-you-look__knot i { animation: none; } }
+@media (max-width: 420px) { .ik-whoops-made-you-look__note { font-size: 10px; left: 3%; max-width: 31%; box-sizing: border-box; padding: 4px 6px; } .ik-whoops-made-you-look__knot { right: 8%; } }
 @media (max-width: 420px) { .ik-whoops-made-you-look__stencil { top: 14%; white-space: normal; text-align: center; } }
 @media (prefers-reduced-motion: reduce) { .ik-whoops-made-you-look__door { transition: none; } }

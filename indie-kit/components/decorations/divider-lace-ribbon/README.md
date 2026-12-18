@@ -11,6 +11,8 @@ Our survey of popular Neocities sites saw versions of it on:
 
 - [dreamy.neocities.org](https://dreamy.neocities.org/) - Lace overlays and butterfly dividers and tiles drawn from a coordinated asset set.
 - [starry-knight.neocities.org](https://starry-knight.neocities.org/) - Three lily-of-the-valley divider graphics.
+- [braigwen.neocities.org](https://braigwen.neocities.org/) - Blue floral GIF dividers top and bottom.
+- [gyarutobii.neocities.org](https://gyarutobii.neocities.org/) - Pink rose divider flanking the tagline.
 
 ## Anatomy
 - `.ik-divider-lace-ribbon` - the separator `div`; holds the tokens

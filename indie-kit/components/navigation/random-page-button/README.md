@@ -20,6 +20,7 @@ Our survey of popular Neocities sites saw versions of it on:
 - `__card` - the result box with `__kicker`, `__result`, `__go` (the link) and `__blurb`
 - `__history` - last few picks
 - `__pool` - hidden list of candidate pages (`li` text is the name, `data-ik-blurb` the blurb)
+- Demo page only (outside the component): a `mochi's nest` header, a taped "today in the nest" note with an inline SVG sleeping cat, and a footer line, so the machine sits in a believable page.
 
 ## Customise
 | Token | Controls |

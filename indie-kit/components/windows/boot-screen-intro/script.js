@@ -5,7 +5,7 @@
   // The boot script: [delay in ms, text, class]. Edit freely.
   const LINES = [
     [250, 'QuillBIOS v4.07  Release 08/14/98', ''],
-    [150, 'CPU: Pentimum-ish 233MHz, 3 cores of enthusiasm', ''],
+    [150, 'CPU: Quillium-ish 233MHz, 3 cores of enthusiasm', ''],
     [300, 'MEMTEST', 'mem'],
     [200, 'Detecting drives...', ''],
     [350, '  Primary Master   : HOMEWORK_BACKUP 4.3GB ........ OK', 'ok'],

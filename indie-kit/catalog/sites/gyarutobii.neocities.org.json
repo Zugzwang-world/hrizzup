@@ -1,0 +1,72 @@
+{
+ "site": "gyarutobii.neocities.org",
+ "url": "https://gyarutobii.neocities.org",
+ "title": "Gyarutobii",
+ "fetched": [
+  "https://gyarutobii.neocities.org/"
+ ],
+ "summary": "Fan-centric shrine hub with fanlisting stamps, button wall and Spotify playlist. Pink and cutesy, built on a shared layout.",
+ "aesthetics": [
+  "kawaii",
+  "pink",
+  "fansite"
+ ],
+ "palette": [],
+ "fonts": [],
+ "layout": "Single centred column: row of identical images, text nav, tagline, profile, favourites, stamps, buttons, music, credits.",
+ "elements": [
+  {
+   "pattern": "navbar-button-row",
+   "category": "navigation",
+   "where": "https://gyarutobii.neocities.org/",
+   "desc": "Text nav of six links: home, shrines, art gallery, graphics, links out, blog.",
+   "standout": false
+  },
+  {
+   "pattern": "cliques-fanlistings",
+   "category": "social",
+   "where": "https://gyarutobii.neocities.org/",
+   "desc": "About thirty linked fanlisting stamp buttons in a grid.",
+   "standout": true
+  },
+  {
+   "pattern": "button-wall-88x31",
+   "category": "social",
+   "where": "https://gyarutobii.neocities.org/",
+   "desc": "Grid of about 40 small buttons, several animated.",
+   "standout": false
+  },
+  {
+   "pattern": "link-back-button-code",
+   "category": "social",
+   "where": "https://gyarutobii.neocities.org/",
+   "desc": "Featured own button with copyable HTML.",
+   "standout": false
+  },
+  {
+   "pattern": "favourites-media-shelf",
+   "category": "content",
+   "where": "https://gyarutobii.neocities.org/",
+   "desc": "Bold category labels with plain-text lists.",
+   "standout": false
+  },
+  {
+   "pattern": "divider-lace-ribbon",
+   "category": "decorations",
+   "where": "https://gyarutobii.neocities.org/",
+   "desc": "Pink rose divider flanking the tagline.",
+   "standout": false
+  },
+  {
+   "pattern": "pixel-icons-set",
+   "category": "decorations",
+   "where": "https://gyarutobii.neocities.org/",
+   "desc": "Row of twelve identical decorative images as header trim.",
+   "standout": false
+  }
+ ],
+ "third_party": [
+  "Spotify embed"
+ ],
+ "notable": "Large stamp and button walls with a copy-code own button."
+}

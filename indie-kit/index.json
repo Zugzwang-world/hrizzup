@@ -1,23 +1,23 @@
 {
-  "generated": "2026-12-18T15:02:18.537Z",
-  "count": 1108,
+  "generated": "2026-12-18T15:15:48.263Z",
+  "count": 1132,
   "categories": {
     "audio": 51,
-    "backgrounds": 29,
-    "content": 138,
+    "backgrounds": 30,
+    "content": 143,
     "decorations": 88,
     "forms": 24,
     "interactions": 48,
-    "layouts": 82,
+    "layouts": 83,
     "media": 39,
     "motion": 48,
-    "navigation": 73,
-    "social": 105,
-    "templates": 129,
-    "text-effects": 51,
+    "navigation": 76,
+    "social": 106,
+    "templates": 138,
+    "text-effects": 52,
     "themes": 38,
     "toys": 38,
-    "widgets": 77,
+    "widgets": 80,
     "windows": 50
   },
   "components": [
@@ -764,6 +764,11 @@
           "note": "Crescendo-style MIDI player box with play, pause and stop icons and a download link."
         },
         {
+          "site": "foolsparadise.neocities.org",
+          "url": "https://foolsparadise.neocities.org/",
+          "note": "Featured-song YouTube embed with album art and previous-songs list."
+        },
+        {
           "site": "ghostingpen.net",
           "url": "https://ghostingpen.net/",
           "note": "Compact player with timestamp, previous, play, next and volume."
@@ -772,11 +777,6 @@
           "site": "ginacities.com",
           "url": "https://ginacities.com/",
           "note": "Now playing line, prev/play/next/repeat, time and volume."
-        },
-        {
-          "site": "howsoonisnow.org",
-          "url": "https://howsoonisnow.org/",
-          "note": "Pulled-from-Spotify widget with refresh icon, album art and timer."
         }
       ]
     },
@@ -1370,6 +1370,11 @@
           "note": "Crescendo-style MIDI player box with play, pause and stop icons and a download link."
         },
         {
+          "site": "foolsparadise.neocities.org",
+          "url": "https://foolsparadise.neocities.org/",
+          "note": "Featured-song YouTube embed with album art and previous-songs list."
+        },
+        {
           "site": "ghostingpen.net",
           "url": "https://ghostingpen.net/",
           "note": "Compact player with timestamp, previous, play, next and volume."
@@ -1378,11 +1383,6 @@
           "site": "ginacities.com",
           "url": "https://ginacities.com/",
           "note": "Now playing line, prev/play/next/repeat, time and volume."
-        },
-        {
-          "site": "howsoonisnow.org",
-          "url": "https://howsoonisnow.org/",
-          "note": "Pulled-from-Spotify widget with refresh icon, album art and timer."
         }
       ]
     },
@@ -1502,6 +1502,11 @@
           "note": "Crescendo-style MIDI player box with play, pause and stop icons and a download link."
         },
         {
+          "site": "foolsparadise.neocities.org",
+          "url": "https://foolsparadise.neocities.org/",
+          "note": "Featured-song YouTube embed with album art and previous-songs list."
+        },
+        {
           "site": "ghostingpen.net",
           "url": "https://ghostingpen.net/",
           "note": "Compact player with timestamp, previous, play, next and volume."
@@ -1510,11 +1515,6 @@
           "site": "ginacities.com",
           "url": "https://ginacities.com/",
           "note": "Now playing line, prev/play/next/repeat, time and volume."
-        },
-        {
-          "site": "howsoonisnow.org",
-          "url": "https://howsoonisnow.org/",
-          "note": "Pulled-from-Spotify widget with refresh icon, album art and timer."
         }
       ],
       "path": "components/audio/player-mini-bar",
@@ -2430,6 +2430,11 @@
           "note": "Crescendo-style MIDI player box with play, pause and stop icons and a download link."
         },
         {
+          "site": "foolsparadise.neocities.org",
+          "url": "https://foolsparadise.neocities.org/",
+          "note": "Featured-song YouTube embed with album art and previous-songs list."
+        },
+        {
           "site": "ghostingpen.net",
           "url": "https://ghostingpen.net/",
           "note": "Compact player with timestamp, previous, play, next and volume."
@@ -2438,11 +2443,6 @@
           "site": "ginacities.com",
           "url": "https://ginacities.com/",
           "note": "Now playing line, prev/play/next/repeat, time and volume."
-        },
-        {
-          "site": "howsoonisnow.org",
-          "url": "https://howsoonisnow.org/",
-          "note": "Pulled-from-Spotify widget with refresh icon, album art and timer."
         }
       ],
       "path": "components/audio/pullquote-audio-bar",
@@ -2519,6 +2519,11 @@
           "note": "Crescendo-style MIDI player box with play, pause and stop icons and a download link."
         },
         {
+          "site": "foolsparadise.neocities.org",
+          "url": "https://foolsparadise.neocities.org/",
+          "note": "Featured-song YouTube embed with album art and previous-songs list."
+        },
+        {
           "site": "ghostingpen.net",
           "url": "https://ghostingpen.net/",
           "note": "Compact player with timestamp, previous, play, next and volume."
@@ -2527,11 +2532,6 @@
           "site": "ginacities.com",
           "url": "https://ginacities.com/",
           "note": "Now playing line, prev/play/next/repeat, time and volume."
-        },
-        {
-          "site": "howsoonisnow.org",
-          "url": "https://howsoonisnow.org/",
-          "note": "Pulled-from-Spotify widget with refresh icon, album art and timer."
         }
       ],
       "path": "components/audio/pulled-now-playing-widget",
@@ -3536,6 +3536,11 @@
           "note": "Crescendo-style MIDI player box with play, pause and stop icons and a download link."
         },
         {
+          "site": "foolsparadise.neocities.org",
+          "url": "https://foolsparadise.neocities.org/",
+          "note": "Featured-song YouTube embed with album art and previous-songs list."
+        },
+        {
           "site": "ghostingpen.net",
           "url": "https://ghostingpen.net/",
           "note": "Compact player with timestamp, previous, play, next and volume."
@@ -3544,11 +3549,6 @@
           "site": "ginacities.com",
           "url": "https://ginacities.com/",
           "note": "Now playing line, prev/play/next/repeat, time and volume."
-        },
-        {
-          "site": "howsoonisnow.org",
-          "url": "https://howsoonisnow.org/",
-          "note": "Pulled-from-Spotify widget with refresh icon, album art and timer."
         }
       ],
       "path": "components/audio/tiny-transport-strip",
@@ -4487,6 +4487,61 @@
       "has_preview": true
     },
     {
+      "id": "backgrounds/looping-film-backdrop",
+      "name": "Looping film backdrop",
+      "category": "backgrounds",
+      "pattern": "video-background-loop",
+      "summary": "A full-bleed seamless looping night-sea scene drawn on canvas behind a text card, with fallback text and a pause button.",
+      "tags": [
+        "video",
+        "loop",
+        "background",
+        "canvas",
+        "fallback"
+      ],
+      "aesthetics": [
+        "dreamcore",
+        "handmade",
+        "minimal"
+      ],
+      "provenance": "observed",
+      "sources": [
+        {
+          "site": "herotrap.neocities.org",
+          "url": "https://herotrap.neocities.org/",
+          "note": "A looping video fills the whole page, with plain text shown where video is unsupported."
+        }
+      ],
+      "tokens": {
+        "--ik-sky-top": "sky top colour",
+        "--ik-sky-bottom": "sky bottom colour",
+        "--ik-card-bg": "card background",
+        "--ik-card-text": "card text",
+        "--ik-accent": "title and border",
+        "--ik-font": "font"
+      },
+      "slots": [
+        "card title",
+        "card text",
+        "data-ik-speed",
+        "fallback text"
+      ],
+      "js": true,
+      "motion": "js",
+      "a11y": "Canvas is decorative and hidden from screen readers; a Pause button stops it; reduced motion starts paused; it also stops when the tab is hidden.",
+      "seen_on": [],
+      "path": "components/backgrounds/looping-film-backdrop",
+      "files": [
+        "index.html",
+        "style.css",
+        "script.js",
+        "README.md",
+        "meta.json",
+        "preview.jpg"
+      ],
+      "has_preview": true
+    },
+    {
       "id": "backgrounds/plasma-canvas",
       "name": "Old-school plasma (canvas)",
       "category": "backgrounds",
@@ -5400,6 +5455,16 @@
       "a11y": "The greeting is a polite live region that changes on the real poke button; eye-following is decorative and the hop is skipped for reduced motion.",
       "seen_on": [
         {
+          "site": "detondev.neocities.org",
+          "url": "https://detondev.neocities.org/",
+          "note": "Short first-person greeting and note about the site's history."
+        },
+        {
+          "site": "devils.gay",
+          "url": "https://devils.gay/",
+          "note": "Welcome paragraph describing the site's purpose."
+        },
+        {
           "site": "emreed.net",
           "url": "https://emreed.net/",
           "note": "Portrait, short bio paragraph."
@@ -5418,16 +5483,6 @@
           "site": "linwood.neocities.org",
           "url": "https://linwood.neocities.org/",
           "note": "Welcome heading with 'what's going on here?' subheading and intro paragraph."
-        },
-        {
-          "site": "meyyebs.neocities.org",
-          "url": "https://meyyebs.neocities.org/",
-          "note": "Short intro stating the mood goal and promising silly fonts and pixels later, ending with a two-word tagline separated by slashes."
-        },
-        {
-          "site": "plasticdino.net",
-          "url": "https://plasticdino.net/",
-          "note": "Profile with small icon-labelled fields (name, age, pronouns, favourite music) then a bio paragraph."
         }
       ],
       "path": "components/content/about-me-lowercase-greeting",
@@ -5489,6 +5544,16 @@
       "a11y": "Plain semantic markup (article, figure, definition list, list); the avatar has a text description; link buttons show a clear focus outline.",
       "seen_on": [
         {
+          "site": "detondev.neocities.org",
+          "url": "https://detondev.neocities.org/",
+          "note": "Short first-person greeting and note about the site's history."
+        },
+        {
+          "site": "devils.gay",
+          "url": "https://devils.gay/",
+          "note": "Welcome paragraph describing the site's purpose."
+        },
+        {
           "site": "emreed.net",
           "url": "https://emreed.net/",
           "note": "Portrait, short bio paragraph."
@@ -5507,16 +5572,6 @@
           "site": "linwood.neocities.org",
           "url": "https://linwood.neocities.org/",
           "note": "Welcome heading with 'what's going on here?' subheading and intro paragraph."
-        },
-        {
-          "site": "meyyebs.neocities.org",
-          "url": "https://meyyebs.neocities.org/",
-          "note": "Short intro stating the mood goal and promising silly fonts and pixels later, ending with a two-word tagline separated by slashes."
-        },
-        {
-          "site": "plasticdino.net",
-          "url": "https://plasticdino.net/",
-          "note": "Profile with small icon-labelled fields (name, age, pronouns, favourite music) then a bio paragraph."
         }
       ],
       "path": "components/content/about-me-card",
@@ -5671,6 +5726,11 @@
           "site": "bogleech.com",
           "url": "https://bogleech.com/",
           "note": "Thumbnail, bold title and one-line blurb cards for each article."
+        },
+        {
+          "site": "detondev.neocities.org",
+          "url": "https://detondev.neocities.org/",
+          "note": "Three titled fragments each with a one-line poetic caption, acting as teasers for pages."
         }
       ],
       "path": "components/content/index-cards-thumb-blurb-grid",
@@ -5735,6 +5795,11 @@
       "a11y": "Real checkboxes with visible focus, progress announced in a polite live region; the drips stop and transitions drop under reduced motion.",
       "seen_on": [
         {
+          "site": "devils.gay",
+          "url": "https://devils.gay/",
+          "note": "Content advisory, tech note about vanilla JS, and promise of no autoplay or flashing GIFs."
+        },
+        {
           "site": "eggramen.neocities.org",
           "url": "https://eggramen.neocities.org/",
           "note": "Beware of lingering construction sign with handwritten marker note."
@@ -5758,11 +5823,6 @@
           "site": "blamensir.neocities.org",
           "url": "https://blamensir.neocities.org/",
           "note": "Notes on screen size, aligning the window to a dotted border frame, and autoplay sound."
-        },
-        {
-          "site": "bluemoonfalls.com",
-          "url": "https://bluemoonfalls.com/",
-          "note": "Notices: JavaScript-needed note, hard-refresh tip, and a lost-media call for help."
         }
       ],
       "path": "components/content/be-warned-checklist",
@@ -5820,6 +5880,11 @@
       "motion": "none",
       "a11y": "Plain headings and lists; the tick and cross icons are decoration and each list has a text heading, so meaning never depends on colour.",
       "seen_on": [
+        {
+          "site": "bondiaries.neocities.org",
+          "url": "https://bondiaries.neocities.org/",
+          "note": "Bold request not to repost the site, with a ? link to FAQ text."
+        },
         {
           "site": "exo.pet",
           "url": "https://exo.pet/",
@@ -5909,9 +5974,9 @@
           "note": "Ten dated posts with titles."
         },
         {
-          "site": "linwood.neocities.org",
-          "url": "https://linwood.neocities.org/",
-          "note": "Latest blog post card with title, date, excerpt and read-more link."
+          "site": "koilwood.neocities.org",
+          "url": "https://koilwood.neocities.org/",
+          "note": "'Notes' list of three linked items to music and papers pages."
         }
       ],
       "path": "components/content/blog-post-list",
@@ -6774,6 +6839,11 @@
       "a11y": "The sign is a labelled aside with real heading text; the marker note is a polite live region and a button swaps it; the sway stops with reduced motion.",
       "seen_on": [
         {
+          "site": "devils.gay",
+          "url": "https://devils.gay/",
+          "note": "Content advisory, tech note about vanilla JS, and promise of no autoplay or flashing GIFs."
+        },
+        {
           "site": "eggramen.neocities.org",
           "url": "https://eggramen.neocities.org/",
           "note": "Beware of lingering construction sign with handwritten marker note."
@@ -6797,11 +6867,6 @@
           "site": "blamensir.neocities.org",
           "url": "https://blamensir.neocities.org/",
           "note": "Notes on screen size, aligning the window to a dotted border frame, and autoplay sound."
-        },
-        {
-          "site": "bluemoonfalls.com",
-          "url": "https://bluemoonfalls.com/",
-          "note": "Notices: JavaScript-needed note, hard-refresh tip, and a lost-media call for help."
         }
       ],
       "path": "components/content/construction-sign-marker-note",
@@ -7090,6 +7155,69 @@
       "has_preview": true
     },
     {
+      "id": "content/daily-path-streak-ledger",
+      "name": "Daily path streak ledger",
+      "category": "content",
+      "pattern": "daily-path-status",
+      "summary": "A ruled ledger page stating today's completed walk, a streak of dots, and a check-this-page note with a mark-as-seen button.",
+      "tags": [
+        "daily",
+        "streak",
+        "status",
+        "ledger",
+        "log",
+        "updates"
+      ],
+      "aesthetics": [
+        "stationery",
+        "nature",
+        "handmade"
+      ],
+      "provenance": "observed",
+      "sources": [
+        {
+          "site": "asterion.neocities.org",
+          "url": "https://asterion.neocities.org/",
+          "note": "A statement of the latest completed determined path, alongside a page to check for new uploads."
+        }
+      ],
+      "tokens": {
+        "--ik-font": "body font",
+        "--ik-hand-font": "handwritten accent font",
+        "--ik-paper": "ledger paper",
+        "--ik-ink": "text colour",
+        "--ik-line": "ruled line colour",
+        "--ik-stamp": "stamp colour",
+        "--ik-dot": "completed day colour",
+        "--ik-dot-empty": "empty day colour",
+        "--ik-flag": "link and notice colour",
+        "--ik-width": "ledger width"
+      },
+      "slots": [
+        "title and motto",
+        "date",
+        "path name",
+        "note",
+        "streak count and dots",
+        "page to check",
+        "fresh-items line"
+      ],
+      "js": true,
+      "motion": "css",
+      "a11y": "Dots are a labelled list with a title each; the notice is a status; the button hides once pressed; reduced motion removes the stamp animation.",
+      "seen_on": [],
+      "path": "components/content/daily-path-streak-ledger",
+      "files": [
+        "index.html",
+        "style.css",
+        "script.js",
+        "README.md",
+        "meta.json",
+        "preview.jpg"
+      ],
+      "has_preview": true
+    },
+    {
       "id": "content/blog-dated-posts-search",
       "name": "Dated posts with search",
       "category": "content",
@@ -7162,9 +7290,9 @@
           "note": "Ten dated posts with titles."
         },
         {
-          "site": "linwood.neocities.org",
-          "url": "https://linwood.neocities.org/",
-          "note": "Latest blog post card with title, date, excerpt and read-more link."
+          "site": "koilwood.neocities.org",
+          "url": "https://koilwood.neocities.org/",
+          "note": "'Notes' list of three linked items to music and papers pages."
         }
       ],
       "path": "components/content/blog-dated-posts-search",
@@ -7350,6 +7478,11 @@
       "a11y": "Switches are real checkboxes; calm mode and the system reduced-motion setting both stop the heading colour change, which otherwise changes once a second; a status line confirms choices; choices are remembered locally.",
       "seen_on": [
         {
+          "site": "devils.gay",
+          "url": "https://devils.gay/",
+          "note": "Content advisory, tech note about vanilla JS, and promise of no autoplay or flashing GIFs."
+        },
+        {
           "site": "eggramen.neocities.org",
           "url": "https://eggramen.neocities.org/",
           "note": "Beware of lingering construction sign with handwritten marker note."
@@ -7373,11 +7506,6 @@
           "site": "blamensir.neocities.org",
           "url": "https://blamensir.neocities.org/",
           "note": "Notes on screen size, aligning the window to a dotted border frame, and autoplay sound."
-        },
-        {
-          "site": "bluemoonfalls.com",
-          "url": "https://bluemoonfalls.com/",
-          "note": "Notices: JavaScript-needed note, hard-refresh tip, and a lost-media call for help."
         }
       ],
       "path": "components/content/double-bang-content-warning",
@@ -7847,6 +7975,11 @@
       "a11y": "Each item is a real button with aria-pressed; the note card is a polite live region; Tab reaches every item; selected items are outlined as well as lifted; with reduced motion items do not slide.",
       "seen_on": [
         {
+          "site": "gyarutobii.neocities.org",
+          "url": "https://gyarutobii.neocities.org/",
+          "note": "Bold category labels with plain-text lists."
+        },
+        {
           "site": "xiokka.neocities.org",
           "url": "https://xiokka.neocities.org/",
           "note": "Favourites lists of movies, series, music artists, games grouped by platform, and manga, each with a small image."
@@ -7913,6 +8046,11 @@
       "motion": "css",
       "a11y": "Tab pattern with arrow, Home and End keys and labelled panels; covers are decorative and each item's title is real text; hover lift disappears under reduced motion.",
       "seen_on": [
+        {
+          "site": "gyarutobii.neocities.org",
+          "url": "https://gyarutobii.neocities.org/",
+          "note": "Bold category labels with plain-text lists."
+        },
         {
           "site": "xiokka.neocities.org",
           "url": "https://xiokka.neocities.org/",
@@ -7991,6 +8129,11 @@
       "has_preview": true,
       "seen_on": [
         {
+          "site": "devils.gay",
+          "url": "https://devils.gay/",
+          "note": "Content advisory, tech note about vanilla JS, and promise of no autoplay or flashing GIFs."
+        },
+        {
           "site": "eggramen.neocities.org",
           "url": "https://eggramen.neocities.org/",
           "note": "Beware of lingering construction sign with handwritten marker note."
@@ -8014,11 +8157,6 @@
           "site": "blamensir.neocities.org",
           "url": "https://blamensir.neocities.org/",
           "note": "Notes on screen size, aligning the window to a dotted border frame, and autoplay sound."
-        },
-        {
-          "site": "bluemoonfalls.com",
-          "url": "https://bluemoonfalls.com/",
-          "note": "Notices: JavaScript-needed note, hard-refresh tip, and a lost-media call for help."
         }
       ]
     },
@@ -8323,6 +8461,16 @@
       "a11y": "Plain headings and paragraphs; the verdict is a polite live region and the screen diagram is decorative; the small size change honours reduced motion.",
       "seen_on": [
         {
+          "site": "detondev.neocities.org",
+          "url": "https://detondev.neocities.org/",
+          "note": "Short first-person greeting and note about the site's history."
+        },
+        {
+          "site": "devils.gay",
+          "url": "https://devils.gay/",
+          "note": "Welcome paragraph describing the site's purpose."
+        },
+        {
           "site": "emreed.net",
           "url": "https://emreed.net/",
           "note": "Portrait, short bio paragraph."
@@ -8341,16 +8489,6 @@
           "site": "linwood.neocities.org",
           "url": "https://linwood.neocities.org/",
           "note": "Welcome heading with 'what's going on here?' subheading and intro paragraph."
-        },
-        {
-          "site": "meyyebs.neocities.org",
-          "url": "https://meyyebs.neocities.org/",
-          "note": "Short intro stating the mood goal and promising silly fonts and pixels later, ending with a two-word tagline separated by slashes."
-        },
-        {
-          "site": "plasticdino.net",
-          "url": "https://plasticdino.net/",
-          "note": "Profile with small icon-labelled fields (name, age, pronouns, favourite music) then a bio paragraph."
         }
       ],
       "path": "components/content/first-site-welcome",
@@ -8968,6 +9106,11 @@
           "site": "bogleech.com",
           "url": "https://bogleech.com/",
           "note": "Thumbnail, bold title and one-line blurb cards for each article."
+        },
+        {
+          "site": "detondev.neocities.org",
+          "url": "https://detondev.neocities.org/",
+          "note": "Three titled fragments each with a one-line poetic caption, acting as teasers for pages."
         }
       ],
       "path": "components/content/index-cards",
@@ -9334,9 +9477,9 @@
           "note": "Ten dated posts with titles."
         },
         {
-          "site": "linwood.neocities.org",
-          "url": "https://linwood.neocities.org/",
-          "note": "Latest blog post card with title, date, excerpt and read-more link."
+          "site": "koilwood.neocities.org",
+          "url": "https://koilwood.neocities.org/",
+          "note": "'Notes' list of three linked items to music and papers pages."
         }
       ],
       "path": "components/content/blog-latest-post-card",
@@ -9847,6 +9990,11 @@
           "note": "Character-attributed greeting at the top, quote-style, as if a mascot speaks."
         },
         {
+          "site": "detondev.neocities.org",
+          "url": "https://detondev.neocities.org/",
+          "note": "Announcement saying new experimental shards will be shown for feedback, with a 'browse on desktop' request."
+        },
+        {
           "site": "faoggot.neocities.org",
           "url": "https://faoggot.neocities.org/",
           "note": "Invitation to see what a character has to say."
@@ -9998,6 +10146,57 @@
       ]
     },
     {
+      "id": "content/mobile-friendly-bracket-note",
+      "name": "Mobile-friendly bracket note",
+      "category": "content",
+      "pattern": "mobile-friendly-bracket-note",
+      "summary": "A bracketed one-line note saying the site works on phones but is a bit cooler on desktop.",
+      "tags": [
+        "note",
+        "mobile",
+        "disclaimer",
+        "header",
+        "bracket"
+      ],
+      "aesthetics": [
+        "web1",
+        "handmade",
+        "minimal"
+      ],
+      "provenance": "observed",
+      "sources": [
+        {
+          "site": "leviathren.neocities.org",
+          "url": "https://leviathren.neocities.org/",
+          "note": "A short bracketed line states the site is mobile friendly but nicer on a desktop."
+        }
+      ],
+      "tokens": {
+        "--ik-font": "note font",
+        "--ik-bg": "strip background",
+        "--ik-text": "text colour",
+        "--ik-bracket": "bracket and rule colour",
+        "--ik-accent": "emphasis colour",
+        "--ik-size": "text size"
+      },
+      "slots": [
+        "note text"
+      ],
+      "js": false,
+      "motion": "none",
+      "a11y": "Plain paragraph text; the decorative brackets are hidden from screen readers.",
+      "path": "components/content/mobile-friendly-bracket-note",
+      "files": [
+        "index.html",
+        "style.css",
+        "README.md",
+        "meta.json",
+        "preview.jpg"
+      ],
+      "has_preview": true,
+      "seen_on": []
+    },
+    {
       "id": "content/mossy-monitor-mascot",
       "name": "Mossy monitor mascot",
       "category": "content",
@@ -10059,6 +10258,11 @@
           "site": "clubnintendoarchives.neocities.org",
           "url": "https://clubnintendoarchives.neocities.org/",
           "note": "Character-attributed greeting at the top, quote-style, as if a mascot speaks."
+        },
+        {
+          "site": "detondev.neocities.org",
+          "url": "https://detondev.neocities.org/",
+          "note": "Announcement saying new experimental shards will be shown for feedback, with a 'browse on desktop' request."
         },
         {
           "site": "faoggot.neocities.org",
@@ -10214,9 +10418,9 @@
           "note": "Ten dated posts with titles."
         },
         {
-          "site": "linwood.neocities.org",
-          "url": "https://linwood.neocities.org/",
-          "note": "Latest blog post card with title, date, excerpt and read-more link."
+          "site": "koilwood.neocities.org",
+          "url": "https://koilwood.neocities.org/",
+          "note": "'Notes' list of three linked items to music and papers pages."
         }
       ],
       "path": "components/content/news-post-dated-bars",
@@ -10286,6 +10490,61 @@
       "has_preview": true
     },
     {
+      "id": "content/no-copying-notice-box",
+      "name": "No-copying notice box",
+      "category": "content",
+      "pattern": "do-not-copy-notice",
+      "summary": "A bold hazard-striped box stating no screenshots, no layout copying and no reposting, with a friendly exception.",
+      "tags": [
+        "notice",
+        "copyright",
+        "rules",
+        "warning",
+        "disclaimer"
+      ],
+      "aesthetics": [
+        "web1",
+        "handmade",
+        "maximalist"
+      ],
+      "provenance": "observed",
+      "sources": [
+        {
+          "site": "sword-of-moonlight.moe",
+          "url": "https://sword-of-moonlight.moe/",
+          "note": "An explicit notice asks visitors not to take screenshots or copy the site's layout."
+        }
+      ],
+      "tokens": {
+        "--ik-font": "font",
+        "--ik-bg": "box background",
+        "--ik-text": "text colour",
+        "--ik-border": "frame and title colour",
+        "--ik-stripe-a": "hazard stripe colour one",
+        "--ik-stripe-b": "hazard stripe colour two",
+        "--ik-no": "forbidden mark colour",
+        "--ik-yes": "allowed mark colour"
+      },
+      "slots": [
+        "title",
+        "rule list items",
+        "closing line"
+      ],
+      "js": false,
+      "motion": "none",
+      "a11y": "A labelled section with a plain list; marks are decorative and the words carry the meaning.",
+      "path": "components/content/no-copying-notice-box",
+      "files": [
+        "index.html",
+        "style.css",
+        "README.md",
+        "meta.json",
+        "preview.jpg"
+      ],
+      "has_preview": true,
+      "seen_on": []
+    },
+    {
       "id": "content/notice-warning-boxes",
       "name": "Notice and warning boxes",
       "category": "content",
@@ -10328,6 +10587,11 @@
       "a11y": "Each box is a note landmark; the content note hides its details inside a native details element; the close button has an aria-label and flips to a 'show again' label.",
       "seen_on": [
         {
+          "site": "devils.gay",
+          "url": "https://devils.gay/",
+          "note": "Content advisory, tech note about vanilla JS, and promise of no autoplay or flashing GIFs."
+        },
+        {
           "site": "eggramen.neocities.org",
           "url": "https://eggramen.neocities.org/",
           "note": "Beware of lingering construction sign with handwritten marker note."
@@ -10351,11 +10615,6 @@
           "site": "blamensir.neocities.org",
           "url": "https://blamensir.neocities.org/",
           "note": "Notes on screen size, aligning the window to a dotted border frame, and autoplay sound."
-        },
-        {
-          "site": "bluemoonfalls.com",
-          "url": "https://bluemoonfalls.com/",
-          "note": "Notices: JavaScript-needed note, hard-refresh tip, and a lost-media call for help."
         }
       ],
       "path": "components/content/notice-warning-boxes",
@@ -11119,9 +11378,9 @@
           "note": "Ten dated posts with titles."
         },
         {
-          "site": "linwood.neocities.org",
-          "url": "https://linwood.neocities.org/",
-          "note": "Latest blog post card with title, date, excerpt and read-more link."
+          "site": "koilwood.neocities.org",
+          "url": "https://koilwood.neocities.org/",
+          "note": "'Notes' list of three linked items to music and papers pages."
         }
       ],
       "path": "components/content/edit-note-post-list",
@@ -11351,6 +11610,16 @@
       "a11y": "Facts are a real description list, pixel icons are decorative and hidden from screen readers, text is high contrast.",
       "seen_on": [
         {
+          "site": "detondev.neocities.org",
+          "url": "https://detondev.neocities.org/",
+          "note": "Short first-person greeting and note about the site's history."
+        },
+        {
+          "site": "devils.gay",
+          "url": "https://devils.gay/",
+          "note": "Welcome paragraph describing the site's purpose."
+        },
+        {
           "site": "emreed.net",
           "url": "https://emreed.net/",
           "note": "Portrait, short bio paragraph."
@@ -11369,16 +11638,6 @@
           "site": "linwood.neocities.org",
           "url": "https://linwood.neocities.org/",
           "note": "Welcome heading with 'what's going on here?' subheading and intro paragraph."
-        },
-        {
-          "site": "meyyebs.neocities.org",
-          "url": "https://meyyebs.neocities.org/",
-          "note": "Short intro stating the mood goal and promising silly fonts and pixels later, ending with a two-word tagline separated by slashes."
-        },
-        {
-          "site": "plasticdino.net",
-          "url": "https://plasticdino.net/",
-          "note": "Profile with small icon-labelled fields (name, age, pronouns, favourite music) then a bio paragraph."
         }
       ],
       "path": "components/content/profile-card-icon-fields",
@@ -12599,6 +12858,131 @@
       ],
       "has_preview": true,
       "seen_on": []
+    },
+    {
+      "id": "content/teaser-fragment-cards",
+      "name": "Teaser fragment cards",
+      "category": "content",
+      "pattern": "index-cards",
+      "summary": "Three ruled index cards, each with a title and a one-line poetic caption that teases a page.",
+      "tags": [
+        "cards",
+        "teaser",
+        "poetry",
+        "index",
+        "links"
+      ],
+      "aesthetics": [
+        "stationery",
+        "handmade",
+        "minimal"
+      ],
+      "provenance": "observed",
+      "sources": [
+        {
+          "site": "detondev.neocities.org",
+          "url": "https://detondev.neocities.org/",
+          "note": "Three titled fragments, each with a short poetic line, tease the pages behind them."
+        }
+      ],
+      "tokens": {
+        "--ik-font": "font",
+        "--ik-card-bg": "card paper colour",
+        "--ik-ink": "text colour",
+        "--ik-accent": "top edge and number colour",
+        "--ik-line": "ruled line colour",
+        "--ik-hover": "hover paper colour"
+      },
+      "slots": [
+        "card number",
+        "card title",
+        "caption",
+        "link target"
+      ],
+      "js": false,
+      "motion": "none",
+      "a11y": "Each card is one link containing its title and caption; focus shows a thick outline.",
+      "path": "components/content/teaser-fragment-cards",
+      "files": [
+        "index.html",
+        "style.css",
+        "README.md",
+        "meta.json",
+        "preview.jpg"
+      ],
+      "has_preview": true,
+      "seen_on": [
+        {
+          "site": "bogleech.com",
+          "url": "https://bogleech.com/",
+          "note": "Thumbnail, bold title and one-line blurb cards for each article."
+        },
+        {
+          "site": "detondev.neocities.org",
+          "url": "https://detondev.neocities.org/",
+          "note": "Three titled fragments each with a one-line poetic caption, acting as teasers for pages."
+        }
+      ]
+    },
+    {
+      "id": "content/teaser-shards-fragments",
+      "name": "Teaser shards fragments",
+      "category": "content",
+      "pattern": "teaser-shards-preview",
+      "summary": "Small named shard cards that blur a sneak peek of an unreleased site until poked, with a count of opened pieces.",
+      "tags": [
+        "teaser",
+        "preview",
+        "coming-soon",
+        "cards",
+        "reveal",
+        "redesign"
+      ],
+      "aesthetics": [
+        "dreamcore",
+        "gothic",
+        "handmade"
+      ],
+      "provenance": "observed",
+      "sources": [
+        {
+          "site": "detondev.neocities.org",
+          "url": "https://detondev.neocities.org/",
+          "note": "Pieces of an unreleased site were shown early as small named fragments before it replaced the main site."
+        }
+      ],
+      "tokens": {
+        "--ik-font": "body font",
+        "--ik-head-font": "heading font",
+        "--ik-bg": "panel background",
+        "--ik-ink": "text colour",
+        "--ik-dim": "secondary text",
+        "--ik-shard": "closed shard colour",
+        "--ik-shard-open": "opened shard colour",
+        "--ik-shard-open-ink": "opened shard text",
+        "--ik-glow": "accent colour",
+        "--ik-width": "panel width"
+      },
+      "slots": [
+        "kicker",
+        "site name",
+        "shards (name + peek text)",
+        "launch line"
+      ],
+      "js": true,
+      "motion": "css",
+      "a11y": "Each shard is a button with aria-expanded; hidden text is only blurred so it stays readable to screen readers; reduced motion stops the drift and the blur transition.",
+      "seen_on": [],
+      "path": "components/content/teaser-shards-fragments",
+      "files": [
+        "index.html",
+        "style.css",
+        "script.js",
+        "README.md",
+        "meta.json",
+        "preview.jpg"
+      ],
+      "has_preview": true
     },
     {
       "id": "content/terminal-control-lines-epoch",
@@ -13921,6 +14305,11 @@
       "a11y": "A real table with headers and caption that stacks under 560px; live results use polite regions; dim toggle exposes aria-pressed; the progress and fade are removed under reduced motion.",
       "seen_on": [
         {
+          "site": "devils.gay",
+          "url": "https://devils.gay/",
+          "note": "Content advisory, tech note about vanilla JS, and promise of no autoplay or flashing GIFs."
+        },
+        {
           "site": "eggramen.neocities.org",
           "url": "https://eggramen.neocities.org/",
           "note": "Beware of lingering construction sign with handwritten marker note."
@@ -13944,11 +14333,6 @@
           "site": "blamensir.neocities.org",
           "url": "https://blamensir.neocities.org/",
           "note": "Notes on screen size, aligning the window to a dotted border frame, and autoplay sound."
-        },
-        {
-          "site": "bluemoonfalls.com",
-          "url": "https://bluemoonfalls.com/",
-          "note": "Notices: JavaScript-needed note, hard-refresh tip, and a lost-media call for help."
         }
       ],
       "path": "components/content/viewing-caveats-spec-sheet",
@@ -14021,6 +14405,11 @@
           "site": "clubnintendoarchives.neocities.org",
           "url": "https://clubnintendoarchives.neocities.org/",
           "note": "Character-attributed greeting at the top, quote-style, as if a mascot speaks."
+        },
+        {
+          "site": "detondev.neocities.org",
+          "url": "https://detondev.neocities.org/",
+          "note": "Announcement saying new experimental shards will be shown for feedback, with a 'browse on desktop' request."
         },
         {
           "site": "faoggot.neocities.org",
@@ -14155,6 +14544,11 @@
           "site": "clubnintendoarchives.neocities.org",
           "url": "https://clubnintendoarchives.neocities.org/",
           "note": "Character-attributed greeting at the top, quote-style, as if a mascot speaks."
+        },
+        {
+          "site": "detondev.neocities.org",
+          "url": "https://detondev.neocities.org/",
+          "note": "Announcement saying new experimental shards will be shown for feedback, with a 'browse on desktop' request."
         },
         {
           "site": "faoggot.neocities.org",
@@ -14404,6 +14798,16 @@
       "a11y": "Fandoms are a proper tab list with arrow-key support; the seal is decorative and hidden; the slow spin stops under reduced motion.",
       "seen_on": [
         {
+          "site": "detondev.neocities.org",
+          "url": "https://detondev.neocities.org/",
+          "note": "Short first-person greeting and note about the site's history."
+        },
+        {
+          "site": "devils.gay",
+          "url": "https://devils.gay/",
+          "note": "Welcome paragraph describing the site's purpose."
+        },
+        {
           "site": "emreed.net",
           "url": "https://emreed.net/",
           "note": "Portrait, short bio paragraph."
@@ -14422,16 +14826,6 @@
           "site": "linwood.neocities.org",
           "url": "https://linwood.neocities.org/",
           "note": "Welcome heading with 'what's going on here?' subheading and intro paragraph."
-        },
-        {
-          "site": "meyyebs.neocities.org",
-          "url": "https://meyyebs.neocities.org/",
-          "note": "Short intro stating the mood goal and promising silly fonts and pixels later, ending with a two-word tagline separated by slashes."
-        },
-        {
-          "site": "plasticdino.net",
-          "url": "https://plasticdino.net/",
-          "note": "Profile with small icon-labelled fields (name, age, pronouns, favourite music) then a bio paragraph."
         }
       ],
       "path": "components/content/welcome-est-year-card",
@@ -14494,6 +14888,16 @@
       "a11y": "Buttons are a labelled group with aria-pressed; the intro is a polite live region; the flower is decorative and stops spinning with reduced motion.",
       "seen_on": [
         {
+          "site": "detondev.neocities.org",
+          "url": "https://detondev.neocities.org/",
+          "note": "Short first-person greeting and note about the site's history."
+        },
+        {
+          "site": "devils.gay",
+          "url": "https://devils.gay/",
+          "note": "Welcome paragraph describing the site's purpose."
+        },
+        {
           "site": "emreed.net",
           "url": "https://emreed.net/",
           "note": "Portrait, short bio paragraph."
@@ -14512,16 +14916,6 @@
           "site": "linwood.neocities.org",
           "url": "https://linwood.neocities.org/",
           "note": "Welcome heading with 'what's going on here?' subheading and intro paragraph."
-        },
-        {
-          "site": "meyyebs.neocities.org",
-          "url": "https://meyyebs.neocities.org/",
-          "note": "Short intro stating the mood goal and promising silly fonts and pixels later, ending with a two-word tagline separated by slashes."
-        },
-        {
-          "site": "plasticdino.net",
-          "url": "https://plasticdino.net/",
-          "note": "Profile with small icon-labelled fields (name, age, pronouns, favourite music) then a bio paragraph."
         }
       ],
       "path": "components/content/welcome-whats-going-on",
@@ -14822,14 +15216,14 @@
           "note": "Three 88x31 buttons."
         },
         {
+          "site": "camo93.neocities.org",
+          "url": "https://camo93.neocities.org/",
+          "note": "Footer row of small image buttons (Neocities, editor, solidarity banner, gallery button)."
+        },
+        {
           "site": "dreamy.neocities.org",
           "url": "https://dreamy.neocities.org/",
           "note": "Three animated banners linking to separate projects."
-        },
-        {
-          "site": "feelingmachine.moe",
-          "url": "https://feelingmachine.moe/",
-          "note": "Two footer button gifs."
         }
       ],
       "path": "components/decorations/buttons-88x31-set",
@@ -15245,6 +15639,11 @@
           "note": "Technical notice listing autoplay audio, iframes, JavaScript, no ads, min 900px width, Firefox recommended, not for young children."
         },
         {
+          "site": "bondiaries.neocities.org",
+          "url": "https://bondiaries.neocities.org/",
+          "note": "Two small header buttons linking to outside causes."
+        },
+        {
           "site": "bugkisser.neocities.org",
           "url": "https://bugkisser.neocities.org/",
           "note": "Mobile-unfriendly and resolution notice."
@@ -15258,11 +15657,6 @@
           "site": "cloudcover.neocities.org",
           "url": "https://cloudcover.neocities.org/",
           "note": "Note on the design resolution (1920x1080) and recommending landscape view."
-        },
-        {
-          "site": "displayman.neocities.org",
-          "url": "https://displayman.neocities.org/",
-          "note": "Best-viewed-in banners for two old browsers with a resolution note."
         }
       ],
       "path": "components/decorations/badge-best-viewed",
@@ -15345,6 +15739,11 @@
           "note": "Technical notice listing autoplay audio, iframes, JavaScript, no ads, min 900px width, Firefox recommended, not for young children."
         },
         {
+          "site": "bondiaries.neocities.org",
+          "url": "https://bondiaries.neocities.org/",
+          "note": "Two small header buttons linking to outside causes."
+        },
+        {
           "site": "bugkisser.neocities.org",
           "url": "https://bugkisser.neocities.org/",
           "note": "Mobile-unfriendly and resolution notice."
@@ -15358,11 +15757,6 @@
           "site": "cloudcover.neocities.org",
           "url": "https://cloudcover.neocities.org/",
           "note": "Note on the design resolution (1920x1080) and recommending landscape view."
-        },
-        {
-          "site": "displayman.neocities.org",
-          "url": "https://displayman.neocities.org/",
-          "note": "Best-viewed-in banners for two old browsers with a resolution note."
         }
       ]
     },
@@ -15718,14 +16112,14 @@
           "note": "Three 88x31 buttons."
         },
         {
+          "site": "camo93.neocities.org",
+          "url": "https://camo93.neocities.org/",
+          "note": "Footer row of small image buttons (Neocities, editor, solidarity banner, gallery button)."
+        },
+        {
           "site": "dreamy.neocities.org",
           "url": "https://dreamy.neocities.org/",
           "note": "Three animated banners linking to separate projects."
-        },
-        {
-          "site": "feelingmachine.moe",
-          "url": "https://feelingmachine.moe/",
-          "note": "Two footer button gifs."
         }
       ]
     },
@@ -16533,14 +16927,14 @@
           "note": "Three 88x31 buttons."
         },
         {
+          "site": "camo93.neocities.org",
+          "url": "https://camo93.neocities.org/",
+          "note": "Footer row of small image buttons (Neocities, editor, solidarity banner, gallery button)."
+        },
+        {
           "site": "dreamy.neocities.org",
           "url": "https://dreamy.neocities.org/",
           "note": "Three animated banners linking to separate projects."
-        },
-        {
-          "site": "feelingmachine.moe",
-          "url": "https://feelingmachine.moe/",
-          "note": "Two footer button gifs."
         }
       ]
     },
@@ -17008,6 +17402,11 @@
           "site": "horrorgifs.neocities.org",
           "url": "https://horrorgifs.neocities.org/",
           "note": "Free downloadable horror dividers and backgrounds."
+        },
+        {
+          "site": "wygolvillage.neocities.org",
+          "url": "https://wygolvillage.neocities.org/",
+          "note": "Repeating rose and bat dividers, chains, torches, swords, skulls."
         }
       ],
       "path": "components/decorations/divider-gothic-set",
@@ -17587,6 +17986,11 @@
           "note": "Technical notice listing autoplay audio, iframes, JavaScript, no ads, min 900px width, Firefox recommended, not for young children."
         },
         {
+          "site": "bondiaries.neocities.org",
+          "url": "https://bondiaries.neocities.org/",
+          "note": "Two small header buttons linking to outside causes."
+        },
+        {
           "site": "bugkisser.neocities.org",
           "url": "https://bugkisser.neocities.org/",
           "note": "Mobile-unfriendly and resolution notice."
@@ -17600,11 +18004,6 @@
           "site": "cloudcover.neocities.org",
           "url": "https://cloudcover.neocities.org/",
           "note": "Note on the design resolution (1920x1080) and recommending landscape view."
-        },
-        {
-          "site": "displayman.neocities.org",
-          "url": "https://displayman.neocities.org/",
-          "note": "Best-viewed-in banners for two old browsers with a resolution note."
         }
       ],
       "path": "components/decorations/ingredients-label-notice",
@@ -17729,6 +18128,16 @@
           "site": "starry-knight.neocities.org",
           "url": "https://starry-knight.neocities.org/",
           "note": "Three lily-of-the-valley divider graphics."
+        },
+        {
+          "site": "braigwen.neocities.org",
+          "url": "https://braigwen.neocities.org/",
+          "note": "Blue floral GIF dividers top and bottom."
+        },
+        {
+          "site": "gyarutobii.neocities.org",
+          "url": "https://gyarutobii.neocities.org/",
+          "note": "Pink rose divider flanking the tagline."
         }
       ],
       "path": "components/decorations/lace-butterfly-dividers",
@@ -17788,6 +18197,16 @@
           "site": "starry-knight.neocities.org",
           "url": "https://starry-knight.neocities.org/",
           "note": "Three lily-of-the-valley divider graphics."
+        },
+        {
+          "site": "braigwen.neocities.org",
+          "url": "https://braigwen.neocities.org/",
+          "note": "Blue floral GIF dividers top and bottom."
+        },
+        {
+          "site": "gyarutobii.neocities.org",
+          "url": "https://gyarutobii.neocities.org/",
+          "note": "Pink rose divider flanking the tagline."
         }
       ],
       "path": "components/decorations/divider-lace-ribbon",
@@ -17866,6 +18285,16 @@
           "site": "starry-knight.neocities.org",
           "url": "https://starry-knight.neocities.org/",
           "note": "Three lily-of-the-valley divider graphics."
+        },
+        {
+          "site": "braigwen.neocities.org",
+          "url": "https://braigwen.neocities.org/",
+          "note": "Blue floral GIF dividers top and bottom."
+        },
+        {
+          "site": "gyarutobii.neocities.org",
+          "url": "https://gyarutobii.neocities.org/",
+          "note": "Pink rose divider flanking the tagline."
         }
       ]
     },
@@ -17952,14 +18381,14 @@
           "note": "Three 88x31 buttons."
         },
         {
+          "site": "camo93.neocities.org",
+          "url": "https://camo93.neocities.org/",
+          "note": "Footer row of small image buttons (Neocities, editor, solidarity banner, gallery button)."
+        },
+        {
           "site": "dreamy.neocities.org",
           "url": "https://dreamy.neocities.org/",
           "note": "Three animated banners linking to separate projects."
-        },
-        {
-          "site": "feelingmachine.moe",
-          "url": "https://feelingmachine.moe/",
-          "note": "Two footer button gifs."
         }
       ]
     },
@@ -18036,14 +18465,14 @@
           "note": "Three 88x31 buttons."
         },
         {
+          "site": "camo93.neocities.org",
+          "url": "https://camo93.neocities.org/",
+          "note": "Footer row of small image buttons (Neocities, editor, solidarity banner, gallery button)."
+        },
+        {
           "site": "dreamy.neocities.org",
           "url": "https://dreamy.neocities.org/",
           "note": "Three animated banners linking to separate projects."
-        },
-        {
-          "site": "feelingmachine.moe",
-          "url": "https://feelingmachine.moe/",
-          "note": "Two footer button gifs."
         }
       ],
       "path": "components/decorations/linkback-button-box",
@@ -18183,6 +18612,11 @@
           "note": "Technical notice listing autoplay audio, iframes, JavaScript, no ads, min 900px width, Firefox recommended, not for young children."
         },
         {
+          "site": "bondiaries.neocities.org",
+          "url": "https://bondiaries.neocities.org/",
+          "note": "Two small header buttons linking to outside causes."
+        },
+        {
           "site": "bugkisser.neocities.org",
           "url": "https://bugkisser.neocities.org/",
           "note": "Mobile-unfriendly and resolution notice."
@@ -18196,11 +18630,6 @@
           "site": "cloudcover.neocities.org",
           "url": "https://cloudcover.neocities.org/",
           "note": "Note on the design resolution (1920x1080) and recommending landscape view."
-        },
-        {
-          "site": "displayman.neocities.org",
-          "url": "https://displayman.neocities.org/",
-          "note": "Best-viewed-in banners for two old browsers with a resolution note."
         }
       ],
       "path": "components/decorations/old-browser-banners",
@@ -18281,6 +18710,11 @@
           "note": "Technical notice listing autoplay audio, iframes, JavaScript, no ads, min 900px width, Firefox recommended, not for young children."
         },
         {
+          "site": "bondiaries.neocities.org",
+          "url": "https://bondiaries.neocities.org/",
+          "note": "Two small header buttons linking to outside causes."
+        },
+        {
           "site": "bugkisser.neocities.org",
           "url": "https://bugkisser.neocities.org/",
           "note": "Mobile-unfriendly and resolution notice."
@@ -18294,11 +18728,6 @@
           "site": "cloudcover.neocities.org",
           "url": "https://cloudcover.neocities.org/",
           "note": "Note on the design resolution (1920x1080) and recommending landscape view."
-        },
-        {
-          "site": "displayman.neocities.org",
-          "url": "https://displayman.neocities.org/",
-          "note": "Best-viewed-in banners for two old browsers with a resolution note."
         }
       ]
     },
@@ -18939,6 +19368,11 @@
           "site": "cloverbell.neocities.org",
           "url": "https://cloverbell.neocities.org/",
           "note": "Small pixel icons and picofday image."
+        },
+        {
+          "site": "gyarutobii.neocities.org",
+          "url": "https://gyarutobii.neocities.org/",
+          "note": "Row of twelve identical decorative images as header trim."
         },
         {
           "site": "xiokka.neocities.org",
@@ -22889,6 +23323,11 @@
           "site": "corruptedunicorn.neocities.org",
           "url": "https://corruptedunicorn.neocities.org/",
           "note": "Neko cat that chases the pointer, linked from the heading."
+        },
+        {
+          "site": "wygolvillage.neocities.org",
+          "url": "https://wygolvillage.neocities.org/",
+          "note": "Neko heading linking to the webneko cat."
         }
       ],
       "path": "components/interactions/cursor-pet-follower",
@@ -25623,14 +26062,14 @@
           "note": "Plain text nav at bottom to blog, crafts, diary, scans, profile, wardrobe, itacore, links, updates."
         },
         {
+          "site": "koilwood.neocities.org",
+          "url": "https://koilwood.neocities.org/",
+          "note": "Heading '† archive' above link rows, framing the site as an archive."
+        },
+        {
           "site": "mism4tchedsocks.neocities.org",
           "url": "https://mism4tchedsocks.neocities.org/",
           "note": "Map link at top and bottom."
-        },
-        {
-          "site": "pixelglade.neocities.org",
-          "url": "https://pixelglade.neocities.org/",
-          "note": "Text lists sections like freebies, resources, favourites and sitemap."
         }
       ],
       "path": "components/layouts/craft-room-footer-text-nav",
@@ -26314,14 +26753,14 @@
           "note": "Plain text nav at bottom to blog, crafts, diary, scans, profile, wardrobe, itacore, links, updates."
         },
         {
+          "site": "koilwood.neocities.org",
+          "url": "https://koilwood.neocities.org/",
+          "note": "Heading '† archive' above link rows, framing the site as an archive."
+        },
+        {
           "site": "mism4tchedsocks.neocities.org",
           "url": "https://mism4tchedsocks.neocities.org/",
           "note": "Map link at top and bottom."
-        },
-        {
-          "site": "pixelglade.neocities.org",
-          "url": "https://pixelglade.neocities.org/",
-          "note": "Text lists sections like freebies, resources, favourites and sitemap."
         }
       ],
       "path": "components/layouts/freebies-resources-text-lists",
@@ -26675,7 +27114,7 @@
       "name": "Guestbook moved note",
       "category": "layouts",
       "pattern": "redirect-stub-page",
-      "summary": "A leather guestbook cover with a taped sticky note saying the guestbook has moved, a stepped loading bar and one link to the new page.",
+      "summary": "A leather guestbook cover with a taped sticky note saying the guestbook has moved, a stepped loading bar and one link, beside an ink pot and a torn slip of the last entries signed in the old book.",
       "tags": [
         "redirect",
         "guestbook",
@@ -26713,7 +27152,8 @@
         "book title",
         "note heading",
         "note text",
-        "link text and target"
+        "link text and target",
+        "last entries slip"
       ],
       "js": false,
       "motion": "css",
@@ -26926,7 +27366,7 @@
       ],
       "js": true,
       "motion": "css",
-      "a11y": "Year buttons are a proper tablist with arrow-key movement and aria-selected; the preview pictures are decorative; the fade is removed with reduced motion.",
+      "a11y": "Year buttons are a proper tablist with arrow-key movement and aria-selected; the preview pictures are decorative; the fade and the 2025 cursor blink stop with reduced motion.",
       "seen_on": [],
       "path": "components/layouts/homepage-year-archive",
       "files": [
@@ -27540,14 +27980,14 @@
           "note": "Plain text nav at bottom to blog, crafts, diary, scans, profile, wardrobe, itacore, links, updates."
         },
         {
+          "site": "koilwood.neocities.org",
+          "url": "https://koilwood.neocities.org/",
+          "note": "Heading '† archive' above link rows, framing the site as an archive."
+        },
+        {
           "site": "mism4tchedsocks.neocities.org",
           "url": "https://mism4tchedsocks.neocities.org/",
           "note": "Map link at top and bottom."
-        },
-        {
-          "site": "pixelglade.neocities.org",
-          "url": "https://pixelglade.neocities.org/",
-          "note": "Text lists sections like freebies, resources, favourites and sitemap."
         }
       ],
       "path": "components/layouts/new-badge-sitemap",
@@ -27915,14 +28355,14 @@
           "note": "Plain text nav at bottom to blog, crafts, diary, scans, profile, wardrobe, itacore, links, updates."
         },
         {
+          "site": "koilwood.neocities.org",
+          "url": "https://koilwood.neocities.org/",
+          "note": "Heading '† archive' above link rows, framing the site as an archive."
+        },
+        {
           "site": "mism4tchedsocks.neocities.org",
           "url": "https://mism4tchedsocks.neocities.org/",
           "note": "Map link at top and bottom."
-        },
-        {
-          "site": "pixelglade.neocities.org",
-          "url": "https://pixelglade.neocities.org/",
-          "note": "Text lists sections like freebies, resources, favourites and sitemap."
         }
       ],
       "path": "components/layouts/pages-in-progress-board",
@@ -28037,6 +28477,60 @@
         "index.html",
         "style.css",
         "script.js",
+        "README.md",
+        "meta.json",
+        "preview.jpg"
+      ],
+      "has_preview": true
+    },
+    {
+      "id": "layouts/pixel-faces-doorway",
+      "name": "Pixel faces doorway",
+      "category": "layouts",
+      "pattern": "image-only-doorway",
+      "summary": "A near-empty doorway page whose only link is a row of bobbing pixel-art heads that leads to the real home page.",
+      "tags": [
+        "doorway",
+        "splash",
+        "pixel",
+        "image-link",
+        "intro"
+      ],
+      "aesthetics": [
+        "pixel",
+        "handmade",
+        "minimal"
+      ],
+      "provenance": "observed",
+      "sources": [
+        {
+          "site": "mental-labour.neocities.org",
+          "url": "https://mental-labour.neocities.org/",
+          "note": "The entry page offers one picture of pixel heads as its only link to the real home page."
+        }
+      ],
+      "tokens": {
+        "--ik-bg": "page background",
+        "--ik-ink": "text and outlines",
+        "--ik-accent": "hover and hint colour",
+        "--ik-face-size": "head size",
+        "--ik-gap": "gap between heads",
+        "--ik-font": "font"
+      },
+      "slots": [
+        "aria-label",
+        "hint text",
+        "footer line",
+        "link href"
+      ],
+      "js": false,
+      "motion": "css",
+      "a11y": "The whole picture is one link with an aria-label describing the destination; focus outline visible; reduced motion stops the bobbing.",
+      "seen_on": [],
+      "path": "components/layouts/pixel-faces-doorway",
+      "files": [
+        "index.html",
+        "style.css",
         "README.md",
         "meta.json",
         "preview.jpg"
@@ -28559,6 +29053,11 @@
           "site": "combatbaby.neocities.org",
           "url": "https://combatbaby.neocities.org/",
           "note": "Centred table layout with partner sites in a small table."
+        },
+        {
+          "site": "mental-labour.neocities.org",
+          "url": "https://mental-labour.neocities.org/",
+          "note": "Table of three rows each holding a single centred image."
         },
         {
           "site": "nuthead.neocities.org",
@@ -29099,14 +29598,14 @@
           "note": "Plain text nav at bottom to blog, crafts, diary, scans, profile, wardrobe, itacore, links, updates."
         },
         {
+          "site": "koilwood.neocities.org",
+          "url": "https://koilwood.neocities.org/",
+          "note": "Heading '† archive' above link rows, framing the site as an archive."
+        },
+        {
           "site": "mism4tchedsocks.neocities.org",
           "url": "https://mism4tchedsocks.neocities.org/",
           "note": "Map link at top and bottom."
-        },
-        {
-          "site": "pixelglade.neocities.org",
-          "url": "https://pixelglade.neocities.org/",
-          "note": "Text lists sections like freebies, resources, favourites and sitemap."
         }
       ],
       "path": "components/layouts/sitemap-page",
@@ -30051,6 +30550,11 @@
           "site": "combatbaby.neocities.org",
           "url": "https://combatbaby.neocities.org/",
           "note": "Centred table layout with partner sites in a small table."
+        },
+        {
+          "site": "mental-labour.neocities.org",
+          "url": "https://mental-labour.neocities.org/",
+          "note": "Table of three rows each holding a single centred image."
         },
         {
           "site": "nuthead.neocities.org",
@@ -35666,6 +36170,11 @@
           "note": "Six unlabelled icon links to about, a cafe, planetarium, beach and a todo page."
         },
         {
+          "site": "wygolvillage.neocities.org",
+          "url": "https://wygolvillage.neocities.org/",
+          "note": "Eleven image buttons: about, blog, arcade, gallery, library, menagerie, shrines, picture palace, links, misc, contact; themed village names."
+        },
+        {
           "site": "aliceinavocadoland.neocities.org",
           "url": "https://aliceinavocadoland.neocities.org/",
           "note": "Three framed picture buttons with captions: a computer for entry, a music player for a music blog, and leaves for about me."
@@ -35674,11 +36183,6 @@
           "site": "blackmagegaming.com",
           "url": "https://blackmagegaming.com/",
           "note": "Nine icon buttons: checklist, about, guestbook, frogs, games, blog, updates, goodies, links."
-        },
-        {
-          "site": "cinni.net",
-          "url": "https://cinni.net/",
-          "note": "Nav list of about 29 items each preceded by a small pixel icon."
         }
       ],
       "path": "components/navigation/animated-icon-sidebar-list",
@@ -36386,6 +36890,11 @@
           "note": "No nav bar; one plain row of text links at the bottom for about, resources, journal, media logs, links and projects."
         },
         {
+          "site": "camo93.neocities.org",
+          "url": "https://camo93.neocities.org/",
+          "note": "Block headed 'navigation' with links to home, gallery, webmaster, blog and links."
+        },
+        {
           "site": "marea.net.ar",
           "url": "https://marea.net.ar/",
           "note": "Credits link and obfuscated contact line."
@@ -36399,11 +36908,6 @@
           "site": "ohmi.art",
           "url": "https://ohmi.art/",
           "note": "Slash-separated text nav: Home, Commissions, Characters, Gallery, Support."
-        },
-        {
-          "site": "pixelsafari.neocities.org",
-          "url": "https://pixelsafari.neocities.org/",
-          "note": "Bold footer repeating nav links separated by hyphens."
         }
       ],
       "path": "components/navigation/dagger-footer-strip",
@@ -36809,6 +37313,11 @@
           "note": "Six unlabelled icon links to about, a cafe, planetarium, beach and a todo page."
         },
         {
+          "site": "wygolvillage.neocities.org",
+          "url": "https://wygolvillage.neocities.org/",
+          "note": "Eleven image buttons: about, blog, arcade, gallery, library, menagerie, shrines, picture palace, links, misc, contact; themed village names."
+        },
+        {
           "site": "aliceinavocadoland.neocities.org",
           "url": "https://aliceinavocadoland.neocities.org/",
           "note": "Three framed picture buttons with captions: a computer for entry, a music player for a music blog, and leaves for about me."
@@ -36817,11 +37326,6 @@
           "site": "blackmagegaming.com",
           "url": "https://blackmagegaming.com/",
           "note": "Nine icon buttons: checklist, about, guestbook, frogs, games, blog, updates, goodies, links."
-        },
-        {
-          "site": "cinni.net",
-          "url": "https://cinni.net/",
-          "note": "Nav list of about 29 items each preceded by a small pixel icon."
         }
       ],
       "path": "components/navigation/eleven-button-88x31-nav",
@@ -36833,6 +37337,62 @@
         "preview.jpg"
       ],
       "has_preview": true
+    },
+    {
+      "id": "navigation/enter-or-shortcut-fork",
+      "name": "Enter-or-shortcut fork",
+      "category": "navigation",
+      "pattern": "two-path-entry",
+      "summary": "A splash-page choice between a big ENTER button for the full tour and a small shortcut link straight to the point.",
+      "tags": [
+        "splash",
+        "entry",
+        "enter",
+        "shortcut",
+        "landing"
+      ],
+      "aesthetics": [
+        "web1",
+        "handmade",
+        "maximalist"
+      ],
+      "provenance": "observed",
+      "sources": [
+        {
+          "site": "bondiaries.neocities.org",
+          "url": "https://bondiaries.neocities.org/",
+          "note": "A splash offers a big ENTER button against a cheeky shortcut link for visitors who want the quick route."
+        }
+      ],
+      "tokens": {
+        "--ik-font": "font",
+        "--ik-bg": "card background",
+        "--ik-text": "text colour",
+        "--ik-main": "ENTER button colour",
+        "--ik-main-text": "ENTER button text",
+        "--ik-quiet": "shortcut button colour",
+        "--ik-line": "border and shadow colour"
+      },
+      "slots": [
+        "kicker",
+        "title",
+        "both path labels and hints",
+        "footer joke",
+        "link targets"
+      ],
+      "js": false,
+      "motion": "none",
+      "a11y": "A labelled nav with two real links; the current choice is marked with aria-current and a doubled outline; focus is a thick outline.",
+      "path": "components/navigation/enter-or-shortcut-fork",
+      "files": [
+        "index.html",
+        "style.css",
+        "README.md",
+        "meta.json",
+        "preview.jpg"
+      ],
+      "has_preview": true,
+      "seen_on": []
     },
     {
       "id": "navigation/eye-separated-link-row",
@@ -37084,6 +37644,11 @@
           "note": "No nav bar; one plain row of text links at the bottom for about, resources, journal, media logs, links and projects."
         },
         {
+          "site": "camo93.neocities.org",
+          "url": "https://camo93.neocities.org/",
+          "note": "Block headed 'navigation' with links to home, gallery, webmaster, blog and links."
+        },
+        {
           "site": "marea.net.ar",
           "url": "https://marea.net.ar/",
           "note": "Credits link and obfuscated contact line."
@@ -37097,11 +37662,6 @@
           "site": "ohmi.art",
           "url": "https://ohmi.art/",
           "note": "Slash-separated text nav: Home, Commissions, Characters, Gallery, Support."
-        },
-        {
-          "site": "pixelsafari.neocities.org",
-          "url": "https://pixelsafari.neocities.org/",
-          "note": "Bold footer repeating nav links separated by hyphens."
         }
       ],
       "path": "components/navigation/footer-link-bar",
@@ -37248,6 +37808,11 @@
           "note": "Six unlabelled icon links to about, a cafe, planetarium, beach and a todo page."
         },
         {
+          "site": "wygolvillage.neocities.org",
+          "url": "https://wygolvillage.neocities.org/",
+          "note": "Eleven image buttons: about, blog, arcade, gallery, library, menagerie, shrines, picture palace, links, misc, contact; themed village names."
+        },
+        {
           "site": "aliceinavocadoland.neocities.org",
           "url": "https://aliceinavocadoland.neocities.org/",
           "note": "Three framed picture buttons with captions: a computer for entry, a music player for a music blog, and leaves for about me."
@@ -37256,11 +37821,6 @@
           "site": "blackmagegaming.com",
           "url": "https://blackmagegaming.com/",
           "note": "Nine icon buttons: checklist, about, guestbook, frogs, games, blog, updates, goodies, links."
-        },
-        {
-          "site": "cinni.net",
-          "url": "https://cinni.net/",
-          "note": "Nav list of about 29 items each preceded by a small pixel icon."
         }
       ],
       "path": "components/navigation/framed-picture-buttons",
@@ -37551,6 +38111,11 @@
           "note": "Six unlabelled icon links to about, a cafe, planetarium, beach and a todo page."
         },
         {
+          "site": "wygolvillage.neocities.org",
+          "url": "https://wygolvillage.neocities.org/",
+          "note": "Eleven image buttons: about, blog, arcade, gallery, library, menagerie, shrines, picture palace, links, misc, contact; themed village names."
+        },
+        {
           "site": "aliceinavocadoland.neocities.org",
           "url": "https://aliceinavocadoland.neocities.org/",
           "note": "Three framed picture buttons with captions: a computer for entry, a music player for a music blog, and leaves for about me."
@@ -37559,11 +38124,6 @@
           "site": "blackmagegaming.com",
           "url": "https://blackmagegaming.com/",
           "note": "Nine icon buttons: checklist, about, guestbook, frogs, games, blog, updates, goodies, links."
-        },
-        {
-          "site": "cinni.net",
-          "url": "https://cinni.net/",
-          "note": "Nav list of about 29 items each preceded by a small pixel icon."
         }
       ],
       "path": "components/navigation/icon-button-nav",
@@ -37644,6 +38204,11 @@
           "note": "Six unlabelled icon links to about, a cafe, planetarium, beach and a todo page."
         },
         {
+          "site": "wygolvillage.neocities.org",
+          "url": "https://wygolvillage.neocities.org/",
+          "note": "Eleven image buttons: about, blog, arcade, gallery, library, menagerie, shrines, picture palace, links, misc, contact; themed village names."
+        },
+        {
           "site": "aliceinavocadoland.neocities.org",
           "url": "https://aliceinavocadoland.neocities.org/",
           "note": "Three framed picture buttons with captions: a computer for entry, a music player for a music blog, and leaves for about me."
@@ -37652,11 +38217,6 @@
           "site": "blackmagegaming.com",
           "url": "https://blackmagegaming.com/",
           "note": "Nine icon buttons: checklist, about, guestbook, frogs, games, blog, updates, goodies, links."
-        },
-        {
-          "site": "cinni.net",
-          "url": "https://cinni.net/",
-          "note": "Nav list of about 29 items each preceded by a small pixel icon."
         }
       ],
       "path": "components/navigation/jiggle-badge-button-row",
@@ -38696,6 +39256,11 @@
           "note": "No nav bar; one plain row of text links at the bottom for about, resources, journal, media logs, links and projects."
         },
         {
+          "site": "camo93.neocities.org",
+          "url": "https://camo93.neocities.org/",
+          "note": "Block headed 'navigation' with links to home, gallery, webmaster, blog and links."
+        },
+        {
           "site": "marea.net.ar",
           "url": "https://marea.net.ar/",
           "note": "Credits link and obfuscated contact line."
@@ -38709,11 +39274,6 @@
           "site": "ohmi.art",
           "url": "https://ohmi.art/",
           "note": "Slash-separated text nav: Home, Commissions, Characters, Gallery, Support."
-        },
-        {
-          "site": "pixelsafari.neocities.org",
-          "url": "https://pixelsafari.neocities.org/",
-          "note": "Bold footer repeating nav links separated by hyphens."
         }
       ],
       "path": "components/navigation/pipe-separated-footer",
@@ -38857,6 +39417,11 @@
           "note": "Six unlabelled icon links to about, a cafe, planetarium, beach and a todo page."
         },
         {
+          "site": "wygolvillage.neocities.org",
+          "url": "https://wygolvillage.neocities.org/",
+          "note": "Eleven image buttons: about, blog, arcade, gallery, library, menagerie, shrines, picture palace, links, misc, contact; themed village names."
+        },
+        {
           "site": "aliceinavocadoland.neocities.org",
           "url": "https://aliceinavocadoland.neocities.org/",
           "note": "Three framed picture buttons with captions: a computer for entry, a music player for a music blog, and leaves for about me."
@@ -38865,11 +39430,6 @@
           "site": "blackmagegaming.com",
           "url": "https://blackmagegaming.com/",
           "note": "Nine icon buttons: checklist, about, guestbook, frogs, games, blog, updates, goodies, links."
-        },
-        {
-          "site": "cinni.net",
-          "url": "https://cinni.net/",
-          "note": "Nav list of about 29 items each preceded by a small pixel icon."
         }
       ],
       "path": "components/navigation/pixel-icon-page-list",
@@ -38942,6 +39502,11 @@
           "note": "No nav bar; one plain row of text links at the bottom for about, resources, journal, media logs, links and projects."
         },
         {
+          "site": "camo93.neocities.org",
+          "url": "https://camo93.neocities.org/",
+          "note": "Block headed 'navigation' with links to home, gallery, webmaster, blog and links."
+        },
+        {
           "site": "marea.net.ar",
           "url": "https://marea.net.ar/",
           "note": "Credits link and obfuscated contact line."
@@ -38955,11 +39520,6 @@
           "site": "ohmi.art",
           "url": "https://ohmi.art/",
           "note": "Slash-separated text nav: Home, Commissions, Characters, Gallery, Support."
-        },
-        {
-          "site": "pixelsafari.neocities.org",
-          "url": "https://pixelsafari.neocities.org/",
-          "note": "Bold footer repeating nav links separated by hyphens."
         }
       ],
       "path": "components/navigation/plain-footer-link-row",
@@ -39267,6 +39827,64 @@
         "preview.jpg"
       ],
       "has_preview": true
+    },
+    {
+      "id": "navigation/seasonal-event-buttons",
+      "name": "Seasonal event buttons",
+      "category": "navigation",
+      "pattern": "seasonal-event-buttons",
+      "summary": "Four chunky coloured buttons for seasonal event pages, with a blurb that shows which festival is selected.",
+      "tags": [
+        "seasonal",
+        "events",
+        "buttons",
+        "festival",
+        "holiday"
+      ],
+      "aesthetics": [
+        "web1",
+        "90s",
+        "kawaii",
+        "handmade"
+      ],
+      "provenance": "observed",
+      "sources": [
+        {
+          "site": "wygolvillage.neocities.org",
+          "url": "https://wygolvillage.neocities.org/",
+          "note": "A row of buttons leads to holiday event pages such as a love festival, a spring egg event, an autumn spooky night and an advent calendar."
+        }
+      ],
+      "tokens": {
+        "--ik-font": "font",
+        "--ik-bg": "panel background",
+        "--ik-text": "text colour",
+        "--ik-heart": "first button colour",
+        "--ik-egg": "second button colour",
+        "--ik-bat": "third button colour",
+        "--ik-star": "fourth button colour",
+        "--ik-line": "border and shadow colour"
+      },
+      "slots": [
+        "panel title",
+        "button labels",
+        "data-ik-blurb texts",
+        "link targets"
+      ],
+      "js": true,
+      "motion": "none",
+      "a11y": "Real links in a labelled nav; the selected one has aria-current and a ring; the blurb is a polite live region; no animation.",
+      "path": "components/navigation/seasonal-event-buttons",
+      "files": [
+        "index.html",
+        "style.css",
+        "script.js",
+        "README.md",
+        "meta.json",
+        "preview.jpg"
+      ],
+      "has_preview": true,
+      "seen_on": []
     },
     {
       "id": "navigation/section-signposts",
@@ -39646,6 +40264,63 @@
       "has_preview": true
     },
     {
+      "id": "navigation/single-door-entrance",
+      "name": "Single door entrance",
+      "category": "navigation",
+      "pattern": "door-gif-entrance",
+      "summary": "A drawn wooden door as the one and only link into the site; it swings open on hover or focus.",
+      "tags": [
+        "door",
+        "entrance",
+        "splash",
+        "single-link",
+        "enter"
+      ],
+      "aesthetics": [
+        "web1",
+        "pixel",
+        "handmade"
+      ],
+      "provenance": "observed",
+      "sources": [
+        {
+          "site": "phantasmablahh.neocities.org",
+          "url": "https://phantasmablahh.neocities.org/",
+          "note": "A door picture is the only link leading into the rest of the site."
+        }
+      ],
+      "tokens": {
+        "--ik-wall": "sign and wall colour",
+        "--ik-door": "door face",
+        "--ik-door-dark": "door edge",
+        "--ik-frame": "door frame",
+        "--ik-glow": "light behind the door",
+        "--ik-brass": "knob and trim",
+        "--ik-text": "text colour",
+        "--ik-open-time": "swing duration",
+        "--ik-door-w": "door width"
+      },
+      "slots": [
+        "sign text",
+        "label",
+        "note",
+        "link href"
+      ],
+      "js": false,
+      "motion": "css",
+      "a11y": "A real link with a visible label; opens on focus as well as hover; reduced motion swaps the swing for an instant open.",
+      "seen_on": [],
+      "path": "components/navigation/single-door-entrance",
+      "files": [
+        "index.html",
+        "style.css",
+        "README.md",
+        "meta.json",
+        "preview.jpg"
+      ],
+      "has_preview": true
+    },
+    {
       "id": "navigation/sitemap-or-mobile-directory",
       "name": "Sitemap or mobile directory",
       "category": "navigation",
@@ -39888,6 +40563,11 @@
           "note": "No nav bar; one plain row of text links at the bottom for about, resources, journal, media logs, links and projects."
         },
         {
+          "site": "camo93.neocities.org",
+          "url": "https://camo93.neocities.org/",
+          "note": "Block headed 'navigation' with links to home, gallery, webmaster, blog and links."
+        },
+        {
           "site": "marea.net.ar",
           "url": "https://marea.net.ar/",
           "note": "Credits link and obfuscated contact line."
@@ -39901,11 +40581,6 @@
           "site": "ohmi.art",
           "url": "https://ohmi.art/",
           "note": "Slash-separated text nav: Home, Commissions, Characters, Gallery, Support."
-        },
-        {
-          "site": "pixelsafari.neocities.org",
-          "url": "https://pixelsafari.neocities.org/",
-          "note": "Bold footer repeating nav links separated by hyphens."
         }
       ],
       "path": "components/navigation/slash-divided-footer-nav",
@@ -40999,6 +41674,11 @@
       "a11y": "Banners are links described by their captions; art is aria-hidden; reduced motion stops the spin and shows the doodles drawn.",
       "seen_on": [
         {
+          "site": "gyarutobii.neocities.org",
+          "url": "https://gyarutobii.neocities.org/",
+          "note": "About thirty linked fanlisting stamp buttons in a grid."
+        },
+        {
           "site": "scenemime.neocities.org",
           "url": "https://scenemime.neocities.org/",
           "note": "Grid of about 19 fanlisting buttons and about 13 quiz-result buttons."
@@ -41022,11 +41702,6 @@
           "site": "avenue.neocities.org",
           "url": "https://avenue.neocities.org/",
           "note": "Rings and Cliques section with site-of-the-month and clique badges."
-        },
-        {
-          "site": "caitsith.neocities.org",
-          "url": "https://caitsith.neocities.org/",
-          "note": "Large linked images for a clique webring and a pictochat page."
         }
       ],
       "path": "components/social/big-banner-clique-and-chatroom",
@@ -41117,9 +41792,9 @@
           "note": "Bold link row: blog/RSS, itch.io, fediverse, newsletter, email, bluesky."
         },
         {
-          "site": "ghostingpen.net",
-          "url": "https://ghostingpen.net/",
-          "note": "Three by two grid of small icon buttons under a WHERE AM I heading."
+          "site": "foolsparadise.neocities.org",
+          "url": "https://foolsparadise.neocities.org/",
+          "note": "Find-me-elsewhere text links."
         }
       ],
       "path": "components/social/contact-bold-link-row",
@@ -42113,6 +42788,11 @@
       "a11y": "Badges and filter chips are buttons with aria-pressed, the count is a status region, both badge faces stay readable, reduced motion removes the flip.",
       "seen_on": [
         {
+          "site": "gyarutobii.neocities.org",
+          "url": "https://gyarutobii.neocities.org/",
+          "note": "About thirty linked fanlisting stamp buttons in a grid."
+        },
+        {
           "site": "scenemime.neocities.org",
           "url": "https://scenemime.neocities.org/",
           "note": "Grid of about 19 fanlisting buttons and about 13 quiz-result buttons."
@@ -42136,11 +42816,6 @@
           "site": "avenue.neocities.org",
           "url": "https://avenue.neocities.org/",
           "note": "Rings and Cliques section with site-of-the-month and clique badges."
-        },
-        {
-          "site": "caitsith.neocities.org",
-          "url": "https://caitsith.neocities.org/",
-          "note": "Large linked images for a clique webring and a pictochat page."
         }
       ],
       "path": "components/social/cliques-fanlistings",
@@ -42203,6 +42878,11 @@
       "a11y": "Real lists and links; strike-through is paired with a 'closed' note in the text and a live tally; the show-closed checkbox is native; the shake on closed links stops under reduced motion.",
       "seen_on": [
         {
+          "site": "gyarutobii.neocities.org",
+          "url": "https://gyarutobii.neocities.org/",
+          "note": "About thirty linked fanlisting stamp buttons in a grid."
+        },
+        {
           "site": "scenemime.neocities.org",
           "url": "https://scenemime.neocities.org/",
           "note": "Grid of about 19 fanlisting buttons and about 13 quiz-result buttons."
@@ -42226,11 +42906,6 @@
           "site": "avenue.neocities.org",
           "url": "https://avenue.neocities.org/",
           "note": "Rings and Cliques section with site-of-the-month and clique badges."
-        },
-        {
-          "site": "caitsith.neocities.org",
-          "url": "https://caitsith.neocities.org/",
-          "note": "Large linked images for a clique webring and a pictochat page."
         }
       ],
       "path": "components/social/cliques-struck-defunct",
@@ -42468,9 +43143,9 @@
           "note": "Bold link row: blog/RSS, itch.io, fediverse, newsletter, email, bluesky."
         },
         {
-          "site": "ghostingpen.net",
-          "url": "https://ghostingpen.net/",
-          "note": "Three by two grid of small icon buttons under a WHERE AM I heading."
+          "site": "foolsparadise.neocities.org",
+          "url": "https://foolsparadise.neocities.org/",
+          "note": "Find-me-elsewhere text links."
         }
       ],
       "path": "components/social/contact-links-card",
@@ -42562,9 +43237,9 @@
           "note": "Bold link row: blog/RSS, itch.io, fediverse, newsletter, email, bluesky."
         },
         {
-          "site": "ghostingpen.net",
-          "url": "https://ghostingpen.net/",
-          "note": "Three by two grid of small icon buttons under a WHERE AM I heading."
+          "site": "foolsparadise.neocities.org",
+          "url": "https://foolsparadise.neocities.org/",
+          "note": "Find-me-elsewhere text links."
         }
       ],
       "path": "components/social/contact-links-sticker-card",
@@ -42652,9 +43327,9 @@
           "note": "Bold link row: blog/RSS, itch.io, fediverse, newsletter, email, bluesky."
         },
         {
-          "site": "ghostingpen.net",
-          "url": "https://ghostingpen.net/",
-          "note": "Three by two grid of small icon buttons under a WHERE AM I heading."
+          "site": "foolsparadise.neocities.org",
+          "url": "https://foolsparadise.neocities.org/",
+          "note": "Find-me-elsewhere text links."
         }
       ],
       "path": "components/social/contact-pipe-row-quartet",
@@ -42742,9 +43417,9 @@
           "note": "Bold link row: blog/RSS, itch.io, fediverse, newsletter, email, bluesky."
         },
         {
-          "site": "ghostingpen.net",
-          "url": "https://ghostingpen.net/",
-          "note": "Three by two grid of small icon buttons under a WHERE AM I heading."
+          "site": "foolsparadise.neocities.org",
+          "url": "https://foolsparadise.neocities.org/",
+          "note": "Find-me-elsewhere text links."
         }
       ],
       "path": "components/social/contact-bullet-row-envelope",
@@ -43521,6 +44196,11 @@
       "a11y": "Filters are toggle buttons, badges are links with names, the selected badge is aria-current, the detail line is a polite live region, and clique lists are native details elements.",
       "seen_on": [
         {
+          "site": "gyarutobii.neocities.org",
+          "url": "https://gyarutobii.neocities.org/",
+          "note": "About thirty linked fanlisting stamp buttons in a grid."
+        },
+        {
           "site": "scenemime.neocities.org",
           "url": "https://scenemime.neocities.org/",
           "note": "Grid of about 19 fanlisting buttons and about 13 quiz-result buttons."
@@ -43544,11 +44224,6 @@
           "site": "avenue.neocities.org",
           "url": "https://avenue.neocities.org/",
           "note": "Rings and Cliques section with site-of-the-month and clique badges."
-        },
-        {
-          "site": "caitsith.neocities.org",
-          "url": "https://caitsith.neocities.org/",
-          "note": "Large linked images for a clique webring and a pictochat page."
         }
       ],
       "path": "components/social/fanlisting-badge-grid",
@@ -43622,6 +44297,11 @@
           "note": "RSS feeds for all, blog, bookmarks, changelog."
         },
         {
+          "site": "herotrap.neocities.org",
+          "url": "https://herotrap.neocities.org/",
+          "note": "RSS icon link and sprite-headed social link list."
+        },
+        {
           "site": "kopawz.neocities.org",
           "url": "https://kopawz.neocities.org/",
           "note": "RSS button with invitation to use a feed reader."
@@ -43630,11 +44310,6 @@
           "site": "pirahxcx.neocities.org",
           "url": "https://pirahxcx.neocities.org/",
           "note": "Atom feed button."
-        },
-        {
-          "site": "shens.world",
-          "url": "https://shens.world/",
-          "note": "RSS icon for the updates feed."
         }
       ],
       "path": "components/social/follow-feed-buttons",
@@ -43716,6 +44391,11 @@
           "note": "RSS feeds for all, blog, bookmarks, changelog."
         },
         {
+          "site": "herotrap.neocities.org",
+          "url": "https://herotrap.neocities.org/",
+          "note": "RSS icon link and sprite-headed social link list."
+        },
+        {
           "site": "kopawz.neocities.org",
           "url": "https://kopawz.neocities.org/",
           "note": "RSS button with invitation to use a feed reader."
@@ -43724,11 +44404,6 @@
           "site": "pirahxcx.neocities.org",
           "url": "https://pirahxcx.neocities.org/",
           "note": "Atom feed button."
-        },
-        {
-          "site": "shens.world",
-          "url": "https://shens.world/",
-          "note": "RSS icon for the updates feed."
         }
       ],
       "path": "components/social/follow-icon-footer-strip",
@@ -43809,6 +44484,11 @@
           "note": "RSS feeds for all, blog, bookmarks, changelog."
         },
         {
+          "site": "herotrap.neocities.org",
+          "url": "https://herotrap.neocities.org/",
+          "note": "RSS icon link and sprite-headed social link list."
+        },
+        {
           "site": "kopawz.neocities.org",
           "url": "https://kopawz.neocities.org/",
           "note": "RSS button with invitation to use a feed reader."
@@ -43817,11 +44497,6 @@
           "site": "pirahxcx.neocities.org",
           "url": "https://pirahxcx.neocities.org/",
           "note": "Atom feed button."
-        },
-        {
-          "site": "shens.world",
-          "url": "https://shens.world/",
-          "note": "RSS icon for the updates feed."
         }
       ],
       "path": "components/social/follow-rss-view-source",
@@ -43883,6 +44558,11 @@
       "a11y": "The date is a time element; decoration is aria-hidden; a pause button with aria-pressed stills the divider; reduced motion starts it paused.",
       "seen_on": [
         {
+          "site": "asterion.neocities.org",
+          "url": "https://asterion.neocities.org/",
+          "note": "'Last Updated' date plus 'Sections Updated' line naming changed sections."
+        },
+        {
           "site": "abnormalsweater.neocities.org",
           "url": "https://abnormalsweater.neocities.org/",
           "note": "Plain last-updated line near the footer."
@@ -43906,11 +44586,6 @@
           "site": "incessantpain.neocities.org",
           "url": "https://incessantpain.neocities.org/",
           "note": "Dated footer line with a tiny icon and animated divider GIF."
-        },
-        {
-          "site": "marea.net.ar",
-          "url": "https://marea.net.ar/",
-          "note": "Last updated date at the bottom."
         }
       ],
       "path": "components/social/footer-dated-line-divider",
@@ -44678,6 +45353,11 @@
           "note": "Clap button."
         },
         {
+          "site": "herotrap.neocities.org",
+          "url": "https://herotrap.neocities.org/",
+          "note": "Image button linking to a web-clap page."
+        },
+        {
           "site": "petrapixel.neocities.org",
           "url": "https://petrapixel.neocities.org/",
           "note": "Clap button widget."
@@ -45057,6 +45737,11 @@
       "a11y": "Real buttons with visible focus; the date is a time element and the freshness line is polite live text; with reduced motion the stamp just appears.",
       "seen_on": [
         {
+          "site": "asterion.neocities.org",
+          "url": "https://asterion.neocities.org/",
+          "note": "'Last Updated' date plus 'Sections Updated' line naming changed sections."
+        },
+        {
           "site": "abnormalsweater.neocities.org",
           "url": "https://abnormalsweater.neocities.org/",
           "note": "Plain last-updated line near the footer."
@@ -45080,11 +45765,6 @@
           "site": "incessantpain.neocities.org",
           "url": "https://incessantpain.neocities.org/",
           "note": "Dated footer line with a tiny icon and animated divider GIF."
-        },
-        {
-          "site": "marea.net.ar",
-          "url": "https://marea.net.ar/",
-          "note": "Last updated date at the bottom."
         }
       ],
       "path": "components/social/last-updated-stamp",
@@ -45177,6 +45857,92 @@
         }
       ],
       "path": "components/social/site-badges-lava-lamps",
+      "files": [
+        "index.html",
+        "style.css",
+        "script.js",
+        "README.md",
+        "meta.json",
+        "preview.jpg"
+      ],
+      "has_preview": true
+    },
+    {
+      "id": "social/ledger-last-updated-stamp",
+      "name": "Ledger last-updated stamp",
+      "category": "social",
+      "pattern": "last-updated-stamp",
+      "summary": "A ruled-paper ledger card showing the Last Updated date, a Sections Updated list of links and a rubber-stamp seal.",
+      "tags": [
+        "updated",
+        "date",
+        "changelog",
+        "sections",
+        "stamp"
+      ],
+      "aesthetics": [
+        "stationery",
+        "handmade",
+        "zine"
+      ],
+      "provenance": "observed",
+      "sources": [
+        {
+          "site": "asterion.neocities.org",
+          "url": "https://asterion.neocities.org/",
+          "note": "A Last Updated date sits above a line naming which sections changed."
+        }
+      ],
+      "tokens": {
+        "--ik-paper": "paper colour",
+        "--ik-ink": "text and border",
+        "--ik-rule": "labels and rules",
+        "--ik-seal": "stamp colour",
+        "--ik-link": "section link colour",
+        "--ik-font": "font",
+        "--ik-size": "base text size"
+      },
+      "slots": [
+        "date and datetime attribute",
+        "section list",
+        "title"
+      ],
+      "js": true,
+      "motion": "css",
+      "a11y": "Real time element and links; the days-ago line is plain text; the seal is decorative and its thud animation is off under reduced motion.",
+      "seen_on": [
+        {
+          "site": "asterion.neocities.org",
+          "url": "https://asterion.neocities.org/",
+          "note": "'Last Updated' date plus 'Sections Updated' line naming changed sections."
+        },
+        {
+          "site": "abnormalsweater.neocities.org",
+          "url": "https://abnormalsweater.neocities.org/",
+          "note": "Plain last-updated line near the footer."
+        },
+        {
+          "site": "antikrist.lol",
+          "url": "https://antikrist.lol/",
+          "note": "Last Updated date in footer with est. years."
+        },
+        {
+          "site": "clubnintendoarchives.neocities.org",
+          "url": "https://clubnintendoarchives.neocities.org/",
+          "note": "Dated last-updated line near the top."
+        },
+        {
+          "site": "frammyjammy.com",
+          "url": "https://frammyjammy.com/",
+          "note": "Timestamp in the status panel."
+        },
+        {
+          "site": "incessantpain.neocities.org",
+          "url": "https://incessantpain.neocities.org/",
+          "note": "Dated footer line with a tiny icon and animated divider GIF."
+        }
+      ],
+      "path": "components/social/ledger-last-updated-stamp",
       "files": [
         "index.html",
         "style.css",
@@ -45811,6 +46577,16 @@
           "note": "A centred owl box that showcases a neighbour site, with a small close 'x' beneath."
         },
         {
+          "site": "devils.gay",
+          "url": "https://devils.gay/",
+          "note": "'Friends & affiliates' section with invitation to visit."
+        },
+        {
+          "site": "foolsparadise.neocities.org",
+          "url": "https://foolsparadise.neocities.org/",
+          "note": "Grid of about 21 neighbour buttons in rows of three."
+        },
+        {
           "site": "lainzine.org",
           "url": "https://lainzine.org/",
           "note": "Four friend sites listed."
@@ -45819,16 +46595,6 @@
           "site": "petrapixel.neocities.org",
           "url": "https://petrapixel.neocities.org/",
           "note": "Supporter and neighbour button grids with hover previews."
-        },
-        {
-          "site": "prophetesque.gay",
-          "url": "https://prophetesque.gay/",
-          "note": "Affiliates section headed 'Friends, and others; check 'em out!'."
-        },
-        {
-          "site": "sygnus.org",
-          "url": "https://sygnus.org/",
-          "note": "Sister Sites section with webcomic and prequel."
         }
       ],
       "path": "components/social/neighbour-owl-spotlight",
@@ -45899,6 +46665,16 @@
           "note": "A centred owl box that showcases a neighbour site, with a small close 'x' beneath."
         },
         {
+          "site": "devils.gay",
+          "url": "https://devils.gay/",
+          "note": "'Friends & affiliates' section with invitation to visit."
+        },
+        {
+          "site": "foolsparadise.neocities.org",
+          "url": "https://foolsparadise.neocities.org/",
+          "note": "Grid of about 21 neighbour buttons in rows of three."
+        },
+        {
           "site": "lainzine.org",
           "url": "https://lainzine.org/",
           "note": "Four friend sites listed."
@@ -45907,16 +46683,6 @@
           "site": "petrapixel.neocities.org",
           "url": "https://petrapixel.neocities.org/",
           "note": "Supporter and neighbour button grids with hover previews."
-        },
-        {
-          "site": "prophetesque.gay",
-          "url": "https://prophetesque.gay/",
-          "note": "Affiliates section headed 'Friends, and others; check 'em out!'."
-        },
-        {
-          "site": "sygnus.org",
-          "url": "https://sygnus.org/",
-          "note": "Sister Sites section with webcomic and prequel."
         }
       ],
       "path": "components/social/neighbours-affiliates-list",
@@ -45990,6 +46756,16 @@
           "note": "A centred owl box that showcases a neighbour site, with a small close 'x' beneath."
         },
         {
+          "site": "devils.gay",
+          "url": "https://devils.gay/",
+          "note": "'Friends & affiliates' section with invitation to visit."
+        },
+        {
+          "site": "foolsparadise.neocities.org",
+          "url": "https://foolsparadise.neocities.org/",
+          "note": "Grid of about 21 neighbour buttons in rows of three."
+        },
+        {
           "site": "lainzine.org",
           "url": "https://lainzine.org/",
           "note": "Four friend sites listed."
@@ -45998,16 +46774,6 @@
           "site": "petrapixel.neocities.org",
           "url": "https://petrapixel.neocities.org/",
           "note": "Supporter and neighbour button grids with hover previews."
-        },
-        {
-          "site": "prophetesque.gay",
-          "url": "https://prophetesque.gay/",
-          "note": "Affiliates section headed 'Friends, and others; check 'em out!'."
-        },
-        {
-          "site": "sygnus.org",
-          "url": "https://sygnus.org/",
-          "note": "Sister Sites section with webcomic and prequel."
         }
       ],
       "path": "components/social/neighbours-pipe-rows",
@@ -47306,6 +48072,11 @@
       "a11y": "Labelled pager buttons with a live counter; badges are links whose note also shows on keyboard focus; reduced motion removes the hover lift.",
       "seen_on": [
         {
+          "site": "gyarutobii.neocities.org",
+          "url": "https://gyarutobii.neocities.org/",
+          "note": "About thirty linked fanlisting stamp buttons in a grid."
+        },
+        {
           "site": "scenemime.neocities.org",
           "url": "https://scenemime.neocities.org/",
           "note": "Grid of about 19 fanlisting buttons and about 13 quiz-result buttons."
@@ -47329,11 +48100,6 @@
           "site": "avenue.neocities.org",
           "url": "https://avenue.neocities.org/",
           "note": "Rings and Cliques section with site-of-the-month and clique badges."
-        },
-        {
-          "site": "caitsith.neocities.org",
-          "url": "https://caitsith.neocities.org/",
-          "note": "Large linked images for a clique webring and a pictochat page."
         }
       ],
       "path": "components/social/site-of-the-month-clique-shelf",
@@ -49257,12 +50023,75 @@
           "note": "Bold link row: blog/RSS, itch.io, fediverse, newsletter, email, bluesky."
         },
         {
-          "site": "ghostingpen.net",
-          "url": "https://ghostingpen.net/",
-          "note": "Three by two grid of small icon buttons under a WHERE AM I heading."
+          "site": "foolsparadise.neocities.org",
+          "url": "https://foolsparadise.neocities.org/",
+          "note": "Find-me-elsewhere text links."
         }
       ],
       "path": "components/social/where-am-i-icon-grid",
+      "files": [
+        "index.html",
+        "style.css",
+        "script.js",
+        "README.md",
+        "meta.json",
+        "preview.jpg"
+      ],
+      "has_preview": true
+    },
+    {
+      "id": "templates/aero-kawaii-age-gate-splash-stack",
+      "name": "Aero kawaii splash gate",
+      "category": "templates",
+      "pattern": "home-page-template",
+      "summary": "A glassy aqua-and-pink splash page: banner, contacts, a frank before-you-proceed gate, webrings and a take-my-button box.",
+      "tags": [
+        "template",
+        "splash",
+        "gate",
+        "webring",
+        "kawaii",
+        "button"
+      ],
+      "aesthetics": [
+        "kawaii",
+        "y2k",
+        "glossy"
+      ],
+      "provenance": "observed",
+      "sources": [
+        {
+          "site": "slushienova.neocities.org",
+          "url": "https://slushienova.neocities.org",
+          "note": "Borrows the single stacked column split by rules: banner, contact links, a frank desktop-only and age disclaimer with an enter link, webrings, and a copy-my-button invitation."
+        }
+      ],
+      "tokens": {
+        "--ik-bg": "page tint",
+        "--ik-glass": "column glass background",
+        "--ik-ink": "text colour",
+        "--ik-accent": "pink accent",
+        "--ik-accent-2": "aqua link colour",
+        "--ik-border": "rules and borders",
+        "--ik-button-a": "glossy button light",
+        "--ik-button-b": "glossy button dark",
+        "--ik-font-head": "heading font",
+        "--ik-font-body": "body font",
+        "--ik-float-time": "bubble float speed"
+      },
+      "slots": [
+        "banner",
+        "contact",
+        "gate",
+        "rings",
+        "linkback",
+        "footer"
+      ],
+      "js": true,
+      "motion": "css",
+      "a11y": "The enter link is disabled until the checkbox is ticked and says so via aria-disabled; copy gives a status message; reduced motion stills the bubbles.",
+      "seen_on": [],
+      "path": "components/templates/aero-kawaii-age-gate-splash-stack",
       "files": [
         "index.html",
         "style.css",
@@ -49929,6 +50758,68 @@
       "a11y": "Real links and buttons, aria-pressed critter toggle with live text, decoded text is always present in full; reduced motion skips typing, glitching and decoding.",
       "seen_on": [],
       "path": "components/templates/black-transmission-hub",
+      "files": [
+        "index.html",
+        "style.css",
+        "script.js",
+        "README.md",
+        "meta.json",
+        "preview.jpg"
+      ],
+      "has_preview": true
+    },
+    {
+      "id": "templates/blue-floral-gate-blinkie-wall",
+      "name": "Blue floral gate with blinkie wall",
+      "category": "templates",
+      "pattern": "home-page-template",
+      "summary": "Soft blue fantasy gate page: floral dividers, labelled notice blocks, a safety-sign day counter, a wall of blinkie buttons and a go-in knight.",
+      "tags": [
+        "template",
+        "gate",
+        "blinkies",
+        "floral",
+        "fantasy",
+        "splash"
+      ],
+      "aesthetics": [
+        "cottagecore",
+        "handmade",
+        "pixel"
+      ],
+      "provenance": "observed",
+      "sources": [
+        {
+          "site": "braigwen.neocities.org",
+          "url": "https://braigwen.neocities.org",
+          "note": "Borrows the single-column gate: floral dividers top and bottom, labelled notice blocks, a button wall, a safety-sign counter and a knight at the entrance."
+        }
+      ],
+      "tokens": {
+        "--ik-bg": "page colour",
+        "--ik-surface": "notice background",
+        "--ik-text": "text colour",
+        "--ik-accent": "links and title colour",
+        "--ik-border": "border colour",
+        "--ik-petal": "divider petal colour",
+        "--ik-warn": "sign and notice yellow",
+        "--ik-font-head": "heading font",
+        "--ik-font-body": "body font"
+      },
+      "slots": [
+        "floral divider",
+        "title",
+        "notice blocks",
+        "days sign",
+        "link row",
+        "blinkie wall",
+        "gate with knight"
+      ],
+      "js": true,
+      "motion": "css",
+      "a11y": "Buttons and links are real controls with visible focus, the reply is a polite live region, and blinking and the knight's walk stop under reduced motion.",
+      "seen_on": [],
+      "path": "components/templates/blue-floral-gate-blinkie-wall",
       "files": [
         "index.html",
         "style.css",
@@ -52235,6 +53126,137 @@
       "a11y": "Real buttons and links; the radio is opt-in and pauses when the tab hides; the live lamp pulse stops under reduced motion.",
       "seen_on": [],
       "path": "components/templates/game-diary-radio-tables",
+      "files": [
+        "index.html",
+        "style.css",
+        "script.js",
+        "README.md",
+        "meta.json",
+        "preview.jpg"
+      ],
+      "has_preview": true
+    },
+    {
+      "id": "templates/gothic-den-notice-list-home",
+      "name": "Gothic den home with comfort notices",
+      "category": "templates",
+      "pattern": "home-page-template",
+      "summary": "A candle-lit artist's den: welcome card, up-front comfort notices, updates, friends and a webring bar.",
+      "tags": [
+        "template",
+        "home",
+        "gothic",
+        "notices",
+        "webring",
+        "updates"
+      ],
+      "aesthetics": [
+        "gothic",
+        "handmade",
+        "spooky"
+      ],
+      "provenance": "observed",
+      "sources": [
+        {
+          "site": "devils.gay",
+          "url": "https://devils.gay",
+          "note": "Borrows the order of welcome text, an up-front list of comfort and accessibility notices, latest updates, a friends section and a webring bar, in a warm gothic mood."
+        }
+      ],
+      "tokens": {
+        "--ik-bg": "page background",
+        "--ik-surface": "box background",
+        "--ik-ink": "text colour",
+        "--ik-accent": "blood-red accent",
+        "--ik-accent-2": "gold links and headings",
+        "--ik-border": "box borders",
+        "--ik-font-head": "heading font",
+        "--ik-font-body": "body font",
+        "--ik-glow": "title glow",
+        "--ik-flicker-time": "candle flicker speed"
+      },
+      "slots": [
+        "header",
+        "about",
+        "notices",
+        "updates",
+        "friends",
+        "webring",
+        "footer"
+      ],
+      "js": true,
+      "motion": "css",
+      "a11y": "Notices are a plain list; a calm toggle removes the glow and flicker and remembers the choice; reduced motion stops the flicker; webring links are real links.",
+      "seen_on": [],
+      "path": "components/templates/gothic-den-notice-list-home",
+      "files": [
+        "index.html",
+        "style.css",
+        "script.js",
+        "README.md",
+        "meta.json",
+        "preview.jpg"
+      ],
+      "has_preview": true
+    },
+    {
+      "id": "templates/gothic-village-button-grid-hub",
+      "name": "Gothic village button-grid hub",
+      "category": "templates",
+      "pattern": "home-page-template",
+      "summary": "A cosy gothic single-column hub: village-named nav buttons, festival banners, a feedable pet menagerie, moon phase, mood, shoutbox and a cursor cat.",
+      "tags": [
+        "template",
+        "gothic",
+        "pets",
+        "button-nav",
+        "moon",
+        "hub"
+      ],
+      "aesthetics": [
+        "gothic",
+        "spooky",
+        "handmade"
+      ],
+      "provenance": "observed",
+      "sources": [
+        {
+          "site": "wygolvillage.neocities.org",
+          "url": "https://wygolvillage.neocities.org",
+          "note": "Borrows the single centred column of village-themed image-style nav buttons, seasonal event banners and a farm of pet and widget buttons, in our own art and words."
+        }
+      ],
+      "tokens": {
+        "--ik-bg": "page background",
+        "--ik-surface": "box and button surface",
+        "--ik-text": "text colour",
+        "--ik-accent": "gold accent for headings and links",
+        "--ik-accent2": "rose accent for banners and dividers",
+        "--ik-border": "border colour",
+        "--ik-font-head": "heading font",
+        "--ik-font-body": "body font",
+        "--ik-bat-time": "moon glow speed"
+      },
+      "slots": [
+        "logo",
+        "banner",
+        "divider",
+        "nav",
+        "seasonal",
+        "notice",
+        "pets",
+        "moon",
+        "mood",
+        "chat",
+        "neko",
+        "support",
+        "footer"
+      ],
+      "js": true,
+      "motion": "css",
+      "a11y": "All controls are real links, buttons and inputs with visible focus; status lines are live regions; the glow and hop stop under reduced motion, and the cat snaps to the pointer.",
+      "seen_on": [],
+      "path": "components/templates/gothic-village-button-grid-hub",
       "files": [
         "index.html",
         "style.css",
@@ -55005,6 +56027,71 @@
       "seen_on": []
     },
     {
+      "id": "templates/pink-stamp-wall-copy-button-column",
+      "name": "Pink stamp-wall column",
+      "category": "templates",
+      "pattern": "home-page-template",
+      "summary": "A pink kawaii fan hub column: icon trim, text nav, rose tagline, profile, favourites, fanlisting stamps, button wall, copy-code own button and a music corner.",
+      "tags": [
+        "template",
+        "kawaii",
+        "pink",
+        "stamps",
+        "buttons",
+        "fansite"
+      ],
+      "aesthetics": [
+        "kawaii",
+        "handmade",
+        "stationery"
+      ],
+      "provenance": "observed",
+      "sources": [
+        {
+          "site": "gyarutobii.neocities.org",
+          "url": "https://gyarutobii.neocities.org",
+          "note": "Borrows the single centred pink column with a trim row, text nav, stamp and button walls, a copy-code own button and a music corner."
+        }
+      ],
+      "tokens": {
+        "--ik-bg": "page panel background",
+        "--ik-surface": "section surface",
+        "--ik-text": "text colour",
+        "--ik-accent": "pink accent",
+        "--ik-accent2": "lilac accent",
+        "--ik-border": "border colour",
+        "--ik-font-head": "heading font",
+        "--ik-font-body": "body font",
+        "--ik-stamp-size": "fanlisting stamp width"
+      },
+      "slots": [
+        "trim",
+        "nav",
+        "tagline",
+        "profile",
+        "favourites",
+        "stamps",
+        "own-button",
+        "buttons",
+        "music",
+        "credits"
+      ],
+      "js": true,
+      "motion": "css",
+      "a11y": "Native links, buttons, a labelled textarea and slider; copy result is a live region; sound only after pressing play; blink and hover tilt stop under reduced motion.",
+      "seen_on": [],
+      "path": "components/templates/pink-stamp-wall-copy-button-column",
+      "files": [
+        "index.html",
+        "style.css",
+        "script.js",
+        "README.md",
+        "meta.json",
+        "preview.jpg"
+      ],
+      "has_preview": true
+    },
+    {
       "id": "templates/pixel-animator-player-blog-home",
       "name": "Pixel animator player and blog home",
       "category": "templates",
@@ -55412,6 +56499,134 @@
       "has_preview": true
     },
     {
+      "id": "templates/pixel-sprite-header-review-filter-stack",
+      "name": "Pixel sprite-header review stack",
+      "category": "templates",
+      "pattern": "home-page-template",
+      "summary": "Spanish-language single-column pixel hub: sprite-headed sections, a review filter by medium, status rows, counters, clap button, guestbook and a looping backdrop.",
+      "tags": [
+        "template",
+        "pixel",
+        "retro",
+        "reviews",
+        "status",
+        "spanish"
+      ],
+      "aesthetics": [
+        "pixel",
+        "arcade",
+        "handmade"
+      ],
+      "provenance": "observed",
+      "sources": [
+        {
+          "site": "herotrap.neocities.org",
+          "url": "https://herotrap.neocities.org",
+          "note": "Borrows the stacked single column of sprite-headed sections over a looping backdrop, with dated news, a review filter by medium icon and status rows."
+        }
+      ],
+      "tokens": {
+        "--ik-bg": "page background",
+        "--ik-surface": "section surface",
+        "--ik-text": "text colour",
+        "--ik-accent": "sprite and heading accent",
+        "--ik-accent2": "link and highlight accent",
+        "--ik-border": "border colour",
+        "--ik-font-head": "heading font",
+        "--ik-font-body": "body font",
+        "--ik-loop-time": "backdrop loop speed"
+      },
+      "slots": [
+        "backdrop",
+        "masthead",
+        "news",
+        "social",
+        "reviews",
+        "status",
+        "about",
+        "gallery",
+        "stats",
+        "guestbook",
+        "footer"
+      ],
+      "js": true,
+      "motion": "css",
+      "a11y": "Filter buttons report pressed state and the result count is a live region; the backdrop can be paused and is still under reduced motion.",
+      "seen_on": [],
+      "path": "components/templates/pixel-sprite-header-review-filter-stack",
+      "files": [
+        "index.html",
+        "style.css",
+        "script.js",
+        "README.md",
+        "meta.json",
+        "preview.jpg"
+      ],
+      "has_preview": true
+    },
+    {
+      "id": "templates/plain-art-portfolio-updates-table",
+      "name": "Plain art portfolio with updates table",
+      "category": "templates",
+      "pattern": "home-page-template",
+      "summary": "Classic hand-coded artist home page: banner, intro, work categories, a dated updates table with NEW badges, 88x31 buttons and a footer nav.",
+      "tags": [
+        "template",
+        "portfolio",
+        "artist",
+        "updates",
+        "plain",
+        "home"
+      ],
+      "aesthetics": [
+        "web1",
+        "handmade",
+        "minimal"
+      ],
+      "provenance": "observed",
+      "sources": [
+        {
+          "site": "camo93.neocities.org",
+          "url": "https://camo93.neocities.org",
+          "note": "Borrows the plain stacked structure: banner, intro, category list, dated updates table with NEW marks, footer buttons and a navigation block."
+        }
+      ],
+      "tokens": {
+        "--ik-bg": "page paper colour",
+        "--ik-surface": "table and widget background",
+        "--ik-text": "body text and heavy borders",
+        "--ik-accent": "current-page and focus colour",
+        "--ik-border": "border colour",
+        "--ik-link": "link colour",
+        "--ik-new": "NEW badge colour",
+        "--ik-font-head": "heading font",
+        "--ik-font-body": "body font"
+      },
+      "slots": [
+        "banner",
+        "intro",
+        "work categories",
+        "sky report widget",
+        "updates table",
+        "88x31 buttons",
+        "footer navigation"
+      ],
+      "js": true,
+      "motion": "css",
+      "a11y": "Real table with header cells, text links and buttons; the sky chart has a label; NEW badges and chart updates stop under reduced motion.",
+      "seen_on": [],
+      "path": "components/templates/plain-art-portfolio-updates-table",
+      "files": [
+        "index.html",
+        "style.css",
+        "script.js",
+        "README.md",
+        "meta.json",
+        "preview.jpg"
+      ],
+      "has_preview": true
+    },
+    {
       "id": "templates/plain-html-thumb-rows-robot-mascot",
       "name": "Plain HTML thumbnail rows with a robot mascot",
       "category": "templates",
@@ -55787,6 +57002,70 @@
       "a11y": "Nav icons are decorative with text labels; counter has a spoken number; whistle is opt-in sound with a status line; trains are aria-hidden and stop under reduced motion.",
       "seen_on": [],
       "path": "components/templates/railway-portal-button-nav-column",
+      "files": [
+        "index.html",
+        "style.css",
+        "script.js",
+        "README.md",
+        "meta.json",
+        "preview.jpg"
+      ],
+      "has_preview": true
+    },
+    {
+      "id": "templates/retro-warning-splash-changelog-gate",
+      "name": "Retro warning splash with changelog",
+      "category": "templates",
+      "pattern": "home-page-template",
+      "summary": "Tongue-in-cheek 90s entrance page: a loud warning heading, click-the-logo prompt, LED counter, last-updated stamp, changelog and best-viewed badges.",
+      "tags": [
+        "template",
+        "splash",
+        "entrance",
+        "retro",
+        "changelog",
+        "counter"
+      ],
+      "aesthetics": [
+        "90s",
+        "web1",
+        "maximalist"
+      ],
+      "provenance": "observed",
+      "sources": [
+        {
+          "site": "tapeykatt.neocities.org",
+          "url": "https://tapeykatt.neocities.org",
+          "note": "Borrows the single-page entrance: a mock warning heading, a click-the-logo prompt, counter, last-updated line, changelog and a best-viewed footer."
+        }
+      ],
+      "tokens": {
+        "--ik-bg": "page panel colour",
+        "--ik-surface": "dark inset boxes",
+        "--ik-text": "body text",
+        "--ik-accent": "yellow accent, links and caution tape",
+        "--ik-border": "cyan border and sub-heading colour",
+        "--ik-hot": "pink headline colour",
+        "--ik-led": "LED counter colour",
+        "--ik-font-head": "heading font",
+        "--ik-font-body": "body font"
+      },
+      "slots": [
+        "warning heading",
+        "notice",
+        "logo enter button",
+        "sound opt-in",
+        "LED counter",
+        "last updated stamp",
+        "changelog",
+        "badges",
+        "best viewed line"
+      ],
+      "js": true,
+      "motion": "css",
+      "a11y": "The logo is a labelled button, sound is opt-in, the entered message is a polite live region, and wobble and bob animations stop under reduced motion.",
+      "seen_on": [],
+      "path": "components/templates/retro-warning-splash-changelog-gate",
       "files": [
         "index.html",
         "style.css",
@@ -57479,6 +58758,70 @@
       "has_preview": true
     },
     {
+      "id": "templates/whimsical-shrine-music-neighbour-column",
+      "name": "Whimsical music-and-neighbours column",
+      "category": "templates",
+      "pattern": "home-page-template",
+      "summary": "A single centred home page column: nav row, song of the fortnight, neighbour grid, elsewhere links, changelog and mood widget.",
+      "tags": [
+        "template",
+        "home",
+        "music",
+        "neighbours",
+        "changelog",
+        "mood"
+      ],
+      "aesthetics": [
+        "handmade",
+        "stationery",
+        "web1"
+      ],
+      "provenance": "observed",
+      "sources": [
+        {
+          "site": "foolsparadise.neocities.org",
+          "url": "https://foolsparadise.neocities.org",
+          "note": "Borrows the one-column order of nav, featured song with previous list, three-wide neighbour grid, elsewhere links, dated changelog and a mood box."
+        }
+      ],
+      "tokens": {
+        "--ik-bg": "page column background",
+        "--ik-surface": "box background",
+        "--ik-ink": "text colour",
+        "--ik-accent": "headings and highlights",
+        "--ik-accent-2": "links and secondary accent",
+        "--ik-border": "box borders and shadows",
+        "--ik-soft": "button and tile tint",
+        "--ik-font-head": "heading font",
+        "--ik-font-body": "body font",
+        "--ik-wave-time": "title bob speed"
+      },
+      "slots": [
+        "banner",
+        "nav",
+        "music",
+        "neighbours",
+        "elsewhere",
+        "changelog",
+        "mood",
+        "footer"
+      ],
+      "js": true,
+      "motion": "css",
+      "a11y": "All controls are real buttons and links with visible focus; sound starts only on request and stops when the tab is hidden; reduced motion stops the title bob.",
+      "seen_on": [],
+      "path": "components/templates/whimsical-shrine-music-neighbour-column",
+      "files": [
+        "index.html",
+        "style.css",
+        "script.js",
+        "README.md",
+        "meta.json",
+        "preview.jpg"
+      ],
+      "has_preview": true
+    },
+    {
       "id": "templates/win98-scrapbook-widget-page",
       "name": "Win98 scrapbook widget page",
       "category": "templates",
@@ -58515,6 +59858,11 @@
           "note": "Title in fullwidth characters framed by bracket glyphs and wave symbols."
         },
         {
+          "site": "koilwood.neocities.org",
+          "url": "https://koilwood.neocities.org/",
+          "note": "Title framed with alchemical symbols and spaced letters."
+        },
+        {
           "site": "letslearntogether.neocities.org",
           "url": "https://letslearntogether.neocities.org/",
           "note": "Each of 14 nav links is prefixed with a different symbol (check, star, note, sigma, peace sign, infinity, heart) and some carry parenthetical descriptions."
@@ -58528,11 +59876,6 @@
           "site": "calzonie.neocities.org",
           "url": "https://calzonie.neocities.org/",
           "note": "Greetings in several languages with stretched letters as heading lines."
-        },
-        {
-          "site": "cloverbell.neocities.org",
-          "url": "https://cloverbell.neocities.org/",
-          "note": "Titles in decorative bracket glyphs."
         }
       ],
       "path": "components/text-effects/decorated-unicode-headings",
@@ -58604,7 +59947,7 @@
       "name": "Extruded 3D text",
       "category": "text-effects",
       "pattern": "extruded-3d-text",
-      "summary": "Block letters with a layered-shadow extrusion and live light angle and depth sliders.",
+      "summary": "Block letters with a layered-shadow extrusion on a headline and a row of smaller billed words, all following live light angle and depth sliders.",
       "tags": [
         "3d",
         "extrude",
@@ -58777,6 +60120,11 @@
           "note": "Title in fullwidth characters framed by bracket glyphs and wave symbols."
         },
         {
+          "site": "koilwood.neocities.org",
+          "url": "https://koilwood.neocities.org/",
+          "note": "Title framed with alchemical symbols and spaced letters."
+        },
+        {
           "site": "letslearntogether.neocities.org",
           "url": "https://letslearntogether.neocities.org/",
           "note": "Each of 14 nav links is prefixed with a different symbol (check, star, note, sigma, peace sign, infinity, heart) and some carry parenthetical descriptions."
@@ -58790,11 +60138,6 @@
           "site": "calzonie.neocities.org",
           "url": "https://calzonie.neocities.org/",
           "note": "Greetings in several languages with stretched letters as heading lines."
-        },
-        {
-          "site": "cloverbell.neocities.org",
-          "url": "https://cloverbell.neocities.org/",
-          "note": "Titles in decorative bracket glyphs."
         }
       ]
     },
@@ -59115,6 +60458,11 @@
       "motion": "css",
       "a11y": "Badges are plain text next to the link so screen readers read \"Crew pictures NEW!\"; they bob by 2px every 1.6s and stop with reduced motion; text contrast is above 4.5:1.",
       "seen_on": [
+        {
+          "site": "camo93.neocities.org",
+          "url": "https://camo93.neocities.org/",
+          "note": "Small red NEW gif badge beside the latest rows of a dated updates table."
+        },
         {
           "site": "keysklubhouse.com",
           "url": "https://keysklubhouse.com/index2.html",
@@ -59539,7 +60887,13 @@
       "js": true,
       "motion": "css",
       "a11y": "Real text is kept in a hidden span while the pixel art is aria-hidden; the input has a label; slow blink stops for reduced motion.",
-      "seen_on": [],
+      "seen_on": [
+        {
+          "site": "codecreature.neocities.org",
+          "url": "https://codecreature.neocities.org/",
+          "note": "Leetspeak title styling in the page title."
+        }
+      ],
       "path": "components/text-effects/pixel-bitmap-heading",
       "files": [
         "index.html",
@@ -59617,7 +60971,7 @@
       "name": "Rainbow cycle text",
       "category": "text-effects",
       "pattern": "rainbow-cycle-text",
-      "summary": "Per-letter rainbow colour wave on a headline, with a pause button.",
+      "summary": "Per-letter rainbow colour wave on a headline, a rink-rules list and a ticket badge, with a pause button.",
       "tags": [
         "rainbow",
         "colour",
@@ -59668,6 +61022,79 @@
         "index.html",
         "style.css",
         "script.js",
+        "README.md",
+        "meta.json",
+        "preview.jpg"
+      ],
+      "has_preview": true
+    },
+    {
+      "id": "text-effects/red-new-tag-update-rows",
+      "name": "Red NEW tag on update rows",
+      "category": "text-effects",
+      "pattern": "new-updated-badge-inline",
+      "summary": "A dated updates table where the newest rows get a small red NEW tag and a highlighted row.",
+      "tags": [
+        "new",
+        "badge",
+        "updates",
+        "table",
+        "inline"
+      ],
+      "aesthetics": [
+        "web1",
+        "90s",
+        "handmade"
+      ],
+      "provenance": "observed",
+      "sources": [
+        {
+          "site": "camo93.neocities.org",
+          "url": "https://camo93.neocities.org/",
+          "note": "A small red NEW badge sits beside the latest rows of a dated updates table."
+        }
+      ],
+      "tokens": {
+        "--ik-bg": "table background",
+        "--ik-text": "text colour",
+        "--ik-head": "caption colour",
+        "--ik-head-text": "caption text",
+        "--ik-line": "row lines",
+        "--ik-tag-bg": "tag colour",
+        "--ik-tag-text": "tag text",
+        "--ik-font": "font",
+        "--ik-blink": "tag pulse period"
+      },
+      "slots": [
+        "rows",
+        "date",
+        "text",
+        "tag word"
+      ],
+      "js": false,
+      "motion": "css",
+      "a11y": "A real table with header cells; the tag is readable text; the gentle pulse stays under 3 per second and stops under reduced motion.",
+      "seen_on": [
+        {
+          "site": "camo93.neocities.org",
+          "url": "https://camo93.neocities.org/",
+          "note": "Small red NEW gif badge beside the latest rows of a dated updates table."
+        },
+        {
+          "site": "keysklubhouse.com",
+          "url": "https://keysklubhouse.com/index2.html",
+          "note": "Animated NEW GIFs beside many entries."
+        },
+        {
+          "site": "webforests.neocities.org",
+          "url": "https://webforests.neocities.org/home",
+          "note": "Small NEW badge gif beside the shrines entry."
+        }
+      ],
+      "path": "components/text-effects/red-new-tag-update-rows",
+      "files": [
+        "index.html",
+        "style.css",
         "README.md",
         "meta.json",
         "preview.jpg"
@@ -59931,7 +61358,13 @@
       "js": true,
       "motion": "js",
       "a11y": "A real button with aria-pressed controls the scroll; it starts off for reduced-motion visitors and the choice is remembered. Note that a moving document title is noisy for screen readers, so keep the switch visible.",
-      "seen_on": [],
+      "seen_on": [
+        {
+          "site": "overthesea.neocities.org",
+          "url": "https://overthesea.neocities.org/",
+          "note": "Poetic page title used as the tab name."
+        }
+      ],
       "path": "components/text-effects/scrolling-tab-title",
       "files": [
         "index.html",
@@ -60058,7 +61491,7 @@
       "name": "Sparkle glitter text",
       "category": "text-effects",
       "pattern": "sparkle-glitter-text",
-      "summary": "Glitter-gradient script headline with twinkling four-point stars and a shake-out burst button.",
+      "summary": "Glitter-gradient script text with twinkling four-point stars on a headline, a dance card and a badge, plus a shake-out burst button.",
       "tags": [
         "sparkle",
         "glitter",
@@ -60408,6 +61841,11 @@
           "note": "Title in fullwidth characters framed by bracket glyphs and wave symbols."
         },
         {
+          "site": "koilwood.neocities.org",
+          "url": "https://koilwood.neocities.org/",
+          "note": "Title framed with alchemical symbols and spaced letters."
+        },
+        {
           "site": "letslearntogether.neocities.org",
           "url": "https://letslearntogether.neocities.org/",
           "note": "Each of 14 nav links is prefixed with a different symbol (check, star, note, sigma, peace sign, infinity, heart) and some carry parenthetical descriptions."
@@ -60421,11 +61859,6 @@
           "site": "calzonie.neocities.org",
           "url": "https://calzonie.neocities.org/",
           "note": "Greetings in several languages with stretched letters as heading lines."
-        },
-        {
-          "site": "cloverbell.neocities.org",
-          "url": "https://cloverbell.neocities.org/",
-          "note": "Titles in decorative bracket glyphs."
         }
       ]
     },
@@ -60656,6 +62089,11 @@
           "note": "Title in fullwidth characters framed by bracket glyphs and wave symbols."
         },
         {
+          "site": "koilwood.neocities.org",
+          "url": "https://koilwood.neocities.org/",
+          "note": "Title framed with alchemical symbols and spaced letters."
+        },
+        {
           "site": "letslearntogether.neocities.org",
           "url": "https://letslearntogether.neocities.org/",
           "note": "Each of 14 nav links is prefixed with a different symbol (check, star, note, sigma, peace sign, infinity, heart) and some carry parenthetical descriptions."
@@ -60669,11 +62107,6 @@
           "site": "calzonie.neocities.org",
           "url": "https://calzonie.neocities.org/",
           "note": "Greetings in several languages with stretched letters as heading lines."
-        },
-        {
-          "site": "cloverbell.neocities.org",
-          "url": "https://cloverbell.neocities.org/",
-          "note": "Titles in decorative bracket glyphs."
         }
       ],
       "path": "components/text-effects/underscore-bang-headings",
@@ -60748,6 +62181,11 @@
           "note": "Title in fullwidth characters framed by bracket glyphs and wave symbols."
         },
         {
+          "site": "koilwood.neocities.org",
+          "url": "https://koilwood.neocities.org/",
+          "note": "Title framed with alchemical symbols and spaced letters."
+        },
+        {
           "site": "letslearntogether.neocities.org",
           "url": "https://letslearntogether.neocities.org/",
           "note": "Each of 14 nav links is prefixed with a different symbol (check, star, note, sigma, peace sign, infinity, heart) and some carry parenthetical descriptions."
@@ -60761,11 +62199,6 @@
           "site": "calzonie.neocities.org",
           "url": "https://calzonie.neocities.org/",
           "note": "Greetings in several languages with stretched letters as heading lines."
-        },
-        {
-          "site": "cloverbell.neocities.org",
-          "url": "https://cloverbell.neocities.org/",
-          "note": "Titles in decorative bracket glyphs."
         }
       ],
       "path": "components/text-effects/unicode-fancy-site-title",
@@ -60843,7 +62276,7 @@
       "name": "Wave bounce letters",
       "category": "text-effects",
       "pattern": "wave-bounce-letters",
-      "summary": "Headline letters hop in a rolling wave in candy colours, with a box to bounce your own words.",
+      "summary": "Letters hop in a rolling wave in candy colours across a bakery postcard: headline, menu-board items and a badge, with a box to bounce your own words.",
       "tags": [
         "wave",
         "bounce",
@@ -63359,14 +64792,14 @@
           "note": "Click-to-feed 'tamaNOTchi' images."
         },
         {
+          "site": "wygolvillage.neocities.org",
+          "url": "https://wygolvillage.neocities.org/",
+          "note": "Six or seven tamaNOTchi pet buttons linking to external feeding pages, plus gifypet and hammyhome."
+        },
+        {
           "site": "alicesdumbstuff.neocities.org",
           "url": "https://alicesdumbstuff.neocities.org/main/main.html",
           "note": "Tamagotchi-style click-to-feed element presented with a scrolling banner."
-        },
-        {
-          "site": "caehdus.neocities.org",
-          "url": "https://caehdus.neocities.org/",
-          "note": "Clickable pet banner linking out to a feed-the-pet page."
         }
       ],
       "path": "components/toys/adopt-a-puppy-kennel",
@@ -63618,14 +65051,14 @@
           "note": "Click-to-feed 'tamaNOTchi' images."
         },
         {
+          "site": "wygolvillage.neocities.org",
+          "url": "https://wygolvillage.neocities.org/",
+          "note": "Six or seven tamaNOTchi pet buttons linking to external feeding pages, plus gifypet and hammyhome."
+        },
+        {
           "site": "alicesdumbstuff.neocities.org",
           "url": "https://alicesdumbstuff.neocities.org/main/main.html",
           "note": "Tamagotchi-style click-to-feed element presented with a scrolling banner."
-        },
-        {
-          "site": "caehdus.neocities.org",
-          "url": "https://caehdus.neocities.org/",
-          "note": "Clickable pet banner linking out to a feed-the-pet page."
         }
       ],
       "path": "components/toys/click-to-feed-banner-pet",
@@ -63902,14 +65335,14 @@
           "note": "Click-to-feed 'tamaNOTchi' images."
         },
         {
+          "site": "wygolvillage.neocities.org",
+          "url": "https://wygolvillage.neocities.org/",
+          "note": "Six or seven tamaNOTchi pet buttons linking to external feeding pages, plus gifypet and hammyhome."
+        },
+        {
           "site": "alicesdumbstuff.neocities.org",
           "url": "https://alicesdumbstuff.neocities.org/main/main.html",
           "note": "Tamagotchi-style click-to-feed element presented with a scrolling banner."
-        },
-        {
-          "site": "caehdus.neocities.org",
-          "url": "https://caehdus.neocities.org/",
-          "note": "Clickable pet banner linking out to a feed-the-pet page."
         }
       ],
       "path": "components/toys/egg-keychain-pet",
@@ -64946,14 +66379,14 @@
           "note": "Click-to-feed 'tamaNOTchi' images."
         },
         {
+          "site": "wygolvillage.neocities.org",
+          "url": "https://wygolvillage.neocities.org/",
+          "note": "Six or seven tamaNOTchi pet buttons linking to external feeding pages, plus gifypet and hammyhome."
+        },
+        {
           "site": "alicesdumbstuff.neocities.org",
           "url": "https://alicesdumbstuff.neocities.org/main/main.html",
           "note": "Tamagotchi-style click-to-feed element presented with a scrolling banner."
-        },
-        {
-          "site": "caehdus.neocities.org",
-          "url": "https://caehdus.neocities.org/",
-          "note": "Clickable pet banner linking out to a feed-the-pet page."
         }
       ],
       "path": "components/toys/pet-shelf-quartet",
@@ -65367,14 +66800,14 @@
           "note": "Click-to-feed 'tamaNOTchi' images."
         },
         {
+          "site": "wygolvillage.neocities.org",
+          "url": "https://wygolvillage.neocities.org/",
+          "note": "Six or seven tamaNOTchi pet buttons linking to external feeding pages, plus gifypet and hammyhome."
+        },
+        {
           "site": "alicesdumbstuff.neocities.org",
           "url": "https://alicesdumbstuff.neocities.org/main/main.html",
           "note": "Tamagotchi-style click-to-feed element presented with a scrolling banner."
-        },
-        {
-          "site": "caehdus.neocities.org",
-          "url": "https://caehdus.neocities.org/",
-          "note": "Clickable pet banner linking out to a feed-the-pet page."
         }
       ],
       "path": "components/toys/sprite-pet-from-address",
@@ -65568,14 +67001,14 @@
           "note": "Click-to-feed 'tamaNOTchi' images."
         },
         {
+          "site": "wygolvillage.neocities.org",
+          "url": "https://wygolvillage.neocities.org/",
+          "note": "Six or seven tamaNOTchi pet buttons linking to external feeding pages, plus gifypet and hammyhome."
+        },
+        {
           "site": "alicesdumbstuff.neocities.org",
           "url": "https://alicesdumbstuff.neocities.org/main/main.html",
           "note": "Tamagotchi-style click-to-feed element presented with a scrolling banner."
-        },
-        {
-          "site": "caehdus.neocities.org",
-          "url": "https://caehdus.neocities.org/",
-          "note": "Clickable pet banner linking out to a feed-the-pet page."
         }
       ],
       "path": "components/toys/virtual-pet",
@@ -66409,6 +67842,66 @@
       "a11y": "Squares carry text labels and a star shape as well as colour; the button disables once stamped; the message is a polite live region; the stamp animation is off with reduced motion.",
       "seen_on": [],
       "path": "components/widgets/daily-checkin-streak",
+      "files": [
+        "index.html",
+        "style.css",
+        "script.js",
+        "README.md",
+        "meta.json",
+        "preview.jpg"
+      ],
+      "has_preview": true
+    },
+    {
+      "id": "widgets/days-without-incident-board",
+      "name": "Days without incident board",
+      "category": "widgets",
+      "pattern": "days-without-accident-sign",
+      "summary": "A hazard-striped workshop sign with flip digits counting days without a silly mishap, plus add-a-day and oops-reset buttons.",
+      "tags": [
+        "sign",
+        "counter",
+        "days",
+        "joke",
+        "status",
+        "widget"
+      ],
+      "aesthetics": [
+        "handmade",
+        "minimal",
+        "zine"
+      ],
+      "provenance": "observed",
+      "sources": [
+        {
+          "site": "braigwen.neocities.org",
+          "url": "https://braigwen.neocities.org/",
+          "note": "A small picture of a sign announcing a number of days without an accident."
+        }
+      ],
+      "tokens": {
+        "--ik-font": "sign font",
+        "--ik-body-font": "button and note font",
+        "--ik-board": "board colour",
+        "--ik-ink": "text and border colour",
+        "--ik-stripe-a": "hazard stripe colour",
+        "--ik-stripe-b": "hazard stripe dark",
+        "--ik-tile": "digit tile",
+        "--ik-tile-ink": "digit colour",
+        "--ik-alert": "highlight and reset colour",
+        "--ik-width": "sign width"
+      },
+      "slots": [
+        "heading",
+        "what the mishap is (data-ik-what)",
+        "starting days (data-ik-days)",
+        "record line"
+      ],
+      "js": true,
+      "motion": "css",
+      "a11y": "The number is exposed as a labelled image with the plain count; buttons are real buttons; reduced motion removes the flip.",
+      "seen_on": [],
+      "path": "components/widgets/days-without-incident-board",
       "files": [
         "index.html",
         "style.css",
@@ -67975,6 +69468,11 @@
           "site": "nenrikido.neocities.org",
           "url": "https://nenrikido.neocities.org/",
           "note": "Lunar section: the moon today."
+        },
+        {
+          "site": "wygolvillage.neocities.org",
+          "url": "https://wygolvillage.neocities.org/",
+          "note": "Moon Module widget."
         }
       ],
       "path": "components/widgets/moon-phase",
@@ -68792,6 +70290,64 @@
       ]
     },
     {
+      "id": "widgets/review-type-icon-filter-bar",
+      "name": "Review type icon filter bar",
+      "category": "widgets",
+      "pattern": "review-type-filter-bar",
+      "summary": "A chunky filter bar with an 'all' button and icon buttons for music, films, TV and games that narrows a grid of review cards.",
+      "tags": [
+        "filter",
+        "reviews",
+        "icons",
+        "buttons",
+        "list",
+        "media"
+      ],
+      "aesthetics": [
+        "zine",
+        "stationery",
+        "handmade"
+      ],
+      "provenance": "observed",
+      "sources": [
+        {
+          "site": "herotrap.neocities.org",
+          "url": "https://herotrap.neocities.org/",
+          "note": "A filter bar with an all button plus icon buttons for music, movie, TV and game reviews."
+        }
+      ],
+      "tokens": {
+        "--ik-font": "body font",
+        "--ik-head-font": "heading font",
+        "--ik-paper": "card and page paper",
+        "--ik-ink": "text colour",
+        "--ik-accent": "active button and star colour",
+        "--ik-accent-ink": "text on accent",
+        "--ik-line": "outline and shadow colour",
+        "--ik-chip": "filter bar background",
+        "--ik-width": "widget width"
+      },
+      "slots": [
+        "title",
+        "review items (data-type = music, film, tv or game)",
+        "extra filter buttons"
+      ],
+      "js": true,
+      "motion": "css",
+      "a11y": "Buttons are real buttons with aria-pressed and icon labels; a status line announces the result count; reduced motion removes the pop-in.",
+      "seen_on": [],
+      "path": "components/widgets/review-type-icon-filter-bar",
+      "files": [
+        "index.html",
+        "style.css",
+        "script.js",
+        "README.md",
+        "meta.json",
+        "preview.jpg"
+      ],
+      "has_preview": true
+    },
+    {
       "id": "widgets/password-door",
       "name": "Riddle door",
       "category": "widgets",
@@ -69418,6 +70974,67 @@
         "preview.jpg"
       ],
       "has_preview": true
+    },
+    {
+      "id": "widgets/solar-conditions-gauge-panel",
+      "name": "Solar conditions gauge panel",
+      "category": "widgets",
+      "pattern": "space-weather-widget",
+      "summary": "A radio-shack style panel of needle gauges and a band table showing invented sky conditions, with a refresh button.",
+      "tags": [
+        "space",
+        "weather",
+        "gauge",
+        "radio",
+        "data",
+        "dashboard"
+      ],
+      "aesthetics": [
+        "terminal",
+        "space",
+        "handmade"
+      ],
+      "provenance": "observed",
+      "sources": [
+        {
+          "site": "camo93.neocities.org",
+          "url": "https://camo93.neocities.org/",
+          "note": "A ham radio page embeds a live solar and sky data picture as a decorative widget."
+        }
+      ],
+      "tokens": {
+        "--ik-font": "panel font",
+        "--ik-panel": "panel face",
+        "--ik-panel-edge": "bevel and rule colour",
+        "--ik-glass": "gauge and table background",
+        "--ik-ink": "main text colour",
+        "--ik-dim": "secondary text",
+        "--ik-warn": "number and fair colour",
+        "--ik-bad": "poor condition colour",
+        "--ik-needle": "needle colour",
+        "--ik-size": "panel width"
+      },
+      "slots": [
+        "title",
+        "three gauges (data-min, data-max, data-val)",
+        "band table rows",
+        "status line",
+        "data-ik-interval seconds between auto updates (0 = off)"
+      ],
+      "js": true,
+      "motion": "js",
+      "a11y": "Numbers are real text, the needles are decorative, the status line is a polite status; reduced motion turns off auto updates and needle easing.",
+      "path": "components/widgets/solar-conditions-gauge-panel",
+      "files": [
+        "index.html",
+        "style.css",
+        "script.js",
+        "README.md",
+        "meta.json",
+        "preview.jpg"
+      ],
+      "has_preview": true,
+      "seen_on": []
     },
     {
       "id": "widgets/rating-stars",
@@ -73550,7 +75167,7 @@
       "name": "Window (glossy pinstripe)",
       "category": "windows",
       "pattern": "window-aqua-glossy",
-      "summary": "Pinstriped window with a silver glossy title bar and three round buttons that close, tuck into a dock or widen it.",
+      "summary": "Pinstriped window with an apricot glossy title bar and three jelly-drop buttons that close, tuck into a dock or widen it.",
       "tags": [
         "window",
         "glossy",
@@ -73681,14 +75298,14 @@
     },
     {
       "id": "windows/window-luna-blue",
-      "name": "Window (rounded blue)",
+      "name": "Window (rounded teal)",
       "category": "windows",
       "pattern": "window-luna-blue",
-      "summary": "Rounded blue-gradient folder window with task sidebar, selectable files and glossy minimise, widen and close buttons.",
+      "summary": "Rounded teal-gradient folder window over a dusk backdrop with task sidebar, selectable files and glossy minimise, widen and close buttons.",
       "tags": [
         "window",
         "folder",
-        "blue",
+        "teal",
         "sidebar",
         "title bar",
         "desktop",

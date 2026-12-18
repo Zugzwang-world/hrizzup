@@ -1,0 +1,90 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Plain art portfolio with updates table - indie-kit</title>
+<link rel="stylesheet" href="style.css">
+</head>
+<body class="ik-demo">
+<main class="ik-demo__stage">
+<!-- ik:start -->
+<div class="ik-plain-art-portfolio-updates-table">
+  <header class="ik-plain-art-portfolio-updates-table__banner">
+    <svg class="ik-plain-art-portfolio-updates-table__banner-art" viewBox="0 0 600 120" preserveAspectRatio="xMidYMid slice" role="img" aria-label="Banner drawing: a lighthouse on a hill above a sea of pencil hatching">
+      <rect width="600" height="120" fill="#cfd8c4"/>
+      <path d="M0 90 Q150 60 300 85 T600 75 V120 H0Z" fill="#8fa386"/>
+      <path d="M0 105 Q150 85 300 100 T600 95 V120 H0Z" fill="#5f7a63"/>
+      <g stroke="#3d4f46" stroke-width="1" opacity=".5"><path d="M20 20l30 12M60 14l30 12M110 24l30 12M430 18l30 12M480 30l30 12M530 16l30 12"/></g>
+      <rect x="318" y="30" width="22" height="55" fill="#f4efe3" stroke="#2d3a34" stroke-width="2"/>
+      <rect x="318" y="48" width="22" height="9" fill="#b3402e"/>
+      <rect x="314" y="22" width="30" height="9" fill="#2d3a34"/>
+      <path d="M322 22 L329 10 L336 22Z" fill="#b3402e" stroke="#2d3a34" stroke-width="2"/>
+      <circle cx="329" cy="27" r="3" fill="#ffe27a"/>
+      <text x="20" y="48" font-family="Georgia,serif" font-size="30" font-weight="bold" fill="#2d3a34">pencil &amp; pond</text>
+    </svg>
+    <p class="ik-plain-art-portfolio-updates-table__tagline">drawings, paintings and odd experiments by Marisol Venn</p>
+  </header>
+
+  <section class="ik-plain-art-portfolio-updates-table__intro">
+    <h2>hello!</h2>
+    <p>This is my little corner for finished pictures and half-finished ones. Everything is made by me, so please ask before reposting. The site is plain on purpose: written by hand in a text editor, one cup of tea at a time.</p>
+  </section>
+
+  <div class="ik-plain-art-portfolio-updates-table__columns">
+    <section class="ik-plain-art-portfolio-updates-table__categories">
+      <h2>work</h2>
+      <ul>
+        <li><a href="#">digital</a> <span>(tablet sketches, pixel studies)</span></li>
+        <li><a href="#">traditional</a> <span>(ink, gouache, pencil)</span></li>
+        <li><a href="#">multimedia</a> <span>(collage, small animations)</span></li>
+        <li><a href="#">anything else</a> <span>(zines, stickers, doodles)</span></li>
+      </ul>
+    </section>
+
+    <section class="ik-plain-art-portfolio-updates-table__weather" data-ik-refresh="6000">
+      <h2>sky report</h2>
+      <svg class="ik-plain-art-portfolio-updates-table__weather-art" viewBox="0 0 200 100" role="img" aria-label="Small chart of invented solar readings">
+        <rect width="200" height="100" fill="#10171c"/>
+        <g class="ik-plain-art-portfolio-updates-table__grid" stroke="#2c3b44" stroke-width="1"><path d="M0 25H200M0 50H200M0 75H200M50 0V100M100 0V100M150 0V100"/></g>
+        <polyline class="ik-plain-art-portfolio-updates-table__line" fill="none" stroke="#6fe3a0" stroke-width="2" points="0,60 200,60"/>
+        <polyline class="ik-plain-art-portfolio-updates-table__line2" fill="none" stroke="#ffb454" stroke-width="2" points="0,40 200,40"/>
+      </svg>
+      <p class="ik-plain-art-portfolio-updates-table__readout">flux <b data-ik-out="flux">112</b> / storm index <b data-ik-out="kp">2</b> &middot; <span data-ik-out="mood">calm</span></p>
+      <button class="ik-plain-art-portfolio-updates-table__refresh" type="button">refresh sky</button>
+      <p class="ik-plain-art-portfolio-updates-table__fine">toy numbers, for decoration only</p>
+    </section>
+  </div>
+
+  <section class="ik-plain-art-portfolio-updates-table__updates">
+    <h2>updates:</h2>
+    <table>
+      <thead><tr><th scope="col">date</th><th scope="col">what changed</th></tr></thead>
+      <tbody>
+        <tr><td>12.14.26</td><td>added the winter pond series to traditional <span class="ik-plain-art-portfolio-updates-table__new">NEW!</span></td></tr>
+        <tr><td>12.02.26</td><td>fixed the broken thumbnail in digital <span class="ik-plain-art-portfolio-updates-table__new">NEW!</span></td></tr>
+        <tr><td>11.20.26</td><td>new sticker sheet in anything else</td></tr>
+        <tr><td>11.03.26</td><td>moved my links page; update your bookmarks</td></tr>
+        <tr><td>10.19.26</td><td>site opened. hi!</td></tr>
+      </tbody>
+    </table>
+  </section>
+
+  <section class="ik-plain-art-portfolio-updates-table__buttons" aria-label="Badges">
+    <a class="ik-plain-art-portfolio-updates-table__btn ik-plain-art-portfolio-updates-table__btn--host" href="#">hosted<br>by hand</a>
+    <a class="ik-plain-art-portfolio-updates-table__btn ik-plain-art-portfolio-updates-table__btn--editor" href="#">made in<br>a text box</a>
+    <a class="ik-plain-art-portfolio-updates-table__btn ik-plain-art-portfolio-updates-table__btn--solidarity" href="#">artists<br>stick together</a>
+    <a class="ik-plain-art-portfolio-updates-table__btn ik-plain-art-portfolio-updates-table__btn--gallery" href="#">visit the<br>gallery</a>
+  </section>
+
+  <footer class="ik-plain-art-portfolio-updates-table__nav">
+    <h2>navigation</h2>
+    <p><a href="#" aria-current="page">home</a> &middot; <a href="#">gallery</a> &middot; <a href="#">webmaster</a> &middot; <a href="#">blog</a> &middot; <a href="#">links</a></p>
+    <p class="ik-plain-art-portfolio-updates-table__copy">&copy; 2026 Marisol Venn. all drawings mine.</p>
+  </footer>
+</div>
+<!-- ik:end -->
+</main>
+<script src="script.js"></script>
+</body>
+</html>

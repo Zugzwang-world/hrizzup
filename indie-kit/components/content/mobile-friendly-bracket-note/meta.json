@@ -1,0 +1,23 @@
+{
+  "id": "content/mobile-friendly-bracket-note",
+  "name": "Mobile-friendly bracket note",
+  "category": "content",
+  "pattern": "mobile-friendly-bracket-note",
+  "summary": "A bracketed one-line note saying the site works on phones but is a bit cooler on desktop.",
+  "tags": ["note", "mobile", "disclaimer", "header", "bracket"],
+  "aesthetics": ["web1", "handmade", "minimal"],
+  "provenance": "observed",
+  "sources": [{"site": "leviathren.neocities.org", "url": "https://leviathren.neocities.org/", "note": "A short bracketed line states the site is mobile friendly but nicer on a desktop."}],
+  "tokens": {
+    "--ik-font": "note font",
+    "--ik-bg": "strip background",
+    "--ik-text": "text colour",
+    "--ik-bracket": "bracket and rule colour",
+    "--ik-accent": "emphasis colour",
+    "--ik-size": "text size"
+  },
+  "slots": ["note text"],
+  "js": false,
+  "motion": "none",
+  "a11y": "Plain paragraph text; the decorative brackets are hidden from screen readers."
+}

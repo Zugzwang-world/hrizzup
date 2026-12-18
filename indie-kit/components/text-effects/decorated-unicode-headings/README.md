@@ -11,10 +11,10 @@ Our survey of popular Neocities sites saw versions of it on:
 
 - [corru.works](https://corru.works/) - Headings like !!_CORRU__NEWS_!! and .._CORRU__WORKS_...
 - [fauux.neocities.org](https://fauux.neocities.org/) - Title in fullwidth characters framed by bracket glyphs and wave symbols.
+- [koilwood.neocities.org](https://koilwood.neocities.org/) - Title framed with alchemical symbols and spaced letters.
 - [letslearntogether.neocities.org](https://letslearntogether.neocities.org/) - Each of 14 nav links is prefixed with a different symbol (check, star, note, sigma, peace sign, infinity, heart) and some carry parenthetical descriptions.
 - [axayacatl.neocities.org](https://axayacatl.neocities.org/realms) - Headings and paragraphs use combining marks and strikethrough characters as ornament.
 - [calzonie.neocities.org](https://calzonie.neocities.org/) - Greetings in several languages with stretched letters as heading lines.
-- [cloverbell.neocities.org](https://cloverbell.neocities.org/) - Titles in decorative bracket glyphs.
 
 ## Anatomy
 - `.ik-decorated-unicode-headings` - root card and tokens

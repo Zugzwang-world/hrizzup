@@ -92,3 +92,44 @@
 @media (prefers-reduced-motion: reduce) {
   .ik-wave-bounce-letters__ch { animation: none; }
 }
+
+/* Menu board, badge and sign-off: more specimens of the same wave. */
+.ik-wave-bounce-letters__board {
+  margin: 4px auto 14px;
+  padding: 10px 14px;
+  max-width: 420px;
+  text-align: left;
+  background: #fff;
+  border: 2px solid var(--ik-ink);
+  border-radius: 10px;
+  box-shadow: 4px 4px 0 var(--ik-border);
+}
+.ik-wave-bounce-letters__menu {
+  display: flex;
+  align-items: baseline;
+  gap: 8px;
+  margin: 6px 0;
+  font-size: 1rem;
+}
+.ik-wave-bounce-letters__menu [data-ik-wave] {
+  font-family: var(--ik-display-font);
+  font-size: 1.35rem;
+  font-weight: bold;
+  padding-top: 0.3em;
+  --ik-height: 0.25em;
+}
+.ik-wave-bounce-letters__dots { flex: 1 1 auto; min-width: 12px; border-bottom: 3px dotted var(--ik-border); }
+.ik-wave-bounce-letters__badge {
+  display: inline-block;
+  margin: 0 0 12px;
+  padding: 8px 18px 4px;
+  font: bold 1.1rem var(--ik-display-font);
+  letter-spacing: 0.08em;
+  background: #fff3b0;
+  border: 3px solid var(--ik-ink);
+  border-radius: 999px;
+  transform: rotate(-3deg);
+  box-shadow: 3px 3px 0 var(--ik-ink);
+}
+.ik-wave-bounce-letters__badge [data-ik-wave] { --ik-height: 0.3em; }
+.ik-wave-bounce-letters__sign { margin: 12px 0 0; font-size: 0.85rem; font-style: italic; }

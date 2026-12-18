@@ -1,0 +1,43 @@
+{
+ "site": "leviathren.neocities.org",
+ "url": "https://leviathren.neocities.org",
+ "title": "ABYSSAL",
+ "fetched": [
+  "https://leviathren.neocities.org/"
+ ],
+ "summary": "Minimal warning/splash page with text-bracket enter and exit links. Terse and ominous.",
+ "aesthetics": [
+  "goth",
+  "minimal"
+ ],
+ "palette": [],
+ "fonts": [],
+ "layout": "Short stack of centred lines: notice, caution gif, enter/exit pair, widget, webring bar.",
+ "elements": [
+  {
+   "pattern": "splash-enter-page",
+   "category": "layouts",
+   "where": "https://leviathren.neocities.org/",
+   "desc": "Notice about JavaScript and adult content, a caution GIF, then [[ enter ]] / [[ exit ]] text links in double brackets.",
+   "standout": false
+  },
+  {
+   "pattern": "webring-nav-bar",
+   "category": "social",
+   "where": "https://leviathren.neocities.org/",
+   "desc": "Prev arrow, 'hotline webring' name, next arrow in one text row.",
+   "standout": false
+  },
+  {
+   "pattern": "new:mobile-friendliness-note",
+   "category": "content",
+   "where": "https://leviathren.neocities.org/",
+   "desc": "Bracketed line saying mobile friendly but cooler on desktop.",
+   "standout": false
+  }
+ ],
+ "third_party": [
+  "void.shroom.ink widget"
+ ],
+ "notable": "Double-bracket text enter/exit pair as an entire splash."
+}

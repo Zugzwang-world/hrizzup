@@ -25,7 +25,7 @@ Common indie-web pattern; no single source.
 | `--ik-flip-time` | how long the hinge takes |
 | `--ik-font` | UI font |
 
-Slots: the cover SVG, band and title text, the disc print SVG, the booklet pages (add or remove `__page` blocks), the spine line.
+Slots: the cover SVG, band and title text, the disc print SVG, the booklet pages (add or remove `__page` blocks), the spine line, the round price sticker on the front (`__sticker`, decorative).
 
 ## Behaviour
 Open/Close toggles a modifier class on the root. Page buttons show one booklet page at a time. Spin toggles a looping disc rotation. Nothing is stored. With reduced motion the case jumps open and the disc does not spin.

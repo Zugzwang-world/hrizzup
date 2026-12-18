@@ -1,0 +1,27 @@
+{
+  "id": "templates/pixel-sprite-header-review-filter-stack",
+  "name": "Pixel sprite-header review stack",
+  "category": "templates",
+  "pattern": "home-page-template",
+  "summary": "Spanish-language single-column pixel hub: sprite-headed sections, a review filter by medium, status rows, counters, clap button, guestbook and a looping backdrop.",
+  "tags": ["template", "pixel", "retro", "reviews", "status", "spanish"],
+  "aesthetics": ["pixel", "arcade", "handmade"],
+  "provenance": "observed",
+  "sources": [{"site": "herotrap.neocities.org", "url": "https://herotrap.neocities.org", "note": "Borrows the stacked single column of sprite-headed sections over a looping backdrop, with dated news, a review filter by medium icon and status rows."}],
+  "tokens": {
+    "--ik-bg": "page background",
+    "--ik-surface": "section surface",
+    "--ik-text": "text colour",
+    "--ik-accent": "sprite and heading accent",
+    "--ik-accent2": "link and highlight accent",
+    "--ik-border": "border colour",
+    "--ik-font-head": "heading font",
+    "--ik-font-body": "body font",
+    "--ik-loop-time": "backdrop loop speed"
+  },
+  "slots": ["backdrop", "masthead", "news", "social", "reviews", "status", "about", "gallery", "stats", "guestbook", "footer"],
+  "js": true,
+  "motion": "css",
+  "a11y": "Filter buttons report pressed state and the result count is a live region; the backdrop can be paused and is still under reduced motion.",
+  "seen_on": []
+}

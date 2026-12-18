@@ -9,8 +9,8 @@ A parchment card: a small painted hillside beside three gentle viewing notes and
 
 ## Anatomy
 - `.ik-splash-approach-gate` - root card
-- `__scene`, `__svg`, `__mist` - the inline SVG painting and its mist
-- `__text`, `__title`, `__steps` - heading and notes
+- `__scene`, `__svg`, `__mist` - the inline SVG painting (moon, birds, pines, the house with a smoking chimney and fence, a lamp-lit path and an ARCHIVE signpost) and its mist
+- `__text`, `__title`, `__steps` - heading and notes; `__ledger` - an italic line on what the archive keeps
 - `__go` - the prompt button; `__arrived` - the revealed link
 
 ## Customise

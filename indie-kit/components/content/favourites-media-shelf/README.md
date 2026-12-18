@@ -9,6 +9,7 @@ Common indie-web pattern; no single source.
 
 Our survey of popular Neocities sites saw versions of it on:
 
+- [gyarutobii.neocities.org](https://gyarutobii.neocities.org/) - Bold category labels with plain-text lists.
 - [xiokka.neocities.org](https://xiokka.neocities.org/) - Favourites lists of movies, series, music artists, games grouped by platform, and manga, each with a small image.
 
 ## Anatomy

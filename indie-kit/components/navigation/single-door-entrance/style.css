@@ -1,0 +1,18 @@
+.ik-demo{margin:0;font-family:"Courier New",Courier,monospace}
+.ik-demo__stage{min-height:600px;display:grid;place-items:center;padding:16px;box-sizing:border-box;background:#14102a repeating-linear-gradient(90deg,#1b1638 0 24px,#171230 24px 48px)}
+.ik-single-door-entrance{--ik-wall:#2a2248;--ik-door:#8a4b22;--ik-door-dark:#5e3010;--ik-frame:#3b2a1a;--ik-glow:#ffd36a;--ik-brass:#e8c34a;--ik-text:#f6eed8;--ik-open-time:.7s;--ik-door-w:min(62vw,260px);
+ display:flex;flex-direction:column;align-items:center;gap:18px;color:var(--ik-text);text-align:center}
+.ik-single-door-entrance__sign{margin:0;font-size:clamp(1.2rem,4vw,1.8rem);letter-spacing:.2em;text-transform:uppercase;border:3px double var(--ik-brass);padding:6px 16px;background:var(--ik-wall)}
+.ik-single-door-entrance__door{display:flex;flex-direction:column;align-items:center;gap:12px;color:inherit;text-decoration:none;outline-offset:8px}
+.ik-single-door-entrance__frame{position:relative;display:block;width:var(--ik-door-w);aspect-ratio:3/5;background:var(--ik-frame);padding:12px;box-sizing:border-box;box-shadow:inset 0 0 0 4px #1e140b,8px 8px 0 #0b0818;perspective:900px}
+.ik-single-door-entrance__glow{position:absolute;inset:12px;background:radial-gradient(circle at 50% 70%,#fff4c2,var(--ik-glow) 45%,#c06a1a)}
+.ik-single-door-entrance__leaf{position:absolute;inset:12px;background:var(--ik-door);transform-origin:left center;transition:transform var(--ik-open-time) steps(7);display:grid;grid-template-rows:1fr 1fr;gap:12px;padding:14px;box-sizing:border-box;box-shadow:inset 0 0 0 3px var(--ik-door-dark)}
+.ik-single-door-entrance__panel{display:block;background:linear-gradient(135deg,#a05a2c,#7a3f18);box-shadow:inset 3px 3px 0 #b9733f,inset -3px -3px 0 var(--ik-door-dark)}
+.ik-single-door-entrance__knob{position:absolute;right:14px;top:52%;width:16px;height:16px;border-radius:50%;background:var(--ik-brass);box-shadow:inset -3px -3px 0 #9c7a12,2px 2px 0 #000}
+.ik-single-door-entrance__door:hover .ik-single-door-entrance__leaf,.ik-single-door-entrance__door:focus-visible .ik-single-door-entrance__leaf{transform:rotateY(-72deg)}
+.ik-single-door-entrance__door:focus-visible .ik-single-door-entrance__frame{outline:3px dashed var(--ik-brass);outline-offset:6px}
+.ik-single-door-entrance__label{font-size:1.1rem;background:var(--ik-glow);color:#2a1606;padding:4px 12px;font-weight:bold}
+.ik-single-door-entrance__note{margin:0;font-size:.85rem;opacity:.85}
+@media (prefers-reduced-motion:reduce){.ik-single-door-entrance__leaf{transition:none}}
+
+@media (max-width:480px){.ik-demo__stage{min-height:100vh;min-height:100svh}}

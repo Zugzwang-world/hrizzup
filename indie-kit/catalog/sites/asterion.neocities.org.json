@@ -1,0 +1,48 @@
+{
+ "site": "asterion.neocities.org",
+ "url": "https://asterion.neocities.org",
+ "title": "Unicursal Maze Research",
+ "fetched": [
+  "https://asterion.neocities.org/"
+ ],
+ "summary": "A deadpan research-lab style site about maze paths. It reads like an institutional page.",
+ "aesthetics": [
+  "research-lab",
+  "deadpan"
+ ],
+ "palette": [],
+ "fonts": [],
+ "layout": "Top nav, title, update metadata, short body.",
+ "elements": [
+  {
+   "pattern": "navbar-button-row",
+   "category": "navigation",
+   "where": "https://asterion.neocities.org/",
+   "desc": "Links: Home, Achievements, Blog, Gallery, Learn, Resources.",
+   "standout": false
+  },
+  {
+   "pattern": "last-updated-stamp",
+   "category": "social",
+   "where": "https://asterion.neocities.org/",
+   "desc": "'Last Updated' date plus 'Sections Updated' line naming changed sections.",
+   "standout": true
+  },
+  {
+   "pattern": "changelog-update-log",
+   "category": "content",
+   "where": "https://asterion.neocities.org/",
+   "desc": "Per-section update note.",
+   "standout": false
+  },
+  {
+   "pattern": "new:daily-path-status",
+   "category": "content",
+   "where": "https://asterion.neocities.org/",
+   "desc": "Statement of the latest completed determined path, with a page checked for new uploads.",
+   "standout": true
+  }
+ ],
+ "third_party": [],
+ "notable": "Per-section 'Sections Updated' stamp in the header."
+}

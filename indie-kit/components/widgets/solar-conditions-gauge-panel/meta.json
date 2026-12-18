@@ -1,0 +1,27 @@
+{
+  "id": "widgets/solar-conditions-gauge-panel",
+  "name": "Solar conditions gauge panel",
+  "category": "widgets",
+  "pattern": "space-weather-widget",
+  "summary": "A radio-shack style panel of needle gauges and a band table showing invented sky conditions, with a refresh button.",
+  "tags": ["space", "weather", "gauge", "radio", "data", "dashboard"],
+  "aesthetics": ["terminal", "space", "handmade"],
+  "provenance": "observed",
+  "sources": [{"site": "camo93.neocities.org", "url": "https://camo93.neocities.org/", "note": "A ham radio page embeds a live solar and sky data picture as a decorative widget."}],
+  "tokens": {
+    "--ik-font": "panel font",
+    "--ik-panel": "panel face",
+    "--ik-panel-edge": "bevel and rule colour",
+    "--ik-glass": "gauge and table background",
+    "--ik-ink": "main text colour",
+    "--ik-dim": "secondary text",
+    "--ik-warn": "number and fair colour",
+    "--ik-bad": "poor condition colour",
+    "--ik-needle": "needle colour",
+    "--ik-size": "panel width"
+  },
+  "slots": ["title", "three gauges (data-min, data-max, data-val)", "band table rows", "status line", "data-ik-interval seconds between auto updates (0 = off)"],
+  "js": true,
+  "motion": "js",
+  "a11y": "Numbers are real text, the needles are decorative, the status line is a polite status; reduced motion turns off auto updates and needle easing."
+}

@@ -2,14 +2,15 @@
   'use strict';
 
   document.querySelectorAll('.ik-rainbow-cycle-text').forEach((root) => {
-    const target = root.querySelector('[data-ik-rainbow]');
+    const targets = root.querySelectorAll('[data-ik-rainbow]');
     const btn = root.querySelector('.ik-rainbow-cycle-text__btn');
-    if (!target) return;
+    if (!targets.length) return;
 
     // Negative step makes the colour wave travel left to right.
     const step = -(parseFloat(root.dataset.ikStep) || 0.12);
     root.style.setProperty('--ik-step', step + 's');
 
+    targets.forEach((target) => {
     const text = target.textContent;
     target.setAttribute('aria-label', text.trim());
     target.textContent = '';
@@ -33,6 +34,7 @@
         index += 1;
       });
       target.appendChild(word);
+    });
     });
 
     if (btn) {

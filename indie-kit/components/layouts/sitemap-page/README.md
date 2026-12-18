@@ -13,8 +13,8 @@ Our survey of popular Neocities sites saw versions of it on:
 - [hillhouse.neocities.org](https://hillhouse.neocities.org/) - Pages in progress list: fashion inspo, pixel club, gallery, mixtapes, covers, poems.
 - [incessantpain.neocities.org](https://incessantpain.neocities.org/) - Sitemap link in the footer.
 - [ita.toys](https://ita.toys/) - Plain text nav at bottom to blog, crafts, diary, scans, profile, wardrobe, itacore, links, updates.
+- [koilwood.neocities.org](https://koilwood.neocities.org/) - Heading '† archive' above link rows, framing the site as an archive.
 - [mism4tchedsocks.neocities.org](https://mism4tchedsocks.neocities.org/) - Map link at top and bottom.
-- [pixelglade.neocities.org](https://pixelglade.neocities.org/) - Text lists sections like freebies, resources, favourites and sitemap.
 
 ## Anatomy
 - `.ik-sitemap-page` - shell

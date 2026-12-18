@@ -1,0 +1,16 @@
+.ik-demo{margin:0;font-family:"Courier New",Courier,monospace}
+.ik-demo__stage{min-height:600px;display:grid;background:#000}
+.ik-pixel-faces-doorway{--ik-bg:#0d0b16;--ik-ink:#e9e3ff;--ik-accent:#7cf0b0;--ik-face-size:min(20vw,190px);--ik-gap:min(3vw,22px);--ik-font:"Courier New",Courier,monospace;
+ min-height:600px;display:grid;grid-template-rows:1fr auto;background:var(--ik-bg) radial-gradient(circle at 50% 45%,#231a42,var(--ik-bg) 70%);color:var(--ik-ink);font-family:var(--ik-font);box-sizing:border-box}
+.ik-pixel-faces-doorway__link{display:flex;flex-direction:column;align-items:center;justify-content:center;gap:28px;color:inherit;text-decoration:none;padding:16px;outline-offset:-8px}
+.ik-pixel-faces-doorway__row{display:flex;flex-wrap:wrap;justify-content:center;gap:var(--ik-gap)}
+.ik-pixel-faces-doorway__face{width:var(--ik-face-size);height:var(--ik-face-size);image-rendering:pixelated;box-shadow:0 0 0 4px var(--ik-ink),8px 8px 0 #000;animation:ik-pixel-faces-doorway-bob 2.4s steps(2) infinite}
+.ik-pixel-faces-doorway__face:nth-child(2){animation-delay:.3s}.ik-pixel-faces-doorway__face:nth-child(3){animation-delay:.6s}.ik-pixel-faces-doorway__face:nth-child(4){animation-delay:.9s}
+.ik-pixel-faces-doorway__link:hover .ik-pixel-faces-doorway__face,.ik-pixel-faces-doorway__link:focus-visible .ik-pixel-faces-doorway__face{box-shadow:0 0 0 4px var(--ik-accent),8px 8px 0 #000}
+.ik-pixel-faces-doorway__link:focus-visible{outline:3px dashed var(--ik-accent)}
+.ik-pixel-faces-doorway__hint{font-size:.95rem;color:var(--ik-accent);letter-spacing:.3em;text-transform:uppercase}
+.ik-pixel-faces-doorway__foot{text-align:center;font-size:.8rem;padding:10px;opacity:.85;border-top:1px dotted #5a4f86}
+@keyframes ik-pixel-faces-doorway-bob{0%{transform:translateY(0)}50%{transform:translateY(-6px)}100%{transform:translateY(0)}}
+@media (prefers-reduced-motion:reduce){.ik-pixel-faces-doorway__face{animation:none}}
+
+@media (max-width:480px){.ik-demo__stage,.ik-pixel-faces-doorway{min-height:100vh;min-height:100svh}}

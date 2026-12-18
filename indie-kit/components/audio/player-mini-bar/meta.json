@@ -40,6 +40,11 @@
       "note": "Crescendo-style MIDI player box with play, pause and stop icons and a download link."
     },
     {
+      "site": "foolsparadise.neocities.org",
+      "url": "https://foolsparadise.neocities.org/",
+      "note": "Featured-song YouTube embed with album art and previous-songs list."
+    },
+    {
       "site": "ghostingpen.net",
       "url": "https://ghostingpen.net/",
       "note": "Compact player with timestamp, previous, play, next and volume."
@@ -48,11 +53,6 @@
       "site": "ginacities.com",
       "url": "https://ginacities.com/",
       "note": "Now playing line, prev/play/next/repeat, time and volume."
-    },
-    {
-      "site": "howsoonisnow.org",
-      "url": "https://howsoonisnow.org/",
-      "note": "Pulled-from-Spotify widget with refresh icon, album art and timer."
     }
   ]
 }

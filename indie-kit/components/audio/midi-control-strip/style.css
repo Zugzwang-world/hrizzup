@@ -7,7 +7,7 @@
   display: grid;
   grid-template-columns: minmax(0, 1fr);
   place-items: center;
-  padding: 24px 16px;
+  padding: 24px 16px 64px;
   background-color: #008080;
   background-image: radial-gradient(rgba(0, 0, 0, 0.12) 1px, transparent 1.5px);
   background-size: 4px 4px;
@@ -72,3 +72,13 @@
   .ik-midi-control-strip__title { animation: none; padding-left: 0; }
   .ik-midi-control-strip__bar { transition: none; }
 }
+
+/* Demo desktop extras: a sticky note and a taskbar (demo only). */
+.ik-demo__sticky { position: absolute; right: 22px; top: 22px; width: 150px; margin: 0; padding: 14px 12px 12px; font: 13px/1.35 "Comic Sans MS", "Chalkboard SE", cursive; color: #2b2200; background: #fff38a; box-shadow: 3px 4px 0 rgba(0,0,0,.35); transform: rotate(3deg); }
+.ik-demo__sticky::before { content: ""; position: absolute; top: -8px; left: 50%; width: 14px; height: 14px; margin-left: -7px; border-radius: 50%; background: #d1301f; border: 2px solid #5a0d05; }
+.ik-demo__taskbar { position: absolute; left: 0; right: 0; bottom: 0; display: flex; align-items: center; gap: 8px; height: 36px; padding: 0 6px; box-sizing: border-box; background: #c0c0c0; border-top: 2px solid #fff; font: 12px Tahoma, Geneva, Verdana, sans-serif; color: #000; }
+.ik-demo__begin, .ik-demo__task, .ik-demo__clock { padding: 4px 10px; border: 2px solid; border-color: #fff #404040 #404040 #fff; white-space: nowrap; }
+.ik-demo__begin { font-weight: bold; }
+.ik-demo__task { flex: 0 1 180px; overflow: hidden; text-overflow: ellipsis; border-color: #404040 #fff #fff #404040; background: #d8d8d8; }
+.ik-demo__clock { margin-left: auto; border-color: #808080 #fff #fff #808080; }
+@media (max-width: 760px) { .ik-demo__sticky { display: none; } }

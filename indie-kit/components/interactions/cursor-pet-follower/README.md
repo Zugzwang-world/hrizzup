@@ -11,6 +11,7 @@ Our survey of popular Neocities sites saw versions of it on:
 
 - [cco0orn.neocities.org](https://cco0orn.neocities.org/) - Tiny floating character image drifting on the page.
 - [corruptedunicorn.neocities.org](https://corruptedunicorn.neocities.org/) - Neko cat that chases the pointer, linked from the heading.
+- [wygolvillage.neocities.org](https://wygolvillage.neocities.org/) - Neko heading linking to the webneko cat.
 
 ## Anatomy
 - `.ik-cursor-pet-follower` - root (the yard), tokens, `data-ik-speed` (px per second) and `data-ik-sleep` (ms until nap)

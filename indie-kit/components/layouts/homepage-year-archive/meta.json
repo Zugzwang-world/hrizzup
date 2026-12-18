@@ -26,6 +26,6 @@
   "slots": ["title and sub-line", "one tab per year with file name", "year notes (in script.js)", "open-this-version link"],
   "js": true,
   "motion": "css",
-  "a11y": "Year buttons are a proper tablist with arrow-key movement and aria-selected; the preview pictures are decorative; the fade is removed with reduced motion.",
+  "a11y": "Year buttons are a proper tablist with arrow-key movement and aria-selected; the preview pictures are decorative; the fade and the 2025 cursor blink stop with reduced motion.",
   "seen_on": []
 }

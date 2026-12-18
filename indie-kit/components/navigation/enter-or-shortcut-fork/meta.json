@@ -1,0 +1,24 @@
+{
+  "id": "navigation/enter-or-shortcut-fork",
+  "name": "Enter-or-shortcut fork",
+  "category": "navigation",
+  "pattern": "two-path-entry",
+  "summary": "A splash-page choice between a big ENTER button for the full tour and a small shortcut link straight to the point.",
+  "tags": ["splash", "entry", "enter", "shortcut", "landing"],
+  "aesthetics": ["web1", "handmade", "maximalist"],
+  "provenance": "observed",
+  "sources": [{"site": "bondiaries.neocities.org", "url": "https://bondiaries.neocities.org/", "note": "A splash offers a big ENTER button against a cheeky shortcut link for visitors who want the quick route."}],
+  "tokens": {
+    "--ik-font": "font",
+    "--ik-bg": "card background",
+    "--ik-text": "text colour",
+    "--ik-main": "ENTER button colour",
+    "--ik-main-text": "ENTER button text",
+    "--ik-quiet": "shortcut button colour",
+    "--ik-line": "border and shadow colour"
+  },
+  "slots": ["kicker", "title", "both path labels and hints", "footer joke", "link targets"],
+  "js": false,
+  "motion": "none",
+  "a11y": "A labelled nav with two real links; the current choice is marked with aria-current and a doubled outline; focus is a thick outline."
+}

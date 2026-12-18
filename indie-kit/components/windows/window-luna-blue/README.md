@@ -1,15 +1,15 @@
-# Window (rounded blue)
-A rounded blue-gradient folder window with a task sidebar, selectable files and glossy control buttons.
+# Window (rounded teal)
+A rounded teal-gradient folder window with a task sidebar, selectable files and glossy control buttons.
 
 ## What it is
-The early-2000s "friendly" window: a candy-blue title bar with rounded top corners, a pale sidebar of tasks and details, and a grid of files. Colours and shapes are our own; a mix-tape folder stands in for any gallery, downloads page or link list.
+The early-2000s "friendly" window: a glossy title bar (here sea-teal, with an amber close button and leaf-shaped buttons) with rounded top corners, a pale sidebar of tasks and details, and a grid of files. Colours and shapes are our own; a mix-tape folder stands in for any gallery, downloads page or link list.
 
 ## Seen on
 Common indie-web pattern; no single source.
 
 ## Anatomy
 - `.ik-window-luna-blue` - root, tokens and width
-- `__frame` - blue outer shell, focus target
+- `__frame` - teal outer shell, focus target
 - `__titlebar`, `__icon`, `__title`, `__controls`, `__btn--min|max|close` - title strip and buttons
 - `__content` - body row
 - `__side`, `__panel`, `__panelhead`, `__tasks`, `__details` - the sidebar

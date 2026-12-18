@@ -101,3 +101,8 @@
 @media (prefers-reduced-motion: reduce) {
   .ik-filename-section-explorer * { transition: none !important; animation: none !important; }
 }
+.ik-filename-section-explorer__pie { float: right; width: clamp(72px, 18vw, 132px); height: auto; margin: 0 0 8px 12px; image-rendering: pixelated; }
+.ik-filename-section-explorer__facts { clear: both; display: flex; flex-wrap: wrap; gap: 8px; margin: 4px 0 12px; padding: 0; }
+.ik-filename-section-explorer__facts div { flex: 1 1 9em; padding: 6px 8px; background: #ffffe1; border: 1px solid #000; box-shadow: 2px 2px 0 #808080; font-size: 14px; }
+.ik-filename-section-explorer__facts dt { font-weight: bold; color: #000080; }
+.ik-filename-section-explorer__facts dd { margin: 0; color: #111; }

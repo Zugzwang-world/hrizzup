@@ -13,8 +13,8 @@ Our survey of popular Neocities sites saw versions of it on:
 - [gify.pet](https://gify.pet/) - Embeddable pets with name, element, sprite type, map and colour options carried in the address.
 - [ginacities.com](https://ginacities.com/) - 'My pet doggy' section with embedded Godot game to adopt a dog.
 - [shens.world](https://shens.world/) - Click-to-feed 'tamaNOTchi' images.
+- [wygolvillage.neocities.org](https://wygolvillage.neocities.org/) - Six or seven tamaNOTchi pet buttons linking to external feeding pages, plus gifypet and hammyhome.
 - [alicesdumbstuff.neocities.org](https://alicesdumbstuff.neocities.org/main/main.html) - Tamagotchi-style click-to-feed element presented with a scrolling banner.
-- [caehdus.neocities.org](https://caehdus.neocities.org/) - Clickable pet banner linking out to a feed-the-pet page.
 
 ## Anatomy
 - `.ik-virtual-pet` - root, settings in `data-ik-name` and `data-ik-tick`

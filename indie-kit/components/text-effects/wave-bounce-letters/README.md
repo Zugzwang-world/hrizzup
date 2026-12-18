@@ -2,7 +2,7 @@
 Letters hop one after another so a little wave runs through a headline; type your own words and watch them bounce.
 
 ## What it is
-A headline split into letters, each with the same hop animation delayed by its position. Letters take turns in four candy colours. The demo is a bakery postcard with a text box.
+A headline split into letters, each with the same hop animation delayed by its position. Letters take turns in four candy colours. The demo is a bakery postcard: the headline, three menu-board items and a "HOT TRAY!" badge all wave, each at its own hop height, plus a text box. Every element marked `data-ik-wave` is split.
 
 ## Seen on
 Common indie-web pattern; no single source.
@@ -12,7 +12,9 @@ Common indie-web pattern; no single source.
 - `__text` - element marked `data-ik-wave`, rebuilt into letters
 - `__word`, `__ch` - word wrapper and single letter (index in `--i`)
 - `__form`, `__label`, `__input`, `__btn` - the "try your own words" form
-- `__small`, `__line` - plain text
+- `__board`, `__menu`, `__dots` - menu board whose item names also wave
+- `__badge` - tilted sticker with its own smaller wave
+- `__small`, `__line`, `__sign` - plain text
 
 ## Customise
 | Token | Controls |

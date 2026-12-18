@@ -64,3 +64,4 @@
   .ik-splash-approach-gate__svg,
   .ik-splash-approach-gate__mist { transition: none; }
 }
+.ik-splash-approach-gate__ledger { margin: 0 0 16px; padding-top: 10px; border-top: 1px dashed currentColor; font-size: 0.85rem; font-style: italic; line-height: 1.45; }

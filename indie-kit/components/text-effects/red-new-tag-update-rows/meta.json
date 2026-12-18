@@ -1,0 +1,17 @@
+{
+  "id": "text-effects/red-new-tag-update-rows",
+  "name": "Red NEW tag on update rows",
+  "category": "text-effects",
+  "pattern": "new-updated-badge-inline",
+  "summary": "A dated updates table where the newest rows get a small red NEW tag and a highlighted row.",
+  "tags": ["new", "badge", "updates", "table", "inline"],
+  "aesthetics": ["web1", "90s", "handmade"],
+  "provenance": "observed",
+  "sources": [{"site": "camo93.neocities.org", "url": "https://camo93.neocities.org/", "note": "A small red NEW badge sits beside the latest rows of a dated updates table."}],
+  "tokens": {"--ik-bg": "table background", "--ik-text": "text colour", "--ik-head": "caption colour", "--ik-head-text": "caption text", "--ik-line": "row lines", "--ik-tag-bg": "tag colour", "--ik-tag-text": "tag text", "--ik-font": "font", "--ik-blink": "tag pulse period"},
+  "slots": ["rows", "date", "text", "tag word"],
+  "js": false,
+  "motion": "css",
+  "a11y": "A real table with header cells; the tag is readable text; the gentle pulse stays under 3 per second and stops under reduced motion.",
+  "seen_on": []
+}

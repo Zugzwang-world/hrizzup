@@ -10,6 +10,7 @@ Common indie-web pattern; no single source.
 Our survey of popular Neocities sites saw versions of it on:
 
 - [cloverbell.neocities.org](https://cloverbell.neocities.org/) - Small pixel icons and picofday image.
+- [gyarutobii.neocities.org](https://gyarutobii.neocities.org/) - Row of twelve identical decorative images as header trim.
 - [xiokka.neocities.org](https://xiokka.neocities.org/) - Pixel art pieces and a small widget in the buttons area.
 
 ## Anatomy

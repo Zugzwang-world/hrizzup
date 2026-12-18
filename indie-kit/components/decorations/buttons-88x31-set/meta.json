@@ -45,14 +45,14 @@
       "note": "Three 88x31 buttons."
     },
     {
+      "site": "camo93.neocities.org",
+      "url": "https://camo93.neocities.org/",
+      "note": "Footer row of small image buttons (Neocities, editor, solidarity banner, gallery button)."
+    },
+    {
       "site": "dreamy.neocities.org",
       "url": "https://dreamy.neocities.org/",
       "note": "Three animated banners linking to separate projects."
-    },
-    {
-      "site": "feelingmachine.moe",
-      "url": "https://feelingmachine.moe/",
-      "note": "Two footer button gifs."
     }
   ]
 }

@@ -1,0 +1,3 @@
+templates/plain-art-portfolio-updates-table
+templates/retro-warning-splash-changelog-gate
+templates/whimsical-shrine-music-neighbour-column

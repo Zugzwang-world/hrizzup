@@ -23,7 +23,7 @@ Instead of headings, every section of the page is a file in a pretend folder. Th
 | `--ik-paper`, `--ik-ink` | pane and text colours |
 | `--ik-accent` | extension colour, focus ring |
 
-Slots: path in the title bar, file names, each section's text, the `LINES` array in script.js, `data-ik-start` (file opened first).
+Slots: path in the title bar, the about.txt pixel pie (inline SVG, `__pie`) and its `__facts` cards, file names, each section's text, the `LINES` array in script.js, `data-ik-start` (file opened first).
 
 ## Behaviour
 Clicking a file (or using arrow keys) shows its panel and updates the status bar. Run types the program output line by line. Nothing is stored. With reduced motion the output appears whole.

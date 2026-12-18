@@ -1,7 +1,7 @@
 {
   "category": "widgets",
-  "generated": "2026-12-18T15:02:18.537Z",
-  "observed_patterns": 30,
+  "generated": "2026-12-18T15:15:48.263Z",
+  "observed_patterns": 33,
   "patterns": [
     {
       "pattern": "theme-switcher",
@@ -275,6 +275,25 @@
       ]
     },
     {
+      "pattern": "moon-phase",
+      "hint": "current moon phase computed locally",
+      "count": 2,
+      "observations": [
+        {
+          "site": "nenrikido.neocities.org",
+          "where": "https://nenrikido.neocities.org/",
+          "desc": "Lunar section: the moon today.",
+          "standout": false
+        },
+        {
+          "site": "wygolvillage.neocities.org",
+          "where": "https://wygolvillage.neocities.org/",
+          "desc": "Moon Module widget.",
+          "standout": false
+        }
+      ]
+    },
+    {
       "pattern": "my-local-time",
       "hint": "it is 3am for me clock with greeting",
       "count": 2,
@@ -436,19 +455,6 @@
       ]
     },
     {
-      "pattern": "moon-phase",
-      "hint": "current moon phase computed locally",
-      "count": 1,
-      "observations": [
-        {
-          "site": "nenrikido.neocities.org",
-          "where": "https://nenrikido.neocities.org/",
-          "desc": "Lunar section: the moon today.",
-          "standout": false
-        }
-      ]
-    },
-    {
       "pattern": "new:data-import-export-panel",
       "hint": "",
       "count": 1,
@@ -457,6 +463,19 @@
           "site": "neocities.corru.observer",
           "where": "https://neocities.corru.observer/",
           "desc": "Import file, export file, select, delete buttons plus string import and a URL list textarea with Save.",
+          "standout": true
+        }
+      ]
+    },
+    {
+      "pattern": "new:days-without-accident-sign",
+      "hint": "",
+      "count": 1,
+      "observations": [
+        {
+          "site": "braigwen.neocities.org",
+          "where": "https://braigwen.neocities.org/",
+          "desc": "Image saying 4 days without an accident.",
           "standout": true
         }
       ]
@@ -527,6 +546,19 @@
       ]
     },
     {
+      "pattern": "new:review-type-filter-bar",
+      "hint": "",
+      "count": 1,
+      "observations": [
+        {
+          "site": "herotrap.neocities.org",
+          "where": "https://herotrap.neocities.org/",
+          "desc": "'filtrar' bar with all plus icon buttons for music, movie, TV and game reviews.",
+          "standout": true
+        }
+      ]
+    },
+    {
       "pattern": "new:self-hosted-webtools-links",
       "hint": "",
       "count": 1,
@@ -535,6 +567,19 @@
           "site": "xiokka.neocities.org",
           "where": "https://xiokka.neocities.org/",
           "desc": "Row of quick links to home-made tools: a notepad, web phone, a web-ring builder widget and small projects.",
+          "standout": true
+        }
+      ]
+    },
+    {
+      "pattern": "new:space-weather-widget",
+      "hint": "",
+      "count": 1,
+      "observations": [
+        {
+          "site": "camo93.neocities.org",
+          "where": "https://camo93.neocities.org/",
+          "desc": "Embedded live solar-terrestrial data image from a ham radio site, used as a decorative data widget.",
           "standout": true
         }
       ]

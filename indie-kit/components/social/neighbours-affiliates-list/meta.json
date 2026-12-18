@@ -38,6 +38,16 @@
       "note": "A centred owl box that showcases a neighbour site, with a small close 'x' beneath."
     },
     {
+      "site": "devils.gay",
+      "url": "https://devils.gay/",
+      "note": "'Friends & affiliates' section with invitation to visit."
+    },
+    {
+      "site": "foolsparadise.neocities.org",
+      "url": "https://foolsparadise.neocities.org/",
+      "note": "Grid of about 21 neighbour buttons in rows of three."
+    },
+    {
       "site": "lainzine.org",
       "url": "https://lainzine.org/",
       "note": "Four friend sites listed."
@@ -46,16 +56,6 @@
       "site": "petrapixel.neocities.org",
       "url": "https://petrapixel.neocities.org/",
       "note": "Supporter and neighbour button grids with hover previews."
-    },
-    {
-      "site": "prophetesque.gay",
-      "url": "https://prophetesque.gay/",
-      "note": "Affiliates section headed 'Friends, and others; check 'em out!'."
-    },
-    {
-      "site": "sygnus.org",
-      "url": "https://sygnus.org/",
-      "note": "Sister Sites section with webcomic and prequel."
     }
   ]
 }

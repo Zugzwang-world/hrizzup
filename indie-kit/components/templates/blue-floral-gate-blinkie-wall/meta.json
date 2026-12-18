@@ -1,0 +1,27 @@
+{
+  "id": "templates/blue-floral-gate-blinkie-wall",
+  "name": "Blue floral gate with blinkie wall",
+  "category": "templates",
+  "pattern": "home-page-template",
+  "summary": "Soft blue fantasy gate page: floral dividers, labelled notice blocks, a safety-sign day counter, a wall of blinkie buttons and a go-in knight.",
+  "tags": ["template", "gate", "blinkies", "floral", "fantasy", "splash"],
+  "aesthetics": ["cottagecore", "handmade", "pixel"],
+  "provenance": "observed",
+  "sources": [{"site": "braigwen.neocities.org", "url": "https://braigwen.neocities.org", "note": "Borrows the single-column gate: floral dividers top and bottom, labelled notice blocks, a button wall, a safety-sign counter and a knight at the entrance."}],
+  "tokens": {
+    "--ik-bg": "page colour",
+    "--ik-surface": "notice background",
+    "--ik-text": "text colour",
+    "--ik-accent": "links and title colour",
+    "--ik-border": "border colour",
+    "--ik-petal": "divider petal colour",
+    "--ik-warn": "sign and notice yellow",
+    "--ik-font-head": "heading font",
+    "--ik-font-body": "body font"
+  },
+  "slots": ["floral divider", "title", "notice blocks", "days sign", "link row", "blinkie wall", "gate with knight"],
+  "js": true,
+  "motion": "css",
+  "a11y": "Buttons and links are real controls with visible focus, the reply is a polite live region, and blinking and the knight's walk stop under reduced motion.",
+  "seen_on": []
+}

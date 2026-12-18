@@ -84,3 +84,27 @@
 @media (prefers-reduced-motion: reduce) {
   .ik-reaction-emoji-bar__pill.is-bump .ik-reaction-emoji-bar__num { animation: none; }
 }
+
+/* Polish: a bigger post card on a pinned chat-room board, with a hand-drawn sticky tab. */
+.ik-demo__stage { padding: clamp(24px, 6vw, 56px) clamp(16px, 5vw, 48px); }
+.ik-reaction-emoji-bar {
+  width: min(100%, 760px);
+  font-size: 18px;
+  padding: 26px 28px;
+  position: relative;
+  background-image: linear-gradient(180deg, rgba(143, 123, 255, 0.14), transparent 55%);
+  box-shadow: 8px 8px 0 rgba(0, 0, 0, 0.5), 0 0 0 1px #000;
+  transform: rotate(-0.6deg);
+}
+.ik-reaction-emoji-bar::before {
+  content: "";
+  position: absolute;
+  top: -12px;
+  left: 50%;
+  width: 96px;
+  height: 22px;
+  margin-left: -48px;
+  background: repeating-linear-gradient(45deg, rgba(255, 223, 94, 0.75) 0 6px, rgba(255, 223, 94, 0.55) 6px 12px);
+  transform: rotate(2deg);
+  box-shadow: 0 1px 2px rgba(0, 0, 0, 0.4);
+}

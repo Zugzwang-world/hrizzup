@@ -27,6 +27,11 @@
       "site": "bogleech.com",
       "url": "https://bogleech.com/",
       "note": "Thumbnail, bold title and one-line blurb cards for each article."
+    },
+    {
+      "site": "detondev.neocities.org",
+      "url": "https://detondev.neocities.org/",
+      "note": "Three titled fragments each with a one-line poetic caption, acting as teasers for pages."
     }
   ]
 }

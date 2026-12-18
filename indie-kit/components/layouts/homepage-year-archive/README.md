@@ -11,7 +11,7 @@ The author rebuilds the front page every year and refuses to delete the old ones
 - `.ik-homepage-year-archive` - root card; `__head`, `__title`, `__sub`
 - `__years`, `__tab` - the tablist, one button per year
 - `__view`, `__chrome`, `__url` - the mini browser frame
-- `__shot--2024` / `--2025` / `--2026` - the drawn previews
+- `__shot--2024` / `--2025` / `--2026` - the drawn previews: tiny working homepages built from `__m-title`, `__m-nav`, `__m-cards` (2026), `__m-split` with a blinking `__m-cursor` (2025) and the cut-paper `__m-cut` boxes (2024), each with a `__m-foot`
 - `__note`, `__open` - description and the link
 
 ## Customise
@@ -25,7 +25,7 @@ The author rebuilds the front page every year and refuses to delete the old ones
 Slots: add a year by copying a tab and a `__shot`, then give it a line in the `NOTES` map in script.js.
 
 ## Behaviour
-Clicking or arrowing between tabs shows that year's preview, updates the file name, and writes its note. Nothing is stored. Reduced motion removes the fade.
+Clicking or arrowing between tabs shows that year's preview, updates the file name, and writes its note. Nothing is stored. The 2025 preview has a blinking terminal cursor. Reduced motion removes the fade and stops the cursor.
 
 ## Accessibility
 Tablist with `aria-selected`, roving tabindex and arrow keys; decorative previews are `aria-hidden`; visible focus ring.

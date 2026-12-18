@@ -9,12 +9,12 @@ Common indie-web pattern; no single source.
 
 Our survey of popular Neocities sites saw versions of it on:
 
+- [asterion.neocities.org](https://asterion.neocities.org/) - 'Last Updated' date plus 'Sections Updated' line naming changed sections.
 - [abnormalsweater.neocities.org](https://abnormalsweater.neocities.org/) - Plain last-updated line near the footer.
 - [antikrist.lol](https://antikrist.lol/) - Last Updated date in footer with est. years.
 - [clubnintendoarchives.neocities.org](https://clubnintendoarchives.neocities.org/) - Dated last-updated line near the top.
 - [frammyjammy.com](https://frammyjammy.com/) - Timestamp in the status panel.
 - [incessantpain.neocities.org](https://incessantpain.neocities.org/) - Dated footer line with a tiny icon and animated divider GIF.
-- [marea.net.ar](https://marea.net.ar/) - Last updated date at the bottom.
 
 ## Anatomy
 - `.ik-last-updated-stamp` - root, holds tokens and `data-ik-date`

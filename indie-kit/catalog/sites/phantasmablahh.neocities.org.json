@@ -1,0 +1,34 @@
+{
+ "site": "phantasmablahh.neocities.org",
+ "url": "https://phantasmablahh.neocities.org",
+ "title": "Don't go in the coffin just yet!",
+ "fetched": [
+  "https://phantasmablahh.neocities.org/"
+ ],
+ "summary": "Jokey one-image entrance: a door GIF as the only link. Playful, scrappy.",
+ "aesthetics": [
+  "goofy",
+  "gif"
+ ],
+ "palette": [],
+ "fonts": [],
+ "layout": "Centred stack: welcome gif, door gif, two angel images; page scaled to 0.61 on mobile.",
+ "elements": [
+  {
+   "pattern": "splash-enter-page",
+   "category": "layouts",
+   "where": "https://phantasmablahh.neocities.org/",
+   "desc": "Heading 'ENTER THE DOOR DUDE YOU'RE HOLDING UP THE LINE.' above a clickable door GIF.",
+   "standout": true
+  },
+  {
+   "pattern": "new:door-gif-entrance",
+   "category": "navigation",
+   "where": "https://phantasmablahh.neocities.org/",
+   "desc": "A door image as the single link into the site.",
+   "standout": true
+  }
+ ],
+ "third_party": [],
+ "notable": "Door GIF as the entrance with a cheeky impatient heading."
+}

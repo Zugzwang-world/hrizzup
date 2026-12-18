@@ -1,0 +1,36 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Review type icon filter bar - indie-kit</title>
+<link rel="stylesheet" href="style.css">
+</head>
+<body class="ik-demo">
+<main class="ik-demo__stage">
+<!-- ik:start -->
+<section class="ik-review-type-icon-filter-bar" aria-label="Reviews">
+  <h2 class="ik-review-type-icon-filter-bar__title">Mabel's Verdicts</h2>
+  <div class="ik-review-type-icon-filter-bar__bar" role="group" aria-label="Filter reviews by type">
+    <span class="ik-review-type-icon-filter-bar__label">filter:</span>
+    <button type="button" class="ik-review-type-icon-filter-bar__btn" data-type="all" aria-pressed="true">all</button>
+    <button type="button" class="ik-review-type-icon-filter-bar__btn" data-type="music" aria-pressed="false" aria-label="music"><svg viewBox="0 0 16 16" aria-hidden="true"><path d="M6 2h8v9.5a2.5 2 0 1 1-1.5-1.8V4.5H7.5V12a2.5 2 0 1 1-1.5-1.8z"/></svg></button>
+    <button type="button" class="ik-review-type-icon-filter-bar__btn" data-type="film" aria-pressed="false" aria-label="films"><svg viewBox="0 0 16 16" aria-hidden="true"><path d="M1 3h14v10H1zM3 5v2h2V5zm0 4v2h2V9zm8-4v2h2V5zm0 4v2h2V9zM6.5 5v6h3V5z"/></svg></button>
+    <button type="button" class="ik-review-type-icon-filter-bar__btn" data-type="tv" aria-pressed="false" aria-label="tv shows"><svg viewBox="0 0 16 16" aria-hidden="true"><path d="M1 4h14v8H1zm2 2v4h10V6zM5 1l3 3 3-3 .7.7L8 5 4.3 1.7zM5 13h6v2H5z"/></svg></button>
+    <button type="button" class="ik-review-type-icon-filter-bar__btn" data-type="game" aria-pressed="false" aria-label="games"><svg viewBox="0 0 16 16" aria-hidden="true"><path d="M3 4h10l2 7-1.5 1.5L11 10H5l-2.5 2.5L1 11zm1.5 2v1H3.5v1h1v1h1V8h1V7h-1V6zm6 .5a.8.8 0 1 0 0 1.6.8.8 0 0 0 0-1.6zm1.5 1.5a.8.8 0 1 0 0 1.6.8.8 0 0 0 0-1.6z"/></svg></button>
+    <span class="ik-review-type-icon-filter-bar__count" role="status"></span>
+  </div>
+  <ul class="ik-review-type-icon-filter-bar__list">
+    <li class="ik-review-type-icon-filter-bar__item" data-type="music"><span class="ik-review-type-icon-filter-bar__tag">music</span><h3>Lantern Hours &mdash; The Pale Kettles</h3><p class="ik-review-type-icon-filter-bar__stars" aria-label="4 out of 5">&#9733;&#9733;&#9733;&#9733;&#9734;</p><p>Eleven songs about missing the last bus. The drum machine sounds like it is whispering.</p></li>
+    <li class="ik-review-type-icon-filter-bar__item" data-type="film"><span class="ik-review-type-icon-filter-bar__tag">film</span><h3>The Lighthouse Lends a Hand</h3><p class="ik-review-type-icon-filter-bar__stars" aria-label="5 out of 5">&#9733;&#9733;&#9733;&#9733;&#9733;</p><p>A tiny cosy disaster movie. I cried at the soup scene and I regret nothing.</p></li>
+    <li class="ik-review-type-icon-filter-bar__item" data-type="tv"><span class="ik-review-type-icon-filter-bar__tag">tv</span><h3>Moss Court, season two</h3><p class="ik-review-type-icon-filter-bar__stars" aria-label="3 out of 5">&#9733;&#9733;&#9733;&#9734;&#9734;</p><p>Great villain, wobbly middle. Episode six is a perfect half hour of nonsense.</p></li>
+    <li class="ik-review-type-icon-filter-bar__item" data-type="game"><span class="ik-review-type-icon-filter-bar__tag">game</span><h3>Turnip Tactics</h3><p class="ik-review-type-icon-filter-bar__stars" aria-label="4 out of 5">&#9733;&#9733;&#9733;&#9733;&#9734;</p><p>A farming puzzle where the crops fight back. Lost a whole Sunday, gained a cabbage army.</p></li>
+    <li class="ik-review-type-icon-filter-bar__item" data-type="music"><span class="ik-review-type-icon-filter-bar__tag">music</span><h3>Bathwater Symphony No. 3</h3><p class="ik-review-type-icon-filter-bar__stars" aria-label="2 out of 5">&#9733;&#9733;&#9734;&#9734;&#9734;</p><p>Ambitious. Mostly taps and drips. Lovely for sleeping, bad for the commute.</p></li>
+    <li class="ik-review-type-icon-filter-bar__item" data-type="game"><span class="ik-review-type-icon-filter-bar__tag">game</span><h3>Dusk Delivery</h3><p class="ik-review-type-icon-filter-bar__stars" aria-label="5 out of 5">&#9733;&#9733;&#9733;&#9733;&#9733;</p><p>You are a moth with a postbag. That is the whole pitch and it is enough.</p></li>
+  </ul>
+</section>
+<!-- ik:end -->
+</main>
+<script src="script.js"></script>
+</body>
+</html>

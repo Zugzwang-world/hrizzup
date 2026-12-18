@@ -30,7 +30,7 @@
     if (!target) return;
 
     root.style.setProperty('--ik-delay', (parseFloat(root.dataset.ikDelay) || 0.08) + 's');
-    build(target, target.textContent);
+    root.querySelectorAll('[data-ik-wave]').forEach((el) => build(el, el.textContent));
 
     if (form && input) {
       form.addEventListener('submit', (event) => {

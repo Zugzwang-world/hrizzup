@@ -102,3 +102,9 @@
   .ik-webring-badge-widget__orbit,
   .ik-webring-badge-widget__star { animation: none; }
 }
+
+/* Polish: bigger badge so it holds the page, pinned with a little ribbon shadow. */
+.ik-webring-badge-widget {
+  --ik-size: clamp(30px, 6.4vw, 46px);
+  box-shadow: 0.2em 0.2em 0 #e6c8f0, 0.2em 0.2em 0 2px #5a2a63;
+}

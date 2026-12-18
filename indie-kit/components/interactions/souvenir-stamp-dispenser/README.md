@@ -8,6 +8,7 @@ Every click gives the visitor a small keepsake: a card with a twirling rainbow s
 - `.ik-souvenir-stamp-dispenser` - root and tokens
 - `__machine`, `__sign`, `__hint`, `__button`, `__slot` - the dispenser
 - `__tray`, `__title`, `__count` - the collection header
+- `__notice`, `__ticket`, `__notice-title`, `__notice-list` - the invented gift shop notice with an admission stub, pinned under the tin
 - `__cards` and `__card` - printed souvenirs (`__card-name`, `__card-no`, `--fresh` for the newest)
 - `__empty`, `__reset` - empty message and the empty-the-tin button
 - `__defs` - hidden SVG star and rainbow gradient

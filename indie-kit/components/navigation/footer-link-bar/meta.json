@@ -38,6 +38,11 @@
       "note": "No nav bar; one plain row of text links at the bottom for about, resources, journal, media logs, links and projects."
     },
     {
+      "site": "camo93.neocities.org",
+      "url": "https://camo93.neocities.org/",
+      "note": "Block headed 'navigation' with links to home, gallery, webmaster, blog and links."
+    },
+    {
       "site": "marea.net.ar",
       "url": "https://marea.net.ar/",
       "note": "Credits link and obfuscated contact line."
@@ -51,11 +56,6 @@
       "site": "ohmi.art",
       "url": "https://ohmi.art/",
       "note": "Slash-separated text nav: Home, Commissions, Characters, Gallery, Support."
-    },
-    {
-      "site": "pixelsafari.neocities.org",
-      "url": "https://pixelsafari.neocities.org/",
-      "note": "Bold footer repeating nav links separated by hyphens."
     }
   ]
 }

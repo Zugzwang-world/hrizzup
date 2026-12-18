@@ -89,3 +89,36 @@
 @media (prefers-reduced-motion: reduce) {
   .ik-sparkle-glitter-text__star { animation: none; opacity: 0.9; transform: none; }
 }
+
+/* Dance card and badge: the same glitter fill and stars at smaller sizes. */
+.ik-sparkle-glitter-text__card {
+  list-style: none;
+  margin: 0 auto 14px;
+  padding: 8px 14px;
+  max-width: 440px;
+  text-align: left;
+  border: 1px dashed var(--ik-border);
+  background: rgba(0, 0, 0, 0.25);
+}
+.ik-sparkle-glitter-text__card li {
+  display: flex;
+  flex-wrap: wrap;
+  justify-content: space-between;
+  align-items: baseline;
+  gap: 2px 12px;
+  padding: 4px 0;
+  border-bottom: 1px dotted rgba(233, 201, 255, 0.4);
+  font-size: 0.9rem;
+}
+.ik-sparkle-glitter-text__card li:last-child { border-bottom: 0; }
+.ik-sparkle-glitter-text__words--mini { font-size: 1.7rem; padding: 0 0.15em; }
+.ik-sparkle-glitter-text__badge {
+  display: inline-block;
+  margin: 0 0 14px;
+  padding: 2px 16px;
+  border: 2px solid var(--ik-border);
+  border-radius: 999px;
+  transform: rotate(-4deg);
+  background: #3b1f5e;
+}
+.ik-sparkle-glitter-text__words--badge { font-size: 1.6rem; padding: 0 0.1em; }

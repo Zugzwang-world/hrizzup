@@ -1,12 +1,12 @@
 {
   "category": "layouts",
-  "generated": "2026-12-18T15:02:18.537Z",
-  "observed_patterns": 23,
+  "generated": "2026-12-18T15:15:48.263Z",
+  "observed_patterns": 24,
   "patterns": [
     {
       "pattern": "splash-enter-page",
       "hint": "entrance page with ENTER button, warnings and best-viewed-in notes",
-      "count": 36,
+      "count": 44,
       "observations": [
         {
           "site": "14-4ml.net",
@@ -69,6 +69,18 @@
           "standout": true
         },
         {
+          "site": "overthesea.neocities.org",
+          "where": "https://overthesea.neocities.org/",
+          "desc": "Single large ENTER heading as the only link.",
+          "standout": true
+        },
+        {
+          "site": "phantasmablahh.neocities.org",
+          "where": "https://phantasmablahh.neocities.org/",
+          "desc": "Heading 'ENTER THE DOOR DUDE YOU'RE HOLDING UP THE LINE.' above a clickable door GIF.",
+          "standout": true
+        },
+        {
           "site": "qtbeans.neocities.org",
           "where": "https://qtbeans.neocities.org/",
           "desc": "Enter button to desktop home and a separate Mobile button to a responsive version.",
@@ -90,6 +102,18 @@
           "site": "swiftyshq.neocities.org",
           "where": "https://swiftyshq.neocities.org/",
           "desc": "Click to enter button with notices: uses some JavaScript, best in Firefox forks, mobile and desktop, mostly screen-reader friendly, mild swearing, contact for access issues.",
+          "standout": true
+        },
+        {
+          "site": "sword-of-moonlight.moe",
+          "where": "https://sword-of-moonlight.moe/",
+          "desc": "Banner, 18+ content note, then a single enter link.",
+          "standout": true
+        },
+        {
+          "site": "tapeykatt.neocities.org",
+          "where": "https://tapeykatt.neocities.org/",
+          "desc": "Click the logo to enter, with a warning about autoplaying music and JavaScript.",
           "standout": true
         },
         {
@@ -123,6 +147,12 @@
           "standout": false
         },
         {
+          "site": "braigwen.neocities.org",
+          "where": "https://braigwen.neocities.org/",
+          "desc": "Italic 'go in?' link plus pixel knight image to homepage.",
+          "standout": false
+        },
+        {
           "site": "bridget.party",
           "where": "https://bridget.party/",
           "desc": "Entry page with garden and signpost images and a clickable door image leading into the room.",
@@ -138,6 +168,12 @@
           "site": "cloudcover.neocities.org",
           "where": "https://cloudcover.neocities.org/",
           "desc": "Entrance page with letter-spaced lowercase title, welcome heading and a single animated GIF button to home.",
+          "standout": false
+        },
+        {
+          "site": "codecreature.neocities.org",
+          "where": "https://codecreature.neocities.org/",
+          "desc": "A /warnings link implies a warning or entry gate before the main site.",
           "standout": false
         },
         {
@@ -168,6 +204,12 @@
           "site": "kry.pt",
           "where": "https://kry.pt/",
           "desc": "Heading acts as the single door to the real site.",
+          "standout": false
+        },
+        {
+          "site": "leviathren.neocities.org",
+          "where": "https://leviathren.neocities.org/",
+          "desc": "Notice about JavaScript and adult content, a caution GIF, then [[ enter ]] / [[ exit ]] text links in double brackets.",
           "standout": false
         },
         {
@@ -213,6 +255,12 @@
           "standout": false
         },
         {
+          "site": "slushienova.neocities.org",
+          "where": "https://slushienova.neocities.org/",
+          "desc": "'Before you proceed' disclaimer covering desktop-only 1920x1080, Firefox, content warnings and 18+, then an Enter Website! link.",
+          "standout": false
+        },
+        {
           "site": "sweetheartmemory.neocities.org",
           "where": "https://sweetheartmemory.neocities.org/",
           "desc": "Entrance page: banner, dotted title, welcome note with bold first letter, est. year line, row of six thumbnails and one link in; warns of heavy graphics and autoplay.",
@@ -222,6 +270,61 @@
           "site": "webforests.neocities.org",
           "where": "https://webforests.neocities.org/",
           "desc": "Landing with logo, ocarina picture, notices about iframes, autoplay music and mature content, and an enter-the-forest link.",
+          "standout": false
+        }
+      ]
+    },
+    {
+      "pattern": "sitemap-page",
+      "hint": "every page listed as a tree with notes",
+      "count": 8,
+      "observations": [
+        {
+          "site": "liedown1.neocities.org",
+          "where": "https://liedown1.neocities.org/sitemap",
+          "desc": "Bulleted list of about 22 pages with tiny animated 'new' GIFs beside some, plus a second heading listing pages of a sister site.",
+          "standout": true
+        },
+        {
+          "site": "hillhouse.neocities.org",
+          "where": "https://hillhouse.neocities.org/",
+          "desc": "Pages in progress list: fashion inspo, pixel club, gallery, mixtapes, covers, poems.",
+          "standout": false
+        },
+        {
+          "site": "incessantpain.neocities.org",
+          "where": "https://incessantpain.neocities.org/",
+          "desc": "Sitemap link in the footer.",
+          "standout": false
+        },
+        {
+          "site": "ita.toys",
+          "where": "https://ita.toys/",
+          "desc": "Plain text nav at bottom to blog, crafts, diary, scans, profile, wardrobe, itacore, links, updates.",
+          "standout": false
+        },
+        {
+          "site": "koilwood.neocities.org",
+          "where": "https://koilwood.neocities.org/",
+          "desc": "Heading '† archive' above link rows, framing the site as an archive.",
+          "standout": false
+        },
+        {
+          "site": "mism4tchedsocks.neocities.org",
+          "where": "https://mism4tchedsocks.neocities.org/",
+          "desc": "Map link at top and bottom.",
+          "standout": false
+        },
+        {
+          "site": "pixelglade.neocities.org",
+          "where": "https://pixelglade.neocities.org/",
+          "desc": "Text lists sections like freebies, resources, favourites and sitemap.",
+          "standout": false
+        },
+        {
+          "site": "shens.world",
+          "where": "https://shens.world/",
+          "desc": "Separate sitemap page linked from nav.",
           "standout": false
         }
       ]
@@ -276,50 +379,38 @@
       ]
     },
     {
-      "pattern": "sitemap-page",
-      "hint": "every page listed as a tree with notes",
-      "count": 7,
+      "pattern": "table-era-grid",
+      "hint": "bordered-cell page grid that imitates 90s table layouts using CSS grid",
+      "count": 5,
       "observations": [
         {
-          "site": "liedown1.neocities.org",
-          "where": "https://liedown1.neocities.org/sitemap",
-          "desc": "Bulleted list of about 22 pages with tiny animated 'new' GIFs beside some, plus a second heading listing pages of a sister site.",
-          "standout": true
-        },
-        {
-          "site": "hillhouse.neocities.org",
-          "where": "https://hillhouse.neocities.org/",
-          "desc": "Pages in progress list: fashion inspo, pixel club, gallery, mixtapes, covers, poems.",
+          "site": "anlucas.neocities.org",
+          "where": "https://anlucas.neocities.org/",
+          "desc": "Welcome blurb in a single-cell table with fireplace gif.",
           "standout": false
         },
         {
-          "site": "incessantpain.neocities.org",
-          "where": "https://incessantpain.neocities.org/",
-          "desc": "Sitemap link in the footer.",
+          "site": "bmh.neocities.org",
+          "where": "https://bmh.neocities.org/",
+          "desc": "Centred table page with seasonal header image linking home and a left column of image buttons with spacer GIFs.",
           "standout": false
         },
         {
-          "site": "ita.toys",
-          "where": "https://ita.toys/",
-          "desc": "Plain text nav at bottom to blog, crafts, diary, scans, profile, wardrobe, itacore, links, updates.",
+          "site": "combatbaby.neocities.org",
+          "where": "https://combatbaby.neocities.org/",
+          "desc": "Centred table layout with partner sites in a small table.",
           "standout": false
         },
         {
-          "site": "mism4tchedsocks.neocities.org",
-          "where": "https://mism4tchedsocks.neocities.org/",
-          "desc": "Map link at top and bottom.",
+          "site": "mental-labour.neocities.org",
+          "where": "https://mental-labour.neocities.org/",
+          "desc": "Table of three rows each holding a single centred image.",
           "standout": false
         },
         {
-          "site": "pixelglade.neocities.org",
-          "where": "https://pixelglade.neocities.org/",
-          "desc": "Text lists sections like freebies, resources, favourites and sitemap.",
-          "standout": false
-        },
-        {
-          "site": "shens.world",
-          "where": "https://shens.world/",
-          "desc": "Separate sitemap page linked from nav.",
+          "site": "nuthead.neocities.org",
+          "where": "https://nuthead.neocities.org/",
+          "desc": "Page built as a one-cell table centring everything.",
           "standout": false
         }
       ]
@@ -351,37 +442,6 @@
           "site": "arkmsworld.neocities.org",
           "where": "https://arkmsworld.neocities.org/front_porch.html",
           "desc": "Inline links in the descriptive paragraph act as exits.",
-          "standout": false
-        }
-      ]
-    },
-    {
-      "pattern": "table-era-grid",
-      "hint": "bordered-cell page grid that imitates 90s table layouts using CSS grid",
-      "count": 4,
-      "observations": [
-        {
-          "site": "anlucas.neocities.org",
-          "where": "https://anlucas.neocities.org/",
-          "desc": "Welcome blurb in a single-cell table with fireplace gif.",
-          "standout": false
-        },
-        {
-          "site": "bmh.neocities.org",
-          "where": "https://bmh.neocities.org/",
-          "desc": "Centred table page with seasonal header image linking home and a left column of image buttons with spacer GIFs.",
-          "standout": false
-        },
-        {
-          "site": "combatbaby.neocities.org",
-          "where": "https://combatbaby.neocities.org/",
-          "desc": "Centred table layout with partner sites in a small table.",
-          "standout": false
-        },
-        {
-          "site": "nuthead.neocities.org",
-          "where": "https://nuthead.neocities.org/",
-          "desc": "Page built as a one-cell table centring everything.",
           "standout": false
         }
       ]
@@ -612,6 +672,19 @@
           "site": "doqmeat.neocities.org",
           "where": "https://doqmeat.neocities.org/",
           "desc": "Moved hosts message counting down from 10 before redirecting to new domain, with link.",
+          "standout": true
+        }
+      ]
+    },
+    {
+      "pattern": "new:image-only-doorway",
+      "hint": "",
+      "count": 1,
+      "observations": [
+        {
+          "site": "mental-labour.neocities.org",
+          "where": "https://mental-labour.neocities.org/",
+          "desc": "The only link is a pixel-heads image leading to the real home page.",
           "standout": true
         }
       ]

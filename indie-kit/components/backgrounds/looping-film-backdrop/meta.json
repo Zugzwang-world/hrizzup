@@ -1,0 +1,17 @@
+{
+  "id": "backgrounds/looping-film-backdrop",
+  "name": "Looping film backdrop",
+  "category": "backgrounds",
+  "pattern": "video-background-loop",
+  "summary": "A full-bleed seamless looping night-sea scene drawn on canvas behind a text card, with fallback text and a pause button.",
+  "tags": ["video", "loop", "background", "canvas", "fallback"],
+  "aesthetics": ["dreamcore", "handmade", "minimal"],
+  "provenance": "observed",
+  "sources": [{"site": "herotrap.neocities.org", "url": "https://herotrap.neocities.org/", "note": "A looping video fills the whole page, with plain text shown where video is unsupported."}],
+  "tokens": {"--ik-sky-top": "sky top colour", "--ik-sky-bottom": "sky bottom colour", "--ik-card-bg": "card background", "--ik-card-text": "card text", "--ik-accent": "title and border", "--ik-font": "font"},
+  "slots": ["card title", "card text", "data-ik-speed", "fallback text"],
+  "js": true,
+  "motion": "js",
+  "a11y": "Canvas is decorative and hidden from screen readers; a Pause button stops it; reduced motion starts paused; it also stops when the tab is hidden.",
+  "seen_on": []
+}

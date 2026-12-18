@@ -13,6 +13,7 @@ Common indie-web pattern; no single source.
 - `__spot` (`--village`, `--tower`, `--ruins`, `--cove`, `--inn`) - each link, with `__icon` and `__name`
 - `__hero` - the walking sprite
 - `__dialog` - `__title`, `__text`, `__hint`
+- `.ik-world-map-menu__status`: a pixel status strip above the map (hearts, island name, button count); decoration only, it is plain text.
 
 ## Customise
 | Token | Controls |

@@ -1,12 +1,12 @@
 {
   "category": "social",
-  "generated": "2026-12-18T15:02:18.537Z",
+  "generated": "2026-12-18T15:15:48.263Z",
   "observed_patterns": 34,
   "patterns": [
     {
       "pattern": "button-wall-88x31",
       "hint": "grid of neighbour buttons made in CSS",
-      "count": 35,
+      "count": 37,
       "observations": [
         {
           "site": "artivadar.neocities.org",
@@ -75,6 +75,12 @@
           "standout": false
         },
         {
+          "site": "braigwen.neocities.org",
+          "where": "https://braigwen.neocities.org/",
+          "desc": "About 18 badge images including mask-up, powered-by-void and under-construction.",
+          "standout": false
+        },
+        {
           "site": "caitsith.neocities.org",
           "where": "https://caitsith.neocities.org/",
           "desc": "About twenty 88x31 buttons in a run, mostly causes, tools and affiliations.",
@@ -132,6 +138,12 @@
           "site": "goooby.neocities.org",
           "where": "https://goooby.neocities.org/",
           "desc": "Site 88x31 button for linking.",
+          "standout": false
+        },
+        {
+          "site": "gyarutobii.neocities.org",
+          "where": "https://gyarutobii.neocities.org/",
+          "desc": "Grid of about 40 small buttons, several animated.",
           "standout": false
         },
         {
@@ -223,7 +235,7 @@
     {
       "pattern": "guestbook-classic",
       "hint": "form plus entries list",
-      "count": 32,
+      "count": 34,
       "observations": [
         {
           "site": "sabrin.party",
@@ -292,6 +304,12 @@
           "standout": false
         },
         {
+          "site": "foolsparadise.neocities.org",
+          "where": "https://foolsparadise.neocities.org/",
+          "desc": "Guestbook link to external Atabook.",
+          "standout": false
+        },
+        {
           "site": "freckleskies.neocities.org",
           "where": "https://freckleskies.neocities.org/home",
           "desc": "'sign my' guestbook link to an outside service.",
@@ -313,6 +331,12 @@
           "site": "goooby.neocities.org",
           "where": "https://goooby.neocities.org/",
           "desc": "Guestbook hosted on an outside guestbook service.",
+          "standout": false
+        },
+        {
+          "site": "herotrap.neocities.org",
+          "where": "https://herotrap.neocities.org/",
+          "desc": "Sign link plus read-old-messages link to external guestbook.",
           "standout": false
         },
         {
@@ -422,7 +446,7 @@
     {
       "pattern": "link-back-button-code",
       "hint": "site button plus copyable HTML snippet",
-      "count": 31,
+      "count": 33,
       "observations": [
         {
           "site": "palmistshouse.net",
@@ -482,6 +506,12 @@
           "site": "ginacities.com",
           "where": "https://ginacities.com/",
           "desc": "Animated banner under 'Link to me!' with copyable HTML.",
+          "standout": false
+        },
+        {
+          "site": "gyarutobii.neocities.org",
+          "where": "https://gyarutobii.neocities.org/",
+          "desc": "Featured own button with copyable HTML.",
           "standout": false
         },
         {
@@ -587,6 +617,12 @@
           "standout": false
         },
         {
+          "site": "slushienova.neocities.org",
+          "where": "https://slushienova.neocities.org/",
+          "desc": "88x31-style button with a feel-free-to-add-this invitation.",
+          "standout": false
+        },
+        {
           "site": "thenitpickycat.neocities.org",
           "where": "https://thenitpickycat.neocities.org/",
           "desc": "Own 88x31 button shown with embed code beneath.",
@@ -615,7 +651,7 @@
     {
       "pattern": "webring-nav-bar",
       "hint": "previous, random, next and ring name",
-      "count": 30,
+      "count": 32,
       "observations": [
         {
           "site": "qtbeans.neocities.org",
@@ -651,6 +687,12 @@
           "site": "devhank.neocities.org",
           "where": "https://devhank.neocities.org/",
           "desc": "Webring prev/random/next controls plus a CSS webring.",
+          "standout": false
+        },
+        {
+          "site": "devils.gay",
+          "where": "https://devils.gay/",
+          "desc": "Webrings and nav built with vanilla JavaScript (implied).",
           "standout": false
         },
         {
@@ -723,6 +765,12 @@
           "site": "lazer-bunny.neocities.org",
           "where": "https://lazer-bunny.neocities.org/",
           "desc": "Four rings with prev/next arrows around logos.",
+          "standout": false
+        },
+        {
+          "site": "leviathren.neocities.org",
+          "where": "https://leviathren.neocities.org/",
+          "desc": "Prev arrow, 'hotline webring' name, next arrow in one text row.",
           "standout": false
         },
         {
@@ -802,7 +850,7 @@
     {
       "pattern": "contact-links-card",
       "hint": "contact and elsewhere links",
-      "count": 20,
+      "count": 22,
       "observations": [
         {
           "site": "3599.neocities.org",
@@ -832,6 +880,12 @@
           "site": "emreed.net",
           "where": "https://emreed.net/",
           "desc": "Bold link row: blog/RSS, itch.io, fediverse, newsletter, email, bluesky.",
+          "standout": false
+        },
+        {
+          "site": "foolsparadise.neocities.org",
+          "where": "https://foolsparadise.neocities.org/",
+          "desc": "Find-me-elsewhere text links.",
           "standout": false
         },
         {
@@ -889,6 +943,12 @@
           "standout": false
         },
         {
+          "site": "slushienova.neocities.org",
+          "where": "https://slushienova.neocities.org/",
+          "desc": "Email plus bulleted socials and RSS.",
+          "standout": false
+        },
+        {
           "site": "substack.net",
           "where": "https://substack.net/",
           "desc": "Plain email line and a follow-on-Neocities link in the footer.",
@@ -929,7 +989,7 @@
     {
       "pattern": "site-badges-made-with",
       "hint": "made-by-hand, best-viewed, no-tracking badges",
-      "count": 20,
+      "count": 22,
       "observations": [
         {
           "site": "corruptedunicorn.neocities.org",
@@ -1016,9 +1076,21 @@
           "standout": false
         },
         {
+          "site": "overthesea.neocities.org",
+          "where": "https://overthesea.neocities.org/",
+          "desc": "Small linked safe-badge image at the top.",
+          "standout": false
+        },
+        {
           "site": "tabf5.com",
           "where": "https://tabf5.com/",
           "desc": "A Human Made badge link in the header block.",
+          "standout": false
+        },
+        {
+          "site": "tapeykatt.neocities.org",
+          "where": "https://tapeykatt.neocities.org/",
+          "desc": "A fan-teen style button plus a 'Better viewed in 800x600' footer.",
           "standout": false
         },
         {
@@ -1054,9 +1126,148 @@
       ]
     },
     {
+      "pattern": "status-mood-widget",
+      "hint": "emoji, status text and time",
+      "count": 22,
+      "observations": [
+        {
+          "site": "antikrist.lol",
+          "where": "https://antikrist.lol/",
+          "desc": "Stats section with iMood widget and a temperature line.",
+          "standout": true
+        },
+        {
+          "site": "dimden.neocities.org",
+          "where": "https://dimden.neocities.org/",
+          "desc": "Systems status: OK table listing each service with OK marks.",
+          "standout": true
+        },
+        {
+          "site": "ita.toys",
+          "where": "https://ita.toys/",
+          "desc": "Animated gif acting as a mood indicator.",
+          "standout": true
+        },
+        {
+          "site": "lydels.neocities.org",
+          "where": "https://lydels.neocities.org/",
+          "desc": "Microblog entries dated DD-MM-YYYY, each with an emoji, short post and a mood or activity status line.",
+          "standout": true
+        },
+        {
+          "site": "alicesdumbstuff.neocities.org",
+          "where": "https://alicesdumbstuff.neocities.org/main/main.html",
+          "desc": "Embedded mood-tracker widget showing the owner's current mood.",
+          "standout": false
+        },
+        {
+          "site": "cinni.net",
+          "where": "https://cinni.net/",
+          "desc": "Mood display widget with pastel purple and blue colours plus a live game online-status image.",
+          "standout": false
+        },
+        {
+          "site": "cloverstar.neocities.org",
+          "where": "https://cloverstar.neocities.org/",
+          "desc": "Personal status line plus mood widget.",
+          "standout": false
+        },
+        {
+          "site": "corruptedunicorn.neocities.org",
+          "where": "https://corruptedunicorn.neocities.org/",
+          "desc": "'The Internet is feeling' with an imood badge.",
+          "standout": false
+        },
+        {
+          "site": "foolsparadise.neocities.org",
+          "where": "https://foolsparadise.neocities.org/",
+          "desc": "iMood mood widget GIF under a 'whats updog?' heading.",
+          "standout": false
+        },
+        {
+          "site": "funnyorangecat.neocities.org",
+          "where": "https://funnyorangecat.neocities.org/",
+          "desc": "Mood widget in a Status section.",
+          "standout": false
+        },
+        {
+          "site": "herotrap.neocities.org",
+          "where": "https://herotrap.neocities.org/",
+          "desc": "Sprite-icon rows: mood, activity, song of the day, playing, watching.",
+          "standout": false
+        },
+        {
+          "site": "itinerae.shop",
+          "where": "https://itinerae.shop/",
+          "desc": "Open/closed lines for site, shop and commissions with follower count.",
+          "standout": false
+        },
+        {
+          "site": "jeith.com",
+          "where": "https://jeith.com/",
+          "desc": "Mood widget and temperature.",
+          "standout": false
+        },
+        {
+          "site": "keysklubhouse.com",
+          "where": "https://keysklubhouse.com/index2.html",
+          "desc": "Mood badge and status-profile badge.",
+          "standout": false
+        },
+        {
+          "site": "lostletters.neocities.org",
+          "where": "https://lostletters.neocities.org/",
+          "desc": "Status section marked with a music-note emoji, like a status feed.",
+          "standout": false
+        },
+        {
+          "site": "scenemime.neocities.org",
+          "where": "https://scenemime.neocities.org/",
+          "desc": "Status Cafe widget.",
+          "standout": false
+        },
+        {
+          "site": "shens.world",
+          "where": "https://shens.world/",
+          "desc": "Mood status image.",
+          "standout": false
+        },
+        {
+          "site": "underwhite.neocities.org",
+          "where": "https://underwhite.neocities.org/home",
+          "desc": "Mood image plus status line and a 'right now I'm' block.",
+          "standout": false
+        },
+        {
+          "site": "unicodeangel.neocities.org",
+          "where": "https://unicodeangel.neocities.org/",
+          "desc": "MOOD panel with an imood widget.",
+          "standout": false
+        },
+        {
+          "site": "vanillamilkshake.neocities.org",
+          "where": "https://vanillamilkshake.neocities.org/",
+          "desc": "Mood widget embedded in the fun-facts list.",
+          "standout": false
+        },
+        {
+          "site": "wygolvillage.neocities.org",
+          "where": "https://wygolvillage.neocities.org/",
+          "desc": "imood mood widget and piclog badge.",
+          "standout": false
+        },
+        {
+          "site": "zhongvie.neocities.org",
+          "where": "https://zhongvie.neocities.org/",
+          "desc": "status.cafe feed referenced.",
+          "standout": false
+        }
+      ]
+    },
+    {
       "pattern": "hit-counter-led",
       "hint": "seven-segment visitor counter",
-      "count": 19,
+      "count": 21,
       "observations": [
         {
           "site": "bmh.neocities.org",
@@ -1092,6 +1303,12 @@
           "site": "ginder.neocities.org",
           "where": "https://ginder.neocities.org/",
           "desc": "Counter image in footer.",
+          "standout": false
+        },
+        {
+          "site": "herotrap.neocities.org",
+          "where": "https://herotrap.neocities.org/",
+          "desc": "Total and current visitor counters as images.",
           "standout": false
         },
         {
@@ -1161,6 +1378,12 @@
           "standout": false
         },
         {
+          "site": "tapeykatt.neocities.org",
+          "where": "https://tapeykatt.neocities.org/",
+          "desc": "Free hosted hit counter widget.",
+          "standout": false
+        },
+        {
           "site": "thegardenofmadeline.neocities.org",
           "where": "https://thegardenofmadeline.neocities.org/",
           "desc": "Visitor counter.",
@@ -1175,131 +1398,16 @@
       ]
     },
     {
-      "pattern": "status-mood-widget",
-      "hint": "emoji, status text and time",
-      "count": 19,
-      "observations": [
-        {
-          "site": "antikrist.lol",
-          "where": "https://antikrist.lol/",
-          "desc": "Stats section with iMood widget and a temperature line.",
-          "standout": true
-        },
-        {
-          "site": "dimden.neocities.org",
-          "where": "https://dimden.neocities.org/",
-          "desc": "Systems status: OK table listing each service with OK marks.",
-          "standout": true
-        },
-        {
-          "site": "ita.toys",
-          "where": "https://ita.toys/",
-          "desc": "Animated gif acting as a mood indicator.",
-          "standout": true
-        },
-        {
-          "site": "lydels.neocities.org",
-          "where": "https://lydels.neocities.org/",
-          "desc": "Microblog entries dated DD-MM-YYYY, each with an emoji, short post and a mood or activity status line.",
-          "standout": true
-        },
-        {
-          "site": "alicesdumbstuff.neocities.org",
-          "where": "https://alicesdumbstuff.neocities.org/main/main.html",
-          "desc": "Embedded mood-tracker widget showing the owner's current mood.",
-          "standout": false
-        },
-        {
-          "site": "cinni.net",
-          "where": "https://cinni.net/",
-          "desc": "Mood display widget with pastel purple and blue colours plus a live game online-status image.",
-          "standout": false
-        },
-        {
-          "site": "cloverstar.neocities.org",
-          "where": "https://cloverstar.neocities.org/",
-          "desc": "Personal status line plus mood widget.",
-          "standout": false
-        },
-        {
-          "site": "corruptedunicorn.neocities.org",
-          "where": "https://corruptedunicorn.neocities.org/",
-          "desc": "'The Internet is feeling' with an imood badge.",
-          "standout": false
-        },
-        {
-          "site": "funnyorangecat.neocities.org",
-          "where": "https://funnyorangecat.neocities.org/",
-          "desc": "Mood widget in a Status section.",
-          "standout": false
-        },
-        {
-          "site": "itinerae.shop",
-          "where": "https://itinerae.shop/",
-          "desc": "Open/closed lines for site, shop and commissions with follower count.",
-          "standout": false
-        },
-        {
-          "site": "jeith.com",
-          "where": "https://jeith.com/",
-          "desc": "Mood widget and temperature.",
-          "standout": false
-        },
-        {
-          "site": "keysklubhouse.com",
-          "where": "https://keysklubhouse.com/index2.html",
-          "desc": "Mood badge and status-profile badge.",
-          "standout": false
-        },
-        {
-          "site": "lostletters.neocities.org",
-          "where": "https://lostletters.neocities.org/",
-          "desc": "Status section marked with a music-note emoji, like a status feed.",
-          "standout": false
-        },
-        {
-          "site": "scenemime.neocities.org",
-          "where": "https://scenemime.neocities.org/",
-          "desc": "Status Cafe widget.",
-          "standout": false
-        },
-        {
-          "site": "shens.world",
-          "where": "https://shens.world/",
-          "desc": "Mood status image.",
-          "standout": false
-        },
-        {
-          "site": "underwhite.neocities.org",
-          "where": "https://underwhite.neocities.org/home",
-          "desc": "Mood image plus status line and a 'right now I'm' block.",
-          "standout": false
-        },
-        {
-          "site": "unicodeangel.neocities.org",
-          "where": "https://unicodeangel.neocities.org/",
-          "desc": "MOOD panel with an imood widget.",
-          "standout": false
-        },
-        {
-          "site": "vanillamilkshake.neocities.org",
-          "where": "https://vanillamilkshake.neocities.org/",
-          "desc": "Mood widget embedded in the fun-facts list.",
-          "standout": false
-        },
-        {
-          "site": "zhongvie.neocities.org",
-          "where": "https://zhongvie.neocities.org/",
-          "desc": "status.cafe feed referenced.",
-          "standout": false
-        }
-      ]
-    },
-    {
       "pattern": "cliques-fanlistings",
       "hint": "joined cliques and fanlistings badges",
-      "count": 15,
+      "count": 16,
       "observations": [
+        {
+          "site": "gyarutobii.neocities.org",
+          "where": "https://gyarutobii.neocities.org/",
+          "desc": "About thirty linked fanlisting stamp buttons in a grid.",
+          "standout": true
+        },
         {
           "site": "scenemime.neocities.org",
           "where": "https://scenemime.neocities.org/",
@@ -1388,6 +1496,97 @@
           "site": "qtbeans.neocities.org",
           "where": "https://qtbeans.neocities.org/",
           "desc": "About 40 small badge buttons with hover captions such as cheerful phrases.",
+          "standout": false
+        }
+      ]
+    },
+    {
+      "pattern": "chatbox-shoutbox",
+      "hint": "small shoutbox",
+      "count": 14,
+      "observations": [
+        {
+          "site": "14-4ml.net",
+          "where": "https://14-4ml.net/home.html",
+          "desc": "Chatbox section with an apologetic note that it may not show in browsers with tracking disabled.",
+          "standout": false
+        },
+        {
+          "site": "abnormalsweater.neocities.org",
+          "where": "https://abnormalsweater.neocities.org/",
+          "desc": "Chatbox offered as an outbound text link rather than embedded.",
+          "standout": false
+        },
+        {
+          "site": "avenue.neocities.org",
+          "where": "https://avenue.neocities.org/",
+          "desc": "Comment? section with an external chatbox.",
+          "standout": false
+        },
+        {
+          "site": "devhank.neocities.org",
+          "where": "https://devhank.neocities.org/",
+          "desc": "Cbox chatbox in place of a guestbook.",
+          "standout": false
+        },
+        {
+          "site": "dimden.neocities.org",
+          "where": "https://dimden.neocities.org/",
+          "desc": "Chat widget titled in Japanese hotel wording with Send button, script-driven.",
+          "standout": false
+        },
+        {
+          "site": "funnyorangecat.neocities.org",
+          "where": "https://funnyorangecat.neocities.org/",
+          "desc": "Embedded chat iframe.",
+          "standout": false
+        },
+        {
+          "site": "hisahito.neocities.org",
+          "where": "https://hisahito.neocities.org/",
+          "desc": "Twitch chat panel section next to a stream placeholder.",
+          "standout": false
+        },
+        {
+          "site": "kelprot.neocities.org",
+          "where": "https://kelprot.neocities.org/home.html",
+          "desc": "Chatbox panel next to a visitors counter label.",
+          "standout": false
+        },
+        {
+          "site": "monsieurdoll.neocities.org",
+          "where": "https://monsieurdoll.neocities.org/",
+          "desc": "External chat box embedded in a chat section.",
+          "standout": false
+        },
+        {
+          "site": "nyaa.neocities.org",
+          "where": "https://nyaa.neocities.org/",
+          "desc": "Comment box embedded from a chatbox service at page bottom.",
+          "standout": false
+        },
+        {
+          "site": "stupied.neocities.org",
+          "where": "https://stupied.neocities.org/",
+          "desc": "Chatbox section.",
+          "standout": false
+        },
+        {
+          "site": "thegardenofmadeline.neocities.org",
+          "where": "https://thegardenofmadeline.neocities.org/",
+          "desc": "Say Hey chat box.",
+          "standout": false
+        },
+        {
+          "site": "vanillamilkshake.neocities.org",
+          "where": "https://vanillamilkshake.neocities.org/",
+          "desc": "Embedded chat box.",
+          "standout": false
+        },
+        {
+          "site": "wygolvillage.neocities.org",
+          "where": "https://wygolvillage.neocities.org/",
+          "desc": "cbox chatbox link.",
           "standout": false
         }
       ]
@@ -1484,95 +1683,16 @@
       ]
     },
     {
-      "pattern": "chatbox-shoutbox",
-      "hint": "small shoutbox",
-      "count": 13,
-      "observations": [
-        {
-          "site": "14-4ml.net",
-          "where": "https://14-4ml.net/home.html",
-          "desc": "Chatbox section with an apologetic note that it may not show in browsers with tracking disabled.",
-          "standout": false
-        },
-        {
-          "site": "abnormalsweater.neocities.org",
-          "where": "https://abnormalsweater.neocities.org/",
-          "desc": "Chatbox offered as an outbound text link rather than embedded.",
-          "standout": false
-        },
-        {
-          "site": "avenue.neocities.org",
-          "where": "https://avenue.neocities.org/",
-          "desc": "Comment? section with an external chatbox.",
-          "standout": false
-        },
-        {
-          "site": "devhank.neocities.org",
-          "where": "https://devhank.neocities.org/",
-          "desc": "Cbox chatbox in place of a guestbook.",
-          "standout": false
-        },
-        {
-          "site": "dimden.neocities.org",
-          "where": "https://dimden.neocities.org/",
-          "desc": "Chat widget titled in Japanese hotel wording with Send button, script-driven.",
-          "standout": false
-        },
-        {
-          "site": "funnyorangecat.neocities.org",
-          "where": "https://funnyorangecat.neocities.org/",
-          "desc": "Embedded chat iframe.",
-          "standout": false
-        },
-        {
-          "site": "hisahito.neocities.org",
-          "where": "https://hisahito.neocities.org/",
-          "desc": "Twitch chat panel section next to a stream placeholder.",
-          "standout": false
-        },
-        {
-          "site": "kelprot.neocities.org",
-          "where": "https://kelprot.neocities.org/home.html",
-          "desc": "Chatbox panel next to a visitors counter label.",
-          "standout": false
-        },
-        {
-          "site": "monsieurdoll.neocities.org",
-          "where": "https://monsieurdoll.neocities.org/",
-          "desc": "External chat box embedded in a chat section.",
-          "standout": false
-        },
-        {
-          "site": "nyaa.neocities.org",
-          "where": "https://nyaa.neocities.org/",
-          "desc": "Comment box embedded from a chatbox service at page bottom.",
-          "standout": false
-        },
-        {
-          "site": "stupied.neocities.org",
-          "where": "https://stupied.neocities.org/",
-          "desc": "Chatbox section.",
-          "standout": false
-        },
-        {
-          "site": "thegardenofmadeline.neocities.org",
-          "where": "https://thegardenofmadeline.neocities.org/",
-          "desc": "Say Hey chat box.",
-          "standout": false
-        },
-        {
-          "site": "vanillamilkshake.neocities.org",
-          "where": "https://vanillamilkshake.neocities.org/",
-          "desc": "Embedded chat box.",
-          "standout": false
-        }
-      ]
-    },
-    {
       "pattern": "last-updated-stamp",
       "hint": "last updated stamp",
-      "count": 12,
+      "count": 14,
       "observations": [
+        {
+          "site": "asterion.neocities.org",
+          "where": "https://asterion.neocities.org/",
+          "desc": "'Last Updated' date plus 'Sections Updated' line naming changed sections.",
+          "standout": true
+        },
         {
           "site": "abnormalsweater.neocities.org",
           "where": "https://abnormalsweater.neocities.org/",
@@ -1628,6 +1748,12 @@
           "standout": false
         },
         {
+          "site": "tapeykatt.neocities.org",
+          "where": "https://tapeykatt.neocities.org/",
+          "desc": "'Last Updated' line with the date format spelled out in brackets.",
+          "standout": false
+        },
+        {
           "site": "twelvemen.neocities.org",
           "where": "https://twelvemen.neocities.org/",
           "desc": "Update button at footer.",
@@ -1643,6 +1769,79 @@
           "site": "unexplainedsightingsofcowboys.neocities.org",
           "where": "https://unexplainedsightingsofcowboys.neocities.org/",
           "desc": "Footer with created and last-updated dates.",
+          "standout": false
+        }
+      ]
+    },
+    {
+      "pattern": "follow-feed-buttons",
+      "hint": "follow and RSS buttons",
+      "count": 11,
+      "observations": [
+        {
+          "site": "14-4ml.net",
+          "where": "https://14-4ml.net/home.html",
+          "desc": "Footer row of small icons for RSS, mail, Bandcamp, SoundCloud, Bluesky, YouTube and Instagram.",
+          "standout": false
+        },
+        {
+          "site": "bluemoonfalls.com",
+          "where": "https://bluemoonfalls.com/",
+          "desc": "RSS feed link in the sidebar and mobile menu.",
+          "standout": false
+        },
+        {
+          "site": "frills.dev",
+          "where": "https://frills.dev/",
+          "desc": "RSS feeds for all, blog, bookmarks, changelog.",
+          "standout": false
+        },
+        {
+          "site": "herotrap.neocities.org",
+          "where": "https://herotrap.neocities.org/",
+          "desc": "RSS icon link and sprite-headed social link list.",
+          "standout": false
+        },
+        {
+          "site": "kopawz.neocities.org",
+          "where": "https://kopawz.neocities.org/",
+          "desc": "RSS button with invitation to use a feed reader.",
+          "standout": false
+        },
+        {
+          "site": "pirahxcx.neocities.org",
+          "where": "https://pirahxcx.neocities.org/",
+          "desc": "Atom feed button.",
+          "standout": false
+        },
+        {
+          "site": "shens.world",
+          "where": "https://shens.world/",
+          "desc": "RSS icon for the updates feed.",
+          "standout": false
+        },
+        {
+          "site": "solflo.neocities.org",
+          "where": "https://solflo.neocities.org/",
+          "desc": "RSS feed and status.cafe profile links.",
+          "standout": false
+        },
+        {
+          "site": "tatsumoto.neocities.org",
+          "where": "https://tatsumoto.neocities.org/",
+          "desc": "Site updates via Pleroma and Telegram.",
+          "standout": false
+        },
+        {
+          "site": "xiokka.neocities.org",
+          "where": "https://xiokka.neocities.org/",
+          "desc": "RSS feed links for personal and updates feeds.",
+          "standout": false
+        },
+        {
+          "site": "zumi.neocities.org",
+          "where": "https://zumi.neocities.org/",
+          "desc": "RSS feed and social links plus a 'view source?' link to a code repository.",
           "standout": false
         }
       ]
@@ -1721,76 +1920,9 @@
       ]
     },
     {
-      "pattern": "follow-feed-buttons",
-      "hint": "follow and RSS buttons",
-      "count": 10,
-      "observations": [
-        {
-          "site": "14-4ml.net",
-          "where": "https://14-4ml.net/home.html",
-          "desc": "Footer row of small icons for RSS, mail, Bandcamp, SoundCloud, Bluesky, YouTube and Instagram.",
-          "standout": false
-        },
-        {
-          "site": "bluemoonfalls.com",
-          "where": "https://bluemoonfalls.com/",
-          "desc": "RSS feed link in the sidebar and mobile menu.",
-          "standout": false
-        },
-        {
-          "site": "frills.dev",
-          "where": "https://frills.dev/",
-          "desc": "RSS feeds for all, blog, bookmarks, changelog.",
-          "standout": false
-        },
-        {
-          "site": "kopawz.neocities.org",
-          "where": "https://kopawz.neocities.org/",
-          "desc": "RSS button with invitation to use a feed reader.",
-          "standout": false
-        },
-        {
-          "site": "pirahxcx.neocities.org",
-          "where": "https://pirahxcx.neocities.org/",
-          "desc": "Atom feed button.",
-          "standout": false
-        },
-        {
-          "site": "shens.world",
-          "where": "https://shens.world/",
-          "desc": "RSS icon for the updates feed.",
-          "standout": false
-        },
-        {
-          "site": "solflo.neocities.org",
-          "where": "https://solflo.neocities.org/",
-          "desc": "RSS feed and status.cafe profile links.",
-          "standout": false
-        },
-        {
-          "site": "tatsumoto.neocities.org",
-          "where": "https://tatsumoto.neocities.org/",
-          "desc": "Site updates via Pleroma and Telegram.",
-          "standout": false
-        },
-        {
-          "site": "xiokka.neocities.org",
-          "where": "https://xiokka.neocities.org/",
-          "desc": "RSS feed links for personal and updates feeds.",
-          "standout": false
-        },
-        {
-          "site": "zumi.neocities.org",
-          "where": "https://zumi.neocities.org/",
-          "desc": "RSS feed and social links plus a 'view source?' link to a code repository.",
-          "standout": false
-        }
-      ]
-    },
-    {
       "pattern": "webring-badge-widget",
       "hint": "compact square webring widget",
-      "count": 10,
+      "count": 11,
       "observations": [
         {
           "site": "transring.neocities.org",
@@ -1847,6 +1979,12 @@
           "standout": false
         },
         {
+          "site": "slushienova.neocities.org",
+          "where": "https://slushienova.neocities.org/",
+          "desc": "Named webring entries, one rendering as null.",
+          "standout": false
+        },
+        {
           "site": "thegardenofmadeline.neocities.org",
           "where": "https://thegardenofmadeline.neocities.org/",
           "desc": "Five rings with prev/next buttons.",
@@ -1857,7 +1995,7 @@
     {
       "pattern": "neighbours-affiliates-list",
       "hint": "list of friend sites with blurbs",
-      "count": 7,
+      "count": 9,
       "observations": [
         {
           "site": "badgraph1csghost.neocities.org",
@@ -1869,6 +2007,18 @@
           "site": "caramelfevers.neocities.org",
           "where": "https://caramelfevers.neocities.org/home",
           "desc": "A centred owl box that showcases a neighbour site, with a small close 'x' beneath.",
+          "standout": false
+        },
+        {
+          "site": "devils.gay",
+          "where": "https://devils.gay/",
+          "desc": "'Friends & affiliates' section with invitation to visit.",
+          "standout": false
+        },
+        {
+          "site": "foolsparadise.neocities.org",
+          "where": "https://foolsparadise.neocities.org/",
+          "desc": "Grid of about 21 neighbour buttons in rows of three.",
           "standout": false
         },
         {
@@ -1906,7 +2056,7 @@
     {
       "pattern": "tip-jar-support",
       "hint": "support or tip jar box",
-      "count": 7,
+      "count": 8,
       "observations": [
         {
           "site": "caduceusthedealer.neocities.org",
@@ -1948,6 +2098,12 @@
           "site": "tatsumoto.neocities.org",
           "where": "https://tatsumoto.neocities.org/",
           "desc": "Donate link in nav.",
+          "standout": false
+        },
+        {
+          "site": "wygolvillage.neocities.org",
+          "where": "https://wygolvillage.neocities.org/",
+          "desc": "Ko-fi button and RSS link.",
           "standout": false
         }
       ]
@@ -2064,6 +2220,37 @@
       ]
     },
     {
+      "pattern": "clap-highfive-counter",
+      "hint": "high-five or clap counter",
+      "count": 4,
+      "observations": [
+        {
+          "site": "cloverstar.neocities.org",
+          "where": "https://cloverstar.neocities.org/",
+          "desc": "Web Clap embed for visitors to send claps.",
+          "standout": false
+        },
+        {
+          "site": "funnyorangecat.neocities.org",
+          "where": "https://funnyorangecat.neocities.org/",
+          "desc": "Clap button.",
+          "standout": false
+        },
+        {
+          "site": "herotrap.neocities.org",
+          "where": "https://herotrap.neocities.org/",
+          "desc": "Image button linking to a web-clap page.",
+          "standout": false
+        },
+        {
+          "site": "petrapixel.neocities.org",
+          "where": "https://petrapixel.neocities.org/",
+          "desc": "Clap button widget.",
+          "standout": false
+        }
+      ]
+    },
+    {
       "pattern": "profile-card-oldsocial",
       "hint": "old social-network profile block with details table",
       "count": 4,
@@ -2090,31 +2277,6 @@
           "site": "pirahxcx.neocities.org",
           "where": "https://pirahxcx.neocities.org/",
           "desc": "About block with four captioned avatar images, the first clickable.",
-          "standout": false
-        }
-      ]
-    },
-    {
-      "pattern": "clap-highfive-counter",
-      "hint": "high-five or clap counter",
-      "count": 3,
-      "observations": [
-        {
-          "site": "cloverstar.neocities.org",
-          "where": "https://cloverstar.neocities.org/",
-          "desc": "Web Clap embed for visitors to send claps.",
-          "standout": false
-        },
-        {
-          "site": "funnyorangecat.neocities.org",
-          "where": "https://funnyorangecat.neocities.org/",
-          "desc": "Clap button.",
-          "standout": false
-        },
-        {
-          "site": "petrapixel.neocities.org",
-          "where": "https://petrapixel.neocities.org/",
-          "desc": "Clap button widget.",
           "standout": false
         }
       ]

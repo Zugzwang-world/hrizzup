@@ -46,14 +46,14 @@
       "note": "Plain text nav at bottom to blog, crafts, diary, scans, profile, wardrobe, itacore, links, updates."
     },
     {
+      "site": "koilwood.neocities.org",
+      "url": "https://koilwood.neocities.org/",
+      "note": "Heading '† archive' above link rows, framing the site as an archive."
+    },
+    {
       "site": "mism4tchedsocks.neocities.org",
       "url": "https://mism4tchedsocks.neocities.org/",
       "note": "Map link at top and bottom."
-    },
-    {
-      "site": "pixelglade.neocities.org",
-      "url": "https://pixelglade.neocities.org/",
-      "note": "Text lists sections like freebies, resources, favourites and sitemap."
     }
   ]
 }

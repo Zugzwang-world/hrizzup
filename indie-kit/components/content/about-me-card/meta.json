@@ -35,6 +35,16 @@
   "a11y": "Plain semantic markup (article, figure, definition list, list); the avatar has a text description; link buttons show a clear focus outline.",
   "seen_on": [
     {
+      "site": "detondev.neocities.org",
+      "url": "https://detondev.neocities.org/",
+      "note": "Short first-person greeting and note about the site's history."
+    },
+    {
+      "site": "devils.gay",
+      "url": "https://devils.gay/",
+      "note": "Welcome paragraph describing the site's purpose."
+    },
+    {
       "site": "emreed.net",
       "url": "https://emreed.net/",
       "note": "Portrait, short bio paragraph."
@@ -53,16 +63,6 @@
       "site": "linwood.neocities.org",
       "url": "https://linwood.neocities.org/",
       "note": "Welcome heading with 'what's going on here?' subheading and intro paragraph."
-    },
-    {
-      "site": "meyyebs.neocities.org",
-      "url": "https://meyyebs.neocities.org/",
-      "note": "Short intro stating the mood goal and promising silly fonts and pixels later, ending with a two-word tagline separated by slashes."
-    },
-    {
-      "site": "plasticdino.net",
-      "url": "https://plasticdino.net/",
-      "note": "Profile with small icon-labelled fields (name, age, pronouns, favourite music) then a bio paragraph."
     }
   ]
 }

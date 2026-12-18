@@ -12,7 +12,7 @@ A little night-time desk scene drawn in SVG. Hover the window, lamp, cat or plan
 - `__base` - the base picture (SVG)
 - `__layers` and `__layer[data-layer]` - overlay art, one per hotspot, `pointer-events: none`
 - `__blocker` - transparent layer above the overlays
-- `__spot--<name>` - the hotspot buttons, positioned in percent of the scene
+- `__spot--<name>` - the hotspot buttons, positioned in percent of the scene; each wears a small twinkling star (`::after`) so a resting visitor can see where to point; it hides once pinned and holds still with reduced motion
 - `__bar`, `__debug` - hint line and the show-hit-areas checkbox
 
 ## Customise

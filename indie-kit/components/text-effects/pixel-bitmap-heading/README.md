@@ -7,6 +7,10 @@ Each letter is a single tiny element whose `box-shadow` list paints one square p
 ## Seen on
 Common indie-web pattern; no single source.
 
+Our survey of popular Neocities sites saw versions of it on:
+
+- [codecreature.neocities.org](https://codecreature.neocities.org/) - Leetspeak title styling in the page title.
+
 ## Anatomy
 - `.ik-pixel-bitmap-heading` - root, holds the default pixel unit and colours
 - `__pix` - any heading to convert; size modifiers `--huge`, `--mid`, `--small`, `--tiny`; palettes `--gold`, `--lime`, `--cyan`, `--pink`; `--live` marks the one tied to the input

@@ -1,4 +1,4 @@
-/* Demo backdrop: a rolling green hill under a cloudy sky, painted with gradients. */
+/* Demo backdrop: plum dunes under a peach dusk sky with a low sun, painted with gradients. */
 .ik-demo { margin: 0; }
 .ik-demo__stage {
   min-height: 100vh;
@@ -7,28 +7,29 @@
   display: grid;
   place-items: center;
   background:
-    radial-gradient(ellipse 90% 40% at 30% 100%, #4aa83a 0 70%, transparent 71%),
-    radial-gradient(ellipse 80% 35% at 85% 105%, #3b8f2e 0 70%, transparent 71%),
-    radial-gradient(ellipse 18% 6% at 20% 22%, #ffffffcc 0 60%, transparent 62%),
-    radial-gradient(ellipse 14% 5% at 70% 14%, #ffffffaa 0 60%, transparent 62%),
-    linear-gradient(#3a7bd5, #9cd0f5 70%);
+    radial-gradient(circle at 78% 30%, #ffd98a 0 5%, #ffb46b55 6% 11%, transparent 12%),
+    radial-gradient(ellipse 90% 40% at 28% 102%, #5a3f7a 0 70%, transparent 71%),
+    radial-gradient(ellipse 80% 34% at 88% 106%, #3d2b5c 0 70%, transparent 71%),
+    radial-gradient(ellipse 16% 4% at 22% 20%, #ffe3f2aa 0 60%, transparent 62%),
+    radial-gradient(ellipse 12% 3% at 60% 12%, #ffe3f288 0 60%, transparent 62%),
+    linear-gradient(#2c6f86, #e9a184 68%, #f3c58c);
 }
 
 /* Component */
 .ik-window-luna-blue {
   --ik-font: Tahoma, "Trebuchet MS", Verdana, sans-serif;
-  --ik-edge: #0a3cb8;
-  --ik-title-top: #3d8bff;
-  --ik-title-mid: #0b5ae0;
-  --ik-title-bottom: #0540b8;
+  --ik-edge: #1f5a63;
+  --ik-title-top: #4fb3a9;
+  --ik-title-mid: #1f7d80;
+  --ik-title-bottom: #165a63;
   --ik-title-text: #ffffff;
-  --ik-inactive: #6a86bf;
+  --ik-inactive: #7f9a98;
   --ik-paper: #fffffb;
   --ik-ink: #1a1a2e;
-  --ik-side-top: #7ba2e7;
-  --ik-side-bottom: #6375d6;
-  --ik-panel: #d6dff7;
-  --ik-close: #d9501c;
+  --ik-side-top: #8fcfc4;
+  --ik-side-bottom: #5e9f9f;
+  --ik-panel: #e3f2ee;
+  --ik-close: #c9741a;
   --ik-width: 720px;
   box-sizing: border-box;
   width: 100%;
@@ -56,7 +57,7 @@
   margin: 0 -4px;
   border-radius: 8px 8px 0 0;
   color: var(--ik-title-text);
-  background: linear-gradient(var(--ik-inactive), #4f6aa8);
+  background: linear-gradient(var(--ik-inactive), #5d7775);
   font-weight: bold;
   font-size: 14px;
   text-shadow: 1px 1px #0a1f5c;
@@ -83,12 +84,12 @@
   padding: 0;
   margin: 0;
   border: 1px solid #ffffff;
-  border-radius: 4px;
+  border-radius: 9px 9px 9px 2px;
   cursor: pointer;
-  background: radial-gradient(circle at 30% 25%, #8db8ff, #2a65dd 65%);
-  box-shadow: inset 0 0 0 1px #1c4bb8;
+  background: radial-gradient(circle at 30% 25%, #b9efe6, #2f8f8a 65%);
+  box-shadow: inset 0 0 0 1px #145056;
 }
-.ik-window-luna-blue__btn--close { background: radial-gradient(circle at 30% 25%, #ffb08a, var(--ik-close) 65%); box-shadow: inset 0 0 0 1px #9a2c06; }
+.ik-window-luna-blue__btn--close { background: radial-gradient(circle at 30% 25%, #ffe0a8, var(--ik-close) 65%); box-shadow: inset 0 0 0 1px #7a4208; }
 .ik-window-luna-blue__btn:hover { filter: brightness(1.12); }
 .ik-window-luna-blue__btn:active { filter: brightness(0.85); }
 .ik-window-luna-blue__btn:focus-visible,
@@ -114,7 +115,7 @@
   padding: 4px 8px;
   font-size: 12px;
   color: #0d2a85;
-  background: linear-gradient(90deg, #ffffff, #b4c6f0);
+  background: linear-gradient(90deg, #ffffff, #b6ded6);
 }
 .ik-window-luna-blue__tasks { margin: 0; padding: 6px 8px 8px 24px; font-size: 12px; line-height: 1.7; color: #0d2a85; list-style: square; }
 .ik-window-luna-blue__details { margin: 0; padding: 6px 8px 8px; font-size: 12px; line-height: 1.4; color: #0d2a85; }
@@ -144,8 +145,8 @@
   cursor: pointer;
   overflow-wrap: anywhere;
 }
-.ik-window-luna-blue__file:hover { background: #e6eefc; border-color: #b4c6f0; }
-.ik-window-luna-blue__file[aria-pressed="true"] { background: #316ac5; color: #ffffff; border-color: #1c4bb8; }
+.ik-window-luna-blue__file:hover { background: #e4f4f0; border-color: #b6ded6; }
+.ik-window-luna-blue__file[aria-pressed="true"] { background: #1f6f73; color: #ffffff; border-color: #145056; }
 .ik-window-luna-blue__tape {
   position: relative;
   width: 60px;
@@ -194,7 +195,7 @@
   font: inherit;
   font-weight: bold;
   color: #ffffff;
-  background: linear-gradient(#3d8bff, #0540b8);
+  background: linear-gradient(#4fb3a9, #165a63);
   border: 1px solid #ffffff;
   border-radius: 14px;
   cursor: pointer;

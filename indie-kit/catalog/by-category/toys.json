@@ -1,12 +1,12 @@
 {
   "category": "toys",
-  "generated": "2026-12-18T15:02:18.537Z",
+  "generated": "2026-12-18T15:15:48.263Z",
   "observed_patterns": 10,
   "patterns": [
     {
       "pattern": "virtual-pet",
       "hint": "feed, play, sleep virtual pet (original)",
-      "count": 11,
+      "count": 12,
       "observations": [
         {
           "site": "caitsith.neocities.org",
@@ -30,6 +30,12 @@
           "site": "shens.world",
           "where": "https://shens.world/",
           "desc": "Click-to-feed 'tamaNOTchi' images.",
+          "standout": true
+        },
+        {
+          "site": "wygolvillage.neocities.org",
+          "where": "https://wygolvillage.neocities.org/",
+          "desc": "Six or seven tamaNOTchi pet buttons linking to external feeding pages, plus gifypet and hammyhome.",
           "standout": true
         },
         {

@@ -34,7 +34,7 @@ Our survey of popular Neocities sites saw versions of it on:
 Slots: add a question by copying a `details`; start with `open` on any you want showing.
 
 ## Behaviour
-Items open and close with the browser's own details behaviour. The two buttons open or close all of them at once. Nothing is stored. The answer fades in and the star turns; reduced motion removes both.
+Items open and close with the browser's own details behaviour. The two buttons open or close all of them at once. Nothing is stored. The answer fades in, the star turns and the candle flame in the header flickers; reduced motion removes all three. The crescent moon and candle are inline SVG, hidden from screen readers.
 
 ## Accessibility
 Native keyboard and screen-reader support from `details`. Visible focus outline on questions and buttons. Contrast of the muted answer text on the dark panel is above 4.5:1.

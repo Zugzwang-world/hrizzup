@@ -11,10 +11,10 @@ Our survey of popular Neocities sites saw versions of it on:
 
 - [bluef00t.neocities.org](https://bluef00t.neocities.org/) - Footer with site birth date, credits link and a cryptic in-joke line.
 - [caehdus.neocities.org](https://caehdus.neocities.org/) - No nav bar; one plain row of text links at the bottom for about, resources, journal, media logs, links and projects.
+- [camo93.neocities.org](https://camo93.neocities.org/) - Block headed 'navigation' with links to home, gallery, webmaster, blog and links.
 - [marea.net.ar](https://marea.net.ar/) - Credits link and obfuscated contact line.
 - [mermaidgrey.neocities.org](https://mermaidgrey.neocities.org/) - Footer with a two-name credit line.
 - [ohmi.art](https://ohmi.art/) - Slash-separated text nav: Home, Commissions, Characters, Gallery, Support.
-- [pixelsafari.neocities.org](https://pixelsafari.neocities.org/) - Bold footer repeating nav links separated by hyphens.
 
 ## Anatomy
 - `.ik-footer-link-bar` - root `footer` and token holder

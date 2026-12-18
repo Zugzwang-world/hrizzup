@@ -30,7 +30,7 @@
   --ik-keyword: #ff77ff;
   --ik-font: "Courier New", Courier, monospace;
   --ik-ui-font: "MS Sans Serif", Tahoma, Geneva, Verdana, sans-serif;
-  width: min(720px, 100%);
+  width: min(820px, 100%);
   box-sizing: border-box;
   padding: 3px;
   font-family: var(--ik-ui-font);
@@ -74,7 +74,9 @@
 .ik-code-block-retro__tab:focus-visible { outline: 1px dotted #000; outline-offset: -4px; }
 .ik-code-block-retro__panel {
   margin: 0 3px;
-  min-height: 244px;
+  min-height: 0;
+  height: clamp(240px, 58vh, 380px);
+  overflow-y: auto;
   background: var(--ik-editor-bg);
   border: 2px solid;
   border-color: #404040 #fff #fff #404040;
@@ -88,7 +90,7 @@
   counter-reset: ik-cbr-line;
   white-space: normal;
   font-family: var(--ik-font);
-  font-size: clamp(11px, 2.3vw, 15px);
+  font-size: clamp(12px, 2.3vw, 16px);
   line-height: 1.7;
   color: var(--ik-editor-ink);
 }
@@ -137,3 +139,16 @@
 }
 .ik-code-block-retro__copy:active { border-color: #404040 #fff #fff #404040; }
 .ik-code-block-retro__copy:focus-visible { outline: 1px dotted #000; outline-offset: -4px; }
+.ik-code-block-retro__cursor {
+  display: inline-block;
+  width: 0.6em;
+  height: 1.1em;
+  margin-left: 2px;
+  vertical-align: text-bottom;
+  background: var(--ik-editor-ink);
+  animation: ik-code-block-retro-blink 1s steps(1) infinite;
+}
+@keyframes ik-code-block-retro-blink { 50% { opacity: 0; } }
+@media (prefers-reduced-motion: reduce) {
+  .ik-code-block-retro__cursor { animation: none; }
+}

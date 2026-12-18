@@ -7,6 +7,10 @@ The old trick of rotating `document.title` one character at a time so the tab te
 ## Seen on
 Common indie-web pattern; no single source.
 
+Our survey of popular Neocities sites saw versions of it on:
+
+- [overthesea.neocities.org](https://overthesea.neocities.org/) - Poetic page title used as the tab name.
+
 ## Anatomy
 - `.ik-scrolling-tab-title` - root; holds tokens and the `data-ik-*` settings
 - `__window`, `__titlebar`, `__tabs`, `__tab`, `__urlbar` - the decorative mock browser (remove for real use)

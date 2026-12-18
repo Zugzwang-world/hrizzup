@@ -240,6 +240,19 @@
     ]
   },
   {
+    "pattern": "new:daily-path-status",
+    "category": "content",
+    "count": 1,
+    "sites": [
+      {
+        "site": "asterion.neocities.org",
+        "where": "https://asterion.neocities.org/",
+        "desc": "Statement of the latest completed determined path, with a page checked for new uploads.",
+        "standout": true
+      }
+    ]
+  },
+  {
     "pattern": "new:data-import-export-panel",
     "category": "widgets",
     "count": 1,
@@ -248,6 +261,45 @@
         "site": "neocities.corru.observer",
         "where": "https://neocities.corru.observer/",
         "desc": "Import file, export file, select, delete buttons plus string import and a URL list textarea with Save.",
+        "standout": true
+      }
+    ]
+  },
+  {
+    "pattern": "new:days-without-accident-sign",
+    "category": "widgets",
+    "count": 1,
+    "sites": [
+      {
+        "site": "braigwen.neocities.org",
+        "where": "https://braigwen.neocities.org/",
+        "desc": "Image saying 4 days without an accident.",
+        "standout": true
+      }
+    ]
+  },
+  {
+    "pattern": "new:do-not-copy-notice",
+    "category": "content",
+    "count": 1,
+    "sites": [
+      {
+        "site": "sword-of-moonlight.moe",
+        "where": "https://sword-of-moonlight.moe/",
+        "desc": "Explicit no screenshots or layout copying notice.",
+        "standout": false
+      }
+    ]
+  },
+  {
+    "pattern": "new:door-gif-entrance",
+    "category": "navigation",
+    "count": 1,
+    "sites": [
+      {
+        "site": "phantasmablahh.neocities.org",
+        "where": "https://phantasmablahh.neocities.org/",
+        "desc": "A door image as the single link into the site.",
         "standout": true
       }
     ]
@@ -526,6 +578,19 @@
     ]
   },
   {
+    "pattern": "new:image-only-doorway",
+    "category": "layouts",
+    "count": 1,
+    "sites": [
+      {
+        "site": "mental-labour.neocities.org",
+        "where": "https://mental-labour.neocities.org/",
+        "desc": "The only link is a pixel-heads image leading to the real home page.",
+        "standout": true
+      }
+    ]
+  },
+  {
     "pattern": "new:language-switch-header",
     "category": "navigation",
     "count": 1,
@@ -626,6 +691,19 @@
         "where": "https://bluef00t.neocities.org/",
         "desc": "A recurring robot mascot illustration with a quoted blurb and a bold public-health reminder, acting as a friendly site spokesperson.",
         "standout": true
+      }
+    ]
+  },
+  {
+    "pattern": "new:mobile-friendliness-note",
+    "category": "content",
+    "count": 1,
+    "sites": [
+      {
+        "site": "leviathren.neocities.org",
+        "where": "https://leviathren.neocities.org/",
+        "desc": "Bracketed line saying mobile friendly but cooler on desktop.",
+        "standout": false
       }
     ]
   },
@@ -851,6 +929,19 @@
     ]
   },
   {
+    "pattern": "new:review-type-filter-bar",
+    "category": "widgets",
+    "count": 1,
+    "sites": [
+      {
+        "site": "herotrap.neocities.org",
+        "where": "https://herotrap.neocities.org/",
+        "desc": "'filtrar' bar with all plus icon buttons for music, movie, TV and game reviews.",
+        "standout": true
+      }
+    ]
+  },
+  {
     "pattern": "new:rotating-header-lines",
     "category": "text-effects",
     "count": 1,
@@ -872,6 +963,19 @@
         "site": "thegardenofmadeline.neocities.org",
         "where": "https://thegardenofmadeline.neocities.org/",
         "desc": "A 'Save Point' section with clickable drink and snack GIFs, game save-point style.",
+        "standout": true
+      }
+    ]
+  },
+  {
+    "pattern": "new:seasonal-event-buttons",
+    "category": "navigation",
+    "count": 1,
+    "sites": [
+      {
+        "site": "wygolvillage.neocities.org",
+        "where": "https://wygolvillage.neocities.org/",
+        "desc": "Buttons for Valentine's, Easter, Halloween and Advent event pages.",
         "standout": true
       }
     ]
@@ -1020,6 +1124,19 @@
     ]
   },
   {
+    "pattern": "new:space-weather-widget",
+    "category": "widgets",
+    "count": 1,
+    "sites": [
+      {
+        "site": "camo93.neocities.org",
+        "where": "https://camo93.neocities.org/",
+        "desc": "Embedded live solar-terrestrial data image from a ham radio site, used as a decorative data widget.",
+        "standout": true
+      }
+    ]
+  },
+  {
     "pattern": "new:struck-through-future-links",
     "category": "navigation",
     "count": 1,
@@ -1042,6 +1159,19 @@
         "where": "https://letslearntogether.neocities.org/",
         "desc": "A menu label 'Daily' is struck through to read 'Blog', showing the site's rename history.",
         "standout": false
+      }
+    ]
+  },
+  {
+    "pattern": "new:teaser-shards-preview",
+    "category": "content",
+    "count": 1,
+    "sites": [
+      {
+        "site": "detondev.neocities.org",
+        "where": "https://detondev.neocities.org/",
+        "desc": "Pieces of an unreleased site shown early as small named fragments before replacing the main site.",
+        "standout": true
       }
     ]
   },
@@ -1124,6 +1254,19 @@
     ]
   },
   {
+    "pattern": "new:two-path-entry",
+    "category": "navigation",
+    "count": 1,
+    "sites": [
+      {
+        "site": "bondiaries.neocities.org",
+        "where": "https://bondiaries.neocities.org/",
+        "desc": "'ENTER!' versus 'just get to the point man' offering a full or shortcut route.",
+        "standout": true
+      }
+    ]
+  },
+  {
     "pattern": "new:version-chooser-normal-beta",
     "category": "navigation",
     "count": 1,
@@ -1145,6 +1288,19 @@
         "site": "waw-software.neocities.org",
         "where": "https://waw-software.neocities.org/",
         "desc": "SERVER and CLIENT version numbers shown like a software status line.",
+        "standout": true
+      }
+    ]
+  },
+  {
+    "pattern": "new:video-background-loop",
+    "category": "backgrounds",
+    "count": 1,
+    "sites": [
+      {
+        "site": "herotrap.neocities.org",
+        "where": "https://herotrap.neocities.org/",
+        "desc": "Full-page looping mp4 background with unsupported-browser fallback text.",
         "standout": true
       }
     ]

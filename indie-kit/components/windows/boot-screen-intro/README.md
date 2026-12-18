@@ -13,7 +13,7 @@ Our survey of popular Neocities sites saw versions of it on:
 
 ## Anatomy
 - `.ik-boot-screen-intro` - root, monitor case and tokens
-- `__crt` - the screen; `__head` - BIOS header strip
+- `__crt` - the screen; `__head` - BIOS header strip; `__badge` - pixel quill logo in the corner (inline SVG, hidden below 560px)
 - `__text` - where the boot lines are printed (`__ok`, `__dim` colour the lines)
 - `__prompt`, `__caret` - the press-any-key line
 - `__site`, `__site-title`, `__site-line`, `__menu`, `__link` - the revealed site card

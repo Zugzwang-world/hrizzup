@@ -1,8 +1,8 @@
 # Window (glossy pinstripe)
-A pinstriped window with a glossy title bar and three round traffic-light buttons, over a bubbly blue wallpaper.
+A pinstriped window with a glossy title bar and three jelly-drop buttons (raspberry, damson, gooseberry), over a bubbly blue wallpaper.
 
 ## What it is
-The mid-2000s "lickable" window: fine horizontal pinstripes, a silver gradient title bar, and three glass buttons (red, amber, green) whose symbols appear when you hover the bar. The demo is a shelf of jam jars you can hold up to the light.
+The mid-2000s "lickable" window: fine horizontal pinstripes, an apricot-cream gradient title bar, and three glass jelly-drop buttons (raspberry, damson, gooseberry, our own shapes and colours) whose symbols appear when you hover the bar. The demo is a shelf of jam jars you can hold up to the light.
 
 ## Seen on
 Common indie-web pattern; no single source.
@@ -29,7 +29,7 @@ Common indie-web pattern; no single source.
 Slots: window title, intro line, each jar's colour (`--ik-jam`), name and note (`data-ik-note`).
 
 ## Behaviour
-Red hides the window, amber tucks it into the dock with a squash transition, green toggles a wider window; the dock icon brings it back. A jar lifts when pressed and its note appears below. Nothing is stored. With reduced motion the transitions are removed and the window simply appears or disappears.
+Raspberry hides the window, damson tucks it into the dock with a squash transition, gooseberry toggles a wider window; the dock icon brings it back. A jar lifts when pressed and its note appears below. Nothing is stored. With reduced motion the transitions are removed and the window simply appears or disappears.
 
 ## Accessibility
 Every control is a real button with a label; jars expose `aria-pressed`; the caption is a polite live region; focus rings are bold blue.

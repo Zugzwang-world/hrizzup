@@ -14,7 +14,7 @@ Our survey of popular Neocities sites saw versions of it on:
 - [combatbaby.neocities.org](https://combatbaby.neocities.org/) - Four dated entries with flower bullets and view-more links.
 - [daliwali.neocities.org](https://daliwali.neocities.org/) - Journal as a list of year links from 2009 to the present.
 - [dimden.neocities.org](https://dimden.neocities.org/) - Ten dated posts with titles.
-- [linwood.neocities.org](https://linwood.neocities.org/) - Latest blog post card with title, date, excerpt and read-more link.
+- [koilwood.neocities.org](https://koilwood.neocities.org/) - 'Notes' list of three linked items to music and papers pages.
 
 ## Anatomy
 - `.ik-blog-post-list` - root, tokens

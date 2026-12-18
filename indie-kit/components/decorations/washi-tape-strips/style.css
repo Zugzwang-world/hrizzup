@@ -38,17 +38,17 @@
   font-size: clamp(26px, 5vw, 40px);
   transform: rotate(-1.5deg);
 }
-.ik-washi-tape-strips__hint { margin: 4px 0 24px; font-size: 14px; }
+.ik-washi-tape-strips__hint { margin: 2px 0 16px; font-size: 14px; }
 .ik-washi-tape-strips__board {
   display: grid;
   grid-template-columns: repeat(auto-fit, minmax(190px, 1fr));
-  gap: 30px 22px;
+  gap: 24px 22px;
   text-align: left;
 }
 .ik-washi-tape-strips__note {
   position: relative;
   background: var(--ik-paper);
-  padding: 30px 16px 16px;
+  padding: 26px 16px 12px;
   box-shadow: 2px 3px 0 rgba(59, 48, 48, 0.25);
   transition: transform var(--ik-peel-time) cubic-bezier(0.3, 1.4, 0.5, 1);
   background-image: repeating-linear-gradient(transparent 0 21px, rgba(110, 193, 201, 0.35) 21px 22px);
@@ -63,6 +63,9 @@
 .ik-washi-tape-strips__note--b { transform: rotate(1.5deg); }
 .ik-washi-tape-strips__note--c { transform: rotate(-1deg); }
 .ik-washi-tape-strips__note--d { transform: rotate(2.5deg); }
+.ik-washi-tape-strips__note--e { transform: rotate(-1.5deg); }
+.ik-washi-tape-strips__note--f { transform: rotate(1deg); }
+.ik-washi-tape-strips__doodle { display: block; width: 100%; max-width: 110px; height: auto; margin: 0 auto; }
 
 .ik-washi-tape-strips__strip {
   position: absolute;

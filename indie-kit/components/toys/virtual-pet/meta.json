@@ -47,14 +47,14 @@
       "note": "Click-to-feed 'tamaNOTchi' images."
     },
     {
+      "site": "wygolvillage.neocities.org",
+      "url": "https://wygolvillage.neocities.org/",
+      "note": "Six or seven tamaNOTchi pet buttons linking to external feeding pages, plus gifypet and hammyhome."
+    },
+    {
       "site": "alicesdumbstuff.neocities.org",
       "url": "https://alicesdumbstuff.neocities.org/main/main.html",
       "note": "Tamagotchi-style click-to-feed element presented with a scrolling banner."
-    },
-    {
-      "site": "caehdus.neocities.org",
-      "url": "https://caehdus.neocities.org/",
-      "note": "Clickable pet banner linking out to a feed-the-pet page."
     }
   ]
 }

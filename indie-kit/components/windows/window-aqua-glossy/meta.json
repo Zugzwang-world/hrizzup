@@ -3,7 +3,7 @@
   "name": "Window (glossy pinstripe)",
   "category": "windows",
   "pattern": "window-aqua-glossy",
-  "summary": "Pinstriped window with a silver glossy title bar and three round buttons that close, tuck into a dock or widen it.",
+  "summary": "Pinstriped window with an apricot glossy title bar and three jelly-drop buttons that close, tuck into a dock or widen it.",
   "tags": ["window", "glossy", "pinstripe", "round buttons", "dock", "desktop", "title bar"],
   "aesthetics": ["glossy", "2000s", "os-retro"],
   "provenance": "common-pattern",

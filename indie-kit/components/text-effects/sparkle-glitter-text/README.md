@@ -13,7 +13,11 @@ Our survey of popular Neocities sites saw versions of it on:
 
 ## Anatomy
 - `.ik-sparkle-glitter-text` - root, tokens, `data-ik-rate`, `data-ik-max`
+- `__card` - dance card whose item names use `__words--mini`
+- `__badge`, `__words--badge` - tilted pill with glitter text
 - `__small`, `__line` - plain text
+
+Every `__words` element gets the glitter fill; stars land on a random one of them.
 - `__title` and `__words` - the headline; `__words` is the box the stars are placed in
 - `__star` - one sparkle, created and removed by the script
 - `__btn` - burst button

@@ -1,0 +1,80 @@
+{
+ "site": "herotrap.neocities.org",
+ "url": "https://herotrap.neocities.org",
+ "title": "Herotrap",
+ "fetched": [
+  "https://herotrap.neocities.org/"
+ ],
+ "summary": "Spanish-language single-column personal hub with pixel sprite section headers over a looping video background. Retro media-fan feel.",
+ "aesthetics": [
+  "pixel",
+  "retro"
+ ],
+ "palette": [],
+ "fonts": [],
+ "layout": "Single stacked column of sections each headed by an image sprite: news, socials, reviews, status, about, gallery, stats, guestbook, footer.",
+ "elements": [
+  {
+   "pattern": "changelog-update-log",
+   "category": "content",
+   "where": "https://herotrap.neocities.org/",
+   "desc": "Dated DD.MM.YYYY news entries in Spanish.",
+   "standout": false
+  },
+  {
+   "pattern": "new:review-type-filter-bar",
+   "category": "widgets",
+   "where": "https://herotrap.neocities.org/",
+   "desc": "'filtrar' bar with all plus icon buttons for music, movie, TV and game reviews.",
+   "standout": true
+  },
+  {
+   "pattern": "status-mood-widget",
+   "category": "social",
+   "where": "https://herotrap.neocities.org/",
+   "desc": "Sprite-icon rows: mood, activity, song of the day, playing, watching.",
+   "standout": false
+  },
+  {
+   "pattern": "hit-counter-led",
+   "category": "social",
+   "where": "https://herotrap.neocities.org/",
+   "desc": "Total and current visitor counters as images.",
+   "standout": false
+  },
+  {
+   "pattern": "clap-highfive-counter",
+   "category": "social",
+   "where": "https://herotrap.neocities.org/",
+   "desc": "Image button linking to a web-clap page.",
+   "standout": false
+  },
+  {
+   "pattern": "guestbook-classic",
+   "category": "social",
+   "where": "https://herotrap.neocities.org/",
+   "desc": "Sign link plus read-old-messages link to external guestbook.",
+   "standout": false
+  },
+  {
+   "pattern": "new:video-background-loop",
+   "category": "backgrounds",
+   "where": "https://herotrap.neocities.org/",
+   "desc": "Full-page looping mp4 background with unsupported-browser fallback text.",
+   "standout": true
+  },
+  {
+   "pattern": "follow-feed-buttons",
+   "category": "social",
+   "where": "https://herotrap.neocities.org/",
+   "desc": "RSS icon link and sprite-headed social link list.",
+   "standout": false
+  }
+ ],
+ "third_party": [
+  "FC2 counter",
+  "FC2 clap",
+  "Last.fm"
+ ],
+ "notable": "Review filter by medium icon and a looping video backdrop under sprite-headed sections."
+}

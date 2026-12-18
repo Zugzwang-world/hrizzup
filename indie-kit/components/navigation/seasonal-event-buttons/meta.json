@@ -1,0 +1,25 @@
+{
+  "id": "navigation/seasonal-event-buttons",
+  "name": "Seasonal event buttons",
+  "category": "navigation",
+  "pattern": "seasonal-event-buttons",
+  "summary": "Four chunky coloured buttons for seasonal event pages, with a blurb that shows which festival is selected.",
+  "tags": ["seasonal", "events", "buttons", "festival", "holiday"],
+  "aesthetics": ["web1", "90s", "kawaii", "handmade"],
+  "provenance": "observed",
+  "sources": [{"site": "wygolvillage.neocities.org", "url": "https://wygolvillage.neocities.org/", "note": "A row of buttons leads to holiday event pages such as a love festival, a spring egg event, an autumn spooky night and an advent calendar."}],
+  "tokens": {
+    "--ik-font": "font",
+    "--ik-bg": "panel background",
+    "--ik-text": "text colour",
+    "--ik-heart": "first button colour",
+    "--ik-egg": "second button colour",
+    "--ik-bat": "third button colour",
+    "--ik-star": "fourth button colour",
+    "--ik-line": "border and shadow colour"
+  },
+  "slots": ["panel title", "button labels", "data-ik-blurb texts", "link targets"],
+  "js": true,
+  "motion": "none",
+  "a11y": "Real links in a labelled nav; the selected one has aria-current and a ring; the blurb is a polite live region; no animation."
+}

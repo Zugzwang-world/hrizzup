@@ -9,6 +9,7 @@ Common indie-web pattern; no single source.
 
 Our survey of popular Neocities sites saw versions of it on:
 
+- [bondiaries.neocities.org](https://bondiaries.neocities.org/) - Bold request not to repost the site, with a ? link to FAQ text.
 - [exo.pet](https://exo.pet/) - Section headed 'before you follow'.
 - [lupinus.neocities.org](https://lupinus.neocities.org/) - Site manifesto section titled why it's political.
 

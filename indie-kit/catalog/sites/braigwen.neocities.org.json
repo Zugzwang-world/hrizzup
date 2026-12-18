@@ -1,0 +1,55 @@
+{
+ "site": "braigwen.neocities.org",
+ "url": "https://braigwen.neocities.org",
+ "title": "Imladris",
+ "fetched": [
+  "https://braigwen.neocities.org/"
+ ],
+ "summary": "Gate page with content and access notes, blinkie button wall and an accident-free counter image. Soft blue floral.",
+ "aesthetics": [
+  "fantasy",
+  "cozy"
+ ],
+ "palette": [],
+ "fonts": [],
+ "layout": "Single column: floral divider, h1, labelled text blocks, centred link row, button wall, closing divider.",
+ "elements": [
+  {
+   "pattern": "notice-warning-boxes",
+   "category": "content",
+   "where": "https://braigwen.neocities.org/",
+   "desc": "Bold labelled blocks Content, Access, Nonsense.",
+   "standout": false
+  },
+  {
+   "pattern": "button-wall-88x31",
+   "category": "social",
+   "where": "https://braigwen.neocities.org/",
+   "desc": "About 18 badge images including mask-up, powered-by-void and under-construction.",
+   "standout": false
+  },
+  {
+   "pattern": "divider-lace-ribbon",
+   "category": "decorations",
+   "where": "https://braigwen.neocities.org/",
+   "desc": "Blue floral GIF dividers top and bottom.",
+   "standout": false
+  },
+  {
+   "pattern": "new:days-without-accident-sign",
+   "category": "widgets",
+   "where": "https://braigwen.neocities.org/",
+   "desc": "Image saying 4 days without an accident.",
+   "standout": true
+  },
+  {
+   "pattern": "splash-enter-page",
+   "category": "layouts",
+   "where": "https://braigwen.neocities.org/",
+   "desc": "Italic 'go in?' link plus pixel knight image to homepage.",
+   "standout": false
+  }
+ ],
+ "third_party": [],
+ "notable": "Safety-sign counter and the knight-at-the-gate entrance."
+}

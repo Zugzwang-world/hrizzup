@@ -1,0 +1,3 @@
+templates/aero-kawaii-age-gate-splash-stack
+templates/blue-floral-gate-blinkie-wall
+templates/gothic-den-notice-list-home

@@ -12,6 +12,7 @@ Common indie-web pattern; no single source.
 - `__shelf` - the glass bar (a list)
 - `__slot` - one cell; `__slot--gap` is the divider
 - `__icon` - the link tile with modifier colours (`--home`, `--mail`, ...), holding an inline `svg` and a `__label`
+- Demo desktop only (outside the component): an open `postcard.txt` window and an inline SVG sticky note, so the dock has a desktop to sit under.
 
 ## Customise
 | Token | Controls |

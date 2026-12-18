@@ -91,3 +91,30 @@
   .ik-rainbow-cycle-text__ch:nth-child(6n + 5) { color: var(--ik-c5); }
   .ik-rainbow-cycle-text__ch:nth-child(6n) { color: var(--ik-c6); }
 }
+
+/* Rink rules and ticket badge: more places the colour wave runs. */
+.ik-rainbow-cycle-text__rules {
+  list-style: none;
+  margin: 0 auto 14px;
+  padding: 10px 14px;
+  max-width: 440px;
+  text-align: left;
+  font: 0.95rem/1.4 "Trebuchet MS", sans-serif;
+  border: 2px dashed var(--ik-c6);
+  background: rgba(255, 255, 255, 0.04);
+}
+.ik-rainbow-cycle-text__rules li { padding: 3px 0; }
+.ik-rainbow-cycle-text__rules li::before { content: "\2605  "; color: var(--ik-c3); }
+.ik-rainbow-cycle-text__rules [data-ik-rainbow] { font: 1.25rem var(--ik-font); letter-spacing: 0.04em; }
+.ik-rainbow-cycle-text__badge {
+  display: inline-block;
+  margin: 0 0 14px;
+  padding: 4px 16px;
+  font-size: 1.3rem;
+  letter-spacing: 0.06em;
+  text-transform: uppercase;
+  border: 3px solid var(--ik-c2);
+  border-radius: 6px;
+  transform: rotate(-3deg);
+  background: #000;
+}

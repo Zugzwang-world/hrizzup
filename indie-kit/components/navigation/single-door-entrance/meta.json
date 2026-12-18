@@ -1,0 +1,17 @@
+{
+  "id": "navigation/single-door-entrance",
+  "name": "Single door entrance",
+  "category": "navigation",
+  "pattern": "door-gif-entrance",
+  "summary": "A drawn wooden door as the one and only link into the site; it swings open on hover or focus.",
+  "tags": ["door", "entrance", "splash", "single-link", "enter"],
+  "aesthetics": ["web1", "pixel", "handmade"],
+  "provenance": "observed",
+  "sources": [{"site": "phantasmablahh.neocities.org", "url": "https://phantasmablahh.neocities.org/", "note": "A door picture is the only link leading into the rest of the site."}],
+  "tokens": {"--ik-wall": "sign and wall colour", "--ik-door": "door face", "--ik-door-dark": "door edge", "--ik-frame": "door frame", "--ik-glow": "light behind the door", "--ik-brass": "knob and trim", "--ik-text": "text colour", "--ik-open-time": "swing duration", "--ik-door-w": "door width"},
+  "slots": ["sign text", "label", "note", "link href"],
+  "js": false,
+  "motion": "css",
+  "a11y": "A real link with a visible label; opens on focus as well as hover; reduced motion swaps the swing for an instant open.",
+  "seen_on": []
+}

@@ -1,0 +1,48 @@
+{
+ "site": "overthesea.neocities.org",
+ "url": "https://overthesea.neocities.org",
+ "title": "a tower tumbling through the trees",
+ "fetched": [
+  "https://overthesea.neocities.org/"
+ ],
+ "summary": "A one-word entrance page. Very sparse and mysterious.",
+ "aesthetics": [
+  "minimal",
+  "mysterious"
+ ],
+ "palette": [],
+ "fonts": [],
+ "layout": "Small badge image on top, giant ENTER link, a desktop-viewing note.",
+ "elements": [
+  {
+   "pattern": "splash-enter-page",
+   "category": "layouts",
+   "where": "https://overthesea.neocities.org/",
+   "desc": "Single large ENTER heading as the only link.",
+   "standout": true
+  },
+  {
+   "pattern": "badge-best-viewed",
+   "category": "decorations",
+   "where": "https://overthesea.neocities.org/",
+   "desc": "'best viewed on desktop' note beneath.",
+   "standout": false
+  },
+  {
+   "pattern": "site-badges-made-with",
+   "category": "social",
+   "where": "https://overthesea.neocities.org/",
+   "desc": "Small linked safe-badge image at the top.",
+   "standout": false
+  },
+  {
+   "pattern": "scrolling-tab-title",
+   "category": "text-effects",
+   "where": "https://overthesea.neocities.org/",
+   "desc": "Poetic page title used as the tab name.",
+   "standout": false
+  }
+ ],
+ "third_party": [],
+ "notable": "Poetic tab title plus a lone ENTER word."
+}

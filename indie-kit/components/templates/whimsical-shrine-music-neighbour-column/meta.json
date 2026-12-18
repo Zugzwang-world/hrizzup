@@ -1,0 +1,28 @@
+{
+  "id": "templates/whimsical-shrine-music-neighbour-column",
+  "name": "Whimsical music-and-neighbours column",
+  "category": "templates",
+  "pattern": "home-page-template",
+  "summary": "A single centred home page column: nav row, song of the fortnight, neighbour grid, elsewhere links, changelog and mood widget.",
+  "tags": ["template", "home", "music", "neighbours", "changelog", "mood"],
+  "aesthetics": ["handmade", "stationery", "web1"],
+  "provenance": "observed",
+  "sources": [{"site": "foolsparadise.neocities.org", "url": "https://foolsparadise.neocities.org", "note": "Borrows the one-column order of nav, featured song with previous list, three-wide neighbour grid, elsewhere links, dated changelog and a mood box."}],
+  "tokens": {
+    "--ik-bg": "page column background",
+    "--ik-surface": "box background",
+    "--ik-ink": "text colour",
+    "--ik-accent": "headings and highlights",
+    "--ik-accent-2": "links and secondary accent",
+    "--ik-border": "box borders and shadows",
+    "--ik-soft": "button and tile tint",
+    "--ik-font-head": "heading font",
+    "--ik-font-body": "body font",
+    "--ik-wave-time": "title bob speed"
+  },
+  "slots": ["banner", "nav", "music", "neighbours", "elsewhere", "changelog", "mood", "footer"],
+  "js": true,
+  "motion": "css",
+  "a11y": "All controls are real buttons and links with visible focus; sound starts only on request and stops when the tab is hidden; reduced motion stops the title bob.",
+  "seen_on": []
+}

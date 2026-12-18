@@ -41,6 +41,8 @@
 .ik-boot-screen-intro__head {
   display: flex; flex-wrap: wrap; justify-content: space-between; gap: 2px 14px; padding: 3px 12px; background: var(--ik-head-bg); color: var(--ik-head-text); text-shadow: none; font-weight: 700;
 }
+.ik-boot-screen-intro__badge { position: absolute; right: 18px; top: 44px; width: clamp(56px, 16%, 112px); height: auto; color: #ffb000; opacity: 0.85; filter: drop-shadow(0 0 4px #ffb00066); pointer-events: none; }
+.ik-boot-screen-intro--entered .ik-boot-screen-intro__badge { opacity: 0.2; }
 .ik-boot-screen-intro__text { flex: 1; min-height: 0; margin: 0; padding: 10px 14px 0; overflow: hidden; font: inherit; white-space: pre-wrap; overflow-wrap: anywhere; }
 .ik-boot-screen-intro__ok { color: var(--ik-ok); text-shadow: 0 0 6px rgba(125, 255, 155, 0.5); }
 .ik-boot-screen-intro__dim { color: var(--ik-dim); }
@@ -76,3 +78,4 @@
   .ik-boot-screen-intro__caret { animation: none; }
   .ik-boot-screen-intro__site { animation: none; }
 }
+@media (max-width: 560px) { .ik-boot-screen-intro__badge { display: none; } }

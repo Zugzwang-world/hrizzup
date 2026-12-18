@@ -1,12 +1,12 @@
 {
   "category": "navigation",
-  "generated": "2026-12-18T15:02:18.537Z",
-  "observed_patterns": 32,
+  "generated": "2026-12-18T15:15:48.263Z",
+  "observed_patterns": 35,
   "patterns": [
     {
       "pattern": "navbar-button-row",
       "hint": "row of bevelled buttons",
-      "count": 46,
+      "count": 50,
       "observations": [
         {
           "site": "feelingmachine.moe",
@@ -42,6 +42,12 @@
           "site": "artwork.neocities.org",
           "where": "https://artwork.neocities.org/",
           "desc": "Bulleted internal nav: sitemap, updates, about, pixels, photos, artwork, graphics, shrines.",
+          "standout": false
+        },
+        {
+          "site": "asterion.neocities.org",
+          "where": "https://asterion.neocities.org/",
+          "desc": "Links: Home, Achievements, Blog, Gallery, Learn, Resources.",
           "standout": false
         },
         {
@@ -105,6 +111,12 @@
           "standout": false
         },
         {
+          "site": "foolsparadise.neocities.org",
+          "where": "https://foolsparadise.neocities.org/",
+          "desc": "Text links to about, musings, shrines, music, paints, guestbook, plus a bold marquees link.",
+          "standout": false
+        },
+        {
           "site": "forestfolke.neocities.org",
           "where": "https://forestfolke.neocities.org/",
           "desc": "Text nav: about, art, diary, misc, site profile under a logo.",
@@ -129,9 +141,21 @@
           "standout": false
         },
         {
+          "site": "gyarutobii.neocities.org",
+          "where": "https://gyarutobii.neocities.org/",
+          "desc": "Text nav of six links: home, shrines, art gallery, graphics, links out, blog.",
+          "standout": false
+        },
+        {
           "site": "kiwimeowo.neocities.org",
           "where": "https://kiwimeowo.neocities.org/",
           "desc": "Fourteen text links shown twice.",
+          "standout": false
+        },
+        {
+          "site": "koilwood.neocities.org",
+          "where": "https://koilwood.neocities.org/",
+          "desc": "Two rows of plain lowercase links: journal, music, works, papers, about / log, common, digest, worlds, carry.",
           "standout": false
         },
         {
@@ -289,7 +313,7 @@
     {
       "pattern": "icon-button-nav",
       "hint": "pixel icon plus label buttons",
-      "count": 21,
+      "count": 22,
       "observations": [
         {
           "site": "anlucas.neocities.org",
@@ -307,6 +331,12 @@
           "site": "marea.net.ar",
           "where": "https://marea.net.ar/",
           "desc": "Six unlabelled icon links to about, a cafe, planetarium, beach and a todo page.",
+          "standout": true
+        },
+        {
+          "site": "wygolvillage.neocities.org",
+          "where": "https://wygolvillage.neocities.org/",
+          "desc": "Eleven image buttons: about, blog, arcade, gallery, library, menagerie, shrines, picture palace, links, misc, contact; themed village names.",
           "standout": true
         },
         {
@@ -543,7 +573,7 @@
     {
       "pattern": "footer-link-bar",
       "hint": "small-print footer with links and badges",
-      "count": 11,
+      "count": 12,
       "observations": [
         {
           "site": "bluef00t.neocities.org",
@@ -555,6 +585,12 @@
           "site": "caehdus.neocities.org",
           "where": "https://caehdus.neocities.org/",
           "desc": "No nav bar; one plain row of text links at the bottom for about, resources, journal, media logs, links and projects.",
+          "standout": false
+        },
+        {
+          "site": "camo93.neocities.org",
+          "where": "https://camo93.neocities.org/",
+          "desc": "Block headed 'navigation' with links to home, gallery, webmaster, blog and links.",
           "standout": false
         },
         {
@@ -785,6 +821,19 @@
       ]
     },
     {
+      "pattern": "new:door-gif-entrance",
+      "hint": "",
+      "count": 1,
+      "observations": [
+        {
+          "site": "phantasmablahh.neocities.org",
+          "where": "https://phantasmablahh.neocities.org/",
+          "desc": "A door image as the single link into the site.",
+          "standout": true
+        }
+      ]
+    },
+    {
       "pattern": "new:draggable-shape-nav",
       "hint": "",
       "count": 1,
@@ -889,6 +938,19 @@
       ]
     },
     {
+      "pattern": "new:seasonal-event-buttons",
+      "hint": "",
+      "count": 1,
+      "observations": [
+        {
+          "site": "wygolvillage.neocities.org",
+          "where": "https://wygolvillage.neocities.org/",
+          "desc": "Buttons for Valentine's, Easter, Halloween and Advent event pages.",
+          "standout": true
+        }
+      ]
+    },
+    {
       "pattern": "new:skip-link-navigation",
       "hint": "",
       "count": 1,
@@ -923,6 +985,19 @@
           "site": "webforests.neocities.org",
           "where": "https://webforests.neocities.org/home",
           "desc": "Unavailable planned sections shown struck through as a roadmap.",
+          "standout": true
+        }
+      ]
+    },
+    {
+      "pattern": "new:two-path-entry",
+      "hint": "",
+      "count": 1,
+      "observations": [
+        {
+          "site": "bondiaries.neocities.org",
+          "where": "https://bondiaries.neocities.org/",
+          "desc": "'ENTER!' versus 'just get to the point man' offering a full or shortcut route.",
           "standout": true
         }
       ]

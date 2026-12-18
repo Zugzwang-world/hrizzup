@@ -1,0 +1,93 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Hollowmere Hamlet - a cosy gothic home page</title>
+<link rel="stylesheet" href="style.css">
+</head>
+<body class="ik-demo">
+<main class="ik-demo__stage">
+<!-- ik:start -->
+<div class="ik-gothic-village-button-grid-hub">
+  <header class="ik-gothic-village-button-grid-hub__logo">
+    <p class="ik-gothic-village-button-grid-hub__crest" aria-hidden="true">🦇 ✦ 🕯 ✦ 🦇</p>
+    <h1 class="ik-gothic-village-button-grid-hub__title">Hollowmere Hamlet</h1>
+    <p class="ik-gothic-village-button-grid-hub__tag">a small, crooked village on the internet. mind the bats.</p>
+  </header>
+  <div class="ik-gothic-village-button-grid-hub__banner" role="img" aria-label="Painted banner: a crooked village under a full moon">
+    <span class="ik-gothic-village-button-grid-hub__moonbig"></span>
+    <span class="ik-gothic-village-button-grid-hub__roofs"></span>
+  </div>
+  <p class="ik-gothic-village-button-grid-hub__divider" aria-hidden="true">⚔ ✠ 🌹 ✠ 🦇 ✠ 🌹 ✠ ⚔</p>
+  <nav class="ik-gothic-village-button-grid-hub__nav" aria-label="Village map">
+    <a href="#" aria-current="page"><b>⌂</b>Town Hall <i>about me</i></a>
+    <a href="#"><b>✒</b>Gossip Post <i>blog</i></a>
+    <a href="#"><b>♞</b>Arcade Crypt <i>games</i></a>
+    <a href="#"><b>▣</b>Gallery Gate <i>art</i></a>
+    <a href="#"><b>❦</b>Dusty Library <i>books</i></a>
+    <a href="#"><b>🐾</b>Menagerie <i>pets</i></a>
+    <a href="#"><b>✝</b>Shrine Row <i>shrines</i></a>
+    <a href="#"><b>🎞</b>Picture Palace <i>films</i></a>
+    <a href="#"><b>⛓</b>Crossroads <i>links</i></a>
+    <a href="#"><b>🗝</b>Odd Cellar <i>misc</i></a>
+    <a href="#"><b>✉</b>Raven Post <i>contact</i></a>
+  </nav>
+  <section class="ik-gothic-village-button-grid-hub__seasonal" aria-label="Seasonal event pages">
+    <h2>Festival Banners</h2>
+    <a href="#">💘 Hearts Eve</a><a href="#">🐇 Egg Hunt</a><a href="#">🎃 Long Night</a><a href="#">🕯 Advent Candles</a>
+  </section>
+  <section class="ik-gothic-village-button-grid-hub__notice">
+    <h2>Notice Board</h2>
+    <p><time>Dec 12</time> The Menagerie got a new cage and two new pets. The Gossip Post has a fresh entry about my ghost-proof knitting.</p>
+  </section>
+  <p class="ik-gothic-village-button-grid-hub__divider" aria-hidden="true">⛓ ⛓ ⛓ 💀 ⛓ ⛓ ⛓</p>
+  <section class="ik-gothic-village-button-grid-hub__pets" aria-label="Menagerie">
+    <h2>The Menagerie <small>click a pet to feed it</small></h2>
+    <ul>
+      <li><button type="button" data-pet="Mothball" data-icon="🦋">🦋<span>Mothball</span></button></li>
+      <li><button type="button" data-pet="Gravy" data-icon="🐸">🐸<span>Gravy</span></button></li>
+      <li><button type="button" data-pet="Sir Nibbles" data-icon="🐹">🐹<span>Sir Nibbles</span></button></li>
+      <li><button type="button" data-pet="Wisp" data-icon="👻">👻<span>Wisp</span></button></li>
+      <li><button type="button" data-pet="Pip" data-icon="🦇">🦇<span>Pip</span></button></li>
+      <li><button type="button" data-pet="Marrow" data-icon="🐍">🐍<span>Marrow</span></button></li>
+      <li><button type="button" data-pet="Tansy" data-icon="🕷">🕷<span>Tansy</span></button></li>
+    </ul>
+    <p class="ik-gothic-village-button-grid-hub__petmsg" role="status">The pets are peckish.</p>
+  </section>
+  <div class="ik-gothic-village-button-grid-hub__widgets">
+    <section class="ik-gothic-village-button-grid-hub__moon" aria-label="Moon module">
+      <h2>Moon Module</h2>
+      <p class="ik-gothic-village-button-grid-hub__moonicon" aria-hidden="true">🌑</p>
+      <p class="ik-gothic-village-button-grid-hub__moonname" role="status">new moon</p>
+    </section>
+    <section class="ik-gothic-village-button-grid-hub__mood" aria-label="Mood">
+      <h2>Mood Lantern</h2>
+      <label for="gv-mood">I feel:</label>
+      <select id="gv-mood"><option>cosy</option><option>brooding</option><option>spooky-happy</option><option>sleepy</option><option>baking</option></select>
+      <p class="ik-gothic-village-button-grid-hub__moodout" role="status">Currently: cosy 🕯</p>
+    </section>
+    <section class="ik-gothic-village-button-grid-hub__chat" aria-label="Shoutbox">
+      <h2>Tavern Shoutbox</h2>
+      <ul></ul>
+      <form><label class="ik-gothic-village-button-grid-hub__sr" for="gv-say">Message</label><input id="gv-say" maxlength="60" placeholder="say hi, traveller"><button type="submit">Shout</button></form>
+    </section>
+  </div>
+  <section class="ik-gothic-village-button-grid-hub__neko">
+    <label><input type="checkbox"> Let a little cat follow my cursor</label>
+    <span class="ik-gothic-village-button-grid-hub__cat" aria-hidden="true" hidden>🐈‍⬛</span>
+  </section>
+  <section class="ik-gothic-village-button-grid-hub__support">
+    <a href="#">☕ Buy the baker a coffee</a>
+    <a href="#">📡 RSS scroll</a>
+  </section>
+  <footer class="ik-gothic-village-button-grid-hub__footer">
+    <p aria-hidden="true">🌹 🦇 🌹</p>
+    <p>Hollowmere Hamlet &copy; 2026. All drawings and doodles are mine. Please do not steal the bats.</p>
+  </footer>
+</div>
+<!-- ik:end -->
+</main>
+<script src="script.js"></script>
+</body>
+</html>

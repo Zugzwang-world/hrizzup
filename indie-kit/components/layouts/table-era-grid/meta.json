@@ -52,6 +52,11 @@
       "note": "Centred table layout with partner sites in a small table."
     },
     {
+      "site": "mental-labour.neocities.org",
+      "url": "https://mental-labour.neocities.org/",
+      "note": "Table of three rows each holding a single centred image."
+    },
+    {
       "site": "nuthead.neocities.org",
       "url": "https://nuthead.neocities.org/",
       "note": "Page built as a one-cell table centring everything."

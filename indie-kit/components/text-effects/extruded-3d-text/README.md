@@ -11,6 +11,7 @@ Common indie-web pattern; no single source.
 - `.ik-extruded-3d-text` - root, tokens, `data-ik-angle`, `data-ik-depth`
 - `__small`, `__line` - plain text
 - `__title` - the extruded headline
+- `__bill`, `__title--mini` - a row of smaller extruded words that follow the same light and depth
 - `__panel`, `__field`, `__range` - the slider panel (`data-ik-angle-input`, `data-ik-depth-input`)
 
 ## Customise

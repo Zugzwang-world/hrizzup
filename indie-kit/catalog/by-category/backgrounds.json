@@ -1,7 +1,7 @@
 {
   "category": "backgrounds",
-  "generated": "2026-12-18T15:02:18.537Z",
-  "observed_patterns": 6,
+  "generated": "2026-12-18T15:15:48.263Z",
+  "observed_patterns": 7,
   "patterns": [
     {
       "pattern": "scanlines-crt-overlay",
@@ -83,6 +83,19 @@
           "where": "https://neonaut.neocities.org/",
           "desc": "Matrix-style background credited in footer.",
           "standout": false
+        }
+      ]
+    },
+    {
+      "pattern": "new:video-background-loop",
+      "hint": "",
+      "count": 1,
+      "observations": [
+        {
+          "site": "herotrap.neocities.org",
+          "where": "https://herotrap.neocities.org/",
+          "desc": "Full-page looping mp4 background with unsupported-browser fallback text.",
+          "standout": true
         }
       ]
     },

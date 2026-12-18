@@ -29,6 +29,11 @@
   "a11y": "Each item is a real button with aria-pressed; the note card is a polite live region; Tab reaches every item; selected items are outlined as well as lifted; with reduced motion items do not slide.",
   "seen_on": [
     {
+      "site": "gyarutobii.neocities.org",
+      "url": "https://gyarutobii.neocities.org/",
+      "note": "Bold category labels with plain-text lists."
+    },
+    {
       "site": "xiokka.neocities.org",
       "url": "https://xiokka.neocities.org/",
       "note": "Favourites lists of movies, series, music artists, games grouped by platform, and manga, each with a small image."

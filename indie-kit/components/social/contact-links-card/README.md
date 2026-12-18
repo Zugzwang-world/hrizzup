@@ -14,7 +14,7 @@ Our survey of popular Neocities sites saw versions of it on:
 - [corru.works](https://corru.works/) - Row of about eleven outside profiles.
 - [eldritchdata.neocities.org](https://eldritchdata.neocities.org/) - Contact block with handles and key fingerprints in plain text.
 - [emreed.net](https://emreed.net/) - Bold link row: blog/RSS, itch.io, fediverse, newsletter, email, bluesky.
-- [ghostingpen.net](https://ghostingpen.net/) - Three by two grid of small icon buttons under a WHERE AM I heading.
+- [foolsparadise.neocities.org](https://foolsparadise.neocities.org/) - Find-me-elsewhere text links.
 
 ## Anatomy
 - `.ik-contact-links-card` - root with tokens

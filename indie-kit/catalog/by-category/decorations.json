@@ -1,12 +1,127 @@
 {
   "category": "decorations",
-  "generated": "2026-12-18T15:02:18.537Z",
+  "generated": "2026-12-18T15:15:48.263Z",
   "observed_patterns": 27,
   "patterns": [
     {
+      "pattern": "badge-best-viewed",
+      "hint": "best-viewed-in style badges",
+      "count": 18,
+      "observations": [
+        {
+          "site": "bmh.neocities.org",
+          "where": "https://bmh.neocities.org/",
+          "desc": "Small badges for the old tools used (FrontPage, Paint Shop Pro, Animation Shop, Firefox, Winamp).",
+          "standout": true
+        },
+        {
+          "site": "dokode.moe",
+          "where": "https://dokode.moe/",
+          "desc": "Technical notice listing autoplay audio, iframes, JavaScript, no ads, min 900px width, Firefox recommended, not for young children.",
+          "standout": true
+        },
+        {
+          "site": "bondiaries.neocities.org",
+          "where": "https://bondiaries.neocities.org/",
+          "desc": "Two small header buttons linking to outside causes.",
+          "standout": false
+        },
+        {
+          "site": "bugkisser.neocities.org",
+          "where": "https://bugkisser.neocities.org/",
+          "desc": "Mobile-unfriendly and resolution notice.",
+          "standout": false
+        },
+        {
+          "site": "calzonie.neocities.org",
+          "where": "https://calzonie.neocities.org/",
+          "desc": "Joke button reading 'best viewed with eyes'.",
+          "standout": false
+        },
+        {
+          "site": "cloudcover.neocities.org",
+          "where": "https://cloudcover.neocities.org/",
+          "desc": "Note on the design resolution (1920x1080) and recommending landscape view.",
+          "standout": false
+        },
+        {
+          "site": "displayman.neocities.org",
+          "where": "https://displayman.neocities.org/",
+          "desc": "Best-viewed-in banners for two old browsers with a resolution note.",
+          "standout": false
+        },
+        {
+          "site": "exo.pet",
+          "where": "https://exo.pet/",
+          "desc": "Note that the site is designed for 1024x768.",
+          "standout": false
+        },
+        {
+          "site": "hisahito.neocities.org",
+          "where": "https://hisahito.neocities.org/",
+          "desc": "Best viewed in Opera at 1536x864 note.",
+          "standout": false
+        },
+        {
+          "site": "liedown1.neocities.org",
+          "where": "https://liedown1.neocities.org/",
+          "desc": "Stack of small badge images (notice, 88x31 buttons, stamp, icon) separated by line breaks.",
+          "standout": false
+        },
+        {
+          "site": "njn.neocities.org",
+          "where": "https://njn.neocities.org/",
+          "desc": "Notice 'We do not support javascript' stated as a feature.",
+          "standout": false
+        },
+        {
+          "site": "overthesea.neocities.org",
+          "where": "https://overthesea.neocities.org/",
+          "desc": "'best viewed on desktop' note beneath.",
+          "standout": false
+        },
+        {
+          "site": "pixelsafari.neocities.org",
+          "where": "https://pixelsafari.neocities.org/",
+          "desc": "Note that site is designed for 16:9 desktop.",
+          "standout": false
+        },
+        {
+          "site": "shens.world",
+          "where": "https://shens.world/",
+          "desc": "Footer 'built by hand' note with 80x15 site badge.",
+          "standout": false
+        },
+        {
+          "site": "sword-of-moonlight.moe",
+          "where": "https://sword-of-moonlight.moe/",
+          "desc": "Recommended setup list: Windows, Firefox, 1920x1080.",
+          "standout": false
+        },
+        {
+          "site": "tapeykatt.neocities.org",
+          "where": "https://tapeykatt.neocities.org/",
+          "desc": "Footer line saying better viewed in 800x600.",
+          "standout": false
+        },
+        {
+          "site": "vampirevalentine.neocities.org",
+          "where": "https://vampirevalentine.neocities.org/",
+          "desc": "Footer: hosted by Neocities, best viewed at 2560x1440 in Chrome.",
+          "standout": false
+        },
+        {
+          "site": "wrender.neocities.org",
+          "where": "https://wrender.neocities.org/",
+          "desc": "Credit line stating editor and tested browsers and 1920x1080.",
+          "standout": false
+        }
+      ]
+    },
+    {
       "pattern": "buttons-88x31-set",
       "hint": "88x31 buttons drawn in CSS",
-      "count": 17,
+      "count": 18,
       "observations": [
         {
           "site": "14-4ml.net",
@@ -30,6 +145,12 @@
           "site": "bungles.net",
           "where": "https://bungles.net/",
           "desc": "Three 88x31 buttons.",
+          "standout": false
+        },
+        {
+          "site": "camo93.neocities.org",
+          "where": "https://camo93.neocities.org/",
+          "desc": "Footer row of small image buttons (Neocities, editor, solidarity banner, gallery button).",
           "standout": false
         },
         {
@@ -108,97 +229,6 @@
           "site": "webforests.neocities.org",
           "where": "https://webforests.neocities.org/home",
           "desc": "Fan-site buttons, a webring badge and a content-rating badge.",
-          "standout": false
-        }
-      ]
-    },
-    {
-      "pattern": "badge-best-viewed",
-      "hint": "best-viewed-in style badges",
-      "count": 14,
-      "observations": [
-        {
-          "site": "bmh.neocities.org",
-          "where": "https://bmh.neocities.org/",
-          "desc": "Small badges for the old tools used (FrontPage, Paint Shop Pro, Animation Shop, Firefox, Winamp).",
-          "standout": true
-        },
-        {
-          "site": "dokode.moe",
-          "where": "https://dokode.moe/",
-          "desc": "Technical notice listing autoplay audio, iframes, JavaScript, no ads, min 900px width, Firefox recommended, not for young children.",
-          "standout": true
-        },
-        {
-          "site": "bugkisser.neocities.org",
-          "where": "https://bugkisser.neocities.org/",
-          "desc": "Mobile-unfriendly and resolution notice.",
-          "standout": false
-        },
-        {
-          "site": "calzonie.neocities.org",
-          "where": "https://calzonie.neocities.org/",
-          "desc": "Joke button reading 'best viewed with eyes'.",
-          "standout": false
-        },
-        {
-          "site": "cloudcover.neocities.org",
-          "where": "https://cloudcover.neocities.org/",
-          "desc": "Note on the design resolution (1920x1080) and recommending landscape view.",
-          "standout": false
-        },
-        {
-          "site": "displayman.neocities.org",
-          "where": "https://displayman.neocities.org/",
-          "desc": "Best-viewed-in banners for two old browsers with a resolution note.",
-          "standout": false
-        },
-        {
-          "site": "exo.pet",
-          "where": "https://exo.pet/",
-          "desc": "Note that the site is designed for 1024x768.",
-          "standout": false
-        },
-        {
-          "site": "hisahito.neocities.org",
-          "where": "https://hisahito.neocities.org/",
-          "desc": "Best viewed in Opera at 1536x864 note.",
-          "standout": false
-        },
-        {
-          "site": "liedown1.neocities.org",
-          "where": "https://liedown1.neocities.org/",
-          "desc": "Stack of small badge images (notice, 88x31 buttons, stamp, icon) separated by line breaks.",
-          "standout": false
-        },
-        {
-          "site": "njn.neocities.org",
-          "where": "https://njn.neocities.org/",
-          "desc": "Notice 'We do not support javascript' stated as a feature.",
-          "standout": false
-        },
-        {
-          "site": "pixelsafari.neocities.org",
-          "where": "https://pixelsafari.neocities.org/",
-          "desc": "Note that site is designed for 16:9 desktop.",
-          "standout": false
-        },
-        {
-          "site": "shens.world",
-          "where": "https://shens.world/",
-          "desc": "Footer 'built by hand' note with 80x15 site badge.",
-          "standout": false
-        },
-        {
-          "site": "vampirevalentine.neocities.org",
-          "where": "https://vampirevalentine.neocities.org/",
-          "desc": "Footer: hosted by Neocities, best viewed at 2560x1440 in Chrome.",
-          "standout": false
-        },
-        {
-          "site": "wrender.neocities.org",
-          "where": "https://wrender.neocities.org/",
-          "desc": "Credit line stating editor and tested browsers and 1920x1080.",
           "standout": false
         }
       ]
@@ -558,6 +588,37 @@
       ]
     },
     {
+      "pattern": "divider-lace-ribbon",
+      "hint": "lace and ribbon dividers",
+      "count": 4,
+      "observations": [
+        {
+          "site": "dreamy.neocities.org",
+          "where": "https://dreamy.neocities.org/",
+          "desc": "Lace overlays and butterfly dividers and tiles drawn from a coordinated asset set.",
+          "standout": true
+        },
+        {
+          "site": "starry-knight.neocities.org",
+          "where": "https://starry-knight.neocities.org/",
+          "desc": "Three lily-of-the-valley divider graphics.",
+          "standout": true
+        },
+        {
+          "site": "braigwen.neocities.org",
+          "where": "https://braigwen.neocities.org/",
+          "desc": "Blue floral GIF dividers top and bottom.",
+          "standout": false
+        },
+        {
+          "site": "gyarutobii.neocities.org",
+          "where": "https://gyarutobii.neocities.org/",
+          "desc": "Pink rose divider flanking the tagline.",
+          "standout": false
+        }
+      ]
+    },
+    {
       "pattern": "badge-new-hot",
       "hint": "NEW, HOT, UPDATED bursts",
       "count": 3,
@@ -578,6 +639,31 @@
           "site": "gify.pet",
           "where": "https://gify.pet/",
           "desc": "NEW gif badges beside list items.",
+          "standout": false
+        }
+      ]
+    },
+    {
+      "pattern": "pixel-icons-set",
+      "hint": "icons drawn with box-shadow pixels",
+      "count": 3,
+      "observations": [
+        {
+          "site": "cloverbell.neocities.org",
+          "where": "https://cloverbell.neocities.org/",
+          "desc": "Small pixel icons and picofday image.",
+          "standout": false
+        },
+        {
+          "site": "gyarutobii.neocities.org",
+          "where": "https://gyarutobii.neocities.org/",
+          "desc": "Row of twelve identical decorative images as header trim.",
+          "standout": false
+        },
+        {
+          "site": "xiokka.neocities.org",
+          "where": "https://xiokka.neocities.org/",
+          "desc": "Pixel art pieces and a small widget in the buttons area.",
           "standout": false
         }
       ]
@@ -608,21 +694,21 @@
       ]
     },
     {
-      "pattern": "divider-lace-ribbon",
-      "hint": "lace and ribbon dividers",
+      "pattern": "divider-gothic-set",
+      "hint": "chains, thorns, bats",
       "count": 2,
       "observations": [
         {
-          "site": "dreamy.neocities.org",
-          "where": "https://dreamy.neocities.org/",
-          "desc": "Lace overlays and butterfly dividers and tiles drawn from a coordinated asset set.",
-          "standout": true
+          "site": "horrorgifs.neocities.org",
+          "where": "https://horrorgifs.neocities.org/",
+          "desc": "Free downloadable horror dividers and backgrounds.",
+          "standout": false
         },
         {
-          "site": "starry-knight.neocities.org",
-          "where": "https://starry-knight.neocities.org/",
-          "desc": "Three lily-of-the-valley divider graphics.",
-          "standout": true
+          "site": "wygolvillage.neocities.org",
+          "where": "https://wygolvillage.neocities.org/",
+          "desc": "Repeating rose and bat dividers, chains, torches, swords, skulls.",
+          "standout": false
         }
       ]
     },
@@ -641,25 +727,6 @@
           "site": "kiwimeowo.neocities.org",
           "where": "https://kiwimeowo.neocities.org/",
           "desc": "CSS snowflake effect.",
-          "standout": false
-        }
-      ]
-    },
-    {
-      "pattern": "pixel-icons-set",
-      "hint": "icons drawn with box-shadow pixels",
-      "count": 2,
-      "observations": [
-        {
-          "site": "cloverbell.neocities.org",
-          "where": "https://cloverbell.neocities.org/",
-          "desc": "Small pixel icons and picofday image.",
-          "standout": false
-        },
-        {
-          "site": "xiokka.neocities.org",
-          "where": "https://xiokka.neocities.org/",
-          "desc": "Pixel art pieces and a small widget in the buttons area.",
           "standout": false
         }
       ]
@@ -725,19 +792,6 @@
           "where": "https://kry.pt/",
           "desc": "Five identical cloud texture images in a horizontal strip across the top.",
           "standout": true
-        }
-      ]
-    },
-    {
-      "pattern": "divider-gothic-set",
-      "hint": "chains, thorns, bats",
-      "count": 1,
-      "observations": [
-        {
-          "site": "horrorgifs.neocities.org",
-          "where": "https://horrorgifs.neocities.org/",
-          "desc": "Free downloadable horror dividers and backgrounds.",
-          "standout": false
         }
       ]
     },

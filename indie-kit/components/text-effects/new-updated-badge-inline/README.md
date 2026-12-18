@@ -9,6 +9,7 @@ Common indie-web pattern; no single source.
 
 Our survey of popular Neocities sites saw versions of it on:
 
+- [camo93.neocities.org](https://camo93.neocities.org/) - Small red NEW gif badge beside the latest rows of a dated updates table.
 - [keysklubhouse.com](https://keysklubhouse.com/index2.html) - Animated NEW GIFs beside many entries.
 - [webforests.neocities.org](https://webforests.neocities.org/home) - Small NEW badge gif beside the shrines entry.
 

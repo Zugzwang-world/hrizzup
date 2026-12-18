@@ -1,0 +1,27 @@
+{
+  "id": "templates/gothic-village-button-grid-hub",
+  "name": "Gothic village button-grid hub",
+  "category": "templates",
+  "pattern": "home-page-template",
+  "summary": "A cosy gothic single-column hub: village-named nav buttons, festival banners, a feedable pet menagerie, moon phase, mood, shoutbox and a cursor cat.",
+  "tags": ["template", "gothic", "pets", "button-nav", "moon", "hub"],
+  "aesthetics": ["gothic", "spooky", "handmade"],
+  "provenance": "observed",
+  "sources": [{"site": "wygolvillage.neocities.org", "url": "https://wygolvillage.neocities.org", "note": "Borrows the single centred column of village-themed image-style nav buttons, seasonal event banners and a farm of pet and widget buttons, in our own art and words."}],
+  "tokens": {
+    "--ik-bg": "page background",
+    "--ik-surface": "box and button surface",
+    "--ik-text": "text colour",
+    "--ik-accent": "gold accent for headings and links",
+    "--ik-accent2": "rose accent for banners and dividers",
+    "--ik-border": "border colour",
+    "--ik-font-head": "heading font",
+    "--ik-font-body": "body font",
+    "--ik-bat-time": "moon glow speed"
+  },
+  "slots": ["logo", "banner", "divider", "nav", "seasonal", "notice", "pets", "moon", "mood", "chat", "neko", "support", "footer"],
+  "js": true,
+  "motion": "css",
+  "a11y": "All controls are real links, buttons and inputs with visible focus; status lines are live regions; the glow and hop stop under reduced motion, and the cat snaps to the pointer.",
+  "seen_on": []
+}

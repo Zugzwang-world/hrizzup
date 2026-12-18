@@ -35,6 +35,11 @@
       "note": "Clap button."
     },
     {
+      "site": "herotrap.neocities.org",
+      "url": "https://herotrap.neocities.org/",
+      "note": "Image button linking to a web-clap page."
+    },
+    {
       "site": "petrapixel.neocities.org",
       "url": "https://petrapixel.neocities.org/",
       "note": "Clap button widget."

@@ -27,6 +27,11 @@
   "a11y": "Badges are plain text next to the link so screen readers read \"Crew pictures NEW!\"; they bob by 2px every 1.6s and stop with reduced motion; text contrast is above 4.5:1.",
   "seen_on": [
     {
+      "site": "camo93.neocities.org",
+      "url": "https://camo93.neocities.org/",
+      "note": "Small red NEW gif badge beside the latest rows of a dated updates table."
+    },
+    {
       "site": "keysklubhouse.com",
       "url": "https://keysklubhouse.com/index2.html",
       "note": "Animated NEW GIFs beside many entries."

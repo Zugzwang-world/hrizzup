@@ -17,7 +17,11 @@ Our survey of popular Neocities sites saw versions of it on:
 - `__title` - the element marked `data-ik-rainbow`, whose text gets split
 - `__word` - one wrapper per word so lines break between words only
 - `__ch` - one letter, with its index in `--i`
+- `__rules` - rink-rules list whose leading words also cycle
+- `__badge` - tilted ticket with its own rainbow line
 - `__btn` - pause toggle
+
+Every element marked `data-ik-rainbow` is split; letter indexes restart per element.
 
 ## Customise
 | Token | Controls |

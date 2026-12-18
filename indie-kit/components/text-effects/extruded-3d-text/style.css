@@ -82,3 +82,23 @@
 @media (prefers-reduced-motion: reduce) {
   .ik-extruded-3d-text__title { transition: none; }
 }
+
+/* The bill: smaller extruded words sharing the headline's light and depth. */
+.ik-extruded-3d-text__bill {
+  list-style: none;
+  margin: 0 0 16px;
+  padding: 0;
+  display: flex;
+  flex-wrap: wrap;
+  justify-content: center;
+  gap: 10px 22px;
+}
+.ik-extruded-3d-text__bill li { display: flex; flex-direction: column; align-items: center; gap: 2px; }
+.ik-extruded-3d-text__bill small { font-size: 0.8rem; }
+.ik-extruded-3d-text__title--mini {
+  display: inline-block;
+  margin: 0;
+  padding: 0 6px 6px 0;
+  font-size: clamp(1.4rem, 6vw, 2rem);
+  -webkit-text-stroke-width: 1px;
+}

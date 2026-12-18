@@ -14,6 +14,8 @@ The oldest joke on the web, built carefully. A small footer section named Whoops
 - `__floor` - the attic boards that hold everything
 - `__hole` with `__eyes`, `__eye`, `__pupil`, `__sign`, `__aside` - what is underneath
 - `__door` with `__plank`, `__stencil`, `__ring` - the button that opens
+- `__knot` - a knot hole on the door where two blinking eyes already peek out at rest (no blink with reduced motion)
+- `__note` - a pinned note from "the mgmt" insisting it is just a cupboard
 - `__tally` with `__n` - the live count
 
 ## Customise

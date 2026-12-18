@@ -42,6 +42,7 @@
   color: var(--ik-fg);
   font-family: var(--ik-font);
 }
+.ik-border-gradient-frame__art { float: right; width: 52px; height: 52px; margin: -4px -4px 4px 10px; filter: drop-shadow(0 2px 0 rgba(0, 0, 0, 0.35)); }
 .ik-border-gradient-frame__title { margin: 0 0 6px; font-size: 18px; color: var(--ik-title); }
 .ik-border-gradient-frame__text { margin: 0; font-size: 14px; line-height: 1.5; }
 
@@ -104,6 +105,6 @@
   display: grid;
   grid-template-columns: repeat(auto-fit, minmax(min(100%, 240px), 1fr));
   gap: 22px;
-  width: min(100%, 600px);
+  width: min(100%, 720px);
   box-sizing: border-box;
 }

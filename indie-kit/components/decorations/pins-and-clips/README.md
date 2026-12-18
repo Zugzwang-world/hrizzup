@@ -2,7 +2,7 @@
 A corkboard of notes held by glossy push pins, a paper clip and a binder clip; pull a pin and the note swings or drops.
 
 ## What it is
-Fasteners drawn in CSS and one inline SVG: round push pins in three colours with a highlight and a cast shadow, a bent-wire paper clip and a black binder clip. The pins are buttons: pull one from a two-pin note and it swings from the other; pull both and it drops.
+Fasteners drawn in CSS and inline SVG, plus a tear-off-tab flyer and a doodled choir note: round push pins in three colours with a highlight and a cast shadow, a bent-wire paper clip and a black binder clip. The pins are buttons: pull one from a two-pin note and it swings from the other; pull both and it drops.
 
 ## Seen on
 Common indie-web pattern; no single source.
@@ -10,7 +10,9 @@ Common indie-web pattern; no single source.
 ## Anatomy
 - `.ik-pins-and-clips` - root, holds tokens
 - `__cork` - the board (grid of cards)
-- `__card` - a note (`--flyer`, `--lost`, `--photo`, `--menu`)
+- `__card` - a note (`--flyer`, `--lost`, `--photo`, `--menu`, `--tabs`, `--doodle`)
+- `__tabs` - a row of tear-off tabs along a flyer's foot, one already torn (`is-gone`)
+- `__doodle` - a small inline SVG drawing on a clipped note
 - `__pin` - push pin button; colours `--red`, `--blue`, `--yellow`; sides `--l`, `--r`
 - `__clip` - inline SVG paper clip; `__binder` - binder clip
 - `__reset` - pins everything back

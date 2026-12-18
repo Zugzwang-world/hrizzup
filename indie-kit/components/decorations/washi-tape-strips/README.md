@@ -16,7 +16,8 @@ Our survey of popular Neocities sites saw versions of it on:
 - `.ik-washi-tape-strips` - root, holds tokens
 - `__title`, `__hint` - heading and instruction line
 - `__board` - grid of notes
-- `__note` (`--a` to `--d`) - one paper note with its own tilt
+- `__note` (`--a` to `--f`) - one paper note with its own tilt
+- `__doodle` - a small inline SVG sketch on a note (the goose, the pressed leaf)
 - `__strip` - the tape button; pattern modifiers `--stripes`, `--dots`, `--check`, `--zigzag`, `--hearts`; position modifiers `--left`, `--right`
 - `__reset` - sticks everything back
 

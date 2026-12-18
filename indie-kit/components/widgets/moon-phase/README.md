@@ -10,6 +10,7 @@ Common indie-web pattern; no single source.
 Our survey of popular Neocities sites saw versions of it on:
 
 - [nenrikido.neocities.org](https://nenrikido.neocities.org/) - Lunar section: the moon today.
+- [wygolvillage.neocities.org](https://wygolvillage.neocities.org/) - Moon Module widget.
 
 ## Anatomy
 - `.ik-moon-phase` - root panel, tokens and config

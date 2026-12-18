@@ -34,6 +34,11 @@
       "note": "Technical notice listing autoplay audio, iframes, JavaScript, no ads, min 900px width, Firefox recommended, not for young children."
     },
     {
+      "site": "bondiaries.neocities.org",
+      "url": "https://bondiaries.neocities.org/",
+      "note": "Two small header buttons linking to outside causes."
+    },
+    {
       "site": "bugkisser.neocities.org",
       "url": "https://bugkisser.neocities.org/",
       "note": "Mobile-unfriendly and resolution notice."
@@ -47,11 +52,6 @@
       "site": "cloudcover.neocities.org",
       "url": "https://cloudcover.neocities.org/",
       "note": "Note on the design resolution (1920x1080) and recommending landscape view."
-    },
-    {
-      "site": "displayman.neocities.org",
-      "url": "https://displayman.neocities.org/",
-      "note": "Best-viewed-in banners for two old browsers with a resolution note."
     }
   ]
 }

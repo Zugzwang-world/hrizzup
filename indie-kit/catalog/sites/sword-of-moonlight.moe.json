@@ -1,0 +1,49 @@
+{
+ "site": "sword-of-moonlight.moe",
+ "url": "https://sword-of-moonlight.moe",
+ "title": "girl's secret room",
+ "fetched": [
+  "https://sword-of-moonlight.moe/"
+ ],
+ "summary": "A personal otaku site with a gated entrance. It asks to be seen on a specific setup.",
+ "aesthetics": [
+  "otaku",
+  "anime",
+  "gate"
+ ],
+ "palette": [],
+ "fonts": [],
+ "layout": "Banner image, heading, warnings, setup list, one enter link.",
+ "elements": [
+  {
+   "pattern": "splash-enter-page",
+   "category": "layouts",
+   "where": "https://sword-of-moonlight.moe/",
+   "desc": "Banner, 18+ content note, then a single enter link.",
+   "standout": true
+  },
+  {
+   "pattern": "badge-best-viewed",
+   "category": "decorations",
+   "where": "https://sword-of-moonlight.moe/",
+   "desc": "Recommended setup list: Windows, Firefox, 1920x1080.",
+   "standout": false
+  },
+  {
+   "pattern": "notice-warning-boxes",
+   "category": "content",
+   "where": "https://sword-of-moonlight.moe/",
+   "desc": "Notices: 18+ content and please do not copy the layout.",
+   "standout": false
+  },
+  {
+   "pattern": "new:do-not-copy-notice",
+   "category": "content",
+   "where": "https://sword-of-moonlight.moe/",
+   "desc": "Explicit no screenshots or layout copying notice.",
+   "standout": false
+  }
+ ],
+ "third_party": [],
+ "notable": "A best-viewed list naming OS, browser and resolution."
+}

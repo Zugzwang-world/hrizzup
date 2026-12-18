@@ -11,10 +11,10 @@ Our survey of popular Neocities sites saw versions of it on:
 
 - [badgraph1csghost.neocities.org](https://badgraph1csghost.neocities.org/) - 'Neocities Neighbours' as rows of site names separated by vertical bars in three rows.
 - [caramelfevers.neocities.org](https://caramelfevers.neocities.org/home) - A centred owl box that showcases a neighbour site, with a small close 'x' beneath.
+- [devils.gay](https://devils.gay/) - 'Friends & affiliates' section with invitation to visit.
+- [foolsparadise.neocities.org](https://foolsparadise.neocities.org/) - Grid of about 21 neighbour buttons in rows of three.
 - [lainzine.org](https://lainzine.org/) - Four friend sites listed.
 - [petrapixel.neocities.org](https://petrapixel.neocities.org/) - Supporter and neighbour button grids with hover previews.
-- [prophetesque.gay](https://prophetesque.gay/) - Affiliates section headed 'Friends, and others; check 'em out!'.
-- [sygnus.org](https://sygnus.org/) - Sister Sites section with webcomic and prequel.
 
 ## Anatomy
 - `.ik-neighbours-affiliates-list` - root, tokens live here

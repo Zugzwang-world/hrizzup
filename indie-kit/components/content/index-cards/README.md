@@ -10,6 +10,7 @@ Common indie-web pattern; no single source.
 Our survey of popular Neocities sites saw versions of it on:
 
 - [bogleech.com](https://bogleech.com/) - Thumbnail, bold title and one-line blurb cards for each article.
+- [detondev.neocities.org](https://detondev.neocities.org/) - Three titled fragments each with a one-line poetic caption, acting as teasers for pages.
 
 ## Anatomy
 - `.ik-index-cards` - root with tokens and `data-ik-start`

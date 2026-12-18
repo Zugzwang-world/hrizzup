@@ -3,7 +3,7 @@
   "name": "Extruded 3D text",
   "category": "text-effects",
   "pattern": "extruded-3d-text",
-  "summary": "Block letters with a layered-shadow extrusion and live light angle and depth sliders.",
+  "summary": "Block letters with a layered-shadow extrusion on a headline and a row of smaller billed words, all following live light angle and depth sliders.",
   "tags": ["3d", "extrude", "text-shadow", "headline", "sliders", "banner"],
   "aesthetics": ["90s", "web1", "maximalist"],
   "provenance": "common-pattern",

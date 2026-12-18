@@ -1,0 +1,17 @@
+{
+  "id": "layouts/pixel-faces-doorway",
+  "name": "Pixel faces doorway",
+  "category": "layouts",
+  "pattern": "image-only-doorway",
+  "summary": "A near-empty doorway page whose only link is a row of bobbing pixel-art heads that leads to the real home page.",
+  "tags": ["doorway", "splash", "pixel", "image-link", "intro"],
+  "aesthetics": ["pixel", "handmade", "minimal"],
+  "provenance": "observed",
+  "sources": [{"site": "mental-labour.neocities.org", "url": "https://mental-labour.neocities.org/", "note": "The entry page offers one picture of pixel heads as its only link to the real home page."}],
+  "tokens": {"--ik-bg": "page background", "--ik-ink": "text and outlines", "--ik-accent": "hover and hint colour", "--ik-face-size": "head size", "--ik-gap": "gap between heads", "--ik-font": "font"},
+  "slots": ["aria-label", "hint text", "footer line", "link href"],
+  "js": false,
+  "motion": "css",
+  "a11y": "The whole picture is one link with an aria-label describing the destination; focus outline visible; reduced motion stops the bobbing.",
+  "seen_on": []
+}

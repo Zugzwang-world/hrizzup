@@ -37,6 +37,11 @@
       "note": "Title in fullwidth characters framed by bracket glyphs and wave symbols."
     },
     {
+      "site": "koilwood.neocities.org",
+      "url": "https://koilwood.neocities.org/",
+      "note": "Title framed with alchemical symbols and spaced letters."
+    },
+    {
       "site": "letslearntogether.neocities.org",
       "url": "https://letslearntogether.neocities.org/",
       "note": "Each of 14 nav links is prefixed with a different symbol (check, star, note, sigma, peace sign, infinity, heart) and some carry parenthetical descriptions."
@@ -50,11 +55,6 @@
       "site": "calzonie.neocities.org",
       "url": "https://calzonie.neocities.org/",
       "note": "Greetings in several languages with stretched letters as heading lines."
-    },
-    {
-      "site": "cloverbell.neocities.org",
-      "url": "https://cloverbell.neocities.org/",
-      "note": "Titles in decorative bracket glyphs."
     }
   ]
 }

@@ -1,0 +1,29 @@
+{
+  "id": "templates/aero-kawaii-age-gate-splash-stack",
+  "name": "Aero kawaii splash gate",
+  "category": "templates",
+  "pattern": "home-page-template",
+  "summary": "A glassy aqua-and-pink splash page: banner, contacts, a frank before-you-proceed gate, webrings and a take-my-button box.",
+  "tags": ["template", "splash", "gate", "webring", "kawaii", "button"],
+  "aesthetics": ["kawaii", "y2k", "glossy"],
+  "provenance": "observed",
+  "sources": [{"site": "slushienova.neocities.org", "url": "https://slushienova.neocities.org", "note": "Borrows the single stacked column split by rules: banner, contact links, a frank desktop-only and age disclaimer with an enter link, webrings, and a copy-my-button invitation."}],
+  "tokens": {
+    "--ik-bg": "page tint",
+    "--ik-glass": "column glass background",
+    "--ik-ink": "text colour",
+    "--ik-accent": "pink accent",
+    "--ik-accent-2": "aqua link colour",
+    "--ik-border": "rules and borders",
+    "--ik-button-a": "glossy button light",
+    "--ik-button-b": "glossy button dark",
+    "--ik-font-head": "heading font",
+    "--ik-font-body": "body font",
+    "--ik-float-time": "bubble float speed"
+  },
+  "slots": ["banner", "contact", "gate", "rings", "linkback", "footer"],
+  "js": true,
+  "motion": "css",
+  "a11y": "The enter link is disabled until the checkbox is ticked and says so via aria-disabled; copy gives a status message; reduced motion stills the bubbles.",
+  "seen_on": []
+}

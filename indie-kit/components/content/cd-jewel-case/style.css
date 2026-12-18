@@ -13,7 +13,7 @@
 }
 
 .ik-cd-jewel-case {
-  --ik-size: min(370px, 45vw);
+  --ik-size: min(420px, 46vw);
   --ik-plastic: rgba(222, 240, 245, 0.28);
   --ik-plastic-edge: rgba(255, 255, 255, 0.7);
   --ik-tray: #1c1c22;
@@ -201,3 +201,22 @@
   .ik-cd-jewel-case__lid { transition: none; }
   .ik-cd-jewel-case--spin .ik-cd-jewel-case__disc { animation: none; }
 }
+.ik-cd-jewel-case__sticker {
+  position: absolute;
+  z-index: 2;
+  right: 6%;
+  bottom: 6%;
+  display: grid;
+  place-items: center;
+  width: calc(var(--ik-size) * 0.2);
+  aspect-ratio: 1;
+  border-radius: 50%;
+  font: bold calc(var(--ik-size) * 0.026)/1.05 "Courier New", monospace;
+  text-align: center;
+  color: #1c1c22;
+  background: #ffe066;
+  border: 1px dashed #7a5a00;
+  box-shadow: 1px 2px 0 rgba(0, 0, 0, 0.35);
+  transform: rotate(-12deg);
+}
+.ik-cd-jewel-case__sticker b { font-size: 1.9em; }

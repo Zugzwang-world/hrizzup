@@ -10,6 +10,7 @@ A scene made of poke-able objects. Hover, focus or tap one and it moves (the doo
 ## Anatomy
 - `.ik-room-object-sounds` - root, a 3:2 room
 - `__lamp`, `__floor`, `__rug` - set dressing
+- `__window` with `__bulbs` - a decorative dusk window with a sleeping bird and string lights that glow softly (still with reduced motion; hidden below 560px, where the computer moves up)
 - `__obj` - one poke-able object (a button with `data-sound`); modifiers `--door`, `--calendar`, `--vent`, `--piano`, `--drawer`, `--pc`; `--live` is added while it reacts
 - `__word` - the onomatopoeia that pops above it
 - `__panel` with `__power`, `__vol` and `__tally` - the sound switch, volume and found-count

@@ -41,6 +41,11 @@
       "note": "RSS feeds for all, blog, bookmarks, changelog."
     },
     {
+      "site": "herotrap.neocities.org",
+      "url": "https://herotrap.neocities.org/",
+      "note": "RSS icon link and sprite-headed social link list."
+    },
+    {
       "site": "kopawz.neocities.org",
       "url": "https://kopawz.neocities.org/",
       "note": "RSS button with invitation to use a feed reader."
@@ -49,11 +54,6 @@
       "site": "pirahxcx.neocities.org",
       "url": "https://pirahxcx.neocities.org/",
       "note": "Atom feed button."
-    },
-    {
-      "site": "shens.world",
-      "url": "https://shens.world/",
-      "note": "RSS icon for the updates feed."
     }
   ]
 }

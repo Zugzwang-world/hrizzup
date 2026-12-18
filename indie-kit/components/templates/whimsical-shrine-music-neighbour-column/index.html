@@ -1,0 +1,100 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Whimsical shrine and music column - indie-kit</title>
+<link rel="stylesheet" href="style.css">
+</head>
+<body class="ik-demo">
+<main class="ik-demo__stage">
+<!-- ik:start -->
+<div class="ik-whimsical-shrine-music-neighbour-column">
+  <header class="ik-whimsical-shrine-music-neighbour-column__banner">
+    <h1 class="ik-whimsical-shrine-music-neighbour-column__title">~ pocket lint kingdom ~</h1>
+    <p class="ik-whimsical-shrine-music-neighbour-column__tag">a tiny website by mirabel quince, kept in a drawer with the spare buttons</p>
+  </header>
+
+  <nav class="ik-whimsical-shrine-music-neighbour-column__nav" aria-label="Main">
+    <a href="#" aria-current="page">about</a>
+    <a href="#">musings</a>
+    <a href="#">shrines</a>
+    <a href="#">music</a>
+    <a href="#">paints</a>
+    <a href="#">guestbook</a>
+    <a href="#" class="ik-whimsical-shrine-music-neighbour-column__loud">MARQUEES!!</a>
+  </nav>
+
+  <section class="ik-whimsical-shrine-music-neighbour-column__music" aria-labelledby="pl-h">
+    <h2 id="pl-h">♪ song of the fortnight</h2>
+    <div class="ik-whimsical-shrine-music-neighbour-column__player">
+      <div class="ik-whimsical-shrine-music-neighbour-column__art" aria-hidden="true"><span>♫</span></div>
+      <div class="ik-whimsical-shrine-music-neighbour-column__info">
+        <p class="ik-whimsical-shrine-music-neighbour-column__song" data-song>Kettle Weather</p>
+        <p class="ik-whimsical-shrine-music-neighbour-column__artist" data-artist>the Marmalade Owls, from the album <em>Soft Hours</em></p>
+        <div class="ik-whimsical-shrine-music-neighbour-column__controls">
+          <button type="button" data-play aria-pressed="false">▶ play</button>
+          <label>volume <input type="range" min="0" max="100" value="40" data-vol></label>
+        </div>
+        <p class="ik-whimsical-shrine-music-neighbour-column__hint">(a little synth jingle plays only if you press the button)</p>
+      </div>
+    </div>
+    <h3>previously on repeat</h3>
+    <ol class="ik-whimsical-shrine-music-neighbour-column__prev">
+      <li><button type="button" data-track="0" aria-current="true">Kettle Weather</button></li>
+      <li><button type="button" data-track="1">Bus Stop Lullaby</button></li>
+      <li><button type="button" data-track="2">Moths in the Porch Light</button></li>
+    </ol>
+  </section>
+
+  <section class="ik-whimsical-shrine-music-neighbour-column__neighbours" aria-labelledby="nb-h">
+    <h2 id="nb-h">neighbours ♡</h2>
+    <ul class="ik-whimsical-shrine-music-neighbour-column__grid">
+      <li><a href="#">moss&amp;mug</a></li><li><a href="#">teapot.exe</a></li><li><a href="#">nap club</a></li>
+      <li><a href="#">lint lab</a></li><li><a href="#">jam jar</a></li><li><a href="#">slow snail</a></li>
+      <li><a href="#">button box</a></li><li><a href="#">plum rain</a></li><li><a href="#">tiny hill</a></li>
+      <li><a href="#">pebble post</a></li><li><a href="#">cloud jar</a></li><li><a href="#">fig &amp; fern</a></li>
+      <li><a href="#">quill shed</a></li><li><a href="#">sock hop</a></li><li><a href="#">dandy lion</a></li>
+      <li><a href="#">biscuit.fm</a></li><li><a href="#">wren notes</a></li><li><a href="#">pip's attic</a></li>
+      <li><a href="#">tallow</a></li><li><a href="#">hush hush</a></li><li><a href="#">you? ask!</a></li>
+    </ul>
+  </section>
+
+  <section class="ik-whimsical-shrine-music-neighbour-column__elsewhere" aria-labelledby="el-h">
+    <h2 id="el-h">find me elsewhere</h2>
+    <ul>
+      <li><a href="#">little blog on the hill</a></li>
+      <li><a href="#">pixel pond (art)</a></li>
+      <li><a href="#">mirabel@example.invalid</a></li>
+      <li><a href="#">rss, for the brave</a></li>
+    </ul>
+    <p>Tell tales in the <a href="#">guestbook</a>, it lives somewhere else and it is very polite.</p>
+  </section>
+
+  <section class="ik-whimsical-shrine-music-neighbour-column__changelog" aria-labelledby="cl-h">
+    <h2 id="cl-h">what I changed</h2>
+    <dl>
+      <dt>2026-11-30</dt><dd>swapped the neighbour buttons into rows of three. much tidier.</dd>
+      <dt>2026-08-14</dt><dd>new shrine for my favourite teapot.</dd>
+      <dt>2025-03-02</dt><dd>added the song of the fortnight box.</dd>
+      <dt>2023-06-19</dt><dd>fixed a link that went to a cat. it was fine.</dd>
+      <dt>2022-01-05</dt><dd>the kingdom opens its doors.</dd>
+    </dl>
+  </section>
+
+  <section class="ik-whimsical-shrine-music-neighbour-column__mood" aria-labelledby="md-h">
+    <h2 id="md-h">whats updog?</h2>
+    <p class="ik-whimsical-shrine-music-neighbour-column__mood-card">
+      <span class="ik-whimsical-shrine-music-neighbour-column__face" aria-hidden="true" data-face>(◕‿◕)</span>
+      <span>mood: <b data-mood>sleepy but pleased</b></span>
+      <button type="button" data-next-mood>new mood</button>
+    </p>
+  </section>
+
+  <footer class="ik-whimsical-shrine-music-neighbour-column__footer">made by hand, with tea. no cookies were harmed.</footer>
+</div>
+<!-- ik:end -->
+</main>
+<script src="script.js"></script>
+</body>
+</html>

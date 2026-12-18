@@ -22,7 +22,7 @@
 .ik-guestbook-moved-note__book {
   position: relative;
   width: min(100%, 480px);
-  min-height: 460px;
+  min-height: 420px;
   padding: 34px 28px 28px;
   text-align: center;
   background:
@@ -60,6 +60,17 @@
 .ik-guestbook-moved-note__bar { margin-top: 14px; height: 10px; border: 2px solid var(--ik-note-ink); background: #fffbd0; }
 .ik-guestbook-moved-note__fill { display: block; height: 100%; width: 100%; background: repeating-linear-gradient(90deg, var(--ik-link) 0 8px, #c3395f 8px 16px); transform-origin: left; animation: ik-guestbook-moved-note-fill var(--ik-fill-time) steps(12, end) infinite; }
 
+.ik-guestbook-moved-note__desk { display: flex; flex-wrap: wrap; align-items: center; justify-content: center; gap: 28px; width: min(100%, 820px); }
+.ik-guestbook-moved-note__book { flex: 1 1 300px; }
+.ik-guestbook-moved-note__spine-note { margin: 18px 0 0; font-family: var(--ik-serif); font-size: 0.85rem; font-style: italic; color: var(--ik-gold); }
+.ik-guestbook-moved-note__side { flex: 0 1 260px; display: flex; flex-direction: column; align-items: center; gap: 10px; min-width: 0; }
+.ik-guestbook-moved-note__ink { width: 140px; height: 140px; filter: drop-shadow(4px 5px 0 rgba(0, 0, 0, 0.4)); }
+.ik-guestbook-moved-note__slip { width: 100%; padding: 14px 16px 12px; font-family: var(--ik-font); color: #2a1a14; background: repeating-linear-gradient(180deg, transparent 0 21px, rgba(120, 90, 160, 0.25) 21px 22px), #f4ead2; clip-path: polygon(0 4%, 6% 0, 14% 3%, 24% 0, 36% 4%, 50% 1%, 62% 4%, 76% 0, 88% 3%, 100% 1%, 100% 100%, 0 100%); box-shadow: 4px 6px 0 rgba(0, 0, 0, 0.35); transform: rotate(1.5deg); }
+.ik-guestbook-moved-note__slip-title { margin: 4px 0 8px; font-family: var(--ik-serif); font-style: italic; font-size: 0.95rem; color: #5b1d2b; }
+.ik-guestbook-moved-note__entries { margin: 0; padding: 0; list-style: none; font-size: 0.85rem; line-height: 1.3; }
+.ik-guestbook-moved-note__entries li { margin-bottom: 8px; }
+.ik-guestbook-moved-note__entries b { display: block; color: #5b1d2b; }
+.ik-guestbook-moved-note__slip-foot { margin: 6px 0 0; font-size: 0.75rem; color: #4a3a30; }
 @keyframes ik-guestbook-moved-note-dots { from { width: 0; } to { width: 1.4em; } }
 @keyframes ik-guestbook-moved-note-fill { from { transform: scaleX(0); } to { transform: scaleX(1); } }
 @media (prefers-reduced-motion: reduce) {

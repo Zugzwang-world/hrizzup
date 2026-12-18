@@ -17,6 +17,7 @@ Our survey of popular Neocities sites saw versions of it on:
 - `__title`, `__hint` - heading and tagline
 - `__row` - label, `__select` and `__go` button
 - `__screen` - live status area with `__where` and `__blurb`
+- Demo page only (outside the component): a `jelly.zone` header with a hit counter, an inline SVG teleporter pad under the panel, and three sticker badges.
 
 ## Customise
 | Token | Controls |

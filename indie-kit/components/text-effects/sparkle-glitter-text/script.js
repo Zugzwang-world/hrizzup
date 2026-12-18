@@ -4,7 +4,8 @@
   const reduced = window.matchMedia('(prefers-reduced-motion: reduce)');
 
   document.querySelectorAll('.ik-sparkle-glitter-text').forEach((root) => {
-    const words = root.querySelector('.ik-sparkle-glitter-text__words');
+    const all = [...root.querySelectorAll('.ik-sparkle-glitter-text__words')];
+    const words = all[0];
     const btn = root.querySelector('.ik-sparkle-glitter-text__btn');
     if (!words) return;
 
@@ -22,7 +23,7 @@
       star.style.left = (Math.random() * 100).toFixed(1) + '%';
       star.style.top = (10 + Math.random() * 80).toFixed(1) + '%';
       star.style.setProperty('--ik-s', (8 + Math.random() * 14).toFixed(0) + 'px');
-      words.appendChild(star);
+      all[Math.floor(Math.random() * all.length)].appendChild(star);
       live += 1;
       const done = () => {
         star.remove();

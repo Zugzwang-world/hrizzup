@@ -1,12 +1,12 @@
 {
   "category": "text-effects",
-  "generated": "2026-12-18T15:02:18.537Z",
-  "observed_patterns": 18,
+  "generated": "2026-12-18T15:15:48.263Z",
+  "observed_patterns": 20,
   "patterns": [
     {
       "pattern": "decorated-unicode-headings",
       "hint": "headings framed with symbols and kaomoji",
-      "count": 15,
+      "count": 17,
       "observations": [
         {
           "site": "corru.works",
@@ -18,6 +18,12 @@
           "site": "fauux.neocities.org",
           "where": "https://fauux.neocities.org/",
           "desc": "Title in fullwidth characters framed by bracket glyphs and wave symbols.",
+          "standout": true
+        },
+        {
+          "site": "koilwood.neocities.org",
+          "where": "https://koilwood.neocities.org/",
+          "desc": "Title framed with alchemical symbols and spaced letters.",
           "standout": true
         },
         {
@@ -75,6 +81,12 @@
           "standout": false
         },
         {
+          "site": "slushienova.neocities.org",
+          "where": "https://slushienova.neocities.org/",
+          "desc": "Headings with star glyphs and kaomoji.",
+          "standout": false
+        },
+        {
           "site": "starry-knight.neocities.org",
           "where": "https://starry-knight.neocities.org/",
           "desc": "Kaomoji faces in text.",
@@ -128,8 +140,14 @@
     {
       "pattern": "new-updated-badge-inline",
       "hint": "inline NEW! and UPDATED! badges",
-      "count": 2,
+      "count": 3,
       "observations": [
+        {
+          "site": "camo93.neocities.org",
+          "where": "https://camo93.neocities.org/",
+          "desc": "Small red NEW gif badge beside the latest rows of a dated updates table.",
+          "standout": false
+        },
         {
           "site": "keysklubhouse.com",
           "where": "https://keysklubhouse.com/index2.html",
@@ -275,6 +293,19 @@
       ]
     },
     {
+      "pattern": "pixel-bitmap-heading",
+      "hint": "chunky pixel headings without font files",
+      "count": 1,
+      "observations": [
+        {
+          "site": "codecreature.neocities.org",
+          "where": "https://codecreature.neocities.org/",
+          "desc": "Leetspeak title styling in the page title.",
+          "standout": false
+        }
+      ]
+    },
+    {
       "pattern": "rainbow-cycle-text",
       "hint": "per-letter rainbow cycle",
       "count": 1,
@@ -283,6 +314,19 @@
           "site": "frammyjammy.com",
           "where": "https://frammyjammy.com/settings",
           "desc": "Rainbow animated text that the settings page can disable.",
+          "standout": false
+        }
+      ]
+    },
+    {
+      "pattern": "scrolling-tab-title",
+      "hint": "document title scroller with a toggle",
+      "count": 1,
+      "observations": [
+        {
+          "site": "overthesea.neocities.org",
+          "where": "https://overthesea.neocities.org/",
+          "desc": "Poetic page title used as the tab name.",
           "standout": false
         }
       ]
@@ -353,13 +397,11 @@
     "flame-text",
     "chrome-metal-text",
     "sticker-outline-text",
-    "pixel-bitmap-heading",
     "spoiler-reveal-text",
     "highlighter-marker",
     "redacted-bars",
     "definition-tooltip",
     "drop-cap-illuminated",
-    "scrolling-tab-title",
     "arcade-shadow-text",
     "handwriting-draw",
     "count-up-number",

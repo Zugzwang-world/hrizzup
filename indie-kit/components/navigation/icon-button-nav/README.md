@@ -12,9 +12,9 @@ Our survey of popular Neocities sites saw versions of it on:
 - [anlucas.neocities.org](https://anlucas.neocities.org/) - Eleven linked 88x31 icon buttons: home, about, art, gifs, games, links, html, guestbook, articles, buttons, downloads.
 - [caramelfevers.neocities.org](https://caramelfevers.neocities.org/home) - Long vertical list of small pixel icons each beside a label, linking to about 19 sub-pages (lounge, blog, wardrobe, dream journal, music shrine, sitemap,…
 - [marea.net.ar](https://marea.net.ar/) - Six unlabelled icon links to about, a cafe, planetarium, beach and a todo page.
+- [wygolvillage.neocities.org](https://wygolvillage.neocities.org/) - Eleven image buttons: about, blog, arcade, gallery, library, menagerie, shrines, picture palace, links, misc, contact; themed village names.
 - [aliceinavocadoland.neocities.org](https://aliceinavocadoland.neocities.org/) - Three framed picture buttons with captions: a computer for entry, a music player for a music blog, and leaves for about me.
 - [blackmagegaming.com](https://blackmagegaming.com/) - Nine icon buttons: checklist, about, guestbook, frogs, games, blog, updates, goodies, links.
-- [cinni.net](https://cinni.net/) - Nav list of about 29 items each preceded by a small pixel icon.
 
 ## Anatomy
 - `.ik-icon-button-nav` - root `<nav>`, holds the tokens

@@ -11,6 +11,7 @@ Our survey of popular Neocities sites saw versions of it on:
 
 - [kiwimeowo.neocities.org](https://kiwimeowo.neocities.org/) - OC dialogue box with avatar speech lines and a Refresh button.
 - [clubnintendoarchives.neocities.org](https://clubnintendoarchives.neocities.org/) - Character-attributed greeting at the top, quote-style, as if a mascot speaks.
+- [detondev.neocities.org](https://detondev.neocities.org/) - Announcement saying new experimental shards will be shown for feedback, with a 'browse on desktop' request.
 - [faoggot.neocities.org](https://faoggot.neocities.org/) - Invitation to see what a character has to say.
 - [webforests.neocities.org](https://webforests.neocities.org/home) - Mascot image beside a mossy computer screen near the welcome.
 

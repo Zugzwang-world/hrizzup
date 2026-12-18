@@ -26,7 +26,13 @@
 <span class="ik-code-block-retro__ln">  <span class="ik-code-block-retro__t">&lt;h1</span> <span class="ik-code-block-retro__a">id</span>=<span class="ik-code-block-retro__s">"hello"</span><span class="ik-code-block-retro__t">&gt;</span>Welcome to my page!<span class="ik-code-block-retro__t">&lt;/h1&gt;</span></span>
 <span class="ik-code-block-retro__ln">  <span class="ik-code-block-retro__t">&lt;p&gt;</span>You are visitor #<span class="ik-code-block-retro__t">&lt;b&gt;</span>0042<span class="ik-code-block-retro__t">&lt;/b&gt;&lt;/p&gt;</span></span>
 <span class="ik-code-block-retro__ln">  <span class="ik-code-block-retro__t">&lt;a</span> <span class="ik-code-block-retro__a">href</span>=<span class="ik-code-block-retro__s">"#"</span><span class="ik-code-block-retro__t">&gt;</span>sign my guestbook<span class="ik-code-block-retro__t">&lt;/a&gt;</span></span>
-<span class="ik-code-block-retro__ln"><span class="ik-code-block-retro__t">&lt;/div&gt;</span></span></code></pre>
+<span class="ik-code-block-retro__ln">  <span class="ik-code-block-retro__t">&lt;marquee</span> <span class="ik-code-block-retro__a">scrollamount</span>=<span class="ik-code-block-retro__s">"3"</span><span class="ik-code-block-retro__t">&gt;</span>~ now with 40% more frogs ~<span class="ik-code-block-retro__t">&lt;/marquee&gt;</span></span>
+<span class="ik-code-block-retro__ln">  <span class="ik-code-block-retro__t">&lt;img</span> <span class="ik-code-block-retro__a">src</span>=<span class="ik-code-block-retro__s">"digging-mole.gif"</span> <span class="ik-code-block-retro__a">alt</span>=<span class="ik-code-block-retro__s">"under construction"</span><span class="ik-code-block-retro__t">&gt;</span></span>
+<span class="ik-code-block-retro__ln"><span class="ik-code-block-retro__t">&lt;/div&gt;</span></span>
+<span class="ik-code-block-retro__ln"></span>
+<span class="ik-code-block-retro__ln"><span class="ik-code-block-retro__c">&lt;!-- TODO: midi file?? ask Wren how --&gt;</span></span>
+<span class="ik-code-block-retro__ln"><span class="ik-code-block-retro__t">&lt;hr</span> <span class="ik-code-block-retro__a">size</span>=<span class="ik-code-block-retro__s">"3"</span> <span class="ik-code-block-retro__a">noshade</span><span class="ik-code-block-retro__t">&gt;</span></span>
+<span class="ik-code-block-retro__ln"><span class="ik-code-block-retro__t">&lt;p&gt;&lt;small&gt;</span>best viewed at 800x600, with snacks<span class="ik-code-block-retro__t">&lt;/small&gt;&lt;/p&gt;</span><span class="ik-code-block-retro__cursor" aria-hidden="true"></span></span></code></pre>
   </div>
   <div class="ik-code-block-retro__panel" role="tabpanel" id="ik-cbr-p2" aria-labelledby="ik-cbr-t2" tabindex="0" hidden>
 <pre class="ik-code-block-retro__pre"><code><span class="ik-code-block-retro__ln"><span class="ik-code-block-retro__c">/* big loud colours only */</span></span>
@@ -35,6 +41,12 @@
 <span class="ik-code-block-retro__ln">  <span class="ik-code-block-retro__a">border</span>: <span class="ik-code-block-retro__k">4px</span> ridge <span class="ik-code-block-retro__s">#00ffff</span>;</span>
 <span class="ik-code-block-retro__ln">  <span class="ik-code-block-retro__a">text-align</span>: center;</span>
 <span class="ik-code-block-retro__ln">  <span class="ik-code-block-retro__a">font-family</span>: <span class="ik-code-block-retro__s">"Comic Sans MS"</span>;</span>
+<span class="ik-code-block-retro__ln">}</span>
+<span class="ik-code-block-retro__ln"></span>
+<span class="ik-code-block-retro__ln"><span class="ik-code-block-retro__c">/* the guestbook link wobbles. on purpose */</span></span>
+<span class="ik-code-block-retro__ln"><span class="ik-code-block-retro__t">.banner a:hover</span> {</span>
+<span class="ik-code-block-retro__ln">  <span class="ik-code-block-retro__a">color</span>: <span class="ik-code-block-retro__s">#ffff00</span>;</span>
+<span class="ik-code-block-retro__ln">  <span class="ik-code-block-retro__a">letter-spacing</span>: <span class="ik-code-block-retro__k">2px</span>;</span>
 <span class="ik-code-block-retro__ln">}</span></code></pre>
   </div>
   <div class="ik-code-block-retro__panel" role="tabpanel" id="ik-cbr-p3" aria-labelledby="ik-cbr-t3" tabindex="0" hidden>
@@ -44,7 +56,11 @@
 <span class="ik-code-block-retro__ln"><span class="ik-code-block-retro__a">setInterval</span>(() =&gt; {</span>
 <span class="ik-code-block-retro__ln">  on = !on;</span>
 <span class="ik-code-block-retro__ln">  hello.style.visibility = on ? <span class="ik-code-block-retro__s">'visible'</span> : <span class="ik-code-block-retro__s">'hidden'</span>;</span>
-<span class="ik-code-block-retro__ln">}, <span class="ik-code-block-retro__k">1000</span>);</span></code></pre>
+<span class="ik-code-block-retro__ln">}, <span class="ik-code-block-retro__k">1000</span>);</span>
+<span class="ik-code-block-retro__ln"></span>
+<span class="ik-code-block-retro__ln"><span class="ik-code-block-retro__c">// visitor counter. it is a lie. it is always 42</span></span>
+<span class="ik-code-block-retro__ln"><span class="ik-code-block-retro__k">const</span> count = <span class="ik-code-block-retro__k">42</span>;</span>
+<span class="ik-code-block-retro__ln">document.<span class="ik-code-block-retro__a">title</span> = <span class="ik-code-block-retro__s">'Welcome, visitor #'</span> + count;</span></code></pre>
   </div>
   <div class="ik-code-block-retro__status">
     <span class="ik-code-block-retro__msg" role="status">Ln 1, Col 1</span>

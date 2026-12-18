@@ -1,0 +1,62 @@
+.ik-demo { margin: 0; }
+.ik-demo__stage { min-height: 100vh; background-color: #ffd9e8; background-image: radial-gradient(#fff 2px, transparent 2.5px), radial-gradient(#ffb3d1 2px, transparent 2.5px); background-size: 26px 26px; background-position: 0 0, 13px 13px; padding: 12px; box-sizing: border-box; }
+
+.ik-pink-stamp-wall-copy-button-column {
+  --ik-bg: #fff2f8;
+  --ik-surface: #ffffff;
+  --ik-text: #5a2a44;
+  --ik-accent: #d63a85;
+  --ik-accent2: #8a5bd6;
+  --ik-border: #f08ab8;
+  --ik-font-head: "Comic Sans MS", "Comic Neue", "Chalkboard SE", cursive;
+  --ik-font-body: "Trebuchet MS", Tahoma, sans-serif;
+  --ik-stamp-size: 88px;
+  position: relative; box-sizing: border-box; width: min(100%, 640px); margin: 0 auto; padding: 12px; background: var(--ik-bg); color: var(--ik-text); font-family: var(--ik-font-body); font-size: 15px; line-height: 1.4; border: 3px dotted var(--ik-border); text-align: center;
+}
+.ik-pink-stamp-wall-copy-button-column *, .ik-pink-stamp-wall-copy-button-column *::before, .ik-pink-stamp-wall-copy-button-column *::after { box-sizing: border-box; }
+.ik-pink-stamp-wall-copy-button-column :where(a) { color: var(--ik-accent); }
+.ik-pink-stamp-wall-copy-button-column h1, .ik-pink-stamp-wall-copy-button-column h2 { font-family: var(--ik-font-head); margin: 0 0 6px; }
+.ik-pink-stamp-wall-copy-button-column h2 { font-size: 17px; color: var(--ik-accent); }
+.ik-pink-stamp-wall-copy-button-column__trim { display: flex; justify-content: space-between; color: var(--ik-accent); font-style: normal; overflow: hidden; }
+.ik-pink-stamp-wall-copy-button-column__trim i { font-style: normal; flex: none; }
+.ik-pink-stamp-wall-copy-button-column__nav { margin: 8px 0; display: flex; flex-wrap: wrap; justify-content: center; gap: 4px 14px; }
+.ik-pink-stamp-wall-copy-button-column__nav a { text-decoration: none; font-weight: bold; padding: 1px 4px; }
+.ik-pink-stamp-wall-copy-button-column__nav a:hover { text-decoration: underline wavy; }
+.ik-pink-stamp-wall-copy-button-column__nav a[aria-current="page"] { background: var(--ik-accent); color: #fff; border-radius: 10px; }
+.ik-pink-stamp-wall-copy-button-column__tagline h1 { display: inline; font-size: clamp(18px, 5vw, 28px); color: var(--ik-accent2); margin: 0 6px; }
+.ik-pink-stamp-wall-copy-button-column__tagline p { margin: 4px 0 8px; font-style: italic; }
+.ik-pink-stamp-wall-copy-button-column section { margin: 10px 0; padding: 8px 10px; background: var(--ik-surface); border: 2px solid var(--ik-border); border-radius: 12px; }
+.ik-pink-stamp-wall-copy-button-column__avatar { font-size: 34px; color: var(--ik-accent); }
+.ik-pink-stamp-wall-copy-button-column p { margin: 4px 0; }
+.ik-pink-stamp-wall-copy-button-column dl { margin: 0; text-align: left; display: grid; grid-template-columns: auto 1fr; gap: 3px 10px; }
+.ik-pink-stamp-wall-copy-button-column dt { font-weight: bold; color: var(--ik-accent2); }
+.ik-pink-stamp-wall-copy-button-column dd { margin: 0; }
+.ik-pink-stamp-wall-copy-button-column ul { list-style: none; margin: 0; padding: 0; display: flex; flex-wrap: wrap; gap: 6px; justify-content: center; }
+.ik-pink-stamp-wall-copy-button-column__stamp { display: flex; flex-direction: column; align-items: center; justify-content: center; width: var(--ik-stamp-size); height: 54px; text-decoration: none; font-size: 10px; line-height: 1.1; border: 2px dashed #fff; outline: 1px solid var(--ik-accent); outline-offset: 0; color: #4a1f38; }
+.ik-pink-stamp-wall-copy-button-column__stamp b { font-size: 16px; }
+.ik-pink-stamp-wall-copy-button-column__stamp--0 { background: #ffc2dc; }
+.ik-pink-stamp-wall-copy-button-column__stamp--1 { background: #e3d0ff; }
+.ik-pink-stamp-wall-copy-button-column__stamp--2 { background: #ffe0c2; }
+.ik-pink-stamp-wall-copy-button-column__stamp--3 { background: #cfe9ff; }
+.ik-pink-stamp-wall-copy-button-column__stamp--4 { background: #fff1b8; }
+.ik-pink-stamp-wall-copy-button-column__stamp--5 { background: #c9f2dc; }
+.ik-pink-stamp-wall-copy-button-column__stamp:hover, .ik-pink-stamp-wall-copy-button-column__stamp:focus-visible { transform: rotate(-3deg) scale(1.06); }
+.ik-pink-stamp-wall-copy-button-column__buttons ul { gap: 4px; }
+.ik-pink-stamp-wall-copy-button-column__btn { display: grid; place-items: center; width: 88px; height: 31px; font: bold 10px var(--ik-font-body); text-decoration: none; text-align: center; border: 2px outset #fff; color: #fff; }
+.ik-pink-stamp-wall-copy-button-column__btn--0 { background: #d63a85; }
+.ik-pink-stamp-wall-copy-button-column__btn--1 { background: #6a3fb8; }
+.ik-pink-stamp-wall-copy-button-column__btn--2 { background: #b3304f; }
+.ik-pink-stamp-wall-copy-button-column__btn--3 { background: #1f7a8c; }
+.ik-pink-stamp-wall-copy-button-column__btn--4 { background: #6b5a1f; }
+.ik-pink-stamp-wall-copy-button-column__btn.is-anim { animation: ik-pink-stamp-wall-copy-button-column-twinkle 2s steps(2) infinite; }
+.ik-pink-stamp-wall-copy-button-column__mine { display: inline-grid; place-items: center; width: 88px; height: 31px; margin: 4px; font: bold 11px var(--ik-font-body); text-decoration: none; color: #fff; background: linear-gradient(90deg, var(--ik-accent), var(--ik-accent2)); border: 2px outset #fff; }
+.ik-pink-stamp-wall-copy-button-column__own label { display: block; font-size: 13px; }
+.ik-pink-stamp-wall-copy-button-column textarea { width: 100%; font: 12px "Courier New", monospace; color: var(--ik-text); background: var(--ik-bg); border: 1px solid var(--ik-border); resize: none; }
+.ik-pink-stamp-wall-copy-button-column__copy, .ik-pink-stamp-wall-copy-button-column__play { font: bold 13px var(--ik-font-body); background: var(--ik-accent); color: #fff; border: 2px outset #f8b3d3; border-radius: 10px; padding: 4px 12px; cursor: pointer; }
+.ik-pink-stamp-wall-copy-button-column__copied { margin-left: 8px; font-size: 13px; }
+.ik-pink-stamp-wall-copy-button-column__music input { vertical-align: middle; max-width: 120px; }
+.ik-pink-stamp-wall-copy-button-column__credits { font-size: 12px; }
+.ik-pink-stamp-wall-copy-button-column a:focus-visible, .ik-pink-stamp-wall-copy-button-column button:focus-visible, .ik-pink-stamp-wall-copy-button-column textarea:focus-visible, .ik-pink-stamp-wall-copy-button-column input:focus-visible { outline: 3px solid var(--ik-accent2); outline-offset: 2px; }
+@keyframes ik-pink-stamp-wall-copy-button-column-twinkle { 50% { filter: brightness(1.25); } }
+@media (max-width: 380px) { .ik-pink-stamp-wall-copy-button-column { --ik-stamp-size: 78px; padding: 8px; } .ik-pink-stamp-wall-copy-button-column dl { grid-template-columns: 1fr; } .ik-pink-stamp-wall-copy-button-column__trim i:nth-child(n+9) { display: none; } }
+@media (prefers-reduced-motion: reduce) { .ik-pink-stamp-wall-copy-button-column__btn.is-anim { animation: none; } .ik-pink-stamp-wall-copy-button-column__stamp:hover, .ik-pink-stamp-wall-copy-button-column__stamp:focus-visible { transform: none; } }

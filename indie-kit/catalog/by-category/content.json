@@ -1,12 +1,12 @@
 {
   "category": "content",
-  "generated": "2026-12-18T15:02:18.537Z",
-  "observed_patterns": 55,
+  "generated": "2026-12-18T15:15:48.263Z",
+  "observed_patterns": 59,
   "patterns": [
     {
       "pattern": "changelog-update-log",
       "hint": "site update log",
-      "count": 57,
+      "count": 63,
       "observations": [
         {
           "site": "cloverbell.neocities.org",
@@ -69,6 +69,12 @@
           "standout": false
         },
         {
+          "site": "asterion.neocities.org",
+          "where": "https://asterion.neocities.org/",
+          "desc": "Per-section update note.",
+          "standout": false
+        },
+        {
           "site": "blackmagegaming.com",
           "where": "https://blackmagegaming.com/",
           "desc": "Dated new-update section.",
@@ -84,6 +90,12 @@
           "site": "bluemoonfalls.com",
           "where": "https://bluemoonfalls.com/",
           "desc": "Three recent dated entries (m/d/yy) with an UPDATE HISTORY button revealing older ones.",
+          "standout": false
+        },
+        {
+          "site": "camo93.neocities.org",
+          "where": "https://camo93.neocities.org/",
+          "desc": "Table headed 'updates:' with dated entries in MM.DD.YY form.",
           "standout": false
         },
         {
@@ -117,9 +129,21 @@
           "standout": false
         },
         {
+          "site": "devils.gay",
+          "where": "https://devils.gay/",
+          "desc": "'Latest updates' section.",
+          "standout": false
+        },
+        {
           "site": "faoggot.neocities.org",
           "where": "https://faoggot.neocities.org/",
           "desc": "About 20 entries in [date]: text form announcing issues and site updates.",
+          "standout": false
+        },
+        {
+          "site": "foolsparadise.neocities.org",
+          "where": "https://foolsparadise.neocities.org/",
+          "desc": "Dated update list from 2022 to 2026.",
           "standout": false
         },
         {
@@ -150,6 +174,12 @@
           "site": "graev.neocities.org",
           "where": "https://graev.neocities.org/",
           "desc": "Dated bullet updates, newest first.",
+          "standout": false
+        },
+        {
+          "site": "herotrap.neocities.org",
+          "where": "https://herotrap.neocities.org/",
+          "desc": "Dated DD.MM.YYYY news entries in Spanish.",
           "standout": false
         },
         {
@@ -321,6 +351,12 @@
           "standout": false
         },
         {
+          "site": "tapeykatt.neocities.org",
+          "where": "https://tapeykatt.neocities.org/",
+          "desc": "Changelog section heading below the entry prompt.",
+          "standout": false
+        },
+        {
           "site": "thegardenofmadeline.neocities.org",
           "where": "https://thegardenofmadeline.neocities.org/",
           "desc": "Recent Updates dated 2023-2025.",
@@ -355,8 +391,14 @@
     {
       "pattern": "notice-warning-boxes",
       "hint": "info, warning and content-note boxes",
-      "count": 42,
+      "count": 46,
       "observations": [
+        {
+          "site": "devils.gay",
+          "where": "https://devils.gay/",
+          "desc": "Content advisory, tech note about vanilla JS, and promise of no autoplay or flashing GIFs.",
+          "standout": true
+        },
         {
           "site": "eggramen.neocities.org",
           "where": "https://eggramen.neocities.org/",
@@ -391,6 +433,18 @@
           "site": "bluemoonfalls.com",
           "where": "https://bluemoonfalls.com/",
           "desc": "Notices: JavaScript-needed note, hard-refresh tip, and a lost-media call for help.",
+          "standout": false
+        },
+        {
+          "site": "bondiaries.neocities.org",
+          "where": "https://bondiaries.neocities.org/",
+          "desc": "Intro states content rating, no flashing gifs, accessibility reporting invitation.",
+          "standout": false
+        },
+        {
+          "site": "braigwen.neocities.org",
+          "where": "https://braigwen.neocities.org/",
+          "desc": "Bold labelled blocks Content, Access, Nonsense.",
           "standout": false
         },
         {
@@ -568,6 +622,12 @@
           "standout": false
         },
         {
+          "site": "sword-of-moonlight.moe",
+          "where": "https://sword-of-moonlight.moe/",
+          "desc": "Notices: 18+ content and please do not copy the layout.",
+          "standout": false
+        },
+        {
           "site": "thegardenofmadeline.neocities.org",
           "where": "https://thegardenofmadeline.neocities.org/",
           "desc": "MOBILE USERS BEWARE warning and a rabbit-hole warning box.",
@@ -614,7 +674,7 @@
     {
       "pattern": "link-directory-categorized",
       "hint": "categorised link list",
-      "count": 19,
+      "count": 20,
       "observations": [
         {
           "site": "axayacatl.neocities.org",
@@ -668,6 +728,12 @@
           "site": "caduceusthedealer.neocities.org",
           "where": "https://caduceusthedealer.neocities.org/",
           "desc": "Each CYOA name linked with a one-line description.",
+          "standout": false
+        },
+        {
+          "site": "camo93.neocities.org",
+          "where": "https://camo93.neocities.org/",
+          "desc": "Bulleted list of work categories: digital, traditional, multimedia, anything else.",
           "standout": false
         },
         {
@@ -735,7 +801,7 @@
     {
       "pattern": "blog-post-list",
       "hint": "post list with tags",
-      "count": 15,
+      "count": 16,
       "observations": [
         {
           "site": "aywren.com",
@@ -765,6 +831,12 @@
           "site": "dimden.neocities.org",
           "where": "https://dimden.neocities.org/",
           "desc": "Ten dated posts with titles.",
+          "standout": false
+        },
+        {
+          "site": "koilwood.neocities.org",
+          "where": "https://koilwood.neocities.org/",
+          "desc": "'Notes' list of three linked items to music and papers pages.",
           "standout": false
         },
         {
@@ -832,8 +904,20 @@
     {
       "pattern": "about-me-card",
       "hint": "about card",
-      "count": 12,
+      "count": 14,
       "observations": [
+        {
+          "site": "detondev.neocities.org",
+          "where": "https://detondev.neocities.org/",
+          "desc": "Short first-person greeting and note about the site's history.",
+          "standout": false
+        },
+        {
+          "site": "devils.gay",
+          "where": "https://devils.gay/",
+          "desc": "Welcome paragraph describing the site's purpose.",
+          "standout": false
+        },
         {
           "site": "emreed.net",
           "where": "https://emreed.net/",
@@ -1038,6 +1122,43 @@
       ]
     },
     {
+      "pattern": "webmaster-says-box",
+      "hint": "avatar with speech box",
+      "count": 5,
+      "observations": [
+        {
+          "site": "kiwimeowo.neocities.org",
+          "where": "https://kiwimeowo.neocities.org/",
+          "desc": "OC dialogue box with avatar speech lines and a Refresh button.",
+          "standout": true
+        },
+        {
+          "site": "clubnintendoarchives.neocities.org",
+          "where": "https://clubnintendoarchives.neocities.org/",
+          "desc": "Character-attributed greeting at the top, quote-style, as if a mascot speaks.",
+          "standout": false
+        },
+        {
+          "site": "detondev.neocities.org",
+          "where": "https://detondev.neocities.org/",
+          "desc": "Announcement saying new experimental shards will be shown for feedback, with a 'browse on desktop' request.",
+          "standout": false
+        },
+        {
+          "site": "faoggot.neocities.org",
+          "where": "https://faoggot.neocities.org/",
+          "desc": "Invitation to see what a character has to say.",
+          "standout": false
+        },
+        {
+          "site": "webforests.neocities.org",
+          "where": "https://webforests.neocities.org/home",
+          "desc": "Mascot image beside a mossy computer screen near the welcome.",
+          "standout": false
+        }
+      ]
+    },
+    {
       "pattern": "collection-shelf",
       "hint": "collection showcase shelf",
       "count": 4,
@@ -1069,32 +1190,26 @@
       ]
     },
     {
-      "pattern": "webmaster-says-box",
-      "hint": "avatar with speech box",
-      "count": 4,
+      "pattern": "before-you-follow-block",
+      "hint": "interests and boundaries block",
+      "count": 3,
       "observations": [
         {
-          "site": "kiwimeowo.neocities.org",
-          "where": "https://kiwimeowo.neocities.org/",
-          "desc": "OC dialogue box with avatar speech lines and a Refresh button.",
-          "standout": true
-        },
-        {
-          "site": "clubnintendoarchives.neocities.org",
-          "where": "https://clubnintendoarchives.neocities.org/",
-          "desc": "Character-attributed greeting at the top, quote-style, as if a mascot speaks.",
+          "site": "bondiaries.neocities.org",
+          "where": "https://bondiaries.neocities.org/",
+          "desc": "Bold request not to repost the site, with a ? link to FAQ text.",
           "standout": false
         },
         {
-          "site": "faoggot.neocities.org",
-          "where": "https://faoggot.neocities.org/",
-          "desc": "Invitation to see what a character has to say.",
+          "site": "exo.pet",
+          "where": "https://exo.pet/",
+          "desc": "Section headed 'before you follow'.",
           "standout": false
         },
         {
-          "site": "webforests.neocities.org",
-          "where": "https://webforests.neocities.org/home",
-          "desc": "Mascot image beside a mossy computer screen near the welcome.",
+          "site": "lupinus.neocities.org",
+          "where": "https://lupinus.neocities.org/",
+          "desc": "Site manifesto section titled why it's political.",
           "standout": false
         }
       ]
@@ -1120,25 +1235,6 @@
           "site": "eldritchdata.neocities.org",
           "where": "https://eldritchdata.neocities.org/",
           "desc": "Pipe-delimited tables listing titles with published and updated dates, grouped by topic headings.",
-          "standout": false
-        }
-      ]
-    },
-    {
-      "pattern": "before-you-follow-block",
-      "hint": "interests and boundaries block",
-      "count": 2,
-      "observations": [
-        {
-          "site": "exo.pet",
-          "where": "https://exo.pet/",
-          "desc": "Section headed 'before you follow'.",
-          "standout": false
-        },
-        {
-          "site": "lupinus.neocities.org",
-          "where": "https://lupinus.neocities.org/",
-          "desc": "Site manifesto section titled why it's political.",
           "standout": false
         }
       ]
@@ -1177,6 +1273,44 @@
           "site": "humanfinny.neocities.org",
           "where": "https://humanfinny.neocities.org/",
           "desc": "Blog posts headed by weekday and date followed by free text.",
+          "standout": false
+        }
+      ]
+    },
+    {
+      "pattern": "favourites-media-shelf",
+      "hint": "favourites grid",
+      "count": 2,
+      "observations": [
+        {
+          "site": "gyarutobii.neocities.org",
+          "where": "https://gyarutobii.neocities.org/",
+          "desc": "Bold category labels with plain-text lists.",
+          "standout": false
+        },
+        {
+          "site": "xiokka.neocities.org",
+          "where": "https://xiokka.neocities.org/",
+          "desc": "Favourites lists of movies, series, music artists, games grouped by platform, and manga, each with a small image.",
+          "standout": false
+        }
+      ]
+    },
+    {
+      "pattern": "index-cards",
+      "hint": "ruled index cards",
+      "count": 2,
+      "observations": [
+        {
+          "site": "bogleech.com",
+          "where": "https://bogleech.com/",
+          "desc": "Thumbnail, bold title and one-line blurb cards for each article.",
+          "standout": false
+        },
+        {
+          "site": "detondev.neocities.org",
+          "where": "https://detondev.neocities.org/",
+          "desc": "Three titled fragments each with a one-line poetic caption, acting as teasers for pages.",
           "standout": false
         }
       ]
@@ -1265,32 +1399,6 @@
       ]
     },
     {
-      "pattern": "favourites-media-shelf",
-      "hint": "favourites grid",
-      "count": 1,
-      "observations": [
-        {
-          "site": "xiokka.neocities.org",
-          "where": "https://xiokka.neocities.org/",
-          "desc": "Favourites lists of movies, series, music artists, games grouped by platform, and manga, each with a small image.",
-          "standout": false
-        }
-      ]
-    },
-    {
-      "pattern": "index-cards",
-      "hint": "ruled index cards",
-      "count": 1,
-      "observations": [
-        {
-          "site": "bogleech.com",
-          "where": "https://bogleech.com/",
-          "desc": "Thumbnail, bold title and one-line blurb cards for each article.",
-          "standout": false
-        }
-      ]
-    },
-    {
       "pattern": "likes-dislikes-columns",
       "hint": "likes and dislikes",
       "count": 1,
@@ -1364,6 +1472,32 @@
           "site": "3599.neocities.org",
           "where": "https://3599.neocities.org/",
           "desc": "A 'today's one word' message read from a text file the owner edits.",
+          "standout": false
+        }
+      ]
+    },
+    {
+      "pattern": "new:daily-path-status",
+      "hint": "",
+      "count": 1,
+      "observations": [
+        {
+          "site": "asterion.neocities.org",
+          "where": "https://asterion.neocities.org/",
+          "desc": "Statement of the latest completed determined path, with a page checked for new uploads.",
+          "standout": true
+        }
+      ]
+    },
+    {
+      "pattern": "new:do-not-copy-notice",
+      "hint": "",
+      "count": 1,
+      "observations": [
+        {
+          "site": "sword-of-moonlight.moe",
+          "where": "https://sword-of-moonlight.moe/",
+          "desc": "Explicit no screenshots or layout copying notice.",
           "standout": false
         }
       ]
@@ -1499,6 +1633,19 @@
       ]
     },
     {
+      "pattern": "new:mobile-friendliness-note",
+      "hint": "",
+      "count": 1,
+      "observations": [
+        {
+          "site": "leviathren.neocities.org",
+          "where": "https://leviathren.neocities.org/",
+          "desc": "Bracketed line saying mobile friendly but cooler on desktop.",
+          "standout": false
+        }
+      ]
+    },
+    {
       "pattern": "new:pinned-post",
       "hint": "",
       "count": 1,
@@ -1573,6 +1720,19 @@
           "where": "https://philia995.neocities.org/",
           "desc": "Featured website-of-the-month callout with button.",
           "standout": false
+        }
+      ]
+    },
+    {
+      "pattern": "new:teaser-shards-preview",
+      "hint": "",
+      "count": 1,
+      "observations": [
+        {
+          "site": "detondev.neocities.org",
+          "where": "https://detondev.neocities.org/",
+          "desc": "Pieces of an unreleased site shown early as small named fragments before replacing the main site.",
+          "standout": true
         }
       ]
     },

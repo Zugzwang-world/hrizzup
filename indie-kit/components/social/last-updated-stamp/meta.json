@@ -26,6 +26,11 @@
   "a11y": "Real buttons with visible focus; the date is a time element and the freshness line is polite live text; with reduced motion the stamp just appears.",
   "seen_on": [
     {
+      "site": "asterion.neocities.org",
+      "url": "https://asterion.neocities.org/",
+      "note": "'Last Updated' date plus 'Sections Updated' line naming changed sections."
+    },
+    {
       "site": "abnormalsweater.neocities.org",
       "url": "https://abnormalsweater.neocities.org/",
       "note": "Plain last-updated line near the footer."
@@ -49,11 +54,6 @@
       "site": "incessantpain.neocities.org",
       "url": "https://incessantpain.neocities.org/",
       "note": "Dated footer line with a tiny icon and animated divider GIF."
-    },
-    {
-      "site": "marea.net.ar",
-      "url": "https://marea.net.ar/",
-      "note": "Last updated date at the bottom."
     }
   ]
 }

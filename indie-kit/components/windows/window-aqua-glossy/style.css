@@ -18,13 +18,13 @@
   --ik-font: "Trebuchet MS", "Lucida Grande", Verdana, sans-serif;
   --ik-stripe-a: #ececec;
   --ik-stripe-b: #f7f7f7;
-  --ik-title-top: #f1f1f1;
-  --ik-title-bottom: #b9b9b9;
+  --ik-title-top: #fff4e6;
+  --ik-title-bottom: #e2c6a8;
   --ik-edge: #6d6d6d;
   --ik-ink: #222222;
-  --ik-close: #ff5f56;
-  --ik-min: #ffbd2e;
-  --ik-zoom: #27c93f;
+  --ik-close: #d6457a;
+  --ik-min: #8a5cc7;
+  --ik-zoom: #5fae6a;
   --ik-width: 520px;
   box-sizing: border-box;
   width: 100%;
@@ -65,7 +65,8 @@
   padding: 0;
   margin: 0;
   border: 1px solid rgba(0, 0, 0, 0.45);
-  border-radius: 50%;
+  border-radius: 50% 50% 50% 3px;
+  transform: rotate(-45deg);
   background: var(--ik-light);
   cursor: pointer;
   box-shadow: inset 0 -3px 4px rgba(255, 255, 255, 0.35), inset 0 2px 3px rgba(255, 255, 255, 0.7);
@@ -74,6 +75,7 @@
 .ik-window-aqua-glossy__light--min { --ik-light: var(--ik-min); }
 .ik-window-aqua-glossy__light--zoom { --ik-light: var(--ik-zoom); }
 .ik-window-aqua-glossy__light::after {
+  transform: rotate(45deg);
   content: "";
   position: absolute;
   inset: 3px;

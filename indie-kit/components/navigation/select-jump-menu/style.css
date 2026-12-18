@@ -14,6 +14,29 @@
     linear-gradient(160deg, #7be0ff, #1a8fd1 70%);
 }
 
+.ik-demo__page {
+  width: min(640px, 100%);
+  display: grid; gap: 12px; justify-items: center;
+  font-family: "Trebuchet MS", sans-serif;
+}
+.ik-demo__head {
+  width: 100%; box-sizing: border-box;
+  display: flex; flex-wrap: wrap; justify-content: space-between; align-items: center; gap: 6px 14px;
+  padding: 8px 16px; border-radius: 999px;
+  background: #07324d; color: #f6fdff; border: 3px solid #f6fdff;
+}
+.ik-demo__site { margin: 0; font-weight: bold; font-size: 1.1rem; letter-spacing: 0.05em; }
+.ik-demo__counter { margin: 0; font-size: 0.85rem; }
+.ik-demo__counter span { font-family: "Courier New", monospace; background: #000; color: #7dffb0; padding: 1px 6px; border-radius: 4px; }
+.ik-demo__pad { width: min(320px, 90%); margin-top: -4px; }
+.ik-demo__pad svg { display: block; width: 100%; height: auto; }
+.ik-demo__stickers { margin: 0; display: flex; flex-wrap: wrap; justify-content: center; gap: 8px; }
+.ik-demo__stickers span {
+  background: #f6fdff; color: #0b4f7a; border: 2px solid #0b6a99; border-radius: 999px;
+  padding: 3px 10px; font-size: 0.78rem; font-weight: bold;
+}
+.ik-demo__stickers span:nth-child(2) { background: #ffe3f6; color: #7a0b55; border-color: #c93a9a; transform: rotate(-3deg); }
+
 /* Component */
 .ik-select-jump-menu {
   --ik-font: "Trebuchet MS", sans-serif;

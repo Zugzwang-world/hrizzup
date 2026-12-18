@@ -48,7 +48,7 @@
 .ik-random-quote__drawer { font-weight: bold; }
 .ik-random-quote__card {
   position: relative;
-  min-height: clamp(300px, 48vh, 380px);
+  min-height: clamp(300px, 62vh, 400px);
   box-sizing: border-box;
   padding: clamp(22px, 4vw, 38px) clamp(18px, 4vw, 44px) 56px clamp(42px, 8vw, 78px);
   background-color: var(--ik-paper);
@@ -58,7 +58,7 @@
   background-position: 0 0, 0 18px;
   border: 2px solid var(--ik-wood-dark);
   border-top-color: var(--ik-margin);
-  box-shadow: 6px 6px 0 rgba(0, 0, 0, 0.35), inset 0 0 40px rgba(150, 110, 40, 0.18);
+  box-shadow: 5px 5px 0 #e9dfc2, 6px 6px 0 var(--ik-wood-dark), 10px 10px 0 #ddd0ab, 11px 11px 0 var(--ik-wood-dark), 16px 16px 0 rgba(0, 0, 0, 0.35), inset 0 0 40px rgba(150, 110, 40, 0.18);
   overflow: hidden;
 }
 .ik-random-quote__card.is-sliding { animation: ik-random-quote-slide var(--ik-slide-time) ease-out; }

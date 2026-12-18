@@ -106,3 +106,15 @@
 @media (prefers-reduced-motion: reduce) {
   .ik-poll-vote-widget__fill { transition: none; }
 }
+
+/* Polish: a beige CRT bezel with a power LED, bigger type, so the window fills the room. */
+.ik-demo__stage { padding: clamp(28px, 6vw, 56px) clamp(20px, 5vw, 48px); background-image: radial-gradient(ellipse at 50% 45%, rgba(125, 255, 154, 0.12), transparent 60%), repeating-linear-gradient(0deg, rgba(0, 0, 0, 0.25) 0 2px, transparent 2px 4px); }
+.ik-poll-vote-widget {
+  width: min(100%, 740px);
+  font-size: 19px;
+  border-radius: 6px;
+  box-shadow: 0 0 0 3px #000, 0 0 0 clamp(10px, 2.4vw, 20px) #cfc5a3, 0 0 0 calc(clamp(10px, 2.4vw, 20px) + 3px) #6f6750, 0 0 40px 18px rgba(125, 255, 154, 0.18);
+  background-image: repeating-linear-gradient(0deg, rgba(125, 255, 154, 0.05) 0 1px, transparent 1px 3px);
+}
+.ik-poll-vote-widget__form { padding: 16px 20px 8px; }
+.ik-poll-vote-widget__opt { padding: 8px 4px; }

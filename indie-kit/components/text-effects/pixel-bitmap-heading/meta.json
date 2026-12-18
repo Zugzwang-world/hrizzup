@@ -21,5 +21,11 @@
   "js": true,
   "motion": "css",
   "a11y": "Real text is kept in a hidden span while the pixel art is aria-hidden; the input has a label; slow blink stops for reduced motion.",
-  "seen_on": []
+  "seen_on": [
+    {
+      "site": "codecreature.neocities.org",
+      "url": "https://codecreature.neocities.org/",
+      "note": "Leetspeak title styling in the page title."
+    }
+  ]
 }

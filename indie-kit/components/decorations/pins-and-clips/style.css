@@ -64,6 +64,29 @@
 .ik-pins-and-clips__card--lost { transform: rotate(1.8deg); }
 .ik-pins-and-clips__card--photo { transform: rotate(-1deg); padding-top: 34px; background: #f1f1ea; }
 .ik-pins-and-clips__card--menu { transform: rotate(2.2deg); background: #d9ecd3; padding-top: 36px; }
+.ik-pins-and-clips__card--tabs { transform: rotate(-1.4deg); background: #fbe0e6; padding-top: 36px; padding-bottom: 0; }
+.ik-pins-and-clips__card--doodle { transform: rotate(1.2deg); padding-top: 34px; background: #e6eefc; }
+.ik-pins-and-clips__doodle { display: block; width: 100%; max-width: 160px; height: auto; margin: 0 auto 6px; }
+.ik-pins-and-clips__tabs {
+  display: flex;
+  margin: 10px -14px 0;
+  padding: 0;
+  list-style: none;
+  border-top: 2px dashed rgba(43, 34, 24, 0.5);
+}
+.ik-pins-and-clips__tabs li {
+  flex: 1 1 0;
+  min-width: 0;
+  height: 62px;
+  writing-mode: vertical-rl;
+  font-size: 11px;
+  text-align: center;
+  line-height: 1.2;
+  border-right: 1px dashed rgba(43, 34, 24, 0.45);
+  overflow: hidden;
+}
+.ik-pins-and-clips__tabs li:last-child { border-right: 0; }
+.ik-pins-and-clips__tabs li.is-gone { visibility: hidden; }
 
 .ik-pins-and-clips__pin {
   position: absolute;

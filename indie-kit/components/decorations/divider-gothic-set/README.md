@@ -10,6 +10,7 @@ Common indie-web pattern; no single source.
 Our survey of popular Neocities sites saw versions of it on:
 
 - [horrorgifs.neocities.org](https://horrorgifs.neocities.org/) - Free downloadable horror dividers and backgrounds.
+- [wygolvillage.neocities.org](https://wygolvillage.neocities.org/) - Repeating rose and bat dividers, chains, torches, swords, skulls.
 
 ## Anatomy
 - `.ik-divider-gothic-set` - the separator `div` (chain by default); holds the tokens

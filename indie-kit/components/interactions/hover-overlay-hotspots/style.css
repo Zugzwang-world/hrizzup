@@ -45,6 +45,16 @@
 .ik-hover-overlay-hotspots__spot--cat { left: 40%; top: 54%; width: 19%; height: 14%; }
 .ik-hover-overlay-hotspots__spot--lamp { left: 60%; top: 45%; width: 17.8%; height: 21.7%; }
 .ik-hover-overlay-hotspots__spot--plant { left: 81%; top: 40%; width: 12%; height: 27%; }
+.ik-hover-overlay-hotspots__spot::after {
+  content: ""; position: absolute; right: 4px; top: 4px; width: 16px; height: 16px; background: #ffe27a;
+  clip-path: polygon(50% 0, 61% 39%, 100% 50%, 61% 61%, 50% 100%, 39% 61%, 0 50%, 39% 39%);
+  filter: drop-shadow(0 0 3px #ffd45a); animation: ik-hover-overlay-hotspots-twinkle 2.4s ease-in-out infinite;
+}
+.ik-hover-overlay-hotspots__spot--cat::after { animation-delay: .6s; }
+.ik-hover-overlay-hotspots__spot--lamp::after { animation-delay: 1.2s; }
+.ik-hover-overlay-hotspots__spot--plant::after { animation-delay: 1.8s; }
+.ik-hover-overlay-hotspots__spot[aria-pressed="true"]::after { opacity: 0; animation: none; }
+@keyframes ik-hover-overlay-hotspots-twinkle { 0%, 100% { transform: scale(.7); opacity: .55; } 50% { transform: scale(1.1) rotate(45deg); opacity: 1; } }
 .ik-hover-overlay-hotspots__spot:focus-visible { outline: 3px solid var(--ik-focus); outline-offset: 1px; }
 .ik-hover-overlay-hotspots--debug .ik-hover-overlay-hotspots__spot { border-color: var(--ik-spot-outline); background: rgba(255, 79, 163, 0.18); }
 .ik-hover-overlay-hotspots--debug .ik-hover-overlay-hotspots__blocker { background: rgba(80, 160, 255, 0.14); }
@@ -53,4 +63,5 @@
 .ik-hover-overlay-hotspots__debug { display: inline-flex; align-items: center; gap: 6px; cursor: pointer; }
 @media (prefers-reduced-motion: reduce) {
   .ik-hover-overlay-hotspots__layer { transition: none; }
+  .ik-hover-overlay-hotspots__spot::after { animation: none; opacity: .9; }
 }
