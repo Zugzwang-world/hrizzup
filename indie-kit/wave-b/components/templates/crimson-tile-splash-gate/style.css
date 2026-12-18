@@ -1,0 +1,482 @@
+/* Demo backdrop */
+.ik-demo {
+  margin: 0;
+  background: #14000a;
+}
+.ik-demo__stage {
+  min-height: 100vh;
+  background: #14000a;
+}
+
+/* ---------- Tokens and themes ---------- */
+.ik-crimson-tile-splash-gate,
+.ik-crimson-tile-splash-gate [data-ik-theme="garnet"] {
+  --ik-bg: #74001c;
+  --ik-bg-2: #9c0429;
+  --ik-pattern: #ff5c86;
+  --ik-panel: #fff1f4;
+  --ik-ink: #2e000f;
+  --ik-ribbon: #b0002a;
+  --ik-ribbon-ink: #ffffff;
+  --ik-trim: #ffcc33;
+  --ik-shadow: #2a0008;
+  --ik-font-head: "Palatino Linotype", Palatino, "Book Antiqua", Georgia, serif;
+  --ik-font-body: "Trebuchet MS", Verdana, sans-serif;
+  --ik-gap: clamp(10px, 2vw, 18px);
+  --ik-beat-speed: 1.6s;
+}
+.ik-crimson-tile-splash-gate[data-ik-theme="dusk"],
+.ik-crimson-tile-splash-gate [data-ik-theme="dusk"] {
+  --ik-bg: #1c0a29;
+  --ik-bg-2: #28103b;
+  --ik-pattern: #4b2a66;
+  --ik-panel: #2b1739;
+  --ik-ink: #f7ecff;
+  --ik-ribbon: #7c2a8c;
+  --ik-ribbon-ink: #ffffff;
+  --ik-trim: #ffb86b;
+  --ik-shadow: #07020c;
+}
+.ik-crimson-tile-splash-gate[data-ik-theme="quiet"],
+.ik-crimson-tile-splash-gate [data-ik-theme="quiet"] {
+  --ik-bg: #e6dcde;
+  --ik-bg-2: #ded2d5;
+  --ik-pattern: #d3c4c8;
+  --ik-panel: #fbf8f8;
+  --ik-ink: #2e2426;
+  --ik-ribbon: #6b4a52;
+  --ik-ribbon-ink: #ffffff;
+  --ik-trim: #8a5a66;
+  --ik-shadow: #b9a9ad;
+}
+.ik-crimson-tile-splash-gate[data-ik-theme="plain"],
+.ik-crimson-tile-splash-gate [data-ik-theme="plain"] {
+  --ik-bg: #ffffff;
+  --ik-bg-2: #ffffff;
+  --ik-pattern: #ffffff;
+  --ik-panel: #ffffff;
+  --ik-ink: #000000;
+  --ik-ribbon: #000000;
+  --ik-ribbon-ink: #ffffff;
+  --ik-trim: #0039b3;
+  --ik-shadow: #000000;
+  --ik-font-head: Verdana, Geneva, sans-serif;
+  --ik-font-body: Verdana, Geneva, sans-serif;
+}
+
+/* ---------- Page shell: the indulgent tiled wallpaper ---------- */
+.ik-crimson-tile-splash-gate {
+  box-sizing: border-box;
+  min-height: 100%;
+  padding: clamp(10px, 3vw, 30px);
+  color: var(--ik-ink);
+  font-family: var(--ik-font-body);
+  font-size: 15px;
+  line-height: 1.5;
+  background-color: var(--ik-bg);
+  background-image:
+    radial-gradient(circle, var(--ik-trim) 0 1.5px, transparent 2.5px),
+    radial-gradient(circle, var(--ik-pattern) 0 4px, transparent 5px),
+    repeating-linear-gradient(45deg, transparent 0 9px, var(--ik-pattern) 9px 10px, transparent 10px 20px),
+    repeating-linear-gradient(-45deg, transparent 0 9px, var(--ik-pattern) 9px 10px, transparent 10px 20px),
+    conic-gradient(from 45deg, var(--ik-bg-2) 25%, transparent 0 50%, var(--ik-bg-2) 0 75%, transparent 0);
+  background-size: 28px 28px, 28px 28px, auto, auto, 56px 56px;
+  background-position: 0 0, 14px 14px, 0 0, 0 0, 0 0;
+}
+.ik-crimson-tile-splash-gate[data-ik-theme="quiet"] {
+  background-image: radial-gradient(circle, var(--ik-pattern) 0 2px, transparent 3px);
+  background-size: 24px 24px;
+}
+.ik-crimson-tile-splash-gate[data-ik-theme="plain"] {
+  background-image: none;
+}
+.ik-crimson-tile-splash-gate *,
+.ik-crimson-tile-splash-gate *::before,
+.ik-crimson-tile-splash-gate *::after {
+  box-sizing: inherit;
+}
+.ik-crimson-tile-splash-gate__shell {
+  max-width: 64rem;
+  margin: 0 auto;
+  display: grid;
+  gap: var(--ik-gap);
+  grid-template-columns: minmax(0, 1fr) minmax(0, 1.3fr);
+  grid-template-areas:
+    "banner banner"
+    "info ratings"
+    "contact ratings"
+    "themes themes"
+    "enter enter"
+    "footer footer";
+  align-items: start;
+}
+
+/* Shared panel look: solid plate, double gold trim, hard drop shadow */
+.ik-crimson-tile-splash-gate__banner,
+.ik-crimson-tile-splash-gate__siteinfo,
+.ik-crimson-tile-splash-gate__ratings,
+.ik-crimson-tile-splash-gate__contact,
+.ik-crimson-tile-splash-gate__themes,
+.ik-crimson-tile-splash-gate__footer {
+  background: var(--ik-panel);
+  border: 4px double var(--ik-trim);
+  outline: 2px solid var(--ik-shadow);
+  box-shadow: 6px 6px 0 var(--ik-shadow);
+  padding: clamp(10px, 2vw, 16px);
+  min-width: 0;
+}
+.ik-crimson-tile-splash-gate p {
+  margin: 0 0 0.6em;
+}
+.ik-crimson-tile-splash-gate__ribbon {
+  margin: calc(-1 * clamp(10px, 2vw, 16px)) calc(-1 * clamp(10px, 2vw, 16px)) 12px;
+  padding: 6px 12px;
+  background: var(--ik-ribbon);
+  color: var(--ik-ribbon-ink);
+  font-family: var(--ik-font-head);
+  font-size: 1.05rem;
+  font-style: italic;
+  letter-spacing: 0.06em;
+  border-bottom: 3px solid var(--ik-trim);
+}
+.ik-crimson-tile-splash-gate__ribbon::before,
+.ik-crimson-tile-splash-gate__ribbon::after {
+  content: "\2766";
+  margin: 0 0.4em;
+  font-style: normal;
+}
+.ik-crimson-tile-splash-gate__ribbon--warn::before,
+.ik-crimson-tile-splash-gate__ribbon--warn::after {
+  content: "";
+  margin: 0;
+}
+
+/* Banner */
+.ik-crimson-tile-splash-gate__banner {
+  grid-area: banner;
+  text-align: center;
+  background:
+    repeating-linear-gradient(90deg, var(--ik-ribbon) 0 6px, transparent 6px 12px) top / 100% 6px no-repeat,
+    repeating-linear-gradient(90deg, var(--ik-ribbon) 0 6px, transparent 6px 12px) bottom / 100% 6px no-repeat,
+    var(--ik-panel);
+  padding-block: clamp(16px, 3vw, 26px);
+}
+.ik-crimson-tile-splash-gate__kicker {
+  font-size: 0.8rem;
+  text-transform: uppercase;
+  letter-spacing: 0.18em;
+}
+.ik-crimson-tile-splash-gate__title {
+  margin: 0.1em 0 0.25em;
+  display: flex;
+  flex-wrap: wrap;
+  justify-content: center;
+  align-items: center;
+  gap: 0.35em;
+  font-family: var(--ik-font-head);
+  font-size: clamp(1.5rem, 5vw, 2.7rem);
+  font-style: italic;
+  line-height: 1.1;
+  color: var(--ik-ribbon);
+  text-shadow: 2px 2px 0 var(--ik-trim);
+}
+.ik-crimson-tile-splash-gate[data-ik-theme="dusk"] .ik-crimson-tile-splash-gate__title {
+  color: var(--ik-ink);
+  text-shadow: 2px 2px 0 var(--ik-ribbon);
+}
+.ik-crimson-tile-splash-gate__gem {
+  width: 1.1em;
+  height: 1em;
+  flex: none;
+  animation: ik-crimson-tile-splash-gate-beat var(--ik-beat-speed) ease-in-out infinite;
+}
+.ik-crimson-tile-splash-gate__gem-body { fill: var(--ik-ribbon); stroke: var(--ik-shadow); stroke-width: 1.5; }
+.ik-crimson-tile-splash-gate__gem-shine { fill: var(--ik-pattern); }
+.ik-crimson-tile-splash-gate__gem-deep { fill: var(--ik-trim); }
+.ik-crimson-tile-splash-gate .ik-crimson-tile-splash-gate__tagline {
+  margin: 0 auto;
+  max-width: 40em;
+}
+@keyframes ik-crimson-tile-splash-gate-beat {
+  0%, 100% { transform: scale(1); }
+  12% { transform: scale(1.16); }
+  24% { transform: scale(1); }
+  36% { transform: scale(1.09); }
+  50% { transform: scale(1); }
+}
+
+/* Site facts */
+.ik-crimson-tile-splash-gate__siteinfo { grid-area: info; }
+.ik-crimson-tile-splash-gate__facts {
+  margin: 0;
+  display: grid;
+  grid-template-columns: max-content minmax(0, 1fr);
+  gap: 4px 12px;
+}
+.ik-crimson-tile-splash-gate__facts dt {
+  font-weight: bold;
+  font-variant: small-caps;
+  color: var(--ik-ribbon);
+}
+.ik-crimson-tile-splash-gate[data-ik-theme="dusk"] .ik-crimson-tile-splash-gate__facts dt {
+  color: var(--ik-trim);
+}
+.ik-crimson-tile-splash-gate__facts dd {
+  margin: 0;
+  overflow-wrap: anywhere;
+}
+
+/* Doormat ratings */
+.ik-crimson-tile-splash-gate__ratings { grid-area: ratings; }
+.ik-crimson-tile-splash-gate__rating-list {
+  list-style: none;
+  margin: 0;
+  padding: 0;
+  display: grid;
+  gap: 8px;
+}
+.ik-crimson-tile-splash-gate__rating {
+  display: grid;
+  grid-template-columns: minmax(0, 1fr) auto;
+  column-gap: 10px;
+  padding-bottom: 8px;
+  border-bottom: 2px dotted var(--ik-ribbon);
+}
+.ik-crimson-tile-splash-gate__rating:last-child { border-bottom: 0; padding-bottom: 0; }
+.ik-crimson-tile-splash-gate__rating-name {
+  font-weight: bold;
+  text-transform: uppercase;
+  font-size: 0.85rem;
+  letter-spacing: 0.08em;
+}
+.ik-crimson-tile-splash-gate__pips {
+  color: var(--ik-ribbon);
+  font-weight: bold;
+  letter-spacing: 0.1em;
+  white-space: nowrap;
+}
+.ik-crimson-tile-splash-gate[data-ik-theme="dusk"] .ik-crimson-tile-splash-gate__pips {
+  color: var(--ik-trim);
+}
+.ik-crimson-tile-splash-gate__rating-note {
+  grid-column: 1 / -1;
+  font-size: 0.9rem;
+}
+
+/* Contact */
+.ik-crimson-tile-splash-gate__contact { grid-area: contact; }
+.ik-crimson-tile-splash-gate__email code {
+  display: inline-block;
+  padding: 2px 6px;
+  font-family: "Courier New", Courier, monospace;
+  font-weight: bold;
+  background: var(--ik-bg-2);
+  color: #ffffff;
+  overflow-wrap: anywhere;
+}
+.ik-crimson-tile-splash-gate[data-ik-theme="quiet"] .ik-crimson-tile-splash-gate__email code,
+.ik-crimson-tile-splash-gate[data-ik-theme="plain"] .ik-crimson-tile-splash-gate__email code {
+  background: var(--ik-ribbon);
+}
+.ik-crimson-tile-splash-gate__copy,
+.ik-crimson-tile-splash-gate__door {
+  font: inherit;
+  font-weight: bold;
+  cursor: pointer;
+  color: var(--ik-ribbon-ink);
+  background: var(--ik-ribbon);
+  border: 3px outset var(--ik-trim);
+  padding: 6px 14px;
+  box-shadow: 3px 3px 0 var(--ik-shadow);
+}
+.ik-crimson-tile-splash-gate__copy:active,
+.ik-crimson-tile-splash-gate__door:active {
+  border-style: inset;
+  transform: translate(2px, 2px);
+  box-shadow: 1px 1px 0 var(--ik-shadow);
+}
+.ik-crimson-tile-splash-gate__copy-status,
+.ik-crimson-tile-splash-gate__theme-status {
+  min-height: 1.5em;
+  margin: 6px 0 0;
+  font-style: italic;
+  font-size: 0.9rem;
+}
+
+/* Theme picker with dimmed previews */
+.ik-crimson-tile-splash-gate__themes { grid-area: themes; }
+.ik-crimson-tile-splash-gate__choices {
+  margin: 0;
+  padding: 0;
+  border: 0;
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(min(100%, 9.5rem), 1fr));
+  gap: 10px;
+}
+.ik-crimson-tile-splash-gate__choice {
+  position: relative;
+  display: grid;
+  gap: 6px;
+  padding: 8px;
+  cursor: pointer;
+  border: 2px solid var(--ik-shadow);
+  background: var(--ik-panel);
+}
+.ik-crimson-tile-splash-gate__choice input {
+  position: absolute;
+  opacity: 0;
+  inset: 0;
+  margin: 0;
+  cursor: pointer;
+}
+.ik-crimson-tile-splash-gate__choice:has(input:checked) {
+  outline: 3px solid var(--ik-trim);
+  outline-offset: 2px;
+}
+.ik-crimson-tile-splash-gate__choice:has(input:focus-visible) {
+  outline: 3px dashed var(--ik-trim);
+  outline-offset: 4px;
+}
+.ik-crimson-tile-splash-gate__swatch {
+  display: grid;
+  place-items: center;
+  height: 64px;
+  border: 2px solid var(--ik-shadow);
+  background-color: var(--ik-bg);
+  background-image:
+    radial-gradient(circle, var(--ik-pattern) 0 3px, transparent 4px),
+    conic-gradient(from 45deg, var(--ik-bg-2) 25%, transparent 0 50%, var(--ik-bg-2) 0 75%, transparent 0);
+  background-size: 16px 16px, 32px 32px;
+  filter: grayscale(0.9) opacity(0.6);
+  transition: filter 0.25s ease;
+}
+.ik-crimson-tile-splash-gate__swatch span {
+  width: 60%;
+  height: 26px;
+  background: linear-gradient(var(--ik-ribbon) 0 8px, var(--ik-panel) 8px);
+  border: 2px double var(--ik-trim);
+}
+.ik-crimson-tile-splash-gate__choice:hover .ik-crimson-tile-splash-gate__swatch,
+.ik-crimson-tile-splash-gate__choice:has(input:focus-visible) .ik-crimson-tile-splash-gate__swatch,
+.ik-crimson-tile-splash-gate__choice:has(input:checked) .ik-crimson-tile-splash-gate__swatch {
+  filter: none;
+}
+.ik-crimson-tile-splash-gate__choice-name {
+  font-weight: bold;
+  line-height: 1.25;
+}
+.ik-crimson-tile-splash-gate__choice-name small {
+  display: block;
+  font-weight: normal;
+  font-size: 0.82rem;
+}
+.ik-crimson-tile-splash-gate__soon {
+  font-size: 0.85rem;
+  margin: 0;
+}
+
+/* Doors */
+.ik-crimson-tile-splash-gate__enter {
+  grid-area: enter;
+  display: flex;
+  flex-wrap: wrap;
+  justify-content: center;
+  gap: 14px;
+}
+.ik-crimson-tile-splash-gate__door {
+  display: inline-block;
+  text-decoration: none;
+  font-family: var(--ik-font-head);
+  font-size: clamp(1.1rem, 3vw, 1.5rem);
+  font-style: italic;
+  padding: 10px 26px;
+}
+.ik-crimson-tile-splash-gate__door--quiet {
+  background: var(--ik-panel);
+  color: var(--ik-ink);
+  font-size: 1rem;
+}
+
+/* Footer and 88x31 link buttons */
+.ik-crimson-tile-splash-gate__footer {
+  grid-area: footer;
+  text-align: center;
+  font-size: 0.85rem;
+}
+.ik-crimson-tile-splash-gate__footer p { margin: 8px 0 0; }
+.ik-crimson-tile-splash-gate__buttons {
+  list-style: none;
+  margin: 0;
+  padding: 0;
+  display: flex;
+  flex-wrap: wrap;
+  justify-content: center;
+  gap: 6px;
+}
+.ik-crimson-tile-splash-gate__button {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  gap: 2px;
+  width: 88px;
+  height: 31px;
+  font: bold 9px/1 Verdana, Geneva, sans-serif;
+  letter-spacing: 0.04em;
+  text-decoration: none;
+  color: #ffffff;
+  background: linear-gradient(#c2123d, #5c0016);
+  border: 2px outset var(--ik-trim);
+}
+.ik-crimson-tile-splash-gate__button b { color: #ffe680; font-size: 11px; }
+.ik-crimson-tile-splash-gate__button--moth {
+  background: repeating-linear-gradient(135deg, #3c2a14 0 4px, #5a4020 4px 8px);
+  font-family: "Courier New", Courier, monospace;
+  font-size: 11px;
+}
+.ik-crimson-tile-splash-gate__button--hand {
+  background: #fff4d6;
+  color: #5c0016;
+  font-family: "Comic Sans MS", "Comic Neue", "Chalkboard SE", cursive;
+  font-size: 11px;
+  border-style: dashed;
+  border-color: #5c0016;
+}
+
+/* Focus and helpers */
+.ik-crimson-tile-splash-gate a:focus-visible,
+.ik-crimson-tile-splash-gate button:focus-visible {
+  outline: 3px solid var(--ik-trim);
+  outline-offset: 3px;
+}
+.ik-crimson-tile-splash-gate__sr {
+  position: absolute;
+  width: 1px;
+  height: 1px;
+  overflow: hidden;
+  clip: rect(0 0 0 0);
+  clip-path: inset(50%);
+  white-space: nowrap;
+}
+
+/* One column on phones */
+@media (max-width: 44rem) {
+  .ik-crimson-tile-splash-gate__shell {
+    grid-template-columns: minmax(0, 1fr);
+    grid-template-areas: "banner" "info" "ratings" "contact" "themes" "enter" "footer";
+  }
+  .ik-crimson-tile-splash-gate__banner,
+  .ik-crimson-tile-splash-gate__siteinfo,
+  .ik-crimson-tile-splash-gate__ratings,
+  .ik-crimson-tile-splash-gate__contact,
+  .ik-crimson-tile-splash-gate__themes,
+  .ik-crimson-tile-splash-gate__footer {
+    box-shadow: 4px 4px 0 var(--ik-shadow);
+  }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .ik-crimson-tile-splash-gate__gem { animation: none; }
+  .ik-crimson-tile-splash-gate__swatch { transition: none; }
+  .ik-crimson-tile-splash-gate__copy:active,
+  .ik-crimson-tile-splash-gate__door:active { transform: none; }
+}

@@ -1,0 +1,132 @@
+/* Demo backdrop: pastel polka dots, the wall the sign is screwed to. */
+.ik-demo { margin: 0; }
+.ik-demo__stage {
+  min-height: 100vh;
+  display: grid;
+  place-items: center;
+  box-sizing: border-box;
+  padding: clamp(12px, 4vw, 32px);
+  background-color: #efe4fb;
+  background-image:
+    radial-gradient(#ffc9da 3px, transparent 3.5px),
+    radial-gradient(#cbe7ff 3px, transparent 3.5px);
+  background-size: 36px 36px;
+  background-position: 0 0, 18px 18px;
+}
+
+/* Component */
+.ik-under-construction-status-checklist {
+  --ik-font: "Trebuchet MS", "Lucida Grande", Verdana, sans-serif;
+  --ik-heading-font: "Comic Sans MS", "Comic Neue", "Chalkboard SE", cursive;
+  --ik-ink: #3b2a4d;
+  --ik-paper: #fffaf2;
+  --ik-border: #3b2a4d;
+  --ik-tape-a: #fff07a;
+  --ik-tape-b: #ffc9da;
+  --ik-meter-bg: #efe4fb;
+  --ik-meter-fill: #8fe3a7;
+  --ik-radius: 14px;
+  --ik-tape-speed: 5s;
+  box-sizing: border-box;
+  width: min(560px, 100%);
+  overflow: hidden;
+  font-family: var(--ik-font);
+  font-size: 15px;
+  line-height: 1.5;
+  color: var(--ik-ink);
+  background: var(--ik-paper);
+  border: 3px solid var(--ik-border);
+  border-radius: var(--ik-radius);
+  box-shadow: 6px 6px 0 var(--ik-border);
+}
+.ik-under-construction-status-checklist *,
+.ik-under-construction-status-checklist *::before { box-sizing: border-box; }
+.ik-under-construction-status-checklist__tape {
+  height: 22px;
+  border-bottom: 3px solid var(--ik-border);
+  background: repeating-linear-gradient(-45deg, var(--ik-tape-a) 0 14px, var(--ik-tape-b) 14px 28px);
+  background-size: 40px 22px;
+  animation: ik-under-construction-status-checklist-tape var(--ik-tape-speed) linear infinite;
+}
+.ik-under-construction-status-checklist__body {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: 8px 16px;
+  padding: 14px 18px 6px;
+}
+.ik-under-construction-status-checklist__mascot { flex: 0 0 auto; width: clamp(64px, 18vw, 88px); height: auto; }
+.ik-under-construction-status-checklist__text { flex: 1 1 220px; min-width: 0; }
+.ik-under-construction-status-checklist__title {
+  margin: 0 0 4px;
+  font-family: var(--ik-heading-font);
+  font-size: clamp(18px, 4.6vw, 22px);
+  line-height: 1.3;
+}
+.ik-under-construction-status-checklist__badge {
+  display: inline-block;
+  padding: 0 8px;
+  font-size: 0.82em;
+  text-transform: uppercase;
+  letter-spacing: 1px;
+  background: var(--ik-tape-a);
+  border: 2px solid var(--ik-border);
+  border-radius: 6px;
+}
+.ik-under-construction-status-checklist__note { margin: 0; }
+.ik-under-construction-status-checklist__meter {
+  height: 18px;
+  margin: 8px 18px 4px;
+  background: var(--ik-meter-bg);
+  border: 2px solid var(--ik-border);
+  border-radius: 99px;
+  overflow: hidden;
+}
+.ik-under-construction-status-checklist__fill {
+  display: block;
+  height: 100%;
+  width: 0;
+  background: repeating-linear-gradient(90deg, var(--ik-meter-fill) 0 10px, var(--ik-paper) 10px 12px);
+  border-right: 2px solid var(--ik-border);
+  transition: width 1.2s ease-out;
+}
+.ik-under-construction-status-checklist__count { margin: 0 18px 6px; font-size: 14px; }
+.ik-under-construction-status-checklist__list {
+  list-style: none;
+  margin: 0 18px 10px;
+  padding: 8px 12px;
+  border: 2px dashed var(--ik-border);
+  border-radius: 10px;
+}
+.ik-under-construction-status-checklist__item::before { content: "\2610  "; }
+.ik-under-construction-status-checklist__item[data-ik-done="true"]::before { content: "\2611  "; }
+.ik-under-construction-status-checklist__item[data-ik-done="true"] { text-decoration: line-through; }
+.ik-under-construction-status-checklist__item em { font-size: 13px; }
+.ik-under-construction-status-checklist__toggle {
+  margin: 0 18px 16px;
+  padding: 5px 14px;
+  font: inherit;
+  font-weight: bold;
+  color: var(--ik-ink);
+  cursor: pointer;
+  background: var(--ik-tape-a);
+  border: 2px solid var(--ik-border);
+  border-radius: 99px;
+  box-shadow: 2px 2px 0 var(--ik-border);
+}
+.ik-under-construction-status-checklist__toggle:active { transform: translate(2px, 2px); box-shadow: none; }
+.ik-under-construction-status-checklist__toggle[aria-pressed="true"] { background: var(--ik-meter-fill); }
+.ik-under-construction-status-checklist__toggle:focus-visible {
+  outline: 3px dashed var(--ik-ink);
+  outline-offset: 3px;
+}
+
+@keyframes ik-under-construction-status-checklist-tape {
+  from { background-position: 0 0; }
+  to { background-position: 40px 0; }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .ik-under-construction-status-checklist__tape { animation: none; }
+  .ik-under-construction-status-checklist__fill { transition: none; }
+}

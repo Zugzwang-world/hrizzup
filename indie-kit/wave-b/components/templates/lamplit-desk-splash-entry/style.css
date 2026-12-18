@@ -1,0 +1,271 @@
+/* demo backdrop only */
+.ik-demo {
+  margin: 0;
+  background: #0e0b20;
+}
+.ik-demo__stage {
+  min-height: 100vh;
+  box-sizing: border-box;
+  padding: clamp(0.5rem, 2vw, 1.25rem);
+  background-color: #0e0b20;
+  background-image:
+    radial-gradient(circle at 20% 30%, rgba(255, 240, 200, 0.35) 0 1px, transparent 2px),
+    radial-gradient(circle at 70% 80%, rgba(255, 240, 200, 0.25) 0 1px, transparent 2px);
+  background-size: 46px 46px, 71px 71px;
+}
+
+/* the page shell */
+.ik-lamplit-desk-splash-entry {
+  --ik-wall: #2b2452;
+  --ik-night: #15112c;
+  --ik-wood: #8b5a35;
+  --ik-lamp: #ffcf6e;
+  --ik-screen: #8dffc0;
+  --ik-paper: #f2e5c6;
+  --ik-accent: #ff8fb1;
+  --ik-ink: #f6ecd6;
+  --ik-muted: #cfc4ee;
+  --ik-font: "Trebuchet MS", Verdana, sans-serif;
+  --ik-font-hand: "Comic Sans MS", "Comic Neue", "Chalkboard SE", cursive;
+  --ik-speed: 1s;
+
+  box-sizing: border-box;
+  width: 100%;
+  max-width: 760px;
+  margin: 0 auto;
+  padding: clamp(0.75rem, 3vw, 1.25rem) clamp(0.5rem, 3vw, 1.5rem);
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  gap: 0.6rem;
+  text-align: center;
+  color: var(--ik-ink);
+  font-family: var(--ik-font);
+  background:
+    radial-gradient(ellipse at 50% 55%, color-mix(in srgb, var(--ik-lamp) 12%, transparent), transparent 65%),
+    var(--ik-night);
+  border: 2px solid color-mix(in srgb, var(--ik-wall) 70%, var(--ik-ink));
+}
+.ik-lamplit-desk-splash-entry *,
+.ik-lamplit-desk-splash-entry *::before,
+.ik-lamplit-desk-splash-entry *::after { box-sizing: border-box; }
+
+/* sign */
+.ik-lamplit-desk-splash-entry__sign { line-height: 1.15; }
+.ik-lamplit-desk-splash-entry__name {
+  margin: 0;
+  font-family: var(--ik-font-hand);
+  font-size: clamp(1.6rem, 6vw, 2.3rem);
+  font-weight: bold;
+  letter-spacing: 0.04em;
+  color: var(--ik-lamp);
+  text-shadow: 2px 2px 0 color-mix(in srgb, var(--ik-accent) 60%, var(--ik-night)), 0 0 12px color-mix(in srgb, var(--ik-lamp) 45%, transparent);
+}
+.ik-lamplit-desk-splash-entry__tagline {
+  margin: 0.2rem 0 0;
+  font-size: 0.85rem;
+  color: var(--ik-muted);
+}
+
+/* the drawing is the door */
+.ik-lamplit-desk-splash-entry__scene {
+  display: block;
+  width: min(100%, 560px);
+  border: 5px solid var(--ik-wood);
+  outline: 2px solid color-mix(in srgb, var(--ik-wood) 50%, var(--ik-night));
+  box-shadow: 6px 6px 0 color-mix(in srgb, var(--ik-wall) 80%, var(--ik-night));
+  transition: transform calc(var(--ik-speed) * 0.2) ease, filter calc(var(--ik-speed) * 0.2) ease;
+}
+.ik-lamplit-desk-splash-entry__scene svg { display: block; width: 100%; height: auto; }
+.ik-lamplit-desk-splash-entry__scene:hover { transform: translateY(-2px); filter: brightness(1.08); }
+.ik-lamplit-desk-splash-entry__scene:focus-visible,
+.ik-lamplit-desk-splash-entry__door:focus-visible,
+.ik-lamplit-desk-splash-entry__btn:focus-visible {
+  outline: 3px dashed var(--ik-lamp);
+  outline-offset: 4px;
+}
+
+.ik-lamplit-desk-splash-entry__wall { fill: var(--ik-wall); }
+.ik-lamplit-desk-splash-entry__stripe { fill: color-mix(in srgb, var(--ik-wall) 65%, var(--ik-accent)); }
+.ik-lamplit-desk-splash-entry__frame { fill: var(--ik-wood); }
+.ik-lamplit-desk-splash-entry__sky { fill: var(--ik-night); }
+.ik-lamplit-desk-splash-entry__moon,
+.ik-lamplit-desk-splash-entry__star { fill: var(--ik-paper); }
+.ik-lamplit-desk-splash-entry__rain rect { fill: color-mix(in srgb, var(--ik-muted) 75%, transparent); }
+.ik-lamplit-desk-splash-entry__rain {
+  animation: ik-lamplit-desk-splash-entry-rain calc(var(--ik-speed) * 0.9) linear infinite;
+}
+.ik-lamplit-desk-splash-entry__clock { fill: var(--ik-wood); }
+.ik-lamplit-desk-splash-entry__clockface { fill: var(--ik-paper); }
+.ik-lamplit-desk-splash-entry__hand {
+  stroke: var(--ik-night);
+  stroke-width: 2;
+  stroke-linecap: square;
+  transform-box: view-box;
+  transform-origin: 150px 36px;
+}
+.ik-lamplit-desk-splash-entry__cork { fill: color-mix(in srgb, var(--ik-wood) 62%, var(--ik-lamp)); }
+.ik-lamplit-desk-splash-entry__note { fill: var(--ik-paper); }
+.ik-lamplit-desk-splash-entry__note--pink { fill: var(--ik-accent); }
+.ik-lamplit-desk-splash-entry__ink { fill: color-mix(in srgb, var(--ik-night) 65%, transparent); }
+.ik-lamplit-desk-splash-entry__pin { fill: var(--ik-accent); stroke: var(--ik-night); stroke-width: 0.5; }
+.ik-lamplit-desk-splash-entry__glow {
+  fill: var(--ik-lamp);
+  opacity: 0.3;
+  mix-blend-mode: screen;
+  transition: opacity calc(var(--ik-speed) * 0.4) ease;
+  animation: ik-lamplit-desk-splash-entry-hum calc(var(--ik-speed) * 4) ease-in-out infinite alternate;
+}
+.ik-lamplit-desk-splash-entry__floor { fill: color-mix(in srgb, var(--ik-night) 78%, var(--ik-wood)); }
+.ik-lamplit-desk-splash-entry__desk { fill: var(--ik-wood); }
+.ik-lamplit-desk-splash-entry__deskedge { fill: color-mix(in srgb, var(--ik-wood) 55%, var(--ik-night)); }
+.ik-lamplit-desk-splash-entry__book { fill: var(--ik-accent); }
+.ik-lamplit-desk-splash-entry__book--b { fill: color-mix(in srgb, var(--ik-screen) 60%, var(--ik-night)); }
+.ik-lamplit-desk-splash-entry__book--c { fill: var(--ik-paper); }
+.ik-lamplit-desk-splash-entry__cat { fill: var(--ik-night); }
+.ik-lamplit-desk-splash-entry__catshine { fill: var(--ik-muted); }
+.ik-lamplit-desk-splash-entry__tail {
+  transform-box: view-box;
+  transform-origin: 98px 138px;
+  animation: ik-lamplit-desk-splash-entry-swish calc(var(--ik-speed) * 3) ease-in-out infinite alternate;
+}
+.ik-lamplit-desk-splash-entry__zzz {
+  fill: var(--ik-muted);
+  font-family: var(--ik-font-hand);
+  font-size: 10px;
+  animation: ik-lamplit-desk-splash-entry-drift calc(var(--ik-speed) * 3) ease-in infinite;
+}
+.ik-lamplit-desk-splash-entry__case { fill: color-mix(in srgb, var(--ik-paper) 82%, var(--ik-night)); }
+.ik-lamplit-desk-splash-entry__screen { fill: color-mix(in srgb, var(--ik-night) 85%, var(--ik-screen)); }
+.ik-lamplit-desk-splash-entry__text,
+.ik-lamplit-desk-splash-entry__led { fill: var(--ik-screen); }
+.ik-lamplit-desk-splash-entry__cursor {
+  fill: var(--ik-screen);
+  animation: ik-lamplit-desk-splash-entry-blink var(--ik-speed) steps(1, end) infinite;
+}
+.ik-lamplit-desk-splash-entry__steam rect { fill: color-mix(in srgb, var(--ik-paper) 60%, transparent); }
+.ik-lamplit-desk-splash-entry__steam {
+  animation: ik-lamplit-desk-splash-entry-steam calc(var(--ik-speed) * 2.4) ease-out infinite;
+}
+.ik-lamplit-desk-splash-entry__mug { fill: var(--ik-accent); }
+.ik-lamplit-desk-splash-entry__lampbody { fill: color-mix(in srgb, var(--ik-accent) 45%, var(--ik-night)); }
+.ik-lamplit-desk-splash-entry__bulb { fill: var(--ik-lamp); transition: fill calc(var(--ik-speed) * 0.4) ease; }
+.ik-lamplit-desk-splash-entry__leaf { fill: color-mix(in srgb, var(--ik-screen) 50%, var(--ik-night)); }
+.ik-lamplit-desk-splash-entry__pot { fill: color-mix(in srgb, var(--ik-wood) 70%, var(--ik-accent)); }
+.ik-lamplit-desk-splash-entry__dim {
+  fill: var(--ik-night);
+  opacity: 0;
+  pointer-events: none;
+  transition: opacity calc(var(--ik-speed) * 0.4) ease;
+}
+
+/* lamp switched off */
+.ik-lamplit-desk-splash-entry.is-dark .ik-lamplit-desk-splash-entry__glow { opacity: 0; animation: none; }
+.ik-lamplit-desk-splash-entry.is-dark .ik-lamplit-desk-splash-entry__dim { opacity: 0.45; }
+.ik-lamplit-desk-splash-entry.is-dark .ik-lamplit-desk-splash-entry__bulb { fill: var(--ik-wall); }
+
+/* enter line */
+.ik-lamplit-desk-splash-entry__enter { margin: 0.2rem 0 0; line-height: 1.5; }
+.ik-lamplit-desk-splash-entry__door {
+  font-family: var(--ik-font-hand);
+  font-size: 1.15rem;
+  font-weight: bold;
+  color: var(--ik-lamp);
+  text-decoration: underline dotted;
+  text-underline-offset: 4px;
+}
+.ik-lamplit-desk-splash-entry__door:hover { color: var(--ik-accent); }
+.ik-lamplit-desk-splash-entry__hint {
+  display: block;
+  font-size: 0.8rem;
+  color: var(--ik-muted);
+}
+
+/* controls */
+.ik-lamplit-desk-splash-entry__controls {
+  display: flex;
+  flex-wrap: wrap;
+  justify-content: center;
+  gap: 0.6rem;
+}
+.ik-lamplit-desk-splash-entry__btn {
+  font: inherit;
+  font-size: 0.85rem;
+  padding: 0.35rem 0.8rem;
+  color: var(--ik-ink);
+  background: var(--ik-wall);
+  border: 2px solid var(--ik-paper);
+  box-shadow: 3px 3px 0 var(--ik-accent);
+  cursor: pointer;
+}
+.ik-lamplit-desk-splash-entry__btn:hover { background: color-mix(in srgb, var(--ik-wall) 80%, var(--ik-ink)); }
+.ik-lamplit-desk-splash-entry__btn:active { transform: translate(2px, 2px); box-shadow: 1px 1px 0 var(--ik-accent); }
+.ik-lamplit-desk-splash-entry__btn[aria-pressed="true"] {
+  color: var(--ik-night);
+  background: var(--ik-lamp);
+}
+
+/* room status */
+.ik-lamplit-desk-splash-entry__status {
+  margin: 0;
+  display: flex;
+  flex-wrap: wrap;
+  justify-content: center;
+  gap: 0.15rem 0;
+  font-size: 0.8rem;
+  color: var(--ik-muted);
+}
+.ik-lamplit-desk-splash-entry__status span + span::before {
+  content: "\2022";
+  margin: 0 0.5rem;
+  color: var(--ik-accent);
+}
+.ik-lamplit-desk-splash-entry__status b { color: var(--ik-screen); font-weight: normal; }
+
+/* credit */
+.ik-lamplit-desk-splash-entry__credit {
+  max-width: 34rem;
+  font-size: 0.75rem;
+  color: var(--ik-muted);
+  border-top: 1px dashed color-mix(in srgb, var(--ik-muted) 50%, transparent);
+  padding-top: 0.4rem;
+}
+
+@keyframes ik-lamplit-desk-splash-entry-rain {
+  from { transform: translateY(0); opacity: 1; }
+  to { transform: translateY(20px); opacity: 0.1; }
+}
+@keyframes ik-lamplit-desk-splash-entry-hum {
+  from { opacity: 0.26; }
+  to { opacity: 0.34; }
+}
+@keyframes ik-lamplit-desk-splash-entry-swish {
+  from { transform: rotate(-6deg); }
+  to { transform: rotate(8deg); }
+}
+@keyframes ik-lamplit-desk-splash-entry-drift {
+  from { transform: translate(0, 0); opacity: 0; }
+  30% { opacity: 1; }
+  to { transform: translate(6px, -12px); opacity: 0; }
+}
+@keyframes ik-lamplit-desk-splash-entry-blink {
+  50% { opacity: 0; }
+}
+@keyframes ik-lamplit-desk-splash-entry-steam {
+  from { transform: translateY(0); opacity: 0.9; }
+  to { transform: translateY(-8px); opacity: 0; }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .ik-lamplit-desk-splash-entry__rain,
+  .ik-lamplit-desk-splash-entry__glow,
+  .ik-lamplit-desk-splash-entry__tail,
+  .ik-lamplit-desk-splash-entry__zzz,
+  .ik-lamplit-desk-splash-entry__cursor,
+  .ik-lamplit-desk-splash-entry__steam { animation: none; }
+  .ik-lamplit-desk-splash-entry__scene,
+  .ik-lamplit-desk-splash-entry__glow,
+  .ik-lamplit-desk-splash-entry__dim,
+  .ik-lamplit-desk-splash-entry__bulb { transition: none; }
+  .ik-lamplit-desk-splash-entry__scene:hover { transform: none; }
+}

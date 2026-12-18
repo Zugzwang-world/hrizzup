@@ -1,0 +1,134 @@
+/* Demo backdrop: a porch floor of planks */
+.ik-demo {
+  margin: 0;
+  background: #6e4a2e;
+}
+.ik-demo__stage {
+  min-height: 100vh;
+  box-sizing: border-box;
+  display: grid;
+  place-items: center;
+  padding: 24px 12px;
+  background:
+    repeating-linear-gradient(180deg, #7a5233 0 46px, #4f331d 46px 49px),
+    #6e4a2e;
+}
+
+.ik-access-ratings-doormat {
+  --ik-coir: #c79a5b;
+  --ik-coir-dark: #9b6f37;
+  --ik-binding: #3b2414;
+  --ik-label: #fff6e3;
+  --ik-ink: #2b1a0c;
+  --ik-pip-on: #c2410c;
+  --ik-pip-off: #e9d6b4;
+  --ik-stencil: #3b2414;
+  --ik-font-head: Impact, "Arial Narrow Bold", sans-serif;
+  --ik-font-body: "Trebuchet MS", Verdana, sans-serif;
+  --ik-mat-width: 38rem;
+  box-sizing: border-box;
+  width: min(100%, var(--ik-mat-width));
+  padding: 14px 0;
+  color: var(--ik-ink);
+  font-family: var(--ik-font-body);
+  /* fringe along the top and bottom edges */
+  background:
+    repeating-linear-gradient(90deg, var(--ik-coir-dark) 0 3px, transparent 3px 6px) top / 100% 14px no-repeat,
+    repeating-linear-gradient(90deg, var(--ik-coir-dark) 0 3px, transparent 3px 6px) bottom / 100% 14px no-repeat;
+}
+.ik-access-ratings-doormat *,
+.ik-access-ratings-doormat *::before,
+.ik-access-ratings-doormat *::after {
+  box-sizing: border-box;
+}
+.ik-access-ratings-doormat__mat {
+  padding: clamp(12px, 3vw, 22px);
+  border: 8px solid var(--ik-binding);
+  outline: 2px dashed var(--ik-coir);
+  outline-offset: -14px;
+  box-shadow: 0 10px 0 -2px rgba(0, 0, 0, 0.35);
+  /* woven coir: two crossing weaves over a base */
+  background:
+    repeating-linear-gradient(0deg, transparent 0 4px, rgba(59, 36, 20, 0.22) 4px 6px),
+    repeating-linear-gradient(90deg, transparent 0 4px, rgba(255, 255, 255, 0.12) 4px 6px),
+    var(--ik-coir);
+}
+.ik-access-ratings-doormat__title {
+  margin: 4px 0 12px;
+  text-align: center;
+  font-family: var(--ik-font-head);
+  font-weight: normal;
+  font-size: clamp(1.4rem, 5.5vw, 2.3rem);
+  letter-spacing: 0.08em;
+  text-transform: uppercase;
+  line-height: 1.05;
+  color: var(--ik-stencil);
+}
+.ik-access-ratings-doormat__label {
+  padding: clamp(10px, 2.5vw, 16px);
+  background: var(--ik-label);
+  border: 2px solid var(--ik-binding);
+  box-shadow: 3px 3px 0 var(--ik-binding);
+  transform: rotate(-0.6deg);
+}
+.ik-access-ratings-doormat__intro {
+  margin: 0 0 10px;
+  font-style: italic;
+}
+.ik-access-ratings-doormat__list {
+  list-style: none;
+  margin: 0;
+  padding: 0;
+}
+.ik-access-ratings-doormat__row {
+  display: grid;
+  grid-template-columns: minmax(0, 1fr) auto;
+  gap: 2px 10px;
+  align-items: center;
+  padding: 7px 0;
+  border-bottom: 2px dashed var(--ik-pip-off);
+}
+.ik-access-ratings-doormat__name {
+  font-weight: bold;
+  text-transform: uppercase;
+  letter-spacing: 0.06em;
+  font-size: 0.85rem;
+}
+.ik-access-ratings-doormat__pips {
+  display: inline-flex;
+  gap: 4px;
+}
+.ik-access-ratings-doormat__pips i {
+  width: 14px;
+  height: 14px;
+  border: 2px solid var(--ik-binding);
+  background: var(--ik-pip-off);
+  transform: rotate(45deg);
+}
+.ik-access-ratings-doormat__pips i.is-on {
+  background: var(--ik-pip-on);
+}
+.ik-access-ratings-doormat__note {
+  grid-column: 1 / -1;
+  font-size: 0.9rem;
+}
+.ik-access-ratings-doormat__verdict {
+  margin: 10px 0 4px;
+}
+.ik-access-ratings-doormat__small {
+  margin: 0;
+  font-size: 0.8rem;
+}
+.ik-access-ratings-doormat__sr {
+  position: absolute;
+  width: 1px;
+  height: 1px;
+  overflow: hidden;
+  clip: rect(0 0 0 0);
+  clip-path: inset(50%);
+  white-space: nowrap;
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .ik-access-ratings-doormat__label { transform: none; }
+}

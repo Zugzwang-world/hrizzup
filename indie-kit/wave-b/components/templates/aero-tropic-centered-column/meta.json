@@ -1,0 +1,47 @@
+{
+  "id": "templates/aero-tropic-centered-column",
+  "name": "Aero tropic centred column (home page)",
+  "category": "templates",
+  "pattern": "home-page-template",
+  "summary": "Glossy Y2K beach home page in one centred column: swaying palm and logo, bio, social pills, tide log, guestbook and a pokeable mascot.",
+  "tags": ["homepage", "y2k", "aero", "tropical", "single-column", "artist", "mascot", "updates"],
+  "aesthetics": ["y2k", "glossy", "kawaii", "2000s"],
+  "provenance": "observed",
+  "sources": [
+    {
+      "site": "knoxstation.neocities.org",
+      "url": "https://knoxstation.neocities.org",
+      "note": "Borrows the page's top-to-bottom order (beach picture, logo, welcome with a pet-page link, artist bio, divider, social links, update log, guestbook under a decoration label, mascot joke at the bottom) and its cheerful Y2K/Aero mood."
+    }
+  ],
+  "tokens": {
+    "--ik-sky-top": "top of the sky gradient",
+    "--ik-sky-bottom": "pale horizon of the sky gradient",
+    "--ik-sea": "aqua used for glossy halves, bubbles and dividers",
+    "--ik-glass": "translucent panel fill",
+    "--ik-glass-edge": "white highlight, panel edges and logo fill",
+    "--ik-ink": "main text and outline colour",
+    "--ik-link": "link and label colour",
+    "--ik-accent": "lime for fronds, chips, the guestbook button and NEW tags",
+    "--ik-accent-ink": "text on the lime accent",
+    "--ik-warm": "palm trunk, coconuts and the mascot's tongue",
+    "--ik-font-body": "body text font",
+    "--ik-font-display": "logo and heading font",
+    "--ik-radius": "panel corner radius",
+    "--ik-sway-time": "how long one palm sway takes"
+  },
+  "slots": [
+    "header: palm picture, site name, tagline, tune button",
+    "welcome line with a link to a pet page",
+    "intro: avatar, heading, bio paragraphs, things-I-make chips",
+    "outro line with bubble divider",
+    "social links",
+    "update log entries (dated)",
+    "decoration: guestbook button and stickers",
+    "mascot footer: mascot, speech lines, sign-off",
+    "tune tempo (data-ik-tempo) and volume (data-ik-volume)"
+  ],
+  "js": true,
+  "motion": "css",
+  "a11y": "Real buttons and links with visible focus; the tune and mascot are toggle buttons with aria-pressed, the mascot's line is announced politely; reduced motion stops the sway, bubbles and wiggle, and sound only plays after a click."
+}

@@ -1,0 +1,33 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>CRT overlay with a dial</title>
+<link rel="stylesheet" href="style.css">
+</head>
+<body class="ik-demo">
+<main class="ik-demo__stage">
+<!-- ik:start -->
+<div class="ik-crt-overlay-dial" data-ik-strength="55">
+  <div class="ik-crt-overlay-dial__screen">
+    <div class="ik-crt-overlay-dial__content">
+      <h2 class="ik-crt-overlay-dial__heading">夜の記録 · night notes</h2>
+      <p>02:14. the radiator ticks like a slow clock. finished the moth drawing, started a worse one. the rain has been going since tea and honestly i hope it never stops.</p>
+      <p class="ik-crt-overlay-dial__aside">this screen is wearing homemade scanlines. turn the dial if they bother your eyes.</p>
+    </div>
+    <span class="ik-crt-overlay-dial__roll" aria-hidden="true"></span>
+  </div>
+  <div class="ik-crt-overlay-dial__controls">
+    <button type="button" class="ik-crt-overlay-dial__power" aria-pressed="true">CRT: on</button>
+    <label class="ik-crt-overlay-dial__dial">strength
+      <input type="range" min="0" max="100" step="5" value="55">
+    </label>
+    <output class="ik-crt-overlay-dial__value">55%</output>
+  </div>
+</div>
+<!-- ik:end -->
+</main>
+<script src="script.js"></script>
+</body>
+</html>

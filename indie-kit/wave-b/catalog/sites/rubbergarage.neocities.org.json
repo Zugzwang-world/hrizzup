@@ -1,0 +1,22 @@
+{
+  "site": "rubbergarage.neocities.org",
+  "url": "https://rubbergarage.neocities.org",
+  "title": "rubbergarage",
+  "fetched": ["https://rubbergarage.neocities.org"],
+  "summary": "An illustrator's handmade home page stacked top to bottom: a big text-character banner with the site name, a run of casual dated updates with photos, a short link list with little animated bullets, a strip of friends' buttons, a strip of stamps and a one-line footer.",
+  "aesthetics": ["handmade", "zine", "web1"],
+  "palette": [],
+  "fonts": [],
+  "layout": "A single vertical stack of sections over a tiled background image; column widths and colours could not be read from the text-only fetch.",
+  "elements": [
+    {"pattern": "tile-patterns-set", "category": "backgrounds", "where": "whole page", "desc": "A background image fills the page behind everything; its actual pattern could not be seen."},
+    {"pattern": "ascii-art-banner", "category": "text-effects", "where": "top", "desc": "A large banner spelling the site name in typed characters, with a small heading under it calling this the official site."},
+    {"pattern": "changelog-update-log", "category": "content", "where": "below the banner", "desc": "Short dated posts, newest first, written casually and self-mockingly about gear, an expo trip, printing zines and drawings, and a visitor; some dates leave the day as question marks, and one post links to a new inspiration page."},
+    {"pattern": "photo-frames-set", "category": "decorations", "where": "inside the updates", "desc": "Photos and screenshots dropped between the posts to show the things being talked about."},
+    {"pattern": "icon-button-nav", "category": "navigation", "where": "after the updates", "desc": "Four text links to the drawings, about, links-and-credits and guestbook pages, each led by a tiny animated pixel bullet; the guestbook lives on an outside service."},
+    {"pattern": "button-wall-88x31", "category": "social", "where": "near the bottom", "desc": "A row of small static and animated buttons linking to friends' personal sites, each credited in its alt text."},
+    {"pattern": "stamp-collection-wall", "category": "content", "where": "bottom", "desc": "A strip of small stamps and stickers collected from around the small web."},
+    {"pattern": "footer-link-bar", "category": "navigation", "where": "very bottom", "desc": "One line giving the site's running years and name."}
+  ],
+  "notable": "Text-only fetch: no CSS was readable, so palette, fonts and widths are left empty rather than guessed. The charm is in the loose, diary-like voice (unknown days written as question marks) and the community feel of the button and stamp strips."
+}

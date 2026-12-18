@@ -1,0 +1,30 @@
+{
+  "id": "content/access-ratings-doormat",
+  "name": "Accessibility ratings doormat",
+  "category": "content",
+  "pattern": "notice-warning-boxes",
+  "summary": "A woven coir doormat with a pinned label that rates a site's colour, flashing, keyboard, screen-reader and sound access before you enter.",
+  "tags": ["warning", "accessibility", "ratings", "splash", "content-note", "doormat"],
+  "aesthetics": ["handmade", "cottagecore"],
+  "provenance": "observed",
+  "sources": [
+    {"site": "heart143.neocities.org", "url": "https://heart143.neocities.org", "note": "The entrance page lists honest accessibility ratings (design intensity, keyboard, screen readers, JavaScript) before visitors go in."}
+  ],
+  "tokens": {
+    "--ik-coir": "mat weave base colour",
+    "--ik-coir-dark": "fringe colour",
+    "--ik-binding": "mat binding, label border and pip outlines",
+    "--ik-label": "label card colour",
+    "--ik-ink": "label text colour",
+    "--ik-pip-on": "filled rating pip",
+    "--ik-pip-off": "empty rating pip and row dividers",
+    "--ik-stencil": "stencilled heading colour",
+    "--ik-font-head": "heading font",
+    "--ik-font-body": "label font",
+    "--ik-mat-width": "widest the mat grows"
+  },
+  "slots": ["heading", "intro line", "rating rows (name, pips, spoken score, note)", "content verdict", "small print"],
+  "js": false,
+  "motion": "none",
+  "a11y": "Plain list with headings; pips are hidden from screen readers and replaced with spoken scores; nothing moves, and reduced motion even straightens the tilted label."
+}

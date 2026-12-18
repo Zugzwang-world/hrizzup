@@ -1,0 +1,86 @@
+/* Demo backdrop: a faint graph-paper desk */
+.ik-demo {
+  margin: 0;
+  background-color: #f3f1ea;
+  background-image:
+    linear-gradient(#e2ded2 1px, transparent 1px),
+    linear-gradient(90deg, #e2ded2 1px, transparent 1px);
+  background-size: 22px 22px;
+}
+
+.ik-demo__stage {
+  min-height: 100vh;
+  box-sizing: border-box;
+  display: grid;
+  place-items: center;
+  padding: 1.5rem 1rem;
+}
+
+.ik-best-viewed-screen-check {
+  --ik-plate: #c9c4b8;
+  --ik-plate-light: #f4f1ea;
+  --ik-plate-dark: #6f6a60;
+  --ik-ink: #1c1a17;
+  --ik-lcd-bg: #18241a;
+  --ik-lcd-ink: #a8f07e;
+  --ik-verdict-ok: #a8f07e;
+  --ik-verdict-meh: #ffd27a;
+  --ik-font: Georgia, serif;
+  --ik-mono: "Courier New", Courier, monospace;
+  --ik-size: clamp(1rem, 0.85rem + 0.7vw, 1.3rem);
+
+  box-sizing: border-box;
+  width: min(100%, 31rem);
+  margin: 0;
+  padding: 0.85rem 1rem 0.9rem;
+  background: var(--ik-plate);
+  color: var(--ik-ink);
+  font-family: var(--ik-font);
+  font-size: var(--ik-size);
+  text-align: center;
+  border: 3px solid;
+  border-color: var(--ik-plate-light) var(--ik-plate-dark) var(--ik-plate-dark) var(--ik-plate-light);
+  box-shadow: 4px 4px 0 var(--ik-plate-dark);
+}
+
+.ik-best-viewed-screen-check * { box-sizing: border-box; }
+
+.ik-best-viewed-screen-check__label {
+  margin: 0;
+  font-style: italic;
+}
+
+.ik-best-viewed-screen-check__target {
+  margin: 0.1rem 0 0.55rem;
+  font-family: var(--ik-mono);
+  font-size: 2.1em;
+  font-weight: bold;
+  letter-spacing: 0.04em;
+  line-height: 1.1;
+  text-shadow: 2px 2px 0 var(--ik-plate-light);
+}
+
+.ik-best-viewed-screen-check__lcd {
+  padding: 0.5rem 0.7rem;
+  background: var(--ik-lcd-bg);
+  color: var(--ik-lcd-ink);
+  font-family: var(--ik-mono);
+  font-size: 0.9em;
+  text-align: left;
+  border: 3px solid;
+  border-color: var(--ik-plate-dark) var(--ik-plate-light) var(--ik-plate-light) var(--ik-plate-dark);
+}
+
+.ik-best-viewed-screen-check__you,
+.ik-best-viewed-screen-check__verdict { margin: 0; }
+
+.ik-best-viewed-screen-check__verdict { color: var(--ik-verdict-ok); }
+
+.ik-best-viewed-screen-check__verdict::before { content: "> "; }
+
+.ik-best-viewed-screen-check--squished .ik-best-viewed-screen-check__verdict { color: var(--ik-verdict-meh); }
+
+.ik-best-viewed-screen-check__small {
+  margin: 0.55rem 0 0;
+  font-size: 0.8em;
+}

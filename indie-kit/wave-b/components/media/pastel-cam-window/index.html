@@ -1,0 +1,63 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Pastel cam window | indie-kit</title>
+<link rel="stylesheet" href="style.css">
+</head>
+<body class="ik-demo">
+<main class="ik-demo__stage">
+<!-- ik:start -->
+<div class="ik-pastel-cam-window" data-ik-theme="day">
+  <section class="ik-pastel-cam-window__win ik-pastel-cam-window__cam">
+    <div class="ik-pastel-cam-window__bar">
+      <h2 class="ik-pastel-cam-window__bar-title"><span aria-hidden="true">▣</span> cam.exe</h2>
+      <span class="ik-pastel-cam-window__bar-btns" aria-hidden="true"><span>_</span><span>□</span><span>×</span></span>
+    </div>
+    <div class="ik-pastel-cam-window__body">
+      <div class="ik-pastel-cam-window__cam-screen">
+        <svg class="ik-pastel-cam-window__cam-scene" viewBox="0 0 320 200" role="img" aria-label="A small lilac ghost with a halo floats in a dark bedroom next to a moonlit window.">
+          <rect class="ik-pastel-cam-window__cam-wall" x="0" y="0" width="320" height="200"/>
+          <path class="ik-pastel-cam-window__cam-stripes" d="M20 0 V160 M60 0 V160 M100 0 V160 M140 0 V160 M180 0 V160 M220 0 V160 M260 0 V160 M300 0 V160"/>
+          <rect class="ik-pastel-cam-window__cam-window" x="214" y="22" width="80" height="66"/>
+          <path class="ik-pastel-cam-window__cam-window-bars" d="M254 22 V88 M214 55 H294"/>
+          <circle class="ik-pastel-cam-window__cam-moon" cx="274" cy="40" r="9"/>
+          <circle class="ik-pastel-cam-window__cam-star" cx="228" cy="36" r="2"/>
+          <circle class="ik-pastel-cam-window__cam-star" cx="240" cy="74" r="2"/>
+          <circle class="ik-pastel-cam-window__cam-star" cx="282" cy="72" r="1.6"/>
+          <rect class="ik-pastel-cam-window__cam-desk" x="0" y="160" width="320" height="40"/>
+          <rect class="ik-pastel-cam-window__cam-mug" x="34" y="140" width="22" height="22"/>
+          <path class="ik-pastel-cam-window__cam-steam" d="M40 134 q-4 -6 0 -12 M50 134 q4 -6 0 -12"/>
+          <g class="ik-pastel-cam-window__cam-ghost">
+            <ellipse class="ik-pastel-cam-window__cam-halo" cx="150" cy="58" rx="22" ry="6"/>
+            <path class="ik-pastel-cam-window__cam-arm" d="M186 116 q 16 -6 22 -24"/>
+            <path class="ik-pastel-cam-window__cam-body" d="M110 150 Q110 70 150 70 Q190 70 190 150 l-10 -10 l-10 10 l-10 -10 l-10 10 l-10 -10 l-10 10 l-10 -10 l-10 10 Z"/>
+            <ellipse class="ik-pastel-cam-window__cam-eye" cx="138" cy="104" rx="4" ry="6"/>
+            <ellipse class="ik-pastel-cam-window__cam-eye" cx="162" cy="104" rx="4" ry="6"/>
+            <circle class="ik-pastel-cam-window__cam-cheek" cx="129" cy="116" r="5"/>
+            <circle class="ik-pastel-cam-window__cam-cheek" cx="171" cy="116" r="5"/>
+            <path class="ik-pastel-cam-window__cam-mouth" d="M144 117 q3 4 6 0 q3 4 6 0"/>
+          </g>
+        </svg>
+        <span class="ik-pastel-cam-window__cam-rec" aria-hidden="true"><span class="ik-pastel-cam-window__cam-dot">●</span> REC</span>
+        <span class="ik-pastel-cam-window__cam-time" data-ik-cam-time>--:--</span>
+        <span class="ik-pastel-cam-window__cam-label" aria-hidden="true">cam 01 · 240p · potato quality</span>
+      </div>
+      <p class="ik-pastel-cam-window__cam-status" data-ik-cam-status aria-live="polite">status: online (barely)</p>
+      <div class="ik-pastel-cam-window__cam-controls">
+        <button class="ik-pastel-cam-window__btn" type="button" data-ik-wave>wave at pip</button>
+        <button class="ik-pastel-cam-window__btn" type="button" data-ik-hi>say hi ♪</button>
+        <label class="ik-pastel-cam-window__cam-vol">vol
+          <input type="range" min="0" max="100" value="40" data-ik-volume>
+          <output data-ik-volume-out>40%</output>
+        </label>
+      </div>
+    </div>
+  </section>
+</div>
+<!-- ik:end -->
+</main>
+<script src="script.js"></script>
+</body>
+</html>

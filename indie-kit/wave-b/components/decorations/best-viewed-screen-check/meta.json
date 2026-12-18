@@ -1,0 +1,30 @@
+{
+  "id": "decorations/best-viewed-screen-check",
+  "name": "Best-viewed note that measures you",
+  "category": "decorations",
+  "pattern": "badge-best-viewed",
+  "summary": "Bevelled best-viewed-at plaque with a little LCD that measures the visitor's window and gives a cheeky verdict.",
+  "tags": ["best-viewed", "resolution", "badge", "screen", "disclaimer", "splash"],
+  "aesthetics": ["web1", "90s", "os-retro"],
+  "provenance": "observed",
+  "sources": [
+    {"site": "compulsivecomputer.net", "url": "https://compulsivecomputer.net", "note": "The entrance page's plain best-viewed note naming the owner's own screen size and browser, and saying phones work too."}
+  ],
+  "tokens": {
+    "--ik-plate": "plaque face colour",
+    "--ik-plate-light": "bevel highlight edge",
+    "--ik-plate-dark": "bevel shadow edge and drop shadow",
+    "--ik-ink": "plaque text colour",
+    "--ik-lcd-bg": "readout background",
+    "--ik-lcd-ink": "readout text colour",
+    "--ik-verdict-ok": "verdict colour when the window is fine",
+    "--ik-verdict-meh": "verdict colour when the window is squished",
+    "--ik-font": "plaque serif font",
+    "--ik-mono": "monospace font for the size and readout",
+    "--ik-size": "overall text size"
+  },
+  "slots": ["label line", "your own screen size (data-ik-width, data-ik-height)", "verdict lines (in script.js)", "small print line"],
+  "js": true,
+  "motion": "none",
+  "a11y": "Plain text throughout; only the verdict line is a polite live region and it speaks only when the verdict changes, not on every resize; nothing moves."
+}

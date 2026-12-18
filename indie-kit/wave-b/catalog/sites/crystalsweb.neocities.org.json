@@ -1,0 +1,31 @@
+{
+  "site": "crystalsweb.neocities.org",
+  "url": "https://crystalsweb.neocities.org",
+  "title": "crystalsweb (Neocities personal site)",
+  "fetched": ["https://crystalsweb.neocities.org"],
+  "summary": "A designer-programmer's long single-page homepage dressed as an old desktop operating system: every section is a named program or file window, running from a greeting viewer through bio, projects, an update log, music, 3D render and photo galleries, a help file, a video-disc tutorial, film picks, a device timeline, GIF downloads and credits. Only page text was readable, so layout and colours are inferred.",
+  "aesthetics": ["os-retro", "90s", "y2k", "pixel"],
+  "palette": ["fuchsia (named colour in a style snippet)", "yellow (named colour)", "lime (named colour)", "darkblue (named colour)"],
+  "fonts": ["a pixel display face", "a pixel serif", "a pixel monospace (all self-hosted on the site; names not reused here)"],
+  "layout": "One long scrolling page of stacked window-style sections, each titled like a program or file name, ending in a credits footer; a note says it is built for larger screens and a prompt invites scrolling down. Columns and sidebars could not be confirmed from the text-only fetch.",
+  "elements": [
+    {"pattern": "window-win9x", "category": "windows", "where": "top", "desc": "An image-viewer program window holding the greeting and a note that the site suits bigger screens."},
+    {"pattern": "new:scroll-down-prompt", "category": "interactions", "where": "below the greeting", "desc": "A small prompt telling visitors to scroll down for more."},
+    {"pattern": "about-me-card", "category": "content", "where": "after the greeting", "desc": "A short introduction of the owner plus a recommended-browser line and a brief bio."},
+    {"pattern": "new:project-showcase-window", "category": "windows", "where": "after the bio", "desc": "Spotlight on a home-made taskbar project for an old OS, with an animated demo, a feature list and a simulated app switcher."},
+    {"pattern": "desktop-os-home", "category": "layouts", "where": "after the taskbar project", "desc": "Preview of a web-based desktop OS project and a demo of skinning the system's look."},
+    {"pattern": "changelog-update-log", "category": "content", "where": "middle", "desc": "Dated update log, newest first, covering roughly a year and a half."},
+    {"pattern": "video-embed-facade", "category": "media", "where": "music section", "desc": "Soundtrack and video players that stay as placeholders until clicked, so nothing third-party loads on its own."},
+    {"pattern": "masonry-gallery", "category": "media", "where": "after music", "desc": "Gallery of glossy 3D product renders with captions, then a photo and object gallery."},
+    {"pattern": "sidebar-link-boxes", "category": "navigation", "where": "after the galleries", "desc": "Recommended sites plus support and credit notes."},
+    {"pattern": "accordion-details", "category": "widgets", "where": "help-file section", "desc": "A help-file styled section whose topics (old-OS programming, CSS selection styling, privacy-friendly embeds) open with buttons."},
+    {"pattern": "stats-table-retro", "category": "content", "where": "tutorial section", "desc": "A video-to-disc conversion how-to with a two-column table of player pictures."},
+    {"pattern": "favourites-media-shelf", "category": "content", "where": "after the tutorial", "desc": "Film and TV recommendations with a note on an old paranormal CD-ROM."},
+    {"pattern": "new:device-timeline-grid", "category": "content", "where": "video-file section", "desc": "A grid timeline of portable disc players by year."},
+    {"pattern": "new:gif-download-shelf", "category": "media", "where": "near the end", "desc": "A shelf of small animated GIFs offered for download."},
+    {"pattern": "credits-list", "category": "content", "where": "footer", "desc": "Credits for fonts and cursors and a request to credit the artist when reposting."},
+    {"pattern": "cursor-custom-set", "category": "interactions", "where": "external links", "desc": "Special cursors appear when hovering links that leave the site."},
+    {"pattern": "scrollbar-styles-set", "category": "forms", "where": "whole page", "desc": "Replaced, restyled scrollbars and custom text-selection colours."}
+  ],
+  "notable": "Text-only fetch: no layout markup or hex values were visible, only named colours (fuchsia, yellow, lime, dark blue) in one style snippet. The standout idea is naming every section like a program or file (viewer, help file, video file) so the whole long page reads as a tour of an old desktop, with embeds that load only on click."
+}

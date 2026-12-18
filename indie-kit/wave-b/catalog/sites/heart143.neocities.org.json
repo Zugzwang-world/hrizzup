@@ -1,0 +1,20 @@
+{
+  "site": "heart143.neocities.org",
+  "url": "https://heart143.neocities.org",
+  "title": "enter the bloodstream ♥",
+  "fetched": ["https://heart143.neocities.org"],
+  "summary": "The entrance page of a two-person personal site: a short heart-themed welcome line, a block of site facts and webmaster credits, an upfront list of accessibility ratings and content warnings, a contact address, and a theme picker with a preview box. Only the page text could be read, so colours, fonts and exact layout come from the site's own description rather than its styles.",
+  "aesthetics": ["maximalist", "handmade", "web1"],
+  "palette": [],
+  "fonts": [],
+  "layout": "A splash or gateway page that stacks small information blocks before the visitor goes in (exact columns and widths not visible in the text-only fetch); the default theme is described by the site as indulgent, with highly saturated colours and detailed repeating patterns.",
+  "elements": [
+    {"pattern": "splash-enter-page", "category": "layouts", "where": "top of the page", "desc": "A one-line, heart-marked invitation to come inside, acting as the gateway heading."},
+    {"pattern": "new:site-info-card", "category": "content", "where": "below the heading", "desc": "A small facts block naming the site, its web address and the two webmasters who run it."},
+    {"pattern": "notice-warning-boxes", "category": "content", "where": "after the site facts", "desc": "A warning headed list rating the site before entry: how intense the design is, the content rating (mature), how well it resizes, keyboard navigation, screen-reader testing and how much JavaScript it uses."},
+    {"pattern": "contact-links-card", "category": "social", "where": "after the warnings", "desc": "A short contact section giving an email address."},
+    {"pattern": "theme-switcher", "category": "widgets", "where": "near the bottom", "desc": "An accessibility-options section with a theme switcher; a preview box sits dimmed and shows each theme's colours on hover, with a note that the theme may take a moment to load and that a custom-theme option is not finished yet."},
+    {"pattern": "tile-patterns-set", "category": "backgrounds", "where": "whole page (default theme)", "desc": "The default theme is described as using detailed repeating patterns in highly saturated colours."}
+  ],
+  "notable": "Puts accessibility first on the doorstep: the visitor reads honest ratings of the design's intensity, keyboard and screen-reader support and JavaScript use, and can switch to a calmer theme before entering, which is a thoughtful twist on the classic splash page with warnings."
+}

@@ -1,0 +1,207 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Window-stack long scroll home page template</title>
+<link rel="stylesheet" href="style.css">
+</head>
+<body class="ik-demo">
+<main class="ik-demo__stage">
+<!-- ik:start -->
+<div class="ik-os-window-stack-long-scroll">
+  <header class="ik-os-window-stack-long-scroll__menubar">
+    <span class="ik-os-window-stack-long-scroll__logo" aria-hidden="true">&#9670;</span>
+    <strong>TINFOIL LAGOON</strong>
+    <nav class="ik-os-window-stack-long-scroll__menu" aria-label="Sections">
+      <a href="#ikw-about">About</a>
+      <a href="#ikw-updates">Updates</a>
+      <a href="#ikw-renders">Renders</a>
+      <a href="#ikw-help">Help</a>
+      <a href="#ikw-links">Links</a>
+    </nav>
+  </header>
+
+  <section class="ik-os-window-stack-long-scroll__welcome ik-os-window-stack-long-scroll__win" aria-labelledby="ikw-welcome-t">
+    <h2 class="ik-os-window-stack-long-scroll__title" id="ikw-welcome-t"><span>PICVIEW.EXE - hello.bmp</span><span class="ik-os-window-stack-long-scroll__ctl" aria-hidden="true">_ &#9633; &#215;</span></h2>
+    <div class="ik-os-window-stack-long-scroll__body ik-os-window-stack-long-scroll__welcome-body">
+      <svg class="ik-os-window-stack-long-scroll__art" viewBox="0 0 120 90" role="img" aria-label="A pixel lighthouse on a lagoon at night">
+        <rect width="120" height="90" fill="#101a55"/>
+        <circle cx="96" cy="18" r="9" fill="#ffe94a"/>
+        <rect x="6" y="10" width="2" height="2" fill="#fff"/><rect x="30" y="6" width="2" height="2" fill="#fff"/><rect x="70" y="14" width="2" height="2" fill="#fff"/><rect x="50" y="24" width="2" height="2" fill="#9dff3b"/>
+        <polygon points="40,70 46,30 54,30 60,70" fill="#e8e8e8"/>
+        <rect x="42" y="44" width="16" height="6" fill="#d4148f"/><rect x="41" y="58" width="18" height="6" fill="#d4148f"/>
+        <rect x="44" y="22" width="12" height="8" fill="#ffe94a"/><polygon points="43,22 50,15 57,22" fill="#d4148f"/>
+        <polygon points="56,24 118,12 118,34" fill="#ffe94a" opacity=".35"/>
+        <rect y="70" width="120" height="20" fill="#1f3fa8"/>
+        <rect x="10" y="76" width="18" height="2" fill="#9dff3b"/><rect x="66" y="80" width="26" height="2" fill="#9dff3b"/><rect x="34" y="85" width="14" height="2" fill="#fff"/>
+      </svg>
+      <div>
+        <p class="ik-os-window-stack-long-scroll__big">Hi, I'm Ori!</p>
+        <p>Welcome to my little corner of the web, where I keep my pixel icons, desk-toy software and shiny 3D doodles.</p>
+        <p class="ik-os-window-stack-long-scroll__note">This page is happiest on a bigger screen, but it folds up fine on a phone.</p>
+        <a class="ik-os-window-stack-long-scroll__scroll" href="#ikw-about">scroll down <span aria-hidden="true">&#9660;</span></a>
+      </div>
+    </div>
+  </section>
+
+  <section class="ik-os-window-stack-long-scroll__about ik-os-window-stack-long-scroll__win" id="ikw-about" aria-labelledby="ikw-about-t">
+    <h2 class="ik-os-window-stack-long-scroll__title" id="ikw-about-t"><span>NOTEPAD - about_me.txt</span><span class="ik-os-window-stack-long-scroll__ctl" aria-hidden="true">_ &#9633; &#215;</span></h2>
+    <div class="ik-os-window-stack-long-scroll__body">
+      <p>I'm a hobby programmer and 3D tinkerer who never got over the beige-box era. By day I fix printers; by night I write tiny apps for operating systems nobody uses any more.</p>
+      <p>Best viewed in any browser that lets you turn off tracking. Mine has a cat-shaped bookmark bar.</p>
+      <ul class="ik-os-window-stack-long-scroll__facts">
+        <li><b>Likes:</b> chunky bevels, tide pools, disc players</li>
+        <li><b>Currently:</b> rewriting my clock app in assembly</li>
+      </ul>
+    </div>
+  </section>
+
+  <section class="ik-os-window-stack-long-scroll__project ik-os-window-stack-long-scroll__win" aria-labelledby="ikw-project-t">
+    <h2 class="ik-os-window-stack-long-scroll__title" id="ikw-project-t"><span>DOCKLET.EXE - project spotlight</span><span class="ik-os-window-stack-long-scroll__ctl" aria-hidden="true">_ &#9633; &#215;</span></h2>
+    <div class="ik-os-window-stack-long-scroll__body ik-os-window-stack-long-scroll__project-body">
+      <div class="ik-os-window-stack-long-scroll__switcher" data-ik-apps="Write,Paint,Clock,Tunes">
+        <p class="ik-os-window-stack-long-scroll__screen" aria-live="polite">Active: <b>Write</b></p>
+        <div class="ik-os-window-stack-long-scroll__dock">
+          <button type="button" aria-pressed="true">Write</button>
+          <button type="button" aria-pressed="false">Paint</button>
+          <button type="button" aria-pressed="false">Clock</button>
+          <button type="button" aria-pressed="false">Tunes</button>
+        </div>
+        <button type="button" class="ik-os-window-stack-long-scroll__btn ik-os-window-stack-long-scroll__next">Switch app &#8594;</button>
+      </div>
+      <div>
+        <p><b>Docklet</b> is a taskbar I built for a 16-bit desktop that never had one. Try the switcher on the left.</p>
+        <ul>
+          <li>Runs in 40 KB of memory</li>
+          <li>Remembers your five favourite programs</li>
+          <li>Three skins: Slate, Bubblegum and Pond</li>
+        </ul>
+        <a class="ik-os-window-stack-long-scroll__btn" href="#">Download v0.9</a>
+      </div>
+    </div>
+  </section>
+
+  <section class="ik-os-window-stack-long-scroll__updates ik-os-window-stack-long-scroll__win" id="ikw-updates" aria-labelledby="ikw-updates-t">
+    <h2 class="ik-os-window-stack-long-scroll__title" id="ikw-updates-t"><span>CHANGES.LOG</span><span class="ik-os-window-stack-long-scroll__ctl" aria-hidden="true">_ &#9633; &#215;</span></h2>
+    <div class="ik-os-window-stack-long-scroll__body">
+      <ol class="ik-os-window-stack-long-scroll__log">
+        <li><time datetime="2026-11-30">30 Nov 2026</time> New render: a jelly-bean desk fan.</li>
+        <li><time datetime="2026-09-14">14 Sep 2026</time> Docklet v0.9 is out, with the Pond skin.</li>
+        <li><time datetime="2026-06-02">02 Jun 2026</time> Added the disc-burning guide to the help file.</li>
+        <li><time datetime="2026-02-20">20 Feb 2026</time> Opened the toybox: free little animations.</li>
+        <li><time datetime="2025-12-24">24 Dec 2025</time> Site moved house. Hello again!</li>
+      </ol>
+    </div>
+  </section>
+
+  <section class="ik-os-window-stack-long-scroll__music ik-os-window-stack-long-scroll__win" aria-labelledby="ikw-music-t">
+    <h2 class="ik-os-window-stack-long-scroll__title" id="ikw-music-t"><span>JUKEBOX.EXE - my soundtrack</span><span class="ik-os-window-stack-long-scroll__ctl" aria-hidden="true">_ &#9633; &#215;</span></h2>
+    <div class="ik-os-window-stack-long-scroll__body">
+      <p>I wrote a tiny tune for Docklet's start-up. Nothing plays until you ask.</p>
+      <div class="ik-os-window-stack-long-scroll__facade">
+        <button type="button" class="ik-os-window-stack-long-scroll__btn ik-os-window-stack-long-scroll__load">&#9654; Load player</button>
+        <div class="ik-os-window-stack-long-scroll__player" hidden>
+          <p class="ik-os-window-stack-long-scroll__lcd" aria-live="polite">Ready: "Low Tide Boot"</p>
+          <button type="button" class="ik-os-window-stack-long-scroll__btn ik-os-window-stack-long-scroll__play">Play tune</button>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <section class="ik-os-window-stack-long-scroll__renders ik-os-window-stack-long-scroll__win" id="ikw-renders" aria-labelledby="ikw-renders-t">
+    <h2 class="ik-os-window-stack-long-scroll__title" id="ikw-renders-t"><span>RENDERS - 3D gallery</span><span class="ik-os-window-stack-long-scroll__ctl" aria-hidden="true">_ &#9633; &#215;</span></h2>
+    <div class="ik-os-window-stack-long-scroll__body ik-os-window-stack-long-scroll__grid">
+      <figure><div class="ik-os-window-stack-long-scroll__obj ik-os-window-stack-long-scroll__obj--orb" aria-hidden="true"></div><figcaption>Gumdrop speaker, 2026</figcaption></figure>
+      <figure><div class="ik-os-window-stack-long-scroll__obj ik-os-window-stack-long-scroll__obj--box" aria-hidden="true"></div><figcaption>See-through modem, 2025</figcaption></figure>
+      <figure><div class="ik-os-window-stack-long-scroll__obj ik-os-window-stack-long-scroll__obj--pill" aria-hidden="true"></div><figcaption>Pocket pager concept</figcaption></figure>
+      <figure><div class="ik-os-window-stack-long-scroll__obj ik-os-window-stack-long-scroll__obj--disc" aria-hidden="true"></div><figcaption>Lagoon disc player</figcaption></figure>
+    </div>
+  </section>
+
+  <section class="ik-os-window-stack-long-scroll__help ik-os-window-stack-long-scroll__win" id="ikw-help" aria-labelledby="ikw-help-t">
+    <h2 class="ik-os-window-stack-long-scroll__title" id="ikw-help-t"><span>LAGOON.HLP - help topics</span><span class="ik-os-window-stack-long-scroll__ctl" aria-hidden="true">_ &#9633; &#215;</span></h2>
+    <div class="ik-os-window-stack-long-scroll__body">
+      <div class="ik-os-window-stack-long-scroll__topic">
+        <button type="button" class="ik-os-window-stack-long-scroll__toggle" aria-expanded="false" aria-controls="ikw-h1">Writing apps for old desktops</button>
+        <div id="ikw-h1" class="ik-os-window-stack-long-scroll__answer" hidden><p>Start with a window that only says hello. Then add one menu. Old systems reward patience more than cleverness.</p></div>
+      </div>
+      <div class="ik-os-window-stack-long-scroll__topic">
+        <button type="button" class="ik-os-window-stack-long-scroll__toggle" aria-expanded="false" aria-controls="ikw-h2">Colouring your text selection</button>
+        <div id="ikw-h2" class="ik-os-window-stack-long-scroll__answer" hidden><p>Highlight any words on this page: the selection turns pink and yellow. It is one small rule in the stylesheet.</p></div>
+      </div>
+      <div class="ik-os-window-stack-long-scroll__topic">
+        <button type="button" class="ik-os-window-stack-long-scroll__toggle" aria-expanded="false" aria-controls="ikw-h3">Players that respect visitors</button>
+        <div id="ikw-h3" class="ik-os-window-stack-long-scroll__answer" hidden><p>Show a picture and a button first; load the real player only after a click, like the jukebox above.</p></div>
+      </div>
+    </div>
+  </section>
+
+  <section class="ik-os-window-stack-long-scroll__tutorial ik-os-window-stack-long-scroll__win" aria-labelledby="ikw-tut-t">
+    <h2 class="ik-os-window-stack-long-scroll__title" id="ikw-tut-t"><span>BURN.TXT - videos onto old discs</span><span class="ik-os-window-stack-long-scroll__ctl" aria-hidden="true">_ &#9633; &#215;</span></h2>
+    <div class="ik-os-window-stack-long-scroll__body">
+      <p>Shrink a clip to a small, old-school size, then burn it. Here is what each of my players accepted:</p>
+      <table class="ik-os-window-stack-long-scroll__table">
+        <thead><tr><th scope="col">Player</th><th scope="col">Plays it?</th></tr></thead>
+        <tbody>
+          <tr><td>Grey tray loader</td><td>Yes, first try</td></tr>
+          <tr><td>Blue clamshell</td><td>Only short clips</td></tr>
+          <tr><td>Car stereo deck</td><td>Sound only</td></tr>
+        </tbody>
+      </table>
+    </div>
+  </section>
+
+  <section class="ik-os-window-stack-long-scroll__watchlist ik-os-window-stack-long-scroll__win" aria-labelledby="ikw-watch-t">
+    <h2 class="ik-os-window-stack-long-scroll__title" id="ikw-watch-t"><span>WATCHLIST.DOC</span><span class="ik-os-window-stack-long-scroll__ctl" aria-hidden="true">_ &#9633; &#215;</span></h2>
+    <div class="ik-os-window-stack-long-scroll__body">
+      <ul class="ik-os-window-stack-long-scroll__shelf">
+        <li><b>The Quiet Pier</b> - slow mystery, perfect rainy-day film</li>
+        <li><b>Static Garden</b> - a TV series about a haunted radio shop</li>
+        <li><b>Ghost Index '97</b> - an old CD-ROM of spooky tales I still boot up</li>
+      </ul>
+    </div>
+  </section>
+
+  <section class="ik-os-window-stack-long-scroll__timeline ik-os-window-stack-long-scroll__win" aria-labelledby="ikw-time-t">
+    <h2 class="ik-os-window-stack-long-scroll__title" id="ikw-time-t"><span>PLAYERS.MOV - disc players by year</span><span class="ik-os-window-stack-long-scroll__ctl" aria-hidden="true">_ &#9633; &#215;</span></h2>
+    <div class="ik-os-window-stack-long-scroll__body ik-os-window-stack-long-scroll__years">
+      <div><b>1996</b><span>Brick</span></div>
+      <div><b>1998</b><span>Clamshell</span></div>
+      <div><b>2000</b><span>Jelly</span></div>
+      <div><b>2002</b><span>Slimline</span></div>
+      <div><b>2004</b><span>Pocket</span></div>
+      <div><b>2006</b><span>Last one</span></div>
+    </div>
+  </section>
+
+  <section class="ik-os-window-stack-long-scroll__toybox ik-os-window-stack-long-scroll__win" aria-labelledby="ikw-toy-t">
+    <h2 class="ik-os-window-stack-long-scroll__title" id="ikw-toy-t"><span>TOYBOX.ZIP - free animations</span><span class="ik-os-window-stack-long-scroll__ctl" aria-hidden="true">_ &#9633; &#215;</span></h2>
+    <div class="ik-os-window-stack-long-scroll__body ik-os-window-stack-long-scroll__toys">
+      <a href="#" class="ik-os-window-stack-long-scroll__toy"><span class="ik-os-window-stack-long-scroll__spin" aria-hidden="true">&#9670;</span>spinning gem</a>
+      <a href="#" class="ik-os-window-stack-long-scroll__toy"><span class="ik-os-window-stack-long-scroll__blink" aria-hidden="true">&#9733;</span>soft star</a>
+      <a href="#" class="ik-os-window-stack-long-scroll__toy"><span class="ik-os-window-stack-long-scroll__bob" aria-hidden="true">&#9673;</span>bobbing buoy</a>
+    </div>
+  </section>
+
+  <section class="ik-os-window-stack-long-scroll__links ik-os-window-stack-long-scroll__win" id="ikw-links" aria-labelledby="ikw-links-t">
+    <h2 class="ik-os-window-stack-long-scroll__title" id="ikw-links-t"><span>ELSEWHERE.URL</span><span class="ik-os-window-stack-long-scroll__ctl" aria-hidden="true">_ &#9633; &#215;</span></h2>
+    <div class="ik-os-window-stack-long-scroll__body">
+      <ul class="ik-os-window-stack-long-scroll__linklist">
+        <li><a href="#" class="ik-os-window-stack-long-scroll__out">Beige Box Museum</a> - scans of old manuals</li>
+        <li><a href="#" class="ik-os-window-stack-long-scroll__out">Pixel Pantry</a> - free icon sets</li>
+        <li><a href="#" class="ik-os-window-stack-long-scroll__out">Tide Table Radio</a> - lo-fi stream for coding</li>
+      </ul>
+    </div>
+  </section>
+
+  <footer class="ik-os-window-stack-long-scroll__footer">
+    <p>Made by Ori with a text editor and too much tea. Icons and renders are mine: if you repost one, please credit me.</p>
+    <p>Fonts: whatever your computer has. Cursors: drawn by me.</p>
+  </footer>
+</div>
+<!-- ik:end -->
+</main>
+<script src="script.js"></script>
+</body>
+</html>

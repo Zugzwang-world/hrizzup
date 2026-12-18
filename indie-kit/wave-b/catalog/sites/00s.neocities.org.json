@@ -1,0 +1,26 @@
+{
+  "site": "00s.neocities.org",
+  "url": "https://00s.neocities.org",
+  "title": "",
+  "fetched": ["https://00s.neocities.org"],
+  "summary": "A fan's personal site whose home page pairs a background, a featured song or video and one main box, under a navigation bar that scrolls sideways as pages are added. Only the site's update-log text could be read (a stored copy); the title, colours, fonts and exact layout were not visible.",
+  "aesthetics": ["2000s", "os-retro", "handmade"],
+  "palette": [],
+  "fonts": [],
+  "layout": "One main content box on a background, with a sideways-scrolling navigation bar above it; the rest of the layout could not be confirmed from the text-only fetch. Aesthetics are inferred from the site name and its shrine subjects, not seen.",
+  "elements": [
+    {"pattern": "navbar-button-row", "category": "navigation", "where": "top of the page", "desc": "A row of page links that turns into a sideways-scrolling strip once more pages are added."},
+    {"pattern": "video-embed-facade", "category": "media", "where": "home page, near the main box", "desc": "A featured video or song that the owner swaps from time to time."},
+    {"pattern": "centered-container-box", "category": "layouts", "where": "home page centre", "desc": "One main box holding the home page's content over a decorated background."},
+    {"pattern": "changelog-update-log", "category": "content", "where": "home page", "desc": "A long dated log of site changes: new pages, theme and font swaps, border colours, gallery styling and fixes."},
+    {"pattern": "blog-post-list", "category": "content", "where": "linked page", "desc": "A blog with tags and a count of posts under each tag."},
+    {"pattern": "button-wall-88x31", "category": "social", "where": "sites page", "desc": "A collection of other people's site buttons alongside the owner's webrings."},
+    {"pattern": "webring-nav-bar", "category": "social", "where": "sites page", "desc": "Memberships in several webrings shown with their navigation."},
+    {"pattern": "shrine-page", "category": "layouts", "where": "linked pages", "desc": "Fan shrines to a desktop-OS mascot character, a paint-shooting game and another favourite."},
+    {"pattern": "art-gallery-wall", "category": "media", "where": "linked page", "desc": "The owner's art gallery, a graphics collection and a separate fan-art section."},
+    {"pattern": "guestbook-classic", "category": "social", "where": "linked page", "desc": "A guestbook, moved to an outside guestbook service at one point."},
+    {"pattern": "todo-list", "category": "widgets", "where": "site", "desc": "A to-do list of planned site changes."},
+    {"pattern": "not-found-404", "category": "layouts", "where": "error page", "desc": "A custom not-found page."}
+  ],
+  "notable": "The update log is unusually detailed and shows the site as a constantly re-themed work in progress: new fonts, border colours and backgrounds, a nav bar redesigned to scroll as it grew, and a games collection beside the shrines."
+}

@@ -1,0 +1,28 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Candy pill navbar with a locked teaser</title>
+<link rel="stylesheet" href="style.css">
+</head>
+<body class="ik-demo">
+<main class="ik-demo__stage">
+<p class="ik-demo__note">Bun &amp; Bolt's doodle corner. Try the locked one, a few times.</p>
+<!-- ik:start -->
+<nav class="ik-candy-pill-navbar-locked" aria-label="Site" data-ik-lines="Locked! The key is baking. Check back when it smells done.|Still locked. Bolt is sitting on the door.|Knock knock. Bun says: not until the comic is finished.|Okay, a crumb of a hint: it has a staircase made of wafers.">
+  <ul class="ik-candy-pill-navbar-locked__list">
+    <li><a class="ik-candy-pill-navbar-locked__link" href="#" aria-current="page">Home</a></li>
+    <li><a class="ik-candy-pill-navbar-locked__link" href="#">Comics</a></li>
+    <li><a class="ik-candy-pill-navbar-locked__link" href="#">Doodles</a></li>
+    <li><a class="ik-candy-pill-navbar-locked__link" href="#">Buttons</a></li>
+    <li><a class="ik-candy-pill-navbar-locked__link" href="#">Guestbook</a></li>
+    <li><button type="button" class="ik-candy-pill-navbar-locked__link ik-candy-pill-navbar-locked__locked" aria-describedby="ik-cpnl-msg"><span class="ik-candy-pill-navbar-locked__padlock" aria-hidden="true"><span class="ik-candy-pill-navbar-locked__shackle"></span><span class="ik-candy-pill-navbar-locked__body"></span></span>[LOCKED]</button></li>
+  </ul>
+  <p class="ik-candy-pill-navbar-locked__msg" id="ik-cpnl-msg" role="status" aria-live="polite">psst... one of these doors is not open yet.</p>
+</nav>
+<!-- ik:end -->
+</main>
+<script src="script.js"></script>
+</body>
+</html>

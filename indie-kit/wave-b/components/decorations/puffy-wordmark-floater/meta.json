@@ -1,0 +1,26 @@
+{
+  "id": "decorations/puffy-wordmark-floater",
+  "name": "Puffy wordmark with a floater",
+  "category": "decorations",
+  "pattern": "logo-wordmark",
+  "summary": "A marshmallow-puffy site-name logo in outlined pastel letters, with a little mascot floating above it and a shadow that breathes.",
+  "tags": ["logo", "wordmark", "header", "mascot", "floating", "title"],
+  "aesthetics": ["kawaii", "handmade"],
+  "provenance": "observed",
+  "sources": [{"site": "mishamallow.neocities.org", "url": "https://mishamallow.neocities.org", "note": "The home page shows a floating character picture stacked above the site's logo picture at the top of the page."}],
+  "tokens": {
+    "--ik-puff-a": "first letter colour, mascot body and tagline pill",
+    "--ik-puff-b": "second letter colour and blush",
+    "--ik-puff-c": "third letter colour and shine",
+    "--ik-outline": "outlines, eyes, shadow and text",
+    "--ik-accent": "letter underside and focus ring",
+    "--ik-font": "rounded display font",
+    "--ik-size": "letter size (the mascot scales with it)",
+    "--ik-bob-time": "one float of the mascot",
+    "--ik-squish-time": "how fast letters squish and spring back"
+  },
+  "slots": ["site name letters", "link label (aria-label)", "mascot drawing", "tagline"],
+  "js": false,
+  "motion": "css",
+  "a11y": "The whole logo is one real link with a spoken label and a dashed focus ring; the letters and mascot are hidden from screen readers; reduced motion stops the float and the squish."
+}

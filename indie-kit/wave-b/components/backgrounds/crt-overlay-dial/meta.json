@@ -1,0 +1,30 @@
+{
+  "id": "backgrounds/crt-overlay-dial",
+  "name": "CRT overlay with a dial",
+  "category": "backgrounds",
+  "pattern": "scanlines-crt-overlay",
+  "summary": "A homemade CRT layer of scanlines, RGB mask, vignette and a slow roll band over any box, with a power switch and a strength dial that it remembers.",
+  "tags": ["crt", "scanlines", "overlay", "filter", "monitor", "vignette"],
+  "aesthetics": ["2000s", "os-retro", "terminal"],
+  "provenance": "observed",
+  "sources": [
+    {"site": "rottenware.neocities.org", "url": "https://rottenware.neocities.org", "note": "The home page runs under a credited CRT filter; this rebuilds that idea as a pure-CSS overlay with an on/off switch and strength dial."}
+  ],
+  "tokens": {
+    "--ik-bezel": "monitor bezel colour",
+    "--ik-screen": "screen background and button text",
+    "--ik-ink": "screen text colour",
+    "--ik-accent": "heading, button and dial colour",
+    "--ik-line-gap": "distance between scanlines",
+    "--ik-strength": "overlay opacity from 0 to 1 (the dial sets it)",
+    "--ik-vignette": "darkness at the screen edges",
+    "--ik-glow": "phosphor glow around text",
+    "--ik-font": "font stack",
+    "--ik-roll-speed": "time for the roll band to pass",
+    "--ik-label": "control label colour on the bezel"
+  },
+  "slots": ["heading", "screen text", "aside note", "starting strength (data-ik-strength)"],
+  "js": true,
+  "motion": "css",
+  "a11y": "The overlay ignores the pointer and never flickers; the switch is a real button with aria-pressed, the dial a labelled range with a live output, and reduced motion removes the roll band."
+}

@@ -1,0 +1,31 @@
+{
+  "id": "templates/pastel-pixel-candy-column",
+  "name": "Pastel pixel candy column (home page)",
+  "category": "templates",
+  "pattern": "home-page-template",
+  "summary": "A sweet pastel home page in one centred column of pixel-notched boxes: title, hello, why, mini blog, plans, doodle pad, adoptable and blank buttons.",
+  "tags": ["homepage", "pastel", "pixel-art", "mini-blog", "doodle", "adoptable", "88x31"],
+  "aesthetics": ["pixel", "kawaii", "handmade"],
+  "provenance": "observed",
+  "sources": [
+    {"site": "peachnuts.neocities.org", "url": "https://peachnuts.neocities.org", "note": "Borrows the structure and mood: a sugary title, a friendly hello, a note on missing hand-drawn pixel sites, then a mini blog about plans, pixel practice, adoptables and blank buttons."}
+  ],
+  "tokens": {
+    "--ik-bg": "gingham backdrop base colour",
+    "--ik-bg-2": "gingham stripe colour",
+    "--ik-paper": "box and paper background",
+    "--ik-ink": "text, outlines and pixel borders",
+    "--ik-accent": "headings, title and links",
+    "--ik-candy": "pink fills and box drop shadows",
+    "--ik-mint": "mint fills (avatar frame, pet, code box)",
+    "--ik-butter": "butter-yellow fills (nav, buttons, badges)",
+    "--ik-font": "body font stack",
+    "--ik-font-head": "heading font stack",
+    "--ik-pixel": "size of one border pixel step",
+    "--ik-speed": "sprite bob speed"
+  },
+  "slots": ["header: site title, tagline, nav links", "hello: avatar sprite and intro", "why: purpose note and credit line", "mini blog: dated posts", "in the oven: planned pages", "doodle pad: colours and grid size", "adopt: pet sprite, blurb and code", "free blank buttons", "footer badges"],
+  "js": true,
+  "motion": "css",
+  "a11y": "Real links, buttons and radio inputs with dashed focus rings; the doodle grid uses arrow keys with one tab stop, copy results are announced politely, and reduced motion stops the bobbing sprites."
+}

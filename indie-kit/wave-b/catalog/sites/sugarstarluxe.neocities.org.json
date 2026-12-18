@@ -1,0 +1,16 @@
+{
+  "site": "sugarstarluxe.neocities.org",
+  "url": "https://sugarstarluxe.neocities.org",
+  "title": "SugarHyperdose ★",
+  "fetched": ["https://sugarstarluxe.neocities.org"],
+  "summary": "An artist's home page that leads with its art: a single row of text links across the top, one of them a locked teaser, then one large featured drawing of the artist's own character, dated in its file name. The fetch returned only the markup's text, so colours, fonts and decoration could not be seen.",
+  "aesthetics": ["kawaii", "minimal"],
+  "palette": [],
+  "fonts": [],
+  "layout": "One centred column: a horizontal text-link nav bar on top and a single large featured artwork below it; no sidebars or boxes were visible in the markup.",
+  "elements": [
+    {"pattern": "navbar-button-row", "category": "navigation", "where": "top of page", "desc": "Six text links in one row: a world/lore page, art, links, an off-site guestbook, settings, and a bracketed [LOCKED] entry that goes nowhere yet."},
+    {"pattern": "art-gallery-wall", "category": "media", "where": "below the nav, centre", "desc": "One big featured drawing of the owner's character, numbered and dated as part of an ongoing series."}
+  ],
+  "notable": "The [LOCKED] nav item teases a section that is not open yet, and the home page is almost nothing but the newest piece of art, so the art itself is the welcome. Only text and links could be read (no styles, scripts or alt text came through), so the palette, fonts and mood words are not confirmed; the sugary, starry name and the star in the title are the only style hints."
+}

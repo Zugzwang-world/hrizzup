@@ -1,0 +1,28 @@
+{
+  "id": "navigation/candy-pill-navbar-locked",
+  "name": "Candy pill navbar with a locked teaser",
+  "category": "navigation",
+  "pattern": "navbar-button-row",
+  "summary": "A row of candy pill links where one dashed [LOCKED] entry jiggles its padlock and answers each click with a new teasing line.",
+  "tags": ["navbar", "links", "locked", "teaser", "pills", "secret"],
+  "aesthetics": ["kawaii", "y2k"],
+  "provenance": "observed",
+  "sources": [{"site": "sugarstarluxe.neocities.org", "url": "https://sugarstarluxe.neocities.org", "note": "The home page's single row of text links ends in a bracketed [LOCKED] entry that leads nowhere yet."}],
+  "tokens": {
+    "--ik-pill-bg": "link background and message bubble",
+    "--ik-pill-text": "link text, padlock outline and message text",
+    "--ik-pill-border": "pill border, press shadow and focus ring",
+    "--ik-pill-hover": "link background on hover",
+    "--ik-current-bg": "background of the current page's link",
+    "--ik-current-text": "text of the current page's link",
+    "--ik-lock-colour": "padlock body and the locked pill's stripes",
+    "--ik-font": "link font",
+    "--ik-msg-font": "teasing message font",
+    "--ik-radius": "pill corner rounding",
+    "--ik-speed": "shake duration"
+  },
+  "slots": ["link labels and targets", "current page link", "locked label", "teasing lines in data-ik-lines (pipe-separated)"],
+  "js": true,
+  "motion": "css",
+  "a11y": "Links and the locked button are real focusable controls with a dashed focus ring; each teasing line is read out by a polite status region; reduced motion skips the shake and hover lifts."
+}

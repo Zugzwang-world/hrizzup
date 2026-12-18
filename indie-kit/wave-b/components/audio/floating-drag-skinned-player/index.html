@@ -1,0 +1,45 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Floating drag skinned player | indie-kit</title>
+<link rel="stylesheet" href="style.css">
+</head>
+<body class="ik-demo">
+<main class="ik-demo__stage">
+<div class="ik-demo__scene">
+<article class="ik-demo__page">
+  <h1 class="ik-demo__heading">Moth Radio fan corner</h1>
+  <p class="ik-demo__text">Welcome to my shrine for Moth Radio, a band that only exists in my head and on this page. Their second album was recorded entirely inside a laundromat, allegedly.</p>
+  <p class="ik-demo__text">The little player up there plays three of their "songs" (my bleepy covers). If it sits on top of something you want to read, grab its stripy bar and drag it away, or focus the bar and use the arrow keys.</p>
+  <p class="ik-demo__text">Click the little square on the bar to roll the player up into a thin strip when you just want the music.</p>
+</article>
+<!-- ik:start -->
+<section class="ik-floating-drag-skinned-player" aria-label="Music player" data-ik-tempo="140">
+  <div class="ik-floating-drag-skinned-player__bar">
+    <button class="ik-floating-drag-skinned-player__grip" type="button" aria-label="Move the player: drag it, or use the arrow keys"><span class="ik-floating-drag-skinned-player__grip-label">⋮⋮ BLEEPAMP</span></button>
+    <button class="ik-floating-drag-skinned-player__shade" type="button" aria-expanded="true" aria-label="Roll the player up or down">▭</button>
+  </div>
+  <div class="ik-floating-drag-skinned-player__body">
+    <div class="ik-floating-drag-skinned-player__screen">
+      <div class="ik-floating-drag-skinned-player__eq" aria-hidden="true"><span></span><span></span><span></span><span></span><span></span><span></span><span></span></div>
+      <div class="ik-floating-drag-skinned-player__readout">
+        <p class="ik-floating-drag-skinned-player__track" aria-live="polite">1. laundromat lullaby</p>
+        <p class="ik-floating-drag-skinned-player__time">0:00</p>
+      </div>
+    </div>
+    <div class="ik-floating-drag-skinned-player__controls">
+      <button class="ik-floating-drag-skinned-player__ctl ik-floating-drag-skinned-player__prev" type="button" aria-label="Previous track">◀◀</button>
+      <button class="ik-floating-drag-skinned-player__ctl ik-floating-drag-skinned-player__play" type="button">▶ play</button>
+      <button class="ik-floating-drag-skinned-player__ctl ik-floating-drag-skinned-player__next" type="button" aria-label="Next track">▶▶</button>
+    </div>
+    <label class="ik-floating-drag-skinned-player__vol">vol <input class="ik-floating-drag-skinned-player__range" type="range" min="0" max="100" value="50"></label>
+  </div>
+</section>
+<!-- ik:end -->
+</div>
+</main>
+<script src="script.js"></script>
+</body>
+</html>

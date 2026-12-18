@@ -1,0 +1,29 @@
+{
+  "id": "templates/leafy-green-single-column",
+  "name": "Leafy green single-column home page",
+  "category": "templates",
+  "pattern": "home-page-template",
+  "summary": "A cheerful, plant-mad home page in one stacked column: two-part menu, notice, welcome with random-page button, updates, posts, sticker tin, footer.",
+  "tags": ["homepage", "green", "plants", "single-column", "update-log", "template"],
+  "aesthetics": ["handmade", "minimal", "nature"],
+  "provenance": "observed",
+  "sources": [{"site": "kalechips.neocities.org", "url": "https://kalechips.neocities.org", "note": "Borrows the structure and mood: one phone-friendly stacked column with a skip link, a two-group menu, a notice, a jokey welcome with a random-page link, a dated update log, a recent-posts list, a badge corner and a small-print footer with jump-back anchors."}],
+  "tokens": {
+    "--ik-bg": "page background",
+    "--ik-surface": "box and button-face background",
+    "--ik-ink": "text, outlines and hard shadows",
+    "--ik-leaf": "accent green for links, buttons and leaf bullets",
+    "--ik-lime": "highlighter green behind headings, notice and hovers",
+    "--ik-clay": "flowerpot colour of the mascot",
+    "--ik-font-head": "font of titles, menu and buttons",
+    "--ik-font-body": "body text font",
+    "--ik-font-mono": "font of dates",
+    "--ik-width": "widest the page column gets",
+    "--ik-radius": "corner rounding of boxes and buttons",
+    "--ik-speed": "hover and skip-link transition speed"
+  },
+  "slots": ["skip link text", "header: site name, logo and tagline", "nav: two groups of four links", "notice: one-line banner", "welcome: heading, intro, random-page list (data-ik-pages), phone note", "updates: dated log plus older entries", "posts: five dated post links plus feed links", "stickers: 88x31 badges and pixel friends", "footer: friend line, last-updated stamp, small links, back-to-top and back-to-menu"],
+  "js": true,
+  "motion": "css",
+  "a11y": "Skip link appears on focus; real links and buttons with dashed focus rings; the random result is announced politely; the updates toggle reports aria-expanded; jump links move focus; reduced motion stops the mascot sway and hover nudges."
+}

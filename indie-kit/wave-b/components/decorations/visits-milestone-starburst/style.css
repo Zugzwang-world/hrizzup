@@ -1,0 +1,148 @@
+/* Demo backdrop: a party wall with scattered confetti dots */
+.ik-demo {
+  margin: 0;
+  min-height: 100vh;
+  background-color: #14123a;
+  background-image:
+    radial-gradient(circle, #ff6b9a 2px, transparent 2.5px),
+    radial-gradient(circle, #46e2d1 2px, transparent 2.5px),
+    radial-gradient(circle, #ffd23f 1.5px, transparent 2px);
+  background-size: 46px 46px, 62px 62px, 34px 34px;
+  background-position: 0 0, 20px 30px, 10px 5px;
+}
+.ik-demo__stage {
+  display: grid;
+  place-items: center;
+  min-height: 100vh;
+  padding: 16px;
+  box-sizing: border-box;
+}
+
+.ik-visits-milestone-starburst {
+  --ik-burst: #ffd23f;
+  --ik-burst-edge: #ff6b9a;
+  --ik-ray: #2c2870;
+  --ik-ribbon: #46e2d1;
+  --ik-ink: #100e2e;
+  --ik-caption-bg: #f4f0e2;
+  --ik-caption-ink: #100e2e;
+  --ik-font-head: Impact, "Arial Narrow Bold", sans-serif;
+  --ik-font: "Courier New", Courier, monospace;
+  --ik-size: clamp(200px, 46vw, 300px);
+  --ik-spin-speed: 40s;
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  justify-content: center;
+  gap: clamp(12px, 4vw, 40px);
+  max-width: 100%;
+  margin: 0;
+}
+.ik-visits-milestone-starburst *,
+.ik-visits-milestone-starburst *::before,
+.ik-visits-milestone-starburst *::after {
+  box-sizing: border-box;
+}
+.ik-visits-milestone-starburst__badge {
+  position: relative;
+  display: grid;
+  place-items: center;
+  width: var(--ik-size);
+  height: var(--ik-size);
+}
+.ik-visits-milestone-starburst__rays {
+  position: absolute;
+  inset: -6%;
+  border-radius: 50%;
+  background: repeating-conic-gradient(var(--ik-ray) 0 10deg, transparent 10deg 20deg);
+  animation: ik-visits-milestone-starburst-spin var(--ik-spin-speed) linear infinite;
+}
+.ik-visits-milestone-starburst__ribbon {
+  position: absolute;
+  bottom: -4%;
+  width: 70%;
+  height: 34%;
+}
+.ik-visits-milestone-starburst__ribbon::before,
+.ik-visits-milestone-starburst__ribbon::after {
+  content: "";
+  position: absolute;
+  bottom: 0;
+  width: 34%;
+  height: 100%;
+  background: var(--ik-ribbon);
+  border: 3px solid var(--ik-ink);
+  clip-path: polygon(0 0, 100% 0, 100% 100%, 50% 80%, 0 100%);
+}
+.ik-visits-milestone-starburst__ribbon::before {
+  left: 8%;
+  transform: rotate(14deg);
+}
+.ik-visits-milestone-starburst__ribbon::after {
+  right: 8%;
+  transform: rotate(-14deg);
+}
+.ik-visits-milestone-starburst__burst {
+  position: relative;
+  display: grid;
+  place-content: center;
+  width: 86%;
+  height: 86%;
+  text-align: center;
+  color: var(--ik-ink);
+  background:
+    radial-gradient(circle, transparent 54%, var(--ik-ink) 54.5% 56%, transparent 56.5%),
+    radial-gradient(circle at 35% 30%, var(--ik-caption-bg) 0 8%, transparent 30%),
+    var(--ik-burst);
+  clip-path: polygon(50% 0%, 59% 12%, 73% 5%, 76% 20%, 92% 19%, 88% 34%, 100% 42%, 90% 53%, 98% 66%, 84% 71%, 84% 87%, 69% 85%, 60% 99%, 50% 89%, 40% 99%, 31% 85%, 16% 87%, 16% 71%, 2% 66%, 10% 53%, 0% 42%, 12% 34%, 8% 19%, 24% 20%, 27% 5%, 41% 12%);
+  filter: drop-shadow(5px 5px 0 var(--ik-burst-edge));
+  animation: ik-visits-milestone-starburst-bob 3.2s ease-in-out infinite;
+}
+.ik-visits-milestone-starburst__number {
+  font: calc(var(--ik-size) * 0.22)/0.9 var(--ik-font-head);
+  letter-spacing: 0.02em;
+  text-shadow: 3px 3px 0 var(--ik-burst-edge);
+}
+.ik-visits-milestone-starburst__unit {
+  font: 700 calc(var(--ik-size) * 0.075)/1.1 var(--ik-font);
+  text-transform: uppercase;
+  letter-spacing: 0.12em;
+}
+.ik-visits-milestone-starburst__caption {
+  display: flex;
+  flex-direction: column;
+  gap: 8px;
+  max-width: min(100%, 32ch);
+  padding: 14px 16px;
+  font: 14px/1.5 var(--ik-font);
+  color: var(--ik-caption-ink);
+  background: var(--ik-caption-bg);
+  border: 3px dashed var(--ik-burst-edge);
+  box-shadow: 6px 6px 0 var(--ik-ribbon);
+  transform: rotate(-2deg);
+}
+.ik-visits-milestone-starburst__headline {
+  font: clamp(20px, 4vw, 26px)/1.05 var(--ik-font-head);
+  font-weight: 400;
+  text-transform: uppercase;
+}
+.ik-visits-milestone-starburst__date {
+  align-self: flex-start;
+  padding: 2px 8px;
+  font-weight: 700;
+  color: var(--ik-caption-bg);
+  background: var(--ik-ink);
+}
+@keyframes ik-visits-milestone-starburst-spin {
+  to { transform: rotate(360deg); }
+}
+@keyframes ik-visits-milestone-starburst-bob {
+  0%, 100% { transform: rotate(-5deg) scale(1); }
+  50% { transform: rotate(5deg) scale(1.04); }
+}
+@media (prefers-reduced-motion: reduce) {
+  .ik-visits-milestone-starburst__rays,
+  .ik-visits-milestone-starburst__burst {
+    animation: none;
+  }
+}

@@ -1,0 +1,33 @@
+{
+  "id": "templates/glossy-box-scroll-nav",
+  "name": "Glossy sky home page with a scrolling nav bar",
+  "category": "templates",
+  "pattern": "home-page-template",
+  "summary": "A 2000s glossy home page: header band, sideways-scrolling bubble nav and one big box of updates, song, to-do, blog, shrines, buttons and webrings.",
+  "tags": ["homepage", "glossy", "scrolling-nav", "updates-log", "shrines", "webring", "to-do"],
+  "aesthetics": ["2000s", "glossy", "y2k"],
+  "provenance": "observed",
+  "sources": [
+    {"site": "00s.neocities.org", "url": "https://00s.neocities.org", "note": "Borrows the structure of one main home-page box under a nav bar that scrolls sideways as pages are added, with a featured song, a detailed update log, shrines, site buttons, webrings and a to-do list."}
+  ],
+  "tokens": {
+    "--ik-font": "body text font",
+    "--ik-title-font": "title, heading and webring-name font",
+    "--ik-ink": "main text colour",
+    "--ik-ink-soft": "secondary text colour",
+    "--ik-panel": "panel face and light text on dark bands",
+    "--ik-glass-top": "light end of the glossy gradients",
+    "--ik-glass-bottom": "dark end of the glossy gradients",
+    "--ik-deep": "frame, heading bands and current-page pill",
+    "--ik-accent": "links, date pills and header gradient",
+    "--ik-pop": "focus rings, counts and hover highlights",
+    "--ik-line": "thin panel borders",
+    "--ik-screen": "night colour of the song screen",
+    "--ik-radius": "corner rounding of the frame and panels",
+    "--ik-speed": "equaliser and hover timing"
+  },
+  "slots": ["header: site name and tagline", "nav: page links", "welcome: intro text and status line", "player: song title and tune (data-ik-tune)", "updates: dated log entries", "todo: to-do items", "blog: latest posts and tag counts", "shrines: shrine links", "buttons: 88x31 site buttons", "webring: ring names and random members (data-ik-ring-members)", "guestbook: latest entries and sign link", "footer: index link and small print"],
+  "js": true,
+  "motion": "css",
+  "a11y": "Every control is a real link, button or checkbox with a visible focus ring; the scrolling lists are keyboard-focusable, live regions announce the to-do count and webring pick, and reduced motion stops the equaliser and smooth scrolling."
+}

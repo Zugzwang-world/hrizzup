@@ -1,0 +1,30 @@
+{
+  "id": "templates/tidepool-dream-three-column",
+  "name": "Tidepool dream home page (three columns)",
+  "category": "templates",
+  "pattern": "home-page-template",
+  "summary": "A sleepy underwater personal home page: banner, nav, profile sidebar, neighbour call, update log, diary, art, music player, microblog and chatbox.",
+  "tags": ["homepage", "three-column", "underwater", "update-log", "chatbox", "music-player", "starter"],
+  "aesthetics": ["handmade", "web1", "dreamcore"],
+  "provenance": "observed",
+  "sources": [{"site": "sunfishdreamworld.neocities.org", "url": "https://sunfishdreamworld.neocities.org", "note": "Borrows the structure of a new site built in public: an open call for neighbours, a dated update log, and the mix of diary, about, art, button, microblog, chatbox, player, counter and status widgets."}],
+  "tokens": {
+    "--ik-deep": "page and inset background",
+    "--ik-panel": "box background",
+    "--ik-edge": "borders and box shadows",
+    "--ik-ink": "main text colour",
+    "--ik-muted": "small print colour",
+    "--ik-accent": "links, buttons and counter digits",
+    "--ik-hot": "headings, dates and highlights",
+    "--ik-lilac": "kicker, avatar and art accents",
+    "--ik-font-body": "body text font",
+    "--ik-font-head": "heading font",
+    "--ik-font-mono": "counter, code and dates font",
+    "--ik-gap": "space between columns and boxes",
+    "--ik-speed": "bubble and mascot loop speed"
+  },
+  "slots": ["header title, kicker and tagline", "nav links", "about me", "status", "visitor counter", "site button and link-back code", "neighbours call", "update log", "latest diary page", "creations gallery", "music player songs", "microblog posts", "chatbox", "footer"],
+  "js": true,
+  "motion": "css",
+  "a11y": "All controls are real buttons, links and labelled inputs with dashed focus rings; the player and chat announce changes politely; reduced motion stops the bubbles and mascot bob and the progress bar jumps instead of filling."
+}

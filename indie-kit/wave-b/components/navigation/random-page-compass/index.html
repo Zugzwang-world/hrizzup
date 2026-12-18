@@ -1,0 +1,39 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Random page compass</title>
+<link rel="stylesheet" href="style.css">
+</head>
+<body class="ik-demo">
+<main class="ik-demo__stage">
+<!-- ik:start -->
+<section class="ik-random-page-compass" data-ik-turns="3" aria-labelledby="ik-rpc-head">
+  <h2 class="ik-random-page-compass__head" id="ik-rpc-head">Lost? Let the compass choose</h2>
+  <div class="ik-random-page-compass__body">
+    <div class="ik-random-page-compass__dial" aria-hidden="true">
+      <svg class="ik-random-page-compass__ticks" viewBox="0 0 100 100" focusable="false"></svg>
+      <span class="ik-random-page-compass__n">N</span>
+      <span class="ik-random-page-compass__needle"></span>
+      <span class="ik-random-page-compass__pin"></span>
+    </div>
+    <div class="ik-random-page-compass__side">
+      <ol class="ik-random-page-compass__pages">
+        <li><a href="#">The snail ledger</a></li>
+        <li><a href="#">A page of 404 haiku</a></li>
+        <li><a href="#">The radish leaderboard</a></li>
+        <li><a href="#">Bus-stop sketchbook</a></li>
+        <li><a href="#">My sourdough's obituary</a></li>
+        <li><a href="#">The moss census</a></li>
+      </ol>
+      <button class="ik-random-page-compass__spin" type="button">Spin the compass</button>
+      <p class="ik-random-page-compass__result" aria-live="polite">The needle is resting. Give it a spin.</p>
+    </div>
+  </div>
+</section>
+<!-- ik:end -->
+</main>
+<script src="script.js"></script>
+</body>
+</html>

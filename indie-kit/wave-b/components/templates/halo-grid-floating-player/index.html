@@ -1,0 +1,179 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Halo grid home with floating player | indie-kit</title>
+<link rel="stylesheet" href="style.css">
+</head>
+<body class="ik-demo">
+<main class="ik-demo__stage">
+<!-- ik:start -->
+<div class="ik-halo-grid-floating-player" data-ik-tempo="132">
+  <header class="ik-halo-grid-floating-player__header">
+    <svg class="ik-halo-grid-floating-player__halo" viewBox="0 0 160 40" aria-hidden="true" focusable="false">
+      <ellipse cx="80" cy="20" rx="62" ry="12" fill="none" stroke="currentColor" stroke-width="5"/>
+      <ellipse cx="80" cy="20" rx="62" ry="12" fill="none" stroke="currentColor" stroke-width="1" stroke-dasharray="3 5" transform="translate(0 -6)"/>
+      <path d="M14 20 l-10 -4 l4 4 l-4 4 z M146 20 l10 -4 l-4 4 l4 4 z" fill="currentColor"/>
+    </svg>
+    <h1 class="ik-halo-grid-floating-player__title">Wirehalo</h1>
+    <p class="ik-halo-grid-floating-player__echo" aria-hidden="true">Wirehalo</p>
+    <p class="ik-halo-grid-floating-player__tagline">a small lit-up corner of the web, run by Pip and two imaginary creatures</p>
+  </header>
+
+  <section class="ik-halo-grid-floating-player__player" aria-label="Music player">
+    <button class="ik-halo-grid-floating-player__grip" type="button" aria-label="Move the player: drag it, or use the arrow keys">
+      <span class="ik-halo-grid-floating-player__grip-label">⋮⋮ WIREAMP v0.3</span>
+    </button>
+    <div class="ik-halo-grid-floating-player__screen">
+      <div class="ik-halo-grid-floating-player__eq" aria-hidden="true"><span></span><span></span><span></span><span></span><span></span><span></span></div>
+      <div class="ik-halo-grid-floating-player__readout">
+        <p class="ik-halo-grid-floating-player__track" aria-live="polite">1. glow in the server room</p>
+        <p class="ik-halo-grid-floating-player__time">0:00</p>
+      </div>
+    </div>
+    <div class="ik-halo-grid-floating-player__controls">
+      <button class="ik-halo-grid-floating-player__ctl ik-halo-grid-floating-player__prev" type="button" aria-label="Previous track">◀◀</button>
+      <button class="ik-halo-grid-floating-player__ctl ik-halo-grid-floating-player__play" type="button">▶ play</button>
+      <button class="ik-halo-grid-floating-player__ctl ik-halo-grid-floating-player__next" type="button" aria-label="Next track">▶▶</button>
+    </div>
+  </section>
+
+  <div class="ik-halo-grid-floating-player__grid">
+    <div class="ik-halo-grid-floating-player__col">
+      <section class="ik-halo-grid-floating-player__box ik-halo-grid-floating-player__welcome">
+        <h2 class="ik-halo-grid-floating-player__box-title">welcome in!</h2>
+        <div class="ik-halo-grid-floating-player__box-body">
+          <p>Hiya, I'm Pip! This is my little site, held together with hand-typed boxes, too much tea and a halo that needs new batteries.</p>
+          <p>Press <strong>Navigate</strong> below to wander off to the other pages. If something here is broken, tell me and I'll fix it (eventually, with snacks).</p>
+        </div>
+      </section>
+
+      <nav class="ik-halo-grid-floating-player__box ik-halo-grid-floating-player__nav" aria-label="Site pages">
+        <button class="ik-halo-grid-floating-player__nav-toggle" type="button" aria-expanded="false" aria-controls="ik-halo-grid-nav-list">✦ Navigate ✦</button>
+        <ul class="ik-halo-grid-floating-player__nav-list" id="ik-halo-grid-nav-list" hidden>
+          <li><a href="#">about pip</a></li>
+          <li><a href="#">creature den</a></li>
+          <li><a href="#">doodle drawer</a></li>
+          <li><a href="#">tea log</a></li>
+          <li><a href="#">links + friends</a></li>
+          <li><a href="#">guestbook</a></li>
+        </ul>
+      </nav>
+
+      <section class="ik-halo-grid-floating-player__box ik-halo-grid-floating-player__linkback">
+        <h2 class="ik-halo-grid-floating-player__box-title">link back to me</h2>
+        <div class="ik-halo-grid-floating-player__box-body">
+          <a class="ik-halo-grid-floating-player__sitebtn" href="#"><span>WIRE</span>HALO</a>
+          <label class="ik-halo-grid-floating-player__code-label" for="ik-halo-grid-code">copy this onto your page:</label>
+          <textarea class="ik-halo-grid-floating-player__code" id="ik-halo-grid-code" rows="2" readonly>&lt;a href="your-link-to-wirehalo"&gt;&lt;img src="wirehalo-88x31.gif" alt="Wirehalo"&gt;&lt;/a&gt;</textarea>
+          <button class="ik-halo-grid-floating-player__copy" type="button">copy code</button>
+          <span class="ik-halo-grid-floating-player__copy-msg" aria-live="polite"></span>
+        </div>
+      </section>
+
+      <section class="ik-halo-grid-floating-player__box ik-halo-grid-floating-player__socials">
+        <h2 class="ik-halo-grid-floating-player__box-title">find me elsewhere</h2>
+        <ul class="ik-halo-grid-floating-player__social-list">
+          <li><a href="#"><span aria-hidden="true">✎</span> doodle journal</a></li>
+          <li><a href="#"><span aria-hidden="true">♫</span> music shelf</a></li>
+          <li><a href="#"><span aria-hidden="true">✉</span> pen-pal letters</a></li>
+          <li><a href="#"><span aria-hidden="true">☕</span> tiny tea forum</a></li>
+        </ul>
+      </section>
+    </div>
+
+    <div class="ik-halo-grid-floating-player__col">
+      <section class="ik-halo-grid-floating-player__box ik-halo-grid-floating-player__creature">
+        <h2 class="ik-halo-grid-floating-player__box-title">species file: the pocket glimmernook</h2>
+        <div class="ik-halo-grid-floating-player__box-body ik-halo-grid-floating-player__specimen">
+          <svg class="ik-halo-grid-floating-player__art" viewBox="0 0 84 84" role="img" aria-label="A round lantern-bodied creature with one curly antenna and sleepy eyes">
+            <path d="M42 22 C40 12 50 8 52 14 C53 18 47 19 47 15" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round"/>
+            <circle cx="42" cy="48" r="24" fill="currentColor" opacity="0.25"/>
+            <circle cx="42" cy="48" r="20" fill="none" stroke="currentColor" stroke-width="3"/>
+            <path d="M32 46 q4 -4 8 0 M44 46 q4 -4 8 0" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round"/>
+            <path d="M38 56 q4 3 8 0" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"/>
+            <path d="M24 70 l4 -6 M60 70 l-4 -6" stroke="currentColor" stroke-width="3" stroke-linecap="round"/>
+          </svg>
+          <dl class="ik-halo-grid-floating-player__stats">
+            <dt>nature</dt><dd>shy, nosy, hums when happy</dd>
+            <dt>hobbies</dt><dd>puddle-hopping, hoarding buttons</dd>
+            <dt>likes</dt><dd>warm windowsills, fairy lights</dd>
+            <dt>fears</dt><dd>the recycling truck</dd>
+          </dl>
+        </div>
+      </section>
+
+      <section class="ik-halo-grid-floating-player__box ik-halo-grid-floating-player__adoptable">
+        <h2 class="ik-halo-grid-floating-player__box-title">adopted: driftbell the dusk wisp</h2>
+        <div class="ik-halo-grid-floating-player__box-body ik-halo-grid-floating-player__specimen">
+          <svg class="ik-halo-grid-floating-player__art ik-halo-grid-floating-player__art--wisp" viewBox="0 0 84 84" role="img" aria-label="A drifting teardrop-shaped wisp with a tiny bell for a tail">
+            <path d="M42 14 C60 26 62 46 50 58 C44 64 36 64 32 58 C24 46 28 28 42 14 Z" fill="currentColor" opacity="0.3" stroke="currentColor" stroke-width="2.5"/>
+            <circle cx="38" cy="42" r="2.5" fill="currentColor"/><circle cx="48" cy="42" r="2.5" fill="currentColor"/>
+            <path d="M41 64 q1 6 -2 8" fill="none" stroke="currentColor" stroke-width="2"/>
+            <path d="M33 72 h12 l-2 -6 h-8 z" fill="currentColor"/>
+          </svg>
+          <div>
+            <p>Driftbell rings very quietly whenever a new page goes up. Mostly it naps in the footer.</p>
+            <p class="ik-halo-grid-floating-player__credit">adopted from the Lantern Cove adopt-a-thon. thank you, keepers!</p>
+          </div>
+        </div>
+      </section>
+
+      <section class="ik-halo-grid-floating-player__box ik-halo-grid-floating-player__identity">
+        <h2 class="ik-halo-grid-floating-player__box-title">hi there!!! my name is pip</h2>
+        <div class="ik-halo-grid-floating-player__box-body">
+          <p class="ik-halo-grid-floating-player__iam">and I am...</p>
+          <ul class="ik-halo-grid-floating-player__words">
+            <li class="ik-halo-grid-floating-player__word ik-halo-grid-floating-player__word--big">a night owl</li>
+            <li class="ik-halo-grid-floating-player__word">a tea goblin</li>
+            <li class="ik-halo-grid-floating-player__word ik-halo-grid-floating-player__word--pink">a pixel painter</li>
+            <li class="ik-halo-grid-floating-player__word">a lost-sock detective</li>
+            <li class="ik-halo-grid-floating-player__word ik-halo-grid-floating-player__word--big ik-halo-grid-floating-player__word--cyan">a creature keeper</li>
+            <li class="ik-halo-grid-floating-player__word">a bad whistler</li>
+            <li class="ik-halo-grid-floating-player__word ik-halo-grid-floating-player__word--pink">a cloud namer</li>
+            <li class="ik-halo-grid-floating-player__word">a button hoarder</li>
+            <li class="ik-halo-grid-floating-player__word ik-halo-grid-floating-player__word--cyan">a midnight snacker</li>
+            <li class="ik-halo-grid-floating-player__word">a forever beginner</li>
+          </ul>
+        </div>
+      </section>
+
+      <section class="ik-halo-grid-floating-player__box ik-halo-grid-floating-player__who">
+        <h2 class="ik-halo-grid-floating-player__box-title">who are you?</h2>
+        <div class="ik-halo-grid-floating-player__box-body">
+          <p>Fair's fair: I told you mine. Roll one of my titles and borrow it for the day.</p>
+          <button class="ik-halo-grid-floating-player__roll" type="button">roll me a title</button>
+          <p class="ik-halo-grid-floating-player__roll-out" aria-live="polite">you are... a mystery (for now)</p>
+        </div>
+      </section>
+    </div>
+  </div>
+
+  <section class="ik-halo-grid-floating-player__buttons" aria-label="Buttons from friends">
+    <div class="ik-halo-grid-floating-player__buttons-head">
+      <h2 class="ik-halo-grid-floating-player__buttons-title">buttons go brrrr</h2>
+      <button class="ik-halo-grid-floating-player__brrrr" type="button" aria-pressed="false">make them brrrr</button>
+    </div>
+    <ul class="ik-halo-grid-floating-player__wall">
+      <li><a class="ik-halo-grid-floating-player__b88 ik-halo-grid-floating-player__b88--a" href="#">WIREHALO</a></li>
+      <li><a class="ik-halo-grid-floating-player__b88 ik-halo-grid-floating-player__b88--b" href="#">moth radio</a></li>
+      <li><a class="ik-halo-grid-floating-player__b88 ik-halo-grid-floating-player__b88--c" href="#">tea goblins</a></li>
+      <li><a class="ik-halo-grid-floating-player__b88 ik-halo-grid-floating-player__b88--d" href="#">pixel garden</a></li>
+      <li><a class="ik-halo-grid-floating-player__b88 ik-halo-grid-floating-player__b88--e" href="#">lantern cove</a></li>
+      <li><a class="ik-halo-grid-floating-player__b88 ik-halo-grid-floating-player__b88--a" href="#">no trackers</a></li>
+      <li><a class="ik-halo-grid-floating-player__b88 ik-halo-grid-floating-player__b88--c" href="#">sleepy server</a></li>
+      <li><a class="ik-halo-grid-floating-player__b88 ik-halo-grid-floating-player__b88--b" href="#">made by hand</a></li>
+    </ul>
+  </section>
+
+  <footer class="ik-halo-grid-floating-player__footer">
+    <p>best viewed with your own two eyes, at whatever size you like</p>
+    <p>if the player is in the way you can drag it by its stripy bar lol</p>
+  </footer>
+</div>
+<!-- ik:end -->
+</main>
+<script src="script.js"></script>
+</body>
+</html>

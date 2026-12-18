@@ -1,0 +1,40 @@
+{
+  "id": "templates/polka-dot-sidebar-home",
+  "name": "Polka-dot sidebar home page",
+  "category": "templates",
+  "pattern": "home-page-template",
+  "summary": "A cheerful spotty home page: dotted banner, left button nav and colour picker, welcome, status, click-to-fill dot jar, update log and button wall.",
+  "tags": ["homepage", "polka-dot", "sidebar", "update-log", "status", "template", "counter"],
+  "aesthetics": ["handmade", "kawaii", "web1"],
+  "provenance": "observed",
+  "sources": [{"site": "spotties.neocities.org", "url": "https://spotties.neocities.org", "note": "Our one fetch of this page failed, so nothing of its layout or look was seen; only the site's name suggested the polka-dot theme, and the classic sidebar structure is our own choice."}],
+  "tokens": {
+    "--ik-paper": "box background",
+    "--ik-ink": "text, outlines and hard shadows",
+    "--ik-head": "headings, current link, buttons and the jar lid",
+    "--ik-soft": "soft panel fill behind banner, nav pills and footer",
+    "--ik-dot": "main dot colour and box shadows",
+    "--ik-dot-2": "second dot colour",
+    "--ik-dot-3": "third dot colour and title shadow",
+    "--ik-font-head": "display font for titles, nav and buttons",
+    "--ik-font-body": "body text font",
+    "--ik-font-mono": "dates, status labels, counter and badge text",
+    "--ik-radius": "box corner rounding",
+    "--ik-dot-gap": "spacing of the banner's dot pattern",
+    "--ik-speed": "hover and press transition speed"
+  },
+  "slots": [
+    "banner: mascot art, kicker, site name and tagline",
+    "nav: list of page links, current page marked",
+    "scheme: spot colour picker buttons and note",
+    "welcome: portrait art, greeting and intro text, small note",
+    "status: right-now list of label and value pairs",
+    "jar: dot jar heading, starting count (data-ik-start) and button text",
+    "updates: dated update log (data-ik-visible) and toggle",
+    "buttons: 88x31 friend buttons and link-me note",
+    "footer: small print, visitor number and footer links"
+  ],
+  "js": true,
+  "motion": "css",
+  "a11y": "Real links and buttons with visible dashed focus; swatches report aria-pressed, the update toggle reports aria-expanded, the jar count is a polite live region, and reduced motion stops the wobble and the dot drop."
+}

@@ -1,0 +1,25 @@
+{
+  "site": "cdring.neocities.org",
+  "url": "https://cdring.neocities.org",
+  "title": "CDRing",
+  "fetched": ["https://cdring.neocities.org"],
+  "summary": "The home page of a small webring for music lovers of any kind: a logo graphic, a pipe-separated text menu, a shouty join heading, a short explanation of the ring, its member buttons, a quoted definition of what a webring is, a founding date, credits and a free-host footer. Only the page text and markup were readable; no stylesheet or inline colours could be seen.",
+  "aesthetics": ["web1", "90s", "handmade"],
+  "palette": [],
+  "fonts": [],
+  "layout": "One centred vertical column, no sidebars, with sections separated by plain horizontal rules; logo on top, a text menu under it, the content stacked below and a small host footer at the bottom.",
+  "elements": [
+    {"pattern": "new:logo-banner-graphic", "category": "decorations", "where": "top, centred", "desc": "An image logo of the ring's name, apparently animated, linking back to the home page."},
+    {"pattern": "new:plain-rule-divider", "category": "decorations", "where": "between each group of sections", "desc": "Plain horizontal rules break the page into the logo, the menu, the content and the footer."},
+    {"pattern": "new:pipe-text-nav", "category": "navigation", "where": "under the logo", "desc": "A single line of text links separated by vertical bars: home, rules, join, the members shelf, the widget and an albums page."},
+    {"pattern": "new:flanked-shout-heading", "category": "text-effects", "where": "top of the content", "desc": "An all-caps 'join us' heading with double exclamation marks, with a small animated graphic on each side."},
+    {"pattern": "new:ring-intro-blurb", "category": "content", "where": "under the join heading", "desc": "A question-style heading and a short friendly paragraph saying the ring is for anything to do with music, pointing to the rules and inviting people to join."},
+    {"pattern": "buttons-88x31-set", "category": "decorations", "where": "middle of the column", "desc": "A two-cell table showing the ring's two link buttons (one still, one animated), with a credit line naming the person who drew them."},
+    {"pattern": "dictionary-definition", "category": "content", "where": "after the buttons", "desc": "A casual 'what is a webring?' heading followed by a quoted encyclopedia-style definition, with a playful misspelling of the source."},
+    {"pattern": "new:founded-date-note", "category": "content", "where": "after the definition", "desc": "One line giving the date the ring was started."},
+    {"pattern": "credits-list", "category": "content", "where": "after the founding note", "desc": "A line saying who manages the ring and which webring script powers it, both linked."},
+    {"pattern": "webring-nav-bar", "category": "social", "where": "end of the content", "desc": "A bare link to a member site's ring page, standing in for the ring's navigation widget."},
+    {"pattern": "footer-link-bar", "category": "navigation", "where": "bottom, after a final rule", "desc": "The free host's small button and a 'get your own free home page' link."}
+  ],
+  "notable": "Very plain and sincere hub page: almost everything is a link or a short paragraph, the charm comes from shouty headings, double question marks, small animated graphics and member buttons. No counters, guestbook, marquee or scripts; the only interaction is following links."
+}

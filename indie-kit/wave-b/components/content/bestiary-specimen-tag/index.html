@@ -1,0 +1,51 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Bestiary specimen tag entry</title>
+<link rel="stylesheet" href="style.css">
+</head>
+<body class="ik-demo">
+<main class="ik-demo__stage">
+<!-- ik:start -->
+<article class="ik-bestiary-specimen-tag" data-ik-id="hatstand-hydra">
+  <header class="ik-bestiary-specimen-tag__head">
+    <p class="ik-bestiary-specimen-tag__no">Creature Feature No. 07</p>
+    <h2 class="ik-bestiary-specimen-tag__name">The Hatstand Hydra</h2>
+    <p class="ik-bestiary-specimen-tag__latin"><i>Pileus triplex domesticus</i></p>
+  </header>
+  <div class="ik-bestiary-specimen-tag__body">
+    <figure class="ik-bestiary-specimen-tag__sketch">
+      <svg viewBox="0 0 120 140" role="img" aria-label="Sketch of the Hatstand Hydra: a wooden pole with three hats and no neck">
+        <rect x="56" y="40" width="8" height="90" fill="var(--ik-ink)"/>
+        <path d="M36 132 h48" stroke="var(--ik-ink)" stroke-width="6" stroke-linecap="round"/>
+        <path d="M60 60 l-30 -14 M60 60 l30 -14" stroke="var(--ik-ink)" stroke-width="5" stroke-linecap="round"/>
+        <rect x="14" y="28" width="26" height="16" fill="var(--ik-accent)"/><rect x="8" y="42" width="38" height="5" fill="var(--ik-accent)"/>
+        <rect x="80" y="30" width="24" height="14" rx="10" fill="var(--ik-accent-2)"/><rect x="76" y="42" width="32" height="5" fill="var(--ik-accent-2)"/>
+        <path d="M46 34 l14 -26 l14 26 z" fill="var(--ik-accent)"/><circle cx="60" cy="8" r="4" fill="var(--ik-accent-2)"/>
+        <circle cx="54" cy="44" r="2.5" fill="var(--ik-ink)"/><circle cx="66" cy="44" r="2.5" fill="var(--ik-ink)"/>
+      </svg>
+      <figcaption>field sketch, drawn in a hurry</figcaption>
+    </figure>
+    <dl class="ik-bestiary-specimen-tag__facts">
+      <dt>Habitat</dt><dd>Hallways, coat cupboards, the back of any green room</dd>
+      <dt>Diet</dt><dd>Lost gloves, umbrellas left "just for a minute"</dd>
+      <dt>Temperament</dt><dd>Polite. Bows constantly. Cannot stop.</dd>
+    </dl>
+    <ul class="ik-bestiary-specimen-tag__stats" aria-label="Ratings out of 5">
+      <li><span>Spookiness</span><meter min="0" max="5" value="1">1 of 5</meter></li>
+      <li><span>Fluffiness</span><meter min="0" max="5" value="2">2 of 5</meter></li>
+      <li><span>Hat count</span><meter min="0" max="5" value="5">5 of 5</meter></li>
+    </ul>
+  </div>
+  <footer class="ik-bestiary-specimen-tag__foot">
+    <button class="ik-bestiary-specimen-tag__spot" type="button">I've seen one!</button>
+    <p class="ik-bestiary-specimen-tag__count" aria-live="polite">Sightings: <b>12</b></p>
+  </footer>
+</article>
+<!-- ik:end -->
+</main>
+<script src="script.js"></script>
+</body>
+</html>

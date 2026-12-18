@@ -1,0 +1,53 @@
+{
+  "id": "templates/arcade-funsite-centered-column",
+  "name": "Arcade funsite home page (centred column)",
+  "category": "templates",
+  "pattern": "home-page-template",
+  "summary": "A cluttered retro-gaming funsite home page in one centred column: logo, badges, blinkies, updates, currently, to-do, gallery and button walls.",
+  "tags": ["homepage", "funsite", "88x31", "blinkies", "updates", "button-wall", "gaming", "single-column"],
+  "aesthetics": ["web1", "maximalist", "pixel", "arcade"],
+  "provenance": "observed",
+  "sources": [
+    {
+      "site": "wackyworkbench.neocities.org",
+      "url": "https://wackyworkbench.neocities.org",
+      "note": "Borrows the structure and mood of a long gaming funsite home page: one centred column of badge rows, blinkies, grouped links, updates, a currently area, chores, screenshots, button walls and link-to-me codes."
+    }
+  ],
+  "tokens": {
+    "--ik-bg": "page base colour under the checker",
+    "--ik-tile": "checker tile colour",
+    "--ik-panel": "dark box and text-on-bright colour",
+    "--ik-ink": "main text colour",
+    "--ik-muted": "small print and old links",
+    "--ik-accent": "yellow accent: logo, links, buttons",
+    "--ik-accent-2": "teal accent: headings, dates, focus",
+    "--ik-accent-3": "pink accent: shadows and blink colour",
+    "--ik-border": "box borders and dividers",
+    "--ik-font": "body font",
+    "--ik-font-head": "logo and big heading font",
+    "--ik-font-mono": "labels, dates and code font",
+    "--ik-width": "widest the column gets",
+    "--ik-blink-speed": "length of one blinkie cycle"
+  },
+  "slots": [
+    "header logo (site name, tagline)",
+    "badge row (eight 88x31 badges)",
+    "blinkies (two rows of five)",
+    "views milestone (number, caption, date)",
+    "navigation (main links, funpages, old funpages)",
+    "welcome heading and intro",
+    "updates log (dated entries)",
+    "currently: status line",
+    "currently: playing now with cartridge art",
+    "housekeeping to-do list",
+    "snapshot shelf (five screenshots with captions)",
+    "neighbours button wall",
+    "elsewhere buttons and banners",
+    "link to me (button, banner and their codes)",
+    "footer small print"
+  ],
+  "js": true,
+  "motion": "css",
+  "a11y": "Real links, buttons, checkboxes and text boxes with visible focus; the gallery buttons report their pressed state and the caption is announced; reduced motion stops the blinkies, the milestone wobble and the gallery fade."
+}

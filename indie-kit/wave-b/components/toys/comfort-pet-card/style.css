@@ -1,0 +1,259 @@
+/* Demo backdrop: soft earthy checker like a shelf liner */
+.ik-demo {
+  margin: 0;
+  background: #e9dcc0;
+}
+
+.ik-demo__stage {
+  min-height: 100vh;
+  box-sizing: border-box;
+  display: grid;
+  place-items: center;
+  padding: 16px 10px;
+  background-color: #e9dcc0;
+  background-image:
+    linear-gradient(45deg, #dccba8 25%, transparent 25%, transparent 75%, #dccba8 75%),
+    linear-gradient(45deg, #dccba8 25%, transparent 25%, transparent 75%, #dccba8 75%);
+  background-size: 28px 28px;
+  background-position: 0 0, 14px 14px;
+}
+
+.ik-comfort-pet-card {
+  --ik-card-bg: #fbf4e2;
+  --ik-card-edge: #4a3424;
+  --ik-ink: #2f2219;
+  --ik-accent: #8a3b12;
+  --ik-window-bg: #d7e4c4;
+  --ik-pet-skin: #e0782f;
+  --ik-pet-spot: #3a2a1e;
+  --ik-heart: #b3263c;
+  --ik-heart-empty: #b9a98c;
+  --ik-font: "Trebuchet MS", Verdana, sans-serif;
+  --ik-bob-time: 2.8s;
+
+  box-sizing: border-box;
+  width: min(340px, 100%);
+  padding: 12px;
+  font: 13px/1.45 var(--ik-font);
+  color: var(--ik-ink);
+  background: var(--ik-card-bg);
+  border: 3px solid var(--ik-card-edge);
+  box-shadow: 5px 5px 0 var(--ik-card-edge);
+}
+
+.ik-comfort-pet-card *,
+.ik-comfort-pet-card *::before,
+.ik-comfort-pet-card *::after {
+  box-sizing: border-box;
+}
+
+.ik-comfort-pet-card p {
+  margin: 0 0 8px;
+}
+
+.ik-comfort-pet-card__head {
+  margin-bottom: 8px;
+  padding-bottom: 6px;
+  border-bottom: 2px dashed var(--ik-card-edge);
+}
+
+.ik-comfort-pet-card__name {
+  margin: 0;
+  font: bold 20px/1.2 Georgia, "Times New Roman", serif;
+  color: var(--ik-accent);
+}
+
+.ik-comfort-pet-card__name small {
+  font: italic 13px/1 var(--ik-font);
+  color: var(--ik-ink);
+}
+
+.ik-comfort-pet-card__adopted {
+  font-size: 11px;
+}
+
+.ik-comfort-pet-card__window {
+  position: relative;
+  margin-bottom: 8px;
+  padding: 10px 8px 4px;
+  background:
+    radial-gradient(circle at 20% 20%, rgba(255, 255, 255, 0.7) 0 6%, transparent 7%),
+    var(--ik-window-bg);
+  border: 3px inset var(--ik-card-edge);
+  overflow: hidden;
+}
+
+.ik-comfort-pet-card__pet {
+  display: block;
+  width: min(220px, 90%);
+  height: auto;
+  margin: 0 auto;
+  transform-origin: 50% 90%;
+  animation: ik-comfort-pet-card-bob var(--ik-bob-time) ease-in-out infinite;
+}
+
+.ik-comfort-pet-card__pebble {
+  fill: #9a958c;
+  stroke: var(--ik-card-edge);
+  stroke-width: 2;
+}
+
+.ik-comfort-pet-card__skin {
+  fill: var(--ik-pet-skin);
+  stroke: var(--ik-card-edge);
+  stroke-width: 2;
+  stroke-linecap: round;
+  stroke-linejoin: round;
+}
+
+.ik-comfort-pet-card__spot,
+.ik-comfort-pet-card__eye {
+  fill: var(--ik-pet-spot);
+}
+
+.ik-comfort-pet-card__eye-shut,
+.ik-comfort-pet-card__mouth {
+  fill: none;
+  stroke: var(--ik-pet-spot);
+  stroke-width: 1.8;
+  stroke-linecap: round;
+}
+
+.ik-comfort-pet-card__eye-shut,
+.ik-comfort-pet-card__blush {
+  opacity: 0;
+}
+
+.ik-comfort-pet-card__blush {
+  fill: var(--ik-heart);
+}
+
+.ik-comfort-pet-card--happy .ik-comfort-pet-card__blush {
+  opacity: 0.55;
+}
+
+.ik-comfort-pet-card--asleep .ik-comfort-pet-card__eye {
+  opacity: 0;
+}
+
+.ik-comfort-pet-card--asleep .ik-comfort-pet-card__eye-shut {
+  opacity: 1;
+}
+
+.ik-comfort-pet-card--asleep .ik-comfort-pet-card__pet {
+  animation-duration: calc(var(--ik-bob-time) * 2);
+}
+
+.ik-comfort-pet-card--wiggle .ik-comfort-pet-card__pet {
+  animation: ik-comfort-pet-card-wiggle 0.5s ease-in-out 1;
+}
+
+.ik-comfort-pet-card__float {
+  position: absolute;
+  top: 18%;
+  left: 62%;
+  font: bold 18px/1 var(--ik-font);
+  color: var(--ik-accent);
+  opacity: 0;
+}
+
+.ik-comfort-pet-card__float--go {
+  animation: ik-comfort-pet-card-float 1.4s ease-out 1 forwards;
+}
+
+.ik-comfort-pet-card__meter {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: 8px;
+}
+
+.ik-comfort-pet-card__hearts {
+  font-size: 18px;
+  letter-spacing: 2px;
+  color: var(--ik-heart-empty);
+}
+
+.ik-comfort-pet-card__hearts b {
+  font-weight: normal;
+  color: var(--ik-heart);
+}
+
+.ik-comfort-pet-card__level {
+  font-size: 11px;
+}
+
+.ik-comfort-pet-card__says {
+  min-height: 2.9em;
+  padding: 6px 8px;
+  font-style: italic;
+  background: #fff;
+  border: 2px solid var(--ik-card-edge);
+}
+
+.ik-comfort-pet-card__actions {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 6px;
+  margin-bottom: 8px;
+}
+
+.ik-comfort-pet-card__btn {
+  flex: 1 1 auto;
+  padding: 5px 8px;
+  font: bold 12px/1.3 var(--ik-font);
+  color: var(--ik-card-bg);
+  background: var(--ik-card-edge);
+  border: 2px outset var(--ik-heart-empty);
+  cursor: pointer;
+}
+
+.ik-comfort-pet-card__btn:hover {
+  background: var(--ik-accent);
+}
+
+.ik-comfort-pet-card__btn:active {
+  border-style: inset;
+}
+
+.ik-comfort-pet-card__btn:focus-visible {
+  outline: 3px dashed var(--ik-accent);
+  outline-offset: 2px;
+}
+
+.ik-comfort-pet-card__total {
+  font-size: 11px;
+}
+
+.ik-comfort-pet-card__count {
+  color: var(--ik-accent);
+}
+
+@keyframes ik-comfort-pet-card-bob {
+  0%, 100% { transform: translateY(0); }
+  50% { transform: translateY(-2px); }
+}
+
+@keyframes ik-comfort-pet-card-wiggle {
+  0%, 100% { transform: rotate(0); }
+  30% { transform: rotate(-3deg); }
+  70% { transform: rotate(3deg); }
+}
+
+@keyframes ik-comfort-pet-card-float {
+  0% { opacity: 0; transform: translateY(6px); }
+  25% { opacity: 1; }
+  100% { opacity: 0; transform: translateY(-40px); }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .ik-comfort-pet-card__pet,
+  .ik-comfort-pet-card--wiggle .ik-comfort-pet-card__pet,
+  .ik-comfort-pet-card--asleep .ik-comfort-pet-card__pet {
+    animation: none;
+  }
+  .ik-comfort-pet-card__float--go {
+    animation: none;
+    opacity: 1;
+  }
+}

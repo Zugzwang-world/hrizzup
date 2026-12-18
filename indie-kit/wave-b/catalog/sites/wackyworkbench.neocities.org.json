@@ -1,0 +1,31 @@
+{
+  "site": "wackyworkbench.neocities.org",
+  "url": "https://wackyworkbench.neocities.org",
+  "title": "Wacky Workbench (funsite home page)",
+  "fetched": ["https://wackyworkbench.neocities.org"],
+  "summary": "A long-running retro-gaming and cartoon fandom 'funsite': one centred column that stacks logos, rows of 88x31 badges and blinkies, a views milestone, grouped text links, a big welcome graphic, a dated update log, a 'currently' status area with what is being played, a housekeeping to-do list, a screenshot strip, a huge neighbour button wall and link-to-me codes. The fetch returned page text only, so colours and fonts were not visible.",
+  "aesthetics": ["web1", "maximalist", "pixel", "arcade"],
+  "palette": [],
+  "fonts": [],
+  "layout": "Single centred column about 850px wide with no sidebar; everything stacks top to bottom in one long scroll, navigation near the top and button walls near the bottom.",
+  "elements": [
+    {"pattern": "wordart-styles", "category": "text-effects", "where": "top of the column", "desc": "Two stacked logo graphics forming the site's header title."},
+    {"pattern": "buttons-88x31-set", "category": "decorations", "where": "under the logos", "desc": "A row of eight small 88x31 badges about hosting, image formats and favourite games."},
+    {"pattern": "blinkies-150x20-set", "category": "decorations", "where": "under the badge row", "desc": "Two rows of five animated blinkies, some credited to the artists who made them."},
+    {"pattern": "new:views-milestone-badge", "category": "decorations", "where": "under the blinkies", "desc": "A celebration graphic for reaching a big page-view milestone, captioned with the date it happened."},
+    {"pattern": "navbar-button-row", "category": "navigation", "where": "below the milestone", "desc": "Plain text links in groups: refresh, profile and about, then current funpages, then a set of older outdated funpages."},
+    {"pattern": "pixel-bitmap-heading", "category": "text-effects", "where": "start of the main content", "desc": "A large scaled-up pixel 'welcome' graphic used as a section heading."},
+    {"pattern": "about-me-card", "category": "content", "where": "under the welcome graphic", "desc": "A short friendly paragraph introducing the site and its owner."},
+    {"pattern": "changelog-update-log", "category": "content", "where": "after the intro", "desc": "Four dated update entries, newest first, written as plain text and separated by dividers, including notes about small code tidy-ups."},
+    {"pattern": "pixel-bitmap-heading", "category": "text-effects", "where": "after the updates", "desc": "A second large scaled pixel heading reading 'currently'."},
+    {"pattern": "status-mood-widget", "category": "social", "where": "currently section", "desc": "A link to an external status line service showing the owner's latest status."},
+    {"pattern": "currently-widget", "category": "social", "where": "currently section", "desc": "A 'playing right now' entry naming a console game, marked first time playing, with a picture and an unfilled placeholder line."},
+    {"pattern": "todo-list", "category": "widgets", "where": "after the status", "desc": "A plain bulleted housekeeping to-do list of site chores."},
+    {"pattern": "screenshot-gallery-retro", "category": "media", "where": "middle of the page", "desc": "Five game screenshots in one row under a gallery label."},
+    {"pattern": "button-wall-88x31", "category": "social", "where": "lower page", "desc": "A dense grid of about fifty linked 88x31 buttons to neighbouring sites."},
+    {"pattern": "button-wall-88x31", "category": "social", "where": "below the neighbours", "desc": "Two more rows of outgoing and miscellaneous site buttons plus a short row of wider banners."},
+    {"pattern": "link-back-button-code", "category": "social", "where": "near the bottom", "desc": "The site's own buttons and banners, each shown with its HTML code in a text box that selects itself on click."},
+    {"pattern": "footer-link-bar", "category": "navigation", "where": "bottom", "desc": "Small print asking visitors to save images rather than hotlink, a tip about clicking code boxes, and a coded-by line with a year range."}
+  ],
+  "notable": "The page is almost entirely made of small image buttons and blinkies, so it reads as a collage of badges around a thin spine of text; the code boxes select their text on click for easy copying; the site is old (2017 onward) and keeps an 'outdated funpages' group instead of deleting old pages."
+}

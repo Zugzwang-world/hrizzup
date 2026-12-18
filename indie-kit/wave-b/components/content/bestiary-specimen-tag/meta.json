@@ -1,0 +1,26 @@
+{
+  "id": "content/bestiary-specimen-tag",
+  "name": "Bestiary specimen tag entry",
+  "category": "content",
+  "pattern": "bestiary-entry",
+  "summary": "A creature-feature field entry on taped paper: numbered tag, sketch, facts, rating meters and a one-time 'I've seen one' sighting counter.",
+  "tags": ["bestiary", "creature", "field-guide", "monster", "stats", "counter"],
+  "aesthetics": ["handmade", "stationery"],
+  "provenance": "observed",
+  "sources": [{"site": "clownfred.zone", "url": "https://clownfred.zone", "note": "The home page's update log announces a running series of creature feature pages, one invented creature at a time."}],
+  "tokens": {
+    "--ik-paper": "card paper colour",
+    "--ik-ink": "outlines and text",
+    "--ik-accent": "creature name and meter colour",
+    "--ik-accent-2": "fact labels and button",
+    "--ik-tag": "number tag and tape colour",
+    "--ik-font-head": "name and labels font",
+    "--ik-font-body": "body font",
+    "--ik-font-hand": "handwritten bits font",
+    "--ik-speed": "button press speed"
+  },
+  "slots": ["feature number", "creature name", "latin name", "sketch SVG", "facts list", "rating meters", "base sighting count", "entry id (data-ik-id)"],
+  "js": true,
+  "motion": "css",
+  "a11y": "Facts are a definition list, ratings are native meters with text fallbacks, the sighting button is a real button and the new count is announced politely; reduced motion drops the press transition."
+}

@@ -1,0 +1,66 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Pixel figurine adoption shelf</title>
+<link rel="stylesheet" href="style.css">
+</head>
+<body class="ik-demo">
+<main class="ik-demo__stage">
+<!-- ik:start -->
+<section class="ik-pixel-figurine-adopt-shelf" data-ik-site="the Pocket Reliquary" data-ik-path="/adopts/" aria-labelledby="ik-pfas-title">
+  <header class="ik-pixel-figurine-adopt-shelf__head">
+    <h2 id="ik-pfas-title" class="ik-pixel-figurine-adopt-shelf__title">Adopt a trinket</h2>
+    <p class="ik-pixel-figurine-adopt-shelf__rules">Pick one little figure, copy its code and give it a home on your site. Keep the "adopted from" line so its family can visit. Swapping later is allowed; they do not hold grudges.</p>
+  </header>
+  <ul class="ik-pixel-figurine-adopt-shelf__shelf">
+    <li class="ik-pixel-figurine-adopt-shelf__card" data-ik-hat="mitre" data-ik-body="robe">
+      <canvas class="ik-pixel-figurine-adopt-shelf__art" width="10" height="12" role="img" aria-label="A wax bishop in a tall gold mitre"></canvas>
+      <h3 class="ik-pixel-figurine-adopt-shelf__name">Candlewick Bishop</h3>
+      <p class="ik-pixel-figurine-adopt-shelf__trait">Made of wax. Blesses toast.</p>
+      <button type="button" class="ik-pixel-figurine-adopt-shelf__adopt" aria-pressed="false">Adopt me</button>
+    </li>
+    <li class="ik-pixel-figurine-adopt-shelf__card" data-ik-hat="antennae" data-ik-body="wings">
+      <canvas class="ik-pixel-figurine-adopt-shelf__art" width="10" height="12" role="img" aria-label="A moth lady with feathery antennae and gold wings"></canvas>
+      <h3 class="ik-pixel-figurine-adopt-shelf__name">Mothwife</h3>
+      <p class="ik-pixel-figurine-adopt-shelf__trait">Eats only cardigans.</p>
+      <button type="button" class="ik-pixel-figurine-adopt-shelf__adopt" aria-pressed="false">Adopt me</button>
+    </li>
+    <li class="ik-pixel-figurine-adopt-shelf__card" data-ik-hat="pointy" data-ik-body="dress">
+      <canvas class="ik-pixel-figurine-adopt-shelf__art" width="10" height="12" role="img" aria-label="A tiny witch in a pointed hat and green dress"></canvas>
+      <h3 class="ik-pixel-figurine-adopt-shelf__name">Hedge Witch, Small</h3>
+      <p class="ik-pixel-figurine-adopt-shelf__trait">Knows one spell: finding keys.</p>
+      <button type="button" class="ik-pixel-figurine-adopt-shelf__adopt" aria-pressed="false">Adopt me</button>
+    </li>
+    <li class="ik-pixel-figurine-adopt-shelf__card" data-ik-hat="halo" data-ik-body="cloak">
+      <canvas class="ik-pixel-figurine-adopt-shelf__art" width="10" height="12" role="img" aria-label="A saint with a crooked halo in a dark cloak"></canvas>
+      <h3 class="ik-pixel-figurine-adopt-shelf__name">Saint of Lost Socks</h3>
+      <p class="ik-pixel-figurine-adopt-shelf__trait">Halo slightly wonky. Answers prayers on laundry day.</p>
+      <button type="button" class="ik-pixel-figurine-adopt-shelf__adopt" aria-pressed="false">Adopt me</button>
+    </li>
+    <li class="ik-pixel-figurine-adopt-shelf__card" data-ik-hat="crown" data-ik-body="robe">
+      <canvas class="ik-pixel-figurine-adopt-shelf__art" width="10" height="12" role="img" aria-label="A queen with a gold crown and wine robe"></canvas>
+      <h3 class="ik-pixel-figurine-adopt-shelf__name">The Button Queen</h3>
+      <p class="ik-pixel-figurine-adopt-shelf__trait">Rules every coat in the hallway.</p>
+      <button type="button" class="ik-pixel-figurine-adopt-shelf__adopt" aria-pressed="false">Adopt me</button>
+    </li>
+    <li class="ik-pixel-figurine-adopt-shelf__card" data-ik-hat="buns" data-ik-body="dress">
+      <canvas class="ik-pixel-figurine-adopt-shelf__art" width="10" height="12" role="img" aria-label="A girl with two gold hair buns and a green dress"></canvas>
+      <h3 class="ik-pixel-figurine-adopt-shelf__name">Dumpling</h3>
+      <p class="ik-pixel-figurine-adopt-shelf__trait">Hums when the kettle boils.</p>
+      <button type="button" class="ik-pixel-figurine-adopt-shelf__adopt" aria-pressed="false">Adopt me</button>
+    </li>
+  </ul>
+  <div class="ik-pixel-figurine-adopt-shelf__panel">
+    <p class="ik-pixel-figurine-adopt-shelf__chosen" role="status" aria-live="polite">Nobody adopted yet. They are all looking at you.</p>
+    <label class="ik-pixel-figurine-adopt-shelf__label" for="ik-pfas-code">Adoption code</label>
+    <textarea id="ik-pfas-code" class="ik-pixel-figurine-adopt-shelf__code" rows="2" readonly>Choose a trinket first.</textarea>
+    <button type="button" class="ik-pixel-figurine-adopt-shelf__copy" disabled>Copy the code</button>
+  </div>
+</section>
+<!-- ik:end -->
+</main>
+<script src="script.js"></script>
+</body>
+</html>

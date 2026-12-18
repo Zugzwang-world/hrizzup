@@ -1,0 +1,28 @@
+{
+  "id": "templates/lcd-green-review-column",
+  "name": "LCD-green handheld review home page",
+  "category": "templates",
+  "pattern": "home-page-template",
+  "summary": "A one-console game review archive in four LCD greens: drawn handheld banner, text nav, button wall, highlights, update log and FAQ with counter.",
+  "tags": ["homepage", "reviews", "handheld", "games", "update-log", "button-wall", "template"],
+  "aesthetics": ["handmade", "web1", "2000s", "pixel"],
+  "provenance": "observed",
+  "sources": [{"site": "thegameboyabyss.neocities.org", "url": "https://thegameboyabyss.neocities.org", "note": "Borrows the single-column structure and cosy, self-mocking review-archive mood: banner, text nav, badge strip, big heading, three highlights, feed link, dated updates, divider and question-led about sections."}],
+  "tokens": {
+    "--ik-screen": "main page green",
+    "--ik-screen-2": "banner, highlight and button green",
+    "--ik-ink": "darkest green for text and outlines",
+    "--ik-shade": "mid green for links and dashes",
+    "--ik-shell": "drawn console shell grey",
+    "--ik-berry": "accent for buttons, dates and focus",
+    "--ik-paper": "pale panel background",
+    "--ik-font-body": "body text font",
+    "--ik-font-head": "headings, nav and digits font",
+    "--ik-col": "maximum column width",
+    "--ik-speed": "speed of the hop and saving loops"
+  },
+  "slots": ["banner: drawn handheld, site name and tagline", "nav: text link row", "welcome: one-line greeting", "buttons: 88x31 friend badges", "hero: heading, intro and saving animation", "highlights: three featured posts", "feed: feed link", "updates: recent log and older updates toggle", "divider: pixel diamonds", "faq: about questions and view counter (data-ik-count)", "footer: repeat nav and small print"],
+  "js": true,
+  "motion": "css",
+  "a11y": "Real links and buttons with dashed focus rings; the older-updates toggle reports aria-expanded; decorative art is hidden from screen readers; reduced motion stops the hop and saving loops."
+}

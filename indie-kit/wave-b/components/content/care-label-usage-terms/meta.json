@@ -1,0 +1,27 @@
+{
+  "id": "content/care-label-usage-terms",
+  "name": "Care-label usage terms",
+  "category": "content",
+  "pattern": "rules-terms-box",
+  "summary": "An artist's please-don't-take-my-art rules drawn as a stitched fabric care label with laundry-style symbols, flipping over to a made-by note.",
+  "tags": ["rules", "terms", "copyright", "art", "label", "flip"],
+  "aesthetics": ["kawaii", "handmade"],
+  "provenance": "observed",
+  "sources": [{"site": "strawbunimilk.neocities.org", "url": "https://strawbunimilk.neocities.org", "note": "The page closes with a notice that its art and code are not free to take; this turns that kind of notice into a cute, readable rules tag."}],
+  "tokens": {
+    "--ik-fabric": "label cloth colour",
+    "--ik-weave": "fine woven texture lines",
+    "--ik-stitch": "stitching, loop and drop shadow",
+    "--ik-ink": "text, symbol outlines and focus ring",
+    "--ik-ok": "allowed symbol fill",
+    "--ik-no": "not-allowed symbol fill and button",
+    "--ik-ask": "ask-first symbol fill and button hover",
+    "--ik-font": "label body font",
+    "--ik-font-head": "title and button font",
+    "--ik-flip-time": "how long the flip takes"
+  },
+  "slots": ["front title", "front subtitle", "rule lines with symbols", "size joke", "back title", "back paragraphs", "contact link", "start side (data-ik-start)"],
+  "js": true,
+  "motion": "css",
+  "a11y": "The flip is a real toggle button with aria-pressed; the hidden side is inert and hidden from screen readers; symbols are decorative; reduced motion swaps sides without turning."
+}

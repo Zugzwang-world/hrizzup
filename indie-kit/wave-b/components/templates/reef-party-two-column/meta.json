@@ -1,0 +1,30 @@
+{
+  "id": "templates/reef-party-two-column",
+  "name": "Reef party two-column home page",
+  "category": "templates",
+  "pattern": "home-page-template",
+  "summary": "A sea-slug fan's rock-pool home page: wavy banner with a drawn slug, bubble nav, welcome, guest-list cards, tide log, sidebar extras and footer.",
+  "tags": ["homepage", "underwater", "sea-slug", "two-column", "update-log", "template"],
+  "aesthetics": ["handmade", "kawaii", "maximalist"],
+  "provenance": "observed",
+  "sources": [{"site": "seaslug.party", "url": "https://seaslug.party", "note": "The page itself could not be fetched, so only the site's sea-slug party theme was borrowed; the two-column layout and sections are a common arrangement, not copied."}],
+  "tokens": {
+    "--ik-sea": "page shell background",
+    "--ik-deep": "panel shadows, footer and counter background",
+    "--ik-paper": "panel background and light text",
+    "--ik-ink": "outlines and body text",
+    "--ik-pink": "nav buttons, welcome stripe and title tint",
+    "--ik-violet": "headings, links, slug body and date tags",
+    "--ik-sun": "current nav item, wave button, slug frills and focus ring",
+    "--ik-mint": "kicker, notes and status stripe",
+    "--ik-font-head": "display font for titles, buttons and dates",
+    "--ik-font-body": "body text font",
+    "--ik-radius": "panel corner rounding",
+    "--ik-speed": "letter bob and slug crawl speed",
+    "--ik-bubble-speed": "how long a bubble takes to rise"
+  },
+  "slots": ["bubbles: decorative rising bubbles", "banner: mascot drawing, kicker, site title and tagline", "nav: list of page links", "welcome: heading, intro paragraphs and tip note", "guests: three creature cards with names and blurbs", "updates: dated tide log with older entries folded", "status: currently list (mood, tide, drawing, snack)", "wave: wave button and count (data-ik-start)", "buttons: 88x31 friend buttons", "footer: small print and links"],
+  "js": true,
+  "motion": "css",
+  "a11y": "Real links and buttons with a two-colour focus ring; the title is read once as plain text; the log toggle reports aria-expanded and the count is announced politely; reduced motion stops the bubbles, bobbing letters and wiggle."
+}

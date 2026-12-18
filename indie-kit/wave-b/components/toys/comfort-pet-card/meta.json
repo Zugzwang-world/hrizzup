@@ -1,0 +1,34 @@
+{
+  "id": "toys/comfort-pet-card",
+  "name": "Comfort pet card",
+  "category": "toys",
+  "pattern": "virtual-pet",
+  "summary": "An adopted-pet card with an original newt you comfort by patting, humming or tucking in, filling a five-heart meter.",
+  "tags": ["pet", "adoptable", "comfort", "hearts", "widget", "sidebar"],
+  "aesthetics": ["handmade", "2000s", "nature"],
+  "provenance": "observed",
+  "sources": [
+    {
+      "site": "spiritcellar.neocities.org",
+      "url": "https://spiritcellar.neocities.org",
+      "note": "The home page introduces an adopted pet creature by name and invites visitors to give it a comforting gesture."
+    }
+  ],
+  "tokens": {
+    "--ik-card-bg": "card face colour",
+    "--ik-card-edge": "border, shadow and button colour",
+    "--ik-ink": "text colour",
+    "--ik-accent": "name, counts and hover colour",
+    "--ik-window-bg": "pet window background",
+    "--ik-pet-skin": "pet body colour",
+    "--ik-pet-spot": "spots, eyes and mouth",
+    "--ik-heart": "full hearts and blush",
+    "--ik-heart-empty": "empty hearts and button bevel",
+    "--ik-font": "card font",
+    "--ik-bob-time": "how long one gentle bob takes"
+  },
+  "slots": ["pet name (data-ik-name)", "species line", "adopted line", "opening speech line", "gesture button labels", "total line"],
+  "js": true,
+  "motion": "css",
+  "a11y": "Gestures are real buttons; the pet's reply is a polite live region and the meter has a text level; reduced motion stops the bob and wiggle and shows the floating symbol still."
+}

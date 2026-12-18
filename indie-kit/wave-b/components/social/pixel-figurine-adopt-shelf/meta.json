@@ -1,0 +1,28 @@
+{
+  "id": "social/pixel-figurine-adopt-shelf",
+  "name": "Pixel figurine adoption shelf",
+  "category": "social",
+  "pattern": "adoptables-grid",
+  "summary": "A curio cabinet of arched niches holding canvas-drawn pixel figurines; adopt one to get its copyable image code, remembered between visits.",
+  "tags": ["adoptables", "adopt", "pixel-art", "copy-code", "collection", "cabinet"],
+  "aesthetics": ["pixel", "handmade", "gothic"],
+  "provenance": "observed",
+  "sources": [{"site": "dollarchive.neocities.org", "url": "https://dollarchive.neocities.org", "note": "The home page links an adoptions section beside its bestiary, part of a site built around the owner's own pixel figures."}],
+  "tokens": {
+    "--ik-paper": "card paper, figure skin and button text",
+    "--ik-ink": "outlines, eyes and text",
+    "--ik-wine": "titles, buttons and robes",
+    "--ik-gold": "frames, hair, crowns and chosen card",
+    "--ik-moss": "dresses, panel rule and adopted button",
+    "--ik-cloak": "pointed hats and dark cloaks",
+    "--ik-niche": "arched niche behind each figure",
+    "--ik-wood": "cabinet shelf colour",
+    "--ik-font-head": "titles and body font",
+    "--ik-font-mono": "buttons, label and code font",
+    "--ik-speed": "hover and press speed"
+  },
+  "slots": ["title and adoption rules", "figurine cards: hat, body, name and trait", "site name and image path in data-ik-site and data-ik-path", "status line text"],
+  "js": true,
+  "motion": "css",
+  "a11y": "Adopt buttons are real toggle buttons with aria-pressed, the status line is announced politely, each canvas has a text label, and the chosen figure's hop stops under reduced motion."
+}

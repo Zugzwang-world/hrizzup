@@ -1,0 +1,26 @@
+{
+  "site": "kalechips.neocities.org",
+  "url": "https://kalechips.neocities.org",
+  "title": "Kalechips",
+  "fetched": ["https://kalechips.neocities.org"],
+  "summary": "A playful, self-mocking personal home page in one stacked, phone-friendly column: a skip link and two groups of menu links, a mirror notice, a jokey welcome with a random-page link, a dated what's-new log, a list of recent blog posts with feed links, a corner of small badges and a footer full of small print. Only the page text could be read (a stored copy), so colours and fonts were not visible.",
+  "aesthetics": ["handmade", "minimal", "nature"],
+  "palette": [],
+  "fonts": [],
+  "layout": "Single stacked column that reads well on a phone: header with the site name and a two-part menu, then the content sections one under another, then a footer with anchors back to the top and to the menu. No sidebar could be confirmed from the text-only fetch.",
+  "elements": [
+    {"pattern": "new:skip-link", "category": "navigation", "where": "very top", "desc": "A skip-to-content link that stays hidden until it receives keyboard focus."},
+    {"pattern": "navbar-button-row", "category": "navigation", "where": "header", "desc": "The site name followed by eight menu links split into two groups of four: content pages first, then personal and social pages such as the guestbook and newsletter."},
+    {"pattern": "notice-warning-boxes", "category": "content", "where": "top of main column, under the main heading", "desc": "A bold notice saying this copy is a mirror and pointing to where the main site lives."},
+    {"pattern": "about-me-card", "category": "content", "where": "main column", "desc": "A short welcome paragraph with a joke about the site's name, plus a link that sends the visitor to a random page."},
+    {"pattern": "random-page-button", "category": "navigation", "where": "inside the welcome", "desc": "A surprise-me link that picks one of the site's pages at random."},
+    {"pattern": "notice-warning-boxes", "category": "content", "where": "after the welcome", "desc": "A one-line, cheerful note addressed to visitors reading on a phone."},
+    {"pattern": "changelog-update-log", "category": "content", "where": "main column", "desc": "A what's-new list of four dated bullets, newest first, ending in a link to older updates."},
+    {"pattern": "blog-post-list", "category": "content", "where": "main column", "desc": "Five recent posts with titles and dates, followed by links to the feed and the full archive."},
+    {"pattern": "button-wall-88x31", "category": "social", "where": "bottom of main column", "desc": "A sticker corner of small image badges: a linked pair of pride flags, a responsive-site button, a joke warning badge and two rows of tiny pixel game-character friends."},
+    {"pattern": "footer-link-bar", "category": "navigation", "where": "footer", "desc": "A friend-site line, a licence note and small links to the sitemap, credits, accessibility page and feed."},
+    {"pattern": "last-updated-stamp", "category": "social", "where": "footer", "desc": "A last-modified date in the small print."},
+    {"pattern": "back-to-top-button", "category": "navigation", "where": "footer", "desc": "Two anchors, one back to the top of the page and one back to the menu."}
+  ],
+  "notable": "Fetch returned text only (from a stored copy, no CSS or images), so the visual read is tone only: green, food-pun humour, a strong accessibility streak (skip link, accessibility page, back-to-menu anchor) and a badge corner. Palette and fonts left empty rather than guessed."
+}

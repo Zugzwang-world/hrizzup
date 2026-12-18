@@ -1,0 +1,44 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Help-file accordion</title>
+<link rel="stylesheet" href="style.css">
+</head>
+<body class="ik-demo">
+<main class="ik-demo__stage">
+<!-- ik:start -->
+<section class="ik-help-file-accordion" aria-labelledby="ikhfa-title">
+  <h2 class="ik-help-file-accordion__title" id="ikhfa-title">MOSSPAINT.HLP - Help Topics</h2>
+  <div class="ik-help-file-accordion__toolbar">
+    <button type="button" class="ik-help-file-accordion__tool" data-ik-action="open">Expand all</button>
+    <button type="button" class="ik-help-file-accordion__tool" data-ik-action="close">Collapse all</button>
+    <label class="ik-help-file-accordion__search">Find: <input type="search" class="ik-help-file-accordion__input" placeholder="type a word"></label>
+  </div>
+  <div class="ik-help-file-accordion__page">
+    <p class="ik-help-file-accordion__intro">Pick a topic. Green words jump to more help.</p>
+    <div class="ik-help-file-accordion__topic">
+      <h3 class="ik-help-file-accordion__head"><button type="button" class="ik-help-file-accordion__toggle" aria-expanded="true" aria-controls="ikhfa-1">Drawing your first moss tile</button></h3>
+      <div class="ik-help-file-accordion__panel" id="ikhfa-1"><p>Choose the Sprig brush, hold the mouse button and wiggle. Moss grows where you linger. See also <a href="#" class="ik-help-file-accordion__jump">brush sizes</a>.</p></div>
+    </div>
+    <div class="ik-help-file-accordion__topic">
+      <h3 class="ik-help-file-accordion__head"><button type="button" class="ik-help-file-accordion__toggle" aria-expanded="false" aria-controls="ikhfa-2">Saving to a floppy</button></h3>
+      <div class="ik-help-file-accordion__panel" id="ikhfa-2" hidden><p>Pick File, then Save As. Each picture fits on one disk if you keep it under sixteen colours.</p></div>
+    </div>
+    <div class="ik-help-file-accordion__topic">
+      <h3 class="ik-help-file-accordion__head"><button type="button" class="ik-help-file-accordion__toggle" aria-expanded="false" aria-controls="ikhfa-3">Why is my pond purple?</button></h3>
+      <div class="ik-help-file-accordion__panel" id="ikhfa-3" hidden><p>Your palette is set to Dusk. Switch it back in the <a href="#" class="ik-help-file-accordion__jump">Colours dialog</a>, or keep it: purple ponds are lovely.</p></div>
+    </div>
+    <div class="ik-help-file-accordion__topic">
+      <h3 class="ik-help-file-accordion__head"><button type="button" class="ik-help-file-accordion__toggle" aria-expanded="false" aria-controls="ikhfa-4">Keyboard shortcuts</button></h3>
+      <div class="ik-help-file-accordion__panel" id="ikhfa-4" hidden><p>Tab moves between tools, Space stamps a sprig, and Escape puts the brush down.</p></div>
+    </div>
+    <p class="ik-help-file-accordion__empty" hidden>No topic matches that word.</p>
+  </div>
+</section>
+<!-- ik:end -->
+</main>
+<script src="script.js"></script>
+</body>
+</html>

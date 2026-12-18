@@ -1,0 +1,29 @@
+{
+  "id": "templates/circus-stripe-sidebar-left",
+  "name": "Circus-stripe sidebar home page",
+  "category": "templates",
+  "pattern": "home-page-template",
+  "summary": "A clown performer's big-top home page: striped banner, left column of stripy buttons, welcome, signpost note, update log and guestbook ticket.",
+  "tags": ["homepage", "circus", "clown", "sidebar", "update-log", "template"],
+  "aesthetics": ["handmade", "web1", "maximalist"],
+  "provenance": "observed",
+  "sources": [{"site": "clownfred.zone", "url": "https://clownfred.zone", "note": "Borrows the structure and playful mood: a left column of navigation buttons beside a big welcome, a jokey self-introduction, a note pointing to the buttons and a long dated update log."}],
+  "tokens": {
+    "--ik-red": "tent stripe and heading red",
+    "--ik-cream": "box and stripe cream",
+    "--ik-ink": "outlines, shadows and text",
+    "--ik-mustard": "bunting, signpost and highlights",
+    "--ik-teal": "secondary buttons and headings",
+    "--ik-accent-2": "focus ring and clown hair",
+    "--ik-stripe-w": "width of the banner stripes",
+    "--ik-font-head": "display font for titles and buttons",
+    "--ik-font-body": "body text font",
+    "--ik-font-hand": "handwritten notes font",
+    "--ik-radius": "box corner rounding",
+    "--ik-speed": "hover transition speed"
+  },
+  "slots": ["banner: site name and tagline", "nav: button list and honk button", "welcome: heading, portrait and intro", "signpost: how-to-navigate note", "updates: dated log (data-ik-visible)", "creature: creature of the month card", "ticket: guestbook call to action", "footer: small print and visitor count"],
+  "js": true,
+  "motion": "css",
+  "a11y": "Real links and buttons with visible dashed focus; the update toggle reports aria-expanded; the horn sounds only on click; reduced motion removes hover tilts and the squash."
+}

@@ -1,0 +1,224 @@
+/* Demo backdrop: a desk of dark green dot-matrix */
+.ik-demo {
+  margin: 0;
+  background: #0d1609;
+}
+.ik-demo__stage {
+  min-height: 100vh;
+  box-sizing: border-box;
+  display: grid;
+  place-items: center;
+  padding: clamp(0.5rem, 3vw, 2rem);
+  background-color: #142010;
+  background-image: radial-gradient(#25381a 1.5px, transparent 1.6px);
+  background-size: 8px 8px;
+}
+
+.ik-lcd-handheld-banner {
+  --ik-shell: #c9c4b8;
+  --ik-shell-dark: #8f8a7e;
+  --ik-bezel: #4a4d5c;
+  --ik-lcd: #b9cc78;
+  --ik-lcd-off: #7d8a4c;
+  --ik-ink: #17240f;
+  --ik-berry: #7a1c43;
+  --ik-led: #e0324a;
+  --ik-font-title: "Courier New", Courier, monospace;
+  --ik-font-label: "Trebuchet MS", Verdana, sans-serif;
+  --ik-boot: 0.8s;
+
+  box-sizing: border-box;
+  display: grid;
+  grid-template-columns: auto minmax(0, 1fr) auto;
+  grid-template-areas:
+    "power power power"
+    "pad bezel ab"
+    "maker maker grille";
+  align-items: center;
+  gap: 0.8rem clamp(0.6rem, 3vw, 1.6rem);
+  width: min(100%, 54rem);
+  padding: clamp(0.7rem, 2.5vw, 1.3rem) clamp(0.8rem, 3vw, 1.8rem);
+  background: var(--ik-shell);
+  color: var(--ik-ink);
+  border: 4px solid var(--ik-ink);
+  border-radius: 14px 14px 48px 14px;
+  box-shadow: inset -6px -6px 0 var(--ik-shell-dark), inset 6px 6px 0 #e6e2d8, 8px 8px 0 #070d04;
+}
+.ik-lcd-handheld-banner *,
+.ik-lcd-handheld-banner *::before,
+.ik-lcd-handheld-banner *::after {
+  box-sizing: border-box;
+}
+
+/* Power slider */
+.ik-lcd-handheld-banner__power {
+  grid-area: power;
+  justify-self: start;
+  display: inline-flex;
+  align-items: center;
+  gap: 0.45rem;
+  padding: 0.25rem 0.7rem;
+  font: bold 0.75rem var(--ik-font-label);
+  letter-spacing: 0.12em;
+  text-transform: uppercase;
+  color: var(--ik-ink);
+  background: #dcd8cd;
+  border: 2px solid var(--ik-ink);
+  border-radius: 999px;
+  box-shadow: inset -2px -2px 0 var(--ik-shell-dark);
+  cursor: pointer;
+}
+.ik-lcd-handheld-banner__power:focus-visible {
+  outline: 3px dashed var(--ik-berry);
+  outline-offset: 3px;
+}
+.ik-lcd-handheld-banner__led {
+  width: 0.65rem;
+  height: 0.65rem;
+  border-radius: 50%;
+  border: 2px solid var(--ik-ink);
+  background: #5b2a30;
+}
+.ik-lcd-handheld-banner__power[aria-pressed="true"] .ik-lcd-handheld-banner__led {
+  background: var(--ik-led);
+  box-shadow: 0 0 6px var(--ik-led);
+}
+
+/* D-pad */
+.ik-lcd-handheld-banner__pad {
+  grid-area: pad;
+  width: clamp(2.6rem, 8vw, 4rem);
+  aspect-ratio: 1;
+  background:
+    radial-gradient(circle, #2c2f38 0 12%, transparent 13%),
+    linear-gradient(var(--ik-ink), var(--ik-ink)) center / 100% 34% no-repeat,
+    linear-gradient(var(--ik-ink), var(--ik-ink)) center / 34% 100% no-repeat;
+}
+
+/* Bezel and screen */
+.ik-lcd-handheld-banner__bezel {
+  grid-area: bezel;
+  min-width: 0;
+  padding: 0.5rem clamp(0.6rem, 3vw, 1.6rem) clamp(0.7rem, 2.5vw, 1.2rem);
+  background: var(--ik-bezel);
+  border: 3px solid var(--ik-ink);
+  border-radius: 8px 8px 30px 8px;
+}
+.ik-lcd-handheld-banner__bezel-text {
+  margin: 0 0 0.4rem;
+  font: italic bold 0.62rem var(--ik-font-label);
+  letter-spacing: 0.14em;
+  text-transform: uppercase;
+  color: #e9e6f2;
+}
+.ik-lcd-handheld-banner__bezel-text::first-letter {
+  color: var(--ik-led);
+}
+.ik-lcd-handheld-banner__screen {
+  position: relative;
+  overflow: hidden;
+  min-height: clamp(8rem, 24vw, 11rem);
+  display: grid;
+  place-items: center;
+  padding: 0.6rem;
+  background-color: var(--ik-lcd);
+  background-image:
+    linear-gradient(rgb(23 36 15 / 0.07) 1px, transparent 1px),
+    linear-gradient(90deg, rgb(23 36 15 / 0.07) 1px, transparent 1px);
+  background-size: 4px 4px;
+  border: 3px solid var(--ik-ink);
+  box-shadow: inset 4px 4px 0 rgb(23 36 15 / 0.18);
+  text-align: center;
+  transition: background-color 0.4s;
+}
+.ik-lcd-handheld-banner__boot {
+  animation: ik-lcd-handheld-banner-boot var(--ik-boot) steps(10, end) both;
+}
+.ik-lcd-handheld-banner__title {
+  margin: 0;
+  font: bold clamp(1.5rem, 6vw, 3rem)/1 var(--ik-font-title);
+  letter-spacing: 0.06em;
+  text-transform: uppercase;
+  text-shadow: 3px 3px 0 rgb(23 36 15 / 0.25);
+}
+.ik-lcd-handheld-banner__sub {
+  margin: 0.45rem 0 0;
+  font: bold clamp(0.7rem, 2.2vw, 0.95rem) var(--ik-font-title);
+}
+.ik-lcd-handheld-banner__press {
+  margin: 0.6rem 0 0;
+  font: bold 0.75rem var(--ik-font-title);
+  animation: ik-lcd-handheld-banner-blink 2s steps(2, jump-none) infinite;
+}
+
+/* Off state */
+.ik-lcd-handheld-banner--off .ik-lcd-handheld-banner__screen {
+  background-color: var(--ik-lcd-off);
+}
+.ik-lcd-handheld-banner--off .ik-lcd-handheld-banner__boot {
+  opacity: 0;
+  animation: none;
+}
+
+/* A and B buttons, maker label, speaker grille */
+.ik-lcd-handheld-banner__ab {
+  grid-area: ab;
+  display: flex;
+  gap: 0.4rem;
+  transform: rotate(-25deg);
+}
+.ik-lcd-handheld-banner__ab span {
+  width: clamp(1.3rem, 4vw, 2rem);
+  aspect-ratio: 1;
+  border-radius: 50%;
+  background: var(--ik-berry);
+  border: 3px solid var(--ik-ink);
+  box-shadow: inset -3px -3px 0 rgb(0 0 0 / 0.3);
+}
+.ik-lcd-handheld-banner__maker {
+  grid-area: maker;
+  margin: 0;
+  font: italic 900 clamp(0.9rem, 3vw, 1.3rem) var(--ik-font-label);
+  letter-spacing: 0.08em;
+  color: #2b2f6b;
+}
+.ik-lcd-handheld-banner__grille {
+  grid-area: grille;
+  justify-self: end;
+  width: 4.5rem;
+  height: 2rem;
+  transform: rotate(-25deg);
+  background: repeating-linear-gradient(90deg, var(--ik-shell-dark) 0 5px, transparent 5px 11px);
+  border-radius: 3px;
+}
+
+@media (max-width: 30rem) {
+  .ik-lcd-handheld-banner {
+    grid-template-columns: 1fr 1fr;
+    grid-template-areas:
+      "power power"
+      "bezel bezel"
+      "pad ab"
+      "maker grille";
+  }
+  .ik-lcd-handheld-banner__ab { justify-self: end; }
+}
+
+@keyframes ik-lcd-handheld-banner-boot {
+  0% { transform: translateY(-140%); }
+  100% { transform: translateY(0); }
+}
+@keyframes ik-lcd-handheld-banner-blink {
+  0% { opacity: 1; }
+  100% { opacity: 0.25; }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .ik-lcd-handheld-banner__boot,
+  .ik-lcd-handheld-banner__press {
+    animation: none;
+  }
+  .ik-lcd-handheld-banner__screen {
+    transition: none;
+  }
+}

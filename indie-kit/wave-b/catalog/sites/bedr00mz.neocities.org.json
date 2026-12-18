@@ -1,0 +1,16 @@
+{
+  "site": "bedr00mz.neocities.org",
+  "url": "https://bedr00mz.neocities.org",
+  "title": "Bedr00mZ",
+  "fetched": ["https://bedr00mz.neocities.org"],
+  "summary": "An entrance page made of a single thing: an animated drawing of a desk that works as the door into the rest of the site. The fetch returned only the page text, so colours, fonts and exact sizes could not be read.",
+  "aesthetics": ["handmade", "minimal", "pixel"],
+  "palette": [],
+  "fonts": [],
+  "layout": "Splash page: one linked animated illustration on its own, leading to the real home page; no navigation, columns or text around it were visible in the text-only fetch.",
+  "elements": [
+    {"pattern": "splash-enter-page", "category": "layouts", "where": "the whole page, centred", "desc": "An animated desk illustration is the only thing on the page; clicking it takes the visitor inside to the main home page."},
+    {"pattern": "new:art-credit-caption", "category": "content", "where": "on the illustration, as its title text", "desc": "The artwork carries a dated copyright credit naming the artist who drew it."}
+  ],
+  "notable": "The site treats its own artwork as the front door: no ENTER button or warnings, just a picture of a personal workspace you click to come in. Fetch note: only one element was visible in the returned text, so styling details are unknown."
+}

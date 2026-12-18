@@ -1,0 +1,32 @@
+{
+  "id": "templates/cozy-cabin-two-column",
+  "name": "Cozy cabin home page (two columns)",
+  "category": "templates",
+  "pattern": "home-page-template",
+  "summary": "Warm wood-and-quilt personal home page: candle header, rooms nav with a currently box, welcome, updates, recipe card, buttons and footer.",
+  "tags": ["homepage", "cozy", "two-column", "sidebar", "updates", "status"],
+  "aesthetics": ["cottagecore", "handmade", "web1"],
+  "provenance": "observed",
+  "sources": [
+    {"site": "cozyamanda.com", "url": "https://cozyamanda.com", "note": "The home page could not be read (its robots rules refused the fetch), so this borrows only the cozy mood its name suggests; structure, palette and content are our own."}
+  ],
+  "tokens": {
+    "--ik-paper": "page and card background",
+    "--ik-panel": "nav panel, footer and card shadow colour",
+    "--ik-ink": "body text colour",
+    "--ik-accent": "headings, links and the main button colour",
+    "--ik-moss": "secondary text, dates and focus ring",
+    "--ik-wood": "header and frame colour",
+    "--ik-wood-text": "text on the wooden header and buttons",
+    "--ik-flame": "candle flame and lit-button colour",
+    "--ik-stitch": "dashed stitching and dotted rules",
+    "--ik-font-body": "body text font",
+    "--ik-font-hand": "handwritten headings font",
+    "--ik-radius": "corner rounding",
+    "--ik-flicker-time": "speed of the candle flicker"
+  },
+  "slots": ["header (site name, tagline, candle button)", "nav (rooms list)", "status (currently box)", "welcome", "updates", "recipe card", "buttons", "footer"],
+  "js": true,
+  "motion": "css",
+  "a11y": "Real links and a toggle button with aria-pressed and a visible focus ring; the candle art is hidden from screen readers; reduced motion stops the flicker."
+}

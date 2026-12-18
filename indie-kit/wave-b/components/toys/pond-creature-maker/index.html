@@ -1,0 +1,85 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Pond creature maker - indie-kit</title>
+<link rel="stylesheet" href="style.css">
+</head>
+<body class="ik-demo">
+<main class="ik-demo__stage">
+<!-- ik:start -->
+<div class="ik-pond-creature-maker" data-ik-head="leaf" data-ik-face="round" data-ik-colour="1">
+  <h2 class="ik-pond-creature-maker__title">hatch a puddling</h2>
+  <div class="ik-pond-creature-maker__body">
+    <div class="ik-pond-creature-maker__pond">
+      <svg class="ik-pond-creature-maker__art" viewBox="0 0 160 140" role="img" aria-label="Your puddling">
+        <ellipse class="ik-pond-creature-maker__shadow" cx="80" cy="128" rx="44" ry="7"/>
+        <g class="ik-pond-creature-maker__creature">
+          <g class="ik-pond-creature-maker__part ik-pond-creature-maker__head--leaf">
+            <path class="ik-pond-creature-maker__stem" d="M80 50 C 79 40, 80 34, 82 28"/>
+            <path class="ik-pond-creature-maker__leaf" d="M82 30 C 70 18, 58 22, 56 30 C 66 34, 74 34, 82 30 Z"/>
+            <path class="ik-pond-creature-maker__leaf" d="M82 28 C 92 14, 106 16, 108 24 C 98 30, 90 30, 82 28 Z"/>
+          </g>
+          <g class="ik-pond-creature-maker__part ik-pond-creature-maker__head--horns">
+            <path class="ik-pond-creature-maker__horn" d="M58 58 L 50 30 L 70 52 Z"/>
+            <path class="ik-pond-creature-maker__horn" d="M102 58 L 110 30 L 90 52 Z"/>
+          </g>
+          <g class="ik-pond-creature-maker__part ik-pond-creature-maker__head--fin">
+            <path class="ik-pond-creature-maker__fin" d="M56 56 C 62 30, 98 26, 106 54 C 96 46, 88 44, 80 46 C 72 44, 64 48, 56 56 Z"/>
+          </g>
+          <ellipse class="ik-pond-creature-maker__blob" cx="80" cy="88" rx="46" ry="40"/>
+          <ellipse class="ik-pond-creature-maker__belly" cx="80" cy="102" rx="26" ry="18"/>
+          <ellipse class="ik-pond-creature-maker__gloss" cx="62" cy="66" rx="9" ry="5" transform="rotate(-25 62 66)"/>
+          <g class="ik-pond-creature-maker__part ik-pond-creature-maker__face--round">
+            <circle class="ik-pond-creature-maker__eye" cx="66" cy="84" r="5"/>
+            <circle class="ik-pond-creature-maker__eye" cx="94" cy="84" r="5"/>
+            <circle class="ik-pond-creature-maker__shine" cx="64.5" cy="82.5" r="1.6"/>
+            <circle class="ik-pond-creature-maker__shine" cx="92.5" cy="82.5" r="1.6"/>
+            <path class="ik-pond-creature-maker__line" d="M74 96 Q 80 101 86 96"/>
+          </g>
+          <g class="ik-pond-creature-maker__part ik-pond-creature-maker__face--happy">
+            <path class="ik-pond-creature-maker__line" d="M60 86 Q 66 78 72 86 M88 86 Q 94 78 100 86"/>
+            <path class="ik-pond-creature-maker__mouth" d="M72 94 Q 80 106 88 94 Z"/>
+          </g>
+          <g class="ik-pond-creature-maker__part ik-pond-creature-maker__face--blep">
+            <circle class="ik-pond-creature-maker__eye" cx="66" cy="84" r="5"/>
+            <circle class="ik-pond-creature-maker__eye" cx="94" cy="84" r="5"/>
+            <path class="ik-pond-creature-maker__line" d="M72 95 L 88 95"/>
+            <path class="ik-pond-creature-maker__tongue" d="M76 95 L 84 95 L 84 101 Q 80 105 76 101 Z"/>
+          </g>
+        </g>
+      </svg>
+    </div>
+
+    <form class="ik-pond-creature-maker__controls" action="#">
+      <fieldset class="ik-pond-creature-maker__group">
+        <legend>colour</legend>
+        <label class="ik-pond-creature-maker__swatch ik-pond-creature-maker__swatch--1"><input type="radio" name="ikpcm-colour" value="1" checked><span>lagoon</span></label>
+        <label class="ik-pond-creature-maker__swatch ik-pond-creature-maker__swatch--2"><input type="radio" name="ikpcm-colour" value="2"><span>peach</span></label>
+        <label class="ik-pond-creature-maker__swatch ik-pond-creature-maker__swatch--3"><input type="radio" name="ikpcm-colour" value="3"><span>lime</span></label>
+        <label class="ik-pond-creature-maker__swatch ik-pond-creature-maker__swatch--4"><input type="radio" name="ikpcm-colour" value="4"><span>lilac</span></label>
+      </fieldset>
+      <fieldset class="ik-pond-creature-maker__group">
+        <legend>on top</legend>
+        <label><input type="radio" name="ikpcm-head" value="leaf" checked> sprout</label>
+        <label><input type="radio" name="ikpcm-head" value="horns"> horns</label>
+        <label><input type="radio" name="ikpcm-head" value="fin"> fin</label>
+      </fieldset>
+      <fieldset class="ik-pond-creature-maker__group">
+        <legend>face</legend>
+        <label><input type="radio" name="ikpcm-face" value="round" checked> curious</label>
+        <label><input type="radio" name="ikpcm-face" value="happy"> beaming</label>
+        <label><input type="radio" name="ikpcm-face" value="blep"> blep</label>
+      </fieldset>
+      <label class="ik-pond-creature-maker__name">name <input type="text" name="ikpcm-name" maxlength="16" value="sprinkle" autocomplete="off"></label>
+      <button class="ik-pond-creature-maker__hatch" type="submit">hatch it!</button>
+    </form>
+  </div>
+  <p class="ik-pond-creature-maker__result" aria-live="polite">pick a colour, a hat and a face, then hatch your puddling.</p>
+</div>
+<!-- ik:end -->
+</main>
+<script src="script.js"></script>
+</body>
+</html>

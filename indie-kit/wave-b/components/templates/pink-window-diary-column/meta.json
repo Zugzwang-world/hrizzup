@@ -1,0 +1,30 @@
+{
+  "id": "templates/pink-window-diary-column",
+  "name": "Pink window diary home page",
+  "category": "templates",
+  "pattern": "home-page-template",
+  "summary": "A pink, girly diary home page built from little window boxes: quote banner, icon directory, welcome, featured buttons, poster, updates and button wall.",
+  "tags": ["homepage", "diary", "pink", "girly", "update-log", "button-wall", "template"],
+  "aesthetics": ["kawaii", "y2k", "handmade"],
+  "provenance": "observed",
+  "sources": [{"site": "shoujolove.neocities.org", "url": "https://shoujolove.neocities.org", "note": "Borrows the structure and sweet diary mood: a window-style title bar, a film-quote banner, an icon directory with offsite links, a welcome and bio box, featured page buttons, a poster, a dated update log, a neighbour button wall, a link-back box and a small misc corner."}],
+  "tokens": {
+    "--ik-bg": "page shell background behind the boxes",
+    "--ik-paper": "box and quote background",
+    "--ik-ink": "main text and outlines",
+    "--ik-rose": "title bar, footer, links and dates",
+    "--ik-pink": "box title bars, icon tiles and soft fills",
+    "--ik-mint": "secondary buttons and offsite icons",
+    "--ik-butter": "poster background and sparkles",
+    "--ik-line": "box borders and hard shadows",
+    "--ik-font-head": "serif font for titles and the quote",
+    "--ik-font-body": "body text font",
+    "--ik-font-hand": "handwritten notes font",
+    "--ik-radius": "box corner rounding",
+    "--ik-speed": "hover transition speed"
+  },
+  "slots": ["topbar: site address", "quote: quote and who said it", "directory: page links and offsite links", "banner: header picture and caption", "welcome: greeting, cat picture and who-am-i bio", "featured: two big page buttons", "poster: retro advert", "updates: dated log, older entries and calendar link", "sites: 88x31 neighbour buttons", "linkme: site button, hotlink note and copyable code", "misc: stickers, blurb and sign-off", "footer: founding date and small links"],
+  "js": true,
+  "motion": "css",
+  "a11y": "Real links and buttons with a visible rose focus ring; the update toggle reports aria-expanded and the copy result is announced politely; reduced motion stops the heartbeat, swan bob, twinkles and hover tilts."
+}

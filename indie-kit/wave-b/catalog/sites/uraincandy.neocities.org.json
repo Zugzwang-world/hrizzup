@@ -1,0 +1,25 @@
+{
+  "site": "uraincandy.neocities.org",
+  "url": "https://uraincandy.neocities.org",
+  "title": "THE INTERNET ANGEL!",
+  "fetched": ["https://uraincandy.neocities.org"],
+  "summary": "A small, mostly retired personal home page written in a lowercase, cheerfully clingy voice: a banner, a webcam window, an about box, a list of abandoned social accounts, a main text box with a dark-theme switch and credits, and a footer of linked site buttons. Only the page text could be read; colours, fonts and exact widths were not visible.",
+  "aesthetics": ["kawaii", "os-retro", "y2k"],
+  "palette": [],
+  "fonts": [],
+  "layout": "A single vertical stack of boxes, each headed like a desktop file or program name (.exe, .txt): banner, webcam, about, old socials list, main text, footer buttons, then a one-emoticon sign-off.",
+  "elements": [
+    {"pattern": "new:site-banner-image", "category": "decorations", "where": "top of the page", "desc": "A wide banner picture that opens the page, credited to another small site."},
+    {"pattern": "webcam-frame", "category": "media", "where": "below the banner", "desc": "A box titled like a program file that frames a little webcam toy embedded from a friend's site, with a volume setting."},
+    {"pattern": "about-me-card", "category": "content", "where": "after the webcam", "desc": "A text-file style box under the owner's handle giving their age, pronouns and a one-line tagline."},
+    {"pattern": "new:abandoned-socials-list", "category": "social", "where": "below the about box", "desc": "A short list of social accounts the owner used to have, every entry replaced by a shrugging placeholder word."},
+    {"pattern": "new:intro-text-window", "category": "content", "where": "middle of the page", "desc": "The main text-file box with the big heading, a casual welcome paragraph about the site."},
+    {"pattern": "new:theme-toggle-light-dark", "category": "interactions", "where": "beside the main heading", "desc": "A labelled switch offering to change the page to a dark theme."},
+    {"pattern": "notice-warning-boxes", "category": "content", "where": "inside the main text box", "desc": "A note saying the site is now mostly an archive and rarely updated."},
+    {"pattern": "new:credits-line", "category": "content", "where": "end of the main text box", "desc": "Thanks to two other small-site makers for parts of the page."},
+    {"pattern": "button-wall-88x31", "category": "social", "where": "footer box", "desc": "A program-titled footer holding about fourteen small animated site buttons, each linking out."},
+    {"pattern": "footer-link-bar", "category": "navigation", "where": "under the buttons", "desc": "A row of plain text links to the owner's profile, character page, desktop page and games page."},
+    {"pattern": "new:emoticon-sign-off", "category": "decorations", "where": "very bottom", "desc": "The page ends with a single cat-mouth emoticon as a goodbye."}
+  ],
+  "notable": "Every box is named like a file on a computer (.exe for things that do something, .txt for things to read), which gives a plain stack of boxes a playful desktop feel; the site openly calls itself mostly abandoned."
+}

@@ -1,0 +1,48 @@
+{
+  "id": "templates/halo-grid-floating-player",
+  "name": "Halo grid home with floating player",
+  "category": "templates",
+  "pattern": "home-page-template",
+  "summary": "A boxed cyber-angel home page with creature files, an identity word list, a button wall and a draggable synth music player.",
+  "tags": ["homepage", "template", "music-player", "draggable", "creatures", "boxes", "88x31"],
+  "aesthetics": ["cyber", "y2k", "handmade"],
+  "provenance": "observed",
+  "sources": [
+    {
+      "site": "controlcoreangel.neocities.org",
+      "url": "https://controlcoreangel.neocities.org",
+      "note": "Borrows the structure and mood: a doubled title, welcome and Navigate prompt, link-back and socials, creature and adoptee info boxes, a self-description word list, a button wall and a footer, under a draggable floating music player."
+    }
+  ],
+  "tokens": {
+    "--ik-bg": "page shell background and screen insets",
+    "--ik-grid": "grid lines on the shell and box shadows",
+    "--ik-panel": "box background and title colour",
+    "--ik-ink": "main text on boxes and the player body",
+    "--ik-soft-ink": "text on the dark shell",
+    "--ik-accent": "pink accent: box headings, title shadow, player shadow",
+    "--ik-accent-2": "cyan accent: halo, player text, Navigate button",
+    "--ik-line": "borders and bevels",
+    "--ik-font": "body font stack",
+    "--ik-font-title": "title and heading font stack",
+    "--ik-font-mono": "player, labels and code font stack",
+    "--ik-speed": "equaliser and hover speed"
+  },
+  "slots": [
+    "header: site title, echo and tagline",
+    "player: track names and notes (in script.js)",
+    "welcome box",
+    "navigate: page links",
+    "link back: site button and code",
+    "socials: elsewhere links",
+    "creature file: art and stats",
+    "adoptable: art, blurb and credit",
+    "identity: name and word list",
+    "who are you: prompt",
+    "button wall: 88x31 buttons",
+    "footer: best-viewed note"
+  ],
+  "js": true,
+  "motion": "css",
+  "a11y": "Every control is a real button or link with visible focus, the player moves with arrow keys on its grip, live regions announce track and copy changes, sound starts only on Play, and reduced motion stops the equaliser and the brrrr shake."
+}

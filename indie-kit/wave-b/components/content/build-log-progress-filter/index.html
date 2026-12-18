@@ -1,0 +1,40 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Build log with progress and filters</title>
+<link rel="stylesheet" href="style.css">
+</head>
+<body class="ik-demo">
+<main class="ik-demo__stage">
+<!-- ik:start -->
+<section class="ik-build-log-progress-filter" data-ik-planned="10" aria-labelledby="ik-blpf-title">
+  <header class="ik-build-log-progress-filter__head">
+    <h2 id="ik-blpf-title" class="ik-build-log-progress-filter__title">site build log</h2>
+    <p class="ik-build-log-progress-filter__meter-label"><span data-ik-built>0</span> of <span data-ik-total>10</span> planned bits built</p>
+    <div class="ik-build-log-progress-filter__meter" aria-hidden="true"><i></i></div>
+  </header>
+  <div class="ik-build-log-progress-filter__tools" role="group" aria-label="Show entries">
+    <button type="button" class="ik-build-log-progress-filter__chip" data-ik-filter="all" aria-pressed="true">all</button>
+    <button type="button" class="ik-build-log-progress-filter__chip" data-ik-filter="page" aria-pressed="false">pages</button>
+    <button type="button" class="ik-build-log-progress-filter__chip" data-ik-filter="widget" aria-pressed="false">widgets</button>
+    <button type="button" class="ik-build-log-progress-filter__chip" data-ik-filter="art" aria-pressed="false">art &amp; music</button>
+    <button type="button" class="ik-build-log-progress-filter__chip ik-build-log-progress-filter__chip--order" data-ik-order>show newest first</button>
+  </div>
+  <ol class="ik-build-log-progress-filter__list">
+    <li class="ik-build-log-progress-filter__entry" data-ik-kind="page"><time>Apr 2</time><span class="ik-build-log-progress-filter__tag">page</span> opened the doors! the diary page is the only room with furniture so far.</li>
+    <li class="ik-build-log-progress-filter__entry" data-ik-kind="page"><time>Apr 3</time><span class="ik-build-log-progress-filter__tag">page</span> wrote an about page. took four drafts to sound like a person.</li>
+    <li class="ik-build-log-progress-filter__entry" data-ik-kind="art"><time>Apr 5</time><span class="ik-build-log-progress-filter__tag">art</span> scanned six moth drawings into the gallery.</li>
+    <li class="ik-build-log-progress-filter__entry" data-ik-kind="widget"><time>Apr 6</time><span class="ik-build-log-progress-filter__tag">widget</span> stuck up a placeholder button until I learn to pixel properly.</li>
+    <li class="ik-build-log-progress-filter__entry" data-ik-kind="widget"><time>Apr 8</time><span class="ik-build-log-progress-filter__tag">widget</span> little shoutbox in the corner. please don't post soup recipes (ok, maybe one).</li>
+    <li class="ik-build-log-progress-filter__entry" data-ik-kind="art"><time>Apr 9</time><span class="ik-build-log-progress-filter__tag">music</span> player with two humming tracks recorded in my wardrobe.</li>
+    <li class="ik-build-log-progress-filter__entry" data-ik-kind="widget"><time>Apr 11</time><span class="ik-build-log-progress-filter__tag">widget</span> visitor counter! hello to the three of you.</li>
+  </ol>
+  <p class="ik-build-log-progress-filter__next">next up: a links page for neighbours &middot; a proper button &middot; a guestbook</p>
+</section>
+<!-- ik:end -->
+</main>
+<script src="script.js"></script>
+</body>
+</html>

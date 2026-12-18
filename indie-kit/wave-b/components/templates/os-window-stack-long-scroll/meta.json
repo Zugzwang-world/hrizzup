@@ -1,0 +1,32 @@
+{
+  "id": "templates/os-window-stack-long-scroll",
+  "name": "Window-stack long scroll home page",
+  "category": "templates",
+  "pattern": "home-page-template",
+  "summary": "A long one-page homepage where every section is a retro OS program window: greeting viewer, bio, project, log, jukebox, gallery, help, links.",
+  "tags": ["homepage", "template", "windows", "long-scroll", "retro-os", "help-file", "gallery"],
+  "aesthetics": ["os-retro", "90s", "y2k", "pixel"],
+  "provenance": "observed",
+  "sources": [
+    {"site": "crystalsweb.neocities.org", "url": "https://crystalsweb.neocities.org", "note": "Borrows the structure of one long page whose sections are each named like a desktop program or file, in a nostalgic old-computer mood."}
+  ],
+  "tokens": {
+    "--ik-desk": "desktop blue behind panels and the timeline tiles",
+    "--ik-face": "window face grey",
+    "--ik-light": "bevel highlight and paper white",
+    "--ik-dark": "bevel shadow and rules",
+    "--ik-title-bg": "title bar start colour and dark panels",
+    "--ik-title-fg": "text on dark panels",
+    "--ik-ink": "body text",
+    "--ik-accent": "fuchsia accent: dates, title bar end, selection",
+    "--ik-glow": "lime screen text and highlights",
+    "--ik-mark": "yellow highlight for notes and pressed buttons",
+    "--ik-font": "interface font",
+    "--ik-mono": "monospace for logs and screens",
+    "--ik-speed": "speed of the small looping animations"
+  },
+  "slots": ["menu bar (site name and section links)", "welcome viewer window (art, greeting, big-screen note, scroll prompt)", "about window", "project spotlight with app switcher", "update log", "click-to-load music player", "3D render gallery", "help topics", "tutorial table", "watchlist", "device timeline", "toybox downloads", "links", "footer credits"],
+  "js": true,
+  "motion": "css",
+  "a11y": "Every control is a real button or link with a visible focus ring; help topics report aria-expanded; sound plays only on a click; reduced motion stops the looping animations."
+}

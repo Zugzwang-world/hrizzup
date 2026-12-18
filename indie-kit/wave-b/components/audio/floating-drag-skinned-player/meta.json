@@ -1,0 +1,34 @@
+{
+  "id": "audio/floating-drag-skinned-player",
+  "name": "Floating drag skinned player",
+  "category": "audio",
+  "pattern": "player-skinned-compact",
+  "summary": "A compact skinned desktop-style music player that floats over the page, drags by its stripy bar, rolls up, and plays synthesized tunes.",
+  "tags": ["music", "player", "draggable", "floating", "webaudio", "chiptune"],
+  "aesthetics": ["os-retro", "2000s", "handmade"],
+  "provenance": "observed",
+  "sources": [
+    {
+      "site": "controlcoreangel.neocities.org",
+      "url": "https://controlcoreangel.neocities.org",
+      "note": "A desktop-style music player floats over the home page and the owner jokes that visitors can drag it out of the way."
+    }
+  ],
+  "tokens": {
+    "--ik-body": "player casing",
+    "--ik-face": "button faces and small labels",
+    "--ik-screen": "display background",
+    "--ik-glow": "display text",
+    "--ik-warm": "clock, equaliser tips and focus ring",
+    "--ik-ink": "button text and drop shadow",
+    "--ik-edge": "bevel colour",
+    "--ik-stripe": "stripes on the title bar and slider",
+    "--ik-font": "font stack",
+    "--ik-speed": "equaliser speed",
+    "--ik-width": "player width"
+  },
+  "slots": ["player name on the bar", "track names and notes (in script.js)", "tempo via data-ik-tempo"],
+  "js": true,
+  "motion": "css",
+  "a11y": "Real buttons with visible focus, arrow keys move the player from its grip, the roll-up button reports its state, sound starts only on Play, and reduced motion keeps the equaliser still."
+}

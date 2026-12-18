@@ -1,0 +1,28 @@
+{
+  "id": "decorations/lcd-handheld-banner",
+  "name": "LCD handheld header banner",
+  "category": "decorations",
+  "pattern": "new:header-image-banner",
+  "summary": "A site header drawn as a chunky pocket console in CSS: the title boots onto a green LCD screen and a real power switch turns it off and on.",
+  "tags": ["header", "banner", "handheld", "console", "lcd", "games"],
+  "aesthetics": ["pixel", "2000s", "handmade", "arcade"],
+  "provenance": "observed",
+  "sources": [{"site": "thegameboyabyss.neocities.org", "url": "https://thegameboyabyss.neocities.org", "note": "A handheld-themed picture banner tops the page as its masthead; this rebuilds that idea as a drawn console whose screen holds the title."}],
+  "tokens": {
+    "--ik-shell": "console shell colour",
+    "--ik-shell-dark": "shell shading and grille",
+    "--ik-bezel": "screen surround",
+    "--ik-lcd": "lit screen green",
+    "--ik-lcd-off": "unlit screen green",
+    "--ik-ink": "outlines and screen text",
+    "--ik-berry": "A and B buttons and focus ring",
+    "--ik-led": "power light",
+    "--ik-font-title": "screen text font",
+    "--ik-font-label": "printed labels font",
+    "--ik-boot": "length of the boot drop"
+  },
+  "slots": ["site title", "subtitle", "press-start line", "bezel caption", "maker name", "start state (data-ik-start=\"off\")"],
+  "js": true,
+  "motion": "css",
+  "a11y": "The power switch is a real button with aria-pressed and a dashed focus ring; the drawn parts are aria-hidden while the title stays readable when the screen is off; reduced motion removes the boot drop and the blink."
+}

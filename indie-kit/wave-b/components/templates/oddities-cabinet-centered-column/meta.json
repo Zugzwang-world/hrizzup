@@ -1,0 +1,47 @@
+{
+  "id": "templates/oddities-cabinet-centered-column",
+  "name": "Oddities cabinet home page (centred column)",
+  "category": "templates",
+  "pattern": "home-page-template",
+  "summary": "Cosy one-column home page like a curio cabinet: brass-plate headings, a badge to take, a pettable snail, a friend link and a sign-off.",
+  "tags": ["homepage", "template", "single-column", "virtual-pet", "link-back", "cabinet", "cosy"],
+  "aesthetics": ["web1", "handmade", "2000s"],
+  "provenance": "observed",
+  "sources": [
+    {
+      "site": "spiritcellar.neocities.org",
+      "url": "https://spiritcellar.neocities.org",
+      "note": "Borrows the short, warm single-page order of a curiosities home page: greeting, about blurb, a badge to take, credit and update note, a pet to comfort, a friend link, thanks and a small disclaimer."
+    }
+  ],
+  "tokens": {
+    "--ik-wood": "cabinet wood: section borders and pet glass frame",
+    "--ik-wood-dark": "dark wood: outer frame, shadow and footer",
+    "--ik-paper": "parchment page colour",
+    "--ik-ink": "main text colour",
+    "--ik-accent": "links, stamp and signature colour",
+    "--ik-brass": "brass plates and button faces",
+    "--ik-brass-dark": "brass edges, screws and rules",
+    "--ik-moss": "moss on the snail and terrarium ground",
+    "--ik-moss-dark": "friend button and deep moss",
+    "--ik-heart": "heart colour",
+    "--ik-font-body": "body text font",
+    "--ik-font-head": "title, plates and signature font",
+    "--ik-gap": "space between drawers",
+    "--ik-float-time": "how long a heart floats up"
+  },
+  "slots": [
+    "header: tagline, site title, hello line",
+    "about: who you are and what you collect",
+    "badge: 88x31 button art, its HTML code, copy button",
+    "signature line",
+    "last-updated stamp and date",
+    "pet: name (data-ik-pet-name), intro, action buttons, mood lines, maker credit",
+    "friends: best-friend blurb and button",
+    "thanks line",
+    "footer disclaimer"
+  ],
+  "js": true,
+  "motion": "css",
+  "a11y": "Real buttons and links with dashed focus rings; copy and pet results are announced in polite live regions; reduced motion stops the bobbing, wiggle and floating hearts."
+}

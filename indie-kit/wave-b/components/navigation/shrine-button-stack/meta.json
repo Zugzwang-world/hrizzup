@@ -1,0 +1,35 @@
+{
+  "id": "navigation/shrine-button-stack",
+  "name": "Shrine button stack",
+  "category": "navigation",
+  "pattern": "shrine-button-stack",
+  "summary": "Vertical stack of pastel shrine buttons with scalloped tops, stitched edges, icon bubbles and NEW tags, used as a site's main menu.",
+  "tags": ["shrines", "menu", "buttons", "pastel", "links", "homepage"],
+  "aesthetics": ["kawaii", "y2k", "handmade"],
+  "provenance": "observed",
+  "sources": [
+    {
+      "site": "fairytrash.neocities.org",
+      "url": "https://fairytrash.neocities.org",
+      "note": "The home page lists its themed shrines as a vertical column of pastel image buttons under a short invitation line."
+    }
+  ],
+  "tokens": {
+    "--ik-ink": "text colour",
+    "--ik-edge": "borders and hard shadows",
+    "--ik-light": "card face, scallops, stitching and label backs",
+    "--ik-pink": "pink button colour",
+    "--ik-mint": "mint button colour",
+    "--ik-lilac": "lilac button colour",
+    "--ik-butter": "butter button colour",
+    "--ik-sky": "sky button colour",
+    "--ik-tag": "NEW / UPDATED tag colour",
+    "--ik-font": "caption font",
+    "--ik-name-font": "intro and shrine name font",
+    "--ik-speed": "hover lift and shine speed"
+  },
+  "slots": ["intro line", "shrine name", "shrine caption", "icon glyph", "colour modifier", "optional tag text"],
+  "js": false,
+  "motion": "css",
+  "a11y": "A labelled nav of real links with dashed focus rings; icons are hidden from screen readers; reduced motion removes the lift and shine transitions."
+}

@@ -1,0 +1,155 @@
+.ik-demo {
+  margin: 0;
+  background: #0f6e6e;
+}
+
+.ik-demo__stage {
+  min-height: 100vh;
+  box-sizing: border-box;
+  padding: clamp(0.75rem, 4vw, 3rem);
+  display: grid;
+  place-items: center;
+  background-color: #0f6e6e;
+  background-image: linear-gradient(45deg, rgba(255, 255, 255, 0.06) 25%, transparent 25%, transparent 75%, rgba(255, 255, 255, 0.06) 75%);
+  background-size: 16px 16px;
+}
+
+.ik-help-file-accordion {
+  --ik-face: #c6c6c6;
+  --ik-light: #ffffff;
+  --ik-dark: #555555;
+  --ik-title-bg: #101a55;
+  --ik-title-fg: #ffffff;
+  --ik-page: #fffbe0;
+  --ik-ink: #111111;
+  --ik-jump: #0b6b1d;
+  --ik-font: "MS Sans Serif", Tahoma, Geneva, Verdana, sans-serif;
+  --ik-speed: 0.2s;
+  font-family: var(--ik-font);
+  color: var(--ik-ink);
+  width: min(100%, 42rem);
+  font-size: 1.1rem;
+  background: var(--ik-face);
+  border: 2px solid;
+  border-color: var(--ik-light) var(--ik-dark) var(--ik-dark) var(--ik-light);
+  box-shadow: 4px 4px 0 rgba(0, 0, 0, 0.35);
+}
+
+.ik-help-file-accordion__title {
+  margin: 2px;
+  padding: 0.25rem 0.5rem;
+  font-size: 0.95rem;
+  color: var(--ik-title-fg);
+  background: var(--ik-title-bg);
+  overflow-wrap: anywhere;
+}
+
+.ik-help-file-accordion__toolbar {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 0.35rem;
+  align-items: center;
+  padding: 0.4rem 0.5rem;
+}
+
+.ik-help-file-accordion__tool,
+.ik-help-file-accordion__toggle {
+  font: inherit;
+  color: var(--ik-ink);
+  background: var(--ik-face);
+  border: 2px solid;
+  border-color: var(--ik-light) var(--ik-dark) var(--ik-dark) var(--ik-light);
+  padding: 0.2rem 0.6rem;
+  cursor: pointer;
+}
+
+.ik-help-file-accordion__tool:active {
+  border-color: var(--ik-dark) var(--ik-light) var(--ik-light) var(--ik-dark);
+}
+
+.ik-help-file-accordion__search {
+  display: flex;
+  gap: 0.3rem;
+  align-items: center;
+  flex: 1 1 10rem;
+  min-width: 0;
+}
+
+.ik-help-file-accordion__input {
+  font: inherit;
+  min-width: 0;
+  width: 100%;
+  border: 2px solid;
+  border-color: var(--ik-dark) var(--ik-light) var(--ik-light) var(--ik-dark);
+  padding: 0.15rem 0.3rem;
+}
+
+.ik-help-file-accordion button:focus-visible,
+.ik-help-file-accordion a:focus-visible,
+.ik-help-file-accordion__input:focus-visible {
+  outline: 2px dotted var(--ik-title-bg);
+  outline-offset: 2px;
+}
+
+.ik-help-file-accordion__page {
+  margin: 0 0.5rem 0.5rem;
+  padding: 0.6rem 0.8rem;
+  background: var(--ik-page);
+  border: 2px solid;
+  border-color: var(--ik-dark) var(--ik-light) var(--ik-light) var(--ik-dark);
+  max-height: 22rem;
+  overflow-y: auto;
+}
+
+.ik-help-file-accordion__intro,
+.ik-help-file-accordion__empty {
+  margin: 0 0 0.6rem;
+  font-style: italic;
+}
+
+.ik-help-file-accordion__head {
+  margin: 0;
+  font-size: 1rem;
+}
+
+.ik-help-file-accordion__topic + .ik-help-file-accordion__topic {
+  margin-top: 0.35rem;
+}
+
+.ik-help-file-accordion__toggle {
+  width: 100%;
+  text-align: left;
+  display: flex;
+  gap: 0.45rem;
+  align-items: baseline;
+}
+
+.ik-help-file-accordion__toggle::before {
+  content: "\25B6";
+  font-size: 0.7em;
+  transition: transform var(--ik-speed) ease;
+}
+
+.ik-help-file-accordion__toggle[aria-expanded="true"]::before {
+  transform: rotate(90deg);
+}
+
+.ik-help-file-accordion__panel {
+  padding: 0.4rem 0.6rem 0.2rem 1.4rem;
+}
+
+.ik-help-file-accordion__panel p {
+  margin: 0 0 0.4rem;
+}
+
+.ik-help-file-accordion__jump {
+  color: var(--ik-jump);
+  text-decoration: underline dotted;
+  font-weight: bold;
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .ik-help-file-accordion__toggle::before {
+    transition: none;
+  }
+}

@@ -1,0 +1,31 @@
+{
+  "id": "templates/candy-sparkle-art-showcase",
+  "name": "Candy-sparkle art showcase home page",
+  "category": "templates",
+  "pattern": "home-page-template",
+  "summary": "An artist's sugary home page: sticker logo, a row of pill links with a locked teaser, one big featured drawing with a series picker, and candy boxes.",
+  "tags": ["homepage", "artist", "featured-art", "navbar", "locked-link", "candy", "template"],
+  "aesthetics": ["kawaii", "y2k", "handmade"],
+  "provenance": "observed",
+  "sources": [{"site": "sugarstarluxe.neocities.org", "url": "https://sugarstarluxe.neocities.org", "note": "Borrows the structure: a single row of text links with one bracketed locked entry, then the newest numbered and dated drawing of the owner's character as the whole welcome."}],
+  "tokens": {
+    "--ik-candy": "pink fills, box shadows and dotted rules",
+    "--ik-candy-deep": "headings, borders, active link and focus ring",
+    "--ik-paper": "light fills in the artwork and the logo outline",
+    "--ik-ink": "artwork outlines and text on yellow buttons",
+    "--ik-lemon": "stars, step buttons and the sprinkle button",
+    "--ik-mint": "sprinkles, dress and stripe colour",
+    "--ik-sky": "daytime artwork sky",
+    "--ik-backdrop": "page background under the sprinkle tile",
+    "--ik-box": "box and link background (swapped in midnight mode)",
+    "--ik-text": "body text colour (swapped in midnight mode)",
+    "--ik-font-head": "display font for logo, headings and piece titles",
+    "--ik-font-body": "body text font",
+    "--ik-font-hand": "handwritten notes font",
+    "--ik-speed": "twinkle animation speed"
+  },
+  "slots": ["header: site name and tagline", "nav: page links and the locked teaser messages", "feature: artwork, piece title and note", "series: thumbnail buttons with data-ik-title and data-ik-note", "hello: short intro", "settings: sparkle and midnight toggles", "updates: dated log", "guestbook: link and sprinkle counter", "footer: small print"],
+  "js": true,
+  "motion": "css",
+  "a11y": "All controls are real links, buttons and checkboxes with a dashed focus ring; the series buttons report aria-pressed and the locked link answers in a polite live region; reduced motion stops the twinkles, shake and pop."
+}

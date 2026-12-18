@@ -1,0 +1,23 @@
+{
+  "site": "slushiecafe.neocities.org",
+  "url": "https://slushiecafe.neocities.org",
+  "title": "Welcome to my site!",
+  "fetched": ["https://slushiecafe.neocities.org"],
+  "summary": "An artist and animator's home page that works as a hub for their drawings, original characters and projects: a cheerful welcome and self-introduction, invitations to the art, the characters and the guestbook, a short case for keeping a personal site, a pointer to coding tutorials, an under-construction status box and a best-viewed note. Only the page text could be read; colours, fonts and exact layout were not visible.",
+  "aesthetics": ["kawaii", "handmade", "web1"],
+  "palette": [],
+  "fonts": [],
+  "layout": "A single stacked column of sections read top to bottom (welcome, hub statement, calls to action, a why-a-personal-site section, a resources pointer, a status box, a viewing note); header, sidebars and footer could not be confirmed from the text-only fetch.",
+  "elements": [
+    {"pattern": "about-me-card", "category": "content", "where": "top of the page", "desc": "Big welcome heading followed by a friendly self-introduction of the artist as an animator with a playful animal persona."},
+    {"pattern": "new:site-hub-intro", "category": "content", "where": "under the welcome", "desc": "A short statement of what the site holds (art, original characters, projects) and the artist's aim to tell their characters' stories through drawings and animation."},
+    {"pattern": "art-gallery-wall", "category": "media", "where": "calls to action in the intro", "desc": "Invitation to go and look at the art pages."},
+    {"pattern": "character-oc-sheet", "category": "content", "where": "calls to action in the intro", "desc": "Invitation to read about the artist's original characters."},
+    {"pattern": "guestbook-classic", "category": "social", "where": "calls to action in the intro", "desc": "Invitation to sign the guestbook, the only interactive feature the text mentions; the greeting signs off with a rainbow emoji."},
+    {"pattern": "faq-block", "category": "content", "where": "middle of the page", "desc": "A question-headed section explaining why the artist keeps a personal site: an art hub, a backup for social media, and a nudge for visitors to build their own."},
+    {"pattern": "new:resources-link-callout", "category": "navigation", "where": "after the why section", "desc": "A pointer to a page of web-coding tutorials for newcomers."},
+    {"pattern": "under-construction-banner", "category": "decorations", "where": "lower page", "desc": "A Current Status box labelled under construction, warning that some pages are unfinished and hold placeholder content."},
+    {"pattern": "badge-best-viewed", "category": "widgets", "where": "bottom of the page", "desc": "A note that the site looks best on desktop or tablet but still works on phones."}
+  ],
+  "notable": "The home page doubles as a gentle manifesto for the indie web: besides introducing the artist it argues for owning your own space instead of relying on algorithmic feeds, and points beginners to tutorials so they can start a site too."
+}

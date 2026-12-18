@@ -1,0 +1,30 @@
+{
+  "id": "widgets/pixel-doodle-pad",
+  "name": "Pixel doodle pad",
+  "category": "widgets",
+  "pattern": "drawing-pad",
+  "summary": "A tiny pixel drawing grid for visitors: candy colours, drag to paint, mirror and clear, a live actual-size preview, saved in the browser.",
+  "tags": ["drawing", "pixel-art", "doodle", "guest", "canvas", "grid"],
+  "aesthetics": ["pixel", "kawaii", "handmade"],
+  "provenance": "observed",
+  "sources": [
+    {"site": "peachnuts.neocities.org", "url": "https://peachnuts.neocities.org", "note": "The mini blog invites visitors to make pixel art; this widget gives them a place to do it on the page."}
+  ],
+  "tokens": {
+    "--ik-paper": "pad and card background",
+    "--ik-ink": "text, outline and liquorice colour base",
+    "--ik-accent": "title band, focus and status text",
+    "--ik-c1": "paint colour 1 (liquorice)",
+    "--ik-c2": "paint colour 2 (strawberry) and card shadow",
+    "--ik-c3": "paint colour 3 (pistachio)",
+    "--ik-c4": "paint colour 4 (custard) and buttons",
+    "--ik-c5": "paint colour 5 (blueberry)",
+    "--ik-grid": "grid line colour",
+    "--ik-font": "body font stack",
+    "--ik-step": "pixel step of the notched border"
+  },
+  "slots": ["title", "hint text", "colour names", "grid size (data-ik-size, 4 to 16)"],
+  "js": true,
+  "motion": "none",
+  "a11y": "Squares are real buttons in one tab stop with arrow-key movement and labels giving row, column and colour; colours are radio inputs; status is announced politely; nothing animates."
+}

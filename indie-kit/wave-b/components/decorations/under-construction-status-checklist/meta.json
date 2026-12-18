@@ -1,0 +1,30 @@
+{
+  "id": "decorations/under-construction-status-checklist",
+  "name": "Under-construction status checklist",
+  "category": "decorations",
+  "pattern": "under-construction-banner",
+  "summary": "Pastel under-construction sign with scrolling hazard tape, hard-hat snail, a progress bar worked out from a page to-do list and a hide-done toggle.",
+  "tags": ["under-construction", "status", "progress", "checklist", "wip", "homepage"],
+  "aesthetics": ["kawaii", "handmade", "web1"],
+  "provenance": "observed",
+  "sources": [
+    {"site": "slushiecafe.neocities.org", "url": "https://slushiecafe.neocities.org", "note": "A Current Status box on the home page labelled under construction, warning that some pages are unfinished and hold placeholder content."}
+  ],
+  "tokens": {
+    "--ik-font": "body text font",
+    "--ik-heading-font": "status heading font",
+    "--ik-ink": "text colour",
+    "--ik-paper": "sign background and meter stripe gaps",
+    "--ik-border": "outlines and offset shadow",
+    "--ik-tape-a": "first tape stripe, badge and button",
+    "--ik-tape-b": "second tape stripe",
+    "--ik-meter-bg": "empty part of the progress bar",
+    "--ik-meter-fill": "filled part of the progress bar and pressed button",
+    "--ik-radius": "corner rounding",
+    "--ik-tape-speed": "how long one tape scroll takes"
+  },
+  "slots": ["status heading and badge text", "warning note", "mascot SVG", "to-do items with data-ik-done", "toggle button label"],
+  "js": true,
+  "motion": "css",
+  "a11y": "The bar is a labelled progressbar with its value, the toggle is a real button with aria-pressed and hidden items leave the reading order; reduced motion stops the tape and the bar's grow-in."
+}

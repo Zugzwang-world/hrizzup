@@ -1,0 +1,35 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Link-back button with snow globe and copy code - indie-kit</title>
+<link rel="stylesheet" href="style.css">
+</head>
+<body class="ik-demo">
+<main class="ik-demo__stage">
+<!-- ik:start -->
+<div class="ik-link-back-snowglobe-button"
+  data-ik-code-button="&lt;a href=&quot;#&quot;&gt;&lt;img src=&quot;puddle-post-88x31.gif&quot; alt=&quot;Puddle Post&quot; width=&quot;88&quot; height=&quot;31&quot;&gt;&lt;/a&gt;"
+  data-ik-code-text="&lt;a href=&quot;#&quot;&gt;Puddle Post: soggy letters and tiny zines&lt;/a&gt;">
+  <p class="ik-link-back-snowglobe-button__title">link back to puddle post!</p>
+  <p class="ik-link-back-snowglobe-button__intro">grab my button for your links page. tell me in the guestbook and i'll put yours up too (hotlinking is fine, my server is a sturdy little potato).</p>
+  <a class="ik-link-back-snowglobe-button__button" href="#">
+    <span class="ik-link-back-snowglobe-button__globe" aria-hidden="true"><span class="ik-link-back-snowglobe-button__snow"></span><span class="ik-link-back-snowglobe-button__house"></span></span>
+    <span class="ik-link-back-snowglobe-button__btn-text">PUDDLE<br>POST</span>
+  </a>
+  <fieldset class="ik-link-back-snowglobe-button__choice">
+    <legend class="ik-link-back-snowglobe-button__legend">code style</legend>
+    <label class="ik-link-back-snowglobe-button__option"><input type="radio" name="ik-lbsb-kind" value="button" checked> image button</label>
+    <label class="ik-link-back-snowglobe-button__option"><input type="radio" name="ik-lbsb-kind" value="text"> plain text link</label>
+  </fieldset>
+  <label class="ik-link-back-snowglobe-button__code-label" for="ik-lbsb-code">copy this code</label>
+  <textarea class="ik-link-back-snowglobe-button__code" id="ik-lbsb-code" rows="3" readonly>&lt;a href="#"&gt;&lt;img src="puddle-post-88x31.gif" alt="Puddle Post" width="88" height="31"&gt;&lt;/a&gt;</textarea>
+  <button class="ik-link-back-snowglobe-button__copy" type="button">&#10052; copy to clipboard</button>
+  <span class="ik-link-back-snowglobe-button__status" role="status" aria-live="polite"></span>
+</div>
+<!-- ik:end -->
+</main>
+<script src="script.js"></script>
+</body>
+</html>

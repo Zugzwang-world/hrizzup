@@ -1,0 +1,38 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Pixel doodle pad - indie-kit</title>
+<link rel="stylesheet" href="style.css">
+</head>
+<body class="ik-demo">
+<main class="ik-demo__stage">
+<!-- ik:start -->
+<section class="ik-pixel-doodle-pad" data-ik-size="10" aria-labelledby="ik-pdp-title">
+  <h2 class="ik-pixel-doodle-pad__title" id="ik-pdp-title">draw me something!</h2>
+  <p class="ik-pixel-doodle-pad__hint">Tiny squares only. Click or drag to paint; arrow keys and Enter work too. It stays in your browser, so come back and finish your masterpiece.</p>
+  <div class="ik-pixel-doodle-pad__body">
+    <div class="ik-pixel-doodle-pad__grid" role="group" aria-label="drawing grid"></div>
+    <div class="ik-pixel-doodle-pad__side">
+      <fieldset class="ik-pixel-doodle-pad__swatches">
+        <legend>colour</legend>
+        <label><input type="radio" name="ik-pdp-colour" value="1" checked><span class="ik-pixel-doodle-pad__chip ik-pixel-doodle-pad__chip--1"></span>liquorice</label>
+        <label><input type="radio" name="ik-pdp-colour" value="2"><span class="ik-pixel-doodle-pad__chip ik-pixel-doodle-pad__chip--2"></span>strawberry</label>
+        <label><input type="radio" name="ik-pdp-colour" value="3"><span class="ik-pixel-doodle-pad__chip ik-pixel-doodle-pad__chip--3"></span>pistachio</label>
+        <label><input type="radio" name="ik-pdp-colour" value="4"><span class="ik-pixel-doodle-pad__chip ik-pixel-doodle-pad__chip--4"></span>custard</label>
+        <label><input type="radio" name="ik-pdp-colour" value="5"><span class="ik-pixel-doodle-pad__chip ik-pixel-doodle-pad__chip--5"></span>blueberry</label>
+        <label><input type="radio" name="ik-pdp-colour" value="0"><span class="ik-pixel-doodle-pad__chip"></span>rubber</label>
+      </fieldset>
+      <div class="ik-pixel-doodle-pad__preview" aria-hidden="true"><canvas width="10" height="10"></canvas><span>actual size, ha</span></div>
+      <button type="button" class="ik-pixel-doodle-pad__btn" data-ik-action="flip">mirror</button>
+      <button type="button" class="ik-pixel-doodle-pad__btn" data-ik-action="clear">clear</button>
+      <p class="ik-pixel-doodle-pad__status" aria-live="polite"></p>
+    </div>
+  </div>
+</section>
+<!-- ik:end -->
+</main>
+<script src="script.js"></script>
+</body>
+</html>

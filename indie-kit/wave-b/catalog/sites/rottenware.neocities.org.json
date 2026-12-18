@@ -1,0 +1,28 @@
+{
+  "site": "rottenware.neocities.org",
+  "url": "https://rottenware.neocities.org",
+  "title": "ROTTENWARE",
+  "fetched": ["https://rottenware.neocities.org"],
+  "summary": "A quiet bilingual (Japanese and English) art-and-projects archive that frames itself as a small cafe down a side alley, with a CRT filter, background music, an update log, a webmaster card, a calendar, a poem corner and a link to a chat box. Only the page text was readable (a stored copy), so colours, fonts and exact widths were not visible.",
+  "aesthetics": ["2000s", "handmade", "dreamcore"],
+  "palette": [],
+  "fonts": [],
+  "layout": "A stack of titled sections down the page under a bilingual title and banner; the notes mention a desktop-only size (around 1920x1080) and a CRT overlay, so it is probably a fixed desktop composition. Exact columns and widths were not visible in the text.",
+  "elements": [
+    {"pattern": "decorated-unicode-headings", "category": "text-effects", "where": "top", "desc": "Site title written in Japanese with its romaji reading."},
+    {"pattern": "new:header-banner-image", "category": "decorations", "where": "under the title", "desc": "A decorative banner picture."},
+    {"pattern": "hidden-secret-link", "category": "interactions", "where": "below the banner", "desc": "Short nav list (art gallery, about) plus three mystery '???' links that all lead to the 404 page as a joke."},
+    {"pattern": "photo-frames-set", "category": "decorations", "where": "header area", "desc": "Two small pictures side by side, one of them a greenhouse."},
+    {"pattern": "notice-warning-boxes", "category": "content", "where": "after the header", "desc": "Intro notice: what the site archives, a note that updates are slow for health reasons, best-viewed-on-desktop and sound notes, and a credit for the CRT filter."},
+    {"pattern": "bgm-toggle-corner", "category": "audio", "where": "after the notice", "desc": "Background music from a hidden-controls video embed set to autoplay."},
+    {"pattern": "divider-pixel-set", "category": "decorations", "where": "between intro and welcome", "desc": "A decorative divider graphic."},
+    {"pattern": "new:welcome-note", "category": "content", "where": "middle", "desc": "Short welcome paragraph describing the site as a cafe to rest in, with a warm sign-off."},
+    {"pattern": "changelog-update-log", "category": "content", "where": "middle", "desc": "'LOGS' update history with a bilingual heading, a banner and dated star-bulleted entries going back several years."},
+    {"pattern": "profile-card-oldsocial", "category": "social", "where": "lower", "desc": "Webmaster card: two tiny icons, a name and age line, a one-line tagline and a small link button."},
+    {"pattern": "calendar-month", "category": "widgets", "where": "lower", "desc": "Calendar with Japanese weekday headers and a bird picture, plus a 'feel free to link me' note and the site's small button."},
+    {"pattern": "poem-lyrics-block", "category": "content", "where": "lower", "desc": "Dated poem corner presenting an old public-domain poem."},
+    {"pattern": "chatbox-shoutbox", "category": "social", "where": "bottom", "desc": "Chat box section with a blue character picture and a 'click me' link to an outside guestbook."},
+    {"pattern": "scanlines-crt-overlay", "category": "backgrounds", "where": "whole page", "desc": "A CRT filter over the page, credited in the intro."}
+  ],
+  "notable": "The cafe-in-an-alley framing, the bilingual section labels and the three '???' links that all go to the 404 page give it a gentle, slightly mysterious personality; the sombre poem sits against the comforting intro."
+}

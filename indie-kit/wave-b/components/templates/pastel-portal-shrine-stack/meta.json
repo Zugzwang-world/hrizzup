@@ -1,0 +1,37 @@
+{
+  "id": "templates/pastel-portal-shrine-stack",
+  "name": "Pastel portal with shrine buttons",
+  "category": "templates",
+  "pattern": "home-page-template",
+  "summary": "Centred pastel portal home page: sparkly title, pixel heart, big enter button, guestbook badge and a stacked column of shrine buttons.",
+  "tags": ["homepage", "portal", "shrines", "enter-button", "guestbook", "pastel"],
+  "aesthetics": ["kawaii", "scene", "y2k", "handmade"],
+  "provenance": "observed",
+  "sources": [
+    {
+      "site": "fairytrash.neocities.org",
+      "url": "https://fairytrash.neocities.org",
+      "note": "Borrows the structure and mood: a single centred stack of a heart, an enter button, a divider, a garden link, a small guestbook badge and a column of pastel shrine buttons, ending in a home button and a viewing note."
+    }
+  ],
+  "tokens": {
+    "--ik-bg-a": "page base colour and light fills",
+    "--ik-bg-b": "polka dot colour on the page background",
+    "--ik-ink": "text colour",
+    "--ik-edge": "borders, hard shadows and trim",
+    "--ik-pink": "pink tile colour (enter button, shrine variant)",
+    "--ik-mint": "mint tile colour",
+    "--ik-sky": "sky-blue tile colour",
+    "--ik-butter": "butter-yellow tile colour",
+    "--ik-lilac": "lilac tile colour",
+    "--ik-glow": "pixel heart and link underline colour",
+    "--ik-font": "body font",
+    "--ik-title-font": "title, enter word and button label font",
+    "--ik-speed": "base animation speed",
+    "--ik-gap": "space between stacked sections"
+  },
+  "slots": ["title (site name, trim, tagline)", "pixel heart", "enter button (word and subline)", "divider", "garden link", "guestbook badge", "shrines intro line", "shrine buttons (name, caption, icon, colour)", "home button", "footer viewing note"],
+  "js": false,
+  "motion": "css",
+  "a11y": "Every section is a real link in reading order with a visible dashed focus ring; decorative glyphs are hidden from screen readers; reduced motion stops the bobbing, twinkles, stripes and shine."
+}

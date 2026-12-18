@@ -1,0 +1,29 @@
+{
+  "id": "media/pastel-cam-window",
+  "name": "Pastel cam window",
+  "category": "media",
+  "pattern": "webcam-frame",
+  "summary": "A cam.exe window showing a drawn ghost in a moonlit room, with REC light, live clock, status line, wave button and a synthesized hello.",
+  "tags": ["webcam", "cam", "window", "ghost", "clock", "status"],
+  "aesthetics": ["kawaii", "os-retro", "y2k"],
+  "provenance": "observed",
+  "sources": [{"site": "uraincandy.neocities.org", "url": "https://uraincandy.neocities.org", "note": "A box titled like a program file framing a small webcam toy with a volume setting, near the top of the home page."}],
+  "tokens": {
+    "--ik-panel": "window face",
+    "--ik-ink": "main text",
+    "--ik-muted": "status line",
+    "--ik-pink": "title bar, REC light, cheeks and stars",
+    "--ik-lilac": "title bar fade, ghost and cam label",
+    "--ik-sky": "halo, moon, clock and buttons",
+    "--ik-border": "outlines, hard shadow and the dark room",
+    "--ik-bar-ink": "text on pink and sky",
+    "--ik-font-ui": "title bar, buttons and labels",
+    "--ik-font-text": "body text and clock",
+    "--ik-radius": "window corner rounding",
+    "--ik-speed": "button press speed"
+  },
+  "slots": ["window title", "scene description (aria-label)", "cam label line", "first status line", "button labels", "start volume (input value)", "start theme (data-ik-theme day or night)"],
+  "js": true,
+  "motion": "css",
+  "a11y": "Real buttons and a labelled volume slider with dashed focus; the status line is a polite live region; sound plays only on click; reduced motion stops the float, blink and wave and drops the seconds from the clock."
+}

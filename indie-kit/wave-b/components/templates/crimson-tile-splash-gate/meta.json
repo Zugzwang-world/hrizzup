@@ -1,0 +1,32 @@
+{
+  "id": "templates/crimson-tile-splash-gate",
+  "name": "Crimson tile splash gate",
+  "category": "templates",
+  "pattern": "home-page-template",
+  "summary": "Saturated tiled splash page: banner, site facts, doormat accessibility ratings, contact, a remembered theme picker with previews and enter doors.",
+  "tags": ["splash", "entrance", "warnings", "accessibility", "theme-switcher", "contact", "homepage"],
+  "aesthetics": ["maximalist", "handmade", "web1"],
+  "provenance": "observed",
+  "sources": [
+    {"site": "heart143.neocities.org", "url": "https://heart143.neocities.org", "note": "Borrows the structure and mood of an entrance page that stacks site facts, upfront accessibility ratings, a contact address and a calmer-theme picker on a richly patterned, saturated backdrop."}
+  ],
+  "tokens": {
+    "--ik-bg": "wallpaper base colour",
+    "--ik-bg-2": "wallpaper checker tiles and email chip",
+    "--ik-pattern": "lattice lines, dots and gem shine",
+    "--ik-panel": "panel plate colour",
+    "--ik-ink": "body text colour",
+    "--ik-ribbon": "heading ribbons, title and main buttons",
+    "--ik-ribbon-ink": "text on ribbons and buttons",
+    "--ik-trim": "double gold borders, focus rings and title shadow",
+    "--ik-shadow": "hard drop shadows and outlines",
+    "--ik-font-head": "font of headings, title and doors",
+    "--ik-font-body": "font of body text",
+    "--ik-gap": "space between panels",
+    "--ik-beat-speed": "how long one gem heartbeat takes"
+  },
+  "slots": ["banner (kicker, title, tagline)", "site facts list", "doormat ratings list", "contact address (data-ik-email)", "theme picker choices and coming-soon note", "enter doors", "footer link buttons and best-viewed line"],
+  "js": true,
+  "motion": "css",
+  "a11y": "Real links, buttons and radio inputs with gold focus rings; ratings carry spoken scores and theme or copy results are announced; reduced motion stops the gem heartbeat and preview fades."
+}

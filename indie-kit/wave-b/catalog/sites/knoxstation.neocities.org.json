@@ -1,0 +1,23 @@
+{
+  "site": "knoxstation.neocities.org",
+  "url": "https://knoxstation.neocities.org",
+  "title": "Knoxstation (home page)",
+  "fetched": ["https://knoxstation.neocities.org"],
+  "summary": "Home page of a young 3D artist, illustrator and hobby game maker: a short, cheerful single page with a mascot-ish header, a friendly bio full of kaomoji, social links, a dated update log and a guestbook link, steeped in early-2000s console and Y2K/Aero nostalgia.",
+  "aesthetics": ["y2k", "glossy", "kawaii", "2000s"],
+  "palette": [],
+  "fonts": [],
+  "layout": "Appears to be one centred column read top to bottom: small animated header picture, logo, welcome line, bio, closing line with divider, social links, update log, guestbook link, mascot picture at the very bottom. Inferred from text order only; widths and styling were not captured.",
+  "elements": [
+    {"pattern": "new:animated-header-picture", "category": "decorations", "where": "very top", "desc": "Small animated palm-tree picture that opens the page with a beachy mood."},
+    {"pattern": "wordart-styles", "category": "text-effects", "where": "top, under the picture", "desc": "Site logo as a picture rather than plain text."},
+    {"pattern": "new:welcome-greeting", "category": "content", "where": "under the logo", "desc": "One-line welcome inviting visitors in, linking straight to the site's virtual-pet garden page."},
+    {"pattern": "about-me-card", "category": "content", "where": "main column", "desc": "Friendly bio: who the owner is, what they make (3D models, illustration, a little code, VR worlds and avatars, small games) and which console era inspires them, with kaomoji."},
+    {"pattern": "new:image-divider", "category": "decorations", "where": "after the bio", "desc": "A look-around closing line followed by a decorative divider."},
+    {"pattern": "contact-links-card", "category": "social", "where": "after the divider", "desc": "Links to the owner's accounts on two big social and video platforms."},
+    {"pattern": "changelog-update-log", "category": "content", "where": "middle", "desc": "Bulleted, dated update log covering a relaunch, a blog, a fan shrine, a pet-maker page, joining a Y2K/Aero webring and adding audio."},
+    {"pattern": "new:guestbook-link-button", "category": "social", "where": "under a 'Decoration' label", "desc": "A guestbook link presented as decoration rather than a form."},
+    {"pattern": "new:mascot-picture-footer", "category": "decorations", "where": "very bottom", "desc": "A small fan picture of a famous game character pulling a face with tongue out, closing the page on a joke."}
+  ],
+  "notable": "The fetch returned readable text only, with no HTML or styles, so palette, fonts, widths and animations are unknown and left empty; the Y2K/Aero webring, kaomoji and console nostalgia suggest glossy sky blues, aqua and white. The update log also mentions audio and a webring, neither visible in the text. Personal details and fan characters were left out on purpose."
+}

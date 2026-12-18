@@ -1,0 +1,13 @@
+{
+  "site": "cozyamanda.com",
+  "url": "https://cozyamanda.com",
+  "title": "",
+  "fetched": ["https://cozyamanda.com"],
+  "summary": "A personal site whose home page could not be read: the single allowed fetch was refused because the site's robots rules disallow automated readers, so nothing of its content, colours or structure was retrieved.",
+  "aesthetics": [],
+  "palette": [],
+  "fonts": [],
+  "layout": "Unknown: the fetch returned no page content.",
+  "elements": [],
+  "notable": "Fetch failed (robots disallowed); no observations were made. The kit's template credited to this site takes only the cozy mood suggested by the site's name; its structure, palette and content are our own invention, not a reading of the real page."
+}

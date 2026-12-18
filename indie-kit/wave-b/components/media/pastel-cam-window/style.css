@@ -1,0 +1,348 @@
+/* Demo backdrop: a pink checked bedroom wall */
+.ik-demo {
+  margin: 0;
+  background-color: #f3cde0;
+  background-image: radial-gradient(#fbe7f1 1.5px, transparent 1.8px);
+  background-size: 18px 18px;
+}
+
+.ik-demo__stage {
+  box-sizing: border-box;
+  display: grid;
+  place-items: center;
+  min-height: 100vh;
+  padding: 16px;
+}
+
+.ik-pastel-cam-window {
+  --ik-panel: #fffafd;
+  --ik-ink: #3b1d3f;
+  --ik-muted: #7a4a72;
+  --ik-pink: #f7b8d6;
+  --ik-lilac: #d9c6ff;
+  --ik-sky: #bfe6ff;
+  --ik-border: #3b1d3f;
+  --ik-bar-ink: #3b1d3f;
+  --ik-font-ui: Tahoma, Geneva, Verdana, sans-serif;
+  --ik-font-text: "Courier New", Courier, monospace;
+  --ik-radius: 6px;
+  --ik-speed: 0.2s;
+  box-sizing: border-box;
+  width: min(100%, 620px);
+  color: var(--ik-ink);
+  font: 14px/1.5 var(--ik-font-text);
+}
+
+.ik-pastel-cam-window--night {
+  --ik-panel: #2b1d45;
+  --ik-ink: #fde8f4;
+  --ik-muted: #d8bfe9;
+  --ik-pink: #ff9ccf;
+  --ik-lilac: #b99cff;
+  --ik-sky: #8fd3ff;
+  --ik-border: #0d0718;
+  --ik-bar-ink: #22102a;
+}
+
+.ik-pastel-cam-window *,
+.ik-pastel-cam-window *::before,
+.ik-pastel-cam-window *::after {
+  box-sizing: border-box;
+}
+
+.ik-pastel-cam-window :focus-visible {
+  outline: 3px dashed var(--ik-ink);
+  outline-offset: 2px;
+}
+
+/* Window chrome shared by every boxed section */
+.ik-pastel-cam-window__win {
+  min-width: 0;
+  overflow: hidden;
+  background: var(--ik-panel);
+  border: 2px solid var(--ik-border);
+  border-radius: var(--ik-radius);
+  box-shadow: 4px 4px 0 var(--ik-border);
+}
+
+.ik-pastel-cam-window__bar {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 8px;
+  padding: 4px 6px 4px 10px;
+  color: var(--ik-bar-ink);
+  background: linear-gradient(90deg, var(--ik-pink), var(--ik-lilac));
+  border-bottom: 2px solid var(--ik-border);
+}
+
+.ik-pastel-cam-window__bar-title {
+  margin: 0;
+  font: bold 13px/1.3 var(--ik-font-ui);
+  letter-spacing: 0.03em;
+}
+
+.ik-pastel-cam-window__bar-btns {
+  display: flex;
+  gap: 3px;
+}
+
+.ik-pastel-cam-window__bar-btns span {
+  display: grid;
+  place-items: center;
+  width: 17px;
+  height: 15px;
+  font: bold 10px/1 var(--ik-font-ui);
+  color: var(--ik-ink);
+  background: var(--ik-panel);
+  border: 1.5px solid var(--ik-border);
+  border-radius: 3px;
+}
+
+.ik-pastel-cam-window__body {
+  padding: 10px 12px 12px;
+}
+
+.ik-pastel-cam-window__body p {
+  margin: 0 0 8px;
+}
+
+/* Shared little buttons */
+.ik-pastel-cam-window__btn {
+  padding: 4px 12px;
+  font: bold 12px/1.3 var(--ik-font-ui);
+  color: var(--ik-bar-ink);
+  background: var(--ik-sky);
+  border: 2px solid var(--ik-border);
+  border-radius: 999px;
+  box-shadow: 2px 2px 0 var(--ik-border);
+  cursor: pointer;
+  transition: transform var(--ik-speed), box-shadow var(--ik-speed);
+}
+
+.ik-pastel-cam-window__btn:hover {
+  transform: translate(-1px, -1px);
+  box-shadow: 3px 3px 0 var(--ik-border);
+}
+
+.ik-pastel-cam-window__btn:active {
+  transform: translate(2px, 2px);
+  box-shadow: 0 0 0 var(--ik-border);
+}
+
+/* cam.exe */
+.ik-pastel-cam-window__cam {
+}
+
+.ik-pastel-cam-window__cam-screen {
+  position: relative;
+  overflow: hidden;
+  line-height: 0;
+  background: var(--ik-border);
+  border: 2px solid var(--ik-border);
+  border-radius: 4px;
+}
+
+.ik-pastel-cam-window__cam-screen::after {
+  content: "";
+  position: absolute;
+  inset: 0;
+  pointer-events: none;
+  background: repeating-linear-gradient(0deg, color-mix(in srgb, var(--ik-sky) 9%, transparent) 0 1px, transparent 1px 3px);
+}
+
+.ik-pastel-cam-window__cam-scene {
+  display: block;
+  width: 100%;
+  height: auto;
+}
+
+.ik-pastel-cam-window__cam-wall {
+  fill: var(--ik-border);
+}
+
+.ik-pastel-cam-window__cam-stripes {
+  stroke: var(--ik-lilac);
+  stroke-width: 12;
+  opacity: 0.08;
+}
+
+.ik-pastel-cam-window__cam-window {
+  fill: var(--ik-border);
+  stroke: var(--ik-sky);
+  stroke-width: 3;
+}
+
+.ik-pastel-cam-window__cam-window-bars {
+  stroke: var(--ik-sky);
+  stroke-width: 2;
+}
+
+.ik-pastel-cam-window__cam-moon {
+  fill: var(--ik-sky);
+}
+
+.ik-pastel-cam-window__cam-star {
+  fill: var(--ik-pink);
+}
+
+.ik-pastel-cam-window__cam-desk {
+  fill: var(--ik-lilac);
+  opacity: 0.35;
+}
+
+.ik-pastel-cam-window__cam-mug {
+  fill: var(--ik-pink);
+}
+
+.ik-pastel-cam-window__cam-steam {
+  fill: none;
+  stroke: var(--ik-sky);
+  stroke-width: 2;
+  stroke-linecap: round;
+  opacity: 0.7;
+}
+
+.ik-pastel-cam-window__cam-ghost {
+  animation: ik-pastel-cam-window-float 3.2s ease-in-out infinite alternate;
+}
+
+.ik-pastel-cam-window__cam-halo {
+  fill: none;
+  stroke: var(--ik-sky);
+  stroke-width: 4;
+  animation: ik-pastel-cam-window-halo 2.4s ease-in-out infinite alternate;
+}
+
+.ik-pastel-cam-window__cam-arm {
+  fill: none;
+  stroke: var(--ik-lilac);
+  stroke-width: 12;
+  stroke-linecap: round;
+  transform-box: view-box;
+  transform-origin: 186px 116px;
+}
+
+.ik-pastel-cam-window__cam--waving .ik-pastel-cam-window__cam-arm {
+  animation: ik-pastel-cam-window-wave 0.4s ease-in-out 4 alternate;
+}
+
+.ik-pastel-cam-window__cam-body {
+  fill: var(--ik-lilac);
+}
+
+.ik-pastel-cam-window__cam-eye {
+  fill: var(--ik-border);
+}
+
+.ik-pastel-cam-window__cam-cheek {
+  fill: var(--ik-pink);
+}
+
+.ik-pastel-cam-window__cam-mouth {
+  fill: none;
+  stroke: var(--ik-border);
+  stroke-width: 2;
+  stroke-linecap: round;
+}
+
+.ik-pastel-cam-window__cam-rec,
+.ik-pastel-cam-window__cam-time,
+.ik-pastel-cam-window__cam-label {
+  position: absolute;
+  z-index: 1;
+  padding: 2px 6px;
+  font: bold 12px/1.2 var(--ik-font-ui);
+  letter-spacing: 0.06em;
+  background: var(--ik-border);
+  border-radius: 3px;
+}
+
+.ik-pastel-cam-window__cam-rec {
+  top: 6px;
+  left: 6px;
+  color: var(--ik-pink);
+}
+
+.ik-pastel-cam-window__cam-dot {
+  animation: ik-pastel-cam-window-blink 2s linear infinite;
+}
+
+.ik-pastel-cam-window__cam-time {
+  top: 6px;
+  right: 6px;
+  color: var(--ik-sky);
+  font-family: var(--ik-font-text);
+}
+
+.ik-pastel-cam-window__cam-label {
+  bottom: 6px;
+  left: 6px;
+  font-weight: normal;
+  font-size: 11px;
+  color: var(--ik-lilac);
+}
+
+.ik-pastel-cam-window__cam-status {
+  margin: 8px 0 6px;
+  font: 12px/1.4 var(--ik-font-ui);
+  color: var(--ik-muted);
+}
+
+.ik-pastel-cam-window__cam-controls {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: 8px;
+}
+
+.ik-pastel-cam-window__cam-vol {
+  display: inline-flex;
+  align-items: center;
+  gap: 6px;
+  font: bold 12px/1.3 var(--ik-font-ui);
+}
+
+.ik-pastel-cam-window__cam-vol input {
+  width: min(110px, 32vw);
+  accent-color: var(--ik-pink);
+}
+
+.ik-pastel-cam-window__cam-vol output {
+  min-width: 4ch;
+  font-family: var(--ik-font-text);
+}
+
+@keyframes ik-pastel-cam-window-float {
+  from { transform: translateY(0); }
+  to { transform: translateY(-6px); }
+}
+
+@keyframes ik-pastel-cam-window-halo {
+  from { transform: translateY(0); }
+  to { transform: translateY(-4px); }
+}
+
+@keyframes ik-pastel-cam-window-wave {
+  from { transform: rotate(0deg); }
+  to { transform: rotate(-35deg); }
+}
+
+@keyframes ik-pastel-cam-window-blink {
+  0%, 49% { opacity: 1; }
+  50%, 100% { opacity: 0.25; }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .ik-pastel-cam-window,
+  .ik-pastel-cam-window *,
+  .ik-pastel-cam-window *::before,
+  .ik-pastel-cam-window *::after {
+    animation: none !important;
+    transition: none !important;
+  }
+
+  .ik-pastel-cam-window__cam--waving .ik-pastel-cam-window__cam-arm {
+    transform: rotate(-35deg);
+  }
+}

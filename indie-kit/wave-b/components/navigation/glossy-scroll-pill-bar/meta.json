@@ -1,0 +1,28 @@
+{
+  "id": "navigation/glossy-scroll-pill-bar",
+  "name": "Glossy scrolling pill bar",
+  "category": "navigation",
+  "pattern": "navbar-button-row",
+  "summary": "A row of glossy bubble-pill page links that scrolls sideways when it outgrows its width, with arrow buttons and soft edge fades.",
+  "tags": ["navbar", "scrolling", "pills", "glossy", "overflow", "arrows"],
+  "aesthetics": ["2000s", "glossy", "y2k"],
+  "provenance": "observed",
+  "sources": [
+    {"site": "00s.neocities.org", "url": "https://00s.neocities.org", "note": "The site's update log describes its navigation bar being made to scroll as more pages were added."}
+  ],
+  "tokens": {
+    "--ik-font": "pill label font",
+    "--ik-ink": "pill text colour",
+    "--ik-panel": "pill highlight and current-page text",
+    "--ik-glass-top": "light end of the glass gradients",
+    "--ik-glass-bottom": "dark end of the glass gradients and edge fades",
+    "--ik-deep": "borders, arrows and current-page pill",
+    "--ik-pop": "hover border and focus ring",
+    "--ik-radius": "bar corner rounding",
+    "--ik-speed": "hover and fade timing"
+  },
+  "slots": ["page links", "current page (aria-current)", "nav label", "start centred on current page (data-ik-center-current)"],
+  "js": true,
+  "motion": "css",
+  "a11y": "Links and labelled arrow buttons are keyboard reachable with a visible focus ring, the current page is marked with aria-current, and reduced motion turns off smooth scrolling and hover lifts."
+}

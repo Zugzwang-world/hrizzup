@@ -1,0 +1,18 @@
+{
+  "site": "strawbunimilk.neocities.org",
+  "url": "https://strawbunimilk.neocities.org",
+  "title": "",
+  "fetched": ["https://strawbunimilk.neocities.org"],
+  "summary": "A pastel artist's small home page that frames the site as a cosy play space: a welcome line, a short note about making soft, cute, fluffy art meant to comfort visitors, and a footer asking people not to reuse the art or code. Only the page text could be read; colours, fonts and images were not visible to the fetch.",
+  "aesthetics": ["kawaii", "handmade"],
+  "palette": [],
+  "fonts": [],
+  "layout": "Could not be confirmed: the text-only fetch showed one short block (greeting, about paragraph, footer notice) with no visible styles, so the look is probably carried by images.",
+  "elements": [
+    {"pattern": "decorated-unicode-headings", "category": "text-effects", "where": "top", "desc": "A casual, lowercase welcome line inviting visitors into the site as if it were a playroom."},
+    {"pattern": "about-me-card", "category": "content", "where": "middle", "desc": "A short paragraph where the artist says they draw cute, pastel, fluffy things to bring comfort and a bit of nostalgia, ending with thanks and good wishes to the visitor."},
+    {"pattern": "rules-terms-box", "category": "content", "where": "bottom", "desc": "A copyright note saying the site's assets and code are not free to take, credited to the artist."},
+    {"pattern": "badge-best-viewed", "category": "decorations", "where": "footer", "desc": "A line saying the page is best viewed on a desktop screen."}
+  ],
+  "notable": "Very little text and a warm, chatty tone (lowercase, doubled punctuation, shortened words). The fetch returned no CSS, images or colours, so palette, fonts and layout are unknown and were not guessed; the cute pastel mood comes from the artist's own description of their work."
+}

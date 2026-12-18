@@ -1,0 +1,614 @@
+/* Demo backdrop: a bubbly pond */
+.ik-demo {
+  margin: 0;
+  background-color: #4fb6db;
+}
+
+.ik-demo__stage {
+  box-sizing: border-box;
+  min-height: 100vh;
+  padding: clamp(8px, 2.5vw, 22px);
+  background-color: #4fb6db;
+  background-image:
+    radial-gradient(circle at 30% 30%, rgba(255, 255, 255, 0.55) 0 3px, rgba(255, 255, 255, 0) 4px),
+    radial-gradient(circle at 70% 70%, rgba(255, 255, 255, 0.3) 0 7px, rgba(255, 255, 255, 0) 8px),
+    linear-gradient(180deg, #8ad8f0, #3b9fc6);
+  background-size: 46px 46px, 92px 92px, 100% 100%;
+}
+
+/* The page shell */
+.ik-pet-portal-icon-toolbar {
+  --ik-page: #fffaf0;
+  --ik-ink: #2a1840;
+  --ik-grape: #7a3fb8;
+  --ik-lime: #9be15d;
+  --ik-berry: #ff5d8f;
+  --ik-sky: #c4ecff;
+  --ik-gold: #ffd23f;
+  --ik-font-head: "Arial Rounded MT Bold", "Trebuchet MS", sans-serif;
+  --ik-font-body: Verdana, Tahoma, Geneva, sans-serif;
+  --ik-radius: 16px;
+  --ik-border: 3px;
+  --ik-speed: 160ms;
+  box-sizing: border-box;
+  width: min(100%, 880px);
+  margin: 0 auto;
+  overflow: hidden;
+  font-family: var(--ik-font-body);
+  font-size: 14px;
+  line-height: 1.45;
+  color: var(--ik-ink);
+  background: var(--ik-page);
+  border: var(--ik-border) solid var(--ik-ink);
+  border-radius: var(--ik-radius);
+  box-shadow: 0 6px 0 var(--ik-ink);
+}
+
+.ik-pet-portal-icon-toolbar *,
+.ik-pet-portal-icon-toolbar *::before,
+.ik-pet-portal-icon-toolbar *::after {
+  box-sizing: border-box;
+}
+
+.ik-pet-portal-icon-toolbar a {
+  color: var(--ik-grape);
+  font-weight: bold;
+}
+
+.ik-pet-portal-icon-toolbar a:focus-visible,
+.ik-pet-portal-icon-toolbar button:focus-visible {
+  outline: 3px dashed var(--ik-berry);
+  outline-offset: 3px;
+}
+
+/* Header: logo with jelly drips along the bottom */
+.ik-pet-portal-icon-toolbar__header {
+  position: relative;
+  z-index: 2;
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  justify-content: center;
+  gap: 4px 14px;
+  padding: 12px 16px 8px;
+  background: var(--ik-grape);
+}
+
+.ik-pet-portal-icon-toolbar__header::after {
+  content: "";
+  position: absolute;
+  left: 0;
+  right: 0;
+  bottom: -13px;
+  height: 14px;
+  background: radial-gradient(circle at 50% 0, var(--ik-grape) 0 9px, rgba(0, 0, 0, 0) 10px) 0 0 / 34px 14px repeat-x;
+}
+
+.ik-pet-portal-icon-toolbar__logo-blob {
+  width: clamp(56px, 12vw, 84px);
+  height: auto;
+  flex: none;
+  transform: rotate(-6deg);
+}
+
+.ik-pet-portal-icon-toolbar__logo-body {
+  fill: var(--ik-gold);
+  stroke: var(--ik-ink);
+  stroke-width: 4;
+  stroke-linejoin: round;
+}
+
+.ik-pet-portal-icon-toolbar__logo-arm,
+.ik-pet-portal-icon-toolbar__logo-mouth {
+  fill: none;
+  stroke: var(--ik-ink);
+  stroke-width: 4;
+  stroke-linecap: round;
+}
+
+.ik-pet-portal-icon-toolbar__logo-eye {
+  fill: var(--ik-ink);
+}
+
+.ik-pet-portal-icon-toolbar__logo {
+  min-width: 0;
+  text-align: center;
+}
+
+.ik-pet-portal-icon-toolbar__sitename {
+  margin: 0;
+  font-family: var(--ik-font-head);
+  font-size: clamp(32px, 7vw, 56px);
+  line-height: 1.05;
+  letter-spacing: 1px;
+  color: var(--ik-gold);
+  text-shadow:
+    -2px -2px 0 var(--ik-ink), 2px -2px 0 var(--ik-ink),
+    -2px 2px 0 var(--ik-ink), 2px 2px 0 var(--ik-ink),
+    4px 6px 0 var(--ik-berry);
+  transform: rotate(-2deg);
+}
+
+.ik-pet-portal-icon-toolbar__tagline {
+  margin: 6px 0 0;
+  font-size: 12px;
+  font-style: italic;
+  color: var(--ik-page);
+}
+
+/* Icon toolbar */
+.ik-pet-portal-icon-toolbar__nav {
+  position: relative;
+  z-index: 1;
+  padding: 22px 8px 10px;
+  background: var(--ik-sky);
+  border-bottom: var(--ik-border) solid var(--ik-ink);
+}
+
+.ik-pet-portal-icon-toolbar__nav-list {
+  display: flex;
+  flex-wrap: wrap;
+  justify-content: center;
+  gap: 4px 6px;
+  margin: 0;
+  padding: 0;
+  list-style: none;
+}
+
+.ik-pet-portal-icon-toolbar__icon {
+  position: relative;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  gap: 3px;
+  width: 78px;
+  padding: 4px 2px;
+  border-radius: 12px;
+  font-family: var(--ik-font-head);
+  font-size: 12px;
+  text-decoration: none;
+  transition: transform var(--ik-speed) ease;
+}
+
+.ik-pet-portal-icon-toolbar .ik-pet-portal-icon-toolbar__icon {
+  color: var(--ik-ink);
+}
+
+.ik-pet-portal-icon-toolbar__icon:hover,
+.ik-pet-portal-icon-toolbar__icon:focus-visible {
+  transform: translateY(-3px);
+}
+
+.ik-pet-portal-icon-toolbar__icon[aria-current="page"] .ik-pet-portal-icon-toolbar__label {
+  background: var(--ik-gold);
+  border-radius: 8px;
+  box-shadow: 0 0 0 2px var(--ik-ink);
+}
+
+.ik-pet-portal-icon-toolbar__bubble {
+  display: grid;
+  place-items: center;
+  width: 48px;
+  height: 46px;
+  border: var(--ik-border) solid var(--ik-ink);
+  border-radius: 50% 50% 46% 46% / 58% 58% 42% 42%;
+  background-color: var(--ik-lime);
+  background-image: radial-gradient(circle at 30% 26%, var(--ik-page) 0 3px, rgba(0, 0, 0, 0) 4px);
+  box-shadow: inset -4px -5px 0 rgba(42, 24, 64, 0.16), 0 3px 0 var(--ik-ink);
+}
+
+.ik-pet-portal-icon-toolbar__nav-list > li:nth-child(3n + 2) .ik-pet-portal-icon-toolbar__bubble {
+  background-color: var(--ik-berry);
+}
+
+.ik-pet-portal-icon-toolbar__nav-list > li:nth-child(3n) .ik-pet-portal-icon-toolbar__bubble {
+  background-color: var(--ik-gold);
+}
+
+.ik-pet-portal-icon-toolbar__bubble svg {
+  width: 26px;
+  height: 26px;
+  fill: var(--ik-page);
+  stroke: var(--ik-ink);
+  stroke-width: 1.7;
+  stroke-linejoin: round;
+  stroke-linecap: round;
+}
+
+.ik-pet-portal-icon-toolbar__bubble .ik-pet-portal-icon-toolbar__line {
+  fill: none;
+}
+
+.ik-pet-portal-icon-toolbar__bubble .ik-pet-portal-icon-toolbar__dot {
+  fill: var(--ik-ink);
+  stroke: none;
+}
+
+.ik-pet-portal-icon-toolbar__label {
+  padding: 0 5px;
+  font-weight: bold;
+  white-space: nowrap;
+}
+
+.ik-pet-portal-icon-toolbar__icon--closed .ik-pet-portal-icon-toolbar__bubble {
+  background-color: var(--ik-page);
+}
+
+.ik-pet-portal-icon-toolbar__icon--closed::after {
+  content: "closed";
+  position: absolute;
+  top: 18px;
+  left: 50%;
+  padding: 0 4px;
+  font-family: var(--ik-font-body);
+  font-size: 10px;
+  font-weight: bold;
+  color: var(--ik-ink);
+  background: var(--ik-berry);
+  border: 2px solid var(--ik-ink);
+  transform: translateX(-50%) rotate(-12deg);
+}
+
+.ik-pet-portal-icon-toolbar__tip {
+  position: absolute;
+  top: calc(100% + 2px);
+  left: 50%;
+  z-index: 4;
+  width: max-content;
+  max-width: 140px;
+  padding: 4px 8px;
+  font-family: var(--ik-font-body);
+  font-size: 11px;
+  font-weight: normal;
+  line-height: 1.3;
+  text-align: center;
+  color: var(--ik-page);
+  background: var(--ik-ink);
+  border-radius: 8px;
+  opacity: 0;
+  pointer-events: none;
+  transform: translate(-50%, -4px);
+  transition: opacity var(--ik-speed) ease, transform var(--ik-speed) ease;
+}
+
+.ik-pet-portal-icon-toolbar__icon:hover .ik-pet-portal-icon-toolbar__tip,
+.ik-pet-portal-icon-toolbar__icon:focus-visible .ik-pet-portal-icon-toolbar__tip {
+  opacity: 1;
+  transform: translate(-50%, 0);
+}
+
+/* Location line */
+.ik-pet-portal-icon-toolbar__path {
+  padding: 6px 14px;
+  font-size: 12px;
+  border-bottom: 2px dashed var(--ik-grape);
+}
+
+.ik-pet-portal-icon-toolbar__crumbs {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 2px 6px;
+  margin: 0;
+  padding: 0;
+  list-style: none;
+}
+
+.ik-pet-portal-icon-toolbar__crumbs li + li::before {
+  content: "\203A";
+  margin-right: 6px;
+  font-weight: bold;
+  color: var(--ik-grape);
+}
+
+/* Body: main column and side column */
+.ik-pet-portal-icon-toolbar__body {
+  display: grid;
+  grid-template-columns: minmax(0, 1.6fr) minmax(0, 1fr);
+  gap: 12px;
+  padding: 12px;
+}
+
+.ik-pet-portal-icon-toolbar__main,
+.ik-pet-portal-icon-toolbar__side {
+  display: flex;
+  flex-direction: column;
+  gap: 12px;
+  min-width: 0;
+}
+
+.ik-pet-portal-icon-toolbar__panel {
+  overflow: hidden;
+  background: var(--ik-page);
+  border: var(--ik-border) solid var(--ik-ink);
+  border-radius: var(--ik-radius);
+  box-shadow: 0 4px 0 var(--ik-ink);
+}
+
+.ik-pet-portal-icon-toolbar__panel > p {
+  margin: 8px 12px;
+}
+
+.ik-pet-portal-icon-toolbar__panel-title {
+  margin: 0;
+  padding: 5px 12px;
+  font-family: var(--ik-font-head);
+  font-size: 16px;
+  color: var(--ik-page);
+  background: var(--ik-grape);
+  border-bottom: var(--ik-border) solid var(--ik-ink);
+}
+
+/* Welcome with the featured pet */
+.ik-pet-portal-icon-toolbar__pet-card {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: 8px 14px;
+  margin: 10px 12px 0;
+  padding: 8px 10px;
+  background: var(--ik-sky);
+  border: 2px solid var(--ik-ink);
+  border-radius: 12px;
+}
+
+.ik-pet-portal-icon-toolbar__pet {
+  width: 104px;
+  height: auto;
+  flex: none;
+  transform-origin: 50% 95%;
+  animation: ik-pet-portal-icon-toolbar-bob 2.8s ease-in-out infinite;
+}
+
+.ik-pet-portal-icon-toolbar__pet--wobble {
+  animation: ik-pet-portal-icon-toolbar-wobble 0.7s ease-out 1;
+}
+
+.ik-pet-portal-icon-toolbar__pet-shadow {
+  fill: rgba(42, 24, 64, 0.18);
+}
+
+.ik-pet-portal-icon-toolbar__pet-body {
+  fill: var(--ik-lime);
+  stroke: var(--ik-ink);
+  stroke-width: 4;
+  stroke-linejoin: round;
+}
+
+.ik-pet-portal-icon-toolbar__pet-shine {
+  fill: none;
+  stroke: var(--ik-page);
+  stroke-width: 5;
+  stroke-linecap: round;
+}
+
+.ik-pet-portal-icon-toolbar__pet-stem,
+.ik-pet-portal-icon-toolbar__pet-mouth {
+  fill: none;
+  stroke: var(--ik-ink);
+  stroke-width: 3.5;
+  stroke-linecap: round;
+}
+
+.ik-pet-portal-icon-toolbar__pet-cherry {
+  fill: var(--ik-berry);
+  stroke: var(--ik-ink);
+  stroke-width: 3;
+}
+
+.ik-pet-portal-icon-toolbar__pet-eye {
+  fill: var(--ik-ink);
+}
+
+.ik-pet-portal-icon-toolbar__pet-glint {
+  fill: var(--ik-page);
+}
+
+.ik-pet-portal-icon-toolbar__pet-blush {
+  fill: var(--ik-berry);
+  opacity: 0.6;
+}
+
+.ik-pet-portal-icon-toolbar__pet-info {
+  flex: 1 1 160px;
+  min-width: 0;
+}
+
+.ik-pet-portal-icon-toolbar__pet-info p {
+  margin: 0 0 6px;
+}
+
+.ik-pet-portal-icon-toolbar__pet-name {
+  font-family: var(--ik-font-head);
+  font-size: 20px;
+  font-weight: bold;
+}
+
+.ik-pet-portal-icon-toolbar__pet-name span {
+  display: block;
+  font-family: var(--ik-font-body);
+  font-size: 12px;
+  font-weight: normal;
+}
+
+.ik-pet-portal-icon-toolbar__poke,
+.ik-pet-portal-icon-toolbar__well-btn {
+  padding: 6px 14px;
+  font-family: var(--ik-font-head);
+  font-size: 14px;
+  font-weight: bold;
+  color: var(--ik-ink);
+  background: var(--ik-gold);
+  border: var(--ik-border) solid var(--ik-ink);
+  border-radius: 999px;
+  box-shadow: 0 4px 0 var(--ik-ink);
+  cursor: pointer;
+  transition: transform var(--ik-speed) ease, box-shadow var(--ik-speed) ease;
+}
+
+.ik-pet-portal-icon-toolbar__poke:active,
+.ik-pet-portal-icon-toolbar__well-btn:active {
+  transform: translateY(3px);
+  box-shadow: 0 1px 0 var(--ik-ink);
+}
+
+.ik-pet-portal-icon-toolbar__well-btn {
+  margin: 0 12px;
+  background: var(--ik-lime);
+}
+
+/* News */
+.ik-pet-portal-icon-toolbar__news-list {
+  margin: 0;
+  padding: 6px 12px 10px;
+  list-style: none;
+}
+
+.ik-pet-portal-icon-toolbar__news-list li {
+  padding: 5px 0;
+  border-bottom: 2px dotted var(--ik-sky);
+}
+
+.ik-pet-portal-icon-toolbar__news-list li:last-child {
+  border-bottom: 0;
+}
+
+.ik-pet-portal-icon-toolbar__news-list time {
+  display: inline-block;
+  min-width: 52px;
+  font-weight: bold;
+  color: var(--ik-grape);
+}
+
+.ik-pet-portal-icon-toolbar__new {
+  padding: 0 4px;
+  font-size: 10px;
+  font-weight: bold;
+  color: var(--ik-ink);
+  background: var(--ik-berry);
+  border: 2px solid var(--ik-ink);
+  border-radius: 6px;
+}
+
+/* Status: clock and population */
+.ik-pet-portal-icon-toolbar__stats {
+  margin: 0;
+  padding: 8px 12px 10px;
+}
+
+.ik-pet-portal-icon-toolbar__stat {
+  margin-bottom: 8px;
+}
+
+.ik-pet-portal-icon-toolbar__stat:last-child {
+  margin-bottom: 0;
+}
+
+.ik-pet-portal-icon-toolbar__stat dt {
+  font-size: 11px;
+  font-weight: bold;
+  text-transform: uppercase;
+  letter-spacing: 0.5px;
+  color: var(--ik-grape);
+}
+
+.ik-pet-portal-icon-toolbar__stat dd {
+  margin: 2px 0 0;
+}
+
+.ik-pet-portal-icon-toolbar__clock,
+.ik-pet-portal-icon-toolbar__pop-count {
+  display: inline-block;
+  padding: 2px 10px;
+  font-family: "Courier New", Courier, monospace;
+  font-size: 20px;
+  font-weight: bold;
+  color: var(--ik-lime);
+  background: var(--ik-ink);
+  border-radius: 8px;
+  box-shadow: inset 0 0 0 2px var(--ik-grape);
+}
+
+.ik-pet-portal-icon-toolbar__pop-count {
+  color: var(--ik-gold);
+}
+
+.ik-pet-portal-icon-toolbar__pop-count--bump {
+  animation: ik-pet-portal-icon-toolbar-bump 0.6s ease-out 1;
+}
+
+/* Daily well */
+.ik-pet-portal-icon-toolbar__well-out {
+  min-height: 2.9em;
+  padding: 6px 8px;
+  font-style: italic;
+  background: var(--ik-sky);
+  border-radius: 8px;
+}
+
+/* Footer */
+.ik-pet-portal-icon-toolbar__footer {
+  padding: 8px 14px;
+  font-size: 12px;
+  text-align: center;
+  color: var(--ik-page);
+  background: var(--ik-grape);
+  border-top: var(--ik-border) solid var(--ik-ink);
+}
+
+.ik-pet-portal-icon-toolbar__footer p {
+  margin: 0;
+}
+
+.ik-pet-portal-icon-toolbar .ik-pet-portal-icon-toolbar__footer a {
+  color: var(--ik-page);
+}
+
+@keyframes ik-pet-portal-icon-toolbar-bob {
+  0%, 100% { transform: translateY(0) scale(1, 1); }
+  50% { transform: translateY(-4px) scale(0.98, 1.03); }
+}
+
+@keyframes ik-pet-portal-icon-toolbar-wobble {
+  0% { transform: scale(1, 1); }
+  20% { transform: scale(1.18, 0.82); }
+  40% { transform: scale(0.88, 1.12); }
+  60% { transform: scale(1.08, 0.94); }
+  80% { transform: scale(0.97, 1.03); }
+  100% { transform: scale(1, 1); }
+}
+
+@keyframes ik-pet-portal-icon-toolbar-bump {
+  0% { transform: translateY(0); }
+  40% { transform: translateY(-3px); }
+  100% { transform: translateY(0); }
+}
+
+@media (max-width: 640px) {
+  .ik-pet-portal-icon-toolbar__body {
+    grid-template-columns: minmax(0, 1fr);
+  }
+
+  .ik-pet-portal-icon-toolbar__icon {
+    width: 68px;
+  }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .ik-pet-portal-icon-toolbar__pet,
+  .ik-pet-portal-icon-toolbar__pet--wobble,
+  .ik-pet-portal-icon-toolbar__pop-count--bump {
+    animation: none;
+  }
+
+  .ik-pet-portal-icon-toolbar__icon,
+  .ik-pet-portal-icon-toolbar__tip,
+  .ik-pet-portal-icon-toolbar__poke,
+  .ik-pet-portal-icon-toolbar__well-btn {
+    transition: none;
+  }
+
+  .ik-pet-portal-icon-toolbar__icon:hover,
+  .ik-pet-portal-icon-toolbar__icon:focus-visible {
+    transform: none;
+  }
+}

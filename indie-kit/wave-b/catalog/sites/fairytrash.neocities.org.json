@@ -1,0 +1,23 @@
+{
+  "site": "fairytrash.neocities.org",
+  "url": "https://fairytrash.neocities.org",
+  "title": "FairyTrash (decorated with sparkle symbols and a heart)",
+  "fetched": ["https://fairytrash.neocities.org"],
+  "summary": "A portal-style front page for a personal shrine site: one centred stack of a heart, an animated enter button, a divider, a link to a web garden, a small guestbook badge, a list of pastel shrine buttons, a home button and a best-viewed note. Only the page text and image list could be read; no colours or fonts were visible in the fetched markup.",
+  "aesthetics": ["kawaii", "scene", "y2k", "handmade"],
+  "palette": [],
+  "fonts": [],
+  "layout": "Single centred column, everything stacked top to bottom with no sidebars; the page is mostly image buttons and short links, built for a wide desktop screen.",
+  "elements": [
+    {"pattern": "decorated-unicode-headings", "category": "text-effects", "where": "page title", "desc": "Site name framed by sparkle symbols and a heart (seen in the page title, not as a visible banner)."},
+    {"pattern": "pixel-icons-set", "category": "decorations", "where": "top", "desc": "A lone heart symbol opening the page."},
+    {"pattern": "splash-enter-page", "category": "layouts", "where": "top, centre", "desc": "Animated enter button leading into the main portal page."},
+    {"pattern": "divider-animated", "category": "decorations", "where": "below the enter button", "desc": "Animated decorative divider image on its own line."},
+    {"pattern": "link-hover-effects", "category": "text-effects", "where": "below the divider", "desc": "Plain text link to a web garden page."},
+    {"pattern": "buttons-88x31-set", "category": "decorations", "where": "below the garden link", "desc": "Small 80x40 button linking to a hosted guestbook."},
+    {"pattern": "new:shrine-button-stack", "category": "navigation", "where": "middle", "desc": "An intro line inviting visitors to a shrine, then a vertical stack of pastel image buttons, one per themed shrine (hobbies, collections, seasons, old social media)."},
+    {"pattern": "buttons-88x31-set", "category": "decorations", "where": "below the shrines", "desc": "Animated home button with a playful self-description, linking to the site root."},
+    {"pattern": "badge-best-viewed", "category": "decorations", "where": "bottom", "desc": "Footer note on the intended desktop browser and screen sizes, flanked by small animated decorations."}
+  ],
+  "notable": "The home page is almost entirely a doorway: no text blocks, just an enter button plus a column of pastel shrine buttons, which makes the shrines feel like rooms in a dollhouse. The palette was not visible to the fetch; pastel is inferred from the button image set's name."
+}

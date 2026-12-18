@@ -1,0 +1,30 @@
+{
+  "id": "content/fuzzy-date-update-log",
+  "name": "Fuzzy-date update log",
+  "category": "content",
+  "pattern": "changelog-update-log",
+  "summary": "Dated site-update log whose date tiles admit what you forgot: unknown digits show as wobbling ?? tiles with a handwritten shrug.",
+  "tags": ["updates", "changelog", "dates", "diary", "homepage", "log"],
+  "aesthetics": ["handmade", "zine", "web1"],
+  "provenance": "observed",
+  "sources": [{"site": "rubbergarage.neocities.org", "url": "https://rubbergarage.neocities.org", "note": "Seen in its update list: some posts give the day as question marks instead of a number."}],
+  "tokens": {
+    "--ik-card-bg": "card background",
+    "--ik-ink": "text, border and hard shadow",
+    "--ik-rule": "dashed line between entries",
+    "--ik-tile-bg": "known date tile background",
+    "--ik-tile-ink": "known date tile text",
+    "--ik-fuzzy-bg": "unknown date tile background and outline",
+    "--ik-fuzzy-ink": "unknown date tile text",
+    "--ik-note-ink": "intro and shrug note colour",
+    "--ik-link": "link colour",
+    "--ik-font-body": "entry text font",
+    "--ik-font-mono": "title and date tile font",
+    "--ik-font-hand": "handwritten notes font",
+    "--ik-wobble-time": "how long one wobble of an unknown tile takes"
+  },
+  "slots": ["title", "intro line", "entries (date tiles, optional shrug note, text)"],
+  "js": false,
+  "motion": "css",
+  "a11y": "Each date is read once as a plain sentence (for example 'sometime in November 2026') while the tiles are hidden from screen readers; reduced motion stops the wobble."
+}

@@ -1,0 +1,13 @@
+{
+  "site": "maplepond.neocities.org",
+  "url": "https://maplepond.neocities.org",
+  "title": "",
+  "fetched": ["https://maplepond.neocities.org"],
+  "summary": "Not observed: the single allowed fetch of the home page failed at the site with a client error and returned nothing, so the page's text, layout, colours and fonts are all unknown.",
+  "aesthetics": [],
+  "palette": [],
+  "fonts": [],
+  "layout": "Unknown: the home page could not be retrieved.",
+  "elements": [],
+  "notable": "Fetch failed (client_error) on 18 December 2026 and was not retried, to keep to the shared one-fetch budget. The template built for this assignment (templates/fern-paper-sidebar-left) is therefore a common indie-web layout with an invented theme, not a reading of this page; re-survey the site before treating it as a source."
+}

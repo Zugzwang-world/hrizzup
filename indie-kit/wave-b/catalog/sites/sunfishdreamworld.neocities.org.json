@@ -1,0 +1,25 @@
+{
+  "site": "sunfishdreamworld.neocities.org",
+  "url": "https://sunfishdreamworld.neocities.org",
+  "title": "",
+  "fetched": ["https://sunfishdreamworld.neocities.org"],
+  "summary": "A young personal homepage that opens with a short note inviting like-minded people to get in touch so their sites can be added, followed by a dated update log (March 2024) that records the site growing piece by piece: a diary, an about section, an art section, a temporary site button, a microblog widget, a chatbox, a music player with songs, a visitor counter and a small status-style widget. Only the page text could be read; colours, fonts, images and placement were not visible, and the page title was not returned.",
+  "aesthetics": ["handmade", "web1"],
+  "palette": [],
+  "fonts": [],
+  "layout": "Not visible in the text-only fetch. The text order is a short intro note, then a dated update log; the widgets named in the log (microblog, chatbox, music player, counter, status widget) are typical of sidebar boxes around a main column, but their placement could not be confirmed.",
+  "elements": [
+    {"pattern": "neighbours-affiliates-list", "category": "social", "where": "top of the main text", "desc": "A short welcome note saying the owner wants to add more sites to their links and asking visitors with shared interests to leave a comment on their profile."},
+    {"pattern": "changelog-update-log", "category": "content", "where": "main text, below the intro", "desc": "Dated update entries, newest last, logging each new page or widget as it was added over about a week."},
+    {"pattern": "diary-entry", "category": "content", "where": "named in the update log", "desc": "A diary section added early on; placement and look not visible."},
+    {"pattern": "about-me-card", "category": "content", "where": "named in the update log", "desc": "An about section added to the site."},
+    {"pattern": "art-gallery-wall", "category": "media", "where": "named in the update log", "desc": "A 'my creations' section that holds the owner's artwork."},
+    {"pattern": "link-back-button-code", "category": "social", "where": "named in the update log", "desc": "A temporary site button, a placeholder until a finished 88x31-style button is made."},
+    {"pattern": "new:microblog-feed", "category": "social", "where": "named in the update log", "desc": "A microblog widget for short, dated posts."},
+    {"pattern": "chatbox-shoutbox", "category": "social", "where": "named in the update log", "desc": "An embedded third-party chatbox where visitors can leave short messages."},
+    {"pattern": "player-playlist", "category": "audio", "where": "named in the update log", "desc": "An MP3 player loaded with several songs."},
+    {"pattern": "hit-counter-odometer", "category": "social", "where": "named in the update log", "desc": "A visitor counter."},
+    {"pattern": "status-mood-widget", "category": "social", "where": "named in the update log", "desc": "A small widget referred to only by initials in the log; read here as a status-style box, but its exact kind could not be confirmed."}
+  ],
+  "notable": "The page reads like a site being built in public: the update log doubles as a tour of every widget, and the opening note turns the home page into an open call for neighbours. The name suggests a soft, dreamy, sea-flavoured mood, but no visual detail could be confirmed from the fetch."
+}

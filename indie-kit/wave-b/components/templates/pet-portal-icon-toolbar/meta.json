@@ -1,0 +1,29 @@
+{
+  "id": "templates/pet-portal-icon-toolbar",
+  "name": "Pet-portal icon toolbar home page",
+  "category": "templates",
+  "pattern": "home-page-template",
+  "summary": "A virtual-pet world portal home page: dripping jelly logo, a toolbar of nine icon links with tooltips, a path line, world clock, pet card and news.",
+  "tags": ["homepage", "virtual-pet", "icon-toolbar", "world-clock", "tooltips", "template"],
+  "aesthetics": ["2000s", "web1", "handmade", "kawaii"],
+  "provenance": "observed",
+  "sources": [{"site": "jellyworld.neocities.org", "url": "https://jellyworld.neocities.org", "note": "Borrows the structure and playful pet-world mood: a logo graphic over a row of icon links with tooltips (two of them closed), a location line, an in-world clock and a population stat."}],
+  "tokens": {
+    "--ik-page": "page and panel background",
+    "--ik-ink": "outlines, hard shadows and text",
+    "--ik-grape": "logo band, panel titles, footer and links",
+    "--ik-lime": "pet body, icon bubbles and clock digits",
+    "--ik-berry": "icon bubbles, cherry, badges and focus ring",
+    "--ik-sky": "toolbar band and soft boxes",
+    "--ik-gold": "site name, icon bubbles and buttons",
+    "--ik-font-head": "display font for the logo, labels and titles",
+    "--ik-font-body": "body text font",
+    "--ik-radius": "page and panel corner rounding",
+    "--ik-border": "outline thickness",
+    "--ik-speed": "hover and tooltip transition speed"
+  },
+  "slots": ["header: logo blob, site name and tagline", "nav: nine icon links with labels and tooltips (closed modifier)", "path: location crumbs", "welcome: featured pet drawing, name, moods (data-ik-moods), poke button and intro", "news: dated town news list", "status: world clock (data-ik-offset), population (data-ik-population) and weather", "daily: once-a-day well and its prizes (data-ik-gifts)", "footer: small print and links"],
+  "js": true,
+  "motion": "css",
+  "a11y": "Real links and buttons with a dashed focus ring; tooltips show on hover and keyboard focus; mood and well results are announced politely; reduced motion stops the pet's bob, wobble and hover lifts."
+}

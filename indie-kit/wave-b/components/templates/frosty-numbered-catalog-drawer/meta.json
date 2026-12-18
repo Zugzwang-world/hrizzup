@@ -1,0 +1,31 @@
+{
+  "id": "templates/frosty-numbered-catalog-drawer",
+  "name": "Frosty numbered catalog with drawer menu",
+  "category": "templates",
+  "pattern": "home-page-template",
+  "summary": "Wintry freebies home page: drawer menu bar, snowy banner, restock stamp, intro, numbered shelf of layout previews, footer and copyable site button.",
+  "tags": ["homepage", "freebies", "layouts", "catalog", "winter", "drawer", "linkback"],
+  "aesthetics": ["handmade", "web1", "kawaii"],
+  "provenance": "observed",
+  "sources": [
+    {"site": "teppyslayouts.neocities.org", "url": "https://teppyslayouts.neocities.org", "note": "Borrows the structure and mood of a free-layouts home page: menu-toggle top bar, seasonal header, last-updated line, friendly take-and-adapt intro, long numbered list of layout thumbnails with tech notes, then footer links and a copyable link-back button."}
+  ],
+  "tokens": {
+    "--ik-bg": "night backdrop behind everything, and thumbnail page colour",
+    "--ik-frost": "snow dots, light borders and soft accents",
+    "--ik-paper": "card and box background",
+    "--ik-ink": "main text and hard borders",
+    "--ik-muted": "notes and small print",
+    "--ik-accent": "top bar, headings, number tags and links",
+    "--ik-accent-ink": "text on accent and pine surfaces",
+    "--ik-pine": "second accent: shadows, shelf heading",
+    "--ik-font": "body font",
+    "--ik-font-head": "headings and banner title font",
+    "--ik-font-mono": "numbers, stamps, menus and code font",
+    "--ik-speed": "how long one snowflake takes to fall"
+  },
+  "slots": ["top bar site name", "drawer menu links", "banner art and title", "last updated stamp", "intro heading and paragraphs", "numbered catalog entries (title, thumbnail, note, new badge)", "footer title, trinkets, greeting, links and nav", "link-back button and its code"],
+  "js": true,
+  "motion": "css",
+  "a11y": "The menu is a real button with aria-expanded that Escape closes; thumbnails are labelled links; copy results are announced politely; reduced motion stops the snow and bobbing trinkets."
+}

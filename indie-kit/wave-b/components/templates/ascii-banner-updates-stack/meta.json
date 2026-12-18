@@ -1,0 +1,30 @@
+{
+  "id": "templates/ascii-banner-updates-stack",
+  "name": "ASCII banner updates stack home page",
+  "category": "templates",
+  "pattern": "home-page-template",
+  "summary": "A zine illustrator's stacked home page: typed-character banner, casual dated updates with taped photos, bobbing-bullet nav, friends' buttons, stamps and footer.",
+  "tags": ["homepage", "ascii", "updates", "zine", "88x31", "stamps", "template"],
+  "aesthetics": ["handmade", "zine", "web1"],
+  "provenance": "observed",
+  "sources": [{"site": "rubbergarage.neocities.org", "url": "https://rubbergarage.neocities.org", "note": "Borrows the stacked structure and loose diary mood: a typed-character name banner, casual dated updates with photos, a short link list with tiny animated bullets, then strips of friends' buttons and stamps over a tiled background."}],
+  "tokens": {
+    "--ik-paper": "panel and stamp-edge colour",
+    "--ik-ink": "text, borders, hard shadows and footer",
+    "--ik-accent": "dates, banner shadow, bullets and ascii brackets",
+    "--ik-link": "link colour and teal art",
+    "--ik-tile-a": "background tile base and tape",
+    "--ik-tile-b": "background tile dots and photo shadow",
+    "--ik-font-body": "body text font",
+    "--ik-font-mono": "banner, headings, dates, nav and buttons font",
+    "--ik-font-hand": "captions and side notes font",
+    "--ik-border": "panel border width",
+    "--ik-shadow": "hard panel shadow offset",
+    "--ik-gap": "space between and around sections",
+    "--ik-bob-time": "how long one nav-bullet bob takes"
+  },
+  "slots": ["ascii banner and title (__banner)", "dated updates with photos (__updates)", "site nav links (__nav)", "friends' 88x31 buttons (__buttons)", "stamp strip (__stamps)", "footer line (__footer)"],
+  "js": false,
+  "motion": "css",
+  "a11y": "The typed banner is one image labelled with the site name, every link is a real focusable link with a dashed focus ring, and reduced motion stops the bobbing bullets and hover moves."
+}

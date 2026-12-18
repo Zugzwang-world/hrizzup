@@ -1,0 +1,118 @@
+.ik-demo { margin: 0; background: #e9dcc0; }
+.ik-demo__stage {
+  min-height: 100vh;
+  box-sizing: border-box;
+  display: grid;
+  place-items: center;
+  padding: clamp(10px, 3vw, 32px);
+  background:
+    repeating-linear-gradient(0deg, rgba(60, 40, 20, 0.08) 0 1px, transparent 1px 24px),
+    #e9dcc0;
+}
+
+.ik-bestiary-specimen-tag {
+  --ik-paper: #fffaf0;
+  --ik-ink: #2b2118;
+  --ik-accent: #a8202f;
+  --ik-accent-2: #24607a;
+  --ik-tag: #f3d27a;
+  --ik-font-head: Georgia, serif;
+  --ik-font-body: "Trebuchet MS", sans-serif;
+  --ik-font-hand: "Comic Sans MS", "Comic Neue", "Chalkboard SE", cursive;
+  --ik-speed: 0.2s;
+
+  box-sizing: border-box;
+  position: relative;
+  width: min(100%, 760px);
+  padding: 22px clamp(12px, 3vw, 28px) 18px;
+  font-family: var(--ik-font-body);
+  color: var(--ik-ink);
+  background: var(--ik-paper);
+  border: 2px solid var(--ik-ink);
+  box-shadow: 8px 8px 0 rgba(43, 33, 24, 0.35);
+  transform: rotate(-0.8deg);
+}
+.ik-bestiary-specimen-tag *, .ik-bestiary-specimen-tag *::before { box-sizing: border-box; }
+.ik-bestiary-specimen-tag::before {
+  content: "";
+  position: absolute;
+  top: -14px;
+  left: 50%;
+  width: 110px;
+  height: 26px;
+  transform: translateX(-50%) rotate(2deg);
+  background: var(--ik-tag);
+  opacity: 0.85;
+}
+.ik-bestiary-specimen-tag__head { border-bottom: 3px double var(--ik-ink); margin-bottom: 14px; }
+.ik-bestiary-specimen-tag__no {
+  display: inline-block;
+  margin: 0;
+  padding: 2px 10px 2px 18px;
+  font-family: "Courier New", Courier, monospace;
+  font-weight: bold;
+  background: var(--ik-tag);
+  clip-path: polygon(10px 0, 100% 0, 100% 100%, 10px 100%, 0 50%);
+}
+.ik-bestiary-specimen-tag__name {
+  margin: 6px 0 0;
+  font-family: var(--ik-font-head);
+  font-size: clamp(26px, 5vw, 40px);
+  color: var(--ik-accent);
+}
+.ik-bestiary-specimen-tag__latin { margin: 0 0 8px; }
+.ik-bestiary-specimen-tag__body {
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(min(100%, 200px), 1fr));
+  gap: 16px;
+  align-items: start;
+}
+.ik-bestiary-specimen-tag__sketch {
+  margin: 0;
+  padding: 8px;
+  text-align: center;
+  border: 2px dashed var(--ik-ink);
+  background: repeating-linear-gradient(90deg, rgba(36, 96, 122, 0.08) 0 1px, transparent 1px 12px), var(--ik-paper);
+}
+.ik-bestiary-specimen-tag__sketch svg { width: 100%; max-width: 170px; height: auto; }
+.ik-bestiary-specimen-tag__sketch figcaption { font-family: var(--ik-font-hand); font-size: 13px; }
+.ik-bestiary-specimen-tag__facts { margin: 0; }
+.ik-bestiary-specimen-tag__facts dt {
+  font-family: var(--ik-font-head);
+  font-weight: bold;
+  color: var(--ik-accent-2);
+}
+.ik-bestiary-specimen-tag__facts dd { margin: 0 0 10px; }
+.ik-bestiary-specimen-tag__stats { list-style: none; margin: 0; padding: 0; display: grid; gap: 10px; }
+.ik-bestiary-specimen-tag__stats li { display: grid; gap: 2px; font-family: var(--ik-font-hand); font-weight: bold; }
+.ik-bestiary-specimen-tag__stats meter { width: 100%; height: 16px; accent-color: var(--ik-accent); }
+.ik-bestiary-specimen-tag__foot {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 12px;
+  align-items: center;
+  margin-top: 16px;
+  padding-top: 10px;
+  border-top: 2px dotted var(--ik-ink);
+}
+.ik-bestiary-specimen-tag__spot {
+  padding: 8px 16px;
+  font-family: var(--ik-font-hand);
+  font-size: 16px;
+  font-weight: bold;
+  color: var(--ik-paper);
+  background: var(--ik-accent-2);
+  border: 2px solid var(--ik-ink);
+  box-shadow: 3px 3px 0 var(--ik-ink);
+  cursor: pointer;
+  transition: transform var(--ik-speed);
+}
+.ik-bestiary-specimen-tag__spot:hover { transform: translate(-1px, -1px); }
+.ik-bestiary-specimen-tag__spot:active { transform: translate(2px, 2px); box-shadow: 1px 1px 0 var(--ik-ink); }
+.ik-bestiary-specimen-tag__spot:focus-visible { outline: 3px dashed var(--ik-accent); outline-offset: 3px; }
+.ik-bestiary-specimen-tag__spot[disabled] { background: var(--ik-ink); cursor: default; }
+.ik-bestiary-specimen-tag__count { margin: 0; font-family: "Courier New", Courier, monospace; font-size: 16px; }
+
+@media (prefers-reduced-motion: reduce) {
+  .ik-bestiary-specimen-tag__spot { transition: none; }
+}

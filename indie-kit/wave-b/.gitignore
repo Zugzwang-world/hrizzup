@@ -1,0 +1,6 @@
+tools/
+logs/
+SPEC.md
+BUILDER.md
+taxonomy.tsv
+components/social/hit-counter-odometer/

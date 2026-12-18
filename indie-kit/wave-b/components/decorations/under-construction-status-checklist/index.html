@@ -1,0 +1,46 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Under-construction status checklist</title>
+<link rel="stylesheet" href="style.css">
+</head>
+<body class="ik-demo">
+<main class="ik-demo__stage">
+<!-- ik:start -->
+<section class="ik-under-construction-status-checklist" aria-labelledby="ik-ucsc-title">
+  <div class="ik-under-construction-status-checklist__tape" aria-hidden="true"></div>
+  <div class="ik-under-construction-status-checklist__body">
+    <svg class="ik-under-construction-status-checklist__mascot" viewBox="0 0 80 64" width="88" height="70" role="img" aria-label="Drawing of a snail wearing a yellow hard hat">
+      <path d="M6 54 h60 q8 0 8 -6 q0 -4 -6 -4 h-8" fill="#c3f1d0" stroke="#3b2a4d" stroke-width="2.5" stroke-linejoin="round"/>
+      <circle cx="34" cy="36" r="17" fill="#ffc9da" stroke="#3b2a4d" stroke-width="2.5"/>
+      <path d="M34 36 m0 -9 a9 9 0 1 1 -9 9 a5 5 0 1 1 5 -5" fill="none" stroke="#3b2a4d" stroke-width="2.5" stroke-linecap="round"/>
+      <path d="M58 46 q2 -14 6 -22" fill="none" stroke="#3b2a4d" stroke-width="2.5" stroke-linecap="round"/>
+      <path d="M50 26 q10 -12 22 -2 v3 h-24z" fill="#fff07a" stroke="#3b2a4d" stroke-width="2.5" stroke-linejoin="round"/>
+      <circle cx="66" cy="34" r="2.2" fill="#3b2a4d"/>
+      <path d="M64 41 q3 2 6 0" fill="none" stroke="#3b2a4d" stroke-width="2" stroke-linecap="round"/>
+    </svg>
+    <div class="ik-under-construction-status-checklist__text">
+      <h2 id="ik-ucsc-title" class="ik-under-construction-status-checklist__title">Current status: <span class="ik-under-construction-status-checklist__badge">under construction</span></h2>
+      <p class="ik-under-construction-status-checklist__note">Wet paint! A few rooms are still empty or full of placeholder snails. Mind the scaffolding.</p>
+    </div>
+  </div>
+  <div class="ik-under-construction-status-checklist__meter" role="progressbar" aria-label="Pages finished" aria-valuemin="0" aria-valuemax="100" aria-valuenow="0">
+    <span class="ik-under-construction-status-checklist__fill"></span>
+  </div>
+  <p class="ik-under-construction-status-checklist__count"><strong class="ik-under-construction-status-checklist__done-num">0</strong> of <span class="ik-under-construction-status-checklist__total">0</span> pages finished</p>
+  <ul class="ik-under-construction-status-checklist__list">
+    <li class="ik-under-construction-status-checklist__item" data-ik-done="true">front door (home page)</li>
+    <li class="ik-under-construction-status-checklist__item" data-ik-done="true">guestbook</li>
+    <li class="ik-under-construction-status-checklist__item" data-ik-done="true">about me</li>
+    <li class="ik-under-construction-status-checklist__item" data-ik-done="false">sketch gallery <em>(frames bought, nails missing)</em></li>
+    <li class="ik-under-construction-status-checklist__item" data-ik-done="false">character pages <em>(Bramble refuses to pose)</em></li>
+  </ul>
+  <button type="button" class="ik-under-construction-status-checklist__toggle" aria-pressed="false">hide finished pages</button>
+</section>
+<!-- ik:end -->
+</main>
+<script src="script.js"></script>
+</body>
+</html>

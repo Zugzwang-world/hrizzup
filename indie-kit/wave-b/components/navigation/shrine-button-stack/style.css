@@ -1,0 +1,179 @@
+/* Demo backdrop */
+.ik-demo {
+  margin: 0;
+  background: #fde6f2;
+}
+
+.ik-demo__stage {
+  box-sizing: border-box;
+  display: grid;
+  place-items: center;
+  min-height: 100vh;
+  padding: 1.5rem 1rem;
+  background-color: #fde6f2;
+  background-image: repeating-linear-gradient(45deg, #f6dcff 0 14px, #fde6f2 14px 28px);
+}
+
+/* Shrine button stack */
+.ik-shrine-button-stack {
+  --ik-ink: #47203f;
+  --ik-edge: #94457e;
+  --ik-light: #fff7fb;
+  --ik-pink: #ffc6e2;
+  --ik-mint: #c7f1dd;
+  --ik-lilac: #e1d3ff;
+  --ik-butter: #fff0ae;
+  --ik-sky: #cde3ff;
+  --ik-tag: #ffe36e;
+  --ik-font: "Trebuchet MS", "Lucida Grande", Verdana, sans-serif;
+  --ik-name-font: "Comic Sans MS", "Comic Neue", "Chalkboard SE", cursive;
+  --ik-speed: 0.25s;
+
+  box-sizing: border-box;
+  width: min(100%, 30rem);
+  padding: 1.1rem 1.1rem 1.3rem;
+  border: 3px solid var(--ik-edge);
+  border-radius: 1rem;
+  color: var(--ik-ink);
+  font-family: var(--ik-font);
+  background: var(--ik-light);
+  box-shadow: 6px 6px 0 var(--ik-edge);
+}
+
+.ik-shrine-button-stack *,
+.ik-shrine-button-stack *::before,
+.ik-shrine-button-stack *::after {
+  box-sizing: border-box;
+}
+
+.ik-shrine-button-stack__intro {
+  margin: 0 0 0.9rem;
+  font-family: var(--ik-name-font);
+  font-size: 1.25rem;
+  text-align: center;
+}
+
+.ik-shrine-button-stack__list {
+  display: flex;
+  flex-direction: column;
+  gap: 0.8rem;
+  margin: 0;
+  padding: 0;
+  list-style: none;
+}
+
+.ik-shrine-button-stack__btn {
+  --ik-tile: var(--ik-pink);
+  position: relative;
+  display: flex;
+  align-items: center;
+  gap: 0.8rem;
+  padding: 0.9rem 0.9rem 0.6rem;
+  overflow: hidden;
+  border: 2px solid var(--ik-edge);
+  border-radius: 0.6rem;
+  color: var(--ik-ink);
+  text-decoration: none;
+  background-color: var(--ik-tile);
+  background-image:
+    radial-gradient(circle at 50% 0, var(--ik-light) 0 5px, transparent 6px),
+    repeating-linear-gradient(90deg, transparent 0 10px, var(--ik-light) 10px 11px);
+  background-size: 16px 10px, auto;
+  background-repeat: repeat-x, repeat;
+  box-shadow: inset 0 0 0 4px var(--ik-tile), inset 0 0 0 6px var(--ik-light), 3px 3px 0 var(--ik-edge);
+  transition: transform var(--ik-speed) ease, box-shadow var(--ik-speed) ease;
+}
+
+.ik-shrine-button-stack__btn::after {
+  content: "";
+  position: absolute;
+  inset: 0;
+  background: linear-gradient(110deg, transparent 35%, var(--ik-light) 50%, transparent 65%);
+  opacity: 0.75;
+  transform: translateX(-110%);
+  transition: transform calc(var(--ik-speed) * 2) ease;
+  pointer-events: none;
+}
+
+.ik-shrine-button-stack__btn:hover,
+.ik-shrine-button-stack__btn:focus-visible {
+  transform: translate(-2px, -2px) rotate(-0.6deg);
+  box-shadow: inset 0 0 0 4px var(--ik-tile), inset 0 0 0 6px var(--ik-light), 5px 5px 0 var(--ik-edge);
+}
+
+.ik-shrine-button-stack__btn:hover::after,
+.ik-shrine-button-stack__btn:focus-visible::after {
+  transform: translateX(110%);
+}
+
+.ik-shrine-button-stack__btn:focus-visible {
+  outline: 3px dashed var(--ik-ink);
+  outline-offset: 3px;
+}
+
+.ik-shrine-button-stack__btn--mint { --ik-tile: var(--ik-mint); }
+.ik-shrine-button-stack__btn--lilac { --ik-tile: var(--ik-lilac); }
+.ik-shrine-button-stack__btn--pink { --ik-tile: var(--ik-pink); }
+.ik-shrine-button-stack__btn--butter { --ik-tile: var(--ik-butter); }
+.ik-shrine-button-stack__btn--sky { --ik-tile: var(--ik-sky); }
+
+.ik-shrine-button-stack__icon {
+  flex: 0 0 auto;
+  display: grid;
+  place-items: center;
+  width: 2.6rem;
+  height: 2.6rem;
+  font-size: 1.5rem;
+  border: 2px dashed var(--ik-edge);
+  border-radius: 50%;
+  background: var(--ik-light);
+}
+
+.ik-shrine-button-stack__text {
+  display: flex;
+  flex-direction: column;
+  min-width: 0;
+  padding: 0.1rem 0.4rem;
+  border-radius: 0.4rem;
+  background: var(--ik-light);
+}
+
+.ik-shrine-button-stack__name {
+  font-family: var(--ik-name-font);
+  font-size: 1.1rem;
+  font-weight: bold;
+  overflow-wrap: anywhere;
+}
+
+.ik-shrine-button-stack__note {
+  font-size: 0.82rem;
+}
+
+.ik-shrine-button-stack__tag {
+  margin-left: auto;
+  flex: 0 0 auto;
+  padding: 0.15rem 0.45rem;
+  border: 2px solid var(--ik-ink);
+  border-radius: 0.3rem;
+  font-size: 0.72rem;
+  font-weight: bold;
+  letter-spacing: 0.08em;
+  text-transform: uppercase;
+  background: var(--ik-tag);
+  transform: rotate(6deg);
+}
+
+@media (max-width: 380px) {
+  .ik-shrine-button-stack__tag {
+    position: absolute;
+    top: 0.3rem;
+    right: 0.4rem;
+  }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .ik-shrine-button-stack__btn,
+  .ik-shrine-button-stack__btn::after {
+    transition: none;
+  }
+}

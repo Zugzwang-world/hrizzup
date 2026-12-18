@@ -1,0 +1,32 @@
+{
+  "id": "templates/rainbow-pastel-artist-hub-column",
+  "name": "Rainbow pastel artist hub (home page)",
+  "category": "templates",
+  "pattern": "home-page-template",
+  "summary": "Cheerful one-column home page for an artist: rainbow ribbon header, welcome with avatar, hub notes, sticker links, why-a-homepage, status box.",
+  "tags": ["homepage", "artist", "rainbow", "pastel", "under-construction", "single-column", "guestbook"],
+  "aesthetics": ["kawaii", "handmade", "web1"],
+  "provenance": "observed",
+  "sources": [
+    {"site": "slushiecafe.neocities.org", "url": "https://slushiecafe.neocities.org", "note": "Borrows the structure and mood: an upbeat artist's welcome and hub statement, invitations to art, characters and guestbook, a why-keep-a-site section, a tutorials pointer, an under-construction status box and a best-viewed note, stacked in one column."}
+  ],
+  "tokens": {
+    "--ik-font": "body text font",
+    "--ik-heading-font": "site name, headings and sticker buttons",
+    "--ik-ink": "text, outlines and hard shadows",
+    "--ik-paper": "card background",
+    "--ik-shell-bg": "page shell background and shelf chips",
+    "--ik-border": "every outline and offset shadow",
+    "--ik-rainbow": "header ribbon and best-viewed frame gradient",
+    "--ik-pink": "first sticker, dot pattern, construction tape",
+    "--ik-mint": "second sticker, resources box, waved state",
+    "--ik-sky": "third sticker, avatar circle, ruled lines",
+    "--ik-hazard": "wave button, status badge, construction tape",
+    "--ik-radius": "corner rounding of cards and buttons",
+    "--ik-wiggle-time": "sticker hover wiggle speed"
+  },
+  "slots": ["header: site name and tagline", "welcome: avatar, heading and intro", "hub: what lives here and the shelf chips", "actions: three sticker links (art, characters, guestbook)", "signoff: thank-you line and wave button (data-ik-wave-start)", "why: why-have-a-homepage paragraphs", "resources: beginner tutorials callout", "status: under-construction note and to-do list (data-ik-done)", "viewing: best-viewed note and credit line"],
+  "js": true,
+  "motion": "css",
+  "a11y": "Real links and a toggle button with aria-pressed and a polite live count, dashed focus outlines, decorative emoji hidden; reduced motion stops the tape scroll and sticker wiggle."
+}

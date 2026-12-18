@@ -1,0 +1,212 @@
+/* Demo backdrop: a starry night tile */
+.ik-demo {
+  margin: 0;
+  background-color: #0c1033;
+  background-image:
+    radial-gradient(circle at 25% 25%, #fff6c9 0 1px, transparent 1.6px),
+    radial-gradient(circle at 75% 60%, #b9c6ff 0 1px, transparent 1.6px);
+  background-size: 46px 46px, 71px 71px;
+}
+.ik-demo__stage {
+  box-sizing: border-box;
+  min-height: 100vh;
+  display: grid;
+  place-items: center;
+  padding: clamp(0.5rem, 3vw, 2rem) clamp(0.4rem, 2vw, 1rem);
+}
+
+.ik-link-back-button-pair-code {
+  --ik-card-bg: #fff8e7;
+  --ik-ink: #1d1b33;
+  --ik-accent: #6b3fa0;
+  --ik-border: #1d1b33;
+  --ik-btn-bg: #16205c;
+  --ik-btn-ink: #ffe27a;
+  --ik-star: #fff6c9;
+  --ik-font: "Trebuchet MS", sans-serif;
+  --ik-font-mono: "Courier New", Courier, monospace;
+  --ik-btn-scale: 2;
+  --ik-twinkle-time: 2.4s;
+  box-sizing: border-box;
+  width: min(100%, 40rem);
+  padding: clamp(0.8rem, 3vw, 1.6rem);
+  background: var(--ik-card-bg);
+  color: var(--ik-ink);
+  font-family: var(--ik-font);
+  font-size: 1rem;
+  line-height: 1.5;
+  text-align: center;
+  border: 4px double var(--ik-border);
+  box-shadow: 6px 6px 0 var(--ik-accent);
+  overflow-wrap: anywhere;
+}
+.ik-link-back-button-pair-code *,
+.ik-link-back-button-pair-code *::before,
+.ik-link-back-button-pair-code *::after { box-sizing: border-box; }
+.ik-link-back-button-pair-code a { color: var(--ik-accent); }
+.ik-link-back-button-pair-code__title {
+  margin: 0 0 0.3rem;
+  font-size: clamp(1.4rem, 5vw, 2rem);
+  color: var(--ik-accent);
+  letter-spacing: 0.03em;
+}
+.ik-link-back-button-pair-code__intro,
+.ik-link-back-button-pair-code__credit,
+.ik-link-back-button-pair-code__note { margin: 0.3rem auto 0.7rem; max-width: 32rem; }
+.ik-link-back-button-pair-code__credit,
+.ik-link-back-button-pair-code__note { font-size: 0.85rem; }
+.ik-link-back-button-pair-code__note { font-family: var(--ik-font-mono); margin-bottom: 0; }
+
+/* The two-cell button table */
+.ik-link-back-button-pair-code__table {
+  display: flex;
+  flex-wrap: wrap;
+  justify-content: center;
+  width: fit-content;
+  max-width: 100%;
+  margin: 0.4rem auto;
+  border: 3px ridge var(--ik-border);
+}
+.ik-link-back-button-pair-code__cell {
+  position: relative;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  gap: 0.35rem;
+  padding: 0.8rem 1rem 0.5rem;
+  border: 1px solid var(--ik-border);
+  cursor: pointer;
+}
+.ik-link-back-button-pair-code__pick {
+  position: absolute;
+  opacity: 0;
+  width: 1px;
+  height: 1px;
+}
+.ik-link-back-button-pair-code__cell:has(:checked) { background: #efe3ff; }
+.ik-link-back-button-pair-code__pick:focus-visible ~ .ik-link-back-button-pair-code__btn {
+  outline: 3px dashed var(--ik-accent);
+  outline-offset: 4px;
+}
+.ik-link-back-button-pair-code__cap {
+  font-family: var(--ik-font-mono);
+  font-size: 0.85rem;
+}
+.ik-link-back-button-pair-code__pick:checked ~ .ik-link-back-button-pair-code__cap::before { content: "\2605  "; color: var(--ik-accent); }
+
+.ik-link-back-button-pair-code__btn {
+  position: relative;
+  display: flex;
+  align-items: center;
+  gap: calc(4px * var(--ik-btn-scale));
+  width: calc(88px * var(--ik-btn-scale));
+  height: calc(31px * var(--ik-btn-scale));
+  padding: 0 calc(5px * var(--ik-btn-scale));
+  overflow: hidden;
+  background: linear-gradient(var(--ik-btn-bg), #070a26);
+  border: calc(1px * var(--ik-btn-scale)) solid var(--ik-border);
+  box-shadow: inset 2px 2px 0 #5a6bd8, inset -2px -2px 0 #04051a;
+  color: var(--ik-btn-ink);
+  font-family: Impact, "Arial Narrow Bold", sans-serif;
+  font-size: calc(8px * var(--ik-btn-scale));
+  line-height: 1.05;
+  letter-spacing: 0.02em;
+  text-align: left;
+  white-space: nowrap;
+  overflow-wrap: normal;
+}
+.ik-link-back-button-pair-code__planet {
+  flex: none;
+  position: relative;
+  width: calc(17px * var(--ik-btn-scale));
+  aspect-ratio: 1;
+  border-radius: 50%;
+  background: radial-gradient(circle at 35% 30%, #ffe9a8, #e08f3c 60%, #8a4a1c);
+}
+.ik-link-back-button-pair-code__planet::after {
+  content: "";
+  position: absolute;
+  inset: 38% -35%;
+  border: calc(1px * var(--ik-btn-scale)) solid var(--ik-btn-ink);
+  border-radius: 50%;
+  transform: rotate(-18deg);
+}
+.ik-link-back-button-pair-code__btn--twinkle {
+  justify-content: flex-end;
+  background: #05061a;
+  font-family: var(--ik-font-mono);
+  font-weight: bold;
+  text-align: right;
+}
+.ik-link-back-button-pair-code__btn--twinkle .ik-link-back-button-pair-code__btn-text { position: relative; }
+.ik-link-back-button-pair-code__stars {
+  position: absolute;
+  top: 18%;
+  left: 8%;
+  width: 2px;
+  height: 2px;
+  border-radius: 50%;
+  background: var(--ik-star);
+  box-shadow:
+    14px 10px 0 0 var(--ik-star), 30px 2px 0 1px var(--ik-star), 6px 28px 0 0 var(--ik-star),
+    44px 30px 0 0 var(--ik-star), 22px 38px 0 1px var(--ik-star), 52px 12px 0 0 var(--ik-star);
+  animation: ik-link-back-button-pair-code-twinkle var(--ik-twinkle-time) ease-in-out infinite alternate;
+}
+
+/* Code box and copy */
+.ik-link-back-button-pair-code__code-label {
+  display: block;
+  margin-top: 0.4rem;
+  font-family: var(--ik-font-mono);
+  font-weight: bold;
+  text-align: left;
+}
+.ik-link-back-button-pair-code__code {
+  display: block;
+  width: 100%;
+  margin: 0.2rem 0 0.4rem;
+  padding: 0.4rem;
+  resize: vertical;
+  font-family: var(--ik-font-mono);
+  font-size: 0.85rem;
+  color: var(--ik-ink);
+  background: #fff;
+  border: 2px inset var(--ik-border);
+}
+.ik-link-back-button-pair-code__code:focus-visible,
+.ik-link-back-button-pair-code__copy:focus-visible,
+.ik-link-back-button-pair-code a:focus-visible {
+  outline: 3px dashed var(--ik-accent);
+  outline-offset: 2px;
+}
+.ik-link-back-button-pair-code__actions {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: 0.6rem;
+}
+.ik-link-back-button-pair-code__copy {
+  font-family: var(--ik-font-mono);
+  font-weight: bold;
+  font-size: 0.95rem;
+  padding: 0.3rem 0.9rem;
+  color: var(--ik-card-bg);
+  background: var(--ik-accent);
+  border: 3px outset var(--ik-accent);
+  cursor: pointer;
+}
+.ik-link-back-button-pair-code__copy:active { border-style: inset; }
+.ik-link-back-button-pair-code__status {
+  font-family: var(--ik-font-mono);
+  font-size: 0.85rem;
+  color: var(--ik-accent);
+}
+
+@keyframes ik-link-back-button-pair-code-twinkle {
+  from { opacity: 1; }
+  to { opacity: 0.45; }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .ik-link-back-button-pair-code__stars { animation: none; }
+}

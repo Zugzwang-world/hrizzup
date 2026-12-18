@@ -1,0 +1,28 @@
+{
+  "id": "social/link-back-button-pair-code",
+  "name": "Link-back button pair with code",
+  "category": "social",
+  "pattern": "link-back-button-code",
+  "summary": "Two CSS 88x31 site buttons in a bordered two-cell table; pick one and a copyable HTML snippet updates to match, with an artist credit.",
+  "tags": ["88x31", "link-back", "button", "code", "copy", "webring"],
+  "aesthetics": ["web1", "90s", "space"],
+  "provenance": "observed",
+  "sources": [{"site": "cdring.neocities.org", "url": "https://cdring.neocities.org", "note": "A two-cell table showing the site's two link buttons, one still and one animated, with a credit line for the person who drew them."}],
+  "tokens": {
+    "--ik-card-bg": "card background",
+    "--ik-ink": "text and code colour",
+    "--ik-accent": "headings, links, copy button and focus ring",
+    "--ik-border": "table and card borders",
+    "--ik-btn-bg": "still button background",
+    "--ik-btn-ink": "button lettering and planet ring",
+    "--ik-star": "twinkling star colour",
+    "--ik-font": "body font",
+    "--ik-font-mono": "code and caption font",
+    "--ik-btn-scale": "how big the 88x31 buttons are shown",
+    "--ik-twinkle-time": "speed of the star twinkle"
+  },
+  "slots": ["title", "intro text", "two buttons with captions", "artist credit", "link, name and file (data-ik-href, data-ik-name, data-ik-file)", "hotlinking note"],
+  "js": true,
+  "motion": "css",
+  "a11y": "The buttons are a radio group you can arrow through, with a dashed focus ring; the code is a labelled read-only text box; copy results are announced politely; reduced motion stops the twinkle."
+}

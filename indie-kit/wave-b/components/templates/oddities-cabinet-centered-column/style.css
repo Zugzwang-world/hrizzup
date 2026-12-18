@@ -1,0 +1,407 @@
+/* Demo backdrop: a dark walnut wall with a faint grain */
+.ik-demo {
+  margin: 0;
+  background: #2e1c12;
+}
+
+.ik-demo__stage {
+  min-height: 100vh;
+  box-sizing: border-box;
+  padding: clamp(10px, 3vw, 28px) clamp(8px, 3vw, 24px);
+  background-color: #3a2418;
+  background-image:
+    repeating-linear-gradient(90deg, rgba(0, 0, 0, 0.12) 0 2px, transparent 2px 23px, rgba(255, 220, 170, 0.05) 23px 25px, transparent 25px 41px),
+    repeating-linear-gradient(0deg, rgba(0, 0, 0, 0.08) 0 1px, transparent 1px 7px);
+}
+
+/* The template: one centred cabinet column */
+.ik-oddities-cabinet-centered-column {
+  --ik-wood: #3a2418;
+  --ik-wood-dark: #1f120b;
+  --ik-paper: #f3e6c8;
+  --ik-ink: #2b1d14;
+  --ik-accent: #7a2e12;
+  --ik-brass: #c9a24a;
+  --ik-brass-dark: #7d5d1c;
+  --ik-moss: #5f7a2e;
+  --ik-moss-dark: #46591f;
+  --ik-heart: #b0233a;
+  --ik-font-body: Verdana, Geneva, Tahoma, sans-serif;
+  --ik-font-head: Georgia, "Times New Roman", Times, serif;
+  --ik-gap: clamp(10px, 2.2vw, 18px);
+  --ik-float-time: 1.6s;
+
+  box-sizing: border-box;
+  width: min(760px, 100%);
+  margin: 0 auto;
+  padding: var(--ik-gap);
+  color: var(--ik-ink);
+  font: 14px/1.55 var(--ik-font-body);
+  background: var(--ik-paper);
+  border: 6px double var(--ik-brass-dark);
+  outline: 4px solid var(--ik-wood-dark);
+  box-shadow: 8px 8px 0 var(--ik-wood-dark);
+}
+
+.ik-oddities-cabinet-centered-column *,
+.ik-oddities-cabinet-centered-column *::before,
+.ik-oddities-cabinet-centered-column *::after {
+  box-sizing: border-box;
+}
+
+.ik-oddities-cabinet-centered-column p {
+  margin: 0 0 0.6em;
+}
+
+.ik-oddities-cabinet-centered-column a {
+  color: var(--ik-accent);
+  font-weight: bold;
+}
+
+.ik-oddities-cabinet-centered-column a:focus-visible,
+.ik-oddities-cabinet-centered-column button:focus-visible,
+.ik-oddities-cabinet-centered-column textarea:focus-visible {
+  outline: 3px dashed var(--ik-accent);
+  outline-offset: 2px;
+}
+
+.ik-oddities-cabinet-centered-column__sr {
+  position: absolute;
+  width: 1px;
+  height: 1px;
+  overflow: hidden;
+  clip-path: inset(50%);
+  white-space: nowrap;
+}
+
+/* Header: tagline, title, hello */
+.ik-oddities-cabinet-centered-column__header {
+  text-align: center;
+  padding: 12px 8px 14px;
+  margin-bottom: var(--ik-gap);
+  border-bottom: 3px double var(--ik-brass-dark);
+  background:
+    radial-gradient(circle at 50% 120%, rgba(201, 162, 74, 0.35), transparent 60%);
+}
+
+.ik-oddities-cabinet-centered-column__tagline {
+  font: italic 13px/1.4 var(--ik-font-head);
+  letter-spacing: 0.08em;
+  color: var(--ik-accent);
+}
+
+.ik-oddities-cabinet-centered-column__title {
+  margin: 0.1em 0 0.15em;
+  font: normal clamp(30px, 7vw, 52px)/1 var(--ik-font-head);
+  letter-spacing: 0.04em;
+  color: var(--ik-ink);
+  text-shadow: 2px 2px 0 var(--ik-brass);
+}
+
+.ik-oddities-cabinet-centered-column__welcome {
+  font-size: 13px;
+}
+
+/* Brass label plates used as section headings */
+.ik-oddities-cabinet-centered-column__plate {
+  display: inline-block;
+  margin: 0 0 10px;
+  padding: 3px 22px;
+  font: bold 13px/1.4 var(--ik-font-head);
+  letter-spacing: 0.12em;
+  text-transform: uppercase;
+  color: var(--ik-ink);
+  background:
+    radial-gradient(circle at 8px 50%, var(--ik-brass-dark) 0 2px, transparent 2.5px),
+    radial-gradient(circle at calc(100% - 8px) 50%, var(--ik-brass-dark) 0 2px, transparent 2.5px),
+    linear-gradient(180deg, #e3c578, var(--ik-brass) 55%, #b18a36);
+  border: 1px solid var(--ik-brass-dark);
+  box-shadow: inset 0 1px 0 rgba(255, 255, 255, 0.5), 1px 2px 0 var(--ik-wood-dark);
+}
+
+/* Each section is a drawer front */
+.ik-oddities-cabinet-centered-column__about,
+.ik-oddities-cabinet-centered-column__badge,
+.ik-oddities-cabinet-centered-column__pet,
+.ik-oddities-cabinet-centered-column__friends {
+  padding: 12px 14px;
+  margin-bottom: var(--ik-gap);
+  border: 2px solid var(--ik-wood);
+  box-shadow: inset 2px 2px 0 rgba(255, 255, 255, 0.55), inset -2px -2px 0 rgba(58, 36, 24, 0.25);
+  background: rgba(255, 255, 255, 0.35);
+}
+
+.ik-oddities-cabinet-centered-column__pair {
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(min(100%, 280px), 1fr));
+  gap: var(--ik-gap);
+  margin-bottom: var(--ik-gap);
+}
+
+.ik-oddities-cabinet-centered-column__pair > section {
+  margin-bottom: 0;
+}
+
+.ik-oddities-cabinet-centered-column__small {
+  display: block;
+  font-size: 12px;
+}
+
+/* Badge: a hand-drawn 88x31 button and its code */
+.ik-oddities-cabinet-centered-column__button88 {
+  display: flex;
+  align-items: center;
+  gap: 6px;
+  width: 88px;
+  height: 31px;
+  margin: 2px 0 8px;
+  padding: 0 4px;
+  text-decoration: none;
+  background: linear-gradient(180deg, var(--ik-wood), var(--ik-wood-dark));
+  border: 2px outset var(--ik-brass);
+  overflow: hidden;
+}
+
+.ik-oddities-cabinet-centered-column__button-moth {
+  flex: none;
+  width: 16px;
+  height: 12px;
+  background:
+    radial-gradient(ellipse at 25% 50%, var(--ik-paper) 0 45%, transparent 50%),
+    radial-gradient(ellipse at 75% 50%, var(--ik-paper) 0 45%, transparent 50%),
+    linear-gradient(90deg, transparent 44%, var(--ik-brass) 44% 56%, transparent 56%);
+}
+
+.ik-oddities-cabinet-centered-column__button-text {
+  font: bold 9px/1.05 var(--ik-font-body);
+  letter-spacing: 0.04em;
+  color: var(--ik-paper);
+}
+
+.ik-oddities-cabinet-centered-column__code {
+  display: block;
+  width: 100%;
+  margin: 2px 0 6px;
+  padding: 4px 6px;
+  resize: vertical;
+  font: 11px/1.4 "Courier New", Courier, monospace;
+  color: var(--ik-ink);
+  background: #fffaf0;
+  border: 2px inset var(--ik-brass);
+}
+
+.ik-oddities-cabinet-centered-column__copy,
+.ik-oddities-cabinet-centered-column__pat {
+  padding: 4px 10px;
+  font: bold 12px/1.3 var(--ik-font-body);
+  color: var(--ik-ink);
+  background: linear-gradient(180deg, #e3c578, var(--ik-brass));
+  border: 2px outset var(--ik-brass);
+  cursor: pointer;
+}
+
+.ik-oddities-cabinet-centered-column__copy:active,
+.ik-oddities-cabinet-centered-column__pat:active {
+  border-style: inset;
+}
+
+.ik-oddities-cabinet-centered-column__copy-status {
+  margin-left: 6px;
+  font-size: 12px;
+  font-style: italic;
+}
+
+.ik-oddities-cabinet-centered-column__signature {
+  margin-top: 12px;
+  font: italic 16px/1.3 var(--ik-font-head);
+  color: var(--ik-accent);
+}
+
+.ik-oddities-cabinet-centered-column__signature span {
+  color: var(--ik-heart);
+}
+
+.ik-oddities-cabinet-centered-column__updated {
+  font-size: 12px;
+}
+
+.ik-oddities-cabinet-centered-column__stamp {
+  display: inline-block;
+  margin-right: 4px;
+  padding: 0 5px;
+  font: bold 10px/1.6 "Courier New", Courier, monospace;
+  text-transform: uppercase;
+  color: var(--ik-accent);
+  border: 2px solid var(--ik-accent);
+  transform: rotate(-3deg);
+}
+
+/* Pet: a terrarium with a pettable snail */
+.ik-oddities-cabinet-centered-column__terrarium {
+  position: relative;
+  margin: 6px 0 8px;
+  padding: 10px 10px 0;
+  text-align: center;
+  background:
+    linear-gradient(180deg, transparent 78%, var(--ik-moss) 78% 86%, var(--ik-moss-dark) 86%),
+    linear-gradient(180deg, #e8eed8, #cfdcb4);
+  border: 3px solid var(--ik-wood);
+  box-shadow: inset 4px 0 0 rgba(255, 255, 255, 0.5);
+  overflow: hidden;
+}
+
+.ik-oddities-cabinet-centered-column__snail {
+  display: block;
+  width: min(170px, 80%);
+  height: auto;
+  margin: 0 auto;
+  animation: ik-oddities-cabinet-centered-column-bob 3.2s ease-in-out infinite;
+  transform-origin: 50% 100%;
+}
+
+.ik-oddities-cabinet-centered-column__snail-body {
+  fill: #d9b98a;
+  stroke: var(--ik-wood);
+  stroke-width: 2;
+}
+
+.ik-oddities-cabinet-centered-column__snail-stalk {
+  stroke: var(--ik-wood);
+  stroke-width: 2.5;
+  stroke-linecap: round;
+}
+
+.ik-oddities-cabinet-centered-column__snail-eye {
+  fill: var(--ik-wood-dark);
+}
+
+.ik-oddities-cabinet-centered-column__snail-shell {
+  fill: #8a5a2c;
+  stroke: var(--ik-wood-dark);
+  stroke-width: 2;
+}
+
+.ik-oddities-cabinet-centered-column__snail-spiral {
+  fill: none;
+  stroke: var(--ik-brass);
+  stroke-width: 3;
+  stroke-linecap: round;
+}
+
+.ik-oddities-cabinet-centered-column__snail-moss {
+  fill: var(--ik-moss);
+  stroke: var(--ik-moss-dark);
+  stroke-width: 1;
+}
+
+.ik-oddities-cabinet-centered-column__snail-smile {
+  fill: none;
+  stroke: var(--ik-wood-dark);
+  stroke-width: 1.5;
+  stroke-linecap: round;
+}
+
+.ik-oddities-cabinet-centered-column--wiggle .ik-oddities-cabinet-centered-column__snail {
+  animation: ik-oddities-cabinet-centered-column-wiggle 0.6s ease-in-out 1;
+}
+
+.ik-oddities-cabinet-centered-column__hearts {
+  position: absolute;
+  inset: 0;
+  pointer-events: none;
+}
+
+.ik-oddities-cabinet-centered-column__heart {
+  position: absolute;
+  bottom: 30%;
+  font-size: 18px;
+  color: var(--ik-heart);
+  animation: ik-oddities-cabinet-centered-column-float var(--ik-float-time) ease-out forwards;
+}
+
+.ik-oddities-cabinet-centered-column__pet-actions {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 6px;
+  margin-bottom: 8px;
+}
+
+.ik-oddities-cabinet-centered-column__mood {
+  font: italic 13px/1.4 var(--ik-font-head);
+}
+
+.ik-oddities-cabinet-centered-column__count {
+  color: var(--ik-accent);
+}
+
+.ik-oddities-cabinet-centered-column__credit {
+  margin-top: 8px;
+  padding-top: 6px;
+  font-size: 11px;
+  border-top: 1px dashed var(--ik-brass-dark);
+}
+
+/* Friend call-out */
+.ik-oddities-cabinet-centered-column__friend-button {
+  display: inline-block;
+  padding: 6px 12px;
+  font: bold 12px/1.2 var(--ik-font-body);
+  letter-spacing: 0.06em;
+  text-decoration: none;
+  color: var(--ik-paper);
+  background: var(--ik-moss-dark);
+  border: 3px outset var(--ik-moss);
+}
+
+.ik-oddities-cabinet-centered-column__friend-button:hover {
+  background: var(--ik-wood);
+}
+
+/* Thank-you line and small print */
+.ik-oddities-cabinet-centered-column__thanks {
+  margin-bottom: var(--ik-gap);
+  text-align: center;
+  font: italic 17px/1.4 var(--ik-font-head);
+}
+
+.ik-oddities-cabinet-centered-column__thanks span {
+  color: var(--ik-heart);
+}
+
+.ik-oddities-cabinet-centered-column__footer {
+  padding: 8px 10px;
+  text-align: center;
+  font-size: 11px;
+  color: var(--ik-paper);
+  background: var(--ik-wood-dark);
+  border-top: 3px double var(--ik-brass);
+}
+
+.ik-oddities-cabinet-centered-column__footer p {
+  margin: 0;
+}
+
+@keyframes ik-oddities-cabinet-centered-column-bob {
+  0%, 100% { transform: translateY(0); }
+  50% { transform: translateY(-3px); }
+}
+
+@keyframes ik-oddities-cabinet-centered-column-wiggle {
+  0%, 100% { transform: rotate(0); }
+  25% { transform: rotate(-4deg); }
+  75% { transform: rotate(4deg); }
+}
+
+@keyframes ik-oddities-cabinet-centered-column-float {
+  0% { opacity: 0; transform: translateY(0) scale(0.6); }
+  20% { opacity: 1; }
+  100% { opacity: 0; transform: translateY(-70px) scale(1.2); }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .ik-oddities-cabinet-centered-column__snail,
+  .ik-oddities-cabinet-centered-column--wiggle .ik-oddities-cabinet-centered-column__snail,
+  .ik-oddities-cabinet-centered-column__heart {
+    animation: none;
+  }
+}

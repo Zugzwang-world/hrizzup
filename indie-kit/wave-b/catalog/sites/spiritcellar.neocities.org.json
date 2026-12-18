@@ -1,0 +1,24 @@
+{
+  "site": "spiritcellar.neocities.org",
+  "url": "https://spiritcellar.neocities.org",
+  "title": "Spirit Cellar (home page)",
+  "fetched": ["https://spiritcellar.neocities.org"],
+  "summary": "A short, friendly personal home page that collects old-internet oddities, design bits and the owner's own art, with a copy-me site badge, a pettable adopted creature, a friend link and a cosy sign-off.",
+  "aesthetics": ["web1", "handmade", "2000s"],
+  "palette": [],
+  "fonts": [],
+  "layout": "Not determinable: the single fetch returned page text only, with no markup or styles. The content reads as one short single-column page (greeting, blurb, widgets, sign-off) of the kind usually set in one centred box.",
+  "elements": [
+    {"pattern": "decorated-unicode-headings", "category": "text-effects", "where": "top of page", "desc": "Two short opening lines: a tagline and a hello to visitors."},
+    {"pattern": "about-me-card", "category": "content", "where": "under the greeting", "desc": "A paragraph saying the site is a personal outlet for old-web curiosities, design, the owner's art and things that simply look cool."},
+    {"pattern": "link-back-button-code", "category": "social", "where": "middle", "desc": "A heading for the site's own badge with a note inviting visitors to take it and link back."},
+    {"pattern": "signature-squiggle", "category": "decorations", "where": "after the badge", "desc": "A sign-off line crediting the maker, finished with a heart."},
+    {"pattern": "last-updated-stamp", "category": "social", "where": "after the credit", "desc": "A note giving the month and year of the last update, which is a few years old."},
+    {"pattern": "virtual-pet", "category": "toys", "where": "lower middle", "desc": "An adopted pet creature (an earth dragon) introduced by name, with an invitation to give it a comforting gesture; appears interactive."},
+    {"pattern": "credits-list", "category": "content", "where": "under the pet", "desc": "A thank-you line crediting the tool the pet was made with."},
+    {"pattern": "neighbours-affiliates-list", "category": "social", "where": "near the end", "desc": "A call-out link to the owner's best friend's page."},
+    {"pattern": "webmaster-says-box", "category": "content", "where": "near the end", "desc": "A short thanks-for-visiting line."},
+    {"pattern": "footer-link-bar", "category": "navigation", "where": "bottom", "desc": "Small-print disclaimer: the site is for fun only and outside graphics belong to their makers."}
+  ],
+  "notable": "Catalog note: the one allowed fetch returned extracted text only, so layout, palette and fonts could not be observed and are left empty; elements and order come from the text. The page is short and personal: a widget-sized pet you can comfort sits beside a badge to take home, and the long-unchanged update date gives it a preserved-in-amber feel."
+}

@@ -1,0 +1,29 @@
+{
+  "id": "widgets/help-file-accordion",
+  "name": "Help-file accordion",
+  "category": "widgets",
+  "pattern": "accordion-details",
+  "summary": "Old help-viewer window whose topics open with buttons, with expand-all, collapse-all and a find box that filters topics.",
+  "tags": ["accordion", "help", "faq", "topics", "search", "window"],
+  "aesthetics": ["os-retro", "90s"],
+  "provenance": "observed",
+  "sources": [
+    {"site": "crystalsweb.neocities.org", "url": "https://crystalsweb.neocities.org", "note": "A help-file styled section whose topics open with buttons."}
+  ],
+  "tokens": {
+    "--ik-face": "window and button grey",
+    "--ik-light": "bevel highlight",
+    "--ik-dark": "bevel shadow",
+    "--ik-title-bg": "title bar colour and focus ring",
+    "--ik-title-fg": "title bar text",
+    "--ik-page": "pale help page",
+    "--ik-ink": "text colour",
+    "--ik-jump": "green jump-link colour",
+    "--ik-font": "interface font",
+    "--ik-speed": "arrow turn speed"
+  },
+  "slots": ["window title", "intro line", "topics (question and answer)", "jump links", "no-match message"],
+  "js": true,
+  "motion": "css",
+  "a11y": "Topic buttons expose aria-expanded and aria-controls, the find box is labelled, focus rings are visible, and reduced motion stops the arrow turning."
+}

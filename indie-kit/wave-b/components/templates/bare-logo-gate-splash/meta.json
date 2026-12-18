@@ -1,0 +1,32 @@
+{
+  "id": "templates/bare-logo-gate-splash",
+  "name": "Bare logo-gate splash page",
+  "category": "templates",
+  "pattern": "home-page-template",
+  "summary": "Plain browser-default entrance page where a hand-drawn logo is the only way in, with a welcome heading, small print and a best-viewed note.",
+  "tags": ["splash", "entrance", "disclaimer", "logo", "enter", "minimal", "homepage"],
+  "aesthetics": ["minimal", "web1", "handmade"],
+  "provenance": "observed",
+  "sources": [
+    {"site": "compulsivecomputer.net", "url": "https://compulsivecomputer.net", "note": "Borrows the structure and mood of a bare, unstyled front door: a clickable logo as the only entrance, a big welcome heading, a small disclaimer heading, a click-the-logo line and a two-bullet advisory and best-viewed list."}
+  ],
+  "tokens": {
+    "--ik-paper": "page background",
+    "--ik-ink": "body text and wordmark colour",
+    "--ik-muted": "tagline and steam colour",
+    "--ik-link": "focus ring colour on the logo and button",
+    "--ik-alert": "advisory emphasis, counter and power light colour",
+    "--ik-rule": "double underline and inside-panel border",
+    "--ik-case": "logo body and button face colour",
+    "--ik-case-line": "logo outline, handle and slot colour",
+    "--ik-screen-off": "logo screen colour while off",
+    "--ik-glow": "logo screen colour when switched on",
+    "--ik-font": "main serif font",
+    "--ik-mono": "monospace font for the tagline, logo and inside panel",
+    "--ik-boot-time": "how long the switch-on takes before entering"
+  },
+  "slots": ["tagline", "logo (link to the inner index page)", "welcome heading", "notice heading", "instruction line", "advisory bullet", "best-viewed bullet", "inside panel text", "boot delay (data-ik-boot-ms)"],
+  "js": true,
+  "motion": "css",
+  "a11y": "The logo is a real link with a spoken label and a visible dotted focus ring; the inside panel takes focus when it opens; reduced motion skips the boot delay, hover tilt and steam animation."
+}

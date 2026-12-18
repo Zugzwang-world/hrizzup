@@ -1,0 +1,21 @@
+{
+  "site": "compulsivecomputer.net",
+  "url": "https://compulsivecomputer.net",
+  "title": "I'm a party machine",
+  "fetched": ["https://compulsivecomputer.net"],
+  "summary": "A bare entrance page for a personal site: the logo is the only way in, under it a big welcome heading, a small disclaimer heading, a line telling you to click the logo, and two bullet points (a mature-audience advisory and a best-viewed note). Only the markup could be read, so colours and fonts were not visible and appear to be the browser defaults.",
+  "aesthetics": ["minimal", "web1"],
+  "palette": [],
+  "fonts": [],
+  "layout": "One centred column on a plain page, no navigation, sidebar or footer: logo, welcome heading, disclaimer heading, instruction line, two-bullet disclaimer list.",
+  "elements": [
+    {"pattern": "new:tagline-page-title", "category": "text-effects", "where": "browser tab", "desc": "The page title is a cheeky one-line boast instead of the site's name."},
+    {"pattern": "splash-enter-page", "category": "layouts", "where": "top centre", "desc": "The site's logo image is a link and the only way to enter the rest of the site."},
+    {"pattern": "new:welcome-heading", "category": "text-effects", "where": "under the logo", "desc": "A large plain H1 welcoming visitors, spelling the domain out in words."},
+    {"pattern": "notice-warning-boxes", "category": "content", "where": "under the welcome", "desc": "A smaller H3 heading that introduces the disclaimer."},
+    {"pattern": "new:enter-instruction", "category": "content", "where": "under the disclaimer heading", "desc": "One short line telling visitors to click the logo to go on."},
+    {"pattern": "notice-warning-boxes", "category": "content", "where": "first bullet", "desc": "An age advisory saying the site is meant for mature readers, with that phrase in bold."},
+    {"pattern": "badge-best-viewed", "category": "decorations", "where": "second bullet", "desc": "A plain-text best-viewed note naming the owner's screen size and privacy-minded browser, and saying phones are supported too."}
+  ],
+  "notable": "Deliberately unstyled: the whole front door is default-browser HTML, and the logo doubles as the ENTER button, so the warning text is the only thing between you and the site."
+}

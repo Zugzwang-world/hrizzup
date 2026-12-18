@@ -1,0 +1,13 @@
+{
+  "site": "callieswebgarden.neocities.org",
+  "url": "https://callieswebgarden.neocities.org",
+  "title": "",
+  "fetched": ["https://callieswebgarden.neocities.org"],
+  "summary": "A personal Neocities site whose name presents it as a web garden. Our one fetch of the home page came back empty (no readable text, styles or markup), so nothing on the page itself could be observed; only the theme announced by the site's name is known.",
+  "aesthetics": ["nature", "cottagecore", "handmade"],
+  "palette": [],
+  "fonts": [],
+  "layout": "Unknown: the fetched home page returned no readable content, so its layout could not be seen.",
+  "elements": [],
+  "notable": "Fetch failed (empty page body, possibly built by script or blocked for automated readers). The aesthetics above are inferred from the site's name only, not observed. The matching template (templates/garden-beds-two-column) borrows just that garden theme; its layout and sections are a common digital-garden arrangement we chose, not a copy of this page. Worth a second look with a browser-based fetch in a later wave."
+}

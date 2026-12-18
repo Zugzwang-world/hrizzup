@@ -1,0 +1,22 @@
+{
+  "site": "teppyslayouts.neocities.org",
+  "url": "https://teppyslayouts.neocities.org",
+  "title": "teppy's layouts & tips",
+  "fetched": ["https://teppyslayouts.neocities.org"],
+  "summary": "A free-layouts directory home page: a slim top bar with a menu toggle, a seasonal header picture, a last-updated line, a short friendly intro saying the layouts may be copied and adapted (with a zip in a shop), then a long numbered list of layouts, each with a title, an occasional how-it-works note and a clickable preview thumbnail, ending in a footer of links and a copyable link-back button.",
+  "aesthetics": ["handmade", "web1", "kawaii"],
+  "palette": [],
+  "fonts": [],
+  "layout": "Single vertical column: top bar with an open-menu toggle, header banner, intro, a long run of numbered layout entries with thumbnails, then a footer block with navigation and a site button. The fetch returned markup without its stylesheet, so widths, centring and box styles could not be confirmed.",
+  "elements": [
+    {"pattern": "mobile-drawer-retro", "category": "navigation", "where": "top bar", "desc": "Site name on a bar with an open-menu toggle that reveals the site's navigation."},
+    {"pattern": "new:seasonal-header-banner", "category": "decorations", "where": "below the top bar", "desc": "A wide header picture dressed for the current season (winter holidays at fetch time)."},
+    {"pattern": "last-updated-stamp", "category": "social", "where": "under the banner", "desc": "A single line giving the date the page was last updated."},
+    {"pattern": "new:freebie-usage-intro", "category": "content", "where": "top of the main column", "desc": "A heading and a few short paragraphs inviting visitors to take, edit and adapt the layouts, with a pointer to a downloadable bundle in a shop."},
+    {"pattern": "index-card-grid", "category": "layouts", "where": "main column, most of the page", "desc": "A long numbered list of layouts (around thirty, one number skipped), each with a title, sometimes a note, and one or two clickable preview thumbnails leading to the layout's own page."},
+    {"pattern": "new-updated-badge-inline", "category": "text-effects", "where": "inside some list entries", "desc": "Short notes on entries: whether a layout uses iframes or JavaScript, a suggestion to draw your own art in a free drawing tool, and a privacy tip to use small photos."},
+    {"pattern": "footer-link-bar", "category": "navigation", "where": "page bottom", "desc": "A title graphic, two small decorative animated pictures, a greeting, a how-to-use link, a follow link and a short navigation list (layouts, graphics, styles, shop)."},
+    {"pattern": "link-back-button-code", "category": "social", "where": "very bottom", "desc": "A small animated site button with its HTML snippet and a copy-to-clipboard control for linking back."}
+  ],
+  "notable": "A generous, teacherly freebies page: every layout has its own preview and page, and notes explain the tech each one uses. Seasonal art is swapped in for the holidays. The fetched copy had no styles, so palette, fonts and any cursor or scrollbar effects are unknown; aesthetics are inferred from the content and decorations."
+}

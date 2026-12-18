@@ -1,0 +1,22 @@
+{
+  "site": "peachnuts.neocities.org",
+  "url": "https://peachnuts.neocities.org",
+  "title": "Sweet as Sugar",
+  "fetched": ["https://peachnuts.neocities.org"],
+  "summary": "A small, sweet personal pixel-art homepage: a sugary site title, a friendly hello from the owner about reconnecting with making things, a note on missing hand-drawn pixel sites, and a 'mini blog' of short updates about planned pages, a short trip, pixel-art practice and blank buttons. Only the page text could be read; colours and fonts were not visible.",
+  "aesthetics": ["pixel", "kawaii", "handmade"],
+  "palette": [],
+  "fonts": [],
+  "layout": "Appears to be a single column read top to bottom: title, two intro paragraphs, then a mini blog list (boxes, sidebars and widths could not be confirmed from the text-only fetch).",
+  "elements": [
+    {"pattern": "new:site-title-heading", "category": "text-effects", "where": "top of page", "desc": "The site's sugary name as the main heading."},
+    {"pattern": "about-me-card", "category": "content", "where": "below the title", "desc": "A short hello in which the owner introduces themself as someone getting back in touch with a creative side."},
+    {"pattern": "new:site-purpose-note", "category": "content", "where": "after the hello", "desc": "A paragraph about missing personal pixel sites full of hand-drawn web graphics, and making this one in the owner's own style."},
+    {"pattern": "site-badges-made-with", "category": "social", "where": "intro text", "desc": "A statement that everything on the site is drawn by the owner unless credited."},
+    {"pattern": "updates-scroll-box", "category": "content", "where": "below the intro, under a 'Mini blog' heading", "desc": "Short undated posts: plans for a pixel dollmaker plus possible recipe and diary pages, a few days off with a beach trip, a call for visitors to make pixel art, finding other makers of toybox items and pixel adoptables, and practice on smaller pixels and blank buttons."},
+    {"pattern": "dress-up-doll", "category": "toys", "where": "mentioned in the mini blog", "desc": "A planned pixel dollmaker page (not on the home page yet)."},
+    {"pattern": "adoptables-grid", "category": "social", "where": "mentioned in the mini blog", "desc": "Pixel adoptables made by neighbouring sites, which the owner wants to try."},
+    {"pattern": "buttons-88x31-set", "category": "decorations", "where": "mentioned in the mini blog", "desc": "Blank buttons the owner has been making (not visible in the text)."}
+  ],
+  "notable": "Fetch returned text only (no CSS, images or markup), so the look is a tone read from the words: sweet, handmade and pixel-focused, with an owner drawing every graphic. Palette and fonts left empty rather than guessed; no nav, guestbook, counter or music player was visible in the text."
+}

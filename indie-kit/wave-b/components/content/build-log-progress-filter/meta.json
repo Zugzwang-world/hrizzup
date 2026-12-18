@@ -1,0 +1,29 @@
+{
+  "id": "content/build-log-progress-filter",
+  "name": "Build log with progress and filters",
+  "category": "content",
+  "pattern": "changelog-update-log",
+  "summary": "A site-building update log with a striped progress meter, kind tags, filter chips and an oldest/newest order switch.",
+  "tags": ["changelog", "updates", "progress", "filter", "under-construction", "log"],
+  "aesthetics": ["handmade", "web1", "zine"],
+  "provenance": "observed",
+  "sources": [{"site": "sunfishdreamworld.neocities.org", "url": "https://sunfishdreamworld.neocities.org", "note": "The home page's dated update log records a new site being built piece by piece, each entry naming the page or widget just added."}],
+  "tokens": {
+    "--ik-paper": "card background",
+    "--ik-ink": "main text",
+    "--ik-muted": "small print and dividers",
+    "--ik-line": "borders and shadow",
+    "--ik-stripe-a": "meter stripe colour one",
+    "--ik-stripe-b": "meter stripe colour two",
+    "--ik-chip": "chip and meter background",
+    "--ik-chip-on": "pressed chip and tag background",
+    "--ik-chip-on-ink": "pressed chip and tag text",
+    "--ik-font": "body font",
+    "--ik-font-mono": "title, dates, chips and tags font",
+    "--ik-fill-time": "how long the meter takes to fill"
+  },
+  "slots": ["title", "entries with date, kind and text", "data-ik-planned (how many bits are planned)", "next-up line"],
+  "js": true,
+  "motion": "css",
+  "a11y": "Filters and order are real toggle buttons with aria-pressed and visible focus; the meter is backed by a text count; reduced motion fills the meter at once."
+}

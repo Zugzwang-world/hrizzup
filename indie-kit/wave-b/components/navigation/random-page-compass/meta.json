@@ -1,0 +1,26 @@
+{
+  "id": "navigation/random-page-compass",
+  "name": "Random page compass",
+  "category": "navigation",
+  "pattern": "random-page-button",
+  "summary": "A surprise-me compass: press spin and the needle whirls round a numbered dial, lands on one of your pages and offers a link to it.",
+  "tags": ["random", "surprise", "compass", "navigation", "button", "explore"],
+  "aesthetics": ["handmade", "nature", "stationery"],
+  "provenance": "observed",
+  "sources": [{"site": "kalechips.neocities.org", "url": "https://kalechips.neocities.org", "note": "The home page's welcome offers a link that sends visitors to a random page; this turns that idea into a spinning compass."}],
+  "tokens": {
+    "--ik-paper": "card background",
+    "--ik-ink": "text, outlines and tick marks",
+    "--ik-face": "compass face",
+    "--ik-rim": "compass rim, button and list numbers",
+    "--ik-needle": "north half of the needle and the N",
+    "--ik-accent": "inner ring, pin and picked-page highlight",
+    "--ik-font": "font of everything",
+    "--ik-size": "diameter of the dial",
+    "--ik-spin-time": "how long a spin takes (s or ms)"
+  },
+  "slots": ["heading", "page list (one li with a link per destination)", "button label", "resting message", "extra full turns per spin (data-ik-turns)"],
+  "js": true,
+  "motion": "css",
+  "a11y": "A real button spins it; the chosen page is announced in a polite live region as a focusable link; the dial is hidden from screen readers; with reduced motion the needle jumps straight to its answer."
+}

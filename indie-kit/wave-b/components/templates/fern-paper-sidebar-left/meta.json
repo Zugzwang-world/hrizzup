@@ -1,0 +1,30 @@
+{
+  "id": "templates/fern-paper-sidebar-left",
+  "name": "Fern-paper sidebar home page",
+  "category": "templates",
+  "pattern": "home-page-template",
+  "summary": "A plant-keeper's notebook home page: striped fern banner, left nav and status box, welcome with teapot, update log, now cards, badges, guestbook.",
+  "tags": ["homepage", "plants", "notebook", "sidebar", "update-log", "template"],
+  "aesthetics": ["cottagecore", "nature", "handmade", "web1"],
+  "provenance": "common-pattern",
+  "sources": [{"site": "maplepond.neocities.org", "url": "https://maplepond.neocities.org", "note": "Assigned site only: its home page could not be fetched, so nothing of its look or structure was seen and this template is a common sidebar-left layout with an invented theme."}],
+  "tokens": {
+    "--ik-paper": "page and card paper colour",
+    "--ik-panel": "pale sage panel background",
+    "--ik-ink": "outlines, shadows, footer and body text",
+    "--ik-moss": "banner, nav buttons and badges",
+    "--ik-clay": "headings, dates, tags and current page",
+    "--ik-gold": "tape, portrait ground and footer links",
+    "--ik-sage": "fern sprig, leaf bullets and soft shadows",
+    "--ik-font-head": "serif for titles and headings",
+    "--ik-font-body": "body text font",
+    "--ik-font-mono": "typewriter font for dates, labels and badges",
+    "--ik-line": "border and outline width",
+    "--ik-radius": "box corner rounding",
+    "--ik-speed": "hover transition speed"
+  },
+  "slots": ["banner: kicker, site name, tagline and sprig", "nav: page links", "status: mood list", "welcome: portrait, heading and intro", "updates: dated log with older notes", "now: reading, growing, baking cards", "buttons: badge wall", "guestbook: note and link", "footer: webring and visitor count"],
+  "js": false,
+  "motion": "css",
+  "a11y": "Real links with dashed focus rings and aria-current on home; older notes open with a native details toggle; the drawings are labelled or hidden; reduced motion drops hover lifts."
+}

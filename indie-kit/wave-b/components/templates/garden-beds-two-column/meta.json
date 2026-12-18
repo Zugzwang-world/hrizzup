@@ -1,0 +1,31 @@
+{
+  "id": "templates/garden-beds-two-column",
+  "name": "Garden beds two-column home page",
+  "category": "templates",
+  "pattern": "home-page-template",
+  "summary": "A digital-garden home page: sky header with picket fence, plant-stake nav, welcome, filterable seed-packet notes and a sidebar of garden extras.",
+  "tags": ["homepage", "digital-garden", "garden", "notes", "two-column", "template"],
+  "aesthetics": ["nature", "cottagecore", "handmade"],
+  "provenance": "observed",
+  "sources": [{"site": "callieswebgarden.neocities.org", "url": "https://callieswebgarden.neocities.org", "note": "Borrows only the web-garden theme the site's name announces; our fetch of its home page came back empty, so the layout and sections are a common digital-garden arrangement, not the page's own."}],
+  "tokens": {
+    "--ik-sky": "header sky, avatar backdrop and water button",
+    "--ik-paper": "page, sign text and packet paper",
+    "--ik-ink": "body text and outlines",
+    "--ik-moss": "deep green for headings, title sign and box headers",
+    "--ik-leaf": "fresh green for nav strip, leaves and footer grass",
+    "--ik-soil": "brown for borders, stakes and the bed soil",
+    "--ik-clay": "terracotta links, dates and focus ring",
+    "--ik-bloom": "flower petals and pink accents",
+    "--ik-sun": "sun, current nav stake and seedling stripes",
+    "--ik-font-head": "serif for titles and headings",
+    "--ik-font-body": "body text font",
+    "--ik-font-hand": "handwritten notes font",
+    "--ik-radius": "box corner rounding",
+    "--ik-speed": "hover and wiggle speed"
+  },
+  "slots": ["header: kicker, site name and tagline", "nav: plant-stake links", "welcome: avatar and intro speech box", "beds: growth-stage filter and seed-packet notes (data-ik-stage)", "weather: forecast and status lines", "watered: dated update log", "water: water-the-garden button and count (data-ik-start)", "seedswap: 88x31 neighbour buttons", "footer: flower row and small print"],
+  "js": true,
+  "motion": "css",
+  "a11y": "Real links and buttons with dashed focus rings; filter buttons report aria-pressed and a polite line announces how many notes show; the watering count is announced politely; reduced motion stops the sun, clouds, tilts and flower perk."
+}

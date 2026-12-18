@@ -1,0 +1,31 @@
+{
+  "id": "templates/lamplit-desk-splash-entry",
+  "name": "Lamplit desk splash (entry page)",
+  "category": "templates",
+  "pattern": "home-page-template",
+  "summary": "An entrance page whose door is a cosy pixel drawing of a desk at night: click the scene to come in, with lamp, rain and clock details.",
+  "tags": ["splash", "enter", "illustration", "desk", "night", "cosy", "pixel-art"],
+  "aesthetics": ["pixel", "handmade", "minimal"],
+  "provenance": "observed",
+  "sources": [
+    {"site": "bedr00mz.neocities.org", "url": "https://bedr00mz.neocities.org", "note": "Borrows the structure and mood: a front page that is just an animated drawing of a personal desk, which you click to enter the site, with the artist credited on the art."}
+  ],
+  "tokens": {
+    "--ik-wall": "bedroom wall and button fill",
+    "--ik-night": "page background, window sky, cat",
+    "--ik-wood": "desk, frames and picture border",
+    "--ik-lamp": "lamp light, site name, enter link",
+    "--ik-screen": "monitor text, plant tint, status values",
+    "--ik-paper": "notes, moon, monitor case",
+    "--ik-accent": "mug, books, pins and button shadow",
+    "--ik-ink": "main text colour",
+    "--ik-muted": "secondary text, rain and zzz",
+    "--ik-font": "body and button font stack",
+    "--ik-font-hand": "hand-lettered site name and enter link",
+    "--ik-speed": "base speed every animation scales from"
+  },
+  "slots": ["sign: site name and tagline", "scene: the desk drawing that links inside", "enter: enter link and keyboard hint", "controls: lamp and rain-sound buttons", "status: local time and room notes", "credit: artwork credit line"],
+  "js": true,
+  "motion": "css",
+  "a11y": "The scene is one labelled link and the enter text is a second plain link; buttons use aria-pressed, the status line is polite live text, sound starts only on click, and reduced motion stops the rain, steam, tail and cursor."
+}

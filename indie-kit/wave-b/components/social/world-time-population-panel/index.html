@@ -1,0 +1,56 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>World time and population panel</title>
+<link rel="stylesheet" href="style.css">
+</head>
+<body class="ik-demo">
+<main class="ik-demo__stage">
+<!-- ik:start -->
+<section class="ik-world-time-population-panel" data-ik-offset="-5" data-ik-population="9214" aria-label="Fernhollow right now">
+  <p class="ik-world-time-population-panel__title">Fernhollow right now</p>
+  <div class="ik-world-time-population-panel__row">
+    <svg class="ik-world-time-population-panel__face" viewBox="0 0 200 200" role="img" aria-label="Clock showing Fernhollow time">
+      <circle class="ik-world-time-population-panel__rim" cx="100" cy="100" r="92"/>
+      <g>
+        <line class="ik-world-time-population-panel__tick" x1="100" y1="14" x2="100" y2="26" transform="rotate(0 100 100)"/>
+        <line class="ik-world-time-population-panel__tick" x1="100" y1="14" x2="100" y2="26" transform="rotate(30 100 100)"/>
+        <line class="ik-world-time-population-panel__tick" x1="100" y1="14" x2="100" y2="26" transform="rotate(60 100 100)"/>
+        <line class="ik-world-time-population-panel__tick" x1="100" y1="14" x2="100" y2="26" transform="rotate(90 100 100)"/>
+        <line class="ik-world-time-population-panel__tick" x1="100" y1="14" x2="100" y2="26" transform="rotate(120 100 100)"/>
+        <line class="ik-world-time-population-panel__tick" x1="100" y1="14" x2="100" y2="26" transform="rotate(150 100 100)"/>
+        <line class="ik-world-time-population-panel__tick" x1="100" y1="14" x2="100" y2="26" transform="rotate(180 100 100)"/>
+        <line class="ik-world-time-population-panel__tick" x1="100" y1="14" x2="100" y2="26" transform="rotate(210 100 100)"/>
+        <line class="ik-world-time-population-panel__tick" x1="100" y1="14" x2="100" y2="26" transform="rotate(240 100 100)"/>
+        <line class="ik-world-time-population-panel__tick" x1="100" y1="14" x2="100" y2="26" transform="rotate(270 100 100)"/>
+        <line class="ik-world-time-population-panel__tick" x1="100" y1="14" x2="100" y2="26" transform="rotate(300 100 100)"/>
+        <line class="ik-world-time-population-panel__tick" x1="100" y1="14" x2="100" y2="26" transform="rotate(330 100 100)"/>
+      </g>
+      <line class="ik-world-time-population-panel__hand ik-world-time-population-panel__hand--hour" x1="100" y1="100" x2="100" y2="58"/>
+      <line class="ik-world-time-population-panel__hand ik-world-time-population-panel__hand--min" x1="100" y1="100" x2="100" y2="36"/>
+      <line class="ik-world-time-population-panel__hand ik-world-time-population-panel__hand--sec" x1="100" y1="114" x2="100" y2="28"/>
+      <circle class="ik-world-time-population-panel__pin" cx="100" cy="100" r="7"/>
+    </svg>
+    <dl class="ik-world-time-population-panel__stats">
+      <div class="ik-world-time-population-panel__stat">
+        <dt>FHT (Fernhollow Time)</dt>
+        <dd class="ik-world-time-population-panel__digital" data-ik-time>12:00:00 pm</dd>
+      </div>
+      <div class="ik-world-time-population-panel__stat">
+        <dt>Critters living here</dt>
+        <dd class="ik-world-time-population-panel__digital ik-world-time-population-panel__digital--count" data-ik-count>9,214</dd>
+      </div>
+      <div class="ik-world-time-population-panel__stat">
+        <dt>Bakery</dt>
+        <dd class="ik-world-time-population-panel__note" data-ik-shop>open, smells of toast</dd>
+      </div>
+    </dl>
+  </div>
+</section>
+<!-- ik:end -->
+</main>
+<script src="script.js"></script>
+</body>
+</html>

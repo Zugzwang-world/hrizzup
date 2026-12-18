@@ -1,0 +1,145 @@
+/* Demo backdrop */
+.ik-demo {
+  margin: 0;
+  background: #fbe9f0;
+}
+.ik-demo__stage {
+  box-sizing: border-box;
+  display: grid;
+  place-items: center;
+  min-height: 100vh;
+  padding: clamp(0.75rem, 4vw, 2rem);
+  background:
+    linear-gradient(90deg, rgba(255, 182, 206, 0.45) 50%, transparent 50%) 0 0 / 36px 36px,
+    linear-gradient(rgba(204, 186, 255, 0.45) 50%, transparent 50%) 0 0 / 36px 36px,
+    #fff6f0;
+}
+
+/* Component */
+.ik-puffy-wordmark-floater {
+  --ik-puff-a: #fff6ec;
+  --ik-puff-b: #ffc2d6;
+  --ik-puff-c: #d6c6ff;
+  --ik-outline: #3b1f33;
+  --ik-accent: #a3255a;
+  --ik-font: "Arial Rounded MT Bold", "Trebuchet MS", sans-serif;
+  --ik-size: clamp(3rem, 15vw, 6.5rem);
+  --ik-bob-time: 2.8s;
+  --ik-squish-time: 0.35s;
+
+  box-sizing: border-box;
+  display: inline-grid;
+  justify-items: center;
+  max-width: 100%;
+  padding: 0.5rem;
+  font-family: var(--ik-font);
+  color: var(--ik-outline);
+  text-align: center;
+}
+.ik-puffy-wordmark-floater__floater {
+  display: block;
+  width: calc(var(--ik-size) * 1.05);
+  height: auto;
+  overflow: visible;
+  animation: ik-puffy-wordmark-floater-bob var(--ik-bob-time) ease-in-out infinite alternate;
+}
+.ik-puffy-wordmark-floater__f-body {
+  fill: var(--ik-puff-a);
+  stroke: var(--ik-outline);
+  stroke-width: 4;
+  stroke-linejoin: round;
+}
+.ik-puffy-wordmark-floater__f-shine {
+  fill: none;
+  stroke: var(--ik-puff-c);
+  stroke-width: 5;
+  stroke-linecap: round;
+}
+.ik-puffy-wordmark-floater__f-eye {
+  fill: var(--ik-outline);
+}
+.ik-puffy-wordmark-floater__f-blush {
+  fill: var(--ik-puff-b);
+}
+.ik-puffy-wordmark-floater__f-line {
+  fill: none;
+  stroke: var(--ik-outline);
+  stroke-width: 3;
+  stroke-linecap: round;
+}
+.ik-puffy-wordmark-floater__shadow {
+  display: block;
+  width: calc(var(--ik-size) * 0.8);
+  height: calc(var(--ik-size) * 0.12);
+  margin: 0.15rem 0 0.1rem;
+  border-radius: 50%;
+  background: var(--ik-outline);
+  opacity: 0.2;
+  animation: ik-puffy-wordmark-floater-shadow var(--ik-bob-time) ease-in-out infinite alternate;
+}
+.ik-puffy-wordmark-floater__link {
+  display: flex;
+  flex-wrap: wrap;
+  justify-content: center;
+  padding: 0.1em 0.2em 0.25em;
+  text-decoration: none;
+  border-radius: 0.3em;
+}
+.ik-puffy-wordmark-floater__link:focus-visible {
+  outline: 4px dashed var(--ik-accent);
+  outline-offset: 4px;
+}
+.ik-puffy-wordmark-floater__letter {
+  display: inline-block;
+  font: 900 var(--ik-size)/1 var(--ik-font);
+  color: var(--ik-puff-a);
+  text-shadow:
+    4px 0 0 var(--ik-outline), -4px 0 0 var(--ik-outline), 0 4px 0 var(--ik-outline), 0 -4px 0 var(--ik-outline),
+    3px 3px 0 var(--ik-outline), -3px 3px 0 var(--ik-outline), 3px -3px 0 var(--ik-outline), -3px -3px 0 var(--ik-outline),
+    0 0.1em 0 var(--ik-accent);
+  transform: rotate(-4deg);
+  transition: transform var(--ik-squish-time) cubic-bezier(0.3, 1.7, 0.5, 1);
+}
+.ik-puffy-wordmark-floater__letter:nth-child(3n + 2) {
+  color: var(--ik-puff-b);
+  transform: rotate(3deg) translateY(0.04em);
+}
+.ik-puffy-wordmark-floater__letter:nth-child(3n) {
+  color: var(--ik-puff-c);
+  transform: rotate(-1deg) translateY(-0.03em);
+}
+.ik-puffy-wordmark-floater__link:hover .ik-puffy-wordmark-floater__letter,
+.ik-puffy-wordmark-floater__link:focus-visible .ik-puffy-wordmark-floater__letter {
+  transform: translateY(-0.05em) scale(1.04, 0.96);
+}
+.ik-puffy-wordmark-floater__link .ik-puffy-wordmark-floater__letter:hover,
+.ik-puffy-wordmark-floater__link:active .ik-puffy-wordmark-floater__letter {
+  transform: translateY(0.06em) scale(1.22, 0.78);
+}
+.ik-puffy-wordmark-floater__tag {
+  margin: 0.4rem 0 0;
+  padding: 0.25rem 0.8rem;
+  font: bold clamp(0.75rem, 2.4vw, 0.95rem)/1.4 var(--ik-font);
+  background: var(--ik-puff-a);
+  border: 2px solid var(--ik-outline);
+  border-radius: 999px;
+}
+
+@keyframes ik-puffy-wordmark-floater-bob {
+  from { transform: translateY(-10px) rotate(-4deg); }
+  to { transform: translateY(6px) rotate(4deg); }
+}
+@keyframes ik-puffy-wordmark-floater-shadow {
+  from { transform: scaleX(0.7); opacity: 0.12; }
+  to { transform: scaleX(1); opacity: 0.24; }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .ik-puffy-wordmark-floater__floater,
+  .ik-puffy-wordmark-floater__shadow {
+    animation: none;
+  }
+  .ik-puffy-wordmark-floater__letter {
+    transition: none;
+  }
+}

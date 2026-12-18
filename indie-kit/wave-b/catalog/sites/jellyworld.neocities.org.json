@@ -1,0 +1,19 @@
+{
+  "site": "jellyworld.neocities.org",
+  "url": "https://jellyworld.neocities.org",
+  "title": "Jellyworld!",
+  "fetched": ["https://jellyworld.neocities.org"],
+  "summary": "A fan-made virtual-pet world portal: a picture logo on top, a row of nine icon links to the world's areas (home, bonding with a pet, games, mail, shops, stuff, pals, news, FAQ), a location path line, a world clock and a population stat. Only the page text could be read; colours and fonts were not visible.",
+  "aesthetics": ["2000s", "web1", "handmade"],
+  "palette": [],
+  "fonts": [],
+  "layout": "One centred column read top to bottom: logo graphic, a horizontal toolbar of icon links, then a thin location line and small status widgets (sidebars and footer could not be confirmed from the text-only fetch).",
+  "elements": [
+    {"pattern": "new:header-logo-graphic", "category": "decorations", "where": "top of page", "desc": "A picture logo with the site's name, styled like a game menu graphic."},
+    {"pattern": "icon-button-nav", "category": "navigation", "where": "below the logo, full width", "desc": "A row of nine icon links with hover tooltips for the world's areas; two of them (shops and stuff) lead to a not-found page, so they read as closed."},
+    {"pattern": "breadcrumb-trail", "category": "navigation", "where": "under the icon row", "desc": "A single location line linking the current page's path."},
+    {"pattern": "new:world-clock-widget", "category": "social", "where": "under the location line", "desc": "A small embedded clock showing the pet world's own standard time."},
+    {"pattern": "visitor-stats-box", "category": "social", "where": "after the clock", "desc": "A world population label; its number did not come through in the fetch."}
+  ],
+  "notable": "Fetch returned text only (no CSS or images), so the visual notes are a tone read: a playful homage to early-2000s virtual-pet portals, with an icon toolbar, an in-world time zone and a population stat. Palette and fonts left empty rather than guessed."
+}

@@ -1,0 +1,29 @@
+{
+  "id": "templates/curio-pixel-centered-column",
+  "name": "Curio cabinet pixel home page (centred column)",
+  "category": "templates",
+  "pattern": "home-page-template",
+  "summary": "A pixel artist's curio-cabinet home page: crest title, section link row, updates, record pick, reading strip, projects, link-me code and drawers.",
+  "tags": ["homepage", "pixel-art", "curio", "single-column", "updates", "template"],
+  "aesthetics": ["pixel", "handmade", "gothic"],
+  "provenance": "observed",
+  "sources": [{"site": "dollarchive.neocities.org", "url": "https://dollarchive.neocities.org", "note": "Borrows the structure and curio-fairytale mood: a title over one row of section links, then stacked boxes for updates, a featured album pick with review, a reading line, a side-project list, a link-back invitation, a follies section and a small footer."}],
+  "tokens": {
+    "--ik-night": "page shell and dark pixel background",
+    "--ik-paper": "parchment box colour and light text",
+    "--ik-ink": "outlines, labels and body text",
+    "--ik-muted": "secondary notes and descriptions",
+    "--ik-wine": "headings, links, buttons and box shadows",
+    "--ik-gold": "frame, dotted rules and pixel highlights",
+    "--ik-moss": "list bullets, tip rule and status text",
+    "--ik-font-head": "italic serif for titles and headings",
+    "--ik-font-body": "body text font",
+    "--ik-font-mono": "nav, labels and code font",
+    "--ik-border-w": "frame and box border width",
+    "--ik-speed": "hover and drawer speed"
+  },
+  "slots": ["header: crest, site name and tagline", "nav: row of section links", "updates: welcome note and tips", "featured: record pick with pixel cover, rating and review", "reading: currently-reading line", "projects: list of side projects with notes", "linkme: 88x31 button, blurb and copyable code", "follies: drawers of odd things with captions", "footer: two links and last-updated note"],
+  "js": true,
+  "motion": "css",
+  "a11y": "Real links, a native copy button with a polite status message and details drawers all work by keyboard with dashed focus rings; the bobbing crest and drawer slide stop under reduced motion."
+}

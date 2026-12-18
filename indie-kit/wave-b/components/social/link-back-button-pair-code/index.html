@@ -1,0 +1,46 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Link back button pair with code</title>
+<link rel="stylesheet" href="style.css">
+</head>
+<body class="ik-demo">
+<main class="ik-demo__stage">
+<!-- ik:start -->
+<section class="ik-link-back-button-pair-code" aria-labelledby="ik-lbb-title" data-ik-href="#" data-ik-name="Pocket Planetarium" data-ik-file="pocket-planetarium">
+  <h2 class="ik-link-back-button-pair-code__title" id="ik-lbb-title">&#9734; Link back to me! &#9734;</h2>
+  <p class="ik-link-back-button-pair-code__intro">If you liked stargazing with me, pop one of these on your page. Pick a button and the code below changes to match:</p>
+  <div class="ik-link-back-button-pair-code__table" role="radiogroup" aria-label="Choose a button">
+    <label class="ik-link-back-button-pair-code__cell">
+      <input class="ik-link-back-button-pair-code__pick" type="radio" name="ik-lbb-pick" value="still" checked>
+      <span class="ik-link-back-button-pair-code__btn ik-link-back-button-pair-code__btn--still" aria-hidden="true">
+        <span class="ik-link-back-button-pair-code__planet"></span>
+        <span class="ik-link-back-button-pair-code__btn-text">POCKET<br>PLANETARIUM</span>
+      </span>
+      <span class="ik-link-back-button-pair-code__cap">the still one</span>
+    </label>
+    <label class="ik-link-back-button-pair-code__cell">
+      <input class="ik-link-back-button-pair-code__pick" type="radio" name="ik-lbb-pick" value="twinkle">
+      <span class="ik-link-back-button-pair-code__btn ik-link-back-button-pair-code__btn--twinkle" aria-hidden="true">
+        <span class="ik-link-back-button-pair-code__stars"></span>
+        <span class="ik-link-back-button-pair-code__btn-text">come<br>stargaze!</span>
+      </span>
+      <span class="ik-link-back-button-pair-code__cap">the twinkly one</span>
+    </label>
+  </div>
+  <p class="ik-link-back-button-pair-code__credit">buttons drawn by <a href="#">Juniper</a>, with a shaky mouse and a lot of tea</p>
+  <label class="ik-link-back-button-pair-code__code-label" for="ik-lbb-code">your code:</label>
+  <textarea class="ik-link-back-button-pair-code__code" id="ik-lbb-code" rows="3" readonly></textarea>
+  <div class="ik-link-back-button-pair-code__actions">
+    <button class="ik-link-back-button-pair-code__copy" type="button">copy code</button>
+    <span class="ik-link-back-button-pair-code__status" role="status"></span>
+  </div>
+  <p class="ik-link-back-button-pair-code__note">please save the picture to your own site instead of hotlinking it. thank u!!</p>
+</section>
+<!-- ik:end -->
+</main>
+<script src="script.js"></script>
+</body>
+</html>

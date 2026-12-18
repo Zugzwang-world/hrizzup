@@ -1,0 +1,13 @@
+{
+  "site": "spotties.neocities.org",
+  "url": "https://spotties.neocities.org",
+  "title": "",
+  "fetched": ["https://spotties.neocities.org"],
+  "summary": "Not observed: our single allowed fetch of the home page failed with a client error at the site, so nothing of its content, layout, colours or fonts was retrieved. No details below are claimed about the real page.",
+  "aesthetics": [],
+  "palette": [],
+  "fonts": [],
+  "layout": "Unknown: the page could not be fetched.",
+  "elements": [],
+  "notable": "Fetch failed (client error), so this entry is empty on purpose. The template built for it (templates/polka-dot-sidebar-home) takes only the site's name as a cue for a polka-dot theme; its structure is our own choice, not an observation. Re-fetch the page to fill this entry."
+}

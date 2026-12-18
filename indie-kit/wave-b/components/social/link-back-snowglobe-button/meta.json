@@ -1,0 +1,31 @@
+{
+  "id": "social/link-back-snowglobe-button",
+  "name": "Link-back button with snow globe and copy code",
+  "category": "social",
+  "pattern": "link-back-button-code",
+  "summary": "Animated 88x31 snow-globe site button with its HTML code, a button or text-link choice and a copy-to-clipboard control.",
+  "tags": ["linkback", "88x31", "button", "clipboard", "code", "winter"],
+  "aesthetics": ["web1", "handmade", "pixel"],
+  "provenance": "observed",
+  "sources": [
+    {"site": "teppyslayouts.neocities.org", "url": "https://teppyslayouts.neocities.org", "note": "Seen at the bottom of the home page: a small animated site button with its link-back code and a copy-to-clipboard control."}
+  ],
+  "tokens": {
+    "--ik-card-bg": "card background",
+    "--ik-card-ink": "card text colour",
+    "--ik-border": "hard borders and bevel shadow",
+    "--ik-accent": "title, copy button and card shadow",
+    "--ik-btn-a": "top half of the 88x31 button",
+    "--ik-btn-b": "bottom half of the button and globe base",
+    "--ik-btn-ink": "button text and snow",
+    "--ik-glass": "globe glass and bevel highlight",
+    "--ik-code-bg": "code box background",
+    "--ik-font": "body font",
+    "--ik-font-mono": "button, code and label font",
+    "--ik-snow-speed": "how long the snow takes to settle"
+  },
+  "slots": ["title", "intro line", "button text", "image button code (data-ik-code-button)", "text link code (data-ik-code-text)"],
+  "js": true,
+  "motion": "css",
+  "a11y": "Real radio buttons switch the code, the copy button announces its result in a polite live region, focus is a dashed outline, and reduced motion stops the snow."
+}

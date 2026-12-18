@@ -1,0 +1,19 @@
+{
+  "site": "mishamallow.neocities.org",
+  "url": "https://mishamallow.neocities.org",
+  "title": "",
+  "fetched": ["https://mishamallow.neocities.org"],
+  "summary": "An entrance-style home page for a cat-themed personal site: a floating character picture, a logo picture and a short content note saying it is best on desktop, needs JavaScript and holds cheeky themes and cat humour.",
+  "aesthetics": ["handmade", "kawaii"],
+  "palette": [],
+  "fonts": [],
+  "layout": "A short splash-style gate: a floating picture and a logo stacked above a content note, which appears twice in the page text (probably one copy for another screen size or a no-script state). Widths and columns were not visible.",
+  "elements": [
+    {"pattern": "float-bob", "category": "motion", "where": "top of the page", "desc": "A character picture named as a floater, presumably drifting above the rest of the page."},
+    {"pattern": "new:logo-wordmark", "category": "decorations", "where": "top, under the floater", "desc": "The site's name shown as a logo picture rather than plain text."},
+    {"pattern": "notice-warning-boxes", "category": "content", "where": "below the logo", "desc": "A content note warning visitors that the site uses JavaScript and may contain suggestive themes and cat-related jokes."},
+    {"pattern": "badge-best-viewed", "category": "decorations", "where": "inside the content note", "desc": "A best-viewed-on-desktop line in the spirit of old best-viewed-in badges."},
+    {"pattern": "splash-enter-page", "category": "layouts", "where": "whole page", "desc": "The page works as an entrance gate: picture, logo and warnings before the rest of the site."}
+  ],
+  "notable": "The single fetch returned only a text fragment (two picture names and the content note, repeated), with no CSS, so palette and fonts are left empty rather than guessed; the aesthetics are a tone read from the playful, cheeky note and the cat theme. No title was visible."
+}

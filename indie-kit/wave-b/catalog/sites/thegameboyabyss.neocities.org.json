@@ -1,0 +1,24 @@
+{
+  "site": "thegameboyabyss.neocities.org",
+  "url": "https://thegameboyabyss.neocities.org",
+  "title": "The Game Boy Abyss!",
+  "fetched": ["https://thegameboyabyss.neocities.org"],
+  "summary": "A hand-coded review archive for one handheld console's library: banner art, a plain text nav row, a wall of link buttons, a welcome heading, three highlighted posts, a feed badge, a dated update list and a long FAQ-style about section. Only the page text could be read; colours and fonts were not visible.",
+  "aesthetics": ["handmade", "web1", "2000s", "pixel"],
+  "palette": [],
+  "fonts": [],
+  "layout": "A single centred column read top to bottom: banner image, navigation, button strip, heading and intro, highlights, updates, divider, then question-and-answer sections (side columns and widths could not be confirmed from the text-only fetch).",
+  "elements": [
+    {"pattern": "new:header-image-banner", "category": "decorations", "where": "very top of the column", "desc": "A wide picture banner with the console theme that stands in for a masthead."},
+    {"pattern": "navbar-button-row", "category": "navigation", "where": "under the banner", "desc": "A plain row of text links (home, master list, A to Z of games, elsewhere, about), printed twice with a small wording change."},
+    {"pattern": "new:welcome-strapline", "category": "content", "where": "under the navigation", "desc": "One short line greeting the visitor."},
+    {"pattern": "button-wall-88x31", "category": "social", "where": "under the welcome line", "desc": "A long strip of small link-exchange badges pointing to friends' sites, a few repeated."},
+    {"pattern": "about-me-card", "category": "content", "where": "main column, after the badges", "desc": "The big site heading with an introductory paragraph and a small animated download-style picture beneath it."},
+    {"pattern": "new:featured-post-links", "category": "content", "where": "below the intro", "desc": "Three highlighted links: the newest review, a year-in-review post and a review of a fan-made game hack."},
+    {"pattern": "follow-feed-buttons", "category": "social", "where": "below the highlights", "desc": "A small feed icon with a one-word label that links to the site's feed."},
+    {"pattern": "changelog-update-log", "category": "content", "where": "middle of the column", "desc": "Recent updates: seven entries, each a bold date and a one-line linked blurb, ending in an italic link to older updates."},
+    {"pattern": "divider-pixel-set", "category": "decorations", "where": "after the updates", "desc": "A small retro animated image used as a section separator."},
+    {"pattern": "faq-block", "category": "content", "where": "lower half of the page", "desc": "Bold questions with paragraph answers: what the site is, the reviewer's rules and limits, a disclaimer and a note about the view counter."}
+  ],
+  "notable": "Single-subject review archive with a self-deprecating voice; the navigation appears twice, a leftover editor address sits on its own line, and several old animated pictures give it an early-2000s homepage feel."
+}

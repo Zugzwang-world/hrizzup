@@ -1,0 +1,29 @@
+{
+  "id": "social/world-time-population-panel",
+  "name": "World time and population panel",
+  "category": "social",
+  "pattern": "world-clock-widget",
+  "summary": "A pet world's status plaque: an analog clock in the world's own time zone, a digital readout, a slowly growing population and a shop note.",
+  "tags": ["clock", "time-zone", "population", "status", "virtual-pet", "widget"],
+  "aesthetics": ["2000s", "handmade", "nature"],
+  "provenance": "observed",
+  "sources": [{"site": "jellyworld.neocities.org", "url": "https://jellyworld.neocities.org", "note": "A pet-world portal showing a clock in its own standard time next to a world population label."}],
+  "tokens": {
+    "--ik-panel": "plaque background",
+    "--ik-ink": "outlines, shadow and text",
+    "--ik-moss": "title pill, clock ticks and display rims",
+    "--ik-face": "clock face",
+    "--ik-hand": "hour and minute hands",
+    "--ik-second": "second hand and centre pin",
+    "--ik-led": "digital readout digits",
+    "--ik-led-bg": "digital readout background",
+    "--ik-font-head": "title and label font",
+    "--ik-font-mono": "digital readout font",
+    "--ik-radius": "plaque corner rounding",
+    "--ik-border": "outline thickness"
+  },
+  "slots": ["title", "time zone name (dt)", "data-ik-offset hours from UTC", "data-ik-population start count", "third stat line"],
+  "js": true,
+  "motion": "none",
+  "a11y": "The clock face is a labelled picture and the readouts are plain text in a description list, not announced every second; reduced motion hides the second hand."
+}

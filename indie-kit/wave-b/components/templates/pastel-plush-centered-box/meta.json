@@ -1,0 +1,39 @@
+{
+  "id": "templates/pastel-plush-centered-box",
+  "name": "Pastel plush centred-box home page",
+  "category": "templates",
+  "pattern": "home-page-template",
+  "summary": "A pastel artist's cosy home page in one stitched box on gingham: cloud banner, pill nav, lamb greeter, about, status, updates, plush shelf, rules.",
+  "tags": ["homepage", "pastel", "cute", "artist", "plush", "template"],
+  "aesthetics": ["kawaii", "handmade"],
+  "provenance": "observed",
+  "sources": [{"site": "strawbunimilk.neocities.org", "url": "https://strawbunimilk.neocities.org", "note": "Borrows the cosy play-space mood of a pastel artist's page: a chatty welcome, an about note on making soft comforting art, a do-not-take-my-art notice and a best-on-desktop footer line."}],
+  "tokens": {
+    "--ik-paper": "main box, bubbles and wool colour",
+    "--ik-pink": "page gingham, greeting box and first pill colour",
+    "--ik-pink-deep": "borders, stitching, ears and blush",
+    "--ik-mint": "updates box, scarf and second pill colour",
+    "--ik-sky": "banner top, status box and cloud pup",
+    "--ik-lilac": "banner bottom, shelf box and third pill colour",
+    "--ik-ink": "main text, eyes and focus ring",
+    "--ik-ink-soft": "secondary text, shelf plank and plush outlines",
+    "--ik-font-head": "rounded handwritten font for titles, pills and badges",
+    "--ik-font-body": "body text font",
+    "--ik-radius": "box corner rounding",
+    "--ik-speed": "hover lift speed"
+  },
+  "slots": [
+    "banner: kicker, site name and tagline",
+    "nav: pill links",
+    "greeting: welcome heading, mascot and speech bubble, squish counter",
+    "about: artist intro paragraphs and fact chips",
+    "status: right-now list",
+    "updates: dated scrolling log",
+    "shelf: four plush buttons with notes",
+    "rules: house rules list",
+    "footer: copyright line and badges"
+  ],
+  "js": true,
+  "motion": "css",
+  "a11y": "Nav, mascot and plushies are real links and buttons with visible focus; the squish count and plush notes are announced politely; reduced motion stops the floating and squish animations."
+}

@@ -1,0 +1,13 @@
+{
+  "site": "seaslug.party",
+  "url": "https://seaslug.party",
+  "title": "",
+  "fetched": ["https://seaslug.party"],
+  "summary": "Not seen: the single fetch of the home page failed at the site (client error) and returned nothing, so its layout, colours, fonts and content are unknown. Only the domain name, suggesting a sea-slug party theme, is known.",
+  "aesthetics": [],
+  "palette": [],
+  "fonts": [],
+  "layout": "Unknown: the home page could not be fetched.",
+  "elements": [],
+  "notable": "Fetch failed, so nothing was observed. The template built for this entry (templates/reef-party-two-column) takes only its theme from the domain name; its two-column layout and sections are a common indie-web arrangement, not taken from the site. Worth re-fetching later to replace this note with a real survey."
+}

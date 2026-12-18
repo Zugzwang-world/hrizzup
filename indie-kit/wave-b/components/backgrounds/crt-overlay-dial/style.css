@@ -1,0 +1,133 @@
+/* Demo backdrop: a dim desk under the monitor */
+.ik-demo {
+  margin: 0;
+  background: #121015;
+}
+.ik-demo__stage {
+  min-height: 100vh;
+  box-sizing: border-box;
+  display: grid;
+  place-items: center;
+  padding: clamp(10px, 4vw, 40px);
+  background:
+    radial-gradient(circle at 50% 30%, #2b2433, transparent 70%),
+    repeating-linear-gradient(45deg, #17141b 0 6px, #1b1720 6px 12px);
+}
+
+.ik-crt-overlay-dial {
+  --ik-bezel: #3a3330;
+  --ik-screen: #10201c;
+  --ik-ink: #c8f0dc;
+  --ik-accent: #e8a85c;
+  --ik-line-gap: 3px;
+  --ik-strength: 0.55;
+  --ik-vignette: rgba(0, 0, 0, 0.55);
+  --ik-glow: rgba(120, 255, 200, 0.18);
+  --ik-font: "Courier New", Courier, monospace;
+  --ik-roll-speed: 9s;
+  --ik-label: #f1e4cf;
+  box-sizing: border-box;
+  width: min(100%, 34rem);
+  padding: clamp(10px, 3vw, 22px);
+  background: linear-gradient(180deg, #4a423e, var(--ik-bezel));
+  border: 2px solid #000;
+  border-radius: 18px;
+  box-shadow: inset 0 2px 0 rgba(255, 255, 255, 0.12), 0 10px 0 #0b090c;
+  font-family: var(--ik-font);
+  color: var(--ik-ink);
+}
+.ik-crt-overlay-dial *,
+.ik-crt-overlay-dial *::before,
+.ik-crt-overlay-dial *::after { box-sizing: border-box; }
+
+.ik-crt-overlay-dial__screen {
+  position: relative;
+  overflow: hidden;
+  border-radius: 14px / 18px;
+  background: radial-gradient(ellipse at center, #173029, var(--ik-screen));
+  border: 3px solid #000;
+  box-shadow: inset 0 0 30px var(--ik-glow);
+}
+.ik-crt-overlay-dial__content {
+  padding: clamp(12px, 4vw, 26px);
+  text-shadow: 0 0 6px var(--ik-glow);
+  line-height: 1.6;
+}
+.ik-crt-overlay-dial__heading {
+  margin: 0 0 8px;
+  font-size: 1.05rem;
+  font-weight: normal;
+  color: var(--ik-accent);
+  letter-spacing: 0.08em;
+}
+.ik-crt-overlay-dial__content p { margin: 0 0 10px; }
+.ik-crt-overlay-dial__aside { font-size: 0.85rem; opacity: 0.9; }
+
+/* The overlay itself: lines plus vignette, strength set by one token */
+.ik-crt-overlay-dial__screen::after {
+  content: "";
+  position: absolute;
+  inset: 0;
+  pointer-events: none;
+  opacity: var(--ik-strength);
+  background:
+    repeating-linear-gradient(180deg, rgba(0, 0, 0, 0.6) 0 1px, transparent 1px var(--ik-line-gap)),
+    repeating-linear-gradient(90deg, rgba(255, 0, 60, 0.05) 0 1px, rgba(0, 255, 120, 0.05) 1px 2px, rgba(0, 90, 255, 0.05) 2px 3px),
+    radial-gradient(ellipse at center, transparent 55%, var(--ik-vignette));
+}
+.ik-crt-overlay-dial__roll {
+  position: absolute;
+  left: 0;
+  right: 0;
+  top: -30%;
+  height: 30%;
+  pointer-events: none;
+  background: linear-gradient(180deg, transparent, rgba(255, 255, 255, 0.05), transparent);
+  opacity: var(--ik-strength);
+  animation: ik-crt-overlay-dial-roll var(--ik-roll-speed) linear infinite;
+}
+.ik-crt-overlay-dial--off .ik-crt-overlay-dial__screen::after,
+.ik-crt-overlay-dial--off .ik-crt-overlay-dial__roll { display: none; }
+.ik-crt-overlay-dial--off .ik-crt-overlay-dial__content { text-shadow: none; }
+
+.ik-crt-overlay-dial__controls {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: 8px 14px;
+  margin-top: 12px;
+  font-size: 0.85rem;
+  color: var(--ik-label);
+}
+.ik-crt-overlay-dial__power {
+  font: 0.85rem var(--ik-font);
+  color: var(--ik-screen);
+  background: var(--ik-accent);
+  border: 2px outset var(--ik-accent);
+  padding: 4px 12px;
+  cursor: pointer;
+}
+.ik-crt-overlay-dial__power[aria-pressed="false"] { background: #a89a8e; border-color: #a89a8e; }
+.ik-crt-overlay-dial__power:active { border-style: inset; }
+.ik-crt-overlay-dial__dial {
+  display: flex;
+  align-items: center;
+  gap: 8px;
+  flex: 1 1 10rem;
+}
+.ik-crt-overlay-dial__dial input { flex: 1 1 auto; min-width: 0; accent-color: var(--ik-accent); }
+.ik-crt-overlay-dial__value { min-width: 3.5em; text-align: right; }
+.ik-crt-overlay-dial__power:focus-visible,
+.ik-crt-overlay-dial__dial input:focus-visible {
+  outline: 2px solid var(--ik-accent);
+  outline-offset: 2px;
+}
+
+@keyframes ik-crt-overlay-dial-roll {
+  from { transform: translateY(0); }
+  to { transform: translateY(460%); }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .ik-crt-overlay-dial__roll { animation: none; display: none; }
+}

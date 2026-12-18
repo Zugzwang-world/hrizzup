@@ -1,0 +1,256 @@
+/* Demo backdrop: a plain, slightly warm browser page */
+.ik-demo {
+  margin: 0;
+  background: #fbfaf6;
+}
+
+.ik-demo__stage {
+  min-height: 100vh;
+  box-sizing: border-box;
+  padding: clamp(0.5rem, 3vw, 1.5rem) 0;
+}
+
+/* The page shell */
+.ik-bare-logo-gate-splash {
+  --ik-paper: #fbfaf6;
+  --ik-ink: #151515;
+  --ik-muted: #555048;
+  --ik-link: #1b2fc4;
+  --ik-alert: #9a1010;
+  --ik-rule: #b9b3a6;
+  --ik-case: #e9dfc8;
+  --ik-case-line: #2a2622;
+  --ik-screen-off: #24332b;
+  --ik-glow: #b7f7a0;
+  --ik-font: "Times New Roman", Times, serif;
+  --ik-mono: "Courier New", Courier, monospace;
+  --ik-boot-time: 0.9s;
+
+  box-sizing: border-box;
+  max-width: 44rem;
+  margin: 0 auto;
+  padding: clamp(0.75rem, 3vw, 1.75rem) clamp(1rem, 5vw, 2.5rem) clamp(1.25rem, 4vw, 2.5rem);
+  background: var(--ik-paper);
+  color: var(--ik-ink);
+  font-family: var(--ik-font);
+  font-size: clamp(1rem, 0.95rem + 0.3vw, 1.125rem);
+  line-height: 1.45;
+  text-align: center;
+  overflow-wrap: break-word;
+}
+
+.ik-bare-logo-gate-splash *,
+.ik-bare-logo-gate-splash *::before,
+.ik-bare-logo-gate-splash *::after {
+  box-sizing: border-box;
+}
+
+/* 1. Tagline (doubles as the tab title) */
+.ik-bare-logo-gate-splash__tagline {
+  margin: 0 0 0.25rem;
+  font-family: var(--ik-mono);
+  font-size: 0.8em;
+  color: var(--ik-muted);
+  letter-spacing: 0.04em;
+}
+
+.ik-bare-logo-gate-splash__tagline::before { content: "\2039  "; }
+.ik-bare-logo-gate-splash__tagline::after { content: "  \203A"; }
+
+/* 2. Logo: the only way in */
+.ik-bare-logo-gate-splash__logo {
+  display: inline-block;
+  width: min(14rem, 68vw);
+  padding: 0.25rem;
+  border: 2px dotted transparent;
+  color: var(--ik-link);
+  transition: transform calc(var(--ik-boot-time) / 4) ease;
+}
+
+.ik-bare-logo-gate-splash__logo:hover { transform: translateY(-3px) rotate(-1.5deg); }
+
+.ik-bare-logo-gate-splash__logo:focus-visible {
+  outline: none;
+  border-color: var(--ik-link);
+}
+
+.ik-bare-logo-gate-splash__art {
+  display: block;
+  width: 100%;
+  height: auto;
+}
+
+.ik-bare-logo-gate-splash__outline,
+.ik-bare-logo-gate-splash__bezel {
+  fill: var(--ik-case);
+  stroke: var(--ik-case-line);
+  stroke-width: 3;
+  stroke-linejoin: round;
+}
+
+.ik-bare-logo-gate-splash__bezel { fill: var(--ik-paper); }
+
+.ik-bare-logo-gate-splash__handle {
+  fill: none;
+  stroke: var(--ik-case-line);
+  stroke-width: 7;
+  stroke-linecap: round;
+}
+
+.ik-bare-logo-gate-splash__screen {
+  fill: var(--ik-screen-off);
+  transition: fill var(--ik-boot-time) ease;
+}
+
+.ik-bare-logo-gate-splash__scan {
+  stroke: var(--ik-ink);
+  stroke-width: 1;
+  opacity: 0.18;
+}
+
+.ik-bare-logo-gate-splash__face {
+  font-family: var(--ik-mono);
+  font-size: 17px;
+  font-weight: bold;
+  fill: var(--ik-glow);
+}
+
+.ik-bare-logo-gate-splash__face--on { opacity: 0; }
+
+.ik-bare-logo-gate-splash__slot { fill: var(--ik-case-line); }
+
+.ik-bare-logo-gate-splash__led {
+  fill: var(--ik-screen-off);
+  stroke: var(--ik-case-line);
+  stroke-width: 2;
+}
+
+.ik-bare-logo-gate-splash__word {
+  font-family: var(--ik-mono);
+  font-size: 19px;
+  font-weight: bold;
+  letter-spacing: 3px;
+  fill: var(--ik-ink);
+}
+
+.ik-bare-logo-gate-splash__steam {
+  fill: none;
+  stroke: var(--ik-muted);
+  stroke-width: 3;
+  stroke-linecap: round;
+  opacity: 0;
+}
+
+/* Switched-on state */
+.ik-bare-logo-gate-splash--on .ik-bare-logo-gate-splash__screen { fill: var(--ik-glow); }
+.ik-bare-logo-gate-splash--on .ik-bare-logo-gate-splash__face { fill: var(--ik-screen-off); }
+.ik-bare-logo-gate-splash--on .ik-bare-logo-gate-splash__face--off { opacity: 0; }
+.ik-bare-logo-gate-splash--on .ik-bare-logo-gate-splash__face--on { opacity: 1; }
+.ik-bare-logo-gate-splash--on .ik-bare-logo-gate-splash__led { fill: var(--ik-alert); }
+
+.ik-bare-logo-gate-splash--on .ik-bare-logo-gate-splash__steam {
+  animation: ik-bare-logo-gate-splash-steam calc(var(--ik-boot-time) * 3) ease-in-out infinite;
+}
+
+@keyframes ik-bare-logo-gate-splash-steam {
+  0% { opacity: 0; transform: translateY(6px); }
+  40% { opacity: 0.85; }
+  100% { opacity: 0; transform: translateY(-8px); }
+}
+
+/* 3. Welcome heading */
+.ik-bare-logo-gate-splash__welcome {
+  margin: 0.4rem 0 0.6rem;
+  font-size: clamp(1.45rem, 1.1rem + 1.8vw, 2.1rem);
+  line-height: 1.15;
+  font-weight: bold;
+}
+
+/* 4. Notice heading (small, like an h3) */
+.ik-bare-logo-gate-splash__notice {
+  display: inline-block;
+  margin: 0.2rem 0 0.25rem;
+  padding: 0 0.4rem 0.1rem;
+  font-size: 1.05em;
+  font-weight: bold;
+  border-bottom: 3px double var(--ik-rule);
+}
+
+/* 5. Instruction line */
+.ik-bare-logo-gate-splash__instruction {
+  margin: 0.35rem 0 0.6rem;
+  font-style: italic;
+}
+
+.ik-bare-logo-gate-splash__instruction::before {
+  content: "\261D  ";
+  font-style: normal;
+}
+
+/* 6. Rules list: advisory and best-viewed note */
+.ik-bare-logo-gate-splash__rules {
+  max-width: 34rem;
+  margin: 0 auto;
+  padding: 0 0 0 1.3rem;
+  text-align: left;
+}
+
+.ik-bare-logo-gate-splash__rules > li { margin: 0 0 0.45rem; }
+
+.ik-bare-logo-gate-splash__advisory strong {
+  color: var(--ik-alert);
+  text-decoration: underline wavy var(--ik-alert);
+  text-underline-offset: 3px;
+}
+
+.ik-bare-logo-gate-splash__viewing { color: var(--ik-ink); }
+
+/* 7. Inside panel, shown after switching on */
+.ik-bare-logo-gate-splash__entered {
+  max-width: 34rem;
+  margin: 0.9rem auto 0;
+  padding: 0.7rem 0.9rem 0.85rem;
+  border: 2px dashed var(--ik-rule);
+  font-family: var(--ik-mono);
+  font-size: 0.85em;
+}
+
+.ik-bare-logo-gate-splash__entered[hidden] { display: none; }
+
+.ik-bare-logo-gate-splash__entered-title {
+  margin: 0 0 0.3rem;
+  font-size: 1.15em;
+  color: var(--ik-ink);
+}
+
+.ik-bare-logo-gate-splash__entered-title:focus { outline: none; }
+
+.ik-bare-logo-gate-splash__entered-text { margin: 0 0 0.6rem; }
+
+.ik-bare-logo-gate-splash__count { font-weight: bold; color: var(--ik-alert); }
+
+.ik-bare-logo-gate-splash__off {
+  padding: 0.3rem 0.8rem;
+  border: 2px outset var(--ik-case);
+  background: var(--ik-case);
+  color: var(--ik-ink);
+  font: inherit;
+  cursor: pointer;
+}
+
+.ik-bare-logo-gate-splash__off:active { border-style: inset; }
+
+.ik-bare-logo-gate-splash__off:focus-visible {
+  outline: 2px dotted var(--ik-link);
+  outline-offset: 2px;
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .ik-bare-logo-gate-splash__logo,
+  .ik-bare-logo-gate-splash__screen { transition: none; }
+  .ik-bare-logo-gate-splash__logo:hover { transform: none; }
+  .ik-bare-logo-gate-splash--on .ik-bare-logo-gate-splash__steam {
+    animation: none;
+    opacity: 0.6;
+  }
+}

@@ -1,0 +1,23 @@
+{
+  "site": "dollarchive.neocities.org",
+  "url": "https://dollarchive.neocities.org",
+  "title": "The Doll Archive",
+  "fetched": ["https://dollarchive.neocities.org"],
+  "summary": "A pixel artist's home page for a collection of handmade pixel dolls and creatures: a title, a row of links to the site's sections, an update note, a featured album pick with a short review, a currently-reading line, a list of side projects, a link-back invitation and a footer. Only the page text could be read; colours and fonts were not visible.",
+  "aesthetics": ["pixel", "handmade", "gothic"],
+  "palette": [],
+  "fonts": [],
+  "layout": "Probably one centred column: title at the top, a horizontal row of section links, then stacked boxes running down the page to a small footer (widths, sidebars and background could not be confirmed from the text-only fetch).",
+  "elements": [
+    {"pattern": "pixel-bitmap-heading", "category": "text-effects", "where": "top", "desc": "The site's name as the page heading."},
+    {"pattern": "navbar-button-row", "category": "navigation", "where": "under the title", "desc": "A single row of links to the about page, the site rules, a creature bestiary, a compendium, an archive, an adoption page and a links page."},
+    {"pattern": "notice-warning-boxes", "category": "content", "where": "top of the main column, under an Updates heading", "desc": "A short welcome note with a tip that blurry pixel art means the browser zoom is off, and a request for feedback on the new phone layout."},
+    {"pattern": "review-card-stars", "category": "content", "where": "main column", "desc": "A dated featured music pick: a pixel-art album cover with a caption naming the album and artist, followed by a paragraph-long personal review."},
+    {"pattern": "currently-widget", "category": "social", "where": "main column", "desc": "A one-line currently-reading box naming a novel and its translator."},
+    {"pattern": "link-directory-categorized", "category": "content", "where": "main column", "desc": "A bulleted list of eight side projects with whimsical names (a cabinet of curiosities, fairytale picture frames, a hellmouth page)."},
+    {"pattern": "link-back-button-code", "category": "social", "where": "lower main column", "desc": "A short 'link me?' invitation for visitors who want to link back to the site."},
+    {"pattern": "collection-shelf", "category": "content", "where": "lower main column", "desc": "A 'Follies' section heading for odd extras; its contents were not visible in the fetch."},
+    {"pattern": "footer-link-bar", "category": "navigation", "where": "bottom", "desc": "Two small footer links back to the links page and the about page."}
+  ],
+  "notable": "The whole site is built around the owner's own pixel art (dolls, creatures, adoptables), with a crafty fairytale and cabinet-of-curiosities mood, and it openly asks visitors for phone-layout feedback."
+}

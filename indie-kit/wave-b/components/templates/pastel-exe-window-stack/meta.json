@@ -1,0 +1,31 @@
+{
+  "id": "templates/pastel-exe-window-stack",
+  "name": "Pastel .exe window-stack home page",
+  "category": "templates",
+  "pattern": "home-page-template",
+  "summary": "A laptop ghost's pastel home page: striped banner, then file-named windows for cam, profile, old accounts, diary with night mode and buttons.",
+  "tags": ["homepage", "template", "webcam", "night-mode", "88x31", "pastel", "windows"],
+  "aesthetics": ["kawaii", "os-retro", "y2k"],
+  "provenance": "observed",
+  "sources": [{"site": "uraincandy.neocities.org", "url": "https://uraincandy.neocities.org", "note": "Borrows the structure and mood: boxes titled like .exe and .txt files, running from banner and webcam through an about box, a list of abandoned social accounts and a main text box with a dark-theme switch, down to a footer of site buttons and an emoticon goodbye."}],
+  "tokens": {
+    "--ik-page": "page background and checker base",
+    "--ik-panel": "window face",
+    "--ik-ink": "main text",
+    "--ik-muted": "labels, notes and credits",
+    "--ik-pink": "title bars, chips, stars and accents",
+    "--ik-lilac": "title bar fade, ghost and buttons",
+    "--ik-sky": "banner stripes, halo, cam clock and buttons",
+    "--ik-border": "outlines, hard shadows and the cam room",
+    "--ik-bar-ink": "text on pink, lilac and sky",
+    "--ik-font-ui": "title bars, buttons and labels",
+    "--ik-font-text": "body text",
+    "--ik-font-display": "banner title and diary heading",
+    "--ik-radius": "window corner rounding",
+    "--ik-speed": "hover and theme transition speed"
+  },
+  "slots": ["banner: kicker, site name, tagline, chips", "cam: scene, status lines, wave and say-hi buttons, volume", "profile: handle, facts list, quote", "socials: old accounts list and note", "diary: heading, night-mode switch, welcome text, archive notice, credits", "buttons: 88x31 wall and text links", "signoff: goodbye emoticon", "start theme (data-ik-theme day or night)"],
+  "js": true,
+  "motion": "css",
+  "a11y": "Real buttons, a labelled volume slider and links with dashed focus; cam status is announced politely; sound plays only on click; reduced motion stops the float, blink and wave and shows the clock without seconds."
+}

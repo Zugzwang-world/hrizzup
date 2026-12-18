@@ -1,0 +1,34 @@
+{
+  "id": "decorations/visits-milestone-starburst",
+  "name": "Visits milestone starburst",
+  "category": "decorations",
+  "pattern": "views-milestone-badge",
+  "summary": "A big starburst sticker with ribbon tails and spinning rays that celebrates a visit milestone, with a thank-you card and the date.",
+  "tags": ["milestone", "visits", "badge", "celebration", "starburst", "sticker"],
+  "aesthetics": ["web1", "maximalist", "arcade"],
+  "provenance": "observed",
+  "sources": [
+    {
+      "site": "wackyworkbench.neocities.org",
+      "url": "https://wackyworkbench.neocities.org",
+      "note": "Near the top of the home page sits a graphic celebrating a large page-view milestone, captioned with the date it was reached."
+    }
+  ],
+  "tokens": {
+    "--ik-burst": "starburst fill",
+    "--ik-burst-edge": "hard shadow and caption border",
+    "--ik-ray": "spinning ray colour",
+    "--ik-ribbon": "ribbon tails and caption shadow",
+    "--ik-ink": "number, outlines and date tag",
+    "--ik-caption-bg": "thank-you card background",
+    "--ik-caption-ink": "thank-you card text",
+    "--ik-font-head": "number and headline font",
+    "--ik-font": "unit, caption and date font",
+    "--ik-size": "size of the badge",
+    "--ik-spin-speed": "one full turn of the rays"
+  },
+  "slots": ["milestone number", "unit line", "headline", "thank-you text", "date reached"],
+  "js": false,
+  "motion": "css",
+  "a11y": "Plain text inside a figure with a caption, so screen readers read the number and the thanks; the rays are hidden; reduced motion stops the spin and the bob."
+}

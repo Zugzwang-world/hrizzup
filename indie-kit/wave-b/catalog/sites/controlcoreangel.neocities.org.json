@@ -1,0 +1,26 @@
+{
+  "site": "controlcoreangel.neocities.org",
+  "url": "https://controlcoreangel.neocities.org",
+  "title": "Control Core Angel",
+  "fetched": ["https://controlcoreangel.neocities.org"],
+  "summary": "A playful, handmade personal home page: a doubled title banner, a short welcome that points visitors to a Navigate control, link-back and social sections, info boxes for the owner's original creatures, a long self-description word list, a button wall and a footer, with a draggable desktop-style music player floating over everything. Note: the single fetch returned page text only, so palette, fonts and exact layout were not visible.",
+  "aesthetics": ["cyber", "y2k", "handmade"],
+  "palette": [],
+  "fonts": [],
+  "layout": "Fixed-width desktop-era page (its footer recommends a 1280x800 window) made of stacked content boxes, with a skinned music player floating above the page that visitors can drag out of the way. Column structure could not be confirmed from the text-only fetch.",
+  "elements": [
+    {"pattern": "new:doubled-title-banner", "category": "text-effects", "where": "top", "desc": "The site name shown twice in a row, as a banner heading and its echo."},
+    {"pattern": "webmaster-says-box", "category": "content", "where": "top, under the title", "desc": "A short, friendly welcome calling the site a small personal corner and asking visitors to report anything broken."},
+    {"pattern": "site-directory-details", "category": "navigation", "where": "welcome area", "desc": "A single Navigate control that visitors click to travel to the other pages."},
+    {"pattern": "link-back-button-code", "category": "social", "where": "upper section", "desc": "A 'link back to us' block, presumably a site button with code to copy."},
+    {"pattern": "contact-links-card", "category": "social", "where": "upper section", "desc": "A follow-me list of the owner's other profiles."},
+    {"pattern": "character-oc-sheet", "category": "content", "where": "middle", "desc": "An info box for one of the owner's invented creature species, listing personality, hobbies and favourite things."},
+    {"pattern": "adoptables-grid", "category": "social", "where": "middle", "desc": "A box for an adopted original creature with a credit line naming the archive it was adopted from."},
+    {"pattern": "new:identity-word-list", "category": "content", "where": "middle", "desc": "A 'hi, my name is / I am...' block followed by a long run of self-describing words."},
+    {"pattern": "about-me-card", "category": "content", "where": "lower middle", "desc": "A 'who are you?' heading that leads toward the visitor or about page."},
+    {"pattern": "button-wall-88x31", "category": "social", "where": "bottom", "desc": "A wall of small site buttons introduced with a joke caption about them going brrrr."},
+    {"pattern": "badge-best-viewed", "category": "decorations", "where": "footer", "desc": "Footer small print with a best-viewed browser and window-size note and a joke about dragging the player away."},
+    {"pattern": "player-skinned-compact", "category": "audio", "where": "floating over the page", "desc": "A draggable skinned desktop-style music player layered above the content."}
+  ],
+  "notable": "The floating, draggable music player that the owner jokes about being in the way, plus info boxes for their own original creatures and an adopted one, give the page a cosy creature-keeper personality on top of a classic boxed home page."
+}

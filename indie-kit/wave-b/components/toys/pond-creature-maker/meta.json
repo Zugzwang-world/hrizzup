@@ -1,0 +1,36 @@
+{
+  "id": "toys/pond-creature-maker",
+  "name": "Pond creature maker",
+  "category": "toys",
+  "pattern": "dress-up-doll",
+  "summary": "Make-your-own pet toy: pick a colour, a topper and a face for a round pond critter, name it and hatch it; your last one is remembered.",
+  "tags": ["pet", "creature", "maker", "dress-up", "adopt", "kawaii"],
+  "aesthetics": ["y2k", "glossy", "kawaii"],
+  "provenance": "observed",
+  "sources": [
+    {
+      "site": "knoxstation.neocities.org",
+      "url": "https://knoxstation.neocities.org",
+      "note": "The home page links to a make-your-own pet page and logs it as an update; this is our own creature-maker take on that idea."
+    }
+  ],
+  "tokens": {
+    "--ik-panel": "card background and highlights",
+    "--ik-ink": "text, outlines and eyes",
+    "--ik-water": "pond water",
+    "--ik-accent": "sprout leaves and hatch button",
+    "--ik-accent-ink": "text on the accent and stems",
+    "--ik-swatch-1": "first body colour",
+    "--ik-swatch-2": "second body colour (also the tongue)",
+    "--ik-swatch-3": "third body colour",
+    "--ik-swatch-4": "fourth body colour",
+    "--ik-creature": "current body colour, set from the chosen swatch",
+    "--ik-font": "font of the whole toy",
+    "--ik-radius": "card corner radius",
+    "--ik-hop-time": "length of the hatch hop"
+  },
+  "slots": ["title", "colour names", "topper names", "face names", "default name", "liked-things list (in script.js)"],
+  "js": true,
+  "motion": "css",
+  "a11y": "Plain radio groups with legends, a labelled text field and a real submit button; the result is announced politely; the picture has a label; reduced motion skips the hatch hop."
+}

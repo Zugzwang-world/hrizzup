@@ -1,0 +1,212 @@
+/* Demo backdrop: dark plum wall with small diamonds */
+.ik-demo {
+  margin: 0;
+  background-color: #1d1520;
+  background-image:
+    linear-gradient(45deg, #2a1f2d 25%, transparent 25%, transparent 75%, #2a1f2d 75%),
+    linear-gradient(45deg, #2a1f2d 25%, transparent 25%, transparent 75%, #2a1f2d 75%);
+  background-size: 16px 16px;
+  background-position: 0 0, 8px 8px;
+}
+.ik-demo__stage {
+  padding: clamp(0.5rem, 2vw, 1.25rem);
+}
+
+/* Component: a curio cabinet of arched niches, one pixel figurine in each */
+.ik-pixel-figurine-adopt-shelf {
+  --ik-paper: #f3e6cf;
+  --ik-ink: #2b1d24;
+  --ik-wine: #8c2f4b;
+  --ik-gold: #c8973a;
+  --ik-moss: #4d5e3a;
+  --ik-cloak: #3c3350;
+  --ik-niche: #2a1f2d;
+  --ik-wood: #5a3826;
+  --ik-font-head: Georgia, "Times New Roman", Times, serif;
+  --ik-font-mono: "Courier New", Courier, monospace;
+  --ik-speed: 180ms;
+
+  box-sizing: border-box;
+  width: min(100%, 54rem);
+  margin: 0 auto;
+  padding: clamp(0.7rem, 2vw, 1.1rem);
+  background: var(--ik-paper);
+  color: var(--ik-ink);
+  border: 3px solid var(--ik-ink);
+  box-shadow: inset 0 0 0 3px var(--ik-paper), inset 0 0 0 5px var(--ik-gold), 5px 5px 0 var(--ik-wine);
+  font-family: var(--ik-font-head);
+  line-height: 1.4;
+}
+.ik-pixel-figurine-adopt-shelf *,
+.ik-pixel-figurine-adopt-shelf *::before,
+.ik-pixel-figurine-adopt-shelf *::after {
+  box-sizing: border-box;
+}
+.ik-pixel-figurine-adopt-shelf__title {
+  margin: 0 0 0.3rem;
+  font-size: clamp(1.3rem, 4vw, 1.7rem);
+  font-weight: normal;
+  font-style: italic;
+  color: var(--ik-wine);
+  text-align: center;
+}
+.ik-pixel-figurine-adopt-shelf__title::before,
+.ik-pixel-figurine-adopt-shelf__title::after {
+  content: " \2726 ";
+  color: var(--ik-gold);
+  font-style: normal;
+}
+.ik-pixel-figurine-adopt-shelf__rules {
+  margin: 0 auto 0.8rem;
+  max-width: 40rem;
+  text-align: center;
+  font-size: 0.9rem;
+}
+
+/* The shelf: wooden cabinet with niches */
+.ik-pixel-figurine-adopt-shelf__shelf {
+  list-style: none;
+  margin: 0;
+  padding: 0.6rem;
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(min(100%, 7.5rem), 1fr));
+  gap: 0.6rem;
+  background: var(--ik-wood);
+  border: 3px solid var(--ik-ink);
+}
+.ik-pixel-figurine-adopt-shelf__card {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  gap: 0.25rem;
+  padding: 0.5rem 0.4rem 0.6rem;
+  background: var(--ik-paper);
+  border: 2px solid var(--ik-ink);
+  border-bottom-width: 6px;
+  text-align: center;
+}
+.ik-pixel-figurine-adopt-shelf__art {
+  width: min(100%, 5rem);
+  aspect-ratio: 10 / 12;
+  height: auto;
+  padding: 0.5rem 0.6rem 0.3rem;
+  background: var(--ik-niche);
+  border: 2px solid var(--ik-gold);
+  border-radius: 999px 999px 0 0;
+  image-rendering: pixelated;
+  image-rendering: crisp-edges;
+  transition: transform var(--ik-speed) steps(2);
+}
+.ik-pixel-figurine-adopt-shelf__card:hover .ik-pixel-figurine-adopt-shelf__art {
+  transform: translateY(-3px);
+}
+.ik-pixel-figurine-adopt-shelf__name {
+  margin: 0;
+  font-size: 0.95rem;
+  font-weight: bold;
+  color: var(--ik-wine);
+}
+.ik-pixel-figurine-adopt-shelf__trait {
+  margin: 0;
+  flex: 1 1 auto;
+  font-size: 0.8rem;
+}
+.ik-pixel-figurine-adopt-shelf__adopt,
+.ik-pixel-figurine-adopt-shelf__copy {
+  font-family: var(--ik-font-mono);
+  font-weight: bold;
+  font-size: 0.8rem;
+  color: var(--ik-paper);
+  background: var(--ik-wine);
+  border: 2px solid var(--ik-ink);
+  box-shadow: 2px 2px 0 var(--ik-gold);
+  padding: 0.25rem 0.55rem;
+  cursor: pointer;
+  transition: transform var(--ik-speed) ease, box-shadow var(--ik-speed) ease;
+}
+.ik-pixel-figurine-adopt-shelf__adopt:active,
+.ik-pixel-figurine-adopt-shelf__copy:active {
+  transform: translate(2px, 2px);
+  box-shadow: 0 0 0 var(--ik-gold);
+}
+.ik-pixel-figurine-adopt-shelf__adopt:focus-visible,
+.ik-pixel-figurine-adopt-shelf__copy:focus-visible,
+.ik-pixel-figurine-adopt-shelf__code:focus-visible {
+  outline: 3px dashed var(--ik-gold);
+  outline-offset: 2px;
+}
+.ik-pixel-figurine-adopt-shelf__copy:disabled {
+  cursor: not-allowed;
+  background: var(--ik-paper);
+  color: var(--ik-ink);
+  box-shadow: none;
+  border-style: dashed;
+}
+
+/* Chosen card */
+.ik-pixel-figurine-adopt-shelf__card--chosen {
+  background: var(--ik-gold);
+}
+.ik-pixel-figurine-adopt-shelf__card--chosen .ik-pixel-figurine-adopt-shelf__name,
+.ik-pixel-figurine-adopt-shelf__card--chosen .ik-pixel-figurine-adopt-shelf__trait {
+  color: var(--ik-ink);
+}
+.ik-pixel-figurine-adopt-shelf__card--chosen .ik-pixel-figurine-adopt-shelf__adopt {
+  background: var(--ik-moss);
+}
+.ik-pixel-figurine-adopt-shelf__card--chosen .ik-pixel-figurine-adopt-shelf__art {
+  animation: ik-pixel-figurine-adopt-shelf-hop 1.6s steps(4) infinite;
+}
+
+/* Code panel */
+.ik-pixel-figurine-adopt-shelf__panel {
+  margin-top: 0.8rem;
+  padding: 0.6rem 0.7rem;
+  border: 2px dashed var(--ik-moss);
+}
+.ik-pixel-figurine-adopt-shelf__chosen {
+  margin: 0 0 0.4rem;
+  font-style: italic;
+}
+.ik-pixel-figurine-adopt-shelf__label {
+  display: inline-block;
+  font-family: var(--ik-font-mono);
+  font-size: 0.75rem;
+  font-weight: bold;
+  text-transform: uppercase;
+  background: var(--ik-ink);
+  color: var(--ik-paper);
+  padding: 0.1rem 0.4rem;
+}
+.ik-pixel-figurine-adopt-shelf__code {
+  display: block;
+  width: 100%;
+  margin: 0.3rem 0 0.4rem;
+  resize: vertical;
+  font-family: var(--ik-font-mono);
+  font-size: 0.75rem;
+  color: var(--ik-ink);
+  background: var(--ik-paper);
+  border: 2px inset var(--ik-moss);
+  padding: 0.3rem;
+}
+
+@keyframes ik-pixel-figurine-adopt-shelf-hop {
+  0%, 100% { transform: translateY(0); }
+  50% { transform: translateY(-4px); }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .ik-pixel-figurine-adopt-shelf__art,
+  .ik-pixel-figurine-adopt-shelf__adopt,
+  .ik-pixel-figurine-adopt-shelf__copy {
+    transition: none;
+  }
+  .ik-pixel-figurine-adopt-shelf__card--chosen .ik-pixel-figurine-adopt-shelf__art {
+    animation: none;
+  }
+}
+.ik-pixel-figurine-adopt-shelf--still .ik-pixel-figurine-adopt-shelf__art {
+  animation: none;
+  transition: none;
+}

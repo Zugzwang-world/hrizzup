@@ -1,0 +1,31 @@
+{
+  "id": "content/pixel-frame-credit-plaque",
+  "name": "Pixel frame with credit plaque",
+  "category": "content",
+  "pattern": "art-credit-caption",
+  "summary": "A bevelled wooden frame around a pixel drawing, with a pinned museum placard that opens to show the artist's copyright and a copy-credit button.",
+  "tags": ["art", "credit", "copyright", "caption", "frame", "gallery"],
+  "aesthetics": ["pixel", "handmade", "stationery"],
+  "provenance": "observed",
+  "sources": [
+    {"site": "bedr00mz.neocities.org", "url": "https://bedr00mz.neocities.org", "note": "The front-page artwork carries a dated copyright credit naming the artist who drew it."}
+  ],
+  "tokens": {
+    "--ik-frame": "frame wood, main face",
+    "--ik-frame-light": "frame bevel catching the light",
+    "--ik-frame-dark": "frame bevel in shadow",
+    "--ik-mat": "mat board around the drawing",
+    "--ik-card": "placard paper",
+    "--ik-ink": "text, roofs and cat",
+    "--ik-accent": "pin, corner tag and button hover",
+    "--ik-sky": "drawing sky",
+    "--ik-glow": "lit windows and setting sun",
+    "--ik-font": "placard serif",
+    "--ik-font-mono": "year, buttons and tag",
+    "--ik-speed": "corner tag slide speed"
+  },
+  "slots": ["the drawing (inline SVG)", "title and year", "artist line", "full credit and reuse terms"],
+  "js": true,
+  "motion": "css",
+  "a11y": "The drawing has a text label, the placard toggle is a real button with aria-expanded, the copy result is announced politely, and reduced motion removes the corner tag slide."
+}

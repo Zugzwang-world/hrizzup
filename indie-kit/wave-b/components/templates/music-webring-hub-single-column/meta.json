@@ -1,0 +1,30 @@
+{
+  "id": "templates/music-webring-hub-single-column",
+  "name": "Music webring hub home page",
+  "category": "templates",
+  "pattern": "home-page-template",
+  "summary": "A music webring's home page in one centred column: spinning-disc logo, pipe menu, shouty join heading, buttons to grab, a definition and a ring widget.",
+  "tags": ["homepage", "webring", "music", "single-column", "88x31", "template"],
+  "aesthetics": ["web1", "90s", "handmade"],
+  "provenance": "observed",
+  "sources": [{"site": "cdring.neocities.org", "url": "https://cdring.neocities.org", "note": "Borrows the structure and sincere hub-page mood: one ruled column with a logo, a pipe-separated menu, an all-caps join heading, an intro, a two-cell button showcase, a quoted webring definition, a founding date, credits, a ring link and a free-host footer."}],
+  "tokens": {
+    "--ik-bg": "page column background",
+    "--ik-ink": "body text colour",
+    "--ik-muted": "small print, captions and pipes",
+    "--ik-link": "link colour and disc sheen",
+    "--ik-head": "join heading, wordmark accent and focus ring",
+    "--ik-accent": "section headings, rules and disc sheen",
+    "--ik-silver": "borders, chrome wordmark and buttons",
+    "--ik-font-body": "body text font",
+    "--ik-font-head": "display font for the logo, heading and buttons",
+    "--ik-font-mono": "typewriter font for the menu, headings and code",
+    "--ik-col-w": "maximum width of the column",
+    "--ik-btn-scale": "how big the 88x31 buttons are shown",
+    "--ik-spin-time": "how long one turn of the logo discs takes"
+  },
+  "slots": ["logo: wordmark and tagline", "nav: pipe-separated page links", "join: shouty join heading", "intro: what the ring is about", "buttons: two link buttons, artist credit and copyable code", "explainer: what a webring is", "founded: start date line", "credits: manager and ring script", "widget: member list (data-ik-members) with prev, random and next", "footer: host button and small print"],
+  "js": true,
+  "motion": "css",
+  "a11y": "Real links and buttons with a dashed focus ring; the code toggle reports aria-expanded, copy results and the ring readout are announced politely; decorative discs and notes are hidden from screen readers and stop under reduced motion, as does the button ticker."
+}

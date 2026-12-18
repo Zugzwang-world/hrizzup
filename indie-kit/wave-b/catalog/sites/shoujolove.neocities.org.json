@@ -1,0 +1,26 @@
+{
+  "site": "shoujolove.neocities.org",
+  "url": "https://shoujolove.neocities.org",
+  "title": "FEEL THE LOVE ~ SHOUJOLOVE",
+  "fetched": ["https://shoujolove.neocities.org"],
+  "summary": "A pink, girly personal diary home page made of small window-like boxes: a title bar, a film-quote banner, an icon directory, a welcome and bio box, featured page buttons, a retro ad poster, a dated update log, a wall of neighbour buttons, a link-back box and a small miscellaneous corner. Only the page text was readable, so colours are inferred from file names.",
+  "aesthetics": ["kawaii", "y2k", "handmade"],
+  "palette": [],
+  "fonts": [],
+  "layout": "Read as one top-to-bottom stack of boxes opening with a window-style title bar; column placement could not be confirmed from the text-only fetch.",
+  "elements": [
+    {"pattern": "browser-window-retro", "category": "windows", "where": "very top", "desc": "A slim title bar with tiny window control icons and the site address, framing the page like an open window."},
+    {"pattern": "quote-block-set", "category": "content", "where": "below the title bar", "desc": "A banner pairing a pink heart picture with a short uplifting quote credited to a film character."},
+    {"pattern": "sidebar-link-boxes", "category": "navigation", "where": "near the top", "desc": "A 'Directory' box of seven page links, each with a small icon, plus an 'Offsite' sub-list pointing to the owner's profiles elsewhere."},
+    {"pattern": "photo-frames-set", "category": "decorations", "where": "after the directory", "desc": "A decorative banner picture of a deer used as a mood image."},
+    {"pattern": "about-me-card", "category": "content", "where": "middle", "desc": "A 'welcome to my blog' greeting with a sitting-cat picture, a pink pencil doodle and a short 'who am I?' introduction."},
+    {"pattern": "icon-button-nav", "category": "navigation", "where": "middle", "desc": "A 'featured pages' box headed by a music-note icon with two large picture buttons for the main pages."},
+    {"pattern": "new:retro-ad-poster", "category": "decorations", "where": "middle", "desc": "A 'poster' box with a coffee-cup heading icon showing a vintage-style food advert picture as decoration."},
+    {"pattern": "changelog-update-log", "category": "content", "where": "lower middle", "desc": "Dated update entries, newest first, with a version note and a link to a pink calendar page."},
+    {"pattern": "button-wall-88x31", "category": "social", "where": "lower", "desc": "'Sites to visit': a dozen small linked buttons to friends' sites, some apparently animated."},
+    {"pattern": "link-back-button-code", "category": "social", "where": "lower", "desc": "A link-exchange box with the site's own button, a please-don't-hotlink note and a copyable HTML snippet."},
+    {"pattern": "sticker-pack", "category": "decorations", "where": "near the end", "desc": "A miscellaneous corner with a small icon, a cute character picture and a blurb calling the site a personal diary."},
+    {"pattern": "footer-link-bar", "category": "navigation", "where": "bottom", "desc": "A one-line footer giving the founding month and a crafted-with-love sign-off with a heart."}
+  ],
+  "notable": "Text-only fetch (stored copy): no CSS or images were visible, so palette and fonts are left empty; picture file names point to an all-pink theme, and the copy leans on kaomoji and cutesy punctuation."
+}

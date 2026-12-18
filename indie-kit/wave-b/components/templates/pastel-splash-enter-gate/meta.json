@@ -1,0 +1,29 @@
+{
+  "id": "templates/pastel-splash-enter-gate",
+  "name": "Pastel splash gate home page",
+  "category": "templates",
+  "pattern": "home-page-template",
+  "summary": "A cheeky cat site's entrance gate: bobbing mascot, puffy logo, content note, ENTER door that opens the rooms, oven-fresh updates and badges.",
+  "tags": ["homepage", "splash", "enter", "content-note", "mascot", "cat", "template"],
+  "aesthetics": ["kawaii", "handmade", "web1"],
+  "provenance": "observed",
+  "sources": [{"site": "mishamallow.neocities.org", "url": "https://mishamallow.neocities.org", "note": "Borrows the entrance-gate structure and playful mood: a floating character above a logo, then a content note about desktop viewing, JavaScript and cheeky cat humour."}],
+  "tokens": {
+    "--ik-sky-top": "top of the page gradient",
+    "--ik-sky-bottom": "bottom of the page gradient",
+    "--ik-cream": "box faces and logo fill",
+    "--ik-pink": "buttons, badges and sprinkles",
+    "--ik-lilac": "second accent for badges and sprinkles",
+    "--ik-ink": "outlines, hard shadows and text",
+    "--ik-berry": "headings, links and focus ring",
+    "--ik-font-head": "rounded display font for logo, headings and buttons",
+    "--ik-font-body": "body text font",
+    "--ik-radius": "corner rounding of boxes and buttons",
+    "--ik-bob-time": "one float of the mascot",
+    "--ik-speed": "hover and press speed"
+  },
+  "slots": ["floater: mascot drawing and boop lines (data-ik-boops)", "logo: site name and tagline", "notice: content-note list", "mininote: small-screen copy of the note", "enter: ENTER button and leave link", "inside: room links revealed by ENTER", "updates: dated oven-fresh log", "badges: 88x31-style badges and small print"],
+  "js": true,
+  "motion": "css",
+  "a11y": "Mascot and door are real buttons with a dashed focus ring; boop lines go to a polite live region; ENTER reports aria-expanded and moves focus to the rooms; reduced motion stops the bob, sprinkles and door swing."
+}

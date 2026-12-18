@@ -1,0 +1,27 @@
+{
+  "id": "content/quote-heart-banner",
+  "name": "Quote heart banner",
+  "category": "content",
+  "pattern": "quote-block-set",
+  "summary": "A pink quote-of-the-day banner with a slowly beating heart and a button that cycles through invented film quotes.",
+  "tags": ["quote", "banner", "heart", "pink", "film", "header"],
+  "aesthetics": ["kawaii", "y2k", "handmade"],
+  "provenance": "observed",
+  "sources": [{"site": "shoujolove.neocities.org", "url": "https://shoujolove.neocities.org", "note": "Near the top of the home page, a pink heart picture sits beside a short uplifting quote credited to a film character."}],
+  "tokens": {
+    "--ik-paper": "banner background",
+    "--ik-ink": "quote text and outlines",
+    "--ik-rose": "heart, label and credit colour",
+    "--ik-pink": "edge stripe and button hover",
+    "--ik-line": "dashed border and hard shadow",
+    "--ik-mint": "button background",
+    "--ik-font-quote": "quote font",
+    "--ik-font-hand": "label and button font",
+    "--ik-radius": "corner rounding",
+    "--ik-beat": "length of one heartbeat"
+  },
+  "slots": ["label text", "quotes list (quote and credit)", "button label"],
+  "js": true,
+  "motion": "css",
+  "a11y": "The next-quote control is a real button with a visible focus ring, new quotes are read out through a polite live region, and reduced motion stops the heartbeat and fade."
+}
