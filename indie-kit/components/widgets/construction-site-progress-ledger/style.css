@@ -1,0 +1,79 @@
+/* Demo backdrop: wet asphalt with a painted yellow edge line. */
+.ik-demo { margin: 0; }
+.ik-demo__stage {
+  min-height: 100vh; display: grid; place-items: center; padding: 20px; box-sizing: border-box;
+  background-color: #25282c;
+  background-image: radial-gradient(rgba(255,255,255,.07) 1px, transparent 1.5px), radial-gradient(rgba(0,0,0,.35) 1px, transparent 1.5px);
+  background-size: 11px 11px, 17px 17px;
+}
+
+.ik-construction-site-progress-ledger {
+  --ik-board: #f2e7c9;
+  --ik-ink: #2a2118;
+  --ik-hazard: #f5b800;
+  --ik-hazard-dark: #1c1c1c;
+  --ik-brick: #c0452c;
+  --ik-brick-dark: #8c2d1a;
+  --ik-mortar: #e8d9bf;
+  --ik-blueprint: #1f4f8f;
+  --ik-blueprint-line: #5b8fd0;
+  --ik-font: "Trebuchet MS", Tahoma, sans-serif;
+  --ik-mono: "Courier New", Courier, monospace;
+  --ik-fill-time: 1.1s;
+  box-sizing: border-box; width: min(780px, 100%); padding: 18px 20px 20px; font-family: var(--ik-font); color: var(--ik-ink); background: var(--ik-board);
+  border: 6px solid transparent;
+  border-image: repeating-linear-gradient(-45deg, var(--ik-hazard) 0 14px, var(--ik-hazard-dark) 14px 28px) 6;
+  box-shadow: 8px 8px 0 rgba(0,0,0,.5);
+}
+.ik-construction-site-progress-ledger *, .ik-construction-site-progress-ledger *::before { box-sizing: border-box; }
+.ik-construction-site-progress-ledger__head { margin-bottom: 8px; }
+.ik-construction-site-progress-ledger__title {
+  margin: 0; display: inline-block; padding: 4px 14px; font: normal clamp(26px, 5vw, 38px)/1.1 Impact, "Arial Narrow Bold", sans-serif; letter-spacing: .06em; text-transform: uppercase;
+  color: var(--ik-hazard); background: var(--ik-hazard-dark); transform: rotate(-1deg);
+}
+.ik-construction-site-progress-ledger__sub { margin: 10px 0 8px; font-size: 15px; }
+.ik-construction-site-progress-ledger__tools { display: flex; flex-wrap: wrap; gap: 8px; justify-content: space-between; }
+.ik-construction-site-progress-ledger__filters { display: flex; flex-wrap: wrap; gap: 6px; }
+.ik-construction-site-progress-ledger__chip {
+  padding: 6px 12px; cursor: pointer; font: bold 13px var(--ik-font); color: var(--ik-ink); background: #fff8e1; border: 2px solid var(--ik-ink); border-radius: 0;
+}
+.ik-construction-site-progress-ledger__chip[aria-pressed="true"] { background: var(--ik-hazard-dark); color: var(--ik-hazard); }
+.ik-construction-site-progress-ledger__chip:focus-visible, .ik-construction-site-progress-ledger__name:focus-visible { outline: 3px solid var(--ik-blueprint); outline-offset: 2px; }
+
+.ik-construction-site-progress-ledger__list { margin: 12px 0 0; padding: 0; list-style: none; }
+.ik-construction-site-progress-ledger__item { padding: 12px 0 14px; position: relative; }
+.ik-construction-site-progress-ledger__item + .ik-construction-site-progress-ledger__item::before {
+  content: ""; position: absolute; left: 0; right: 0; top: 0; height: 6px;
+  background: repeating-linear-gradient(-45deg, var(--ik-hazard) 0 6px, var(--ik-hazard-dark) 6px 12px);
+}
+.ik-construction-site-progress-ledger__item[hidden] { display: none; }
+.ik-construction-site-progress-ledger__item + .ik-construction-site-progress-ledger__item { padding-top: 18px; }
+.ik-construction-site-progress-ledger__row { display: flex; justify-content: space-between; align-items: baseline; gap: 12px; }
+.ik-construction-site-progress-ledger__name { font: bold 18px var(--ik-mono); color: var(--ik-ink); text-decoration-thickness: 2px; text-underline-offset: 3px; }
+.ik-construction-site-progress-ledger__pct { font: bold 22px var(--ik-mono); }
+.ik-construction-site-progress-ledger__bar {
+  position: relative; height: 22px; margin: 6px 0 6px; border: 3px solid var(--ik-ink);
+  background-color: var(--ik-blueprint);
+  background-image: linear-gradient(var(--ik-blueprint-line) 1px, transparent 1px), linear-gradient(90deg, var(--ik-blueprint-line) 1px, transparent 1px);
+  background-size: 8px 8px; overflow: hidden;
+}
+/* The "image divider" is a tiled brick course: each brick is drawn with gradients. */
+.ik-construction-site-progress-ledger__fill {
+  position: absolute; left: 0; top: 0; bottom: 0; width: 0; transition: width var(--ik-fill-time) cubic-bezier(.3,.8,.3,1);
+  background-color: var(--ik-brick);
+  background-image:
+    linear-gradient(90deg, var(--ik-mortar) 2px, transparent 2px),
+    linear-gradient(var(--ik-mortar) 2px, transparent 2px),
+    linear-gradient(rgba(255,255,255,.18), transparent 40%, rgba(0,0,0,.2));
+  background-size: 22px 100%, 100% 9px, 100% 100%;
+  box-shadow: inset -3px 0 0 var(--ik-brick-dark);
+}
+.ik-construction-site-progress-ledger__item[data-ik-state="done"] .ik-construction-site-progress-ledger__fill { background-color: #3f8f4f; }
+.ik-construction-site-progress-ledger__note { margin: 0; font-size: 14px; font-style: italic; }
+.ik-construction-site-progress-ledger__empty { margin: 14px 0 0; font-weight: bold; }
+
+@media (max-width: 520px) {
+  .ik-construction-site-progress-ledger { padding: 12px; }
+  .ik-construction-site-progress-ledger__name { font-size: 15px; overflow-wrap: anywhere; }
+}
+@media (prefers-reduced-motion: reduce) { .ik-construction-site-progress-ledger__fill { transition: none; } }

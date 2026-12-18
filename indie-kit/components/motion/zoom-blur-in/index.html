@@ -1,0 +1,55 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Zoom blur in - indie-kit</title>
+<link rel="stylesheet" href="style.css">
+</head>
+<body class="ik-demo">
+<main class="ik-demo__stage">
+<div class="ik-demo__sheet">
+  <header class="ik-demo__head">
+    <h1 class="ik-demo__title">ZOOM &#8226; BLUR &#8226; IN</h1>
+    <button class="ik-demo__replay" type="button">&#10022; warp again</button>
+  </header>
+  <!-- ik:start -->
+  <div class="ik-demo__grid">
+    <figure class="ik-demo__card">
+      <div class="ik-demo__plate">
+        <svg class="ik-zoom-blur-in ik-demo__planet" viewBox="0 0 140 100" width="170" height="121" role="img" aria-label="A ringed planet" xmlns="http://www.w3.org/2000/svg">
+          <path d="M8 62 C20 40 100 18 132 34 C120 24 40 36 8 62Z" fill="#c9a6ff" opacity=".7"/>
+          <circle cx="70" cy="50" r="30" fill="#ff7ab8"/>
+          <path d="M44 38 Q70 30 96 40 M42 52 Q70 44 98 56 M48 66 Q70 62 92 68" stroke="#c43f84" stroke-width="5" fill="none" stroke-linecap="round"/>
+          <path d="M8 62 C30 80 112 80 132 34 C112 62 36 70 8 62Z" fill="#c9a6ff"/>
+          <ellipse cx="58" cy="38" rx="9" ry="5" fill="#fff" opacity=".4"/>
+        </svg>
+      </div>
+      <figcaption class="ik-demo__cap">sticker</figcaption>
+    </figure>
+    <figure class="ik-demo__card">
+      <div class="ik-demo__plate">
+        <h2 class="ik-zoom-blur-in ik-demo__heading">Greetings from Moon 7</h2>
+      </div>
+      <figcaption class="ik-demo__cap">heading</figcaption>
+    </figure>
+    <figure class="ik-demo__card">
+      <div class="ik-demo__plate">
+        <button class="ik-zoom-blur-in ik-demo__button" type="button">Engage warp drive</button>
+      </div>
+      <figcaption class="ik-demo__cap">button</figcaption>
+    </figure>
+    <figure class="ik-demo__card">
+      <div class="ik-demo__plate">
+        <div class="ik-zoom-blur-in ik-demo__nebula" role="img" aria-label="A purple and teal nebula with bright stars"></div>
+      </div>
+      <figcaption class="ik-demo__cap">picture</figcaption>
+    </figure>
+  </div>
+  <!-- ik:end -->
+  <p class="ik-demo__foot">Transmission ends. Scale and blur are tokens: <code>--ik-scale</code>, <code>--ik-blur</code>.</p>
+</div>
+</main>
+<script src="script.js"></script>
+</body>
+</html>

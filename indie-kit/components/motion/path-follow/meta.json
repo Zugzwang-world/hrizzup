@@ -1,0 +1,23 @@
+{
+  "id": "motion/path-follow",
+  "name": "Path follow",
+  "category": "motion",
+  "pattern": "path-follow",
+  "summary": "Any element travels a closed route (figure eight, oval or wavy loop) using only a spinning angle and CSS trigonometry.",
+  "tags": ["path", "orbit", "travel", "loop", "figure-eight", "sticker", "route"],
+  "aesthetics": ["kawaii", "stationery", "handmade"],
+  "provenance": "common-pattern",
+  "sources": [],
+  "tokens": {
+    "--ik-duration": "time for one lap",
+    "--ik-delay": "extra start offset",
+    "--ik-ease": "easing of the lap (linear keeps a steady speed)",
+    "--ik-w": "half the route's width",
+    "--ik-h": "half the route's height"
+  },
+  "slots": ["any element", "route variant: --eight, --oval or --wave", "--ik-i set in markup spaces several travellers along the same route"],
+  "js": true,
+  "motion": "css",
+  "a11y": "Travellers are ordinary elements, so a travelling link stays focusable; decorative duplicates are aria-hidden; the demo has a pause switch; with reduced motion everything rests at the start of its route.",
+  "seen_on": []
+}

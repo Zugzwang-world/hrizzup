@@ -35,12 +35,39 @@
 .ik-dialog-error-popup *, .ik-dialog-error-popup *::before, .ik-dialog-error-popup *::after { box-sizing: border-box; }
 .ik-dialog-error-popup__screen {
   position: relative;
-  min-height: 360px;
-  padding: 18px 20px;
+  display: flex;
+  flex-direction: column;
+  min-height: 440px;
+  padding: 0;
   color: var(--ik-screen-text);
   background: var(--ik-screen);
   border: 4px double #ffffff;
   overflow: hidden;
+}
+.ik-dialog-error-popup__body { flex: 1; padding: 16px 20px 10px; }
+.ik-dialog-error-popup__menu,
+.ik-dialog-error-popup__statusbar {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 4px 18px;
+  margin: 0;
+  padding: 3px 12px;
+  color: var(--ik-box-ink);
+  background: var(--ik-box);
+}
+.ik-dialog-error-popup__menu u { color: var(--ik-title-ink); text-decoration: none; }
+.ik-dialog-error-popup__statusbar { color: #000000; background: var(--ik-key-bg); }
+.ik-dialog-error-popup__menuright { margin-left: auto; }
+.ik-dialog-error-popup__table {
+  margin: 4px 0 12px;
+  padding: 8px 10px;
+  font: inherit;
+  font-weight: normal;
+  line-height: 1.35;
+  white-space: pre-wrap;
+  overflow-wrap: anywhere;
+  color: #ffff55;
+  border: 2px solid var(--ik-screen-text);
 }
 .ik-dialog-error-popup__line { margin: 0 0 8px; overflow-wrap: anywhere; }
 .ik-dialog-error-popup__trigger {

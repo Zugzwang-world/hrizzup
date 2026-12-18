@@ -1,0 +1,34 @@
+{
+  "id": "templates/old-web-button-wall-homepage",
+  "name": "Old-web button wall homepage",
+  "category": "templates",
+  "pattern": "home-page-template",
+  "summary": "A text-heavy classic homepage: banner strips, huge button wall, home-made web tools with a working notepad, filterable favourites shelf, feeds and footer links.",
+  "tags": ["template", "home-page", "button-wall", "text-heavy", "favourites", "tools"],
+  "aesthetics": ["web1", "90s", "handmade", "maximalist"],
+  "provenance": "observed",
+  "sources": [
+    {
+      "site": "xiokka.neocities.org",
+      "url": "https://xiokka.neocities.org",
+      "note": "Borrows the single long column of sections split by banner strips: a very large button exchange, a row pointing to the owner's own small tools, favourites lists, feeds and a footer link list."
+    }
+  ],
+  "tokens": {
+    "--ik-bg": "page background",
+    "--ik-surface": "box surface",
+    "--ik-text": "text colour",
+    "--ik-accent": "red accent",
+    "--ik-accent-2": "blue accent",
+    "--ik-border": "rules and outlines",
+    "--ik-link": "link colour",
+    "--ik-heading-font": "heading font",
+    "--ik-body-font": "body font",
+    "--ik-strip": "section banner strip colour"
+  },
+  "slots": ["masthead", "quick links", "intro", "buttons", "tools", "favourites", "contact", "feeds", "icons", "badges", "footer"],
+  "js": true,
+  "motion": "css",
+  "a11y": "Plain headings and lists, filter buttons report pressed state, the notepad is a labelled textarea, and button flashing stops under reduced motion.",
+  "seen_on": []
+}

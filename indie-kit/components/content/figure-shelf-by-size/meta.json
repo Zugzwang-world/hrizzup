@@ -40,6 +40,7 @@
     "page title and intro",
     "heading text",
     "data-ik-kind, -w, -h, -px, -count per run",
+    "data-ik-words on banner runs",
     "data-ik-seed on the root"
   ],
   "js": true,

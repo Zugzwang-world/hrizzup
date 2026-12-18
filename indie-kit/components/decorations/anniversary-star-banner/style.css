@@ -1,0 +1,98 @@
+/* Demo backdrop: pink gingham tablecloth. */
+.ik-demo { margin: 0; }
+.ik-demo__stage {
+  min-height: 100vh;
+  display: grid;
+  place-items: center;
+  padding: 18px;
+  box-sizing: border-box;
+  background-color: #ffe3ef;
+  background-image:
+    repeating-linear-gradient(0deg, rgba(255, 143, 186, 0.35) 0 20px, transparent 20px 40px),
+    repeating-linear-gradient(90deg, rgba(255, 143, 186, 0.35) 0 20px, transparent 20px 40px);
+}
+
+.ik-anniversary-star-banner {
+  --ik-bg: #ff8fc2;
+  --ik-bg-dark: #e0539a;
+  --ik-cell: #8a1f5c;
+  --ik-star-a: #fff36b;
+  --ik-star-b: #ffffff;
+  --ik-star-c: #ffb0d9;
+  --ik-caption: #ffffff;
+  --ik-caption-shadow: #a2236b;
+  --ik-font: "Comic Sans MS", "Comic Neue", "Chalkboard SE", cursive;
+  --ik-star-size: clamp(22px, 4.6vw, 38px);
+  --ik-flicker: 1.4s;
+  font-family: var(--ik-font);
+  width: min(100%, 860px);
+  box-sizing: border-box;
+  padding: clamp(10px, 2vw, 18px);
+  background:
+    radial-gradient(circle at 20% 30%, rgba(255, 255, 255, 0.35) 0 6px, transparent 7px) 0 0 / 56px 56px,
+    var(--ik-bg);
+  border: 4px solid;
+  border-color: #ffd3ea var(--ik-bg-dark) var(--ik-bg-dark) #ffd3ea;
+  box-shadow: 0 0 0 3px #fff, 8px 8px 0 var(--ik-cell);
+  text-align: center;
+}
+.ik-anniversary-star-banner__row {
+  display: flex;
+  flex-wrap: wrap;
+  justify-content: center;
+  gap: 4px;
+  padding: 6px 0;
+}
+.ik-anniversary-star-banner__star {
+  width: var(--ik-star-size);
+  height: var(--ik-star-size);
+  display: grid;
+  place-items: center;
+  background: var(--ik-cell);
+  border: 2px solid;
+  border-color: #3d0a28 #c54d93 #c54d93 #3d0a28;
+  font-size: calc(var(--ik-star-size) * 0.8);
+  line-height: 1;
+  color: var(--ik-star-a);
+  animation: ik-anniversary-star-banner-flicker var(--ik-flicker) steps(1, end) infinite;
+  animation-delay: calc(var(--ik-d, 0) * -1s);
+}
+.ik-anniversary-star-banner__star--b { animation-duration: calc(var(--ik-flicker) * 1.37); }
+.ik-anniversary-star-banner__star--c { animation-duration: calc(var(--ik-flicker) * 0.83); }
+.ik-anniversary-star-banner__star--pop { animation: ik-anniversary-star-banner-pop 0.5s ease-out 1, ik-anniversary-star-banner-flicker var(--ik-flicker) steps(1, end) infinite; }
+.ik-anniversary-star-banner__middle { padding: clamp(10px, 3vw, 28px) 0; }
+.ik-anniversary-star-banner__kicker { margin: 0; color: #fff; letter-spacing: 0.12em; font-size: clamp(12px, 2.4vw, 18px); text-shadow: 1px 1px 0 var(--ik-caption-shadow); }
+.ik-anniversary-star-banner__caption {
+  margin: 4px 0;
+  color: var(--ik-caption);
+  font-size: clamp(34px, 9vw, 84px);
+  line-height: 1;
+  text-shadow: 3px 3px 0 var(--ik-caption-shadow), -1px -1px 0 var(--ik-caption-shadow), 5px 5px 0 rgba(0, 0, 0, 0.15);
+}
+.ik-anniversary-star-banner__years { display: inline-block; color: var(--ik-star-a); }
+.ik-anniversary-star-banner__years--bump { animation: ik-anniversary-star-banner-pop 0.5s ease-out 1; }
+.ik-anniversary-star-banner__sub { margin: 0; color: #5a0f3a; background: rgba(255, 255, 255, 0.7); display: inline-block; padding: 3px 10px; font-size: clamp(13px, 2.4vw, 18px); }
+.ik-anniversary-star-banner__controls { display: flex; flex-wrap: wrap; gap: 10px; justify-content: center; margin-top: 10px; }
+.ik-anniversary-star-banner__btn {
+  font: bold 15px var(--ik-font);
+  color: #fff;
+  background: var(--ik-cell);
+  border: 3px solid;
+  border-color: #c54d93 #3d0a28 #3d0a28 #c54d93;
+  padding: 7px 14px;
+  cursor: pointer;
+}
+.ik-anniversary-star-banner__btn--ghost { background: #fff; color: var(--ik-cell); border-color: #fff #c54d93 #c54d93 #fff; }
+.ik-anniversary-star-banner__btn:active { transform: translate(2px, 2px); }
+.ik-anniversary-star-banner__btn:focus-visible { outline: 3px dashed #fff; outline-offset: 2px; box-shadow: 0 0 0 5px var(--ik-cell); }
+
+@keyframes ik-anniversary-star-banner-flicker {
+  0% { color: var(--ik-star-a); }
+  34% { color: var(--ik-star-b); background: #5c1340; }
+  67% { color: var(--ik-star-c); }
+}
+@keyframes ik-anniversary-star-banner-pop { 0% { transform: scale(0.2) rotate(-40deg); } 70% { transform: scale(1.4) rotate(8deg); } 100% { transform: none; } }
+@media (prefers-reduced-motion: reduce) {
+  .ik-anniversary-star-banner__star { animation: none; }
+  .ik-anniversary-star-banner__years--bump { animation: none; }
+}

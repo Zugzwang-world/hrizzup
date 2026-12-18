@@ -1,0 +1,28 @@
+{
+  "id": "templates/fansite-pink-badge-wall",
+  "name": "Fansite pink badge wall",
+  "category": "templates",
+  "pattern": "home-page-template",
+  "summary": "A cosy, sparkly fansite: icon sidebar, currently box, mood widget, a wall of fanlisting badges, webrings, chat, poll, FAQ and a season skin switch.",
+  "tags": ["fansite", "badges", "webring", "currently", "seasonal", "kawaii", "faq"],
+  "aesthetics": ["kawaii", "y2k", "maximalist", "scene"],
+  "provenance": "observed",
+  "sources": [{"site": "vanillamilkshake.neocities.org", "url": "https://vanillamilkshake.neocities.org", "note": "Borrows the left link column beside a stack of boxes: currently stats, a mood widget, a big wall of fan badges, webrings, chat, poll, FAQ and a seasonal re-skin."}],
+  "tokens": {
+    "--ik-bg": "page background",
+    "--ik-surface": "box background",
+    "--ik-text": "body text",
+    "--ik-accent": "main accent",
+    "--ik-accent-2": "secondary accent",
+    "--ik-border": "borders",
+    "--ik-heading-bg": "box heading tint",
+    "--ik-header": "header gradient",
+    "--ik-font-head": "heading font",
+    "--ik-font-body": "body font"
+  },
+  "slots": ["header", "season switch", "nav", "currently", "dividers", "fun facts", "mood", "fanlistings", "cliques", "webrings", "chatbox", "poll", "faq", "footer badges"],
+  "js": true,
+  "motion": "css",
+  "a11y": "Native buttons, selects, radios and details; season buttons use aria-pressed; icon bobbing stops under reduced motion.",
+  "seen_on": []
+}

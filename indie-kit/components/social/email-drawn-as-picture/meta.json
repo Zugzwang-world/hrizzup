@@ -1,0 +1,29 @@
+{
+  "id": "social/email-drawn-as-picture",
+  "name": "Email drawn as a picture",
+  "category": "social",
+  "pattern": "email-as-image",
+  "summary": "An email address painted onto a canvas like a hand-stamped airmail label, with copy and open-mail buttons, so scrapers find no text.",
+  "tags": ["email", "contact", "canvas", "anti-spam", "airmail", "copy"],
+  "aesthetics": ["handmade", "stationery", "web1"],
+  "provenance": "observed",
+  "sources": [{"site": "zumi.neocities.org", "url": "https://zumi.neocities.org/", "note": "The contact email is shown as a small picture instead of text, to keep scrapers from collecting it."}],
+  "tokens": {
+    "--ik-font": "body font",
+    "--ik-heading-font": "heading and stamp font",
+    "--ik-paper": "card paper colour",
+    "--ik-ink": "text and address ink",
+    "--ik-stripe-a": "airmail border red",
+    "--ik-stripe-b": "airmail border blue",
+    "--ik-label": "address label background",
+    "--ik-label-edge": "label edge line",
+    "--ik-button": "button colour",
+    "--ik-button-text": "button text colour",
+    "--ik-stamp": "stamp and underline colour"
+  },
+  "slots": ["heading", "lead text", "caption", "user part (data-ik-user)", "host part (data-ik-host)"],
+  "js": true,
+  "motion": "none",
+  "a11y": "The canvas has an image role and a label that avoids repeating the address; buttons give visually impaired visitors a way to copy or open it; status messages are polite.",
+  "seen_on": []
+}

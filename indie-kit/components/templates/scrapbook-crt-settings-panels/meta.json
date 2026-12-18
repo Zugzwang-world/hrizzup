@@ -1,0 +1,34 @@
+{
+  "id": "templates/scrapbook-crt-settings-panels",
+  "name": "Scrapbook CRT panels with settings page",
+  "category": "templates",
+  "pattern": "home-page-template",
+  "summary": "A sticker-and-tape scrapbook hub of stacked panels under CRT scanlines, with a status panel, tabbed info box, devlog carousel and a settings page that calms the effects.",
+  "tags": ["template", "scrapbook", "crt", "settings", "stickers", "tabs", "status", "accessibility"],
+  "aesthetics": ["zine", "handmade", "kawaii", "arcade"],
+  "provenance": "observed",
+  "sources": [
+    {
+      "site": "frammyjammy.com",
+      "url": "https://frammyjammy.com",
+      "note": "Borrows its structure and mood: one stacked column of titled panels with stickers and tape between them, a status panel, a tabbed info box, a devlog carousel and a settings page that lets visitors switch flashing and CRT effects off."
+    }
+  ],
+  "tokens": {
+    "--ik-bg": "page background",
+    "--ik-paper": "panel paper colour",
+    "--ik-text": "text colour",
+    "--ik-accent": "pink accent",
+    "--ik-accent-2": "teal accent",
+    "--ik-border": "outline colour",
+    "--ik-tape": "washi tape colour",
+    "--ik-font-head": "heading font",
+    "--ik-font-body": "body font",
+    "--ik-font-note": "labels and stamps"
+  },
+  "slots": ["header", "notices", "status", "stickers", "info tabs", "tape divider", "devlogs", "settings page", "footer ring"],
+  "js": true,
+  "motion": "css",
+  "a11y": "Tabs follow the arrow-key pattern; toggles are buttons with aria-pressed; the settings page pauses flashing, CRT and the sidebar screens, and reduced motion starts with flashing paused.",
+  "seen_on": []
+}

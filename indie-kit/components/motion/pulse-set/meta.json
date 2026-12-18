@@ -1,0 +1,23 @@
+{
+  "id": "motion/pulse-set",
+  "name": "Pulse set",
+  "category": "motion",
+  "pattern": "pulse-set",
+  "summary": "A scale pulse set with heartbeat, slow breathing and expanding ping ring variants for any element.",
+  "tags": ["pulse", "heartbeat", "breathing", "ping", "loop", "live", "badge"],
+  "aesthetics": ["cyber", "terminal", "minimal"],
+  "provenance": "common-pattern",
+  "sources": [],
+  "tokens": {
+    "--ik-duration": "length of one beat or breath (variants set their own)",
+    "--ik-delay": "per-step offset; element delay = this x --ik-i",
+    "--ik-ease": "easing of the pulse",
+    "--ik-scale": "peak scale; for --ping the final ring size",
+    "--ik-ring-color": "ping ring colour (set on the element; defaults to the demo's red)"
+  },
+  "slots": ["any element that should pulse", "--ik-i stagger index", "modifier: --heart, --breathe, --ping"],
+  "js": true,
+  "motion": "css",
+  "a11y": "Scale and opacity only; the ping ring is decorative and ignores the pointer. Reduced motion removes all pulsing and the ring. Demo script adds a pause switch.",
+  "seen_on": []
+}

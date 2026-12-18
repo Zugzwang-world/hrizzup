@@ -47,9 +47,46 @@
   width: min(100%, 360px);
   aspect-ratio: 3 / 2;
   border: 3px solid var(--ik-line);
-  background: radial-gradient(circle at 30% 35%, var(--ik-ink) 0 6px, transparent 7px), radial-gradient(circle at 56% 35%, var(--ik-ink) 0 6px, transparent 7px), radial-gradient(ellipse at 43% 62%, var(--ik-ink) 0 14px, transparent 15px), radial-gradient(ellipse at 43% 48%, var(--ik-plate-a) 0 24%, transparent 25%), linear-gradient(135deg, var(--ik-plate-b), var(--ik-plate-a));
+  background:
+    repeating-linear-gradient(0deg, transparent 0 17px, rgba(27, 42, 74, 0.12) 17px 18px),
+    linear-gradient(135deg, var(--ik-plate-b), var(--ik-plate-a));
   filter: hue-rotate(var(--ik-hue));
+  box-shadow: 4px 4px 0 var(--ik-line);
+  transform: rotate(-1deg);
 }
+.ik-bracketed-page-numbers__dog { display: block; width: 100%; height: 100%; fill: none; stroke: var(--ik-ink); stroke-width: 2.4; stroke-linecap: round; stroke-linejoin: round; }
+.ik-bracketed-page-numbers__body,
+.ik-bracketed-page-numbers__head { fill: var(--ik-paper); }
+.ik-bracketed-page-numbers__eye,
+.ik-bracketed-page-numbers__nose,
+.ik-bracketed-page-numbers__spot { fill: var(--ik-ink); }
+.ik-bracketed-page-numbers__tongue { fill: #f28b9b; }
+.ik-bracketed-page-numbers__sock { fill: #f28b9b; }
+.ik-bracketed-page-numbers__sun circle { fill: var(--ik-button-bg); }
+.ik-bracketed-page-numbers__ear--perk,
+.ik-bracketed-page-numbers__tongue,
+.ik-bracketed-page-numbers__zzz,
+.ik-bracketed-page-numbers__sock,
+.ik-bracketed-page-numbers__sun,
+.ik-bracketed-page-numbers__spot { display: none; }
+/* Each page shows a different dog: the script sets data-ik-pose to the page number. */
+.ik-bracketed-page-numbers__plate[data-ik-pose="1"] .ik-bracketed-page-numbers__eye { display: none; }
+.ik-bracketed-page-numbers__plate[data-ik-pose="1"] .ik-bracketed-page-numbers__zzz { display: inline; }
+.ik-bracketed-page-numbers__plate[data-ik-pose="2"] .ik-bracketed-page-numbers__body { transform: scaleX(1.25); transform-origin: 60px 80px; }
+.ik-bracketed-page-numbers__plate[data-ik-pose="2"] .ik-bracketed-page-numbers__tail { transform: translateX(16px); }
+.ik-bracketed-page-numbers__plate[data-ik-pose="3"] .ik-bracketed-page-numbers__ear--flop { display: none; }
+.ik-bracketed-page-numbers__plate[data-ik-pose="3"] .ik-bracketed-page-numbers__ear--perk,
+.ik-bracketed-page-numbers__plate[data-ik-pose="3"] .ik-bracketed-page-numbers__sock,
+.ik-bracketed-page-numbers__plate[data-ik-pose="3"] .ik-bracketed-page-numbers__spot { display: inline; }
+.ik-bracketed-page-numbers__plate[data-ik-pose="4"] .ik-bracketed-page-numbers__tongue,
+.ik-bracketed-page-numbers__plate[data-ik-pose="4"] .ik-bracketed-page-numbers__spot { display: inline; }
+.ik-bracketed-page-numbers__plate[data-ik-pose="5"] .ik-bracketed-page-numbers__sun,
+.ik-bracketed-page-numbers__plate[data-ik-pose="5"] .ik-bracketed-page-numbers__zzz { display: inline; }
+.ik-bracketed-page-numbers__plate[data-ik-pose="5"] .ik-bracketed-page-numbers__eye { display: none; }
+.ik-bracketed-page-numbers__plate[data-ik-pose="6"] .ik-bracketed-page-numbers__dog { stroke-dasharray: 3 4; }
+.ik-bracketed-page-numbers__plate[data-ik-pose="6"] .ik-bracketed-page-numbers__body,
+.ik-bracketed-page-numbers__plate[data-ik-pose="6"] .ik-bracketed-page-numbers__head { fill: #ffffff; }
+.ik-bracketed-page-numbers__plate[data-ik-pose="6"] .ik-bracketed-page-numbers__ground { display: none; }
 .ik-bracketed-page-numbers__caption { margin: 0; font-size: 17px; text-align: center; max-width: 30em; line-height: 1.5; }
 .ik-bracketed-page-numbers__pager { display: flex; flex-wrap: wrap; justify-content: center; align-items: center; gap: 8px 14px; border-top: 2px dashed var(--ik-line); padding-top: 12px; }
 .ik-bracketed-page-numbers__nums { list-style: none; margin: 0; padding: 0; display: flex; flex-wrap: wrap; justify-content: center; gap: 4px; }
@@ -78,7 +115,7 @@
 .ik-bracketed-page-numbers__button:hover { transform: translate(1px, 1px); box-shadow: 2px 2px 0 var(--ik-button-shadow); }
 .ik-bracketed-page-numbers__button:active { transform: translate(3px, 3px); box-shadow: none; }
 .ik-bracketed-page-numbers__plate { animation: ik-bracketed-page-numbers-flip 0.3s ease-out; }
-@keyframes ik-bracketed-page-numbers-flip { from { opacity: 0; transform: scale(0.96); } to { opacity: 1; transform: none; } }
+@keyframes ik-bracketed-page-numbers-flip { from { opacity: 0; transform: rotate(-1deg) scale(0.96); } to { opacity: 1; transform: rotate(-1deg); } }
 
 @media (prefers-reduced-motion: reduce) {
   .ik-bracketed-page-numbers__plate { animation: none; }

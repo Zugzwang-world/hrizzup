@@ -1,0 +1,55 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Slide in from every edge - indie-kit</title>
+<link rel="stylesheet" href="style.css">
+</head>
+<body class="ik-demo">
+<main class="ik-demo__stage">
+<div class="ik-demo__sheet">
+  <header class="ik-demo__head">
+    <h1 class="ik-demo__title">SLIDE-IN / four edges</h1>
+    <button class="ik-demo__replay" type="button">Replay</button>
+  </header>
+  <!-- ik:start -->
+  <div class="ik-demo__grid">
+    <figure class="ik-demo__card">
+      <figcaption class="ik-demo__cap">&#9664; --left</figcaption>
+      <div class="ik-demo__plate">
+        <h2 class="ik-slide-in-directions ik-slide-in-directions--left ik-demo__heading">Welcome to my corner of the web</h2>
+      </div>
+    </figure>
+    <figure class="ik-demo__card">
+      <figcaption class="ik-demo__cap">--right &#9654;</figcaption>
+      <div class="ik-demo__plate">
+        <svg class="ik-slide-in-directions ik-slide-in-directions--right ik-demo__rocket" viewBox="0 0 120 80" width="150" height="100" role="img" aria-label="A small red rocket" xmlns="http://www.w3.org/2000/svg">
+          <path d="M8 40 L30 28 L30 52Z" fill="#ffb02e" stroke="#7a3a00" stroke-width="2"/>
+          <path d="M30 22 L92 22 Q116 40 92 58 L30 58Z" fill="#e8433a" stroke="#6b1511" stroke-width="3" stroke-linejoin="round"/>
+          <path d="M30 22 L52 6 L64 22Z M30 58 L52 74 L64 58Z" fill="#8fa7c9" stroke="#2a3c5c" stroke-width="2.5" stroke-linejoin="round"/>
+          <circle cx="82" cy="40" r="10" fill="#bfe6ff" stroke="#2a3c5c" stroke-width="3"/>
+          <path d="M44 22 V58" stroke="#6b1511" stroke-width="3"/>
+        </svg>
+      </div>
+    </figure>
+    <figure class="ik-demo__card">
+      <figcaption class="ik-demo__cap">&#9650; --top</figcaption>
+      <div class="ik-demo__plate">
+        <button class="ik-slide-in-directions ik-slide-in-directions--top ik-demo__button" type="button">Sign my guestbook</button>
+      </div>
+    </figure>
+    <figure class="ik-demo__card">
+      <figcaption class="ik-demo__cap">&#9660; --bottom</figcaption>
+      <div class="ik-demo__plate">
+        <div class="ik-slide-in-directions ik-slide-in-directions--bottom ik-demo__photo" role="img" aria-label="Pixel-style night harbour with two boats"></div>
+      </div>
+    </figure>
+  </div>
+  <!-- ik:end -->
+  <p class="ik-demo__foot">&copy; 1998-ish. Best viewed with the Replay button.</p>
+</div>
+</main>
+<script src="script.js"></script>
+</body>
+</html>

@@ -1,0 +1,39 @@
+{
+  "id": "motion/exit-poof-set",
+  "name": "Exit set: shrink, poof, fly",
+  "category": "motion",
+  "pattern": "exit-poof-set",
+  "summary": "Three ways to leave the page: shrink away, vanish in a puff of dust, or fly off the corner.",
+  "tags": [
+    "exit",
+    "shrink",
+    "poof",
+    "dust",
+    "fly",
+    "dismiss"
+  ],
+  "aesthetics": [
+    "kawaii",
+    "handmade",
+    "arcade"
+  ],
+  "provenance": "common-pattern",
+  "sources": [],
+  "tokens": {
+    "--ik-duration": "length of the exit",
+    "--ik-delay": "wait before it leaves",
+    "--ik-ease": "timing curve of the exit",
+    "--ik-distance": "flight distance for --fly",
+    "--ik-angle": "spin while leaving",
+    "--ik-dust": "dust colour"
+  },
+  "slots": [
+    "the animated element (any element)",
+    "--ik-i stagger index (optional)",
+    "demo replay button"
+  ],
+  "js": true,
+  "motion": "css",
+  "a11y": "Pure CSS motion on any element; the demo script only replays it. With reduced motion the effect becomes a short fade (exits fade out) with no movement.",
+  "seen_on": []
+}

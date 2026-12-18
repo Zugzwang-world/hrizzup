@@ -1,0 +1,32 @@
+{
+  "id": "templates/time-of-day-theme-picker-home",
+  "name": "Time-of-day and theme picker home",
+  "category": "templates",
+  "pattern": "home-page-template",
+  "summary": "A friendly developer home with seven whole-site themes and a time-of-day picker that relights the page: nav list, posts, rings, badges and contacts.",
+  "tags": ["template", "theme-switcher", "time-of-day", "developer", "blog", "webring", "customisable"],
+  "aesthetics": ["minimal", "handmade", "cyber", "vaporwave"],
+  "provenance": "observed",
+  "sources": [
+    {
+      "site": "localghost.dev",
+      "url": "https://localghost.dev",
+      "note": "Borrows the single friendly column where visitors pick a theme and a time of day that reskin the page, above a short nav list, recent posts, two rings, badges and contact links."
+    }
+  ],
+  "tokens": {
+    "--ik-bg": "final page background (theme mixed with time-of-day light)",
+    "--ik-surface": "final panel colour",
+    "--ik-text": "final text colour",
+    "--ik-accent": "final accent and link colour",
+    "--ik-border": "final border colour",
+    "--ik-font-head": "heading font",
+    "--ik-font-body": "body font",
+    "--ik-radius": "corner radius of panels and buttons"
+  },
+  "slots": ["header and sky", "theme picker", "time of day picker", "nav", "intro", "recent posts", "rings", "badges", "contacts"],
+  "js": true,
+  "motion": "css",
+  "a11y": "Both pickers are groups of buttons with pressed state and a live note; every theme and light combination keeps text colours mixed toward readable values; transitions stop under reduced motion.",
+  "seen_on": []
+}

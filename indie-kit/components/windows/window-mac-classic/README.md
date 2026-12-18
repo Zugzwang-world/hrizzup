@@ -5,7 +5,7 @@ A black-and-white window with a striped title bar, close box, zoom box and a rol
 The monochrome desktop window: hard 1-pixel lines, a title bar made of horizontal stripes with the name on a white plate, a square close box on the left and a zoom box on the right. Double-click the title and the window rolls up like a blind.
 
 ## Seen on
-Common indie-web pattern.
+Common indie-web pattern; no single source.
 
 ## Anatomy
 - `.ik-window-mac-classic` - root, tokens and width

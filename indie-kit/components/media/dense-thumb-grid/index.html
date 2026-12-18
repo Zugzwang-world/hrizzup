@@ -1,0 +1,30 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Dense thumbnail grid - indie-kit</title>
+<link rel="stylesheet" href="style.css">
+</head>
+<body class="ik-demo">
+<main class="ik-demo__stage">
+<!-- ik:start -->
+<section class="ik-dense-thumb-grid" data-ik-count="80" aria-labelledby="ik-dtg-title">
+  <header class="ik-dense-thumb-grid__head">
+    <h2 class="ik-dense-thumb-grid__title" id="ik-dtg-title">everything i have made <small>(80 things, no captions, good luck)</small></h2>
+    <div class="ik-dense-thumb-grid__tools">
+      <span class="ik-dense-thumb-grid__label">order:</span>
+      <button type="button" class="ik-dense-thumb-grid__tool" data-ik-sort="year" aria-pressed="true">by year</button>
+      <button type="button" class="ik-dense-thumb-grid__tool" data-ik-sort="hue" aria-pressed="false">by colour</button>
+      <button type="button" class="ik-dense-thumb-grid__tool" data-ik-sort="shuffle" aria-pressed="false">shuffle</button>
+      <label class="ik-dense-thumb-grid__size">size <input type="range" min="40" max="110" value="66" data-ik-size aria-label="Thumbnail size"></label>
+    </div>
+  </header>
+  <div class="ik-dense-thumb-grid__grid" data-ik-grid></div>
+  <p class="ik-dense-thumb-grid__status" data-ik-status>hover or tab to a picture. each one is a whole project folder.</p>
+</section>
+<!-- ik:end -->
+</main>
+<script src="script.js"></script>
+</body>
+</html>

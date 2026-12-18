@@ -1,0 +1,6 @@
+{"category": "decorations", "pattern": "new:wow-gif-flanking-announcement", "site": "emreed.net", "where": "https://emreed.net/", "desc": "Two wow gifs flanking the novel announcement.", "standout": false}
+{"category": "windows", "pattern": "start-menu", "site": "nenrikido.neocities.org", "where": "https://nenrikido.neocities.org/", "desc": "START button and panel with close, icon, site name, sitemap link, system info (OS Nenrikido 1.8, Host Neocities).", "standout": true}
+{"category": "windows", "pattern": "crt-monitor-frame", "site": "hbaguette.neocities.org", "where": "https://hbaguette.neocities.org/", "desc": "Title image flanked by left and right CRT frame gifs.", "standout": true}
+{"category": "windows", "pattern": "boot-screen-intro", "site": "win99.dev", "where": "https://win99.dev/", "desc": "Starting Windows_ code-style loading text.", "standout": true}
+{"category": "windows", "pattern": "window-draggable", "site": "nenrikido.neocities.org", "where": "https://nenrikido.neocities.org/", "desc": "Drag cards by their header to move them.", "standout": true}
+{"category": "media", "pattern": "image-hotspots", "site": "keymapsgb.neocities.org", "where": "https://keymapsgb.neocities.org/", "desc": "Great Britain image divided into squares; click a square to open its keymap.", "standout": true}

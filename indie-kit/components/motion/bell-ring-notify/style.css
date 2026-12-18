@@ -1,0 +1,142 @@
+/* Demo backdrop: faded floral wallpaper, cottage post office. */
+.ik-demo { margin: 0; }
+.ik-demo__stage {
+  min-height: 100vh;
+  box-sizing: border-box;
+  display: grid;
+  place-items: center;
+  padding: clamp(10px, 3vw, 28px);
+  background-color: #dfe8cf;
+  background-image:
+    radial-gradient(circle at 25% 25%, #f3c9c9 0 6px, transparent 7px),
+    radial-gradient(circle at 25% 25%, #fff 0 2px, transparent 3px),
+    radial-gradient(circle at 75% 75%, #c9dcb4 0 8px, transparent 9px);
+  background-size: 64px 64px;
+  font-family: Georgia, serif;
+  color: #4a3b2a;
+}
+.ik-demo__sheet {
+  width: min(100%, 840px);
+  box-sizing: border-box;
+  padding: clamp(14px, 3vw, 28px);
+  background: #fffaf0;
+  border: 2px solid #8a6b4a;
+  outline: 6px double #c9a27a;
+  outline-offset: -12px;
+  box-shadow: 0 8px 0 rgba(74, 59, 42, 0.18);
+}
+.ik-demo__head { display: flex; flex-wrap: wrap; align-items: flex-end; justify-content: space-between; gap: 12px; padding: 6px; }
+.ik-demo__kicker { margin: 0; font-style: italic; font-size: 14px; color: #7a8f5a; }
+.ik-demo__title { margin: 0; font: italic 400 clamp(26px, 5vw, 42px)/1.15 Georgia, serif; color: #8a3b3b; }
+.ik-demo__note { margin: 6px 6px 0; font-size: clamp(14px, 2.3vw, 16px); line-height: 1.5; }
+.ik-demo__bar { display: flex; gap: 8px; flex-wrap: wrap; }
+.ik-demo__btn {
+  font: italic 400 15px Georgia, serif;
+  padding: 7px 14px;
+  background: #f3e3c3;
+  color: #4a3b2a;
+  border: 2px solid #8a6b4a;
+  border-radius: 3px;
+  cursor: pointer;
+}
+.ik-demo__btn[aria-pressed="true"] { background: #7a8f5a; color: #fffaf0; }
+.ik-demo__btn:focus-visible { outline: 3px solid #8a3b3b; outline-offset: 2px; }
+.ik-demo__grid {
+  margin: 20px 6px 6px;
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(min(100%, 200px), 1fr));
+  gap: 16px;
+}
+.ik-demo__cell {
+  margin: 0;
+  min-height: 230px;
+  box-sizing: border-box;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  justify-content: center;
+  gap: 24px;
+  padding: 14px;
+  background: #fbf2de;
+  border: 1px solid #c9a27a;
+}
+.ik-demo__cell figcaption { font-style: italic; font-size: 13px; color: #7a6a52; }
+.ik-demo__letters { margin: 0; padding: 4px 18px 4px 6px; font: italic 400 clamp(32px, 6vw, 46px)/1.1 Georgia, serif; color: #3f5a2c; }
+.ik-demo__cta {
+  padding: 12px 22px;
+  background: #8a3b3b;
+  color: #fffaf0;
+  border-radius: 3px;
+  font-size: 16px;
+  text-decoration: none;
+}
+
+/* Component */
+.ik-bell-ring-notify {
+  --ik-duration: 1.4s;
+  --ik-delay: 0s;
+  --ik-ease: ease-in-out;
+  --ik-angle: 22deg;
+  --ik-scale: 1.25;
+  --ik-iterations: 1;
+  --ik-dot: #d93a3a;
+  --ik-dot-size: 14px;
+  position: relative;
+  display: inline-block;
+  max-width: 100%;
+  box-sizing: border-box;
+  transform-origin: 50% 0;
+}
+.ik-bell-ring-notify:not([data-ik-idle]) {
+  animation: ik-bell-ring-notify-swing var(--ik-duration) var(--ik-ease) var(--ik-delay) var(--ik-iterations) both;
+}
+.ik-bell-ring-notify::after {
+  content: "";
+  position: absolute;
+  top: calc(var(--ik-dot-size) * -0.3);
+  right: calc(var(--ik-dot-size) * -0.3);
+  width: var(--ik-dot-size);
+  height: var(--ik-dot-size);
+  box-sizing: border-box;
+  border-radius: 50%;
+  background: var(--ik-dot);
+  border: 2px solid #fffaf0;
+  box-shadow: 0 0 0 1px var(--ik-dot);
+  pointer-events: none;
+}
+.ik-bell-ring-notify:not([data-ik-idle])::after {
+  animation: ik-bell-ring-notify-pop calc(var(--ik-duration) * 0.4) cubic-bezier(0.3, 1.8, 0.5, 1) var(--ik-delay) 1 both;
+}
+.ik-bell-ring-notify--soft { --ik-duration: 2.2s; --ik-angle: 8deg; --ik-dot: #3f5a2c; }
+.ik-bell-ring-notify[data-ik-loop] { --ik-iterations: infinite; }
+.ik-bell-ring-notify[data-ik-paused] { animation-play-state: paused; }
+.ik-bell-ring-notify:focus-visible { outline: 3px solid #8a3b3b; outline-offset: 6px; }
+
+/* The swing ends by 70%, so a repeating bell rests between rings. */
+@keyframes ik-bell-ring-notify-swing {
+  0%, 70%, 100% { transform: rotate(0deg); }
+  8% { transform: rotate(var(--ik-angle)); }
+  16% { transform: rotate(calc(var(--ik-angle) * -0.85)); }
+  24% { transform: rotate(calc(var(--ik-angle) * 0.7)); }
+  32% { transform: rotate(calc(var(--ik-angle) * -0.55)); }
+  40% { transform: rotate(calc(var(--ik-angle) * 0.4)); }
+  48% { transform: rotate(calc(var(--ik-angle) * -0.28)); }
+  56% { transform: rotate(calc(var(--ik-angle) * 0.14)); }
+  63% { transform: rotate(calc(var(--ik-angle) * -0.05)); }
+}
+@keyframes ik-bell-ring-notify-pop {
+  0% { transform: scale(0); }
+  70% { transform: scale(var(--ik-scale)); }
+  100% { transform: scale(1); }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .ik-bell-ring-notify:not([data-ik-idle]) { animation: none; }
+  .ik-bell-ring-notify:not([data-ik-idle])::after {
+    animation: ik-bell-ring-notify-fade 0.4s linear 1 both;
+  }
+  @keyframes ik-bell-ring-notify-fade {
+    from { opacity: 0; }
+    to { opacity: 1; }
+  }
+}

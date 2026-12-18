@@ -9,7 +9,7 @@
 <body class="ik-demo">
 <main class="ik-demo__stage">
 <!-- ik:start -->
-<section class="ik-guestbook-two-hosts-notice" aria-labelledby="ik-gth-title">
+<section class="ik-guestbook-two-hosts-notice" data-ik-default="inkwell" aria-labelledby="ik-gth-title">
   <div class="ik-guestbook-two-hosts-notice__cover">
     <p class="ik-guestbook-two-hosts-notice__crest" aria-hidden="true">&#10086;</p>
     <h2 class="ik-guestbook-two-hosts-notice__title" id="ik-gth-title">The Visitors' Book</h2>
@@ -18,12 +18,12 @@
   <div class="ik-guestbook-two-hosts-notice__page">
     <p class="ik-guestbook-two-hosts-notice__lead">Please leave a line! I keep two books open, because one of them is
       always on holiday. Write in either
-      <a class="ik-guestbook-two-hosts-notice__host" href="#" data-ik-host="inkwell" aria-pressed="false">the Inkwell book</a>
+      <button type="button" class="ik-guestbook-two-hosts-notice__host" data-ik-host="inkwell" aria-pressed="false">the Inkwell book</button>
       or
-      <a class="ik-guestbook-two-hosts-notice__host" href="#" data-ik-host="pressed" aria-pressed="false">the Pressed-Leaf book</a>.
+      <button type="button" class="ik-guestbook-two-hosts-notice__host" data-ik-host="pressed" aria-pressed="false">the Pressed-Leaf book</button>.
     </p>
     <div class="ik-guestbook-two-hosts-notice__detail" aria-live="polite">
-      <p class="ik-guestbook-two-hosts-notice__pick">&#8592; tap a book to see how it opens.</p>
+      <p class="ik-guestbook-two-hosts-notice__pick">&#8593; tap a book to see how it opens.</p>
     </div>
     <aside class="ik-guestbook-two-hosts-notice__slip">
       <p class="ik-guestbook-two-hosts-notice__slip-head">A small note, pinned in</p>

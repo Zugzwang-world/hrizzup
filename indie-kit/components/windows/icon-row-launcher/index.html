@@ -9,7 +9,7 @@
 <body class="ik-demo">
 <main class="ik-demo__stage">
 <!-- ik:start -->
-<div class="ik-icon-row-launcher">
+<div class="ik-icon-row-launcher" data-ik-password="biscuit">
   <div class="ik-icon-row-launcher__desk">
     <ul class="ik-icon-row-launcher__icons">
       <li><button class="ik-icon-row-launcher__icon" type="button" data-ik-open="home" aria-haspopup="dialog">
@@ -26,7 +26,7 @@
         <span class="ik-icon-row-launcher__label">Connect</span></button></li>
       <li><button class="ik-icon-row-launcher__icon" type="button" data-ik-open="help" aria-haspopup="dialog">
         <svg class="ik-icon-row-launcher__art" viewBox="0 0 32 32" xmlns="http://www.w3.org/2000/svg" aria-hidden="true"><circle cx="16" cy="16" r="12" fill="#fff" stroke="#1b1b3a" stroke-width="2"/><path d="M11.5 13a4.5 4.5 0 119 0c0 3-4.5 3-4.5 6" fill="none" stroke="#2a4fbf" stroke-width="3"/><circle cx="16" cy="24" r="1.8" fill="#2a4fbf"/></svg>
-        <span class="ik-icon-row-launcher__label">?</span></button></li>
+        <span class="ik-icon-row-launcher__label">Help.txt</span></button></li>
       <li><button class="ik-icon-row-launcher__icon" type="button" data-ik-open="pet" aria-haspopup="dialog">
         <svg class="ik-icon-row-launcher__art" viewBox="0 0 32 32" xmlns="http://www.w3.org/2000/svg" aria-hidden="true"><ellipse cx="16" cy="19" rx="11" ry="9" fill="#9de08a" stroke="#1b1b3a" stroke-width="2"/><circle cx="12" cy="17" r="1.8" fill="#1b1b3a"/><circle cx="20" cy="17" r="1.8" fill="#1b1b3a"/><path d="M13 22q3 2 6 0" stroke="#1b1b3a" stroke-width="1.6" fill="none"/><path d="M16 10V5" stroke="#1b1b3a" stroke-width="2"/><circle cx="16" cy="4.5" r="2.2" fill="#ee7fb8" stroke="#1b1b3a" stroke-width="1.5"/></svg>
         <span class="ik-icon-row-launcher__label">Blobby</span></button></li>
@@ -40,16 +40,16 @@
     <p class="ik-icon-row-launcher__tip">Click an icon, then press Enter or double-click to open it.</p>
   </div>
   <div class="ik-icon-row-launcher__taskbar">
-    <span class="ik-icon-row-launcher__start">Start</span>
+    <button class="ik-icon-row-launcher__start" type="button" data-ik-start>Start</button>
     <span class="ik-icon-row-launcher__task" data-ik-task hidden></span>
     <span class="ik-icon-row-launcher__clock" data-ik-clock>12:00</span>
   </div>
-  <template data-ik-tpl="home"><p>Welcome to <b>Tilly's Tiny Computer</b>. Everything on this page is a program. Try them all, they are small.</p></template>
-  <template data-ik-tpl="vault"><p>Vault.exe is asking for a password.</p><p class="ik-icon-row-launcher__mono">hint: the name of my first hamster</p></template>
+  <template data-ik-tpl="home"><p>Welcome to <b>Tilly's Tiny Computer</b>. Everything on this page is a program. Try them all, they are small.</p><p>Last updated: Tuesday, after the toast. New: a password on the Vault (good luck) and Blobby now eats.</p></template>
+  <template data-ik-tpl="vault"><form class="ik-icon-row-launcher__vault" data-ik-vault><label class="ik-icon-row-launcher__mono" for="ik-irl-pass">Vault.exe wants a password.<br>hint: my first hamster was named after a snack</label><span class="ik-icon-row-launcher__row"><input class="ik-icon-row-launcher__field" id="ik-irl-pass" type="password" autocomplete="off"><button class="ik-icon-row-launcher__btn" type="submit">Unlock</button></span><p class="ik-icon-row-launcher__mono" data-ik-msg role="status">LOCKED</p></form></template>
   <template data-ik-tpl="directory"><ul><li>/pictures (14 files)</li><li>/poems (3 files, 1 good)</li><li>/mixtapes (9 files)</li></ul></template>
   <template data-ik-tpl="connect"><p>Find me elsewhere:</p><ul><li>the guestbook</li><li>the webring (link back!)</li><li>a postcard, if you dare</li></ul></template>
-  <template data-ik-tpl="help"><p><b>Q:</b> Why is the site so small?<br><b>A:</b> It fits in my pocket that way.</p></template>
-  <template data-ik-tpl="pet"><p class="ik-icon-row-launcher__mono">Blobby is a very small green friend. He likes crumbs and compliments.</p><p>Mood: content (^_^)</p></template>
+  <template data-ik-tpl="help"><p><b>Q:</b> Why is the site so small?<br><b>A:</b> It fits in my pocket that way.</p><p><b>Q:</b> Can I link to you?<br><b>A:</b> Yes please. Use the Connect icon for my button.</p></template>
+  <template data-ik-tpl="pet"><p class="ik-icon-row-launcher__mono">Blobby is a very small green friend. He likes crumbs and compliments.</p><p data-ik-mood role="status">Mood: content (^_^)</p><span class="ik-icon-row-launcher__row"><button class="ik-icon-row-launcher__btn" type="button" data-ik-feed="crumb">Give a crumb</button><button class="ik-icon-row-launcher__btn" type="button" data-ik-feed="praise">Say "nice antenna"</button></span></template>
 </div>
 <!-- ik:end -->
 </main>

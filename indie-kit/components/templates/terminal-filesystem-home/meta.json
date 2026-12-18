@@ -1,0 +1,28 @@
+{
+  "id": "templates/terminal-filesystem-home",
+  "name": "Terminal filesystem home",
+  "category": "templates",
+  "pattern": "home-page-template",
+  "summary": "A quiet one-column home page written like a directory listing: poetic entrance, ASCII banner, path-style links, button row and a changelog.",
+  "tags": ["terminal", "ascii", "filesystem", "changelog", "home", "text-first"],
+  "aesthetics": ["terminal", "minimal", "handmade"],
+  "provenance": "observed",
+  "sources": [{"site": "freckleskies.neocities.org", "url": "https://freckleskies.neocities.org/", "note": "Borrows the text-first one-column structure: a path-style entrance, an ASCII title, navigation written as directory listings and a long dated changelog."}],
+  "tokens": {
+    "--ik-bg": "page background",
+    "--ik-surface": "boxes and entrance panel",
+    "--ik-text": "body text",
+    "--ik-dim": "secondary text",
+    "--ik-accent": "headings, prompts and the current page",
+    "--ik-link": "link colour and banner glow",
+    "--ik-border": "rules and box outlines",
+    "--ik-font-head": "heading and banner font",
+    "--ik-font-body": "body font",
+    "--ik-blink": "cursor blink period"
+  },
+  "slots": ["splash", "banner", "nav", "buttons", "updates", "guestbook", "stats", "noscript note"],
+  "js": true,
+  "motion": "css",
+  "a11y": "Real links and a button; the ASCII banner has a text label; the cursor stops blinking under reduced motion.",
+  "seen_on": []
+}

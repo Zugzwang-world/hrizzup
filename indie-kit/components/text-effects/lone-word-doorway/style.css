@@ -3,7 +3,7 @@
 .ik-demo__stage {
   min-height: 100vh; box-sizing: border-box; display: grid; place-items: center; padding: 20px;
   background:
-    radial-gradient(circle at 82% 18%, #f6efd0 0 28px, rgba(246, 239, 208, .18) 29px 70px, transparent 71px),
+    radial-gradient(circle at calc(100% - 64px) 64px, #f6efd0 0 22px, rgba(246, 239, 208, .16) 23px 50px, transparent 51px),
     linear-gradient(#0f1830, #26325e 60%, #4b4472);
 }
 

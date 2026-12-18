@@ -13,7 +13,8 @@ A sidebar-style info box in the shape of a paper card with folder tabs. Clicking
 - `__tabs`, `__tab` - the tab buttons
 - `__body` - holds the loader and the panels
 - `__loader`, `__loadtext`, `__bar`, `__fill`, `__hint` - the placeholder
-- `__panel` - one panel per tab
+- `__panel` - one panel per tab; the Videos panel uses drawn CSS thumbnails (`__thumb`, `__thumb--cat`, `--zine`, `--rain`)
+- `__jar`, `__lid`, `__glass`, `__label`, `__flavour`, `__small`, `__note` - a drawn jam jar beside the panels with today's flavour (drops below them under 600px)
 
 ## Customise
 | Token | Controls |

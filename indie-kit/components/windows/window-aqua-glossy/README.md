@@ -5,7 +5,7 @@ A pinstriped window with a glossy title bar and three round traffic-light button
 The mid-2000s "lickable" window: fine horizontal pinstripes, a silver gradient title bar, and three glass buttons (red, amber, green) whose symbols appear when you hover the bar. The demo is a shelf of jam jars you can hold up to the light.
 
 ## Seen on
-Common indie-web pattern.
+Common indie-web pattern; no single source.
 
 ## Anatomy
 - `.ik-window-aqua-glossy` - root, tokens and width

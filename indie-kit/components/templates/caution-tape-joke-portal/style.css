@@ -1,0 +1,146 @@
+.ik-demo { margin: 0; }
+.ik-demo__stage { min-height: 100vh; background: #0a0a0a; }
+
+.ik-caution-tape-joke-portal {
+  --ik-bg: #0e0e10;
+  --ik-surface: #1b1b20;
+  --ik-text: #f1f1e6;
+  --ik-accent: #ffe600;
+  --ik-accent-2: #ff2fa0;
+  --ik-border: #ffe600;
+  --ik-tape-dark: #111111;
+  --ik-heading-font: Impact, "Arial Narrow Bold", sans-serif;
+  --ik-body-font: "Courier New", Courier, monospace;
+  --ik-link: #7df9ff;
+  position: relative;
+  min-height: 100vh;
+  box-sizing: border-box;
+  background-color: var(--ik-bg);
+  background-image: radial-gradient(rgba(255, 230, 0, 0.1) 1px, transparent 1.5px);
+  background-size: 18px 18px;
+  color: var(--ik-text);
+  font-family: var(--ik-body-font);
+  font-size: 15px;
+  line-height: 1.5;
+  overflow-x: hidden;
+}
+.ik-caution-tape-joke-portal *, .ik-caution-tape-joke-portal *::before, .ik-caution-tape-joke-portal *::after { box-sizing: border-box; }
+.ik-caution-tape-joke-portal a { color: var(--ik-link); }
+.ik-caution-tape-joke-portal a:focus-visible, .ik-caution-tape-joke-portal button:focus-visible, .ik-caution-tape-joke-portal textarea:focus-visible { outline: 3px solid var(--ik-accent-2); outline-offset: 2px; }
+.ik-caution-tape-joke-portal h1, .ik-caution-tape-joke-portal h2, .ik-caution-tape-joke-portal h3 { font-family: var(--ik-heading-font); font-weight: normal; letter-spacing: 0.04em; margin: 0; }
+
+/* splash */
+.ik-caution-tape-joke-portal__splash { text-align: center; padding: 0 0 22px; border-bottom: 4px double var(--ik-accent); }
+.ik-caution-tape-joke-portal__tape {
+  overflow: hidden;
+  background: repeating-linear-gradient(-45deg, var(--ik-accent) 0 16px, var(--ik-tape-dark) 16px 32px);
+  padding: 6px 0;
+  border-block: 3px solid var(--ik-tape-dark);
+  transform: rotate(-1.2deg);
+  margin: 14px -10px;
+}
+.ik-caution-tape-joke-portal__tape--crime { transform: rotate(1deg); background: repeating-linear-gradient(-45deg, #ff3b3b 0 16px, var(--ik-tape-dark) 16px 32px); }
+.ik-caution-tape-joke-portal__tape-run {
+  display: inline-block;
+  white-space: nowrap;
+  padding: 2px 10px;
+  background: var(--ik-tape-dark);
+  color: var(--ik-accent);
+  font: 20px/1.1 var(--ik-heading-font);
+  letter-spacing: 0.14em;
+  animation: ik-caution-tape-joke-portal-run 22s linear infinite;
+}
+.ik-caution-tape-joke-portal__tape-run--rev { color: #ff6b6b; animation-direction: reverse; }
+.ik-caution-tape-joke-portal__tape-run b { color: #fff; }
+@keyframes ik-caution-tape-joke-portal-run { from { transform: translateX(0); } to { transform: translateX(-35%); } }
+.ik-caution-tape-joke-portal__welcome { font-size: clamp(26px, 6vw, 52px); line-height: 1.05; color: var(--ik-accent); padding: 8px 12px 0; text-shadow: 3px 3px 0 var(--ik-accent-2); }
+.ik-caution-tape-joke-portal__welcome em { color: #fff; font-style: normal; }
+.ik-caution-tape-joke-portal__sub { margin: 4px 0 8px; font-size: 13px; color: #c9c9bd; }
+.ik-caution-tape-joke-portal__warnings { list-style: square; display: inline-block; text-align: left; margin: 4px 0; padding: 8px 18px 8px 36px; background: var(--ik-surface); border: 2px dashed var(--ik-accent); max-width: min(560px, calc(100% - 24px)); }
+.ik-caution-tape-joke-portal__warnings li::marker { color: var(--ik-accent-2); }
+.ik-caution-tape-joke-portal__enter { margin: 16px 0 4px; }
+.ik-caution-tape-joke-portal__enter-link {
+  display: inline-block; padding: 10px 22px;
+  font: clamp(20px, 4vw, 30px) var(--ik-heading-font);
+  color: var(--ik-tape-dark) !important;
+  background: var(--ik-accent);
+  text-decoration: none;
+  border: 4px solid;
+  border-color: #fff #8a7a00 #8a7a00 #fff;
+  animation: ik-caution-tape-joke-portal-pulse 1.6s steps(2) infinite;
+}
+.ik-caution-tape-joke-portal__enter-link:hover { background: var(--ik-accent-2); color: #fff !important; }
+@keyframes ik-caution-tape-joke-portal-pulse { 50% { transform: translateY(-3px); } }
+.ik-caution-tape-joke-portal__tiny { font-size: 12px; color: #b9b9ad; margin: 4px 0 0; }
+
+/* home */
+.ik-caution-tape-joke-portal__home { max-width: 860px; margin: 0 auto; padding: 18px 12px 28px; }
+.ik-caution-tape-joke-portal__bgm { display: flex; flex-wrap: wrap; align-items: center; gap: 6px 14px; padding: 8px 12px; background: var(--ik-surface); border: 2px solid var(--ik-border); }
+.ik-caution-tape-joke-portal__bgm p { margin: 0; }
+.ik-caution-tape-joke-portal__bgm-note { color: #ffd0a0; flex: 1 1 100%; font-size: 13px; }
+.ik-caution-tape-joke-portal__bgm-label { flex: 1; }
+.ik-caution-tape-joke-portal__fire { display: inline-block; }
+.ik-caution-tape-joke-portal__fire[data-ik-on] { animation: ik-caution-tape-joke-portal-flick 0.7s steps(2) infinite; }
+@keyframes ik-caution-tape-joke-portal-flick { 50% { transform: scale(1.18) rotate(4deg); } }
+.ik-caution-tape-joke-portal__btn {
+  font: 13px var(--ik-body-font); font-weight: bold; padding: 4px 10px;
+  color: var(--ik-tape-dark); background: #e8e8e0; cursor: pointer;
+  border: 2px solid; border-color: #fff #666 #666 #fff;
+}
+.ik-caution-tape-joke-portal__btn:active, .ik-caution-tape-joke-portal__btn[aria-pressed="true"] { border-color: #666 #fff #fff #666; background: var(--ik-accent); }
+.ik-caution-tape-joke-portal__nav { display: grid; grid-template-columns: repeat(4, minmax(0, 1fr)); gap: 10px; margin: 14px 0; }
+.ik-caution-tape-joke-portal__nav section { border-left: 4px solid var(--ik-accent-2); padding-left: 8px; }
+.ik-caution-tape-joke-portal__nav h2 { font-size: 15px; color: var(--ik-accent); text-transform: uppercase; }
+.ik-caution-tape-joke-portal__nav a { display: inline-block; margin-right: 6px; }
+.ik-caution-tape-joke-portal__nav a[aria-current] { color: var(--ik-accent); text-decoration: none; background: #3a3300; padding: 0 4px; }
+.ik-caution-tape-joke-portal__columns { display: grid; grid-template-columns: minmax(0, 5fr) minmax(0, 6fr); gap: 14px; }
+.ik-caution-tape-joke-portal__status, .ik-caution-tape-joke-portal__updates, .ik-caution-tape-joke-portal__buttons, .ik-caution-tape-joke-portal__linkback { background: var(--ik-surface); border: 2px solid var(--ik-border); padding: 10px 14px 14px; min-width: 0; }
+.ik-caution-tape-joke-portal__status h2, .ik-caution-tape-joke-portal__updates h2, .ik-caution-tape-joke-portal__buttons h2, .ik-caution-tape-joke-portal__linkback h2 { font-size: 20px; color: var(--ik-accent); border-bottom: 2px dotted var(--ik-accent-2); margin-bottom: 8px; }
+.ik-caution-tape-joke-portal__status h3 { font-size: 15px; color: var(--ik-accent-2); margin: 10px 0 2px; }
+.ik-caution-tape-joke-portal__mood-face { font: bold 32px var(--ik-body-font); color: var(--ik-accent); margin: 0; }
+.ik-caution-tape-joke-portal__mood-line { margin: 0 0 6px; }
+.ik-caution-tape-joke-portal__moods { display: flex; flex-wrap: wrap; gap: 6px; }
+.ik-caution-tape-joke-portal__now { margin: 0; padding-left: 18px; }
+.ik-caution-tape-joke-portal__updates ol { margin: 0; padding: 0; list-style: none; }
+.ik-caution-tape-joke-portal__updates li { padding: 4px 0; border-bottom: 1px dashed #555; }
+.ik-caution-tape-joke-portal__updates time { color: var(--ik-accent); font-weight: bold; margin-right: 6px; }
+.ik-caution-tape-joke-portal__secret-hint { font-size: 13px; margin: 10px 0 0; }
+.ik-caution-tape-joke-portal__buttons, .ik-caution-tape-joke-portal__linkback { margin-top: 14px; }
+.ik-caution-tape-joke-portal__buttons ul { list-style: none; margin: 0; padding: 0; display: flex; flex-wrap: wrap; gap: 8px; }
+.ik-caution-tape-joke-portal__buttons a {
+  display: grid; place-items: center; width: 88px; height: 31px;
+  font: bold 9px/1.1 var(--ik-body-font); text-align: center; text-decoration: none;
+  color: var(--ik-tape-dark); background: linear-gradient(#f4f4ea, #b8b8ac);
+  border: 2px solid; border-color: #fff #555 #555 #fff;
+}
+.ik-caution-tape-joke-portal__buttons li:nth-child(3n) a { background: linear-gradient(#fff39a, #d7bf00); }
+.ik-caution-tape-joke-portal__buttons li:nth-child(4n+2) a { background: linear-gradient(#ffc0e0, #e0589e); }
+.ik-caution-tape-joke-portal__linkback p { margin: 0 0 6px; }
+.ik-caution-tape-joke-portal__linkback textarea { width: 100%; font: 12px var(--ik-body-font); color: #d8ffd0; background: #060606; border: 2px inset #777; padding: 6px; resize: vertical; margin-bottom: 6px; }
+.ik-caution-tape-joke-portal__copied { margin-left: 8px; color: #9dff9d; }
+.ik-caution-tape-joke-portal__footer { text-align: center; margin-top: 18px; font-size: 12px; color: #b9b9ad; }
+
+/* popup */
+.ik-caution-tape-joke-portal__popup {
+  position: fixed; z-index: 20; left: 50%; top: 50%; width: min(340px, calc(100vw - 24px));
+  transform: translate(-50%, -50%);
+  background: #d4d0c8; color: #111;
+  border: 3px solid; border-color: #fff #404040 #404040 #fff;
+  box-shadow: 6px 6px 0 rgba(0, 0, 0, 0.7);
+}
+.ik-caution-tape-joke-portal__popup[hidden] { display: none; }
+.ik-caution-tape-joke-portal__popup-bar { display: flex; justify-content: space-between; align-items: center; padding: 3px 4px 3px 8px; background: linear-gradient(90deg, #8a0030, #e0307f); color: #fff; font: bold 13px var(--ik-body-font); }
+.ik-caution-tape-joke-portal__close { width: 22px; height: 20px; padding: 0; font: bold 12px var(--ik-body-font); background: #d4d0c8; border: 2px solid; border-color: #fff #404040 #404040 #fff; cursor: pointer; }
+.ik-caution-tape-joke-portal__popup-body { display: flex; gap: 12px; align-items: center; padding: 14px; }
+.ik-caution-tape-joke-portal__popup-body p { margin: 0; }
+.ik-caution-tape-joke-portal__popup a { color: #0b3d91; }
+.ik-caution-tape-joke-portal__popup-icon { flex: none; width: 38px; height: 38px; display: grid; place-items: center; font: bold 26px var(--ik-body-font); background: var(--ik-accent); border: 3px solid #111; border-radius: 50%; }
+
+@media (max-width: 700px) {
+  .ik-caution-tape-joke-portal__columns { grid-template-columns: minmax(0, 1fr); }
+  .ik-caution-tape-joke-portal__nav { grid-template-columns: repeat(2, minmax(0, 1fr)); }
+}
+@media (max-width: 380px) { .ik-caution-tape-joke-portal__nav { grid-template-columns: minmax(0, 1fr); } }
+@media (prefers-reduced-motion: reduce) {
+  .ik-caution-tape-joke-portal__tape-run, .ik-caution-tape-joke-portal__enter-link, .ik-caution-tape-joke-portal__fire[data-ik-on] { animation: none; }
+}

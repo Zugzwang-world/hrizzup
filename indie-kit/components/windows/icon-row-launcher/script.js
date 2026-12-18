@@ -49,6 +49,36 @@
       icon.addEventListener('dblclick', () => open(icon));
     });
     close.addEventListener('click', shut);
+
+    const start = root.querySelector('[data-ik-start]');
+    if (start && icons[0]) start.addEventListener('click', () => open(icons[0]));
+
+    // Little programs inside the window: the vault lock and the pet.
+    const MOODS = {
+      crumb: ['Mood: crunchy (^o^)', 'Mood: full, but would accept one more', 'Mood: asleep on the crumbs (-_-)zz'],
+      praise: ['Mood: blushing (*^_^*)', 'Mood: antenna glowing', 'Mood: insufferably proud'],
+    };
+    const fed = { crumb: 0, praise: 0 };
+    body.addEventListener('submit', (e) => {
+      const form = e.target.closest('[data-ik-vault]');
+      if (!form) return;
+      e.preventDefault();
+      const field = form.querySelector('input');
+      const msg = form.querySelector('[data-ik-msg]');
+      const ok = field.value.trim().toLowerCase() === (root.dataset.ikPassword || 'biscuit');
+      msg.textContent = ok ? 'UNLOCKED. Inside: 3 drawings of clouds and a very old poem.' : 'WRONG. The vault hums disapprovingly.';
+      if (!ok) field.select();
+    });
+    body.addEventListener('click', (e) => {
+      const btn = e.target.closest('[data-ik-feed]');
+      if (!btn) return;
+      const kind = btn.dataset.ikFeed;
+      const list = MOODS[kind];
+      const mood = body.querySelector('[data-ik-mood]');
+      if (!list || !mood) return;
+      mood.textContent = list[fed[kind] % list.length];
+      fed[kind] += 1;
+    });
     win.addEventListener('keydown', (e) => { if (e.key === 'Escape') shut(); });
 
     const first = icons[0];

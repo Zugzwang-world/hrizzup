@@ -4,8 +4,19 @@
   "category": "layouts",
   "pattern": "index-card-grid",
   "summary": "Four equal linked cards in a two-by-two grid, each with a looping CSS thumbnail and a lowercase label framed by hearts.",
-  "tags": ["cards", "grid", "kawaii", "menu", "thumbnails", "hearts"],
-  "aesthetics": ["kawaii", "handmade", "2000s"],
+  "tags": [
+    "cards",
+    "grid",
+    "kawaii",
+    "menu",
+    "thumbnails",
+    "hearts"
+  ],
+  "aesthetics": [
+    "kawaii",
+    "handmade",
+    "2000s"
+  ],
   "provenance": "observed",
   "sources": [
     {
@@ -26,7 +37,12 @@
     "--ik-candy": "toybox card tint",
     "--ik-bounce": "toybox bounce time"
   },
-  "slots": ["site title and lead line", "four card labels and links", "footer line"],
+  "slots": [
+    "site title and lead line",
+    "four card labels and links",
+    "one note line per card",
+    "footer line"
+  ],
   "js": false,
   "motion": "css",
   "a11y": "Each card is one link named by its label; thumbnails are decorative and hidden; reduced motion freezes all loops and hover tilt.",

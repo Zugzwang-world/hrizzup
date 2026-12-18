@@ -161,6 +161,8 @@
     { title: 'Seven Minutes To Noon', len: '0:58', bpm: 100, wave: 'triangle', tune: parseTune('c4:1 e4:.5 g4:.5 c5:1 b4:1 a4:1 f4:.5 a4:.5 c5:1 g4:2 d4:1 f4:.5 a4:.5 d5:1 c5:1 b4:1 g4:.5 b4:.5 c5:2') },
     { title: 'Moth Parade (instrumental)', len: '1:10', bpm: 140, wave: 'sawtooth', tune: parseTune('a3:.5 c4:.5 e4:.5 a4:.5 g4:1 e4:1 f3:.5 a3:.5 c4:.5 f4:.5 e4:1 c4:1 g3:.5 b3:.5 d4:.5 g4:.5 f4:1 d4:1 e4:2 r:1') },
     { title: 'Bedsit Bossa No. 2', len: '0:49', bpm: 92, wave: 'sine', tune: parseTune('d4:1 f4:.5 a4:.5 d5:1 c5:.5 a4:.5 bb3:1 d4:.5 f4:.5 bb4:1 a4:1 g4:.5 bb4:.5 d5:1 c5:1 a4:2 r:1') },
+    { title: 'Night Bus Lullaby', len: '1:05', bpm: 84, wave: 'triangle', tune: parseTune('g4:1 e4:.5 d4:.5 c4:1 e4:1 g4:.5 a4:.5 g4:1 e4:2 f4:1 a4:.5 g4:.5 f4:1 d4:1 e4:.5 d4:.5 c4:1 c4:2') },
+    { title: 'Kettle Solo (Live In Kitchen)', len: '0:41', bpm: 150, wave: 'square', tune: parseTune('c5:.5 c5:.5 g4:.5 e4:.5 c5:.5 d5:.5 e5:1 d5:.5 c5:.5 a4:.5 g4:.5 a4:.5 c5:.5 g4:1 c5:.5 e5:.5 g5:1 e5:.5 c5:.5 d5:2') },
   ];
 
   document.querySelectorAll('.ik-rack-deck-player').forEach((root) => {

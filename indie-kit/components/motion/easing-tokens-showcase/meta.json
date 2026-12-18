@@ -1,0 +1,28 @@
+{
+  "id": "motion/easing-tokens-showcase",
+  "name": "Easing tokens showcase",
+  "category": "motion",
+  "pattern": "easing-tokens-showcase",
+  "summary": "The kit's six easing curves as copyable --ik-ease tokens, shown as dots racing the same distance, and testable on a sticker, heading and link.",
+  "tags": ["easing", "tokens", "curves", "timing", "reference", "race", "spring"],
+  "aesthetics": ["minimal", "handmade", "arcade"],
+  "provenance": "common-pattern",
+  "sources": [],
+  "tokens": {
+    "--ik-duration": "length of one out-and-back run",
+    "--ik-delay": "extra start offset",
+    "--ik-ease": "the easing applied to each leg (set it, or use a modifier class)",
+    "--ik-distance": "how far the item runs",
+    "--ik-ease-linear": "constant speed",
+    "--ik-ease-swift": "fast start, long soft landing",
+    "--ik-ease-smooth": "gentle at both ends",
+    "--ik-ease-back": "overshoots then settles",
+    "--ik-ease-spring": "bounces around the finish (linear() curve)",
+    "--ik-ease-steps": "six chunky hops"
+  },
+  "slots": ["any element to race (modifiers --linear, --swift, --smooth, --back, --spring, --steps pick the curve)", "lane labels and curve drawings"],
+  "js": true,
+  "motion": "css",
+  "a11y": "Racers are decorative or ordinary elements; every control is a real button, switch or radio; the demo can pause or restart; with reduced motion nothing runs.",
+  "seen_on": []
+}

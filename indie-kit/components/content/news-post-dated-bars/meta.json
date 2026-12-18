@@ -1,0 +1,31 @@
+{
+  "id": "content/news-post-dated-bars",
+  "name": "News posts with dated header bars",
+  "category": "content",
+  "pattern": "blog-post-list",
+  "summary": "A reverse-chronological news list where each post has a bold date-and-headline bar, a subtitle and a drawn picture, with a newest/oldest toggle.",
+  "tags": ["news", "posts", "blog", "dated", "updates", "shop"],
+  "aesthetics": ["kawaii", "handmade", "stationery"],
+  "provenance": "observed",
+  "sources": [
+    { "site": "silvallyplushie.neocities.org", "url": "https://silvallyplushie.neocities.org/", "note": "News posts listed newest first, each with a bold dated header, a subtitle and images." }
+  ],
+  "tokens": {
+    "--ik-paper": "section paper",
+    "--ik-ink": "text colour",
+    "--ik-bar": "headline bar colour",
+    "--ik-bar-text": "headline bar text",
+    "--ik-date-bg": "date tab colour",
+    "--ik-line": "outline colour",
+    "--ik-pic-a": "picture sky colour",
+    "--ik-pic-b": "picture ground colour",
+    "--ik-font-head": "headline font",
+    "--ik-font-body": "post text font",
+    "--ik-pic-size": "picture width"
+  },
+  "slots": ["section title", "posts: date, headline, subtitle, picture, text", "data-ik-shown (posts visible at first)"],
+  "js": true,
+  "motion": "none",
+  "a11y": "Each post is an article with a real time element; the sort buttons expose pressed state; pictures are labelled; showing older posts moves focus to the first new one.",
+  "seen_on": []
+}

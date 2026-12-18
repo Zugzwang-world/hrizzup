@@ -1,0 +1,62 @@
+{
+ "site": "hillhouse.neocities.org",
+ "url": "https://hillhouse.neocities.org",
+ "title": "hill house",
+ "fetched": [
+  "https://hillhouse.neocities.org/"
+ ],
+ "summary": "Gothic literary-fan site welcoming visitors as haunted-house guests, with guestbook and in-progress pages. Moody and image-heavy.",
+ "aesthetics": [
+  "gothic",
+  "literary"
+ ],
+ "palette": [],
+ "fonts": [],
+ "layout": "Heading, host welcome, notice, quoted passage, guestbook prompt, currently and last played, pages in progress list.",
+ "elements": [
+  {
+   "pattern": "new:haunted-host-welcome",
+   "category": "content",
+   "where": "https://hillhouse.neocities.org/",
+   "desc": "Welcome from the house owner saying ghosts are mostly friendly.",
+   "standout": true
+  },
+  {
+   "pattern": "notice-warning-boxes",
+   "category": "content",
+   "where": "https://hillhouse.neocities.org/",
+   "desc": "Arrow-bulleted notice: image-heavy, needs JavaScript, best on computer.",
+   "standout": false
+  },
+  {
+   "pattern": "poem-lyrics-block",
+   "category": "content",
+   "where": "https://hillhouse.neocities.org/",
+   "desc": "Quoted novel passage about the house standing against its hills.",
+   "standout": false
+  },
+  {
+   "pattern": "guestbook-classic",
+   "category": "social",
+   "where": "https://hillhouse.neocities.org/",
+   "desc": "Sign my guestbook prompt.",
+   "standout": false
+  },
+  {
+   "pattern": "currently-widget",
+   "category": "social",
+   "where": "https://hillhouse.neocities.org/",
+   "desc": "Currently section and last played with and-more link.",
+   "standout": false
+  },
+  {
+   "pattern": "sitemap-page",
+   "category": "layouts",
+   "where": "https://hillhouse.neocities.org/",
+   "desc": "Pages in progress list: fashion inspo, pixel club, gallery, mixtapes, covers, poems.",
+   "standout": false
+  }
+ ],
+ "third_party": [],
+ "notable": "A site framed as a haunted house with friendly ghosts."
+}

@@ -1,0 +1,165 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Parchment lore wiki front page - indie-kit</title>
+<link rel="stylesheet" href="style.css">
+</head>
+<body class="ik-demo">
+<main class="ik-demo__stage">
+<!-- ik:start -->
+<div class="ik-parchment-lore-wiki" data-ik-characters="Odd Pennywhistle::a lamplighter who bargains with moths|Sister Vell Marrowby::keeper of the drowned bell, afraid of exactly one thing|Captain Juniper Rook::sails a ship that only exists on Tuesdays|Ibb the Ink-Blot::started as a spill, now holds a seat on the Council|Hollis Underhaven::cartographer, liar, and best friend of the mapmakers' guild|Mother Brindle::runs the only inn that moves with the seasons" data-ik-worlds="Emberwick, the Lantern Country::a valley where it is always twenty minutes before dusk|The Hollow Tide::an ocean that withdraws every night to reveal a second city|Pennyfold::a paper kingdom, very sensitive to rain|Greywick Deep::mine-towns stacked like honeycomb below the snowline">
+  <header class="ik-parchment-lore-wiki__banner">
+    <svg class="ik-parchment-lore-wiki__crest" viewBox="0 0 64 64" role="img" aria-label="A lantern inside a ring of stars">
+      <circle cx="32" cy="32" r="29" fill="none" stroke="currentColor" stroke-width="3"/>
+      <circle cx="32" cy="32" r="23" fill="none" stroke="currentColor" stroke-width="1" stroke-dasharray="2 4"/>
+      <path d="M26 20h12l3 6v18a4 4 0 0 1-4 4H27a4 4 0 0 1-4-4V26z" fill="currentColor"/>
+      <path d="M29 14h6v6h-6z" fill="currentColor"/>
+      <path d="M29 30h6v10a3 3 0 0 1-6 0z" fill="#f3b73b"/>
+    </svg>
+    <div class="ik-parchment-lore-wiki__titles">
+      <p class="ik-parchment-lore-wiki__eyebrow">a worldbuilding wiki, mostly by hand</p>
+      <h1 class="ik-parchment-lore-wiki__title">The Emberwick Archive</h1>
+      <p class="ik-parchment-lore-wiki__tagline">forty-one characters, nine worlds, and one very patient cartographer</p>
+    </div>
+  </header>
+
+  <nav class="ik-parchment-lore-wiki__nav" aria-label="Archive sections">
+    <ul class="ik-parchment-lore-wiki__navlist">
+      <li><a class="ik-parchment-lore-wiki__navlink is-current" href="#" aria-current="page">Front Page</a></li>
+      <li><a class="ik-parchment-lore-wiki__navlink" href="#">Characters</a></li>
+      <li><a class="ik-parchment-lore-wiki__navlink" href="#">Worlds</a></li>
+      <li><a class="ik-parchment-lore-wiki__navlink" href="#">Literature</a></li>
+      <li><a class="ik-parchment-lore-wiki__navlink" href="#">About the Keeper</a></li>
+    </ul>
+  </nav>
+
+  <div class="ik-parchment-lore-wiki__body">
+    <div class="ik-parchment-lore-wiki__main">
+      <section class="ik-parchment-lore-wiki__start" aria-labelledby="ik-parchment-lore-wiki-start-h">
+        <h2 class="ik-parchment-lore-wiki__heading" id="ik-parchment-lore-wiki-start-h">Where to Start?</h2>
+        <p class="ik-parchment-lore-wiki__lede">New here? The Archive is big and a little tangled, like all good attics. Take these three doors in order and you will not get lost (much).</p>
+        <ol class="ik-parchment-lore-wiki__steps">
+          <li class="ik-parchment-lore-wiki__step"><a href="#"><span class="ik-parchment-lore-wiki__stepnum">1</span><span class="ik-parchment-lore-wiki__steptext"><strong>The Short Intro</strong><small>what Emberwick is, in five minutes</small></span></a></li>
+          <li class="ik-parchment-lore-wiki__step"><a href="#"><span class="ik-parchment-lore-wiki__stepnum">2</span><span class="ik-parchment-lore-wiki__steptext"><strong>Questions Asked Often</strong><small>the FAQ, including "why moths?"</small></span></a></li>
+          <li class="ik-parchment-lore-wiki__step"><a href="#"><span class="ik-parchment-lore-wiki__stepnum">3</span><span class="ik-parchment-lore-wiki__steptext"><strong>How Magic Works</strong><small>rules, costs, and loopholes</small></span></a></li>
+        </ol>
+      </section>
+
+      <section class="ik-parchment-lore-wiki__explore" aria-labelledby="ik-parchment-lore-wiki-explore-h">
+        <h2 class="ik-parchment-lore-wiki__heading" id="ik-parchment-lore-wiki-explore-h">Go Exploring!</h2>
+        <div class="ik-parchment-lore-wiki__random">
+          <button class="ik-parchment-lore-wiki__button" type="button" data-ik-pick="characters">Random Character</button>
+          <button class="ik-parchment-lore-wiki__button ik-parchment-lore-wiki__button--alt" type="button" data-ik-pick="worlds">Random World</button>
+        </div>
+        <p class="ik-parchment-lore-wiki__result" role="status" aria-live="polite">Press a button and the Archive will open a drawer at random.</p>
+        <div class="ik-parchment-lore-wiki__shelf">
+          <a class="ik-parchment-lore-wiki__shelfitem" href="#"><span class="ik-parchment-lore-wiki__spines" aria-hidden="true"><i></i><i></i><i></i><i></i><i></i></span>View All Characters</a>
+          <a class="ik-parchment-lore-wiki__shelfitem" href="#"><span class="ik-parchment-lore-wiki__spines ik-parchment-lore-wiki__spines--b" aria-hidden="true"><i></i><i></i><i></i><i></i></span>Latest Literature</a>
+        </div>
+      </section>
+
+      <section class="ik-parchment-lore-wiki__directory" aria-labelledby="ik-parchment-lore-wiki-dir-h">
+        <h2 class="ik-parchment-lore-wiki__heading" id="ik-parchment-lore-wiki-dir-h">The Directories</h2>
+        <div class="ik-parchment-lore-wiki__dirgrid">
+          <article class="ik-parchment-lore-wiki__sheet">
+            <h3 class="ik-parchment-lore-wiki__sheethead">Character Directory</h3>
+            <dl class="ik-parchment-lore-wiki__stats">
+              <dt>Name</dt><dd>Odd Pennywhistle</dd>
+              <dt>Species</dt><dd>human, mostly</dd>
+              <dt>Job</dt><dd>lamplighter</dd>
+              <dt>Fear</dt><dd>stairs that count back</dd>
+              <dt>Theme</dt><dd>one flute, slightly flat</dd>
+            </dl>
+            <a class="ik-parchment-lore-wiki__more" href="#">open the full sheet &rarr;</a>
+          </article>
+          <article class="ik-parchment-lore-wiki__sheet ik-parchment-lore-wiki__sheet--tidbits">
+            <h3 class="ik-parchment-lore-wiki__sheethead">Tidbits Directory</h3>
+            <ul class="ik-parchment-lore-wiki__tidbits">
+              <li><a href="#">Why lanterns burn blue in Greywick</a></li>
+              <li><a href="#">A short history of the Tuesday ship</a></li>
+              <li><a href="#">Foods you should not eat in Pennyfold</a></li>
+              <li><a href="#">Ibb's seating chart, annotated</a></li>
+            </ul>
+            <a class="ik-parchment-lore-wiki__more" href="#">all 63 tidbits &rarr;</a>
+          </article>
+        </div>
+      </section>
+    </div>
+
+    <aside class="ik-parchment-lore-wiki__side" aria-label="Sidebar">
+      <section class="ik-parchment-lore-wiki__featured" aria-labelledby="ik-parchment-lore-wiki-feat-h">
+        <h2 class="ik-parchment-lore-wiki__heading ik-parchment-lore-wiki__heading--small" id="ik-parchment-lore-wiki-feat-h">Character of the Week</h2>
+        <p class="ik-parchment-lore-wiki__dates">14 &ndash; 20 December</p>
+        <figure class="ik-parchment-lore-wiki__portrait" data-ik-week="0">
+          <svg viewBox="0 0 120 120" role="img" aria-label="Portrait: a hooded lamplighter holding a small lantern">
+            <rect width="120" height="120" fill="#264f55"/>
+            <circle cx="92" cy="26" r="9" fill="#f3b73b" opacity=".9"/>
+            <path d="M60 30c-18 0-28 14-28 32v38h56V62c0-18-10-32-28-32z" fill="#8c3b26"/>
+            <ellipse cx="60" cy="58" rx="15" ry="17" fill="#f1d3ac"/>
+            <path d="M44 56c2-14 30-14 32 0-8-6-24-6-32 0z" fill="#5b2315"/>
+            <circle cx="54" cy="60" r="2" fill="#2d1a10"/><circle cx="66" cy="60" r="2" fill="#2d1a10"/>
+            <path d="M55 69q5 4 10 0" stroke="#2d1a10" stroke-width="1.6" fill="none"/>
+            <rect x="82" y="68" width="14" height="20" rx="3" fill="#f3b73b"/>
+            <path d="M85 68v-6h8v6" stroke="#2d1a10" stroke-width="2" fill="none"/>
+          </svg>
+          <figcaption><strong>Odd Pennywhistle</strong> lights 400 lamps a night and has named every one. This week: new sheet, new theme tune.</figcaption>
+        </figure>
+        <figure class="ik-parchment-lore-wiki__portrait" data-ik-week="1" hidden>
+          <svg viewBox="0 0 120 120" role="img" aria-label="Portrait: a round ink blot with two white eyes wearing a tiny crown">
+            <rect width="120" height="120" fill="#4a3a6b"/>
+            <path d="M60 24c26 0 40 20 34 42-4 16-20 28-34 28S30 82 26 66C20 44 34 24 60 24z" fill="#16121f"/>
+            <circle cx="48" cy="58" r="8" fill="#f6ecd3"/><circle cx="72" cy="58" r="8" fill="#f6ecd3"/>
+            <circle cx="50" cy="59" r="3.5" fill="#16121f"/><circle cx="70" cy="59" r="3.5" fill="#16121f"/>
+            <path d="M46 20l6 8 8-10 8 10 6-8v12H46z" fill="#f3b73b"/>
+          </svg>
+          <figcaption><strong>Ibb the Ink-Blot</strong> sits on the Council by right of spillage. Votes with a splat.</figcaption>
+        </figure>
+        <div class="ik-parchment-lore-wiki__weekctl">
+          <button class="ik-parchment-lore-wiki__tiny" type="button" data-ik-week-step="-1" aria-label="Previous week's character">&lsaquo; last week</button>
+          <button class="ik-parchment-lore-wiki__tiny" type="button" data-ik-week-step="1" aria-label="Next character">next &rsaquo;</button>
+        </div>
+      </section>
+
+      <section class="ik-parchment-lore-wiki__updates" aria-labelledby="ik-parchment-lore-wiki-upd-h">
+        <h2 class="ik-parchment-lore-wiki__heading ik-parchment-lore-wiki__heading--small" id="ik-parchment-lore-wiki-upd-h">Archive Log</h2>
+        <div class="ik-parchment-lore-wiki__tabs" role="tablist" aria-label="Log">
+          <button class="ik-parchment-lore-wiki__tab is-on" type="button" role="tab" aria-selected="true" data-ik-tab="updates">Updates</button>
+          <button class="ik-parchment-lore-wiki__tab" type="button" role="tab" aria-selected="false" data-ik-tab="todo">To-Do</button>
+        </div>
+        <ul class="ik-parchment-lore-wiki__log" data-ik-panel="updates" role="tabpanel">
+          <li><time>12 Dec</time> Added Sister Vell's full sheet and her bell.</li>
+          <li><time>06 Dec</time> Fixed the Hollow Tide map (the tide was upside down).</li>
+          <li><time>29 Nov</time> New short story: <em>The Tuesday Ship</em>.</li>
+        </ul>
+        <ul class="ik-parchment-lore-wiki__log" data-ik-panel="todo" role="tabpanel" hidden>
+          <li>[ ] draw Pennyfold's rain gutters</li>
+          <li>[ ] finish magic costs table</li>
+          <li>[x] argue with Ibb about the Council</li>
+          <li>[ ] find where I put the moth rules</li>
+        </ul>
+      </section>
+
+      <section class="ik-parchment-lore-wiki__sprites" aria-labelledby="ik-parchment-lore-wiki-spr-h">
+        <h2 class="ik-parchment-lore-wiki__heading ik-parchment-lore-wiki__heading--small" id="ik-parchment-lore-wiki-spr-h">Sprite Corner</h2>
+        <div class="ik-parchment-lore-wiki__stage" data-ik-sprites>
+          <svg class="ik-parchment-lore-wiki__sprite ik-parchment-lore-wiki__sprite--fox" viewBox="0 0 16 12" aria-hidden="true"><path fill="#c4602d" d="M1 1h2v3h2v1h5V4h2V1h2v6h-2v2h-1v2h-2V9H6v2H4V9H3V7H1z"/><path fill="#f6ecd3" d="M3 5h2v2H3zM11 5h2v2h-2z"/><path fill="#2d1a10" d="M4 5h1v1H4zM11 5h1v1h-1z"/></svg>
+          <svg class="ik-parchment-lore-wiki__sprite ik-parchment-lore-wiki__sprite--moth" viewBox="0 0 16 12" aria-hidden="true"><path fill="#e9dcc0" d="M0 2h4l2 3 2-3 2 3 2-3h4v4l-3 3-3-2-2 2-2-2-3 2-3-3z"/><path fill="#2d1a10" d="M7 4h2v6H7z"/></svg>
+          <svg class="ik-parchment-lore-wiki__sprite ik-parchment-lore-wiki__sprite--blot" viewBox="0 0 16 12" aria-hidden="true"><path fill="#16121f" d="M3 3h10v2h2v5H1V5h2z"/><path fill="#f6ecd3" d="M5 5h2v2H5zM9 5h2v2H9z"/></svg>
+        </div>
+        <button class="ik-parchment-lore-wiki__tiny" type="button" data-ik-sprite-toggle aria-pressed="false">pause the critters</button>
+      </section>
+    </aside>
+  </div>
+
+  <footer class="ik-parchment-lore-wiki__footer">
+    <p>Everything here was written by Tamsin Ashby and may be borrowed for your own stories if you say so nicely. Maps are never to scale.</p>
+    <p class="ik-parchment-lore-wiki__fine">The Emberwick Archive &middot; est. 2019 &middot; <a href="#">credits</a> &middot; <a href="#">contact the Keeper</a></p>
+  </footer>
+</div>
+<!-- ik:end -->
+</main>
+<script src="script.js"></script>
+</body>
+</html>

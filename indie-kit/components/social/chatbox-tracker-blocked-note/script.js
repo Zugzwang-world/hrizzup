@@ -2,9 +2,15 @@
   'use strict';
   const KEY = 'ik:chatbox-tracker-blocked-note';
   const SEED = [
-    ['moth_lamp', 'is the porch light on? i can see it from the lane'],
-    ['pim', 'new banner is so good, stealing the colours (kidding)'],
-    ['hollyhock', 'anyone else up at 3am refreshing this page'],
+    ['21:02', 'moth_lamp', 'is the porch light on? i can see it from the lane'],
+    ['21:04', 'pim', 'new banner is so good, stealing the colours (kidding)'],
+    ['21:09', 'moth_lamp', 'pim you said that about the last banner too'],
+    ['21:11', 'pim', 'and i meant it both times'],
+    ['22:30', 'wrenfeather', 'tried to say hi yesterday and the box was blank. turned my shield off for this page and now it works!'],
+    ['22:31', 'wrenfeather', 'anyway hello. nice porch. where do i wipe my feet'],
+    ['23:47', 'quill', 'the tea emoji button doesn\'t exist and i miss it every time'],
+    ['02:58', 'hollyhock', 'anyone else up at 3am refreshing this page'],
+    ['03:01', 'moth_lamp', 'always. the light stays on'],
   ];
 
   document.querySelectorAll('.ik-chatbox-tracker-blocked-note').forEach((root) => {
@@ -20,7 +26,7 @@
       const saved = JSON.parse(localStorage.getItem(KEY) || 'null');
       if (Array.isArray(saved)) messages = saved.slice(-max);
     } catch (err) { messages = []; }
-    if (!messages.length) messages = SEED.map(([who, text], i) => ({ who, text, t: '0' + (i + 7) + ':1' + i, me: false }));
+    if (!messages.length) messages = SEED.map(([t, who, text]) => ({ who, text, t, me: false }));
 
     const draw = () => {
       log.textContent = '';

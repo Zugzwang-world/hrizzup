@@ -1,0 +1,36 @@
+{
+  "id": "templates/pastel-shop-tabbed-boxes",
+  "name": "Pastel shop with tabbed boxes",
+  "category": "templates",
+  "pattern": "home-page-template",
+  "summary": "A pastel layout-shop home page: strip header, folder tabs, status panel, product cards, project table, news, letter form, button wall and a poll.",
+  "tags": ["template", "shop", "pastel", "tabs", "home", "kawaii", "poll"],
+  "aesthetics": ["kawaii", "handmade", "maximalist"],
+  "provenance": "observed",
+  "sources": [
+    {
+      "site": "itinerae.shop",
+      "url": "https://itinerae.shop",
+      "note": "Borrows the stacked boxed sections under a strip header and five folder tabs, with a status panel up top and a poll at the bottom, all in dense pastel."
+    }
+  ],
+  "tokens": {
+    "--ik-bg": "page background",
+    "--ik-surface": "box and card background",
+    "--ik-text": "text colour",
+    "--ik-accent": "main accent pink",
+    "--ik-accent-2": "second accent (lilac) and box shadows",
+    "--ik-mint": "mint highlight",
+    "--ik-butter": "butter highlight",
+    "--ik-sky": "sky highlight",
+    "--ik-border": "outline colour for boxes and buttons",
+    "--ik-font-head": "heading font",
+    "--ik-font-body": "body font",
+    "--ik-font-pixel": "label and button font"
+  },
+  "slots": ["header", "nav", "status", "shop", "projects", "updates", "contact", "buttons", "poll", "footer"],
+  "js": true,
+  "motion": "css",
+  "a11y": "Tabs and buttons are real links and buttons; falling butterflies and the scrolling strip are hidden from screen readers, can be switched off, and stop under reduced motion.",
+  "seen_on": []
+}

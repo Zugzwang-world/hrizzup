@@ -26,12 +26,12 @@
   --ik-inactive-b: #7b7b7b;
   --ik-paper: #ffffff;
   --ik-ink: #000000;
-  --ik-width: 520px;
+  --ik-width: 680px;
   box-sizing: border-box;
   width: 100%;
   max-width: var(--ik-width);
   font-family: var(--ik-font);
-  font-size: 13px;
+  font-size: 14px;
   color: var(--ik-ink);
 }
 .ik-window-win9x *, .ik-window-win9x *::before, .ik-window-win9x *::after { box-sizing: border-box; }
@@ -117,14 +117,14 @@
 .ik-window-win9x__text {
   display: block;
   width: 100%;
-  height: 230px;
+  height: min(340px, 60vh);
   margin: 0;
   padding: 4px 6px;
   border: 0;
   resize: none;
   font-family: var(--ik-mono);
-  font-size: 14px;
-  line-height: 1.35;
+  font-size: 15px;
+  line-height: 1.4;
   color: var(--ik-ink);
   background: var(--ik-paper);
 }

@@ -1,0 +1,127 @@
+/* Demo backdrop: pastel gingham notebook page. */
+.ik-demo { margin: 0; }
+.ik-demo__stage {
+  min-height: 100vh;
+  box-sizing: border-box;
+  display: grid;
+  place-items: center;
+  padding: clamp(10px, 3vw, 28px);
+  background-color: #ffeef6;
+  background-image:
+    repeating-linear-gradient(0deg, rgba(255, 160, 200, 0.28) 0 16px, transparent 16px 32px),
+    repeating-linear-gradient(90deg, rgba(255, 160, 200, 0.28) 0 16px, transparent 16px 32px);
+  font-family: "Comic Sans MS", "Comic Neue", "Chalkboard SE", cursive;
+  color: #5a3a52;
+}
+.ik-demo__sheet {
+  width: min(100%, 840px);
+  box-sizing: border-box;
+  padding: clamp(14px, 3vw, 28px);
+  background: #fffafc;
+  border: 4px dotted #ff9cc6;
+  border-radius: 26px;
+}
+.ik-demo__head { display: flex; flex-wrap: wrap; align-items: flex-end; justify-content: space-between; gap: 12px; }
+.ik-demo__kicker { margin: 0; font-size: 14px; color: #b05a8a; }
+.ik-demo__title { margin: 0; font-size: clamp(32px, 7vw, 56px); line-height: 1.1; color: #e0589a; text-shadow: 3px 3px 0 #ffd4e8; }
+.ik-demo__note { margin: 8px 0 0; font-size: clamp(14px, 2.4vw, 17px); }
+.ik-demo__btn {
+  font: 700 15px "Comic Sans MS", "Comic Neue", "Chalkboard SE", cursive;
+  padding: 9px 18px;
+  background: #ffd4e8;
+  color: #7a2a58;
+  border: 3px solid #e0589a;
+  border-radius: 999px;
+  cursor: pointer;
+}
+.ik-demo__btn:focus-visible { outline: 3px solid #5aa6d9; outline-offset: 3px; }
+.ik-demo__grid {
+  margin-top: 20px;
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(min(100%, 240px), 1fr));
+  gap: 16px;
+}
+.ik-demo__cell {
+  margin: 0;
+  min-height: 170px;
+  box-sizing: border-box;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  justify-content: center;
+  gap: 14px;
+  padding: 14px;
+  background: #fff;
+  border: 3px solid #bfe6ff;
+  border-radius: 20px;
+}
+.ik-demo__cell--wide { grid-column: 1 / -1; background: #f3fbff; }
+.ik-demo__cell figcaption { font-size: 13px; color: #5a86a6; }
+.ik-demo__row { display: flex; flex-wrap: wrap; justify-content: center; gap: clamp(12px, 4vw, 38px); }
+.ik-demo__hello { margin: 0; font-size: clamp(30px, 5vw, 44px); color: #7a52d9; text-shadow: 3px 3px 0 #e1d4ff; }
+.ik-demo__pill {
+  padding: 12px 22px;
+  background: #ff7aa8;
+  color: #4a1030;
+  border: 3px solid #c23b73;
+  border-radius: 999px;
+  font-weight: 700;
+  font-size: 16px;
+  text-decoration: none;
+}
+
+/* Component */
+.ik-hover-jiggle {
+  --ik-duration: 0.55s;
+  --ik-delay: 0s;
+  --ik-ease: ease-in-out;
+  --ik-angle: 9deg;
+  --ik-distance: 6px;
+  --ik-scale: 1.1;
+  display: inline-block;
+  max-width: 100%;
+  box-sizing: border-box;
+  cursor: pointer;
+}
+.ik-hover-jiggle:hover,
+.ik-hover-jiggle:focus-visible,
+.ik-hover-jiggle[data-ik-on] {
+  animation: ik-hover-jiggle-wiggle var(--ik-duration) var(--ik-ease) calc(var(--ik-delay) + var(--ik-i, 0) * 0.07s) 1 both;
+}
+.ik-hover-jiggle--turn:hover,
+.ik-hover-jiggle--turn:focus-visible,
+.ik-hover-jiggle--turn[data-ik-on] {
+  animation-name: ik-hover-jiggle-turn;
+  animation-timing-function: cubic-bezier(0.3, 1.5, 0.5, 1);
+}
+.ik-hover-jiggle:focus-visible { outline: 3px solid #5aa6d9; outline-offset: 6px; }
+
+@keyframes ik-hover-jiggle-wiggle {
+  0% { transform: translateY(0) rotate(0) scale(1); }
+  18% { transform: translateY(calc(var(--ik-distance) * -1)) rotate(calc(var(--ik-angle) * -1)) scale(var(--ik-scale)); }
+  38% { transform: translateY(0) rotate(var(--ik-angle)) scale(var(--ik-scale)); }
+  58% { transform: translateY(calc(var(--ik-distance) * -0.5)) rotate(calc(var(--ik-angle) * -0.6)) scale(1.04); }
+  78% { transform: translateY(0) rotate(calc(var(--ik-angle) * 0.3)) scale(1.01); }
+  100% { transform: translateY(0) rotate(0) scale(1); }
+}
+@keyframes ik-hover-jiggle-turn {
+  0% { transform: rotate(0) scale(1); }
+  20% { transform: rotate(calc(var(--ik-angle) * -1.2)) scale(0.92); }
+  65% { transform: rotate(380deg) scale(var(--ik-scale)); }
+  100% { transform: rotate(360deg) scale(1); }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .ik-hover-jiggle:hover,
+  .ik-hover-jiggle:focus-visible,
+  .ik-hover-jiggle[data-ik-on],
+  .ik-hover-jiggle--turn:hover,
+  .ik-hover-jiggle--turn:focus-visible,
+  .ik-hover-jiggle--turn[data-ik-on] {
+    animation: ik-hover-jiggle-fade 0.35s linear 1 both;
+  }
+  @keyframes ik-hover-jiggle-fade {
+    0%, 100% { opacity: 1; }
+    50% { opacity: 0.6; }
+  }
+}

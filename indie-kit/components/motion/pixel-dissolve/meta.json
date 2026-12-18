@@ -1,0 +1,39 @@
+{
+  "id": "motion/pixel-dissolve",
+  "name": "Pixel dissolve",
+  "category": "motion",
+  "pattern": "pixel-dissolve",
+  "summary": "A blocky pixel dissolve that builds an element in, or breaks it away, cell by cell.",
+  "tags": [
+    "entrance",
+    "exit",
+    "pixel",
+    "dissolve",
+    "retro",
+    "blocks"
+  ],
+  "aesthetics": [
+    "pixel",
+    "arcade",
+    "terminal"
+  ],
+  "provenance": "common-pattern",
+  "sources": [],
+  "tokens": {
+    "--ik-duration": "length of the dissolve",
+    "--ik-delay": "wait before it starts",
+    "--ik-ease": "unused by the stepped motion",
+    "--ik-pixel": "block size",
+    "--ik-cover": "block colour",
+    "--ik-steps": "number of jumps"
+  },
+  "slots": [
+    "the animated element (any element)",
+    "--ik-i stagger index (optional)",
+    "demo replay button"
+  ],
+  "js": true,
+  "motion": "css",
+  "a11y": "Pure CSS motion on any element; the demo script only replays it. With reduced motion the effect becomes a short fade (exits fade out) with no movement.",
+  "seen_on": []
+}

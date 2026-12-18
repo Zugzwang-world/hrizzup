@@ -1,0 +1,46 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Morph blob - indie-kit</title>
+<link rel="stylesheet" href="style.css">
+</head>
+<body class="ik-demo">
+<main class="ik-demo__stage">
+<header class="ik-demo__head">
+  <h1 class="ik-demo__title">SQUISH<span>-zine</span> <small>issue 7: things that will not hold still</small></h1>
+  <label class="ik-demo__switch"><input type="checkbox" role="switch" data-ik-pause><span class="ik-demo__sw" aria-hidden="true"></span> hold still</label>
+</header>
+<!-- ik:start -->
+<div class="ik-demo__grid">
+  <figure class="ik-demo__fig">
+    <div class="ik-morph-blob ik-demo__photo" style="--ik-i:0">
+      <svg viewBox="0 0 200 200" role="img" aria-label="A painted sunset over a pond with two reeds">
+        <rect width="200" height="200" fill="#ffd23f"/>
+        <circle cx="100" cy="92" r="46" fill="#ff5e5b"/>
+        <rect y="100" width="200" height="100" fill="#3a86ff"/>
+        <path d="M0 126h200M20 144h160M40 162h120" stroke="#fff4e0" stroke-width="4" stroke-linecap="round" opacity=".7"/>
+        <path d="M34 200V120M44 200V132" stroke="#1b1b3a" stroke-width="5"/>
+        <ellipse cx="34" cy="116" rx="6" ry="14" fill="#1b1b3a"/><ellipse cx="44" cy="128" rx="5" ry="12" fill="#1b1b3a"/>
+      </svg>
+    </div>
+    <figcaption class="ik-demo__cap">picture: the pond at 6pm (ink and guesswork)</figcaption>
+  </figure>
+  <div class="ik-demo__col">
+    <div class="ik-morph-blob ik-demo__head-blob" style="--ik-i:1">
+      <h2 class="ik-demo__h">soft shapes, slow minds</h2>
+    </div>
+    <div class="ik-demo__row">
+      <a class="ik-morph-blob ik-demo__btn" style="--ik-i:2" href="#">read the zine</a>
+      <div class="ik-morph-blob ik-demo__sticker" style="--ik-i:3" aria-hidden="true"><svg viewBox="0 0 60 60"><path d="M30 8l6 16 17 1-13 11 5 17-15-10-15 10 5-17L7 25l17-1Z" fill="#fff4e0" stroke="#1b1b3a" stroke-width="3" stroke-linejoin="round"/></svg></div>
+      <div class="ik-morph-blob ik-demo__sticker ik-demo__sticker--teal" style="--ik-i:4" aria-hidden="true"><svg viewBox="0 0 60 60"><path d="M12 36q6-22 18-4t18-4" fill="none" stroke="#1b1b3a" stroke-width="5" stroke-linecap="round"/><circle cx="22" cy="20" r="3" fill="#1b1b3a"/><circle cx="38" cy="20" r="3" fill="#1b1b3a"/></svg></div>
+    </div>
+  </div>
+</div>
+<!-- ik:end -->
+<p class="ik-demo__note">Every blob here is one <code>clip-path</code> that changes between three outlines. Different <code>--ik-i</code> means they never breathe in step.</p>
+</main>
+<script src="script.js"></script>
+</body>
+</html>

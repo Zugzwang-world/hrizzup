@@ -1,0 +1,212 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Pink pixel window stack - indie-kit</title>
+<link rel="stylesheet" href="style.css">
+</head>
+<body class="ik-demo">
+<main class="ik-demo__stage">
+<!-- ik:start -->
+<div class="ik-pink-pixel-window-stack">
+  <div class="ik-pink-pixel-window-stack__page">
+
+    <section class="ik-pink-pixel-window-stack__window ik-pink-pixel-window-stack__header" aria-labelledby="pp-h">
+      <header class="ik-pink-pixel-window-stack__bar">
+        <span class="ik-pink-pixel-window-stack__bubble" aria-hidden="true"></span>
+        <h1 class="ik-pink-pixel-window-stack__title" id="pp-h">mochi-moon.exe</h1>
+        <span class="ik-pink-pixel-window-stack__controls">
+          <button type="button" class="ik-pink-pixel-window-stack__ctl" data-ik-act="min" aria-label="Minimise window">_</button>
+          <button type="button" class="ik-pink-pixel-window-stack__ctl" data-ik-act="restore" aria-label="Restore window">&#9633;</button>
+          <button type="button" class="ik-pink-pixel-window-stack__ctl" data-ik-act="close" aria-label="Close window">x</button>
+        </span>
+      </header>
+      <div class="ik-pink-pixel-window-stack__body ik-pink-pixel-window-stack__hero">
+        <svg class="ik-pink-pixel-window-stack__mascot" viewBox="0 0 16 16" shape-rendering="crispEdges" data-ik-sprite="mascot" aria-hidden="true"></svg>
+        <div>
+          <p class="ik-pink-pixel-window-stack__logo">Mochi<span>Moon</span> toybox</p>
+          <p>hi hi! i'm Pip, i draw tiny pixels and keep a very pink corner of the web. every box here is a little window: <b>_</b> folds it, <b>&#9633;</b> opens it, <b>x</b> tucks it away. have a sticker!</p>
+        </div>
+      </div>
+    </section>
+
+    <nav class="ik-pink-pixel-window-stack__window ik-pink-pixel-window-stack__nav" aria-labelledby="pp-n">
+      <header class="ik-pink-pixel-window-stack__bar">
+        <span class="ik-pink-pixel-window-stack__bubble" aria-hidden="true"></span>
+        <h2 class="ik-pink-pixel-window-stack__title" id="pp-n">menu</h2>
+        <span class="ik-pink-pixel-window-stack__controls">
+          <button type="button" class="ik-pink-pixel-window-stack__ctl" data-ik-act="min" aria-label="Minimise window">_</button>
+          <button type="button" class="ik-pink-pixel-window-stack__ctl" data-ik-act="restore" aria-label="Restore window">&#9633;</button>
+          <button type="button" class="ik-pink-pixel-window-stack__ctl" data-ik-act="close" aria-label="Close window">x</button>
+        </span>
+      </header>
+      <div class="ik-pink-pixel-window-stack__body ik-pink-pixel-window-stack__groups">
+        <div><h3>personal</h3><ul><li><a href="#" aria-current="page">home</a></li><li><a href="#">about pip</a></li><li><a href="#">diary</a></li></ul></div>
+        <span class="ik-pink-pixel-window-stack__heart" aria-hidden="true">&#9829;</span>
+        <div><h3>creations</h3><ul><li><a href="#">pixel art</a></li><li><a href="#">icons</a></li><li><a href="#">wallpapers</a></li></ul></div>
+        <span class="ik-pink-pixel-window-stack__heart" aria-hidden="true">&#9829;</span>
+        <div><h3>for fun</h3><ul><li><a href="#">quizzes</a></li><li><a href="#">toybox</a></li><li><a href="#">pet corner</a></li></ul></div>
+        <span class="ik-pink-pixel-window-stack__heart" aria-hidden="true">&#9829;</span>
+        <div><h3>shrines</h3><ul><li><a href="#">jelly cat</a></li><li><a href="#">moon snails</a></li></ul></div>
+        <span class="ik-pink-pixel-window-stack__heart" aria-hidden="true">&#9829;</span>
+        <div><h3>outgoing</h3><ul><li><a href="#">friends</a></li><li><a href="#">cliques</a></li></ul></div>
+      </div>
+    </nav>
+
+    <section class="ik-pink-pixel-window-stack__window ik-pink-pixel-window-stack__webrings" aria-labelledby="pp-w">
+      <header class="ik-pink-pixel-window-stack__bar">
+        <span class="ik-pink-pixel-window-stack__bubble" aria-hidden="true"></span>
+        <h2 class="ik-pink-pixel-window-stack__title" id="pp-w">webrings</h2>
+        <span class="ik-pink-pixel-window-stack__controls">
+          <button type="button" class="ik-pink-pixel-window-stack__ctl" data-ik-act="min" aria-label="Minimise window">_</button>
+          <button type="button" class="ik-pink-pixel-window-stack__ctl" data-ik-act="restore" aria-label="Restore window">&#9633;</button>
+          <button type="button" class="ik-pink-pixel-window-stack__ctl" data-ik-act="close" aria-label="Close window">x</button>
+        </span>
+      </header>
+      <ul class="ik-pink-pixel-window-stack__body ik-pink-pixel-window-stack__rings">
+        <li><a href="#" aria-label="previous in Cloud Pals ring">&#9664;</a><svg viewBox="0 0 16 16" shape-rendering="crispEdges" data-ik-sprite="cloud" aria-hidden="true"></svg><a href="#" aria-label="next in Cloud Pals ring">&#9654;</a><small>cloud pals</small></li>
+        <li><a href="#" aria-label="previous in Star Mail ring">&#9664;</a><svg viewBox="0 0 16 16" shape-rendering="crispEdges" data-ik-sprite="star" aria-hidden="true"></svg><a href="#" aria-label="next in Star Mail ring">&#9654;</a><small>star mail</small></li>
+        <li><a href="#" aria-label="previous in Candy Ring ring">&#9664;</a><svg viewBox="0 0 16 16" shape-rendering="crispEdges" data-ik-sprite="candy" aria-hidden="true"></svg><a href="#" aria-label="next in Candy Ring ring">&#9654;</a><small>candy ring</small></li>
+        <li><a href="#" aria-label="previous in Pixel Hearts ring">&#9664;</a><svg viewBox="0 0 16 16" shape-rendering="crispEdges" data-ik-sprite="heart" aria-hidden="true"></svg><a href="#" aria-label="next in Pixel Hearts ring">&#9654;</a><small>pixel hearts</small></li>
+      </ul>
+    </section>
+
+    <section class="ik-pink-pixel-window-stack__window ik-pink-pixel-window-stack__cliques" aria-labelledby="pp-c">
+      <header class="ik-pink-pixel-window-stack__bar">
+        <span class="ik-pink-pixel-window-stack__bubble" aria-hidden="true"></span>
+        <h2 class="ik-pink-pixel-window-stack__title" id="pp-c">cliques</h2>
+        <span class="ik-pink-pixel-window-stack__controls">
+          <button type="button" class="ik-pink-pixel-window-stack__ctl" data-ik-act="min" aria-label="Minimise window">_</button>
+          <button type="button" class="ik-pink-pixel-window-stack__ctl" data-ik-act="restore" aria-label="Restore window">&#9633;</button>
+          <button type="button" class="ik-pink-pixel-window-stack__ctl" data-ik-act="close" aria-label="Close window">x</button>
+        </span>
+      </header>
+      <ul class="ik-pink-pixel-window-stack__body ik-pink-pixel-window-stack__clique-grid">
+        <li><a href="#">jam toast</a></li><li><a href="#">night buses</a></li><li><a href="#">soft rain</a></li><li><a href="#">tiny frogs</a></li>
+        <li><a href="#">bubble tea</a></li><li><a href="#">glitter pens</a></li><li><a href="#">moth hours</a></li><li><a href="#">pastel cats</a></li>
+        <li><a href="#">cassettes</a></li><li><a href="#">cloud mail</a></li><li><a href="#">sock club</a></li><li><a href="#">lava lamps</a></li>
+      </ul>
+    </section>
+
+    <section class="ik-pink-pixel-window-stack__window ik-pink-pixel-window-stack__buttons" aria-labelledby="pp-b">
+      <header class="ik-pink-pixel-window-stack__bar">
+        <span class="ik-pink-pixel-window-stack__bubble" aria-hidden="true"></span>
+        <h2 class="ik-pink-pixel-window-stack__title" id="pp-b">buttons</h2>
+        <span class="ik-pink-pixel-window-stack__controls">
+          <button type="button" class="ik-pink-pixel-window-stack__ctl" data-ik-act="min" aria-label="Minimise window">_</button>
+          <button type="button" class="ik-pink-pixel-window-stack__ctl" data-ik-act="restore" aria-label="Restore window">&#9633;</button>
+          <button type="button" class="ik-pink-pixel-window-stack__ctl" data-ik-act="close" aria-label="Close window">x</button>
+        </span>
+      </header>
+      <div class="ik-pink-pixel-window-stack__body">
+        <p class="ik-pink-pixel-window-stack__note">in four sizes! grab one for your own page.</p>
+        <div class="ik-pink-pixel-window-stack__badge-row">
+          <a href="#" class="ik-pink-pixel-window-stack__badge ik-pink-pixel-window-stack__badge--wide">mochi-moon</a>
+          <a href="#" class="ik-pink-pixel-window-stack__badge ik-pink-pixel-window-stack__badge--std">88x31 pink</a>
+          <a href="#" class="ik-pink-pixel-window-stack__badge ik-pink-pixel-window-stack__badge--std ik-pink-pixel-window-stack__badge--mint">toast club</a>
+          <a href="#" class="ik-pink-pixel-window-stack__badge ik-pink-pixel-window-stack__badge--sq">&#9829;</a>
+          <a href="#" class="ik-pink-pixel-window-stack__badge ik-pink-pixel-window-stack__badge--sq ik-pink-pixel-window-stack__badge--mint">&#9733;</a>
+          <a href="#" class="ik-pink-pixel-window-stack__badge ik-pink-pixel-window-stack__badge--mini">pip</a>
+          <a href="#" class="ik-pink-pixel-window-stack__badge ik-pink-pixel-window-stack__badge--mini ik-pink-pixel-window-stack__badge--mint">moon</a>
+        </div>
+      </div>
+    </section>
+
+    <section class="ik-pink-pixel-window-stack__window ik-pink-pixel-window-stack__stickers" aria-labelledby="pp-s">
+      <header class="ik-pink-pixel-window-stack__bar">
+        <span class="ik-pink-pixel-window-stack__bubble" aria-hidden="true"></span>
+        <h2 class="ik-pink-pixel-window-stack__title" id="pp-s">sticker sheet</h2>
+        <span class="ik-pink-pixel-window-stack__controls">
+          <button type="button" class="ik-pink-pixel-window-stack__ctl" data-ik-act="min" aria-label="Minimise window">_</button>
+          <button type="button" class="ik-pink-pixel-window-stack__ctl" data-ik-act="restore" aria-label="Restore window">&#9633;</button>
+          <button type="button" class="ik-pink-pixel-window-stack__ctl" data-ik-act="close" aria-label="Close window">x</button>
+        </span>
+      </header>
+      <ul class="ik-pink-pixel-window-stack__body ik-pink-pixel-window-stack__sheet">
+        <li><a href="#" data-tip="jelly heart"><svg viewBox="0 0 16 16" shape-rendering="crispEdges" data-ik-sprite="heart" aria-hidden="true"></svg><span class="ik-pink-pixel-window-stack__sr">jelly heart</span></a></li>
+        <li><a href="#" data-tip="wish star"><svg viewBox="0 0 16 16" shape-rendering="crispEdges" data-ik-sprite="star" aria-hidden="true"></svg><span class="ik-pink-pixel-window-stack__sr">wish star</span></a></li>
+        <li><a href="#" data-tip="sleepy cloud"><svg viewBox="0 0 16 16" shape-rendering="crispEdges" data-ik-sprite="cloud" aria-hidden="true"></svg><span class="ik-pink-pixel-window-stack__sr">sleepy cloud</span></a></li>
+        <li><a href="#" data-tip="wrapped candy"><svg viewBox="0 0 16 16" shape-rendering="crispEdges" data-ik-sprite="candy" aria-hidden="true"></svg><span class="ik-pink-pixel-window-stack__sr">wrapped candy</span></a></li>
+        <li><a href="#" data-tip="mochi bun"><svg viewBox="0 0 16 16" shape-rendering="crispEdges" data-ik-sprite="mascot" aria-hidden="true"></svg><span class="ik-pink-pixel-window-stack__sr">mochi bun</span></a></li>
+        <li><a href="#" data-tip="strawberry"><svg viewBox="0 0 16 16" shape-rendering="crispEdges" data-ik-sprite="berry" aria-hidden="true"></svg><span class="ik-pink-pixel-window-stack__sr">strawberry</span></a></li>
+        <li><a href="#" data-tip="tiny moon"><svg viewBox="0 0 16 16" shape-rendering="crispEdges" data-ik-sprite="moon" aria-hidden="true"></svg><span class="ik-pink-pixel-window-stack__sr">tiny moon</span></a></li>
+        <li><a href="#" data-tip="mochi bun again"><svg viewBox="0 0 16 16" shape-rendering="crispEdges" data-ik-sprite="mascot" aria-hidden="true"></svg><span class="ik-pink-pixel-window-stack__sr">mochi bun again</span></a></li>
+        <li><a href="#" data-tip="jelly heart 2"><svg viewBox="0 0 16 16" shape-rendering="crispEdges" data-ik-sprite="heart" aria-hidden="true"></svg><span class="ik-pink-pixel-window-stack__sr">jelly heart 2</span></a></li>
+        <li><a href="#" data-tip="wish star 2"><svg viewBox="0 0 16 16" shape-rendering="crispEdges" data-ik-sprite="star" aria-hidden="true"></svg><span class="ik-pink-pixel-window-stack__sr">wish star 2</span></a></li>
+        <li><a href="#" data-tip="strawberry 2"><svg viewBox="0 0 16 16" shape-rendering="crispEdges" data-ik-sprite="berry" aria-hidden="true"></svg><span class="ik-pink-pixel-window-stack__sr">strawberry 2</span></a></li>
+        <li><a href="#" data-tip="tiny moon 2"><svg viewBox="0 0 16 16" shape-rendering="crispEdges" data-ik-sprite="moon" aria-hidden="true"></svg><span class="ik-pink-pixel-window-stack__sr">tiny moon 2</span></a></li>
+      </ul>
+    </section>
+
+    <section class="ik-pink-pixel-window-stack__window ik-pink-pixel-window-stack__awards" aria-labelledby="pp-a">
+      <header class="ik-pink-pixel-window-stack__bar">
+        <span class="ik-pink-pixel-window-stack__bubble" aria-hidden="true"></span>
+        <h2 class="ik-pink-pixel-window-stack__title" id="pp-a">awards shelf</h2>
+        <span class="ik-pink-pixel-window-stack__controls">
+          <button type="button" class="ik-pink-pixel-window-stack__ctl" data-ik-act="min" aria-label="Minimise window">_</button>
+          <button type="button" class="ik-pink-pixel-window-stack__ctl" data-ik-act="restore" aria-label="Restore window">&#9633;</button>
+          <button type="button" class="ik-pink-pixel-window-stack__ctl" data-ik-act="close" aria-label="Close window">x</button>
+        </span>
+      </header>
+      <ul class="ik-pink-pixel-window-stack__body ik-pink-pixel-window-stack__shelf">
+        <li><a href="#"><b>&#9733;</b>cutest corner<small>spring</small></a></li>
+        <li><a href="#"><b>&#9829;</b>sweetest site<small>summer</small></a></li>
+        <li><a href="#"><b>&#9790;</b>night owl pick<small>autumn</small></a></li>
+        <li><a href="#"><b>&#10048;</b>best pixels<small>winter</small></a></li>
+        <li><a href="#"><b>&#9835;</b>cosy vibes<small>spring</small></a></li>
+        <li><a href="#"><b>&#9728;</b>sunny mention<small>summer</small></a></li>
+      </ul>
+    </section>
+
+    <section class="ik-pink-pixel-window-stack__window ik-pink-pixel-window-stack__pet" aria-labelledby="pp-p">
+      <header class="ik-pink-pixel-window-stack__bar">
+        <span class="ik-pink-pixel-window-stack__bubble" aria-hidden="true"></span>
+        <h2 class="ik-pink-pixel-window-stack__title" id="pp-p">pet corner</h2>
+        <span class="ik-pink-pixel-window-stack__controls">
+          <button type="button" class="ik-pink-pixel-window-stack__ctl" data-ik-act="min" aria-label="Minimise window">_</button>
+          <button type="button" class="ik-pink-pixel-window-stack__ctl" data-ik-act="restore" aria-label="Restore window">&#9633;</button>
+          <button type="button" class="ik-pink-pixel-window-stack__ctl" data-ik-act="close" aria-label="Close window">x</button>
+        </span>
+      </header>
+      <div class="ik-pink-pixel-window-stack__body ik-pink-pixel-window-stack__pet-body">
+        <div class="ik-pink-pixel-window-stack__egg" aria-hidden="true"><svg viewBox="0 0 16 16" shape-rendering="crispEdges" data-ik-sprite="pet"></svg></div>
+        <div>
+          <p class="ik-pink-pixel-window-stack__pet-line" data-ik-pet-line role="status" aria-live="polite">Gumi is happy to see you!</p>
+          <p class="ik-pink-pixel-window-stack__meter">tummy <progress max="4" value="3" data-ik-tummy>3 of 4</progress></p>
+          <p class="ik-pink-pixel-window-stack__meter">joy <progress max="4" value="3" data-ik-joy>3 of 4</progress></p>
+          <p><button type="button" class="ik-pink-pixel-window-stack__btn" data-ik-feed>feed</button> <button type="button" class="ik-pink-pixel-window-stack__btn" data-ik-play>play</button></p>
+        </div>
+      </div>
+    </section>
+
+    <section class="ik-pink-pixel-window-stack__window ik-pink-pixel-window-stack__updates" aria-labelledby="pp-u">
+      <header class="ik-pink-pixel-window-stack__bar">
+        <span class="ik-pink-pixel-window-stack__bubble" aria-hidden="true"></span>
+        <h2 class="ik-pink-pixel-window-stack__title" id="pp-u">updates</h2>
+        <span class="ik-pink-pixel-window-stack__controls">
+          <button type="button" class="ik-pink-pixel-window-stack__ctl" data-ik-act="min" aria-label="Minimise window">_</button>
+          <button type="button" class="ik-pink-pixel-window-stack__ctl" data-ik-act="restore" aria-label="Restore window">&#9633;</button>
+          <button type="button" class="ik-pink-pixel-window-stack__ctl" data-ik-act="close" aria-label="Close window">x</button>
+        </span>
+      </header>
+      <ol class="ik-pink-pixel-window-stack__body ik-pink-pixel-window-stack__log">
+        <li><time datetime="2026-11-30">30 nov</time> added the awards shelf and three new cliques. &#9829;</li>
+        <li><time datetime="2026-11-12">12 nov</time> the sticker sheet grew by twelve! hover them to see names.</li>
+        <li><time datetime="2026-10-27">27 oct</time> Gumi the pet moved in. please feed them.</li>
+        <li><time datetime="2026-10-02">2 oct</time> the very first window opened. hello world!</li>
+      </ol>
+    </section>
+
+    <p class="ik-pink-pixel-window-stack__tray" data-ik-tray hidden>
+      <span>tucked away:</span> <span data-ik-tray-list></span>
+      <button type="button" class="ik-pink-pixel-window-stack__btn" data-ik-reopen>reopen all</button>
+    </p>
+    <footer class="ik-pink-pixel-window-stack__footer">made with &#9829; and way too many pixels &middot; best in any browser &middot; no mochi were harmed</footer>
+  </div>
+</div>
+<!-- ik:end -->
+</main>
+<script src="script.js"></script>
+</body>
+</html>

@@ -1,0 +1,34 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Y2K turn-off notice - indie-kit</title>
+<link rel="stylesheet" href="style.css">
+</head>
+<body class="ik-demo">
+<main class="ik-demo__stage">
+<!-- ik:start -->
+<aside class="ik-y2k-turn-off-notice" data-ik-seconds="95" aria-label="Important notice about midnight">
+  <div class="ik-y2k-turn-off-notice__title"><span>&#9888; READ ME FIRST.TXT</span><span class="ik-y2k-turn-off-notice__x" aria-hidden="true">x</span></div>
+  <div class="ik-y2k-turn-off-notice__body">
+    <p class="ik-y2k-turn-off-notice__kicker">*** public service announcement ***</p>
+    <p class="ik-y2k-turn-off-notice__line">Please turn your computer <strong>OFF</strong> before midnight on <span class="ik-y2k-turn-off-notice__date">12/31/99</span>.</p>
+    <p class="ik-y2k-turn-off-notice__small">Hide the floppy disks too. Unplug the toaster. You never know.</p>
+    <div class="ik-y2k-turn-off-notice__clock" role="timer" aria-live="off">
+      <span class="ik-y2k-turn-off-notice__clock-label">time left (demo loop):</span>
+      <span class="ik-y2k-turn-off-notice__digits" data-ik-readout>00:01:35</span>
+    </div>
+    <p class="ik-y2k-turn-off-notice__status" data-ik-status aria-live="polite">The year is 1999. Everything is fine.</p>
+    <div class="ik-y2k-turn-off-notice__buttons">
+      <button type="button" class="ik-y2k-turn-off-notice__btn" data-ik-off>Turn it off now</button>
+      <button type="button" class="ik-y2k-turn-off-notice__btn" data-ik-reset>I'll risk it</button>
+    </div>
+  </div>
+  <div class="ik-y2k-turn-off-notice__crt" aria-hidden="true"><span>It's dark in here.<br>Press the button to switch me back on.</span></div>
+</aside>
+<!-- ik:end -->
+</main>
+<script src="script.js"></script>
+</body>
+</html>

@@ -1,0 +1,62 @@
+.ik-demo { margin: 0; }
+.ik-demo__stage { min-height: 100vh; display: block; padding: 0; box-sizing: border-box; background: #f4ecd6; }
+
+.ik-webcomic-directory-listing-cards {
+  --ik-paper: #f4ecd6;
+  --ik-ink: #1c2a9a;
+  --ik-pink: #ff4f9a;
+  --ik-pink-soft: #ffc2dc;
+  --ik-card: #fffaf0;
+  --ik-title-font: Impact, "Arial Narrow Bold", sans-serif;
+  --ik-body-font: Georgia, "Times New Roman", serif;
+  --ik-label-font: "Courier New", Courier, monospace;
+  --ik-offset: 5px;
+  box-sizing: border-box; min-height: 100vh; padding: 16px 18px 22px; color: var(--ik-ink); font-family: var(--ik-body-font);
+  background-color: var(--ik-paper);
+  background-image: radial-gradient(rgba(28, 42, 154, .16) 1.2px, transparent 1.6px); background-size: 9px 9px;
+}
+.ik-webcomic-directory-listing-cards *, .ik-webcomic-directory-listing-cards *::before { box-sizing: border-box; }
+.ik-webcomic-directory-listing-cards__masthead { padding-bottom: 8px; border-bottom: 4px solid var(--ik-ink); text-align: center; }
+.ik-webcomic-directory-listing-cards__title {
+  margin: 0; font: normal clamp(42px, 10vw, 84px)/.95 var(--ik-title-font); letter-spacing: .02em; text-transform: uppercase; color: var(--ik-ink);
+  text-shadow: calc(var(--ik-offset) * -1) var(--ik-offset) 0 var(--ik-pink);
+}
+.ik-webcomic-directory-listing-cards__tagline { margin: 8px 0 0; font: italic 15px var(--ik-body-font); }
+.ik-webcomic-directory-listing-cards__bar { display: flex; flex-wrap: wrap; align-items: center; gap: 8px 12px; margin: 12px 0 14px; }
+.ik-webcomic-directory-listing-cards__chips { display: flex; flex-wrap: wrap; gap: 6px; flex: 1 1 320px; }
+.ik-webcomic-directory-listing-cards__chip, .ik-webcomic-directory-listing-cards__surprise {
+  padding: 6px 12px; cursor: pointer; font: bold 13px var(--ik-label-font); letter-spacing: .04em; text-transform: uppercase; color: var(--ik-ink); background: var(--ik-card); border: 2px solid var(--ik-ink); border-radius: 0;
+}
+.ik-webcomic-directory-listing-cards__chip[aria-pressed="true"] { color: #fff; background: var(--ik-ink); box-shadow: 3px 3px 0 var(--ik-pink); }
+.ik-webcomic-directory-listing-cards__surprise { color: #fff; background: var(--ik-pink); border-color: var(--ik-ink); box-shadow: 3px 3px 0 var(--ik-ink); color: #1c0a14; }
+.ik-webcomic-directory-listing-cards__surprise:active { transform: translate(2px, 2px); box-shadow: 1px 1px 0 var(--ik-ink); }
+.ik-webcomic-directory-listing-cards__chip:focus-visible, .ik-webcomic-directory-listing-cards__surprise:focus-visible, .ik-webcomic-directory-listing-cards__name a:focus-visible { outline: 3px solid var(--ik-pink); outline-offset: 2px; }
+.ik-webcomic-directory-listing-cards__count { margin: 0; font: 13px var(--ik-label-font); }
+
+.ik-webcomic-directory-listing-cards__grid { display: grid; grid-template-columns: repeat(auto-fill, minmax(min(100%, 240px), 1fr)); gap: 18px 16px; margin: 0; padding: 0; list-style: none; }
+.ik-webcomic-directory-listing-cards__card {
+  position: relative; display: flex; flex-direction: column; gap: 6px; padding: 16px 16px 12px; background: var(--ik-card); border: 3px solid var(--ik-ink);
+  box-shadow: var(--ik-offset) var(--ik-offset) 0 var(--ik-pink); transition: transform .15s;
+}
+.ik-webcomic-directory-listing-cards__card:nth-child(odd) { transform: rotate(-.6deg); }
+.ik-webcomic-directory-listing-cards__card:nth-child(even) { transform: rotate(.5deg); }
+.ik-webcomic-directory-listing-cards__card:hover { transform: rotate(0) translateY(-3px); }
+.ik-webcomic-directory-listing-cards__card[hidden] { display: none; }
+.ik-webcomic-directory-listing-cards__card[data-ik-pick="true"] { background: var(--ik-pink-soft); outline: 4px solid var(--ik-ink); outline-offset: 3px; }
+.ik-webcomic-directory-listing-cards__label {
+  align-self: flex-start; margin: 0; padding: 2px 8px; font: bold 12px var(--ik-label-font); letter-spacing: .12em; text-transform: uppercase; color: #fff; background: var(--ik-ink); transform: rotate(-1.5deg);
+}
+.ik-webcomic-directory-listing-cards__name { margin: 2px 0 0; font: normal 28px/1.05 var(--ik-title-font); letter-spacing: .02em; text-transform: uppercase; }
+.ik-webcomic-directory-listing-cards__name a { color: var(--ik-ink); text-decoration: none; background-image: linear-gradient(var(--ik-pink-soft), var(--ik-pink-soft)); background-size: 100% 40%; background-position: 0 90%; background-repeat: no-repeat; }
+.ik-webcomic-directory-listing-cards__name a:hover { background-size: 100% 100%; }
+.ik-webcomic-directory-listing-cards__by { margin: 0; font: italic 14px var(--ik-body-font); }
+.ik-webcomic-directory-listing-cards__premise { margin: 4px 0 8px; font-size: 15px; line-height: 1.45; }
+.ik-webcomic-directory-listing-cards__meta { margin: auto 0 0; padding-top: 6px; font: 12px var(--ik-label-font); border-top: 2px dashed var(--ik-ink); }
+.ik-webcomic-directory-listing-cards__empty { margin: 20px 0; font: bold 18px var(--ik-label-font); text-align: center; }
+.ik-webcomic-directory-listing-cards__empty[hidden] { display: none; }
+
+@media (max-width: 420px) { .ik-webcomic-directory-listing-cards { padding: 12px; } .ik-webcomic-directory-listing-cards__name { font-size: 24px; } }
+@media (prefers-reduced-motion: reduce) {
+  .ik-webcomic-directory-listing-cards__card { transition: none; }
+  .ik-webcomic-directory-listing-cards__card:hover { transform: none; }
+}

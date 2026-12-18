@@ -61,6 +61,15 @@
     const links = [...root.querySelectorAll(`.${P}__list a`)];
     const here = root.querySelector(`.${P}__here`);
     const blurb = root.querySelector(`.${P}__blurb`);
+    const big = root.querySelector(`.${P}__big`);
+    const showBig = (name) => {
+      if (!big) return;
+      const svg = drawIcon(name);
+      big.replaceChildren();
+      if (svg) { svg.setAttribute('class', `${P}__big-icon`); big.appendChild(svg); }
+    };
+    const current = links.find((a) => a.getAttribute('aria-current') === 'page') || links[0];
+    if (current) showBig(current.dataset.ikIcon);
 
     links.forEach((a) => {
       const icon = drawIcon(a.dataset.ikIcon);
@@ -71,6 +80,7 @@
         a.setAttribute('aria-current', 'page');
         if (here) here.textContent = a.textContent;
         if (blurb) blurb.textContent = a.dataset.ikBlurb || '';
+        showBig(a.dataset.ikIcon);
       });
     });
   });

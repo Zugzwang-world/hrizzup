@@ -42,12 +42,17 @@
 /* The pictures: each gadget is drawn from boxes. */
 .ik-retired-gadget-museum__pic { position: relative; margin: 0 auto; width: min(100%, 300px); height: 240px; background: repeating-linear-gradient(45deg, #eae6d4 0 8px, #e1ddc9 8px 16px); border: 2px solid var(--ik-case-dark); }
 .ik-retired-gadget-museum__pic > * { position: absolute; display: block; }
-.ik-retired-gadget-museum__pic--console::before { content: ""; position: absolute; left: 50%; top: 14px; width: 150px; height: 212px; margin-left: -75px; background: #b9b8b0; border-radius: 8px 8px 38px 8px; box-shadow: inset -4px -4px 0 #8a897f, inset 3px 3px 0 #dcdbd3, 4px 4px 0 rgba(0, 0, 0, 0.25); }
-.ik-retired-gadget-museum__screen { left: 50%; top: 30px; width: 112px; height: 90px; margin-left: -56px; background: #8fa83c; border: 6px solid #4b4b52; border-radius: 4px 4px 14px 4px; box-shadow: inset 3px 3px 0 #5d7021; }
-.ik-retired-gadget-museum__dpad { left: calc(50% - 56px); top: 148px; width: 36px; height: 36px; background: linear-gradient(#2b2b30, #2b2b30) center / 100% 12px no-repeat, linear-gradient(#2b2b30, #2b2b30) center / 12px 100% no-repeat; }
-.ik-retired-gadget-museum__btn { width: 22px; height: 22px; border-radius: 50%; background: #a02a52; box-shadow: inset -2px -2px 0 #6e1836, 2px 2px 0 rgba(0, 0, 0, 0.3); }
-.ik-retired-gadget-museum__btn--a { left: calc(50% + 32px); top: 150px; }
-.ik-retired-gadget-museum__btn--b { left: calc(50% + 8px); top: 168px; }
+.ik-retired-gadget-museum__pic--console::before { content: ""; position: absolute; left: 50%; top: 56px; width: 236px; height: 136px; margin-left: -118px; background: #e2a82b; border-radius: 10px 10px 10px 34px; box-shadow: inset -5px -5px 0 #a8761a, inset 4px 4px 0 #f3c868, 4px 4px 0 rgba(0, 0, 0, 0.25); }
+.ik-retired-gadget-museum__pic--console::after { content: ""; position: absolute; left: calc(50% + 84px); top: 18px; width: 5px; height: 40px; background: #3a2e22; border-radius: 3px 3px 0 0; box-shadow: 0 -4px 0 2px #c8402c; }
+.ik-retired-gadget-museum__screen { left: calc(50% - 104px); top: 72px; width: 120px; height: 96px; border: 8px solid #3a2e22; border-radius: 3px; background:
+  radial-gradient(circle at 70% 32%, #3a2e22 0 6px, transparent 6.5px),
+  linear-gradient(transparent 70%, #b37a24 70% 74%, transparent 74%),
+  repeating-linear-gradient(0deg, rgba(58, 46, 34, 0.12) 0 1px, transparent 1px 3px),
+  #f4c96e; box-shadow: inset 3px 3px 0 #c9953c; }
+.ik-retired-gadget-museum__btn { border-radius: 50%; }
+.ik-retired-gadget-museum__btn--a { left: calc(50% + 30px); top: 76px; width: 50px; height: 50px; background: #c8402c; box-shadow: inset -4px -4px 0 #8a2617, inset 3px 3px 0 #e8735e, 3px 3px 0 rgba(0, 0, 0, 0.3); }
+.ik-retired-gadget-museum__btn--b { left: calc(50% + 26px); top: 146px; width: 58px; height: 14px; border-radius: 7px; background: linear-gradient(90deg, #f2ead6 0 18px, #3a2e22 18px); box-shadow: inset 0 0 0 2px #3a2e22; }
+.ik-retired-gadget-museum__dpad { left: calc(50% + 92px); top: 80px; width: 14px; height: 74px; background: repeating-linear-gradient(0deg, #3a2e22 0 4px, transparent 4px 9px); }
 
 .ik-retired-gadget-museum__pic--tape::before { content: ""; position: absolute; left: 50%; top: 30px; width: 220px; height: 170px; margin-left: -110px; background: #e0632a; border-radius: 12px; box-shadow: inset -5px -5px 0 #a8431a, inset 4px 4px 0 #f08b58, 5px 5px 0 rgba(0, 0, 0, 0.25); }
 .ik-retired-gadget-museum__door { left: 50%; top: 46px; width: 170px; height: 90px; margin-left: -85px; background: rgba(40, 40, 50, 0.75); border: 4px solid #f2f0e6; display: flex !important; justify-content: space-around; align-items: center; }

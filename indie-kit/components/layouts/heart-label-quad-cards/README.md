@@ -11,8 +11,9 @@ A cute front door for a small site: four big square-ish cards, each with a tiny 
 - `.ik-heart-label-quad-cards` - root, tokens
 - `__head`, `__title`, `__lead` - heading
 - `__grid`, `__item`, `__card` - list and link cards (`--sky`, `--night`, `--meadow`, `--candy`)
-- `__thumb` - the animated scene and its parts
+- `__thumb` - the animated scene and its parts (`__cloud`, `__kite` with its tail, `__string`, `__star`, `__moon`, `__zz`, `__flower` with stems, `__grass`, `__ball`, `__block`, `__shadow`)
 - `__label`, `__heart` - the label with hearts
+- `__note` - one small line under each label saying what lives in that corner
 
 ## Customise
 | Token | Controls |
@@ -23,7 +24,7 @@ A cute front door for a small site: four big square-ish cards, each with a tiny 
 | `--ik-sky`, `--ik-night`, `--ik-meadow`, `--ik-candy` | card scene colours |
 | `--ik-bounce` | bounce time |
 
-Slots: title, lead line, four labels and link targets, footer text.
+Slots: title, lead line, four labels, their one-line notes and link targets, footer text.
 
 ## Behaviour
 No script. Thumbnails loop in CSS; hovering or focusing a card tilts it and makes its hearts beat. Reduced motion freezes everything.

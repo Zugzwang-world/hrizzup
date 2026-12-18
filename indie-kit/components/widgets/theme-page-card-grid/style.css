@@ -21,7 +21,7 @@
   border: 3px solid var(--ik-border); box-shadow: 8px 8px 0 rgba(0,0,0,.4);
 }
 .ik-theme-page-card-grid[data-ik-skin="midnight"] { --ik-bg: #12162b; --ik-surface: #1c2142; --ik-ink: #e6e9ff; --ik-accent: #ffcb5c; --ik-border: #5d68c4; --ik-muted: #a4acdc; --ik-head-font: "Trebuchet MS", sans-serif; }
-.ik-theme-page-card-grid[data-ik-skin="bubblegum"] { --ik-bg: #ffd9ec; --ik-surface: #fff3fa; --ik-ink: #4a1a3d; --ik-accent: #e0108f; --ik-border: #e0108f; --ik-muted: #8a3d70; --ik-font: "Comic Sans MS", "Chalkboard SE", cursive; --ik-head-font: "Comic Sans MS", "Chalkboard SE", cursive; --ik-radius: 16px; }
+.ik-theme-page-card-grid[data-ik-skin="bubblegum"] { --ik-bg: #ffd9ec; --ik-surface: #fff3fa; --ik-ink: #4a1a3d; --ik-accent: #c40c7c; --ik-border: #c40c7c; --ik-muted: #8a3d70; --ik-font: "Comic Sans MS", "Chalkboard SE", cursive; --ik-head-font: "Comic Sans MS", "Chalkboard SE", cursive; --ik-radius: 16px; }
 .ik-theme-page-card-grid[data-ik-skin="terminal"] { --ik-bg: #021402; --ik-surface: #052305; --ik-ink: #7dff7d; --ik-accent: #ffe14d; --ik-border: #2fbf2f; --ik-muted: #5bc45b; --ik-font: "Courier New", monospace; --ik-head-font: "Courier New", monospace; }
 
 .ik-theme-page-card-grid__top { display: flex; flex-wrap: wrap; justify-content: space-between; align-items: center; gap: 8px; padding: 12px 16px; background: var(--ik-surface); border-bottom: 3px solid var(--ik-border); }
@@ -48,6 +48,10 @@
 .ik-theme-page-card-grid__h { margin: 0 0 8px; font: bold clamp(24px, 4vw, 36px) var(--ik-head-font); }
 .ik-theme-page-card-grid__h3 { margin: 0 0 2px; font: bold 14px var(--ik-head-font); color: var(--ik-accent); text-transform: uppercase; letter-spacing: .08em; }
 .ik-theme-page-card-grid__p { margin: 0 0 12px; line-height: 1.7; font-size: 17px; }
+.ik-theme-page-card-grid__updates { list-style: none; margin: 4px 0 0; padding: 0; border-top: 2px dotted var(--ik-border); }
+.ik-theme-page-card-grid__updates li { padding: 6px 0; border-bottom: 2px dotted var(--ik-border); font-size: 16px; line-height: 1.5; }
+.ik-theme-page-card-grid__date { display: inline-block; min-width: 4.2em; margin-right: 8px; padding: 0 6px; font: bold 13px var(--ik-head-font); color: var(--ik-surface); background: var(--ik-accent); border-radius: var(--ik-radius); text-align: center; }
+.ik-theme-page-card-grid__stamp { margin: 6px 0 0; padding: 4px 6px; font: bold 14px "Courier New", monospace; letter-spacing: .1em; text-align: center; color: var(--ik-accent); border: 2px double var(--ik-accent); border-radius: var(--ik-radius); }
 .ik-theme-page-card-grid[data-ik-snippet="wavy"] a { text-decoration: underline wavy; text-underline-offset: 4px; }
 .ik-theme-page-card-grid[data-ik-snippet="drop"] .ik-theme-page-card-grid__main .ik-theme-page-card-grid__p:first-of-type::first-letter { float: left; font: bold 3.4em/.85 var(--ik-head-font); padding: 4px 8px 0 0; color: var(--ik-accent); }
 

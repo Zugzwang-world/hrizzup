@@ -1,0 +1,136 @@
+/* Demo backdrop: a phosphor-green terminal with scanlines. */
+.ik-demo { margin: 0; }
+.ik-demo__stage {
+  min-height: 100vh;
+  box-sizing: border-box;
+  padding: clamp(10px, 3vw, 24px);
+  display: grid;
+  place-items: center;
+  background-color: #04100a;
+  background-image: repeating-linear-gradient(rgba(57, 255, 136, 0.06) 0 2px, transparent 2px 4px);
+}
+.ik-demo__sheet {
+  width: min(100%, 860px);
+  font-family: "Courier New", Courier, monospace;
+  color: #39ff88;
+}
+.ik-demo__head {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  gap: 12px;
+  flex-wrap: wrap;
+  margin-bottom: 8px;
+}
+.ik-demo__title { margin: 0; font-size: clamp(18px, 4vw, 28px); letter-spacing: 0.05em; text-shadow: 0 0 8px rgba(57, 255, 136, 0.6); }
+.ik-demo__cursor { margin-left: 2px; }
+.ik-demo__replay {
+  font: inherit;
+  font-weight: bold;
+  font-size: 15px;
+  padding: 6px 14px;
+  color: #04100a;
+  background: #39ff88;
+  border: 0;
+  cursor: pointer;
+}
+.ik-demo__replay:focus-visible { outline: 2px dashed #ffe94a; outline-offset: 3px; }
+.ik-demo__row-label { margin: 8px 0 6px; font-size: 13px; color: #8fffbc; }
+.ik-demo__grid {
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(min(100%, 230px), 1fr));
+  gap: 10px;
+}
+.ik-demo__card { margin: 0; padding: 6px; border: 2px solid #39ff88; }
+.ik-demo__plate {
+  --ik-demo-plate: #0a1f16;
+  min-height: 118px;
+  display: grid;
+  place-items: center;
+  padding: 8px;
+  overflow: hidden;
+  background: var(--ik-demo-plate);
+}
+.ik-demo__plate > .ik-pixel-dissolve { --ik-cover: var(--ik-demo-plate); }
+.ik-demo__grid .ik-pixel-dissolve--out { --ik-delay: 2.4s; }
+.ik-demo__cap { margin-top: 4px; font-size: 12px; color: #8fffbc; }
+.ik-demo__sprite { line-height: 0; }
+.ik-demo__heading { display: inline-block; margin: 0; font-size: clamp(18px, 3.4vw, 24px); line-height: 1.2; text-align: center; color: #c9ffe0; text-shadow: 0 0 6px #39ff88; }
+.ik-demo__button {
+  font: inherit;
+  font-size: 19px;
+  font-weight: bold;
+  padding: 10px 18px;
+  color: #04100a;
+  background: #39ff88;
+  border: 3px double #04100a;
+  cursor: pointer;
+}
+.ik-demo__button:focus-visible { outline: 2px dashed #ffe94a; outline-offset: 3px; }
+.ik-demo__photo {
+  width: min(100%, 190px);
+  aspect-ratio: 4 / 3;
+  border: 2px solid #39ff88;
+  background:
+    conic-gradient(from 20deg at 50% 50%, rgba(57, 255, 136, 0.55), rgba(57, 255, 136, 0) 30%, transparent 100%),
+    radial-gradient(circle, transparent 0 24%, rgba(57, 255, 136, 0.5) 24.5% 26%, transparent 26.5% 49%, rgba(57, 255, 136, 0.5) 49.5% 51%, transparent 51.5%),
+    linear-gradient(90deg, transparent 49%, rgba(57, 255, 136, 0.4) 49% 51%, transparent 51%),
+    #06180f;
+}
+.ik-demo__foot { margin: 8px 0 0; font-size: 13px; color: #8fffbc; }
+
+/* Component */
+.ik-pixel-dissolve {
+  --ik-duration: 0.8s;
+  --ik-delay: 0s;
+  --ik-ease: linear;
+  --ik-pixel: 14px;
+  --ik-cover: #0a1f16;
+  --ik-steps: 6;
+  position: relative;
+}
+.ik-pixel-dissolve::before,
+.ik-pixel-dissolve::after {
+  content: "";
+  position: absolute;
+  inset: 0;
+  pointer-events: none;
+  background: conic-gradient(var(--ik-cover) 25%, transparent 0 50%, var(--ik-cover) 0 75%, transparent 0) 0 0 / calc(var(--ik-pixel) * 2) calc(var(--ik-pixel) * 2);
+  animation: ik-pixel-dissolve-in-a var(--ik-duration) steps(var(--ik-steps), end) var(--ik-delay) both;
+}
+.ik-pixel-dissolve::after {
+  background-position: var(--ik-pixel) 0;
+  animation-name: ik-pixel-dissolve-in-b;
+}
+.ik-pixel-dissolve--out::before { animation-name: ik-pixel-dissolve-out-a; }
+.ik-pixel-dissolve--out::after { animation-name: ik-pixel-dissolve-out-b; }
+@keyframes ik-pixel-dissolve-in-a {
+  from { clip-path: inset(0 0 0 0); }
+  to { clip-path: inset(0 0 100% 0); }
+}
+@keyframes ik-pixel-dissolve-in-b {
+  from { clip-path: inset(0 0 0 0); }
+  to { clip-path: inset(0 100% 0 0); }
+}
+@keyframes ik-pixel-dissolve-out-a {
+  from { clip-path: inset(100% 0 0 0); }
+  to { clip-path: inset(0 0 0 0); }
+}
+@keyframes ik-pixel-dissolve-out-b {
+  from { clip-path: inset(0 0 0 100%); }
+  to { clip-path: inset(0 0 0 0); }
+}
+@keyframes ik-pixel-dissolve-fade-in {
+  from { opacity: 0; }
+  to { opacity: 1; }
+}
+@keyframes ik-pixel-dissolve-fade-out {
+  from { opacity: 1; }
+  to { opacity: 0; }
+}
+@media (prefers-reduced-motion: reduce) {
+  .ik-pixel-dissolve.ik-pixel-dissolve::before,
+  .ik-pixel-dissolve.ik-pixel-dissolve::after { animation: none; display: none; }
+  .ik-pixel-dissolve.ik-pixel-dissolve { animation: ik-pixel-dissolve-fade-in 0.3s linear var(--ik-delay) backwards; }
+  .ik-pixel-dissolve.ik-pixel-dissolve--out { animation: ik-pixel-dissolve-fade-out 0.3s linear var(--ik-delay) forwards; }
+}

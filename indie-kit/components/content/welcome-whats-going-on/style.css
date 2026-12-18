@@ -25,7 +25,7 @@
   --ik-spin: 40s;
   position: relative;
   box-sizing: border-box;
-  width: min(100%, 640px);
+  width: min(100%, 680px);
   padding: clamp(18px, 5vw, 44px) clamp(16px, 5vw, 44px) 24px;
   text-align: center;
   font-family: var(--ik-font);
@@ -73,10 +73,17 @@
 }
 .ik-welcome-whats-going-on__intro::first-letter {
   float: left;
-  margin: 2px 6px 0 0;
-  font-size: 2.6em;
-  line-height: 0.85;
-  color: var(--ik-leaf);
+  margin: 0.3em 0.45em 0 0;
+  padding: 0.06em 0.3em 0.16em;
+  font-family: var(--ik-font);
+  font-style: italic;
+  font-weight: bold;
+  font-size: 2.3em;
+  line-height: 1;
+  color: var(--ik-paper);
+  background: var(--ik-leaf);
+  border-radius: 3px 14px 3px 14px;
+  box-shadow: 3px 3px 0 var(--ik-petal);
 }
 .ik-welcome-whats-going-on__choices {
   display: flex;

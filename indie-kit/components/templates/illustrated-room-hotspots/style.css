@@ -1,0 +1,129 @@
+/* Demo backdrop: dark wallpaper behind the framed illustration, like a poster on a bedroom wall. */
+.ik-demo { margin: 0; }
+.ik-demo__stage {
+  min-height: 100vh;
+  box-sizing: border-box;
+  display: grid;
+  place-items: start center;
+  background-color: #2b3a55;
+  background-image: radial-gradient(#3b4d70 2px, transparent 2.5px);
+  background-size: 22px 22px;
+}
+
+.ik-illustrated-room-hotspots {
+  --ik-wall: #86c1ae;
+  --ik-floor: #c98f5b;
+  --ik-wood: #b57a47;
+  --ik-ink: #4a2418;
+  --ik-glow: #fff2a0;
+  --ik-surface: #fff6e0;
+  --ik-text: #3a2214;
+  --ik-accent: #d9657a;
+  --ik-font-head: Georgia, "Times New Roman", serif;
+  --ik-font-body: "Trebuchet MS", Verdana, sans-serif;
+  width: 100%;
+  max-width: 940px;
+  box-sizing: border-box;
+  background: var(--ik-surface);
+  color: var(--ik-text);
+  font-family: var(--ik-font-body);
+  font-size: 15px;
+  line-height: 1.45;
+  border: 6px solid var(--ik-ink);
+}
+.ik-illustrated-room-hotspots *, .ik-illustrated-room-hotspots *::before, .ik-illustrated-room-hotspots *::after { box-sizing: border-box; }
+.ik-illustrated-room-hotspots [hidden] { display: none; }
+.ik-illustrated-room-hotspots__sr { position: absolute; width: 1px; height: 1px; overflow: hidden; clip-path: inset(50%); white-space: nowrap; margin: 0; }
+
+/* scene fills */
+.ik-illustrated-room-hotspots__wall { fill: var(--ik-wall); }
+.ik-illustrated-room-hotspots__floor { fill: var(--ik-floor); }
+.ik-illustrated-room-hotspots__wood { fill: var(--ik-wood); }
+.ik-illustrated-room-hotspots__svg, .ik-illustrated-room-hotspots__yard { display: block; width: 100%; height: auto; }
+
+/* hotspots */
+.ik-illustrated-room-hotspots__spot { cursor: pointer; outline: none; transform-box: fill-box; transform-origin: 50% 100%; }
+.ik-illustrated-room-hotspots__spot:hover,
+.ik-illustrated-room-hotspots__spot:focus-visible,
+.ik-illustrated-room-hotspots__spot.is-picked {
+  filter: drop-shadow(0 0 7px var(--ik-glow)) drop-shadow(0 0 2px #fff) brightness(1.1);
+  animation: ik-illustrated-room-hotspots-wiggle 0.7s ease-in-out infinite alternate;
+}
+.ik-illustrated-room-hotspots__spot:focus-visible { filter: drop-shadow(0 0 0 #000) drop-shadow(0 0 8px var(--ik-accent)) drop-shadow(0 0 2px #fff) brightness(1.1); }
+.ik-illustrated-room-hotspots__spot.is-picked { animation: none; }
+@keyframes ik-illustrated-room-hotspots-wiggle {
+  from { transform: rotate(-1.2deg); }
+  to { transform: rotate(1.2deg) translateY(-2px); }
+}
+.ik-illustrated-room-hotspots__spot--door:hover,
+.ik-illustrated-room-hotspots__spot--door:focus-visible { animation-name: ik-illustrated-room-hotspots-ajar; transform-origin: 0 50%; }
+@keyframes ik-illustrated-room-hotspots-ajar { from { transform: skewY(0); } to { transform: skewY(1.5deg) scaleX(0.97); } }
+
+/* tipping over */
+.ik-illustrated-room-hotspots__oops { opacity: 0; pointer-events: none; }
+.ik-illustrated-room-hotspots.is-oops .ik-illustrated-room-hotspots__oops { animation: ik-illustrated-room-hotspots-bubble 2.6s ease-out both; }
+.ik-illustrated-room-hotspots.is-oops .ik-illustrated-room-hotspots__spot { animation: ik-illustrated-room-hotspots-tip 1.5s cubic-bezier(0.3, 0.7, 0.4, 1) both; animation-delay: calc(var(--ik-i, 0) * 110ms); }
+.ik-illustrated-room-hotspots__spot--clock { --ik-i: 1; }
+.ik-illustrated-room-hotspots__spot--note { --ik-i: 2; }
+.ik-illustrated-room-hotspots__spot--boat { --ik-i: 3; }
+.ik-illustrated-room-hotspots__spot--pc { --ik-i: 4; }
+.ik-illustrated-room-hotspots__spot--tablet { --ik-i: 5; }
+.ik-illustrated-room-hotspots__spot--player { --ik-i: 6; }
+.ik-illustrated-room-hotspots__spot--piano { --ik-i: 7; }
+.ik-illustrated-room-hotspots__spot--drawer { --ik-i: 8; }
+@keyframes ik-illustrated-room-hotspots-tip {
+  0% { transform: translateY(-160px) rotate(-24deg); opacity: 0; }
+  12% { opacity: 1; }
+  55% { transform: translateY(0) rotate(9deg); }
+  72% { transform: translateY(-12px) rotate(-4deg); }
+  100% { transform: translateY(0) rotate(0); opacity: 1; }
+}
+@keyframes ik-illustrated-room-hotspots-bubble {
+  0%, 15% { opacity: 0; transform: translateY(8px); }
+  30%, 80% { opacity: 1; transform: translateY(0); }
+  100% { opacity: 0; }
+}
+
+/* bar */
+.ik-illustrated-room-hotspots__bar { display: flex; flex-wrap: wrap; gap: 8px 16px; align-items: center; justify-content: space-between; padding: 8px 14px; border-top: 5px solid var(--ik-ink); background: var(--ik-surface); }
+.ik-illustrated-room-hotspots__caption { margin: 0; flex: 1 1 320px; font-family: var(--ik-font-head); font-size: 16px; min-height: 2.9em; }
+.ik-illustrated-room-hotspots__caption b { color: var(--ik-accent); font-style: italic; }
+.ik-illustrated-room-hotspots__tools { margin: 0; display: flex; gap: 8px; flex-wrap: wrap; }
+.ik-illustrated-room-hotspots__tools button { font: bold 13px var(--ik-font-body); color: var(--ik-text); background: #ffe66d; border: 3px solid var(--ik-ink); border-radius: 0; padding: 4px 12px; cursor: pointer; box-shadow: 3px 3px 0 var(--ik-ink); }
+.ik-illustrated-room-hotspots__tools button[aria-pressed="true"] { background: #9fe0c8; }
+.ik-illustrated-room-hotspots__tools button:active { transform: translate(3px, 3px); box-shadow: none; }
+.ik-illustrated-room-hotspots__tools button:focus-visible { outline: 3px solid var(--ik-accent); outline-offset: 2px; }
+
+/* entry */
+.ik-illustrated-room-hotspots__entry { display: grid; grid-template-columns: minmax(0, 1.7fr) minmax(0, 1fr); background: #c4e8f7; }
+.ik-illustrated-room-hotspots__garden { padding: 12px 14px; }
+.ik-illustrated-room-hotspots__garden h1 { margin: 0 0 8px; font-family: var(--ik-font-head); font-style: italic; font-size: clamp(24px, 4.4vw, 38px); line-height: 1.1; }
+.ik-illustrated-room-hotspots__yard { border: 4px solid var(--ik-ink); }
+.ik-illustrated-room-hotspots__door { cursor: pointer; outline: none; transform-box: fill-box; transform-origin: 50% 100%; }
+.ik-illustrated-room-hotspots__door:hover, .ik-illustrated-room-hotspots__door:focus-visible { filter: brightness(1.2) drop-shadow(0 0 6px var(--ik-glow)); }
+.ik-illustrated-room-hotspots__arm { transition: transform 0.25s; transform-box: fill-box; transform-origin: 100% 50%; }
+.ik-illustrated-room-hotspots__arm--b { transform-origin: 0 50%; }
+.ik-illustrated-room-hotspots__yard:hover .ik-illustrated-room-hotspots__arm--a { transform: rotate(-12deg); }
+.ik-illustrated-room-hotspots__yard:hover .ik-illustrated-room-hotspots__arm--b { transform: rotate(10deg); }
+.ik-illustrated-room-hotspots__notice { padding: 18px 16px; background: #fff8cf; border-left: 5px solid var(--ik-ink); background-image: repeating-linear-gradient(-45deg, #f4c430 0 12px, #fff8cf 12px 24px); background-size: 100% 12px; background-repeat: no-repeat; background-position: top; }
+.ik-illustrated-room-hotspots__notice h2 { margin: 14px 0 6px; font: bold 17px var(--ik-font-head); }
+.ik-illustrated-room-hotspots__notice ul { margin: 0 0 10px; padding-left: 20px; }
+.ik-illustrated-room-hotspots__rec { margin: 0 0 12px; padding: 6px 8px; border: 2px dashed var(--ik-ink); background: #fff; font-size: 14px; }
+.ik-illustrated-room-hotspots__enter { margin: 0; font: bold 19px var(--ik-font-head); }
+.ik-illustrated-room-hotspots__enter a { color: #a1213c; }
+.ik-illustrated-room-hotspots__enter a:focus-visible { outline: 3px solid var(--ik-accent); outline-offset: 3px; }
+
+@media (max-width: 680px) {
+  .ik-illustrated-room-hotspots__entry { grid-template-columns: minmax(0, 1fr); }
+  .ik-illustrated-room-hotspots__notice { border-left: 0; border-top: 5px solid var(--ik-ink); }
+  .ik-illustrated-room-hotspots { border-width: 3px; }
+}
+@media (prefers-reduced-motion: reduce) {
+  .ik-illustrated-room-hotspots__spot:hover,
+  .ik-illustrated-room-hotspots__spot:focus-visible,
+  .ik-illustrated-room-hotspots__spot.is-picked { animation: none; }
+  .ik-illustrated-room-hotspots.is-oops .ik-illustrated-room-hotspots__spot { animation: ik-illustrated-room-hotspots-fadein 0.4s ease-out both; }
+  .ik-illustrated-room-hotspots.is-oops .ik-illustrated-room-hotspots__oops { animation: ik-illustrated-room-hotspots-fadein 0.4s ease-out both; opacity: 1; }
+  .ik-illustrated-room-hotspots__arm { transition: none; }
+}
+@keyframes ik-illustrated-room-hotspots-fadein { from { opacity: 0; } }

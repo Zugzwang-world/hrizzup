@@ -1,0 +1,30 @@
+{
+  "id": "audio/music-gate-enter-splash",
+  "name": "Music gate (enter splash)",
+  "category": "audio",
+  "pattern": "bgm-toggle-corner",
+  "summary": "A full-page 'Start with music playing?' gate with two ENTER buttons that blurs the site until chosen, then leaves a music toggle behind.",
+  "tags": ["music", "gate", "enter", "splash", "prompt", "bgm"],
+  "aesthetics": ["gothic", "handmade", "web1"],
+  "provenance": "observed",
+  "sources": [
+    { "site": "ichomancer.com", "url": "https://ichomancer.com/", "note": "A 'start with music playing?' prompt with an ENTER button appears before the site itself loads." }
+  ],
+  "tokens": {
+    "--ik-bg": "page background",
+    "--ik-ink": "body text colour",
+    "--ik-glow": "accent glow green",
+    "--ik-brass-light": "bevel highlight of the brass frame and buttons",
+    "--ik-brass-mid": "brass face colour",
+    "--ik-brass-dark": "bevel shadow colour",
+    "--ik-panel": "card background on the site behind",
+    "--ik-font-head": "heading font",
+    "--ik-font-body": "body font",
+    "--ik-fade-time": "length of the gate fade and blur"
+  },
+  "slots": ["the question", "hint line", "button labels", "the site behind the gate", "data-ik-volume (0 to 1)"],
+  "js": true,
+  "motion": "css",
+  "a11y": "The gate is a modal dialog that traps focus between its two buttons while the site behind is inert; reduced motion removes the fade and the bobbing note.",
+  "seen_on": []
+}

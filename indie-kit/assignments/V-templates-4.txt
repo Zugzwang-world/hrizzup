@@ -1,0 +1,11 @@
+templates/pastel-sparkle-faq-column
+templates/pink-pixel-window-stack
+templates/pixel-flower-cozy-home
+templates/pixel-hub-sitemap
+templates/pixel-icon-list-hub
+templates/pixel-resource-column
+templates/scene-profile-ipod
+templates/scrapbook-blinkie-wall
+templates/scrapbook-crt-settings-panels
+templates/table-era-dashboard
+templates/terminal-filesystem-home

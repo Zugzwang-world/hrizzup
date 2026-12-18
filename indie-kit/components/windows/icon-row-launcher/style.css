@@ -71,7 +71,7 @@
 .ik-icon-row-launcher__icon:focus-visible { outline: 2px dotted #fff; outline-offset: 1px; }
 .ik-icon-row-launcher__win {
   position: relative;
-  width: min(92%, 440px);
+  width: min(94%, 560px);
   margin: 30px auto 0;
   padding: 3px;
   background: var(--ik-face);
@@ -82,16 +82,26 @@
 }
 .ik-icon-row-launcher__win[hidden] { display: none; }
 .ik-icon-row-launcher__bar { display: flex; align-items: center; justify-content: space-between; padding: 2px 3px 2px 6px; background: linear-gradient(90deg, var(--ik-title), #6f93ff); color: #fff; }
-.ik-icon-row-launcher__wintitle { margin: 0; font: bold 13px var(--ik-font); }
+.ik-icon-row-launcher__wintitle { margin: 0; font: bold 14px var(--ik-font); }
 .ik-icon-row-launcher__close { width: 18px; height: 16px; padding: 0; font: bold 11px/1 var(--ik-font); background: var(--ik-face); color: var(--ik-ink); border: 2px solid; border-color: var(--ik-hi) var(--ik-edge) var(--ik-edge) var(--ik-hi); cursor: pointer; }
 .ik-icon-row-launcher__close:focus-visible { outline: 2px dotted var(--ik-edge); outline-offset: 1px; }
-.ik-icon-row-launcher__winbody { margin-top: 3px; padding: 12px 14px; min-height: 110px; background: #fffdf2; border: 2px solid; border-color: var(--ik-lo) var(--ik-hi) var(--ik-hi) var(--ik-lo); font-size: 14px; line-height: 1.5; }
+.ik-icon-row-launcher__winbody { margin-top: 3px; padding: 14px 16px; min-height: 170px; background: #fffdf2; border: 2px solid; border-color: var(--ik-lo) var(--ik-hi) var(--ik-hi) var(--ik-lo); font-size: 15px; line-height: 1.55; }
 .ik-icon-row-launcher__winbody p { margin: 0 0 8px; }
 .ik-icon-row-launcher__winbody ul { margin: 0; padding-left: 20px; }
 .ik-icon-row-launcher__mono { font-family: "Courier New", monospace; }
+.ik-icon-row-launcher__start:active { border-color: var(--ik-edge) var(--ik-hi) var(--ik-hi) var(--ik-edge); }
+.ik-icon-row-launcher__start:focus-visible { outline: 1px dotted var(--ik-ink); outline-offset: -5px; }
+.ik-icon-row-launcher__vault { display: grid; gap: 10px; }
+.ik-icon-row-launcher__row { display: flex; flex-wrap: wrap; gap: 8px; }
+.ik-icon-row-launcher__field { flex: 1 1 140px; min-width: 0; font: 15px "Courier New", monospace; padding: 4px 6px; background: #fff; color: var(--ik-ink); border: 2px solid; border-color: var(--ik-lo) var(--ik-hi) var(--ik-hi) var(--ik-lo); }
+.ik-icon-row-launcher__field:focus-visible { outline: 2px dotted var(--ik-title); outline-offset: 1px; }
+.ik-icon-row-launcher__btn { font: 14px var(--ik-font); color: var(--ik-ink); background: var(--ik-face); padding: 4px 14px; cursor: pointer; border: 2px solid; border-color: var(--ik-hi) var(--ik-edge) var(--ik-edge) var(--ik-hi); }
+.ik-icon-row-launcher__btn:active { border-color: var(--ik-edge) var(--ik-hi) var(--ik-hi) var(--ik-edge); }
+.ik-icon-row-launcher__btn:focus-visible { outline: 1px dotted var(--ik-ink); outline-offset: -5px; }
+.ik-icon-row-launcher__winbody [data-ik-msg] { margin: 0; font-weight: bold; color: var(--ik-title); }
 .ik-icon-row-launcher__tip { margin: 24px 0 0; text-align: center; color: #fff; font-size: 13px; text-shadow: 1px 1px 0 #000; }
 .ik-icon-row-launcher__taskbar { display: flex; align-items: center; gap: 8px; padding: 3px; border-top: 2px solid var(--ik-hi); }
-.ik-icon-row-launcher__start { font: bold 13px var(--ik-font); padding: 3px 14px; border: 2px solid; border-color: var(--ik-hi) var(--ik-edge) var(--ik-edge) var(--ik-hi); }
+.ik-icon-row-launcher__start { font: bold 13px var(--ik-font); color: var(--ik-ink); background: var(--ik-face); cursor: pointer; padding: 3px 14px; border: 2px solid; border-color: var(--ik-hi) var(--ik-edge) var(--ik-edge) var(--ik-hi); }
 .ik-icon-row-launcher__task { flex: 1; font-size: 13px; padding: 3px 10px; border: 2px solid; border-color: var(--ik-edge) var(--ik-hi) var(--ik-hi) var(--ik-edge); background: #e6e4f0; min-width: 0; overflow: hidden; text-overflow: ellipsis; white-space: nowrap; }
 .ik-icon-row-launcher__task[hidden] { display: none; }
 .ik-icon-row-launcher__clock { margin-left: auto; font-size: 13px; padding: 3px 10px; border: 2px solid; border-color: var(--ik-lo) var(--ik-hi) var(--ik-hi) var(--ik-lo); }

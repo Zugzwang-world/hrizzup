@@ -5,10 +5,12 @@
     inkwell: {
       name: 'the Inkwell book',
       text: 'Plain pages, a name box and a message box. Entries wait for my OK before they show.',
+      last: 'Latest: "your tomatoes look smug" - Odile, Tuesday',
     },
     pressed: {
       name: 'the Pressed-Leaf book',
       text: 'Lets you pick a leaf stamp. Newest entries first, and replies from me appear right underneath.',
+      last: 'Latest: a fern stamp and "came for the moss, stayed for the moss" - Benedek',
     },
   };
 
@@ -25,14 +27,24 @@
       detail.textContent = '';
       const p = document.createElement('p');
       p.textContent = info.name + ': ' + info.text;
+      const last = document.createElement('p');
+      last.className = 'ik-guestbook-two-hosts-notice__last';
+      last.textContent = info.last;
       const open = document.createElement('a');
       open.className = 'ik-guestbook-two-hosts-notice__open';
       open.href = '#';
       open.textContent = 'open ' + info.name + ' \u2192';
-      open.addEventListener('click', (ev) => ev.preventDefault());
-      detail.append(p, open);
+      open.addEventListener('click', (ev) => {
+        ev.preventDefault();
+        open.textContent = info.name + ' is opening in a new tab... (demo link)';
+      });
+      detail.append(p, last, open);
       try { localStorage.setItem(KEY + ':host', key); } catch (err) { /* private mode */ }
     };
+
+    let start = root.dataset.ikDefault || '';
+    try { start = localStorage.getItem(KEY + ':host') || start; } catch (err) { /* private mode */ }
+    if (HOSTS[start]) choose(start);
 
     links.forEach((a) => {
       a.addEventListener('click', (ev) => { ev.preventDefault(); choose(a.dataset.ikHost); });

@@ -15,7 +15,7 @@
   --ik-font: "Trebuchet MS", sans-serif;
   --ik-bg: #fdf6e3;
   --ik-ink: #12263a;
-  --ik-accent: #d8402f;
+  --ik-accent: #c8372a;
   --ik-accent-text: #ffffff;
   --ik-line: #12263a;
   --ik-col-bg: #ffffff;
@@ -28,7 +28,6 @@
   border: 4px solid var(--ik-line);
   box-shadow: 8px 8px 0 #06202f;
   width: min(820px, 100%);
-  min-height: 480px;
   box-sizing: border-box;
   padding: clamp(14px, 3vw, 26px);
 }
@@ -53,6 +52,12 @@
 .ik-sitemap-or-mobile-directory__panel[hidden] { display: none; }
 .ik-sitemap-or-mobile-directory__panel--desktop { display: grid; grid-template-columns: repeat(auto-fit, minmax(190px, 1fr)); gap: 16px; }
 .ik-sitemap-or-mobile-directory__col { background: var(--ik-col-bg); border: 2px solid var(--ik-line); padding: 12px 16px; }
+.ik-sitemap-or-mobile-directory__col { position: relative; }
+.ik-sitemap-or-mobile-directory__icon { float: right; width: 32px; height: 32px; image-rendering: pixelated; shape-rendering: crispEdges; margin: 0 0 4px 8px; }
+.ik-sitemap-or-mobile-directory__blurb { margin: 0 0 6px; font-size: 14px; font-style: italic; }
+.ik-sitemap-or-mobile-directory__col a[aria-current="page"] { color: var(--ik-ink); font-weight: 700; text-decoration: none; background: var(--ik-bg); padding: 0 4px; border: 1px dashed var(--ik-line); }
+.ik-sitemap-or-mobile-directory__col a[aria-current="page"]::after { content: " \2190  you are here"; font-weight: 400; font-size: 13px; color: var(--ik-accent); font-style: italic; }
+.ik-sitemap-or-mobile-directory__foot { margin: 18px 0 0; padding-top: 10px; border-top: 3px double var(--ik-line); text-align: center; font: 13px "Courier New", Courier, monospace; }
 .ik-sitemap-or-mobile-directory__col h2 { margin: 0 0 8px; font: 700 19px Georgia, serif; border-bottom: 2px dotted var(--ik-line); padding-bottom: 4px; }
 .ik-sitemap-or-mobile-directory__col ul { margin: 0; padding-left: 18px; line-height: 1.9; font-size: 17px; }
 .ik-sitemap-or-mobile-directory__col a { color: var(--ik-link); }

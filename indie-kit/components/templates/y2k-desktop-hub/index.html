@@ -1,0 +1,202 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Y2K desktop hub - indie-kit template</title>
+<link rel="stylesheet" href="style.css">
+</head>
+<body class="ik-demo">
+<main class="ik-demo__stage">
+<!-- ik:start -->
+<div class="ik-y2k-desktop-hub">
+  <header class="ik-y2k-desktop-hub__header">
+    <div class="ik-y2k-desktop-hub__logo" aria-label="Neon Dumpling dot zone">
+      <span class="ik-y2k-desktop-hub__logo-a">neon</span><span class="ik-y2k-desktop-hub__logo-b">dumpling</span><span class="ik-y2k-desktop-hub__logo-c">.zone</span>
+    </div>
+    <svg class="ik-y2k-desktop-hub__avatar" viewBox="0 0 16 16" width="64" height="64" shape-rendering="crispEdges" role="img" aria-label="Avatar of Dum, a smiling dumpling">
+      <rect width="16" height="16" fill="#5a3fd0"/>
+      <path fill="#fff4e0" d="M3 9h10v3H3z M4 7h8v2H4z M6 5h4v2H6z"/>
+      <rect x="6" y="8" width="1" height="2" fill="#2a1a60"/><rect x="9" y="8" width="1" height="2" fill="#2a1a60"/>
+      <rect x="7" y="11" width="2" height="1" fill="#ff5fa2"/>
+    </svg>
+    <p class="ik-y2k-desktop-hub__welcome">hi, I'm <b>Dum</b>. this is my computer on the internet. touch everything!</p>
+  </header>
+
+  <nav class="ik-y2k-desktop-hub__icons" aria-label="Quick links">
+    <ul>
+      <li><a href="#" aria-current="page"><span aria-hidden="true">&#127968;</span>Home</a></li>
+      <li><a href="#"><span aria-hidden="true">&#128172;</span>Chat</a></li>
+      <li><a href="#"><span aria-hidden="true">&#127926;</span>Music</a></li>
+      <li><a href="#"><span aria-hidden="true">&#128247;</span>Photos</a></li>
+      <li><a href="#"><span aria-hidden="true">&#128214;</span>Diary</a></li>
+      <li><a href="#"><span aria-hidden="true">&#128126;</span>Games</a></li>
+      <li><a href="#"><span aria-hidden="true">&#128465;</span>Trash</a></li>
+      <li><button type="button" data-open="trophies"><span aria-hidden="true">&#127942;</span>Trophies</button></li>
+    </ul>
+  </nav>
+
+  <div class="ik-y2k-desktop-hub__layout">
+    <aside class="ik-y2k-desktop-hub__side">
+      <section class="ik-y2k-desktop-hub__win ik-y2k-desktop-hub__bio">
+        <h2 class="ik-y2k-desktop-hub__bar">About me.txt</h2>
+        <div class="ik-y2k-desktop-hub__panel">
+          <p>Dum, 24, night-shift baker, daytime web tinkerer. I collect pixel stickers, old chat sounds and soup recipes.</p>
+          <p>Mood: <span class="ik-y2k-desktop-hub__mood">&#9679; online &amp; snacking</span></p>
+        </div>
+      </section>
+
+      <section class="ik-y2k-desktop-hub__win ik-y2k-desktop-hub__contact">
+        <h2 class="ik-y2k-desktop-hub__bar">Contact</h2>
+        <div class="ik-y2k-desktop-hub__panel">
+          <ul class="ik-y2k-desktop-hub__plain">
+            <li>mail: dum [at] dumpling.example</li>
+            <li>chat: dum_in_the_steam</li>
+            <li>reply time: 1-3 business moons</li>
+          </ul>
+        </div>
+      </section>
+
+      <section class="ik-y2k-desktop-hub__win ik-y2k-desktop-hub__webcam">
+        <h2 class="ik-y2k-desktop-hub__bar">Kitchen cam</h2>
+        <div class="ik-y2k-desktop-hub__panel">
+          <svg class="ik-y2k-desktop-hub__cam" viewBox="0 0 120 70" role="img" aria-label="Webcam view of a steaming pot on a stove">
+            <rect width="120" height="70" fill="#1d2a3a"/>
+            <rect y="48" width="120" height="22" fill="#3a4658"/>
+            <rect x="38" y="30" width="44" height="22" fill="#9aa7b8"/><rect x="34" y="28" width="52" height="4" fill="#c4cedb"/>
+            <g class="ik-y2k-desktop-hub__steam" fill="none" stroke="#e8f2ff" stroke-width="2" stroke-linecap="round"><path d="M50 24c-4-5 4-8 0-14"/><path d="M60 24c-4-5 4-8 0-14"/><path d="M70 24c-4-5 4-8 0-14"/></g>
+            <text x="4" y="10" fill="#7dff9a" font-family="Courier New, monospace" font-size="7">REC  LIVE 03:12</text>
+          </svg>
+        </div>
+      </section>
+
+      <section class="ik-y2k-desktop-hub__win ik-y2k-desktop-hub__chat">
+        <h2 class="ik-y2k-desktop-hub__bar">Shoutbox</h2>
+        <div class="ik-y2k-desktop-hub__panel">
+          <ul class="ik-y2k-desktop-hub__shouts" aria-live="polite">
+            <li><b>kiwi:</b> love the new trash icon</li>
+            <li><b>mothra:</b> soup recipe pls!!</li>
+          </ul>
+          <form class="ik-y2k-desktop-hub__shoutform">
+            <label class="ik-y2k-desktop-hub__sr" for="ik-y2k-shout">Your shout</label>
+            <input id="ik-y2k-shout" type="text" maxlength="60" placeholder="say something..." required>
+            <button type="submit">Send</button>
+          </form>
+        </div>
+      </section>
+
+      <section class="ik-y2k-desktop-hub__win ik-y2k-desktop-hub__directory">
+        <h2 class="ik-y2k-desktop-hub__bar">Pages</h2>
+        <div class="ik-y2k-desktop-hub__panel">
+          <ul class="ik-y2k-desktop-hub__links">
+            <li><a href="#">sitemap</a></li><li><a href="#">shrines</a></li><li><a href="#">battle select</a></li><li><a href="#">the long corridor</a></li><li><a href="#">textbox maker</a></li><li><a href="#">credits &amp; thanks</a></li>
+          </ul>
+        </div>
+      </section>
+    </aside>
+
+    <div class="ik-y2k-desktop-hub__main">
+      <section class="ik-y2k-desktop-hub__construction" role="note">
+        <span aria-hidden="true">&#9888;</span> UNDER CONSTRUCTION: some rooms are still being swept. Hard hats optional. <span aria-hidden="true">&#9888;</span>
+      </section>
+
+      <section class="ik-y2k-desktop-hub__win ik-y2k-desktop-hub__updates">
+        <h2 class="ik-y2k-desktop-hub__bar">Updates.log</h2>
+        <div class="ik-y2k-desktop-hub__panel">
+          <dl class="ik-y2k-desktop-hub__log">
+            <dt>2026-12-10</dt><dd>trophy window is live. collect them all (there are 6).</dd>
+            <dt>2026-11-27</dt><dd>added the kitchen cam. it is mostly steam.</dd>
+            <dt>2026-11-03</dt><dd>new playlist box. press play, it hums.</dd>
+          </dl>
+        </div>
+      </section>
+
+      <section class="ik-y2k-desktop-hub__win ik-y2k-desktop-hub__stream">
+        <h2 class="ik-y2k-desktop-hub__bar">Live: lofi fish tank <span class="ik-y2k-desktop-hub__live">LIVE</span></h2>
+        <div class="ik-y2k-desktop-hub__panel">
+          <div class="ik-y2k-desktop-hub__tank" role="img" aria-label="Looping scene of two fish in a tank, muted">
+            <i class="ik-y2k-desktop-hub__fish ik-y2k-desktop-hub__fish--a"></i>
+            <i class="ik-y2k-desktop-hub__fish ik-y2k-desktop-hub__fish--b"></i>
+            <i class="ik-y2k-desktop-hub__bubble"></i><i class="ik-y2k-desktop-hub__bubble ik-y2k-desktop-hub__bubble--2"></i>
+          </div>
+          <p class="ik-y2k-desktop-hub__small">stream is muted. <button type="button" data-stream>freeze frame</button></p>
+        </div>
+      </section>
+
+      <section class="ik-y2k-desktop-hub__win ik-y2k-desktop-hub__player" data-tracks="3">
+        <h2 class="ik-y2k-desktop-hub__bar">Playlist.exe</h2>
+        <div class="ik-y2k-desktop-hub__panel">
+          <p class="ik-y2k-desktop-hub__now" aria-live="polite">&#9835; stopped</p>
+          <div class="ik-y2k-desktop-hub__controls">
+            <button type="button" data-player="prev" aria-label="Previous track">&#9198;</button>
+            <button type="button" data-player="toggle" aria-label="Play">&#9654;</button>
+            <button type="button" data-player="next" aria-label="Next track">&#9197;</button>
+            <label>vol <input type="range" min="0" max="100" value="40" data-player="vol"></label>
+          </div>
+        </div>
+      </section>
+
+      <section class="ik-y2k-desktop-hub__win ik-y2k-desktop-hub__webring">
+        <h2 class="ik-y2k-desktop-hub__bar">Webring</h2>
+        <div class="ik-y2k-desktop-hub__panel ik-y2k-desktop-hub__ringrow">
+          <a href="#">&laquo; prev</a> <b>Steamy Rings</b> <a href="#">random</a> <a href="#">next &raquo;</a>
+        </div>
+      </section>
+
+      <section class="ik-y2k-desktop-hub__win ik-y2k-desktop-hub__embed">
+        <h2 class="ik-y2k-desktop-hub__bar">Embed me!</h2>
+        <div class="ik-y2k-desktop-hub__panel">
+          <a class="ik-y2k-desktop-hub__mybutton" href="#">neon dumpling</a>
+          <label class="ik-y2k-desktop-hub__sr" for="ik-y2k-code">Button code</label>
+          <textarea id="ik-y2k-code" readonly rows="2">&lt;a href="#"&gt;&lt;img src="dumpling-88x31.gif" alt="neon dumpling"&gt;&lt;/a&gt;</textarea>
+          <button type="button" data-copy>Copy code</button> <span class="ik-y2k-desktop-hub__copied" aria-live="polite"></span>
+        </div>
+      </section>
+
+      <section class="ik-y2k-desktop-hub__win ik-y2k-desktop-hub__wall">
+        <h2 class="ik-y2k-desktop-hub__bar">Friends (88x31)</h2>
+        <div class="ik-y2k-desktop-hub__panel">
+          <ul class="ik-y2k-desktop-hub__buttons">
+            <li><a href="#" class="b1">cyber kettle</a></li><li><a href="#" class="b2">goth bakery</a></li><li><a href="#" class="b3">moon.exe</a></li><li><a href="#" class="b4">jelly lab</a></li><li><a href="#" class="b2">tape deck</a></li><li><a href="#" class="b1">frogzone</a></li><li><a href="#" class="b4">byte tea</a></li><li><a href="#" class="b3">snow pc</a></li>
+          </ul>
+        </div>
+      </section>
+    </div>
+  </div>
+
+  <div class="ik-y2k-desktop-hub__trophies" role="dialog" aria-labelledby="ik-y2k-trophy-title" hidden>
+    <div class="ik-y2k-desktop-hub__win">
+      <h2 class="ik-y2k-desktop-hub__bar" id="ik-y2k-trophy-title">Trophies <button type="button" class="ik-y2k-desktop-hub__close" data-close aria-label="Close trophies">X</button></h2>
+      <div class="ik-y2k-desktop-hub__panel">
+        <ul class="ik-y2k-desktop-hub__medals">
+          <li data-earned>&#127942; First visit</li>
+          <li data-earned="false">&#127942; Signed the shoutbox</li>
+          <li data-earned="false">&#127942; Pressed play</li>
+          <li data-earned="false">&#127942; Opened the Start menu</li>
+          <li data-earned="false">&#127942; Froze the fish</li>
+          <li data-earned="false">&#127942; Copied the button</li>
+        </ul>
+        <h3>Hall of fame</h3>
+        <ul class="ik-y2k-desktop-hub__fame">
+          <li><i class="av a1"></i>kiwi</li><li><i class="av a2"></i>mothra</li><li><i class="av a3"></i>pixelpop</li><li><i class="av a4"></i>you?</li>
+        </ul>
+      </div>
+    </div>
+  </div>
+
+  <footer class="ik-y2k-desktop-hub__taskbar">
+    <div class="ik-y2k-desktop-hub__startwrap">
+      <button type="button" class="ik-y2k-desktop-hub__start" aria-expanded="false" aria-controls="ik-y2k-startmenu"><span aria-hidden="true">&#9670;</span> START</button>
+      <ul class="ik-y2k-desktop-hub__startmenu" id="ik-y2k-startmenu" hidden>
+        <li><a href="#">Programs</a></li><li><a href="#">Documents</a></li><li><a href="#">Settings</a></li><li><a href="#">Shut down...</a></li>
+      </ul>
+    </div>
+    <span class="ik-y2k-desktop-hub__task">&#127968; neon dumpling</span>
+    <span class="ik-y2k-desktop-hub__tray"><span class="ik-y2k-desktop-hub__badge">best on big screens</span><time class="ik-y2k-desktop-hub__clock" data-clock>12:00</time></span>
+  </footer>
+</div>
+<!-- ik:end -->
+</main>
+<script src="script.js"></script>
+</body>
+</html>

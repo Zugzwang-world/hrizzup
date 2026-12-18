@@ -1,0 +1,30 @@
+{
+  "id": "widgets/seven-skin-icon-switcher",
+  "name": "Seven-skin icon switcher",
+  "category": "widgets",
+  "pattern": "theme-switcher",
+  "summary": "A 'Choose a theme!' heading over seven icon buttons that reskin a whole sample homepage, from rainy lofi to 1999 grey.",
+  "tags": ["theme", "skin", "switcher", "icons", "palette", "restyle", "homepage"],
+  "aesthetics": ["maximalist", "web1", "y2k", "vaporwave"],
+  "provenance": "observed",
+  "sources": [{"site": "localghost.dev", "url": "https://localghost.dev/", "note": "A 'Choose a theme' heading above a row of icon buttons, one per era or mood (lofi city, garden, minimalist, 2003, vaporwave, 1999 and others), that reskin the whole site."}],
+  "tokens": {
+    "--ik-bg": "page background colour",
+    "--ik-bg-art": "background pattern layer",
+    "--ik-surface": "box background",
+    "--ik-text": "text colour",
+    "--ik-accent": "headings, current link and badges",
+    "--ik-border": "box border colour",
+    "--ik-banner-bg": "site banner background",
+    "--ik-banner-text": "site title colour",
+    "--ik-heading-font": "heading font",
+    "--ik-body-font": "body font",
+    "--ik-radius": "corner shape",
+    "--ik-shadow": "box shadow"
+  },
+  "slots": ["theme list (buttons and their [data-ik-theme] blocks)", "sample site content"],
+  "js": true,
+  "motion": "css",
+  "a11y": "Icon buttons carry aria-labels and aria-pressed, the chosen theme is announced politely, and all palettes keep text above 4.5:1; hover lift stops under reduced motion.",
+  "seen_on": []
+}

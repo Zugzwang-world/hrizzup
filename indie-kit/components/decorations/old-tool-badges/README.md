@@ -1,5 +1,5 @@
 # Old tool badges
-A shelf of eight 88x31-style credit badges for the made-up software a site was built with, each with a story line when you poke it.
+A shelf of nine 88x31-style credit badges for the made-up software a site was built with, each with a story line when you poke it.
 
 ## What it is
 The credits wall of tools: instead of generic 'best viewed in' buttons, each badge thanks a piece of old software (all invented here) with its own little drawn icon, film flicker, equaliser bars or modem lights. The shelf sits in a bevelled window.
@@ -11,7 +11,7 @@ The credits wall of tools: instead of generic 'best viewed in' buttons, each bad
 - `.ik-old-tool-badges` - root window
 - `__title`, `__intro` - heading and blurb
 - `__shelf`, `__cell` - dark case with a wooden shelf per badge
-- `__badge` plus `--pagewright`, `--paintpaw`, `--frameflip`, `--cinder`, `--wavellama`, `--plaintext`, `--fetchbox`, `--dialup` - each 88x31 badge
+- `__badge` plus `--pagewright`, `--paintpaw`, `--frameflip`, `--cinder`, `--wavellama`, `--plaintext`, `--fetchbox`, `--dialup`, `--burrow` - each 88x31 badge
 - `__l1`, `__l2` and the icon (`__ico`, `__pal`, `__film`, `__ring`, `__eq`, `__note`, `__truck`, `__modem`)
 - `__note-line` - live story line
 

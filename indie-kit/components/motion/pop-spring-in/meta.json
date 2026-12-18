@@ -1,0 +1,39 @@
+{
+  "id": "motion/pop-spring-in",
+  "name": "Pop spring in",
+  "category": "motion",
+  "pattern": "pop-spring-in",
+  "summary": "A bouncy entrance: the element pops up from tiny, overshoots its size and wobbles to rest.",
+  "tags": [
+    "entrance",
+    "pop",
+    "spring",
+    "bounce",
+    "overshoot",
+    "playful"
+  ],
+  "aesthetics": [
+    "kawaii",
+    "handmade",
+    "y2k"
+  ],
+  "provenance": "common-pattern",
+  "sources": [],
+  "tokens": {
+    "--ik-duration": "length of the whole pop and wobble",
+    "--ik-delay": "wait before it starts",
+    "--ik-ease": "curve between wobble steps",
+    "--ik-scale": "starting size",
+    "--ik-pop": "overshoot amount",
+    "--ik-step": "delay added per --ik-i"
+  },
+  "slots": [
+    "the animated element (any element)",
+    "--ik-i stagger index (optional)",
+    "demo replay button"
+  ],
+  "js": true,
+  "motion": "css",
+  "a11y": "Pure CSS motion on any element; the demo script only replays it. With reduced motion the effect becomes a short fade (exits fade out) with no movement.",
+  "seen_on": []
+}

@@ -1,0 +1,170 @@
+/* Demo backdrop: a lilac gingham tablecloth, magical-girl kawaii. */
+.ik-demo { margin: 0; }
+.ik-demo__stage {
+  min-height: 100vh;
+  box-sizing: border-box;
+  padding: clamp(10px, 3vw, 26px);
+  display: grid;
+  place-items: center;
+  background-color: #efe4ff;
+  background-image:
+    repeating-linear-gradient(0deg, rgba(180, 150, 240, 0.35) 0 22px, transparent 22px 44px),
+    repeating-linear-gradient(90deg, rgba(180, 150, 240, 0.35) 0 22px, transparent 22px 44px);
+}
+.ik-demo__sheet {
+  width: min(100%, 860px);
+  font-family: "Comic Sans MS", "Comic Neue", "Chalkboard SE", cursive;
+  color: #4a2f7a;
+}
+.ik-demo__head {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  gap: 12px;
+  flex-wrap: wrap;
+  margin-bottom: 6px;
+}
+.ik-demo__title { margin: 0; font-size: clamp(22px, 5vw, 34px); text-shadow: 3px 3px 0 #fff; }
+.ik-demo__replay {
+  font: inherit;
+  font-size: 16px;
+  font-weight: bold;
+  padding: 8px 20px;
+  color: #fff;
+  background: #9a6bff;
+  border: 3px solid #fff;
+  border-radius: 999px;
+  box-shadow: 0 0 0 2px #6a3fd1, 0 4px 0 2px #6a3fd1;
+  cursor: pointer;
+}
+.ik-demo__replay:focus-visible { outline: 3px solid #e0457a; outline-offset: 4px; }
+.ik-demo__hint { margin: 0 0 12px; font-size: 14px; }
+.ik-demo__grid {
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(min(100%, 330px), 1fr));
+  gap: 16px;
+}
+.ik-demo__card { margin: 0; padding: 10px; background: #fff; border: 3px solid #fff; border-radius: 20px; box-shadow: 0 0 0 2px #b79aff; }
+.ik-demo__plate {
+  min-height: 150px;
+  display: grid;
+  place-items: center;
+  padding: 10px;
+  overflow: hidden;
+  border-radius: 12px;
+  background: repeating-linear-gradient(135deg, #f7f0ff 0 12px, #efe4ff 12px 24px);
+}
+/* demo only: the exits wait a couple of seconds so the sheet can be seen first */
+.ik-demo__plate .ik-exit-poof-set--shrink { --ik-delay: 2s; }
+.ik-demo__plate .ik-exit-poof-set--poof { --ik-delay: 2.5s; }
+.ik-demo__plate .ik-exit-poof-set--fly { --ik-delay: 3s; }
+.ik-demo__cap { margin-top: 6px; text-align: center; font-size: 14px; color: #6a3fd1; }
+.ik-demo__poofbox { display: inline-block; }
+.ik-demo__notice {
+  display: grid;
+  gap: 2px;
+  padding: 14px 20px;
+  text-align: center;
+  background: #fff4b8;
+  border: 3px solid #e0a800;
+  border-radius: 14px;
+}
+.ik-demo__notice strong { font-size: 19px; }
+.ik-demo__heading { margin: 0; font-size: clamp(20px, 4vw, 27px); text-align: center; color: #e0457a; }
+.ik-demo__button {
+  font: inherit;
+  font-size: 19px;
+  font-weight: bold;
+  padding: 11px 26px;
+  color: #fff;
+  background: #ff6fa0;
+  border: 3px solid #fff;
+  border-radius: 999px;
+  box-shadow: 0 0 0 2px #d6457a, 0 4px 0 2px #d6457a;
+  cursor: pointer;
+}
+.ik-demo__button:focus-visible { outline: 3px solid #4a2f7a; outline-offset: 5px; }
+.ik-demo__foot { margin: 12px 0 0; font-size: 13px; }
+.ik-demo__foot code { background: #fff; padding: 1px 5px; border-radius: 6px; }
+
+/* Component */
+.ik-exit-poof-set {
+  --ik-duration: 0.8s;
+  --ik-delay: 0s;
+  --ik-ease: cubic-bezier(0.5, 0, 0.8, 0.4);
+  --ik-distance: 420px;
+  --ik-angle: 25deg;
+  --ik-dust: #f1eaff;
+}
+.ik-exit-poof-set--shrink {
+  animation: ik-exit-poof-set-shrink var(--ik-duration) var(--ik-ease) var(--ik-delay) forwards;
+}
+.ik-exit-poof-set--fly {
+  animation: ik-exit-poof-set-fly var(--ik-duration) var(--ik-ease) var(--ik-delay) forwards;
+}
+.ik-exit-poof-set--poof { position: relative; }
+.ik-exit-poof-set--poof > * {
+  animation: ik-exit-poof-set-vanish var(--ik-duration) linear var(--ik-delay) forwards;
+}
+.ik-exit-poof-set--poof::before,
+.ik-exit-poof-set--poof::after {
+  content: "";
+  position: absolute;
+  left: 50%;
+  top: 50%;
+  width: 150%;
+  height: 150%;
+  margin: -75% 0 0 -75%;
+  pointer-events: none;
+  opacity: 0;
+  animation: ik-exit-poof-set-puff var(--ik-duration) ease-out var(--ik-delay) forwards;
+}
+.ik-exit-poof-set--poof::before {
+  background:
+    radial-gradient(circle at 30% 42%, var(--ik-dust) 0 17%, #b9a6e8 17.5% 19.5%, transparent 20%),
+    radial-gradient(circle at 66% 36%, var(--ik-dust) 0 15%, #b9a6e8 15.5% 17.5%, transparent 18%),
+    radial-gradient(circle at 50% 68%, var(--ik-dust) 0 19%, #b9a6e8 19.5% 21.5%, transparent 22%);
+}
+.ik-exit-poof-set--poof::after {
+  background:
+    radial-gradient(circle at 18% 66%, var(--ik-dust) 0 11%, #b9a6e8 11.5% 13.5%, transparent 14%),
+    radial-gradient(circle at 82% 62%, var(--ik-dust) 0 12%, #b9a6e8 12.5% 14.5%, transparent 15%),
+    radial-gradient(circle at 50% 22%, var(--ik-dust) 0 10%, #b9a6e8 10.5% 12.5%, transparent 13%);
+  animation-name: ik-exit-poof-set-puff-wide;
+}
+@keyframes ik-exit-poof-set-shrink {
+  0% { opacity: 1; transform: scale(1) rotate(0deg); }
+  18% { opacity: 1; transform: scale(1.1) rotate(0deg); }
+  100% { opacity: 0; transform: scale(0) rotate(var(--ik-angle)); }
+}
+@keyframes ik-exit-poof-set-fly {
+  0% { opacity: 1; transform: translate(0, 0) rotate(0deg) scale(1); }
+  22% { opacity: 1; transform: translate(-6%, 8%) rotate(calc(var(--ik-angle) * -0.3)) scale(0.96); }
+  100% { opacity: 0; transform: translate(var(--ik-distance), calc(var(--ik-distance) * -1)) rotate(var(--ik-angle)) scale(0.4); }
+}
+@keyframes ik-exit-poof-set-vanish {
+  0%, 30% { opacity: 1; transform: scale(1); }
+  45% { opacity: 1; transform: scale(1.12); }
+  60%, 100% { opacity: 0; transform: scale(0); }
+}
+@keyframes ik-exit-poof-set-puff {
+  0%, 28% { opacity: 0; transform: scale(0.3); }
+  42% { opacity: 1; transform: scale(0.85); }
+  100% { opacity: 0; transform: scale(1.3); }
+}
+@keyframes ik-exit-poof-set-puff-wide {
+  0%, 34% { opacity: 0; transform: scale(0.4); }
+  50% { opacity: 1; transform: scale(0.9); }
+  100% { opacity: 0; transform: scale(1.5); }
+}
+@keyframes ik-exit-poof-set-fade-out {
+  from { opacity: 1; }
+  to { opacity: 0; }
+}
+@media (prefers-reduced-motion: reduce) {
+  .ik-exit-poof-set.ik-exit-poof-set--shrink,
+  .ik-exit-poof-set.ik-exit-poof-set--fly { animation: ik-exit-poof-set-fade-out 0.3s linear var(--ik-delay) forwards; }
+  .ik-exit-poof-set.ik-exit-poof-set--poof > * { animation: ik-exit-poof-set-fade-out 0.3s linear var(--ik-delay) forwards; }
+  .ik-exit-poof-set.ik-exit-poof-set--poof::before,
+  .ik-exit-poof-set.ik-exit-poof-set--poof::after { display: none; }
+}

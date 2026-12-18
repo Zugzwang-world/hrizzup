@@ -21,6 +21,8 @@
   --ik-plate: #d9d2bd;
   --ik-plate-dark: #6f6a58;
   --ik-glass: #1b2a38;
+  --ik-label: #fffdf0;
+  --ik-lid-shade: #9e2a1c;
   --ik-font: "Trebuchet MS", Tahoma, sans-serif;
   --ik-classic-font: "Times New Roman", Times, serif;
   --ik-press-time: 0.12s;
@@ -59,18 +61,30 @@
 .ik-traffic-light-settings-icons__lede { margin: 12px 0 18px; font-size: 18px; max-width: 34em; }
 .ik-traffic-light-settings-icons__jars { display: grid; grid-template-columns: repeat(auto-fit, minmax(120px, 1fr)); gap: 16px; margin-bottom: 14px; }
 .ik-traffic-light-settings-icons__jar { margin: 0; text-align: center; font-weight: bold; }
-.ik-traffic-light-settings-icons__jar span { display: block; height: 130px; margin: 0 auto 6px; width: 90px; border: 4px solid var(--ik-ink); border-radius: 10px 10px 18px 18px; background: linear-gradient(90deg, rgba(255, 255, 255, 0.35) 0 14%, transparent 14%), var(--ik-jar); position: relative; }
-.ik-traffic-light-settings-icons__jar span::before { content: ""; position: absolute; top: -16px; left: 10px; right: 10px; height: 12px; background: var(--ik-accent); border: 3px solid var(--ik-ink); }
-.ik-traffic-light-settings-icons__jar--a { --ik-jar: #7ec850; }
-.ik-traffic-light-settings-icons__jar--b { --ik-jar: #b2306e; }
-.ik-traffic-light-settings-icons__jar--c { --ik-jar: #f59a2c; }
+.ik-traffic-light-settings-icons__jar span { display: block; height: 130px; margin: 0 auto 6px; width: 90px; border: 4px solid var(--ik-ink); border-radius: 10px 10px 18px 18px; background:
+    linear-gradient(90deg, rgba(255, 255, 255, 0.45) 0 10%, transparent 10% 16%, rgba(255, 255, 255, 0.2) 16% 20%, transparent 20%),
+    radial-gradient(circle at 30% 30%, var(--ik-jar-bit) 0 9px, transparent 10px),
+    radial-gradient(circle at 72% 58%, var(--ik-jar-bit) 0 11px, transparent 12px),
+    radial-gradient(circle at 35% 82%, var(--ik-jar-bit) 0 8px, transparent 9px),
+    radial-gradient(circle at 78% 18%, rgba(255, 255, 255, 0.6) 0 2px, transparent 3px),
+    radial-gradient(circle at 22% 60%, rgba(255, 255, 255, 0.6) 0 2px, transparent 3px),
+    linear-gradient(transparent 0 12px, var(--ik-jar) 12px);
+  position: relative; }
+.ik-traffic-light-settings-icons__jar span::before { content: ""; position: absolute; top: -18px; left: 8px; right: 8px; height: 12px; background: repeating-linear-gradient(90deg, var(--ik-accent) 0 5px, var(--ik-lid-shade) 5px 7px); border: 3px solid var(--ik-ink); }
+.ik-traffic-light-settings-icons__label { position: absolute; left: 50%; top: 48%; transform: translate(-50%, -50%) rotate(-4deg); padding: 6px 8px; min-width: 46px; font: italic bold 13px/1.1 Georgia, serif; color: var(--ik-ink); background: var(--ik-label); border: 2px solid var(--ik-ink); box-shadow: 2px 2px 0 rgba(0, 0, 0, 0.25); }
+.ik-traffic-light-settings-icons__jar--b .ik-traffic-light-settings-icons__label { transform: translate(-50%, -50%) rotate(3deg); }
+.ik-traffic-light-settings-icons__jar figcaption small { display: block; font: italic normal 13px Georgia, serif; }
+.ik-traffic-light-settings-icons__jar--a { --ik-jar: #7ec850; --ik-jar-bit: #4e8f2c; }
+.ik-traffic-light-settings-icons__jar--b { --ik-jar: #b2306e; --ik-jar-bit: #7a1546; }
+.ik-traffic-light-settings-icons__jar--c { --ik-jar: #f59a2c; --ik-jar-bit: #c96a10; }
 .ik-traffic-light-settings-icons__status { margin: 0; padding: 6px 10px; display: inline-block; font: 14px "Courier New", monospace; background: #fff; border: 2px dashed var(--ik-ink); }
 
 /* Classic version: the plain page, no decoration */
 .ik-traffic-light-settings-icons--classic { font-family: var(--ik-classic-font); background: #fff; }
 .ik-traffic-light-settings-icons--classic .ik-traffic-light-settings-icons__brand { font-family: var(--ik-classic-font); color: #000; text-shadow: none; font-style: normal; }
 .ik-traffic-light-settings-icons--classic .ik-traffic-light-settings-icons__heading { font: bold 28px var(--ik-classic-font); color: #000; text-shadow: none; transform: none; }
-.ik-traffic-light-settings-icons--classic .ik-traffic-light-settings-icons__jar span { --ik-jar: #fff; border-radius: 0; border-width: 1px; }
+.ik-traffic-light-settings-icons--classic .ik-traffic-light-settings-icons__jar span { --ik-jar: #fff; --ik-jar-bit: #fff; border-radius: 0; border-width: 1px; }
+.ik-traffic-light-settings-icons--classic .ik-traffic-light-settings-icons__label { font-style: normal; box-shadow: none; transform: translate(-50%, -50%); }
 .ik-traffic-light-settings-icons--classic .ik-traffic-light-settings-icons__jar span::before { display: none; }
 .ik-traffic-light-settings-icons--classic .ik-traffic-light-settings-icons__status { font-family: var(--ik-classic-font); border-style: solid; }
 

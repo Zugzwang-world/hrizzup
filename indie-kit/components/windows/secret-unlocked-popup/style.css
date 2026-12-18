@@ -17,14 +17,19 @@
   font-family: "Trebuchet MS", sans-serif;
 }
 .ik-demo__page {
-  width: min(560px, 100%);
+  width: min(820px, 100%);
+  min-height: min(560px, calc(100vh - 32px));
+  display: flex;
+  flex-direction: column;
   box-sizing: border-box;
   color: #e3d9ff;
   background: #24173f;
   border: 3px double #8d79d1;
   padding: 18px 22px 22px;
 }
-.ik-demo__title { margin: 0 0 8px; font-size: clamp(20px, 5vw, 28px); font-family: Georgia, serif; color: #ffd23f; text-align: center; }
+.ik-demo__title { margin: 0 0 8px; font-size: clamp(22px, 5vw, 34px); font-family: Georgia, serif; color: #ffd23f; text-align: center; }
+.ik-demo__tagline { display: flex; flex-wrap: wrap; justify-content: center; align-items: center; gap: 8px 14px; margin: 0 0 22px; font-size: 14px; color: #cfc2ff; text-align: center; }
+.ik-demo__foot { margin: auto 0 0; padding-top: 12px; border-top: 1px dashed #8d79d1; font-size: 13px; color: #cfc2ff; text-align: center; }
 .ik-demo__text { margin: 0 0 10px; line-height: 1.5; font-size: 15px; }
 .ik-demo__list { margin: 0 0 14px; padding-left: 20px; line-height: 1.6; font-size: 15px; }
 .ik-demo__relock {

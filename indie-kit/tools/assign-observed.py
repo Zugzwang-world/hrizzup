@@ -3,7 +3,8 @@
 
 Picks observations that are new patterns or marked standout, skips ones already assigned
 in an earlier round (assignments/observed-ledger.json), groups them by category and writes
-files of up to N lines. Usage: assign-observed.py [per_file=10] [--wide] [--max=N]
+files of up to N lines.
+Usage: assign-observed.py [per_file=10] [--wide] [--max=N] [--known=3] [--new=2] [--minlen=70]
 
 --wide also takes observations that are neither new nor standout when their description is
 specific enough (70 characters or more). Every round keeps at most three takes per known
@@ -17,7 +18,9 @@ ledger = set(json.loads(ledger_path.read_text())) if ledger_path.exists() else s
 cats = [l.split("|")[0] for l in (root / "taxonomy.tsv").read_text().splitlines() if l.strip()]
 valid = set(cats)
 wide = "--wide" in sys.argv
-cap = int(next((a.split("=")[1] for a in sys.argv[1:] if a.startswith("--max=")), 10 ** 6))
+def opt(name, default):
+    return int(next((a.split("=")[1] for a in sys.argv[1:] if a.startswith(f"--{name}=")), default))
+cap, cap_known, cap_new, minlen = opt("max", 10 ** 6), opt("known", 3), opt("new", 2), opt("minlen", 70)
 picked = collections.OrderedDict()
 seen_new = collections.Counter()
 taken = collections.Counter(k.split("|")[1] for k in ledger)   # takes per pattern so far
@@ -32,7 +35,7 @@ for f in sorted(glob.glob(str(root / "catalog" / "sites" / "*.json"))):
         if not pat or not desc: continue
         is_new = pat.startswith("new:")
         rank = 0 if is_new else 1 if e.get("standout") else 2
-        if rank == 2 and not (wide and len(desc) >= 70): continue
+        if rank == 2 and not (wide and len(desc) >= minlen): continue
         key = f"{d.get('site')}|{pat}|{e.get('where')}"
         if key in ledger: continue
         cat = e.get("category") if e.get("category") in valid else "content"
@@ -44,7 +47,7 @@ per_site = collections.Counter()
 total = 0
 for rank, _, key, pat, is_new, site, obj in sorted(cands, key=lambda c: c[:3]):
     if total >= cap: break
-    if taken[pat] >= (2 if is_new else 3): continue
+    if taken[pat] >= (cap_new if is_new else cap_known): continue
     if per_site[site] >= 6: continue
     taken[pat] += 1; per_site[site] += 1; total += 1
     picked.setdefault(obj["category"], []).append((key, obj))

@@ -1,0 +1,27 @@
+{
+  "id": "templates/haunted-desktop-exe-home",
+  "name": "Haunted desktop .exe home",
+  "category": "templates",
+  "pattern": "home-page-template",
+  "summary": "A glitchy, haunted old-desktop artist home: work-in-progress banner, character buttons, desktop icons, corrupted text, error dialogs and an enter sequence.",
+  "tags": ["desktop", "glitch", "creepy", "icons", "error dialog", "artist", "exe"],
+  "aesthetics": ["os-retro", "spooky", "dreamcore", "handmade"],
+  "provenance": "observed",
+  "sources": [{"site": "ohmi.art", "url": "https://ohmi.art", "note": "Borrows the single centred stack of a construction banner, character image buttons, a row of old-desktop icons, corrupted text, error popups and program-name headings."}],
+  "tokens": {
+    "--ik-bg": "desktop colour",
+    "--ik-surface": "window and button face",
+    "--ik-text": "text on windows",
+    "--ik-accent": "error and warning colour",
+    "--ik-border": "bevel highlight",
+    "--ik-shadow": "bevel shadow",
+    "--ik-title": "window title bar",
+    "--ik-font-head": "system font",
+    "--ik-font-body": "terminal font"
+  },
+  "slots": ["wip banner", "banners", "character nav", "desktop icons", "glitch text", "enter window", "error popup", "footer nav"],
+  "js": true,
+  "motion": "css",
+  "a11y": "Icons, enter and dialog buttons are real buttons; the error dialog takes focus and closes with Escape; flicker and glitch stop under reduced motion; nothing flashes more than 3 times a second.",
+  "seen_on": []
+}

@@ -1,0 +1,34 @@
+{
+  "id": "templates/keypad-device-museum",
+  "name": "Keypad nav device museum",
+  "category": "templates",
+  "pattern": "home-page-template",
+  "summary": "A gadget-collector home page: phone-keypad numbered navigation, live LCD clock, side arrows and a museum of devices that play sounds.",
+  "tags": ["template", "gadget", "keypad", "museum", "clock", "sound", "collection", "home-page"],
+  "aesthetics": ["handmade", "90s", "2000s", "os-retro"],
+  "provenance": "observed",
+  "sources": [
+    {
+      "site": "tabf5.com",
+      "url": "https://tabf5.com",
+      "note": "Borrows the idea of a numbered keypad menu paired with labels, a header clock, side arrows and a museum of devices whose pictures play sounds."
+    }
+  ],
+  "tokens": {
+    "--ik-plastic": "main plastic surface",
+    "--ik-plastic-dark": "shadowed plastic",
+    "--ik-case": "page border and dark case colour",
+    "--ik-ink": "text colour",
+    "--ik-lcd": "LCD background",
+    "--ik-lcd-ink": "LCD segment colour",
+    "--ik-accent": "symbol key and focus colour",
+    "--ik-border": "outline colour of keys and panels",
+    "--ik-font": "body font stack",
+    "--ik-mono": "LCD and heading font stack"
+  },
+  "slots": ["header", "lcd clock", "keypad", "arrows", "museum", "ringtones", "pages", "footer"],
+  "js": true,
+  "motion": "js",
+  "a11y": "Keys are real buttons with aria-current; number keys dial sections; arrows have labels; sound starts only after a click; reduced motion removes the buzz.",
+  "seen_on": []
+}

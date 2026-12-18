@@ -17,7 +17,7 @@
   background: var(--ik-wall);
   border: 3px solid var(--ik-ink);
   box-shadow: 8px 8px 0 rgba(60, 40, 10, 0.25);
-  width: min(100%, 760px);
+  width: min(100%, 640px);
   padding: 18px clamp(10px, 3vw, 28px) 16px;
   box-sizing: border-box;
   text-align: center;

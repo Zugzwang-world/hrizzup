@@ -1,0 +1,92 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Time of day theme picker home - indie-kit</title>
+<link rel="stylesheet" href="style.css">
+</head>
+<body class="ik-demo">
+<main class="ik-demo__stage">
+<!-- ik:start -->
+<div class="ik-time-of-day-theme-picker-home" data-ik-theme="garden" data-ik-time="now" data-ik-lit="daytime">
+  <div class="ik-time-of-day-theme-picker-home__page">
+    <header class="ik-time-of-day-theme-picker-home__header">
+      <div class="ik-time-of-day-theme-picker-home__sky" aria-hidden="true">
+        <span class="ik-time-of-day-theme-picker-home__orb"></span>
+        <span class="ik-time-of-day-theme-picker-home__stars"></span>
+        <span class="ik-time-of-day-theme-picker-home__skyline"></span>
+      </div>
+      <h1 class="ik-time-of-day-theme-picker-home__title">Pip Fennel's Little Workshop</h1>
+      <p class="ik-time-of-day-theme-picker-home__tag">web developer, kettle enthusiast, collector of tiny buttons</p>
+    </header>
+
+    <section class="ik-time-of-day-theme-picker-home__themes" aria-labelledby="ik-tod-theme-h">
+      <h2 id="ik-tod-theme-h">Choose a theme!</h2>
+      <div class="ik-time-of-day-theme-picker-home__theme-row" role="group" aria-label="Themes" data-ik-themes>
+        <button type="button" data-ik-pick="lofi" aria-pressed="false"><i aria-hidden="true">&#9790;</i>lofi city</button>
+        <button type="button" data-ik-pick="garden" aria-pressed="true"><i aria-hidden="true">&#10047;</i>garden</button>
+        <button type="button" data-ik-pick="minimal" aria-pressed="false"><i aria-hidden="true">&#9675;</i>minimalist</button>
+        <button type="button" data-ik-pick="y2003" aria-pressed="false"><i aria-hidden="true">&#9679;</i>2003</button>
+        <button type="button" data-ik-pick="vapor" aria-pressed="false"><i aria-hidden="true">&#9650;</i>vaporwave</button>
+        <button type="button" data-ik-pick="y1999" aria-pressed="false"><i aria-hidden="true">&#9733;</i>1999</button>
+        <button type="button" data-ik-pick="terminal" aria-pressed="false"><i aria-hidden="true">&#9608;</i>terminal</button>
+      </div>
+    </section>
+
+    <section class="ik-time-of-day-theme-picker-home__time" aria-labelledby="ik-tod-time-h">
+      <h2 id="ik-tod-time-h"><span class="ik-time-of-day-theme-picker-home__sun" aria-hidden="true">&#9728;</span> Time of day</h2>
+      <div class="ik-time-of-day-theme-picker-home__time-row" role="group" aria-label="Time of day" data-ik-times>
+        <button type="button" data-ik-when="now" aria-pressed="true">Now</button>
+        <button type="button" data-ik-when="sunrise" aria-pressed="false">Sunrise</button>
+        <button type="button" data-ik-when="daytime" aria-pressed="false">Daytime</button>
+        <button type="button" data-ik-when="sunset" aria-pressed="false">Sunset</button>
+        <button type="button" data-ik-when="night" aria-pressed="false">Night</button>
+      </div>
+      <p class="ik-time-of-day-theme-picker-home__lit" data-ik-lit-note aria-live="polite">The light is set to your clock: daytime.</p>
+    </section>
+
+    <nav class="ik-time-of-day-theme-picker-home__nav" aria-label="Main">
+      <ul>
+        <li><a href="#" aria-current="page">about</a></li>
+        <li><a href="#">blog</a></li>
+        <li><a href="#">talks</a></li>
+        <li><a href="#">links</a></li>
+      </ul>
+    </nav>
+
+    <section class="ik-time-of-day-theme-picker-home__intro">
+      <h2>Hello!</h2>
+      <p>I'm Pip. I build websites for small shops and big feelings, and I keep this page as my workshop bench: unfinished things welcome. Change the theme above and the whole site changes its clothes. The light follows the time of day, or you can force it.</p>
+    </section>
+
+    <section class="ik-time-of-day-theme-picker-home__posts">
+      <h2>Recent posts</h2>
+      <ol>
+        <li><a href="#">Why my CSS has a bedtime</a> <small>9 Dec</small></li>
+        <li><a href="#">Notes from a talk about boring tech</a> <small>27 Nov</small></li>
+        <li><a href="#">Building a site that dims with the sun</a> <small>3 Nov</small></li>
+      </ol>
+    </section>
+
+    <section class="ik-time-of-day-theme-picker-home__rings">
+      <h2>Rings</h2>
+      <p><b>Small Web Ring</b> <a href="#">previous</a> &middot; <a href="#">next</a> &middot; <a href="#">random</a></p>
+      <p><b>Workbench Webring</b> <a href="#">&larr;</a> <a href="#">ring home</a> <a href="#">&rarr;</a></p>
+    </section>
+
+    <section class="ik-time-of-day-theme-picker-home__badges">
+      <h2>Badges</h2>
+      <p><a href="#" class="ik-time-of-day-theme-picker-home__badge ik-time-of-day-theme-picker-home__badge--a">made with a static builder</a> <a href="#" class="ik-time-of-day-theme-picker-home__badge ik-time-of-day-theme-picker-home__badge--b">made by a human</a></p>
+    </section>
+
+    <footer class="ik-time-of-day-theme-picker-home__contact">
+      <p><a href="#">feed</a> &middot; <a href="#">email</a> &middot; <a href="#">fediverse</a> &middot; <a href="#">code garden</a></p>
+    </footer>
+  </div>
+</div>
+<!-- ik:end -->
+</main>
+<script src="script.js"></script>
+</body>
+</html>

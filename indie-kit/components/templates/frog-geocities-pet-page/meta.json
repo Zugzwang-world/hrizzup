@@ -1,0 +1,33 @@
+{
+  "id": "templates/frog-geocities-pet-page",
+  "name": "Frog pet parlour page",
+  "category": "templates",
+  "pattern": "home-page-template",
+  "summary": "Bright 90s pet-tool page: hopping frog header, image-button nav, wandering pets, a live pet builder with embed code and badges.",
+  "tags": ["template", "geocities", "virtual-pet", "frog", "builder", "badges", "nav"],
+  "aesthetics": ["90s", "web1", "maximalist"],
+  "provenance": "observed",
+  "sources": [
+    {
+      "site": "gify.pet",
+      "url": "https://gify.pet",
+      "note": "Borrows the shape of a chatty tool page: a fixed column with an animated header, a vertical stack of image-style buttons, animated frog dividers, sample pets, a customise form and a row of badges."
+    }
+  ],
+  "tokens": {
+    "--ik-page-bg": "page background",
+    "--ik-page-dot": "page background dot colour",
+    "--ik-surface": "panel surface",
+    "--ik-text": "body text",
+    "--ik-accent": "green accent",
+    "--ik-accent-2": "pink accent",
+    "--ik-border": "dark border and shadow colour",
+    "--ik-heading-font": "heading font",
+    "--ik-body-font": "body font"
+  },
+  "slots": ["header", "nav", "intro", "divider", "pets", "builder", "badges", "footer"],
+  "js": true,
+  "motion": "js",
+  "a11y": "Native buttons, labels and selects; pets are focusable buttons; music is opt-in; wandering, scrolling and blinking stop under reduced motion.",
+  "seen_on": []
+}

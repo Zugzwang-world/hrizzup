@@ -68,7 +68,11 @@
 .ik-guestbook-two-hosts-notice__host {
   display: inline-block;
   padding: 0 8px;
+  font: inherit;
   font-weight: bold;
+  cursor: pointer;
+  background: none;
+  border: 0;
   color: var(--ik-link);
   text-decoration: underline dotted;
   text-underline-offset: 4px;
@@ -93,6 +97,7 @@
   border-left: 5px solid var(--ik-link);
 }
 .ik-guestbook-two-hosts-notice__detail p { margin: 0 0 6px; }
+.ik-guestbook-two-hosts-notice__last { font-style: italic; }
 .ik-guestbook-two-hosts-notice__open {
   display: inline-block;
   margin-top: 4px;

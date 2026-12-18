@@ -28,7 +28,7 @@
   ],
   "tokens": {
     "--ik-paper": "colour of the perforated edge (match the page behind)",
-    "--ik-ink": "icon outline colour",
+    "--ik-ink": "icon outline colour on light stamps",
     "--ik-font": "stamp lettering",
     "--ik-hover-lift": "how far a stamp lifts on hover",
     "--ik-tilt": "hover tilt"

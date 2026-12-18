@@ -5,7 +5,7 @@ Windows that minimise into a bottom taskbar and come back when you click their b
 A small desktop in a box: three overlapping windows, a dark panel at the bottom with launcher squares, one task button per window, and a clock. Minimise shrinks a window toward its task button; clicking the button brings it back. Clicking the front window's button minimises it again.
 
 ## Seen on
-Common indie-web pattern.
+Common indie-web pattern; no single source.
 
 ## Anatomy
 - `.ik-window-minimise-taskbar` - root, tokens

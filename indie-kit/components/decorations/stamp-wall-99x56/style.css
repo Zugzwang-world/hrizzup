@@ -23,6 +23,7 @@
   --ik-tilt: 2.5deg;
   --ik-font: "Courier New", Courier, monospace;
   --s-bg: #fff1d0; --s-fg: #4a2338; --s-ac: #ff8fa8;
+  --s-ink: var(--ik-ink);
   display: block;
   width: 99px;
   height: 56px;
@@ -45,10 +46,12 @@
 .ik-stamp-wall-99x56__bg { fill: var(--s-bg); }
 .ik-stamp-wall-99x56__in { stroke: var(--s-fg); stroke-width: 1; stroke-dasharray: 1 1; opacity: 0.55; }
 .ik-stamp-wall-99x56__edge { stroke: var(--ik-paper); stroke-width: 3; stroke-dasharray: 3 2.2; }
-.ik-stamp-wall-99x56__o { fill: var(--ik-ink); }
+.ik-stamp-wall-99x56__o { fill: var(--s-ink); }
+/* dark stamps draw their outlines in the light ink so the art stays visible */
+.ik-stamp-wall-99x56--p2, .ik-stamp-wall-99x56--p4, .ik-stamp-wall-99x56--p7, .ik-stamp-wall-99x56--p11 { --s-ink: var(--s-fg); }
 .ik-stamp-wall-99x56__f { fill: var(--s-ac); }
 .ik-stamp-wall-99x56__h { fill: #ffffff; }
-.ik-stamp-wall-99x56__d { fill: var(--ik-ink); }
+.ik-stamp-wall-99x56__d { fill: var(--s-ink); }
 .ik-stamp-wall-99x56__p { fill: var(--s-fg); }
 .ik-stamp-wall-99x56__t { fill: var(--s-fg); font: bold 10px var(--ik-font); letter-spacing: 0.04em; }
 .ik-stamp-wall-99x56__t--tiny { font-size: 7px; letter-spacing: 0; }

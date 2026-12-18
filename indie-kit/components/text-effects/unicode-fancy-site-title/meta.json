@@ -1,0 +1,28 @@
+{
+  "id": "text-effects/unicode-fancy-site-title",
+  "name": "Unicode fancy site title",
+  "category": "text-effects",
+  "pattern": "decorated-unicode-headings",
+  "summary": "A site name set in decorative Unicode letters as a heading link, with a picker that swaps between six alphabets.",
+  "tags": ["unicode", "heading", "site-title", "script", "fraktur", "link"],
+  "aesthetics": ["kawaii", "cottagecore", "handmade"],
+  "provenance": "observed",
+  "sources": [{"site": "kry.pt", "url": "https://kry.pt/", "note": "The site's name is written in stylised Unicode letters and works as a heading link into the main part of the site."}],
+  "tokens": {
+    "--ik-font": "fallback font for plain text",
+    "--ik-title-size": "size of the site title",
+    "--ik-title-color": "title and accent colour",
+    "--ik-title-hover": "title colour on hover and focus",
+    "--ik-ornament": "flower and border accent",
+    "--ik-paper": "page card colour",
+    "--ik-ink": "body text colour",
+    "--ik-edge": "card border colour",
+    "--ik-chip": "style chip background",
+    "--ik-chip-on": "selected chip background"
+  },
+  "slots": ["site name (data-ik-name, plain lowercase)", "starting style (data-ik-style)", "tagline", "link target", "ornaments"],
+  "js": true,
+  "motion": "css",
+  "a11y": "The link has an aria-label with the plain name so screen readers do not read out maths letters; chips are toggle buttons with aria-pressed; reduced motion removes the hover spacing.",
+  "seen_on": []
+}

@@ -1,0 +1,54 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Title bar rainbow sparkle - indie-kit</title>
+<link rel="stylesheet" href="style.css">
+</head>
+<body class="ik-demo">
+<main class="ik-demo__stage">
+<!-- ik:start -->
+<div class="ik-titlebar-rainbow-sparkle">
+  <article class="ik-titlebar-rainbow-sparkle__window" data-ik-window>
+    <header class="ik-titlebar-rainbow-sparkle__bar">
+      <button class="ik-titlebar-rainbow-sparkle__close" type="button" data-ik-close aria-label="Close the diary window"><span aria-hidden="true">&times;</span></button>
+      <h1 class="ik-titlebar-rainbow-sparkle__title">
+        <span class="ik-titlebar-rainbow-sparkle__text">Pocket Diary of Wren</span>
+        <svg class="ik-titlebar-rainbow-sparkle__spark" viewBox="0 0 40 40" aria-hidden="true">
+          <defs>
+            <linearGradient id="ik-tbrs-rainbow" x1="0" y1="0" x2="1" y2="1">
+              <stop offset="0" stop-color="#ff5d8f"/><stop offset="0.25" stop-color="#ffc83d"/>
+              <stop offset="0.5" stop-color="#4de08a"/><stop offset="0.75" stop-color="#4db8ff"/>
+              <stop offset="1" stop-color="#b56cff"/>
+            </linearGradient>
+          </defs>
+          <path class="ik-titlebar-rainbow-sparkle__big" d="M20 1l4.500 13.500L39 20l-14.500 5.500L20 39l-4.500-13.500L1 20l14.500-5.500z" fill="url(#ik-tbrs-rainbow)"/>
+          <path class="ik-titlebar-rainbow-sparkle__mini ik-titlebar-rainbow-sparkle__mini--a" d="M33 2l1.500 4.500L39 8l-4.500 1.500L33 14l-1.500-4.500L27 8l4.500-1.500z" fill="url(#ik-tbrs-rainbow)"/>
+          <path class="ik-titlebar-rainbow-sparkle__mini ik-titlebar-rainbow-sparkle__mini--b" d="M6 28l1.200 3.800L11 33l-3.800 1.200L6 38l-1.200-3.800L1 33l3.800-1.200z" fill="url(#ik-tbrs-rainbow)"/>
+        </svg>
+      </h1>
+      <span class="ik-titlebar-rainbow-sparkle__zoom" aria-hidden="true"></span>
+    </header>
+    <div class="ik-titlebar-rainbow-sparkle__body">
+      <p class="ik-titlebar-rainbow-sparkle__stamp">entry 212 &middot; a rainy thursday</p>
+      <p>Found a bus ticket in my coat from a trip I do not remember. Taped it in next to the pressed fern. The fern has opinions about this.</p>
+      <p>Tried to learn the ukulele again. Three chords is all you need, says the internet. The neighbours disagree.</p>
+      <ul class="ik-titlebar-rainbow-sparkle__list">
+        <li>soup: lentil, too salty</li>
+        <li>library book: overdue by nine days</li>
+        <li>mood: <span class="ik-titlebar-rainbow-sparkle__mood">sparkly</span></li>
+      </ul>
+    </div>
+  </article>
+  <button class="ik-titlebar-rainbow-sparkle__icon" type="button" data-ik-open hidden>
+    <span class="ik-titlebar-rainbow-sparkle__page" aria-hidden="true"></span>
+    <span>diary.txt</span>
+  </button>
+  <p class="ik-titlebar-rainbow-sparkle__hint" data-ik-hint>psst: the little box on the left closes the window.</p>
+</div>
+<!-- ik:end -->
+</main>
+<script src="script.js"></script>
+</body>
+</html>

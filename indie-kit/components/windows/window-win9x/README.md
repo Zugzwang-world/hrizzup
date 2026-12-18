@@ -5,7 +5,7 @@ A classic grey bevelled window with a gradient title bar, menu, status bar and w
 The 90s desktop window, rebuilt in our own CSS: raised bevels drawn with stacked inset shadows, a navy title bar that goes grey when the window loses focus, and three little buttons that really roll up, widen and close the window. The body is an editable text box that remembers what you typed.
 
 ## Seen on
-Common indie-web pattern.
+Common indie-web pattern; no single source.
 
 ## Anatomy
 - `.ik-window-win9x` - root, holds the tokens and the width

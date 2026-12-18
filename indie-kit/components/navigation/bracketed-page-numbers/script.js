@@ -32,6 +32,7 @@
       });
       if (plate) {
         plate.style.setProperty('--ik-hue', ((page - 1) * 55) + 'deg');
+        plate.dataset.ikPose = String(((page - 1) % 6) + 1);
         plate.style.animation = 'none';
         void plate.offsetWidth;
         plate.style.animation = '';

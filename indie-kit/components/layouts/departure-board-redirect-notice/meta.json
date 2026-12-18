@@ -1,0 +1,29 @@
+{
+  "id": "layouts/departure-board-redirect-notice",
+  "name": "Departure board redirect notice",
+  "category": "layouts",
+  "pattern": "redirect-notice-archive",
+  "summary": "A moved-site page styled as a station departure board: live and archive-mirror links, split-flap letters and a 10-second countdown to redirect.",
+  "tags": ["moved", "redirect", "archive", "countdown", "notice", "split-flap", "station"],
+  "aesthetics": ["handmade", "arcade", "minimal"],
+  "provenance": "observed",
+  "sources": [{"site": "koinuko.neocities.org", "url": "https://koinuko.neocities.org/", "note": "A moved-site page that links to the live domain and an archive mirror and redirects automatically after ten seconds."}],
+  "tokens": {
+    "--ik-wall": "station wall tile colour",
+    "--ik-wall-line": "tile grout colour",
+    "--ik-board": "board background",
+    "--ik-cell": "single flap background",
+    "--ik-flap-text": "amber flap letters",
+    "--ik-flap-text-2": "white flap letters",
+    "--ik-sign": "station sign colour",
+    "--ik-sign-text": "station sign text",
+    "--ik-ink": "page text colour",
+    "--ik-accent": "gate badge and main button",
+    "--ik-flip-time": "flap flip time"
+  },
+  "slots": ["station name and sign", "live and mirror addresses (data-ik-flap)", "notice text", "countdown (data-ik-seconds)", "redirect address (data-ik-redirect)"],
+  "js": true,
+  "motion": "css",
+  "a11y": "The addresses are given to screen readers as plain text, the countdown status is a polite live region, a 'Hold the train' button stops the redirect, and flips stop under reduced motion.",
+  "seen_on": []
+}

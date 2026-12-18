@@ -1,0 +1,61 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Stagger cascade - indie-kit</title>
+<link rel="stylesheet" href="style.css">
+</head>
+<body class="ik-demo">
+<main class="ik-demo__stage">
+<div class="ik-demo__sheet">
+  <header class="ik-demo__head">
+    <h1 class="ik-demo__title">Stagger cascade: one after another</h1>
+    <button class="ik-demo__replay" type="button">&#8635; Replay</button>
+  </header>
+  <!-- ik:start -->
+  <div class="ik-demo__layout">
+    <section class="ik-demo__card ik-demo__card--list" aria-label="Tracklist">
+      <h2 class="ik-demo__h">Mixtape for a rainy bus ride</h2>
+      <ol class="ik-demo__tracks">
+        <li class="ik-stagger-cascade" style="--ik-i:0"><span>01</span> Umbrella Weather</li>
+        <li class="ik-stagger-cascade" style="--ik-i:1"><span>02</span> Fogged-Up Windows</li>
+        <li class="ik-stagger-cascade" style="--ik-i:2"><span>03</span> Seat by the Heater</li>
+        <li class="ik-stagger-cascade" style="--ik-i:3"><span>04</span> Puddle Jumper</li>
+        <li class="ik-stagger-cascade" style="--ik-i:4"><span>05</span> Last Stop, Hilltop</li>
+        <li class="ik-stagger-cascade" style="--ik-i:5"><span>06</span> Dry Socks (Reprise)</li>
+        <li class="ik-stagger-cascade" style="--ik-i:6"><span>07</span> Home Before Dark</li>
+      </ol>
+    </section>
+    <div class="ik-demo__col">
+      <section class="ik-demo__card" aria-label="Tags">
+        <h2 class="ik-demo__h">Filed under</h2>
+        <ul class="ik-demo__chips">
+          <li class="ik-stagger-cascade ik-stagger-cascade--chip" style="--ik-i:0">lo-fi</li>
+          <li class="ik-stagger-cascade ik-stagger-cascade--chip" style="--ik-i:1">mixtape</li>
+          <li class="ik-stagger-cascade ik-stagger-cascade--chip" style="--ik-i:2">rainy</li>
+          <li class="ik-stagger-cascade ik-stagger-cascade--chip" style="--ik-i:3">bus</li>
+          <li class="ik-stagger-cascade ik-stagger-cascade--chip" style="--ik-i:4">cosy</li>
+          <li class="ik-stagger-cascade ik-stagger-cascade--chip" style="--ik-i:5">2004</li>
+        </ul>
+      </section>
+      <section class="ik-demo__card" aria-label="Sticker sheet">
+        <h2 class="ik-demo__h">Sticker sheet</h2>
+        <ul class="ik-demo__stickers">
+          <li class="ik-stagger-cascade ik-demo__sticker ik-demo__sticker--a" style="--ik-i:0">&#9729;</li>
+          <li class="ik-stagger-cascade ik-demo__sticker ik-demo__sticker--b" style="--ik-i:1">&#9733;</li>
+          <li class="ik-stagger-cascade ik-demo__sticker ik-demo__sticker--c" style="--ik-i:2">&#9829;</li>
+          <li class="ik-stagger-cascade ik-demo__sticker ik-demo__sticker--d" style="--ik-i:3">&#9728;</li>
+          <li class="ik-stagger-cascade ik-demo__sticker ik-demo__sticker--e" style="--ik-i:4">&#9835;</li>
+          <li class="ik-stagger-cascade ik-demo__sticker ik-demo__sticker--f" style="--ik-i:5">&#9880;</li>
+        </ul>
+      </section>
+    </div>
+  </div>
+  <!-- ik:end -->
+  <p class="ik-demo__foot">Each item has <code>--ik-i</code> in its markup: 0, 1, 2... The delay is worked out in CSS.</p>
+</div>
+</main>
+<script src="script.js"></script>
+</body>
+</html>

@@ -1,0 +1,28 @@
+{
+  "id": "widgets/construction-site-progress-ledger",
+  "name": "Construction site progress ledger",
+  "category": "widgets",
+  "pattern": "progress-goal-bars",
+  "summary": "A hazard-striped work log of unfinished pages, each with a percent, a note and a brick-course progress bar, filterable and sortable.",
+  "tags": ["progress", "under-construction", "todo", "pages", "bars", "changelog"],
+  "aesthetics": ["web1", "handmade", "90s"],
+  "provenance": "observed",
+  "sources": [{"site": "silvallyplushie.neocities.org", "url": "https://silvallyplushie.neocities.org/", "note": "A site progress list where each unfinished page has a percent label, a short note and a picture-tiled bar divider."}],
+  "tokens": {
+    "--ik-board": "board paper colour",
+    "--ik-ink": "text colour",
+    "--ik-hazard": "hazard stripe yellow",
+    "--ik-hazard-dark": "hazard stripe black",
+    "--ik-brick": "brick colour in the bars",
+    "--ik-brick-dark": "bar end shadow",
+    "--ik-mortar": "mortar lines",
+    "--ik-blueprint": "empty bar colour",
+    "--ik-blueprint-line": "empty bar grid lines",
+    "--ik-fill-time": "how long the bars take to grow"
+  },
+  "slots": ["title and subtitle", "page names, notes", "data-ik-percent on each list item"],
+  "js": true,
+  "motion": "css",
+  "a11y": "Each bar has a text label with the percent, filter and sort controls are buttons with aria-pressed, and with reduced motion the bars appear at full length.",
+  "seen_on": []
+}

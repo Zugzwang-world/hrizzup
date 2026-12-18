@@ -1,0 +1,39 @@
+{
+  "id": "motion/drop-and-settle",
+  "name": "Drop and settle",
+  "category": "motion",
+  "pattern": "drop-and-settle",
+  "summary": "The element falls from above, lands with a squash and bounces a few times before it rests.",
+  "tags": [
+    "entrance",
+    "drop",
+    "bounce",
+    "gravity",
+    "squash",
+    "playful"
+  ],
+  "aesthetics": [
+    "arcade",
+    "pixel",
+    "handmade"
+  ],
+  "provenance": "common-pattern",
+  "sources": [],
+  "tokens": {
+    "--ik-duration": "length of the fall and bounces",
+    "--ik-delay": "wait before it falls",
+    "--ik-ease": "curve of the fall and rebounds",
+    "--ik-distance": "drop height",
+    "--ik-angle": "tilt while falling",
+    "--ik-step": "delay added per --ik-i"
+  },
+  "slots": [
+    "the animated element (any element)",
+    "--ik-i stagger index (optional)",
+    "demo replay button"
+  ],
+  "js": true,
+  "motion": "css",
+  "a11y": "Pure CSS motion on any element; the demo script only replays it. With reduced motion the effect becomes a short fade (exits fade out) with no movement.",
+  "seen_on": []
+}

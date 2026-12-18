@@ -18,11 +18,11 @@ A collector's drawer of little stamps: ten pixel icons (cat, ghost, mushroom, ch
 | Token | Controls |
 |---|---|
 | `--ik-paper` | perforation colour, match the page behind the wall |
-| `--ik-ink` | icon outlines |
+| `--ik-ink` | icon outlines on light stamps (dark stamps outline in their own `--s-fg`) |
 | `--ik-font` | caption font |
 | `--ik-hover-lift`, `--ik-tilt` | the hover wiggle |
 
-Palettes live in the `--pN` classes as `--s-bg`, `--s-fg` and `--s-ac`. Slots: add or remove list items; edit the text inside the `<text>` and the `aria-label`.
+Palettes live in the `--pN` classes as `--s-bg`, `--s-fg` and `--s-ac`; the dark ones (p2, p4, p7, p11) also set `--s-ink` so outlines stay visible. Keep each caption true to its picture (hearts get soft words, mushrooms get damp ones). Slots: add or remove list items; edit the text inside the `<text>` and the `aria-label`.
 
 ## Behaviour
 CSS only. A stamp lifts and tilts in three steps when hovered. With reduced motion it stays put.

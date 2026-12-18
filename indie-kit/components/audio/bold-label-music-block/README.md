@@ -10,8 +10,9 @@ The humblest music section: bold labels, album names, track names as links. On t
 ## Anatomy
 - `.ik-bold-label-music-block` - root and tokens
 - `__head`, `__intro` - heading and intro line
-- `__list`, `__album` (the bold label), `__dd`, `__tracks` and `__track` links
-- `__pop` with `__bar`, `__close`, `__now`, `__ctl` (`__toggle`, `__stop`) - the pop-out player
+- `__list` (a wrapping grid of albums), `__group` (one dashed album box), `__album` (the bold label) with an optional `__new` tag, `__dd`, `__tracks`, `__track` links and `__len` running times
+- `__note` - a one-line aside under the albums
+- `__pop` with `__bar`, `__close`, `__now`, `__ctl` (`__toggle`, `__stop`) - the pop-out player, which appears under the albums, aligned right
 
 ## Customise
 | Token | Controls |
@@ -22,7 +23,7 @@ The humblest music section: bold labels, album names, track names as links. On t
 | `--ik-pop`, `--ik-pop-bar` | pop-out |
 | `--ik-font` | font |
 
-Slots: albums and tracks (each link has `data-n`, `data-title`, `data-album`).
+Slots: albums and tracks (each link has `data-n`, `data-title`, `data-album`), the running time after each link, the `new!` tag, the aside note.
 
 ## Behaviour
 Clicking a track synthesizes a short riff (different per track) with WebAudio, shows the pop-out, and marks the track with a triangle. Pause and stop work; the x closes and stops. Nothing is stored or animated.

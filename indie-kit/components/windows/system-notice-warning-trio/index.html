@@ -1,0 +1,62 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>System notice with three warnings - indie-kit</title>
+<link rel="stylesheet" href="style.css">
+</head>
+<body class="ik-demo">
+<main class="ik-demo__stage">
+<!-- ik:start -->
+<section class="ik-system-notice-warning-trio" role="alertdialog" aria-labelledby="ik-snwt-title" aria-describedby="ik-snwt-lede">
+  <header class="ik-system-notice-warning-trio__titlebar">
+    <span class="ik-system-notice-warning-trio__chip" aria-hidden="true"></span>
+    <h2 class="ik-system-notice-warning-trio__title" id="ik-snwt-title">SYSTEM NOTICE</h2>
+    <span class="ik-system-notice-warning-trio__serial" aria-hidden="true">ref. 0x3F-WARN</span>
+  </header>
+  <div class="ik-system-notice-warning-trio__body">
+    <p class="ik-system-notice-warning-trio__lede" id="ik-snwt-lede">Please read these three things before you go any further. Tick each to say you have.</p>
+    <ul class="ik-system-notice-warning-trio__list">
+      <li class="ik-system-notice-warning-trio__item ik-system-notice-warning-trio__item--build">
+        <svg class="ik-system-notice-warning-trio__sign" viewBox="0 0 48 44" aria-hidden="true"><path d="M24 3 46 41H2Z" fill="#ffc21a" stroke="#14110a" stroke-width="3" stroke-linejoin="round"/><path d="M24 15v13" stroke="#14110a" stroke-width="5" stroke-linecap="round"/><circle cx="24" cy="34" r="2.8" fill="#14110a"/></svg>
+        <div class="ik-system-notice-warning-trio__text">
+          <h3>Live testing in progress</h3>
+          <p>This site is being rebuilt while you watch. Links may lead to half-painted rooms, and the guestbook occasionally eats a page.</p>
+        </div>
+        <label class="ik-system-notice-warning-trio__ack"><input type="checkbox" data-ik-role="ack"> <span>Understood</span></label>
+      </li>
+      <li class="ik-system-notice-warning-trio__item ik-system-notice-warning-trio__item--flash">
+        <svg class="ik-system-notice-warning-trio__sign" viewBox="0 0 48 44" aria-hidden="true"><path d="M24 3 46 41H2Z" fill="#ffc21a" stroke="#14110a" stroke-width="3" stroke-linejoin="round"/><path d="M27 12 18 26h7l-3 10 10-15h-7Z" fill="#14110a"/></svg>
+        <div class="ik-system-notice-warning-trio__text">
+          <h3>Photosensitivity</h3>
+          <p>A few pages use flickering lights. Switch on calm mode and every flicker on this page stops.</p>
+          <label class="ik-system-notice-warning-trio__calm"><input type="checkbox" data-ik-role="calm"> <span>Calm mode</span></label>
+          <span class="ik-system-notice-warning-trio__strobe" aria-hidden="true"></span>
+        </div>
+        <label class="ik-system-notice-warning-trio__ack"><input type="checkbox" data-ik-role="ack"> <span>Understood</span></label>
+      </li>
+      <li class="ik-system-notice-warning-trio__item ik-system-notice-warning-trio__item--cookie">
+        <svg class="ik-system-notice-warning-trio__sign" viewBox="0 0 48 44" aria-hidden="true"><path d="M24 3 46 41H2Z" fill="#ffc21a" stroke="#14110a" stroke-width="3" stroke-linejoin="round"/><circle cx="24" cy="28" r="9" fill="#14110a"/><circle cx="21" cy="26" r="1.6" fill="#ffc21a"/><circle cx="27" cy="30" r="1.6" fill="#ffc21a"/><circle cx="25" cy="24" r="1.2" fill="#ffc21a"/></svg>
+        <div class="ik-system-notice-warning-trio__text">
+          <h3>Cookies (the small kind)</h3>
+          <p>I store exactly one note in your browser: whether you already read this. No tracking, no biscuits, no crumbs.</p>
+        </div>
+        <label class="ik-system-notice-warning-trio__ack"><input type="checkbox" data-ik-role="ack"> <span>Understood</span></label>
+      </li>
+    </ul>
+  </div>
+  <footer class="ik-system-notice-warning-trio__foot">
+    <p class="ik-system-notice-warning-trio__status" data-ik-role="status" aria-live="polite">0 of 3 read</p>
+    <button type="button" class="ik-system-notice-warning-trio__go" data-ik-role="go" disabled>ACCEPT &amp; CONTINUE</button>
+  </footer>
+  <div class="ik-system-notice-warning-trio__done" data-ik-role="done" hidden>
+    <p class="ik-system-notice-warning-trio__done-text">Notice acknowledged. Enjoy the site, mind the paint.</p>
+    <button type="button" class="ik-system-notice-warning-trio__again" data-ik-role="again">Show the notice again</button>
+  </div>
+</section>
+<!-- ik:end -->
+</main>
+<script src="script.js"></script>
+</body>
+</html>

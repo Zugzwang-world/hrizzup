@@ -1,0 +1,35 @@
+{
+  "id": "templates/neon-rainbow-hub",
+  "name": "Neon rainbow clubhouse hub",
+  "category": "templates",
+  "pattern": "home-page-template",
+  "summary": "An exuberant neon-rainbow indie hub: splash enter button with star frames, blinkies, view counter, nested drawers of links and a clique graveyard.",
+  "tags": ["template", "rainbow", "maximalist", "blinkies", "cliques", "directory", "splash", "home-page"],
+  "aesthetics": ["maximalist", "y2k", "scene", "kawaii"],
+  "provenance": "observed",
+  "sources": [
+    {
+      "site": "keysklubhouse.com",
+      "url": "https://keysklubhouse.com",
+      "note": "Borrows the structure of a neon-rainbow indie hub: an enter splash framed by stars, a view counter, rows of blinkies, big nested link menus, clique lists with struck-through defunct entries and rainbow heart dividers."
+    }
+  ],
+  "tokens": {
+    "--ik-purple": "main neon purple",
+    "--ik-gold": "gold accent",
+    "--ik-bg": "page background",
+    "--ik-panel": "panel surface",
+    "--ik-ink": "text colour",
+    "--ik-cyan": "link and border cyan",
+    "--ik-pink": "strike-through and pink accent",
+    "--ik-green": "counter and status green",
+    "--ik-font": "body font stack",
+    "--ik-heading-font": "heading font stack",
+    "--ik-spin": "star twirl timing (a quarter of this)"
+  },
+  "slots": ["splash", "enter button", "mascot", "counter and status", "blinkies", "dividers", "directory drawers", "cliques", "button wall"],
+  "js": true,
+  "motion": "css",
+  "a11y": "Drawers are native details elements with expand-all buttons; filters use aria-pressed; the mascot line is a polite live region; nothing blinks faster than 1.5 times a second and reduced motion stops all animation.",
+  "seen_on": []
+}

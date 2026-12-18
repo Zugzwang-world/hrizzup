@@ -1,0 +1,117 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>OS window with idle shop - indie-kit template</title>
+<link rel="stylesheet" href="style.css">
+</head>
+<body class="ik-demo">
+<main class="ik-demo__stage">
+<!-- ik:start -->
+<div class="ik-os-window-idle-shop">
+  <div class="ik-os-window-idle-shop__window">
+    <div class="ik-os-window-idle-shop__titlebar">
+      <span class="ik-os-window-idle-shop__titletext">&#9670; Lantern Cove &mdash; Window 1 of 1</span>
+      <span class="ik-os-window-idle-shop__wbtns" aria-hidden="true"><i>_</i><i>&#9633;</i><i>x</i></span>
+    </div>
+
+    <div class="ik-os-window-idle-shop__toolbar" role="toolbar" aria-label="Browser toolbar">
+      <button type="button" data-tool="back" aria-label="Back">&#9664;</button>
+      <button type="button" data-tool="forward" aria-label="Forward">&#9654;</button>
+      <button type="button" data-tool="tab" aria-label="Open in new tab">&#10064;</button>
+      <button type="button" data-tool="copy" aria-label="Copy address">&#10697;</button>
+      <span class="ik-os-window-idle-shop__address" data-address>lantern-cove/home</span>
+      <label class="ik-os-window-idle-shop__sr" for="ik-os-search">Search the page</label>
+      <input id="ik-os-search" class="ik-os-window-idle-shop__search" type="search" placeholder="search updates..." data-search>
+      <button type="button" data-tool="save" aria-label="Download picture">&#11015;</button>
+    </div>
+    <p class="ik-os-window-idle-shop__toast" role="status" data-toast></p>
+
+    <div class="ik-os-window-idle-shop__content">
+      <section class="ik-os-window-idle-shop__hero" id="ik-os-home">
+        <h1 class="ik-os-window-idle-shop__title">Lantern Cove</h1>
+        <p class="ik-os-window-idle-shop__tag">a quiet tank of glowing sea lanterns, kept by Ondine Marrow. click them. they like it.</p>
+      </section>
+
+      <section class="ik-os-window-idle-shop__notice" role="alertdialog" aria-labelledby="ik-os-notice-h" aria-describedby="ik-os-notice-d">
+        <h2 id="ik-os-notice-h"><span aria-hidden="true">&#9888;</span> System notice</h2>
+        <ul id="ik-os-notice-d">
+          <li><span aria-hidden="true">&#9888;</span> This site is live-tested: things move and sometimes break.</li>
+          <li><span aria-hidden="true">&#9888;</span> Soft pulsing lights. Gentle, but tell me if they bother you.</li>
+          <li><span aria-hidden="true">&#9888;</span> I save your glow in this browser only. No cookies, no tracking.</li>
+        </ul>
+      </section>
+
+      <section class="ik-os-window-idle-shop__music-gate" aria-label="Music prompt">
+        <p>Start with music playing?</p>
+        <button type="button" data-gate="yes">ENTER</button>
+        <button type="button" data-gate="no">no thanks</button>
+        <span class="ik-os-window-idle-shop__gate-state" data-gate-state aria-live="polite"></span>
+      </section>
+
+      <section class="ik-os-window-idle-shop__game" id="ik-os-shop" aria-label="Lantern tank and secret shop">
+        <div class="ik-os-window-idle-shop__tankwrap">
+          <p class="ik-os-window-idle-shop__score">Glow: <b data-glow>0</b> <span class="ik-os-window-idle-shop__rate" data-rate></span></p>
+          <div class="ik-os-window-idle-shop__tank" data-tank aria-label="Tank. Click a lantern to collect its glow."></div>
+          <p class="ik-os-window-idle-shop__hint">Click the drifting lanterns. Gold ones are worth five.</p>
+        </div>
+        <div class="ik-os-window-idle-shop__shop">
+          <h2>Secret Shop</h2>
+          <ul class="ik-os-window-idle-shop__cards">
+            <li><button type="button" data-buy="auto"><b>Auto-collect</b><span data-desc="auto">a helper snags lanterns</span><em data-cost="auto"></em></button></li>
+            <li><button type="button" data-buy="spawn"><b>Spawn rate</b><span data-desc="spawn">more lanterns arrive</span><em data-cost="spawn"></em></button></li>
+            <li><button type="button" data-buy="mult"><b>Multiplier</b><span data-desc="mult">each lantern gives more</span><em data-cost="mult"></em></button></li>
+            <li><button type="button" data-buy="lure"><b>Lure</b><span data-desc="lure">gold lanterns more often</span><em data-cost="lure"></em></button></li>
+            <li><button type="button" data-buy="prestige" class="ik-os-window-idle-shop__prestige"><b>Prestige</b><span data-desc="prestige">reset for permanent stars</span><em data-cost="prestige"></em></button></li>
+          </ul>
+        </div>
+      </section>
+
+      <section class="ik-os-window-idle-shop__trophies" aria-label="Achievements" data-trophies>
+        <h2>Achievements <button type="button" class="ik-os-window-idle-shop__x" data-close aria-label="Close achievements">x</button></h2>
+        <ul>
+          <li data-ach="first">&#9733; First glow</li>
+          <li data-ach="hundred">&#9733; 100 glow</li>
+          <li data-ach="helper">&#9733; Hired a helper</li>
+          <li data-ach="gold">&#9733; Caught a gold lantern</li>
+          <li data-ach="star">&#9733; Earned a star</li>
+        </ul>
+      </section>
+
+      <section class="ik-os-window-idle-shop__updates" id="ik-os-updates" aria-label="Updates">
+        <h2>Updates</h2>
+        <ul data-updates>
+          <li><time datetime="2026-12-14">Dec 14</time> <a href="#">update 31</a>: prestige stars! reset and glow brighter.</li>
+          <li><time datetime="2026-12-02">Dec 02</time> <a href="#">update 30</a>: the lure, for gold lanterns.</li>
+          <li><time datetime="2026-11-19">Nov 19</time> <a href="#">update 29</a>: new blinkies, tidier shop.</li>
+          <li><time datetime="2026-11-05">Nov 05</time> <a href="#">update 28</a>: Cove opened.</li>
+        </ul>
+      </section>
+
+      <section class="ik-os-window-idle-shop__player" aria-label="Music">
+        <button type="button" data-player aria-pressed="false">&#9654; play</button>
+        <span>"Slow Tide Machine" &mdash; hidden player, autoplay off</span>
+      </section>
+
+      <section class="ik-os-window-idle-shop__blinkies" aria-label="Blinkies">
+        <h2>Blinkies</h2>
+        <ul>
+          <li class="a">glow up</li><li class="b">lantern club</li><li class="c">deep &amp; kind</li><li class="a">tank life</li><li class="b">no sunlight</li><li class="c">tide pools</li><li class="a">sea glass</li><li class="b">moon pull</li><li class="c">soft light</li><li class="a">drift on</li><li class="b">kelp crew</li><li class="c">low tide</li>
+        </ul>
+      </section>
+
+      <section class="ik-os-window-idle-shop__buttons" aria-label="Link buttons">
+        <h2>Neighbour buttons</h2>
+        <ul>
+          <li><a href="#" class="x1">Tide Notes</a></li><li><a href="#" class="x2">Shell Index</a></li><li><a href="#" class="x3">Night Reef</a></li><li><a href="#" class="x4">Foam Zine</a></li><li><a href="#" class="x2">Pearl Cafe</a></li><li><a href="#" class="x1">Net Loft</a></li><li><a href="#" class="x4">Moon Pier</a></li><li><a href="#" class="x3">Buoy Club</a></li>
+        </ul>
+      </section>
+    </div>
+  </div>
+</div>
+<!-- ik:end -->
+</main>
+<script src="script.js"></script>
+</body>
+</html>

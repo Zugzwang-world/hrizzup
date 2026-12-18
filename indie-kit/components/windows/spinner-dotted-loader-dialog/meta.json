@@ -4,8 +4,19 @@
   "category": "windows",
   "pattern": "loading-install-dialog",
   "summary": "A one-bit install dialog with a stepping spinner at the top and a row of dots that lights up as a divider and progress meter.",
-  "tags": ["loading", "install", "dialog", "spinner", "progress", "dots"],
-  "aesthetics": ["os-retro", "minimal", "pixel"],
+  "tags": [
+    "loading",
+    "install",
+    "dialog",
+    "spinner",
+    "progress",
+    "dots"
+  ],
+  "aesthetics": [
+    "os-retro",
+    "minimal",
+    "pixel"
+  ],
   "provenance": "observed",
   "sources": [
     {
@@ -23,7 +34,13 @@
     "--ik-dot-off": "unlit dots colour",
     "--ik-spin-time": "one spinner turn"
   },
-  "slots": ["window title", "ready, progress and done messages", "step list in script.js", "step speed (data-ik-step-ms)"],
+  "slots": [
+    "window title",
+    "ready, progress and done messages",
+    "packing list file names",
+    "step list in script.js",
+    "step speed (data-ik-step-ms)"
+  ],
   "js": true,
   "motion": "js",
   "a11y": "A real progressbar with updating value, a polite status message, native buttons; the spinner stops with reduced motion and steps are never faster than one a second.",

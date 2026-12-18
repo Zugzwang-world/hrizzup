@@ -1,0 +1,113 @@
+/* Demo backdrop: a quilted night-blue cloth. */
+.ik-demo { margin: 0; }
+.ik-demo__stage {
+  min-height: 100vh;
+  display: grid;
+  place-items: center;
+  padding: 12px;
+  box-sizing: border-box;
+  background-color: #0b1330;
+  background-image:
+    linear-gradient(45deg, #101b40 25%, transparent 25% 75%, #101b40 75%),
+    linear-gradient(45deg, #101b40 25%, transparent 25% 75%, #101b40 75%);
+  background-size: 32px 32px;
+  background-position: 0 0, 16px 16px;
+}
+
+.ik-lantern-jar-secret-shop {
+  --ik-night-top: #0a1230;
+  --ik-night-low: #1f3a63;
+  --ik-glow: #fff08a;
+  --ik-glow-gold: #ffb52e;
+  --ik-wood: #5b3b22;
+  --ik-wood-light: #8d6038;
+  --ik-paper: #f3e5c2;
+  --ik-ink: #2a1a0c;
+  --ik-accent: #2fb58a;
+  --ik-font: Georgia, "Times New Roman", serif;
+  --ik-mono: "Courier New", Courier, monospace;
+  font-family: var(--ik-font);
+  color: #f6edd6;
+  width: min(100%, 880px);
+  display: grid;
+  grid-template-columns: minmax(0, 1.25fr) minmax(0, 1fr);
+  gap: clamp(8px, 2vw, 16px);
+  align-items: stretch;
+}
+.ik-lantern-jar-secret-shop__field, .ik-lantern-jar-secret-shop__shop {
+  border: 4px solid var(--ik-wood);
+  box-shadow: inset 0 0 0 2px var(--ik-wood-light), 6px 6px 0 rgba(0, 0, 0, 0.45);
+  box-sizing: border-box;
+  min-width: 0;
+}
+.ik-lantern-jar-secret-shop__field { background: #0b1330; display: flex; flex-direction: column; }
+.ik-lantern-jar-secret-shop__hud { display: grid; grid-template-columns: repeat(4, 1fr); gap: 4px; padding: 8px; background: var(--ik-wood); margin: 0; }
+.ik-lantern-jar-secret-shop__stat { margin: 0; text-align: center; font-size: 11px; line-height: 1.2; }
+.ik-lantern-jar-secret-shop__stat span { display: block; color: #e0cfa4; text-transform: uppercase; letter-spacing: 0.04em; }
+.ik-lantern-jar-secret-shop__stat b { display: block; font: bold clamp(16px, 3.2vw, 24px) var(--ik-mono); color: var(--ik-glow); }
+.ik-lantern-jar-secret-shop__meadow {
+  position: relative;
+  flex: 1;
+  min-height: clamp(250px, 44vh, 380px);
+  overflow: hidden;
+  background:
+    radial-gradient(1px 1px at 12% 14%, #fff 50%, transparent), radial-gradient(1px 1px at 38% 8%, #fff 50%, transparent),
+    radial-gradient(1px 1px at 61% 20%, #fff 50%, transparent), radial-gradient(1px 1px at 88% 11%, #fff 50%, transparent),
+    radial-gradient(1px 1px at 74% 34%, #cde 50%, transparent),
+    linear-gradient(var(--ik-night-top), var(--ik-night-low));
+  touch-action: manipulation;
+  user-select: none;
+}
+.ik-lantern-jar-secret-shop__moon { position: absolute; right: 9%; top: 8%; width: 44px; height: 44px; border-radius: 50%; background: #fdf6d8; box-shadow: 0 0 24px 6px rgba(253, 246, 216, 0.35), inset -9px -4px 0 #e3d8a8; }
+.ik-lantern-jar-secret-shop__hills {
+  position: absolute; left: -5%; right: -5%; bottom: 0; height: 36%;
+  background: radial-gradient(ellipse 50% 100% at 20% 100%, #12301f 0 98%, transparent 100%), radial-gradient(ellipse 60% 120% at 75% 100%, #0e2619 0 98%, transparent 100%);
+}
+.ik-lantern-jar-secret-shop__lantern { position: absolute; left: 50%; bottom: 8%; width: 30px; height: 44px; margin-left: -15px; background: #3a2514; border: 3px solid #2a1a0c; }
+.ik-lantern-jar-secret-shop__lantern i { position: absolute; inset: 4px; background: var(--ik-glow-gold); box-shadow: 0 0 26px 10px rgba(255, 181, 46, 0.45); animation: ik-lantern-jar-secret-shop-flicker 2.4s ease-in-out infinite; }
+.ik-lantern-jar-secret-shop__jar { position: absolute; left: 7%; bottom: 7%; width: 44px; height: 60px; border: 3px solid #bcd6e6; border-top-width: 6px; background: rgba(188, 214, 230, 0.12); overflow: hidden; }
+.ik-lantern-jar-secret-shop__jar i { position: absolute; left: 0; right: 0; bottom: 0; height: 10%; background: var(--ik-glow); box-shadow: 0 0 18px 6px var(--ik-glow); transition: height 0.4s; }
+
+.ik-lantern-jar-secret-shop__fly {
+  position: absolute; left: 0; top: 0; width: 28px; height: 28px; padding: 0; margin: 0; border: 0; background: transparent; cursor: pointer; z-index: 3;
+}
+.ik-lantern-jar-secret-shop__fly::before {
+  content: ""; position: absolute; left: 10px; top: 10px; width: 8px; height: 8px; border-radius: 50%; background: var(--ik-glow);
+  box-shadow: 0 0 8px 3px rgba(255, 240, 138, 0.85); animation: ik-lantern-jar-secret-shop-blink 1.6s ease-in-out infinite; animation-delay: var(--ik-d, 0s);
+}
+.ik-lantern-jar-secret-shop__fly--gold::before { background: #ffcf5a; width: 12px; height: 12px; left: 8px; top: 8px; box-shadow: 0 0 12px 5px rgba(255, 170, 30, 0.9); }
+.ik-lantern-jar-secret-shop__pop { position: absolute; z-index: 4; font: bold 15px var(--ik-mono); color: var(--ik-glow); pointer-events: none; text-shadow: 1px 1px 0 #000; animation: ik-lantern-jar-secret-shop-rise 0.9s ease-out forwards; }
+.ik-lantern-jar-secret-shop__bar { display: flex; align-items: center; gap: 10px; padding: 8px; background: var(--ik-wood); }
+.ik-lantern-jar-secret-shop__net {
+  flex: none; font: bold 14px var(--ik-mono); color: var(--ik-ink); background: var(--ik-paper); border: 3px solid; border-color: #fff8e4 #a8946a #a8946a #fff8e4; padding: 8px 12px; cursor: pointer;
+}
+.ik-lantern-jar-secret-shop__net:active { border-color: #a8946a #fff8e4 #fff8e4 #a8946a; }
+.ik-lantern-jar-secret-shop__log { margin: 0; font-size: 13px; line-height: 1.3; color: #e8d9b0; min-width: 0; }
+
+.ik-lantern-jar-secret-shop__shop { background: var(--ik-paper); color: var(--ik-ink); padding: 8px; display: flex; flex-direction: column; gap: 8px; background-image: repeating-linear-gradient(0deg, transparent 0 22px, rgba(91, 59, 34, 0.1) 22px 23px); }
+.ik-lantern-jar-secret-shop__sign { margin: 0; text-align: center; font-size: clamp(18px, 3vw, 24px); color: var(--ik-paper); background: var(--ik-wood); padding: 6px; border: 3px double var(--ik-wood-light); letter-spacing: 0.06em; }
+.ik-lantern-jar-secret-shop__cards { list-style: none; margin: 0; padding: 0; display: grid; gap: 6px; }
+.ik-lantern-jar-secret-shop__card { display: grid; grid-template-columns: 1fr auto; gap: 0 8px; padding: 6px 8px; background: #fffaf0; border: 2px solid var(--ik-wood); align-items: center; }
+.ik-lantern-jar-secret-shop__card h3 { margin: 0; font-size: 15px; grid-column: 1; }
+.ik-lantern-jar-secret-shop__card p { margin: 0; font-size: 12px; line-height: 1.25; grid-column: 1; }
+.ik-lantern-jar-secret-shop__card .ik-lantern-jar-secret-shop__meta { font-family: var(--ik-mono); color: #5a6a2a; font-weight: bold; }
+.ik-lantern-jar-secret-shop__buy { grid-column: 2; grid-row: 1 / span 3; font: bold 13px var(--ik-mono); color: #fff; background: var(--ik-accent); border: 2px solid; border-color: #8ce8c8 #0c6a4e #0c6a4e #8ce8c8; padding: 8px 10px; cursor: pointer; min-width: 64px; }
+.ik-lantern-jar-secret-shop__buy:disabled { background: #9a9482; border-color: #bdb6a0 #6e6856 #6e6856 #bdb6a0; color: #2a2a2a; cursor: not-allowed; }
+.ik-lantern-jar-secret-shop__card--prestige { background: #2a1740; color: #f6edd6; border-color: #7b4bb0; }
+.ik-lantern-jar-secret-shop__card--prestige .ik-lantern-jar-secret-shop__meta { color: #ffd98a; }
+.ik-lantern-jar-secret-shop__card--prestige .ik-lantern-jar-secret-shop__buy:not(:disabled) { background: #b8461f; border-color: #ffb48a #6a1f08 #6a1f08 #ffb48a; }
+.ik-lantern-jar-secret-shop__reset { align-self: flex-end; font: 12px var(--ik-mono); color: #5a3b22; background: none; border: 0; text-decoration: underline; cursor: pointer; margin-top: auto; }
+.ik-lantern-jar-secret-shop__net:focus-visible, .ik-lantern-jar-secret-shop__buy:focus-visible, .ik-lantern-jar-secret-shop__reset:focus-visible, .ik-lantern-jar-secret-shop__fly:focus-visible { outline: 3px solid var(--ik-glow-gold); outline-offset: 2px; }
+
+@keyframes ik-lantern-jar-secret-shop-flicker { 0%, 100% { opacity: 1; } 50% { opacity: 0.75; } }
+@keyframes ik-lantern-jar-secret-shop-blink { 0%, 100% { opacity: 0.45; } 50% { opacity: 1; } }
+@keyframes ik-lantern-jar-secret-shop-rise { from { transform: translateY(0); opacity: 1; } to { transform: translateY(-34px); opacity: 0; } }
+
+@media (max-width: 700px) {
+  .ik-lantern-jar-secret-shop { grid-template-columns: minmax(0, 1fr); }
+}
+@media (prefers-reduced-motion: reduce) {
+  .ik-lantern-jar-secret-shop__lantern i, .ik-lantern-jar-secret-shop__fly::before { animation: none; }
+  .ik-lantern-jar-secret-shop__pop { animation: none; }
+  .ik-lantern-jar-secret-shop__jar i { transition: none; }
+}

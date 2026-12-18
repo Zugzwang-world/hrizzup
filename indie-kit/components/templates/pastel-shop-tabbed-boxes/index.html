@@ -1,0 +1,168 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Pastel shop with tabbed boxes - indie-kit</title>
+<link rel="stylesheet" href="style.css">
+</head>
+<body class="ik-demo">
+<main class="ik-demo__stage">
+<!-- ik:start -->
+<div class="ik-pastel-shop-tabbed-boxes" data-ik-butterflies="14">
+  <svg class="ik-pastel-shop-tabbed-boxes__defs" width="0" height="0" aria-hidden="true" focusable="false" xmlns="http://www.w3.org/2000/svg">
+    <symbol id="ik-psb-muffin" viewBox="0 0 16 16"><path d="M2.5 9h11l-1.4 6H3.9z" fill="currentColor" opacity=".55"/><path d="M1.6 9.4C.6 5 3.8 1.8 8 1.8s7.4 3.2 6.4 7.6z" fill="currentColor"/><path d="M5.5 11.2v3M8 11.2v3M10.5 11.2v3" stroke="#fff" stroke-opacity=".7" stroke-width=".9"/><circle cx="6" cy="5" r=".9" fill="#fff" fill-opacity=".8"/></symbol>
+    <symbol id="ik-psb-butterfly" viewBox="0 0 16 16"><path d="M8 8C6 2 1 2 1.6 6.6 2 9 5 9.6 8 8zM8 8c2-6 7-6 6.4-1.4C14 9 11 9.6 8 8z" fill="currentColor"/><path d="M8 8c-2 1-4 1.5-3.4 4.4C5 14.6 7.4 12 8 8zM8 8c2 1 4 1.5 3.4 4.4C11 14.6 8.6 12 8 8z" fill="currentColor" opacity=".7"/><path d="M8 5v8" stroke="#4a2c4a" stroke-width="1"/></symbol>
+    <symbol id="ik-psb-cat" viewBox="0 0 16 16"><path d="M2 2l4 2.6h4L14 2v7c0 3.6-2.6 5-6 5s-6-1.4-6-5z" fill="#ffb3cf" stroke="#4a2c4a" stroke-width="1" stroke-linejoin="round"/><circle cx="5.7" cy="8.4" r="1" fill="#4a2c4a"/><circle cx="10.3" cy="8.4" r="1" fill="#4a2c4a"/><path d="M7 10.6l1 .8 1-.8" fill="none" stroke="#4a2c4a" stroke-width=".9" stroke-linecap="round"/></symbol>
+  </svg>
+
+  <div class="ik-pastel-shop-tabbed-boxes__fx" aria-hidden="true"></div>
+  <div class="ik-pastel-shop-tabbed-boxes__scan" aria-hidden="true"></div>
+
+  <header class="ik-pastel-shop-tabbed-boxes__header">
+    <div class="ik-pastel-shop-tabbed-boxes__strip" aria-hidden="true">
+      <div class="ik-pastel-shop-tabbed-boxes__reel">
+        <span class="ik-pastel-shop-tabbed-boxes__frame ik-pastel-shop-tabbed-boxes__frame--a"></span>
+        <span class="ik-pastel-shop-tabbed-boxes__frame ik-pastel-shop-tabbed-boxes__frame--b"></span>
+        <span class="ik-pastel-shop-tabbed-boxes__frame ik-pastel-shop-tabbed-boxes__frame--c"></span>
+        <span class="ik-pastel-shop-tabbed-boxes__frame ik-pastel-shop-tabbed-boxes__frame--d"></span>
+        <span class="ik-pastel-shop-tabbed-boxes__frame ik-pastel-shop-tabbed-boxes__frame--a"></span>
+        <span class="ik-pastel-shop-tabbed-boxes__frame ik-pastel-shop-tabbed-boxes__frame--b"></span>
+        <span class="ik-pastel-shop-tabbed-boxes__frame ik-pastel-shop-tabbed-boxes__frame--c"></span>
+        <span class="ik-pastel-shop-tabbed-boxes__frame ik-pastel-shop-tabbed-boxes__frame--d"></span>
+      </div>
+    </div>
+    <h1 class="ik-pastel-shop-tabbed-boxes__title">Plum &amp; Pip's Layout Bakery</h1>
+    <p class="ik-pastel-shop-tabbed-boxes__tagline">fresh-baked website layouts, cooling on the windowsill since 2023</p>
+  </header>
+
+  <nav class="ik-pastel-shop-tabbed-boxes__nav" aria-label="Sections">
+    <a class="ik-pastel-shop-tabbed-boxes__tab ik-pastel-shop-tabbed-boxes__tab--pink is-current" href="#" data-ik-target="shop" aria-current="true"><svg class="ik-pastel-shop-tabbed-boxes__icon" viewBox="0 0 16 16" aria-hidden="true"><use href="#ik-psb-muffin"/></svg>the shop</a>
+    <a class="ik-pastel-shop-tabbed-boxes__tab ik-pastel-shop-tabbed-boxes__tab--mint" href="#" data-ik-target="projects"><svg class="ik-pastel-shop-tabbed-boxes__icon" viewBox="0 0 16 16" aria-hidden="true"><use href="#ik-psb-muffin"/></svg>in the oven</a>
+    <a class="ik-pastel-shop-tabbed-boxes__tab ik-pastel-shop-tabbed-boxes__tab--lilac" href="#" data-ik-target="updates"><svg class="ik-pastel-shop-tabbed-boxes__icon" viewBox="0 0 16 16" aria-hidden="true"><use href="#ik-psb-muffin"/></svg>news</a>
+    <a class="ik-pastel-shop-tabbed-boxes__tab ik-pastel-shop-tabbed-boxes__tab--butter" href="#" data-ik-target="contact"><svg class="ik-pastel-shop-tabbed-boxes__icon" viewBox="0 0 16 16" aria-hidden="true"><use href="#ik-psb-muffin"/></svg>write me</a>
+    <a class="ik-pastel-shop-tabbed-boxes__tab ik-pastel-shop-tabbed-boxes__tab--sky" href="#" data-ik-target="buttons"><svg class="ik-pastel-shop-tabbed-boxes__icon" viewBox="0 0 16 16" aria-hidden="true"><use href="#ik-psb-muffin"/></svg>buttons</a>
+  </nav>
+
+  <div class="ik-pastel-shop-tabbed-boxes__page">
+    <section class="ik-pastel-shop-tabbed-boxes__status ik-pastel-shop-tabbed-boxes__box" aria-labelledby="ik-psb-h-status">
+      <h2 class="ik-pastel-shop-tabbed-boxes__heading" id="ik-psb-h-status">~ bakery hours ~</h2>
+      <ul class="ik-pastel-shop-tabbed-boxes__lights">
+        <li><span class="ik-pastel-shop-tabbed-boxes__dot ik-pastel-shop-tabbed-boxes__dot--open"></span>site: <b>open</b> <i>(come in, wipe your paws)</i></li>
+        <li><span class="ik-pastel-shop-tabbed-boxes__dot ik-pastel-shop-tabbed-boxes__dot--open"></span>shop: <b>open</b> <i>(3 trays ready)</i></li>
+        <li><span class="ik-pastel-shop-tabbed-boxes__dot ik-pastel-shop-tabbed-boxes__dot--shut"></span>commissions: <b>closed</b> <i>(back in march)</i></li>
+      </ul>
+      <p class="ik-pastel-shop-tabbed-boxes__followers"><span>followers: <b data-ik-followers>1284</b></span> <button type="button" class="ik-pastel-shop-tabbed-boxes__follow" data-ik-follow aria-pressed="false">+ follow</button></p>
+    </section>
+
+    <section class="ik-pastel-shop-tabbed-boxes__shop ik-pastel-shop-tabbed-boxes__box" id="ik-psb-shop" data-ik-section="shop" aria-labelledby="ik-psb-h-shop">
+      <h2 class="ik-pastel-shop-tabbed-boxes__heading" id="ik-psb-h-shop">~ today's bakes ~</h2>
+      <ul class="ik-pastel-shop-tabbed-boxes__gallery">
+        <li class="ik-pastel-shop-tabbed-boxes__item">
+          <div class="ik-pastel-shop-tabbed-boxes__thumb ik-pastel-shop-tabbed-boxes__thumb--gumdrop"><span class="ik-pastel-shop-tabbed-boxes__demo" aria-hidden="true"><i></i><i></i><i></i></span></div>
+          <span class="ik-pastel-shop-tabbed-boxes__tag ik-pastel-shop-tabbed-boxes__tag--free">free</span>
+          <h3>Gumdrop Garden</h3>
+          <p>two columns, sticker-friendly sidebar, and a footer that hugs back.</p>
+          <p class="ik-pastel-shop-tabbed-boxes__actions"><a href="#" data-ik-demo>view demo</a><a href="#">get code</a></p>
+        </li>
+        <li class="ik-pastel-shop-tabbed-boxes__item">
+          <div class="ik-pastel-shop-tabbed-boxes__thumb ik-pastel-shop-tabbed-boxes__thumb--soda"><span class="ik-pastel-shop-tabbed-boxes__demo" aria-hidden="true"><i></i><i></i><i></i></span></div>
+          <span class="ik-pastel-shop-tabbed-boxes__tag ik-pastel-shop-tabbed-boxes__tag--premium">premium</span>
+          <h3>Cherry Soda Fizz</h3>
+          <p>tabbed boxes, bubbly header strip, ten hand-drawn dividers. $6.</p>
+          <p class="ik-pastel-shop-tabbed-boxes__actions"><a href="#" data-ik-demo>view demo</a><a href="#">get code</a></p>
+        </li>
+        <li class="ik-pastel-shop-tabbed-boxes__item">
+          <div class="ik-pastel-shop-tabbed-boxes__thumb ik-pastel-shop-tabbed-boxes__thumb--cloud"><span class="ik-pastel-shop-tabbed-boxes__demo" aria-hidden="true"><i></i><i></i><i></i></span></div>
+          <span class="ik-pastel-shop-tabbed-boxes__tag ik-pastel-shop-tabbed-boxes__tag--premium">premium</span>
+          <h3>Cloud Cafe</h3>
+          <p>one calm column with a sleepy status box. includes the cat. $4.</p>
+          <p class="ik-pastel-shop-tabbed-boxes__actions"><a href="#" data-ik-demo>view demo</a><a href="#">get code</a></p>
+        </li>
+      </ul>
+    </section>
+
+    <section class="ik-pastel-shop-tabbed-boxes__projects ik-pastel-shop-tabbed-boxes__box" id="ik-psb-projects" data-ik-section="projects" aria-labelledby="ik-psb-h-projects">
+      <h2 class="ik-pastel-shop-tabbed-boxes__heading" id="ik-psb-h-projects">~ in the oven ~</h2>
+      <table class="ik-pastel-shop-tabbed-boxes__table">
+        <thead><tr><th scope="col">project</th><th scope="col">details</th><th scope="col">status</th></tr></thead>
+        <tbody>
+          <tr><th scope="row">Honey Toast v2</th><td>dark mode and a wider sidebar</td><td><span class="ik-pastel-shop-tabbed-boxes__bar" role="img" aria-label="80 percent"><span style="--ik-fill:80%"></span></span> 80%</td></tr>
+          <tr><th scope="row">Tutorial: tabs</th><td>how the muffin tabs jump to boxes</td><td><span class="ik-pastel-shop-tabbed-boxes__bar" role="img" aria-label="55 percent"><span style="--ik-fill:55%"></span></span> 55%</td></tr>
+          <tr><th scope="row">Marshmallow Mail</th><td>a guestbook set, five stamps</td><td><span class="ik-pastel-shop-tabbed-boxes__bar" role="img" aria-label="20 percent"><span style="--ik-fill:20%"></span></span> 20%</td></tr>
+        </tbody>
+      </table>
+    </section>
+
+    <section class="ik-pastel-shop-tabbed-boxes__updates ik-pastel-shop-tabbed-boxes__box" id="ik-psb-updates" data-ik-section="updates" aria-labelledby="ik-psb-h-updates">
+      <h2 class="ik-pastel-shop-tabbed-boxes__heading" id="ik-psb-h-updates">~ bakery news ~</h2>
+      <ol class="ik-pastel-shop-tabbed-boxes__log">
+        <li><svg viewBox="0 0 16 16" aria-hidden="true"><use href="#ik-psb-cat"/></svg><time>2026-11-30</time> Cherry Soda Fizz is out! the bubbles are made of box-shadow, no images.</li>
+        <li><svg viewBox="0 0 16 16" aria-hidden="true"><use href="#ik-psb-cat"/></svg><time>2026-11-12</time> fixed the sidebar that fell off on tiny phones. sorry, sidebar.</li>
+        <li><svg viewBox="0 0 16 16" aria-hidden="true"><use href="#ik-psb-cat"/></svg><time>2026-10-29</time> added the butterfly snippet to the free corner. they fall gently now.</li>
+        <li><svg viewBox="0 0 16 16" aria-hidden="true"><use href="#ik-psb-cat"/></svg><time>2026-10-03</time> shop opened. pip (the cat) approved the stock.</li>
+      </ol>
+    </section>
+
+    <section class="ik-pastel-shop-tabbed-boxes__contact ik-pastel-shop-tabbed-boxes__box" id="ik-psb-contact" data-ik-section="contact" aria-labelledby="ik-psb-h-contact">
+      <h2 class="ik-pastel-shop-tabbed-boxes__heading" id="ik-psb-h-contact">~ leave a letter ~</h2>
+      <form class="ik-pastel-shop-tabbed-boxes__form" data-ik-form>
+        <label>name <input type="text" name="name" required autocomplete="off"></label>
+        <label>email <input type="email" name="email" required autocomplete="off"></label>
+        <label>your site <input type="text" name="site" placeholder="url, if you like" autocomplete="off"></label>
+        <label class="ik-pastel-shop-tabbed-boxes__wide">message <textarea name="message" rows="3" required></textarea></label>
+        <button type="submit" class="ik-pastel-shop-tabbed-boxes__send">send letter</button>
+        <p class="ik-pastel-shop-tabbed-boxes__sent" data-ik-sent role="status" hidden>letter posted! pip will read it aloud at dinner.</p>
+      </form>
+    </section>
+
+    <section class="ik-pastel-shop-tabbed-boxes__buttons ik-pastel-shop-tabbed-boxes__box" id="ik-psb-buttons" data-ik-section="buttons" aria-labelledby="ik-psb-h-buttons">
+      <h2 class="ik-pastel-shop-tabbed-boxes__heading" id="ik-psb-h-buttons">~ button wall ~</h2>
+      <p class="ik-pastel-shop-tabbed-boxes__wall">
+        <a href="#" class="ik-pastel-shop-tabbed-boxes__btn ik-pastel-shop-tabbed-boxes__btn--b1">plum &amp; pip</a>
+        <a href="#" class="ik-pastel-shop-tabbed-boxes__btn ik-pastel-shop-tabbed-boxes__btn--b2">layouts 4 u</a>
+        <a href="#" class="ik-pastel-shop-tabbed-boxes__btn ik-pastel-shop-tabbed-boxes__btn--b3">cat powered</a>
+        <a href="#" class="ik-pastel-shop-tabbed-boxes__btn ik-pastel-shop-tabbed-boxes__btn--b4">no ai here</a>
+        <a href="#" class="ik-pastel-shop-tabbed-boxes__btn ik-pastel-shop-tabbed-boxes__btn--b5">bake on!</a>
+        <a href="#" class="ik-pastel-shop-tabbed-boxes__btn ik-pastel-shop-tabbed-boxes__btn--b6">tea club</a>
+        <a href="#" class="ik-pastel-shop-tabbed-boxes__btn ik-pastel-shop-tabbed-boxes__btn--b7">html 4eva</a>
+        <a href="#" class="ik-pastel-shop-tabbed-boxes__btn ik-pastel-shop-tabbed-boxes__btn--b8">sprinkle ring</a>
+        <a href="#" class="ik-pastel-shop-tabbed-boxes__mini ik-pastel-shop-tabbed-boxes__mini--m1" aria-label="heart"></a>
+        <a href="#" class="ik-pastel-shop-tabbed-boxes__mini ik-pastel-shop-tabbed-boxes__mini--m2" aria-label="star"></a>
+        <a href="#" class="ik-pastel-shop-tabbed-boxes__mini ik-pastel-shop-tabbed-boxes__mini--m3" aria-label="moon"></a>
+        <a href="#" class="ik-pastel-shop-tabbed-boxes__mini ik-pastel-shop-tabbed-boxes__mini--m4" aria-label="cherry"></a>
+        <a href="#" class="ik-pastel-shop-tabbed-boxes__mini ik-pastel-shop-tabbed-boxes__mini--m5" aria-label="cat"></a>
+        <a href="#" class="ik-pastel-shop-tabbed-boxes__mini ik-pastel-shop-tabbed-boxes__mini--m6" aria-label="flower"></a>
+      </p>
+      <p class="ik-pastel-shop-tabbed-boxes__note">want mine? it's the pink one. right-click, save, link back, done.</p>
+    </section>
+
+    <section class="ik-pastel-shop-tabbed-boxes__poll ik-pastel-shop-tabbed-boxes__box" aria-labelledby="ik-psb-h-poll">
+      <h2 class="ik-pastel-shop-tabbed-boxes__heading" id="ik-psb-h-poll">~ the poll ~</h2>
+      <form data-ik-poll>
+        <fieldset>
+          <legend>which bake should come next?</legend>
+          <label><input type="radio" name="ik-psb-poll" value="0" checked> a diary layout</label>
+          <label><input type="radio" name="ik-psb-poll" value="1"> a fan-shrine layout</label>
+          <label><input type="radio" name="ik-psb-poll" value="2"> a tiny link-in-bio</label>
+        </fieldset>
+        <button type="submit" class="ik-pastel-shop-tabbed-boxes__send">vote</button>
+        <button type="button" class="ik-pastel-shop-tabbed-boxes__ghost" data-ik-poll-reset>reset</button>
+      </form>
+      <ul class="ik-pastel-shop-tabbed-boxes__results" data-ik-results hidden aria-live="polite"></ul>
+    </section>
+
+    <footer class="ik-pastel-shop-tabbed-boxes__footer">
+      <p>&copy; 2026 plum &amp; pip. made by hand, with crumbs. layouts are yours to keep once bought.</p>
+      <p class="ik-pastel-shop-tabbed-boxes__switches">
+        <button type="button" data-ik-toggle="fx" aria-pressed="true">butterflies: on</button>
+        <button type="button" data-ik-toggle="scan" aria-pressed="true">scanlines: on</button>
+      </p>
+    </footer>
+  </div>
+</div>
+<!-- ik:end -->
+</main>
+<script src="script.js"></script>
+</body>
+</html>

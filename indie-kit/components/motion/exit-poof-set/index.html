@@ -1,0 +1,59 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Exit set: shrink, poof, fly - indie-kit</title>
+<link rel="stylesheet" href="style.css">
+</head>
+<body class="ik-demo">
+<main class="ik-demo__stage">
+<div class="ik-demo__sheet">
+  <header class="ik-demo__head">
+    <h1 class="ik-demo__title">bye bye! &#10024; the exit set</h1>
+    <button class="ik-demo__replay" type="button">&#8635; bring them back</button>
+  </header>
+  <p class="ik-demo__hint">Everything sits still for a moment, then leaves (about two seconds after load).</p>
+  <!-- ik:start -->
+  <div class="ik-demo__grid">
+    <figure class="ik-demo__card">
+      <div class="ik-demo__plate">
+        <svg class="ik-exit-poof-set ik-exit-poof-set--shrink" viewBox="0 0 100 130" width="96" height="125" role="img" aria-label="A red balloon on a string" xmlns="http://www.w3.org/2000/svg">
+          <path d="M50 4 C82 4 92 34 80 58 C72 72 60 80 50 84 C40 80 28 72 20 58 C8 34 18 4 50 4Z" fill="#ff5a6e" stroke="#a31d34" stroke-width="3"/>
+          <ellipse cx="34" cy="26" rx="8" ry="14" fill="#fff" opacity=".5" transform="rotate(20 34 26)"/>
+          <path d="M44 84 L56 84 L50 92Z" fill="#a31d34"/>
+          <path d="M50 92 C42 104 58 112 50 126" fill="none" stroke="#6a5a4a" stroke-width="2"/>
+        </svg>
+      </div>
+      <figcaption class="ik-demo__cap">--shrink &middot; a sticker</figcaption>
+    </figure>
+    <figure class="ik-demo__card">
+      <div class="ik-demo__plate">
+        <div class="ik-exit-poof-set ik-exit-poof-set--poof ik-demo__poofbox">
+          <div class="ik-demo__notice"><strong>Your basket is empty</strong><span>(sad trombone)</span></div>
+        </div>
+      </div>
+      <figcaption class="ik-demo__cap">--poof &middot; a notice, on a wrapper</figcaption>
+    </figure>
+    <figure class="ik-demo__card">
+      <div class="ik-demo__plate">
+        <h2 class="ik-exit-poof-set ik-exit-poof-set--fly ik-demo__heading">Thanks for visiting! Come back soon!</h2>
+      </div>
+      <figcaption class="ik-demo__cap">--fly &middot; a heading</figcaption>
+    </figure>
+    <figure class="ik-demo__card">
+      <div class="ik-demo__plate">
+        <div class="ik-exit-poof-set ik-exit-poof-set--poof ik-demo__poofbox">
+          <button class="ik-demo__button" type="button">Dismiss me</button>
+        </div>
+      </div>
+      <figcaption class="ik-demo__cap">--poof &middot; a button, on a wrapper</figcaption>
+    </figure>
+  </div>
+  <!-- ik:end -->
+  <p class="ik-demo__foot">&#9733; dust colour is a token: <code>--ik-dust</code></p>
+</div>
+</main>
+<script src="script.js"></script>
+</body>
+</html>

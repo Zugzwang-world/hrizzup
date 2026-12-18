@@ -1,0 +1,30 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Email drawn as a picture - indie-kit</title>
+<link rel="stylesheet" href="style.css">
+</head>
+<body class="ik-demo">
+<main class="ik-demo__stage">
+<!-- ik:start -->
+<section class="ik-email-drawn-as-picture" data-ik-user="postbox" data-ik-host="marrow-moth.example" aria-labelledby="ik-email-drawn-as-picture-h">
+  <div class="ik-email-drawn-as-picture__stamp" aria-hidden="true"><span>AIR<br>MAIL</span></div>
+  <h2 class="ik-email-drawn-as-picture__title" id="ik-email-drawn-as-picture-h">write to me!</h2>
+  <p class="ik-email-drawn-as-picture__lead">Robots can't read pictures (well, the lazy ones can't), so the address below is painted, not typed.</p>
+  <figure class="ik-email-drawn-as-picture__figure">
+    <canvas class="ik-email-drawn-as-picture__canvas" width="560" height="110" role="img" aria-label="My email address, drawn as a picture. Press the button below to copy it."></canvas>
+    <figcaption class="ik-email-drawn-as-picture__caption">&#8592; my address, hand-stamped</figcaption>
+  </figure>
+  <div class="ik-email-drawn-as-picture__actions">
+    <button type="button" class="ik-email-drawn-as-picture__btn" data-ik-copy>Copy address</button>
+    <button type="button" class="ik-email-drawn-as-picture__btn" data-ik-open>Open mail app</button>
+  </div>
+  <p class="ik-email-drawn-as-picture__status" data-ik-status aria-live="polite">Replies usually take a few days. I answer every real letter.</p>
+</section>
+<!-- ik:end -->
+</main>
+<script src="script.js"></script>
+</body>
+</html>

@@ -1,0 +1,51 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Blink steps set - indie-kit</title>
+<link rel="stylesheet" href="style.css">
+</head>
+<body class="ik-demo">
+<main class="ik-demo__stage">
+<header class="ik-demo__head">
+  <h1 class="ik-demo__title">~*~ WELCOME TO MY HOMEPAGE ~*~</h1>
+  <button class="ik-demo__btn" type="button" data-ik-pause aria-pressed="false">&#9208; Pause</button>
+</header>
+<!-- ik:start -->
+<div class="ik-demo__grid">
+  <figure class="ik-demo__card">
+    <div class="ik-demo__specimen">
+      <span class="ik-blink-steps-set ik-blink-steps-set--slow ik-demo__new">NEW!</span>
+      <p class="ik-demo__note">Added my cat's page. <span class="ik-blink-steps-set ik-blink-steps-set--slow ik-demo__star" style="--ik-i:1">&#9733;</span></p>
+    </div>
+    <figcaption class="ik-demo__label">--slow &middot; 1 blink a second</figcaption>
+  </figure>
+  <figure class="ik-demo__card">
+    <div class="ik-demo__specimen">
+      <span class="ik-demo__rec"><span class="ik-blink-steps-set ik-blink-steps-set--fast ik-demo__dot" style="--ik-i:1"></span> REC 00:42</span>
+      <p class="ik-demo__note">webcam is on, say hi</p>
+    </div>
+    <figcaption class="ik-demo__label">--fast &middot; 2 blinks a second</figcaption>
+  </figure>
+  <figure class="ik-demo__card">
+    <div class="ik-demo__specimen">
+      <div class="ik-demo__sign">
+        <span class="ik-blink-steps-set ik-blink-steps-set--double ik-demo__warn" style="--ik-i:2">&#9888; UNDER CONSTRUCTION &#9888;</span>
+        <p class="ik-demo__note">please excuse the mess</p>
+      </div>
+    </div>
+    <figcaption class="ik-demo__label">--double &middot; blink, blink, rest</figcaption>
+  </figure>
+  <figure class="ik-demo__card">
+    <div class="ik-demo__specimen">
+      <p class="ik-demo__prompt">guest@neocity:~$ sign guestbook<span class="ik-blink-steps-set ik-blink-steps-set--caret ik-demo__caret" style="--ik-i:3" aria-hidden="true"></span></p>
+    </div>
+    <figcaption class="ik-demo__label">--caret &middot; terminal cursor</figcaption>
+  </figure>
+</div>
+<!-- ik:end -->
+</main>
+<script src="script.js"></script>
+</body>
+</html>

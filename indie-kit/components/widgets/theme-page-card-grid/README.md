@@ -10,7 +10,7 @@ A mini personal site with a "change theme" link in the header. The link opens a 
 ## Anatomy
 - `.ik-theme-page-card-grid` - root; `data-ik-skin`, `data-ik-icons`, `data-ik-layout`, `data-ik-snippet` hold the choices
 - `__top`, `__change` - header and the change-theme link
-- `__site` - the sample home view (`__nav`, `__main`, `__side`)
+- `__site` - the sample home view (`__nav`, `__main`, `__side`), with an updates list (`__updates`, `__date`) and a visitor stamp (`__stamp`) so every skin has dates, boxes and small print to dress
 - `__themes`, `__cards`, `__card` - the theme page and its grid
 - `__drawer`, `__opts` - the chooser opened by a card
 - `__code` - the snippet text

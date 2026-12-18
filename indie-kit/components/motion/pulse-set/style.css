@@ -1,0 +1,82 @@
+/* Demo backdrop: a hospital monitor, green phosphor on black. */
+.ik-demo { margin: 0; }
+.ik-demo__stage {
+  min-height: 100vh;
+  box-sizing: border-box;
+  padding: 22px;
+  display: flex;
+  flex-direction: column;
+  gap: 16px;
+  font-family: "Courier New", Courier, monospace;
+  color: #8dffb0;
+  background-color: #02110a;
+  background-image: repeating-linear-gradient(0deg, #00000055 0 2px, transparent 2px 4px), radial-gradient(ellipse at 50% 40%, #0b3a22, #02110a 75%);
+}
+.ik-demo__head { display: flex; align-items: center; justify-content: space-between; gap: 12px; flex-wrap: wrap; }
+.ik-demo__title { margin: 0; font-size: clamp(18px, 3.4vw, 28px); letter-spacing: 0.12em; text-shadow: 0 0 8px #3cff8a; }
+.ik-demo__title small { font-size: 0.55em; color: #5fbf82; letter-spacing: 0.2em; text-transform: uppercase; text-shadow: none; }
+.ik-demo__btn { font: inherit; font-weight: bold; color: #8dffb0; background: #02110a; border: 2px solid #8dffb0; padding: 6px 14px; cursor: pointer; }
+.ik-demo__btn:focus-visible, .ik-demo__cta:focus-visible { outline: 3px solid #fff; outline-offset: 3px; }
+.ik-demo__grid { flex: 1; display: grid; grid-template-columns: repeat(auto-fit, minmax(min(100%, 300px), 1fr)); gap: 16px; }
+.ik-demo__card { margin: 0; display: flex; flex-direction: column; min-height: 200px; border: 2px solid #1f7a48; background: #031a0f; box-shadow: inset 0 0 24px #0b3a22; }
+.ik-demo__specimen { flex: 1; display: grid; place-items: center; padding: 18px; }
+.ik-demo__label { padding: 6px 10px; font-size: 13px; letter-spacing: 0.1em; color: #5fbf82; border-top: 1px solid #1f7a48; text-transform: uppercase; }
+.ik-demo__art { width: clamp(100px, 20vw, 150px); height: auto; filter: drop-shadow(0 0 12px #ff3b5c); }
+.ik-demo__heading { margin: 0; font-size: clamp(24px, 4.6vw, 38px); color: #bff6ff; text-shadow: 0 0 14px #4ad8ff; text-align: center; }
+.ik-demo__cta {
+  font: inherit; font-weight: bold; font-size: 20px; letter-spacing: 0.15em; color: #fff; background: #d6132f; cursor: pointer;
+  border: 3px solid #ffb3c1; border-radius: 8px; padding: 14px 24px;
+}
+.ik-demo__avatar { position: relative; width: clamp(96px, 18vw, 130px); aspect-ratio: 1; border-radius: 50%; background: #1f4d6b; border: 4px solid #8dffb0; overflow: visible; }
+.ik-demo__head2 { position: absolute; left: 32%; top: 18%; width: 36%; aspect-ratio: 1; border-radius: 50%; background: #ffd9b3; }
+.ik-demo__body { position: absolute; left: 18%; right: 18%; bottom: 0; height: 36%; border-radius: 50% 50% 0 0; background: #4ad8ff; }
+
+/* Component */
+.ik-pulse-set {
+  --ik-duration: 1.4s;
+  --ik-delay: -0.5s;
+  --ik-ease: ease-in-out;
+  --ik-scale: 1.16;
+  --ik-ring-color: #ff3b5c;
+  position: relative;
+  display: inline-block;
+  transform-origin: 50% 50%;
+  animation-delay: calc(var(--ik-delay) * var(--ik-i, 0));
+  animation-duration: var(--ik-duration);
+  animation-timing-function: var(--ik-ease);
+  animation-iteration-count: infinite;
+  animation-play-state: var(--ik-play, running);
+}
+.ik-pulse-set--heart { animation-name: ik-pulse-set-heart; --ik-duration: 1.2s; --ik-scale: 1.18; }
+.ik-pulse-set--breathe { animation-name: ik-pulse-set-breathe; --ik-duration: 4.4s; --ik-scale: 1.06; }
+.ik-pulse-set--ping { --ik-duration: 1.8s; --ik-scale: 2; --ik-ease: ease-out; }
+.ik-pulse-set--ping::after {
+  content: "";
+  position: absolute;
+  inset: 0;
+  border: 3px solid var(--ik-ring-color);
+  border-radius: inherit;
+  pointer-events: none;
+  animation: ik-pulse-set-ping var(--ik-duration) var(--ik-ease) calc(var(--ik-delay) * var(--ik-i, 0)) infinite;
+  animation-play-state: var(--ik-play, running);
+}
+.ik-demo__avatar.ik-pulse-set--ping { --ik-ring-color: #8dffb0; }
+@keyframes ik-pulse-set-heart {
+  0%, 100% { transform: scale(1); }
+  14% { transform: scale(var(--ik-scale)); }
+  28% { transform: scale(1); }
+  42% { transform: scale(calc(1 + (var(--ik-scale) - 1) * 0.7)); }
+  70% { transform: scale(1); }
+}
+@keyframes ik-pulse-set-breathe {
+  0%, 100% { transform: scale(1); opacity: 0.7; }
+  50% { transform: scale(var(--ik-scale)); opacity: 1; }
+}
+@keyframes ik-pulse-set-ping {
+  0% { transform: scale(1); opacity: 0.85; }
+  80%, 100% { transform: scale(var(--ik-scale)); opacity: 0; }
+}
+@media (prefers-reduced-motion: reduce) {
+  .ik-pulse-set--heart, .ik-pulse-set--breathe { animation: none; }
+  .ik-pulse-set--ping::after { animation: none; opacity: 0; }
+}

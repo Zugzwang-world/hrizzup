@@ -1,0 +1,50 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Press squish - indie-kit</title>
+<link rel="stylesheet" href="style.css">
+</head>
+<body class="ik-demo">
+<main class="ik-demo__stage">
+<div class="ik-demo__sheet">
+  <header class="ik-demo__head">
+    <div>
+      <p class="ik-demo__kicker">GelWorks&#8482; Interface Lab - sample 05</p>
+      <h1 class="ik-demo__title">Press &amp; squish</h1>
+    </div>
+    <button class="ik-demo__btn ik-demo__replay" type="button">&#9654; Replay</button>
+  </header>
+  <p class="ik-demo__note">Click, tap or hold Space on any jelly. It squashes flat, then springs back past rest and wobbles home.</p>
+  <!-- ik:start -->
+  <div class="ik-demo__grid">
+    <figure class="ik-demo__cell">
+      <figcaption>round button</figcaption>
+      <button type="button" class="ik-press-squish ik-demo__jelly">GO</button>
+    </figure>
+    <figure class="ik-demo__cell">
+      <figcaption>a heading</figcaption>
+      <button type="button" class="ik-press-squish ik-demo__bare"><span class="ik-demo__word">Squish me!</span></button>
+    </figure>
+    <figure class="ik-demo__cell">
+      <figcaption>a sticker</figcaption>
+      <button type="button" class="ik-press-squish ik-demo__bare" aria-label="Heart sticker">
+        <svg viewBox="0 0 100 92" width="110" height="102" xmlns="http://www.w3.org/2000/svg" aria-hidden="true">
+          <defs><radialGradient id="ik-squish-heart" cx="35%" cy="28%" r="80%"><stop offset="0" stop-color="#ffd3e6"/><stop offset="0.45" stop-color="#ff4f9a"/><stop offset="1" stop-color="#b3125f"/></radialGradient></defs>
+          <path d="M50 88 C10 58 2 38 12 22 C22 8 42 12 50 28 C58 12 78 8 88 22 C98 38 90 58 50 88Z" fill="url(#ik-squish-heart)" stroke="#7a0a42" stroke-width="3"/>
+          <ellipse cx="30" cy="28" rx="10" ry="5" fill="#fff" opacity="0.7" transform="rotate(-30 30 28)"/>
+        </svg>
+      </button>
+    </figure>
+    <figure class="ik-demo__cell">
+      <figcaption>a keyboard key</figcaption>
+      <button type="button" class="ik-press-squish ik-demo__key">Enter</button>
+    </figure>
+  </div>
+  <!-- ik:end -->
+</div>
+</main>
+<script src="script.js"></script>
+</body>
+</html>

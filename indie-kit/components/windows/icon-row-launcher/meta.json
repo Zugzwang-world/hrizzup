@@ -3,9 +3,20 @@
   "name": "Icon row launcher",
   "category": "windows",
   "pattern": "desktop-icons-grid",
-  "summary": "A row of six pixel desktop icons (home, an .exe, directory, connect, help, a pet) that open small windows on a desktop with a taskbar.",
-  "tags": ["desktop", "icons", "launcher", "navigation", "taskbar", "windows"],
-  "aesthetics": ["os-retro", "90s", "pixel"],
+  "summary": "A row of six pixel desktop icons that open bevelled windows, with a password-locked vault, a pet to feed and a taskbar.",
+  "tags": [
+    "desktop",
+    "icons",
+    "launcher",
+    "navigation",
+    "taskbar",
+    "windows"
+  ],
+  "aesthetics": [
+    "os-retro",
+    "90s",
+    "pixel"
+  ],
   "provenance": "observed",
   "sources": [
     {
@@ -26,7 +37,13 @@
     "--ik-select": "selected icon label colour",
     "--ik-ink": "text colour"
   },
-  "slots": ["icon labels and artwork (inline SVG)", "window contents (template elements)", "tip line"],
+  "slots": [
+    "icon labels and artwork (inline SVG)",
+    "window contents (template elements)",
+    "vault password (data-ik-password)",
+    "pet mood lines (MOODS in script.js)",
+    "tip line"
+  ],
   "js": true,
   "motion": "css",
   "a11y": "Icons are buttons: first press selects, a second press or Enter opens; the window is a labelled dialog that closes with Escape or the x and returns focus; pop-in stops with reduced motion.",

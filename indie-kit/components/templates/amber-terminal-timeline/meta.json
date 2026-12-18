@@ -1,0 +1,33 @@
+{
+  "id": "templates/amber-terminal-timeline",
+  "name": "Amber terminal timeline (home page)",
+  "category": "templates",
+  "pattern": "home-page-template",
+  "summary": "A web 1.0 personal terminal page: nav links, warning box, 'before you follow' rules, a dated timeline of long prose, a file index, guestbook links and an ASCII logo footer.",
+  "tags": ["template", "home-page", "terminal", "timeline", "ascii", "warning", "retro"],
+  "aesthetics": ["terminal", "web1", "minimal"],
+  "provenance": "observed",
+  "sources": [
+    {
+      "site": "exo.pet",
+      "url": "https://exo.pet",
+      "note": "Borrows the single text column framed as a personal entertainment terminal: a nav header, a plain warning box, rules for followers, a dated long-prose timeline, guestbook links and a block-letter footer."
+    }
+  ],
+  "tokens": {
+    "--ik-page-bg": "screen background",
+    "--ik-surface": "prompt and button background",
+    "--ik-text": "main phosphor colour",
+    "--ik-accent": "bright highlight colour",
+    "--ik-dim": "secondary text colour",
+    "--ik-border": "rules and boxes",
+    "--ik-heading-font": "heading font",
+    "--ik-body-font": "body font",
+    "--ik-measure": "maximum page width",
+    "--ik-scan": "scanline colour"
+  },
+  "slots": ["header", "warning", "intro", "follow", "timeline", "index", "guestbook", "console", "footer"],
+  "js": true,
+  "motion": "css",
+  "a11y": "Real links, labelled prompt input with a status line, aria-pressed toggles; the cursor blinks once every 1.2 seconds and stops under reduced motion; sections are focusable jump targets."
+}

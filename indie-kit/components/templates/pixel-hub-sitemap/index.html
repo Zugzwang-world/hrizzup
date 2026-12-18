@@ -1,0 +1,191 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Pixel hub with sitemap and widgets - indie-kit template</title>
+<link rel="stylesheet" href="style.css">
+</head>
+<body class="ik-demo">
+<main class="ik-demo__stage">
+<!-- ik:start -->
+<div class="ik-pixel-hub-sitemap" data-theme="light" data-font="pixel" data-motion="on" data-sound="off">
+  <a class="ik-pixel-hub-sitemap__skip" href="#">Skip to content</a>
+
+  <section class="ik-pixel-hub-sitemap__settings" aria-label="Site settings">
+    <span class="ik-pixel-hub-sitemap__settings-title">settings</span>
+    <button type="button" class="ik-pixel-hub-sitemap__toggle" data-setting="theme" aria-pressed="false"><span class="ik-pixel-hub-sitemap__toggle-icon" aria-hidden="true">&#9790;</span> dark mode</button>
+    <button type="button" class="ik-pixel-hub-sitemap__toggle" data-setting="font" aria-pressed="false"><span class="ik-pixel-hub-sitemap__toggle-icon" aria-hidden="true">Aa</span> plain font</button>
+    <button type="button" class="ik-pixel-hub-sitemap__toggle" data-setting="motion" aria-pressed="false"><span class="ik-pixel-hub-sitemap__toggle-icon" aria-hidden="true">&#10073;&#10073;</span> calm motion</button>
+    <button type="button" class="ik-pixel-hub-sitemap__toggle" data-setting="sound" aria-pressed="false"><span class="ik-pixel-hub-sitemap__toggle-icon" aria-hidden="true">&#9835;</span> sounds</button>
+  </section>
+
+  <header class="ik-pixel-hub-sitemap__header">
+    <p class="ik-pixel-hub-sitemap__kicker">~ welcome to the ~</p>
+    <h1 class="ik-pixel-hub-sitemap__title">Mossbit Meadow</h1>
+    <p class="ik-pixel-hub-sitemap__tagline">a tiny corner of the web by Pip Lanternfield. snacks, sprites &amp; spreadsheets of feelings.</p>
+  </header>
+
+  <div class="ik-pixel-hub-sitemap__divider" aria-hidden="true"></div>
+
+  <nav class="ik-pixel-hub-sitemap__sitemap" aria-label="Site map">
+    <h2 class="ik-pixel-hub-sitemap__heading">Site map</h2>
+    <div class="ik-pixel-hub-sitemap__groups">
+      <details class="ik-pixel-hub-sitemap__group" open>
+        <summary>Website</summary>
+        <ul>
+          <li><a href="#" aria-current="page">&#9679; Home</a></li>
+          <li><a href="#">&#9679; About Pip</a></li>
+          <li><a href="#">&#9679; Changelog <span class="ik-pixel-hub-sitemap__new">new</span></a></li>
+        </ul>
+      </details>
+      <details class="ik-pixel-hub-sitemap__group">
+        <summary>Lists</summary>
+        <ul>
+          <li><a href="#">&#9670; Favourite snacks</a></li>
+          <li><a href="#">&#9670; Games I loop</a></li>
+          <li><a href="#">&#9670; Wishlist</a></li>
+        </ul>
+      </details>
+      <details class="ik-pixel-hub-sitemap__group">
+        <summary>Creations</summary>
+        <ul>
+          <li><a href="#">&#9733; Sprite sheets <span class="ik-pixel-hub-sitemap__new">new</span></a></li>
+          <li><a href="#">&#9733; Comics</a></li>
+          <li><a href="#">&#9733; Palette lab</a></li>
+        </ul>
+      </details>
+      <details class="ik-pixel-hub-sitemap__group">
+        <summary>Fun stuff</summary>
+        <ul>
+          <li><a href="#">&#9829; Quizzes</a></li>
+          <li><a href="#">&#9829; Fortune jar</a></li>
+          <li><a href="#">&#9829; Pet park</a></li>
+        </ul>
+      </details>
+      <details class="ik-pixel-hub-sitemap__group">
+        <summary>Coding</summary>
+        <ul>
+          <li><a href="#">&#9632; Tutorials</a></li>
+          <li><a href="#">&#9632; Copy-paste widgets</a></li>
+          <li><a href="#">&#9632; Tiny tools</a></li>
+        </ul>
+      </details>
+    </div>
+  </nav>
+
+  <div class="ik-pixel-hub-sitemap__divider" aria-hidden="true"></div>
+
+  <div class="ik-pixel-hub-sitemap__body">
+    <section class="ik-pixel-hub-sitemap__updates">
+      <h2 class="ik-pixel-hub-sitemap__heading">Changelog</h2>
+      <ul class="ik-pixel-hub-sitemap__log">
+        <li><time datetime="2026-11-30">30 Nov</time> added the <b>pet park</b>. feed your blob!</li>
+        <li><time datetime="2026-11-18">18 Nov</time> new dark mode and a plain-font switch up top.</li>
+        <li><time datetime="2026-11-02">02 Nov</time> three sprite sheets: mushrooms, bread, ghosts.</li>
+        <li><time datetime="2026-10-21">21 Oct</time> fixed the guestbook (it ate a message, sorry Tuna).</li>
+      </ul>
+    </section>
+
+    <section class="ik-pixel-hub-sitemap__nowplaying" aria-label="Now playing">
+      <h2 class="ik-pixel-hub-sitemap__heading">Now playing</h2>
+      <div class="ik-pixel-hub-sitemap__card">
+        <div class="ik-pixel-hub-sitemap__eq" aria-hidden="true"><i></i><i></i><i></i><i></i><i></i></div>
+        <p class="ik-pixel-hub-sitemap__track"><b>Soft Rain on Tin Roofs</b><br>by Quiet Kettles</p>
+        <button type="button" class="ik-pixel-hub-sitemap__btn" data-np aria-pressed="true">pause</button>
+      </div>
+    </section>
+
+    <section class="ik-pixel-hub-sitemap__pet" aria-label="Virtual pet">
+      <h2 class="ik-pixel-hub-sitemap__heading">Blobby</h2>
+      <div class="ik-pixel-hub-sitemap__pet-box">
+        <svg class="ik-pixel-hub-sitemap__pet-art" viewBox="0 0 16 14" width="96" height="84" shape-rendering="crispEdges" aria-hidden="true">
+          <path fill="var(--ik-accent)" d="M4 3h8v1h2v2h1v5h-1v2H2v-2H1V6h1V4h2z"/>
+          <rect x="5" y="6" width="2" height="2" fill="var(--ik-text)"/>
+          <rect x="10" y="6" width="2" height="2" fill="var(--ik-text)"/>
+          <rect class="ik-pixel-hub-sitemap__pet-mouth" x="7" y="10" width="3" height="1" fill="var(--ik-text)"/>
+        </svg>
+        <p class="ik-pixel-hub-sitemap__pet-line" aria-live="polite">Blobby is content.</p>
+        <div class="ik-pixel-hub-sitemap__meters">
+          <label>tummy <meter min="0" max="100" value="70" data-meter="food"></meter></label>
+          <label>joy <meter min="0" max="100" value="70" data-meter="joy"></meter></label>
+        </div>
+        <div class="ik-pixel-hub-sitemap__pet-actions">
+          <button type="button" class="ik-pixel-hub-sitemap__btn" data-pet="feed">feed</button>
+          <button type="button" class="ik-pixel-hub-sitemap__btn" data-pet="play">play</button>
+        </div>
+      </div>
+    </section>
+  </div>
+
+  <div class="ik-pixel-hub-sitemap__divider" aria-hidden="true"></div>
+
+  <section class="ik-pixel-hub-sitemap__webring" aria-label="Webring">
+    <span class="ik-pixel-hub-sitemap__webring-name">Cosy Pixel Ring</span>
+    <button type="button" class="ik-pixel-hub-sitemap__btn" data-ring="-1">&laquo; prev</button>
+    <button type="button" class="ik-pixel-hub-sitemap__btn" data-ring="0">random</button>
+    <button type="button" class="ik-pixel-hub-sitemap__btn" data-ring="1">next &raquo;</button>
+    <span class="ik-pixel-hub-sitemap__webring-now" aria-live="polite">now showing: Mossbit Meadow</span>
+  </section>
+
+  <section class="ik-pixel-hub-sitemap__guestbook" aria-label="Guestbook">
+    <h2 class="ik-pixel-hub-sitemap__heading">Guestbook</h2>
+    <form class="ik-pixel-hub-sitemap__form">
+      <label>name <input type="text" name="n" maxlength="20" required placeholder="your name"></label>
+      <label>message <input type="text" name="m" maxlength="90" required placeholder="say hi!"></label>
+      <button type="submit" class="ik-pixel-hub-sitemap__btn">sign</button>
+    </form>
+    <ul class="ik-pixel-hub-sitemap__entries">
+      <li><b>Tuna</b>: your bread sprites made my whole week!!</li>
+      <li><b>moth_lamp</b>: found you through the ring. bookmarked.</li>
+    </ul>
+  </section>
+
+  <section class="ik-pixel-hub-sitemap__cliques" aria-label="Cliques and fanlistings">
+    <h2 class="ik-pixel-hub-sitemap__heading">Cliques &amp; fanlistings</h2>
+    <ul class="ik-pixel-hub-sitemap__tiles">
+      <li><a href="#">Bread lovers</a></li><li><a href="#">Night owls</a></li><li><a href="#">Mushroom club</a></li><li><a href="#">Tea first</a></li><li><a href="#">Tiny frogs</a></li><li><a href="#">Cosy games</a></li><li><a href="#">Rain fans</a></li><li><a href="#">Pixel art</a></li>
+    </ul>
+  </section>
+
+  <section class="ik-pixel-hub-sitemap__neighbours" aria-label="Neighbours">
+    <h2 class="ik-pixel-hub-sitemap__heading">Neighbours</h2>
+    <ul class="ik-pixel-hub-sitemap__tiles">
+      <li><a href="#">Quillnest<span class="ik-pixel-hub-sitemap__peek">a poet's tree house</span></a></li>
+      <li><a href="#">Cobalt Cat<span class="ik-pixel-hub-sitemap__peek">comics on Fridays</span></a></li>
+      <li><a href="#">Tin Lantern<span class="ik-pixel-hub-sitemap__peek">tiny games jam</span></a></li>
+      <li><a href="#">Mothbox<span class="ik-pixel-hub-sitemap__peek">bug photography</span></a></li>
+      <li><a href="#">Jam Jar<span class="ik-pixel-hub-sitemap__peek">recipes and rants</span></a></li>
+      <li><a href="#">Sunday Fern<span class="ik-pixel-hub-sitemap__peek">plant diary</span></a></li>
+    </ul>
+  </section>
+
+  <section class="ik-pixel-hub-sitemap__blinkies" aria-label="Blinkies and buttons">
+    <h2 class="ik-pixel-hub-sitemap__heading">Blinkie wall</h2>
+    <ul class="ik-pixel-hub-sitemap__wall">
+      <li class="is-a">snack time</li><li class="is-b">no thoughts</li><li class="is-c">bread &gt; all</li><li class="is-d">ghost friendly</li><li class="is-a">tea o'clock</li><li class="is-c">frog hours</li><li class="is-b">pixels 4 life</li><li class="is-d">be kind</li>
+    </ul>
+  </section>
+
+  <footer class="ik-pixel-hub-sitemap__footer">
+    <div class="ik-pixel-hub-sitemap__counter" aria-label="Visitor counter">
+      <span class="ik-pixel-hub-sitemap__counter-label">visitors</span>
+      <span class="ik-pixel-hub-sitemap__led" data-start="20481">020481</span>
+    </div>
+    <div class="ik-pixel-hub-sitemap__tip">
+      <svg viewBox="0 0 16 16" width="32" height="32" shape-rendering="crispEdges" aria-hidden="true"><path fill="var(--ik-accent)" d="M3 5h10v2h1v5h-2v2H4v-2H2V7h1z"/><rect x="5" y="2" width="6" height="2" fill="var(--ik-text)"/></svg>
+      <a class="ik-pixel-hub-sitemap__btn ik-pixel-hub-sitemap__btn--link" href="#">leave a tip</a>
+      <a class="ik-pixel-hub-sitemap__btn ik-pixel-hub-sitemap__btn--link" href="#">follow</a>
+    </div>
+    <div class="ik-pixel-hub-sitemap__clap">
+      <button type="button" class="ik-pixel-hub-sitemap__btn" data-clap>&#128079; clap</button>
+      <span data-clap-count aria-live="polite">0 claps</span>
+    </div>
+    <p class="ik-pixel-hub-sitemap__fine">made by hand, no cookies, lots of snacks. &copy; 2026 Pip Lanternfield</p>
+  </footer>
+</div>
+<!-- ik:end -->
+</main>
+<script src="script.js"></script>
+</body>
+</html>

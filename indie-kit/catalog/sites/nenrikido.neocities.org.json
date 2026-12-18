@@ -1,0 +1,100 @@
+{
+ "site": "nenrikido.neocities.org",
+ "url": "https://nenrikido.neocities.org",
+ "title": "Nenrikido",
+ "fetched": [
+  "https://nenrikido.neocities.org/"
+ ],
+ "summary": "Desktop-OS-styled personal hub with themes, widgets and a long changelog. Cute, maximal and tidy.",
+ "aesthetics": [
+  "desktop",
+  "kawaii"
+ ],
+ "palette": [],
+ "fonts": [],
+ "layout": "Ten-link nav, then card sections draggable by header, plus a Start menu window and taskbar.",
+ "elements": [
+  {
+   "pattern": "start-menu",
+   "category": "windows",
+   "where": "https://nenrikido.neocities.org/",
+   "desc": "START button and panel with close, icon, site name, sitemap link, system info (OS Nenrikido 1.8, Host Neocities).",
+   "standout": true
+  },
+  {
+   "pattern": "theme-switcher",
+   "category": "widgets",
+   "where": "https://nenrikido.neocities.org/",
+   "desc": "Five emoji buttons switch the whole theme, with matching theme poll.",
+   "standout": true
+  },
+  {
+   "pattern": "window-draggable",
+   "category": "windows",
+   "where": "https://nenrikido.neocities.org/",
+   "desc": "Drag cards by their header to move them.",
+   "standout": true
+  },
+  {
+   "pattern": "player-playlist",
+   "category": "audio",
+   "where": "https://nenrikido.neocities.org/",
+   "desc": "Music player with play control and PLAYLIST.",
+   "standout": false
+  },
+  {
+   "pattern": "virtual-pet",
+   "category": "toys",
+   "where": "https://nenrikido.neocities.org/",
+   "desc": "Clickable tamagotchi link and embedded Gifypet named Aurelia.",
+   "standout": false
+  },
+  {
+   "pattern": "moon-phase",
+   "category": "widgets",
+   "where": "https://nenrikido.neocities.org/",
+   "desc": "Lunar section: the moon today.",
+   "standout": false
+  },
+  {
+   "pattern": "changelog-update-log",
+   "category": "content",
+   "where": "https://nenrikido.neocities.org/",
+   "desc": "Long reverse-chronological updates from 2023 to 2026.",
+   "standout": false
+  },
+  {
+   "pattern": "todo-list",
+   "category": "widgets",
+   "where": "https://nenrikido.neocities.org/",
+   "desc": "Struck-through and open items, each with a new gif.",
+   "standout": false
+  },
+  {
+   "pattern": "guestbook-classic",
+   "category": "social",
+   "where": "https://nenrikido.neocities.org/",
+   "desc": "Embedded external guestbook.",
+   "standout": false
+  },
+  {
+   "pattern": "blog-post-list",
+   "category": "content",
+   "where": "https://nenrikido.neocities.org/",
+   "desc": "Three recent posts with descriptions.",
+   "standout": false
+  },
+  {
+   "pattern": "poll-vote-widget",
+   "category": "social",
+   "where": "https://nenrikido.neocities.org/",
+   "desc": "Theme poll voting with theme emojis.",
+   "standout": false
+  }
+ ],
+ "third_party": [
+  "Gifypet",
+  "Tamanotchi"
+ ],
+ "notable": "Whole site is a drag-and-drop desktop with OS-style system-info."
+}

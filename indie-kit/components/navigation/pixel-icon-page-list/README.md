@@ -13,7 +13,7 @@ Ours is an original rebuild of the idea, with our own icons, names and copy.
 - `.ik-pixel-icon-page-list` - root and tokens
 - `__nav`, `__title`, `__list` - the framed panel, its heading and the scrolling list
 - `__list a` - one row; the script puts a `__icon` SVG in front of the label (pixels use `__px-o`, `__px-w`, `__px-a`, `__px-b`)
-- `__card`, `__stamp`, `__here`, `__blurb`, `__hint` - the tilted postcard
+- `__card`, `__big`, `__stamp`, `__here`, `__blurb`, `__hint` - the tilted postcard; the script draws the current room's icon large inside `__big`
 
 ## Customise
 | Token | Controls |

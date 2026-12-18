@@ -1,0 +1,52 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Follow: RSS and view source - indie-kit</title>
+<link rel="stylesheet" href="style.css">
+</head>
+<body class="ik-demo">
+<main class="ik-demo__stage">
+<!-- ik:start -->
+<section class="ik-follow-rss-view-source" aria-labelledby="ik-follow-rss-view-source-h">
+  <header class="ik-follow-rss-view-source__head">
+    <h2 class="ik-follow-rss-view-source__title" id="ik-follow-rss-view-source-h">follow along</h2>
+    <p class="ik-follow-rss-view-source__sub">new things land here first. no algorithm, only a feed.</p>
+  </header>
+  <div class="ik-follow-rss-view-source__grid">
+    <div class="ik-follow-rss-view-source__feed">
+      <a class="ik-follow-rss-view-source__rss" href="#">
+        <svg class="ik-follow-rss-view-source__wave" viewBox="0 0 32 32" width="44" height="44" xmlns="http://www.w3.org/2000/svg" aria-hidden="true" focusable="false">
+          <circle cx="7" cy="25" r="3.5"/>
+          <path d="M4 14 A14 14 0 0 1 18 28" fill="none" stroke-width="4"/>
+          <path d="M4 5 A23 23 0 0 1 27 28" fill="none" stroke-width="4"/>
+        </svg>
+        <span><strong>subscribe</strong><small>rss / atom feed</small></span>
+      </a>
+      <p class="ik-follow-rss-view-source__addr"><code data-ik-feed>/notes/feed.xml</code>
+        <button type="button" class="ik-follow-rss-view-source__copy" data-ik-copy>copy</button></p>
+    </div>
+    <ul class="ik-follow-rss-view-source__socials">
+      <li><a href="#"><span aria-hidden="true">&#9834;</span> bandroll</a></li>
+      <li><a href="#"><span aria-hidden="true">&#10084;</span> heartpage</a></li>
+      <li><a href="#"><span aria-hidden="true">&#9993;</span> inkwell social</a></li>
+      <li><a href="#"><span aria-hidden="true">&#9728;</span> sunroom</a></li>
+    </ul>
+  </div>
+  <p class="ik-follow-rss-view-source__peek">
+    <button type="button" class="ik-follow-rss-view-source__source" data-ik-source aria-expanded="false" aria-controls="ik-follow-rss-view-source-code">view source?</button>
+    <span class="ik-follow-rss-view-source__status" data-ik-note>yes please, it is all hand-written.</span>
+  </p>
+  <pre class="ik-follow-rss-view-source__code" id="ik-follow-rss-view-source-code" hidden><code>&lt;!-- hi! you found it. --&gt;
+&lt;a class="rss" href="/notes/feed.xml"&gt;
+  subscribe
+&lt;/a&gt;
+&lt;!-- repo: github.com/you/your-site
+     bugs are features. fork away. --&gt;</code></pre>
+</section>
+<!-- ik:end -->
+</main>
+<script src="script.js"></script>
+</body>
+</html>

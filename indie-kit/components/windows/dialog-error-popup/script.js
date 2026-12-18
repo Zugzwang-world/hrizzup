@@ -40,7 +40,7 @@
       } catch (err) { /* sound is a bonus */ }
     };
 
-    const open = () => {
+    const open = (quiet) => {
       errors += 1;
       if (counter) counter.textContent = `Errors so far: ${errors}`;
       veil.hidden = false;
@@ -51,15 +51,16 @@
         void box.offsetWidth;
         box.style.animation = '';
       }
-      beep();
-      okBtn.focus();
+      if (quiet !== true) beep();
+      okBtn.focus({ preventScroll: true });
     };
     const close = () => {
       veil.hidden = true;
       trigger.focus();
     };
 
-    trigger.addEventListener('click', open);
+    trigger.addEventListener('click', () => open(false));
+    if (root.dataset.ikOpen === 'load') open(true);
     okBtn.addEventListener('click', close);
     if (detailsBtn && more) {
       detailsBtn.addEventListener('click', () => {

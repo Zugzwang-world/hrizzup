@@ -16,7 +16,7 @@
   --ik-wood-dark: #7a4a1e;
   --ik-accent: #ff4f9a;
   --ik-tab: #bfe3ff;
-  --ik-cover: 96px;
+  --ik-cover: 112px;
   width: min(100%, 860px); box-sizing: border-box; font-family: var(--ik-font); color: var(--ik-ink);
   background: linear-gradient(var(--ik-glass), #d7eeff); border: 2px solid var(--ik-glass-edge); border-radius: 18px;
   box-shadow: inset 0 2px 0 #fff, 0 10px 0 -2px #164a96, 0 12px 30px rgba(0,30,80,0.4); padding: clamp(14px, 3vw, 24px);
@@ -31,9 +31,15 @@
 }
 .ik-faves-platform-shelf__tab[aria-selected="true"] { background: linear-gradient(#ffd9ec, var(--ik-accent)); color: #fff; text-shadow: 0 1px 0 #8a0f50; }
 .ik-faves-platform-shelf__tab:focus-visible { outline: 3px solid var(--ik-ink); outline-offset: 2px; }
-.ik-faves-platform-shelf__shelf { background: #fff; border: 2px solid var(--ik-glass-edge); border-radius: 0 12px 12px 12px; padding: 14px; min-height: 380px; box-sizing: border-box; box-shadow: inset 0 0 20px rgba(60,140,220,0.18); }
+.ik-faves-platform-shelf__shelf { background: #fff; border: 2px solid var(--ik-glass-edge); border-radius: 0 12px 12px 12px; padding: 14px; min-height: 270px; box-sizing: border-box; box-shadow: inset 0 0 20px rgba(60,140,220,0.18); }
 .ik-faves-platform-shelf__panel[hidden] { display: none; }
 .ik-faves-platform-shelf__panel:focus-visible { outline: 3px solid var(--ik-accent); outline-offset: 3px; }
+.ik-faves-platform-shelf__groups { display: grid; grid-template-columns: repeat(auto-fit, minmax(min(100%, 220px), 1fr)); gap: 10px 16px; }
+.ik-faves-platform-shelf__group { --ik-cover-scale: 0.64; min-width: 0; }
+.ik-faves-platform-shelf__group .ik-faves-platform-shelf__item { width: calc(var(--ik-cover) * var(--ik-cover-scale)); }
+.ik-faves-platform-shelf__group .ik-faves-platform-shelf__cover { width: calc(var(--ik-cover) * var(--ik-cover-scale)); height: calc(var(--ik-cover) * var(--ik-cover-scale) * 1.25); }
+.ik-faves-platform-shelf__group .ik-faves-platform-shelf__row { gap: 10px; justify-content: flex-start; }
+.ik-faves-platform-shelf__panel > .ik-faves-platform-shelf__row { justify-content: center; }
 .ik-faves-platform-shelf__plat { margin: 10px 0 6px; font: bold 13px var(--ik-font); text-transform: uppercase; letter-spacing: 0.12em; color: #fff; background: linear-gradient(#4aa0ee, #1d62b8); display: inline-block; padding: 3px 12px; border-radius: 10px; }
 .ik-faves-platform-shelf__plat:first-child { margin-top: 0; }
 .ik-faves-platform-shelf__row { list-style: none; margin: 0 0 4px; padding: 6px 4px 12px; display: flex; flex-wrap: wrap; gap: 14px 14px; background: linear-gradient(transparent calc(100% - 10px), var(--ik-wood) calc(100% - 10px) calc(100% - 4px), var(--ik-wood-dark) calc(100% - 4px)); }

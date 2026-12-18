@@ -1,0 +1,55 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Hover glow bloom - indie-kit</title>
+<link rel="stylesheet" href="style.css">
+</head>
+<body class="ik-demo">
+<main class="ik-demo__stage">
+<div class="ik-demo__sheet">
+  <header class="ik-demo__head">
+    <div>
+      <p class="ik-demo__kicker">&gt; run bloom.exe --specimen 04_</p>
+      <h1 class="ik-demo__title">GLOW BLOOM</h1>
+    </div>
+    <button class="ik-demo__btn ik-demo__hold" type="button" aria-pressed="false">[ hold bloom ]</button>
+  </header>
+  <p class="ik-demo__note">Everything is dim until you point at it. Then the light spills out and the colour drifts.</p>
+  <!-- ik:start -->
+  <div class="ik-demo__grid">
+    <figure class="ik-demo__cell">
+      <figcaption>sticker / --cyan</figcaption>
+      <div class="ik-hover-glow-bloom ik-hover-glow-bloom--cyan" tabindex="0">
+        <svg viewBox="0 0 100 120" width="96" height="116" xmlns="http://www.w3.org/2000/svg" role="img" aria-label="Lightning bolt">
+          <path d="M58 6 L16 68 L44 68 L36 114 L84 46 L54 46Z" fill="#12202b" stroke="#35e9ff" stroke-width="6" stroke-linejoin="round"/>
+        </svg>
+      </div>
+    </figure>
+    <figure class="ik-demo__cell">
+      <figcaption>heading / --magenta</figcaption>
+      <h2 class="ik-hover-glow-bloom ik-hover-glow-bloom--magenta ik-demo__sign" tabindex="0">OPEN 24/7</h2>
+    </figure>
+    <figure class="ik-demo__cell">
+      <figcaption>button / --lime</figcaption>
+      <a href="#" class="ik-hover-glow-bloom ik-hover-glow-bloom--lime ik-demo__cta">&gt; enter the arcade</a>
+    </figure>
+    <figure class="ik-demo__cell">
+      <figcaption>picture / default</figcaption>
+      <div class="ik-hover-glow-bloom ik-demo__planet" tabindex="0">
+        <svg viewBox="0 0 140 100" width="140" height="100" xmlns="http://www.w3.org/2000/svg" role="img" aria-label="A ringed planet">
+          <circle cx="70" cy="50" r="30" fill="#2a1a4a" stroke="#ffb02e" stroke-width="3"/>
+          <path d="M40 44 Q70 56 100 40" fill="none" stroke="#ffb02e" stroke-width="3"/>
+          <ellipse cx="70" cy="52" rx="60" ry="12" fill="none" stroke="#ffb02e" stroke-width="3" transform="rotate(-14 70 52)"/>
+          <circle cx="16" cy="14" r="2" fill="#ffb02e"/><circle cx="124" cy="18" r="1.6" fill="#ffb02e"/><circle cx="110" cy="86" r="2" fill="#ffb02e"/>
+        </svg>
+      </div>
+    </figure>
+  </div>
+  <!-- ik:end -->
+</div>
+</main>
+<script src="script.js"></script>
+</body>
+</html>

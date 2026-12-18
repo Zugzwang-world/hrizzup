@@ -1,0 +1,127 @@
+.ik-demo { margin: 0; }
+.ik-demo__stage {
+  min-height: 100vh; box-sizing: border-box; padding: clamp(4px, 2vw, 16px);
+  background-color: #0a0a60;
+  background-image: linear-gradient(45deg, #1a1aa0 25%, transparent 25% 75%, #1a1aa0 75%), linear-gradient(45deg, #1a1aa0 25%, transparent 25% 75%, #1a1aa0 75%);
+  background-size: 28px 28px; background-position: 0 0, 14px 14px;
+}
+
+.ik-nostalgia-portal-link-stack {
+  --ik-bg: #ffffcc;
+  --ik-surface: #ffffff;
+  --ik-text: #101040;
+  --ik-accent: #ff2d95;
+  --ik-accent-2: #00b7c8;
+  --ik-border: #0000aa;
+  --ik-banner: #ffd800;
+  --ik-font-head: "Comic Sans MS", "Comic Neue", "Chalkboard SE", cursive;
+  --ik-font-body: "Trebuchet MS", sans-serif;
+  max-width: 880px; margin: 0 auto; box-sizing: border-box;
+  background: var(--ik-bg); color: var(--ik-text); font: 14px/1.45 var(--ik-font-body);
+  border: 4px ridge #ffd800;
+}
+.ik-nostalgia-portal-link-stack * { box-sizing: border-box; }
+.ik-nostalgia-portal-link-stack a { color: #0000cc; }
+.ik-nostalgia-portal-link-stack a:hover { color: var(--ik-accent); }
+.ik-nostalgia-portal-link-stack a:focus-visible, .ik-nostalgia-portal-link-stack button:focus-visible,
+.ik-nostalgia-portal-link-stack select:focus-visible, .ik-nostalgia-portal-link-stack input:focus-visible { outline: 3px solid var(--ik-accent); outline-offset: 1px; }
+
+.ik-nostalgia-portal-link-stack__banner { text-align: center; padding: 12px 8px 0; background: linear-gradient(#5b2bd6, #2a0f8a 80%); border-bottom: 4px solid var(--ik-banner); }
+.ik-nostalgia-portal-link-stack__title { margin: 0; font: 900 clamp(34px, 9vw, 64px)/1 Impact, "Arial Narrow Bold", sans-serif; letter-spacing: 0.03em; }
+.ik-nostalgia-portal-link-stack__title span:first-child { color: var(--ik-banner); text-shadow: 3px 3px 0 var(--ik-accent); }
+.ik-nostalgia-portal-link-stack__title span:nth-child(2) { color: #7ffcff; text-shadow: 3px 3px 0 #0000aa; }
+.ik-nostalgia-portal-link-stack__title small { font: 700 0.3em var(--ik-font-head); color: #fff; }
+.ik-nostalgia-portal-link-stack__tag { margin: 4px 0 10px; color: #f0e8ff; font: italic 13px var(--ik-font-head); }
+.ik-nostalgia-portal-link-stack__nav { display: flex; flex-wrap: wrap; justify-content: center; gap: 4px; padding-bottom: 8px; }
+.ik-nostalgia-portal-link-stack__nav a { padding: 3px 14px; font: 700 13px var(--ik-font-head); color: #101040; text-decoration: none; background: linear-gradient(#fff, #ffe56b); border: 2px outset #fff2a0; }
+.ik-nostalgia-portal-link-stack__nav a:hover { background: var(--ik-accent); color: #fff; }
+.ik-nostalgia-portal-link-stack__nav a[aria-current="page"] { background: var(--ik-accent-2); color: #002; border-style: inset; }
+
+.ik-nostalgia-portal-link-stack__y2k { margin: 8px 10px; padding: 6px 10px; background: #ffef7a; border: 2px dashed #cc0000; text-align: center; font-weight: 700; color: #600; }
+.ik-nostalgia-portal-link-stack__y2k b { color: #cc0000; }
+.ik-nostalgia-portal-link-stack__y2k-small { font-weight: 400; font-size: 11px; color: #5b3a00; }
+
+.ik-nostalgia-portal-link-stack__h { margin: 0 0 6px; padding: 2px 8px; background: var(--ik-border); color: #fff; font: 700 13px var(--ik-font-head); letter-spacing: 0.04em; }
+
+.ik-nostalgia-portal-link-stack__pickers { display: grid; grid-template-columns: 1fr 1fr; gap: 8px; margin: 0 10px 8px; }
+.ik-nostalgia-portal-link-stack__picker { background: var(--ik-surface); border: 2px solid var(--ik-border); padding-bottom: 8px; text-align: center; }
+.ik-nostalgia-portal-link-stack__result { margin: 8px 6px; min-height: 2.8em; font: 700 15px var(--ik-font-head); color: var(--ik-accent); }
+.ik-nostalgia-portal-link-stack__go, .ik-nostalgia-portal-link-stack__turn, .ik-nostalgia-portal-link-stack__jump {
+  font: 700 13px var(--ik-font-head); padding: 4px 14px; color: #101040; background: linear-gradient(#fff, #9fe6ff); border: 2px outset #cfeeff; cursor: pointer; }
+.ik-nostalgia-portal-link-stack__go:active, .ik-nostalgia-portal-link-stack__turn:active, .ik-nostalgia-portal-link-stack__jump:active { border-style: inset; }
+.ik-nostalgia-portal-link-stack__excl { margin: 8px 8px 0; border: 1px dotted var(--ik-border); display: flex; flex-wrap: wrap; justify-content: center; gap: 2px 10px; font-size: 12px; }
+.ik-nostalgia-portal-link-stack__skip { grid-column: 1 / -1; font-size: 12px; }
+
+.ik-nostalgia-portal-link-stack__grid { display: grid; grid-template-columns: 1.4fr 1fr; gap: 10px; margin: 0 10px 10px; }
+.ik-nostalgia-portal-link-stack__directory, .ik-nostalgia-portal-link-stack__side > section, .ik-nostalgia-portal-link-stack__updates { background: var(--ik-surface); border: 2px solid var(--ik-border); padding-bottom: 8px; }
+.ik-nostalgia-portal-link-stack__side { display: grid; gap: 10px; align-content: start; }
+.ik-nostalgia-portal-link-stack__links { list-style: none; margin: 0 0 8px; padding: 0 10px; }
+.ik-nostalgia-portal-link-stack__links li { display: flex; align-items: center; gap: 8px; padding: 3px 0; border-bottom: 1px dotted #b8b8e8; }
+.ik-nostalgia-portal-link-stack__links em { color: var(--ik-accent); font-weight: 700; }
+.ik-nostalgia-portal-link-stack__links--flat li::before { content: "\25B6"; color: var(--ik-accent-2); font-size: 10px; }
+.ik-nostalgia-portal-link-stack__thumb { flex: none; width: 34px; height: 26px; border: 1px solid #000; image-rendering: pixelated; }
+.ik-nostalgia-portal-link-stack__thumb--1 { background: conic-gradient(#ff2d95 0 25%, #ffd800 0 50%, #00b7c8 0 75%, #7a3df0 0) center / 10px 10px; }
+.ik-nostalgia-portal-link-stack__thumb--2 { background: linear-gradient(#59e0ff 0 50%, #43b04a 50%); }
+.ik-nostalgia-portal-link-stack__thumb--3 { background: repeating-linear-gradient(90deg, #ff6b3d 0 5px, #1a1a40 5px 10px); }
+.ik-nostalgia-portal-link-stack__thumb--4 { background: radial-gradient(circle at 50% 50%, #ff2d95 0 7px, #ffe56b 8px); }
+.ik-nostalgia-portal-link-stack__thumb--5 { background: linear-gradient(90deg, #fff 0 33%, #ccc 0 66%, #fff 0); }
+.ik-nostalgia-portal-link-stack__thumb--6 { background: linear-gradient(#ffcf6b 0 60%, #3a8f3a 60%); box-shadow: inset 8px -6px 0 -2px #1a6a1a; }
+
+.ik-nostalgia-portal-link-stack__machine { position: relative; height: 130px; margin: 4px auto; width: 120px; }
+.ik-nostalgia-portal-link-stack__globe { position: absolute; inset: 0 0 34px; border: 3px solid #333; border-radius: 50% 50% 8px 8px; background: radial-gradient(circle at 35% 30%, #fff9, #bfe9ff55 60%, #8fd0ee66); overflow: hidden; }
+.ik-nostalgia-portal-link-stack__globe i { position: absolute; width: 26px; height: 26px; border-radius: 50%; border: 2px solid #222; animation: ik-nostalgia-portal-link-stack-jig 3s ease-in-out infinite; }
+.ik-nostalgia-portal-link-stack__globe i:nth-child(1) { left: 8px; bottom: 4px; background: #ff2d95; }
+.ik-nostalgia-portal-link-stack__globe i:nth-child(2) { left: 36px; bottom: 6px; background: #ffd800; animation-delay: -0.6s; }
+.ik-nostalgia-portal-link-stack__globe i:nth-child(3) { left: 62px; bottom: 3px; background: #00b7c8; animation-delay: -1.2s; }
+.ik-nostalgia-portal-link-stack__globe i:nth-child(4) { left: 22px; bottom: 28px; background: #7a3df0; animation-delay: -1.8s; }
+.ik-nostalgia-portal-link-stack__globe i:nth-child(5) { left: 50px; bottom: 30px; background: #43b04a; animation-delay: -2.4s; }
+.ik-nostalgia-portal-link-stack__chute { position: absolute; left: 0; right: 0; bottom: 0; height: 34px; background: #cc2244; border: 3px solid #333; border-radius: 4px; display: flex; justify-content: center; align-items: center; }
+.ik-nostalgia-portal-link-stack__chute::before { content: ""; position: absolute; inset: 6px 30px; background: #1a0508; border-radius: 3px; }
+.ik-nostalgia-portal-link-stack__capsule { position: relative; width: 24px; height: 24px; border-radius: 50%; border: 2px solid #222; background: linear-gradient(#ff2d95 0 50%, #fff 50%); animation: ik-nostalgia-portal-link-stack-drop 0.6s ease-in; }
+.ik-nostalgia-portal-link-stack__turn { display: block; margin: 6px auto 0; }
+.ik-nostalgia-portal-link-stack__prize-text { margin: 6px 8px 0; text-align: center; font: 700 13px var(--ik-font-head); min-height: 3.2em; }
+.ik-nostalgia-portal-link-stack__sound { display: block; text-align: center; font-size: 12px; }
+
+.ik-nostalgia-portal-link-stack__badge-row { display: flex; flex-wrap: wrap; justify-content: center; gap: 6px; padding: 0 6px; }
+.ik-nostalgia-portal-link-stack__badge { width: 88px; height: 31px; padding: 0; font: 900 9px/1.05 var(--ik-font-head); color: #fff; cursor: pointer; border: 2px outset #fff; }
+.ik-nostalgia-portal-link-stack__badge--a { background: linear-gradient(#ff2d95, #a00a5a); }
+.ik-nostalgia-portal-link-stack__badge--b { background: linear-gradient(#2fa0ff, #0a4aa0); }
+.ik-nostalgia-portal-link-stack__badge--c { background: linear-gradient(#43b04a, #1a6a1a); }
+.ik-nostalgia-portal-link-stack__badge--d { background: linear-gradient(#222, #000); color: #7ffcff; border-color: #7ffcff; }
+.ik-nostalgia-portal-link-stack__copied { margin: 6px 8px 0; text-align: center; font-size: 12px; min-height: 1.4em; }
+
+.ik-nostalgia-portal-link-stack__counter { text-align: center; padding: 6px 0 8px; background: #000 !important; color: #7ffcff; font: 12px var(--ik-font-head); }
+.ik-nostalgia-portal-link-stack__counter p { margin: 0; }
+.ik-nostalgia-portal-link-stack__led { display: flex; justify-content: center; gap: 3px; margin-top: 4px !important; }
+.ik-nostalgia-portal-link-stack__led span { width: 22px; padding: 2px 0; background: #1a0000; color: #ff3030; font: 700 22px/1 "Courier New", Courier, monospace; text-shadow: 0 0 6px #ff3030; border: 1px solid #500; }
+
+.ik-nostalgia-portal-link-stack__updates { margin: 0 10px 10px; }
+.ik-nostalgia-portal-link-stack__loading { display: flex; align-items: center; gap: 10px; padding: 8px 12px; font: 700 13px var(--ik-font-head); }
+.ik-nostalgia-portal-link-stack__lamp { position: relative; width: 24px; height: 44px; border: 2px solid #222; border-radius: 10px 10px 4px 4px; background: #5b1a8a; overflow: hidden; }
+.ik-nostalgia-portal-link-stack__lamp i { position: absolute; left: 4px; width: 12px; height: 12px; border-radius: 50%; background: #ff7a3d; animation: ik-nostalgia-portal-link-stack-lava 3.4s ease-in-out infinite; }
+.ik-nostalgia-portal-link-stack__lamp i:nth-child(2) { left: 8px; width: 9px; height: 9px; animation-delay: -1.2s; }
+.ik-nostalgia-portal-link-stack__lamp i:nth-child(3) { left: 2px; width: 8px; height: 8px; animation-delay: -2.2s; }
+.ik-nostalgia-portal-link-stack__loaded { display: grid; grid-template-columns: 1.4fr 1fr; gap: 10px; padding: 0 10px; }
+.ik-nostalgia-portal-link-stack__loaded[hidden], .ik-nostalgia-portal-link-stack__loading[hidden], .ik-nostalgia-portal-link-stack__capsule[hidden] { display: none; }
+.ik-nostalgia-portal-link-stack__loglist { list-style: none; margin: 0; padding: 0; }
+.ik-nostalgia-portal-link-stack__loglist li { margin-bottom: 4px; }
+.ik-nostalgia-portal-link-stack__loglist b { color: var(--ik-accent); font-family: var(--ik-font-head); margin-right: 4px; }
+.ik-nostalgia-portal-link-stack__todo { border-collapse: collapse; font-size: 12px; background: #ffffcc; border: 1px solid var(--ik-border); }
+.ik-nostalgia-portal-link-stack__todo caption { font: 700 12px var(--ik-font-head); text-align: left; }
+.ik-nostalgia-portal-link-stack__todo td { padding: 1px 6px; border-top: 1px dotted #aaa; }
+
+.ik-nostalgia-portal-link-stack__footer { text-align: center; padding: 8px 10px 12px; background: #e0e0ff; border-top: 3px double var(--ik-border); font-size: 13px; }
+.ik-nostalgia-portal-link-stack__select { font: inherit; padding: 2px; }
+.ik-nostalgia-portal-link-stack__jump-note { display: block; min-height: 1.3em; font-size: 12px; color: #600; }
+.ik-nostalgia-portal-link-stack__fine { margin: 4px 0 0; font-size: 11px; }
+
+@keyframes ik-nostalgia-portal-link-stack-jig { 0%, 100% { transform: translate(0, 0); } 50% { transform: translate(6px, -10px); } }
+@keyframes ik-nostalgia-portal-link-stack-drop { from { transform: translateY(-50px); opacity: 0; } to { transform: none; opacity: 1; } }
+@keyframes ik-nostalgia-portal-link-stack-lava { 0% { bottom: -14px; } 50% { bottom: 30px; } 100% { bottom: -14px; } }
+@media (prefers-reduced-motion: reduce) {
+  .ik-nostalgia-portal-link-stack__globe i, .ik-nostalgia-portal-link-stack__capsule, .ik-nostalgia-portal-link-stack__lamp i { animation: none; }
+  .ik-nostalgia-portal-link-stack__lamp i { bottom: 10px; }
+}
+@media (max-width: 640px) {
+  .ik-nostalgia-portal-link-stack__pickers, .ik-nostalgia-portal-link-stack__grid, .ik-nostalgia-portal-link-stack__loaded { grid-template-columns: 1fr; }
+}

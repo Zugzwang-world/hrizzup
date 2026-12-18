@@ -20,6 +20,8 @@ Instead of a settings page, three tiny icons sit in the site header. The traffic
 | `--ik-accent`, `--ik-accent-2` | heading and brand |
 | `--ik-plate`, `--ik-plate-dark` | toolbar |
 | `--ik-glass` | monitor icon screen |
+| `--ik-label` | jar label paper |
+| `--ik-lid-shade` | ridges on the jar lids |
 | `--ik-font`, `--ik-classic-font` | fancy and classic fonts |
 | `--ik-press-time` | colour fade |
 

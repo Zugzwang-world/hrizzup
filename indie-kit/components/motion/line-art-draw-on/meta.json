@@ -1,0 +1,24 @@
+{
+  "id": "motion/line-art-draw-on",
+  "name": "Line art draw-on",
+  "category": "motion",
+  "pattern": "line-art-draw-on",
+  "summary": "SVG line drawings that draw themselves stroke by stroke, in the order you number them, for sketches, underlines and hand-drawn frames.",
+  "tags": ["svg", "stroke", "draw", "line-art", "underline", "sketch", "one-shot"],
+  "aesthetics": ["handmade", "stationery", "minimal"],
+  "provenance": "common-pattern",
+  "sources": [],
+  "tokens": {
+    "--ik-duration": "time to draw one stroke",
+    "--ik-delay": "wait before the first stroke",
+    "--ik-ease": "easing of each stroke",
+    "--ik-stagger": "gap between one stroke starting and the next",
+    "--ik-stroke": "line colour",
+    "--ik-weight": "line thickness"
+  },
+  "slots": ["the SVG drawing: each path needs pathLength=\"1\" and an --ik-i order number"],
+  "js": true,
+  "motion": "css",
+  "a11y": "Drawings are ordinary SVG with a label, or aria-hidden when decorative; with reduced motion the lines fade in together instead of drawing.",
+  "seen_on": []
+}

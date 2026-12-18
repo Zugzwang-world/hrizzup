@@ -1,0 +1,80 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Dual random pickers - indie-kit</title>
+<link rel="stylesheet" href="style.css">
+</head>
+<body class="ik-demo">
+<main class="ik-demo__stage">
+<!-- ik:start -->
+<section class="ik-dual-random-pickers" aria-labelledby="ik-drp-title">
+  <h2 class="ik-dual-random-pickers__title" id="ik-drp-title">The Boredom Rack <small>model BR-2, two decks, no refunds</small></h2>
+  <div class="ik-dual-random-pickers__rack">
+
+    <article class="ik-dual-random-pickers__deck" data-ik-deck data-ik-verb="Play it">
+      <h3 class="ik-dual-random-pickers__name">Random game <i aria-hidden="true"></i></h3>
+      <div class="ik-dual-random-pickers__lcd" aria-hidden="true" data-ik-screen>- - - - -</div>
+      <p class="ik-dual-random-pickers__result" aria-live="polite" data-ik-result>Nothing picked yet.</p>
+      <a class="ik-dual-random-pickers__go" href="#" data-ik-go hidden>Play it &rarr;</a>
+      <div class="ik-dual-random-pickers__row">
+        <button class="ik-dual-random-pickers__pick" type="button" data-ik-pick>Pick one</button>
+        <label class="ik-dual-random-pickers__check"><input type="checkbox" data-ik-skip> skip the animation</label>
+      </div>
+      <fieldset class="ik-dual-random-pickers__leave">
+        <legend>leave out</legend>
+        <label><input type="checkbox" data-ik-exclude="scary"> scary</label>
+        <label><input type="checkbox" data-ik-exclude="long"> long</label>
+        <label><input type="checkbox" data-ik-exclude="loud"> loud</label>
+        <label><input type="checkbox" data-ik-exclude="hard"> hard</label>
+      </fieldset>
+      <p class="ik-dual-random-pickers__count" data-ik-count>8 in the pool</p>
+      <ul hidden data-ik-pool>
+        <li data-tags="long">Gloam Harbour Tycoon</li>
+        <li data-tags="hard loud">Pogo Panic Deluxe</li>
+        <li data-tags="scary long">The Hallway Gets Longer</li>
+        <li data-tags="">Sock Sorter 3000</li>
+        <li data-tags="hard">Tiny Tide Pool Puzzle</li>
+        <li data-tags="loud">Kazoo Kart Racing</li>
+        <li data-tags="scary hard">Basement Bakery</li>
+        <li data-tags="long loud">Moth Orchestra</li>
+      </ul>
+    </article>
+
+    <article class="ik-dual-random-pickers__deck" data-ik-deck data-ik-verb="Watch it">
+      <h3 class="ik-dual-random-pickers__name">Random video <i aria-hidden="true"></i></h3>
+      <div class="ik-dual-random-pickers__lcd" aria-hidden="true" data-ik-screen>- - - - -</div>
+      <p class="ik-dual-random-pickers__result" aria-live="polite" data-ik-result>Nothing picked yet.</p>
+      <a class="ik-dual-random-pickers__go" href="#" data-ik-go hidden>Watch it &rarr;</a>
+      <div class="ik-dual-random-pickers__row">
+        <button class="ik-dual-random-pickers__pick" type="button" data-ik-pick>Pick one</button>
+        <label class="ik-dual-random-pickers__check"><input type="checkbox" data-ik-skip> skip the animation</label>
+      </div>
+      <fieldset class="ik-dual-random-pickers__leave">
+        <legend>leave out</legend>
+        <label><input type="checkbox" data-ik-exclude="music"> music</label>
+        <label><input type="checkbox" data-ik-exclude="cats"> cats</label>
+        <label><input type="checkbox" data-ik-exclude="talky"> talky</label>
+        <label><input type="checkbox" data-ik-exclude="old"> old</label>
+      </fieldset>
+      <p class="ik-dual-random-pickers__count" data-ik-count>8 in the pool</p>
+      <ul hidden data-ik-pool>
+        <li data-tags="cats">Cat Versus Printer, Round Nine</li>
+        <li data-tags="music old">Basement Show, Spring Tour</li>
+        <li data-tags="talky">How I Fixed My Toaster (Mostly)</li>
+        <li data-tags="">Eleven Minutes of Rain on a Bus</li>
+        <li data-tags="old talky">Webmaster Meetup, Grainy Edition</li>
+        <li data-tags="music">Kitchen Synth Jam No. 4</li>
+        <li data-tags="cats music">Piano Cat Plays Itself</li>
+        <li data-tags="talky old">Dial-up Memories Panel</li>
+      </ul>
+    </article>
+
+  </div>
+</section>
+<!-- ik:end -->
+</main>
+<script src="script.js"></script>
+</body>
+</html>

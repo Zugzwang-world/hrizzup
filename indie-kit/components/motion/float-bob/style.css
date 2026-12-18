@@ -1,0 +1,79 @@
+/* Demo backdrop: a pastel sky with cotton clouds. */
+.ik-demo { margin: 0; }
+.ik-demo__stage {
+  min-height: 100vh;
+  box-sizing: border-box;
+  padding: 22px;
+  display: flex;
+  flex-direction: column;
+  gap: 16px;
+  font-family: "Trebuchet MS", sans-serif;
+  color: #4a3b66;
+  background:
+    radial-gradient(ellipse 120px 40px at 12% 82%, #fff 60%, transparent 62%),
+    radial-gradient(ellipse 180px 50px at 84% 90%, #fff 60%, transparent 62%),
+    radial-gradient(ellipse 100px 30px at 70% 12%, #ffffffcc 60%, transparent 62%),
+    linear-gradient(#aee3ff, #ffe6f2);
+}
+.ik-demo__head { display: flex; align-items: center; justify-content: space-between; gap: 12px; flex-wrap: wrap; }
+.ik-demo__title { margin: 0; font-size: clamp(22px, 4vw, 34px); color: #5b3f8c; text-shadow: 2px 2px 0 #fff; }
+.ik-demo__btn {
+  font: inherit; font-weight: bold; color: #4a3b66; background: #fff; cursor: pointer;
+  border: 3px dotted #ff8fb6; border-radius: 999px; padding: 6px 16px;
+}
+.ik-demo__btn:focus-visible, .ik-demo__cta:focus-visible { outline: 3px solid #5b3f8c; outline-offset: 3px; }
+.ik-demo__grid {
+  flex: 1; display: grid; grid-template-columns: repeat(auto-fit, minmax(min(100%, 300px), 1fr)); gap: 16px;
+}
+.ik-demo__card {
+  margin: 0; display: flex; flex-direction: column; min-height: 200px;
+  background: #ffffffd9; border: 3px dashed #ff8fb6; border-radius: 22px;
+}
+.ik-demo__specimen { flex: 1; display: grid; place-items: center; padding: 18px; }
+.ik-demo__label {
+  text-align: center; padding: 6px; font-size: 13px; letter-spacing: 0.15em; text-transform: uppercase;
+  color: #6a4fa0; border-top: 2px dotted #ffb6d0;
+}
+.ik-demo__art { width: clamp(90px, 20vw, 150px); height: auto; }
+.ik-demo__heading { margin: 0; font-size: clamp(26px, 5vw, 42px); color: #e0457b; text-shadow: 3px 3px 0 #ffd3e4; }
+.ik-demo__cta {
+  font: inherit; font-weight: bold; font-size: 18px; color: #fff; background: #ff6fa3; cursor: pointer;
+  border: 3px solid #fff; border-radius: 999px; padding: 12px 22px; box-shadow: 0 0 0 3px #ff6fa3, 0 6px 0 3px #c9406f;
+}
+.ik-demo__photo {
+  position: relative; width: clamp(120px, 24vw, 170px); aspect-ratio: 1 / 1.1; background: #fff;
+  padding: 10px 10px 34px; box-sizing: border-box; box-shadow: 0 3px 0 #d7c3e8; overflow: hidden;
+}
+.ik-demo__photo::before { content: ""; position: absolute; inset: 10px 10px 34px; background: linear-gradient(#8fd3ff, #d7f2ff); }
+.ik-demo__sun { position: absolute; left: 24px; top: 24px; width: 28px; height: 28px; border-radius: 50%; background: #ffd24a; }
+.ik-demo__hill { position: absolute; left: 10px; right: 10px; bottom: 34px; height: 34px; background: #8fd08a; border-radius: 60% 60% 0 0; }
+.ik-demo__house { position: absolute; left: 56%; bottom: 44px; width: 28px; height: 22px; background: #ff9db8; }
+.ik-demo__house::before {
+  content: ""; position: absolute; left: -4px; top: -12px; border: 18px solid transparent; border-top: 0; border-bottom: 13px solid #c9406f;
+  border-width: 0 18px 13px;
+}
+
+/* Component */
+.ik-float-bob {
+  --ik-duration: 3.4s;
+  --ik-delay: -0.7s;
+  --ik-ease: ease-in-out;
+  --ik-distance: 14px;
+  --ik-angle: 3deg;
+  display: inline-block;
+  animation:
+    ik-float-bob-rise var(--ik-duration) var(--ik-ease) calc(var(--ik-delay) * var(--ik-i, 0)) infinite,
+    ik-float-bob-tilt calc(var(--ik-duration) * 1.5) var(--ik-ease) calc(var(--ik-delay) * var(--ik-i, 0)) infinite;
+  animation-play-state: var(--ik-play, running);
+}
+@keyframes ik-float-bob-rise {
+  0%, 100% { translate: 0 0; }
+  50% { translate: 0 calc(var(--ik-distance) * -1); }
+}
+@keyframes ik-float-bob-tilt {
+  0%, 100% { rotate: calc(var(--ik-angle) * -1); }
+  50% { rotate: var(--ik-angle); }
+}
+@media (prefers-reduced-motion: reduce) {
+  .ik-float-bob { animation: none; }
+}

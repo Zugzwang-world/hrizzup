@@ -9,7 +9,7 @@
     shop: 'stickers, a zine, one lonely badge.',
     realms: 'invented countries with excellent weather.',
     poetry: 'short, damp, hopeful.',
-    photos: 'windows, mostly.',
+    photos: 'doorways, mostly.',
     terminal: 'type help. it will not.',
     inventor: 'half-built machines and their blueprints.',
     press: 'a single review, from a cat.'

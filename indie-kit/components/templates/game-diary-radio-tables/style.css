@@ -1,0 +1,104 @@
+/* Demo backdrop: starry carpet. */
+.ik-demo { margin: 0; }
+.ik-demo__stage {
+  min-height: 100vh; box-sizing: border-box; padding: clamp(6px, 2vw, 20px);
+  background-color: #2b2a6e;
+  background-image: radial-gradient(#f6e27a 1.2px, transparent 1.6px), radial-gradient(#9fd7ff 1px, transparent 1.4px);
+  background-size: 34px 34px, 52px 52px; background-position: 0 0, 17px 20px;
+}
+
+.ik-game-diary-radio-tables {
+  --ik-bg: #fff7dd;
+  --ik-surface: #ffffff;
+  --ik-text: #2a1f3d;
+  --ik-accent: #d9455f;
+  --ik-accent-2: #2e8f8a;
+  --ik-border: #4b3a7a;
+  --ik-heading-bg: #4b3a7a;
+  --ik-font-head: "Trebuchet MS", sans-serif;
+  --ik-font-body: Georgia, serif;
+  max-width: 860px; margin: 0 auto; box-sizing: border-box;
+  background: var(--ik-bg); color: var(--ik-text);
+  font: 15px/1.5 var(--ik-font-body);
+  border: 3px double var(--ik-border);
+  box-shadow: 6px 6px 0 #14123a;
+}
+.ik-game-diary-radio-tables * { box-sizing: border-box; }
+.ik-game-diary-radio-tables a { color: var(--ik-accent-2); font-weight: 700; }
+.ik-game-diary-radio-tables a:hover { color: var(--ik-accent); }
+.ik-game-diary-radio-tables a:focus-visible,
+.ik-game-diary-radio-tables button:focus-visible { outline: 2px dashed var(--ik-accent); outline-offset: 2px; }
+
+.ik-game-diary-radio-tables__header {
+  display: flex; flex-wrap: wrap; align-items: center; justify-content: space-between; gap: 10px;
+  padding: 12px 14px; background: linear-gradient(#5b46a8, #3a2c78); color: #fff;
+  border-bottom: 3px solid var(--ik-border);
+}
+.ik-game-diary-radio-tables__logo-title { display: block; font: 900 clamp(24px, 5vw, 36px)/1 Impact, "Arial Narrow Bold", sans-serif; letter-spacing: 0.04em; color: #ffe27a; text-shadow: 2px 2px 0 #d9455f, 4px 4px 0 #14123a; }
+.ik-game-diary-radio-tables__logo-sub { font: italic 13px var(--ik-font-body); color: #e5defa; }
+.ik-game-diary-radio-tables__radio { display: flex; align-items: center; gap: 8px; flex-wrap: wrap; background: #1a1540; border: 2px inset #8a7ad0; padding: 6px 10px; font: 12px var(--ik-font-head); }
+.ik-game-diary-radio-tables__lamp { padding: 1px 6px; background: #5a1626; color: #ffd0d8; border: 1px solid #ff8097; font-weight: 700; letter-spacing: 0.08em; }
+.ik-game-diary-radio-tables__lamp[data-state="live"] { background: #0d5a2a; color: #c9ffd9; border-color: #5df08b; }
+.ik-game-diary-radio-tables__play { font: 700 12px var(--ik-font-head); padding: 3px 10px; background: #e9e2ff; color: #2a1f3d; border: 2px outset #fff; cursor: pointer; }
+.ik-game-diary-radio-tables__play:active { border-style: inset; }
+.ik-game-diary-radio-tables__station { color: #e5defa; }
+
+.ik-game-diary-radio-tables__nav { display: flex; flex-wrap: wrap; justify-content: center; align-items: center; gap: 4px 12px; padding: 8px; background: #ffe8a8; border-bottom: 2px solid var(--ik-border); font-family: var(--ik-font-head); }
+.ik-game-diary-radio-tables__nav a[aria-current="page"] { color: var(--ik-accent); text-decoration: none; background: #fff; padding: 0 6px; border: 1px solid var(--ik-accent); }
+.ik-game-diary-radio-tables__star { color: var(--ik-accent); letter-spacing: 0.15em; }
+
+.ik-game-diary-radio-tables__buttons, .ik-game-diary-radio-tables__wall { display: flex; flex-wrap: wrap; justify-content: center; gap: 6px; padding: 10px; }
+.ik-game-diary-radio-tables__btn { width: 88px; height: 31px; display: flex; align-items: center; justify-content: center; text-align: center; font: 700 9px/1.05 var(--ik-font-head); text-transform: uppercase; text-decoration: none; border: 2px outset #fff; color: #fff; }
+.ik-game-diary-radio-tables a.ik-game-diary-radio-tables__btn { color: #fff; }
+.ik-game-diary-radio-tables__btn--a { background: linear-gradient(#e0536b, #9b2540); }
+.ik-game-diary-radio-tables__btn--b { background: linear-gradient(#3ba39d, #1b625e); }
+.ik-game-diary-radio-tables__btn--c { background: linear-gradient(#6a55c4, #3a2c78); }
+.ik-game-diary-radio-tables__btn--d { background: linear-gradient(#d28a1c, #8a5a08); }
+.ik-game-diary-radio-tables__btn--e { background: #fff; color: var(--ik-text) !important; border-color: var(--ik-border); }
+
+.ik-game-diary-radio-tables__cols { display: grid; grid-template-columns: 1fr 1fr; gap: 12px; padding: 0 12px 12px; }
+.ik-game-diary-radio-tables__featured, .ik-game-diary-radio-tables__updates, .ik-game-diary-radio-tables__log-section { background: var(--ik-surface); border: 2px solid var(--ik-border); padding: 0 0 8px; }
+.ik-game-diary-radio-tables__h { margin: 0 0 8px; padding: 3px 10px; background: var(--ik-heading-bg); color: #fff; font: 700 14px var(--ik-font-head); letter-spacing: 0.06em; text-transform: uppercase; }
+.ik-game-diary-radio-tables__carousel { display: flex; align-items: center; gap: 6px; padding: 0 8px; }
+.ik-game-diary-radio-tables__arrow { flex: none; width: 32px; height: 52px; font-size: 16px; background: #ffe27a; color: var(--ik-text); border: 2px outset #fff; cursor: pointer; }
+.ik-game-diary-radio-tables__arrow:active { border-style: inset; }
+.ik-game-diary-radio-tables__slide { flex: 1; min-width: 0; display: grid; gap: 8px; }
+.ik-game-diary-radio-tables__art { height: 96px; border: 2px solid var(--ik-border); image-rendering: pixelated; }
+.ik-game-diary-radio-tables__art[data-art="0"] { background: radial-gradient(circle at 70% 30%, #ffe27a 0 14px, transparent 15px), linear-gradient(#ffb36b 0 55%, #5aa05a 55% 100%); }
+.ik-game-diary-radio-tables__art[data-art="1"] { background: repeating-linear-gradient(90deg, #222 0 12px, #3a3a3a 12px 24px), linear-gradient(#222, #222); background-blend-mode: normal; box-shadow: inset 0 -26px 0 #d9455f, inset 0 -30px 0 #fff; }
+.ik-game-diary-radio-tables__art[data-art="2"] { background: radial-gradient(circle at 30% 60%, #b4ffd0 0 5px, transparent 6px), radial-gradient(circle at 60% 35%, #b4ffd0 0 4px, transparent 5px), radial-gradient(circle at 80% 70%, #b4ffd0 0 6px, transparent 7px), #14283a; }
+.ik-game-diary-radio-tables__art[data-art="3"] { background: conic-gradient(#d9455f 0 25%, #ffe27a 0 50%, #2e8f8a 0 75%, #6a55c4 0) center / 24px 24px; }
+.ik-game-diary-radio-tables__slide-title { margin: 0; font: 700 16px var(--ik-font-head); color: var(--ik-accent); }
+.ik-game-diary-radio-tables__slide-blurb { margin: 2px 0 0; font-size: 13px; }
+.ik-game-diary-radio-tables__count { margin: 6px 0 0; text-align: center; font: 12px var(--ik-font-head); }
+
+.ik-game-diary-radio-tables__log, .ik-game-diary-radio-tables__todo { list-style: none; margin: 0 0 8px; padding: 0 10px; font-size: 13px; }
+.ik-game-diary-radio-tables__log li, .ik-game-diary-radio-tables__todo li { margin-bottom: 3px; }
+.ik-game-diary-radio-tables__log b { color: var(--ik-accent); font-family: var(--ik-font-head); margin-right: 4px; }
+.ik-game-diary-radio-tables s { color: #6e6486; }
+
+.ik-game-diary-radio-tables__log-section { margin: 0 12px 12px; }
+.ik-game-diary-radio-tables__pager { display: flex; justify-content: center; gap: 6px; margin-bottom: 8px; }
+.ik-game-diary-radio-tables__year { font: 700 13px var(--ik-font-head); background: #fff; color: var(--ik-text); border: 2px outset #e5defa; padding: 2px 10px; cursor: pointer; }
+.ik-game-diary-radio-tables__year[aria-current="true"] { background: var(--ik-accent); color: #fff; }
+.ik-game-diary-radio-tables__year[aria-current="true"]::before { content: "\2605 "; }
+.ik-game-diary-radio-tables__year[aria-current="true"]::after { content: " \2605"; }
+.ik-game-diary-radio-tables__reviews { display: grid; gap: 8px; padding: 0 8px; }
+.ik-game-diary-radio-tables__entry { width: 100%; border-collapse: collapse; background: #fffdf3; border: 1px solid var(--ik-border); font-size: 13px; }
+.ik-game-diary-radio-tables__entry th, .ik-game-diary-radio-tables__entry td { border: 1px solid #c9bfe6; padding: 4px 8px; text-align: left; vertical-align: top; }
+.ik-game-diary-radio-tables__entry th { background: #e5defa; font-family: var(--ik-font-head); }
+.ik-game-diary-radio-tables__entry .ik-game-diary-radio-tables__cover { width: 64px; background: #4b3a7a; color: #ffe27a; text-align: center; font: 700 11px var(--ik-font-head); }
+.ik-game-diary-radio-tables__entry caption { text-align: left; font: 700 15px var(--ik-font-head); color: var(--ik-accent); padding: 2px 0; caption-side: top; }
+
+.ik-game-diary-radio-tables__webring { display: flex; flex-wrap: wrap; justify-content: center; align-items: center; gap: 10px; margin: 0 12px 12px; padding: 8px; background: #1a1540; color: #ffe27a; border: 2px ridge #8a7ad0; font: 700 12px var(--ik-font-head); letter-spacing: 0.08em; }
+.ik-game-diary-radio-tables__webring a { color: #9fd7ff; }
+.ik-game-diary-radio-tables__footer { text-align: center; padding: 8px 12px 14px; font-size: 13px; border-top: 2px solid var(--ik-border); }
+.ik-game-diary-radio-tables__footer p { margin: 4px 0 0; }
+
+@keyframes ik-game-diary-radio-tables-pulse { 50% { opacity: 0.55; } }
+.ik-game-diary-radio-tables__lamp[data-state="live"] { animation: ik-game-diary-radio-tables-pulse 1.6s ease-in-out infinite; }
+@media (prefers-reduced-motion: reduce) { .ik-game-diary-radio-tables__lamp[data-state="live"] { animation: none; } }
+@media (max-width: 640px) {
+  .ik-game-diary-radio-tables__cols { grid-template-columns: 1fr; }
+  .ik-game-diary-radio-tables__entry .ik-game-diary-radio-tables__cover { width: 44px; }
+}

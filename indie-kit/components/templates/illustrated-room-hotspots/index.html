@@ -1,0 +1,161 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Illustrated room with hotspots - indie-kit</title>
+<link rel="stylesheet" href="style.css">
+</head>
+<body class="ik-demo">
+<main class="ik-demo__stage">
+<!-- ik:start -->
+<div class="ik-illustrated-room-hotspots" data-ik-start="room">
+
+  <section class="ik-illustrated-room-hotspots__entry" data-ik-view="entry" aria-labelledby="ik-irh-entry-title" hidden>
+    <div class="ik-illustrated-room-hotspots__garden">
+      <h1 id="ik-irh-entry-title">pocket &amp; the little room</h1>
+      <svg class="ik-illustrated-room-hotspots__yard" viewBox="0 0 560 330" role="img" aria-label="A garden path with a signpost and a small round door in a brick wall" xmlns="http://www.w3.org/2000/svg">
+        <rect width="560" height="330" fill="#a6dcef"/>
+        <circle cx="86" cy="60" r="30" fill="#fff3b0"/>
+        <ellipse cx="400" cy="70" rx="64" ry="18" fill="#fff"/><ellipse cx="440" cy="58" rx="40" ry="16" fill="#fff"/>
+        <rect y="206" width="560" height="124" fill="#79b66a"/>
+        <path d="M0 250C80 236 160 262 240 252S420 236 560 258V330H0z" fill="#5fa055"/>
+        <path d="M250 330C262 280 276 250 292 222H330C318 252 330 290 360 330z" fill="#e7c98e"/>
+        <rect x="120" y="120" width="320" height="96" fill="#b5654a"/>
+        <path d="M120 120h320M120 152h320M120 184h320" stroke="#8d4731" stroke-width="3"/>
+        <path d="M150 120v32M210 152v32M270 120v32M330 152v32M390 120v32M180 184v32M300 184v32" stroke="#8d4731" stroke-width="3"/>
+        <a class="ik-illustrated-room-hotspots__door" href="#" data-ik-go="room" aria-label="Open the round door and go into the room" tabindex="0">
+          <path d="M250 216v-62a30 30 0 0 1 60 0v62z" fill="#3f6fa8" stroke="#1f3a5e" stroke-width="4"/>
+          <path d="M280 124v92M258 168h44" stroke="#1f3a5e" stroke-width="3"/>
+          <circle cx="298" cy="184" r="4.5" fill="#ffd966"/>
+        </a>
+        <g class="ik-illustrated-room-hotspots__sign" aria-hidden="true">
+          <rect x="468" y="116" width="8" height="150" fill="#7a5632"/>
+          <g class="ik-illustrated-room-hotspots__arm ik-illustrated-room-hotspots__arm--a"><path d="M476 126h-70l-14 14 14 14h70z" fill="#e8c17a" stroke="#7a5632" stroke-width="3"/><text x="410" y="146" font-size="13" font-family="Georgia, serif" fill="#3a2a14">the room</text></g>
+          <g class="ik-illustrated-room-hotspots__arm ik-illustrated-room-hotspots__arm--b"><path d="M468 164h50l12 14-12 14h-50z" fill="#e8c17a" stroke="#7a5632" stroke-width="3"/><text x="474" y="183" font-size="13" font-family="Georgia, serif" fill="#3a2a14">compost</text></g>
+        </g>
+        <path d="M30 210q20-40 40 0M62 210q22-52 44 0" fill="#3e8a4c"/>
+        <circle cx="40" cy="186" r="5" fill="#ff7aa8"/><circle cx="66" cy="170" r="5" fill="#ffd966"/><circle cx="94" cy="190" r="5" fill="#ff7aa8"/>
+      </svg>
+    </div>
+    <aside class="ik-illustrated-room-hotspots__notice" aria-labelledby="ik-irh-warn">
+      <h2 id="ik-irh-warn">be warned! this site may contain...</h2>
+      <ul>
+        <li>sounds (only if you switch them on)</li>
+        <li>hover sounds, a whole lot of them</li>
+        <li>big pictures that took me a week</li>
+        <li>html written at 2am</li>
+        <li>a small amount of green goop</li>
+      </ul>
+      <p class="ik-illustrated-room-hotspots__rec"><b>best on a big screen.</b> phones work, but the room is happiest wide.</p>
+      <p class="ik-illustrated-room-hotspots__enter"><a href="#" data-ik-go="room">knock on the door &rarr;</a></p>
+    </aside>
+  </section>
+
+  <section class="ik-illustrated-room-hotspots__roomview" data-ik-view="room" aria-labelledby="ik-irh-room-title">
+    <h1 class="ik-illustrated-room-hotspots__sr" id="ik-irh-room-title">Pocket's room: pick an object to visit a part of the site</h1>
+    <div class="ik-illustrated-room-hotspots__scene">
+      <svg class="ik-illustrated-room-hotspots__svg" viewBox="0 0 900 520" xmlns="http://www.w3.org/2000/svg" role="group" aria-label="A cosy room. Each object is a link to part of the site.">
+        <defs>
+          <pattern id="ik-irh-stripes" width="36" height="36" patternUnits="userSpaceOnUse"><rect width="36" height="36" class="ik-illustrated-room-hotspots__wall"/><rect width="18" height="36" fill="#ffffff" opacity=".12"/><circle cx="9" cy="18" r="2.5" fill="#ffffff" opacity=".35"/></pattern>
+          <linearGradient id="ik-irh-sky" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#8fd3f4"/><stop offset="1" stop-color="#d9f2ff"/></linearGradient>
+        </defs>
+        <rect width="900" height="390" fill="url(#ik-irh-stripes)"/>
+        <rect y="380" width="900" height="140" class="ik-illustrated-room-hotspots__floor"/>
+        <path d="M0 420h900M0 462h900M0 500h900M130 380v140M420 380v140M700 380v140M290 420v80M560 420v80M820 420v80" stroke="#00000022" stroke-width="2"/>
+        <rect y="372" width="900" height="12" fill="#fff6e0"/>
+        <ellipse cx="460" cy="470" rx="230" ry="34" fill="#d9657a"/><ellipse cx="460" cy="470" rx="190" ry="24" fill="none" stroke="#ffe3ea" stroke-width="3" stroke-dasharray="10 8"/>
+        <rect x="360" y="50" width="140" height="140" rx="6" fill="url(#ik-irh-sky)" stroke="#fff6e0" stroke-width="9"/>
+        <path d="M430 50v140M360 120h140" stroke="#fff6e0" stroke-width="5"/>
+        <ellipse cx="400" cy="90" rx="22" ry="8" fill="#fff"/><ellipse cx="470" cy="150" rx="20" ry="7" fill="#fff"/>
+        <rect x="350" y="188" width="160" height="10" fill="#fff6e0"/>
+
+        <a class="ik-illustrated-room-hotspots__spot ik-illustrated-room-hotspots__spot--door" href="#" data-ik-spot="door" tabindex="0" aria-label="Door: step back outside">
+          <rect x="40" y="120" width="112" height="262" rx="4" fill="#8a4b38" stroke="#4a2418" stroke-width="5"/>
+          <rect x="58" y="140" width="76" height="96" rx="3" fill="#a05f48" stroke="#4a2418" stroke-width="3"/>
+          <rect x="58" y="254" width="76" height="106" rx="3" fill="#a05f48" stroke="#4a2418" stroke-width="3"/>
+          <circle cx="130" cy="262" r="7" fill="#ffd966" stroke="#8a6a10" stroke-width="2"/>
+          <rect x="30" y="112" width="132" height="12" rx="3" fill="#6a3626"/>
+        </a>
+
+        <a class="ik-illustrated-room-hotspots__spot ik-illustrated-room-hotspots__spot--clock" href="#" data-ik-spot="clock" tabindex="0" aria-label="Clock: opening hours">
+          <circle cx="265" cy="95" r="38" fill="#fff6e0" stroke="#8a4b38" stroke-width="7"/>
+          <path d="M265 64v8M265 118v8M234 95h8M288 95h8" stroke="#4a2418" stroke-width="3"/>
+          <line data-ik-hand="h" x1="265" y1="95" x2="265" y2="76" stroke="#4a2418" stroke-width="5" stroke-linecap="round"/>
+          <line data-ik-hand="m" x1="265" y1="95" x2="265" y2="68" stroke="#4a2418" stroke-width="3" stroke-linecap="round"/>
+          <circle cx="265" cy="95" r="4" fill="#d9657a"/>
+        </a>
+
+        <a class="ik-illustrated-room-hotspots__spot ik-illustrated-room-hotspots__spot--note" href="#" data-ik-spot="note" tabindex="0" aria-label="Sticky note: to-do list">
+          <g transform="rotate(-6 550 140)"><rect x="520" y="108" width="64" height="64" fill="#ffe66d" stroke="#c9a400" stroke-width="2"/><path d="M530 128h42M530 140h34M530 152h38" stroke="#7a6200" stroke-width="3" stroke-linecap="round"/><path d="M584 172l-14-2 2-14z" fill="#e8c93e"/></g>
+        </a>
+
+        <a class="ik-illustrated-room-hotspots__spot ik-illustrated-room-hotspots__spot--boat" href="#" data-ik-spot="boat" tabindex="0" aria-label="Toy boat: travel diary">
+          <path d="M205 236h98l-14 22h-70z" fill="#c8483f" stroke="#6a1d18" stroke-width="3"/>
+          <rect x="250" y="190" width="4" height="46" fill="#6a1d18"/>
+          <path d="M254 192l32 30h-32z" fill="#fff6e0" stroke="#6a1d18" stroke-width="2"/>
+          <path d="M248 198l-26 24h26z" fill="#ffd966" stroke="#6a1d18" stroke-width="2"/>
+        </a>
+
+        <a class="ik-illustrated-room-hotspots__spot ik-illustrated-room-hotspots__spot--drawer" href="#" data-ik-spot="drawer" tabindex="0" aria-label="Chest of drawers: the archive">
+          <rect x="175" y="258" width="160" height="124" rx="4" class="ik-illustrated-room-hotspots__wood" stroke="#4a2418" stroke-width="4"/>
+          <path d="M175 299h160M175 340h160" stroke="#4a2418" stroke-width="3"/>
+          <circle cx="255" cy="279" r="6" fill="#ffd966"/><circle cx="255" cy="320" r="6" fill="#ffd966"/><circle cx="255" cy="361" r="6" fill="#ffd966"/>
+          <rect x="186" y="382" width="12" height="10" fill="#4a2418"/><rect x="312" y="382" width="12" height="10" fill="#4a2418"/>
+        </a>
+
+        <a class="ik-illustrated-room-hotspots__spot ik-illustrated-room-hotspots__spot--pc" href="#" data-ik-spot="pc" tabindex="0" aria-label="Computer: web toys">
+          <rect x="385" y="196" width="112" height="92" rx="8" fill="#e9e1cf" stroke="#4a4036" stroke-width="4"/>
+          <rect x="396" y="207" width="90" height="66" rx="3" fill="#143c4a"/>
+          <path d="M404 222h40M404 234h60M404 246h32" stroke="#7cf0b0" stroke-width="3" stroke-linecap="round"/>
+          <rect x="424" y="288" width="32" height="12" fill="#cfc6b0"/>
+          <rect x="352" y="300" width="228" height="14" rx="3" class="ik-illustrated-room-hotspots__wood" stroke="#4a2418" stroke-width="3"/>
+          <rect x="364" y="314" width="12" height="68" fill="#4a2418"/><rect x="556" y="314" width="12" height="68" fill="#4a2418"/>
+        </a>
+
+        <a class="ik-illustrated-room-hotspots__spot ik-illustrated-room-hotspots__spot--tablet" href="#" data-ik-spot="tablet" tabindex="0" aria-label="Drawing tablet: art">
+          <g transform="rotate(8 535 275)"><rect x="508" y="238" width="54" height="62" rx="5" fill="#34506b" stroke="#17283a" stroke-width="3"/><rect x="514" y="245" width="42" height="46" fill="#f2f6ff"/><path d="M520 282c6-18 12-6 18-16s10 4 14-4" fill="none" stroke="#d9657a" stroke-width="3" stroke-linecap="round"/></g>
+        </a>
+
+        <a class="ik-illustrated-room-hotspots__spot ik-illustrated-room-hotspots__spot--vent" href="#" data-ik-spot="vent" tabindex="0" aria-label="Air vent: secrets">
+          <rect x="598" y="318" width="64" height="44" fill="#c8d0d6" stroke="#5c6870" stroke-width="4"/>
+          <path d="M604 328h52M604 338h52M604 348h52" stroke="#5c6870" stroke-width="4"/>
+        </a>
+
+        <a class="ik-illustrated-room-hotspots__spot ik-illustrated-room-hotspots__spot--piano" href="#" data-ik-spot="piano" tabindex="0" aria-label="Piano: music">
+          <rect x="690" y="204" width="180" height="178" rx="6" fill="#4a2f4f" stroke="#241426" stroke-width="5"/>
+          <rect x="702" y="222" width="156" height="50" rx="3" fill="#6a4a70"/>
+          <path d="M720 232h120M720 246h120" stroke="#8d6c94" stroke-width="3"/>
+          <rect x="702" y="282" width="156" height="40" fill="#fff6e0" stroke="#241426" stroke-width="3"/>
+          <path d="M720 282v40M738 282v40M756 282v40M774 282v40M792 282v40M810 282v40M828 282v40M846 282v40" stroke="#241426" stroke-width="2"/>
+          <path d="M727 282v24M763 282v24M781 282v24M817 282v24M835 282v24" stroke="#241426" stroke-width="9"/>
+          <rect x="714" y="382" width="12" height="12" fill="#241426"/><rect x="834" y="382" width="12" height="12" fill="#241426"/>
+        </a>
+
+        <a class="ik-illustrated-room-hotspots__spot ik-illustrated-room-hotspots__spot--player" href="#" data-ik-spot="player" tabindex="0" aria-label="Music player: playlists">
+          <rect x="752" y="150" width="36" height="54" rx="6" fill="#f2f2ee" stroke="#555" stroke-width="3"/>
+          <rect x="758" y="157" width="24" height="16" fill="#9fe0c8" stroke="#555" stroke-width="1.5"/>
+          <circle cx="770" cy="187" r="8" fill="#d9d9d2" stroke="#555" stroke-width="2"/><circle cx="770" cy="187" r="2.5" fill="#555"/>
+        </a>
+
+        <g class="ik-illustrated-room-hotspots__oops" aria-hidden="true">
+          <path d="M400 20h110a10 10 0 0 1 10 10v26a10 10 0 0 1-10 10h-60l-18 16 2-16h-34a10 10 0 0 1-10-10V30a10 10 0 0 1 10-10z" fill="#fffdf0" stroke="#4a2418" stroke-width="3"/>
+          <text x="455" y="52" text-anchor="middle" font-size="22" font-family="Georgia, serif" font-style="italic" fill="#4a2418">oops!</text>
+        </g>
+      </svg>
+    </div>
+
+    <div class="ik-illustrated-room-hotspots__bar">
+      <p class="ik-illustrated-room-hotspots__caption" data-ik-caption aria-live="polite"><b>welcome in.</b> hover or tab to an object, click it to visit that part of the site.</p>
+      <p class="ik-illustrated-room-hotspots__tools">
+        <button type="button" data-ik-sound aria-pressed="false">sound: off</button>
+        <button type="button" data-ik-oops>knock things over</button>
+      </p>
+    </div>
+  </section>
+</div>
+<!-- ik:end -->
+</main>
+<script src="script.js"></script>
+</body>
+</html>

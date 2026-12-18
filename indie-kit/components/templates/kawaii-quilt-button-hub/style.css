@@ -1,0 +1,134 @@
+/* Demo backdrop: a patchwork quilt. */
+.ik-demo { margin: 0; }
+.ik-demo__stage { min-height: 100vh; box-sizing: border-box; background-color: #f6e3c8;
+  background-image: conic-gradient(from 90deg at 2px 2px, transparent 90deg, rgba(232,85,61,.35) 0), conic-gradient(#ffd0dc 25%, #cfe6ff 0 50%, #ffe27a 0 75%, #bfe8c0 0);
+  background-size: 40px 40px, 80px 80px; }
+
+.ik-kawaii-quilt-button-hub {
+  --ik-bg: #fffaf0;
+  --ik-surface: #ffffff;
+  --ik-text: #4a2b2b;
+  --ik-muted: #7a5555;
+  --ik-accent: #c93a24;
+  --ik-pink: #ffd0dc;
+  --ik-sky: #cfe6ff;
+  --ik-sun: #ffe27a;
+  --ik-leaf: #bfe8c0;
+  --ik-border: #4a2b2b;
+  --ik-focus: #2748c9;
+  --ik-font-head: "Trebuchet MS", "Comic Sans MS", sans-serif;
+  --ik-font-body: "Comic Sans MS", "Comic Neue", "Chalkboard SE", cursive;
+  --ik-tile: 92px;
+  display: block; box-sizing: border-box; max-width: 640px; margin: 0 auto; min-height: 100vh; padding: 14px 16px 26px; text-align: center;
+  background: var(--ik-bg); color: var(--ik-text); font: 15px/1.5 var(--ik-font-body);
+  border-inline: 10px solid; border-image: repeating-linear-gradient(180deg, #e8553d 0 20px, #ffe27a 20px 40px, #7ac77a 40px 60px, #9ab4ff 60px 80px) 1;
+}
+.ik-kawaii-quilt-button-hub *, .ik-kawaii-quilt-button-hub *::before, .ik-kawaii-quilt-button-hub *::after { box-sizing: border-box; }
+.ik-kawaii-quilt-button-hub a { color: var(--ik-accent); }
+.ik-kawaii-quilt-button-hub :focus-visible { outline: 3px solid var(--ik-focus); outline-offset: 2px; }
+.ik-kawaii-quilt-button-hub ul { margin: 0; padding: 0; list-style: none; }
+.ik-kawaii-quilt-button-hub p { margin: 0 0 .5em; }
+.ik-kawaii-quilt-button-hub h2 { margin: 0 0 8px; font: 700 1rem var(--ik-font-head); letter-spacing: .18em; text-transform: uppercase; color: var(--ik-accent); }
+.ik-kawaii-quilt-button-hub h2 small { font: 400 .75rem var(--ik-font-body); letter-spacing: 0; text-transform: none; color: var(--ik-muted); }
+
+.ik-kawaii-quilt-button-hub__head { display: flex; flex-wrap: wrap; align-items: center; justify-content: center; gap: 4px 12px; margin-bottom: 8px; }
+.ik-kawaii-quilt-button-hub__title { margin: 0; font: 700 clamp(1.05rem, 4.6vw, 1.7rem)/1.2 var(--ik-font-head); letter-spacing: .16em; text-transform: uppercase; color: var(--ik-accent);
+  text-shadow: 2px 2px 0 var(--ik-sun), 4px 4px 0 var(--ik-pink); }
+.ik-kawaii-quilt-button-hub__flow { flex: none; width: 34px; height: 34px; animation: ik-kawaii-quilt-button-hub-sway 3s ease-in-out infinite; }
+.ik-kawaii-quilt-button-hub__flow:last-of-type { animation-delay: -1.5s; }
+.ik-kawaii-quilt-button-hub .ik-kawaii-quilt-button-hub__sub { flex-basis: 100%; margin: 0; color: var(--ik-muted); font-size: .85rem; }
+
+/* video */
+.ik-kawaii-quilt-button-hub__vframe { position: relative; aspect-ratio: 16 / 7; overflow: hidden; border: 4px solid var(--ik-border); border-radius: 12px; box-shadow: 4px 4px 0 var(--ik-pink); background: #9fd8f0; }
+.ik-kawaii-quilt-button-hub__vframe > svg { position: absolute; inset: 0; width: 100%; height: 100%; display: block; }
+.ik-kawaii-quilt-button-hub__v-cloud { animation: ik-kawaii-quilt-button-hub-drift 16s linear infinite alternate; }
+.ik-kawaii-quilt-button-hub__runner { position: absolute; left: 0; bottom: 8%; width: 13%; max-width: 56px; animation: ik-kawaii-quilt-button-hub-run 6s linear infinite; }
+.ik-kawaii-quilt-button-hub__runner svg { display: block; width: 100%; animation: ik-kawaii-quilt-button-hub-hop .5s ease-in-out infinite alternate; }
+.ik-kawaii-quilt-button-hub__drop { position: absolute; top: -12%; width: 8%; max-width: 32px; animation: ik-kawaii-quilt-button-hub-fall 4s linear infinite; }
+.ik-kawaii-quilt-button-hub__drop--1 { left: 24%; } .ik-kawaii-quilt-button-hub__drop--2 { left: 68%; animation-delay: -2s; }
+.ik-kawaii-quilt-button-hub__drop svg { display: block; width: 100%; }
+.ik-kawaii-quilt-button-hub .ik-kawaii-quilt-button-hub__vcap { position: absolute; left: 6px; bottom: 5px; margin: 0; padding: 1px 8px; font-size: .72rem; background: rgba(255,250,240,.92); border-radius: 8px; max-width: calc(100% - 80px); text-align: left; }
+.ik-kawaii-quilt-button-hub__vbtn { position: absolute; right: 6px; bottom: 5px; padding: 1px 10px; cursor: pointer; font: 700 .75rem var(--ik-font-head); color: #fff; background: var(--ik-accent); border: 2px solid #fff; border-radius: 999px; }
+.ik-kawaii-quilt-button-hub__video[data-paused] .ik-kawaii-quilt-button-hub__runner, .ik-kawaii-quilt-button-hub__video[data-paused] .ik-kawaii-quilt-button-hub__runner svg, .ik-kawaii-quilt-button-hub__video[data-paused] .ik-kawaii-quilt-button-hub__drop, .ik-kawaii-quilt-button-hub__video[data-paused] .ik-kawaii-quilt-button-hub__v-cloud { animation-play-state: paused; }
+
+/* sprites */
+.ik-kawaii-quilt-button-hub__pixels { margin: 14px 0 4px; }
+.ik-kawaii-quilt-button-hub__sprites { display: flex; flex-wrap: wrap; justify-content: center; gap: 4px; }
+.ik-kawaii-quilt-button-hub__sprite { width: 48px; height: 48px; padding: 4px; cursor: pointer; background: var(--ik-surface); border: 2px solid var(--ik-border); border-radius: 10px; }
+.ik-kawaii-quilt-button-hub__sprite span { display: block; width: 100%; height: 100%; }
+.ik-kawaii-quilt-button-hub__sprite svg { display: block; width: 100%; height: 100%; }
+.ik-kawaii-quilt-button-hub__sprite:hover svg, .ik-kawaii-quilt-button-hub__sprite[aria-pressed="true"] svg { animation: ik-kawaii-quilt-button-hub-hop .4s ease-in-out infinite alternate; }
+.ik-kawaii-quilt-button-hub__sprite[aria-pressed="true"] { background: var(--ik-sun); }
+.ik-kawaii-quilt-button-hub .ik-kawaii-quilt-button-hub__who { min-height: 1.5em; margin: 6px 0 0; font-size: .85rem; color: var(--ik-muted); }
+
+/* dividers */
+.ik-kawaii-quilt-button-hub__div { margin: 10px 0; }
+.ik-kawaii-quilt-button-hub__wire { display: flex; justify-content: space-between; padding: 0 4px; border-top: 2px solid #3b6a3a; }
+.ik-kawaii-quilt-button-hub__bulb { display: block; width: 12px; height: 18px; margin-top: 1px; border-radius: 50% 50% 55% 55%; background: var(--c, #e8553d); box-shadow: 0 0 6px var(--c, #e8553d); animation: ik-kawaii-quilt-button-hub-bulb 2.4s ease-in-out infinite; }
+.ik-kawaii-quilt-button-hub__bulb:nth-child(2n) { margin-top: 5px; }
+.ik-kawaii-quilt-button-hub__bulb--0 { --c: #e8553d; } .ik-kawaii-quilt-button-hub__bulb--1 { --c: #ffc83a; animation-delay: -.5s; } .ik-kawaii-quilt-button-hub__bulb--2 { --c: #5ac75a; animation-delay: -1s; } .ik-kawaii-quilt-button-hub__bulb--3 { --c: #4aa8ff; animation-delay: -1.5s; } .ik-kawaii-quilt-button-hub__bulb--4 { --c: #d86ad8; animation-delay: -2s; }
+.ik-kawaii-quilt-button-hub__div--glitter { display: flex; height: 14px; overflow: hidden; background: linear-gradient(90deg, #ffd0dc, #ffe27a, #bfe8c0, #cfe6ff, #ffd0dc); background-size: 200% 100%; animation: ik-kawaii-quilt-button-hub-shift 6s linear infinite; border-radius: 7px; }
+.ik-kawaii-quilt-button-hub__div--glitter i { flex: 1; align-self: center; width: 4px; height: 4px; background: #fff; transform: rotate(45deg) scale(0); animation: ik-kawaii-quilt-button-hub-glint 1.8s ease-in-out infinite; }
+.ik-kawaii-quilt-button-hub__div--glitter i:nth-child(3n) { animation-delay: -.6s; } .ik-kawaii-quilt-button-hub__div--glitter i:nth-child(3n+1) { animation-delay: -1.2s; } .ik-kawaii-quilt-button-hub__div--glitter i:nth-child(5n) { animation-delay: -.3s; }
+.ik-kawaii-quilt-button-hub__div--berries { display: flex; justify-content: center; gap: 4px; }
+.ik-kawaii-quilt-button-hub__rb { width: 22px; height: 22px; animation: ik-kawaii-quilt-button-hub-hue 5s linear infinite; }
+.ik-kawaii-quilt-button-hub__rb:nth-child(2n) { animation-delay: -1.2s; } .ik-kawaii-quilt-button-hub__rb:nth-child(3n) { animation-delay: -2.6s; }
+
+/* nav */
+.ik-kawaii-quilt-button-hub__nav ul { display: flex; flex-wrap: wrap; justify-content: center; gap: 4px 6px; }
+.ik-kawaii-quilt-button-hub__nav li::before { content: "\2740"; margin-right: 4px; color: #ff8fb0; }
+.ik-kawaii-quilt-button-hub__nav li { padding: 0 8px; }
+.ik-kawaii-quilt-button-hub__nav a { font: 700 .92rem var(--ik-font-head); }
+.ik-kawaii-quilt-button-hub__nav a[aria-current] { color: var(--ik-text); background: var(--ik-sun); text-decoration: none; padding: 0 5px; border-radius: 6px; }
+
+/* quilt */
+.ik-kawaii-quilt-button-hub__grid { display: grid; grid-template-columns: repeat(auto-fill, minmax(var(--ik-tile), 1fr)); gap: 6px; }
+.ik-kawaii-quilt-button-hub__sq { position: relative; display: block; aspect-ratio: 1; overflow: hidden; text-decoration: none; color: var(--ik-text); border: 3px solid var(--ik-border); border-radius: 8px;
+  background-color: var(--a, #ffd0dc); background-image: var(--pat, none); background-size: 18px 18px; transition: transform .15s; }
+.ik-kawaii-quilt-button-hub__sq:hover { transform: rotate(-3deg) scale(1.05); }
+.ik-kawaii-quilt-button-hub__qpic { position: absolute; left: 50%; top: 40%; width: 46%; aspect-ratio: 1; transform: translate(-50%, -50%); display: grid; place-items: center; border-radius: 50%; background: #fffaf0; border: 2px solid var(--ik-border); padding: 5px; }
+.ik-kawaii-quilt-button-hub__qicon { width: 100%; height: 100%; }
+.ik-kawaii-quilt-button-hub__sq b { position: absolute; left: 0; right: 0; bottom: 0; padding: 1px 2px; font: 700 .66rem/1.2 var(--ik-font-head); background: #fffaf0; border-top: 2px solid var(--ik-border); }
+.ik-kawaii-quilt-button-hub__grid li:nth-child(5n+1) .ik-kawaii-quilt-button-hub__sq { --a: #ffd0dc; --pat: conic-gradient(#fff 25%, transparent 0 50%, #fff 0 75%, transparent 0); }
+.ik-kawaii-quilt-button-hub__grid li:nth-child(5n+2) .ik-kawaii-quilt-button-hub__sq { --a: #cfe6ff; --pat: repeating-linear-gradient(45deg, #fff 0 4px, transparent 4px 9px); }
+.ik-kawaii-quilt-button-hub__grid li:nth-child(5n+3) .ik-kawaii-quilt-button-hub__sq { --a: #ffe27a; --pat: radial-gradient(#fff 2px, transparent 2.5px); }
+.ik-kawaii-quilt-button-hub__grid li:nth-child(5n+4) .ik-kawaii-quilt-button-hub__sq { --a: #bfe8c0; --pat: linear-gradient(135deg, #fff 25%, transparent 25% 50%, #fff 50% 75%, transparent 75%); }
+.ik-kawaii-quilt-button-hub__grid li:nth-child(5n) .ik-kawaii-quilt-button-hub__sq { --a: #ffb8a0; --pat: repeating-linear-gradient(0deg, #fff6 0 3px, transparent 3px 9px), repeating-linear-gradient(90deg, #fff6 0 3px, transparent 3px 9px); }
+
+/* blinkies */
+.ik-kawaii-quilt-button-hub__blist { display: flex; flex-wrap: wrap; justify-content: center; gap: 8px 6px; }
+.ik-kawaii-quilt-button-hub__blink { position: relative; display: flex; align-items: center; gap: 4px; width: 150px; height: 20px; padding: 0 4px; overflow: visible; text-decoration: none; font: 700 10px var(--ik-font-head); letter-spacing: .08em; color: var(--ik-text);
+  border: 1px solid var(--ik-border); background-color: #ffd0dc; background-image: repeating-linear-gradient(90deg, rgba(255,255,255,.55) 0 6px, transparent 6px 12px); background-size: 24px 100%; animation: ik-kawaii-quilt-button-hub-slide 1.6s linear infinite; }
+.ik-kawaii-quilt-button-hub__blink--1 { background-color: #cfe6ff; } .ik-kawaii-quilt-button-hub__blink--2 { background-color: #ffe27a; } .ik-kawaii-quilt-button-hub__blink--3 { background-color: #bfe8c0; } .ik-kawaii-quilt-button-hub__blink--4 { background-color: #ffb8a0; }
+.ik-kawaii-quilt-button-hub__bicon { width: 14px; height: 14px; flex: none; }
+.ik-kawaii-quilt-button-hub__blink span { flex: 1; text-align: center; text-transform: uppercase; }
+.ik-kawaii-quilt-button-hub__blink::after { content: attr(data-label); position: absolute; left: 50%; bottom: calc(100% + 6px); z-index: 2; padding: 2px 8px; white-space: nowrap; font: 700 11px var(--ik-font-body); letter-spacing: 0;
+  color: #fffaf0; background: var(--ik-text); border-radius: 8px; transform: translateX(-50%) scale(.6); transform-origin: 50% 100%; opacity: 0; pointer-events: none; transition: opacity .15s, transform .15s; }
+.ik-kawaii-quilt-button-hub__blink:hover::after, .ik-kawaii-quilt-button-hub__blink:focus-visible::after { opacity: 1; transform: translateX(-50%) scale(1); }
+
+.ik-kawaii-quilt-button-hub__cliques { margin-top: 14px; padding: 10px; background: var(--ik-leaf); border: 3px dashed var(--ik-border); border-radius: 12px; }
+.ik-kawaii-quilt-button-hub__cliques li { padding: 2px 0; }
+.ik-kawaii-quilt-button-hub__cliques a { font-weight: 700; color: #7a1f10; }
+.ik-kawaii-quilt-button-hub__cliques span { color: #3a4a3a; font-size: .85rem; }
+.ik-kawaii-quilt-button-hub .ik-kawaii-quilt-button-hub__footer { margin-top: 12px; color: var(--ik-muted); font-size: .8rem; }
+.ik-kawaii-quilt-button-hub__footer p { margin: 0; }
+
+@keyframes ik-kawaii-quilt-button-hub-sway { 0%, 100% { transform: rotate(-10deg); } 50% { transform: rotate(10deg); } }
+@keyframes ik-kawaii-quilt-button-hub-drift { to { transform: translateX(30px); } }
+@keyframes ik-kawaii-quilt-button-hub-run { from { transform: translateX(-60px); } to { transform: translateX(660px); } }
+@keyframes ik-kawaii-quilt-button-hub-hop { from { transform: translateY(0); } to { transform: translateY(-8px); } }
+@keyframes ik-kawaii-quilt-button-hub-fall { to { transform: translateY(190px) rotate(40deg); } }
+@keyframes ik-kawaii-quilt-button-hub-bulb { 0%, 100% { opacity: 1; } 50% { opacity: .35; } }
+@keyframes ik-kawaii-quilt-button-hub-shift { to { background-position: 200% 0; } }
+@keyframes ik-kawaii-quilt-button-hub-glint { 0%, 100% { transform: rotate(45deg) scale(0); } 50% { transform: rotate(45deg) scale(1.8); } }
+@keyframes ik-kawaii-quilt-button-hub-hue { to { filter: hue-rotate(360deg); } }
+@keyframes ik-kawaii-quilt-button-hub-slide { to { background-position: 24px 0; } }
+
+@media (max-width: 480px) {
+  .ik-kawaii-quilt-button-hub { padding: 10px 8px 20px; --ik-tile: 84px; border-inline-width: 6px; }
+  .ik-kawaii-quilt-button-hub__title { letter-spacing: .1em; }
+  .ik-kawaii-quilt-button-hub__vframe { aspect-ratio: 16 / 9; }
+}
+@media (prefers-reduced-motion: reduce) {
+  .ik-kawaii-quilt-button-hub *, .ik-kawaii-quilt-button-hub *::before, .ik-kawaii-quilt-button-hub *::after { animation: none !important; transition: none !important; }
+}

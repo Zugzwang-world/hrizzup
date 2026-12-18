@@ -27,7 +27,7 @@ A homepage for a person with many small collections. Each topic is a cubby with 
 Slots: add a cubby by copying an `li`, drawing an 80x60 SVG and setting `data-ik-count` and `data-ik-blurb`.
 
 ## Behaviour
-Pressing a cubby marks it pressed and builds the drawer from its data attributes; pressing it again closes the drawer. The drawer is built with text nodes only. Nothing is stored. Reduced motion removes the hover bob.
+Pressing a cubby marks it pressed and builds the drawer from its data attributes; pressing it again closes the drawer. Set `data-ik-open="n"` on the root to open the n-th cubby on load (the demo opens the sixth); leave it off to start on the "tap a cubby" hint. The drawer is built with text nodes only. Nothing is stored. Reduced motion removes the hover bob.
 
 ## Accessibility
 Buttons with `aria-pressed`, polite live drawer, visible focus rings, contrast above 4.5:1 on labels and the drawer.

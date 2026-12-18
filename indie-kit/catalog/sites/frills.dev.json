@@ -1,0 +1,101 @@
+{
+ "site": "frills.dev",
+ "url": "https://frills.dev",
+ "title": "frills",
+ "fetched": [
+  "https://frills.dev/"
+ ],
+ "summary": "Developer's cosy personal site with avatar, shrines, live widgets and webrings. Soft pink, accessible, well organised.",
+ "aesthetics": [
+  "cottagecore",
+  "pink"
+ ],
+ "palette": [],
+ "fonts": [],
+ "layout": "Skip link, emoji nav, single stacked column of cards: bio, gallery, intro, shrines, follows, status, last played, reading, posts, feeds, badges, webrings, footer.",
+ "elements": [
+  {
+   "pattern": "theme-switcher",
+   "category": "widgets",
+   "where": "https://frills.dev/",
+   "desc": "Toggle dark theme control; light and dark both supported.",
+   "standout": false
+  },
+  {
+   "pattern": "profile-card-oldsocial",
+   "category": "social",
+   "where": "https://frills.dev/",
+   "desc": "Bio card with avatar, details with icons: pronouns, star sign, location, local time.",
+   "standout": false
+  },
+  {
+   "pattern": "new:refresh-avatar-button",
+   "category": "interactions",
+   "where": "https://frills.dev/",
+   "desc": "Refresh avatar button swaps illustration, with More avatars link.",
+   "standout": true
+  },
+  {
+   "pattern": "my-local-time",
+   "category": "widgets",
+   "where": "https://frills.dev/",
+   "desc": "Local time line in bio.",
+   "standout": false
+  },
+  {
+   "pattern": "now-page-block",
+   "category": "content",
+   "where": "https://frills.dev/",
+   "desc": "Latest status note about site rebuild with link to past statuses.",
+   "standout": false
+  },
+  {
+   "pattern": "currently-widget",
+   "category": "social",
+   "where": "https://frills.dev/",
+   "desc": "Last played music and currently reading with StoryGraph links.",
+   "standout": false
+  },
+  {
+   "pattern": "follow-feed-buttons",
+   "category": "social",
+   "where": "https://frills.dev/",
+   "desc": "RSS feeds for all, blog, bookmarks, changelog.",
+   "standout": false
+  },
+  {
+   "pattern": "site-badges-made-with",
+   "category": "social",
+   "where": "https://frills.dev/",
+   "desc": "Badges: tea powered, trans rights, W3C validators.",
+   "standout": false
+  },
+  {
+   "pattern": "webring-nav-bar",
+   "category": "social",
+   "where": "https://frills.dev/",
+   "desc": "Previous, random, next for about eight webrings.",
+   "standout": false
+  },
+  {
+   "pattern": "shrines-grid-photo",
+   "category": "media",
+   "where": "https://frills.dev/",
+   "desc": "Three pet photos linking to a Curios page.",
+   "standout": false
+  },
+  {
+   "pattern": "navbar-button-row",
+   "category": "navigation",
+   "where": "https://frills.dev/",
+   "desc": "Emoji-labelled links: About, Blog, Links, Bookmarks, Experiments, Curios, Guestbook.",
+   "standout": false
+  }
+ ],
+ "third_party": [
+  "StoryGraph",
+  "Mastodon",
+  "piclog.blue"
+ ],
+ "notable": "Refreshable avatar plus a colophon-centred, accessible build."
+}

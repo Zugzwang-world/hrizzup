@@ -71,7 +71,9 @@
 .ik-starry-thoughts-page__stream {
   max-height: 290px;
   overflow-y: auto;
-  padding: 4px 8px 4px 2px;
+  padding: 4px 8px 22px 2px;
+  -webkit-mask-image: linear-gradient(#000 calc(100% - 34px), transparent);
+  mask-image: linear-gradient(#000 calc(100% - 34px), transparent);
   scrollbar-color: var(--ik-line) var(--ik-bg);
 }
 .ik-starry-thoughts-page__thought {
@@ -144,3 +146,4 @@
   .ik-starry-thoughts-page__star,
   .ik-starry-thoughts-page__thought--new { animation: none; }
 }
+.ik-starry-thoughts-page__stream:focus-visible { outline: 2px dashed var(--ik-line); outline-offset: 3px; }

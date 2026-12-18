@@ -10,9 +10,7 @@
       el.textContent = text;
       return el;
     };
-    cubbies.forEach((c) => {
-      c.setAttribute('aria-pressed', 'false');
-      c.addEventListener('click', () => {
+    const open = (c) => {
         const wasOn = c.getAttribute('aria-pressed') === 'true';
         cubbies.forEach((x) => x.setAttribute('aria-pressed', 'false'));
         if (wasOn) { drawer.innerHTML = hint; return; }
@@ -28,7 +26,12 @@
         p.className = 'ik-topic-room-shelves__d-p';
         p.appendChild(go);
         drawer.appendChild(p);
-      });
+    };
+    cubbies.forEach((c) => {
+      c.setAttribute('aria-pressed', 'false');
+      c.addEventListener('click', () => open(c));
     });
+    const start = Number.parseInt(root.dataset.ikOpen, 10);
+    if (cubbies[start - 1]) open(cubbies[start - 1]);
   });
 })();

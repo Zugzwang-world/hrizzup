@@ -25,6 +25,8 @@
   --ik-win-bar: #1d4f91;
   --ik-win-bar-text: #ffffff;
   --ik-icon-size: 48px;
+  --ik-sun: #e9d58a;
+  --ik-hill: #557f63;
   box-sizing: border-box;
   width: 100%;
   max-width: 760px;
@@ -38,8 +40,12 @@
   height: 440px;
   overflow: hidden;
   background-color: var(--ik-desk);
-  background-image: radial-gradient(var(--ik-desk-dots) 1.5px, transparent 2px);
-  background-size: 12px 12px;
+  background-image:
+    radial-gradient(var(--ik-desk-dots) 1.5px, transparent 2px),
+    radial-gradient(circle at 88% 62%, var(--ik-sun) 0 46px, transparent 47px),
+    radial-gradient(ellipse 70% 38% at 80% 108%, var(--ik-desk-dots) 0 99%, transparent 100%),
+    radial-gradient(ellipse 60% 30% at 30% 112%, var(--ik-hill) 0 99%, transparent 100%);
+  background-size: 12px 12px, 100% 100%, 100% 100%, 100% 100%;
   border: 4px solid #101914;
   border-radius: 6px;
   box-shadow: inset 0 0 0 2px #b9d3c1;
@@ -49,16 +55,19 @@
   margin: 0;
   padding: 10px;
   list-style: none;
+  height: calc(100% - 38px);
   display: grid;
-  grid-template-columns: repeat(auto-fill, minmax(96px, 96px));
-  grid-auto-rows: 100px;
-  gap: 4px;
+  grid-auto-flow: column;
+  grid-template-rows: repeat(auto-fill, 96px);
+  grid-auto-columns: 96px;
+  gap: 2px 4px;
   align-content: start;
+  justify-content: start;
 }
 .ik-desktop-icons-grid__icons li { display: block; }
 .ik-desktop-icons-grid__icon {
   width: 96px;
-  height: 100px;
+  height: 96px;
   display: grid;
   grid-template-rows: auto 1fr;
   justify-items: center;
@@ -77,6 +86,7 @@
   background: var(--ik-label-bg);
   line-height: 1.25;
   overflow-wrap: anywhere;
+  align-self: start;
 }
 .ik-desktop-icons-grid__icon[aria-selected="true"] .ik-desktop-icons-grid__name { color: var(--ik-select-text); background: var(--ik-select); }
 .ik-desktop-icons-grid__icon[aria-selected="true"] .ik-desktop-icons-grid__art { filter: brightness(0.8) sepia(0.4) hue-rotate(180deg) saturate(2); }
@@ -115,7 +125,54 @@
 .ik-desktop-icons-grid__x { flex: none; width: 20px; height: 20px; padding: 0; font: inherit; font-weight: bold; line-height: 1; color: var(--ik-ink); background: var(--ik-win); border: 1px solid var(--ik-ink); cursor: pointer; }
 .ik-desktop-icons-grid__x:focus-visible { outline: 2px solid #ffffff; outline-offset: 1px; }
 .ik-desktop-icons-grid__wbody { margin: 0; padding: 10px 12px 14px; line-height: 1.5; }
-.ik-desktop-icons-grid__hint { position: absolute; left: 10px; bottom: 8px; margin: 0; padding: 2px 8px; color: var(--ik-label); background: var(--ik-label-bg); pointer-events: none; }
+.ik-desktop-icons-grid__taskbar {
+  position: absolute;
+  left: 0;
+  right: 0;
+  bottom: 0;
+  z-index: 999;
+  display: flex;
+  align-items: center;
+  gap: 6px;
+  height: 36px;
+  padding: 4px 6px;
+  background: var(--ik-win);
+  border-top: 2px solid #ffffff;
+  box-shadow: inset 0 -2px 0 #8d856c;
+}
+.ik-desktop-icons-grid__start {
+  flex: none;
+  display: inline-flex;
+  align-items: center;
+  gap: 5px;
+  padding: 2px 9px 2px 6px;
+  font-weight: bold;
+  color: var(--ik-ink);
+  background: var(--ik-win);
+  border: 2px solid;
+  border-color: #ffffff #5c5644 #5c5644 #ffffff;
+}
+.ik-desktop-icons-grid__logo { width: 14px; height: 14px; background: var(--ik-sun); border: 2px solid var(--ik-ink); clip-path: polygon(25% 0, 75% 0, 100% 50%, 75% 100%, 25% 100%, 0 50%); }
+.ik-desktop-icons-grid__tasks { display: flex; gap: 4px; min-width: 0; flex: 0 1 auto; overflow: hidden; }
+.ik-desktop-icons-grid__task {
+  min-width: 0;
+  max-width: 120px;
+  padding: 2px 8px;
+  font: inherit;
+  color: var(--ik-ink);
+  text-align: left;
+  white-space: nowrap;
+  overflow: hidden;
+  text-overflow: ellipsis;
+  background: #ece6d2;
+  border: 2px solid;
+  border-color: #5c5644 #ffffff #ffffff #5c5644;
+  cursor: pointer;
+}
+.ik-desktop-icons-grid__task:focus-visible { outline: 2px dotted var(--ik-ink); outline-offset: 1px; }
+.ik-desktop-icons-grid__hint { flex: 1 1 0; min-width: 0; margin: 0; overflow: hidden; white-space: nowrap; text-overflow: ellipsis; color: var(--ik-ink); }
+.ik-desktop-icons-grid__clock { flex: none; padding: 2px 8px; color: var(--ik-ink); border: 2px solid; border-color: #8d856c #ffffff #ffffff #8d856c; }
+@media (max-width: 480px) { .ik-desktop-icons-grid__hint { display: none; } }
 @keyframes ik-desktop-icons-grid-open { from { transform: scale(0.85); opacity: 0; } to { transform: scale(1); opacity: 1; } }
 .ik-desktop-icons-grid__win { animation: ik-desktop-icons-grid-open 0.15s ease-out both; }
 @media (prefers-reduced-motion: reduce) {

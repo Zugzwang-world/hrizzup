@@ -1,0 +1,102 @@
+/* Demo backdrop: a corkboard. */
+.ik-demo { margin: 0; }
+.ik-demo__stage {
+  min-height: 100vh;
+  display: grid;
+  place-items: center;
+  padding: 24px;
+  box-sizing: border-box;
+  background-color: #b98a55;
+  background-image:
+    radial-gradient(rgba(90, 55, 20, 0.35) 1px, transparent 1.5px),
+    radial-gradient(rgba(255, 230, 190, 0.3) 1px, transparent 1.5px);
+  background-size: 7px 7px, 11px 11px;
+  background-position: 0 0, 3px 4px;
+}
+
+.ik-include-my-badges-copy {
+  --ik-font: "Trebuchet MS", sans-serif;
+  --ik-code-font: "Courier New", Courier, monospace;
+  --ik-paper: #fffdf3;
+  --ik-ink: #2c2438;
+  --ik-accent: #ff7aa8;
+  --ik-pin: #d6332b;
+  --ik-edge: #2c2438;
+  --ik-code-bg: #1d1a2b;
+  --ik-code-text: #b6f2c8;
+  --ik-badge-scale: 2;
+  position: relative;
+  box-sizing: border-box;
+  width: min(100%, 700px);
+  padding: clamp(18px, 4vw, 34px) clamp(14px, 4vw, 34px) clamp(14px, 3vw, 26px);
+  font-family: var(--ik-font);
+  color: var(--ik-ink);
+  background: var(--ik-paper);
+  border: 3px solid var(--ik-edge);
+  box-shadow: 6px 8px 0 rgba(40, 20, 0, 0.4);
+  transform: rotate(-0.8deg);
+}
+.ik-include-my-badges-copy::before {
+  content: "";
+  position: absolute;
+  top: -10px;
+  left: 50%;
+  width: 20px;
+  height: 20px;
+  margin-left: -10px;
+  background: radial-gradient(circle at 35% 35%, #ff8a80, var(--ik-pin) 60%);
+  border-radius: 50%;
+  box-shadow: 2px 3px 0 rgba(0, 0, 0, 0.35);
+}
+.ik-include-my-badges-copy__title {
+  margin: 0 0 6px;
+  font: bold clamp(28px, 6vw, 44px) / 1 var(--ik-font);
+  color: var(--ik-accent);
+  text-shadow: 2px 2px 0 var(--ik-ink);
+  text-transform: lowercase;
+}
+.ik-include-my-badges-copy__lead { margin: 0 0 16px; font-size: clamp(14px, 2.3vw, 17px); line-height: 1.45; }
+.ik-include-my-badges-copy__rack {
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(min(100%, 176px), 1fr));
+  gap: 14px;
+  margin: 0 0 16px;
+  padding: 0;
+  list-style: none;
+}
+.ik-include-my-badges-copy__rack li { display: grid; justify-items: center; }
+.ik-include-my-badges-copy__badge {
+  display: block;
+  width: calc(88px * var(--ik-badge-scale));
+  max-width: 100%;
+  padding: 0;
+  line-height: 0;
+  background: none;
+  border: 0;
+  cursor: pointer;
+  box-shadow: 3px 3px 0 var(--ik-ink);
+  transition: transform 0.15s;
+}
+.ik-include-my-badges-copy__badge svg { display: block; width: 100%; height: auto; image-rendering: pixelated; }
+.ik-include-my-badges-copy__badge:hover { transform: translate(-2px, -2px) rotate(-1.5deg); }
+.ik-include-my-badges-copy__badge:active { transform: translate(2px, 2px); box-shadow: none; }
+.ik-include-my-badges-copy__badge[aria-pressed="true"] { outline: 3px solid var(--ik-accent); outline-offset: 3px; }
+.ik-include-my-badges-copy__badge:focus-visible { outline: 3px dashed var(--ik-ink); outline-offset: 4px; }
+.ik-include-my-badges-copy__label { display: block; margin-bottom: 4px; font-size: 13px; font-weight: bold; letter-spacing: 0.05em; text-transform: uppercase; }
+.ik-include-my-badges-copy__code {
+  display: block;
+  box-sizing: border-box;
+  width: 100%;
+  padding: 10px 12px;
+  font: clamp(11px, 1.9vw, 14px) / 1.5 var(--ik-code-font);
+  color: var(--ik-code-text);
+  background: var(--ik-code-bg);
+  border: 2px solid var(--ik-edge);
+  resize: none;
+}
+.ik-include-my-badges-copy__status { min-height: 2.6em; margin: 8px 0 0; font-size: 13px; font-style: italic; }
+.ik-include-my-badges-copy__status--ok { font-style: normal; font-weight: bold; color: #0b6b3a; }
+@media (prefers-reduced-motion: reduce) {
+  .ik-include-my-badges-copy__badge { transition: none; }
+  .ik-include-my-badges-copy__badge:hover { transform: none; }
+}

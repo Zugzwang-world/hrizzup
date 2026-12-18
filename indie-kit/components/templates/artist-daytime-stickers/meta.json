@@ -1,0 +1,33 @@
+{
+  "id": "templates/artist-daytime-stickers",
+  "name": "Artist home with time-of-day themes",
+  "category": "templates",
+  "pattern": "home-page-template",
+  "summary": "Cute artist home page: seven draggable character stickers, four time-of-day themes, falling snow, a poll, character dialogue and a freeze-animation switch.",
+  "tags": ["template", "homepage", "artist", "stickers", "theme", "poll", "dialogue", "snow"],
+  "aesthetics": ["kawaii", "handmade", "stationery"],
+  "provenance": "observed",
+  "sources": [
+    {
+      "site": "kiwimeowo.neocities.org",
+      "url": "https://kiwimeowo.neocities.org",
+      "note": "Borrows the single column with a navbar shown twice, the draggable character strip at the top, time-of-day themes, a poll, character dialogue and a switch that freezes animation."
+    }
+  ],
+  "tokens": {
+    "--ik-bg": "page colour (changes with the theme)",
+    "--ik-surface": "card colour",
+    "--ik-text": "text colour",
+    "--ik-accent": "accent colour",
+    "--ik-border": "outline colour",
+    "--ik-tile-1": "art tile and bubble colour",
+    "--ik-tile-2": "second art tile colour",
+    "--ik-font-head": "heading font",
+    "--ik-font-body": "body font"
+  },
+  "slots": ["header", "controls", "navigation", "draggable characters", "announcements", "news", "repeated navigation", "now playing", "art", "poll", "dialogue", "updates", "credits", "contact"],
+  "js": true,
+  "motion": "css",
+  "a11y": "Stickers are buttons that also move with arrow keys; a freeze switch stops animation and reduced motion hides snow; theme choice is a labelled select.",
+  "seen_on": []
+}

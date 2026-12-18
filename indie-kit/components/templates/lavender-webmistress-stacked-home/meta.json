@@ -1,0 +1,33 @@
+{
+  "id": "templates/lavender-webmistress-stacked-home",
+  "name": "Lavender webmistress stacked home",
+  "category": "templates",
+  "pattern": "home-page-template",
+  "summary": "A classic stacked personal home: banner, intro, profile, nav, At the Moment, calendar, rings, cliques, past-layouts archive, link buttons and a chatbox.",
+  "tags": ["template", "webmistress", "calendar", "webring", "chatbox", "cliques", "archive"],
+  "aesthetics": ["web1", "2000s", "kawaii", "handmade"],
+  "provenance": "observed",
+  "sources": [
+    {
+      "site": "avenue.neocities.org",
+      "url": "https://avenue.neocities.org",
+      "note": "Borrows the long stacked page of banner, profile, horizontal nav, status box, calendar, rings and cliques, link-to-me strip, chatbox, and the habit of keeping past layouts browsable."
+    }
+  ],
+  "tokens": {
+    "--ik-bg": "page background",
+    "--ik-surface": "main panel colour",
+    "--ik-text": "text colour",
+    "--ik-accent": "frames, headings, nav bar",
+    "--ik-border": "dotted borders",
+    "--ik-hi": "highlight for the current item",
+    "--ik-link": "link colour",
+    "--ik-font-head": "heading font",
+    "--ik-font-body": "body font"
+  },
+  "slots": ["banner", "intro", "profile", "nav", "other sites", "at the moment", "calendar", "rings", "cliques", "past layouts", "link to me", "chatbox", "footer"],
+  "js": true,
+  "motion": "none",
+  "a11y": "Calendar days and layout switches are real buttons with pressed state; the chat list is a polite live region; nothing animates.",
+  "seen_on": []
+}

@@ -1,0 +1,34 @@
+{
+  "id": "templates/table-era-dashboard",
+  "name": "Table-era world dashboard",
+  "category": "templates",
+  "pattern": "home-page-template",
+  "summary": "Late-90s table-style home page with icon nav grid, MIDI player, clocks, a live world-data window, guestbook, egg pet and a button wall.",
+  "tags": ["template", "homepage", "90s", "table", "dashboard", "midi", "guestbook", "counter"],
+  "aesthetics": ["90s", "web1", "handmade"],
+  "provenance": "observed",
+  "sources": [
+    {
+      "site": "displayman.neocities.org",
+      "url": "https://displayman.neocities.org",
+      "note": "Borrows the centred single column of boxes on a tiled background, the icon nav grid, the construction strip and the home-page-as-live-dashboard idea."
+    }
+  ],
+  "tokens": {
+    "--ik-page": "page paper colour",
+    "--ik-text": "text colour",
+    "--ik-link": "link colour",
+    "--ik-visited": "visited link colour",
+    "--ik-accent": "red accent",
+    "--ik-banner-a": "banner gradient middle",
+    "--ik-banner-b": "banner gradient ends",
+    "--ik-rule": "heading and rule colour",
+    "--ik-font-head": "heading font",
+    "--ik-font-body": "body font"
+  },
+  "slots": ["banner", "welcome", "construction", "navigation", "news ticker", "music player", "best viewed badges", "clocks", "world data", "guestbook", "pet", "webcams", "counters", "buttons"],
+  "js": true,
+  "motion": "css",
+  "a11y": "Native links, buttons and labelled form fields; the news list is plain text that scrolls only when motion is allowed; music starts only on Play.",
+  "seen_on": []
+}

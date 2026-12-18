@@ -1,0 +1,24 @@
+{
+  "id": "motion/hover-border-draw",
+  "name": "Hover border draw",
+  "category": "motion",
+  "pattern": "hover-border-draw",
+  "summary": "A border that draws itself around any box, heading or button on hover, one side after another, and retraces when you leave.",
+  "tags": ["hover", "border", "outline", "draw", "button", "frame"],
+  "aesthetics": ["minimal", "handmade", "terminal"],
+  "provenance": "common-pattern",
+  "sources": [],
+  "tokens": {
+    "--ik-duration": "time to draw all four sides",
+    "--ik-delay": "wait before drawing starts",
+    "--ik-ease": "easing of the drawing (linear keeps the pen speed even)",
+    "--ik-color": "line colour",
+    "--ik-width": "line thickness",
+    "--ik-gap": "how far the line sits outside the element"
+  },
+  "slots": ["any element with room around it; optional --amber and --pink colour variants"],
+  "js": true,
+  "motion": "css",
+  "a11y": "Also draws on keyboard focus-visible, so it doubles as a focus ring; the only script is the demo's hold switch; with reduced motion the full border simply fades in.",
+  "seen_on": []
+}

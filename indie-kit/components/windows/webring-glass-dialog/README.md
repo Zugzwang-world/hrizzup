@@ -5,7 +5,7 @@ Webring navigation as a translucent glass dialog with an icon and Previous, Rand
 A webring widget in the style of an early-2010s desktop dialog box: a frosted-glass frame with a glowing title, a white body with a ring icon, a blue main instruction, and a button strip with Previous, Random and the default Next. Pressing a button changes which ring member the faux browser behind it is showing. The dialog can be dragged by its title bar, closed with the red button, and brought back from the taskbar.
 
 ## Seen on
-[foggybear42.site](https://foggybear42.site/) shows its webring navigation as a Windows 7 style dialog with an icon and Previous, Random and Next buttons. Ours is an original rebuild of the idea, with our own colours, icon and ring members, and no system artwork.
+[foggybear42.site](https://foggybear42.site/) shows its webring navigation as a glassy late-2000s desktop dialog with an icon and Previous, Random and Next buttons. Ours is an original rebuild of the idea, with our own colours, icon and ring members, and no system artwork.
 
 ## Anatomy
 - `.ik-webring-glass-dialog` - the whole desktop and root; `data-ik-ring` names the ring

@@ -1,0 +1,139 @@
+/* Demo backdrop: a photocopied zine page. */
+.ik-demo { margin: 0; }
+.ik-demo__stage {
+  min-height: 100vh;
+  box-sizing: border-box;
+  display: grid;
+  place-items: center;
+  padding: clamp(10px, 3vw, 30px);
+  background-color: #f1e6c6;
+  background-image: radial-gradient(#cdbb8a 1px, transparent 1.5px);
+  background-size: 14px 14px;
+  font-family: "Courier New", Courier, monospace;
+  color: #161616;
+}
+.ik-demo__sheet {
+  width: min(100%, 860px);
+  box-sizing: border-box;
+  padding: clamp(14px, 3vw, 28px);
+  background: #fffdf5;
+  border: 3px solid #161616;
+  box-shadow: 8px 8px 0 #161616;
+}
+.ik-demo__head {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: flex-end;
+  justify-content: space-between;
+  gap: 12px;
+}
+.ik-demo__kicker { margin: 0; font-size: clamp(11px, 2vw, 13px); letter-spacing: 0.14em; text-transform: uppercase; }
+.ik-demo__title {
+  margin: 2px 0 0;
+  font: 400 clamp(30px, 6vw, 54px)/1 Impact, "Arial Narrow Bold", sans-serif;
+  letter-spacing: 0.02em;
+  text-transform: uppercase;
+}
+.ik-demo__note { margin: 12px 0 0; font-size: clamp(13px, 2.2vw, 16px); }
+.ik-demo__btn {
+  font: 700 14px "Courier New", Courier, monospace;
+  padding: 9px 14px;
+  background: #ffd23f;
+  color: #161616;
+  border: 3px solid #161616;
+  cursor: pointer;
+}
+.ik-demo__btn[aria-pressed="true"] { background: #161616; color: #ffd23f; }
+.ik-demo__btn:focus-visible { outline: 3px dashed #e0245e; outline-offset: 3px; }
+.ik-demo__grid {
+  margin-top: 22px;
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(min(100%, 180px), 1fr));
+  gap: 18px;
+}
+.ik-demo__cell {
+  margin: 0;
+  min-height: 210px;
+  box-sizing: border-box;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  justify-content: center;
+  gap: 18px;
+  padding: 14px;
+  border: 2px dashed #161616;
+  background: repeating-linear-gradient(45deg, #fffdf5 0 10px, #f7efd8 10px 20px);
+}
+.ik-demo__cell figcaption { font-size: 12px; letter-spacing: 0.12em; text-transform: uppercase; }
+.ik-demo__head2 {
+  margin: 0;
+  max-width: 100%;
+  padding: 6px 10px;
+  background: #5fd0ff;
+  border: 3px solid #161616;
+  font: 400 clamp(22px, 4vw, 30px)/1.05 Impact, "Arial Narrow Bold", sans-serif;
+  text-transform: uppercase;
+  text-align: center;
+}
+.ik-demo__pill {
+  padding: 12px 18px;
+  background: #ff5fa2;
+  color: #161616;
+  border: 3px solid #161616;
+  font: 700 16px "Courier New", Courier, monospace;
+  text-decoration: none;
+}
+.ik-demo__polaroid {
+  padding: 8px 8px 6px;
+  background: #fffdf5;
+  border: 3px solid #161616;
+  text-align: center;
+  font-size: 13px;
+  transform: rotate(-3deg);
+}
+.ik-demo__polaroid svg { display: block; max-width: 100%; height: auto; }
+
+/* Component */
+.ik-hover-lift-shadow {
+  --ik-duration: 0.18s;
+  --ik-delay: 0s;
+  --ik-ease: cubic-bezier(0.3, 1.5, 0.5, 1);
+  --ik-distance: 8px;
+  --ik-shadow-color: #161616;
+  --ik-rest-offset: 2px;
+  display: inline-block;
+  max-width: 100%;
+  box-sizing: border-box;
+  transform: translate(0, 0);
+  filter: drop-shadow(var(--ik-rest-offset) var(--ik-rest-offset) 0 var(--ik-shadow-color));
+  transition:
+    transform var(--ik-duration) var(--ik-ease) var(--ik-delay),
+    filter var(--ik-duration) var(--ik-ease) var(--ik-delay);
+  cursor: pointer;
+}
+.ik-hover-lift-shadow:hover,
+.ik-hover-lift-shadow:focus-visible,
+.ik-hover-lift-shadow[data-ik-on] {
+  transform: translate(calc(var(--ik-distance) * -1), calc(var(--ik-distance) * -1));
+  filter: drop-shadow(
+    calc(var(--ik-rest-offset) + var(--ik-distance)) calc(var(--ik-rest-offset) + var(--ik-distance)) 0 var(--ik-shadow-color)
+  );
+}
+.ik-hover-lift-shadow:active {
+  transform: translate(0, 0);
+  filter: drop-shadow(var(--ik-rest-offset) var(--ik-rest-offset) 0 var(--ik-shadow-color));
+  transition-duration: 0.06s;
+}
+.ik-hover-lift-shadow:focus-visible { outline: 3px dashed #e0245e; outline-offset: 6px; }
+
+@media (prefers-reduced-motion: reduce) {
+  .ik-hover-lift-shadow {
+    transition: filter 0.2s linear;
+  }
+  .ik-hover-lift-shadow:hover,
+  .ik-hover-lift-shadow:focus-visible,
+  .ik-hover-lift-shadow[data-ik-on] {
+    transform: none;
+    filter: drop-shadow(calc(var(--ik-rest-offset) + var(--ik-distance) / 2) calc(var(--ik-rest-offset) + var(--ik-distance) / 2) 0 var(--ik-shadow-color));
+  }
+}

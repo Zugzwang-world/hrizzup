@@ -12,8 +12,8 @@ The dedicated "player page" a personal site links to from its music block: a chu
 - `__win`, `__bar` - a window and its striped title bar (`--main`, `--eq`, `--list` variants)
 - `__lcd`, `__time`, `__scope`, `__marquee`, `__tags` - the display
 - `__progress`, `__vol`, `__buttons` - position, volume, transport
-- `__eq` - three band sliders and a flat button
-- `__list` - the playlist, one button per track
+- `__eq` - three band sliders, a `__scale` of dB marks and a flat button
+- `__list` - the playlist, one button per track, with a `__total` line under it
 
 ## Customise
 | Token | Controls |
@@ -25,7 +25,7 @@ The dedicated "player page" a personal site links to from its music block: a chu
 | `--ik-text` | text colour |
 | `--ik-scroll-time` | marquee speed |
 
-Slots: window titles, the `TRACKS` array at the top of `script.js` (title, length label, notes, tempo, waveform), hint text.
+Slots: window titles, the `TRACKS` array at the top of `script.js` (title, length label, notes, tempo, waveform), total line, hint text.
 
 ## Behaviour
 Play starts a WebAudio loop of the current track; the last note's loop moves on to the next track. Pause suspends, stop rewinds, prev/next switch (and keep playing if it was playing). EQ sliders drive low-shelf, peaking and high-shelf filters. The bars come from an analyser and are drawn only while playing. Nothing is stored. With reduced motion the title stops scrolling. To use real files, replace `createSynth` with an `<audio>` element and keep the same buttons.

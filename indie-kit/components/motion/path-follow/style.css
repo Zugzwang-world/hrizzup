@@ -1,0 +1,115 @@
+/* Component: a registered angle spins 0 to 360 degrees; the position is a sine and cosine of it. */
+@property --ik-t {
+  syntax: "<angle>";
+  inherits: false;
+  initial-value: 0deg;
+}
+.ik-path-follow {
+  --ik-duration: 9s;
+  --ik-delay: 0s;
+  --ik-ease: linear;
+  --ik-w: 6.6em;
+  --ik-h: 6em;
+  display: inline-block;
+  animation: ik-path-follow-run var(--ik-duration) var(--ik-ease) calc(var(--ik-delay) - var(--ik-duration) * var(--ik-i, 0) / 6) infinite;
+  transform: translate(calc(var(--ik-w) * cos(var(--ik-t))), calc(var(--ik-h) * sin(var(--ik-t))));
+}
+.ik-path-follow--eight {
+  --ik-h: 5.4em;
+  transform: translate(calc(var(--ik-w) * cos(var(--ik-t))), calc(var(--ik-h) * sin(calc(var(--ik-t) * 2))));
+}
+.ik-path-follow--oval {
+  --ik-h: 6.2em;
+  --ik-duration: 7s;
+}
+.ik-path-follow--wave {
+  --ik-h: 5.8em;
+  --ik-duration: 12s;
+  transform: translate(calc(var(--ik-w) * cos(var(--ik-t))), calc(var(--ik-h) * sin(calc(var(--ik-t) * 3))));
+}
+.ik-path-follow[data-ik-paused] { animation-play-state: paused; }
+@keyframes ik-path-follow-run {
+  from { --ik-t: 0deg; }
+  to { --ik-t: 360deg; }
+}
+@media (prefers-reduced-motion: reduce) {
+  .ik-path-follow { animation: none; }
+}
+
+/* Demo backdrop: pastel notebook paper with a faint grid. */
+.ik-demo { margin: 0; }
+.ik-demo__stage {
+  min-height: 100vh;
+  box-sizing: border-box;
+  padding: clamp(10px, 2.4vw, 26px);
+  display: flex;
+  flex-direction: column;
+  justify-content: center;
+  gap: clamp(10px, 2vw, 20px);
+  font-family: "Comic Sans MS", "Comic Neue", "Chalkboard SE", cursive;
+  color: #4a2f63;
+  background-color: #fff3f8;
+  background-image:
+    linear-gradient(rgba(255, 143, 185, 0.22) 1px, transparent 1px),
+    linear-gradient(90deg, rgba(255, 143, 185, 0.22) 1px, transparent 1px);
+  background-size: 22px 22px;
+}
+.ik-demo__head { display: flex; flex-wrap: wrap; align-items: center; justify-content: space-between; gap: 10px; }
+.ik-demo__title { margin: 0; font-size: clamp(18px, 3.2vw, 30px); color: #c2306e; }
+.ik-demo__title span { display: block; font-size: 0.5em; color: #4a2f63; }
+.ik-demo__switch { display: inline-flex; align-items: center; gap: 8px; font-size: 14px; cursor: pointer; }
+.ik-demo__switch input { position: absolute; opacity: 0; width: 1px; height: 1px; }
+.ik-demo__track-sw { position: relative; width: 44px; height: 24px; border: 3px solid #4a2f63; border-radius: 14px; background: #fff; }
+.ik-demo__track-sw::after { content: ""; position: absolute; top: 3px; left: 3px; width: 12px; height: 12px; border-radius: 50%; background: #ff8fb9; border: 2px solid #4a2f63; transition: transform 0.2s; }
+.ik-demo__switch input:checked + .ik-demo__track-sw { background: #ffd84a; }
+.ik-demo__switch input:checked + .ik-demo__track-sw::after { transform: translateX(20px); }
+.ik-demo__switch input:focus-visible + .ik-demo__track-sw { outline: 3px solid #c2306e; outline-offset: 2px; }
+
+.ik-demo__tiles { display: grid; grid-template-columns: repeat(auto-fit, minmax(min(100%, 210px), 1fr)); gap: clamp(10px, 2vw, 20px); }
+.ik-demo__tile {
+  margin: 0;
+  padding: 10px;
+  background: #fff;
+  border: 3px solid #4a2f63;
+  border-radius: 6px;
+  box-shadow: 5px 5px 0 #ff8fb9;
+}
+.ik-demo__tile:nth-child(2) { box-shadow: 5px 5px 0 #7fd6c2; }
+.ik-demo__tile:nth-child(3) { box-shadow: 5px 5px 0 #ffd84a; }
+.ik-demo__label { margin: 0 0 6px; font-size: 13px; text-align: center; }
+.ik-demo__track { container-type: inline-size; aspect-ratio: 1; background: #fffaf0; border: 2px dashed #c9a9de; }
+.ik-demo__plane { font-size: 6.25cqw; width: 100%; height: 100%; display: grid; place-items: center; overflow: hidden; }
+.ik-demo__route { grid-area: 1 / 1; width: 100%; height: 100%; }
+.ik-demo__route path { fill: none; stroke: #ff8fb9; stroke-width: 1.6; stroke-dasharray: 3 3; stroke-linejoin: round; }
+.ik-demo__plane > :not(.ik-demo__route) { grid-area: 1 / 1; }
+.ik-demo__bee { width: 3em; height: auto; }
+.ik-demo__bee--small { width: 2.3em; }
+.ik-demo__pill {
+  margin: 0;
+  padding: 0.3em 0.8em;
+  font-size: 1.3em;
+  color: #fff;
+  background: #c2306e;
+  border: 0.12em solid #4a2f63;
+  border-radius: 1em;
+  box-shadow: 0.12em 0.12em 0 #4a2f63;
+  /* this element's font is 1.3x the plane's, so its em-based route is shrunk to match */
+  --ik-w: 4em;
+  --ik-h: 4.31em;
+}
+.ik-demo__btn {
+  padding: 0.5em 0.9em;
+  font-size: 1.1em;
+  font-weight: bold;
+  color: #2c1a40;
+  text-decoration: none;
+  background: #7fd6c2;
+  border: 0.14em solid #4a2f63;
+  border-radius: 0.5em;
+  box-shadow: 0.14em 0.14em 0 #4a2f63;
+  --ik-w: 4.55em;
+  --ik-h: 5.27em;
+}
+.ik-demo__btn:focus-visible { outline: 3px solid #c2306e; outline-offset: 3px; }
+.ik-demo__note { margin: 0; padding: 10px 14px; font-size: 14px; line-height: 1.5; background: #fff7c2; border: 2px solid #4a2f63; transform: rotate(-0.6deg); }
+.ik-demo__note code { font-family: "Courier New", Courier, monospace; background: #fff; padding: 0 4px; }

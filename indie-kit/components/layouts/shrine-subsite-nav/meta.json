@@ -25,7 +25,7 @@
     "--ik-glow": "panel glow",
     "--ik-fade": "recolour fade time"
   },
-  "slots": ["site title and top links", "nine shrines via data-ik-name, data-ik-glyph, data-ik-hue, data-ik-blurb", "footer"],
+  "slots": ["site title and top links", "nine shrines via data-ik-name, data-ik-glyph, data-ik-hue, data-ik-blurb, data-ik-rooms, data-ik-tended", "footer"],
   "js": true,
   "motion": "css",
   "a11y": "Shrines are real buttons marked with aria-current; the panel is an aria-live region; reduced motion stops the glow and fades.",

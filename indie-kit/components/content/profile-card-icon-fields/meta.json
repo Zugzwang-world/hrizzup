@@ -1,0 +1,31 @@
+{
+  "id": "content/profile-card-icon-fields",
+  "name": "Profile card with icon fields",
+  "category": "content",
+  "pattern": "about-me-card",
+  "summary": "A pixel-window profile card with a drawn avatar, five icon-labelled fact rows (name, age, pronouns, music) and a dashed bio box.",
+  "tags": ["profile", "about", "pixel", "facts", "bio", "icons"],
+  "aesthetics": ["pixel", "kawaii", "handmade"],
+  "provenance": "observed",
+  "sources": [
+    { "site": "plasticdino.net", "url": "https://plasticdino.net/", "note": "A profile that lists small icon-labelled fields such as name, age, pronouns and favourite music, followed by a bio paragraph." }
+  ],
+  "tokens": {
+    "--ik-ink": "text and outline colour",
+    "--ik-card": "card paper",
+    "--ik-bar": "title bar colour",
+    "--ik-bar-text": "title bar text",
+    "--ik-field": "fact row background",
+    "--ik-field-line": "fact row border and label colour",
+    "--ik-accent": "pink accent",
+    "--ik-font-head": "label and heading font",
+    "--ik-font-body": "body font",
+    "--ik-icon-size": "size of the pixel icons",
+    "--ik-avatar-size": "avatar width"
+  },
+  "slots": ["name", "five fact rows with icon, label and value", "status line", "bio paragraph"],
+  "js": false,
+  "motion": "none",
+  "a11y": "Facts are a real description list, pixel icons are decorative and hidden from screen readers, text is high contrast.",
+  "seen_on": []
+}

@@ -1,0 +1,32 @@
+{
+  "id": "templates/unstyled-sitemap-stamp-archive",
+  "name": "Unstyled sitemap and stamp archive",
+  "category": "templates",
+  "pattern": "home-page-template",
+  "summary": "A near-unstyled archive home: a long sitemap with new! tags, a filterable wall of blinkies and stamps, badge stack, cursor link and an under-construction strip.",
+  "tags": ["template", "sitemap", "archive", "stamps", "blinkies", "unstyled", "badges", "cursor"],
+  "aesthetics": ["web1", "zine", "handmade", "minimal"],
+  "provenance": "observed",
+  "sources": [
+    {
+      "site": "liedown1.neocities.org",
+      "url": "https://liedown1.neocities.org",
+      "note": "Borrows the plain single column of headings and bullet lists: a desktop and mobile split, a huge sitemap with new tags, a sorted wall of tiny graphics, stacked badges, a cursor link and a construction strip."
+    }
+  ],
+  "tokens": {
+    "--ik-bg": "page background",
+    "--ik-surface": "panel colour",
+    "--ik-text": "text colour",
+    "--ik-accent": "link colour",
+    "--ik-border": "rule colour",
+    "--ik-visited": "visited link colour",
+    "--ik-font-head": "heading font",
+    "--ik-font-body": "body font"
+  },
+  "slots": ["cursor link", "version nav", "header", "sitemap", "sister sitemap", "graphics wall", "badge stack", "contact", "construction strip", "footer"],
+  "js": true,
+  "motion": "css",
+  "a11y": "Filters are buttons with pressed state; pictures are keyboard focusable and toggle with Enter or Space; the new tags and hammering worker stop under reduced motion.",
+  "seen_on": []
+}

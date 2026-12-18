@@ -1,0 +1,35 @@
+{
+  "id": "templates/blue-musician-splash-left-nav",
+  "name": "Blue musician site with splash and left nav",
+  "category": "templates",
+  "pattern": "home-page-template",
+  "summary": "A calm all-blue musician site: an honest warning splash, a left menu with one-line descriptions, a latest release, chatbox and a release archive with mini players.",
+  "tags": ["template", "musician", "blue", "splash", "sidebar", "releases", "chatbox"],
+  "aesthetics": ["web1", "minimal", "handmade"],
+  "provenance": "observed",
+  "sources": [
+    {
+      "site": "14-4ml.net",
+      "url": "https://14-4ml.net/",
+      "note": "Borrows its structure and mood: a polite expectations-setting splash, then a left menu where every item carries a one-line description, beside a main column and a year-grouped release archive."
+    }
+  ],
+  "tokens": {
+    "--ik-bg": "page background inside the frame",
+    "--ik-surface": "white panel colour",
+    "--ik-text": "text colour",
+    "--ik-accent": "link and bar blue",
+    "--ik-accent-soft": "pale blue for the menu and buttons",
+    "--ik-border": "rules and outlines",
+    "--ik-visited": "visited link colour",
+    "--ik-deep": "deep blue for headings and the top bar",
+    "--ik-font-head": "heading font",
+    "--ik-font-body": "body font",
+    "--ik-font-mono": "small labels and players"
+  },
+  "slots": ["splash", "topbar", "menu", "welcome", "latest release", "chatbox", "release archive", "footer links"],
+  "js": true,
+  "motion": "css",
+  "a11y": "Menu, filters and players are real links and buttons with a current-page marker; sound starts only when a player button is pressed; the splash wave stops under reduced motion.",
+  "seen_on": []
+}

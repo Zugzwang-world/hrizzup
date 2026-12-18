@@ -1,0 +1,34 @@
+{
+  "id": "templates/pixel-resource-column",
+  "name": "Pixel resource column",
+  "category": "templates",
+  "pattern": "home-page-template",
+  "summary": "A chunky centred-column graphics-resource home page: text nav, calm-mode warning, stamps, 88x31 button wall, webring and hyphen footer.",
+  "tags": ["template", "pixel", "graphics", "resources", "stamps", "buttons", "webring", "home-page"],
+  "aesthetics": ["pixel", "handmade", "web1", "90s"],
+  "provenance": "observed",
+  "sources": [
+    {
+      "site": "pixelsafari.neocities.org",
+      "url": "https://pixelsafari.neocities.org",
+      "note": "Borrows the single chunky column of a graphics-resource site whose own home page is a specimen sheet of the stamps, buttons and dividers it gives away."
+    }
+  ],
+  "tokens": {
+    "--ik-page": "column background",
+    "--ik-ink": "text and outline colour",
+    "--ik-muted": "secondary text colour",
+    "--ik-accent": "title and highlight pink",
+    "--ik-accent-2": "yellow accents",
+    "--ik-link": "link and button blue",
+    "--ik-border": "column frame colour",
+    "--ik-font": "body font stack",
+    "--ik-heading-font": "heading font stack",
+    "--ik-step": "hard-shadow offset of the title"
+  },
+  "slots": ["nav", "header", "warning", "stats", "vine", "stamps", "buttons", "ring", "badge", "footer"],
+  "js": true,
+  "motion": "css",
+  "a11y": "Real links and buttons; a calm-mode switch stops every wiggle and starts on for reduced motion; the code box is a labelled read-only textarea.",
+  "seen_on": []
+}

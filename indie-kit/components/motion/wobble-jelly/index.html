@@ -1,0 +1,51 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Wobble jelly - indie-kit</title>
+<link rel="stylesheet" href="style.css">
+</head>
+<body class="ik-demo">
+<main class="ik-demo__stage">
+<header class="ik-demo__head">
+  <h1 class="ik-demo__title">Jelly Shelf <small>(please do not poke)</small></h1>
+  <button class="ik-demo__btn" type="button" data-ik-pause aria-pressed="false">&#9208; Pause</button>
+</header>
+<!-- ik:start -->
+<div class="ik-demo__grid">
+  <figure class="ik-demo__card">
+    <div class="ik-demo__specimen">
+      <svg class="ik-wobble-jelly ik-demo__art" viewBox="0 0 100 90" role="img" aria-label="A green jelly blob with a happy face">
+        <path d="M14 82 Q6 40 30 22 Q50 6 70 22 Q94 40 86 82 Z" fill="#7dff9a" stroke="#1d9a45" stroke-width="4" stroke-linejoin="round"/>
+        <path d="M26 40 Q30 28 40 24" fill="none" stroke="#e8ffee" stroke-width="5" stroke-linecap="round"/>
+        <circle cx="38" cy="54" r="5" fill="#0f3d1d"/><circle cx="62" cy="54" r="5" fill="#0f3d1d"/>
+        <path d="M42 66 Q50 74 58 66" fill="none" stroke="#0f3d1d" stroke-width="4" stroke-linecap="round"/>
+      </svg>
+    </div>
+    <figcaption class="ik-demo__label">blob sticker</figcaption>
+  </figure>
+  <figure class="ik-demo__card">
+    <div class="ik-demo__specimen">
+      <h2 class="ik-wobble-jelly ik-demo__heading" style="--ik-i:1">WOBBLE</h2>
+    </div>
+    <figcaption class="ik-demo__label">heading</figcaption>
+  </figure>
+  <figure class="ik-demo__card">
+    <div class="ik-demo__specimen">
+      <button class="ik-wobble-jelly ik-demo__cta" type="button" style="--ik-i:2">squish me</button>
+    </div>
+    <figcaption class="ik-demo__label">button</figcaption>
+  </figure>
+  <figure class="ik-demo__card">
+    <div class="ik-demo__specimen">
+      <div class="ik-wobble-jelly ik-demo__pudding" style="--ik-i:3" role="img" aria-label="A strawberry pudding on a plate"><span class="ik-demo__cherry"></span></div>
+    </div>
+    <figcaption class="ik-demo__label">pudding picture</figcaption>
+  </figure>
+</div>
+<!-- ik:end -->
+</main>
+<script src="script.js"></script>
+</body>
+</html>

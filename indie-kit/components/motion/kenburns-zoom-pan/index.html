@@ -1,0 +1,82 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Ken Burns zoom and pan - indie-kit</title>
+<link rel="stylesheet" href="style.css">
+</head>
+<body class="ik-demo">
+<main class="ik-demo__stage">
+<div class="ik-demo__sheet">
+  <header class="ik-demo__head">
+    <div>
+      <p class="ik-demo__kicker">GALLERY 3 &mdash; slow looking</p>
+      <h1 class="ik-demo__title">Zoom &amp; pan, very slowly</h1>
+    </div>
+    <button class="ik-demo__btn ik-demo__pause" type="button" aria-pressed="false">Pause the drift</button>
+  </header>
+  <!-- ik:start -->
+  <div class="ik-demo__wall">
+    <figure class="ik-demo__mat ik-demo__mat--wide">
+      <div class="ik-kenburns-zoom-pan ik-kenburns-zoom-pan--pan-left">
+        <svg class="ik-kenburns-zoom-pan__pic" viewBox="0 0 300 200" preserveAspectRatio="xMidYMid slice" xmlns="http://www.w3.org/2000/svg" role="img" aria-label="A mountain lake at dawn, pines on the shore">
+          <defs>
+            <linearGradient id="ik-kb-dawn" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#4a6fb5"/><stop offset="0.55" stop-color="#f4a77a"/><stop offset="1" stop-color="#ffe0a8"/></linearGradient>
+            <linearGradient id="ik-kb-lake" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#e9a07c"/><stop offset="1" stop-color="#35588f"/></linearGradient>
+          </defs>
+          <rect width="300" height="200" fill="url(#ik-kb-dawn)"/>
+          <circle cx="206" cy="92" r="20" fill="#fff0b8"/>
+          <path d="M0 112 L40 70 L70 98 L110 54 L160 108 L200 80 L250 112 L300 90 V130 H0Z" fill="#7a6aa8"/>
+          <path d="M0 126 L50 92 L90 116 L140 84 L190 120 L240 96 L300 124 V140 H0Z" fill="#4b4a86"/>
+          <rect y="128" width="300" height="72" fill="url(#ik-kb-lake)"/>
+          <path d="M150 134 H262 M164 142 H250 M176 150 H238" stroke="#fff0b8" stroke-width="2.4" stroke-linecap="round" opacity="0.8"/>
+          <path d="M0 200 V150 L10 120 L20 150 L26 130 L36 156 L44 138 L56 200Z M244 200 V160 L256 124 L268 160 L276 140 L288 168 L300 150 V200Z" fill="#1c2c3a"/>
+        </svg>
+        <p class="ik-kenburns-zoom-pan__caption">Lake Ilmari, 6:10 am</p>
+      </div>
+    </figure>
+
+    <figure class="ik-demo__mat ik-demo__mat--tall">
+      <div class="ik-kenburns-zoom-pan ik-kenburns-zoom-pan--up-right">
+        <svg class="ik-kenburns-zoom-pan__pic" viewBox="0 0 200 300" preserveAspectRatio="xMidYMid slice" xmlns="http://www.w3.org/2000/svg" role="img" aria-label="A city skyline at night with lit windows and a pale moon">
+          <defs><linearGradient id="ik-kb-night" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#0b1030"/><stop offset="1" stop-color="#3a2a6a"/></linearGradient></defs>
+          <rect width="200" height="300" fill="url(#ik-kb-night)"/>
+          <circle cx="150" cy="60" r="24" fill="#f4f0d8"/><circle cx="160" cy="54" r="22" fill="#1a1c4a" opacity="0.3"/>
+          <g fill="#9ab"><circle cx="30" cy="30" r="1.4"/><circle cx="80" cy="50" r="1.2"/><circle cx="110" cy="22" r="1.4"/><circle cx="40" cy="90" r="1.2"/></g>
+          <rect x="6" y="150" width="42" height="150" fill="#14183a"/>
+          <rect x="52" y="110" width="36" height="190" fill="#1a1f4a"/>
+          <rect x="92" y="170" width="44" height="130" fill="#12163a"/>
+          <rect x="140" y="130" width="54" height="170" fill="#1a1f4a"/>
+          <g fill="#ffd96a"><rect x="12" y="160" width="6" height="8"/><rect x="26" y="176" width="6" height="8"/><rect x="12" y="192" width="6" height="8"/><rect x="36" y="208" width="6" height="8"/><rect x="58" y="124" width="6" height="8"/><rect x="72" y="140" width="6" height="8"/><rect x="58" y="172" width="6" height="8"/><rect x="72" y="204" width="6" height="8"/><rect x="100" y="186" width="6" height="8"/><rect x="118" y="202" width="6" height="8"/><rect x="146" y="146" width="6" height="8"/><rect x="164" y="162" width="6" height="8"/><rect x="180" y="146" width="6" height="8"/><rect x="152" y="196" width="6" height="8"/><rect x="176" y="220" width="6" height="8"/></g>
+          <rect y="270" width="200" height="30" fill="#0a0c22"/>
+        </svg>
+        <p class="ik-kenburns-zoom-pan__caption">City, after the rain</p>
+      </div>
+    </figure>
+
+    <figure class="ik-demo__mat ik-demo__mat--square">
+      <div class="ik-kenburns-zoom-pan ik-kenburns-zoom-pan--in">
+        <svg class="ik-kenburns-zoom-pan__pic" viewBox="0 0 240 240" preserveAspectRatio="xMidYMid slice" xmlns="http://www.w3.org/2000/svg" role="img" aria-label="A teapot and a cup on a table in front of a sunny window">
+          <rect width="240" height="240" fill="#e9d7b4"/>
+          <rect x="50" y="26" width="140" height="120" fill="#bfe3f2" stroke="#7a5a3a" stroke-width="8"/>
+          <path d="M120 26 V146 M50 86 H190" stroke="#7a5a3a" stroke-width="5"/>
+          <path d="M70 146 Q70 110 86 100 Q96 118 90 146Z M150 146 Q146 106 162 96 Q172 116 168 146Z" fill="#4f9a5a"/>
+          <rect y="168" width="240" height="72" fill="#a8703c"/>
+          <rect y="168" width="240" height="6" fill="#7a4a22"/>
+          <path d="M70 196 Q66 160 104 160 Q142 160 138 196Q138 214 104 214 Q70 214 70 196Z" fill="#d9503f" stroke="#7a2418" stroke-width="3"/>
+          <path d="M138 180 Q158 176 156 194 Q154 204 138 200" fill="none" stroke="#7a2418" stroke-width="5"/>
+          <rect x="92" y="150" width="24" height="10" rx="4" fill="#7a2418"/>
+          <path d="M146 202 H196 Q194 226 171 226 Q148 226 146 202Z" fill="#fff" stroke="#6a6a7a" stroke-width="3"/>
+          <path d="M160 190 Q166 180 160 172 M174 190 Q180 180 174 172" fill="none" stroke="#fff" stroke-width="3" stroke-linecap="round" opacity="0.8"/>
+        </svg>
+        <p class="ik-kenburns-zoom-pan__caption">Tea at four</p>
+      </div>
+    </figure>
+  </div>
+  <!-- ik:end -->
+</div>
+</main>
+<script src="script.js"></script>
+</body>
+</html>

@@ -17,7 +17,7 @@
   --ik-font: "Trebuchet MS", Verdana, sans-serif;
   --ik-paper: #fffaf0;
   --ik-ink: #4a2a3a;
-  --ik-accent: #e0457b;
+  --ik-accent: #c42e63;
   --ik-accent-soft: #ffd0df;
   --ik-line: #4a2a3a;
   --ik-icon-size: 28px;
@@ -115,6 +115,18 @@
   letter-spacing: 0.15em;
   transform: rotate(-3deg);
 }
+.ik-pixel-icon-page-list__big {
+  float: right;
+  width: clamp(64px, 14vw, 112px);
+  height: clamp(64px, 14vw, 112px);
+  margin: 0 0 8px 12px;
+  padding: 6px;
+  background: var(--ik-accent-soft);
+  border: 3px solid var(--ik-line);
+  box-shadow: 4px 4px 0 var(--ik-line);
+  transform: rotate(-3deg);
+}
+.ik-pixel-icon-page-list__big svg { display: block; width: 100%; height: 100%; image-rendering: pixelated; }
 .ik-pixel-icon-page-list__here { margin: 12px 0 8px; font-size: clamp(28px, 6vw, 44px); line-height: 1; }
 .ik-pixel-icon-page-list__blurb { margin: 0 0 14px; font-size: 16px; line-height: 28px; }
 .ik-pixel-icon-page-list__hint { margin: 0; font-size: 12px; font-style: italic; line-height: 18px; }

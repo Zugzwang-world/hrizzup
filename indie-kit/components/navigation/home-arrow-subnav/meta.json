@@ -1,0 +1,28 @@
+{
+  "id": "navigation/home-arrow-subnav",
+  "name": "Home and arrow sub-nav",
+  "category": "navigation",
+  "pattern": "breadcrumb-trail",
+  "summary": "A black top bar with a '\u2190 home' link and a you-are-in trail, over a one-line arrow-led sub-nav (overview, editorial, mixes) that switches the page's sections.",
+  "tags": ["navigation", "subnav", "arrows", "home-link", "tabs", "section"],
+  "aesthetics": ["minimal", "zine", "terminal"],
+  "provenance": "observed",
+  "sources": [
+    { "site": "14-4ml.net", "url": "https://14-4ml.net/music", "note": "The music section has a top bar with a back-to-home arrow link above a single line of arrow-led sub-pages (overview, editorial, mixes)." }
+  ],
+  "tokens": {
+    "--ik-bg": "page background",
+    "--ik-ink": "text and bar colour",
+    "--ik-muted": "secondary text",
+    "--ik-accent": "current item and hover arrow colour",
+    "--ik-line": "rule lines",
+    "--ik-font": "interface font",
+    "--ik-serif": "heading font",
+    "--ik-arrow-move": "how far an arrow slides on hover"
+  },
+  "slots": ["section title and intro", "three sub-nav links with matching panels", "the top bar wording"],
+  "js": true,
+  "motion": "css",
+  "a11y": "Plain links with aria-current on the active section, left and right arrow keys move between sections, the trail is a polite live region; reduced motion removes the arrow slide.",
+  "seen_on": []
+}

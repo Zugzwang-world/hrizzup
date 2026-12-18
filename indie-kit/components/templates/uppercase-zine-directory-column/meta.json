@@ -1,0 +1,32 @@
+{
+  "id": "templates/uppercase-zine-directory-column",
+  "name": "Uppercase zine directory column",
+  "category": "templates",
+  "pattern": "home-page-template",
+  "summary": "A tidy, all-caps, zine-like single column: changelog, mini player, icon grid, inventory pages with a wishlist, badge wall, rings, guestbook and link-me code.",
+  "tags": ["template", "zine", "uppercase", "directory", "player", "wishlist", "badges", "guestbook"],
+  "aesthetics": ["minimal", "zine", "handmade", "web1"],
+  "provenance": "observed",
+  "sources": [
+    {
+      "site": "ghostingpen.net",
+      "url": "https://ghostingpen.net",
+      "note": "Borrows the single column of labelled uppercase blocks: changelog, compact player, icon grid, inventory pages with asterisk bullets, badge rows, rings, guestbook, link-me and a repeated-tile footer strip."
+    }
+  ],
+  "tokens": {
+    "--ik-bg": "page background",
+    "--ik-surface": "paper sheet colour",
+    "--ik-text": "ink colour",
+    "--ik-accent": "single accent colour",
+    "--ik-border": "rule and border colour",
+    "--ik-muted": "secondary text",
+    "--ik-font-head": "heading font",
+    "--ik-font-body": "body font"
+  },
+  "slots": ["masthead", "changelog", "player", "resources", "where am i", "inventory", "wishlist", "badges", "webrings", "guestbook", "link me", "footer strip"],
+  "js": true,
+  "motion": "css",
+  "a11y": "Player buttons are labelled and report pressed state, volume is a range input; the footer tiles are decorative, spin in steps and stop under reduced motion; sound starts only on Play.",
+  "seen_on": []
+}

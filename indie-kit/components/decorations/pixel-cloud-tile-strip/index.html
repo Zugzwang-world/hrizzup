@@ -1,0 +1,58 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Pixel cloud tile strip - indie-kit</title>
+<link rel="stylesheet" href="style.css">
+</head>
+<body class="ik-demo">
+<main class="ik-demo__stage">
+<!-- ik:start -->
+<header class="ik-pixel-cloud-tile-strip" data-ik-tiles="5">
+  <svg class="ik-pixel-cloud-tile-strip__defs" width="0" height="0" aria-hidden="true" focusable="false">
+    <defs>
+      <symbol id="ik-pcts-tile" viewBox="0 0 64 32">
+        <rect width="64" height="32" class="ik-pixel-cloud-tile-strip__c1"/>
+        <rect y="10" width="64" height="12" class="ik-pixel-cloud-tile-strip__c2"/>
+        <rect y="22" width="64" height="10" class="ik-pixel-cloud-tile-strip__c3"/>
+        <rect x="18" y="5" width="10" height="3" class="ik-pixel-cloud-tile-strip__c5"/>
+        <rect x="14" y="8" width="18" height="4" class="ik-pixel-cloud-tile-strip__c4"/>
+        <rect x="34" y="6" width="12" height="3" class="ik-pixel-cloud-tile-strip__c5"/>
+        <rect x="30" y="9" width="20" height="5" class="ik-pixel-cloud-tile-strip__c4"/>
+        <rect x="8" y="12" width="48" height="6" class="ik-pixel-cloud-tile-strip__c4"/>
+        <rect x="4" y="16" width="56" height="6" class="ik-pixel-cloud-tile-strip__c4"/>
+        <rect x="10" y="22" width="44" height="2" class="ik-pixel-cloud-tile-strip__c6"/>
+        <rect x="6" y="20" width="52" height="2" class="ik-pixel-cloud-tile-strip__c6"/>
+        <rect x="12" y="13" width="4" height="2" class="ik-pixel-cloud-tile-strip__c5"/>
+      </symbol>
+    </defs>
+  </svg>
+  <div class="ik-pixel-cloud-tile-strip__strip" role="img" aria-label="A strip of five identical pixel clouds">
+    <svg class="ik-pixel-cloud-tile-strip__tile" viewBox="0 0 64 32" style="--ik-i:0" aria-hidden="true"><use href="#ik-pcts-tile"/></svg>
+    <svg class="ik-pixel-cloud-tile-strip__tile" viewBox="0 0 64 32" style="--ik-i:1" aria-hidden="true"><use href="#ik-pcts-tile"/></svg>
+    <svg class="ik-pixel-cloud-tile-strip__tile" viewBox="0 0 64 32" style="--ik-i:2" aria-hidden="true"><use href="#ik-pcts-tile"/></svg>
+    <svg class="ik-pixel-cloud-tile-strip__tile" viewBox="0 0 64 32" style="--ik-i:3" aria-hidden="true"><use href="#ik-pcts-tile"/></svg>
+    <svg class="ik-pixel-cloud-tile-strip__tile" viewBox="0 0 64 32" style="--ik-i:4" aria-hidden="true"><use href="#ik-pcts-tile"/></svg>
+  </div>
+  <div class="ik-pixel-cloud-tile-strip__body">
+    <h1 class="ik-pixel-cloud-tile-strip__title">Up On The Roof</h1>
+    <p class="ik-pixel-cloud-tile-strip__tag">notes on weather, tea and small machines</p>
+    <nav class="ik-pixel-cloud-tile-strip__nav" aria-label="Sections">
+      <a href="#" aria-current="page">forecast</a>
+      <a href="#">tea log</a>
+      <a href="#">gadgets</a>
+      <a href="#">about</a>
+    </nav>
+    <p class="ik-pixel-cloud-tile-strip__text">Five copies of one cloud, lined up like wallpaper. Yes, you can see the repeat. That is the whole joke, and also the whole charm. Use the buttons to change the hour or mind the gap.</p>
+    <div class="ik-pixel-cloud-tile-strip__controls">
+      <button type="button" class="ik-pixel-cloud-tile-strip__btn" data-ik-toggle="night" aria-pressed="false">night mode</button>
+      <button type="button" class="ik-pixel-cloud-tile-strip__btn" data-ik-toggle="gap" aria-pressed="false">show the seams</button>
+    </div>
+  </div>
+</header>
+<!-- ik:end -->
+</main>
+<script src="script.js"></script>
+</body>
+</html>

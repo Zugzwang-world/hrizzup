@@ -1,0 +1,29 @@
+{
+  "id": "widgets/save-file-import-export-panel",
+  "name": "Save file import/export panel",
+  "category": "widgets",
+  "pattern": "data-import-export-panel",
+  "summary": "A grey memory-unit console with Import file, Export file, Select and Delete keys, a save-string box and a saved URL list textarea.",
+  "tags": ["import", "export", "backup", "save", "textarea", "links", "data"],
+  "aesthetics": ["os-retro", "y2k", "handmade"],
+  "provenance": "observed",
+  "sources": [{"site": "neocities.corru.observer", "url": "https://neocities.corru.observer/", "note": "A small data panel with import file, export file, select and delete buttons, a string import field and a URL list textarea with a Save button."}],
+  "tokens": {
+    "--ik-plastic": "console body colour",
+    "--ik-plastic-light": "bevel highlight",
+    "--ik-plastic-dark": "bevel shadow",
+    "--ik-ink": "text colour",
+    "--ik-lcd-bg": "LCD and textarea background",
+    "--ik-lcd-ink": "LCD text colour",
+    "--ik-accent": "Save and armed-delete colour",
+    "--ik-accent-ink": "text on the accent",
+    "--ik-led-on": "unsaved-changes light",
+    "--ik-font": "label font",
+    "--ik-mono": "LCD font"
+  },
+  "slots": ["panel title", "starting list in the textarea", "link limit (data-ik-max)"],
+  "js": true,
+  "motion": "css",
+  "a11y": "Every key is a real button, the file picker is reachable through its Import button, and the LCD line is a polite status region; delete needs a second press.",
+  "seen_on": []
+}

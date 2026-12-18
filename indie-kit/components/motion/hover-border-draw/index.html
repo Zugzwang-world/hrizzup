@@ -1,0 +1,55 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Hover border draw - indie-kit</title>
+<link rel="stylesheet" href="style.css">
+</head>
+<body class="ik-demo">
+<main class="ik-demo__stage">
+<div class="ik-demo__sheet">
+  <header class="ik-demo__head">
+    <div>
+      <p class="ik-demo__kicker">DRAWING 06 / REV B / SCALE 1:1</p>
+      <h1 class="ik-demo__title">Border that draws itself</h1>
+    </div>
+    <button class="ik-demo__btn ik-demo__hold" type="button" aria-pressed="false">Hold the pen down</button>
+  </header>
+  <p class="ik-demo__note">Four strokes, one after another: top, right, bottom, left. Move away and the pen retraces the line.</p>
+  <!-- ik:start -->
+  <div class="ik-demo__grid">
+    <figure class="ik-demo__cell">
+      <figcaption>a box</figcaption>
+      <div class="ik-hover-border-draw ik-demo__box" tabindex="0">
+        <b>Room 12</b>
+        <span>loft studio, north light, one very loud radiator</span>
+      </div>
+    </figure>
+    <figure class="ik-demo__cell">
+      <figcaption>a heading --amber</figcaption>
+      <h2 class="ik-hover-border-draw ik-hover-border-draw--amber ik-demo__head2" tabindex="0">Site plan</h2>
+    </figure>
+    <figure class="ik-demo__cell">
+      <figcaption>a button --pink</figcaption>
+      <a href="#" class="ik-hover-border-draw ik-hover-border-draw--pink ik-demo__cta">Download the PDF</a>
+    </figure>
+    <figure class="ik-demo__cell">
+      <figcaption>a picture</figcaption>
+      <div class="ik-hover-border-draw ik-demo__pic" tabindex="0">
+        <svg viewBox="0 0 130 90" width="130" height="90" xmlns="http://www.w3.org/2000/svg" role="img" aria-label="Sketch of a small house with a chimney">
+          <rect width="130" height="90" fill="#14305a"/>
+          <path d="M20 84 V46 L65 14 L110 46 V84Z" fill="none" stroke="#dff1ff" stroke-width="2.5" stroke-linejoin="round"/>
+          <rect x="52" y="56" width="26" height="28" fill="none" stroke="#dff1ff" stroke-width="2.5"/>
+          <path d="M88 30 V14 H100 V40" fill="none" stroke="#dff1ff" stroke-width="2.5"/>
+          <circle cx="32" cy="58" r="6" fill="none" stroke="#ffc94a" stroke-width="2"/>
+        </svg>
+      </div>
+    </figure>
+  </div>
+  <!-- ik:end -->
+</div>
+</main>
+<script src="script.js"></script>
+</body>
+</html>

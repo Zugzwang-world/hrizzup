@@ -3,9 +3,21 @@
   "name": "Window (terminal)",
   "category": "windows",
   "pattern": "window-terminal",
-  "summary": "Dark phosphor terminal window with a working prompt, command history, tab completion and a few playful commands.",
-  "tags": ["terminal", "shell", "prompt", "command line", "window", "about page", "console"],
-  "aesthetics": ["terminal", "cyber", "os-retro"],
+  "summary": "Dark phosphor terminal window with an ASCII boot banner, a working prompt, history, tab completion and quick-command buttons.",
+  "tags": [
+    "terminal",
+    "shell",
+    "prompt",
+    "command line",
+    "window",
+    "about page",
+    "console"
+  ],
+  "aesthetics": [
+    "terminal",
+    "cyber",
+    "os-retro"
+  ],
   "provenance": "common-pattern",
   "sources": [],
   "tokens": {
@@ -20,9 +32,16 @@
     "--ik-dot-b": "second title dot",
     "--ik-dot-c": "third title dot",
     "--ik-glow": "text glow",
-    "--ik-width": "window width"
+    "--ik-width": "window width",
+    "--ik-screen-height": "screen height"
   },
-  "slots": ["user and host (data-ik-user, data-ik-host)", "files list", "fortunes", "boot lines"],
+  "slots": [
+    "user and host (data-ik-user, data-ik-host)",
+    "files list",
+    "fortunes",
+    "boot banner and lines",
+    "quick-command buttons (data-ik-cmd)"
+  ],
   "js": true,
   "motion": "css",
   "a11y": "Output is a polite log; the prompt labels the input; focus ring on the window; reduced motion removes the switch-on animation.",

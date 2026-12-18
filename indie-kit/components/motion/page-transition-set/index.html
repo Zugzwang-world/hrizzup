@@ -1,0 +1,82 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Page transition set - indie-kit</title>
+<link rel="stylesheet" href="style.css">
+</head>
+<body class="ik-demo">
+<main class="ik-demo__stage">
+<header class="ik-demo__head">
+  <h1 class="ik-demo__title">page-transitions.exe <span>three ways to get from one page to the next</span></h1>
+  <button class="ik-demo__btn" type="button" data-ik-turn-all>Turn all the pages</button>
+</header>
+<div class="ik-demo__cards">
+<!-- ik:start -->
+<section class="ik-demo__card">
+  <h2 class="ik-demo__bar">fade.htm</h2>
+  <div class="ik-demo__window" data-ik-pages>
+    <article class="ik-page-transition-set ik-page-transition-set--fade ik-demo__page ik-demo__page--home">
+      <svg class="ik-demo__art" viewBox="0 0 120 70" aria-hidden="true"><circle cx="92" cy="20" r="12" fill="#ffd23f"/><path d="M0 70V48Q28 28 56 46T120 40V70Z" fill="#4c9a5b"/><path d="M0 70V58Q36 44 70 58T120 56V70Z" fill="#2f7a46"/><path d="M26 56V40l10-8 10 8v16Z" fill="#f4e6c8"/><path d="M23 41l13-11 13 11Z" fill="#c24a3a"/></svg>
+      <h3 class="ik-demo__h">Welcome in!</h3>
+      <p class="ik-demo__p">This is my home page. Sit down, there is tea. <a href="#">What's new</a></p>
+    </article>
+    <article class="ik-page-transition-set ik-page-transition-set--fade ik-demo__page ik-demo__page--book" hidden>
+      <h3 class="ik-demo__h">Guestbook</h3>
+      <ul class="ik-demo__notes">
+        <li><b>moth_queen</b> love the colours!!</li>
+        <li><b>pixelpa</b> found you via a webring</li>
+        <li><b>June</b> your cat is a menace. good.</li>
+      </ul>
+      <p class="ik-demo__p"><a href="#">Sign it too</a></p>
+    </article>
+  </div>
+  <button class="ik-demo__btn" type="button" data-ik-turn>Turn the page</button>
+</section>
+<section class="ik-demo__card">
+  <h2 class="ik-demo__bar">wipe.htm</h2>
+  <div class="ik-demo__window" data-ik-pages>
+    <article class="ik-page-transition-set ik-page-transition-set--wipe ik-demo__page ik-demo__page--home">
+      <svg class="ik-demo__art" viewBox="0 0 120 70" aria-hidden="true"><circle cx="92" cy="20" r="12" fill="#ffd23f"/><path d="M0 70V48Q28 28 56 46T120 40V70Z" fill="#4c9a5b"/><path d="M0 70V58Q36 44 70 58T120 56V70Z" fill="#2f7a46"/><path d="M26 56V40l10-8 10 8v16Z" fill="#f4e6c8"/><path d="M23 41l13-11 13 11Z" fill="#c24a3a"/></svg>
+      <h3 class="ik-demo__h">Welcome in!</h3>
+      <p class="ik-demo__p">This is my home page. Sit down, there is tea. <a href="#">What's new</a></p>
+    </article>
+    <article class="ik-page-transition-set ik-page-transition-set--wipe ik-demo__page ik-demo__page--book" hidden>
+      <h3 class="ik-demo__h">Guestbook</h3>
+      <ul class="ik-demo__notes">
+        <li><b>moth_queen</b> love the colours!!</li>
+        <li><b>pixelpa</b> found you via a webring</li>
+        <li><b>June</b> your cat is a menace. good.</li>
+      </ul>
+      <p class="ik-demo__p"><a href="#">Sign it too</a></p>
+    </article>
+  </div>
+  <button class="ik-demo__btn" type="button" data-ik-turn>Turn the page</button>
+</section>
+<section class="ik-demo__card">
+  <h2 class="ik-demo__bar">pixel.htm</h2>
+  <div class="ik-demo__window" data-ik-pages>
+    <article class="ik-page-transition-set ik-page-transition-set--pixel ik-demo__page ik-demo__page--home">
+      <svg class="ik-demo__art" viewBox="0 0 120 70" aria-hidden="true"><circle cx="92" cy="20" r="12" fill="#ffd23f"/><path d="M0 70V48Q28 28 56 46T120 40V70Z" fill="#4c9a5b"/><path d="M0 70V58Q36 44 70 58T120 56V70Z" fill="#2f7a46"/><path d="M26 56V40l10-8 10 8v16Z" fill="#f4e6c8"/><path d="M23 41l13-11 13 11Z" fill="#c24a3a"/></svg>
+      <h3 class="ik-demo__h">Welcome in!</h3>
+      <p class="ik-demo__p">This is my home page. Sit down, there is tea. <a href="#">What's new</a></p>
+    </article>
+    <article class="ik-page-transition-set ik-page-transition-set--pixel ik-demo__page ik-demo__page--book" hidden>
+      <h3 class="ik-demo__h">Guestbook</h3>
+      <ul class="ik-demo__notes">
+        <li><b>moth_queen</b> love the colours!!</li>
+        <li><b>pixelpa</b> found you via a webring</li>
+        <li><b>June</b> your cat is a menace. good.</li>
+      </ul>
+      <p class="ik-demo__p"><a href="#">Sign it too</a></p>
+    </article>
+  </div>
+  <button class="ik-demo__btn" type="button" data-ik-turn>Turn the page</button>
+</section>
+<!-- ik:end -->
+</div>
+</main>
+<script src="script.js"></script>
+</body>
+</html>

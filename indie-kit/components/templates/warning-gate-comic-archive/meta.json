@@ -1,0 +1,34 @@
+{
+  "id": "templates/warning-gate-comic-archive",
+  "name": "Warning gate comic archive",
+  "category": "templates",
+  "pattern": "home-page-template",
+  "summary": "Early-web fan archive: a warnings entrance with a clickable sprite, then a text-nav home with a news strip, dated log and a wall of badges.",
+  "tags": ["template", "entrance", "splash", "fansite", "comic", "badges", "changelog"],
+  "aesthetics": ["web1", "90s", "scene", "handmade"],
+  "provenance": "observed",
+  "sources": [
+    {
+      "site": "ranfren.neocities.org",
+      "url": "https://ranfren.neocities.org",
+      "note": "Borrows the two-step structure: a single centred entrance of bold warnings with a clickable sprite, then a plain text-nav main page with a repeating-icon news band, a bracketed-date update list and a wall of small badges."
+    }
+  ],
+  "tokens": {
+    "--ik-page-bg": "page background",
+    "--ik-surface": "panel surface",
+    "--ik-text": "body text",
+    "--ik-accent": "title and date accent",
+    "--ik-link": "link colour",
+    "--ik-warn-bg": "warning box background",
+    "--ik-warn-text": "warning box text",
+    "--ik-border": "panel borders",
+    "--ik-heading-font": "title font",
+    "--ik-body-font": "body font"
+  },
+  "slots": ["gate", "warnings", "enter", "masthead", "nav", "strip", "log", "wall", "footer"],
+  "js": true,
+  "motion": "css",
+  "a11y": "The sprite is a labelled link; music is off until asked and stops when the tab hides; hopping and the news strip stop under reduced motion; links and buttons are keyboard operable.",
+  "seen_on": []
+}

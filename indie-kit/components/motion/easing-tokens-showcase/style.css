@@ -1,0 +1,97 @@
+/* Component: a dot (or anything) that runs out and back using whichever easing token you give it. */
+.ik-easing-tokens-showcase {
+  --ik-duration: 3.4s;
+  --ik-delay: 0s;
+  --ik-distance: 12em;
+  --ik-ease-linear: linear;
+  --ik-ease-swift: cubic-bezier(0.22, 1, 0.36, 1);
+  --ik-ease-smooth: cubic-bezier(0.65, 0, 0.35, 1);
+  --ik-ease-back: cubic-bezier(0.34, 1.56, 0.64, 1);
+  --ik-ease-spring: linear(0, 0.325, 0.664, 0.936, 1.108, 1.182, 1.184, 1.143, 1.088, 1.036, 0.998, 0.976, 0.969, 0.972, 0.98, 0.989, 0.997, 1.002, 1.005, 1.005, 1);
+  --ik-ease-steps: steps(6, end);
+  animation: ik-easing-tokens-showcase-race var(--ik-duration) linear var(--ik-delay) infinite;
+}
+.ik-easing-tokens-showcase--linear { --ik-ease: var(--ik-ease-linear); }
+.ik-easing-tokens-showcase--swift { --ik-ease: var(--ik-ease-swift); }
+.ik-easing-tokens-showcase--smooth { --ik-ease: var(--ik-ease-smooth); }
+.ik-easing-tokens-showcase--back { --ik-ease: var(--ik-ease-back); }
+.ik-easing-tokens-showcase--spring { --ik-ease: var(--ik-ease-spring); }
+.ik-easing-tokens-showcase--steps { --ik-ease: var(--ik-ease-steps); }
+.ik-easing-tokens-showcase[data-ik-paused] { animation-play-state: paused; }
+@keyframes ik-easing-tokens-showcase-race {
+  0% { transform: translateX(0); animation-timing-function: var(--ik-ease, ease); }
+  40% { transform: translateX(var(--ik-distance)); animation-timing-function: linear; }
+  58% { transform: translateX(var(--ik-distance)); animation-timing-function: var(--ik-ease, ease); }
+  98%, 100% { transform: translateX(0); }
+}
+@media (prefers-reduced-motion: reduce) {
+  .ik-easing-tokens-showcase { animation: none; }
+}
+
+/* Demo backdrop: warm paper with a track-and-field feel. */
+.ik-demo { margin: 0; }
+.ik-demo__stage {
+  min-height: 100vh;
+  box-sizing: border-box;
+  padding: clamp(10px, 2.4vw, 26px);
+  display: flex;
+  flex-direction: column;
+  justify-content: center;
+  gap: clamp(8px, 1.6vw, 14px);
+  font-family: "Trebuchet MS", sans-serif;
+  color: #3a1a10;
+  background-color: #f6f0dc;
+  background-image: repeating-linear-gradient(90deg, rgba(58, 26, 16, 0.05) 0 2px, transparent 2px 28px);
+}
+.ik-demo__head { display: flex; flex-wrap: wrap; align-items: center; justify-content: space-between; gap: 10px; }
+.ik-demo__title { margin: 0; font: 900 clamp(24px, 4.6vw, 42px) / 1 Impact, "Arial Narrow Bold", sans-serif; letter-spacing: 0.06em; color: #c2410c; }
+.ik-demo__title span { display: block; margin-top: 4px; font: 13px "Trebuchet MS", sans-serif; letter-spacing: 0.04em; color: #3a1a10; }
+.ik-demo__ctl { display: flex; flex-wrap: wrap; align-items: center; gap: 10px; }
+.ik-demo__btn { padding: 7px 14px; font: bold 14px "Trebuchet MS", sans-serif; color: #fff; background: #c2410c; border: 2px solid #3a1a10; box-shadow: 3px 3px 0 #3a1a10; cursor: pointer; }
+.ik-demo__btn:active { transform: translate(2px, 2px); box-shadow: 1px 1px 0 #3a1a10; }
+.ik-demo__btn:focus-visible, .ik-demo__copy:focus-visible { outline: 3px solid #1d4ed8; outline-offset: 2px; }
+.ik-demo__switch { display: inline-flex; align-items: center; gap: 8px; font-size: 14px; font-weight: bold; cursor: pointer; }
+.ik-demo__switch input { position: absolute; opacity: 0; width: 1px; height: 1px; }
+.ik-demo__sw { position: relative; width: 38px; height: 20px; background: #fff; border: 2px solid #3a1a10; }
+.ik-demo__sw::after { content: ""; position: absolute; top: 2px; left: 2px; width: 12px; height: 12px; background: #c2410c; transition: transform 0.2s; }
+.ik-demo__switch input:checked + .ik-demo__sw { background: #ffd23f; }
+.ik-demo__switch input:checked + .ik-demo__sw::after { transform: translateX(18px); }
+.ik-demo__switch input:focus-visible + .ik-demo__sw { outline: 3px solid #1d4ed8; outline-offset: 2px; }
+
+.ik-demo__lanes { display: grid; gap: 4px; margin: 0; padding: 0; list-style: none; }
+.ik-demo__lane { display: grid; grid-template-columns: 56px minmax(112px, 168px) 1fr; align-items: center; gap: 8px; padding: 3px 8px; background: #fff; border: 2px solid #3a1a10; }
+.ik-demo__curve { width: 56px; height: 36px; }
+.ik-demo__curve path { fill: none; stroke: #c2410c; stroke-width: 2.2; stroke-linejoin: round; }
+.ik-demo__curve .ik-demo__axis { stroke: #8a7466; stroke-width: 1; }
+.ik-demo__meta { display: grid; gap: 2px; justify-items: start; }
+.ik-demo__name { font-size: 14px; font-weight: bold; }
+.ik-demo__copy { padding: 1px 6px; font: 11px "Courier New", Courier, monospace; color: #3a1a10; background: #f6f0dc; border: 1px solid #3a1a10; cursor: pointer; }
+.ik-demo__copy[data-copied] { color: #fff; background: #15803d; }
+.ik-demo__track { container-type: inline-size; position: relative; height: 34px; padding: 0 6px; background: #c9603a; background-image: linear-gradient(90deg, #fff 0 3px, transparent 3px calc(100% - 3px), #fff calc(100% - 3px)); border-top: 2px solid #fff; border-bottom: 2px solid #fff; display: flex; align-items: center; box-sizing: border-box; }
+.ik-demo__dot { --ik-distance: calc(100cqw - 12px - 26px); display: grid; place-items: center; width: 26px; height: 26px; font: bold 13px "Trebuchet MS", sans-serif; color: #fff; border-radius: 50%; border: 2px solid #3a1a10; background: #1d4ed8; }
+.ik-demo__lane:nth-child(2) .ik-demo__dot { background: #15803d; }
+.ik-demo__lane:nth-child(3) .ik-demo__dot { background: #7e22ce; }
+.ik-demo__lane:nth-child(4) .ik-demo__dot { background: #be123c; }
+.ik-demo__lane:nth-child(5) .ik-demo__dot { background: #0e7490; }
+.ik-demo__lane:nth-child(6) .ik-demo__dot { background: #a16207; }
+.ik-demo__proof { display: grid; gap: 8px; padding: 8px 10px; background: #fff; border: 2px solid #3a1a10; }
+.ik-demo__chips { display: flex; flex-wrap: wrap; align-items: center; gap: 6px; margin: 0; padding: 0; border: 0; font-size: 13px; }
+.ik-demo__chips legend { float: left; margin-right: 8px; padding: 0; font-weight: bold; }
+.ik-demo__chip { position: relative; cursor: pointer; }
+.ik-demo__chip input { position: absolute; opacity: 0; width: 1px; height: 1px; }
+.ik-demo__chip span { display: block; padding: 3px 9px; background: #f6f0dc; border: 2px solid #3a1a10; }
+.ik-demo__chip input:checked + span { color: #fff; background: #3a1a10; }
+.ik-demo__chip input:focus-visible + span { outline: 3px solid #1d4ed8; outline-offset: 2px; }
+.ik-demo__stuff { display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 8px; }
+.ik-demo__box { container-type: inline-size; display: flex; align-items: center; height: 54px; padding: 0 4px; background: #c9603a; border-top: 2px solid #fff; border-bottom: 2px solid #fff; box-sizing: border-box; overflow: hidden; }
+.ik-demo__try--star { --ik-distance: calc(100cqw - 8px - 40px); width: 40px; height: 40px; flex: none; }
+.ik-demo__try--head { --ik-distance: calc(100cqw - 8px - 118px); margin: 0; flex: none; font: 900 22px Impact, "Arial Narrow Bold", sans-serif; letter-spacing: 0.06em; color: #fff; }
+.ik-demo__try--btn { --ik-distance: calc(100cqw - 8px - 100px); flex: none; padding: 6px 10px; font: bold 14px "Trebuchet MS", sans-serif; color: #3a1a10; text-decoration: none; background: #ffd23f; border: 2px solid #3a1a10; }
+.ik-demo__try--btn:focus-visible { outline: 3px solid #fff; outline-offset: 2px; }
+
+@media (max-width: 560px) {
+  .ik-demo__lane { grid-template-columns: 44px 1fr; }
+  .ik-demo__curve { width: 44px; }
+  .ik-demo__track { grid-column: 1 / -1; }
+  .ik-demo__stuff { grid-template-columns: 1fr; }
+}

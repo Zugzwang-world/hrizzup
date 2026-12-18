@@ -1,0 +1,87 @@
+/* Component: hinged on its left edge by default. --flap hinges it on the top edge instead. */
+.ik-swing-door-hinge {
+  --ik-duration: 6s;
+  --ik-delay: 0s;
+  --ik-ease: ease-in-out;
+  --ik-angle: -76deg;
+  --ik-distance: 700px;
+  transform-origin: left center;
+  backface-visibility: hidden;
+  animation: ik-swing-door-hinge-door var(--ik-duration) var(--ik-ease) calc(var(--ik-delay) - var(--ik-i, 0) * 1.4s) infinite;
+}
+.ik-swing-door-hinge--flap {
+  --ik-angle: 82deg;
+  transform-origin: top center;
+  animation-name: ik-swing-door-hinge-flap;
+}
+.ik-swing-door-hinge[data-ik-paused] { animation-play-state: paused; }
+@keyframes ik-swing-door-hinge-door {
+  0%, 12% { transform: perspective(var(--ik-distance)) rotateY(0deg); }
+  38%, 62% { transform: perspective(var(--ik-distance)) rotateY(var(--ik-angle)); }
+  88%, 100% { transform: perspective(var(--ik-distance)) rotateY(0deg); }
+}
+@keyframes ik-swing-door-hinge-flap {
+  0%, 12% { transform: perspective(var(--ik-distance)) rotateX(0deg); }
+  38%, 62% { transform: perspective(var(--ik-distance)) rotateX(var(--ik-angle)); }
+  88%, 100% { transform: perspective(var(--ik-distance)) rotateX(0deg); }
+}
+@media (prefers-reduced-motion: reduce) {
+  .ik-swing-door-hinge,
+  .ik-swing-door-hinge--flap { animation: ik-swing-door-hinge-soft var(--ik-duration) ease-in-out infinite; }
+  @keyframes ik-swing-door-hinge-soft {
+    0%, 100% { opacity: 1; }
+    50% { opacity: 0.1; }
+  }
+}
+
+/* Demo backdrop: sage wallpaper sprigged with tiny flowers. */
+.ik-demo { margin: 0; }
+.ik-demo__stage {
+  min-height: 100vh;
+  box-sizing: border-box;
+  padding: clamp(10px, 2.4vw, 26px);
+  display: flex;
+  flex-direction: column;
+  justify-content: center;
+  gap: clamp(10px, 2vw, 18px);
+  font-family: Georgia, "Times New Roman", serif;
+  color: #3b2a1a;
+  background-color: #b9cfae;
+  background-image:
+    radial-gradient(circle, #fff6e6 3px, transparent 3.5px),
+    radial-gradient(circle, #e58ea0 2px, transparent 2.5px),
+    radial-gradient(circle, #8fb08a 4px, transparent 4.5px);
+  background-size: 56px 56px, 56px 56px, 56px 56px;
+  background-position: 14px 14px, 14px 14px, 31px 31px;
+}
+.ik-demo__head { display: flex; flex-wrap: wrap; align-items: center; justify-content: space-between; gap: 10px; }
+.ik-demo__title { margin: 0; padding: 4px 14px; font-size: clamp(22px, 4vw, 38px); font-style: italic; background: #fdf3df; border: 3px double #7b4f2a; }
+.ik-demo__title span { display: block; font-size: 0.4em; font-style: normal; letter-spacing: 0.1em; text-transform: uppercase; color: #6b4a2a; }
+.ik-demo__switch { display: inline-flex; align-items: center; gap: 8px; padding: 4px 10px; font-size: 14px; background: #fdf3df; border: 2px solid #7b4f2a; cursor: pointer; }
+.ik-demo__switch input { position: absolute; opacity: 0; width: 1px; height: 1px; }
+.ik-demo__sw { position: relative; width: 40px; height: 22px; border: 2px solid #7b4f2a; border-radius: 12px; background: #fff; }
+.ik-demo__sw::after { content: ""; position: absolute; top: 2px; left: 2px; width: 14px; height: 14px; border-radius: 50%; background: #c0664a; transition: transform 0.2s; }
+.ik-demo__switch input:checked + .ik-demo__sw { background: #e9d8a6; }
+.ik-demo__switch input:checked + .ik-demo__sw::after { transform: translateX(18px); }
+.ik-demo__switch input:focus-visible + .ik-demo__sw { outline: 3px solid #3b2a1a; outline-offset: 2px; }
+
+.ik-demo__grid { display: grid; grid-template-columns: repeat(auto-fit, minmax(min(100%, 240px), 1fr)); gap: clamp(10px, 2.4vw, 24px); }
+.ik-demo__card { padding: 10px; background: #fdf3df; border: 3px solid #7b4f2a; box-shadow: 5px 5px 0 rgba(59, 42, 26, 0.35); }
+.ik-demo__label { margin: 0 0 8px; font-size: 14px; font-style: italic; text-align: center; color: #7b3b2a; }
+.ik-demo__cupboard, .ik-demo__flapbox, .ik-demo__porch { position: relative; height: clamp(190px, 40vh, 290px); overflow: hidden; }
+.ik-demo__cupboard { background: #2b1a10; border: 6px solid #7b4f2a; box-sizing: border-box; }
+.ik-demo__inside { position: absolute; inset: 0; display: grid; grid-template-rows: 1fr 1fr; }
+.ik-demo__shelf { display: flex; align-items: flex-end; justify-content: space-evenly; padding: 0 8px; border-bottom: 8px solid #a0693a; }
+.ik-demo__shelf svg { height: 62%; width: auto; }
+.ik-demo__door { position: absolute; inset: 0; }
+.ik-demo__panel { position: absolute; inset: 0; background: repeating-linear-gradient(90deg, #c48a52 0 22px, #b57a44 22px 24px); border: 4px solid #8a5a2e; box-sizing: border-box; box-shadow: inset 0 0 0 8px #d29a60, inset 0 0 0 10px #8a5a2e; }
+.ik-demo__knob { position: absolute; right: 12%; top: 48%; width: 16px; height: 16px; border-radius: 50%; background: radial-gradient(circle at 35% 30%, #fff1b3, #c9962c 60%, #7a5a14); }
+.ik-demo__flapbox { background: #fff9e8; border: 2px dashed #7b4f2a; box-sizing: border-box; display: grid; place-items: center; padding: 10px; }
+.ik-demo__secret { margin: 0; font-size: 15px; line-height: 1.45; text-align: center; color: #5a2230; }
+.ik-demo__flap { position: absolute; inset: 0; display: grid; place-items: center; background: #c0664a; border-bottom: 6px solid #7b3b2a; background-image: repeating-linear-gradient(45deg, rgba(255, 255, 255, 0.12) 0 8px, transparent 8px 16px); }
+.ik-demo__flaptext { margin: 0; font-size: clamp(20px, 3.6vw, 30px); font-style: italic; color: #fff6e6; text-shadow: 2px 2px 0 #7b3b2a; }
+.ik-demo__porch { display: grid; place-items: center; background: #8fb08a; background-image: repeating-linear-gradient(90deg, rgba(0, 0, 0, 0.08) 0 2px, transparent 2px 20px); }
+.ik-demo__btn { display: inline-block; padding: 14px 24px; font: bold 20px Georgia, serif; font-style: italic; color: #fff6e6; text-decoration: none; background: #7b4f2a; border: 3px solid #3b2a1a; box-shadow: 4px 4px 0 #3b2a1a; --ik-angle: -52deg; }
+.ik-demo__btn:focus-visible { outline: 3px solid #fff6e6; outline-offset: 3px; }
+.ik-demo__note { margin: 0; padding: 6px 12px; font-size: 13px; background: #fdf3df; border: 2px solid #7b4f2a; }
+.ik-demo__note code { font-family: "Courier New", Courier, monospace; }

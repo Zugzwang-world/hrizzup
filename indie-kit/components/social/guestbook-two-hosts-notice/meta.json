@@ -25,6 +25,6 @@
   "slots": ["cover title", "lead sentence", "two host names and descriptions", "notice text"],
   "js": true,
   "motion": "css",
-  "a11y": "Keyboard-operable links and checkbox, aria-pressed for the chosen host, polite live detail; reduced motion removes the slip drop-in.",
+  "a11y": "Keyboard-operable host buttons and checkbox, aria-pressed for the chosen host, polite live detail; reduced motion removes the slip drop-in.",
   "seen_on": []
 }

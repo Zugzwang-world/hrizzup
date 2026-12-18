@@ -4,7 +4,7 @@
   "category": "toys",
   "pattern": "virtual-pet",
   "summary": "A kawaii dumpling pet you feed by clicking it, under a scrolling banner whose message changes with its mood; it grows and eventually wears a crown.",
-  "tags": ["pet", "tamagotchi", "feed", "click", "banner", "marquee", "kawaii"],
+  "tags": ["pet", "virtual-pet", "feed", "click", "banner", "marquee", "kawaii"],
   "aesthetics": ["kawaii", "y2k", "handmade"],
   "provenance": "observed",
   "sources": [

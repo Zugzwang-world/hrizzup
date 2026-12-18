@@ -1,0 +1,55 @@
+{
+ "site": "feelingmachine.moe",
+ "url": "https://feelingmachine.moe",
+ "title": "feelingmachine.moe",
+ "fetched": [
+  "https://feelingmachine.moe/"
+ ],
+ "summary": "Artist gallery and archive with eye-separated nav and trans dividers. Mature-audience notice.",
+ "aesthetics": [
+  "y2k",
+  "art"
+ ],
+ "palette": [],
+ "fonts": [],
+ "layout": "Header with tagline, nav bar, welcome paragraph, divider gifs, footer buttons.",
+ "elements": [
+  {
+   "pattern": "navbar-button-row",
+   "category": "navigation",
+   "where": "https://feelingmachine.moe/",
+   "desc": "Links art, afterdark art, about, waifu, links, more, separated by eye emoji.",
+   "standout": true
+  },
+  {
+   "pattern": "divider-animated",
+   "category": "decorations",
+   "where": "https://feelingmachine.moe/",
+   "desc": "Trans-coloured divider gif and png.",
+   "standout": false
+  },
+  {
+   "pattern": "notice-warning-boxes",
+   "category": "content",
+   "where": "https://feelingmachine.moe/",
+   "desc": "Best viewed on 1920x1080 and mature audiences notice.",
+   "standout": false
+  },
+  {
+   "pattern": "buttons-88x31-set",
+   "category": "decorations",
+   "where": "https://feelingmachine.moe/",
+   "desc": "Two footer button gifs.",
+   "standout": false
+  },
+  {
+   "pattern": "art-gallery-wall",
+   "category": "media",
+   "where": "https://feelingmachine.moe/",
+   "desc": "Gallery and archive of commissions and personal work.",
+   "standout": false
+  }
+ ],
+ "third_party": [],
+ "notable": "Eye emoji separators in the nav."
+}

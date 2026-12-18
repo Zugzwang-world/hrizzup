@@ -1,0 +1,61 @@
+{
+ "site": "twelvemen.neocities.org",
+ "url": "https://twelvemen.neocities.org",
+ "title": "Our Future is Undetermined and so is Yours",
+ "fetched": [
+  "https://twelvemen.neocities.org/"
+ ],
+ "summary": "Sparse quote-collecting page about the phrase twelve men. Minimal, ironic, collage-of-quotes.",
+ "aesthetics": [
+  "minimal"
+ ],
+ "palette": [],
+ "fonts": [],
+ "layout": "Banner with slice dividers, four-link nav, quote graphic, list of quotes, stamp buttons, update button.",
+ "elements": [
+  {
+   "pattern": "quote-block-set",
+   "category": "content",
+   "where": "https://twelvemen.neocities.org/",
+   "desc": "About ten short quotes from varied sources with attributions, some jokes.",
+   "standout": true
+  },
+  {
+   "pattern": "navbar-button-row",
+   "category": "navigation",
+   "where": "https://twelvemen.neocities.org/",
+   "desc": "Text links: photo, recc, about, xtra.",
+   "standout": false
+  },
+  {
+   "pattern": "stamps-99x56-set",
+   "category": "decorations",
+   "where": "https://twelvemen.neocities.org/",
+   "desc": "Four image stamp buttons.",
+   "standout": false
+  },
+  {
+   "pattern": "divider-pixel-set",
+   "category": "decorations",
+   "where": "https://twelvemen.neocities.org/",
+   "desc": "slice gif and png dividers.",
+   "standout": false
+  },
+  {
+   "pattern": "last-updated-stamp",
+   "category": "social",
+   "where": "https://twelvemen.neocities.org/",
+   "desc": "Update button at footer.",
+   "standout": false
+  },
+  {
+   "pattern": "new:shrunk-mobile-viewport",
+   "category": "layouts",
+   "where": "https://twelvemen.neocities.org/",
+   "desc": "Viewport initial-scale 0.33 shrinks the whole page on phones.",
+   "standout": false
+  }
+ ],
+ "third_party": [],
+ "notable": "Quote anthology with deadpan jokes mixed in."
+}

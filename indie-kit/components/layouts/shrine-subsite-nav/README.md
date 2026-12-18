@@ -12,6 +12,7 @@ When a site grows many little shrines, one hub keeps them together. Here the shr
 - `__head`, `__title`, `__top`, `__toplink` - header and main links
 - `__side`, `__list`, `__pick`, `__glyph` - the nine shrine buttons
 - `__panel`, `__glyph-big`, `__name`, `__blurb`, `__enter`, `__sub` - showcase panel
+- `__rooms-label`, `__rooms`, `__room`, `__tended` - the chosen shrine's inner pages as small dashed tabs, and its last-tended line
 
 ## Customise
 | Token | Controls |
@@ -21,10 +22,10 @@ When a site grows many little shrines, one hub keeps them together. Here the shr
 | `--ik-bg`, `--ik-surface`, `--ik-text`, `--ik-accent`, `--ik-border`, `--ik-glow` | derived colours; override to hard-code |
 | `--ik-fade` | recolour time |
 
-Slots: each button's `data-ik-name`, `data-ik-glyph`, `data-ik-hue`, `data-ik-blurb`, plus its visible label.
+Slots: each button's `data-ik-name`, `data-ik-glyph`, `data-ik-hue`, `data-ik-blurb`, `data-ik-rooms` (room names split by `|`) and `data-ik-tended`, plus its visible label.
 
 ## Behaviour
-Clicking a shrine updates the panel text, sets `--ik-hue` on the root and remembers the choice in `localStorage` (`ik:shrine-subsite-nav`). The glyph glows slowly; reduced motion stops that and the fades.
+Clicking a shrine updates the panel text, rebuilds the room tabs from `data-ik-rooms`, swaps the last-tended line, sets `--ik-hue` on the root and remembers the choice in `localStorage` (`ik:shrine-subsite-nav`). The glyph glows slowly; reduced motion stops that and the fades.
 
 ## Accessibility
 The list is made of buttons with `aria-current`; the panel announces changes politely. Focus rings are visible. Two columns below 640px, one below 380px.

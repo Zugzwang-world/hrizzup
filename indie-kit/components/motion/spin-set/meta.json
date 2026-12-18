@@ -1,0 +1,23 @@
+{
+  "id": "motion/spin-set",
+  "name": "Spin set",
+  "category": "motion",
+  "pattern": "spin-set",
+  "summary": "A continuous rotation set with slow, fast, stepped and reverse variants for gears, badges, pinwheels and icons.",
+  "tags": ["spin", "rotate", "loop", "gear", "badge", "stepped", "reverse"],
+  "aesthetics": ["handmade", "minimal", "arcade"],
+  "provenance": "common-pattern",
+  "sources": [],
+  "tokens": {
+    "--ik-duration": "time for one full turn (variants set their own)",
+    "--ik-delay": "per-step offset; element delay = this x --ik-i",
+    "--ik-ease": "linear for smooth turning, steps(n) for ticking",
+    "--ik-angle": "angle turned per cycle, normally 360deg",
+    "--ik-direction": "normal or reverse"
+  },
+  "slots": ["any element that should rotate", "--ik-i stagger index", "modifier: --slow, --fast, --steps, --reverse"],
+  "js": true,
+  "motion": "css",
+  "a11y": "Rotation only; text on a spinning badge is decorative or has an aria-label. Reduced motion stops all spinning. The demo script adds a pause switch.",
+  "seen_on": []
+}

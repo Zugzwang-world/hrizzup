@@ -1,0 +1,49 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Sparkle burst trigger - indie-kit</title>
+<link rel="stylesheet" href="style.css">
+</head>
+<body class="ik-demo">
+<main class="ik-demo__stage">
+<header class="ik-demo__head">
+  <h1 class="ik-demo__title">&#10022; glitter lab &#10022; <span>press anything shiny</span></h1>
+  <button class="ik-demo__replay" type="button" data-ik-burst-target="[data-ik-all]">&#10022; Sparkle everything</button>
+</header>
+<div class="ik-demo__grid">
+<!-- ik:start -->
+  <section class="ik-demo__tile">
+    <h2 class="ik-demo__label">sticker</h2>
+    <button class="ik-sparkle-burst-trigger ik-demo__heart" type="button" data-ik-all data-ik-self aria-label="Heart sticker, press for sparkles">
+      <svg viewBox="0 0 100 90" aria-hidden="true"><defs><linearGradient id="ik-sbt-heart" x1="0" y1="0" x2="1" y2="1"><stop offset="0" stop-color="#ffd6ef"/><stop offset=".5" stop-color="#ff5fb4"/><stop offset="1" stop-color="#b3238a"/></linearGradient></defs><path d="M50 84C14 56 6 38 8 24 11 8 32 4 50 24 68 4 89 8 92 24c2 14-6 32-42 60Z" fill="url(#ik-sbt-heart)" stroke="#5a1747" stroke-width="4" stroke-linejoin="round"/><path d="M22 24q4-10 14-8" fill="none" stroke="#fff" stroke-width="5" stroke-linecap="round" opacity=".8"/></svg>
+    </button>
+  </section>
+  <section class="ik-demo__tile">
+    <h2 class="ik-demo__label">heading</h2>
+    <div class="ik-demo__line">
+      <h3 class="ik-sparkle-burst-trigger ik-demo__word" id="ik-sbt-word" data-ik-all>make a wish!</h3>
+      <button class="ik-demo__star" type="button" data-ik-burst-target="#ik-sbt-word" aria-label="Sparkle the heading">&#10022;</button>
+    </div>
+  </section>
+  <section class="ik-demo__tile">
+    <h2 class="ik-demo__label">button</h2>
+    <button class="ik-sparkle-burst-trigger ik-demo__pill" type="button" data-ik-all data-ik-self>Sign my guestbook</button>
+  </section>
+  <section class="ik-demo__tile">
+    <h2 class="ik-demo__label">picture</h2>
+    <div class="ik-demo__line">
+      <figure class="ik-sparkle-burst-trigger ik-demo__polaroid" id="ik-sbt-photo" data-ik-all>
+        <svg viewBox="0 0 100 80" role="img" aria-label="A drawn moon over a dark lake"><rect width="100" height="80" fill="#2a1f6b"/><circle cx="68" cy="24" r="12" fill="#fff3b0"/><circle cx="73" cy="21" r="10" fill="#2a1f6b"/><path d="M0 52h100v28H0Z" fill="#46309a"/><path d="M52 58h30M44 66h40M56 74h24" stroke="#fff3b0" stroke-width="2" stroke-linecap="round" opacity=".7"/><circle cx="16" cy="14" r="1.5" fill="#fff"/><circle cx="34" cy="26" r="1.2" fill="#fff"/><circle cx="46" cy="10" r="1.5" fill="#fff"/></svg>
+        <figcaption>moon lake, 2am</figcaption>
+      </figure>
+      <button class="ik-demo__star" type="button" data-ik-burst-target="#ik-sbt-photo" aria-label="Sparkle the picture">&#10022;</button>
+    </div>
+  </section>
+<!-- ik:end -->
+</div>
+</main>
+<script src="script.js"></script>
+</body>
+</html>

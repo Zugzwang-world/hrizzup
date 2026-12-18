@@ -1,0 +1,55 @@
+{
+ "site": "lainzine.org",
+ "url": "https://lainzine.org",
+ "title": "close this World",
+ "fetched": [
+  "https://lainzine.org/"
+ ],
+ "summary": "Lainzine landing: minimal page with a heading, link row and mixtape images. Dreamy cyber-introspective.",
+ "aesthetics": [
+  "lain",
+  "cyber"
+ ],
+ "palette": [],
+ "fonts": [],
+ "layout": "Heading, row of bullet-separated links, image links, friends list, closing line.",
+ "elements": [
+  {
+   "pattern": "navbar-button-row",
+   "category": "navigation",
+   "where": "https://lainzine.org/",
+   "desc": "Bullet-separated links: About, Radio, Archive, Submit, Donate, Announcements, Contact.",
+   "standout": false
+  },
+  {
+   "pattern": "new:bare-audio-ambient-link",
+   "category": "audio",
+   "where": "https://lainzine.org/",
+   "desc": "Link to ogg file, no visible player markup.",
+   "standout": false
+  },
+  {
+   "pattern": "neighbours-affiliates-list",
+   "category": "social",
+   "where": "https://lainzine.org/",
+   "desc": "Four friend sites listed.",
+   "standout": false
+  },
+  {
+   "pattern": "mixtape-tracklist",
+   "category": "audio",
+   "where": "https://lainzine.org/",
+   "desc": "Mixtape image linking to outside track site and PDF thumbnail.",
+   "standout": false
+  },
+  {
+   "pattern": "new:question-sign-off",
+   "category": "text-effects",
+   "where": "https://lainzine.org/",
+   "desc": "Closing Japanese line asking if you are real, then what is Real?",
+   "standout": true
+  }
+ ],
+ "third_party": [],
+ "notable": "Poetic open-the-Next heading and a closing existential line."
+}

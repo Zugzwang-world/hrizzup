@@ -1,0 +1,52 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Arcade capsule prize dispenser - indie-kit</title>
+<link rel="stylesheet" href="style.css">
+</head>
+<body class="ik-demo">
+<main class="ik-demo__stage">
+<!-- ik:start -->
+<section class="ik-arcade-capsule-prize-dispenser" data-ik-state="idle" aria-labelledby="ik-acpd-h">
+  <div class="ik-arcade-capsule-prize-dispenser__machine">
+    <p class="ik-arcade-capsule-prize-dispenser__marquee" id="ik-acpd-h">PRIZE-O-TRON</p>
+    <div class="ik-arcade-capsule-prize-dispenser__dome" aria-hidden="true"></div>
+    <div class="ik-arcade-capsule-prize-dispenser__body">
+      <button type="button" class="ik-arcade-capsule-prize-dispenser__button" aria-describedby="ik-acpd-hint">
+        <svg viewBox="0 0 80 80" aria-hidden="true" xmlns="http://www.w3.org/2000/svg">
+          <circle cx="40" cy="44" r="34" class="ik-arcade-capsule-prize-dispenser__btn-base"/>
+          <circle cx="40" cy="38" r="32" class="ik-arcade-capsule-prize-dispenser__btn-top"/>
+          <ellipse cx="30" cy="24" rx="12" ry="6" class="ik-arcade-capsule-prize-dispenser__btn-shine"/>
+          <text x="40" y="45" text-anchor="middle" class="ik-arcade-capsule-prize-dispenser__btn-text">PUSH</text>
+        </svg>
+      </button>
+      <span class="ik-arcade-capsule-prize-dispenser__knob" aria-hidden="true"></span>
+      <span class="ik-arcade-capsule-prize-dispenser__chute" aria-hidden="true"><span class="ik-arcade-capsule-prize-dispenser__capsule"></span></span>
+    </div>
+    <div class="ik-arcade-capsule-prize-dispenser__tray" aria-hidden="true"></div>
+  </div>
+
+  <div class="ik-arcade-capsule-prize-dispenser__panel">
+    <p class="ik-arcade-capsule-prize-dispenser__hint" id="ik-acpd-hint" role="status" aria-live="polite">Press the big red button to get a capsule.</p>
+    <div class="ik-arcade-capsule-prize-dispenser__reveal" aria-live="polite">
+      <span class="ik-arcade-capsule-prize-dispenser__art" aria-hidden="true"></span>
+      <div>
+        <p class="ik-arcade-capsule-prize-dispenser__prize-name">?</p>
+        <p class="ik-arcade-capsule-prize-dispenser__prize-rarity">nothing yet</p>
+      </div>
+    </div>
+    <p class="ik-arcade-capsule-prize-dispenser__shelf-title">Sticker shelf <span data-ik-count>0 / 8</span></p>
+    <ul class="ik-arcade-capsule-prize-dispenser__shelf"></ul>
+    <div class="ik-arcade-capsule-prize-dispenser__tools">
+      <button type="button" class="ik-arcade-capsule-prize-dispenser__tool" data-ik-sound aria-pressed="false">Sound: off</button>
+      <button type="button" class="ik-arcade-capsule-prize-dispenser__tool" data-ik-reset>Empty the shelf</button>
+    </div>
+  </div>
+</section>
+<!-- ik:end -->
+</main>
+<script src="script.js"></script>
+</body>
+</html>

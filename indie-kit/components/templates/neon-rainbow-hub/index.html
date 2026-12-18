@@ -1,0 +1,186 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Neon rainbow clubhouse hub - indie-kit</title>
+<link rel="stylesheet" href="style.css">
+</head>
+<body class="ik-demo">
+<main class="ik-demo__stage">
+<!-- ik:start -->
+<div class="ik-neon-rainbow-hub" data-ik-views="2468" data-ik-lines="gum-drop gossip: the moon is made of marshmallow (unconfirmed)|i have 41 tabs open and all of them are about frogs|today's lucky number is a sparkly 7|trade you one pixel star for a sandwich?|psst. the secret page is under the sitemap">
+  <svg class="ik-neon-rainbow-hub__defs" width="0" height="0" aria-hidden="true" focusable="false">
+    <defs>
+      <linearGradient id="ik-neon-rainbow-hub-rainbow" x1="0" y1="0" x2="1" y2="1">
+        <stop offset="0" stop-color="#ff3b3b"/><stop offset=".2" stop-color="#ff9a1f"/><stop offset=".4" stop-color="#ffe94d"/><stop offset=".6" stop-color="#4dff7a"/><stop offset=".8" stop-color="#2fb7ff"/><stop offset="1" stop-color="#b800fc"/>
+      </linearGradient>
+      <symbol id="ik-neon-rainbow-hub-star" viewBox="0 0 48 48"><path d="M24 2l6.2 14.4 15.6 1.4-11.8 10.3 3.5 15.3L24 35.6 10.5 43.4 14 28.1 2.2 17.8l15.6-1.4z" fill="url(#ik-neon-rainbow-hub-rainbow)" stroke="#fff" stroke-width="2" stroke-linejoin="round"/></symbol>
+    </defs>
+  </svg>
+
+  <section class="ik-neon-rainbow-hub__splash" aria-labelledby="ik-neon-rainbow-hub-title">
+    <div class="ik-neon-rainbow-hub__welcome">
+      <p class="ik-neon-rainbow-hub__kicker">&#10022; you have found &#10022;</p>
+      <h1 class="ik-neon-rainbow-hub__title" id="ik-neon-rainbow-hub-title">Gumdrop Galaxy Clubhouse</h1>
+      <p class="ik-neon-rainbow-hub__tag">cliques &middot; fanlistings &middot; goodies &middot; glitter</p>
+    </div>
+
+    <div class="ik-neon-rainbow-hub__enter">
+      <svg class="ik-neon-rainbow-hub__star ik-neon-rainbow-hub__star--1" viewBox="0 0 48 48" aria-hidden="true"><use href="#ik-neon-rainbow-hub-star"/></svg>
+      <svg class="ik-neon-rainbow-hub__star ik-neon-rainbow-hub__star--2" viewBox="0 0 48 48" aria-hidden="true"><use href="#ik-neon-rainbow-hub-star"/></svg>
+      <a class="ik-neon-rainbow-hub__button" href="#ik-neon-rainbow-hub-index" data-ik-enter><span>enter</span></a>
+      <svg class="ik-neon-rainbow-hub__star ik-neon-rainbow-hub__star--3" viewBox="0 0 48 48" aria-hidden="true"><use href="#ik-neon-rainbow-hub-star"/></svg>
+      <svg class="ik-neon-rainbow-hub__star ik-neon-rainbow-hub__star--4" viewBox="0 0 48 48" aria-hidden="true"><use href="#ik-neon-rainbow-hub-star"/></svg>
+    </div>
+
+    <div class="ik-neon-rainbow-hub__duo">
+      <figure class="ik-neon-rainbow-hub__character">
+        <button class="ik-neon-rainbow-hub__mascotbtn" type="button" data-ik-mascot aria-label="Poke Zorp, the mascot, for a line of gossip">
+          <svg viewBox="0 0 120 120" aria-hidden="true">
+            <path d="M40 24 30 6M80 24l10-18" stroke="#fff" stroke-width="3" fill="none"/><circle cx="29" cy="6" r="5" fill="#ffe94d"/><circle cx="91" cy="6" r="5" fill="#ff3fa4"/>
+            <path d="M60 18c28 0 42 22 42 46 0 24-18 44-42 44S18 88 18 64c0-24 14-46 42-46z" fill="#6dff9b" stroke="#fff" stroke-width="3"/>
+            <ellipse cx="44" cy="58" rx="12" ry="15" fill="#fff"/><ellipse cx="76" cy="58" rx="12" ry="15" fill="#fff"/>
+            <circle cx="46" cy="60" r="7" fill="#1a0033"/><circle cx="74" cy="60" r="7" fill="#1a0033"/><circle cx="48" cy="57" r="2.4" fill="#fff"/><circle cx="76" cy="57" r="2.4" fill="#fff"/>
+            <path d="M46 84q14 12 28 0" stroke="#1a0033" stroke-width="4" fill="none" stroke-linecap="round"/>
+            <circle cx="28" cy="78" r="6" fill="#ff7ac8" opacity=".7"/><circle cx="92" cy="78" r="6" fill="#ff7ac8" opacity=".7"/>
+          </svg>
+        </button>
+        <figcaption class="ik-neon-rainbow-hub__bubble" role="status" aria-live="polite" data-ik-bubble>hi! i'm Zorp. poke me.</figcaption>
+      </figure>
+
+      <div class="ik-neon-rainbow-hub__stats">
+        <p class="ik-neon-rainbow-hub__views">You are view <b>#</b><span class="ik-neon-rainbow-hub__digits" data-ik-views-out aria-label="2469">2469</span></p>
+        <p class="ik-neon-rainbow-hub__tally"><span class="ik-neon-rainbow-hub__tallybadge">tiny<b>tally</b> counter</span></p>
+        <div class="ik-neon-rainbow-hub__status">
+          <label class="ik-neon-rainbow-hub__moodlabel" for="ik-neon-rainbow-hub-mood">my mood:</label>
+          <select class="ik-neon-rainbow-hub__mood" id="ik-neon-rainbow-hub-mood" data-ik-mood>
+            <option value="sparkly">sparkly</option>
+            <option value="sleepy">sleepy</option>
+            <option value="chaotic">chaotic</option>
+            <option value="cozy">cozy</option>
+          </select>
+          <span class="ik-neon-rainbow-hub__moodbadge" data-ik-mood-badge>mood: sparkly &#10022;</span>
+          <button class="ik-neon-rainbow-hub__profile" type="button" data-ik-trades aria-pressed="true">status: open for trades</button>
+        </div>
+      </div>
+    </div>
+
+    <ul class="ik-neon-rainbow-hub__blinkies" aria-label="Blinkies">
+      <li><span class="ik-neon-rainbow-hub__blinky ik-neon-rainbow-hub__blinky--1"><i>be kind to everyone</i></span></li>
+      <li><span class="ik-neon-rainbow-hub__blinky ik-neon-rainbow-hub__blinky--2"><i>love is love is love</i></span></li>
+      <li><span class="ik-neon-rainbow-hub__blinky ik-neon-rainbow-hub__blinky--3"><i>trans rights forever</i></span></li>
+      <li><span class="ik-neon-rainbow-hub__blinky ik-neon-rainbow-hub__blinky--4"><i>free the small web</i></span></li>
+      <li><span class="ik-neon-rainbow-hub__blinky ik-neon-rainbow-hub__blinky--5"><i>libraries are magic</i></span></li>
+      <li><span class="ik-neon-rainbow-hub__blinky ik-neon-rainbow-hub__blinky--6"><i>stay hydrated pls</i></span></li>
+      <li><span class="ik-neon-rainbow-hub__blinky ik-neon-rainbow-hub__blinky--7"><i>support indie artists</i></span></li>
+      <li><span class="ik-neon-rainbow-hub__blinky ik-neon-rainbow-hub__blinky--8"><i>mental health matters</i></span></li>
+      <li><span class="ik-neon-rainbow-hub__blinky ik-neon-rainbow-hub__blinky--9"><i>pro-snacks</i></span></li>
+      <li><span class="ik-neon-rainbow-hub__blinky ik-neon-rainbow-hub__blinky--10"><i>touch grass (gently)</i></span></li>
+      <li><span class="ik-neon-rainbow-hub__blinky ik-neon-rainbow-hub__blinky--11"><i>no ads, only sparkle</i></span></li>
+      <li><span class="ik-neon-rainbow-hub__blinky ik-neon-rainbow-hub__blinky--12"><i>made by a human</i></span></li>
+    </ul>
+  </section>
+
+  <div class="ik-neon-rainbow-hub__divider" aria-hidden="true">&#9829; &#9829; &#9829; &#9829; &#9829; &#9829; &#9829; &#9829; &#9829; &#9829; &#9829; &#9829; &#9829; &#9829; &#9829; &#9829; &#9829; &#9829; &#9829; &#9829; &#9829; &#9829; &#9829; &#9829; &#9829; &#9829; &#9829; &#9829; &#9829;</div>
+
+  <section class="ik-neon-rainbow-hub__index" id="ik-neon-rainbow-hub-index" aria-labelledby="ik-neon-rainbow-hub-index-h" tabindex="-1">
+    <header class="ik-neon-rainbow-hub__header">
+      <h2 class="ik-neon-rainbow-hub__headtitle" id="ik-neon-rainbow-hub-index-h">&#10022; the clubhouse map &#10022;</h2>
+      <p class="ik-neon-rainbow-hub__headsub">everything lives in a drawer. open the drawers. <span class="ik-neon-rainbow-hub__new">NEW!</span> stuff is marked.</p>
+      <p class="ik-neon-rainbow-hub__expand"><button class="ik-neon-rainbow-hub__tiny" type="button" data-ik-expand="open">open all drawers</button> <button class="ik-neon-rainbow-hub__tiny" type="button" data-ik-expand="close">close all drawers</button></p>
+    </header>
+
+    <div class="ik-neon-rainbow-hub__menus">
+      <nav class="ik-neon-rainbow-hub__menu" aria-label="Personal, art and graphics">
+        <details class="ik-neon-rainbow-hub__group" open>
+          <summary>&#9829; personal</summary>
+          <ul>
+            <li><a href="#">about me &amp; the club</a></li>
+            <li><a href="#">my diary</a> <span class="ik-neon-rainbow-hub__new">NEW!</span></li>
+            <li><a href="#">favourites</a></li>
+            <li><a href="#">faq &amp; rules</a></li>
+          </ul>
+        </details>
+        <details class="ik-neon-rainbow-hub__group" open>
+          <summary>&#9830; art &amp; words</summary>
+          <ul>
+            <li><a href="#">sketchbook</a></li>
+            <li><a href="#">comics</a> <span class="ik-neon-rainbow-hub__new">NEW!</span></li>
+            <li><a href="#">short stories</a></li>
+          </ul>
+        </details>
+        <details class="ik-neon-rainbow-hub__group">
+          <summary>&#9733; graphics</summary>
+          <ul>
+            <li><a href="#">banners</a></li>
+            <li><a href="#">blinkies</a></li>
+            <li><a href="#">88x31 buttons</a> <span class="ik-neon-rainbow-hub__new">NEW!</span></li>
+            <li><details class="ik-neon-rainbow-hub__sub"><summary>dividers &amp; stamps</summary><ul><li><a href="#">rainbow dividers</a></li><li><a href="#">star stamps</a></li><li><a href="#">pixel borders</a></li></ul></details></li>
+          </ul>
+        </details>
+      </nav>
+
+      <nav class="ik-neon-rainbow-hub__menu" aria-label="Collectibles and virtual items">
+        <details class="ik-neon-rainbow-hub__group" open>
+          <summary>&#10047; collectibles</summary>
+          <ul>
+            <li><a href="#">cliques</a></li>
+            <li><a href="#">fanlistings</a></li>
+            <li><a href="#">trading cards</a> <span class="ik-neon-rainbow-hub__new">NEW!</span></li>
+            <li><a href="#">sticker book</a></li>
+          </ul>
+        </details>
+        <details class="ik-neon-rainbow-hub__group">
+          <summary>&#9825; virtual items</summary>
+          <ul>
+            <li><a href="#">adoptable gumdrops</a></li>
+            <li><a href="#">pocket pets</a></li>
+            <li><a href="#">room decorations</a></li>
+            <li><details class="ik-neon-rainbow-hub__sub"><summary>trading post</summary><ul><li><a href="#">open trades</a></li><li><a href="#">wishlists</a></li></ul></details></li>
+          </ul>
+        </details>
+        <p class="ik-neon-rainbow-hub__sitemap"><a class="ik-neon-rainbow-hub__sitemaplink" href="#">&#9733; the full sitemap &#9733;</a></p>
+      </nav>
+    </div>
+  </section>
+
+  <div class="ik-neon-rainbow-hub__divider ik-neon-rainbow-hub__divider--b" aria-hidden="true">&#9829; &#9829; &#9829; &#9829; &#9829; &#9829; &#9829; &#9829; &#9829; &#9829; &#9829; &#9829; &#9829; &#9829; &#9829; &#9829; &#9829; &#9829; &#9829; &#9829; &#9829; &#9829; &#9829; &#9829; &#9829; &#9829; &#9829; &#9829; &#9829;</div>
+
+  <section class="ik-neon-rainbow-hub__cliques" aria-labelledby="ik-neon-rainbow-hub-cl-h">
+    <h2 class="ik-neon-rainbow-hub__heading" id="ik-neon-rainbow-hub-cl-h">cliques &amp; fanlistings</h2>
+    <p class="ik-neon-rainbow-hub__filters" role="group" aria-label="Filter the list">
+      <button class="ik-neon-rainbow-hub__tiny" type="button" data-ik-filter="all" aria-pressed="true">all</button>
+      <button class="ik-neon-rainbow-hub__tiny" type="button" data-ik-filter="live" aria-pressed="false">still alive</button>
+      <button class="ik-neon-rainbow-hub__tiny" type="button" data-ik-filter="dead" aria-pressed="false">the graveyard</button>
+    </p>
+    <ul class="ik-neon-rainbow-hub__list">
+      <li class="ik-neon-rainbow-hub__clique" data-ik-state="live"><a href="#">Gumdrop Galaxy clique</a> <small>412 members</small> <span class="ik-neon-rainbow-hub__new">NEW!</span></li>
+      <li class="ik-neon-rainbow-hub__clique" data-ik-state="live"><a href="#">Soft Goth Cats clique</a> <small>98 members</small></li>
+      <li class="ik-neon-rainbow-hub__clique" data-ik-state="live"><a href="#">Moth Orchestra fanlisting</a> <small>61 members</small></li>
+      <li class="ik-neon-rainbow-hub__clique" data-ik-state="live"><a href="#">Captain Mango fanlisting</a> <small>203 members</small></li>
+      <li class="ik-neon-rainbow-hub__clique" data-ik-state="dead"><s><a href="#">Starlit Ramen clique</a></s> <small>closed 2011 &#10013;</small></li>
+      <li class="ik-neon-rainbow-hub__clique" data-ik-state="dead"><s><a href="#">Neon Pancake fanlisting</a></s> <small>host vanished 2014 &#10013;</small></li>
+      <li class="ik-neon-rainbow-hub__clique" data-ik-state="live"><a href="#">Tiny Pet Keepers clique</a> <small>77 members</small></li>
+      <li class="ik-neon-rainbow-hub__clique" data-ik-state="dead"><s><a href="#">Sparkle Lagoon clique</a></s> <small>moved on 2009 &#10013;</small></li>
+    </ul>
+    <p class="ik-neon-rainbow-hub__rip">the struck-through ones stay on display. we remember them fondly.</p>
+  </section>
+
+  <footer class="ik-neon-rainbow-hub__footer">
+    <ul class="ik-neon-rainbow-hub__wall" aria-label="Button wall">
+      <li><a class="ik-neon-rainbow-hub__btn ik-neon-rainbow-hub__btn--1" href="#">gumdrop galaxy</a></li>
+      <li><a class="ik-neon-rainbow-hub__btn ik-neon-rainbow-hub__btn--2" href="#">join the club</a></li>
+      <li><a class="ik-neon-rainbow-hub__btn ik-neon-rainbow-hub__btn--3" href="#">glitter ring</a></li>
+      <li><a class="ik-neon-rainbow-hub__btn ik-neon-rainbow-hub__btn--4" href="#">sparkle web</a></li>
+      <li><a class="ik-neon-rainbow-hub__btn ik-neon-rainbow-hub__btn--5" href="#">goodies &amp; more</a></li>
+      <li><a class="ik-neon-rainbow-hub__btn ik-neon-rainbow-hub__btn--6" href="#">badge shop</a></li>
+    </ul>
+    <p>made with too much glitter by Rue &middot; &copy; 2026 &middot; please take what you need and link back &#9829;</p>
+  </footer>
+</div>
+<!-- ik:end -->
+</main>
+<script src="script.js"></script>
+</body>
+</html>

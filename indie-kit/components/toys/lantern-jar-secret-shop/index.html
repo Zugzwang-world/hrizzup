@@ -1,0 +1,68 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Lantern jar secret shop - indie-kit</title>
+<link rel="stylesheet" href="style.css">
+</head>
+<body class="ik-demo">
+<main class="ik-demo__stage">
+<!-- ik:start -->
+<div class="ik-lantern-jar-secret-shop" data-ik-max="14">
+  <section class="ik-lantern-jar-secret-shop__field" aria-label="The meadow at night">
+    <header class="ik-lantern-jar-secret-shop__hud">
+      <p class="ik-lantern-jar-secret-shop__stat"><span>glow in the jar</span><b data-ik-glow>0</b></p>
+      <p class="ik-lantern-jar-secret-shop__stat"><span>per catch</span><b data-ik-value>1</b></p>
+      <p class="ik-lantern-jar-secret-shop__stat"><span>per second</span><b data-ik-rate>0</b></p>
+      <p class="ik-lantern-jar-secret-shop__stat"><span>embers</span><b data-ik-embers>0</b></p>
+    </header>
+    <div class="ik-lantern-jar-secret-shop__meadow" data-ik-meadow>
+      <div class="ik-lantern-jar-secret-shop__moon" aria-hidden="true"></div>
+      <div class="ik-lantern-jar-secret-shop__hills" aria-hidden="true"></div>
+      <div class="ik-lantern-jar-secret-shop__lantern" aria-hidden="true"><i></i></div>
+      <div class="ik-lantern-jar-secret-shop__jar" aria-hidden="true"><i data-ik-fill></i></div>
+    </div>
+    <div class="ik-lantern-jar-secret-shop__bar">
+      <button class="ik-lantern-jar-secret-shop__net" type="button" data-ik-net>Swing the net</button>
+      <p class="ik-lantern-jar-secret-shop__log" aria-live="polite" data-ik-log>Tap the fireflies, or swing the net, to fill the jar.</p>
+    </div>
+  </section>
+
+  <section class="ik-lantern-jar-secret-shop__shop" aria-labelledby="ik-ljss-shop">
+    <h2 class="ik-lantern-jar-secret-shop__sign" id="ik-ljss-shop">The Secret Shop</h2>
+    <ul class="ik-lantern-jar-secret-shop__cards">
+      <li class="ik-lantern-jar-secret-shop__card" data-ik-upgrade="auto">
+        <h3>Moth Helpers</h3><p>A moth catches one firefly each second, per helper.</p>
+        <p class="ik-lantern-jar-secret-shop__meta"><span data-ik-level>0</span> owned</p>
+        <button type="button" class="ik-lantern-jar-secret-shop__buy" data-ik-buy><span data-ik-cost>30</span> glow</button>
+      </li>
+      <li class="ik-lantern-jar-secret-shop__card" data-ik-upgrade="spawn">
+        <h3>Clover Patch</h3><p>More fireflies wake up in the meadow.</p>
+        <p class="ik-lantern-jar-secret-shop__meta"><span data-ik-level>0</span> planted</p>
+        <button type="button" class="ik-lantern-jar-secret-shop__buy" data-ik-buy><span data-ik-cost>20</span> glow</button>
+      </li>
+      <li class="ik-lantern-jar-secret-shop__card" data-ik-upgrade="mult">
+        <h3>Glow Polish</h3><p>Each catch is worth +1 more glow.</p>
+        <p class="ik-lantern-jar-secret-shop__meta"><span data-ik-level>0</span> coats</p>
+        <button type="button" class="ik-lantern-jar-secret-shop__buy" data-ik-buy><span data-ik-cost>50</span> glow</button>
+      </li>
+      <li class="ik-lantern-jar-secret-shop__card" data-ik-upgrade="lure">
+        <h3>Sweet Lantern</h3><p>Fireflies drift to the lantern, and golden ones appear.</p>
+        <p class="ik-lantern-jar-secret-shop__meta"><span data-ik-level>0</span> wicks</p>
+        <button type="button" class="ik-lantern-jar-secret-shop__buy" data-ik-buy><span data-ik-cost>80</span> glow</button>
+      </li>
+      <li class="ik-lantern-jar-secret-shop__card ik-lantern-jar-secret-shop__card--prestige" data-ik-upgrade="prestige">
+        <h3>Rekindle</h3><p>Start over for an ember: every catch worth 25% more, forever.</p>
+        <p class="ik-lantern-jar-secret-shop__meta"><span data-ik-level>0</span> embers</p>
+        <button type="button" class="ik-lantern-jar-secret-shop__buy" data-ik-buy><span data-ik-cost>400</span> glow</button>
+      </li>
+    </ul>
+    <button class="ik-lantern-jar-secret-shop__reset" type="button" data-ik-reset>forget everything</button>
+  </section>
+</div>
+<!-- ik:end -->
+</main>
+<script src="script.js"></script>
+</body>
+</html>

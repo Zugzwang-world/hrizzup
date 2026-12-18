@@ -1,0 +1,27 @@
+{
+  "id": "layouts/webcomic-directory-listing-cards",
+  "name": "Webcomic directory listing cards",
+  "category": "layouts",
+  "pattern": "webcomic-reader-page",
+  "summary": "A two-colour riso-print directory page of webcomic cards, each with a genre label, title, byline and premise, plus genre filters and a surprise button.",
+  "tags": ["webcomic", "directory", "cards", "listing", "genre", "filter", "riso"],
+  "aesthetics": ["zine", "handmade", "scene"],
+  "provenance": "observed",
+  "sources": [{"site": "knifebeetle.neocities.org", "url": "https://knifebeetle.neocities.org/", "note": "A comic listing card made of a genre label, a title, a byline and a short premise paragraph."}],
+  "tokens": {
+    "--ik-paper": "page paper colour",
+    "--ik-ink": "main ink (text and borders)",
+    "--ik-pink": "second ink for offset shadows",
+    "--ik-pink-soft": "highlighter tint",
+    "--ik-card": "card background",
+    "--ik-title-font": "title font",
+    "--ik-body-font": "premise font",
+    "--ik-label-font": "labels and metadata font",
+    "--ik-offset": "misregistration offset"
+  },
+  "slots": ["masthead title and tagline", "genre chips", "cards: label, name, byline, premise, meta (data-ik-genres lists its filter tags)"],
+  "js": true,
+  "motion": "css",
+  "a11y": "Filters are buttons with aria-pressed, the shown count is announced politely, titles are real links, and card tilt and lift stop under reduced motion.",
+  "seen_on": []
+}

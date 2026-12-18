@@ -1,0 +1,33 @@
+{
+  "id": "templates/archival-text-index",
+  "name": "Archival text index (home page)",
+  "category": "templates",
+  "pattern": "home-page-template",
+  "summary": "An austere single-column home page of sectioned lists: art thumbnails, games, journal years, articles, odds and ends, and a playable archive of old homepage designs.",
+  "tags": ["template", "home-page", "minimal", "archive", "essays", "art-wall", "index"],
+  "aesthetics": ["minimal", "handmade"],
+  "provenance": "observed",
+  "sources": [
+    {
+      "site": "daliwali.neocities.org",
+      "url": "https://daliwali.neocities.org",
+      "note": "Borrows the plain stacked column of labelled sections (art, games, journal years, articles, odds and ends, archive) and the habit of keeping every old homepage design."
+    }
+  ],
+  "tokens": {
+    "--ik-page-bg": "page background",
+    "--ik-surface": "thumbnail and note background",
+    "--ik-text": "text colour",
+    "--ik-accent": "link colour",
+    "--ik-visited": "visited link colour",
+    "--ik-border": "rules and frames",
+    "--ik-heading-font": "heading font",
+    "--ik-body-font": "body font",
+    "--ik-measure": "column width",
+    "--ik-align": "text alignment"
+  },
+  "slots": ["intro", "nav", "art", "games", "journal", "articles", "odds", "archive"],
+  "js": true,
+  "motion": "css",
+  "a11y": "Plain headings, lists and links with visible focus; version buttons report aria-pressed; thumbnails are decorative and captioned; hover lift stops under reduced motion."
+}

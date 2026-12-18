@@ -3,9 +3,21 @@
   "name": "Error dialog (text-mode)",
   "category": "windows",
   "pattern": "dialog-error-popup",
-  "summary": "Text-mode fatal error dialog with an icon, details toggle, OK button, shake and a synthesised beep.",
-  "tags": ["error", "dialog", "popup", "alert", "text mode", "joke", "modal"],
-  "aesthetics": ["terminal", "os-retro", "pixel"],
+  "summary": "Text-mode guestbook app that throws a fatal error dialog: icon, details toggle, OK button, shake and a synthesised beep.",
+  "tags": [
+    "error",
+    "dialog",
+    "popup",
+    "alert",
+    "text mode",
+    "joke",
+    "modal"
+  ],
+  "aesthetics": [
+    "terminal",
+    "os-retro",
+    "pixel"
+  ],
   "provenance": "common-pattern",
   "sources": [],
   "tokens": {
@@ -23,7 +35,16 @@
     "--ik-key-bg": "Continue key colour",
     "--ik-shake": "shake duration"
   },
-  "slots": ["title", "message", "details text", "console lines", "sound on/off (data-ik-sound)"],
+  "slots": [
+    "title",
+    "message",
+    "details text",
+    "console lines",
+    "guestbook table",
+    "menu and status bar labels",
+    "sound on/off (data-ik-sound)",
+    "open at load (data-ik-open)"
+  ],
   "js": true,
   "motion": "css",
   "a11y": "role=alertdialog with label and description; focus moves in and returns; Escape closes; Tab is trapped; reduced motion removes the shake.",

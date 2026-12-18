@@ -1,0 +1,30 @@
+{
+  "id": "content/faq-bold-questions-open",
+  "name": "FAQ, bold questions always open",
+  "category": "content",
+  "pattern": "faq-block",
+  "summary": "A zine-style FAQ of four numbered cards with big bold questions and short answers, all visible at once, plus jump chips that flash the card.",
+  "tags": ["faq", "questions", "answers", "help", "zine", "reuse"],
+  "aesthetics": ["zine", "handmade", "maximalist"],
+  "provenance": "observed",
+  "sources": [
+    { "site": "plasticdino.net", "url": "https://plasticdino.net/", "note": "A short FAQ with bold question headings and brief answers about reusing the work, site help, tools and what the username means." }
+  ],
+  "tokens": {
+    "--ik-paper": "card and page paper colour",
+    "--ik-ink": "text and outline colour",
+    "--ik-hot": "title and focus accent",
+    "--ik-sun": "yellow card and chip colour",
+    "--ik-mint": "green card colour",
+    "--ik-sky": "blue card colour",
+    "--ik-font-head": "question font",
+    "--ik-font-body": "answer font",
+    "--ik-border": "outline thickness",
+    "--ik-flash-time": "jump highlight length"
+  },
+  "slots": ["title", "lede", "four question and answer pairs", "footer line and stamp"],
+  "js": true,
+  "motion": "css",
+  "a11y": "Plain headings and paragraphs, every answer visible; jump buttons move focus to the question heading; reduced motion swaps the pop for a static outline.",
+  "seen_on": []
+}

@@ -5,7 +5,7 @@ A kawaii dumpling you feed by clicking, beneath a scrolling banner.
 One round creature in a tiny room. Click it to give it a snack: a crumb falls, it squishes, its tummy meter rises and the banner above switches between hungry, happy and full messages. Keep feeding and it grows through four sizes and finally earns a crown. Left alone, its tummy empties and its face turns sad.
 
 ## Seen on
-- [alicesdumbstuff.neocities.org](https://alicesdumbstuff.neocities.org/main/main.html): a tamagotchi-style element that you click to feed, shown under a scrolling banner.
+- [alicesdumbstuff.neocities.org](https://alicesdumbstuff.neocities.org/main/main.html): a virtual-pet element that you click to feed, shown under a scrolling banner.
 
 Ours is an original rebuild of the idea, in our own code and art.
 
@@ -14,6 +14,7 @@ Ours is an original rebuild of the idea, in our own code and art.
 - `__banner`, `__track`, `__msg` - the marquee (two copies of the line so it loops)
 - `__sr` - hidden live region
 - `__room`, `__pet`, `__svg`, `__crumbs`, `__crumb` - the scene, the pet button and falling snacks
+- `__bunting`, `__plaque`, `__window`, `__bowl` - decorative room props (CSS only, hidden from screen readers); delete any you do not want
 - `__status`, `__meter`, `__count`, `__reset` - tummy meter, snack counter, start-over button
 
 ## Customise

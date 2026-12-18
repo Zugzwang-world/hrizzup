@@ -1,0 +1,68 @@
+{
+ "site": "emreed.net",
+ "url": "https://emreed.net",
+ "title": "Em Reed - Home",
+ "fetched": [
+  "https://emreed.net/"
+ ],
+ "summary": "Writer's personal homepage with portfolio links and a ninety-entry dated update feed. Friendly old-web homepage.",
+ "aesthetics": [
+  "personal"
+ ],
+ "palette": [],
+ "fonts": [],
+ "layout": "Portrait and welcome, link row, bio, portfolio links, long reverse-chronological update list, two-cell footer table.",
+ "elements": [
+  {
+   "pattern": "changelog-update-log",
+   "category": "content",
+   "where": "https://emreed.net/",
+   "desc": "About 90 dated entries back to 2018, each with uppercase date, label like NEW BLOG or NEW GAME, and link.",
+   "standout": true
+  },
+  {
+   "pattern": "contact-links-card",
+   "category": "social",
+   "where": "https://emreed.net/",
+   "desc": "Bold link row: blog/RSS, itch.io, fediverse, newsletter, email, bluesky.",
+   "standout": false
+  },
+  {
+   "pattern": "about-me-card",
+   "category": "content",
+   "where": "https://emreed.net/",
+   "desc": "Portrait, short bio paragraph.",
+   "standout": false
+  },
+  {
+   "pattern": "new:wow-gif-flanking-announcement",
+   "category": "decorations",
+   "where": "https://emreed.net/",
+   "desc": "Two wow gifs flanking the novel announcement.",
+   "standout": false
+  },
+  {
+   "pattern": "guestbook-classic",
+   "category": "social",
+   "where": "https://emreed.net/",
+   "desc": "Sign-book gif button in footer.",
+   "standout": false
+  },
+  {
+   "pattern": "link-back-button-code",
+   "category": "social",
+   "where": "https://emreed.net/",
+   "desc": "Add my button link with button image.",
+   "standout": false
+  },
+  {
+   "pattern": "mailing-list-signup",
+   "category": "social",
+   "where": "https://emreed.net/",
+   "desc": "Newsletter link.",
+   "standout": false
+  }
+ ],
+ "third_party": [],
+ "notable": "Update log as the entire homepage, with tagged entries spanning eight years."
+}

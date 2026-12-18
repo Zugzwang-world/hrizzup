@@ -1,0 +1,11 @@
+templates/fansite-pink-badge-wall
+templates/frog-geocities-pet-page
+templates/fullwidth-vaporwave-post-stack
+templates/game-diary-radio-tables
+templates/haunted-desktop-exe-home
+templates/illustrated-room-hotspots
+templates/kawaii-gate-link-directory
+templates/kawaii-hub-cards
+templates/kawaii-quilt-button-hub
+templates/keypad-device-museum
+templates/lace-butterfly-portal

@@ -1,0 +1,144 @@
+/* Demo backdrop */
+.ik-demo { margin: 0; }
+.ik-demo__stage { min-height: 100vh; box-sizing: border-box; background: #1b0b4a; }
+
+.ik-y2k-stamp-wall-splash {
+  --ik-page-bg: #1b0b4a;
+  --ik-surface: #eaf5ff;
+  --ik-text: #1a1040;
+  --ik-accent: #d4147a;
+  --ik-accent-2: #12a8d8;
+  --ik-border: #8a8ad0;
+  --ik-glow: #ff7ad0;
+  --ik-heading-font: Impact, "Arial Narrow Bold", sans-serif;
+  --ik-body-font: "Comic Sans MS", "Comic Neue", "Chalkboard SE", cursive;
+  font-family: var(--ik-body-font);
+  color: var(--ik-text);
+  background-color: var(--ik-page-bg);
+  background-image:
+    radial-gradient(circle, #fff 1px, transparent 1.6px),
+    radial-gradient(circle, #8ad8ff 1px, transparent 1.6px),
+    radial-gradient(ellipse at 50% 0, #4a1fa0, transparent 60%);
+  background-size: 53px 53px, 79px 79px, 100% 100%;
+  background-position: 0 0, 23px 31px, 0 0;
+  min-height: 100vh;
+  box-sizing: border-box;
+  padding: 0 10px 20px;
+  font-size: 15px;
+  line-height: 1.4;
+  text-align: center;
+}
+.ik-y2k-stamp-wall-splash *, .ik-y2k-stamp-wall-splash *::before, .ik-y2k-stamp-wall-splash *::after { box-sizing: border-box; }
+.ik-y2k-stamp-wall-splash__defs { position: absolute; width: 0; height: 0; overflow: hidden; }
+.ik-y2k-stamp-wall-splash [hidden] { display: none !important; }
+.ik-y2k-stamp-wall-splash > :not(.ik-y2k-stamp-wall-splash__defs) { max-width: 800px; margin-left: auto; margin-right: auto; }
+.ik-y2k-stamp-wall-splash a { color: #a0105f; }
+.ik-y2k-stamp-wall-splash a:focus-visible, .ik-y2k-stamp-wall-splash button:focus-visible { outline: 3px solid #ffe04a; outline-offset: 2px; box-shadow: 0 0 0 5px #1a1040; }
+
+/* Top */
+.ik-y2k-stamp-wall-splash__ticker { margin: 0 -10px; padding: 3px 0; overflow: hidden; white-space: nowrap; max-width: none !important; background: linear-gradient(#ff7ad0, #d4147a); color: #fff; font: 700 13px "Courier New", Courier, monospace; letter-spacing: 0.1em; border-bottom: 2px solid #fff; }
+.ik-y2k-stamp-wall-splash__ticker { animation: ik-y2k-stamp-wall-splash-ticker 18s linear infinite; text-indent: 0; }
+@keyframes ik-y2k-stamp-wall-splash-ticker { from { text-indent: 40%; } to { text-indent: -40%; } }
+.ik-y2k-stamp-wall-splash__top { padding-top: 0; }
+.ik-y2k-stamp-wall-splash__title { margin: 12px 0 0; font: 400 clamp(34px, 10vw, 92px)/1 var(--ik-heading-font); letter-spacing: 0.03em; overflow-wrap: anywhere; color: #fff; text-shadow: 0 0 6px var(--ik-glow), 3px 3px 0 #d4147a, 6px 6px 0 #4a1fa0, 0 0 22px #8ad8ff; }
+.ik-y2k-stamp-wall-splash__title b { color: #7df0ff; font-weight: 400; }
+.ik-y2k-stamp-wall-splash__sub { margin: 6px 0 0; color: #ffe9fb; font-size: 15px; }
+
+/* Enter */
+.ik-y2k-stamp-wall-splash__enter { display: flex; justify-content: center; align-items: center; gap: 10px; margin-top: 14px; margin-bottom: 8px; }
+.ik-y2k-stamp-wall-splash__pointer { width: 46px; height: 38px; flex: none; animation: ik-y2k-stamp-wall-splash-point 0.9s ease-in-out infinite alternate; }
+.ik-y2k-stamp-wall-splash__pointer--flip { transform: scaleX(-1); animation-name: ik-y2k-stamp-wall-splash-point-flip; }
+@keyframes ik-y2k-stamp-wall-splash-point { to { transform: translateX(8px); } }
+@keyframes ik-y2k-stamp-wall-splash-point-flip { from { transform: scaleX(-1) translateX(0); } to { transform: scaleX(-1) translateX(8px); } }
+.ik-y2k-stamp-wall-splash__button {
+  display: flex; flex-direction: column; align-items: center; justify-content: center;
+  padding: 10px 30px 12px; border-radius: 40px; text-decoration: none; color: #fff !important;
+  background: linear-gradient(#ffb0e8 0, #ff2fa8 48%, #c4107a 52%, #ff5fc0 100%);
+  border: 4px solid #fff;
+  box-shadow: 0 0 0 3px #1a1040, 0 0 24px var(--ik-glow), inset 0 4px 0 rgba(255,255,255,0.65);
+  text-shadow: 2px 2px 0 #7a0a4a;
+  animation: ik-y2k-stamp-wall-splash-pulse 1.6s ease-in-out infinite;
+}
+.ik-y2k-stamp-wall-splash__clickhere { font: 400 clamp(30px, 8vw, 48px)/1 var(--ik-heading-font); letter-spacing: 0.06em; }
+.ik-y2k-stamp-wall-splash__2enter { font: 700 clamp(14px, 4vw, 20px) "Courier New", Courier, monospace; letter-spacing: 0.2em; }
+.ik-y2k-stamp-wall-splash__button:hover { filter: hue-rotate(40deg) brightness(1.1); }
+@keyframes ik-y2k-stamp-wall-splash-pulse { 50% { transform: scale(1.05); } }
+
+/* Panels */
+.ik-y2k-stamp-wall-splash__welcome, .ik-y2k-stamp-wall-splash__home, .ik-y2k-stamp-wall-splash__info, .ik-y2k-stamp-wall-splash__wall, .ik-y2k-stamp-wall-splash__footer {
+  background: var(--ik-surface); border: 3px solid #fff; outline: 2px solid var(--ik-border); outline-offset: 1px; border-radius: 12px; margin-bottom: 14px; padding: 10px 14px;
+}
+.ik-y2k-stamp-wall-splash__welcome { display: flex; align-items: center; justify-content: center; gap: 10px; margin-top: 14px; }
+.ik-y2k-stamp-wall-splash__angel { width: 64px; height: 75px; flex: none; animation: ik-y2k-stamp-wall-splash-float 2.4s ease-in-out infinite alternate; }
+.ik-y2k-stamp-wall-splash__angel--mirror { transform: scaleX(-1); animation-name: ik-y2k-stamp-wall-splash-float-flip; }
+@keyframes ik-y2k-stamp-wall-splash-float { to { transform: translateY(-8px); } }
+@keyframes ik-y2k-stamp-wall-splash-float-flip { from { transform: scaleX(-1); } to { transform: scaleX(-1) translateY(-8px); } }
+.ik-y2k-stamp-wall-splash__glitter { margin: 0; flex: 1; font-weight: 700; font-size: 16px; animation: ik-y2k-stamp-wall-splash-glitter 2.4s steps(1) infinite; text-shadow: 1px 1px 0 #fff; }
+@keyframes ik-y2k-stamp-wall-splash-glitter { 0% { color: #b00c68; } 34% { color: #5a22b8; } 67% { color: #0a6f98; } }
+
+/* GIF link row */
+.ik-y2k-stamp-wall-splash__links { display: flex; justify-content: center; flex-wrap: wrap; gap: 10px; margin-bottom: 14px; }
+.ik-y2k-stamp-wall-splash__gifbutton {
+  display: flex; align-items: center; gap: 8px; min-width: 130px; justify-content: center; padding: 8px 16px; border-radius: 10px; text-decoration: none;
+  font: 700 15px var(--ik-body-font); color: #1a1040 !important; background: linear-gradient(#ffffff, #b8c8e8 50%, #e8f0ff 52%, #a8b8d8);
+  border: 2px solid #fff; box-shadow: 0 0 0 2px #1a1040, 3px 3px 0 2px #1a1040;
+}
+.ik-y2k-stamp-wall-splash__gifbutton i { font-style: normal; font-size: 20px; color: var(--ik-accent); display: inline-block; animation: ik-y2k-stamp-wall-splash-spin 3s linear infinite; }
+.ik-y2k-stamp-wall-splash__gifbutton--b i { color: var(--ik-accent-2); animation-direction: reverse; }
+.ik-y2k-stamp-wall-splash__gifbutton:hover { background: linear-gradient(#fff, #ffc8ec 50%, #ffe8f8 52%, #ff9ad8); }
+@keyframes ik-y2k-stamp-wall-splash-spin { 0%, 70% { transform: rotate(0); } 100% { transform: rotate(360deg); } }
+
+/* Home reveal */
+.ik-y2k-stamp-wall-splash__home { text-align: left; background: #fff4fb; border-color: #ff7ad0; }
+.ik-y2k-stamp-wall-splash__heading { margin: 0 0 4px; font: 400 24px var(--ik-heading-font); color: var(--ik-accent); letter-spacing: 0.04em; }
+.ik-y2k-stamp-wall-splash__home p { margin: 4px 0; }
+
+/* Info */
+.ik-y2k-stamp-wall-splash__info p { margin: 3px 0; }
+.ik-y2k-stamp-wall-splash__mail { font-family: "Courier New", Courier, monospace; font-weight: 700; }
+.ik-y2k-stamp-wall-splash__fine { font-size: 13px; }
+
+/* Stamp wall */
+.ik-y2k-stamp-wall-splash__walltitle { margin: 0; font: 400 22px var(--ik-heading-font); color: var(--ik-accent); letter-spacing: 0.06em; }
+.ik-y2k-stamp-wall-splash__count { font: 700 13px "Courier New", Courier, monospace; color: var(--ik-text); letter-spacing: 0; }
+.ik-y2k-stamp-wall-splash__hint { margin: 0 0 8px; font-size: 12.5px; }
+.ik-y2k-stamp-wall-splash__stamps { list-style: none; margin: 0; padding: 0; display: flex; flex-wrap: wrap; justify-content: center; gap: 5px; }
+.ik-y2k-stamp-wall-splash__stamp {
+  position: relative; width: 99px; height: 56px; padding: 3px; margin: 0; cursor: pointer; overflow: hidden;
+  font: 700 11.5px/1.15 "Trebuchet MS", sans-serif; text-transform: uppercase; text-align: center; display: flex; align-items: center; justify-content: center; gap: 3px; flex-wrap: wrap;
+  border: 3px solid #fff; border-radius: 8px; box-shadow: 0 0 0 1px #1a1040, inset 0 3px 0 rgba(255,255,255,0.55); color: #fff;
+}
+.ik-y2k-stamp-wall-splash__stamp i { font-style: normal; font-size: 14px; }
+.ik-y2k-stamp-wall-splash__stamp:hover { transform: rotate(-3deg) scale(1.04); }
+.ik-y2k-stamp-wall-splash__stamp[aria-pressed="true"] { box-shadow: 0 0 0 2px #1a1040, 0 0 0 5px #ffe04a; }
+.ik-y2k-stamp-wall-splash__stamp[aria-pressed="true"]::after { content: "\2713"; position: absolute; right: 2px; top: 1px; width: 16px; height: 16px; border-radius: 50%; background: #1a8a2a; color: #fff; font-size: 11px; line-height: 16px; text-align: center; }
+.ik-y2k-stamp-wall-splash__stamp--1 { background: linear-gradient(#ff5fc0, #c4107a); }
+.ik-y2k-stamp-wall-splash__stamp--2 { background: linear-gradient(#8aeeff, #20c8f0); color: #06283a; }
+.ik-y2k-stamp-wall-splash__stamp--3 { background: linear-gradient(#d8ff7a, #8ad81e); color: #1c3a00; }
+.ik-y2k-stamp-wall-splash__stamp--4 { background: #101018; color: #7dffb0; border-color: #7dffb0; font-family: "Courier New", Courier, monospace; }
+.ik-y2k-stamp-wall-splash__stamp--5 { background: linear-gradient(#8a5ae8, #4a1fa0); }
+.ik-y2k-stamp-wall-splash__stamp--6 { background: linear-gradient(#fff27a, #ffc61a); color: #3a2a00; }
+.ik-y2k-stamp-wall-splash__stamp--7 { background: linear-gradient(#ffffff, #c8d0e0 50%, #f4f6ff 52%, #a8b0c8); color: #1a1040; }
+.ik-y2k-stamp-wall-splash__stamp--8 { background: #fff; color: #8a0a50; border-style: dashed; border-color: #ff7ad0; }
+.ik-y2k-stamp-wall-splash__stamp--9 { background: linear-gradient(#d4501a, #a03008); }
+.ik-y2k-stamp-wall-splash__stamp--10 { background: radial-gradient(circle at 20% 30%, #fff 1px, transparent 1.5px), radial-gradient(circle at 70% 70%, #8ad8ff 1px, transparent 1.5px), #14185a; background-size: 18px 18px, 24px 24px, auto; }
+.ik-y2k-stamp-wall-splash__stamp--11 { background: linear-gradient(#b8ffe0, #5ae0a8); color: #04301f; }
+.ik-y2k-stamp-wall-splash__stamp--12 { background: linear-gradient(135deg, #ffd1f0, #d1f0ff, #e2ffd1, #fff1c9, #ffd1f0); background-size: 300% 300%; color: #3a1050; animation: ik-y2k-stamp-wall-splash-holo 5s linear infinite; }
+@keyframes ik-y2k-stamp-wall-splash-holo { to { background-position: 300% 0; } }
+.ik-y2k-stamp-wall-splash__reset { margin-top: 10px; font: 700 12.5px var(--ik-body-font); color: var(--ik-text); background: linear-gradient(#fff, #c8d0e8); border: 2px solid #1a1040; border-radius: 8px; padding: 2px 12px; cursor: pointer; }
+
+.ik-y2k-stamp-wall-splash__footer { font-size: 13px; background: #14185a; color: #e8e8ff; border-color: #8a8ad0; }
+.ik-y2k-stamp-wall-splash__footer p { margin: 0; }
+
+@media (max-width: 520px) {
+  .ik-y2k-stamp-wall-splash__welcome { flex-direction: column; }
+  .ik-y2k-stamp-wall-splash__angel--mirror { display: none; }
+  .ik-y2k-stamp-wall-splash__pointer { display: none; }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .ik-y2k-stamp-wall-splash__ticker, .ik-y2k-stamp-wall-splash__pointer, .ik-y2k-stamp-wall-splash__button, .ik-y2k-stamp-wall-splash__angel,
+  .ik-y2k-stamp-wall-splash__glitter, .ik-y2k-stamp-wall-splash__gifbutton i, .ik-y2k-stamp-wall-splash__stamp--12 { animation: none; }
+  .ik-y2k-stamp-wall-splash__ticker { text-indent: 0; text-align: center; }
+  .ik-y2k-stamp-wall-splash__stamp:hover { transform: none; }
+}

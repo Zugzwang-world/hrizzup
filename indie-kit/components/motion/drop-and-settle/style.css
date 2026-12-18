@@ -1,0 +1,121 @@
+/* Demo backdrop: arcade cabinet purple with a pixel grid. */
+.ik-demo { margin: 0; }
+.ik-demo__stage {
+  min-height: 100vh;
+  box-sizing: border-box;
+  padding: clamp(10px, 3vw, 26px);
+  display: grid;
+  place-items: center;
+  background-color: #1a0f3c;
+  background-image:
+    linear-gradient(rgba(125, 249, 255, 0.07) 2px, transparent 2px),
+    linear-gradient(90deg, rgba(125, 249, 255, 0.07) 2px, transparent 2px);
+  background-size: 32px 32px;
+}
+.ik-demo__sheet {
+  width: min(100%, 860px);
+  font-family: "Courier New", Courier, monospace;
+  font-weight: bold;
+  color: #ffe94a;
+}
+.ik-demo__head {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  gap: 12px;
+  flex-wrap: wrap;
+  margin-bottom: 12px;
+}
+.ik-demo__title { margin: 0; font-size: clamp(22px, 5vw, 36px); letter-spacing: 0.16em; text-shadow: 3px 3px 0 #ff3b8d; }
+.ik-demo__replay {
+  font: inherit;
+  font-size: 16px;
+  padding: 8px 16px;
+  color: #1a0f3c;
+  background: #7df9ff;
+  border: 0;
+  box-shadow: 0 4px 0 #1f9aa6, 4px 0 0 #1f9aa6, -4px 0 0 #1f9aa6, 0 -4px 0 #fff;
+  cursor: pointer;
+}
+.ik-demo__replay:focus-visible { outline: 3px dashed #ffe94a; outline-offset: 6px; }
+.ik-demo__grid {
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(min(100%, 330px), 1fr));
+  gap: 14px;
+}
+.ik-demo__card { margin: 0; padding: 8px; background: #2a1a5e; box-shadow: 0 0 0 4px #ff3b8d, 0 0 0 8px #1a0f3c, 0 0 0 10px #7df9ff; }
+.ik-demo__plate {
+  position: relative;
+  min-height: 160px;
+  display: grid;
+  place-items: end center;
+  padding: 10px 10px 22px;
+  overflow: hidden;
+  background: #120a2e;
+}
+/* the floor line everything lands on */
+.ik-demo__plate::after {
+  content: "";
+  position: absolute;
+  left: 0;
+  right: 0;
+  bottom: 0;
+  height: 14px;
+  background: repeating-linear-gradient(90deg, #5a3dbf 0 14px, #7c5ee0 14px 28px);
+  border-top: 3px solid #ff3b8d;
+}
+.ik-demo__cap { margin-top: 8px; font-size: 13px; letter-spacing: 0.2em; text-transform: uppercase; color: #7df9ff; text-align: center; }
+.ik-demo__ghost { display: block; max-width: 100%; height: auto; }
+.ik-demo__heading { margin: 0; font-size: clamp(20px, 4vw, 28px); text-align: center; color: #fff; text-shadow: 3px 3px 0 #ff3b8d; }
+.ik-demo__button {
+  font: inherit;
+  font-size: 22px;
+  padding: 12px 22px;
+  color: #1a0f3c;
+  background: #ffe94a;
+  border: 0;
+  box-shadow: 0 6px 0 #b8a000, 6px 0 0 #b8a000, -6px 0 0 #b8a000, 0 -6px 0 #fff7a8;
+  cursor: pointer;
+}
+.ik-demo__button:focus-visible { outline: 3px dashed #7df9ff; outline-offset: 8px; }
+.ik-demo__crate {
+  width: 96px;
+  height: 96px;
+  background:
+    radial-gradient(circle at 50% 50%, #ffe94a 0 14%, transparent 15%),
+    linear-gradient(45deg, transparent 46%, #6b3d12 46% 54%, transparent 54%),
+    linear-gradient(-45deg, transparent 46%, #6b3d12 46% 54%, transparent 54%),
+    #c47a2b;
+  border: 6px solid #6b3d12;
+  box-shadow: inset 0 0 0 4px #e09a46;
+}
+.ik-demo__foot { margin: 14px 0 0; font-size: 13px; letter-spacing: 0.18em; text-align: center; color: #b9a8ff; }
+
+/* Component */
+.ik-drop-and-settle {
+  --ik-duration: 0.85s;
+  --ik-delay: 0s;
+  --ik-ease: cubic-bezier(0.55, 0, 1, 0.45);
+  --ik-distance: 220px;
+  --ik-angle: -8deg;
+  --ik-step: 0.1s;
+  transform-origin: 50% 100%;
+  animation: ik-drop-and-settle-run var(--ik-duration) linear calc(var(--ik-delay) + var(--ik-i, 0) * var(--ik-step)) backwards;
+}
+@keyframes ik-drop-and-settle-run {
+  0% { opacity: 0; transform: translateY(calc(var(--ik-distance) * -1)) rotate(var(--ik-angle)); animation-timing-function: var(--ik-ease); }
+  6% { opacity: 1; }
+  38% { opacity: 1; transform: translateY(0) rotate(0deg) scale(1.12, 0.82); animation-timing-function: cubic-bezier(0.2, 0.7, 0.3, 1); }
+  58% { transform: translateY(-14%) scale(0.97, 1.05); animation-timing-function: cubic-bezier(0.55, 0, 1, 0.45); }
+  72% { transform: translateY(0) scale(1.06, 0.93); animation-timing-function: cubic-bezier(0.2, 0.7, 0.3, 1); }
+  84% { transform: translateY(-4%) scale(1, 1); animation-timing-function: cubic-bezier(0.55, 0, 1, 0.45); }
+  93% { transform: translateY(0) scale(1.02, 0.98); }
+  100% { opacity: 1; transform: translateY(0) scale(1, 1); }
+}
+@keyframes ik-drop-and-settle-soft {
+  from { opacity: 0; }
+  to { opacity: 1; }
+}
+@media (prefers-reduced-motion: reduce) {
+  .ik-drop-and-settle { animation: ik-drop-and-settle-soft 0.3s linear calc(var(--ik-delay) + var(--ik-i, 0) * var(--ik-step)) backwards; }
+}

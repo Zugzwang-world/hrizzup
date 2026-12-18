@@ -24,12 +24,12 @@
 .ik-be-warned-checklist__goop { position: absolute; left: 0; right: 0; top: 0; height: 42px; background: var(--ik-goop); border-bottom: 4px solid var(--ik-goop-dark); }
 .ik-be-warned-checklist__goop i { position: absolute; top: 100%; width: 28px; height: 38px; background: var(--ik-goop); border-radius: 0 0 14px 14px; transform-origin: top; animation: ik-be-warned-checklist-drip 5s ease-in-out infinite; margin-top: 4px; }
 .ik-be-warned-checklist__goop i:nth-child(1) { left: 6%; height: 30px; }
-.ik-be-warned-checklist__goop i:nth-child(2) { left: 26%; height: 52px; animation-delay: -1.5s; width: 22px; }
-.ik-be-warned-checklist__goop i:nth-child(3) { left: 51%; height: 36px; animation-delay: -3s; }
-.ik-be-warned-checklist__goop i:nth-child(4) { left: 74%; height: 60px; animation-delay: -2.2s; width: 20px; }
+.ik-be-warned-checklist__goop i:nth-child(2) { left: 26%; height: 38px; animation-delay: -1.5s; width: 22px; }
+.ik-be-warned-checklist__goop i:nth-child(3) { left: 51%; height: 28px; animation-delay: -3s; }
+.ik-be-warned-checklist__goop i:nth-child(4) { left: 74%; height: 36px; animation-delay: -2.2s; width: 20px; }
 .ik-be-warned-checklist__goop i:nth-child(5) { left: 92%; height: 26px; animation-delay: -4s; }
 @keyframes ik-be-warned-checklist-drip { 0%, 100% { transform: scaleY(0.82); } 50% { transform: scaleY(1.08); } }
-.ik-be-warned-checklist__inner { position: relative; padding: 58px clamp(16px, 4vw, 34px) 10px; }
+.ik-be-warned-checklist__inner { position: relative; padding: 62px clamp(16px, 4vw, 34px) 10px; }
 .ik-be-warned-checklist__kicker { margin: 0; display: inline-block; font: bold 12px var(--ik-body); letter-spacing: 0.14em; text-transform: uppercase; color: #1b1426; background: repeating-linear-gradient(-45deg, var(--ik-tape) 0 12px, #1b1426 12px 24px); padding: 4px 14px; }
 .ik-be-warned-checklist__kicker { background: var(--ik-tape); }
 .ik-be-warned-checklist__title { margin: 10px 0 14px; font: clamp(26px, 5vw, 38px)/1.02 var(--ik-font); text-transform: uppercase; letter-spacing: 0.02em; color: var(--ik-goop); text-shadow: 3px 3px 0 var(--ik-edge); }

@@ -1,0 +1,112 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Amber terminal timeline (home page template) - indie-kit</title>
+<link rel="stylesheet" href="style.css">
+</head>
+<body class="ik-demo">
+<main class="ik-demo__stage">
+<!-- ik:start -->
+<div class="ik-amber-terminal-timeline">
+  <header class="ik-amber-terminal-timeline__header">
+    <p class="ik-amber-terminal-timeline__sys">EMBER-OS 3.1 / personal entertainment terminal / line 4 of 9</p>
+    <h1 class="ik-amber-terminal-timeline__title">ember.terminal</h1>
+    <nav class="ik-amber-terminal-timeline__nav" aria-label="Main">
+      [<a href="#" aria-current="page">home</a>]
+      [<a href="#">about</a>]
+      [<a href="#">log</a>]
+      [<a href="#">index</a>]
+      [<a href="#">guestbook</a>]
+    </nav>
+    <p class="ik-amber-terminal-timeline__copyleft">(c) all wrongs reversed. copy anything, keep it free, say hi.</p>
+  </header>
+
+  <section class="ik-amber-terminal-timeline__warning" id="ik-att-warning" tabindex="-1" aria-label="Warning">
+<pre>+------------------------------------------------+
+| WARNING: PHOTOSENSITIVITY                      |
+| Nothing here flashes faster than a slow cursor |
+| blink. The guestbook of a friend's site might. |
+| If screens make you unwell, close this tab.    |
++------------------------------------------------+</pre>
+  </section>
+
+  <section class="ik-amber-terminal-timeline__intro">
+    <h2 class="ik-amber-terminal-timeline__heading">&gt; whoami</h2>
+    <p>I am Kestrel Ames, 31, a night-shift librarian who builds small machines out of other small machines. This terminal is where I keep my notes, my music, and the long letters I never post anywhere else. Pull up a chair. The coffee is a metaphor but the chair is real.</p>
+  </section>
+
+  <section class="ik-amber-terminal-timeline__follow" aria-labelledby="ik-att-follow">
+    <h2 class="ik-amber-terminal-timeline__heading" id="ik-att-follow">&gt; before you follow</h2>
+    <ul>
+      <li>I post in bursts, then vanish for weeks. It is not you.</li>
+      <li>Strong opinions about fonts. Weak opinions about everything else.</li>
+      <li>No ads, no tracking, no politics before noon.</li>
+      <li>Be kind in the guestbook or the guestbook will be kind to you.</li>
+    </ul>
+  </section>
+
+  <section class="ik-amber-terminal-timeline__timeline" id="ik-att-timeline" tabindex="-1" aria-labelledby="ik-att-tl">
+    <h2 class="ik-amber-terminal-timeline__heading" id="ik-att-tl">&gt; cat history.log</h2>
+    <ol class="ik-amber-terminal-timeline__events">
+      <li>
+        <h3><time datetime="2026-11">2026-11</time> the move</h3>
+        <p>In November I packed fourteen boxes of cables and one of books and carried them up three flights to a flat with a radiator that knocks like a polite ghost. The library gave me the night desk on Thursdays, so the terminal now runs on a tiny machine beside the window. It hums in A flat. I have decided this is a feature. The first thing I rebuilt was the guestbook, because a house is not a home until someone writes on the wall.</p>
+      </li>
+      <li>
+        <h3><time datetime="2024-06">2024-06</time> the long summer</h3>
+        <p>Two summers ago I spent six weeks learning to solder and burned a thumb-shaped hole in my favourite jeans. I built a radio that only picks up one station, which plays a recording of someone reading train timetables. I listen to it every morning. I have never found out who the reader is and I hope I never do. This is also when the site stopped being a project and became a habit, like tea.</p>
+      </li>
+      <li>
+        <h3><time datetime="2019-02">2019-02</time> the first page</h3>
+        <p>The first version of this page was a grey rectangle and a link to nowhere. I was twenty-four, bored, and awake at the wrong hour. I typed my name, saved it, and watched it appear on a screen in another room. That was all. It felt like leaving a note in a bottle and hearing the bottle knock at the door. I have been adding to the note ever since.</p>
+      </li>
+    </ol>
+  </section>
+
+  <section class="ik-amber-terminal-timeline__index" id="ik-att-index" tabindex="-1" aria-labelledby="ik-att-idx">
+    <h2 class="ik-amber-terminal-timeline__heading" id="ik-att-idx">&gt; ls /pages</h2>
+    <ul class="ik-amber-terminal-timeline__files">
+      <li><a href="#">radio/</a><span>the one-station radio and its logs</span></li>
+      <li><a href="#">notes/</a><span>technical diaries, mostly cables</span></li>
+      <li><a href="#">letters/</a><span>long things, unfiltered</span></li>
+      <li><a href="#">tapes/</a><span>mixes with invented names</span></li>
+      <li><a href="#">scraps.txt</a><span>fragments, no order</span></li>
+    </ul>
+  </section>
+
+  <section class="ik-amber-terminal-timeline__guestbook" id="ik-att-guestbook" tabindex="-1" aria-labelledby="ik-att-gb">
+    <h2 class="ik-amber-terminal-timeline__heading" id="ik-att-gb">&gt; guestbook</h2>
+    <p><a href="#">sign the guestbook</a> or <a href="#">read what 212 people wrote</a>.</p>
+  </section>
+
+  <section class="ik-amber-terminal-timeline__console" aria-labelledby="ik-att-console">
+    <h2 class="ik-amber-terminal-timeline__heading" id="ik-att-console">&gt; try the console</h2>
+    <form class="ik-amber-terminal-timeline__prompt" autocomplete="off">
+      <label for="ik-att-cmd">ember:~$</label>
+      <input id="ik-att-cmd" type="text" spellcheck="false" placeholder="type help" data-ik-cmd>
+      <span class="ik-amber-terminal-timeline__cursor" aria-hidden="true"></span>
+    </form>
+    <p class="ik-amber-terminal-timeline__out" role="status" data-ik-out>Commands: help, warning, history, index, guestbook, crt, 1024.</p>
+    <p class="ik-amber-terminal-timeline__toggles">
+      <button type="button" data-ik-crt aria-pressed="true">scanlines: on</button>
+      <button type="button" data-ik-narrow aria-pressed="false">view at 1024x768: off</button>
+    </p>
+  </section>
+
+  <footer class="ik-amber-terminal-timeline__footer">
+    <p class="ik-amber-terminal-timeline__badge">Designed for a 1024x768 monitor and a patient mind.</p>
+<pre class="ik-amber-terminal-timeline__banner" aria-hidden="true">█████ █   █ ████  █████ ████
+█     ██ ██ █   █ █     █   █
+████  █ █ █ ████  ████  ████
+█     █   █ █   █ █     █  █
+█████ █   █ ████  █████ █   █</pre>
+    <p class="ik-amber-terminal-timeline__sign">-- end of transmission --</p>
+  </footer>
+</div>
+<!-- ik:end -->
+</main>
+<script src="script.js"></script>
+</body>
+</html>

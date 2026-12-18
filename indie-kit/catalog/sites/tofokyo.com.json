@@ -1,0 +1,71 @@
+{
+ "site": "tofokyo.com",
+ "url": "https://tofokyo.com",
+ "title": "tofokyo",
+ "fetched": [
+  "https://tofokyo.com/"
+ ],
+ "summary": "Animator's art and downloads site with a welcome banner and blog-style posts. Cheerful and music-centred.",
+ "aesthetics": [
+  "pixel"
+ ],
+ "palette": [],
+ "fonts": [],
+ "layout": "Welcome header, announcement line, music player, newsletter prompt, blog post, update list, footer.",
+ "elements": [
+  {
+   "pattern": "player-skinned-compact",
+   "category": "audio",
+   "where": "https://tofokyo.com/",
+   "desc": "Webamp player with skins and songs, works on desktop and mobile; note says songs may take minutes to load.",
+   "standout": true
+  },
+  {
+   "pattern": "now-playing-card",
+   "category": "audio",
+   "where": "https://tofokyo.com/",
+   "desc": "Text listing of the current track.",
+   "standout": false
+  },
+  {
+   "pattern": "decorated-unicode-headings",
+   "category": "text-effects",
+   "where": "https://tofokyo.com/",
+   "desc": "Site name framed with star symbols in welcome banner.",
+   "standout": false
+  },
+  {
+   "pattern": "mailing-list-signup",
+   "category": "social",
+   "where": "https://tofokyo.com/",
+   "desc": "Newsletter sign-up for site updates.",
+   "standout": false
+  },
+  {
+   "pattern": "changelog-update-log",
+   "category": "content",
+   "where": "https://tofokyo.com/",
+   "desc": "Short list of recent site changes: gallery, player, framework update, nav buttons.",
+   "standout": false
+  },
+  {
+   "pattern": "blog-post-list",
+   "category": "content",
+   "where": "https://tofokyo.com/",
+   "desc": "Blog-style post with date about returning to animating.",
+   "standout": false
+  },
+  {
+   "pattern": "new:banner-ad-slot",
+   "category": "social",
+   "where": "https://tofokyo.com/",
+   "desc": "Text invitation to contact owner about placing banner ads.",
+   "standout": false
+  }
+ ],
+ "third_party": [
+  "Webamp",
+  "Astro"
+ ],
+ "notable": "Webamp embedded as the site's music player; banner-ad invitation."
+}

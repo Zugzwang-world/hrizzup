@@ -1,0 +1,26 @@
+{
+  "id": "motion/bell-ring-notify",
+  "name": "Bell ring with notification dot",
+  "category": "motion",
+  "pattern": "bell-ring-notify",
+  "summary": "Swings any element from its top edge like a ringing bell while a notification dot pops onto its corner.",
+  "tags": ["bell", "notification", "ring", "swing", "badge", "alert"],
+  "aesthetics": ["cottagecore", "stationery", "handmade"],
+  "provenance": "common-pattern",
+  "sources": [],
+  "tokens": {
+    "--ik-duration": "length of one ring, including the rest at the end",
+    "--ik-delay": "wait before the bell rings",
+    "--ik-ease": "easing curve of the swing",
+    "--ik-angle": "first swing angle, which then decays",
+    "--ik-scale": "how far the dot overshoots when it pops",
+    "--ik-iterations": "1 for one ring, infinite to keep ringing",
+    "--ik-dot": "dot colour",
+    "--ik-dot-size": "dot diameter"
+  },
+  "slots": ["any element; optional --soft modifier"],
+  "js": true,
+  "motion": "css",
+  "a11y": "Rings once by default; looping is opt-in from a button; the dot is decorative, so put a real count in text for screen readers; with reduced motion the swing is dropped and the dot just fades in.",
+  "seen_on": []
+}

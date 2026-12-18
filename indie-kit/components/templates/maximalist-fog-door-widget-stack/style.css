@@ -1,0 +1,191 @@
+/* Demo backdrop: deep navy sea with gold sparkle, the page floats on it. */
+.ik-demo { margin: 0; }
+.ik-demo__stage {
+  min-height: 100vh;
+  box-sizing: border-box;
+  background-color: #05033a;
+  background-image: radial-gradient(#ecc645 1px, transparent 1.6px), radial-gradient(#ffffff88 1px, transparent 1.5px);
+  background-size: 53px 53px, 29px 29px;
+  background-position: 0 0, 12px 19px;
+}
+
+.ik-maximalist-fog-door-widget-stack {
+  --ik-bg: #080464;
+  --ik-surface: #11107c;
+  --ik-text: #fff4d2;
+  --ik-accent: #ecc645;
+  --ik-accent-2: #ff4fa3;
+  --ik-accent-3: #3be6c4;
+  --ik-border: #ecc645;
+  --ik-font-head: Impact, "Arial Narrow Bold", sans-serif;
+  --ik-font-body: "Courier New", Courier, monospace;
+  --ik-font-fun: "Comic Sans MS", "Comic Neue", "Chalkboard SE", cursive;
+  position: relative;
+  max-width: 760px;
+  min-height: 100vh;
+  margin: 0 auto;
+  box-sizing: border-box;
+  background: var(--ik-bg);
+  color: var(--ik-text);
+  font-family: var(--ik-font-body);
+  font-size: 14px;
+  line-height: 1.45;
+  text-align: center;
+  border-left: 4px double var(--ik-border);
+  border-right: 4px double var(--ik-border);
+  padding-bottom: 20px;
+}
+.ik-maximalist-fog-door-widget-stack *, .ik-maximalist-fog-door-widget-stack *::before, .ik-maximalist-fog-door-widget-stack *::after { box-sizing: border-box; }
+.ik-maximalist-fog-door-widget-stack [hidden] { display: none; }
+.ik-maximalist-fog-door-widget-stack a { color: var(--ik-accent); }
+.ik-maximalist-fog-door-widget-stack a:hover { color: var(--ik-accent-3); }
+.ik-maximalist-fog-door-widget-stack a:focus-visible,
+.ik-maximalist-fog-door-widget-stack button:focus-visible,
+.ik-maximalist-fog-door-widget-stack input:focus-visible { outline: 3px dashed var(--ik-accent-3); outline-offset: 2px; }
+
+/* entry */
+.ik-maximalist-fog-door-widget-stack__entry { position: relative; min-height: 600px; overflow: hidden; display: grid; justify-items: center; align-content: center; gap: 16px; padding: 24px 16px; background: linear-gradient(#0b0a55, #03021e); }
+.ik-maximalist-fog-door-widget-stack__fog { position: absolute; left: -20%; right: -20%; height: 40%; background: radial-gradient(ellipse at 30% 50%, rgba(220, 230, 255, 0.5), transparent 60%), radial-gradient(ellipse at 75% 40%, rgba(220, 230, 255, 0.4), transparent 55%); filter: blur(10px); animation: ik-maximalist-fog-door-widget-stack-drift 14s ease-in-out infinite alternate; }
+.ik-maximalist-fog-door-widget-stack__fog--a { top: 6%; }
+.ik-maximalist-fog-door-widget-stack__fog--b { bottom: 4%; animation-direction: alternate-reverse; animation-duration: 18s; }
+@keyframes ik-maximalist-fog-door-widget-stack-drift { to { transform: translateX(12%); } }
+.ik-maximalist-fog-door-widget-stack__lines { position: absolute; inset: -50%; background: repeating-conic-gradient(from 0deg at 50% 50%, rgba(236, 198, 69, 0.18) 0 2deg, transparent 2deg 9deg); animation: ik-maximalist-fog-door-widget-stack-spin 60s linear infinite; }
+@keyframes ik-maximalist-fog-door-widget-stack-spin { to { transform: rotate(360deg); } }
+.ik-maximalist-fog-door-widget-stack__entry > * { position: relative; }
+.ik-maximalist-fog-door-widget-stack__entry-title { margin: 0; font: clamp(40px, 10vw, 76px) var(--ik-font-head); letter-spacing: 0.08em; color: var(--ik-accent); text-shadow: 3px 3px 0 #000, 0 0 18px rgba(236, 198, 69, 0.6); }
+.ik-maximalist-fog-door-widget-stack__door { display: grid; justify-items: center; gap: 4px; width: 150px; color: var(--ik-text); text-decoration: none; font: bold 18px var(--ik-font-fun); }
+.ik-maximalist-fog-door-widget-stack__door svg { width: 100%; height: auto; filter: drop-shadow(0 0 14px rgba(255, 244, 176, 0.7)); transition: transform 0.3s; }
+.ik-maximalist-fog-door-widget-stack__door:hover svg, .ik-maximalist-fog-door-widget-stack__door:focus-visible svg { transform: scale(1.06); }
+.ik-maximalist-fog-door-widget-stack__warning { max-width: 520px; padding: 10px 16px; background: #000; border: 3px solid var(--ik-accent); color: var(--ik-text); }
+.ik-maximalist-fog-door-widget-stack__warning b { color: var(--ik-accent-2); font: 22px var(--ik-font-head); letter-spacing: 0.05em; text-transform: uppercase; }
+.ik-maximalist-fog-door-widget-stack__warning p { margin: 4px 0 0; }
+
+/* ticker + header */
+.ik-maximalist-fog-door-widget-stack__ticker { display: flex; width: 100%; margin: 0; overflow: hidden; white-space: nowrap; background: var(--ik-accent); color: #080464; font: bold 13px var(--ik-font-body); border-bottom: 3px solid #000; }
+.ik-maximalist-fog-door-widget-stack__ticker span { flex: none; padding: 3px 0; animation: ik-maximalist-fog-door-widget-stack-tick 24s linear infinite; }
+@keyframes ik-maximalist-fog-door-widget-stack-tick { to { transform: translateX(-100%); } }
+.ik-maximalist-fog-door-widget-stack__header { padding: 14px 10px 6px; }
+.ik-maximalist-fog-door-widget-stack__title { margin: 0; font: clamp(40px, 9vw, 70px)/1 var(--ik-font-head); letter-spacing: 0.1em; color: var(--ik-accent); text-shadow: 3px 3px 0 var(--ik-accent-2), 6px 6px 0 #000; }
+.ik-maximalist-fog-door-widget-stack__header p { margin: 8px 0 0; font-family: var(--ik-font-fun); color: var(--ik-accent-3); }
+
+/* time + mood */
+.ik-maximalist-fog-door-widget-stack__now { display: flex; flex-wrap: wrap; justify-content: center; gap: 6px 28px; margin: 6px 14px 10px; padding: 6px 10px; border: 2px dotted var(--ik-accent-3); }
+.ik-maximalist-fog-door-widget-stack__now p { margin: 0; display: flex; align-items: center; gap: 8px; }
+.ik-maximalist-fog-door-widget-stack__now b { color: var(--ik-accent); }
+.ik-maximalist-fog-door-widget-stack__mood { width: 42px; height: 42px; padding: 0; background: var(--ik-surface); border: 2px solid var(--ik-border); cursor: pointer; }
+.ik-maximalist-fog-door-widget-stack__mood svg { width: 100%; height: 100%; display: block; }
+
+/* boxes */
+.ik-maximalist-fog-door-widget-stack__box { margin: 0 14px 12px; padding: 0 12px 12px; background: var(--ik-surface); border: 3px ridge var(--ik-border); text-align: center; }
+.ik-maximalist-fog-door-widget-stack__box h2 { margin: 0 -12px 10px; padding: 2px 8px; font: 18px var(--ik-font-head); letter-spacing: 0.1em; text-transform: uppercase; background: repeating-linear-gradient(90deg, var(--ik-accent) 0 12px, #d4ac2a 12px 24px); color: #080464; }
+.ik-maximalist-fog-door-widget-stack__pair { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 0 0; margin: 0; }
+.ik-maximalist-fog-door-widget-stack__pair > .ik-maximalist-fog-door-widget-stack__box:first-child { margin-right: 6px; }
+.ik-maximalist-fog-door-widget-stack__pair > .ik-maximalist-fog-door-widget-stack__box:last-child { margin-left: 6px; }
+
+/* 88x31 buttons + stamps */
+.ik-maximalist-fog-door-widget-stack__cluster { display: flex; flex-wrap: wrap; justify-content: center; gap: 6px; margin: 0 0 10px; }
+.ik-maximalist-fog-door-widget-stack__btn { display: block; width: 88px; height: 31px; border: 2px outset #ddd; position: relative; overflow: hidden; background: var(--ik-b); }
+.ik-maximalist-fog-door-widget-stack__btn::after { content: ""; position: absolute; inset: 0; background: var(--ik-p, none); }
+.ik-maximalist-fog-door-widget-stack__btn:hover { filter: brightness(1.2); transform: translateY(-1px); }
+.ik-maximalist-fog-door-widget-stack__btn--1 { --ik-b: #1b3d8f; --ik-p: radial-gradient(circle at 50% 50%, #ecc645 0 5px, transparent 6px), linear-gradient(#ecc645, #ecc645) 50% 100% / 3px 12px no-repeat; }
+.ik-maximalist-fog-door-widget-stack__btn--2 { --ik-b: #0b7a8c; --ik-p: radial-gradient(ellipse at 40% 50%, #ffb347 0 11px, transparent 12px), linear-gradient(135deg, transparent 60%, #ffb347 60%) 70% 50% / 14px 14px no-repeat; }
+.ik-maximalist-fog-door-widget-stack__btn--3 { --ik-b: #111; --ik-p: linear-gradient(#ecc645, #ecc645) 50% 100% / 12px 22px no-repeat, linear-gradient(90deg, transparent 40%, rgba(255, 244, 176, 0.7) 50%, transparent 60%); }
+.ik-maximalist-fog-door-widget-stack__btn--4 { --ik-b: #333; --ik-p: repeating-linear-gradient(0deg, rgba(255, 255, 255, 0.3) 0 1px, transparent 1px 3px), repeating-linear-gradient(90deg, rgba(255, 255, 255, 0.25) 0 2px, transparent 2px 7px); }
+.ik-maximalist-fog-door-widget-stack__btn--5 { --ik-b: #1d6fd1; --ik-p: radial-gradient(circle at 10px 100%, transparent 8px, #9ed0ff 9px 11px, transparent 12px) 0 0 / 20px 14px repeat-x, radial-gradient(circle at 10px 100%, transparent 8px, #fff 9px 11px, transparent 12px) 10px 12px / 20px 14px repeat-x; }
+.ik-maximalist-fog-door-widget-stack__btn--6 { --ik-b: #5b0f7a; --ik-p: radial-gradient(#ecc645 0 2px, transparent 3px) 0 0 / 14px 14px, radial-gradient(#fff 0 1px, transparent 2px) 7px 7px / 14px 14px; }
+.ik-maximalist-fog-door-widget-stack__btn--7 { --ik-b: #fff; --ik-p: repeating-conic-gradient(#d83a5a 0 25%, transparent 0 50%) 0 0 / 14px 14px; }
+.ik-maximalist-fog-door-widget-stack__btn--8 { --ik-b: #14134a; --ik-p: radial-gradient(circle at 60% 50%, #14134a 0 9px, transparent 10px), radial-gradient(circle at 50% 50%, #ecc645 0 11px, transparent 12px); }
+.ik-maximalist-fog-door-widget-stack__btn--9 { --ik-b: #a2793a; --ik-p: repeating-linear-gradient(60deg, #7c5a24 0 4px, transparent 4px 8px); }
+.ik-maximalist-fog-door-widget-stack__btn--10 { --ik-b: #26c6b0; --ik-p: radial-gradient(circle at 20% 70%, #fff 0 4px, transparent 5px), radial-gradient(circle at 55% 40%, #fff 0 6px, transparent 7px), radial-gradient(circle at 85% 65%, #fff 0 3px, transparent 4px); }
+.ik-maximalist-fog-door-widget-stack__stamp { display: block; width: 99px; height: 56px; border: 3px dotted #fff4d2; outline: 2px solid var(--ik-bg); outline-offset: -5px; background: var(--ik-b); position: relative; overflow: hidden; }
+.ik-maximalist-fog-door-widget-stack__stamp::after { content: ""; position: absolute; inset: 0; background: var(--ik-p); }
+.ik-maximalist-fog-door-widget-stack__stamp:hover { transform: rotate(-3deg); }
+.ik-maximalist-fog-door-widget-stack__stamp--1 { --ik-b: #7fd6ff; --ik-p: linear-gradient(#1d5fae, #1d5fae) 0 100% / 100% 40% no-repeat, linear-gradient(#fff, #fff) 45% 56% / 24px 8px no-repeat, linear-gradient(135deg, transparent 50%, #fff 50%) 62% 36% / 12px 16px no-repeat; }
+.ik-maximalist-fog-door-widget-stack__stamp--2 { --ik-b: linear-gradient(#ff7a3d, #ffd05a); --ik-p: radial-gradient(circle at 50% 100%, #ffe98a 0 18px, transparent 19px), linear-gradient(#4a1d6e, #4a1d6e) 0 100% / 100% 24% no-repeat; }
+.ik-maximalist-fog-door-widget-stack__stamp--3 { --ik-b: #111; --ik-p: radial-gradient(circle at 30% 50%, #fff 0 9px, #111 10px 11px, transparent 12px), radial-gradient(circle at 70% 50%, #fff 0 9px, #111 10px 11px, transparent 12px), radial-gradient(circle at 33% 50%, #3be6c4 0 4px, transparent 5px), radial-gradient(circle at 67% 50%, #3be6c4 0 4px, transparent 5px); }
+.ik-maximalist-fog-door-widget-stack__stamp--4 { --ik-b: #ff4fa3; --ik-p: repeating-linear-gradient(-45deg, #ecc645 0 8px, transparent 8px 16px); }
+.ik-maximalist-fog-door-widget-stack__stamp--5 { --ik-b: #0e8f6b; --ik-p: radial-gradient(ellipse at 50% 55%, #e8452e 0 16px, transparent 17px), radial-gradient(circle at 26% 30%, #e8452e 0 6px, transparent 7px), radial-gradient(circle at 74% 30%, #e8452e 0 6px, transparent 7px); }
+
+/* updates */
+.ik-maximalist-fog-door-widget-stack__updates ul { list-style: none; margin: 0; padding: 0; text-align: left; }
+.ik-maximalist-fog-door-widget-stack__updates li { padding: 3px 0; border-bottom: 1px dashed rgba(236, 198, 69, 0.45); }
+.ik-maximalist-fog-door-widget-stack__updates time { color: var(--ik-accent-3); font-weight: bold; margin-right: 6px; }
+.ik-maximalist-fog-door-widget-stack__updates p { margin: 8px 0 0; }
+
+/* todo */
+.ik-maximalist-fog-door-widget-stack__todo ul { list-style: none; margin: 0; padding: 0; text-align: left; }
+.ik-maximalist-fog-door-widget-stack__todo li { padding: 2px 0; }
+.ik-maximalist-fog-door-widget-stack__todo label { cursor: pointer; }
+.ik-maximalist-fog-door-widget-stack__todo input { accent-color: var(--ik-accent); }
+.ik-maximalist-fog-door-widget-stack__todo input:checked + * { text-decoration: line-through; }
+.ik-maximalist-fog-door-widget-stack__todo li.is-done { text-decoration: line-through; color: #b9b3d8; }
+
+/* sounds */
+.ik-maximalist-fog-door-widget-stack__track { margin: 2px 0 8px; font-family: var(--ik-font-fun); color: var(--ik-accent-3); }
+.ik-maximalist-fog-door-widget-stack__ctl { margin: 0 0 8px; font-size: 15px; }
+.ik-maximalist-fog-door-widget-stack__eq { display: flex; justify-content: center; align-items: flex-end; gap: 4px; height: 26px; margin: 0; }
+.ik-maximalist-fog-door-widget-stack__eq i { width: 8px; height: 6px; background: var(--ik-accent-2); }
+.ik-maximalist-fog-door-widget-stack__sounds.is-playing .ik-maximalist-fog-door-widget-stack__eq i { animation: ik-maximalist-fog-door-widget-stack-eq 0.9s ease-in-out infinite alternate; }
+.ik-maximalist-fog-door-widget-stack__eq i:nth-child(2) { animation-delay: -0.2s; }
+.ik-maximalist-fog-door-widget-stack__eq i:nth-child(3) { animation-delay: -0.5s; }
+.ik-maximalist-fog-door-widget-stack__eq i:nth-child(4) { animation-delay: -0.7s; }
+.ik-maximalist-fog-door-widget-stack__eq i:nth-child(5) { animation-delay: -0.35s; }
+@keyframes ik-maximalist-fog-door-widget-stack-eq { to { height: 24px; } }
+
+/* chat + visitors */
+.ik-maximalist-fog-door-widget-stack__msgs { list-style: none; margin: 0 0 6px; padding: 4px 6px; height: 96px; overflow-y: auto; text-align: left; font-size: 13px; background: #02011f; border: 2px inset var(--ik-border); }
+.ik-maximalist-fog-door-widget-stack__msgs li { overflow-wrap: anywhere; }
+.ik-maximalist-fog-door-widget-stack__msgs b { color: var(--ik-accent-2); }
+.ik-maximalist-fog-door-widget-stack__chat form { display: flex; flex-wrap: wrap; gap: 4px; }
+.ik-maximalist-fog-door-widget-stack__chat input { flex: 1 1 70px; min-width: 0; font: 13px var(--ik-font-body); padding: 2px 4px; background: #fff; color: #080464; border: 2px inset #999; }
+.ik-maximalist-fog-door-widget-stack__chat form button { font: bold 13px var(--ik-font-body); background: var(--ik-accent); color: #080464; border: 2px outset #f6e38f; padding: 2px 10px; cursor: pointer; }
+.ik-maximalist-fog-door-widget-stack__count { margin: 14px 0 4px; font: 34px/1 var(--ik-font-body); letter-spacing: 0.12em; color: var(--ik-accent-3); background: #000; border: 3px inset #555; padding: 8px 4px; text-shadow: 0 0 8px var(--ik-accent-3); }
+.ik-maximalist-fog-door-widget-stack__visitors p { margin: 0; }
+
+/* ring */
+.ik-maximalist-fog-door-widget-stack__ring { display: flex; flex-wrap: wrap; justify-content: center; gap: 4px 20px; margin: 0 14px 12px; padding: 6px; background: #000; border: 2px dashed var(--ik-accent-2); font-weight: bold; }
+.ik-maximalist-fog-door-widget-stack__ring span { flex-basis: 100%; font-weight: normal; font-size: 12px; min-height: 1em; color: var(--ik-accent-3); }
+
+/* piano */
+.ik-maximalist-fog-door-widget-stack__keys { position: relative; display: flex; height: 120px; max-width: 460px; margin: 0 auto; border: 3px solid #000; background: #000; }
+.ik-maximalist-fog-door-widget-stack__key { flex: 1; border: 1px solid #000; border-radius: 0 0 4px 4px; background: linear-gradient(#fffdf4, #ece2bd); cursor: pointer; padding: 0; }
+.ik-maximalist-fog-door-widget-stack__key.is-down, .ik-maximalist-fog-door-widget-stack__key:active { background: var(--ik-accent); }
+.ik-maximalist-fog-door-widget-stack__key--black { position: absolute; top: 0; width: 8%; height: 62%; flex: none; z-index: 2; background: linear-gradient(#222, #000); border-radius: 0 0 3px 3px; margin-left: -4%; }
+.ik-maximalist-fog-door-widget-stack__key--black.is-down, .ik-maximalist-fog-door-widget-stack__key--black:active { background: var(--ik-accent-2); }
+.ik-maximalist-fog-door-widget-stack__key--b1 { left: 12.5%; }
+.ik-maximalist-fog-door-widget-stack__key--b2 { left: 25%; }
+.ik-maximalist-fog-door-widget-stack__key--b4 { left: 50%; }
+.ik-maximalist-fog-door-widget-stack__key--b5 { left: 62.5%; }
+.ik-maximalist-fog-door-widget-stack__key--b6 { left: 75%; }
+
+/* recent */
+.ik-maximalist-fog-door-widget-stack__recent ol { list-style: none; margin: 0; padding: 0; text-align: left; display: grid; gap: 4px; }
+.ik-maximalist-fog-door-widget-stack__recent li { display: grid; grid-template-columns: 34px minmax(0, 1fr) auto; gap: 8px; align-items: center; }
+.ik-maximalist-fog-door-widget-stack__recent small { color: #c9c3ee; margin-left: 4px; }
+.ik-maximalist-fog-door-widget-stack__recent time { font-size: 12px; color: var(--ik-accent-3); }
+.ik-maximalist-fog-door-widget-stack__art { width: 34px; height: 34px; border: 2px solid var(--ik-border); background: var(--ik-b); }
+.ik-maximalist-fog-door-widget-stack__art--1 { --ik-b: radial-gradient(circle, #ecc645 0 6px, #3b2d9c 7px); }
+.ik-maximalist-fog-door-widget-stack__art--2 { --ik-b: repeating-linear-gradient(45deg, #ff4fa3 0 5px, #3b0d56 5px 10px); }
+.ik-maximalist-fog-door-widget-stack__art--3 { --ik-b: linear-gradient(135deg, #3be6c4 50%, #0b4a52 50%); }
+.ik-maximalist-fog-door-widget-stack__art--4 { --ik-b: repeating-linear-gradient(0deg, #fff 0 2px, #222 2px 5px); }
+
+/* jungle + footer */
+.ik-maximalist-fog-door-widget-stack__jungle { margin: 0 14px 12px; border: 4px double var(--ik-border); background: #02011f; }
+.ik-maximalist-fog-door-widget-stack__jungle svg { display: block; width: 100%; height: auto; max-height: 190px; }
+.ik-maximalist-fog-door-widget-stack__jungle p { margin: 0; padding: 4px 8px; font-family: var(--ik-font-fun); font-size: 13px; }
+.ik-maximalist-fog-door-widget-stack__footer { font-size: 12.5px; }
+.ik-maximalist-fog-door-widget-stack__footer p { margin: 4px 0; }
+
+@media (max-width: 560px) {
+  .ik-maximalist-fog-door-widget-stack__pair { grid-template-columns: minmax(0, 1fr); }
+  .ik-maximalist-fog-door-widget-stack__pair > .ik-maximalist-fog-door-widget-stack__box { margin-left: 14px !important; margin-right: 14px !important; }
+  .ik-maximalist-fog-door-widget-stack__count { font-size: 26px; }
+}
+@media (prefers-reduced-motion: reduce) {
+  .ik-maximalist-fog-door-widget-stack__fog,
+  .ik-maximalist-fog-door-widget-stack__lines,
+  .ik-maximalist-fog-door-widget-stack__ticker span,
+  .ik-maximalist-fog-door-widget-stack__sounds.is-playing .ik-maximalist-fog-door-widget-stack__eq i { animation: none; }
+  .ik-maximalist-fog-door-widget-stack__door svg, .ik-maximalist-fog-door-widget-stack__btn, .ik-maximalist-fog-door-widget-stack__stamp { transition: none; }
+  .ik-maximalist-fog-door-widget-stack__door:hover svg, .ik-maximalist-fog-door-widget-stack__btn:hover, .ik-maximalist-fog-door-widget-stack__stamp:hover { transform: none; }
+}

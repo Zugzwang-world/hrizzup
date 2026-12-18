@@ -1,0 +1,34 @@
+{
+  "id": "templates/maximalist-fog-door-widget-stack",
+  "name": "Maximalist fog door and widget stack",
+  "category": "templates",
+  "pattern": "home-page-template",
+  "summary": "A navy-and-gold maximalist home: a foggy door entrance with a notice, then a long centred stack of buttons, stamps, updates, todo, sounds, chatbox, piano and a jungle.",
+  "tags": ["template", "maximalist", "widgets", "buttons", "piano", "chatbox", "splash", "gold"],
+  "aesthetics": ["maximalist", "web1", "handmade", "arcade"],
+  "provenance": "observed",
+  "sources": [
+    {
+      "site": "kelprot.neocities.org",
+      "url": "https://kelprot.neocities.org",
+      "note": "Borrows its structure and mood: an atmospheric foggy entrance with a door and a bold notice, then one long centred column packed with button clusters, updates, a todo list, widgets and a picture section."
+    }
+  ],
+  "tokens": {
+    "--ik-bg": "page background navy",
+    "--ik-surface": "box background",
+    "--ik-text": "text colour",
+    "--ik-accent": "gold accent",
+    "--ik-accent-2": "pink accent",
+    "--ik-accent-3": "teal accent",
+    "--ik-border": "box border colour",
+    "--ik-font-head": "heading font",
+    "--ik-font-body": "body font",
+    "--ik-font-fun": "playful captions font"
+  },
+  "slots": ["entrance", "ticker", "time and mood", "buttons and stamps", "updates", "todo", "sounds", "chatbox", "visitors", "ring", "piano", "recent tracks", "jungle picture", "footer"],
+  "js": true,
+  "motion": "css",
+  "a11y": "All controls are real links, buttons and inputs; sound starts only from the sounds box or a piano key press; fog, ticker and equaliser stop under reduced motion.",
+  "seen_on": []
+}

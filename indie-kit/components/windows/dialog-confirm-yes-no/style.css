@@ -28,9 +28,9 @@
   --ik-hop: 0.18s;
   box-sizing: border-box;
   width: 100%;
-  max-width: 440px;
+  max-width: 580px;
   font-family: var(--ik-font);
-  font-size: 15px;
+  font-size: 18px;
   color: var(--ik-ink);
 }
 .ik-dialog-confirm-yes-no *, .ik-dialog-confirm-yes-no *::before, .ik-dialog-confirm-yes-no *::after { box-sizing: border-box; }
@@ -68,14 +68,14 @@
   border-radius: 50%;
   box-shadow: inset -4px -4px 0 rgba(0, 0, 0, 0.12);
 }
-.ik-dialog-confirm-yes-no__q { margin: 0; font-size: 18px; font-weight: bold; line-height: 1.25; }
+.ik-dialog-confirm-yes-no__q { margin: 0; font-size: 1.4em; font-weight: bold; line-height: 1.25; }
 .ik-dialog-confirm-yes-no__sub { margin: 4px 0 0; font-size: 13px; }
 .ik-dialog-confirm-yes-no__arena {
   position: relative;
   display: flex;
   justify-content: center;
   gap: 18px;
-  height: 120px;
+  height: 150px;
   margin: 6px 12px 12px;
   padding-top: 14px;
 }

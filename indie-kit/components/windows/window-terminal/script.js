@@ -64,8 +64,29 @@
       if (result) print(result);
     };
 
-    print('moth-lamp terminal v0.9  -  best viewed in a dark room', 'dim');
-    print('type help to see what this machine can do.\n', 'dim');
+    const ART = [
+      String.raw`   .-.     .-.`,
+      String.raw`  (   '. .'   )     m o t h - l a m p`,
+      String.raw`   '-._ Y _.-'      ~~~~~~~~~~~~~~~~~`,
+      String.raw`   .-'  |  '-.      a tiny shell for a tiny site`,
+      String.raw`  (___.' '.___)     (the moth is friendly)`,
+    ].join('\n');
+    print(ART, 'art');
+    print(`${host} terminal v0.9  -  best viewed in a dark room, with tea`, 'dim');
+    print('last login: a rainy tuesday, from the kitchen table\n', 'dim');
+    run('cat readme.txt');
+    run('ls');
+    print(' ');
+
+    root.querySelectorAll('[data-ik-cmd]').forEach((key) => {
+      key.addEventListener('click', () => {
+        const line = key.dataset.ikCmd;
+        history.push(line);
+        cursor = history.length;
+        run(line);
+        scroll();
+      });
+    });
 
     form.addEventListener('submit', (ev) => {
       ev.preventDefault();

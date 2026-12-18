@@ -1,0 +1,105 @@
+/* Demo backdrop: a wooden desk with diagonal grain. */
+.ik-demo { margin: 0; }
+.ik-demo__stage {
+  min-height: 100vh;
+  display: grid;
+  place-items: center;
+  padding: 24px;
+  box-sizing: border-box;
+  background-color: #7b5232;
+  background-image:
+    repeating-linear-gradient(8deg, rgba(0, 0, 0, 0.09) 0 2px, transparent 2px 9px),
+    repeating-linear-gradient(8deg, rgba(255, 220, 170, 0.07) 0 1px, transparent 1px 14px);
+}
+
+.ik-email-drawn-as-picture {
+  --ik-font: "Courier New", Courier, monospace;
+  --ik-heading-font: "Trebuchet MS", sans-serif;
+  --ik-paper: #f7f0dc;
+  --ik-ink: #1d2b4a;
+  --ik-stripe-a: #c4352d;
+  --ik-stripe-b: #2a5fb0;
+  --ik-label: #fffdf4;
+  --ik-label-edge: #b9ab86;
+  --ik-button: #2a5fb0;
+  --ik-button-text: #ffffff;
+  --ik-stamp: #b53a2c;
+  position: relative;
+  box-sizing: border-box;
+  width: min(100%, 680px);
+  padding: clamp(22px, 5vw, 44px) clamp(14px, 4vw, 40px) clamp(16px, 3vw, 28px);
+  font-family: var(--ik-font);
+  color: var(--ik-ink);
+  text-align: center;
+  background: var(--ik-paper);
+  box-shadow: 0 0 0 4px var(--ik-paper), 4px 6px 0 6px rgba(0, 0, 0, 0.35);
+  /* airmail border */
+  border: 12px solid transparent;
+  border-image: repeating-linear-gradient(135deg, var(--ik-stripe-a) 0 14px, var(--ik-paper) 14px 24px, var(--ik-stripe-b) 24px 38px, var(--ik-paper) 38px 48px) 12;
+}
+.ik-email-drawn-as-picture__stamp {
+  position: absolute;
+  top: 6px;
+  right: 8px;
+  display: grid;
+  place-items: center;
+  width: clamp(54px, 11vw, 78px);
+  aspect-ratio: 4 / 5;
+  transform: rotate(5deg);
+  font: bold clamp(10px, 1.8vw, 13px) / 1.1 var(--ik-heading-font);
+  letter-spacing: 0.1em;
+  color: var(--ik-stamp);
+  background: #fff;
+  outline: 3px dotted var(--ik-stamp);
+  outline-offset: -5px;
+}
+.ik-email-drawn-as-picture__title {
+  margin: 0 0 4px;
+  font: bold clamp(26px, 6vw, 44px) var(--ik-heading-font);
+  letter-spacing: 0.02em;
+  text-transform: uppercase;
+}
+.ik-email-drawn-as-picture__lead {
+  max-width: 28em;
+  margin: 0 auto 16px;
+  font-size: clamp(13px, 2.2vw, 16px);
+  line-height: 1.45;
+}
+.ik-email-drawn-as-picture__figure { margin: 0 auto; }
+.ik-email-drawn-as-picture__canvas {
+  display: block;
+  width: 100%;
+  height: auto;
+  box-sizing: border-box;
+  background: var(--ik-label);
+  border: 2px solid var(--ik-label-edge);
+  box-shadow: inset 0 0 0 4px var(--ik-label), inset 0 0 0 5px var(--ik-label-edge);
+}
+.ik-email-drawn-as-picture__caption {
+  margin-top: 6px;
+  font-size: clamp(11px, 1.8vw, 13px);
+  font-style: italic;
+}
+.ik-email-drawn-as-picture__actions {
+  display: flex;
+  flex-wrap: wrap;
+  justify-content: center;
+  gap: 10px;
+  margin-top: 16px;
+}
+.ik-email-drawn-as-picture__btn {
+  padding: 8px 16px;
+  font: bold clamp(13px, 2vw, 15px) var(--ik-font);
+  color: var(--ik-button-text);
+  background: var(--ik-button);
+  border: 2px solid var(--ik-ink);
+  box-shadow: 3px 3px 0 var(--ik-ink);
+  cursor: pointer;
+}
+.ik-email-drawn-as-picture__btn:active { transform: translate(3px, 3px); box-shadow: none; }
+.ik-email-drawn-as-picture__btn:focus-visible { outline: 3px dashed var(--ik-stripe-a); outline-offset: 3px; }
+.ik-email-drawn-as-picture__status {
+  min-height: 2.6em;
+  margin: 12px 0 0;
+  font-size: clamp(12px, 1.9vw, 14px);
+}

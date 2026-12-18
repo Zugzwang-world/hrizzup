@@ -1,0 +1,112 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Loader dialog panel stack - indie-kit</title>
+<link rel="stylesheet" href="style.css">
+</head>
+<body class="ik-demo">
+<main class="ik-demo__stage">
+<!-- ik:start -->
+<div class="ik-loader-dialog-panel-stack" data-ik-created="2024-03-09" data-ik-updated="2026-12-04">
+  <header class="ik-loader-dialog-panel-stack__loader">
+    <div class="ik-loader-dialog-panel-stack__spinner" aria-hidden="true"><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i></div>
+    <div class="ik-loader-dialog-panel-stack__loader-text">
+      <h1 class="ik-loader-dialog-panel-stack__title">SYSTEM://ORBIT-CAFE</h1>
+      <p class="ik-loader-dialog-panel-stack__subtitle">a tiny station for chiptune, fan art &amp; late-night notes</p>
+      <p class="ik-loader-dialog-panel-stack__bar" role="img" aria-label="Loading bar, almost full"><span></span></p>
+    </div>
+  </header>
+
+  <div class="ik-loader-dialog-panel-stack__layout">
+    <nav class="ik-loader-dialog-panel-stack__nav" aria-label="Site">
+      <table>
+        <caption>// menu</caption>
+        <tr><td><a href="#" aria-current="page">HOME</a></td></tr>
+        <tr><td><a href="#">INFO</a></td></tr>
+        <tr><td><a href="#">BLOG</a></td></tr>
+        <tr><td><a href="#">LINKS</a></td></tr>
+        <tr><td><a href="#">CACHE</a></td></tr>
+      </table>
+      <p class="ik-loader-dialog-panel-stack__dots" aria-hidden="true"><span></span><span></span><span></span><span></span><span></span></p>
+    </nav>
+
+    <div class="ik-loader-dialog-panel-stack__main">
+      <section class="ik-loader-dialog-panel-stack__panel ik-loader-dialog-panel-stack__mood" aria-labelledby="ld-mood">
+        <div class="ik-loader-dialog-panel-stack__head"><h2 id="ld-mood">MOOD</h2><button type="button" class="ik-loader-dialog-panel-stack__x" data-ik-dismiss aria-label="Close MOOD panel">X</button></div>
+        <div class="ik-loader-dialog-panel-stack__content ik-loader-dialog-panel-stack__mood-box">
+          <p class="ik-loader-dialog-panel-stack__orb" data-ik-orb aria-hidden="true"></p>
+          <div>
+            <p>currently: <b data-ik-mood-text>cozy and caffeinated</b></p>
+            <label>set mood <select data-ik-mood-select>
+              <option value="cozy and caffeinated|#ffb347">cozy</option>
+              <option value="buzzing with ideas|#7df9ff">buzzing</option>
+              <option value="quietly melancholy|#9a8cff">melancholy</option>
+              <option value="gremlin mode|#8dff7a">gremlin</option>
+            </select></label>
+          </div>
+        </div>
+      </section>
+
+      <p class="ik-loader-dialog-panel-stack__divider" aria-hidden="true">. . . . . . . . . . . . . . . . . . . .</p>
+
+      <section class="ik-loader-dialog-panel-stack__panel ik-loader-dialog-panel-stack__button" aria-labelledby="ld-btn">
+        <div class="ik-loader-dialog-panel-stack__head"><h2 id="ld-btn">BUTTON</h2><button type="button" class="ik-loader-dialog-panel-stack__x" data-ik-dismiss aria-label="Close BUTTON panel">X</button></div>
+        <div class="ik-loader-dialog-panel-stack__content">
+          <p class="ik-loader-dialog-panel-stack__badges"><a href="#">orbit<br>cafe</a><a href="#">best in<br>1024px</a></p>
+          <p>grab my button and hotlink it, or copy the code:</p>
+          <textarea readonly rows="2" data-ik-code aria-label="Button code">&lt;a href="#"&gt;&lt;img src="orbit-cafe.gif" width="88" height="31" alt="orbit cafe"&gt;&lt;/a&gt;</textarea>
+          <button type="button" class="ik-loader-dialog-panel-stack__btn" data-ik-copy>COPY</button> <span role="status" data-ik-copied></span>
+        </div>
+      </section>
+
+      <section class="ik-loader-dialog-panel-stack__panel ik-loader-dialog-panel-stack__updates" aria-labelledby="ld-up">
+        <div class="ik-loader-dialog-panel-stack__head"><h2 id="ld-up">UPDATES</h2><button type="button" class="ik-loader-dialog-panel-stack__x" data-ik-dismiss aria-label="Close UPDATES panel">X</button></div>
+        <ul class="ik-loader-dialog-panel-stack__content ik-loader-dialog-panel-stack__log">
+          <li><b>04.12.26</b> new gallery page: six fan drawings of the lighthouse crew.</li>
+          <li><b>19.11.26</b> cache page cleaned out. found three dead links. rip.</li>
+          <li><b>02.10.26</b> moved the blog to its own corner. old posts kept.</li>
+        </ul>
+      </section>
+
+      <section class="ik-loader-dialog-panel-stack__panel ik-loader-dialog-panel-stack__gallery" aria-labelledby="ld-gal">
+        <div class="ik-loader-dialog-panel-stack__head"><h2 id="ld-gal">GALLERY</h2><button type="button" class="ik-loader-dialog-panel-stack__x" data-ik-dismiss aria-label="Close GALLERY panel">X</button></div>
+        <div class="ik-loader-dialog-panel-stack__content">
+          <ul class="ik-loader-dialog-panel-stack__thumbs">
+            <li><a href="#" aria-label="Fan art: lighthouse at dusk"><svg viewBox="0 0 48 48" role="img" aria-label="Lighthouse"><rect width="48" height="48" fill="#1b2a5c"/><circle cx="36" cy="10" r="5" fill="#ffe9a8"/><path d="M20 44l3-26h2l3 26z" fill="#f2f2f2"/><path d="M22 28h4l.5 4h-5zM21.2 36h5.6l.5 4h-6.6z" fill="#d6455d"/><rect x="21" y="14" width="6" height="4" fill="#ffe9a8"/><rect x="0" y="42" width="48" height="6" fill="#0d173a"/></svg></a></li>
+            <li><a href="#" aria-label="Fan art: robot with a teacup"><svg viewBox="0 0 48 48" role="img" aria-label="Robot"><rect width="48" height="48" fill="#7fd1c7"/><rect x="14" y="10" width="20" height="16" fill="#e8e8f0"/><rect x="18" y="15" width="4" height="4" fill="#223"/><rect x="26" y="15" width="4" height="4" fill="#223"/><rect x="12" y="28" width="24" height="14" fill="#c4c8d8"/><rect x="36" y="30" width="7" height="6" fill="#fff"/><rect x="22" y="4" width="4" height="6" fill="#d6455d"/></svg></a></li>
+            <li><a href="#" aria-label="Fan art: night train"><svg viewBox="0 0 48 48" role="img" aria-label="Night train"><rect width="48" height="48" fill="#2b1a4a"/><circle cx="10" cy="9" r="1.5" fill="#fff"/><circle cx="30" cy="6" r="1" fill="#fff"/><circle cx="40" cy="14" r="1.5" fill="#fff"/><rect x="4" y="22" width="40" height="14" rx="3" fill="#e7a23a"/><rect x="8" y="25" width="7" height="6" fill="#ffe9a8"/><rect x="19" y="25" width="7" height="6" fill="#ffe9a8"/><rect x="30" y="25" width="7" height="6" fill="#ffe9a8"/><rect x="0" y="38" width="48" height="3" fill="#888"/></svg></a></li>
+            <li><a href="#" aria-label="Fan art: sleepy comet"><svg viewBox="0 0 48 48" role="img" aria-label="Comet"><rect width="48" height="48" fill="#0e1f3b"/><path d="M6 40L34 14" stroke="#7df9ff" stroke-width="6" stroke-linecap="round" opacity=".5"/><circle cx="35" cy="13" r="8" fill="#ffe9a8"/><path d="M31 12h3M37 12h3" stroke="#443" stroke-width="1.5"/><path d="M33 17q3 2 5 0" stroke="#443" fill="none"/></svg></a></li>
+          </ul>
+          <p><a href="#">&gt;&gt; fan art gallery (42 pieces)</a></p>
+        </div>
+      </section>
+
+      <section class="ik-loader-dialog-panel-stack__panel ik-loader-dialog-panel-stack__stats" aria-labelledby="ld-st">
+        <div class="ik-loader-dialog-panel-stack__head"><h2 id="ld-st">STATS</h2><button type="button" class="ik-loader-dialog-panel-stack__x" data-ik-dismiss aria-label="Close STATS panel">X</button></div>
+        <div class="ik-loader-dialog-panel-stack__content">
+          <p class="ik-loader-dialog-panel-stack__idlabel">digital ID number</p>
+          <p class="ik-loader-dialog-panel-stack__led" data-ik-led data-ik-start="31337" aria-label="Visitor counter">031337</p>
+          <table class="ik-loader-dialog-panel-stack__age">
+            <tr><th scope="row">created on</th><td data-ik-created-text>09.03.2024</td></tr>
+            <tr><th scope="row">last update</th><td data-ik-updated-text>04.12.2026</td></tr>
+            <tr><th scope="row">uptime</th><td data-ik-uptime>-- days</td></tr>
+          </table>
+        </div>
+      </section>
+
+      <section class="ik-loader-dialog-panel-stack__settings" aria-labelledby="ld-set">
+        <h2 id="ld-set">SETTINGS</h2>
+        <label><input type="checkbox" data-ik-motion checked> moving background: <b data-ik-motion-label>ON</b></label>
+        <button type="button" class="ik-loader-dialog-panel-stack__btn" data-ik-restore>RESTORE PANELS</button>
+      </section>
+      <footer class="ik-loader-dialog-panel-stack__footer">ORBIT-CAFE v3.1 &middot; all pixels hand-polished &middot; end of transmission</footer>
+    </div>
+  </div>
+</div>
+<!-- ik:end -->
+</main>
+<script src="script.js"></script>
+</body>
+</html>

@@ -1,0 +1,86 @@
+{
+ "site": "kopawz.neocities.org",
+ "url": "https://kopawz.neocities.org",
+ "title": "ko's crag",
+ "fetched": [
+  "https://kopawz.neocities.org/"
+ ],
+ "summary": "Dense personal site with updates log, 14-link icon nav, button and stamp hoards, webrings. Chunky old-web hobby site.",
+ "aesthetics": [
+  "fandom",
+  "old-web"
+ ],
+ "palette": [],
+ "fonts": [],
+ "layout": "Fixed wide viewport; music link, updates log, GIF rows, poll link, hotlink warning, main nav list, RSS, webring, footer.",
+ "elements": [
+  {
+   "pattern": "changelog-update-log",
+   "category": "content",
+   "where": "https://kopawz.neocities.org/",
+   "desc": "Reverse-chronological dated updates covering reviews, journal, calendar and polls.",
+   "standout": false
+  },
+  {
+   "pattern": "link-directory-categorized",
+   "category": "navigation",
+   "where": "https://kopawz.neocities.org/",
+   "desc": "About 14 icon-labelled links with named rooms: Creative Cove, Trivia Center, Review Corner, Tune Cave, Button Hoard, Stamp Hoard.",
+   "standout": true
+  },
+  {
+   "pattern": "poll-vote-widget",
+   "category": "social",
+   "where": "https://kopawz.neocities.org/",
+   "desc": "Monthly polls with archive link.",
+   "standout": false
+  },
+  {
+   "pattern": "webring-nav-bar",
+   "category": "social",
+   "where": "https://kopawz.neocities.org/",
+   "desc": "Leaving? message with Hotline webring graphic and prev, home, next arrows.",
+   "standout": false
+  },
+  {
+   "pattern": "tooltip-balloon",
+   "category": "windows",
+   "where": "https://kopawz.neocities.org/",
+   "desc": "Site button with tooltip warning against hotlinking.",
+   "standout": false
+  },
+  {
+   "pattern": "hidden-secret-link",
+   "category": "interactions",
+   "where": "https://kopawz.neocities.org/",
+   "desc": "Rotating Sans gif linking to a not-found page.",
+   "standout": true
+  },
+  {
+   "pattern": "follow-feed-buttons",
+   "category": "social",
+   "where": "https://kopawz.neocities.org/",
+   "desc": "RSS button with invitation to use a feed reader.",
+   "standout": false
+  },
+  {
+   "pattern": "guestbook-classic",
+   "category": "social",
+   "where": "https://kopawz.neocities.org/",
+   "desc": "Sign guestbook link to external service.",
+   "standout": false
+  },
+  {
+   "pattern": "stamps-99x56-set",
+   "category": "decorations",
+   "where": "https://kopawz.neocities.org/",
+   "desc": "Stamp Hoard and Button Hoard pages.",
+   "standout": false
+  }
+ ],
+ "third_party": [
+  "smartgb",
+  "Hotline Webring"
+ ],
+ "notable": "Named rooms for site sections and a hidden 404 gif link."
+}

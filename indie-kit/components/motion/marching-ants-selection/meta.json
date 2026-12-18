@@ -1,0 +1,26 @@
+{
+  "id": "motion/marching-ants-selection",
+  "name": "Marching ants selection",
+  "category": "motion",
+  "pattern": "marching-ants-selection",
+  "summary": "A black-and-white dashed selection outline that marches around any picture, heading or button, with optional resize handles.",
+  "tags": ["selection", "marching ants", "outline", "dashed", "loop", "paint"],
+  "aesthetics": ["os-retro", "90s", "minimal"],
+  "provenance": "common-pattern",
+  "sources": [],
+  "tokens": {
+    "--ik-duration": "time for the dashes to advance one full pattern",
+    "--ik-delay": "wait before the ants start",
+    "--ik-ease": "easing (linear keeps them steady)",
+    "--ik-dash": "length of one dash",
+    "--ik-width": "outline thickness",
+    "--ik-gap": "how far outside the element the outline sits",
+    "--ik-color-a": "first dash colour",
+    "--ik-color-b": "second dash colour"
+  },
+  "slots": ["any element with room around it; optional --handles and --slow modifiers"],
+  "js": true,
+  "motion": "css",
+  "a11y": "The outline is decorative; focus-visible thickens it; the demo's pause switch freezes it; with reduced motion the dashes stay still.",
+  "seen_on": []
+}

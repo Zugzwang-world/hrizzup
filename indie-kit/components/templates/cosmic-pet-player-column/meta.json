@@ -1,0 +1,33 @@
+{
+  "id": "templates/cosmic-pet-player-column",
+  "name": "Cosmic pet and player column (home page)",
+  "category": "templates",
+  "pattern": "home-page-template",
+  "summary": "A friendly centred indie-game-maker home page with a moon dark-mode toggle, icon nav, a synthesized mini player, link-back code, a playable pet dog, contacts and a button wall.",
+  "tags": ["template", "home-page", "cosmic", "cute", "player", "virtual-pet", "dark-mode"],
+  "aesthetics": ["space", "kawaii", "handmade"],
+  "provenance": "observed",
+  "sources": [
+    {
+      "site": "ginacities.com",
+      "url": "https://ginacities.com",
+      "note": "Borrows the single centred column of stacked blocks: a moon toggle, icon nav row, mini player, link-to-me code, a playable pet, a contacts card and a row of small buttons."
+    }
+  ],
+  "tokens": {
+    "--ik-page-bg": "page background",
+    "--ik-surface": "block background",
+    "--ik-text": "text colour",
+    "--ik-accent": "main accent and buttons",
+    "--ik-accent-2": "highlight (meter, focus, moon)",
+    "--ik-border": "block borders",
+    "--ik-heading-font": "heading font",
+    "--ik-body-font": "body font",
+    "--ik-on-accent": "text on accent-coloured buttons",
+    "--ik-star": "colour of the background stars"
+  },
+  "slots": ["theme-toggle", "header", "nav", "player", "linkback", "pet", "contact", "buttons", "footer"],
+  "js": true,
+  "motion": "css",
+  "a11y": "Native buttons, range, meters and links; the theme and repeat toggles use aria-pressed; audio starts only after play; floating, tail wag and hop animations stop under reduced motion."
+}

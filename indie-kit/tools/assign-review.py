@@ -14,7 +14,8 @@ for m in sorted(root.glob("components/*/*/meta.json")):
 count = collections.Counter(f.name[:-4].rsplit("-", 1)[0] for f in root.glob("assignments/V-*.txt"))
 small, out = [], []
 def write(prefix, ids):
-    k = -(-len(ids) // 26); size = -(-len(ids) // k)
+    cap = 11 if prefix == "V-templates" else 26      # whole pages take longer to review
+    k = -(-len(ids) // cap); size = -(-len(ids) // k)
     for i in range(0, len(ids), size):
         count[prefix] += 1
         name = f"{prefix}-{count[prefix]}"

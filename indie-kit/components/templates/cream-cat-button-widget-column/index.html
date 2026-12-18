@@ -1,0 +1,113 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Cream cat button widget column - indie-kit</title>
+<link rel="stylesheet" href="style.css">
+</head>
+<body class="ik-demo">
+<main class="ik-demo__stage">
+<!-- ik:start -->
+<div class="ik-cream-cat-button-widget-column">
+  <svg class="ik-cream-cat-button-widget-column__defs" width="0" height="0" aria-hidden="true" focusable="false" xmlns="http://www.w3.org/2000/svg">
+    <symbol id="ik-cream-cat" viewBox="0 0 24 24"><path d="M3 3 L9 7 H15 L21 3 V14 C21 19 17 22 12 22 C7 22 3 19 3 14 Z" fill="#fff" stroke="#6a6ad8" stroke-width="1.6" stroke-linejoin="round"/><circle cx="8.5" cy="13" r="1.3" fill="#33336b"/><circle cx="15.5" cy="13" r="1.3" fill="#33336b"/><path d="M10.5 16 L12 17.4 L13.5 16 Z" fill="#f39ab0"/><path d="M5 15 H1.5 M5 17 L2 18.5 M19 15 H22.5 M19 17 L22 18.5" stroke="#6a6ad8" stroke-width="1" fill="none"/></symbol>
+  </svg>
+  <button type="button" class="ik-cream-cat-button-widget-column__bgm" data-ik-bgm aria-pressed="false">&#9835; music: off</button>
+
+  <div class="ik-cream-cat-button-widget-column__page">
+    <div class="ik-cream-cat-button-widget-column__border" aria-hidden="true"></div>
+    <header class="ik-cream-cat-button-widget-column__header">
+      <h1 class="ik-cream-cat-button-widget-column__title">Biscuit's Console Corner</h1>
+      <p class="ik-cream-cat-button-widget-column__sub">a cosy place for cats, couch co-op and cream-coloured things</p>
+    </header>
+
+    <section class="ik-cream-cat-button-widget-column__updates" aria-label="Updates">
+      <h2>Updates</h2>
+      <dl>
+        <dt>Dec 14</dt><dd>Added the <b>shrine</b> for my favourite sleepy little game. Stamps are at the bottom!</dd>
+        <dt>Dec 02</dt><dd>New poll. Please vote, the cats are watching.</dd>
+        <dt>Nov 21</dt><dd>Album of the month swapped. Feelings were had.</dd>
+      </dl>
+    </section>
+
+    <nav class="ik-cream-cat-button-widget-column__nav" aria-label="Main">
+      <a href="#" aria-current="page"><svg viewBox="0 0 24 24" width="22" height="22" aria-hidden="true"><use href="#ik-cream-cat"/></svg>Home</a>
+      <a href="#"><svg viewBox="0 0 24 24" width="22" height="22" aria-hidden="true"><use href="#ik-cream-cat"/></svg>About</a>
+      <a href="#"><svg viewBox="0 0 24 24" width="22" height="22" aria-hidden="true"><use href="#ik-cream-cat"/></svg>Games</a>
+      <a href="#"><svg viewBox="0 0 24 24" width="22" height="22" aria-hidden="true"><use href="#ik-cream-cat"/></svg>Albums</a>
+      <a href="#"><svg viewBox="0 0 24 24" width="22" height="22" aria-hidden="true"><use href="#ik-cream-cat"/></svg>Shrine</a>
+      <a href="#"><svg viewBox="0 0 24 24" width="22" height="22" aria-hidden="true"><use href="#ik-cream-cat"/></svg>Cats</a>
+      <a href="#"><svg viewBox="0 0 24 24" width="22" height="22" aria-hidden="true"><use href="#ik-cream-cat"/></svg>Links</a>
+      <a href="#"><svg viewBox="0 0 24 24" width="22" height="22" aria-hidden="true"><use href="#ik-cream-cat"/></svg>Contact</a>
+    </nav>
+
+    <div class="ik-cream-cat-button-widget-column__cols">
+      <section class="ik-cream-cat-button-widget-column__mood" aria-label="Mood and weather">
+        <h2>Mood &amp; weather</h2>
+        <p class="ik-cream-cat-button-widget-column__face" data-ik-face aria-live="polite">(=^･ω･^=) sleepy</p>
+        <button type="button" data-ik-mood>change mood</button>
+        <p class="ik-cream-cat-button-widget-column__temp">Outside: <b data-ik-temp>8&deg;C</b> <button type="button" data-ik-unit aria-label="Switch temperature unit">&deg;C / &deg;F</button></p>
+      </section>
+
+      <section class="ik-cream-cat-button-widget-column__album" aria-label="Album of the month">
+        <h2>Album of the month</h2>
+        <div class="ik-cream-cat-button-widget-column__cover" role="img" aria-label="Album cover: a cream moon over blue hills"></div>
+        <p><b>"Soft Reset"</b> by The Lamp Cats<br><small>on repeat since the 1st</small></p>
+      </section>
+
+      <section class="ik-cream-cat-button-widget-column__poll" aria-label="Poll">
+        <h2>Poll: best snack for co-op night?</h2>
+        <form data-ik-poll>
+          <label><input type="radio" name="snack" value="0" checked> Popcorn</label>
+          <label><input type="radio" name="snack" value="1"> Dumplings</label>
+          <label><input type="radio" name="snack" value="2"> Cheese toasties</label>
+          <label><input type="radio" name="snack" value="3"> Just tea</label>
+          <button type="submit">Vote!</button>
+        </form>
+        <ul class="ik-cream-cat-button-widget-column__results" data-ik-results aria-live="polite"></ul>
+      </section>
+
+      <section class="ik-cream-cat-button-widget-column__guestbook" aria-label="Guestbook">
+        <h2>Guestbook</h2>
+        <ul data-ik-notes aria-live="polite"></ul>
+        <form data-ik-guest><input name="msg" maxlength="60" placeholder="say hi to Biscuit" aria-label="Guestbook message" required><button type="submit">Sign</button></form>
+      </section>
+    </div>
+
+    <section class="ik-cream-cat-button-widget-column__ring" aria-label="Webring">
+      <h2>Plus Console Ring</h2>
+      <p><a href="#">&laquo; prev</a> <span class="ik-cream-cat-button-widget-column__disc" aria-hidden="true"></span> <a href="#">random</a> <span class="ik-cream-cat-button-widget-column__disc" aria-hidden="true"></span> <a href="#">next &raquo;</a></p>
+    </section>
+
+    <section class="ik-cream-cat-button-widget-column__stats" aria-label="Visitors">
+      <h2>Visitors</h2>
+      <p class="ik-cream-cat-button-widget-column__counter" data-ik-counter aria-label="Visitor count">000000</p>
+      <svg class="ik-cream-cat-button-widget-column__map" viewBox="0 0 120 56" role="img" aria-label="Visitor map with dots on a few continents" xmlns="http://www.w3.org/2000/svg">
+        <rect width="120" height="56" fill="#dfe4ff"/>
+        <g fill="#b9c1f5"><path d="M10 14 L34 10 L44 22 L34 36 L22 30 Z"/><path d="M52 10 L80 8 L94 20 L86 30 L66 28 L56 38 Z"/><path d="M92 36 L110 34 L112 48 L98 50 Z"/><path d="M36 38 L46 38 L44 52 L38 52 Z"/></g>
+        <g fill="#e0457b"><circle cx="24" cy="20" r="2"/><circle cx="70" cy="16" r="2"/><circle cx="102" cy="42" r="2"/><circle cx="41" cy="45" r="2"/><circle cx="78" cy="22" r="2"/></g>
+      </svg>
+    </section>
+
+    <section class="ik-cream-cat-button-widget-column__buttons" aria-label="Link to me">
+      <h2>Link to me</h2>
+      <a href="#" class="ik-cream-cat-button-widget-column__btn">biscuit's corner</a>
+      <textarea readonly rows="2" aria-label="Button code">&lt;a href="your-address"&gt;&lt;img src="biscuit.gif" alt="Biscuit's Console Corner"&gt;&lt;/a&gt;</textarea>
+    </section>
+
+    <section class="ik-cream-cat-button-widget-column__shrine" aria-label="Shrine stamps">
+      <h2>Shrine: Sleepy Island</h2>
+      <p class="ik-cream-cat-button-widget-column__stamps">
+        <a href="#" class="ik-cream-cat-button-widget-column__stamp s1">shrine</a><a href="#" class="ik-cream-cat-button-widget-column__stamp s2">fan</a><a href="#" class="ik-cream-cat-button-widget-column__stamp s3">island</a><a href="#" class="ik-cream-cat-button-widget-column__stamp s4">sleepy</a><a href="#" class="ik-cream-cat-button-widget-column__stamp s5">co-op</a><a href="#" class="ik-cream-cat-button-widget-column__stamp s6">tea</a><a href="#" class="ik-cream-cat-button-widget-column__stamp s1">cats</a><a href="#" class="ik-cream-cat-button-widget-column__stamp s2">moon</a><a href="#" class="ik-cream-cat-button-widget-column__stamp s3">saves</a><a href="#" class="ik-cream-cat-button-widget-column__stamp s4">fish</a><a href="#" class="ik-cream-cat-button-widget-column__stamp s5">bgm</a>
+      </p>
+    </section>
+
+    <footer class="ik-cream-cat-button-widget-column__footer"><div class="ik-cream-cat-button-widget-column__border" aria-hidden="true"></div>made with cream, tea and too many tabs &middot; Biscuit's Console Corner</footer>
+  </div>
+</div>
+<!-- ik:end -->
+</main>
+<script src="script.js"></script>
+</body>
+</html>

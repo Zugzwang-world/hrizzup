@@ -1,0 +1,34 @@
+{
+  "id": "templates/scrapbook-blinkie-wall",
+  "name": "Scrapbook blinkie wall (home page)",
+  "category": "templates",
+  "pattern": "home-page-template",
+  "summary": "A whimsical kawaii scrapbook home page: star-and-bow header, welcome and bio, now-playing card, a draggable washi-tape pockets collage and a dense wall of animated blinkies.",
+  "tags": ["template", "home-page", "scrapbook", "blinkies", "kawaii", "washi-tape", "stamps"],
+  "aesthetics": ["kawaii", "handmade", "maximalist", "stationery"],
+  "provenance": "observed",
+  "sources": [
+    {
+      "site": "fairygore.neocities.org",
+      "url": "https://fairygore.neocities.org",
+      "note": "Borrows the single scrapbook page: a decorated title, a short bio, a now-playing box, a collage of tape, stamps and stickers, a dense blinkie wall and a playful do-not-steal footer."
+    }
+  ],
+  "tokens": {
+    "--ik-page-bg": "page paper colour",
+    "--ik-surface": "box background",
+    "--ik-text": "text colour",
+    "--ik-accent": "pink accent",
+    "--ik-accent-2": "mint accent",
+    "--ik-border": "dashed box borders",
+    "--ik-heading-font": "heading font",
+    "--ik-body-font": "body font",
+    "--ik-tape-a": "pink washi tape colour",
+    "--ik-tape-b": "yellow washi tape colour",
+    "--ik-flash-speed": "length of one blinkie flash cycle"
+  },
+  "slots": ["header", "welcome", "bio", "now-playing", "pockets", "blinkies", "footer"],
+  "js": true,
+  "motion": "css",
+  "a11y": "Real buttons and links; stickers and stamps can be moved with arrow keys; blinkie animation and the spinning disc stop under reduced motion; no flash faster than one every 0.8 seconds."
+}

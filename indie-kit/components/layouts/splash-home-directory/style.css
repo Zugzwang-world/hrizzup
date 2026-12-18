@@ -8,8 +8,14 @@
   box-sizing: border-box;
   background-color: #0a1114;
   background-image:
+    radial-gradient(circle at 86% 13%, #e9efe0 0 26px, rgba(233, 239, 224, 0.12) 27px, transparent 70px),
+    repeating-linear-gradient(0deg, transparent 0 5px, rgba(233, 239, 224, 0.22) 5px 7px, transparent 7px 13px),
+    repeating-linear-gradient(0deg, transparent 0 9px, rgba(233, 239, 224, 0.08) 9px 10px, transparent 10px 17px),
     linear-gradient(transparent 62%, rgba(80, 140, 150, 0.16) 62.2%, rgba(80, 140, 150, 0.04) 100%),
     repeating-linear-gradient(0deg, rgba(255, 255, 255, 0.02) 0 1px, transparent 1px 3px);
+  background-size: auto, 26px 37%, 84px 37%, auto, auto;
+  background-position: 0 0, 87% 100%, 89.5% 100%, 0 0, 0 0;
+  background-repeat: no-repeat, no-repeat, no-repeat, no-repeat, repeat;
 }
 
 .ik-splash-home-directory {

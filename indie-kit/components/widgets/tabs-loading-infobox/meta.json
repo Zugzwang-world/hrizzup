@@ -3,9 +3,20 @@
   "name": "Tabbed info box with loading placeholder",
   "category": "widgets",
   "pattern": "tabs-panel",
-  "summary": "A four-tab info box (news, videos, profile, contact) that shows a chunky loading bar before each panel appears.",
-  "tags": ["tabs", "infobox", "loading", "sidebar", "profile", "news"],
-  "aesthetics": ["handmade", "cottagecore", "web1"],
+  "summary": "A four-tab info box (news, videos, profile, contact) that shows a chunky loading bar before each panel, beside a drawn jar of today's flavour.",
+  "tags": [
+    "tabs",
+    "infobox",
+    "loading",
+    "sidebar",
+    "profile",
+    "news"
+  ],
+  "aesthetics": [
+    "handmade",
+    "cottagecore",
+    "web1"
+  ],
   "provenance": "observed",
   "sources": [
     {
@@ -25,7 +36,13 @@
     "--ik-bar-bg": "loading bar trough",
     "--ik-load-time": "how long the placeholder shows"
   },
-  "slots": ["box title", "four tab names and panels", "loading messages", "delay (data-ik-delay, ms)"],
+  "slots": [
+    "box title",
+    "four tab names and panels",
+    "jar label (flavour, batch, mood)",
+    "loading messages",
+    "delay (data-ik-delay, ms)"
+  ],
   "js": true,
   "motion": "css",
   "a11y": "Proper tablist with arrow, Home and End keys; the loader is a polite status message; with reduced motion the bar is static and the wait is shortened.",

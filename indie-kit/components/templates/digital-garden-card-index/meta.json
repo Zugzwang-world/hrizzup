@@ -1,0 +1,34 @@
+{
+  "id": "templates/digital-garden-card-index",
+  "name": "Digital garden card index",
+  "category": "templates",
+  "pattern": "home-page-template",
+  "summary": "A quiet bookish single-column home: top menu, greeting, year-grouped updates with a pager, a currently box, a grid of room cards, inventory, badges and credits.",
+  "tags": ["template", "digital-garden", "bookish", "cards", "updates", "inventory", "minimal"],
+  "aesthetics": ["cottagecore", "minimal", "handmade"],
+  "provenance": "observed",
+  "sources": [
+    {
+      "site": "altalenae.neocities.org",
+      "url": "https://altalenae.neocities.org",
+      "note": "Borrows its structure and mood: a plain top menu, year-grouped dated updates and a big grid of image-and-label tiles that makes the home page an index of a whole personal library."
+    }
+  ],
+  "tokens": {
+    "--ik-bg": "paper background",
+    "--ik-surface": "card and box background",
+    "--ik-text": "ink colour",
+    "--ik-accent": "link green",
+    "--ik-accent-2": "date and hover ochre",
+    "--ik-border": "rules and card outlines",
+    "--ik-muted": "secondary text colour",
+    "--ik-font-head": "heading font",
+    "--ik-font-body": "body font",
+    "--ik-font-note": "dates and small labels"
+  },
+  "slots": ["menu", "greeting", "updates", "currently", "room cards", "inventory", "badges", "webring", "credits"],
+  "js": true,
+  "motion": "css",
+  "a11y": "Pager and inventory tabs are real buttons and links with state; the room search filters in place and announces nothing noisy; card lift stops under reduced motion.",
+  "seen_on": []
+}

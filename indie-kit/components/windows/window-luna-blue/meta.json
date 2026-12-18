@@ -4,8 +4,20 @@
   "category": "windows",
   "pattern": "window-luna-blue",
   "summary": "Rounded blue-gradient folder window with task sidebar, selectable files and glossy minimise, widen and close buttons.",
-  "tags": ["window", "folder", "blue", "sidebar", "title bar", "desktop", "files"],
-  "aesthetics": ["2000s", "os-retro", "glossy"],
+  "tags": [
+    "window",
+    "folder",
+    "blue",
+    "sidebar",
+    "title bar",
+    "desktop",
+    "files"
+  ],
+  "aesthetics": [
+    "2000s",
+    "os-retro",
+    "glossy"
+  ],
   "provenance": "common-pattern",
   "sources": [],
   "tokens": {
@@ -24,7 +36,14 @@
     "--ik-close": "close button colour",
     "--ik-width": "window width"
   },
-  "slots": ["title", "task list", "file names", "file notes (data-ik-info)"],
+  "slots": [
+    "title",
+    "task list",
+    "file names",
+    "file notes (data-ik-info)",
+    "tape label colours",
+    "status bar text"
+  ],
   "js": true,
   "motion": "none",
   "a11y": "Labelled buttons with bright focus rings; files are aria-pressed toggles; details are a polite live region; no animation.",

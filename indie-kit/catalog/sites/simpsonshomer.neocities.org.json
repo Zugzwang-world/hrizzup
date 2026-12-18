@@ -1,0 +1,40 @@
+{
+ "site": "simpsonshomer.neocities.org",
+ "url": "https://simpsonshomer.neocities.org",
+ "title": "simpsonshomer",
+ "fetched": [
+  "https://simpsonshomer.neocities.org/"
+ ],
+ "summary": "Near-empty tribute page with one image and a metal cover theme link. Minimal and deadpan.",
+ "aesthetics": [
+  "minimal"
+ ],
+ "palette": [],
+ "fonts": [],
+ "layout": "Bare page: music link, credit, image, caption, memorial button.",
+ "elements": [
+  {
+   "pattern": "new:bare-mp3-link-theme",
+   "category": "audio",
+   "where": "https://simpsonshomer.neocities.org/",
+   "desc": "Plain link to an MP3 theme cover with credit line, not an embedded player.",
+   "standout": false
+  },
+  {
+   "pattern": "button-wall-88x31",
+   "category": "decorations",
+   "where": "https://simpsonshomer.neocities.org/",
+   "desc": "Small image button linking to a memorial page.",
+   "standout": false
+  },
+  {
+   "pattern": "hidden-secret-link",
+   "category": "interactions",
+   "where": "https://simpsonshomer.neocities.org/",
+   "desc": "Only interactive element is a small memorial image link.",
+   "standout": false
+  }
+ ],
+ "third_party": [],
+ "notable": "Total minimalism: one picture, one caption, one theme link."
+}

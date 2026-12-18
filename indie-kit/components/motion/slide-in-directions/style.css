@@ -1,0 +1,117 @@
+/* Demo backdrop: classic teal web1 page with a tiled grid. */
+.ik-demo { margin: 0; }
+.ik-demo__stage {
+  min-height: 100vh;
+  box-sizing: border-box;
+  padding: clamp(10px, 3vw, 26px);
+  display: grid;
+  place-items: center;
+  background-color: #1e6b6b;
+  background-image:
+    linear-gradient(rgba(255, 255, 255, 0.07) 1px, transparent 1px),
+    linear-gradient(90deg, rgba(255, 255, 255, 0.07) 1px, transparent 1px);
+  background-size: 24px 24px;
+}
+.ik-demo__sheet {
+  width: min(100%, 860px);
+  box-sizing: border-box;
+  padding: 10px;
+  font-family: "MS Sans Serif", Tahoma, Geneva, Verdana, sans-serif;
+  color: #101820;
+  background: #c8c8c8;
+  border: 3px solid;
+  border-color: #fff #404040 #404040 #fff;
+  box-shadow: 6px 6px 0 rgba(0, 0, 0, 0.4);
+}
+.ik-demo__head {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  gap: 10px;
+  flex-wrap: wrap;
+  margin-bottom: 10px;
+  padding: 4px 6px;
+  color: #fff;
+  background: linear-gradient(90deg, #0a1f5c, #2f64c5);
+}
+.ik-demo__title { margin: 0; font-size: clamp(15px, 3.4vw, 20px); letter-spacing: 0.06em; }
+.ik-demo__replay {
+  font: inherit;
+  font-size: 14px;
+  padding: 3px 16px;
+  color: #101820;
+  background: #c8c8c8;
+  border: 2px solid;
+  border-color: #fff #404040 #404040 #fff;
+  cursor: pointer;
+}
+.ik-demo__replay:active { border-color: #404040 #fff #fff #404040; }
+.ik-demo__replay:focus-visible { outline: 2px dotted #000; outline-offset: 2px; }
+.ik-demo__grid {
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(min(100%, 330px), 1fr));
+  gap: 10px;
+}
+.ik-demo__card { margin: 0; padding: 6px; border: 2px solid; border-color: #404040 #fff #fff #404040; }
+.ik-demo__cap { font-family: "Courier New", Courier, monospace; font-size: 14px; font-weight: bold; margin-bottom: 4px; }
+.ik-demo__plate {
+  min-height: 150px;
+  display: grid;
+  place-items: center;
+  padding: 10px;
+  overflow: hidden;
+  background: #fffbe6;
+  border: 2px solid;
+  border-color: #404040 #fff #fff #404040;
+}
+.ik-demo__heading { margin: 0; font-family: Georgia, serif; font-size: clamp(20px, 3.8vw, 27px); text-align: center; color: #0a1f5c; }
+.ik-demo__button {
+  font: inherit;
+  font-size: 18px;
+  font-weight: bold;
+  padding: 10px 24px;
+  background: #c8c8c8;
+  border: 3px solid;
+  border-color: #fff #404040 #404040 #fff;
+  cursor: pointer;
+}
+.ik-demo__button:focus-visible { outline: 2px dotted #000; outline-offset: -8px; }
+.ik-demo__rocket { display: block; max-width: 100%; height: auto; }
+.ik-demo__photo {
+  width: min(100%, 230px);
+  aspect-ratio: 16 / 10;
+  border: 3px solid #101820;
+  background:
+    radial-gradient(circle at 80% 22%, #fff7c2 0 8%, transparent 9%),
+    linear-gradient(135deg, transparent 0 56%, #121a3a 56% 62%, transparent 62%) 20% 70% / 24% 30% no-repeat,
+    linear-gradient(135deg, transparent 0 56%, #121a3a 56% 62%, transparent 62%) 68% 74% / 20% 24% no-repeat,
+    linear-gradient(#0b1d4a 0 62%, #1d4f8c 62% 100%);
+}
+.ik-demo__foot { margin: 8px 2px 0; font-size: 13px; }
+
+/* Component */
+.ik-slide-in-directions {
+  --ik-duration: 0.55s;
+  --ik-delay: 0s;
+  --ik-ease: cubic-bezier(0.2, 0.8, 0.2, 1);
+  --ik-distance: 140px;
+  --ik-step: 0.1s;
+  --ik-fx: 0px;
+  --ik-fy: 0px;
+  animation: ik-slide-in-directions-run var(--ik-duration) var(--ik-ease) calc(var(--ik-delay) + var(--ik-i, 0) * var(--ik-step)) backwards;
+}
+.ik-slide-in-directions--left { --ik-fx: calc(var(--ik-distance) * -1); }
+.ik-slide-in-directions--right { --ik-fx: var(--ik-distance); }
+.ik-slide-in-directions--top { --ik-fy: calc(var(--ik-distance) * -1); }
+.ik-slide-in-directions--bottom { --ik-fy: var(--ik-distance); }
+@keyframes ik-slide-in-directions-run {
+  from { opacity: 0; transform: translate(var(--ik-fx), var(--ik-fy)); }
+  to { opacity: 1; transform: translate(0, 0); }
+}
+@keyframes ik-slide-in-directions-soft {
+  from { opacity: 0; }
+  to { opacity: 1; }
+}
+@media (prefers-reduced-motion: reduce) {
+  .ik-slide-in-directions.ik-slide-in-directions { animation: ik-slide-in-directions-soft 0.3s linear calc(var(--ik-delay) + var(--ik-i, 0) * var(--ik-step)) backwards; }
+}

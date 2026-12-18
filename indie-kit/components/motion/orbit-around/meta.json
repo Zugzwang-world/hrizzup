@@ -1,0 +1,25 @@
+{
+  "id": "motion/orbit-around",
+  "name": "Orbit around",
+  "category": "motion",
+  "pattern": "orbit-around",
+  "summary": "Small items orbiting a centre element: moons round a planet, sparks round a heading, dots round a button.",
+  "tags": ["orbit", "satellite", "moons", "sparkle", "loop", "space", "decoration"],
+  "aesthetics": ["space", "dreamcore", "kawaii"],
+  "provenance": "common-pattern",
+  "sources": [],
+  "tokens": {
+    "--ik-duration": "time for one lap round the centre",
+    "--ik-delay": "base delay added to the even spacing of the items",
+    "--ik-ease": "linear for a steady orbit",
+    "--ik-distance": "orbit radius",
+    "--ik-size": "width and height of the orbiting area",
+    "--ik-item": "size of each orbiting item",
+    "--ik-count": "how many items share the orbit (must match the number of items)"
+  },
+  "slots": ["the centre content", "orbiting items with --ik-i from 0 to count-1"],
+  "js": true,
+  "motion": "css",
+  "a11y": "Orbiters are decorative and carry no information; the centre content stays still and focusable. Reduced motion freezes the orbiters evenly spaced round the centre. Demo script adds a pause switch.",
+  "seen_on": []
+}

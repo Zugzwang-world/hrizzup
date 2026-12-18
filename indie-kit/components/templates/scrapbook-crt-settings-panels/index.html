@@ -1,0 +1,141 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Scrapbook CRT panels with settings - indie-kit</title>
+<link rel="stylesheet" href="style.css">
+</head>
+<body class="ik-demo">
+<main class="ik-demo__stage">
+<!-- ik:start -->
+<div class="ik-scrapbook-crt-settings-panels">
+  <svg class="ik-scrapbook-crt-settings-panels__defs" width="0" height="0" aria-hidden="true" focusable="false" xmlns="http://www.w3.org/2000/svg">
+    <symbol id="ik-scp-star" viewBox="0 0 32 32"><path d="M16 2l4.2 9.6 10.3 1-7.8 6.9 2.3 10.2L16 24.4 7 29.7l2.3-10.2L1.5 12.6l10.3-1z" fill="#ffd54a" stroke="#5a3b12" stroke-width="2" stroke-linejoin="round"/><circle cx="12.5" cy="14" r="1.3" fill="#5a3b12"/><circle cx="19.5" cy="14" r="1.3" fill="#5a3b12"/></symbol>
+    <symbol id="ik-scp-heart" viewBox="0 0 32 32"><path d="M16 28C5 20 3 13 6.5 8.5 10 4.5 15 6 16 10c1-4 6-5.500 9.500-1.500C29 13 27 20 16 28z" fill="#ff6f9c" stroke="#5a1330" stroke-width="2" stroke-linejoin="round"/><path d="M9 11q2-3 4-1" fill="none" stroke="#fff" stroke-width="2" stroke-linecap="round"/></symbol>
+    <symbol id="ik-scp-ghost" viewBox="0 0 32 32"><path d="M6 28V14C6 7 10 3 16 3s10 4 10 11v14l-4-3-3 3-3-3-3 3-3-3z" fill="#f4f1ff" stroke="#34285c" stroke-width="2" stroke-linejoin="round"/><circle cx="12.500" cy="14" r="2" fill="#34285c"/><circle cx="19.500" cy="14" r="2" fill="#34285c"/><ellipse cx="16" cy="19" rx="2" ry="2.500" fill="#34285c"/></symbol>
+    <symbol id="ik-scp-cherry" viewBox="0 0 32 32"><path d="M11 20C13 11 18 6 24 4M21 22C21 14 22 9 24 4" fill="none" stroke="#2d6a3a" stroke-width="2.200"/><path d="M24 4c4-1 6 1 6 3-3 1-5 0-6-3z" fill="#47b05b" stroke="#2d6a3a" stroke-width="1.500"/><circle cx="10" cy="23" r="6" fill="#e0314f" stroke="#5a0f1e" stroke-width="2"/><circle cx="22" cy="25" r="5.500" fill="#e0314f" stroke="#5a0f1e" stroke-width="2"/><circle cx="8" cy="21" r="1.400" fill="#fff" opacity=".8"/></symbol>
+    <symbol id="ik-scp-frog" viewBox="0 0 32 32"><ellipse cx="16" cy="19" rx="12" ry="9" fill="#7ed06b" stroke="#1d4a1a" stroke-width="2"/><circle cx="9.500" cy="10" r="4.500" fill="#7ed06b" stroke="#1d4a1a" stroke-width="2"/><circle cx="22.500" cy="10" r="4.500" fill="#7ed06b" stroke="#1d4a1a" stroke-width="2"/><circle cx="9.500" cy="10" r="1.800" fill="#1d4a1a"/><circle cx="22.500" cy="10" r="1.800" fill="#1d4a1a"/><path d="M10 21q6 4 12 0" fill="none" stroke="#1d4a1a" stroke-width="2" stroke-linecap="round"/></symbol>
+    <symbol id="ik-scp-moon" viewBox="0 0 32 32"><path d="M22 3a13 13 0 1 0 7 21A11 11 0 0 1 22 3z" fill="#ffe9a0" stroke="#5a4a12" stroke-width="2" stroke-linejoin="round"/><circle cx="12" cy="17" r="1.500" fill="#d9bd5a"/><circle cx="16" cy="23" r="2" fill="#d9bd5a"/></symbol>
+  </svg>
+  <div class="ik-scrapbook-crt-settings-panels__crt" aria-hidden="true"></div>
+
+  <header class="ik-scrapbook-crt-settings-panels__header">
+    <h1 class="ik-scrapbook-crt-settings-panels__title"><span class="ik-scrapbook-crt-settings-panels__rainbow">fizzy's pocket hub</span></h1>
+    <p class="ik-scrapbook-crt-settings-panels__tagline">a messy little corner of the internet, held together with tape</p>
+    <nav class="ik-scrapbook-crt-settings-panels__nav" aria-label="Pages">
+      <a href="#" data-ik-page="home" aria-current="page">home</a>
+      <a href="#" data-ik-page="settings">settings</a>
+      <button type="button" class="ik-scrapbook-crt-settings-panels__lights" data-ik-lights aria-pressed="false">lights out</button>
+    </nav>
+  </header>
+
+  <div class="ik-scrapbook-crt-settings-panels__layout">
+    <aside class="ik-scrapbook-crt-settings-panels__screens" aria-hidden="true">
+      <div class="ik-scrapbook-crt-settings-panels__tv ik-scrapbook-crt-settings-panels__tv--bars"><span></span></div>
+      <div class="ik-scrapbook-crt-settings-panels__tv ik-scrapbook-crt-settings-panels__tv--eye"><span></span></div>
+      <div class="ik-scrapbook-crt-settings-panels__tv ik-scrapbook-crt-settings-panels__tv--eq"><span></span><span></span><span></span><span></span></div>
+    </aside>
+
+    <div class="ik-scrapbook-crt-settings-panels__main">
+      <div data-ik-view="home">
+        <section class="ik-scrapbook-crt-settings-panels__notice ik-scrapbook-crt-settings-panels__panel" aria-label="Notices">
+          <p><b>content note:</b> this site has cartoon violence, flashing colours (you can pause them in <a href="#" data-ik-page="settings">settings</a>) and some swearing.</p>
+          <p>i also talk about mental health sometimes. please read the <a href="#">gentle disclaimer</a> first. be kind to yourself, okay?</p>
+        </section>
+
+        <section class="ik-scrapbook-crt-settings-panels__status ik-scrapbook-crt-settings-panels__panel" aria-labelledby="ik-scp-st">
+          <h2 id="ik-scp-st">right now <span class="ik-scrapbook-crt-settings-panels__new" aria-hidden="true">NEW!</span></h2>
+          <div class="ik-scrapbook-crt-settings-panels__status-grid">
+            <button type="button" class="ik-scrapbook-crt-settings-panels__mood" data-ik-mood aria-label="Mood: sleepy. Press to change." title="change mood"><span class="ik-scrapbook-crt-settings-panels__face" data-ik-face></span></button>
+            <dl>
+              <dt>eating</dt><dd>cold noodles</dd>
+              <dt>drinking</dt><dd>too much barley tea</dd>
+              <dt>listening</dt><dd>a rainy-day synth loop</dd>
+              <dt>watching</dt><dd>a cooking show about eggs</dd>
+              <dt>playing</dt><dd>a farm game with bad boats</dd>
+              <dt>reading</dt><dd>comic vol. 4 (the sad one)</dd>
+            </dl>
+          </div>
+          <p class="ik-scrapbook-crt-settings-panels__stamp"><span>last updated:</span> <time datetime="2026-12-18T21:40">18 dec 2026, 21:40</time></p>
+        </section>
+
+        <p class="ik-scrapbook-crt-settings-panels__stickers" aria-hidden="true">
+          <svg viewBox="0 0 32 32"><use href="#ik-scp-star"/></svg><svg viewBox="0 0 32 32"><use href="#ik-scp-frog"/></svg><svg viewBox="0 0 32 32"><use href="#ik-scp-heart"/></svg><svg viewBox="0 0 32 32"><use href="#ik-scp-ghost"/></svg><svg viewBox="0 0 32 32"><use href="#ik-scp-cherry"/></svg><svg viewBox="0 0 32 32"><use href="#ik-scp-moon"/></svg>
+        </p>
+
+        <section class="ik-scrapbook-crt-settings-panels__info ik-scrapbook-crt-settings-panels__panel" aria-labelledby="ik-scp-info">
+          <h2 id="ik-scp-info">info box</h2>
+          <div class="ik-scrapbook-crt-settings-panels__tabs" role="tablist" aria-label="Info">
+            <button type="button" role="tab" id="ik-scp-t-news" aria-controls="ik-scp-p" aria-selected="true" data-ik-tab="news">news</button>
+            <button type="button" role="tab" id="ik-scp-t-videos" aria-controls="ik-scp-p" aria-selected="false" tabindex="-1" data-ik-tab="videos">videos</button>
+            <button type="button" role="tab" id="ik-scp-t-profile" aria-controls="ik-scp-p" aria-selected="false" tabindex="-1" data-ik-tab="profile">profile</button>
+            <button type="button" role="tab" id="ik-scp-t-contact" aria-controls="ik-scp-p" aria-selected="false" tabindex="-1" data-ik-tab="contact">contact</button>
+          </div>
+          <div class="ik-scrapbook-crt-settings-panels__tabpanel" id="ik-scp-p" role="tabpanel" aria-labelledby="ik-scp-t-news" tabindex="0" data-ik-panel>
+            <p class="ik-scrapbook-crt-settings-panels__loading" data-ik-loading hidden>loading<span aria-hidden="true">...</span></p>
+            <div data-ik-content="news">
+              <p><b>18.12</b> added the settings page! three buttons, one very polite robot.</p>
+              <p><b>09.12</b> finished the frog sticker pack. they're free, take as many as you like.</p>
+              <p><b>27.11</b> devlog 4 is up: why my boat game keeps sinking.</p>
+            </div>
+            <div data-ik-content="videos" hidden>
+              <ul class="ik-scrapbook-crt-settings-panels__vids">
+                <li><span class="ik-scrapbook-crt-settings-panels__vid ik-scrapbook-crt-settings-panels__vid--a"></span>boat game, run 12</li>
+                <li><span class="ik-scrapbook-crt-settings-panels__vid ik-scrapbook-crt-settings-panels__vid--b"></span>egg show recap</li>
+                <li><span class="ik-scrapbook-crt-settings-panels__vid ik-scrapbook-crt-settings-panels__vid--c"></span>night walk (no talking)</li>
+              </ul>
+            </div>
+            <div data-ik-content="profile" hidden>
+              <p><b>name:</b> fizzy. <b>age:</b> old enough to know better. <b>likes:</b> frogs, tape, bad puns, extremely round fonts. <b>dislikes:</b> loud cereal. <b>pronouns:</b> they/them.</p>
+            </div>
+            <div data-ik-content="contact" hidden>
+              <p>mail me at <a href="#">fizzy [at] pockethub [dot] example</a>, or leave a note in the <a href="#">guestbook</a>. i reply slowly but always.</p>
+            </div>
+          </div>
+        </section>
+
+        <div class="ik-scrapbook-crt-settings-panels__tape-divide" aria-hidden="true"></div>
+
+        <section class="ik-scrapbook-crt-settings-panels__devlog ik-scrapbook-crt-settings-panels__panel" aria-labelledby="ik-scp-dev">
+          <h2 id="ik-scp-dev">devlogs</h2>
+          <div class="ik-scrapbook-crt-settings-panels__carousel">
+            <button type="button" data-ik-dev-prev aria-label="Previous devlog">&lsaquo;</button>
+            <article data-ik-dev aria-live="polite">
+              <h3></h3>
+              <p></p>
+            </article>
+            <button type="button" data-ik-dev-next aria-label="Next devlog">&rsaquo;</button>
+          </div>
+          <p class="ik-scrapbook-crt-settings-panels__count" data-ik-dev-count></p>
+        </section>
+
+        <p class="ik-scrapbook-crt-settings-panels__stickers" aria-hidden="true">
+          <svg viewBox="0 0 32 32"><use href="#ik-scp-moon"/></svg><svg viewBox="0 0 32 32"><use href="#ik-scp-cherry"/></svg><svg viewBox="0 0 32 32"><use href="#ik-scp-ghost"/></svg><svg viewBox="0 0 32 32"><use href="#ik-scp-heart"/></svg><svg viewBox="0 0 32 32"><use href="#ik-scp-frog"/></svg><svg viewBox="0 0 32 32"><use href="#ik-scp-star"/></svg>
+        </p>
+      </div>
+
+      <section class="ik-scrapbook-crt-settings-panels__settings ik-scrapbook-crt-settings-panels__panel" data-ik-view="settings" aria-labelledby="ik-scp-set" hidden>
+        <h2 id="ik-scp-set">site settings</h2>
+        <p>this page keeps the site comfy for your eyes. choices are remembered on this device only.</p>
+        <ul class="ik-scrapbook-crt-settings-panels__toggles">
+          <li><button type="button" data-ik-setting="still" aria-pressed="false">pause flashing: off</button><p>stops the blinking stickers, the rainbow shimmer and the moving screens.</p></li>
+          <li><button type="button" data-ik-setting="nocrt" aria-pressed="false">crt effect: on</button><p>switches the scanlines and dark corner shading on or off.</p></li>
+          <li><button type="button" data-ik-setting="calm" aria-pressed="false">sidebar screens and rainbow text: shown</button><p>hides the little tv screens and turns the rainbow title plain.</p></li>
+        </ul>
+        <p><a href="#" data-ik-page="home">&larr; back to the hub</a></p>
+      </section>
+
+      <footer class="ik-scrapbook-crt-settings-panels__footer">
+        <p class="ik-scrapbook-crt-settings-panels__ring"><a href="#">&larr; prev</a> <span>cozy cyberspace ring</span> <a href="#">next &rarr;</a> <a href="#" data-ik-random>random site</a></p>
+        <p data-ik-random-out aria-live="polite" class="ik-scrapbook-crt-settings-panels__random"></p>
+        <p>made by fizzy with tape and too many tabs. &copy; 2026.</p>
+      </footer>
+    </div>
+  </div>
+</div>
+<!-- ik:end -->
+</main>
+<script src="script.js"></script>
+</body>
+</html>

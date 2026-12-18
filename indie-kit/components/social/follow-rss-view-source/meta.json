@@ -1,0 +1,29 @@
+{
+  "id": "social/follow-rss-view-source",
+  "name": "Follow: RSS and view source",
+  "category": "social",
+  "pattern": "follow-feed-buttons",
+  "summary": "A blueprint-style follow panel with a big RSS subscribe button, four social links and a cheeky 'view source?' toggle that reveals the code.",
+  "tags": ["rss", "feed", "follow", "social", "source", "subscribe"],
+  "aesthetics": ["handmade", "web1", "terminal"],
+  "provenance": "observed",
+  "sources": [{"site": "zumi.neocities.org", "url": "https://zumi.neocities.org/", "note": "A cluster of links offers an RSS feed and social profiles, with a playful 'view source?' link pointing to the site's code repository."}],
+  "tokens": {
+    "--ik-font": "monospace body font",
+    "--ik-heading-font": "heading font",
+    "--ik-bg": "panel background",
+    "--ik-ink": "text and border colour",
+    "--ik-rss": "feed button colour",
+    "--ik-rss-dark": "feed button edge and focus colour",
+    "--ik-chip": "social chip background",
+    "--ik-chip-edge": "social chip border",
+    "--ik-code-bg": "source panel background",
+    "--ik-code-text": "source panel text",
+    "--ik-dash": "dashed guide colour"
+  },
+  "slots": ["heading and subline", "feed address", "social names and glyphs", "source snippet", "view-source notes"],
+  "js": true,
+  "motion": "css",
+  "a11y": "The source toggle uses aria-expanded and aria-controls, the copy button reports its result in its own label, links are real anchors, and reduced motion stops the feed icon pulse.",
+  "seen_on": []
+}

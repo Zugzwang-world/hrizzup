@@ -1,0 +1,28 @@
+{
+  "id": "layouts/moved-site-logo-link-notice",
+  "name": "Moved site logo link notice",
+  "category": "layouts",
+  "pattern": "moved-site-logo-link",
+  "summary": "A gingham 'we moved house' page where the site's own drawn logo is the click-through when the automatic redirect fails.",
+  "tags": ["moved", "redirect", "logo", "fallback", "notice", "kawaii"],
+  "aesthetics": ["kawaii", "handmade", "stationery"],
+  "provenance": "observed",
+  "sources": [{"site": "allyratworld.neocities.org", "url": "https://allyratworld.neocities.org/", "note": "A site-moved notice where the linked logo doubles as the way through if the automatic redirect does not happen."}],
+  "tokens": {
+    "--ik-gingham-a": "gingham stripe colour",
+    "--ik-gingham-b": "gingham base colour",
+    "--ik-paper": "card paper colour",
+    "--ik-ink": "text and outline colour",
+    "--ik-accent": "logo name highlight when the redirect failed",
+    "--ik-accent-ink": "text on the accent",
+    "--ik-stitch": "dashed stitch line",
+    "--ik-hint": "fallback hint background",
+    "--ik-font": "page font",
+    "--ik-wiggle-time": "logo wiggle speed"
+  },
+  "slots": ["site name and logo drawing", "new address", "steps list", "wait before the fallback (data-ik-wait)", "redirect address (data-ik-redirect)"],
+  "js": true,
+  "motion": "css",
+  "a11y": "The logo is a real link with a text label, the message changes in a polite live region and focus moves to the logo when the redirect fails; wiggle stops under reduced motion.",
+  "seen_on": []
+}

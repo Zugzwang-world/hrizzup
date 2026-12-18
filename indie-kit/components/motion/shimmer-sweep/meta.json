@@ -1,0 +1,23 @@
+{
+  "id": "motion/shimmer-sweep",
+  "name": "Shimmer sweep",
+  "category": "motion",
+  "pattern": "shimmer-sweep",
+  "summary": "A diagonal shine that sweeps across badges, buttons, plates and pictures, then rests before the next pass.",
+  "tags": ["shimmer", "shine", "sweep", "gloss", "badge", "button", "loop"],
+  "aesthetics": ["glossy", "y2k", "maximalist"],
+  "provenance": "common-pattern",
+  "sources": [],
+  "tokens": {
+    "--ik-duration": "length of one pass plus its rest",
+    "--ik-delay": "per-step offset; element delay = this x --ik-i",
+    "--ik-ease": "easing of the sweep",
+    "--ik-angle": "slant of the shine band",
+    "--ik-shine": "colour of the shine"
+  },
+  "slots": ["any block, button or picture element (not an SVG root)", "--ik-i stagger index"],
+  "js": true,
+  "motion": "css",
+  "a11y": "The shine is a decorative pseudo-element that ignores the pointer and leaves text untouched. It is a passing highlight, not a flash. Reduced motion hides it. Demo script adds a pause switch.",
+  "seen_on": []
+}

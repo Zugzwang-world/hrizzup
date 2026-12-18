@@ -1,0 +1,34 @@
+{
+  "id": "templates/os-window-idle-shop",
+  "name": "OS window with idle shop",
+  "category": "templates",
+  "pattern": "home-page-template",
+  "summary": "A home page inside a retro desktop window with browser toolbar, system notice, music prompt, a working idle-clicker shop, achievements and button walls.",
+  "tags": ["template", "homepage", "os-window", "clicker", "idle", "achievements", "blinkies", "toolbar"],
+  "aesthetics": ["os-retro", "maximalist", "handmade"],
+  "provenance": "observed",
+  "sources": [
+    {
+      "site": "ichomancer.com",
+      "url": "https://ichomancer.com",
+      "note": "Borrows the stacked column inside a fake OS browser window, the warning notice, the music prompt, the idle-clicker shop with achievements and the walls of blinkies and buttons."
+    }
+  ],
+  "tokens": {
+    "--ik-desk": "desktop colour behind the window",
+    "--ik-chrome": "window frame and toolbar colour",
+    "--ik-page": "page background inside the window",
+    "--ik-surface": "card background",
+    "--ik-text": "text colour",
+    "--ik-accent": "main glow colour",
+    "--ik-accent-2": "gold highlight",
+    "--ik-border": "dark outline",
+    "--ik-font-head": "heading font",
+    "--ik-font-body": "body font"
+  },
+  "slots": ["title bar", "toolbar", "hero", "system notice", "music prompt", "tank", "secret shop", "achievements", "updates", "player", "blinkies", "buttons"],
+  "js": true,
+  "motion": "js",
+  "a11y": "Toolbar and shop are real buttons; lanterns are focusable buttons; music only starts after ENTER or play; reduced motion stops drifting and pulses.",
+  "seen_on": []
+}

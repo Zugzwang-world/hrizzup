@@ -1,0 +1,28 @@
+{
+  "id": "media/dense-thumb-grid",
+  "name": "Dense thumbnail grid",
+  "category": "media",
+  "pattern": "masonry-gallery",
+  "summary": "A tightly packed wall of 80 uncaptioned pixel-art thumbnails, each a link to a project; a status line names them on hover, with sort and size controls.",
+  "tags": ["gallery", "thumbnails", "grid", "portfolio", "index", "dense"],
+  "aesthetics": ["minimal", "pixel", "terminal", "web1"],
+  "provenance": "observed",
+  "sources": [
+    { "site": "substack.net", "url": "https://substack.net/", "note": "A dense wrapping grid of about eighty uncaptioned thumbnails, each linking to its own work or project folder." }
+  ],
+  "tokens": {
+    "--ik-size": "minimum thumbnail size",
+    "--ik-gap": "space between thumbnails",
+    "--ik-bg": "panel background",
+    "--ik-ink": "text colour",
+    "--ik-muted": "secondary text colour",
+    "--ik-accent": "highlight and focus colour",
+    "--ik-line": "borders",
+    "--ik-font": "interface font"
+  },
+  "slots": ["title", "thumbnail count (data-ik-count)", "name word lists in script.js", "replace generated art with img elements"],
+  "js": true,
+  "motion": "css",
+  "a11y": "Every thumbnail is a link with a spoken name and year; hover and focus share one status line; reduced motion removes the zoom and keeps a thick outline.",
+  "seen_on": []
+}

@@ -1,0 +1,139 @@
+/* Demo backdrop: a corkboard-grey desk with faint dots. */
+.ik-demo { margin: 0; }
+.ik-demo__stage { min-height: 100vh; box-sizing: border-box; background-color: #bdb6c7; background-image: radial-gradient(rgba(255,255,255,.5) 1.5px, transparent 2px); background-size: 18px 18px; }
+
+.ik-tumblr-scrapbook-gif-wall {
+  --ik-bg: #efeaf3;
+  --ik-surface: #ffffff;
+  --ik-text: #211c28;
+  --ik-muted: #5c5367;
+  --ik-accent: #b01a63;
+  --ik-border: #211c28;
+  --ik-focus: #2a4bd7;
+  --ik-font-head: "Courier New", Courier, monospace;
+  --ik-font-body: "Courier New", Courier, monospace;
+  --ik-btn-font: "Courier New", Courier, monospace;
+  --ik-tile-size: 36px;
+  --ik-btn-a: #2b2433; --ik-btn-b: #7a2a5e; --ik-btn-c: #3f3f8a;
+  --ik-btn-d: #ffd1e3; --ik-btn-e: #d8e4ff; --ik-btn-f: #e5f5d0;
+  --ik-btn-fg-on-dark: #ffffff; --ik-btn-fg-on-light: #211c28; --ik-btn-edge: #211c28;
+  display: block; box-sizing: border-box; max-width: 760px; margin: 0 auto; min-height: 100vh; padding: 12px 14px 26px;
+  background: var(--ik-bg); color: var(--ik-text); font: 14px/1.6 var(--ik-font-body); text-transform: lowercase; border-inline: 2px solid var(--ik-border);
+}
+.ik-tumblr-scrapbook-gif-wall *, .ik-tumblr-scrapbook-gif-wall *::before, .ik-tumblr-scrapbook-gif-wall *::after { box-sizing: border-box; }
+.ik-tumblr-scrapbook-gif-wall a { color: var(--ik-accent); text-decoration-style: wavy; text-underline-offset: 3px; }
+.ik-tumblr-scrapbook-gif-wall :focus-visible { outline: 3px solid var(--ik-focus); outline-offset: 2px; }
+.ik-tumblr-scrapbook-gif-wall ul, .ik-tumblr-scrapbook-gif-wall ol { margin: 0; padding: 0; list-style: none; }
+.ik-tumblr-scrapbook-gif-wall p { margin: 0 0 .6em; }
+.ik-tumblr-scrapbook-gif-wall__lab { margin: 0 0 4px; }
+.ik-tumblr-scrapbook-gif-wall__lab b { font-weight: 700; letter-spacing: .04em; }
+
+.ik-tumblr-scrapbook-gif-wall__banner { position: relative; margin: 0 0 6px; border: 2px solid var(--ik-border); background: #fff; box-shadow: 4px 4px 0 var(--ik-border); }
+.ik-tumblr-scrapbook-gif-wall__art { height: 120px; overflow: hidden; }
+.ik-tumblr-scrapbook-gif-wall__art svg { display: block; width: 100%; height: 100%; }
+.ik-tumblr-scrapbook-gif-wall__title { position: absolute; left: 12px; bottom: 30px; margin: 0; padding: 0 8px; font: 700 clamp(1.4rem, 6.5vw, 2.4rem)/1.2 var(--ik-font-head); background: #fff; border: 2px solid var(--ik-border); transform: rotate(-1.5deg); }
+.ik-tumblr-scrapbook-gif-wall .ik-tumblr-scrapbook-gif-wall__sub { position: absolute; left: 18px; bottom: 8px; margin: 0; padding: 0 6px; font-size: .75rem; background: #fff3a8; border: 1px solid var(--ik-border); transform: rotate(.6deg); max-width: calc(100% - 36px); }
+
+.ik-tumblr-scrapbook-gif-wall__gifrow { display: flex; flex-wrap: wrap; justify-content: center; gap: 6px; margin: 12px 0; }
+.ik-tumblr-scrapbook-gif-wall__gr { display: grid; place-items: center; width: 40px; height: 40px; border: 2px solid var(--ik-border); background: #ffd1e3; animation: ik-tumblr-scrapbook-gif-wall-bob 2.2s ease-in-out infinite; }
+.ik-tumblr-scrapbook-gif-wall__gr--1 { background: #d8e4ff; animation-delay: -.5s; } .ik-tumblr-scrapbook-gif-wall__gr--2 { background: #fff0b8; animation-delay: -1s; } .ik-tumblr-scrapbook-gif-wall__gr--3 { background: #e5f5d0; animation-delay: -1.5s; }
+.ik-tumblr-scrapbook-gif-wall__gr svg { width: 28px; height: 28px; }
+
+.ik-tumblr-scrapbook-gif-wall__dir { display: grid; grid-template-columns: 1fr 1fr; gap: 12px; margin-bottom: 12px; padding: 8px 12px; background: var(--ik-surface); border: 2px solid var(--ik-border); }
+.ik-tumblr-scrapbook-gif-wall__col li::before { content: "\25AA\00a0"; color: var(--ik-accent); }
+.ik-tumblr-scrapbook-gif-wall__dir a[aria-current] { color: var(--ik-text); background: #fff3a8; text-decoration: none; padding: 0 3px; }
+.ik-tumblr-scrapbook-gif-wall__intro { margin-bottom: 12px; padding-left: 12px; border-left: 4px solid var(--ik-accent); }
+.ik-tumblr-scrapbook-gif-wall .ik-tumblr-scrapbook-gif-wall__soft { color: var(--ik-muted); font-size: .85rem; }
+
+.ik-tumblr-scrapbook-gif-wall__music { margin-bottom: 12px; padding: 8px 12px; background: var(--ik-surface); border: 2px dashed var(--ik-border); }
+.ik-tumblr-scrapbook-gif-wall__tracks > li { margin-bottom: 4px; }
+.ik-tumblr-scrapbook-gif-wall__tracks ol { display: flex; flex-wrap: wrap; gap: 4px 8px; padding-left: 14px; }
+.ik-tumblr-scrapbook-gif-wall__tracks button { padding: 0 4px; cursor: pointer; font: inherit; color: var(--ik-accent); background: none; border: 0; border-bottom: 1px dotted var(--ik-accent); text-transform: lowercase; }
+.ik-tumblr-scrapbook-gif-wall__tracks button[aria-current="true"] { color: var(--ik-text); background: #fff3a8; }
+.ik-tumblr-scrapbook-gif-wall__webamp { margin-top: 8px; max-width: 360px; background: #2b2b33; border: 2px solid; border-color: #8a8a99 #111 #111 #8a8a99; color: #cfe; }
+.ik-tumblr-scrapbook-gif-wall__webamp[hidden] { display: none; }
+.ik-tumblr-scrapbook-gif-wall__wtitle { display: flex; justify-content: space-between; align-items: center; padding: 1px 4px; font-size: 11px; letter-spacing: .1em; color: #fff; background: linear-gradient(90deg, #5a3f6e, #2b2433); }
+.ik-tumblr-scrapbook-gif-wall__wtitle button { padding: 0 5px; cursor: pointer; font: 700 11px var(--ik-font-body); color: #fff; background: #5a5a68; border: 1px outset #aaa; }
+.ik-tumblr-scrapbook-gif-wall__wbody { padding: 6px; }
+.ik-tumblr-scrapbook-gif-wall__lcd { display: flex; justify-content: space-between; gap: 8px; padding: 3px 6px; font: 12px "Courier New", monospace; color: #7dffb0; background: #050a07; border: 2px inset #555; }
+.ik-tumblr-scrapbook-gif-wall__lcd span:first-child { flex: 1; min-width: 0; overflow: hidden; white-space: nowrap; text-overflow: ellipsis; }
+.ik-tumblr-scrapbook-gif-wall__bars { display: flex; align-items: flex-end; gap: 2px; height: 26px; margin: 6px 0; padding: 2px; background: #050a07; border: 2px inset #555; }
+.ik-tumblr-scrapbook-gif-wall__bars i { flex: 1; height: 15%; background: linear-gradient(#ff6ea8, #7dffb0 70%); }
+.ik-tumblr-scrapbook-gif-wall__webamp[data-playing] .ik-tumblr-scrapbook-gif-wall__bars i { animation: ik-tumblr-scrapbook-gif-wall-eq .9s ease-in-out infinite alternate; }
+.ik-tumblr-scrapbook-gif-wall__bars i:nth-child(2n) { animation-delay: -.3s !important; } .ik-tumblr-scrapbook-gif-wall__bars i:nth-child(3n) { animation-delay: -.55s !important; animation-duration: 1.2s !important; } .ik-tumblr-scrapbook-gif-wall__bars i:nth-child(5n) { animation-delay: -.15s !important; }
+.ik-tumblr-scrapbook-gif-wall__wctl { display: flex; flex-wrap: wrap; align-items: center; gap: 4px; }
+.ik-tumblr-scrapbook-gif-wall__wctl button { min-width: 32px; height: 24px; padding: 0 6px; cursor: pointer; font: 700 11px var(--ik-font-body); color: #eee; background: #55556a; border: 2px outset #9a9ab0; }
+.ik-tumblr-scrapbook-gif-wall__wctl label { margin-left: auto; font-size: 11px; display: flex; align-items: center; gap: 4px; text-transform: lowercase; }
+.ik-tumblr-scrapbook-gif-wall__wctl input { width: 80px; accent-color: #ff6ea8; }
+
+.ik-tumblr-scrapbook-gif-wall__wallbox { margin-bottom: 14px; }
+.ik-tumblr-scrapbook-gif-wall__wall { display: grid; grid-template-columns: repeat(auto-fill, minmax(var(--ik-tile-size), 1fr)); grid-auto-rows: var(--ik-tile-size); grid-auto-flow: dense; gap: 2px; padding: 4px; background: #fff; border: 2px solid var(--ik-border); }
+.ik-tumblr-scrapbook-gif-wall__t { position: relative; min-width: 0; display: grid; place-items: center; overflow: hidden; background: #ffd1e3; }
+.ik-tumblr-scrapbook-gif-wall__t[data-c="1"] { background: #d8e4ff; } .ik-tumblr-scrapbook-gif-wall__t[data-c="2"] { background: #e5f5d0; } .ik-tumblr-scrapbook-gif-wall__t[data-c="3"] { background: #fff0b8; } .ik-tumblr-scrapbook-gif-wall__t[data-c="4"] { background: #e6d6ff; }
+.ik-tumblr-scrapbook-gif-wall__t[data-c="5"] { background: #ffd9c2; } .ik-tumblr-scrapbook-gif-wall__t[data-c="6"] { background: #c9f0ec; } .ik-tumblr-scrapbook-gif-wall__t[data-c="7"] { background: #f6c6d6; } .ik-tumblr-scrapbook-gif-wall__t[data-c="8"] { background: #dcdcdc; } .ik-tumblr-scrapbook-gif-wall__t[data-c="9"] { background: #c8d0ff; }
+.ik-tumblr-scrapbook-gif-wall__t > svg { width: 82%; height: 82%; }
+.ik-tumblr-scrapbook-gif-wall__t--w2 { grid-column: span 2; } .ik-tumblr-scrapbook-gif-wall__t--w3 { grid-column: span 3; } .ik-tumblr-scrapbook-gif-wall__t--h2 { grid-row: span 2; }
+.ik-tumblr-scrapbook-gif-wall__t--w2.ik-tumblr-scrapbook-gif-wall__t--h2 > svg { width: 100%; height: 100%; }
+.ik-tumblr-scrapbook-gif-wall__t--w2.ik-tumblr-scrapbook-gif-wall__t--h2 { background: #211c28; }
+.ik-tumblr-scrapbook-gif-wall__t--pat1 { background: repeating-linear-gradient(45deg, #ffd1e3 0 5px, #fff 5px 10px); }
+.ik-tumblr-scrapbook-gif-wall__t--pat2 { background: radial-gradient(#6e8bff 2px, transparent 2.5px) 0 0 / 8px 8px, #e6edff; }
+.ik-tumblr-scrapbook-gif-wall__t--pat3 { background: conic-gradient(#fff3a8 25%, #ffe08a 0 50%, #fff3a8 0 75%, #ffe08a 0) 0 0 / 12px 12px; }
+.ik-tumblr-scrapbook-gif-wall__t--pat4 { background: repeating-linear-gradient(0deg, #211c28 0 2px, #7a2a5e 2px 5px); }
+.ik-tumblr-scrapbook-gif-wall__t--pat5 { background: radial-gradient(circle at 30% 30%, #fff 0 8%, transparent 9%), radial-gradient(circle at 70% 60%, #fff 0 6%, transparent 7%), #8a7bd8; }
+.ik-tumblr-scrapbook-gif-wall__t--pat6 { background: linear-gradient(135deg, #c9f0ec 25%, #fff 25% 50%, #c9f0ec 50% 75%, #fff 75%) 0 0 / 10px 10px; }
+.ik-tumblr-scrapbook-gif-wall__t--grad1 { background: linear-gradient(160deg, #ff9ac6, #ffe08a); } .ik-tumblr-scrapbook-gif-wall__t--grad2 { background: linear-gradient(160deg, #8ea8ff, #e6d6ff); }
+.ik-tumblr-scrapbook-gif-wall__t--grad3 { background: linear-gradient(160deg, #4fd1a5, #fff3a8); } .ik-tumblr-scrapbook-gif-wall__t--grad4 { background: linear-gradient(160deg, #211c28, #7a2a5e); }
+.ik-tumblr-scrapbook-gif-wall__t--word b { font: 700 11px var(--ik-font-body); color: #211c28; letter-spacing: .04em; }
+.ik-tumblr-scrapbook-gif-wall__t--label { background: #211c28; }
+.ik-tumblr-scrapbook-gif-wall__lab--diary, .ik-tumblr-scrapbook-gif-wall__lab--dreams, .ik-tumblr-scrapbook-gif-wall__lab--letters { display: grid; place-items: center; width: 100%; height: 100%; margin: 0; font: 700 13px var(--ik-font-body); text-decoration: none; letter-spacing: .1em; color: #211c28; }
+.ik-tumblr-scrapbook-gif-wall__lab--diary { background: #ffd1e3; } .ik-tumblr-scrapbook-gif-wall__lab--dreams { background: #e6d6ff; } .ik-tumblr-scrapbook-gif-wall__lab--letters { background: #fff0b8; }
+.ik-tumblr-scrapbook-gif-wall__t--spin > svg { animation: ik-tumblr-scrapbook-gif-wall-spin 5s steps(8) infinite; }
+.ik-tumblr-scrapbook-gif-wall__t--bob > svg { animation: ik-tumblr-scrapbook-gif-wall-bob 1.8s ease-in-out infinite; }
+.ik-tumblr-scrapbook-gif-wall__t--blink > svg { animation: ik-tumblr-scrapbook-gif-wall-blink 2.2s steps(1) infinite; }
+.ik-tumblr-scrapbook-gif-wall__t--hue > svg { animation: ik-tumblr-scrapbook-gif-wall-hue 6s linear infinite; }
+.ik-tumblr-scrapbook-gif-wall__t--sway > svg { animation: ik-tumblr-scrapbook-gif-wall-sway 2.6s ease-in-out infinite; }
+.ik-tumblr-scrapbook-gif-wall__s-rain { animation: ik-tumblr-scrapbook-gif-wall-rain 1.4s linear infinite; }
+.ik-tumblr-scrapbook-gif-wall__s-cloud { animation: ik-tumblr-scrapbook-gif-wall-drift 12s ease-in-out infinite alternate; }
+
+.ik-tumblr-scrapbook-gif-wall__footer { text-align: center; padding-top: 6px; border-top: 2px dotted var(--ik-border); }
+.ik-tumblr-scrapbook-gif-wall__buttons { justify-content: center; margin: 8px 0; }
+.ik-tumblr-scrapbook-gif-wall .ik-tumblr-scrapbook-gif-wall__updated { font-weight: 700; margin-bottom: 2px; }
+.ik-tumblr-scrapbook-gif-wall .ik-tumblr-scrapbook-gif-wall__chatline, .ik-tumblr-scrapbook-gif-wall .ik-tumblr-scrapbook-gif-wall__credits { margin-bottom: 2px; font-size: .82rem; color: var(--ik-muted); }
+
+@keyframes ik-tumblr-scrapbook-gif-wall-spin { to { transform: rotate(360deg); } }
+@keyframes ik-tumblr-scrapbook-gif-wall-bob { 0%, 100% { transform: translateY(0); } 50% { transform: translateY(-3px); } }
+@keyframes ik-tumblr-scrapbook-gif-wall-blink { 0%, 100% { opacity: 1; } 50% { opacity: .15; } }
+@keyframes ik-tumblr-scrapbook-gif-wall-hue { to { filter: hue-rotate(360deg); } }
+@keyframes ik-tumblr-scrapbook-gif-wall-sway { 0%, 100% { transform: rotate(-12deg); } 50% { transform: rotate(12deg); } }
+@keyframes ik-tumblr-scrapbook-gif-wall-eq { from { height: 12%; } to { height: 92%; } }
+@keyframes ik-tumblr-scrapbook-gif-wall-drift { to { transform: translateX(22px); } }
+@keyframes ik-tumblr-scrapbook-gif-wall-rain { to { transform: translate(-5px, 12px); } }
+
+@media (max-width: 480px) {
+  .ik-tumblr-scrapbook-gif-wall { padding: 8px 8px 20px; --ik-tile-size: 30px; }
+  .ik-tumblr-scrapbook-gif-wall__dir { grid-template-columns: 1fr; }
+  .ik-tumblr-scrapbook-gif-wall__art { height: 100px; }
+  .ik-tumblr-scrapbook-gif-wall__title { bottom: 34px; }
+}
+@media (prefers-reduced-motion: reduce) {
+  .ik-tumblr-scrapbook-gif-wall *, .ik-tumblr-scrapbook-gif-wall *::before, .ik-tumblr-scrapbook-gif-wall *::after { animation: none !important; transition: none !important; }
+}
+
+.ik-tumblr-scrapbook-gif-wall__buttons { display: flex; flex-wrap: wrap; gap: 6px; }
+.ik-tumblr-scrapbook-gif-wall__buttons > a { --bg: var(--ik-btn-a); --fg: var(--ik-btn-fg-on-dark); display: inline-flex; align-items: center; justify-content: center; gap: 4px;
+  width: 88px; height: 31px; overflow: hidden; padding: 0 3px; text-decoration: none; text-align: center; font: 700 9px/1.05 var(--ik-btn-font);
+  letter-spacing: .02em; color: var(--fg); background-color: var(--bg); border: 1px solid var(--ik-btn-edge);
+  box-shadow: inset 1px 1px 0 rgba(255,255,255,.45), inset -1px -1px 0 rgba(0,0,0,.35); transition: transform .12s; }
+.ik-tumblr-scrapbook-gif-wall__buttons > a svg { width: 16px; height: 16px; flex: none; }
+.ik-tumblr-scrapbook-gif-wall__buttons > a span { overflow: hidden; text-overflow: ellipsis; max-width: 100%; }
+.ik-tumblr-scrapbook-gif-wall__buttons > a:nth-child(6n+2) { --bg: var(--ik-btn-b); }
+.ik-tumblr-scrapbook-gif-wall__buttons > a:nth-child(6n+3) { --bg: var(--ik-btn-c); }
+.ik-tumblr-scrapbook-gif-wall__buttons > a:nth-child(6n+4) { --bg: var(--ik-btn-d); --fg: var(--ik-btn-fg-on-light); }
+.ik-tumblr-scrapbook-gif-wall__buttons > a:nth-child(6n+5) { --bg: var(--ik-btn-e); --fg: var(--ik-btn-fg-on-light); }
+.ik-tumblr-scrapbook-gif-wall__buttons > a:nth-child(6n) { --bg: var(--ik-btn-f); --fg: var(--ik-btn-fg-on-light); }
+.ik-tumblr-scrapbook-gif-wall__buttons > a:nth-child(2n) { background-image: repeating-linear-gradient(45deg, rgba(255,255,255,.14) 0 4px, transparent 4px 8px); }
+.ik-tumblr-scrapbook-gif-wall__buttons > a:nth-child(5n+3) { background-image: linear-gradient(rgba(255,255,255,.28), transparent 55%); }
+.ik-tumblr-scrapbook-gif-wall__buttons > a:nth-child(7n+2) { border-style: dashed; }
+.ik-tumblr-scrapbook-gif-wall__buttons > a:nth-child(9n+4) { flex-direction: column; gap: 1px; }
+.ik-tumblr-scrapbook-gif-wall__buttons > a:hover { transform: translateY(-2px); }
+.ik-tumblr-scrapbook-gif-wall__buttons > a:focus-visible { outline: 2px solid var(--ik-focus); outline-offset: 2px; }

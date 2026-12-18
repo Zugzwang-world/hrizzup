@@ -5,7 +5,7 @@ Three zine-style windows on a desk that you can drag around, with focus stacking
 A desk full of thick-bordered paper windows. Grab a title bar and move one; click or focus any window and it jumps to the front. Windows stay inside the desk, and a "Tidy desk" button puts everything back. Works with mouse, touch, pen and keyboard.
 
 ## Seen on
-Common indie-web pattern.
+Common indie-web pattern; no single source.
 
 ## Anatomy
 - `.ik-window-draggable` - root, tokens and `data-ik-step` (keyboard nudge in px)

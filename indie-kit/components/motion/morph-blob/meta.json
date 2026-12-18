@@ -1,0 +1,22 @@
+{
+  "id": "motion/morph-blob",
+  "name": "Morph blob",
+  "category": "motion",
+  "pattern": "morph-blob",
+  "summary": "A clip-path that slowly morphs any picture, heading or button between three blobby outlines.",
+  "tags": ["blob", "morph", "clip-path", "organic", "shape", "loop", "ambient"],
+  "aesthetics": ["zine", "maximalist", "handmade"],
+  "provenance": "common-pattern",
+  "sources": [],
+  "tokens": {
+    "--ik-duration": "time for the full tour of three outlines",
+    "--ik-delay": "extra start offset",
+    "--ik-ease": "easing between outlines",
+    "--ik-scale": "how much the blob swells and shrinks (1 for none)"
+  },
+  "slots": ["any element (its box is the blob's size)", "--ik-i set in markup so neighbouring blobs are out of step"],
+  "js": true,
+  "motion": "css",
+  "a11y": "The clip-path also clips focus outlines, so give blob links a visible hover and focus state of their own; the demo has a hold-still switch; with reduced motion the blob keeps its first outline.",
+  "seen_on": []
+}

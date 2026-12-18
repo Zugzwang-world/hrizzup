@@ -2,7 +2,7 @@
 Tabbed shelves of favourite movies, series, music, games grouped by platform and manga, each item a small drawn cover.
 
 ## What it is
-A "things I love" page organised by medium. Each tab opens a shelf of tiny covers standing on a wooden board; the games shelf is further split by platform. Covers are drawn in CSS gradients, with no image files.
+A "things I love" page organised by medium. Each tab opens a shelf of tiny covers standing on a wooden board; the games shelf is further split by platform, its three shorter shelves standing side by side. Covers are drawn in CSS gradients, with no image files.
 
 ## Seen on
 [xiokka.neocities.org](https://xiokka.neocities.org/): favourites lists of movies, series, music artists, games by platform and manga, each with a small image. Ours is an original rebuild of the idea, with our own art and invented titles.
@@ -11,7 +11,7 @@ A "things I love" page organised by medium. Each tab opens a shelf of tiny cover
 - `.ik-faves-platform-shelf` - root glass panel and tokens
 - `__head`, `__title`, `__sub` - heading
 - `__tabs` and `__tab` - tab buttons; `__shelf` holds `__panel` per tab
-- `__plat` - platform heading; `__row` - one wooden shelf; `__item` with `__cover`, `__t`, `__s`
+- `__groups` - side-by-side platform shelves in the games tab, each a `__group` with smaller covers; `__plat` - platform heading; `__row` - one wooden shelf; `__item` with `__cover`, `__t`, `__s`
 - cover modifiers `--c1`..`--c8` (colours) and `--circle`, `--tri`, `--stripe`, `--dots`, `--sun`, `--diamond` (emblems)
 - `__foot` - status line
 

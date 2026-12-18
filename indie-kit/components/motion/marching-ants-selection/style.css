@@ -1,0 +1,140 @@
+/* Demo backdrop: a teal desktop with a grey 90s paint window. */
+.ik-demo { margin: 0; }
+.ik-demo__stage {
+  min-height: 100vh;
+  box-sizing: border-box;
+  display: grid;
+  place-items: center;
+  padding: clamp(8px, 3vw, 28px);
+  background: #2f8c8c;
+  font-family: "MS Sans Serif", Tahoma, Geneva, Verdana, sans-serif;
+  color: #000;
+}
+.ik-demo__win {
+  width: min(100%, 860px);
+  box-sizing: border-box;
+  background: #c0c0c0;
+  border: 2px solid;
+  border-color: #fff #404040 #404040 #fff;
+  box-shadow: 1px 1px 0 #000, 6px 6px 0 rgba(0, 0, 0, 0.35);
+  padding: 3px;
+}
+.ik-demo__titlebar { display: flex; align-items: center; gap: 2px; padding: 3px 4px; background: linear-gradient(90deg, #000080, #1084d0); color: #fff; font-weight: 700; font-size: 13px; }
+.ik-demo__tt { flex: 1; overflow: hidden; text-overflow: ellipsis; white-space: nowrap; }
+.ik-demo__tb { width: 16px; height: 14px; display: grid; place-items: center; background: #c0c0c0; color: #000; border: 1px solid; border-color: #fff #404040 #404040 #fff; font-size: 11px; line-height: 1; }
+.ik-demo__menu { display: flex; align-items: center; gap: 14px; padding: 3px 6px; font-size: 13px; flex-wrap: wrap; }
+.ik-demo__btn {
+  margin-left: auto;
+  font: 13px "MS Sans Serif", Tahoma, Geneva, Verdana, sans-serif;
+  padding: 3px 10px;
+  background: #c0c0c0;
+  color: #000;
+  border: 2px solid;
+  border-color: #fff #404040 #404040 #fff;
+  cursor: pointer;
+}
+.ik-demo__btn[aria-pressed="true"] { border-color: #404040 #fff #fff #404040; background: #d8d8d8; }
+.ik-demo__btn:focus-visible { outline: 1px dotted #000; outline-offset: -5px; }
+.ik-demo__body { display: flex; gap: 4px; padding: 4px; }
+.ik-demo__tools { display: grid; grid-template-columns: repeat(2, 26px); grid-auto-rows: 26px; gap: 2px; align-content: start; padding: 3px; }
+.ik-demo__tool { display: grid; place-items: center; font-size: 15px; border: 2px solid; border-color: #fff #404040 #404040 #fff; background: #c0c0c0; }
+.ik-demo__tool--on { border-color: #404040 #fff #fff #404040; background: repeating-conic-gradient(#c0c0c0 0 25%, #fff 0 50%) 0 0 / 2px 2px; }
+.ik-demo__canvas {
+  position: relative;
+  flex: 1;
+  min-width: 0;
+  min-height: 430px;
+  box-sizing: border-box;
+  padding: 34px 20px 20px;
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(min(100%, 220px), 1fr));
+  align-content: start;
+  align-items: center;
+  justify-items: center;
+  gap: 38px 20px;
+  background: #fff;
+  border: 2px solid;
+  border-color: #404040 #fff #fff #404040;
+}
+.ik-demo__label { position: absolute; margin: 0; left: 8px; top: 8px; font-size: 12px; color: #555; }
+.ik-demo__pic { grid-column: 1 / -1; line-height: 0; padding: 0; }
+.ik-demo__pic svg { max-width: 100%; height: auto; }
+.ik-demo__head { margin: 0; padding: 6px 10px; font: 700 clamp(24px, 5vw, 34px)/1.1 "Times New Roman", Times, serif; color: #000080; }
+.ik-demo__ok {
+  padding: 8px 20px;
+  background: #c0c0c0;
+  color: #000;
+  border: 2px solid;
+  border-color: #fff #404040 #404040 #fff;
+  font-size: 15px;
+  text-decoration: none;
+}
+.ik-demo__status { display: flex; justify-content: space-between; gap: 8px; flex-wrap: wrap; padding: 3px 6px; font-size: 12px; border-top: 1px solid #808080; margin-top: 2px; }
+
+/* Component */
+@property --ik-o {
+  syntax: "<length>";
+  inherits: false;
+  initial-value: 0px;
+}
+.ik-marching-ants-selection {
+  --ik-duration: 0.7s;
+  --ik-delay: 0s;
+  --ik-ease: linear;
+  --ik-dash: 4px;
+  --ik-width: 1px;
+  --ik-gap: 4px;
+  --ik-color-a: #000;
+  --ik-color-b: #fff;
+  --ik-o: 0px;
+  position: relative;
+  display: inline-block;
+  max-width: 100%;
+  box-sizing: border-box;
+}
+.ik-marching-ants-selection--slow { --ik-duration: 1.6s; }
+.ik-marching-ants-selection::after {
+  content: "";
+  position: absolute;
+  inset: calc(var(--ik-gap) * -1);
+  pointer-events: none;
+  background-image:
+    repeating-linear-gradient(90deg, var(--ik-color-a) 0 var(--ik-dash), var(--ik-color-b) var(--ik-dash) calc(var(--ik-dash) * 2)),
+    repeating-linear-gradient(90deg, var(--ik-color-a) 0 var(--ik-dash), var(--ik-color-b) var(--ik-dash) calc(var(--ik-dash) * 2)),
+    repeating-linear-gradient(0deg, var(--ik-color-a) 0 var(--ik-dash), var(--ik-color-b) var(--ik-dash) calc(var(--ik-dash) * 2)),
+    repeating-linear-gradient(0deg, var(--ik-color-a) 0 var(--ik-dash), var(--ik-color-b) var(--ik-dash) calc(var(--ik-dash) * 2));
+  background-repeat: repeat-x, repeat-x, repeat-y, repeat-y;
+  background-size: 100% var(--ik-width), 100% var(--ik-width), var(--ik-width) 100%, var(--ik-width) 100%;
+  background-position:
+    var(--ik-o) 0,
+    calc(var(--ik-o) * -1) 100%,
+    0 calc(var(--ik-o) * -1),
+    100% var(--ik-o);
+  animation: ik-marching-ants-selection-march var(--ik-duration) var(--ik-ease) var(--ik-delay) infinite;
+}
+.ik-marching-ants-selection[data-ik-paused]::after { animation-play-state: paused; }
+.ik-marching-ants-selection:focus-visible { outline: none; }
+.ik-marching-ants-selection:focus-visible::after { --ik-width: 2px; }
+
+/* Eight resize handles, drawn with gradients on the element itself. */
+.ik-marching-ants-selection--handles { --ik-handle: 7px; }
+.ik-marching-ants-selection--handles::before {
+  content: "";
+  position: absolute;
+  inset: calc(var(--ik-gap) * -1 - 3px);
+  pointer-events: none;
+  background-image:
+    linear-gradient(#000080, #000080), linear-gradient(#000080, #000080), linear-gradient(#000080, #000080), linear-gradient(#000080, #000080),
+    linear-gradient(#000080, #000080), linear-gradient(#000080, #000080), linear-gradient(#000080, #000080), linear-gradient(#000080, #000080);
+  background-repeat: no-repeat;
+  background-size: var(--ik-handle) var(--ik-handle);
+  background-position: 0 0, 50% 0, 100% 0, 0 50%, 100% 50%, 0 100%, 50% 100%, 100% 100%;
+}
+
+@keyframes ik-marching-ants-selection-march {
+  to { --ik-o: calc(var(--ik-dash) * 2); }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .ik-marching-ants-selection::after { animation: none; }
+}

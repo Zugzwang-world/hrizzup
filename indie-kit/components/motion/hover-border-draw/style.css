@@ -1,0 +1,112 @@
+/* Demo backdrop: blueprint paper. */
+.ik-demo { margin: 0; }
+.ik-demo__stage {
+  min-height: 100vh;
+  box-sizing: border-box;
+  display: grid;
+  place-items: center;
+  padding: clamp(10px, 3vw, 28px);
+  background-color: #0f2a52;
+  background-image:
+    linear-gradient(rgba(180, 220, 255, 0.16) 1px, transparent 1px),
+    linear-gradient(90deg, rgba(180, 220, 255, 0.16) 1px, transparent 1px),
+    linear-gradient(rgba(180, 220, 255, 0.07) 1px, transparent 1px),
+    linear-gradient(90deg, rgba(180, 220, 255, 0.07) 1px, transparent 1px);
+  background-size: 80px 80px, 80px 80px, 16px 16px, 16px 16px;
+  font-family: "Courier New", Courier, monospace;
+  color: #dff1ff;
+}
+.ik-demo__sheet { width: min(100%, 860px); box-sizing: border-box; padding: clamp(12px, 3vw, 24px); border: 2px solid #dff1ff; background: rgba(15, 42, 82, 0.8); }
+.ik-demo__head { display: flex; flex-wrap: wrap; align-items: flex-end; justify-content: space-between; gap: 12px; }
+.ik-demo__kicker { margin: 0; font-size: 12px; letter-spacing: 0.12em; color: #9fd0ff; }
+.ik-demo__title { margin: 2px 0 0; font: 700 clamp(24px, 5vw, 40px)/1.1 "Courier New", Courier, monospace; text-transform: uppercase; letter-spacing: 0.04em; }
+.ik-demo__note { margin: 10px 0 0; font-size: clamp(13px, 2.2vw, 15px); }
+.ik-demo__btn {
+  font: 700 13px "Courier New", Courier, monospace;
+  padding: 8px 12px;
+  background: transparent;
+  color: #dff1ff;
+  border: 1px solid #dff1ff;
+  cursor: pointer;
+}
+.ik-demo__btn[aria-pressed="true"] { background: #dff1ff; color: #0f2a52; }
+.ik-demo__btn:focus-visible { outline: 2px dashed #ffc94a; outline-offset: 3px; }
+.ik-demo__grid {
+  margin-top: 18px;
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(min(100%, 170px), 1fr));
+  gap: 14px;
+}
+.ik-demo__cell {
+  margin: 0;
+  min-height: 230px;
+  box-sizing: border-box;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  justify-content: center;
+  gap: 22px;
+  padding: 12px;
+  border: 1px dashed rgba(223, 241, 255, 0.4);
+}
+.ik-demo__cell figcaption { font-size: 12px; color: #9fd0ff; }
+.ik-demo__box, .ik-demo__head2, .ik-demo__cta, .ik-demo__pic { border: 1px solid rgba(223, 241, 255, 0.28); }
+.ik-demo__box { padding: 14px 16px; max-width: 150px; font-size: 13px; line-height: 1.4; }
+.ik-demo__box b { display: block; font-size: 17px; margin-bottom: 4px; }
+.ik-demo__head2 { margin: 0; padding: 6px 12px; font: 700 clamp(22px, 4vw, 28px)/1.1 "Courier New", Courier, monospace; color: #ffc94a; letter-spacing: 0.08em; text-transform: uppercase; }
+.ik-demo__cta { padding: 12px 16px; color: #ffd0e8; font: 700 15px "Courier New", Courier, monospace; text-decoration: none; }
+.ik-demo__pic { padding: 8px; line-height: 0; }
+
+/* Component */
+@property --ik-p {
+  syntax: "<number>";
+  inherits: false;
+  initial-value: 0;
+}
+.ik-hover-border-draw {
+  --ik-duration: 0.7s;
+  --ik-delay: 0s;
+  --ik-ease: linear;
+  --ik-color: #dff1ff;
+  --ik-width: 3px;
+  --ik-gap: 2px;
+  --ik-p: 0;
+  display: inline-block;
+  position: relative;
+  max-width: 100%;
+  box-sizing: border-box;
+  cursor: pointer;
+  transition: --ik-p var(--ik-duration) var(--ik-ease) var(--ik-delay);
+}
+.ik-hover-border-draw--amber { --ik-color: #ffc94a; }
+.ik-hover-border-draw--pink { --ik-color: #ff7ac0; }
+.ik-hover-border-draw::after {
+  content: "";
+  position: absolute;
+  inset: calc(var(--ik-gap) * -1);
+  pointer-events: none;
+  background-repeat: no-repeat;
+  background-image:
+    linear-gradient(var(--ik-color), var(--ik-color)),
+    linear-gradient(var(--ik-color), var(--ik-color)),
+    linear-gradient(var(--ik-color), var(--ik-color)),
+    linear-gradient(var(--ik-color), var(--ik-color));
+  background-position: 0 0, 100% 0, 100% 100%, 0 100%;
+  background-size:
+    calc(clamp(0, var(--ik-p), 1) * 100%) var(--ik-width),
+    var(--ik-width) calc(clamp(0, var(--ik-p) - 1, 1) * 100%),
+    calc(clamp(0, var(--ik-p) - 2, 1) * 100%) var(--ik-width),
+    var(--ik-width) calc(clamp(0, var(--ik-p) - 3, 1) * 100%);
+}
+.ik-hover-border-draw:hover,
+.ik-hover-border-draw:focus-visible,
+.ik-hover-border-draw[data-ik-on] { --ik-p: 4; }
+.ik-hover-border-draw:focus-visible { outline: none; }
+
+@media (prefers-reduced-motion: reduce) {
+  .ik-hover-border-draw { transition: none; }
+  .ik-hover-border-draw::after { opacity: 0; transition: opacity 0.2s linear; }
+  .ik-hover-border-draw:hover::after,
+  .ik-hover-border-draw:focus-visible::after,
+  .ik-hover-border-draw[data-ik-on]::after { opacity: 1; }
+}

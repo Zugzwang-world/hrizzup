@@ -1,0 +1,22 @@
+{
+  "id": "motion/rubber-band",
+  "name": "Rubber band",
+  "category": "motion",
+  "pattern": "rubber-band",
+  "summary": "A stretch-and-snap elastic motion for any element: wide and flat, tall and thin, then smaller overshoots until it settles home.",
+  "tags": ["rubber", "elastic", "stretch", "snap", "hover", "playful"],
+  "aesthetics": ["handmade", "zine", "kawaii"],
+  "provenance": "common-pattern",
+  "sources": [],
+  "tokens": {
+    "--ik-duration": "length of the whole stretch and settle",
+    "--ik-delay": "wait before it plays",
+    "--ik-ease": "easing curve",
+    "--ik-scale": "how far it stretches at the first pull"
+  },
+  "slots": ["any element, or a heading split into one span per letter with --ik-i set on each"],
+  "js": true,
+  "motion": "css",
+  "a11y": "Plays once per hover or focus and ends at rest; the demo script only drives Replay; split headings keep their text in an aria-label; with reduced motion it becomes a short fade.",
+  "seen_on": []
+}

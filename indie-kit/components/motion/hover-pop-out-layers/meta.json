@@ -1,0 +1,24 @@
+{
+  "id": "motion/hover-pop-out-layers",
+  "name": "Hover pop-out layers",
+  "category": "motion",
+  "pattern": "hover-pop-out-layers",
+  "summary": "A layered card whose background drifts back and whose front figure lifts out past the card edge on hover, with a deepening shadow.",
+  "tags": ["hover", "parallax", "layers", "card", "depth", "diorama"],
+  "aesthetics": ["handmade", "cottagecore", "space"],
+  "provenance": "common-pattern",
+  "sources": [],
+  "tokens": {
+    "--ik-duration": "how long the pop takes",
+    "--ik-delay": "wait before the pop starts",
+    "--ik-ease": "easing curve (the default overshoots a little)",
+    "--ik-distance": "parallax step between layers",
+    "--ik-scale": "how much the front figure grows as it pops",
+    "--ik-radius": "corner radius of the card frame"
+  },
+  "slots": ["background layer (--ik-i: 0)", "middle layers (--ik-i: 1, 2)", "front layer outside the frame (--ik-i: 3)", "caption"],
+  "js": true,
+  "motion": "css",
+  "a11y": "Also fires on keyboard focus-visible; each card carries a text description via aria-label; with reduced motion the layers stay put.",
+  "seen_on": []
+}

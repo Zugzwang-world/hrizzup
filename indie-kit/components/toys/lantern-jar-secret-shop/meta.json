@@ -1,0 +1,31 @@
+{
+  "id": "toys/lantern-jar-secret-shop",
+  "name": "Lantern jar secret shop",
+  "category": "toys",
+  "pattern": "clicker-idle",
+  "summary": "Catch drifting fireflies into a jar, then spend the glow in a five-card secret shop: moth helpers, spawn rate, multiplier, lure and a prestige rekindle.",
+  "tags": ["clicker", "idle", "shop", "upgrades", "prestige", "fireflies"],
+  "aesthetics": ["cottagecore", "handmade", "nature"],
+  "provenance": "observed",
+  "sources": [
+    { "site": "ichomancer.com", "url": "https://ichomancer.com/", "note": "A 'Secret Shop' offers five upgrade cards (auto-collect, spawn rate, multiplier, lure, prestige) each with a purchase button." }
+  ],
+  "tokens": {
+    "--ik-night-top": "sky colour at the top of the meadow",
+    "--ik-night-low": "sky colour near the horizon",
+    "--ik-glow": "firefly and jar glow",
+    "--ik-glow-gold": "lantern and golden fly colour",
+    "--ik-wood": "frame wood colour",
+    "--ik-wood-light": "frame highlight",
+    "--ik-paper": "shop paper colour",
+    "--ik-ink": "shop text colour",
+    "--ik-accent": "buy button colour",
+    "--ik-font": "body font",
+    "--ik-mono": "numbers and button font"
+  },
+  "slots": ["upgrade names and blurbs", "base costs (BASE in script.js)", "max fireflies (data-ik-max)"],
+  "js": true,
+  "motion": "js",
+  "a11y": "The net button is the keyboard route to catching; buy buttons are real buttons that disable when unaffordable; events speak through a live line; reduced motion keeps fireflies still.",
+  "seen_on": []
+}

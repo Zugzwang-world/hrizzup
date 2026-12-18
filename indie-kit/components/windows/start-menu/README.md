@@ -5,7 +5,7 @@ A pastel start menu with nested entries, opened from a taskbar button, fully usa
 A tiny fake desktop at sunset with a Start button. The menu has a vertical banner on its side and nested submenus (Programs, then Games and Accessories; Documents; Settings), plus Find, Run and a "Shut down" that turns the screen off with a joke. Great as site navigation dressed up as an operating system.
 
 ## Seen on
-Common indie-web pattern.
+Common indie-web pattern; no single source.
 
 ## Anatomy
 - `.ik-start-menu` - root, tokens

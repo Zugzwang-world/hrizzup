@@ -1,0 +1,31 @@
+{
+  "id": "decorations/anniversary-star-banner",
+  "name": "Anniversary star banner",
+  "category": "decorations",
+  "pattern": "blinkies-150x20-set",
+  "summary": "A pink celebration banner: two rows of flickering star tiles around a big 'celebrating N years' caption, with a button that adds another year and more stars.",
+  "tags": ["anniversary", "stars", "banner", "flicker", "celebration", "pink"],
+  "aesthetics": ["kawaii", "y2k", "handmade", "web1"],
+  "provenance": "observed",
+  "sources": [
+    { "site": "anlucas.neocities.org", "url": "https://anlucas.neocities.org/", "note": "A pink banner holds two rows of flickering star animations around a 'celebrating 10 years' caption." }
+  ],
+  "tokens": {
+    "--ik-bg": "banner pink",
+    "--ik-bg-dark": "bevel shadow edge",
+    "--ik-cell": "star tile and button background",
+    "--ik-star-a": "star colour, first flicker step",
+    "--ik-star-b": "star colour, second flicker step",
+    "--ik-star-c": "star colour, third flicker step",
+    "--ik-caption": "caption colour",
+    "--ik-caption-shadow": "caption outline shadow",
+    "--ik-font": "caption font",
+    "--ik-star-size": "size of each star tile",
+    "--ik-flicker": "base flicker cycle time"
+  },
+  "slots": ["kicker and sub line", "years (data-ik-years)", "stars per year per row (data-ik-per-year)", "caption wording"],
+  "js": true,
+  "motion": "css",
+  "a11y": "The star rows are hidden from screen readers and the caption is a normal heading; flicker cycles are over 1 second and stop under reduced motion.",
+  "seen_on": []
+}

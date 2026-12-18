@@ -1,0 +1,64 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Music gate (enter splash) - indie-kit</title>
+<link rel="stylesheet" href="style.css">
+</head>
+<body class="ik-demo">
+<main class="ik-demo__stage">
+<!-- ik:start -->
+<div class="ik-music-gate-enter-splash" data-ik-volume="0.6">
+  <div class="ik-music-gate-enter-splash__site" id="ik-gate-site" inert>
+    <header class="ik-music-gate-enter-splash__masthead">
+      <p class="ik-music-gate-enter-splash__kicker">est. in a damp cellar, 2004</p>
+      <h1 class="ik-music-gate-enter-splash__title">The Tinker's Cabinet</h1>
+      <nav class="ik-music-gate-enter-splash__nav" aria-label="Site">
+        <a href="#" aria-current="page">Front hall</a>
+        <a href="#">Specimens</a>
+        <a href="#">Recipes</a>
+        <a href="#">Guestbook</a>
+      </nav>
+    </header>
+    <div class="ik-music-gate-enter-splash__body">
+      <section class="ik-music-gate-enter-splash__card">
+        <h2>Welcome, wanderer</h2>
+        <p>Mind the jars on the left. Everything on this site was bottled, labelled and photographed by hand over many rainy weekends. New this week: a field guide to twelve kinds of lichen that glow faintly if you squint.</p>
+      </section>
+      <section class="ik-music-gate-enter-splash__card">
+        <h2>Latest labels</h2>
+        <ul>
+          <li>Jar 41 - moss in moonwater (steeping)</li>
+          <li>Jar 42 - a single sleepy bee</li>
+          <li>Jar 43 - nothing yet, but it hums</li>
+        </ul>
+      </section>
+      <div class="ik-music-gate-enter-splash__mini">
+        <button type="button" class="ik-music-gate-enter-splash__toggle" aria-pressed="false" data-ik-role="toggle">
+          <span class="ik-music-gate-enter-splash__note" aria-hidden="true">&#9834;</span>
+          <span data-ik-role="toggle-text">Music off</span>
+        </button>
+        <button type="button" class="ik-music-gate-enter-splash__again" data-ik-role="again">Back to the gate</button>
+      </div>
+    </div>
+  </div>
+
+  <div class="ik-music-gate-enter-splash__gate" role="dialog" aria-modal="true" aria-labelledby="ik-gate-q" data-ik-role="gate">
+    <div class="ik-music-gate-enter-splash__frame">
+      <p class="ik-music-gate-enter-splash__sigil" aria-hidden="true">&#10022;</p>
+      <p class="ik-music-gate-enter-splash__pre">a small courtesy before you enter</p>
+      <h2 class="ik-music-gate-enter-splash__question" id="ik-gate-q">Start with music playing?</h2>
+      <p class="ik-music-gate-enter-splash__hint">Soft cellar-organ tune, loops quietly. You can stop it any time from the corner.</p>
+      <div class="ik-music-gate-enter-splash__choices">
+        <button type="button" class="ik-music-gate-enter-splash__enter" data-ik-role="yes">ENTER <span aria-hidden="true">&#9834;</span><span class="ik-music-gate-enter-splash__sub">with music</span></button>
+        <button type="button" class="ik-music-gate-enter-splash__enter ik-music-gate-enter-splash__enter--quiet" data-ik-role="no">ENTER <span aria-hidden="true">&#8856;</span><span class="ik-music-gate-enter-splash__sub">in silence</span></button>
+      </div>
+    </div>
+  </div>
+</div>
+<!-- ik:end -->
+</main>
+<script src="script.js"></script>
+</body>
+</html>

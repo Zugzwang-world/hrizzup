@@ -1,0 +1,104 @@
+{
+ "site": "dimden.neocities.org",
+ "url": "https://dimden.neocities.org",
+ "title": "dimden's hotel",
+ "fetched": [
+  "https://dimden.neocities.org/"
+ ],
+ "summary": "Developer's hotel-themed personal site full of projects, blog list and 88x31 buttons. Dense, moonlit and playful.",
+ "aesthetics": [
+  "hotel",
+  "space"
+ ],
+ "palette": [],
+ "fonts": [],
+ "layout": "Single long page: header lettering with moon art, about, blog, buttons, projects, status table, chat, star-menu navigation, music, webrings, footer.",
+ "elements": [
+  {
+   "pattern": "status-mood-widget",
+   "category": "social",
+   "where": "https://dimden.neocities.org/",
+   "desc": "Systems status: OK table listing each service with OK marks.",
+   "standout": true
+  },
+  {
+   "pattern": "chatbox-shoutbox",
+   "category": "social",
+   "where": "https://dimden.neocities.org/",
+   "desc": "Chat widget titled in Japanese hotel wording with Send button, script-driven.",
+   "standout": false
+  },
+  {
+   "pattern": "bgm-toggle-corner",
+   "category": "audio",
+   "where": "https://dimden.neocities.org/",
+   "desc": "Mute control in bottom bar; music line shows checking then song and artist.",
+   "standout": false
+  },
+  {
+   "pattern": "button-wall-88x31",
+   "category": "social",
+   "where": "https://dimden.neocities.org/",
+   "desc": "Large wall of 88x31 cool-site buttons.",
+   "standout": false
+  },
+  {
+   "pattern": "webring-nav-bar",
+   "category": "social",
+   "where": "https://dimden.neocities.org/",
+   "desc": "Hotline Webring previous and next links.",
+   "standout": false
+  },
+  {
+   "pattern": "hit-counter-led",
+   "category": "social",
+   "where": "https://dimden.neocities.org/",
+   "desc": "Hit counter image.",
+   "standout": false
+  },
+  {
+   "pattern": "blog-post-list",
+   "category": "content",
+   "where": "https://dimden.neocities.org/",
+   "desc": "Ten dated posts with titles.",
+   "standout": false
+  },
+  {
+   "pattern": "sidebar-link-boxes",
+   "category": "navigation",
+   "where": "https://dimden.neocities.org/",
+   "desc": "Navigation titled Stars with a warp-star image and links.",
+   "standout": true
+  },
+  {
+   "pattern": "interactions-hide-cursor",
+   "category": "interactions",
+   "where": "https://dimden.neocities.org/",
+   "desc": "Option to hide custom cursor.",
+   "standout": false
+  },
+  {
+   "pattern": "new:skip-link-navigation",
+   "category": "navigation",
+   "where": "https://dimden.neocities.org/",
+   "desc": "Skip to MENU link at top for accessibility.",
+   "standout": false
+  },
+  {
+   "pattern": "link-back-button-code",
+   "category": "social",
+   "where": "https://dimden.neocities.org/",
+   "desc": "Hotlink prompt with 88x31 button.",
+   "standout": false
+  },
+  {
+   "pattern": "new:project-showcase-list",
+   "category": "content",
+   "where": "https://dimden.neocities.org/",
+   "desc": "Projects with descriptions plus row of smaller project links.",
+   "standout": false
+  }
+ ],
+ "third_party": [],
+ "notable": "A live services status table and a moon-themed star menu."
+}

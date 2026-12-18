@@ -1,0 +1,33 @@
+{
+ "site": "doqmeat.neocities.org",
+ "url": "https://doqmeat.neocities.org",
+ "title": "des' digital journal",
+ "fetched": [
+  "https://doqmeat.neocities.org/"
+ ],
+ "summary": "Redirect notice page after moving host; two cat gifs frame a message. Tiny and cute.",
+ "aesthetics": [
+  "cute"
+ ],
+ "palette": [],
+ "fonts": [],
+ "layout": "Cat gif, message, second cat gif.",
+ "elements": [
+  {
+   "pattern": "new:countdown-redirect-notice",
+   "category": "layouts",
+   "where": "https://doqmeat.neocities.org/",
+   "desc": "Moved hosts message counting down from 10 before redirecting to new domain, with link.",
+   "standout": true
+  },
+  {
+   "pattern": "sprite-animation-viewer",
+   "category": "media",
+   "where": "https://doqmeat.neocities.org/",
+   "desc": "Two cat gifs bracketing the message.",
+   "standout": false
+  }
+ ],
+ "third_party": [],
+ "notable": "Friendly moved-hosts page with cats and countdown."
+}
