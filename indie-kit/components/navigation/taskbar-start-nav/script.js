@@ -19,6 +19,8 @@
     };
 
     start.addEventListener('click', () => setMenu(menu.hidden, true));
+    // data-ik-open="true" shows the menu on load (without moving focus), so a demo opens mid-click.
+    if (root.dataset.ikOpen === 'true') setMenu(true, false);
 
     items.forEach((it, i) => {
       it.addEventListener('click', (e) => {

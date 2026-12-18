@@ -4,8 +4,19 @@
   "category": "audio",
   "pattern": "now-playing-card",
   "summary": "A vaporwave listening-to card with CSS sunset art, a live equaliser, play, like and skip.",
-  "tags": ["now-playing", "listening", "card", "equalizer", "widget", "music"],
-  "aesthetics": ["vaporwave", "y2k", "dreamcore"],
+  "tags": [
+    "now-playing",
+    "listening",
+    "card",
+    "equalizer",
+    "widget",
+    "music"
+  ],
+  "aesthetics": [
+    "vaporwave",
+    "y2k",
+    "dreamcore"
+  ],
   "provenance": "common-pattern",
   "sources": [],
   "tokens": {
@@ -16,7 +27,8 @@
     "--ik-mint": "playing accent",
     "--ik-violet": "title bar and lines",
     "--ik-cream": "titles and borders",
-    "--ik-card": "card background"
+    "--ik-card": "card background",
+    "--ik-size": "overall scale (base font size; everything is sized in em)"
   },
   "slots": [
     "caption",

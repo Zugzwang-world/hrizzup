@@ -27,7 +27,7 @@ Common indie-web pattern; no single source.
 Slots: menu entries (change `href` and drop the `data-*` attributes for real navigation), window content, desktop icons.
 
 ## Behaviour
-Start toggles the menu; Up/Down move through items; Esc or a click elsewhere closes it; picking a page fills the window and the taskbar button. The clock updates every 30 seconds and when the tab returns. Nothing is stored; nothing animates.
+Start toggles the menu; Up/Down move through items; Esc or a click elsewhere closes it; picking a page fills the window and the taskbar button. The clock updates every 30 seconds and when the tab returns. Nothing is stored; nothing animates. Set `data-ik-open="true"` on the root to show the menu already open on load (the demo does, so its screenshot shows the menu); focus is not moved.
 
 ## Accessibility
 Start is a button with `aria-expanded` and `aria-controls`; items are real links, so with real hrefs they navigate normally. The window is a polite live region and decorative icons are hidden from assistive tech. Focus rings are dotted and visible.

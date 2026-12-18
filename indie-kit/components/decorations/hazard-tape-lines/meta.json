@@ -1,0 +1,31 @@
+{
+  "id": "decorations/hazard-tape-lines",
+  "name": "Hazard tape lines",
+  "category": "decorations",
+  "pattern": "under-construction-banner",
+  "summary": "Three slanted caution-tape banners with radioactive, crime-scene and biohazard wording that scroll across an under-construction card.",
+  "tags": ["construction", "caution", "tape", "banner", "marquee", "hazard"],
+  "aesthetics": ["web1", "90s", "maximalist", "handmade"],
+  "provenance": "observed",
+  "sources": [
+    { "site": "underwhite.neocities.org", "url": "https://underwhite.neocities.org/", "note": "Caution-tape style banner lines worded as radioactive and crime-scene warnings." }
+  ],
+  "tokens": {
+    "--ik-font": "banner and heading font",
+    "--ik-body-font": "card text font",
+    "--ik-yellow": "classic tape yellow",
+    "--ik-black": "stripe and text black",
+    "--ik-scene-bg": "crime-scene tape colour",
+    "--ik-glow": "radioactive tape colour",
+    "--ik-bio": "biohazard tape colour",
+    "--ik-card-bg": "card paper colour",
+    "--ik-card-ink": "card text colour",
+    "--ik-speed": "time for one scroll loop",
+    "--ik-tape-height": "tape thickness"
+  },
+  "slots": ["each tape's wording", "card title and text", "progress percentage"],
+  "js": true,
+  "motion": "css",
+  "a11y": "Scrolling tapes are decorative and hidden from screen readers; a Pause button stops them; with reduced motion they start still.",
+  "seen_on": []
+}

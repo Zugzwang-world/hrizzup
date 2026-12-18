@@ -1,0 +1,53 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Post list with edit notes - indie-kit</title>
+<link rel="stylesheet" href="style.css">
+</head>
+<body class="ik-demo">
+<main class="ik-demo__stage">
+<!-- ik:start -->
+<section class="ik-edit-note-post-list" aria-labelledby="ik-enpl-title">
+  <header class="ik-edit-note-post-list__head">
+    <h2 class="ik-edit-note-post-list__title" id="ik-enpl-title">notes from the synth shelf</h2>
+    <label class="ik-edit-note-post-list__toggle">
+      <input type="checkbox" class="ik-edit-note-post-list__edits-switch" checked>
+      show edit notes
+    </label>
+  </header>
+  <ol class="ik-edit-note-post-list__list">
+    <li class="ik-edit-note-post-list__post">
+      <time class="ik-edit-note-post-list__date" datetime="2026-12-09">2026.12.09</time>
+      <div class="ik-edit-note-post-list__body">
+        <h3 class="ik-edit-note-post-list__headline"><a href="#">i finally labelled the patch bay</a></h3>
+        <p class="ik-edit-note-post-list__text">masking tape and a green marker. it took an evening and now i know what the grey cable does. it does nothing. it has never done anything.</p>
+        <p class="ik-edit-note-post-list__edit"><span class="ik-edit-note-post-list__edit-date">edit 2026.12.10</span> the grey cable does something. it was the clock. sorry grey cable.</p>
+        <button type="button" class="ik-edit-note-post-list__add">+ add an edit</button>
+      </div>
+    </li>
+    <li class="ik-edit-note-post-list__post">
+      <time class="ik-edit-note-post-list__date" datetime="2026-11-28">2026.11.28</time>
+      <div class="ik-edit-note-post-list__body">
+        <h3 class="ik-edit-note-post-list__headline"><a href="#">three chords is a lot of chords</a></h3>
+        <p class="ik-edit-note-post-list__text">wrote a whole song on two. the third one showed up uninvited and now it will not leave. recording on sunday if the cat allows it.</p>
+        <button type="button" class="ik-edit-note-post-list__add">+ add an edit</button>
+      </div>
+    </li>
+    <li class="ik-edit-note-post-list__post">
+      <time class="ik-edit-note-post-list__date" datetime="2026-11-14">2026.11.14</time>
+      <div class="ik-edit-note-post-list__body">
+        <h3 class="ik-edit-note-post-list__headline"><a href="#">a tiny review of a tiny sequencer</a></h3>
+        <p class="ik-edit-note-post-list__text">eight steps, one knob, zero manual. i love it like a pebble you found. will it replace my big rig? no. will it live in my coat pocket? yes.</p>
+        <p class="ik-edit-note-post-list__edit"><span class="ik-edit-note-post-list__edit-date">edit 2026.11.15</span> the battery door fell off in the coat pocket.</p>
+        <button type="button" class="ik-edit-note-post-list__add">+ add an edit</button>
+      </div>
+    </li>
+  </ol>
+</section>
+<!-- ik:end -->
+</main>
+<script src="script.js"></script>
+</body>
+</html>

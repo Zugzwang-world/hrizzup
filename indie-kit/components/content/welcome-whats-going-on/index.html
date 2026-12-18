@@ -1,0 +1,40 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Welcome card with questions - indie-kit</title>
+<link rel="stylesheet" href="style.css">
+</head>
+<body class="ik-demo">
+<main class="ik-demo__stage">
+<!-- ik:start -->
+<section class="ik-welcome-whats-going-on" aria-labelledby="ik-wwgo-title">
+  <svg class="ik-welcome-whats-going-on__flower" viewBox="0 0 80 80" aria-hidden="true" xmlns="http://www.w3.org/2000/svg">
+    <g class="ik-welcome-whats-going-on__petals">
+      <ellipse cx="40" cy="18" rx="9" ry="14"/>
+      <ellipse cx="40" cy="62" rx="9" ry="14"/>
+      <ellipse cx="18" cy="40" rx="14" ry="9"/>
+      <ellipse cx="62" cy="40" rx="14" ry="9"/>
+      <ellipse cx="24" cy="24" rx="9" ry="13" transform="rotate(-45 24 24)"/>
+      <ellipse cx="56" cy="56" rx="9" ry="13" transform="rotate(-45 56 56)"/>
+      <ellipse cx="56" cy="24" rx="9" ry="13" transform="rotate(45 56 24)"/>
+      <ellipse cx="24" cy="56" rx="9" ry="13" transform="rotate(45 24 56)"/>
+    </g>
+    <circle class="ik-welcome-whats-going-on__heart" cx="40" cy="40" r="10"/>
+  </svg>
+  <h2 class="ik-welcome-whats-going-on__title" id="ik-wwgo-title">welcome, wanderer!</h2>
+  <p class="ik-welcome-whats-going-on__ask">what's going on here?</p>
+  <p class="ik-welcome-whats-going-on__intro" aria-live="polite">this is the garden shed of my website. i keep pressed flowers, small drawings and half-finished poems in here. nothing is for sale and nothing is very organised. pull up a stool.</p>
+  <div class="ik-welcome-whats-going-on__choices" role="group" aria-label="more questions">
+    <button type="button" class="ik-welcome-whats-going-on__choice" aria-pressed="true" data-answer="this is the garden shed of my website. i keep pressed flowers, small drawings and half-finished poems in here. nothing is for sale and nothing is very organised. pull up a stool.">the shed?</button>
+    <button type="button" class="ik-welcome-whats-going-on__choice" aria-pressed="false" data-answer="i'm wren. i draw, i garden badly, and i learned html from a library book in 2019. i update this page when the kettle is on, which is often.">who is wren?</button>
+    <button type="button" class="ik-welcome-whats-going-on__choice" aria-pressed="false" data-answer="start with the sketchbook, then the seed swap list, then the guestbook. if you get lost, follow the snail trail at the bottom of every page.">where do i start?</button>
+  </div>
+  <p class="ik-welcome-whats-going-on__sign">~ wren, tending since spring</p>
+</section>
+<!-- ik:end -->
+</main>
+<script src="script.js"></script>
+</body>
+</html>

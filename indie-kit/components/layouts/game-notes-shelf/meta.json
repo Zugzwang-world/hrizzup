@@ -1,0 +1,33 @@
+{
+  "id": "layouts/game-notes-shelf",
+  "name": "Game notes shelf",
+  "category": "layouts",
+  "pattern": "game-menu-home",
+  "summary": "A games section on a wooden shelf: two entries, each with a tilted preview shot, a big logo, a tagline and a dev-notes link that opens a note.",
+  "tags": ["games", "shelf", "previews", "logo", "notes", "portfolio"],
+  "aesthetics": ["cyber", "arcade", "pixel"],
+  "provenance": "observed",
+  "sources": [
+    {
+      "site": "daliwali.neocities.org",
+      "url": "https://daliwali.neocities.org/",
+      "note": "A games section with two entries, each pairing a preview image with a logo and a small link to notes."
+    }
+  ],
+  "tokens": {
+    "--ik-font": "body font",
+    "--ik-logo-font": "title and logo font",
+    "--ik-bg": "page background",
+    "--ik-surface": "shelf top colour",
+    "--ik-text": "text colour",
+    "--ik-accent": "pink highlight",
+    "--ik-accent-2": "teal highlight",
+    "--ik-border": "frame colour",
+    "--ik-tilt": "preview tilt angle"
+  },
+  "slots": ["site title and nav", "game logos, taglines and notes", "preview art (inline SVG)", "footer"],
+  "js": true,
+  "motion": "css",
+  "a11y": "Notes links are real buttons with aria-expanded and aria-controls; previews are labelled links; reduced motion removes tilt transitions and pops.",
+  "seen_on": []
+}

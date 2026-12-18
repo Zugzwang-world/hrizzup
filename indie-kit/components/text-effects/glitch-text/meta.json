@@ -4,8 +4,19 @@
   "category": "text-effects",
   "pattern": "glitch-text",
   "summary": "RGB-split headline with brief sliced glitch bursts and a stronger hold on hover or focus.",
-  "tags": ["glitch", "rgb-split", "headline", "cyber", "crt", "css"],
-  "aesthetics": ["cyber", "terminal", "vaporwave"],
+  "tags": [
+    "glitch",
+    "rgb-split",
+    "headline",
+    "cyber",
+    "crt",
+    "css"
+  ],
+  "aesthetics": [
+    "cyber",
+    "terminal",
+    "vaporwave"
+  ],
   "provenance": "common-pattern",
   "sources": [],
   "tokens": {
@@ -21,7 +32,13 @@
     "--ik-cycle": "time between bursts",
     "--ik-size": "headline size"
   },
-  "slots": ["headline and data-text", "bar text", "body lines"],
+  "slots": [
+    "headline and data-text",
+    "bar text",
+    "body lines",
+    "status row",
+    "tracklist"
+  ],
   "js": false,
   "motion": "css",
   "a11y": "Decorative copies are pseudo-elements; copies appear once per burst, under one flash a second; title is focusable; reduced motion leaves a still colour fringe.",

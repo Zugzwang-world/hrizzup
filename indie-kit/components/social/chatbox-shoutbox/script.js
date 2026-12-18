@@ -6,6 +6,7 @@
     'squawk! that was a good one.',
     'noted. filed under "weather".',
     'i am a bot made of three if-statements.',
+    'the comets send their regards.',
     'have you tried turning the webring off and on again?',
     '*pecks keyboard approvingly*'
   ];
@@ -60,6 +61,21 @@
     const persist = () => {
       try { localStorage.setItem(KEY, JSON.stringify({ nick: nickIn.value, lines: saved.lines.slice(-max) })); } catch (err) { /* storage off */ }
     };
+
+    // Smiley buttons drop their face into the message at the caret.
+    root.querySelectorAll('.' + P + '__smiley').forEach((b) => {
+      b.addEventListener('click', () => {
+        const face = b.dataset.ikInsert || '';
+        const at = msgIn.selectionStart == null ? msgIn.value.length : msgIn.selectionStart;
+        const before = msgIn.value.slice(0, at);
+        const pad = before && !before.endsWith(' ') ? ' ' : '';
+        const next = (before + pad + face + ' ' + msgIn.value.slice(at)).slice(0, msgIn.maxLength > 0 ? msgIn.maxLength : 100);
+        msgIn.value = next;
+        msgIn.focus();
+        const caret = Math.min(next.length, before.length + pad.length + face.length + 1);
+        msgIn.setSelectionRange(caret, caret);
+      });
+    });
 
     form.addEventListener('submit', (ev) => {
       ev.preventDefault();

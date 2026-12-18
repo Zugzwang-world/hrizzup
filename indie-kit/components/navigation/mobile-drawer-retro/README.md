@@ -29,7 +29,7 @@ Common indie-web pattern; no single source.
 Slots: window title, site name, article, drawer heading and links (mark the current one with `aria-current="page"`).
 
 ## Behaviour
-The button toggles the `--open` class and `aria-expanded`. Opening moves focus to the current link and sets `inert` on the page; Esc, the scrim or choosing a link closes it and returns focus to the button. Links are `href="#"` and are intercepted in the demo; remove the `preventDefault` for real navigation. Nothing is stored. Reduced motion removes the slide and the fade.
+The button toggles the `--open` class and `aria-expanded`. Opening moves focus to the current link and sets `inert` on the page; Esc, the scrim or choosing a link closes it and returns focus to the button. Links are `href="#"` and are intercepted in the demo; remove the `preventDefault` for real navigation. Nothing is stored. Reduced motion removes the slide and the fade. With `data-ik-open="true"` on the root the drawer starts open without moving focus (the demo uses it so the screenshot shows the drawer); remove it on a real site.
 
 ## Accessibility
 Real button and links, visible dotted focus ring, `aria-expanded` and `aria-current`. Without JavaScript the drawer stays closed, so give a plain link list as a fallback in a real site.

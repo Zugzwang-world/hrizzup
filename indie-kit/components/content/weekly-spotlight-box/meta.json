@@ -1,0 +1,29 @@
+{
+  "id": "content/weekly-spotlight-box",
+  "name": "Weekly spotlight box",
+  "category": "content",
+  "pattern": "character-of-the-week",
+  "summary": "A comic-panel featured box with a week's date range, a round character portrait and a caption, with arrows to browse past weeks.",
+  "tags": ["featured", "weekly", "character", "spotlight", "portrait", "caption"],
+  "aesthetics": ["handmade", "maximalist", "zine"],
+  "provenance": "observed",
+  "sources": [
+    { "site": "numbersstory.com", "url": "https://numbersstory.com/", "note": "A featured box showing a weekly date range, one character's icon and a short caption." }
+  ],
+  "tokens": {
+    "--ik-bg": "box paper",
+    "--ik-ink": "text and outline",
+    "--ik-accent": "title and burst colour",
+    "--ik-accent-2": "date pill and icon shadow",
+    "--ik-dot": "halftone dot colour",
+    "--ik-font": "body font",
+    "--ik-heading-font": "title font",
+    "--ik-icon-size": "portrait size",
+    "--ik-flip-time": "pop-in speed"
+  },
+  "slots": ["start date (data-ik-start)", "character portraits and captions", "footer link"],
+  "js": true,
+  "motion": "css",
+  "a11y": "Arrow buttons are labelled; the date range is a polite status; portraits have text alternatives; reduced motion removes the pop-in.",
+  "seen_on": []
+}

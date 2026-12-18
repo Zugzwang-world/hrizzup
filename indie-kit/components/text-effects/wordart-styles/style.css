@@ -20,7 +20,9 @@
   --ik-cell-light: #fffef6;
   --ik-cell-dark: #14142e;
   --ik-ink: #111111;
-  --ik-size: clamp(1.9rem, 7vw, 2.8rem);
+  --ik-size: clamp(1.7rem, 6vw, 2.4rem);
+  --ik-big-size: clamp(2.6rem, 11vw, 5rem);
+  --ik-pick: #ffdd33;
   font-family: var(--ik-font);
   width: min(100%, 720px);
   box-sizing: border-box;
@@ -70,9 +72,9 @@
 .ik-wordart-styles__input:focus-visible { outline: 2px dotted #000; outline-offset: 2px; }
 .ik-wordart-styles__grid {
   display: grid;
-  grid-template-columns: repeat(auto-fit, minmax(min(100%, 210px), 1fr));
+  grid-template-columns: repeat(auto-fit, minmax(min(100%, 200px), 1fr));
   gap: 6px;
-  margin: 0;
+  margin: 0 4px;
   padding: 6px;
   list-style: none;
   background: #fff;
@@ -83,16 +85,54 @@
   display: flex;
   flex-direction: column;
   justify-content: space-between;
-  min-height: 120px;
-  padding: 8px 6px 4px;
+  width: 100%;
+  height: 100%;
+  min-height: 96px;
+  padding: 6px 6px 4px;
   overflow: hidden;
+  font: inherit;
+  color: var(--ik-ink);
   background: var(--ik-cell-light);
   border: 1px solid #888;
+  cursor: pointer;
+}
+.ik-wordart-styles__cell:hover { border-color: #000; }
+.ik-wordart-styles__cell[aria-pressed="true"] { outline: 4px solid var(--ik-pick); outline-offset: -4px; box-shadow: inset 0 0 0 5px #000; }
+.ik-wordart-styles__cell:focus-visible { outline: 2px dotted var(--ik-pick); outline-offset: -6px; }
+.ik-wordart-styles__cell[aria-pressed="true"]:focus-visible { outline: 4px dashed var(--ik-pick); }
+.ik-wordart-styles__preview {
+  display: grid;
+  place-items: center;
+  min-height: 140px;
+  margin: 6px 4px 4px;
+  padding: 10px;
+  overflow: hidden;
+  background:
+    repeating-linear-gradient(45deg, rgba(255, 255, 255, 0.05) 0 8px, transparent 8px 16px),
+    var(--ik-cell-light);
+  border: 2px solid;
+  border-color: var(--ik-win-dark) var(--ik-win-light) var(--ik-win-light) var(--ik-win-dark);
+}
+.ik-wordart-styles__preview--dark { background-color: var(--ik-cell-dark); }
+.ik-wordart-styles__art.ik-wordart-styles__big { font-size: var(--ik-big-size); margin: 0; }
+.ik-wordart-styles__status {
+  display: flex;
+  flex-wrap: wrap;
+  justify-content: space-between;
+  gap: 4px 12px;
+  margin: 0 4px 2px;
+  font-size: 0.75rem;
+}
+.ik-wordart-styles__status span {
+  padding: 1px 6px;
+  border: 1px solid;
+  border-color: var(--ik-win-dark) var(--ik-win-light) var(--ik-win-light) var(--ik-win-dark);
 }
 .ik-wordart-styles__cell--dark { background: var(--ik-cell-dark); }
 .ik-wordart-styles__cell--dark .ik-wordart-styles__name { color: #d9d9ee; }
-.ik-wordart-styles__name { margin: 4px 0 0; font-size: 0.72rem; text-align: right; }
+.ik-wordart-styles__name { display: block; margin: 4px 0 0; font-size: 0.72rem; text-align: right; }
 .ik-wordart-styles__art {
+  display: block;
   margin: auto 0;
   padding: 6px 4px;
   font-family: var(--ik-display-font);

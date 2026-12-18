@@ -1,0 +1,26 @@
+{
+  "id": "audio/year-archive-release-list",
+  "name": "Year archive release list",
+  "category": "audio",
+  "pattern": "album-shelf-flip",
+  "summary": "A single-column release archive under outlined year headings, each release with a flip-over cover, blurb, little inline player and listen/download links.",
+  "tags": ["releases", "archive", "albums", "discography", "player", "cover"],
+  "aesthetics": ["minimal", "zine", "web1"],
+  "provenance": "observed",
+  "sources": [{"site": "14-4ml.net", "url": "https://14-4ml.net/music", "note": "A single-column release archive grouped under year headings, each release with cover, title, date, blurb, an audio player and lists of listen and download links."}],
+  "tokens": {
+    "--ik-paper": "page colour",
+    "--ik-ink": "text and rule colour",
+    "--ik-link": "link colour",
+    "--ik-rule": "borders",
+    "--ik-cover": "cover size",
+    "--ik-accent": "player and focus accent",
+    "--ik-font": "body font",
+    "--ik-sans": "label font",
+    "--ik-flip-time": "cover flip time"
+  },
+  "slots": ["site title", "year headings", "release titles, dates, blurbs", "cover art classes", "tracklists", "link lists", "tunes in script.js"],
+  "js": true,
+  "motion": "css",
+  "a11y": "Cover flip is a toggle button with aria-pressed; players are buttons with progressbars; only one plays at a time; the flip becomes instant with reduced motion; sound is click-only."
+}

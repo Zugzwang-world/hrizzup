@@ -3,9 +3,20 @@
   "name": "Slow gradient shift",
   "category": "backgrounds",
   "pattern": "gradient-shift",
-  "summary": "A four-colour gradient that slides slowly across the page with a soft turning glow, plus palette chips that fade the colours.",
-  "tags": ["gradient", "animated", "palette", "mood", "soft", "background"],
-  "aesthetics": ["vaporwave", "dreamcore", "y2k"],
+  "summary": "A four-colour gradient that slides slowly behind scanline grain and sparkles, with a mood-board window whose palette chips fade the colours.",
+  "tags": [
+    "gradient",
+    "animated",
+    "palette",
+    "mood",
+    "soft",
+    "background"
+  ],
+  "aesthetics": [
+    "vaporwave",
+    "dreamcore",
+    "y2k"
+  ],
   "provenance": "common-pattern",
   "sources": [],
   "tokens": {
@@ -19,9 +30,14 @@
     "--ik-card-text": "card text",
     "--ik-card-edge": "card border and chip outline",
     "--ik-chip-bg": "selected chip fill",
-    "--ik-chip-text": "selected chip text"
+    "--ik-chip-text": "selected chip text",
+    "--ik-bar-bg": "title bar fill of the card window",
+    "--ik-sparkle": "colour of the twinkling sparkles"
   },
-  "slots": ["card text", "palette chips and their data-ik-palette blocks in the CSS"],
+  "slots": [
+    "card text",
+    "palette chips and their data-ik-palette blocks in the CSS"
+  ],
   "js": true,
   "motion": "css",
   "a11y": "Chips are real buttons with aria-pressed; the card text sits on a dark translucent panel for contrast over any palette; with reduced motion the gradient stays still and palette changes snap instead of fade.",

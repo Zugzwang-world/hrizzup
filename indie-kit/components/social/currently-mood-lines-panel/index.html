@@ -1,0 +1,46 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Currently: mood and lines panel - indie-kit</title>
+<link rel="stylesheet" href="style.css">
+</head>
+<body class="ik-demo">
+<main class="ik-demo__stage">
+<!-- ik:start -->
+<section class="ik-currently-mood-lines-panel" aria-labelledby="ik-cml-title" data-ik-updated="2026-12-14T19:40:00">
+  <div class="ik-currently-mood-lines-panel__rings" aria-hidden="true"></div>
+  <header class="ik-currently-mood-lines-panel__head">
+    <button class="ik-currently-mood-lines-panel__mood" type="button" aria-label="Mood: cosy. Press to change.">
+      <svg viewBox="0 0 48 48" aria-hidden="true" xmlns="http://www.w3.org/2000/svg">
+        <circle cx="24" cy="24" r="21" fill="#ffd9a0" stroke="#5b3a29" stroke-width="2.500"/>
+        <circle class="ik-currently-mood-lines-panel__eye-l" cx="17" cy="20" r="2.500" fill="#5b3a29"/>
+        <circle class="ik-currently-mood-lines-panel__eye-r" cx="31" cy="20" r="2.500" fill="#5b3a29"/>
+        <path class="ik-currently-mood-lines-panel__mouth" d="M15 29q9 9 18 0" fill="none" stroke="#5b3a29" stroke-width="2.500" stroke-linecap="round"/>
+        <circle cx="12" cy="27" r="3.500" fill="#ff9a8a" opacity="0.7"/><circle cx="36" cy="27" r="3.500" fill="#ff9a8a" opacity="0.7"/>
+      </svg>
+    </button>
+    <div>
+      <h2 class="ik-currently-mood-lines-panel__title" id="ik-cml-title">currently...</h2>
+      <p class="ik-currently-mood-lines-panel__mood-name">feeling <b>cosy</b></p>
+    </div>
+  </header>
+  <dl class="ik-currently-mood-lines-panel__lines">
+    <div><dt><span aria-hidden="true">&#127859;</span> eating</dt><dd data-line="eating">toast with too much honey</dd></div>
+    <div><dt><span aria-hidden="true">&#9749;</span> drinking</dt><dd data-line="drinking">barley tea, third cup</dd></div>
+    <div><dt><span aria-hidden="true">&#9835;</span> listening</dt><dd data-line="listening">"Rain on a Tin Roof" - the Paper Lanterns</dd></div>
+    <div><dt><span aria-hidden="true">&#128250;</span> watching</dt><dd data-line="watching">a baking show with a very calm judge</dd></div>
+    <div><dt><span aria-hidden="true">&#127922;</span> playing</dt><dd data-line="playing">a farming game, still on day 3</dd></div>
+    <div><dt><span aria-hidden="true">&#128214;</span> reading</dt><dd data-line="reading">a field guide to local moths</dd></div>
+  </dl>
+  <footer class="ik-currently-mood-lines-panel__foot">
+    <p class="ik-currently-mood-lines-panel__stamp">last updated: <time class="ik-currently-mood-lines-panel__time" datetime="2026-12-14T19:40:00">14 Dec 2026, 7:40 pm</time></p>
+    <button class="ik-currently-mood-lines-panel__refresh" type="button">new page</button>
+  </footer>
+</section>
+<!-- ik:end -->
+</main>
+<script src="script.js"></script>
+</body>
+</html>

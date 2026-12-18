@@ -1,0 +1,29 @@
+{
+  "id": "social/ring-trio-random-next",
+  "name": "Ring trio: previous, random, next",
+  "category": "social",
+  "pattern": "webring-nav-bar",
+  "summary": "Three webring widgets in different skins (terminal, pixel gems, hand-made no-AI) each with previous, random and next controls and a ring badge.",
+  "tags": ["webring", "random", "previous-next", "badge", "no-ai", "ring", "navigation"],
+  "aesthetics": ["terminal", "pixel", "handmade", "web1"],
+  "provenance": "observed",
+  "sources": [
+    { "site": "vanillamilkshake.neocities.org", "url": "https://vanillamilkshake.neocities.org/", "note": "Several webring widgets with previous, random and next controls and ring badges, one of them a ring for sites made without AI." }
+  ],
+  "tokens": {
+    "--ik-font": "widget font",
+    "--ik-bg": "widget background",
+    "--ik-ink": "text colour",
+    "--ik-border": "frame colour",
+    "--ik-accent": "ring name and link colour",
+    "--ik-btn-bg": "button face",
+    "--ik-btn-ink": "button text",
+    "--ik-light": "button bevel highlight",
+    "--ik-dark": "button bevel shadow"
+  },
+  "slots": ["ring name and badge", "site names (data-ik-sites, separated by |)", "ring tagline"],
+  "js": true,
+  "motion": "css",
+  "a11y": "Real buttons with text labels, a polite live region for the position, each widget is a labelled nav; the name fade is removed for reduced motion.",
+  "seen_on": []
+}

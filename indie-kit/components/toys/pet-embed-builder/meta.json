@@ -1,0 +1,34 @@
+{
+  "id": "toys/pet-embed-builder",
+  "name": "Pet embed builder",
+  "category": "toys",
+  "pattern": "pet-builder-form",
+  "summary": "A retro dialog form that builds a pixel pet (name, gender, element, type, map, colours) with a live preview and copy-ready embed code.",
+  "tags": ["pet", "builder", "form", "embed", "generator", "pixel"],
+  "aesthetics": ["os-retro", "pixel", "90s"],
+  "provenance": "observed",
+  "sources": [
+    {
+      "site": "gify.pet",
+      "url": "https://gify.pet/",
+      "note": "A form where you pick a pet's name, gender, element, type, map, background, table and text colours and receive embed code for it."
+    }
+  ],
+  "tokens": {
+    "--ik-font": "interface font",
+    "--ik-code-font": "embed code font",
+    "--ik-win": "dialog face colour",
+    "--ik-light": "bevel highlight",
+    "--ik-dark": "bevel shadow",
+    "--ik-title-a": "title bar start colour",
+    "--ik-title-b": "title bar end colour",
+    "--ik-ink": "text colour",
+    "--ik-accent": "status message colour",
+    "--ik-bob": "pet bounce speed"
+  },
+  "slots": ["dialog title", "form options", "default pet values", "embed page (data-ik-page)"],
+  "js": true,
+  "motion": "css",
+  "a11y": "Native labelled selects, colour pickers and buttons; the copy status is a polite live region; the pet is decorative and stops bouncing with reduced motion.",
+  "seen_on": []
+}

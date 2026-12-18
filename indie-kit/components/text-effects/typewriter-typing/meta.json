@@ -3,9 +3,19 @@
   "name": "Typewriter typing",
   "category": "text-effects",
   "pattern": "typewriter-typing",
-  "summary": "A letter types itself onto paper with a block caret, human pauses and a retype button.",
-  "tags": ["typewriter", "typing", "caret", "letter", "text", "reveal"],
-  "aesthetics": ["handmade", "stationery", "minimal"],
+  "summary": "A letter types itself onto paper above a drawn portable typewriter whose keys press in step, with human pauses and a retype button.",
+  "tags": [
+    "typewriter",
+    "typing",
+    "caret",
+    "letter",
+    "keyboard",
+    "reveal"
+  ],
+  "aesthetics": [
+    "handmade",
+    "stationery"
+  ],
   "provenance": "common-pattern",
   "sources": [],
   "tokens": {
@@ -18,9 +28,16 @@
     "--ik-btn-bg": "button background",
     "--ik-btn-text": "button text",
     "--ik-blink": "caret blink cycle",
-    "--ik-size": "text size"
+    "--ik-size": "text size",
+    "--ik-body": "typewriter body colour",
+    "--ik-key": "key cap colour"
   },
-  "slots": ["lines (data-ik-lines)", "speed (data-ik-speed)", "heading", "button label"],
+  "slots": [
+    "lines (data-ik-lines)",
+    "speed (data-ik-speed)",
+    "heading",
+    "button label"
+  ],
   "js": true,
   "motion": "js",
   "a11y": "Full text given once to screen readers; typed copy is hidden; reduced motion shows all text immediately with a steady caret; real button.",

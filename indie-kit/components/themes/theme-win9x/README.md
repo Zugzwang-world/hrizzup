@@ -12,6 +12,7 @@ Common indie-web pattern; no single source.
 - `__banner` - site title (`__title`), tagline (`__tagline`) and two decorative spans (`__deco`)
 - `__nav` - five links, the current one marked `aria-current="page"`
 - `__body` - the two columns: `__main` (`__about`, `__updates`) and `__side` (`__status`, `__badges`, `__counter`)
+- `__desktop` - a row of four desktop shortcuts (`__icon`: a small inline SVG and a label) sitting on the teal under the main windows
 - `__box` - the shared panel class; `__heading`, `__link`, `__badge`, `__count`, `__footer`
 
 ## Customise
@@ -29,6 +30,9 @@ Common indie-web pattern; no single source.
 | `--ik-title-bar` | window title bar colour |
 | `--ik-hi` | bevel highlight |
 | `--ik-shadow` | bevel dark edge |
+| `--ik-title-bar-end` | right end of the title-bar gradient |
+| `--ik-title-text` | title-bar and desktop-icon label text |
+| `--ik-lcd` | visitor-counter digit colour |
 
 Slots: the title and tagline, the five nav labels, the about text, the three updates (date and text), the status line, the four badge labels, the counter number and the footer line. The skeleton is the same in every theme of this set, so you can swap the stylesheet to re-skin the same markup.
 

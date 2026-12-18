@@ -23,7 +23,7 @@
     "--ik-select-text": "highlighted item text colour",
     "--ik-focus": "focus outline colour"
   },
-  "slots": ["menu entries", "window content", "desktop icons", "OS name"],
+  "slots": ["menu entries", "window content", "desktop icons", "OS name", "open menu on load (data-ik-open)"],
   "js": true,
   "motion": "none",
   "a11y": "Start button exposes aria-expanded, menu items are links reachable by arrows, Esc closes, the window is a live region; nothing animates.",

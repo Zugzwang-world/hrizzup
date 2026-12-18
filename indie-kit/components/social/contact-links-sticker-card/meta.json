@@ -1,0 +1,31 @@
+{
+  "id": "social/contact-links-sticker-card",
+  "name": "Contact links sticker card",
+  "category": "social",
+  "pattern": "contact-links-card",
+  "summary": "Taped zine card with a big name, short intro, sticker-pill links to video, chat, support and socials, and a guestbook line.",
+  "tags": ["contact", "links", "intro", "stickers", "guestbook", "profile"],
+  "aesthetics": ["zine", "handmade", "maximalist"],
+  "provenance": "observed",
+  "sources": [
+    { "site": "midifreak.online", "url": "https://midifreak.online/", "note": "The intro block gathers links to video, chat, support and social profiles with a sign-my-guestbook link." }
+  ],
+  "tokens": {
+    "--ik-font": "body font",
+    "--ik-display": "name font",
+    "--ik-hand": "handwriting font",
+    "--ik-paper": "card colour",
+    "--ik-ink": "text and outline colour",
+    "--ik-pop-1": "sticker colour one",
+    "--ik-pop-2": "sticker colour two",
+    "--ik-pop-3": "sticker colour three",
+    "--ik-pop-4": "sticker colour four",
+    "--ik-pop-5": "sticker colour five",
+    "--ik-tape": "tape colour"
+  },
+  "slots": ["greeting", "name", "bio", "link labels and targets", "guestbook link", "copy text (data-ik-copy)"],
+  "js": true,
+  "motion": "css",
+  "a11y": "Real links and buttons, visible focus, icons hidden from screen readers, copy result announced; reduced motion removes the hover transition.",
+  "seen_on": []
+}

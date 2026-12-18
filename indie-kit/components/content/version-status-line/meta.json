@@ -1,0 +1,29 @@
+{
+  "id": "content/version-status-line",
+  "name": "Version status line",
+  "category": "content",
+  "pattern": "version-status-header",
+  "summary": "A hardware-style status panel showing SERVER and CLIENT version numbers, LEDs, an uptime clock and a check-for-updates button.",
+  "tags": ["version", "status", "software", "changelog", "led", "header"],
+  "aesthetics": ["os-retro", "terminal", "handmade"],
+  "provenance": "observed",
+  "sources": [
+    { "site": "waw-software.neocities.org", "url": "https://waw-software.neocities.org/", "note": "SERVER and CLIENT version numbers are shown together in a header like a software status line." }
+  ],
+  "tokens": {
+    "--ik-panel": "panel body",
+    "--ik-lcd-bg": "display background",
+    "--ik-lcd-ink": "display text",
+    "--ik-label": "text outside the displays",
+    "--ik-led-ok": "healthy LED",
+    "--ik-led-warn": "update LED",
+    "--ik-led-off": "unlit LED",
+    "--ik-font": "font",
+    "--ik-blink-time": "warning LED blink period"
+  },
+  "slots": ["version numbers", "status message", "uptime start value in script.js"],
+  "js": true,
+  "motion": "js",
+  "a11y": "Versions are output elements, status text is a polite live region, the button has a disabled state while checking; reduced motion stops blinking and slows the uptime clock to once a minute.",
+  "seen_on": []
+}

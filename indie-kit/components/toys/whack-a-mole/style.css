@@ -1,65 +1,137 @@
-/* Demo backdrop: a sunny sky over a picket fence. */
+/* Demo backdrop: a sunny back garden, picket fence and all. */
 .ik-demo { margin: 0; }
 .ik-demo__stage {
   min-height: 100vh;
   display: grid;
   place-items: center;
-  padding: 12px;
+  padding: 10px;
   box-sizing: border-box;
   background-color: #8fd3ff;
   background-image:
-    repeating-linear-gradient(90deg, #fff 0 26px, transparent 26px 34px),
-    linear-gradient(#8fd3ff 0 82%, #5fb34a 82%);
-  background-size: 100% 70px, 100% 100%;
-  background-repeat: repeat-x, no-repeat;
-  background-position: 0 72%, 0 0;
+    radial-gradient(circle at 12% 18%, #fff 0 22px, transparent 23px),
+    radial-gradient(circle at 16% 15%, #fff 0 18px, transparent 19px),
+    radial-gradient(circle at 86% 12%, #fff 0 20px, transparent 21px),
+    repeating-linear-gradient(90deg, #fffdf2 0 24px, #c9c2a8 24px 26px, transparent 26px 36px),
+    linear-gradient(#8fd3ff 0 74%, #4f9e3c 74%);
+  background-size: auto, auto, auto, 100% 90px, 100% 100%;
+  background-repeat: no-repeat, no-repeat, no-repeat, repeat-x, no-repeat;
+  background-position: 0 0, 0 0, 0 0, 0 calc(74% - 0px), 0 0;
 }
 
+/* The game booth */
 .ik-whack-a-mole {
   --ik-font: "Trebuchet MS", sans-serif;
+  --ik-sign-font: Impact, "Arial Narrow Bold", sans-serif;
+  --ik-cabinet: #b8322a;
+  --ik-cabinet-dark: #3b1410;
+  --ik-marquee: #ffd23f;
+  --ik-bulb: #fff6c9;
+  --ik-led: #1b0d08;
   --ik-grass: #5fb34a;
   --ik-grass-dark: #3f8a35;
   --ik-dirt: #8a5a33;
-  --ik-dirt-dark: #4a2c15;
-  --ik-mole: #7a5a46;
+  --ik-mole: #6b4a3a;
   --ik-nose: #ff7fa0;
-  --ik-sign: #ffe9a8;
   --ik-ink: #3a2410;
-  --ik-pop: 0.18s;
+  --ik-pop: 0.16s;
   font-family: var(--ik-font);
-  width: min(100%, 560px);
+  width: min(100%, 580px);
   box-sizing: border-box;
+  padding: clamp(8px, 2vw, 14px);
+  color: var(--ik-ink);
+  background:
+    repeating-linear-gradient(90deg, transparent 0 46px, rgba(0, 0, 0, 0.12) 46px 48px),
+    var(--ik-cabinet);
+  border: 4px solid var(--ik-cabinet-dark);
+  border-radius: 14px 14px 6px 6px;
+  box-shadow:
+    inset 3px 3px 0 rgba(255, 255, 255, 0.25),
+    inset -3px -3px 0 rgba(0, 0, 0, 0.3),
+    6px 6px 0 rgba(0, 0, 0, 0.3);
+}
+
+/* Marquee sign with a ring of bulbs */
+.ik-whack-a-mole__sign {
+  position: relative;
+  margin: 0 0 8px;
+  padding: 14px 16px 15px;
+  text-align: center;
+  background: var(--ik-marquee);
+  border: 4px solid var(--ik-cabinet-dark);
+  border-radius: 10px;
+}
+.ik-whack-a-mole__sign::before {
+  content: "";
+  position: absolute;
+  inset: 3px;
+  border-radius: 6px;
+  background:
+    radial-gradient(circle, var(--ik-bulb) 0 3px, var(--ik-cabinet) 3.5px 4.5px, transparent 5px) 0 0 / 18px 10px repeat-x,
+    radial-gradient(circle, var(--ik-bulb) 0 3px, var(--ik-cabinet) 3.5px 4.5px, transparent 5px) 9px 100% / 18px 10px repeat-x;
+  pointer-events: none;
+  animation: ik-whack-a-mole-chase 1.2s steps(2) infinite;
+}
+.ik-whack-a-mole__title {
+  margin: 0;
+  font: clamp(24px, 6vw, 38px) / 1 var(--ik-sign-font);
+  letter-spacing: 0.06em;
+  text-transform: uppercase;
+  color: var(--ik-cabinet);
+  text-shadow: 2px 2px 0 var(--ik-cabinet-dark), 3px 3px 0 var(--ik-bulb);
+}
+.ik-whack-a-mole__rules {
+  margin: 4px 0 0;
+  font-size: clamp(11px, 2.6vw, 13px);
+  font-weight: bold;
   color: var(--ik-ink);
 }
-.ik-whack-a-mole__sign {
+
+/* LED score strip */
+.ik-whack-a-mole__stats {
   display: flex;
   flex-wrap: wrap;
-  justify-content: space-between;
-  align-items: center;
-  gap: 6px 14px;
+  justify-content: space-around;
+  gap: 4px 14px;
   margin: 0 0 8px;
-  padding: 8px 14px;
-  background: var(--ik-sign);
-  border: 4px solid var(--ik-dirt-dark);
-  border-radius: 6px;
-  box-shadow: 4px 4px 0 rgba(0, 0, 0, 0.3);
+  padding: 5px 10px;
+  font: bold 13px "Courier New", Courier, monospace;
+  text-transform: uppercase;
+  letter-spacing: 0.08em;
+  color: var(--ik-marquee);
+  background: var(--ik-led);
+  border: 3px solid var(--ik-cabinet-dark);
+  border-radius: 4px;
+  box-shadow: inset 0 2px 0 rgba(0, 0, 0, 0.6);
 }
-.ik-whack-a-mole__title { margin: 0; font-size: clamp(20px, 5vw, 28px); letter-spacing: 0.04em; }
-.ik-whack-a-mole__stats { margin: 0; display: flex; gap: 14px; font-size: 16px; }
-.ik-whack-a-mole__stats b { display: inline-block; min-width: 2ch; padding: 0 4px; background: var(--ik-ink); color: var(--ik-sign); text-align: center; }
+.ik-whack-a-mole__stats b {
+  display: inline-block;
+  min-width: 3ch;
+  margin-left: 4px;
+  padding: 0 4px;
+  font-size: 18px;
+  color: #ff9a2e;
+  text-align: right;
+  text-shadow: 0 0 6px rgba(255, 154, 46, 0.6);
+  background: rgba(255, 154, 46, 0.08);
+}
+
+/* Mowed lawn */
 .ik-whack-a-mole__lawn {
   display: grid;
   grid-template-columns: repeat(3, 1fr);
-  gap: clamp(4px, 2vw, 14px);
-  padding: clamp(8px, 2.5vw, 18px);
-  background: repeating-linear-gradient(90deg, var(--ik-grass) 0 24px, var(--ik-grass-dark) 24px 26px);
-  border: 4px solid var(--ik-grass-dark);
-  border-radius: 8px;
-  box-shadow: 4px 4px 0 rgba(0, 0, 0, 0.3);
+  gap: clamp(4px, 1.6vw, 12px);
+  padding: clamp(6px, 2vw, 14px);
+  background:
+    radial-gradient(circle at 20% 30%, var(--ik-grass-dark) 0 2px, transparent 3px) 0 0 / 38px 31px,
+    radial-gradient(circle at 70% 80%, var(--ik-grass-dark) 0 2px, transparent 3px) 0 0 / 46px 27px,
+    repeating-linear-gradient(90deg, var(--ik-grass) 0 32px, #6cc055 32px 64px);
+  border: 4px solid var(--ik-cabinet-dark);
+  border-radius: 6px;
+  box-shadow: inset 0 6px 0 rgba(0, 0, 0, 0.18);
 }
 .ik-whack-a-mole__hole {
   position: relative;
-  aspect-ratio: 10 / 7;
+  aspect-ratio: 2 / 1;
   overflow: hidden;
   padding: 0;
   border: 0;
@@ -70,97 +142,192 @@
 .ik-whack-a-mole__hole::before {
   content: "";
   position: absolute;
-  left: 8%;
-  right: 8%;
-  bottom: 4%;
-  height: 34%;
-  background: #1a0f06;
+  left: 10%;
+  right: 10%;
+  bottom: 6%;
+  height: 32%;
+  background: #140a04;
   border-radius: 50%;
-  box-shadow: inset 0 6px 0 rgba(0, 0, 0, 0.6);
+  box-shadow: inset 0 8px 0 rgba(0, 0, 0, 0.7);
 }
-.ik-whack-a-mole__hole:focus-visible { outline: 4px solid #fff; outline-offset: -4px; }
+.ik-whack-a-mole__hole:focus-visible { outline: 4px solid var(--ik-bulb); outline-offset: -4px; }
+
+/* The mole */
 .ik-whack-a-mole__critter {
   position: absolute;
   left: 50%;
-  bottom: 14%;
-  width: 46%;
-  height: 70%;
-  margin-left: -23%;
-  background: var(--ik-mole);
-  border-radius: 50% 50% 12% 12% / 60% 60% 12% 12%;
-  transform: translateY(105%);
+  bottom: 16%;
+  width: 34%;
+  height: 82%;
+  margin-left: -17%;
+  background:
+    radial-gradient(ellipse 34% 22% at 50% 62%, #d9ad86 0 97%, transparent 100%),
+    radial-gradient(ellipse 30% 20% at 35% 20%, rgba(255, 255, 255, 0.18) 0 97%, transparent 100%),
+    var(--ik-mole);
+  border: 3px solid var(--ik-cabinet-dark);
+  border-bottom: 0;
+  border-radius: 50% 50% 14% 14% / 58% 58% 14% 14%;
+  transform: translateY(110%);
   transition: transform var(--ik-pop) ease-out;
 }
 .ik-whack-a-mole__critter::before,
 .ik-whack-a-mole__critter::after {
   content: "";
   position: absolute;
-  top: 28%;
-  width: 11%;
-  height: 14%;
+  top: 32%;
+  width: 12%;
+  height: 13%;
   background: #111;
   border-radius: 50%;
+  box-shadow: inset 2px 2px 0 #fff;
 }
-.ik-whack-a-mole__critter::before { left: 28%; }
-.ik-whack-a-mole__critter::after { right: 28%; }
+.ik-whack-a-mole__critter::before { left: 26%; }
+.ik-whack-a-mole__critter::after { right: 26%; }
+/* nose, with buck teeth hanging below */
+.ik-whack-a-mole__face {
+  position: absolute;
+  left: 50%;
+  top: 50%;
+  width: 20%;
+  height: 11%;
+  margin-left: -10%;
+  background: var(--ik-nose);
+  border: 2px solid var(--ik-cabinet-dark);
+  border-radius: 50%;
+}
+.ik-whack-a-mole__face::after {
+  content: "";
+  position: absolute;
+  left: 4%;
+  top: 190%;
+  width: 92%;
+  height: 120%;
+  background: linear-gradient(90deg, #fff 0 46%, var(--ik-cabinet-dark) 46% 54%, #fff 54%);
+  border: 2px solid var(--ik-cabinet-dark);
+  border-top: 0;
+  border-radius: 0 0 3px 3px;
+}
 .ik-whack-a-mole__hole[data-kind="mole"] .ik-whack-a-mole__critter { transform: translateY(0); }
-.ik-whack-a-mole__hole[data-kind="mole"] .ik-whack-a-mole__critter { box-shadow: inset 0 -16px 0 rgba(0, 0, 0, 0.15); }
-.ik-whack-a-mole__hole[data-kind="gnome"] .ik-whack-a-mole__critter {
-  transform: translateY(0);
-  background: linear-gradient(#e03a3a 0 42%, #f3d4b0 42% 62%, #fff 62%);
-  border-radius: 50% 50% 12% 12% / 70% 70% 12% 12%;
-  clip-path: polygon(50% 0, 100% 45%, 100% 100%, 0 100%, 0 45%);
+
+/* Sleepy moles peek out while nobody is playing */
+.ik-whack-a-mole__hole[data-kind="peek"] .ik-whack-a-mole__critter { transform: translateY(30%); }
+.ik-whack-a-mole__hole[data-kind="peek"] .ik-whack-a-mole__critter::before,
+.ik-whack-a-mole__hole[data-kind="peek"] .ik-whack-a-mole__critter::after { height: 3%; top: 36%; border-radius: 2px; box-shadow: none; }
+.ik-whack-a-mole__hole[data-kind="peek"]::after {
+  content: "z Z";
+  position: absolute;
+  right: 18%;
+  top: 4%;
+  font: bold 16px var(--ik-font);
+  color: #fff;
+  text-shadow: 1px 1px 0 var(--ik-cabinet-dark);
 }
-.ik-whack-a-mole__hole[data-kind="whacked"] .ik-whack-a-mole__critter { transform: translateY(40%) scaleY(0.7); background: #b8a090; }
+
+/* Gerald the gnome: pointy hat, rosy nose, big beard */
+.ik-whack-a-mole__hole[data-kind="gnome"] .ik-whack-a-mole__critter,
+.ik-whack-a-mole__hole[data-kind="oops"] .ik-whack-a-mole__critter {
+  transform: translateY(0);
+  background: linear-gradient(var(--ik-cabinet) 0 40%, #f3d4b0 40% 60%, #fbfbf4 60%);
+  border: 0;
+  clip-path: polygon(50% 0, 82% 40%, 100% 100%, 0 100%, 18% 40%);
+}
+.ik-whack-a-mole__hole[data-kind="gnome"] .ik-whack-a-mole__critter::before,
+.ik-whack-a-mole__hole[data-kind="gnome"] .ik-whack-a-mole__critter::after,
+.ik-whack-a-mole__hole[data-kind="oops"] .ik-whack-a-mole__critter::before,
+.ik-whack-a-mole__hole[data-kind="oops"] .ik-whack-a-mole__critter::after { top: 45%; width: 8%; height: 7%; box-shadow: none; }
+.ik-whack-a-mole__hole[data-kind="gnome"] .ik-whack-a-mole__critter::before,
+.ik-whack-a-mole__hole[data-kind="oops"] .ik-whack-a-mole__critter::before { left: 36%; }
+.ik-whack-a-mole__hole[data-kind="gnome"] .ik-whack-a-mole__critter::after,
+.ik-whack-a-mole__hole[data-kind="oops"] .ik-whack-a-mole__critter::after { right: 36%; }
+.ik-whack-a-mole__hole[data-kind="gnome"] .ik-whack-a-mole__face,
+.ik-whack-a-mole__hole[data-kind="oops"] .ik-whack-a-mole__face { top: 53%; width: 14%; height: 9%; margin-left: -7%; background: #e8907a; border-width: 1px; }
+.ik-whack-a-mole__hole[data-kind="gnome"] .ik-whack-a-mole__face::after,
+.ik-whack-a-mole__hole[data-kind="oops"] .ik-whack-a-mole__face::after { display: none; }
+
+/* Hit reactions */
+.ik-whack-a-mole__hole[data-kind="whacked"] .ik-whack-a-mole__critter { transform: translateY(42%) scaleY(0.75); filter: saturate(0.4) brightness(1.15); }
+.ik-whack-a-mole__hole[data-kind="whacked"] .ik-whack-a-mole__critter::before,
+.ik-whack-a-mole__hole[data-kind="whacked"] .ik-whack-a-mole__critter::after { height: 3%; transform: rotate(35deg); box-shadow: none; }
 .ik-whack-a-mole__hole[data-kind="whacked"]::after,
 .ik-whack-a-mole__hole[data-kind="oops"]::after {
   position: absolute;
   left: 50%;
-  top: 6%;
-  transform: translateX(-50%);
-  font: bold 20px Impact, "Arial Narrow Bold", sans-serif;
+  top: 4%;
+  transform: translateX(-50%) rotate(-6deg);
+  padding: 2px 8px;
+  font: 20px var(--ik-sign-font);
   letter-spacing: 0.08em;
-  color: #fff;
-  text-shadow: 2px 2px 0 var(--ik-dirt-dark);
+  white-space: nowrap;
+  border: 2px solid var(--ik-cabinet-dark);
   z-index: 2;
 }
-.ik-whack-a-mole__hole[data-kind="whacked"]::after { content: "BONK!"; color: #ffe14d; }
-.ik-whack-a-mole__hole[data-kind="oops"]::after { content: "OOPS -5"; color: #ff6b6b; }
-.ik-whack-a-mole__hole[data-kind="oops"] .ik-whack-a-mole__critter { transform: translateY(0); background: #e03a3a; clip-path: polygon(50% 0, 100% 45%, 100% 100%, 0 100%, 0 45%); }
+.ik-whack-a-mole__hole[data-kind="whacked"]::after { content: "BONK! +10"; color: var(--ik-cabinet-dark); background: var(--ik-marquee); }
+.ik-whack-a-mole__hole[data-kind="oops"]::after { content: "SORRY GERALD -5"; color: #fff; background: var(--ik-cabinet-dark); font-size: 15px; }
+
 .ik-whack-a-mole__mound {
   position: absolute;
   left: 4%;
   right: 4%;
   bottom: 0;
-  height: 30%;
-  background: radial-gradient(ellipse at 50% 100%, var(--ik-dirt) 0 62%, transparent 63%);
+  height: 26%;
+  background: radial-gradient(ellipse at 50% 100%, var(--ik-dirt) 0 64%, transparent 66%);
   z-index: 1;
   pointer-events: none;
 }
 .ik-whack-a-mole__mound::before {
   content: "";
   position: absolute;
-  left: 8%;
-  right: 8%;
-  top: 8%;
-  height: 40%;
-  border-top: 5px solid var(--ik-dirt-dark);
+  left: 10%;
+  right: 10%;
+  top: 6%;
+  height: 50%;
+  border-top: 4px solid var(--ik-cabinet-dark);
   border-radius: 50%;
 }
-.ik-whack-a-mole__foot { display: flex; flex-wrap: wrap; align-items: center; gap: 10px 14px; margin-top: 10px; }
+.ik-whack-a-mole__mound::after {
+  content: "";
+  position: absolute;
+  left: 22%;
+  top: 46%;
+  width: 6px;
+  height: 6px;
+  background: #5c3a1e;
+  box-shadow: 30px 6px 0 #5c3a1e, 64px -2px 0 #a7754a, 88px 8px 0 #5c3a1e;
+}
+
+/* Controls */
+.ik-whack-a-mole__foot { display: flex; flex-wrap: wrap; align-items: center; gap: 8px 12px; margin-top: 8px; }
 .ik-whack-a-mole__start {
-  font: bold 18px var(--ik-font);
-  padding: 8px 18px;
-  color: #fff;
-  background: #e0522a;
-  border: 3px solid var(--ik-dirt-dark);
+  font: 20px var(--ik-sign-font);
+  letter-spacing: 0.05em;
+  padding: 6px 18px;
+  color: var(--ik-cabinet-dark);
+  background: var(--ik-marquee);
+  border: 3px solid var(--ik-cabinet-dark);
   border-radius: 8px;
-  box-shadow: 0 4px 0 var(--ik-dirt-dark);
+  box-shadow: inset -3px -3px 0 rgba(0, 0, 0, 0.2), 0 4px 0 var(--ik-cabinet-dark);
   cursor: pointer;
 }
-.ik-whack-a-mole__start:active { transform: translateY(3px); box-shadow: 0 1px 0 var(--ik-dirt-dark); }
-.ik-whack-a-mole__start:focus-visible { outline: 3px solid #fff; outline-offset: 2px; }
-.ik-whack-a-mole__msg { margin: 0; flex: 1 1 200px; padding: 5px 10px; background: rgba(255, 255, 255, 0.85); border-radius: 6px; font-size: 14px; }
+.ik-whack-a-mole__start:active { transform: translateY(3px); box-shadow: 0 1px 0 var(--ik-cabinet-dark); }
+.ik-whack-a-mole__start:disabled { cursor: default; filter: grayscale(0.4); }
+.ik-whack-a-mole__start:focus-visible { outline: 3px solid var(--ik-bulb); outline-offset: 2px; }
+.ik-whack-a-mole__msg {
+  margin: 0;
+  flex: 1 1 200px;
+  padding: 6px 10px;
+  font-size: 14px;
+  color: var(--ik-ink);
+  background: var(--ik-bulb);
+  border: 2px solid var(--ik-cabinet-dark);
+  border-radius: 4px;
+}
+
+@keyframes ik-whack-a-mole-chase {
+  0% { background-position: 0 0, 9px 100%; }
+  100% { background-position: 18px 0, 27px 100%; }
+}
+
 @media (prefers-reduced-motion: reduce) {
   .ik-whack-a-mole__critter { transition: none; }
+  .ik-whack-a-mole__sign::before { animation: none; }
 }

@@ -2,7 +2,7 @@
 A hardback photo album whose pages turn in 3D, with taped-in prints and handwritten captions.
 
 ## What it is
-A burgundy cloth album with four leaves (eight sides). Each page holds slightly crooked photos in black photo corners, painted with CSS. The book slides to stay centred when it is closed or fully read.
+A burgundy cloth album with four leaves (eight sides). Each page holds slightly crooked photos in black photo corners, each drawn as a small inline SVG scene (a bike with its new bell, the farm lane, a wasp-infested picnic, a kite heading for a tree...). The book slides to stay centred when it is closed or fully read.
 
 ## Seen on
 Common indie-web pattern; no single source.

@@ -1,0 +1,29 @@
+{
+  "id": "widgets/achievement-window-hall",
+  "name": "Achievement window and hall of fame",
+  "category": "widgets",
+  "pattern": "achievement-badges",
+  "summary": "A retro window with a close box listing achievement categories you can really unlock, beside a hall of fame of generated pixel avatars.",
+  "tags": ["achievements", "badges", "window", "hall of fame", "pixel", "avatars"],
+  "aesthetics": ["pixel", "arcade", "os-retro"],
+  "provenance": "observed",
+  "sources": [
+    { "site": "lilithpup.dev", "url": "https://lilithpup.dev/", "note": "A window-style modal with a close icon listed achievement categories and a hall of fame with pixel avatars." }
+  ],
+  "tokens": {
+    "--ik-font": "font",
+    "--ik-face": "window face",
+    "--ik-ink": "text colour",
+    "--ik-frame": "outline and shadow colour",
+    "--ik-title-a": "title bar stripe one",
+    "--ik-title-b": "title bar stripe two",
+    "--ik-gold": "unlocked badge colour",
+    "--ik-ok": "progress bar colour",
+    "--ik-locked": "locked badge colour",
+    "--ik-panel": "tabs and hall background"
+  },
+  "slots": ["achievement list items (data-cat, data-id)", "category tabs", "hall of fame names, notes and data-seed values", "window title"],
+  "js": true,
+  "motion": "css",
+  "a11y": "The window is a dialog with a labelled title, a real close button and Escape support; unlocks are announced politely; locked and done are text, not just colour; reduced motion removes the pop and hop."
+}

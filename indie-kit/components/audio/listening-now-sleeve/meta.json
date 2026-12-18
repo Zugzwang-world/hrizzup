@@ -1,0 +1,30 @@
+{
+  "id": "audio/listening-now-sleeve",
+  "name": "Listening now sleeve",
+  "category": "audio",
+  "pattern": "now-playing-card",
+  "summary": "A 'currently listening' card: record sleeve art, album, artist and label link, with a vinyl you can slide out. No player.",
+  "tags": ["now-playing", "album", "vinyl", "listening", "card", "music"],
+  "aesthetics": ["handmade", "stationery"],
+  "provenance": "observed",
+  "sources": [
+    { "site": "skep.place", "url": "https://skep.place/", "note": "A 'currently listening' spot showing album art with the artist, album and a label link, and no actual player." }
+  ],
+  "tokens": {
+    "--ik-paper": "note card paper",
+    "--ik-ink": "text and outline colour",
+    "--ik-accent": "eyebrow and link colour",
+    "--ik-sleeve": "sleeve cardboard",
+    "--ik-vinyl": "record colour",
+    "--ik-label-bg": "record centre label",
+    "--ik-font": "main serif stack",
+    "--ik-hand": "handwritten note font",
+    "--ik-size": "sleeve width",
+    "--ik-slide-time": "record slide duration"
+  },
+  "slots": ["album, artist and label text", "cover art svg", "handwritten note"],
+  "js": true,
+  "motion": "css",
+  "a11y": "A real toggle button with aria-pressed; the record is decorative; reduced motion removes the slide and spin.",
+  "seen_on": []
+}

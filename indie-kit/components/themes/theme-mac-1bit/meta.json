@@ -39,7 +39,8 @@
     "status line",
     "four badge labels",
     "visitor number",
-    "footer line"
+    "footer line",
+    "doodle of the day caption"
   ],
   "js": false,
   "motion": "none",

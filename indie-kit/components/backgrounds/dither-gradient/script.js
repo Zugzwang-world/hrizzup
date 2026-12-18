@@ -4,7 +4,7 @@
   const KEY = 'ik:dither-gradient';
 
   const PALETTES = {
-    gameboy: ['#0f380f', '#306230', '#8bac0f', '#9bbc0f'],
+    pea: ['#0f380f', '#306230', '#8bac0f', '#9bbc0f'],
     amber: ['#1a0f00', '#6b3a05', '#d98a1c', '#ffd27a'],
     ice: ['#0b1b3a', '#27508f', '#6fa8dc', '#e8f6ff'],
     mono: ['#000000', '#555555', '#aaaaaa', '#ffffff'],
@@ -42,7 +42,7 @@
     const pixel = Math.max(2, parseInt(root.dataset.ikPixel, 10) || 4);
     const speed = Math.max(0.1, parseFloat(root.dataset.ikSpeed) || 1);
     const buttons = [...root.querySelectorAll('[data-ik-pick]')];
-    let rgb = PALETTES.gameboy.map(hexToRgb);
+    let rgb = PALETTES.pea.map(hexToRgb);
     let w = 0;
     let h = 0;
     let image = null;
@@ -53,7 +53,7 @@
     let visible = true;
 
     const setPalette = (name) => {
-      const list = PALETTES[name] || PALETTES.gameboy;
+      const list = PALETTES[name] || PALETTES.pea;
       rgb = list.map(hexToRgb);
       list.forEach((c, i) => root.style.setProperty('--ik-p' + i, c));
       buttons.forEach((b) => b.setAttribute('aria-pressed', String(b.dataset.ikPick === name)));
@@ -127,7 +127,7 @@
       raf = 0;
     };
 
-    let name = PALETTES[root.dataset.ikPalette] ? root.dataset.ikPalette : 'gameboy';
+    let name = PALETTES[root.dataset.ikPalette] ? root.dataset.ikPalette : 'pea';
     try {
       const saved = localStorage.getItem(KEY);
       if (PALETTES[saved]) name = saved;

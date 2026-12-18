@@ -1,0 +1,171 @@
+/* Demo backdrop: striped wallpaper in a corner room. */
+.ik-demo { margin: 0; }
+.ik-demo__stage {
+  min-height: 100vh;
+  display: grid;
+  place-items: center;
+  padding: 16px;
+  box-sizing: border-box;
+  background-color: #2f4f4a;
+  background-image: repeating-linear-gradient(90deg, rgba(255, 255, 255, 0.07) 0 14px, transparent 14px 28px);
+}
+
+/* Component */
+.ik-shelf-of-spines {
+  --ik-font: Georgia, serif;
+  --ik-ui-font: "Trebuchet MS", sans-serif;
+  --ik-wood: #8a5a33;
+  --ik-wood-dark: #5c3a1d;
+  --ik-back: #3b2616;
+  --ik-paper: #f6ecd2;
+  --ik-ink: #2a1c10;
+  --ik-accent: #c0392b;
+  --ik-pull: 16px;
+  font-family: var(--ik-font);
+  color: var(--ik-ink);
+  width: min(100%, 860px);
+  box-sizing: border-box;
+  background: #e8dcc0;
+  border: 4px solid var(--ik-wood-dark);
+  padding: 12px clamp(10px, 3vw, 22px) 14px;
+}
+.ik-shelf-of-spines * { box-sizing: border-box; }
+.ik-shelf-of-spines__top {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  justify-content: space-between;
+  gap: 8px 16px;
+  padding-bottom: 8px;
+  border-bottom: 2px solid var(--ik-wood-dark);
+}
+.ik-shelf-of-spines__site { margin: 0; font: italic bold 26px var(--ik-font); }
+.ik-shelf-of-spines__nav { display: flex; flex-wrap: wrap; gap: 4px 14px; font: 15px var(--ik-ui-font); }
+.ik-shelf-of-spines__nav a { color: var(--ik-ink); text-decoration: underline dotted; text-underline-offset: 3px; padding: 2px 0; }
+.ik-shelf-of-spines__nav a[aria-current="page"] { color: #fff; background: var(--ik-wood-dark); text-decoration: none; padding: 2px 10px; }
+.ik-shelf-of-spines a:focus-visible,
+.ik-shelf-of-spines__book:focus-visible { outline: 3px solid var(--ik-accent); outline-offset: 2px; }
+.ik-shelf-of-spines__layout {
+  display: grid;
+  grid-template-columns: minmax(0, 1.7fr) minmax(190px, 1fr);
+  gap: 18px;
+  margin-top: 14px;
+  align-items: start;
+}
+.ik-shelf-of-spines__case {
+  background: var(--ik-back);
+  border: 8px solid var(--ik-wood);
+  border-radius: 4px;
+  box-shadow: inset 0 0 18px #000;
+}
+.ik-shelf-of-spines__shelf {
+  list-style: none;
+  margin: 0;
+  padding: 14px 8px 0;
+  height: 210px;
+  display: flex;
+  align-items: flex-end;
+  gap: 3px;
+  border-bottom: 12px solid var(--ik-wood);
+  box-shadow: 0 6px 0 var(--ik-wood-dark);
+}
+.ik-shelf-of-spines__shelf + .ik-shelf-of-spines__shelf { margin-top: 6px; }
+.ik-shelf-of-spines__shelf li { display: flex; align-items: flex-end; }
+.ik-shelf-of-spines__book {
+  --ik-c: #7a2f2f;
+  padding: 0;
+  height: 150px;
+  width: 34px;
+  background: var(--ik-c);
+  border: 0;
+  border-left: 3px solid rgba(255, 255, 255, 0.28);
+  border-right: 3px solid rgba(0, 0, 0, 0.35);
+  border-top: 5px solid rgba(255, 255, 255, 0.18);
+  cursor: pointer;
+  color: #fff7e0;
+  position: relative;
+  transition: transform 220ms;
+  box-shadow: inset 0 10px 0 -6px rgba(255, 220, 140, 0.55), inset 0 -10px 0 -6px rgba(255, 220, 140, 0.55);
+}
+.ik-shelf-of-spines__book--hs { height: 128px; }
+.ik-shelf-of-spines__book--hm { height: 152px; }
+.ik-shelf-of-spines__book--hl { height: 176px; }
+.ik-shelf-of-spines__book--wn { width: 28px; }
+.ik-shelf-of-spines__book--ww { width: 44px; }
+.ik-shelf-of-spines__book--c1 { --ik-c: #7a2f2f; }
+.ik-shelf-of-spines__book--c2 { --ik-c: #2f5d7a; }
+.ik-shelf-of-spines__book--c3 { --ik-c: #3f6b3a; }
+.ik-shelf-of-spines__book--c4 { --ik-c: #8a6a1f; }
+.ik-shelf-of-spines__book--c5 { --ik-c: #5b3a7a; }
+.ik-shelf-of-spines__book--c6 { --ik-c: #1f5f5c; }
+.ik-shelf-of-spines__book--c7 { --ik-c: #a44a21; }
+.ik-shelf-of-spines__book--c8 { --ik-c: #4a4a55; }
+.ik-shelf-of-spines__book:hover { transform: translateY(-6px); }
+.ik-shelf-of-spines__book[aria-pressed="true"] { transform: translateY(calc(var(--ik-pull) * -1)) rotate(-3deg); }
+.ik-shelf-of-spines__book[data-status="reading"]::after {
+  content: "";
+  position: absolute;
+  top: -5px;
+  right: 3px;
+  width: 7px;
+  height: 22px;
+  background: var(--ik-accent);
+}
+.ik-shelf-of-spines__spine {
+  position: absolute;
+  inset: 12px 0 12px 0;
+  writing-mode: vertical-rl;
+  text-orientation: mixed;
+  transform: rotate(180deg);
+  font: bold 12px var(--ik-ui-font);
+  letter-spacing: 0.03em;
+  white-space: nowrap;
+  overflow: hidden;
+  text-overflow: ellipsis;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+}
+.ik-shelf-of-spines__card {
+  min-height: 250px;
+  padding: 14px;
+  background: var(--ik-paper);
+  border: 2px solid var(--ik-wood-dark);
+  box-shadow: 4px 4px 0 var(--ik-wood-dark);
+  background-image: repeating-linear-gradient(transparent 0 23px, rgba(90, 120, 160, 0.25) 23px 24px);
+  line-height: 24px;
+}
+.ik-shelf-of-spines__card p, .ik-shelf-of-spines__card h2 { margin: 0; }
+.ik-shelf-of-spines__hint { font-style: italic; font-size: 15px; }
+.ik-shelf-of-spines__title { font: bold 20px/24px var(--ik-font); }
+.ik-shelf-of-spines__author { font-size: 15px; }
+.ik-shelf-of-spines__status {
+  display: inline-block;
+  margin: 6px 0 !important;
+  padding: 0 8px;
+  line-height: 22px;
+  font: bold 12px/22px var(--ik-ui-font);
+  text-transform: uppercase;
+  letter-spacing: 0.08em;
+  color: #fff;
+  background: var(--ik-wood-dark);
+}
+.ik-shelf-of-spines__status[data-s="reading"] { background: var(--ik-accent); }
+.ik-shelf-of-spines__status[data-s="abandoned"] { background: #555; }
+.ik-shelf-of-spines__status[data-s="want"] { background: #2f6a8a; }
+.ik-shelf-of-spines__note { font-size: 15px; }
+.ik-shelf-of-spines__tally { margin: 12px 0 0; font: 14px var(--ik-ui-font); text-align: right; }
+@media (max-width: 640px) {
+  .ik-shelf-of-spines__layout { grid-template-columns: 1fr; }
+  .ik-shelf-of-spines__card { min-height: 0; }
+  .ik-shelf-of-spines__shelf { overflow-x: auto; scrollbar-width: thin; }
+}
+@media (max-width: 420px) {
+  .ik-shelf-of-spines__book { width: 22px; }
+  .ik-shelf-of-spines__book--wn { width: 18px; }
+  .ik-shelf-of-spines__book--ww { width: 28px; }
+}
+@media (prefers-reduced-motion: reduce) {
+  .ik-shelf-of-spines__book { transition: none; }
+}
+.ik-shelf-of-spines [hidden] { display: none !important; }

@@ -45,7 +45,8 @@
   background: linear-gradient(var(--ik-top), var(--ik-bottom));
   color: var(--ik-text);
   font: bold var(--ik-size) / 1.1 var(--ik-font);
-  text-shadow: 0 1px 1px var(--ik-text-shadow);
+  text-shadow: 0 1px 0 var(--ik-text-shadow), 0 -1px 0 var(--ik-text-shadow), 1px 0 0 var(--ik-text-shadow), -1px 0 0 var(--ik-text-shadow), 0 2px 3px var(--ik-text-shadow);
+  isolation: isolate;
   cursor: pointer;
   box-shadow: 0 5px 0 var(--ik-rim), 0 9px 12px var(--ik-glow), inset 0 -4px 6px #ffffff33;
   transition: transform var(--ik-speed), box-shadow var(--ik-speed), filter var(--ik-speed);
@@ -59,8 +60,9 @@
   top: 3px;
   height: 46%;
   border-radius: 999px 999px 40% 40% / 100% 100% 30% 30%;
-  background: linear-gradient(#ffffffee, #ffffff33);
+  background: linear-gradient(#ffffffcc, #ffffff22);
   pointer-events: none;
+  z-index: -1;
 }
 .ik-buttons-glossy-set:hover { filter: brightness(1.1) saturate(1.1); }
 .ik-buttons-glossy-set:active {
@@ -68,17 +70,16 @@
   box-shadow: 0 1px 0 var(--ik-rim), 0 3px 6px var(--ik-glow), inset 0 -4px 6px #ffffff33;
 }
 .ik-buttons-glossy-set:focus-visible { outline: 3px dashed #1c5d8c; outline-offset: 4px; }
-.ik-buttons-glossy-set--lime { --ik-top: #d8ff7a; --ik-bottom: #4da819; --ik-rim: #2e6d0c; --ik-glow: #4da81955; --ik-text-shadow: #1f4a08; }
+.ik-buttons-glossy-set--lime { --ik-top: #d8ff7a; --ik-bottom: #3f9414; --ik-rim: #2e6d0c; --ik-glow: #4da81955; --ik-text-shadow: #1f4a08; }
 .ik-buttons-glossy-set--pink { --ik-top: #ffc0e6; --ik-bottom: #e0287f; --ik-rim: #99124f; --ik-glow: #e0287f55; --ik-text-shadow: #6b0a35; }
-.ik-buttons-glossy-set--amber { --ik-top: #ffe27a; --ik-bottom: #f08a00; --ik-rim: #a85200; --ik-glow: #f08a0055; --ik-text-shadow: #6e3500; }
+.ik-buttons-glossy-set--amber { --ik-top: #ffe27a; --ik-bottom: #dc7400; --ik-rim: #a85200; --ik-glow: #f08a0055; --ik-text-shadow: #6e3500; }
 .ik-buttons-glossy-set--grape { --ik-top: #d9b8ff; --ik-bottom: #7a35d0; --ik-rim: #4a1a8c; --ik-glow: #7a35d055; --ik-text-shadow: #2f0f5e; }
 .ik-buttons-glossy-set--big { --ik-size: clamp(18px, 4vw, 26px); padding: 0.8em 2.2em; }
 .ik-buttons-glossy-set--small { --ik-size: 14px; padding: 0.5em 1.3em; }
 .ik-buttons-glossy-set:disabled {
-  filter: grayscale(1) brightness(1.05);
+  filter: grayscale(1);
   cursor: not-allowed;
-  --ik-text-shadow: #333;
-  opacity: 0.85;
+  --ik-text-shadow: #2b2b2b;
 }
 .ik-buttons-glossy-set:disabled:active { transform: none; box-shadow: 0 5px 0 var(--ik-rim), 0 9px 12px var(--ik-glow), inset 0 -4px 6px #ffffff33; }
 @media (prefers-reduced-motion: reduce) {

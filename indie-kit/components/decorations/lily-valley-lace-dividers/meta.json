@@ -1,0 +1,48 @@
+{
+  "id": "decorations/lily-valley-lace-dividers",
+  "name": "Lily-of-the-valley lace dividers",
+  "category": "decorations",
+  "pattern": "divider-lace-ribbon",
+  "summary": "Three delicate vector dividers: an arching lily-of-the-valley spray, a trailing sprig and a lace ribbon with a bow and bells.",
+  "tags": [
+    "divider",
+    "lace",
+    "ribbon",
+    "lily",
+    "flowers",
+    "stationery"
+  ],
+  "aesthetics": [
+    "cottagecore",
+    "stationery",
+    "handmade",
+    "nature"
+  ],
+  "provenance": "observed",
+  "sources": [
+    {
+      "site": "starry-knight.neocities.org",
+      "url": "https://starry-knight.neocities.org/",
+      "note": "Three lily-of-the-valley divider graphics separate the page sections."
+    }
+  ],
+  "tokens": {
+    "--ik-stem": "stems and leaf outlines",
+    "--ik-leaf": "leaf fill",
+    "--ik-leaf-light": "leaf veins",
+    "--ik-bell": "bell fill",
+    "--ik-bell-shade": "bell shading",
+    "--ik-bell-line": "bell outline",
+    "--ik-ribbon": "ribbon face",
+    "--ik-ribbon-dark": "ribbon shadow and stitching",
+    "--ik-lace": "lace band fill",
+    "--ik-swing": "how far the bells swing on hover"
+  },
+  "slots": [
+    "divider variant (--arch, --trail, --ribbon)",
+    "aria-label of each divider"
+  ],
+  "js": false,
+  "motion": "css",
+  "a11y": "Each divider is an image with a label; bells swing only on hover and not at all with reduced motion."
+}

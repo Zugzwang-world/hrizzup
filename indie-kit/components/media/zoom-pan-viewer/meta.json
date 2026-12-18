@@ -16,7 +16,7 @@
     "--ik-ink": "text and button colour",
     "--ik-glass": "colour behind the picture",
     "--ik-accent": "focus ring and slider colour",
-    "--ik-view-height": "window height",
+    "--ik-view-height": "maximum map window height",
     "--ik-ease": "zoom easing time"
   },
   "slots": ["picture (inline SVG)", "title", "hint"],

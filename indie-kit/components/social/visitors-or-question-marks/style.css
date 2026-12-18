@@ -1,0 +1,70 @@
+/* Demo backdrop: a hazy dusk hallway, dreamcore in two gradients. */
+.ik-demo { margin: 0; }
+.ik-demo__stage {
+  min-height: 100vh;
+  box-sizing: border-box;
+  display: grid;
+  align-content: center;
+  justify-items: center;
+  gap: 14px;
+  padding: 24px 16px;
+  color: #f3e9ff;
+  font-family: Georgia, serif;
+  text-align: center;
+  background:
+    radial-gradient(ellipse at 50% 100%, rgba(255, 170, 200, 0.5), transparent 55%),
+    radial-gradient(circle at 20% 15%, rgba(190, 220, 255, 0.35), transparent 35%),
+    linear-gradient(#1c1646, #4b2a7a 55%, #b65a9a);
+}
+.ik-demo__title { margin: 0; font: italic clamp(26px, 6vw, 44px) Georgia, serif; text-shadow: 0 0 14px #ff9ad8; }
+.ik-demo__sub, .ik-demo__foot { margin: 0; font-size: 15px; opacity: 0.95; }
+.ik-demo__pair { display: flex; flex-wrap: wrap; justify-content: center; gap: clamp(14px, 3vw, 30px); width: 100%; max-width: 860px; }
+
+.ik-visitors-or-question-marks {
+  --ik-font: "Courier New", Courier, monospace;
+  --ik-bg: rgba(20, 14, 52, 0.82);
+  --ik-border: #c9a8ff;
+  --ik-ink: #f6f0ff;
+  --ik-number: #ffe27a;
+  --ik-glow: #ff9ad8;
+  --ik-warn: #ffb3c7;
+  --ik-size: clamp(16px, 3.4vw, 22px);
+  flex: 1 1 300px;
+  max-width: 400px;
+  box-sizing: border-box;
+  padding: 18px 18px 14px;
+  text-align: left;
+  font-family: var(--ik-font);
+  font-size: var(--ik-size);
+  color: var(--ik-ink);
+  background: var(--ik-bg);
+  border: 2px solid var(--ik-border);
+  outline: 2px solid rgba(201, 168, 255, 0.35);
+  outline-offset: 4px;
+  box-shadow: 0 0 24px rgba(255, 154, 216, 0.35), inset 0 0 18px rgba(201, 168, 255, 0.2);
+}
+.ik-visitors-or-question-marks__line { margin: 0 0 10px; line-height: 1.35; }
+.ik-visitors-or-question-marks__count,
+.ik-visitors-or-question-marks__date { color: var(--ik-number); font-weight: bold; text-shadow: 0 0 8px var(--ik-glow); font-style: normal; }
+.ik-visitors-or-question-marks.is-loading .ik-visitors-or-question-marks__count,
+.ik-visitors-or-question-marks.is-loading .ik-visitors-or-question-marks__date { animation: ik-visitors-or-question-marks-pulse 1.4s ease-in-out infinite; }
+.ik-visitors-or-question-marks__status { margin: 0 0 10px; font-size: 0.7em; opacity: 0.9; min-height: 1.4em; }
+.ik-visitors-or-question-marks.is-failed .ik-visitors-or-question-marks__status { color: var(--ik-warn); }
+.ik-visitors-or-question-marks__toggle {
+  font: 0.65em var(--ik-font);
+  padding: 4px 10px;
+  color: var(--ik-ink);
+  background: transparent;
+  border: 1px dashed var(--ik-border);
+  cursor: pointer;
+}
+.ik-visitors-or-question-marks__toggle:hover { background: rgba(201, 168, 255, 0.2); }
+.ik-visitors-or-question-marks__toggle:focus-visible { outline: 3px solid #fff; outline-offset: 2px; }
+@keyframes ik-visitors-or-question-marks-pulse {
+  0%, 100% { opacity: 1; }
+  50% { opacity: 0.45; }
+}
+@media (prefers-reduced-motion: reduce) {
+  .ik-visitors-or-question-marks.is-loading .ik-visitors-or-question-marks__count,
+  .ik-visitors-or-question-marks.is-loading .ik-visitors-or-question-marks__date { animation: none; }
+}

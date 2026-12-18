@@ -26,11 +26,13 @@
     const setKind = (h, kind) => {
       if (kind) h.dataset.kind = kind; else delete h.dataset.kind;
       const i = holes.indexOf(h) + 1;
-      const word = kind === 'mole' ? 'mole popping up' : kind === 'gnome' ? 'garden gnome' : kind === 'whacked' ? 'whacked' : 'empty';
+      const word = kind === 'mole' ? 'mole popping up' : kind === 'gnome' ? 'garden gnome' : kind === 'whacked' ? 'whacked' : kind === 'peek' ? 'a mole asleep' : kind === 'oops' ? 'gnome bopped' : 'empty';
       h.setAttribute('aria-label', `Hole ${i}, ${word}`);
     };
     const clearHole = (h) => { clearTimeout(timers.get(h)); timers.delete(h); setKind(h, null); };
     const clearAll = () => { holes.forEach(clearHole); };
+    // between rounds two moles doze at the top of their holes
+    const doze = () => { [1, 5].forEach((i) => { if (holes[i]) setKind(holes[i], 'peek'); }); };
 
     const spawn = () => {
       if (!playing) return;
@@ -53,7 +55,8 @@
       clearAll();
       startBtn.textContent = 'Play again';
       startBtn.disabled = false;
-      let text = `Time! You whacked ${score} points worth.`;
+      const verdict = score >= 200 ? 'The marrows are safe. Mum owes you a cuppa.' : score >= 100 ? 'Respectable lawn defence.' : 'The moles are already planning a party.';
+      let text = `Time! ${score} points. ${verdict}`;
       if (score > best) {
         best = score;
         bestEl.textContent = String(best);
@@ -61,6 +64,7 @@
         try { localStorage.setItem(KEY, String(best)); } catch (err) { /* ignore */ }
       }
       msg.textContent = text;
+      doze();
     };
     const start = () => {
       clearAll();
@@ -71,7 +75,7 @@
       playing = true;
       startBtn.disabled = true;
       startBtn.textContent = 'Digging...';
-      msg.textContent = 'Go go go!';
+      msg.textContent = 'Here they come! Mind Gerald.';
       clock = setInterval(() => {
         if (document.hidden) return;
         left -= 1;
@@ -81,7 +85,10 @@
       spawner = setTimeout(spawn, 300);
     };
     const whack = (h) => {
-      if (!playing) return;
+      if (!playing) {
+        if (h.dataset.kind === 'peek') msg.textContent = 'Shh, they are napping. Press Start digging! to wake the whole tunnel.';
+        return;
+      }
       const kind = h.dataset.kind;
       if (kind !== 'mole' && kind !== 'gnome') return;
       clearTimeout(timers.get(h));
@@ -97,5 +104,6 @@
       if (/^[1-9]$/.test(ev.key)) whack(holes[Number(ev.key) - 1]);
     });
     startBtn.addEventListener('click', start);
+    doze();
   });
 })();

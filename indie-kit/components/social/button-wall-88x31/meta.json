@@ -4,8 +4,20 @@
   "category": "social",
   "pattern": "button-wall-88x31",
   "summary": "A board of twelve neighbour buttons at the classic 88x31 size, each drawn in CSS with its own pattern, plus a shuffle.",
-  "tags": ["buttons", "88x31", "neighbours", "friends", "links", "wall"],
-  "aesthetics": ["web1", "90s", "pixel", "handmade"],
+  "tags": [
+    "buttons",
+    "88x31",
+    "neighbours",
+    "friends",
+    "links",
+    "wall"
+  ],
+  "aesthetics": [
+    "web1",
+    "90s",
+    "pixel",
+    "handmade"
+  ],
   "provenance": "common-pattern",
   "sources": [],
   "tokens": {
@@ -16,12 +28,18 @@
     "--ik-edge": "board outline",
     "--ik-gap": "space between buttons",
     "--ik-wiggle": "hover wiggle time",
-    "--ik-bg": "per-button base colour (set inline on each button)",
+    "--ik-bg": "per-button base colour (set in each button's modifier class)",
     "--ik-pat": "per-button pattern colour",
     "--ik-plate": "per-button text plate colour",
-    "--ik-fg": "per-button text colour"
+    "--ik-fg": "per-button text colour",
+    "--ik-zoom": "magnification of the --big variant on wide screens",
+    "--ik-focus": "keyboard focus outline"
   },
-  "slots": ["board title", "intro line", "each button's name, pattern (data-p) and four colours"],
+  "slots": [
+    "board title",
+    "intro line",
+    "each button's name, pattern (data-p) and colour modifier class (__btn--<name>)"
+  ],
   "js": true,
   "motion": "css",
   "a11y": "Each button is a link with readable text on a solid plate; the status line is a polite live region; hover wiggle is also triggered by keyboard focus and removed with reduced motion.",

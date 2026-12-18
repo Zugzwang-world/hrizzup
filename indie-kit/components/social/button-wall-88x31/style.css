@@ -23,6 +23,8 @@
   --ik-edge: #2b2118;
   --ik-gap: 8px;
   --ik-wiggle: 0.35s;
+  --ik-zoom: 1.6;
+  --ik-focus: #1a5fd0;
   font-family: var(--ik-font);
   color: var(--ik-ink);
   background: var(--ik-board);
@@ -74,6 +76,19 @@
 .ik-button-wall-88x31__btn[data-p="diag"] { background-image: repeating-linear-gradient(45deg, var(--ik-pat) 0 3px, transparent 3px 8px); }
 .ik-button-wall-88x31__btn[data-p="plain"] { background-image: linear-gradient(var(--ik-pat), var(--ik-pat)); background-size: 100% 1px; background-position: 0 50%; background-repeat: no-repeat; }
 .ik-button-wall-88x31__btn[data-p="stars"] { background-image: radial-gradient(var(--ik-pat) 1px, transparent 1.4px), radial-gradient(var(--ik-pat) 0.8px, transparent 1.2px); background-size: 17px 13px, 11px 9px; background-position: 2px 3px, 7px 1px; }
+/* Each neighbour's colours: background, pattern, name plate, name text. */
+.ik-button-wall-88x31__btn--toast-club { --ik-bg: #ff9f43; --ik-pat: #ffd08a; --ik-plate: #3b1d00; --ik-fg: #ffe9c4; }
+.ik-button-wall-88x31__btn--moss-fm { --ik-bg: #2e7d32; --ik-pat: #43a047; --ik-plate: #0d2b10; --ik-fg: #d7ffd9; }
+.ik-button-wall-88x31__btn--pixel-ponds { --ik-bg: #1976d2; --ik-pat: #64b5f6; --ik-plate: #08203f; --ik-fg: #e3f2ff; }
+.ik-button-wall-88x31__btn--neon-nap { --ik-bg: #ff4fa3; --ik-pat: #7b2cff; --ik-plate: #ffffff; --ik-fg: #3a0a52; }
+.ik-button-wall-88x31__btn--sky-log { --ik-bg: #101a3a; --ik-pat: #2b4a9a; --ik-plate: #ffe14d; --ik-fg: #101a3a; }
+.ik-button-wall-88x31__btn--sun-cat { --ik-bg: #ffd54f; --ik-pat: #ffb300; --ik-plate: #5a2d00; --ik-fg: #fff3c4; }
+.ik-button-wall-88x31__btn--old-tv { --ik-bg: #263238; --ik-pat: #37474f; --ik-plate: #7dffb0; --ik-fg: #05210f; }
+.ik-button-wall-88x31__btn--zig-zag-zine { --ik-bg: #e91e63; --ik-pat: #ad1457; --ik-plate: #fff0f6; --ik-fg: #6a0832; }
+.ik-button-wall-88x31__btn--red-brick-records { --ik-bg: #8d3b2a; --ik-pat: #b4574a; --ik-plate: #fff1e0; --ik-fg: #4a1a10; }
+.ik-button-wall-88x31__btn--tea-punk { --ik-bg: #00897b; --ik-pat: #4db6ac; --ik-plate: #002b27; --ik-fg: #c9fff7; }
+.ik-button-wall-88x31__btn--no-bugs-society { --ik-bg: #fafafa; --ik-pat: #cfd8dc; --ik-plate: #111111; --ik-fg: #fafafa; }
+.ik-button-wall-88x31__btn--moon-base-zero { --ik-bg: #3d1a78; --ik-pat: #ffffff; --ik-plate: #ffeb99; --ik-fg: #2a1050; }
 .ik-button-wall-88x31__txt {
   padding: 0 4px;
   font-family: var(--ik-pixel-font);
@@ -88,7 +103,7 @@
 .ik-button-wall-88x31__btn:hover,
 .ik-button-wall-88x31__btn:focus-visible { animation: ik-button-wall-88x31-wiggle var(--ik-wiggle) steps(4) 1; }
 .ik-button-wall-88x31__btn:focus-visible,
-.ik-button-wall-88x31__shuffle:focus-visible { outline: 3px solid #1a5fd0; outline-offset: 2px; }
+.ik-button-wall-88x31__shuffle:focus-visible { outline: 3px solid var(--ik-focus); outline-offset: 2px; }
 .ik-button-wall-88x31__bar { display: flex; align-items: center; justify-content: space-between; flex-wrap: wrap; gap: 8px; margin: 10px 0 0; font-family: var(--ik-pixel-font); font-size: 12px; }
 .ik-button-wall-88x31__shuffle {
   font: inherit;
@@ -101,6 +116,10 @@
   cursor: pointer;
 }
 .ik-button-wall-88x31__shuffle:active { border-color: #8f8264 #fff7e0 #fff7e0 #8f8264; }
+/* Show-off size: the whole board magnified, pixels kept crisp, only where it fits. */
+@media (min-width: 860px) {
+  .ik-button-wall-88x31--big { zoom: var(--ik-zoom); }
+}
 @keyframes ik-button-wall-88x31-wiggle {
   0% { transform: translate(0, 0); }
   25% { transform: translate(-2px, 1px); }

@@ -1,0 +1,30 @@
+{
+  "id": "social/ghostring-two-row-bar",
+  "name": "Ghost ring two-row bar",
+  "category": "social",
+  "pattern": "webring-nav-bar",
+  "summary": "Webring bar with a floating ghost between previous and next, plus a second row of plain prev, rand, next text links.",
+  "tags": ["webring", "navigation", "ghost", "ring", "random", "prev", "next"],
+  "aesthetics": ["gothic", "spooky", "web1"],
+  "provenance": "observed",
+  "sources": [
+    { "site": "caitsith.neocities.org", "url": "https://caitsith.neocities.org/", "note": "A ghost-themed webring bar offered previous, home and next, with a second text row of prev, rand and next." }
+  ],
+  "tokens": {
+    "--ik-font": "heading font",
+    "--ik-mono": "text-row font",
+    "--ik-bg": "panel colour",
+    "--ik-edge": "border colour",
+    "--ik-text": "text colour",
+    "--ik-link": "link colour",
+    "--ik-ghost": "ghost fill",
+    "--ik-ghost-eye": "ghost eye colour",
+    "--ik-glow": "glow colour",
+    "--ik-float": "ghost float duration"
+  },
+  "slots": ["ring name", "member list", "link targets (data-ik-go)"],
+  "js": true,
+  "motion": "css",
+  "a11y": "Labelled nav with plain links, visible focus and a polite readout; reduced motion stops the ghost float.",
+  "seen_on": []
+}

@@ -15,6 +15,7 @@
   --ik-text: #f1ecff;
   --ik-gold: #ffd98a;
   --ik-drift: 38s;
+  --ik-meteor: 11s;
   --ik-px: 0;
   --ik-py: 0;
   position: relative;
@@ -116,6 +117,31 @@
   box-shadow: 0 0 0 4px rgba(255, 226, 176, 0.18);
 }
 
+.ik-nebula-gradient__chart {
+  position: absolute;
+  right: 14%; top: 16%;
+  width: clamp(140px, 26vw, 250px);
+  height: auto;
+  overflow: visible;
+}
+.ik-nebula-gradient__chart-line { fill: none; stroke: var(--ik-gold); stroke-width: 1; stroke-dasharray: 3 5; opacity: 0.55; }
+.ik-nebula-gradient__chart-stars { fill: var(--ik-star); }
+.ik-nebula-gradient__chart-label { fill: var(--ik-gold); font-family: var(--ik-font); font-style: italic; font-size: 11px; opacity: 0.85; }
+
+.ik-nebula-gradient__layer--meteor { inset: 0; }
+.ik-nebula-gradient__meteor {
+  position: absolute;
+  left: 62%; top: 8%;
+  width: clamp(90px, 16vw, 170px);
+  height: 2px;
+  border-radius: 2px;
+  background: linear-gradient(90deg, transparent, var(--ik-star));
+  transform: rotate(155deg) translateX(0);
+  transform-origin: right center;
+  opacity: 0;
+  animation: ik-nebula-gradient-meteor var(--ik-meteor) linear infinite;
+}
+
 .ik-nebula-gradient__card {
   position: relative;
   box-sizing: border-box;
@@ -133,6 +159,12 @@
 .ik-nebula-gradient__list { margin: 0 0 12px; padding: 0; list-style: none; font-size: 14px; line-height: 1.6; }
 .ik-nebula-gradient__list li { border-top: 1px dotted rgba(255, 217, 138, 0.4); padding: 3px 0; }
 .ik-nebula-gradient__list span { display: inline-block; min-width: 82px; color: var(--ik-gold); }
+.ik-nebula-gradient__issue { white-space: nowrap; }
+.ik-nebula-gradient__seeing { margin: 0 0 14px; font-size: 13px; letter-spacing: 0.06em; color: var(--ik-gold); display: flex; flex-wrap: wrap; align-items: center; gap: 4px 10px; }
+.ik-nebula-gradient__pips { display: inline-flex; gap: 3px; }
+.ik-nebula-gradient__pips b,
+.ik-nebula-gradient__pips i { width: 8px; height: 8px; box-sizing: border-box; border: 1px solid var(--ik-gold); }
+.ik-nebula-gradient__pips b { background: var(--ik-gold); }
 .ik-nebula-gradient__links { margin: 0; display: flex; flex-wrap: wrap; gap: 16px; }
 .ik-nebula-gradient__links a { color: var(--ik-gold); }
 .ik-nebula-gradient__links a:hover,
@@ -142,6 +174,12 @@
   from { transform: translate(-4%, 3%) scale(1) rotate(0deg); }
   to { transform: translate(5%, -4%) scale(1.14) rotate(14deg); }
 }
+@keyframes ik-nebula-gradient-meteor {
+  0%, 86% { opacity: 0; transform: rotate(155deg) translateX(0); }
+  88% { opacity: 0.9; }
+  96% { opacity: 0; transform: rotate(155deg) translateX(-240px); }
+  100% { opacity: 0; transform: rotate(155deg) translateX(-240px); }
+}
 @keyframes ik-nebula-gradient-twinkle {
   from { opacity: 0.45; }
   to { opacity: 1; }
@@ -150,5 +188,6 @@
 @media (prefers-reduced-motion: reduce) {
   .ik-nebula-gradient__cloud,
   .ik-nebula-gradient__layer--stars-near { animation: none; }
+  .ik-nebula-gradient__meteor { animation: none; opacity: 0; }
   .ik-nebula-gradient__layer { transition: none; }
 }

@@ -10,7 +10,12 @@
 <main class="ik-demo__stage">
 <!-- ik:start -->
 <section class="ik-marquee-horizontal" aria-label="Station news ticker">
-  <p class="ik-marquee-horizontal__tag">WKLP 88.3 &#9733; low-power radio</p>
+  <header class="ik-marquee-horizontal__head">
+    <p class="ik-marquee-horizontal__call">WKLP <span class="ik-marquee-horizontal__freq">88.3</span></p>
+    <p class="ik-marquee-horizontal__tag">low-power radio from a garage on Fennel Street<br>range: about four houses and the bakery</p>
+    <p class="ik-marquee-horizontal__onair"><span class="ik-marquee-horizontal__lamp" aria-hidden="true"></span>ON AIR</p>
+  </header>
+  <p class="ik-marquee-horizontal__label">Station news</p>
   <div class="ik-marquee-horizontal__window" tabindex="0">
     <div class="ik-marquee-horizontal__track">
       <ul class="ik-marquee-horizontal__list">
@@ -27,7 +32,22 @@
       </ul>
     </div>
   </div>
-  <p class="ik-marquee-horizontal__hint">hover or tab in to hold it still</p>
+  <p class="ik-marquee-horizontal__label">Now playing</p>
+  <div class="ik-marquee-horizontal__window ik-marquee-horizontal__window--reverse" tabindex="0">
+    <div class="ik-marquee-horizontal__track">
+      <ul class="ik-marquee-horizontal__list">
+        <li>Now spinning: &ldquo;Kettle on the Moon&rdquo; by The Damp Postcards</li>
+        <li>Up next: Nana Odette reads the shipping forecast for the canal</li>
+        <li>Then: forty minutes of rain recorded off the roof, by request</li>
+      </ul>
+      <ul class="ik-marquee-horizontal__list" aria-hidden="true">
+        <li>Now spinning: &ldquo;Kettle on the Moon&rdquo; by The Damp Postcards</li>
+        <li>Up next: Nana Odette reads the shipping forecast for the canal</li>
+        <li>Then: forty minutes of rain recorded off the roof, by request</li>
+      </ul>
+    </div>
+  </div>
+  <p class="ik-marquee-horizontal__hint">hover or tab into a bar to hold it still</p>
 </section>
 <!-- ik:end -->
 </main>

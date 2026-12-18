@@ -24,7 +24,7 @@ Common indie-web pattern; no single source.
 | `--ik-height` | demo scroll-box height |
 | `--ik-launch-time` | rocket launch length |
 
-Slots: the button label, the page content, `data-ik-threshold` (pixels scrolled before it shows).
+Slots: the button label, the page content, `data-ik-threshold` (pixels scrolled before it shows), `data-ik-start` (optional starting scroll offset in the boxed version; the demo opens part-way down so the rocket is already visible; delete it on a real page).
 
 ## Behaviour
 A throttled scroll listener toggles `is-away` and updates the percentage. Click smooth-scrolls to the top (instant with reduced motion) and returns focus to the page. For a whole-page version put `data-ik-scope="window"` on the root and move the dock out into the body. Nothing is stored. Reduced motion removes the slide-in, flame flicker and launch.

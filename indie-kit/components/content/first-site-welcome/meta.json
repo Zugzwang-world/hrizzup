@@ -1,0 +1,26 @@
+{
+  "id": "content/first-site-welcome",
+  "name": "First-site welcome card",
+  "category": "content",
+  "pattern": "about-me-card",
+  "summary": "A cheerful 'my very first website' welcome with a recommended 1920x1080 view and a live diagram of how your window compares.",
+  "tags": ["welcome", "about", "first site", "resolution", "construction", "intro", "viewing"],
+  "aesthetics": ["web1", "90s", "maximalist"],
+  "provenance": "observed",
+  "sources": [{"site": "toribytez.neocities.org", "url": "https://toribytez.neocities.org/", "note": "A short welcome saying it is a first, experimental site and recommending a 1920x1080 desktop view."}],
+  "tokens": {
+    "--ik-font": "body font",
+    "--ik-mono": "label font",
+    "--ik-paper": "card background",
+    "--ik-ink": "text colour",
+    "--ik-hot": "headline pink",
+    "--ik-cool": "link and badge blue",
+    "--ik-warn": "construction tape yellow",
+    "--ik-ok": "good-fit message colour"
+  },
+  "slots": ["site number badge", "welcome text", "signature", "ideal size (data-ik-ideal-w, data-ik-ideal-h)"],
+  "js": true,
+  "motion": "none",
+  "a11y": "Plain headings and paragraphs; the verdict is a polite live region and the screen diagram is decorative; the small size change honours reduced motion.",
+  "seen_on": []
+}

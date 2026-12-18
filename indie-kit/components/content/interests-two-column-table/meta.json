@@ -1,0 +1,35 @@
+{
+  "id": "content/interests-two-column-table",
+  "name": "Interests table (two columns)",
+  "category": "content",
+  "pattern": "stats-table-retro",
+  "summary": "A two-column interests table (General, Music, Movies, TV, Games) with clickable favourites and a search box that lights up matches.",
+  "tags": ["interests", "table", "about me", "favourites", "profile", "search"],
+  "aesthetics": ["90s", "web1", "maximalist"],
+  "provenance": "observed",
+  "sources": [
+    {
+      "site": "combatbaby.neocities.org",
+      "url": "https://combatbaby.neocities.org/",
+      "note": "An interests table with category labels on the left (general, music, movies, TV, games) and a list of likes on the right."
+    }
+  ],
+  "tokens": {
+    "--ik-font": "body font",
+    "--ik-title-font": "title and row-label font",
+    "--ik-page": "panel background",
+    "--ik-ink": "text colour",
+    "--ik-head-bg": "title bar and row label colour",
+    "--ik-head-ink": "text on those",
+    "--ik-border": "borders",
+    "--ik-row-a": "odd row background",
+    "--ik-row-b": "even row background",
+    "--ik-fave": "favourite colour",
+    "--ik-hit": "search highlight"
+  },
+  "slots": ["title", "category names", "interest items"],
+  "js": true,
+  "motion": "none",
+  "a11y": "A real table with row headers; each interest is a toggle button (aria-pressed); search results are announced politely; focus is clearly outlined.",
+  "seen_on": []
+}

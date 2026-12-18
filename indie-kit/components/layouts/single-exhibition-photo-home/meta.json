@@ -1,0 +1,33 @@
+{
+  "id": "layouts/single-exhibition-photo-home",
+  "name": "Single exhibition photo home",
+  "category": "layouts",
+  "pattern": "single-photo-manifesto-home",
+  "summary": "A manifesto-style home page: one short heading, one black-and-white exhibition photograph, a caption and three quiet links.",
+  "tags": ["home", "photo", "manifesto", "minimal", "black and white", "museum"],
+  "aesthetics": ["minimal", "handmade"],
+  "provenance": "observed",
+  "sources": [
+    {
+      "site": "winter537.org",
+      "url": "https://winter537.org/",
+      "note": "The home page is a single black-and-white photograph of a historical exhibition under a short heading, with nothing else competing."
+    }
+  ],
+  "tokens": {
+    "--ik-font": "page font",
+    "--ik-bg": "page background",
+    "--ik-text": "heading and body colour",
+    "--ik-muted": "caption and footer colour",
+    "--ik-link": "link colour",
+    "--ik-rule": "photo border",
+    "--ik-photo-width": "maximum photo width",
+    "--ik-title-size": "heading size",
+    "--ik-fade-time": "length of the develop-in fade"
+  },
+  "slots": ["heading", "kicker line", "photograph (inline SVG, swap for an img)", "caption", "three links"],
+  "js": false,
+  "motion": "css",
+  "a11y": "The photo is a role=img with a full description; one h1; links are real anchors with visible focus; the develop-in fade is removed with reduced motion.",
+  "seen_on": []
+}

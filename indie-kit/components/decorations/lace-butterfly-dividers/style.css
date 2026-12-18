@@ -1,0 +1,135 @@
+/* Demo backdrop: blush stationery page. */
+.ik-demo { margin: 0; }
+.ik-demo__stage {
+  min-height: 100vh;
+  display: grid;
+  place-items: center;
+  padding: 18px;
+  box-sizing: border-box;
+  background-color: #f3d4dc;
+  background-image: radial-gradient(#fff6 2px, transparent 3px);
+  background-size: 22px 22px;
+}
+.ik-demo__page {
+  width: min(100%, 780px);
+  padding: 0 clamp(14px, 4vw, 34px) 8px;
+  background: #fff9f6;
+  border: 1px solid #d9a9ba;
+  box-shadow: 0 0 0 6px #fff9f6, 0 0 0 7px #d9a9ba, 8px 10px 0 rgba(107, 58, 88, 0.25);
+  font-family: Georgia, serif;
+  color: #5a2f49;
+  box-sizing: border-box;
+}
+.ik-demo__h { margin: 8px 0 6px; text-align: center; font: italic normal clamp(24px, 6vw, 36px) Georgia, serif; color: #8a3b66; }
+.ik-demo__p { margin: 0 auto 6px; max-width: 56ch; text-align: center; line-height: 1.55; font-size: 16px; }
+.ik-demo__p--small { font-size: 14px; font-style: italic; margin-top: 8px; }
+.ik-demo__cols { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 18px; margin: 6px 0 4px; }
+
+/* Component */
+.ik-lace-butterfly-dividers {
+  --ik-lace: #f2b8cb;
+  --ik-lace-dark: #c9779b;
+  --ik-wing: #f08fb5;
+  --ik-wing-2: #8fc7ee;
+  --ik-paper: #fff9f6;
+  --ik-ink: #5a2f49;
+  --ik-flap-time: 1.8s;
+  color: var(--ik-wing);
+  box-sizing: border-box;
+}
+.ik-lace-butterfly-dividers *, .ik-lace-butterfly-dividers::before, .ik-lace-butterfly-dividers::after { box-sizing: border-box; }
+.ik-lace-butterfly-dividers__defs { position: absolute; width: 0; height: 0; overflow: hidden; }
+
+/* scalloped lace edge across the very top of the page */
+.ik-lace-butterfly-dividers--edge,
+.ik-lace-butterfly-dividers--scallop {
+  height: 22px;
+  margin: 0 calc(clamp(14px, 4vw, 34px) * -1);
+  background:
+    radial-gradient(circle at 11px 0, var(--ik-paper) 0 6px, transparent 6.5px) 0 0 / 22px 22px repeat-x,
+    radial-gradient(circle at 11px 0, var(--ik-lace) 0 9px, var(--ik-lace-dark) 9.5px 10.5px, transparent 11px) 0 0 / 22px 22px repeat-x;
+}
+.ik-lace-butterfly-dividers--scallop { transform: scaleY(-1); margin-top: 6px; }
+
+/* ribbon: line, butterfly, line */
+.ik-lace-butterfly-dividers--ribbon {
+  display: flex;
+  align-items: center;
+  gap: 10px;
+  margin: 14px 0;
+}
+.ik-lace-butterfly-dividers__line {
+  flex: 1;
+  height: 12px;
+  background:
+    radial-gradient(circle, var(--ik-lace-dark) 0 1.6px, transparent 2px) 0 50% / 12px 12px repeat-x,
+    linear-gradient(var(--ik-lace) 0 0) 0 50% / 100% 2px no-repeat;
+}
+.ik-lace-butterfly-dividers__bf {
+  width: 44px;
+  height: 33px;
+  flex: none;
+  transform-origin: 50% 60%;
+  animation: ik-lace-butterfly-dividers-flap var(--ik-flap-time) ease-in-out infinite;
+}
+.ik-lace-butterfly-dividers--ribbon .ik-lace-butterfly-dividers__bf { width: 58px; height: 44px; }
+
+/* chain of butterflies, alternating colours */
+.ik-lace-butterfly-dividers--chain { display: flex; justify-content: space-around; align-items: center; padding: 8px 4px; margin: 12px 0; border-block: 2px dotted var(--ik-lace-dark); }
+.ik-lace-butterfly-dividers--chain .ik-lace-butterfly-dividers__bf:nth-child(even) { color: var(--ik-wing-2); animation-delay: -0.7s; width: 34px; height: 26px; }
+.ik-lace-butterfly-dividers--chain .ik-lace-butterfly-dividers__bf:nth-child(3n) { animation-delay: -1.2s; }
+
+/* lace tile band: woven rings drawn from one coordinated pattern */
+.ik-lace-butterfly-dividers--tile {
+  height: 34px;
+  margin: 10px 0;
+  background-color: var(--ik-paper);
+  background-image:
+    radial-gradient(circle at 50% 50%, transparent 0 5px, var(--ik-lace-dark) 5.5px 6.5px, transparent 7px),
+    radial-gradient(circle at 0 50%, var(--ik-lace) 0 6px, transparent 6.5px),
+    radial-gradient(circle at 100% 50%, var(--ik-lace) 0 6px, transparent 6.5px),
+    radial-gradient(circle at 50% 50%, var(--ik-wing-2) 0 2px, transparent 2.5px);
+  background-size: 34px 34px;
+  border-block: 2px solid var(--ik-lace-dark);
+}
+
+/* card with lace corner overlays */
+.ik-lace-butterfly-dividers--card {
+  position: relative;
+  padding: 16px 16px 14px 20px;
+  background: #fff;
+  border: 2px solid var(--ik-lace-dark);
+  outline: 4px solid #fff;
+  outline-offset: -8px;
+  color: var(--ik-ink);
+  min-height: 150px;
+  overflow: hidden;
+}
+.ik-lace-butterfly-dividers--card::before,
+.ik-lace-butterfly-dividers--card::after {
+  content: "";
+  position: absolute;
+  width: 56px;
+  height: 56px;
+  background:
+    radial-gradient(circle at 0 0, transparent 0 14px, var(--ik-lace-dark) 14.5px 15.5px, transparent 16px, transparent 24px, var(--ik-lace) 24.5px 25.5px, transparent 26px, transparent 34px, var(--ik-lace-dark) 34.5px 35.5px, transparent 36px);
+  pointer-events: none;
+}
+.ik-lace-butterfly-dividers--card::before { top: 0; left: 0; }
+.ik-lace-butterfly-dividers--card::after { bottom: 0; right: 0; transform: rotate(180deg); }
+.ik-lace-butterfly-dividers--blue { --ik-lace: #b5d8f0; --ik-lace-dark: #5f9cc4; }
+.ik-lace-butterfly-dividers__title { margin: 6px 0 6px 18px; font: italic normal 22px Georgia, serif; color: #8a3b66; }
+.ik-lace-butterfly-dividers--blue .ik-lace-butterfly-dividers__title { color: #2f6a94; }
+.ik-lace-butterfly-dividers--card p { margin: 0 0 0 18px; font-size: 16px; line-height: 1.55; }
+
+@keyframes ik-lace-butterfly-dividers-flap {
+  0%, 100% { transform: scaleX(1) rotate(-4deg); }
+  50% { transform: scaleX(0.55) rotate(4deg); }
+}
+@media (max-width: 560px) {
+  .ik-demo__cols { grid-template-columns: 1fr; }
+  .ik-lace-butterfly-dividers--chain .ik-lace-butterfly-dividers__bf:nth-child(n+6) { display: none; }
+}
+@media (prefers-reduced-motion: reduce) {
+  .ik-lace-butterfly-dividers__bf { animation: none; }
+}

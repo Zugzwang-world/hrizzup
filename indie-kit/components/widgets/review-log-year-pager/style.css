@@ -1,0 +1,49 @@
+/* Demo backdrop: a dark violet game-shop wall with tiny stars. */
+.ik-demo { margin: 0; }
+.ik-demo__stage {
+  min-height: 100vh; box-sizing: border-box; display: grid; place-items: center; padding: 16px;
+  background-color: #1d1238;
+  background-image: radial-gradient(#6d58b8 1px, transparent 1.5px), radial-gradient(#3d2c78 1px, transparent 1.5px);
+  background-size: 30px 30px, 17px 17px; background-position: 0 0, 9px 11px;
+}
+
+.ik-review-log-year-pager {
+  --ik-font: Verdana, Geneva, sans-serif;
+  --ik-page: #fbf3de;
+  --ik-ink: #2a1f3d;
+  --ik-head: #ff9d2e;
+  --ik-head-ink: #2a1f3d;
+  --ik-line: #2a1f3d;
+  --ik-row: #ffe9b8;
+  --ik-star: #c2410c;
+  --ik-pager: #7a4cff;
+  --ik-pager-ink: #ffffff;
+  box-sizing: border-box; width: min(100%, 800px); padding: 14px; font-family: var(--ik-font); color: var(--ik-ink);
+  background: var(--ik-page); border: 4px solid var(--ik-line); box-shadow: 6px 6px 0 #0c0620;
+}
+.ik-review-log-year-pager__heading { margin: 0 0 8px; padding: 5px 10px; font: bold clamp(16px, 3vw, 22px) var(--ik-font); background: var(--ik-head); color: var(--ik-head-ink); border: 3px solid var(--ik-line); letter-spacing: .04em; }
+.ik-review-log-year-pager__pager { display: flex; flex-wrap: wrap; justify-content: center; gap: 8px; margin-bottom: 8px; }
+.ik-review-log-year-pager__year { font: bold 15px var(--ik-font); padding: 6px 14px; cursor: pointer; color: var(--ik-ink); background: var(--ik-row); border: 3px solid var(--ik-line); }
+.ik-review-log-year-pager__year:hover { background: #fff; }
+.ik-review-log-year-pager__year[aria-current="true"] { background: var(--ik-pager); color: var(--ik-pager-ink); }
+.ik-review-log-year-pager__year[aria-current="true"]::before { content: "\2605 ["; color: #ffe27a; }
+.ik-review-log-year-pager__year[aria-current="true"]::after { content: "] \2605"; color: #ffe27a; }
+.ik-review-log-year-pager__year:focus-visible { outline: 3px solid var(--ik-star); outline-offset: 2px; }
+.ik-review-log-year-pager__entries { display: grid; gap: 10px; }
+.ik-review-log-year-pager__entry { width: 100%; border-collapse: collapse; background: #fff; border: 3px solid var(--ik-line); table-layout: fixed; }
+.ik-review-log-year-pager__entry[hidden] { display: none; }
+.ik-review-log-year-pager__cover-cell { width: clamp(64px, 12%, 84px); padding: 6px; border-right: 3px solid var(--ik-line); vertical-align: top; background: var(--ik-row); }
+.ik-review-log-year-pager__title { padding: 6px 10px; text-align: left; font-size: clamp(14px, 2.6vw, 18px); background: var(--ik-head); border-bottom: 3px solid var(--ik-line); overflow-wrap: anywhere; }
+.ik-review-log-year-pager__stars { display: inline-block; margin-left: 8px; color: var(--ik-star); letter-spacing: .06em; white-space: nowrap; }
+.ik-review-log-year-pager__facts td { padding: 5px 10px; font-size: 12px; border-bottom: 2px dotted var(--ik-line); background: var(--ik-row); overflow-wrap: anywhere; }
+.ik-review-log-year-pager__facts b { text-transform: uppercase; font-size: 10px; letter-spacing: .1em; margin-right: 4px; color: var(--ik-star); }
+.ik-review-log-year-pager__review { padding: 8px 10px; font-size: 13px; line-height: 1.55; vertical-align: top; }
+.ik-review-log-year-pager__cover { display: block; width: 100%; aspect-ratio: 1 / 1; border: 3px solid var(--ik-line); box-shadow: 3px 3px 0 var(--ik-line); }
+.ik-review-log-year-pager__cover--a1 { background: radial-gradient(circle at 50% 40%, #ffe27a 0 14%, transparent 15%), linear-gradient(#1b1030, #3b2a6e); }
+.ik-review-log-year-pager__cover--a2 { background: linear-gradient(135deg, #ff7a59 25%, transparent 25%) 0 0 / 24px 24px, #ffd98a; }
+.ik-review-log-year-pager__cover--a3 { background: linear-gradient(#3b8a4a, #1d4a28 60%, #9be07a 60%); }
+.ik-review-log-year-pager__cover--a4 { background: repeating-linear-gradient(0deg, #1b8fb5 0 8px, #2fb3d9 8px 16px); }
+.ik-review-log-year-pager__cover--a5 { background: radial-gradient(circle at 30% 70%, #e63946 0 12%, transparent 13%), radial-gradient(circle at 70% 60%, #e63946 0 12%, transparent 13%), linear-gradient(#f4f1de, #bcd5b0); }
+.ik-review-log-year-pager__cover--a6 { background: conic-gradient(from 0deg, #ff4fa3, #ffe27a, #4fd0ff, #ff4fa3); }
+.ik-review-log-year-pager__foot { margin: 12px 0 0; text-align: center; font-size: 12px; }
+@media (max-width: 460px) { .ik-review-log-year-pager__facts td { display: block; border-bottom: 0; padding: 2px 8px; } .ik-review-log-year-pager__cover-cell { width: 64px; } }

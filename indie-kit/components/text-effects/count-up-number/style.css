@@ -58,13 +58,14 @@
   border: 3px solid var(--ik-ink);
   box-shadow: 4px 4px 0 var(--ik-ink);
   background: var(--ik-card-a);
+  container-type: inline-size;
 }
 .ik-count-up-number__card--b { background: var(--ik-card-b); transform: rotate(1deg); }
 .ik-count-up-number__card--c { background: var(--ik-card-c); transform: rotate(-1deg); }
 .ik-count-up-number__card--d { background: var(--ik-card-d); transform: rotate(0.8deg); }
 .ik-count-up-number__num {
   margin: 0;
-  font: normal clamp(40px, 7vw, 62px)/1 var(--ik-font);
+  font: normal clamp(30px, 23cqi, 62px)/1 var(--ik-font);
   font-variant-numeric: tabular-nums;
   letter-spacing: 0.01em;
   white-space: nowrap;

@@ -1,0 +1,45 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Paint forest doodle - indie-kit</title>
+<link rel="stylesheet" href="style.css">
+</head>
+<body class="ik-demo">
+<main class="ik-demo__stage">
+<!-- ik:start -->
+<figure class="ik-paint-forest-doodle">
+  <div class="ik-paint-forest-doodle__window">
+    <div class="ik-paint-forest-doodle__titlebar">
+      <span class="ik-paint-forest-doodle__title">forest_final_v3_REAL.bmp - Scribblepad</span>
+      <span class="ik-paint-forest-doodle__winbtns" aria-hidden="true"><i>_</i><i>▫</i><i>x</i></span>
+    </div>
+    <div class="ik-paint-forest-doodle__workspace">
+      <div class="ik-paint-forest-doodle__tools" role="group" aria-label="Tools">
+        <button class="ik-paint-forest-doodle__tool" type="button" data-ik-tool="pencil" aria-pressed="true" title="Pencil">✎</button>
+        <button class="ik-paint-forest-doodle__tool" type="button" data-ik-tool="brush" aria-pressed="false" title="Brush">🖌</button>
+        <button class="ik-paint-forest-doodle__tool" type="button" data-ik-tool="spray" aria-pressed="false" title="Spray can">∴</button>
+        <button class="ik-paint-forest-doodle__tool" type="button" data-ik-tool="eraser" aria-pressed="false" title="Eraser">▭</button>
+        <div class="ik-paint-forest-doodle__sizes" role="group" aria-label="Size">
+          <button class="ik-paint-forest-doodle__size" type="button" data-ik-size="1" aria-pressed="true" aria-label="Thin"><i></i></button>
+          <button class="ik-paint-forest-doodle__size" type="button" data-ik-size="3" aria-pressed="false" aria-label="Medium"><i></i></button>
+          <button class="ik-paint-forest-doodle__size" type="button" data-ik-size="6" aria-pressed="false" aria-label="Thick"><i></i></button>
+        </div>
+        <button class="ik-paint-forest-doodle__action" type="button" data-ik-action="revert">undo all</button>
+        <button class="ik-paint-forest-doodle__action" type="button" data-ik-action="blank">blank</button>
+      </div>
+      <div class="ik-paint-forest-doodle__paper">
+        <canvas class="ik-paint-forest-doodle__canvas" width="320" height="220" role="img" aria-label="A childlike drawing of a forest: pine trees, a yellow sun, mushrooms and a wobbly path. You can draw on it."></canvas>
+      </div>
+    </div>
+    <div class="ik-paint-forest-doodle__palette" role="group" aria-label="Colours"></div>
+    <div class="ik-paint-forest-doodle__status"><span class="ik-paint-forest-doodle__hint">draw with the mouse or your finger</span><span class="ik-paint-forest-doodle__pos">0, 0</span></div>
+  </div>
+  <figcaption class="ik-paint-forest-doodle__credit">All drawings by me, made with a mouse at 2 am. Please do not trace. Credit me if you trace.</figcaption>
+</figure>
+<!-- ik:end -->
+</main>
+<script src="script.js"></script>
+</body>
+</html>

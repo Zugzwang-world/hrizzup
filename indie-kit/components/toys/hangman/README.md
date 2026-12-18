@@ -9,7 +9,7 @@ Common indie-web pattern; no single source.
 
 ## Anatomy
 - `.ik-hangman` - root and tokens
-- `__board`: `__title`, `__hint`, `__word` (letter slots), `__status`, `__keys` (26 buttons), `__foot` (buttons and score)
+- `__board`: `__title`, `__hint`, `__word` (one `__chunk` per word, holding `__slot` letters, so words never split), `__status`, `__keys` (26 buttons), `__foot` (buttons and score)
 - `__figure`: `__svg` with `__frame`, `__man`, six `__part` shapes and a `__face`; `__lives`
 
 ## Customise

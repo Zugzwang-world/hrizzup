@@ -1,0 +1,27 @@
+{
+  "id": "content/be-warned-checklist",
+  "name": "Be-warned checklist",
+  "category": "content",
+  "pattern": "notice-warning-boxes",
+  "summary": "A cheeky 'this site may contain' warning list you tick off, with a desktop-only note, a goop meter and a gate button.",
+  "tags": ["warning", "notice", "checklist", "disclaimer", "entrance", "goop", "desktop"],
+  "aesthetics": ["gothic", "maximalist", "handmade"],
+  "provenance": "observed",
+  "sources": [{"site": "bridget.party", "url": "https://bridget.party/", "note": "A tongue-in-cheek list of things the site may contain (sounds, hover sounds, large images, unoptimized code, green goop) plus a note recommending desktop."}],
+  "tokens": {
+    "--ik-font": "display font",
+    "--ik-body": "body font",
+    "--ik-bg": "panel background",
+    "--ik-ink": "text colour",
+    "--ik-goop": "main slime green",
+    "--ik-goop-dark": "slime shadow green",
+    "--ik-tape": "warning yellow",
+    "--ik-edge": "outline colour",
+    "--ik-muted": "aside text colour"
+  },
+  "slots": ["kicker", "title", "warning items and asides", "desktop note", "result message"],
+  "js": true,
+  "motion": "css",
+  "a11y": "Real checkboxes with visible focus, progress announced in a polite live region; the drips stop and transitions drop under reduced motion.",
+  "seen_on": []
+}

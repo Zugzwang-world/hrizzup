@@ -25,7 +25,7 @@ Our survey of popular Neocities sites saw versions of it on:
 | Token | Controls |
 |---|---|
 | `--ik-font` | font stack |
-| `--ik-size` | badge width |
+| `--ik-size` | base size; the badge is 10 times this wide and every part scales with it (16px gives a classic 160px sidebar badge) |
 | `--ik-bg`, `--ik-text`, `--ik-border` | base colours |
 | `--ik-dot`, `--ik-dot-here` | member dots |
 | `--ik-star` | centre star |

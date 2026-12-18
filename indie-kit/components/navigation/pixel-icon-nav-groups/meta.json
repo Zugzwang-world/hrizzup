@@ -1,0 +1,34 @@
+{
+  "id": "navigation/pixel-icon-nav-groups",
+  "name": "Pixel icon nav groups",
+  "category": "navigation",
+  "pattern": "sitemap-tree-collapsible",
+  "summary": "A site menu split into collapsible drawers of pixel-icon links, with red NEW tags, open/close all and a you-are-here line.",
+  "tags": ["menu", "collapsible", "accordion", "pixel", "icons", "badges", "sidebar"],
+  "aesthetics": ["pixel", "handmade", "web1"],
+  "provenance": "observed",
+  "sources": [
+    {
+      "site": "petrapixel.neocities.org",
+      "url": "https://petrapixel.neocities.org/",
+      "note": "The home page groups its links into collapsible sections, each link with a small pixel icon and some marked as new."
+    }
+  ],
+  "tokens": {
+    "--ik-font": "font for everything",
+    "--ik-bg": "menu background",
+    "--ik-panel": "drawer header background",
+    "--ik-ink": "text and border colour",
+    "--ik-accent": "icon colour and current page colour",
+    "--ik-hover": "hover highlight",
+    "--ik-edge": "border and hard shadow colour",
+    "--ik-badge": "NEW tag background",
+    "--ik-badge-ink": "NEW tag text",
+    "--ik-speed": "arrow turn time"
+  },
+  "slots": ["drawer names", "links and icon names (data-icon)", "NEW tags", "title line"],
+  "js": true,
+  "motion": "css",
+  "a11y": "Drawer headers are real buttons with aria-expanded and aria-controls; the current link uses aria-current; reduced motion stops the hop and wiggle.",
+  "seen_on": []
+}

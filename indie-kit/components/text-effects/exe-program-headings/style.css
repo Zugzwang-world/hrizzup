@@ -1,0 +1,61 @@
+/* Demo backdrop: a lilac desktop with faint pixel checks. */
+.ik-demo { margin: 0; }
+.ik-demo__stage {
+  min-height: 100vh; box-sizing: border-box; display: grid; place-items: center; padding: 20px;
+  background-color: #b9a6e8;
+  background-image: linear-gradient(45deg, #c6b6ee 25%, transparent 25%, transparent 75%, #c6b6ee 75%),
+    linear-gradient(45deg, #c6b6ee 25%, transparent 25%, transparent 75%, #c6b6ee 75%);
+  background-size: 16px 16px; background-position: 0 0, 8px 8px;
+}
+
+.ik-exe-program-headings {
+  --ik-font: "Courier New", Courier, monospace;
+  --ik-face: #e9e4f7;
+  --ik-ink: #1d1536;
+  --ik-ext: #6a4bc2;
+  --ik-hi: #3c2a8a;
+  --ik-hi-ink: #ffffff;
+  --ik-light: #ffffff;
+  --ik-dark: #6c628f;
+  --ik-ok: #3be08a;
+  --ik-load-time: 1s;
+  font-family: var(--ik-font); color: var(--ik-ink);
+  width: min(100%, 780px); background: var(--ik-face);
+  border: 2px solid; border-color: var(--ik-light) var(--ik-dark) var(--ik-dark) var(--ik-light);
+  box-shadow: 4px 4px 0 #2a1e57;
+}
+.ik-exe-program-headings__bar { display: flex; flex-wrap: wrap; justify-content: space-between; gap: 6px; padding: 6px 10px; background: var(--ik-hi); color: var(--ik-hi-ink); font-size: 14px; font-weight: bold; }
+.ik-exe-program-headings__bar-meta { font-weight: normal; font-size: 12px; }
+.ik-exe-program-headings__prog { border-bottom: 1px solid var(--ik-dark); }
+.ik-exe-program-headings__head { margin: 0; font-size: 1em; }
+.ik-exe-program-headings__btn {
+  display: flex; align-items: center; gap: 12px; width: 100%; box-sizing: border-box;
+  padding: 22px 16px; background: none; border: 0; text-align: left; cursor: pointer;
+  font: inherit; color: inherit;
+}
+.ik-exe-program-headings__btn:hover, .ik-exe-program-headings__btn[aria-expanded="true"] { background: var(--ik-hi); color: var(--ik-hi-ink); }
+.ik-exe-program-headings__btn:focus-visible { outline: 3px dashed var(--ik-ext); outline-offset: -4px; }
+.ik-exe-program-headings__name { flex: 1; min-width: 0; overflow-wrap: anywhere; font-size: clamp(17px, 4.6vw, 32px); font-weight: bold; letter-spacing: .02em; }
+.ik-exe-program-headings__ext { color: var(--ik-ext); }
+.ik-exe-program-headings__btn:hover .ik-exe-program-headings__ext, .ik-exe-program-headings__btn[aria-expanded="true"] .ik-exe-program-headings__ext { color: #c9b8ff; }
+.ik-exe-program-headings__size { font-size: 12px; opacity: .8; white-space: nowrap; }
+.ik-exe-program-headings__icon {
+  flex: none; width: 24px; height: 24px; background: #fff; border: 2px solid #1d1536;
+  box-shadow: inset -4px -4px 0 #8f7bd6, inset 4px 4px 0 #c9b8ff;
+  --ik-c: #ff6bb0;
+  background-image: linear-gradient(var(--ik-c), var(--ik-c));
+  background-size: 8px 8px; background-repeat: no-repeat; background-position: center;
+}
+.ik-exe-program-headings__icon--b { --ik-c: #3be08a; } .ik-exe-program-headings__icon--c { --ik-c: #ffb02e; }
+.ik-exe-program-headings__icon--d { --ik-c: #e02e2e; } .ik-exe-program-headings__icon--e { --ik-c: #2e8fff; }
+.ik-exe-program-headings__load { margin: 0 12px 12px; position: relative; height: 22px; background: #fff; border: 2px solid; border-color: var(--ik-dark) var(--ik-light) var(--ik-light) var(--ik-dark); }
+.ik-exe-program-headings__load[hidden], .ik-exe-program-headings__body[hidden] { display: none; }
+.ik-exe-program-headings__load-fill { position: absolute; inset: 2px auto 2px 2px; width: 0; background: repeating-linear-gradient(90deg, var(--ik-hi) 0 10px, transparent 10px 12px); }
+.ik-exe-program-headings__load.is-running .ik-exe-program-headings__load-fill { animation: ik-exe-program-headings-fill var(--ik-run, 1s) steps(12) forwards; }
+.ik-exe-program-headings__load-text { position: relative; padding-left: 8px; font-size: 12px; mix-blend-mode: difference; color: #fff; line-height: 18px; }
+.ik-exe-program-headings__body { padding: 4px 16px 22px 56px; font-size: 17px; line-height: 1.6; }
+.ik-exe-program-headings__body p { margin: 0; }
+.ik-exe-program-headings__prog--bad .ik-exe-program-headings__body { background: #ffe9e9; border-left: 6px solid #d62222; margin: 0 12px 12px; padding: 12px; }
+@keyframes ik-exe-program-headings-fill { to { width: calc(100% - 4px); } }
+@media (max-width: 420px) { .ik-exe-program-headings__size { display: none; } .ik-exe-program-headings__body { padding-left: 16px; } }
+@media (prefers-reduced-motion: reduce) { .ik-exe-program-headings__load.is-running .ik-exe-program-headings__load-fill { animation: none; width: calc(100% - 4px); } }

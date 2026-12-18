@@ -87,9 +87,26 @@
   touch-action: none;
   white-space: nowrap;
 }
-.ik-fridge-magnets-poetry__word:nth-child(4n + 2) { background: var(--ik-tile-b); }
-.ik-fridge-magnets-poetry__word:nth-child(4n + 3) { background: var(--ik-tile-c); }
-.ik-fridge-magnets-poetry__word:nth-child(4n) { background: var(--ik-tile-d); }
+.ik-fridge-magnets-poetry__word:nth-of-type(4n + 2) { background: var(--ik-tile-b); }
+.ik-fridge-magnets-poetry__word:nth-of-type(4n + 3) { background: var(--ik-tile-c); }
+.ik-fridge-magnets-poetry__word:nth-of-type(4n) { background: var(--ik-tile-d); }
+.ik-fridge-magnets-poetry__strip {
+  position: absolute;
+  left: 0;
+  right: 0;
+  top: 68%;
+  bottom: 0;
+  border: 2px dashed var(--ik-door-edge);
+  border-radius: 6px;
+  background: rgba(255, 255, 255, 0.45);
+}
+.ik-fridge-magnets-poetry__strip span {
+  position: absolute;
+  right: 8px;
+  bottom: 4px;
+  font: italic 12px Georgia, serif;
+  color: #4d5550;
+}
 .ik-fridge-magnets-poetry__word.is-held {
   cursor: grabbing;
   box-shadow: 4px 7px 6px rgba(0, 0, 0, 0.35), 0 0 0 1px rgba(0, 0, 0, 0.25);

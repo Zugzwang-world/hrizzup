@@ -1,0 +1,34 @@
+{
+  "id": "navigation/icon-blurb-sidebar",
+  "name": "Icon and blurb sidebar",
+  "category": "navigation",
+  "pattern": "sidebar-link-boxes",
+  "summary": "A left column of ten page links, each with a round line icon, a lowercase label and a one-line description, beside a content panel.",
+  "tags": ["sidebar", "icons", "descriptions", "menu", "scene", "band-page", "navigation"],
+  "aesthetics": ["scene", "2000s", "maximalist"],
+  "provenance": "observed",
+  "sources": [
+    {
+      "site": "14-4ml.net",
+      "url": "https://14-4ml.net/home.html",
+      "note": "A left column of ten items, each with a small icon, a lowercase label and a short description line."
+    }
+  ],
+  "tokens": {
+    "--ik-font": "label and body font",
+    "--ik-mono": "description font",
+    "--ik-bg": "page background",
+    "--ik-panel": "sidebar background",
+    "--ik-ink": "main text",
+    "--ik-dim": "description text",
+    "--ik-pink": "banner, borders and shadow accent",
+    "--ik-lime": "icons, headings and current item",
+    "--ik-line": "divider colour",
+    "--ik-speed": "hover slide time"
+  },
+  "slots": ["site name and tagline", "ten items (label, blurb, icon)", "main panel copy (COPY table in script.js)"],
+  "js": true,
+  "motion": "css",
+  "a11y": "Items are real links with aria-current; the main panel is a polite live region; icons are decorative; reduced motion removes the hover slide.",
+  "seen_on": []
+}

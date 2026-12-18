@@ -20,7 +20,8 @@ Our survey of popular Neocities sites saw versions of it on:
 - `.ik-button-wall-88x31` - root board and token holder
 - `__title`, `__intro` - heading and note
 - `__grid` - list of buttons, auto-filling 88px columns
-- `__btn` - one 88x31 link; `data-p` picks the pattern, inline `--ik-bg`, `--ik-pat`, `--ik-plate`, `--ik-fg` pick the colours
+- `__btn` - one 88x31 link; `data-p` picks the pattern, a modifier class such as `__btn--toast-club` sets its `--ik-bg`, `--ik-pat`, `--ik-plate`, `--ik-fg`
+- `.ik-button-wall-88x31--big` - optional: magnifies the whole board by `--ik-zoom` on screens 860px and wider, so the pixels read at a glance
 - `__txt` - the text plate
 - `__bar` with `__status` and `__shuffle`
 
@@ -31,7 +32,9 @@ Our survey of popular Neocities sites saw versions of it on:
 | `--ik-board`, `--ik-ink`, `--ik-edge` | board colours |
 | `--ik-gap` | spacing between buttons |
 | `--ik-wiggle` | hover wiggle time |
-| `--ik-bg`, `--ik-pat`, `--ik-plate`, `--ik-fg` | per-button colours, set inline |
+| `--ik-bg`, `--ik-pat`, `--ik-plate`, `--ik-fg` | per-button colours, set in each `__btn--<name>` class |
+| `--ik-zoom` | magnification for the `--big` variant |
+| `--ik-focus` | keyboard focus outline |
 
 Slots: board title and intro, and each `<li>` (copy one, change `data-p`, `data-ik-site`, the colours and the two text lines). Patterns: stripes, checker, dots, grad, grid, rays, scan, zig, brick, diag, plain, stars.
 

@@ -1,0 +1,40 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Tiny transport strip - indie-kit</title>
+<link rel="stylesheet" href="style.css">
+</head>
+<body class="ik-demo">
+<main class="ik-demo__stage">
+<div class="ik-demo__page">
+<!-- ik:start -->
+<div class="ik-tiny-transport-strip" role="group" aria-label="Music player">
+  <button class="ik-tiny-transport-strip__btn" type="button" data-act="prev" aria-label="Previous track">
+    <svg viewBox="0 0 24 24" aria-hidden="true" xmlns="http://www.w3.org/2000/svg"><rect x="4" y="5" width="3.5" height="14"/><path d="M20 5v14L9 12z"/></svg>
+  </button>
+  <button class="ik-tiny-transport-strip__btn ik-tiny-transport-strip__btn--play" type="button" data-act="play" aria-label="Play" aria-pressed="false">
+    <svg class="ik-tiny-transport-strip__i-play" viewBox="0 0 24 24" aria-hidden="true" xmlns="http://www.w3.org/2000/svg"><path d="M6 4v16l14-8z"/></svg>
+    <svg class="ik-tiny-transport-strip__i-pause" viewBox="0 0 24 24" aria-hidden="true" xmlns="http://www.w3.org/2000/svg"><rect x="5" y="4" width="5" height="16"/><rect x="14" y="4" width="5" height="16"/></svg>
+  </button>
+  <button class="ik-tiny-transport-strip__btn" type="button" data-act="next" aria-label="Next track">
+    <svg viewBox="0 0 24 24" aria-hidden="true" xmlns="http://www.w3.org/2000/svg"><rect x="16.5" y="5" width="3.5" height="14"/><path d="M4 5v14l11-7z"/></svg>
+  </button>
+  <div class="ik-tiny-transport-strip__lcd">
+    <span class="ik-tiny-transport-strip__title" aria-live="polite">press play</span>
+    <span class="ik-tiny-transport-strip__time" role="timer" aria-label="Elapsed time">0:00 / 0:24</span>
+  </div>
+</div>
+<!-- ik:end -->
+<div class="ik-demo__content">
+  <h1 class="ik-demo__h1">Madame Oboe's Cabinet of Curios</h1>
+  <p>Welcome, welcome! Pour yourself a tea. The little music box above is for you: press the triangle and the cabinet hums. No autoplay here, I promise, I am not a monster.</p>
+  <p class="ik-demo__small">Best viewed with the curtains drawn. Last tidied: a Tuesday.</p>
+  <ul class="ik-demo__links"><li><a href="#">buttons</a></li><li><a href="#">teapots</a></li><li><a href="#">guestbook</a></li></ul>
+</div>
+</div>
+</main>
+<script src="script.js"></script>
+</body>
+</html>

@@ -1,0 +1,71 @@
+{
+  "site": "anlucas.neocities.org",
+  "url": "https://anlucas.neocities.org",
+  "title": "anlucas",
+  "fetched": [
+    "https://anlucas.neocities.org/"
+  ],
+  "summary": "Dense 90s-style home with animated gif header, icon button nav and badges; 10-year celebration. Nostalgic and busy.",
+  "aesthetics": [
+    "web1.0-nostalgia",
+    "gif-heavy"
+  ],
+  "palette": [],
+  "fonts": [],
+  "layout": "Centred single column divided by horizontal rules; one-cell table for the welcome; footer of badges.",
+  "elements": [
+    {
+      "pattern": "sparkle-overlay",
+      "category": "decorations",
+      "where": "https://anlucas.neocities.org/",
+      "desc": "Row of five animated gifs (fireworks, candle cake, neon) flanking the welcome heading.",
+      "standout": false
+    },
+    {
+      "pattern": "icon-button-nav",
+      "category": "navigation",
+      "where": "https://anlucas.neocities.org/",
+      "desc": "Eleven linked 88x31 icon buttons: home, about, art, gifs, games, links, html, guestbook, articles, buttons, downloads.",
+      "standout": true
+    },
+    {
+      "pattern": "table-era-grid",
+      "category": "layouts",
+      "where": "https://anlucas.neocities.org/",
+      "desc": "Welcome blurb in a single-cell table with fireplace gif.",
+      "standout": false
+    },
+    {
+      "pattern": "blinkies-150x20-set",
+      "category": "decorations",
+      "where": "https://anlucas.neocities.org/",
+      "desc": "Pink banner of two rows of flickering star gifs around a 'celebrating 10 years' caption.",
+      "standout": false
+    },
+    {
+      "pattern": "site-badges-made-with",
+      "category": "social",
+      "where": "https://anlucas.neocities.org/",
+      "desc": "Badge section with lava-lamp gifs, built-with and Neocities buttons.",
+      "standout": false
+    },
+    {
+      "pattern": "button-wall-88x31",
+      "category": "social",
+      "where": "https://anlucas.neocities.org/",
+      "desc": "Footer buttons: neocities, bookmark, self-promo, email icon.",
+      "standout": false
+    },
+    {
+      "pattern": "site-age-counter",
+      "category": "widgets",
+      "where": "https://anlucas.neocities.org/",
+      "desc": "Plaque gif with copyright line and 'est.' date.",
+      "standout": false
+    }
+  ],
+  "third_party": [
+    "Neocities"
+  ],
+  "notable": "Complete classic gif-and-button nav with a 10-year anniversary banner."
+}

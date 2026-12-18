@@ -10,7 +10,7 @@ Common indie-web pattern; no single source.
 ## Anatomy
 - `.ik-terminal-fullscreen` - root; scanlines and vignette are its `::before`
 - `__bar` - top status strip
-- `__screen` - the scrolling log (`role="log"`); contains `__logo`, `__line`s
+- `__screen` - the scrolling log (`role="log"`); opens with `__boot` (start-up lines) and `__fetch`, a system card holding the ASCII machine `__art`, the `__logo`, a `__facts` list and a `__swatch` of the palette, then `__line`s
 - `__nav` - command buttons (`data-ik-run`)
 - `__form`, `__label`, `__ps1`, `__input` - the prompt
 - `<template data-ik-cmd="name">` - the output of each command
@@ -25,7 +25,7 @@ Common indie-web pattern; no single source.
 | `--ik-glow` | text glow (`none` for flat text) |
 | `--ik-cursor-rate` | speed of the faint screen flicker |
 
-Slots: each `<template data-ik-cmd>` block, the buttons that run them, prompt text, the logo.
+Slots: the boot lines, the ASCII art and the facts in the system card, each `<template data-ik-cmd>` block, the buttons that run them, prompt text, the logo.
 
 ## Behaviour
 A button types its command into the prompt letter by letter, then runs it. Submitting the form runs whatever was typed. `clear` empties the log. Nothing is stored. With reduced motion, commands run instantly and the flicker is off.

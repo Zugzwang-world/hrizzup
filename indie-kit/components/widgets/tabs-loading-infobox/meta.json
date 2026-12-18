@@ -1,0 +1,33 @@
+{
+  "id": "widgets/tabs-loading-infobox",
+  "name": "Tabbed info box with loading placeholder",
+  "category": "widgets",
+  "pattern": "tabs-panel",
+  "summary": "A four-tab info box (news, videos, profile, contact) that shows a chunky loading bar before each panel appears.",
+  "tags": ["tabs", "infobox", "loading", "sidebar", "profile", "news"],
+  "aesthetics": ["handmade", "cottagecore", "web1"],
+  "provenance": "observed",
+  "sources": [
+    {
+      "site": "frammyjammy.com",
+      "url": "https://frammyjammy.com/",
+      "note": "An info box with four tabs (news, videos, profile, contact) whose content shows a loading placeholder first."
+    }
+  ],
+  "tokens": {
+    "--ik-font": "body font",
+    "--ik-head-font": "heading font",
+    "--ik-paper": "box and active tab background",
+    "--ik-ink": "text colour",
+    "--ik-accent": "headings, bar and shadow colour",
+    "--ik-tab-bg": "inactive tab colour",
+    "--ik-border": "dashed frame and tab outline",
+    "--ik-bar-bg": "loading bar trough",
+    "--ik-load-time": "how long the placeholder shows"
+  },
+  "slots": ["box title", "four tab names and panels", "loading messages", "delay (data-ik-delay, ms)"],
+  "js": true,
+  "motion": "css",
+  "a11y": "Proper tablist with arrow, Home and End keys; the loader is a polite status message; with reduced motion the bar is static and the wait is shortened.",
+  "seen_on": []
+}

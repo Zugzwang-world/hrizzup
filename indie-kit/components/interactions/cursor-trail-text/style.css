@@ -104,6 +104,10 @@
 }
 .ik-cursor-trail-text__link:hover em,
 .ik-cursor-trail-text__link:focus-visible em { color: var(--ik-screen); }
+.ik-cursor-trail-text__news { margin: 18px 18px 0; padding-bottom: 12px; }
+.ik-cursor-trail-text__bulletins { margin: 0; padding: 0; list-style: none; font-size: 15px; line-height: 1.45; color: #9bf5b6; }
+.ik-cursor-trail-text__bulletins li { padding: 3px 0; }
+.ik-cursor-trail-text__bulletins b { color: var(--ik-glow); font-weight: bold; margin-right: 8px; }
 .ik-cursor-trail-text__motd { margin: 0; line-height: 1.45; color: #9bf5b6; }
 .ik-cursor-trail-text__table { width: 100%; margin-bottom: 16px; border-collapse: collapse; font-size: 16px; }
 .ik-cursor-trail-text__table td { padding: 4px 6px 4px 0; border-bottom: 1px dashed var(--ik-border); }
@@ -120,7 +124,7 @@
   cursor: text;
 }
 .ik-cursor-trail-text__input:focus { outline: 3px solid var(--ik-snake); outline-offset: 1px; }
-.ik-cursor-trail-text__foot { margin: 16px 18px 0; font-size: 15px; color: #9bf5b6; }
+.ik-cursor-trail-text__foot { margin: 46px 18px 0; font-size: 15px; color: #9bf5b6; }
 .ik-cursor-trail-text__cursor { animation: ik-cursor-trail-text-blink 1.2s steps(1) infinite; }
 @keyframes ik-cursor-trail-text-blink {
   0%, 60% { opacity: 1; }

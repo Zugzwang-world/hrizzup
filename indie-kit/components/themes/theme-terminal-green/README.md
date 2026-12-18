@@ -12,6 +12,7 @@ Common indie-web pattern; no single source.
 - `__banner` - site title (`__title`), tagline (`__tagline`) and two decorative spans (`__deco`)
 - `__nav` - five links, the current one marked `aria-current="page"`
 - `__body` - the two columns: `__main` (`__about`, `__updates`) and `__side` (`__status`, `__badges`, `__counter`)
+- `__sysinfo` - an ASCII drawing of the home server (`__art`, a `pre` with `role="img"`) and a last prompt line (`__prompt`) with its own blinking cursor
 - `__box` - the shared panel class; `__heading`, `__link`, `__badge`, `__count`, `__footer`
 
 ## Customise

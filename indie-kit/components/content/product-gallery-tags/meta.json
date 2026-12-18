@@ -1,0 +1,29 @@
+{
+  "id": "content/product-gallery-tags",
+  "name": "Product gallery tags",
+  "category": "content",
+  "pattern": "layout-product-gallery",
+  "summary": "A shop shelf of layout thumbnails with free or premium stickers, a blurb, view demo and get code buttons, and a working filter.",
+  "tags": ["gallery", "shop", "templates", "free", "premium", "cards", "filter"],
+  "aesthetics": ["handmade", "zine", "minimal"],
+  "provenance": "observed",
+  "sources": [
+    { "site": "itinerae.shop", "url": "https://itinerae.shop/", "note": "A shop of website layouts shown as thumbnails with free or premium tags, a short blurb, and view demo and get code buttons." }
+  ],
+  "tokens": {
+    "--ik-bg": "panel paper",
+    "--ik-ink": "text and outlines",
+    "--ik-card": "card background",
+    "--ik-free": "free tag colour",
+    "--ik-premium": "premium tag colour",
+    "--ik-main": "main button colour",
+    "--ik-line": "outline thickness",
+    "--ik-font": "font",
+    "--ik-hover-time": "hover lift speed"
+  },
+  "slots": ["shop name and tagline", "each card name, blurb, tag and links", "thumbnail blocks"],
+  "js": true,
+  "motion": "css",
+  "a11y": "Filter chips are buttons with aria-pressed; cards are list items; thumbnails are decorative; reduced motion removes the hover lift.",
+  "seen_on": []
+}

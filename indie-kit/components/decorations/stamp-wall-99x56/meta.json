@@ -1,0 +1,44 @@
+{
+  "id": "decorations/stamp-wall-99x56",
+  "name": "Stamp wall (99x56)",
+  "category": "decorations",
+  "pattern": "stamps-99x56-set",
+  "summary": "A dense grid of 60 tiny perforated 99 by 56 pixel stamps in twelve palettes, with ten pixel icons and invented captions.",
+  "tags": [
+    "stamps",
+    "grid",
+    "pixel",
+    "collection",
+    "badges",
+    "scrapbook"
+  ],
+  "aesthetics": [
+    "pixel",
+    "y2k",
+    "kawaii",
+    "maximalist"
+  ],
+  "provenance": "observed",
+  "sources": [
+    {
+      "site": "y2kid.xyz",
+      "url": "https://y2kid.xyz/",
+      "note": "Around sixty small stamp and badge images were packed into one dense grid."
+    }
+  ],
+  "tokens": {
+    "--ik-paper": "colour of the perforated edge (match the page behind)",
+    "--ik-ink": "icon outline colour",
+    "--ik-font": "stamp lettering",
+    "--ik-hover-lift": "how far a stamp lifts on hover",
+    "--ik-tilt": "hover tilt"
+  },
+  "slots": [
+    "stamp list items",
+    "stamp caption words",
+    "icon names"
+  ],
+  "js": false,
+  "motion": "css",
+  "a11y": "Each stamp is an image with a spoken label; there are no tab stops; hover tilt is removed with reduced motion."
+}

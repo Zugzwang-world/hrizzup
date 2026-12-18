@@ -1,0 +1,36 @@
+# Bold label music block
+A plain homepage music box: bold "album:" labels over lists of track links, and a tiny pop-out player appears when you click one.
+
+## What it is
+The humblest music section: bold labels, album names, track names as links. On the original idea the links lead to a separate player page; here a small pop-out panel opens inside the box instead, with pause and stop, and an ordinary link to a full player page stays in the intro.
+
+## Seen on
+- [abnormalsweater.neocities.org](https://abnormalsweater.neocities.org/): the music block is a bold-labelled text list of albums and tracks linking to a separate web player page. Ours is an original rebuild of the idea, with our own copy and a built-in pop-out.
+
+## Anatomy
+- `.ik-bold-label-music-block` - root and tokens
+- `__head`, `__intro` - heading and intro line
+- `__list`, `__album` (the bold label), `__dd`, `__tracks` and `__track` links
+- `__pop` with `__bar`, `__close`, `__now`, `__ctl` (`__toggle`, `__stop`) - the pop-out player
+
+## Customise
+| Token | Controls |
+|---|---|
+| `--ik-bg`, `--ik-ink`, `--ik-border` | box |
+| `--ik-link`, `--ik-visited` | links |
+| `--ik-label` | bold labels |
+| `--ik-pop`, `--ik-pop-bar` | pop-out |
+| `--ik-font` | font |
+
+Slots: albums and tracks (each link has `data-n`, `data-title`, `data-album`).
+
+## Behaviour
+Clicking a track synthesizes a short riff (different per track) with WebAudio, shows the pop-out, and marks the track with a triangle. Pause and stop work; the x closes and stops. Nothing is stored or animated.
+
+## Accessibility
+Semantic list, keyboard-operable links and buttons, polite now-playing text, visible focus, AA contrast.
+
+## Remix ideas
+- A zine layout with typewriter labels and rubber-stamp year marks.
+- Terminal `ls` style listing with the player as a status line.
+- Collapse each album under a `<details>` toggle.

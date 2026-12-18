@@ -1,0 +1,68 @@
+/* Demo backdrop: a loud profile page with a checker tile. */
+.ik-demo { margin: 0; }
+.ik-demo__stage {
+  min-height: 100vh; box-sizing: border-box; display: grid; place-items: center;
+  padding: clamp(8px, 3vw, 26px);
+  background-color: #2b1b3d;
+  background-image: linear-gradient(45deg, #36234d 25%, transparent 25% 75%, #36234d 75%), linear-gradient(45deg, #36234d 25%, transparent 25% 75%, #36234d 75%);
+  background-size: 32px 32px; background-position: 0 0, 16px 16px;
+}
+
+.ik-userbox-chip-row {
+  --ik-font: "Trebuchet MS", sans-serif;
+  --ik-pixel: "Courier New", Courier, monospace;
+  --ik-card: #fff7e0;
+  --ik-ink: #1d1230;
+  --ik-edge: #1d1230;
+  --ik-chip-h: 54px;
+  --ik-accent: #ff4fa0;
+  --ik-chip-bg: #ffffff;
+  width: min(100%, 860px);
+  box-sizing: border-box;
+  font-family: var(--ik-font);
+  color: var(--ik-ink);
+  background: var(--ik-card);
+  border: 4px solid var(--ik-edge);
+  box-shadow: 8px 8px 0 var(--ik-accent), 8px 8px 0 4px var(--ik-edge);
+  padding: clamp(14px, 3vw, 26px);
+  margin: 4px 12px 12px 4px;
+  max-width: calc(100% - 16px);
+}
+.ik-userbox-chip-row__who { display: flex; align-items: center; gap: 14px; margin-bottom: 18px; }
+.ik-userbox-chip-row__avatar { width: 72px; height: 72px; flex: none; border: 3px solid var(--ik-edge); image-rendering: pixelated; }
+.ik-userbox-chip-row__name { margin: 0; font: bold clamp(19px, 4.5vw, 28px) var(--ik-pixel); letter-spacing: -0.02em; }
+.ik-userbox-chip-row__tag { margin: 4px 0 0; font-size: 14px; }
+.ik-userbox-chip-row__row { list-style: none; margin: 0; padding: 0; display: flex; flex-wrap: wrap; gap: 12px 14px; }
+.ik-userbox-chip-row__chip {
+  --ik-c: #3a6df0;
+  display: flex; align-items: stretch; height: var(--ik-chip-h); padding: 0; cursor: pointer; text-align: left;
+  font-family: var(--ik-pixel); font-weight: bold; font-size: 15px; color: var(--ik-ink);
+  background: var(--ik-chip-bg); border: 3px solid var(--ik-edge); box-shadow: 4px 4px 0 var(--ik-edge);
+  transition: transform 0.12s steps(2), box-shadow 0.12s steps(2);
+}
+.ik-userbox-chip-row__chip:hover { transform: translate(-2px, -2px); box-shadow: 6px 6px 0 var(--ik-edge); }
+.ik-userbox-chip-row__chip:active, .ik-userbox-chip-row__chip[aria-pressed="true"] { transform: translate(3px, 3px); box-shadow: 1px 1px 0 var(--ik-edge); }
+.ik-userbox-chip-row__chip[aria-pressed="true"] { background: #ffe9a8; }
+.ik-userbox-chip-row__chip:focus-visible { outline: 3px dashed var(--ik-accent); outline-offset: 3px; }
+.ik-userbox-chip-row__icon {
+  flex: none; width: calc(var(--ik-chip-h) - 6px); display: grid; place-items: center; background: var(--ik-c); border-right: 3px solid var(--ik-edge);
+  color: #fff; font: bold 14px/1 var(--ik-pixel); text-align: center;
+}
+.ik-userbox-chip-row__icon svg { width: 30px; height: 30px; image-rendering: pixelated; }
+.ik-userbox-chip-row__icon--flag { background: linear-gradient(#f2a33a 0 33%, #fff6d0 33% 66%, #6b3a1a 66%); position: relative; }
+.ik-userbox-chip-row__icon--flag::after { content: ""; width: 14px; height: 14px; background: #d02a3a; border: 2px solid var(--ik-edge); transform: rotate(45deg); }
+.ik-userbox-chip-row__label { display: grid; align-items: center; padding: 0 12px; max-width: 12ch; line-height: 1.15; }
+.ik-userbox-chip-row__chip--blue { --ik-c: #3a6df0; }
+.ik-userbox-chip-row__chip--brown { --ik-c: #8a4b25; }
+.ik-userbox-chip-row__chip--violet { --ik-c: #7a3fd0; }
+.ik-userbox-chip-row__chip--green { --ik-c: #2f9a4f; }
+.ik-userbox-chip-row__chip--dark { --ik-c: #1d2a5a; }
+.ik-userbox-chip-row__chip--red { --ik-c: #d02a3a; }
+.ik-userbox-chip-row__chip--pink { --ik-c: #e0488f; }
+.ik-userbox-chip-row__chip--flag { --ik-c: #f2a33a; }
+.ik-userbox-chip-row__more {
+  margin: 20px 0 0; min-height: 4.2em; padding: 12px 14px; font: 15px/1.45 var(--ik-pixel);
+  background: #fff; border: 3px dashed var(--ik-edge);
+}
+@media (max-width: 420px) { .ik-userbox-chip-row__label { max-width: none; } .ik-userbox-chip-row__row li { flex: 1 1 100%; } .ik-userbox-chip-row__chip { width: 100%; } }
+@media (prefers-reduced-motion: reduce) { .ik-userbox-chip-row__chip { transition: none; } }

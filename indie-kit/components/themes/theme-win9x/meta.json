@@ -3,7 +3,7 @@
   "name": "Theme: grey bevel desktop",
   "category": "themes",
   "pattern": "theme-win9x",
-  "summary": "A classic grey-bevel and teal-desktop homepage skin: navy title bars, raised buttons, sunken fields and a taskbar footer.",
+  "summary": "A grey-bevel, teal-desktop homepage skin: navy title bars, raised buttons, sunken fields, desktop shortcut icons and a taskbar footer.",
   "tags": [
     "theme",
     "desktop",
@@ -31,7 +31,10 @@
     "--ik-link": "link and nav text colour",
     "--ik-title-bar": "window title bar colour",
     "--ik-hi": "bevel highlight",
-    "--ik-shadow": "bevel dark edge"
+    "--ik-shadow": "bevel dark edge",
+    "--ik-title-bar-end": "right end of the title-bar gradient",
+    "--ik-title-text": "title-bar and desktop-icon label text",
+    "--ik-lcd": "visitor-counter digit colour"
   },
   "slots": [
     "site title and tagline",
@@ -41,7 +44,8 @@
     "status line",
     "four badge labels",
     "visitor number",
-    "footer line"
+    "footer line",
+    "four desktop shortcut icons and labels"
   ],
   "js": false,
   "motion": "none",

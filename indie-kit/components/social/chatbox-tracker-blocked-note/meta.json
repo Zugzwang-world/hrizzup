@@ -1,0 +1,32 @@
+{
+  "id": "social/chatbox-tracker-blocked-note",
+  "name": "Chatbox with tracker-blocked note",
+  "category": "social",
+  "pattern": "chatbox-shoutbox",
+  "summary": "Lined-paper shoutbox that works locally and apologises for browsers whose tracking protection hides it.",
+  "tags": ["chatbox", "shoutbox", "chat", "apology", "tracking", "guest"],
+  "aesthetics": ["handmade", "stationery", "web1"],
+  "provenance": "observed",
+  "sources": [
+    { "site": "14-4ml.net", "url": "https://14-4ml.net/home.html", "note": "A chatbox section carried a sorry-note that it may stay invisible when a browser blocks tracking." }
+  ],
+  "tokens": {
+    "--ik-font": "heading and label font",
+    "--ik-mono": "chat text font",
+    "--ik-paper": "paper colour",
+    "--ik-ink": "text colour",
+    "--ik-bar": "title strip colour",
+    "--ik-bar-text": "title strip text",
+    "--ik-accent": "names and send button",
+    "--ik-line": "ruled line colour",
+    "--ik-frame": "borders and hard shadow",
+    "--ik-warn-bg": "apology overlay background",
+    "--ik-warn-ink": "apology overlay text",
+    "--ik-log-height": "message area height"
+  },
+  "slots": ["title", "apology text", "footer note", "seed messages", "max messages (data-ik-max)"],
+  "js": true,
+  "motion": "css",
+  "a11y": "Labelled inputs, polite live log, aria-pressed toggle, visible focus; reduced motion stops the lamp pulse.",
+  "seen_on": []
+}

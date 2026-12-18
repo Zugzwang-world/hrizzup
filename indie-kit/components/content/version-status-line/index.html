@@ -1,0 +1,48 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Version status line - indie-kit</title>
+<link rel="stylesheet" href="style.css">
+</head>
+<body class="ik-demo">
+<main class="ik-demo__stage">
+<div class="ik-demo__window">
+  <div class="ik-demo__titlebar"><span>Gizmo Garage - project page</span></div>
+  <div class="ik-demo__content">
+<!-- ik:start -->
+<section class="ik-version-status-line" aria-label="Software version status">
+  <div class="ik-version-status-line__panel">
+    <div class="ik-version-status-line__cell">
+      <span class="ik-version-status-line__led ik-version-status-line__led--ok" aria-hidden="true"></span>
+      <span class="ik-version-status-line__name">SERVER</span>
+      <output class="ik-version-status-line__ver" data-part="server">v2.4.1</output>
+    </div>
+    <div class="ik-version-status-line__cell">
+      <span class="ik-version-status-line__led ik-version-status-line__led--ok" aria-hidden="true"></span>
+      <span class="ik-version-status-line__name">CLIENT</span>
+      <output class="ik-version-status-line__ver" data-part="client">v1.9.0</output>
+    </div>
+    <div class="ik-version-status-line__cell ik-version-status-line__cell--wide">
+      <span class="ik-version-status-line__name">UPTIME</span>
+      <output class="ik-version-status-line__ver" data-part="uptime">00:00:00</output>
+    </div>
+    <button class="ik-version-status-line__btn" type="button">check for updates</button>
+  </div>
+  <p class="ik-version-status-line__msg" role="status">all systems humming. last checked this morning.</p>
+</section>
+<!-- ik:end -->
+    <h1 class="ik-demo__h1">Gizmo Garage</h1>
+    <p>A tiny tool for sorting your bookmarks into piles, made at a kitchen table. Free forever, bug reports gladly eaten.</p>
+    <ul class="ik-demo__list">
+      <li><b>v2.4.1</b> server: faster pile sorting, fewer crashes when you have 4,000 tabs</li>
+      <li><b>v1.9.0</b> client: new dark mode, the sort button is bigger now</li>
+      <li><b>v1.8.2</b> client: fixed a typo in the word "bookmark"</li>
+    </ul>
+  </div>
+</div>
+</main>
+<script src="script.js"></script>
+</body>
+</html>

@@ -11,7 +11,7 @@ Common indie-web pattern; no single source.
 - `.ik-cursor-trail-text` - root: the whole screen, focusable so arrow keys can steer; holds `data-ik-text` and `data-ik-spacing`
 - `__layer` - pointer-transparent layer where the script puts the letters
 - `__letter` - one character (built by the script)
-- `__bar`, `__cols`, `__panel`, `__title`, `__menu`, `__link`, `__motd` - demo bulletin-board content
+- `__bar`, `__cols`, `__panel`, `__title`, `__menu`, `__link`, `__motd`, `__news`, `__bulletins` - demo bulletin-board content
 - `__table`, `__field`, `__input` - last-callers table and the message box
 - `__foot`, `__cursor` - hint line with a blinking underscore
 - `--still` modifier - added by the script when reduced motion is on

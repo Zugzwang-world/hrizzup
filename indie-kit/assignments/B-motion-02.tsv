@@ -1,0 +1,12 @@
+motion|fade-rise-in|fade and rise entrance
+motion|pop-spring-in|overshoot spring pop entrance
+motion|slide-in-directions|slide in from each edge, a set of four
+motion|drop-and-settle|fall from above and bounce to rest
+motion|flip-unfold-in|3D flip and unfold entrances on both axes
+motion|clip-steps-reveal|stepped clip-path reveal for lines, boxes and pictures
+motion|pixel-dissolve|blocky pixel dissolve entrance and exit
+motion|curtain-iris-wipe|curtain and iris wipes that reveal content
+motion|zoom-blur-in|zoom in from far away with a blur that settles
+motion|stamp-slam-in|rubber-stamp slam with a slight turn and ink bounce
+motion|stagger-cascade|list items cascading in one after another
+motion|exit-poof-set|exit set: shrink away, puff of dust, fly off

@@ -1,0 +1,26 @@
+{
+  "id": "content/viewing-caveats-spec-sheet",
+  "name": "Viewing caveats spec sheet",
+  "category": "content",
+  "pattern": "notice-warning-boxes",
+  "summary": "A site-info notice styled as an appliance label: fixed display size, browser, slow loading and bright layouts, each with a live check of the visitor's setup.",
+  "tags": ["site info", "viewing", "notice", "caveats", "browser", "resolution", "spec sheet"],
+  "aesthetics": ["zine", "handmade", "minimal"],
+  "provenance": "observed",
+  "sources": [{"site": "olliveen.neocities.org", "url": "https://olliveen.neocities.org/", "note": "A Site Info section listing viewing caveats: fixed display size, browser, slow loading and bright layouts."}],
+  "tokens": {
+    "--ik-font": "body font",
+    "--ik-mono": "label font",
+    "--ik-sheet": "paper colour",
+    "--ik-ink": "text colour",
+    "--ik-orange": "accent colour",
+    "--ik-rule": "table rule colour",
+    "--ik-good": "positive check colour",
+    "--ik-btn": "button colour"
+  },
+  "slots": ["model line and title", "four caveats and their small print", "fixed width (data-ik-fixed-w)", "footer line"],
+  "js": true,
+  "motion": "css",
+  "a11y": "A real table with headers and caption that stacks under 560px; live results use polite regions; dim toggle exposes aria-pressed; the progress and fade are removed under reduced motion.",
+  "seen_on": []
+}

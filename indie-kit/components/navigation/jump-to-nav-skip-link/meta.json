@@ -1,0 +1,34 @@
+{
+  "id": "navigation/jump-to-nav-skip-link",
+  "name": "Visible skip-to-navigation link",
+  "category": "navigation",
+  "pattern": "skip-to-nav-link",
+  "summary": "A bold, always-visible \"jump to navigation\" bar pinned to the top of a link-heavy page that moves focus straight to the nav and says how many links it skipped.",
+  "tags": ["skip link", "accessibility", "navigation", "keyboard", "focus", "jump"],
+  "aesthetics": ["handmade", "minimal", "zine"],
+  "provenance": "observed",
+  "sources": [
+    {
+      "site": "skep.place",
+      "url": "https://skep.place/",
+      "note": "A plainly visible \"jump to navigation\" link sits at the very top of the page rather than being hidden until focused."
+    }
+  ],
+  "tokens": {
+    "--ik-font": "interface and link font",
+    "--ik-body-font": "article font",
+    "--ik-paper": "page background",
+    "--ik-ink": "text colour",
+    "--ik-skip-bg": "skip bar colour",
+    "--ik-skip-ink": "skip bar text",
+    "--ik-accent": "link colour",
+    "--ik-nav-bg": "navigation block background",
+    "--ik-nav-ink": "navigation text",
+    "--ik-flash": "landing flash length"
+  },
+  "slots": ["skip link text", "masthead and articles", "navigation links"],
+  "js": true,
+  "motion": "css",
+  "a11y": "The skip link is the first focusable thing and always visible; activating it moves focus to the labelled nav and announces how many links were skipped; without JavaScript the plain anchor still works; the flash is removed with reduced motion.",
+  "seen_on": []
+}

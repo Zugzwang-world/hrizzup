@@ -3,16 +3,30 @@
   "name": "Marquee (horizontal)",
   "category": "text-effects",
   "pattern": "marquee-horizontal",
-  "summary": "Seamless CSS news ticker in a bevelled bar that pauses on hover and keyboard focus.",
-  "tags": ["marquee", "ticker", "scroll", "news", "banner", "css"],
-  "aesthetics": ["web1", "90s", "handmade"],
+  "summary": "Seamless CSS news tickers on a bevelled radio-station panel: two LED bars scrolling opposite ways, each pausing on hover or focus.",
+  "tags": [
+    "marquee",
+    "ticker",
+    "scroll",
+    "news",
+    "banner",
+    "css"
+  ],
+  "aesthetics": [
+    "web1",
+    "90s",
+    "handmade"
+  ],
   "provenance": "common-pattern",
   "sources": [],
   "tokens": {
     "--ik-font": "font",
+    "--ik-display-font": "call-letters font",
     "--ik-bar-bg": "ticker bar colour",
     "--ik-text": "message colour",
     "--ik-link": "link and bullet colour",
+    "--ik-ink": "panel text colour",
+    "--ik-lamp": "on-air lamp and frequency colour",
     "--ik-frame-light": "bevel highlight",
     "--ik-frame-mid": "frame face",
     "--ik-frame-dark": "bevel shadow",
@@ -20,7 +34,14 @@
     "--ik-gap": "space between messages",
     "--ik-size": "text size"
   },
-  "slots": ["messages (list items, duplicated)", "tag line", "hint line"],
+  "slots": [
+    "call letters and frequency",
+    "station tag line",
+    "station news items (duplicated)",
+    "now-playing items (duplicated)",
+    "bar labels",
+    "hint line"
+  ],
   "js": false,
   "motion": "css",
   "a11y": "Duplicate copy is hidden from screen readers; the window is focusable and pauses on focus or hover; reduced motion stops the scroll and allows manual scrolling.",

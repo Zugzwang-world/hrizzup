@@ -3,9 +3,20 @@
   "name": "Currently widget",
   "category": "social",
   "pattern": "currently-widget",
-  "summary": "A cottagecore card listing what you are reading, watching, playing and listening to, editable with a tap.",
-  "tags": ["currently", "reading", "watching", "playing", "listening", "now"],
-  "aesthetics": ["cottagecore", "stationery", "handmade"],
+  "summary": "A cottagecore card listing what you are reading, watching, playing, hearing, eating, making and feeling, each editable with a tap.",
+  "tags": [
+    "currently",
+    "reading",
+    "watching",
+    "playing",
+    "listening",
+    "now"
+  ],
+  "aesthetics": [
+    "cottagecore",
+    "stationery",
+    "handmade"
+  ],
   "provenance": "common-pattern",
   "sources": [],
   "tokens": {
@@ -16,9 +27,14 @@
     "--ik-leaf": "title and frame accent",
     "--ik-petal": "category label colour",
     "--ik-edge": "border and divider colour",
-    "--ik-hover": "hover highlight"
+    "--ik-hover": "hover highlight",
+    "--ik-size": "base text size (everything scales from it)"
   },
-  "slots": ["title", "four rows (key, icon, label, value)", "footer line"],
+  "slots": [
+    "title",
+    "seven rows (key, icon, label, value)",
+    "footer line"
+  ],
   "js": true,
   "motion": "css",
   "a11y": "Each value is a real button that becomes a labelled text field; Enter saves, Escape cancels, focus returns to the button; the save highlight is off with reduced motion.",

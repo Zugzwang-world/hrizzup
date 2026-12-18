@@ -15,12 +15,17 @@
     shed: { title: 'Garden shed', text: 'Rakes, jars of screws, and a deckchair I am not allowed to sell.', kids: [] }
   };
 
+  // Little text-art postcards for each room (decorative, hidden from screen readers).
+  const ART = {"home": ["    /\\    ", "   /  \\   ", "  /____\\  ", "  | [] |  ", "  |_[]_|~~"], "coast": ["  ~   ~   ", "~~~~~~~~~~", " ~  ~~  ~ ", "   _/\\_   ", "__/    \\__"], "lighthouse": ["   _/\\_   ", "  [====]  ", "   |##|   ", "   |  |   ", "  /____\\  "], "lamp": ["  \\ | /   ", " -- O --  ", "  / | \\   ", "  [===]   ", "  |___|   "], "stairs": ["  __      ", "    |__   ", "       |__", "  41 ?     ", "  40 ? 42 "], "tides": ["  6:12 ^  ", "  ~~~~~~  ", "  12:30 v ", "  ......  ", "  ?? tea  "], "postcards": [" +------+ ", " | wish | ", " | you  | ", " | were | ", " +------+ "], "p98": [" +------+ ", " | (==) | ", " | sand | ", " | wich | ", " +--98--+ "], "p99": [" +------+ ", " | the  | ", " | end? | ", " | meh. | ", " +--99--+ "], "shed": ["   ____   ", "  /    \\  ", " |  []  | ", " | ;  [ | ", " |______| "]};
+
   document.querySelectorAll('.ik-breadcrumb-trail').forEach((root) => {
     const list = root.querySelector('.ik-breadcrumb-trail__list');
     const room = root.querySelector('.ik-breadcrumb-trail__room');
     const heading = root.querySelector('.ik-breadcrumb-trail__heading');
     const text = root.querySelector('.ik-breadcrumb-trail__text');
     const doors = root.querySelector('.ik-breadcrumb-trail__doors');
+    const pic = root.querySelector('.ik-breadcrumb-trail__art');
+    const where = root.querySelector('.ik-breadcrumb-trail__where');
     if (!list || !room) return;
     const reduce = window.matchMedia('(prefers-reduced-motion: reduce)').matches;
 
@@ -49,6 +54,8 @@
       });
       heading.textContent = SITE[here].title;
       text.textContent = SITE[here].text;
+      if (pic) pic.textContent = (ART[here] || []).join('\n');
+      if (where) where.textContent = '/' + path.join('/') + '/  ·  ' + path.length + (path.length === 1 ? ' step' : ' steps') + ' from the porch';
       doors.textContent = '';
       if (!SITE[here].kids.length) {
         const li = document.createElement('li');

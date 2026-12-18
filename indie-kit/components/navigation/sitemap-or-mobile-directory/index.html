@@ -1,0 +1,48 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Sitemap or mobile directory - indie-kit</title>
+<link rel="stylesheet" href="style.css">
+</head>
+<body class="ik-demo">
+<main class="ik-demo__stage">
+<!-- ik:start -->
+<div class="ik-sitemap-or-mobile-directory" data-ik-breakpoint="640">
+  <header class="ik-sitemap-or-mobile-directory__top">
+    <p class="ik-sitemap-or-mobile-directory__hello">Welcome to Lighthouse Annex! Two ways in:</p>
+    <nav class="ik-sitemap-or-mobile-directory__choice" aria-label="Choose a directory">
+      <a class="ik-sitemap-or-mobile-directory__tab" href="#" data-ik-view="desktop">&#9638; Desktop Sitemap</a>
+      <a class="ik-sitemap-or-mobile-directory__tab" href="#" data-ik-view="mobile">&#9643; Mobile Directory</a>
+    </nav>
+    <p class="ik-sitemap-or-mobile-directory__hint" role="status"></p>
+  </header>
+  <section class="ik-sitemap-or-mobile-directory__panel ik-sitemap-or-mobile-directory__panel--desktop" aria-label="Desktop sitemap">
+    <div class="ik-sitemap-or-mobile-directory__col">
+      <h2>The Lamp Room</h2>
+      <ul><li><a href="#">Home</a></li><li><a href="#">About the keeper</a></li><li><a href="#">Tide tables</a></li><li><a href="#">Weather diary</a></li></ul>
+    </div>
+    <div class="ik-sitemap-or-mobile-directory__col">
+      <h2>The Gallery</h2>
+      <ul><li><a href="#">Fog photographs</a></li><li><a href="#">Knot diagrams</a></li><li><a href="#">Ship doodles</a></li><li><a href="#">Gull portraits</a></li></ul>
+    </div>
+    <div class="ik-sitemap-or-mobile-directory__col">
+      <h2>The Back Door</h2>
+      <ul><li><a href="#">Guestbook</a></li><li><a href="#">Links &amp; friends</a></li><li><a href="#">Old versions</a></li><li><a href="#">Contact</a></li></ul>
+    </div>
+  </section>
+  <section class="ik-sitemap-or-mobile-directory__panel ik-sitemap-or-mobile-directory__panel--mobile" aria-label="Mobile directory" hidden>
+    <div class="ik-sitemap-or-mobile-directory__phone">
+      <p class="ik-sitemap-or-mobile-directory__notch" aria-hidden="true"></p>
+      <ul class="ik-sitemap-or-mobile-directory__big">
+        <li><a href="#">Home</a></li><li><a href="#">Photos</a></li><li><a href="#">Tide tables</a></li><li><a href="#">Diary</a></li><li><a href="#">Guestbook</a></li><li><a href="#">Contact</a></li>
+      </ul>
+    </div>
+  </section>
+</div>
+<!-- ik:end -->
+</main>
+<script src="script.js"></script>
+</body>
+</html>

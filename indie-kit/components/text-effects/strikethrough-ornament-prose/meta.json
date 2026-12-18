@@ -1,0 +1,26 @@
+{
+  "id": "text-effects/strikethrough-ornament-prose",
+  "name": "Strikethrough ornament prose",
+  "category": "text-effects",
+  "pattern": "decorated-unicode-headings",
+  "summary": "Headings and key words in a paper-and-ink page ornamented with combining marks: struck, waved, crossed or arched, switchable.",
+  "tags": ["unicode", "strikethrough", "combining", "ornament", "prose", "headings"],
+  "aesthetics": ["zine", "stationery", "handmade"],
+  "provenance": "observed",
+  "sources": [
+    { "site": "axayacatl.neocities.org", "url": "https://axayacatl.neocities.org/realms", "note": "Headings and paragraphs used combining marks and strikethrough characters as decoration." }
+  ],
+  "tokens": {
+    "--ik-font": "body font",
+    "--ik-head-font": "heading font",
+    "--ik-paper": "paper colour",
+    "--ik-ink": "text colour",
+    "--ik-ornament": "ornamented text colour",
+    "--ik-rule": "border and rule colour",
+    "--ik-size": "paragraph size"
+  },
+  "slots": ["any text inside [data-ik-mark] spans", "starting style (data-ik-style: strike, tilde, cross, arch, plain)"],
+  "js": true,
+  "motion": "none",
+  "a11y": "Marked text keeps a clean visually hidden copy for screen readers while the decorated copy is aria-hidden; style buttons use aria-pressed; no animation."
+}

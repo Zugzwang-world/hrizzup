@@ -20,6 +20,7 @@ Our survey of popular Neocities sites saw versions of it on:
 - `.ik-webring-nav-bar` - root `<nav>` holding the ring settings
 - `__name` - the ring's title
 - `__here` with `__site` and `__pos` - where you are now
+- `__track` - an `<ol>` the script fills with one `__stop` per member; the current one gets `__stop--here` and `aria-current`
 - `__links` and `__link` - prev, random and next (`data-ik-go`)
 - `__status` - polite message under the buttons
 
@@ -35,7 +36,7 @@ Our survey of popular Neocities sites saw versions of it on:
 Slots: ring name, `data-ik-sites` (site names split by `|`), `data-ik-start`. On a real site, replace each `href="#"` with the ring host's prev, random and next addresses and drop the script.
 
 ## Behaviour
-Each button cycles the demo's site list (prev and next wrap around, random never repeats the current one) and updates the position and status text. Nothing is stored. Reduced motion removes the hop.
+Each button cycles the demo's site list (prev and next wrap around, random never repeats the current one) and updates the position, the lit stop on the member track and the status text. Nothing is stored. Reduced motion removes the hop.
 
 ## Accessibility
 Native links in a labelled `<nav>`, visible dashed focus outline, status announced politely. Button text is dark on bright fills above 4.5:1.

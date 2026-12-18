@@ -32,7 +32,7 @@
   --ik-crumb-hover: #4b2096;
   --ik-here-bg: #fff2a8;
   --ik-here-text: #2b1055;
-  --ik-room-bg: rgba(26, 8, 56, 0.88);
+  --ik-room-bg: rgba(26, 8, 56, 0.96);
   --ik-room-text: #ffe3f4;
   --ik-door: #7df9ff;
   --ik-edge: #ff6fa8;
@@ -71,7 +71,9 @@
 .ik-breadcrumb-trail__room {
   box-sizing: border-box;
   min-height: 340px;
-  padding: 22px clamp(16px, 4vw, 32px) 26px;
+  display: flex;
+  flex-direction: column;
+  padding: 22px clamp(16px, 4vw, 32px) 16px;
   color: var(--ik-room-text);
   background: var(--ik-room-bg);
   border: 3px solid var(--ik-edge);
@@ -79,6 +81,22 @@
 }
 .ik-breadcrumb-trail__heading { margin: 0 0 10px; font-size: clamp(26px, 6vw, 40px); letter-spacing: 0.06em; color: var(--ik-here-bg); text-transform: uppercase; }
 .ik-breadcrumb-trail__text { margin: 0 0 20px; line-height: 1.6; font-size: 20px; }
+.ik-breadcrumb-trail__body { flex: 1; display: flex; flex-wrap: wrap; gap: 18px 28px; align-items: flex-start; }
+.ik-breadcrumb-trail__words { flex: 1 1 300px; min-width: 0; }
+.ik-breadcrumb-trail__label { margin: 0 0 8px; font-size: 14px; letter-spacing: 0.12em; text-transform: uppercase; color: var(--ik-edge); }
+.ik-breadcrumb-trail__art {
+  flex: 0 0 auto;
+  margin: 6px 0 0;
+  padding: 14px 16px;
+  font: inherit;
+  font-size: 20px;
+  line-height: 1.2;
+  color: var(--ik-here-bg);
+  background: #12052a;
+  border: 2px solid var(--ik-door);
+  box-shadow: 4px 4px 0 var(--ik-edge);
+}
+.ik-breadcrumb-trail__where { margin: 18px 0 0; padding-top: 10px; border-top: 2px dashed rgba(255, 111, 168, 0.5); font-size: 14px; color: var(--ik-door); overflow-wrap: anywhere; }
 .ik-breadcrumb-trail__doors { list-style: none; margin: 0; padding: 0; display: flex; flex-wrap: wrap; gap: 10px; }
 .ik-breadcrumb-trail__door {
   font: inherit;

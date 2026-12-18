@@ -1,0 +1,31 @@
+{
+  "id": "social/ring-character-arrows",
+  "name": "Webring: character between arrows",
+  "category": "social",
+  "pattern": "webring-nav-bar",
+  "summary": "A kawaii webring block with chunky previous and next arrows around a round mascot that changes outfit per site, plus a what's-this toggle.",
+  "tags": ["webring", "arrows", "mascot", "navigation", "kawaii", "ring", "previous-next"],
+  "aesthetics": ["kawaii", "y2k", "handmade"],
+  "provenance": "observed",
+  "sources": [
+    { "site": "foggybear42.site", "url": "https://foggybear42.site/", "note": "A webring block with previous and next arrow images either side of a central character image and a what's-this link." }
+  ],
+  "tokens": {
+    "--ik-font": "font",
+    "--ik-paper": "block background",
+    "--ik-border": "dashed frame colour",
+    "--ik-ink": "text colour",
+    "--ik-arrow-a": "arrow button top colour",
+    "--ik-arrow-b": "arrow button bottom colour",
+    "--ik-medal": "mascot medal colour",
+    "--ik-char": "mascot fur colour (changes per site)",
+    "--ik-cheek": "mascot cheek colour (changes per site)",
+    "--ik-link": "site link colour",
+    "--ik-size": "medal size"
+  },
+  "slots": ["ring name", "site list in script.js (name and mascot colours)", "start site (data-ik-start)", "help text"],
+  "js": true,
+  "motion": "css",
+  "a11y": "Arrows are labelled buttons, left and right arrow keys also work, the site name is announced as it changes, and the mascot hop is removed for reduced motion.",
+  "seen_on": []
+}

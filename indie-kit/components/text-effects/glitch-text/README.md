@@ -2,15 +2,17 @@
 RGB-split headline that glitches in a short burst every few seconds and goes wild on hover or focus.
 
 ## What it is
-Two copies of the headline, tinted cyan and magenta, sit over the real text and jump sideways in sliced bands. The burst is brief and sparse, so it reads as a glitch, not a strobe. The demo is a corrupted tape label on a CRT.
+Two copies of the headline, tinted cyan and magenta, sit over the real text and jump sideways in sliced bands. The burst is brief and sparse, so it reads as a glitch, not a strobe. The demo is a corrupted tape label on a CRT for an invented static-music cassette, with a VHS-style status row and a tracklist. At rest the title keeps a one-pixel colour fringe so it never looks plain.
 
 ## Seen on
-Common indie-web pattern.
+Common indie-web pattern; no single source.
 
 ## Anatomy
 - `.ik-glitch-text` - root, tokens, terminal panel
 - `__bar` - title strip
 - `__title` - the headline; its `data-text` must repeat its text because `::before` and `::after` draw the split copies
+- `__meta`, `__stat` - VHS-style status row (REC, TRACKING, SIDE)
+- `__tracks` - ordered tracklist, durations in a `span`
 - `__line`, `__line--dim` - supporting text
 
 ## Customise
@@ -25,7 +27,7 @@ Common indie-web pattern.
 | `--ik-cycle` | time between bursts |
 | `--ik-size` | headline size |
 
-Slots: the headline and its `data-text`, bar text, body lines.
+Slots: the headline and its `data-text`, bar text, status values, tracklist, body lines.
 
 ## Behaviour
 No JavaScript. Keyframes show the split copies for roughly the last sixth of each cycle. Hover or focus on the title swaps in a once-a-second hold-glitch (two states per second). Reduced motion removes all animation and leaves a still colour fringe.

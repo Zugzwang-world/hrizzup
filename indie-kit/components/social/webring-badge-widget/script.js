@@ -9,13 +9,13 @@
     if (sites.length < 2 || !orbit || !label) return;
     let here = Math.min(sites.length - 1, Math.max(0, parseInt(root.dataset.ikStart, 10) || 0));
 
-    // One dot per member, placed round a circle (radius 34 in a 78px box).
+    // One dot per member, placed round a circle (in percent, so the badge scales).
     const dots = sites.map((_, i) => {
       const a = (i / sites.length) * Math.PI * 2 - Math.PI / 2;
       const d = document.createElement('span');
       d.className = P + '__dot';
-      d.style.left = (39 + Math.cos(a) * 34).toFixed(1) + 'px';
-      d.style.top = (39 + Math.sin(a) * 34).toFixed(1) + 'px';
+      d.style.left = (50 + Math.cos(a) * 43.6).toFixed(1) + '%';
+      d.style.top = (50 + Math.sin(a) * 43.6).toFixed(1) + '%';
       orbit.insertBefore(d, orbit.firstChild);
       return d;
     });

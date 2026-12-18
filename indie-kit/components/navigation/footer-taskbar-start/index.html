@@ -1,0 +1,59 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Footer taskbar with Start - indie-kit</title>
+<link rel="stylesheet" href="style.css">
+</head>
+<body class="ik-demo">
+<main class="ik-demo__stage">
+<div class="ik-demo__desk">
+  <article class="ik-demo__note">
+    <h1 class="ik-demo__title">pupcorn's den</h1>
+    <p class="ik-demo__text">welcome to the den! this page has no header. everything lives down in the little bar at the bottom, like a real desktop. press START and poke around.</p>
+    <p class="ik-demo__text">today's mood: <b>caffeinated</b>. today's project: teaching the toaster to send emails.</p>
+    <p class="ik-demo__text ik-demo__small">best viewed at whatever size you like. no cookies, only biscuits.</p>
+  </article>
+  <article class="ik-demo__note ik-demo__note--b">
+    <h2 class="ik-demo__sub">latest scribbles</h2>
+    <ul class="ik-demo__list">
+      <li>fixed the guestbook (it was upside down)</li>
+      <li>added a wee dog to the footer</li>
+      <li>found my old floppy of sprites!!</li>
+    </ul>
+  </article>
+</div>
+<!-- ik:start -->
+<footer class="ik-footer-taskbar-start" data-ik-date="auto">
+  <div class="ik-footer-taskbar-start__menu" id="ik-fts-menu" hidden>
+    <div class="ik-footer-taskbar-start__side" aria-hidden="true"><span>pupOS 98</span></div>
+    <ul class="ik-footer-taskbar-start__items">
+      <li><a href="#" class="ik-footer-taskbar-start__item"><i class="ik-footer-taskbar-start__ico ik-footer-taskbar-start__ico--home"></i>Home</a></li>
+      <li><a href="#" class="ik-footer-taskbar-start__item"><i class="ik-footer-taskbar-start__ico ik-footer-taskbar-start__ico--diary"></i>Diary</a></li>
+      <li><a href="#" class="ik-footer-taskbar-start__item"><i class="ik-footer-taskbar-start__ico ik-footer-taskbar-start__ico--art"></i>Doodles</a></li>
+      <li><a href="#" class="ik-footer-taskbar-start__item"><i class="ik-footer-taskbar-start__ico ik-footer-taskbar-start__ico--links"></i>Links</a></li>
+      <li><a href="#" class="ik-footer-taskbar-start__item"><i class="ik-footer-taskbar-start__ico ik-footer-taskbar-start__ico--guest"></i>Guestbook</a></li>
+      <li class="ik-footer-taskbar-start__rule" role="separator"></li>
+      <li><a href="#" class="ik-footer-taskbar-start__item"><i class="ik-footer-taskbar-start__ico ik-footer-taskbar-start__ico--off"></i>Shut down...</a></li>
+    </ul>
+  </div>
+  <div class="ik-footer-taskbar-start__bar">
+    <button type="button" class="ik-footer-taskbar-start__start" aria-expanded="false" aria-controls="ik-fts-menu">
+      <span class="ik-footer-taskbar-start__logo" aria-hidden="true"></span>START
+    </button>
+    <span class="ik-footer-taskbar-start__grip" aria-hidden="true"></span>
+    <a href="#" class="ik-footer-taskbar-start__task" aria-current="page"><i class="ik-footer-taskbar-start__ico ik-footer-taskbar-start__ico--home"></i><span>den.html</span></a>
+    <a href="#" class="ik-footer-taskbar-start__task"><i class="ik-footer-taskbar-start__ico ik-footer-taskbar-start__ico--diary"></i><span>diary</span></a>
+    <div class="ik-footer-taskbar-start__tray">
+      <a href="#" class="ik-footer-taskbar-start__badge ik-footer-taskbar-start__badge--a" title="Webring">ring</a>
+      <a href="#" class="ik-footer-taskbar-start__badge ik-footer-taskbar-start__badge--b" title="Best viewed">88x31</a>
+      <span class="ik-footer-taskbar-start__date"><span class="ik-footer-taskbar-start__day">fri 18 dec</span><span class="ik-footer-taskbar-start__time">12:00</span></span>
+    </div>
+  </div>
+</footer>
+<!-- ik:end -->
+</main>
+<script src="script.js"></script>
+</body>
+</html>

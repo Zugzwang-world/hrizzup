@@ -1,0 +1,78 @@
+/* Demo backdrop: striped wallpaper, the room the letters are read in. */
+.ik-demo { margin: 0; }
+.ik-demo__stage {
+  min-height: 100vh;
+  display: grid;
+  grid-template-columns: minmax(0, 1fr);
+  justify-items: center;
+  align-content: center;
+  padding: 14px;
+  box-sizing: border-box;
+  background-color: #cfdcc4;
+  background-image: repeating-linear-gradient(90deg, #cfdcc4 0 18px, #c3d2b7 18px 20px, #dbe6d2 20px 38px, #cfdcc4 38px 40px);
+}
+
+/* Component: each divider carries the root class and a variant class. */
+.ik-lily-valley-lace-dividers {
+  --ik-stem: #5f7d4f;
+  --ik-leaf: #86a96b;
+  --ik-leaf-light: #bcd3a4;
+  --ik-bell: #fffdf2;
+  --ik-bell-shade: #d6dcc2;
+  --ik-bell-line: #7d9068;
+  --ik-ribbon: #efb7c2;
+  --ik-ribbon-dark: #c9788a;
+  --ik-lace: #f9d9df;
+  --ik-swing: 9deg;
+  display: block;
+  width: 100%;
+  max-width: 520px;
+  margin: 0 auto;
+}
+.ik-lily-valley-lace-dividers svg { display: block; width: 100%; height: auto; }
+.ik-lily-valley-lace-dividers__stem { fill: none; stroke: var(--ik-stem); stroke-width: 2.6; stroke-linecap: round; }
+.ik-lily-valley-lace-dividers__ped { fill: none; stroke: var(--ik-stem); stroke-width: 1.4; stroke-linecap: round; }
+.ik-lily-valley-lace-dividers__leaf { fill: var(--ik-leaf); stroke: var(--ik-stem); stroke-width: 1.2; }
+.ik-lily-valley-lace-dividers__vein { fill: none; stroke: var(--ik-leaf-light); stroke-width: 1.2; stroke-linecap: round; }
+.ik-lily-valley-lace-dividers__bell { fill: var(--ik-bell); stroke: var(--ik-bell-line); stroke-width: 1; stroke-linejoin: round; }
+.ik-lily-valley-lace-dividers__shade { fill: var(--ik-bell-shade); }
+.ik-lily-valley-lace-dividers__hl { fill: none; stroke: #ffffff; stroke-width: 1.3; stroke-linecap: round; }
+.ik-lily-valley-lace-dividers__knot { fill: var(--ik-ribbon); stroke: var(--ik-ribbon-dark); stroke-width: 1.4; }
+.ik-lily-valley-lace-dividers__ribbon { fill: var(--ik-ribbon); }
+.ik-lily-valley-lace-dividers__ribbon-dk { fill: var(--ik-ribbon-dark); }
+.ik-lily-valley-lace-dividers__eyelet { fill: #ffffff; opacity: 0.8; }
+.ik-lily-valley-lace-dividers__band { fill: var(--ik-lace); stroke: none; }
+.ik-lily-valley-lace-dividers__eyelet2 { fill: var(--ik-ribbon); }
+.ik-lily-valley-lace-dividers__stitch { fill: none; stroke: var(--ik-ribbon-dark); stroke-width: 1; stroke-dasharray: 4 3; }
+.ik-lily-valley-lace-dividers__swing { transform-box: fill-box; transform-origin: 50% 0; transition: transform 0.6s ease-in-out; }
+.ik-lily-valley-lace-dividers:hover .ik-lily-valley-lace-dividers__swing { animation: ik-lily-valley-lace-dividers-swing 1.6s ease-in-out 2; }
+.ik-lily-valley-lace-dividers:hover .ik-lily-valley-lace-dividers__swing:nth-of-type(2n) { animation-delay: 0.15s; }
+
+/* Demo page */
+.ik-lily-valley-lace-dividers__sheet {
+  box-sizing: border-box;
+  width: min(100%, 780px);
+  padding: 12px clamp(16px, 5vw, 48px) 10px;
+  background: #fffaf0;
+  color: #3b2f35;
+  font-family: Georgia, serif;
+  border: 2px solid #c9788a;
+  outline: 2px dotted #c9788a;
+  outline-offset: -9px;
+  box-shadow: 0 6px 0 #a95f70;
+}
+.ik-lily-valley-lace-dividers__head { text-align: center; }
+.ik-lily-valley-lace-dividers__kicker { margin: 0; font-size: 12px; letter-spacing: 0.18em; text-transform: uppercase; color: #7a3a4c; }
+.ik-lily-valley-lace-dividers__head h1 { margin: 2px 0 6px; font-size: clamp(26px, 6vw, 38px); font-style: italic; font-weight: normal; color: #5c2a3b; }
+.ik-lily-valley-lace-dividers__sec p { margin: 0; text-align: center; font-size: 15px; line-height: 1.5; }
+.ik-lily-valley-lace-dividers__sign { margin: 4px 0 0; text-align: right; font-style: italic; font-size: 15px; }
+
+@keyframes ik-lily-valley-lace-dividers-swing {
+  0%, 100% { transform: rotate(0deg); }
+  30% { transform: rotate(var(--ik-swing)); }
+  70% { transform: rotate(calc(var(--ik-swing) * -0.8)); }
+}
+@media (prefers-reduced-motion: reduce) {
+  .ik-lily-valley-lace-dividers__swing { transition: none; }
+  .ik-lily-valley-lace-dividers:hover .ik-lily-valley-lace-dividers__swing { animation: none; }
+}

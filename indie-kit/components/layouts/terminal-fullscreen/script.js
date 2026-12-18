@@ -23,7 +23,7 @@
       screen.appendChild(echo);
       const key = cmd.trim().toLowerCase().split(/\s+/)[0];
       if (key === 'clear') {
-        screen.querySelectorAll('p, pre').forEach((el) => el.remove());
+        screen.replaceChildren();
         return;
       }
       if (key === 'date') {

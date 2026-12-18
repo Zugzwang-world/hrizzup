@@ -6,6 +6,14 @@
   document.querySelectorAll('.ik-typewriter-typing').forEach((root) => {
     const out = root.querySelector('.ik-typewriter-typing__text');
     const btn = root.querySelector('.ik-typewriter-typing__btn');
+    const keys = new Map();
+    root.querySelectorAll('[data-k]').forEach((k) => keys.set(k.dataset.k, k));
+    let lastKey = null;
+    const press = (ch) => {
+      if (lastKey) lastKey.classList.remove('ik-typewriter-typing__key--down');
+      lastKey = keys.get(ch.toLowerCase()) || null;
+      if (lastKey) lastKey.classList.add('ik-typewriter-typing__key--down');
+    };
     if (!out) return;
 
     const lines = (root.dataset.ikLines || '').split('|');
@@ -16,6 +24,7 @@
     const stop = () => {
       window.clearTimeout(timer);
       root.classList.remove('ik-typewriter-typing--typing');
+      press('');
     };
 
     const type = () => {
@@ -30,6 +39,7 @@
       const tick = () => {
         pos += 1;
         out.textContent = full.slice(0, pos);
+        press(full[pos - 1]);
         if (pos >= full.length) {
           stop();
           return;
@@ -40,7 +50,7 @@
         const jitter = Math.random() * speed * 0.6;
         timer = window.setTimeout(tick, speed + jitter + extra);
       };
-      timer = window.setTimeout(tick, 400);
+      timer = window.setTimeout(tick, 250);
     };
 
     if (btn) btn.addEventListener('click', type);

@@ -4,6 +4,7 @@
   min-height: 100vh;
   display: grid;
   place-items: center;
+  grid-template-columns: minmax(0, 1fr);
   padding: 16px;
   box-sizing: border-box;
   background-color: #1b1d22;
@@ -12,91 +13,127 @@
 
 .ik-chatbox-shoutbox {
   --ik-font: "Courier New", Courier, monospace;
+  --ik-size: 15px;
   --ik-bg: #05110a;
   --ik-text: #b6f5c4;
-  --ik-dim: #6fb487;
+  --ik-dim: #7cc493;
   --ik-bar: #0f3d22;
   --ik-line: #1e7a45;
+  --ik-lamp: #5dff8f;
   --ik-nick-1: #ffd75e;
   --ik-nick-2: #ff8fc2;
   --ik-nick-3: #7fd6ff;
   --ik-nick-4: #ffa66b;
-  --ik-height: 220px;
+  --ik-height: 300px;
   font-family: var(--ik-font);
-  font-size: 13px;
+  font-size: var(--ik-size);
   color: var(--ik-text);
   background: var(--ik-bg);
-  width: min(380px, 100%);
+  width: min(720px, 100%);
   box-sizing: border-box;
   border: 2px solid var(--ik-line);
-  box-shadow: 0 0 0 3px #000, 0 0 18px rgba(46, 204, 113, 0.25);
+  box-shadow: 0 0 0 4px #000, 0 0 0 6px var(--ik-line), 0 0 28px rgba(46, 204, 113, 0.25);
 }
 .ik-chatbox-shoutbox__bar {
   display: flex;
   align-items: center;
-  gap: 8px;
-  padding: 4px 8px;
+  gap: 10px;
+  padding: 6px 10px;
   background: var(--ik-bar);
   border-bottom: 2px solid var(--ik-line);
 }
 .ik-chatbox-shoutbox__lamp {
-  width: 8px;
-  height: 8px;
-  background: #5dff8f;
-  box-shadow: 0 0 6px #5dff8f;
+  width: 10px;
+  height: 10px;
+  flex: none;
+  background: var(--ik-lamp);
+  box-shadow: 0 0 6px var(--ik-lamp);
   animation: ik-chatbox-shoutbox-blink 2s steps(1) infinite;
 }
-.ik-chatbox-shoutbox__title { margin: 0; font-size: 13px; letter-spacing: 0.05em; }
-.ik-chatbox-shoutbox__topic { margin-left: auto; font-size: 11px; color: var(--ik-dim); white-space: nowrap; overflow: hidden; text-overflow: ellipsis; min-width: 0; }
+.ik-chatbox-shoutbox__title { margin: 0; font-size: 1.1em; letter-spacing: 0.05em; }
+.ik-chatbox-shoutbox__topic { margin-left: auto; font-size: 0.8em; color: var(--ik-dim); white-space: nowrap; overflow: hidden; text-overflow: ellipsis; min-width: 0; }
+.ik-chatbox-shoutbox__body { display: flex; flex-wrap: wrap; }
 .ik-chatbox-shoutbox__log {
+  flex: 1 1 18em;
+  min-width: 0;
   list-style: none;
   margin: 0;
-  padding: 6px 8px;
+  padding: 8px 10px;
   height: var(--ik-height);
   overflow-y: auto;
   box-sizing: border-box;
+  background-image: repeating-linear-gradient(0deg, rgba(182, 245, 196, 0.035) 0 1px, transparent 1px 3px);
 }
-.ik-chatbox-shoutbox__line { padding: 1px 0; overflow-wrap: anywhere; }
+.ik-chatbox-shoutbox__line { padding: 2px 0; overflow-wrap: anywhere; line-height: 1.35; }
+.ik-chatbox-shoutbox__line--sys { color: var(--ik-dim); font-style: italic; }
 .ik-chatbox-shoutbox__time { color: var(--ik-dim); }
 .ik-chatbox-shoutbox__nick { font-weight: bold; color: var(--ik-nick-1); }
 .ik-chatbox-shoutbox__nick[data-n="2"] { color: var(--ik-nick-2); }
 .ik-chatbox-shoutbox__nick[data-n="3"] { color: var(--ik-nick-3); }
 .ik-chatbox-shoutbox__nick[data-n="4"] { color: var(--ik-nick-4); }
+.ik-chatbox-shoutbox__who {
+  flex: 0 1 11em;
+  padding: 8px 10px;
+  border-left: 2px solid var(--ik-line);
+  background: var(--ik-bar);
+  font-size: 0.87em;
+}
+.ik-chatbox-shoutbox__whohead { margin: 0 0 6px; color: var(--ik-dim); text-transform: uppercase; letter-spacing: 0.12em; border-bottom: 1px dashed var(--ik-line); padding-bottom: 4px; }
+.ik-chatbox-shoutbox__people { list-style: none; margin: 0; padding: 0; display: grid; gap: 4px; }
+.ik-chatbox-shoutbox__people small { color: var(--ik-dim); font-size: 0.9em; }
+.ik-chatbox-shoutbox__dot { display: inline-block; width: 7px; height: 7px; margin-right: 6px; background: var(--ik-lamp); vertical-align: middle; }
+.ik-chatbox-shoutbox__dot--away { background: var(--ik-nick-4); }
 .ik-chatbox-shoutbox__form {
-  display: flex;
-  gap: 4px;
-  padding: 6px;
+  display: grid;
+  grid-template-columns: minmax(0, 1fr);
+  gap: 6px;
+  padding: 8px;
   border-top: 2px solid var(--ik-line);
   background: var(--ik-bar);
 }
+.ik-chatbox-shoutbox__smilies { display: flex; flex-wrap: wrap; gap: 4px; }
+.ik-chatbox-shoutbox__row { display: flex; gap: 6px; }
 .ik-chatbox-shoutbox__sr { position: absolute; width: 1px; height: 1px; overflow: hidden; clip-path: inset(50%); white-space: nowrap; }
 .ik-chatbox-shoutbox__nickinput,
 .ik-chatbox-shoutbox__msg {
   font: inherit;
   color: var(--ik-text);
   background: var(--ik-bg);
-  border: 1px solid var(--ik-line);
-  padding: 3px 4px;
+  border: 2px solid;
+  border-color: #000 var(--ik-line) var(--ik-line) #000;
+  padding: 4px 6px;
   min-width: 0;
   box-sizing: border-box;
 }
-.ik-chatbox-shoutbox__nickinput { width: 5.5em; flex: none; }
+.ik-chatbox-shoutbox__msg::placeholder { color: var(--ik-dim); }
+.ik-chatbox-shoutbox__nickinput { width: 6.5em; flex: none; }
 .ik-chatbox-shoutbox__msg { flex: 1; }
-.ik-chatbox-shoutbox__btn {
+.ik-chatbox-shoutbox__btn,
+.ik-chatbox-shoutbox__smiley {
   font: inherit;
   font-weight: bold;
-  color: #05110a;
+  color: var(--ik-bg);
   background: var(--ik-text);
   border: 2px solid;
   border-color: #eafff0 #4c8a62 #4c8a62 #eafff0;
-  padding: 2px 8px;
+  padding: 3px 12px;
   cursor: pointer;
 }
+.ik-chatbox-shoutbox__smiley { font-size: 0.8em; padding: 1px 8px; color: var(--ik-text); background: var(--ik-bg); border-color: var(--ik-line) #000 #000 var(--ik-line); }
+.ik-chatbox-shoutbox__smiley:hover { color: var(--ik-nick-1); }
 .ik-chatbox-shoutbox__btn:active { border-color: #4c8a62 #eafff0 #eafff0 #4c8a62; }
+.ik-chatbox-shoutbox__smiley:active { border-color: #000 var(--ik-line) var(--ik-line) #000; }
+.ik-chatbox-shoutbox__note { margin: 0; font-size: 0.75em; color: var(--ik-dim); }
 .ik-chatbox-shoutbox__log:focus-visible,
 .ik-chatbox-shoutbox__nickinput:focus-visible,
 .ik-chatbox-shoutbox__msg:focus-visible,
-.ik-chatbox-shoutbox__btn:focus-visible { outline: 2px solid #ffd75e; outline-offset: 1px; }
+.ik-chatbox-shoutbox__smiley:focus-visible,
+.ik-chatbox-shoutbox__btn:focus-visible { outline: 2px solid var(--ik-nick-1); outline-offset: 1px; }
+@media (max-width: 480px) {
+  .ik-chatbox-shoutbox__who { flex-basis: 100%; border-left: 0; border-top: 2px solid var(--ik-line); }
+  .ik-chatbox-shoutbox__people { grid-template-columns: repeat(auto-fill, minmax(8em, 1fr)); }
+  .ik-chatbox-shoutbox__topic { display: none; }
+}
 @keyframes ik-chatbox-shoutbox-blink {
   0%, 60% { opacity: 1; }
   61%, 100% { opacity: 0.35; }

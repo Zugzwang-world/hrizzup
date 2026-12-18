@@ -25,7 +25,7 @@
   --ik-digit-color: #f8f3e3;
   --ik-digit-last-bg: #f8f3e3;
   --ik-digit-last-color: #b3261e;
-  --ik-digit-size: clamp(26px, 8vw, 46px);
+  --ik-digit-size: clamp(28px, 10.5vw, 88px);
   --ik-roll-time: 1.6s;
   font-family: var(--ik-font);
   color: var(--ik-label-color);
@@ -35,11 +35,11 @@
 .ik-hit-counter-odometer__label,
 .ik-hit-counter-odometer__since {
   margin: 0;
-  font-size: 14px;
+  font-size: clamp(13px, 2.4vw, 20px);
   letter-spacing: 0.08em;
 }
-.ik-hit-counter-odometer__since { font-size: 12px; }
-.ik-hit-counter-odometer__number { margin: 12px 0; }
+.ik-hit-counter-odometer__since { font-size: clamp(12px, 1.9vw, 16px); }
+.ik-hit-counter-odometer__number { margin: 0.8em 0; }
 .ik-hit-counter-odometer__sr {
   position: absolute;
   width: 1px;
@@ -50,12 +50,12 @@
 }
 .ik-hit-counter-odometer__reel {
   display: inline-flex;
-  gap: 2px;
-  padding: 6px;
+  gap: 3px;
+  padding: 8px;
   background: var(--ik-frame-mid);
-  border: 3px solid;
+  border: 4px solid;
   border-color: var(--ik-frame-light) var(--ik-frame-dark) var(--ik-frame-dark) var(--ik-frame-light);
-  box-shadow: inset 0 0 0 2px var(--ik-frame-dark), 4px 4px 0 rgba(0, 0, 0, 0.45);
+  box-shadow: inset 0 0 0 2px var(--ik-frame-dark), 6px 6px 0 rgba(0, 0, 0, 0.45);
 }
 .ik-hit-counter-odometer__digit {
   width: 0.78em;

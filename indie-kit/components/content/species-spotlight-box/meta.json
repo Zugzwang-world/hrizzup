@@ -1,0 +1,31 @@
+{
+  "id": "content/species-spotlight-box",
+  "name": "Species spotlight box",
+  "category": "content",
+  "pattern": "featured-creature-box",
+  "summary": "A bordered field-guide box featuring one butterfly species with a flapping drawing, facts and a note, and a button for the next species.",
+  "tags": ["butterfly", "species", "featured", "field-guide", "nature", "infobox"],
+  "aesthetics": ["cottagecore", "nature", "handmade"],
+  "provenance": "observed",
+  "sources": [
+    { "site": "cloverstar.neocities.org", "url": "https://cloverstar.neocities.org/", "note": "A bordered info box featuring a single butterfly species with its picture." }
+  ],
+  "tokens": {
+    "--ik-paper": "box paper",
+    "--ik-ink": "text colour",
+    "--ik-border": "frame and rules",
+    "--ik-accent": "kicker and latin name",
+    "--ik-plate": "picture plate",
+    "--ik-wing-up": "upper wing colour",
+    "--ik-wing-lo": "lower wing colour",
+    "--ik-wing-edge": "outline and body",
+    "--ik-spot": "wing spots",
+    "--ik-font": "font",
+    "--ik-flap-time": "flap cycle"
+  },
+  "slots": ["species list in script.js", "kicker line", "facts and note"],
+  "js": true,
+  "motion": "css",
+  "a11y": "Real button; the drawing has a text label that updates; reduced motion stops the flapping.",
+  "seen_on": []
+}

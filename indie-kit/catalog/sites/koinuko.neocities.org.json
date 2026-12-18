@@ -1,0 +1,26 @@
+{
+  "site": "koinuko.neocities.org",
+  "url": "https://koinuko.neocities.org",
+  "title": "koinuko.pink has moved",
+  "fetched": [
+    "https://koinuko.neocities.org/"
+  ],
+  "summary": "Minimal redirect notice: moved message, two links and a 10 second auto-redirect to an archive mirror.",
+  "aesthetics": [
+    "minimal"
+  ],
+  "palette": [],
+  "fonts": [],
+  "layout": "Single plain text block.",
+  "elements": [
+    {
+      "pattern": "new:redirect-notice-archive",
+      "category": "layouts",
+      "where": "https://koinuko.neocities.org/",
+      "desc": "Moved-site page with links to live domain and an archive mirror plus a 10 second automatic redirect.",
+      "standout": false
+    }
+  ],
+  "third_party": [],
+  "notable": "Retired site keeps an archive subdomain and redirects visitors to it."
+}

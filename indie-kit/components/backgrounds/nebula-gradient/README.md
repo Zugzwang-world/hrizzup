@@ -12,7 +12,9 @@ Common indie-web pattern; no single source.
 - `__layer` with `--far`, `--stars-far`, `--mid`, `--stars-near`, `--front` - the depth layers
 - `__cloud` with `--violet`, `--teal`, `--magenta`, `--amber` - the blurred colour blobs
 - `__planet` - a ringed planet drawn in CSS
-- `__card` - sample newsletter: `__kicker`, `__title`, `__text`, `__list`, `__links`
+- `__chart` - a dashed, hand-labelled constellation in inline SVG (`__chart-line`, `__chart-stars`, `__chart-label`)
+- `__layer--meteor` / `__meteor` - one shooting star that streaks past every `--ik-meteor` seconds
+- `__card` - sample newsletter: `__kicker` (with `__issue`), `__title`, `__text`, `__list`, `__seeing` with its `__pips` meter, `__links`
 
 ## Customise
 | Token | Controls |
@@ -22,12 +24,13 @@ Common indie-web pattern; no single source.
 | `--ik-star` | star colour |
 | `--ik-card`, `--ik-text`, `--ik-gold` | card colours and trim |
 | `--ik-drift` | how slowly the clouds move |
+| `--ik-meteor` | seconds between shooting stars |
 | `--ik-font` | font |
 
 Slots: newsletter text and the event list.
 
 ## Behaviour
-CSS animates the cloud drift and the near-star twinkle. The script only writes `--ik-px` and `--ik-py` (from minus one to one) while a mouse or pen moves over the section; the layers use them in `transform`. Touch is ignored; with reduced motion nothing animates and the parallax is off. Nothing is stored.
+CSS animates the cloud drift, the near-star twinkle and a single faint shooting star that crosses once every `--ik-meteor` seconds (about a second of travel, never a flash). The script only writes `--ik-px` and `--ik-py` (from minus one to one) while a mouse or pen moves over the section; the layers use them in `transform`. Touch is ignored; with reduced motion nothing animates, the meteor stays hidden and the parallax is off. Nothing is stored.
 
 ## Accessibility
 Sky layers are `aria-hidden` and have `pointer-events: none`. The card is cream text on near-black violet. Nothing flashes; the twinkle fades over six seconds.

@@ -47,9 +47,8 @@
       opt.setAttribute('aria-selected', 'true');
       valueEl.textContent = opt.textContent;
       if (hidden) hidden.value = opt.dataset.value || opt.textContent;
-      const readout = document.getElementById('ik-demo-readout');
-      if (readout) readout.textContent = `frequency locked: ${opt.textContent.toLowerCase()}`;
-      close(true);
+      // Tell the page: a bubbling "change" from the root, with the value in detail.
+      root.dispatchEvent(new CustomEvent('change', { bubbles: true, detail: { name: root.dataset.ikName || '', value: hidden ? hidden.value : '', label: opt.textContent } }));
     }
 
     function move(step) {
@@ -72,7 +71,7 @@
         case 'Home': e.preventDefault(); setActive(enabled()[0]); break;
         case 'End': e.preventDefault(); setActive(enabled().slice(-1)[0]); break;
         case 'Enter':
-        case ' ': e.preventDefault(); choose(options[active]); break;
+        case ' ': e.preventDefault(); if (options[active] && options[active].getAttribute('aria-disabled') !== 'true') { choose(options[active]); close(true); } break;
         case 'Escape': e.preventDefault(); close(true); break;
         case 'Tab': close(false); break;
         default:
@@ -91,10 +90,24 @@
       const opt = e.target.closest('[role="option"]');
       if (opt && opt.getAttribute('aria-disabled') !== 'true') setActive(opt);
     });
-    list.addEventListener('click', (e) => choose(e.target.closest('[role="option"]')));
+    list.addEventListener('click', (e) => { const o = e.target.closest('[role="option"]'); if (o && o.getAttribute('aria-disabled') !== 'true') { choose(o); close(true); } });
 
     document.addEventListener('click', (e) => {
       if (isOpen() && !root.contains(e.target)) close(false);
     });
+
+    // An option marked aria-selected in the HTML starts chosen.
+    const preset = options.find((o) => o.getAttribute('aria-selected') === 'true');
+    if (preset) choose(preset);
+  });
+
+  // Demo only: mirror each choice into any [data-ik-demo-show="<name>"] element.
+  const show = (name, label) => document.querySelectorAll(`[data-ik-demo-show="${name}"]`).forEach((el) => { el.textContent = label.toLowerCase(); });
+  document.addEventListener('change', (e) => {
+    if (e.detail && e.target.classList && e.target.classList.contains('ik-select-custom-dropdown')) show(e.detail.name, e.detail.label);
+  });
+  document.querySelectorAll('.ik-select-custom-dropdown').forEach((root) => {
+    const chosen = root.querySelector('[role="option"][aria-selected="true"]');
+    if (chosen) show(root.dataset.ikName || '', chosen.textContent);
   });
 })();

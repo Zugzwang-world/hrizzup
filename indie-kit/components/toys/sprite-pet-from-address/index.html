@@ -1,0 +1,53 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Sprite pet from address - indie-kit</title>
+<link rel="stylesheet" href="style.css">
+</head>
+<body class="ik-demo">
+<main class="ik-demo__stage">
+<!-- ik:start -->
+<section class="ik-sprite-pet-from-address" aria-labelledby="ik-spfa-name">
+  <form class="ik-sprite-pet-from-address__bar">
+    <label class="ik-sprite-pet-from-address__bar-label" for="ik-spfa-addr">pet.html?</label>
+    <input class="ik-sprite-pet-from-address__addr" id="ik-spfa-addr" type="text" spellcheck="false" autocomplete="off" value="name=Ember&amp;element=fire&amp;type=cat&amp;map=roof&amp;gender=girl">
+    <button class="ik-sprite-pet-from-address__go" type="submit">Go</button>
+  </form>
+  <div class="ik-sprite-pet-from-address__presets">
+    <span>try:</span>
+    <button type="button" class="ik-sprite-pet-from-address__preset" data-query="name=Ember&amp;element=fire&amp;type=cat&amp;map=roof&amp;gender=girl">fire cat on a roof</button>
+    <button type="button" class="ik-sprite-pet-from-address__preset" data-query="name=Drip&amp;element=water&amp;type=blob&amp;map=shore&amp;gender=boy&amp;bg=%23f6b26b&amp;table=%23e8f6ff&amp;text=%230b2f5a">water blob by the sea</button>
+    <button type="button" class="ik-sprite-pet-from-address__preset" data-query="name=Fern&amp;element=leaf&amp;type=bird&amp;map=meadow&amp;gender=mystery&amp;bg=%23244d2c&amp;table=%23f4ffd9&amp;text=%23173d17">leaf bird in a meadow</button>
+  </div>
+  <div class="ik-sprite-pet-from-address__frame">
+    <header class="ik-sprite-pet-from-address__plaque">
+      <h2 class="ik-sprite-pet-from-address__name" id="ik-spfa-name">Ember</h2>
+      <p class="ik-sprite-pet-from-address__kind"></p>
+    </header>
+    <div class="ik-sprite-pet-from-address__scene" data-map="roof" role="img" aria-label="Your pet wandering around its map">
+      <div class="ik-sprite-pet-from-address__pet">
+        <span class="ik-sprite-pet-from-address__bubble" aria-hidden="true"></span>
+        <span class="ik-sprite-pet-from-address__sprite"></span>
+      </div>
+    </div>
+    <div class="ik-sprite-pet-from-address__panel">
+      <div class="ik-sprite-pet-from-address__meters">
+        <label class="ik-sprite-pet-from-address__meter">Belly <meter min="0" max="100" value="70" low="25" high="60" optimum="100" data-meter="belly"></meter></label>
+        <label class="ik-sprite-pet-from-address__meter">Joy <meter min="0" max="100" value="55" low="25" high="60" optimum="100" data-meter="joy"></meter></label>
+      </div>
+      <div class="ik-sprite-pet-from-address__actions">
+        <button type="button" data-act="feed">Feed</button>
+        <button type="button" data-act="pet">Pet</button>
+        <button type="button" data-act="nap" aria-pressed="false">Nap</button>
+      </div>
+    </div>
+    <p class="ik-sprite-pet-from-address__status" aria-live="polite"></p>
+  </div>
+</section>
+<!-- ik:end -->
+</main>
+<script src="script.js"></script>
+</body>
+</html>

@@ -2,14 +2,14 @@
 A holiday slide show on a dim-room screen: warm beam, drifting dust, scratches, and a clunky click between slides.
 
 ## What it is
-Six painted 1970s-style holiday slides shown on a screen lit by a projector with a lens, tray and big click button. Dust specks and a hairline scratch drift over the picture, and each new slide drops in from the top like a real carousel slide.
+Six 1970s-style holiday slides, each an inline SVG scene toned with a sepia filter, shown on a screen lit by a projector with a lens, tray and big click button. Dust specks and a hairline scratch drift over the picture, and each new slide drops in from the top like a real carousel slide.
 
 ## Seen on
 Common indie-web pattern; no single source.
 
 ## Anatomy
 - `.ik-slide-projector` - root, tokens
-- `__screen` holding `__slide` elements (each with `__caption`, a picture class `__pic--beach`...), plus `__dust`, `__grain`, `__vignette`, `__count`
+- `__screen` holding `__slide` elements (each with `__caption`, a picture class `__pic--beach`... and an inline SVG `__art` scene), plus `__dust`, `__grain`, `__vignette`, `__count`
 - `__beam` - the light cone
 - `__machine` - `__tray`, `__lens`, `__vents`, `__controls` with `__btn` buttons
 

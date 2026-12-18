@@ -1,1 +1,11 @@
-content/cafe-menu-icon-bullets\ncontent/captains-log-updates\ncontent/creature-thumbnail-grid\ncontent/feature-warning-panel\ncontent/figure-shelf-by-size\ncontent/game-thumb-detail-flip\ncontent/link-sections-icon-bullets\ncontent/pinned-link-list\ncontent/realm-index-scroll\ncontent/update-log-ddmmyy\ncontent/visual-novel-dialogue-refresh\n
+content/cafe-menu-icon-bullets
+content/captains-log-updates
+content/creature-thumbnail-grid
+content/feature-warning-panel
+content/figure-shelf-by-size
+content/game-thumb-detail-flip
+content/link-sections-icon-bullets
+content/pinned-link-list
+content/realm-index-scroll
+content/update-log-ddmmyy
+content/visual-novel-dialogue-refresh

@@ -1,0 +1,26 @@
+{
+  "id": "audio/bold-label-music-block",
+  "name": "Bold label music block",
+  "category": "audio",
+  "pattern": "player-playlist",
+  "summary": "A plain homepage music box: bold 'album:' labels over lists of track links, and a tiny pop-out player appears when you click one.",
+  "tags": ["music", "playlist", "text-list", "popout", "albums", "homepage"],
+  "aesthetics": ["web1", "90s", "minimal"],
+  "provenance": "observed",
+  "sources": [{"site": "abnormalsweater.neocities.org", "url": "https://abnormalsweater.neocities.org/", "note": "The music block is a bold-labelled text list of albums and tracks that links to a separate web player page."}],
+  "tokens": {
+    "--ik-bg": "box background",
+    "--ik-ink": "text colour",
+    "--ik-link": "link colour",
+    "--ik-visited": "visited link colour",
+    "--ik-label": "bold label colour",
+    "--ik-border": "box border",
+    "--ik-pop": "pop-out player face",
+    "--ik-pop-bar": "pop-out title bar",
+    "--ik-font": "font stack"
+  },
+  "slots": ["heading", "intro line", "album labels and years", "track links (data-title, data-album)", "link to the full player page"],
+  "js": true,
+  "motion": "none",
+  "a11y": "Real headings, a description list and links; the player pop-out is a labelled group whose now-playing text is announced politely; all buttons keyboard operable; nothing animates."
+}

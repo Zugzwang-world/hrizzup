@@ -3,9 +3,20 @@
   "name": "Neon glow sign",
   "category": "text-effects",
   "pattern": "neon-glow-sign",
-  "summary": "Glowing neon tube sign with one flaky letter and a working wall-switch checkbox.",
-  "tags": ["neon", "glow", "sign", "flicker", "text-shadow", "switch"],
-  "aesthetics": ["cyber", "vaporwave", "maximalist"],
+  "summary": "Noodle-bar neon sign with glowing tube text, a neon bowl pictogram, one flaky letter and a working wall-switch toggle.",
+  "tags": [
+    "neon",
+    "glow",
+    "sign",
+    "flicker",
+    "text-shadow",
+    "switch"
+  ],
+  "aesthetics": [
+    "cyber",
+    "vaporwave",
+    "maximalist"
+  ],
   "provenance": "common-pattern",
   "sources": [],
   "tokens": {
@@ -18,11 +29,20 @@
     "--ik-board-edge": "sign frame",
     "--ik-glow": "overall brightness, 0 to 1",
     "--ik-flicker": "time between stutters",
-    "--ik-size": "main word size"
+    "--ik-size": "main word size",
+    "--ik-script-font": "top script line font",
+    "--ik-plate": "wall switch plate colour"
   },
-  "slots": ["three lines of sign text", "flickering letter", "switch label"],
+  "slots": [
+    "script line",
+    "main word",
+    "flickering letter",
+    "tagline",
+    "bowl pictogram (inline SVG)",
+    "switch label and note"
+  ],
   "js": false,
   "motion": "css",
-  "a11y": "Real text, labelled checkbox switch with focus ring; flicker is two dips per five seconds and stops under reduced motion.",
+  "a11y": "Real text; the wall switch is a real labelled checkbox with a focus ring; the flicker is two dips per five seconds and stops under reduced motion.",
   "seen_on": []
 }

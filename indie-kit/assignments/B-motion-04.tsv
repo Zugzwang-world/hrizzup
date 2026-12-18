@@ -1,0 +1,12 @@
+motion|page-transition-set|page-to-page transition set between two sample pages: fade, wipe, pixel
+motion|drift-parallax-auto|layers drifting at different speeds with no pointer input
+motion|path-follow|an item travelling along a drawn path
+motion|morph-blob|a shape slowly morphing between blobby outlines
+motion|line-art-draw-on|line drawing that draws itself stroke by stroke
+motion|swing-door-hinge|hinged door or flap swinging open and shut in 3D
+motion|conveyor-steps|a belt moving items along in discrete steps
+motion|impact-shake|short impact shake for game-like moments, opt-in
+motion|sparkle-burst-trigger|one-shot sparkle burst around an element when triggered
+motion|afterimage-trail|ghost after-images trailing a moving item
+motion|easing-tokens-showcase|the kit's easing curves side by side as racing dots, with copyable tokens
+motion|glitch-jump-cuts|stepped jump-cut glitch for any box or picture

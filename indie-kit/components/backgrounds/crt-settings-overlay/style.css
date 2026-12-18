@@ -1,0 +1,56 @@
+.ik-demo { margin: 0; }
+.ik-demo__stage { min-height: 100vh; display: block; background: #000; }
+
+.ik-crt-settings-overlay {
+  --ik-bg: #1a1206;
+  --ik-phosphor: #ffb83f;
+  --ik-dim: #c98a22;
+  --ik-line-color: 0, 0, 0;
+  --ik-lines: 0.45;
+  --ik-shadow: 0.7;
+  --ik-pitch: 4px;
+  --ik-font: "Courier New", Courier, monospace;
+  position: relative;
+  min-height: 100vh;
+  overflow: hidden;
+  isolation: isolate;
+  font-family: var(--ik-font);
+  color: var(--ik-phosphor);
+  background: var(--ik-bg);
+}
+.ik-crt-settings-overlay__screen {
+  position: relative; min-height: 100vh; box-sizing: border-box; padding: clamp(14px, 5vw, 56px);
+  display: grid; place-items: center;
+  background: radial-gradient(ellipse at 50% 40%, #2d1f0a, var(--ik-bg) 70%);
+}
+.ik-crt-settings-overlay__card { width: min(100%, 640px); text-shadow: 0 0 6px rgba(255, 184, 63, 0.55); }
+.ik-crt-settings-overlay__title { margin: 0 0 8px; font-size: clamp(18px, 4.5vw, 26px); letter-spacing: 0.06em; border-bottom: 2px solid var(--ik-phosphor); padding-bottom: 6px; }
+.ik-crt-settings-overlay__text { margin: 0 0 14px; font-size: 15px; line-height: 1.5; }
+.ik-crt-settings-overlay__panel { margin: 0 0 14px; padding: 8px 14px 12px; border: 2px double var(--ik-dim); }
+.ik-crt-settings-overlay__legend { padding: 0 8px; font-size: 14px; text-transform: uppercase; letter-spacing: 0.15em; color: var(--ik-dim); }
+.ik-crt-settings-overlay__row { display: flex; align-items: center; gap: 10px; margin: 8px 0; font-size: 15px; cursor: pointer; flex-wrap: wrap; }
+.ik-crt-settings-overlay__row input[type="checkbox"] { width: 20px; height: 20px; accent-color: var(--ik-phosphor); }
+.ik-crt-settings-overlay__strength { flex: 1 1 120px; accent-color: var(--ik-phosphor); min-width: 0; }
+.ik-crt-settings-overlay__row input:focus-visible { outline: 3px solid #ffffff; outline-offset: 2px; }
+.ik-crt-settings-overlay__value { min-width: 3.5ch; text-align: right; }
+.ik-crt-settings-overlay__log { margin: 0; font-size: 14px; color: var(--ik-dim); }
+.ik-crt-settings-overlay__cursor { animation: ik-crt-settings-overlay-blink 1.6s steps(1) infinite; }
+
+/* the overlay: pure CSS, never catches pointer events */
+.ik-crt-settings-overlay__glass {
+  position: absolute; inset: 0; z-index: 2; pointer-events: none;
+  background:
+    repeating-linear-gradient(0deg, rgba(var(--ik-line-color), var(--ik-lines)) 0 1px, transparent 1px var(--ik-pitch)),
+    radial-gradient(ellipse at center, transparent 55%, rgba(0, 0, 0, var(--ik-shadow)) 120%);
+}
+.ik-crt-settings-overlay--no-vignette .ik-crt-settings-overlay__glass {
+  background: repeating-linear-gradient(0deg, rgba(var(--ik-line-color), var(--ik-lines)) 0 1px, transparent 1px var(--ik-pitch));
+}
+.ik-crt-settings-overlay--off .ik-crt-settings-overlay__glass { display: none; }
+.ik-crt-settings-overlay--hum .ik-crt-settings-overlay__glass { animation: ik-crt-settings-overlay-hum 6s ease-in-out infinite; }
+@keyframes ik-crt-settings-overlay-hum { 0%, 100% { opacity: 1; } 50% { opacity: 0.8; } }
+@keyframes ik-crt-settings-overlay-blink { 0%, 49% { opacity: 1; } 50%, 100% { opacity: 0; } }
+@media (prefers-reduced-motion: reduce) {
+  .ik-crt-settings-overlay--hum .ik-crt-settings-overlay__glass,
+  .ik-crt-settings-overlay__cursor { animation: none; }
+}

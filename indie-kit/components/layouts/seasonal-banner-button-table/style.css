@@ -1,0 +1,151 @@
+/* Demo backdrop: a plaid tablecloth tile, as on a 1999 home page. */
+.ik-demo { margin: 0; }
+.ik-demo__stage {
+  min-height: 100vh;
+  box-sizing: border-box;
+  display: grid;
+  place-items: start center;
+  padding: clamp(8px, 2vw, 22px);
+  background-color: #cfa982;
+  background-image:
+    repeating-linear-gradient(0deg, rgba(150, 60, 40, 0.25) 0 10px, transparent 10px 20px),
+    repeating-linear-gradient(90deg, rgba(150, 60, 40, 0.25) 0 10px, transparent 10px 20px);
+}
+
+.ik-seasonal-banner-button-table {
+  --ik-font: Georgia, "Times New Roman", serif;
+  --ik-ui-font: "Trebuchet MS", Tahoma, sans-serif;
+  --ik-page: #fff8e7;
+  --ik-side: #ecd8a8;
+  --ik-text: #3a2414;
+  --ik-accent: #a8431c;
+  --ik-border: #6b3a1d;
+  --ik-sky: #f6c98a;
+  --ik-ground: #8b5a2b;
+  --ik-leaf: #d9641e;
+  --ik-sun: #ffe08a;
+  --ik-flakes: 0;
+  --ik-fade: 0.6s;
+  width: min(860px, 100%);
+  box-sizing: border-box;
+  margin: 0 auto;
+  font-family: var(--ik-font);
+  color: var(--ik-text);
+  background: var(--ik-page);
+  border: 3px double var(--ik-border);
+  padding: 6px;
+}
+.ik-seasonal-banner-button-table[data-ik-season="spring"] { --ik-sky: #bfe6f2; --ik-ground: #6fae4a; --ik-leaf: #f4a6c6; --ik-sun: #fff6a8; --ik-accent: #b03a73; --ik-side: #e6f1d2; --ik-page: #fbfff2; --ik-text: #2c3a1f; --ik-border: #4a7a30; }
+.ik-seasonal-banner-button-table[data-ik-season="summer"] { --ik-sky: #7fd0f5; --ik-ground: #3f9a3f; --ik-leaf: #2f8a2f; --ik-sun: #ffd23a; --ik-accent: #a63a00; --ik-side: #fff0b3; --ik-page: #fffdf0; --ik-text: #2a3410; --ik-border: #2f7a2f; }
+.ik-seasonal-banner-button-table[data-ik-season="winter"] { --ik-sky: #aab9d6; --ik-ground: #f2f6ff; --ik-leaf: #ffffff; --ik-sun: #e8eefc; --ik-accent: #1f4f9a; --ik-side: #dfe7f7; --ik-page: #f7f9ff; --ik-text: #1a2540; --ik-border: #4c63a0; --ik-flakes: 1; }
+
+.ik-seasonal-banner-button-table__banner {
+  position: relative;
+  display: block;
+  height: clamp(100px, 20vw, 150px);
+  overflow: hidden;
+  border: 2px solid var(--ik-border);
+  text-decoration: none;
+  color: inherit;
+}
+.ik-seasonal-banner-button-table__banner:focus-visible,
+.ik-seasonal-banner-button-table__button:focus-visible,
+.ik-seasonal-banner-button-table__season:focus-visible { outline: 3px solid var(--ik-accent); outline-offset: 2px; }
+.ik-seasonal-banner-button-table__scene { position: absolute; inset: 0; width: 100%; height: 100%; }
+.ik-seasonal-banner-button-table__sky { fill: var(--ik-sky); transition: fill var(--ik-fade); }
+.ik-seasonal-banner-button-table__sun { fill: var(--ik-sun); transition: fill var(--ik-fade); }
+.ik-seasonal-banner-button-table__hill { fill: var(--ik-ground); transition: fill var(--ik-fade); }
+.ik-seasonal-banner-button-table__leaf { fill: var(--ik-leaf); transition: fill var(--ik-fade); stroke: rgba(0, 0, 0, 0.18); stroke-width: 1; }
+.ik-seasonal-banner-button-table__flakes { fill: #fff; opacity: var(--ik-flakes); transition: opacity var(--ik-fade); animation: ik-seasonal-banner-button-table-snow 4s linear infinite; }
+.ik-seasonal-banner-button-table__sitename {
+  position: absolute;
+  left: 14px;
+  bottom: 28px;
+  font-size: clamp(26px, 6vw, 46px);
+  font-weight: bold;
+  font-style: italic;
+  color: #fff;
+  text-shadow: 2px 2px 0 var(--ik-border), -1px -1px 0 var(--ik-border);
+}
+.ik-seasonal-banner-button-table__sub {
+  position: absolute;
+  left: 16px;
+  bottom: 8px;
+  font-size: 13px;
+  color: #fff;
+  background: var(--ik-border);
+  padding: 1px 8px;
+}
+.ik-seasonal-banner-button-table__grid {
+  display: grid;
+  grid-template-columns: 150px 1fr;
+  margin-top: 6px;
+  border: 2px solid var(--ik-border);
+}
+.ik-seasonal-banner-button-table__side {
+  background: var(--ik-side);
+  padding: 8px;
+  border-right: 2px solid var(--ik-border);
+  transition: background var(--ik-fade);
+}
+.ik-seasonal-banner-button-table__side-title {
+  margin: 8px 0 4px;
+  font-family: var(--ik-ui-font);
+  font-size: 12px;
+  text-transform: uppercase;
+  letter-spacing: 0.2em;
+  text-align: center;
+  color: var(--ik-accent);
+}
+.ik-seasonal-banner-button-table__side-title:first-child { margin-top: 0; }
+.ik-seasonal-banner-button-table__button {
+  display: block;
+  box-sizing: border-box;
+  width: 100%;
+  height: 31px;
+  line-height: 25px;
+  text-align: center;
+  font-family: var(--ik-ui-font);
+  font-weight: bold;
+  font-size: 14px;
+  color: #fff;
+  background: linear-gradient(var(--ik-accent), var(--ik-border));
+  border: 3px outset var(--ik-side);
+  text-decoration: none;
+  text-shadow: 1px 1px 0 rgba(0, 0, 0, 0.5);
+}
+.ik-seasonal-banner-button-table__button:hover { filter: brightness(1.15); }
+.ik-seasonal-banner-button-table__button:active { border-style: inset; }
+.ik-seasonal-banner-button-table__button[aria-current="page"] { border-style: inset; background: var(--ik-border); }
+.ik-seasonal-banner-button-table__spacer { display: block; height: 6px; }
+.ik-seasonal-banner-button-table__seasons { display: grid; grid-template-columns: 1fr 1fr; gap: 4px; }
+.ik-seasonal-banner-button-table__season {
+  font: 12px var(--ik-ui-font);
+  padding: 3px 0;
+  color: var(--ik-text);
+  background: var(--ik-page);
+  border: 2px outset var(--ik-side);
+  cursor: pointer;
+}
+.ik-seasonal-banner-button-table__season[aria-pressed="true"] { border-style: inset; background: var(--ik-accent); color: #fff; }
+.ik-seasonal-banner-button-table__main { padding: 12px 16px; background: var(--ik-page); transition: background var(--ik-fade); }
+.ik-seasonal-banner-button-table__heading { margin: 0 0 8px; font-size: clamp(22px, 4vw, 30px); color: var(--ik-accent); }
+.ik-seasonal-banner-button-table__heading--small { margin-top: 14px; font-size: 19px; border-bottom: 1px dashed var(--ik-border); }
+.ik-seasonal-banner-button-table__text { margin: 0; line-height: 1.5; font-size: 16px; }
+.ik-seasonal-banner-button-table__news { margin: 6px 0; padding-left: 18px; line-height: 1.55; font-size: 15px; }
+.ik-seasonal-banner-button-table__note { margin: 10px 0 0; font-size: 13px; font-style: italic; }
+.ik-seasonal-banner-button-table__foot { margin: 6px 0 0; text-align: center; font-size: 12px; }
+
+@keyframes ik-seasonal-banner-button-table-snow {
+  from { transform: translateY(-6px); }
+  to { transform: translateY(6px); }
+}
+@media (max-width: 520px) {
+  .ik-seasonal-banner-button-table__grid { grid-template-columns: 1fr; }
+  .ik-seasonal-banner-button-table__side { border-right: 0; border-bottom: 2px solid var(--ik-border); }
+}
+@media (prefers-reduced-motion: reduce) {
+  .ik-seasonal-banner-button-table__sky, .ik-seasonal-banner-button-table__sun, .ik-seasonal-banner-button-table__hill,
+  .ik-seasonal-banner-button-table__leaf, .ik-seasonal-banner-button-table__side, .ik-seasonal-banner-button-table__main,
+  .ik-seasonal-banner-button-table__flakes { transition: none; animation: none; }
+}

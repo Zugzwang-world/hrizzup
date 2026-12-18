@@ -24,6 +24,8 @@
   --ik-card-edge: #fff6ee;
   --ik-chip-bg: #fff6ee;
   --ik-chip-text: #2a1030;
+  --ik-bar-bg: linear-gradient(90deg, #2a1030, #6b2a7a 55%, #2a1030);
+  --ik-sparkle: rgba(255, 252, 240, 0.85);
   position: relative;
   isolation: isolate;
   overflow: hidden;
@@ -61,13 +63,64 @@
   filter: blur(40px);
   animation: ik-gradient-shift-turn calc(var(--ik-shift-time) * 3) linear infinite;
 }
+.ik-gradient-shift__grain {
+  position: absolute;
+  inset: 0;
+  z-index: -1;
+  pointer-events: none;
+  background:
+    repeating-linear-gradient(to bottom, rgba(255, 255, 255, 0.07) 0 1px, transparent 1px 3px),
+    radial-gradient(rgba(20, 0, 30, 0.16) 1px, transparent 1.5px) 0 0 / 6px 6px;
+  mix-blend-mode: soft-light;
+}
+.ik-gradient-shift__sparkle {
+  position: absolute;
+  z-index: -1;
+  color: var(--ik-sparkle);
+  line-height: 1;
+  text-shadow: 0 0 12px var(--ik-sparkle);
+  animation: ik-gradient-shift-twinkle 5s ease-in-out infinite;
+}
+.ik-gradient-shift__sparkle--a { top: 14%; left: 12%; font-size: 44px; }
+.ik-gradient-shift__sparkle--b { top: 70%; left: 82%; font-size: 34px; animation-delay: -2s; }
+.ik-gradient-shift__sparkle--c { top: 22%; left: 86%; font-size: 22px; animation-delay: -3.5s; }
 .ik-gradient-shift__card {
   box-sizing: border-box;
-  width: min(450px, 100%);
-  padding: 20px 22px 18px;
+  width: min(500px, 100%);
   background: var(--ik-card-bg);
   border: 3px solid var(--ik-card-edge);
   box-shadow: 7px 7px 0 rgba(0, 0, 0, 0.35);
+}
+.ik-gradient-shift__bar {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 10px;
+  padding: 5px 8px 5px 12px;
+  background: var(--ik-bar-bg);
+  border-bottom: 3px solid var(--ik-card-edge);
+  font-size: 13px;
+  letter-spacing: 0.06em;
+}
+.ik-gradient-shift__file::before {
+  content: "\2665";
+  margin-right: 8px;
+  color: var(--ik-c3);
+}
+.ik-gradient-shift__knobs {
+  display: flex;
+  gap: 4px;
+}
+.ik-gradient-shift__knobs i {
+  display: block;
+  width: 12px;
+  height: 12px;
+  background: var(--ik-chip-bg);
+  border: 2px solid var(--ik-card-edge);
+  box-shadow: inset -2px -2px 0 rgba(42, 16, 48, 0.35);
+}
+.ik-gradient-shift__body {
+  padding: 18px 22px 20px;
 }
 .ik-gradient-shift__kicker {
   margin: 0 0 4px;
@@ -101,6 +154,9 @@
   letter-spacing: 0.18em;
 }
 .ik-gradient-shift__chip {
+  display: inline-flex;
+  align-items: center;
+  gap: 7px;
   font: inherit;
   font-size: 14px;
   padding: 6px 12px;
@@ -114,6 +170,16 @@
   background: var(--ik-chip-bg);
   font-weight: bold;
 }
+.ik-gradient-shift__swatch {
+  width: 14px;
+  height: 14px;
+  border: 2px solid currentColor;
+}
+/* Swatch previews: keep these in step with the palette rules above. */
+.ik-gradient-shift__chip[data-ik-pick="sunrise"] > .ik-gradient-shift__swatch { background: linear-gradient(135deg, #ff8a5c, #ffd36b 50%, #ff5f8f); }
+.ik-gradient-shift__chip[data-ik-pick="lagoon"] > .ik-gradient-shift__swatch { background: linear-gradient(135deg, #19c3b1, #2f7de1 50%, #2a2f9b); }
+.ik-gradient-shift__chip[data-ik-pick="bubblegum"] > .ik-gradient-shift__swatch { background: linear-gradient(135deg, #ff8fc8, #b79bff 50%, #7fd8ff); }
+.ik-gradient-shift__chip[data-ik-pick="dusk"] > .ik-gradient-shift__swatch { background: linear-gradient(135deg, #1d1b4d, #7a2a8c 50%, #ff9a4d); }
 .ik-gradient-shift__chip:focus-visible {
   outline: 3px solid #ffffff;
   outline-offset: 3px;
@@ -123,6 +189,10 @@
   from { background-position: 0% 20%; }
   to { background-position: 100% 80%; }
 }
+@keyframes ik-gradient-shift-twinkle {
+  0%, 100% { opacity: 0.35; transform: scale(0.8) rotate(0deg); }
+  50% { opacity: 1; transform: scale(1.1) rotate(20deg); }
+}
 @keyframes ik-gradient-shift-turn {
   to { transform: rotate(360deg); }
 }
@@ -130,4 +200,5 @@
   .ik-gradient-shift { transition: none; }
   .ik-gradient-shift__wash { animation: none; background-position: 30% 40%; }
   .ik-gradient-shift__orb { animation: none; }
+  .ik-gradient-shift__sparkle { animation: none; opacity: 0.8; }
 }

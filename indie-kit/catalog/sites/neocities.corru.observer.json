@@ -1,0 +1,61 @@
+{
+  "site": "neocities.corru.observer",
+  "url": "https://neocities.corru.observer",
+  "title": "Corru Observer (mod/settings page)",
+  "fetched": [
+    "https://neocities.corru.observer/"
+  ],
+  "summary": "A game's settings and mod loader page styled as a system console, with data import/export, toggles, warnings and licence text. Eerie terminal feel.",
+  "aesthetics": [
+    "cyber",
+    "terminal"
+  ],
+  "palette": [
+    "#ff00ff"
+  ],
+  "fonts": [],
+  "layout": "Single column of titled blocks.",
+  "elements": [
+    {
+      "pattern": "site-settings-panel",
+      "category": "widgets",
+      "where": "https://neocities.corru.observer/",
+      "desc": "Visual preferences as two-option toggles: quality, interface size, palette, backdrop intensity, widescreen, plus control preferences.",
+      "standout": true
+    },
+    {
+      "pattern": "notice-warning-boxes",
+      "category": "content",
+      "where": "https://neocities.corru.observer/",
+      "desc": "Boxed attention callouts with legal text.",
+      "standout": false
+    },
+    {
+      "pattern": "terminal-output-block",
+      "category": "content",
+      "where": "https://neocities.corru.observer/",
+      "desc": "Top stack of terse command-like control lines and an epoch value.",
+      "standout": false
+    },
+    {
+      "pattern": "new:data-import-export-panel",
+      "category": "widgets",
+      "where": "https://neocities.corru.observer/",
+      "desc": "Import file, export file, select, delete buttons plus string import and a URL list textarea with Save.",
+      "standout": true
+    },
+    {
+      "pattern": "buttons-88x31-set",
+      "category": "decorations",
+      "where": "https://neocities.corru.observer/",
+      "desc": "Footer 88x31 banner and gif.",
+      "standout": false
+    }
+  ],
+  "third_party": [
+    "partner game sites",
+    "Ko-fi",
+    "Bandcamp"
+  ],
+  "notable": "Game settings page built as a ship-console with toggles and import/export panels."
+}

@@ -1,0 +1,92 @@
+/* Demo backdrop: deep indigo with faint dots, like the bus window at dusk. */
+.ik-demo { margin: 0; }
+.ik-demo__stage {
+  min-height: 100vh;
+  display: grid;
+  grid-template-columns: minmax(0, 1fr);
+  justify-items: center;
+  align-content: center;
+  padding: 14px;
+  box-sizing: border-box;
+  background-color: #1d1b3a;
+  background-image: radial-gradient(#3a3770 1.5px, transparent 2px);
+  background-size: 26px 26px;
+}
+
+/* Component: each strip carries the root class, a kind and from/to colours. */
+.ik-petal-snow-strip-dividers {
+  --ik-size: 3px;
+  --ik-gap: 5px;
+  --ik-bob: 3.2s;
+  --ik-bob-height: 4px;
+  --ik-c1: #ff9ec0;
+  --ik-c2: #fff0f5;
+  --ik-c3: #ffd23f;
+  --ik-c4: #e49b00;
+  --ik-ink: #b8456f;
+  --from: #fff0f6;
+  --to: #fff0f6;
+  display: flex;
+  justify-content: center;
+  align-items: center;
+  gap: var(--ik-gap);
+  height: calc(var(--ik-size) * 12);
+  overflow: hidden;
+  background: linear-gradient(var(--from) 50%, var(--to) 50%);
+}
+.ik-petal-snow-strip-dividers--from-head { --from: #26224f; }
+.ik-petal-snow-strip-dividers--from-spring, .ik-petal-snow-strip-dividers--to-spring { --ik-from-spring: 1; }
+.ik-petal-snow-strip-dividers--from-spring { --from: #ffe3ee; }
+.ik-petal-snow-strip-dividers--to-spring { --to: #ffe3ee; }
+.ik-petal-snow-strip-dividers--from-winter { --from: #dff1ff; }
+.ik-petal-snow-strip-dividers--to-winter { --to: #dff1ff; }
+.ik-petal-snow-strip-dividers--from-autumn { --from: #f6dfb8; }
+.ik-petal-snow-strip-dividers--to-autumn { --to: #f6dfb8; }
+.ik-petal-snow-strip-dividers--to-treasure { --to: #e5dcfa; }
+.ik-petal-snow-strip-dividers--snow { --ik-c1: #ffffff; --ik-ink: #4a86c4; --ik-bob: 4.4s; --ik-bob-height: 6px; }
+.ik-petal-snow-strip-dividers--leaves { --ik-c1: #e0572a; --ik-c2: #ffd9a0; --ik-ink: #7a2a10; --ik-bob: 3.8s; }
+.ik-petal-snow-strip-dividers--gems { --ik-c1: #6fd3ff; --ik-c2: #ffffff; --ik-ink: #1b3a6b; --ik-bob: 2.8s; }
+.ik-petal-snow-strip-dividers--leaves .ik-petal-snow-strip-dividers__sp--v2 { --ik-c1: #f0a020; }
+.ik-petal-snow-strip-dividers--leaves .ik-petal-snow-strip-dividers__sp--v3 { --ik-c1: #a8481c; }
+.ik-petal-snow-strip-dividers--gems .ik-petal-snow-strip-dividers__sp--v2 { --ik-c1: #ff7fb8; --ik-ink: #7a1f55; }
+.ik-petal-snow-strip-dividers--gems .ik-petal-snow-strip-dividers__sp--v3 { --ik-c1: #ffd23f; --ik-ink: #7a5200; }
+.ik-petal-snow-strip-dividers--petals .ik-petal-snow-strip-dividers__sp--v2 { --ik-c1: #ffc2d6; }
+.ik-petal-snow-strip-dividers--petals .ik-petal-snow-strip-dividers__sp--v3 { --ik-c1: #ff8fb4; }
+.ik-petal-snow-strip-dividers--snow .ik-petal-snow-strip-dividers__sp--v2 { --ik-c1: #cfe8ff; }
+.ik-petal-snow-strip-dividers__sp { flex: none; display: block; transition: transform 0.25s ease-out; animation: ik-petal-snow-strip-dividers-bob var(--ik-bob) ease-in-out infinite alternate; }
+.ik-petal-snow-strip-dividers__sp svg { display: block; width: auto; height: calc(var(--ik-size) * 9); }
+.ik-petal-snow-strip-dividers__sp--s svg { height: calc(var(--ik-size) * 6); }
+.ik-petal-snow-strip-dividers__sp--m svg { height: calc(var(--ik-size) * 8); }
+.ik-petal-snow-strip-dividers__sp--l svg { height: calc(var(--ik-size) * 10); }
+.ik-petal-snow-strip-dividers__sp svg { aspect-ratio: auto; }
+.ik-petal-snow-strip-dividers__sp:nth-child(2n) { animation-delay: -0.9s; }
+.ik-petal-snow-strip-dividers__sp:nth-child(3n) { animation-delay: -1.7s; }
+.ik-petal-snow-strip-dividers__sp:nth-child(5n) { animation-delay: -2.5s; }
+.ik-petal-snow-strip-dividers:hover .ik-petal-snow-strip-dividers__sp:nth-child(2n) { transform: translateY(-5px) rotate(12deg); }
+.ik-petal-snow-strip-dividers:hover .ik-petal-snow-strip-dividers__sp:nth-child(2n+1) { transform: translateY(4px) rotate(-10deg); }
+.ik-petal-snow-strip-dividers__o { fill: var(--ik-ink); }
+.ik-petal-snow-strip-dividers__c1 { fill: var(--ik-c1); }
+.ik-petal-snow-strip-dividers__c2 { fill: var(--ik-c2); }
+.ik-petal-snow-strip-dividers__c3 { fill: var(--ik-c3); }
+.ik-petal-snow-strip-dividers__c4 { fill: var(--ik-c4); }
+
+/* Demo page */
+.ik-petal-snow-strip-dividers__page { box-sizing: border-box; width: min(100%, 860px); font-family: "Trebuchet MS", sans-serif; border: 3px solid #0e0c24; box-shadow: 0 0 0 3px #7a76c8; }
+.ik-petal-snow-strip-dividers__head { background: #26224f; color: #ffe9a8; text-align: center; padding: 10px 12px 0; }
+.ik-petal-snow-strip-dividers__head h1 { margin: 0; font-size: clamp(24px, 6vw, 36px); letter-spacing: 0.08em; }
+.ik-petal-snow-strip-dividers__head p { margin: 0 0 4px; font-size: 14px; color: #d9d6ff; }
+.ik-petal-snow-strip-dividers__band { padding: 2px 18px 4px; text-align: center; }
+.ik-petal-snow-strip-dividers__band h2 { margin: 0; font-size: 18px; }
+.ik-petal-snow-strip-dividers__band p { margin: 2px auto 0; max-width: 60ch; font-size: 15px; line-height: 1.35; }
+.ik-petal-snow-strip-dividers__band--spring { background: #ffe3ee; color: #6b1b3a; }
+.ik-petal-snow-strip-dividers__band--winter { background: #dff1ff; color: #17375a; }
+.ik-petal-snow-strip-dividers__band--autumn { background: #f6dfb8; color: #5a2a0c; }
+.ik-petal-snow-strip-dividers__band--treasure { background: #e5dcfa; color: #34205f; padding-bottom: 12px; }
+
+@keyframes ik-petal-snow-strip-dividers-bob {
+  from { translate: 0 calc(var(--ik-bob-height) * -0.5); }
+  to { translate: 0 calc(var(--ik-bob-height) * 0.5); }
+}
+@media (prefers-reduced-motion: reduce) {
+  .ik-petal-snow-strip-dividers__sp { animation: none; transition: none; }
+}

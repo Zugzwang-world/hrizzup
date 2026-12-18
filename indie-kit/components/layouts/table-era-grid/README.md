@@ -15,7 +15,7 @@ Our survey of popular Neocities sites saw versions of it on:
 ## Anatomy
 - `.ik-table-era-grid` - root and token holder
 - `__grid` - the grey outer "table"
-- `__cell` plus a modifier per area: `--logo`, `--banner`, `--nav`, `--main`, `--scores`, `--side`, `--foot`
+- `__cell` plus a modifier per area: `--logo`, `--banner`, `--nav`, `--main`, `--scores`, `--side`, `--strip` (webring links, three 88x31 `__badge`s and a `__counter`), `--foot`
 - `__cell-head` - the little coloured heading bar in each cell
 - `__title`, `__hot`, `__small` - text bits
 

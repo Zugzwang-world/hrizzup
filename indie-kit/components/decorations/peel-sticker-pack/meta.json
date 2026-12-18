@@ -1,0 +1,52 @@
+{
+  "id": "decorations/peel-sticker-pack",
+  "name": "Peel sticker pack",
+  "category": "decorations",
+  "pattern": "sticker-pack",
+  "summary": "A notebook page with a wavy title, a butterfly, stars and a flower around it, and a row of four die-cut stickers you can drag, nudge and tidy up.",
+  "tags": [
+    "stickers",
+    "notebook",
+    "drag",
+    "kawaii",
+    "header",
+    "scrapbook"
+  ],
+  "aesthetics": [
+    "kawaii",
+    "stationery",
+    "handmade",
+    "2000s"
+  ],
+  "provenance": "observed",
+  "sources": [
+    {
+      "site": "caehdus.neocities.org",
+      "url": "https://caehdus.neocities.org/",
+      "note": "A header cluster of a butterfly, stars, a flower and an animated title, and a row of four stickers below the thoughts heading."
+    }
+  ],
+  "tokens": {
+    "--ik-paper": "notebook paper",
+    "--ik-line": "ruled lines",
+    "--ik-margin": "margin line",
+    "--ik-ink": "pen colour for text and faces",
+    "--ik-pink": "flower and heart pink",
+    "--ik-sky": "cloud outline",
+    "--ik-sun": "star and sun yellow",
+    "--ik-leaf": "strawberry leaves",
+    "--ik-grape": "butterfly wings",
+    "--ik-red": "strawberry and heart red",
+    "--ik-die-cut": "white sticker border",
+    "--ik-wave-time": "title wave time"
+  },
+  "slots": [
+    "title text",
+    "sticker artwork (inline SVG in each button)",
+    "diary text",
+    "sticker row"
+  ],
+  "js": true,
+  "motion": "css",
+  "a11y": "Stickers are real buttons that move with the arrow keys; the wavy title has a plain-text label; wave and flap stop with reduced motion."
+}

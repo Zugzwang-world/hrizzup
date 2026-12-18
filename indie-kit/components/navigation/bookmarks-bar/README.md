@@ -27,7 +27,7 @@ Common indie-web pattern; no single source.
 Slots: entries and menu items. Links with `data-ik-page` update the demo view; on a real site use plain `href`s and delete the `preventDefault` in the script.
 
 ## Behaviour
-Clicking a folder opens its menu; opening another one closes the first, and while a menu is open, hovering another folder moves it across. Choosing a page marks it current (and its folder), updates the fake address box and closes the menu. A click elsewhere closes menus. Entries wrap onto a second row on narrow screens. Nothing is stored and nothing animates.
+Clicking a folder opens its menu; opening another one closes the first, and while a menu is open, hovering another folder moves it across. Choosing a page marks it current (and its folder), updates the fake address box, shows that link's `data-ik-blurb` text, adds it to the top of the "History: today" list (five entries kept, in memory only) and closes the menu. A click elsewhere closes menus. Entries wrap onto a second row on narrow screens. Nothing is stored and nothing animates.
 
 ## Accessibility
 Menu button pattern: `aria-haspopup`, `aria-expanded`, `role="menu"`, `role="menuitem"`. Left and Right move along the bar, Down opens a folder and moves into it, Up and Down move inside, Esc closes and gives focus back to the folder. The fake toolbar is `aria-hidden`.

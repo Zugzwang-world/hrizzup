@@ -1,0 +1,44 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Guestbook with two hosts and a notice - indie-kit</title>
+<link rel="stylesheet" href="style.css">
+</head>
+<body class="ik-demo">
+<main class="ik-demo__stage">
+<!-- ik:start -->
+<section class="ik-guestbook-two-hosts-notice" aria-labelledby="ik-gth-title">
+  <div class="ik-guestbook-two-hosts-notice__cover">
+    <p class="ik-guestbook-two-hosts-notice__crest" aria-hidden="true">&#10086;</p>
+    <h2 class="ik-guestbook-two-hosts-notice__title" id="ik-gth-title">The Visitors' Book</h2>
+    <p class="ik-guestbook-two-hosts-notice__sub">of the Greenhouse at Number Nine</p>
+  </div>
+  <div class="ik-guestbook-two-hosts-notice__page">
+    <p class="ik-guestbook-two-hosts-notice__lead">Please leave a line! I keep two books open, because one of them is
+      always on holiday. Write in either
+      <a class="ik-guestbook-two-hosts-notice__host" href="#" data-ik-host="inkwell" aria-pressed="false">the Inkwell book</a>
+      or
+      <a class="ik-guestbook-two-hosts-notice__host" href="#" data-ik-host="pressed" aria-pressed="false">the Pressed-Leaf book</a>.
+    </p>
+    <div class="ik-guestbook-two-hosts-notice__detail" aria-live="polite">
+      <p class="ik-guestbook-two-hosts-notice__pick">&#8592; tap a book to see how it opens.</p>
+    </div>
+    <aside class="ik-guestbook-two-hosts-notice__slip">
+      <p class="ik-guestbook-two-hosts-notice__slip-head">A small note, pinned in</p>
+      <p>Both books load over <b>HTTPS</b> only, so an old-school plain link will bounce. And if the page
+      comes up blank, an <b>ad blocker</b> is probably hiding the writing box: switch it off for this tab and have another go.</p>
+      <label class="ik-guestbook-two-hosts-notice__check">
+        <input type="checkbox" class="ik-guestbook-two-hosts-notice__blocker">
+        <span>I run an ad blocker</span>
+      </label>
+      <p class="ik-guestbook-two-hosts-notice__tip" hidden>Thank you! Look for its little shield icon in the toolbar and choose "pause on this site".</p>
+    </aside>
+  </div>
+</section>
+<!-- ik:end -->
+</main>
+<script src="script.js"></script>
+</body>
+</html>

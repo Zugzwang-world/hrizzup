@@ -1,1 +1,14 @@
-toys/memory-match\ntoys/minesweeper-lite\ntoys/paper-fortune-teller\ntoys/pet-rock\ntoys/pet-shelf-quartet\ntoys/rock-paper-scissors\ntoys/simon-says\ntoys/sliding-puzzle\ntoys/snake-game\ntoys/snow-globe\ntoys/text-adventure\ntoys/tic-tac-toe\ntoys/virtual-pet\ntoys/whack-a-mole\n
+toys/memory-match
+toys/minesweeper-lite
+toys/paper-fortune-teller
+toys/pet-rock
+toys/pet-shelf-quartet
+toys/rock-paper-scissors
+toys/simon-says
+toys/sliding-puzzle
+toys/snake-game
+toys/snow-globe
+toys/text-adventure
+toys/tic-tac-toe
+toys/virtual-pet
+toys/whack-a-mole

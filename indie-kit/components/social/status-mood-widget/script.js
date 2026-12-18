@@ -24,6 +24,7 @@
     const clockEl = q('clock');
     const form = q('form');
     const input = q('input');
+    const logEl = q('log');
     if (!emojiEl || !moodEl || !textEl || !form || !input) return;
 
     let state = { mood: moodEl.textContent, emoji: emojiEl.textContent, text: textEl.textContent, at: Date.now() - 3 * 3600 * 1000 };
@@ -31,6 +32,28 @@
       const raw = JSON.parse(localStorage.getItem(KEY) || 'null');
       if (raw && typeof raw.text === 'string') state = raw;
     } catch (err) { /* ignore */ }
+
+    // Earlier statuses: seeded from the markup, newest first, four at most.
+    let log = logEl ? [...logEl.querySelectorAll('li')].map((li) => ({
+      emoji: (li.querySelector('span') || {}).textContent || '',
+      mood: (li.querySelector('b') || {}).textContent || '',
+      text: li.textContent.replace(/^[^:]*:\s*/, ''),
+    })) : [];
+    if (Array.isArray(state.log)) log = state.log.slice(0, 4);
+    const drawLog = () => {
+      if (!logEl) return;
+      logEl.textContent = '';
+      log.forEach((item) => {
+        const li = document.createElement('li');
+        const e = document.createElement('span');
+        e.setAttribute('aria-hidden', 'true');
+        e.textContent = item.emoji;
+        const b = document.createElement('b');
+        b.textContent = item.mood;
+        li.append(e, ' ', b, ': ' + item.text);
+        logEl.appendChild(li);
+      });
+    };
 
     const render = (pop) => {
       emojiEl.textContent = state.emoji;
@@ -53,6 +76,7 @@
     };
 
     render(false);
+    drawLog();
     clock();
     const timer = setInterval(() => { if (!document.hidden) clock(); }, 30000);
     window.addEventListener('pagehide', () => clearInterval(timer));
@@ -62,9 +86,11 @@
       const text = input.value.trim();
       const picked = form.querySelector('input[name="mood"]:checked');
       if (!text || !picked) return;
-      state = { mood: picked.value, emoji: picked.dataset.e || '', text: text.slice(0, 80), at: Date.now() };
+      log = [{ emoji: state.emoji, mood: state.mood, text: state.text }].concat(log).slice(0, 4);
+      state = { mood: picked.value, emoji: picked.dataset.e || '', text: text.slice(0, 80), at: Date.now(), log };
       try { localStorage.setItem(KEY, JSON.stringify(state)); } catch (err) { /* storage off */ }
       render(true);
+      drawLog();
       input.value = '';
     });
   });

@@ -45,8 +45,16 @@
     });
     form.addEventListener('submit', (ev) => {
       ev.preventDefault();
+      if (form.hidden) return;
+      const empty = [...form.querySelectorAll('input[required]')].find((f) => !f.value.trim());
+      if (empty) {
+        status.textContent = empty.name === 'who'
+          ? 'Juniper needs a name to write back to. A nickname is fine.'
+          : 'Every letter needs a first line. Even just "Dear Juniper," will do.';
+        empty.focus();
+        return;
+      }
       const who = String(new FormData(form).get('who') || '').trim();
-      if (!who) return;
       form.reset();
       form.hidden = true;
       openBtn.setAttribute('aria-expanded', 'false');

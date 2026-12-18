@@ -23,9 +23,9 @@
   --ik-dim: #9aa6c8;
   --ik-shift: 5px;
   --ik-cycle: 4s;
-  --ik-size: clamp(2.3rem, 11vw, 4.8rem);
+  --ik-size: clamp(2.6rem, 12vw, 6.4rem);
   font-family: var(--ik-font);
-  width: min(100%, 600px);
+  width: min(100%, 780px);
   box-sizing: border-box;
   padding: 0 0 18px;
   background: var(--ik-bg);
@@ -50,6 +50,7 @@
   letter-spacing: 0.04em;
   text-align: center;
   color: var(--ik-text);
+  text-shadow: 1px 0 var(--ik-split-b), -1px 0 var(--ik-split-a);
   outline-offset: 6px;
 }
 .ik-glitch-text__title:focus-visible { outline: 2px dashed var(--ik-split-a); }
@@ -69,8 +70,27 @@
 .ik-glitch-text__title:focus-visible::before { animation: ik-glitch-text-hold-a 1s steps(1, end) infinite; }
 .ik-glitch-text__title:hover::after,
 .ik-glitch-text__title:focus-visible::after { animation: ik-glitch-text-hold-b 1s steps(1, end) infinite; }
-.ik-glitch-text__line { margin: 6px 14px 0; font-size: 0.9rem; line-height: 1.45; }
-.ik-glitch-text__line--dim { color: var(--ik-dim); font-size: 0.8rem; }
+.ik-glitch-text__line { margin: 6px 18px 0; font-size: 0.95rem; line-height: 1.45; }
+.ik-glitch-text__meta {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 6px 22px;
+  margin: 14px 18px 0;
+  padding: 8px 0;
+  border-top: 1px dashed var(--ik-dim);
+  border-bottom: 1px dashed var(--ik-dim);
+}
+.ik-glitch-text__stat { margin: 0; font-size: 0.85rem; letter-spacing: 0.08em; }
+.ik-glitch-text__stat span { color: var(--ik-split-b); font-weight: bold; margin-right: 6px; }
+.ik-glitch-text__tracks {
+  margin: 12px 18px 4px;
+  padding-left: 2.2em;
+  font-size: 0.95rem;
+  line-height: 1.7;
+}
+.ik-glitch-text__tracks li::marker { color: var(--ik-split-a); }
+.ik-glitch-text__tracks span { color: var(--ik-dim); }
+.ik-glitch-text__line--dim { color: var(--ik-dim); font-size: 0.85rem; }
 
 /* A burst lasts under a second and then the sign sits calm for the rest of the cycle. */
 @keyframes ik-glitch-text-a {

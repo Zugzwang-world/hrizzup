@@ -3,9 +3,20 @@
   "name": "Custom select",
   "category": "forms",
   "pattern": "select-custom-dropdown",
-  "summary": "A fully styled dropdown select built as a button and listbox, with arrow keys, type-ahead and a hidden form value.",
-  "tags": ["select", "dropdown", "listbox", "form", "menu", "vaporwave"],
-  "aesthetics": ["vaporwave", "cyber", "90s"],
+  "summary": "A fully styled dropdown select built as a button and listbox, with arrow keys, type-ahead, a preset option, a change event and a hidden form value.",
+  "tags": [
+    "select",
+    "dropdown",
+    "listbox",
+    "form",
+    "menu",
+    "vaporwave"
+  ],
+  "aesthetics": [
+    "vaporwave",
+    "cyber",
+    "90s"
+  ],
   "provenance": "common-pattern",
   "sources": [],
   "tokens": {
@@ -19,7 +30,14 @@
     "--ik-size": "text size",
     "--ik-speed": "arrow turn speed"
   },
-  "slots": ["label", "options (li role=option with data-value)", "placeholder text", "disabled options (aria-disabled)", "field name (data-ik-name and the hidden input)"],
+  "slots": [
+    "label",
+    "options (li role=option with data-value)",
+    "placeholder text",
+    "disabled options (aria-disabled)",
+    "field name (data-ik-name and the hidden input)",
+    "preset choice (aria-selected on an option)"
+  ],
   "js": true,
   "motion": "css",
   "a11y": "Button with aria-haspopup and aria-expanded plus a listbox using aria-activedescendant; arrows, Home, End, Enter, Space, Escape and type-ahead work; reduced motion stops the arrow turning."

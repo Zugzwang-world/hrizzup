@@ -1,0 +1,61 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Currently: credited picture card - indie-kit</title>
+<link rel="stylesheet" href="style.css">
+</head>
+<body class="ik-demo">
+<main class="ik-demo__stage">
+<!-- ik:start -->
+<section class="ik-currently-credited-card" aria-labelledby="ik-ccc-title">
+  <header class="ik-currently-credited-card__bar">
+    <h2 class="ik-currently-credited-card__title" id="ik-ccc-title">&#9733; currently &#9733;</h2>
+    <span class="ik-currently-credited-card__dots" aria-hidden="true"><i></i><i></i><i></i></span>
+  </header>
+  <div class="ik-currently-credited-card__body">
+    <figure class="ik-currently-credited-card__pic">
+      <svg viewBox="0 0 200 250" role="img" aria-label="Illustration of a sleepy cat on a windowsill under a big moon" xmlns="http://www.w3.org/2000/svg">
+        <defs><linearGradient id="ik-ccc-sky" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#1b2a6b"/><stop offset="1" stop-color="#6a5acd"/></linearGradient></defs>
+        <rect width="200" height="250" fill="url(#ik-ccc-sky)"/>
+        <circle cx="130" cy="78" r="46" fill="#fff6c9"/><circle cx="146" cy="66" r="9" fill="#f0e2a0"/><circle cx="118" cy="96" r="6" fill="#f0e2a0"/>
+        <g fill="#fff"><circle cx="30" cy="30" r="2"/><circle cx="64" cy="64" r="1.500"/><circle cx="20" cy="110" r="1.500"/><circle cx="176" cy="22" r="2"/><circle cx="90" cy="20" r="1.500"/></g>
+        <path d="M0 190h200v60H0z" fill="#2a1d4a"/><path d="M0 184h200v10H0z" fill="#8a6a4a"/>
+        <path d="M44 184q-4-40 22-44 4-14 12-12l6 10q12-4 22 4 8 20-6 42z" fill="#15112a"/>
+        <path d="M70 130l-4-14 10 6zM92 126l8-12 2 14z" fill="#15112a"/>
+        <path d="M120 184q30-6 30-34" fill="none" stroke="#15112a" stroke-width="9" stroke-linecap="round"/>
+        <path d="M74 142q4 3 8 0M90 142q4 3 8 0" fill="none" stroke="#ffe27a" stroke-width="2" stroke-linecap="round"/>
+      </svg>
+      <figcaption class="ik-currently-credited-card__credit">pic by <b>pip_inkwell</b>, shared with permission &#9825;</figcaption>
+    </figure>
+    <div class="ik-currently-credited-card__list">
+      <div class="ik-currently-credited-card__item">
+        <h3 class="ik-currently-credited-card__h"><button class="ik-currently-credited-card__toggle" type="button" aria-expanded="true" aria-controls="ik-ccc-p1"><span class="ik-currently-credited-card__kind">watching</span><span class="ik-currently-credited-card__what">Lighthouse Keepers, season 2</span></button></h3>
+        <div class="ik-currently-credited-card__panel" id="ik-ccc-p1">
+          <div class="ik-currently-credited-card__prog" role="img" aria-label="Episode 7 of 12"><span data-fill="58"></span></div>
+          <p>episode 7 of 12. the cook is clearly the villain and I will not be told otherwise.</p>
+        </div>
+      </div>
+      <div class="ik-currently-credited-card__item">
+        <h3 class="ik-currently-credited-card__h"><button class="ik-currently-credited-card__toggle" type="button" aria-expanded="false" aria-controls="ik-ccc-p2"><span class="ik-currently-credited-card__kind">reading</span><span class="ik-currently-credited-card__what">The Tide Almanac of Small Mistakes</span></button></h3>
+        <div class="ik-currently-credited-card__panel" id="ik-ccc-p2" hidden>
+          <div class="ik-currently-credited-card__prog" role="img" aria-label="Page 120 of 310"><span data-fill="39"></span></div>
+          <p>page 120 of 310. bookmark is a bus ticket again.</p>
+        </div>
+      </div>
+      <div class="ik-currently-credited-card__item">
+        <h3 class="ik-currently-credited-card__h"><button class="ik-currently-credited-card__toggle" type="button" aria-expanded="false" aria-controls="ik-ccc-p3"><span class="ik-currently-credited-card__kind">listening</span><span class="ik-currently-credited-card__what">"Glow Stick Hymn" - Velvet Pylon</span></button></h3>
+        <div class="ik-currently-credited-card__panel" id="ik-ccc-p3" hidden>
+          <div class="ik-currently-credited-card__prog" role="img" aria-label="Played 41 times"><span data-fill="82"></span></div>
+          <p>played 41 times this week. the neighbours know the chorus now.</p>
+        </div>
+      </div>
+    </div>
+  </div>
+</section>
+<!-- ik:end -->
+</main>
+<script src="script.js"></script>
+</body>
+</html>

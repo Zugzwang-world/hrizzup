@@ -3,9 +3,20 @@
   "name": "Blink text",
   "category": "text-effects",
   "pattern": "blink-text",
-  "summary": "Slow, safe blinking text in a hand-painted construction sign, with a stop checkbox.",
-  "tags": ["blink", "flash", "under-construction", "new", "badge", "css"],
-  "aesthetics": ["web1", "90s", "handmade"],
+  "summary": "Slow, safe blinking text on a hand-painted under-construction sign with a pixel frog, news badges and a stop switch.",
+  "tags": [
+    "blink",
+    "flash",
+    "under-construction",
+    "new",
+    "badge",
+    "css"
+  ],
+  "aesthetics": [
+    "web1",
+    "90s",
+    "handmade"
+  ],
   "provenance": "common-pattern",
   "sources": [],
   "tokens": {
@@ -17,11 +28,18 @@
     "--ik-blink-color": "default blink colour",
     "--ik-blink-alt": "alternate blink colour",
     "--ik-period": "one blink cycle",
-    "--ik-size": "text size"
+    "--ik-size": "text size",
+    "--ik-frog": "pixel frog colour"
   },
-  "slots": ["blinking words", "body copy", "stop label"],
+  "slots": [
+    "blinking words",
+    "site title",
+    "body copy",
+    "news list",
+    "stop label"
+  ],
   "js": false,
   "motion": "css",
-  "a11y": "Cycle is 1.2s or slower, a checkbox stops all blinking, and reduced motion replaces blinking with a wavy underline.",
+  "a11y": "Cycle is 1.2s or slower, a real (visually painted) checkbox stops all blinking from mouse or keyboard, and reduced motion replaces blinking with a wavy underline.",
   "seen_on": []
 }

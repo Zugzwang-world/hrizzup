@@ -160,7 +160,22 @@
       const seg = Math.max(4, Math.round(5 * dpr)), sgap = Math.max(1, Math.round(dpr));
       const top = 22 * dpr, floor = H - 6 * dpr, rows = Math.floor((floor - top) / (seg + sgap));
       const mirror = MODES[mode] === 'MIRROR', half = Math.floor(rows / 2);
+      // attract mode: while silent, a frozen skyline in dim segments and a PRESS START sign
+      const idle = !synth.playing && level.every((v) => v < 0.01) && peak.every((v) => v < 0.01);
       for (let b = 0; b < n; b += 1) {
+        if (idle) {
+          const u = b / (n - 1);
+          const h = 0.12 + 0.55 * Math.exp(-Math.pow((u - 0.18) / 0.16, 2)) + 0.3 * Math.exp(-Math.pow((u - 0.62) / 0.12, 2)) + 0.06 * ((b * 7) % 5) / 4;
+          const x = gap + b * (bw + gap);
+          for (let r = 0; r < rows; r += 1) {
+            const t = r / rows, y = floor - (r + 1) * (seg + sgap);
+            g.fillStyle = r < h * rows ? colour(t, low, mid, high) : ghost;
+            g.globalAlpha = r < h * rows ? 0.28 : 1;
+            g.fillRect(x, y, bw, seg);
+          }
+          g.globalAlpha = 1;
+          continue;
+        }
         const x = gap + b * (bw + gap);
         for (let r = 0; r < rows; r += 1) {
           let t, lit;
@@ -176,6 +191,19 @@
           else g.fillStyle = peaked ? cap : lit ? colour(t, low, mid, high) : ghost;
           g.fillRect(x, y, bw, seg);
         }
+      }
+      if (idle) {
+        const fs = Math.round(Math.min(W / 11, H / 5));
+        g.font = `${fs}px ${css('--ik-font') || 'sans-serif'}`;
+        g.textAlign = 'center'; g.textBaseline = 'middle';
+        g.lineWidth = Math.max(3, fs / 7); g.strokeStyle = '#000';
+        g.strokeText('PRESS START', W / 2, H * 0.48);
+        g.fillStyle = cap; g.fillText('PRESS START', W / 2, H * 0.48);
+        g.font = `bold ${Math.round(fs / 3.2)}px ${css('--ik-mono') || 'monospace'}`;
+        g.lineWidth = Math.max(2, fs / 14);
+        const sub = `1 CREDIT \u00b7 ${synth.tunes.length} TRACKS \u00b7 ${MODES.length} MODES`;
+        g.strokeText(sub, W / 2, H * 0.48 + fs * 0.85);
+        g.fillStyle = mid; g.fillText(sub, W / 2, H * 0.48 + fs * 0.85);
       }
     };
     const step = (lv) => {

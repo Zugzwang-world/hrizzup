@@ -32,30 +32,36 @@
 
 .ik-theme-mac-1bit__sr{position:absolute;width:1px;height:1px;overflow:hidden;clip-path:inset(50%);white-space:nowrap}
 
-.ik-theme-mac-1bit{background:repeating-conic-gradient(#000 0 25%,#fff 0 50%) 0 0/var(--ik-dither) var(--ik-dither);font-size:13px}
-.ik-theme-mac-1bit__banner{margin:0;padding:10px 14px;background:#fff;border-bottom:2px solid #000;text-align:left;display:flex;flex-wrap:wrap;align-items:baseline;gap:4px 14px}
+.ik-theme-mac-1bit{background:repeating-conic-gradient(var(--ik-border) 0 25%,var(--ik-bg) 0 50%) 0 0/var(--ik-dither) var(--ik-dither);font-size:13px}
+.ik-theme-mac-1bit__banner{margin:0;padding:10px 14px;background:var(--ik-surface);border-bottom:2px solid var(--ik-border);text-align:left;display:flex;flex-wrap:wrap;align-items:baseline;gap:4px 14px}
 .ik-theme-mac-1bit__title{font-size:clamp(24px,5vw,34px);letter-spacing:.04em}
 .ik-theme-mac-1bit__tagline{margin:0;font-style:italic}
-.ik-theme-mac-1bit__deco--a{display:block;right:18px;top:12px;width:30px;height:36px;background:#fff;border:2px solid #000;box-shadow:3px 3px 0 #000}
-.ik-theme-mac-1bit__deco--a::before{content:"";position:absolute;left:5px;right:5px;top:8px;height:2px;background:#000;box-shadow:0 6px 0 #000,0 12px 0 #000}
+.ik-theme-mac-1bit__deco--a{display:block;right:18px;top:12px;width:30px;height:36px;background:var(--ik-surface);border:2px solid var(--ik-border);box-shadow:3px 3px 0 var(--ik-border)}
+.ik-theme-mac-1bit__deco--a::before{content:"";position:absolute;left:5px;right:5px;top:8px;height:2px;background:var(--ik-border);box-shadow:0 6px 0 var(--ik-border),0 12px 0 var(--ik-border)}
 .ik-theme-mac-1bit__deco--b{display:none}
-.ik-theme-mac-1bit__nav{background:#fff;border-bottom:2px solid #000}
+.ik-theme-mac-1bit__nav{background:var(--ik-surface);border-bottom:2px solid var(--ik-border)}
 .ik-theme-mac-1bit__nav ul{padding:0;gap:0;justify-content:flex-start}
-.ik-theme-mac-1bit__nav a{color:#000;padding:4px 16px;font-weight:400}
-.ik-theme-mac-1bit__nav a:hover,.ik-theme-mac-1bit__nav a:focus-visible,.ik-theme-mac-1bit__nav a[aria-current]{background:#000;color:#fff}
-.ik-theme-mac-1bit__nav a:focus-visible{outline:2px dotted #fff;outline-offset:-4px}
-.ik-theme-mac-1bit__box{padding:0;border:2px solid #000;box-shadow:3px 3px 0 #000}
-.ik-theme-mac-1bit__heading{margin:0;padding:3px 8px;display:flex;align-items:center;gap:8px;font-size:13px;font-weight:700;border-bottom:2px solid #000;background:#fff}
-.ik-theme-mac-1bit__heading::before,.ik-theme-mac-1bit__heading::after{content:"";flex:1;height:10px;background:repeating-linear-gradient(#000 0 1px,#fff 1px 3px)}
+.ik-theme-mac-1bit__nav a{color:var(--ik-text);padding:4px 16px;font-weight:400}
+.ik-theme-mac-1bit__nav a:hover,.ik-theme-mac-1bit__nav a:focus-visible,.ik-theme-mac-1bit__nav a[aria-current]{background:var(--ik-accent);color:var(--ik-accent-text)}
+.ik-theme-mac-1bit__nav a:focus-visible{outline:2px dotted var(--ik-accent-text);outline-offset:-4px}
+.ik-theme-mac-1bit__box{padding:0;border:2px solid var(--ik-border);box-shadow:3px 3px 0 var(--ik-border)}
+.ik-theme-mac-1bit__heading{margin:0;padding:3px 8px;display:flex;align-items:center;gap:8px;font-size:13px;font-weight:700;border-bottom:2px solid var(--ik-border);background:var(--ik-surface)}
+.ik-theme-mac-1bit__heading::before,.ik-theme-mac-1bit__heading::after{content:"";flex:1;height:10px;background:repeating-linear-gradient(var(--ik-border) 0 1px,var(--ik-surface) 1px 3px)}
 .ik-theme-mac-1bit__box p,.ik-theme-mac-1bit__box ul{padding:8px 10px;margin:0}
 .ik-theme-mac-1bit__about p+p{padding-top:0}
 .ik-theme-mac-1bit__updates ul{gap:6px}
-.ik-theme-mac-1bit__updates li{border-bottom:1px dotted #000;padding-bottom:5px}
+.ik-theme-mac-1bit__updates li{border-bottom:1px dotted var(--ik-border);padding-bottom:5px}
 .ik-theme-mac-1bit__updates li:last-child{border:0}
-.ik-theme-mac-1bit__status p{background:#000;color:#fff;margin:8px}
+.ik-theme-mac-1bit__status p{background:var(--ik-accent);color:var(--ik-accent-text);margin:8px}
 .ik-theme-mac-1bit__badges ul{padding:8px}
-.ik-theme-mac-1bit__badge{background:#fff;color:#000;border:2px solid #000;border-radius:6px;box-shadow:2px 2px 0 #000;font-weight:400}
-.ik-theme-mac-1bit__badge:hover,.ik-theme-mac-1bit__badge:focus-visible{background:#000;color:#fff}
-.ik-theme-mac-1bit__count{padding:8px;background:#000;color:#fff;margin:8px;font-size:24px;text-shadow:none}
-.ik-theme-mac-1bit__footer{background:#fff;border-top:2px solid #000;color:#000}
+.ik-theme-mac-1bit__badge{background:var(--ik-surface);color:var(--ik-text);border:2px solid var(--ik-border);border-radius:6px;box-shadow:2px 2px 0 var(--ik-border);font-weight:400}
+.ik-theme-mac-1bit__badge:hover,.ik-theme-mac-1bit__badge:focus-visible{background:var(--ik-accent);color:var(--ik-accent-text)}
+.ik-theme-mac-1bit__count{padding:8px;background:var(--ik-accent);color:var(--ik-accent-text);margin:8px;font-size:24px;text-shadow:none}
+.ik-theme-mac-1bit__footer{background:var(--ik-surface);border-top:2px solid var(--ik-border);color:var(--ik-text)}
 .ik-theme-mac-1bit__side{gap:16px}
+
+.ik-theme-mac-1bit__doodle figure{margin:0;padding:10px;display:flex;align-items:center;gap:16px;flex-wrap:wrap}
+.ik-theme-mac-1bit__can{flex:0 0 auto;width:clamp(72px,14vw,104px);height:auto;color:var(--ik-text);padding:6px;background:var(--ik-surface);border:2px solid var(--ik-border);box-shadow:inset 0 0 0 2px var(--ik-surface),inset 0 0 0 3px var(--ik-border)}
+.ik-theme-mac-1bit__can--small{width:clamp(40px,7vw,56px);opacity:1}
+.ik-theme-mac-1bit__doodle figcaption{flex:1 1 14em;min-width:0}
+.ik-theme-mac-1bit__doodle figcaption b{font-family:var(--ik-heading-font)}

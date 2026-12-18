@@ -5,14 +5,16 @@
   const PAGES = [
     ['Gertrude\'s Snail Appreciation Society', 'snails.example/club', 'Monthly slow-race results and shell care tips.'],
     ['How to make a webring in one afternoon', 'ringhouse.example/howto', 'Step by step, with only a little crying.'],
-    ['My 1999 Winamp skin collection', 'skins.example/1999', 'Forty-two skins, three of them actually usable.'],
+    ['My 1999 media player skin collection', 'skins.example/1999', 'Forty-two skins, three of them actually usable.'],
+    ['Midi jukebox of a retired church organist', 'organ.example/midi', 'Eleven hymns and, inexplicably, a polka.'],
+    ['Snail race results, spring league', 'snails.example/races', 'Sir Slimesalot wins by a whisker. Snails have no whiskers.'],
     ['Dial-up sounds, explained by a toaster', 'toaster.example/dialup', 'Why the modem screams and what it means.'],
     ['Guestbook of the Lonely Lighthouse', 'lighthouse.example/guests', 'Sign here. The keeper reads every one.'],
     ['Pixel cats: a field guide', 'catpix.example/guide', 'Sixty cats, sixteen pixels each.'],
     ['Learn HTML tables the hard way', 'tables.example/learn', 'Nested seven deep, just like grandma used to.'],
     ['Midi cover of the Fishsticks Theme', 'midi.example/fishsticks', 'Plays on page load. You were warned.'],
   ];
-  const IDEAS = ['snail club', 'snail race results', 'webring howto', 'winamp skins', 'dial-up sound', 'lighthouse guestbook', 'pixel cats', 'html tables', 'midi songs'];
+  const IDEAS = ['snail club', 'snail race results', 'webring howto', 'player skins', 'dial-up sound', 'lighthouse guestbook', 'pixel cats', 'html tables', 'midi songs'];
 
   const esc = (s) => s.replace(/[&<>"]/g, (c) => ({ '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;' }[c]));
 
@@ -53,12 +55,12 @@
 
     function search(q) {
       const scope = (form.querySelector('input[type="radio"]:checked') || {}).value || 'the web';
-      const words = q.toLowerCase().split(/\s+/).filter(Boolean);
+      const words = q.toLowerCase().split(/\s+/).filter(Boolean).map((w) => (w.length > 3 && w.endsWith('s') ? w.slice(0, -1) : w));
       const hits = PAGES.filter(([t, , d]) => words.some((w) => (t + ' ' + d).toLowerCase().includes(w))).slice(0, max);
       results.innerHTML = '';
       const count = document.createElement('p');
       count.className = 'ik-search-bar-retro__count';
-      count.textContent = hits.length ? `Fetched ${hits.length} result${hits.length > 1 ? 's' : ''} in ${scope} for "${q}" (0.4 seconds, mostly panting)` : `Nothing found in ${scope} for "${q}". The dog looks sad.`;
+      count.textContent = hits.length ? `Fetched ${hits.length} result${hits.length > 1 ? 's' : ''} in ${scope} for "${q}" (0.4 seconds, mostly panting)` : `Nothing found in ${scope} for "${q}". The dog brought back a sock instead.`;
       results.appendChild(count);
       hits.forEach(([title, url, desc]) => {
         const p = document.createElement('p');
@@ -98,6 +100,9 @@
       close();
       const q = input.value.trim();
       if (q) search(q);
+    });
+    root.querySelectorAll('.ik-search-bar-retro__topic').forEach((t) => {
+      t.addEventListener('click', () => { input.value = t.textContent.trim(); close(); search(input.value); });
     });
     if (lucky) {
       lucky.addEventListener('click', () => {

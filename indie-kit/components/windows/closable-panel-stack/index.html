@@ -1,0 +1,83 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Closable panel stack - indie-kit</title>
+<link rel="stylesheet" href="style.css">
+</head>
+<body class="ik-demo">
+<main class="ik-demo__stage">
+<!-- ik:start -->
+<div class="ik-closable-panel-stack">
+  <div class="ik-closable-panel-stack__grid">
+
+    <section class="ik-closable-panel-stack__panel ik-closable-panel-stack__panel--mood" data-ik-panel="MOOD">
+      <header class="ik-closable-panel-stack__bar"><h2 class="ik-closable-panel-stack__name">MOOD</h2><button class="ik-closable-panel-stack__x" type="button" aria-label="Close MOOD panel">x</button></header>
+      <div class="ik-closable-panel-stack__content">
+        <p class="ik-closable-panel-stack__big" data-ik-mood-face>(-_-)zzz</p>
+        <p class="ik-closable-panel-stack__small">today I am: <b data-ik-mood-word>sleepy</b></p>
+        <div class="ik-closable-panel-stack__row">
+          <button class="ik-closable-panel-stack__chip" type="button" data-face="(^o^)/" data-word="chirpy">chirpy</button>
+          <button class="ik-closable-panel-stack__chip" type="button" data-face="(-_-)zzz" data-word="sleepy">sleepy</button>
+          <button class="ik-closable-panel-stack__chip" type="button" data-face="(>_<)" data-word="busy">busy</button>
+        </div>
+      </div>
+    </section>
+
+    <section class="ik-closable-panel-stack__panel ik-closable-panel-stack__panel--button" data-ik-panel="BUTTON">
+      <header class="ik-closable-panel-stack__bar"><h2 class="ik-closable-panel-stack__name">BUTTON</h2><button class="ik-closable-panel-stack__x" type="button" aria-label="Close BUTTON panel">x</button></header>
+      <div class="ik-closable-panel-stack__content">
+        <a class="ik-closable-panel-stack__button88" href="#">Moth Mail<br>&#9733; stamp club &#9733;</a>
+        <p class="ik-closable-panel-stack__small">Link back to me! Copy the button, keep the moth.</p>
+      </div>
+    </section>
+
+    <section class="ik-closable-panel-stack__panel ik-closable-panel-stack__panel--updates" data-ik-panel="UPDATES">
+      <header class="ik-closable-panel-stack__bar"><h2 class="ik-closable-panel-stack__name">UPDATES</h2><button class="ik-closable-panel-stack__x" type="button" aria-label="Close UPDATES panel">x</button></header>
+      <div class="ik-closable-panel-stack__content">
+        <ul class="ik-closable-panel-stack__list">
+          <li><b>12.12</b> new wallpaper: moths at dusk</li>
+          <li><b>05.12</b> fixed the broken guestbook link (sorry!)</li>
+          <li><b>28.11</b> added a gallery panel, it is tiny</li>
+          <li><b>19.11</b> site born. hello.</li>
+        </ul>
+      </div>
+    </section>
+
+    <section class="ik-closable-panel-stack__panel ik-closable-panel-stack__panel--gallery" data-ik-panel="GALLERY">
+      <header class="ik-closable-panel-stack__bar"><h2 class="ik-closable-panel-stack__name">GALLERY</h2><button class="ik-closable-panel-stack__x" type="button" aria-label="Close GALLERY panel">x</button></header>
+      <div class="ik-closable-panel-stack__content">
+        <div class="ik-closable-panel-stack__thumbs">
+          <span class="ik-closable-panel-stack__thumb ik-closable-panel-stack__thumb--moon" role="img" aria-label="A crescent moon"></span>
+          <span class="ik-closable-panel-stack__thumb ik-closable-panel-stack__thumb--hill" role="img" aria-label="Green hills at sunset"></span>
+          <span class="ik-closable-panel-stack__thumb ik-closable-panel-stack__thumb--moth" role="img" aria-label="A pink moth"></span>
+          <span class="ik-closable-panel-stack__thumb ik-closable-panel-stack__thumb--sea" role="img" aria-label="Waves"></span>
+        </div>
+        <p class="ik-closable-panel-stack__small">4 doodles, none of them straight.</p>
+      </div>
+    </section>
+
+    <section class="ik-closable-panel-stack__panel ik-closable-panel-stack__panel--stats" data-ik-panel="STATS">
+      <header class="ik-closable-panel-stack__bar"><h2 class="ik-closable-panel-stack__name">STATS</h2><button class="ik-closable-panel-stack__x" type="button" aria-label="Close STATS panel">x</button></header>
+      <div class="ik-closable-panel-stack__content">
+        <dl class="ik-closable-panel-stack__stats">
+          <dt>Visitors</dt><dd><span class="ik-closable-panel-stack__meter"><i class="ik-closable-panel-stack__fill ik-closable-panel-stack__fill--a"></i></span>1,204</dd>
+          <dt>Tea cups</dt><dd><span class="ik-closable-panel-stack__meter"><i class="ik-closable-panel-stack__fill ik-closable-panel-stack__fill--b"></i></span>7</dd>
+          <dt>Moths</dt><dd><span class="ik-closable-panel-stack__meter"><i class="ik-closable-panel-stack__fill ik-closable-panel-stack__fill--c"></i></span>312</dd>
+        </dl>
+      </div>
+    </section>
+
+  </div>
+  <footer class="ik-closable-panel-stack__tray" aria-label="Closed panels">
+    <span class="ik-closable-panel-stack__traylabel">closed:</span>
+    <span class="ik-closable-panel-stack__traylist"></span>
+    <span class="ik-closable-panel-stack__none">nothing - all windows open</span>
+  </footer>
+</div>
+<!-- ik:end -->
+</main>
+<script src="script.js"></script>
+</body>
+</html>

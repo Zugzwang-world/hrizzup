@@ -1,60 +1,98 @@
-/* Demo backdrop: a dark red brick wall laid in running bond. */
+/* Demo backdrop: a dark red brick wall laid in running bond, lit from above. */
 .ik-demo { margin: 0; }
 .ik-demo__stage {
   min-height: 100vh;
   display: grid;
   place-items: center;
-  padding: 24px;
+  padding: 24px 16px;
   box-sizing: border-box;
   background-color: #2b1514;
   background-image:
+    radial-gradient(ellipse at 50% 45%, rgba(77, 232, 255, 0.12), transparent 60%),
     linear-gradient(#150a0a 3px, transparent 3px),
     linear-gradient(90deg, #150a0a 3px, transparent 3px),
     linear-gradient(90deg, transparent 0 50px, #150a0a 50px 53px, transparent 53px);
-  background-size: 100px 36px, 100px 72px, 100px 72px;
-  background-position: 0 0, 0 0, 0 36px;
+  background-size: 100% 100%, 100px 36px, 100px 72px, 100px 72px;
+  background-position: 0 0, 0 0, 0 0, 0 36px;
 }
 
 .ik-neon-glow-sign {
   --ik-font: "Trebuchet MS", sans-serif;
   --ik-main-font: Impact, "Arial Narrow Bold", sans-serif;
+  --ik-script-font: "Brush Script MT", "Segoe Script", cursive;
   --ik-tube-a: #ff4fa8;
   --ik-tube-b: #4de8ff;
   --ik-tube-off: #4b3b4e;
   --ik-board: #0d0a14;
   --ik-board-edge: #5b5668;
+  --ik-plate: #d9d2c3;
   --ik-glow: 0.9;
   --ik-flicker: 5s;
-  --ik-size: clamp(3.4rem, 17vw, 7rem);
-  position: relative;
-  width: min(100%, 520px);
+  --ik-size: clamp(4rem, 22vw, 10rem);
+  display: grid;
+  grid-template-columns: 1fr auto auto 1fr;
+  grid-template-areas: "board board board board" ". switch panel .";
+  align-items: center;
+  gap: 18px 14px;
+  width: min(100%, 760px);
   font-family: var(--ik-font);
   text-align: center;
 }
-.ik-neon-glow-sign__switch {
-  position: absolute;
-  right: -2px;
-  bottom: 0;
-  width: 22px;
-  height: 22px;
-  margin: 0;
-}
-.ik-neon-glow-sign__switch:focus-visible { outline: 3px solid var(--ik-tube-b); outline-offset: 3px; }
+
+/* The sign board: black acrylic in a steel frame, four bolts. */
 .ik-neon-glow-sign__board {
-  padding: 18px 12px 16px;
-  background: var(--ik-board);
-  border: 6px solid var(--ik-board-edge);
-  border-radius: 14px;
+  grid-area: board;
+  position: relative;
+  padding: clamp(14px, 3vw, 26px) clamp(10px, 3vw, 28px) clamp(16px, 3vw, 24px);
+  background:
+    repeating-linear-gradient(0deg, rgba(255, 255, 255, 0.02) 0 2px, transparent 2px 5px),
+    var(--ik-board);
+  border: 8px solid var(--ik-board-edge);
+  border-radius: 16px;
   filter: brightness(calc(0.6 + var(--ik-glow) * 0.45));
-  box-shadow: inset 0 0 0 3px #1b1624, 8px 10px 0 rgba(0, 0, 0, 0.5);
+  box-shadow: inset 0 0 0 3px #1b1624, inset 0 0 0 5px #2a2433, 10px 12px 0 rgba(0, 0, 0, 0.55);
+  transition: box-shadow 0.3s;
+}
+.ik-neon-glow-sign__bolt {
+  position: absolute;
+  width: 10px;
+  height: 10px;
+  border-radius: 50%;
+  background: radial-gradient(circle at 35% 35%, #c9c4d3, #57526a 70%);
+  box-shadow: 0 1px 0 #000;
+}
+.ik-neon-glow-sign__bolt--tl { top: 8px; left: 8px; }
+.ik-neon-glow-sign__bolt--tr { top: 8px; right: 8px; }
+.ik-neon-glow-sign__bolt--bl { bottom: 8px; left: 8px; }
+.ik-neon-glow-sign__bolt--br { bottom: 8px; right: 8px; }
+
+.ik-neon-glow-sign__top { display: flex; align-items: center; justify-content: center; gap: 12px; flex-wrap: wrap; }
+.ik-neon-glow-sign__bowl {
+  width: clamp(44px, 10vw, 72px);
+  height: auto;
+  fill: none;
+  stroke: var(--ik-tube-off);
+  stroke-width: 3;
+  stroke-linecap: round;
+  stroke-linejoin: round;
+  transition: stroke 0.3s, filter 0.3s;
 }
 .ik-neon-glow-sign__arch,
 .ik-neon-glow-sign__main,
 .ik-neon-glow-sign__sub { margin: 0; color: var(--ik-tube-off); transition: color 0.3s, text-shadow 0.3s; }
-.ik-neon-glow-sign__arch { font-family: "Brush Script MT", "Segoe Script", cursive; font-size: clamp(1.7rem, 7vw, 2.6rem); transform: rotate(-3deg); }
-.ik-neon-glow-sign__main { font-family: var(--ik-main-font); font-size: var(--ik-size); line-height: 1; letter-spacing: 0.12em; padding-left: 0.12em; }
-.ik-neon-glow-sign__sub { margin-top: 6px; font-size: 0.95rem; letter-spacing: 0.3em; text-transform: uppercase; }
+.ik-neon-glow-sign__arch { font-family: var(--ik-script-font); font-size: clamp(2rem, 8vw, 3.6rem); transform: rotate(-4deg); }
+.ik-neon-glow-sign__main { font-family: var(--ik-main-font); font-size: var(--ik-size); line-height: 1; letter-spacing: 0.14em; padding-left: 0.14em; }
+.ik-neon-glow-sign__sub { margin-top: 8px; font-size: clamp(0.75rem, 2.4vw, 1.05rem); letter-spacing: 0.28em; text-transform: uppercase; }
 
+/* Lit state */
+.ik-neon-glow-sign__switch:checked ~ .ik-neon-glow-sign__board {
+  box-shadow: inset 0 0 0 3px #1b1624, inset 0 0 0 5px #2a2433, 10px 12px 0 rgba(0, 0, 0, 0.55),
+    0 0 70px color-mix(in srgb, var(--ik-tube-b) 30%, transparent);
+}
+.ik-neon-glow-sign__switch:checked ~ .ik-neon-glow-sign__board .ik-neon-glow-sign__bowl {
+  stroke: var(--ik-tube-a);
+  filter: drop-shadow(0 0 3px #fff) drop-shadow(0 0 8px var(--ik-tube-a)) drop-shadow(0 0 16px var(--ik-tube-a));
+}
 .ik-neon-glow-sign__switch:checked ~ .ik-neon-glow-sign__board .ik-neon-glow-sign__arch {
   color: #ffe6f3;
   text-shadow: 0 0 4px #fff, 0 0 10px var(--ik-tube-a), 0 0 22px var(--ik-tube-a), 0 0 42px var(--ik-tube-a);
@@ -67,7 +105,56 @@
 .ik-neon-glow-sign__switch:checked ~ .ik-neon-glow-sign__board .ik-neon-glow-sign__flick {
   animation: ik-neon-glow-sign-flick var(--ik-flicker) linear infinite;
 }
-.ik-neon-glow-sign__label { display: block; margin-top: 14px; font-size: 0.85rem; color: #f0d9d4; padding-right: 26px; }
+
+/* The wall switch: a cream toggle plate with two screws and a lever. */
+.ik-neon-glow-sign__switch {
+  grid-area: switch;
+  appearance: none;
+  -webkit-appearance: none;
+  position: relative;
+  width: 46px;
+  height: 70px;
+  margin: 0;
+  border-radius: 6px;
+  background:
+    radial-gradient(circle, #8d8676 2px, transparent 3px) 50% 7px / 8px 8px no-repeat,
+    radial-gradient(circle, #8d8676 2px, transparent 3px) 50% calc(100% - 7px) / 8px 8px no-repeat,
+    linear-gradient(145deg, #f3eee2, var(--ik-plate));
+  box-shadow: inset -2px -2px 0 rgba(0, 0, 0, 0.18), inset 2px 2px 0 #fff, 4px 5px 0 rgba(0, 0, 0, 0.5);
+  cursor: pointer;
+}
+.ik-neon-glow-sign__switch::before {
+  content: "";
+  position: absolute;
+  left: 50%;
+  top: 50%;
+  width: 14px;
+  height: 26px;
+  margin: -13px 0 0 -7px;
+  border-radius: 3px;
+  background: #b8b09f;
+  box-shadow: inset 1px 1px 2px rgba(0, 0, 0, 0.4);
+}
+.ik-neon-glow-sign__switch::after {
+  content: "";
+  position: absolute;
+  left: 50%;
+  top: 50%;
+  width: 10px;
+  height: 16px;
+  margin-left: -5px;
+  border-radius: 3px;
+  background: linear-gradient(#fffdf6, #d8d0bd);
+  box-shadow: 0 2px 0 #8d8676;
+  transform: translateY(-2px);
+  transition: transform 0.15s;
+}
+.ik-neon-glow-sign__switch:checked::after { transform: translateY(-14px); box-shadow: 0 -2px 0 #8d8676; }
+.ik-neon-glow-sign__switch:focus-visible { outline: 3px solid var(--ik-tube-b); outline-offset: 4px; }
+
+.ik-neon-glow-sign__panel { grid-area: panel; text-align: left; color: #f0d9d4; line-height: 1.35; }
+.ik-neon-glow-sign__label { display: block; font-weight: bold; font-size: 1rem; letter-spacing: 0.08em; text-transform: uppercase; cursor: pointer; }
+.ik-neon-glow-sign__note { display: block; font-size: 0.85rem; font-style: italic; color: #e3c4bd; }
 
 /* The flaky letter dims twice in a short stutter, then stays steady for the rest of the cycle. */
 @keyframes ik-neon-glow-sign-flick {
@@ -80,5 +167,8 @@
   .ik-neon-glow-sign__flick { animation: none !important; }
   .ik-neon-glow-sign__arch,
   .ik-neon-glow-sign__main,
-  .ik-neon-glow-sign__sub { transition: none; }
+  .ik-neon-glow-sign__sub,
+  .ik-neon-glow-sign__bowl,
+  .ik-neon-glow-sign__board,
+  .ik-neon-glow-sign__switch::after { transition: none; }
 }

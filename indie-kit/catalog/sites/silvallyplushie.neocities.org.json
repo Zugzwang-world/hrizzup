@@ -1,0 +1,58 @@
+{
+  "site": "silvallyplushie.neocities.org",
+  "url": "https://silvallyplushie.neocities.org",
+  "title": "Silvally plushie",
+  "fetched": [
+    "https://silvallyplushie.neocities.org/"
+  ],
+  "summary": "Craft/fandom site with news posts and a site-progress list with percentages. Cosy.",
+  "aesthetics": [
+    "craft",
+    "fandom"
+  ],
+  "palette": [],
+  "fonts": [],
+  "layout": "Single column: banner header, welcome, Updates, Site Progress, back to top.",
+  "elements": [
+    {
+      "pattern": "blog-post-list",
+      "category": "content",
+      "where": "https://silvallyplushie.neocities.org/",
+      "desc": "Reverse-chronological news posts with bold dated headers, subtitles, images.",
+      "standout": false
+    },
+    {
+      "pattern": "progress-goal-bars",
+      "category": "widgets",
+      "where": "https://silvallyplushie.neocities.org/",
+      "desc": "Site progress list: each work-in-progress page with percent label, note and image divider as a bar.",
+      "standout": true
+    },
+    {
+      "pattern": "divider-pixel-set",
+      "category": "decorations",
+      "where": "https://silvallyplushie.neocities.org/",
+      "desc": "Small image dividers between posts and entries.",
+      "standout": false
+    },
+    {
+      "pattern": "back-to-top-button",
+      "category": "navigation",
+      "where": "https://silvallyplushie.neocities.org/",
+      "desc": "'Back to top' anchor at the bottom.",
+      "standout": false
+    },
+    {
+      "pattern": "prev-next-post-links",
+      "category": "navigation",
+      "where": "https://silvallyplushie.neocities.org/",
+      "desc": "'See older news' archive link.",
+      "standout": false
+    }
+  ],
+  "third_party": [
+    "Artfight",
+    "Tumblr"
+  ],
+  "notable": "Public site-progress list with percentage bars for unfinished pages."
+}

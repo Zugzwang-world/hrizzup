@@ -8,11 +8,12 @@
   box-sizing: border-box;
   background-color: #070b24;
   background-image:
-    radial-gradient(circle at 12% 88%, #2a3a7a 0 90px, transparent 91px),
+    radial-gradient(circle at calc(12% + 26px) calc(88% - 18px), #0c1238 0 84px, transparent 85px),
+    radial-gradient(circle at 12% 88%, #8fa6ff 0 90px, transparent 91px),
     radial-gradient(#fff 1px, transparent 1.5px),
     radial-gradient(#9fc2ff 1px, transparent 1.5px);
-  background-size: 100% 100%, 53px 53px, 79px 79px;
-  background-position: 0 0, 10px 20px, 40px 5px;
+  background-size: 100% 100%, 100% 100%, 53px 53px, 79px 79px;
+  background-position: 0 0, 0 0, 10px 20px, 40px 5px;
 }
 
 .ik-clicker-idle {

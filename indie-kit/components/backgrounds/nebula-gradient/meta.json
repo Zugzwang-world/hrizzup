@@ -3,9 +3,21 @@
   "name": "Layered space nebula",
   "category": "backgrounds",
   "pattern": "nebula-gradient",
-  "summary": "Four blurred colour clouds drifting between two star fields and a ringed planet, with gentle pointer parallax between the layers.",
-  "tags": ["nebula", "space", "stars", "parallax", "gradient", "css-only"],
-  "aesthetics": ["space", "dreamcore", "vaporwave"],
+  "summary": "Four blurred colour clouds drifting between star fields, a ringed planet, a hand-labelled constellation and a rare shooting star, with pointer parallax.",
+  "tags": [
+    "nebula",
+    "space",
+    "stars",
+    "parallax",
+    "gradient",
+    "planet",
+    "shooting-star"
+  ],
+  "aesthetics": [
+    "space",
+    "dreamcore",
+    "vaporwave"
+  ],
   "provenance": "common-pattern",
   "sources": [],
   "tokens": {
@@ -18,9 +30,19 @@
     "--ik-card": "card background",
     "--ik-text": "card text",
     "--ik-gold": "kicker, links and card trim",
-    "--ik-drift": "time for the clouds to drift one way"
+    "--ik-drift": "time for the clouds to drift one way",
+    "--ik-meteor": "seconds between shooting stars",
+    "--ik-font": "card and chart font"
   },
-  "slots": ["kicker", "headline", "paragraph", "event list", "links"],
+  "slots": [
+    "kicker",
+    "headline",
+    "paragraph",
+    "event list",
+    "seeing meter",
+    "constellation label",
+    "links"
+  ],
   "js": true,
   "motion": "css",
   "a11y": "All sky layers are aria-hidden and ignore the pointer; parallax is skipped for touch and reduced motion; the card is light text on a dark panel and the twinkle is a slow fade."

@@ -1,0 +1,185 @@
+/* Demo backdrop: a night greenhouse, deep green with a faint pane grid. */
+.ik-demo { margin: 0; }
+.ik-demo__stage {
+  min-height: 100vh;
+  display: grid;
+  grid-template-columns: minmax(0, 1fr);
+  justify-items: center;
+  align-content: center;
+  padding: 14px;
+  box-sizing: border-box;
+  background-color: #0e2a24;
+  background-image:
+    linear-gradient(#16403a 2px, transparent 2px),
+    linear-gradient(90deg, #16403a 2px, transparent 2px);
+  background-size: 60px 60px;
+}
+
+/* Component: each divider carries the root class and a variant class. */
+.ik-swaying-vine-dividers {
+  --ik-vine: #7fd35a;
+  --ik-vine-dark: #3f8f3a;
+  --ik-leaf: #5bbf4a;
+  --ik-leaf-vein: #cdf2a8;
+  --ik-bloom: #ff7d9d;
+  --ik-bug: #e4372f;
+  --ik-grow-time: 9s;
+  --ik-sway-time: 4.2s;
+  --ik-crawl-time: 18s;
+  display: block;
+  width: 100%;
+  max-width: 520px;
+  margin: 6px auto;
+}
+.ik-swaying-vine-dividers svg { display: block; width: 100%; height: auto; overflow: visible; }
+.ik-swaying-vine-dividers__stem { fill: none; stroke: var(--ik-vine); stroke-width: 2.6; stroke-linecap: round; stroke-linejoin: round; }
+.ik-swaying-vine-dividers__stem--thick { stroke: var(--ik-vine-dark); stroke-width: 3.4; }
+.ik-swaying-vine-dividers__rail { fill: none; stroke: var(--ik-vine-dark); stroke-width: 5; stroke-linecap: round; }
+.ik-swaying-vine-dividers__curl { fill: none; stroke: var(--ik-vine); stroke-width: 1.5; stroke-linecap: round; }
+.ik-swaying-vine-dividers__blade { fill: var(--ik-leaf); stroke: var(--ik-vine-dark); stroke-width: 0.8; }
+.ik-swaying-vine-dividers__vein { fill: none; stroke: var(--ik-leaf-vein); stroke-width: 0.9; stroke-linecap: round; }
+.ik-swaying-vine-dividers__bud { fill: var(--ik-bloom); }
+.ik-swaying-vine-dividers__thorn { fill: var(--ik-vine-dark); }
+.ik-swaying-vine-dividers__petal { fill: var(--ik-bloom); stroke: #b8405f; stroke-width: 1; }
+.ik-swaying-vine-dividers__petal-line { fill: none; stroke: #7a1f3a; stroke-width: 1.2; stroke-linecap: round; }
+.ik-swaying-vine-dividers__shell { fill: var(--ik-bug); stroke: #1b1b1b; stroke-width: 0.8; }
+.ik-swaying-vine-dividers__line { stroke: #1b1b1b; stroke-width: 0.8; }
+.ik-swaying-vine-dividers__spot, .ik-swaying-vine-dividers__head { fill: #1b1b1b; }
+.ik-swaying-vine-dividers__leaf, .ik-swaying-vine-dividers__strand, .ik-swaying-vine-dividers__rose { transform-box: view-box; }
+
+/* grow: the vine draws itself, leaves pop out in turn */
+.ik-swaying-vine-dividers--grow .ik-swaying-vine-dividers__draw { stroke-dasharray: 1; animation: ik-swaying-vine-dividers-draw var(--ik-grow-time) ease-in-out -5s infinite; }
+.ik-swaying-vine-dividers--grow .ik-swaying-vine-dividers__pop { transform-origin: 0 0; animation: ik-swaying-vine-dividers-pop var(--ik-grow-time) ease-out infinite backwards; }
+.ik-swaying-vine-dividers--grow .ik-swaying-vine-dividers__curl { animation: ik-swaying-vine-dividers-fade var(--ik-grow-time) ease-in-out -5s infinite; }
+.ik-swaying-vine-dividers--grow .ik-swaying-vine-dividers__pop:nth-of-type(1) { animation-delay: -5s; }
+.ik-swaying-vine-dividers--grow .ik-swaying-vine-dividers__pop:nth-of-type(2) { animation-delay: -4.8s; }
+.ik-swaying-vine-dividers--grow .ik-swaying-vine-dividers__pop:nth-of-type(3) { animation-delay: -4.7s; }
+.ik-swaying-vine-dividers--grow .ik-swaying-vine-dividers__pop:nth-of-type(4) { animation-delay: -4.5s; }
+.ik-swaying-vine-dividers--grow .ik-swaying-vine-dividers__pop:nth-of-type(5) { animation-delay: -4.4s; }
+.ik-swaying-vine-dividers--grow .ik-swaying-vine-dividers__pop:nth-of-type(6) { animation-delay: -4.2s; }
+.ik-swaying-vine-dividers--grow .ik-swaying-vine-dividers__pop:nth-of-type(7) { animation-delay: -4.1s; }
+.ik-swaying-vine-dividers--grow .ik-swaying-vine-dividers__pop:nth-of-type(8) { animation-delay: -3.9s; }
+.ik-swaying-vine-dividers--grow .ik-swaying-vine-dividers__pop:nth-of-type(9) { animation-delay: -3.8s; }
+.ik-swaying-vine-dividers--grow .ik-swaying-vine-dividers__pop:nth-of-type(10) { animation-delay: -3.6s; }
+.ik-swaying-vine-dividers--grow .ik-swaying-vine-dividers__pop:nth-of-type(11) { animation-delay: -3.5s; }
+.ik-swaying-vine-dividers--grow .ik-swaying-vine-dividers__pop:nth-of-type(12) { animation-delay: -3.3s; }
+.ik-swaying-vine-dividers--grow .ik-swaying-vine-dividers__pop:nth-of-type(13) { animation-delay: -3.2s; }
+.ik-swaying-vine-dividers--grow .ik-swaying-vine-dividers__pop:nth-of-type(14) { animation-delay: -3s; }
+.ik-swaying-vine-dividers--grow .ik-swaying-vine-dividers__pop:nth-of-type(15) { animation-delay: -2.9s; }
+.ik-swaying-vine-dividers--grow .ik-swaying-vine-dividers__pop:nth-of-type(16) { animation-delay: -2.7s; }
+.ik-swaying-vine-dividers--grow .ik-swaying-vine-dividers__pop:nth-of-type(17) { animation-delay: -2.6s; }
+.ik-swaying-vine-dividers--grow .ik-swaying-vine-dividers__pop:nth-of-type(18) { animation-delay: -2.4s; }
+.ik-swaying-vine-dividers--grow .ik-swaying-vine-dividers__pop:nth-of-type(19) { animation-delay: -2.3s; }
+.ik-swaying-vine-dividers--grow .ik-swaying-vine-dividers__pop:nth-of-type(20) { animation-delay: -2.1s; }
+.ik-swaying-vine-dividers--grow .ik-swaying-vine-dividers__pop:nth-of-type(21) { animation-delay: -2s; }
+.ik-swaying-vine-dividers--grow .ik-swaying-vine-dividers__pop:nth-of-type(22) { animation-delay: -1.8s; }
+.ik-swaying-vine-dividers--grow .ik-swaying-vine-dividers__pop:nth-of-type(23) { animation-delay: -1.7s; }
+.ik-swaying-vine-dividers--grow .ik-swaying-vine-dividers__pop:nth-of-type(24) { animation-delay: -1.6s; }
+.ik-swaying-vine-dividers--grow .ik-swaying-vine-dividers__pop:nth-of-type(25) { animation-delay: -1.4s; }
+.ik-swaying-vine-dividers--grow .ik-swaying-vine-dividers__pop:nth-of-type(26) { animation-delay: -1.2s; }
+.ik-swaying-vine-dividers--grow .ik-swaying-vine-dividers__pop:nth-of-type(27) { animation-delay: -1.1s; }
+.ik-swaying-vine-dividers--grow .ik-swaying-vine-dividers__pop:nth-of-type(28) { animation-delay: -1s; }
+.ik-swaying-vine-dividers--grow .ik-swaying-vine-dividers__pop:nth-of-type(29) { animation-delay: -0.8s; }
+.ik-swaying-vine-dividers--grow .ik-swaying-vine-dividers__pop:nth-of-type(30) { animation-delay: -0.7s; }
+
+/* hang: strands swing from the rail like pendulums */
+.ik-swaying-vine-dividers--hang .ik-swaying-vine-dividers__strand { transform-origin: 0 0; animation: ik-swaying-vine-dividers-swing var(--ik-sway-time) ease-in-out infinite alternate; }
+.ik-swaying-vine-dividers--hang .ik-swaying-vine-dividers__strand:nth-child(odd) { animation-duration: calc(var(--ik-sway-time) * 1.3); animation-delay: -1.1s; }
+.ik-swaying-vine-dividers--hang g:nth-child(3n) > .ik-swaying-vine-dividers__strand { animation-delay: -2.4s; }
+
+/* crawl: a ladybird walks the thorny stem, roses nod */
+.ik-swaying-vine-dividers--crawl .ik-swaying-vine-dividers__bug { animation: ik-swaying-vine-dividers-crawl var(--ik-crawl-time) linear infinite; }
+.ik-swaying-vine-dividers--crawl .ik-swaying-vine-dividers__rose { animation: ik-swaying-vine-dividers-nod 5s ease-in-out infinite alternate; }
+
+/* Demo page */
+.ik-swaying-vine-dividers__log {
+  box-sizing: border-box;
+  width: min(100%, 780px);
+  padding: 12px clamp(14px, 4vw, 40px) 12px;
+  background: #11352d;
+  color: #e6f4dc;
+  font-family: "Trebuchet MS", sans-serif;
+  border: 3px solid #7fd35a;
+  box-shadow: 0 0 0 3px #11352d, 0 0 0 5px #3f8f3a;
+}
+.ik-swaying-vine-dividers__head { text-align: center; }
+.ik-swaying-vine-dividers__head h1 { margin: 0; font-size: clamp(24px, 6vw, 34px); letter-spacing: 0.12em; text-transform: uppercase; color: #b8f08f; }
+.ik-swaying-vine-dividers__head p { margin: 2px 0 6px; font-size: 13px; font-style: italic; }
+.ik-swaying-vine-dividers__sec h2 { margin: 0; font-size: 15px; color: #ffa6bd; }
+.ik-swaying-vine-dividers__sec p { margin: 0; font-size: 14.5px; line-height: 1.4; }
+
+@keyframes ik-swaying-vine-dividers-draw {
+  0% { stroke-dashoffset: 1; opacity: 1; }
+  45% { stroke-dashoffset: 0; }
+  85% { stroke-dashoffset: 0; opacity: 1; }
+  95% { stroke-dashoffset: 0; opacity: 0; }
+  100% { stroke-dashoffset: 1; opacity: 0; }
+}
+@keyframes ik-swaying-vine-dividers-pop {
+  0%, 4% { transform: scale(0); }
+  10% { transform: scale(1.2); }
+  14%, 80% { transform: scale(1); }
+  92%, 100% { transform: scale(0); }
+}
+@keyframes ik-swaying-vine-dividers-fade {
+  0%, 20% { opacity: 0; }
+  40%, 82% { opacity: 1; }
+  95%, 100% { opacity: 0; }
+}
+@keyframes ik-swaying-vine-dividers-swing {
+  from { transform: rotate(-5deg); }
+  to { transform: rotate(5deg); }
+}
+@keyframes ik-swaying-vine-dividers-nod {
+  from { transform: rotate(-6deg); }
+  to { transform: rotate(6deg); }
+}
+@keyframes ik-swaying-vine-dividers-crawl {
+  0% { transform: translate(8px, 28.7px) rotate(11.7deg) scale(1.8); }
+  2.5% { transform: translate(22.6px, 31.6px) rotate(10.6deg) scale(1.8); }
+  5% { transform: translate(37.2px, 34px) rotate(8.5deg) scale(1.8); }
+  7.5% { transform: translate(51.8px, 35.8px) rotate(5.6deg) scale(1.8); }
+  10% { transform: translate(66.4px, 36.8px) rotate(2.1deg) scale(1.8); }
+  12.5% { transform: translate(81px, 36.9px) rotate(-1.5deg) scale(1.8); }
+  15% { transform: translate(95.6px, 36.1px) rotate(-5deg) scale(1.8); }
+  17.5% { transform: translate(110.2px, 34.4px) rotate(-8deg) scale(1.8); }
+  20% { transform: translate(124.8px, 32px) rotate(-10.3deg) scale(1.8); }
+  22.5% { transform: translate(139.4px, 29.2px) rotate(-11.5deg) scale(1.8); }
+  25% { transform: translate(154px, 26.2px) rotate(-11.8deg) scale(1.8); }
+  27.5% { transform: translate(168.6px, 23.2px) rotate(-11deg) scale(1.8); }
+  30% { transform: translate(183.2px, 20.6px) rotate(-9.1deg) scale(1.8); }
+  32.5% { transform: translate(197.8px, 18.6px) rotate(-6.4deg) scale(1.8); }
+  35% { transform: translate(212.4px, 17.3px) rotate(-3.1deg) scale(1.8); }
+  37.5% { transform: translate(227px, 17px) rotate(0.5deg) scale(1.8); }
+  40% { transform: translate(241.6px, 17.6px) rotate(4.1deg) scale(1.8); }
+  42.5% { transform: translate(256.2px, 19.1px) rotate(7.3deg) scale(1.8); }
+  45% { transform: translate(270.8px, 21.3px) rotate(9.7deg) scale(1.8); }
+  47.5% { transform: translate(285.4px, 24px) rotate(11.3deg) scale(1.8); }
+  50% { transform: translate(300px, 27px) rotate(11.8deg) scale(1.8); }
+  52.5% { transform: translate(314.6px, 30px) rotate(11.3deg) scale(1.8); }
+  55% { transform: translate(329.2px, 32.7px) rotate(9.7deg) scale(1.8); }
+  57.5% { transform: translate(343.8px, 34.9px) rotate(7.3deg) scale(1.8); }
+  60% { transform: translate(358.4px, 36.4px) rotate(4.1deg) scale(1.8); }
+  62.5% { transform: translate(373px, 37px) rotate(0.5deg) scale(1.8); }
+  65% { transform: translate(387.6px, 36.7px) rotate(-3.1deg) scale(1.8); }
+  67.5% { transform: translate(402.2px, 35.4px) rotate(-6.4deg) scale(1.8); }
+  70% { transform: translate(416.8px, 33.4px) rotate(-9.1deg) scale(1.8); }
+  72.5% { transform: translate(431.4px, 30.8px) rotate(-11deg) scale(1.8); }
+  75% { transform: translate(446px, 27.8px) rotate(-11.8deg) scale(1.8); }
+  77.5% { transform: translate(460.6px, 24.8px) rotate(-11.5deg) scale(1.8); }
+  80% { transform: translate(475.2px, 22px) rotate(-10.3deg) scale(1.8); }
+  82.5% { transform: translate(489.8px, 19.6px) rotate(-8deg) scale(1.8); }
+  85% { transform: translate(504.4px, 17.9px) rotate(-5deg) scale(1.8); }
+  87.5% { transform: translate(519px, 17.1px) rotate(-1.5deg) scale(1.8); }
+  90% { transform: translate(533.6px, 17.2px) rotate(2.1deg) scale(1.8); }
+  92.5% { transform: translate(548.2px, 18.2px) rotate(5.6deg) scale(1.8); }
+  95% { transform: translate(562.8px, 20px) rotate(8.5deg) scale(1.8); }
+  97.5% { transform: translate(577.4px, 22.4px) rotate(10.6deg) scale(1.8); }
+  100% { transform: translate(592px, 25.3px) rotate(11.7deg) scale(1.8); }
+  
+}
+@media (prefers-reduced-motion: reduce) {
+  .ik-swaying-vine-dividers--grow .ik-swaying-vine-dividers__draw, .ik-swaying-vine-dividers--grow .ik-swaying-vine-dividers__pop, .ik-swaying-vine-dividers--grow .ik-swaying-vine-dividers__curl,
+  .ik-swaying-vine-dividers--hang .ik-swaying-vine-dividers__strand, .ik-swaying-vine-dividers--crawl .ik-swaying-vine-dividers__rose { animation: none; }
+  .ik-swaying-vine-dividers--crawl .ik-swaying-vine-dividers__bug { animation: none; transform: translate(300px, 27px) scale(1.8); }
+}

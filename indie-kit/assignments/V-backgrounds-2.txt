@@ -1,1 +1,14 @@
-backgrounds/nebula-gradient\nbackgrounds/paper-patterns-set\nbackgrounds/plasma-canvas\nbackgrounds/rain-canvas\nbackgrounds/retro-grid-floor\nbackgrounds/scanlines-crt-overlay\nbackgrounds/scrolling-tile-diagonal\nbackgrounds/spotlight-follow\nbackgrounds/starfield-twinkle-css\nbackgrounds/starfield-warp-canvas\nbackgrounds/tile-patterns-set\nbackgrounds/tv-static-noise\nbackgrounds/vignette-grain\nbackgrounds/water-caustics\n
+backgrounds/nebula-gradient
+backgrounds/paper-patterns-set
+backgrounds/plasma-canvas
+backgrounds/rain-canvas
+backgrounds/retro-grid-floor
+backgrounds/scanlines-crt-overlay
+backgrounds/scrolling-tile-diagonal
+backgrounds/spotlight-follow
+backgrounds/starfield-twinkle-css
+backgrounds/starfield-warp-canvas
+backgrounds/tile-patterns-set
+backgrounds/tv-static-noise
+backgrounds/vignette-grain
+backgrounds/water-caustics

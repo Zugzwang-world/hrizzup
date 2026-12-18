@@ -12,6 +12,7 @@ Common indie-web pattern; no single source.
 - `__banner` - site title (`__title`), tagline (`__tagline`) and two decorative spans (`__deco`)
 - `__nav` - five links, the current one marked `aria-current="page"`
 - `__body` - the two columns: `__main` (`__about`, `__updates`) and `__side` (`__status`, `__badges`, `__counter`)
+- `__doodle` - a "doodle of the day" window with two 1-bit pixel trash cans (`__can`, inline SVG drawn in `currentColor`) and a caption
 - `__box` - the shared panel class; `__heading`, `__link`, `__badge`, `__count`, `__footer`
 
 ## Customise

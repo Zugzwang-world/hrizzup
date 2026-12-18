@@ -1,0 +1,26 @@
+{
+  "site": "allyratworld.neocities.org",
+  "url": "https://allyratworld.neocities.org",
+  "title": "AllyRat World",
+  "fetched": [
+    "https://allyratworld.neocities.org/"
+  ],
+  "summary": "Moved notice with a linked logo to the new domain.",
+  "aesthetics": [
+    "minimal"
+  ],
+  "palette": [],
+  "fonts": [],
+  "layout": "Single stack: logo and heading.",
+  "elements": [
+    {
+      "pattern": "new:moved-site-logo-link",
+      "category": "layouts",
+      "where": "https://allyratworld.neocities.org/",
+      "desc": "Site moved notice where the linked logo is the click-through if redirect fails.",
+      "standout": false
+    }
+  ],
+  "third_party": [],
+  "notable": "Logo doubles as redirect fallback."
+}

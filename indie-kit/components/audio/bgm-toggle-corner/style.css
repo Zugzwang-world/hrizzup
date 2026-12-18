@@ -93,8 +93,8 @@
 .ik-bgm-toggle-corner__button[aria-pressed="true"] .ik-bgm-toggle-corner__wave { opacity: 1; animation: ik-bgm-toggle-corner-wave 1.2s steps(2, end) infinite; }
 .ik-bgm-toggle-corner__button[aria-pressed="true"] .ik-bgm-toggle-corner__wave--2 { animation-delay: 0.3s; }
 @keyframes ik-bgm-toggle-corner-pulse {
-  0%, 100% { transform: scale(1); }
-  50% { transform: scale(1.07); }
+  0%, 100% { box-shadow: inset 3px 3px 0 var(--ik-button-light), inset -3px -3px 0 var(--ik-button-dark), 0 4px 0 var(--ik-button-dark), 0 4px 0 0 var(--ik-button-light); }
+  50% { box-shadow: inset 3px 3px 0 var(--ik-button-light), inset -3px -3px 0 var(--ik-button-dark), 0 4px 0 var(--ik-button-dark), 0 4px 0 6px var(--ik-button-light); }
 }
 @keyframes ik-bgm-toggle-corner-wave {
   0% { opacity: 1; }

@@ -1,10 +1,10 @@
 {
   "id": "toys/breakout-paddle",
-  "name": "Breakout paddle",
+  "name": "Brick-breaker paddle",
   "category": "toys",
   "pattern": "breakout-paddle",
   "summary": "A canvas brick-breaker with a vaporwave sunset: paddle, ball, six rows of bricks, levels, lives and a saved best.",
-  "tags": ["breakout", "bricks", "paddle", "game", "canvas", "arcade"],
+  "tags": ["brick breaker", "bricks", "paddle", "game", "canvas", "arcade"],
   "aesthetics": ["vaporwave", "arcade", "y2k"],
   "provenance": "common-pattern",
   "sources": [],

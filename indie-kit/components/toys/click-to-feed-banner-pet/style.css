@@ -1,0 +1,161 @@
+/* Demo backdrop: pink-and-cream checkerboard, like a bakery floor. */
+.ik-demo { margin: 0; }
+.ik-demo__stage {
+  min-height: 100vh;
+  display: grid;
+  place-items: center;
+  grid-template-columns: minmax(0, 1fr);
+  padding: 20px;
+  box-sizing: border-box;
+  background-color: #fff2e6;
+  background-image:
+    linear-gradient(45deg, #ffd3df 25%, transparent 25%, transparent 75%, #ffd3df 75%),
+    linear-gradient(45deg, #ffd3df 25%, transparent 25%, transparent 75%, #ffd3df 75%);
+  background-size: 48px 48px;
+  background-position: 0 0, 24px 24px;
+}
+
+.ik-click-to-feed-banner-pet {
+  --ik-font: "Comic Sans MS", "Comic Neue", "Chalkboard SE", cursive;
+  --ik-box: #fff;
+  --ik-ink: #5a2a45;
+  --ik-banner-bg: #ff7aa8;
+  --ik-banner-ink: #fff;
+  --ik-pet: #ffe9f1;
+  --ik-cheek: #ff9ab5;
+  --ik-room: #fff9ec;
+  --ik-scroll: 14s;
+  --ik-size: 1;
+  box-sizing: border-box;
+  position: relative;
+  width: min(100%, 620px);
+  font-family: var(--ik-font);
+  color: var(--ik-ink);
+  background: var(--ik-box);
+  border: 4px solid var(--ik-ink);
+  border-radius: 6px;
+  box-shadow: 0 0 0 4px var(--ik-banner-bg), 8px 10px 0 4px rgba(90, 42, 69, 0.35);
+}
+.ik-click-to-feed-banner-pet *,
+.ik-click-to-feed-banner-pet *::before,
+.ik-click-to-feed-banner-pet *::after { box-sizing: border-box; }
+.ik-click-to-feed-banner-pet__banner {
+  overflow: hidden;
+  padding: 6px 0;
+  color: var(--ik-banner-ink);
+  background: var(--ik-banner-bg);
+  border-bottom: 4px solid var(--ik-ink);
+}
+.ik-click-to-feed-banner-pet__track {
+  display: flex;
+  width: max-content;
+  animation: ik-click-to-feed-banner-pet-scroll var(--ik-scroll) linear infinite;
+}
+.ik-click-to-feed-banner-pet__msg {
+  flex: none;
+  padding-right: 3em;
+  font-size: 18px;
+  font-weight: bold;
+  letter-spacing: 0.08em;
+  white-space: nowrap;
+}
+.ik-click-to-feed-banner-pet__sr {
+  position: absolute;
+  width: 1px;
+  height: 1px;
+  overflow: hidden;
+  clip-path: inset(50%);
+  margin: 0;
+}
+.ik-click-to-feed-banner-pet__room {
+  position: relative;
+  display: grid;
+  place-items: end center;
+  height: clamp(220px, 52vw, 290px);
+  overflow: hidden;
+  background:
+    radial-gradient(circle at 15% 20%, #ffd3df 0 14px, transparent 15px),
+    radial-gradient(circle at 85% 30%, #d6f0ff 0 18px, transparent 19px),
+    linear-gradient(var(--ik-room) 0 74%, #f2d6b0 74% 78%, #e6c08f 78% 100%);
+}
+.ik-click-to-feed-banner-pet__pet {
+  width: clamp(110px, 34vw, 190px);
+  margin-bottom: 4%;
+  padding: 0;
+  background: none;
+  border: 0;
+  cursor: pointer;
+  transform: scale(var(--ik-size));
+  transform-origin: bottom center;
+  transition: transform 0.6s cubic-bezier(0.3, 1.6, 0.5, 1);
+  -webkit-tap-highlight-color: transparent;
+}
+.ik-click-to-feed-banner-pet__svg { display: block; width: 100%; height: auto; overflow: visible; }
+.ik-click-to-feed-banner-pet__shadow { fill: rgba(90, 42, 69, 0.2); }
+.ik-click-to-feed-banner-pet__body { fill: var(--ik-pet); stroke: var(--ik-ink); stroke-width: 3.5; stroke-linejoin: round; }
+.ik-click-to-feed-banner-pet__cheek { fill: var(--ik-cheek); opacity: 0.8; }
+.ik-click-to-feed-banner-pet__eyes { fill: var(--ik-ink); }
+.ik-click-to-feed-banner-pet__glint { fill: #fff; }
+.ik-click-to-feed-banner-pet__mouth { fill: none; stroke: var(--ik-ink); stroke-width: 3.5; stroke-linecap: round; display: none; }
+.ik-click-to-feed-banner-pet__mouth--open { fill: #7a2c4a; display: none; }
+.ik-click-to-feed-banner-pet[data-ik-mood="happy"] .ik-click-to-feed-banner-pet__mouth--happy,
+.ik-click-to-feed-banner-pet[data-ik-mood="full"] .ik-click-to-feed-banner-pet__mouth--happy { display: block; }
+.ik-click-to-feed-banner-pet[data-ik-mood="hungry"] .ik-click-to-feed-banner-pet__mouth--sad { display: block; }
+.ik-click-to-feed-banner-pet[data-ik-mood="eating"] .ik-click-to-feed-banner-pet__mouth--open { display: block; }
+.ik-click-to-feed-banner-pet[data-ik-mood="hungry"] .ik-click-to-feed-banner-pet__body { fill: #f3dbe5; }
+.ik-click-to-feed-banner-pet__crown { fill: #ffd23f; stroke: var(--ik-ink); stroke-width: 3; stroke-linejoin: round; display: none; }
+.ik-click-to-feed-banner-pet--king .ik-click-to-feed-banner-pet__crown { display: block; }
+.ik-click-to-feed-banner-pet__pet--squish { animation: ik-click-to-feed-banner-pet-squish 0.45s ease-out; }
+.ik-click-to-feed-banner-pet__crumbs { position: absolute; inset: 0; pointer-events: none; }
+.ik-click-to-feed-banner-pet__crumb {
+  position: absolute;
+  top: 0;
+  width: 14px;
+  height: 14px;
+  background: #d9954a;
+  border: 2px solid var(--ik-ink);
+  border-radius: 40% 60% 50% 50%;
+  animation: ik-click-to-feed-banner-pet-fall 0.55s ease-in forwards;
+}
+.ik-click-to-feed-banner-pet__status {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  justify-content: space-between;
+  gap: 6px 14px;
+  padding: 8px 12px;
+  font-size: 14px;
+  border-top: 4px solid var(--ik-ink);
+}
+.ik-click-to-feed-banner-pet__label { display: flex; align-items: center; gap: 8px; font-weight: bold; }
+.ik-click-to-feed-banner-pet__meter { width: 120px; height: 16px; }
+.ik-click-to-feed-banner-pet__reset {
+  padding: 3px 12px;
+  font: inherit;
+  font-size: 13px;
+  color: var(--ik-ink);
+  background: #fff;
+  border: 2px solid var(--ik-ink);
+  border-radius: 12px;
+  cursor: pointer;
+}
+.ik-click-to-feed-banner-pet button:focus-visible { outline: 3px solid #1c7ed6; outline-offset: 3px; }
+@keyframes ik-click-to-feed-banner-pet-scroll { to { transform: translateX(-50%); } }
+@keyframes ik-click-to-feed-banner-pet-squish {
+  0% { transform: scale(var(--ik-size)); }
+  30% { transform: scale(calc(var(--ik-size) * 1.12), calc(var(--ik-size) * 0.86)); }
+  60% { transform: scale(calc(var(--ik-size) * 0.94), calc(var(--ik-size) * 1.08)); }
+  100% { transform: scale(var(--ik-size)); }
+}
+@keyframes ik-click-to-feed-banner-pet-fall {
+  from { transform: translateY(0) rotate(0deg); opacity: 1; }
+  to { transform: translateY(var(--ik-drop, 160px)) rotate(200deg); opacity: 0.2; }
+}
+@media (prefers-reduced-motion: reduce) {
+  .ik-click-to-feed-banner-pet__track { animation: none; width: auto; }
+  .ik-click-to-feed-banner-pet__msg:last-child { display: none; }
+  .ik-click-to-feed-banner-pet__msg { white-space: normal; padding: 0 12px; text-align: center; width: 100%; }
+  .ik-click-to-feed-banner-pet__pet { transition: none; }
+  .ik-click-to-feed-banner-pet__pet--squish,
+  .ik-click-to-feed-banner-pet__crumb { animation: none; }
+}

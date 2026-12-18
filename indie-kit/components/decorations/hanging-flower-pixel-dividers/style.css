@@ -1,0 +1,112 @@
+/* Demo backdrop: a seed-packet paper tile. */
+.ik-demo { margin: 0; }
+.ik-demo__stage {
+  min-height: 100vh;
+  display: grid;
+  grid-template-columns: minmax(0, 1fr);
+  justify-items: center;
+  align-content: center;
+  padding: 16px;
+  box-sizing: border-box;
+  background-color: #d9e4c3;
+  background-image:
+    radial-gradient(#b9cc98 1.5px, transparent 2px),
+    radial-gradient(#e9efd8 1px, transparent 1.5px);
+  background-size: 22px 22px, 34px 34px;
+  background-position: 0 0, 11px 11px;
+}
+
+/* Component: a family of pixel dividers plus a stump, every item carries the root class. */
+.ik-hanging-flower-pixel-dividers {
+  --ik-pixel: 2px;
+  --ik-stump-pixel: 5px;
+  --ik-vine: #4f8a3c;
+  --ik-vine-dark: #2f5d2a;
+  --ik-leaf: #7cc15a;
+  --ik-petal: #5a7de0;
+  --ik-petal-dark: #34499c;
+  --ik-petal-light: #bfd0ff;
+  --ik-core: #3b2a1e;
+  --ik-wood: #8a5a34;
+  --ik-wood-dark: #5e3a20;
+  --ik-wood-light: #d9a76a;
+  --ik-ring: #b9824c;
+  --ik-ring-light: #e8c690;
+  --ik-moss: #6fae48;
+  --ik-moss-dark: #3f7a2e;
+  --ik-cap: #d8322f;
+  --ik-stalk: #f3e6c8;
+  --ik-ground: #3b2a1e;
+  --ik-sway: 5s;
+  box-sizing: border-box;
+}
+.ik-hanging-flower-pixel-dividers--poppy { --ik-petal: #e0452f; --ik-petal-dark: #9c2a1c; --ik-petal-light: #ffb7a0; }
+.ik-hanging-flower-pixel-dividers--wisteria { --ik-petal: #a77be0; --ik-petal-dark: #6a4aa8; --ik-petal-light: #e1d0ff; }
+.ik-hanging-flower-pixel-dividers--divider {
+  display: flex;
+  justify-content: center;
+  overflow: hidden;
+  height: calc(var(--ik-pixel) * 22);
+  margin: 6px 0;
+}
+.ik-hanging-flower-pixel-dividers--divider svg {
+  flex: none;
+  width: calc(var(--ik-pixel) * 32);
+  height: calc(var(--ik-pixel) * 22);
+  transform-origin: 50% 0;
+  animation: ik-hanging-flower-pixel-dividers-sway var(--ik-sway) ease-in-out infinite alternate;
+}
+.ik-hanging-flower-pixel-dividers--divider svg:nth-child(2n) { animation-delay: -1.7s; }
+.ik-hanging-flower-pixel-dividers--divider svg:nth-child(3n) { animation-delay: -3.1s; }
+.ik-hanging-flower-pixel-dividers--stump { flex: none; }
+.ik-hanging-flower-pixel-dividers--stump svg {
+  display: block;
+  width: calc(var(--ik-stump-pixel) * 36);
+  height: calc(var(--ik-stump-pixel) * 27);
+  max-width: 100%;
+}
+.ik-hanging-flower-pixel-dividers__vine { fill: var(--ik-vine); }
+.ik-hanging-flower-pixel-dividers__vine-dark { fill: var(--ik-vine-dark); }
+.ik-hanging-flower-pixel-dividers__leaf { fill: var(--ik-leaf); }
+.ik-hanging-flower-pixel-dividers__petal { fill: var(--ik-petal); }
+.ik-hanging-flower-pixel-dividers__petal-dark { fill: var(--ik-petal-dark); }
+.ik-hanging-flower-pixel-dividers__petal-light { fill: var(--ik-petal-light); }
+.ik-hanging-flower-pixel-dividers__core { fill: var(--ik-core); }
+.ik-hanging-flower-pixel-dividers__wood { fill: var(--ik-wood); }
+.ik-hanging-flower-pixel-dividers__wood-dark { fill: var(--ik-wood-dark); }
+.ik-hanging-flower-pixel-dividers__wood-light { fill: var(--ik-wood-light); }
+.ik-hanging-flower-pixel-dividers__ring { fill: var(--ik-ring); }
+.ik-hanging-flower-pixel-dividers__ring-light { fill: var(--ik-ring-light); }
+.ik-hanging-flower-pixel-dividers__moss { fill: var(--ik-moss); }
+.ik-hanging-flower-pixel-dividers__moss-dark { fill: var(--ik-moss-dark); }
+.ik-hanging-flower-pixel-dividers__cap { fill: var(--ik-cap); }
+.ik-hanging-flower-pixel-dividers__stalk { fill: var(--ik-stalk); }
+.ik-hanging-flower-pixel-dividers__ground { fill: var(--ik-ground); }
+
+/* Demo page */
+.ik-hanging-flower-pixel-dividers__page {
+  box-sizing: border-box;
+  width: min(100%, 860px);
+  padding: 14px clamp(14px, 4vw, 34px);
+  background: #fbf5e3;
+  color: #2f3a2a;
+  font-family: Georgia, serif;
+  border: 3px solid #4f8a3c;
+  box-shadow: 0 0 0 3px #fbf5e3, 0 0 0 6px #2f5d2a;
+}
+.ik-hanging-flower-pixel-dividers__head { text-align: center; }
+.ik-hanging-flower-pixel-dividers__head h1 { margin: 0; font-size: clamp(26px, 6vw, 40px); letter-spacing: 0.04em; color: #2f5d2a; }
+.ik-hanging-flower-pixel-dividers__head p { margin: 2px 0 8px; font-style: italic; font-size: 14px; }
+.ik-hanging-flower-pixel-dividers__intro { display: flex; align-items: center; gap: 18px; flex-wrap: wrap; justify-content: center; }
+.ik-hanging-flower-pixel-dividers__intro p { flex: 1 1 260px; margin: 0; line-height: 1.5; font-size: 15px; }
+.ik-hanging-flower-pixel-dividers__sec h2 { margin: 4px 0; font-size: 19px; color: #8a2c1f; }
+.ik-hanging-flower-pixel-dividers__sec p { margin: 0 0 4px; line-height: 1.45; font-size: 15px; }
+.ik-hanging-flower-pixel-dividers__foot { text-align: center; font-size: 13px; font-style: italic; padding-top: 2px; }
+
+@keyframes ik-hanging-flower-pixel-dividers-sway {
+  from { transform: rotate(-1.6deg); }
+  to { transform: rotate(1.6deg); }
+}
+@media (prefers-reduced-motion: reduce) {
+  .ik-hanging-flower-pixel-dividers--divider svg { animation: none; }
+}

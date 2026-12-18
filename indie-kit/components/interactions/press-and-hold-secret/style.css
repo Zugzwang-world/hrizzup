@@ -59,7 +59,32 @@
   border: 2px dashed #a8844a;
 }
 .ik-press-and-hold-secret__letter p { margin: 0 0 8px; }
-.ik-press-and-hold-secret__sealed { font-style: italic; }
+.ik-press-and-hold-secret__sealed { position: relative; }
+.ik-press-and-hold-secret__sealed[hidden] { display: none; }
+.ik-press-and-hold-secret__postage { display: flex; flex-direction: row-reverse; align-items: center; gap: 10px; margin-bottom: 10px; }
+.ik-press-and-hold-secret__stamp {
+  flex: none;
+  padding: 8px 6px;
+  font: bold 11px/1.2 "Courier New", Courier, monospace;
+  text-align: center;
+  color: var(--ik-parchment);
+  background: var(--ik-wax-dark);
+  outline: 3px dotted var(--ik-wax-dark);
+  outline-offset: 1px;
+  border: 2px solid var(--ik-parchment);
+  transform: rotate(4deg);
+}
+.ik-press-and-hold-secret__postmark {
+  padding: 4px 10px;
+  font: bold 11px/1.2 "Courier New", Courier, monospace;
+  letter-spacing: 0.08em;
+  color: #5a3524;
+  border: 2px solid #8a5a3c;
+  border-radius: 50%;
+  transform: rotate(-6deg);
+}
+.ik-press-and-hold-secret__address { margin: 0 0 12px 12%; font-style: italic; font-size: 1.08em; line-height: 1.6; }
+.ik-press-and-hold-secret__note { margin: 0; font-size: 0.85em; color: #4a2e1c; border-top: 1px solid rgba(110, 70, 30, 0.35); padding-top: 8px; }
 .ik-press-and-hold-secret__salute { font-weight: bold; font-style: italic; }
 .ik-press-and-hold-secret__sign { text-align: right; font-style: italic; }
 .ik-press-and-hold-secret__secret { animation: ik-press-and-hold-secret-unfurl 0.9s ease-out; }

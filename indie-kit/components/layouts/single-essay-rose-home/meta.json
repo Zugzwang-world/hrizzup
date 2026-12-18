@@ -1,0 +1,34 @@
+{
+  "id": "layouts/single-essay-rose-home",
+  "name": "Single essay rose home",
+  "category": "layouts",
+  "pattern": "blog-single-column",
+  "summary": "A home page that is one short essay: heading, a drawn rose beside the text, and a closing line on a cream page.",
+  "tags": ["essay", "single column", "home", "rose", "writing", "blog"],
+  "aesthetics": ["stationery", "cottagecore", "minimal"],
+  "provenance": "observed",
+  "sources": [
+    {
+      "site": "sadgrl.online",
+      "url": "https://sadgrl.online/",
+      "note": "The home page is a single essay: a heading, a rose image and a closing line, with no sidebar or widgets."
+    }
+  ],
+  "tokens": {
+    "--ik-font": "essay font",
+    "--ik-heading-font": "heading font",
+    "--ik-bg": "page background",
+    "--ik-paper": "essay sheet colour",
+    "--ik-ink": "text colour",
+    "--ik-muted": "secondary text colour",
+    "--ik-accent": "heading, drop cap, link hover",
+    "--ik-rule": "borders and rules",
+    "--ik-measure": "reading width",
+    "--ik-sway-time": "rose sway loop"
+  },
+  "slots": ["masthead links", "title and byline", "rose drawing (inline SVG)", "essay paragraphs", "closing line", "footer line"],
+  "js": false,
+  "motion": "css",
+  "a11y": "One h1 on a readable measure; the rose has a text description; links are underlined with visible focus; the slow sway stops with reduced motion.",
+  "seen_on": []
+}

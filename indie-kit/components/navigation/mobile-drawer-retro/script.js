@@ -9,14 +9,14 @@
     const links = [...root.querySelectorAll('.ik-mobile-drawer-retro__link')];
     if (!toggle || !drawer) return;
 
-    const setOpen = (open, focusToggle) => {
+    const setOpen = (open, focusToggle, quiet) => {
       root.classList.toggle('ik-mobile-drawer-retro--open', open);
       toggle.setAttribute('aria-expanded', String(open));
       if (page) {
         if (open) page.setAttribute('inert', '');
         else page.removeAttribute('inert');
       }
-      if (open && links[0]) {
+      if (open && links[0] && !quiet) {
         const current = links.find((a) => a.getAttribute('aria-current') === 'page');
         (current || links[0]).focus({ preventScroll: true });
       } else if (focusToggle) {
@@ -27,6 +27,8 @@
     toggle.addEventListener('click', () => {
       setOpen(toggle.getAttribute('aria-expanded') !== 'true', false);
     });
+    // data-ik-open="true" starts with the drawer out (focus stays put), so a demo shows it straight away.
+    if (root.dataset.ikOpen === 'true') setOpen(true, false, true);
     if (scrim) scrim.addEventListener('click', () => setOpen(false, true));
 
     root.addEventListener('keydown', (e) => {

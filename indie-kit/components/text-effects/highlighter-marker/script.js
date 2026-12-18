@@ -34,7 +34,15 @@
     });
 
     // Tapping with the same pen removes a highlight; a different pen recolours it.
+    // Marks are inline spans with role="button" (a real <button> cannot wrap across lines),
+    // so Enter and Space are wired up here.
     marks.forEach((mark) => {
+      mark.addEventListener('keydown', (e) => {
+        if (e.key === 'Enter' || e.key === ' ') {
+          e.preventDefault();
+          mark.click();
+        }
+      });
       mark.addEventListener('click', () => {
         mark.style.setProperty('--ik-delay', '0s');
         const on = mark.getAttribute('aria-pressed') === 'true';

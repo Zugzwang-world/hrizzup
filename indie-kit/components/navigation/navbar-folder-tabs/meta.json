@@ -4,8 +4,18 @@
   "category": "navigation",
   "pattern": "navbar-folder-tabs",
   "summary": "Manila-folder tabs with the active tab joined to a ruled page, switching real content panels.",
-  "tags": ["tabs", "folder", "navbar", "panels", "stationery"],
-  "aesthetics": ["stationery", "cottagecore", "handmade"],
+  "tags": [
+    "tabs",
+    "folder",
+    "navbar",
+    "panels",
+    "stationery"
+  ],
+  "aesthetics": [
+    "stationery",
+    "cottagecore",
+    "handmade"
+  ],
   "provenance": "common-pattern",
   "sources": [],
   "tokens": {
@@ -17,9 +27,15 @@
     "--ik-ink": "body text colour",
     "--ik-note": "handwritten note colour",
     "--ik-focus": "focus ring colour",
-    "--ik-tab-speed": "tab rise transition time"
+    "--ik-tab-speed": "tab rise transition time",
+    "--ik-card": "packet card background"
   },
-  "slots": ["tab labels", "panel headings", "panel text"],
+  "slots": [
+    "tab labels",
+    "panel headings",
+    "panel text",
+    "packet card rows (dl)"
+  ],
   "js": true,
   "motion": "css",
   "a11y": "Tabs pattern with arrow, Home and End keys and a visible focus ring; reduced motion removes the tab transition.",

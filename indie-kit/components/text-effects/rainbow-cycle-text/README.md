@@ -5,7 +5,7 @@ Every letter walks through the rainbow, each a beat behind its neighbour so a co
 A headline that is split into letters by a tiny script. Each letter runs the same six-colour keyframe loop with a staggered delay. A button pauses the show.
 
 ## Seen on
-Common indie-web pattern.
+Common indie-web pattern; no single source.
 
 Our survey of popular Neocities sites saw versions of it on:
 

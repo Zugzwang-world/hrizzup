@@ -1,0 +1,49 @@
+{
+  "id": "decorations/best-viewed-badge-stack",
+  "name": "Best-viewed badge stack",
+  "category": "decorations",
+  "pattern": "badge-best-viewed",
+  "summary": "A line-break-separated stack of \"best viewed in\" badges: a notice, four 88x31 buttons, a stamp and a little mail icon.",
+  "tags": [
+    "badges",
+    "88x31",
+    "best viewed",
+    "stamp",
+    "notice",
+    "sidebar"
+  ],
+  "aesthetics": [
+    "web1",
+    "90s",
+    "handmade",
+    "scene"
+  ],
+  "provenance": "observed",
+  "sources": [
+    {
+      "site": "liedown1.neocities.org",
+      "url": "https://liedown1.neocities.org/",
+      "note": "A stack of small badge images (a notice, 88x31 buttons, a stamp and an icon) separated by line breaks."
+    }
+  ],
+  "tokens": {
+    "--ik-scale": "size multiplier for every badge (1 = true 88x31)",
+    "--ik-ink": "text colour",
+    "--ik-notice-bg": "notice background",
+    "--ik-notice-fg": "notice text",
+    "--ik-notice-edge": "notice dashed border",
+    "--ik-link": "mail link colour",
+    "--ik-bevel-hi": "button bevel highlight",
+    "--ik-bevel-lo": "button bevel shadow",
+    "--ik-font": "badge lettering"
+  },
+  "slots": [
+    "notice text",
+    "button lettering",
+    "stamp text",
+    "link targets"
+  ],
+  "js": false,
+  "motion": "css",
+  "a11y": "Every badge is a link with a text label; the mail icon bobs in two steps and stops with reduced motion."
+}

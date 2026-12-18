@@ -28,6 +28,7 @@ Our survey of popular Neocities sites saw versions of it on:
 | `--ik-wheel`, `--ik-wheel-ink` | wheel face and legends |
 | `--ik-center` | centre button |
 | `--ik-wheel-size` | wheel diameter |
+| `--ik-scale` | one design pixel: every size is a multiple of it, so one value grows or shrinks the whole player |
 
 Slots: menu names (`MAIN` in the script), `data-ik-tracks`, hint text, `TUNES` names.
 

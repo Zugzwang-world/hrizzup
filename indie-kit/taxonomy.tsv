@@ -525,3 +525,52 @@ themes|theme-cyber-vector|metal hearts and vector cyber shapes
 themes|theme-medieval-manuscript|illuminated manuscript
 themes|theme-witchy-occult|moons, herbs, tarot
 social|hit-counter-odometer|rolling-digit visitor counter (reference example, already built)
+motion|float-bob|gentle up-and-down floating loop for stickers, mascots and pictures
+motion|wobble-jelly|squash-and-stretch jelly wobble loop
+motion|sway-pendulum|hanging sign swaying from a pin with pendulum easing
+motion|spin-set|continuous rotation set: slow, fast, stepped, reverse
+motion|pulse-set|scale pulse set: heartbeat, breathing, ping ring
+motion|blink-steps-set|hard stepped blinking set at safe rates (under three a second)
+motion|hue-cycle|hue-rotate colour cycling for borders, text and pictures
+motion|shimmer-sweep|diagonal shine sweeping across badges and buttons
+motion|flicker-neon|irregular neon or candle flicker for glows and signs
+motion|bounce-squash-loop|bouncing with squash at the floor, for logos and dots
+motion|orbit-around|small items orbiting a centre element
+motion|sprite-steps-walk|frame-by-frame sprite animation with steps(), drawn in CSS
+motion|fade-rise-in|fade and rise entrance
+motion|pop-spring-in|overshoot spring pop entrance
+motion|slide-in-directions|slide in from each edge, a set of four
+motion|drop-and-settle|fall from above and bounce to rest
+motion|flip-unfold-in|3D flip and unfold entrances on both axes
+motion|clip-steps-reveal|stepped clip-path reveal for lines, boxes and pictures
+motion|pixel-dissolve|blocky pixel dissolve entrance and exit
+motion|curtain-iris-wipe|curtain and iris wipes that reveal content
+motion|zoom-blur-in|zoom in from far away with a blur that settles
+motion|stamp-slam-in|rubber-stamp slam with a slight turn and ink bounce
+motion|stagger-cascade|list items cascading in one after another
+motion|exit-poof-set|exit set: shrink away, puff of dust, fly off
+motion|hover-lift-shadow|lift on hover with a growing hard shadow
+motion|hover-tilt-3d|perspective tilt on hover, pure CSS variants
+motion|hover-jiggle|quick jiggle and turn on hover
+motion|hover-glow-bloom|glow bloom and colour shift on hover
+motion|press-squish|press-down squish and springy release
+motion|hover-border-draw|a border that draws itself around a box on hover
+motion|attention-seekers-set|shake, nod, tada and wobble attention seekers
+motion|bell-ring-notify|bell swing with a notification dot
+motion|hover-pop-out-layers|layered card whose foreground lifts away on hover
+motion|rubber-band|rubber-band stretch and snap
+motion|marching-ants-selection|marching dashed selection outline
+motion|kenburns-zoom-pan|slow zoom and pan of a picture inside a frame
+motion|page-transition-set|page-to-page transition set between two sample pages: fade, wipe, pixel
+motion|drift-parallax-auto|layers drifting at different speeds with no pointer input
+motion|path-follow|an item travelling along a drawn path
+motion|morph-blob|a shape slowly morphing between blobby outlines
+motion|line-art-draw-on|line drawing that draws itself stroke by stroke
+motion|swing-door-hinge|hinged door or flap swinging open and shut in 3D
+motion|conveyor-steps|a belt moving items along in discrete steps
+motion|impact-shake|short impact shake for game-like moments, opt-in
+motion|sparkle-burst-trigger|one-shot sparkle burst around an element when triggered
+motion|afterimage-trail|ghost after-images trailing a moving item
+motion|easing-tokens-showcase|the kit's easing curves side by side as racing dots, with copyable tokens
+motion|glitch-jump-cuts|stepped jump-cut glitch for any box or picture
+templates|home-page-template|a complete home page that combines many patterns, put together the way a featured site is

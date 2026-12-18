@@ -14,7 +14,7 @@
     "--ik-rim": "outline and drop edge",
     "--ik-glow": "soft shadow colour",
     "--ik-text": "label colour",
-    "--ik-text-shadow": "label shadow",
+    "--ik-text-shadow": "label outline shadow",
     "--ik-font": "label font",
     "--ik-size": "label size",
     "--ik-speed": "press and hover speed"

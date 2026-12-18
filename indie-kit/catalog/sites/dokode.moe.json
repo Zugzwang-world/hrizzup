@@ -1,0 +1,33 @@
+{
+  "site": "dokode.moe",
+  "url": "https://dokode.moe",
+  "title": "dokode.moe",
+  "fetched": [
+    "https://dokode.moe/"
+  ],
+  "summary": "Only intro text captured: a site declaring autoplay audio, iframes, JavaScript, no ads, desktop-width build, best in Firefox.",
+  "aesthetics": [
+    "web1.0-nostalgia"
+  ],
+  "palette": [],
+  "fonts": [],
+  "layout": "Not visible; short prose block.",
+  "elements": [
+    {
+      "pattern": "badge-best-viewed",
+      "category": "decorations",
+      "where": "https://dokode.moe/",
+      "desc": "Technical notice listing autoplay audio, iframes, JavaScript, no ads, min 900px width, Firefox recommended, not for young children.",
+      "standout": true
+    },
+    {
+      "pattern": "splash-enter-page",
+      "category": "layouts",
+      "where": "https://dokode.moe/",
+      "desc": "Playful welcome line and compatibility notices as an entrance page.",
+      "standout": false
+    }
+  ],
+  "third_party": [],
+  "notable": "Entry page honestly states its tech and requirements like an old best-viewed-in notice."
+}

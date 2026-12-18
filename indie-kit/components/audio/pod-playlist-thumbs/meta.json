@@ -4,7 +4,7 @@
   "category": "audio",
   "pattern": "player-clickwheel",
   "summary": "A black-and-silver pocket player with an LCD and button wheel beside a twenty-song playlist box with thumbnails, Listen buttons and watch links.",
-  "tags": ["player", "playlist", "ipod", "thumbnails", "music", "tracklist", "webaudio"],
+  "tags": ["player", "playlist", "pocket-player", "thumbnails", "music", "tracklist", "webaudio"],
   "aesthetics": ["2000s", "glossy", "y2k"],
   "provenance": "observed",
   "sources": [

@@ -66,5 +66,5 @@
 .ik-theme-geocities-chaos__badges li:nth-child(4) .ik-theme-geocities-chaos__badge{background:#ffe500}
 .ik-theme-geocities-chaos__count{background:#000;color:#ff3b3b;padding:8px 4px;border:4px inset #888;font-size:28px;letter-spacing:.2em}
 .ik-theme-geocities-chaos__footer{margin:0 12px 10px;padding:4px 8px;background:#000;color:#ffe500;border:4px ridge #34ff3c;font-weight:700;font-size:11px}
-.ik-theme-geocities-chaos__footer::before{content:"▲ UNDER CONSTRUCTION ▲";display:block;margin:-4px -4px 6px;padding:2px;background:repeating-linear-gradient(-45deg,#ffe500 0 12px,#000 12px 24px);color:#000;font-family:var(--ik-heading-font);letter-spacing:.1em;text-shadow:0 0 0 #fff,-1px -1px 0 #ffe500,1px 1px 0 #ffe500,1px -1px 0 #ffe500,-1px 1px 0 #ffe500}
+.ik-theme-geocities-chaos__footer::before{content:"▲ UNDER CONSTRUCTION ▲";display:block;margin:-4px -4px 6px;padding:2px;background:linear-gradient(90deg,transparent 0 calc(50% - 8.5em),#ffe500 calc(50% - 8.5em) calc(50% + 8.5em),transparent 0),repeating-linear-gradient(-45deg,#ffe500 0 12px,#000 12px 24px);color:#000;font-family:var(--ik-heading-font);letter-spacing:.1em;text-shadow:0 0 0 #fff,-1px -1px 0 #ffe500,1px 1px 0 #ffe500,1px -1px 0 #ffe500,-1px 1px 0 #ffe500}
 @media (prefers-reduced-motion:reduce){.ik-theme-geocities-chaos__deco--b,.ik-theme-geocities-chaos__banner::after{animation:none}}

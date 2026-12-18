@@ -26,6 +26,7 @@ Common indie-web pattern; no single source.
 | `--ik-note` | handwritten note colour |
 | `--ik-focus` | focus ring |
 | `--ik-tab-speed` | tab rise speed |
+| `--ik-card` | packet card background |
 
 Slots: tab labels, panel headings and text. Keep each tab's `aria-controls` matched to its panel `id`.
 

@@ -1,0 +1,33 @@
+{
+  "site": "nuthead.neocities.org",
+  "url": "https://nuthead.neocities.org",
+  "title": "nuthead.hideout",
+  "fetched": [
+    "https://nuthead.neocities.org/"
+  ],
+  "summary": "Minimal entrance page: one jittering gif, a tiny label and Enter link.",
+  "aesthetics": [
+    "minimal"
+  ],
+  "palette": [],
+  "fonts": [],
+  "layout": "Single-cell table with centred content.",
+  "elements": [
+    {
+      "pattern": "splash-enter-page",
+      "category": "layouts",
+      "where": "https://nuthead.neocities.org/",
+      "desc": "Small animated gif that is also a link, label under it, text link Enter to home page.",
+      "standout": true
+    },
+    {
+      "pattern": "table-era-grid",
+      "category": "layouts",
+      "where": "https://nuthead.neocities.org/",
+      "desc": "Page built as a one-cell table centring everything.",
+      "standout": false
+    }
+  ],
+  "third_party": [],
+  "notable": "Whole entrance is one jittering gif and an Enter link."
+}

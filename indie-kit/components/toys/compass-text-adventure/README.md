@@ -10,7 +10,7 @@ A seven-scene adventure about relighting a lighthouse. Each scene is a small pic
 ## Anatomy
 - `.ik-compass-text-adventure` - root
 - `__bar` with `__title` and `__reset`
-- `__scene` with `__orb`, `__props`, `__ground` - the picture
+- `__scene` with `__orb`, `__props` (emoji drawn as flat silhouettes), `__ground` (dithered) - the picture; `__scene--dark` flips the silhouettes pale
 - `__text` with `__place`, `__desc`, `__msg`, `__exits` - the story and its links
 - `__side` with `__compass` (`__dir` buttons) and `__bag`
 
@@ -24,7 +24,7 @@ A seven-scene adventure about relighting a lighthouse. Each scene is a small pic
 | `--ik-font`, `--ik-mono` | fonts |
 | `--ik-fade` | scene fade |
 
-To write your own story, edit the `SCENES` object: name, colours, a few emoji for props, description, optional item, and exits (`direction: [scene, link text]`).
+To write your own story, edit the `SCENES` object: name, colours, a few emoji for props (shown as ink silhouettes; add `dark: true` on a dark sky to draw them pale), description, optional item, and exits (`direction: [scene, link text]`).
 
 ## Behaviour
 Clicking a link or compass button moves to another scene; arrow keys walk too. Items are picked up through links. The locked door needs the key; the beacon needs all three tools. Nothing is stored; "start over" resets.

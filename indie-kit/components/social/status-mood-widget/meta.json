@@ -4,8 +4,19 @@
   "category": "social",
   "pattern": "status-mood-widget",
   "summary": "A retro desktop window showing your mood emoji, status text, how long ago you set it, and a live clock.",
-  "tags": ["status", "mood", "emoji", "away-message", "clock", "profile"],
-  "aesthetics": ["os-retro", "90s", "web1"],
+  "tags": [
+    "status",
+    "mood",
+    "emoji",
+    "away-message",
+    "clock",
+    "profile"
+  ],
+  "aesthetics": [
+    "os-retro",
+    "90s",
+    "web1"
+  ],
   "provenance": "common-pattern",
   "sources": [],
   "tokens": {
@@ -19,12 +30,14 @@
     "--ik-title-text": "title bar text",
     "--ik-screen": "status display background",
     "--ik-text": "text colour",
-    "--ik-pop": "emoji pop animation time"
+    "--ik-pop": "emoji pop animation time",
+    "--ik-size": "base text size the window scales from"
   },
   "slots": [
     "window title",
     "starting mood, emoji and status text",
-    "mood choices (radio inputs with data-e emoji)"
+    "mood choices (radio inputs with data-e emoji)",
+    "earlier statuses (history list items)"
   ],
   "js": true,
   "motion": "css",

@@ -1,0 +1,26 @@
+{
+  "id": "audio/listening-diary-log",
+  "name": "Listening diary log",
+  "category": "audio",
+  "pattern": "daily-listening-log",
+  "summary": "A plain-text, newest-first diary of what you listened to each day, with italics for favourites and a find-as-you-type box.",
+  "tags": ["listening", "diary", "log", "plain-text", "search", "scrobble"],
+  "aesthetics": ["web1", "minimal", "zine"],
+  "provenance": "observed",
+  "sources": [{"site": "winter537.org", "url": "https://winter537.org/scromble.html", "note": "A bare text page of bold date lines, each followed by artist - track pairs, italics for special songs, a legend and a pipe-separated nav."}],
+  "tokens": {
+    "--ik-paper": "page background",
+    "--ik-ink": "text colour",
+    "--ik-link": "link colour",
+    "--ik-visited": "visited link colour",
+    "--ik-mark": "search highlight colour",
+    "--ik-rule": "border and divider colour",
+    "--ik-muted": "legend and footer text",
+    "--ik-font": "font stack",
+    "--ik-size": "base text size"
+  },
+  "slots": ["page title", "nav links", "legend sentence", "day headings", "artist - track lines", "footer note"],
+  "js": true,
+  "motion": "none",
+  "a11y": "Plain headings and lists; the finder is a labelled search input whose result count is announced politely; Escape clears it; nothing animates."
+}

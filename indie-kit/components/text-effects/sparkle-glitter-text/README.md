@@ -5,7 +5,7 @@ Glitter-filled script lettering with four-point stars that pop in and out across
 A headline filled with a pink and ice-blue gradient peppered with tiny glints. A small script drops short-lived star shapes at random spots over the words, where they grow, turn and vanish.
 
 ## Seen on
-Common indie-web pattern.
+Common indie-web pattern; no single source.
 
 ## Anatomy
 - `.ik-sparkle-glitter-text` - root, tokens, `data-ik-rate`, `data-ik-max`

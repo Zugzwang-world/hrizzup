@@ -1,0 +1,41 @@
+{
+  "site": "blinkie-net.neocities.org",
+  "url": "https://blinkie-net.neocities.org",
+  "title": "blinkie-net",
+  "fetched": [
+    "https://blinkie-net.neocities.org/"
+  ],
+  "summary": "Fan splash page for a blinkie collection with content warning and a click-to-enter gif.",
+  "aesthetics": [
+    "fandom",
+    "splash"
+  ],
+  "palette": [],
+  "fonts": [],
+  "layout": "Single column: two character images, heading, notice, enter prompt, two badges.",
+  "elements": [
+    {
+      "pattern": "splash-enter-page",
+      "category": "layouts",
+      "where": "https://blinkie-net.neocities.org/",
+      "desc": "Warning about bright colours, flashing, profanity, desktop-best; all-caps prompt to click a character gif to enter.",
+      "standout": true
+    },
+    {
+      "pattern": "blinkies-150x20-set",
+      "category": "decorations",
+      "where": "https://blinkie-net.neocities.org/",
+      "desc": "Animated character gif doubling as the enter link.",
+      "standout": false
+    },
+    {
+      "pattern": "adoptables-grid",
+      "category": "social",
+      "where": "https://blinkie-net.neocities.org/",
+      "desc": "Animated censor-bar badge linking to an adoption page.",
+      "standout": false
+    }
+  ],
+  "third_party": [],
+  "notable": "Entry gate that is itself an animated character blinkie."
+}

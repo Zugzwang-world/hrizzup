@@ -1,0 +1,51 @@
+/* Demo backdrop: a vapor dusk with a perspective grid floor. */
+.ik-demo { margin: 0; }
+.ik-demo__stage {
+  min-height: 100vh; box-sizing: border-box; display: grid; place-items: center; padding: 16px;
+  background:
+    linear-gradient(rgba(255,113,206,.5) 2px, transparent 2px) 0 100% / 48px 48px,
+    linear-gradient(90deg, rgba(1,205,254,.4) 2px, transparent 2px) 0 100% / 48px 48px,
+    linear-gradient(#1b0a3c 0%, #4b1b78 55%, #ff71ce 100%);
+}
+
+.ik-fullwidth-wave-title {
+  --ik-font: "Trebuchet MS", "MS Gothic", sans-serif;
+  --ik-title-a: #fffb96;
+  --ik-title-b: #ff71ce;
+  --ik-wave: #01cdfe;
+  --ik-sun-a: #ffe66d;
+  --ik-sun-b: #ff4fa3;
+  --ik-ink: #f6e8ff;
+  --ik-panel: rgba(22, 6, 48, .72);
+  --ik-line: #b967ff;
+  --ik-wave-time: 3s;
+  position: relative; overflow: hidden; box-sizing: border-box;
+  width: min(100%, 780px); padding: clamp(16px, 4vw, 40px) clamp(8px, 2vw, 24px) clamp(14px, 3vw, 26px);
+  font-family: var(--ik-font); color: var(--ik-ink); text-align: center;
+  background: var(--ik-panel); border: 3px double var(--ik-line); box-shadow: 8px 8px 0 #0a0220;
+}
+.ik-fullwidth-wave-title__sun {
+  position: absolute; left: 50%; top: -90px; width: 240px; height: 240px; margin-left: -120px; border-radius: 50%;
+  background: linear-gradient(var(--ik-sun-a), var(--ik-sun-b));
+  -webkit-mask: repeating-linear-gradient(#000 0 14px, transparent 14px 18px); mask: repeating-linear-gradient(#000 0 14px, transparent 14px 18px);
+  opacity: .55;
+}
+.ik-fullwidth-wave-title__title {
+  position: relative; margin: 6px 0; font-size: clamp(22px, 6.6vw, 56px); line-height: 1.25; font-weight: bold; letter-spacing: 0;
+  overflow-wrap: anywhere; word-break: break-all;
+  background: linear-gradient(var(--ik-title-a), var(--ik-title-b)); -webkit-background-clip: text; background-clip: text; color: transparent;
+  filter: drop-shadow(3px 3px 0 #0a0220);
+}
+.ik-fullwidth-wave-title__wave { position: relative; margin: 0; overflow: hidden; white-space: nowrap; font-size: clamp(20px, 4vw, 30px); line-height: 1.1; color: var(--ik-wave); }
+.ik-fullwidth-wave-title__wave span { display: inline-block; animation: ik-fullwidth-wave-title-drift var(--ik-wave-time) linear infinite; }
+.ik-fullwidth-wave-title__wave--low { color: var(--ik-title-b); }
+.ik-fullwidth-wave-title__wave--low span { animation-direction: reverse; }
+.ik-fullwidth-wave-title__tag { position: relative; margin: 14px 0 18px; font-size: clamp(13px, 2.6vw, 20px); color: var(--ik-ink); word-break: break-all; }
+.ik-fullwidth-wave-title__form { position: relative; display: flex; flex-wrap: wrap; align-items: center; justify-content: center; gap: 8px 10px; padding-top: 14px; border-top: 2px dashed var(--ik-line); font-size: 14px; }
+.ik-fullwidth-wave-title__input { font: inherit; padding: 8px 10px; min-width: 0; flex: 1 1 200px; max-width: 280px; color: #1b0a3c; background: #f6e8ff; border: 2px inset var(--ik-line); }
+.ik-fullwidth-wave-title__frames { display: inline-flex; flex-wrap: wrap; gap: 6px; justify-content: center; }
+.ik-fullwidth-wave-title__frame { font: bold 15px var(--ik-font); padding: 7px 10px; cursor: pointer; color: var(--ik-ink); background: #2b0f5c; border: 2px outset var(--ik-line); }
+.ik-fullwidth-wave-title__frame[aria-pressed="true"] { background: var(--ik-wave); color: #0a0220; border-style: inset; }
+.ik-fullwidth-wave-title :is(input, button):focus-visible { outline: 3px solid var(--ik-title-a); outline-offset: 2px; }
+@keyframes ik-fullwidth-wave-title-drift { from { transform: translateX(0); } to { transform: translateX(-1em); } }
+@media (prefers-reduced-motion: reduce) { .ik-fullwidth-wave-title__wave span { animation: none; } }

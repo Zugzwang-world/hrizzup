@@ -43,15 +43,18 @@
 
     function render() {
       wordEl.textContent = '';
-      for (const ch of word) {
-        const s = document.createElement('span');
-        if (ch === ' ') { s.className = 'ik-hangman__slot ik-hangman__slot--gap'; }
-        else {
+      // One unbreakable chunk per word, so a long word never splits across lines.
+      for (const part of word.split(' ')) {
+        const chunk = document.createElement('span');
+        chunk.className = 'ik-hangman__chunk';
+        for (const ch of part) {
+          const s = document.createElement('span');
           const show = guessed.has(ch) || (over && wrong >= MAX);
           s.className = 'ik-hangman__slot' + (show && !guessed.has(ch) ? ' ik-hangman__slot--missed' : '');
           s.textContent = show ? ch : '';
+          chunk.appendChild(s);
         }
-        wordEl.appendChild(s);
+        wordEl.appendChild(chunk);
       }
       parts.forEach((p, i) => p.classList.toggle('is-shown', i < wrong));
       leftEl.textContent = MAX - wrong;

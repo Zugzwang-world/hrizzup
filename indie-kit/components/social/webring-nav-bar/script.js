@@ -11,10 +11,26 @@
     if (sites.length < 2 || !siteEl) return;
     let here = Math.min(sites.length - 1, Math.max(0, parseInt(root.dataset.ikStart, 10) || 0));
 
+    // The track: one stop per member, the current one lit.
+    const track = root.querySelector('.' + P + '__track');
+    const stops = track ? sites.map((name) => {
+      const li = document.createElement('li');
+      li.className = P + '__stop';
+      li.textContent = name;
+      track.appendChild(li);
+      return li;
+    }) : [];
+    const mark = () => stops.forEach((li, i) => {
+      li.classList.toggle(P + '__stop--here', i === here);
+      if (i === here) li.setAttribute('aria-current', 'true'); else li.removeAttribute('aria-current');
+    });
+    mark();
+
     const show = (msg) => {
       siteEl.textContent = sites[here];
       if (posEl) posEl.textContent = '(' + (here + 1) + ' of ' + sites.length + ')';
       if (status) status.textContent = msg;
+      mark();
       if (!calm.matches) {
         root.classList.remove(P + '--hop');
         void root.offsetWidth; // restart the hop

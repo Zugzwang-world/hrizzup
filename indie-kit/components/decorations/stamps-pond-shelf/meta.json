@@ -1,0 +1,28 @@
+{
+  "id": "decorations/stamps-pond-shelf",
+  "name": "Pond shelf stamps (99x56)",
+  "category": "decorations",
+  "pattern": "stamps-99x56-set",
+  "summary": "Eight perforated 99x56 fan stamps of frogs, newts and other damp creatures, drawn as inline SVG, that wiggle on hover.",
+  "tags": ["stamps", "frogs", "creatures", "fan", "perforated", "buttons", "animals"],
+  "aesthetics": ["kawaii", "handmade", "nature", "stationery"],
+  "provenance": "observed",
+  "sources": [
+    { "site": "starry-knight.neocities.org", "url": "https://starry-knight.neocities.org/", "note": "A collection of small stamps and buttons shown in a section for plant pets, with frog and creature fan graphics." }
+  ],
+  "tokens": {
+    "--ik-paper": "stamp paper colour",
+    "--ik-hole": "colour of the perforation holes (match the page behind)",
+    "--ik-hole-size": "spacing of the perforation",
+    "--ik-width": "stamp width (height follows the 99:56 ratio)",
+    "--ik-shadow": "drop shadow colour",
+    "--ik-tilt": "resting tilt",
+    "--ik-wiggle-time": "length of the hover wiggle",
+    "--ik-focus": "keyboard focus outline"
+  },
+  "slots": ["each stamp's artwork and label", "link targets"],
+  "js": false,
+  "motion": "css",
+  "a11y": "Each stamp is a link with an aria-label; art is hidden from screen readers; the wiggle is removed for reduced motion.",
+  "seen_on": []
+}

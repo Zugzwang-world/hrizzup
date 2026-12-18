@@ -1,0 +1,29 @@
+{
+  "id": "social/site-views-ledger",
+  "name": "Site views ledger",
+  "category": "social",
+  "pattern": "visitor-stats-box",
+  "summary": "A brass-plated Site Views ledger with a counting-up total, a week of clickable bars and a button that hides the numbers.",
+  "tags": ["stats", "visitors", "views", "counter", "chart", "ledger"],
+  "aesthetics": ["stationery", "handmade", "web1"],
+  "provenance": "observed",
+  "sources": [
+    { "site": "hellokittyminigun.neocities.org", "url": "https://hellokittyminigun.neocities.org/", "note": "A 'Site Views' label for a counter appeared with no value visible in the capture." }
+  ],
+  "tokens": {
+    "--ik-plate": "brass header colour",
+    "--ik-plate-text": "header text and outline colour",
+    "--ik-paper": "ledger paper colour",
+    "--ik-ink": "text colour",
+    "--ik-rule": "ruled line colour",
+    "--ik-bar": "chart bar colour",
+    "--ik-bar-hi": "highlighted bar colour",
+    "--ik-font": "body font",
+    "--ik-display": "label font",
+    "--ik-grow": "bar growth time"
+  },
+  "slots": ["label text", "starting total (data-ik-total)", "seven daily counts (data-ik-days)", "footer note"],
+  "js": true,
+  "motion": "js",
+  "a11y": "Total is read once as text, bars are labelled buttons with aria-pressed, readout is a live region; reduced motion shows final values immediately."
+}

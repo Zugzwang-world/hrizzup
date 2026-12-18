@@ -1,0 +1,67 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Stamp strip shrine - indie-kit</title>
+<link rel="stylesheet" href="style.css">
+</head>
+<body class="ik-demo">
+<main class="ik-demo__stage">
+<!-- ik:start -->
+<div class="ik-stamp-strip-shrine">
+  <header class="ik-stamp-strip-shrine__top">
+    <a class="ik-stamp-strip-shrine__logo" href="#" aria-label="Shrine home">
+      <span class="ik-stamp-strip-shrine__moon" aria-hidden="true"></span>
+      <span class="ik-stamp-strip-shrine__logotext">Shrine of the<br><b>Patient Moon</b></span>
+    </a>
+    <ul class="ik-stamp-strip-shrine__stamps" aria-label="Badges and stamps">
+      <li class="ik-stamp-strip-shrine__stamp ik-stamp-strip-shrine__stamp--a">moon<br>fan</li>
+      <li class="ik-stamp-strip-shrine__stamp ik-stamp-strip-shrine__stamp--b">no<br>sleep</li>
+      <li class="ik-stamp-strip-shrine__stamp ik-stamp-strip-shrine__stamp--c">tide<br>club</li>
+      <li class="ik-stamp-strip-shrine__stamp ik-stamp-strip-shrine__stamp--d">owl<br>post</li>
+      <li class="ik-stamp-strip-shrine__stamp ik-stamp-strip-shrine__stamp--e">night<br>shift</li>
+      <li class="ik-stamp-strip-shrine__stamp ik-stamp-strip-shrine__stamp--f">craters<br>rule</li>
+      <li class="ik-stamp-strip-shrine__stamp ik-stamp-strip-shrine__stamp--a">wolf<br>howl</li>
+      <li class="ik-stamp-strip-shrine__stamp ik-stamp-strip-shrine__stamp--c">dream<br>log</li>
+      <li class="ik-stamp-strip-shrine__stamp ik-stamp-strip-shrine__stamp--e">half<br>moon</li>
+      <li class="ik-stamp-strip-shrine__stamp ik-stamp-strip-shrine__stamp--b">cat<br>hours</li>
+      <li class="ik-stamp-strip-shrine__stamp ik-stamp-strip-shrine__stamp--d">wax<br>wane</li>
+    </ul>
+  </header>
+  <nav class="ik-stamp-strip-shrine__nav" aria-label="Shrine">
+    <a class="ik-stamp-strip-shrine__navlink" href="#" aria-current="page">shrine</a>
+    <a class="ik-stamp-strip-shrine__navlink" href="#">phases</a>
+    <a class="ik-stamp-strip-shrine__navlink" href="#">offerings</a>
+    <a class="ik-stamp-strip-shrine__navlink" href="#">links</a>
+    <a class="ik-stamp-strip-shrine__navlink" href="#">guestbook</a>
+  </nav>
+  <div class="ik-stamp-strip-shrine__body">
+    <article class="ik-stamp-strip-shrine__main">
+      <h1>Why the moon, though?</h1>
+      <p>Because it shows up every night whether anyone is watching or not. This little shrine collects my moon notes: the phases I managed to photograph, the tide charts I pretend to understand, and one very good poem about a crater.</p>
+      <h2>Tonight's phase</h2>
+      <p class="ik-stamp-strip-shrine__phase"><span aria-hidden="true" class="ik-stamp-strip-shrine__orb"></span> waxing gibbous, roughly. Offerings welcome: biscuits, cold tea, kind words.</p>
+    </article>
+    <aside class="ik-stamp-strip-shrine__book" aria-label="Guestbook">
+      <h2>Guestbook</h2>
+      <form class="ik-stamp-strip-shrine__form">
+        <label class="ik-stamp-strip-shrine__label" for="ik-sss-name">Your name</label>
+        <input class="ik-stamp-strip-shrine__input" id="ik-sss-name" type="text" maxlength="24" required>
+        <label class="ik-stamp-strip-shrine__label" for="ik-sss-msg">A kind word</label>
+        <input class="ik-stamp-strip-shrine__input" id="ik-sss-msg" type="text" maxlength="80" required>
+        <button class="ik-stamp-strip-shrine__sign" type="submit">sign it</button>
+      </form>
+      <ul class="ik-stamp-strip-shrine__entries" aria-live="polite">
+        <li><b>pip</b>: found you at 3am, as one does</li>
+        <li><b>marguerite</b>: the crater poem got me.</li>
+        <li><b>t.</b>: more tides please</li>
+      </ul>
+    </aside>
+  </div>
+</div>
+<!-- ik:end -->
+</main>
+<script src="script.js"></script>
+</body>
+</html>

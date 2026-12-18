@@ -3,9 +3,20 @@
   "name": "Visitor stats box",
   "category": "social",
   "pattern": "visitor-stats-box",
-  "summary": "A glossy Y2K stats panel with visitors online now, total visits, today, record and the date the site opened.",
-  "tags": ["stats", "visitors", "online", "counter", "sidebar", "since"],
-  "aesthetics": ["y2k", "glossy", "2000s"],
+  "summary": "A glossy Y2K stats panel: visitors online now, total, today, record, open-since date and a seven-day bar chart.",
+  "tags": [
+    "stats",
+    "visitors",
+    "online",
+    "counter",
+    "sidebar",
+    "since"
+  ],
+  "aesthetics": [
+    "y2k",
+    "glossy",
+    "2000s"
+  ],
   "provenance": "common-pattern",
   "sources": [],
   "tokens": {
@@ -19,13 +30,16 @@
     "--ik-hot": "online-now label colour",
     "--ik-num-bg": "number window background",
     "--ik-num-text": "number colour",
-    "--ik-border": "outline colour"
+    "--ik-border": "outline colour",
+    "--ik-size": "base text size (everything scales from it)",
+    "--ik-bar": "weekly bar colour"
   },
   "slots": [
     "title",
     "total (data-ik-total)",
     "online now (data-ik-online)",
     "open since (data-ik-since, YYYY-MM-DD)",
+    "weekly visits (data-ik-week, seven comma-separated numbers)",
     "footnote"
   ],
   "js": true,

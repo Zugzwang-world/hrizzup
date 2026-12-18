@@ -38,6 +38,9 @@
       btn.classList.add('is-launching');
       go();
     });
+    // Optional starting scroll offset (handy for demos and screenshots that should show the rocket).
+    const start = parseInt(root.dataset.ikStart, 10);
+    if (start > 0 && !useWindow) root.scrollTop = start;
     update();
   });
 })();

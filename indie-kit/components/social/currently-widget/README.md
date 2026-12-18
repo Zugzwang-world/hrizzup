@@ -1,8 +1,8 @@
 # Currently widget
-A cottagecore card listing what you are reading, watching, playing and listening to, editable with a tap.
+A cottagecore card listing what you are reading, watching, playing, hearing, eating, making and feeling, each editable with a tap.
 
 ## What it is
-The "currently..." list from about pages and sidebars: four lines, each with an icon, a label and your present obsession. Written in italic serif on a pressed-paper card.
+The "currently..." list from about pages and sidebars: seven lines, each with an icon, a label and your present obsession. Written in italic serif on a pressed-paper card.
 
 ## Seen on
 Common indie-web pattern.
@@ -31,6 +31,7 @@ Our survey of popular Neocities sites saw versions of it on:
 | `--ik-leaf`, `--ik-petal` | title/frame and label colours |
 | `--ik-edge` | border and dividers |
 | `--ik-hover` | hover highlight |
+| `--ik-size` | base text size; every other size is in em, so this scales the card |
 
 Slots: title, each row's key, icon, label and starting text, footer. Add a row by copying an `<li>` with a new `data-ik-key`.
 

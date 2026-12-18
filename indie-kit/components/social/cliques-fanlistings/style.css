@@ -1,4 +1,4 @@
-/* Demo backdrop: pastel gingham, like a kawaii fansite wallpaper. */
+/* Demo backdrop: lilac wallpaper with tiny sparkles, like a kawaii fansite. */
 .ik-demo { margin: 0; }
 .ik-demo__stage {
   min-height: 100vh;
@@ -6,10 +6,13 @@
   place-items: center;
   padding: 16px;
   box-sizing: border-box;
-  background-color: #fff0f6;
+  background-color: #e6dcff;
   background-image:
-    repeating-linear-gradient(0deg, rgba(255, 170, 200, 0.35) 0 16px, transparent 16px 32px),
-    repeating-linear-gradient(90deg, rgba(255, 170, 200, 0.35) 0 16px, transparent 16px 32px);
+    radial-gradient(circle at 12px 12px, #fff 0 2px, transparent 2.5px),
+    radial-gradient(circle at 36px 36px, #f7a8cf 0 3px, transparent 3.5px),
+    linear-gradient(45deg, transparent 46%, rgba(255, 255, 255, 0.55) 46% 54%, transparent 54%),
+    linear-gradient(-45deg, transparent 46%, rgba(255, 255, 255, 0.55) 46% 54%, transparent 54%);
+  background-size: 48px 48px, 48px 48px, 48px 48px, 48px 48px;
 }
 
 .ik-cliques-fanlistings {
@@ -24,6 +27,8 @@
   --ik-sky: #bfe3ff;
   --ik-peach: #ffd2b0;
   --ik-flip-time: 0.5s;
+  --ik-title: #b8306f;
+  --ik-focus: #6a2fa8;
   font-family: var(--ik-font);
   color: var(--ik-ink);
   width: min(100%, 780px);
@@ -35,8 +40,8 @@
   box-shadow: 0 0 0 7px var(--ik-line);
   text-align: center;
 }
-.ik-cliques-fanlistings__title { margin: 0; font-size: clamp(20px, 5vw, 28px); color: #c2417f; letter-spacing: 0.03em; }
-.ik-cliques-fanlistings__sub { margin: 4px 0 10px; font-size: 13px; }
+.ik-cliques-fanlistings__title { margin: 0; font-size: clamp(20px, 5vw, 28px); color: var(--ik-title); letter-spacing: 0.03em; text-shadow: 2px 2px 0 var(--ik-pink); }
+.ik-cliques-fanlistings__sub { margin: 4px 0 10px; font-size: 14px; }
 .ik-cliques-fanlistings__chips { display: flex; flex-wrap: wrap; gap: 6px; justify-content: center; margin-bottom: 12px; }
 .ik-cliques-fanlistings__chip {
   font: bold 12px var(--ik-font);
@@ -49,7 +54,7 @@
 }
 .ik-cliques-fanlistings__chip.is-on { background: var(--ik-line); color: #3a0f27; }
 .ik-cliques-fanlistings__chip:focus-visible,
-.ik-cliques-fanlistings__badge:focus-visible { outline: 3px solid #7a3fb8; outline-offset: 2px; }
+.ik-cliques-fanlistings__badge:focus-visible { outline: 3px solid var(--ik-focus); outline-offset: 2px; }
 .ik-cliques-fanlistings__grid {
   list-style: none;
   margin: 0;
@@ -63,7 +68,7 @@
   position: relative;
   display: block;
   width: 100%;
-  height: 92px;
+  height: 112px;
   padding: 0;
   font: inherit;
   color: var(--ik-ink);
@@ -82,27 +87,30 @@
   gap: 2px;
   padding: 4px 6px;
   box-sizing: border-box;
-  font-size: 12px;
+  font-size: 14px;
   font-weight: bold;
   line-height: 1.2;
   background: var(--ik-badge, var(--ik-pink));
   border: 2px solid var(--ik-line);
   border-radius: 10px;
   box-shadow: inset 0 0 0 3px rgba(255, 255, 255, 0.7), 3px 3px 0 rgba(150, 60, 110, 0.35);
+  outline: 2px dashed rgba(90, 45, 74, 0.35);
+  outline-offset: -9px;
   backface-visibility: hidden;
   transition: transform var(--ik-flip-time) ease;
 }
-.ik-cliques-fanlistings__face--back { transform: rotateY(180deg); background: #fff; font-size: 13px; }
+.ik-cliques-fanlistings__face--back { transform: rotateY(180deg); background: #fff; font-size: 14px; font-family: "Courier New", Courier, monospace; }
 .ik-cliques-fanlistings__badge[aria-pressed="true"] .ik-cliques-fanlistings__face--front { transform: rotateY(-180deg); }
 .ik-cliques-fanlistings__badge[aria-pressed="true"] .ik-cliques-fanlistings__face--back { transform: rotateY(0); }
-.ik-cliques-fanlistings__icon { font-size: 22px; line-height: 1; color: #b0306c; }
+.ik-cliques-fanlistings__icon { font-size: 26px; line-height: 1; color: var(--ik-title); }
+.ik-cliques-fanlistings__label::after { content: "\2665 member"; display: block; margin: 5px auto 0; width: max-content; padding: 0 6px; font-size: 10px; letter-spacing: 0.08em; color: var(--ik-card); background: var(--ik-title); border-radius: 3px; }
 .ik-cliques-fanlistings__badge--pink { --ik-badge: var(--ik-pink); }
 .ik-cliques-fanlistings__badge--mint { --ik-badge: var(--ik-mint); }
 .ik-cliques-fanlistings__badge--butter { --ik-badge: var(--ik-butter); }
 .ik-cliques-fanlistings__badge--lilac { --ik-badge: var(--ik-lilac); }
 .ik-cliques-fanlistings__badge--sky { --ik-badge: var(--ik-sky); }
 .ik-cliques-fanlistings__badge--peach { --ik-badge: var(--ik-peach); }
-.ik-cliques-fanlistings__count { margin: 12px 0 0; font-size: 12px; }
+.ik-cliques-fanlistings__count { margin: 12px 0 0; font-size: 13px; }
 @media (prefers-reduced-motion: reduce) {
   .ik-cliques-fanlistings__face { transition: none; }
 }

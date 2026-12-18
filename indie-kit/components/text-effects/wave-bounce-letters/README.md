@@ -5,7 +5,7 @@ Letters hop one after another so a little wave runs through a headline; type you
 A headline split into letters, each with the same hop animation delayed by its position. Letters take turns in four candy colours. The demo is a bakery postcard with a text box.
 
 ## Seen on
-Common indie-web pattern.
+Common indie-web pattern; no single source.
 
 ## Anatomy
 - `.ik-wave-bounce-letters` - root, tokens, `data-ik-delay`

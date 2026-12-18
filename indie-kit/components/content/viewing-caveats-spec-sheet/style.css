@@ -1,0 +1,48 @@
+/* Demo backdrop: corrugated cardboard, as if the sheet came in a box. */
+.ik-demo { margin: 0; }
+.ik-demo__stage {
+  min-height: 100vh; box-sizing: border-box; display: grid; place-items: center;
+  padding: clamp(8px, 3vw, 24px);
+  background-color: #c9a26b;
+  background-image: repeating-linear-gradient(90deg, rgba(120,80,30,0.18) 0 2px, transparent 2px 8px), linear-gradient(#d1ab74, #b88f58);
+}
+
+.ik-viewing-caveats-spec-sheet {
+  --ik-font: "Trebuchet MS", sans-serif;
+  --ik-mono: "Courier New", Courier, monospace;
+  --ik-sheet: #fbf3df;
+  --ik-ink: #2a1c10;
+  --ik-orange: #e2561b;
+  --ik-rule: #2a1c10;
+  --ik-good: #1b6b2e;
+  --ik-btn: #ffd27a;
+  width: min(100%, 860px); box-sizing: border-box; font-family: var(--ik-font); color: var(--ik-ink);
+  background: var(--ik-sheet); border: 3px solid var(--ik-rule); padding: clamp(14px, 3vw, 26px);
+  box-shadow: 0 0 0 5px var(--ik-sheet), 0 0 0 8px var(--ik-rule), 10px 12px 0 8px rgba(60, 30, 0, 0.25);
+  margin: 8px; max-width: calc(100% - 16px); transition: filter 0.4s;
+}
+.ik-viewing-caveats-spec-sheet.is-dim { filter: brightness(0.62) sepia(0.25); }
+.ik-viewing-caveats-spec-sheet__head { border-bottom: 6px solid var(--ik-orange); padding-bottom: 8px; margin-bottom: 12px; }
+.ik-viewing-caveats-spec-sheet__model { margin: 0; font: bold 12px var(--ik-mono); letter-spacing: 0.18em; }
+.ik-viewing-caveats-spec-sheet__title { margin: 2px 0 0; font: bold clamp(24px, 5.5vw, 40px)/1.05 Impact, "Arial Narrow Bold", sans-serif; text-transform: uppercase; letter-spacing: 0.02em; color: var(--ik-orange); }
+.ik-viewing-caveats-spec-sheet__table { width: 100%; border-collapse: collapse; table-layout: fixed; }
+.ik-viewing-caveats-spec-sheet__cap { text-align: left; font: italic 14px var(--ik-font); padding-bottom: 8px; }
+.ik-viewing-caveats-spec-sheet__table th, .ik-viewing-caveats-spec-sheet__table td { border: 2px solid var(--ik-rule); padding: 10px 10px; text-align: left; vertical-align: top; font-size: 15px; line-height: 1.4; overflow-wrap: anywhere; }
+.ik-viewing-caveats-spec-sheet__table thead th { background: var(--ik-rule); color: var(--ik-sheet); font: bold 12px var(--ik-mono); text-transform: uppercase; letter-spacing: 0.12em; }
+.ik-viewing-caveats-spec-sheet__table tbody th { width: 22%; font: bold 16px var(--ik-font); text-transform: uppercase; }
+.ik-viewing-caveats-spec-sheet__table thead th:nth-child(3) { width: 34%; }
+.ik-viewing-caveats-spec-sheet__n { display: inline-grid; place-items: center; width: 24px; height: 24px; margin-right: 8px; background: var(--ik-orange); color: #fff; border-radius: 50%; font: bold 14px var(--ik-mono); vertical-align: middle; }
+.ik-viewing-caveats-spec-sheet__live { display: block; font: bold 14px var(--ik-mono); color: var(--ik-good); }
+.ik-viewing-caveats-spec-sheet__live.is-warn { color: #a3340a; }
+.ik-viewing-caveats-spec-sheet__btn { font: bold 13px var(--ik-font); text-transform: uppercase; color: var(--ik-ink); background: var(--ik-btn); border: 2px solid var(--ik-rule); box-shadow: 3px 3px 0 var(--ik-rule); padding: 6px 10px; cursor: pointer; margin-bottom: 8px; }
+.ik-viewing-caveats-spec-sheet__btn:active { transform: translate(2px, 2px); box-shadow: 1px 1px 0 var(--ik-rule); }
+.ik-viewing-caveats-spec-sheet__btn:focus-visible { outline: 3px solid var(--ik-orange); outline-offset: 2px; }
+.ik-viewing-caveats-spec-sheet__bar { display: block; height: 12px; border: 2px solid var(--ik-rule); background: #fff; margin-bottom: 6px; overflow: hidden; }
+.ik-viewing-caveats-spec-sheet__fill { display: block; height: 100%; width: var(--ik-pct, 0%); background: repeating-linear-gradient(90deg, var(--ik-orange) 0 8px, #f59b6a 8px 12px); }
+.ik-viewing-caveats-spec-sheet__foot { margin: 14px 0 0; font: 11px var(--ik-mono); letter-spacing: 0.08em; border-top: 2px dashed var(--ik-rule); padding-top: 8px; }
+@media (max-width: 560px) {
+  .ik-viewing-caveats-spec-sheet__table, .ik-viewing-caveats-spec-sheet__table tbody, .ik-viewing-caveats-spec-sheet__table tr, .ik-viewing-caveats-spec-sheet__table td, .ik-viewing-caveats-spec-sheet__table th { display: block; width: auto !important; }
+  .ik-viewing-caveats-spec-sheet__table thead { position: absolute; left: -9999px; }
+  .ik-viewing-caveats-spec-sheet__table tr { margin-bottom: 12px; }
+}
+@media (prefers-reduced-motion: reduce) { .ik-viewing-caveats-spec-sheet { transition: none; } }

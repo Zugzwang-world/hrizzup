@@ -15,7 +15,7 @@
       exits: { east: ['porch', 'back east to the porch'], south: ['pond', 'a muddy track south to the pond'] }
     },
     pond: {
-      name: 'Frog pond', sky: '#7ec4cf', ground: '#2f6b6a', props: '🐸🪷🌾', orb: '#f5f5d0',
+      name: 'Frog pond', sky: '#7ec4cf', ground: '#2f6b6a', props: '🐸🌿🌾', orb: '#f5f5d0',
       desc: 'A round pond, green with duckweed. On a flat rock sits a dented tin that rattles when you nudge it.',
       item: ['matches', 'a tin of dry matches', 'Six matches, all dry. Lucky frogs.'],
       exits: { north: ['orchard', 'north, back to the orchard'], east: ['meadow', 'east through the reeds to the meadow'] }
@@ -27,18 +27,18 @@
       exits: { north: ['porch', 'north, back to the porch'], west: ['pond', 'west to the sound of frogs'], east: ['dunes', 'east, up onto the dunes'] }
     },
     dunes: {
-      name: 'Sand dunes', sky: '#f2c88a', ground: '#d9b073', props: '🏖️🗼', orb: '#fff0c0',
+      name: 'Sand dunes', sky: '#f2c88a', ground: '#d9b073', props: '🌾⛵🌾', orb: '#fff0c0',
       desc: 'Pale dunes roll down to the sea. The lighthouse towers here, its door stuck open a hand-width.',
       exits: { west: ['porch', 'west along the trail to the porch'], south: ['meadow', 'south into the meadow'], enter: ['tower', 'the lighthouse door, then up the stairs'] }
     },
     hall: {
-      name: 'Cottage hall', sky: '#4a3a30', ground: '#6b4a2a', props: '🪑🕯️🧥', orb: '#ffcf7a',
+      name: 'Cottage hall', sky: '#4a3a30', ground: '#6b4a2a', props: '🪑🕯️🧥', orb: '#ffcf7a', dark: true,
       desc: 'Dust, and a coat that has been waiting longer than you have. A brass lantern sits on the hall table.',
       item: ['lantern', 'a brass lantern with a cold wick', 'Heavy, cold, and exactly what you came for.'],
       exits: { south: ['porch', 'south, out to the porch'] }
     },
     tower: {
-      name: 'Top of the lighthouse', sky: '#243a73', ground: '#555e73', props: '🌊⭐🌊', orb: '#e8ecff',
+      name: 'Top of the lighthouse', sky: '#243a73', ground: '#555e73', props: '🌊⭐🌊', orb: '#e8ecff', dark: true,
       desc: 'Ninety-one steps later you reach the great glass room. In the middle waits an empty iron cradle for a light.',
       exits: { south: ['dunes', 'the stairs, back down to the dunes'] }
     }
@@ -79,6 +79,7 @@
       scene.style.setProperty('--ik-ground', s.ground);
       scene.style.setProperty('--ik-orb', s.orb);
       props.textContent = s.props;
+      scene.classList.toggle('ik-compass-text-adventure__scene--dark', !!s.dark);
       place.textContent = s.name;
       desc.textContent = won ? 'The beacon blazes. Ships out on the black water turn toward you, and somewhere a very old keeper smiles. THE END.' : s.desc;
       msg.textContent = note || '';

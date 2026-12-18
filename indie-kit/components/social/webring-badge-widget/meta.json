@@ -10,7 +10,7 @@
   "sources": [],
   "tokens": {
     "--ik-font": "font stack",
-    "--ik-size": "badge width",
+    "--ik-size": "base size; badge is 10x this wide and all parts scale",
     "--ik-bg": "badge background",
     "--ik-text": "text colour",
     "--ik-border": "outline and pixel edge colour",

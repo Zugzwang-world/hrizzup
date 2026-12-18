@@ -1,0 +1,33 @@
+{
+  "id": "media/muted-livestream-box",
+  "name": "Muted livestream box",
+  "category": "media",
+  "pattern": "livestream-embed-box",
+  "summary": "A live-camera box that autoplays muted among the page's info boxes, with a LIVE badge, viewer count, mute toggle and tiny chat.",
+  "tags": ["livestream", "camera", "autoplay", "muted", "embed", "box", "live"],
+  "aesthetics": ["web1", "cottagecore", "handmade"],
+  "provenance": "observed",
+  "sources": [
+    {
+      "site": "lilithpup.dev",
+      "url": "https://lilithpup.dev/",
+      "note": "A muted, autoplaying livestream frame placed as one more box among the page's information boxes."
+    }
+  ],
+  "tokens": {
+    "--ik-font": "font",
+    "--ik-bg": "page background",
+    "--ik-box": "box background",
+    "--ik-text": "text colour",
+    "--ik-accent": "headings and pressed buttons",
+    "--ik-border": "frames",
+    "--ik-screen": "screen background",
+    "--ik-live": "LIVE badge colour",
+    "--ik-pulse": "badge pulse time"
+  },
+  "slots": ["intro box text", "stream title", "chat lines", "links", "the canvas scene (replace with a real embed)"],
+  "js": true,
+  "motion": "js",
+  "a11y": "The canvas has a text label; mute and pause are real toggle buttons; the loop stops when hidden, off screen, paused or with reduced motion (one still frame).",
+  "seen_on": []
+}

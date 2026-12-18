@@ -20,6 +20,7 @@ Our survey of popular Neocities sites saw versions of it on:
 - `.ik-status-mood-widget` - root window and token holder
 - `__title` (with `__clock`) - the title bar
 - `__show` with `__emoji`, `__who`, `__mood`, `__text`, `__when` / `__ago` - the display
+- `__history` with `__history-title` and `__log` - the last few statuses, newest first
 - `__form` with `__picker` (radio emoji), `__label`, `__input`, `__btn` - the editor
 
 ## Customise
@@ -31,11 +32,12 @@ Our survey of popular Neocities sites saw versions of it on:
 | `--ik-screen` | display background |
 | `--ik-text` | text colour |
 | `--ik-pop` | emoji pop time |
+| `--ik-size` | base text size; the window scales from it |
 
 Slots: title, starting mood and text, the mood radios (`value` = word, `data-e` = emoji).
 
 ## Behaviour
-Updating swaps the emoji, mood and text, stamps the time, and saves it under `ik:status-mood-widget` in `localStorage`. Every 30 seconds (tab visible) the clock and "set ... ago" refresh. Reduced motion removes the emoji pop.
+Updating swaps the emoji, mood and text, stamps the time, pushes the old status to the top of the history list (four kept), and saves both under `ik:status-mood-widget` in `localStorage`. The history starts from whatever `<li>` items you write in `__log`. Every 30 seconds (tab visible) the clock and "set ... ago" refresh. Reduced motion removes the emoji pop.
 
 ## Accessibility
 Radios are real inputs with visible focus, each with a title; the status text is a polite live region. Black on cream passes comfortably.

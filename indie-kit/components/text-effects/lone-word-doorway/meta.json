@@ -1,0 +1,27 @@
+{
+  "id": "text-effects/lone-word-doorway",
+  "name": "Lone word doorway",
+  "category": "text-effects",
+  "pattern": "link-hover-effects",
+  "summary": "Italic story text whose only link is a single word, a glowing doorway that spreads and lights up on hover and leads to the next page of the story.",
+  "tags": ["link", "hover", "inline", "story", "italic", "one-link"],
+  "aesthetics": ["minimal", "dreamcore", "stationery"],
+  "provenance": "observed",
+  "sources": [
+    { "site": "arkmsworld.neocities.org", "url": "https://arkmsworld.neocities.org/", "note": "A page of italic body copy where one inline word was the only link and the only way onward." }
+  ],
+  "tokens": {
+    "--ik-font": "text font",
+    "--ik-ink": "story text colour",
+    "--ik-dim": "page counter and footer colour",
+    "--ik-link": "link colour",
+    "--ik-link-hover": "link colour on hover or focus",
+    "--ik-line": "underline colour",
+    "--ik-size": "story text size",
+    "--ik-hover-time": "hover transition time"
+  },
+  "slots": ["the PAGES list in script.js (text before, link word, text after)", "footer line", "page count"],
+  "js": true,
+  "motion": "css",
+  "a11y": "The single link is a real anchor that takes focus after each page and is announced through a polite live region; hover effects also apply on focus; reduced motion removes the spreading letters and the fade."
+}

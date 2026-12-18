@@ -1,0 +1,60 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Tabbed info box with loading placeholder - indie-kit</title>
+<link rel="stylesheet" href="style.css">
+</head>
+<body class="ik-demo">
+<main class="ik-demo__stage">
+<!-- ik:start -->
+<section class="ik-tabs-loading-infobox" data-ik-delay="900" aria-label="Info box for Marmalade Fenwick">
+  <header class="ik-tabs-loading-infobox__head">
+    <span class="ik-tabs-loading-infobox__star" aria-hidden="true">&#9733;</span>
+    <h2 class="ik-tabs-loading-infobox__title">The Jam Jar Info Box</h2>
+    <span class="ik-tabs-loading-infobox__star" aria-hidden="true">&#9733;</span>
+  </header>
+  <div class="ik-tabs-loading-infobox__tabs" role="tablist" aria-label="Info sections">
+    <button class="ik-tabs-loading-infobox__tab" role="tab" id="ik-tli-t1" aria-controls="ik-tli-p1" aria-selected="true" type="button">News</button>
+    <button class="ik-tabs-loading-infobox__tab" role="tab" id="ik-tli-t2" aria-controls="ik-tli-p2" aria-selected="false" tabindex="-1" type="button">Videos</button>
+    <button class="ik-tabs-loading-infobox__tab" role="tab" id="ik-tli-t3" aria-controls="ik-tli-p3" aria-selected="false" tabindex="-1" type="button">Profile</button>
+    <button class="ik-tabs-loading-infobox__tab" role="tab" id="ik-tli-t4" aria-controls="ik-tli-p4" aria-selected="false" tabindex="-1" type="button">Contact</button>
+  </div>
+  <div class="ik-tabs-loading-infobox__body">
+    <div class="ik-tabs-loading-infobox__loader" role="status" aria-live="polite" hidden>
+      <p class="ik-tabs-loading-infobox__loadtext">fetching the good stuff<span class="ik-tabs-loading-infobox__dots" aria-hidden="true">...</span></p>
+      <div class="ik-tabs-loading-infobox__bar" aria-hidden="true"><span class="ik-tabs-loading-infobox__fill"></span></div>
+      <p class="ik-tabs-loading-infobox__hint">(the hamsters are carrying the bytes up the stairs)</p>
+    </div>
+    <div class="ik-tabs-loading-infobox__panel" role="tabpanel" id="ik-tli-p1" aria-labelledby="ik-tli-t1">
+      <h3>Latest from the jam jar</h3>
+      <ul>
+        <li><b>14 Nov</b> - Finished the plum chutney banner. It smells of nothing, which is a relief.</li>
+        <li><b>02 Nov</b> - The guestbook now has 61 signatures. Sixty of them are my cousin.</li>
+        <li><b>27 Oct</b> - New wallpaper: tiny pears on cream. Ask nicely and I will make a green one.</li>
+      </ul>
+    </div>
+    <div class="ik-tabs-loading-infobox__panel" role="tabpanel" id="ik-tli-p2" aria-labelledby="ik-tli-t2" hidden>
+      <h3>Videos (all very short)</h3>
+      <ul>
+        <li><b>0:41</b> - "Kettle Boils, Cat Watches"</li>
+        <li><b>1:07</b> - "How I fold my zines in four moves"</li>
+        <li><b>0:19</b> - "Rain on the shed roof, no music, sorry"</li>
+      </ul>
+    </div>
+    <div class="ik-tabs-loading-infobox__panel" role="tabpanel" id="ik-tli-p3" aria-labelledby="ik-tli-t3" hidden>
+      <h3>About Marmalade</h3>
+      <p>Hi! I am Marmalade Fenwick, 29, keeper of two cats and an unreasonable number of stickers. I make zines about small kitchens and big feelings. Favourite colour: toast.</p>
+    </div>
+    <div class="ik-tabs-loading-infobox__panel" role="tabpanel" id="ik-tli-p4" aria-labelledby="ik-tli-t4" hidden>
+      <h3>Say hello</h3>
+      <p>Send a letter to <b>marmalade at jamjar dot example</b>. Swaps welcome, spam gets fed to the cats. I answer within a week or a season.</p>
+    </div>
+  </div>
+</section>
+<!-- ik:end -->
+</main>
+<script src="script.js"></script>
+</body>
+</html>

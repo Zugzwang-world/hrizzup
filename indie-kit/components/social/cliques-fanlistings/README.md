@@ -24,6 +24,8 @@ Common indie-web pattern; no single source.
 | `--ik-line` | borders and active chip |
 | `--ik-pink`, `--ik-mint`, `--ik-butter`, `--ik-lilac`, `--ik-sky`, `--ik-peach` | badge colours |
 | `--ik-flip-time` | flip duration |
+| `--ik-title` | title, glyphs and the little "member" tab |
+| `--ik-focus` | keyboard focus outline |
 
 Slots: club names, glyphs, member numbers, join dates, the filter tags.
 

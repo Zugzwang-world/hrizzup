@@ -1,0 +1,130 @@
+/* Demo backdrop: wallpaper with tiny teacups. */
+.ik-demo { margin: 0; }
+.ik-demo__stage {
+  min-height: 100vh;
+  display: grid;
+  place-items: center;
+  padding: 24px;
+  box-sizing: border-box;
+  background-color: #e7efe0;
+  background-image:
+    radial-gradient(circle at 12px 12px, #b9cfa9 4px, transparent 5px),
+    radial-gradient(circle at 36px 36px, #d6e2c8 3px, transparent 4px);
+  background-size: 48px 48px;
+}
+
+.ik-currently-clock-mood-lines {
+  --ik-font: "Trebuchet MS", sans-serif;
+  --ik-hand: "Comic Sans MS", "Comic Neue", "Chalkboard SE", cursive;
+  --ik-mono: "Courier New", Courier, monospace;
+  --ik-card: #fffaf0;
+  --ik-ink: #3b3226;
+  --ik-accent: #c0562f;
+  --ik-border: #6b5a43;
+  --ik-sky: #8fd0f5;
+  --ik-sky-night: #1d2750;
+  --ik-orb: #ffd54a;
+  --ik-hill: #5d8a52;
+  --ik-wood: #a8764a;
+  --ik-mug: #f2a65a;
+  box-sizing: border-box;
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(240px, 1fr));
+  gap: 22px;
+  align-items: center;
+  width: min(700px, 100%);
+  padding: 26px 28px;
+  font-family: var(--ik-font);
+  color: var(--ik-ink);
+  background: var(--ik-card);
+  border: 3px solid var(--ik-border);
+  border-radius: 6px;
+  box-shadow: 0 0 0 5px var(--ik-card), 0 0 0 8px var(--ik-border), 10px 12px 0 8px rgba(0, 0, 0, 0.18);
+}
+.ik-currently-clock-mood-lines *,
+.ik-currently-clock-mood-lines *::before,
+.ik-currently-clock-mood-lines *::after { box-sizing: border-box; }
+.ik-currently-clock-mood-lines__sr {
+  position: absolute;
+  width: 1px;
+  height: 1px;
+  overflow: hidden;
+  clip-path: inset(50%);
+  white-space: nowrap;
+}
+.ik-currently-clock-mood-lines__text { text-align: center; }
+.ik-currently-clock-mood-lines__small {
+  margin: 0;
+  font-family: var(--ik-hand);
+  font-size: 18px;
+  color: var(--ik-accent);
+}
+.ik-currently-clock-mood-lines__clock { margin: 0; }
+.ik-currently-clock-mood-lines__time {
+  display: inline-block;
+  margin: 4px 0;
+  padding: 2px 14px;
+  font: bold clamp(32px, 8vw, 52px) var(--ik-mono);
+  letter-spacing: 0.04em;
+  color: var(--ik-ink);
+  background: rgba(192, 86, 47, 0.1);
+  border-bottom: 3px solid var(--ik-accent);
+}
+.ik-currently-clock-mood-lines__sky-note { margin: 0 0 18px; font-size: 14px; font-style: italic; }
+.ik-currently-clock-mood-lines__doing {
+  margin: 4px 0 14px;
+  min-height: 2.6em;
+  font-family: var(--ik-hand);
+  font-size: clamp(20px, 4.5vw, 26px);
+  font-weight: bold;
+  line-height: 1.3;
+}
+.ik-currently-clock-mood-lines__moods { display: flex; flex-wrap: wrap; gap: 6px; justify-content: center; }
+.ik-currently-clock-mood-lines__mood {
+  font: bold 13px var(--ik-font);
+  padding: 5px 12px;
+  color: var(--ik-ink);
+  background: #fff;
+  border: 2px solid var(--ik-border);
+  border-radius: 4px;
+  cursor: pointer;
+}
+.ik-currently-clock-mood-lines__mood[aria-pressed="true"] { color: #fff; background: var(--ik-accent); border-color: var(--ik-ink); }
+.ik-currently-clock-mood-lines__mood:focus-visible { outline: 3px solid #0b57d0; outline-offset: 2px; }
+.ik-currently-clock-mood-lines__pic { margin: 0; text-align: center; }
+.ik-currently-clock-mood-lines__scene { width: 100%; max-width: 280px; height: auto; }
+.ik-currently-clock-mood-lines__sky { fill: var(--ik-sky); transition: fill 1.2s; }
+.ik-currently-clock-mood-lines--night .ik-currently-clock-mood-lines__sky { fill: var(--ik-sky-night); }
+.ik-currently-clock-mood-lines__stars { fill: #fff; opacity: 0; transition: opacity 1.2s; }
+.ik-currently-clock-mood-lines--night .ik-currently-clock-mood-lines__stars { opacity: 1; }
+.ik-currently-clock-mood-lines__orb { fill: var(--ik-orb); transition: cx 1s, cy 1s; }
+.ik-currently-clock-mood-lines--night .ik-currently-clock-mood-lines__orb { fill: #f4f1dc; }
+.ik-currently-clock-mood-lines__hill { fill: var(--ik-hill); }
+.ik-currently-clock-mood-lines--night .ik-currently-clock-mood-lines__hill { fill: #254232; }
+.ik-currently-clock-mood-lines__frame { fill: none; stroke: var(--ik-wood); stroke-width: 8; }
+.ik-currently-clock-mood-lines__sill { fill: var(--ik-wood); stroke: #6e4a2a; stroke-width: 2; }
+.ik-currently-clock-mood-lines__mug-body { fill: var(--ik-mug); stroke: var(--ik-ink); stroke-width: 3; }
+.ik-currently-clock-mood-lines__mug-handle { fill: none; stroke: var(--ik-ink); stroke-width: 4; }
+.ik-currently-clock-mood-lines__mug-text { fill: var(--ik-ink); font: bold 11px var(--ik-hand); }
+.ik-currently-clock-mood-lines__steam {
+  fill: none;
+  stroke: rgba(255, 255, 255, 0.85);
+  stroke-width: 3;
+  stroke-linecap: round;
+  animation: ik-currently-clock-mood-lines-steam 3s ease-in-out infinite;
+}
+.ik-currently-clock-mood-lines--busy .ik-currently-clock-mood-lines__steam { animation-duration: 1.4s; }
+.ik-currently-clock-mood-lines--dreamy .ik-currently-clock-mood-lines__mug-body { fill: #c9b6f5; }
+.ik-currently-clock-mood-lines--busy .ik-currently-clock-mood-lines__mug-body { fill: #8fd0b5; }
+.ik-currently-clock-mood-lines--gremlin .ik-currently-clock-mood-lines__mug-body { fill: #b7d94f; }
+.ik-currently-clock-mood-lines__cap { margin-top: 4px; font-size: 14px; }
+@keyframes ik-currently-clock-mood-lines-steam {
+  0%, 100% { opacity: 0.35; transform: translateY(2px); }
+  50% { opacity: 0.95; transform: translateY(-4px); }
+}
+@media (prefers-reduced-motion: reduce) {
+  .ik-currently-clock-mood-lines__steam { animation: none; opacity: 0.7; }
+  .ik-currently-clock-mood-lines__sky,
+  .ik-currently-clock-mood-lines__stars,
+  .ik-currently-clock-mood-lines__orb { transition: none; }
+}

@@ -24,41 +24,43 @@
   --ik-petal: #9c3a56;
   --ik-edge: #b8a77e;
   --ik-hover: #f0e4bf;
+  --ik-size: clamp(15px, 2.3vw, 19px);
   font-family: var(--ik-font);
+  font-size: var(--ik-size);
   color: var(--ik-ink);
   background: var(--ik-paper);
-  width: min(360px, 100%);
+  width: min(580px, 100%);
   box-sizing: border-box;
-  padding: 14px 18px 12px;
+  padding: 1.1em 1.5em 1em;
   border: 2px solid var(--ik-edge);
   outline: 2px dotted var(--ik-leaf);
   outline-offset: -8px;
   border-radius: 6px 22px 6px 22px;
-  box-shadow: 4px 5px 0 rgba(70, 90, 55, 0.35);
+  box-shadow: 6px 7px 0 rgba(70, 90, 55, 0.35);
   transform: rotate(0.6deg);
 }
 .ik-currently-widget__title {
   margin: 0;
   text-align: center;
-  font-size: 22px;
+  font-size: 1.7em;
   font-style: italic;
   font-weight: normal;
   color: var(--ik-leaf);
   letter-spacing: 0.05em;
 }
-.ik-currently-widget__hint { margin: 0 0 6px; text-align: center; font-size: 11px; color: var(--ik-muted); }
+.ik-currently-widget__hint { margin: 0 0 0.6em; text-align: center; font-size: 0.72em; color: var(--ik-muted); }
 .ik-currently-widget__list { list-style: none; margin: 0; padding: 0; }
 .ik-currently-widget__row {
   display: grid;
   grid-template-columns: 1.6em auto 1fr;
   align-items: baseline;
-  column-gap: 6px;
-  padding: 6px 4px;
+  column-gap: 0.5em;
+  padding: 0.5em 0.3em;
   border-bottom: 1px dashed var(--ik-edge);
 }
 .ik-currently-widget__row:last-child { border-bottom: 0; }
 .ik-currently-widget__kind {
-  font-size: 12px;
+  font-size: 0.75em;
   font-variant: small-caps;
   letter-spacing: 0.1em;
   color: var(--ik-petal);
@@ -88,7 +90,7 @@
 }
 .ik-currently-widget__value:focus-visible,
 .ik-currently-widget__edit:focus-visible { outline: 2px solid var(--ik-petal); outline-offset: 1px; }
-.ik-currently-widget__foot { margin: 8px 0 0; text-align: center; font-size: 11px; color: var(--ik-muted); }
+.ik-currently-widget__foot { margin: 0.7em 0 0; text-align: center; font-size: 0.72em; color: var(--ik-muted); }
 .ik-currently-widget__value--saved { animation: ik-currently-widget-bloom 0.9s ease-out; }
 @keyframes ik-currently-widget-bloom {
   from { background: #f6c9d3; }

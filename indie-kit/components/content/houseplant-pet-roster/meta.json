@@ -1,0 +1,27 @@
+{
+  "id": "content/houseplant-pet-roster",
+  "name": "Houseplant pet roster",
+  "category": "content",
+  "pattern": "plant-pets-collection",
+  "summary": "A roster of houseplants presented as pets, each with a drawn portrait, adoption stamp, thirst meter and a watering button.",
+  "tags": ["plants", "pets", "stamps", "collection", "roster", "cottagecore"],
+  "aesthetics": ["cottagecore", "nature", "handmade"],
+  "provenance": "observed",
+  "sources": [{"site": "starry-knight.neocities.org", "url": "https://starry-knight.neocities.org/", "note": "A section presented the owner's plants as a list of pets, each marked with small stamps."}],
+  "tokens": {
+    "--ik-font": "body serif font",
+    "--ik-hand": "handwritten name font",
+    "--ik-paper": "card paper colour",
+    "--ik-ink": "text colour",
+    "--ik-leaf": "green for titles and borders",
+    "--ik-leaf-soft": "pale green for outlines and buttons",
+    "--ik-stamp": "adoption stamp colour",
+    "--ik-water": "full water meter colour",
+    "--ik-thirst": "thirsty meter colour"
+  },
+  "slots": ["plant names", "species lines", "adoption years in the stamps", "starting thirst (data-ik-thirst per plant)"],
+  "js": true,
+  "motion": "css",
+  "a11y": "Each plant has a real button with its name in the label; mood text is a polite live region; transitions and the splash are removed under reduced motion.",
+  "seen_on": []
+}

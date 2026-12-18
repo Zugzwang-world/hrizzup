@@ -63,3 +63,8 @@
 .ik-theme-terminal-green__footer{border-top:1px solid var(--ik-border);color:var(--ik-dim);text-align:left}
 @media (max-width:620px){.ik-theme-terminal-green__body{grid-template-columns:minmax(0,1fr)}.ik-theme-terminal-green__side{order:0}}
 @media (prefers-reduced-motion:reduce){.ik-theme-terminal-green__title::after{animation:none}}
+.ik-theme-terminal-green__art{margin:0;overflow:hidden;color:var(--ik-text);font:clamp(8px,2.5vw,13px)/1.35 var(--ik-body-font);white-space:pre}
+.ik-theme-terminal-green__prompt{margin:8px 0 0;color:var(--ik-dim)}
+.ik-theme-terminal-green__prompt span{color:var(--ik-text)}
+.ik-theme-terminal-green__prompt::after{content:"█";margin-left:2px;color:var(--ik-text);animation:ik-theme-terminal-green-blink 1.1s steps(1) infinite}
+@media (prefers-reduced-motion:reduce){.ik-theme-terminal-green__prompt::after{animation:none}}

@@ -9,7 +9,7 @@ Common indie-web pattern; no single source.
 
 ## Anatomy
 - `.ik-press-and-hold-secret` - root; `data-ik-hold` is the hold time in ms and `data-state` is `idle`, `holding` or `open`
-- `__letter`, `__sealed` - the letter and its "sealed" text
+- `__letter`, `__sealed` - the letter and its sealed envelope face: `__postage` (`__stamp`, `__postmark`), `__address` and `__note`
 - `__secret` - the hidden message (`hidden` until revealed)
 - `__wrap`, `__ring`, `__track`, `__arc` - the SVG progress ring
 - `__seal`, `__crest`, `__word` - the wax-seal button
@@ -25,7 +25,7 @@ Common indie-web pattern; no single source.
 | `--ik-wax`, `--ik-wax-light`, `--ik-wax-dark` | seal body, highlight and shadow |
 | `--ik-ring`, `--ik-glow` | progress ring and its glow |
 
-The script writes `--ik-charge` (0 to 1) on the root; use it to drive any other style. Slots: the title, sealed text, secret text and the crest glyph.
+The script writes `--ik-charge` (0 to 1) on the root; use it to drive any other style. Slots: the title, the envelope address and note, secret text and the crest glyph.
 
 ## Behaviour
 While held (pointer or Space/Enter), charge grows at 1 / `data-ik-hold` per millisecond; on release it drains twice as fast. The animation loop runs only while charge is changing. At full charge the letter is revealed and a reset button appears. Nothing is stored. With reduced motion the seal does not tremble or tilt; the ring and bar still show progress, because they are information.

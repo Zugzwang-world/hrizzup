@@ -13,6 +13,7 @@ Common indie-web pattern; no single source.
 - `__bar`, `__url` - the pretend address bar
 - `__page`, `__heading`, `__state`, `__now` - demo page and a live readout
 - `__sim` - button that simulates leaving and coming back
+- `__side`, `__cup` (`__steam`, `__mug`, `__tea`, `__saucer`), `__caption`, `__sub`, `__list` - a CSS teacup whose steam stops and tea goes grey while you are away, plus the list of nudges
 
 The real work is only `document.title`; the mock parts are demo-only.
 
@@ -26,12 +27,13 @@ The real work is only `document.title`; the mock parts are demo-only.
 | `--ik-accent` | heading, favicon and button colour |
 | `--ik-away` | colour while the visitor is away |
 | `--ik-page` | page background |
-| `--ik-blink-time` | length of the mock tab's soft pulse |
+| `--ik-tea`, `--ik-tea-cold` | tea colour, warm and gone cold |
+| `--ik-blink-time` | length of the mock tab's soft pulse and the tea cooling |
 
-Slots: the away messages, the welcome-back message, the interval.
+Slots: the away messages, the welcome-back message, the interval, the cup caption and the visible nudge list (keep it in step with `data-ik-away`).
 
 ## Behaviour
-It listens for `visibilitychange`. Hidden: the title rotates through the messages every `data-ik-every` ms. Visible again: the title shows the welcome message for about two seconds, then returns to the page's original title. Nothing is stored. With reduced motion the rotation is three times slower and the pulse stops.
+It listens for `visibilitychange`. Hidden: the title rotates through the messages every `data-ik-every` ms. Visible again: the title shows the welcome message for about two seconds, then returns to the page's original title. Nothing is stored. While away, the root has `is-away`: the cup's steam stops and the tea fades to a cold grey. With reduced motion the rotation is three times slower, the pulse and steam animation stop (steam stays still) and the tea changes colour at once.
 
 ## Accessibility
 Screen readers announce title changes only on page load, so this adds no noise. The demo's state line is a polite status region. The simulation button is a real toggle with `aria-pressed`. Nothing here animates faster than once a second.

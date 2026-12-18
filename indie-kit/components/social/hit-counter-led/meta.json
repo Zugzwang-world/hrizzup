@@ -4,8 +4,19 @@
   "category": "social",
   "pattern": "hit-counter-led",
   "summary": "A red seven-segment visitor counter on a steel panel that lights all segments, then settles on your number.",
-  "tags": ["counter", "visitors", "led", "seven-segment", "hits", "footer"],
-  "aesthetics": ["web1", "90s", "arcade"],
+  "tags": [
+    "counter",
+    "visitors",
+    "led",
+    "seven-segment",
+    "hits",
+    "footer"
+  ],
+  "aesthetics": [
+    "web1",
+    "90s",
+    "arcade"
+  ],
   "provenance": "common-pattern",
   "sources": [],
   "tokens": {
@@ -18,9 +29,15 @@
     "--ik-glow": "segment glow colour",
     "--ik-glass": "display glass colour",
     "--ik-digit-width": "width of one digit",
-    "--ik-power-up": "segment fade time"
+    "--ik-power-up": "segment fade time",
+    "--ik-text-size": "label and button text size"
   },
-  "slots": ["label text", "model line", "starting number (data-ik-start)", "digit count (data-ik-digits)"],
+  "slots": [
+    "label text",
+    "model line",
+    "starting number (data-ik-start)",
+    "digit count (data-ik-digits)"
+  ],
   "js": true,
   "motion": "js",
   "a11y": "The plain number is available once to screen readers and the SVG digits are hidden; the power-up sweep is skipped with reduced motion.",

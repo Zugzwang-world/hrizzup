@@ -1,4 +1,4 @@
-# Breakout paddle
+# Brick-breaker paddle
 A brick-breaker on a canvas with a vaporwave sunset: bounce the ball off your paddle and clear every brick.
 
 ## What it is

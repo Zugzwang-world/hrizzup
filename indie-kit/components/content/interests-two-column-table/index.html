@@ -1,0 +1,50 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Interests table - indie-kit</title>
+<link rel="stylesheet" href="style.css">
+</head>
+<body class="ik-demo">
+<main class="ik-demo__stage">
+<!-- ik:start -->
+<section class="ik-interests-two-column-table">
+  <h2 class="ik-interests-two-column-table__title">~*~ all about my interests ~*~</h2>
+  <div class="ik-interests-two-column-table__tools">
+    <label class="ik-interests-two-column-table__find-label" for="ik-itct-find">search my brain:</label>
+    <input class="ik-interests-two-column-table__find" id="ik-itct-find" type="search" placeholder="try &quot;rain&quot;" autocomplete="off">
+    <span class="ik-interests-two-column-table__hits" aria-live="polite"></span>
+  </div>
+  <table class="ik-interests-two-column-table__table">
+    <caption class="ik-interests-two-column-table__caption">click a thing to make it a favourite &#9733;</caption>
+    <tbody>
+      <tr>
+        <th scope="row">General</th>
+        <td><button type="button" class="ik-interests-two-column-table__item">collecting bus tickets</button><button type="button" class="ik-interests-two-column-table__item">rainy windows</button><button type="button" class="ik-interests-two-column-table__item">making zines</button><button type="button" class="ik-interests-two-column-table__item">night walks</button></td>
+      </tr>
+      <tr>
+        <th scope="row">Music</th>
+        <td><button type="button" class="ik-interests-two-column-table__item">bedroom synth pop</button><button type="button" class="ik-interests-two-column-table__item">tape hiss</button><button type="button" class="ik-interests-two-column-table__item">brass bands in the rain</button><button type="button" class="ik-interests-two-column-table__item">songs under two minutes</button></td>
+      </tr>
+      <tr>
+        <th scope="row">Movies</th>
+        <td><button type="button" class="ik-interests-two-column-table__item">slow sci-fi</button><button type="button" class="ik-interests-two-column-table__item">heist films with bad wigs</button><button type="button" class="ik-interests-two-column-table__item">anything with a lighthouse</button></td>
+      </tr>
+      <tr>
+        <th scope="row">TV</th>
+        <td><button type="button" class="ik-interests-two-column-table__item">cooking contests</button><button type="button" class="ik-interests-two-column-table__item">detective shows set at the seaside</button><button type="button" class="ik-interests-two-column-table__item">weather forecasts, honestly</button></td>
+      </tr>
+      <tr>
+        <th scope="row">Games</th>
+        <td><button type="button" class="ik-interests-two-column-table__item">tiny farm sims</button><button type="button" class="ik-interests-two-column-table__item">word puzzles</button><button type="button" class="ik-interests-two-column-table__item">driving in circles</button><button type="button" class="ik-interests-two-column-table__item">pinball</button></td>
+      </tr>
+    </tbody>
+  </table>
+  <p class="ik-interests-two-column-table__foot">last updated when i remembered &#183; <button type="button" class="ik-interests-two-column-table__reset">forget my favourites</button></p>
+</section>
+<!-- ik:end -->
+</main>
+<script src="script.js"></script>
+</body>
+</html>

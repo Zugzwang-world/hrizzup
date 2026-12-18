@@ -217,12 +217,12 @@
   height: 66px;
   border: 0;
   border-radius: 50%;
-  font: bold 13px var(--ik-font);
-  color: #fff;
+  font: bold 14px var(--ik-font);
+  color: #4a0f22;
   cursor: pointer;
   background: radial-gradient(circle at 35% 30%, #ff9db6, var(--ik-button) 50%, var(--ik-button-dark));
   box-shadow: 0 5px 0 #7a1f3d, 0 8px 6px rgba(0, 0, 0, 0.3);
-  text-shadow: 0 1px 0 #7a1f3d;
+  text-shadow: 0 1px 0 rgba(255, 255, 255, 0.4);
 }
 .ik-virtual-pet__btn:active,
 .ik-virtual-pet__btn[aria-pressed="true"] { transform: translateY(4px); box-shadow: 0 1px 0 #7a1f3d; }

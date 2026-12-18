@@ -1,0 +1,28 @@
+{
+  "id": "widgets/theme-page-card-grid",
+  "name": "Theme page card grid",
+  "category": "widgets",
+  "pattern": "theme-switcher",
+  "summary": "A change-theme link opens a two-column grid of cards for skins, bullet icons, layouts and CSS snippets, each one really restyling the little site.",
+  "tags": ["theme", "skins", "layout", "switcher", "cards", "css"],
+  "aesthetics": ["handmade", "cottagecore", "web1"],
+  "provenance": "observed",
+  "sources": [
+    { "site": "cinni.net", "url": "https://cinni.net/", "note": "A change-theme link near the top led to a theme page offering skins, desktop icons, layouts and CSS snippets as a two-column grid of link cards." }
+  ],
+  "tokens": {
+    "--ik-font": "body font",
+    "--ik-head-font": "heading font",
+    "--ik-bg": "page background",
+    "--ik-surface": "box background",
+    "--ik-ink": "text colour",
+    "--ik-accent": "links and highlights",
+    "--ik-border": "borders and shadows",
+    "--ik-muted": "small print colour",
+    "--ik-radius": "corner rounding"
+  },
+  "slots": ["site name", "page copy", "card names and blurbs", "skins (data-ik-skin values and their token blocks)", "SNIPPETS text in script.js"],
+  "js": true,
+  "motion": "none",
+  "a11y": "All cards, links and options are real links and buttons with visible focus; the chosen options use aria-pressed; no animation."
+}

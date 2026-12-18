@@ -4,7 +4,7 @@
   "category": "audio",
   "pattern": "player-skinned-compact",
   "summary": "A two-window desktop-style player (deck and playlist, thirteen tracks) with a live spectrum and a skin button that swaps between three complete looks.",
-  "tags": ["player", "skin", "winamp-like", "playlist", "spectrum", "desktop", "chiptune"],
+  "tags": ["player", "skin", "media-player", "playlist", "spectrum", "desktop", "chiptune"],
   "aesthetics": ["os-retro", "90s", "pixel"],
   "provenance": "observed",
   "sources": [

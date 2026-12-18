@@ -3,7 +3,7 @@
   "name": "Fridge magnets poetry",
   "category": "interactions",
   "pattern": "fridge-magnets-poetry",
-  "summary": "Draggable word magnets on a fridge door for composing poems, with keyboard carrying, saved layout and a read-back button.",
+  "summary": "Draggable word magnets on a fridge door for composing poems, with a poem strip, keyboard carrying, saved layout and read-back.",
   "tags": ["magnets", "words", "drag", "poetry", "toy", "kitchen"],
   "aesthetics": ["handmade", "stationery", "minimal"],
   "provenance": "common-pattern",

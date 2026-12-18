@@ -1,0 +1,149 @@
+/* Demo backdrop: a dark plum desktop with a pixel grid. */
+.ik-demo { margin: 0; }
+.ik-demo__stage {
+  min-height: 100vh;
+  display: grid;
+  place-items: center;
+  padding: 20px;
+  box-sizing: border-box;
+  background-color: #2a1633;
+  background-image: linear-gradient(rgba(255, 255, 255, 0.05) 1px, transparent 1px), linear-gradient(90deg, rgba(255, 255, 255, 0.05) 1px, transparent 1px);
+  background-size: 16px 16px;
+}
+
+/* Component */
+.ik-exe-profile-window {
+  --ik-font: "Courier New", Courier, monospace;
+  --ik-ui-font: "MS Sans Serif", Tahoma, Geneva, Verdana, sans-serif;
+  --ik-frame: #cfc6dc;
+  --ik-hi: #ffffff;
+  --ik-lo: #5a4a6e;
+  --ik-black: #14081c;
+  --ik-title: #1f8a63;
+  --ik-title-ink: #eafff4;
+  --ik-screen: #0f1d17;
+  --ik-glow: #7dffb8;
+  --ik-dim: #7fbf9f;
+  --ik-pink: #ff8fc6;
+  font-family: var(--ik-font);
+  width: min(100%, 820px);
+  background: var(--ik-frame);
+  border: 3px solid;
+  border-color: var(--ik-hi) var(--ik-black) var(--ik-black) var(--ik-hi);
+  box-shadow: inset -2px -2px 0 var(--ik-lo), 8px 8px 0 #000;
+  padding: 3px;
+}
+.ik-exe-profile-window * { box-sizing: border-box; }
+.ik-exe-profile-window__title {
+  display: flex;
+  align-items: center;
+  gap: 8px;
+  padding: 3px 4px;
+  background: var(--ik-title);
+  color: var(--ik-title-ink);
+  font: bold 14px var(--ik-ui-font);
+  letter-spacing: 0.08em;
+}
+.ik-exe-profile-window__icon {
+  width: 14px;
+  height: 14px;
+  background: var(--ik-glow);
+  box-shadow: inset 3px 3px 0 var(--ik-black), inset -3px -3px 0 var(--ik-title);
+  border: 2px solid var(--ik-black);
+}
+.ik-exe-profile-window__name { flex: 1; }
+.ik-exe-profile-window__ctl { display: flex; gap: 3px; }
+.ik-exe-profile-window__ctl i {
+  width: 18px; height: 16px;
+  display: grid; place-items: center;
+  font: bold 11px/1 var(--ik-ui-font);
+  font-style: normal;
+  color: var(--ik-black);
+  background: var(--ik-frame);
+  border: 2px solid;
+  border-color: var(--ik-hi) var(--ik-black) var(--ik-black) var(--ik-hi);
+}
+.ik-exe-profile-window__menu {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: 2px 4px;
+  padding: 3px 2px;
+  border-bottom: 2px solid var(--ik-lo);
+  font-family: var(--ik-ui-font);
+}
+.ik-exe-profile-window__menuitem {
+  font: 13px var(--ik-ui-font);
+  color: var(--ik-black);
+  background: transparent;
+  border: 2px solid transparent;
+  padding: 2px 10px;
+  cursor: pointer;
+}
+.ik-exe-profile-window__menuitem:hover { border-color: var(--ik-hi) var(--ik-lo) var(--ik-lo) var(--ik-hi); }
+.ik-exe-profile-window__menuitem[aria-selected="true"] {
+  color: var(--ik-title-ink);
+  background: var(--ik-title);
+}
+.ik-exe-profile-window__menuitem:focus-visible,
+.ik-exe-profile-window__interests input:focus-visible { outline: 2px dotted var(--ik-pink); outline-offset: 2px; }
+.ik-exe-profile-window__menulabel { margin-left: auto; font: 13px var(--ik-ui-font); color: var(--ik-lo); padding-right: 6px; }
+.ik-exe-profile-window__screen {
+  margin: 4px 0 3px;
+  min-height: 380px;
+  padding: 24px 28px;
+  color: var(--ik-glow);
+  background: var(--ik-screen);
+  background-image: repeating-linear-gradient(transparent 0 2px, rgba(0, 0, 0, 0.25) 2px 3px);
+  border: 3px solid;
+  border-color: var(--ik-lo) var(--ik-hi) var(--ik-hi) var(--ik-lo);
+  font-size: 18px;
+  line-height: 1.55;
+}
+.ik-exe-profile-window__screen [hidden] { display: none !important; }
+.ik-exe-profile-window__panel:not([hidden]) { display: flex; gap: 20px; align-items: flex-start; flex-wrap: wrap; }
+.ik-exe-profile-window__panel p { margin: 0 0 10px; }
+.ik-exe-profile-window__portrait {
+  flex: 0 0 120px;
+  width: 120px;
+  height: 140px;
+  border: 3px solid var(--ik-glow);
+  background:
+    linear-gradient(var(--ik-black), var(--ik-black)) 36px 54px / 10px 10px no-repeat,
+    linear-gradient(var(--ik-black), var(--ik-black)) 74px 54px / 10px 10px no-repeat,
+    linear-gradient(var(--ik-pink), var(--ik-pink)) 38px 86px / 44px 8px no-repeat,
+    linear-gradient(#f2c9a0, #f2c9a0) 24px 36px / 72px 64px no-repeat,
+    linear-gradient(#6a3fb0, #6a3fb0) 18px 18px / 84px 24px no-repeat,
+    linear-gradient(#6a3fb0, #6a3fb0) 30px 8px / 12px 14px no-repeat,
+    linear-gradient(#6a3fb0, #6a3fb0) 56px 4px / 14px 18px no-repeat,
+    linear-gradient(#6a3fb0, #6a3fb0) 80px 8px / 12px 14px no-repeat,
+    linear-gradient(#1f8a63, #1f8a63) 14px 104px / 92px 40px no-repeat,
+    #20384a;
+  image-rendering: pixelated;
+}
+.ik-exe-profile-window__text { flex: 1 1 240px; min-width: 0; }
+.ik-exe-profile-window__h { margin: 0 0 6px; font: bold 28px var(--ik-font); color: var(--ik-pink); letter-spacing: 0.04em; }
+.ik-exe-profile-window__line { color: var(--ik-dim); }
+.ik-exe-profile-window__cursor::after { content: "_"; animation: ik-exe-profile-window-blink 1.6s steps(1) infinite; }
+.ik-exe-profile-window__interests { margin: 0 0 12px; padding: 0; list-style: none; columns: 2 200px; }
+.ik-exe-profile-window__interests li { padding: 4px 0; break-inside: avoid; }
+.ik-exe-profile-window__interests label { cursor: pointer; display: inline-flex; align-items: center; gap: 8px; }
+.ik-exe-profile-window__interests input { appearance: none; width: 18px; height: 18px; margin: 0; background: var(--ik-black); border: 2px solid var(--ik-glow); cursor: pointer; display: grid; place-items: center; }
+.ik-exe-profile-window__interests input:checked::after { content: ""; width: 8px; height: 8px; background: var(--ik-glow); }
+.ik-exe-profile-window__specs { margin: 0; display: grid; grid-template-columns: max-content 1fr; gap: 8px 18px; }
+.ik-exe-profile-window__specs dt { color: var(--ik-pink); font-weight: bold; }
+.ik-exe-profile-window__specs dd { margin: 0; }
+.ik-exe-profile-window__status {
+  display: flex;
+  justify-content: space-between;
+  gap: 8px;
+  flex-wrap: wrap;
+  padding: 3px 6px;
+  font: 12px var(--ik-ui-font);
+  color: var(--ik-black);
+  border-top: 2px solid var(--ik-hi);
+}
+@keyframes ik-exe-profile-window-blink { 50% { opacity: 0; } }
+@media (prefers-reduced-motion: reduce) {
+  .ik-exe-profile-window__cursor::after { animation: none; }
+}

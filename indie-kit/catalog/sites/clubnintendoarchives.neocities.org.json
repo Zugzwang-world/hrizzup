@@ -1,0 +1,47 @@
+{
+  "site": "clubnintendoarchives.neocities.org",
+  "url": "https://clubnintendoarchives.neocities.org",
+  "title": "Club Nintendo archives",
+  "fetched": [
+    "https://clubnintendoarchives.neocities.org/"
+  ],
+  "summary": "Fan archive page; only text was captured: greeting, update line and credits. Little markup visible.",
+  "aesthetics": [
+    "fansite"
+  ],
+  "palette": [],
+  "fonts": [],
+  "layout": "Apparent single column: greeting block, short body, last-updated line, footer credits.",
+  "elements": [
+    {
+      "pattern": "last-updated-stamp",
+      "category": "social",
+      "where": "https://clubnintendoarchives.neocities.org/",
+      "desc": "Dated last-updated line near the top.",
+      "standout": false
+    },
+    {
+      "pattern": "changelog-update-log",
+      "category": "content",
+      "where": "https://clubnintendoarchives.neocities.org/",
+      "desc": "Single inline link leading to an updates rundown page.",
+      "standout": false
+    },
+    {
+      "pattern": "credits-list",
+      "category": "content",
+      "where": "https://clubnintendoarchives.neocities.org/",
+      "desc": "Footer credits for creator and graphics, art portfolio link and fansite disclaimer.",
+      "standout": false
+    },
+    {
+      "pattern": "webmaster-says-box",
+      "category": "content",
+      "where": "https://clubnintendoarchives.neocities.org/",
+      "desc": "Character-attributed greeting at the top, quote-style, as if a mascot speaks.",
+      "standout": false
+    }
+  ],
+  "third_party": [],
+  "notable": "Mascot-voiced greeting opens a fan archive."
+}

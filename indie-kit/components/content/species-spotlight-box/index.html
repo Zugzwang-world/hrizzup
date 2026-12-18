@@ -1,0 +1,48 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Species spotlight box - indie-kit</title>
+<link rel="stylesheet" href="style.css">
+</head>
+<body class="ik-demo">
+<main class="ik-demo__stage">
+<!-- ik:start -->
+<aside class="ik-species-spotlight-box" aria-label="Butterfly of the moment">
+  <p class="ik-species-spotlight-box__kicker">~ from the field guide ~</p>
+  <div class="ik-species-spotlight-box__plate">
+    <svg class="ik-species-spotlight-box__fly" viewBox="0 0 200 160" role="img" aria-label="Illustration of the butterfly, wings open" xmlns="http://www.w3.org/2000/svg">
+      <g class="ik-species-spotlight-box__wings">
+        <g class="ik-species-spotlight-box__wing">
+          <path d="M100 74 C70 20 18 14 14 52 C12 74 40 84 100 82z" class="up"/>
+          <path d="M100 82 C60 84 28 104 40 132 C52 152 88 130 100 90z" class="lo"/>
+          <circle cx="44" cy="52" r="9" class="sp"/><circle cx="62" cy="108" r="6" class="sp"/>
+          <path d="M100 74 C70 20 18 14 14 52 C12 74 40 84 100 82z M100 82 C60 84 28 104 40 132 C52 152 88 130 100 90z" fill="none" class="ed"/>
+        </g>
+        <g class="ik-species-spotlight-box__wing ik-species-spotlight-box__wing--r">
+          <path d="M100 74 C70 20 18 14 14 52 C12 74 40 84 100 82z" class="up"/>
+          <path d="M100 82 C60 84 28 104 40 132 C52 152 88 130 100 90z" class="lo"/>
+          <circle cx="44" cy="52" r="9" class="sp"/><circle cx="62" cy="108" r="6" class="sp"/>
+          <path d="M100 74 C70 20 18 14 14 52 C12 74 40 84 100 82z M100 82 C60 84 28 104 40 132 C52 152 88 130 100 90z" fill="none" class="ed"/>
+        </g>
+      </g>
+      <ellipse cx="100" cy="82" rx="4.5" ry="30" class="bd"/>
+      <path d="M98 54 q-10 -22 -22 -26 M102 54 q10 -22 22 -26" class="an"/>
+    </svg>
+  </div>
+  <h2 class="ik-species-spotlight-box__name">Lantern Swallowtail</h2>
+  <p class="ik-species-spotlight-box__latin">Papilio lucernaria <span>(not a real one)</span></p>
+  <dl class="ik-species-spotlight-box__facts">
+    <div><dt>wingspan</dt><dd>9 cm</dd></div>
+    <div><dt>flies</dt><dd>May to August</dd></div>
+    <div><dt>likes</dt><dd>lilac, warm stones</dd></div>
+  </dl>
+  <p class="ik-species-spotlight-box__note">Glides slowly at dusk with wings that glow like paper lamps. I spotted one on the garden gate.</p>
+  <button class="ik-species-spotlight-box__btn" type="button">show another species</button>
+</aside>
+<!-- ik:end -->
+</main>
+<script src="script.js"></script>
+</body>
+</html>

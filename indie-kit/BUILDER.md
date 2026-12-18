@@ -53,9 +53,55 @@ AI-assisted site builder will restyle. Your prompt gives you an assignment id su
   to prove text stays readable. Canvas loops pause when the tab is hidden.
 - **toys** and **widgets**: fully playable or usable, with a reset; state is remembered
   only where it helps.
+- **motion**: a motion preset is a reusable animation, not a widget. The root class
+  `.ik-<slug>` goes on ANY element to animate it (for a set, `.ik-<slug>--<variant>`), and
+  uses only transform, opacity, filter, clip-path or custom properties, so it works on
+  text, pictures and boxes alike. The demo is a labelled specimen sheet that fills the
+  frame and shows the same motion on at least three different things (for example a drawn
+  sticker, a heading and a button), with a Replay button for one-shot motions and a pause
+  switch for loops. Tokens: `--ik-duration`, `--ik-delay`, `--ik-ease`, and whichever of
+  `--ik-distance`, `--ik-angle`, `--ik-scale` fits; stagger order comes from a `--ik-i`
+  custom property set in the markup, not from script. One-shot motions end in the
+  element's natural resting state. Under reduced motion, movement becomes a short fade or
+  nothing. In the README, Customise is a table of the tokens with sensible ranges, and
+  Remix ideas says what the motion suits. Script only for the demo's replay and pause
+  controls, or where the motion truly needs it.
 - **navigation**, **forms**, **content**, **social**, **windows**, **decorations**,
   **text-effects**: links are `href="#"`; show the active or current state; every control
   works from the keyboard.
+
+## Template assignments (ids starting `T-`)
+
+Each line of the `.jsonl` file is our survey notes for one featured site: `{"site", "url",
+"summary", "aesthetics", "palette", "fonts", "layout", "elements": [{"pattern", "desc"}],
+"notable"}`. Build ONE complete, original home page per line that is put together the same
+way as that site: the same kind of layout, the same mix and order of elements, the same
+mood. It is a starter template a newcomer could fill with their own things.
+
+- Everything on the page is invented: a different site name, owner, text, characters and
+  artwork from the real site. You have only the notes; do not fetch the site, and do not
+  reuse its name, its words or its characters. Colours follow the described palette family
+  in your own values, exposed as tokens.
+- Category `templates`. Claim the slug first with a plain `mkdir
+  components/templates/<slug>` (the folder `components/templates` may need creating with
+  `mkdir -p components/templates` once). The slug is a short description of the look and
+  structure, for example `pastel-diary-three-column`, never the site's name.
+- meta: `"category": "templates"`, `"pattern": "home-page-template"`, `"provenance":
+  "observed"`, `"sources": [{"site": <site>, "url": <url>, "note": one sentence in your own
+  words on what the page borrows: its structure and mood}]`. `slots` lists every section.
+- The root `.ik-<slug>` is the whole page shell. Every section inside is a BEM part named
+  after what it is (`__nav`, `__status`, `__updates`, `__buttons`, ...), so a tool can swap
+  or remove sections. Keep each section's markup self-contained.
+- Build every element in the notes that makes sense on a home page (at least six
+  sections), each with believable invented content, working controls where the note
+  describes behaviour, and sound only on request.
+- The page may scroll, and should if the notes describe a long page. The first 900x600 must
+  look complete and inviting; it collapses to one column at 320px.
+- README: "Seen on" gives the site link and one line on what was borrowed. "Anatomy" lists
+  the sections in order and, for each, the kit pattern it corresponds to (the `pattern`
+  value from the notes, without `new:`), so the template doubles as a recipe.
+- A template is about as big as three ordinary components. Take the time to make each one
+  feel like a real, loved personal site.
 
 ## Observed assignments (ids starting `O-`)
 

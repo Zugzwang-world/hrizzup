@@ -1,0 +1,32 @@
+{
+  "id": "widgets/fold-away-text-sections",
+  "name": "Fold-away text sections",
+  "category": "widgets",
+  "pattern": "accordion-details",
+  "summary": "Text sections that each end with a small 'click once to hide text' line which folds that section away, plus a fold-all link.",
+  "tags": ["accordion", "collapse", "sections", "text", "hide", "page"],
+  "aesthetics": ["handmade", "cottagecore", "nature"],
+  "provenance": "observed",
+  "sources": [
+    {
+      "site": "aliceinavocadoland.neocities.org",
+      "url": "https://aliceinavocadoland.neocities.org/",
+      "note": "Each block of text ends with a small 'click once to hide text' line that collapses the block."
+    }
+  ],
+  "tokens": {
+    "--ik-font": "body font",
+    "--ik-head-font": "heading font",
+    "--ik-paper": "page card background",
+    "--ik-ink": "text colour",
+    "--ik-flesh": "pale accent and halo",
+    "--ik-skin": "frame and dotted rule colour",
+    "--ik-stone": "heading and hover colour",
+    "--ik-fold-time": "fold animation length"
+  },
+  "slots": ["site title and tagline", "section headings and text", "hide and unfold labels (data-ik-hide-label, data-ik-show-label)"],
+  "js": true,
+  "motion": "css",
+  "a11y": "Each toggle is a button with aria-expanded and aria-controls; folded text is inert so it leaves the tab order; reduced motion folds instantly.",
+  "seen_on": []
+}

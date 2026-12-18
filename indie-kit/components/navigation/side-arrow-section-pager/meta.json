@@ -1,0 +1,33 @@
+{
+  "id": "navigation/side-arrow-section-pager",
+  "name": "Side arrow section pager",
+  "category": "navigation",
+  "pattern": "pagination-comic-style",
+  "summary": "A framed page with big arrow buttons on its left and right sides that step through the sections one by one.",
+  "tags": ["pager", "arrows", "sections", "museum", "previous", "next"],
+  "aesthetics": ["handmade", "minimal", "stationery"],
+  "provenance": "observed",
+  "sources": [
+    {
+      "site": "tabf5.com",
+      "url": "https://tabf5.com/museum",
+      "note": "On desktop, left and right SVG arrow buttons sit at the sides of the page and move the reader between its sections."
+    }
+  ],
+  "tokens": {
+    "--ik-font": "page font",
+    "--ik-wall": "page and button face",
+    "--ik-ink": "text colour",
+    "--ik-arrow": "arrow colour",
+    "--ik-arrow-hover": "arrow hover colour",
+    "--ik-arrow-off": "disabled arrow colour",
+    "--ik-frame": "frame and button border",
+    "--ik-plaque": "inner gold rule",
+    "--ik-slide-time": "section slide-in time"
+  },
+  "slots": ["section headings and text", "arrow labels", "data-ik-loop (wrap around)"],
+  "js": true,
+  "motion": "css",
+  "a11y": "Real buttons with labels; Left and Right arrow keys work inside the component; the section area is a polite live region; ends are disabled; with reduced motion sections swap without sliding.",
+  "seen_on": []
+}

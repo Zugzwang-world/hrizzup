@@ -1,0 +1,34 @@
+{
+  "id": "navigation/bracketed-page-numbers",
+  "name": "Bracketed page numbers",
+  "category": "navigation",
+  "pattern": "pagination-comic-style",
+  "summary": "Numbered page links where the current page sits in [square brackets], with prev and next and a Back to Directory button.",
+  "tags": ["pagination", "page numbers", "brackets", "directory", "gallery", "sketchbook"],
+  "aesthetics": ["handmade", "web1", "stationery"],
+  "provenance": "observed",
+  "sources": [
+    {
+      "site": "humanfinny.neocities.org",
+      "url": "https://humanfinny.neocities.org/",
+      "note": "Page navigators mark the current page with square brackets, and each page offers a Back to Directory button."
+    }
+  ],
+  "tokens": {
+    "--ik-font": "UI font",
+    "--ik-paper": "card background",
+    "--ik-ink": "text colour",
+    "--ik-line": "borders and shadows",
+    "--ik-link": "page link colour",
+    "--ik-current": "current page colour and focus ring",
+    "--ik-plate-a": "drawing colour one",
+    "--ik-plate-b": "drawing colour two",
+    "--ik-button-bg": "directory button colour",
+    "--ik-button-shadow": "directory button shadow"
+  },
+  "slots": ["breadcrumb", "title", "page captions (in script.js)", "number of pages", "data-ik-page (starting page)"],
+  "js": true,
+  "motion": "css",
+  "a11y": "A labelled nav; the current page uses aria-current, brackets and bold; prev and next disable at the ends; the page area is a polite live region; the fade is off with reduced motion.",
+  "seen_on": []
+}

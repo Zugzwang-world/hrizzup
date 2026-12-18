@@ -1,0 +1,27 @@
+{
+  "id": "content/userbox-chip-row",
+  "name": "Userbox chip row",
+  "category": "content",
+  "pattern": "userbox-set",
+  "summary": "A wrapping row of two-part chips, an icon or flag block plus a label, that open a longer line about each one when pressed.",
+  "tags": ["userbox", "chips", "badges", "profile", "about", "icons", "pixel"],
+  "aesthetics": ["pixel", "maximalist", "arcade"],
+  "provenance": "observed",
+  "sources": [{"site": "zhongvie.neocities.org", "url": "https://zhongvie.neocities.org/", "note": "A row of small chips each pairing a flag or icon with a short label such as game dev, coffee and a personality type."}],
+  "tokens": {
+    "--ik-font": "body font",
+    "--ik-pixel": "chip and heading font",
+    "--ik-card": "profile card colour",
+    "--ik-ink": "text colour",
+    "--ik-edge": "outline and hard-shadow colour",
+    "--ik-chip-h": "chip height",
+    "--ik-accent": "card shadow and focus accent",
+    "--ik-chip-bg": "chip label background",
+    "--ik-c": "per-chip icon block colour (set by modifier)"
+  },
+  "slots": ["profile name and tagline", "chip labels", "chip icons (inline SVG)", "long text per chip (data-ik-more)"],
+  "js": true,
+  "motion": "css",
+  "a11y": "Chips are toggle buttons (aria-pressed) and the long text appears in a polite live region; the hover lift is removed under reduced motion.",
+  "seen_on": []
+}

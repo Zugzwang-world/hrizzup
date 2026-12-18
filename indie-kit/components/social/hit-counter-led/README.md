@@ -30,7 +30,8 @@ Our survey of popular Neocities sites saw versions of it on:
 | `--ik-label` | label text colour |
 | `--ik-led-on`, `--ik-led-off`, `--ik-glow` | lit, unlit and glow colours |
 | `--ik-glass` | display glass |
-| `--ik-digit-width` | digit size |
+| `--ik-digit-width` | digit size (the glass and gaps scale with it) |
+| `--ik-text-size` | label, model plate and button text |
 | `--ik-power-up` | segment fade time |
 
 Slots: label, model line, `data-ik-start`, `data-ik-digits`. Remove the `__poke` button on a real site.

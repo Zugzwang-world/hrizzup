@@ -27,8 +27,8 @@
   --ik-font: "Trebuchet MS", sans-serif;
   --ik-frame: #0a0b1c;
   --ik-frame-edge: #4a4f94;
-  --ik-accent: #e0344d;
-  --ik-accent-text: #ffffff;
+  --ik-accent: #ffc94a;
+  --ik-accent-text: #1a1230;
   --ik-bar-bg: rgba(10, 11, 28, 0.82);
   --ik-text: #f1f2ff;
   --ik-muted: #b8bbe6;
@@ -73,13 +73,13 @@
   position: absolute;
   left: 50%;
   top: 50%;
-  width: clamp(54px, 14%, 84px);
-  aspect-ratio: 3 / 2;
-  transform: translate(-50%, -50%);
-  background: var(--ik-accent);
-  border: 2px solid var(--ik-accent-text);
-  border-radius: 14px;
-  box-shadow: 0 3px 0 rgba(0, 0, 0, 0.5);
+  width: clamp(56px, 13%, 82px);
+  aspect-ratio: 1;
+  transform: translate(-50%, -50%) rotate(-8deg);
+  background: repeating-conic-gradient(var(--ik-accent) 0 10deg, color-mix(in srgb, var(--ik-accent) 60%, #fff) 10deg 20deg);
+  border: 3px solid var(--ik-accent-text);
+  border-radius: 50%;
+  box-shadow: inset 0 0 0 5px var(--ik-accent), inset 0 0 0 7px var(--ik-accent-text), 4px 4px 0 var(--ik-accent-text);
   transition: transform 0.15s;
 }
 .ik-video-embed-facade__play::after {
@@ -89,12 +89,25 @@
   top: 50%;
   transform: translate(-35%, -50%);
   border-style: solid;
-  border-width: 0.9em 0 0.9em 1.5em;
+  border-width: 0.9em 0 0.9em 1.4em;
   border-color: transparent transparent transparent var(--ik-accent-text);
-  font-size: clamp(8px, 2vw, 14px);
+  font-size: clamp(8px, 1.8vw, 13px);
+}
+.ik-video-embed-facade__play::before {
+  content: "PLAY";
+  position: absolute;
+  left: 50%;
+  bottom: -1.9em;
+  transform: translateX(-50%) rotate(4deg);
+  padding: 1px 6px;
+  font: bold 11px "Courier New", Courier, monospace;
+  letter-spacing: 2px;
+  color: var(--ik-accent-text);
+  background: var(--ik-accent);
+  border: 2px solid var(--ik-accent-text);
 }
 .ik-video-embed-facade__facade:hover .ik-video-embed-facade__play,
-.ik-video-embed-facade__facade:focus-visible .ik-video-embed-facade__play { transform: translate(-50%, -50%) scale(1.12); }
+.ik-video-embed-facade__facade:focus-visible .ik-video-embed-facade__play { transform: translate(-50%, -50%) rotate(0deg) scale(1.1); }
 .ik-video-embed-facade__facade:focus-visible,
 .ik-video-embed-facade__toggle:focus-visible,
 .ik-video-embed-facade__seek:focus-visible { outline: 3px solid #ffd98a; outline-offset: -3px; }

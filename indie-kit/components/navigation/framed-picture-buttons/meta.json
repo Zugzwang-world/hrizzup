@@ -1,0 +1,35 @@
+{
+  "id": "navigation/framed-picture-buttons",
+  "name": "Framed picture buttons",
+  "category": "navigation",
+  "pattern": "icon-button-nav",
+  "summary": "Three hand-drawn pictures in different frames hang on a wall by cords; each is a link with a caption and swings when hovered.",
+  "tags": ["picture-buttons", "frames", "captions", "gallery-wall", "icons", "entrance", "navigation"],
+  "aesthetics": ["cottagecore", "handmade", "nature"],
+  "provenance": "observed",
+  "sources": [
+    {
+      "site": "aliceinavocadoland.neocities.org",
+      "url": "https://aliceinavocadoland.neocities.org/",
+      "note": "Three framed picture buttons with captions: a computer to enter, a music player for a music blog, and leaves for about me."
+    }
+  ],
+  "tokens": {
+    "--ik-font": "font for captions",
+    "--ik-ink": "text and caption border",
+    "--ik-card": "caption background",
+    "--ik-string": "hanging cord colour",
+    "--ik-gilt-a": "gold frame light",
+    "--ik-gilt-b": "gold frame dark",
+    "--ik-wood-a": "wood frame light",
+    "--ik-wood-b": "wood frame dark",
+    "--ik-oval": "oval frame colour",
+    "--ik-size": "frame width",
+    "--ik-swing": "swing time"
+  },
+  "slots": ["title and subtitle", "three pictures (inline SVG)", "captions", "frame style per item"],
+  "js": true,
+  "motion": "css",
+  "a11y": "Each picture is a link whose caption is real text; the SVGs are decorative; the current link has aria-current and the plaque is a polite live region; reduced motion stops the swing.",
+  "seen_on": []
+}

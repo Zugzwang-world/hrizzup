@@ -1,0 +1,41 @@
+/* Demo backdrop: dusk sky with a low moon. */
+.ik-demo { margin: 0; }
+.ik-demo__stage {
+  min-height: 100vh; box-sizing: border-box; display: grid; place-items: center; padding: 20px;
+  background:
+    radial-gradient(circle at 82% 18%, #f6efd0 0 28px, rgba(246, 239, 208, .18) 29px 70px, transparent 71px),
+    linear-gradient(#0f1830, #26325e 60%, #4b4472);
+}
+
+.ik-lone-word-doorway {
+  --ik-font: Georgia, "Times New Roman", serif;
+  --ik-ink: #ece6d4;
+  --ik-dim: #9aa3c4;
+  --ik-link: #ffcf6e;
+  --ik-link-hover: #fff3c9;
+  --ik-line: #ffcf6e;
+  --ik-size: clamp(20px, 3.7vw, 32px);
+  --ik-hover-time: .35s;
+  box-sizing: border-box; width: min(100%, 720px); padding: clamp(12px, 4vw, 40px);
+  font-family: var(--ik-font); color: var(--ik-ink); text-align: left;
+}
+.ik-lone-word-doorway__count { margin: 0 0 18px; font-size: 14px; letter-spacing: .3em; color: var(--ik-dim); }
+.ik-lone-word-doorway__text { margin: 0; font-size: var(--ik-size); font-style: italic; line-height: 1.7; }
+.ik-lone-word-doorway__text.is-in { animation: ik-lone-word-doorway-in .7s ease-out; }
+.ik-lone-word-doorway__link {
+  position: relative; font-style: normal; font-weight: bold; color: var(--ik-link); text-decoration: none;
+  padding: 0 .04em; letter-spacing: 0; transition: letter-spacing var(--ik-hover-time), color var(--ik-hover-time), text-shadow var(--ik-hover-time);
+  background: linear-gradient(var(--ik-line), var(--ik-line)) 0 100% / 100% 2px no-repeat;
+}
+.ik-lone-word-doorway__link:hover, .ik-lone-word-doorway__link:focus-visible {
+  letter-spacing: .14em; color: var(--ik-link-hover); text-shadow: 0 0 14px var(--ik-link);
+  background-size: 100% 100%; background-image: linear-gradient(rgba(255, 207, 110, .22), rgba(255, 207, 110, .22));
+}
+.ik-lone-word-doorway__link:focus-visible { outline: 2px solid var(--ik-link-hover); outline-offset: 3px; }
+.ik-lone-word-doorway__foot { margin: 36px 0 0; font-size: 13px; letter-spacing: .08em; color: var(--ik-dim); }
+@keyframes ik-lone-word-doorway-in { from { opacity: 0; transform: translateY(8px); } to { opacity: 1; transform: none; } }
+@media (prefers-reduced-motion: reduce) {
+  .ik-lone-word-doorway__text.is-in { animation: none; }
+  .ik-lone-word-doorway__link { transition: none; }
+  .ik-lone-word-doorway__link:hover, .ik-lone-word-doorway__link:focus-visible { letter-spacing: 0; }
+}

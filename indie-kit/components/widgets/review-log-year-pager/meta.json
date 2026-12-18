@@ -1,0 +1,29 @@
+{
+  "id": "widgets/review-log-year-pager",
+  "name": "Review log with year pager",
+  "category": "widgets",
+  "pattern": "media-log-table",
+  "summary": "Game review entries laid out as tables (cover, title and stars, developer/year/platform row, long review) with a year pager that star-brackets the current year.",
+  "tags": ["reviews", "games", "table", "log", "pager", "year"],
+  "aesthetics": ["web1", "arcade", "handmade"],
+  "provenance": "observed",
+  "sources": [
+    { "site": "gamera.neocities.org", "url": "https://gamera.neocities.org/gamelog", "note": "Reviews were laid out in tables with a cover, a title row, a developer, year and platform row and a long review, with a year pager that marked the current year with stars and brackets." }
+  ],
+  "tokens": {
+    "--ik-font": "font",
+    "--ik-page": "page colour",
+    "--ik-ink": "text colour",
+    "--ik-head": "heading and title row colour",
+    "--ik-head-ink": "text on the heading",
+    "--ik-line": "border colour",
+    "--ik-row": "facts row and pager background",
+    "--ik-star": "star and label accent",
+    "--ik-pager": "current year background",
+    "--ik-pager-ink": "current year text"
+  },
+  "slots": ["each review table (cover class, title, stars, developer, year, platform, review text)", "year buttons and data-year on tables", "heading"],
+  "js": true,
+  "motion": "none",
+  "a11y": "Reviews are real tables with header cells; covers have text labels; year buttons use aria-current and arrow keys move between them; star counts have text labels."
+}

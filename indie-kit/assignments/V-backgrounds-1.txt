@@ -1,1 +1,14 @@
-backgrounds/aurora-waves\nbackgrounds/bubbles-underwater\nbackgrounds/circuit-lines\nbackgrounds/city-skyline-night\nbackgrounds/clouds-drifting\nbackgrounds/confetti-drift\nbackgrounds/damask-floral-wallpaper\nbackgrounds/dither-gradient\nbackgrounds/falling-leaves-autumn\nbackgrounds/fireflies\nbackgrounds/gradient-shift\nbackgrounds/halftone-dots\nbackgrounds/lava-lamp-blobs\nbackgrounds/matrix-rain-canvas\n
+backgrounds/aurora-waves
+backgrounds/bubbles-underwater
+backgrounds/circuit-lines
+backgrounds/city-skyline-night
+backgrounds/clouds-drifting
+backgrounds/confetti-drift
+backgrounds/damask-floral-wallpaper
+backgrounds/dither-gradient
+backgrounds/falling-leaves-autumn
+backgrounds/fireflies
+backgrounds/gradient-shift
+backgrounds/halftone-dots
+backgrounds/lava-lamp-blobs
+backgrounds/matrix-rain-canvas

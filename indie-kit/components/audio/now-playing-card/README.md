@@ -29,6 +29,7 @@ Our survey of popular Neocities sites saw versions of it on:
 | `--ik-font`, `--ik-mono` | headline and small-text type |
 | `--ik-pink`, `--ik-cyan`, `--ik-mint`, `--ik-violet`, `--ik-cream` | the palette |
 | `--ik-card` | card background |
+| `--ik-size` | overall scale: the card is sized in `em`, so one value grows or shrinks it |
 
 Slots: caption, footer line, `data-ik-tracks`, `TUNES` names. For a static "last heard" card, remove the buttons and just set the title and artist text.
 

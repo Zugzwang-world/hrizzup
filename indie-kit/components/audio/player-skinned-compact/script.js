@@ -5,7 +5,7 @@
   // t title, a artist, b bpm (eighth-note steps), r root midi, s scale, p 16-step pattern (digits = scale degrees),
   // c chord offsets (one per bar, 4 bars), w oscillator, g gain, d drums
   const TUNES = [
-    { t: 'Winamp Llama Remix', a: 'Whipping Post', b: 128, r: 57, s: 'min', p: '0.02.47.4.2.0.2.', c: [0,5,3,4], w: 'square', g: 0.1, d: 1 },
+    { t: 'Alpaca Shuffle (Desktop Remix)', a: 'Whipping Post', b: 128, r: 57, s: 'min', p: '0.02.47.4.2.0.2.', c: [0,5,3,4], w: 'square', g: 0.1, d: 1 },
     { t: 'Skin Deep', a: 'Pixel Pedlars', b: 112, r: 62, s: 'pen', p: '04.24.74.2.47.2.', c: [0,2,3,1], w: 'square', g: 0.1, d: 1 },
     { t: 'Registered To: You', a: 'Shareware Sam', b: 96, r: 60, s: 'maj', p: '0.2.4.2.5.4.2.0.', c: [0,3,4,0], w: 'triangle', g: 0.3 },
     { t: 'Buffering Forever', a: 'The 56k Choir', b: 84, r: 55, s: 'min', p: '0.3.5.3.7.5.3.2.', c: [0,2,5,4], w: 'sawtooth', g: 0.07, d: 1 },

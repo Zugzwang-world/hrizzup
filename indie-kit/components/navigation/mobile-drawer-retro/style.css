@@ -128,6 +128,8 @@
   padding-bottom: 6px;
 }
 .ik-mobile-drawer-retro__page p { margin: 0 0 10px; }
+.ik-mobile-drawer-retro__sub { margin: 14px 0 4px; font-family: "Times New Roman", Times, serif; font-size: 19px; color: var(--ik-title); }
+.ik-mobile-drawer-retro__todo { margin: 0 0 12px; padding-left: 22px; list-style: square; }
 .ik-mobile-drawer-retro__note {
   background: #ffffc8;
   border: 1px solid var(--ik-edge);

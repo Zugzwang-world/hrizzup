@@ -18,6 +18,7 @@ Our survey of popular Neocities sites saw versions of it on:
 - `__head` and `__ping` - title bar and its pulsing status dot
 - `__grid` (a `<dl>`) with `__row` pairs; `__online`, `__total`, `__today`, `__best`, `__since` are the value cells
 - `__row--hot` - the highlighted "online now" row
+- `__week` (a `<figure>`) with `__bars`, each `__bar` holding a `__fill` and a `__day` label; the busiest day gets `__bar--top`
 - `__note` - the small joke underneath
 
 ## Customise
@@ -29,11 +30,13 @@ Our survey of popular Neocities sites saw versions of it on:
 | `--ik-hot` | online-now label |
 | `--ik-num-bg`, `--ik-num-text` | number windows |
 | `--ik-border` | outline |
+| `--ik-size` | base text size; the whole panel scales from it |
+| `--ik-bar` | weekly bar colour |
 
-Slots: title, `data-ik-total`, `data-ik-online`, `data-ik-since`, the footnote.
+Slots: title, `data-ik-total`, `data-ik-online`, `data-ik-since`, `data-ik-week` (seven comma-separated daily visit counts, Monday first), the footnote.
 
 ## Behaviour
-On load the total and today's count go up by one for this browser and are saved in `localStorage` under `ik:visitor-stats-box` (today resets at midnight). Every four seconds, while the tab is visible, "online now" may drift by one and the record updates. A real site would read these from a server. Reduced motion stops the dot pulsing.
+On load the total and today's count go up by one for this browser and are saved in `localStorage` under `ik:visitor-stats-box` (today resets at midnight). Every four seconds, while the tab is visible, "online now" may drift by one and the record updates. The weekly bars are sized from `data-ik-week` relative to the busiest day, which is drawn in the hot colour. A real site would read these from a server. Reduced motion stops the dot pulsing and the bars growing.
 
 ## Accessibility
 A definition list, so each label is paired with its value. Values change silently (no live region) to avoid noise. Light-green numbers on near-black pass 4.5:1.

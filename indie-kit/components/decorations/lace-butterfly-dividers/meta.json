@@ -1,0 +1,31 @@
+{
+  "id": "decorations/lace-butterfly-dividers",
+  "name": "Lace and butterfly dividers",
+  "category": "decorations",
+  "pattern": "divider-lace-ribbon",
+  "summary": "A coordinated set of lace edges, a butterfly ribbon, a butterfly chain, a lace tile band and lace-cornered cards, all drawn in CSS and one SVG symbol.",
+  "tags": ["divider", "lace", "butterfly", "ribbon", "border", "tile"],
+  "aesthetics": ["cottagecore", "kawaii", "stationery"],
+  "provenance": "observed",
+  "sources": [
+    {
+      "site": "dreamy.neocities.org",
+      "url": "https://dreamy.neocities.org/",
+      "note": "Lace overlays, butterfly dividers and tiles all taken from one coordinated asset set."
+    }
+  ],
+  "tokens": {
+    "--ik-lace": "lace fill colour",
+    "--ik-lace-dark": "lace outline colour",
+    "--ik-wing": "butterfly colour",
+    "--ik-wing-2": "second butterfly colour",
+    "--ik-paper": "page paper colour",
+    "--ik-ink": "card text colour",
+    "--ik-flap-time": "one wing flap"
+  },
+  "slots": ["card headings and text", "number of butterflies in the chain", "colour theme via the --blue modifier"],
+  "js": false,
+  "motion": "css",
+  "a11y": "Every divider is decorative: role separator, butterflies are aria-hidden; wings stop flapping with reduced motion and the flap is slower than three times a second.",
+  "seen_on": []
+}

@@ -9,6 +9,7 @@
     const text = root.querySelector('[data-ik-text]');
     const where = root.querySelector('[data-ik-where]');
     const url = root.querySelector('[data-ik-url]');
+    const history = root.querySelector('[data-ik-history]');
     if (!bar || !topEntries.length) return;
 
     const menuOf = (btn) => btn.parentElement.querySelector('.ik-bookmarks-bar__menu');
@@ -34,7 +35,16 @@
       const page = a.dataset.ikPage || a.textContent.trim();
       if (title) title.textContent = page;
       if (where) where.textContent = page;
-      if (text) text.textContent = 'Pretend this is the page called "' + page + '". On a real site, this link would simply take you there.';
+      if (text) text.textContent = a.dataset.ikBlurb || ('Pretend this is the page called "' + page + '". On a real site, this link would simply take you there.');
+      if (history) {
+        history.querySelectorAll('li > span').forEach((t) => { if (t.textContent === 'just now') t.textContent = 'a moment ago'; });
+        const li = document.createElement('li');
+        const when = document.createElement('span');
+        when.textContent = 'just now';
+        li.append(page + ' ', when);
+        history.prepend(li);
+        while (history.children.length > 5) history.lastElementChild.remove();
+      }
       if (url) url.textContent = 'favourites://' + page.toLowerCase().replace(/[^a-z0-9]+/g, '-').replace(/^-|-$/g, '');
       root.querySelectorAll('[aria-current="page"]').forEach((el) => el.removeAttribute('aria-current'));
       a.setAttribute('aria-current', 'page');

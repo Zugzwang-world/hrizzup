@@ -1,7 +1,11 @@
 (() => {
   'use strict';
 
-  const KEY = 'ik:fridge-magnets-poetry';
+  const KEY = 'ik:fridge-magnets-poetry:v2';
+  const SUFFIXES = new Set(['s', 'ed', 'ing', 'ly']);
+  // A starter poem already sits in the strip so the board shows what it is for.
+  const SEED = [['the', 'kettle', 'hum', 's'], ['like', 'tiny', 'thunder']];
+  const STRIP_TOP = 68; // percent of board height where the poem strip begins
   const WORDS = [
     'moon', 'soft', 'toast', 'whisper', 'the', 'a', 'and', 'of', 'my', 'your', 'is', 'are',
     'sleepy', 'river', 'borrow', 'tangle', 'dream', 'kettle', 'quietly', 'never', 'always',
@@ -13,6 +17,7 @@
   document.querySelectorAll('.ik-fridge-magnets-poetry').forEach((root) => {
     const board = root.querySelector('.ik-fridge-magnets-poetry__board');
     const poem = root.querySelector('.ik-fridge-magnets-poetry__poem');
+    const note = root.querySelector('.ik-fridge-magnets-poetry__note');
     if (!board) return;
     const tiles = [];
     let top = 1;
@@ -33,13 +38,57 @@
       try { localStorage.setItem(KEY, JSON.stringify(tiles.map((t) => [t.x, t.y, t.rot]))); } catch (err) { /* ignore */ }
     };
 
-    const scatter = () => {
-      const cols = 7;
-      WORDS.forEach((_, i) => {
+    // Lay every magnet out without overlaps: seed poem in the strip, the rest packed
+    // into rows above it, skipping the shopping-list note in the top corner.
+    const scatter = (withSeed) => {
+      const bw = board.clientWidth;
+      const bh = board.clientHeight;
+      if (!bw || !bh) return;
+      const gap = Math.max(6, bw * 0.012);
+      const used = new Set();
+      if (withSeed) {
+        const seedRows = SEED.length;
+        SEED.forEach((line, li) => {
+          let cx = bw * 0.06 + li * bw * 0.05;
+          const cy = bh * (STRIP_TOP / 100) + ((bh * (1 - STRIP_TOP / 100)) / (seedRows + 1)) * (li + 1) - tiles[0].el.offsetHeight / 2;
+          line.forEach((word) => {
+            const i = WORDS.findIndex((w, k) => w === word && !used.has(k));
+            if (i < 0) return;
+            used.add(i);
+            const t = tiles[i];
+            const tight = SUFFIXES.has(word);
+            if (tight) cx -= gap * 0.7;
+            t.x = (cx / bw) * 100;
+            t.y = (cy / bh) * 100;
+            t.rot = Math.round((Math.random() * 4 - 2) * 10) / 10;
+            cx += t.el.offsetWidth + gap;
+            clampPos(t);
+            place(t);
+          });
+        });
+      }
+      const nr = note ? note.getBoundingClientRect() : null;
+      const br = board.getBoundingClientRect();
+      const noteBox = nr && nr.width ? { l: nr.left - br.left - gap, b: nr.bottom - br.top + gap } : null;
+      const order = tiles.map((_, i) => i).filter((i) => !used.has(i));
+      for (let i = order.length - 1; i > 0; i -= 1) {
+        const j = Math.floor(Math.random() * (i + 1));
+        [order[i], order[j]] = [order[j], order[i]];
+      }
+      const rowH = tiles[0].el.offsetHeight + gap * 1.3;
+      const limitY = withSeed ? bh * (STRIP_TOP / 100) - rowH * 0.6 : bh - rowH;
+      let x = gap;
+      let y = gap;
+      order.forEach((i) => {
         const t = tiles[i];
-        t.x = 1 + (i % cols) * (88 / cols) + Math.random() * 4;
-        t.y = 3 + Math.floor(i / cols) * 13.6 + Math.random() * 4;
-        t.rot = Math.round((Math.random() * 8 - 4) * 10) / 10;
+        const w = t.el.offsetWidth;
+        const right = noteBox && y < noteBox.b ? noteBox.l : bw - gap;
+        if (x + w > right) { x = gap + Math.random() * gap; y += rowH; }
+        if (y > limitY) y = limitY;
+        t.x = ((x + Math.random() * gap * 0.4) / bw) * 100;
+        t.y = ((y + Math.random() * gap * 0.3) / bh) * 100;
+        t.rot = Math.round((Math.random() * 6 - 3) * 10) / 10;
+        x += w + gap;
         clampPos(t);
         place(t);
       });
@@ -64,7 +113,7 @@
         restored = true;
       }
     } catch (err) { /* ignore */ }
-    if (!restored) scatter();
+    if (!restored) scatter(true);
 
     tiles.forEach((t) => {
       const el = t.el;
@@ -126,22 +175,32 @@
     });
 
     root.querySelector('[data-ik-action="shuffle"]').addEventListener('click', () => {
-      scatter();
-      poem.textContent = 'Fresh pile. Begin again.';
+      scatter(false);
+      poem.textContent = 'Fresh pile, empty strip. Begin again.';
     });
 
-    // Read the board like a page: group into lines top to bottom, words left to right.
+    // Read the poem strip like a page: lines top to bottom, words left to right.
+    // Suffix magnets (s, ed, ing, ly) join the word before them.
     root.querySelector('[data-ik-action="read"]').addEventListener('click', () => {
-      const sorted = tiles.slice().sort((a, b) => a.y - b.y);
+      const bh = board.clientHeight || 1;
+      const lineGap = ((tiles[0].el.offsetHeight * 0.6) / bh) * 100;
+      const inStrip = tiles.filter((t) => t.y + ((t.el.offsetHeight / bh) * 100) / 2 >= STRIP_TOP);
+      if (!inStrip.length) {
+        poem.textContent = 'The poem strip is empty. Slide a few words down below the dashed line.';
+        return;
+      }
       const lines = [];
-      sorted.forEach((t) => {
+      inStrip.sort((a, b) => a.y - b.y).forEach((t) => {
         const line = lines[lines.length - 1];
-        if (line && t.y - line.y < 7) line.items.push(t);
+        if (line && t.y - line.y < lineGap) line.items.push(t);
         else lines.push({ y: t.y, items: [t] });
       });
-      // Only count words that have been moved away from the starting pile's neat grid? Keep it simple:
-      const text = lines.map((l) => l.items.sort((a, b) => a.x - b.x).map((t) => t.el.textContent).join(' ')).join(' / ');
-      poem.textContent = text;
+      const text = lines.map((l) => l.items.sort((a, b) => a.x - b.x).reduce((acc, t) => {
+        const w = t.el.textContent;
+        if (!acc) return w;
+        return SUFFIXES.has(w) ? acc + w : `${acc} ${w}`;
+      }, '')).join(' / ');
+      poem.textContent = `\u201c${text}\u201d`;
     });
 
     window.addEventListener('resize', () => tiles.forEach((t) => { clampPos(t); place(t); }));

@@ -1,0 +1,34 @@
+{
+  "id": "navigation/animated-icon-sidebar-list",
+  "name": "Animated icon sidebar list",
+  "category": "navigation",
+  "pattern": "icon-button-nav",
+  "summary": "Vertical sidebar menu where every link has a tiny pixel icon that wiggles, flickers or opens on hover.",
+  "tags": ["sidebar", "icons", "menu", "pixel", "animated", "vertical"],
+  "aesthetics": ["pixel", "handmade", "cottagecore"],
+  "provenance": "observed",
+  "sources": [
+    {
+      "site": "monsieurdoll.neocities.org",
+      "url": "https://monsieurdoll.neocities.org/",
+      "note": "A vertical list of links, each with a small animated icon beside it: about, blog, shrines, my stuff, sources, archive and guestbook."
+    }
+  ],
+  "tokens": {
+    "--ik-font": "menu font",
+    "--ik-bg": "sidebar background",
+    "--ik-border": "outer border and shadow colour",
+    "--ik-text": "link text colour",
+    "--ik-icon": "icon colour",
+    "--ik-hover-bg": "hover and inner frame colour",
+    "--ik-active-bg": "current page background",
+    "--ik-active-text": "current page text colour",
+    "--ik-accent": "highlight (title, hover border, flame)",
+    "--ik-wiggle-time": "length of one icon animation loop"
+  },
+  "slots": ["menu title", "seven link labels", "footer line", "inline SVG icons"],
+  "js": true,
+  "motion": "css",
+  "a11y": "Real links in a labelled nav with aria-current on the page; icons are aria-hidden; all animation stops with reduced motion and starts on focus as well as hover.",
+  "seen_on": []
+}

@@ -1,0 +1,27 @@
+{
+  "id": "audio/latest-release-teaser",
+  "name": "Latest release teaser",
+  "category": "audio",
+  "pattern": "now-playing-card",
+  "summary": "A kraft-paper 'latest release' card with big drawn cover, linked title, a listen-elsewhere link and an eight-second preview button with a fuse meter.",
+  "tags": ["release", "latest", "cover", "preview", "teaser", "album"],
+  "aesthetics": ["stationery", "handmade", "zine"],
+  "provenance": "observed",
+  "sources": [{"site": "14-4ml.net", "url": "https://14-4ml.net/home.html", "note": "A 'latest release. . .' block with the album cover, a linked title and a link to listen on a music store."}],
+  "tokens": {
+    "--ik-card": "card paper colour",
+    "--ik-ink": "text and border colour",
+    "--ik-link": "link colour",
+    "--ik-stamp": "stamp and accent colour",
+    "--ik-line": "borders",
+    "--ik-meter": "preview meter fill",
+    "--ik-cover": "cover size",
+    "--ik-font": "label font",
+    "--ik-serif": "title and blurb font",
+    "--ik-snip-time": "preview meter duration (set from data-ik-seconds)"
+  },
+  "slots": ["kicker line", "cover SVG", "title link", "byline", "blurb", "listen link", "older releases", "data-ik-seconds"],
+  "js": true,
+  "motion": "css",
+  "a11y": "Preview is a toggle button with aria-pressed, remaining seconds are announced in a status region; the cover SVG has a text description; the meter and card tilt are dropped with reduced motion."
+}

@@ -1,0 +1,125 @@
+/* Demo backdrop: teal tiled wallpaper with a silver page on top. */
+.ik-demo { margin: 0; }
+.ik-demo__stage {
+  min-height: 100vh;
+  display: grid;
+  grid-template-columns: minmax(0, 1fr);
+  justify-items: center;
+  align-content: center;
+  padding: 12px;
+  box-sizing: border-box;
+  background-color: #1c7a7a;
+  background-image: linear-gradient(45deg, #176a6a 25%, transparent 25% 75%, #176a6a 75%), linear-gradient(45deg, #176a6a 25%, transparent 25% 75%, #176a6a 75%);
+  background-size: 16px 16px;
+  background-position: 0 0, 8px 8px;
+}
+.ik-demo__page {
+  box-sizing: border-box;
+  display: flex;
+  flex-wrap: wrap;
+  gap: 14px;
+  width: min(100%, 860px);
+  padding: 12px;
+  background: #c3c3c3;
+  border: 2px solid;
+  border-color: #ffffff #555555 #555555 #ffffff;
+  font-family: "Times New Roman", Times, serif;
+  color: #111111;
+}
+.ik-demo__main { flex: 1 1 320px; min-width: 0; padding: 4px 6px; }
+.ik-demo__main h1 { margin: 0; font-size: clamp(24px, 5vw, 34px); color: #7a0b0b; text-shadow: 2px 2px 0 #e8e8e8; }
+.ik-demo__tag { margin: 0 0 8px; font-style: italic; font-size: 14px; }
+.ik-demo__main h2 { margin: 10px 0 4px; font-size: 20px; border-bottom: 2px dotted #7a0b0b; }
+.ik-demo__main p { margin: 0 0 6px; font-size: 17px; line-height: 1.35; }
+.ik-demo__main ul { margin: 0; padding-left: 20px; font-size: 16px; line-height: 1.4; }
+.ik-demo__card { display: flex; gap: 12px; align-items: center; margin-top: 12px; padding: 8px; background: #e0e0d0; border: 2px solid; border-color: #555555 #ffffff #ffffff #555555; }
+.ik-demo__card svg { flex: none; width: 112px; height: 64px; }
+.ik-demo__card p { margin: 0 !important; font-size: 15px !important; }
+.ik-demo__tg { fill: #3f7d2a; }
+.ik-demo__tG { fill: #2a5a1c; }
+.ik-demo__ts { fill: #b58b4c; }
+.ik-demo__small { font-size: 14px !important; margin-top: 10px !important; }
+.ik-demo__side {
+  flex: 0 0 auto;
+  width: 220px;
+  max-width: 100%;
+  margin: 0 auto;
+  box-sizing: border-box;
+  padding: 6px 8px 10px;
+  background: #e0e0d0;
+  border: 2px solid;
+  border-color: #555555 #ffffff #ffffff #555555;
+  text-align: center;
+}
+.ik-demo__side-title { margin: 0 0 6px; font-size: 14px; font-weight: bold; letter-spacing: 0.1em; color: #7a0b0b; }
+
+/* Component */
+.ik-best-viewed-badge-stack {
+  --ik-scale: 1.65;
+  --ik-ink: #111111;
+  --ik-notice-bg: #fff6a8;
+  --ik-notice-fg: #4a0000;
+  --ik-notice-edge: #cc2200;
+  --ik-link: #0000cc;
+  --ik-bevel-hi: #ffffff;
+  --ik-bevel-lo: #202020;
+  --ik-font: Verdana, Geneva, Tahoma, sans-serif;
+  font-family: var(--ik-font);
+  color: var(--ik-ink);
+  text-align: center;
+  line-height: 0;
+}
+.ik-best-viewed-badge-stack br { line-height: 8px; }
+.ik-best-viewed-badge-stack__notice {
+  box-sizing: border-box;
+  margin: 0 auto;
+  width: calc(88px * var(--ik-scale));
+  padding: 6px 7px;
+  background: var(--ik-notice-bg);
+  color: var(--ik-notice-fg);
+  border: 2px dashed var(--ik-notice-edge);
+  font-size: 12px;
+  line-height: 1.3;
+  text-align: left;
+}
+.ik-best-viewed-badge-stack__btn, .ik-best-viewed-badge-stack__stamp { display: inline-block; vertical-align: top; text-decoration: none; }
+.ik-best-viewed-badge-stack__btn svg { display: block; width: calc(88px * var(--ik-scale)); height: calc(31px * var(--ik-scale)); }
+.ik-best-viewed-badge-stack__stamp svg { display: block; width: calc(88px * var(--ik-scale)); height: calc(88px * var(--ik-scale) * 56 / 99); }
+.ik-best-viewed-badge-stack__btn:hover { transform: translate(1px, 1px); }
+.ik-best-viewed-badge-stack__btn:focus-visible, .ik-best-viewed-badge-stack__stamp:focus-visible, .ik-best-viewed-badge-stack__mail:focus-visible { outline: 2px dotted var(--ik-link); outline-offset: 2px; }
+.ik-best-viewed-badge-stack__hi { fill: none; stroke: var(--ik-bevel-hi); stroke-width: 1; }
+.ik-best-viewed-badge-stack__lo { fill: none; stroke: var(--ik-bevel-lo); stroke-width: 1; }
+.ik-best-viewed-badge-stack__tx { fill: #ffffff; font: bold 9.5px var(--ik-font); letter-spacing: 0.02em; }
+.ik-best-viewed-badge-stack__tx--sh { fill: #000000; opacity: 0.7; }
+.ik-best-viewed-badge-stack__tx--dark { fill: #222222; font-size: 10px; }
+.ik-best-viewed-badge-stack__btn--fox { --b-top: #f08a1f; --b-bot: #b8460c; --ik-a: #ffd2a0; --ik-k: #301000; }
+.ik-best-viewed-badge-stack__btn--ok { --b-top: #2f9a3f; --b-bot: #17602a; --ik-a: #d4ffd9; --ik-k: #0b2f12; }
+.ik-best-viewed-badge-stack__btn--frames { --b-top: #ffd400; --b-bot: #ffd400; --ik-a: #222222; --ik-k: #222222; }
+.ik-best-viewed-badge-stack__btn--res { --b-top: #3a56c8; --b-bot: #1a2a86; --ik-a: #9fd0ff; --ik-k: #071a4a; }
+.ik-best-viewed-badge-stack__top { fill: var(--b-top); }
+.ik-best-viewed-badge-stack__bot { fill: var(--b-bot); }
+.ik-best-viewed-badge-stack__stripes path { fill: #222222; }
+.ik-best-viewed-badge-stack__plate { fill: #ffffff; stroke: #222222; stroke-width: 1; }
+.ik-best-viewed-badge-stack__ico-a { fill: var(--ik-a); }
+.ik-best-viewed-badge-stack__ico-d { fill: #101010; }
+.ik-best-viewed-badge-stack__ico-k { fill: var(--ik-k); }
+.ik-best-viewed-badge-stack__st-bg { fill: #f8e7c0; }
+.ik-best-viewed-badge-stack__st-line { stroke: #9b1c1c; stroke-width: 1.4; }
+.ik-best-viewed-badge-stack__st-tx { fill: #7a0b0b; font: bold 7.3px "Courier New", Courier, monospace; }
+.ik-best-viewed-badge-stack__st-big { fill: #9b1c1c; font: bold 15px "Courier New", Courier, monospace; letter-spacing: 0.15em; }
+.ik-best-viewed-badge-stack__mail {
+  display: inline-flex;
+  align-items: center;
+  gap: 8px;
+  color: var(--ik-link);
+  font-size: 14px;
+  line-height: 1;
+  text-decoration: underline;
+}
+.ik-best-viewed-badge-stack__mail-svg { width: 40px; height: 20px; animation: ik-best-viewed-badge-stack-bob 1.4s steps(2) infinite; }
+.ik-best-viewed-badge-stack__mail { --ik-a: #cc2200; --ik-k: #fff6a8; }
+.ik-best-viewed-badge-stack__mail:hover { color: #cc0000; }
+@keyframes ik-best-viewed-badge-stack-bob { 0% { transform: translateY(0); } 100% { transform: translateY(-3px); } }
+@media (prefers-reduced-motion: reduce) {
+  .ik-best-viewed-badge-stack__mail-svg { animation: none; }
+}

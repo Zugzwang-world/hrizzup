@@ -84,7 +84,9 @@
       const w = root.clientWidth;
       const h = root.clientHeight;
       const len = letters.length * spacing;
-      const y = h * 0.84;
+      // rest in the empty gap above the hint line, so no page text sits under it
+      const foot = root.querySelector('.ik-cursor-trail-text__foot');
+      const y = foot && foot.offsetTop > 60 ? foot.offsetTop - 30 : h * 0.84;
       head.x = clamp(w / 2 + len / 2, len, w - 12);
       head.y = y;
       target.x = head.x;

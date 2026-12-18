@@ -21,12 +21,24 @@
   box-shadow: 0 0 0 4px #1b0e3a, 0 0 0 6px #ff71ce, 8px 8px 0 6px #0008;
   text-align: center;
   color: #f4e9ff;
-  min-height: 400px;
 }
 .ik-demo__title { margin: 0; font-size: clamp(22px, 6vw, 36px); color: #05ffc1; letter-spacing: 0.04em; text-shadow: 3px 3px 0 #ff71ce; }
 .ik-demo__sub { margin: 6px 0 30px; color: #ffb8e6; letter-spacing: 0.3em; text-transform: uppercase; font-size: 13px; }
-.ik-demo__readout { margin: 130px 0 0; font-family: "Courier New", Courier, monospace; color: #e8dcff; }
-.ik-demo__panel .ik-select-custom-dropdown { text-align: left; }
+.ik-demo__pair { display: grid; grid-template-columns: repeat(auto-fit, minmax(min(100%, 240px), 1fr)); gap: 22px; text-align: left; }
+.ik-demo__tv {
+  position: relative;
+  margin: 34px auto 0;
+  max-width: 440px;
+  padding: 22px 18px 16px;
+  text-align: left;
+  background: repeating-linear-gradient(#0d0620 0 2px, #160b30 2px 4px);
+  border: 10px solid #3a2a5c;
+  border-radius: 18px;
+  box-shadow: inset 0 0 24px #05ffc155, 0 0 0 2px #ff71ce;
+}
+.ik-demo__tv-tag { position: absolute; top: -10px; right: 18px; padding: 2px 8px; font: bold 12px "Courier New", Courier, monospace; letter-spacing: 0.15em; color: #1a0a38; background: #ff71ce; }
+.ik-demo__readout { margin: 0 0 6px; font-family: "Courier New", Courier, monospace; font-size: 15px; color: #b9a6e0; }
+.ik-demo__readout b { color: #05ffc1; font-weight: bold; text-shadow: 0 0 6px #05ffc188; }
 
 /* Component */
 .ik-select-custom-dropdown {

@@ -1,0 +1,65 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>File-extension section labels - indie-kit</title>
+<link rel="stylesheet" href="style.css">
+</head>
+<body class="ik-demo">
+<main class="ik-demo__stage">
+<!-- ik:start -->
+<div class="ik-filename-section-explorer" data-ik-start="about.txt">
+  <div class="ik-filename-section-explorer__titlebar">
+    <span class="ik-filename-section-explorer__title">C:\HOMEPAGE\MOSSY_PIE\</span>
+    <span class="ik-filename-section-explorer__winbtns" aria-hidden="true"><i>_</i><i>&#9633;</i><i>x</i></span>
+  </div>
+  <div class="ik-filename-section-explorer__menu" aria-hidden="true"><span>File</span><span>Edit</span><span>View</span><span>Help?</span></div>
+  <div class="ik-filename-section-explorer__body">
+    <div class="ik-filename-section-explorer__files" role="tablist" aria-label="Sections of this page, shown as files">
+      <button type="button" class="ik-filename-section-explorer__file" role="tab" id="ikfse-t1" aria-controls="ikfse-p1" data-ik-file="about.txt"><span class="ik-filename-section-explorer__icon ik-filename-section-explorer__icon--txt" aria-hidden="true"></span><span>about<b>.txt</b></span></button>
+      <button type="button" class="ik-filename-section-explorer__file" role="tab" id="ikfse-t2" aria-controls="ikfse-p2" data-ik-file="snack-quest.exe"><span class="ik-filename-section-explorer__icon ik-filename-section-explorer__icon--exe" aria-hidden="true"></span><span>snack-quest<b>.exe</b></span></button>
+      <button type="button" class="ik-filename-section-explorer__file" role="tab" id="ikfse-t3" aria-controls="ikfse-p3" data-ik-file="changes.log"><span class="ik-filename-section-explorer__icon ik-filename-section-explorer__icon--log" aria-hidden="true"></span><span>changes<b>.log</b></span></button>
+      <button type="button" class="ik-filename-section-explorer__file" role="tab" id="ikfse-t4" aria-controls="ikfse-p4" data-ik-file="doors.lnk"><span class="ik-filename-section-explorer__icon ik-filename-section-explorer__icon--lnk" aria-hidden="true"></span><span>doors<b>.lnk</b></span></button>
+      <p class="ik-filename-section-explorer__count" aria-hidden="true">4 object(s)<br>9.2 KB free of nothing</p>
+    </div>
+    <div class="ik-filename-section-explorer__pane">
+      <section class="ik-filename-section-explorer__panel" role="tabpanel" id="ikfse-p1" aria-labelledby="ikfse-t1" tabindex="0">
+        <h2 class="ik-filename-section-explorer__name">about.txt</h2>
+        <p>hi!! i'm mossy. i bake lopsided pies, collect bus tickets and keep four ferns alive out of pure stubbornness.</p>
+        <p>this homepage is built like a folder because my brain is built like a folder: lots of little files, a few of them corrupted.</p>
+        <p class="ik-filename-section-explorer__note">-- last saved by mossy, tuesday, 11:42pm</p>
+      </section>
+      <section class="ik-filename-section-explorer__panel" role="tabpanel" id="ikfse-p2" aria-labelledby="ikfse-t2" tabindex="0" hidden>
+        <h2 class="ik-filename-section-explorer__name">snack-quest.exe</h2>
+        <p>a very serious program. press run to find out what is in the kitchen.</p>
+        <button type="button" class="ik-filename-section-explorer__run">Run snack-quest.exe</button>
+        <pre class="ik-filename-section-explorer__out" aria-live="polite">&gt; waiting for you to press run_</pre>
+      </section>
+      <section class="ik-filename-section-explorer__panel" role="tabpanel" id="ikfse-p3" aria-labelledby="ikfse-t3" tabindex="0" hidden>
+        <h2 class="ik-filename-section-explorer__name">changes.log</h2>
+        <ul class="ik-filename-section-explorer__log">
+          <li><time>[04.12]</time> added a pie page. it leaks.</li>
+          <li><time>[27.11]</time> fixed the ferns link (they were dead links, not dead ferns)</li>
+          <li><time>[09.11]</time> moved house, kept the cat</li>
+          <li><time>[30.10]</time> site born. WARN: no idea what i'm doing</li>
+        </ul>
+      </section>
+      <section class="ik-filename-section-explorer__panel" role="tabpanel" id="ikfse-p4" aria-labelledby="ikfse-t4" tabindex="0" hidden>
+        <h2 class="ik-filename-section-explorer__name">doors.lnk</h2>
+        <p>shortcuts to other rooms of the internet:</p>
+        <ul class="ik-filename-section-explorer__links">
+          <li><a href="#">pie-recipes.htm</a> - the leaky ones</li>
+          <li><a href="#">fern-diary.htm</a> - day 211, still green</li>
+          <li><a href="#">guestbook.cgi</a> - say hello</li>
+        </ul>
+      </section>
+    </div>
+  </div>
+  <div class="ik-filename-section-explorer__status" aria-hidden="true"><span class="ik-filename-section-explorer__sel">about.txt</span><span>1 KB</span></div>
+</div>
+<!-- ik:end -->
+</main>
+<script src="script.js"></script>
+</body>
+</html>

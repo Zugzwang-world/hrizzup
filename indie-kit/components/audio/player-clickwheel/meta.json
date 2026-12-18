@@ -18,7 +18,8 @@
     "--ik-wheel": "wheel face",
     "--ik-wheel-ink": "wheel legends",
     "--ik-center": "centre button",
-    "--ik-wheel-size": "wheel diameter"
+    "--ik-wheel-size": "wheel diameter",
+    "--ik-scale": "one design pixel; raise it to grow the whole player"
   },
   "slots": ["menu names", "track list (data-ik-tracks)", "track names", "hint text"],
   "js": true,

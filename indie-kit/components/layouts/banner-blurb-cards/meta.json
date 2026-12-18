@@ -1,0 +1,34 @@
+{
+  "id": "layouts/banner-blurb-cards",
+  "name": "Banner blurb cards",
+  "category": "layouts",
+  "pattern": "index-card-grid",
+  "summary": "A stack of wide linked cards, each a patterned banner with a bold title and short blurb, for the sections of a small site.",
+  "tags": ["cards", "banners", "sections", "blurb", "zine", "portal"],
+  "aesthetics": ["zine", "maximalist", "handmade"],
+  "provenance": "observed",
+  "sources": [
+    {
+      "site": "erikhoudini.com",
+      "url": "https://erikhoudini.com/",
+      "note": "A front page of image cards, each a linked banner with a bold title and blurb leading to a blog, a magazine, a crypt and a collective."
+    }
+  ],
+  "tokens": {
+    "--ik-font": "title font",
+    "--ik-body-font": "blurb font",
+    "--ik-bg": "panel background",
+    "--ik-text": "text colour",
+    "--ik-border": "outline and shadow colour",
+    "--ik-blog": "first banner colour",
+    "--ik-mag": "second banner colour",
+    "--ik-crypt": "third banner colour",
+    "--ik-collective": "fourth banner colour",
+    "--ik-hover": "hover transition time"
+  },
+  "slots": ["eyebrow and title", "four banners: art, name, blurb, link"],
+  "js": false,
+  "motion": "css",
+  "a11y": "Each card is one link containing name and blurb; banner art is hidden from screen readers; reduced motion removes the lift and zoom.",
+  "seen_on": []
+}

@@ -1,0 +1,33 @@
+{
+  "id": "social/currently-clock-mood-lines",
+  "name": "Currently: clock and mood lines",
+  "category": "social",
+  "pattern": "currently-widget",
+  "summary": "Live local clock and an activity line, beside a drawn window whose sky, sun or moon and mug follow the hour and your mood.",
+  "tags": ["currently", "clock", "mood", "status", "time", "window"],
+  "aesthetics": ["cottagecore", "handmade", "stationery"],
+  "provenance": "observed",
+  "sources": [
+    { "site": "kelprot.neocities.org", "url": "https://kelprot.neocities.org/home.html", "note": "A local-time clock and a mood picture sit under the lines 'The time is' and 'I am currently'." }
+  ],
+  "tokens": {
+    "--ik-font": "body font",
+    "--ik-hand": "handwriting font",
+    "--ik-mono": "clock font",
+    "--ik-card": "card colour",
+    "--ik-ink": "text colour",
+    "--ik-accent": "accent colour",
+    "--ik-border": "border colour",
+    "--ik-sky": "day sky colour",
+    "--ik-sky-night": "night sky colour",
+    "--ik-orb": "sun colour",
+    "--ik-hill": "hill colour",
+    "--ik-wood": "window frame colour",
+    "--ik-mug": "mug colour"
+  },
+  "slots": ["activity table", "mood tails", "mood names", "sky note"],
+  "js": true,
+  "motion": "js",
+  "a11y": "Clock is a time element, scene labelled, mood buttons use aria-pressed, activity line is polite; reduced motion stops steam, transitions and per-second ticking.",
+  "seen_on": []
+}

@@ -1,0 +1,30 @@
+{
+  "id": "social/guestbook-two-hosts-notice",
+  "name": "Guestbook with two hosts and a notice",
+  "category": "social",
+  "pattern": "guestbook-classic",
+  "summary": "Leather-bound visitors' book offering two guestbook hosts as inline links, with a pinned note about HTTPS and ad blockers.",
+  "tags": ["guestbook", "hosts", "notice", "https", "adblock", "visitors"],
+  "aesthetics": ["stationery", "handmade", "cottagecore"],
+  "provenance": "observed",
+  "sources": [
+    { "site": "sneekrealm.neocities.org", "url": "https://sneekrealm.neocities.org/", "note": "The guestbook area gives two optional hosts as inline links and warns about HTTPS and ad blockers." }
+  ],
+  "tokens": {
+    "--ik-font": "serif text font",
+    "--ik-hand": "handwriting font",
+    "--ik-cover": "book cover colour",
+    "--ik-gold": "gilt trim colour",
+    "--ik-paper": "page colour",
+    "--ik-ink": "text colour",
+    "--ik-link": "host link colour",
+    "--ik-link-on": "selected host text colour",
+    "--ik-slip": "pinned note colour",
+    "--ik-slip-ink": "pinned note text"
+  },
+  "slots": ["cover title", "lead sentence", "two host names and descriptions", "notice text"],
+  "js": true,
+  "motion": "css",
+  "a11y": "Keyboard-operable links and checkbox, aria-pressed for the chosen host, polite live detail; reduced motion removes the slip drop-in.",
+  "seen_on": []
+}

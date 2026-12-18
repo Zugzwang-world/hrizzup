@@ -1,0 +1,34 @@
+{
+  "id": "navigation/footer-taskbar-start",
+  "name": "Footer taskbar with Start",
+  "category": "navigation",
+  "pattern": "taskbar-start-nav",
+  "summary": "A page with no header: all navigation lives in a bevelled footer taskbar with a START menu, task buttons, badges and a live date stamp.",
+  "tags": ["taskbar", "footer", "start-menu", "os", "badges", "clock", "navigation"],
+  "aesthetics": ["os-retro", "90s", "handmade"],
+  "provenance": "observed",
+  "sources": [
+    {
+      "site": "lilithpup.dev",
+      "url": "https://lilithpup.dev/",
+      "note": "The page footer is dressed as an operating-system taskbar with a START button, a small icon, badges and a date."
+    }
+  ],
+  "tokens": {
+    "--ik-font": "font for the whole bar",
+    "--ik-face": "bar and button face colour",
+    "--ik-light": "bevel highlight",
+    "--ik-dark": "bevel shade",
+    "--ik-black": "bevel outline",
+    "--ik-ink": "text colour",
+    "--ik-accent": "menu side strip and highlighted item",
+    "--ik-accent-ink": "text on the accent",
+    "--ik-tray": "tray background",
+    "--ik-size": "base text size"
+  },
+  "slots": ["menu links", "task button names", "tray badges", "OS name on the menu strip"],
+  "js": true,
+  "motion": "css",
+  "a11y": "START is a button with aria-expanded; the menu opens focus on its first link, arrow keys move, Escape closes; reduced motion removes the pop-up and slows the clock.",
+  "seen_on": []
+}

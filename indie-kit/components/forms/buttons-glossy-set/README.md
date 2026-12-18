@@ -9,7 +9,7 @@ Common indie-web pattern; no single source.
 
 ## Anatomy
 - `.ik-buttons-glossy-set` - every button; tokens live here
-- `::before` - the gloss highlight
+- `::before` - the gloss highlight, layered under the label (the button uses `isolation: isolate` and the highlight sits at `z-index: -1`) so text stays crisp
 - colourways `--aqua` (default tokens), `--lime`, `--pink`, `--amber`, `--grape`
 - sizes `--big`, `--small`; `:disabled` greys out
 
@@ -29,7 +29,7 @@ Slots: labels and which colourway each button wears. To make a new colour, set t
 Pure CSS. Hover brightens, press translates the button down 4px and shrinks the lip. With reduced motion the transitions are removed.
 
 ## Accessibility
-Native buttons, visible dashed focus ring, white labels with a dark shadow for contrast, disabled via the real attribute.
+Native buttons, visible dashed focus ring, white labels with a four-way dark outline shadow so they stay readable over the gloss, disabled via the real attribute.
 
 ## Remix ideas
 - Matte clay version: drop the gloss, add a noise-free soft inner shadow.

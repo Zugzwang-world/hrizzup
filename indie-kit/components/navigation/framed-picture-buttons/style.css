@@ -1,0 +1,135 @@
+/* Demo backdrop: striped green wallpaper with a wooden skirting board. */
+.ik-demo { margin: 0; }
+.ik-demo__stage {
+  min-height: 100vh;
+  box-sizing: border-box;
+  display: grid;
+  place-items: center;
+  padding: clamp(10px, 3vw, 32px) clamp(10px, 3vw, 32px) 70px;
+  background-color: #b7d6a8;
+  background-image:
+    linear-gradient(0deg, #6b4a2f 0 38px, #4a3320 38px 44px, transparent 44px),
+    repeating-linear-gradient(90deg, #b7d6a8 0 22px, #a9cc99 22px 44px);
+  background-attachment: fixed;
+  background-position: bottom;
+}
+
+/* Component */
+.ik-framed-picture-buttons {
+  --ik-font: Georgia, serif;
+  --ik-ink: #2a2f1f;
+  --ik-card: #fffaf0;
+  --ik-string: #6b4a2f;
+  --ik-gilt-a: #f5d36b;
+  --ik-gilt-b: #b98b26;
+  --ik-wood-a: #8a5a35;
+  --ik-wood-b: #5a371d;
+  --ik-oval: #3f7a49;
+  --ik-size: clamp(110px, 24vw, 240px);
+  --ik-swing: 0.9s;
+  width: min(100%, 860px);
+  text-align: center;
+  font-family: var(--ik-font);
+  color: var(--ik-ink);
+}
+.ik-framed-picture-buttons *,
+.ik-framed-picture-buttons *::before,
+.ik-framed-picture-buttons *::after { box-sizing: border-box; }
+.ik-framed-picture-buttons__title { margin: 0; font: italic bold clamp(22px, 5vw, 34px) var(--ik-font); }
+.ik-framed-picture-buttons__sub { margin: 6px auto 28px; max-width: 34em; font-size: 15px; font-style: italic; }
+.ik-framed-picture-buttons__wall {
+  list-style: none;
+  margin: 0;
+  padding: 0;
+  display: flex;
+  flex-wrap: wrap;
+  justify-content: center;
+  align-items: flex-start;
+  gap: 18px clamp(14px, 5vw, 56px);
+}
+.ik-framed-picture-buttons__slot {
+  position: relative;
+  padding-top: 38px;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  gap: 10px;
+}
+.ik-framed-picture-buttons__slot--b { padding-top: 62px; }
+/* the hanging cords make a little triangle to a nail */
+.ik-framed-picture-buttons__slot::before {
+  content: "";
+  position: absolute;
+  top: 0;
+  left: 50%;
+  width: 60%;
+  height: 40px;
+  transform: translateX(-50%);
+  background:
+    linear-gradient(to bottom right, transparent calc(50% - 1px), var(--ik-string) 50%, transparent calc(50% + 1px)) left bottom / 50% 100% no-repeat,
+    linear-gradient(to bottom left, transparent calc(50% - 1px), var(--ik-string) 50%, transparent calc(50% + 1px)) right bottom / 50% 100% no-repeat;
+}
+.ik-framed-picture-buttons__slot--b::before { height: 64px; }
+.ik-framed-picture-buttons__slot::after {
+  content: "";
+  position: absolute;
+  top: -4px;
+  left: 50%;
+  width: 9px;
+  height: 9px;
+  margin-left: -4px;
+  border-radius: 50%;
+  background: #2a2a2a;
+}
+.ik-framed-picture-buttons__frame {
+  display: block;
+  width: var(--ik-size);
+  padding: 12px;
+  transform-origin: 50% -38px;
+  background: linear-gradient(135deg, var(--ik-gilt-a), var(--ik-gilt-b));
+  border: 3px solid #3d2c0c;
+  box-shadow: 4px 6px 0 rgba(0, 0, 0, 0.25), inset 0 0 0 3px rgba(255, 255, 255, 0.35);
+  transition: filter 0.2s;
+}
+.ik-framed-picture-buttons__frame--wood { background: linear-gradient(135deg, var(--ik-wood-a), var(--ik-wood-b)); border-color: #2a170a; padding: 16px; }
+.ik-framed-picture-buttons__frame--oval {
+  border-radius: 50% / 46%;
+  padding: 18px 12px;
+  background: radial-gradient(circle, var(--ik-oval), #24492c);
+  border-color: #17301c;
+}
+.ik-framed-picture-buttons__art { display: block; width: 100%; height: auto; border: 2px solid rgba(0, 0, 0, 0.55); }
+.ik-framed-picture-buttons__frame--oval .ik-framed-picture-buttons__art { border-radius: 50% / 46%; }
+.ik-framed-picture-buttons__frame:hover,
+.ik-framed-picture-buttons__frame:focus-visible { animation: ik-framed-picture-buttons-swing var(--ik-swing) ease-in-out 1; filter: brightness(1.08); }
+.ik-framed-picture-buttons__frame:focus-visible { outline: 4px solid #ffffff; outline-offset: 4px; box-shadow: 0 0 0 8px #2a2f1f; }
+.ik-framed-picture-buttons__caption {
+  padding: 3px 14px;
+  font: italic 17px var(--ik-font);
+  background: var(--ik-card);
+  border: 2px solid var(--ik-ink);
+  box-shadow: 2px 2px 0 var(--ik-ink);
+}
+.ik-framed-picture-buttons__frame[aria-current="page"] + .ik-framed-picture-buttons__caption { background: #2a2f1f; color: #fffaf0; }
+.ik-framed-picture-buttons__plaque {
+  display: inline-block;
+  margin: 28px 0 0;
+  padding: 5px 16px;
+  font-size: 14px;
+  background: #e8dcc0;
+  border: 2px solid #4a3b2a;
+  box-shadow: 3px 3px 0 #4a3b2a;
+}
+
+@keyframes ik-framed-picture-buttons-swing {
+  0% { transform: rotate(0); }
+  25% { transform: rotate(4deg); }
+  55% { transform: rotate(-3deg); }
+  80% { transform: rotate(1.5deg); }
+  100% { transform: rotate(0); }
+}
+@media (prefers-reduced-motion: reduce) {
+  .ik-framed-picture-buttons__frame { transition: none; }
+  .ik-framed-picture-buttons__frame:hover,
+  .ik-framed-picture-buttons__frame:focus-visible { animation: none; }
+}

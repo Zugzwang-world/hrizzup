@@ -1,0 +1,41 @@
+/* Demo backdrop: a dead CRT-black room with a faint red glow. */
+.ik-demo { margin: 0; }
+.ik-demo__stage {
+  min-height: 100vh; box-sizing: border-box; display: grid; place-items: center; padding: 20px;
+  background: radial-gradient(ellipse at 50% 120%, #4a0d12 0%, #12060a 55%, #060304 100%);
+}
+
+.ik-stacked-diacritics-decay {
+  --ik-font: "Courier New", Courier, monospace;
+  --ik-ink: #e9d8cf;
+  --ik-ink-bad: #ff8a7a;
+  --ik-panel: #160a0d;
+  --ik-line: #7a1f2a;
+  --ik-accent: #ff4d5e;
+  --ik-scan: rgba(255, 255, 255, .05);
+  --ik-size: clamp(14px, 2.3vw, 17px);
+  position: relative; box-sizing: border-box; width: min(100%, 760px);
+  padding: clamp(12px, 3vw, 28px); font-family: var(--ik-font); color: var(--ik-ink);
+  background: var(--ik-panel); border: 2px solid var(--ik-line);
+  box-shadow: 0 0 0 4px #0a0406, 0 0 40px rgba(255, 40, 60, .25);
+}
+.ik-stacked-diacritics-decay::after {
+  content: ""; position: absolute; inset: 0; pointer-events: none;
+  background: repeating-linear-gradient(0deg, var(--ik-scan) 0 1px, transparent 1px 3px);
+}
+.ik-stacked-diacritics-decay__head { display: flex; flex-wrap: wrap; gap: 6px 14px; align-items: center; padding-bottom: 8px; border-bottom: 1px dashed var(--ik-line); font-size: 13px; color: #b79a96; }
+.ik-stacked-diacritics-decay__rec { color: var(--ik-accent); font-weight: bold; animation: ik-stacked-diacritics-decay-rec 2s steps(1, end) infinite; }
+.ik-stacked-diacritics-decay__file { margin: 0; }
+.ik-stacked-diacritics-decay__text { padding: 12px 4px 4px; }
+.ik-stacked-diacritics-decay__title { margin: 0 0 8px; font-size: clamp(22px, 5vw, 34px); line-height: 1.9; color: var(--ik-ink-bad); text-shadow: 2px 0 #3c0e8f, -2px 0 #0e8f77; }
+.ik-stacked-diacritics-decay__para { margin: 0 0 14px; font-size: var(--ik-size); line-height: 2; }
+.ik-stacked-diacritics-decay__word { cursor: default; }
+.ik-stacked-diacritics-decay__word:hover, .ik-stacked-diacritics-decay__word.is-clear { color: #fff; background: rgba(255, 77, 94, .22); }
+.ik-stacked-diacritics-decay__controls { position: relative; z-index: 1; display: flex; flex-wrap: wrap; align-items: center; gap: 10px 14px; padding-top: 12px; border-top: 1px dashed var(--ik-line); font-size: 14px; }
+.ik-stacked-diacritics-decay__range { flex: 1 1 140px; min-width: 0; accent-color: var(--ik-accent); }
+.ik-stacked-diacritics-decay__clean { font: bold 14px var(--ik-font); padding: 8px 12px; color: var(--ik-ink); background: #2a0f15; border: 2px solid var(--ik-line); cursor: pointer; }
+.ik-stacked-diacritics-decay__clean[aria-pressed="true"] { background: var(--ik-accent); color: #160a0d; }
+.ik-stacked-diacritics-decay :is(button, input):focus-visible { outline: 3px solid #fff; outline-offset: 2px; }
+.ik-stacked-diacritics-decay__hint { position: relative; z-index: 1; margin: 10px 0 0; font-size: 12px; color: #b79a96; }
+@keyframes ik-stacked-diacritics-decay-rec { 0%, 100% { opacity: 1; } 50% { opacity: .2; } }
+@media (prefers-reduced-motion: reduce) { .ik-stacked-diacritics-decay__rec { animation: none; } }

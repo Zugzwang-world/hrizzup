@@ -1,0 +1,33 @@
+{
+  "id": "navigation/start-here-signposts",
+  "name": "Start-here signposts",
+  "category": "navigation",
+  "pattern": "where-to-start-guide",
+  "summary": "A welcome banner that steers newcomers to three arched doors (intro, FAQ, magic pages), with a chooser that points at the best one and tracks which you have opened.",
+  "tags": ["onboarding", "start here", "guide", "newcomers", "faq", "landing"],
+  "aesthetics": ["maximalist", "stationery", "handmade"],
+  "provenance": "observed",
+  "sources": [
+    {
+      "site": "numbersstory.com",
+      "url": "https://numbersstory.com/",
+      "note": "A heading section on the front page that points first-time visitors toward an introduction, a FAQ and the magic pages."
+    }
+  ],
+  "tokens": {
+    "--ik-font": "body font",
+    "--ik-display-font": "heading and number font",
+    "--ik-paper": "poster background",
+    "--ik-ink": "text and outlines",
+    "--ik-red": "main accent",
+    "--ik-gold": "trim colour",
+    "--ik-door": "door card background",
+    "--ik-pick": "recommended door background",
+    "--ik-pulse": "recommended door bob speed"
+  },
+  "slots": ["kicker, title and lead", "the three doors (name, description, link)", "chooser options and replies (SAY in script.js)"],
+  "js": true,
+  "motion": "css",
+  "a11y": "Doors are an ordered list of real links; the chooser is a fieldset of radio buttons; the reply is a polite live region; the recommended door also shows a visible 'start here' tag, and its bob stops with reduced motion.",
+  "seen_on": []
+}

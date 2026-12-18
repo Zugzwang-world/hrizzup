@@ -1,0 +1,33 @@
+{
+  "id": "navigation/plain-footer-link-row",
+  "name": "Plain footer link row",
+  "category": "navigation",
+  "pattern": "footer-link-bar",
+  "summary": "A page with no top menu: a single quiet row of plain text links at the bottom, under a ruled line, with the current page marked.",
+  "tags": ["footer", "text-links", "no-header", "journal", "plain", "serif", "navigation"],
+  "aesthetics": ["minimal", "web1", "zine"],
+  "provenance": "observed",
+  "sources": [
+    {
+      "site": "caehdus.neocities.org",
+      "url": "https://caehdus.neocities.org/",
+      "note": "There is no navigation bar; one plain row of text links for about, resources, journal, media logs, links and projects sits at the bottom."
+    }
+  ],
+  "tokens": {
+    "--ik-font": "page font",
+    "--ik-paper": "page colour",
+    "--ik-ink": "text colour",
+    "--ik-muted": "secondary text",
+    "--ik-link": "link colour",
+    "--ik-visited": "visited link colour",
+    "--ik-rule": "footer line and quote bar",
+    "--ik-size": "base text size",
+    "--ik-gap": "space between links"
+  },
+  "slots": ["entry text", "six footer links", "small print line"],
+  "js": false,
+  "motion": "none",
+  "a11y": "A labelled nav of real links with aria-current on the current one; visited colour is distinct; focus ring is a solid outline; no motion.",
+  "seen_on": []
+}

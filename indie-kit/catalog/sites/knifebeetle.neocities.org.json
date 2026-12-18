@@ -1,0 +1,40 @@
+{
+  "site": "knifebeetle.neocities.org",
+  "url": "https://knifebeetle.neocities.org",
+  "title": "Knife Beetle (webcomic info page)",
+  "fetched": [
+    "https://knifebeetle.neocities.org/"
+  ],
+  "summary": "Tiny text-only info card for an adventure webcomic: genre label, title and byline, premise blurb, link row, content warnings.",
+  "aesthetics": [
+    "minimal"
+  ],
+  "palette": [],
+  "fonts": [],
+  "layout": "Single text column, pipe-separated rows, no header or footer.",
+  "elements": [
+    {
+      "pattern": "content-warning-block",
+      "category": "content",
+      "where": "https://knifebeetle.neocities.org/",
+      "desc": "Heading 'Content Warnings' followed by a semicolon-separated list.",
+      "standout": false
+    },
+    {
+      "pattern": "contact-links-card",
+      "category": "social",
+      "where": "https://knifebeetle.neocities.org/",
+      "desc": "Pipe-separated row of four outside links (website, reader platform, two social).",
+      "standout": false
+    },
+    {
+      "pattern": "webcomic-reader-page",
+      "category": "layouts",
+      "where": "https://knifebeetle.neocities.org/",
+      "desc": "Genre label, title, byline, premise paragraph used as a comic listing card.",
+      "standout": false
+    }
+  ],
+  "third_party": [],
+  "notable": "Comic listing as a bare text card with content warnings up front."
+}

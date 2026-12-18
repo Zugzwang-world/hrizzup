@@ -1,0 +1,84 @@
+/* Demo backdrop: a deep purple starfield, for pages that say "turn your speakers on". */
+.ik-demo { margin: 0; }
+.ik-demo__stage {
+  min-height: 100vh;
+  box-sizing: border-box;
+  display: grid;
+  place-items: center;
+  padding: 16px;
+  background-color: #1a0f3a;
+  background-image:
+    radial-gradient(#fff 1px, transparent 1.5px),
+    radial-gradient(#ffd9ff 1px, transparent 1.5px),
+    radial-gradient(#9fd3ff 1px, transparent 1.5px);
+  background-size: 53px 53px, 79px 79px, 37px 37px;
+  background-position: 0 0, 17px 31px, 9px 20px;
+}
+.ik-demo__corner { box-sizing: border-box; width: min(100%, 860px); text-align: center; color: #f1e6ff; font-family: "Comic Sans MS", "Comic Neue", "Chalkboard SE", cursive; }
+.ik-demo__title { margin: 0; font-size: clamp(26px, 5vw, 40px); color: #ffe45e; text-shadow: 3px 3px 0 #7a1fa2; }
+.ik-demo__sub { margin: 6px auto 16px; max-width: 560px; font-size: 14px; line-height: 1.4; }
+.ik-demo__row { display: flex; flex-wrap: wrap; justify-content: center; gap: 18px; }
+.ik-demo__note { margin: 18px 0 0; font-size: 12px; color: #cdb8ff; }
+
+.ik-midi-box-controls {
+  --ik-face: #c0c0c0;
+  --ik-hi: #ffffff;
+  --ik-lo: #5c5c5c;
+  --ik-bar-a: #000080;
+  --ik-bar-b: #1084d0;
+  --ik-lcd-bg: #0b1d0b;
+  --ik-lcd: #54ff54;
+  --ik-ink: #000;
+  --ik-link: #0000cc;
+  --ik-icon: #202020;
+  --ik-font: "MS Sans Serif", Tahoma, Geneva, Verdana, sans-serif;
+  --ik-btn-h: 52px;
+  box-sizing: border-box;
+  width: min(100%, 270px);
+  flex: 1 1 230px;
+  padding: 3px;
+  background: var(--ik-face);
+  color: var(--ik-ink);
+  font-family: var(--ik-font);
+  border: 2px solid;
+  border-color: var(--ik-hi) var(--ik-lo) var(--ik-lo) var(--ik-hi);
+  box-shadow: 1px 1px 0 #000, 6px 6px 0 rgba(0, 0, 0, 0.5);
+  text-align: left;
+}
+.ik-midi-box-controls__bar { margin: 0 0 6px; padding: 2px 4px; display: flex; justify-content: space-between; background: linear-gradient(90deg, var(--ik-bar-a), var(--ik-bar-b)); color: #fff; font-size: 14px; font-weight: bold; }
+.ik-midi-box-controls__name { margin: 0 4px 6px; font-size: 19px; font-weight: bold; }
+.ik-midi-box-controls__lcd {
+  margin: 0 4px 6px;
+  padding: 4px 6px;
+  display: flex;
+  justify-content: space-between;
+  background: var(--ik-lcd-bg);
+  color: var(--ik-lcd);
+  font: bold 18px "Courier New", monospace;
+  border: 2px solid;
+  border-color: var(--ik-lo) var(--ik-hi) var(--ik-hi) var(--ik-lo);
+}
+.ik-midi-box-controls__btns { margin: 0 4px 6px; display: flex; gap: 4px; }
+.ik-midi-box-controls__btn {
+  flex: 1;
+  height: var(--ik-btn-h);
+  padding: 0;
+  display: grid;
+  place-items: center;
+  background: var(--ik-face);
+  border: 2px solid;
+  border-color: var(--ik-hi) var(--ik-lo) var(--ik-lo) var(--ik-hi);
+  box-shadow: 1px 1px 0 #000;
+  cursor: pointer;
+}
+.ik-midi-box-controls__btn:active,
+.ik-midi-box-controls__btn.is-on { border-color: var(--ik-lo) var(--ik-hi) var(--ik-hi) var(--ik-lo); box-shadow: none; background: #d9d9d9; }
+.ik-midi-box-controls__btn i { display: block; }
+.ik-midi-box-controls__btn--play i { width: 0; height: 0; margin-left: 3px; border-style: solid; border-width: 9px 0 9px 14px; border-color: transparent transparent transparent var(--ik-icon); }
+.ik-midi-box-controls__btn--pause i { width: 14px; height: 18px; background: linear-gradient(90deg, var(--ik-icon) 0 5px, transparent 5px 9px, var(--ik-icon) 9px); }
+.ik-midi-box-controls__btn--stop i { width: 16px; height: 16px; background: var(--ik-icon); }
+.ik-midi-box-controls__btn:focus-visible,
+.ik-midi-box-controls a:focus-visible { outline: 2px dotted #000; outline-offset: -5px; }
+.ik-midi-box-controls a:focus-visible { outline-offset: 2px; }
+.ik-midi-box-controls__dl { margin: 0 4px 4px; font-size: 14px; }
+.ik-midi-box-controls__dl a { color: var(--ik-link); }

@@ -1,8 +1,8 @@
 (() => {
   'use strict';
   const KEY = 'ik:tag-chip-input';
-  const SUGGESTIONS = ['night bus', 'rain', 'chips', 'mixtapes', 'window seat', 'sleepy', 'bus driver bob', 'neon', 'late reply', 'rainy day', 'snacks', 'sunrise'];
-  const START = ['night bus', 'sleepy'];
+  const SUGGESTIONS = ['night bus', 'rain', 'chips', 'mixtapes', 'window seat', 'sleepy', 'bus driver bob', 'top deck', 'neon', 'late reply', 'rainy day', 'snacks', 'sunrise'];
+  const START = ['night bus', 'sleepy', 'window seat', 'top deck', 'sunrise'];
 
   document.querySelectorAll('.ik-tag-chip-input').forEach((root) => {
     const box = root.querySelector('.ik-tag-chip-input__box');

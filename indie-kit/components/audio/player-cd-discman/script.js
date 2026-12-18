@@ -5,7 +5,7 @@
   // t title, a artist, b bpm (eighth-note steps), r root midi, s scale, p 16-step pattern (digits = scale degrees),
   // c chord offsets (one per bar, 4 bars), w oscillator, g gain, d drums
   const TUNES = [
-    { t: 'Anti-Skip Anthem', a: 'Walkman Haters', b: 126, r: 62, s: 'pen', p: '04.24.74.2.47.2.', c: [0,2,3,1], w: 'square', g: 0.1, d: 1 },
+    { t: 'Anti-Skip Anthem', a: 'The Pocket Spinners', b: 126, r: 62, s: 'pen', p: '04.24.74.2.47.2.', c: [0,2,3,1], w: 'square', g: 0.1, d: 1 },
     { t: 'Bus Window Blues', a: 'Gravel & Grace', b: 88, r: 57, s: 'min', p: '0.3.5.3.7.5.3.2.', c: [0,2,5,4], w: 'sawtooth', g: 0.07 },
     { t: 'Laser Lullaby', a: 'Disc Jockey Jr.', b: 108, r: 64, s: 'maj', p: '0.2.4.2.5.4.2.0.', c: [0,3,4,0], w: 'sine', g: 0.34, d: 1 },
     { t: 'Track Five Forever', a: 'The Jewel Cases', b: 118, r: 52, s: 'min', p: '0.02.47.4.2.0.2.', c: [0,5,3,4], w: 'square', g: 0.1, d: 1 },

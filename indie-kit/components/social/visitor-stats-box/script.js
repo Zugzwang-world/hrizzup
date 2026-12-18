@@ -44,6 +44,17 @@
     draw();
     save();
 
+    // Weekly bars: heights come from data-ik-week, tallest day gets the highlight.
+    const week = (root.dataset.ikWeek || '').split(',').map((n) => parseInt(n, 10) || 0);
+    const bars = [...root.querySelectorAll('.' + P + '__bar')];
+    const peak = Math.max(1, ...week);
+    bars.forEach((bar, i) => {
+      const v = week[i] || 0;
+      bar.style.setProperty('--ik-h', (v / peak).toFixed(3));
+      bar.classList.toggle(P + '__bar--top', v === peak);
+      bar.title = v + ' visits';
+    });
+
     // Let the "online now" number drift by one now and then, only while the tab is visible.
     const tick = () => {
       if (document.hidden) return;

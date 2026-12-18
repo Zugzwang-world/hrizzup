@@ -1,0 +1,160 @@
+/* Demo backdrop: a teal desktop with a pixel-dot pattern. */
+.ik-demo { margin: 0; }
+.ik-demo__stage {
+  min-height: 100vh;
+  display: grid;
+  place-items: center;
+  padding: 18px;
+  box-sizing: border-box;
+  background-color: #1f7a7a;
+  background-image: radial-gradient(#2a9494 2px, transparent 2.5px);
+  background-size: 14px 14px;
+}
+
+.ik-pet-embed-builder {
+  --ik-font: "MS Sans Serif", Tahoma, Geneva, Verdana, sans-serif;
+  --ik-code-font: "Courier New", Courier, monospace;
+  --ik-win: #c9c9c9;
+  --ik-light: #ffffff;
+  --ik-dark: #6e6e6e;
+  --ik-title-a: #1c3f94;
+  --ik-title-b: #5a8fe6;
+  --ik-ink: #111111;
+  --ik-accent: #c2185b;
+  --ik-bob: 1.2s;
+  box-sizing: border-box;
+  width: min(100%, 860px);
+  font-family: var(--ik-font);
+  font-size: 14px;
+  color: var(--ik-ink);
+  background: var(--ik-win);
+  border: 2px solid;
+  border-color: var(--ik-light) var(--ik-dark) var(--ik-dark) var(--ik-light);
+  box-shadow: 1px 1px 0 #000, 8px 8px 0 rgba(0, 0, 0, 0.35);
+  padding: 3px;
+}
+.ik-pet-embed-builder *,
+.ik-pet-embed-builder *::before,
+.ik-pet-embed-builder *::after { box-sizing: border-box; }
+.ik-pet-embed-builder__titlebar {
+  display: flex;
+  align-items: center;
+  gap: 8px;
+  padding: 3px 6px;
+  color: #fff;
+  background: linear-gradient(90deg, var(--ik-title-a), var(--ik-title-b));
+}
+.ik-pet-embed-builder__glyph { color: #ffd84a; font-size: 12px; }
+.ik-pet-embed-builder__title { flex: 1; margin: 0; font-size: 14px; letter-spacing: 0.03em; }
+.ik-pet-embed-builder__winbtns { display: inline-flex; gap: 3px; }
+.ik-pet-embed-builder__winbtns i {
+  width: 16px;
+  height: 14px;
+  background: var(--ik-win);
+  border: 2px solid;
+  border-color: var(--ik-light) var(--ik-dark) var(--ik-dark) var(--ik-light);
+}
+.ik-pet-embed-builder__body {
+  display: grid;
+  grid-template-columns: minmax(0, 0.8fr) minmax(0, 1.2fr);
+  gap: 14px;
+  padding: 12px;
+}
+.ik-pet-embed-builder__form {
+  display: grid;
+  align-content: start;
+  gap: 8px;
+  padding: 10px;
+  border: 2px groove var(--ik-light);
+}
+.ik-pet-embed-builder__field { display: grid; gap: 2px; font-weight: bold; font-size: 13px; }
+.ik-pet-embed-builder__field input[type="text"],
+.ik-pet-embed-builder__field select {
+  width: 100%;
+  padding: 3px 4px;
+  font: inherit;
+  font-weight: normal;
+  color: var(--ik-ink);
+  background: #fff;
+  border: 2px solid;
+  border-color: var(--ik-dark) var(--ik-light) var(--ik-light) var(--ik-dark);
+}
+.ik-pet-embed-builder__colours { display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 6px; }
+.ik-pet-embed-builder__field--colour { font-size: 12px; }
+.ik-pet-embed-builder__field--colour input {
+  width: 100%;
+  height: 28px;
+  padding: 0;
+  background: #fff;
+  border: 2px solid;
+  border-color: var(--ik-dark) var(--ik-light) var(--ik-light) var(--ik-dark);
+}
+.ik-pet-embed-builder__result { min-width: 0; display: grid; gap: 6px; align-content: start; }
+.ik-pet-embed-builder__stage {
+  display: grid;
+  place-items: center;
+  padding: 16px;
+  background: var(--ik-bg, #7a4fa8);
+  border: 2px solid;
+  border-color: var(--ik-dark) var(--ik-light) var(--ik-light) var(--ik-dark);
+}
+.ik-pet-embed-builder__card {
+  width: min(100%, 250px);
+  padding: 8px;
+  text-align: center;
+  color: var(--ik-fg, #3a1f5c);
+  background: var(--ik-table, #fff3c4);
+  border: 3px double var(--ik-fg, #3a1f5c);
+}
+.ik-pet-embed-builder__name { margin: 0 0 6px; font-weight: bold; font-size: 16px; letter-spacing: 0.06em; }
+.ik-pet-embed-builder__tag { margin: 6px 0 0; font-size: 12px; font-style: italic; }
+.ik-pet-embed-builder__scene {
+  display: grid;
+  place-items: end center;
+  height: 118px;
+  overflow: hidden;
+  border: 2px solid var(--ik-fg, #3a1f5c);
+  background: var(--ik-sky, #9fd6ff);
+}
+.ik-pet-embed-builder__sprite { width: 84px; margin-bottom: 8px; animation: ik-pet-embed-builder-bob var(--ik-bob) steps(2, end) infinite; }
+.ik-pet-embed-builder__sprite svg { display: block; width: 100%; height: auto; shape-rendering: crispEdges; }
+.ik-pet-embed-builder__scene[data-map="meadow"] { background: radial-gradient(circle at 20% 82%, #ff8fb5 0 3px, transparent 4px), radial-gradient(circle at 78% 88%, #fff 0 3px, transparent 4px), linear-gradient(#9fd6ff 0 62%, #5fbf5a 62% 100%); }
+.ik-pet-embed-builder__scene[data-map="shore"] { background: linear-gradient(#ffd9a0 0 30%, #5ab4e8 30% 58%, #f1d996 58% 100%); }
+.ik-pet-embed-builder__scene[data-map="cave"] { background: radial-gradient(ellipse at 50% 100%, #6b5a8e 0, #2b2340 70%); }
+.ik-pet-embed-builder__scene[data-map="roof"] { background: linear-gradient(#1b1740 0 70%, #4a3f6e 70% 100%); }
+.ik-pet-embed-builder__code-label { font-weight: bold; font-size: 13px; }
+.ik-pet-embed-builder__code {
+  width: 100%;
+  padding: 5px;
+  font-family: var(--ik-code-font);
+  font-size: 12px;
+  color: #0f0;
+  background: #101010;
+  border: 2px solid;
+  border-color: var(--ik-dark) var(--ik-light) var(--ik-light) var(--ik-dark);
+  resize: none;
+}
+.ik-pet-embed-builder__actions { display: flex; flex-wrap: wrap; align-items: center; gap: 6px; }
+.ik-pet-embed-builder__actions button {
+  padding: 4px 14px;
+  font: inherit;
+  color: var(--ik-ink);
+  background: var(--ik-win);
+  border: 2px solid;
+  border-color: var(--ik-light) #000 #000 var(--ik-light);
+  box-shadow: inset -1px -1px 0 var(--ik-dark);
+  cursor: pointer;
+}
+.ik-pet-embed-builder__actions button:active { border-color: #000 var(--ik-light) var(--ik-light) #000; }
+.ik-pet-embed-builder__status { font-size: 12px; color: var(--ik-accent); font-weight: bold; }
+.ik-pet-embed-builder button:focus-visible,
+.ik-pet-embed-builder input:focus-visible,
+.ik-pet-embed-builder select:focus-visible,
+.ik-pet-embed-builder textarea:focus-visible { outline: 2px dotted #000; outline-offset: 2px; }
+@keyframes ik-pet-embed-builder-bob { 50% { transform: translateY(-6px); } }
+@media (max-width: 640px) {
+  .ik-pet-embed-builder__body { grid-template-columns: minmax(0, 1fr); }
+}
+@media (prefers-reduced-motion: reduce) {
+  .ik-pet-embed-builder__sprite { animation: none; }
+}

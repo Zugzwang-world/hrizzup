@@ -1,0 +1,149 @@
+/* Demo backdrop: dreamy pastel sky with tiny stars. */
+.ik-demo { margin: 0; }
+.ik-demo__stage {
+  min-height: 100vh;
+  display: grid;
+  place-items: center;
+  padding: 24px;
+  box-sizing: border-box;
+  background-color: #d9ccff;
+  background-image:
+    radial-gradient(#ffffff 2px, transparent 3px),
+    linear-gradient(160deg, #c9d9ff 0%, #e6d3ff 55%, #ffd9ec 100%);
+  background-size: 54px 54px, auto;
+}
+
+.ik-mood-pastel-game-status {
+  --ik-font: "Trebuchet MS", "Segoe UI", sans-serif;
+  --ik-hand: "Comic Sans MS", "Comic Neue", "Chalkboard SE", cursive;
+  --ik-bg-a: #f1e9ff;
+  --ik-bg-b: #e1f0ff;
+  --ik-ink: #3b2f66;
+  --ik-border: #8f7bd6;
+  --ik-accent: #7a62d8;
+  --ik-face: #ffe8f3;
+  --ik-online: #46c486;
+  --ik-away: #f2b94b;
+  --ik-busy: #e5607f;
+  --ik-badge-bg: #2e2a52;
+  --ik-badge-text: #f1ecff;
+  box-sizing: border-box;
+  width: min(840px, 100%);
+  padding: 28px 32px 32px;
+  font-family: var(--ik-font);
+  color: var(--ik-ink);
+  background: linear-gradient(135deg, var(--ik-bg-a), var(--ik-bg-b));
+  border: 3px solid var(--ik-border);
+  border-radius: 28px;
+  box-shadow: 0 0 0 6px rgba(255, 255, 255, 0.6), 8px 10px 0 rgba(122, 98, 216, 0.35);
+}
+.ik-mood-pastel-game-status *,
+.ik-mood-pastel-game-status *::before,
+.ik-mood-pastel-game-status *::after { box-sizing: border-box; }
+.ik-mood-pastel-game-status__head { display: flex; flex-wrap: wrap; align-items: baseline; justify-content: space-between; gap: 6px 12px; margin-bottom: 14px; }
+.ik-mood-pastel-game-status__title { margin: 0; font-family: var(--ik-hand); font-size: clamp(22px, 5vw, 30px); color: var(--ik-accent); }
+.ik-mood-pastel-game-status__date { margin: 0; font-size: 13px; font-style: italic; }
+.ik-mood-pastel-game-status__grid { display: grid; grid-template-columns: repeat(auto-fit, minmax(240px, 1fr)); gap: 16px; }
+.ik-mood-pastel-game-status__mood,
+.ik-mood-pastel-game-status__game {
+  padding: 14px;
+  text-align: center;
+  background: rgba(255, 255, 255, 0.65);
+  border: 2px dashed var(--ik-border);
+  border-radius: 20px;
+}
+.ik-mood-pastel-game-status__tag { margin: 0 0 8px; font-size: 12px; font-weight: bold; letter-spacing: 0.14em; text-transform: uppercase; color: var(--ik-accent); }
+.ik-mood-pastel-game-status__face {
+  position: relative;
+  width: 130px;
+  height: 130px;
+  margin: 0 auto 6px;
+  background: var(--ik-face);
+  border: 3px solid var(--ik-ink);
+  border-radius: 50%;
+  animation: ik-mood-pastel-game-status-bob 3.2s ease-in-out infinite;
+}
+.ik-mood-pastel-game-status__eyes {
+  position: absolute;
+  top: 38px;
+  left: 50%;
+  width: 52px;
+  height: 14px;
+  margin-left: -26px;
+  background:
+    radial-gradient(circle at 7px 7px, var(--ik-ink) 6px, transparent 7px) left top / 14px 14px no-repeat,
+    radial-gradient(circle at 7px 7px, var(--ik-ink) 6px, transparent 7px) right top / 14px 14px no-repeat;
+}
+.ik-mood-pastel-game-status__mouth {
+  position: absolute;
+  top: 64px;
+  left: 50%;
+  width: 22px;
+  height: 11px;
+  margin-left: -11px;
+  border: 3px solid var(--ik-ink);
+  border-top: 0;
+  border-radius: 0 0 22px 22px;
+}
+.ik-mood-pastel-game-status__blush {
+  position: absolute;
+  top: 56px;
+  left: 50%;
+  width: 78px;
+  height: 12px;
+  margin-left: -39px;
+  background:
+    radial-gradient(ellipse, rgba(255, 120, 160, 0.6), transparent 70%) left / 24px 12px no-repeat,
+    radial-gradient(ellipse, rgba(255, 120, 160, 0.6), transparent 70%) right / 24px 12px no-repeat;
+}
+/* the four moods are modifiers set by the script on the root */
+.ik-mood-pastel-game-status--sleepy .ik-mood-pastel-game-status__eyes {
+  background: linear-gradient(var(--ik-ink), var(--ik-ink)) left 6px / 14px 3px no-repeat, linear-gradient(var(--ik-ink), var(--ik-ink)) right 6px / 14px 3px no-repeat;
+}
+.ik-mood-pastel-game-status--sleepy .ik-mood-pastel-game-status__mouth { height: 6px; width: 12px; margin-left: -6px; border-radius: 0 0 12px 12px; }
+.ik-mood-pastel-game-status--happy .ik-mood-pastel-game-status__mouth { width: 30px; height: 16px; margin-left: -15px; }
+.ik-mood-pastel-game-status--grumpy .ik-mood-pastel-game-status__mouth { border: 3px solid var(--ik-ink); border-bottom: 0; border-radius: 22px 22px 0 0; height: 9px; top: 68px; }
+.ik-mood-pastel-game-status--grumpy .ik-mood-pastel-game-status__face { background: #ffd3d3; }
+.ik-mood-pastel-game-status--starry .ik-mood-pastel-game-status__face { background: #fff3b5; }
+.ik-mood-pastel-game-status--starry .ik-mood-pastel-game-status__eyes {
+  background:
+    radial-gradient(circle at 7px 7px, #c98a00 3px, var(--ik-ink) 4px 6px, transparent 7px) left top / 14px 14px no-repeat,
+    radial-gradient(circle at 7px 7px, #c98a00 3px, var(--ik-ink) 4px 6px, transparent 7px) right top / 14px 14px no-repeat;
+}
+.ik-mood-pastel-game-status__word { margin: 0 0 10px; font-family: var(--ik-hand); font-size: 24px; font-weight: bold; }
+.ik-mood-pastel-game-status__picker { display: flex; flex-wrap: wrap; justify-content: center; gap: 6px; }
+.ik-mood-pastel-game-status__pick {
+  font: bold 13px var(--ik-font);
+  padding: 5px 12px;
+  color: var(--ik-ink);
+  background: #fff;
+  border: 2px solid var(--ik-border);
+  border-radius: 999px;
+  cursor: pointer;
+}
+.ik-mood-pastel-game-status__pick[aria-pressed="true"] { color: #fff; background: var(--ik-accent); border-color: var(--ik-ink); }
+.ik-mood-pastel-game-status__pick:focus-visible { outline: 3px solid var(--ik-ink); outline-offset: 2px; }
+.ik-mood-pastel-game-status__badge { display: block; width: 100%; max-width: 340px; margin: 4px auto 10px; }
+.ik-mood-pastel-game-status__badge-bg { fill: var(--ik-badge-bg); stroke: var(--ik-border); stroke-width: 2; }
+.ik-mood-pastel-game-status__badge-icon { fill: #6a5bd0; }
+.ik-mood-pastel-game-status__badge-art { fill: #9fe0c0; }
+.ik-mood-pastel-game-status__badge-eye { fill: #2e2a52; }
+.ik-mood-pastel-game-status__dot { fill: var(--ik-online); animation: ik-mood-pastel-game-status-pulse 2.4s ease-in-out infinite; }
+.ik-mood-pastel-game-status--away .ik-mood-pastel-game-status__dot { fill: var(--ik-away); }
+.ik-mood-pastel-game-status--busy .ik-mood-pastel-game-status__dot { fill: var(--ik-busy); }
+.ik-mood-pastel-game-status__badge-state { fill: var(--ik-badge-text); font: bold 15px var(--ik-font); }
+.ik-mood-pastel-game-status__badge-game { fill: #ffffff; font: bold 17px var(--ik-font); }
+.ik-mood-pastel-game-status__badge-time { fill: #cfc7f5; font: 12px var(--ik-font); }
+.ik-mood-pastel-game-status__line { margin: 0; font-size: 14px; line-height: 1.4; }
+@keyframes ik-mood-pastel-game-status-bob {
+  0%, 100% { transform: translateY(0); }
+  50% { transform: translateY(-4px); }
+}
+@keyframes ik-mood-pastel-game-status-pulse {
+  0%, 100% { opacity: 1; }
+  50% { opacity: 0.5; }
+}
+@media (prefers-reduced-motion: reduce) {
+  .ik-mood-pastel-game-status__face,
+  .ik-mood-pastel-game-status__dot { animation: none; }
+}

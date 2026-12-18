@@ -1,0 +1,29 @@
+{
+  "id": "text-effects/fullwidth-wave-title",
+  "name": "Fullwidth wave title",
+  "category": "text-effects",
+  "pattern": "decorated-unicode-headings",
+  "summary": "A fullwidth-character title framed by bracket glyphs and rows of drifting wave symbols, with a box to type your own and five frames.",
+  "tags": ["unicode", "fullwidth", "vaporwave", "title", "brackets", "waves"],
+  "aesthetics": ["vaporwave", "y2k", "maximalist"],
+  "provenance": "observed",
+  "sources": [
+    { "site": "fauux.neocities.org", "url": "https://fauux.neocities.org/", "note": "The page title was set in fullwidth characters and wrapped in bracket glyphs and wave symbols." }
+  ],
+  "tokens": {
+    "--ik-font": "font",
+    "--ik-title-a": "title gradient top",
+    "--ik-title-b": "title gradient bottom",
+    "--ik-wave": "upper wave colour",
+    "--ik-sun-a": "sun top",
+    "--ik-sun-b": "sun bottom",
+    "--ik-ink": "text colour",
+    "--ik-panel": "panel background",
+    "--ik-line": "border colour",
+    "--ik-wave-time": "wave drift time"
+  },
+  "slots": ["title text", "tagline", "frame choice (data-ik-frame 0 to 4)"],
+  "js": true,
+  "motion": "css",
+  "a11y": "The heading carries an aria-label with the plain text so screen readers do not spell out fullwidth letters; decorative waves are hidden; reduced motion stops the drift."
+}

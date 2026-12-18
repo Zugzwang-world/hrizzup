@@ -46,7 +46,7 @@
 .ik-text-adventure__body { display: flex; flex-wrap: wrap; }
 .ik-text-adventure__screen {
   flex: 3 1 360px;
-  height: 300px;
+  height: 330px;
   box-sizing: border-box;
   padding: 12px 16px;
   overflow-y: auto;
@@ -60,8 +60,22 @@
 .ik-text-adventure__entry--you::before { content: "> "; }
 .ik-text-adventure__entry--end { color: var(--ik-hot); font-weight: bold; }
 .ik-text-adventure__cursor { display: inline-block; width: 0.6em; height: 1em; vertical-align: text-bottom; background: var(--ik-ink); animation: ik-text-adventure-blink 1.1s steps(1) infinite; }
-.ik-text-adventure__side { flex: 1 1 160px; padding: 12px 14px; border-left: 2px dashed var(--ik-frame); font-size: 13px; }
+.ik-text-adventure__side { flex: 1 1 220px; padding: 12px 14px; border-left: 2px dashed var(--ik-frame); font-size: 13px; }
 .ik-text-adventure__head { margin: 0 0 6px; font-size: 13px; letter-spacing: 0.15em; text-transform: uppercase; color: var(--ik-hot); }
+.ik-text-adventure__where { color: var(--ik-ink); letter-spacing: 0.05em; text-transform: none; }
+.ik-text-adventure__art {
+  margin: 0 0 14px;
+  padding: 10px 8px;
+  overflow: hidden;
+  font: 13px/1.3 var(--ik-font);
+  color: var(--ik-ink);
+  background: var(--ik-choice-bg);
+  border: 2px solid var(--ik-frame);
+  border-radius: 6px;
+  box-shadow: inset 0 0 14px rgba(0, 0, 0, 0.6);
+  text-shadow: 0 0 5px rgba(125, 255, 166, 0.45);
+  white-space: pre;
+}
 .ik-text-adventure__inv { margin: 0 0 14px; padding: 0; list-style: none; min-height: 3em; }
 .ik-text-adventure__inv li::before { content: "\25AA  "; color: var(--ik-hot); }
 .ik-text-adventure__inv .ik-text-adventure__empty { color: var(--ik-dim); font-style: italic; }

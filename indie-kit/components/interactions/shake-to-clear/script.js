@@ -129,6 +129,22 @@
 
     btn.addEventListener('click', () => clear('Shaken by button.'));
 
+    // A doodle left behind by the last person, in one unbroken knob-drawn line.
+    if (root.dataset.ikDoodle !== 'off') {
+      const pts = [
+        [40, 300], [600, 300], [600, 296], [150, 296], [150, 190], [110, 190], [200, 110], [290, 190],
+        [250, 190], [250, 296], [215, 296], [215, 240], [185, 240], [185, 296], [150, 296], [150, 190],
+        [250, 190], [250, 150], [270, 150], [270, 172], [250, 172], [250, 296], [380, 296], [380, 230],
+        [372, 230], [372, 200], [420, 160], [468, 200], [468, 230], [404, 230], [404, 296], [436, 296],
+        [436, 230], [468, 230], [468, 296], [540, 296], [540, 90], [520, 70], [540, 50], [560, 70],
+        [540, 90], [540, 60], [560, 60], [540, 60], [540, 296], [600, 296]
+      ];
+      for (let i = 1; i < pts.length; i += 1) segment(pts[i - 1][0], pts[i - 1][1], pts[i][0], pts[i][1]);
+      [keyX, keyY] = pts[pts.length - 1];
+      turn(0, 0);
+      say('Someone left a doodle of their street. Shake it off.');
+    }
+
     // Real shaking on devices that report motion without asking.
     let jolts = [];
     window.addEventListener('devicemotion', (ev) => {

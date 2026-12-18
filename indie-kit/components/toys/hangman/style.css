@@ -53,24 +53,26 @@
 .ik-hangman__word {
   display: flex;
   flex-wrap: wrap;
-  gap: 6px;
+  gap: 10px 22px;
   min-height: 52px;
-  margin: 12px 0;
+  margin: 18px 0 14px;
 }
+.ik-hangman__chunk { display: flex; gap: 5px; min-width: 0; max-width: 100%; }
 .ik-hangman__slot {
-  width: clamp(24px, 6.4vw, 38px);
+  flex: 0 1 auto;
+  width: clamp(24px, 6vw, 36px);
+  min-width: 14px;
   height: clamp(32px, 8vw, 46px);
   display: grid;
   place-items: center;
-  font-size: clamp(22px, 6vw, 34px);
+  font-size: clamp(20px, 5vw, 32px);
   font-weight: bold;
   text-transform: uppercase;
   border-bottom: var(--ik-line) solid var(--ik-chalk);
 }
-.ik-hangman__slot--gap { border-bottom-color: transparent; width: 14px; }
 .ik-hangman__slot--missed { color: var(--ik-wrong); }
 .ik-hangman__status { min-height: 2.6em; margin: 0 0 10px; font-size: 15px; line-height: 1.3; }
-.ik-hangman__keys { display: grid; grid-template-columns: repeat(auto-fill, minmax(34px, 1fr)); gap: 5px; }
+.ik-hangman__keys { display: grid; grid-template-columns: repeat(auto-fill, minmax(30px, 1fr)); gap: 5px; }
 .ik-hangman__key {
   font: bold 17px var(--ik-font);
   padding: 6px 0;

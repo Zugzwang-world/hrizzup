@@ -1,0 +1,30 @@
+{
+  "id": "social/currently-credited-card",
+  "name": "Currently: credited picture card",
+  "category": "social",
+  "pattern": "currently-widget",
+  "summary": "A glossy stats box listing what you are watching, reading and listening to beside an illustration with an artist credit; each line opens to a progress note.",
+  "tags": ["currently", "watching", "reading", "listening", "credit", "stats", "accordion"],
+  "aesthetics": ["y2k", "glossy", "kawaii"],
+  "provenance": "observed",
+  "sources": [
+    { "site": "vanillamilkshake.neocities.org", "url": "https://vanillamilkshake.neocities.org/", "note": "A stats box listing what is currently being watched, read and listened to, with a picture that carries a credit." }
+  ],
+  "tokens": {
+    "--ik-font": "font",
+    "--ik-bar-a": "title bar highlight",
+    "--ik-bar-b": "title bar base",
+    "--ik-card": "card background",
+    "--ik-ink": "text colour",
+    "--ik-border": "outline colour",
+    "--ik-accent": "focus and label accent",
+    "--ik-chip": "row tint",
+    "--ik-fill-a": "progress bar highlight",
+    "--ik-fill-b": "progress bar base"
+  },
+  "slots": ["the picture and its credit line", "each row's kind, title, note and progress (--ik-fill)"],
+  "js": true,
+  "motion": "css",
+  "a11y": "Rows are accordion buttons with aria-expanded and aria-controls; progress has a text label; the picture has alt text; the bar grow is removed for reduced motion.",
+  "seen_on": []
+}

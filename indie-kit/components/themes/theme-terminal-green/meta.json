@@ -39,7 +39,8 @@
     "status line",
     "four badge labels",
     "visitor number",
-    "footer line"
+    "footer line",
+    "sysinfo art and prompt line"
   ],
   "js": false,
   "motion": "css",

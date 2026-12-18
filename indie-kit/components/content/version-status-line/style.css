@@ -1,0 +1,92 @@
+/* Demo backdrop: teal desktop with a grey application window. */
+.ik-demo { margin: 0; }
+.ik-demo__stage {
+  min-height: 100vh;
+  display: grid;
+  place-items: center;
+  padding: 20px 12px;
+  box-sizing: border-box;
+  background-color: #2a7f86;
+  background-image: radial-gradient(rgba(255, 255, 255, 0.12) 1px, transparent 1px);
+  background-size: 6px 6px;
+}
+.ik-demo__window {
+  width: min(780px, 100%);
+  background: #c8c4b8;
+  border: 3px solid;
+  border-color: #fff #4a4840 #4a4840 #fff;
+  box-shadow: 8px 8px 0 rgba(0, 0, 0, 0.4);
+  font-family: Tahoma, Geneva, Verdana, sans-serif;
+}
+.ik-demo__titlebar { background: linear-gradient(90deg, #1b3f8a, #4f7fd6); color: #fff; font-weight: bold; font-size: 14px; padding: 4px 8px; }
+.ik-demo__content { padding: 14px 16px 22px; color: #1d1d1a; font-size: 16px; line-height: 1.5; }
+.ik-demo__h1 { margin: 22px 0 6px; font: bold clamp(26px, 6vw, 38px) Georgia, serif; }
+.ik-demo__list { padding-left: 20px; }
+.ik-demo__list li { margin-bottom: 6px; }
+
+/* Component */
+.ik-version-status-line {
+  --ik-panel: #a9a597;
+  --ik-lcd-bg: #1d2a1c;
+  --ik-lcd-ink: #8dff6a;
+  --ik-label: #1d1d1a;
+  --ik-led-ok: #3dff6a;
+  --ik-led-warn: #ffb020;
+  --ik-led-off: #3a4a3a;
+  --ik-font: "Courier New", Courier, monospace;
+  --ik-blink-time: 1.6s;
+  font-family: var(--ik-font);
+  color: var(--ik-label);
+}
+.ik-version-status-line__panel {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: stretch;
+  gap: 8px;
+  padding: 8px;
+  background: var(--ik-panel);
+  border: 3px solid;
+  border-color: #4a4840 #fff #fff #4a4840;
+}
+.ik-version-status-line__cell {
+  display: flex;
+  align-items: center;
+  gap: 8px;
+  padding: 6px 12px;
+  background: var(--ik-lcd-bg);
+  color: var(--ik-lcd-ink);
+  border: 2px solid;
+  border-color: #000 #6a7a68 #6a7a68 #000;
+  box-shadow: inset 0 0 14px rgba(141, 255, 106, 0.18);
+}
+.ik-version-status-line__cell--wide { flex: 1 1 140px; justify-content: space-between; }
+.ik-version-status-line__name { font-size: 13px; letter-spacing: 0.2em; opacity: 0.85; }
+.ik-version-status-line__ver { font-size: clamp(20px, 5vw, 28px); font-weight: bold; letter-spacing: 0.04em; text-shadow: 0 0 6px rgba(141, 255, 106, 0.6); }
+.ik-version-status-line__led {
+  width: 10px;
+  height: 10px;
+  border-radius: 50%;
+  background: var(--ik-led-off);
+  box-shadow: inset 0 0 0 1px #000;
+}
+.ik-version-status-line__led--ok { background: var(--ik-led-ok); box-shadow: 0 0 6px var(--ik-led-ok), inset 0 0 0 1px #0a3a14; }
+.ik-version-status-line__led--warn { background: var(--ik-led-warn); box-shadow: 0 0 6px var(--ik-led-warn), inset 0 0 0 1px #4a2e00; animation: ik-version-status-line-blink var(--ik-blink-time) steps(2) infinite; }
+.ik-version-status-line__btn {
+  align-self: stretch;
+  padding: 0 14px;
+  font: bold 14px var(--ik-font);
+  color: var(--ik-label);
+  background: #d8d4c8;
+  border: 3px solid;
+  border-color: #fff #4a4840 #4a4840 #fff;
+  cursor: pointer;
+}
+.ik-version-status-line__btn:active { border-color: #4a4840 #fff #fff #4a4840; }
+.ik-version-status-line__btn:disabled { color: #5a5850; cursor: wait; }
+.ik-version-status-line__btn:focus-visible { outline: 3px solid #1b3f8a; outline-offset: 2px; }
+.ik-version-status-line__msg { margin: 8px 2px 0; font-size: 14px; min-height: 1.4em; }
+
+@keyframes ik-version-status-line-blink { 50% { opacity: 0.35; } }
+@media (prefers-reduced-motion: reduce) {
+  .ik-version-status-line__led--warn { animation: none; }
+}

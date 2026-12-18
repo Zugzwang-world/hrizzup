@@ -1,0 +1,34 @@
+{
+  "id": "layouts/heart-label-quad-cards",
+  "name": "Heart-label quad cards",
+  "category": "layouts",
+  "pattern": "index-card-grid",
+  "summary": "Four equal linked cards in a two-by-two grid, each with a looping CSS thumbnail and a lowercase label framed by hearts.",
+  "tags": ["cards", "grid", "kawaii", "menu", "thumbnails", "hearts"],
+  "aesthetics": ["kawaii", "handmade", "2000s"],
+  "provenance": "observed",
+  "sources": [
+    {
+      "site": "cinni.net",
+      "url": "https://cinni.net/theme/",
+      "note": "A page of four equal cards in a two-by-two grid, each showing an animated thumbnail with a lowercase label framed by hearts."
+    }
+  ],
+  "tokens": {
+    "--ik-font": "font of the page",
+    "--ik-bg": "panel background",
+    "--ik-text": "text colour",
+    "--ik-accent": "title, hearts and shadow",
+    "--ik-border": "outline colour",
+    "--ik-sky": "sky card tint",
+    "--ik-night": "night card tint",
+    "--ik-meadow": "meadow card tint",
+    "--ik-candy": "toybox card tint",
+    "--ik-bounce": "toybox bounce time"
+  },
+  "slots": ["site title and lead line", "four card labels and links", "footer line"],
+  "js": false,
+  "motion": "css",
+  "a11y": "Each card is one link named by its label; thumbnails are decorative and hidden; reduced motion freezes all loops and hover tilt.",
+  "seen_on": []
+}

@@ -4,8 +4,19 @@
   "category": "social",
   "pattern": "cliques-fanlistings",
   "summary": "A wall of joined-club badges, filterable by topic, that flip to show member number and join date.",
-  "tags": ["fanlisting", "clique", "badges", "clubs", "membership", "flip"],
-  "aesthetics": ["kawaii", "y2k", "handmade"],
+  "tags": [
+    "fanlisting",
+    "clique",
+    "badges",
+    "clubs",
+    "membership",
+    "flip"
+  ],
+  "aesthetics": [
+    "kawaii",
+    "y2k",
+    "handmade"
+  ],
   "provenance": "common-pattern",
   "sources": [],
   "tokens": {
@@ -19,9 +30,19 @@
     "--ik-lilac": "lilac badge colour",
     "--ik-sky": "sky badge colour",
     "--ik-peach": "peach badge colour",
-    "--ik-flip-time": "flip duration"
+    "--ik-flip-time": "flip duration",
+    "--ik-title": "title, glyphs and member tab",
+    "--ik-focus": "focus outline"
   },
-  "slots": ["title", "blurb", "club names", "glyphs", "member numbers", "join dates", "filter tags"],
+  "slots": [
+    "title",
+    "blurb",
+    "club names",
+    "glyphs",
+    "member numbers",
+    "join dates",
+    "filter tags"
+  ],
   "js": true,
   "motion": "css",
   "a11y": "Badges and filter chips are buttons with aria-pressed, the count is a status region, both badge faces stay readable, reduced motion removes the flip."

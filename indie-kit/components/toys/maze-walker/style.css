@@ -22,7 +22,8 @@
   --ik-card: #fbf6dc;
   --ik-accent: #c4432a;
   font-family: var(--ik-font);
-  width: min(100%, 780px);
+  /* Never taller than the window: the width also follows the viewport height. */
+  width: min(100%, 780px, max(300px, 105vh));
   box-sizing: border-box;
   padding: 12px 14px 14px;
   color: var(--ik-ink);

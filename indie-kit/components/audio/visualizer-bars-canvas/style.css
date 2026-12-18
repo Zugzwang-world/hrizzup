@@ -55,7 +55,7 @@
 .ik-visualizer-bars-canvas__btn:focus-visible span, .ik-visualizer-bars-canvas__volume:focus-visible { outline: 3px solid var(--ik-bar-mid); outline-offset: 2px; }
 .ik-visualizer-bars-canvas__vol { display: flex; align-items: center; gap: 6px; flex: 1 1 110px; font-size: 11px; letter-spacing: 0.12em; }
 .ik-visualizer-bars-canvas__volume { flex: 1; min-width: 0; accent-color: var(--ik-marquee-b); }
-@keyframes ik-visualizer-bars-canvas-blink { 50% { opacity: 0.25; } }
+@keyframes ik-visualizer-bars-canvas-blink { 50% { opacity: 0.6; } }
 @media (max-width: 420px) {
   .ik-visualizer-bars-canvas__marquee { font-size: 19px; }
   .ik-visualizer-bars-canvas__canvas { aspect-ratio: 4 / 3; }

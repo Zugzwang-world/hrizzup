@@ -22,26 +22,28 @@
   --ik-led-off: #3a1512;
   --ik-glow: rgba(255, 59, 42, 0.7);
   --ik-glass: #0a0505;
-  --ik-digit-width: clamp(18px, 6.2vw, 34px);
+  --ik-digit-width: clamp(22px, 8.4vw, 66px);
+  --ik-text-size: clamp(11px, 1.9vw, 16px);
   --ik-power-up: 0.12s;
   font-family: var(--ik-font);
   color: var(--ik-label);
   background: var(--ik-plate);
   max-width: 100%;
   box-sizing: border-box;
-  padding: 10px 12px 8px;
-  border: 3px solid;
+  font-size: var(--ik-text-size);
+  padding: 1em 1.3em 0.8em;
+  border: 4px solid;
   border-color: #7b8089 #23262b #23262b #7b8089;
-  box-shadow: 5px 5px 0 rgba(0, 0, 0, 0.45);
+  box-shadow: 8px 8px 0 rgba(0, 0, 0, 0.45);
   text-align: center;
 }
-.ik-hit-counter-led__label { margin: 0; font-size: 11px; letter-spacing: 0.14em; }
-.ik-hit-counter-led__number { margin: 8px 0; }
+.ik-hit-counter-led__label { margin: 0; font-size: 1em; letter-spacing: 0.14em; }
+.ik-hit-counter-led__number { margin: 0.7em 0; }
 .ik-hit-counter-led__sr { position: absolute; width: 1px; height: 1px; overflow: hidden; clip-path: inset(50%); white-space: nowrap; }
 .ik-hit-counter-led__display {
   display: inline-flex;
   gap: calc(var(--ik-digit-width) * 0.18);
-  padding: 8px 10px;
+  padding: calc(var(--ik-digit-width) * 0.3) calc(var(--ik-digit-width) * 0.35);
   background: var(--ik-glass);
   border: 3px solid;
   border-color: #000 var(--ik-plate-edge) var(--ik-plate-edge) #000;
@@ -49,16 +51,16 @@
 .ik-hit-counter-led__digit { width: var(--ik-digit-width); height: calc(var(--ik-digit-width) * 1.7); display: block; overflow: visible; }
 .ik-hit-counter-led__seg { fill: var(--ik-led-off); transition: fill var(--ik-power-up); }
 .ik-hit-counter-led__seg--on { fill: var(--ik-led-on); filter: drop-shadow(0 0 2px var(--ik-glow)); }
-.ik-hit-counter-led__foot { margin: 0; display: flex; justify-content: space-between; align-items: center; gap: 8px; flex-wrap: wrap; font-size: 11px; }
+.ik-hit-counter-led__foot { margin: 0; display: flex; justify-content: space-between; align-items: center; gap: 8px; flex-wrap: wrap; font-size: 0.9em; }
 .ik-hit-counter-led__model { letter-spacing: 0.1em; }
 .ik-hit-counter-led__poke {
   font: inherit;
-  font-size: 11px;
+  font-size: 1em;
   color: #1a1c20;
   background: #c9ced6;
   border: 2px solid;
   border-color: #fff #6b7079 #6b7079 #fff;
-  padding: 1px 8px;
+  padding: 0.2em 0.8em;
   cursor: pointer;
 }
 .ik-hit-counter-led__poke:active { border-color: #6b7079 #fff #fff #6b7079; }

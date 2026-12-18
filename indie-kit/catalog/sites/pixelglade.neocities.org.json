@@ -1,0 +1,40 @@
+{
+  "site": "pixelglade.neocities.org",
+  "url": "https://pixelglade.neocities.org",
+  "title": "Pixelglade",
+  "fetched": [
+    "https://pixelglade.neocities.org/"
+  ],
+  "summary": "Tiny text page with link-to-me banner, five dated updates and an archive link.",
+  "aesthetics": [
+    "minimal"
+  ],
+  "palette": [],
+  "fonts": [],
+  "layout": "Single column: title, intro, link-to-me, updates, archive link.",
+  "elements": [
+    {
+      "pattern": "link-back-button-code",
+      "category": "social",
+      "where": "https://pixelglade.neocities.org/",
+      "desc": "'Link to me' heading with an 88x31 banner.",
+      "standout": false
+    },
+    {
+      "pattern": "changelog-update-log",
+      "category": "content",
+      "where": "https://pixelglade.neocities.org/",
+      "desc": "Five dated short paragraph updates over three weeks.",
+      "standout": false
+    },
+    {
+      "pattern": "sitemap-page",
+      "category": "layouts",
+      "where": "https://pixelglade.neocities.org/",
+      "desc": "Text lists sections like freebies, resources, favourites and sitemap.",
+      "standout": false
+    }
+  ],
+  "third_party": [],
+  "notable": "Small, honest updates log beneath a link-to-me button."
+}

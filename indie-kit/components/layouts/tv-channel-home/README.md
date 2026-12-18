@@ -11,7 +11,7 @@ Common indie-web pattern; no single source.
 - `.ik-tv-channel-home` - scene
 - `__set`, `__ant`, `__body`, `__feet` - the cabinet
 - `__bezel`, `__screen`, `__glass`, `__static`, `__osd` - the picture tube
-- `__show`, `__ch` - channel content
+- `__show`, `__ch` - channel content; channel 1 holds `__tonight`, an inline-SVG test card (`__card`) beside an on-now `__lineup`, then the `__crawl` strip
 - `__panel`, `__btn`, `__knob`, `__power`, `__grille` - controls
 
 ## Customise

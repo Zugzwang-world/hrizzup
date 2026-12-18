@@ -23,6 +23,7 @@
 }
 .ik-demo__title { margin: 0 0 8px; padding: 4px 8px; font-size: 14px; color: #fff; background: linear-gradient(90deg, #0a246a, #a6caf0); }
 .ik-demo__grid { display: grid; grid-template-columns: repeat(auto-fit, minmax(min(100%, 300px), 1fr)); gap: 10px; padding: 6px 8px 10px; }
+.ik-demo__grid > :last-child:nth-child(odd) { grid-column: 1 / -1; }
 
 /* Component */
 .ik-progress-bars-set {

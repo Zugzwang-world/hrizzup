@@ -1,1 +1,13 @@
-navigation/directory-listing-sidebar\nnavigation/keypad-numbered-nav\nnavigation/past-layouts-archive\nnavigation/pixel-icon-page-list\nnavigation/roadmap-struck-links\nnavigation/script-injected-navbar-note\nwidgets/animation-warning-gate\nwidgets/home-made-tools-links\nwidgets/inventory-tabbed-pages\nwidgets/live-data-dashboard\nwidgets/pause-and-crt-toggles\nwidgets/time-of-day-theme-picker\nwidgets/traffic-light-settings-icons\n
+navigation/directory-listing-sidebar
+navigation/keypad-numbered-nav
+navigation/past-layouts-archive
+navigation/pixel-icon-page-list
+navigation/roadmap-struck-links
+navigation/script-injected-navbar-note
+widgets/animation-warning-gate
+widgets/home-made-tools-links
+widgets/inventory-tabbed-pages
+widgets/live-data-dashboard
+widgets/pause-and-crt-toggles
+widgets/time-of-day-theme-picker
+widgets/traffic-light-settings-icons

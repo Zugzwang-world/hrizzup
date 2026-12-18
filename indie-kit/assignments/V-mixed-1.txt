@@ -1,1 +1,14 @@
-decorations/animated-sprite-pile\ndecorations/blinkie-wall-dense\ndecorations/icon-tile-ticker-band\ndecorations/old-tool-badges\ndecorations/shared-overlay-thumb-frames\ninteractions/animation-freeze-switch\ninteractions/critter-row-drag\ninteractions/flip-square-mosaic\ninteractions/room-object-sounds\ninteractions/tipover-room-fall\nmedia/month-banner-photo-card\nmedia/video-highlights-shelf\nmedia/weekly-pick-frame\nnavigation/clubhouse-two-panel-menu\n
+decorations/animated-sprite-pile
+decorations/blinkie-wall-dense
+decorations/icon-tile-ticker-band
+decorations/old-tool-badges
+decorations/shared-overlay-thumb-frames
+interactions/animation-freeze-switch
+interactions/critter-row-drag
+interactions/flip-square-mosaic
+interactions/room-object-sounds
+interactions/tipover-room-fall
+media/month-banner-photo-card
+media/video-highlights-shelf
+media/weekly-pick-frame
+navigation/clubhouse-two-panel-menu

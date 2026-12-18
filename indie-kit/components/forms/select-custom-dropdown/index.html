@@ -11,14 +11,15 @@
 <div class="ik-demo__panel">
   <h1 class="ik-demo__title">ＶＩＢＥ　ＣＨＥＣＫ</h1>
   <p class="ik-demo__sub">choose your frequency</p>
+  <div class="ik-demo__pair">
   <!-- ik:start -->
   <div class="ik-select-custom-dropdown" data-ik-name="vibe">
-    <span class="ik-select-custom-dropdown__label" id="ik-scd-label">Tonight's mood</span>
-    <button type="button" class="ik-select-custom-dropdown__button" aria-haspopup="listbox" aria-expanded="false" aria-labelledby="ik-scd-label ik-scd-value">
-      <span class="ik-select-custom-dropdown__value" id="ik-scd-value">Pick a mood...</span>
+    <span class="ik-select-custom-dropdown__label" id="ik-scd-mood-label">Tonight's mood</span>
+    <button type="button" class="ik-select-custom-dropdown__button" aria-haspopup="listbox" aria-expanded="false" aria-labelledby="ik-scd-mood-label ik-scd-mood-value">
+      <span class="ik-select-custom-dropdown__value" id="ik-scd-mood-value">Pick a mood...</span>
       <span class="ik-select-custom-dropdown__arrow" aria-hidden="true"></span>
     </button>
-    <ul class="ik-select-custom-dropdown__list" role="listbox" aria-labelledby="ik-scd-label" tabindex="-1" hidden>
+    <ul class="ik-select-custom-dropdown__list" role="listbox" aria-labelledby="ik-scd-mood-label" tabindex="-1" hidden>
       <li role="option" data-value="mall">Empty mall at 2am</li>
       <li role="option" data-value="sunset">Sunset drive, windows down</li>
       <li role="option" data-value="rain">Rainy window, tea</li>
@@ -28,8 +29,27 @@
     </ul>
     <input type="hidden" name="vibe" value="">
   </div>
+  <div class="ik-select-custom-dropdown" data-ik-name="tape">
+    <span class="ik-select-custom-dropdown__label" id="ik-scd-tape-label">Soundtrack</span>
+    <button type="button" class="ik-select-custom-dropdown__button" aria-haspopup="listbox" aria-expanded="false" aria-labelledby="ik-scd-tape-label ik-scd-tape-value">
+      <span class="ik-select-custom-dropdown__value" id="ik-scd-tape-value">Pick a tape...</span>
+      <span class="ik-select-custom-dropdown__arrow" aria-hidden="true"></span>
+    </button>
+    <ul class="ik-select-custom-dropdown__list" role="listbox" aria-labelledby="ik-scd-tape-label" tabindex="-1" hidden>
+      <li role="option" data-value="side-a">Tape from a rental car</li>
+      <li role="option" data-value="lobby" aria-selected="true">Hotel lobby, slowed down</li>
+      <li role="option" data-value="weather">Forecast hold music, 3am</li>
+      <li role="option" data-value="dolphin">Synth dolphins, extended mix</li>
+    </ul>
+    <input type="hidden" name="tape" value="">
+  </div>
   <!-- ik:end -->
-  <p class="ik-demo__readout" id="ik-demo-readout" aria-live="polite">nothing selected yet</p>
+  </div>
+  <div class="ik-demo__tv" aria-live="polite">
+    <span class="ik-demo__tv-tag">ON AIR</span>
+    <p class="ik-demo__readout">mood: <b data-ik-demo-show="vibe">not chosen yet</b></p>
+    <p class="ik-demo__readout">tape: <b data-ik-demo-show="tape">not chosen yet</b></p>
+  </div>
 </div>
 </main>
 <script src="script.js"></script>

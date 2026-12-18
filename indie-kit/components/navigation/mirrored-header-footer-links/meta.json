@@ -1,0 +1,34 @@
+{
+  "id": "navigation/mirrored-header-footer-links",
+  "name": "Mirrored header and footer links",
+  "category": "navigation",
+  "pattern": "navbar-button-row",
+  "summary": "The same seven links in a chunky pill row in the header and as plain text in the footer, sharing one current-page state.",
+  "tags": ["header", "footer", "duplicate-nav", "pills", "comic", "links", "navigation"],
+  "aesthetics": ["handmade", "zine", "maximalist"],
+  "provenance": "observed",
+  "sources": [
+    {
+      "site": "thenitpickycat.neocities.org",
+      "url": "https://thenitpickycat.neocities.org/",
+      "note": "Seven text links to images, videos, blogs, characters, guestbook and other pages appear at the top and again at the bottom."
+    }
+  ],
+  "tokens": {
+    "--ik-font": "body font",
+    "--ik-head-font": "logo and heading font",
+    "--ik-paper": "page colour",
+    "--ik-ink": "outline and text colour",
+    "--ik-pill": "header pill colour",
+    "--ik-pill-hot": "current page colour",
+    "--ik-pill-ink": "pill text",
+    "--ik-pill-hot-ink": "current pill text",
+    "--ik-band": "header band colour",
+    "--ik-speed": "hover time"
+  },
+  "slots": ["logo and tagline", "seven link names (data-page)", "page copy (TEXT table in script.js)", "copyright line"],
+  "js": true,
+  "motion": "css",
+  "a11y": "Two labelled navs (Main and Footer) with real links; aria-current stays in step in both; the panel is a polite live region; reduced motion removes the hover tilt.",
+  "seen_on": []
+}

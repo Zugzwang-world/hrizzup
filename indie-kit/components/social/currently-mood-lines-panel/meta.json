@@ -1,0 +1,29 @@
+{
+  "id": "social/currently-mood-lines-panel",
+  "name": "Currently: mood and lines panel",
+  "category": "social",
+  "pattern": "currently-widget",
+  "summary": "A ruled notepad status panel with a mood face and eating, drinking, listening, watching, playing and reading lines plus a last-updated stamp.",
+  "tags": ["currently", "status", "mood", "now-playing", "notepad", "updated", "diary"],
+  "aesthetics": ["stationery", "cottagecore", "handmade", "zine"],
+  "provenance": "observed",
+  "sources": [
+    { "site": "frammyjammy.com", "url": "https://frammyjammy.com/", "note": "A status panel with a mood icon and lines for eating, drinking, listening, watching, playing and reading, closed with a last-updated stamp." }
+  ],
+  "tokens": {
+    "--ik-font": "body font",
+    "--ik-hand": "handwritten labels font",
+    "--ik-paper": "notepad paper",
+    "--ik-rule": "ruled line colour",
+    "--ik-margin": "red margin line",
+    "--ik-ink": "text colour",
+    "--ik-label": "label and title colour",
+    "--ik-accent": "spare accent colour",
+    "--ik-line-h": "height of one ruled line"
+  },
+  "slots": ["each status line", "mood names and faces", "last-updated date"],
+  "js": true,
+  "motion": "css",
+  "a11y": "Status is a description list; the mood button has a label naming the current mood; the page-turn fade is removed for reduced motion.",
+  "seen_on": []
+}

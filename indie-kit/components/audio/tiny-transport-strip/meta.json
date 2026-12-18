@@ -1,0 +1,29 @@
+{
+  "id": "audio/tiny-transport-strip",
+  "name": "Tiny transport strip",
+  "category": "audio",
+  "pattern": "player-mini-bar",
+  "summary": "A slim bar for the top of a page: back, play and next buttons beside a green LCD with track title and time. Synthesized tunes.",
+  "tags": ["player", "mini", "bar", "transport", "lcd", "music", "header"],
+  "aesthetics": ["handmade", "web1"],
+  "provenance": "observed",
+  "sources": [
+    { "site": "monsieurdoll.neocities.org", "url": "https://monsieurdoll.neocities.org/", "note": "A player reduced to three small image buttons (back, play, next) next to a time readout at the top of the page." }
+  ],
+  "tokens": {
+    "--ik-bar-bg": "strip background",
+    "--ik-btn-face": "button face",
+    "--ik-btn-light": "button bevel highlight",
+    "--ik-btn-dark": "button bevel shadow",
+    "--ik-icon": "icon colour",
+    "--ik-lcd-bg": "display background",
+    "--ik-lcd-ink": "display text",
+    "--ik-font": "display font",
+    "--ik-btn-size": "button size"
+  },
+  "slots": ["track list in script.js", "track length (LENGTH)"],
+  "js": true,
+  "motion": "js",
+  "a11y": "Real buttons with labels, play has aria-pressed, title is a polite live region, no sound until play is pressed; reduced motion stops the display pulse.",
+  "seen_on": []
+}

@@ -43,6 +43,7 @@
     "logo logo banner"
     "nav main side"
     "nav scores side"
+    "strip strip strip"
     "foot foot foot";
   gap: var(--ik-spacing);
   padding: var(--ik-spacing);
@@ -64,6 +65,17 @@
 .ik-table-era-grid__cell--main { grid-area: main; background: var(--ik-main-bg); }
 .ik-table-era-grid__cell--scores { grid-area: scores; color: #33ff33; background: #000; font-family: "Courier New", monospace; }
 .ik-table-era-grid__cell--side { grid-area: side; background: var(--ik-side-bg); font-size: 13px; }
+.ik-table-era-grid__cell--strip { grid-area: strip; display: flex; flex-wrap: wrap; align-items: center; justify-content: space-between; gap: 8px 16px; background: var(--ik-logo-bg); color: #fff; font-family: var(--ik-sans); font-size: 13px; }
+.ik-table-era-grid__cell--strip p { margin: 0; }
+.ik-table-era-grid__ring a { color: #ffff00; }
+.ik-table-era-grid__ring b { padding: 0 6px; }
+.ik-table-era-grid__badges { display: flex; flex-wrap: wrap; gap: 6px; }
+.ik-table-era-grid__badge { display: grid; place-items: center; width: 88px; height: 31px; font: bold 10px/1.05 var(--ik-sans); letter-spacing: .06em; text-align: center; text-decoration: none; border: 2px outset var(--ik-cell-light); }
+.ik-table-era-grid__badge:focus-visible { outline: 2px dotted #fff; outline-offset: 2px; }
+.ik-table-era-grid__badge--a { color: #ffff00 !important; background: #000; border-color: #33ff33; }
+.ik-table-era-grid__badge--b { color: #000066 !important; background: var(--ik-nav-bg); }
+.ik-table-era-grid__badge--c { color: #fff !important; background: var(--ik-hot-bg); }
+.ik-table-era-grid__counter span { display: inline-block; padding: 1px 5px; font-family: "Courier New", monospace; font-weight: bold; letter-spacing: .15em; color: #33ff33; background: #000; border: 2px inset var(--ik-cell-dark); }
 .ik-table-era-grid__cell--foot { grid-area: foot; padding: 4px 10px; font-size: 12px; text-align: center; background: var(--ik-table-bg); }
 .ik-table-era-grid__cell--foot p { margin: 0; }
 .ik-table-era-grid__title { margin: 0; font-family: Impact, "Arial Narrow Bold", sans-serif; font-size: clamp(22px, 6vw, 38px); font-weight: normal; letter-spacing: .06em; text-shadow: 3px 3px 0 #ff00ff; }
@@ -91,6 +103,6 @@
 @media (max-width: 640px) {
   .ik-table-era-grid__grid {
     grid-template-columns: minmax(0, 1fr);
-    grid-template-areas: "logo" "banner" "nav" "main" "scores" "side" "foot";
+    grid-template-areas: "logo" "banner" "nav" "main" "scores" "side" "strip" "foot";
   }
 }

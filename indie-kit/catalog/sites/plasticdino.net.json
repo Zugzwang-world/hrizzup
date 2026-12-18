@@ -1,0 +1,78 @@
+{
+  "site": "plasticdino.net",
+  "url": "https://plasticdino.net",
+  "title": "plasticdino",
+  "fetched": [
+    "https://plasticdino.net/"
+  ],
+  "summary": "Single-column personal homepage of an artist, with link row, FAQ, profile and a big button wall. Soft pastel, sparkly and friendly.",
+  "aesthetics": [
+    "pastel",
+    "kawaii"
+  ],
+  "palette": [],
+  "fonts": [],
+  "layout": "One stacked column: title header, welcome, links, FAQ, profile, then a wall of buttons at the bottom.",
+  "elements": [
+    {
+      "pattern": "sparkle-overlay",
+      "category": "decorations",
+      "where": "https://plasticdino.net/",
+      "desc": "Header title with a rainbow sparkle gif beside it and a tiny faux window-close control.",
+      "standout": false
+    },
+    {
+      "pattern": "divider-stars-sparkle",
+      "category": "decorations",
+      "where": "https://plasticdino.net/",
+      "desc": "Two pastel star gif dividers separating sections.",
+      "standout": false
+    },
+    {
+      "pattern": "contact-links-card",
+      "category": "social",
+      "where": "https://plasticdino.net/",
+      "desc": "Horizontal row of six bullet-separated text links to socials and shop, plus an email line with envelope icon.",
+      "standout": false
+    },
+    {
+      "pattern": "faq-block",
+      "category": "content",
+      "where": "https://plasticdino.net/",
+      "desc": "Bold question headings with short answers about reuse of the work, site help, tools and the username meaning.",
+      "standout": false
+    },
+    {
+      "pattern": "about-me-card",
+      "category": "content",
+      "where": "https://plasticdino.net/",
+      "desc": "Profile with small icon-labelled fields (name, age, pronouns, favourite music) then a bio paragraph.",
+      "standout": false
+    },
+    {
+      "pattern": "button-wall-88x31",
+      "category": "social",
+      "where": "https://plasticdino.net/",
+      "desc": "About twenty 88x31 buttons linking to friend sites and webring-style neighbours.",
+      "standout": true
+    },
+    {
+      "pattern": "link-back-button-code",
+      "category": "social",
+      "where": "https://plasticdino.net/",
+      "desc": "Two small badge images for linking back to the site.",
+      "standout": false
+    },
+    {
+      "pattern": "random-page-button",
+      "category": "navigation",
+      "where": "https://plasticdino.net/",
+      "desc": "Link to a random splash-text generator.",
+      "standout": false
+    }
+  ],
+  "third_party": [
+    "splash-text generator"
+  ],
+  "notable": "Dense 88x31 button wall closing a very plain single-column page; sparkle header."
+}

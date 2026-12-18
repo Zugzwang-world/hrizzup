@@ -1,0 +1,30 @@
+{
+  "id": "audio/cd-corner-bgm-link",
+  "name": "CD corner music link",
+  "category": "audio",
+  "pattern": "bgm-toggle-corner",
+  "summary": "A spinning CD in the page corner that toggles background music, with an honest note that sound stays off until pressed.",
+  "tags": ["bgm", "music", "toggle", "cd", "corner", "autoplay"],
+  "aesthetics": ["y2k", "kawaii", "dreamcore"],
+  "provenance": "observed",
+  "sources": [
+    { "site": "fuchi.neocities.org", "url": "https://fuchi.neocities.org/", "note": "A small CD icon in the page opens background music, and the page warns visitors about autoplay sound." }
+  ],
+  "tokens": {
+    "--ik-disc-a": "disc shine colour one",
+    "--ik-disc-b": "disc shine colour two",
+    "--ik-disc-c": "disc shine colour three",
+    "--ik-hole": "centre hole colour",
+    "--ik-text": "label text colour",
+    "--ik-warn-bg": "warning note background",
+    "--ik-warn-ink": "warning note text",
+    "--ik-font": "font",
+    "--ik-disc-size": "disc size",
+    "--ik-spin-time": "time per turn"
+  },
+  "slots": ["warning text", "label text", "tune in script.js"],
+  "js": true,
+  "motion": "css",
+  "a11y": "One real toggle button with aria-pressed and the warning as its description; no autoplay; reduced motion stops the disc spin.",
+  "seen_on": []
+}

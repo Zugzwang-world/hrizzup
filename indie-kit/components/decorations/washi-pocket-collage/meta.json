@@ -1,0 +1,30 @@
+{
+  "id": "decorations/washi-pocket-collage",
+  "name": "Washi pocket collage",
+  "category": "decorations",
+  "pattern": "washi-tape-strips",
+  "summary": "A scrapbook page where washi tape holds a drawing, a stamp pocket, stickers and a note; tapes change pattern and stickers peel off.",
+  "tags": ["washi", "tape", "collage", "scrapbook", "stickers", "stamps", "journal"],
+  "aesthetics": ["stationery", "handmade", "zine", "cottagecore"],
+  "provenance": "observed",
+  "sources": [
+    { "site": "fairygore.neocities.org", "url": "https://fairygore.neocities.org/", "note": "A pockets section that collages washi tape, a drawing, stamps and stickers together." }
+  ],
+  "tokens": {
+    "--ik-paper": "scrapbook page colour",
+    "--ik-ink": "text colour",
+    "--ik-kraft": "pocket paper",
+    "--ik-kraft-dark": "pocket edge",
+    "--ik-tape-1": "pink tape",
+    "--ik-tape-2": "mint tape",
+    "--ik-tape-3": "butter tape and button",
+    "--ik-tape-4": "sky tape",
+    "--ik-hand": "handwriting font",
+    "--ik-peel-time": "sticker peel speed"
+  },
+  "slots": ["title and hint", "drawing and caption", "pocket label", "note list"],
+  "js": true,
+  "motion": "css",
+  "a11y": "Tapes and stickers are real buttons with labels (stickers use aria-pressed); focus is outlined; transitions are removed for reduced motion.",
+  "seen_on": []
+}

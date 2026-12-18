@@ -18,6 +18,7 @@ Our survey of popular Neocities sites saw versions of it on:
 - `__track` - the moving strip
 - `__list` - one copy of the headlines (second copy is `aria-hidden`)
 - `__foot` - small caption
+- `__pin`, `__stamp` - decorative drawing pin and rotated "Late edition" stamp (purely visual; delete freely)
 
 ## Customise
 | Token | Controls |
@@ -30,6 +31,7 @@ Our survey of popular Neocities sites saw versions of it on:
 | `--ik-height` | height of the window |
 | `--ik-speed` | time for one loop |
 | `--ik-size` | text size |
+| `--ik-pin` | drawing-pin colour |
 
 Slots: masthead, dateline, headline items (keep both copies identical), foot line.
 

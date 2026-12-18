@@ -79,6 +79,7 @@
       }
     }
     function paint(beats) {
+      beats = ((beats % total) + total) % total;
       const line = Math.floor(beats / BEATS_PER_LINE) % LINES.length;
       const frac = (beats % BEATS_PER_LINE) / BEATS_PER_LINE;
       if (line !== shownLine) {
@@ -100,7 +101,7 @@
       root.style.setProperty('--ik-progress', ((beats / total) * 100).toFixed(1) + '%');
     }
     function loop() {
-      posBeats = ((ctx.currentTime - startTime) / BEAT) % total;
+      posBeats = Math.max(0, (ctx.currentTime - startTime) / BEAT) % total;
       paint(posBeats);
       if (playing) raf = reduce ? setTimeout(loop, 160) : requestAnimationFrame(loop);
     }

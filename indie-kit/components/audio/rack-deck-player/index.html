@@ -1,0 +1,52 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Rack deck player - indie-kit</title>
+<link rel="stylesheet" href="style.css">
+</head>
+<body class="ik-demo">
+<main class="ik-demo__stage">
+<!-- ik:start -->
+<div class="ik-rack-deck-player">
+  <section class="ik-rack-deck-player__win ik-rack-deck-player__win--main" aria-label="Player">
+    <h2 class="ik-rack-deck-player__bar">RACKDECK 0.9<span class="ik-rack-deck-player__bar-note">pop-out player</span></h2>
+    <div class="ik-rack-deck-player__lcd">
+      <p class="ik-rack-deck-player__time" data-role="time">0:00</p>
+      <canvas class="ik-rack-deck-player__scope" width="120" height="40" aria-hidden="true"></canvas>
+      <p class="ik-rack-deck-player__marquee"><span data-role="title">press play to wake the deck</span></p>
+      <p class="ik-rack-deck-player__tags"><span>mono</span><span>synth 8-bit</span><span data-role="state">stopped</span></p>
+    </div>
+    <div class="ik-rack-deck-player__progress" role="progressbar" aria-label="Track position" aria-valuemin="0" aria-valuemax="100" aria-valuenow="0"><span data-role="fill"></span></div>
+    <div class="ik-rack-deck-player__row">
+      <label class="ik-rack-deck-player__vol">vol <input type="range" min="0" max="100" value="70" data-role="vol"></label>
+    </div>
+    <div class="ik-rack-deck-player__buttons">
+      <button type="button" data-act="prev" aria-label="Previous track">&#9198;&#xFE0E;</button>
+      <button type="button" data-act="play" aria-label="Play">&#9654;&#xFE0E;</button>
+      <button type="button" data-act="pause" aria-label="Pause">&#10074;&#10074;</button>
+      <button type="button" data-act="stop" aria-label="Stop">&#9632;</button>
+      <button type="button" data-act="next" aria-label="Next track">&#9197;&#xFE0E;</button>
+    </div>
+  </section>
+  <section class="ik-rack-deck-player__win ik-rack-deck-player__win--eq" aria-label="Equalizer">
+    <h2 class="ik-rack-deck-player__bar">EQ</h2>
+    <div class="ik-rack-deck-player__eq">
+      <label><input type="range" min="-12" max="12" value="0" data-eq="0" orient="vertical"><span>low</span></label>
+      <label><input type="range" min="-12" max="12" value="0" data-eq="1" orient="vertical"><span>mid</span></label>
+      <label><input type="range" min="-12" max="12" value="0" data-eq="2" orient="vertical"><span>high</span></label>
+      <button type="button" data-act="flat">flat</button>
+    </div>
+  </section>
+  <section class="ik-rack-deck-player__win ik-rack-deck-player__win--list" aria-label="Playlist">
+    <h2 class="ik-rack-deck-player__bar">PLAYLIST</h2>
+    <ol class="ik-rack-deck-player__list"></ol>
+    <p class="ik-rack-deck-player__hint">the music block on the homepage links here. keep this tab open while you browse.</p>
+  </section>
+</div>
+<!-- ik:end -->
+</main>
+<script src="script.js"></script>
+</body>
+</html>

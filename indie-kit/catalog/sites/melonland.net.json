@@ -1,0 +1,31 @@
+{
+  "site": "melonland.net",
+  "url": "https://melonland.net",
+  "title": "Hello MelonLand!",
+  "fetched": [
+    "https://melonland.net/"
+  ],
+  "summary": "Only head metadata captured: a navigation embed from a separate nav host, theme colours and social preview. Body not visible.",
+  "aesthetics": [
+    "web-community"
+  ],
+  "palette": [
+    "#00aba9",
+    "#fd63ff"
+  ],
+  "fonts": [],
+  "layout": "Not determinable; a shared navigation bar is embedded from a separate host with a theme parameter.",
+  "elements": [
+    {
+      "pattern": "navbar-button-row",
+      "category": "navigation",
+      "where": "https://melonland.net/",
+      "desc": "Shared site-wide navigation loaded as an embed from a nav subdomain, with a selectable 'basic' theme passed in the URL.",
+      "standout": true
+    }
+  ],
+  "third_party": [
+    "nav.melonland.net embed"
+  ],
+  "notable": "Navigation served from one shared embed so every page and sibling site gets the same themeable bar."
+}

@@ -22,7 +22,7 @@ Common indie-web pattern; no single source.
 | `--ik-ink` | text and button backgrounds |
 | `--ik-glass` | colour behind the picture |
 | `--ik-accent` | focus ring and slider colour |
-| `--ik-view-height` | height of the window |
+| `--ik-view-height` | tallest the map window may grow (the window keeps the 3:2 map shape) |
 | `--ik-ease` | easing time for button and key zooms |
 
 Slots: the SVG (keep a 600 by 400 viewBox, or change the ratio in `measure()`), title and hint.
