@@ -1,0 +1,77 @@
+.ik-demo { margin: 0; background: #f4f1ea; font-family: Georgia, serif; }
+.ik-demo__stage { max-width: 760px; margin: 0 auto; padding: 1.5rem 1rem; }
+
+.ik-seasonal-header-banner {
+  --ik-font: "Trebuchet MS", Verdana, sans-serif;
+  --ik-sky-top: #2b3f73;
+  --ik-sky-bottom: #8fb3dd;
+  --ik-hill-back: #dfe9f5;
+  --ik-hill-front: #ffffff;
+  --ik-tree: #2f5d4a;
+  --ik-sun: #fff6d6;
+  --ik-fleck: #ffffff;
+  --ik-title-color: #ffffff;
+  --ik-title-shadow: #1c2a4d;
+  --ik-border: #1c2a4d;
+  --ik-height: clamp(8rem, 28vw, 12rem);
+  position: relative;
+  overflow: hidden;
+  min-height: var(--ik-height);
+  border: 3px double var(--ik-border);
+  border-radius: 10px;
+  background: linear-gradient(var(--ik-sky-top), var(--ik-sky-bottom));
+  font-family: var(--ik-font);
+  box-sizing: border-box;
+}
+.ik-seasonal-header-banner[data-ik-season="spring"] {
+  --ik-sky-top: #8fd0e8; --ik-sky-bottom: #e6f6ff; --ik-hill-back: #b6e29a;
+  --ik-hill-front: #8acb6b; --ik-tree: #f2a7c3; --ik-sun: #fff3a8; --ik-fleck: #ffd1e3;
+  --ik-title-shadow: #3d7a3a; --ik-border: #3d7a3a;
+}
+.ik-seasonal-header-banner[data-ik-season="summer"] {
+  --ik-sky-top: #2f9be0; --ik-sky-bottom: #bfe8ff; --ik-hill-back: #f4d98a;
+  --ik-hill-front: #e9c46a; --ik-tree: #2a8a55; --ik-sun: #ffd23f; --ik-fleck: transparent;
+  --ik-title-shadow: #7a4b12; --ik-border: #7a4b12;
+}
+.ik-seasonal-header-banner[data-ik-season="autumn"] {
+  --ik-sky-top: #e08a4f; --ik-sky-bottom: #f8d9a8; --ik-hill-back: #c9773d;
+  --ik-hill-front: #a4552a; --ik-tree: #d9441f; --ik-sun: #ffe6b0; --ik-fleck: #f0a030;
+  --ik-title-shadow: #5a2a12; --ik-border: #5a2a12;
+}
+.ik-seasonal-header-banner__scene { position: absolute; inset: 0; }
+.ik-seasonal-header-banner__sun {
+  position: absolute; top: 12%; right: 10%; width: 12%; aspect-ratio: 1;
+  border-radius: 50%; background: var(--ik-sun); box-shadow: 0 0 1.5rem var(--ik-sun);
+}
+.ik-seasonal-header-banner__hill { position: absolute; border-radius: 50% 50% 0 0; }
+.ik-seasonal-header-banner__hill--back { left: -10%; bottom: -30%; width: 75%; height: 70%; background: var(--ik-hill-back); }
+.ik-seasonal-header-banner__hill--front { right: -15%; bottom: -40%; width: 90%; height: 75%; background: var(--ik-hill-front); }
+.ik-seasonal-header-banner__tree {
+  position: absolute; bottom: 14%; width: 6%; aspect-ratio: 2 / 3;
+  background: var(--ik-tree); clip-path: polygon(50% 0, 100% 100%, 0 100%);
+}
+.ik-seasonal-header-banner__tree--a { left: 8%; }
+.ik-seasonal-header-banner__tree--b { left: 15%; bottom: 10%; width: 8%; }
+.ik-seasonal-header-banner__tree--c { right: 12%; bottom: 8%; width: 7%; }
+.ik-seasonal-header-banner__flecks {
+  position: absolute; inset: 0;
+  background-image:
+    radial-gradient(circle, var(--ik-fleck) 0 2px, transparent 3px),
+    radial-gradient(circle, var(--ik-fleck) 0 1.5px, transparent 2.5px);
+  background-size: 48px 48px, 31px 31px;
+  background-position: 0 0, 14px 20px;
+  opacity: 0.85;
+}
+.ik-seasonal-header-banner__text {
+  position: relative; display: flex; flex-direction: column; justify-content: center;
+  align-items: center; min-height: var(--ik-height); padding: 1rem; box-sizing: border-box; text-align: center;
+}
+.ik-seasonal-header-banner__title {
+  margin: 0; font-size: clamp(1.6rem, 6vw, 2.8rem); font-weight: bold; color: var(--ik-title-color);
+  text-shadow: 2px 2px 0 var(--ik-title-shadow), -1px -1px 0 var(--ik-title-shadow);
+  overflow-wrap: anywhere;
+}
+.ik-seasonal-header-banner__tag {
+  margin: 0.4rem 0 0; padding: 0.2rem 0.7rem; font-size: 0.9rem; color: var(--ik-title-color);
+  background: var(--ik-title-shadow); border-radius: 999px; overflow-wrap: anywhere;
+}

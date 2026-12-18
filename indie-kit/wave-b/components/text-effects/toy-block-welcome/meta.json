@@ -1,0 +1,29 @@
+{
+  "id": "text-effects/toy-block-welcome",
+  "name": "Toy block welcome",
+  "category": "text-effects",
+  "pattern": "decorated-unicode-headings",
+  "summary": "Lowercase welcome line spelled on bobbing pastel toy blocks, framed by unicode flowers and stars.",
+  "tags": ["heading", "welcome", "greeting", "blocks", "playful", "unicode"],
+  "aesthetics": ["kawaii", "handmade"],
+  "provenance": "observed",
+  "sources": [{"site": "strawbunimilk.neocities.org", "url": "https://strawbunimilk.neocities.org", "note": "Top of the home page: a casual, lowercase welcome line inviting visitors into the site as if it were a playroom."}],
+  "tokens": {
+    "--ik-font": "font of the letters and the sub-line",
+    "--ik-block-a": "first block colour",
+    "--ik-block-b": "second block colour",
+    "--ik-block-c": "third block colour",
+    "--ik-block-d": "fourth block colour",
+    "--ik-block-edge": "block outline and shadow",
+    "--ik-letter-color": "letter colour",
+    "--ik-deco-color": "flowers and stars",
+    "--ik-sub-color": "sub-line colour",
+    "--ik-block-size": "block size",
+    "--ik-bob-time": "how long one bob takes"
+  },
+  "slots": ["greeting letters and aria-label", "decorations", "sub-line"],
+  "js": false,
+  "motion": "css",
+  "a11y": "Screen readers hear the greeting once from the heading's aria-label; blocks and decorations are hidden; with reduced motion the blocks stay still.",
+  "seen_on": ["strawbunimilk.neocities.org"]
+}

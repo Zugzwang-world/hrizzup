@@ -1,0 +1,26 @@
+{
+  "id": "navigation/pixel-bullet-link-list",
+  "name": "Pixel-bullet link list",
+  "category": "navigation",
+  "pattern": "icon-button-nav",
+  "summary": "A short vertical list of page links, each led by a tiny blinking pixel-art sparkle drawn in pure CSS.",
+  "tags": ["nav", "links", "pixel", "bullet", "sparkle", "list"],
+  "aesthetics": ["handmade", "web1"],
+  "provenance": "observed",
+  "sources": [{"site": "rubbergarage.neocities.org", "url": "https://rubbergarage.neocities.org", "note": "After the dated updates on the home page, a few text links to the other pages, each preceded by a tiny animated pixel bullet, with the guestbook hosted elsewhere."}],
+  "tokens": {
+    "--ik-font": "font of the title and links",
+    "--ik-text": "title text colour",
+    "--ik-link": "link colour",
+    "--ik-link-hover": "link hover and focus colour",
+    "--ik-px": "size of one bullet pixel",
+    "--ik-bullet-a": "first bullet colour",
+    "--ik-bullet-b": "second bullet colour",
+    "--ik-blink-time": "how long one plus-to-cross blink cycle takes"
+  },
+  "slots": ["title line", "list items (bullet + link)", "external marker on outside links"],
+  "js": false,
+  "motion": "css",
+  "a11y": "A real nav with a labelled list; bullets are hidden from screen readers; outside links say so in hidden text; blinking stops with reduced motion.",
+  "seen_on": ["https://rubbergarage.neocities.org"]
+}

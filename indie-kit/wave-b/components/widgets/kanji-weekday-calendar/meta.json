@@ -1,0 +1,32 @@
+{
+  "id": "widgets/kanji-weekday-calendar",
+  "name": "Kanji weekday calendar",
+  "category": "widgets",
+  "pattern": "calendar-month",
+  "summary": "Small paper month calendar with kanji weekday headers, red Sundays and blue Saturdays, a bobbing bird, month arrows and sprout marks on update days.",
+  "tags": ["calendar", "month", "japanese", "kanji", "bird", "sidebar", "update-days"],
+  "aesthetics": ["2000s", "handmade"],
+  "provenance": "observed",
+  "sources": [
+    {"site": "rottenware.neocities.org", "url": "https://rottenware.neocities.org", "note": "Lower on the home page there was a month calendar headed with Japanese weekday names, shown with a small bird picture and a note inviting visitors to link the site."}
+  ],
+  "tokens": {
+    "--ik-font": "font of the whole card",
+    "--ik-paper": "card background",
+    "--ik-ink": "main text colour",
+    "--ik-line": "borders, dashed rules and shadow",
+    "--ik-sun": "Sunday colour and the bird's beak",
+    "--ik-sat": "Saturday colour",
+    "--ik-today-bg": "today's circle",
+    "--ik-today-ink": "today's number",
+    "--ik-mark": "sprout mark on update days",
+    "--ik-bird": "bird colour",
+    "--ik-radius": "corner rounding",
+    "--ik-bob-time": "how long one bird bob takes"
+  },
+  "slots": ["title and subtitle", "starting month (data-ik-month, YYYY-MM)", "update days (data-ik-marks, comma-separated YYYY-MM-DD)", "note under the grid"],
+  "js": true,
+  "motion": "css",
+  "a11y": "A real table with column headers whose abbr gives the English weekday; the month label is announced when it changes; today carries aria-current; the bird is hidden from screen readers and stops bobbing with reduced motion.",
+  "seen_on": []
+}

@@ -1,0 +1,31 @@
+{
+  "id": "content/stamped-update-log",
+  "name": "Stamped update log",
+  "category": "content",
+  "pattern": "changelog-update-log",
+  "summary": "Dated site-update log, newest first, with tilted rubber-stamp tags per entry and a fold-out list of older updates.",
+  "tags": ["changelog", "updates", "news", "dates", "seasonal", "log"],
+  "aesthetics": ["handmade", "web1", "maximalist"],
+  "provenance": "observed",
+  "sources": [{"site": "clownfred.zone", "url": "https://clownfred.zone", "note": "Main column, below the navigation note: a long bulleted list of dated site updates, newest first, covering graphic refreshes, seasonal Halloween changes, guestbook edits and new creature pages."}],
+  "tokens": {
+    "--ik-font": "body font",
+    "--ik-bg": "log background",
+    "--ik-text": "entry text colour",
+    "--ik-border": "frame, shadow and divider colour",
+    "--ik-stripe-a": "first header stripe and focus ring colour",
+    "--ik-stripe-b": "second header stripe colour",
+    "--ik-head-bg": "title pill and older-updates button background",
+    "--ik-head-text": "title pill and button text colour",
+    "--ik-date-color": "date colour",
+    "--ik-tag-bg": "default stamp tag background",
+    "--ik-tag-season-bg": "seasonal stamp tag background",
+    "--ik-tag-new-bg": "new-page stamp tag background",
+    "--ik-tag-text": "stamp tag text and dotted edge",
+    "--ik-gap": "spacing inside the log"
+  },
+  "slots": ["title", "entries (date, tag, text)", "older updates list"],
+  "js": false,
+  "motion": "none",
+  "a11y": "Plain list with real time elements; older updates fold away in a native details element that works with keyboard and screen readers; nothing moves."
+}

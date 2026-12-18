@@ -1,0 +1,27 @@
+{
+  "id": "text-effects/echo-shadow-title",
+  "name": "Echo title banner",
+  "category": "text-effects",
+  "pattern": "doubled-title-banner",
+  "summary": "A glowing banner heading followed by its own outlined, mirrored echo that sways gently beneath it.",
+  "tags": ["title", "banner", "heading", "echo", "reflection", "header"],
+  "aesthetics": ["cyber", "y2k", "handmade"],
+  "provenance": "observed",
+  "sources": [{"site": "controlcoreangel.neocities.org", "url": "https://controlcoreangel.neocities.org", "note": "Top of the home page: the site name shown twice in a row, as a banner heading and its echo."}],
+  "tokens": {
+    "--ik-font": "font of the title and tagline",
+    "--ik-bg": "banner background",
+    "--ik-border": "banner border colour",
+    "--ik-main-color": "title colour",
+    "--ik-glow": "title glow and offset shadow",
+    "--ik-echo-color": "outline colour of the echo",
+    "--ik-tag-color": "tagline colour",
+    "--ik-size": "title size",
+    "--ik-drift-time": "how long one sway of the echo takes"
+  },
+  "slots": ["title text (in both the heading and the echo)", "tagline"],
+  "js": false,
+  "motion": "css",
+  "a11y": "The title is a real heading read once; the echo copy is hidden from screen readers; with reduced motion the echo stays still.",
+  "seen_on": ["controlcoreangel.neocities.org"]
+}

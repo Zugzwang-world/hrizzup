@@ -1,0 +1,29 @@
+{
+  "id": "text-effects/icing-drip-pixel-title",
+  "name": "Icing-drip pixel title",
+  "category": "text-effects",
+  "pattern": "site-title-heading",
+  "summary": "A candy site-title heading with hard pixel shadow layers, a dripping icing band and twinkling sprinkles, all in CSS.",
+  "tags": ["title", "heading", "header", "candy", "icing", "sprinkles"],
+  "aesthetics": ["pixel", "kawaii", "handmade"],
+  "provenance": "observed",
+  "sources": [{"site": "peachnuts.neocities.org", "url": "https://peachnuts.neocities.org", "note": "At the top of the page the site's sugary name is set as the main heading of a sweet, hand-drawn pixel homepage."}],
+  "tokens": {
+    "--ik-font": "font of the name and tagline",
+    "--ik-size": "size of the name",
+    "--ik-text": "colour of the name",
+    "--ik-shadow-1": "inner stepped shadow layers",
+    "--ik-shadow-2": "outer shadow layer and plate border",
+    "--ik-plate": "plate background",
+    "--ik-icing": "icing band and drips",
+    "--ik-tagline": "tagline colour",
+    "--ik-sprinkle-a": "first sprinkle colour",
+    "--ik-sprinkle-b": "second sprinkle colour",
+    "--ik-sprinkle-c": "third sprinkle colour",
+    "--ik-twinkle-time": "how long one sprinkle twinkle takes"
+  },
+  "slots": ["site name", "tagline"],
+  "js": false,
+  "motion": "css",
+  "a11y": "The name is a real h1, the drips and sprinkles are hidden from screen readers, and with reduced motion the sprinkles stay still."
+}

@@ -1,0 +1,27 @@
+{
+  "id": "decorations/game-menu-logo-plaque",
+  "name": "Game-menu logo plaque",
+  "category": "decorations",
+  "pattern": "header-logo-graphic",
+  "summary": "Header logo drawn like a pet-game title screen: chunky outlined letters that bob one by one on a rounded plaque with a ribbon tagline.",
+  "tags": ["logo", "header", "title", "game", "wordmark", "pet"],
+  "aesthetics": ["2000s", "web1", "handmade"],
+  "provenance": "observed",
+  "sources": [{"site": "jellyworld.neocities.org", "url": "https://jellyworld.neocities.org", "note": "Top of the page: a picture logo with the site's name, styled like a game menu graphic, above a row of icon links."}],
+  "tokens": {
+    "--ik-font": "font of the title letters",
+    "--ik-plaque": "plaque face colour",
+    "--ik-plaque-edge": "plaque rim and shadow",
+    "--ik-letter-a": "first letter colour (alternates)",
+    "--ik-letter-b": "second letter colour (alternates)",
+    "--ik-outline": "letter outline and ribbon text",
+    "--ik-ribbon": "ribbon colour",
+    "--ik-title-size": "title letter size",
+    "--ik-bob-time": "how long one bob takes"
+  },
+  "slots": ["title letters (one span each)", "tagline ribbon text", "link target"],
+  "js": false,
+  "motion": "css",
+  "a11y": "The link has the whole title as its name; the single letters and sparkles are hidden from screen readers; with reduced motion the letters stay still.",
+  "seen_on": [{"site": "jellyworld.neocities.org", "url": "https://jellyworld.neocities.org"}]
+}

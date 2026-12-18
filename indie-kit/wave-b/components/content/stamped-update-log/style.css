@@ -1,0 +1,116 @@
+.ik-demo {
+  margin: 0;
+  background: #f3e3c3;
+}
+.ik-demo__stage {
+  min-height: 100vh;
+  box-sizing: border-box;
+  padding: clamp(12px, 4vw, 40px);
+  background-color: #f3e3c3;
+  background-image: radial-gradient(#e0c79a 1.5px, transparent 1.5px);
+  background-size: 18px 18px;
+}
+.ik-stamped-update-log {
+  --ik-font: "Trebuchet MS", Verdana, sans-serif;
+  --ik-bg: #fff8e7;
+  --ik-text: #2a1a10;
+  --ik-border: #5b1f6b;
+  --ik-stripe-a: #c8102e;
+  --ik-stripe-b: #fff8e7;
+  --ik-head-bg: #5b1f6b;
+  --ik-head-text: #ffffff;
+  --ik-date-color: #7a2e00;
+  --ik-tag-bg: #2f5d8a;
+  --ik-tag-season-bg: #8a3b00;
+  --ik-tag-new-bg: #1d6b3a;
+  --ik-tag-text: #ffffff;
+  --ik-gap: 0.75rem;
+  box-sizing: border-box;
+  width: min(100%, 38rem);
+  margin: 0 auto;
+  font-family: var(--ik-font);
+  color: var(--ik-text);
+  background: var(--ik-bg);
+  border: 3px solid var(--ik-border);
+  border-radius: 6px;
+  box-shadow: 5px 5px 0 var(--ik-border);
+  overflow: hidden;
+}
+.ik-stamped-update-log *,
+.ik-stamped-update-log *::before {
+  box-sizing: border-box;
+}
+.ik-stamped-update-log__title {
+  margin: 0;
+  padding: var(--ik-gap);
+  text-align: center;
+  font-size: clamp(1.05rem, 4vw, 1.35rem);
+  background: repeating-linear-gradient(-45deg, var(--ik-stripe-a) 0 14px, var(--ik-stripe-b) 14px 28px);
+  border-bottom: 3px solid var(--ik-border);
+}
+.ik-stamped-update-log__title span {
+  display: inline-block;
+  padding: 0.3em 0.8em;
+  color: var(--ik-head-text);
+  background: var(--ik-head-bg);
+  border-radius: 999px;
+}
+.ik-stamped-update-log__list {
+  list-style: none;
+  margin: 0;
+  padding: 0 var(--ik-gap);
+}
+.ik-stamped-update-log__entry {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: baseline;
+  gap: 0.35rem 0.6rem;
+  padding: var(--ik-gap) 0;
+  border-bottom: 2px dashed var(--ik-border);
+}
+.ik-stamped-update-log__date {
+  font-family: "Courier New", Courier, monospace;
+  font-weight: bold;
+  color: var(--ik-date-color);
+}
+.ik-stamped-update-log__tag {
+  display: inline-block;
+  padding: 0.1em 0.55em;
+  font-size: 0.8rem;
+  text-transform: uppercase;
+  letter-spacing: 0.06em;
+  color: var(--ik-tag-text);
+  background: var(--ik-tag-bg);
+  border: 2px dotted var(--ik-tag-text);
+  border-radius: 3px;
+  transform: rotate(-3deg);
+}
+.ik-stamped-update-log__tag--season {
+  background: var(--ik-tag-season-bg);
+}
+.ik-stamped-update-log__tag--new {
+  background: var(--ik-tag-new-bg);
+}
+.ik-stamped-update-log__text {
+  flex: 1 1 100%;
+  margin: 0;
+  line-height: 1.45;
+  overflow-wrap: anywhere;
+}
+.ik-stamped-update-log__older {
+  padding-bottom: var(--ik-gap);
+}
+.ik-stamped-update-log__more {
+  margin: var(--ik-gap) var(--ik-gap) 0;
+  padding: 0.35em 0.7em;
+  display: inline-block;
+  cursor: pointer;
+  font-weight: bold;
+  color: var(--ik-head-text);
+  background: var(--ik-head-bg);
+  border-radius: 4px;
+}
+.ik-stamped-update-log__more:focus-visible {
+  outline: 3px solid var(--ik-stripe-a);
+  outline-offset: 2px;
+}

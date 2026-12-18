@@ -1,0 +1,30 @@
+{
+  "id": "decorations/seasonal-header-banner",
+  "name": "Seasonal header banner",
+  "category": "decorations",
+  "pattern": "seasonal-header-banner",
+  "summary": "Wide CSS-drawn header scene (sky, sun, hills, trees, flecks) that re-dresses itself for winter, spring, summer or autumn from one attribute.",
+  "tags": ["header", "banner", "seasonal", "winter", "scene"],
+  "aesthetics": ["handmade", "web1", "kawaii"],
+  "provenance": "observed",
+  "sources": [{"site": "teppyslayouts.neocities.org", "url": "https://teppyslayouts.neocities.org", "note": "Below the top bar: a wide header picture dressed for the current season (winter holidays at fetch time)."}],
+  "tokens": {
+    "--ik-font": "font of the title and tagline",
+    "--ik-sky-top": "top of the sky gradient",
+    "--ik-sky-bottom": "bottom of the sky gradient",
+    "--ik-hill-back": "far hill colour",
+    "--ik-hill-front": "near hill colour",
+    "--ik-tree": "tree colour",
+    "--ik-sun": "sun or moon colour",
+    "--ik-fleck": "snow, petal or leaf flecks",
+    "--ik-title-color": "title and tagline text",
+    "--ik-title-shadow": "title outline and tagline pill",
+    "--ik-border": "double border colour",
+    "--ik-height": "banner height"
+  },
+  "slots": ["title text", "tagline text", "season (data-ik-season: winter, spring, summer, autumn)"],
+  "js": false,
+  "motion": "none",
+  "a11y": "The scene is decorative and hidden from screen readers; only the title and tagline are read; nothing moves.",
+  "seen_on": [{"site": "teppyslayouts.neocities.org", "url": "https://teppyslayouts.neocities.org"}]
+}

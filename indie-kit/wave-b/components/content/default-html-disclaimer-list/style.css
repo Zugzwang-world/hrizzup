@@ -1,0 +1,29 @@
+.ik-demo { margin: 0; padding: 1rem; background: #fff; color: #000; }
+.ik-demo__stage { max-width: 40rem; margin: 0 auto; }
+
+
+.ik-default-html-disclaimer-list {
+  --ik-font: Times, "Times New Roman", serif;
+  --ik-text-color: #000;
+  --ik-head-size: 1.17em;
+  --ik-hint-style: italic;
+  --ik-strong-color: inherit;
+  --ik-bullet: disc;
+  font-family: var(--ik-font);
+  color: var(--ik-text-color);
+  text-align: center;
+  overflow-wrap: anywhere;
+}
+.ik-default-html-disclaimer-list__head { font-size: var(--ik-head-size); margin: 1em 0 0.5em; }
+.ik-default-html-disclaimer-list__hint { font-style: var(--ik-hint-style); margin: 0 0 1em; }
+.ik-default-html-disclaimer-list__items {
+  display: inline-block;
+  text-align: left;
+  list-style: var(--ik-bullet);
+  margin: 0;
+  padding-left: 1.5em;
+  max-width: 100%;
+  box-sizing: border-box;
+}
+.ik-default-html-disclaimer-list__items li { margin: 0.35em 0; }
+.ik-default-html-disclaimer-list strong { color: var(--ik-strong-color); }

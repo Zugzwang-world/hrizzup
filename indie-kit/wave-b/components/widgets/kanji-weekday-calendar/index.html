@@ -1,0 +1,48 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Kanji weekday calendar</title>
+<link rel="stylesheet" href="style.css">
+</head>
+<body class="ik-demo">
+<main class="ik-demo__stage">
+<!-- ik:start -->
+<section class="ik-kanji-weekday-calendar" data-ik-month="2026-12" data-ik-marks="2026-12-03,2026-12-09,2026-12-16" aria-labelledby="ik-kwc-title">
+  <header class="ik-kanji-weekday-calendar__head">
+    <svg class="ik-kanji-weekday-calendar__bird" viewBox="0 0 48 36" aria-hidden="true">
+      <path class="ik-kanji-weekday-calendar__bird-body" d="M10 22 Q10 10 22 10 Q30 4 36 10 Q40 14 36 20 Q32 28 20 28 Q12 28 2 30 Q8 26 10 22 Z"/>
+      <path class="ik-kanji-weekday-calendar__bird-wing" d="M16 17 Q24 13 30 19 Q24 24 16 17 Z"/>
+      <path class="ik-kanji-weekday-calendar__bird-beak" d="M38 12 L45 14 L38 16 Z"/>
+      <circle class="ik-kanji-weekday-calendar__bird-eye" cx="33" cy="12" r="1.6"/>
+      <path class="ik-kanji-weekday-calendar__bird-legs" d="M20 28 L19 34 M25 28 L26 34"/>
+    </svg>
+    <h2 id="ik-kwc-title" class="ik-kanji-weekday-calendar__title">こよみ <span class="ik-kanji-weekday-calendar__sub">little calendar</span></h2>
+  </header>
+  <div class="ik-kanji-weekday-calendar__bar">
+    <button type="button" class="ik-kanji-weekday-calendar__nav" data-ik-step="-1" aria-label="Previous month">&#8249;</button>
+    <p class="ik-kanji-weekday-calendar__month" aria-live="polite"></p>
+    <button type="button" class="ik-kanji-weekday-calendar__nav" data-ik-step="1" aria-label="Next month">&#8250;</button>
+  </div>
+  <table class="ik-kanji-weekday-calendar__grid">
+    <thead>
+      <tr>
+        <th scope="col" abbr="Sunday" class="ik-kanji-weekday-calendar__day--sun">日</th>
+        <th scope="col" abbr="Monday">月</th>
+        <th scope="col" abbr="Tuesday">火</th>
+        <th scope="col" abbr="Wednesday">水</th>
+        <th scope="col" abbr="Thursday">木</th>
+        <th scope="col" abbr="Friday">金</th>
+        <th scope="col" abbr="Saturday" class="ik-kanji-weekday-calendar__day--sat">土</th>
+      </tr>
+    </thead>
+    <tbody></tbody>
+  </table>
+  <p class="ik-kanji-weekday-calendar__note">Days with a sprout are days I tidied the shelves here. Button swaps welcome any time &#10047;</p>
+</section>
+<!-- ik:end -->
+</main>
+<script src="script.js"></script>
+</body>
+</html>

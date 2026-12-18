@@ -1,0 +1,25 @@
+{
+  "id": "navigation/twin-return-anchors",
+  "name": "Twin return anchors",
+  "category": "navigation",
+  "pattern": "back-to-top-button",
+  "summary": "A pair of footer pills: one jumps to the top of the page, the other straight back to the menu.",
+  "tags": ["back-to-top", "anchor", "footer", "menu", "accessibility"],
+  "aesthetics": ["handmade", "minimal", "nature"],
+  "provenance": "observed",
+  "sources": [{"site": "kalechips.neocities.org", "url": "https://kalechips.neocities.org", "note": "In the footer, two plain anchors sit side by side: one returns to the top of the page and one returns to the menu."}],
+  "tokens": {
+    "--ik-font": "font of the links",
+    "--ik-color": "link text colour",
+    "--ik-bg": "pill background",
+    "--ik-border": "pill border colour",
+    "--ik-focus": "keyboard focus ring colour",
+    "--ik-radius": "pill corner rounding",
+    "--ik-gap": "space between the two pills"
+  },
+  "slots": ["link texts", "the two targets (href of #top and #menu)"],
+  "js": false,
+  "motion": "css",
+  "a11y": "Plain links in a labelled nav; arrows are hidden from screen readers; a strong focus ring; the hover lift is off with reduced motion.",
+  "seen_on": ["kalechips.neocities.org"]
+}

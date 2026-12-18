@@ -1,0 +1,102 @@
+.ik-demo {
+  margin: 0;
+  min-height: 100vh;
+  background-color: #fff4f8;
+  background-image: radial-gradient(#ffd0e2 1.5px, transparent 1.6px);
+  background-size: 16px 16px;
+}
+
+.ik-demo__stage {
+  box-sizing: border-box;
+  width: 100%;
+  max-width: 44rem;
+  margin: 0 auto;
+  padding: clamp(1rem, 5vw, 3rem) 1rem;
+}
+
+.ik-icing-drip-pixel-title {
+  --ik-font: "Trebuchet MS", "Comic Sans MS", sans-serif;
+  --ik-size: clamp(1.8rem, 8vw, 3.6rem);
+  --ik-text: #7a1f4b;
+  --ik-shadow-1: #ff9ec7;
+  --ik-shadow-2: #c94f86;
+  --ik-plate: #fff0f6;
+  --ik-icing: #ffb8d4;
+  --ik-tagline: #6b2a4a;
+  --ik-sprinkle-a: #3fa89c;
+  --ik-sprinkle-b: #e0a400;
+  --ik-sprinkle-c: #8a63d2;
+  --ik-twinkle-time: 2.4s;
+  box-sizing: border-box;
+  margin: 0;
+  padding: 0 0 1.25rem;
+  text-align: center;
+  font-family: var(--ik-font);
+  background: var(--ik-plate);
+  border: 3px solid var(--ik-shadow-2);
+  box-shadow: 4px 4px 0 var(--ik-shadow-2);
+  overflow: hidden;
+}
+
+.ik-icing-drip-pixel-title__drip {
+  height: 28px;
+  background:
+    linear-gradient(var(--ik-icing), var(--ik-icing)) 0 0 / 100% 10px no-repeat,
+    radial-gradient(circle at 50% 8px, var(--ik-icing) 0 9px, transparent 9.5px) 0 0 / 36px 28px repeat-x,
+    radial-gradient(circle at 50% 6px, var(--ik-icing) 0 6px, transparent 6.5px) 18px 4px / 36px 20px repeat-x;
+}
+
+.ik-icing-drip-pixel-title__sprinkles {
+  display: block;
+  width: min(12rem, 70%);
+  height: auto;
+  margin: 0.25rem auto 0;
+}
+
+.ik-icing-drip-pixel-title__sprinkles rect {
+  fill: var(--ik-sprinkle-a);
+  animation: ik-icing-drip-pixel-title-twinkle var(--ik-twinkle-time) ease-in-out infinite;
+}
+
+.ik-icing-drip-pixel-title__sprinkles rect:nth-child(3n + 2) {
+  fill: var(--ik-sprinkle-b);
+  animation-delay: calc(var(--ik-twinkle-time) / -3);
+}
+
+.ik-icing-drip-pixel-title__sprinkles rect:nth-child(3n) {
+  fill: var(--ik-sprinkle-c);
+  animation-delay: calc(var(--ik-twinkle-time) / -1.5);
+}
+
+.ik-icing-drip-pixel-title__name {
+  margin: 0.4rem 0 0;
+  padding: 0 0.75rem;
+  font-size: var(--ik-size);
+  line-height: 1.1;
+  letter-spacing: 0.04em;
+  color: var(--ik-text);
+  text-shadow:
+    2px 2px 0 var(--ik-shadow-1),
+    4px 4px 0 var(--ik-shadow-1),
+    6px 6px 0 var(--ik-shadow-2);
+  overflow-wrap: anywhere;
+}
+
+.ik-icing-drip-pixel-title__tagline {
+  margin: 0.9rem 0 0;
+  padding: 0 1rem;
+  font-size: 1rem;
+  line-height: 1.4;
+  color: var(--ik-tagline);
+}
+
+@keyframes ik-icing-drip-pixel-title-twinkle {
+  0%, 100% { opacity: 1; }
+  50% { opacity: 0.45; }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .ik-icing-drip-pixel-title__sprinkles rect {
+    animation: none;
+  }
+}

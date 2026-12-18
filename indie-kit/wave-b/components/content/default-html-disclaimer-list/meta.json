@@ -1,0 +1,24 @@
+{
+  "id": "content/default-html-disclaimer-list",
+  "name": "Default-HTML disclaimer list",
+  "category": "content",
+  "pattern": "notice-warning-boxes",
+  "summary": "Deliberately unstyled front-door notice: a small heading, a how-to-enter hint and a two-bullet disclaimer with one bold phrase.",
+  "tags": ["disclaimer", "warning", "advisory", "entrance", "plain"],
+  "aesthetics": ["minimal", "web1"],
+  "provenance": "observed",
+  "sources": [{"site": "compulsivecomputer.net", "url": "https://compulsivecomputer.net", "note": "Under the welcome heading on the entrance page, a small heading introduces a two-bullet disclaimer (a bolded mature-readers advisory and a best-viewed note) in plain browser-default HTML."}],
+  "tokens": {
+    "--ik-font": "font of the whole notice",
+    "--ik-text-color": "text colour",
+    "--ik-head-size": "size of the small heading",
+    "--ik-hint-style": "font style of the how-to-enter line",
+    "--ik-strong-color": "colour of the bold phrase",
+    "--ik-bullet": "bullet style of the list"
+  },
+  "slots": ["heading text", "hint line", "list items (one may hold a strong phrase)"],
+  "js": false,
+  "motion": "none",
+  "a11y": "A real section labelled by its heading, a real list, and the key phrase in strong, so screen readers get the same structure sighted readers do.",
+  "seen_on": ["compulsivecomputer.net"]
+}

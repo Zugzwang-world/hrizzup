@@ -1,0 +1,36 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Theme picker with preview box - indie-kit</title>
+<link rel="stylesheet" href="style.css">
+</head>
+<body class="ik-demo">
+<main class="ik-demo__stage">
+<!-- ik:start -->
+<section class="ik-theme-preview-swatch-box" aria-labelledby="ik-tpsb-title">
+  <h2 class="ik-theme-preview-swatch-box__title" id="ik-tpsb-title">pick your colours</h2>
+  <div class="ik-theme-preview-swatch-box__body">
+    <ul class="ik-theme-preview-swatch-box__list" role="list">
+      <li><button type="button" class="ik-theme-preview-swatch-box__opt" aria-pressed="true" data-ik-bg="#2a0a2e" data-ik-text="#ffe3f4" data-ik-accent="#ff3d9a">candy riot</button></li>
+      <li><button type="button" class="ik-theme-preview-swatch-box__opt" aria-pressed="false" data-ik-bg="#f4efe2" data-ik-text="#2b2620" data-ik-accent="#8a5a1c">quiet paper</button></li>
+      <li><button type="button" class="ik-theme-preview-swatch-box__opt" aria-pressed="false" data-ik-bg="#000000" data-ik-text="#ffffff" data-ik-accent="#ffd400">high contrast</button></li>
+      <li><button type="button" class="ik-theme-preview-swatch-box__opt" aria-pressed="false" data-ik-bg="#0d2b24" data-ik-text="#d9fbe9" data-ik-accent="#45e0a0">moss glow</button></li>
+      <li><button type="button" class="ik-theme-preview-swatch-box__opt" disabled>make your own (soon)</button></li>
+    </ul>
+    <div class="ik-theme-preview-swatch-box__preview" aria-hidden="true">
+      <p class="ik-theme-preview-swatch-box__pname">hover a theme</p>
+      <p class="ik-theme-preview-swatch-box__ptext">Sample text sits here.</p>
+      <span class="ik-theme-preview-swatch-box__chip">a link</span>
+      <span class="ik-theme-preview-swatch-box__dots"><i></i><i></i><i></i></span>
+    </div>
+  </div>
+  <p class="ik-theme-preview-swatch-box__note">Swapping can lag a beat on a slow connection.</p>
+  <p class="ik-theme-preview-swatch-box__status" role="status"></p>
+</section>
+<!-- ik:end -->
+</main>
+<script src="script.js"></script>
+</body>
+</html>

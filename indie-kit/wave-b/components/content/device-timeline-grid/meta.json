@@ -1,0 +1,29 @@
+{
+  "id": "content/device-timeline-grid",
+  "name": "Device timeline grid",
+  "category": "content",
+  "pattern": "device-timeline-grid",
+  "summary": "A year-by-year grid of gadget cards, each with a year tag, a CSS-drawn spinning disc, a model name and a short note.",
+  "tags": ["timeline", "grid", "collection", "gadgets", "years"],
+  "aesthetics": ["os-retro", "90s", "y2k"],
+  "provenance": "observed",
+  "sources": [{"site": "crystalsweb.neocities.org", "url": "https://crystalsweb.neocities.org", "note": "In the video-file section near the end of the page, a grid timeline lists portable disc players by year."}],
+  "tokens": {
+    "--ik-font": "font of the whole block",
+    "--ik-bg": "panel and picture-box background",
+    "--ik-text": "body text colour",
+    "--ik-accent": "title, drop shadow and disc highlight colour",
+    "--ik-line": "borders and disc hub",
+    "--ik-card-bg": "card background",
+    "--ik-year-bg": "year tag background",
+    "--ik-year-color": "year tag text colour",
+    "--ik-disc": "disc surface colour",
+    "--ik-spin-time": "how long one disc turn takes",
+    "--ik-gap": "space between cards"
+  },
+  "slots": ["title", "intro line", "one list item per device: year, name, note"],
+  "js": false,
+  "motion": "css",
+  "a11y": "An ordered list in year order; the disc pictures are hidden from screen readers; the disc spins only on hover or focus and never with reduced motion.",
+  "seen_on": ["https://crystalsweb.neocities.org"]
+}

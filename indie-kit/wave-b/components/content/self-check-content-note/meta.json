@@ -1,0 +1,25 @@
+{
+  "id": "content/self-check-content-note",
+  "name": "Self-check content note",
+  "category": "content",
+  "pattern": "notice-warning-boxes",
+  "summary": "A soft paw-tag content note whose lines tick themselves off: it checks that scripts run and how wide the screen is before you go in.",
+  "tags": ["content note", "warning", "notice", "best viewed", "splash", "javascript"],
+  "aesthetics": ["handmade", "kawaii"],
+  "provenance": "observed",
+  "sources": [{"site": "mishamallow.neocities.org", "url": "https://mishamallow.neocities.org", "note": "Entrance page, below the logo picture: a short content note saying the site is best on desktop, needs JavaScript and holds cheeky themes and jokes."}],
+  "tokens": {
+    "--ik-font": "font of the note",
+    "--ik-note-bg": "card colour",
+    "--ik-note-ink": "text colour",
+    "--ik-note-edge": "dashed stitch and tag-hole colour",
+    "--ik-ok": "colour of a passed check",
+    "--ik-hmm": "colour of a check that needs a look",
+    "--ik-radius": "corner roundness"
+  },
+  "slots": ["heading", "list of note lines (data-ik-check: js, wide or none)", "wide breakpoint in pixels (data-ik-wide)"],
+  "js": true,
+  "motion": "css",
+  "a11y": "A real heading and list; each check's result is written into the line as text, not only colour; the status icons are hidden from screen readers; the wiggle stops with reduced motion.",
+  "seen_on": []
+}

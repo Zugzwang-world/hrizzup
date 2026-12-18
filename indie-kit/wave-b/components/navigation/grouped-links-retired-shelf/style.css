@@ -1,0 +1,73 @@
+.ik-demo { margin: 0; min-height: 100vh; background: #1d1b2e; }
+.ik-demo__stage { box-sizing: border-box; display: flex; justify-content: center; padding: 2rem 1rem; }
+
+.ik-grouped-links-retired-shelf {
+  --ik-font: "Courier New", Courier, monospace;
+  --ik-text: #f3f0ff;
+  --ik-label: #ffd34d;
+  --ik-link: #7fe0ff;
+  --ik-link-hover: #ff8ad8;
+  --ik-divider: #4b4670;
+  --ik-retired-bg: #2a2740;
+  --ik-retired-link: #b9b4d6;
+  --ik-stamp: #ff9f6b;
+  box-sizing: border-box;
+  width: 100%;
+  max-width: 40rem;
+  font-family: var(--ik-font);
+  color: var(--ik-text);
+  text-align: center;
+  line-height: 1.5;
+}
+.ik-grouped-links-retired-shelf__group,
+.ik-grouped-links-retired-shelf__shelf {
+  padding: 0.6rem 0;
+  border-bottom: 2px dashed var(--ik-divider);
+}
+.ik-grouped-links-retired-shelf__label {
+  margin: 0 0 0.25rem;
+  color: var(--ik-label);
+  font-size: 0.8rem;
+  letter-spacing: 0.15em;
+  text-transform: uppercase;
+}
+.ik-grouped-links-retired-shelf__list {
+  display: flex;
+  flex-wrap: wrap;
+  justify-content: center;
+  gap: 0.2rem 0;
+  margin: 0;
+  padding: 0;
+  list-style: none;
+}
+.ik-grouped-links-retired-shelf__list li { display: inline-flex; align-items: baseline; gap: 0.3rem; }
+.ik-grouped-links-retired-shelf__list li + li::before { content: "~"; color: var(--ik-divider); padding: 0 0.5rem; }
+.ik-grouped-links-retired-shelf a { color: var(--ik-link); text-underline-offset: 0.2em; overflow-wrap: anywhere; }
+.ik-grouped-links-retired-shelf a:hover,
+.ik-grouped-links-retired-shelf a:focus-visible { color: var(--ik-link-hover); }
+.ik-grouped-links-retired-shelf a:focus-visible,
+.ik-grouped-links-retired-shelf__summary:focus-visible { outline: 2px solid var(--ik-link-hover); outline-offset: 2px; }
+.ik-grouped-links-retired-shelf__summary {
+  cursor: pointer;
+  color: var(--ik-stamp);
+  font-size: 0.8rem;
+  letter-spacing: 0.15em;
+  text-transform: uppercase;
+}
+.ik-grouped-links-retired-shelf__count { color: var(--ik-retired-link); text-transform: none; letter-spacing: 0; }
+.ik-grouped-links-retired-shelf__list--retired {
+  margin-top: 0.5rem;
+  padding: 0.5rem;
+  background: var(--ik-retired-bg);
+  border: 2px solid var(--ik-divider);
+  border-radius: 4px;
+}
+.ik-grouped-links-retired-shelf__list--retired a { color: var(--ik-retired-link); text-decoration-style: dotted; }
+.ik-grouped-links-retired-shelf__year {
+  font-size: 0.7rem;
+  color: var(--ik-stamp);
+  border: 1px solid currentColor;
+  padding: 0 0.2rem;
+  transform: rotate(-6deg);
+  display: inline-block;
+}

@@ -1,0 +1,24 @@
+{
+  "id": "widgets/theme-preview-swatch-box",
+  "name": "Theme picker with preview box",
+  "category": "widgets",
+  "pattern": "theme-switcher",
+  "summary": "A list of theme buttons beside a dimmed preview box that lights up in each theme's colours on hover or focus; clicking applies the theme.",
+  "tags": ["theme", "accessibility", "colours", "picker", "preview"],
+  "aesthetics": ["handmade", "web1"],
+  "provenance": "observed",
+  "sources": [{"site": "heart143.neocities.org", "url": "https://heart143.neocities.org", "note": "Near the bottom, in an accessibility-options section: a theme switcher whose preview box sits dimmed and shows each theme's colours on hover, with a note that themes may load slowly and an unfinished custom-theme option."}],
+  "tokens": {
+    "--ik-font": "font of the whole widget",
+    "--ik-bg": "current theme background",
+    "--ik-text": "current theme text colour",
+    "--ik-accent": "current theme accent (borders, title, chosen button)",
+    "--ik-dim": "opacity of the preview box while idle",
+    "--ik-fade": "how long colour changes take"
+  },
+  "slots": ["title", "theme buttons (data-ik-bg, data-ik-text, data-ik-accent)", "disabled coming-soon option", "note line"],
+  "js": true,
+  "motion": "css",
+  "a11y": "Real buttons with aria-pressed; focus lights the preview like hover; the preview is decorative and hidden from screen readers; a status line announces the chosen theme; transitions stop with reduced motion.",
+  "seen_on": ["heart143.neocities.org"]
+}

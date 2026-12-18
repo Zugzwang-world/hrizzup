@@ -1,0 +1,27 @@
+{
+  "id": "navigation/grouped-links-retired-shelf",
+  "name": "Grouped links with retired shelf",
+  "category": "navigation",
+  "pattern": "navbar-button-row",
+  "summary": "Centred text-link groups divided by dashed rules, ending in a fold-out shelf of old pages kept for history, each with a little year stamp.",
+  "tags": ["navigation", "links", "archive", "old-pages", "details"],
+  "aesthetics": ["web1", "pixel", "arcade"],
+  "provenance": "observed",
+  "sources": [{"site": "wackyworkbench.neocities.org", "url": "https://wackyworkbench.neocities.org", "note": "Below the views milestone near the top of the column: plain text links in groups (refresh, profile and about, then current pages, then a group of older outdated pages kept instead of deleted)."}],
+  "tokens": {
+    "--ik-font": "font of the whole nav",
+    "--ik-text": "general text colour",
+    "--ik-label": "group label colour",
+    "--ik-link": "link colour",
+    "--ik-link-hover": "link hover and focus colour",
+    "--ik-divider": "dashed rules and link separators",
+    "--ik-retired-bg": "background of the opened old-pages shelf",
+    "--ik-retired-link": "colour of old-page links",
+    "--ik-stamp": "shelf title and year stamp colour"
+  },
+  "slots": ["group labels", "links in each group", "shelf title and count", "old-page links with year stamps"],
+  "js": false,
+  "motion": "none",
+  "a11y": "A labelled nav landmark of real lists; the old-pages shelf is a native details element, so it opens with the keyboard and announces its state; visible focus rings on links and the summary.",
+  "seen_on": ["wackyworkbench.neocities.org"]
+}

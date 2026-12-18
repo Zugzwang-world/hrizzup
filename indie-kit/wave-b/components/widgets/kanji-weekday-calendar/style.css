@@ -1,0 +1,165 @@
+.ik-demo {
+  margin: 0;
+  min-height: 100vh;
+  background: #e9e4d4;
+}
+
+.ik-demo__stage {
+  box-sizing: border-box;
+  min-height: 100vh;
+  padding: 2rem 1rem;
+  display: flex;
+  justify-content: center;
+  align-items: flex-start;
+  background-color: #e9e4d4;
+  background-image: radial-gradient(#c9bfa3 1px, transparent 1.5px);
+  background-size: 14px 14px;
+}
+
+.ik-kanji-weekday-calendar {
+  --ik-font: "Hiragino Mincho ProN", "Yu Mincho", Georgia, serif;
+  --ik-paper: #fffaf0;
+  --ik-ink: #3a3326;
+  --ik-line: #b9ab8a;
+  --ik-sun: #a3271d;
+  --ik-sat: #1f4e8c;
+  --ik-today-bg: #3a3326;
+  --ik-today-ink: #fffaf0;
+  --ik-mark: #4f7a3a;
+  --ik-bird: #7fa7c9;
+  --ik-radius: 6px;
+  --ik-bob-time: 2.4s;
+  box-sizing: border-box;
+  width: 100%;
+  max-width: 21rem;
+  padding: 0.75rem 0.9rem 0.9rem;
+  font-family: var(--ik-font);
+  color: var(--ik-ink);
+  background: var(--ik-paper);
+  border: 1px solid var(--ik-line);
+  border-radius: var(--ik-radius);
+  box-shadow: 3px 3px 0 var(--ik-line);
+}
+
+.ik-kanji-weekday-calendar__head {
+  display: flex;
+  align-items: flex-end;
+  gap: 0.5rem;
+  border-bottom: 1px dashed var(--ik-line);
+  padding-bottom: 0.4rem;
+}
+
+.ik-kanji-weekday-calendar__bird {
+  width: 3rem;
+  height: auto;
+  flex: none;
+  animation: ik-kanji-weekday-calendar-bob var(--ik-bob-time) ease-in-out infinite;
+}
+
+.ik-kanji-weekday-calendar__bird-body { fill: var(--ik-bird); }
+.ik-kanji-weekday-calendar__bird-wing { fill: var(--ik-paper); opacity: 0.55; }
+.ik-kanji-weekday-calendar__bird-beak { fill: var(--ik-sun); }
+.ik-kanji-weekday-calendar__bird-eye { fill: var(--ik-ink); }
+.ik-kanji-weekday-calendar__bird-legs { stroke: var(--ik-ink); stroke-width: 1.4; fill: none; }
+
+.ik-kanji-weekday-calendar__title {
+  margin: 0;
+  font-size: 1.35rem;
+  font-weight: normal;
+  letter-spacing: 0.15em;
+}
+
+.ik-kanji-weekday-calendar__sub {
+  display: block;
+  font-size: 0.7rem;
+  letter-spacing: 0.08em;
+  font-style: italic;
+}
+
+.ik-kanji-weekday-calendar__bar {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 0.5rem;
+  margin: 0.5rem 0 0.3rem;
+}
+
+.ik-kanji-weekday-calendar__month {
+  margin: 0;
+  font-size: 0.85rem;
+  text-align: center;
+}
+
+.ik-kanji-weekday-calendar__nav {
+  font: inherit;
+  font-size: 1.1rem;
+  line-height: 1;
+  min-width: 2rem;
+  min-height: 2rem;
+  color: var(--ik-ink);
+  background: transparent;
+  border: 1px solid var(--ik-line);
+  border-radius: var(--ik-radius);
+  cursor: pointer;
+}
+
+.ik-kanji-weekday-calendar__nav:hover,
+.ik-kanji-weekday-calendar__nav:focus-visible {
+  background: var(--ik-line);
+  outline: 2px solid var(--ik-ink);
+  outline-offset: 1px;
+}
+
+.ik-kanji-weekday-calendar__grid {
+  width: 100%;
+  table-layout: fixed;
+  border-collapse: collapse;
+  font-size: 0.85rem;
+  text-align: center;
+}
+
+.ik-kanji-weekday-calendar__grid th {
+  font-weight: normal;
+  padding: 0.25rem 0;
+  border-bottom: 1px solid var(--ik-line);
+}
+
+.ik-kanji-weekday-calendar__grid td {
+  padding: 0.3rem 0;
+  position: relative;
+}
+
+.ik-kanji-weekday-calendar__day--sun { color: var(--ik-sun); }
+.ik-kanji-weekday-calendar__day--sat { color: var(--ik-sat); }
+
+.ik-kanji-weekday-calendar__day--today {
+  color: var(--ik-today-ink);
+  background: var(--ik-today-bg);
+  border-radius: 50%;
+}
+
+.ik-kanji-weekday-calendar__day--mark::after {
+  content: "\2618";
+  position: absolute;
+  top: -0.15rem;
+  right: 0.05rem;
+  font-size: 0.6rem;
+  color: var(--ik-mark);
+}
+
+.ik-kanji-weekday-calendar__note {
+  margin: 0.5rem 0 0;
+  padding-top: 0.4rem;
+  border-top: 1px dashed var(--ik-line);
+  font-size: 0.75rem;
+  line-height: 1.5;
+}
+
+@keyframes ik-kanji-weekday-calendar-bob {
+  0%, 100% { transform: translateY(0); }
+  50% { transform: translateY(-3px); }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .ik-kanji-weekday-calendar__bird { animation: none; }
+}

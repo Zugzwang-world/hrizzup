@@ -1,0 +1,27 @@
+{
+  "id": "navigation/icon-directory-offsite-box",
+  "name": "Icon directory with offsite list",
+  "category": "navigation",
+  "pattern": "sidebar-link-boxes",
+  "summary": "A small titled box of page links, each with a tiny icon, followed by a dashed-off 'offsite' sub-list of outside profiles.",
+  "tags": ["directory", "sidebar", "links", "icons", "offsite", "nav"],
+  "aesthetics": ["kawaii", "y2k", "handmade"],
+  "provenance": "observed",
+  "sources": [{"site": "shoujolove.neocities.org", "url": "https://shoujolove.neocities.org", "note": "Near the top, below the quote banner: a 'Directory' box of seven page links each with a small icon, plus an 'Offsite' sub-list linking the owner's profiles elsewhere."}],
+  "tokens": {
+    "--ik-font": "font of the box",
+    "--ik-box-bg": "box background",
+    "--ik-box-border": "box border and divider colour",
+    "--ik-title-bg": "heading strip colour",
+    "--ik-title-color": "heading text colour",
+    "--ik-link-color": "link text colour",
+    "--ik-link-hover-bg": "link hover background",
+    "--ik-icon-color": "icon and bullet colour",
+    "--ik-width": "largest width of the box"
+  },
+  "slots": ["box title", "page links with icons", "offsite title", "offsite links"],
+  "js": false,
+  "motion": "none",
+  "a11y": "A labelled nav landmark with real lists; icons and the outside-arrow are hidden from screen readers; visible focus ring on every link.",
+  "seen_on": ["shoujolove.neocities.org"]
+}

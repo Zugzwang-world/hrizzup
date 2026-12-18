@@ -1,0 +1,27 @@
+{
+  "id": "content/quoted-definition-misspelt-source",
+  "name": "Quoted definition (misspelt source)",
+  "category": "content",
+  "pattern": "dictionary-definition",
+  "summary": "A casual question heading over a quoted encyclopedia-style definition, cited to a cheerfully misspelt source with a spell-check squiggle.",
+  "tags": ["definition", "quote", "explainer", "citation", "humour"],
+  "aesthetics": ["web1", "90s", "handmade"],
+  "provenance": "observed",
+  "sources": [
+    {"site": "cdring.neocities.org", "url": "https://cdring.neocities.org", "note": "middle of the single column, after the link buttons: a casual question heading over a quoted encyclopedia-style definition whose source name is playfully misspelt"}
+  ],
+  "tokens": {
+    "--ik-font": "font of the whole block",
+    "--ik-heading-color": "question heading colour",
+    "--ik-text-color": "definition text colour",
+    "--ik-quote-bg": "quote box background",
+    "--ik-quote-border": "quote box left bar and big quote mark",
+    "--ik-term-color": "headword colour",
+    "--ik-squiggle-color": "spell-check squiggle under the misspelt source"
+  },
+  "slots": ["question heading", "headword and part of speech", "definition text", "source name (misspelt word in __oops)", "aside after the source"],
+  "js": false,
+  "motion": "none",
+  "a11y": "Real blockquote and cite; the big quote mark is decorative CSS; the misspelling carries a title so its joke is not colour-only.",
+  "seen_on": ["cdring.neocities.org"]
+}

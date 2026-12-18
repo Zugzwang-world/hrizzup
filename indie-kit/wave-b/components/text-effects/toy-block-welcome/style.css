@@ -1,0 +1,52 @@
+.ik-demo { margin: 0; min-height: 100vh; background: #fff7fb; font-family: system-ui, sans-serif; }
+.ik-demo__stage { box-sizing: border-box; min-height: 100vh; display: grid; place-items: center; padding: 1.5rem 1rem; }
+
+.ik-toy-block-welcome {
+  --ik-font: "Comic Sans MS", "Chalkboard SE", "Trebuchet MS", system-ui, sans-serif;
+  --ik-block-a: #ffc8dd;
+  --ik-block-b: #cdeffd;
+  --ik-block-c: #fff1a8;
+  --ik-block-d: #d9f7c9;
+  --ik-block-edge: #6b4a5e;
+  --ik-letter-color: #5a3550;
+  --ik-deco-color: #e889b5;
+  --ik-sub-color: #6b4a5e;
+  --ik-block-size: clamp(1.9rem, 8vw, 3.2rem);
+  --ik-bob-time: 2.4s;
+  box-sizing: border-box;
+  max-width: 100%;
+  text-align: center;
+  font-family: var(--ik-font);
+}
+.ik-toy-block-welcome__title {
+  display: flex; flex-wrap: wrap; justify-content: center; align-items: center;
+  gap: 0.5em 0.9em; margin: 0 0 0.9rem; font-size: 1rem; font-weight: 700; line-height: 1;
+}
+.ik-toy-block-welcome__deco { color: var(--ik-deco-color); font-size: calc(var(--ik-block-size) * 0.55); letter-spacing: 0.2em; }
+.ik-toy-block-welcome__word { display: inline-flex; flex-wrap: nowrap; gap: 0.25em; }
+.ik-toy-block-welcome__block {
+  box-sizing: border-box;
+  display: inline-grid; place-items: center;
+  width: var(--ik-block-size); height: var(--ik-block-size);
+  font-size: calc(var(--ik-block-size) * 0.62);
+  color: var(--ik-letter-color);
+  background: var(--ik-block-a);
+  border: 2px solid var(--ik-block-edge);
+  border-radius: 0.3em;
+  box-shadow: inset 0 0 0 0.18em rgb(255 255 255 / 0.55), 0.12em 0.14em 0 var(--ik-block-edge);
+  transform: rotate(calc((var(--i) - 4) * 1.2deg));
+  animation: ik-toy-block-welcome-bob var(--ik-bob-time) ease-in-out infinite;
+  animation-delay: calc(var(--i) * -0.18s);
+}
+.ik-toy-block-welcome__block:nth-child(4n + 2) { background: var(--ik-block-b); }
+.ik-toy-block-welcome__block:nth-child(4n + 3) { background: var(--ik-block-c); }
+.ik-toy-block-welcome__block:nth-child(4n + 4) { background: var(--ik-block-d); }
+.ik-toy-block-welcome__sub { margin: 0; color: var(--ik-sub-color); font-size: clamp(0.9rem, 3.4vw, 1.05rem); line-height: 1.5; overflow-wrap: anywhere; }
+
+@keyframes ik-toy-block-welcome-bob {
+  0%, 100% { translate: 0 0; }
+  50% { translate: 0 -0.18em; }
+}
+@media (prefers-reduced-motion: reduce) {
+  .ik-toy-block-welcome__block { animation: none; }
+}

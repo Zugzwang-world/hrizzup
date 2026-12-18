@@ -1,0 +1,66 @@
+.ik-demo { margin: 0; background: #f4f1e8; }
+.ik-demo__stage { box-sizing: border-box; min-height: 100vh; padding: 2rem 1rem; display: flex; align-items: center; justify-content: center; }
+
+.ik-quoted-definition-misspelt-source {
+  --ik-font: "Times New Roman", Times, serif;
+  --ik-heading-color: #6b1d6b;
+  --ik-text-color: #1f1f1f;
+  --ik-quote-bg: #fffdf5;
+  --ik-quote-border: #8a6d00;
+  --ik-term-color: #0b3d91;
+  --ik-squiggle-color: #d00000;
+  box-sizing: border-box;
+  width: 100%;
+  max-width: 34rem;
+  font-family: var(--ik-font);
+  color: var(--ik-text-color);
+  text-align: center;
+}
+.ik-quoted-definition-misspelt-source__ask {
+  margin: 0 0 0.75rem;
+  font-size: 1.35rem;
+  font-style: italic;
+  color: var(--ik-heading-color);
+  overflow-wrap: anywhere;
+}
+.ik-quoted-definition-misspelt-source__fig { margin: 0; }
+.ik-quoted-definition-misspelt-source__quote {
+  position: relative;
+  margin: 0;
+  padding: 1rem 1rem 1rem 2.75rem;
+  background: var(--ik-quote-bg);
+  border: 1px dashed var(--ik-quote-border);
+  border-left: 6px double var(--ik-quote-border);
+  text-align: left;
+  line-height: 1.55;
+  overflow-wrap: anywhere;
+}
+.ik-quoted-definition-misspelt-source__quote::before {
+  content: "\201C";
+  position: absolute;
+  left: 0.5rem;
+  top: -0.1rem;
+  font-size: 3.25rem;
+  line-height: 1;
+  color: var(--ik-quote-border);
+}
+.ik-quoted-definition-misspelt-source__quote p { margin: 0; }
+.ik-quoted-definition-misspelt-source__term {
+  font-weight: bold;
+  font-style: normal;
+  color: var(--ik-term-color);
+  border-bottom: 1px dotted currentColor;
+}
+.ik-quoted-definition-misspelt-source__pos { font-style: italic; }
+.ik-quoted-definition-misspelt-source__cite {
+  margin-top: 0.5rem;
+  text-align: right;
+  font-size: 0.95rem;
+  overflow-wrap: anywhere;
+}
+.ik-quoted-definition-misspelt-source__oops {
+  text-decoration: underline wavy var(--ik-squiggle-color);
+  text-decoration-thickness: 1px;
+  text-underline-offset: 3px;
+}
+.ik-quoted-definition-misspelt-source__aside { font-size: 0.85em; font-style: italic; }
