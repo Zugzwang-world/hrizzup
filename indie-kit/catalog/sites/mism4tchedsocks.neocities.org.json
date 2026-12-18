@@ -1,6 +1,0 @@
-{"site":"mism4tchedsocks.neocities.org","url":"https://mism4tchedsocks.neocities.org","title":"mism4tched socks","fetched":["https://mism4tchedsocks.neocities.org/"],"summary":"Room-style home where sections are furniture: desk, fridge, sofa, wardrobe, mirror, window. Desktop-first with a map link.","aesthetics":["room","cozy","illustrated"],"palette":[],"fonts":[],"layout":"Map link, then image buttons arranged like furniture, passage image, footer.","elements":[
-{"pattern":"room-map-navigation","category":"layouts","where":"https://mism4tchedsocks.neocities.org/","desc":"Furniture items as links: desk for portfolio, fridge for collections, sofa for shrines, wardrobe for blogs, mirror for about, window for visual.","standout":true},
-{"pattern":"vertical-text-columns","category":"text-effects","where":"https://mism4tchedsocks.neocities.org/","desc":"Window label stacked letter by letter vertically.","standout":false},
-{"pattern":"last-updated-stamp","category":"social","where":"https://mism4tchedsocks.neocities.org/","desc":"Footer with since-year and last updated field loaded dynamically.","standout":false},
-{"pattern":"sitemap-page","category":"layouts","where":"https://mism4tchedsocks.neocities.org/","desc":"Map link at top and bottom.","standout":false}],
-"third_party":[],"notable":"Each page metaphorically a household object."}

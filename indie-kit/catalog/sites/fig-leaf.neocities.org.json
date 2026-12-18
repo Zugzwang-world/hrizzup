@@ -1,7 +1,0 @@
-{"site":"fig-leaf.neocities.org","url":"https://fig-leaf.neocities.org","title":"fig-leaf","fetched":["https://fig-leaf.neocities.org/"],"summary":"A single-column personal homepage using a credited third-party layout, with diary, recipes, gallery, library and map sections. Quiet and tidy.","aesthetics":["minimal","bookish","soft"],"palette":[],"fonts":[],"layout":"Sparkle-framed title and tagline, seven-link nav row, audio button, breadcrumb link, large image, layout credit.","elements":[
-{"pattern":"decorated-unicode-headings","category":"text-effects","where":"https://fig-leaf.neocities.org/","desc":"Site name framed by sparkle symbols with a short tagline.","standout":false},
-{"pattern":"navbar-button-row","category":"navigation","where":"https://fig-leaf.neocities.org/","desc":"Row of seven text links: homepage, diary, recipes, gallery, layouts, library, map.","standout":false},
-{"pattern":"midi-control-strip","category":"audio","where":"https://fig-leaf.neocities.org/","desc":"Play/pause image button beside an embedded mp3.","standout":false},
-{"pattern":"breadcrumb-trail","category":"navigation","where":"https://fig-leaf.neocities.org/","desc":"Single slash-prefixed homepage link as a breadcrumb.","standout":false},
-{"pattern":"credits-list","category":"content","where":"https://fig-leaf.neocities.org/","desc":"Footer line crediting the layout's designer with a link.","standout":false}],
-"third_party":["file.garden audio"],"notable":"A slash-style breadcrumb and a layout-credit footer."}

@@ -1,7 +1,0 @@
-audio/loading-clock-text-playlist
-content/commission-status-line
-content/outfit-coord-wardrobe
-content/site-goals-checklist
-content/site-of-the-month-callout
-content/word-of-the-day-textfile
-decorations/adspace-parody-strip

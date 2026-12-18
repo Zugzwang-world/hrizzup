@@ -1,6 +1,0 @@
-{"site":"tophatcats.neocities.org","url":"https://tophatcats.neocities.org","title":"tophatcat's hecking webbed site","fetched":["https://tophatcats.neocities.org/"],"summary":"Lolita and visual-kei fashion personal site with wardrobe and coord pages, updates and blog excerpt. Only text was readable.","aesthetics":["lolita","visual-kei","personal"],"palette":[],"fonts":[],"layout":"Welcome image then updates and latest blog entry sections; desktop-preferred.","elements":[
-{"pattern":"changelog-update-log","category":"content","where":"https://tophatcats.neocities.org/","desc":"Updates section on home page.","standout":false},
-{"pattern":"blog-post-list","category":"content","where":"https://tophatcats.neocities.org/","desc":"Latest blog entry teaser.","standout":false},
-{"pattern":"new:wardrobe-coord-catalogue","category":"content","where":"https://tophatcats.neocities.org/","desc":"Pages for fashion wardrobe and outfit coordination collections by style.","standout":true},
-{"pattern":"sprite-animation-viewer","category":"media","where":"https://tophatcats.neocities.org/","desc":"Visual-kei gifs and pixel icons (mentioned).","standout":false}],
-"third_party":[],"notable":"Outfit coordinate catalogues and card-sorter tool for a TCG project."}

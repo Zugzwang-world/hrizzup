@@ -1,9 +1,0 @@
-{"site":"3599.neocities.org","url":"https://3599.neocities.org","title":"Welcome to my Website!","fetched":["https://3599.neocities.org/"],"summary":"Japanese-language Neocities fan/guide site with many small text-file driven sections. Information dense and playful.","aesthetics":["japanese","webcore"],"palette":[],"fonts":[],"layout":"Long single column of headed sections with some tables; separate mobile page.","elements":[
-{"pattern":"changelog-update-log","category":"content","where":"https://3599.neocities.org/","desc":"Update history loaded from a text file.","standout":false},
-{"pattern":"new:daily-message-textfile","category":"content","where":"https://3599.neocities.org/","desc":"A 'today's one word' message read from a text file the owner edits.","standout":false},
-{"pattern":"new:view-milestone-log","category":"social","where":"https://3599.neocities.org/","desc":"Log of dates the view counter hit round numbers, plus a view-count ranking table.","standout":true},
-{"pattern":"quiz-personality","category":"widgets","where":"https://3599.neocities.org/","desc":"Quiz about Neocities and its users.","standout":false},
-{"pattern":"webring-nav-bar","category":"social","where":"https://3599.neocities.org/","desc":"Japanese webring prev/random/next block.","standout":false},
-{"pattern":"contact-links-card","category":"social","where":"https://3599.neocities.org/","desc":"Two-column table of social links.","standout":false},
-{"pattern":"link-directory-categorized","category":"content","where":"https://3599.neocities.org/","desc":"Link collection section and menu list titled like a restaurant menu.","standout":false}],
-"third_party":["YouTube","Spotify","status.cafe","Wise currency converter"],"notable":"Milestone log of view counts and text-file driven daily note."}

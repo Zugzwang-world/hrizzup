@@ -1,6 +1,0 @@
-{"site":"prophetesque.gay","url":"https://prophetesque.gay","title":"prophetesque","fetched":["https://prophetesque.gay/"],"summary":"Personal blog-style homepage with a medieval greeting, topics list, guestbook and affiliates. Only copy was readable, no styling.","aesthetics":["personal","witchy"],"palette":[],"fonts":[],"layout":"Text intro, then guestbook and affiliates calls to action.","elements":[
-{"pattern":"about-me-card","category":"content","where":"https://prophetesque.gay/","desc":"Greeting heading followed by intro about wanting a site off the mainstream web and topics covered.","standout":false},
-{"pattern":"neighbours-affiliates-list","category":"social","where":"https://prophetesque.gay/","desc":"Affiliates section headed 'Friends, and others; check 'em out!'.","standout":false},
-{"pattern":"link-back-button-code","category":"social","where":"https://prophetesque.gay/","desc":"Link Back item in the links section.","standout":false},
-{"pattern":"guestbook-classic","category":"social","where":"https://prophetesque.gay/","desc":"Invitation to sign the guestbook.","standout":false}],
-"third_party":[],"notable":"Only copy visible; archaic greeting heading."}

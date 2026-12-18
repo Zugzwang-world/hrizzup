@@ -1,9 +1,0 @@
-{"site":"mermaidgrey.neocities.org","url":"https://mermaidgrey.neocities.org","title":"mermaidgrey","fetched":["https://mermaidgrey.neocities.org/"],
-"summary":"A minimal single-column personal site centred on doll and outfit collecting, with a dated update feed. It feels quiet and catalogue-like.",
-"aesthetics":["minimal","personal-archive"],"palette":[],"fonts":[],
-"layout":"Single column: hero outfit photo, welcome heading, stacked dated updates, a four-link section row, links heading, credit footer.",
-"elements":[
-{"pattern":"changelog-update-log","category":"content","where":"https://mermaidgrey.neocities.org/","desc":"About ten stacked entries, each with a repeated small 'update' label, a one-line description of what was added, and a day/month/year date.","standout":false},
-{"pattern":"navbar-button-row","category":"navigation","where":"https://mermaidgrey.neocities.org/","desc":"Short row of four plain text links (welcome, doll page, about, info) under the hero photo.","standout":false},
-{"pattern":"footer-link-bar","category":"navigation","where":"https://mermaidgrey.neocities.org/","desc":"Footer with a two-name credit line.","standout":false}],
-"third_party":[],"notable":"The update feed is the whole homepage: a plain dated log leads straight into the site's collections."}

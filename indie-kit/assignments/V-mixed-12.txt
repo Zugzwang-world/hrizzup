@@ -1,7 +1,0 @@
-decorations/stamp-links-visit-note
-layouts/room-furniture-link-map
-layouts/three-column-resource-sidebars
-layouts/tower-floors-cat-map
-media/lost-and-found-box-grid
-navigation/gemini-capsule-links-portal
-navigation/ideas-map-forbidden-links

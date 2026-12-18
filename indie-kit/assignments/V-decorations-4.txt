@@ -1,9 +1,0 @@
-decorations/cause-blinkie-wall
-decorations/fan-site-badge-trio
-decorations/flanking-wow-announcement
-decorations/holiday-bulbs-glitter-berry-dividers
-decorations/link-back-button-copybox
-decorations/linkback-button-box
-decorations/old-browser-banners
-decorations/seaside-pixel-dividers
-decorations/toybox-new-wip-tags

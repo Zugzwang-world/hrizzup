@@ -1,9 +1,0 @@
-layouts/banner-blurb-cards
-layouts/game-log-diary
-layouts/game-notes-shelf
-layouts/heart-label-quad-cards
-layouts/seasonal-banner-button-table
-layouts/shrine-subsite-nav
-layouts/single-essay-rose-home
-layouts/single-exhibition-photo-home
-layouts/stamp-strip-shrine

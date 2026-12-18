@@ -1,8 +1,0 @@
-navigation/home-arrow-subnav
-text-effects/flame-text
-windows/flip-phone-frame
-windows/pocket-organizer-frame
-windows/rpg-dialogue-box
-windows/system-tray-clock
-windows/visual-novel-textbox
-windows/window-motif-unix

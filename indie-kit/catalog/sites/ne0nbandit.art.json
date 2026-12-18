@@ -1,8 +1,0 @@
-{"site":"ne0nbandit.art","url":"https://ne0nbandit.art","title":"NEØNbandit Street","fetched":["https://ne0nbandit.art/"],"summary":"An art site with a gate page: banner, broken-layout and music notices, feature warning list and ENTER link. Edgy and effect-forward.","aesthetics":["cyber","neon","glitch"],"palette":[],"fonts":[],"layout":"Single column gate: banner, notices, now-playing line, warning list, human-made badge, ENTER link.","elements":[
-{"pattern":"splash-enter-page","category":"layouts","where":"https://ne0nbandit.art/","desc":"Entrance with banner image, notices and a closing ENTER link to the home page.","standout":false},
-{"pattern":"notice-warning-boxes","category":"content","where":"https://ne0nbandit.art/","desc":"Warning box with heading and bulleted list of site features: chromatic aberration, autoplay music, decorative gifs, hidden achievements.","standout":true},
-{"pattern":"bgm-toggle-corner","category":"audio","where":"https://ne0nbandit.art/","desc":"Autoplay notice with play/pause control.","standout":false},
-{"pattern":"now-playing-card","category":"audio","where":"https://ne0nbandit.art/","desc":"Now Playing line linking to the track source.","standout":false},
-{"pattern":"achievement-badges","category":"widgets","where":"https://ne0nbandit.art/","desc":"Hidden achievements advertised in the warning list.","standout":false},
-{"pattern":"site-badges-made-with","category":"social","where":"https://ne0nbandit.art/","desc":"Animated 100 percent human badge.","standout":false}],
-"third_party":["YouTube link","aspiz.uk human badge"],"notable":"A feature-disclosure warning that lists effects and hidden achievements up front."}

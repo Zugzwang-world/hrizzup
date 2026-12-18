@@ -1,8 +1,0 @@
-{"site":"cco0orn.neocities.org","url":"https://cco0orn.neocities.org","title":"Cco0orn's hideout","fetched":["https://cco0orn.neocities.org/"],"summary":"Personal hideout with link stamps, bio, update log, floating flakes and a custom cursor effect. Credits the effect authors.","aesthetics":["personal","webcore"],"palette":[],"fonts":[],"layout":"Single column: title, stamp links, link sections, bio, update log, credits.","elements":[
-{"pattern":"stamps-99x56-set","category":"decorations","where":"https://cco0orn.neocities.org/","desc":"Stamps that double as links to the owner's other accounts, with a click-to-visit note.","standout":false},
-{"pattern":"falling-snow","category":"decorations","where":"https://cco0orn.neocities.org/","desc":"Floating flakes effect layer, credited.","standout":false},
-{"pattern":"cursor-custom-set","category":"interactions","where":"https://cco0orn.neocities.org/","desc":"Custom cursor effect, credited.","standout":false},
-{"pattern":"cursor-pet-follower","category":"interactions","where":"https://cco0orn.neocities.org/","desc":"Tiny floating character image drifting on the page.","standout":false},
-{"pattern":"changelog-update-log","category":"content","where":"https://cco0orn.neocities.org/","desc":"Reverse-chronological dated log.","standout":false},
-{"pattern":"credits-list","category":"content","where":"https://cco0orn.neocities.org/","desc":"Credits for the floating image, flakes and cursor.","standout":false}],
-"third_party":["Neocities"],"notable":"Credited effect layers."}

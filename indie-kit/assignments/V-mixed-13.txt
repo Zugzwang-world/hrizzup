@@ -1,7 +1,0 @@
-navigation/ocean-zone-depth-grid
-social/parrot-protection-badge
-social/shoutout-corner-friends
-social/view-milestone-log-ranking
-toys/map-sticker-collecting-book
-windows/bracket-yes-no-gate
-windows/desktop-icon-path-tooltip
