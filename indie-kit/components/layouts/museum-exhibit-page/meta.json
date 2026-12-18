@@ -1,0 +1,27 @@
+{
+  "id": "layouts/museum-exhibit-page",
+  "name": "Museum exhibit page",
+  "category": "layouts",
+  "pattern": "museum-exhibit-page",
+  "summary": "Personal-site gallery laid out as a museum: wing navigation, framed numbered exhibits and expandable wall placards.",
+  "tags": ["museum", "gallery", "exhibit", "placard", "collection", "homepage"],
+  "aesthetics": ["stationery", "handmade", "minimal"],
+  "provenance": "common-pattern",
+  "sources": [],
+  "tokens": {
+    "--ik-font": "serif font",
+    "--ik-wall": "gallery wall colour",
+    "--ik-wall-line": "panel seam lines",
+    "--ik-ink": "text colour",
+    "--ik-header": "header and footer band",
+    "--ik-gold": "gold trim and links",
+    "--ik-frame": "picture frame wood",
+    "--ik-plaque": "number plaque brass",
+    "--ik-placard": "placard paper"
+  },
+  "slots": ["museum name and tagline", "wing navigation", "exhibit art (inline SVG)", "exhibit number, name, meta", "long placard text", "footer notes"],
+  "js": true,
+  "motion": "css",
+  "a11y": "Placard toggles are real buttons with aria-expanded; each picture has an aria-label; the current wing uses aria-current; the fade is removed under reduced motion.",
+  "seen_on": []
+}

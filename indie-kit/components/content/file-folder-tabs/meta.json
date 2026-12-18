@@ -1,0 +1,25 @@
+{
+  "id": "content/file-folder-tabs",
+  "name": "Folder with tabs",
+  "category": "content",
+  "pattern": "file-folder-tabs",
+  "summary": "A manila case folder with four index tabs that switch between typed pages: notes, evidence, a suspects table and a verdict.",
+  "tags": ["folder", "tabs", "manila", "case file", "tabbed", "sections"],
+  "aesthetics": ["stationery", "handmade", "os-retro"],
+  "provenance": "common-pattern",
+  "sources": [],
+  "tokens": {
+    "--ik-font": "typewriter font stack",
+    "--ik-hand": "handwriting font stack",
+    "--ik-manila": "folder colour",
+    "--ik-manila-dark": "inactive tab colour",
+    "--ik-ink": "text colour",
+    "--ik-stamp": "red stamp colour",
+    "--ik-edge": "folder edge colour"
+  },
+  "slots": ["tab labels", "panel headings and text", "stamp text", "table rows"],
+  "js": true,
+  "motion": "css",
+  "a11y": "Uses the tabs pattern: tablist, tab and tabpanel roles, arrow keys, Home and End move between tabs; the selected tab is remembered; reduced motion removes the lift.",
+  "seen_on": []
+}

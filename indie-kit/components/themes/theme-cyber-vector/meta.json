@@ -1,0 +1,51 @@
+{
+  "id": "themes/theme-cyber-vector",
+  "name": "Theme: cyber vector hearts",
+  "category": "themes",
+  "pattern": "theme-cyber-vector",
+  "summary": "A y2k cyber skin: black screen, chrome-gradient lettering, inline-SVG metal hearts and spikes, chamfered panels and hot-red accents.",
+  "tags": [
+    "theme",
+    "cyber",
+    "chrome",
+    "vector",
+    "hearts",
+    "y2k"
+  ],
+  "aesthetics": [
+    "cyber",
+    "y2k",
+    "gothic"
+  ],
+  "provenance": "common-pattern",
+  "sources": [],
+  "tokens": {
+    "--ik-size": "base text size",
+    "--ik-pad": "page padding",
+    "--ik-gap": "gap between boxes",
+    "--ik-bg": "page background",
+    "--ik-surface": "box and panel background",
+    "--ik-text": "body text colour",
+    "--ik-accent": "accent colour (current link, highlights)",
+    "--ik-border": "border and rule colour",
+    "--ik-head": "heading font stack",
+    "--ik-body": "body font stack",
+    "--ik-link": "link colour",
+    "--ik-focus": "keyboard focus ring colour",
+    "--ik-chrome-a": "chrome highlight",
+    "--ik-chrome-b": "chrome shadow"
+  },
+  "slots": [
+    "site title and tagline",
+    "five navigation links",
+    "about text",
+    "three dated updates",
+    "status line",
+    "four badge labels",
+    "visitor count",
+    "footer line"
+  ],
+  "js": false,
+  "motion": "none",
+  "a11y": "Plain headings, lists and links in reading order; the current page is marked with aria-current; text meets 4.5:1 contrast and any motion is switched off for reduced-motion users."
+}

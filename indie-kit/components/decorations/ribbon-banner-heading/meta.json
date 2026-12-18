@@ -1,0 +1,29 @@
+{
+  "id": "decorations/ribbon-banner-heading",
+  "name": "Ribbon banner heading",
+  "category": "decorations",
+  "pattern": "ribbon-banner-heading",
+  "summary": "Headings dressed as ribbons: a folded-tail banner, two wrap-around card flags and a swallowtail tag, all pure CSS.",
+  "tags": ["ribbon", "banner", "heading", "title", "flag", "label", "fold"],
+  "aesthetics": ["stationery", "handmade", "cottagecore"],
+  "provenance": "common-pattern",
+  "sources": [],
+  "tokens": {
+    "--ik-red": "main ribbon colour",
+    "--ik-red-dark": "tail colour of the main ribbon",
+    "--ik-red-fold": "fold shadow of the main ribbon",
+    "--ik-teal": "teal flag colour",
+    "--ik-teal-dark": "teal flag shade",
+    "--ik-gold": "gold flag colour",
+    "--ik-gold-dark": "gold flag shade",
+    "--ik-card": "page colour",
+    "--ik-ink": "body text colour",
+    "--ik-ribbon-text": "text on ribbons",
+    "--ik-font": "font"
+  },
+  "slots": ["ribbon texts", "card contents"],
+  "js": false,
+  "motion": "css",
+  "a11y": "Ribbons are real h1 to h3 headings so the outline stays intact; decorative tails are pseudo-elements; the hover tilt is removed for reduced motion.",
+  "seen_on": []
+}

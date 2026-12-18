@@ -1,0 +1,84 @@
+/* Demo backdrop: a dim study desk, wood grain stripes. */
+.ik-demo { margin: 0; }
+.ik-demo__stage {
+  min-height: 100vh;
+  box-sizing: border-box;
+  display: grid;
+  place-items: center;
+  padding: clamp(8px, 3vw, 30px);
+  background-color: #4b3322;
+  background-image: repeating-linear-gradient(0deg, rgba(255, 220, 170, 0.07) 0 2px, transparent 2px 9px), repeating-linear-gradient(0deg, rgba(0, 0, 0, 0.2) 0 1px, transparent 1px 23px);
+}
+
+/* Component */
+.ik-screensaver-idle {
+  --ik-font: Tahoma, Geneva, Verdana, sans-serif;
+  --ik-case: #d9d2bd;
+  --ik-case-dark: #9d957b;
+  --ik-screen-bg: #000000;
+  --ik-desktop: #2a7f7a;
+  --ik-logo-size: clamp(18px, 4.6vw, 34px);
+  --ik-panel: #d9d2bd;
+  --ik-light: #ffffff;
+  --ik-dark: #6f6853;
+  --ik-text: #17140c;
+  --ik-led: #54ff7a;
+  display: flex;
+  flex-wrap: wrap;
+  gap: 22px;
+  align-items: center;
+  justify-content: center;
+  width: min(880px, 100%);
+  font-family: var(--ik-font);
+  font-size: 13px;
+  color: var(--ik-text);
+}
+.ik-screensaver-idle__monitor {
+  flex: 1 1 440px; max-width: 560px; min-width: 0; padding: 16px 16px 8px; box-sizing: border-box; border-radius: 12px;
+  background: linear-gradient(145deg, #ece5cf, var(--ik-case) 50%, var(--ik-case-dark));
+  box-shadow: inset 0 0 0 2px #fffdf0, 8px 10px 0 rgba(0, 0, 0, 0.45);
+}
+.ik-screensaver-idle__screen {
+  position: relative; aspect-ratio: 4 / 3; overflow: hidden; background: var(--ik-screen-bg); border-radius: 10px / 14px;
+  box-shadow: inset 0 0 0 4px #1d1b15, 0 0 0 3px var(--ik-case-dark), 0 0 0 5px #fffdf0;
+}
+.ik-screensaver-idle--asleep .ik-screensaver-idle__screen { cursor: none; }
+.ik-screensaver-idle__screen:focus-visible { outline: 3px solid #ffb000; outline-offset: 4px; }
+.ik-screensaver-idle__desktop {
+  position: absolute; inset: 0; padding: 7%; background-color: var(--ik-desktop);
+  background-image: radial-gradient(rgba(255, 255, 255, 0.15) 1px, transparent 1.5px); background-size: 14px 14px;
+}
+.ik-screensaver-idle__window { width: 62%; background: var(--ik-case); border: 2px solid; border-color: var(--ik-light) var(--ik-dark) var(--ik-dark) var(--ik-light); box-shadow: 1px 1px 0 #000; }
+.ik-screensaver-idle__window-bar { padding: 2px 6px; background: linear-gradient(90deg, #1d2a78, #4d6fd0); color: #fff; font-weight: 700; font-size: 11px; }
+.ik-screensaver-idle__window-text { margin: 6px 8px 8px; font-size: clamp(10px, 1.8vw, 12px); line-height: 1.4; }
+.ik-screensaver-idle__icon { position: absolute; right: 8%; bottom: 10%; font-size: 11px; text-align: center; color: #fff; text-shadow: 1px 1px 0 #000; }
+.ik-screensaver-idle__icon::before { content: ""; display: block; width: 24px; height: 28px; margin: 0 auto 3px; background: #c9c9c9; border: 2px solid #fff; border-radius: 3px 3px 6px 6px; box-shadow: 1px 1px 0 #000; }
+.ik-screensaver-idle__canvas { position: absolute; inset: 0; width: 100%; height: 100%; display: none; background: var(--ik-screen-bg); }
+.ik-screensaver-idle--asleep .ik-screensaver-idle__canvas { display: block; }
+.ik-screensaver-idle__wake { position: absolute; left: 0; right: 0; bottom: 6px; margin: 0; text-align: center; font-size: 11px; color: #9a9a9a; opacity: 0; transition: opacity 0.6s; }
+.ik-screensaver-idle--asleep .ik-screensaver-idle__wake { opacity: 1; }
+.ik-screensaver-idle__chin { display: flex; align-items: center; justify-content: space-between; padding: 8px 6px 4px; font-size: 11px; letter-spacing: 0.1em; text-transform: uppercase; }
+.ik-screensaver-idle__led { width: 9px; height: 9px; border-radius: 50%; background: var(--ik-led); box-shadow: 0 0 6px var(--ik-led); order: 2; }
+.ik-screensaver-idle__panel {
+  flex: 1 1 220px; max-width: 260px; box-sizing: border-box; padding: 0 0 12px; background: var(--ik-panel);
+  border: 2px solid; border-color: var(--ik-light) var(--ik-dark) var(--ik-dark) var(--ik-light); box-shadow: 0 0 0 1px #000, 7px 7px 0 rgba(0, 0, 0, 0.45);
+}
+.ik-screensaver-idle__panel-title { margin: 0 0 12px; padding: 4px 8px; font-size: 13px; background: linear-gradient(90deg, #1d2a78, #4d6fd0); color: #fff; }
+.ik-screensaver-idle__group { display: grid; gap: 8px; margin: 0 12px 12px; padding: 8px 10px; border: 2px groove var(--ik-light); }
+.ik-screensaver-idle__group label,
+.ik-screensaver-idle__wait { display: flex; align-items: center; gap: 8px; cursor: pointer; }
+.ik-screensaver-idle__wait { margin: 0 12px 10px; }
+.ik-screensaver-idle__select { font: inherit; }
+.ik-screensaver-idle__count,
+.ik-screensaver-idle__hits { margin: 0 12px 8px; }
+.ik-screensaver-idle__btn {
+  display: block; margin: 12px 12px 0 auto; font: inherit; color: inherit; background: var(--ik-panel); padding: 4px 18px; cursor: pointer;
+  border: 2px solid; border-color: var(--ik-light) var(--ik-dark) var(--ik-dark) var(--ik-light); box-shadow: 0 0 0 1px #000;
+}
+.ik-screensaver-idle__btn:active { border-color: var(--ik-dark) var(--ik-light) var(--ik-light) var(--ik-dark); }
+.ik-screensaver-idle__btn:focus-visible,
+.ik-screensaver-idle__select:focus-visible,
+.ik-screensaver-idle__group input:focus-visible { outline: 2px dotted var(--ik-text); outline-offset: 2px; box-shadow: 0 0 0 4px #fff; }
+@media (prefers-reduced-motion: reduce) {
+  .ik-screensaver-idle__wake { transition: none; }
+}

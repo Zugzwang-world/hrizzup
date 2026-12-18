@@ -1,0 +1,39 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Shake / jitter text - indie-kit</title>
+<link rel="stylesheet" href="style.css">
+</head>
+<body class="ik-demo">
+<main class="ik-demo__stage">
+<!-- ik:start -->
+<article class="ik-shake-jitter-text">
+  <h1 class="ik-shake-jitter-text__title ik-shake-jitter-text__text">The Diary of a Very Nervous Person</h1>
+  <p class="ik-shake-jitter-text__date">entry no. 212 &middot; written at 3:07 am &middot; third coffee</p>
+  <p class="ik-shake-jitter-text__lead">Dear diary, I have made a list of everything that could go wrong at the
+    <span class="ik-shake-jitter-text__text ik-shake-jitter-text__text--panic">neighbourhood bake sale</span>
+    on Saturday. It is a long list. I have laminated it.</p>
+  <ul class="ik-shake-jitter-text__list">
+    <li><span class="ik-shake-jitter-text__tag">worry 1</span>
+      <span class="ik-shake-jitter-text__text">What if the lemon bars are too lemony?</span></li>
+    <li><span class="ik-shake-jitter-text__tag">worry 2</span>
+      <span class="ik-shake-jitter-text__text">What if nobody comes and I have to eat forty muffins alone?</span></li>
+    <li><span class="ik-shake-jitter-text__tag">worry 3</span>
+      <span class="ik-shake-jitter-text__text ik-shake-jitter-text__text--panic">What if somebody does come?!</span></li>
+    <li><span class="ik-shake-jitter-text__tag ik-shake-jitter-text__tag--calm">worry 4</span>
+      <span class="ik-shake-jitter-text__text ik-shake-jitter-text__text--calm">Actually the oven is fine. The oven has always been fine.</span></li>
+  </ul>
+  <div class="ik-shake-jitter-text__controls">
+    <label class="ik-shake-jitter-text__label" for="ik-nerves">nerves
+      <input class="ik-shake-jitter-text__nerves" id="ik-nerves" type="range" min="0" max="3" step="0.1" value="1">
+    </label>
+    <button class="ik-shake-jitter-text__breath" type="button" aria-pressed="false">take a deep breath</button>
+  </div>
+</article>
+<!-- ik:end -->
+</main>
+<script src="script.js"></script>
+</body>
+</html>

@@ -1,0 +1,47 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Weighted tag cloud navigation - indie-kit</title>
+<link rel="stylesheet" href="style.css">
+</head>
+<body class="ik-demo">
+<main class="ik-demo__stage">
+<!-- ik:start -->
+<section class="ik-tag-cloud-nav" aria-labelledby="ik-tcn-h">
+  <h1 class="ik-tag-cloud-nav__title" id="ik-tcn-h">Rosa's Notebook: <em>browse by tag</em></h1>
+  <ul class="ik-tag-cloud-nav__cloud" aria-label="Tags">
+    <li><button class="ik-tag-cloud-nav__tag" type="button" data-ik-weight="9" aria-pressed="false">baking</button></li>
+    <li><button class="ik-tag-cloud-nav__tag" type="button" data-ik-weight="5" aria-pressed="false">bikes</button></li>
+    <li><button class="ik-tag-cloud-nav__tag" type="button" data-ik-weight="7" aria-pressed="false">garden</button></li>
+    <li><button class="ik-tag-cloud-nav__tag" type="button" data-ik-weight="3" aria-pressed="false">stamps</button></li>
+    <li><button class="ik-tag-cloud-nav__tag" type="button" data-ik-weight="10" aria-pressed="false">diary</button></li>
+    <li><button class="ik-tag-cloud-nav__tag" type="button" data-ik-weight="2" aria-pressed="false">ferns</button></li>
+    <li><button class="ik-tag-cloud-nav__tag" type="button" data-ik-weight="6" aria-pressed="false">thrifting</button></li>
+    <li><button class="ik-tag-cloud-nav__tag" type="button" data-ik-weight="4" aria-pressed="false">letters</button></li>
+    <li><button class="ik-tag-cloud-nav__tag" type="button" data-ik-weight="8" aria-pressed="false">tea</button></li>
+    <li><button class="ik-tag-cloud-nav__tag" type="button" data-ik-weight="1" aria-pressed="false">moths</button></li>
+    <li><button class="ik-tag-cloud-nav__tag" type="button" data-ik-weight="5" aria-pressed="false">zines</button></li>
+    <li><button class="ik-tag-cloud-nav__tag" type="button" data-ik-weight="3" aria-pressed="false">rain</button></li>
+  </ul>
+  <div class="ik-tag-cloud-nav__bar">
+    <p class="ik-tag-cloud-nav__status" role="status">Showing all 8 entries.</p>
+    <button class="ik-tag-cloud-nav__clear" type="button" hidden>Clear tag</button>
+  </div>
+  <ul class="ik-tag-cloud-nav__posts">
+    <li class="ik-tag-cloud-nav__post" data-ik-tags="baking tea"><span class="ik-tag-cloud-nav__date">12 Oct</span><a class="ik-tag-cloud-nav__link" href="#">Lemon drizzle, third attempt</a></li>
+    <li class="ik-tag-cloud-nav__post" data-ik-tags="bikes rain diary"><span class="ik-tag-cloud-nav__date">09 Oct</span><a class="ik-tag-cloud-nav__link" href="#">Cycling home in a downpour</a></li>
+    <li class="ik-tag-cloud-nav__post" data-ik-tags="garden ferns"><span class="ik-tag-cloud-nav__date">03 Oct</span><a class="ik-tag-cloud-nav__link" href="#">The fern that refused to die</a></li>
+    <li class="ik-tag-cloud-nav__post" data-ik-tags="thrifting stamps letters"><span class="ik-tag-cloud-nav__date">28 Sep</span><a class="ik-tag-cloud-nav__link" href="#">A shoebox of stamps for 2 pounds</a></li>
+    <li class="ik-tag-cloud-nav__post" data-ik-tags="zines letters diary"><span class="ik-tag-cloud-nav__date">21 Sep</span><a class="ik-tag-cloud-nav__link" href="#">Issue 3 is in the post</a></li>
+    <li class="ik-tag-cloud-nav__post" data-ik-tags="garden moths diary"><span class="ik-tag-cloud-nav__date">15 Sep</span><a class="ik-tag-cloud-nav__link" href="#">Night walk with a torch and a moth list</a></li>
+    <li class="ik-tag-cloud-nav__post" data-ik-tags="tea rain baking"><span class="ik-tag-cloud-nav__date">07 Sep</span><a class="ik-tag-cloud-nav__link" href="#">Scones for the rainy Sunday club</a></li>
+    <li class="ik-tag-cloud-nav__post" data-ik-tags="bikes thrifting"><span class="ik-tag-cloud-nav__date">01 Sep</span><a class="ik-tag-cloud-nav__link" href="#">I bought a bell for 50p</a></li>
+  </ul>
+</section>
+<!-- ik:end -->
+</main>
+<script src="script.js"></script>
+</body>
+</html>

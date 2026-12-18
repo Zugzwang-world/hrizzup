@@ -1,0 +1,60 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Zoom and pan viewer - indie-kit</title>
+<link rel="stylesheet" href="style.css">
+</head>
+<body class="ik-demo">
+<main class="ik-demo__stage">
+<!-- ik:start -->
+<section class="ik-zoom-pan-viewer" data-ik-max="6" aria-label="Chart of the Marmalade Isles">
+  <header class="ik-zoom-pan-viewer__head">
+    <span class="ik-zoom-pan-viewer__title">Chart of the Marmalade Isles</span>
+    <span class="ik-zoom-pan-viewer__level" role="status">100%</span>
+  </header>
+  <div class="ik-zoom-pan-viewer__view" tabindex="0" aria-label="Map. Drag to move, scroll or use plus and minus to zoom, arrow keys to move.">
+    <div class="ik-zoom-pan-viewer__world">
+      <svg class="ik-zoom-pan-viewer__art" viewBox="0 0 600 400" aria-hidden="true" xmlns="http://www.w3.org/2000/svg">
+        <rect width="600" height="400" fill="#e8d4a2"/>
+        <g fill="none" stroke="#c9ae74" stroke-width="1"><path d="M0 50H600M0 100H600M0 150H600M0 200H600M0 250H600M0 300H600M0 350H600M50 0V400M100 0V400M150 0V400M200 0V400M250 0V400M300 0V400M350 0V400M400 0V400M450 0V400M500 0V400M550 0V400"/></g>
+        <path d="M0 0H600V400H0z" fill="none" stroke="#7a4b24" stroke-width="8"/>
+        <g fill="#f4e7c3" stroke="#7a4b24" stroke-width="2.5">
+          <path d="M90 120q30-50 90-30t40 70q-30 40-80 30t-50-70z"/>
+          <path d="M300 250q50-40 110-10t30 80q-60 30-110 0t-30-70z"/>
+          <path d="M430 90q30-20 60 0t0 40q-40 14-60-6t0-34z"/>
+          <path d="M60 300q20-14 40 0t-6 30q-30 8-40-8t6-22z"/>
+        </g>
+        <g fill="#a3c78b" stroke="none"><path d="M110 120q20-30 60-12t18 44q-30 20-60 6t-18-38z"/><path d="M330 262q36-20 70 0t14 44q-44 16-70 0t-14-44z"/></g>
+        <g fill="#7a4b24"><path d="M135 128l8-20 8 20z"/><path d="M148 136l7-16 7 16z"/><path d="M360 280l8-20 8 20z"/><path d="M376 286l7-16 7 16z"/></g>
+        <path d="M80 330C150 360 230 300 300 330S400 220 440 150" stroke="#b3342b" stroke-width="2" stroke-dasharray="6 5" fill="none"/>
+        <g stroke="#b3342b" stroke-width="3"><path d="M434 144l12 12M446 144l-12 12"/></g>
+        <g font-family="Georgia, serif" fill="#4a2c12">
+          <text x="112" y="82" font-size="14" font-style="italic">Jam Point</text>
+          <text x="330" y="338" font-size="14" font-style="italic">Treacle Cove</text>
+          <text x="436" y="82" font-size="11">Toast Rock</text>
+          <text x="62" y="352" font-size="9">Dinghy Rest</text>
+          <text x="452" y="168" font-size="7">x marks a very small treasure</text>
+          <text x="178" y="238" font-size="5">here be pelicans (friendly)</text>
+          <text x="396" y="214" font-size="4">depth 7 fathoms, ask for Ned</text>
+          <text x="238" y="132" font-size="3.4" font-style="italic">tiny writing: if you can read this, you zoomed in. well done.</text>
+        </g>
+        <g transform="translate(520 330)" stroke="#4a2c12" fill="#e8d4a2" stroke-width="2"><circle r="30"/><circle r="22" fill="none"/><path d="M0-40L6 0 0 40-6 0z" fill="#b3342b"/><path d="M-40 0L0-6 40 0 0 6z" fill="#4a2c12"/><text y="-44" text-anchor="middle" font-size="12" fill="#4a2c12" stroke="none" font-family="Georgia, serif">N</text></g>
+        <g stroke="#2d6f8e" stroke-width="2" fill="none"><path d="M200 60q6-6 12 0t12 0"/><path d="M240 360q6-6 12 0t12 0"/><path d="M500 220q6-6 12 0t12 0"/><path d="M30 190q6-6 12 0t12 0"/></g>
+      </svg>
+    </div>
+  </div>
+  <div class="ik-zoom-pan-viewer__tools">
+    <button class="ik-zoom-pan-viewer__btn" type="button" data-ik-act="out" aria-label="Zoom out">-</button>
+    <input class="ik-zoom-pan-viewer__slider" type="range" min="100" max="600" step="10" value="100" aria-label="Zoom level">
+    <button class="ik-zoom-pan-viewer__btn" type="button" data-ik-act="in" aria-label="Zoom in">+</button>
+    <button class="ik-zoom-pan-viewer__btn ik-zoom-pan-viewer__btn--wide" type="button" data-ik-act="reset">Reset</button>
+  </div>
+  <p class="ik-zoom-pan-viewer__hint">Scroll or pinch to zoom, drag to sail about. Somewhere in the corner there is tiny writing.</p>
+</section>
+<!-- ik:end -->
+</main>
+<script src="script.js"></script>
+</body>
+</html>

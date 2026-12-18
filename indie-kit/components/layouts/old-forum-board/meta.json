@@ -1,0 +1,43 @@
+{
+  "id": "layouts/old-forum-board",
+  "name": "Old forum board",
+  "category": "layouts",
+  "pattern": "old-forum-board",
+  "summary": "A bulletin-board-style homepage: forum categories in tables, last-post columns and a pinned thread with a poster profile.",
+  "tags": [
+    "forum",
+    "board",
+    "threads",
+    "index",
+    "table",
+    "layout"
+  ],
+  "aesthetics": [
+    "web1",
+    "2000s",
+    "os-retro"
+  ],
+  "provenance": "common-pattern",
+  "sources": [],
+  "tokens": {
+    "--ik-page": "page background",
+    "--ik-cell": "table cell background",
+    "--ik-cell-alt": "alternate row background",
+    "--ik-line": "borders and rules",
+    "--ik-head": "category header colour",
+    "--ik-head-text": "category header text",
+    "--ik-link": "link colour",
+    "--ik-text": "body text colour",
+    "--ik-font": "main font stack"
+  },
+  "slots": [
+    "board name and tagline",
+    "category names and forum rows",
+    "pinned thread text",
+    "user names"
+  ],
+  "js": true,
+  "motion": "none",
+  "a11y": "Real table markup with column headers; category fold buttons expose aria-expanded and are keyboard operable; no animation.",
+  "seen_on": []
+}

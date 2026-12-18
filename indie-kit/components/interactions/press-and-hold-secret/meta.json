@@ -1,0 +1,25 @@
+{
+  "id": "interactions/press-and-hold-secret",
+  "name": "Press-and-hold secret",
+  "category": "interactions",
+  "pattern": "press-and-hold-secret",
+  "summary": "Hold a wax seal to fill a progress ring and break it open to reveal a hidden letter; release early and it drains.",
+  "tags": ["hold", "long-press", "reveal", "secret", "progress", "seal"],
+  "aesthetics": ["gothic", "stationery", "handmade"],
+  "provenance": "common-pattern",
+  "sources": [],
+  "tokens": {
+    "--ik-font": "font",
+    "--ik-parchment": "paper colour",
+    "--ik-ink": "text colour",
+    "--ik-wax": "seal body colour",
+    "--ik-wax-light": "seal highlight colour",
+    "--ik-wax-dark": "seal shadow colour",
+    "--ik-ring": "progress ring colour",
+    "--ik-glow": "ring glow colour"
+  },
+  "slots": ["title", "sealed text", "secret message", "crest glyph", "hold time (data-ik-hold)"],
+  "js": true,
+  "motion": "js",
+  "a11y": "Hold works with pointer, touch, Space or Enter; progress is a labelled progressbar; the secret is announced via aria-live and focus moves to reset; reduced motion removes trembling."
+}

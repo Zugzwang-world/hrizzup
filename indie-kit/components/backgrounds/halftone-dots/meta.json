@@ -1,0 +1,25 @@
+{
+  "id": "backgrounds/halftone-dots",
+  "name": "Halftone dots",
+  "category": "backgrounds",
+  "pattern": "halftone-dots",
+  "summary": "Comic-print halftone: cyan, magenta and yellow dot screens at print angles that grow across the page and drift slowly, pure CSS.",
+  "tags": ["halftone", "dots", "comic", "pop-art", "print", "css-only"],
+  "aesthetics": ["zine", "handmade", "maximalist"],
+  "provenance": "common-pattern",
+  "sources": [],
+  "tokens": {
+    "--ik-paper": "paper colour under the inks",
+    "--ik-cyan": "first ink",
+    "--ik-magenta": "second ink",
+    "--ik-yellow": "third ink and caption colour",
+    "--ik-line": "outline and text colour",
+    "--ik-dot": "dot spacing of the first screen",
+    "--ik-speed": "time for one drift cycle",
+    "--ik-font": "display font"
+  },
+  "slots": ["caption", "headline", "paragraph", "links", "burst word"],
+  "js": false,
+  "motion": "css",
+  "a11y": "Dots are decorative and aria-hidden; the card is opaque black-on-white; reduced motion freezes the drift."
+}

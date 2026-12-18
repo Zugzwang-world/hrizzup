@@ -10,8 +10,6 @@
 <main class="ik-demo__stage">
 <!-- ik:start -->
 <section class="ik-tarot-daily-draw" aria-label="Card of the day">
-  <h2 class="ik-tarot-daily-draw__title">Card of the Day</h2>
-  <p class="ik-tarot-daily-draw__date"></p>
   <button type="button" class="ik-tarot-daily-draw__card" aria-label="Face-down card. Press to turn it over">
     <span class="ik-tarot-daily-draw__inner">
       <span class="ik-tarot-daily-draw__back" aria-hidden="true"><span class="ik-tarot-daily-draw__sigil">&#10022;</span></span>
@@ -22,11 +20,16 @@
       </span>
     </span>
   </button>
-  <div class="ik-tarot-daily-draw__reading" aria-live="polite">
-    <p class="ik-tarot-daily-draw__orient">The deck is shuffled. Same card all day, so no peeking twice.</p>
-    <p class="ik-tarot-daily-draw__meaning"></p>
+  <div class="ik-tarot-daily-draw__side">
+    <h2 class="ik-tarot-daily-draw__title">Card of the Day</h2>
+    <p class="ik-tarot-daily-draw__date"></p>
+    <p class="ik-tarot-daily-draw__intro">Twelve cards, drawn and painted by Wren at the kitchen table. Turn today's over; it stays the same until midnight, so ask nicely.</p>
+    <div class="ik-tarot-daily-draw__reading" aria-live="polite">
+      <p class="ik-tarot-daily-draw__orient">The deck is shuffled. Same card all day, so no peeking twice.</p>
+      <p class="ik-tarot-daily-draw__meaning"></p>
+    </div>
+    <button type="button" class="ik-tarot-daily-draw__bonus" hidden>draw a bonus card (cheating)</button>
   </div>
-  <button type="button" class="ik-tarot-daily-draw__bonus" hidden>draw a bonus card (cheating)</button>
 </section>
 <!-- ik:end -->
 </main>

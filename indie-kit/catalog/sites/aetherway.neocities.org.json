@@ -1,14 +1,16 @@
 {
   "site": "aetherway.neocities.org",
-  "url": "https://aetherway.neocities.org/",
-  "title": "",
-  "fetched": [],
-  "summary": "Not read: the shared WebFetch budget (100 per hour) was exhausted before this site's fetch, which was rejected with HTTP 403 and not retried.",
+  "url": "https://aetherway.neocities.org",
+  "title": "aetherway",
+  "fetched": [
+    "https://aetherway.neocities.org/"
+  ],
+  "summary": "Page returned only a plain block of text with no readable design.",
   "aesthetics": [],
   "palette": [],
   "fonts": [],
-  "layout": "",
+  "layout": "Unstyled text flow.",
   "elements": [],
   "third_party": [],
-  "notable": ""
+  "notable": "Nothing recoverable."
 }

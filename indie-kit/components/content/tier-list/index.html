@@ -1,0 +1,48 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Tier list - indie-kit</title>
+<link rel="stylesheet" href="style.css">
+</head>
+<body class="ik-demo">
+<main class="ik-demo__stage">
+<!-- ik:start -->
+<section class="ik-tier-list" aria-labelledby="ik-tier-list-title">
+  <header class="ik-tier-list__head">
+    <h1 class="ik-tier-list__title" id="ik-tier-list-title">SCHOOL VENDING MACHINE: THE DEFINITIVE TIER LIST</h1>
+    <p class="ik-tier-list__sub">by mothman_mikey &middot; no appeals, no refunds. Click a snack, then click a tier (or drag it). Arrow keys work too.</p>
+  </header>
+  <div class="ik-tier-list__board">
+    <div class="ik-tier-list__row" data-tier="s"><div class="ik-tier-list__label ik-tier-list__label--s"><button type="button" class="ik-tier-list__place" aria-label="Place selected snack in tier S">S</button></div><ul class="ik-tier-list__zone"></ul></div>
+    <div class="ik-tier-list__row" data-tier="a"><div class="ik-tier-list__label ik-tier-list__label--a"><button type="button" class="ik-tier-list__place" aria-label="Place selected snack in tier A">A</button></div><ul class="ik-tier-list__zone"></ul></div>
+    <div class="ik-tier-list__row" data-tier="b"><div class="ik-tier-list__label ik-tier-list__label--b"><button type="button" class="ik-tier-list__place" aria-label="Place selected snack in tier B">B</button></div><ul class="ik-tier-list__zone"></ul></div>
+    <div class="ik-tier-list__row" data-tier="c"><div class="ik-tier-list__label ik-tier-list__label--c"><button type="button" class="ik-tier-list__place" aria-label="Place selected snack in tier C">C</button></div><ul class="ik-tier-list__zone"></ul></div>
+    <div class="ik-tier-list__row" data-tier="d"><div class="ik-tier-list__label ik-tier-list__label--d"><button type="button" class="ik-tier-list__place" aria-label="Place selected snack in tier D">D</button></div><ul class="ik-tier-list__zone"></ul></div>
+  </div>
+  <div class="ik-tier-list__pool-wrap" data-tier="pool">
+    <p class="ik-tier-list__pool-title"><button type="button" class="ik-tier-list__place ik-tier-list__place--pool" aria-label="Return selected snack to the unranked tray">UNRANKED TRAY</button></p>
+    <ul class="ik-tier-list__zone ik-tier-list__zone--pool">
+      <li><button type="button" class="ik-tier-list__item" data-id="onigiri" data-tier="d"><span aria-hidden="true">&#127833;</span><b>Rice ball</b></button></li>
+      <li><button type="button" class="ik-tier-list__item" data-id="noodle" data-tier="pool"><span aria-hidden="true">&#127836;</span><b>Cup noodle</b></button></li>
+      <li><button type="button" class="ik-tier-list__item" data-id="dango" data-tier="a"><span aria-hidden="true">&#127841;</span><b>Dango stick</b></button></li>
+      <li><button type="button" class="ik-tier-list__item" data-id="soda" data-tier="s"><span aria-hidden="true">&#129380;</span><b>Fizz can</b></button></li>
+      <li><button type="button" class="ik-tier-list__item" data-id="cookie" data-tier="pool"><span aria-hidden="true">&#127850;</span><b>Cookie</b></button></li>
+      <li><button type="button" class="ik-tier-list__item" data-id="choc" data-tier="s"><span aria-hidden="true">&#127851;</span><b>Choc slab</b></button></li>
+      <li><button type="button" class="ik-tier-list__item" data-id="juice" data-tier="c"><span aria-hidden="true">&#129475;</span><b>Juice box</b></button></li>
+      <li><button type="button" class="ik-tier-list__item" data-id="chili" data-tier="d"><span aria-hidden="true">&#127798;</span><b>Hot chips</b></button></li>
+      <li><button type="button" class="ik-tier-list__item" data-id="pop" data-tier="pool"><span aria-hidden="true">&#127871;</span><b>Popcorn</b></button></li>
+      <li><button type="button" class="ik-tier-list__item" data-id="pretzel" data-tier="pool"><span aria-hidden="true">&#129384;</span><b>Pretzel</b></button></li>
+    </ul>
+  </div>
+  <footer class="ik-tier-list__foot">
+    <p class="ik-tier-list__status" role="status" aria-live="polite">Pick a snack to start ranking.</p>
+    <button type="button" class="ik-tier-list__reset">Reset</button>
+  </footer>
+</section>
+<!-- ik:end -->
+</main>
+<script src="script.js"></script>
+</body>
+</html>

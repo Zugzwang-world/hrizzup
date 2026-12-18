@@ -1,0 +1,71 @@
+.ik-demo { margin: 0; }
+.ik-demo__stage {
+  min-height: 100vh;
+  box-sizing: border-box;
+  display: grid;
+  place-items: center;
+  padding: 16px;
+  background-color: #0a0f2a;
+  background-image: radial-gradient(#fff 1px, transparent 1.5px), radial-gradient(#e8c872 1px, transparent 1.5px), radial-gradient(ellipse at 20% 10%, #2a1f5c 0, transparent 60%);
+  background-size: 61px 61px, 97px 97px, 100% 100%;
+  background-position: 0 0, 30px 40px, 0 0;
+}
+
+.ik-zodiac-wheel {
+  --ik-sky: #0f1740;
+  --ik-gold: #e8c872;
+  --ik-ink: #f6ecd0;
+  --ik-fire: #c8442f;
+  --ik-earth: #4f7d3a;
+  --ik-air: #4a8fbf;
+  --ik-water: #5b4aa8;
+  --ik-card: #f3e6c4;
+  --ik-card-ink: #2a1c10;
+  --ik-font: Georgia, "Times New Roman", serif;
+  --ik-spin-time: 0.6s;
+  font-family: var(--ik-font);
+  color: var(--ik-ink);
+  width: min(100%, 880px);
+  box-sizing: border-box;
+  padding: 14px 18px 18px;
+  background: var(--ik-sky);
+  border: 3px solid var(--ik-gold);
+  box-shadow: 0 0 0 3px var(--ik-sky), 0 0 0 5px var(--ik-gold), 0 0 40px rgba(232, 200, 114, 0.3);
+}
+.ik-zodiac-wheel__head { text-align: center; }
+.ik-zodiac-wheel__title { margin: 0; font: italic bold clamp(20px, 4.6vw, 30px) var(--ik-font); color: var(--ik-gold); }
+.ik-zodiac-wheel__sub { margin: 2px 0 6px; font-size: 13px; }
+.ik-zodiac-wheel__layout { display: grid; grid-template-columns: repeat(auto-fit, minmax(min(100%, 300px), 1fr)); gap: 14px; align-items: center; }
+.ik-zodiac-wheel__wheelbox { width: min(100%, 460px); justify-self: center; }
+.ik-zodiac-wheel__svg { display: block; width: 100%; height: auto; overflow: visible; }
+.ik-zodiac-wheel__seg { cursor: pointer; outline: none; }
+.ik-zodiac-wheel__seg path { stroke: var(--ik-gold); stroke-width: 1.5; fill: var(--ik-seg, var(--ik-water)); transition: transform var(--ik-spin-time) ease, filter 0.2s; transform-origin: 200px 200px; }
+.ik-zodiac-wheel__seg--fire { --ik-seg: var(--ik-fire); }
+.ik-zodiac-wheel__seg--earth { --ik-seg: var(--ik-earth); }
+.ik-zodiac-wheel__seg--air { --ik-seg: var(--ik-air); }
+.ik-zodiac-wheel__seg--water { --ik-seg: var(--ik-water); }
+.ik-zodiac-wheel__seg:hover path { filter: brightness(1.2); }
+.ik-zodiac-wheel__seg[aria-pressed="true"] path { transform: scale(1.06); stroke-width: 3; stroke: #fff; filter: brightness(1.25); }
+.ik-zodiac-wheel__seg:focus-visible path { stroke: #fff; stroke-width: 3; stroke-dasharray: 6 3; }
+.ik-zodiac-wheel__sym { font: bold 30px "Segoe UI Symbol", "Noto Sans Symbols", "DejaVu Sans", serif; fill: #fff; text-anchor: middle; dominant-baseline: central; pointer-events: none; }
+.ik-zodiac-wheel__lbl { font: 9.5px var(--ik-font); fill: #fff; text-anchor: middle; dominant-baseline: central; letter-spacing: 0.04em; pointer-events: none; }
+.ik-zodiac-wheel__ring { fill: none; stroke: var(--ik-gold); stroke-width: 1; stroke-dasharray: 2 5; transform-origin: 200px 200px; animation: ik-zodiac-wheel-turn 90s linear infinite; }
+.ik-zodiac-wheel__hub { fill: var(--ik-sky); stroke: var(--ik-gold); stroke-width: 2; }
+.ik-zodiac-wheel__hubtext { font: italic 15px var(--ik-font); fill: var(--ik-gold); text-anchor: middle; dominant-baseline: central; }
+.ik-zodiac-wheel__mark { fill: var(--ik-gold); }
+.ik-zodiac-wheel__card { padding: 14px 18px 16px; color: var(--ik-card-ink); background: var(--ik-card); border: 3px double var(--ik-card-ink); box-shadow: 5px 5px 0 rgba(0, 0, 0, 0.5); text-align: center; }
+.ik-zodiac-wheel__glyph { margin: 0; font: 54px/1 "Segoe UI Symbol", "Noto Sans Symbols", "DejaVu Sans", serif; color: var(--ik-fire); }
+.ik-zodiac-wheel__card[data-ik-el="earth"] .ik-zodiac-wheel__glyph { color: var(--ik-earth); }
+.ik-zodiac-wheel__card[data-ik-el="air"] .ik-zodiac-wheel__glyph { color: #2a6a98; }
+.ik-zodiac-wheel__card[data-ik-el="water"] .ik-zodiac-wheel__glyph { color: var(--ik-water); }
+.ik-zodiac-wheel__name { margin: 2px 0 0; font-size: 28px; font-variant: small-caps; letter-spacing: 0.08em; }
+.ik-zodiac-wheel__dates { margin: 0; font-style: italic; }
+.ik-zodiac-wheel__element { margin: 4px 0 8px; font-size: 12px; letter-spacing: 0.18em; text-transform: uppercase; }
+.ik-zodiac-wheel__reading { margin: 0 0 12px; font-size: 16px; line-height: 1.5; }
+.ik-zodiac-wheel__today { font: inherit; font-size: 14px; padding: 6px 14px; cursor: pointer; color: var(--ik-gold); background: var(--ik-sky); border: 2px solid var(--ik-card-ink); }
+.ik-zodiac-wheel__today:focus-visible { outline: 3px solid var(--ik-fire); outline-offset: 2px; }
+@keyframes ik-zodiac-wheel-turn { to { transform: rotate(360deg); } }
+@media (prefers-reduced-motion: reduce) {
+  .ik-zodiac-wheel__ring { animation: none; }
+  .ik-zodiac-wheel__seg path { transition: none; }
+}

@@ -1,0 +1,29 @@
+{
+  "id": "navigation/back-to-top-button",
+  "name": "Back-to-top button",
+  "category": "navigation",
+  "pattern": "back-to-top-button",
+  "summary": "A floating paper-rocket pill that appears after scrolling, shows progress and launches you back to the top.",
+  "tags": ["back-to-top", "scroll", "floating", "button", "rocket"],
+  "aesthetics": ["stationery", "handmade", "space"],
+  "provenance": "common-pattern",
+  "sources": [],
+  "tokens": {
+    "--ik-font": "font",
+    "--ik-paper": "page colour",
+    "--ik-ink": "text colour",
+    "--ik-heading": "heading colour",
+    "--ik-btn-bg": "button background",
+    "--ik-btn-text": "button text colour",
+    "--ik-btn-border": "button border colour",
+    "--ik-flame": "rocket flame colour",
+    "--ik-focus": "focus outline colour",
+    "--ik-height": "scroll box height",
+    "--ik-launch-time": "launch animation length"
+  },
+  "slots": ["button label", "page content", "scroll threshold (data-ik-threshold)"],
+  "js": true,
+  "motion": "css",
+  "a11y": "Real labelled button, not focusable while hidden, focusable scroll region; reduced motion uses instant scroll and no animation.",
+  "seen_on": []
+}

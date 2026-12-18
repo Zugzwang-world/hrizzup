@@ -1,0 +1,29 @@
+{
+  "id": "windows/loading-install-dialog",
+  "name": "Install progress dialog",
+  "category": "windows",
+  "pattern": "loading-install-dialog",
+  "summary": "A fake setup wizard: licence step, a block progress bar that stalls and jokes, a finished step and a cancel confirmation.",
+  "tags": ["installer", "progress", "loading", "wizard", "dialog", "window", "setup"],
+  "aesthetics": ["os-retro", "90s", "handmade"],
+  "provenance": "common-pattern",
+  "sources": [],
+  "tokens": {
+    "--ik-font": "interface font",
+    "--ik-face": "dialog face",
+    "--ik-light": "bevel highlight",
+    "--ik-dark": "bevel shadow",
+    "--ik-title-a": "title bar gradient start",
+    "--ik-title-b": "title bar gradient end",
+    "--ik-title-text": "title bar text",
+    "--ik-banner-a": "banner top colour",
+    "--ik-banner-b": "banner bottom colour",
+    "--ik-block": "progress block colour",
+    "--ik-text": "text colour"
+  },
+  "slots": ["product name and licence text", "file names (FILES in script.js)", "tips (TIPS)", "install speed (data-ik-speed)", "auto start (data-ik-autostart)"],
+  "js": true,
+  "motion": "js",
+  "a11y": "The bar is a role=progressbar with a live value, buttons and the checkbox are real controls, status messages are polite; reduced motion removes shimmer and speeds the install up.",
+  "seen_on": []
+}

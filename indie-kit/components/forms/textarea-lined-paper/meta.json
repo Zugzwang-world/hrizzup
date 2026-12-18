@@ -1,0 +1,28 @@
+{
+  "id": "forms/textarea-lined-paper",
+  "name": "Lined paper textarea",
+  "category": "forms",
+  "pattern": "textarea-lined-paper",
+  "summary": "A diary-style textarea on ruled, graph or legal-pad paper with punched holes, a margin line, a counter and a tear-out button.",
+  "tags": ["textarea", "paper", "notebook", "diary", "guestbook", "form"],
+  "aesthetics": ["stationery", "handmade", "zine"],
+  "provenance": "common-pattern",
+  "sources": [],
+  "tokens": {
+    "--ik-font": "handwriting font",
+    "--ik-line-h": "line height, also the ruling spacing",
+    "--ik-paper": "paper colour",
+    "--ik-rule": "ruled line colour",
+    "--ik-margin": "red margin line colour",
+    "--ik-ink": "ink colour",
+    "--ik-edge": "paper edge colour",
+    "--ik-hole": "punch hole colour",
+    "--ik-tab": "inactive tab colour",
+    "--ik-focus": "focus outline colour"
+  },
+  "slots": ["salutation label", "placeholder", "starting text (script.js)", "data-ik-max", "tab names"],
+  "js": true,
+  "motion": "css",
+  "a11y": "A real labelled textarea; paper tabs are toggle buttons with aria-pressed; the counter is a polite live region; reduced motion skips the tear animation.",
+  "seen_on": []
+}

@@ -1,0 +1,26 @@
+{
+  "id": "content/credits-list",
+  "name": "Credits list",
+  "category": "content",
+  "pattern": "credits-list",
+  "summary": "Film-style rolling end credits for a website, with roles, names, special thanks and a pause button.",
+  "tags": ["credits", "thanks", "acknowledgements", "scroll", "roll", "about"],
+  "aesthetics": ["handmade", "web1", "space"],
+  "provenance": "common-pattern",
+  "sources": [],
+  "tokens": {
+    "--ik-font": "credits font",
+    "--ik-bg": "screen colour",
+    "--ik-text": "name colour",
+    "--ik-role": "role label colour",
+    "--ik-head": "section heading colour",
+    "--ik-border": "frame colour",
+    "--ik-speed": "time for one full roll",
+    "--ik-height": "height of the viewing window"
+  },
+  "slots": ["film line", "role and name pairs", "special thanks names", "end line"],
+  "js": true,
+  "motion": "css",
+  "a11y": "The roll pauses on hover, focus or via a toggle button; with reduced motion it starts still as a normal scrollable region and the button is hidden.",
+  "seen_on": []
+}

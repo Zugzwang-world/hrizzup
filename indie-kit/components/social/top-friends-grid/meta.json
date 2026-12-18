@@ -1,0 +1,29 @@
+{
+  "id": "social/top-friends-grid",
+  "name": "Top friends grid",
+  "category": "social",
+  "pattern": "top-friends-grid",
+  "summary": "A ranked grid of eight friends with CSS avatars; pick one and move them up or down.",
+  "tags": ["friends", "top8", "profile", "ranking", "grid", "avatars"],
+  "aesthetics": ["2000s", "glossy"],
+  "provenance": "common-pattern",
+  "sources": [],
+  "tokens": {
+    "--ik-font": "font",
+    "--ik-panel": "panel background",
+    "--ik-ink": "text colour",
+    "--ik-head-bg": "title bar colour",
+    "--ik-head-ink": "title text colour",
+    "--ik-cell-bg": "tile background",
+    "--ik-cell-border": "tile border",
+    "--ik-pick": "selected highlight",
+    "--ik-link": "friend name colour",
+    "--ik-btn-bg": "button background",
+    "--ik-btn-ink": "button text",
+    "--ik-move-time": "hop animation length"
+  },
+  "slots": ["title", "blurb", "friend names", "avatar glyphs"],
+  "js": true,
+  "motion": "css",
+  "a11y": "Tiles are buttons with aria-pressed, moves are announced in a status region, focus stays on the moved friend, reduced motion removes the hop."
+}

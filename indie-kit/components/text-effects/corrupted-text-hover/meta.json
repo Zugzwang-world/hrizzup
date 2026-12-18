@@ -1,0 +1,26 @@
+{
+  "id": "text-effects/corrupted-text-hover",
+  "name": "Corrupted text on hover",
+  "category": "text-effects",
+  "pattern": "corrupted-text-hover",
+  "summary": "Text that breaks into noise characters and split colour ghosts while hovered or focused, then heals, on a haunted tape log.",
+  "tags": ["glitch", "hover", "corrupt", "horror", "scramble", "terminal"],
+  "aesthetics": ["spooky", "terminal", "cyber"],
+  "provenance": "common-pattern",
+  "sources": [],
+  "tokens": {
+    "--ik-font": "monospace font",
+    "--ik-bg": "panel background",
+    "--ik-text": "main text colour",
+    "--ik-dim": "secondary text colour",
+    "--ik-glitch-a": "first ghost colour",
+    "--ik-glitch-b": "second ghost colour and focus ring",
+    "--ik-border": "frame and title bar colour",
+    "--ik-glow": "title glow"
+  },
+  "slots": ["any text marked data-ik-corrupt", "data-ik-speed (ms per scramble frame)", "status line"],
+  "js": true,
+  "motion": "js",
+  "a11y": "Each element keeps its real words in aria-label, is focusable, and corrupts on focus as well as hover; with reduced motion it shows one static damaged frame instead of animating.",
+  "seen_on": []
+}

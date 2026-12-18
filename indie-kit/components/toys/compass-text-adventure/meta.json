@@ -1,0 +1,32 @@
+{
+  "id": "toys/compass-text-adventure",
+  "name": "Compass text adventure",
+  "category": "toys",
+  "pattern": "text-adventure",
+  "summary": "A tiny walk-around story where every scene offers directions (west path, east trail, south grass, enter) as links and as a compass.",
+  "tags": ["adventure", "story", "compass", "game", "scenes", "puzzle"],
+  "aesthetics": ["handmade", "stationery", "nature"],
+  "provenance": "observed",
+  "sources": [
+    { "site": "arkmsworld.neocities.org", "url": "https://arkmsworld.neocities.org/front_porch.html", "note": "Pages that you move between by direction, such as a path west, a trail east, grass south and an enter link, each leading to a new scene." }
+  ],
+  "tokens": {
+    "--ik-paper": "page colour",
+    "--ik-ink": "text colour",
+    "--ik-frame": "frame and compass colour",
+    "--ik-accent": "highlights and messages",
+    "--ik-link": "exit link colour",
+    "--ik-panel": "side panel colour",
+    "--ik-sky": "scene sky (set per scene)",
+    "--ik-ground": "scene ground (set per scene)",
+    "--ik-orb": "sun or moon (set per scene)",
+    "--ik-font": "story font",
+    "--ik-mono": "label font",
+    "--ik-fade": "scene colour fade"
+  },
+  "slots": ["story title", "scenes, items and exits in the SCENES object in script.js"],
+  "js": true,
+  "motion": "css",
+  "a11y": "Exits are real links and the compass is real buttons (disabled where there is no way); arrow keys also walk; the story text is a polite live region; fades stop under reduced motion.",
+  "seen_on": []
+}

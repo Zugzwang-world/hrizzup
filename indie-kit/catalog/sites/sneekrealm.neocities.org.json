@@ -1,1 +1,44 @@
-{"site":"sneekrealm.neocities.org","url":"https://sneekrealm.neocities.org","title":"","fetched":[],"summary":"Fetch refused: the shared WebFetch budget (100 per hour) was exhausted; not retried.","aesthetics":[],"palette":[],"fonts":[],"layout":"","elements":[],"third_party":[],"notable":""}
+{
+ "site": "sneekrealm.neocities.org",
+ "url": "https://sneekrealm.neocities.org",
+ "title": "sneek realm",
+ "fetched": [
+  "https://sneekrealm.neocities.org/"
+ ],
+ "summary": "A tiny lowercase welcome page with a hand-drawn forest doodle and guestbook links.",
+ "aesthetics": [
+  "lofi",
+  "doodle"
+ ],
+ "palette": [],
+ "fonts": [],
+ "layout": "Single minimal column: heading, intro, guestbook section, one illustration.",
+ "elements": [
+  {
+   "pattern": "guestbook-classic",
+   "category": "social",
+   "where": "https://sneekrealm.neocities.org/",
+   "desc": "Two optional guestbook hosts offered as inline links, with a note about HTTPS and ad blockers.",
+   "standout": false
+  },
+  {
+   "pattern": "sketchbook-pages",
+   "category": "media",
+   "where": "https://sneekrealm.neocities.org/",
+   "desc": "MS Paint forest doodle with an own-drawings credit line.",
+   "standout": true
+  },
+  {
+   "pattern": "about-me-card",
+   "category": "content",
+   "where": "https://sneekrealm.neocities.org/",
+   "desc": "Informal lowercase greeting 'u have ended up in the realm of sneek'.",
+   "standout": false
+  }
+ ],
+ "third_party": [
+  "smartgb",
+  "guest.garden"
+ ],
+ "notable": "Warm lo-fi MS Paint art with honest tech notes beside the guestbook."
+}

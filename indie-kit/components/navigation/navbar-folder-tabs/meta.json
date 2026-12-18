@@ -1,0 +1,27 @@
+{
+  "id": "navigation/navbar-folder-tabs",
+  "name": "Navbar folder tabs",
+  "category": "navigation",
+  "pattern": "navbar-folder-tabs",
+  "summary": "Manila-folder tabs with the active tab joined to a ruled page, switching real content panels.",
+  "tags": ["tabs", "folder", "navbar", "panels", "stationery"],
+  "aesthetics": ["stationery", "cottagecore", "handmade"],
+  "provenance": "common-pattern",
+  "sources": [],
+  "tokens": {
+    "--ik-font": "page font",
+    "--ik-folder": "folder and active tab colour",
+    "--ik-folder-edge": "outline colour",
+    "--ik-tab-idle": "inactive tab colour",
+    "--ik-tab-text": "tab label colour",
+    "--ik-ink": "body text colour",
+    "--ik-note": "handwritten note colour",
+    "--ik-focus": "focus ring colour",
+    "--ik-tab-speed": "tab rise transition time"
+  },
+  "slots": ["tab labels", "panel headings", "panel text"],
+  "js": true,
+  "motion": "css",
+  "a11y": "Tabs pattern with arrow, Home and End keys and a visible focus ring; reduced motion removes the tab transition.",
+  "seen_on": []
+}

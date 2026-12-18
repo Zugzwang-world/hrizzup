@@ -19,7 +19,7 @@
   --ik-light: #d6f2ff;
   --ik-button: #8a919c;
   --ik-font: "Courier New", Courier, monospace;
-  --ik-digit-h: clamp(46px, 14vw, 84px);
+  --ik-digit-h: clamp(46px, 14vw, 124px);
   font-family: var(--ik-font);
   max-width: 100%;
 }
@@ -31,9 +31,9 @@
   border-radius: 6px;
   box-shadow: 6px 6px 0 rgba(0, 0, 0, 0.4);
 }
-.ik-clock-digital-lcd__badge { margin: 0 0 8px; color: #c9ced6; font-size: 12px; letter-spacing: 0.2em; }
+.ik-clock-digital-lcd__badge { margin: 0 0 8px; color: #c9ced6; font-size: 15px; letter-spacing: 0.2em; }
 .ik-clock-digital-lcd__badge b { color: #ffb347; }
-.ik-clock-digital-lcd__badge span { display: block; font-size: 9px; letter-spacing: 0.08em; color: #aeb4bd; }
+.ik-clock-digital-lcd__badge span { display: block; font-size: 11px; letter-spacing: 0.08em; color: #aeb4bd; }
 .ik-clock-digital-lcd__screen {
   position: relative;
   padding: 10px 14px 8px;

@@ -1,0 +1,30 @@
+{
+  "id": "widgets/live-data-dashboard",
+  "name": "Live data dashboard",
+  "category": "widgets",
+  "pattern": "live-data-dashboard",
+  "summary": "A control-room stack of five simulated live feeds: orbital station track, sunspots, rain radar, moon phase and reservoir levels.",
+  "tags": ["dashboard", "live", "data", "space", "weather", "moon"],
+  "aesthetics": ["terminal", "cyber", "space"],
+  "provenance": "observed",
+  "sources": [
+    { "site": "displayman.neocities.org", "url": "https://displayman.neocities.org/", "note": "A page that stacks live-data images: a space-station position, solar data, a weather map, a moon phase and reservoir levels." }
+  ],
+  "tokens": {
+    "--ik-bg": "dashboard background",
+    "--ik-panel": "feed panel background",
+    "--ik-grid": "borders and grid lines",
+    "--ik-green": "primary accent",
+    "--ik-amber": "readout accent",
+    "--ik-cyan": "note accent",
+    "--ik-text": "body text",
+    "--ik-sea": "map sea colour",
+    "--ik-land": "map land colour",
+    "--ik-font": "font",
+    "--ik-blink-time": "feed light blink period"
+  },
+  "slots": ["station name", "panel labels", "update interval (data-ik-tick, ms)", "tank names and levels in script.js"],
+  "js": true,
+  "motion": "js",
+  "a11y": "Each graphic has an aria-label and a plain-text readout line under it; the update loop slows to a fifth under reduced motion and pauses when the tab is hidden; the status light blinks slower than once a second."
+}

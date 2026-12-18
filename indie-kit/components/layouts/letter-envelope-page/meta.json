@@ -1,0 +1,29 @@
+{
+  "id": "layouts/letter-envelope-page",
+  "name": "Letter envelope page",
+  "category": "layouts",
+  "pattern": "letter-envelope-page",
+  "summary": "Homepage as an opened letter: a stamped envelope with a wax seal unfolds a ruled-paper letter with a P.S. navigation.",
+  "tags": ["letter", "envelope", "stationery", "personal", "homepage", "pen-pal"],
+  "aesthetics": ["stationery", "handmade", "cottagecore"],
+  "provenance": "common-pattern",
+  "sources": [],
+  "tokens": {
+    "--ik-font": "interface font",
+    "--ik-hand": "handwriting font for the letter",
+    "--ik-desk": "desk backdrop colour",
+    "--ik-envelope": "envelope paper",
+    "--ik-edge-a": "airmail border stripe one",
+    "--ik-edge-b": "airmail border stripe two",
+    "--ik-paper": "letter paper",
+    "--ik-line": "ruled line colour",
+    "--ik-ink": "ink colour",
+    "--ik-wax": "wax seal colour",
+    "--ik-speed": "opening animation time"
+  },
+  "slots": ["addressee and sender", "postmark text", "letter paragraphs", "sign-off", "P.S. navigation links", "footer line"],
+  "js": true,
+  "motion": "css",
+  "a11y": "The seal is a real button with aria-expanded; focus moves to the letter when it opens; the 'fold it back up' link restores the seal; transitions are removed under reduced motion.",
+  "seen_on": []
+}

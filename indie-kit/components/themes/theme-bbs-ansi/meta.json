@@ -1,0 +1,50 @@
+{
+  "id": "themes/theme-bbs-ansi",
+  "name": "Theme: BBS ANSI art",
+  "category": "themes",
+  "pattern": "theme-bbs-ansi",
+  "summary": "A dial-up bulletin board skin: black screen, sixteen-colour ANSI palette, double-line boxes, shaded block gradients and a status bar.",
+  "tags": [
+    "theme",
+    "bbs",
+    "ansi",
+    "terminal",
+    "box-drawing"
+  ],
+  "aesthetics": [
+    "terminal",
+    "90s",
+    "pixel"
+  ],
+  "provenance": "common-pattern",
+  "sources": [],
+  "tokens": {
+    "--ik-size": "base text size",
+    "--ik-pad": "page padding",
+    "--ik-gap": "gap between boxes",
+    "--ik-bg": "page background",
+    "--ik-surface": "box and panel background",
+    "--ik-text": "body text colour",
+    "--ik-accent": "accent colour (current link, highlights)",
+    "--ik-border": "border and rule colour",
+    "--ik-head": "heading font stack",
+    "--ik-body": "body font stack",
+    "--ik-link": "link colour",
+    "--ik-focus": "keyboard focus ring colour",
+    "--ik-magenta": "title shadow colour",
+    "--ik-bar": "status bar colour"
+  },
+  "slots": [
+    "site title and tagline",
+    "five navigation links",
+    "about text",
+    "three dated updates",
+    "status line",
+    "four badge labels",
+    "visitor count",
+    "footer line"
+  ],
+  "js": false,
+  "motion": "css",
+  "a11y": "Plain headings, lists and links in reading order; the current page is marked with aria-current; text meets 4.5:1 contrast and any motion is switched off for reduced-motion users."
+}

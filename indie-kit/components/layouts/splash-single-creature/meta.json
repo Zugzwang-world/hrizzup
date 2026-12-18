@@ -1,0 +1,28 @@
+{
+  "id": "layouts/splash-single-creature",
+  "name": "Splash: single creature",
+  "category": "layouts",
+  "pattern": "splash-enter-page",
+  "summary": "A minimal gate: one short line, a greeting and a single bobbing pink axolotl drawn in SVG that is the only way in.",
+  "tags": ["splash", "entrance", "minimal", "mascot", "svg", "gate"],
+  "aesthetics": ["kawaii", "minimal", "nature"],
+  "provenance": "observed",
+  "sources": [
+    { "site": "fish2fish.neocities.org", "url": "https://fish2fish.neocities.org/", "note": "A minimal gate with a short line, a greeting heading and one clickable fish picture as the only way in." }
+  ],
+  "tokens": {
+    "--ik-body": "creature body",
+    "--ik-belly": "creature belly",
+    "--ik-gill": "gills",
+    "--ik-ink": "eye and mouth lines",
+    "--ik-text": "text colour",
+    "--ik-bubble": "bubble outline",
+    "--ik-font": "font",
+    "--ik-bob-time": "bobbing cycle"
+  },
+  "slots": ["short line", "greeting", "hint line", "the creature (any inline SVG)"],
+  "js": true,
+  "motion": "css",
+  "a11y": "The creature is one link with an aria-label; keyboard focus shows a dashed ring; bobbing, tail and bubbles are removed with reduced motion.",
+  "seen_on": []
+}

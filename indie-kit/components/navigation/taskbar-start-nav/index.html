@@ -1,0 +1,52 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Taskbar start nav - indie-kit</title>
+<link rel="stylesheet" href="style.css">
+</head>
+<body class="ik-demo">
+<main class="ik-demo__stage">
+<!-- ik:start -->
+<div class="ik-taskbar-start-nav">
+  <div class="ik-taskbar-start-nav__desktop">
+    <ul class="ik-taskbar-start-nav__icons" aria-hidden="true">
+      <li><span class="ik-taskbar-start-nav__icon ik-taskbar-start-nav__icon--doc"></span>Notes</li>
+      <li><span class="ik-taskbar-start-nav__icon ik-taskbar-start-nav__icon--bin"></span>Bin</li>
+    </ul>
+    <section class="ik-taskbar-start-nav__window" aria-live="polite">
+      <header class="ik-taskbar-start-nav__titlebar">
+        <span class="ik-taskbar-start-nav__wintitle">Welcome.txt</span>
+        <span class="ik-taskbar-start-nav__wincap" aria-hidden="true">_ &#9633; x</span>
+      </header>
+      <div class="ik-taskbar-start-nav__body">
+        <h1 class="ik-taskbar-start-nav__h1">Welcome to Burrow OS</h1>
+        <p class="ik-taskbar-start-nav__text">This is Pip's website, dressed up as a desktop. Press Start, pick a page, and it opens in this window.</p>
+      </div>
+    </section>
+  </div>
+  <div class="ik-taskbar-start-nav__menu" id="ik-tsn-menu" hidden>
+    <div class="ik-taskbar-start-nav__banner" aria-hidden="true"><span>Burrow OS</span></div>
+    <ul class="ik-taskbar-start-nav__items">
+      <li><a class="ik-taskbar-start-nav__item" href="#" data-title="Welcome.txt" data-h1="Welcome to Burrow OS" data-text="This is Pip's website, dressed up as a desktop. Press Start, pick a page, and it opens in this window.">Home</a></li>
+      <li><a class="ik-taskbar-start-nav__item" href="#" data-title="Garden.doc" data-h1="The Garden" data-text="Eleven pots, two snails, one very brave tomato. I post new photos every Sunday when the light is kind.">Garden</a></li>
+      <li><a class="ik-taskbar-start-nav__item" href="#" data-title="Mixtapes.exe" data-h1="Mixtapes" data-text="Lovingly recorded playlists for rainy walks, long buses and doing the dishes with feeling.">Mixtapes</a></li>
+      <li><a class="ik-taskbar-start-nav__item" href="#" data-title="Pen pals.mail" data-h1="Pen pals" data-text="I answer every letter. Slowly, with doodles, and sometimes a stamp that is slightly too large.">Pen pals</a></li>
+      <li class="ik-taskbar-start-nav__rule" role="separator"></li>
+      <li><a class="ik-taskbar-start-nav__item" href="#" data-title="Links.lnk" data-h1="Links" data-text="Sites I love: a moth blog, a map of every bench in Lisbon, and a very serious page about string.">Links</a></li>
+      <li><button class="ik-taskbar-start-nav__item ik-taskbar-start-nav__item--off" type="button">Close menu</button></li>
+    </ul>
+  </div>
+  <footer class="ik-taskbar-start-nav__bar">
+    <button class="ik-taskbar-start-nav__start" type="button" aria-expanded="false" aria-controls="ik-tsn-menu"><span class="ik-taskbar-start-nav__logo" aria-hidden="true"></span>Start</button>
+    <span class="ik-taskbar-start-nav__divider" aria-hidden="true"></span>
+    <span class="ik-taskbar-start-nav__task">Welcome.txt</span>
+    <time class="ik-taskbar-start-nav__clock" datetime="">12:00</time>
+  </footer>
+</div>
+<!-- ik:end -->
+</main>
+<script src="script.js"></script>
+</body>
+</html>

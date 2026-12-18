@@ -24,23 +24,27 @@
   --ik-font: "Courier New", Courier, monospace;
   --ik-title-font: "Comic Sans MS", "Comic Neue", "Chalkboard SE", cursive;
   --ik-crack-time: 0.7s;
-  width: min(100%, 380px);
+  width: min(100%, 470px);
   box-sizing: border-box;
-  padding: 14px 16px 16px;
+  padding: 20px 22px 18px;
   text-align: center;
   font-family: var(--ik-font);
   color: var(--ik-ink);
-  background: #fff;
+  background: var(--ik-plate);
   border: 3px solid var(--ik-ink);
+  outline: 2px solid var(--ik-accent);
+  outline-offset: -9px;
   box-shadow: 6px 7px 0 var(--ik-ink);
 }
-.ik-fortune-cookie__title { margin: 0; font: bold 20px var(--ik-title-font); color: var(--ik-accent); text-decoration: underline wavy; text-underline-offset: 4px; }
-.ik-fortune-cookie__cookie { display: block; width: min(100%, 300px); margin: 6px auto 0; padding: 0; background: none; border: 0; cursor: pointer; }
+.ik-fortune-cookie__kicker { margin: 0 0 4px; font-size: 11px; letter-spacing: 0.18em; text-transform: uppercase; color: var(--ik-accent); }
+.ik-fortune-cookie__title { margin: 0; font: bold 26px var(--ik-title-font); color: var(--ik-accent); text-decoration: underline wavy; text-underline-offset: 4px; }
+.ik-fortune-cookie__cookie { display: block; width: min(100%, 360px); margin: 6px auto 0; padding: 0; background: none; border: 0; cursor: pointer; }
 .ik-fortune-cookie__cookie:focus-visible, .ik-fortune-cookie__again:focus-visible { outline: 3px dashed var(--ik-accent); outline-offset: 3px; }
 .ik-fortune-cookie__svg { display: block; width: 100%; height: auto; overflow: visible; }
 .ik-fortune-cookie__plate { fill: var(--ik-plate); stroke: var(--ik-plate-line); stroke-width: 3; }
 .ik-fortune-cookie__plate-in { fill: none; stroke: var(--ik-plate-line); stroke-width: 1.5; stroke-dasharray: 5 4; }
 .ik-fortune-cookie__body { fill: var(--ik-cookie); stroke: var(--ik-cookie-dark); stroke-width: 3; stroke-linejoin: round; }
+.ik-fortune-cookie__pocket { fill: var(--ik-cookie-dark); opacity: 0.55; }
 .ik-fortune-cookie__crease { fill: none; stroke: var(--ik-cookie-dark); stroke-width: 2; stroke-linecap: round; opacity: 0.8; }
 .ik-fortune-cookie__half { transform-box: fill-box; transition: transform var(--ik-crack-time) cubic-bezier(0.3, 1.6, 0.5, 1); }
 .ik-fortune-cookie__half--l { transform-origin: 100% 100%; }

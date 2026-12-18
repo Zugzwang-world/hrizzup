@@ -1,0 +1,27 @@
+{
+  "id": "forms/inputs-inset-set",
+  "name": "Inset text inputs",
+  "category": "forms",
+  "pattern": "inputs-inset-set",
+  "summary": "Sunken two-tone text boxes in four flavours: plain, dark console, multi-line, and disabled, with a red error state.",
+  "tags": ["input", "textarea", "inset", "form", "field", "sunken"],
+  "aesthetics": ["web1", "90s", "handmade"],
+  "provenance": "common-pattern",
+  "sources": [],
+  "tokens": {
+    "--ik-bg": "field background",
+    "--ik-text": "typed text colour",
+    "--ik-placeholder": "placeholder colour",
+    "--ik-dark": "top-left sunken edge",
+    "--ik-light": "bottom-right bright edge",
+    "--ik-frame": "outer ring colour",
+    "--ik-focus": "focus ring colour",
+    "--ik-error": "invalid text and edge colour",
+    "--ik-font": "field font",
+    "--ik-size": "field text size"
+  },
+  "slots": ["labels", "placeholders", "field type (text, email, password, textarea)", "variant (--dark, --area)"],
+  "js": false,
+  "motion": "none",
+  "a11y": "Native inputs wrapped in labels; a clear amber focus ring; invalid values turn red but the browser's own validation still applies; no animation."
+}

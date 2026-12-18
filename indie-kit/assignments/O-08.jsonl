@@ -1,0 +1,2 @@
+{"category": "windows", "pattern": "dialog-error-popup", "site": "underwhite.neocities.org", "where": "https://underwhite.neocities.org/home", "desc": "A 'Secret Unlocked' popup with a close X holding a hidden link.", "standout": true}
+{"category": "text-effects", "pattern": "new:rotating-header-lines", "site": "midifreak.online", "where": "https://midifreak.online/", "desc": "Header shows rotating text lines, likely script-driven.", "standout": false}

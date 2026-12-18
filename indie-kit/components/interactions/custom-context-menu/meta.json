@@ -1,0 +1,26 @@
+{
+  "id": "interactions/custom-context-menu",
+  "name": "Custom right-click menu",
+  "category": "interactions",
+  "pattern": "custom-context-menu",
+  "summary": "A themed right-click menu with keyboard, long-press and button routes, opening where you point on a notebook page.",
+  "tags": ["context-menu", "right-click", "menu", "keyboard", "touch", "sticker"],
+  "aesthetics": ["cottagecore", "stationery", "handmade"],
+  "provenance": "common-pattern",
+  "sources": [],
+  "tokens": {
+    "--ik-font": "font for page and menu",
+    "--ik-paper": "paper colour",
+    "--ik-line": "ruled line colour",
+    "--ik-ink": "text colour",
+    "--ik-accent": "title and sticker colour",
+    "--ik-menu-bg": "menu body colour",
+    "--ik-menu-ink": "menu text colour",
+    "--ik-menu-hover": "highlighted item colour",
+    "--ik-menu-hover-ink": "highlighted item text colour"
+  },
+  "slots": ["page text", "menu items (data-act)", "actions (act() in script.js)"],
+  "js": true,
+  "motion": "css",
+  "a11y": "role=menu with arrow-key navigation, Escape and focus return; opens from the menu key, Shift+F10, long-press or a visible button; reduced motion removes the animations."
+}

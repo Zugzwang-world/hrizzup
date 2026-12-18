@@ -1,0 +1,80 @@
+/* Demo backdrop: midnight indigo with tiny scattered stars. */
+.ik-demo { margin: 0; }
+.ik-demo__stage {
+  min-height: 100vh;
+  box-sizing: border-box;
+  display: grid;
+  place-items: center;
+  padding: 16px;
+  background-color: #0f0b1e;
+  background-image:
+    radial-gradient(#d9c98a 1px, transparent 1.5px),
+    radial-gradient(#8f84c9 1px, transparent 1.5px);
+  background-size: 83px 83px, 47px 47px;
+  background-position: 10px 14px, 30px 5px;
+}
+
+.ik-realm-index-scroll {
+  --ik-font: Georgia, "Times New Roman", serif;
+  --ik-head-font: "Times New Roman", Times, serif;
+  --ik-bg: #1d1433;
+  --ik-ink: #e9e0f5;
+  --ik-dim: #b9acd6;
+  --ik-gold: #e0b95a;
+  --ik-line: #5b4a86;
+  --ik-chip-bg: #2b1f4a;
+  --ik-max-height: 390px;
+  width: min(100%, 720px);
+  box-sizing: border-box;
+  padding: 18px 22px 12px;
+  font-family: var(--ik-font);
+  color: var(--ik-ink);
+  background: var(--ik-bg);
+  border: 2px solid var(--ik-gold);
+  outline: 2px solid var(--ik-line);
+  outline-offset: 4px;
+  box-shadow: 0 0 40px rgba(130, 90, 220, 0.35);
+}
+.ik-realm-index-scroll__head { text-align: center; padding-bottom: 8px; border-bottom: 1px solid var(--ik-line); }
+.ik-realm-index-scroll__eyebrow { margin: 0; font-size: 13px; letter-spacing: 0.25em; text-transform: uppercase; color: var(--ik-gold); }
+.ik-realm-index-scroll__title { margin: 0; font-family: var(--ik-head-font); font-size: clamp(34px, 9vw, 56px); font-weight: normal; letter-spacing: 0.12em; text-shadow: 0 0 14px rgba(224, 185, 90, 0.5); }
+.ik-realm-index-scroll__filters { display: flex; flex-wrap: wrap; justify-content: center; gap: 8px; margin-top: 6px; }
+.ik-realm-index-scroll__chip {
+  font: inherit;
+  font-size: 13px;
+  padding: 3px 14px;
+  color: var(--ik-dim);
+  background: var(--ik-chip-bg);
+  border: 1px solid var(--ik-line);
+  border-radius: 20px;
+  cursor: pointer;
+}
+.ik-realm-index-scroll__chip:hover { color: var(--ik-ink); border-color: var(--ik-gold); }
+.ik-realm-index-scroll__chip[aria-pressed="true"] { color: #1d1433; background: var(--ik-gold); border-color: var(--ik-gold); font-weight: bold; }
+.ik-realm-index-scroll__chip:focus-visible,
+.ik-realm-index-scroll__entry a:focus-visible { outline: 3px solid var(--ik-gold); outline-offset: 2px; }
+.ik-realm-index-scroll__list {
+  list-style: none;
+  margin: 0;
+  padding: 4px 8px 0 0;
+  max-height: var(--ik-max-height);
+  overflow-y: auto;
+  scrollbar-color: var(--ik-gold) var(--ik-chip-bg);
+}
+.ik-realm-index-scroll__entry { padding: 12px 0 12px; border-bottom: 1px dotted var(--ik-line); }
+.ik-realm-index-scroll__entry[hidden] { display: none; }
+.ik-realm-index-scroll__entry h2 { display: flex; flex-wrap: wrap; align-items: baseline; justify-content: space-between; gap: 4px 12px; margin: 0 0 4px; font-family: var(--ik-head-font); font-size: clamp(21px, 5vw, 27px); font-weight: normal; }
+.ik-realm-index-scroll__entry a { color: var(--ik-gold); text-decoration: none; }
+.ik-realm-index-scroll__entry a:hover { text-decoration: underline; text-underline-offset: 4px; color: #ffe29a; }
+.ik-realm-index-scroll__num { display: inline-block; min-width: 2.6ch; margin-right: 6px; color: var(--ik-dim); font-size: 0.7em; letter-spacing: 0.1em; }
+.ik-realm-index-scroll__tag { font-size: 12px; font-style: italic; color: var(--ik-dim); border: 1px solid var(--ik-line); padding: 0 8px; border-radius: 3px; }
+.ik-realm-index-scroll__entry[data-ik-kind="pdf"] .ik-realm-index-scroll__tag { border-color: #c96a6a; color: #f0b3b3; }
+.ik-realm-index-scroll__entry[data-ik-kind="img"] .ik-realm-index-scroll__tag { border-color: #6aa9c9; color: #b3dcf0; }
+.ik-realm-index-scroll__entry p { margin: 0; font-size: 15px; line-height: 1.55; color: var(--ik-ink); }
+.ik-realm-index-scroll__empty { margin: 14px 0; text-align: center; font-style: italic; color: var(--ik-dim); }
+.ik-realm-index-scroll__empty[hidden] { display: none; }
+.ik-realm-index-scroll__foot { margin-top: 8px; text-align: center; font-size: 12px; font-style: italic; color: var(--ik-dim); }
+@media (max-width: 480px) {
+  .ik-realm-index-scroll { padding: 14px 12px 10px; }
+  .ik-realm-index-scroll__list { max-height: 420px; }
+}

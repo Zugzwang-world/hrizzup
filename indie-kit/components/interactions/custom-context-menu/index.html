@@ -1,0 +1,37 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Custom right-click menu - indie-kit</title>
+<link rel="stylesheet" href="style.css">
+</head>
+<body class="ik-demo">
+<main class="ik-demo__stage">
+<!-- ik:start -->
+<section class="ik-custom-context-menu" tabindex="0" aria-label="Garden notebook page. Right-click, long-press or press the menu key for the notebook menu.">
+  <header class="ik-custom-context-menu__head">
+    <h2 class="ik-custom-context-menu__title">Wren's Garden Notebook</h2>
+    <button class="ik-custom-context-menu__open" type="button" aria-haspopup="menu">Open the menu</button>
+  </header>
+  <div class="ik-custom-context-menu__page">
+    <p class="ik-custom-context-menu__date">Tuesday, 14th of May &middot; drizzle, then sun</p>
+    <p>The sweet peas finally climbed the second string. Three seedlings of borage survived the slugs, which I celebrated with tea and one (1) biscuit.</p>
+    <p>Jobs for Saturday: re-pot the rosemary, mend the cold frame, ask Mr. Okafor over the fence about his rhubarb.</p>
+    <p class="ik-custom-context-menu__tip">Try it: right-click anywhere on this page, press the menu key, or long-press with a finger. A little notebook menu opens where you pointed.</p>
+  </div>
+  <p class="ik-custom-context-menu__status" role="status">Page is lit. No flowers pressed yet.</p>
+  <ul class="ik-custom-context-menu__menu" role="menu" aria-label="Notebook menu" hidden>
+    <li role="none"><button class="ik-custom-context-menu__item" type="button" role="menuitem" data-act="flower">&#10047; Press a flower here</button></li>
+    <li role="none"><button class="ik-custom-context-menu__item" type="button" role="menuitem" data-act="lamp">&#9788; Turn the lamp down</button></li>
+    <li role="none"><button class="ik-custom-context-menu__item" type="button" role="menuitem" data-act="copy">&#9993; Copy the rhubarb tip</button></li>
+    <li class="ik-custom-context-menu__rule" role="separator"></li>
+    <li role="none"><button class="ik-custom-context-menu__item" type="button" role="menuitem" data-act="clear">&#9986; Tear out pressed flowers</button></li>
+    <li role="none"><button class="ik-custom-context-menu__item" type="button" role="menuitem" data-act="close">Never mind, thanks</button></li>
+  </ul>
+</section>
+<!-- ik:end -->
+</main>
+<script src="script.js"></script>
+</body>
+</html>

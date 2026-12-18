@@ -1,0 +1,34 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Page not found (blue screen 404) - indie-kit</title>
+<link rel="stylesheet" href="style.css">
+</head>
+<body class="ik-demo">
+<main class="ik-demo__stage">
+<!-- ik:start -->
+<section class="ik-blue-screen-error" data-ik-speed="90" aria-labelledby="ik-bse-title">
+  <h1 class="ik-blue-screen-error__title" id="ik-bse-title"><span class="ik-blue-screen-error__tag">Pagefault</span></h1>
+  <p class="ik-blue-screen-error__p">A fatal exception 04:04 has occurred at 0028:C0DE404 in the file you were looking for.
+    The current page will be terminated, and so will your afternoon.</p>
+  <p class="ik-blue-screen-error__p">*&nbsp;&nbsp;Press <a class="ik-blue-screen-error__key" href="#">Enter</a> to go back to the home page of Juniper's Lighthouse. You will lose nothing, because there was nothing here.</p>
+  <p class="ik-blue-screen-error__p">*&nbsp;&nbsp;Press <button type="button" class="ik-blue-screen-error__key" data-ik-restart>Ctrl+Alt+Del</button> to restart the page dump. It will not help, but it is fun to watch.</p>
+  <pre class="ik-blue-screen-error__tech" aria-label="Technical information">*** STOP: 0x00000404 (0xHELLO000, 0xGUESTBK1, 0x00001999, 0xLIGHTHSE)
+***  page_not_found.sys - Address C0DE404 base at C0DE000, DateStamp 3ba1d2f0
+
+Possible causes:
+  - A link you followed was typed by hand in 1998
+  - The page moved house and left no forwarding address
+  - The webmaster tidied up (rarely true)</pre>
+  <p class="ik-blue-screen-error__dump" role="status" aria-live="off">
+    <span data-ik-dump>Beginning dump of physical memory...</span>
+  </p>
+  <p class="ik-blue-screen-error__prompt">C:\JUNIPER\404&gt;<span class="ik-blue-screen-error__cursor" aria-hidden="true">_</span></p>
+</section>
+<!-- ik:end -->
+</main>
+<script src="script.js"></script>
+</body>
+</html>

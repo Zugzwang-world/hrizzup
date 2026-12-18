@@ -1,0 +1,45 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Keypad numbered nav - indie-kit</title>
+<link rel="stylesheet" href="style.css">
+</head>
+<body class="ik-demo">
+<main class="ik-demo__stage">
+<!-- ik:start -->
+<div class="ik-keypad-numbered-nav">
+  <div class="ik-keypad-numbered-nav__phone">
+    <p class="ik-keypad-numbered-nav__brand">PEBBLEFONE <span>mk II</span></p>
+    <div class="ik-keypad-numbered-nav__lcd" role="status" aria-live="polite">
+      <p class="ik-keypad-numbered-nav__lcd-bar"><span class="ik-keypad-numbered-nav__lcd-key">1</span><span>||||| &#9993;</span></p>
+      <h2 class="ik-keypad-numbered-nav__lcd-title">home</h2>
+      <p class="ik-keypad-numbered-nav__lcd-text">Press a number to go there. Star goes back, hash lists everything.</p>
+    </div>
+    <ol class="ik-keypad-numbered-nav__pad" aria-label="Keypad">
+      <li><button type="button" data-ik-key="1" data-ik-label="home" data-ik-text="Welcome! This site works like an old phone: every page has a number.">1</button></li>
+      <li><button type="button" data-ik-key="2" data-ik-label="diary" data-ik-text="Daily scribbles. Today: the kettle made a new noise and I named it Doris.">2</button></li>
+      <li><button type="button" data-ik-key="3" data-ik-label="zine rack" data-ik-text="Four small zines in pdf. Issue 2 folds into an envelope with one cut.">3</button></li>
+      <li><button type="button" data-ik-key="4" data-ik-label="ringtones" data-ik-text="Twelve beeps and bleeps I composed on a calculator. Terrible, free, yours.">4</button></li>
+      <li><button type="button" data-ik-key="5" data-ik-label="games" data-ik-text="A snake that eats pixels, a maze, and a coin toss that is not fair at all.">5</button></li>
+      <li><button type="button" data-ik-key="6" data-ik-label="gallery" data-ik-text="Photos of doorways. Only doorways. It is a whole thing.">6</button></li>
+      <li><button type="button" data-ik-key="7" data-ik-label="links" data-ik-text="Forty friendly sites, checked this week. Two moved house.">7</button></li>
+      <li><button type="button" data-ik-key="8" data-ik-label="guestbook" data-ik-text="Say hi. Leave a number, a name or a pun. Please no spam.">8</button></li>
+      <li><button type="button" data-ik-key="9" data-ik-label="about" data-ik-text="Me, my snail, and the phone I used to carry in 2004.">9</button></li>
+      <li><button type="button" data-ik-key="*" data-ik-label="back" data-ik-text="">&#10033;</button></li>
+      <li><button type="button" data-ik-key="0" data-ik-label="random" data-ik-text="">0</button></li>
+      <li><button type="button" data-ik-key="#" data-ik-label="all pages" data-ik-text="">#</button></li>
+    </ol>
+  </div>
+  <nav class="ik-keypad-numbered-nav__sheet" aria-label="Number list">
+    <h2 class="ik-keypad-numbered-nav__sheet-title">Shortcut sheet</h2>
+    <p class="ik-keypad-numbered-nav__sheet-note">Type the number on your keyboard, tap a key, or use this list.</p>
+    <ol class="ik-keypad-numbered-nav__sheet-list"></ol>
+  </nav>
+</div>
+<!-- ik:end -->
+</main>
+<script src="script.js"></script>
+</body>
+</html>

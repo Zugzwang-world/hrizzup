@@ -1,0 +1,35 @@
+{
+  "id": "layouts/fog-door-entrance",
+  "name": "Fog door entrance",
+  "category": "layouts",
+  "pattern": "splash-enter-page",
+  "summary": "A moody entrance page: drifting fog, spinning action lines, a bold notice about motion, colour and screen size, and a wooden door that swings open to enter.",
+  "tags": ["splash", "entrance", "door", "fog", "warning", "enter"],
+  "aesthetics": ["web1", "dreamcore", "spooky"],
+  "provenance": "observed",
+  "sources": [
+    {
+      "site": "kelprot.neocities.org",
+      "url": "https://kelprot.neocities.org/",
+      "note": "An entry page of fog and speed-line animation with an open-door picture as the way in and a bold notice on autoplay, bright colours and intended screen size."
+    }
+  ],
+  "tokens": {
+    "--ik-font": "body and title serif font",
+    "--ik-mono": "label and link font",
+    "--ik-bg": "page background",
+    "--ik-fog": "fog and muted text colour",
+    "--ik-text": "main text colour",
+    "--ik-accent": "title, notice border and focus colour",
+    "--ik-hot": "second loud colour for shadows and emphasis",
+    "--ik-wood": "door face",
+    "--ik-wood-dark": "door frame and edges",
+    "--ik-glow": "light behind the door",
+    "--ik-open-time": "how long the door takes to swing"
+  },
+  "slots": ["kicker", "title", "notice items", "room links"],
+  "js": true,
+  "motion": "css",
+  "a11y": "The door is a real button with a text label; a calm-mode checkbox stops the fog and lines (on by default under reduced motion); focus moves to the heading inside.",
+  "seen_on": []
+}

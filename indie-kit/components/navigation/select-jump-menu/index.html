@@ -1,0 +1,46 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Select jump menu - indie-kit</title>
+<link rel="stylesheet" href="style.css">
+</head>
+<body class="ik-demo">
+<main class="ik-demo__stage">
+<!-- ik:start -->
+<form class="ik-select-jump-menu" data-ik-auto="false" action="#">
+  <div class="ik-select-jump-menu__gloss">
+    <h1 class="ik-select-jump-menu__title">Jelly's Teleporter</h1>
+    <p class="ik-select-jump-menu__hint">Pick a room, press GO, and zoom!</p>
+    <div class="ik-select-jump-menu__row">
+      <label class="ik-select-jump-menu__label" for="ik-sjm-select">Go to...</label>
+      <select class="ik-select-jump-menu__select" id="ik-sjm-select" name="page">
+        <option value="" data-blurb="You are in the lobby. Nothing is wobbling yet.">- choose a place -</option>
+        <optgroup label="Hang out">
+          <option value="#diary" data-blurb="Diary: today I named my goldfish after a router.">Diary</option>
+          <option value="#photos" data-blurb="Photo booth: 214 blurry pictures of one very patient cat.">Photo booth</option>
+          <option value="#chat" data-blurb="Chat nook: leave a note, pick a nickname, be kind.">Chat nook</option>
+        </optgroup>
+        <optgroup label="Make stuff">
+          <option value="#pixels" data-blurb="Pixel lab: 16 by 16 squares, endless possibility.">Pixel lab</option>
+          <option value="#quizzes" data-blurb="Quizzes: which type of cloud are you? (cumulus, obviously)">Quizzes</option>
+        </optgroup>
+        <optgroup label="Elsewhere">
+          <option value="#friends" data-blurb="Friend links: eleven lovely corners of the web.">Friend links</option>
+          <option value="#about" data-blurb="About: I am Jelly, I am 15, I like glitter and fonts.">About me</option>
+        </optgroup>
+      </select>
+      <button class="ik-select-jump-menu__go" type="submit">GO!</button>
+    </div>
+    <div class="ik-select-jump-menu__screen" role="status" aria-live="polite">
+      <span class="ik-select-jump-menu__where">Now at: Lobby</span>
+      <span class="ik-select-jump-menu__blurb">You are in the lobby. Nothing is wobbling yet.</span>
+    </div>
+  </div>
+</form>
+<!-- ik:end -->
+</main>
+<script src="script.js"></script>
+</body>
+</html>

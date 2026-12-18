@@ -1,0 +1,28 @@
+{
+  "id": "social/profile-card-oldsocial",
+  "name": "Profile card (old social network)",
+  "category": "social",
+  "pattern": "profile-card-oldsocial",
+  "summary": "A mid-2000s social profile block: portrait, mood, add-friend button, a details table, about me and a Top 4.",
+  "tags": ["profile", "card", "details", "friends", "about", "sidebar"],
+  "aesthetics": ["2000s", "y2k", "scene"],
+  "provenance": "common-pattern",
+  "sources": [],
+  "tokens": {
+    "--ik-font": "font of the whole card",
+    "--ik-bar": "top navigation bar colour",
+    "--ik-bar-text": "navigation text colour",
+    "--ik-page": "card background",
+    "--ik-text": "text colour",
+    "--ik-link": "link colour",
+    "--ik-box-head": "section heading band",
+    "--ik-box-bg": "details table background",
+    "--ik-box-border": "borders around boxes",
+    "--ik-button-bg": "button face"
+  },
+  "slots": ["display name", "portrait svg", "headline", "details table rows", "about me", "top friends"],
+  "js": true,
+  "motion": "none",
+  "a11y": "Details are a real table with row headers; buttons report pressed and expanded states; status messages are announced politely.",
+  "seen_on": []
+}

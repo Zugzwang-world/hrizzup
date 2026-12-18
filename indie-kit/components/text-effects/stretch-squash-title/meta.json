@@ -1,0 +1,26 @@
+{
+  "id": "text-effects/stretch-squash-title",
+  "name": "Stretch and squash title",
+  "category": "text-effects",
+  "pattern": "stretch-squash-title",
+  "summary": "A shop-banner title whose letters squash flat and stretch tall in a rolling wave, with a rubberiness slider and boing-on-poke.",
+  "tags": ["title", "stretch", "squash", "banner", "elastic", "letters"],
+  "aesthetics": ["90s", "maximalist", "handmade", "arcade"],
+  "provenance": "common-pattern",
+  "sources": [],
+  "tokens": {
+    "--ik-font": "title font",
+    "--ik-body-font": "small text font",
+    "--ik-face": "letter colour",
+    "--ik-edge": "near shadow colour",
+    "--ik-shadow": "far shadow colour",
+    "--ik-banner": "banner background",
+    "--ik-stripe": "banner border and sub-text",
+    "--ik-stretch": "how rubbery the letters are, 0 to 0.7",
+    "--ik-beat": "length of one wobble"
+  },
+  "slots": ["title text (data-ik-split)", "kicker and sub-line", "starting stretch (data-ik-stretch)"],
+  "js": true,
+  "motion": "css",
+  "a11y": "The title keeps its full text in aria-label while the split letters are hidden from screen readers; the slider and Hold still button are native controls, and reduced motion removes every wobble."
+}

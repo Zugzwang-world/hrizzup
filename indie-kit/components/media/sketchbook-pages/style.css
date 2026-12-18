@@ -1,0 +1,89 @@
+/* Demo backdrop: a wooden desk. */
+.ik-demo { margin: 0; }
+.ik-demo__stage {
+  min-height: 100vh;
+  box-sizing: border-box;
+  display: grid;
+  place-items: center;
+  padding: 14px;
+  background-color: #8a5e3b;
+  background-image: repeating-linear-gradient(90deg, rgba(60, 30, 10, 0.2) 0 2px, transparent 2px 60px), repeating-linear-gradient(0deg, rgba(255, 220, 170, 0.07) 0 1px, transparent 1px 7px);
+}
+
+/* Component */
+.ik-sketchbook-pages {
+  --ik-font: "Comic Sans MS", "Comic Neue", "Chalkboard SE", cursive;
+  --ik-paper: #f7f1e1;
+  --ik-paper-edge: #e1d6b6;
+  --ik-pencil: #3b3b3b;
+  --ik-crayon: #c0392b;
+  --ik-ring: #9aa0a8;
+  --ik-cover: #2d3b52;
+  --ik-cover-text: #f3ead2;
+  --ik-line-w: 3;
+  width: min(100%, 860px);
+  font-family: var(--ik-font);
+  color: var(--ik-pencil);
+}
+.ik-sketchbook-pages__defs { position: absolute; width: 0; height: 0; }
+.ik-sketchbook-pages__book {
+  display: grid;
+  grid-template-columns: 1fr 22px 1fr;
+  padding: 10px;
+  background: var(--ik-cover);
+  box-shadow: 6px 6px 0 rgba(0, 0, 0, 0.45);
+  border-radius: 6px;
+}
+.ik-sketchbook-pages__page {
+  position: relative;
+  min-width: 0;
+  padding: 14px 12px 22px;
+  background-color: var(--ik-paper);
+  /* paper grain from two tiny noisy gradients */
+  background-image: radial-gradient(rgba(120, 100, 60, 0.12) 0.6px, transparent 1px), radial-gradient(rgba(255, 255, 255, 0.5) 0.6px, transparent 1px);
+  background-size: 5px 5px, 7px 7px;
+  background-position: 0 0, 2px 3px;
+  border: 1px solid var(--ik-paper-edge);
+}
+.ik-sketchbook-pages__page--left { box-shadow: inset -16px 0 16px -12px rgba(60, 40, 20, 0.3); border-radius: 4px 0 0 4px; }
+.ik-sketchbook-pages__page--right { box-shadow: inset 16px 0 16px -12px rgba(60, 40, 20, 0.3); border-radius: 0 4px 4px 0; }
+.ik-sketchbook-pages__rings {
+  background: var(--ik-cover);
+  background-image: radial-gradient(circle at 50% 50%, var(--ik-ring) 0 4px, #000 5px 6px, transparent 7px);
+  background-size: 22px 34px;
+  background-repeat: repeat-y;
+  background-position: center 8px;
+}
+.ik-sketchbook-pages__spread[hidden] { display: none; }
+.ik-sketchbook-pages__note { margin: 0; font-size: clamp(12px, 2.4vw, 16px); line-height: 1.35; transform: rotate(-1.2deg); }
+.ik-sketchbook-pages__note--low { margin-top: 6px; transform: rotate(0.8deg); font-size: clamp(11px, 2vw, 14px); }
+.ik-sketchbook-pages__sketch { display: block; width: 100%; height: auto; max-height: 300px; }
+.ik-sketchbook-pages__canvas {
+  display: block;
+  width: 100%;
+  height: auto;
+  aspect-ratio: 360 / 300;
+  background: transparent;
+  cursor: crosshair;
+  touch-action: none;
+  border: 2px dashed rgba(59, 59, 59, 0.28);
+}
+.ik-sketchbook-pages__canvas:focus-visible { outline: 3px solid var(--ik-crayon); }
+.ik-sketchbook-pages__hint { position: absolute; left: 16px; bottom: 20px; margin: 0; font-size: 12px; font-style: italic; opacity: 0.8; }
+.ik-sketchbook-pages__num { position: absolute; right: 12px; bottom: 4px; font-size: 12px; }
+.ik-sketchbook-pages__bar { display: flex; flex-wrap: wrap; gap: 8px 16px; justify-content: space-between; margin-top: 12px; }
+.ik-sketchbook-pages__tools,
+.ik-sketchbook-pages__turn { display: flex; flex-wrap: wrap; gap: 6px; }
+.ik-sketchbook-pages__btn { padding: 5px 12px; font: bold 13px var(--ik-font); color: var(--ik-cover-text); background: var(--ik-cover); border: 2px solid var(--ik-cover-text); box-shadow: 2px 2px 0 rgba(0, 0, 0, 0.5); cursor: pointer; }
+.ik-sketchbook-pages__btn.is-on { background: var(--ik-crayon); }
+.ik-sketchbook-pages__btn:focus-visible { outline: 3px solid #fff; outline-offset: 2px; }
+@media (max-width: 560px) {
+  .ik-sketchbook-pages__book { grid-template-columns: 1fr; }
+  .ik-sketchbook-pages__rings { height: 20px; background-size: 34px 20px; background-repeat: repeat-x; background-position: 8px center; }
+  .ik-sketchbook-pages__page--left,
+  .ik-sketchbook-pages__page--right { border-radius: 4px; box-shadow: none; }
+  .ik-sketchbook-pages__sketch { max-height: 200px; }
+}
+@media (prefers-reduced-motion: reduce) {
+  .ik-sketchbook-pages * { transition: none; animation: none; }
+}

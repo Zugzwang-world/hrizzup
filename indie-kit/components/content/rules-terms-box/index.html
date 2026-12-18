@@ -1,0 +1,39 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Rules and terms box - indie-kit</title>
+<link rel="stylesheet" href="style.css">
+</head>
+<body class="ik-demo">
+<main class="ik-demo__stage">
+<!-- ik:start -->
+<section class="ik-rules-terms-box" aria-labelledby="ik-rules-terms-box-title">
+  <header class="ik-rules-terms-box__head">
+    <p class="ik-rules-terms-box__kicker" aria-hidden="true">&#10086; &#10086; &#10086;</p>
+    <h1 class="ik-rules-terms-box__title" id="ik-rules-terms-box-title">The Lantern Club House Rules</h1>
+    <p class="ik-rules-terms-box__sub">Please read all the way to the bottom. The gate will not open for skimmers.</p>
+  </header>
+  <div class="ik-rules-terms-box__scroll" tabindex="0" role="region" aria-label="Rules, scroll to read all">
+    <ol class="ik-rules-terms-box__list">
+      <li><details open><summary>Be kind in the guestbook</summary><p>Say hello, leave a doodle, tell us about your cat. Mean comments are removed and the sender gets a gentle letter.</p></details></li>
+      <li><details><summary>Do not take our art</summary><p>Pictures on this site are hand-drawn by members. Look all you like, but ask before borrowing, and always credit with a link.</p></details></li>
+      <li><details><summary>No spoilers for the Thursday story hour</summary><p>If you've read ahead in the serial, keep it in your pocket. Use the spoiler tag <code>[hush]</code> if you must.</p></details></li>
+      <li><details><summary>Link back, please</summary><p>If you add us to your webring, use the button on the join page. We will send a postcard in return. Not a real one. A digital one.</p></details></li>
+      <li><details><summary>Keep it gentle for everyone</summary><p>No hate, no harassment, no gore-for-fun. Quiet, strange, spooky and silly are all welcome.</p></details></li>
+      <li><details><summary>Tea is optional, snacks are encouraged</summary><p>Not enforceable online, but we believe in you.</p></details></li>
+    </ol>
+    <p class="ik-rules-terms-box__end">&mdash; the end of the scroll &mdash;</p>
+  </div>
+  <div class="ik-rules-terms-box__gate">
+    <label class="ik-rules-terms-box__agree"><input type="checkbox" class="ik-rules-terms-box__check" disabled> I have read every rule and promise to be a good neighbour</label>
+    <button type="button" class="ik-rules-terms-box__enter" disabled>Open the gate</button>
+  </div>
+  <p class="ik-rules-terms-box__msg" role="status" aria-live="polite">Scroll to the bottom to unlock the checkbox.</p>
+</section>
+<!-- ik:end -->
+</main>
+<script src="script.js"></script>
+</body>
+</html>

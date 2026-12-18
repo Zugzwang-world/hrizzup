@@ -1,0 +1,117 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Museum exhibit page - indie-kit</title>
+<link rel="stylesheet" href="style.css">
+</head>
+<body class="ik-demo">
+<main class="ik-demo__stage">
+<!-- ik:start -->
+<div class="ik-museum-exhibit-page">
+  <header class="ik-museum-exhibit-page__header">
+    <p class="ik-museum-exhibit-page__est">Est. 1998 &middot; Admission free &middot; Please do not touch the monitor</p>
+    <h1 class="ik-museum-exhibit-page__title">The Museum of Wilhelmina's Small Things</h1>
+    <nav class="ik-museum-exhibit-page__nav" aria-label="Wings">
+      <a href="#" aria-current="page">Main Hall</a>
+      <a href="#">East Wing</a>
+      <a href="#">Gift Shop</a>
+      <a href="#">Visitor Book</a>
+      <a href="#">Opening Hours</a>
+    </nav>
+  </header>
+
+  <div class="ik-museum-exhibit-page__intro">
+    <p><strong>Gallery 1: Pocket Treasures.</strong> Four objects found in coat pockets, drawers and one very confused lawnmower. Press <em>Read the placard</em> under each frame for the full story.</p>
+  </div>
+
+  <ol class="ik-museum-exhibit-page__gallery">
+    <li class="ik-museum-exhibit-page__exhibit">
+      <figure class="ik-museum-exhibit-page__frame">
+        <svg viewBox="0 0 120 90" role="img" aria-label="A brass key on a blue velvet cushion">
+          <rect width="120" height="90" fill="#27456b"/>
+          <ellipse cx="60" cy="68" rx="46" ry="12" fill="#13263f"/>
+          <circle cx="38" cy="42" r="13" fill="none" stroke="#d9a73a" stroke-width="7"/>
+          <rect x="50" y="39" width="46" height="6" fill="#d9a73a"/>
+          <rect x="80" y="45" width="5" height="11" fill="#d9a73a"/>
+          <rect x="90" y="45" width="5" height="8" fill="#d9a73a"/>
+        </svg>
+      </figure>
+      <div class="ik-museum-exhibit-page__placard">
+        <p class="ik-museum-exhibit-page__num">No. 01</p>
+        <h2 class="ik-museum-exhibit-page__name">The Key to Nothing</h2>
+        <p class="ik-museum-exhibit-page__meta">Brass, c. 1974. Found in a coat.</p>
+        <button type="button" class="ik-museum-exhibit-page__more" aria-expanded="false">Read the placard</button>
+        <p class="ik-museum-exhibit-page__long" hidden>Fits no lock in the house. Grandpa swore it opened "the good cupboard", which has never been found. Visitors are invited to guess.</p>
+      </div>
+    </li>
+
+    <li class="ik-museum-exhibit-page__exhibit">
+      <figure class="ik-museum-exhibit-page__frame">
+        <svg viewBox="0 0 120 90" role="img" aria-label="A pressed leaf on cream paper">
+          <rect width="120" height="90" fill="#efe3c0"/>
+          <path d="M60 14 C90 30 92 62 60 78 C28 62 30 30 60 14Z" fill="#b5532a"/>
+          <path d="M60 18 V80 M60 40 L74 32 M60 52 L46 44 M60 62 L75 54" stroke="#6e2c12" stroke-width="2" fill="none"/>
+        </svg>
+      </figure>
+      <div class="ik-museum-exhibit-page__placard">
+        <p class="ik-museum-exhibit-page__num">No. 02</p>
+        <h2 class="ik-museum-exhibit-page__name">Autumn, Pressed</h2>
+        <p class="ik-museum-exhibit-page__meta">Maple leaf, 1991. Dictionary-flattened.</p>
+        <button type="button" class="ik-museum-exhibit-page__more" aria-expanded="false">Read the placard</button>
+        <p class="ik-museum-exhibit-page__long" hidden>Pressed between pages 412 and 413 of a dictionary, where it marks the word "ephemeral". The curator finds this funny.</p>
+      </div>
+    </li>
+
+    <li class="ik-museum-exhibit-page__exhibit">
+      <figure class="ik-museum-exhibit-page__frame">
+        <svg viewBox="0 0 120 90" role="img" aria-label="A cassette tape with a hand-drawn label">
+          <rect width="120" height="90" fill="#2f5d50"/>
+          <rect x="18" y="22" width="84" height="52" rx="4" fill="#e9e0cc"/>
+          <rect x="26" y="28" width="68" height="20" fill="#f3d36b"/>
+          <circle cx="44" cy="62" r="7" fill="#3a2b22"/><circle cx="76" cy="62" r="7" fill="#3a2b22"/>
+          <rect x="48" y="58" width="24" height="8" fill="#c9bfa8"/>
+          <path d="M31 38 H88" stroke="#8a5a1f" stroke-width="2" stroke-dasharray="6 3"/>
+        </svg>
+      </figure>
+      <div class="ik-museum-exhibit-page__placard">
+        <p class="ik-museum-exhibit-page__num">No. 03</p>
+        <h2 class="ik-museum-exhibit-page__name">Mixtape for a Road</h2>
+        <p class="ik-museum-exhibit-page__meta">Cassette, 1996. Side B unplayable.</p>
+        <button type="button" class="ik-museum-exhibit-page__more" aria-expanded="false">Read the placard</button>
+        <p class="ik-museum-exhibit-page__long" hidden>Label reads "SONGS FOR DRIVING (NOT FAST)". Side B was recorded over with a recipe for lentil soup. Still delicious.</p>
+      </div>
+    </li>
+
+    <li class="ik-museum-exhibit-page__exhibit">
+      <figure class="ik-museum-exhibit-page__frame">
+        <svg viewBox="0 0 120 90" role="img" aria-label="A snow globe with a tiny house">
+          <rect width="120" height="90" fill="#4a2c4f"/>
+          <circle cx="60" cy="40" r="28" fill="#cfe8f5"/>
+          <rect x="48" y="40" width="24" height="16" fill="#c4542c"/>
+          <path d="M44 41 L60 26 L76 41Z" fill="#6b2d1c"/>
+          <rect x="40" y="64" width="40" height="12" fill="#2b1a2e"/>
+          <circle cx="46" cy="30" r="1.6" fill="#fff"/><circle cx="72" cy="34" r="1.6" fill="#fff"/><circle cx="64" cy="22" r="1.6" fill="#fff"/><circle cx="52" cy="50" r="1.6" fill="#fff"/>
+        </svg>
+      </figure>
+      <div class="ik-museum-exhibit-page__placard">
+        <p class="ik-museum-exhibit-page__num">No. 04</p>
+        <h2 class="ik-museum-exhibit-page__name">Weather in a Jar</h2>
+        <p class="ik-museum-exhibit-page__meta">Snow globe, 2001. Always blizzard.</p>
+        <button type="button" class="ik-museum-exhibit-page__more" aria-expanded="false">Read the placard</button>
+        <p class="ik-museum-exhibit-page__long" hidden>Won at a village fair by throwing a hoop over a goose (the goose was fine). Shake gently; it has opinions.</p>
+      </div>
+    </li>
+  </ol>
+
+  <footer class="ik-museum-exhibit-page__footer">
+    <p>Next gallery opens soon: <a href="#">Gallery 2, Things From Drawers</a> &middot; <a href="#">Donate an object</a> &middot; <a href="#">Contact the curator</a></p>
+    <p>Visitors today: 0,342 &middot; Guards on duty: 1 (a cat)</p>
+  </footer>
+</div>
+<!-- ik:end -->
+</main>
+<script src="script.js"></script>
+</body>
+</html>

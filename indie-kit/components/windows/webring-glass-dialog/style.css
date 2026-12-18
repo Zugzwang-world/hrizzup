@@ -1,0 +1,155 @@
+/* Demo backdrop: whatever is behind the desktop. */
+.ik-demo { margin: 0; }
+.ik-demo__stage {
+  min-height: 100vh;
+  display: grid;
+  place-items: center;
+  padding: 10px;
+  box-sizing: border-box;
+  background: #0b2a38;
+}
+
+.ik-webring-glass-dialog {
+  --ik-sky-a: #0e5c78;
+  --ik-sky-b: #f2a65a;
+  --ik-glass: rgba(140, 205, 235, 0.55);
+  --ik-glass-edge: rgba(255, 255, 255, 0.75);
+  --ik-frame-dark: rgba(10, 30, 45, 0.85);
+  --ik-title-ink: #0a1b27;
+  --ik-lead: #1c4a8c;
+  --ik-client: #ffffff;
+  --ik-foot: #f0f0f0;
+  --ik-glow: #4aa8e8;
+  --ik-hue: 200;
+  --ik-font: "Segoe UI", Tahoma, Geneva, Verdana, sans-serif;
+  position: relative;
+  width: min(100%, 900px);
+  aspect-ratio: 3 / 2;
+  overflow: hidden;
+  box-sizing: border-box;
+  border: 2px solid #031018;
+  background:
+    radial-gradient(ellipse 60% 50% at 20% 85%, rgba(255, 220, 160, 0.55), transparent 70%),
+    radial-gradient(ellipse 50% 60% at 85% 10%, rgba(120, 230, 220, 0.5), transparent 70%),
+    linear-gradient(160deg, var(--ik-sky-a), #0b3a5a 55%, var(--ik-sky-b));
+  font-family: var(--ik-font);
+  font-size: 14px;
+  color: #1a1a1a;
+}
+.ik-webring-glass-dialog *, .ik-webring-glass-dialog *::before, .ik-webring-glass-dialog *::after { box-sizing: border-box; }
+.ik-webring-glass-dialog__bokeh {
+  position: absolute; inset: 0; pointer-events: none;
+  background:
+    radial-gradient(circle at 12% 20%, rgba(255, 255, 255, 0.18) 0 38px, transparent 40px),
+    radial-gradient(circle at 70% 78%, rgba(255, 255, 255, 0.14) 0 60px, transparent 62px),
+    radial-gradient(circle at 90% 40%, rgba(255, 255, 255, 0.12) 0 28px, transparent 30px),
+    radial-gradient(circle at 40% 92%, rgba(255, 255, 255, 0.12) 0 22px, transparent 24px);
+}
+
+/* The page behind the dialog */
+.ik-webring-glass-dialog__browser {
+  position: absolute; left: 4%; top: 5%; width: 62%; bottom: 14%;
+  display: flex; flex-direction: column;
+  background: #e9eef2; border: 1px solid #0a2230;
+  box-shadow: 0 6px 20px rgba(0, 0, 0, 0.5);
+}
+.ik-webring-glass-dialog__bhead { display: flex; align-items: center; gap: 10px; padding: 6px 8px; background: linear-gradient(#f7fafc, #c8d3dc); border-bottom: 1px solid #8a9aa6; }
+.ik-webring-glass-dialog__dots { width: 40px; height: 10px; background: radial-gradient(circle, #e0575a 4px, transparent 5px) 0 0 / 14px 10px, radial-gradient(circle, #f0b43a 4px, transparent 5px) 0 0 / 14px 10px; background-repeat: no-repeat; background-position: 0 0, 14px 0; }
+.ik-webring-glass-dialog__addr { flex: 1; min-width: 0; padding: 2px 8px; font-size: 12px; background: #fff; border: 1px solid #8a9aa6; border-radius: 3px; white-space: nowrap; overflow: hidden; text-overflow: ellipsis; }
+.ik-webring-glass-dialog__page { flex: 1; padding: 14px 18px; overflow: hidden; background: hsl(var(--ik-hue) 60% 94%); }
+.ik-webring-glass-dialog__site { margin: 0; font: bold clamp(22px, 4vw, 34px) Georgia, serif; color: hsl(var(--ik-hue) 55% 28%); }
+.ik-webring-glass-dialog__tag { margin: 2px 0 10px; font-style: italic; color: hsl(var(--ik-hue) 30% 32%); }
+.ik-webring-glass-dialog__art { display: flex; gap: 8px; height: clamp(60px, 14vw, 110px); margin-bottom: 10px; }
+.ik-webring-glass-dialog__art i { flex: 1; border: 2px solid hsl(var(--ik-hue) 50% 26%); }
+.ik-webring-glass-dialog__art i:nth-child(1) { background: linear-gradient(hsl(var(--ik-hue) 70% 62%), hsl(calc(var(--ik-hue) + 40) 80% 78%)); }
+.ik-webring-glass-dialog__art i:nth-child(2) { background: repeating-linear-gradient(45deg, hsl(var(--ik-hue) 65% 55%) 0 8px, hsl(var(--ik-hue) 65% 72%) 8px 16px); }
+.ik-webring-glass-dialog__art i:nth-child(3) { background: radial-gradient(circle at 50% 60%, hsl(calc(var(--ik-hue) + 150) 90% 70%) 0 26%, transparent 28%), hsl(var(--ik-hue) 55% 35%); }
+.ik-webring-glass-dialog__blurb { margin: 0 0 10px; max-width: 34em; line-height: 1.45; }
+.ik-webring-glass-dialog__member { margin: 0; font-size: 12px; opacity: 0.8; }
+.ik-webring-glass-dialog__page { transition: background-color 0.25s; }
+
+/* The glass dialog */
+.ik-webring-glass-dialog__dialog {
+  position: absolute; left: 44%; top: 30%;
+  width: min(54%, 470px);
+  translate: var(--ik-dx, 0px) var(--ik-dy, 0px);
+  background: var(--ik-glass);
+  -webkit-backdrop-filter: blur(6px) saturate(1.4);
+  backdrop-filter: blur(6px) saturate(1.4);
+  border: 1px solid var(--ik-frame-dark);
+  border-radius: 8px;
+  box-shadow: inset 0 0 0 1px var(--ik-glass-edge), 0 10px 30px rgba(0, 0, 0, 0.55);
+  padding: 0 7px 7px;
+  outline: 0;
+}
+.ik-webring-glass-dialog__dialog::before {
+  content: ""; position: absolute; left: 0; right: 0; top: 0; height: 42px; border-radius: 8px 8px 0 0; pointer-events: none;
+  background: linear-gradient(110deg, rgba(255, 255, 255, 0.5) 0 38%, transparent 38% 52%, rgba(255, 255, 255, 0.25) 52% 70%, transparent 70%);
+}
+.ik-webring-glass-dialog__dialog[hidden] { display: none; }
+.ik-webring-glass-dialog__titlebar { position: relative; display: flex; align-items: center; gap: 6px; height: 30px; padding-left: 2px; cursor: move; touch-action: none; user-select: none; -webkit-user-select: none; }
+.ik-webring-glass-dialog__mini { width: 16px; height: 16px; background: rgba(0, 40, 70, 0.55); border-radius: 3px; }
+.ik-webring-glass-dialog__ttl { flex: 1; font-size: 13px; color: var(--ik-title-ink); text-shadow: 0 0 6px #fff, 0 0 10px #fff, 0 0 2px #fff; }
+.ik-webring-glass-dialog__close {
+  position: relative; width: 44px; height: 20px; margin: -8px -2px 0 0; padding: 0; cursor: pointer;
+  color: #fff; font: bold 12px var(--ik-font);
+  background: linear-gradient(#e9a49a 0 48%, #c4331f 50%, #e0573f);
+  border: 1px solid #5a0f06; border-radius: 0 0 5px 5px;
+  box-shadow: inset 0 0 0 1px rgba(255, 255, 255, 0.5);
+  text-shadow: 0 0 3px #000;
+}
+.ik-webring-glass-dialog__close:hover { filter: brightness(1.15) saturate(1.2); }
+.ik-webring-glass-dialog__close:focus-visible, .ik-webring-glass-dialog__btn:focus-visible, .ik-webring-glass-dialog__task:focus-visible { outline: 2px dotted #000; outline-offset: -4px; }
+.ik-webring-glass-dialog__client { position: relative; background: var(--ik-client); border: 1px solid var(--ik-frame-dark); }
+.ik-webring-glass-dialog__body { display: flex; gap: 16px; padding: 18px 18px 22px; }
+.ik-webring-glass-dialog__icon { flex: 0 0 56px; width: 56px; height: 56px; }
+.ik-webring-glass-dialog__text { min-width: 0; }
+.ik-webring-glass-dialog__lead { margin: 0 0 10px; font-size: 17px; color: var(--ik-lead); }
+.ik-webring-glass-dialog__sub { margin: 0 0 12px; line-height: 1.4; }
+.ik-webring-glass-dialog__help { margin: 0; font-size: 13px; }
+.ik-webring-glass-dialog__help a { color: #0b5cad; }
+.ik-webring-glass-dialog__foot { display: flex; flex-wrap: wrap; justify-content: flex-end; gap: 8px; padding: 12px 14px; background: var(--ik-foot); border-top: 1px solid #dfdfdf; }
+.ik-webring-glass-dialog__btn {
+  min-width: 82px; padding: 4px 12px; cursor: pointer;
+  font: 13px var(--ik-font); color: #111;
+  background: linear-gradient(#f6f6f6 0 48%, #e0e0e0 50%, #cdcdcd);
+  border: 1px solid #707070; border-radius: 3px;
+  box-shadow: inset 0 0 0 1px rgba(255, 255, 255, 0.9);
+}
+.ik-webring-glass-dialog__btn:hover { background: linear-gradient(#eaf6fd 0 48%, #d9f0fc 50%, #bee6fd); border-color: #3c7fb1; }
+.ik-webring-glass-dialog__btn:active { background: linear-gradient(#e5f4fc 0 48%, #c4e5f6 50%, #98d1ef); border-color: #2c628b; }
+.ik-webring-glass-dialog__btn--default { border-color: #3c7fb1; box-shadow: inset 0 0 0 1px rgba(255, 255, 255, 0.9), inset 0 0 6px 1px var(--ik-glow), 0 0 4px var(--ik-glow); }
+
+.ik-webring-glass-dialog__taskbar {
+  position: absolute; left: 0; right: 0; bottom: 0; height: 12%; min-height: 38px;
+  display: flex; align-items: center; gap: 10px; padding: 0 10px 0 6px;
+  background: linear-gradient(rgba(190, 225, 245, 0.55), rgba(40, 90, 130, 0.75) 50%, rgba(15, 50, 85, 0.85));
+  border-top: 1px solid rgba(255, 255, 255, 0.7);
+  -webkit-backdrop-filter: blur(6px); backdrop-filter: blur(6px);
+}
+.ik-webring-glass-dialog__orb {
+  width: 34px; height: 34px; border-radius: 50%;
+  background: radial-gradient(circle at 40% 30%, #fff 0 8%, #8fe0a8 20%, #1d8a54 70%, #0a4a2a);
+  border: 2px solid rgba(255, 255, 255, 0.8); box-shadow: 0 0 8px #3be08a;
+}
+.ik-webring-glass-dialog__task {
+  height: 30px; padding: 0 14px; cursor: pointer; color: #fff; font: 13px var(--ik-font);
+  background: linear-gradient(rgba(255, 255, 255, 0.35), rgba(255, 255, 255, 0.08) 50%, rgba(255, 255, 255, 0.2));
+  border: 1px solid rgba(255, 255, 255, 0.7); border-radius: 3px;
+  text-shadow: 0 0 3px #000;
+}
+.ik-webring-glass-dialog__task[aria-pressed="false"] { background: rgba(255, 255, 255, 0.08); border-color: rgba(255, 255, 255, 0.35); }
+.ik-webring-glass-dialog__clock { margin-left: auto; color: #fff; font-size: 12px; text-shadow: 0 0 3px #000; }
+.ik-webring-glass-dialog__status { position: absolute; width: 1px; height: 1px; overflow: hidden; clip-path: inset(50%); margin: 0; }
+
+@media (max-width: 600px) {
+  .ik-webring-glass-dialog { aspect-ratio: auto; min-height: 560px; }
+  .ik-webring-glass-dialog__browser { left: 3%; right: 3%; width: auto; top: 3%; bottom: auto; height: 250px; }
+  .ik-webring-glass-dialog__dialog { left: 3%; width: 94%; top: 250px; }
+  .ik-webring-glass-dialog__body { padding: 12px; gap: 10px; }
+  .ik-webring-glass-dialog__lead { font-size: 15px; }
+  .ik-webring-glass-dialog__btn { min-width: 0; flex: 1 1 70px; }
+}
+@media (prefers-reduced-motion: reduce) {
+  .ik-webring-glass-dialog__page { transition: none; }
+}

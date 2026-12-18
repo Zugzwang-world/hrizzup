@@ -1,0 +1,45 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Rotary volume knob - indie-kit</title>
+<link rel="stylesheet" href="style.css">
+</head>
+<body class="ik-demo">
+<main class="ik-demo__stage">
+<!-- ik:start -->
+<section class="ik-volume-knob-rotary" aria-label="Amplifier">
+  <header class="ik-volume-knob-rotary__head">
+    <h1 class="ik-volume-knob-rotary__brand">HALCYON <small>integrated tube amplifier &middot; model 40</small></h1>
+    <button type="button" class="ik-volume-knob-rotary__power" aria-pressed="false">
+      <span class="ik-volume-knob-rotary__lamp" aria-hidden="true"></span> POWER
+    </button>
+  </header>
+  <div class="ik-volume-knob-rotary__deck">
+    <div class="ik-volume-knob-rotary__unit">
+      <div class="ik-volume-knob-rotary__dial">
+        <div class="ik-volume-knob-rotary__ticks" aria-hidden="true"></div>
+        <div class="ik-volume-knob-rotary__knob" role="slider" tabindex="0" aria-label="Volume" aria-valuemin="0" aria-valuemax="10" aria-valuenow="4" aria-valuetext="4 out of 10" data-name="volume" data-value="4"><span class="ik-volume-knob-rotary__cap"><i></i></span></div>
+      </div>
+      <p class="ik-volume-knob-rotary__label">VOLUME <output class="ik-volume-knob-rotary__out" data-for="volume">4.0</output></p>
+    </div>
+    <div class="ik-volume-knob-rotary__meter" aria-hidden="true">
+      <span class="ik-volume-knob-rotary__needle"></span>
+      <span class="ik-volume-knob-rotary__scale">0 &middot; 3 &middot; 6 &middot; 9</span>
+    </div>
+    <div class="ik-volume-knob-rotary__unit ik-volume-knob-rotary__unit--small">
+      <div class="ik-volume-knob-rotary__dial">
+        <div class="ik-volume-knob-rotary__ticks" aria-hidden="true"></div>
+        <div class="ik-volume-knob-rotary__knob" role="slider" tabindex="0" aria-label="Tone" aria-valuemin="0" aria-valuemax="10" aria-valuenow="7" aria-valuetext="7 out of 10" data-name="tone" data-value="7"><span class="ik-volume-knob-rotary__cap"><i></i></span></div>
+      </div>
+      <p class="ik-volume-knob-rotary__label">TONE <output class="ik-volume-knob-rotary__out" data-for="tone">7.0</output></p>
+    </div>
+  </div>
+  <p class="ik-volume-knob-rotary__hint">drag around the knob, scroll over it, or use the arrow keys</p>
+</section>
+<!-- ik:end -->
+</main>
+<script src="script.js"></script>
+</body>
+</html>

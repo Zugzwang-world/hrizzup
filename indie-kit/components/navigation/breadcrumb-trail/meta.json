@@ -1,0 +1,29 @@
+{
+  "id": "navigation/breadcrumb-trail",
+  "name": "Breadcrumb trail",
+  "category": "navigation",
+  "pattern": "breadcrumb-trail",
+  "summary": "A \"you are here\" trail of arrow-shaped crumbs that grows and shrinks as you walk a small site map.",
+  "tags": ["breadcrumb", "trail", "navigation", "location", "path"],
+  "aesthetics": ["vaporwave", "dreamcore", "terminal"],
+  "provenance": "common-pattern",
+  "sources": [],
+  "tokens": {
+    "--ik-font": "font",
+    "--ik-crumb-bg": "crumb background",
+    "--ik-crumb-text": "crumb text colour",
+    "--ik-crumb-hover": "crumb hover background",
+    "--ik-here-bg": "current crumb background",
+    "--ik-here-text": "current crumb text colour",
+    "--ik-room-bg": "demo room background",
+    "--ik-room-text": "demo room text colour",
+    "--ik-door": "doorway button colour",
+    "--ik-edge": "room border colour",
+    "--ik-focus": "focus ring colour"
+  },
+  "slots": ["crumb labels", "site map (SITE in script.js)", "starting path (data-ik-start)"],
+  "js": true,
+  "motion": "css",
+  "a11y": "Labelled nav with an ordered list, aria-current on the last crumb, a polite live region and visible focus; reduced motion skips the fade.",
+  "seen_on": []
+}

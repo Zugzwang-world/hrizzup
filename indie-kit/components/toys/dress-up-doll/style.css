@@ -1,0 +1,133 @@
+/* Demo backdrop: a girly bedroom wall with stripes and a baseboard. */
+.ik-demo { margin: 0; }
+.ik-demo__stage {
+  min-height: 100vh;
+  display: grid;
+  place-items: center;
+  padding: 12px;
+  box-sizing: border-box;
+  background-color: #ffe0ee;
+  background-image: repeating-linear-gradient(90deg, rgba(255, 255, 255, 0.7) 0 14px, transparent 14px 40px), linear-gradient(transparent 90%, #d9a0c0 90%);
+}
+
+.ik-dress-up-doll {
+  --ik-font: "Comic Sans MS", "Comic Neue", "Chalkboard SE", cursive;
+  --ik-paper: #fffaf0;
+  --ik-ink: #5a3560;
+  --ik-skin: #f3c9a3;
+  --ik-skin-dark: #d9a47a;
+  --ik-hair-c: #6b3b1f;
+  --ik-top-c: #ff7aa8;
+  --ik-bottom-c: #5a8fe0;
+  --ik-shoes-c: #8a4fd3;
+  --ik-extra-c: #ffcf3a;
+  --ik-accent: #ff5c95;
+  font-family: var(--ik-font);
+  width: min(100%, 780px);
+  box-sizing: border-box;
+  display: flex;
+  flex-wrap: wrap;
+  gap: 16px;
+  padding: 14px;
+  background: var(--ik-paper);
+  border: 3px solid var(--ik-ink);
+  border-radius: 10px;
+  box-shadow: 6px 6px 0 rgba(90, 53, 96, 0.35);
+  color: var(--ik-ink);
+}
+.ik-dress-up-doll__stage-box {
+  flex: 1 1 240px;
+  max-width: 300px;
+  margin: 0 auto;
+  padding: 8px;
+  background: linear-gradient(#cfeaff 0 70%, #ffd5e6 70%);
+  border: 3px dashed var(--ik-ink);
+  border-radius: 8px;
+  text-align: center;
+}
+.ik-dress-up-doll__name { margin: 0 0 4px; font-size: 20px; font-weight: bold; }
+.ik-dress-up-doll__doll { position: relative; width: min(100%, 240px); aspect-ratio: 3 / 5; margin: 0 auto; }
+.ik-dress-up-doll__l { position: absolute; }
+.ik-dress-up-doll__l[hidden] { display: none; }
+.ik-dress-up-doll__l--shadow { left: 20%; width: 60%; top: 94%; height: 4%; border-radius: 50%; background: rgba(90, 53, 96, 0.25); }
+.ik-dress-up-doll__l--head { left: 30%; top: 6%; width: 40%; height: 24%; border-radius: 50%; background: var(--ik-skin); border-bottom: 3px solid var(--ik-skin-dark); box-sizing: border-box; }
+.ik-dress-up-doll__l--face { left: 30%; top: 6%; width: 40%; height: 24%; background:
+  radial-gradient(circle at 30% 54%, #3a2220 0 7%, transparent 8%),
+  radial-gradient(circle at 70% 54%, #3a2220 0 7%, transparent 8%),
+  radial-gradient(circle at 20% 70%, rgba(255, 110, 140, 0.55) 0 9%, transparent 10%),
+  radial-gradient(circle at 80% 70%, rgba(255, 110, 140, 0.55) 0 9%, transparent 10%),
+  radial-gradient(ellipse 14% 6% at 50% 74%, #c4455a 0 100%, transparent 100%); }
+.ik-dress-up-doll__l--neck { left: 45%; top: 28%; width: 10%; height: 5%; background: var(--ik-skin-dark); }
+.ik-dress-up-doll__l--torso { left: 33%; top: 31%; width: 34%; height: 25%; background: var(--ik-skin); border-radius: 6px; }
+.ik-dress-up-doll__l--arms { left: 22%; top: 32%; width: 56%; height: 26%;
+  background: linear-gradient(90deg, var(--ik-skin) 0 17%, transparent 17% 83%, var(--ik-skin) 83%); border-radius: 12px; }
+.ik-dress-up-doll__l--legs { left: 37%; top: 54%; width: 26%; height: 36%;
+  background: linear-gradient(90deg, var(--ik-skin) 0 42%, transparent 42% 58%, var(--ik-skin) 58%); }
+
+/* hair */
+.ik-dress-up-doll__l--hair-back { left: 24%; top: 4%; width: 52%; height: 34%; border-radius: 45% 45% 18% 18%; background: var(--ik-hair-c); }
+.ik-dress-up-doll__l--hair-bob { left: 26%; top: 3%; width: 48%; height: 15%; border-radius: 50% 50% 8% 8% / 80% 80% 20% 20%; background: var(--ik-hair-c); box-shadow: inset 0 -4px 0 rgba(0, 0, 0, 0.12); }
+.ik-dress-up-doll__l--hair-pigtails { left: 28%; top: 3%; width: 44%; height: 14%; border-radius: 50% 50% 10% 10% / 90% 90% 20% 20%; background: var(--ik-hair-c); }
+.ik-dress-up-doll__l--hair-back-pig { left: 12%; top: 16%; width: 18%; height: 22%; border-radius: 50%; background: var(--ik-hair-c); }
+.ik-dress-up-doll__l--hair-back-pig2 { left: 70%; top: 16%; width: 18%; height: 22%; border-radius: 50%; background: var(--ik-hair-c); }
+.ik-dress-up-doll__l--hair-spiky { left: 28%; top: 0; width: 44%; height: 18%; background: var(--ik-hair-c);
+  clip-path: polygon(0 100%, 4% 40%, 14% 70%, 24% 6%, 36% 62%, 50% 0, 62% 62%, 76% 6%, 86% 70%, 96% 40%, 100% 100%, 85% 60%, 50% 42%, 15% 60%); }
+
+/* tops */
+.ik-dress-up-doll__l--top-tee { left: 31%; top: 31%; width: 38%; height: 18%; background: var(--ik-top-c);
+  clip-path: polygon(0 12%, 18% 0, 82% 0, 100% 12%, 100% 46%, 86% 46%, 86% 100%, 14% 100%, 14% 46%, 0 46%);
+  background-image: radial-gradient(circle at 50% 55%, rgba(255, 255, 255, 0.55) 0 14%, transparent 15%); }
+.ik-dress-up-doll__l--top-hoodie { left: 20%; top: 29%; width: 60%; height: 28%; background: var(--ik-top-c);
+  clip-path: polygon(30% 0, 70% 0, 82% 8%, 100% 20%, 100% 90%, 86% 90%, 86% 100%, 70% 100%, 70% 92%, 30% 92%, 30% 100%, 14% 100%, 14% 90%, 0 90%, 0 20%, 18% 8%);
+  box-shadow: inset 0 -10px 0 rgba(0, 0, 0, 0.1); }
+.ik-dress-up-doll__l--top-dress { left: 28%; top: 31%; width: 44%; height: 38%; background: var(--ik-top-c);
+  clip-path: polygon(24% 0, 76% 0, 76% 38%, 100% 100%, 0 100%, 24% 38%);
+  background-image: repeating-linear-gradient(90deg, rgba(255, 255, 255, 0.22) 0 6px, transparent 6px 14px); }
+
+/* bottoms */
+.ik-dress-up-doll__l--bottom-skirt { left: 28%; top: 50%; width: 44%; height: 17%; background: var(--ik-bottom-c); clip-path: polygon(24% 0, 76% 0, 100% 100%, 0 100%); background-image: repeating-linear-gradient(90deg, rgba(0, 0, 0, 0.1) 0 4px, transparent 4px 12px); }
+.ik-dress-up-doll__l--bottom-jeans { left: 35%; top: 50%; width: 30%; height: 40%; background: linear-gradient(90deg, var(--ik-bottom-c) 0 46%, transparent 46% 54%, var(--ik-bottom-c) 54%); clip-path: polygon(0 0, 100% 0, 100% 100%, 56% 100%, 50% 18%, 44% 100%, 0 100%); }
+.ik-dress-up-doll__l--bottom-shorts { left: 35%; top: 50%; width: 30%; height: 15%; background: var(--ik-bottom-c); clip-path: polygon(0 0, 100% 0, 100% 100%, 54% 100%, 50% 40%, 46% 100%, 0 100%); }
+
+/* shoes */
+.ik-dress-up-doll__l--shoes-boots { left: 33%; top: 83%; width: 34%; height: 11%; background: linear-gradient(90deg, var(--ik-shoes-c) 0 43%, transparent 43% 57%, var(--ik-shoes-c) 57%); border-radius: 3px 3px 10px 10px; }
+.ik-dress-up-doll__l--shoes-sneakers { left: 31%; top: 88%; width: 38%; height: 6%; background: linear-gradient(90deg, var(--ik-shoes-c) 0 44%, transparent 44% 56%, var(--ik-shoes-c) 56%); border-radius: 8px 8px 4px 4px; border-bottom: 3px solid #fff; box-sizing: border-box; }
+.ik-dress-up-doll__l--shoes-sandals { left: 33%; top: 90%; width: 34%; height: 4%; background: linear-gradient(90deg, var(--ik-shoes-c) 0 40%, transparent 40% 60%, var(--ik-shoes-c) 60%); border-radius: 2px; }
+
+/* extras */
+.ik-dress-up-doll__l--extra-glasses { left: 31%; top: 16%; width: 38%; height: 8%; background:
+  radial-gradient(circle at 25% 50%, transparent 0 32%, var(--ik-extra-c) 34% 46%, transparent 48%),
+  radial-gradient(circle at 75% 50%, transparent 0 32%, var(--ik-extra-c) 34% 46%, transparent 48%),
+  linear-gradient(var(--ik-extra-c), var(--ik-extra-c)) 50% 50% / 14% 6% no-repeat; }
+.ik-dress-up-doll__l--extra-crown { left: 33%; top: -1%; width: 34%; height: 10%; background: var(--ik-extra-c); clip-path: polygon(0 100%, 0 20%, 25% 60%, 50% 0, 75% 60%, 100% 20%, 100% 100%); }
+.ik-dress-up-doll__l--extra-scarf { left: 34%; top: 28%; width: 32%; height: 6%; background: var(--ik-extra-c); border-radius: 6px; background-image: repeating-linear-gradient(90deg, rgba(255, 255, 255, 0.35) 0 5px, transparent 5px 10px); }
+.ik-dress-up-doll__l--extra-scarf::after { content: ""; position: absolute; right: 6%; top: 60%; width: 20%; height: 200%; background: inherit; border-radius: 0 0 4px 4px; }
+
+/* panel */
+.ik-dress-up-doll__panel { flex: 1 1 280px; display: flex; flex-direction: column; gap: 8px; }
+.ik-dress-up-doll__group { padding: 6px 8px; background: #fff0f6; border: 2px solid var(--ik-ink); border-radius: 8px; }
+.ik-dress-up-doll__label { margin: 0 0 4px; font-size: 13px; font-weight: bold; text-transform: uppercase; letter-spacing: 0.1em; }
+.ik-dress-up-doll__opts { display: flex; flex-wrap: wrap; gap: 5px; }
+.ik-dress-up-doll__opts button {
+  font: bold 13px var(--ik-font);
+  padding: 3px 9px;
+  color: var(--ik-ink);
+  background: #fff;
+  border: 2px solid var(--ik-ink);
+  border-radius: 12px;
+  cursor: pointer;
+}
+.ik-dress-up-doll__opts button[aria-pressed="true"] { color: #fff; background: var(--ik-accent); }
+.ik-dress-up-doll__swatches { display: flex; flex-wrap: wrap; gap: 6px; margin-top: 6px; }
+.ik-dress-up-doll__swatch {
+  width: 24px;
+  height: 24px;
+  padding: 0;
+  border: 2px solid var(--ik-ink);
+  border-radius: 50%;
+  cursor: pointer;
+}
+.ik-dress-up-doll__swatch[aria-pressed="true"] { box-shadow: 0 0 0 3px #fff, 0 0 0 5px var(--ik-ink); }
+.ik-dress-up-doll button:focus-visible { outline: 3px solid var(--ik-accent); outline-offset: 2px; }
+.ik-dress-up-doll__actions { display: flex; gap: 8px; }
+.ik-dress-up-doll__act { flex: 1; font: bold 15px var(--ik-font); padding: 8px; color: #fff; background: var(--ik-ink); border: 2px solid var(--ik-ink); border-radius: 8px; cursor: pointer; }

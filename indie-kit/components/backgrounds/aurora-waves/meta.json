@@ -1,0 +1,28 @@
+{
+  "id": "backgrounds/aurora-waves",
+  "name": "Aurora waves",
+  "category": "backgrounds",
+  "pattern": "aurora-waves",
+  "summary": "Northern-lights ribbons that sway over a starry sky and a snowy pine line, drawn on a canvas that pauses when hidden.",
+  "tags": ["aurora", "canvas", "night", "sky", "ribbons", "animated"],
+  "aesthetics": ["nature", "dreamcore", "space"],
+  "provenance": "common-pattern",
+  "sources": [],
+  "tokens": {
+    "--ik-sky-top": "top of the night sky",
+    "--ik-sky-mid": "middle of the sky",
+    "--ik-sky-low": "horizon colour",
+    "--ik-ribbon-1": "first aurora ribbon",
+    "--ik-ribbon-2": "second ribbon",
+    "--ik-ribbon-3": "third ribbon",
+    "--ik-land": "tree and cabin silhouette",
+    "--ik-snow": "snowy ground",
+    "--ik-card": "card background",
+    "--ik-text": "card text",
+    "--ik-glow": "cabin window light"
+  },
+  "slots": ["kicker", "headline", "paragraph", "links", "data-ik-ribbons (1 to 5)", "data-ik-speed"],
+  "js": true,
+  "motion": "js",
+  "a11y": "Canvas is aria-hidden and decorative; the card is light text on a dark panel; the loop stops when the tab is hidden or off screen, and reduced motion draws one still frame."
+}

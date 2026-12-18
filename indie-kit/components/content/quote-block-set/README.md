@@ -1,0 +1,37 @@
+# Quote block set
+Four pull-quote styles in one family: dotted lace, green terminal, taped typewriter slip and chalkboard.
+
+## What it is
+A quote with attribution, in four skins. The base class holds the layout; each modifier only swaps tokens and a few decorations.
+
+## Seen on
+Common indie-web pattern; no single source.
+
+## Anatomy
+- `.ik-quote-block-set` - the figure and token holder
+- `--lace`, `--terminal`, `--slip`, `--chalk` - variants
+- `__text` - the blockquote with its paragraph
+- `__cite` - the figcaption
+
+## Customise
+| Token | Controls |
+|---|---|
+| `--ik-font` | quote font |
+| `--ik-bg`, `--ik-text` | background and text |
+| `--ik-cite` | attribution colour |
+| `--ik-border`, `--ik-accent` | frame and big quote mark |
+| `--ik-mark` | the corner mark character |
+| `--ik-size` | quote size |
+
+Slots: quote text, attribution, and which variant class you use.
+
+## Behaviour
+Static. The terminal variant has a blinking cursor in CSS, stopped under reduced motion.
+
+## Accessibility
+Semantic figure / blockquote / figcaption. All four skins keep at least 4.5:1 contrast.
+
+## Remix ideas
+- A pixel-art speech bubble variant for game fans.
+- A cinema subtitle bar variant, white on black.
+- A rotating carousel that swaps one quote every 8 seconds.

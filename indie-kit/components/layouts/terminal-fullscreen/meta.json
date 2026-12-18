@@ -1,0 +1,27 @@
+{
+  "id": "layouts/terminal-fullscreen",
+  "name": "Terminal fullscreen",
+  "category": "layouts",
+  "pattern": "terminal-fullscreen",
+  "summary": "The whole page as a glowing terminal session: typed commands and buttons print each section into a scrolling log.",
+  "tags": ["terminal", "command", "fullscreen", "crt", "navigation", "console"],
+  "aesthetics": ["terminal", "cyber"],
+  "provenance": "common-pattern",
+  "sources": [],
+  "tokens": {
+    "--ik-font": "terminal font",
+    "--ik-bg": "screen background",
+    "--ik-fg": "main text colour",
+    "--ik-dim": "muted text and borders",
+    "--ik-bold": "bright text colour",
+    "--ik-bar-bg": "status bar background",
+    "--ik-bar-fg": "status bar text",
+    "--ik-glow": "text glow shadow",
+    "--ik-cursor-rate": "screen flicker speed"
+  },
+  "slots": ["status bar text", "logo", "prompt name", "command output templates", "command buttons"],
+  "js": true,
+  "motion": "js",
+  "a11y": "The log is a polite live region and focusable, commands work by typing or buttons, the input is labelled, and reduced motion skips typing and flicker.",
+  "seen_on": []
+}

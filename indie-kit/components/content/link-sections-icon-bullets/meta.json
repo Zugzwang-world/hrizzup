@@ -1,0 +1,49 @@
+{
+  "id": "content/link-sections-icon-bullets",
+  "name": "Link sections with icon bullets",
+  "category": "content",
+  "pattern": "link-directory-categorized",
+  "summary": "A site directory split into capitalised sections, each link an indented elbow-arrow row with a tiny thumbnail and a one-line note, plus a live filter.",
+  "tags": [
+    "links",
+    "directory",
+    "sitemap",
+    "sections",
+    "thumbnails",
+    "navigation"
+  ],
+  "aesthetics": [
+    "nature",
+    "handmade",
+    "web1"
+  ],
+  "provenance": "observed",
+  "sources": [
+    {
+      "site": "webforests.neocities.org",
+      "url": "https://webforests.neocities.org/home",
+      "note": "A home page with sections INFO, ART, HOBBIES, FOR YOU and MY OTHER SITES, each a list with small indent-icon bullets and thumbnails."
+    }
+  ],
+  "tokens": {
+    "--ik-bg": "panel background",
+    "--ik-ink": "link text",
+    "--ik-sub": "description text",
+    "--ik-head": "section heading and bullet colour",
+    "--ik-line": "borders and rules",
+    "--ik-hover": "row hover fill",
+    "--ik-focus": "focus ring",
+    "--ik-thumb-w": "thumbnail width",
+    "--ik-font": "body font",
+    "--ik-head-font": "heading font"
+  },
+  "slots": [
+    "site title",
+    "section headings",
+    "link name and one-line description",
+    "thumbnail variant class"
+  ],
+  "js": true,
+  "motion": "none",
+  "a11y": "The root is a labelled navigation landmark, each section is headed, thumbnails are hidden decoration, the filter result count is a polite live region, and every link has a visible focus ring."
+}

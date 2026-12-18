@@ -1,0 +1,29 @@
+{
+  "id": "decorations/photo-frames-set",
+  "name": "Photo frames set",
+  "category": "decorations",
+  "pattern": "photo-frames-set",
+  "summary": "Three CSS photo frames to wrap any picture: a gilded ornate frame, a tilted instant-photo print and a pixel-art window.",
+  "tags": ["frame", "photo", "polaroid", "gold", "pixel", "gallery"],
+  "aesthetics": ["handmade", "pixel", "cottagecore", "minimal"],
+  "provenance": "common-pattern",
+  "sources": [],
+  "tokens": {
+    "--ik-frame-w": "width of one frame",
+    "--ik-gold-light": "gilding highlight",
+    "--ik-gold": "gilding mid tone",
+    "--ik-gold-dark": "gilding shadow",
+    "--ik-mat": "mat board colour in the ornate frame",
+    "--ik-polaroid": "instant-print paper",
+    "--ik-pixel-dark": "pixel frame fill",
+    "--ik-pixel-light": "pixel frame trim",
+    "--ik-ink": "handwritten caption colour",
+    "--ik-font": "caption font",
+    "--ik-sway-time": "speed of the hover straighten"
+  },
+  "slots": ["photo (any element or img inside __photo)", "caption text", "frame style modifier"],
+  "js": false,
+  "motion": "css",
+  "a11y": "Each frame is a focusable figure with a caption; the pictures are role=img with a description; reduced motion removes the straighten transition.",
+  "seen_on": []
+}

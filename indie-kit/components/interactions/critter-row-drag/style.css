@@ -1,0 +1,118 @@
+/* Demo backdrop: a green gingham tablecloth. */
+.ik-demo { margin: 0; }
+.ik-demo__stage {
+  min-height: 100vh;
+  display: grid;
+  place-items: center;
+  padding: 14px;
+  box-sizing: border-box;
+  background-color: #cfe8c8;
+  background-image:
+    linear-gradient(90deg, rgba(60, 140, 80, 0.28) 50%, transparent 50%),
+    linear-gradient(rgba(60, 140, 80, 0.28) 50%, transparent 50%);
+  background-size: 32px 32px;
+}
+
+.ik-critter-row-drag {
+  --ik-paper: #fffaf0;
+  --ik-sky: #bfe3ff;
+  --ik-ink: #3a2a1c;
+  --ik-accent: #e0457b;
+  --ik-sticker: #ffffff;
+  --ik-size: clamp(54px, 9.5vw, 92px);
+  --ik-font: "Trebuchet MS", sans-serif;
+  --ik-hand: "Comic Sans MS", "Comic Neue", "Chalkboard SE", cursive;
+  position: relative;
+  width: min(100%, 880px);
+  min-height: 560px;
+  overflow: hidden;
+  box-sizing: border-box;
+  background: var(--ik-paper);
+  border: 3px solid var(--ik-ink);
+  box-shadow: 6px 6px 0 var(--ik-ink);
+  color: var(--ik-ink);
+  font-family: var(--ik-font);
+  line-height: 1.45;
+}
+.ik-critter-row-drag *, .ik-critter-row-drag *::before, .ik-critter-row-drag *::after { box-sizing: border-box; }
+.ik-critter-row-drag__top {
+  padding: 14px 14px 8px;
+  background-color: var(--ik-sky);
+  background-image: radial-gradient(#fff 2px, transparent 2.5px);
+  background-size: 26px 26px;
+  border-bottom: 3px solid var(--ik-ink);
+}
+.ik-critter-row-drag__row {
+  list-style: none; margin: 0; padding: 0;
+  display: flex; flex-wrap: nowrap; justify-content: space-around; gap: 4px;
+}
+.ik-critter-row-drag__row li { flex: 0 0 auto; }
+.ik-critter-row-drag__critter {
+  --ik-x: 0px; --ik-y: 0px; --ik-tilt: 0deg; --ik-z: 1;
+  display: block;
+  width: var(--ik-size); height: var(--ik-size);
+  margin: 0; padding: 0; border: 0; background: none;
+  position: relative;
+  z-index: var(--ik-z);
+  translate: var(--ik-x) var(--ik-y);
+  rotate: var(--ik-tilt);
+  cursor: grab;
+  touch-action: none;
+  user-select: none;
+  -webkit-user-select: none;
+  filter:
+    drop-shadow(2px 0 0 var(--ik-sticker)) drop-shadow(-2px 0 0 var(--ik-sticker))
+    drop-shadow(0 2px 0 var(--ik-sticker)) drop-shadow(0 -2px 0 var(--ik-sticker))
+    drop-shadow(0 3px 2px rgba(58, 42, 28, 0.35));
+  transition: rotate 0.35s cubic-bezier(0.3, 1.6, 0.5, 1), scale 0.15s;
+}
+.ik-critter-row-drag__critter svg { display: block; width: 100%; height: 100%; pointer-events: none; }
+.ik-critter-row-drag__critter:hover { scale: 1.06; }
+.ik-critter-row-drag__critter:focus-visible { outline: 3px dashed var(--ik-accent); outline-offset: 4px; }
+.ik-critter-row-drag__critter--held {
+  cursor: grabbing; scale: 1.14; transition: scale 0.15s;
+  filter:
+    drop-shadow(2px 0 0 var(--ik-sticker)) drop-shadow(-2px 0 0 var(--ik-sticker))
+    drop-shadow(0 2px 0 var(--ik-sticker)) drop-shadow(0 -2px 0 var(--ik-sticker))
+    drop-shadow(0 12px 6px rgba(58, 42, 28, 0.4));
+}
+.ik-critter-row-drag__critter--hop { animation: ik-critter-row-drag-hop 0.4s ease-out; }
+@keyframes ik-critter-row-drag-hop { 40% { translate: var(--ik-x) calc(var(--ik-y) - 14px); } }
+
+.ik-critter-row-drag__hint {
+  margin: 8px 0 0;
+  text-align: center;
+  font: italic clamp(12px, 2vw, 15px) var(--ik-hand);
+  transition: opacity 0.6s;
+}
+.ik-critter-row-drag--tamed .ik-critter-row-drag__hint { opacity: 0.35; }
+
+.ik-critter-row-drag__page { display: flex; flex-wrap: wrap; gap: 18px; padding: 18px 22px 22px; }
+.ik-critter-row-drag__post { flex: 2 1 320px; min-width: 0; }
+.ik-critter-row-drag__side {
+  flex: 1 1 200px; min-width: 0; align-self: flex-start;
+  padding: 10px 14px 14px; background: #ffe9ef;
+  border: 2px dashed var(--ik-accent);
+}
+.ik-critter-row-drag__title { margin: 0; font: bold clamp(24px, 5vw, 36px) var(--ik-hand); color: var(--ik-accent); }
+.ik-critter-row-drag__date { margin: 0 0 8px; font-size: 13px; opacity: 0.75; }
+.ik-critter-row-drag__post p, .ik-critter-row-drag__side p { margin: 0 0 10px; font-size: 15px; }
+.ik-critter-row-drag__h2 { margin: 14px 0 4px; font: bold 17px var(--ik-hand); }
+.ik-critter-row-drag__side .ik-critter-row-drag__h2 { margin-top: 0; }
+.ik-critter-row-drag__list { margin: 0; padding-left: 20px; font-size: 15px; }
+.ik-critter-row-drag__reset {
+  font: bold 13px var(--ik-font); padding: 6px 12px; cursor: pointer;
+  color: #fff; background: var(--ik-accent);
+  border: 2px solid var(--ik-ink); box-shadow: 2px 2px 0 var(--ik-ink);
+}
+.ik-critter-row-drag__reset:active { translate: 2px 2px; box-shadow: none; }
+.ik-critter-row-drag__reset:focus-visible { outline: 3px dashed var(--ik-ink); outline-offset: 3px; }
+
+@media (max-width: 420px) {
+  .ik-critter-row-drag__row { flex-wrap: wrap; justify-content: center; }
+  .ik-critter-row-drag { --ik-size: 58px; }
+}
+@media (prefers-reduced-motion: reduce) {
+  .ik-critter-row-drag__critter, .ik-critter-row-drag__hint { transition: none; }
+  .ik-critter-row-drag__critter--hop { animation: none; }
+}

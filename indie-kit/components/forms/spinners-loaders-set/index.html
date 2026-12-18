@@ -1,0 +1,48 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Spinners and loaders - indie-kit</title>
+<link rel="stylesheet" href="style.css">
+</head>
+<body class="ik-demo">
+<main class="ik-demo__stage">
+<div class="ik-demo__shelf">
+<h1 class="ik-demo__title">Please wait... the internet is thinking</h1>
+<div class="ik-demo__row">
+<!-- ik:start -->
+<figure class="ik-spinners-loaders-set ik-spinners-loaders-set--hourglass">
+  <div class="ik-spinners-loaders-set__art" role="img" aria-label="Hourglass turning over and over">
+    <div class="ik-spinners-loaders-set__glass">
+      <span class="ik-spinners-loaders-set__sand-top"></span>
+      <span class="ik-spinners-loaders-set__stream"></span>
+      <span class="ik-spinners-loaders-set__sand-bottom"></span>
+    </div>
+  </div>
+  <figcaption class="ik-spinners-loaders-set__cap">Hourglass<small>Grains of patience</small></figcaption>
+  <button class="ik-spinners-loaders-set__pause" type="button" aria-pressed="false">pause</button>
+</figure>
+<figure class="ik-spinners-loaders-set ik-spinners-loaders-set--pixel">
+  <div class="ik-spinners-loaders-set__art" role="img" aria-label="Pixel ring spinning">
+    <div class="ik-spinners-loaders-set__ring">
+      <i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i>
+    </div>
+  </div>
+  <figcaption class="ik-spinners-loaders-set__cap">Pixel ring<small>8 squares, 8 jobs</small></figcaption>
+  <button class="ik-spinners-loaders-set__pause" type="button" aria-pressed="false">pause</button>
+</figure>
+<figure class="ik-spinners-loaders-set ik-spinners-loaders-set--dots">
+  <div class="ik-spinners-loaders-set__art" role="img" aria-label="Three bouncing dots">
+    <div class="ik-spinners-loaders-set__dots"><i></i><i></i><i></i></div>
+  </div>
+  <figcaption class="ik-spinners-loaders-set__cap">Bouncy dots<small>typing a reply...</small></figcaption>
+  <button class="ik-spinners-loaders-set__pause" type="button" aria-pressed="false">pause</button>
+</figure>
+<!-- ik:end -->
+</div>
+</div>
+</main>
+<script src="script.js"></script>
+</body>
+</html>

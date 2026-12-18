@@ -1,0 +1,131 @@
+/* Demo backdrop: a black page sprinkled with tiny yellow stars. */
+.ik-demo { margin: 0; }
+.ik-demo__stage {
+  min-height: 100vh;
+  box-sizing: border-box;
+  display: grid;
+  place-items: center;
+  padding: 16px;
+  background-color: #14081f;
+  background-image: radial-gradient(#ffe45e 1px, transparent 1.6px), radial-gradient(#ff7ac8 1px, transparent 1.6px);
+  background-size: 37px 37px, 53px 53px;
+  background-position: 0 0, 19px 23px;
+}
+.ik-demo__page {
+  width: min(100%, 860px);
+  box-sizing: border-box;
+  padding: clamp(14px, 3vw, 28px);
+  background: #1f1033;
+  border: 3px double #ffe45e;
+  color: #f6eeff;
+  font-family: "Trebuchet MS", sans-serif;
+  text-align: center;
+}
+.ik-demo__title { margin: 0 0 16px; font-family: Impact, "Arial Narrow Bold", sans-serif; font-weight: normal; font-size: clamp(24px, 5vw, 42px); letter-spacing: 0.04em; color: #ffe45e; }
+.ik-demo__legend { display: flex; flex-wrap: wrap; align-items: center; justify-content: center; gap: 14px 22px; padding: 10px 0; }
+.ik-demo__note { margin: 10px auto 14px; max-width: 560px; font-size: 14px; }
+.ik-demo__list { list-style: none; margin: 0 auto; padding: 0; max-width: 620px; text-align: left; }
+.ik-demo__list li { display: flex; align-items: center; justify-content: space-between; gap: 10px; min-height: 52px; border-bottom: 1px dotted #7d5ca8; }
+.ik-demo__list a { color: #9fe8ff; font-size: 16px; }
+.ik-demo__list a:visited { color: #9fe8ff; }
+.ik-demo__reset {
+  margin-top: 16px;
+  font: inherit;
+  font-size: 14px;
+  color: #14081f;
+  background: #ffe45e;
+  border: 3px outset #fff3a8;
+  padding: 6px 14px;
+  cursor: pointer;
+}
+.ik-demo__reset:focus-visible,
+.ik-demo__list a:focus-visible { outline: 3px solid #ff7ac8; outline-offset: 3px; }
+
+/* Component: one sticker per root. The shape is a token, so any polygon will do. */
+.ik-badge-new-hot {
+  --ik-font: Impact, "Arial Narrow Bold", sans-serif;
+  --ik-size: 110px;
+  --ik-shape: polygon(50% 0%, 59.3% 15.2%, 75% 6.7%, 75.5% 24.5%, 93.3% 25%, 84.8% 40.7%, 100% 50%, 84.8% 59.3%, 93.3% 75%, 75.5% 75.5%, 75% 93.3%, 59.3% 84.8%, 50% 100%, 40.7% 84.8%, 25% 93.3%, 24.5% 75.5%, 6.7% 75%, 15.2% 59.3%, 0% 50%, 15.2% 40.7%, 6.7% 25%, 24.5% 24.5%, 25% 6.7%, 40.7% 15.2%);
+  --ik-face: #ffe14d;
+  --ik-rim: #2b0a3a;
+  --ik-ink: #d4141c;
+  --ik-tilt: -10deg;
+  --ik-speed: 1.8s;
+  position: relative;
+  display: inline-block;
+  flex: none;
+  width: var(--ik-size);
+  height: var(--ik-size);
+  background: var(--ik-rim);
+  clip-path: var(--ik-shape);
+  transform: rotate(var(--ik-tilt));
+  font-family: var(--ik-font);
+  line-height: 1;
+  transition: transform 0.3s ease, opacity 0.3s ease;
+  animation: ik-badge-new-hot-wobble var(--ik-speed) ease-in-out infinite;
+}
+.ik-badge-new-hot--sm { --ik-size: 62px; }
+.ik-badge-new-hot__face {
+  position: absolute;
+  inset: 5%;
+  display: grid;
+  place-items: center;
+  background: var(--ik-face);
+  clip-path: var(--ik-shape);
+}
+.ik-badge-new-hot__text {
+  color: var(--ik-ink);
+  font-size: calc(var(--ik-size) * 0.26);
+  letter-spacing: 0.02em;
+  text-shadow: 1px 1px 0 rgba(255, 255, 255, 0.55);
+}
+.ik-badge-new-hot.is-seen { opacity: 0; transform: rotate(var(--ik-tilt)) scale(0.2); animation: none; }
+
+.ik-badge-new-hot--hot {
+  --ik-shape: polygon(50% 0%, 57.8% 10.8%, 69.1% 3.8%, 72.2% 16.7%, 85.4% 14.6%, 83.3% 27.8%, 96.2% 30.9%, 89.2% 42.2%, 100% 50%, 89.2% 57.8%, 96.2% 69.1%, 83.3% 72.2%, 85.4% 85.4%, 72.2% 83.3%, 69.1% 96.2%, 57.8% 89.2%, 50% 100%, 42.2% 89.2%, 30.9% 96.2%, 27.8% 83.3%, 14.6% 85.4%, 16.7% 72.2%, 3.8% 69.1%, 10.8% 57.8%, 0% 50%, 10.8% 42.2%, 3.8% 30.9%, 16.7% 27.8%, 14.6% 14.6%, 27.8% 16.7%, 30.9% 3.8%, 42.2% 10.8%);
+  --ik-face: #ff4a1c;
+  --ik-ink: #fff3a8;
+  --ik-tilt: 8deg;
+  animation-name: ik-badge-new-hot-pulse;
+  animation-duration: 1.1s;
+}
+.ik-badge-new-hot--hot .ik-badge-new-hot__face { background: radial-gradient(circle at 50% 80%, #ffb300, #ff4a1c 60%, #b3150a); }
+.ik-badge-new-hot--hot .ik-badge-new-hot__text { text-shadow: 2px 2px 0 #7a0c05; }
+
+.ik-badge-new-hot--updated {
+  --ik-shape: polygon(0 0, 100% 0, 92% 50%, 100% 100%, 0 100%, 8% 50%);
+  --ik-face: #2fbf6b;
+  --ik-ink: #06210f;
+  --ik-tilt: -3deg;
+  width: calc(var(--ik-size) * 1.7);
+  height: calc(var(--ik-size) * 0.46);
+  animation: none;
+}
+.ik-badge-new-hot--updated .ik-badge-new-hot__face { inset: 7% 4%; background: linear-gradient(100deg, #2fbf6b 40%, #aef5c7 50%, #2fbf6b 60%) 0 0 / 250% 100%; animation: ik-badge-new-hot-shine 3s linear infinite; }
+.ik-badge-new-hot--updated .ik-badge-new-hot__text { font-size: calc(var(--ik-size) * 0.25); letter-spacing: 0.08em; text-shadow: none; }
+
+.ik-badge-new-hot--cool {
+  --ik-shape: circle(50%);
+  --ik-face: #3fd3ff;
+  --ik-ink: #053a52;
+  --ik-tilt: 6deg;
+  animation-duration: 2.4s;
+}
+.ik-badge-new-hot--cool .ik-badge-new-hot__face { inset: 6%; background: repeating-radial-gradient(circle at 50% 50%, #3fd3ff 0 8%, #8fe7ff 8% 16%); box-shadow: inset 0 0 0 3px #fff; }
+
+.ik-badge-new-hot--free {
+  --ik-shape: polygon(50% 0%, 64.5% 14.9%, 85.4% 14.6%, 85.1% 35.5%, 100% 50%, 85.1% 64.5%, 85.4% 85.4%, 64.5% 85.1%, 50% 100%, 35.5% 85.1%, 14.6% 85.4%, 14.9% 64.5%, 0% 50%, 14.9% 35.5%, 14.6% 14.6%, 35.5% 14.9%);
+  --ik-face: #ff8ad8;
+  --ik-ink: #4a0b3a;
+  --ik-tilt: -6deg;
+  animation-duration: 2.2s;
+}
+
+@keyframes ik-badge-new-hot-wobble { 0%, 100% { transform: rotate(calc(var(--ik-tilt) - 5deg)); } 50% { transform: rotate(calc(var(--ik-tilt) + 5deg)); } }
+@keyframes ik-badge-new-hot-pulse { 0%, 100% { transform: rotate(var(--ik-tilt)) scale(1); } 50% { transform: rotate(var(--ik-tilt)) scale(1.1); } }
+@keyframes ik-badge-new-hot-shine { to { background-position: -250% 0; } }
+
+@media (prefers-reduced-motion: reduce) {
+  .ik-badge-new-hot,
+  .ik-badge-new-hot__face { animation: none !important; transition: none; }
+}

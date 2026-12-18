@@ -5,7 +5,7 @@ Paper cards with a scalloped doily edge, punched eyelets and a dotted running st
 A card whose edge is a row of half-circle bumps on all four sides, cut with a CSS mask, so the page behind shows between the scallops. Tiny punched holes follow the bumps and a dotted stitch runs just inside. Variants change colour and scallop size.
 
 ## Seen on
-Common indie-web pattern.
+Common indie-web pattern; no single source.
 
 ## Anatomy
 - `.ik-border-scalloped-lace` - the card (cream by default); holds the tokens

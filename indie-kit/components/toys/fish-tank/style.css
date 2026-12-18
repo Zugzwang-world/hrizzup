@@ -1,0 +1,82 @@
+/* Demo backdrop: wood-panelled den wall. */
+.ik-demo { margin: 0; }
+.ik-demo__stage {
+  min-height: 100vh;
+  display: grid;
+  place-items: center;
+  padding: 14px;
+  box-sizing: border-box;
+  background-color: #5b3a24;
+  background-image: repeating-linear-gradient(90deg, rgba(0, 0, 0, 0.22) 0 3px, transparent 3px 62px), repeating-linear-gradient(0deg, rgba(255, 220, 170, 0.05) 0 2px, transparent 2px 7px);
+}
+
+.ik-fish-tank {
+  --ik-font: "Trebuchet MS", sans-serif;
+  --ik-wood: #8a5a2f;
+  --ik-wood-dark: #4a2c14;
+  --ik-water-top: #7fe0e8;
+  --ik-water-bottom: #0b5b86;
+  --ik-sand: #e2c27d;
+  --ik-ink: #fff4d6;
+  --ik-button: #f4a02a;
+  --ik-button-dark: #8d5206;
+  --ik-light: 1;
+  font-family: var(--ik-font);
+  width: min(100%, 720px);
+  color: var(--ik-ink);
+  background: var(--ik-wood);
+  border: 4px solid var(--ik-wood-dark);
+  border-radius: 6px;
+  box-shadow: inset 0 0 0 3px rgba(255, 220, 160, 0.3), 8px 10px 0 rgba(0, 0, 0, 0.35);
+  padding: 10px 14px 14px;
+  box-sizing: border-box;
+}
+.ik-fish-tank__title {
+  margin: 0 0 8px;
+  font-size: clamp(18px, 4vw, 26px);
+  font-style: italic;
+  text-align: center;
+  letter-spacing: 0.05em;
+  text-shadow: 2px 2px 0 var(--ik-wood-dark);
+}
+.ik-fish-tank__glass {
+  border: 6px solid #cfeff2;
+  border-color: #eefcff #8ec6cc #8ec6cc #eefcff;
+  border-radius: 4px;
+  background: linear-gradient(var(--ik-water-top), var(--ik-water-bottom));
+  box-shadow: 0 0 0 3px var(--ik-wood-dark), inset 0 0 30px rgba(255, 255, 255, 0.35);
+  line-height: 0;
+  position: relative;
+}
+.ik-fish-tank__canvas {
+  width: 100%;
+  height: auto;
+  aspect-ratio: 16 / 9;
+  display: block;
+  cursor: crosshair;
+  touch-action: manipulation;
+}
+.ik-fish-tank--dark .ik-fish-tank__glass { box-shadow: 0 0 0 3px var(--ik-wood-dark), inset 0 0 0 999px rgba(5, 10, 40, 0.55); }
+.ik-fish-tank__panel {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 8px;
+  align-items: center;
+  margin-top: 12px;
+}
+.ik-fish-tank__btn {
+  font: bold 14px var(--ik-font);
+  color: #3a1f00;
+  padding: 7px 12px;
+  background: var(--ik-button);
+  border: 3px solid;
+  border-color: #ffd98a var(--ik-button-dark) var(--ik-button-dark) #ffd98a;
+  cursor: pointer;
+}
+.ik-fish-tank__btn:active,
+.ik-fish-tank__btn[aria-pressed="false"] { border-color: var(--ik-button-dark) #ffd98a #ffd98a var(--ik-button-dark); }
+.ik-fish-tank__btn:focus-visible { outline: 3px solid #fff; outline-offset: 2px; }
+.ik-fish-tank__status { margin: 0 0 0 auto; font-size: 14px; flex: 1 1 200px; text-align: right; }
+@media (max-width: 480px) {
+  .ik-fish-tank__status { text-align: left; }
+}

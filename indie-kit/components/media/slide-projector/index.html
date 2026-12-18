@@ -1,0 +1,43 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Slide projector - indie-kit</title>
+<link rel="stylesheet" href="style.css">
+</head>
+<body class="ik-demo">
+<main class="ik-demo__stage">
+<!-- ik:start -->
+<section class="ik-slide-projector" aria-label="Holiday slide show, 1975">
+  <div class="ik-slide-projector__room">
+    <div class="ik-slide-projector__screen">
+      <div class="ik-slide-projector__slide ik-slide-projector__pic--beach" role="img" aria-label="Slide: the beach at low tide"><p class="ik-slide-projector__caption">Aunt Marge's beach, low tide</p></div>
+      <div class="ik-slide-projector__slide ik-slide-projector__pic--tent" role="img" aria-label="Slide: the tent that did not survive the wind" hidden><p class="ik-slide-projector__caption">The tent, before the wind</p></div>
+      <div class="ik-slide-projector__slide ik-slide-projector__pic--car" role="img" aria-label="Slide: the green estate car" hidden><p class="ik-slide-projector__caption">Dad's car, packed to the roof</p></div>
+      <div class="ik-slide-projector__slide ik-slide-projector__pic--lighthouse" role="img" aria-label="Slide: the red and white lighthouse" hidden><p class="ik-slide-projector__caption">The lighthouse (closed Tuesdays)</p></div>
+      <div class="ik-slide-projector__slide ik-slide-projector__pic--picnic" role="img" aria-label="Slide: picnic on a hill" hidden><p class="ik-slide-projector__caption">Egg sandwiches, hill picnic</p></div>
+      <div class="ik-slide-projector__slide ik-slide-projector__pic--sunset" role="img" aria-label="Slide: sunset from the ferry" hidden><p class="ik-slide-projector__caption">Ferry home. Everybody asleep.</p></div>
+      <span class="ik-slide-projector__dust" aria-hidden="true"></span>
+      <span class="ik-slide-projector__grain" aria-hidden="true"></span>
+      <span class="ik-slide-projector__vignette" aria-hidden="true"></span>
+      <span class="ik-slide-projector__count" role="status">1 / 6</span>
+    </div>
+    <div class="ik-slide-projector__beam" aria-hidden="true"></div>
+    <div class="ik-slide-projector__machine">
+      <span class="ik-slide-projector__tray" aria-hidden="true"><i></i><i></i><i></i><i></i><i></i><i></i></span>
+      <span class="ik-slide-projector__lens" aria-hidden="true"></span>
+      <span class="ik-slide-projector__vents" aria-hidden="true"></span>
+      <div class="ik-slide-projector__controls">
+        <button class="ik-slide-projector__btn" type="button" data-ik-go="-1" aria-label="Previous slide">&lt;&lt;</button>
+        <button class="ik-slide-projector__btn ik-slide-projector__btn--big" type="button" data-ik-go="1" aria-label="Next slide">click &gt;</button>
+        <button class="ik-slide-projector__btn" type="button" data-ik-sound aria-pressed="false">sound: off</button>
+      </div>
+    </div>
+  </div>
+</section>
+<!-- ik:end -->
+</main>
+<script src="script.js"></script>
+</body>
+</html>

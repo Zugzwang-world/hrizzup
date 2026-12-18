@@ -1,0 +1,81 @@
+/* Demo backdrop: a living-room wall with 70s wallpaper stripes. */
+.ik-demo { margin: 0; }
+.ik-demo__stage {
+  min-height: 100vh;
+  background-color: #6b4a2f;
+  background-image: repeating-linear-gradient(90deg, #7b5538 0 28px, #6b4a2f 28px 56px, #8a6140 56px 60px, #6b4a2f 60px 88px), linear-gradient(transparent 82%, #3f2a18 82%);
+}
+
+.ik-tv-channel-home {
+  --ik-wood: #8b5a2b;
+  --ik-wood-dark: #53331a;
+  --ik-wood-light: #b57d44;
+  --ik-screen: #0c1a14;
+  --ik-glow: #9dffc0;
+  --ik-amber: #ffc857;
+  --ik-panel: #2e2a26;
+  --ik-key: #d9d2c0;
+  --ik-font-screen: "Courier New", Courier, monospace;
+  --ik-switch-time: 0.35s;
+  box-sizing: border-box;
+  min-height: 100vh;
+  padding: clamp(12px, 3vw, 28px);
+  display: grid;
+  place-items: center;
+}
+.ik-tv-channel-home *, .ik-tv-channel-home *::before, .ik-tv-channel-home *::after { box-sizing: border-box; }
+.ik-tv-channel-home__set { position: relative; width: min(860px, 100%); padding-top: 34px; }
+.ik-tv-channel-home__ant { position: absolute; top: 0; width: 3px; height: 62px; background: linear-gradient(#e8e8e8, #8d8d8d); transform-origin: bottom; }
+.ik-tv-channel-home__ant--l { left: 44%; transform: rotate(-28deg); top: -26px; }
+.ik-tv-channel-home__ant--r { left: 48%; transform: rotate(24deg); top: -26px; }
+.ik-tv-channel-home__body { position: relative; display: grid; grid-template-columns: 1fr 156px; gap: 14px; padding: 18px; border-radius: 22px; background: linear-gradient(var(--ik-wood-light), var(--ik-wood) 30%, var(--ik-wood-dark)); box-shadow: inset 0 2px 0 rgba(255, 255, 255, 0.28), 0 14px 0 -4px rgba(0, 0, 0, 0.35), 0 22px 28px rgba(0, 0, 0, 0.5); }
+.ik-tv-channel-home__bezel { padding: 14px; background: #1c1b19; border-radius: 28px / 22px; box-shadow: inset 0 0 0 3px #3a3835, inset 0 6px 14px rgba(0, 0, 0, 0.8); }
+.ik-tv-channel-home__screen { position: relative; height: 380px; overflow: hidden; border-radius: 34px / 26px; background: var(--ik-screen); color: var(--ik-glow); font-family: var(--ik-font-screen); box-shadow: inset 0 0 70px rgba(0, 0, 0, 0.85); }
+.ik-tv-channel-home__screen[data-ik-on="false"] .ik-tv-channel-home__show, .ik-tv-channel-home__screen[data-ik-on="false"] .ik-tv-channel-home__osd { opacity: 0; }
+.ik-tv-channel-home__screen[data-ik-on="false"] { background: #050807; }
+.ik-tv-channel-home__show { position: absolute; inset: 0; padding: 34px 38px 26px; overflow-y: auto; text-shadow: 0 0 6px rgba(157, 255, 192, 0.55); transition: opacity 0.3s; }
+.ik-tv-channel-home__show:focus-visible { outline: 2px solid var(--ik-amber); outline-offset: -6px; }
+.ik-tv-channel-home__ch[hidden] { display: none; }
+.ik-tv-channel-home__big { margin: 0 0 10px; font: bold clamp(20px, 3.6vw, 30px)/1.1 var(--ik-font-screen); color: var(--ik-amber); text-shadow: 0 0 8px rgba(255, 200, 87, 0.5); text-transform: uppercase; }
+.ik-tv-channel-home__lead { margin: 0 0 10px; font-size: 14px; line-height: 1.55; }
+.ik-tv-channel-home__crawl { margin: 14px 0 0; padding: 4px 10px; font-size: 13px; color: #06140d; background: var(--ik-glow); text-shadow: none; }
+.ik-tv-channel-home__guide, .ik-tv-channel-home__sched { margin: 0; padding: 0; list-style: none; font-size: 15px; }
+.ik-tv-channel-home__guide li { display: flex; justify-content: space-between; gap: 8px; padding: 5px 0; border-bottom: 1px dashed rgba(157, 255, 192, 0.45); }
+.ik-tv-channel-home__guide span { color: #a9e9c2; font-size: 12px; }
+.ik-tv-channel-home__sched { display: grid; grid-template-columns: auto 1fr; gap: 6px 14px; }
+.ik-tv-channel-home__sched dt { color: var(--ik-amber); }
+.ik-tv-channel-home__sched dd { margin: 0; }
+.ik-tv-channel-home a { color: var(--ik-amber); }
+.ik-tv-channel-home a:focus-visible, .ik-tv-channel-home button:focus-visible { outline: 3px solid #fff; outline-offset: 2px; }
+.ik-tv-channel-home__osd { position: absolute; right: 30px; top: 18px; z-index: 2; font: bold 18px var(--ik-font-screen); color: #7dff9c; text-shadow: 0 0 6px #2cff6e; letter-spacing: 0.1em; transition: opacity 0.3s; }
+.ik-tv-channel-home__static { position: absolute; inset: 0; opacity: 0; pointer-events: none; z-index: 3; background-color: #aaa; background-image: repeating-linear-gradient(0deg, rgba(0, 0, 0, 0.55) 0 2px, rgba(255, 255, 255, 0.5) 2px 4px, rgba(0, 0, 0, 0.3) 4px 5px), repeating-linear-gradient(90deg, rgba(0, 0, 0, 0.4) 0 3px, rgba(255, 255, 255, 0.35) 3px 7px); }
+.ik-tv-channel-home__screen[data-ik-switching] .ik-tv-channel-home__static { animation: ik-tv-channel-home-static var(--ik-switch-time) steps(4) 1; }
+.ik-tv-channel-home__glass { position: absolute; inset: 0; z-index: 4; pointer-events: none; background: repeating-linear-gradient(rgba(0, 0, 0, 0.18) 0 1px, transparent 1px 3px), radial-gradient(ellipse at 30% 12%, rgba(255, 255, 255, 0.14), transparent 45%), radial-gradient(ellipse at center, transparent 55%, rgba(0, 0, 0, 0.5)); }
+.ik-tv-channel-home__panel { display: flex; flex-direction: column; gap: 10px; padding: 12px 10px; background: var(--ik-panel); border-radius: 10px; border: 2px solid #1a1816; box-shadow: inset 0 1px 0 rgba(255, 255, 255, 0.15); }
+.ik-tv-channel-home__brand { margin: 0; text-align: center; font: bold 12px "Trebuchet MS", sans-serif; letter-spacing: 0.25em; color: var(--ik-amber); }
+.ik-tv-channel-home__buttons { display: grid; gap: 6px; }
+.ik-tv-channel-home__btn { display: flex; justify-content: space-between; align-items: center; padding: 6px 10px; font: bold 17px var(--ik-font-screen); color: #25221e; cursor: pointer; background: linear-gradient(#f2ecdb, var(--ik-key)); border: 1px solid #111; border-radius: 4px; box-shadow: 0 4px 0 #8f8873, 0 5px 0 #111; }
+.ik-tv-channel-home__btn small { font: 10px "Trebuchet MS", sans-serif; text-transform: uppercase; letter-spacing: 0.1em; }
+.ik-tv-channel-home__btn[aria-pressed="true"] { transform: translateY(3px); box-shadow: 0 1px 0 #8f8873, 0 2px 0 #111; background: linear-gradient(#ffd98a, #f0b84c); }
+.ik-tv-channel-home__row { display: flex; align-items: center; justify-content: space-between; gap: 8px; }
+.ik-tv-channel-home__knob { position: relative; width: 52px; height: 52px; padding: 0; cursor: pointer; border-radius: 50%; border: 2px solid #111; background: repeating-conic-gradient(#4a4540 0 8deg, #2c2824 8deg 16deg); box-shadow: 0 3px 0 #000, inset 0 0 0 5px #3a352f; transition: transform var(--ik-switch-time) ease; transform: rotate(var(--ik-turn, 0deg)); }
+.ik-tv-channel-home__knob i { position: absolute; left: 50%; top: 4px; width: 4px; height: 14px; margin-left: -2px; background: var(--ik-amber); border-radius: 2px; }
+.ik-tv-channel-home__power { padding: 6px 8px; font: bold 11px "Trebuchet MS", sans-serif; text-transform: uppercase; letter-spacing: 0.08em; color: #fff; background: #a3261d; border: 1px solid #111; border-radius: 4px; cursor: pointer; box-shadow: 0 3px 0 #5a120d; }
+.ik-tv-channel-home__power[aria-pressed="false"] { background: #5b524a; box-shadow: 0 1px 0 #2c2824; transform: translateY(2px); }
+.ik-tv-channel-home__grille { flex: 1; min-height: 40px; margin: 0; background: repeating-linear-gradient(#111 0 3px, #2b2825 3px 7px); border-radius: 4px; }
+.ik-tv-channel-home__feet { display: block; width: 76%; height: 14px; margin: 0 auto; background: linear-gradient(90deg, #2a1a0e 0 12%, transparent 12% 88%, #2a1a0e 88%); }
+@keyframes ik-tv-channel-home-static { 0% { opacity: 0.95; background-position: 0 0; } 25% { opacity: 0.8; background-position: 3px 5px; } 50% { opacity: 0.6; background-position: -4px 2px; } 100% { opacity: 0; background-position: 2px -3px; } }
+@media (max-width: 640px) {
+  .ik-tv-channel-home__body { grid-template-columns: 1fr; padding: 12px; }
+  .ik-tv-channel-home__panel { display: grid; grid-template-columns: 1fr 1fr; align-items: start; }
+  .ik-tv-channel-home__brand, .ik-tv-channel-home__grille { grid-column: 1 / -1; }
+  .ik-tv-channel-home__grille { min-height: 14px; }
+  .ik-tv-channel-home__buttons { grid-template-columns: 1fr 1fr; }
+  .ik-tv-channel-home__row { flex-direction: column; justify-content: center; }
+  .ik-tv-channel-home__screen { height: 340px; }
+  .ik-tv-channel-home__show { padding: 30px 20px 20px; }
+}
+@media (prefers-reduced-motion: reduce) {
+  .ik-tv-channel-home__screen[data-ik-switching] .ik-tv-channel-home__static { animation: none; }
+  .ik-tv-channel-home__knob, .ik-tv-channel-home__show, .ik-tv-channel-home__osd { transition: none; }
+}

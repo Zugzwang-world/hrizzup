@@ -1,0 +1,34 @@
+{
+  "id": "social/button-wall-swap-meet",
+  "name": "Button wall (swap meet)",
+  "category": "social",
+  "pattern": "button-wall-88x31",
+  "summary": "A felt board of thirty 88x31 neighbour buttons, some animated, plus the owner's own buttons, a grab-my-button code box and a freeze switch.",
+  "tags": ["buttons", "88x31", "links", "neighbours", "badges", "wall"],
+  "aesthetics": ["web1", "handmade", "90s"],
+  "provenance": "observed",
+  "sources": [
+    {
+      "site": "xiokka.neocities.org",
+      "url": "https://xiokka.neocities.org/",
+      "note": "A page with large grids of small button images from other sites, some animated, next to the author's own buttons."
+    }
+  ],
+  "tokens": {
+    "--ik-font": "heading and body font",
+    "--ik-pixel-font": "font drawn on the buttons and status line",
+    "--ik-felt": "board background",
+    "--ik-felt-dot": "board dot texture",
+    "--ik-paper": "page panel colour",
+    "--ik-ink": "text and outline colour",
+    "--ik-accent": "header band colour",
+    "--ik-pin": "focus ring colour",
+    "--ik-scale": "button size multiplier (1 = true 88x31)",
+    "--ik-speed": "scroll speed of animated textures"
+  },
+  "slots": ["buttons (data-c colour 1-8, data-p texture, data-a motion, data-site name)", "own buttons", "grab-code text"],
+  "js": true,
+  "motion": "css",
+  "a11y": "Every button is a real link with its site named in the live status line on hover or focus; the freeze switch is a toggle button and is on by default under reduced motion.",
+  "seen_on": []
+}

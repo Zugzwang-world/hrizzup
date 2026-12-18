@@ -1,0 +1,31 @@
+{
+  "id": "text-effects/drop-cap-illuminated",
+  "name": "Illuminated drop cap",
+  "category": "text-effects",
+  "pattern": "drop-cap-illuminated",
+  "summary": "Manuscript-style first letter in a framed jewel tile with an SVG vine and a gleaming gold-leaf glyph, on a parchment page.",
+  "tags": ["drop-cap", "initial", "medieval", "manuscript", "gold", "paragraph"],
+  "aesthetics": ["gothic", "handmade", "stationery"],
+  "provenance": "common-pattern",
+  "sources": [],
+  "tokens": {
+    "--ik-font-body": "body font",
+    "--ik-font-head": "rubric font",
+    "--ik-parchment": "page colour",
+    "--ik-parchment-edge": "page edge colour",
+    "--ik-ink": "text colour",
+    "--ik-rubric": "red heading colour",
+    "--ik-gold": "gold leaf",
+    "--ik-gold-light": "gold highlight",
+    "--ik-gold-dark": "gold shadow",
+    "--ik-cap-blue": "blue tile colour",
+    "--ik-cap-red": "red tile colour",
+    "--ik-cap-size": "initial size",
+    "--ik-shine": "seconds between glints"
+  },
+  "slots": ["first letter", "paragraph text", "rubric and title", "margin note"],
+  "js": false,
+  "motion": "css",
+  "a11y": "The initial is real text so words read normally; vines are aria-hidden; gold on dark has strong contrast; reduced motion stops the glint.",
+  "seen_on": []
+}

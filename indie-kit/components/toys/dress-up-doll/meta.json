@@ -1,0 +1,29 @@
+{
+  "id": "toys/dress-up-doll",
+  "name": "Dress-up doll",
+  "category": "toys",
+  "pattern": "dress-up-doll",
+  "summary": "A paper doll made of stacked CSS layers; pick hair, top, bottoms, shoes and extras, recolour them or go random.",
+  "tags": ["doll", "dress-up", "avatar", "layers", "toy", "fashion"],
+  "aesthetics": ["kawaii", "stationery", "handmade"],
+  "provenance": "common-pattern",
+  "sources": [],
+  "tokens": {
+    "--ik-font": "font of text",
+    "--ik-paper": "card background",
+    "--ik-ink": "text and outline colour",
+    "--ik-skin": "skin colour",
+    "--ik-skin-dark": "skin shadow colour",
+    "--ik-hair-c": "hair colour (set by script)",
+    "--ik-top-c": "top colour (set by script)",
+    "--ik-bottom-c": "bottoms colour (set by script)",
+    "--ik-shoes-c": "shoe colour (set by script)",
+    "--ik-extra-c": "accessory colour (set by script)",
+    "--ik-accent": "selected button colour"
+  },
+  "slots": ["doll name", "option buttons in each group", "PALETTES in script.js"],
+  "js": true,
+  "motion": "none",
+  "a11y": "The doll is an image with a label; all controls are buttons with aria-pressed and labelled swatches; nothing animates.",
+  "seen_on": []
+}

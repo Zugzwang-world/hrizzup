@@ -1,0 +1,50 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Receipt - indie-kit</title>
+<link rel="stylesheet" href="style.css">
+</head>
+<body class="ik-demo">
+<main class="ik-demo__stage">
+<!-- ik:start -->
+<section class="ik-receipt" aria-label="Order and receipt" data-ik-start="0,2,2" data-ik-tax="0.08">
+  <div class="ik-receipt__menu">
+    <h2 class="ik-receipt__menu-title">Today at the counter</h2>
+    <p class="ik-receipt__hint">Press an item and the till prints it.</p>
+    <ul class="ik-receipt__menu-list">
+      <li><button type="button" class="ik-receipt__item" data-name="Oat flat white" data-price="3.80"><span>Oat flat white</span><b>3.80</b></button></li>
+      <li><button type="button" class="ik-receipt__item" data-name="Cinnamon knot" data-price="2.60"><span>Cinnamon knot</span><b>2.60</b></button></li>
+      <li><button type="button" class="ik-receipt__item" data-name="Pickle toastie" data-price="5.25"><span>Pickle toastie</span><b>5.25</b></button></li>
+      <li><button type="button" class="ik-receipt__item" data-name="Fizzy elderflower" data-price="2.90"><span>Fizzy elderflower</span><b>2.90</b></button></li>
+      <li><button type="button" class="ik-receipt__item" data-name="Biscuit (broken)" data-price="0.50"><span>Biscuit (broken)</span><b>0.50</b></button></li>
+    </ul>
+    <button type="button" class="ik-receipt__reset">void order &amp; start again</button>
+  </div>
+  <div class="ik-receipt__paper-wrap">
+    <div class="ik-receipt__paper">
+      <p class="ik-receipt__shop">** THE BRAMBLE BEAN **</p>
+      <p class="ik-receipt__small">17 Kettle Row &middot; Tel 555-0142</p>
+      <p class="ik-receipt__small ik-receipt__when">Sat 14 Sep &middot; 08:41 &middot; Till 2</p>
+      <p class="ik-receipt__dash">------------------------------</p>
+      <ol class="ik-receipt__lines" aria-live="polite"></ol>
+      <p class="ik-receipt__dash">------------------------------</p>
+      <p class="ik-receipt__row"><span>SUBTOTAL</span><span class="ik-receipt__sub">0.00</span></p>
+      <p class="ik-receipt__row"><span>TAX 8%</span><span class="ik-receipt__tax">0.00</span></p>
+      <p class="ik-receipt__row ik-receipt__row--total"><span>TOTAL</span><span class="ik-receipt__total">0.00</span></p>
+      <p class="ik-receipt__dash">------------------------------</p>
+      <p class="ik-receipt__small">Served by: Dot (she knows your order)</p>
+      <p class="ik-receipt__small">THANK YOU - COME BACK SOON</p>
+      <svg class="ik-receipt__barcode" viewBox="0 0 120 30" preserveAspectRatio="none" xmlns="http://www.w3.org/2000/svg" focusable="false" aria-hidden="true">
+        <path d="M2 0h2v30h-2zM6 0h1v30h-1zM9 0h3v30h-3zM14 0h1v30h-1zM17 0h2v30h-2zM22 0h1v30h-1zM25 0h3v30h-3zM30 0h1v30h-1zM33 0h2v30h-2zM37 0h1v30h-1zM40 0h3v30h-3zM45 0h2v30h-2zM49 0h1v30h-1zM52 0h2v30h-2zM56 0h3v30h-3zM61 0h1v30h-1zM64 0h2v30h-2zM68 0h1v30h-1zM71 0h3v30h-3zM76 0h1v30h-1zM79 0h2v30h-2zM83 0h1v30h-1zM86 0h3v30h-3zM91 0h2v30h-2zM95 0h1v30h-1zM98 0h2v30h-2zM102 0h3v30h-3zM107 0h1v30h-1zM110 0h2v30h-2zM114 0h1v30h-1zM117 0h1v30h-1z"/>
+      </svg>
+      <p class="ik-receipt__small ik-receipt__code">0042 1177 9902 0314</p>
+    </div>
+  </div>
+</section>
+<!-- ik:end -->
+</main>
+<script src="script.js"></script>
+</body>
+</html>

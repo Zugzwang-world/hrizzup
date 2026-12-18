@@ -1,0 +1,28 @@
+{
+  "id": "forms/checkbox-radio-custom",
+  "name": "Custom checkboxes and radios",
+  "category": "forms",
+  "pattern": "checkbox-radio-custom",
+  "summary": "Real checkboxes and radios redrawn as hearts, a five-star rating and pixel boxes, with no script.",
+  "tags": ["checkbox", "radio", "hearts", "stars", "rating", "pixel", "survey"],
+  "aesthetics": ["kawaii", "pixel", "handmade"],
+  "provenance": "common-pattern",
+  "sources": [],
+  "tokens": {
+    "--ik-heart": "checked heart colour",
+    "--ik-heart-off": "unchecked heart and frame colour",
+    "--ik-star": "lit star colour",
+    "--ik-star-off": "unlit star colour",
+    "--ik-ink": "label text and focus colour",
+    "--ik-pixel-on": "pixel check colour",
+    "--ik-pixel-bg": "pixel box fill",
+    "--ik-pixel-edge": "pixel box outline",
+    "--ik-font": "label font",
+    "--ik-size": "label size",
+    "--ik-speed": "pop speed"
+  },
+  "slots": ["legends", "option labels", "star count (add or remove radio and label pairs, in reverse order)"],
+  "js": false,
+  "motion": "css",
+  "a11y": "Genuine inputs inside labels and fieldsets, so keyboard, arrow-key radio groups and screen readers work; stars have hidden text; reduced motion removes the pop."
+}

@@ -1,0 +1,112 @@
+/* Demo backdrop: a dusk sky fading into a hedge silhouette. */
+.ik-demo { margin: 0; }
+.ik-demo__stage {
+  min-height: 100vh;
+  display: grid;
+  place-items: center;
+  padding: 18px;
+  box-sizing: border-box;
+  background-color: #3b2f63;
+  background-image:
+    radial-gradient(circle at 80% 14%, #ffe6a0 0 18px, transparent 19px),
+    linear-gradient(#27204a 0%, #6a4a8a 55%, #d98a7a 100%);
+}
+
+.ik-poem-lyrics-block {
+  --ik-paper: #fbf3df;
+  --ik-ink: #2c2748;
+  --ik-accent: #a9374f;
+  --ik-hilite: #ffe18a;
+  --ik-rule: #d7c9a4;
+  --ik-font: Georgia, serif;
+  --ik-title-font: "Times New Roman", Times, serif;
+  --ik-size: clamp(14px, 2.4vw, 17px);
+  position: relative;
+  width: min(640px, 100%);
+  box-sizing: border-box;
+  padding: clamp(16px, 3.5vw, 26px) clamp(18px, 6vw, 56px) 14px;
+  background: var(--ik-paper);
+  color: var(--ik-ink);
+  font-family: var(--ik-font);
+  box-shadow: 0 0 0 1px var(--ik-rule), 0 0 0 7px var(--ik-paper), 0 0 0 8px var(--ik-accent), 7px 9px 0 rgba(0, 0, 0, 0.35);
+}
+.ik-poem-lyrics-block__head { text-align: center; padding-bottom: 12px; border-bottom: 3px double var(--ik-accent); }
+.ik-poem-lyrics-block__kicker {
+  margin: 0;
+  font-size: 12px;
+  font-style: italic;
+  letter-spacing: 0.06em;
+  color: var(--ik-accent);
+}
+.ik-poem-lyrics-block__title {
+  margin: 4px 0;
+  font-family: var(--ik-title-font);
+  font-size: clamp(28px, 6vw, 44px);
+  font-variant: small-caps;
+  letter-spacing: 0.04em;
+  line-height: 1.05;
+}
+.ik-poem-lyrics-block__by { margin: 0; font-size: 13px; }
+.ik-poem-lyrics-block__text { counter-reset: ik-poem-line; margin: 12px 0 8px; }
+.ik-poem-lyrics-block__stanza { margin: 0 0 0.7em; }
+.ik-poem-lyrics-block__stanza--chorus {
+  margin-left: 1.6em;
+  padding-left: 1em;
+  font-style: italic;
+  border-left: 3px solid var(--ik-accent);
+}
+.ik-poem-lyrics-block__line {
+  position: relative;
+  margin: 0;
+  padding: 0.12em 0.4em;
+  font-size: var(--ik-size);
+  line-height: 1.32;
+  counter-increment: ik-poem-line;
+  border-radius: 3px;
+  transition: background-color 0.4s ease;
+}
+.ik-poem-lyrics-block__stanza:first-child .ik-poem-lyrics-block__line:first-child::first-letter {
+  float: left;
+  margin: 0.04em 0.1em 0 0;
+  font-size: 2.9em;
+  line-height: 0.82;
+  color: var(--ik-accent);
+}
+.ik-poem-lyrics-block--numbers .ik-poem-lyrics-block__line::before {
+  content: counter(ik-poem-line);
+  position: absolute;
+  left: -2.1em;
+  width: 1.6em;
+  text-align: right;
+  font-size: 0.7em;
+  font-style: normal;
+  line-height: 2.6;
+  color: var(--ik-accent);
+}
+.ik-poem-lyrics-block--numbers .ik-poem-lyrics-block__text { padding-left: 1.6em; }
+.ik-poem-lyrics-block__line--on { background-color: var(--ik-hilite); }
+.ik-poem-lyrics-block__foot {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: 8px;
+  padding-top: 10px;
+  border-top: 1px dotted var(--ik-accent);
+}
+.ik-poem-lyrics-block__btn {
+  font: inherit;
+  font-size: 13px;
+  padding: 4px 10px;
+  color: var(--ik-ink);
+  background: transparent;
+  border: 1px solid var(--ik-ink);
+  border-radius: 14px;
+  cursor: pointer;
+}
+.ik-poem-lyrics-block__btn:hover { background: var(--ik-hilite); }
+.ik-poem-lyrics-block__btn[aria-pressed="true"] { background: var(--ik-ink); color: var(--ik-paper); }
+.ik-poem-lyrics-block__btn:focus-visible { outline: 3px solid var(--ik-accent); outline-offset: 2px; }
+.ik-poem-lyrics-block__note { font-size: 12px; font-style: italic; color: #5b4a62; }
+@media (prefers-reduced-motion: reduce) {
+  .ik-poem-lyrics-block__line { transition: none; }
+}

@@ -24,7 +24,7 @@
   --ik-font: "Courier New", Courier, monospace;
   --ik-title-font: Georgia, serif;
   position: relative;
-  width: min(100%, 360px);
+  width: min(100%, 460px);
   box-sizing: border-box;
   padding: 30px 14px 16px;
   background: var(--ik-paper);
@@ -37,14 +37,14 @@
 .ik-calendar-month__rings { position: absolute; top: -9px; left: 0; right: 0; display: flex; justify-content: space-around; padding: 0 14px; }
 .ik-calendar-month__rings i { width: 8px; height: 22px; background: linear-gradient(90deg, #9aa0a8, #f4f6f8, #7c828a); border-radius: 4px; box-shadow: 0 2px 0 rgba(0, 0, 0, 0.3); }
 .ik-calendar-month__head { display: flex; align-items: center; justify-content: space-between; height: 38px; margin: -6px 0 12px; color: #fff; }
-.ik-calendar-month__title { margin: 0; font: bold 21px var(--ik-title-font); letter-spacing: 0.04em; text-transform: uppercase; }
+.ik-calendar-month__title { margin: 0; font: bold 24px var(--ik-title-font); letter-spacing: 0.04em; text-transform: uppercase; }
 .ik-calendar-month__nav { width: 34px; height: 34px; padding: 0; font: bold 24px/1 var(--ik-font); color: #fff; background: rgba(0, 0, 0, 0.18); border: 2px solid #fff; border-radius: 50%; cursor: pointer; }
 .ik-calendar-month__nav:hover { background: rgba(0, 0, 0, 0.32); }
 .ik-calendar-month__nav:focus-visible, .ik-calendar-month__day:focus-visible, .ik-calendar-month__today:focus-visible { outline: 3px solid var(--ik-mark); outline-offset: 2px; }
 .ik-calendar-month__grid { width: 100%; border-collapse: collapse; table-layout: fixed; }
 .ik-calendar-month__dow th { padding: 3px 0 6px; font-size: 11px; letter-spacing: 0.05em; color: var(--ik-weekend); border-bottom: 2px solid var(--ik-ink); }
 .ik-calendar-month__days td { padding: 0; border: 1px solid var(--ik-line); height: 42px; text-align: center; }
-.ik-calendar-month__day { position: relative; display: block; width: 100%; height: 100%; min-height: 42px; padding: 0; font: 15px var(--ik-font); color: inherit; background: none; border: 0; cursor: default; }
+.ik-calendar-month__day { position: relative; display: block; width: 100%; height: 100%; min-height: 48px; padding: 0; font: 17px var(--ik-font); color: inherit; background: none; border: 0; cursor: default; }
 .ik-calendar-month__day--weekend { color: var(--ik-weekend); }
 .ik-calendar-month__day--today { font-weight: bold; background: #ffe9a8; }
 .ik-calendar-month__day--today::before { content: ""; position: absolute; inset: 4px; border: 2px solid var(--ik-accent); border-radius: 50% 46% 52% 48%; transform: rotate(-6deg); }

@@ -1,0 +1,78 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Cliques and fanlistings - indie-kit</title>
+<link rel="stylesheet" href="style.css">
+</head>
+<body class="ik-demo">
+<main class="ik-demo__stage">
+<!-- ik:start -->
+<section class="ik-cliques-fanlistings" aria-labelledby="ik-cf-title">
+  <h2 class="ik-cliques-fanlistings__title" id="ik-cf-title">&#9733; clubs i've joined &#9733;</h2>
+  <p class="ik-cliques-fanlistings__sub">fanlistings &amp; cliques for the things i love far too much. tap a badge to flip it!</p>
+  <div class="ik-cliques-fanlistings__chips" role="group" aria-label="Filter badges">
+    <button type="button" class="ik-cliques-fanlistings__chip is-on" data-tag="all" aria-pressed="true">all</button>
+    <button type="button" class="ik-cliques-fanlistings__chip" data-tag="music" aria-pressed="false">music</button>
+    <button type="button" class="ik-cliques-fanlistings__chip" data-tag="games" aria-pressed="false">games</button>
+    <button type="button" class="ik-cliques-fanlistings__chip" data-tag="snacks" aria-pressed="false">snacks</button>
+    <button type="button" class="ik-cliques-fanlistings__chip" data-tag="books" aria-pressed="false">books</button>
+  </div>
+  <ul class="ik-cliques-fanlistings__grid">
+    <li class="ik-cliques-fanlistings__cell" data-tag="music">
+      <button type="button" class="ik-cliques-fanlistings__badge ik-cliques-fanlistings__badge--pink" aria-pressed="false">
+        <span class="ik-cliques-fanlistings__face ik-cliques-fanlistings__face--front"><span class="ik-cliques-fanlistings__icon" aria-hidden="true">&#9835;</span><span class="ik-cliques-fanlistings__label">Velvet Static fanlisting</span></span>
+        <span class="ik-cliques-fanlistings__face ik-cliques-fanlistings__face--back">member #214<br>joined 4 Feb</span>
+      </button>
+    </li>
+    <li class="ik-cliques-fanlistings__cell" data-tag="games">
+      <button type="button" class="ik-cliques-fanlistings__badge ik-cliques-fanlistings__badge--mint" aria-pressed="false">
+        <span class="ik-cliques-fanlistings__face ik-cliques-fanlistings__face--front"><span class="ik-cliques-fanlistings__icon" aria-hidden="true">&#9824;</span><span class="ik-cliques-fanlistings__label">Turnip Tycoon clique</span></span>
+        <span class="ik-cliques-fanlistings__face ik-cliques-fanlistings__face--back">member #57<br>joined 19 Mar</span>
+      </button>
+    </li>
+    <li class="ik-cliques-fanlistings__cell" data-tag="snacks">
+      <button type="button" class="ik-cliques-fanlistings__badge ik-cliques-fanlistings__badge--butter" aria-pressed="false">
+        <span class="ik-cliques-fanlistings__face ik-cliques-fanlistings__face--front"><span class="ik-cliques-fanlistings__icon" aria-hidden="true">&#9825;</span><span class="ik-cliques-fanlistings__label">Melon Bread lovers</span></span>
+        <span class="ik-cliques-fanlistings__face ik-cliques-fanlistings__face--back">member #1,008<br>joined 2 Apr</span>
+      </button>
+    </li>
+    <li class="ik-cliques-fanlistings__cell" data-tag="books">
+      <button type="button" class="ik-cliques-fanlistings__badge ik-cliques-fanlistings__badge--lilac" aria-pressed="false">
+        <span class="ik-cliques-fanlistings__face ik-cliques-fanlistings__face--front"><span class="ik-cliques-fanlistings__icon" aria-hidden="true">&#10070;</span><span class="ik-cliques-fanlistings__label">The Lantern Keepers</span></span>
+        <span class="ik-cliques-fanlistings__face ik-cliques-fanlistings__face--back">member #33<br>joined 30 May</span>
+      </button>
+    </li>
+    <li class="ik-cliques-fanlistings__cell" data-tag="music">
+      <button type="button" class="ik-cliques-fanlistings__badge ik-cliques-fanlistings__badge--sky" aria-pressed="false">
+        <span class="ik-cliques-fanlistings__face ik-cliques-fanlistings__face--front"><span class="ik-cliques-fanlistings__icon" aria-hidden="true">&#9728;</span><span class="ik-cliques-fanlistings__label">Paper Moon Orchestra</span></span>
+        <span class="ik-cliques-fanlistings__face ik-cliques-fanlistings__face--back">member #402<br>joined 11 Jun</span>
+      </button>
+    </li>
+    <li class="ik-cliques-fanlistings__cell" data-tag="games">
+      <button type="button" class="ik-cliques-fanlistings__badge ik-cliques-fanlistings__badge--peach" aria-pressed="false">
+        <span class="ik-cliques-fanlistings__face ik-cliques-fanlistings__face--front"><span class="ik-cliques-fanlistings__icon" aria-hidden="true">&#10048;</span><span class="ik-cliques-fanlistings__label">Garden Quest club</span></span>
+        <span class="ik-cliques-fanlistings__face ik-cliques-fanlistings__face--back">member #88<br>joined 7 Jul</span>
+      </button>
+    </li>
+    <li class="ik-cliques-fanlistings__cell" data-tag="snacks">
+      <button type="button" class="ik-cliques-fanlistings__badge ik-cliques-fanlistings__badge--mint" aria-pressed="false">
+        <span class="ik-cliques-fanlistings__face ik-cliques-fanlistings__face--front"><span class="ik-cliques-fanlistings__icon" aria-hidden="true">&#9829;</span><span class="ik-cliques-fanlistings__label">Matcha Everything</span></span>
+        <span class="ik-cliques-fanlistings__face ik-cliques-fanlistings__face--back">member #251<br>joined 21 Aug</span>
+      </button>
+    </li>
+    <li class="ik-cliques-fanlistings__cell" data-tag="books">
+      <button type="button" class="ik-cliques-fanlistings__badge ik-cliques-fanlistings__badge--pink" aria-pressed="false">
+        <span class="ik-cliques-fanlistings__face ik-cliques-fanlistings__face--front"><span class="ik-cliques-fanlistings__icon" aria-hidden="true">&#9998;</span><span class="ik-cliques-fanlistings__label">Diary Keepers Union</span></span>
+        <span class="ik-cliques-fanlistings__face ik-cliques-fanlistings__face--back">member #19<br>joined 3 Sep</span>
+      </button>
+    </li>
+  </ul>
+  <p class="ik-cliques-fanlistings__count" role="status"></p>
+</section>
+<!-- ik:end -->
+</main>
+<script src="script.js"></script>
+</body>
+</html>

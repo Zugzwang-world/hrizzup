@@ -1,0 +1,121 @@
+/* Demo backdrop: lilac wallpaper with tiny crescent-ish dots. */
+.ik-demo { margin: 0; }
+.ik-demo__stage {
+  min-height: 100vh;
+  box-sizing: border-box;
+  padding: 14px 10px;
+  display: grid;
+  place-items: center;
+  background-color: #cdbff0;
+  background-image: radial-gradient(#e8defc 3px, transparent 3.5px), radial-gradient(#b3a0e4 2px, transparent 2.5px);
+  background-size: 34px 34px, 34px 34px;
+  background-position: 0 0, 17px 17px;
+}
+
+/* Component */
+.ik-microblog-mood-log {
+  --ik-font: "Trebuchet MS", sans-serif;
+  --ik-hand: "Comic Sans MS", "Comic Neue", "Chalkboard SE", cursive;
+  --ik-paper: #fffdf3;
+  --ik-line: #bcd3ee;
+  --ik-margin: #e58aa8;
+  --ik-ink: #2d2650;
+  --ik-accent: #6a4fc4;
+  --ik-chip: #efe8ff;
+  font-family: var(--ik-font);
+  color: var(--ik-ink);
+  background: var(--ik-paper) repeating-linear-gradient(transparent 0 27px, var(--ik-line) 27px 28px);
+  border: 1px solid #8f86b5;
+  box-shadow: 0 0 0 5px #fff, 6px 6px 0 5px rgba(60, 40, 120, 0.3);
+  width: min(100%, 800px);
+  box-sizing: border-box;
+  padding: 14px 16px 16px 52px;
+  position: relative;
+  max-height: 580px;
+  overflow: auto;
+}
+.ik-microblog-mood-log::before {
+  content: "";
+  position: absolute;
+  left: 38px;
+  top: 0;
+  bottom: 0;
+  width: 2px;
+  background: var(--ik-margin);
+}
+.ik-microblog-mood-log__title { margin: 0; font-family: var(--ik-hand); font-size: clamp(22px, 5vw, 30px); color: var(--ik-accent); }
+.ik-microblog-mood-log__sub { margin: 0 0 10px; font-size: 13px; }
+.ik-microblog-mood-log__form { background: rgba(255, 253, 243, 0.92); padding: 8px 10px; border: 2px dashed var(--ik-accent); display: grid; gap: 8px; }
+.ik-microblog-mood-log__faces { display: flex; flex-wrap: wrap; align-items: center; gap: 4px; border: 0; margin: 0; padding: 0; }
+.ik-microblog-mood-log__faces legend { float: left; margin-right: 8px; padding: 0; font-size: 13px; line-height: 38px; }
+.ik-microblog-mood-log__faces label { position: relative; }
+.ik-microblog-mood-log__faces input { position: absolute; opacity: 0; inset: 0; margin: 0; cursor: pointer; }
+.ik-microblog-mood-log__faces span {
+  display: grid;
+  place-items: center;
+  width: 36px;
+  height: 36px;
+  font-size: 20px;
+  background: var(--ik-chip);
+  border: 2px solid transparent;
+  border-radius: 50%;
+}
+.ik-microblog-mood-log__faces input:checked + span { border-color: var(--ik-accent); background: #fff; box-shadow: 0 0 0 2px var(--ik-chip); }
+.ik-microblog-mood-log__faces input:focus-visible + span { outline: 3px solid var(--ik-accent); outline-offset: 2px; }
+.ik-microblog-mood-log__field { display: grid; gap: 2px; font-size: 12px; font-weight: bold; }
+.ik-microblog-mood-log__field textarea, .ik-microblog-mood-log__field input, .ik-microblog-mood-log__field select {
+  font: inherit;
+  font-weight: normal;
+  font-size: 14px;
+  color: var(--ik-ink);
+  background: #fff;
+  border: 2px solid #9a8fd0;
+  padding: 4px 6px;
+  box-sizing: border-box;
+  width: 100%;
+  min-width: 0;
+}
+.ik-microblog-mood-log__field textarea { resize: vertical; }
+.ik-microblog-mood-log__pair { display: grid; grid-template-columns: repeat(auto-fit, minmax(150px, 1fr)); gap: 8px; }
+.ik-microblog-mood-log__actions { display: flex; flex-wrap: wrap; align-items: center; gap: 8px; }
+.ik-microblog-mood-log__btn {
+  font: inherit;
+  font-weight: bold;
+  font-size: 13px;
+  padding: 5px 14px;
+  color: #fff;
+  background: var(--ik-accent);
+  border: 2px solid #3d2a8a;
+  box-shadow: 2px 2px 0 #3d2a8a;
+  cursor: pointer;
+}
+.ik-microblog-mood-log__btn--ghost { color: var(--ik-accent); background: #fff; }
+.ik-microblog-mood-log__btn:active { transform: translate(2px, 2px); box-shadow: none; }
+.ik-microblog-mood-log__btn:focus-visible, .ik-microblog-mood-log__field :focus-visible { outline: 3px solid #d4440b; outline-offset: 2px; }
+.ik-microblog-mood-log__count { margin-left: auto; font-family: "Courier New", Courier, monospace; font-size: 12px; }
+.ik-microblog-mood-log__list { list-style: none; margin: 14px 0 0; padding: 0; display: grid; gap: 10px; }
+.ik-microblog-mood-log__entry { display: flex; gap: 10px; align-items: flex-start; background: rgba(255, 253, 243, 0.9); padding: 4px 6px 4px 0; }
+.ik-microblog-mood-log__face {
+  flex: none;
+  display: grid;
+  place-items: center;
+  width: 42px;
+  height: 42px;
+  margin-left: -30px;
+  font-size: 22px;
+  background: #fff;
+  border: 2px solid var(--ik-margin);
+  border-radius: 50%;
+}
+.ik-microblog-mood-log__body { min-width: 0; margin-left: 4px; }
+.ik-microblog-mood-log__date { font-family: "Courier New", Courier, monospace; font-size: 12px; font-weight: bold; color: var(--ik-accent); }
+.ik-microblog-mood-log__post { margin: 2px 0 4px; font-family: var(--ik-hand); font-size: 16px; line-height: 1.35; overflow-wrap: anywhere; }
+.ik-microblog-mood-log__status { display: inline-block; margin: 0; padding: 1px 8px; font-size: 12px; background: var(--ik-chip); border: 1px solid #b6a9e8; border-radius: 9px; overflow-wrap: anywhere; }
+@media (max-width: 420px) {
+  .ik-microblog-mood-log { padding-left: 44px; }
+  .ik-microblog-mood-log::before { left: 30px; }
+  .ik-microblog-mood-log__face { margin-left: -26px; width: 36px; height: 36px; }
+}
+@media (prefers-reduced-motion: reduce) {
+  .ik-microblog-mood-log__btn:active { transform: none; }
+}

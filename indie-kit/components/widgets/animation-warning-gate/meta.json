@@ -1,0 +1,29 @@
+{
+  "id": "widgets/animation-warning-gate",
+  "name": "Animation warning gate",
+  "category": "widgets",
+  "pattern": "site-settings-panel",
+  "summary": "An entry note that warns a site is full of moving stickers, shows how to turn animation off on any device, and has a working freeze switch.",
+  "tags": ["gate", "warning", "animation", "freeze", "entrance", "accessibility"],
+  "aesthetics": ["kawaii", "y2k", "dreamcore"],
+  "provenance": "observed",
+  "sources": [
+    { "site": "ransei.neocities.org", "url": "https://ransei.neocities.org/", "note": "An entry page note explaining how to disable animations and GIFs before going in." }
+  ],
+  "tokens": {
+    "--ik-paper": "note paper colour",
+    "--ik-ink": "text and outline colour",
+    "--ik-pink": "title and main button",
+    "--ik-mint": "blob and freeze-on colour",
+    "--ik-lilac": "accent and focus",
+    "--ik-yellow": "button and star",
+    "--ik-line": "notebook line colour",
+    "--ik-font": "font",
+    "--ik-bounce": "blob bounce period"
+  },
+  "slots": ["kicker, title and intro", "per-device instructions", "inside page content"],
+  "js": true,
+  "motion": "css",
+  "a11y": "Freeze is a button with aria-pressed; it starts on for visitors who prefer reduced motion; no animation flashes; decorative bits are hidden from screen readers and from small screens.",
+  "seen_on": []
+}

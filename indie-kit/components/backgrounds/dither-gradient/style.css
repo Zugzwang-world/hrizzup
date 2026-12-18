@@ -1,0 +1,69 @@
+/* Demo backdrop: the component is the whole page. */
+.ik-demo { margin: 0; }
+.ik-demo__stage { min-height: 100vh; display: grid; background: #0f380f; }
+
+/* Component */
+.ik-dither-gradient {
+  --ik-font: "Courier New", Courier, monospace;
+  --ik-p0: #0f380f;
+  --ik-p1: #306230;
+  --ik-p2: #8bac0f;
+  --ik-p3: #9bbc0f;
+  --ik-card-bg: #f4f4ec;
+  --ik-card-ink: #111111;
+  --ik-card-line: #111111;
+  position: relative;
+  isolation: isolate;
+  overflow: hidden;
+  box-sizing: border-box;
+  min-height: 100vh;
+  padding: clamp(16px, 5vw, 48px);
+  display: grid;
+  place-items: center;
+  background: var(--ik-p0);
+  font-family: var(--ik-font);
+}
+.ik-dither-gradient__canvas {
+  position: absolute;
+  inset: 0;
+  width: 100%; height: 100%;
+  image-rendering: pixelated;
+  pointer-events: none;
+}
+.ik-dither-gradient__card {
+  position: relative;
+  box-sizing: border-box;
+  width: min(100%, 440px);
+  background: var(--ik-card-bg);
+  color: var(--ik-card-ink);
+  border: 3px solid var(--ik-card-line);
+  box-shadow: 6px 6px 0 var(--ik-card-line);
+}
+.ik-dither-gradient__bar {
+  padding: 4px 8px;
+  border-bottom: 3px solid var(--ik-card-line);
+  background: repeating-linear-gradient(to bottom, var(--ik-card-bg) 0 2px, var(--ik-card-line) 2px 4px);
+  text-align: center;
+}
+.ik-dither-gradient__bar-title {
+  display: inline-block;
+  padding: 0 10px;
+  background: var(--ik-card-bg);
+  font-weight: bold;
+  font-size: 14px;
+}
+.ik-dither-gradient__body { padding: 16px 18px 18px; }
+.ik-dither-gradient__title { margin: 0 0 8px; font-size: clamp(22px, 5.4vw, 28px); line-height: 1.1; }
+.ik-dither-gradient__text { margin: 0 0 14px; font-size: 14px; line-height: 1.6; }
+.ik-dither-gradient__palettes { display: flex; flex-wrap: wrap; gap: 6px; }
+.ik-dither-gradient__pick {
+  padding: 4px 10px;
+  font: bold 13px var(--ik-font);
+  color: var(--ik-card-ink);
+  background: var(--ik-card-bg);
+  border: 2px solid var(--ik-card-line);
+  box-shadow: 2px 2px 0 var(--ik-card-line);
+  cursor: pointer;
+}
+.ik-dither-gradient__pick[aria-pressed="true"] { background: var(--ik-card-ink); color: var(--ik-card-bg); box-shadow: none; transform: translate(2px, 2px); }
+.ik-dither-gradient__pick:focus-visible { outline: 3px dotted var(--ik-card-ink); outline-offset: 3px; }

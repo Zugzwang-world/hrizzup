@@ -1,0 +1,29 @@
+{
+  "id": "forms/search-bar-retro",
+  "name": "Search bar",
+  "category": "forms",
+  "pattern": "search-bar-retro",
+  "summary": "A portal-style search box with a colourful wordmark, scope radios, keyboard-driven suggestions and fake local results.",
+  "tags": ["search", "portal", "autocomplete", "form", "web1", "suggestions"],
+  "aesthetics": ["web1", "90s", "2000s"],
+  "provenance": "common-pattern",
+  "sources": [],
+  "tokens": {
+    "--ik-blue": "logo letters, focus and selected row",
+    "--ik-red": "logo letters and match highlight",
+    "--ik-yellow": "logo letters",
+    "--ik-green": "logo letters and result urls",
+    "--ik-ink": "text colour",
+    "--ik-field": "input background",
+    "--ik-panel": "button face",
+    "--ik-edge-dark": "dark bevel edge",
+    "--ik-edge-light": "light bevel edge",
+    "--ik-link": "result link colour",
+    "--ik-font": "font",
+    "--ik-size": "text size"
+  },
+  "slots": ["wordmark letters", "tagline", "scope options", "the page index and suggestion list in script.js", "results per search (data-ik-results)"],
+  "js": true,
+  "motion": "none",
+  "a11y": "role=search form with a combobox input, a listbox of suggestions and aria-activedescendant; arrows, Enter and Escape work; results are announced through a polite live region."
+}

@@ -1,0 +1,27 @@
+{
+  "id": "content/sticky-notes",
+  "name": "Sticky notes",
+  "category": "content",
+  "pattern": "sticky-notes",
+  "summary": "A corkboard of editable, draggable sticky notes in three colours, with add, delete and tidy-up.",
+  "tags": ["notes", "sticky", "corkboard", "draggable", "memo", "stationery"],
+  "aesthetics": ["stationery", "handmade", "zine"],
+  "provenance": "common-pattern",
+  "sources": [],
+  "tokens": {
+    "--ik-font": "handwriting font stack",
+    "--ik-cork": "board colour",
+    "--ik-cork-dot": "cork speckle colour",
+    "--ik-frame": "board frame and toolbar colour",
+    "--ik-ink": "text colour",
+    "--ik-butter": "yellow note colour",
+    "--ik-pink": "pink note colour",
+    "--ik-mint": "green note colour",
+    "--ik-note-size": "note width"
+  },
+  "slots": ["board title", "note texts", "note positions (data-x, data-y in percent) and tilt (data-tilt in degrees)"],
+  "js": true,
+  "motion": "css",
+  "a11y": "Notes are real textareas; the grip button moves a note with the arrow keys (Shift for bigger steps); close is a labelled button; reduced motion removes the lift.",
+  "seen_on": []
+}

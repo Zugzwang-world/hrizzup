@@ -1,0 +1,97 @@
+/* Demo backdrop: a starfield night. */
+.ik-demo { margin: 0; }
+.ik-demo__stage {
+  min-height: 100vh;
+  display: grid;
+  place-items: center;
+  padding: 16px;
+  box-sizing: border-box;
+  background-color: #0b0613;
+  background-image:
+    radial-gradient(#e6c36a 1px, transparent 1.5px),
+    radial-gradient(#7a5aa0 1px, transparent 1.5px);
+  background-size: 53px 53px, 79px 79px;
+  background-position: 0 0, 25px 31px;
+}
+
+.ik-theme-witchy-occult {
+  --ik-bg: #1a1024;
+  --ik-surface: #2a1a3a;
+  --ik-text: #eadff2;
+  --ik-accent: #e6c36a;
+  --ik-border: #7a5aa0;
+  --ik-sage: #a9cf9e;
+  --ik-blood: #c4506a;
+  --ik-font-head: Georgia, serif;
+  --ik-font-body: "Trebuchet MS", sans-serif;
+  box-sizing: border-box;
+  width: min(100%, 880px);
+  padding: clamp(10px, 2.5vw, 22px);
+  font-family: var(--ik-font-body);
+  color: var(--ik-text);
+  background:
+    radial-gradient(circle at 88% 8%, rgba(230,195,106,.28) 0 28px, transparent 30px),
+    radial-gradient(circle at 80% 8%, var(--ik-bg) 0 26px, transparent 27px),
+    radial-gradient(ellipse at 50% 120%, rgba(122,90,160,.35), transparent 60%),
+    var(--ik-bg);
+  border: 2px solid var(--ik-border);
+  box-shadow: 0 0 0 4px var(--ik-bg), 0 0 0 5px var(--ik-accent), 0 10px 30px rgba(0,0,0,.7);
+}
+.ik-theme-witchy-occult *, .ik-theme-witchy-occult *::before, .ik-theme-witchy-occult *::after { box-sizing: border-box; }
+.ik-theme-witchy-occult__banner { text-align: center; padding: 4px 8px; }
+.ik-theme-witchy-occult__moons { margin: 0; color: var(--ik-accent); letter-spacing: .5em; font-size: 18px; }
+.ik-theme-witchy-occult__title {
+  margin: 2px 0; font-family: var(--ik-font-head); font-style: italic; font-weight: 400;
+  font-size: clamp(26px, 6.5vw, 48px); color: var(--ik-accent); letter-spacing: .04em;
+  text-shadow: 0 0 14px rgba(230,195,106,.45);
+}
+.ik-theme-witchy-occult__tagline { margin: 0; font-size: 14px; color: var(--ik-sage); }
+.ik-theme-witchy-occult__nav {
+  display: flex; flex-wrap: wrap; justify-content: center; gap: 4px 4px; margin: 12px 0; padding: 6px 0;
+  border-top: 1px dashed var(--ik-border); border-bottom: 1px dashed var(--ik-border);
+}
+.ik-theme-witchy-occult__link {
+  padding: 4px 14px; color: var(--ik-text); text-decoration: none; font-size: 14px;
+  text-transform: uppercase; letter-spacing: .14em;
+}
+.ik-theme-witchy-occult__link::before { content: "\2726  "; color: var(--ik-border); }
+.ik-theme-witchy-occult__link:hover { color: var(--ik-accent); }
+.ik-theme-witchy-occult__link:focus-visible { outline: 2px solid var(--ik-accent); outline-offset: 2px; }
+.ik-theme-witchy-occult__link--current { color: var(--ik-accent); border: 1px solid var(--ik-accent); }
+.ik-theme-witchy-occult__link--current::before { color: var(--ik-accent); }
+.ik-theme-witchy-occult__body { display: grid; grid-template-columns: 1fr minmax(0, 240px); gap: 14px; }
+.ik-theme-witchy-occult__main, .ik-theme-witchy-occult__side { display: grid; gap: 12px; align-content: start; min-width: 0; }
+.ik-theme-witchy-occult__box {
+  position: relative; background: var(--ik-surface); border: 1px solid var(--ik-border);
+  padding: 14px 16px; box-shadow: inset 0 0 0 4px var(--ik-surface), inset 0 0 0 5px var(--ik-border);
+}
+.ik-theme-witchy-occult__box--card {
+  border: 2px solid var(--ik-accent); border-radius: 60px 60px 6px 6px; text-align: center;
+  padding-top: 20px;
+  box-shadow: inset 0 0 0 4px var(--ik-surface), inset 0 0 0 5px var(--ik-accent);
+}
+.ik-theme-witchy-occult__heading {
+  margin: 0 0 6px; font-family: var(--ik-font-head); font-style: italic; font-weight: 400;
+  font-size: 19px; color: var(--ik-accent);
+}
+.ik-theme-witchy-occult__text { margin: 0; font-size: 14px; line-height: 1.55; }
+.ik-theme-witchy-occult__updates { list-style: none; margin: 0; padding: 0; display: grid; gap: 7px; font-size: 14px; line-height: 1.4; }
+.ik-theme-witchy-occult__date { color: var(--ik-sage); margin-right: 6px; }
+.ik-theme-witchy-occult__date::before { content: "\263E "; color: var(--ik-accent); }
+.ik-theme-witchy-occult__status { margin: 0 0 8px; font-size: 13px; color: var(--ik-sage); }
+.ik-theme-witchy-occult__badges { display: grid; grid-template-columns: 1fr 1fr; gap: 6px; }
+.ik-theme-witchy-occult__badge {
+  font: 13px var(--ik-font-body); letter-spacing: .06em; color: var(--ik-text); background: var(--ik-bg);
+  border: 1px solid var(--ik-border); border-radius: 12px 2px 12px 2px; padding: 5px 4px; cursor: pointer;
+}
+.ik-theme-witchy-occult__badge:hover { color: var(--ik-bg); background: var(--ik-accent); border-color: var(--ik-accent); }
+.ik-theme-witchy-occult__badge:focus-visible { outline: 2px solid var(--ik-sage); outline-offset: 2px; }
+.ik-theme-witchy-occult__counter { margin: 10px 0 0; font-size: 13px; }
+.ik-theme-witchy-occult__counter b {
+  display: inline-block; padding: 1px 8px; letter-spacing: .2em; font-family: "Courier New", Courier, monospace;
+  color: var(--ik-blood); background: #12091a; border: 1px solid var(--ik-border); color: #f0a0b4;
+}
+.ik-theme-witchy-occult__footer { margin-top: 12px; text-align: center; font-size: 12px; color: var(--ik-sage); }
+@media (max-width: 640px) {
+  .ik-theme-witchy-occult__body { grid-template-columns: 1fr; }
+}

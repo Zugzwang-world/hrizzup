@@ -5,7 +5,7 @@ A homepage made of chunky little boxes for about, status, local time, links, upd
 The "everything at a glance" homepage: a grid of named tiles of different sizes, each one a small fact about the person. It runs four columns, then two under 760px, then one under 440px.
 
 ## Seen on
-Common indie-web pattern.
+Common indie-web pattern; no single source.
 
 ## Anatomy
 - `.ik-bento-grid-home` - root and tokens

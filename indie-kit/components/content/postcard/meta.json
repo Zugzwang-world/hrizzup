@@ -1,0 +1,26 @@
+{
+  "id": "content/postcard",
+  "name": "Postcard with stamp and postmark",
+  "category": "content",
+  "pattern": "postcard",
+  "summary": "A seaside postcard that flips from its picture side to a handwritten back with stamp, postmark and address lines.",
+  "tags": ["postcard", "stamp", "postmark", "flip", "travel", "message"],
+  "aesthetics": ["stationery", "handmade", "cottagecore"],
+  "provenance": "common-pattern",
+  "sources": [],
+  "tokens": {
+    "--ik-font": "caption font stack",
+    "--ik-hand": "handwriting font stack",
+    "--ik-card": "card back paper colour",
+    "--ik-ink": "ink colour",
+    "--ik-border": "white picture border",
+    "--ik-greet": "greeting letter colour",
+    "--ik-greet-shadow": "greeting drop-shadow colour",
+    "--ik-flip-time": "flip duration"
+  },
+  "slots": ["greeting and place name", "picture caption", "message", "address lines", "stamp and postmark SVG"],
+  "js": true,
+  "motion": "css",
+  "a11y": "The hidden side is aria-hidden; a button with aria-pressed turns the card, and clicking the card works too; reduced motion makes the flip instant.",
+  "seen_on": []
+}

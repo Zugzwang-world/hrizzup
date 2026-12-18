@@ -1,0 +1,26 @@
+{
+  "id": "media/viewfinder-camera-frame",
+  "name": "Viewfinder camera frame",
+  "category": "media",
+  "pattern": "viewfinder-camera-frame",
+  "summary": "A DSLR-style viewfinder HUD over a two-layer landscape, with tap-to-focus depth blur, zoom, grid and a shutter.",
+  "tags": ["camera", "viewfinder", "focus", "overlay", "photo", "hud"],
+  "aesthetics": ["cyber", "minimal", "terminal"],
+  "provenance": "common-pattern",
+  "sources": [],
+  "tokens": {
+    "--ik-font": "HUD font",
+    "--ik-body": "camera body colour",
+    "--ik-body-light": "camera body highlight",
+    "--ik-hud": "overlay text colour",
+    "--ik-hud-bg": "overlay bar background",
+    "--ik-focus": "focus box colour",
+    "--ik-rec": "record dot and shutter colour",
+    "--ik-focus-time": "focus travel and pull time"
+  },
+  "slots": ["scene layers", "readout texts", "state labels"],
+  "js": true,
+  "motion": "css",
+  "a11y": "Finder is focusable with arrow keys and Enter; controls are real buttons and inputs; state is a status line; reduced motion removes flash, blink and easing.",
+  "seen_on": []
+}

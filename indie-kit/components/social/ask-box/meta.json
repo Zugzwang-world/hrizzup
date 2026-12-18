@@ -1,0 +1,27 @@
+{
+  "id": "social/ask-box",
+  "name": "Anonymous question box",
+  "category": "social",
+  "pattern": "ask-box",
+  "summary": "A notebook-paper ask-me-anything form with a character counter, a post box and an answered list.",
+  "tags": ["ask", "questions", "form", "anonymous", "qa", "notebook"],
+  "aesthetics": ["stationery", "handmade", "zine"],
+  "provenance": "common-pattern",
+  "sources": [],
+  "tokens": {
+    "--ik-font": "handwriting font",
+    "--ik-paper": "paper colour",
+    "--ik-line": "ruled line colour",
+    "--ik-margin": "margin line colour",
+    "--ik-ink": "text colour",
+    "--ik-pencil": "accent and answer colour",
+    "--ik-box": "post box colour",
+    "--ik-box-dark": "post box shade",
+    "--ik-note-bg": "slip colour",
+    "--ik-drop-time": "slip drop time"
+  },
+  "slots": ["title", "blurb", "placeholder", "answered questions", "character limit (data-ik-max)"],
+  "js": true,
+  "motion": "css",
+  "a11y": "Labelled textarea, status region for feedback, count shown as text, reduced motion skips the slip drop."
+}

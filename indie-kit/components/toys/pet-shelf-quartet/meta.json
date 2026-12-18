@@ -1,0 +1,31 @@
+{
+  "id": "toys/pet-shelf-quartet",
+  "name": "Pet shelf quartet",
+  "category": "toys",
+  "pattern": "virtual-pet",
+  "summary": "Four pixel pets in egg-shaped keychain screens on a shelf; each egg links to its pet page where you feed, play with and tuck in the pet.",
+  "tags": ["pet", "tamagotchi", "pixel", "shelf", "game", "creatures"],
+  "aesthetics": ["kawaii", "pixel", "y2k"],
+  "provenance": "observed",
+  "sources": [
+    { "site": "caitsith.neocities.org", "url": "https://caitsith.neocities.org/", "note": "Four small virtual-pet images, each one linking to that pet's own page." }
+  ],
+  "tokens": {
+    "--ik-wood": "shelf light colour",
+    "--ik-wood-dark": "shelf shadow and frame",
+    "--ik-wall": "background card",
+    "--ik-ink": "text and outline colour",
+    "--ik-lcd": "screen colour",
+    "--ik-lcd-ink": "screen ink colour",
+    "--ik-accent": "buttons, bars and title",
+    "--ik-egg": "default egg colour",
+    "--ik-font": "body font",
+    "--ik-px-font": "label font",
+    "--ik-hop-time": "idle hop period"
+  },
+  "slots": ["title", "the four pets (name, blurb, palette, pixel rows) in script.js", "egg links in the HTML"],
+  "js": true,
+  "motion": "css",
+  "a11y": "Eggs are links with aria-current, actions are buttons, mood is a polite live region, and the pet moods are written in words as well as shown; hopping stops under reduced motion.",
+  "seen_on": []
+}

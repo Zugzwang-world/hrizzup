@@ -1,0 +1,25 @@
+{
+  "id": "interactions/snap-scroll-rooms",
+  "name": "Snap-scroll rooms",
+  "category": "interactions",
+  "pattern": "snap-scroll-rooms",
+  "summary": "A vertical house tour that snaps between four CSS-drawn rooms, with dot navigation and a room counter.",
+  "tags": ["scroll", "snap", "tour", "sections", "navigation", "rooms"],
+  "aesthetics": ["handmade", "zine", "cottagecore"],
+  "provenance": "common-pattern",
+  "sources": [],
+  "tokens": {
+    "--ik-font": "font",
+    "--ik-frame": "frame and outline colour",
+    "--ik-ink": "text colour",
+    "--ik-card": "caption card colour",
+    "--ik-dot": "idle navigation dot colour",
+    "--ik-dot-active": "current dot and focus colour",
+    "--ik-hint": "hint line colour",
+    "--ik-snap-time": "dot animation time"
+  },
+  "slots": ["room names (data-name)", "room captions", "room artwork", "dot labels"],
+  "js": true,
+  "motion": "css",
+  "a11y": "Native scroll snapping keeps keyboard scrolling working on a focusable labelled region; dots are buttons with aria-current; the counter is aria-live; reduced motion makes jumps instant."
+}

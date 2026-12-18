@@ -1,0 +1,133 @@
+/* Demo backdrop: a green cutting-mat desk. */
+.ik-demo { margin: 0; }
+.ik-demo__stage {
+  min-height: 100vh;
+  display: grid;
+  place-items: center;
+  padding: 16px;
+  box-sizing: border-box;
+  background-color: #2f6b52;
+  background-image:
+    linear-gradient(rgba(255, 255, 255, 0.16) 1px, transparent 1px),
+    linear-gradient(90deg, rgba(255, 255, 255, 0.16) 1px, transparent 1px),
+    linear-gradient(rgba(255, 255, 255, 0.07) 1px, transparent 1px),
+    linear-gradient(90deg, rgba(255, 255, 255, 0.07) 1px, transparent 1px);
+  background-size: 80px 80px, 80px 80px, 16px 16px, 16px 16px;
+}
+.ik-demo__desk { width: min(640px, 100%); transform: rotate(-1deg); }
+
+/* Component */
+.ik-textarea-lined-paper {
+  --ik-font: "Comic Sans MS", "Comic Neue", "Chalkboard SE", cursive;
+  --ik-line-h: 30px;
+  --ik-paper: #fffdf6;
+  --ik-rule: #9ec3e6;
+  --ik-margin: #e0646f;
+  --ik-ink: #1f3a8a;
+  --ik-edge: #cfc8b4;
+  --ik-hole: #2f6b52;
+  --ik-tab: #f0e6c8;
+  --ik-focus: #d1431f;
+  font-family: var(--ik-font);
+  color: var(--ik-ink);
+}
+.ik-textarea-lined-paper--yellow { --ik-paper: #fff3a8; --ik-rule: #c5b45e; --ik-edge: #c9b94f; }
+.ik-textarea-lined-paper__tabs { display: flex; gap: 4px; padding-left: 28px; }
+.ik-textarea-lined-paper__tab {
+  font: inherit;
+  font-size: 13px;
+  padding: 4px 12px 3px;
+  color: var(--ik-ink);
+  background: var(--ik-tab);
+  border: 1px solid var(--ik-edge);
+  border-bottom: 0;
+  border-radius: 6px 6px 0 0;
+  cursor: pointer;
+  opacity: 0.85;
+}
+.ik-textarea-lined-paper__tab[aria-pressed="true"] { background: var(--ik-paper); opacity: 1; font-weight: bold; }
+.ik-textarea-lined-paper__tab:focus-visible,
+.ik-textarea-lined-paper__btn:focus-visible { outline: 3px solid var(--ik-focus); outline-offset: 2px; }
+.ik-textarea-lined-paper__sheet {
+  position: relative;
+  padding: 10px 14px 10px 62px;
+  background: var(--ik-paper);
+  border: 1px solid var(--ik-edge);
+  box-shadow: 0 1px 0 #fff inset, 5px 6px 0 rgba(0, 0, 0, 0.3);
+}
+/* The red margin line. */
+.ik-textarea-lined-paper__sheet::before {
+  content: "";
+  position: absolute;
+  top: 0;
+  bottom: 0;
+  left: 48px;
+  width: 2px;
+  background: var(--ik-margin);
+  box-shadow: 3px 0 0 var(--ik-margin);
+  opacity: 0.8;
+}
+.ik-textarea-lined-paper__hole {
+  position: absolute;
+  left: 12px;
+  width: 18px;
+  height: 18px;
+  background: var(--ik-hole);
+  border-radius: 50%;
+  box-shadow: inset 1px 2px 3px rgba(0, 0, 0, 0.5);
+}
+.ik-textarea-lined-paper__hole:nth-child(1) { top: 12%; }
+.ik-textarea-lined-paper__hole:nth-child(2) { top: calc(50% - 9px); }
+.ik-textarea-lined-paper__hole:nth-child(3) { bottom: 12%; }
+.ik-textarea-lined-paper__label { display: block; height: var(--ik-line-h); line-height: var(--ik-line-h); font-size: 20px; font-weight: bold; }
+.ik-textarea-lined-paper__text {
+  display: block;
+  box-sizing: border-box;
+  width: 100%;
+  height: calc(var(--ik-line-h) * 8);
+  min-height: calc(var(--ik-line-h) * 4);
+  margin: 0;
+  padding: 0;
+  resize: vertical;
+  font: inherit;
+  font-size: 18px;
+  line-height: var(--ik-line-h);
+  color: var(--ik-ink);
+  background-color: transparent;
+  /* rules scroll with the text: background-attachment local */
+  background-image: linear-gradient(transparent calc(var(--ik-line-h) - 1px), var(--ik-rule) calc(var(--ik-line-h) - 1px));
+  background-size: 100% var(--ik-line-h);
+  background-attachment: local;
+  border: 0;
+  outline: 0;
+  caret-color: var(--ik-margin);
+}
+.ik-textarea-lined-paper__text::placeholder { color: #5b6fa8; opacity: 1; }
+.ik-textarea-lined-paper__sheet:focus-within { outline: 3px dashed var(--ik-focus); outline-offset: 3px; }
+.ik-textarea-lined-paper--grid .ik-textarea-lined-paper__text {
+  background-image:
+    linear-gradient(transparent calc(var(--ik-line-h) - 1px), var(--ik-rule) calc(var(--ik-line-h) - 1px)),
+    linear-gradient(90deg, transparent calc(var(--ik-line-h) - 1px), var(--ik-rule) calc(var(--ik-line-h) - 1px));
+  background-size: var(--ik-line-h) var(--ik-line-h);
+}
+.ik-textarea-lined-paper__foot { display: flex; flex-wrap: wrap; justify-content: space-between; align-items: center; gap: 8px; margin-top: 10px; padding: 6px 10px; color: #f4ffe9; font-size: 13px; background: rgba(0, 0, 0, 0.35); }
+.ik-textarea-lined-paper__count.is-near { color: #ffd37a; font-weight: bold; }
+.ik-textarea-lined-paper__btn {
+  font: inherit;
+  font-size: 13px;
+  padding: 4px 12px;
+  color: #2a2a2a;
+  background: #fffdf6;
+  border: 2px solid #2a2a2a;
+  cursor: pointer;
+  box-shadow: 3px 3px 0 #2a2a2a;
+}
+.ik-textarea-lined-paper__btn:active { transform: translate(3px, 3px); box-shadow: none; }
+.ik-textarea-lined-paper.is-tearing .ik-textarea-lined-paper__sheet { animation: ik-textarea-lined-paper-tear 0.5s ease-in forwards; }
+@keyframes ik-textarea-lined-paper-tear {
+  0% { transform: none; opacity: 1; }
+  100% { transform: translate(60px, -30px) rotate(12deg); opacity: 0; }
+}
+@media (prefers-reduced-motion: reduce) {
+  .ik-textarea-lined-paper.is-tearing .ik-textarea-lined-paper__sheet { animation: none; }
+}

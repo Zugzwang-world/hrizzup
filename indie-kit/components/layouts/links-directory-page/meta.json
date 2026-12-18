@@ -1,0 +1,29 @@
+{
+  "id": "layouts/links-directory-page",
+  "name": "Links directory page",
+  "category": "layouts",
+  "pattern": "links-directory-page",
+  "summary": "A categorised link library with descriptions, NEW and COOL tags, live search and a shelf of 88x31 link-back buttons.",
+  "tags": ["links", "directory", "buttons", "88x31", "search", "categories"],
+  "aesthetics": ["web1", "90s", "handmade"],
+  "provenance": "common-pattern",
+  "sources": [],
+  "tokens": {
+    "--ik-font": "body font",
+    "--ik-head-font": "heading font",
+    "--ik-bg": "page background",
+    "--ik-ink": "text colour",
+    "--ik-link": "link colour",
+    "--ik-visited": "visited link colour",
+    "--ik-box": "category box fill",
+    "--ik-box-edge": "category box border",
+    "--ik-head-bg": "header and category title background",
+    "--ik-head-ink": "header and category title text",
+    "--ik-tag": "accent for markers and tags"
+  },
+  "slots": ["site title", "intro line", "category names and links", "link descriptions", "tags", "button labels"],
+  "js": true,
+  "motion": "none",
+  "a11y": "The search is labelled and filters live; links have focus and visited states; columns collapse to one on narrow screens.",
+  "seen_on": []
+}

@@ -1,0 +1,68 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Sticky notes - indie-kit</title>
+<link rel="stylesheet" href="style.css">
+</head>
+<body class="ik-demo">
+<main class="ik-demo__stage">
+<!-- ik:start -->
+<section class="ik-sticky-notes" aria-label="Pinboard of sticky notes">
+  <div class="ik-sticky-notes__bar">
+    <span class="ik-sticky-notes__title">Marnie's desk wall</span>
+    <button type="button" class="ik-sticky-notes__add" data-color="butter">+ butter</button>
+    <button type="button" class="ik-sticky-notes__add" data-color="pink">+ pink</button>
+    <button type="button" class="ik-sticky-notes__add" data-color="mint">+ mint</button>
+    <button type="button" class="ik-sticky-notes__reset">tidy up</button>
+  </div>
+  <div class="ik-sticky-notes__board">
+    <article class="ik-sticky-notes__note ik-sticky-notes__note--butter" data-x="4" data-y="6" data-tilt="-3">
+      <div class="ik-sticky-notes__head">
+        <button type="button" class="ik-sticky-notes__grip" aria-label="Move this note (drag, or use arrow keys)">::::</button>
+        <button type="button" class="ik-sticky-notes__close" aria-label="Throw this note away">x</button>
+      </div>
+      <textarea class="ik-sticky-notes__text" aria-label="Note text" rows="5">buy stamps!!
+(the sheep ones, not the boring flags)</textarea>
+    </article>
+    <article class="ik-sticky-notes__note ik-sticky-notes__note--pink" data-x="36" data-y="4" data-tilt="2">
+      <div class="ik-sticky-notes__head">
+        <button type="button" class="ik-sticky-notes__grip" aria-label="Move this note (drag, or use arrow keys)">::::</button>
+        <button type="button" class="ik-sticky-notes__close" aria-label="Throw this note away">x</button>
+      </div>
+      <textarea class="ik-sticky-notes__text" aria-label="Note text" rows="5">Zine #4 deadline:
+friday. FRIDAY. glue stick is in the tea tin.</textarea>
+    </article>
+    <article class="ik-sticky-notes__note ik-sticky-notes__note--mint" data-x="67" data-y="9" data-tilt="-2">
+      <div class="ik-sticky-notes__head">
+        <button type="button" class="ik-sticky-notes__grip" aria-label="Move this note (drag, or use arrow keys)">::::</button>
+        <button type="button" class="ik-sticky-notes__close" aria-label="Throw this note away">x</button>
+      </div>
+      <textarea class="ik-sticky-notes__text" aria-label="Note text" rows="5">things the cat has knocked off the shelf: 3
+things I have forgiven: 0</textarea>
+    </article>
+    <article class="ik-sticky-notes__note ik-sticky-notes__note--butter" data-x="14" data-y="52" data-tilt="3">
+      <div class="ik-sticky-notes__head">
+        <button type="button" class="ik-sticky-notes__grip" aria-label="Move this note (drag, or use arrow keys)">::::</button>
+        <button type="button" class="ik-sticky-notes__close" aria-label="Throw this note away">x</button>
+      </div>
+      <textarea class="ik-sticky-notes__text" aria-label="Note text" rows="5">Nan's birthday 9th.
+card + the good biscuits. call BEFORE lunch.</textarea>
+    </article>
+    <article class="ik-sticky-notes__note ik-sticky-notes__note--pink" data-x="55" data-y="50" data-tilt="-4">
+      <div class="ik-sticky-notes__head">
+        <button type="button" class="ik-sticky-notes__grip" aria-label="Move this note (drag, or use arrow keys)">::::</button>
+        <button type="button" class="ik-sticky-notes__close" aria-label="Throw this note away">x</button>
+      </div>
+      <textarea class="ik-sticky-notes__text" aria-label="Note text" rows="5">drag me around.
+type on me.
+I am a very patient note.</textarea>
+    </article>
+  </div>
+</section>
+<!-- ik:end -->
+</main>
+<script src="script.js"></script>
+</body>
+</html>

@@ -1,14 +1,48 @@
 {
   "site": "bisha.neocities.org",
-  "url": "https://bisha.neocities.org/",
-  "title": "",
-  "fetched": [],
-  "summary": "Not read: the shared WebFetch budget (100 per hour) was exhausted before this site's fetch, which was rejected with HTTP 403 and not retried.",
-  "aesthetics": [],
+  "url": "https://bisha.neocities.org",
+  "title": "The Mezzo Void",
+  "fetched": [
+    "https://bisha.neocities.org/"
+  ],
+  "summary": "A tiny experimental page whose navigation is a set of draggable, clickable shapes. Minimal and mysterious.",
+  "aesthetics": [
+    "experimental",
+    "minimal"
+  ],
   "palette": [],
   "fonts": [],
-  "layout": "",
-  "elements": [],
+  "layout": "Title at top, an instruction line, shapes acting as nav, and a profile link and button at the bottom.",
+  "elements": [
+    {
+      "pattern": "new:draggable-shape-nav",
+      "category": "navigation",
+      "where": "https://bisha.neocities.org/",
+      "desc": "Navigation is a set of shapes you can drag around and click to travel, replacing any menu bar.",
+      "standout": true
+    },
+    {
+      "pattern": "buttons-88x31-set",
+      "category": "decorations",
+      "where": "https://bisha.neocities.org/",
+      "desc": "A single labelled site button holding an animated gif for link-back.",
+      "standout": false
+    },
+    {
+      "pattern": "contact-links-card",
+      "category": "social",
+      "where": "https://bisha.neocities.org/",
+      "desc": "Small text link to the profile page marked with an angle bracket.",
+      "standout": false
+    },
+    {
+      "pattern": "notice-warning-boxes",
+      "category": "content",
+      "where": "https://bisha.neocities.org/",
+      "desc": "Tiny note recommending desktop and mobile browsers.",
+      "standout": false
+    }
+  ],
   "third_party": [],
-  "notable": ""
+  "notable": "Shapes as draggable navigation."
 }

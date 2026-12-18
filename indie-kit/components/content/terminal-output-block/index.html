@@ -1,0 +1,42 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Terminal output block - indie-kit</title>
+<link rel="stylesheet" href="style.css">
+</head>
+<body class="ik-demo">
+<main class="ik-demo__stage">
+<!-- ik:start -->
+<section class="ik-terminal-output-block" aria-label="Terminal session: about this site" data-ik-speed="12">
+  <div class="ik-terminal-output-block__bezel">
+    <div class="ik-terminal-output-block__screen">
+      <div class="ik-terminal-output-block__log" role="log">
+        <p class="ik-terminal-output-block__line ik-terminal-output-block__line--cmd"><span class="ik-terminal-output-block__prompt">guest@lilypad:~$</span> <span class="ik-terminal-output-block__typed">whoami</span></p>
+        <p class="ik-terminal-output-block__line">wanderer (probably lost, definitely welcome)</p>
+        <p class="ik-terminal-output-block__line ik-terminal-output-block__line--cmd"><span class="ik-terminal-output-block__prompt">guest@lilypad:~$</span> <span class="ik-terminal-output-block__typed">cat about.txt</span></p>
+        <p class="ik-terminal-output-block__line">This is the home of Bram, who fixes radios and</p>
+        <p class="ik-terminal-output-block__line">collects bus timetables. Updated when the kettle</p>
+        <p class="ik-terminal-output-block__line">is on. Best viewed with tea.</p>
+        <p class="ik-terminal-output-block__line ik-terminal-output-block__line--cmd"><span class="ik-terminal-output-block__prompt">guest@lilypad:~$</span> <span class="ik-terminal-output-block__typed">ls -l shrines/</span></p>
+        <p class="ik-terminal-output-block__line"><span class="ik-terminal-output-block__dim">drwxr-xr-x</span>  <span class="ik-terminal-output-block__dir">kettles/</span>        <span class="ik-terminal-output-block__dim">12 items</span></p>
+        <p class="ik-terminal-output-block__line"><span class="ik-terminal-output-block__dim">drwxr-xr-x</span>  <span class="ik-terminal-output-block__dir">timetables/</span>     <span class="ik-terminal-output-block__dim">212 items</span></p>
+        <p class="ik-terminal-output-block__line"><span class="ik-terminal-output-block__dim">-rw-r--r--</span>  moth-notes.txt    <span class="ik-terminal-output-block__dim">4 KB</span></p>
+        <p class="ik-terminal-output-block__line ik-terminal-output-block__line--cmd"><span class="ik-terminal-output-block__prompt">guest@lilypad:~$</span> <span class="ik-terminal-output-block__typed">./visitors --today</span></p>
+        <p class="ik-terminal-output-block__line">17 humans, 3 bots, 1 suspiciously polite spider</p>
+        <p class="ik-terminal-output-block__line ik-terminal-output-block__line--cmd"><span class="ik-terminal-output-block__prompt">guest@lilypad:~$</span> <span class="ik-terminal-output-block__cursor" aria-hidden="true"></span></p>
+      </div>
+    </div>
+  </div>
+  <div class="ik-terminal-output-block__bar">
+    <button type="button" class="ik-terminal-output-block__btn" data-action="replay">Replay</button>
+    <button type="button" class="ik-terminal-output-block__btn" data-action="skip">Skip to end</button>
+    <span class="ik-terminal-output-block__led" aria-hidden="true"></span>
+  </div>
+</section>
+<!-- ik:end -->
+</main>
+<script src="script.js"></script>
+</body>
+</html>

@@ -23,7 +23,7 @@
   --ik-fg: #101010;
   --ik-light: #ffffff;
   --ik-dark: #6b6b6b;
-  --ik-pad: 12px;
+  --ik-pad: clamp(10px, 2vw, 16px);
   --ik-font: "MS Sans Serif", Tahoma, Geneva, Verdana, sans-serif;
   box-sizing: border-box;
   margin: 0;
@@ -50,8 +50,8 @@
   border-color: var(--ik-dark) var(--ik-light) var(--ik-light) var(--ik-dark);
   box-shadow: inset 1px 1px 0 #000000, inset -1px -1px 0 #dcdcdc;
 }
-.ik-border-bevel-set__title { margin: 0 0 4px; font-size: 14px; letter-spacing: 0.05em; text-transform: uppercase; }
-.ik-border-bevel-set__text { margin: 0; font-size: 14px; line-height: 1.45; }
+.ik-border-bevel-set__title { margin: 0 0 6px; font-size: clamp(14px, 2vw, 16px); letter-spacing: 0.05em; text-transform: uppercase; }
+.ik-border-bevel-set__text { margin: 0; font-size: clamp(14px, 2vw, 16px); line-height: 1.45; }
 
 /* Buttons share the bevel and flip it while pressed. */
 .ik-border-bevel-set__button {
@@ -71,8 +71,43 @@
 .ik-border-bevel-set__grid {
   display: grid;
   grid-template-columns: repeat(auto-fit, minmax(min(100%, 210px), 1fr));
-  gap: 16px;
-  width: min(100%, 580px);
+  gap: 18px;
+  width: 100%;
+  padding: 18px;
   box-sizing: border-box;
 }
 .ik-border-bevel-set__row { grid-column: 1 / -1; display: flex; flex-wrap: wrap; gap: 14px; justify-content: center; }
+
+/* Demo only: a grey 90s window that the sampler sits in. */
+.ik-demo__window {
+  width: min(100%, 800px);
+  box-sizing: border-box;
+  background: #c0c0c0;
+  border: 2px solid;
+  border-color: #ffffff #000000 #000000 #ffffff;
+  box-shadow: inset -1px -1px 0 #808080, inset 1px 1px 0 #dfdfdf, 6px 6px 0 #3e4644;
+}
+.ik-demo__titlebar {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  gap: 8px;
+  margin: 3px;
+  padding: 4px 6px;
+  background: linear-gradient(90deg, #1a2f6b, #3f6fb0);
+  color: #ffffff;
+  font: bold 14px "MS Sans Serif", Tahoma, Geneva, Verdana, sans-serif;
+}
+.ik-demo__caps { display: flex; gap: 3px; }
+.ik-demo__caps span {
+  display: grid;
+  place-items: center;
+  width: 18px;
+  height: 16px;
+  background: #c0c0c0;
+  color: #000000;
+  font-size: 11px;
+  line-height: 1;
+  border: 1px solid;
+  border-color: #ffffff #000000 #000000 #ffffff;
+}

@@ -1,0 +1,58 @@
+/* Demo backdrop: the page itself fills the stage. */
+.ik-demo{margin:0}
+.ik-demo__stage{min-height:100vh;box-sizing:border-box;background:#0b0508}
+
+/* Component */
+.ik-theme-gothic-vampire{--ik-bg:#0b0508;--ik-surface:#190b0f;--ik-text:#ecdcd4;--ik-accent:#8f1022;--ik-accent-text:#fbece6;--ik-border:#7b1626;--ik-heading-font:Georgia,"Times New Roman",serif;--ik-body-font:Georgia,"Times New Roman",serif;--ik-link:#ff7385;--ik-candle:#ffb454;}
+.ik-theme-gothic-vampire{box-sizing:border-box;display:grid;grid-template-rows:auto auto 1fr auto;min-height:100vh;max-width:100%;position:relative;overflow:hidden;background:var(--ik-bg);color:var(--ik-text);font:14px/1.45 var(--ik-body-font)}
+.ik-theme-gothic-vampire *,.ik-theme-gothic-vampire *::before,.ik-theme-gothic-vampire *::after{box-sizing:border-box}
+.ik-theme-gothic-vampire__banner{position:relative;overflow:hidden;padding:16px 18px;text-align:center}
+.ik-theme-gothic-vampire__title{position:relative;margin:0;font:700 clamp(26px,6vw,42px)/1.1 var(--ik-heading-font)}
+.ik-theme-gothic-vampire__tagline{position:relative;margin:4px 0 0;font-size:13px}
+.ik-theme-gothic-vampire__deco{display:none;position:absolute;pointer-events:none}
+.ik-theme-gothic-vampire__nav{position:relative}
+.ik-theme-gothic-vampire__nav ul{list-style:none;margin:0;padding:6px 10px;display:flex;flex-wrap:wrap;gap:6px;justify-content:center}
+.ik-theme-gothic-vampire__nav a{display:block;padding:6px 12px;color:var(--ik-link);text-decoration:none;font-weight:700}
+.ik-theme-gothic-vampire__body{position:relative;display:grid;grid-template-columns:minmax(0,1fr) 220px;gap:14px;padding:14px;align-items:start}
+.ik-theme-gothic-vampire__main,.ik-theme-gothic-vampire__side{display:grid;gap:14px;min-width:0;align-content:start}
+.ik-theme-gothic-vampire__box{position:relative;background:var(--ik-surface);border:2px solid var(--ik-border);padding:10px 12px;min-width:0}
+.ik-theme-gothic-vampire__heading{margin:0 0 6px;font:700 16px/1.2 var(--ik-heading-font)}
+.ik-theme-gothic-vampire__box p{margin:0 0 6px}
+.ik-theme-gothic-vampire__box p:last-child{margin-bottom:0}
+.ik-theme-gothic-vampire__link{color:var(--ik-link)}
+.ik-theme-gothic-vampire__updates ul{list-style:none;margin:0;padding:0;display:grid;gap:6px}
+.ik-theme-gothic-vampire__updates time{font-weight:700;margin-right:6px;white-space:nowrap}
+.ik-theme-gothic-vampire__badges ul{list-style:none;margin:0;padding:0;display:grid;grid-template-columns:1fr 1fr;gap:6px}
+.ik-theme-gothic-vampire__badge{display:flex;align-items:center;justify-content:center;height:31px;font:700 11px/1 var(--ik-body-font);text-decoration:none;text-align:center;padding:0 4px;color:var(--ik-accent-text);background:var(--ik-accent);border:2px solid var(--ik-border)}
+.ik-theme-gothic-vampire__count{margin:0;font:700 24px/1 "Courier New",Courier,monospace;letter-spacing:.12em;text-align:center}
+.ik-theme-gothic-vampire__footer{position:relative;padding:10px 14px;text-align:center;font-size:12px}
+.ik-theme-gothic-vampire__footer p{margin:0}
+.ik-theme-gothic-vampire a:focus-visible{outline:3px solid var(--ik-focus,var(--ik-accent));outline-offset:2px}
+@media (max-width:620px){.ik-theme-gothic-vampire__body{grid-template-columns:minmax(0,1fr)}.ik-theme-gothic-vampire__nav a{padding:6px 9px}}
+
+.ik-theme-gothic-vampire__sr{position:absolute;width:1px;height:1px;overflow:hidden;clip-path:inset(50%);white-space:nowrap}
+
+.ik-theme-gothic-vampire{background:radial-gradient(ellipse at 50% 0,#2a0a12 0,transparent 60%),repeating-linear-gradient(90deg,transparent 0 38px,rgba(123,22,38,.14) 38px 40px),var(--ik-bg)}
+.ik-theme-gothic-vampire__banner{padding:20px 18px 18px;border-bottom:3px double var(--ik-border);background:linear-gradient(#0b0508,#1d0a10)}
+.ik-theme-gothic-vampire__title{font-weight:400;font-style:italic;letter-spacing:.14em;text-transform:uppercase;font-size:clamp(26px,6vw,42px);color:#f4e6e0;text-shadow:0 0 12px rgba(193,18,31,.8),0 2px 0 #4a0a14;font-variant:small-caps}
+.ik-theme-gothic-vampire__tagline{color:#c9a9a0;font-style:italic;letter-spacing:.04em}
+.ik-theme-gothic-vampire__deco--a{display:block;right:7%;top:14px;width:46px;height:46px;border-radius:50%;box-shadow:inset -13px 4px 0 0 #efe2c8;filter:drop-shadow(0 0 8px rgba(239,226,200,.55))}
+.ik-theme-gothic-vampire__deco--b{display:block;left:7%;top:16px;width:10px;height:26px;background:linear-gradient(#f1e6cf,#cfc2a6);border-radius:2px}
+.ik-theme-gothic-vampire__deco--b::before{content:"";position:absolute;left:1px;top:-12px;width:8px;height:12px;border-radius:50% 50% 50% 50%/60% 60% 40% 40%;background:radial-gradient(circle at 50% 70%,#fff3c0,var(--ik-candle) 55%,transparent 70%);animation:ik-theme-gothic-vampire-flicker 2.2s ease-in-out infinite;transform-origin:50% 100%;box-shadow:0 0 14px 4px rgba(255,180,84,.45)}
+@keyframes ik-theme-gothic-vampire-flicker{0%,100%{transform:scaleY(1) rotate(-2deg);opacity:1}35%{transform:scaleY(1.15) rotate(2deg);opacity:.85}70%{transform:scaleY(.92) rotate(-1deg);opacity:.95}}
+.ik-theme-gothic-vampire__nav{background:#12070a;border-bottom:1px solid var(--ik-border)}
+.ik-theme-gothic-vampire__nav a{font-variant:small-caps;letter-spacing:.14em;font-weight:400;font-size:15px;color:#e9c9c0}
+.ik-theme-gothic-vampire__nav a:hover,.ik-theme-gothic-vampire__nav a:focus-visible{color:var(--ik-link);text-shadow:0 0 8px #c1121f}
+.ik-theme-gothic-vampire__nav a[aria-current]{background:var(--ik-accent);color:var(--ik-accent-text);border:1px solid var(--ik-link)}
+.ik-theme-gothic-vampire__nav li+li a::before{content:"✠";color:var(--ik-border);position:absolute;margin-left:-20px}
+.ik-theme-gothic-vampire__box{border:4px double var(--ik-border);box-shadow:0 0 0 1px #000,inset 0 0 30px rgba(0,0,0,.6)}
+.ik-theme-gothic-vampire__box::before,.ik-theme-gothic-vampire__box::after{content:"❦";position:absolute;color:var(--ik-border);font-size:14px;line-height:1;background:var(--ik-surface);padding:0 3px}
+.ik-theme-gothic-vampire__box::before{left:8px;top:-9px}
+.ik-theme-gothic-vampire__box::after{right:8px;bottom:-9px;transform:rotate(180deg)}
+.ik-theme-gothic-vampire__heading{font-variant:small-caps;font-weight:400;letter-spacing:.1em;font-size:18px;color:#f4d8d0;border-bottom:1px solid var(--ik-border);padding-bottom:4px}
+.ik-theme-gothic-vampire__box p{text-indent:1em}
+.ik-theme-gothic-vampire__updates time{color:var(--ik-link);font-style:italic}
+.ik-theme-gothic-vampire__badge{font-variant:small-caps;letter-spacing:.1em;font-weight:400;font-size:12px;border:1px double #e9c9c0;background:radial-gradient(circle,#b01830,var(--ik-accent))}
+.ik-theme-gothic-vampire__count{color:#ff7385;font-family:Georgia,serif;font-size:22px;letter-spacing:.14em;text-shadow:0 0 10px rgba(193,18,31,.8)}
+.ik-theme-gothic-vampire__footer{border-top:3px double var(--ik-border);color:#c9a9a0;font-style:italic;background:#12070a}
+@media (prefers-reduced-motion:reduce){.ik-theme-gothic-vampire__deco--b::before{animation:none}}

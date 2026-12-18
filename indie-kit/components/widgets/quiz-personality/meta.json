@@ -1,0 +1,26 @@
+{
+  "id": "widgets/quiz-personality",
+  "name": "Which-are-you quiz",
+  "category": "widgets",
+  "pattern": "quiz-personality",
+  "summary": "A five-question zine-style personality quiz with a progress strip, back button, tallied result and remembered answer.",
+  "tags": ["quiz", "personality", "result", "questions", "game", "fun"],
+  "aesthetics": ["zine", "handmade", "maximalist"],
+  "provenance": "common-pattern",
+  "sources": [],
+  "tokens": {
+    "--ik-font": "body font",
+    "--ik-display": "headline font",
+    "--ik-paper": "card colour",
+    "--ik-ink": "text and outline colour",
+    "--ik-pink": "first accent ink",
+    "--ik-blue": "second accent ink",
+    "--ik-yellow": "highlight ink",
+    "--ik-pick": "hover and chip tint"
+  },
+  "slots": ["kicker", "title", "questions and results in script.js"],
+  "js": true,
+  "motion": "css",
+  "a11y": "Fieldset with legend, native buttons, polite step count, focus moves to the result heading, reduced motion removes the stamp-in.",
+  "seen_on": []
+}

@@ -1,0 +1,30 @@
+{
+  "id": "social/profile-card-details-table",
+  "name": "Profile card with details table",
+  "category": "social",
+  "pattern": "profile-card-oldsocial",
+  "summary": "An old social-network profile: name, quote, photo, a key/value details table, contact buttons and a view-more-pics gallery.",
+  "tags": ["profile", "social", "details", "table", "avatar", "gallery"],
+  "aesthetics": ["2000s", "web1", "handmade"],
+  "provenance": "observed",
+  "sources": [
+    { "site": "combatbaby.neocities.org", "url": "https://combatbaby.neocities.org/", "note": "A profile block with a name, a quote, a key/value details table (status, hometown, sign) and a view-more-pics button." }
+  ],
+  "tokens": {
+    "--ik-font": "body font",
+    "--ik-page": "card background",
+    "--ik-ink": "text colour",
+    "--ik-bar": "top bar colour",
+    "--ik-bar-ink": "top bar text colour",
+    "--ik-head": "box heading and border colour",
+    "--ik-head-ink": "box heading text colour",
+    "--ik-line": "table lines",
+    "--ik-key": "table key cell colour",
+    "--ik-link": "link and button text colour"
+  },
+  "slots": ["name and quote", "details rows", "about text", "photos (scene classes)", "contact buttons and their messages (data-ik-act)"],
+  "js": true,
+  "motion": "none",
+  "a11y": "The details are a real table with row headers, the status is a labelled select, the gallery button reports aria-expanded, and contact feedback is a status region.",
+  "seen_on": []
+}

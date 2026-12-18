@@ -1,0 +1,109 @@
+/* Demo backdrop: dusky lilac, a soft dotted wallpaper around the game window. */
+.ik-demo { margin: 0; }
+.ik-demo__stage {
+  min-height: 100vh;
+  display: grid;
+  place-items: center;
+  padding: 14px;
+  box-sizing: border-box;
+  background-color: #2e2450;
+  background-image: radial-gradient(#4a3c78 2px, transparent 2.5px);
+  background-size: 22px 22px;
+}
+
+.ik-visual-novel-textbox {
+  --ik-font: "Trebuchet MS", "Segoe UI", Verdana, sans-serif;
+  --ik-box-bg: rgba(255, 247, 250, 0.9);
+  --ik-box-border: #d85c86;
+  --ik-ink: #35203f;
+  --ik-tag-bg: #d85c86;
+  --ik-tag-ink: #ffffff;
+  --ik-accent: #7a3aa0;
+  --ik-choice-bg: rgba(255, 247, 250, 0.94);
+  --ik-size: clamp(14px, 2.3vw, 19px);
+  position: relative;
+  width: min(100%, 860px);
+  height: min(580px, calc(100vh - 28px));
+  min-height: 440px;
+  overflow: hidden;
+  font-family: var(--ik-font);
+  color: var(--ik-ink);
+  border: 3px solid #fff;
+  border-radius: 6px;
+  box-shadow: 0 0 0 3px var(--ik-box-border), 6px 6px 0 3px rgba(0, 0, 0, 0.35);
+}
+.ik-visual-novel-textbox *, .ik-visual-novel-textbox *::before, .ik-visual-novel-textbox *::after { box-sizing: border-box; }
+.ik-visual-novel-textbox__scene { position: absolute; inset: 0; width: 100%; height: 100%; }
+.ik-visual-novel-textbox__sprite { position: absolute; left: 50%; bottom: 28%; height: 66%; transform: translateX(-50%); transition: opacity 0.4s; }
+.ik-visual-novel-textbox--narration .ik-visual-novel-textbox__sprite { opacity: 0.25; }
+.ik-visual-novel-textbox__sprite .ik-visual-novel-textbox__m-oh, .ik-visual-novel-textbox__sprite .ik-visual-novel-textbox__m-sad { display: none; }
+.ik-visual-novel-textbox__sprite[data-ik-mood="oh"] .ik-visual-novel-textbox__m-smile,
+.ik-visual-novel-textbox__sprite[data-ik-mood="sad"] .ik-visual-novel-textbox__m-smile { display: none; }
+.ik-visual-novel-textbox__sprite[data-ik-mood="oh"] .ik-visual-novel-textbox__m-oh { display: block; }
+.ik-visual-novel-textbox__sprite[data-ik-mood="sad"] .ik-visual-novel-textbox__m-sad { display: block; }
+.ik-visual-novel-textbox__eyes { animation: ik-visual-novel-textbox-blink 5s steps(1) infinite; transform-origin: 50px 62px; }
+@keyframes ik-visual-novel-textbox-blink { 0%, 94%, 100% { transform: scaleY(1); } 96% { transform: scaleY(0.1); } }
+
+.ik-visual-novel-textbox__cover { position: absolute; inset: 0 0 0 0; z-index: 1; background: none; border: 0; cursor: pointer; }
+.ik-visual-novel-textbox__cover:focus-visible { outline: 3px solid var(--ik-accent); outline-offset: -6px; }
+.ik-visual-novel-textbox__box {
+  position: absolute; z-index: 2; left: 3%; right: 3%; bottom: 14px; min-height: 28%;
+  padding: 26px 22px 40px;
+  background: var(--ik-box-bg);
+  border: 2px solid var(--ik-box-border); border-radius: 10px;
+  box-shadow: inset 0 0 0 3px rgba(255, 255, 255, 0.85);
+  pointer-events: none;
+}
+.ik-visual-novel-textbox__name {
+  position: absolute; left: 18px; top: -16px; margin: 0; padding: 3px 20px 3px 14px;
+  font-size: 0.95rem; font-weight: bold; letter-spacing: 0.04em;
+  color: var(--ik-tag-ink); background: var(--ik-tag-bg);
+  border: 2px solid #fff; border-radius: 4px 14px 4px 14px;
+  box-shadow: 2px 2px 0 rgba(0, 0, 0, 0.25);
+}
+.ik-visual-novel-textbox__name:empty { display: none; }
+.ik-visual-novel-textbox__text { margin: 0; min-height: 3.6em; font-size: var(--ik-size); line-height: 1.55; overflow-wrap: anywhere; }
+.ik-visual-novel-textbox--narration .ik-visual-novel-textbox__text { font-style: italic; }
+.ik-visual-novel-textbox__sr { position: absolute; width: 1px; height: 1px; overflow: hidden; clip-path: inset(50%); margin: 0; white-space: nowrap; }
+.ik-visual-novel-textbox__more { position: absolute; right: 22px; bottom: 36px; color: var(--ik-tag-bg); animation: ik-visual-novel-textbox-pulse 1.4s ease-in-out infinite; }
+.ik-visual-novel-textbox__more[hidden] { display: none; }
+@keyframes ik-visual-novel-textbox-pulse { 50% { transform: translateY(3px) scale(1.15); } }
+.ik-visual-novel-textbox__menu { position: absolute; left: 22px; bottom: 8px; display: flex; flex-wrap: wrap; gap: 4px; pointer-events: auto; }
+.ik-visual-novel-textbox__mbtn {
+  padding: 1px 10px; font: 0.8rem var(--ik-font); letter-spacing: 0.05em; cursor: pointer;
+  color: var(--ik-accent); background: transparent; border: 1px solid transparent; border-radius: 10px;
+}
+.ik-visual-novel-textbox__mbtn:hover { border-color: var(--ik-accent); }
+.ik-visual-novel-textbox__mbtn[aria-pressed="true"] { color: #fff; background: var(--ik-accent); }
+.ik-visual-novel-textbox__mbtn:focus-visible { outline: 2px solid var(--ik-ink); outline-offset: 1px; }
+
+.ik-visual-novel-textbox__choices {
+  position: absolute; z-index: 3; left: 50%; top: 24%; width: min(86%, 440px); transform: translateX(-50%);
+  list-style: none; margin: 0; padding: 0; display: grid; gap: 12px;
+}
+.ik-visual-novel-textbox__choices[hidden] { display: none; }
+.ik-visual-novel-textbox__choice {
+  width: 100%; padding: 10px 16px; font: bold var(--ik-size) var(--ik-font); text-align: center; cursor: pointer;
+  color: var(--ik-ink); background: var(--ik-choice-bg);
+  border: 2px solid var(--ik-box-border); border-radius: 22px;
+  box-shadow: inset 0 0 0 2px #fff, 3px 3px 0 rgba(0, 0, 0, 0.3);
+}
+.ik-visual-novel-textbox__choice:hover, .ik-visual-novel-textbox__choice:focus-visible { background: var(--ik-tag-bg); color: #fff; outline: none; }
+.ik-visual-novel-textbox__log {
+  position: absolute; z-index: 4; inset: 8px 8px 30% 8px; padding: 12px 16px; overflow: auto;
+  background: rgba(255, 247, 250, 0.96); border: 2px solid var(--ik-box-border); border-radius: 8px; font-size: 0.9rem;
+}
+.ik-visual-novel-textbox__log[hidden] { display: none; }
+.ik-visual-novel-textbox__logtitle { margin: 0 0 6px; font-weight: bold; color: var(--ik-accent); }
+.ik-visual-novel-textbox__loglist { margin: 0; padding-left: 1.2em; line-height: 1.45; }
+.ik-visual-novel-textbox__loglist b { color: var(--ik-tag-bg); }
+
+@media (max-width: 480px) {
+  .ik-visual-novel-textbox__box { padding: 24px 12px 38px; left: 2%; right: 2%; }
+  .ik-visual-novel-textbox__sprite { height: 58%; }
+  .ik-visual-novel-textbox__choices { top: 14%; }
+}
+@media (prefers-reduced-motion: reduce) {
+  .ik-visual-novel-textbox__eyes, .ik-visual-novel-textbox__more { animation: none; }
+  .ik-visual-novel-textbox__sprite { transition: none; }
+}

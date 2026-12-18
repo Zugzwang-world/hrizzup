@@ -1,0 +1,46 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Mixtape track list - indie-kit</title>
+<link rel="stylesheet" href="style.css">
+</head>
+<body class="ik-demo">
+<main class="ik-demo__stage">
+<!-- ik:start -->
+<section class="ik-mixtape-tracklist" aria-label="Mixtape">
+  <div class="ik-mixtape-tracklist__jcard">
+    <div class="ik-mixtape-tracklist__spine" aria-hidden="true"><span>BUS RIDE HOME vol.2 &#9830; side A / side B</span></div>
+    <div class="ik-mixtape-tracklist__paper">
+      <h1 class="ik-mixtape-tracklist__title">Bus Ride Home <small>vol. 2</small></h1>
+      <p class="ik-mixtape-tracklist__for">made for Juniper, who still owes me a pen</p>
+      <div class="ik-mixtape-tracklist__tabs" role="group" aria-label="Side">
+        <button type="button" class="ik-mixtape-tracklist__tab" data-side="0" aria-pressed="true">Side A</button>
+        <button type="button" class="ik-mixtape-tracklist__tab" data-side="1" aria-pressed="false">Side B</button>
+      </div>
+      <ol class="ik-mixtape-tracklist__tracks"></ol>
+      <p class="ik-mixtape-tracklist__scrawl">p.s. do NOT rewind with a pencil again</p>
+    </div>
+  </div>
+  <div class="ik-mixtape-tracklist__deck">
+    <div class="ik-mixtape-tracklist__tape" aria-hidden="true">
+      <div class="ik-mixtape-tracklist__label"><span class="ik-mixtape-tracklist__label-text">Bus Ride Home</span></div>
+      <div class="ik-mixtape-tracklist__window">
+        <span class="ik-mixtape-tracklist__reel"></span><span class="ik-mixtape-tracklist__reel"></span>
+      </div>
+    </div>
+    <p class="ik-mixtape-tracklist__now" aria-live="polite">Press a title to play.</p>
+    <div class="ik-mixtape-tracklist__buttons">
+      <button type="button" class="ik-mixtape-tracklist__btn ik-mixtape-tracklist__prev" aria-label="Previous track">&#9198;</button>
+      <button type="button" class="ik-mixtape-tracklist__btn ik-mixtape-tracklist__toggle" aria-label="Play">&#9654;</button>
+      <button type="button" class="ik-mixtape-tracklist__btn ik-mixtape-tracklist__next" aria-label="Next track">&#9197;</button>
+    </div>
+    <label class="ik-mixtape-tracklist__vol">volume <input class="ik-mixtape-tracklist__slider" type="range" min="0" max="100" value="60"></label>
+  </div>
+</section>
+<!-- ik:end -->
+</main>
+<script src="script.js"></script>
+</body>
+</html>

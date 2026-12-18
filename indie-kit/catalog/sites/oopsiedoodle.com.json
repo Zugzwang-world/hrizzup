@@ -1,14 +1,14 @@
 {
-  "title": "oopsiedoodle.com",
-  "summary": "Nothing could be read: fetch failed with a client error.",
-  "site": "oopsiedoodle.com",
-  "url": "https://oopsiedoodle.com",
-  "palette": [],
-  "fonts": [],
-  "third_party": [],
-  "aesthetics": [],
-  "elements": [],
-  "fetched": [],
-  "layout": "",
-  "notable": ""
+ "site": "oopsiedoodle.com",
+ "url": "https://oopsiedoodle.com",
+ "title": "oopsiedoodle.com",
+ "fetched": [],
+ "summary": "Not readable: fetch failed or was refused.",
+ "aesthetics": [],
+ "palette": [],
+ "fonts": [],
+ "layout": "",
+ "elements": [],
+ "third_party": [],
+ "notable": ""
 }

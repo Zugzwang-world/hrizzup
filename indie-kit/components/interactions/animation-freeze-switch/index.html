@@ -1,0 +1,48 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Animation freeze switch - indie-kit</title>
+<link rel="stylesheet" href="style.css">
+</head>
+<body class="ik-demo">
+<main class="ik-demo__stage">
+<!-- ik:start -->
+<section class="ik-animation-freeze-switch" aria-labelledby="ik-afs-title">
+  <header class="ik-animation-freeze-switch__remote">
+    <h1 class="ik-animation-freeze-switch__title" id="ik-afs-title">GIF Cupboard</h1>
+    <p class="ik-animation-freeze-switch__lede">six tiny loops that never stop. unless you ask them to.</p>
+    <div class="ik-animation-freeze-switch__pad" role="group" aria-label="Animation control">
+      <button type="button" class="ik-animation-freeze-switch__btn ik-animation-freeze-switch__btn--play" data-act="play" aria-pressed="true"><span aria-hidden="true">&#9654;</span> Play</button>
+      <button type="button" class="ik-animation-freeze-switch__btn ik-animation-freeze-switch__btn--stop" data-act="stop" aria-pressed="false"><span aria-hidden="true">&#9632;</span> Stop</button>
+    </div>
+    <p class="ik-animation-freeze-switch__led" role="status"><span class="ik-animation-freeze-switch__dot" aria-hidden="true"></span><span class="ik-animation-freeze-switch__state">rolling</span></p>
+    <p class="ik-animation-freeze-switch__tip">tip: click a picture to stop or start just that one.</p>
+  </header>
+  <div class="ik-animation-freeze-switch__grid">
+    <figure class="ik-animation-freeze-switch__frame"><button type="button" class="ik-animation-freeze-switch__shot" aria-label="Pinwheel loop, toggle">
+      <span class="ik-animation-freeze-switch__scene ik-animation-freeze-switch__scene--wheel"><i></i></span></button>
+      <figcaption>pinwheel.gif <small>8 kb</small></figcaption></figure>
+    <figure class="ik-animation-freeze-switch__frame"><button type="button" class="ik-animation-freeze-switch__shot" aria-label="Bouncing ball loop, toggle">
+      <span class="ik-animation-freeze-switch__scene ik-animation-freeze-switch__scene--ball"><i></i><b></b></span></button>
+      <figcaption>boing.gif <small>12 kb</small></figcaption></figure>
+    <figure class="ik-animation-freeze-switch__frame"><button type="button" class="ik-animation-freeze-switch__shot" aria-label="Blinking eyes loop, toggle">
+      <span class="ik-animation-freeze-switch__scene ik-animation-freeze-switch__scene--eyes"><i></i><i></i></span></button>
+      <figcaption>watching.gif <small>5 kb</small></figcaption></figure>
+    <figure class="ik-animation-freeze-switch__frame"><button type="button" class="ik-animation-freeze-switch__shot" aria-label="Equaliser bars loop, toggle">
+      <span class="ik-animation-freeze-switch__scene ik-animation-freeze-switch__scene--bars"><i></i><i></i><i></i><i></i><i></i><i></i><i></i></span></button>
+      <figcaption>bassline.gif <small>9 kb</small></figcaption></figure>
+    <figure class="ik-animation-freeze-switch__frame"><button type="button" class="ik-animation-freeze-switch__shot" aria-label="Rain loop, toggle">
+      <span class="ik-animation-freeze-switch__scene ik-animation-freeze-switch__scene--rain"><i></i><i></i></span></button>
+      <figcaption>drizzle.gif <small>14 kb</small></figcaption></figure>
+    <figure class="ik-animation-freeze-switch__frame"><button type="button" class="ik-animation-freeze-switch__shot" aria-label="Under construction tape loop, toggle">
+      <span class="ik-animation-freeze-switch__scene ik-animation-freeze-switch__scene--tape"><em>UNDER CONSTRUCTION</em></span></button>
+      <figcaption>dig-dig.gif <small>3 kb</small></figcaption></figure>
+  </div>
+</section>
+<!-- ik:end -->
+</main>
+<script src="script.js"></script>
+</body>
+</html>

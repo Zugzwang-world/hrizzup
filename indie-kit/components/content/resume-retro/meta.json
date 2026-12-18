@@ -1,0 +1,27 @@
+{
+  "id": "content/resume-retro",
+  "name": "Retro CV",
+  "category": "content",
+  "pattern": "resume-retro",
+  "summary": "Green-bar dot-matrix printout CV with tractor-feed holes, skill meters and a print-again button that types it out line by line.",
+  "tags": ["resume", "cv", "printout", "skills", "work", "about"],
+  "aesthetics": ["terminal", "os-retro", "handmade"],
+  "provenance": "common-pattern",
+  "sources": [],
+  "tokens": {
+    "--ik-font": "monospace font",
+    "--ik-paper": "paper colour",
+    "--ik-band": "green-bar stripe colour",
+    "--ik-ink": "text colour",
+    "--ik-accent": "name and section bar colour",
+    "--ik-edge": "tractor-feed edge colour",
+    "--ik-hole": "feed hole colour",
+    "--ik-meter": "skill meter fill",
+    "--ik-type-speed": "milliseconds per printed line"
+  },
+  "slots": ["name", "role line", "contact line", "jobs", "skills (meter values)", "education", "hobbies"],
+  "js": true,
+  "motion": "js",
+  "a11y": "Semantic headings and lists with meters that carry text labels; the print animation is optional, skipped under reduced motion and never hides content permanently.",
+  "seen_on": []
+}

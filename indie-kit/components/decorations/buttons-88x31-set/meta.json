@@ -1,0 +1,27 @@
+{
+  "id": "decorations/buttons-88x31-set",
+  "name": "88x31 link buttons (set)",
+  "category": "decorations",
+  "pattern": "buttons-88x31-set",
+  "summary": "Nine classic 88 by 31 link buttons drawn entirely in CSS, with bevels, tiny icons and a few animated ones.",
+  "tags": ["button", "88x31", "link", "badge", "bevel", "set"],
+  "aesthetics": ["web1", "90s", "y2k", "os-retro"],
+  "provenance": "common-pattern",
+  "sources": [],
+  "tokens": {
+    "--ik-font": "button lettering font",
+    "--ik-scale": "size multiplier over 88x31",
+    "--ik-face": "top of the face gradient",
+    "--ik-face2": "bottom of the face gradient",
+    "--ik-ink": "text colour",
+    "--ik-light": "bevel highlight",
+    "--ik-dark": "bevel shadow",
+    "--ik-accent": "spare accent for your own variants",
+    "--ik-speed": "spare timing token for your own variants"
+  },
+  "slots": ["top line", "main line", "data-ik-name", "variant modifier"],
+  "js": true,
+  "motion": "css",
+  "a11y": "Buttons are real links with visible focus and readable text; icons are decorative; animation stops under reduced motion.",
+  "seen_on": []
+}

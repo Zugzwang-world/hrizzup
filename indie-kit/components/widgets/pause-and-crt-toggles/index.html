@@ -1,0 +1,63 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Pause, CRT and clutter toggles - indie-kit</title>
+<link rel="stylesheet" href="style.css">
+</head>
+<body class="ik-demo">
+<main class="ik-demo__stage">
+<!-- ik:start -->
+<section class="ik-pause-and-crt-toggles" aria-label="Site settings">
+  <div class="ik-pause-and-crt-toggles__panel">
+    <h1 class="ik-pause-and-crt-toggles__title">SETTINGS.EXE</h1>
+    <p class="ik-pause-and-crt-toggles__intro">this site is loud on purpose. turn down whatever bothers you; i remember it for next time.</p>
+    <ul class="ik-pause-and-crt-toggles__list">
+      <li class="ik-pause-and-crt-toggles__row">
+        <button type="button" role="switch" aria-checked="false" class="ik-pause-and-crt-toggles__switch" data-setting="calm">
+          <span class="ik-pause-and-crt-toggles__knob"></span><span class="ik-pause-and-crt-toggles__state">off</span>
+        </button>
+        <div>
+          <h2 class="ik-pause-and-crt-toggles__name">pause all flashing</h2>
+          <p class="ik-pause-and-crt-toggles__why">stops every blink, marquee and twinkle. kinder to eyes and migraines.</p>
+        </div>
+      </li>
+      <li class="ik-pause-and-crt-toggles__row">
+        <button type="button" role="switch" aria-checked="true" class="ik-pause-and-crt-toggles__switch" data-setting="crt">
+          <span class="ik-pause-and-crt-toggles__knob"></span><span class="ik-pause-and-crt-toggles__state">on</span>
+        </button>
+        <div>
+          <h2 class="ik-pause-and-crt-toggles__name">old-telly scanlines</h2>
+          <p class="ik-pause-and-crt-toggles__why">the glowing lines, curved shadow and fuzzy text. switch off for crisp pages.</p>
+        </div>
+      </li>
+      <li class="ik-pause-and-crt-toggles__row">
+        <button type="button" role="switch" aria-checked="false" class="ik-pause-and-crt-toggles__switch" data-setting="plain">
+          <span class="ik-pause-and-crt-toggles__knob"></span><span class="ik-pause-and-crt-toggles__state">off</span>
+        </button>
+        <div>
+          <h2 class="ik-pause-and-crt-toggles__name">hide the busy bits</h2>
+          <p class="ik-pause-and-crt-toggles__why">removes the little sidebar screens and turns rainbow text plain white.</p>
+        </div>
+      </li>
+    </ul>
+  </div>
+  <div class="ik-pause-and-crt-toggles__monitor" aria-hidden="true">
+    <div class="ik-pause-and-crt-toggles__screen">
+      <p class="ik-pause-and-crt-toggles__rainbow">WELCOME 2 MY CORNER</p>
+      <p class="ik-pause-and-crt-toggles__new">NEW!</p>
+      <div class="ik-pause-and-crt-toggles__side">
+        <span class="ik-pause-and-crt-toggles__tv ik-pause-and-crt-toggles__tv--a"></span>
+        <span class="ik-pause-and-crt-toggles__tv ik-pause-and-crt-toggles__tv--b"></span>
+      </div>
+      <p class="ik-pause-and-crt-toggles__body">live preview of your choices. this is what every page on the site will do.</p>
+      <div class="ik-pause-and-crt-toggles__marquee"><span>~ now playing: a very long song about modem noises ~ guestbook is open ~ thanks for visiting ~</span></div>
+    </div>
+  </div>
+</section>
+<!-- ik:end -->
+</main>
+<script src="script.js"></script>
+</body>
+</html>

@@ -1,0 +1,38 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Silly are-you-human check - indie-kit</title>
+<link rel="stylesheet" href="style.css">
+</head>
+<body class="ik-demo">
+<main class="ik-demo__stage">
+<div class="ik-demo__page">
+<h1 class="ik-demo__title">Sign the Guestbook of Grandma Mabel's Garden Gnomes</h1>
+<p class="ik-demo__blurb">Gnome 47 says: "Last week a toaster tried to leave a comment. We have standards now."</p>
+<!-- ik:start -->
+<form class="ik-captcha-joke" aria-labelledby="cj-head" data-ik-open>
+  <div class="ik-captcha-joke__check">
+    <button class="ik-captcha-joke__box" type="button" role="checkbox" aria-checked="false" aria-labelledby="cj-lab"></button>
+    <span class="ik-captcha-joke__lab" id="cj-lab">I am not a robot (probably)</span>
+    <span class="ik-captcha-joke__logo" aria-hidden="true">&#9881;<small>humanity<br>check</small></span>
+  </div>
+  <div class="ik-captcha-joke__panel" hidden>
+    <h2 class="ik-captcha-joke__head" id="cj-head">Prove it</h2>
+    <p class="ik-captcha-joke__prompt" aria-live="polite"></p>
+    <div class="ik-captcha-joke__tiles" role="group" aria-label="Pick the matching squares"></div>
+    <div class="ik-captcha-joke__choices" hidden></div>
+    <p class="ik-captcha-joke__msg" role="status"></p>
+    <div class="ik-captcha-joke__bar">
+      <button class="ik-captcha-joke__btn" type="button" data-ik-new>Different puzzle</button>
+      <button class="ik-captcha-joke__btn ik-captcha-joke__btn--go" type="button" data-ik-verify>Verify</button>
+    </div>
+  </div>
+</form>
+<!-- ik:end -->
+</div>
+</main>
+<script src="script.js"></script>
+</body>
+</html>

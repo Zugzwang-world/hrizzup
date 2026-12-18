@@ -1,0 +1,28 @@
+{
+  "id": "layouts/gallery-page",
+  "name": "Gallery page",
+  "category": "layouts",
+  "pattern": "gallery-page",
+  "summary": "A museum-wall art page: six framed SVG paintings with plaques and a keyboard-friendly lightbox with captions.",
+  "tags": ["gallery", "art", "portfolio", "frames", "lightbox", "captions"],
+  "aesthetics": ["minimal", "stationery"],
+  "provenance": "common-pattern",
+  "sources": [],
+  "tokens": {
+    "--ik-font": "serif text font",
+    "--ik-label-font": "sans label font",
+    "--ik-wall": "wall top colour",
+    "--ik-wall-shade": "wall bottom colour",
+    "--ik-ink": "text colour",
+    "--ik-frame": "frame colour",
+    "--ik-mat": "mat colour",
+    "--ik-plaque": "plaque colour",
+    "--ik-spot": "spotlight tint",
+    "--ik-fade": "hover and fade time"
+  },
+  "slots": ["artist name and tagline", "navigation", "artwork SVGs", "titles, years, media, notes", "footer"],
+  "js": true,
+  "motion": "css",
+  "a11y": "Frames are buttons; the lightbox is a modal dialog with arrow, Escape and Tab handling and focus return; artworks have text descriptions; reduced motion removes fades.",
+  "seen_on": []
+}

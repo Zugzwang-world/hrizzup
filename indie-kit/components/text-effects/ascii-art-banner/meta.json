@@ -1,0 +1,26 @@
+{
+  "id": "text-effects/ascii-art-banner",
+  "name": "ASCII art banner",
+  "category": "text-effects",
+  "pattern": "ascii-art-banner",
+  "summary": "Banners drawn from plain characters with a built-in bitmap font that rescale to fill their box, on greenbar printer paper with three ink styles.",
+  "tags": ["ascii", "banner", "monospace", "text-art", "printer", "scaling"],
+  "aesthetics": ["terminal", "os-retro", "web1", "handmade"],
+  "provenance": "common-pattern",
+  "sources": [],
+  "tokens": {
+    "--ik-font": "monospace font",
+    "--ik-ink": "ink colour",
+    "--ik-paper": "paper colour",
+    "--ik-bar": "green stripe colour",
+    "--ik-band": "stripe height",
+    "--ik-hole": "tractor hole colour",
+    "--ik-edge": "tractor strip colour",
+    "--ik-accent": "print button colour"
+  },
+  "slots": ["banner words (data-ik-text)", "ink style (data-ik-style)", "note text", "job header"],
+  "js": true,
+  "motion": "js",
+  "a11y": "Each banner is role=img with the plain words as its label; controls are native; reduced motion skips the print animation.",
+  "seen_on": []
+}

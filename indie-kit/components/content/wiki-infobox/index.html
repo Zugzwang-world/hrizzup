@@ -1,0 +1,72 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Wiki infobox - indie-kit</title>
+<link rel="stylesheet" href="style.css">
+</head>
+<body class="ik-demo">
+<main class="ik-demo__stage">
+<!-- ik:start -->
+<article class="ik-wiki-infobox">
+  <h2 class="ik-wiki-infobox__heading">Little Nettling</h2>
+  <p class="ik-wiki-infobox__tagline">From the Great Unofficial Encyclopedia of Places Nobody Asked About</p>
+  <aside class="ik-wiki-infobox__box" aria-label="Little Nettling at a glance">
+    <p class="ik-wiki-infobox__name">Little Nettling</p>
+    <svg class="ik-wiki-infobox__pic" viewBox="0 0 200 110" xmlns="http://www.w3.org/2000/svg" role="img" aria-label="Drawing of a village green with a church tower and three cottages">
+      <rect width="200" height="110" fill="#bfe3f5"/>
+      <circle cx="165" cy="22" r="11" fill="#ffe27a"/>
+      <path d="M0 70 Q50 45 100 62 T200 56 V110 H0Z" fill="#6aa84f"/>
+      <path d="M0 84 Q60 70 120 84 T200 80 V110 H0Z" fill="#4e8a3a"/>
+      <rect x="86" y="34" width="14" height="36" fill="#b48a62"/>
+      <path d="M83 34 L93 16 L103 34Z" fill="#8a3b34"/>
+      <rect x="30" y="56" width="26" height="18" fill="#e8d3a2"/><path d="M27 56 L43 44 L59 56Z" fill="#a24b3c"/>
+      <rect x="128" y="58" width="30" height="16" fill="#f1c9bc"/><path d="M125 58 L143 47 L161 58Z" fill="#6e4b8a"/>
+      <rect x="40" y="63" width="6" height="11" fill="#5b3b24"/><rect x="140" y="64" width="8" height="10" fill="#5b3b24"/>
+      <ellipse cx="112" cy="94" rx="14" ry="4" fill="#7ec0ee"/>
+    </svg>
+    <p class="ik-wiki-infobox__caption">The green and St Hesper's tower, seen from the duck pond.</p>
+    <table class="ik-wiki-infobox__table">
+      <tbody>
+        <tr><th scope="row">Country</th><td><a href="#">Eastmarch</a></td></tr>
+        <tr><th scope="row">Founded</th><td>1187 (disputed)</td></tr>
+        <tr><th scope="row">Population</th><td>412 <span class="ik-wiki-infobox__small">(plus ~30 geese)</span></td></tr>
+        <tr><th scope="row">Elevation</th><td><span data-ik-m="38" data-ik-unit="m">38 m</span></td></tr>
+        <tr><th scope="row">Motto</th><td><em>"We were here first."</em></td></tr>
+        <tr><th scope="row">Known for</th><td>Giant marrow show; the Wobbly Bridge</td></tr>
+      </tbody>
+    </table>
+    <div class="ik-wiki-infobox__group">
+      <button type="button" class="ik-wiki-infobox__toggle" aria-expanded="false" aria-controls="ik-wi-climate">Climate</button>
+      <table class="ik-wiki-infobox__table ik-wiki-infobox__table--inner" id="ik-wi-climate" hidden>
+        <tbody>
+          <tr><th scope="row">Warmest (Jul)</th><td><span data-ik-c="21" data-ik-unit="c">21 &deg;C</span></td></tr>
+          <tr><th scope="row">Coldest (Jan)</th><td><span data-ik-c="2" data-ik-unit="c">2 &deg;C</span></td></tr>
+          <tr><th scope="row">Drizzle days</th><td>about 190 a year</td></tr>
+        </tbody>
+      </table>
+    </div>
+    <div class="ik-wiki-infobox__group">
+      <button type="button" class="ik-wiki-infobox__toggle" aria-expanded="false" aria-controls="ik-wi-people">Notable residents</button>
+      <table class="ik-wiki-infobox__table ik-wiki-infobox__table--inner" id="ik-wi-people" hidden>
+        <tbody>
+          <tr><th scope="row">Dame Ottoline Finch</th><td>marrow breeder</td></tr>
+          <tr><th scope="row">Rev. Tam Birtle</th><td>bell ringer, beekeeper</td></tr>
+        </tbody>
+      </table>
+    </div>
+    <p class="ik-wiki-infobox__units"><button type="button" class="ik-wiki-infobox__unit" aria-pressed="false">Show imperial units</button></p>
+  </aside>
+  <div class="ik-wiki-infobox__text">
+    <p><strong>Little Nettling</strong> is a village in the <a href="#">Eastmarch</a> lowlands, best known for its annual marrow show and a footbridge that moves when you cross it.<sup><a href="#">[1]</a></sup> Its church, <a href="#">St Hesper's</a>, has a tower slightly shorter than its own reputation.</p>
+    <p>The name is thought to come from the old word for <em>stinging plant</em>, though locals insist it was "a clerical error in 1431".<sup><a href="#">[2]</a></sup> The village green is still shared, by agreement, with eleven ducks.</p>
+    <h3 class="ik-wiki-infobox__sub">Contents</h3>
+    <ol class="ik-wiki-infobox__toc"><li><a href="#">History</a></li><li><a href="#">The Wobbly Bridge</a></li><li><a href="#">Marrow show</a></li><li><a href="#">See also</a></li></ol>
+  </div>
+</article>
+<!-- ik:end -->
+</main>
+<script src="script.js"></script>
+</body>
+</html>

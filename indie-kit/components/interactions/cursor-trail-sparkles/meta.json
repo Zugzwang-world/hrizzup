@@ -1,0 +1,27 @@
+{
+  "id": "interactions/cursor-trail-sparkles",
+  "name": "Cursor trail (sparkles)",
+  "category": "interactions",
+  "pattern": "cursor-trail-sparkles",
+  "summary": "Glitter sparkles that follow the pointer across a diary page, with an on/off button and keyboard bursts.",
+  "tags": ["cursor", "trail", "sparkles", "glitter", "pointer", "diary"],
+  "aesthetics": ["y2k", "kawaii", "dreamcore"],
+  "provenance": "common-pattern",
+  "sources": [],
+  "tokens": {
+    "--ik-font": "body font",
+    "--ik-heading-font": "labels and buttons font",
+    "--ik-page": "page background",
+    "--ik-ink": "text colour",
+    "--ik-line": "ruled line colour",
+    "--ik-margin": "margin line colour",
+    "--ik-accent": "gold highlight",
+    "--ik-accent-2": "pink highlight",
+    "--ik-spark-size": "nominal sparkle size",
+    "--ik-spark-life": "how long a sparkle lives"
+  },
+  "slots": ["diary text", "nav links", "star colours (data-ik-colors)", "trail spacing (data-ik-gap)"],
+  "js": true,
+  "motion": "css",
+  "a11y": "Decorative layer is aria-hidden and ignores the pointer; toggle is a button with aria-pressed; links burst on focus; reduced motion makes stars fade in place and less frequent."
+}

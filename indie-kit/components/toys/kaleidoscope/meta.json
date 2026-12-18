@@ -1,0 +1,26 @@
+{
+  "id": "toys/kaleidoscope",
+  "name": "Kaleidoscope",
+  "category": "toys",
+  "pattern": "kaleidoscope",
+  "summary": "A brass-tube drawing toy where every stroke is mirrored into a 6, 8 or 12 piece wheel of glowing colour, with a self-painting mode.",
+  "tags": ["drawing", "canvas", "symmetry", "toy", "mirror", "colour"],
+  "aesthetics": ["maximalist", "dreamcore", "handmade"],
+  "provenance": "common-pattern",
+  "sources": [],
+  "tokens": {
+    "--ik-font": "text font",
+    "--ik-brass": "tube brass mid tone",
+    "--ik-brass-light": "tube brass highlight",
+    "--ik-brass-dark": "tube brass shadow",
+    "--ik-glass": "empty glass colour",
+    "--ik-ink": "text colour",
+    "--ik-panel": "control panel background",
+    "--ik-accent": "selected chip colour",
+    "--ik-line-width": "stroke width in canvas pixels (a number)"
+  },
+  "slots": ["title", "instructions text", "starting segment count (data-ik-segments)"],
+  "js": true,
+  "motion": "js",
+  "a11y": "The canvas is focusable and paints with arrow keys; mode buttons use aria-pressed; auto-painting is opt-in, stops when the tab hides, and the starter art is drawn without animation."
+}

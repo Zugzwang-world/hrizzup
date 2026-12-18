@@ -1,0 +1,45 @@
+{
+  "id": "layouts/filing-cabinet-folders",
+  "name": "Filing cabinet folders",
+  "category": "layouts",
+  "pattern": "filing-cabinet-folders",
+  "summary": "A steel drawer of manila folders whose staggered tabs switch between Mysteries, Suspects, Gardening and Mail.",
+  "tags": [
+    "folders",
+    "tabs",
+    "cabinet",
+    "office",
+    "sections",
+    "layout"
+  ],
+  "aesthetics": [
+    "os-retro",
+    "stationery",
+    "handmade"
+  ],
+  "provenance": "common-pattern",
+  "sources": [],
+  "tokens": {
+    "--ik-steel": "metal colour",
+    "--ik-steel-dark": "metal shadow",
+    "--ik-steel-light": "metal highlight",
+    "--ik-manila": "folder colour",
+    "--ik-manila-dark": "back-folder colour",
+    "--ik-ink": "main text colour",
+    "--ik-stamp": "stamp ink colour",
+    "--ik-font": "main font stack",
+    "--ik-font-head": "heading font stack",
+    "--ik-font-hand": "handwritten font for sticky notes",
+    "--ik-note": "sticky note paper"
+  },
+  "slots": [
+    "drawer plate title",
+    "tab names",
+    "folder contents",
+    "stamp words"
+  ],
+  "js": true,
+  "motion": "css",
+  "a11y": "Tabs follow the tabs pattern with roving tabindex and arrow, Home and End keys; panels are role tabpanel; reduced motion removes the slide.",
+  "seen_on": []
+}

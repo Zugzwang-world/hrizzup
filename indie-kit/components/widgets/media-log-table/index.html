@@ -1,0 +1,54 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Media log table - indie-kit</title>
+<link rel="stylesheet" href="style.css">
+</head>
+<body class="ik-demo">
+<main class="ik-demo__stage">
+<!-- ik:start -->
+<section class="ik-media-log-table" aria-labelledby="ik-mlt-title">
+  <header class="ik-media-log-table__head">
+    <h1 class="ik-media-log-table__title" id="ik-mlt-title">C:\LOG\WATCHED_AND_PLAYED.DAT</h1>
+    <p class="ik-media-log-table__sub">every film and game since 2021, rated by a tired but honest person</p>
+  </header>
+  <div class="ik-media-log-table__bar">
+    <div class="ik-media-log-table__types" role="group" aria-label="Show type">
+      <button type="button" class="ik-media-log-table__type" data-ik-type="all" aria-pressed="true">[all]</button>
+      <button type="button" class="ik-media-log-table__type" data-ik-type="film" aria-pressed="false">[films]</button>
+      <button type="button" class="ik-media-log-table__type" data-ik-type="game" aria-pressed="false">[games]</button>
+    </div>
+    <p class="ik-media-log-table__avg" role="status" aria-live="polite"></p>
+  </div>
+  <div class="ik-media-log-table__wrap" tabindex="0" role="region" aria-label="Log table, scrolls sideways on small screens">
+    <table class="ik-media-log-table__table">
+      <caption class="ik-media-log-table__caption">Sortable log. Press a column name to sort.</caption>
+      <thead>
+        <tr>
+          <th scope="col" aria-sort="none"><button type="button" class="ik-media-log-table__sort" data-ik-col="title">Title</button></th>
+          <th scope="col" aria-sort="none"><button type="button" class="ik-media-log-table__sort" data-ik-col="type">Type</button></th>
+          <th scope="col" aria-sort="none"><button type="button" class="ik-media-log-table__sort" data-ik-col="year" data-ik-num="true">Year</button></th>
+          <th scope="col" aria-sort="none"><button type="button" class="ik-media-log-table__sort" data-ik-col="rating" data-ik-num="true">Rating</button></th>
+          <th scope="col">Verdict</th>
+        </tr>
+      </thead>
+      <tbody>
+        <tr data-ik-type="film"><th scope="row">The Last Ferry to Nowhere</th><td>film</td><td data-ik-v="2021">2021</td><td data-ik-v="9"><span class="ik-media-log-table__pips" aria-hidden="true"></span> 9/10</td><td>quiet, strange, perfect rain</td></tr>
+        <tr data-ik-type="game"><th scope="row">Turnip Kingdom Tactics</th><td>game</td><td data-ik-v="2022">2022</td><td data-ik-v="8"><span class="ik-media-log-table__pips" aria-hidden="true"></span> 8/10</td><td>lost 60 hours, regret nothing</td></tr>
+        <tr data-ik-type="film"><th scope="row">Aunt Dolores Robs a Bank</th><td>film</td><td data-ik-v="2023">2023</td><td data-ik-v="7"><span class="ik-media-log-table__pips" aria-hidden="true"></span> 7/10</td><td>the getaway bicycle stole the show</td></tr>
+        <tr data-ik-type="game"><th scope="row">Cave of Small Mushrooms</th><td>game</td><td data-ik-v="2021">2021</td><td data-ik-v="10"><span class="ik-media-log-table__pips" aria-hidden="true"></span> 10/10</td><td>perfect. do not read reviews. just go</td></tr>
+        <tr data-ik-type="film"><th scope="row">Robot Wedding Planners</th><td>film</td><td data-ik-v="2022">2022</td><td data-ik-v="4"><span class="ik-media-log-table__pips" aria-hidden="true"></span> 4/10</td><td>cute premise, 40 minutes too long</td></tr>
+        <tr data-ik-type="game"><th scope="row">Pixel Plumbing 2000</th><td>game</td><td data-ik-v="2023">2023</td><td data-ik-v="6"><span class="ik-media-log-table__pips" aria-hidden="true"></span> 6/10</td><td>pipes, pipes, more pipes</td></tr>
+        <tr data-ik-type="film"><th scope="row">A Month of Sundays</th><td>film</td><td data-ik-v="2024">2024</td><td data-ik-v="8"><span class="ik-media-log-table__pips" aria-hidden="true"></span> 8/10</td><td>slow and golden like honey</td></tr>
+      </tbody>
+    </table>
+  </div>
+  <p class="ik-media-log-table__foot">&gt; _ <span class="ik-media-log-table__cursor" aria-hidden="true"></span></p>
+</section>
+<!-- ik:end -->
+</main>
+<script src="script.js"></script>
+</body>
+</html>

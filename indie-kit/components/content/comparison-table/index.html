@@ -1,0 +1,46 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Comparison table - indie-kit</title>
+<link rel="stylesheet" href="style.css">
+</head>
+<body class="ik-demo">
+<main class="ik-demo__stage">
+<!-- ik:start -->
+<section class="ik-comparison-table" aria-labelledby="ik-comparison-table-title">
+  <h1 class="ik-comparison-table__title" id="ik-comparison-table-title">&#9733; Keychain Pet Showdown &#9733;</h1>
+  <p class="ik-comparison-table__intro">I bought all three egg-shaped pocket pets with my own lunch money so you do not have to. Click a pet's name to pick your favourite column.</p>
+  <label class="ik-comparison-table__toggle"><input type="checkbox" class="ik-comparison-table__diff"> only show rows where they differ</label>
+  <div class="ik-comparison-table__scroll" tabindex="0" role="region" aria-label="Comparison of three pocket pets">
+    <table class="ik-comparison-table__table">
+      <thead>
+        <tr>
+          <th scope="col" class="ik-comparison-table__corner">Feature</th>
+          <th scope="col"><button type="button" class="ik-comparison-table__pick" data-col="1" aria-pressed="false"><span aria-hidden="true">&#129370;</span> Blobbit</button></th>
+          <th scope="col"><button type="button" class="ik-comparison-table__pick" data-col="2" aria-pressed="false"><span aria-hidden="true">&#128037;</span> Peepster</button></th>
+          <th scope="col"><button type="button" class="ik-comparison-table__pick" data-col="3" aria-pressed="false"><span aria-hidden="true">&#128126;</span> Gloomp</button></th>
+        </tr>
+      </thead>
+      <tbody>
+        <tr><th scope="row">Price</th><td>$9</td><td>$12</td><td>$7</td></tr>
+        <tr><th scope="row">Battery life</th><td>3 weeks</td><td>3 weeks</td><td>5 days</td></tr>
+        <tr><th scope="row">Feeds itself if you forget</th><td><span class="ik-comparison-table__no">&#10007; never</span></td><td><span class="ik-comparison-table__yes">&#10003; once a day</span></td><td><span class="ik-comparison-table__no">&#10007; it sulks</span></td></tr>
+        <tr><th scope="row">Mini games</th><td>2</td><td>5</td><td>2</td></tr>
+        <tr><th scope="row">Survives a washing machine</th><td><span class="ik-comparison-table__yes">&#10003; yes</span></td><td><span class="ik-comparison-table__no">&#10007; no</span></td><td><span class="ik-comparison-table__no">&#10007; no</span></td></tr>
+        <tr><th scope="row">Beeps at 3am</th><td><span class="ik-comparison-table__no">&#10007; no</span></td><td><span class="ik-comparison-table__no">&#10007; no</span></td><td><span class="ik-comparison-table__yes">&#10003; loudly</span></td></tr>
+        <tr><th scope="row">Cuteness</th><td>&#9733;&#9733;&#9733;&#9733;&#9734;</td><td>&#9733;&#9733;&#9733;&#9733;&#9733;</td><td>&#9733;&#9733;&#9733;&#9734;&#9734;</td></tr>
+      </tbody>
+      <tfoot>
+        <tr><th scope="row">My verdict</th><td>Tough little guy</td><td class="ik-comparison-table__win">WINNER! Buy this one</td><td>Great if you like chaos</td></tr>
+      </tfoot>
+    </table>
+  </div>
+  <p class="ik-comparison-table__note" role="status" aria-live="polite">No favourite picked yet.</p>
+</section>
+<!-- ik:end -->
+</main>
+<script src="script.js"></script>
+</body>
+</html>

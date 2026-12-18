@@ -5,7 +5,7 @@ Four-corner decorations for boxes - zine brackets, curled flourishes, golden fle
 A content box with a decorative piece in each corner. You draw one corner as a small SVG mask; the component mirrors it into the other three. On hover or keyboard focus inside the box the corners step out 3px, as if the frame is breathing.
 
 ## Seen on
-Common indie-web pattern.
+Common indie-web pattern; no single source.
 
 ## Anatomy
 - `.ik-corner-ornaments` - the box (bracket by default); holds the tokens

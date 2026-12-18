@@ -5,7 +5,7 @@ A certificate-style 'this site is N days old' counter with years-months-days spl
 The footer flex that says how long the site has survived. Set a birth date once; the counter does the sums and can switch between days, weeks, hours and live seconds.
 
 ## Seen on
-Common indie-web pattern.
+Common indie-web pattern; no single source.
 
 ## Anatomy
 - `.ik-site-age-counter` - root paper, tokens, `data-ik-*` config

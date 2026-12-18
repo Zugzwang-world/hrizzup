@@ -1,0 +1,45 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Digital garden status - indie-kit</title>
+<link rel="stylesheet" href="style.css">
+</head>
+<body class="ik-demo">
+<main class="ik-demo__stage">
+<!-- ik:start -->
+<section class="ik-digital-garden-status" aria-label="Garden of notes">
+  <svg class="ik-digital-garden-status__sprite" width="0" height="0" aria-hidden="true" xmlns="http://www.w3.org/2000/svg">
+    <symbol id="ik-dgs-seedling" viewBox="0 0 24 24"><path d="M12 22v-9" stroke="currentColor" stroke-width="2.4" fill="none" stroke-linecap="round"/><path d="M12 14C12 9 8 7 4 8c0 4 3 6 8 6z" fill="currentColor"/><path d="M12 12c0-4 3-6 8-6 0 4-3 7-8 6z" fill="currentColor" opacity=".7"/></symbol>
+    <symbol id="ik-dgs-budding" viewBox="0 0 24 24"><path d="M12 22V11" stroke="currentColor" stroke-width="2.4" fill="none" stroke-linecap="round"/><path d="M12 18C12 14 8 13 4 14c0 3 3 5 8 4z" fill="currentColor" opacity=".7"/><path d="M12 15c0-3 3-4 7-3 0 3-3 4-7 3z" fill="currentColor" opacity=".7"/><circle cx="12" cy="7" r="3.4" fill="currentColor"/><path d="M12 3.6c-2 1.4-2 4 0 6.8 2-2.8 2-5.4 0-6.8z" fill="#fff6" /></symbol>
+    <symbol id="ik-dgs-evergreen" viewBox="0 0 24 24"><path d="M12 2l5 7h-3l4 6h-5l3 4H8l3-4H6l4-6H7z" fill="currentColor"/><rect x="10.6" y="19" width="2.8" height="4" fill="currentColor"/></symbol>
+  </svg>
+  <header class="ik-digital-garden-status__head">
+    <h2 class="ik-digital-garden-status__title">Fennel's Garden of Half-Finished Thoughts</h2>
+    <p class="ik-digital-garden-status__lede">Notes grow here. Tap a plant to water a note and watch it grow up.</p>
+  </header>
+  <div class="ik-digital-garden-status__filters" role="group" aria-label="Show notes by growth stage">
+    <button type="button" class="ik-digital-garden-status__filter" data-ik-filter="all" aria-pressed="true">All <span class="ik-digital-garden-status__n">0</span></button>
+    <button type="button" class="ik-digital-garden-status__filter" data-ik-filter="seedling" aria-pressed="false"><svg class="ik-digital-garden-status__icon" aria-hidden="true"><use href="#ik-dgs-seedling"/></svg> Seedling <span class="ik-digital-garden-status__n">0</span></button>
+    <button type="button" class="ik-digital-garden-status__filter" data-ik-filter="budding" aria-pressed="false"><svg class="ik-digital-garden-status__icon" aria-hidden="true"><use href="#ik-dgs-budding"/></svg> Budding <span class="ik-digital-garden-status__n">0</span></button>
+    <button type="button" class="ik-digital-garden-status__filter" data-ik-filter="evergreen" aria-pressed="false"><svg class="ik-digital-garden-status__icon" aria-hidden="true"><use href="#ik-dgs-evergreen"/></svg> Evergreen <span class="ik-digital-garden-status__n">0</span></button>
+  </div>
+  <ul class="ik-digital-garden-status__list">
+    <li class="ik-digital-garden-status__note" data-ik-stage="evergreen"><a class="ik-digital-garden-status__link" href="#">How I fold a paper boat that floats</a><span class="ik-digital-garden-status__date">tended 3 days ago</span><button type="button" class="ik-digital-garden-status__tag"></button></li>
+    <li class="ik-digital-garden-status__note" data-ik-stage="budding"><a class="ik-digital-garden-status__link" href="#">Notes on keeping a sourdough starter alive</a><span class="ik-digital-garden-status__date">tended last week</span><button type="button" class="ik-digital-garden-status__tag"></button></li>
+    <li class="ik-digital-garden-status__note" data-ik-stage="seedling"><a class="ik-digital-garden-status__link" href="#">Why every town should have a tool library</a><span class="ik-digital-garden-status__date">planted yesterday</span><button type="button" class="ik-digital-garden-status__tag"></button></li>
+    <li class="ik-digital-garden-status__note" data-ik-stage="budding"><a class="ik-digital-garden-status__link" href="#">A field guide to the pigeons of platform 4</a><span class="ik-digital-garden-status__date">tended 2 weeks ago</span><button type="button" class="ik-digital-garden-status__tag"></button></li>
+    <li class="ik-digital-garden-status__note" data-ik-stage="seedling"><a class="ik-digital-garden-status__link" href="#">Rainy-day playlist (still sorting)</a><span class="ik-digital-garden-status__date">planted today</span><button type="button" class="ik-digital-garden-status__tag"></button></li>
+    <li class="ik-digital-garden-status__note" data-ik-stage="evergreen"><a class="ik-digital-garden-status__link" href="#">Small rules for writing a good guestbook entry</a><span class="ik-digital-garden-status__date">tended last month</span><button type="button" class="ik-digital-garden-status__tag"></button></li>
+  </ul>
+  <footer class="ik-digital-garden-status__foot">
+    <p class="ik-digital-garden-status__msg" aria-live="polite">Garden is quiet. Nothing is wilting.</p>
+    <button type="button" class="ik-digital-garden-status__reset">replant everything</button>
+  </footer>
+</section>
+<!-- ik:end -->
+</main>
+<script src="script.js"></script>
+</body>
+</html>

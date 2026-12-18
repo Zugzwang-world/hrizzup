@@ -1,0 +1,61 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Pod playlist with thumbnails - indie-kit</title>
+<link rel="stylesheet" href="style.css">
+</head>
+<body class="ik-demo">
+<main class="ik-demo__stage">
+<!-- ik:start -->
+<section class="ik-pod-playlist-thumbs" aria-label="Pocket player with a twenty song playlist">
+  <div class="ik-pod-playlist-thumbs__pod">
+    <div class="ik-pod-playlist-thumbs__lcd">
+      <p class="ik-pod-playlist-thumbs__bar"><span>Now Playing</span><span class="ik-pod-playlist-thumbs__batt" aria-hidden="true"></span></p>
+      <p class="ik-pod-playlist-thumbs__count">Song 1 of 20</p>
+      <p class="ik-pod-playlist-thumbs__title" aria-live="polite">Press play</p>
+      <p class="ik-pod-playlist-thumbs__artist">&nbsp;</p>
+      <div class="ik-pod-playlist-thumbs__prog" role="progressbar" aria-label="Song position" aria-valuemin="0" aria-valuemax="100" aria-valuenow="0"><span></span></div>
+      <p class="ik-pod-playlist-thumbs__times"><span class="ik-pod-playlist-thumbs__now">0:00</span><span class="ik-pod-playlist-thumbs__len">0:00</span></p>
+    </div>
+    <div class="ik-pod-playlist-thumbs__wheel">
+      <button type="button" class="ik-pod-playlist-thumbs__key ik-pod-playlist-thumbs__key--up" data-act="volup" aria-label="Volume up">VOL +</button>
+      <button type="button" class="ik-pod-playlist-thumbs__key ik-pod-playlist-thumbs__key--left" data-act="prev" aria-label="Previous song">&#9198;</button>
+      <button type="button" class="ik-pod-playlist-thumbs__key ik-pod-playlist-thumbs__key--right" data-act="next" aria-label="Next song">&#9197;</button>
+      <button type="button" class="ik-pod-playlist-thumbs__key ik-pod-playlist-thumbs__key--down" data-act="voldown" aria-label="Volume down">VOL &minus;</button>
+      <button type="button" class="ik-pod-playlist-thumbs__hub" data-act="toggle" aria-label="Play or pause">&#9654;&#10074;&#10074;</button>
+    </div>
+    <p class="ik-pod-playlist-thumbs__vol" aria-hidden="true"><span></span></p>
+  </div>
+  <div class="ik-pod-playlist-thumbs__box">
+    <h1 class="ik-pod-playlist-thumbs__h">Songs I Cannot Stop Playing <small>(20)</small></h1>
+    <ol class="ik-pod-playlist-thumbs__list">
+        <li class="ik-pod-playlist-thumbs__row" data-seed="11" data-bpm="120" data-mode="maj" data-root="0"><span class="ik-pod-playlist-thumbs__t">Paper Planes at Noon</span><span class="ik-pod-playlist-thumbs__a">The Lemon Drops</span></li>
+        <li class="ik-pod-playlist-thumbs__row" data-seed="48" data-bpm="96" data-mode="min" data-root="5"><span class="ik-pod-playlist-thumbs__t">Bus Stop Weather</span><span class="ik-pod-playlist-thumbs__a">Hush Puppy Choir</span></li>
+        <li class="ik-pod-playlist-thumbs__row" data-seed="85" data-bpm="132" data-mode="min" data-root="10"><span class="ik-pod-playlist-thumbs__t">Tinfoil Moon</span><span class="ik-pod-playlist-thumbs__a">Dial Tone Saints</span></li>
+        <li class="ik-pod-playlist-thumbs__row" data-seed="122" data-bpm="108" data-mode="maj" data-root="3"><span class="ik-pod-playlist-thumbs__t">Sleepover Static</span><span class="ik-pod-playlist-thumbs__a">Marmalade Kids</span></li>
+        <li class="ik-pod-playlist-thumbs__row" data-seed="159" data-bpm="140" data-mode="maj" data-root="8"><span class="ik-pod-playlist-thumbs__t">Glitter in the Gutters</span><span class="ik-pod-playlist-thumbs__a">Pocket Comets</span></li>
+        <li class="ik-pod-playlist-thumbs__row" data-seed="196" data-bpm="88" data-mode="min" data-root="1"><span class="ik-pod-playlist-thumbs__t">Slow Dance, Fast Bike</span><span class="ik-pod-playlist-thumbs__a">Velvet Hamster</span></li>
+        <li class="ik-pod-playlist-thumbs__row" data-seed="233" data-bpm="116" data-mode="maj" data-root="6"><span class="ik-pod-playlist-thumbs__t">Cassette Summer</span><span class="ik-pod-playlist-thumbs__a">Orange Peel Radio</span></li>
+        <li class="ik-pod-playlist-thumbs__row" data-seed="270" data-bpm="100" data-mode="min" data-root="11"><span class="ik-pod-playlist-thumbs__t">Landline</span><span class="ik-pod-playlist-thumbs__a">Quiet Anthem</span></li>
+        <li class="ik-pod-playlist-thumbs__row" data-seed="307" data-bpm="124" data-mode="maj" data-root="4"><span class="ik-pod-playlist-thumbs__t">Gummy Skyline</span><span class="ik-pod-playlist-thumbs__a">Moss &amp; Lamp</span></li>
+        <li class="ik-pod-playlist-thumbs__row" data-seed="344" data-bpm="92" data-mode="min" data-root="9"><span class="ik-pod-playlist-thumbs__t">Late Bus Home</span><span class="ik-pod-playlist-thumbs__a">The Lemon Drops</span></li>
+        <li class="ik-pod-playlist-thumbs__row" data-seed="381" data-bpm="112" data-mode="maj" data-root="2"><span class="ik-pod-playlist-thumbs__t">Thrift Store Heart</span><span class="ik-pod-playlist-thumbs__a">Aunt Cassette</span></li>
+        <li class="ik-pod-playlist-thumbs__row" data-seed="418" data-bpm="136" data-mode="min" data-root="7"><span class="ik-pod-playlist-thumbs__t">Rainy Arcade</span><span class="ik-pod-playlist-thumbs__a">Pixel Orchard</span></li>
+        <li class="ik-pod-playlist-thumbs__row" data-seed="455" data-bpm="128" data-mode="maj" data-root="0"><span class="ik-pod-playlist-thumbs__t">Mixtape for Mars</span><span class="ik-pod-playlist-thumbs__a">Pocket Comets</span></li>
+        <li class="ik-pod-playlist-thumbs__row" data-seed="492" data-bpm="104" data-mode="min" data-root="5"><span class="ik-pod-playlist-thumbs__t">Sugar Wires</span><span class="ik-pod-playlist-thumbs__a">Dial Tone Saints</span></li>
+        <li class="ik-pod-playlist-thumbs__row" data-seed="529" data-bpm="118" data-mode="maj" data-root="10"><span class="ik-pod-playlist-thumbs__t">Daydream Delivery</span><span class="ik-pod-playlist-thumbs__a">Marmalade Kids</span></li>
+        <li class="ik-pod-playlist-thumbs__row" data-seed="566" data-bpm="84" data-mode="min" data-root="3"><span class="ik-pod-playlist-thumbs__t">Porch Light</span><span class="ik-pod-playlist-thumbs__a">Moss &amp; Lamp</span></li>
+        <li class="ik-pod-playlist-thumbs__row" data-seed="603" data-bpm="76" data-mode="min" data-root="8"><span class="ik-pod-playlist-thumbs__t">Static Lullaby</span><span class="ik-pod-playlist-thumbs__a">Hush Puppy Choir</span></li>
+        <li class="ik-pod-playlist-thumbs__row" data-seed="640" data-bpm="144" data-mode="maj" data-root="1"><span class="ik-pod-playlist-thumbs__t">Bicycle Bells</span><span class="ik-pod-playlist-thumbs__a">Velvet Hamster</span></li>
+        <li class="ik-pod-playlist-thumbs__row" data-seed="677" data-bpm="126" data-mode="min" data-root="6"><span class="ik-pod-playlist-thumbs__t">Roller Disco Ghost</span><span class="ik-pod-playlist-thumbs__a">Orange Peel Radio</span></li>
+        <li class="ik-pod-playlist-thumbs__row" data-seed="714" data-bpm="110" data-mode="maj" data-root="11"><span class="ik-pod-playlist-thumbs__t">Last Song of Summer</span><span class="ik-pod-playlist-thumbs__a">The Lemon Drops</span></li>
+    </ol>
+  </div>
+</section>
+<!-- ik:end -->
+</main>
+<script src="script.js"></script>
+</body>
+</html>

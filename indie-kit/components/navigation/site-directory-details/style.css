@@ -1,0 +1,139 @@
+/* Demo backdrop: an attic wall of old floral-ish wallpaper stripes. */
+.ik-demo { margin: 0; }
+.ik-demo__stage {
+  min-height: 100vh;
+  display: grid;
+  place-items: center;
+  padding: 14px;
+  box-sizing: border-box;
+  background-color: #5d7a63;
+  background-image: repeating-linear-gradient(90deg, rgba(255, 255, 255, 0.08) 0 14px, transparent 14px 28px), radial-gradient(circle at 14px 14px, rgba(255, 255, 255, 0.18) 3px, transparent 4px);
+  background-size: auto, 28px 28px;
+}
+
+.ik-site-directory-details {
+  --ik-wood: #7a4a24;
+  --ik-wood-dark: #4d2c12;
+  --ik-wood-light: #a8703c;
+  --ik-brass: #d9b45c;
+  --ik-brass-dark: #8a6a1e;
+  --ik-card: #fbf3dc;
+  --ik-ink: #2c1a0c;
+  --ik-accent: #b3341f;
+  --ik-font: Georgia, serif;
+  --ik-label-font: "Courier New", Courier, monospace;
+  --ik-open-time: 0.2s;
+  font-family: var(--ik-font);
+  color: var(--ik-ink);
+  width: min(840px, 100%);
+  padding: 14px 16px 16px;
+  background: linear-gradient(180deg, var(--ik-wood-light), var(--ik-wood));
+  border: 4px solid var(--ik-wood-dark);
+  border-radius: 6px;
+  box-shadow: inset 0 0 0 2px #c9915a, 6px 8px 0 rgba(0, 0, 0, 0.3);
+  box-sizing: border-box;
+}
+.ik-site-directory-details *,
+.ik-site-directory-details *::before,
+.ik-site-directory-details *::after { box-sizing: border-box; }
+
+.ik-site-directory-details__head { display: flex; flex-wrap: wrap; align-items: end; justify-content: space-between; gap: 6px 14px; margin-bottom: 12px; color: #fff4d8; }
+.ik-site-directory-details__title { margin: 0; font-size: clamp(24px, 6vw, 34px); font-style: italic; text-shadow: 0 2px 0 var(--ik-wood-dark); }
+.ik-site-directory-details__sub { margin: 0; flex: 1 1 100%; font-size: 14px; letter-spacing: 0.04em; margin-top: -4px; }
+.ik-site-directory-details__tools { margin: 0; display: flex; gap: 8px; flex-wrap: wrap; }
+.ik-site-directory-details__btn {
+  font-family: var(--ik-label-font);
+  font-size: 13px;
+  color: var(--ik-ink);
+  background: var(--ik-brass);
+  border: 2px solid var(--ik-brass-dark);
+  border-radius: 3px;
+  padding: 4px 10px;
+  cursor: pointer;
+  box-shadow: 0 2px 0 var(--ik-wood-dark);
+}
+.ik-site-directory-details__btn:hover { background: #ecc978; }
+.ik-site-directory-details__btn:active { transform: translateY(2px); box-shadow: none; }
+.ik-site-directory-details__btn:focus-visible { outline: 3px solid #ffffff; outline-offset: 2px; }
+
+.ik-site-directory-details__cabinet { display: grid; gap: 8px; }
+.ik-site-directory-details__drawer {
+  background: linear-gradient(180deg, #8f5a2c, var(--ik-wood));
+  border: 3px solid var(--ik-wood-dark);
+  border-radius: 4px;
+  box-shadow: inset 0 2px 0 rgba(255, 255, 255, 0.2);
+}
+.ik-site-directory-details__drawer[open] { background: #3b210e; }
+.ik-site-directory-details__summary {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 10px;
+  padding: 9px 12px;
+  list-style: none;
+  cursor: pointer;
+  position: relative;
+}
+.ik-site-directory-details__summary::-webkit-details-marker { display: none; }
+.ik-site-directory-details__summary::before {
+  content: "";
+  width: 14px;
+  height: 14px;
+  flex: 0 0 14px;
+  border-radius: 50%;
+  background: radial-gradient(circle at 35% 30%, #fff6c9, var(--ik-brass) 45%, var(--ik-brass-dark));
+  box-shadow: 0 2px 2px rgba(0, 0, 0, 0.5);
+}
+.ik-site-directory-details__label {
+  flex: 1;
+  padding: 5px 12px;
+  font-family: var(--ik-label-font);
+  font-size: clamp(14px, 3.6vw, 17px);
+  font-weight: bold;
+  text-transform: uppercase;
+  letter-spacing: 0.06em;
+  color: var(--ik-ink);
+  background: var(--ik-card);
+  border: 2px solid var(--ik-brass);
+  outline: 2px solid var(--ik-brass-dark);
+}
+.ik-site-directory-details__count {
+  flex: 0 0 auto;
+  min-width: 26px;
+  text-align: center;
+  font-family: var(--ik-label-font);
+  font-size: 13px;
+  font-weight: bold;
+  color: #fff4d8;
+  background: var(--ik-accent);
+  border-radius: 12px;
+  padding: 1px 8px;
+}
+.ik-site-directory-details__summary:hover .ik-site-directory-details__label { background: #fff9e8; }
+.ik-site-directory-details__summary:focus-visible { outline: 3px solid #ffffff; outline-offset: -3px; }
+.ik-site-directory-details__drawer[open] > .ik-site-directory-details__summary::after { content: "\25BE"; position: absolute; right: 52px; color: #fff4d8; }
+.ik-site-directory-details__drawer:not([open]) > .ik-site-directory-details__summary::after { content: "\25B8"; position: absolute; right: 52px; color: #fff4d8; }
+
+.ik-site-directory-details__cards { list-style: none; margin: 0; padding: 4px 12px 12px; display: grid; grid-template-columns: repeat(auto-fill, minmax(168px, 1fr)); gap: 8px; }
+.ik-site-directory-details__drawer[open] > .ik-site-directory-details__cards { animation: ik-site-directory-details-slide var(--ik-open-time) ease-out; }
+@keyframes ik-site-directory-details-slide { from { opacity: 0; transform: translateY(-6px); } to { opacity: 1; transform: none; } }
+.ik-site-directory-details__card {
+  display: block;
+  padding: 7px 10px;
+  font-size: 15px;
+  color: var(--ik-ink);
+  text-decoration: none;
+  background: var(--ik-card);
+  background-image: linear-gradient(transparent 22px, rgba(179, 52, 31, 0.5) 22px 23px, transparent 23px);
+  border-left: 6px solid var(--ik-accent);
+  box-shadow: 1px 2px 0 rgba(0, 0, 0, 0.4);
+}
+.ik-site-directory-details__card:hover { background-color: #fffbe9; text-decoration: underline; text-decoration-style: wavy; text-decoration-color: var(--ik-accent); }
+.ik-site-directory-details__card:focus-visible { outline: 3px solid #ffffff; outline-offset: 1px; }
+.ik-site-directory-details__card[aria-current="page"] { font-weight: bold; border-left-color: var(--ik-brass-dark); }
+.ik-site-directory-details__card[aria-current="page"]::after { content: " \2190 you are here"; font-weight: normal; font-size: 12px; color: var(--ik-accent); }
+.ik-site-directory-details__drawer--inner { margin: 0 12px 12px; }
+
+@media (prefers-reduced-motion: reduce) {
+  .ik-site-directory-details__drawer[open] > .ik-site-directory-details__cards { animation: none; }
+}

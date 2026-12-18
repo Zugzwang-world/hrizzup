@@ -1,0 +1,320 @@
+/* Demo backdrop: the page above the footer, a pale lined paper. */
+.ik-demo { margin: 0; }
+.ik-demo__stage {
+  min-height: 100vh;
+  display: flex;
+  flex-direction: column;
+  justify-content: space-between;
+  box-sizing: border-box;
+  background-color: #e9f6ff;
+  background-image: repeating-linear-gradient(0deg, transparent 0 25px, rgba(60, 120, 170, 0.13) 25px 26px);
+  font-family: "Trebuchet MS", sans-serif;
+  color: #12385c;
+}
+.ik-demo__stage > article { width: min(100%, 640px); box-sizing: border-box; margin: 0 auto; padding: 28px 24px; line-height: 1.6; }
+.ik-demo__stage > article h1 { margin: 0 0 8px; font-size: clamp(24px, 6vw, 34px); color: #1d6b3a; }
+.ik-demo__stage > article p { margin: 0; font-size: 16px; }
+
+/* Component */
+.ik-grass-critters-footer {
+  --ik-sky-top: #62b8f0;
+  --ik-sky-bottom: #cdeeff;
+  --ik-grass-back: #2f8f3d;
+  --ik-grass-mid: #46b14f;
+  --ik-grass-front: #7ad45d;
+  --ik-ground: #3b5a1c;
+  --ik-ink: #f6ffe9;
+  --ik-outline: #123a1e;
+  --ik-frog: #58c24a;
+  --ik-frog-dark: #2f8a34;
+  --ik-ladybug: #e5342b;
+  --ik-snail-shell: #f2a65a;
+  --ik-snail-body: #d9c9a1;
+  --ik-font: "Trebuchet MS", sans-serif;
+  --ik-crawl-time: 46s;
+  position: relative;
+  overflow: hidden;
+  box-sizing: border-box;
+  height: clamp(340px, 64vh, 420px);
+  font-family: var(--ik-font);
+  color: var(--ik-ink);
+  background: linear-gradient(var(--ik-sky-top), var(--ik-sky-bottom));
+}
+.ik-grass-critters-footer__sky { position: absolute; inset: 0; }
+.ik-grass-critters-footer__sun {
+  position: absolute;
+  right: 9%;
+  top: 14%;
+  width: 56px;
+  height: 56px;
+  border-radius: 50%;
+  background: radial-gradient(circle, #fffbd0 0 55%, #ffe36b 56%);
+  box-shadow: 0 0 0 10px rgba(255, 240, 150, 0.35), 0 0 0 22px rgba(255, 240, 150, 0.18);
+}
+.ik-grass-critters-footer__cloud {
+  position: absolute;
+  height: 26px;
+  border-radius: 20px;
+  background: #ffffff;
+  box-shadow: 18px -10px 0 4px #ffffff, 40px -4px 0 0 #ffffff;
+  animation: ik-grass-critters-footer-drift 60s linear infinite;
+}
+.ik-grass-critters-footer__cloud--a { top: 20%; left: 8%; width: 70px; }
+.ik-grass-critters-footer__cloud--b { top: 38%; left: 52%; width: 56px; animation-duration: 80s; animation-delay: -30s; opacity: 0.85; }
+.ik-grass-critters-footer__bee {
+  position: absolute;
+  left: 28%;
+  top: 36%;
+  width: 22px;
+  height: 14px;
+  border-radius: 50%;
+  background: repeating-linear-gradient(90deg, #ffd23a 0 5px, #2b2216 5px 8px);
+  border: 1px solid var(--ik-outline);
+  animation: ik-grass-critters-footer-buzz 9s ease-in-out infinite;
+}
+.ik-grass-critters-footer__bee i {
+  position: absolute;
+  left: 5px;
+  top: -9px;
+  width: 11px;
+  height: 9px;
+  border-radius: 50% 50% 20% 20%;
+  background: rgba(255, 255, 255, 0.85);
+  border: 1px solid #7fa6c4;
+  animation: ik-grass-critters-footer-wing 0.4s ease-in-out infinite alternate;
+  transform-origin: 50% 100%;
+}
+
+.ik-grass-critters-footer__meadow { position: absolute; inset: auto 0 0 0; height: 66%; display: flex; flex-direction: column; }
+/* the field holds grass and critters, so they always stand on top of the ground strip, however tall its text wraps */
+.ik-grass-critters-footer__field { position: relative; flex: 1 1 auto; min-height: 130px; }
+/* grass blades: zigzag edges from two stacked gradients */
+.ik-grass-critters-footer__blades {
+  position: absolute;
+  inset: auto 0 0 0;
+  background:
+    linear-gradient(135deg, var(--ik-blade) 25%, transparent 25%) 0 0 / var(--ik-w) var(--ik-h),
+    linear-gradient(225deg, var(--ik-blade) 25%, transparent 25%) 0 0 / var(--ik-w) var(--ik-h),
+    linear-gradient(var(--ik-blade), var(--ik-blade)) 0 100% / 100% calc(100% - var(--ik-h) + 4px) no-repeat;
+  background-repeat: repeat-x, repeat-x, no-repeat;
+  background-position: 0 0, 0 0, 0 100%;
+}
+.ik-grass-critters-footer__blades--back { --ik-blade: var(--ik-grass-back); --ik-w: 22px; --ik-h: 34px; top: 0; }
+.ik-grass-critters-footer__blades--mid { --ik-blade: var(--ik-grass-mid); --ik-w: 16px; --ik-h: 26px; top: 24%; }
+.ik-grass-critters-footer__blades--front { --ik-blade: var(--ik-grass-front); --ik-w: 11px; --ik-h: 20px; top: 40%; }
+.ik-grass-critters-footer__critters { position: absolute; inset: 0; z-index: 1; }
+
+.ik-grass-critters-footer__ground {
+  position: relative;
+  z-index: 3;
+  flex: none;
+  padding: 14px 16px 14px;
+  text-align: center;
+  background: linear-gradient(#4f7a26, var(--ik-ground));
+  border-top: 4px solid #8fe06a;
+}
+.ik-grass-critters-footer__text { margin: 0 0 6px; font-size: 14px; }
+.ik-grass-critters-footer__links { display: flex; flex-wrap: wrap; justify-content: center; gap: 4px 20px; font-size: 14px; }
+.ik-grass-critters-footer__links a { color: #ffffff; text-underline-offset: 4px; }
+.ik-grass-critters-footer__links a[aria-current="page"] { font-weight: bold; text-decoration: none; border-bottom: 3px solid #ffe14d; }
+.ik-grass-critters-footer__links a:focus-visible { outline: 3px solid #ffe14d; outline-offset: 3px; }
+
+/* snail: shell with a spiral, soft body, two eye stalks */
+.ik-grass-critters-footer__snail {
+  position: absolute;
+  left: 0;
+  bottom: 10px;
+  width: 52px;
+  height: 34px;
+  animation: ik-grass-critters-footer-crawl var(--ik-crawl-time) linear infinite;
+}
+.ik-grass-critters-footer__snail::before {
+  content: "";
+  position: absolute;
+  left: 0;
+  bottom: 0;
+  width: 52px;
+  height: 11px;
+  border-radius: 8px 14px 6px 6px;
+  background: var(--ik-snail-body);
+  border: 2px solid var(--ik-outline);
+  box-sizing: border-box;
+}
+.ik-grass-critters-footer__snail::after {
+  content: "";
+  position: absolute;
+  left: 8px;
+  bottom: 6px;
+  width: 26px;
+  height: 26px;
+  border-radius: 50%;
+  border: 2px solid var(--ik-outline);
+  box-sizing: border-box;
+  background: repeating-radial-gradient(circle at 55% 55%, #c46f2a 0 2px, var(--ik-snail-shell) 2px 5px);
+}
+.ik-grass-critters-footer__snail i {
+  position: absolute;
+  right: 3px;
+  bottom: 9px;
+  width: 3px;
+  height: 14px;
+  background: var(--ik-outline);
+  box-shadow: -7px 0 0 0 var(--ik-outline);
+  transform: rotate(14deg);
+}
+.ik-grass-critters-footer__snail i::before {
+  content: "";
+  position: absolute;
+  left: -2px;
+  top: -3px;
+  width: 7px;
+  height: 7px;
+  border-radius: 50%;
+  background: #ffffff;
+  border: 2px solid var(--ik-outline);
+  box-sizing: border-box;
+}
+
+/* ladybug */
+.ik-grass-critters-footer__ladybug {
+  position: absolute;
+  left: 60%;
+  bottom: 44px;
+  width: 26px;
+  height: 18px;
+  border-radius: 50% 50% 40% 40%;
+  background:
+    radial-gradient(circle at 30% 45%, #1b1b1b 0 2.5px, transparent 3px),
+    radial-gradient(circle at 70% 45%, #1b1b1b 0 2.5px, transparent 3px),
+    radial-gradient(circle at 50% 78%, #1b1b1b 0 2px, transparent 2.5px),
+    linear-gradient(90deg, transparent 48%, #1b1b1b 48% 52%, transparent 52%),
+    var(--ik-ladybug);
+  border: 2px solid var(--ik-outline);
+  box-sizing: border-box;
+  animation: ik-grass-critters-footer-wander 14s ease-in-out infinite alternate;
+}
+.ik-grass-critters-footer__ladybug::before {
+  content: "";
+  position: absolute;
+  left: -5px;
+  top: 3px;
+  width: 8px;
+  height: 10px;
+  border-radius: 50%;
+  background: #1b1b1b;
+}
+
+/* frog (a button): two bulging eyes, a wide smile */
+.ik-grass-critters-footer__frog {
+  position: absolute;
+  left: 30%;
+  bottom: 6px;
+  width: 64px;
+  height: 46px;
+  padding: 0;
+  background: none;
+  border: 0;
+  cursor: pointer;
+}
+.ik-grass-critters-footer__frog span {
+  position: absolute;
+  inset: 12px 0 0 0;
+  border-radius: 50% 50% 40% 40%;
+  background: radial-gradient(circle at 35% 25%, #8fe27e, var(--ik-frog) 50%, var(--ik-frog-dark));
+  border: 3px solid var(--ik-outline);
+  box-sizing: border-box;
+}
+.ik-grass-critters-footer__frog span::before {
+  /* mouth */
+  content: "";
+  position: absolute;
+  left: 20%;
+  right: 20%;
+  top: 46%;
+  height: 12px;
+  border: 3px solid var(--ik-outline);
+  border-top: 0;
+  border-radius: 0 0 40px 40px;
+}
+.ik-grass-critters-footer__frog span::after {
+  /* belly */
+  content: "";
+  position: absolute;
+  left: 25%;
+  right: 25%;
+  bottom: 0;
+  height: 8px;
+  background: #e8f9b0;
+  border-radius: 8px 8px 0 0;
+  opacity: 0.8;
+}
+.ik-grass-critters-footer__frog::before,
+.ik-grass-critters-footer__frog::after {
+  content: "";
+  position: absolute;
+  top: 0;
+  width: 20px;
+  height: 20px;
+  border-radius: 50%;
+  background: radial-gradient(circle at 60% 55%, #1b1b1b 0 4px, #ffffff 5px);
+  border: 3px solid var(--ik-outline);
+  box-sizing: border-box;
+  z-index: 1;
+}
+.ik-grass-critters-footer__frog::before { left: 6px; }
+.ik-grass-critters-footer__frog::after { right: 6px; }
+.ik-grass-critters-footer__frog:focus-visible { outline: 3px solid #ffe14d; outline-offset: 4px; }
+.ik-grass-critters-footer__frog--hop { animation: ik-grass-critters-footer-hop 0.7s ease-out 1; }
+
+.ik-grass-critters-footer__sign {
+  position: absolute;
+  left: 82%;
+  bottom: 30px;
+  width: 52px;
+  padding: 5px 0;
+  font: bold 11px/1.1 var(--ik-font);
+  letter-spacing: 0.1em;
+  text-align: center;
+  color: #4a2b0d;
+  background: #e8c27a;
+  border: 2px solid #4a2b0d;
+  box-shadow: 0 14px 0 -9px #4a2b0d, 0 26px 0 -9px #4a2b0d;
+}
+
+@keyframes ik-grass-critters-footer-crawl {
+  from { transform: translateX(-70px); }
+  to { transform: translateX(calc(100vw + 20px)); }
+}
+@keyframes ik-grass-critters-footer-wander {
+  from { transform: translateX(-60px) rotate(0); }
+  to { transform: translateX(80px) rotate(0); }
+}
+@keyframes ik-grass-critters-footer-hop {
+  0% { transform: translate(0, 0) scale(1, 1); }
+  18% { transform: translate(0, 0) scale(1.1, 0.8); }
+  55% { transform: translate(30px, -56px) scale(0.9, 1.15); }
+  100% { transform: translate(60px, 0) scale(1, 1); }
+}
+@keyframes ik-grass-critters-footer-drift {
+  from { transform: translateX(-120px); }
+  to { transform: translateX(110vw); }
+}
+@keyframes ik-grass-critters-footer-buzz {
+  0%, 100% { transform: translate(0, 0); }
+  25% { transform: translate(120px, -22px); }
+  50% { transform: translate(210px, 16px); }
+  75% { transform: translate(90px, 30px); }
+}
+@keyframes ik-grass-critters-footer-wing {
+  from { transform: scaleY(1); }
+  to { transform: scaleY(0.45); }
+}
+@media (prefers-reduced-motion: reduce) {
+  .ik-grass-critters-footer__cloud,
+  .ik-grass-critters-footer__bee,
+  .ik-grass-critters-footer__bee i,
+  .ik-grass-critters-footer__snail,
+  .ik-grass-critters-footer__ladybug,
+  .ik-grass-critters-footer__frog--hop { animation: none; }
+  .ik-grass-critters-footer__snail { left: 18%; }
+}

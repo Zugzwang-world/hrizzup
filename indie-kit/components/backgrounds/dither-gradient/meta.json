@@ -1,0 +1,25 @@
+{
+  "id": "backgrounds/dither-gradient",
+  "name": "Ordered dither gradient",
+  "category": "backgrounds",
+  "pattern": "dither-gradient",
+  "summary": "A slowly moving glow rendered in only four colours with an 8 by 8 Bayer dither, in five switchable palettes.",
+  "tags": ["dither", "bayer", "pixel", "gradient", "canvas", "palette"],
+  "aesthetics": ["pixel", "os-retro", "arcade", "minimal"],
+  "provenance": "common-pattern",
+  "sources": [],
+  "tokens": {
+    "--ik-p0": "darkest palette colour (the script rewrites p0 to p3 when a palette is picked)",
+    "--ik-p1": "second palette colour",
+    "--ik-p2": "third palette colour",
+    "--ik-p3": "lightest palette colour",
+    "--ik-card-bg": "window background",
+    "--ik-card-ink": "window text",
+    "--ik-card-line": "window border and shadow",
+    "--ik-font": "font"
+  },
+  "slots": ["window title", "heading", "paragraph", "palette buttons", "data-ik-pixel", "data-ik-palette", "data-ik-speed"],
+  "js": true,
+  "motion": "js",
+  "a11y": "The canvas is decorative; the palette buttons are native buttons with aria-pressed; the window is black on near-white; the loop pauses when hidden and reduced motion draws one still frame."
+}

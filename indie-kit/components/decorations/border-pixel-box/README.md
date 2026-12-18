@@ -5,7 +5,7 @@ Stepped, notched-corner boxes like old role-playing game dialogue windows, in th
 A content box whose border is built from hard box-shadows, so the corners are cut in square steps instead of rounded. It has an optional name tag and a bobbing "next" arrow. Variants: blue dialogue (default), parchment item card and green terminal save-box.
 
 ## Seen on
-Common indie-web pattern.
+Common indie-web pattern; no single source.
 
 ## Anatomy
 - `.ik-border-pixel-box` - the box; holds the tokens
@@ -13,7 +13,7 @@ Common indie-web pattern.
 - `__name` - the notched name tag on the top edge
 - `__text` - the body copy
 - `__next` - the bobbing arrow (decorative)
-- `__scene` - demo wrapper only
+- `__scene` - wrapper that lays the boxes out: the first box spans the full width, the rest sit side by side when there is room
 
 ## Customise
 | Token | Controls |

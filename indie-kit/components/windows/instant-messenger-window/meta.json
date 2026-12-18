@@ -1,0 +1,29 @@
+{
+  "id": "windows/instant-messenger-window",
+  "name": "Instant messenger window",
+  "category": "windows",
+  "pattern": "instant-messenger-window",
+  "summary": "A buddy list and chat window pair: pick a buddy, type a message, and get a typed-out canned reply.",
+  "tags": ["messenger", "chat", "buddy-list", "window", "status", "im"],
+  "aesthetics": ["y2k", "2000s", "os-retro"],
+  "provenance": "common-pattern",
+  "sources": [],
+  "tokens": {
+    "--ik-font": "interface font",
+    "--ik-bar-a": "title bar gradient base",
+    "--ik-bar-b": "title bar gradient top",
+    "--ik-bar-text": "title bar text",
+    "--ik-face": "window face",
+    "--ik-edge": "window outline",
+    "--ik-me-color": "your name colour in chat",
+    "--ik-you-color": "buddy name colour in chat",
+    "--ik-online": "online dot",
+    "--ik-away": "away dot",
+    "--ik-paper": "list and log background"
+  },
+  "slots": ["buddies and canned replies (BUDDIES in script.js)", "your screen name (data-ik-me)"],
+  "js": true,
+  "motion": "none",
+  "a11y": "Buddies are buttons, the transcript is a polite log region, the message field has a hidden label, Enter sends and Shift+Enter makes a new line.",
+  "seen_on": []
+}

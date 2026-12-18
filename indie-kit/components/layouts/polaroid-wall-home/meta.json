@@ -1,0 +1,42 @@
+{
+  "id": "layouts/polaroid-wall-home",
+  "name": "Polaroid wall home",
+  "category": "layouts",
+  "pattern": "polaroid-wall-home",
+  "summary": "A corkboard homepage of pinned polaroids; each CSS-drawn photo is a link that straightens and lifts on hover.",
+  "tags": [
+    "polaroid",
+    "photos",
+    "corkboard",
+    "gallery",
+    "home",
+    "layout"
+  ],
+  "aesthetics": [
+    "handmade",
+    "stationery",
+    "cottagecore"
+  ],
+  "provenance": "common-pattern",
+  "sources": [],
+  "tokens": {
+    "--ik-cork": "cork colour",
+    "--ik-cork-dark": "cork shade",
+    "--ik-card": "polaroid card colour",
+    "--ik-ink": "main text colour",
+    "--ik-pin": "pin colour",
+    "--ik-tape": "tape colour",
+    "--ik-title-bg": "title strip colour",
+    "--ik-font-hand": "handwriting font stack",
+    "--ik-card-width": "polaroid width"
+  },
+  "slots": [
+    "wall title and subtitle",
+    "six captions and hints",
+    "footer line"
+  ],
+  "js": false,
+  "motion": "css",
+  "a11y": "Each polaroid is one link whose text is its caption; the pictures are aria-hidden decoration; hover and focus both lift the card; reduced motion removes the transition.",
+  "seen_on": []
+}

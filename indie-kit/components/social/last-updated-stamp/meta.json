@@ -1,0 +1,28 @@
+{
+  "id": "social/last-updated-stamp",
+  "name": "Last updated stamp",
+  "category": "social",
+  "pattern": "last-updated-stamp",
+  "summary": "A rubber 'last updated' stamp on lined paper that shows the date, how long ago it was, and thumps down again on demand.",
+  "tags": ["updated", "date", "stamp", "freshness", "footer", "changelog"],
+  "aesthetics": ["handmade", "stationery", "zine"],
+  "provenance": "common-pattern",
+  "sources": [],
+  "tokens": {
+    "--ik-font": "body font of the page",
+    "--ik-stamp-font": "stamp lettering font",
+    "--ik-paper": "paper colour",
+    "--ik-ink-text": "handwriting and text colour",
+    "--ik-rule": "ruled line colour",
+    "--ik-margin": "margin line colour",
+    "--ik-stamp-ink": "stamp ink colour (changes with age)",
+    "--ik-stamp-size": "stamp size",
+    "--ik-button-bg": "button face",
+    "--ik-stamp-time": "length of the thump animation"
+  },
+  "slots": ["update date (data-ik-date, YYYY-MM-DD)", "page title and log lines"],
+  "js": true,
+  "motion": "css",
+  "a11y": "Real buttons with visible focus; the date is a time element and the freshness line is polite live text; with reduced motion the stamp just appears.",
+  "seen_on": []
+}

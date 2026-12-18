@@ -1,0 +1,46 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Sparkle overlay - indie-kit</title>
+<link rel="stylesheet" href="style.css">
+</head>
+<body class="ik-demo">
+<main class="ik-demo__stage">
+<div class="ik-demo__shrine">
+  <!-- ik:start -->
+  <h1 class="ik-demo__title">
+    <span class="ik-sparkle-overlay" data-ik-count="10" data-ik-colors="#fff3a8,#ffd0f0,#c9f1ff">Starlight Shrine</span>
+  </h1>
+  <!-- ik:end -->
+  <p class="ik-demo__lead">A tiny glitter corner for wishes, crystals and unreasonable hope.</p>
+  <div class="ik-demo__row">
+    <figure class="ik-demo__item">
+      <span class="ik-sparkle-overlay" data-ik-count="14" data-ik-colors="#ffffff,#ffe27a,#ffb8e6">
+        <span class="ik-demo__crystal" role="img" aria-label="A glowing crystal ball on a little stand"></span>
+      </span>
+      <figcaption>Gran's crystal ball. Forecast: mostly glitter.</figcaption>
+    </figure>
+    <figure class="ik-demo__item">
+      <span class="ik-sparkle-overlay" data-ik-count="8" data-ik-trigger="hover" data-ik-colors="#fff3a8,#ffffff">
+        <button type="button" class="ik-demo__wish">make a wish</button>
+      </span>
+      <figcaption class="ik-demo__reply" aria-live="polite">Hover for sparkles. Press it; nobody is watching.</figcaption>
+    </figure>
+    <figure class="ik-demo__item">
+      <span class="ik-sparkle-overlay" data-ik-count="12" data-ik-colors="#9ff2ff,#d8c7ff,#ffffff">
+        <span class="ik-demo__moon" role="img" aria-label="A painted crescent moon with a sleepy face"></span>
+      </span>
+      <figcaption>The moon, on night shift again.</figcaption>
+    </figure>
+  </div>
+  <label class="ik-demo__density">
+    glitter level (tasteful to alarming)
+    <input class="ik-sparkle-overlay__density" type="range" min="0" max="24" value="12" step="2">
+  </label>
+</div>
+</main>
+<script src="script.js"></script>
+</body>
+</html>

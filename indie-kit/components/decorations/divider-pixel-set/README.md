@@ -5,7 +5,7 @@ Six hand-pixelled horizontal rules (hearts, checker, zigzag, stars, vine, gems) 
 A family of section dividers. Each is a single `<hr>` whose shape is a tiny pixel tile repeated across, with a colour gradient showing through it. Pick a variant with a modifier class.
 
 ## Seen on
-Common indie-web pattern.
+Common indie-web pattern; no single source.
 
 Our survey of popular Neocities sites saw versions of it on:
 

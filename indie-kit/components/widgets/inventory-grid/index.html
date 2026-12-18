@@ -1,0 +1,37 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Inventory grid - indie-kit</title>
+<link rel="stylesheet" href="style.css">
+</head>
+<body class="ik-demo">
+<main class="ik-demo__stage">
+<!-- ik:start -->
+<section class="ik-inventory-grid" data-ik-cols="6" aria-labelledby="ik-inv-title">
+  <header class="ik-inventory-grid__head">
+    <h1 class="ik-inventory-grid__title" id="ik-inv-title">SALVAGER'S SATCHEL</h1>
+    <p class="ik-inventory-grid__coins" data-ik-coins>0 scrap</p>
+  </header>
+  <div class="ik-inventory-grid__body">
+    <div class="ik-inventory-grid__slots" role="listbox" aria-label="Satchel slots" aria-orientation="horizontal" data-ik-slots></div>
+    <aside class="ik-inventory-grid__detail" aria-live="polite">
+      <p class="ik-inventory-grid__glyph" data-ik-dglyph aria-hidden="true"></p>
+      <h2 class="ik-inventory-grid__dname" data-ik-dname>Nothing selected</h2>
+      <p class="ik-inventory-grid__rarity" data-ik-drarity></p>
+      <p class="ik-inventory-grid__desc" data-ik-ddesc>Hover or focus a slot to peek. Click to pick it up.</p>
+      <div class="ik-inventory-grid__actions">
+        <button class="ik-inventory-grid__btn" type="button" data-ik-sell disabled>Sell for scrap</button>
+        <button class="ik-inventory-grid__btn ik-inventory-grid__btn--alt" type="button" data-ik-sort>Tidy up</button>
+        <button class="ik-inventory-grid__btn ik-inventory-grid__btn--alt" type="button" data-ik-reset>Refill satchel</button>
+      </div>
+    </aside>
+  </div>
+  <div class="ik-inventory-grid__tip" data-ik-tip role="tooltip" hidden></div>
+</section>
+<!-- ik:end -->
+</main>
+<script src="script.js"></script>
+</body>
+</html>

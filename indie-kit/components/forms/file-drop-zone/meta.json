@@ -1,0 +1,28 @@
+{
+  "id": "forms/file-drop-zone",
+  "name": "File drop zone",
+  "category": "forms",
+  "pattern": "file-drop-zone",
+  "summary": "A dashed airmail-style hatch that accepts dragged or browsed files, lists them with pretend upload bars and lets you remove them.",
+  "tags": ["upload", "drag-drop", "file", "input", "form", "progress"],
+  "aesthetics": ["handmade", "stationery", "web1"],
+  "provenance": "common-pattern",
+  "sources": [],
+  "tokens": {
+    "--ik-font": "font",
+    "--ik-ink": "text and outline colour",
+    "--ik-paper": "hatch background",
+    "--ik-paper-hot": "hatch background on hover or drag",
+    "--ik-edge": "dashed border colour",
+    "--ik-accent": "hot colour (drag-over, stamp, remove)",
+    "--ik-ok": "delivered colour",
+    "--ik-bar": "progress and focus colour",
+    "--ik-card": "file row background",
+    "--ik-hover-time": "hover transition length"
+  },
+  "slots": ["title and hint text", "stamp text", "data-ik-max (file limit)", "data-ik-speed (fake upload speed)", "sample file names"],
+  "js": true,
+  "motion": "css",
+  "a11y": "The hatch is a focusable button (Enter or Space opens the file picker), file rows have labelled remove buttons, and progress is announced through a polite live list; reduced motion skips the fake progress.",
+  "seen_on": []
+}

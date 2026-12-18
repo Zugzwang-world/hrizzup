@@ -1,0 +1,45 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Hanging sign - indie-kit</title>
+<link rel="stylesheet" href="style.css">
+</head>
+<body class="ik-demo">
+<main class="ik-demo__stage">
+<!-- ik:start -->
+<section class="ik-hanging-sign" data-ik-side="open" aria-label="Shop front">
+  <div class="ik-hanging-sign__arm" aria-hidden="true"><span class="ik-hanging-sign__scroll"></span></div>
+  <div class="ik-hanging-sign__hang">
+    <div class="ik-hanging-sign__swing">
+      <div class="ik-hanging-sign__chains" aria-hidden="true">
+        <span class="ik-hanging-sign__chain"></span>
+        <span class="ik-hanging-sign__chain"></span>
+      </div>
+      <div class="ik-hanging-sign__board">
+        <div class="ik-hanging-sign__face ik-hanging-sign__face--open">
+          <p class="ik-hanging-sign__kicker">second-hand books &amp; mended things</p>
+          <h1 class="ik-hanging-sign__name">The Moth &amp; Marrow</h1>
+          <p class="ik-hanging-sign__line">~ OPEN ~</p>
+          <p class="ik-hanging-sign__small">walk in, the bell is cross but kind</p>
+        </div>
+        <div class="ik-hanging-sign__face ik-hanging-sign__face--closed" aria-hidden="true">
+          <p class="ik-hanging-sign__kicker">sorry, sorry, sorry</p>
+          <h2 class="ik-hanging-sign__name">CLOSED</h2>
+          <p class="ik-hanging-sign__small">back in ten minutes (gone to look at ducks)</p>
+        </div>
+      </div>
+      <div class="ik-hanging-sign__tag" aria-hidden="true"><span>est. 1962</span></div>
+    </div>
+  </div>
+  <div class="ik-hanging-sign__controls">
+    <button class="ik-hanging-sign__btn" type="button" data-ik-action="flip">Flip the sign</button>
+    <button class="ik-hanging-sign__btn" type="button" data-ik-action="push">Give it a push</button>
+  </div>
+</section>
+<!-- ik:end -->
+</main>
+<script src="script.js"></script>
+</body>
+</html>

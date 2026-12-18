@@ -1,0 +1,27 @@
+{
+  "id": "decorations/cloud-header",
+  "name": "Cloud header",
+  "category": "decorations",
+  "pattern": "cloud-header",
+  "summary": "A blue sky header with drifting CSS clouds, a sun and a puffy cloud bank that the title and nav float above.",
+  "tags": ["clouds", "header", "sky", "banner", "weather", "title"],
+  "aesthetics": ["kawaii", "dreamcore", "web1"],
+  "provenance": "common-pattern",
+  "sources": [],
+  "tokens": {
+    "--ik-sky-top": "sky colour at the top",
+    "--ik-sky-bottom": "sky colour near the horizon",
+    "--ik-cloud": "cloud colour",
+    "--ik-cloud-shade": "cloud underside shade",
+    "--ik-sun": "sun colour",
+    "--ik-title-color": "outline and text accent colour",
+    "--ik-link-color": "nav pill colour",
+    "--ik-font": "heading and nav font",
+    "--ik-drift": "time for a cloud to cross the sky"
+  },
+  "slots": ["site title", "tagline", "nav links"],
+  "js": false,
+  "motion": "css",
+  "a11y": "The sky is decorative and hidden from screen readers; the current page link has aria-current; with reduced motion the clouds sit still.",
+  "seen_on": []
+}

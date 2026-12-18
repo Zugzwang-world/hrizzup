@@ -1,0 +1,34 @@
+{
+  "id": "media/video-highlights-shelf",
+  "name": "Video highlights shelf",
+  "category": "media",
+  "pattern": "video-highlights-box",
+  "summary": "A wooden shelf of highlighted videos, each with a drawn playable frame, scrubber, title, date and small platform icon links.",
+  "tags": ["video", "highlights", "player", "platform-links", "shelf", "clips"],
+  "aesthetics": ["handmade", "2000s", "scene"],
+  "provenance": "observed",
+  "sources": [
+    {
+      "site": "thenitpickycat.neocities.org",
+      "url": "https://thenitpickycat.neocities.org/",
+      "note": "The home page highlights a few videos, each with a title, a date, small platform icon links and a built-in video player."
+    }
+  ],
+  "tokens": {
+    "--ik-font": "body font",
+    "--ik-mono": "label and time font",
+    "--ik-board": "shelf wood colour",
+    "--ik-board-dark": "shelf shade",
+    "--ik-card": "clip card colour",
+    "--ik-ink": "text colour",
+    "--ik-neon": "heading glow and focus colour",
+    "--ik-a": "first platform icon colour and play hover",
+    "--ik-b": "second platform icon colour",
+    "--ik-c": "third platform icon colour"
+  },
+  "slots": ["heading and intro", "per clip: title, date, duration (data-ik-duration), scene, platform links"],
+  "js": true,
+  "motion": "js",
+  "a11y": "Play is a labelled button that flips between Play and Pause; the seek bar is a native range input; icon links have text labels; with reduced motion the scenes update four times a second instead of every frame.",
+  "seen_on": []
+}

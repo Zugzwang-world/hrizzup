@@ -1,0 +1,34 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>TV static noise - indie-kit</title>
+<link rel="stylesheet" href="style.css">
+</head>
+<body class="ik-demo">
+<main class="ik-demo__stage">
+<!-- ik:start -->
+<div class="ik-tv-static-noise" data-ik-mode="snow" data-ik-fps="10">
+  <div class="ik-tv-static-noise__card-art" aria-hidden="true">
+    <span></span><span></span><span></span><span></span><span></span><span></span><span></span>
+  </div>
+  <canvas class="ik-tv-static-noise__canvas" aria-hidden="true"></canvas>
+  <div class="ik-tv-static-noise__roll" aria-hidden="true"></div>
+  <div class="ik-tv-static-noise__glass" aria-hidden="true"></div>
+  <section class="ik-tv-static-noise__osd" aria-label="Channel notice">
+    <p class="ik-tv-static-noise__channel"><span>CH 03</span><span class="ik-tv-static-noise__state">NO SIGNAL</span></p>
+    <h1 class="ik-tv-static-noise__title">Please stand by</h1>
+    <p class="ik-tv-static-noise__text">The late-night picture has wandered off to find its antenna. In the meantime: the site is still here, the guestbook is still open, and the kettle is on.</p>
+    <div class="ik-tv-static-noise__tune" role="group" aria-label="Reception">
+      <button type="button" class="ik-tv-static-noise__btn" data-ik-set="snow" aria-pressed="true">Snow</button>
+      <button type="button" class="ik-tv-static-noise__btn" data-ik-set="ghost" aria-pressed="false">Ghost</button>
+      <button type="button" class="ik-tv-static-noise__btn" data-ik-set="clear" aria-pressed="false">Tune in</button>
+    </div>
+  </section>
+</div>
+<!-- ik:end -->
+</main>
+<script src="script.js"></script>
+</body>
+</html>

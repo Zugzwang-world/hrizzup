@@ -1,0 +1,27 @@
+{
+  "id": "interactions/eyes-follow-cursor",
+  "name": "Eyes follow cursor",
+  "category": "interactions",
+  "pattern": "eyes-follow-cursor",
+  "summary": "A dark closet of glowing cartoon eyes whose pupils all track the pointer, with random blinks and a Boo button.",
+  "tags": ["eyes", "cursor", "follow", "pointer", "mascot", "blink"],
+  "aesthetics": ["spooky", "handmade", "scene"],
+  "provenance": "common-pattern",
+  "sources": [],
+  "tokens": {
+    "--ik-font": "caption font",
+    "--ik-dark": "closet darkness",
+    "--ik-dark-lift": "lighter centre of the closet",
+    "--ik-wood": "door frame colour",
+    "--ik-wood-light": "door frame highlight",
+    "--ik-eye-white": "eyeball colour",
+    "--ik-pupil": "pupil colour",
+    "--ik-text": "caption text colour",
+    "--ik-eyelid": "eyelid colour"
+  },
+  "slots": ["caption text", "door sign text", "eye pairs (add or remove)"],
+  "js": true,
+  "motion": "js",
+  "a11y": "Eyes are decorative; when keyboard focus moves, they look at the focused element; reduced motion stops blinking and removes easing.",
+  "seen_on": []
+}

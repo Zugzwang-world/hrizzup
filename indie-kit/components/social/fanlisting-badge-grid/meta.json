@@ -1,0 +1,27 @@
+{
+  "id": "social/fanlisting-badge-grid",
+  "name": "Fanlisting badge grid",
+  "category": "social",
+  "pattern": "cliques-fanlistings",
+  "summary": "Forty small linked fan badges you can filter by theme and click for a member number, followed by two collapsible clique lists.",
+  "tags": ["fanlisting", "clique", "badges", "membership", "grid", "lists"],
+  "aesthetics": ["web1", "kawaii", "2000s"],
+  "provenance": "observed",
+  "sources": [
+    { "site": "vanillamilkshake.neocities.org", "url": "https://vanillamilkshake.neocities.org/", "note": "A grid of about forty small linked fan badges for fanlistings, followed by lists of cliques." }
+  ],
+  "tokens": {
+    "--ik-font": "body font",
+    "--ik-page": "card background",
+    "--ik-ink": "text colour",
+    "--ik-edge": "border and accent colour",
+    "--ik-chip": "chip and detail background",
+    "--ik-panel": "grid and list background",
+    "--ik-tile-w": "minimum badge width"
+  },
+  "slots": ["title and subtitle", "fanlisting list in script.js (name, glyph, category)", "clique lists", "filter chips"],
+  "js": true,
+  "motion": "none",
+  "a11y": "Filters are toggle buttons, badges are links with names, the selected badge is aria-current, the detail line is a polite live region, and clique lists are native details elements.",
+  "seen_on": []
+}

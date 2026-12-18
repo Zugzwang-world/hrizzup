@@ -1,0 +1,48 @@
+{
+  "id": "content/cafe-menu-icon-bullets",
+  "name": "Cafe menu with icon bullets",
+  "category": "content",
+  "pattern": "menu-board",
+  "summary": "A pretend cafe menu of repeated blocks: icon header, drawn-bullet item list, a full-width illustration and a small clover note, with a tray you can fill.",
+  "tags": [
+    "menu",
+    "cafe",
+    "food",
+    "list",
+    "illustration",
+    "price"
+  ],
+  "aesthetics": [
+    "cottagecore",
+    "kawaii",
+    "handmade"
+  ],
+  "provenance": "observed",
+  "sources": [
+    {
+      "site": "nyaa.neocities.org",
+      "url": "https://nyaa.neocities.org/cafe",
+      "note": "A cafe page built from repeated entry blocks: an icon header, a bulleted item list with icon bullets, a full-width illustration and a small clover note."
+    }
+  ],
+  "tokens": {
+    "--ik-paper": "menu paper",
+    "--ik-ink": "text",
+    "--ik-line": "drawn outline colour",
+    "--ik-accent": "green accent",
+    "--ik-pick": "picked-item highlight",
+    "--ik-note": "clover note background",
+    "--ik-display": "heading font",
+    "--ik-body": "body font"
+  },
+  "slots": [
+    "menu title",
+    "block heading and header icon",
+    "item names and prices (data-ik-price)",
+    "illustration SVG",
+    "clover note text"
+  ],
+  "js": true,
+  "motion": "none",
+  "a11y": "Items are real buttons with `aria-pressed`; the tray is a polite live region; illustrations are hidden from screen readers; focus rings are thick green."
+}

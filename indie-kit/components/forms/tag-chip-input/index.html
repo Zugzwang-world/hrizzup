@@ -1,0 +1,31 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Tag chip input - indie-kit</title>
+<link rel="stylesheet" href="style.css">
+</head>
+<body class="ik-demo">
+<main class="ik-demo__stage">
+<div class="ik-demo__editor">
+<p class="ik-demo__bar">New entry &middot; journal of a night-bus enthusiast</p>
+<p class="ik-demo__subject">Subject: the 4am route is the best route</p>
+<!-- ik:start -->
+<div class="ik-tag-chip-input" data-ik-max="8">
+  <label class="ik-tag-chip-input__label" for="tci-field">Current tags</label>
+  <div class="ik-tag-chip-input__box">
+    <ul class="ik-tag-chip-input__chips"></ul>
+    <input class="ik-tag-chip-input__field" id="tci-field" type="text" autocomplete="off" placeholder="type a tag, press Enter" aria-describedby="tci-help">
+  </div>
+  <ul class="ik-tag-chip-input__suggest" role="listbox" aria-label="Suggested tags" hidden></ul>
+  <p class="ik-tag-chip-input__help" id="tci-help" aria-live="polite">Enter or comma adds a tag. Backspace removes the last one.</p>
+  <p class="ik-tag-chip-input__popular">Popular: <button type="button" class="ik-tag-chip-input__pop">night bus</button> <button type="button" class="ik-tag-chip-input__pop">rain</button> <button type="button" class="ik-tag-chip-input__pop">chips</button> <button type="button" class="ik-tag-chip-input__pop">mixtapes</button></p>
+</div>
+<!-- ik:end -->
+<p class="ik-demo__mood">Current mood: sleepy &middot; Current music: the engine hum</p>
+</div>
+</main>
+<script src="script.js"></script>
+</body>
+</html>

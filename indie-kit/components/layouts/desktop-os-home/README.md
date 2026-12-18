@@ -5,7 +5,7 @@ The whole page as a retro desktop: icons, draggable windows, a Start menu, taskb
 A homepage that pretends to be an operating system. Content lives in windows that open from desktop icons or the Start menu, can be dragged, minimised to the taskbar and closed. Under 560px each window fills the width and icons move to the bottom.
 
 ## Seen on
-Common indie-web pattern.
+Common indie-web pattern; no single source.
 
 ## Anatomy
 - `.ik-desktop-os-home` - root, fills its container's height

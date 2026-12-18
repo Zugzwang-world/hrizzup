@@ -1,0 +1,28 @@
+{
+  "id": "social/web-history-archive-badges",
+  "name": "Web-history archive badges",
+  "category": "social",
+  "pattern": "web-history-badges",
+  "summary": "A shelf of badges for every old host a site has lived on, each opening a peek at the saved copy; filter by era.",
+  "tags": ["badges", "history", "archive", "hosting", "gallery", "timeline"],
+  "aesthetics": ["web1", "90s", "2000s", "handmade"],
+  "provenance": "observed",
+  "sources": [
+    { "site": "bmh.neocities.org", "url": "https://bmh.neocities.org/", "note": "Badges that each link to an archived copy of the site's pages on older hosting services, forming a little web-history gallery." }
+  ],
+  "tokens": {
+    "--ik-font": "body font",
+    "--ik-mono": "address and small print font",
+    "--ik-paper": "case background",
+    "--ik-ink": "text colour",
+    "--ik-case": "wood frame colour",
+    "--ik-case-dark": "frame shadow edge",
+    "--ik-accent": "focus and selection colour",
+    "--ik-badge-w": "badge width"
+  },
+  "slots": ["title and intro", "badges: host name, year, era, saved-page title and note (data-ik-* on each link)", "filter buttons"],
+  "js": true,
+  "motion": "css",
+  "a11y": "Filters are toggle buttons, the badges are links, the viewer is a polite live region, and the lift on hover is removed for reduced motion.",
+  "seen_on": []
+}

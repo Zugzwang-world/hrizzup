@@ -1,0 +1,84 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Top friends grid - indie-kit</title>
+<link rel="stylesheet" href="style.css">
+</head>
+<body class="ik-demo">
+<main class="ik-demo__stage">
+<!-- ik:start -->
+<section class="ik-top-friends-grid" aria-labelledby="ik-tfg-title">
+  <h2 class="ik-top-friends-grid__title" id="ik-tfg-title">Dani's Top 8 <small>friends</small></h2>
+  <p class="ik-top-friends-grid__sub">Dani has <b>212</b> friends. Pick one, then shuffle them up the ranks. Choose carefully.</p>
+  <ol class="ik-top-friends-grid__grid">
+    <li class="ik-top-friends-grid__cell" data-id="mo">
+      <button type="button" class="ik-top-friends-grid__pick" aria-pressed="false">
+        <span class="ik-top-friends-grid__pic ik-top-friends-grid__pic--1" aria-hidden="true">:D</span>
+        <span class="ik-top-friends-grid__name">Mo</span>
+        <span class="ik-top-friends-grid__rank"></span>
+      </button>
+    </li>
+    <li class="ik-top-friends-grid__cell" data-id="priya">
+      <button type="button" class="ik-top-friends-grid__pick" aria-pressed="false">
+        <span class="ik-top-friends-grid__pic ik-top-friends-grid__pic--2" aria-hidden="true">^_^</span>
+        <span class="ik-top-friends-grid__name">Priya</span>
+        <span class="ik-top-friends-grid__rank"></span>
+      </button>
+    </li>
+    <li class="ik-top-friends-grid__cell" data-id="theo">
+      <button type="button" class="ik-top-friends-grid__pick" aria-pressed="false">
+        <span class="ik-top-friends-grid__pic ik-top-friends-grid__pic--3" aria-hidden="true">B-)</span>
+        <span class="ik-top-friends-grid__name">Theo</span>
+        <span class="ik-top-friends-grid__rank"></span>
+      </button>
+    </li>
+    <li class="ik-top-friends-grid__cell" data-id="wren">
+      <button type="button" class="ik-top-friends-grid__pick" aria-pressed="false">
+        <span class="ik-top-friends-grid__pic ik-top-friends-grid__pic--4" aria-hidden="true">o_o</span>
+        <span class="ik-top-friends-grid__name">Wren</span>
+        <span class="ik-top-friends-grid__rank"></span>
+      </button>
+    </li>
+    <li class="ik-top-friends-grid__cell" data-id="gus">
+      <button type="button" class="ik-top-friends-grid__pick" aria-pressed="false">
+        <span class="ik-top-friends-grid__pic ik-top-friends-grid__pic--5" aria-hidden="true">:P</span>
+        <span class="ik-top-friends-grid__name">Gus</span>
+        <span class="ik-top-friends-grid__rank"></span>
+      </button>
+    </li>
+    <li class="ik-top-friends-grid__cell" data-id="lola">
+      <button type="button" class="ik-top-friends-grid__pick" aria-pressed="false">
+        <span class="ik-top-friends-grid__pic ik-top-friends-grid__pic--6" aria-hidden="true">&lt;3</span>
+        <span class="ik-top-friends-grid__name">Lola</span>
+        <span class="ik-top-friends-grid__rank"></span>
+      </button>
+    </li>
+    <li class="ik-top-friends-grid__cell" data-id="ash">
+      <button type="button" class="ik-top-friends-grid__pick" aria-pressed="false">
+        <span class="ik-top-friends-grid__pic ik-top-friends-grid__pic--7" aria-hidden="true">-_-</span>
+        <span class="ik-top-friends-grid__name">Ash</span>
+        <span class="ik-top-friends-grid__rank"></span>
+      </button>
+    </li>
+    <li class="ik-top-friends-grid__cell" data-id="bix">
+      <button type="button" class="ik-top-friends-grid__pick" aria-pressed="false">
+        <span class="ik-top-friends-grid__pic ik-top-friends-grid__pic--8" aria-hidden="true">:O</span>
+        <span class="ik-top-friends-grid__name">Bix</span>
+        <span class="ik-top-friends-grid__rank"></span>
+      </button>
+    </li>
+  </ol>
+  <div class="ik-top-friends-grid__tools">
+    <button type="button" class="ik-top-friends-grid__btn" data-act="earlier">&laquo; Move up</button>
+    <button type="button" class="ik-top-friends-grid__btn" data-act="later">Move down &raquo;</button>
+    <button type="button" class="ik-top-friends-grid__btn" data-act="reset">Reset</button>
+    <span class="ik-top-friends-grid__msg" role="status">Nobody picked yet.</span>
+  </div>
+</section>
+<!-- ik:end -->
+</main>
+<script src="script.js"></script>
+</body>
+</html>

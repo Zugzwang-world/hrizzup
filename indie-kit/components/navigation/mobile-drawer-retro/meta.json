@@ -1,0 +1,28 @@
+{
+  "id": "navigation/mobile-drawer-retro",
+  "name": "Retro hamburger drawer",
+  "category": "navigation",
+  "pattern": "mobile-drawer-retro",
+  "summary": "A hamburger Menu button that slides a bevelled grey drawer over a dithered page, dressed as a mid-90s desktop window.",
+  "tags": ["drawer", "hamburger", "menu", "mobile", "retro", "sidebar", "overlay"],
+  "aesthetics": ["os-retro", "90s", "web1"],
+  "provenance": "common-pattern",
+  "sources": [],
+  "tokens": {
+    "--ik-font": "UI font",
+    "--ik-face": "window and button face colour",
+    "--ik-light": "bevel highlight",
+    "--ik-shade": "bevel shadow",
+    "--ik-edge": "outer bevel edge",
+    "--ik-title": "title bar and active item colour",
+    "--ik-title-text": "text on the title colour",
+    "--ik-page": "page paper colour",
+    "--ik-text": "body text colour",
+    "--ik-slide-time": "how long the drawer takes to slide"
+  },
+  "slots": ["window title", "site name", "page article", "drawer heading", "menu links"],
+  "js": true,
+  "motion": "css",
+  "a11y": "The toggle is a button with aria-expanded; opening focuses the current link and makes the page inert, Esc or the scrim closes and returns focus; reduced motion removes the slide.",
+  "seen_on": []
+}

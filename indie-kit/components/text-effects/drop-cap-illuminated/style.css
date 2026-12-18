@@ -1,0 +1,120 @@
+/* Demo backdrop: a dark oak desk lit by one candle from the top left. */
+.ik-demo { margin: 0; }
+.ik-demo__stage {
+  min-height: 100vh;
+  box-sizing: border-box;
+  display: grid;
+  place-items: center;
+  padding: 18px;
+  background-color: #2a1a12;
+  background-image:
+    radial-gradient(ellipse at 15% 0%, rgba(255, 190, 90, 0.35), transparent 55%),
+    repeating-linear-gradient(90deg, rgba(0, 0, 0, 0.22) 0 2px, transparent 2px 40px);
+}
+
+/* Component */
+.ik-drop-cap-illuminated {
+  --ik-font-body: Georgia, "Times New Roman", serif;
+  --ik-font-head: "Times New Roman", Times, serif;
+  --ik-parchment: #f1e2bd;
+  --ik-parchment-edge: #d6bd86;
+  --ik-ink: #2b1d12;
+  --ik-rubric: #a3241c;
+  --ik-gold: #d4a017;
+  --ik-gold-light: #fff1a8;
+  --ik-gold-dark: #8a5a00;
+  --ik-cap-blue: #1c2f6b;
+  --ik-cap-red: #7a1420;
+  --ik-cap-size: clamp(44px, 9vw, 76px);
+  --ik-shine: 6s;
+  box-sizing: border-box;
+  position: relative;
+  width: min(840px, 100%);
+  padding: clamp(18px, 4vw, 36px) clamp(18px, 5vw, 56px) clamp(16px, 3vw, 30px);
+  font-family: var(--ik-font-body);
+  color: var(--ik-ink);
+  background:
+    radial-gradient(circle at 12% 18%, rgba(160, 100, 40, 0.18) 0 14px, transparent 15px),
+    radial-gradient(circle at 86% 74%, rgba(160, 100, 40, 0.14) 0 22px, transparent 23px),
+    radial-gradient(ellipse at center, #f7ebc9 40%, var(--ik-parchment) 75%, var(--ik-parchment-edge) 100%);
+  border: 2px solid #8a6d3b;
+  box-shadow: inset 0 0 0 7px var(--ik-parchment), inset 0 0 0 8px #8a6d3b, 12px 16px 30px rgba(0, 0, 0, 0.55);
+}
+.ik-drop-cap-illuminated__head { text-align: center; margin-bottom: clamp(12px, 3vw, 22px); }
+.ik-drop-cap-illuminated__rubric { margin: 0; font: italic bold 14px var(--ik-font-head); letter-spacing: 0.2em; text-transform: uppercase; color: var(--ik-rubric); }
+.ik-drop-cap-illuminated__title { margin: 4px 0 0; font: bold clamp(26px, 6vw, 46px)/1.1 var(--ik-font-body); font-variant: small-caps; letter-spacing: 0.04em; }
+.ik-drop-cap-illuminated__title::after { content: "\2766  \2766  \2766"; display: block; margin-top: 4px; font-size: 0.45em; letter-spacing: 0.5em; color: var(--ik-gold-dark); }
+
+.ik-drop-cap-illuminated__folio { position: relative; padding-right: clamp(0px, 10vw, 150px); }
+.ik-drop-cap-illuminated__folio::after { content: ""; display: block; clear: both; }
+.ik-drop-cap-illuminated__text { margin: 0 0 12px; font-size: clamp(15px, 2.4vw, 18px); line-height: 1.7; text-align: justify; hyphens: auto; }
+.ik-drop-cap-illuminated__margin {
+  position: absolute;
+  right: 0;
+  top: 40px;
+  width: clamp(0px, 9vw, 130px);
+  margin: 0;
+  font: italic 12px/1.35 var(--ik-font-body);
+  color: #6b4a2a;
+  transform: rotate(-3deg);
+  overflow: hidden;
+}
+.ik-drop-cap-illuminated__margin span { display: block; font-weight: bold; color: var(--ik-rubric); }
+@media (max-width: 700px) { .ik-drop-cap-illuminated__margin { display: none; } }
+
+/* the illuminated initial: a framed blue (or red) tile, vines, and a gold-leaf letter */
+.ik-drop-cap-illuminated__initial {
+  position: relative;
+  float: left;
+  box-sizing: border-box;
+  width: 1.5em;
+  height: 1.5em;
+  margin: 3px 12px 2px 0;
+  font-size: var(--ik-cap-size);
+  line-height: 1;
+  background:
+    radial-gradient(circle at 50% 50%, rgba(255, 255, 255, 0.14), transparent 65%),
+    repeating-linear-gradient(45deg, rgba(212, 160, 23, 0.18) 0 2px, transparent 2px 8px),
+    var(--ik-cap-blue);
+  border: 3px solid var(--ik-gold-dark);
+  box-shadow: inset 0 0 0 3px var(--ik-cap-blue), inset 0 0 0 5px var(--ik-gold), 3px 4px 0 rgba(60, 30, 10, 0.4);
+}
+.ik-drop-cap-illuminated__initial--red { --ik-cap-blue: var(--ik-cap-red); }
+.ik-drop-cap-illuminated__glyph {
+  position: absolute;
+  inset: 0;
+  display: grid;
+  place-items: center;
+  font: bold 1em/1 var(--ik-font-body);
+  color: var(--ik-gold);
+  background-image:
+    linear-gradient(115deg, transparent 40%, rgba(255, 255, 255, 0.95) 50%, transparent 60%),
+    linear-gradient(160deg, var(--ik-gold-light) 0%, var(--ik-gold) 45%, var(--ik-gold-dark) 100%);
+  background-size: 300% 100%, 100% 100%;
+  background-position: 160% 0, 0 0;
+  background-repeat: no-repeat;
+  -webkit-background-clip: text;
+  background-clip: text;
+  -webkit-text-fill-color: transparent;
+  -webkit-text-stroke: 1px var(--ik-gold-dark);
+  filter: drop-shadow(1px 2px 0 rgba(0, 0, 0, 0.55));
+  animation: ik-drop-cap-illuminated-gleam var(--ik-shine) ease-in-out infinite;
+}
+@keyframes ik-drop-cap-illuminated-gleam {
+  0%, 55% { background-position: 160% 0, 0 0; }
+  85%, 100% { background-position: -60% 0, 0 0; }
+}
+.ik-drop-cap-illuminated__vine {
+  position: absolute;
+  inset: 6%;
+  width: 88%;
+  height: 88%;
+  pointer-events: none;
+}
+.ik-drop-cap-illuminated__vine path { fill: none; stroke: var(--ik-gold); stroke-width: 2.2; stroke-linecap: round; }
+.ik-drop-cap-illuminated__vine ellipse { fill: #4f9a5a; stroke: var(--ik-gold-dark); stroke-width: 0.8; }
+.ik-drop-cap-illuminated__vine circle { fill: #e8503a; stroke: var(--ik-gold-dark); stroke-width: 0.8; }
+
+@media (prefers-reduced-motion: reduce) {
+  .ik-drop-cap-illuminated__glyph { animation: none; background-position: -60% 0, 0 0; }
+}

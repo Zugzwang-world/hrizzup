@@ -1,0 +1,29 @@
+{
+  "id": "layouts/index-card-grid",
+  "name": "Index card grid",
+  "category": "layouts",
+  "pattern": "index-card-grid",
+  "summary": "A page of library index cards in a wooden drawer, with tab dividers that filter a responsive card grid.",
+  "tags": ["cards", "grid", "directory", "collection", "filter", "catalogue"],
+  "aesthetics": ["stationery", "handmade"],
+  "provenance": "common-pattern",
+  "sources": [],
+  "tokens": {
+    "--ik-font": "body font",
+    "--ik-head-font": "title font",
+    "--ik-wood": "drawer header colour",
+    "--ik-card": "card paper colour",
+    "--ik-card-edge": "card edge colour",
+    "--ik-rule-red": "red header rule and call numbers",
+    "--ik-rule-blue": "faint blue card lines",
+    "--ik-ink": "text colour",
+    "--ik-stamp": "on-shelf stamp colour",
+    "--ik-stamp-out": "lent-out stamp colour",
+    "--ik-gap": "space between cards"
+  },
+  "slots": ["drawer label", "title", "intro line", "cards (title, call number, note, stamp)", "tab names", "footer line"],
+  "js": true,
+  "motion": "css",
+  "a11y": "Filter tabs are buttons with aria-pressed and a polite card count; links show focus; reduced motion removes the hover lift.",
+  "seen_on": []
+}

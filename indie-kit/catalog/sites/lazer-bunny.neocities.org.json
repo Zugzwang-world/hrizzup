@@ -1,1 +1,90 @@
-{"site":"lazer-bunny.neocities.org","url":"https://lazer-bunny.neocities.org","title":"","fetched":[],"summary":"Not read: the shared WebFetch budget was exhausted (HTTP 403) before this site could be fetched.","aesthetics":[],"palette":[],"fonts":[],"layout":"","elements":[],"third_party":[],"notable":""}
+{
+  "site": "lazer-bunny.neocities.org",
+  "url": "https://lazer-bunny.neocities.org",
+  "title": "Lazer-Bunny",
+  "fetched": [
+    "https://lazer-bunny.neocities.org/",
+    "https://lazer-bunny.neocities.org/toybox"
+  ],
+  "summary": "A pink pixel-art site where every section is a mock window. Sweet, sticker-heavy.",
+  "aesthetics": [
+    "pink",
+    "pixel",
+    "kawaii"
+  ],
+  "palette": [
+    "#f896c8"
+  ],
+  "fonts": [],
+  "layout": "Single column of retro window panels; toybox page is a grid of pixel thumbnails.",
+  "elements": [
+    {
+      "pattern": "window-win9x",
+      "category": "windows",
+      "where": "https://lazer-bunny.neocities.org/",
+      "desc": "Each panel has bubble icon, heading and dash, box, x glyph controls.",
+      "standout": true
+    },
+    {
+      "pattern": "sidebar-link-boxes",
+      "category": "navigation",
+      "where": "https://lazer-bunny.neocities.org/",
+      "desc": "Nav grouped Personal, Creations, For Fun, Shrines, Outgoing with heart dividers.",
+      "standout": false
+    },
+    {
+      "pattern": "webring-nav-bar",
+      "category": "social",
+      "where": "https://lazer-bunny.neocities.org/",
+      "desc": "Four rings with prev/next arrows around logos.",
+      "standout": false
+    },
+    {
+      "pattern": "cliques-fanlistings",
+      "category": "social",
+      "where": "https://lazer-bunny.neocities.org/",
+      "desc": "Dense grid of clique buttons.",
+      "standout": false
+    },
+    {
+      "pattern": "button-wall-88x31",
+      "category": "social",
+      "where": "https://lazer-bunny.neocities.org/",
+      "desc": "Buttons in four sizes.",
+      "standout": false
+    },
+    {
+      "pattern": "sticker-sheet",
+      "category": "media",
+      "where": "https://lazer-bunny.neocities.org/toybox",
+      "desc": "Dozens of linked pixel thumbnails in loose rows, with hover tooltips.",
+      "standout": true
+    },
+    {
+      "pattern": "awards-shelf",
+      "category": "social",
+      "where": "https://lazer-bunny.neocities.org/toybox",
+      "desc": "Rows of award badges.",
+      "standout": false
+    },
+    {
+      "pattern": "virtual-pet",
+      "category": "toys",
+      "where": "https://lazer-bunny.neocities.org/",
+      "desc": "Tamagotchi image linking outward.",
+      "standout": false
+    },
+    {
+      "pattern": "changelog-update-log",
+      "category": "content",
+      "where": "https://lazer-bunny.neocities.org/",
+      "desc": "Updates with image bullets between rules.",
+      "standout": false
+    }
+  ],
+  "third_party": [
+    "Atabook",
+    "Carrd"
+  ],
+  "notable": "Every section as a window with minimise glyphs, and arrow gifs as bullets."
+}

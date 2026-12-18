@@ -8,10 +8,11 @@
   box-sizing: border-box;
   background-color: #3f8f3f;
   background-image:
+    linear-gradient(#5fb8ff 0 22%, #2f6f2f 22% calc(22% + 8px), transparent calc(22% + 8px)),
     linear-gradient(45deg, #479947 25%, transparent 25% 75%, #479947 75%),
     linear-gradient(45deg, #479947 25%, transparent 25% 75%, #479947 75%);
-  background-size: 32px 32px;
-  background-position: 0 0, 16px 16px;
+  background-size: 100% 100%, 32px 32px, 32px 32px;
+  background-position: 0 0, 0 0, 16px 16px;
 }
 
 /* Component: the stepped border is eight hard box-shadows in two rings, so the corners are notched. */
@@ -22,13 +23,14 @@
   --ik-bg: #1b2a8a;
   --ik-fg: #ffffff;
   --ik-accent: #ffe14d;
-  --ik-pad: 16px;
+  --ik-pad: clamp(14px, 2.6vw, 22px);
   --ik-font: "Courier New", Courier, monospace;
   --ik-drop: #0d0d22;
   position: relative;
   box-sizing: border-box;
   width: 100%;
   margin: calc(var(--ik-px) * 3) 0;
+  margin-top: calc(var(--ik-px) * 3 + 22px);
   padding: var(--ik-pad) calc(var(--ik-pad) + var(--ik-px));
   background: var(--ik-bg);
   color: var(--ik-fg);
@@ -68,13 +70,13 @@
   padding: 3px 12px 2px;
   background: var(--ik-border);
   color: var(--ik-bg);
-  font-size: 13px;
+  font-size: 14px;
   font-weight: bold;
   letter-spacing: 0.1em;
   text-transform: uppercase;
   clip-path: polygon(0 var(--ik-px), var(--ik-px) var(--ik-px), var(--ik-px) 0, calc(100% - var(--ik-px)) 0, calc(100% - var(--ik-px)) var(--ik-px), 100% var(--ik-px), 100% 100%, 0 100%);
 }
-.ik-border-pixel-box__text { margin: 6px 0 0; font-size: 15px; line-height: 1.55; }
+.ik-border-pixel-box__text { margin: 8px 0 4px; font-size: clamp(15px, 2.2vw, 18px); line-height: 1.55; }
 .ik-border-pixel-box__next {
   position: absolute;
   right: calc(var(--ik-px) * 3);
@@ -91,7 +93,13 @@
   .ik-border-pixel-box__next { animation: none; }
 }
 .ik-border-pixel-box__scene {
-  width: min(100%, 520px);
+  width: min(100%, 780px);
   padding: 8px 14px 8px 8px;
   box-sizing: border-box;
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(min(100%, 300px), 1fr));
+  column-gap: 28px;
+  align-items: start;
 }
+/* The first box is the main dialogue and spans the full width. */
+.ik-border-pixel-box__scene > .ik-border-pixel-box:first-child { grid-column: 1 / -1; }

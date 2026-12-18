@@ -1,0 +1,29 @@
+{
+  "id": "content/link-directory-categorized",
+  "name": "Categorised link directory",
+  "category": "content",
+  "pattern": "link-directory-categorized",
+  "summary": "A portal-style web directory with categories, annotated links, new badges and a live filter box.",
+  "tags": ["links", "directory", "categories", "bookmarks", "portal", "filter"],
+  "aesthetics": ["web1", "90s"],
+  "provenance": "common-pattern",
+  "sources": [],
+  "tokens": {
+    "--ik-font": "directory font",
+    "--ik-bg": "page background",
+    "--ik-text": "text colour",
+    "--ik-link": "link colour",
+    "--ik-visited": "visited link colour",
+    "--ik-head-bg": "title bar colour",
+    "--ik-head-text": "title bar text",
+    "--ik-cat-bg": "category strip colour",
+    "--ik-border": "frame colour",
+    "--ik-note": "annotation colour",
+    "--ik-new": "new badge colour"
+  },
+  "slots": ["site title", "categories and counts", "links with notes", "new badges", "footer links"],
+  "js": true,
+  "motion": "none",
+  "a11y": "Categories are headed lists; the filter is a labelled search input and hides empty categories; links have visible focus.",
+  "seen_on": []
+}

@@ -1,0 +1,49 @@
+{
+  "id": "content/game-thumb-detail-flip",
+  "name": "Game thumbnail picker",
+  "category": "content",
+  "pattern": "thumbnail-detail-picker",
+  "summary": "A shelf of tilted game thumbnails with callout flags; click one to open its rating, date and engine, click again to go back.",
+  "tags": [
+    "games",
+    "thumbnails",
+    "picker",
+    "detail",
+    "portfolio",
+    "rating"
+  ],
+  "aesthetics": [
+    "kawaii",
+    "handmade",
+    "stationery"
+  ],
+  "provenance": "observed",
+  "sources": [
+    {
+      "site": "nomnomnami.com",
+      "url": "https://nomnomnami.com/",
+      "note": "Clickable game thumbnails open a detail block with rating, date and engine; clicking again returns to the picker, and callout labels mark popular and favourite entries."
+    }
+  ],
+  "tokens": {
+    "--ik-paper": "panel background",
+    "--ik-ink": "text colour",
+    "--ik-line": "outline and hard shadow colour",
+    "--ik-accent": "focus and shadow accent",
+    "--ik-fav": "fan-favourite flag colour",
+    "--ik-hot": "most-played flag colour",
+    "--ik-card": "thumbnail card background",
+    "--ik-star": "rating stars",
+    "--ik-font": "page font",
+    "--ik-flip-time": "open and tilt speed"
+  },
+  "slots": [
+    "title and subtitle",
+    "per game: data-ik-title, -date, -engine, -rating, -blurb",
+    "the inline SVG picture",
+    "callout flag text"
+  ],
+  "js": true,
+  "motion": "css",
+  "a11y": "Cards are real buttons named with the game and its flag; focus moves to the detail card on open and back to the card on close; the star rating has a spoken value; Escape closes."
+}

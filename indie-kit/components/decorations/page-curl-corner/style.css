@@ -1,0 +1,102 @@
+@property --ik-fold {
+  syntax: "<length>";
+  inherits: true;
+  initial-value: 64px;
+}
+.ik-demo { margin: 0; }
+.ik-demo__stage {
+  min-height: 100vh;
+  box-sizing: border-box;
+  display: grid;
+  place-items: center;
+  padding: 16px;
+  background-color: #2d5a3d;
+  background-image: linear-gradient(rgba(0, 0, 0, 0.14) 1px, transparent 1px), linear-gradient(90deg, rgba(0, 0, 0, 0.14) 1px, transparent 1px);
+  background-size: 32px 32px;
+}
+
+.ik-page-curl-corner {
+  --ik-paper: #fdf5dc;
+  --ik-paper-line: #b9cfe6;
+  --ik-ink: #2c2a4a;
+  --ik-accent: #b3302a;
+  --ik-back: #e7d6a6;
+  --ik-back-dark: #b9a46b;
+  --ik-shadow: rgba(0, 0, 0, 0.5);
+  --ik-rest: 64px;
+  --ik-hover: 120px;
+  --ik-turn: 360px;
+  --ik-ease: 0.35s;
+  --ik-font: "Comic Sans MS", "Comic Neue", "Chalkboard SE", cursive;
+  --ik-fold: var(--ik-rest);
+  width: min(100%, 700px);
+  transition: --ik-fold var(--ik-ease) cubic-bezier(0.3, 1.3, 0.5, 1);
+  filter: drop-shadow(8px 10px 0 var(--ik-shadow));
+}
+.ik-page-curl-corner:hover,
+.ik-page-curl-corner:focus-within { --ik-fold: var(--ik-hover); }
+.ik-page-curl-corner[data-ik-turning] { --ik-fold: var(--ik-turn); transition-duration: 0.5s; transition-timing-function: ease-in; }
+.ik-page-curl-corner__sheet {
+  position: relative;
+  min-height: 460px;
+  box-sizing: border-box;
+  padding: 36px 40px 70px 80px;
+  font-family: var(--ik-font);
+  color: var(--ik-ink);
+  background-color: var(--ik-paper);
+  background-image:
+    linear-gradient(90deg, transparent 62px, var(--ik-accent) 62px, var(--ik-accent) 64px, transparent 64px),
+    repeating-linear-gradient(transparent 0 31px, var(--ik-paper-line) 31px 32px);
+  background-position: 0 0, 0 12px;
+  clip-path: polygon(0 0, 100% 0, 100% calc(100% - var(--ik-fold)), calc(100% - var(--ik-fold)) 100%, 0 100%);
+}
+.ik-page-curl-corner__sheet::before {
+  content: "";
+  position: absolute;
+  left: 18px;
+  top: 40px;
+  bottom: 40px;
+  width: 20px;
+  background: radial-gradient(circle at 10px 10px, #2d5a3d 0 7px, rgba(0, 0, 0, 0.35) 8px, transparent 9px) 0 0 / 20px 64px repeat-y;
+}
+.ik-page-curl-corner__page { line-height: 32px; font-size: 18px; }
+.ik-page-curl-corner__page[hidden] { display: none; }
+.ik-page-curl-corner__page p { margin: 0 0 32px; }
+.ik-page-curl-corner__date { color: var(--ik-accent); font-size: 14px; letter-spacing: 0.1em; text-transform: uppercase; }
+.ik-page-curl-corner__title { margin: 0; font: bold 30px/32px Georgia, serif; font-style: italic; }
+.ik-page-curl-corner__page .ik-page-curl-corner__note { margin: 0; font-size: 15px; color: #4b4663; }
+.ik-page-curl-corner__hint {
+  position: absolute;
+  right: calc(var(--ik-fold) + 14px);
+  bottom: 18px;
+  font: 16px/1 var(--ik-font);
+  color: var(--ik-accent);
+  transform: rotate(-5deg);
+  pointer-events: none;
+}
+.ik-page-curl-corner__count { position: absolute; left: 80px; bottom: 14px; margin: 0; font: 13px/1 "Courier New", Courier, monospace; color: #55506f; }
+/* the folded flap is also the button, so the whole turned corner can be pressed */
+.ik-page-curl-corner__curl {
+  position: absolute;
+  right: 0;
+  bottom: 0;
+  width: var(--ik-fold);
+  height: var(--ik-fold);
+  padding: 0;
+  border: 0;
+  cursor: pointer;
+  background: linear-gradient(to bottom right, #fffbe8 0%, var(--ik-back) 40%, var(--ik-back-dark) 50%, transparent 50.5%);
+  box-shadow: none;
+}
+.ik-page-curl-corner__curl:focus-visible { outline: 3px solid var(--ik-accent); outline-offset: -3px; }
+@media (prefers-reduced-motion: reduce) {
+  .ik-page-curl-corner,
+  .ik-page-curl-corner[data-ik-turning] { transition: none; }
+}
+@media (max-width: 480px) {
+  .ik-page-curl-corner__sheet { padding: 28px 20px 70px 56px; }
+  .ik-page-curl-corner__sheet::before { left: 8px; }
+  .ik-page-curl-corner__count { left: 56px; }
+  .ik-page-curl-corner__hint { bottom: 40px; font-size: 14px; }
+  .ik-page-curl-corner { --ik-turn: 260px; --ik-hover: 70px; }
+}

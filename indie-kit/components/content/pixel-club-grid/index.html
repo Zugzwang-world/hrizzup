@@ -1,0 +1,53 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Pixel club grid - indie-kit</title>
+<link rel="stylesheet" href="style.css">
+</head>
+<body class="ik-demo">
+<main class="ik-demo__stage">
+<!-- ik:start -->
+<section class="ik-pixel-club-grid" aria-labelledby="ik-pixel-club-grid-title">
+  <header class="ik-pixel-club-grid__head">
+    <h1 class="ik-pixel-club-grid__title" id="ik-pixel-club-grid-title">THE TINY SPRITE SOCIETY</h1>
+    <p class="ik-pixel-club-grid__count" role="status" aria-live="polite"></p>
+  </header>
+  <div class="ik-pixel-club-grid__layout">
+    <ul class="ik-pixel-club-grid__members" aria-label="Members">
+      <li><button type="button" class="ik-pixel-club-grid__member" data-name="mossy_bit" data-rank="Founder" data-since="Jan 2024" data-sprite="0" data-hue="0"></button></li>
+      <li><button type="button" class="ik-pixel-club-grid__member" data-name="pixelpup" data-rank="Moderator" data-since="Feb 2024" data-sprite="1" data-hue="1"></button></li>
+      <li><button type="button" class="ik-pixel-club-grid__member" data-name="ghost_in_8bit" data-rank="Member" data-since="Mar 2024" data-sprite="2" data-hue="2"></button></li>
+      <li><button type="button" class="ik-pixel-club-grid__member" data-name="tofu_knight" data-rank="Member" data-since="Mar 2024" data-sprite="3" data-hue="3"></button></li>
+      <li><button type="button" class="ik-pixel-club-grid__member" data-name="lil_comet" data-rank="Member" data-since="Apr 2024" data-sprite="0" data-hue="1"></button></li>
+      <li><button type="button" class="ik-pixel-club-grid__member" data-name="mochi.exe" data-rank="Member" data-since="May 2024" data-sprite="1" data-hue="2"></button></li>
+      <li><button type="button" class="ik-pixel-club-grid__member" data-name="saltwater" data-rank="Member" data-since="Jun 2024" data-sprite="2" data-hue="3"></button></li>
+      <li><button type="button" class="ik-pixel-club-grid__member" data-name="n00dle" data-rank="Member" data-since="Jun 2024" data-sprite="3" data-hue="0"></button></li>
+      <li><button type="button" class="ik-pixel-club-grid__member" data-name="bramble" data-rank="Member" data-since="Aug 2024" data-sprite="0" data-hue="2"></button></li>
+      <li><button type="button" class="ik-pixel-club-grid__member" data-name="quartz_cat" data-rank="Member" data-since="Sep 2024" data-sprite="1" data-hue="3"></button></li>
+      <li><button type="button" class="ik-pixel-club-grid__member" data-name="sprout" data-rank="Member" data-since="Oct 2024" data-sprite="2" data-hue="0"></button></li>
+      <li><button type="button" class="ik-pixel-club-grid__member" data-name="dot_matrix" data-rank="Member" data-since="Nov 2024" data-sprite="3" data-hue="1"></button></li>
+    </ul>
+    <aside class="ik-pixel-club-grid__side">
+      <div class="ik-pixel-club-grid__card" aria-live="polite">
+        <div class="ik-pixel-club-grid__big" aria-hidden="true"></div>
+        <p class="ik-pixel-club-grid__name"></p>
+        <p class="ik-pixel-club-grid__meta"></p>
+      </div>
+      <form class="ik-pixel-club-grid__join">
+        <label for="ik-pixel-club-grid-handle">JOIN THE CLUB</label>
+        <div class="ik-pixel-club-grid__row">
+          <input id="ik-pixel-club-grid-handle" class="ik-pixel-club-grid__input" maxlength="14" placeholder="pick a handle" autocomplete="off">
+          <button type="submit" class="ik-pixel-club-grid__add">+1UP</button>
+        </div>
+        <p class="ik-pixel-club-grid__note" role="status" aria-live="polite">Your sprite is generated from your name.</p>
+      </form>
+    </aside>
+  </div>
+</section>
+<!-- ik:end -->
+</main>
+<script src="script.js"></script>
+</body>
+</html>

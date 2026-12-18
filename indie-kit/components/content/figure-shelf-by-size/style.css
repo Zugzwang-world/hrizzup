@@ -1,0 +1,93 @@
+/* Demo backdrop: a faded graph-paper desk the page sits on. */
+.ik-demo { margin: 0; }
+.ik-demo__stage {
+  min-height: 100vh;
+  box-sizing: border-box;
+  padding: 18px;
+  display: grid;
+  place-items: center;
+  background-color: #8ea0a8;
+  background-image:
+    linear-gradient(rgba(255, 255, 255, 0.25) 1px, transparent 1px),
+    linear-gradient(90deg, rgba(255, 255, 255, 0.25) 1px, transparent 1px);
+  background-size: 20px 20px;
+}
+
+.ik-figure-shelf-by-size {
+  --ik-paper: #fffff4;
+  --ik-ink: #1a1a1a;
+  --ik-link: #0000cc;
+  --ik-head-ink: #5b0f0f;
+  --ik-rule: #7a7a6a;
+  --ik-tile-edge: #444444;
+  --ik-focus: #d4380d;
+  --ik-scale: 1.05;
+  --ik-font: "Times New Roman", Times, serif;
+  box-sizing: border-box;
+  width: min(100%, 880px);
+  padding: 14px 18px 10px;
+  background: var(--ik-paper);
+  color: var(--ik-ink);
+  font-family: var(--ik-font);
+  font-size: 15px;
+  border: 2px solid var(--ik-ink);
+  box-shadow: 5px 5px 0 rgba(0, 0, 0, 0.35);
+}
+.ik-figure-shelf-by-size__title { margin: 0 0 4px; font-size: 24px; font-weight: bold; }
+.ik-figure-shelf-by-size__intro { margin: 0 0 6px; font-size: 14px; }
+.ik-figure-shelf-by-size__tag {
+  margin: 0 0 8px;
+  padding: 2px 6px;
+  font: 13px "Courier New", Courier, monospace;
+  background: #e8e8c8;
+  border: 1px dashed var(--ik-rule);
+}
+.ik-figure-shelf-by-size__cols { column-width: 380px; column-gap: 28px; }
+.ik-figure-shelf-by-size__head {
+  margin: 0 0 3px;
+  font-size: 17px;
+  font-weight: bold;
+  color: var(--ik-head-ink);
+  text-decoration: underline;
+  break-after: avoid;
+}
+.ik-figure-shelf-by-size__run {
+  list-style: none;
+  margin: 0 0 9px;
+  padding: 0;
+  display: flex;
+  flex-wrap: wrap;
+  gap: 4px;
+  align-items: flex-end;
+  break-inside: avoid;
+}
+.ik-figure-shelf-by-size__item { margin: 0; }
+.ik-figure-shelf-by-size__pick {
+  display: block;
+  margin: 0;
+  padding: 0;
+  border: 0;
+  background: none;
+  cursor: pointer;
+  line-height: 0;
+}
+.ik-figure-shelf-by-size__pick:hover .ik-figure-shelf-by-size__art { outline: 2px solid var(--ik-link); }
+.ik-figure-shelf-by-size__pick:focus-visible { outline: 3px solid var(--ik-focus); outline-offset: 2px; }
+.ik-figure-shelf-by-size__pick[aria-pressed="true"] .ik-figure-shelf-by-size__art { outline: 2px dashed var(--ik-focus); outline-offset: 1px; }
+.ik-figure-shelf-by-size__art {
+  display: block;
+  width: calc(var(--ik-w) * var(--ik-px) * 1px * var(--ik-scale));
+  height: calc(var(--ik-h) * var(--ik-px) * 1px * var(--ik-scale));
+  min-width: 14px;
+  image-rendering: pixelated;
+  box-shadow: 0 0 0 1px var(--ik-tile-edge);
+}
+.ik-figure-shelf-by-size__rule { border: 0; border-top: 2px groove var(--ik-rule); margin: 6px 0; }
+.ik-figure-shelf-by-size__foot { margin: 0; font-size: 13px; }
+.ik-figure-shelf-by-size a { color: var(--ik-link); }
+@media (max-width: 520px) {
+  .ik-figure-shelf-by-size { --ik-scale: 0.5; padding: 10px; }
+}
+@media (prefers-reduced-motion: reduce) {
+  .ik-figure-shelf-by-size * { transition: none; animation: none; }
+}

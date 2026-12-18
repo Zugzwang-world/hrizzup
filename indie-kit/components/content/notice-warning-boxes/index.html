@@ -1,0 +1,51 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Notice and warning boxes - indie-kit</title>
+<link rel="stylesheet" href="style.css">
+</head>
+<body class="ik-demo">
+<main class="ik-demo__stage">
+<!-- ik:start -->
+<aside class="ik-notice-warning-boxes ik-notice-warning-boxes--info" role="note">
+  <span class="ik-notice-warning-boxes__icon" aria-hidden="true">i</span>
+  <div class="ik-notice-warning-boxes__body">
+    <p class="ik-notice-warning-boxes__title">Good to know</p>
+    <p class="ik-notice-warning-boxes__text">New pond photos arrive on the first Sunday of every month. The ducks get updates sooner.</p>
+  </div>
+  <button type="button" class="ik-notice-warning-boxes__close" aria-label="Hide this notice">&times;</button>
+</aside>
+<aside class="ik-notice-warning-boxes ik-notice-warning-boxes--warning" role="note">
+  <span class="ik-notice-warning-boxes__icon" aria-hidden="true">!</span>
+  <div class="ik-notice-warning-boxes__body">
+    <p class="ik-notice-warning-boxes__title">Careful: slippery stones</p>
+    <p class="ik-notice-warning-boxes__text">The photo walk includes a mossy bank. Wear boots, and do not follow the heron's example.</p>
+  </div>
+  <button type="button" class="ik-notice-warning-boxes__close" aria-label="Hide this warning">&times;</button>
+</aside>
+<aside class="ik-notice-warning-boxes ik-notice-warning-boxes--content" role="note">
+  <span class="ik-notice-warning-boxes__icon" aria-hidden="true">&#9678;</span>
+  <div class="ik-notice-warning-boxes__body">
+    <p class="ik-notice-warning-boxes__title">Content note: spiders, closeups</p>
+    <details class="ik-notice-warning-boxes__more">
+      <summary>Show what's behind this note</summary>
+      <p class="ik-notice-warning-boxes__text">The next gallery has macro photos of a very large (but very polite) garden spider. Skip it if that is not for you.</p>
+    </details>
+  </div>
+  <button type="button" class="ik-notice-warning-boxes__close" aria-label="Hide this content note">&times;</button>
+</aside>
+<aside class="ik-notice-warning-boxes ik-notice-warning-boxes--stop" role="note">
+  <span class="ik-notice-warning-boxes__icon" aria-hidden="true">&#10005;</span>
+  <div class="ik-notice-warning-boxes__body">
+    <p class="ik-notice-warning-boxes__title">Please do not feed the ducks bread</p>
+    <p class="ik-notice-warning-boxes__text">Peas and oats are fine. Bread makes them cross and a little bit sleepy.</p>
+  </div>
+  <button type="button" class="ik-notice-warning-boxes__close" aria-label="Hide this notice">&times;</button>
+</aside>
+<!-- ik:end -->
+</main>
+<script src="script.js"></script>
+</body>
+</html>

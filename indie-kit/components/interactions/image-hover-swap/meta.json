@@ -1,0 +1,24 @@
+{
+  "id": "interactions/image-hover-swap",
+  "name": "Image hover swap",
+  "category": "interactions",
+  "pattern": "image-hover-swap",
+  "summary": "Polaroid photos that cross-fade to a second picture and caption on hover, keyboard focus or tap.",
+  "tags": ["image", "hover", "swap", "gallery", "polaroid", "before-after", "fade"],
+  "aesthetics": ["stationery", "handmade", "cottagecore", "nature"],
+  "provenance": "common-pattern",
+  "sources": [],
+  "tokens": {
+    "--ik-font": "caption font",
+    "--ik-card": "polaroid card colour",
+    "--ik-ink": "caption colour",
+    "--ik-ratio": "picture aspect ratio",
+    "--ik-time": "fade duration",
+    "--ik-tilt": "resting rotation",
+    "--ik-corner": "photo-corner colour"
+  },
+  "slots": ["picture A and B (SVG or img)", "captions A and B", "button aria-label"],
+  "js": true,
+  "motion": "css",
+  "a11y": "Each photo is a button with an aria-label naming both states; focus-visible swaps like hover; tap toggles aria-pressed on touch; pictures are aria-hidden; reduced motion makes the swap instant."
+}

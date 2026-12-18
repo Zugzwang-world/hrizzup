@@ -1,0 +1,26 @@
+{
+  "id": "content/trading-card-holo",
+  "name": "Trading card with holographic tilt",
+  "category": "content",
+  "pattern": "trading-card-holo",
+  "summary": "A collectible creature card that tilts toward the pointer while a rainbow, gold or cosmic foil slides across it.",
+  "tags": ["trading card", "holo", "tilt", "foil", "collectible", "game"],
+  "aesthetics": ["y2k", "glossy", "maximalist"],
+  "provenance": "common-pattern",
+  "sources": [],
+  "tokens": {
+    "--ik-font": "card text font stack",
+    "--ik-sans": "small-text font stack",
+    "--ik-border": "card border and foil-button colour",
+    "--ik-card": "card face colour",
+    "--ik-ink": "card text colour",
+    "--ik-card-w": "card width",
+    "--ik-foil-opacity": "foil strength",
+    "--ik-ease": "tilt settle time"
+  },
+  "slots": ["card name, hit points, type line", "two moves", "flavour text", "artwork SVG", "set number", "side-panel copy"],
+  "js": true,
+  "motion": "js",
+  "a11y": "The card is focusable and tilts with the arrow keys (Home to reset); its aria-label describes the card; foil buttons use aria-pressed; with reduced motion the tilt is off and only the foil shifts.",
+  "seen_on": []
+}

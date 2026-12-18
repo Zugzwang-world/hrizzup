@@ -1,0 +1,26 @@
+{
+  "id": "interactions/cheat-code-typing",
+  "name": "Cheat-code typing",
+  "category": "interactions",
+  "pattern": "cheat-code-typing",
+  "summary": "Type a secret word anywhere on the page to trigger a visual effect, with a found-codes checklist and a phone-friendly input.",
+  "tags": ["easter-egg", "keyboard", "secret", "codes", "arcade", "effects"],
+  "aesthetics": ["arcade", "pixel", "y2k"],
+  "provenance": "common-pattern",
+  "sources": [],
+  "tokens": {
+    "--ik-font": "all text",
+    "--ik-bg": "cabinet background",
+    "--ik-panel": "inner panel colour",
+    "--ik-ink": "main text colour",
+    "--ik-dim": "quiet text colour",
+    "--ik-hot": "pink neon accent",
+    "--ik-cool": "cyan neon accent",
+    "--ik-gold": "gold accent",
+    "--ik-fx-time": "nominal effect length"
+  },
+  "slots": ["lore text", "code hints", "secret words (data-ik-codes)", "effects (run() in script.js)"],
+  "js": true,
+  "motion": "js",
+  "a11y": "Secret words work from the keyboard anywhere; a labelled input is the touch and screen-reader route; results are announced in a status line; reduced motion shrinks the effects."
+}

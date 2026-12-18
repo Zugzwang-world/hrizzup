@@ -1,0 +1,122 @@
+/* Demo backdrop: the grey margin around a wiki page. */
+.ik-demo { margin: 0; }
+.ik-demo__stage {
+  min-height: 100vh;
+  display: grid;
+  place-items: center;
+  padding: 16px;
+  box-sizing: border-box;
+  background-color: #eaecf0;
+  background-image: linear-gradient(90deg, #dfe2e8 0 1px, transparent 1px);
+  background-size: 160px 100%;
+}
+
+.ik-wiki-infobox {
+  --ik-page: #ffffff;
+  --ik-ink: #202122;
+  --ik-link: #0b4fa8;
+  --ik-box-bg: #f8f9fa;
+  --ik-box-border: #a2a9b1;
+  --ik-head-bg: #cedff2;
+  --ik-row-line: #d9dde3;
+  --ik-font: "Trebuchet MS", sans-serif;
+  --ik-serif: Georgia, serif;
+  display: flow-root;
+  width: min(820px, 100%);
+  box-sizing: border-box;
+  padding: clamp(14px, 3vw, 26px);
+  background: var(--ik-page);
+  color: var(--ik-ink);
+  font-family: var(--ik-font);
+  font-size: 15px;
+  line-height: 1.6;
+  border: 1px solid var(--ik-box-border);
+  box-shadow: 4px 5px 0 rgba(0, 0, 0, 0.12);
+}
+.ik-wiki-infobox a { color: var(--ik-link); }
+.ik-wiki-infobox__heading {
+  margin: 0;
+  font-family: var(--ik-serif);
+  font-size: clamp(26px, 5vw, 34px);
+  font-weight: normal;
+  border-bottom: 1px solid var(--ik-box-border);
+}
+.ik-wiki-infobox__tagline { margin: 4px 0 12px; font-size: 12px; color: #54595d; }
+.ik-wiki-infobox__box {
+  float: right;
+  width: min(272px, 100%);
+  box-sizing: border-box;
+  margin: 0 0 12px 18px;
+  padding: 5px;
+  font-size: 13px;
+  line-height: 1.4;
+  background: var(--ik-box-bg);
+  border: 1px solid var(--ik-box-border);
+}
+.ik-wiki-infobox__name {
+  margin: 0 0 6px;
+  padding: 5px;
+  text-align: center;
+  font-size: 16px;
+  font-weight: bold;
+  background: var(--ik-head-bg);
+}
+.ik-wiki-infobox__pic { display: block; width: 100%; height: auto; border: 1px solid var(--ik-box-border); }
+.ik-wiki-infobox__caption { margin: 3px 0 6px; text-align: center; font-size: 12px; }
+.ik-wiki-infobox__table { width: 100%; border-collapse: collapse; }
+.ik-wiki-infobox__table[hidden] { display: none; }
+.ik-wiki-infobox__table th,
+.ik-wiki-infobox__table td { padding: 3px 4px; text-align: left; vertical-align: top; border-top: 1px solid var(--ik-row-line); }
+.ik-wiki-infobox__table th { width: 40%; font-weight: bold; }
+.ik-wiki-infobox__small { font-size: 11px; }
+.ik-wiki-infobox__group { margin-top: 6px; }
+.ik-wiki-infobox__toggle {
+  display: block;
+  width: 100%;
+  position: relative;
+  padding: 4px 24px 4px 6px;
+  font: inherit;
+  font-weight: bold;
+  text-align: center;
+  color: var(--ik-ink);
+  background: var(--ik-head-bg);
+  border: 0;
+  cursor: pointer;
+}
+.ik-wiki-infobox__toggle::after {
+  content: "\25BE";
+  position: absolute;
+  right: 8px;
+  transition: transform 0.2s ease;
+}
+.ik-wiki-infobox__toggle[aria-expanded="false"]::after { transform: rotate(-90deg); }
+.ik-wiki-infobox__toggle:hover { background: #bad1ec; }
+.ik-wiki-infobox__toggle:focus-visible,
+.ik-wiki-infobox__unit:focus-visible { outline: 3px solid #e17b00; outline-offset: 1px; }
+.ik-wiki-infobox__units { margin: 8px 0 2px; text-align: center; }
+.ik-wiki-infobox__unit {
+  font: inherit;
+  font-size: 12px;
+  padding: 2px 8px;
+  color: var(--ik-link);
+  background: transparent;
+  border: 1px solid var(--ik-box-border);
+  border-radius: 2px;
+  cursor: pointer;
+}
+.ik-wiki-infobox__unit[aria-pressed="true"] { background: var(--ik-head-bg); }
+.ik-wiki-infobox__text p { margin: 0 0 0.8em; }
+.ik-wiki-infobox__sub {
+  margin: 16px 0 4px;
+  font-family: var(--ik-serif);
+  font-size: 18px;
+  font-weight: normal;
+  border-bottom: 1px solid var(--ik-row-line);
+}
+.ik-wiki-infobox__toc { margin: 0; padding-left: 1.6em; }
+@media (max-width: 520px) {
+  .ik-wiki-infobox__box { float: none; width: 100%; margin: 0 0 14px; }
+}
+@media (prefers-reduced-motion: reduce) {
+  .ik-wiki-infobox__toggle::after { transition: none; }
+}

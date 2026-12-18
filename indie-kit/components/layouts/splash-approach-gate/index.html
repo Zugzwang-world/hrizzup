@@ -1,0 +1,45 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Splash: approach gate - indie-kit</title>
+<link rel="stylesheet" href="style.css">
+</head>
+<body class="ik-demo">
+<main class="ik-demo__stage">
+<!-- ik:start -->
+<div class="ik-splash-approach-gate">
+  <div class="ik-splash-approach-gate__scene" aria-hidden="true">
+    <svg class="ik-splash-approach-gate__svg" viewBox="0 0 400 220" xmlns="http://www.w3.org/2000/svg" focusable="false">
+      <rect width="400" height="220" fill="var(--ik-sky)"/>
+      <circle cx="310" cy="48" r="20" fill="var(--ik-moon)"/>
+      <path d="M0 150 L70 100 L130 140 L200 90 L280 145 L340 110 L400 150 V220 H0Z" fill="var(--ik-far)"/>
+      <g class="ik-splash-approach-gate__house">
+        <rect x="170" y="108" width="60" height="60" fill="var(--ik-wall)"/>
+        <path d="M160 110 L200 78 L240 110Z" fill="var(--ik-roof)"/>
+        <rect x="188" y="134" width="24" height="34" fill="var(--ik-door)"/>
+        <rect x="177" y="118" width="8" height="10" fill="var(--ik-glow)"/>
+        <rect x="215" y="118" width="8" height="10" fill="var(--ik-glow)"/>
+      </g>
+      <path d="M0 168 Q200 150 400 168 V220 H0Z" fill="var(--ik-near)"/>
+      <path d="M190 220 Q200 190 200 168 Q200 190 210 220Z" fill="var(--ik-path)"/>
+    </svg>
+    <span class="ik-splash-approach-gate__mist"></span>
+  </div>
+  <div class="ik-splash-approach-gate__text">
+    <h1 class="ik-splash-approach-gate__title">the hillside archive</h1>
+    <ol class="ik-splash-approach-gate__steps">
+      <li>this page is best read slowly, on a wide screen if you have one.</li>
+      <li>there is a bell sound at the door. it is quiet, and it only rings if you click.</li>
+      <li>the archive is old text and small pictures. nothing flashes.</li>
+    </ol>
+    <button class="ik-splash-approach-gate__go" type="button">approach the house on the hill</button>
+    <p class="ik-splash-approach-gate__arrived" hidden>the door is open. <a href="#">go inside</a></p>
+  </div>
+</div>
+<!-- ik:end -->
+</main>
+<script src="script.js"></script>
+</body>
+</html>

@@ -1,0 +1,56 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Guest doodle wall - indie-kit</title>
+<link rel="stylesheet" href="style.css">
+</head>
+<body class="ik-demo">
+<main class="ik-demo__stage">
+<!-- ik:start -->
+<section class="ik-guest-doodle-wall" aria-labelledby="ik-gdw-title">
+  <h2 class="ik-guest-doodle-wall__title" id="ik-gdw-title">Doodle on my wall!</h2>
+  <div class="ik-guest-doodle-wall__layout">
+    <div class="ik-guest-doodle-wall__easel">
+      <canvas class="ik-guest-doodle-wall__canvas" width="300" height="200" tabindex="0" role="img" aria-label="Drawing pad. Drag to draw. With the keyboard, use arrow keys to move the pen and Space to put it down or lift it."></canvas>
+      <div class="ik-guest-doodle-wall__tools">
+        <div class="ik-guest-doodle-wall__colours" role="group" aria-label="Crayon colour">
+          <button type="button" class="ik-guest-doodle-wall__swatch" data-ik-colour="#d62828" aria-label="Red" aria-pressed="true"></button>
+          <button type="button" class="ik-guest-doodle-wall__swatch" data-ik-colour="#f77f00" aria-label="Orange" aria-pressed="false"></button>
+          <button type="button" class="ik-guest-doodle-wall__swatch" data-ik-colour="#2a9d3f" aria-label="Green" aria-pressed="false"></button>
+          <button type="button" class="ik-guest-doodle-wall__swatch" data-ik-colour="#1d4ed8" aria-label="Blue" aria-pressed="false"></button>
+          <button type="button" class="ik-guest-doodle-wall__swatch" data-ik-colour="#7b2cbf" aria-label="Purple" aria-pressed="false"></button>
+          <button type="button" class="ik-guest-doodle-wall__swatch" data-ik-colour="#222222" aria-label="Black" aria-pressed="false"></button>
+        </div>
+        <div class="ik-guest-doodle-wall__sizes" role="group" aria-label="Crayon thickness">
+          <button type="button" class="ik-guest-doodle-wall__size" data-ik-size="2" aria-pressed="false">thin</button>
+          <button type="button" class="ik-guest-doodle-wall__size" data-ik-size="5" aria-pressed="true">mid</button>
+          <button type="button" class="ik-guest-doodle-wall__size" data-ik-size="12" aria-pressed="false">fat</button>
+        </div>
+      </div>
+      <div class="ik-guest-doodle-wall__sign">
+        <label>Your name <input type="text" class="ik-guest-doodle-wall__name" maxlength="14" placeholder="anon"></label>
+        <button type="button" class="ik-guest-doodle-wall__btn" data-ik-action="pin">Pin it up</button>
+        <button type="button" class="ik-guest-doodle-wall__btn ik-guest-doodle-wall__btn--plain" data-ik-action="clear">Wipe</button>
+      </div>
+      <p class="ik-guest-doodle-wall__status" role="status"></p>
+    </div>
+    <ul class="ik-guest-doodle-wall__wall">
+      <li class="ik-guest-doodle-wall__card ik-guest-doodle-wall__card--a">
+        <svg viewBox="0 0 300 200" role="img" aria-label="Doodle of a smiling sun over a wobbly house"><rect width="300" height="200" fill="#fff"/><circle cx="230" cy="50" r="24" fill="#f7b500"/><path d="M230 12v-8M230 96v-8M184 50h-8M284 50h-8" stroke="#f7b500" stroke-width="5"/><path d="M60 170v-60l50-40 50 40v60z" fill="#d62828" stroke="#222" stroke-width="4"/><rect x="95" y="130" width="30" height="40" fill="#1d4ed8"/><path d="M0 172h300" stroke="#2a9d3f" stroke-width="10"/></svg>
+        <span>Oskar</span></li>
+      <li class="ik-guest-doodle-wall__card ik-guest-doodle-wall__card--b">
+        <svg viewBox="0 0 300 200" role="img" aria-label="Doodle of a fat purple cat with whiskers"><rect width="300" height="200" fill="#fff"/><ellipse cx="150" cy="130" rx="80" ry="55" fill="#7b2cbf"/><path d="M92 90l-8-40 36 24zM208 90l8-40-36 24z" fill="#7b2cbf"/><circle cx="125" cy="115" r="7" fill="#fff"/><circle cx="175" cy="115" r="7" fill="#fff"/><path d="M60 135h50M60 150l46-6M240 135h-50M240 150l-46-6" stroke="#222" stroke-width="4"/></svg>
+        <span>Nell, age 6</span></li>
+      <li class="ik-guest-doodle-wall__card ik-guest-doodle-wall__card--c">
+        <svg viewBox="0 0 300 200" role="img" aria-label="Doodle of a blue wave with a tiny boat"><rect width="300" height="200" fill="#fff"/><path d="M0 130q37-40 75 0t75 0 75 0 75 0v70H0z" fill="#1d4ed8"/><path d="M120 110l30-60v60z" fill="#f77f00"/><path d="M105 112h70l-12 18h-46z" fill="#222"/></svg>
+        <span>sailor_jo</span></li>
+    </ul>
+  </div>
+</section>
+<!-- ik:end -->
+</main>
+<script src="script.js"></script>
+</body>
+</html>

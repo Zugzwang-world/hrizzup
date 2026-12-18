@@ -1,0 +1,162 @@
+/* Demo backdrop: brown kraft paper with a faint fibre pattern. */
+.ik-demo { margin: 0; }
+.ik-demo__stage {
+  min-height: 100vh;
+  display: grid;
+  place-items: center;
+  padding: 16px;
+  box-sizing: border-box;
+  background-color: #c79d68;
+  background-image:
+    repeating-linear-gradient(7deg, rgba(90, 55, 20, 0.07) 0 2px, transparent 2px 9px),
+    repeating-linear-gradient(-83deg, rgba(255, 240, 210, 0.1) 0 1px, transparent 1px 7px);
+}
+.ik-hover-wiggle-set__demo-board { width: min(100%, 880px); }
+.ik-hover-wiggle-set__demo-title {
+  margin: 0 0 6px;
+  display: flex;
+  flex-wrap: wrap;
+  gap: 8px 10px;
+  font-family: Impact, "Arial Narrow Bold", sans-serif;
+  font-size: clamp(30px, 8vw, 54px);
+  font-weight: normal;
+  line-height: 1;
+}
+.ik-hover-wiggle-set__demo-title span { padding: 2px 10px 0; color: #20140a; background: #fff3c4; transform: rotate(-1.5deg); box-shadow: 3px 3px 0 #20140a; }
+.ik-hover-wiggle-set__demo-title span:nth-child(2) { color: #fff3c4; background: #c4302b; transform: rotate(1.8deg); }
+.ik-hover-wiggle-set__demo-title span:nth-child(3) { background: #8fd0c2; transform: rotate(-0.8deg); }
+.ik-hover-wiggle-set__demo-sub { margin: 10px 0 18px; font-family: "Courier New", Courier, monospace; font-size: 15px; font-weight: bold; color: #20140a; }
+.ik-hover-wiggle-set__demo-grid {
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(min(100%, 230px), 1fr));
+  gap: 22px 18px;
+}
+
+/* Component: each card is one hover behaviour. The set shares the base rules, variants add their motion. */
+.ik-hover-wiggle-set {
+  --ik-font: "Courier New", Courier, monospace;
+  --ik-label-font: Impact, "Arial Narrow Bold", sans-serif;
+  --ik-paper: #fff8e3;
+  --ik-ink: #2a1a0c;
+  --ik-tape: #8fd0c2;
+  --ik-rest: -1.5deg;
+  --ik-time: 0.7s;
+  position: relative;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  box-sizing: border-box;
+  padding: 22px 12px 12px;
+  font-family: var(--ik-font);
+  color: var(--ik-ink);
+  text-align: center;
+  text-decoration: none;
+  background-color: var(--ik-paper);
+  background-image: repeating-linear-gradient(180deg, transparent 0 23px, rgba(42, 26, 12, 0.07) 23px 24px);
+  border: 2px solid var(--ik-ink);
+  box-shadow: 4px 5px 0 rgba(42, 26, 12, 0.55);
+  transform: rotate(var(--ik-rest));
+  transition: transform 0.25s cubic-bezier(0.3, 1.6, 0.5, 1), box-shadow 0.25s ease;
+}
+.ik-hover-wiggle-set::before {
+  content: "";
+  position: absolute;
+  top: -12px;
+  left: 50%;
+  width: 84px;
+  height: 22px;
+  margin-left: -42px;
+  background: var(--ik-tape);
+  opacity: 0.85;
+  transform: rotate(-3deg);
+  clip-path: polygon(0 10%, 4% 0, 8% 12%, 12% 0, 88% 0, 92% 12%, 96% 0, 100% 10%, 100% 90%, 96% 100%, 92% 88%, 88% 100%, 12% 100%, 8% 88%, 4% 100%, 0 90%);
+}
+.ik-hover-wiggle-set__art { display: block; width: 70px; height: 70px; margin-bottom: 6px; overflow: visible; }
+.ik-hover-wiggle-set__label {
+  font-family: var(--ik-label-font);
+  font-size: 25px;
+  letter-spacing: 0.04em;
+  text-transform: uppercase;
+}
+.ik-hover-wiggle-set__note { margin-top: 4px; font-size: 12px; line-height: 1.4; }
+.ik-hover-wiggle-set:hover,
+.ik-hover-wiggle-set:focus-visible,
+.ik-hover-wiggle-set:active { box-shadow: 7px 9px 0 rgba(42, 26, 12, 0.55); }
+.ik-hover-wiggle-set:focus-visible { outline: 4px solid #c4302b; outline-offset: 4px; }
+
+.ik-hover-wiggle-set--wiggle { --ik-tape: #ffcf4a; --ik-rest: -2deg; }
+.ik-hover-wiggle-set--tilt { --ik-tape: #f2a0c0; --ik-rest: 1.5deg; }
+.ik-hover-wiggle-set--grow { --ik-tape: #e8806b; --ik-rest: -1deg; }
+.ik-hover-wiggle-set--jelly { --ik-tape: #b9a4e8; --ik-rest: 2deg; }
+.ik-hover-wiggle-set--bounce { --ik-tape: #8fd0c2; --ik-rest: -1.8deg; }
+.ik-hover-wiggle-set--shake { --ik-tape: #f0e07a; --ik-rest: 1deg; }
+
+/* tilt and grow move the whole card */
+.ik-hover-wiggle-set--tilt:hover,
+.ik-hover-wiggle-set--tilt:focus-visible,
+.ik-hover-wiggle-set--tilt:active { transform: rotate(-7deg) translateY(-4px); }
+.ik-hover-wiggle-set--grow:hover,
+.ik-hover-wiggle-set--grow:focus-visible,
+.ik-hover-wiggle-set--grow:active { transform: rotate(0deg) scale(1.1); z-index: 2; }
+
+/* the other four move only the drawing, so the words stay still and readable */
+.ik-hover-wiggle-set--wiggle:hover .ik-hover-wiggle-set__art,
+.ik-hover-wiggle-set--wiggle:focus-visible .ik-hover-wiggle-set__art,
+.ik-hover-wiggle-set--wiggle:active .ik-hover-wiggle-set__art {
+  transform-origin: 50% 8%;
+  animation: ik-hover-wiggle-set-wiggle var(--ik-time) ease-in-out infinite;
+}
+.ik-hover-wiggle-set--jelly:hover .ik-hover-wiggle-set__art,
+.ik-hover-wiggle-set--jelly:focus-visible .ik-hover-wiggle-set__art,
+.ik-hover-wiggle-set--jelly:active .ik-hover-wiggle-set__art {
+  transform-origin: 50% 100%;
+  animation: ik-hover-wiggle-set-jelly 1s ease-out 1;
+}
+.ik-hover-wiggle-set--bounce:hover .ik-hover-wiggle-set__art,
+.ik-hover-wiggle-set--bounce:focus-visible .ik-hover-wiggle-set__art,
+.ik-hover-wiggle-set--bounce:active .ik-hover-wiggle-set__art {
+  transform-origin: 50% 100%;
+  animation: ik-hover-wiggle-set-bounce 0.9s ease-in-out infinite;
+}
+.ik-hover-wiggle-set--shake:hover .ik-hover-wiggle-set__art,
+.ik-hover-wiggle-set--shake:focus-visible .ik-hover-wiggle-set__art,
+.ik-hover-wiggle-set--shake:active .ik-hover-wiggle-set__art {
+  animation: ik-hover-wiggle-set-shake 0.45s linear infinite;
+}
+@keyframes ik-hover-wiggle-set-wiggle {
+  0%, 100% { transform: rotate(0deg); }
+  25% { transform: rotate(-14deg); }
+  75% { transform: rotate(14deg); }
+}
+@keyframes ik-hover-wiggle-set-jelly {
+  0% { transform: scale(1, 1); }
+  20% { transform: scale(1.28, 0.7); }
+  40% { transform: scale(0.82, 1.2); }
+  60% { transform: scale(1.12, 0.9); }
+  80% { transform: scale(0.96, 1.05); }
+  100% { transform: scale(1, 1); }
+}
+@keyframes ik-hover-wiggle-set-bounce {
+  0%, 100% { transform: translateY(0) scale(1.08, 0.9); }
+  45% { transform: translateY(-22px) scale(0.94, 1.08); }
+  90% { transform: translateY(0) scale(1.08, 0.9); }
+}
+@keyframes ik-hover-wiggle-set-shake {
+  0%, 100% { transform: translateX(0) rotate(0deg); }
+  25% { transform: translateX(-4px) rotate(-3deg); }
+  75% { transform: translateX(4px) rotate(3deg); }
+}
+@media (prefers-reduced-motion: reduce) {
+  .ik-hover-wiggle-set { transition: none; }
+  .ik-hover-wiggle-set--tilt:hover,
+  .ik-hover-wiggle-set--tilt:focus-visible,
+  .ik-hover-wiggle-set--tilt:active,
+  .ik-hover-wiggle-set--grow:hover,
+  .ik-hover-wiggle-set--grow:focus-visible,
+  .ik-hover-wiggle-set--grow:active { transform: rotate(var(--ik-rest)); }
+  .ik-hover-wiggle-set:hover .ik-hover-wiggle-set__art,
+  .ik-hover-wiggle-set:focus-visible .ik-hover-wiggle-set__art,
+  .ik-hover-wiggle-set:active .ik-hover-wiggle-set__art { animation: none; }
+  .ik-hover-wiggle-set:hover .ik-hover-wiggle-set__label,
+  .ik-hover-wiggle-set:focus-visible .ik-hover-wiggle-set__label { text-decoration: underline wavy; text-underline-offset: 4px; }
+}

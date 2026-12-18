@@ -1,0 +1,30 @@
+{
+  "id": "layouts/splash-enter-page",
+  "name": "Splash enter page",
+  "category": "layouts",
+  "pattern": "splash-enter-page",
+  "summary": "A 90s entrance page with starfield, chrome title, warnings, best-viewed-in note and an ENTER button that opens doors onto the site.",
+  "tags": ["splash", "enter", "entrance", "intro", "warning", "under-construction"],
+  "aesthetics": ["web1", "90s", "maximalist"],
+  "provenance": "common-pattern",
+  "sources": [],
+  "tokens": {
+    "--ik-font": "body serif font",
+    "--ik-mono": "counter font",
+    "--ik-bg": "sky colour",
+    "--ik-star": "star colour",
+    "--ik-title-a": "title gradient top",
+    "--ik-title-b": "title gradient middle",
+    "--ik-title-c": "title gradient bottom",
+    "--ik-text": "body text colour",
+    "--ik-warn": "warning yellow",
+    "--ik-btn": "button grey",
+    "--ik-door": "door colour",
+    "--ik-open-time": "door slide time"
+  },
+  "slots": ["site title", "tagline", "warning text", "best-viewed-in line", "counter digits", "inside menu links"],
+  "js": true,
+  "motion": "js",
+  "a11y": "ENTER is a button; focus moves to the first inside link and back; decorative tape is hidden; the pulse is slower than 3 flashes a second and stops under reduced motion.",
+  "seen_on": []
+}

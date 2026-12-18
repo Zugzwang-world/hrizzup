@@ -1,0 +1,148 @@
+/* Demo backdrop: a felt play-mat with a diagonal weave. */
+.ik-demo { margin: 0; }
+.ik-demo__stage {
+  min-height: 100vh;
+  display: grid;
+  place-items: center;
+  padding: 20px;
+  box-sizing: border-box;
+  background-color: #0e5a4d;
+  background-image:
+    repeating-linear-gradient(45deg, rgba(0, 0, 0, 0.12) 0 2px, transparent 2px 6px),
+    repeating-linear-gradient(-45deg, rgba(255, 255, 255, 0.05) 0 2px, transparent 2px 6px),
+    radial-gradient(ellipse at center, rgba(255, 255, 255, 0.12), transparent 70%);
+}
+
+/* Component */
+.ik-tilt-card-3d {
+  --ik-font: "Trebuchet MS", Tahoma, sans-serif;
+  --ik-display-font: Impact, "Arial Narrow Bold", sans-serif;
+  --ik-text: #f3fff9;
+  --ik-card-w: clamp(220px, 70vw, 330px);
+  --ik-card-edge: #ffcf52;
+  --ik-card-edge-dark: #b0741a;
+  --ik-card-paper: #fff3cf;
+  --ik-ink: #2a1a3a;
+  --ik-sky-a: #1d2a68;
+  --ik-sky-b: #6a2f7a;
+  --ik-ease: 0.45s;
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  justify-content: center;
+  gap: clamp(20px, 5vw, 56px);
+  max-width: 880px;
+  font-family: var(--ik-font);
+  color: var(--ik-text);
+}
+.ik-tilt-card-3d__caption { flex: 1 1 240px; max-width: 340px; }
+.ik-tilt-card-3d__kicker {
+  display: inline-block;
+  margin: 0 0 10px;
+  padding: 3px 10px;
+  font-size: 13px;
+  font-weight: bold;
+  letter-spacing: 0.12em;
+  text-transform: uppercase;
+  color: var(--ik-ink);
+  background: var(--ik-card-edge);
+  transform: rotate(-2deg);
+}
+.ik-tilt-card-3d__heading {
+  margin: 0 0 12px;
+  font-family: var(--ik-display-font);
+  font-size: clamp(26px, 5vw, 40px);
+  font-weight: normal;
+  line-height: 1.05;
+  text-shadow: 3px 3px 0 rgba(0, 0, 0, 0.4);
+}
+.ik-tilt-card-3d__text { margin: 0 0 10px; font-size: 15px; line-height: 1.5; }
+.ik-tilt-card-3d__text--small { font-size: 12px; opacity: 0.85; }
+.ik-tilt-card-3d__scene { perspective: 900px; padding: 14px; }
+.ik-tilt-card-3d__card {
+  --ik-rx: 7deg;
+  --ik-ry: -11deg;
+  --ik-gx: 30%;
+  --ik-gy: 20%;
+  --ik-px: -0.4;
+  --ik-py: 0.2;
+  position: relative;
+  width: var(--ik-card-w);
+  aspect-ratio: 5 / 7;
+  box-sizing: border-box;
+  padding: 8px;
+  border-radius: 14px;
+  background: linear-gradient(135deg, var(--ik-card-edge), var(--ik-card-edge-dark) 50%, var(--ik-card-edge));
+  box-shadow: 0 22px 34px rgba(0, 0, 0, 0.55), inset 0 0 0 2px rgba(255, 255, 255, 0.35);
+  transform: rotateX(var(--ik-rx)) rotateY(var(--ik-ry));
+  transition: transform var(--ik-ease) ease-out;
+  touch-action: pan-y;
+  cursor: grab;
+}
+.ik-tilt-card-3d__card.is-live { transition: none; }
+.ik-tilt-card-3d__card:focus-visible { outline: 4px solid #ffffff; outline-offset: 6px; }
+.ik-tilt-card-3d__frame {
+  display: flex;
+  flex-direction: column;
+  gap: 6px;
+  height: 100%;
+  box-sizing: border-box;
+  padding: 10px;
+  color: var(--ik-ink);
+  background: var(--ik-card-paper);
+  border-radius: 7px;
+}
+.ik-tilt-card-3d__name {
+  font-family: var(--ik-display-font);
+  font-size: clamp(20px, 6vw, 28px);
+  letter-spacing: 0.04em;
+}
+.ik-tilt-card-3d__art {
+  position: relative;
+  flex: 1;
+  min-height: 0;
+  overflow: hidden;
+  border: 3px solid var(--ik-ink);
+  background: var(--ik-sky-a);
+}
+.ik-tilt-card-3d__layer {
+  position: absolute;
+  inset: -8% -8%;
+  width: 116%;
+  height: 116%;
+  transition: transform var(--ik-ease) ease-out;
+}
+.ik-tilt-card-3d__card.is-live .ik-tilt-card-3d__layer { transition: none; }
+.ik-tilt-card-3d__layer--sky {
+  background:
+    radial-gradient(circle, #fff 1px, transparent 1.6px) 0 0 / 34px 34px,
+    radial-gradient(circle, #cfe 1px, transparent 1.6px) 17px 21px / 51px 51px,
+    linear-gradient(var(--ik-sky-a), var(--ik-sky-b));
+  transform: translate(calc(var(--ik-px) * -6px), calc(var(--ik-py) * -6px));
+}
+.ik-tilt-card-3d__layer--moon { transform: translate(calc(var(--ik-px) * -14px), calc(var(--ik-py) * -14px)); }
+.ik-tilt-card-3d__layer--hero { transform: translate(calc(var(--ik-px) * -26px), calc(var(--ik-py) * -26px)); }
+.ik-tilt-card-3d__blurb { margin: 0; font-size: 12px; font-style: italic; line-height: 1.3; }
+.ik-tilt-card-3d__rarity { margin: 0; font-size: 11px; font-weight: bold; letter-spacing: 0.08em; }
+.ik-tilt-card-3d__foil,
+.ik-tilt-card-3d__glare {
+  position: absolute;
+  inset: 0;
+  border-radius: 14px;
+  pointer-events: none;
+}
+.ik-tilt-card-3d__foil {
+  background: linear-gradient(115deg, #ff7ab8, #ffd25a, #6dffb8, #5ac8ff, #c28aff, #ff7ab8);
+  background-size: 240% 240%;
+  background-position: var(--ik-gx) var(--ik-gy);
+  mix-blend-mode: soft-light;
+  opacity: 0.55;
+}
+.ik-tilt-card-3d__glare {
+  background: radial-gradient(circle at var(--ik-gx) var(--ik-gy), rgba(255, 255, 255, 0.55), transparent 48%);
+  mix-blend-mode: overlay;
+}
+@media (prefers-reduced-motion: reduce) {
+  .ik-tilt-card-3d__card,
+  .ik-tilt-card-3d__layer { transition: none; }
+}

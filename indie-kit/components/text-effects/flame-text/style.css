@@ -1,0 +1,161 @@
+/* Demo backdrop: scorched black with a lava glow along the floor. */
+.ik-demo { margin: 0; }
+.ik-demo__stage {
+  min-height: 100vh;
+  box-sizing: border-box;
+  display: grid;
+  place-items: center;
+  padding: 0;
+  background-color: #0c0504;
+  background-image:
+    radial-gradient(ellipse 80% 30% at 50% 100%, rgba(255, 90, 20, 0.45), transparent 70%),
+    repeating-linear-gradient(90deg, rgba(255, 255, 255, 0.03) 0 2px, transparent 2px 26px);
+}
+
+/* Component */
+.ik-flame-text {
+  --ik-font-head: Impact, "Arial Narrow Bold", "Trebuchet MS", sans-serif;
+  --ik-font-body: "Trebuchet MS", Tahoma, sans-serif;
+  --ik-core: #fff6c4;
+  --ik-hot: #ffd23f;
+  --ik-mid: #ff8a1f;
+  --ik-outer: #e1330d;
+  --ik-smoke: #6e0c0c;
+  --ik-ink: #f2e6dc;
+  --ik-panel: #1a0b09;
+  --ik-flicker: 1.1s;
+  box-sizing: border-box;
+  width: min(900px, 100%);
+  min-height: min(600px, 100vh);
+  padding: 14px clamp(14px, 4vw, 40px) 30px;
+  font-family: var(--ik-font-body);
+  color: var(--ik-ink);
+}
+.ik-flame-text__nav {
+  display: flex;
+  flex-wrap: wrap;
+  justify-content: center;
+  gap: 6px clamp(14px, 4vw, 34px);
+  padding-bottom: 10px;
+  border-bottom: 2px solid var(--ik-smoke);
+}
+.ik-flame-text__nav a {
+  padding: 4px 2px;
+  font: 14px var(--ik-font-head);
+  letter-spacing: 0.22em;
+  text-transform: uppercase;
+  color: #ffb98a;
+  text-decoration: none;
+}
+.ik-flame-text__nav a:hover { color: var(--ik-core); }
+.ik-flame-text__nav a[aria-current="page"] { color: var(--ik-hot); border-bottom: 3px solid var(--ik-outer); }
+.ik-flame-text__nav a:focus-visible { outline: 2px solid var(--ik-hot); outline-offset: 3px; }
+
+.ik-flame-text__stage { padding: clamp(26px, 5vw, 44px) 0 6px; text-align: center; }
+.ik-flame-text__kicker {
+  margin: 0 0 clamp(26px, 4vw, 40px);
+  font-size: clamp(11px, 2.4vw, 14px);
+  letter-spacing: 0.34em;
+  text-transform: uppercase;
+  color: #d9a58a;
+}
+.ik-flame-text__tagline { margin: clamp(22px, 3.5vw, 30px) 0 0; font-style: italic; color: #e8c9b8; font-size: clamp(14px, 2.6vw, 17px); }
+
+/* the fire itself: a stack of glows that licks upward and sways */
+.ik-flame-text__fire {
+  position: relative;
+  display: inline-block;
+  margin: 0;
+  font-family: var(--ik-font-head);
+  font-weight: normal;
+  letter-spacing: 0.04em;
+  line-height: 1;
+  color: var(--ik-core);
+  text-shadow:
+    0 0 3px var(--ik-core),
+    0 -3px 6px var(--ik-hot),
+    0 -8px 12px var(--ik-mid),
+    0 -14px 20px var(--ik-outer),
+    0 -22px 30px var(--ik-smoke),
+    0 -34px 44px rgba(110, 12, 12, 0.6);
+  animation: ik-flame-text-lick var(--ik-flicker) ease-in-out infinite alternate;
+}
+.ik-flame-text__fire--big { font-size: clamp(40px, 10.5vw, 100px); }
+.ik-flame-text__fire--small { font-size: clamp(22px, 5vw, 34px); margin-bottom: 18px; }
+.ik-flame-text__fire--blue {
+  --ik-core: #e8fbff;
+  --ik-hot: #8fe3ff;
+  --ik-mid: #2f9bff;
+  --ik-outer: #1c4bd6;
+  --ik-smoke: #14226e;
+  animation-duration: calc(var(--ik-flicker) * 1.3);
+}
+@keyframes ik-flame-text-lick {
+  0% {
+    text-shadow: 0 0 3px var(--ik-core), 0 -3px 6px var(--ik-hot), 0 -8px 12px var(--ik-mid),
+      0 -14px 20px var(--ik-outer), 0 -22px 30px var(--ik-smoke), 0 -34px 44px rgba(110, 12, 12, 0.6);
+  }
+  35% {
+    text-shadow: 1px 0 3px var(--ik-core), -2px -4px 7px var(--ik-hot), 3px -10px 13px var(--ik-mid),
+      -3px -17px 22px var(--ik-outer), 4px -26px 32px var(--ik-smoke), -2px -40px 48px rgba(110, 12, 12, 0.6);
+  }
+  70% {
+    text-shadow: -1px 0 3px var(--ik-core), 2px -2px 5px var(--ik-hot), -3px -7px 11px var(--ik-mid),
+      3px -12px 18px var(--ik-outer), -4px -19px 28px var(--ik-smoke), 3px -29px 40px rgba(110, 12, 12, 0.6);
+  }
+  100% {
+    text-shadow: 0 0 4px var(--ik-core), 1px -4px 7px var(--ik-hot), 0 -9px 13px var(--ik-mid),
+      -1px -16px 22px var(--ik-outer), 1px -25px 33px var(--ik-smoke), 0 -38px 46px rgba(110, 12, 12, 0.6);
+  }
+}
+
+/* rising embers */
+.ik-flame-text__embers { position: absolute; inset: 0; pointer-events: none; }
+.ik-flame-text__embers i {
+  position: absolute;
+  bottom: 70%;
+  left: calc(var(--ik-x) * 1%);
+  width: 5px;
+  height: 5px;
+  background: var(--ik-hot);
+  border-radius: 50%;
+  box-shadow: 0 0 6px 1px var(--ik-mid);
+  opacity: 0;
+  animation: ik-flame-text-ember var(--ik-t) linear infinite;
+  animation-delay: var(--ik-d);
+}
+.ik-flame-text__embers i:nth-child(1) { --ik-x: 6; --ik-t: 3.1s; --ik-d: 0s; }
+.ik-flame-text__embers i:nth-child(2) { --ik-x: 17; --ik-t: 2.6s; --ik-d: -1.2s; }
+.ik-flame-text__embers i:nth-child(3) { --ik-x: 28; --ik-t: 3.6s; --ik-d: -0.4s; }
+.ik-flame-text__embers i:nth-child(4) { --ik-x: 39; --ik-t: 2.9s; --ik-d: -2.1s; }
+.ik-flame-text__embers i:nth-child(5) { --ik-x: 50; --ik-t: 3.3s; --ik-d: -0.9s; }
+.ik-flame-text__embers i:nth-child(6) { --ik-x: 61; --ik-t: 2.7s; --ik-d: -1.7s; }
+.ik-flame-text__embers i:nth-child(7) { --ik-x: 72; --ik-t: 3.8s; --ik-d: -2.6s; }
+.ik-flame-text__embers i:nth-child(8) { --ik-x: 83; --ik-t: 3s; --ik-d: -0.2s; }
+.ik-flame-text__embers i:nth-child(9) { --ik-x: 92; --ik-t: 3.4s; --ik-d: -1.5s; }
+.ik-flame-text__embers i:nth-child(10) { --ik-x: 45; --ik-t: 4s; --ik-d: -3s; }
+@keyframes ik-flame-text-ember {
+  0% { transform: translate(0, 0) scale(1); opacity: 0; }
+  10% { opacity: 1; }
+  100% { transform: translate(calc(var(--ik-x) * 0.3px - 14px), -110px) scale(0.2); opacity: 0; }
+}
+
+/* lower half */
+.ik-flame-text__cols { display: grid; grid-template-columns: repeat(auto-fit, minmax(min(100%, 280px), 1fr)); gap: clamp(14px, 3vw, 26px); margin-top: clamp(16px, 3vw, 24px); }
+.ik-flame-text__card {
+  padding: 18px 20px 14px;
+  background: var(--ik-panel);
+  border: 2px solid var(--ik-smoke);
+  box-shadow: inset 0 0 0 1px #000, 4px 4px 0 #000;
+}
+.ik-flame-text__card .ik-flame-text__fire { display: block; text-align: left; margin-top: 8px; }
+.ik-flame-text__dates { margin: 0; padding: 0; list-style: none; font-size: 14px; line-height: 1.6; }
+.ik-flame-text__dates li { border-bottom: 1px dashed #4a2a22; }
+.ik-flame-text__dates b { margin-right: 8px; color: var(--ik-hot); font-family: var(--ik-font-head); letter-spacing: 0.06em; font-weight: normal; }
+.ik-flame-text__dates i { margin-left: 6px; font-size: 12px; color: #ffb98a; }
+.ik-flame-text__copy { margin: 0 0 10px; font-size: 15px; line-height: 1.55; }
+
+@media (prefers-reduced-motion: reduce) {
+  .ik-flame-text__fire { animation: none; }
+  .ik-flame-text__embers { display: none; }
+}

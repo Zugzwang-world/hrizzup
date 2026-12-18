@@ -1,0 +1,29 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Fish tank - indie-kit</title>
+<link rel="stylesheet" href="style.css">
+</head>
+<body class="ik-demo">
+<main class="ik-demo__stage">
+<!-- ik:start -->
+<section class="ik-fish-tank" data-ik-fish="5" aria-label="Fish tank">
+  <h2 class="ik-fish-tank__title">Wanda's Wet Pets</h2>
+  <div class="ik-fish-tank__glass">
+    <canvas class="ik-fish-tank__canvas" width="640" height="360" aria-label="An aquarium. Click the water to drop food."></canvas>
+  </div>
+  <div class="ik-fish-tank__panel">
+    <button type="button" class="ik-fish-tank__btn" data-act="feed">Drop food</button>
+    <button type="button" class="ik-fish-tank__btn" data-act="add">+ Fish</button>
+    <button type="button" class="ik-fish-tank__btn" data-act="light" aria-pressed="true">Lights</button>
+    <button type="button" class="ik-fish-tank__btn" data-act="reset">Reset tank</button>
+    <p class="ik-fish-tank__status" aria-live="polite">Click the water to feed. 0 snacks eaten.</p>
+  </div>
+</section>
+<!-- ik:end -->
+</main>
+<script src="script.js"></script>
+</body>
+</html>

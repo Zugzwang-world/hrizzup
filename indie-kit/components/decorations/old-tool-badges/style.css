@@ -1,0 +1,111 @@
+/* Demo backdrop: teal desktop with a bevelled window frame behind the shelf. */
+.ik-demo { margin: 0; }
+.ik-demo__stage {
+  min-height: 100vh;
+  box-sizing: border-box;
+  padding: 20px;
+  display: grid;
+  place-items: center;
+  background-color: #2f7f86;
+  background-image: linear-gradient(45deg, #2a747b 25%, transparent 25%, transparent 75%, #2a747b 75%), linear-gradient(45deg, #2a747b 25%, transparent 25%, transparent 75%, #2a747b 75%);
+  background-size: 8px 8px;
+  background-position: 0 0, 4px 4px;
+}
+
+.ik-old-tool-badges {
+  --ik-u: 2.1px;
+  --ik-face: #d4d0c8;
+  --ik-light: #ffffff;
+  --ik-dark: #808080;
+  --ik-ink: #101010;
+  --ik-shelf: #8a6a45;
+  --ik-font: "MS Sans Serif", Tahoma, Geneva, Verdana, sans-serif;
+  --ik-mono: "Courier New", Courier, monospace;
+  box-sizing: border-box;
+  width: min(100%, 820px);
+  padding: 18px 20px 14px;
+  background: var(--ik-face);
+  color: var(--ik-ink);
+  font-family: var(--ik-font);
+  border: 3px solid;
+  border-color: var(--ik-light) var(--ik-ink) var(--ik-ink) var(--ik-light);
+  box-shadow: inset -2px -2px 0 var(--ik-dark), inset 2px 2px 0 #e8e5de, 6px 6px 0 rgba(0, 0, 0, 0.4);
+}
+.ik-old-tool-badges__title { margin: 0 0 2px; font-size: 22px; }
+.ik-old-tool-badges__intro { margin: 0 0 14px; font-size: 14px; }
+.ik-old-tool-badges__shelf {
+  list-style: none;
+  margin: 0;
+  padding: 18px 14px 6px;
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(min(100%, calc(88 * var(--ik-u) + 8px)), 1fr));
+  gap: 22px 12px;
+  justify-items: center;
+  background: #101820;
+  border: 2px solid;
+  border-color: var(--ik-dark) var(--ik-light) var(--ik-light) var(--ik-dark);
+}
+.ik-old-tool-badges__cell { padding-bottom: 8px; border-bottom: 5px solid var(--ik-shelf); box-shadow: 0 5px 0 #4b3a25; }
+.ik-old-tool-badges__badge {
+  position: relative;
+  display: block;
+  box-sizing: border-box;
+  width: calc(88 * var(--ik-u));
+  height: calc(31 * var(--ik-u));
+  overflow: hidden;
+  text-decoration: none;
+  font-family: var(--ik-font);
+  color: #fff;
+  border: calc(1 * var(--ik-u)) solid;
+  transition: transform 0.15s;
+}
+.ik-old-tool-badges__badge:hover { transform: translateY(-3px); }
+.ik-old-tool-badges__badge:focus-visible { outline: 3px solid #ffd23f; outline-offset: 3px; }
+.ik-old-tool-badges__l1 { position: absolute; left: calc(26 * var(--ik-u)); top: calc(3 * var(--ik-u)); font-size: calc(6 * var(--ik-u)); text-transform: lowercase; opacity: 0.9; }
+.ik-old-tool-badges__l2 { position: absolute; left: calc(26 * var(--ik-u)); top: calc(11 * var(--ik-u)); right: calc(2 * var(--ik-u)); font-size: calc(9 * var(--ik-u)); font-weight: bold; line-height: 1.1; }
+.ik-old-tool-badges__badge i { position: absolute; left: calc(3 * var(--ik-u)); top: calc(4 * var(--ik-u)); width: calc(20 * var(--ik-u)); height: calc(20 * var(--ik-u)); display: block; }
+.ik-old-tool-badges__badge u { text-decoration: none; display: block; }
+
+.ik-old-tool-badges__badge--pagewright { background: linear-gradient(#2d5fc4, #123a8a); border-color: #8fb0f0 #0a2358 #0a2358 #8fb0f0; }
+.ik-old-tool-badges__ico { background: #fff; border: calc(1 * var(--ik-u)) solid #0a2358; background-image: linear-gradient(#0a2358 0 0), linear-gradient(#0a2358 0 0), linear-gradient(#0a2358 0 0); background-size: 70% calc(1.5 * var(--ik-u)); background-repeat: no-repeat; background-position: 50% 25%, 50% 50%, 50% 75%; }
+.ik-old-tool-badges__badge--paintpaw { background: #232323; border-color: #777 #000 #000 #777; }
+.ik-old-tool-badges__pal { display: grid !important; grid-template-columns: 1fr 1fr; grid-auto-rows: 1fr; gap: 1px; padding: 1px; background: #888; }
+.ik-old-tool-badges__pal u:nth-child(1) { background: #e63946; }
+.ik-old-tool-badges__pal u:nth-child(2) { background: #ffd23f; }
+.ik-old-tool-badges__pal u:nth-child(3) { background: #3fb8af; }
+.ik-old-tool-badges__pal u:nth-child(4) { background: #3a5bd9; }
+.ik-old-tool-badges__pal u:nth-child(5) { background: #fff; grid-column: span 2; }
+.ik-old-tool-badges__badge--frameflip { background: repeating-linear-gradient(90deg, #3b2a5c 0 calc(4 * var(--ik-u)), #2a1d44 calc(4 * var(--ik-u)) calc(8 * var(--ik-u))); border-color: #a38be0 #1a1030 #1a1030 #a38be0; }
+.ik-old-tool-badges__film { background: #111; padding: calc(2 * var(--ik-u)) 0; display: flex !important; flex-direction: column; gap: calc(1.5 * var(--ik-u)); }
+.ik-old-tool-badges__film u { flex: 1; background: #ffcf5c; animation: ik-old-tool-badges-flick 1.8s steps(1) infinite; }
+.ik-old-tool-badges__film u:nth-child(2) { animation-delay: -0.6s; }
+.ik-old-tool-badges__film u:nth-child(3) { animation-delay: -1.2s; }
+@keyframes ik-old-tool-badges-flick { 0%, 66% { background: #ffcf5c; } 67%, 100% { background: #7a5c14; } }
+.ik-old-tool-badges__badge--cinder { background: linear-gradient(#e8590c, #a33a05); border-color: #ffc59e #5c2000 #5c2000 #ffc59e; }
+.ik-old-tool-badges__ring { border-radius: 50%; background: radial-gradient(circle, #a33a05 0 35%, #ffe1b0 36% 55%, transparent 56%); border: calc(2 * var(--ik-u)) solid #ffe1b0; box-sizing: border-box; }
+.ik-old-tool-badges__badge--wavellama { background: #0b0b0b; border-color: #5e5e5e #000 #000 #5e5e5e; }
+.ik-old-tool-badges__badge--wavellama .ik-old-tool-badges__l2 { color: #7dff7a; font-family: var(--ik-mono); }
+.ik-old-tool-badges__eq { display: flex !important; align-items: flex-end; gap: calc(1 * var(--ik-u)); }
+.ik-old-tool-badges__eq u { flex: 1; height: 100%; background: linear-gradient(#ff4d4d, #ffe14d 40%, #3dff6a 70%); transform-origin: bottom; animation: ik-old-tool-badges-bar 1.1s ease-in-out infinite alternate; }
+.ik-old-tool-badges__eq u:nth-child(2) { animation-duration: 0.7s; }
+.ik-old-tool-badges__eq u:nth-child(3) { animation-duration: 1.3s; }
+.ik-old-tool-badges__eq u:nth-child(4) { animation-duration: 0.9s; }
+.ik-old-tool-badges__eq u:nth-child(5) { animation-duration: 1.5s; }
+.ik-old-tool-badges__eq u:nth-child(6) { animation-duration: 0.8s; }
+@keyframes ik-old-tool-badges-bar { from { transform: scaleY(0.15); } to { transform: scaleY(1); } }
+.ik-old-tool-badges__badge--plaintext { background: #fff3a8; color: #3b3200; border-color: #fffbd0 #a8962a #a8962a #fffbd0; background-image: repeating-linear-gradient(transparent 0 calc(6 * var(--ik-u)), #c9b84a calc(6 * var(--ik-u)) calc(6.5 * var(--ik-u))); }
+.ik-old-tool-badges__note { background: #fff; border: calc(1 * var(--ik-u)) solid #3b3200; background-image: linear-gradient(#3b3200 0 0); background-size: 60% calc(1.5 * var(--ik-u)); background-repeat: no-repeat; background-position: 20% 30%; box-shadow: calc(2 * var(--ik-u)) calc(2 * var(--ik-u)) 0 #c9b84a; }
+.ik-old-tool-badges__badge--fetchbox { background: linear-gradient(#35a05a, #1b6b36); border-color: #a5e8bb #0a3a1b #0a3a1b #a5e8bb; }
+.ik-old-tool-badges__truck { background: linear-gradient(#fff 0 0) 0 25% / 62% 45% no-repeat, linear-gradient(#ffd23f 0 0) 100% 45% / 34% 25% no-repeat; }
+.ik-old-tool-badges__truck::after { content: ""; position: absolute; left: 12%; bottom: 8%; width: 20%; height: 20%; border-radius: 50%; background: #111; box-shadow: calc(9 * var(--ik-u)) 0 0 #111; }
+.ik-old-tool-badges__badge--dialup { background: #5b5b66; color: #f2f2f2; border-color: #aaaab5 #26262d #26262d #aaaab5; }
+.ik-old-tool-badges__modem { background: #d9d2c0; border: calc(1 * var(--ik-u)) solid #26262d; height: calc(11 * var(--ik-u)) !important; top: calc(10 * var(--ik-u)) !important; }
+.ik-old-tool-badges__modem::after { content: ""; position: absolute; left: 10%; top: 35%; width: calc(2 * var(--ik-u)); height: calc(2 * var(--ik-u)); background: #e63946; box-shadow: calc(4 * var(--ik-u)) 0 #3dff6a, calc(8 * var(--ik-u)) 0 #3dff6a; animation: ik-old-tool-badges-blip 1.5s steps(1) infinite; }
+@keyframes ik-old-tool-badges-blip { 0% { background: #e63946; } 50% { background: #7a1c24; } }
+.ik-old-tool-badges__note-line { margin: 14px 0 0; padding: 6px 8px; min-height: 2.6em; font: 13px/1.3 var(--ik-mono); background: #fff; border: 2px solid; border-color: var(--ik-dark) var(--ik-light) var(--ik-light) var(--ik-dark); }
+@media (max-width: 480px) { .ik-old-tool-badges { --ik-u: 1.9px; padding: 12px; } }
+@media (prefers-reduced-motion: reduce) {
+  .ik-old-tool-badges__badge { transition: none; }
+  .ik-old-tool-badges__eq u, .ik-old-tool-badges__film u, .ik-old-tool-badges__modem::after { animation: none; }
+  .ik-old-tool-badges__eq u { transform: scaleY(0.6); }
+}

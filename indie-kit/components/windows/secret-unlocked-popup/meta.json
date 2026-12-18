@@ -1,0 +1,33 @@
+{
+  "id": "windows/secret-unlocked-popup",
+  "name": "Secret unlocked popup",
+  "category": "windows",
+  "pattern": "dialog-error-popup",
+  "summary": "A retro 'secret unlocked' dialog whose close X is secretly a link that opens a hidden room.",
+  "tags": ["popup", "dialog", "secret", "easter-egg", "close-button", "hidden-link"],
+  "aesthetics": ["pixel", "arcade", "handmade"],
+  "provenance": "observed",
+  "sources": [
+    {
+      "site": "underwhite.neocities.org",
+      "url": "https://underwhite.neocities.org/home",
+      "note": "A 'secret unlocked' popup was seen whose close X doubles as a hidden link."
+    }
+  ],
+  "tokens": {
+    "--ik-font": "font of the whole dialog",
+    "--ik-window-bg": "dialog face colour",
+    "--ik-border-light": "bevel highlight edge",
+    "--ik-border-dark": "bevel shadow edge",
+    "--ik-bar-a": "title bar gradient start",
+    "--ik-bar-b": "title bar gradient end",
+    "--ik-bar-text": "title text colour",
+    "--ik-text": "body text colour",
+    "--ik-accent": "close button hover colour",
+    "--ik-pop-time": "how long the pop-in takes"
+  },
+  "slots": ["title", "message", "fine print", "secret room text", "link target (the X's href)", "delay (data-ik-delay)"],
+  "js": true,
+  "motion": "css",
+  "a11y": "The X is a real link with a spoken label, Escape closes the dialog, focus moves to the X when it opens, and reduced motion removes the pop and shimmer."
+}

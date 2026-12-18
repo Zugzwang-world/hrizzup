@@ -1,0 +1,56 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Tip jar - indie-kit</title>
+<link rel="stylesheet" href="style.css">
+</head>
+<body class="ik-demo">
+<main class="ik-demo__stage">
+<!-- ik:start -->
+<section class="ik-tip-jar-support" data-ik-goal="40" data-ik-start="23" aria-labelledby="ik-tjs-title">
+  <div class="ik-tip-jar-support__jarbox">
+    <div class="ik-tip-jar-support__drops" aria-hidden="true"></div>
+    <svg class="ik-tip-jar-support__jar" viewBox="0 0 120 150" aria-hidden="true" focusable="false">
+      <defs>
+        <clipPath id="ik-tjs-clip"><path d="M26 30 H94 Q104 34 104 50 V128 Q104 142 90 142 H30 Q16 142 16 128 V50 Q16 34 26 30Z"/></clipPath>
+      </defs>
+      <g clip-path="url(#ik-tjs-clip)">
+        <rect x="0" y="0" width="120" height="150" fill="var(--ik-glass)"/>
+        <rect class="ik-tip-jar-support__coins" x="0" y="142" width="120" height="0" fill="var(--ik-coin)"/>
+        <g class="ik-tip-jar-support__rows" fill="none" stroke="var(--ik-coin-dark)" stroke-width="1.5">
+          <path d="M0 132 H120 M0 120 H120 M0 108 H120 M0 96 H120 M0 84 H120 M0 72 H120 M0 60 H120 M0 48 H120"/>
+        </g>
+        <rect class="ik-tip-jar-support__cover" x="0" y="0" width="120" height="142" fill="var(--ik-glass)"/>
+      </g>
+      <path d="M26 30 H94 Q104 34 104 50 V128 Q104 142 90 142 H30 Q16 142 16 128 V50 Q16 34 26 30Z" fill="none" stroke="var(--ik-outline)" stroke-width="4"/>
+      <path d="M24 56 V120" stroke="rgba(255,255,255,0.8)" stroke-width="5" stroke-linecap="round"/>
+      <rect x="22" y="14" width="76" height="16" rx="3" fill="var(--ik-lid)" stroke="var(--ik-outline)" stroke-width="3"/>
+      <rect x="34" y="70" width="52" height="30" fill="var(--ik-label)" stroke="var(--ik-outline)" stroke-width="2"/>
+      <text x="60" y="89" text-anchor="middle" font-family="Georgia, serif" font-style="italic" font-weight="bold" font-size="13" fill="var(--ik-ink)">tips</text>
+    </svg>
+  </div>
+  <div class="ik-tip-jar-support__panel">
+    <h2 class="ik-tip-jar-support__title" id="ik-tjs-title">The Scanner Fund</h2>
+    <p class="ik-tip-jar-support__pitch">I scan old postcards for this site and my scanner is dying. If a page made your day, drop a coin in the jar. Everything stays free either way.</p>
+    <p class="ik-tip-jar-support__tally"><b class="ik-tip-jar-support__have">23</b> of <span class="ik-tip-jar-support__goal">40</span> coins</p>
+    <div class="ik-tip-jar-support__meter" aria-hidden="true"><span class="ik-tip-jar-support__fill"></span></div>
+    <fieldset class="ik-tip-jar-support__amounts">
+      <legend class="ik-tip-jar-support__legend">Drop in how many coins?</legend>
+      <label class="ik-tip-jar-support__amt"><input type="radio" name="ik-tjs" value="1"><span>1</span></label>
+      <label class="ik-tip-jar-support__amt"><input type="radio" name="ik-tjs" value="3" checked><span>3</span></label>
+      <label class="ik-tip-jar-support__amt"><input type="radio" name="ik-tjs" value="5"><span>5</span></label>
+    </fieldset>
+    <div class="ik-tip-jar-support__actions">
+      <button type="button" class="ik-tip-jar-support__drop">Drop them in</button>
+      <button type="button" class="ik-tip-jar-support__empty">Empty the jar</button>
+    </div>
+    <p class="ik-tip-jar-support__msg" role="status"></p>
+  </div>
+</section>
+<!-- ik:end -->
+</main>
+<script src="script.js"></script>
+</body>
+</html>

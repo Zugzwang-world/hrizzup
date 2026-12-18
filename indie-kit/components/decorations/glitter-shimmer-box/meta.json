@@ -1,0 +1,32 @@
+{
+  "id": "decorations/glitter-shimmer-box",
+  "name": "Glitter shimmer box",
+  "category": "decorations",
+  "pattern": "glitter-shimmer-box",
+  "summary": "A plum content box with a colour-shifting border, twinkling glitter dust, star sparkles and a button that turns the glitter up.",
+  "tags": ["glitter", "shimmer", "sparkle", "holographic", "box", "border"],
+  "aesthetics": ["y2k", "kawaii", "glossy", "maximalist"],
+  "provenance": "common-pattern",
+  "sources": [],
+  "tokens": {
+    "--ik-plum": "box background (dark)",
+    "--ik-plum-light": "box background (glow)",
+    "--ik-ink": "text colour",
+    "--ik-accent": "kicker and highlight colour",
+    "--ik-glitter-a": "glitter dot colour 1",
+    "--ik-glitter-b": "glitter dot colour 2",
+    "--ik-glitter-c": "glitter dot colour 3",
+    "--ik-border-a": "shimmer border colour 1",
+    "--ik-border-b": "shimmer border colour 2",
+    "--ik-border-c": "shimmer border colour 3",
+    "--ik-border-d": "shimmer border colour 4",
+    "--ik-font": "font stack",
+    "--ik-shimmer-time": "border shimmer period",
+    "--ik-spark-time": "life of one star sparkle"
+  },
+  "slots": ["kicker", "title", "paragraph", "list items", "start level (data-ik-level 1 to 3)"],
+  "js": true,
+  "motion": "js",
+  "a11y": "Glitter and sparkles are decorative and hidden from assistive tech; no area flashes (twinkles are slow fades); the button is real and the level is written as text; everything stills with reduced motion.",
+  "seen_on": []
+}

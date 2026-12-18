@@ -1,0 +1,44 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Paint program window - indie-kit</title>
+<link rel="stylesheet" href="style.css">
+</head>
+<body class="ik-demo">
+<main class="ik-demo__stage">
+<!-- ik:start -->
+<div class="ik-paint-app-window" data-ik-width="560" data-ik-height="330">
+  <div class="ik-paint-app-window__titlebar">
+    <span class="ik-paint-app-window__title">untitled-masterpiece - Dabble</span>
+    <span class="ik-paint-app-window__ctrl" aria-hidden="true"><i>_</i><i>&#9633;</i><i>x</i></span>
+  </div>
+  <div class="ik-paint-app-window__body">
+    <div class="ik-paint-app-window__tools" role="group" aria-label="Tools">
+      <button type="button" class="ik-paint-app-window__tool" data-ik-tool="pencil" aria-pressed="true" title="Pencil"><span aria-hidden="true">&#9998;</span><span class="ik-paint-app-window__name">Pencil</span></button>
+      <button type="button" class="ik-paint-app-window__tool" data-ik-tool="brush" aria-pressed="false" title="Brush"><span aria-hidden="true">&#9673;</span><span class="ik-paint-app-window__name">Brush</span></button>
+      <button type="button" class="ik-paint-app-window__tool" data-ik-tool="spray" aria-pressed="false" title="Spray can"><span aria-hidden="true">&#8943;</span><span class="ik-paint-app-window__name">Spray</span></button>
+      <button type="button" class="ik-paint-app-window__tool" data-ik-tool="fill" aria-pressed="false" title="Bucket fill"><span aria-hidden="true">&#9650;</span><span class="ik-paint-app-window__name">Fill</span></button>
+      <button type="button" class="ik-paint-app-window__tool" data-ik-tool="stamp" aria-pressed="false" title="Star stamp"><span aria-hidden="true">&#9733;</span><span class="ik-paint-app-window__name">Stamp</span></button>
+      <button type="button" class="ik-paint-app-window__tool" data-ik-tool="eraser" aria-pressed="false" title="Eraser"><span aria-hidden="true">&#9645;</span><span class="ik-paint-app-window__name">Eraser</span></button>
+      <label class="ik-paint-app-window__size-label" for="ik-paw-size">Size <output class="ik-paint-app-window__size-out">6</output></label>
+      <input id="ik-paw-size" class="ik-paint-app-window__size" type="range" min="1" max="32" value="6">
+      <button type="button" class="ik-paint-app-window__act" data-ik-act="undo">Undo</button>
+      <button type="button" class="ik-paint-app-window__act" data-ik-act="clear">Clear</button>
+    </div>
+    <div class="ik-paint-app-window__main">
+      <div class="ik-paint-app-window__sheet">
+        <canvas class="ik-paint-app-window__canvas" width="560" height="330" tabindex="0" aria-label="Drawing canvas. Arrow keys move the pen, Space dabs, hold Shift to draw."></canvas>
+        <span class="ik-paint-app-window__cursor" aria-hidden="true" hidden></span>
+      </div>
+      <div class="ik-paint-app-window__palette" role="group" aria-label="Colours"></div>
+    </div>
+  </div>
+  <div class="ik-paint-app-window__status" aria-live="polite"><span class="ik-paint-app-window__hint">Tool: Pencil</span><span class="ik-paint-app-window__pos">0, 0</span></div>
+</div>
+<!-- ik:end -->
+</main>
+<script src="script.js"></script>
+</body>
+</html>

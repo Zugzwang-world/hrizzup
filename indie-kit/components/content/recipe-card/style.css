@@ -1,0 +1,132 @@
+/* Demo backdrop: gingham tablecloth in sage and cream. */
+.ik-demo { margin: 0; }
+.ik-demo__stage {
+  min-height: 100vh;
+  display: grid;
+  place-items: center;
+  padding: 24px;
+  box-sizing: border-box;
+  background-color: #eef3e4;
+  background-image:
+    linear-gradient(90deg, rgba(110, 150, 100, 0.4) 50%, transparent 50%),
+    linear-gradient(rgba(110, 150, 100, 0.4) 50%, transparent 50%);
+  background-size: 48px 48px;
+}
+
+/* Component */
+.ik-recipe-card {
+  --ik-font: Georgia, "Times New Roman", serif;
+  --ik-hand-font: "Comic Sans MS", "Comic Neue", "Chalkboard SE", cursive;
+  --ik-card: #fffaf0;
+  --ik-ink: #3a2a1a;
+  --ik-line: #cfe0f1;
+  --ik-rule: #d77d6b;
+  --ik-accent: #a8442f;
+  --ik-check: #4d7f45;
+  --ik-border: #c9ae83;
+  width: min(860px, 100%);
+  box-sizing: border-box;
+  padding: 24px 28px 22px;
+  font-family: var(--ik-font);
+  color: var(--ik-ink);
+  background: repeating-linear-gradient(transparent 0 31px, var(--ik-line) 31px 32px) 0 70px / 100% 100% no-repeat, var(--ik-card);
+  border: 2px solid var(--ik-border);
+  outline: 2px dashed var(--ik-border);
+  outline-offset: -10px;
+  box-shadow: 5px 6px 0 rgba(60, 40, 20, 0.3);
+}
+.ik-recipe-card__from { margin: 0; font-family: var(--ik-hand-font); font-size: 14px; color: var(--ik-accent); }
+.ik-recipe-card__title {
+  margin: 2px 0 6px;
+  font-size: clamp(24px, 5.6vw, 38px);
+  line-height: 1.1;
+  font-style: italic;
+  color: var(--ik-accent);
+}
+.ik-recipe-card__meta {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 4px 18px;
+  margin: 0 0 14px;
+  padding: 6px 0;
+  font-size: 13px;
+  letter-spacing: 0.08em;
+  text-transform: uppercase;
+  border-top: 2px solid var(--ik-rule);
+  border-bottom: 2px solid var(--ik-rule);
+}
+.ik-recipe-card__cols { display: flex; flex-wrap: wrap; gap: 6px 30px; }
+.ik-recipe-card__ing { flex: 1 1 250px; min-width: 0; }
+.ik-recipe-card__steps { flex: 1.4 1 300px; min-width: 0; }
+.ik-recipe-card h3 {
+  margin: 0 0 6px;
+  font-size: 18px;
+  letter-spacing: 0.1em;
+  text-transform: uppercase;
+  color: var(--ik-accent);
+}
+.ik-recipe-card__scale { display: flex; align-items: center; gap: 8px; margin-bottom: 8px; }
+.ik-recipe-card__servings { min-width: 6.5em; text-align: center; font-family: var(--ik-hand-font); font-size: 15px; }
+.ik-recipe-card__step {
+  width: 30px;
+  height: 30px;
+  padding: 0;
+  font: bold 18px/1 var(--ik-font);
+  color: #fff;
+  background: var(--ik-accent);
+  border: 2px solid var(--ik-ink);
+  border-radius: 50%;
+  cursor: pointer;
+}
+.ik-recipe-card__step:focus-visible { outline: 3px solid var(--ik-ink); outline-offset: 2px; }
+.ik-recipe-card__step:disabled { opacity: 0.4; cursor: default; }
+.ik-recipe-card__list,
+.ik-recipe-card ol { margin: 0; padding: 0; list-style: none; }
+.ik-recipe-card__list li { line-height: 32px; font-size: 18px; }
+.ik-recipe-card__list label { cursor: pointer; display: block; }
+.ik-recipe-card__list input {
+  width: 16px;
+  height: 16px;
+  margin: 0 6px 0 0;
+  vertical-align: -2px;
+  accent-color: var(--ik-check);
+}
+.ik-recipe-card__list input:focus-visible { outline: 3px solid var(--ik-ink); outline-offset: 2px; }
+.ik-recipe-card__list input:checked ~ * { opacity: 0.55; }
+.ik-recipe-card__list input:checked ~ .ik-recipe-card__qty { text-decoration: line-through; }
+.ik-recipe-card__qty { font-weight: bold; color: var(--ik-accent); }
+.ik-recipe-card ol { counter-reset: ik-rc-n; }
+.ik-recipe-card ol li {
+  position: relative;
+  padding-left: 34px;
+  margin-bottom: 4px;
+  font-size: 17px;
+  line-height: 32px;
+  counter-increment: ik-rc-n;
+}
+.ik-recipe-card ol li::before {
+  content: counter(ik-rc-n);
+  position: absolute;
+  left: 0;
+  top: 4px;
+  width: 24px;
+  height: 24px;
+  text-align: center;
+  font: bold 14px/24px var(--ik-hand-font);
+  color: #fff;
+  background: var(--ik-check);
+  border-radius: 50%;
+}
+.ik-recipe-card__tip {
+  margin: 10px 0 0;
+  padding: 8px 12px;
+  font-family: var(--ik-hand-font);
+  font-size: 15px;
+  line-height: 1.4;
+  background: #fbe9a8;
+  transform: rotate(-1deg);
+  box-shadow: 2px 2px 0 rgba(60, 40, 20, 0.25);
+}
+@media (max-width: 420px) {
+  .ik-recipe-card { padding: 18px 16px; }
+}

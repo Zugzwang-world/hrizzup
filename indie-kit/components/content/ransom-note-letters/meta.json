@@ -1,0 +1,24 @@
+{
+  "id": "content/ransom-note-letters",
+  "name": "Ransom note letters",
+  "category": "content",
+  "pattern": "ransom-note-letters",
+  "summary": "Headings made of mismatched cut-out letter tiles with random tilt, plus a button to re-cut them.",
+  "tags": ["heading", "ransom", "cutout", "letters", "collage", "title"],
+  "aesthetics": ["zine", "handmade", "scene"],
+  "provenance": "common-pattern",
+  "sources": [],
+  "tokens": {
+    "--ik-paper": "note paper",
+    "--ik-ink": "body text",
+    "--ik-size": "base letter size",
+    "--ik-tile-a-bg": "tile style a background (b to h likewise)",
+    "--ik-tile-a-fg": "tile style a text (b to h likewise)",
+    "--ik-font": "body font"
+  },
+  "slots": ["data-ik-cut strings", "body paragraphs", "seed (data-ik-seed)"],
+  "js": true,
+  "motion": "css",
+  "a11y": "Headings keep the real text in aria-label with tiles hidden; the re-cut button is a real button; reduced motion removes the transition.",
+  "seen_on": []
+}

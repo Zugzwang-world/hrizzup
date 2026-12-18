@@ -1,0 +1,26 @@
+{
+  "id": "toys/hangman",
+  "name": "Hangman",
+  "category": "toys",
+  "pattern": "hangman",
+  "summary": "A chalkboard word-guessing game with an SVG gallows that draws itself, an on-screen keyboard, hints and a remembered win-loss tally.",
+  "tags": ["game", "words", "chalkboard", "guess", "letters", "toy"],
+  "aesthetics": ["handmade", "stationery", "nature"],
+  "provenance": "common-pattern",
+  "sources": [],
+  "tokens": {
+    "--ik-font": "chalk handwriting font",
+    "--ik-board": "chalkboard colour",
+    "--ik-board-edge": "wooden frame colour",
+    "--ik-chalk": "main chalk colour",
+    "--ik-chalk-dim": "faded chalk colour",
+    "--ik-accent": "title and drawing colour",
+    "--ik-wrong": "wrong guess colour",
+    "--ik-right": "right guess colour",
+    "--ik-line": "thickness of the blank-letter underline"
+  },
+  "slots": ["word list (WORDS in script.js)", "hint texts", "title"],
+  "js": true,
+  "motion": "css",
+  "a11y": "Letters are real buttons and physical keys also guess; the word has a spoken label of letters and blanks; results are announced in a status region; reduced motion draws parts at once."
+}

@@ -5,7 +5,7 @@ Header, left nav, centre content, right extras and footer in a classic three-col
 The "holy grail" of 2000s layout puzzles, solved with CSS grid: fixed side columns, a fluid centre, and a footer that stays at the bottom. Under 720px it becomes one column with the main content first, then nav, then extras.
 
 ## Seen on
-Common indie-web pattern.
+Common indie-web pattern; no single source.
 
 ## Anatomy
 - `.ik-holy-grail-three-column` - root grid and token holder

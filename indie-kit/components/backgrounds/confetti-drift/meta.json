@@ -1,0 +1,26 @@
+{
+  "id": "backgrounds/confetti-drift",
+  "name": "Confetti drift",
+  "category": "backgrounds",
+  "pattern": "confetti-drift",
+  "summary": "Slow, tumbling paper confetti drifting down a party page with fluttering bunting; tap anywhere or press the button to pop a burst.",
+  "tags": ["confetti", "party", "canvas", "falling", "celebration", "bunting"],
+  "aesthetics": ["maximalist", "handmade", "kawaii"],
+  "provenance": "common-pattern",
+  "sources": [],
+  "tokens": {
+    "--ik-bg-top": "page colour at the top",
+    "--ik-bg-low": "page colour at the bottom",
+    "--ik-c1": "confetti and flag colour one (use #rrggbb)",
+    "--ik-c2": "colour two",
+    "--ik-c3": "colour three",
+    "--ik-c4": "colour four",
+    "--ik-c5": "colour five",
+    "--ik-card": "invitation background",
+    "--ik-ink": "text and outline colour"
+  },
+  "slots": ["kicker", "headline", "paragraph", "link", "button label", "data-ik-count", "data-ik-speed"],
+  "js": true,
+  "motion": "js",
+  "a11y": "The canvas is decorative and slow; the bursts are an extra (the button gives keyboard access); the loop pauses when hidden and reduced motion draws still confetti; the card is dark on cream."
+}

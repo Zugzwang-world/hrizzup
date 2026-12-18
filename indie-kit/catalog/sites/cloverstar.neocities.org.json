@@ -1,1 +1,65 @@
-{"site":"cloverstar.neocities.org","url":"https://cloverstar.neocities.org","title":"","fetched":[],"summary":"Not fetched: the shared WebFetch budget (100 per hour) ran out before this site.","aesthetics":[],"palette":[],"fonts":[],"layout":"","elements":[],"third_party":[],"notable":""}
+{
+  "site": "cloverstar.neocities.org",
+  "url": "https://cloverstar.neocities.org",
+  "title": "cloverstar",
+  "fetched": [
+    "https://cloverstar.neocities.org/"
+  ],
+  "summary": "A small cheerful personal page with counter, clap widget and a butterfly feature. Casual and chatty.",
+  "aesthetics": [
+    "cute",
+    "nature"
+  ],
+  "palette": [],
+  "fonts": [],
+  "layout": "Single stack from banner to to-do list.",
+  "elements": [
+    {
+      "pattern": "hit-counter-led",
+      "category": "social",
+      "where": "https://cloverstar.neocities.org/",
+      "desc": "Visitor counter under the intro.",
+      "standout": false
+    },
+    {
+      "pattern": "clap-highfive-counter",
+      "category": "social",
+      "where": "https://cloverstar.neocities.org/",
+      "desc": "Web Clap embed for visitors to send claps.",
+      "standout": false
+    },
+    {
+      "pattern": "changelog-update-log",
+      "category": "content",
+      "where": "https://cloverstar.neocities.org/",
+      "desc": "Dated bulleted update list, newest first.",
+      "standout": false
+    },
+    {
+      "pattern": "status-mood-widget",
+      "category": "social",
+      "where": "https://cloverstar.neocities.org/",
+      "desc": "Personal status line plus mood widget.",
+      "standout": false
+    },
+    {
+      "pattern": "new:featured-creature-box",
+      "category": "content",
+      "where": "https://cloverstar.neocities.org/",
+      "desc": "Bordered info box featuring one butterfly species with image.",
+      "standout": true
+    },
+    {
+      "pattern": "todo-list",
+      "category": "widgets",
+      "where": "https://cloverstar.neocities.org/",
+      "desc": "To-do heading at the bottom, currently empty.",
+      "standout": false
+    }
+  ],
+  "third_party": [
+    "FC2 Web Clap",
+    "imood"
+  ],
+  "notable": "A featured-creature spotlight box on the home page."
+}

@@ -1,0 +1,41 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Inventory with sub-pages - indie-kit</title>
+<link rel="stylesheet" href="style.css">
+</head>
+<body class="ik-demo">
+<main class="ik-demo__stage">
+<!-- ik:start -->
+<section class="ik-inventory-tabbed-pages" data-ik-capacity="8" aria-label="Mo's inventory">
+  <header class="ik-inventory-tabbed-pages__head">
+    <h1 class="ik-inventory-tabbed-pages__title">~ mo's inventory ~</h1>
+    <p class="ik-inventory-tabbed-pages__sub">everything i own that fits in a pocket, a bag or a biscuit tin</p>
+  </header>
+  <hr class="ik-inventory-tabbed-pages__rule">
+  <nav class="ik-inventory-tabbed-pages__nav" aria-label="Inventory pages">
+    <a href="#" data-page="trinkets">trinkets</a>
+    <a href="#" data-page="dvds">dvds</a>
+    <a href="#" data-page="bag">bag</a>
+    <a href="#" data-page="sill">window sill</a>
+    <a href="#" data-page="drawer">junk drawer</a>
+    <a href="#" data-page="lost">lost &amp; found</a>
+  </nav>
+  <div class="ik-inventory-tabbed-pages__body">
+    <ul class="ik-inventory-tabbed-pages__grid" aria-live="polite"></ul>
+    <aside class="ik-inventory-tabbed-pages__note">
+      <p class="ik-inventory-tabbed-pages__count"></p>
+      <h2 class="ik-inventory-tabbed-pages__name">Pick something up</h2>
+      <p class="ik-inventory-tabbed-pages__text">Click an item to look at it. You can carry a few in the bag and put them back later.</p>
+      <button type="button" class="ik-inventory-tabbed-pages__action" hidden>stash in bag</button>
+      <button type="button" class="ik-inventory-tabbed-pages__reset">tidy everything away</button>
+    </aside>
+  </div>
+</section>
+<!-- ik:end -->
+</main>
+<script src="script.js"></script>
+</body>
+</html>

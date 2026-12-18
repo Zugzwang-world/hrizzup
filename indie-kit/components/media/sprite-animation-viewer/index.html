@@ -1,0 +1,68 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Sprite animation viewer - indie-kit</title>
+<link rel="stylesheet" href="style.css">
+</head>
+<body class="ik-demo">
+<main class="ik-demo__stage">
+<!-- ik:start -->
+<section class="ik-sprite-animation-viewer" aria-label="Sprite lab: Gloop the slime" data-ik-fps="8" data-ik-zoom="13">
+  <header class="ik-sprite-animation-viewer__bar"><span>SPRITE LAB v0.3</span><span class="ik-sprite-animation-viewer__file">gloop.png</span></header>
+  <div class="ik-sprite-animation-viewer__body">
+    <div class="ik-sprite-animation-viewer__preview">
+      <div class="ik-sprite-animation-viewer__cell" role="img" aria-label="Gloop, a small green slime, playing the selected animation"></div>
+      <p class="ik-sprite-animation-viewer__readout" aria-live="polite"></p>
+    </div>
+    <div class="ik-sprite-animation-viewer__side">
+      <fieldset class="ik-sprite-animation-viewer__picker">
+        <legend>Animation</legend>
+        <label><input type="radio" name="ik-sprite-anim" value="walk" checked> walk (4)</label>
+        <label><input type="radio" name="ik-sprite-anim" value="hop"> hop (6)</label>
+        <label><input type="radio" name="ik-sprite-anim" value="nap"> nap (4)</label>
+      </fieldset>
+      <label class="ik-sprite-animation-viewer__speed">Speed <output>8 fps</output>
+        <input type="range" min="1" max="16" value="8" aria-label="Frames per second">
+      </label>
+      <div class="ik-sprite-animation-viewer__buttons">
+        <button type="button" data-act="back" aria-label="Previous frame">&#9664;|</button>
+        <button type="button" data-act="play" aria-pressed="true">&#10074;&#10074; pause</button>
+        <button type="button" data-act="fwd" aria-label="Next frame">|&#9654;</button>
+      </div>
+    </div>
+  </div>
+  <div class="ik-sprite-animation-viewer__sheetwrap">
+    <p class="ik-sprite-animation-viewer__label">sprite sheet</p>
+    <div class="ik-sprite-animation-viewer__sheet"></div>
+  </div>
+  <div class="ik-sprite-animation-viewer__library" hidden>
+    <svg data-anim="walk" data-frames="4" viewBox="0 0 64 16" shape-rendering="crispEdges" xmlns="http://www.w3.org/2000/svg">
+      
+      <g transform="translate(0 0)"><rect x="5" y="4" width="6" height="1" class="ik-sav-b"/><rect x="3" y="5" width="10" height="1" class="ik-sav-b"/><rect x="2" y="6" width="12" height="6" class="ik-sav-b"/><rect x="3" y="12" width="10" height="1" class="ik-sav-d"/><rect x="2" y="10" width="12" height="2" class="ik-sav-d"/><rect x="4" y="6" width="2" height="1" class="ik-sav-h"/><rect x="5" y="8" width="2" height="2" class="ik-sav-e"/><rect x="9" y="8" width="2" height="2" class="ik-sav-e"/></g><rect x="4" y="13" width="3" height="2" class="ik-sav-d"/><rect x="10" y="13" width="3" height="1" class="ik-sav-d"/>
+      <g transform="translate(16 -1)"><rect x="5" y="4" width="6" height="1" class="ik-sav-b"/><rect x="3" y="5" width="10" height="1" class="ik-sav-b"/><rect x="2" y="6" width="12" height="6" class="ik-sav-b"/><rect x="3" y="12" width="10" height="1" class="ik-sav-d"/><rect x="2" y="10" width="12" height="2" class="ik-sav-d"/><rect x="4" y="6" width="2" height="1" class="ik-sav-h"/><rect x="5" y="8" width="2" height="2" class="ik-sav-e"/><rect x="9" y="8" width="2" height="2" class="ik-sav-e"/></g><rect x="22" y="12" width="3" height="2" class="ik-sav-d"/><rect x="28" y="12" width="3" height="2" class="ik-sav-d"/>
+      <g transform="translate(32 0)"><rect x="5" y="4" width="6" height="1" class="ik-sav-b"/><rect x="3" y="5" width="10" height="1" class="ik-sav-b"/><rect x="2" y="6" width="12" height="6" class="ik-sav-b"/><rect x="3" y="12" width="10" height="1" class="ik-sav-d"/><rect x="2" y="10" width="12" height="2" class="ik-sav-d"/><rect x="4" y="6" width="2" height="1" class="ik-sav-h"/><rect x="5" y="8" width="2" height="2" class="ik-sav-e"/><rect x="9" y="8" width="2" height="2" class="ik-sav-e"/></g><rect x="39" y="13" width="3" height="1" class="ik-sav-d"/><rect x="43" y="13" width="3" height="2" class="ik-sav-d"/>
+      <g transform="translate(48 -1)"><rect x="5" y="4" width="6" height="1" class="ik-sav-b"/><rect x="3" y="5" width="10" height="1" class="ik-sav-b"/><rect x="2" y="6" width="12" height="6" class="ik-sav-b"/><rect x="3" y="12" width="10" height="1" class="ik-sav-d"/><rect x="2" y="10" width="12" height="2" class="ik-sav-d"/><rect x="4" y="6" width="2" height="1" class="ik-sav-h"/><rect x="5" y="8" width="2" height="2" class="ik-sav-e"/><rect x="9" y="8" width="2" height="2" class="ik-sav-e"/></g><rect x="54" y="12" width="3" height="2" class="ik-sav-d"/><rect x="60" y="12" width="3" height="2" class="ik-sav-d"/>
+    </svg>
+    <svg data-anim="hop" data-frames="6" viewBox="0 0 96 16" shape-rendering="crispEdges" xmlns="http://www.w3.org/2000/svg">
+      <g><rect x="2" y="9" width="12" height="5" class="ik-sav-b"/><rect x="3" y="8" width="10" height="1" class="ik-sav-b"/><rect x="2" y="12" width="12" height="2" class="ik-sav-d"/><rect x="4" y="10" width="2" height="2" class="ik-sav-e"/><rect x="10" y="10" width="2" height="2" class="ik-sav-e"/></g>
+      <g><rect x="21" y="6" width="10" height="8" class="ik-sav-b"/><rect x="22" y="5" width="8" height="1" class="ik-sav-b"/><rect x="21" y="12" width="10" height="2" class="ik-sav-d"/><rect x="23" y="8" width="2" height="2" class="ik-sav-e"/><rect x="28" y="8" width="2" height="2" class="ik-sav-e"/></g>
+      <g><rect x="38" y="1" width="10" height="9" class="ik-sav-b"/><rect x="39" y="0" width="8" height="1" class="ik-sav-b"/><rect x="38" y="8" width="10" height="2" class="ik-sav-d"/><rect x="40" y="3" width="2" height="2" class="ik-sav-e"/><rect x="45" y="3" width="2" height="2" class="ik-sav-e"/><rect x="41" y="12" width="4" height="1" class="ik-sav-s"/></g>
+      <g><rect x="54" y="3" width="12" height="8" class="ik-sav-b"/><rect x="55" y="2" width="10" height="1" class="ik-sav-b"/><rect x="54" y="9" width="12" height="2" class="ik-sav-d"/><rect x="57" y="5" width="2" height="2" class="ik-sav-e"/><rect x="62" y="5" width="2" height="2" class="ik-sav-e"/><rect x="56" y="13" width="8" height="1" class="ik-sav-s"/></g>
+      <g><rect x="70" y="7" width="12" height="7" class="ik-sav-b"/><rect x="71" y="6" width="10" height="1" class="ik-sav-b"/><rect x="70" y="12" width="12" height="2" class="ik-sav-d"/><rect x="72" y="9" width="2" height="2" class="ik-sav-e"/><rect x="78" y="9" width="2" height="2" class="ik-sav-e"/></g>
+      <g><rect x="82" y="10" width="14" height="4" class="ik-sav-b"/><rect x="84" y="9" width="10" height="1" class="ik-sav-b"/><rect x="82" y="13" width="14" height="1" class="ik-sav-d"/><rect x="85" y="11" width="2" height="1" class="ik-sav-e"/><rect x="91" y="11" width="2" height="1" class="ik-sav-e"/></g>
+    </svg>
+    <svg data-anim="nap" data-frames="4" viewBox="0 0 64 16" shape-rendering="crispEdges" xmlns="http://www.w3.org/2000/svg">
+      <g><rect x="2" y="8" width="12" height="6" class="ik-sav-b"/><rect x="4" y="7" width="8" height="1" class="ik-sav-b"/><rect x="2" y="12" width="12" height="2" class="ik-sav-d"/><rect x="4" y="10" width="3" height="1" class="ik-sav-e"/><rect x="9" y="10" width="3" height="1" class="ik-sav-e"/><rect x="11" y="3" width="2" height="1" class="ik-sav-z"/></g>
+      <g><rect x="18" y="7" width="12" height="7" class="ik-sav-b"/><rect x="20" y="6" width="8" height="1" class="ik-sav-b"/><rect x="18" y="12" width="12" height="2" class="ik-sav-d"/><rect x="20" y="10" width="3" height="1" class="ik-sav-e"/><rect x="25" y="10" width="3" height="1" class="ik-sav-e"/><rect x="28" y="2" width="3" height="1" class="ik-sav-z"/><rect x="29" y="3" width="1" height="1" class="ik-sav-z"/><rect x="28" y="4" width="3" height="1" class="ik-sav-z"/></g>
+      <g><rect x="34" y="8" width="12" height="6" class="ik-sav-b"/><rect x="36" y="7" width="8" height="1" class="ik-sav-b"/><rect x="34" y="12" width="12" height="2" class="ik-sav-d"/><rect x="36" y="10" width="3" height="1" class="ik-sav-e"/><rect x="41" y="10" width="3" height="1" class="ik-sav-e"/><rect x="44" y="1" width="3" height="1" class="ik-sav-z"/><rect x="45" y="2" width="1" height="1" class="ik-sav-z"/><rect x="44" y="3" width="3" height="1" class="ik-sav-z"/><rect x="40" y="4" width="2" height="1" class="ik-sav-z"/></g>
+      <g><rect x="50" y="7" width="12" height="7" class="ik-sav-b"/><rect x="52" y="6" width="8" height="1" class="ik-sav-b"/><rect x="50" y="12" width="12" height="2" class="ik-sav-d"/><rect x="52" y="10" width="3" height="1" class="ik-sav-e"/><rect x="57" y="10" width="3" height="1" class="ik-sav-e"/><rect x="58" y="0" width="3" height="1" class="ik-sav-z"/></g>
+    </svg>
+  </div>
+</section>
+<!-- ik:end -->
+</main>
+<script src="script.js"></script>
+</body>
+</html>

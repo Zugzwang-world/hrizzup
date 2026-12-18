@@ -1,0 +1,48 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Stopwatch and pomodoro - indie-kit</title>
+<link rel="stylesheet" href="style.css">
+</head>
+<body class="ik-demo">
+<main class="ik-demo__stage">
+<!-- ik:start -->
+<section class="ik-stopwatch-pomodoro" data-ik-focus="25" data-ik-break="5" data-ik-long="15" data-ik-rounds="4" aria-label="Stopwatch and pomodoro timer">
+  <header class="ik-stopwatch-pomodoro__top">
+    <h2 class="ik-stopwatch-pomodoro__title">Tomato &amp; Tick</h2>
+    <div class="ik-stopwatch-pomodoro__modes" role="group" aria-label="Mode">
+      <button type="button" class="ik-stopwatch-pomodoro__mode" data-ik-mode="pomodoro" aria-pressed="true">Pomodoro</button>
+      <button type="button" class="ik-stopwatch-pomodoro__mode" data-ik-mode="stopwatch" aria-pressed="false">Stopwatch</button>
+    </div>
+  </header>
+  <div class="ik-stopwatch-pomodoro__body">
+    <div class="ik-stopwatch-pomodoro__dial">
+      <svg class="ik-stopwatch-pomodoro__ring" viewBox="0 0 120 120" aria-hidden="true" xmlns="http://www.w3.org/2000/svg">
+        <circle class="ik-stopwatch-pomodoro__track" cx="60" cy="60" r="54" fill="none" stroke-width="9"/>
+        <circle class="ik-stopwatch-pomodoro__arc" cx="60" cy="60" r="54" fill="none" stroke-width="9" stroke-linecap="round" transform="rotate(-90 60 60)"/>
+      </svg>
+      <div class="ik-stopwatch-pomodoro__face">
+        <p class="ik-stopwatch-pomodoro__phase">focus</p>
+        <p class="ik-stopwatch-pomodoro__time" role="timer">25:00</p>
+        <p class="ik-stopwatch-pomodoro__dots" aria-label="Rounds finished"></p>
+      </div>
+    </div>
+    <div class="ik-stopwatch-pomodoro__side">
+      <div class="ik-stopwatch-pomodoro__ctrl">
+        <button type="button" class="ik-stopwatch-pomodoro__btn ik-stopwatch-pomodoro__btn--go" data-ik-act="toggle">Start</button>
+        <button type="button" class="ik-stopwatch-pomodoro__btn" data-ik-act="second">Skip</button>
+        <button type="button" class="ik-stopwatch-pomodoro__btn" data-ik-act="reset">Reset</button>
+      </div>
+      <label class="ik-stopwatch-pomodoro__chime"><input type="checkbox" class="ik-stopwatch-pomodoro__chk"> ding when a round ends</label>
+      <ol class="ik-stopwatch-pomodoro__laps" aria-label="Laps"></ol>
+      <p class="ik-stopwatch-pomodoro__hint">Work 25, rest 5, and after four rounds take a long one. Tomatoes are optional.</p>
+    </div>
+  </div>
+</section>
+<!-- ik:end -->
+</main>
+<script src="script.js"></script>
+</body>
+</html>

@@ -1,0 +1,52 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Virtual pet - indie-kit</title>
+<link rel="stylesheet" href="style.css">
+</head>
+<body class="ik-demo">
+<main class="ik-demo__stage">
+<!-- ik:start -->
+<section class="ik-virtual-pet" data-ik-name="Gloop" data-ik-tick="2500" aria-label="Virtual pet">
+  <div class="ik-virtual-pet__shell">
+    <p class="ik-virtual-pet__brand">POCKET&nbsp;PAL&nbsp;<span>mk II</span></p>
+    <div class="ik-virtual-pet__screen">
+      <div class="ik-virtual-pet__hud" aria-hidden="true">
+        <span>FOOD <i class="ik-virtual-pet__meter" data-stat="food"></i></span>
+        <span>FUN <i class="ik-virtual-pet__meter" data-stat="fun"></i></span>
+        <span>ZZZ <i class="ik-virtual-pet__meter" data-stat="rest"></i></span>
+      </div>
+      <div class="ik-virtual-pet__room" data-mood="happy">
+        <div class="ik-virtual-pet__moon"></div>
+        <div class="ik-virtual-pet__snack"></div>
+        <div class="ik-virtual-pet__ball"></div>
+        <div class="ik-virtual-pet__pet">
+          <span class="ik-virtual-pet__ear ik-virtual-pet__ear--l"></span>
+          <span class="ik-virtual-pet__ear ik-virtual-pet__ear--r"></span>
+          <span class="ik-virtual-pet__eye ik-virtual-pet__eye--l"></span>
+          <span class="ik-virtual-pet__eye ik-virtual-pet__eye--r"></span>
+          <span class="ik-virtual-pet__mouth"></span>
+          <span class="ik-virtual-pet__cheek ik-virtual-pet__cheek--l"></span>
+          <span class="ik-virtual-pet__cheek ik-virtual-pet__cheek--r"></span>
+        </div>
+        <div class="ik-virtual-pet__zs" aria-hidden="true">z z z</div>
+        <div class="ik-virtual-pet__floor"></div>
+      </div>
+      <p class="ik-virtual-pet__say" aria-live="polite">Gloop says hi!</p>
+    </div>
+    <div class="ik-virtual-pet__buttons">
+      <button type="button" class="ik-virtual-pet__btn" data-act="feed">Feed</button>
+      <button type="button" class="ik-virtual-pet__btn" data-act="play">Play</button>
+      <button type="button" class="ik-virtual-pet__btn" data-act="sleep" aria-pressed="false">Sleep</button>
+    </div>
+    <button type="button" class="ik-virtual-pet__reset" data-act="reset">hatch a new pal</button>
+    <p class="ik-virtual-pet__age">age: <span class="ik-virtual-pet__days">0</span> ticks</p>
+  </div>
+</section>
+<!-- ik:end -->
+</main>
+<script src="script.js"></script>
+</body>
+</html>

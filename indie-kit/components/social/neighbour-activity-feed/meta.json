@@ -1,0 +1,27 @@
+{
+  "id": "social/neighbour-activity-feed",
+  "name": "Neighbour activity feed",
+  "category": "social",
+  "pattern": "neighbour-activity-feed",
+  "summary": "A friendly feed of what your site neighbours updated, filterable by street, with waves and a button to peek for new news.",
+  "tags": ["feed", "neighbours", "updates", "activity", "community", "filter"],
+  "aesthetics": ["handmade", "kawaii", "nature"],
+  "provenance": "common-pattern",
+  "sources": [],
+  "tokens": {
+    "--ik-font": "body font",
+    "--ik-paper": "card background",
+    "--ik-text": "text colour",
+    "--ik-accent": "main button colour",
+    "--ik-border": "outlines and shadows",
+    "--ik-chip-on": "selected filter chip",
+    "--ik-chip-on-text": "selected chip text",
+    "--ik-unseen": "highlight for unseen updates",
+    "--ik-sign": "street-sign header colour"
+  },
+  "slots": ["feed title", "street names", "update items", "house roof colours"],
+  "js": true,
+  "motion": "css",
+  "a11y": "Filters and waves are real buttons with pressed state; changes are announced in a status line; the drop-in animation is removed for reduced motion.",
+  "seen_on": []
+}

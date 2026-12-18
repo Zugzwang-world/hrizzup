@@ -72,3 +72,17 @@ site owner.
 
 Reply with three lines only: sites written, sites that failed, and the five most inventive
 new patterns you saw (name and site).
+
+## Round 2 and later (budgeted)
+
+Site reading is capped for the whole session, so later rounds are budgeted. Your prompt
+gives a fetch limit. Count every WebFetch call you make and never exceed the limit.
+
+- First fetch each site's home page, one call each.
+- Spend what is left on one internal page each for the sites that looked richest.
+- Do not fetch stylesheets.
+- If a call is refused with a message about a budget, a limit or a 403 from the proxy,
+  stop fetching at once. Write files for the sites you did read, leave the other sites'
+  existing files untouched, and list the unvisited sites in your reply.
+- A site's file may already exist as an empty stub. Overwrite it only when you actually
+  read the site.

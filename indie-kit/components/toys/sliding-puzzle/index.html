@@ -1,0 +1,36 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Sliding puzzle - indie-kit</title>
+<link rel="stylesheet" href="style.css">
+</head>
+<body class="ik-demo">
+<main class="ik-demo__stage">
+<!-- ik:start -->
+<section class="ik-sliding-puzzle" data-ik-size="4" aria-label="Sliding tile puzzle">
+  <div class="ik-sliding-puzzle__tray">
+    <div class="ik-sliding-puzzle__board" role="group" aria-label="Puzzle tiles"></div>
+  </div>
+  <aside class="ik-sliding-puzzle__card">
+    <h2 class="ik-sliding-puzzle__title">Slide-a-Scene</h2>
+    <p class="ik-sliding-puzzle__blurb">Slide the tiles into order, 1 to 15, or rebuild the little landscape. Arrow keys slide too.</p>
+    <dl class="ik-sliding-puzzle__stats">
+      <div><dt>Moves</dt><dd class="ik-sliding-puzzle__moves">0</dd></div>
+      <div><dt>Time</dt><dd class="ik-sliding-puzzle__time">0:00</dd></div>
+      <div><dt>Best</dt><dd class="ik-sliding-puzzle__best">--</dd></div>
+    </dl>
+    <div class="ik-sliding-puzzle__buttons">
+      <button type="button" class="ik-sliding-puzzle__btn" data-act="shuffle">Shuffle</button>
+      <button type="button" class="ik-sliding-puzzle__btn" data-act="mode" aria-pressed="false">Picture: off</button>
+      <button type="button" class="ik-sliding-puzzle__btn" data-act="peek">Hold to peek</button>
+    </div>
+    <p class="ik-sliding-puzzle__msg" aria-live="polite">Shuffled. Good luck!</p>
+  </aside>
+</section>
+<!-- ik:end -->
+</main>
+<script src="script.js"></script>
+</body>
+</html>

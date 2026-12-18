@@ -1,0 +1,49 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Business card - indie-kit</title>
+<link rel="stylesheet" href="style.css">
+</head>
+<body class="ik-demo">
+<main class="ik-demo__stage">
+<!-- ik:start -->
+<section class="ik-business-card" data-stock="cream" aria-label="Business card of Hester Moth">
+  <div class="ik-business-card__card">
+    <div class="ik-business-card__face ik-business-card__face--front">
+      <svg class="ik-business-card__mark" viewBox="0 0 64 64" xmlns="http://www.w3.org/2000/svg" focusable="false" aria-hidden="true">
+        <circle cx="32" cy="32" r="29" fill="none" stroke="currentColor" stroke-width="3"/>
+        <path d="M32 10 L40 32 L32 54 L24 32Z" fill="currentColor"/>
+        <path d="M10 32 L32 24 L54 32 L32 40Z" fill="none" stroke="currentColor" stroke-width="3"/>
+      </svg>
+      <p class="ik-business-card__studio">FENWICK &amp; MOTH</p>
+      <p class="ik-business-card__trade">Letterpress &middot; Binding &middot; Small Wonders</p>
+      <p class="ik-business-card__name">Hester Moth</p>
+      <p class="ik-business-card__role">printer of small things</p>
+    </div>
+    <div class="ik-business-card__face ik-business-card__face--back" aria-hidden="true">
+      <ul class="ik-business-card__list">
+        <li><span>mail</span> hello@fenwickmoth.example</li>
+        <li><span>tel</span> 555-0198 (not before ten)</li>
+        <li><span>find</span> 4 Ink Yard, behind the bakery</li>
+        <li><span>hours</span> Tue to Sat, or by cat</li>
+      </ul>
+      <svg class="ik-business-card__code" viewBox="0 0 21 21" xmlns="http://www.w3.org/2000/svg" focusable="false" aria-hidden="true">
+        <path fill="currentColor" d="M0 0h7v7H0zM14 0h7v7h-7zM0 14h7v7H0zM2 2v3h3V2zM16 2v3h3V2zM2 16v3h3v-3zM9 0h2v2H9zM9 3h3v2H9zM12 6h2v2h-2zM9 8h4v2H9zM0 9h2v2H0zM3 9h4v2H3zM14 9h3v2h-3zM18 9h3v2h-3zM9 12h2v3H9zM13 12h3v2h-3zM17 13h4v2h-4zM12 16h2v3h-2zM15 17h2v4h-2zM18 18h3v3h-3zM9 17h2v4H9z"/>
+      </svg>
+      <p class="ik-business-card__scan">scan to say hello</p>
+    </div>
+  </div>
+  <div class="ik-business-card__controls">
+    <button type="button" class="ik-business-card__btn" data-act="flip" aria-pressed="false">flip the card</button>
+    <button type="button" class="ik-business-card__btn" data-act="stock">change paper stock</button>
+    <button type="button" class="ik-business-card__btn" data-act="copy">copy email</button>
+  </div>
+  <p class="ik-business-card__status" aria-live="polite">Cream cotton stock, double-struck.</p>
+</section>
+<!-- ik:end -->
+</main>
+<script src="script.js"></script>
+</body>
+</html>

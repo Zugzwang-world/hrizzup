@@ -1,0 +1,29 @@
+{
+  "id": "widgets/theme-switcher",
+  "name": "Theme switcher",
+  "category": "widgets",
+  "pattern": "theme-switcher",
+  "summary": "Swatch radios that swap four complete colour-and-font themes on a sample homepage, remembered locally with a reset.",
+  "tags": ["theme", "palette", "switcher", "colours", "skin", "preferences"],
+  "aesthetics": ["handmade", "minimal", "nature"],
+  "provenance": "common-pattern",
+  "sources": [],
+  "tokens": {
+    "--ik-page": "page background",
+    "--ik-surface": "card background",
+    "--ik-text": "text colour",
+    "--ik-accent": "accent colour",
+    "--ik-accent-text": "text on accent",
+    "--ik-border": "outline colour",
+    "--ik-heading-font": "heading font",
+    "--ik-body-font": "body font",
+    "--ik-banner": "banner fill",
+    "--ik-banner-text": "banner text",
+    "--ik-fade": "colour fade time"
+  },
+  "slots": ["theme names", "sample page content", "default theme (data-ik-default)"],
+  "js": true,
+  "motion": "css",
+  "a11y": "Radio inputs in a fieldset with legend, arrow-key selectable, polite status line; every theme keeps 4.5:1 contrast; reduced motion removes the fade.",
+  "seen_on": []
+}

@@ -1,0 +1,28 @@
+{
+  "id": "decorations/speech-bubbles-set",
+  "name": "Speech bubbles set",
+  "category": "decorations",
+  "pattern": "speech-bubbles-set",
+  "summary": "Six comic text bubbles in pure CSS: speech, thought, shout burst, whisper, retro terminal box and a narrator caption.",
+  "tags": ["speech", "bubble", "comic", "thought", "quote", "dialogue"],
+  "aesthetics": ["handmade", "zine", "pixel", "kawaii"],
+  "provenance": "common-pattern",
+  "sources": [],
+  "tokens": {
+    "--ik-ink": "outline and text colour",
+    "--ik-bubble": "speech bubble fill",
+    "--ik-shout": "shout burst fill",
+    "--ik-shout-text": "shout text colour",
+    "--ik-think": "thought cloud fill",
+    "--ik-narrator": "narrator box fill",
+    "--ik-retro-bg": "retro box background",
+    "--ik-retro-text": "retro box text colour",
+    "--ik-font": "font stack",
+    "--ik-wiggle-time": "hover wiggle length"
+  },
+  "slots": ["each bubble's text", "speaker colours (__who modifiers)"],
+  "js": false,
+  "motion": "css",
+  "a11y": "Bubble text is ordinary paragraph text; the little speakers are decoration only; the retro caret blinks about once a second and everything stops with reduced motion.",
+  "seen_on": []
+}

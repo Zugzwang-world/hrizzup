@@ -1,0 +1,35 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Bevelled buttons - indie-kit</title>
+<link rel="stylesheet" href="style.css">
+</head>
+<body class="ik-demo">
+<main class="ik-demo__stage">
+<div class="ik-demo__window">
+  <div class="ik-demo__titlebar"><span>Save changes to "my-cool-page.htm"?</span></div>
+  <div class="ik-demo__body">
+    <p class="ik-demo__msg">Your homepage has been edited since 3:42 am. Do you want to keep your glitter?</p>
+    <!-- ik:start -->
+    <div class="ik-demo__row">
+      <button type="button" class="ik-buttons-bevel-set ik-buttons-bevel-set--default">Save</button>
+      <button type="button" class="ik-buttons-bevel-set">Don't save</button>
+      <button type="button" class="ik-buttons-bevel-set">Cancel</button>
+      <button type="button" class="ik-buttons-bevel-set" disabled>Undo</button>
+    </div>
+    <div class="ik-demo__row">
+      <button type="button" class="ik-buttons-bevel-set ik-buttons-bevel-set--wide">Browse for more gifs...</button>
+      <button type="button" class="ik-buttons-bevel-set ik-buttons-bevel-set--tool" data-ik-toggle aria-pressed="true" aria-label="Bold"><b>B</b></button>
+      <button type="button" class="ik-buttons-bevel-set ik-buttons-bevel-set--tool" data-ik-toggle aria-pressed="false" aria-label="Italic"><i>I</i></button>
+      <button type="button" class="ik-buttons-bevel-set ik-buttons-bevel-set--tool" data-ik-toggle aria-pressed="false" aria-label="Underline"><u>U</u></button>
+    </div>
+    <!-- ik:end -->
+    <p class="ik-demo__hint">Tip: the toolbar squares stay pushed in. The dotted box shows keyboard focus.</p>
+  </div>
+</div>
+</main>
+<script src="script.js"></script>
+</body>
+</html>

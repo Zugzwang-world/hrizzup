@@ -1,0 +1,60 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Favourites bar - indie-kit</title>
+<link rel="stylesheet" href="style.css">
+</head>
+<body class="ik-demo">
+<main class="ik-demo__stage">
+<!-- ik:start -->
+<div class="ik-bookmarks-bar">
+  <div class="ik-bookmarks-bar__title"><span class="ik-bookmarks-bar__globe" aria-hidden="true"></span><span class="ik-bookmarks-bar__titletext">Webwander 2.0 - Dot's Favourites</span><span class="ik-bookmarks-bar__winbtns" aria-hidden="true"><i>_</i><i>&#9633;</i><i>x</i></span></div>
+  <div class="ik-bookmarks-bar__tools" aria-hidden="true">
+    <span class="ik-bookmarks-bar__nav">&#9664; Back</span><span class="ik-bookmarks-bar__nav">&#9654;</span><span class="ik-bookmarks-bar__nav">&#8635;</span>
+    <span class="ik-bookmarks-bar__address"><b>Address</b><span class="ik-bookmarks-bar__url" data-ik-url>favourites://home</span></span>
+  </div>
+  <nav class="ik-bookmarks-bar__bar" aria-label="Favourites">
+    <span class="ik-bookmarks-bar__caption" aria-hidden="true">Links</span>
+    <ul class="ik-bookmarks-bar__items">
+      <li class="ik-bookmarks-bar__item"><a class="ik-bookmarks-bar__entry" href="#" data-ik-page="Home"><span class="ik-bookmarks-bar__ico ik-bookmarks-bar__ico--page" aria-hidden="true"></span>Home</a></li>
+      <li class="ik-bookmarks-bar__item">
+        <button class="ik-bookmarks-bar__entry ik-bookmarks-bar__folder" type="button" aria-haspopup="menu" aria-expanded="false"><span class="ik-bookmarks-bar__ico ik-bookmarks-bar__ico--folder" aria-hidden="true"></span>Music <span class="ik-bookmarks-bar__caret" aria-hidden="true">&#9662;</span></button>
+        <ul class="ik-bookmarks-bar__menu" role="menu" hidden>
+          <li role="none"><a class="ik-bookmarks-bar__menuitem" role="menuitem" href="#" data-ik-page="Mixtape Vault">Mixtape Vault</a></li>
+          <li role="none"><a class="ik-bookmarks-bar__menuitem" role="menuitem" href="#" data-ik-page="Lyric Scraps">Lyric Scraps</a></li>
+          <li role="none"><a class="ik-bookmarks-bar__menuitem" role="menuitem" href="#" data-ik-page="Radio Rooftop">Radio Rooftop</a></li>
+        </ul>
+      </li>
+      <li class="ik-bookmarks-bar__item">
+        <button class="ik-bookmarks-bar__entry ik-bookmarks-bar__folder" type="button" aria-haspopup="menu" aria-expanded="false"><span class="ik-bookmarks-bar__ico ik-bookmarks-bar__ico--folder" aria-hidden="true"></span>Friends <span class="ik-bookmarks-bar__caret" aria-hidden="true">&#9662;</span></button>
+        <ul class="ik-bookmarks-bar__menu" role="menu" hidden>
+          <li role="none"><a class="ik-bookmarks-bar__menuitem" role="menuitem" href="#" data-ik-page="Sam's Snail Farm">Sam's Snail Farm</a></li>
+          <li role="none"><a class="ik-bookmarks-bar__menuitem" role="menuitem" href="#" data-ik-page="Priya's Pixel Pad">Priya's Pixel Pad</a></li>
+          <li role="none"><a class="ik-bookmarks-bar__menuitem" role="menuitem" href="#" data-ik-page="The Webring">The Webring</a></li>
+        </ul>
+      </li>
+      <li class="ik-bookmarks-bar__item"><a class="ik-bookmarks-bar__entry" href="#" data-ik-page="Gallery"><span class="ik-bookmarks-bar__ico ik-bookmarks-bar__ico--page" aria-hidden="true"></span>Gallery</a></li>
+      <li class="ik-bookmarks-bar__item"><a class="ik-bookmarks-bar__entry" href="#" data-ik-page="Guestbook"><span class="ik-bookmarks-bar__ico ik-bookmarks-bar__ico--star" aria-hidden="true"></span>Guestbook</a></li>
+      <li class="ik-bookmarks-bar__item">
+        <button class="ik-bookmarks-bar__entry ik-bookmarks-bar__folder" type="button" aria-haspopup="menu" aria-expanded="false"><span class="ik-bookmarks-bar__ico ik-bookmarks-bar__ico--folder" aria-hidden="true"></span>Tools <span class="ik-bookmarks-bar__caret" aria-hidden="true">&#9662;</span></button>
+        <ul class="ik-bookmarks-bar__menu ik-bookmarks-bar__menu--right" role="menu" hidden>
+          <li role="none"><a class="ik-bookmarks-bar__menuitem" role="menuitem" href="#" data-ik-page="Colour Picker">Colour Picker</a></li>
+          <li role="none"><a class="ik-bookmarks-bar__menuitem" role="menuitem" href="#" data-ik-page="Button Maker">Button Maker</a></li>
+        </ul>
+      </li>
+    </ul>
+  </nav>
+  <div class="ik-bookmarks-bar__view">
+    <h1 class="ik-bookmarks-bar__pagetitle" data-ik-title>Home</h1>
+    <p class="ik-bookmarks-bar__pagetext" data-ik-text>Dot's little corner of the web. Everything I wanted to find again lives on that bar above: click a folder to see what's inside, or press the left and right arrow keys while it's focused.</p>
+    <p class="ik-bookmarks-bar__pagetext">You are viewing: <strong data-ik-where>Home</strong>. Status: <em>Done.</em></p>
+  </div>
+  <div class="ik-bookmarks-bar__status" aria-hidden="true">Done<span>&#9679; Internet zone</span></div>
+</div>
+<!-- ik:end -->
+</main>
+<script src="script.js"></script>
+</body>
+</html>

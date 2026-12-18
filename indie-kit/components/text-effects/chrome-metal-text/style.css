@@ -1,0 +1,130 @@
+/* Demo backdrop: a millennium-blue sky over a perspective grid floor, with a low sun. */
+.ik-demo { margin: 0; }
+.ik-demo__stage {
+  min-height: 100vh;
+  box-sizing: border-box;
+  display: grid;
+  place-items: center;
+  padding: 18px;
+  background-color: #14206b;
+  background-image:
+    repeating-linear-gradient(90deg, rgba(160, 200, 255, 0.35) 0 2px, transparent 2px 60px),
+    repeating-linear-gradient(0deg, rgba(160, 200, 255, 0.35) 0 2px, transparent 2px 40px),
+    linear-gradient(180deg, #0a1550 0%, #2a3fb5 45%, #7d9af0 62%, #ffd5ec 62.5%, #1c2a8f 63%, #0a1550 100%);
+  background-size: 100% 38%, 100% 38%, 100% 100%;
+  background-position: 0 100%, 0 100%, 0 0;
+  background-repeat: no-repeat;
+}
+
+/* Component. Each metal is a set of six gradient stops, light sky to dark horizon line to ground. */
+.ik-chrome-metal-text {
+  --ik-m-top: #ffffff;
+  --ik-m-sky: #c7d4ee;
+  --ik-m-mid: #566a9a;
+  --ik-m-line: #0a1226;
+  --ik-m-ground: #7592cb;
+  --ik-m-low: #f0f5ff;
+  --ik-m-bottom: #9fb3dc;
+  --ik-m-edge: #101a3d;
+  --ik-m-shadow: #0a1550;
+  --ik-font-head: Impact, "Arial Narrow Bold", "Trebuchet MS", sans-serif;
+  --ik-font-body: "Trebuchet MS", Tahoma, sans-serif;
+  --ik-plate: rgba(8, 14, 60, 0.72);
+  --ik-plate-edge: #9fb8ff;
+  --ik-text: #e7eeff;
+  --ik-shine: 3.4s;
+  box-sizing: border-box;
+  width: min(840px, 100%);
+  padding: clamp(18px, 4vw, 34px) clamp(14px, 4vw, 36px) clamp(18px, 3vw, 28px);
+  text-align: center;
+  font-family: var(--ik-font-body);
+  color: var(--ik-text);
+  background: var(--ik-plate);
+  border: 2px solid var(--ik-plate-edge);
+  border-radius: 22px;
+  box-shadow: inset 0 2px 0 rgba(255, 255, 255, 0.5), inset 0 -10px 30px rgba(120, 160, 255, 0.25), 0 20px 50px rgba(0, 0, 40, 0.6);
+}
+.ik-chrome-metal-text--gold .ik-chrome-metal-text__title,
+.ik-chrome-metal-text__metal--gold {
+  --ik-m-top: #fff7c8; --ik-m-sky: #ffd34d; --ik-m-mid: #b8741a; --ik-m-line: #3a1c00;
+  --ik-m-ground: #c9861f; --ik-m-low: #ffe58a; --ik-m-bottom: #e8a92a; --ik-m-edge: #3a1c00;
+}
+.ik-chrome-metal-text--copper .ik-chrome-metal-text__title,
+.ik-chrome-metal-text__metal--copper {
+  --ik-m-top: #ffe6d4; --ik-m-sky: #f0a37a; --ik-m-mid: #a64a22; --ik-m-line: #2e0d02;
+  --ik-m-ground: #c76a3a; --ik-m-low: #ffc2a0; --ik-m-bottom: #d9814f; --ik-m-edge: #2e0d02;
+}
+.ik-chrome-metal-text--ice .ik-chrome-metal-text__title,
+.ik-chrome-metal-text__metal--ice {
+  --ik-m-top: #ffffff; --ik-m-sky: #bff3ff; --ik-m-mid: #3a8fc4; --ik-m-line: #04223f;
+  --ik-m-ground: #62c4ee; --ik-m-low: #e6fbff; --ik-m-bottom: #8fdcf5; --ik-m-edge: #04223f;
+}
+
+/* the metal itself */
+.ik-chrome-metal-text__metal {
+  display: inline-block;
+  font-family: var(--ik-font-head);
+  font-weight: normal;
+  letter-spacing: 0.03em;
+  line-height: 1.05;
+  color: transparent;
+  background-image:
+    linear-gradient(105deg, transparent 42%, rgba(255, 255, 255, 0.95) 50%, transparent 58%),
+    linear-gradient(180deg, var(--ik-m-top) 0%, var(--ik-m-sky) 28%, var(--ik-m-mid) 47%, var(--ik-m-line) 49.5%, var(--ik-m-ground) 51%, var(--ik-m-low) 76%, var(--ik-m-bottom) 100%);
+  background-size: 260% 100%, 100% 100%;
+  background-position: 160% 0, 0 0;
+  background-repeat: no-repeat;
+  -webkit-background-clip: text;
+  background-clip: text;
+  -webkit-text-stroke: 1.5px var(--ik-m-edge);
+  filter: drop-shadow(0 3px 0 var(--ik-m-shadow)) drop-shadow(0 8px 10px rgba(0, 0, 30, 0.55));
+  animation: ik-chrome-metal-text-sweep var(--ik-shine) ease-in-out infinite;
+}
+.ik-chrome-metal-text__title { margin: 0; font-size: clamp(44px, 12.5vw, 130px); }
+.ik-chrome-metal-text__word { font-size: clamp(26px, 6vw, 46px); }
+@keyframes ik-chrome-metal-text-sweep {
+  0%, 30% { background-position: 160% 0, 0 0; }
+  70%, 100% { background-position: -60% 0, 0 0; }
+}
+
+.ik-chrome-metal-text__top { margin: 0 0 6px; font-size: clamp(11px, 2.4vw, 14px); letter-spacing: 0.2em; text-transform: uppercase; color: #bcd0ff; }
+.ik-chrome-metal-text__sub { margin: 10px 0 18px; font-size: clamp(14px, 2.6vw, 18px); font-style: italic; }
+
+/* picker */
+.ik-chrome-metal-text__picker { display: flex; flex-wrap: wrap; justify-content: center; gap: 8px; margin-bottom: clamp(14px, 3vw, 26px); }
+.ik-chrome-metal-text__btn {
+  padding: 6px 18px;
+  font: bold 13px var(--ik-font-body);
+  letter-spacing: 0.1em;
+  text-transform: uppercase;
+  color: #10206b;
+  background: linear-gradient(180deg, #ffffff 0%, #cfdcff 48%, #9db4ee 52%, #d9e5ff 100%);
+  border: 1px solid #ffffff;
+  border-radius: 999px;
+  box-shadow: 0 2px 0 #0a1550, 0 4px 8px rgba(0, 0, 40, 0.5);
+  cursor: pointer;
+}
+.ik-chrome-metal-text__btn[aria-pressed="true"] {
+  color: #fff;
+  background: linear-gradient(180deg, #5c7bff 0%, #2540c8 50%, #1a2f9f 52%, #3a58e8 100%);
+  box-shadow: inset 0 2px 6px rgba(0, 0, 40, 0.6);
+}
+.ik-chrome-metal-text__btn:focus-visible { outline: 3px solid #ffe14d; outline-offset: 3px; }
+
+/* plates */
+.ik-chrome-metal-text__plates { display: grid; grid-template-columns: repeat(auto-fit, minmax(min(100%, 170px), 1fr)); gap: 12px; }
+.ik-chrome-metal-text__plate {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  gap: 4px;
+  padding: 14px 8px 10px;
+  background: linear-gradient(180deg, rgba(255, 255, 255, 0.16), rgba(255, 255, 255, 0.02));
+  border: 1px solid rgba(180, 205, 255, 0.55);
+  border-radius: 12px;
+}
+.ik-chrome-metal-text__plate small { font-size: 12px; letter-spacing: 0.06em; color: #c9d8ff; }
+
+@media (prefers-reduced-motion: reduce) {
+  .ik-chrome-metal-text__metal { animation: none; background-position: -60% 0, 0 0; }
+}

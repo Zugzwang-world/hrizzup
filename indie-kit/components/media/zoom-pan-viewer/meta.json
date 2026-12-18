@@ -1,0 +1,27 @@
+{
+  "id": "media/zoom-pan-viewer",
+  "name": "Zoom and pan viewer",
+  "category": "media",
+  "pattern": "zoom-pan-viewer",
+  "summary": "A brass-framed window onto a detailed chart that zooms with wheel, pinch, buttons or keys and drags to pan.",
+  "tags": ["zoom", "pan", "map", "viewer", "image", "pinch"],
+  "aesthetics": ["handmade", "stationery"],
+  "provenance": "common-pattern",
+  "sources": [],
+  "tokens": {
+    "--ik-font": "font",
+    "--ik-brass-light": "frame highlight",
+    "--ik-brass": "frame body",
+    "--ik-brass-dark": "frame shadow",
+    "--ik-ink": "text and button colour",
+    "--ik-glass": "colour behind the picture",
+    "--ik-accent": "focus ring and slider colour",
+    "--ik-view-height": "window height",
+    "--ik-ease": "zoom easing time"
+  },
+  "slots": ["picture (inline SVG)", "title", "hint"],
+  "js": true,
+  "motion": "none",
+  "a11y": "Window is focusable with arrow, plus, minus and 0 keys; buttons and slider duplicate pointer gestures; zoom level is a status region; reduced motion removes easing.",
+  "seen_on": []
+}

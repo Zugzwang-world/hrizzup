@@ -1,0 +1,25 @@
+{
+  "id": "content/business-card",
+  "name": "Business card",
+  "category": "content",
+  "pattern": "business-card",
+  "summary": "A letterpress business card that flips to its contact side and swaps between cream, kraft and black paper stocks.",
+  "tags": ["business card", "contact", "flip", "letterpress", "profile", "stationery"],
+  "aesthetics": ["stationery", "handmade", "minimal"],
+  "provenance": "common-pattern",
+  "sources": [],
+  "tokens": {
+    "--ik-font": "serif display font stack",
+    "--ik-sans": "small-text font stack",
+    "--ik-paper": "card stock colour",
+    "--ik-ink": "ink colour",
+    "--ik-accent": "accent ink and border colour",
+    "--ik-edge": "card thickness edge colour",
+    "--ik-flip-time": "flip duration"
+  },
+  "slots": ["studio name and trade line", "person name and role", "contact rows", "code SVG", "email to copy (in script.js)"],
+  "js": true,
+  "motion": "css",
+  "a11y": "Buttons flip the card (aria-pressed), change stock and copy the email, with a polite status line; the hidden face is aria-hidden; reduced motion makes flips instant.",
+  "seen_on": []
+}

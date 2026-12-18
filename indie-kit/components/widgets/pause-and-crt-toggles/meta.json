@@ -1,0 +1,29 @@
+{
+  "id": "widgets/pause-and-crt-toggles",
+  "name": "Pause, CRT and clutter toggles",
+  "category": "widgets",
+  "pattern": "site-settings-panel",
+  "summary": "Three explained switches for pausing flashing, old-telly scanlines and busy sidebar bits, with a live monitor preview.",
+  "tags": ["settings", "toggle", "accessibility", "crt", "flashing", "preferences"],
+  "aesthetics": ["vaporwave", "y2k", "cyber"],
+  "provenance": "observed",
+  "sources": [
+    { "site": "frammyjammy.com", "url": "https://frammyjammy.com/settings", "note": "A settings page of three toggle buttons, each with a short explanation: pause flashing animation, switch CRT scanline effects, and hide sidebar screens and rainbow text." }
+  ],
+  "tokens": {
+    "--ik-bg": "panel background",
+    "--ik-card": "row background",
+    "--ik-text": "main text",
+    "--ik-muted": "explanation text",
+    "--ik-pink": "heading accent",
+    "--ik-cyan": "title and focus accent",
+    "--ik-on": "switched-on colour",
+    "--ik-edge": "borders",
+    "--ik-font": "body font",
+    "--ik-flash-time": "flash period of the NEW badge"
+  },
+  "slots": ["intro line", "three setting names and explanations", "preview content"],
+  "js": true,
+  "motion": "css",
+  "a11y": "Switches are real buttons with role=switch and aria-checked; visitors who ask for reduced motion start with flashing paused; the flash is under 3 times a second; choices are remembered locally."
+}

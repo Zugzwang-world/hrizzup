@@ -1,0 +1,27 @@
+{
+  "id": "layouts/webcomic-reader-page",
+  "name": "Webcomic reader page",
+  "category": "layouts",
+  "pattern": "webcomic-reader-page",
+  "summary": "Webcomic homepage: banner and site nav, first/prev/next/latest pager, the comic page, author blurb and a comment box.",
+  "tags": ["webcomic", "comic", "reader", "pager", "comments", "blurb"],
+  "aesthetics": ["zine", "handmade", "scene"],
+  "provenance": "common-pattern",
+  "sources": [],
+  "tokens": {
+    "--ik-font": "interface font",
+    "--ik-display": "logo font",
+    "--ik-bg": "page background",
+    "--ik-ink": "text and outline colour",
+    "--ik-bar": "nav and footer bar",
+    "--ik-bar-text": "text on bars",
+    "--ik-accent": "header band and name colour",
+    "--ik-card": "blurb and comment card",
+    "--ik-line": "comment dividers"
+  },
+  "slots": ["comic title and tagline", "site nav links", "comic pages (inline SVG)", "page blurbs", "starter comments", "footer credits"],
+  "js": true,
+  "motion": "css",
+  "a11y": "Pager buttons and the page select are real controls with disabled ends; each comic has a descriptive aria-label; Left/Right arrow keys turn pages; the page turn fade is removed under reduced motion.",
+  "seen_on": []
+}

@@ -1,1 +1,89 @@
-{"site":"ghostingpen.net","url":"https://ghostingpen.net","title":"","fetched":[],"summary":"Not fetched: the shared WebFetch budget (100 per hour) ran out before this site.","aesthetics":[],"palette":[],"fonts":[],"layout":"","elements":[],"third_party":[],"notable":""}
+{
+  "site": "ghostingpen.net",
+  "url": "https://ghostingpen.net",
+  "title": "Ghosting Pen",
+  "fetched": [
+    "https://ghostingpen.net/",
+    "https://ghostingpen.net/inventory/"
+  ],
+  "summary": "A neat, text-forward personal directory with many small social widgets. Tidy, uppercase, zine-like.",
+  "aesthetics": [
+    "minimal",
+    "uppercase",
+    "directory"
+  ],
+  "palette": [],
+  "fonts": [],
+  "layout": "Single column of labelled blocks: changelog, music player, resources, social grid, badges, webrings, guestbook, link-me, footer.",
+  "elements": [
+    {
+      "pattern": "player-mini-bar",
+      "category": "audio",
+      "where": "https://ghostingpen.net/",
+      "desc": "Compact player with timestamp, previous, play, next and volume.",
+      "standout": false
+    },
+    {
+      "pattern": "contact-links-card",
+      "category": "social",
+      "where": "https://ghostingpen.net/",
+      "desc": "Three by two grid of small icon buttons under a WHERE AM I heading.",
+      "standout": false
+    },
+    {
+      "pattern": "site-badges-made-with",
+      "category": "social",
+      "where": "https://ghostingpen.net/",
+      "desc": "About eighteen identity badges in rows of three.",
+      "standout": false
+    },
+    {
+      "pattern": "webring-nav-bar",
+      "category": "social",
+      "where": "https://ghostingpen.net/",
+      "desc": "Several rings each with previous, random, next text links.",
+      "standout": false
+    },
+    {
+      "pattern": "link-back-button-code",
+      "category": "social",
+      "where": "https://ghostingpen.net/",
+      "desc": "Sample button above code block.",
+      "standout": false
+    },
+    {
+      "pattern": "guestbook-classic",
+      "category": "social",
+      "where": "https://ghostingpen.net/",
+      "desc": "Chat-box embed under sign-my-guestbook.",
+      "standout": false
+    },
+    {
+      "pattern": "new:asterisk-bullet-text-pages",
+      "category": "content",
+      "where": "https://ghostingpen.net/inventory/",
+      "desc": "Inventory pages in uppercase headings with asterisk bullets and bold category labels, linking every-day-carry, bags, wardrobe, wishlist.",
+      "standout": true
+    },
+    {
+      "pattern": "wishlist",
+      "category": "content",
+      "where": "https://ghostingpen.net/inventory/",
+      "desc": "Wishlist as one inventory section.",
+      "standout": false
+    },
+    {
+      "pattern": "animated-tile-wall",
+      "category": "media",
+      "where": "https://ghostingpen.net/",
+      "desc": "One gif repeated about forty times as a footer strip.",
+      "standout": false
+    }
+  ],
+  "third_party": [
+    "Ko-fi",
+    "cbox",
+    "webrings"
+  ],
+  "notable": "Inventory sub-section pages (carry, bags, wardrobe, wishlist) and the repeated gif strip."
+}

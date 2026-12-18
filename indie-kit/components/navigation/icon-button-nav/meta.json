@@ -1,0 +1,30 @@
+{
+  "id": "navigation/icon-button-nav",
+  "name": "Icon button nav",
+  "category": "navigation",
+  "pattern": "icon-button-nav",
+  "summary": "Pixel-art SVG icon tiles with labels in a neon arcade panel; icons hop on hover and the current page lights up.",
+  "tags": ["icons", "pixel", "buttons", "navbar", "arcade", "svg"],
+  "aesthetics": ["pixel", "arcade", "y2k"],
+  "provenance": "common-pattern",
+  "sources": [],
+  "tokens": {
+    "--ik-font": "label font",
+    "--ik-tile-bg": "tile fill",
+    "--ik-tile-border": "tile border",
+    "--ik-icon": "icon main colour",
+    "--ik-icon-accent": "icon detail colour",
+    "--ik-label": "label colour",
+    "--ik-hover-bg": "hover fill",
+    "--ik-active-bg": "current page tile fill",
+    "--ik-active-label": "current page label colour",
+    "--ik-focus": "focus outline colour",
+    "--ik-icon-size": "icon size",
+    "--ik-bob-time": "hover bob duration"
+  },
+  "slots": ["labels", "hrefs", "icon SVG paths"],
+  "js": true,
+  "motion": "css",
+  "a11y": "Icons are hidden from assistive tech, links are named by their labels, aria-current marks the page, reduced motion stops the hop.",
+  "seen_on": []
+}

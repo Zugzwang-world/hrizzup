@@ -1,0 +1,73 @@
+/* Demo backdrop: night-time wallpaper of tiny waves. */
+.ik-demo { margin: 0; }
+.ik-demo__stage {
+  min-height: 100vh;
+  display: grid;
+  place-items: center;
+  padding: 18px;
+  box-sizing: border-box;
+  background-color: #0e2236;
+  background-image:
+    radial-gradient(circle at 50% 100%, transparent 8px, #16405c 9px, #16405c 11px, transparent 12px);
+  background-size: 28px 14px;
+}
+
+/* Component */
+.ik-compass-text-adventure {
+  --ik-paper: #f3e6c4;
+  --ik-ink: #2b1d10;
+  --ik-frame: #5b3a1c;
+  --ik-accent: #b3361f;
+  --ik-link: #1d5b8a;
+  --ik-panel: #e5d3a6;
+  --ik-sky: #7fc0e8;
+  --ik-ground: #8a5a32;
+  --ik-orb: #ffe27a;
+  --ik-font: Georgia, "Times New Roman", serif;
+  --ik-mono: "Courier New", Courier, monospace;
+  --ik-fade: 0.5s;
+  box-sizing: border-box;
+  width: min(860px, 100%);
+  display: grid;
+  grid-template-columns: minmax(0, 1fr) 210px;
+  grid-template-areas: "bar bar" "scene scene" "text side";
+  gap: 14px;
+  padding: 14px;
+  font-family: var(--ik-font);
+  color: var(--ik-ink);
+  background: var(--ik-paper);
+  border: 6px double var(--ik-frame);
+  box-shadow: 8px 8px 0 rgba(0, 0, 0, 0.5);
+}
+.ik-compass-text-adventure__bar { grid-area: bar; display: flex; flex-wrap: wrap; gap: 8px; align-items: center; justify-content: space-between; border-bottom: 2px solid var(--ik-frame); padding-bottom: 8px; }
+.ik-compass-text-adventure__title { margin: 0; font: bold clamp(18px, 4vw, 26px) var(--ik-mono); letter-spacing: 0.16em; color: var(--ik-accent); }
+.ik-compass-text-adventure__reset { padding: 4px 10px; font: bold 13px var(--ik-mono); color: var(--ik-ink); background: var(--ik-panel); border: 2px solid var(--ik-ink); cursor: pointer; }
+.ik-compass-text-adventure__scene { grid-area: scene; position: relative; height: clamp(120px, 24vw, 170px); overflow: hidden; background: linear-gradient(var(--ik-sky), #fff6 140%), var(--ik-sky); border: 3px solid var(--ik-ink); transition: background var(--ik-fade); }
+.ik-compass-text-adventure__orb { position: absolute; top: 12%; right: 14%; width: 34px; height: 34px; border-radius: 50%; background: var(--ik-orb); box-shadow: 0 0 22px var(--ik-orb); }
+.ik-compass-text-adventure__props { position: absolute; left: 0; right: 0; bottom: 28%; text-align: center; font-size: clamp(34px, 8vw, 58px); letter-spacing: 0.2em; }
+.ik-compass-text-adventure__ground { position: absolute; left: 0; right: 0; bottom: 0; height: 32%; background: var(--ik-ground); border-top: 3px solid var(--ik-ink); transition: background var(--ik-fade); }
+.ik-compass-text-adventure__text { grid-area: text; min-width: 0; }
+.ik-compass-text-adventure__place { margin: 0 0 4px; font-size: 22px; font-style: italic; }
+.ik-compass-text-adventure__desc { margin: 0 0 8px; font-size: 17px; line-height: 1.5; }
+.ik-compass-text-adventure__msg { margin: 0 0 8px; min-height: 1.4em; font: italic 15px var(--ik-mono); color: var(--ik-accent); }
+.ik-compass-text-adventure__exits { margin: 0; padding: 0; list-style: none; display: grid; gap: 4px; font-size: 16px; }
+.ik-compass-text-adventure__exits a { color: var(--ik-link); text-underline-offset: 3px; }
+.ik-compass-text-adventure__exits b { color: var(--ik-accent); font-family: var(--ik-mono); text-transform: uppercase; font-size: 13px; }
+.ik-compass-text-adventure__side { grid-area: side; padding: 10px; background: var(--ik-panel); border: 2px solid var(--ik-frame); align-self: start; }
+.ik-compass-text-adventure__compass { display: grid; grid-template-columns: repeat(3, 44px); grid-template-rows: repeat(3, 44px); gap: 4px; justify-content: center; }
+.ik-compass-text-adventure__dir { font: bold 18px var(--ik-mono); color: var(--ik-paper); background: var(--ik-frame); border: 2px solid var(--ik-ink); border-radius: 50%; cursor: pointer; }
+.ik-compass-text-adventure__dir:disabled { opacity: 0.3; cursor: not-allowed; }
+.ik-compass-text-adventure__dir--n { grid-area: 1 / 2; }
+.ik-compass-text-adventure__dir--w { grid-area: 2 / 1; }
+.ik-compass-text-adventure__dir--c { grid-area: 2 / 2; background: var(--ik-accent); font-size: 14px; }
+.ik-compass-text-adventure__dir--e { grid-area: 2 / 3; }
+.ik-compass-text-adventure__dir--s { grid-area: 3 / 2; }
+.ik-compass-text-adventure__bag-title { margin: 12px 0 4px; font: bold 12px var(--ik-mono); text-transform: uppercase; letter-spacing: 0.1em; }
+.ik-compass-text-adventure__bag { margin: 0; padding-left: 18px; font: 15px/1.5 var(--ik-mono); }
+.ik-compass-text-adventure button:focus-visible, .ik-compass-text-adventure a:focus-visible { outline: 3px solid var(--ik-accent); outline-offset: 2px; }
+@media (max-width: 640px) {
+  .ik-compass-text-adventure { grid-template-columns: minmax(0, 1fr); grid-template-areas: "bar" "scene" "text" "side"; }
+}
+@media (prefers-reduced-motion: reduce) {
+  .ik-compass-text-adventure__scene, .ik-compass-text-adventure__ground { transition: none; }
+}

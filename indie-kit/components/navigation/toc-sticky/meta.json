@@ -1,0 +1,26 @@
+{
+  "id": "navigation/toc-sticky",
+  "name": "Sticky table of contents",
+  "category": "navigation",
+  "pattern": "toc-sticky",
+  "summary": "A taped-on zine contents card that stays put beside a long article and highlights the section you are reading, with a progress bar.",
+  "tags": ["toc", "contents", "sticky", "scrollspy", "article", "sections", "progress"],
+  "aesthetics": ["zine", "handmade", "stationery"],
+  "provenance": "common-pattern",
+  "sources": [],
+  "tokens": {
+    "--ik-paper": "paper colour",
+    "--ik-ink": "text and outline ink",
+    "--ik-accent": "accent red for numbers and progress",
+    "--ik-highlight": "highlighter yellow for the current entry",
+    "--ik-rule": "border and shadow colour",
+    "--ik-heading-font": "heading font",
+    "--ik-body-font": "body font",
+    "--ik-scroll-time": "highlight transition time"
+  },
+  "slots": ["contents heading", "contents entries", "article title and sections", "data-ik-offset (px a section counts as reached)"],
+  "js": true,
+  "motion": "css",
+  "a11y": "A labelled nav of real links; the current section gets aria-current=location; the scroll area is focusable for keyboard scrolling; reduced motion turns smooth scrolling off.",
+  "seen_on": []
+}

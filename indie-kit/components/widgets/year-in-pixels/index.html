@@ -1,0 +1,38 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Year in pixels - indie-kit</title>
+<link rel="stylesheet" href="style.css">
+</head>
+<body class="ik-demo">
+<main class="ik-demo__stage">
+<!-- ik:start -->
+<section class="ik-year-in-pixels" data-ik-year="2026" data-ik-sample-until="10-14" aria-labelledby="ik-yip-title">
+  <header class="ik-year-in-pixels__head">
+    <h1 class="ik-year-in-pixels__title" id="ik-yip-title">my year in pixels &#9825; 2026</h1>
+    <p class="ik-year-in-pixels__sub">one tiny square per day. pick a feeling, then tap the days.</p>
+  </header>
+  <div class="ik-year-in-pixels__body">
+    <div class="ik-year-in-pixels__grid" role="group" aria-label="Mood by day, months across, days down"></div>
+    <aside class="ik-year-in-pixels__side">
+      <fieldset class="ik-year-in-pixels__brush">
+        <legend class="ik-year-in-pixels__legend">paintbrush</legend>
+        <label class="ik-year-in-pixels__mood" data-ik-mood="great"><input type="radio" name="ik-yip-brush" value="great"><span class="ik-year-in-pixels__chip"></span>great<b class="ik-year-in-pixels__n"></b></label>
+        <label class="ik-year-in-pixels__mood" data-ik-mood="good"><input type="radio" name="ik-yip-brush" value="good" checked><span class="ik-year-in-pixels__chip"></span>good<b class="ik-year-in-pixels__n"></b></label>
+        <label class="ik-year-in-pixels__mood" data-ik-mood="meh"><input type="radio" name="ik-yip-brush" value="meh"><span class="ik-year-in-pixels__chip"></span>meh<b class="ik-year-in-pixels__n"></b></label>
+        <label class="ik-year-in-pixels__mood" data-ik-mood="low"><input type="radio" name="ik-yip-brush" value="low"><span class="ik-year-in-pixels__chip"></span>low<b class="ik-year-in-pixels__n"></b></label>
+        <label class="ik-year-in-pixels__mood" data-ik-mood="rough"><input type="radio" name="ik-yip-brush" value="rough"><span class="ik-year-in-pixels__chip"></span>rough<b class="ik-year-in-pixels__n"></b></label>
+        <label class="ik-year-in-pixels__mood" data-ik-mood="none"><input type="radio" name="ik-yip-brush" value="none"><span class="ik-year-in-pixels__chip"></span>eraser<b class="ik-year-in-pixels__n"></b></label>
+      </fieldset>
+      <p class="ik-year-in-pixels__read" role="status" aria-live="polite">Hover or focus a day.</p>
+      <button type="button" class="ik-year-in-pixels__reset">reset to the sample year</button>
+    </aside>
+  </div>
+</section>
+<!-- ik:end -->
+</main>
+<script src="script.js"></script>
+</body>
+</html>

@@ -1,0 +1,88 @@
+.ik-demo { margin: 0; }
+.ik-demo__stage {
+  min-height: 100vh;
+  box-sizing: border-box;
+  background: #2a1f18;
+}
+
+.ik-museum-exhibit-page {
+  --ik-font: Georgia, "Times New Roman", serif;
+  --ik-wall: #e8dcc0;
+  --ik-wall-line: #d6c7a3;
+  --ik-ink: #2b2118;
+  --ik-header: #1f3a2e;
+  --ik-gold: #e1b94f;
+  --ik-frame: #7a4a1e;
+  --ik-plaque: #b8923a;
+  --ik-placard: #fbf7ea;
+  min-height: 600px;
+  box-sizing: border-box;
+  font-family: var(--ik-font);
+  color: var(--ik-ink);
+  background:
+    repeating-linear-gradient(90deg, transparent 0 79px, var(--ik-wall-line) 79px 80px),
+    var(--ik-wall);
+}
+.ik-museum-exhibit-page__header {
+  text-align: center;
+  padding: 16px 16px 0;
+  background: var(--ik-header);
+  color: var(--ik-gold);
+  border-bottom: 6px double var(--ik-gold);
+}
+.ik-museum-exhibit-page__est { margin: 0; font-size: 11px; letter-spacing: .18em; text-transform: uppercase; color: #e9dfc2; }
+.ik-museum-exhibit-page__title { margin: 6px 0 12px; font-size: clamp(22px, 5.4vw, 40px); font-weight: 400; font-style: italic; letter-spacing: .02em; }
+.ik-museum-exhibit-page__nav { display: flex; flex-wrap: wrap; justify-content: center; border-top: 1px solid rgba(225,185,79,.5); }
+.ik-museum-exhibit-page__nav a {
+  padding: 9px 14px; font-size: 13px; letter-spacing: .12em; text-transform: uppercase;
+  color: #f3ead0; text-decoration: none;
+}
+.ik-museum-exhibit-page__nav a:hover { background: rgba(255,255,255,.1); }
+.ik-museum-exhibit-page__nav a[aria-current] { background: var(--ik-wall); color: var(--ik-header); font-weight: 700; }
+.ik-museum-exhibit-page a:focus-visible,
+.ik-museum-exhibit-page__more:focus-visible { outline: 3px solid #d9541f; outline-offset: 2px; }
+
+.ik-museum-exhibit-page__intro { max-width: 760px; margin: 0 auto; padding: 14px 18px 4px; text-align: center; font-size: 15px; line-height: 1.5; }
+.ik-museum-exhibit-page__intro p { margin: 0; }
+
+.ik-museum-exhibit-page__gallery {
+  list-style: none; margin: 0; padding: 14px 3% 16px;
+  display: grid; grid-template-columns: repeat(auto-fit, minmax(min(100%, 190px), 1fr)); gap: 22px 18px;
+  align-items: start;
+}
+.ik-museum-exhibit-page__exhibit { display: flex; flex-direction: column; align-items: center; }
+.ik-museum-exhibit-page__frame {
+  margin: 0; width: 100%; box-sizing: border-box;
+  padding: 10px; background: var(--ik-frame);
+  border: 3px solid #4f2d10;
+  box-shadow: inset 0 0 0 3px #a8742f, 4px 6px 0 rgba(43,33,24,.3);
+}
+.ik-museum-exhibit-page__frame svg { display: block; width: 100%; height: auto; border: 6px solid #f6efd9; box-sizing: border-box; background: #f6efd9; }
+.ik-museum-exhibit-page__placard {
+  position: relative; width: 88%; margin-top: 12px; padding: 18px 10px 10px; box-sizing: border-box;
+  background: var(--ik-placard); border: 1px solid #bba873; text-align: center;
+  box-shadow: 2px 3px 0 rgba(43,33,24,.2);
+}
+.ik-museum-exhibit-page__num {
+  position: absolute; top: -10px; left: 50%; transform: translateX(-50%);
+  margin: 0; padding: 1px 10px; font-size: 11px; font-weight: 700; letter-spacing: .12em; white-space: nowrap;
+  background: var(--ik-plaque); color: #231808; border: 1px solid #6e5116;
+}
+.ik-museum-exhibit-page__name { margin: 0 0 3px; font-size: 16px; }
+.ik-museum-exhibit-page__meta { margin: 0 0 8px; font-size: 12px; font-style: italic; color: #4d4030; }
+.ik-museum-exhibit-page__more {
+  font: inherit; font-size: 12px; padding: 3px 10px; cursor: pointer;
+  background: transparent; color: var(--ik-header); border: 1px solid var(--ik-header);
+}
+.ik-museum-exhibit-page__more:hover, .ik-museum-exhibit-page__more[aria-expanded="true"] { background: var(--ik-header); color: #f3ead0; }
+.ik-museum-exhibit-page__long { margin: 8px 0 0; font-size: 13px; line-height: 1.45; text-align: left; animation: ik-museum-exhibit-page-fade .35s ease; }
+.ik-museum-exhibit-page__long[hidden] { display: none; }
+
+.ik-museum-exhibit-page__footer { padding: 12px 16px; text-align: center; font-size: 13px; background: var(--ik-header); color: #f3ead0; border-top: 6px double var(--ik-gold); }
+.ik-museum-exhibit-page__footer p { margin: 2px 0; }
+.ik-museum-exhibit-page__footer a { color: var(--ik-gold); }
+
+@keyframes ik-museum-exhibit-page-fade { from { opacity: 0; transform: translateY(-4px); } }
+@media (prefers-reduced-motion: reduce) {
+  .ik-museum-exhibit-page__long { animation: none; }
+}

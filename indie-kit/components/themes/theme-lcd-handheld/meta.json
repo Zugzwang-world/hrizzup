@@ -1,0 +1,52 @@
+{
+  "id": "themes/theme-lcd-handheld",
+  "name": "Theme: LCD handheld",
+  "category": "themes",
+  "pattern": "theme-lcd-handheld",
+  "summary": "Four-shade green LCD skin inside a bevelled handheld shell: pixel-grid screen, blocky text, menu cursor nav and a D-pad footer.",
+  "tags": [
+    "theme",
+    "lcd",
+    "handheld",
+    "pixel",
+    "green",
+    "retro",
+    "homepage"
+  ],
+  "aesthetics": [
+    "pixel",
+    "arcade",
+    "os-retro"
+  ],
+  "provenance": "common-pattern",
+  "sources": [],
+  "tokens": {
+    "--ik-bg": "page background",
+    "--ik-surface": "panel and banner surface",
+    "--ik-text": "body text colour",
+    "--ik-accent": "headings and highlights",
+    "--ik-accent-text": "text on accent-coloured controls",
+    "--ik-border": "borders and rules",
+    "--ik-font-head": "heading font",
+    "--ik-font-body": "body font",
+    "--ik-badge-bg": "badge button background",
+    "--ik-badge-text": "badge button text",
+    "--ik-digit-bg": "visitor counter digit background",
+    "--ik-digit-color": "visitor counter digit colour",
+    "--ik-bw": "border thickness",
+    "--ik-radius": "corner rounding"
+  },
+  "slots": [
+    "site title and tagline",
+    "5 navigation links",
+    "about-me text",
+    "3 dated updates",
+    "status line",
+    "4 badge buttons",
+    "visitor count digits",
+    "footer text"
+  ],
+  "js": false,
+  "motion": "css",
+  "a11y": "Real links and headings in reading order, current page marked with aria-current, text contrast 4.5:1 or better; decorative animation stops under reduced motion."
+}

@@ -1,0 +1,110 @@
+/* Demo backdrop: brown corrugated cardboard. */
+.ik-demo { margin: 0; }
+.ik-demo__stage {
+  min-height: 100vh;
+  display: grid;
+  place-items: center;
+  padding: 18px;
+  box-sizing: border-box;
+  background-color: #b98a52;
+  background-image:
+    repeating-linear-gradient(90deg, rgba(90, 55, 20, 0.18) 0 3px, transparent 3px 11px),
+    linear-gradient(rgba(255, 230, 180, 0.2), rgba(60, 30, 5, 0.18));
+}
+
+/* Component */
+.ik-bubble-wrap-pop {
+  --ik-font: "Courier New", Courier, monospace;
+  --ik-cols: 9;
+  --ik-box: #d9ad74;
+  --ik-box-dark: #8a5d2b;
+  --ik-ink: #2a1a0a;
+  --ik-plastic: #cdeaf4;
+  --ik-plastic-dark: #8fc3da;
+  --ik-seam: rgba(70, 120, 150, 0.35);
+  --ik-popped: #b4d6e4;
+  --ik-pop-time: 0.28s;
+  position: relative;
+  width: min(100%, 640px);
+  box-sizing: border-box;
+  padding: clamp(12px, 2.4vw, 20px);
+  font-family: var(--ik-font);
+  color: var(--ik-ink);
+  background: var(--ik-box);
+  border: 4px solid var(--ik-box-dark);
+  box-shadow: 8px 8px 0 rgba(40, 20, 0, 0.4);
+}
+.ik-bubble-wrap-pop__tape {
+  position: absolute;
+  left: 50%;
+  top: -12px;
+  width: 38%;
+  height: 28px;
+  transform: translateX(-50%) rotate(-1.5deg);
+  background: repeating-linear-gradient(90deg, rgba(240, 220, 150, 0.85) 0 10px, rgba(225, 200, 120, 0.85) 10px 12px);
+  box-shadow: 0 1px 3px rgba(0, 0, 0, 0.35);
+}
+.ik-bubble-wrap-pop__head { margin-bottom: 14px; text-align: center; }
+.ik-bubble-wrap-pop__title {
+  margin: 8px 0 4px;
+  font: bold clamp(26px, 6vw, 40px) Impact, "Arial Narrow Bold", sans-serif;
+  letter-spacing: 0.1em;
+  color: #b0211a;
+  text-shadow: 2px 2px 0 rgba(0, 0, 0, 0.18);
+}
+.ik-bubble-wrap-pop__title span { font-size: 0.5em; letter-spacing: 0.05em; color: var(--ik-ink); }
+.ik-bubble-wrap-pop__sub { margin: 0; font-size: clamp(12px, 2vw, 14px); }
+.ik-bubble-wrap-pop__sheet {
+  display: grid;
+  grid-template-columns: repeat(var(--ik-cols), 1fr);
+  gap: clamp(2px, 0.8vw, 7px);
+  padding: clamp(6px, 1.4vw, 12px);
+  background: linear-gradient(135deg, var(--ik-plastic), var(--ik-plastic-dark));
+  border: 2px dashed var(--ik-seam);
+  touch-action: none;
+  user-select: none;
+  -webkit-user-select: none;
+}
+.ik-bubble-wrap-pop__bubble {
+  position: relative;
+  display: block;
+  aspect-ratio: 1 / 1;
+  padding: 0;
+  cursor: pointer;
+  border: 0;
+  border-radius: 50%;
+  background:
+    radial-gradient(circle at 32% 26%, rgba(255, 255, 255, 0.98) 0 7%, rgba(255, 255, 255, 0.4) 16%, transparent 34%),
+    radial-gradient(circle at 50% 58%, rgba(255, 255, 255, 0.1) 40%, rgba(60, 120, 160, 0.38) 100%);
+  box-shadow: inset 0 -5px 8px rgba(30, 90, 130, 0.35), 1px 2px 3px rgba(20, 60, 90, 0.4);
+}
+.ik-bubble-wrap-pop__bubble:focus-visible { outline: 3px solid var(--ik-ink); outline-offset: 2px; }
+.ik-bubble-wrap-pop__bubble.is-popped {
+  cursor: default;
+  background:
+    radial-gradient(circle at 60% 70%, rgba(255, 255, 255, 0.35) 0 12%, transparent 30%),
+    radial-gradient(circle at 50% 50%, var(--ik-popped), var(--ik-plastic-dark));
+  box-shadow: inset 2px 2px 5px rgba(20, 70, 100, 0.45), inset -1px -1px 2px rgba(255, 255, 255, 0.5);
+  animation: ik-bubble-wrap-pop-pop var(--ik-pop-time) ease-out;
+}
+.ik-bubble-wrap-pop__status { min-height: 1.4em; margin: 12px 0 8px; font-size: 14px; font-weight: bold; text-align: center; }
+.ik-bubble-wrap-pop__bar { display: flex; flex-wrap: wrap; justify-content: center; gap: 10px; }
+.ik-bubble-wrap-pop__btn {
+  padding: 7px 16px;
+  font: bold 14px var(--ik-font);
+  color: var(--ik-ink);
+  background: #f4e3b8;
+  border: 3px solid;
+  border-color: #fff6d8 var(--ik-box-dark) var(--ik-box-dark) #fff6d8;
+  cursor: pointer;
+}
+.ik-bubble-wrap-pop__btn[aria-pressed="true"] { background: #bfe6a0; border-color: var(--ik-box-dark) #fff6d8 #fff6d8 var(--ik-box-dark); }
+.ik-bubble-wrap-pop__btn:focus-visible { outline: 3px solid var(--ik-ink); outline-offset: 2px; }
+@keyframes ik-bubble-wrap-pop-pop {
+  0% { transform: scale(1); }
+  35% { transform: scale(1.3); }
+  100% { transform: scale(1); }
+}
+@media (prefers-reduced-motion: reduce) {
+  .ik-bubble-wrap-pop__bubble.is-popped { animation: none; }
+}

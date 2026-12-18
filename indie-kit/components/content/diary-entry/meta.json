@@ -1,0 +1,27 @@
+{
+  "id": "content/diary-entry",
+  "name": "Diary entry",
+  "category": "content",
+  "pattern": "diary-entry",
+  "summary": "An online-journal entry with a calendar date tile, mood face, weather, current music and tags; the mood can be changed.",
+  "tags": ["diary", "journal", "blog", "mood", "weather", "entry", "personal"],
+  "aesthetics": ["2000s", "scene", "web1"],
+  "provenance": "common-pattern",
+  "sources": [],
+  "tokens": {
+    "--ik-font": "body font",
+    "--ik-head-font": "title and date font",
+    "--ik-bg": "entry background",
+    "--ik-text": "text colour",
+    "--ik-accent": "title bar and selected mood",
+    "--ik-accent-dark": "title bar dark end, links, borders",
+    "--ik-side-bg": "details column background",
+    "--ik-border": "dividers and button edges",
+    "--ik-face": "mood face colour",
+    "--ik-sky": "weather cloud colour"
+  },
+  "slots": ["date tile", "title", "post time", "mood, weather, music and other details", "entry paragraphs", "tags"],
+  "js": true,
+  "motion": "none",
+  "a11y": "Details are a definition list; the face is described by the mood text beside it; mood buttons are real buttons with aria-pressed; contrast is above 4.5:1."
+}

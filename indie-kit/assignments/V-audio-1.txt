@@ -1,0 +1,1 @@
+audio/album-shelf-flip\naudio/bgm-toggle-corner\naudio/cooking-playlist-trio\naudio/jukebox-selector\naudio/lyrics-karaoke-scroller\naudio/midi-control-strip\naudio/mixtape-tracklist\naudio/music-box-crank\naudio/now-playing-card\naudio/piano-keys-playable\naudio/player-boombox\naudio/player-cassette\naudio/player-cd-discman\naudio/player-clickwheel\n

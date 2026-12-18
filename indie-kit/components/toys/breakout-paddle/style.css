@@ -1,0 +1,115 @@
+/* Demo backdrop: a vaporwave grid horizon. */
+.ik-demo { margin: 0; }
+.ik-demo__stage {
+  min-height: 100vh;
+  display: grid;
+  place-items: center;
+  padding: 12px;
+  box-sizing: border-box;
+  background-color: #2b0d5c;
+  background-image:
+    linear-gradient(rgba(255, 113, 206, 0.35) 2px, transparent 2px),
+    linear-gradient(90deg, rgba(1, 205, 254, 0.3) 2px, transparent 2px),
+    linear-gradient(#2b0d5c, #6a1b9a 70%, #ff71ce);
+  background-size: 40px 40px, 40px 40px, 100% 100%;
+}
+
+.ik-breakout-paddle {
+  --ik-font: "Courier New", Courier, monospace;
+  --ik-frame: #d9c3ff;
+  --ik-frame-dark: #7a5bb5;
+  --ik-sky-top: #1a0b45;
+  --ik-sky-bottom: #ff71ce;
+  --ik-sun: #ffd166;
+  --ik-ball: #ffffff;
+  --ik-paddle: #01cdfe;
+  --ik-brick-a: #ff71ce;
+  --ik-brick-b: #b967ff;
+  --ik-brick-c: #05ffa1;
+  --ik-ink: #2b0d5c;
+  font-family: var(--ik-font);
+  width: min(100%, 720px);
+  box-sizing: border-box;
+  padding: 4px;
+  background: var(--ik-frame);
+  border: 3px solid;
+  border-color: #fff var(--ik-frame-dark) var(--ik-frame-dark) #fff;
+  box-shadow: 8px 8px 0 rgba(20, 0, 50, 0.6);
+  color: var(--ik-ink);
+}
+.ik-breakout-paddle__titlebar {
+  display: flex;
+  flex-wrap: wrap;
+  justify-content: space-between;
+  gap: 4px 12px;
+  padding: 4px 8px;
+  font-size: 14px;
+  color: #fff;
+  background: linear-gradient(90deg, #ff71ce, #b967ff 60%, #01cdfe);
+  text-shadow: 1px 1px 0 var(--ik-ink);
+  font-weight: bold;
+}
+.ik-breakout-paddle__hud b { color: #fffd8a; }
+.ik-breakout-paddle__screen {
+  position: relative;
+  margin-top: 4px;
+  line-height: 0;
+  border: 3px solid;
+  border-color: var(--ik-frame-dark) #fff #fff var(--ik-frame-dark);
+}
+.ik-breakout-paddle__screen:focus-visible { outline: 3px solid #fffd8a; outline-offset: 2px; }
+.ik-breakout-paddle__canvas {
+  display: block;
+  width: 100%;
+  height: auto;
+  aspect-ratio: 8 / 5;
+  touch-action: none;
+  cursor: none;
+}
+.ik-breakout-paddle__overlay {
+  position: absolute;
+  inset: 0;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  justify-content: center;
+  gap: 12px;
+  background: rgba(26, 11, 69, 0.7);
+  line-height: normal;
+}
+.ik-breakout-paddle__overlay[hidden] { display: none; }
+.ik-breakout-paddle__msg {
+  margin: 0;
+  font: bold clamp(26px, 7vw, 46px) "Courier New", Courier, monospace;
+  color: #fffd8a;
+  text-shadow: 3px 3px 0 #ff71ce, -2px -2px 0 #01cdfe;
+  letter-spacing: 0.1em;
+  text-align: center;
+}
+.ik-breakout-paddle__start {
+  font: bold 20px var(--ik-font);
+  padding: 8px 24px;
+  color: var(--ik-ink);
+  background: var(--ik-paddle);
+  border: 3px solid;
+  border-color: #fff #007a99 #007a99 #fff;
+  cursor: pointer;
+}
+.ik-breakout-paddle__start:focus-visible,
+.ik-breakout-paddle__nudge:focus-visible { outline: 3px solid #fffd8a; outline-offset: 2px; }
+.ik-breakout-paddle__touch { display: none; gap: 8px; margin-top: 6px; }
+.ik-breakout-paddle__nudge {
+  flex: 1;
+  padding: 10px;
+  font: bold 18px var(--ik-font);
+  color: var(--ik-ink);
+  background: var(--ik-frame);
+  border: 3px solid;
+  border-color: #fff var(--ik-frame-dark) var(--ik-frame-dark) #fff;
+  cursor: pointer;
+  touch-action: manipulation;
+}
+@media (pointer: coarse) {
+  .ik-breakout-paddle__touch { display: flex; }
+}
+.ik-breakout-paddle__hint { margin: 6px 4px 2px; font-size: 13px; }

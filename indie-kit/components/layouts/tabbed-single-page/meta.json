@@ -1,0 +1,43 @@
+{
+  "id": "layouts/tabbed-single-page",
+  "name": "Tabbed single page",
+  "category": "layouts",
+  "pattern": "tabbed-single-page",
+  "summary": "A one-page site in a glossy y2k shell where tabs swap Home, About, Gallery, Links and Contact without reloading.",
+  "tags": [
+    "tabs",
+    "single-page",
+    "sections",
+    "glossy",
+    "navigation",
+    "layout"
+  ],
+  "aesthetics": [
+    "y2k",
+    "glossy",
+    "2000s"
+  ],
+  "provenance": "common-pattern",
+  "sources": [],
+  "tokens": {
+    "--ik-gel": "gel button colour",
+    "--ik-gel-light": "gel highlight",
+    "--ik-gel-dark": "gel shadow",
+    "--ik-accent": "accent colour for headings and links",
+    "--ik-paper": "page or paper colour",
+    "--ik-ink": "main text colour",
+    "--ik-line": "borders and rules",
+    "--ik-font": "main font stack",
+    "--ik-font-head": "heading font stack"
+  },
+  "slots": [
+    "site title and tagline",
+    "tab names",
+    "panel content",
+    "footer line"
+  ],
+  "js": true,
+  "motion": "css",
+  "a11y": "Full tabs pattern: tablist, tab and tabpanel roles, arrow, Home and End keys, roving tabindex; reduced motion removes the panel pop.",
+  "seen_on": []
+}

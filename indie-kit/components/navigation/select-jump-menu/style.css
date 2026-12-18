@@ -1,0 +1,124 @@
+/* Demo backdrop: bubbly y2k aqua with soft dots. */
+.ik-demo { margin: 0; }
+.ik-demo__stage {
+  min-height: 100vh;
+  box-sizing: border-box;
+  display: grid;
+  place-items: center;
+  padding: 24px;
+  background-color: #3ec6e8;
+  background-image:
+    radial-gradient(circle at 20% 25%, rgba(255, 255, 255, 0.55) 0 28px, transparent 29px),
+    radial-gradient(circle at 80% 70%, rgba(255, 255, 255, 0.4) 0 44px, transparent 45px),
+    radial-gradient(circle at 70% 15%, rgba(255, 255, 255, 0.35) 0 18px, transparent 19px),
+    linear-gradient(160deg, #7be0ff, #1a8fd1 70%);
+}
+
+/* Component */
+.ik-select-jump-menu {
+  --ik-font: "Trebuchet MS", sans-serif;
+  --ik-panel-top: #f6fdff;
+  --ik-panel-bottom: #b7ecfb;
+  --ik-edge: #0b6a99;
+  --ik-title: #0b4f7a;
+  --ik-text: #07324d;
+  --ik-go-top: #ffb3e6;
+  --ik-go-bottom: #e0309e;
+  --ik-go-text: #ffffff;
+  --ik-screen-bg: #06304a;
+  --ik-screen-text: #aef3ff;
+  --ik-focus: #e0309e;
+  width: min(640px, 100%);
+  font-family: var(--ik-font);
+  color: var(--ik-text);
+  margin: 0;
+}
+.ik-select-jump-menu__gloss {
+  position: relative;
+  padding: 26px clamp(16px, 5vw, 36px) 30px;
+  border: 4px solid var(--ik-edge);
+  border-radius: 28px;
+  background: linear-gradient(var(--ik-panel-top), var(--ik-panel-bottom));
+  box-shadow: 0 10px 0 rgba(6, 60, 100, 0.45), inset 0 0 0 3px #fff;
+  overflow: hidden;
+}
+.ik-select-jump-menu__gloss::before {
+  content: "";
+  position: absolute;
+  inset: 0 0 55% 0;
+  background: linear-gradient(rgba(255, 255, 255, 0.75), rgba(255, 255, 255, 0.05));
+  pointer-events: none;
+}
+.ik-select-jump-menu__title {
+  position: relative;
+  margin: 0;
+  text-align: center;
+  font: italic bold clamp(30px, 8vw, 48px) "Trebuchet MS", sans-serif;
+  color: var(--ik-title);
+  text-shadow: 2px 2px 0 #fff, 4px 4px 0 rgba(11, 106, 153, 0.35);
+}
+.ik-select-jump-menu__hint { position: relative; margin: 4px 0 22px; text-align: center; font-size: 16px; }
+.ik-select-jump-menu__row {
+  position: relative;
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: 10px;
+}
+.ik-select-jump-menu__label { font-weight: bold; font-size: 20px; color: var(--ik-title); }
+.ik-select-jump-menu__select {
+  flex: 1 1 200px;
+  min-width: 0;
+  font: inherit;
+  font-size: 17px;
+  color: var(--ik-text);
+  padding: 9px 12px;
+  background: #fff;
+  border: 3px solid var(--ik-edge);
+  border-radius: 12px;
+  box-shadow: inset 0 3px 0 rgba(11, 106, 153, 0.18);
+}
+.ik-select-jump-menu__go {
+  font: inherit;
+  font-weight: bold;
+  font-size: 20px;
+  letter-spacing: 0.08em;
+  color: var(--ik-go-text);
+  padding: 8px 24px;
+  cursor: pointer;
+  text-shadow: 0 2px 0 rgba(120, 0, 70, 0.7);
+  background: linear-gradient(var(--ik-go-top), var(--ik-go-bottom) 55%, #b01278);
+  border: 3px solid #8a0d5c;
+  border-radius: 999px;
+  box-shadow: inset 0 3px 0 rgba(255, 255, 255, 0.6), 0 4px 0 #8a0d5c;
+  transition: transform 0.08s, box-shadow 0.08s;
+}
+.ik-select-jump-menu__go:active { transform: translateY(3px); box-shadow: inset 0 3px 0 rgba(255, 255, 255, 0.6), 0 1px 0 #8a0d5c; }
+.ik-select-jump-menu__select:focus-visible,
+.ik-select-jump-menu__go:focus-visible { outline: 3px solid var(--ik-focus); outline-offset: 2px; }
+.ik-select-jump-menu__screen {
+  position: relative;
+  display: grid;
+  gap: 6px;
+  margin-top: 22px;
+  padding: 16px 18px;
+  min-height: 110px;
+  box-sizing: border-box;
+  background: var(--ik-screen-bg);
+  background-image: repeating-linear-gradient(rgba(255, 255, 255, 0.05) 0 2px, transparent 2px 4px);
+  color: var(--ik-screen-text);
+  border: 3px inset #0b6a99;
+  border-radius: 10px;
+  font-family: "Courier New", Courier, monospace;
+}
+.ik-select-jump-menu__where { font-weight: bold; font-size: 20px; }
+.ik-select-jump-menu__blurb { font-size: 16px; line-height: 1.5; }
+.ik-select-jump-menu__screen.is-zooming .ik-select-jump-menu__blurb { animation: ik-select-jump-menu-zoom 0.5s ease-out; }
+@keyframes ik-select-jump-menu-zoom {
+  from { transform: scale(0.85); opacity: 0; }
+  to { transform: none; opacity: 1; }
+}
+@media (prefers-reduced-motion: reduce) {
+  .ik-select-jump-menu__screen.is-zooming .ik-select-jump-menu__blurb { animation: none; }
+  .ik-select-jump-menu__go { transition: none; }
+}

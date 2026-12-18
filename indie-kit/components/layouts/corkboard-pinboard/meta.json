@@ -1,0 +1,27 @@
+{
+  "id": "layouts/corkboard-pinboard",
+  "name": "Corkboard pinboard",
+  "category": "layouts",
+  "pattern": "corkboard-pinboard",
+  "summary": "A cork notice board page with pinned sticky notes, polaroids, a ticket and a postcard that can be dragged around.",
+  "tags": ["corkboard", "pinboard", "notes", "polaroid", "scrapbook", "draggable"],
+  "aesthetics": ["handmade", "stationery", "zine"],
+  "provenance": "common-pattern",
+  "sources": [],
+  "tokens": {
+    "--ik-font": "note font",
+    "--ik-cork": "cork colour",
+    "--ik-cork-dark": "cork shadow colour",
+    "--ik-frame": "wooden frame colour",
+    "--ik-ink": "text colour",
+    "--ik-paper": "paper colour",
+    "--ik-sticky": "yellow note colour",
+    "--ik-sticky-pink": "pink note colour",
+    "--ik-sticky-blue": "blue note colour"
+  },
+  "slots": ["title", "nav links", "pinned items", "pin colours and tilts"],
+  "js": true,
+  "motion": "none",
+  "a11y": "Items are focusable and movable with arrow keys as well as dragging; links stay clickable; Tidy up resets positions.",
+  "seen_on": []
+}

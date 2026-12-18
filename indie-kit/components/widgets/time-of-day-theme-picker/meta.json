@@ -1,0 +1,33 @@
+{
+  "id": "widgets/time-of-day-theme-picker",
+  "name": "Time-of-day theme picker",
+  "category": "widgets",
+  "pattern": "theme-switcher",
+  "summary": "A pill selector for auto, morning, afternoon, sunset and night that re-lights a hill-and-sky scene and a greeting card.",
+  "tags": ["theme", "time-of-day", "sky", "picker", "auto", "light"],
+  "aesthetics": ["cottagecore", "nature", "handmade"],
+  "provenance": "observed",
+  "sources": [
+    { "site": "kiwimeowo.neocities.org", "url": "https://kiwimeowo.neocities.org/", "note": "A selector offering auto, morning, afternoon, sunset and night themes." }
+  ],
+  "tokens": {
+    "--ik-sky-top": "sky colour at the top",
+    "--ik-sky-bottom": "sky colour at the horizon",
+    "--ik-orb": "sun or moon colour",
+    "--ik-orb-x": "sun or moon horizontal position",
+    "--ik-orb-y": "sun or moon vertical position",
+    "--ik-hill-far": "far hill colour",
+    "--ik-hill-near": "near hill colour",
+    "--ik-card": "card and control surface",
+    "--ik-text": "text and outline colour",
+    "--ik-accent": "selected pill and kicker colour",
+    "--ik-stars": "star opacity",
+    "--ik-font": "font",
+    "--ik-fade": "transition time between themes"
+  },
+  "slots": ["legend text", "greeting and note per time of day (THEMES in script.js)", "default choice (data-ik-default)"],
+  "js": true,
+  "motion": "css",
+  "a11y": "A native radio group in a fieldset with a legend; the chosen state is shown by fill and weight as well as colour; transitions and cloud drift stop under reduced motion.",
+  "seen_on": []
+}

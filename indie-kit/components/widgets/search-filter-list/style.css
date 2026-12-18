@@ -1,0 +1,107 @@
+/* Demo backdrop: dark oak, like the top of the filing cabinet. */
+.ik-demo { margin: 0; }
+.ik-demo__stage {
+  min-height: 100vh;
+  box-sizing: border-box;
+  display: grid;
+  place-items: center;
+  padding: 20px;
+  background-color: #3a2517;
+  background-image:
+    repeating-linear-gradient(90deg, rgba(0, 0, 0, 0.18) 0 2px, transparent 2px 70px),
+    repeating-linear-gradient(0deg, rgba(255, 220, 160, 0.05) 0 1px, transparent 1px 6px);
+}
+
+.ik-search-filter-list {
+  --ik-paper: #f1e3b8;
+  --ik-paper-edge: #d4bd82;
+  --ik-ink: #2b2118;
+  --ik-accent: #a3281f;
+  --ik-tab: #e9d08a;
+  --ik-line: #7aa0b8;
+  --ik-font: "Courier New", Courier, monospace;
+  --ik-head-font: Georgia, serif;
+  --ik-radius: 2px;
+  font-family: var(--ik-font);
+  color: var(--ik-ink);
+  background: var(--ik-paper);
+  width: min(100%, 860px);
+  box-sizing: border-box;
+  padding: 18px 22px 22px;
+  border: 3px solid var(--ik-paper-edge);
+  border-radius: var(--ik-radius);
+  box-shadow: 0 0 0 3px #1d1109, 6px 8px 0 rgba(0, 0, 0, 0.45);
+}
+.ik-search-filter-list__head { border-bottom: 3px double var(--ik-ink); padding-bottom: 8px; margin-bottom: 12px; }
+.ik-search-filter-list__title { margin: 0; font: italic bold clamp(22px, 5vw, 32px) var(--ik-head-font); letter-spacing: 0.01em; }
+.ik-search-filter-list__sub { margin: 2px 0 0; font-size: 13px; }
+.ik-search-filter-list__controls { display: flex; flex-wrap: wrap; gap: 10px; align-items: flex-end; }
+.ik-search-filter-list__search { flex: 1 1 220px; display: block; }
+.ik-search-filter-list__label { display: block; font-size: 11px; text-transform: uppercase; letter-spacing: 0.12em; margin-bottom: 3px; }
+.ik-search-filter-list__input {
+  width: 100%;
+  box-sizing: border-box;
+  font: inherit;
+  font-size: 15px;
+  padding: 7px 9px;
+  color: var(--ik-ink);
+  background: #fffaf0;
+  border: 2px solid var(--ik-ink);
+  border-radius: var(--ik-radius);
+  box-shadow: inset 2px 2px 0 rgba(0, 0, 0, 0.12);
+}
+.ik-search-filter-list__chips { display: flex; flex-wrap: wrap; gap: 6px; }
+.ik-search-filter-list__chip,
+.ik-search-filter-list__reset {
+  font: inherit;
+  font-size: 13px;
+  padding: 6px 11px;
+  cursor: pointer;
+  color: var(--ik-ink);
+  background: var(--ik-tab);
+  border: 2px solid var(--ik-ink);
+  border-radius: 10px 10px 0 0;
+  box-shadow: 2px 2px 0 var(--ik-ink);
+}
+.ik-search-filter-list__chip[aria-pressed="true"] { background: var(--ik-accent); color: #fff7e8; transform: translateY(2px); box-shadow: none; }
+.ik-search-filter-list__reset { border-radius: var(--ik-radius); background: transparent; text-decoration: underline; box-shadow: none; }
+.ik-search-filter-list__input:focus-visible,
+.ik-search-filter-list__chip:focus-visible,
+.ik-search-filter-list__reset:focus-visible { outline: 3px solid var(--ik-line); outline-offset: 2px; }
+.ik-search-filter-list__count { margin: 12px 0 8px; font-size: 13px; font-style: italic; }
+.ik-search-filter-list__list {
+  list-style: none;
+  margin: 0;
+  padding: 0;
+  display: grid;
+  grid-template-columns: repeat(auto-fill, minmax(min(100%, 190px), 1fr));
+  gap: 12px;
+}
+.ik-search-filter-list__card {
+  display: flex;
+  flex-direction: column;
+  gap: 3px;
+  padding: 9px 10px 8px;
+  font-size: 12.5px;
+  background: #fffaf0 repeating-linear-gradient(0deg, transparent 0 17px, var(--ik-line) 17px 18px);
+  background-position: 0 24px;
+  border: 1px solid var(--ik-paper-edge);
+  border-top: 5px solid var(--ik-accent);
+  box-shadow: 2px 3px 0 rgba(0, 0, 0, 0.25);
+  animation: ik-search-filter-list-pop 0.25s ease-out;
+}
+.ik-search-filter-list__card[data-ik-kind="recipe"] { border-top-color: #2f6b45; }
+.ik-search-filter-list__card[data-ik-kind="travel"] { border-top-color: #1f5f8b; }
+.ik-search-filter-list__card[data-ik-kind="poetry"] { border-top-color: #6b3d8f; }
+.ik-search-filter-list__card b { font: bold 15px/1.2 var(--ik-head-font); }
+.ik-search-filter-list__card i { line-height: 1.35; }
+.ik-search-filter-list__card small { margin-top: auto; padding-top: 4px; opacity: 0.85; }
+.ik-search-filter-list__no { font-size: 10px; letter-spacing: 0.15em; text-transform: uppercase; }
+.ik-search-filter-list__card mark { background: #ffe066; color: inherit; padding: 0 1px; }
+.ik-search-filter-list__empty { margin: 14px 0 4px; font-style: italic; text-align: center; }
+.ik-search-filter-list [hidden] { display: none; }
+@keyframes ik-search-filter-list-pop { from { opacity: 0; transform: translateY(5px); } to { opacity: 1; transform: none; } }
+@media (prefers-reduced-motion: reduce) {
+  .ik-search-filter-list__card { animation: none; }
+  .ik-search-filter-list__chip[aria-pressed="true"] { transform: none; }
+}

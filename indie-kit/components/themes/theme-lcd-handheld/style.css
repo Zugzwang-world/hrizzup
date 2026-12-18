@@ -1,0 +1,87 @@
+/* Demo backdrop: LCD handheld wallpaper behind the page. */
+.ik-demo { margin: 0; }
+.ik-demo__stage { min-height: 100vh; display: grid; place-items: center; padding: 16px; box-sizing: border-box; background: #5d6a58; background-image: repeating-linear-gradient(45deg, rgba(255,255,255,0.05) 0 3px, transparent 3px 6px); }
+
+/* Token declarations: change these to re-skin the page. */
+.ik-theme-lcd-handheld {
+  --ik-bg: #c4d98a;
+  --ik-surface: #b0cb6a;
+  --ik-text: #1c2a14;
+  --ik-accent: #2a4018;
+  --ik-accent-text: #c4d98a;
+  --ik-border: #1c2a14;
+  --ik-font-head: "Courier New", Courier, monospace;
+  --ik-font-body: "Courier New", Courier, monospace;
+  --ik-badge-bg: #3d5a24;
+  --ik-badge-text: #d6e8a0;
+  --ik-digit-bg: #1c2a14;
+  --ik-digit-color: #c4d98a;
+  --ik-bw: 2px;
+  --ik-radius: 0px;
+}
+
+.ik-theme-lcd-handheld { 
+  
+  font-family: var(--ik-font-body); color: var(--ik-text); background: var(--ik-bg);
+  box-sizing: border-box; width: 100%; max-width: 880px; margin: 0 auto; padding: clamp(8px, 2.4vw, 16px);
+  position: relative; font-size: 14px; line-height: 1.4; overflow: hidden;
+}
+.ik-theme-lcd-handheld *, .ik-theme-lcd-handheld *::before, .ik-theme-lcd-handheld *::after { box-sizing: border-box; }
+.ik-theme-lcd-handheld__banner { background: var(--ik-surface); border: var(--ik-bw) solid var(--ik-border); border-radius: var(--ik-radius); padding: 10px 14px; text-align: center; margin: 0 0 8px; position: relative; }
+.ik-theme-lcd-handheld__title { font-family: var(--ik-font-head); color: var(--ik-accent); font-size: clamp(22px, 6vw, 38px); line-height: 1.1; margin: 0; }
+.ik-theme-lcd-handheld__tag { margin: 3px 0 0; font-size: 13px; }
+.ik-theme-lcd-handheld__nav ul { display: flex; flex-wrap: wrap; gap: 6px; list-style: none; margin: 0 0 8px; padding: 0; }
+.ik-theme-lcd-handheld__nav a { display: block; padding: 4px 11px; border: 1px solid var(--ik-border); background: var(--ik-surface); color: var(--ik-text); text-decoration: none; font-family: var(--ik-font-head); font-size: 13px; border-radius: var(--ik-radius); }
+.ik-theme-lcd-handheld__nav a[aria-current] { background: var(--ik-accent); color: var(--ik-accent-text); }
+.ik-theme-lcd-handheld__nav a:hover { text-decoration: underline; }
+.ik-theme-lcd-handheld__nav a:focus-visible, .ik-theme-lcd-handheld__badge:focus-visible { outline: 3px solid var(--ik-accent); outline-offset: 2px; }
+.ik-theme-lcd-handheld__body { display: grid; grid-template-columns: minmax(0, 1fr) minmax(0, 215px); gap: 10px; align-items: start; }
+.ik-theme-lcd-handheld__main, .ik-theme-lcd-handheld__widgets { min-width: 0; }
+.ik-theme-lcd-handheld__box { background: var(--ik-surface); border: var(--ik-bw) solid var(--ik-border); border-radius: var(--ik-radius); padding: 10px 12px; margin: 0 0 10px; position: relative; }
+.ik-theme-lcd-handheld__box h2 { font-family: var(--ik-font-head); color: var(--ik-accent); font-size: 17px; margin: 0 0 6px; line-height: 1.2; }
+.ik-theme-lcd-handheld__box p { margin: 0 0 6px; }
+.ik-theme-lcd-handheld__box p:last-child { margin-bottom: 0; }
+.ik-theme-lcd-handheld__list { list-style: none; margin: 0; padding: 0; }
+.ik-theme-lcd-handheld__list li { padding: 4px 0; border-top: 1px dotted var(--ik-border); }
+.ik-theme-lcd-handheld__list li:first-child { border-top: 0; padding-top: 0; }
+.ik-theme-lcd-handheld__date { display: block; font-weight: bold; font-size: 12px; color: var(--ik-accent); }
+.ik-theme-lcd-handheld__badges { display: grid; grid-template-columns: 1fr 1fr; gap: 6px; margin: 0 0 10px; }
+.ik-theme-lcd-handheld__badge { display: flex; align-items: center; justify-content: center; text-align: center; min-height: 36px; padding: 3px 4px; font-size: 11px; line-height: 1.15; border: 1px solid var(--ik-border); background: var(--ik-badge-bg); color: var(--ik-badge-text); text-decoration: none; font-weight: bold; border-radius: var(--ik-radius); }
+.ik-theme-lcd-handheld__badge:hover { filter: brightness(1.12); }
+.ik-theme-lcd-handheld__digits { margin: 4px 0 0; }
+.ik-theme-lcd-handheld__digits > [aria-hidden] { display: flex; gap: 2px; justify-content: center; }
+.ik-theme-lcd-handheld__digit { display: block; min-width: 1.4em; text-align: center; padding: 2px 3px; background: var(--ik-digit-bg); color: var(--ik-digit-color); font-family: "Courier New", Courier, monospace; font-weight: bold; font-size: 18px; border: 1px solid var(--ik-border); }
+.ik-theme-lcd-handheld__counter { text-align: center; }
+.ik-theme-lcd-handheld__counter p { font-size: 12px; }
+.ik-theme-lcd-handheld__footer { margin: 4px 0 0; padding: 6px 4px 0; text-align: center; font-size: 12px; border-top: 1px solid var(--ik-border); position: relative; }
+.ik-theme-lcd-handheld__sr { position: absolute; width: 1px; height: 1px; overflow: hidden; clip-path: inset(50%); white-space: nowrap; }
+@media (max-width: 560px) { .ik-theme-lcd-handheld__body { grid-template-columns: minmax(0, 1fr); } }
+
+/* Theme: LCD handheld signature decorations */
+
+.ik-theme-lcd-handheld { font-weight: bold; font-size: 13px; background-color: #c8c4b6; background-image: none; padding: clamp(10px, 3vw, 22px) clamp(10px, 3vw, 26px) clamp(12px, 3vw, 26px); border-radius: 12px 12px 48px 12px; box-shadow: inset 3px 3px 0 #f0ede2, inset -4px -4px 0 #8f8b7c, 0 4px 0 #5e5b50; }
+.ik-theme-lcd-handheld::before { content: "\25C6 DOT MATRIX WITH STEREO SOUND"; display: block; text-align: center; font-size: 9px; letter-spacing: 0.2em; color: #4a3a6a; margin: 0 0 6px; font-family: Arial, sans-serif; }
+.ik-theme-lcd-handheld__banner { position: static; }
+.ik-theme-lcd-handheld__banner, .ik-theme-lcd-handheld__nav, .ik-theme-lcd-handheld__body, .ik-theme-lcd-handheld__footer { position: relative; }
+.ik-theme-lcd-handheld__banner { background: var(--ik-bg); border: 4px solid #3b3a52; border-bottom: 0; border-radius: 10px 10px 0 0; padding: 8px 12px 6px; margin: 0; text-align: left; }
+.ik-theme-lcd-handheld__title { color: var(--ik-text); letter-spacing: 0.1em; font-size: clamp(22px, 6vw, 34px); text-shadow: 2px 2px 0 #8aa63b; }
+.ik-theme-lcd-handheld__tag { animation: ik-theme-lcd-handheld-blink 2s steps(1, end) infinite; }
+.ik-theme-lcd-handheld__nav { background: var(--ik-bg); border-left: 4px solid #3b3a52; border-right: 4px solid #3b3a52; padding: 0 12px 6px; }
+.ik-theme-lcd-handheld__nav ul { margin: 0; gap: 2px 14px; }
+.ik-theme-lcd-handheld__nav a { border: 0; background: transparent; padding: 1px 4px 1px 14px; position: relative; font-size: 13px; letter-spacing: 0.08em; }
+.ik-theme-lcd-handheld__nav a[aria-current] { background: var(--ik-text); color: var(--ik-bg); }
+.ik-theme-lcd-handheld__nav a[aria-current]::before { content: "\25B6"; position: absolute; left: 2px; font-size: 9px; top: 3px; }
+.ik-theme-lcd-handheld__nav a:hover::before { content: "\25B6"; position: absolute; left: 2px; font-size: 9px; top: 3px; }
+.ik-theme-lcd-handheld__body { background: var(--ik-bg); border: 4px solid #3b3a52; border-top: 0; border-bottom: 0; padding: 0 12px 10px; background-image: linear-gradient(rgba(28,42,20,0.07) 1px, transparent 1px), linear-gradient(90deg, rgba(28,42,20,0.07) 1px, transparent 1px); background-size: 3px 3px; }
+.ik-theme-lcd-handheld__box { background: var(--ik-surface); border: 3px solid var(--ik-border); box-shadow: 3px 3px 0 #3d5a24; }
+.ik-theme-lcd-handheld__box h2 { background: var(--ik-text); color: var(--ik-bg); margin: -10px -12px 6px; padding: 1px 8px; font-size: 13px; letter-spacing: 0.16em; }
+.ik-theme-lcd-handheld__date { color: #2a4018; }
+.ik-theme-lcd-handheld__list li { border-top: 2px dotted #3d5a24; }
+.ik-theme-lcd-handheld__badge { border: 2px solid var(--ik-border); border-radius: 0; letter-spacing: 0.05em; box-shadow: 2px 2px 0 var(--ik-border); }
+.ik-theme-lcd-handheld__badge:nth-child(2n) { background: #8aa63b; color: #1c2a14; }
+.ik-theme-lcd-handheld__digit { border: 2px solid #8aa63b; font-size: 17px; }
+.ik-theme-lcd-handheld__counter { text-align: center; }
+.ik-theme-lcd-handheld__footer { background: var(--ik-bg); border: 4px solid #3b3a52; border-top: 2px dashed #3d5a24; border-radius: 0 0 10px 10px; padding: 6px 12px 8px; margin: 0; }
+.ik-theme-lcd-handheld::after { content: "\2726 \2726 \2726  [ SELECT ]  [ START ]"; display: block; text-align: right; font-size: 9px; letter-spacing: 0.15em; color: #4a3a6a; margin: 8px 6px 0; font-family: Arial, sans-serif; }
+@keyframes ik-theme-lcd-handheld-blink { 0%, 100% { opacity: 1; } 60% { opacity: 0.55; } }
+@media (prefers-reduced-motion: reduce) { .ik-theme-lcd-handheld__tag { animation: none; } }

@@ -1,0 +1,97 @@
+.ik-demo { margin: 0; }
+.ik-demo__stage {
+  min-height: 100vh;
+  box-sizing: border-box;
+  display: grid;
+  place-items: center;
+  padding: 12px;
+  background-color: #1d3b2f;
+  background-image: repeating-linear-gradient(45deg, rgba(0, 0, 0, 0.18) 0 2px, transparent 2px 14px), repeating-linear-gradient(-45deg, rgba(0, 0, 0, 0.18) 0 2px, transparent 2px 14px);
+}
+
+.ik-spinning-logo-coin {
+  --ik-gold-hi: #fff0a8;
+  --ik-gold: #e8b92f;
+  --ik-gold-lo: #8a5f0c;
+  --ik-silver-hi: #ffffff;
+  --ik-silver: #bcc4d0;
+  --ik-silver-lo: #626d7c;
+  --ik-bronze-hi: #ffd2a6;
+  --ik-bronze: #c6773a;
+  --ik-bronze-lo: #6b3410;
+  --ik-size: clamp(120px, 27vw, 250px);
+  --ik-felt: #7a1f2b;
+  --ik-ink: #fdf1d4;
+  width: min(100%, 860px);
+  box-sizing: border-box;
+  padding: 20px 14px 22px;
+  background: radial-gradient(ellipse at 50% 30%, #9a2a3a, var(--ik-felt) 70%);
+  border: 6px solid #3a1118;
+  box-shadow: inset 0 0 0 3px #c9a23f, 6px 6px 0 rgba(0, 0, 0, 0.5);
+  color: var(--ik-ink);
+  font-family: Georgia, serif;
+  text-align: center;
+}
+.ik-spinning-logo-coin__title { margin: 0 0 18px; font-size: clamp(20px, 5vw, 32px); font-style: italic; letter-spacing: 0.04em; text-shadow: 2px 2px 0 #3a1118; }
+.ik-spinning-logo-coin__row { display: flex; flex-wrap: wrap; justify-content: center; gap: 22px 18px; }
+.ik-spinning-logo-coin__slot { --hi: var(--ik-gold-hi); --mid: var(--ik-gold); --lo: var(--ik-gold-lo); margin: 0; }
+.ik-spinning-logo-coin__slot--silver { --hi: var(--ik-silver-hi); --mid: var(--ik-silver); --lo: var(--ik-silver-lo); }
+.ik-spinning-logo-coin__slot--bronze { --hi: var(--ik-bronze-hi); --mid: var(--ik-bronze); --lo: var(--ik-bronze-lo); }
+.ik-spinning-logo-coin__slot--silver,
+.ik-spinning-logo-coin__slot--bronze { --ik-size-mul: 0.78; }
+.ik-spinning-logo-coin__stage {
+  --s: calc(var(--ik-size) * var(--ik-size-mul, 1));
+  width: var(--s);
+  height: var(--s);
+  margin: 0 auto;
+  perspective: 700px;
+}
+.ik-spinning-logo-coin__spin,
+.ik-spinning-logo-coin__turn { position: relative; width: 100%; height: 100%; transform-style: preserve-3d; }
+.ik-spinning-logo-coin__spin { animation: ik-spinning-logo-coin-spin var(--ik-turn, 8s) linear infinite; }
+.ik-spinning-logo-coin[data-ik-spin="off"] .ik-spinning-logo-coin__spin { animation-play-state: paused; }
+.ik-spinning-logo-coin__turn { transform: rotateY(var(--ik-flip, 0deg)); transition: transform 0.9s cubic-bezier(0.3, 1.4, 0.5, 1); }
+.ik-spinning-logo-coin[data-ik-side="back"] .ik-spinning-logo-coin__turn { --ik-flip: 180deg; }
+.ik-spinning-logo-coin__edge {
+  position: absolute;
+  inset: 0;
+  border-radius: 50%;
+  background: repeating-conic-gradient(var(--lo) 0 4deg, var(--mid) 4deg 8deg);
+  transform: translateZ(calc((var(--n) - 4) * 2.4px));
+}
+.ik-spinning-logo-coin__face {
+  position: absolute;
+  inset: 0;
+  border-radius: 50%;
+  backface-visibility: hidden;
+  background: radial-gradient(circle at 32% 28%, var(--hi), var(--mid) 45%, var(--lo));
+  box-shadow: inset 0 0 0 3px var(--lo), inset 0 0 0 7px var(--hi), inset 0 0 0 9px var(--lo), inset 0 0 14px 10px rgba(0, 0, 0, 0.2);
+}
+.ik-spinning-logo-coin__face svg { display: block; width: 100%; height: 100%; }
+.ik-spinning-logo-coin__face--front { transform: translateZ(11px); }
+.ik-spinning-logo-coin__face--back { transform: rotateY(180deg) translateZ(11px); }
+.ik-spinning-logo-coin__ring { fill: var(--lo); font-family: Georgia, serif; font-weight: bold; }
+.ik-spinning-logo-coin__ink { fill: var(--lo); }
+.ik-spinning-logo-coin__cut { stroke: var(--hi); stroke-width: 4; stroke-linecap: round; }
+.ik-spinning-logo-coin__line { stroke: var(--lo); stroke-width: 3; stroke-linecap: round; }
+.ik-spinning-logo-coin__caption { margin-top: 12px; font-size: 14px; font-style: italic; }
+.ik-spinning-logo-coin__controls { display: flex; flex-wrap: wrap; justify-content: center; gap: 10px; margin-top: 20px; }
+.ik-spinning-logo-coin__btn {
+  padding: 6px 18px;
+  font: bold 14px Georgia, serif;
+  color: #3a1118;
+  background: var(--ik-gold);
+  border: 3px solid;
+  border-color: var(--ik-gold-hi) var(--ik-gold-lo) var(--ik-gold-lo) var(--ik-gold-hi);
+  cursor: pointer;
+}
+.ik-spinning-logo-coin__btn:active { border-color: var(--ik-gold-lo) var(--ik-gold-hi) var(--ik-gold-hi) var(--ik-gold-lo); }
+.ik-spinning-logo-coin__btn:focus-visible { outline: 3px solid #ffffff; outline-offset: 3px; }
+@keyframes ik-spinning-logo-coin-spin {
+  from { transform: rotateY(0deg); }
+  to { transform: rotateY(360deg); }
+}
+@media (prefers-reduced-motion: reduce) {
+  .ik-spinning-logo-coin__spin { animation: none; transform: rotateY(-18deg); }
+  .ik-spinning-logo-coin__turn { transition: none; }
+}

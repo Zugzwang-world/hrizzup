@@ -1,0 +1,31 @@
+{
+  "id": "toys/claw-machine",
+  "name": "Claw machine",
+  "category": "toys",
+  "pattern": "claw-machine",
+  "summary": "A playable arcade claw machine: slide the claw, drop it, and try to carry a plushie to the chute before it slips.",
+  "tags": ["claw", "arcade", "game", "prizes", "plushie", "toy", "playable"],
+  "aesthetics": ["arcade", "kawaii", "maximalist"],
+  "provenance": "common-pattern",
+  "sources": [],
+  "tokens": {
+    "--ik-font": "font of labels and messages",
+    "--ik-cab": "cabinet body colour",
+    "--ik-cab-dark": "cabinet outline and sign text colour",
+    "--ik-trim": "yellow trim, chute stripes and glass rim",
+    "--ik-wall-top": "back wall colour at the top of the window",
+    "--ik-wall-bottom": "back wall colour at the bottom of the window",
+    "--ik-floor-a": "first floor checker colour",
+    "--ik-floor-b": "second floor checker colour",
+    "--ik-panel": "control panel colour",
+    "--ik-lcd-bg": "LCD background",
+    "--ik-lcd-fg": "LCD text colour",
+    "--ik-btn": "direction button colour",
+    "--ik-drop-btn": "drop button colour",
+    "--ik-prize": "width of one prize as a fraction of the window"
+  },
+  "slots": ["sign title and tagline", "coin count (data-ik-tries)", "number of prizes (data-ik-prizes, up to 7)", "prize art and names in script.js"],
+  "js": true,
+  "motion": "js",
+  "a11y": "Arrow keys and Space work on the window, the arrow and drop buttons are real buttons, messages go to a status region, and reduced motion speeds the claw up and stops the lights."
+}

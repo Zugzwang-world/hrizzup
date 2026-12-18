@@ -1,0 +1,30 @@
+{
+  "id": "media/webcam-frame",
+  "name": "Webcam frame",
+  "category": "media",
+  "pattern": "webcam-frame",
+  "summary": "A bevelled live-cam window with a ticking timestamp, status light, refresh countdown and two painted cameras.",
+  "tags": ["webcam", "camera", "timestamp", "status", "live", "frame"],
+  "aesthetics": ["web1", "2000s"],
+  "provenance": "common-pattern",
+  "sources": [],
+  "tokens": {
+    "--ik-font": "interface font",
+    "--ik-mono": "timestamp and status font",
+    "--ik-frame-light": "bevel highlight",
+    "--ik-frame-mid": "frame face",
+    "--ik-frame-dark": "bevel shadow",
+    "--ik-head-bg": "title bar background",
+    "--ik-head-text": "title bar text",
+    "--ik-ok": "online light colour",
+    "--ik-warn": "updating light colour",
+    "--ik-stamp": "timestamp colour",
+    "--ik-ink": "body text colour",
+    "--ik-refresh-time": "refresh sweep duration"
+  },
+  "slots": ["camera names", "scene art", "note text", "refresh seconds (data-ik-refresh)"],
+  "js": true,
+  "motion": "css",
+  "a11y": "Real buttons with aria-pressed on the switch, a status region for the countdown, timer pauses when hidden, and animations stop with reduced motion.",
+  "seen_on": []
+}

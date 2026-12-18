@@ -1,0 +1,26 @@
+{
+  "id": "layouts/room-map-navigation",
+  "name": "Room map navigation",
+  "category": "layouts",
+  "pattern": "room-map-navigation",
+  "summary": "An illustrated pixel room whose furniture hotspots are the site navigation, with a caption panel and a plain link list.",
+  "tags": ["room", "map", "hotspots", "navigation", "illustration", "home"],
+  "aesthetics": ["pixel", "handmade"],
+  "provenance": "common-pattern",
+  "sources": [],
+  "tokens": {
+    "--ik-font": "body font",
+    "--ik-bg": "page background",
+    "--ik-ink": "text colour",
+    "--ik-accent": "title and button accent",
+    "--ik-panel": "caption box fill",
+    "--ik-panel-edge": "caption box border",
+    "--ik-spot": "hotspot outline and label colour",
+    "--ik-pulse": "idle hotspot glow speed"
+  },
+  "slots": ["title", "hint line", "hotspot names and blurbs", "SVG room art", "plain link list"],
+  "js": true,
+  "motion": "css",
+  "a11y": "Hotspots are labelled buttons with focus rings, the caption is a live region, a plain link list duplicates the menu, and reduced motion stops the idle glow.",
+  "seen_on": []
+}

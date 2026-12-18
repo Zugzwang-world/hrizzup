@@ -1,0 +1,33 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Text adventure - indie-kit</title>
+<link rel="stylesheet" href="style.css">
+</head>
+<body class="ik-demo">
+<main class="ik-demo__stage">
+<!-- ik:start -->
+<section class="ik-text-adventure" aria-label="Text adventure: The Midnight Arcade">
+  <header class="ik-text-adventure__bar">
+    <span class="ik-text-adventure__dots" aria-hidden="true"><i></i><i></i><i></i></span>
+    <h2 class="ik-text-adventure__title">MIDNIGHT.ARCADE &mdash; a tiny adventure</h2>
+    <button type="button" class="ik-text-adventure__restart">Restart</button>
+  </header>
+  <div class="ik-text-adventure__body">
+    <div class="ik-text-adventure__screen" tabindex="0" aria-label="Story so far" aria-live="polite"></div>
+    <aside class="ik-text-adventure__side">
+      <h3 class="ik-text-adventure__head">Pockets</h3>
+      <ul class="ik-text-adventure__inv"></ul>
+      <h3 class="ik-text-adventure__head">Moves</h3>
+      <p class="ik-text-adventure__moves">Tap a choice or press its number key.</p>
+    </aside>
+  </div>
+  <ol class="ik-text-adventure__choices"></ol>
+</section>
+<!-- ik:end -->
+</main>
+<script src="script.js"></script>
+</body>
+</html>

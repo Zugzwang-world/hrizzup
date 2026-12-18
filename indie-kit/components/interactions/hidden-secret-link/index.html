@@ -1,0 +1,67 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Hidden secret link - indie-kit</title>
+<link rel="stylesheet" href="style.css">
+</head>
+<body class="ik-demo">
+<main class="ik-demo__stage">
+<!-- ik:start -->
+<div class="ik-hidden-secret-link">
+  <header class="ik-hidden-secret-link__head">
+    <div class="ik-hidden-secret-link__headtext">
+      <h1 class="ik-hidden-secret-link__title">The Attic Archive</h1>
+      <p class="ik-hidden-secret-link__sub">notes from a house that keeps everything</p>
+      <nav class="ik-hidden-secret-link__nav" aria-label="Archive sections">
+        <a class="ik-hidden-secret-link__link" href="#" aria-current="page">boxes</a>
+        <a class="ik-hidden-secret-link__link" href="#">floor plan</a>
+        <a class="ik-hidden-secret-link__link" href="#">visiting hours</a>
+        <a class="ik-hidden-secret-link__link" href="#">write to us</a>
+      </nav>
+    </div>
+    <div class="ik-hidden-secret-link__candle" aria-hidden="true"><span class="ik-hidden-secret-link__flame"></span><span class="ik-hidden-secret-link__wax"></span></div>
+    <a class="ik-hidden-secret-link__secret" href="#" aria-label="A tiny spider hanging from a thread. It is a secret link: open it to find the hidden room.">
+      <span class="ik-hidden-secret-link__thread" aria-hidden="true"></span>
+      <svg class="ik-hidden-secret-link__spider" viewBox="0 0 20 20" aria-hidden="true"><g stroke="currentColor" stroke-width="1.2" fill="none" stroke-linecap="round"><path d="M10 9L3 4M10 9L2 9M10 10L3 15M10 11L5 18M10 9l7-5M10 9h8M10 10l7 5M10 11l5 7"/></g><ellipse cx="10" cy="11" rx="3.6" ry="4.4" fill="currentColor"/><circle cx="10" cy="6.6" r="2.4" fill="currentColor"/></svg>
+    </a>
+  </header>
+  <div class="ik-hidden-secret-link__grid">
+    <article class="ik-hidden-secret-link__box">
+      <h2 class="ik-hidden-secret-link__tab">Box 3 &middot; Letters</h2>
+      <p>Forty-one letters, none of them delivered. One begins "Dear whoever has my umbrella" and is, honestly, quite rude about it.</p>
+    </article>
+    <article class="ik-hidden-secret-link__box">
+      <h2 class="ik-hidden-secret-link__tab">Box 7 &middot; Buttons</h2>
+      <p>A thimble, nine brass buttons from a coat nobody remembers, and a key that fits nothing in this house. We have tried everything.</p>
+    </article>
+    <article class="ik-hidden-secret-link__box">
+      <h2 class="ik-hidden-secret-link__tab">Box 12 &middot; In the walls</h2>
+      <p>The house taps twice when you say its name. The archive is open Thursdays, or whenever the candle is lit, whichever is sooner.</p>
+    </article>
+  </div>
+  <blockquote class="ik-hidden-secret-link__quote">&ldquo;Came in for a look, stayed for the biscuits, left a little lighter. The house waved goodbye with a door.&rdquo; <cite>guest book, 1923</cite></blockquote>
+  <footer class="ik-hidden-secret-link__foot">
+    <p class="ik-hidden-secret-link__hint">Something very small is hanging about. It likes the warm side of the candle.</p>
+    <p class="ik-hidden-secret-link__count"><span class="ik-hidden-secret-link__tally">secrets found: 0 of 1</span> <button class="ik-hidden-secret-link__reset" type="button" hidden>hide it again</button></p>
+  </footer>
+  <div class="ik-hidden-secret-link__room" role="dialog" aria-modal="true" aria-labelledby="ik-hsl-room" hidden>
+    <article class="ik-hidden-secret-link__note">
+      <p class="ik-hidden-secret-link__seal" aria-hidden="true">&#10086;</p>
+      <h2 class="ik-hidden-secret-link__room-title" id="ik-hsl-room">The loose floorboard</h2>
+      <p class="ik-hidden-secret-link__room-text">You found the spider, and the spider found you a recipe. Ginger biscuits for ghosts, copied out of the walls:</p>
+      <ol class="ik-hidden-secret-link__steps">
+        <li>Cream 100g butter with 80g dark sugar. Hum something sad.</li>
+        <li>Fold in 200g flour, two spoons of ginger, one of treacle.</li>
+        <li>Cut out ghost shapes. Bake 12 minutes. Leave one on the windowsill.</li>
+      </ol>
+      <button class="ik-hidden-secret-link__close" type="button">close the floorboard</button>
+    </article>
+  </div>
+</div>
+<!-- ik:end -->
+</main>
+<script src="script.js"></script>
+</body>
+</html>

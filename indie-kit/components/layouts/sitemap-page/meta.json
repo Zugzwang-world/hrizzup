@@ -1,0 +1,44 @@
+{
+  "id": "layouts/sitemap-page",
+  "name": "Sitemap page",
+  "category": "layouts",
+  "pattern": "sitemap-page",
+  "summary": "Every page of a personal site listed as a collapsible terminal-style tree with notes and new, wip and old tags.",
+  "tags": [
+    "sitemap",
+    "tree",
+    "index",
+    "pages",
+    "navigation",
+    "layout"
+  ],
+  "aesthetics": [
+    "terminal",
+    "cyber",
+    "handmade"
+  ],
+  "provenance": "common-pattern",
+  "sources": [],
+  "tokens": {
+    "--ik-bg": "page background",
+    "--ik-fg": "main text colour",
+    "--ik-dim": "secondary text colour",
+    "--ik-line": "borders and rules",
+    "--ik-hot": "highlight colour",
+    "--ik-link": "link colour",
+    "--ik-tag-new": "\"new\" tag colour",
+    "--ik-tag-wip": "\"wip\" tag colour",
+    "--ik-tag-old": "\"old\" tag colour",
+    "--ik-font": "main font stack"
+  },
+  "slots": [
+    "intro line",
+    "folders and page names",
+    "notes beside each page",
+    "tag types"
+  ],
+  "js": true,
+  "motion": "css",
+  "a11y": "Folders are buttons with aria-expanded; the tree is a labelled nav of nested lists; the cursor blink stops with reduced motion.",
+  "seen_on": []
+}

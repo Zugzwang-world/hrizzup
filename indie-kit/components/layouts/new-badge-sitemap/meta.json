@@ -1,0 +1,34 @@
+{
+  "id": "layouts/new-badge-sitemap",
+  "name": "New-badge sitemap",
+  "category": "layouts",
+  "pattern": "sitemap-page",
+  "summary": "A graph-paper sitemap of about 22 pages with tiny flipping NEW badges, a second heading for a sister site, and a quick filter.",
+  "tags": ["sitemap", "index", "new-badge", "links", "directory", "filter"],
+  "aesthetics": ["web1", "handmade", "stationery"],
+  "provenance": "observed",
+  "sources": [
+    {
+      "site": "liedown1.neocities.org",
+      "url": "https://liedown1.neocities.org/sitemap",
+      "note": "A plain bulleted list of roughly twenty-two pages, a few with tiny animated 'new' badges, followed by a second heading listing a sister site's pages."
+    }
+  ],
+  "tokens": {
+    "--ik-font": "body font",
+    "--ik-mono": "headings and tool font",
+    "--ik-bg": "page paper colour",
+    "--ik-grid": "graph-paper line colour",
+    "--ik-ink": "text and border colour",
+    "--ik-link": "link colour",
+    "--ik-visited": "visited link colour",
+    "--ik-badge-a": "NEW badge first colour",
+    "--ik-badge-b": "NEW badge second colour",
+    "--ik-sister": "sister-site box colour"
+  },
+  "slots": ["site name", "section headings", "page links", "which pages are new (data-ik-new)", "footer line"],
+  "js": true,
+  "motion": "css",
+  "a11y": "Real lists and links; the filter and only-new checkbox are labelled inputs; badges swap colour slowly (about once a second) and stop under reduced motion.",
+  "seen_on": []
+}

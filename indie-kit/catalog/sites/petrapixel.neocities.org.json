@@ -1,14 +1,119 @@
 {
-  "site": "petrapixel.neocities.org",
-  "url": "https://petrapixel.neocities.org/",
-  "title": "",
-  "fetched": [],
-  "summary": "Not read: the shared WebFetch budget (100 per hour) was exhausted before this site's fetch, which was rejected with HTTP 403 and not retried.",
-  "aesthetics": [],
-  "palette": [],
-  "fonts": [],
-  "layout": "",
-  "elements": [],
-  "third_party": [],
-  "notable": ""
+ "site": "petrapixel.neocities.org",
+ "url": "https://petrapixel.neocities.org",
+ "title": "PetraPixel",
+ "fetched": [
+  "https://petrapixel.neocities.org/"
+ ],
+ "summary": "A huge webmaster resource and personal hub with every classic widget. Cute pixel style with serious accessibility toggles.",
+ "aesthetics": [
+  "pixel",
+  "cute",
+  "web-resource"
+ ],
+ "palette": [],
+ "fonts": [],
+ "layout": "Single centred column of sections split by GIF dividers; collapsible grouped nav at top repeated near the bottom.",
+ "elements": [
+  {
+   "pattern": "site-settings-panel",
+   "category": "widgets",
+   "where": "https://petrapixel.neocities.org/",
+   "desc": "Four small GIF toggles at the top for dark mode, font, reduced motion and sounds, plus skip-to-content link.",
+   "standout": true
+  },
+  {
+   "pattern": "sitemap-tree-collapsible",
+   "category": "navigation",
+   "where": "https://petrapixel.neocities.org/",
+   "desc": "Collapsible nav groups (Website, Lists, Creations, Fun Stuff, Coding) with pixel icon links and new badges.",
+   "standout": true
+  },
+  {
+   "pattern": "guestbook-classic",
+   "category": "social",
+   "where": "https://petrapixel.neocities.org/",
+   "desc": "Guestbook iframe from a hosted service.",
+   "standout": false
+  },
+  {
+   "pattern": "webring-nav-bar",
+   "category": "social",
+   "where": "https://petrapixel.neocities.org/",
+   "desc": "Prev, random, next webring.",
+   "standout": false
+  },
+  {
+   "pattern": "cliques-fanlistings",
+   "category": "social",
+   "where": "https://petrapixel.neocities.org/",
+   "desc": "Grids of clique and fanlisting buttons.",
+   "standout": false
+  },
+  {
+   "pattern": "neighbours-affiliates-list",
+   "category": "social",
+   "where": "https://petrapixel.neocities.org/",
+   "desc": "Supporter and neighbour button grids with hover previews.",
+   "standout": false
+  },
+  {
+   "pattern": "blinkies-150x20-set",
+   "category": "decorations",
+   "where": "https://petrapixel.neocities.org/",
+   "desc": "Wall of blinkies and 88x31 buttons.",
+   "standout": false
+  },
+  {
+   "pattern": "virtual-pet",
+   "category": "toys",
+   "where": "https://petrapixel.neocities.org/",
+   "desc": "Tamagotchi-style pet widget.",
+   "standout": false
+  },
+  {
+   "pattern": "now-playing-card",
+   "category": "audio",
+   "where": "https://petrapixel.neocities.org/",
+   "desc": "Last.fm listening-to entry with animated equaliser GIF.",
+   "standout": false
+  },
+  {
+   "pattern": "changelog-update-log",
+   "category": "content",
+   "where": "https://petrapixel.neocities.org/",
+   "desc": "Dated changelog above the blinkie area.",
+   "standout": false
+  },
+  {
+   "pattern": "hit-counter-led",
+   "category": "social",
+   "where": "https://petrapixel.neocities.org/",
+   "desc": "Visitor counter image buttons.",
+   "standout": false
+  },
+  {
+   "pattern": "tip-jar-support",
+   "category": "social",
+   "where": "https://petrapixel.neocities.org/",
+   "desc": "Ko-fi tip jar and follow buttons with Kirby sprite.",
+   "standout": false
+  },
+  {
+   "pattern": "clap-highfive-counter",
+   "category": "social",
+   "where": "https://petrapixel.neocities.org/",
+   "desc": "Clap button widget.",
+   "standout": false
+  }
+ ],
+ "third_party": [
+  "smartgb guestbook",
+  "Last.fm",
+  "timeanddate clock",
+  "Ko-fi",
+  "fc2 clap",
+  "catbox mp3 hosting"
+ ],
+ "notable": "Accessibility settings row (dark mode, font, reduced motion, sounds) as pixel toggles; collapsible grouped nav."
 }

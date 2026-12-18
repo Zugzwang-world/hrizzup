@@ -1,0 +1,27 @@
+{
+  "id": "navigation/sidebar-link-boxes",
+  "name": "Sidebar link boxes",
+  "category": "navigation",
+  "pattern": "sidebar-link-boxes",
+  "summary": "A stack of titled, colour-coded boxes each holding a short list of links, for a personal-site sidebar.",
+  "tags": ["sidebar", "links", "boxes", "navigation", "list"],
+  "aesthetics": ["kawaii", "handmade", "web1"],
+  "provenance": "common-pattern",
+  "sources": [],
+  "tokens": {
+    "--ik-font": "font",
+    "--ik-box-bg": "box fill",
+    "--ik-box-border": "box border and shadow colour",
+    "--ik-title-bg": "title bar colour",
+    "--ik-title-text": "title text colour",
+    "--ik-link": "link text colour",
+    "--ik-link-hover-bg": "link hover and current fill",
+    "--ik-bullet": "bullet character",
+    "--ik-width": "sidebar width"
+  },
+  "slots": ["box titles", "link labels", "link hrefs"],
+  "js": false,
+  "motion": "none",
+  "a11y": "Each box is a labelled nav landmark with a real list of links, aria-current marks the current page, and focus is visible.",
+  "seen_on": []
+}

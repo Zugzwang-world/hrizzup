@@ -1,0 +1,28 @@
+{
+  "id": "widgets/text-size-panel",
+  "name": "Text size panel",
+  "category": "widgets",
+  "pattern": "text-size-panel",
+  "summary": "A reading-comfort toolbar with six text sizes, paper/high-contrast/night modes, roomy lines and a plain-font switch, remembered locally.",
+  "tags": ["accessibility", "text size", "contrast", "reading", "controls", "preferences"],
+  "aesthetics": ["zine", "stationery", "minimal"],
+  "provenance": "common-pattern",
+  "sources": [],
+  "tokens": {
+    "--ik-paper": "page background",
+    "--ik-ink": "text colour",
+    "--ik-rule": "borders and rules",
+    "--ik-panel": "toolbar background",
+    "--ik-btn": "button face",
+    "--ik-accent": "byline and focus colour",
+    "--ik-serif": "serif font stack",
+    "--ik-sans": "sans font stack",
+    "--ik-size": "article text size",
+    "--ik-leading": "article line height"
+  },
+  "slots": ["article content", "starting settings (data-ik-size, data-ik-contrast, data-ik-spacing, data-ik-face)"],
+  "js": true,
+  "motion": "none",
+  "a11y": "Real buttons with labels and aria-pressed, polite status line, a true high-contrast mode, text scales to 28px without breaking layout; no animation.",
+  "seen_on": []
+}

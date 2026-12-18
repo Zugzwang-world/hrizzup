@@ -1,0 +1,28 @@
+{
+  "id": "interactions/magnifier-lens",
+  "name": "Magnifier lens",
+  "category": "interactions",
+  "pattern": "magnifier-lens",
+  "summary": "A brass magnifying glass follows the pointer over a treasure map and reveals fine print hidden in the picture.",
+  "tags": ["magnifier", "zoom", "lens", "map", "hover", "reveal"],
+  "aesthetics": ["handmade", "stationery"],
+  "provenance": "common-pattern",
+  "sources": [],
+  "tokens": {
+    "--ik-font": "map lettering font",
+    "--ik-paper": "paper colour",
+    "--ik-ink": "ink colour",
+    "--ik-sea": "sea colour",
+    "--ik-land": "island colour",
+    "--ik-trail": "trail and secret-text colour",
+    "--ik-rim": "brass rim",
+    "--ik-rim-dark": "brass shadow and frame lines",
+    "--ik-handle": "wooden handle",
+    "--ik-glass-glare": "highlight on the lens"
+  },
+  "slots": ["hint text", "scene artwork", "secret text", "zoom (data-ik-zoom)", "glass size (data-ik-size)"],
+  "js": true,
+  "motion": "none",
+  "a11y": "Focus the frame and use arrow keys to move the glass and plus or minus to zoom; the hidden text is also given to screen readers as plain text.",
+  "seen_on": []
+}

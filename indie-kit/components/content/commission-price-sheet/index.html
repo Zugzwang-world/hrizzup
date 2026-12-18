@@ -1,0 +1,43 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Commission price sheet - indie-kit</title>
+<link rel="stylesheet" href="style.css">
+</head>
+<body class="ik-demo">
+<main class="ik-demo__stage">
+<!-- ik:start -->
+<section class="ik-commission-price-sheet" data-ik-slots="5" data-ik-taken="3" aria-labelledby="ik-commission-price-sheet-title">
+  <header class="ik-commission-price-sheet__head">
+    <h1 class="ik-commission-price-sheet__title" id="ik-commission-price-sheet-title">Pia's Pencil Shop &mdash; Commissions</h1>
+    <p class="ik-commission-price-sheet__status"><span class="ik-commission-price-sheet__lamp" aria-hidden="true"></span><strong class="ik-commission-price-sheet__open">OPEN</strong> <span class="ik-commission-price-sheet__slots-text"></span></p>
+  </header>
+  <div class="ik-commission-price-sheet__slots" aria-hidden="true"></div>
+  <form class="ik-commission-price-sheet__form" onsubmit="return false">
+    <fieldset class="ik-commission-price-sheet__tiers">
+      <legend>1. Pick a style</legend>
+      <label class="ik-commission-price-sheet__tier"><input type="radio" name="ik-commission-price-sheet-style" value="12" checked><span class="ik-commission-price-sheet__card"><b>Doodle</b><i>$12</i><small>Pencil sketch, one character, simple shading.</small></span></label>
+      <label class="ik-commission-price-sheet__tier"><input type="radio" name="ik-commission-price-sheet-style" value="30"><span class="ik-commission-price-sheet__card"><b>Flat colour</b><i>$30</i><small>Clean lines and flat colours, plain backdrop.</small></span></label>
+      <label class="ik-commission-price-sheet__tier"><input type="radio" name="ik-commission-price-sheet-style" value="55"><span class="ik-commission-price-sheet__card"><b>Full scene</b><i>$55</i><small>Fully painted, a tiny background, glitter pass.</small></span></label>
+    </fieldset>
+    <fieldset class="ik-commission-price-sheet__extras">
+      <legend>2. Extras</legend>
+      <label><input type="checkbox" value="8"> Extra character <em>+$8</em></label>
+      <label><input type="checkbox" value="5"> Simple background <em>+$5</em></label>
+      <label><input type="checkbox" value="10"> Rush (3 days) <em>+$10</em></label>
+      <label><input type="checkbox" value="6"> Animated blinkie <em>+$6</em></label>
+    </fieldset>
+    <div class="ik-commission-price-sheet__total">
+      <p>Estimated total <output class="ik-commission-price-sheet__sum">$12</output></p>
+      <p class="ik-commission-price-sheet__fine">Payment after sketch approval. No NFTs, no logos for companies, no hateful stuff. I draw dogs gladly.</p>
+    </div>
+  </form>
+  <button type="button" class="ik-commission-price-sheet__toggle">I'm done for now: close the queue</button>
+</section>
+<!-- ik:end -->
+</main>
+<script src="script.js"></script>
+</body>
+</html>

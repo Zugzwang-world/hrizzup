@@ -1,14 +1,57 @@
 {
-  "site": "y2kid.xyz",
-  "url": "https://y2kid.xyz",
-  "title": "",
-  "fetched": [],
-  "summary": "Not read: the shared WebFetch budget (100 per hour) was exhausted before this site could be fetched.",
-  "aesthetics": [],
-  "palette": [],
-  "fonts": [],
-  "layout": "",
-  "elements": [],
-  "third_party": [],
-  "notable": ""
+ "site": "y2kid.xyz",
+ "url": "https://y2kid.xyz",
+ "title": "Y2KID",
+ "fetched": [
+  "https://y2kid.xyz/"
+ ],
+ "summary": "A splash page with an animated click-here GIF button and a huge wall of stamps.",
+ "aesthetics": [
+  "y2k",
+  "maximalist"
+ ],
+ "palette": [],
+ "fonts": [],
+ "layout": "Splash stack: title, GIF enter button, angel GIFs, GIF link row, text block, dense badge wall.",
+ "elements": [
+  {
+   "pattern": "splash-enter-page",
+   "category": "layouts",
+   "where": "https://y2kid.xyz/",
+   "desc": "Animated 'click here' GIF button as the only way to the home page.",
+   "standout": true
+  },
+  {
+   "pattern": "stamps-99x56-set",
+   "category": "decorations",
+   "where": "https://y2kid.xyz/",
+   "desc": "About sixty small stamp and badge images in a dense grid.",
+   "standout": true
+  },
+  {
+   "pattern": "icon-button-nav",
+   "category": "navigation",
+   "where": "https://y2kid.xyz/",
+   "desc": "Three GIF buttons: welcome, site index and name.",
+   "standout": false
+  },
+  {
+   "pattern": "contact-links-card",
+   "category": "social",
+   "where": "https://y2kid.xyz/",
+   "desc": "Linktree link and plain-text email in info block.",
+   "standout": false
+  },
+  {
+   "pattern": "sparkle-glitter-text",
+   "category": "text-effects",
+   "where": "https://y2kid.xyz/",
+   "desc": "Two mirrored angel GIFs flanking the intro.",
+   "standout": false
+  }
+ ],
+ "third_party": [
+  "Linktree"
+ ],
+ "notable": "Stamp wall as landing-page identity."
 }

@@ -1,0 +1,28 @@
+{
+  "id": "media/video-embed-facade",
+  "name": "Video embed facade",
+  "category": "media",
+  "pattern": "video-embed-facade",
+  "summary": "A poster with a play button that loads a small video player only after you click it.",
+  "tags": ["video", "embed", "facade", "player", "lazy"],
+  "aesthetics": ["handmade", "minimal"],
+  "provenance": "common-pattern",
+  "sources": [],
+  "tokens": {
+    "--ik-font": "font",
+    "--ik-frame": "screen background",
+    "--ik-frame-edge": "screen border colour",
+    "--ik-accent": "play button colour",
+    "--ik-accent-text": "play glyph and border colour",
+    "--ik-bar-bg": "translucent bars over the picture",
+    "--ik-text": "main text colour",
+    "--ik-muted": "secondary text colour",
+    "--ik-ratio": "aspect ratio of the screen",
+    "--ik-load-time": "spinner rotation time"
+  },
+  "slots": ["poster SVG", "title (data-ik-title)", "length (data-ik-length)", "caption"],
+  "js": true,
+  "motion": "css",
+  "a11y": "Real buttons with labels and visible focus; focus moves to the player; with reduced motion the load delay and scene animation are removed.",
+  "seen_on": []
+}

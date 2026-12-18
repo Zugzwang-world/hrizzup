@@ -1,0 +1,99 @@
+/* Demo backdrop: dim gallery wall with a picture-rail line. */
+.ik-demo { margin: 0; }
+.ik-demo__stage {
+  min-height: 100vh;
+  box-sizing: border-box;
+  padding: 20px;
+  display: grid;
+  place-items: center;
+  background-color: #3b2d3a;
+  background-image: repeating-linear-gradient(90deg, rgba(255, 255, 255, 0.04) 0 2px, transparent 2px 14px), linear-gradient(transparent 0 40px, rgba(0, 0, 0, 0.35) 40px 44px, transparent 44px);
+}
+
+.ik-shared-overlay-thumb-frames {
+  /* The three shared frames. Each is ONE value, reused by every thumbnail that wants it. */
+  --ik-overlay-gilt:
+    radial-gradient(circle at 50% 50%, #fff3b0 0 2px, #8a5f08 3px 6px, transparent 7px) 0 0 / 16px 16px no-repeat,
+    radial-gradient(circle at 50% 50%, #fff3b0 0 2px, #8a5f08 3px 6px, transparent 7px) 100% 0 / 16px 16px no-repeat,
+    radial-gradient(circle at 50% 50%, #fff3b0 0 2px, #8a5f08 3px 6px, transparent 7px) 0 100% / 16px 16px no-repeat,
+    radial-gradient(circle at 50% 50%, #fff3b0 0 2px, #8a5f08 3px 6px, transparent 7px) 100% 100% / 16px 16px no-repeat,
+    linear-gradient(#fff3b0, #fff3b0) 7px 7px / calc(100% - 14px) 2px no-repeat,
+    linear-gradient(#fff3b0, #fff3b0) 7px calc(100% - 7px) / calc(100% - 14px) 2px no-repeat,
+    linear-gradient(#fff3b0, #fff3b0) 7px 7px / 2px calc(100% - 14px) no-repeat,
+    linear-gradient(#fff3b0, #fff3b0) calc(100% - 7px) 7px / 2px calc(100% - 14px) no-repeat,
+    linear-gradient(#c99a2e, #c99a2e) 0 0 / 100% 7px no-repeat,
+    linear-gradient(#c99a2e, #c99a2e) 0 100% / 100% 7px no-repeat,
+    linear-gradient(#b8860b, #b8860b) 0 0 / 7px 100% no-repeat,
+    linear-gradient(#b8860b, #b8860b) 100% 0 / 7px 100% no-repeat;
+  --ik-overlay-stamp:
+    radial-gradient(circle, #3a2f25 0 1.6px, transparent 2.2px) 0 0 / 10px 9px repeat-x,
+    radial-gradient(circle, #3a2f25 0 1.6px, transparent 2.2px) 0 100% / 10px 9px repeat-x,
+    radial-gradient(circle, #3a2f25 0 1.6px, transparent 2.2px) 0 0 / 9px 10px repeat-y,
+    radial-gradient(circle, #3a2f25 0 1.6px, transparent 2.2px) 100% 0 / 9px 10px repeat-y,
+    linear-gradient(#f4ead0, #f4ead0) 0 0 / 100% 9px no-repeat,
+    linear-gradient(#f4ead0, #f4ead0) 0 100% / 100% 9px no-repeat,
+    linear-gradient(#f4ead0, #f4ead0) 0 0 / 9px 100% no-repeat,
+    linear-gradient(#f4ead0, #f4ead0) 100% 0 / 9px 100% no-repeat;
+  --ik-overlay-film:
+    linear-gradient(90deg, #f2f2f2 0 6px, transparent 6px) 3px 3px / 12px 7px repeat-x,
+    linear-gradient(90deg, #f2f2f2 0 6px, transparent 6px) 3px calc(100% - 3px) / 12px 7px repeat-x,
+    linear-gradient(#111, #111) 0 0 / 100% 13px no-repeat,
+    linear-gradient(#111, #111) 0 100% / 100% 13px no-repeat,
+    linear-gradient(#111, #111) 0 0 / 4px 100% no-repeat,
+    linear-gradient(#111, #111) 100% 0 / 4px 100% no-repeat;
+  --ik-panel: #241a26;
+  --ik-ink: #f7ecf3;
+  --ik-accent: #f0c36b;
+  --ik-focus: #7ef6ff;
+  --ik-ov-row1: var(--ik-overlay-gilt);
+  --ik-ov-row2: var(--ik-overlay-stamp);
+  --ik-ov-row3: var(--ik-overlay-film);
+  --ik-font: Georgia, serif;
+  box-sizing: border-box;
+  width: min(100%, 860px);
+  padding: 14px 18px 12px;
+  color: var(--ik-ink);
+  background: var(--ik-panel);
+  font-family: var(--ik-font);
+  border: 3px solid var(--ik-accent);
+  box-shadow: 6px 6px 0 rgba(0, 0, 0, 0.5);
+}
+.ik-shared-overlay-thumb-frames[data-ik-style="gilt"] { --ik-ov-row1: var(--ik-overlay-gilt); --ik-ov-row2: var(--ik-overlay-gilt); --ik-ov-row3: var(--ik-overlay-gilt); }
+.ik-shared-overlay-thumb-frames[data-ik-style="stamp"] { --ik-ov-row1: var(--ik-overlay-stamp); --ik-ov-row2: var(--ik-overlay-stamp); --ik-ov-row3: var(--ik-overlay-stamp); }
+.ik-shared-overlay-thumb-frames[data-ik-style="film"] { --ik-ov-row1: var(--ik-overlay-film); --ik-ov-row2: var(--ik-overlay-film); --ik-ov-row3: var(--ik-overlay-film); }
+.ik-shared-overlay-thumb-frames__head { display: flex; flex-wrap: wrap; align-items: end; justify-content: space-between; gap: 8px 14px; margin-bottom: 12px; }
+.ik-shared-overlay-thumb-frames__title { margin: 0; font: italic bold clamp(20px, 5vw, 28px) var(--ik-font); color: var(--ik-accent); }
+.ik-shared-overlay-thumb-frames__opts { display: flex; flex-wrap: wrap; gap: 4px 12px; margin: 0; padding: 4px 10px 6px; font-size: 13px; border: 1px solid var(--ik-accent); }
+.ik-shared-overlay-thumb-frames__opts legend { padding: 0 4px; font-size: 12px; text-transform: uppercase; letter-spacing: 0.1em; }
+.ik-shared-overlay-thumb-frames__opt { display: flex; align-items: center; gap: 4px; cursor: pointer; }
+.ik-shared-overlay-thumb-frames__opt input:focus-visible { outline: 3px solid var(--ik-focus); outline-offset: 2px; }
+.ik-shared-overlay-thumb-frames__grid { list-style: none; margin: 0; padding: 0; display: grid; grid-template-columns: repeat(4, 1fr); gap: 18px 16px; }
+.ik-shared-overlay-thumb-frames__item { --ik-ov: var(--ik-ov-row1); }
+.ik-shared-overlay-thumb-frames__item--row2 { --ik-ov: var(--ik-ov-row2); }
+.ik-shared-overlay-thumb-frames__item--row3 { --ik-ov: var(--ik-ov-row3); }
+.ik-shared-overlay-thumb-frames__btn { position: relative; display: block; width: 100%; aspect-ratio: 4 / 3; padding: 0; border: 0; background: #000; cursor: pointer; overflow: hidden; transition: transform 0.2s; }
+.ik-shared-overlay-thumb-frames__btn:hover { transform: scale(1.04) rotate(-0.6deg); }
+.ik-shared-overlay-thumb-frames__btn:focus-visible { outline: 3px solid var(--ik-focus); outline-offset: 3px; }
+.ik-shared-overlay-thumb-frames__btn[aria-pressed="true"] { transform: scale(1.06); filter: drop-shadow(0 0 6px var(--ik-accent)); }
+.ik-shared-overlay-thumb-frames__btn::after { content: ""; position: absolute; inset: 0; background: var(--ik-ov); pointer-events: none; }
+.ik-shared-overlay-thumb-frames__pic { position: absolute; inset: 0; display: block; }
+.ik-shared-overlay-thumb-frames__plate { position: absolute; right: 14px; bottom: 15px; z-index: 1; padding: 0 4px; font: bold 11px "Courier New", Courier, monospace; color: #1b1220; background: rgba(255, 255, 255, 0.85); }
+.ik-shared-overlay-thumb-frames__cap { margin: 12px 0 0; font-style: italic; font-size: 14px; min-height: 1.3em; }
+.ik-shared-overlay-thumb-frames__pic--sunset { background: radial-gradient(circle at 50% 78%, #fff2a8 0 14%, transparent 15%), linear-gradient(#5b2a86, #e8556d 60%, #ffb36b); }
+.ik-shared-overlay-thumb-frames__pic--forest { background: repeating-linear-gradient(80deg, transparent 0 16px, #0e3b25 16px 24px), linear-gradient(#a5d8b0, #2f7a4a); }
+.ik-shared-overlay-thumb-frames__pic--sea { background: repeating-linear-gradient(0deg, #1f6f9f 0 8px, #2a86bb 8px 16px), #1f6f9f; }
+.ik-shared-overlay-thumb-frames__pic--snow { background: radial-gradient(#fff 2px, transparent 2.5px) 0 0 / 22px 22px, linear-gradient(#8ea8c8, #dfe9f5); }
+.ik-shared-overlay-thumb-frames__pic--city { background: linear-gradient(90deg, #232a46 0 12%, #34406a 12% 30%, #232a46 30% 44%, #3d4a7a 44% 70%, #232a46 70% 100%) 0 100% / 100% 60% no-repeat, linear-gradient(#f29a6b, #4d3a6e); }
+.ik-shared-overlay-thumb-frames__pic--space { background: radial-gradient(circle at 70% 35%, #e98a5b 0 16%, transparent 17%), radial-gradient(circle at 25% 70%, #7bd0c6 0 8%, transparent 9%), radial-gradient(#fff 1px, transparent 1.5px) 0 0 / 19px 17px, #0b0a20; }
+.ik-shared-overlay-thumb-frames__pic--flowers { background: radial-gradient(circle, #ffd23f 0 3px, #ff5fa2 4px 8px, transparent 9px) 0 0 / 28px 28px, #5fa05a; }
+.ik-shared-overlay-thumb-frames__pic--cave { background: radial-gradient(ellipse at 50% 100%, #ffcb6b 0 12%, transparent 13%), radial-gradient(ellipse at 50% 55%, #2a1f30 0 35%, #4f4058 36% 100%); }
+.ik-shared-overlay-thumb-frames__pic--lake { background: radial-gradient(circle at 70% 25%, #fdfbe8 0 8%, transparent 9%) , linear-gradient(#162a5c 0 55%, #0c1838 55%); }
+.ik-shared-overlay-thumb-frames__pic--desert { background: radial-gradient(ellipse at 20% 100%, #d9824c 0 40%, transparent 41%), radial-gradient(ellipse at 85% 100%, #c9703b 0 45%, transparent 46%), linear-gradient(#ffd9a0, #f4a261); }
+.ik-shared-overlay-thumb-frames__pic--field { background: repeating-linear-gradient(100deg, #e0b84a 0 4px, #c99a2e 4px 8px), #e0b84a; }
+.ik-shared-overlay-thumb-frames__pic--candy { background: repeating-conic-gradient(#ff7eb6 0 25%, #fff 0 50%) 0 0 / 24px 24px; }
+@media (prefers-reduced-motion: reduce) {
+  .ik-shared-overlay-thumb-frames__btn { transition: none; }
+}
+@media (max-width: 520px) {
+  .ik-shared-overlay-thumb-frames__grid { grid-template-columns: repeat(2, 1fr); }
+}

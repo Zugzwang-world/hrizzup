@@ -1,0 +1,121 @@
+.ik-demo { margin: 0; }
+.ik-demo__stage {
+  min-height: 100vh;
+  box-sizing: border-box;
+  background-color: #3d5a63;
+  background-image:
+    repeating-linear-gradient(45deg, rgba(255,255,255,.04) 0 12px, transparent 12px 24px);
+}
+
+.ik-letter-envelope-page {
+  --ik-font: "Trebuchet MS", sans-serif;
+  --ik-hand: "Comic Sans MS", "Comic Neue", "Chalkboard SE", cursive;
+  --ik-desk: #3d5a63;
+  --ik-envelope: #e9d9b4;
+  --ik-envelope-shade: #cdb98a;
+  --ik-edge-a: #c2413a;
+  --ik-edge-b: #2f5f9e;
+  --ik-paper: #fffdf4;
+  --ik-line: #bcd2e6;
+  --ik-ink: #23324d;
+  --ik-wax: #a8272d;
+  --ik-speed: .9s;
+  min-height: 600px;
+  box-sizing: border-box;
+  padding: 16px 3% 0;
+  display: flex; flex-direction: column;
+  font-family: var(--ik-font);
+  color: var(--ik-ink);
+  max-width: 100%;
+}
+.ik-letter-envelope-page__envelope {
+  position: relative; z-index: 2;
+  height: 150px; margin: 0 auto; width: min(100%, 640px);
+  background: var(--ik-envelope);
+  border: 3px solid transparent;
+  border-image: repeating-linear-gradient(135deg, var(--ik-edge-a) 0 12px, #fff 12px 20px, var(--ik-edge-b) 20px 32px, #fff 32px 40px) 3;
+  box-sizing: border-box;
+  box-shadow: 0 6px 0 rgba(0,0,0,.25);
+}
+.ik-letter-envelope-page__back { position: absolute; inset: 0; background: linear-gradient(to bottom, var(--ik-envelope-shade), var(--ik-envelope) 50%); }
+.ik-letter-envelope-page__flap {
+  position: absolute; top: 0; left: 0; right: 0; height: 56%;
+  background: var(--ik-envelope-shade);
+  clip-path: polygon(0 0, 100% 0, 50% 100%);
+  transform-origin: top center;
+  transition: transform var(--ik-speed) ease, opacity var(--ik-speed) ease;
+  z-index: 3;
+}
+.ik-letter-envelope-page[data-ik-open="true"] .ik-letter-envelope-page__flap { transform: scaleY(-1); opacity: .55; z-index: 0; }
+.ik-letter-envelope-page__address { position: absolute; left: 6%; bottom: 10px; font-family: var(--ik-hand); font-size: clamp(11px, 2.4vw, 15px); line-height: 1.35; z-index: 1; }
+.ik-letter-envelope-page__address p { margin: 0 0 4px; }
+.ik-letter-envelope-page__stamp {
+  position: absolute; top: 8px; right: 8px; width: 46px; height: 56px; z-index: 4;
+  display: flex; flex-direction: column; align-items: center; justify-content: center;
+  background: #f4efe0; color: #7a2a1d; font-weight: 700; font-size: 12px;
+  outline: 3px dotted #f4efe0; outline-offset: 0; border: 2px solid #7a2a1d; box-sizing: border-box;
+}
+.ik-letter-envelope-page__stamp span { font-size: 22px; }
+.ik-letter-envelope-page__postmark {
+  position: absolute; top: 14px; right: 62px; z-index: 4; padding: 4px 6px;
+  font-size: 8px; line-height: 1.2; text-align: center; letter-spacing: .08em; color: #3a3a56;
+  border: 2px solid #3a3a56; border-radius: 50%; transform: rotate(-12deg); opacity: .8;
+}
+.ik-letter-envelope-page__seal {
+  all: unset; position: absolute; z-index: 5; top: 22%; left: 50%; margin-left: -50px; width: 100px; box-sizing: border-box;
+  display: flex; flex-direction: column; align-items: center; gap: 3px;
+  cursor: pointer; text-align: center;
+}
+.ik-letter-envelope-page__seal-wax {
+  display: grid; place-items: center; width: 44px; height: 44px; border-radius: 50%;
+  background: radial-gradient(circle at 35% 30%, #d6454c, var(--ik-wax) 60%);
+  color: #f6d0cf; font-family: Georgia, serif; font-weight: 700; font-size: 22px;
+  box-shadow: 0 3px 0 #5a1316, inset 0 0 0 3px rgba(0,0,0,.15);
+  transition: transform .2s;
+}
+.ik-letter-envelope-page__seal:hover .ik-letter-envelope-page__seal-wax { transform: scale(1.08) rotate(-6deg); }
+.ik-letter-envelope-page__seal:focus-visible .ik-letter-envelope-page__seal-wax { outline: 3px solid #1f2a44; outline-offset: 3px; }
+.ik-letter-envelope-page__seal-text { padding: 1px 6px; font-size: 12px; font-weight: 700; background: var(--ik-paper); border: 1px solid #8a7a52; color: var(--ik-ink); }
+.ik-letter-envelope-page[data-ik-open="true"] .ik-letter-envelope-page__seal { opacity: 0; pointer-events: none; }
+
+.ik-letter-envelope-page__reveal {
+  display: grid; grid-template-rows: 0fr;
+  width: min(100%, 600px); margin: 0 auto;
+  transition: grid-template-rows var(--ik-speed) ease .25s;
+  position: relative; z-index: 1;
+}
+.ik-letter-envelope-page[data-ik-open="true"] .ik-letter-envelope-page__reveal { grid-template-rows: 1fr; }
+.ik-letter-envelope-page__letter {
+  overflow: hidden; min-height: 0; box-sizing: border-box;
+  background: var(--ik-paper);
+  background-image: repeating-linear-gradient(to bottom, transparent 0 25px, var(--ik-line) 25px 26px);
+  border-left: 2px solid transparent;
+  padding: 0 7% 0 12%;
+  box-shadow: inset 28px 0 0 -26px #e2a6a4;
+  visibility: hidden;
+  font-family: var(--ik-hand);
+  font-size: 15px; line-height: 26px;
+}
+.ik-letter-envelope-page[data-ik-open="true"] .ik-letter-envelope-page__letter { visibility: visible; padding-bottom: 14px; }
+.ik-letter-envelope-page__letter p { margin: 0; }
+.ik-letter-envelope-page__date { text-align: right; font-size: 13px; padding-top: 10px; }
+.ik-letter-envelope-page__greeting { margin: 0; font-size: 22px; line-height: 26px; font-weight: 700; }
+.ik-letter-envelope-page__sign span { font-size: 20px; font-style: italic; }
+.ik-letter-envelope-page__ps { margin-top: 4px; }
+.ik-letter-envelope-page__ps ul { list-style: none; margin: 0; padding: 0; display: flex; flex-wrap: wrap; gap: 0 14px; }
+.ik-letter-envelope-page__ps a { color: #1c4b8a; }
+.ik-letter-envelope-page__ps a[aria-current] { color: var(--ik-wax); font-weight: 700; text-decoration: none; }
+.ik-letter-envelope-page__ps a:focus-visible { outline: 2px solid #1f2a44; outline-offset: 2px; }
+.ik-letter-envelope-page__footer { margin-top: auto; padding: 12px 0; text-align: center; font-size: 12px; color: #e9efe8; }
+.ik-letter-envelope-page__footer p { margin: 0; }
+.ik-letter-envelope-page__footer a { color: #ffe9a8; }
+
+@media (prefers-reduced-motion: reduce) {
+  .ik-letter-envelope-page__flap,
+  .ik-letter-envelope-page__reveal,
+  .ik-letter-envelope-page__seal-wax { transition: none; }
+}
+@media (max-width: 420px) {
+  .ik-letter-envelope-page__postmark { display: none; }
+  .ik-letter-envelope-page__letter { font-size: 14px; }
+}

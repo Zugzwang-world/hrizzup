@@ -1,0 +1,31 @@
+{
+  "id": "content/tier-list",
+  "name": "Tier list",
+  "category": "content",
+  "pattern": "tier-list",
+  "summary": "Rank-your-favourites board with coloured S to D rows and a tray of tiles you pick up, drag or arrow-key into place.",
+  "tags": ["tier", "ranking", "list", "favourites", "drag", "opinions"],
+  "aesthetics": ["2000s", "arcade", "handmade"],
+  "provenance": "common-pattern",
+  "sources": [],
+  "tokens": {
+    "--ik-font": "body font",
+    "--ik-heading-font": "title and tier-letter font",
+    "--ik-bg": "board background",
+    "--ik-panel": "row background",
+    "--ik-text": "main text colour",
+    "--ik-muted": "secondary text colour",
+    "--ik-accent": "title, selection and button colour",
+    "--ik-tier-s": "S tier label colour",
+    "--ik-tier-a": "A tier label colour",
+    "--ik-tier-b": "B tier label colour",
+    "--ik-tier-c": "C tier label colour",
+    "--ik-tier-d": "D tier label colour",
+    "--ik-tile": "item tile colour"
+  },
+  "slots": ["title", "byline", "tier letters", "item emoji and names"],
+  "js": true,
+  "motion": "css",
+  "a11y": "Tiles are buttons: Enter picks one up, tier labels are buttons, arrow keys move a focused tile, and a polite status line announces moves; reduced motion removes the lift.",
+  "seen_on": []
+}

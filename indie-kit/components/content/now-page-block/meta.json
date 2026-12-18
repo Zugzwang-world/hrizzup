@@ -1,0 +1,31 @@
+{
+  "id": "content/now-page-block",
+  "name": "Now page block",
+  "category": "content",
+  "pattern": "now-page-block",
+  "summary": "A pinboard of sticky notes saying what you are reading, making, listening to and learning right now, with a freshness stamp.",
+  "tags": ["now", "status", "about", "update", "sticky-notes", "life"],
+  "aesthetics": ["handmade", "stationery", "zine"],
+  "provenance": "common-pattern",
+  "sources": [],
+  "tokens": {
+    "--ik-font": "body font",
+    "--ik-hand": "note handwriting font",
+    "--ik-board": "board colour",
+    "--ik-text": "text colour",
+    "--ik-title": "title and label colour",
+    "--ik-pin": "drawing pin colour",
+    "--ik-border": "outline colour",
+    "--ik-yellow": "yellow note",
+    "--ik-pink": "pink note",
+    "--ik-blue": "blue note",
+    "--ik-green": "green note",
+    "--ik-lilac": "lilac note",
+    "--ik-peach": "peach note"
+  },
+  "slots": ["title", "intro name", "updated date (data-ik-updated)", "note labels and text", "footer"],
+  "js": true,
+  "motion": "css",
+  "a11y": "Notes are a plain list with headings; the date is a time element; the 'days ago' text is added as plain text; hover tilt is removed for reduced motion.",
+  "seen_on": []
+}

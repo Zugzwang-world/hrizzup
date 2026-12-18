@@ -1,0 +1,81 @@
+/* Demo backdrop: green baize with a pickle-green dotted weave. */
+.ik-demo { margin: 0; }
+.ik-demo__stage {
+  min-height: 100vh;
+  display: grid;
+  place-items: center;
+  padding: 18px;
+  box-sizing: border-box;
+  background-color: #1f4d3a;
+  background-image: radial-gradient(#2c6b50 2px, transparent 2.5px), radial-gradient(#173b2c 2px, transparent 2.5px);
+  background-size: 16px 16px;
+  background-position: 0 0, 8px 8px;
+}
+
+/* Component */
+.ik-traffic-light-settings-icons {
+  --ik-page: #fff6c9;
+  --ik-ink: #2a1a0a;
+  --ik-accent: #d8402c;
+  --ik-accent-2: #2f9a4a;
+  --ik-plate: #d9d2bd;
+  --ik-plate-dark: #6f6a58;
+  --ik-glass: #1b2a38;
+  --ik-font: "Trebuchet MS", Tahoma, sans-serif;
+  --ik-classic-font: "Times New Roman", Times, serif;
+  --ik-press-time: 0.12s;
+  box-sizing: border-box;
+  width: min(860px, 100%);
+  font-family: var(--ik-font);
+  color: var(--ik-ink);
+  border: 4px solid #0e271d;
+  box-shadow: 8px 8px 0 rgba(0, 0, 0, 0.4);
+  background: var(--ik-page);
+}
+.ik-traffic-light-settings-icons__bar { display: flex; flex-wrap: wrap; align-items: center; justify-content: space-between; gap: 10px; padding: 10px 14px; background: var(--ik-plate); border-bottom: 4px solid var(--ik-plate-dark); }
+.ik-traffic-light-settings-icons__brand { margin: 0; font: italic bold clamp(20px, 4vw, 28px) Georgia, serif; color: var(--ik-accent-2); text-shadow: 2px 2px 0 #fff; }
+.ik-traffic-light-settings-icons__tools { display: flex; gap: 10px; }
+.ik-traffic-light-settings-icons__tool { display: grid; justify-items: center; gap: 2px; padding: 6px 8px 4px; width: 72px; font: bold 12px "Courier New", monospace; color: var(--ik-ink); background: #efe9d2; border: 3px solid #fff; border-right-color: var(--ik-plate-dark); border-bottom-color: var(--ik-plate-dark); cursor: pointer; }
+.ik-traffic-light-settings-icons__tool[aria-pressed="true"] { border-color: var(--ik-plate-dark) #fff #fff var(--ik-plate-dark); background: #cfc9b0; transform: translate(1px, 1px); }
+.ik-traffic-light-settings-icons__tool:focus-visible { outline: 3px solid var(--ik-accent); outline-offset: 2px; }
+.ik-traffic-light-settings-icons__tool svg { width: 40px; height: 40px; }
+.ik-traffic-light-settings-icons__body { fill: #3a3a42; stroke: #111; stroke-width: 1.5; }
+.ik-traffic-light-settings-icons__lamp { fill: #222; stroke: #000; }
+.ik-traffic-light-settings-icons--color .ik-traffic-light-settings-icons__lamp--green { fill: #46ff7a; }
+.ik-traffic-light-settings-icons--mono .ik-traffic-light-settings-icons__lamp--red { fill: #ff4b3c; }
+.ik-traffic-light-settings-icons__lamp--amber { fill: #5a4a10; }
+.ik-traffic-light-settings-icons__dial { fill: #e9d9a0; stroke: #111; }
+.ik-traffic-light-settings-icons__grille { stroke: #aaa; stroke-width: 2; fill: none; }
+.ik-traffic-light-settings-icons__aerial { stroke: #aaa; stroke-width: 2; }
+.ik-traffic-light-settings-icons__glass { fill: var(--ik-glass); }
+.ik-traffic-light-settings-icons--classic .ik-traffic-light-settings-icons__glass { fill: #fff; }
+.ik-traffic-light-settings-icons--sound [data-tool="sound"] .ik-traffic-light-settings-icons__dial { fill: #ffd84a; animation: ik-traffic-light-settings-icons-spin 1.2s steps(6) infinite; transform-origin: 14px 24px; }
+.ik-traffic-light-settings-icons__cap { text-transform: uppercase; letter-spacing: 0.08em; }
+
+.ik-traffic-light-settings-icons__page { padding: clamp(14px, 4vw, 34px); transition: filter var(--ik-press-time); }
+.ik-traffic-light-settings-icons--mono .ik-traffic-light-settings-icons__page,
+.ik-traffic-light-settings-icons--mono .ik-traffic-light-settings-icons__brand { filter: grayscale(1); }
+.ik-traffic-light-settings-icons__heading { margin: 0; font: bold clamp(28px, 6vw, 46px) Impact, "Arial Narrow Bold", sans-serif; letter-spacing: 0.03em; color: var(--ik-accent); text-shadow: 3px 3px 0 #ffd84a; transform: rotate(-1.5deg); }
+.ik-traffic-light-settings-icons__lede { margin: 12px 0 18px; font-size: 18px; max-width: 34em; }
+.ik-traffic-light-settings-icons__jars { display: grid; grid-template-columns: repeat(auto-fit, minmax(120px, 1fr)); gap: 16px; margin-bottom: 14px; }
+.ik-traffic-light-settings-icons__jar { margin: 0; text-align: center; font-weight: bold; }
+.ik-traffic-light-settings-icons__jar span { display: block; height: 130px; margin: 0 auto 6px; width: 90px; border: 4px solid var(--ik-ink); border-radius: 10px 10px 18px 18px; background: linear-gradient(90deg, rgba(255, 255, 255, 0.35) 0 14%, transparent 14%), var(--ik-jar); position: relative; }
+.ik-traffic-light-settings-icons__jar span::before { content: ""; position: absolute; top: -16px; left: 10px; right: 10px; height: 12px; background: var(--ik-accent); border: 3px solid var(--ik-ink); }
+.ik-traffic-light-settings-icons__jar--a { --ik-jar: #7ec850; }
+.ik-traffic-light-settings-icons__jar--b { --ik-jar: #b2306e; }
+.ik-traffic-light-settings-icons__jar--c { --ik-jar: #f59a2c; }
+.ik-traffic-light-settings-icons__status { margin: 0; padding: 6px 10px; display: inline-block; font: 14px "Courier New", monospace; background: #fff; border: 2px dashed var(--ik-ink); }
+
+/* Classic version: the plain page, no decoration */
+.ik-traffic-light-settings-icons--classic { font-family: var(--ik-classic-font); background: #fff; }
+.ik-traffic-light-settings-icons--classic .ik-traffic-light-settings-icons__brand { font-family: var(--ik-classic-font); color: #000; text-shadow: none; font-style: normal; }
+.ik-traffic-light-settings-icons--classic .ik-traffic-light-settings-icons__heading { font: bold 28px var(--ik-classic-font); color: #000; text-shadow: none; transform: none; }
+.ik-traffic-light-settings-icons--classic .ik-traffic-light-settings-icons__jar span { --ik-jar: #fff; border-radius: 0; border-width: 1px; }
+.ik-traffic-light-settings-icons--classic .ik-traffic-light-settings-icons__jar span::before { display: none; }
+.ik-traffic-light-settings-icons--classic .ik-traffic-light-settings-icons__status { font-family: var(--ik-classic-font); border-style: solid; }
+
+@keyframes ik-traffic-light-settings-icons-spin { to { transform: rotate(360deg); } }
+@media (prefers-reduced-motion: reduce) {
+  .ik-traffic-light-settings-icons--sound [data-tool="sound"] .ik-traffic-light-settings-icons__dial { animation: none; }
+  .ik-traffic-light-settings-icons__page { transition: none; }
+}

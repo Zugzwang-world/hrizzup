@@ -1,0 +1,46 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Label maker tape - indie-kit</title>
+<link rel="stylesheet" href="style.css">
+</head>
+<body class="ik-demo">
+<main class="ik-demo__stage">
+<!-- ik:start -->
+<section class="ik-label-maker-tape" data-ik-max="8" aria-label="Label maker">
+  <form class="ik-label-maker-tape__device" autocomplete="off">
+    <p class="ik-label-maker-tape__brand">TYPE-ITT 300 <span>home labelling, mostly jars</span></p>
+    <label class="ik-label-maker-tape__screen">
+      <span class="ik-label-maker-tape__screen-title">TEXT (24 MAX)</span>
+      <input class="ik-label-maker-tape__input" type="text" name="text" maxlength="24" value="SPARE BATTERIES" spellcheck="false">
+    </label>
+    <fieldset class="ik-label-maker-tape__carts">
+      <legend>Tape cartridge</legend>
+      <label class="ik-label-maker-tape__cart ik-label-maker-tape__cart--navy"><input type="radio" name="tape" value="navy" checked><span>Navy</span></label>
+      <label class="ik-label-maker-tape__cart ik-label-maker-tape__cart--clear"><input type="radio" name="tape" value="clear"><span>Clear</span></label>
+      <label class="ik-label-maker-tape__cart ik-label-maker-tape__cart--sun"><input type="radio" name="tape" value="sun"><span>Sunny</span></label>
+      <label class="ik-label-maker-tape__cart ik-label-maker-tape__cart--red"><input type="radio" name="tape" value="red"><span>Red</span></label>
+    </fieldset>
+    <div class="ik-label-maker-tape__row">
+      <button class="ik-label-maker-tape__print" type="submit">PRINT</button>
+      <button class="ik-label-maker-tape__clear" type="button" data-ik-clear>Clear all</button>
+    </div>
+    <span class="ik-label-maker-tape__slot" aria-hidden="true"></span>
+  </form>
+  <div class="ik-label-maker-tape__tray">
+    <p class="ik-label-maker-tape__tray-title">Printed so far</p>
+    <ul class="ik-label-maker-tape__list" aria-live="polite">
+      <li class="ik-label-maker-tape__label ik-label-maker-tape__label--sun"><span>DO NOT OPEN (BISCUITS)</span><button type="button" aria-label="Peel off label: DO NOT OPEN (BISCUITS)">&times;</button></li>
+      <li class="ik-label-maker-tape__label ik-label-maker-tape__label--navy"><span>CABLES, PROBABLY</span><button type="button" aria-label="Peel off label: CABLES, PROBABLY">&times;</button></li>
+      <li class="ik-label-maker-tape__label ik-label-maker-tape__label--clear"><span>SPARE KEYS</span><button type="button" aria-label="Peel off label: SPARE KEYS">&times;</button></li>
+    </ul>
+    <p class="ik-label-maker-tape__hint">Type something, pick a tape, press PRINT. The little &times; peels a label off.</p>
+  </div>
+</section>
+<!-- ik:end -->
+</main>
+<script src="script.js"></script>
+</body>
+</html>

@@ -1,0 +1,55 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>VHS on-screen display - indie-kit</title>
+<link rel="stylesheet" href="style.css">
+</head>
+<body class="ik-demo">
+<main class="ik-demo__stage">
+<!-- ik:start -->
+<div class="ik-vhs-osd-overlay" data-ik-start="1998-07-18T15:42:10" data-ik-length="180">
+  <div class="ik-vhs-osd-overlay__screen">
+    <svg class="ik-vhs-osd-overlay__picture" viewBox="0 0 400 300" preserveAspectRatio="xMidYMid slice" role="img" aria-label="Home video of a backyard sprinkler on a sunny lawn, a dog leaping through the spray, balloons tied to a fence" xmlns="http://www.w3.org/2000/svg">
+      <defs><linearGradient id="ik-vhs-sky" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#6fb4e8"/><stop offset="1" stop-color="#d6efff"/></linearGradient></defs>
+      <rect width="400" height="300" fill="url(#ik-vhs-sky)"/>
+      <circle cx="340" cy="46" r="22" fill="#fff7b0"/>
+      <g fill="#fff"><ellipse cx="90" cy="50" rx="40" ry="12"/><ellipse cx="120" cy="42" rx="26" ry="12"/><ellipse cx="250" cy="76" rx="34" ry="9"/></g>
+      <rect y="120" width="400" height="14" fill="#b88a5a"/>
+      <g fill="#c99d68"><rect x="0" y="86" width="22" height="60"/><rect x="40" y="86" width="22" height="60"/><rect x="80" y="86" width="22" height="60"/><rect x="120" y="86" width="22" height="60"/><rect x="160" y="86" width="22" height="60"/><rect x="200" y="86" width="22" height="60"/><rect x="240" y="86" width="22" height="60"/><rect x="280" y="86" width="22" height="60"/><rect x="320" y="86" width="22" height="60"/><rect x="360" y="86" width="22" height="60"/></g>
+      <g><line x1="60" y1="90" x2="50" y2="56" stroke="#555"/><ellipse cx="48" cy="46" rx="12" ry="15" fill="#e8403e"/>
+      <line x1="140" y1="90" x2="150" y2="50" stroke="#555"/><ellipse cx="152" cy="40" rx="12" ry="15" fill="#f2c230"/>
+      <line x1="320" y1="90" x2="310" y2="58" stroke="#555"/><ellipse cx="308" cy="48" rx="12" ry="15" fill="#3d9be0"/></g>
+      <rect y="140" width="400" height="160" fill="#58a83c"/>
+      <path d="M0 160 q60 -12 120 0 t120 0 t160 0 V300 H0Z" fill="#6cc04a"/>
+      <g stroke="#bfe8ff" stroke-width="3" fill="none" stroke-linecap="round"><path d="M210 200 q-30 -70 -70 -30"/><path d="M210 200 q-10 -80 -30 -62"/><path d="M210 200 q10 -80 30 -62"/><path d="M210 200 q30 -70 70 -30"/><path d="M210 200 V128"/></g>
+      <rect x="196" y="198" width="28" height="10" fill="#d0452c"/>
+      <g><ellipse cx="300" cy="232" rx="34" ry="18" fill="#c68a3e"/><circle cx="332" cy="214" r="15" fill="#c68a3e"/><path d="M340 200 l10 -12 l2 18z" fill="#8a5a22"/><circle cx="337" cy="211" r="2.5" fill="#222"/><circle cx="346" cy="217" r="3" fill="#222"/><rect x="274" y="244" width="8" height="18" fill="#a8702e"/><rect x="310" y="244" width="8" height="18" fill="#a8702e"/><path d="M268 226 q-18 -14 -12 -30" stroke="#c68a3e" stroke-width="8" fill="none" stroke-linecap="round"/></g>
+      <rect x="40" y="224" width="70" height="46" fill="#f2f2f2" opacity=".85"/><path d="M40 224h70M75 224v46" stroke="#d94a4a" stroke-width="5"/>
+    </svg>
+    <div class="ik-vhs-osd-overlay__tint" aria-hidden="true"></div>
+    <div class="ik-vhs-osd-overlay__band" aria-hidden="true"></div>
+    <div class="ik-vhs-osd-overlay__lines" aria-hidden="true"></div>
+    <p class="ik-vhs-osd-overlay__mode" aria-live="polite">&#9654; PLAY</p>
+    <p class="ik-vhs-osd-overlay__rec" aria-hidden="true"><span></span>REC</p>
+    <p class="ik-vhs-osd-overlay__stamp"><span class="ik-vhs-osd-overlay__date">JUL 18 1998</span><span class="ik-vhs-osd-overlay__clock">3:42 PM</span></p>
+    <p class="ik-vhs-osd-overlay__counter">0:00:00</p>
+    <p class="ik-vhs-osd-overlay__label">SP &middot; CH 03</p>
+    <p class="ik-vhs-osd-overlay__blue" aria-hidden="true">STOP</p>
+  </div>
+  <div class="ik-vhs-osd-overlay__deck">
+    <button type="button" class="ik-vhs-osd-overlay__btn" data-mode="rew">&#9664;&#9664; rew</button>
+    <button type="button" class="ik-vhs-osd-overlay__btn" data-mode="play" aria-pressed="true">&#9654; play</button>
+    <button type="button" class="ik-vhs-osd-overlay__btn" data-mode="pause">&#10074;&#10074; pause</button>
+    <button type="button" class="ik-vhs-osd-overlay__btn" data-mode="stop">&#9632; stop</button>
+    <button type="button" class="ik-vhs-osd-overlay__btn" data-mode="ff">ff &#9654;&#9654;</button>
+    <button type="button" class="ik-vhs-osd-overlay__btn ik-vhs-osd-overlay__btn--track" aria-pressed="false">tracking</button>
+  </div>
+  <p class="ik-vhs-osd-overlay__tape">Tape 2 of 7: &ldquo;Summer sprinkler disaster&rdquo; (Dad filming, Mum laughing)</p>
+</div>
+<!-- ik:end -->
+</main>
+<script src="script.js"></script>
+</body>
+</html>

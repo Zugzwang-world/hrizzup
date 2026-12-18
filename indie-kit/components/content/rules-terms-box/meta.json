@@ -1,0 +1,27 @@
+{
+  "id": "content/rules-terms-box",
+  "name": "Rules and terms box",
+  "category": "content",
+  "pattern": "rules-terms-box",
+  "summary": "Parchment house-rules scroll with expandable rules, a read-to-the-end unlock, an agree checkbox and an enter button.",
+  "tags": ["rules", "terms", "agreement", "scroll", "details", "gate"],
+  "aesthetics": ["cottagecore", "stationery", "handmade"],
+  "provenance": "common-pattern",
+  "sources": [],
+  "tokens": {
+    "--ik-font": "body and title font",
+    "--ik-heading-font": "rule heading font",
+    "--ik-parchment": "outer parchment colour",
+    "--ik-ink": "text colour",
+    "--ik-border": "frame colour",
+    "--ik-gold": "trim colour",
+    "--ik-ribbon": "ribbon and button colour",
+    "--ik-ribbon-text": "text on ribbon and button",
+    "--ik-scroll-h": "height of the scrolling rules area"
+  },
+  "slots": ["title", "subtitle", "rules (details elements)", "agree sentence", "gate button label"],
+  "js": true,
+  "motion": "css",
+  "a11y": "Rules are native details elements in a focusable scroll region; the checkbox unlocks after reading and its state is announced by a status line; reduced motion removes the glow.",
+  "seen_on": []
+}

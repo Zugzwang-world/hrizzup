@@ -1,0 +1,34 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Achievement badges - indie-kit</title>
+<link rel="stylesheet" href="style.css">
+</head>
+<body class="ik-demo">
+<main class="ik-demo__stage">
+<!-- ik:start -->
+<section class="ik-achievement-badges" aria-labelledby="ik-ach-title">
+  <header class="ik-achievement-badges__head">
+    <h1 class="ik-achievement-badges__title" id="ik-ach-title">Pin Collection</h1>
+    <p class="ik-achievement-badges__count"><b data-ik-got>0</b> of <b data-ik-all>9</b> earned</p>
+    <div class="ik-achievement-badges__meter" aria-hidden="true"><span class="ik-achievement-badges__meter-fill" data-ik-meter></span></div>
+  </header>
+  <div class="ik-achievement-badges__board" data-ik-board></div>
+  <div class="ik-achievement-badges__play">
+    <p class="ik-achievement-badges__playlabel">Earn them by playing with Biscuit the shop cat:</p>
+    <div class="ik-achievement-badges__buttons">
+      <button class="ik-achievement-badges__act" type="button" data-ik-act="wave">Wave hello <i data-ik-n="wave">0</i></button>
+      <button class="ik-achievement-badges__act" type="button" data-ik-act="feed">Feed treat <i data-ik-n="feed">0</i></button>
+      <button class="ik-achievement-badges__act" type="button" data-ik-act="ring">Ring bell <i data-ik-n="ring">0</i></button>
+      <button class="ik-achievement-badges__act ik-achievement-badges__act--reset" type="button" data-ik-reset>Start over</button>
+    </div>
+  </div>
+  <p class="ik-achievement-badges__toast" data-ik-toast role="status" hidden></p>
+</section>
+<!-- ik:end -->
+</main>
+<script src="script.js"></script>
+</body>
+</html>

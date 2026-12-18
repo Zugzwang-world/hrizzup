@@ -1,0 +1,28 @@
+{
+  "id": "layouts/phone-screen-frame",
+  "name": "Phone screen frame",
+  "category": "layouts",
+  "pattern": "phone-screen-frame",
+  "summary": "A website shown inside a flip phone's green LCD, with a working menu, arrow pad, number keys and a backlight toggle.",
+  "tags": ["phone", "flip-phone", "lcd", "frame", "menu", "handheld"],
+  "aesthetics": ["os-retro", "2000s", "handmade"],
+  "provenance": "common-pattern",
+  "sources": [],
+  "tokens": {
+    "--ik-font": "page font",
+    "--ik-lcd-font": "screen font",
+    "--ik-body": "phone plastic colour",
+    "--ik-body-dark": "phone shaded edge",
+    "--ik-body-light": "phone highlight edge",
+    "--ik-lcd-bg": "LCD background",
+    "--ik-lcd-ink": "LCD text colour",
+    "--ik-lcd-select": "selected row colour",
+    "--ik-text": "side column text colour",
+    "--ik-accent": "side column highlight"
+  },
+  "slots": ["side column text", "menu labels", "screen views", "status line text"],
+  "js": true,
+  "motion": "none",
+  "a11y": "All keys are labelled buttons, the screen is a polite live region, arrow keys and Escape work, and nothing animates.",
+  "seen_on": []
+}

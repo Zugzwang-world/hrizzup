@@ -1,0 +1,28 @@
+{
+  "id": "windows/screensaver-idle",
+  "name": "Idle screensaver",
+  "category": "windows",
+  "pattern": "screensaver-idle",
+  "summary": "A little monitor that falls asleep into a bouncing logo, starfield or bubble drift after idle seconds, with a settings panel to pick one.",
+  "tags": ["screensaver", "idle", "starfield", "bouncing-logo", "canvas", "monitor", "toy"],
+  "aesthetics": ["os-retro", "90s", "space"],
+  "provenance": "common-pattern",
+  "sources": [],
+  "tokens": {
+    "--ik-font": "interface font",
+    "--ik-case": "monitor case colour",
+    "--ik-case-dark": "case shadow side",
+    "--ik-screen-bg": "screen colour when asleep",
+    "--ik-desktop": "awake desktop colour",
+    "--ik-panel": "settings panel colour",
+    "--ik-light": "bevel highlight",
+    "--ik-dark": "bevel shadow",
+    "--ik-text": "text colour",
+    "--ik-led": "power light"
+  },
+  "slots": ["idle seconds (data-ik-idle)", "starting mode (data-ik-mode)", "start asleep (data-ik-start-asleep)", "logo text (drawLogo in script.js)", "awake desktop content"],
+  "js": true,
+  "motion": "js",
+  "a11y": "The monitor is focusable and any key wakes it, settings are native radios and a select, a Preview button forces it on; with reduced motion the saver shows a still frame; drawing pauses when the tab is hidden.",
+  "seen_on": []
+}

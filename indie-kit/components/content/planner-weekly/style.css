@@ -1,0 +1,162 @@
+/* Demo backdrop: a green cutting mat with grid lines. */
+.ik-demo { margin: 0; }
+.ik-demo__stage {
+  min-height: 100vh;
+  display: grid;
+  place-items: center;
+  padding: 18px;
+  box-sizing: border-box;
+  background-color: #2f6b57;
+  background-image:
+    linear-gradient(rgba(255, 255, 255, 0.14) 1px, transparent 1px),
+    linear-gradient(90deg, rgba(255, 255, 255, 0.14) 1px, transparent 1px);
+  background-size: 24px 24px;
+}
+
+.ik-planner-weekly {
+  --ik-paper: #fffaf0;
+  --ik-line: #b9d4e6;
+  --ik-ink: #2d2a4a;
+  --ik-pen: #3b4fa3;
+  --ik-accent: #e0607e;
+  --ik-weekend: #fde7ee;
+  --ik-tape: rgba(244, 196, 80, 0.85);
+  --ik-font: "Comic Sans MS", "Comic Neue", "Chalkboard SE", cursive;
+  --ik-head-font: Georgia, serif;
+  position: relative;
+  width: min(880px, 100%);
+  box-sizing: border-box;
+  padding: 36px 18px 14px;
+  background: var(--ik-paper);
+  color: var(--ik-ink);
+  font-family: var(--ik-font);
+  border-radius: 3px;
+  box-shadow: 6px 8px 0 rgba(0, 0, 0, 0.28);
+  background-image: repeating-linear-gradient(0deg, transparent 0 27px, var(--ik-line) 27px 28px);
+  background-position: 0 30px;
+}
+.ik-planner-weekly__rings {
+  position: absolute;
+  top: -10px; left: 0; right: 0;
+  height: 26px;
+  background: radial-gradient(circle at 50% 50%, #1b1b1b 0 5px, #c9c9c9 5px 8px, transparent 8.5px) 0 0 / 26px 26px repeat-x;
+  filter: drop-shadow(0 2px 0 rgba(0, 0, 0, 0.3));
+}
+.ik-planner-weekly__head {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: 8px 18px;
+  margin-bottom: 12px;
+  position: relative;
+}
+.ik-planner-weekly__title {
+  margin: 0;
+  font-family: var(--ik-head-font);
+  font-style: italic;
+  font-size: clamp(22px, 5vw, 34px);
+  color: var(--ik-accent);
+  text-decoration: underline wavy var(--ik-pen);
+  text-underline-offset: 6px;
+}
+.ik-planner-weekly__goal {
+  margin: 0;
+  flex: 1 1 220px;
+  padding: 6px 12px;
+  font-size: 14px;
+  background: var(--ik-tape);
+  transform: rotate(-1.2deg);
+  box-shadow: 1px 2px 0 rgba(0, 0, 0, 0.2);
+}
+.ik-planner-weekly__reset,
+.ik-planner-weekly__go {
+  font: inherit;
+  font-size: 13px;
+  padding: 5px 10px;
+  color: var(--ik-ink);
+  background: #fff;
+  border: 2px solid var(--ik-ink);
+  border-radius: 255px 15px 225px 15px / 15px 225px 15px 255px;
+  cursor: pointer;
+}
+.ik-planner-weekly__reset:hover,
+.ik-planner-weekly__go:hover { background: var(--ik-weekend); }
+.ik-planner-weekly__days {
+  display: grid;
+  grid-template-columns: repeat(7, minmax(0, 1fr));
+  gap: 8px;
+}
+.ik-planner-weekly__day {
+  min-height: 330px;
+  padding: 6px;
+  box-sizing: border-box;
+  background: rgba(255, 255, 255, 0.72);
+  border: 2px solid var(--ik-pen);
+  border-radius: 6px;
+}
+.ik-planner-weekly__day--weekend { background: var(--ik-weekend); border-color: var(--ik-accent); }
+.ik-planner-weekly__dayname {
+  display: flex;
+  justify-content: space-between;
+  align-items: baseline;
+  margin: 0 0 6px;
+  padding-bottom: 3px;
+  font-family: var(--ik-head-font);
+  font-size: 15px;
+  letter-spacing: 0.1em;
+  text-transform: uppercase;
+  border-bottom: 2px dashed var(--ik-pen);
+}
+.ik-planner-weekly__dayname span { font-size: 22px; color: var(--ik-accent); }
+.ik-planner-weekly__list { margin: 0; padding: 0; list-style: none; }
+.ik-planner-weekly__item {
+  display: flex;
+  gap: 5px;
+  align-items: flex-start;
+  margin-bottom: 7px;
+  font-size: 13px;
+  line-height: 1.25;
+  color: var(--ik-pen);
+}
+.ik-planner-weekly__item label { cursor: pointer; flex: 1; overflow-wrap: anywhere; }
+.ik-planner-weekly__item input { margin: 1px 0 0; accent-color: var(--ik-accent); width: 15px; height: 15px; flex: none; }
+.ik-planner-weekly__item input:checked + span {
+  text-decoration: line-through wavy var(--ik-accent);
+  color: #5d5a73;
+}
+.ik-planner-weekly__item input:focus-visible { outline: 3px solid var(--ik-accent); outline-offset: 2px; }
+.ik-planner-weekly__add {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: 8px;
+  margin-top: 12px;
+  font-size: 14px;
+}
+.ik-planner-weekly__input,
+.ik-planner-weekly__select {
+  font: inherit;
+  font-size: 14px;
+  padding: 4px 8px;
+  color: var(--ik-ink);
+  background: #fff;
+  border: 2px solid var(--ik-pen);
+  border-radius: 4px;
+}
+.ik-planner-weekly__input { flex: 1 1 160px; min-width: 0; }
+.ik-planner-weekly__input:focus-visible,
+.ik-planner-weekly__select:focus-visible,
+.ik-planner-weekly__reset:focus-visible,
+.ik-planner-weekly__go:focus-visible { outline: 3px solid var(--ik-accent); outline-offset: 2px; }
+.ik-planner-weekly__count { margin-left: auto; color: var(--ik-pen); }
+
+@media (max-width: 760px) {
+  .ik-planner-weekly__days { grid-template-columns: repeat(2, minmax(0, 1fr)); }
+  .ik-planner-weekly__day { min-height: 0; }
+}
+@media (max-width: 420px) {
+  .ik-planner-weekly__days { grid-template-columns: minmax(0, 1fr); }
+}
+@media (prefers-reduced-motion: reduce) {
+  .ik-planner-weekly__goal { transform: none; }
+}

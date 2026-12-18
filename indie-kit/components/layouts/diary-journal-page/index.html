@@ -1,0 +1,54 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Diary journal page - indie-kit</title>
+<link rel="stylesheet" href="style.css">
+</head>
+<body class="ik-demo">
+<main class="ik-demo__stage">
+<!-- ik:start -->
+<div class="ik-diary-journal-page">
+  <div class="ik-diary-journal-page__sheet">
+    <span class="ik-diary-journal-page__holes" aria-hidden="true"></span>
+    <header class="ik-diary-journal-page__head">
+      <h1 class="ik-diary-journal-page__title">dear diary, it's me again</h1>
+      <p class="ik-diary-journal-page__sub">the very private (public) journal of <b>Noor</b>, age 16 &amp; three-quarters</p>
+      <nav class="ik-diary-journal-page__filter" aria-label="Filter entries by mood">
+        <button type="button" class="ik-diary-journal-page__chip" data-ik-mood="all" aria-pressed="true">all moods</button>
+        <button type="button" class="ik-diary-journal-page__chip" data-ik-mood="happy" aria-pressed="false">&#9786; happy</button>
+        <button type="button" class="ik-diary-journal-page__chip" data-ik-mood="tired" aria-pressed="false">&#9790; tired</button>
+        <button type="button" class="ik-diary-journal-page__chip" data-ik-mood="scheming" aria-pressed="false">&#9733; scheming</button>
+      </nav>
+    </header>
+    <div class="ik-diary-journal-page__entries">
+      <article class="ik-diary-journal-page__entry" data-ik-mood="happy">
+        <h2 class="ik-diary-journal-page__date">Fri 13 Nov <small>9:42 pm</small></h2>
+        <p class="ik-diary-journal-page__meta"><span>mood: <b>giddy</b> &#9786;</span><span>now playing: <i>"Bicycle Weather" - The Lemon Pylons</i></span></p>
+        <p>GUESS WHAT. The school radio actually played my tape! Four minutes of me reading out the lunch menu in a spooky voice. Mr. Dace said it was "unexpectedly moving". I'm framing that.</p>
+      </article>
+      <article class="ik-diary-journal-page__entry" data-ik-mood="tired">
+        <h2 class="ik-diary-journal-page__date">Wed 11 Nov <small>11:58 pm</small></h2>
+        <p class="ik-diary-journal-page__meta"><span>mood: <b>drained</b> &#9790;</span><span>now playing: <i>"Sleep Is a Rumour" - Paper Moth Radio</i></span></p>
+        <p>Maths homework ate the entire evening and then asked for seconds. Mum brought toast and did not ask questions. She's the best. Note: do not start essays at 10 pm ever again (I will).</p>
+      </article>
+      <article class="ik-diary-journal-page__entry" data-ik-mood="scheming">
+        <h2 class="ik-diary-journal-page__date">Sun 08 Nov <small>4:15 pm</small></h2>
+        <p class="ik-diary-journal-page__meta"><span>mood: <b>scheming</b> &#9733;</span><span>now playing: <i>"Heist at the Bake Sale" - Cardigan Orchestra</i></span></p>
+        <p>Operation Surprise Cake is a go. Priya thinks we're studying. We are not studying. We own seven eggs and a dream.</p>
+      </article>
+    </div>
+    <footer class="ik-diary-journal-page__foot"><a href="#">&laquo; older pages</a><span>page 12 of 40</span><a href="#">sign my guestbook &raquo;</a></footer>
+  </div>
+  <aside class="ik-diary-journal-page__side" aria-label="About this diary">
+    <section class="ik-diary-journal-page__note"><h2>about me</h2><p>I like tape recorders, cherry soda &amp; long walks to the shop that closes at 6.</p></section>
+    <section class="ik-diary-journal-page__note ik-diary-journal-page__note--pink"><h2>currently</h2><p>reading: a library book that's overdue<br>craving: noodles<br>wearing: odd socks, on purpose</p></section>
+    <section class="ik-diary-journal-page__note ik-diary-journal-page__note--mint"><h2>friends</h2><ul><li><a href="#">Priya's pages</a></li><li><a href="#">the Tape Club</a></li><li><a href="#">Cousin Idris</a></li></ul></section>
+  </aside>
+</div>
+<!-- ik:end -->
+</main>
+<script src="script.js"></script>
+</body>
+</html>

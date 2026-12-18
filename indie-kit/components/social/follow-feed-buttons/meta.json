@@ -1,0 +1,27 @@
+{
+  "id": "social/follow-feed-buttons",
+  "name": "Follow and RSS buttons",
+  "category": "social",
+  "pattern": "follow-feed-buttons",
+  "summary": "A bold follow panel with a CSS feed icon, toggle buttons for several feeds and a copyable feed address.",
+  "tags": ["follow", "rss", "feed", "subscribe", "copy", "buttons"],
+  "aesthetics": ["zine", "handmade", "maximalist"],
+  "provenance": "common-pattern",
+  "sources": [],
+  "tokens": {
+    "--ik-font": "font",
+    "--ik-paper": "card background",
+    "--ik-ink": "text and border colour",
+    "--ik-muted": "secondary text",
+    "--ik-orange": "feed icon and copy button colour",
+    "--ik-orange-dark": "follow button colour",
+    "--ik-follow-on": "followed button background",
+    "--ik-follow-on-ink": "followed button text",
+    "--ik-shadow": "card shadow",
+    "--ik-wave-time": "icon pulse cycle"
+  },
+  "slots": ["title", "subtitle", "feed names", "feed blurbs", "feed address"],
+  "js": true,
+  "motion": "css",
+  "a11y": "Toggle buttons use aria-pressed with named labels, the feed address is a labelled read-only input, status region announces results, reduced motion stops the icon pulse."
+}

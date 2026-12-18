@@ -1,0 +1,24 @@
+{
+  "id": "media/polaroid-stack",
+  "name": "Polaroid stack",
+  "category": "media",
+  "pattern": "polaroid-stack",
+  "summary": "A pile of tilted instant photos with handwritten captions; tuck the top card to the back or fan the pile out.",
+  "tags": ["polaroid", "photos", "stack", "captions", "scrapbook", "gallery"],
+  "aesthetics": ["handmade", "stationery", "zine"],
+  "provenance": "common-pattern",
+  "sources": [],
+  "tokens": {
+    "--ik-font": "handwriting font",
+    "--ik-paper": "print border colour",
+    "--ik-ink": "caption colour",
+    "--ik-shadow": "drop shadow colour",
+    "--ik-card-w": "print width",
+    "--ik-width": "maximum width",
+    "--ik-flick-time": "tuck and fan speed"
+  },
+  "slots": ["pictures (SVG or img)", "captions", "title", "button text"],
+  "js": true,
+  "motion": "css",
+  "a11y": "Prints are real buttons; only the top one is tabbable in stack mode; the spread toggle reports aria-pressed; motion is removed under reduced motion."
+}

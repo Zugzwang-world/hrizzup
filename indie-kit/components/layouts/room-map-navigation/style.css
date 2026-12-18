@@ -1,0 +1,97 @@
+.ik-demo { margin: 0; }
+.ik-demo__stage { min-height: 100vh; box-sizing: border-box; background: #1c1520; }
+
+.ik-room-map-navigation {
+  --ik-font: "Trebuchet MS", sans-serif;
+  --ik-bg: #1c1520;
+  --ik-ink: #f4e8d0;
+  --ik-accent: #ffcf5a;
+  --ik-panel: #2d2030;
+  --ik-panel-edge: #8f6aa0;
+  --ik-spot: #ffe9a0;
+  --ik-pulse: 2.4s;
+  font-family: var(--ik-font);
+  color: var(--ik-ink);
+  background: var(--ik-bg);
+  min-height: 100vh;
+  box-sizing: border-box;
+  display: flex;
+  flex-direction: column;
+}
+.ik-room-map-navigation__head { padding: 10px 16px 6px; display: flex; flex-wrap: wrap; gap: 4px 18px; align-items: baseline; }
+.ik-room-map-navigation__title { margin: 0; font: bold clamp(20px, 4.5vw, 28px) "Courier New", monospace; color: var(--ik-accent); letter-spacing: 0.04em; }
+.ik-room-map-navigation__hint { margin: 0; font-size: 13px; }
+.ik-room-map-navigation__room { position: relative; width: 100%; aspect-ratio: 900 / 440; box-shadow: 0 0 0 4px #0b070d; }
+.ik-room-map-navigation__art { display: block; width: 100%; height: 100%; image-rendering: pixelated; }
+.ik-room-map-navigation__spots { list-style: none; margin: 0; padding: 0; }
+.ik-room-map-navigation__spot { position: absolute; }
+.ik-room-map-navigation__spot--window { left: 4.6%; top: 7%; width: 20.8%; height: 41%; }
+.ik-room-map-navigation__spot--desk { left: 29.4%; top: 30%; width: 29.8%; height: 47%; }
+.ik-room-map-navigation__spot--poster { left: 66.6%; top: 11%; width: 12.8%; height: 29%; }
+.ik-room-map-navigation__spot--records { left: 61.6%; top: 57%; width: 13%; height: 21%; }
+.ik-room-map-navigation__spot--shelf { left: 81.6%; top: 7%; width: 15.8%; height: 70%; }
+.ik-room-map-navigation__spot--cat { left: 10.6%; top: 79%; width: 21.8%; height: 18%; }
+.ik-room-map-navigation__spot button {
+  position: relative;
+  width: 100%;
+  height: 100%;
+  padding: 0;
+  background: transparent;
+  border: 2px dashed rgba(255, 233, 160, 0.75);
+  color: var(--ik-spot);
+  cursor: pointer;
+  animation: ik-room-map-navigation-pulse var(--ik-pulse) ease-in-out infinite;
+}
+.ik-room-map-navigation__spot button span {
+  position: absolute;
+  left: 50%;
+  bottom: 100%;
+  transform: translate(-50%, 4px);
+  white-space: nowrap;
+  padding: 2px 8px;
+  font: bold 12px var(--ik-font);
+  color: #1c1520;
+  background: var(--ik-spot);
+  border: 2px solid #1c1520;
+  opacity: 0;
+  pointer-events: none;
+}
+.ik-room-map-navigation__spot--shelf button span, .ik-room-map-navigation__spot--window button span { bottom: auto; top: 100%; transform: translate(-50%, -4px); }
+.ik-room-map-navigation__spot button:hover, .ik-room-map-navigation__spot button:focus-visible, .ik-room-map-navigation__spot button[aria-current="true"] {
+  background: rgba(255, 233, 160, 0.22);
+  border-style: solid;
+  border-color: var(--ik-spot);
+  animation: none;
+  outline: none;
+}
+.ik-room-map-navigation__spot button:focus-visible { box-shadow: 0 0 0 3px #1c1520, 0 0 0 6px var(--ik-spot); }
+.ik-room-map-navigation__spot button:hover span, .ik-room-map-navigation__spot button:focus-visible span, .ik-room-map-navigation__spot button[aria-current="true"] span { opacity: 1; }
+.ik-room-map-navigation__panel {
+  margin: 10px 14px 6px;
+  padding: 8px 14px;
+  background: var(--ik-panel);
+  border: 3px solid var(--ik-panel-edge);
+  box-shadow: 3px 3px 0 #0b070d;
+  display: grid;
+  grid-template-columns: auto 1fr auto;
+  gap: 2px 14px;
+  align-items: center;
+}
+.ik-room-map-navigation__name { margin: 0; font: bold 16px "Courier New", monospace; color: var(--ik-accent); }
+.ik-room-map-navigation__text { margin: 0; font-size: 14px; line-height: 1.35; }
+.ik-room-map-navigation__go { color: #1c1520; background: var(--ik-accent); padding: 4px 10px; font-weight: bold; text-decoration: none; border: 2px solid #1c1520; white-space: nowrap; }
+.ik-room-map-navigation__go:hover, .ik-room-map-navigation__go:focus-visible { background: #fff; outline: 2px solid var(--ik-accent); outline-offset: 2px; }
+.ik-room-map-navigation__plain { display: flex; flex-wrap: wrap; gap: 4px 14px; padding: 4px 16px 12px; font-size: 12px; }
+.ik-room-map-navigation__plain a { color: #cdb7e0; }
+@media (max-width: 560px) {
+  .ik-room-map-navigation__panel { grid-template-columns: 1fr; }
+  .ik-room-map-navigation__spot button span { display: none; }
+  .ik-room-map-navigation__go { justify-self: start; }
+}
+@keyframes ik-room-map-navigation-pulse {
+  0%, 100% { background: rgba(255, 233, 160, 0); }
+  50% { background: rgba(255, 233, 160, 0.14); }
+}
+@media (prefers-reduced-motion: reduce) {
+  .ik-room-map-navigation__spot button { animation: none; }
+}

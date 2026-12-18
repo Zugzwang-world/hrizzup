@@ -1,0 +1,236 @@
+/* Demo backdrop: the page is the desktop, the component fills it. */
+.ik-demo { margin: 0; }
+.ik-demo__stage {
+  min-height: 100vh;
+  box-sizing: border-box;
+  display: flex;
+  background: #0b6f6f;
+}
+
+/* Component */
+.ik-system-tray-clock {
+  --ik-font: Tahoma, Geneva, Verdana, sans-serif;
+  --ik-desk: #0b6f6f;
+  --ik-face: #c6c3b8;
+  --ik-light: #ffffff;
+  --ik-dark: #5b5950;
+  --ik-text: #111111;
+  --ik-accent: #1b2a78;
+  --ik-accent-text: #ffffff;
+  --ik-tip-bg: #fff6b8;
+  position: relative;
+  flex: 1;
+  min-height: min(600px, 100vh);
+  display: flex;
+  flex-direction: column;
+  font-family: var(--ik-font);
+  font-size: 15px;
+  color: var(--ik-text);
+  background-color: var(--ik-desk);
+  background-image: radial-gradient(rgba(255, 255, 255, 0.14) 1px, transparent 1.5px);
+  background-size: 16px 16px;
+}
+.ik-system-tray-clock__desk {
+  flex: 1;
+  display: flex;
+  flex-wrap: wrap;
+  align-content: flex-start;
+  gap: 28px;
+  padding: clamp(14px, 4vw, 48px);
+}
+.ik-system-tray-clock__note,
+.ik-system-tray-clock__log {
+  background: var(--ik-face);
+  border: 2px solid;
+  border-color: var(--ik-light) var(--ik-dark) var(--ik-dark) var(--ik-light);
+  box-shadow: 1px 1px 0 #000, 6px 6px 0 rgba(0, 0, 0, 0.3);
+  padding: 0 0 12px;
+  flex: 1 1 300px;
+  max-width: 440px;
+  min-height: 250px;
+  box-sizing: border-box;
+}
+.ik-system-tray-clock__note p,
+.ik-system-tray-clock__log-list { margin: 10px 12px 0; line-height: 1.45; }
+.ik-system-tray-clock__note-small { font-size: 13px; color: #3a3a34; }
+.ik-system-tray-clock__note-title,
+.ik-system-tray-clock__log-title {
+  margin: 0;
+  padding: 4px 8px;
+  font-size: 15px;
+  background: linear-gradient(90deg, var(--ik-accent), #4d6fd0);
+  color: var(--ik-accent-text);
+}
+.ik-system-tray-clock__log-list {
+  list-style: none;
+  padding: 8px;
+  min-height: 180px;
+  background: #fffdf0;
+  border: 2px solid;
+  border-color: var(--ik-dark) var(--ik-light) var(--ik-light) var(--ik-dark);
+  font-family: "Courier New", Courier, monospace;
+  font-size: 14px;
+}
+.ik-system-tray-clock__log-list li { margin: 0 0 3px; }
+.ik-system-tray-clock__log-list li::before { content: "> "; color: var(--ik-accent); }
+
+.ik-system-tray-clock__icons { flex: 1 0 100%; display: flex; flex-wrap: wrap; gap: 26px; margin: 8px 0 0; padding: 0; list-style: none; }
+.ik-system-tray-clock__icons li { width: 84px; text-align: center; font-size: 13px; color: #fff; text-shadow: 1px 1px 0 #000; }
+.ik-system-tray-clock__ico { display: block; width: 36px; height: 30px; margin: 0 auto 6px; background: #f0c24a; border: 2px solid #000; box-shadow: 2px 2px 0 rgba(0, 0, 0, 0.35); }
+.ik-system-tray-clock__ico--disk { background: linear-gradient(#bdbdbd 0 60%, #222 60%); border-radius: 3px; }
+.ik-system-tray-clock__ico--page { width: 26px; height: 34px; background: repeating-linear-gradient(#fff 0 5px, #9fb0d0 5px 6px); }
+.ik-system-tray-clock__ico--bin { width: 26px; height: 32px; background: repeating-linear-gradient(90deg, #cfd6d6 0 4px, #8a9494 4px 6px); border-radius: 2px 2px 6px 6px; }
+
+/* Taskbar */
+.ik-system-tray-clock__bar {
+  position: relative;
+  display: flex;
+  align-items: center;
+  gap: 4px;
+  padding: 5px 6px;
+  background: var(--ik-face);
+  border-top: 2px solid var(--ik-light);
+  box-shadow: 0 -1px 0 var(--ik-dark);
+}
+.ik-system-tray-clock__start,
+.ik-system-tray-clock__task,
+.ik-system-tray-clock__cal-today,
+.ik-system-tray-clock__cal-prev,
+.ik-system-tray-clock__cal-next {
+  font: inherit;
+  color: var(--ik-text);
+  background: var(--ik-face);
+  border: 2px solid;
+  border-color: var(--ik-light) var(--ik-dark) var(--ik-dark) var(--ik-light);
+  padding: 3px 8px;
+  cursor: pointer;
+}
+.ik-system-tray-clock__start { font-weight: 700; display: inline-flex; align-items: center; gap: 6px; }
+.ik-system-tray-clock__start-gem {
+  width: 14px; height: 14px;
+  background: conic-gradient(#d33 0 25%, #3a3 0 50%, #33d 0 75%, #eb2 0);
+  border: 1px solid #000;
+}
+.ik-system-tray-clock__sep { width: 2px; align-self: stretch; margin: 2px 2px; border-left: 1px solid var(--ik-dark); border-right: 1px solid var(--ik-light); }
+.ik-system-tray-clock__task { flex: 0 1 150px; min-width: 0; overflow: hidden; text-overflow: ellipsis; white-space: nowrap; text-align: left; }
+.ik-system-tray-clock__task--on {
+  font-weight: 700;
+  border-color: var(--ik-dark) var(--ik-light) var(--ik-light) var(--ik-dark);
+  background: repeating-conic-gradient(var(--ik-face) 0 25%, #dedbd0 0 50%) 0 0 / 4px 4px;
+}
+.ik-system-tray-clock__tray {
+  margin-left: auto;
+  display: flex;
+  align-items: center;
+  gap: 2px;
+  padding: 2px 4px;
+  border: 1px solid;
+  border-color: var(--ik-dark) var(--ik-light) var(--ik-light) var(--ik-dark);
+}
+.ik-system-tray-clock__icon,
+.ik-system-tray-clock__clock {
+  position: relative;
+  font: inherit;
+  color: var(--ik-text);
+  background: transparent;
+  border: 1px solid transparent;
+  padding: 2px 5px;
+  cursor: pointer;
+  line-height: 1.2;
+}
+.ik-system-tray-clock__icon { font-size: 20px; }
+.ik-system-tray-clock__icon--kettle { color: #a1260f; }
+.ik-system-tray-clock__icon--shield { color: #b07a00; }
+.ik-system-tray-clock__icon--net { color: #1b2a78; }
+.ik-system-tray-clock__icon--vol { color: #0b5a5a; }
+.ik-system-tray-clock__icon--muted { opacity: 0.45; text-decoration: line-through; }
+.ik-system-tray-clock__icon--off { opacity: 0.4; }
+.ik-system-tray-clock__icon:hover,
+.ik-system-tray-clock__clock:hover,
+.ik-system-tray-clock__clock[aria-expanded="true"],
+.ik-system-tray-clock__icon[aria-expanded="true"] {
+  border-color: var(--ik-light) var(--ik-dark) var(--ik-dark) var(--ik-light);
+}
+.ik-system-tray-clock__icon::after {
+  content: attr(data-ik-tip);
+  position: absolute;
+  right: 0;
+  bottom: calc(100% + 10px);
+  white-space: nowrap;
+  padding: 2px 6px;
+  font-size: 11px;
+  background: var(--ik-tip-bg);
+  border: 1px solid #000;
+  opacity: 0;
+  pointer-events: none;
+  transition: opacity 0.15s 0.3s;
+}
+.ik-system-tray-clock__icon:hover::after,
+.ik-system-tray-clock__icon:focus-visible::after { opacity: 1; }
+.ik-system-tray-clock__start:focus-visible,
+.ik-system-tray-clock__task:focus-visible,
+.ik-system-tray-clock__icon:focus-visible,
+.ik-system-tray-clock__clock:focus-visible,
+.ik-system-tray-clock__cal-today:focus-visible,
+.ik-system-tray-clock__cal-prev:focus-visible,
+.ik-system-tray-clock__cal-next:focus-visible,
+.ik-system-tray-clock__cal-cell:focus-visible,
+.ik-system-tray-clock__vol:focus-visible {
+  outline: 1px dotted var(--ik-text);
+  outline-offset: -4px;
+  box-shadow: 0 0 0 2px var(--ik-accent);
+}
+.ik-system-tray-clock__clock { font-size: 14px; min-width: 82px; text-align: center; }
+
+/* Popups */
+.ik-system-tray-clock__pop {
+  position: absolute;
+  bottom: calc(100% + 2px);
+  right: 4px;
+  background: var(--ik-face);
+  border: 2px solid;
+  border-color: var(--ik-light) var(--ik-dark) var(--ik-dark) var(--ik-light);
+  box-shadow: 1px 1px 0 #000, 5px 5px 0 rgba(0, 0, 0, 0.3);
+  padding: 8px;
+  z-index: 5;
+}
+.ik-system-tray-clock__pop[hidden] { display: none; }
+.ik-system-tray-clock__pop--vol { right: 90px; width: 130px; display: grid; gap: 6px; }
+.ik-system-tray-clock__pop--vol[hidden] { display: none; }
+.ik-system-tray-clock__vol { width: 100%; accent-color: var(--ik-accent); box-sizing: border-box; }
+.ik-system-tray-clock__vol-label { font-weight: 700; }
+.ik-system-tray-clock__pop--cal { width: min(250px, calc(100% - 8px)); box-sizing: border-box; }
+.ik-system-tray-clock__cal-date { margin: 0 0 6px; font-weight: 700; text-align: center; }
+.ik-system-tray-clock__cal-head { display: flex; align-items: center; justify-content: space-between; margin-bottom: 4px; }
+.ik-system-tray-clock__cal-prev,
+.ik-system-tray-clock__cal-next { padding: 1px 7px; font-size: 11px; }
+.ik-system-tray-clock__cal-grid {
+  display: grid;
+  grid-template-columns: repeat(7, 1fr);
+  gap: 1px;
+  background: #fffdf0;
+  padding: 3px;
+  border: 2px solid;
+  border-color: var(--ik-dark) var(--ik-light) var(--ik-light) var(--ik-dark);
+  text-align: center;
+}
+.ik-system-tray-clock__cal-dow { font-size: 10px; font-weight: 700; color: var(--ik-accent); padding: 2px 0; }
+.ik-system-tray-clock__cal-cell {
+  font: inherit; font-size: 12px; color: var(--ik-text);
+  background: transparent; border: 1px solid transparent; padding: 3px 0; cursor: default;
+}
+.ik-system-tray-clock__cal-cell--out { color: #77746a; }
+.ik-system-tray-clock__cal-cell--today { background: var(--ik-accent); color: var(--ik-accent-text); font-weight: 700; }
+.ik-system-tray-clock__cal-today { margin-top: 6px; width: 100%; }
+
+@media (max-width: 480px) {
+  .ik-system-tray-clock__task { display: none; }
+  .ik-system-tray-clock__tray { flex: 1; justify-content: flex-end; }
+  .ik-system-tray-clock__pop--vol { right: 4px; bottom: calc(100% + 2px); }
+  .ik-system-tray-clock__pop--vol:not([hidden]) { bottom: calc(100% + 2px); }
+  .ik-system-tray-clock__icon { padding: 2px 3px; }
+  .ik-system-tray-clock__clock { min-width: 58px; padding: 2px 3px; }
+}
+@media (prefers-reduced-motion: reduce) {
+  .ik-system-tray-clock__icon::after { transition: none; }
+}

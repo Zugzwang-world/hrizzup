@@ -1,0 +1,28 @@
+{
+  "id": "navigation/elevator-floor-nav",
+  "name": "Elevator floor navigation",
+  "category": "navigation",
+  "pattern": "elevator-floor-nav",
+  "summary": "A brushed-steel elevator panel whose round floor buttons are the site sections; doors close, the floor counter ticks, and the new room is revealed.",
+  "tags": ["elevator", "buttons", "floors", "sections", "panel", "menu"],
+  "aesthetics": ["os-retro", "handmade", "90s"],
+  "provenance": "common-pattern",
+  "sources": [],
+  "tokens": {
+    "--ik-steel": "panel and door metal",
+    "--ik-steel-dark": "metal shade",
+    "--ik-steel-light": "metal highlight",
+    "--ik-wall": "frame colour around the cab",
+    "--ik-lamp": "lit button and display colour",
+    "--ik-lamp-off": "spare unlit lamp colour",
+    "--ik-ink": "text colour",
+    "--ik-room": "paper colour of the floor card",
+    "--ik-font": "button label font",
+    "--ik-font-led": "display and plate font",
+    "--ik-ride-time": "door sliding time"
+  },
+  "slots": ["floor numbers and names", "room titles and text (the rooms object in script.js)", "building plate text", "starting floor (data-ik-start)"],
+  "js": true,
+  "motion": "js",
+  "a11y": "A labelled nav of real links with descriptive aria-labels; the current floor has aria-current and the room text is a polite live region; reduced motion skips the ride and doors."
+}

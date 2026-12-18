@@ -1,0 +1,26 @@
+{
+  "id": "text-effects/link-hover-effects",
+  "name": "Link hover effects",
+  "category": "text-effects",
+  "pattern": "link-hover-effects",
+  "summary": "Eight CSS-only link hover styles (underline grow, highlighter, brackets, wavy, arrow, stamp, strike, lift) on a photocopied zine page.",
+  "tags": ["links", "hover", "underline", "highlight", "css-only", "focus"],
+  "aesthetics": ["zine", "handmade", "minimal"],
+  "provenance": "common-pattern",
+  "sources": [],
+  "tokens": {
+    "--ik-font": "body font",
+    "--ik-head-font": "link and heading font",
+    "--ik-paper": "page colour",
+    "--ik-ink": "text colour",
+    "--ik-accent": "main hover colour",
+    "--ik-accent-2": "second hover and focus colour",
+    "--ik-marker": "highlighter colour",
+    "--ik-speed": "length of each transition"
+  },
+  "slots": ["link texts", "descriptions", "issue line", "title"],
+  "js": false,
+  "motion": "css",
+  "a11y": "Every effect also fires on keyboard focus and has a visible focus outline; with reduced motion the effects switch instantly without sliding.",
+  "seen_on": []
+}

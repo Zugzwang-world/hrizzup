@@ -1,0 +1,50 @@
+{
+  "id": "content/feature-warning-panel",
+  "name": "Feature warning panel",
+  "category": "content",
+  "pattern": "notice-warning-boxes",
+  "summary": "A hazard-taped notice that lists a site's loud features, each with a working switch, plus a few hidden achievements to find.",
+  "tags": [
+    "notice",
+    "warning",
+    "features",
+    "achievements",
+    "toggle",
+    "intro"
+  ],
+  "aesthetics": [
+    "cyber",
+    "arcade",
+    "maximalist"
+  ],
+  "provenance": "observed",
+  "sources": [
+    {
+      "site": "ne0nbandit.art",
+      "url": "https://ne0nbandit.art/",
+      "note": "A warning box with a heading and a bulleted list of the site's features: chromatic aberration, autoplay music, decorative gifs and hidden achievements."
+    }
+  ],
+  "tokens": {
+    "--ik-bg": "panel background",
+    "--ik-ink": "body text",
+    "--ik-warn": "warning yellow",
+    "--ik-warn-dark": "tape and sign dark colour",
+    "--ik-ghost-a": "left colour ghost",
+    "--ik-ghost-b": "right colour ghost and focus",
+    "--ik-line": "dashed row lines and shadow",
+    "--ik-ok": "checked and success green",
+    "--ik-display": "heading font",
+    "--ik-body": "body font"
+  },
+  "slots": [
+    "title",
+    "lede sentence",
+    "feature rows (bold name plus description)",
+    "hint text",
+    "enter button label"
+  ],
+  "js": true,
+  "motion": "css",
+  "a11y": "Features are native checkboxes with visible focus, the achievement messages are a polite live region, motion stops under reduced motion, and the pink and cyan ghosts are only decoration over high-contrast text."
+}

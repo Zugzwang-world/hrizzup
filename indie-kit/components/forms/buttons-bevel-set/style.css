@@ -1,0 +1,90 @@
+/* Demo backdrop: a teal desktop with a beige dialog box. */
+.ik-demo { margin: 0; }
+.ik-demo__stage {
+  min-height: 100vh;
+  box-sizing: border-box;
+  display: grid;
+  place-items: center;
+  padding: 16px;
+  background-color: #2f7f86;
+  background-image: repeating-conic-gradient(#2a747b 0 25%, #2f7f86 0 50%);
+  background-size: 4px 4px;
+  font-family: "MS Sans Serif", Tahoma, Geneva, Verdana, sans-serif;
+}
+.ik-demo__window {
+  width: min(840px, 100%);
+  background: #d4cfbf;
+  box-shadow: inset -1px -1px #3d3a33, inset 1px 1px #fffdf5, inset -2px -2px #8a8678, inset 2px 2px #ebe7d9, 6px 6px 0 rgba(0, 0, 0, 0.35);
+  padding: 4px;
+  box-sizing: border-box;
+}
+.ik-demo__titlebar {
+  background: linear-gradient(90deg, #5a2a72, #b25fa0);
+  color: #fff;
+  font-weight: bold;
+  font-size: clamp(14px, 2.8vw, 20px);
+  padding: 4px 8px;
+}
+.ik-demo__body { padding: clamp(14px, 5vw, 44px); }
+.ik-demo__msg { margin: 0 0 22px; font-size: clamp(15px, 3vw, 24px); color: #1d1b16; line-height: 1.4; }
+.ik-demo__row { display: flex; flex-wrap: wrap; gap: 12px; margin-bottom: 18px; }
+.ik-demo__hint { margin: 8px 0 0; font-size: 15px; color: #3d3a33; }
+
+/* Component */
+.ik-buttons-bevel-set {
+  --ik-face: #d4cfbf;
+  --ik-light: #fffdf5;
+  --ik-light-soft: #ebe7d9;
+  --ik-shadow: #8a8678;
+  --ik-edge: #26231d;
+  --ik-text: #1d1b16;
+  --ik-text-disabled: #77735f;
+  --ik-font: "MS Sans Serif", Tahoma, Geneva, Verdana, sans-serif;
+  --ik-size: clamp(15px, 3vw, 22px);
+  --ik-pad: 0.55em 1.5em;
+  box-sizing: border-box;
+  min-width: 6.5em;
+  margin: 0;
+  padding: var(--ik-pad);
+  border: 0;
+  border-radius: 0;
+  background: var(--ik-face);
+  color: var(--ik-text);
+  font: var(--ik-size) / 1.2 var(--ik-font);
+  cursor: pointer;
+  box-shadow: inset -1px -1px var(--ik-edge), inset 1px 1px var(--ik-light), inset -2px -2px var(--ik-shadow), inset 2px 2px var(--ik-light-soft);
+}
+.ik-buttons-bevel-set:active,
+.ik-buttons-bevel-set[aria-pressed="true"] {
+  padding: calc(0.55em + 1px) 1.5em calc(0.55em - 1px) calc(1.5em + 1px);
+  box-shadow: inset -1px -1px var(--ik-light), inset 1px 1px var(--ik-edge), inset -2px -2px var(--ik-light-soft), inset 2px 2px var(--ik-shadow);
+}
+.ik-buttons-bevel-set[aria-pressed="true"] {
+  background-color: var(--ik-light-soft);
+  background-image: repeating-conic-gradient(var(--ik-light-soft) 0 25%, var(--ik-face) 0 50%);
+  background-size: 2px 2px;
+}
+.ik-buttons-bevel-set:focus-visible {
+  outline: 1px dotted var(--ik-text);
+  outline-offset: -6px;
+}
+.ik-buttons-bevel-set--default {
+  box-shadow: 0 0 0 1px var(--ik-edge), inset -1px -1px var(--ik-edge), inset 1px 1px var(--ik-light), inset -2px -2px var(--ik-shadow), inset 2px 2px var(--ik-light-soft);
+  margin: 1px;
+}
+.ik-buttons-bevel-set--default:active {
+  box-shadow: 0 0 0 1px var(--ik-edge), inset -1px -1px var(--ik-light), inset 1px 1px var(--ik-edge), inset -2px -2px var(--ik-light-soft), inset 2px 2px var(--ik-shadow);
+}
+.ik-buttons-bevel-set--wide { min-width: min(18em, 100%); }
+.ik-buttons-bevel-set--tool { min-width: 2.6em; padding: 0.55em 0; text-align: center; }
+.ik-buttons-bevel-set--tool:active,
+.ik-buttons-bevel-set--tool[aria-pressed="true"] { padding: calc(0.55em + 1px) 0 calc(0.55em - 1px) 1px; }
+.ik-buttons-bevel-set:disabled {
+  color: var(--ik-light);
+  text-shadow: 1px 1px var(--ik-shadow);
+  cursor: default;
+}
+.ik-buttons-bevel-set:disabled:active {
+  padding: var(--ik-pad);
+  box-shadow: inset -1px -1px var(--ik-edge), inset 1px 1px var(--ik-light), inset -2px -2px var(--ik-shadow), inset 2px 2px var(--ik-light-soft);
+}

@@ -1,0 +1,16 @@
+interactions/bubble-wrap-pop
+interactions/cheat-code-typing
+interactions/click-burst-particles
+interactions/confetti-on-click
+interactions/cursor-custom-set
+interactions/cursor-pet-follower
+interactions/cursor-trail-shapes
+interactions/cursor-trail-sparkles
+interactions/cursor-trail-text
+interactions/custom-context-menu
+interactions/dont-click-button
+interactions/draggable-stickers
+interactions/eyes-follow-cursor
+interactions/flashlight-dark-reveal
+interactions/flip-card
+interactions/fridge-magnets-poetry

@@ -1,0 +1,26 @@
+{
+  "id": "content/favourites-media-shelf",
+  "name": "Favourites media shelf",
+  "category": "content",
+  "pattern": "favourites-media-shelf",
+  "summary": "A wooden bookcase of favourite books, tapes and games drawn in CSS; click one to read your note about it.",
+  "tags": ["favourites", "shelf", "books", "music", "games", "collection", "grid"],
+  "aesthetics": ["handmade", "cottagecore", "stationery"],
+  "provenance": "common-pattern",
+  "sources": [],
+  "tokens": {
+    "--ik-font": "font",
+    "--ik-wood": "case colour",
+    "--ik-wood-dark": "case shadow edge",
+    "--ik-wood-light": "case highlight and shelf boards",
+    "--ik-back": "back panel colour",
+    "--ik-card-bg": "note card and label paper",
+    "--ik-card-text": "note card text",
+    "--ik-accent": "kind label colour",
+    "--ik-focus": "selected and focus ring"
+  },
+  "slots": ["shelf title", "items (data-title, data-kind, data-note on each button)", "spine colours (--ik-c per item)"],
+  "js": true,
+  "motion": "css",
+  "a11y": "Each item is a real button with aria-pressed; the note card is a polite live region; Tab reaches every item; selected items are outlined as well as lifted; with reduced motion items do not slide."
+}

@@ -1,0 +1,34 @@
+{
+  "id": "audio/cooking-playlist-trio",
+  "name": "Cooking playlist trio",
+  "category": "audio",
+  "pattern": "player-playlist",
+  "summary": "Three home-made kitchen players sharing one synth: a recipe-card playlist, a toaster whose toast rises with the song, and a tiny egg-timer widget.",
+  "tags": ["player", "playlist", "widget", "recipe", "toaster", "mini", "webaudio", "kitchen"],
+  "aesthetics": ["handmade", "cottagecore", "stationery"],
+  "provenance": "observed",
+  "sources": [
+    {
+      "site": "pirahxcx.neocities.org",
+      "url": "https://pirahxcx.neocities.org/",
+      "note": "A page with several self-built music players, a small mini widget, and a cooking-themed playlist."
+    }
+  ],
+  "tokens": {
+    "--ik-paper": "card paper",
+    "--ik-rule": "ruled line colour",
+    "--ik-ink": "text and outline colour",
+    "--ik-tomato": "main accent",
+    "--ik-mint": "toaster colour",
+    "--ik-mint-dark": "toaster shade",
+    "--ik-chrome": "toaster lever chrome",
+    "--ik-mark": "highlighter yellow",
+    "--ik-hand": "handwriting font",
+    "--ik-font": "body font"
+  },
+  "slots": ["recipe steps (li with data-seed, data-bpm, data-mode, data-root, data-wave)", "toaster slices (buttons with the same data)", "widget name and data", "card title lines"],
+  "js": true,
+  "motion": "js",
+  "a11y": "Every player is made of native buttons and a range input with names; only one plays at a time; sound starts on a click; the toaster and card announce their state in live regions; reduced motion removes the lever and toast transitions.",
+  "seen_on": []
+}

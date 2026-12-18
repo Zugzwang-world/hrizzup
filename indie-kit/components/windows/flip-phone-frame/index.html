@@ -1,0 +1,72 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Flip phone frame - indie-kit</title>
+<link rel="stylesheet" href="style.css">
+</head>
+<body class="ik-demo">
+<main class="ik-demo__stage">
+<p class="ik-demo__note ik-demo__note--left">Texts I have kept since 2004:<br>"u up?" &times; 0<br>"bring bread" &times; 41<br>"look at the moon" &times; 12</p>
+<!-- ik:start -->
+<div class="ik-flip-phone-frame" data-ik-open="true">
+  <div class="ik-flip-phone-frame__phone">
+    <div class="ik-flip-phone-frame__lid">
+      <div class="ik-flip-phone-frame__front">
+        <span class="ik-flip-phone-frame__speaker" aria-hidden="true"></span>
+        <div class="ik-flip-phone-frame__lcd" role="region" aria-label="Phone screen" data-ik-lcd>
+          <div class="ik-flip-phone-frame__status" aria-hidden="true"><span class="ik-flip-phone-frame__bars"><i></i><i></i><i></i><i></i></span><span data-ik-title>INBOX</span><span class="ik-flip-phone-frame__batt"></span></div>
+          <div class="ik-flip-phone-frame__view" data-ik-view="inbox">
+            <ul class="ik-flip-phone-frame__list" data-ik-list>
+              <li data-ik-from="Bea" data-ik-body="did u water the cactus?? he texted me in a dream">Bea &middot; did u water the cactus??</li>
+              <li data-ik-from="Dad" data-ik-body="Look at moon. Is big. Love Dad">Dad &middot; Look at moon.</li>
+              <li data-ik-from="Pizza Pal" data-ik-body="Your order is 2 minutes away and slightly warm. We believe in you.">Pizza Pal &middot; Your order</li>
+              <li data-ik-from="Kit" data-ik-body="ring me when u find the good ringtone. the cricket one">Kit &middot; ring me when u</li>
+            </ul>
+          </div>
+          <div class="ik-flip-phone-frame__view" data-ik-view="message" hidden>
+            <p class="ik-flip-phone-frame__from" data-ik-msgfrom></p>
+            <p class="ik-flip-phone-frame__body" data-ik-msgbody></p>
+          </div>
+          <div class="ik-flip-phone-frame__view" data-ik-view="dial" hidden>
+            <p class="ik-flip-phone-frame__dialhint">Enter number:</p>
+            <p class="ik-flip-phone-frame__dial" data-ik-dial aria-live="polite">_</p>
+          </div>
+          <div class="ik-flip-phone-frame__softs" aria-hidden="true"><span data-ik-softl>Read</span><span data-ik-softr>Dial</span></div>
+        </div>
+      </div>
+      <div class="ik-flip-phone-frame__back" aria-hidden="true">
+        <span class="ik-flip-phone-frame__outer"><b>9:41</b><i>1 new msg</i></span>
+      </div>
+    </div>
+    <div class="ik-flip-phone-frame__base" data-ik-keys>
+      <div class="ik-flip-phone-frame__navrow">
+        <button type="button" class="ik-flip-phone-frame__soft" data-ik-key="softl" aria-label="Left soft key">&#9644;</button>
+        <div class="ik-flip-phone-frame__ring" role="group" aria-label="Navigation">
+          <button type="button" class="ik-flip-phone-frame__nav ik-flip-phone-frame__nav--up" data-ik-key="up" aria-label="Up">&#9650;</button>
+          <button type="button" class="ik-flip-phone-frame__nav ik-flip-phone-frame__nav--ok" data-ik-key="ok" aria-label="OK">OK</button>
+          <button type="button" class="ik-flip-phone-frame__nav ik-flip-phone-frame__nav--down" data-ik-key="down" aria-label="Down">&#9660;</button>
+        </div>
+        <button type="button" class="ik-flip-phone-frame__soft" data-ik-key="softr" aria-label="Right soft key">&#9644;</button>
+      </div>
+      <div class="ik-flip-phone-frame__callrow">
+        <button type="button" class="ik-flip-phone-frame__call" data-ik-key="call" aria-label="Call">Call</button>
+        <button type="button" class="ik-flip-phone-frame__call ik-flip-phone-frame__call--end" data-ik-key="end" aria-label="End">End</button>
+      </div>
+      <div class="ik-flip-phone-frame__pad">
+        <button type="button" data-ik-key="1">1</button><button type="button" data-ik-key="2">2<small>abc</small></button><button type="button" data-ik-key="3">3<small>def</small></button>
+        <button type="button" data-ik-key="4">4<small>ghi</small></button><button type="button" data-ik-key="5">5<small>jkl</small></button><button type="button" data-ik-key="6">6<small>mno</small></button>
+        <button type="button" data-ik-key="7">7<small>pqrs</small></button><button type="button" data-ik-key="8">8<small>tuv</small></button><button type="button" data-ik-key="9">9<small>wxyz</small></button>
+        <button type="button" data-ik-key="*">*</button><button type="button" data-ik-key="0">0</button><button type="button" data-ik-key="#">#</button>
+      </div>
+    </div>
+  </div>
+  <button type="button" class="ik-flip-phone-frame__flip" data-ik-flip aria-pressed="true">Close the phone</button>
+</div>
+<!-- ik:end -->
+<p class="ik-demo__note ik-demo__note--right">Battery: 2 bars.<br>Snake high score:<br>a number I will not say.</p>
+</main>
+<script src="script.js"></script>
+</body>
+</html>

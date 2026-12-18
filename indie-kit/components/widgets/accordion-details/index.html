@@ -1,0 +1,48 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Accordion - indie-kit</title>
+<link rel="stylesheet" href="style.css">
+</head>
+<body class="ik-demo">
+<main class="ik-demo__stage">
+<!-- ik:start -->
+<section class="ik-accordion-details" data-ik-single="true" aria-labelledby="ik-ad-title">
+  <header class="ik-accordion-details__head">
+    <p class="ik-accordion-details__crest" aria-hidden="true">&#9790;</p>
+    <h1 class="ik-accordion-details__title" id="ik-ad-title">The Hollow Lantern Inn: Questions</h1>
+    <p class="ik-accordion-details__sub">asked often, answered sometimes, by the innkeeper</p>
+  </header>
+  <div class="ik-accordion-details__tools">
+    <button type="button" class="ik-accordion-details__tool" data-ik-action="open">open all</button>
+    <button type="button" class="ik-accordion-details__tool" data-ik-action="close">close all</button>
+    <label class="ik-accordion-details__single"><input type="checkbox" checked> one at a time</label>
+  </div>
+  <details class="ik-accordion-details__item" open>
+    <summary class="ik-accordion-details__summary"><span>Is the inn really haunted?</span></summary>
+    <div class="ik-accordion-details__body"><p>Only on Tuesdays, and only a little. The ghost is a polite sort who rearranges the spoons. If you find them sorted by size, say thank you and carry on.</p></div>
+  </details>
+  <details class="ik-accordion-details__item">
+    <summary class="ik-accordion-details__summary"><span>What time is supper?</span></summary>
+    <div class="ik-accordion-details__body"><p>Supper is served when the big bell rings, which is when the cook finishes the soup. This is usually around seven. Bring your own candle for the walk to the dining hall.</p></div>
+  </details>
+  <details class="ik-accordion-details__item">
+    <summary class="ik-accordion-details__summary"><span>Can I bring my raven?</span></summary>
+    <div class="ik-accordion-details__body"><p>Ravens stay in the east stable with the other poets. They are welcome, but they are not allowed to read the guest book aloud.</p></div>
+  </details>
+  <details class="ik-accordion-details__item">
+    <summary class="ik-accordion-details__summary"><span>How do I find the cellar door?</span></summary>
+    <div class="ik-accordion-details__body"><p>You do not. The cellar door finds you, usually after midnight and always when you are carrying something fragile. Do not follow the draught.</p></div>
+  </details>
+  <details class="ik-accordion-details__item">
+    <summary class="ik-accordion-details__summary"><span>What if I lose my room key?</span></summary>
+    <div class="ik-accordion-details__body"><p>Knock three times and say your name. The door is very sentimental and will usually let you in out of pity.</p></div>
+  </details>
+</section>
+<!-- ik:end -->
+</main>
+<script src="script.js"></script>
+</body>
+</html>

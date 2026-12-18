@@ -1,0 +1,29 @@
+{
+  "id": "navigation/keyboard-shortcut-nav",
+  "name": "Keyboard shortcut navigation",
+  "category": "navigation",
+  "pattern": "keyboard-shortcut-nav",
+  "summary": "Press a letter to switch pages: chunky 3D keycaps that sink when pressed, a help toggle on the question mark and a screen showing the page.",
+  "tags": ["keyboard", "shortcuts", "hotkeys", "keys", "navigation", "keycaps", "accessibility"],
+  "aesthetics": ["arcade", "handmade", "minimal"],
+  "provenance": "common-pattern",
+  "sources": [],
+  "tokens": {
+    "--ik-bg": "cabinet background",
+    "--ik-panel": "screen paper colour",
+    "--ik-panel-text": "screen text colour",
+    "--ik-key-top": "keycap top",
+    "--ik-key-side": "keycap side and inner frame",
+    "--ik-key-text": "keycap letter",
+    "--ik-accent": "highlight orange",
+    "--ik-text": "text colour on the cabinet",
+    "--ik-font": "body font",
+    "--ik-head-font": "heading font",
+    "--ik-press-time": "keycap press time"
+  },
+  "slots": ["title and tip line", "keys (data-ik-key, data-ik-target, label)", "panels (data-ik-panel)"],
+  "js": true,
+  "motion": "css",
+  "a11y": "Each shortcut is also a real button with aria-keyshortcuts and aria-pressed; shortcuts are ignored while typing in fields and with modifier keys; the screen is a polite live region; reduced motion removes the press transition.",
+  "seen_on": []
+}

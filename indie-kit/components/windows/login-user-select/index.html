@@ -1,0 +1,54 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Login user select - indie-kit</title>
+<link rel="stylesheet" href="style.css">
+</head>
+<body class="ik-demo">
+<main class="ik-demo__stage">
+<!-- ik:start -->
+<div class="ik-login-user-select">
+  <div class="ik-login-user-select__top"><span class="ik-login-user-select__os">Plumdesk 3</span></div>
+  <div class="ik-login-user-select__middle">
+    <div class="ik-login-user-select__intro">
+      <h1 class="ik-login-user-select__welcome">welcome</h1>
+      <p class="ik-login-user-select__sub">To begin, click your name</p>
+    </div>
+    <div class="ik-login-user-select__panel">
+      <ul class="ik-login-user-select__users">
+        <li><button type="button" class="ik-login-user-select__user" data-ik-user="Juniper" data-ik-pass="marmalade" data-ik-hint="the jam on my toast" data-ik-colour="1"><span class="ik-login-user-select__avatar ik-login-user-select__avatar--1" aria-hidden="true"></span><span class="ik-login-user-select__name">Juniper</span><span class="ik-login-user-select__role">site owner</span></button></li>
+        <li><button type="button" class="ik-login-user-select__user" data-ik-user="Pip" data-ik-pass="pigeon" data-ik-hint="what lives on my windowsill" data-ik-colour="2"><span class="ik-login-user-select__avatar ik-login-user-select__avatar--2" aria-hidden="true"></span><span class="ik-login-user-select__name">Pip</span><span class="ik-login-user-select__role">webring friend</span></button></li>
+        <li><button type="button" class="ik-login-user-select__user" data-ik-user="Moth" data-ik-pass="lamplight" data-ik-hint="what I cannot resist" data-ik-colour="3"><span class="ik-login-user-select__avatar ik-login-user-select__avatar--3" aria-hidden="true"></span><span class="ik-login-user-select__name">Moth</span><span class="ik-login-user-select__role">night visitor</span></button></li>
+        <li><button type="button" class="ik-login-user-select__user" data-ik-user="Guest" data-ik-colour="4"><span class="ik-login-user-select__avatar ik-login-user-select__avatar--4" aria-hidden="true"></span><span class="ik-login-user-select__name">Guest</span><span class="ik-login-user-select__role">no password needed</span></button></li>
+      </ul>
+      <form class="ik-login-user-select__form" action="#" hidden>
+        <p class="ik-login-user-select__who"></p>
+        <label class="ik-login-user-select__label" for="ik-lus-pass">Type your password</label>
+        <div class="ik-login-user-select__row">
+          <input id="ik-lus-pass" class="ik-login-user-select__pass" type="password" autocomplete="off">
+          <button type="submit" class="ik-login-user-select__go" aria-label="Log in">&#10140;</button>
+        </div>
+        <p class="ik-login-user-select__hint"></p>
+        <p class="ik-login-user-select__err" role="alert"></p>
+        <button type="button" class="ik-login-user-select__back" data-ik-act="back">&laquo; Pick someone else</button>
+      </form>
+      <div class="ik-login-user-select__welcome-card" hidden>
+        <h2 class="ik-login-user-select__hello"></h2>
+        <p class="ik-login-user-select__note">You are in. The kettle is on, the guestbook is open, and nobody has touched your sticker collection.</p>
+        <button type="button" class="ik-login-user-select__out" data-ik-act="logout">Log off</button>
+      </div>
+    </div>
+  </div>
+  <div class="ik-login-user-select__bottom">
+    <button type="button" class="ik-login-user-select__power" data-ik-act="power"><span class="ik-login-user-select__power-icon" aria-hidden="true"></span>Turn off</button>
+    <span class="ik-login-user-select__tip">Forgot a password? Each name comes with a hint. Guest needs none.</span>
+  </div>
+  <div class="ik-login-user-select__off" hidden><button type="button" class="ik-login-user-select__wake" data-ik-act="wake">Screen is off. Press to turn on.</button></div>
+</div>
+<!-- ik:end -->
+</main>
+<script src="script.js"></script>
+</body>
+</html>

@@ -1,0 +1,99 @@
+/* Demo backdrop: the component is the whole page. */
+.ik-demo { margin: 0; }
+.ik-demo__stage { min-height: 100vh; display: grid; background: #2a1a4a; }
+
+/* Component */
+.ik-confetti-drift {
+  --ik-font: Impact, "Arial Narrow Bold", "Trebuchet MS", sans-serif;
+  --ik-body-font: "Trebuchet MS", Tahoma, sans-serif;
+  --ik-bg-top: #3c2373;
+  --ik-bg-low: #7a2e7e;
+  --ik-c1: #ff5d73;
+  --ik-c2: #ffd23f;
+  --ik-c3: #3ddc97;
+  --ik-c4: #4cc9f0;
+  --ik-c5: #ffffff;
+  --ik-card: #fff9ec;
+  --ik-ink: #35204f;
+  position: relative;
+  isolation: isolate;
+  overflow: hidden;
+  box-sizing: border-box;
+  min-height: 100vh;
+  padding: clamp(70px, 14vw, 100px) clamp(16px, 5vw, 48px) clamp(16px, 5vw, 48px);
+  display: grid;
+  place-items: center;
+  background: linear-gradient(to bottom, var(--ik-bg-top), var(--ik-bg-low));
+  font-family: var(--ik-body-font);
+  color: var(--ik-ink);
+}
+.ik-confetti-drift__bunting {
+  position: absolute;
+  top: 0; left: 0;
+  width: 100%;
+  height: clamp(44px, 9vw, 70px);
+  pointer-events: none;
+  z-index: 2;
+}
+.ik-confetti-drift__string { fill: none; stroke: #f5e9cf; stroke-width: 2; vector-effect: non-scaling-stroke; }
+.ik-confetti-drift__flag { stroke: rgba(0, 0, 0, 0.18); stroke-width: 1; vector-effect: non-scaling-stroke; transform-box: fill-box; transform-origin: 50% 0; animation: ik-confetti-drift-flutter 3.2s ease-in-out infinite alternate; }
+.ik-confetti-drift__flag--1 { fill: var(--ik-c1); }
+.ik-confetti-drift__flag--2 { fill: var(--ik-c2); animation-delay: -0.6s; }
+.ik-confetti-drift__flag--3 { fill: var(--ik-c3); animation-delay: -1.2s; }
+.ik-confetti-drift__flag--4 { fill: var(--ik-c4); animation-delay: -1.8s; }
+.ik-confetti-drift__flag--5 { fill: var(--ik-c5); animation-delay: -2.4s; }
+.ik-confetti-drift__canvas {
+  position: absolute;
+  inset: 0;
+  width: 100%; height: 100%;
+  z-index: 1;
+}
+.ik-confetti-drift__card {
+  position: relative;
+  z-index: 1;
+  box-sizing: border-box;
+  width: min(100%, 440px);
+  padding: 22px 26px;
+  background: var(--ik-card);
+  border: 4px dashed var(--ik-ink);
+  border-radius: 6px;
+  outline: 6px solid var(--ik-card);
+  box-shadow: 0 0 0 6px var(--ik-c1), 10px 12px 0 6px rgba(20, 8, 48, 0.4);
+  text-align: center;
+  transform: rotate(-1.5deg);
+}
+.ik-confetti-drift__kicker { margin: 0; font-size: 13px; letter-spacing: 0.2em; text-transform: uppercase; }
+.ik-confetti-drift__title {
+  margin: 2px 0 8px;
+  font: clamp(40px, 11vw, 64px)/1 var(--ik-font);
+  letter-spacing: 0.02em;
+  color: var(--ik-c1);
+  -webkit-text-stroke: 2px var(--ik-ink);
+  paint-order: stroke fill;
+  text-shadow: 4px 4px 0 var(--ik-c2);
+}
+.ik-confetti-drift__text { margin: 0 0 14px; font-size: 15px; line-height: 1.55; }
+.ik-confetti-drift__row { margin: 0; display: flex; flex-wrap: wrap; gap: 10px; justify-content: center; align-items: center; }
+.ik-confetti-drift__link { color: var(--ik-ink); font-weight: 700; }
+.ik-confetti-drift__link:focus-visible { outline: 3px solid var(--ik-c1); outline-offset: 3px; }
+.ik-confetti-drift__pop {
+  padding: 8px 14px;
+  font: bold 14px var(--ik-body-font);
+  color: #fff;
+  background: #c2263f;
+  border: 2px solid var(--ik-ink);
+  border-radius: 999px;
+  box-shadow: 0 4px 0 var(--ik-ink);
+  cursor: pointer;
+}
+.ik-confetti-drift__pop:active { transform: translateY(2px); box-shadow: 0 2px 0 var(--ik-ink); }
+.ik-confetti-drift__pop:focus-visible { outline: 3px solid var(--ik-ink); outline-offset: 3px; }
+
+@keyframes ik-confetti-drift-flutter {
+  from { transform: rotate(-4deg); }
+  to { transform: rotate(4deg); }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .ik-confetti-drift__flag { animation: none; }
+}

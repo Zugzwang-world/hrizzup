@@ -1,0 +1,28 @@
+{
+  "id": "media/photo-album-flip",
+  "name": "Photo album flip",
+  "category": "media",
+  "pattern": "photo-album-flip",
+  "summary": "A cloth-bound photo album with 3D page turns, corner-mounted prints and handwritten captions.",
+  "tags": ["album", "flip", "photos", "book", "3d", "pages"],
+  "aesthetics": ["handmade", "stationery", "cottagecore"],
+  "provenance": "common-pattern",
+  "sources": [],
+  "tokens": {
+    "--ik-font": "handwriting font",
+    "--ik-cover": "cover colour",
+    "--ik-cover-edge": "cover edge colour",
+    "--ik-cover-text": "cover lettering colour",
+    "--ik-page": "paper colour",
+    "--ik-page-dark": "paper edge colour",
+    "--ik-ink": "text colour",
+    "--ik-corner": "photo corner colour",
+    "--ik-flip-time": "page turn duration",
+    "--ik-ratio": "reserved page ratio"
+  },
+  "slots": ["cover title", "page photos and captions", "notes"],
+  "js": true,
+  "motion": "css",
+  "a11y": "Back and Next are real buttons that disable at the ends; arrow keys turn pages; the counter is a status region; reduced motion swaps pages instantly.",
+  "seen_on": []
+}

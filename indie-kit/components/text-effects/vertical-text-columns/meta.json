@@ -1,0 +1,24 @@
+{
+  "id": "text-effects/vertical-text-columns",
+  "name": "Vertical text columns",
+  "category": "text-effects",
+  "pattern": "vertical-text-columns",
+  "summary": "Poems set in vertical right-to-left columns with writing-mode, on a scroll of washi paper, with a switch back to horizontal text.",
+  "tags": ["vertical", "writing-mode", "columns", "poem", "scroll", "typography"],
+  "aesthetics": ["stationery", "zine", "minimal", "handmade"],
+  "provenance": "common-pattern",
+  "sources": [],
+  "tokens": {
+    "--ik-font": "serif font",
+    "--ik-paper": "paper colour",
+    "--ik-ink": "text colour",
+    "--ik-accent": "title, heading and seal colour",
+    "--ik-rule": "column divider colour",
+    "--ik-col-gap": "space between columns",
+    "--ik-size": "text size"
+  },
+  "slots": ["title", "column headings", "poem lines", "seal character", "button labels"],
+  "js": true,
+  "motion": "none",
+  "a11y": "Text is real text in DOM order; the direction switch is a native button with aria-pressed and the choice is remembered; narrow screens let the scroll pan sideways inside its own frame."
+}

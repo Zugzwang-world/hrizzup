@@ -1,0 +1,51 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Riddle door - indie-kit</title>
+<link rel="stylesheet" href="style.css">
+</head>
+<body class="ik-demo">
+<main class="ik-demo__stage">
+<!-- ik:start -->
+<section class="ik-password-door" data-ik-hint-after="2" aria-label="Riddle door">
+  <div class="ik-password-door__scene">
+    <div class="ik-password-door__arch">
+      <div class="ik-password-door__room" aria-hidden="false">
+        <p class="ik-password-door__secret-title">The Snug Room</p>
+        <p class="ik-password-door__secret">Welcome in, clever one. The kettle is on, the good biscuits are in the tin with the owl on it, and you are now an honorary member of the Lantern Club.</p>
+        <span class="ik-password-door__glow" aria-hidden="true"></span>
+      </div>
+      <div class="ik-password-door__leaf" aria-hidden="true">
+        <span class="ik-password-door__plank"></span><span class="ik-password-door__plank"></span><span class="ik-password-door__plank"></span>
+        <span class="ik-password-door__ring"></span>
+        <span class="ik-password-door__eye"></span>
+      </div>
+    </div>
+    <div class="ik-password-door__step" aria-hidden="true"></div>
+  </div>
+  <div class="ik-password-door__panel">
+    <p class="ik-password-door__kicker">The door asks:</p>
+    <p class="ik-password-door__riddle" aria-live="polite">Hands but no gloves, a face but no nose; I tick on while everyone sleeps.</p>
+    <form class="ik-password-door__form">
+      <label class="ik-password-door__lab" for="ik-password-door-in">Your answer (one word)</label>
+      <div class="ik-password-door__row">
+        <input id="ik-password-door-in" class="ik-password-door__input" type="text" autocomplete="off" autocapitalize="none" spellcheck="false" maxlength="24">
+        <button type="submit" class="ik-password-door__knock">Knock</button>
+      </div>
+    </form>
+    <p class="ik-password-door__msg" aria-live="polite">The door waits, very patiently.</p>
+    <p class="ik-password-door__tries">tries: <b class="ik-password-door__count">0</b></p>
+    <div class="ik-password-door__buttons">
+      <button type="button" class="ik-password-door__btn" data-ik-act="next">Another riddle</button>
+      <button type="button" class="ik-password-door__btn" data-ik-act="lock">Lock the door</button>
+    </div>
+    <p class="ik-password-door__note">A toy: the answers live in the page, so it keeps out nobody who views source. Fine for fun, never for secrets.</p>
+  </div>
+</section>
+<!-- ik:end -->
+</main>
+<script src="script.js"></script>
+</body>
+</html>

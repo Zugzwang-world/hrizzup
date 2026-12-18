@@ -1,0 +1,26 @@
+{
+  "id": "backgrounds/tile-patterns-set",
+  "name": "Tile patterns set",
+  "category": "backgrounds",
+  "pattern": "tile-patterns-set",
+  "summary": "Seven seamless tiled page backgrounds in pure CSS: checker, gingham, polka dots, stripes, argyle, stars and hearts, each driven by colour tokens.",
+  "tags": ["tiles", "pattern", "wallpaper", "gingham", "stars", "hearts", "background"],
+  "aesthetics": ["kawaii", "stationery", "web1", "handmade"],
+  "provenance": "common-pattern",
+  "sources": [],
+  "tokens": {
+    "--ik-font": "label font",
+    "--ik-bg": "base colour of the pattern",
+    "--ik-fg": "pattern colour",
+    "--ik-line": "stitch colour (argyle)",
+    "--ik-tile": "size of one repeat",
+    "--ik-label-bg": "label background",
+    "--ik-label-text": "label text",
+    "--ik-label-edge": "label border and shadow"
+  },
+  "slots": ["label name and note (delete the label to use the pattern bare)"],
+  "js": false,
+  "motion": "none",
+  "a11y": "Patterns are purely decorative pseudo-elements with no interaction; the label is dark text on cream so text stays readable over any tile.",
+  "seen_on": []
+}

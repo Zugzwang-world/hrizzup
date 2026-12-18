@@ -1,0 +1,43 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Pet shelf quartet - indie-kit</title>
+<link rel="stylesheet" href="style.css">
+</head>
+<body class="ik-demo">
+<main class="ik-demo__stage">
+<!-- ik:start -->
+<section class="ik-pet-shelf-quartet" aria-label="My four pocket pets">
+  <h1 class="ik-pet-shelf-quartet__title">the pocket pet shelf</h1>
+  <ul class="ik-pet-shelf-quartet__shelf">
+    <li><a href="#" class="ik-pet-shelf-quartet__egg ik-pet-shelf-quartet__egg--blob" data-pet="blob"><span class="ik-pet-shelf-quartet__lcd"></span><span class="ik-pet-shelf-quartet__name">Pudding</span></a></li>
+    <li><a href="#" class="ik-pet-shelf-quartet__egg ik-pet-shelf-quartet__egg--cat" data-pet="cat"><span class="ik-pet-shelf-quartet__lcd"></span><span class="ik-pet-shelf-quartet__name">Marmalade</span></a></li>
+    <li><a href="#" class="ik-pet-shelf-quartet__egg ik-pet-shelf-quartet__egg--bird" data-pet="bird"><span class="ik-pet-shelf-quartet__lcd"></span><span class="ik-pet-shelf-quartet__name">Pip</span></a></li>
+    <li><a href="#" class="ik-pet-shelf-quartet__egg ik-pet-shelf-quartet__egg--bunny" data-pet="bunny"><span class="ik-pet-shelf-quartet__lcd"></span><span class="ik-pet-shelf-quartet__name">Clover</span></a></li>
+  </ul>
+  <div class="ik-pet-shelf-quartet__shelfboard" aria-hidden="true"></div>
+  <article class="ik-pet-shelf-quartet__page" aria-live="polite">
+    <div class="ik-pet-shelf-quartet__view"><span class="ik-pet-shelf-quartet__big"></span></div>
+    <div class="ik-pet-shelf-quartet__info">
+      <h2 class="ik-pet-shelf-quartet__pname">Pick a pet</h2>
+      <p class="ik-pet-shelf-quartet__blurb">Click an egg on the shelf to visit that pet's page.</p>
+      <p class="ik-pet-shelf-quartet__mood"></p>
+      <dl class="ik-pet-shelf-quartet__stats" hidden>
+        <dt>belly</dt><dd><span class="ik-pet-shelf-quartet__bar"><i data-stat="belly"></i></span></dd>
+        <dt>fun</dt><dd><span class="ik-pet-shelf-quartet__bar"><i data-stat="fun"></i></span></dd>
+      </dl>
+      <div class="ik-pet-shelf-quartet__actions" hidden>
+        <button type="button" data-act="feed">feed</button>
+        <button type="button" data-act="play">play</button>
+        <button type="button" data-act="nap">nap</button>
+      </div>
+    </div>
+  </article>
+</section>
+<!-- ik:end -->
+</main>
+<script src="script.js"></script>
+</body>
+</html>

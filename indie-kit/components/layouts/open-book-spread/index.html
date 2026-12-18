@@ -1,0 +1,88 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Open book spread - indie-kit</title>
+<link rel="stylesheet" href="style.css">
+</head>
+<body class="ik-demo">
+<main class="ik-demo__stage">
+<!-- ik:start -->
+<div class="ik-open-book-spread">
+  <div class="ik-open-book-spread__book">
+    <section class="ik-open-book-spread__spread" aria-label="Pages 1 and 2">
+      <article class="ik-open-book-spread__page ik-open-book-spread__page--left ik-open-book-spread__page--title">
+        <p class="ik-open-book-spread__kicker">volume three</p>
+        <h1 class="ik-open-book-spread__title">Ivy Marchetti's Field Notebook</h1>
+        <p class="ik-open-book-spread__orn" aria-hidden="true">&#10086; &#10047; &#10086;</p>
+        <p class="ik-open-book-spread__lede">Pressed flowers, night-bus timetables and the names of every cat on Alder Street.</p>
+        <p class="ik-open-book-spread__sign">kept since March, mostly in pencil</p>
+        <span class="ik-open-book-spread__folio">1</span>
+      </article>
+      <article class="ik-open-book-spread__page ik-open-book-spread__page--right">
+        <h2 class="ik-open-book-spread__head">Contents</h2>
+        <ol class="ik-open-book-spread__toc">
+          <li><a href="#" data-ik-go="1"><span>Who is writing this</span><i></i><b>3</b></a></li>
+          <li><a href="#" data-ik-go="1"><span>Recent pages</span><i></i><b>4</b></a></li>
+          <li><a href="#" data-ik-go="2"><span>Places I send you</span><i></i><b>5</b></a></li>
+          <li><a href="#" data-ik-go="2"><span>Leave a note</span><i></i><b>6</b></a></li>
+        </ol>
+        <p class="ik-open-book-spread__note">Tip: click the page corner, or use the arrow buttons below, to turn the leaf.</p>
+        <span class="ik-open-book-spread__folio">2</span>
+      </article>
+    </section>
+    <section class="ik-open-book-spread__spread" aria-label="Pages 3 and 4" hidden>
+      <article class="ik-open-book-spread__page ik-open-book-spread__page--left">
+        <h2 class="ik-open-book-spread__head">Who is writing this</h2>
+        <p class="ik-open-book-spread__dropcap">Hello! I am Ivy, nineteen, apprentice bookbinder, owner of one bicycle with a bell that only works when it rains. This site is where I keep what does not fit in the shop ledger.</p>
+        <p>I collect leaves from every street I get lost on, and I answer every email, even the wrong-number ones.</p>
+        <ul class="ik-open-book-spread__facts">
+          <li><b>Lives:</b> top floor, above a bakery</li>
+          <li><b>Reading:</b> a cookbook with no recipes</li>
+          <li><b>Favourite hour:</b> 6:10 am</li>
+        </ul>
+        <span class="ik-open-book-spread__folio">3</span>
+      </article>
+      <article class="ik-open-book-spread__page ik-open-book-spread__page--right">
+        <h2 class="ik-open-book-spread__head">Recent pages</h2>
+        <dl class="ik-open-book-spread__entries">
+          <dt>14 Nov</dt><dd><a href="#">The maple on Quill Road turned overnight</a></dd>
+          <dt>09 Nov</dt><dd><a href="#">How to sew a signature with waxed thread</a></dd>
+          <dt>30 Oct</dt><dd><a href="#">Bus 41 is late and I am fine with it</a></dd>
+          <dt>22 Oct</dt><dd><a href="#">A complete list of Alder Street cats</a></dd>
+        </dl>
+        <span class="ik-open-book-spread__folio">4</span>
+      </article>
+    </section>
+    <section class="ik-open-book-spread__spread" aria-label="Pages 5 and 6" hidden>
+      <article class="ik-open-book-spread__page ik-open-book-spread__page--left">
+        <h2 class="ik-open-book-spread__head">Places I send you</h2>
+        <ul class="ik-open-book-spread__links">
+          <li><a href="#">The Paper Mill Ring</a> <small>a webring of bookish sites</small></li>
+          <li><a href="#">Mr. Oakes' leaf identifier</a> <small>never wrong, often rude</small></li>
+          <li><a href="#">Glue &amp; Thread Forum</a> <small>bindery chat, low drama</small></li>
+          <li><a href="#">Timetables of Nowhere</a> <small>imaginary bus routes</small></li>
+        </ul>
+        <span class="ik-open-book-spread__folio">5</span>
+      </article>
+      <article class="ik-open-book-spread__page ik-open-book-spread__page--right">
+        <h2 class="ik-open-book-spread__head">Leave a note</h2>
+        <p>Write to me on a postcard, or by email. I fold the best ones into the back cover.</p>
+        <p class="ik-open-book-spread__mail"><a href="#">ivy [at] fieldnotebook.example</a></p>
+        <p class="ik-open-book-spread__sign">the end of this volume, for now<br>&#10047; come back when the maple is bare &#10047;</p>
+        <span class="ik-open-book-spread__folio">6</span>
+      </article>
+    </section>
+  </div>
+  <nav class="ik-open-book-spread__nav" aria-label="Turn the pages">
+    <button type="button" class="ik-open-book-spread__btn" data-ik-dir="-1">&#9664; Back</button>
+    <span class="ik-open-book-spread__count" aria-live="polite">Pages 1&ndash;2 of 6</span>
+    <button type="button" class="ik-open-book-spread__btn" data-ik-dir="1">Next &#9654;</button>
+  </nav>
+</div>
+<!-- ik:end -->
+</main>
+<script src="script.js"></script>
+</body>
+</html>

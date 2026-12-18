@@ -1,0 +1,32 @@
+{
+  "id": "interactions/critter-row-drag",
+  "name": "Critter row (drag me)",
+  "category": "interactions",
+  "pattern": "draggable-stickers",
+  "summary": "A row of seven die-cut character stickers across the top of a page that visitors can pick up and drag anywhere, with a hint line.",
+  "tags": ["drag", "stickers", "characters", "playful", "header", "mascots"],
+  "aesthetics": ["kawaii", "handmade", "stationery"],
+  "provenance": "observed",
+  "sources": [
+    {
+      "site": "kiwimeowo.neocities.org",
+      "url": "https://kiwimeowo.neocities.org/",
+      "note": "Seven character images sit across the top of the page and can be dragged around, with a short hint line telling visitors so."
+    }
+  ],
+  "tokens": {
+    "--ik-paper": "page colour",
+    "--ik-sky": "header band colour",
+    "--ik-ink": "text and outline colour",
+    "--ik-accent": "title, focus and button colour",
+    "--ik-sticker": "white die-cut sticker border",
+    "--ik-size": "size of each critter",
+    "--ik-font": "body font",
+    "--ik-hand": "handwritten font"
+  },
+  "slots": ["critters (li with a button and SVG)", "hint line", "page content", "data-ik-step (arrow key distance)"],
+  "js": true,
+  "motion": "js",
+  "a11y": "Each critter is a button that drags with mouse or touch and moves with arrow keys (Shift for bigger steps, Home to send it back); the hint is linked by aria-describedby; reduced motion removes tilt and hops.",
+  "seen_on": []
+}

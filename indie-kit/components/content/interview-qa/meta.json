@@ -1,0 +1,26 @@
+{
+  "id": "content/interview-qa",
+  "name": "Interview Q&A",
+  "category": "content",
+  "pattern": "interview-qa",
+  "summary": "A pop-art zine interview with a pull quote, a doodle and alternating speech-bubble questions and answers.",
+  "tags": ["interview", "qa", "questions", "dialogue", "zine", "feature"],
+  "aesthetics": ["zine", "maximalist", "handmade"],
+  "provenance": "common-pattern",
+  "sources": [],
+  "tokens": {
+    "--ik-font": "body font",
+    "--ik-head-font": "headline font",
+    "--ik-paper": "page colour",
+    "--ik-ink": "text and heavy lines",
+    "--ik-q-bg": "question bubble",
+    "--ik-a-bg": "answer bubble",
+    "--ik-accent": "kicker and pull quote",
+    "--ik-accent-2": "answerer's name tag",
+    "--ik-border": "outline and shadow colour"
+  },
+  "slots": ["kicker", "headline", "byline", "pull quote", "doodle", "question and answer turns", "footer links"],
+  "js": false,
+  "motion": "none",
+  "a11y": "The dialogue is a description list so each speaker name is paired with their words; name tags are text; bubbles are high contrast."
+}

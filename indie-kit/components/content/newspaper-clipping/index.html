@@ -1,0 +1,55 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Newspaper clipping - indie-kit</title>
+<link rel="stylesheet" href="style.css">
+</head>
+<body class="ik-demo">
+<main class="ik-demo__stage">
+<!-- ik:start -->
+<section class="ik-newspaper-clipping" aria-label="Scrapbook: a newspaper clipping">
+  <article class="ik-newspaper-clipping__paper">
+    <span class="ik-newspaper-clipping__tape ik-newspaper-clipping__tape--l" aria-hidden="true"></span>
+    <span class="ik-newspaper-clipping__tape ik-newspaper-clipping__tape--r" aria-hidden="true"></span>
+    <header class="ik-newspaper-clipping__mast">
+      <p class="ik-newspaper-clipping__flag">The Nettling Gazette</p>
+      <p class="ik-newspaper-clipping__dateline"><span>Vol. CXII</span><span>Thursday, 14 September</span><span>Price 2d</span></p>
+    </header>
+    <h2 class="ik-newspaper-clipping__headline">Marrow Outweighs Milk Float at Village Show</h2>
+    <p class="ik-newspaper-clipping__deck">Judges call for a bigger scale and a lie-down</p>
+    <p class="ik-newspaper-clipping__byline">By our Vegetable Correspondent</p>
+    <div class="ik-newspaper-clipping__cols">
+      <figure class="ik-newspaper-clipping__photo">
+        <svg viewBox="0 0 160 110" xmlns="http://www.w3.org/2000/svg" role="img" aria-label="Halftone photograph of a very large marrow on a wheelbarrow beside a proud gardener">
+          <defs>
+            <pattern id="ik-nc-dots" width="4" height="4" patternUnits="userSpaceOnUse"><circle cx="2" cy="2" r="1.1" fill="#222"/></pattern>
+            <pattern id="ik-nc-dots2" width="4" height="4" patternUnits="userSpaceOnUse"><circle cx="2" cy="2" r="1.8" fill="#222"/></pattern>
+          </defs>
+          <rect width="160" height="110" fill="#ddd"/>
+          <rect y="70" width="160" height="40" fill="url(#ik-nc-dots)"/>
+          <ellipse cx="82" cy="70" rx="58" ry="21" fill="url(#ik-nc-dots2)" stroke="#222" stroke-width="1.5"/>
+          <path d="M26 72 q-12 -6 -16 -14 M138 66 q12 -8 14 -16" stroke="#222" stroke-width="2" fill="none"/>
+          <circle cx="132" cy="38" r="9" fill="url(#ik-nc-dots2)" stroke="#222"/>
+          <path d="M122 48 h20 v36 h-20z" fill="url(#ik-nc-dots)" stroke="#222"/>
+          <circle cx="50" cy="92" r="9" fill="#222"/><circle cx="50" cy="92" r="3" fill="#ddd"/>
+        </svg>
+        <figcaption>Mrs Ottoline Finch and the offending article. The wheelbarrow has been mended.</figcaption>
+      </figure>
+      <p>Spectators at yesterday's Little Nettling Show gasped as the winning marrow, grown on an allotment behind the chapel, tipped the scales at 61 kilograms, a full three kilos above the village milk float.</p>
+      <p>"It just kept going," said the grower, who declined to name her fertiliser. "I talked to it a lot." The marrow was later carried to the tea tent by six volunteers and a vicar.</p>
+      <p class="ik-newspaper-clipping__more">Continued on page 4, beside the crossword.</p>
+    </div>
+  </article>
+  <div class="ik-newspaper-clipping__ctl">
+    <label class="ik-newspaper-clipping__label" for="ik-nc-age">Age of the paper</label>
+    <input class="ik-newspaper-clipping__range" id="ik-nc-age" type="range" min="0" max="100" value="35">
+    <output class="ik-newspaper-clipping__out" for="ik-nc-age">35 years</output>
+  </div>
+</section>
+<!-- ik:end -->
+</main>
+<script src="script.js"></script>
+</body>
+</html>

@@ -1,0 +1,80 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Properties tabs dialog - indie-kit</title>
+<link rel="stylesheet" href="style.css">
+</head>
+<body class="ik-demo">
+<main class="ik-demo__stage">
+<!-- ik:start -->
+<div class="ik-properties-tabs-dialog" data-ik-key="about">
+  <div class="ik-properties-tabs-dialog__titlebar">
+    <span class="ik-properties-tabs-dialog__title">Juniper Vale - Properties</span>
+    <span class="ik-properties-tabs-dialog__ctrl" aria-hidden="true"><i>?</i><i>x</i></span>
+  </div>
+  <div class="ik-properties-tabs-dialog__tabs" role="tablist" aria-label="About me">
+    <button type="button" role="tab" class="ik-properties-tabs-dialog__tab" id="ik-ptd-t1" aria-controls="ik-ptd-p1" aria-selected="true">General</button>
+    <button type="button" role="tab" class="ik-properties-tabs-dialog__tab" id="ik-ptd-t2" aria-controls="ik-ptd-p2" aria-selected="false" tabindex="-1">Interests</button>
+    <button type="button" role="tab" class="ik-properties-tabs-dialog__tab" id="ik-ptd-t3" aria-controls="ik-ptd-p3" aria-selected="false" tabindex="-1">Specs</button>
+    <button type="button" role="tab" class="ik-properties-tabs-dialog__tab" id="ik-ptd-t4" aria-controls="ik-ptd-p4" aria-selected="false" tabindex="-1">Contact</button>
+  </div>
+  <div class="ik-properties-tabs-dialog__panels">
+    <section class="ik-properties-tabs-dialog__panel" id="ik-ptd-p1" role="tabpanel" aria-labelledby="ik-ptd-t1">
+      <div class="ik-properties-tabs-dialog__general">
+        <div class="ik-properties-tabs-dialog__avatar" aria-hidden="true"></div>
+        <h2 class="ik-properties-tabs-dialog__name">Juniper Vale</h2>
+      </div>
+      <hr class="ik-properties-tabs-dialog__rule">
+      <dl class="ik-properties-tabs-dialog__list">
+        <dt>Type:</dt><dd>Human, probably</dd>
+        <dt>Location:</dt><dd>A small flat above a bakery</dd>
+        <dt>Made in:</dt><dd>Spring 1996</dd>
+        <dt>Mood:</dt><dd>Cautiously caffeinated</dd>
+        <dt>About:</dt><dd>I draw tiny maps of imaginary towns and write about the people who live in them. This site is where the maps live.</dd>
+      </dl>
+    </section>
+    <section class="ik-properties-tabs-dialog__panel" id="ik-ptd-p2" role="tabpanel" aria-labelledby="ik-ptd-t2" hidden>
+      <p class="ik-properties-tabs-dialog__lead">Things I will happily talk about for too long:</p>
+      <fieldset class="ik-properties-tabs-dialog__group">
+        <legend>Tick what applies</legend>
+        <label><input type="checkbox" name="maps" checked> Drawing maps</label>
+        <label><input type="checkbox" name="tea" checked> Tea (loose leaf)</label>
+        <label><input type="checkbox" name="trains"> Slow trains</label>
+        <label><input type="checkbox" name="moths"> Moths, honestly</label>
+        <label><input type="checkbox" name="synth"> Broken synthesisers</label>
+        <label><input type="checkbox" name="bread"> Sourdough failures</label>
+      </fieldset>
+    </section>
+    <section class="ik-properties-tabs-dialog__panel" id="ik-ptd-p3" role="tabpanel" aria-labelledby="ik-ptd-t3" hidden>
+      <dl class="ik-properties-tabs-dialog__bars">
+        <dt>Creativity</dt><dd><span class="ik-properties-tabs-dialog__bar" data-ik-fill="86"></span></dd>
+        <dt>Punctuality</dt><dd><span class="ik-properties-tabs-dialog__bar" data-ik-fill="34"></span></dd>
+        <dt>Tea level</dt><dd><span class="ik-properties-tabs-dialog__bar" data-ik-fill="72"></span></dd>
+        <dt>Moth knowledge</dt><dd><span class="ik-properties-tabs-dialog__bar" data-ik-fill="93"></span></dd>
+      </dl>
+      <p class="ik-properties-tabs-dialog__note">Specs are self-assessed and not legally binding.</p>
+    </section>
+    <section class="ik-properties-tabs-dialog__panel" id="ik-ptd-p4" role="tabpanel" aria-labelledby="ik-ptd-t4" hidden>
+      <p class="ik-properties-tabs-dialog__lead">The best ways to find me:</p>
+      <ul class="ik-properties-tabs-dialog__links">
+        <li><a href="#">The guestbook (preferred)</a></li>
+        <li><a href="#">juniper at this-site dot example</a></li>
+        <li><a href="#">The webring page, top row</a></li>
+      </ul>
+      <p class="ik-properties-tabs-dialog__note">Replies take 1 to 4 business moons.</p>
+    </section>
+  </div>
+  <div class="ik-properties-tabs-dialog__buttons">
+    <span class="ik-properties-tabs-dialog__msg" aria-live="polite"></span>
+    <button type="button" class="ik-properties-tabs-dialog__btn" data-ik-act="ok">OK</button>
+    <button type="button" class="ik-properties-tabs-dialog__btn" data-ik-act="cancel">Cancel</button>
+    <button type="button" class="ik-properties-tabs-dialog__btn" data-ik-act="apply" disabled>Apply</button>
+  </div>
+</div>
+<!-- ik:end -->
+</main>
+<script src="script.js"></script>
+</body>
+</html>

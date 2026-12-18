@@ -1,0 +1,174 @@
+/* Demo backdrop: striped wallpaper, as if the shelf is on a bedroom wall. */
+.ik-demo { margin: 0; }
+.ik-demo__stage {
+  min-height: 100vh;
+  display: grid;
+  grid-template-columns: minmax(0, 1fr);
+  justify-items: center;
+  align-items: center;
+  padding: 20px;
+  box-sizing: border-box;
+  background-color: #2e5a5c;
+  background-image: repeating-linear-gradient(90deg, rgba(255, 255, 255, 0.07) 0 18px, transparent 18px 36px);
+}
+
+/* Component */
+.ik-favourites-media-shelf {
+  --ik-font: Georgia, "Times New Roman", serif;
+  --ik-wood: #8a5a2f;
+  --ik-wood-dark: #5a3718;
+  --ik-wood-light: #b57d46;
+  --ik-back: #3a2412;
+  --ik-card-bg: #fbf3dc;
+  --ik-card-text: #2b1b0c;
+  --ik-accent: #a3262a;
+  --ik-focus: #ffe27a;
+  width: min(800px, 100%);
+  min-width: 0;
+  box-sizing: border-box;
+  font-family: var(--ik-font);
+}
+.ik-favourites-media-shelf__title {
+  margin: 0 0 12px;
+  text-align: center;
+  font-size: clamp(20px, 5vw, 30px);
+  font-style: italic;
+  color: #fbf3dc;
+  text-shadow: 2px 2px 0 rgba(0, 0, 0, 0.5);
+}
+.ik-favourites-media-shelf__case {
+  padding: 10px;
+  background: var(--ik-wood);
+  border: 4px solid var(--ik-wood-dark);
+  border-color: var(--ik-wood-light) var(--ik-wood-dark) var(--ik-wood-dark) var(--ik-wood-light);
+  box-shadow: 6px 8px 0 rgba(0, 0, 0, 0.4);
+}
+.ik-favourites-media-shelf__row {
+  display: flex;
+  align-items: flex-end;
+  gap: 4px;
+  min-height: 170px;
+  padding: 10px 12px 0;
+  background: linear-gradient(90deg, rgba(0, 0, 0, 0.35), transparent 6%, transparent 94%, rgba(0, 0, 0, 0.35)), var(--ik-back);
+  border-bottom: 12px solid var(--ik-wood-light);
+  box-shadow: inset 0 8px 10px rgba(0, 0, 0, 0.5);
+  overflow-x: auto;
+}
+.ik-favourites-media-shelf__row + .ik-favourites-media-shelf__row { margin-top: 10px; min-height: 120px; }
+.ik-favourites-media-shelf__item {
+  --ik-c: #7a2e2e;
+  flex: 0 0 auto;
+  position: relative;
+  box-sizing: border-box;
+  padding: 0;
+  font: inherit;
+  cursor: pointer;
+  color: #fff;
+  background: var(--ik-c);
+  border: 2px solid rgba(0, 0, 0, 0.55);
+  border-bottom: 0;
+  transition: transform 0.18s ease;
+}
+.ik-favourites-media-shelf__item span {
+  display: block;
+  overflow: hidden;
+  white-space: nowrap;
+  text-overflow: ellipsis;
+  font-size: 12px;
+  font-weight: bold;
+}
+.ik-favourites-media-shelf__item:hover,
+.ik-favourites-media-shelf__item:focus-visible { transform: translateY(-10px); }
+.ik-favourites-media-shelf__item:focus-visible { outline: 3px solid var(--ik-focus); outline-offset: 2px; }
+.ik-favourites-media-shelf__item[aria-pressed="true"] { transform: translateY(-18px); box-shadow: 0 0 0 3px var(--ik-focus); }
+
+/* book spines: vertical title, ridges near top and bottom */
+.ik-favourites-media-shelf__row--books .ik-favourites-media-shelf__item {
+  width: 40px;
+  background:
+    linear-gradient(transparent 10px, rgba(255, 255, 255, 0.5) 10px 12px, transparent 12px calc(100% - 12px), rgba(255, 255, 255, 0.5) calc(100% - 12px) calc(100% - 10px), transparent calc(100% - 10px)),
+    var(--ik-c);
+}
+.ik-favourites-media-shelf__row--books .ik-favourites-media-shelf__item span {
+  position: absolute;
+  inset: 18px 0;
+  writing-mode: vertical-rl;
+  text-align: center;
+  line-height: 36px;
+}
+.ik-favourites-media-shelf__row--books .ik-favourites-media-shelf__item:nth-child(1) { height: 150px; --ik-c: #8b2330; }
+.ik-favourites-media-shelf__row--books .ik-favourites-media-shelf__item:nth-child(2) { height: 128px; width: 34px; --ik-c: #245c7a; }
+.ik-favourites-media-shelf__row--books .ik-favourites-media-shelf__item:nth-child(3) { height: 140px; width: 46px; --ik-c: #2f6b3a; }
+.ik-favourites-media-shelf__row--books .ik-favourites-media-shelf__item:nth-child(4) { height: 154px; width: 48px; --ik-c: #6b3a8a; }
+.ik-favourites-media-shelf__row--books .ik-favourites-media-shelf__item:nth-child(5) { height: 118px; width: 42px; --ik-c: #8a5a14; }
+.ik-favourites-media-shelf__row--books .ik-favourites-media-shelf__item:nth-child(6) { height: 136px; width: 32px; --ik-c: #1f4a63; }
+
+/* tapes, albums, carts: front-facing cases with a label */
+.ik-favourites-media-shelf__row--tapes { gap: 14px; }
+.ik-favourites-media-shelf__row--tapes .ik-favourites-media-shelf__item {
+  width: 112px;
+  height: 78px;
+  padding: 6px;
+  border-radius: 4px 4px 0 0;
+}
+.ik-favourites-media-shelf__row--tapes .ik-favourites-media-shelf__item::before {
+  content: "";
+  position: absolute;
+  left: 10px;
+  right: 10px;
+  top: 8px;
+  height: 36px;
+  background: var(--ik-card-bg);
+  border: 2px solid rgba(0, 0, 0, 0.5);
+}
+.ik-favourites-media-shelf__row--tapes .ik-favourites-media-shelf__item::after {
+  content: "";
+  position: absolute;
+  left: 50%;
+  bottom: 6px;
+  width: 44px;
+  height: 14px;
+  margin-left: -22px;
+  background: rgba(0, 0, 0, 0.55);
+  border-radius: 3px;
+}
+.ik-favourites-media-shelf__row--tapes .ik-favourites-media-shelf__item span {
+  position: absolute;
+  left: 12px;
+  right: 12px;
+  top: 14px;
+  color: var(--ik-card-text);
+  font-size: 11px;
+  line-height: 14px;
+  white-space: normal;
+  text-align: center;
+  display: -webkit-box;
+  -webkit-line-clamp: 2;
+  -webkit-box-orient: vertical;
+}
+.ik-favourites-media-shelf__row--tapes .ik-favourites-media-shelf__item:nth-child(1) { --ik-c: #b5532a; }
+.ik-favourites-media-shelf__row--tapes .ik-favourites-media-shelf__item:nth-child(2) { --ik-c: #2d4a7a; height: 100px; width: 100px; }
+.ik-favourites-media-shelf__row--tapes .ik-favourites-media-shelf__item:nth-child(3) { --ik-c: #5d6b6e; height: 92px; width: 84px; }
+.ik-favourites-media-shelf__row--tapes .ik-favourites-media-shelf__item:nth-child(4) { --ik-c: #7a2e6e; height: 100px; width: 100px; }
+.ik-favourites-media-shelf__row--tapes .ik-favourites-media-shelf__item:nth-child(5) { --ik-c: #3b6b4a; }
+
+.ik-favourites-media-shelf__card {
+  margin-top: 16px;
+  padding: 12px 18px 14px;
+  color: var(--ik-card-text);
+  background: var(--ik-card-bg);
+  border: 2px solid var(--ik-wood-dark);
+  box-shadow: 4px 4px 0 rgba(0, 0, 0, 0.4);
+}
+.ik-favourites-media-shelf__kind {
+  margin: 0;
+  font-size: 12px;
+  letter-spacing: 0.18em;
+  text-transform: uppercase;
+  color: var(--ik-accent);
+}
+.ik-favourites-media-shelf__name { margin: 2px 0 4px; font-size: 22px; }
+.ik-favourites-media-shelf__note { margin: 0; font-size: 16px; line-height: 1.45; }
+@media (prefers-reduced-motion: reduce) {
+  .ik-favourites-media-shelf__item { transition: none; }
+}

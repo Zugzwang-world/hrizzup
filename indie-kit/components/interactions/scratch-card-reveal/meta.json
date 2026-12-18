@@ -1,0 +1,26 @@
+{
+  "id": "interactions/scratch-card-reveal",
+  "name": "Scratch card reveal",
+  "category": "interactions",
+  "pattern": "scratch-card-reveal",
+  "summary": "A fairground instant-win ticket: scratch three silver foil panels with the pointer to reveal the symbols beneath.",
+  "tags": ["scratch", "reveal", "canvas", "game", "card", "prize"],
+  "aesthetics": ["handmade", "maximalist", "arcade"],
+  "provenance": "common-pattern",
+  "sources": [],
+  "tokens": {
+    "--ik-font": "headline font",
+    "--ik-body-font": "body font",
+    "--ik-ticket": "ticket background",
+    "--ik-ticket-dark": "ticket inner border",
+    "--ik-ink": "text and outline colour",
+    "--ik-panel": "panel colour under the foil",
+    "--ik-win": "winner message colour",
+    "--ik-symbol-size": "size of the hidden symbols"
+  },
+  "slots": ["brand and title text", "rule and small print", "symbol set (script.js)", "win odds (data-ik-win-odds)", "result messages"],
+  "js": true,
+  "motion": "js",
+  "a11y": "Each panel is a keyboard button that scratches itself on Enter; hidden symbols are revealed to screen readers when uncovered and the result is a live region; reduced motion removes the foil at once.",
+  "seen_on": []
+}

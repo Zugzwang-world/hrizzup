@@ -1,0 +1,133 @@
+/* Demo backdrop: graph-paper notebook page. */
+.ik-demo { margin: 0; }
+.ik-demo__stage {
+  min-height: 100vh;
+  box-sizing: border-box;
+  display: grid;
+  place-items: center;
+  padding: 16px;
+  background-color: #f7f3e6;
+  background-image:
+    linear-gradient(rgba(70, 120, 190, 0.22) 1px, transparent 1px),
+    linear-gradient(90deg, rgba(70, 120, 190, 0.22) 1px, transparent 1px);
+  background-size: 22px 22px;
+}
+
+/* Component */
+.ik-image-hotspots {
+  --ik-font: "Comic Sans MS", "Comic Neue", "Chalkboard SE", cursive;
+  --ik-ink: #2b2230;
+  --ik-paper: #fffdf4;
+  --ik-border: #2b2230;
+  --ik-dot: #e0316a;
+  --ik-dot-text: #ffffff;
+  --ik-dot-size: 30px;
+  --ik-tip-bg: #fff3a6;
+  --ik-pulse-time: 2.2s;
+  width: min(100%, 540px);
+  box-sizing: border-box;
+  padding: 12px 14px 14px;
+  font-family: var(--ik-font);
+  color: var(--ik-ink);
+  background: var(--ik-paper);
+  border: 3px solid var(--ik-border);
+  box-shadow: 6px 6px 0 var(--ik-border);
+  transform: rotate(-0.4deg);
+}
+.ik-image-hotspots__title { margin: 0 0 8px; font-size: clamp(17px, 3.6vw, 22px); }
+.ik-image-hotspots__picture {
+  position: relative;
+  aspect-ratio: 400 / 260;
+  border: 3px solid var(--ik-border);
+  background: #f2d7a7;
+}
+.ik-image-hotspots__art { position: absolute; inset: 0; width: 100%; height: 100%; display: block; }
+.ik-image-hotspots__dot {
+  position: absolute;
+  left: var(--ik-x, 50%);
+  top: var(--ik-y, 50%);
+  width: var(--ik-dot-size);
+  height: var(--ik-dot-size);
+  margin: calc(var(--ik-dot-size) / -2) 0 0 calc(var(--ik-dot-size) / -2);
+  padding: 0;
+  border: 3px solid var(--ik-dot-text);
+  border-radius: 50%;
+  background: var(--ik-dot);
+  color: var(--ik-dot-text);
+  font: bold 14px var(--ik-font);
+  cursor: pointer;
+  box-shadow: 0 0 0 2px var(--ik-border);
+}
+.ik-image-hotspots__dot::before {
+  content: "";
+  position: absolute;
+  inset: -6px;
+  border: 2px solid var(--ik-dot);
+  border-radius: 50%;
+  animation: ik-image-hotspots-ping var(--ik-pulse-time) ease-out infinite;
+}
+@keyframes ik-image-hotspots-ping { from { transform: scale(0.7); opacity: 1; } to { transform: scale(1.5); opacity: 0; } }
+.ik-image-hotspots__dot[aria-expanded="true"] { background: var(--ik-border); }
+.ik-image-hotspots__dot[aria-expanded="true"]::before { animation: none; opacity: 0; }
+.ik-image-hotspots__dot:focus-visible { outline: 3px solid var(--ik-tip-bg); outline-offset: 3px; }
+.ik-image-hotspots__sr {
+  position: absolute;
+  width: 1px;
+  height: 1px;
+  overflow: hidden;
+  clip-path: inset(50%);
+  white-space: nowrap;
+}
+.ik-image-hotspots__tip {
+  position: absolute;
+  left: var(--ik-tx, 50%);
+  top: var(--ik-ty, 50%);
+  width: min(210px, 62%);
+  box-sizing: border-box;
+  padding: 8px 10px;
+  transform: translate(var(--ik-shift, -50%), 22px);
+  background: var(--ik-tip-bg);
+  border: 2px solid var(--ik-border);
+  box-shadow: 3px 3px 0 var(--ik-border);
+  font-size: 13px;
+  line-height: 1.35;
+  z-index: 2;
+}
+.ik-image-hotspots__tip[hidden] { display: none; }
+.ik-image-hotspots__tip b { display: block; margin-bottom: 2px; }
+.ik-image-hotspots__notes {
+  margin: 10px 0 0;
+  padding: 0;
+  list-style: none;
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(230px, 1fr));
+  gap: 4px 14px;
+  font-size: 12px;
+  line-height: 1.35;
+  counter-reset: ik-hs;
+}
+.ik-image-hotspots__notes li { counter-increment: ik-hs; padding-left: 1.6em; position: relative; }
+.ik-image-hotspots__notes li::before {
+  content: counter(ik-hs);
+  position: absolute;
+  left: 0;
+  top: 0;
+  width: 1.3em;
+  height: 1.3em;
+  display: grid;
+  place-items: center;
+  border-radius: 50%;
+  background: var(--ik-dot);
+  color: var(--ik-dot-text);
+  font-weight: bold;
+  font-size: 11px;
+}
+.ik-image-hotspots__notes b { display: block; }
+.ik-image-hotspots__notes li.is-active { background: var(--ik-tip-bg); }
+@media (max-width: 420px) {
+  .ik-image-hotspots { --ik-dot-size: 26px; }
+  .ik-image-hotspots__tip { width: 70%; font-size: 12px; }
+}
+@media (prefers-reduced-motion: reduce) {
+  .ik-image-hotspots__dot::before { animation: none; opacity: 0.6; transform: scale(1.2); }
+}

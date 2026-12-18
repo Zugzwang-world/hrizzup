@@ -1,0 +1,29 @@
+{
+  "id": "forms/scrollbar-styles-set",
+  "name": "Styled scrollbars",
+  "category": "forms",
+  "pattern": "scrollbar-styles-set",
+  "summary": "Five scroll panes with hand-styled scrollbars: chunky grey, neon hairline, candy pill, pixel bricks and ink on paper.",
+  "tags": ["scrollbar", "scroll", "pane", "css", "custom", "overflow"],
+  "aesthetics": ["os-retro", "cyber", "kawaii", "pixel"],
+  "provenance": "common-pattern",
+  "sources": [],
+  "tokens": {
+    "--ik-font": "font",
+    "--ik-card": "card colour",
+    "--ik-ink": "text colour",
+    "--ik-head-bg": "heading bar colour",
+    "--ik-head-ink": "heading text colour",
+    "--ik-pane-bg": "pane background",
+    "--ik-track": "scrollbar track colour",
+    "--ik-thumb": "scrollbar thumb colour",
+    "--ik-thumb-edge": "thumb and border edge colour",
+    "--ik-bar-w": "scrollbar width",
+    "--ik-pane-h": "pane height"
+  },
+  "slots": ["heading", "pane text"],
+  "js": false,
+  "motion": "none",
+  "a11y": "Each scrollable pane is focusable and labelled as a region so keyboard users can scroll it; styling never hides the scrollbar, and thumb colours keep high contrast against their tracks.",
+  "seen_on": []
+}

@@ -1,0 +1,182 @@
+/* Demo backdrop: architect's blueprint paper. */
+.ik-demo { margin: 0; }
+.ik-demo__stage {
+  min-height: 100vh;
+  display: grid;
+  place-items: center;
+  padding: 16px;
+  box-sizing: border-box;
+  background-color: #1d4b7a;
+  background-image:
+    linear-gradient(rgba(255, 255, 255, 0.14) 1px, transparent 1px),
+    linear-gradient(90deg, rgba(255, 255, 255, 0.14) 1px, transparent 1px);
+  background-size: 24px 24px;
+}
+
+.ik-snap-scroll-rooms {
+  --ik-font: Georgia, "Times New Roman", serif;
+  --ik-frame: #2b2118;
+  --ik-ink: #2b2118;
+  --ik-card: #fff9e8;
+  --ik-dot: #fff9e8;
+  --ik-dot-active: #ff8a3d;
+  --ik-hint: #7a3d12;
+  --ik-snap-time: 0.5s;
+  position: relative;
+  width: min(820px, 100%);
+  height: min(580px, calc(100vh - 32px));
+  min-height: 420px;
+  box-sizing: border-box;
+  font-family: var(--ik-font);
+  color: var(--ik-ink);
+  background: var(--ik-frame);
+  border: 6px solid var(--ik-frame);
+  box-shadow: 0 0 0 3px #f2e6c9, 9px 11px 0 rgba(0, 0, 0, 0.4);
+}
+.ik-snap-scroll-rooms__scroller {
+  height: 100%;
+  overflow-y: auto;
+  scroll-snap-type: y mandatory;
+  overscroll-behavior: contain;
+  scrollbar-width: none;
+}
+.ik-snap-scroll-rooms__scroller::-webkit-scrollbar { display: none; }
+.ik-snap-scroll-rooms__scroller:focus-visible { outline: 4px solid var(--ik-dot-active); outline-offset: -6px; }
+.ik-snap-scroll-rooms__room {
+  position: relative;
+  height: 100%;
+  display: grid;
+  grid-template-rows: minmax(0, 1fr) auto;
+  scroll-snap-align: start;
+  scroll-snap-stop: always;
+  overflow: hidden;
+}
+.ik-snap-scroll-rooms__art { position: relative; min-height: 0; }
+.ik-snap-scroll-rooms__art i { position: absolute; display: block; }
+.ik-snap-scroll-rooms__text {
+  position: relative;
+  margin: 0 clamp(12px, 5vw, 56px) clamp(12px, 3vh, 26px) clamp(12px, 5vw, 56px);
+  padding: 12px clamp(12px, 3vw, 22px);
+  background: var(--ik-card);
+  border: 3px solid var(--ik-frame);
+  box-shadow: 5px 5px 0 rgba(0, 0, 0, 0.35);
+  font-size: clamp(14px, 2.4vw, 17px);
+  line-height: 1.45;
+}
+.ik-snap-scroll-rooms__text p { margin: 0 0 6px; }
+.ik-snap-scroll-rooms__name { margin: 0 0 4px; font-size: clamp(22px, 5vw, 34px); font-style: italic; }
+.ik-snap-scroll-rooms__hint { margin: 0; font-size: 13px; color: var(--ik-hint); letter-spacing: 0.04em; }
+.ik-snap-scroll-rooms__nav {
+  position: absolute;
+  z-index: 4;
+  top: 50%;
+  right: 12px;
+  display: grid;
+  gap: 12px;
+  transform: translateY(-50%);
+}
+.ik-snap-scroll-rooms__dot {
+  position: relative;
+  width: 18px;
+  height: 18px;
+  padding: 0;
+  cursor: pointer;
+  background: var(--ik-dot);
+  border: 3px solid var(--ik-frame);
+  border-radius: 50%;
+  box-shadow: 0 0 0 2px var(--ik-dot);
+  transition: transform var(--ik-snap-time), background-color var(--ik-snap-time);
+}
+.ik-snap-scroll-rooms__dot[aria-current="true"] { background: var(--ik-dot-active); transform: scale(1.35); }
+.ik-snap-scroll-rooms__dot:focus-visible { outline: 3px solid #fff; outline-offset: 4px; }
+.ik-snap-scroll-rooms__tip {
+  position: absolute;
+  right: 150%;
+  top: 50%;
+  padding: 2px 8px;
+  font-size: 13px;
+  white-space: nowrap;
+  color: var(--ik-ink);
+  background: var(--ik-card);
+  border: 2px solid var(--ik-frame);
+  transform: translateY(-50%);
+  opacity: 0;
+  pointer-events: none;
+}
+.ik-snap-scroll-rooms__dot:hover .ik-snap-scroll-rooms__tip,
+.ik-snap-scroll-rooms__dot:focus-visible .ik-snap-scroll-rooms__tip { opacity: 1; }
+.ik-snap-scroll-rooms__count {
+  position: absolute;
+  z-index: 4;
+  top: 10px;
+  left: 10px;
+  margin: 0;
+  padding: 3px 10px;
+  font-size: 13px;
+  color: var(--ik-ink);
+  background: var(--ik-card);
+  border: 2px solid var(--ik-frame);
+}
+
+/* Room 1: kitchen, checker floor and a window. */
+.ik-snap-scroll-rooms__room--kitchen { background: #f6d8a8; }
+.ik-snap-scroll-rooms__room--kitchen .ik-snap-scroll-rooms__art {
+  background:
+    linear-gradient(transparent 62%, rgba(0, 0, 0, 0.08) 62%),
+    repeating-conic-gradient(#d44a3a 0 25%, #fff2dd 0 50%) 0 100% / 56px 56px;
+  background-size: 100% 100%, 56px 56px;
+  background-position: 0 0, 0 100%;
+  background-repeat: no-repeat, repeat;
+  -webkit-mask: none;
+}
+.ik-snap-scroll-rooms__room--kitchen .ik-snap-scroll-rooms__art::before { content: ""; position: absolute; inset: 0 0 38% 0; background: #f6d8a8 repeating-linear-gradient(90deg, transparent 0 38px, rgba(160, 90, 40, 0.18) 38px 40px); }
+.ik-snap-scroll-rooms__win { top: 14%; left: 12%; width: 26%; height: 36%; background: linear-gradient(#9fd8f2 60%, #6dbb5e 60%); border: 6px solid #8b4a22; box-shadow: inset 0 0 0 3px #fff, 3px 3px 0 rgba(0, 0, 0, 0.2); }
+.ik-snap-scroll-rooms__kettle { bottom: 18%; right: 20%; width: 22%; aspect-ratio: 1.1; background: radial-gradient(circle at 35% 30%, #fff, #4aa0c4 25%, #2a6a8a); border: 4px solid #1c3d4f; border-radius: 45% 45% 22% 22%; box-shadow: 14px -14px 0 -10px #1c3d4f; }
+.ik-snap-scroll-rooms__kettle::after { content: ""; position: absolute; top: -22%; left: 36%; width: 28%; height: 20%; background: #1c3d4f; border-radius: 50% 50% 0 0; }
+
+/* Room 2: library, a wall of spines and a reading lamp. */
+.ik-snap-scroll-rooms__room--library { background: #2f4a3a; }
+.ik-snap-scroll-rooms__shelf {
+  inset: 10% 24% 8% 6%;
+  background:
+    repeating-linear-gradient(90deg, #b3452f 0 14px, #e0b341 14px 22px, #2e6d8a 22px 38px, #f2e6c9 38px 44px, #7a3a6b 44px 58px, #3f8a4f 58px 66px) 0 0 / 100% 38% repeat-y;
+  background-color: #1a110b;
+  border: 6px solid #6b4423;
+  box-shadow: inset 0 -10px 0 -4px #6b4423;
+}
+.ik-snap-scroll-rooms__shelf::after { content: ""; position: absolute; left: 0; right: 0; top: 33%; height: 6px; background: #6b4423; box-shadow: 0 calc(33% * 1.3 + 36px) 0 #6b4423; }
+.ik-snap-scroll-rooms__lamp { right: 7%; top: 18%; width: 11%; aspect-ratio: 0.8; background: #ffd66b; border: 4px solid #5a3a14; border-radius: 40% 40% 6% 6%; box-shadow: 0 0 40px 18px rgba(255, 214, 107, 0.5); }
+.ik-snap-scroll-rooms__lamp::after { content: ""; position: absolute; left: 44%; top: 100%; width: 12%; height: 220%; background: #5a3a14; }
+
+/* Room 3: attic, rafters, fairy lights and an easel. */
+.ik-snap-scroll-rooms__room--attic { background: #5b3f7a; }
+.ik-snap-scroll-rooms__room--attic .ik-snap-scroll-rooms__art { background: linear-gradient(160deg, #3c2757 0 38%, transparent 38%), repeating-linear-gradient(90deg, #6b4a8c 0 40px, #5b3f7a 40px 44px); }
+.ik-snap-scroll-rooms__lights { top: 14%; left: 4%; right: 4%; height: 14px; background: radial-gradient(circle, #ffd66b 0 4px, transparent 5px) 0 0 / 30px 14px repeat-x; border-top: 2px solid #1a1030; border-radius: 50%; }
+.ik-snap-scroll-rooms__easel { bottom: 8%; left: 36%; width: 30%; height: 62%; background: #f8f0dc; border: 6px solid #8b5a2b; background-image: radial-gradient(circle at 30% 40%, #e45b72 0 18%, transparent 19%), radial-gradient(circle at 62% 55%, #4aa0c4 0 20%, transparent 21%), radial-gradient(circle at 50% 24%, #f2c14e 0 12%, transparent 13%); box-shadow: -18px 40px 0 -14px #8b5a2b, 18px 40px 0 -14px #8b5a2b; }
+
+/* Room 4: garden, sky, sun, sunflowers. */
+.ik-snap-scroll-rooms__room--garden { background: #8bd0ec; }
+.ik-snap-scroll-rooms__room--garden .ik-snap-scroll-rooms__art { background: linear-gradient(transparent 58%, #6dbb5e 58%); }
+.ik-snap-scroll-rooms__sun { top: 10%; left: 10%; width: 16%; aspect-ratio: 1; border-radius: 50%; background: #ffe066; box-shadow: 0 0 0 8px rgba(255, 224, 102, 0.45), 0 0 0 18px rgba(255, 224, 102, 0.25); }
+.ik-snap-scroll-rooms__flowers {
+  left: 24%;
+  right: 8%;
+  bottom: 10%;
+  height: 70%;
+  background:
+    radial-gradient(circle at 12% 24%, #5b3a14 0 5%, #ffcc33 6% 13%, transparent 14%),
+    radial-gradient(circle at 42% 14%, #5b3a14 0 5%, #ffcc33 6% 13%, transparent 14%),
+    radial-gradient(circle at 74% 30%, #5b3a14 0 5%, #ffcc33 6% 13%, transparent 14%),
+    linear-gradient(#2f7a38, #2f7a38) 12% 30% / 3% 70% no-repeat,
+    linear-gradient(#2f7a38, #2f7a38) 42% 20% / 3% 80% no-repeat,
+    linear-gradient(#2f7a38, #2f7a38) 74% 36% / 3% 64% no-repeat;
+}
+
+@media (max-width: 420px) {
+  .ik-snap-scroll-rooms__nav { right: 6px; gap: 8px; }
+  .ik-snap-scroll-rooms__dot { width: 14px; height: 14px; }
+  .ik-snap-scroll-rooms__count { font-size: 12px; max-width: calc(100% - 50px); }
+}
+@media (prefers-reduced-motion: reduce) {
+  .ik-snap-scroll-rooms__dot { transition: none; }
+}

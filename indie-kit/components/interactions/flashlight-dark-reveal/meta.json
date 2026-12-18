@@ -1,0 +1,24 @@
+{
+  "id": "interactions/flashlight-dark-reveal",
+  "name": "Flashlight dark reveal",
+  "category": "interactions",
+  "pattern": "flashlight-dark-reveal",
+  "summary": "A dark cave page where a torch beam that follows the pointer, finger or arrow keys reveals hidden discoveries.",
+  "tags": ["flashlight", "dark", "reveal", "spotlight", "pointer", "explore", "mask"],
+  "aesthetics": ["spooky", "nature", "handmade", "dreamcore"],
+  "provenance": "common-pattern",
+  "sources": [],
+  "tokens": {
+    "--ik-font": "all text",
+    "--ik-rock": "world colour under the dark",
+    "--ik-ink": "text colour",
+    "--ik-amber": "accent colour",
+    "--ik-dark": "darkness colour",
+    "--ik-beam": "beam radius",
+    "--ik-fade": "lights-on fade time"
+  },
+  "slots": ["discovery items (data-ik-find)", "title", "beam radius (data-ik-radius)"],
+  "js": true,
+  "motion": "js",
+  "a11y": "All text is real page content; a lights-on toggle removes the dark; arrow keys move the beam when focused; beam size has buttons; reduced motion stops the idle wandering and blinking."
+}

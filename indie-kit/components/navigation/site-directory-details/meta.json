@@ -1,0 +1,29 @@
+{
+  "id": "navigation/site-directory-details",
+  "name": "Collapsible site directory",
+  "category": "navigation",
+  "pattern": "site-directory-details",
+  "summary": "A card-catalogue cabinet of drawers made from details and summary: brass labels, page counts, index-card links and open or close all.",
+  "tags": ["sitemap", "directory", "details", "summary", "accordion", "collapsible", "catalogue"],
+  "aesthetics": ["cottagecore", "handmade", "stationery"],
+  "provenance": "common-pattern",
+  "sources": [],
+  "tokens": {
+    "--ik-wood": "drawer wood",
+    "--ik-wood-dark": "wood outline and shadows",
+    "--ik-wood-light": "cabinet top colour",
+    "--ik-brass": "brass handle and label rim",
+    "--ik-brass-dark": "brass shade",
+    "--ik-card": "index card colour",
+    "--ik-ink": "ink colour",
+    "--ik-accent": "red margin and count badge",
+    "--ik-font": "body font",
+    "--ik-label-font": "label font",
+    "--ik-open-time": "drawer reveal time"
+  },
+  "slots": ["title and subtitle", "drawers (summary label, count)", "cards (links)", "nested drawer"],
+  "js": true,
+  "motion": "css",
+  "a11y": "Native details and summary give keyboard and screen reader behaviour for free; the current page is aria-current; Open all and Close all are plain buttons; reduced motion removes the reveal.",
+  "seen_on": []
+}

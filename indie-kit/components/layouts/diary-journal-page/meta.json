@@ -1,0 +1,43 @@
+{
+  "id": "layouts/diary-journal-page",
+  "name": "Diary journal page",
+  "category": "layouts",
+  "pattern": "diary-journal-page",
+  "summary": "A ruled diary page of dated entries with mood and now-playing lines, a mood filter and sticky-note sidebar.",
+  "tags": [
+    "diary",
+    "journal",
+    "entries",
+    "mood",
+    "blog",
+    "layout"
+  ],
+  "aesthetics": [
+    "stationery",
+    "kawaii",
+    "handmade",
+    "y2k"
+  ],
+  "provenance": "common-pattern",
+  "sources": [],
+  "tokens": {
+    "--ik-paper": "page or paper colour",
+    "--ik-line": "borders and rules",
+    "--ik-margin": "margin line colour",
+    "--ik-ink": "main text colour",
+    "--ik-pen": "pen colour for dates and links",
+    "--ik-chip": "highlight colour",
+    "--ik-note": "sticky-note colour",
+    "--ik-font-hand": "handwriting font stack",
+    "--ik-font-type": "typewriter font stack"
+  },
+  "slots": [
+    "diary title and owner",
+    "entry date, mood, music line and text",
+    "sidebar notes"
+  ],
+  "js": true,
+  "motion": "none",
+  "a11y": "Mood filter buttons use aria-pressed and filter by hiding entries with the hidden attribute; no flashing; reduced motion has nothing to stop.",
+  "seen_on": []
+}

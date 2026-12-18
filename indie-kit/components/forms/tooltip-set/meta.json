@@ -1,0 +1,27 @@
+{
+  "id": "forms/tooltip-set",
+  "name": "Tooltips",
+  "category": "forms",
+  "pattern": "tooltip-set",
+  "summary": "Five tooltip styles on toolbar buttons: grey desktop hint, speech bubble, terminal line, parchment scroll and sticker note.",
+  "tags": ["tooltip", "hint", "hover", "popover", "toolbar", "help"],
+  "aesthetics": ["os-retro", "kawaii", "terminal", "stationery"],
+  "provenance": "common-pattern",
+  "sources": [],
+  "tokens": {
+    "--ik-font": "font",
+    "--ik-trigger-bg": "button colour",
+    "--ik-trigger-ink": "button text colour",
+    "--ik-trigger-edge": "button border and shadow colour",
+    "--ik-tip-bg": "tip background",
+    "--ik-tip-ink": "tip text colour",
+    "--ik-tip-edge": "tip border and arrow colour",
+    "--ik-tip-w": "widest a tip may be",
+    "--ik-fade": "fade time"
+  },
+  "slots": ["button text", "tip text", "data-ik-open (show a tip on load)"],
+  "js": true,
+  "motion": "css",
+  "a11y": "Tips are role=tooltip linked by aria-describedby, appear on hover, focus and tap, close with Escape, and are nudged to stay in the viewport; reduced motion removes pop and cursor blink.",
+  "seen_on": []
+}

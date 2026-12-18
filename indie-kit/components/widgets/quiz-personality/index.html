@@ -1,0 +1,39 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Which-are-you quiz - indie-kit</title>
+<link rel="stylesheet" href="style.css">
+</head>
+<body class="ik-demo">
+<main class="ik-demo__stage">
+<!-- ik:start -->
+<section class="ik-quiz-personality" aria-labelledby="ik-quiz-title">
+  <header class="ik-quiz-personality__head">
+    <p class="ik-quiz-personality__kicker">ISSUE 9 &middot; PERSONALITY CORNER</p>
+    <h1 class="ik-quiz-personality__title" id="ik-quiz-title">Which corner of the library are you?</h1>
+  </header>
+  <div class="ik-quiz-personality__play" data-ik-play>
+    <p class="ik-quiz-personality__step" data-ik-step aria-live="polite">Question 1 of 5</p>
+    <div class="ik-quiz-personality__dots" data-ik-dots aria-hidden="true"></div>
+    <fieldset class="ik-quiz-personality__q">
+      <legend class="ik-quiz-personality__legend" data-ik-legend></legend>
+      <div class="ik-quiz-personality__answers" data-ik-answers></div>
+    </fieldset>
+    <button class="ik-quiz-personality__back" type="button" data-ik-back>&larr; back one</button>
+  </div>
+  <div class="ik-quiz-personality__result" data-ik-result hidden>
+    <p class="ik-quiz-personality__youare">YOU ARE...</p>
+    <h2 class="ik-quiz-personality__name" data-ik-name tabindex="-1"></h2>
+    <p class="ik-quiz-personality__glyph" data-ik-glyph aria-hidden="true"></p>
+    <p class="ik-quiz-personality__blurb" data-ik-blurb></p>
+    <ul class="ik-quiz-personality__tally" data-ik-tally></ul>
+    <button class="ik-quiz-personality__again" type="button" data-ik-again>Take it again</button>
+  </div>
+</section>
+<!-- ik:end -->
+</main>
+<script src="script.js"></script>
+</body>
+</html>

@@ -1,0 +1,117 @@
+/* Demo backdrop: a teal desk blotter with a faint dot grid. */
+.ik-demo { margin: 0; }
+.ik-demo__stage {
+  min-height: 100vh;
+  box-sizing: border-box;
+  background-color: #1f4d57;
+  background-image: radial-gradient(rgba(255, 255, 255, 0.1) 1.5px, transparent 2px);
+  background-size: 22px 22px;
+}
+
+.ik-phone-screen-frame {
+  --ik-font: "Trebuchet MS", sans-serif;
+  --ik-lcd-font: "Courier New", Courier, monospace;
+  --ik-body: #c9ccd2;
+  --ik-body-dark: #7c818c;
+  --ik-body-light: #f4f5f7;
+  --ik-lcd-bg: #b4cc78;
+  --ik-lcd-ink: #1d2a10;
+  --ik-lcd-select: #1d2a10;
+  --ik-text: #e8f4f0;
+  --ik-accent: #ffd45c;
+  font-family: var(--ik-font);
+  color: var(--ik-text);
+  min-height: 100vh;
+  box-sizing: border-box;
+  padding: clamp(14px, 3vw, 30px);
+  display: flex;
+  flex-wrap: wrap;
+  gap: 20px clamp(20px, 5vw, 60px);
+  align-items: center;
+  justify-content: center;
+}
+.ik-phone-screen-frame__info { flex: 1 1 260px; max-width: 360px; }
+.ik-phone-screen-frame__kicker { margin: 0; font: 12px var(--ik-lcd-font); letter-spacing: 0.14em; text-transform: uppercase; color: var(--ik-accent); }
+.ik-phone-screen-frame__title { margin: 6px 0 12px; font: bold clamp(32px, 7vw, 54px)/1 Impact, "Arial Narrow Bold", sans-serif; letter-spacing: 0.02em; text-shadow: 3px 3px 0 #0e2a30; }
+.ik-phone-screen-frame__blurb { margin: 0 0 14px; font-size: 15px; line-height: 1.5; }
+.ik-phone-screen-frame__tips { list-style: none; margin: 0 0 14px; padding: 10px 14px; font: 13px/1.7 var(--ik-lcd-font); background: #12353d; border: 2px dashed #5a8c96; }
+.ik-phone-screen-frame__tips b { color: var(--ik-accent); display: inline-block; min-width: 4.5ch; }
+.ik-phone-screen-frame__legal { margin: 0; font-size: 12px; color: #a8cfd1; }
+.ik-phone-screen-frame__phone { width: min(300px, 100%); flex: 0 0 auto; filter: drop-shadow(8px 10px 0 rgba(0, 0, 0, 0.35)); }
+.ik-phone-screen-frame__lid, .ik-phone-screen-frame__base {
+  background: linear-gradient(100deg, var(--ik-body-light), var(--ik-body) 30%, var(--ik-body) 70%, var(--ik-body-dark));
+  border: 3px solid #3d4048;
+  padding: 12px 18px;
+}
+.ik-phone-screen-frame__lid { border-radius: 40px 40px 8px 8px; padding-top: 14px; }
+.ik-phone-screen-frame__base { border-radius: 8px 8px 44px 44px; padding-bottom: 22px; }
+.ik-phone-screen-frame__speaker { display: block; width: 56px; height: 7px; margin: 0 auto 10px; border-radius: 4px; background: repeating-linear-gradient(90deg, #3d4048 0 3px, transparent 3px 6px); }
+.ik-phone-screen-frame__hinge { height: 12px; margin: 0 14px; background: linear-gradient(#5b606a, #2c2f36 55%, #8a8f99); border-radius: 2px; }
+.ik-phone-screen-frame__lcd {
+  display: flex;
+  flex-direction: column;
+  height: 214px;
+  box-sizing: border-box;
+  padding: 6px 8px;
+  font: 13px/1.35 var(--ik-lcd-font);
+  color: var(--ik-lcd-ink);
+  background: var(--ik-lcd-bg);
+  border: 4px solid #3d4048;
+  box-shadow: inset 3px 3px 0 rgba(0, 0, 0, 0.3), inset -2px -2px 0 rgba(255, 255, 255, 0.25);
+  background-image: repeating-linear-gradient(transparent 0 2px, rgba(0, 0, 0, 0.06) 2px 3px);
+  overflow: hidden;
+}
+.ik-phone-screen-frame__lcd.is-dim { --ik-lcd-bg: #44503a; --ik-lcd-ink: #8da170; --ik-lcd-select: #8da170; }
+.ik-phone-screen-frame__status { display: flex; justify-content: space-between; margin: 0 0 4px; padding-bottom: 2px; font-size: 11px; border-bottom: 1px solid var(--ik-lcd-ink); }
+.ik-phone-screen-frame__view { flex: 1; min-height: 0; overflow: auto; }
+.ik-phone-screen-frame__view[hidden] { display: none; }
+.ik-phone-screen-frame__view p { margin: 0 0 5px; }
+.ik-phone-screen-frame__h { margin: 0 0 4px; font: bold 13px var(--ik-lcd-font); letter-spacing: 0.1em; }
+.ik-phone-screen-frame__menu { list-style: none; margin: 0; padding: 0; }
+.ik-phone-screen-frame__menu button, .ik-phone-screen-frame__toggle {
+  display: block;
+  width: 100%;
+  text-align: left;
+  font: inherit;
+  color: inherit;
+  background: transparent;
+  border: 0;
+  padding: 1px 4px;
+  cursor: pointer;
+}
+.ik-phone-screen-frame__toggle { width: auto; border: 2px solid var(--ik-lcd-ink); }
+.ik-phone-screen-frame__menu button.is-sel, .ik-phone-screen-frame__menu button:hover, .ik-phone-screen-frame__toggle:hover, .ik-phone-screen-frame__toggle:focus-visible { background: var(--ik-lcd-select); color: var(--ik-lcd-bg); outline: none; }
+.ik-phone-screen-frame__menu button:focus-visible { outline: 2px dotted var(--ik-lcd-ink); outline-offset: -3px; }
+.ik-phone-screen-frame__view a { color: inherit; }
+.ik-phone-screen-frame__view a:hover, .ik-phone-screen-frame__view a:focus-visible { background: var(--ik-lcd-select); color: var(--ik-lcd-bg); outline: none; }
+.ik-phone-screen-frame__art { margin: 0; font: 12px/1.15 var(--ik-lcd-font); }
+.ik-phone-screen-frame__soft { display: flex; justify-content: space-between; margin: 3px 0 0; padding-top: 2px; font: bold 11px var(--ik-lcd-font); border-top: 1px solid var(--ik-lcd-ink); }
+.ik-phone-screen-frame__pad { display: grid; grid-template-columns: 1fr 64px 1fr; grid-template-rows: auto auto; gap: 6px 8px; margin-bottom: 12px; align-items: center; }
+.ik-phone-screen-frame__key {
+  font: bold 12px var(--ik-font);
+  color: #23262c;
+  padding: 8px 4px;
+  background: linear-gradient(#f4f5f7, #aeb2ba);
+  border: 2px solid #3d4048;
+  border-radius: 14px;
+  box-shadow: 0 3px 0 #50545d;
+  cursor: pointer;
+}
+.ik-phone-screen-frame__key--up { grid-column: 2; grid-row: 1; border-radius: 50% 50% 8px 8px; }
+.ik-phone-screen-frame__key--down { grid-column: 2; grid-row: 2; border-radius: 8px 8px 50% 50%; }
+.ik-phone-screen-frame__key--soft:first-child { grid-column: 1; grid-row: 1; }
+.ik-phone-screen-frame__key--soft:nth-child(3) { grid-column: 3; grid-row: 1; }
+.ik-phone-screen-frame__key:active, .ik-phone-screen-frame__keys button:active { transform: translateY(2px); box-shadow: 0 1px 0 #50545d; }
+.ik-phone-screen-frame__key:focus-visible, .ik-phone-screen-frame__keys button:focus-visible { outline: 3px solid #1d6fd1; outline-offset: 2px; }
+.ik-phone-screen-frame__keys { display: grid; grid-template-columns: repeat(3, 1fr); gap: 6px 10px; }
+.ik-phone-screen-frame__keys button {
+  font: bold 15px var(--ik-font);
+  color: #23262c;
+  padding: 4px 0 2px;
+  background: linear-gradient(#fbfbfc, #c4c7ce);
+  border: 2px solid #3d4048;
+  border-radius: 12px;
+  box-shadow: 0 3px 0 #50545d;
+  cursor: pointer;
+}
+.ik-phone-screen-frame__keys small { display: block; font-size: 8px; letter-spacing: 0.1em; color: #4b4f58; }

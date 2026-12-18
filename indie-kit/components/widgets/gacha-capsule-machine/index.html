@@ -1,0 +1,47 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Capsule machine - indie-kit</title>
+<link rel="stylesheet" href="style.css">
+</head>
+<body class="ik-demo">
+<main class="ik-demo__stage">
+<!-- ik:start -->
+<section class="ik-gacha-capsule-machine" aria-label="Capsule machine">
+  <div class="ik-gacha-capsule-machine__unit">
+    <p class="ik-gacha-capsule-machine__sign">&#9733; MOCHI-POP CAPSULES &#9733;</p>
+    <div class="ik-gacha-capsule-machine__dome" aria-hidden="true">
+      <div class="ik-gacha-capsule-machine__pile"></div>
+      <span class="ik-gacha-capsule-machine__shine"></span>
+    </div>
+    <div class="ik-gacha-capsule-machine__body">
+      <button type="button" class="ik-gacha-capsule-machine__crank" aria-label="Turn the crank">
+        <span class="ik-gacha-capsule-machine__knob" aria-hidden="true"></span>
+        <span class="ik-gacha-capsule-machine__turn">TURN</span>
+      </button>
+      <div class="ik-gacha-capsule-machine__chute">
+        <div class="ik-gacha-capsule-machine__flap" aria-hidden="true"></div>
+        <button type="button" class="ik-gacha-capsule-machine__drop" hidden aria-label="A capsule fell out. Open it"></button>
+      </div>
+    </div>
+    <div class="ik-gacha-capsule-machine__feet" aria-hidden="true"></div>
+  </div>
+  <div class="ik-gacha-capsule-machine__side">
+    <div class="ik-gacha-capsule-machine__card" aria-live="polite">
+      <svg class="ik-gacha-capsule-machine__prize" viewBox="0 0 24 24" aria-hidden="true" xmlns="http://www.w3.org/2000/svg"><path d="M12 2l3 7 7 .6-5.3 4.6 1.700 7.200L12 17.600 5.600 21.400l1.700-7.200L2 9.600 9 9z"/></svg>
+      <p class="ik-gacha-capsule-machine__rarity">ready</p>
+      <p class="ik-gacha-capsule-machine__name">Turn the crank!</p>
+      <p class="ik-gacha-capsule-machine__blurb">One turn, one capsule. Who knows what bounces out.</p>
+    </div>
+    <h3 class="ik-gacha-capsule-machine__shelfhead">My shelf <span class="ik-gacha-capsule-machine__tally">0 / 10</span></h3>
+    <ul class="ik-gacha-capsule-machine__shelf"></ul>
+    <button type="button" class="ik-gacha-capsule-machine__reset">Empty the shelf</button>
+  </div>
+</section>
+<!-- ik:end -->
+</main>
+<script src="script.js"></script>
+</body>
+</html>

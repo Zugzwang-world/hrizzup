@@ -1,0 +1,26 @@
+{
+  "id": "content/stamp-collection-wall",
+  "name": "Stamp collection wall",
+  "category": "content",
+  "pattern": "stamp-collection-wall",
+  "summary": "Corkboard of perforated drawn stamps you stick on or peel off, plus a row of blinkie badges and a live count.",
+  "tags": ["stamps", "collection", "blinkies", "badges", "wall", "trading"],
+  "aesthetics": ["web1", "kawaii", "handmade", "stationery"],
+  "provenance": "common-pattern",
+  "sources": [],
+  "tokens": {
+    "--ik-font": "body font",
+    "--ik-hand-font": "heading and caption font",
+    "--ik-board": "board colour",
+    "--ik-ink": "text colour",
+    "--ik-accent": "title and button colour",
+    "--ik-edge": "stamp paper border",
+    "--ik-frame": "wooden frame colour",
+    "--ik-perf": "perforation radius centre"
+  },
+  "slots": ["title", "intro", "blinkie texts", "stamps (name, year, emoji glyph)"],
+  "js": true,
+  "motion": "css",
+  "a11y": "Each stamp is a toggle button with aria-pressed and a live count and detail line; blinkies pulse gently under 1 Hz and stop under reduced motion.",
+  "seen_on": []
+}

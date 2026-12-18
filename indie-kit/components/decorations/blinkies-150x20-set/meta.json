@@ -1,0 +1,24 @@
+{
+  "id": "decorations/blinkies-150x20-set",
+  "name": "Blinkies (150x20 set)",
+  "category": "decorations",
+  "pattern": "blinkies-150x20-set",
+  "summary": "Eight tiny animated 150 by 20 banners drawn in CSS: scrolling text, blinking cat, bobbing ghost, static, drips and more.",
+  "tags": ["blinkie", "banner", "animated", "150x20", "pixel", "set"],
+  "aesthetics": ["web1", "scene", "pixel", "y2k"],
+  "provenance": "common-pattern",
+  "sources": [],
+  "tokens": {
+    "--ik-font": "pixel-ish monospace font",
+    "--ik-scale": "size multiplier over 150x20",
+    "--ik-bg": "banner background",
+    "--ik-edge": "outline colour",
+    "--ik-ink": "text colour",
+    "--ik-speed": "reserved base animation speed"
+  },
+  "slots": ["text of each blinkie", "aria-label", "variant modifier"],
+  "js": true,
+  "motion": "css",
+  "a11y": "Each blinkie is an image-role element with a text label; a pause button stops every animation; reduced motion starts them paused; nothing flashes above 3 per second.",
+  "seen_on": []
+}

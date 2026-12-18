@@ -1,0 +1,40 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>3D cube gallery - indie-kit</title>
+<link rel="stylesheet" href="style.css">
+</head>
+<body class="ik-demo">
+<main class="ik-demo__stage">
+<!-- ik:start -->
+<section class="ik-cube-gallery-3d" data-ik-spin="14" aria-label="Rotating cube of six pictures">
+  <h2 class="ik-cube-gallery-3d__title">&#9733; A * E * S * T * H * E * T * I * C &#9733;</h2>
+  <div class="ik-cube-gallery-3d__scene">
+    <div class="ik-cube-gallery-3d__cube" tabindex="0" aria-label="Cube. Drag or use arrow keys to turn it.">
+      <figure class="ik-cube-gallery-3d__face ik-cube-gallery-3d__face--front ik-cube-gallery-3d__pic--sunset"><figcaption>Sunset grid</figcaption></figure>
+      <figure class="ik-cube-gallery-3d__face ik-cube-gallery-3d__face--right ik-cube-gallery-3d__pic--palm"><figcaption>Palm, lonely</figcaption></figure>
+      <figure class="ik-cube-gallery-3d__face ik-cube-gallery-3d__face--back ik-cube-gallery-3d__pic--moon"><figcaption>Moon rental</figcaption></figure>
+      <figure class="ik-cube-gallery-3d__face ik-cube-gallery-3d__face--left ik-cube-gallery-3d__pic--pyramid"><figcaption>Pyramid scheme</figcaption></figure>
+      <figure class="ik-cube-gallery-3d__face ik-cube-gallery-3d__face--top ik-cube-gallery-3d__pic--stars"><figcaption>Ceiling stars</figcaption></figure>
+      <figure class="ik-cube-gallery-3d__face ik-cube-gallery-3d__face--bottom ik-cube-gallery-3d__pic--tiles"><figcaption>Bathroom tiles</figcaption></figure>
+    </div>
+    <span class="ik-cube-gallery-3d__floor" aria-hidden="true"></span>
+  </div>
+  <p class="ik-cube-gallery-3d__label" role="status">Now showing: spinning</p>
+  <div class="ik-cube-gallery-3d__bar" role="group" aria-label="Jump to a face">
+    <button type="button" class="ik-cube-gallery-3d__btn" data-ik-face="front">Sunset</button>
+    <button type="button" class="ik-cube-gallery-3d__btn" data-ik-face="right">Palm</button>
+    <button type="button" class="ik-cube-gallery-3d__btn" data-ik-face="back">Moon</button>
+    <button type="button" class="ik-cube-gallery-3d__btn" data-ik-face="left">Pyramid</button>
+    <button type="button" class="ik-cube-gallery-3d__btn" data-ik-face="top">Stars</button>
+    <button type="button" class="ik-cube-gallery-3d__btn" data-ik-face="bottom">Tiles</button>
+    <button type="button" class="ik-cube-gallery-3d__btn ik-cube-gallery-3d__btn--spin" aria-pressed="true">Spin: on</button>
+  </div>
+</section>
+<!-- ik:end -->
+</main>
+<script src="script.js"></script>
+</body>
+</html>

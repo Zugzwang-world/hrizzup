@@ -1,0 +1,28 @@
+{
+  "id": "navigation/prev-next-post-links",
+  "name": "Previous and next post cards",
+  "category": "navigation",
+  "pattern": "prev-next-post-links",
+  "summary": "Two taped-on postcards linking to the older and newer diary entry, with a pinned you-are-here badge between them.",
+  "tags": ["blog", "pagination", "previous", "next", "cards", "diary"],
+  "aesthetics": ["zine", "stationery", "handmade"],
+  "provenance": "common-pattern",
+  "sources": [],
+  "tokens": {
+    "--ik-paper": "card paper colour",
+    "--ik-ink": "main text colour",
+    "--ik-muted": "date text colour",
+    "--ik-accent": "direction labels and the you-are-here badge",
+    "--ik-tape": "masking tape colour",
+    "--ik-edge": "card outline and shadow colour",
+    "--ik-pic-a": "spare picture colour",
+    "--ik-pic-b": "sun colour in the thumbnail",
+    "--ik-font-head": "entry title font",
+    "--ik-font-body": "labels and dates font",
+    "--ik-lift-time": "hover lift speed"
+  },
+  "slots": ["older entry title, date and picture", "newer entry title, date and picture", "badge text", "index link text"],
+  "js": false,
+  "motion": "css",
+  "a11y": "A labelled nav landmark with real links using rel prev and next; the current page badge uses aria-current; focus shows a dashed outline; reduced motion removes the lift."
+}

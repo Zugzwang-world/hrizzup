@@ -1,0 +1,31 @@
+{
+  "id": "backgrounds/plasma-canvas",
+  "name": "Old-school plasma (canvas)",
+  "category": "backgrounds",
+  "pattern": "plasma-canvas",
+  "summary": "A chunky demoscene plasma from four sine waves and a looping colour table, with a scrolling greetings bar and a palette-rotate button.",
+  "tags": ["plasma", "demoscene", "canvas", "sine", "retro", "background"],
+  "aesthetics": ["arcade", "cyber", "90s", "pixel"],
+  "provenance": "common-pattern",
+  "sources": [],
+  "tokens": {
+    "--ik-font": "card font",
+    "--ik-pal-1": "palette colour 1 (hex)",
+    "--ik-pal-2": "palette colour 2 (hex)",
+    "--ik-pal-3": "palette colour 3 (hex)",
+    "--ik-pal-4": "palette colour 4 (hex)",
+    "--ik-speed": "animation speed multiplier",
+    "--ik-card-bg": "card background",
+    "--ik-card-text": "card text",
+    "--ik-card-edge": "card and scroller border",
+    "--ik-bar-bg": "title bar background",
+    "--ik-bar-text": "title bar and button text",
+    "--ik-accent": "headings and button",
+    "--ik-scroll-time": "time for the greetings line to cross"
+  },
+  "slots": ["card text and credits", "scroller text", "data-ik-cols (plasma resolution across)"],
+  "js": true,
+  "motion": "js",
+  "a11y": "Canvas and scroller are aria-hidden; the re-colour button is a real button; the card is near-white on near-black; the plasma moves slowly with no strobing; with reduced motion the plasma is a single still frame and the scroller stops.",
+  "seen_on": []
+}

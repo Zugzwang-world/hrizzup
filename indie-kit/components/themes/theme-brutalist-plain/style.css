@@ -1,0 +1,77 @@
+/* Demo backdrop: brutalist plain wallpaper behind the page. */
+.ik-demo { margin: 0; }
+.ik-demo__stage { min-height: 100vh; display: grid; place-items: center; padding: 16px; box-sizing: border-box; background: #c0c0c0; }
+
+/* Token declarations: change these to re-skin the page. */
+.ik-theme-brutalist-plain {
+  --ik-bg: #ffffff;
+  --ik-surface: #ffffff;
+  --ik-text: #000000;
+  --ik-accent: #0000d8;
+  --ik-accent-text: #ffffff;
+  --ik-border: #000000;
+  --ik-font-head: "Times New Roman", Times, serif;
+  --ik-font-body: "Times New Roman", Times, serif;
+  --ik-badge-bg: #ffe600;
+  --ik-badge-text: #000000;
+  --ik-digit-bg: #000000;
+  --ik-digit-color: #ffffff;
+  --ik-bw: 4px;
+  --ik-radius: 0px;
+}
+
+.ik-theme-brutalist-plain { 
+  
+  font-family: var(--ik-font-body); color: var(--ik-text); background: var(--ik-bg);
+  box-sizing: border-box; width: 100%; max-width: 880px; margin: 0 auto; padding: clamp(8px, 2.4vw, 16px);
+  position: relative; font-size: 14px; line-height: 1.4; overflow: hidden;
+}
+.ik-theme-brutalist-plain *, .ik-theme-brutalist-plain *::before, .ik-theme-brutalist-plain *::after { box-sizing: border-box; }
+.ik-theme-brutalist-plain__banner { background: var(--ik-surface); border: var(--ik-bw) solid var(--ik-border); border-radius: var(--ik-radius); padding: 10px 14px; text-align: center; margin: 0 0 8px; position: relative; }
+.ik-theme-brutalist-plain__title { font-family: var(--ik-font-head); color: var(--ik-accent); font-size: clamp(22px, 6vw, 38px); line-height: 1.1; margin: 0; }
+.ik-theme-brutalist-plain__tag { margin: 3px 0 0; font-size: 13px; }
+.ik-theme-brutalist-plain__nav ul { display: flex; flex-wrap: wrap; gap: 6px; list-style: none; margin: 0 0 8px; padding: 0; }
+.ik-theme-brutalist-plain__nav a { display: block; padding: 4px 11px; border: 1px solid var(--ik-border); background: var(--ik-surface); color: var(--ik-text); text-decoration: none; font-family: var(--ik-font-head); font-size: 13px; border-radius: var(--ik-radius); }
+.ik-theme-brutalist-plain__nav a[aria-current] { background: var(--ik-accent); color: var(--ik-accent-text); }
+.ik-theme-brutalist-plain__nav a:hover { text-decoration: underline; }
+.ik-theme-brutalist-plain__nav a:focus-visible, .ik-theme-brutalist-plain__badge:focus-visible { outline: 3px solid var(--ik-accent); outline-offset: 2px; }
+.ik-theme-brutalist-plain__body { display: grid; grid-template-columns: minmax(0, 1fr) minmax(0, 215px); gap: 10px; align-items: start; }
+.ik-theme-brutalist-plain__main, .ik-theme-brutalist-plain__widgets { min-width: 0; }
+.ik-theme-brutalist-plain__box { background: var(--ik-surface); border: var(--ik-bw) solid var(--ik-border); border-radius: var(--ik-radius); padding: 10px 12px; margin: 0 0 10px; position: relative; }
+.ik-theme-brutalist-plain__box h2 { font-family: var(--ik-font-head); color: var(--ik-accent); font-size: 17px; margin: 0 0 6px; line-height: 1.2; }
+.ik-theme-brutalist-plain__box p { margin: 0 0 6px; }
+.ik-theme-brutalist-plain__box p:last-child { margin-bottom: 0; }
+.ik-theme-brutalist-plain__list { list-style: none; margin: 0; padding: 0; }
+.ik-theme-brutalist-plain__list li { padding: 4px 0; border-top: 1px dotted var(--ik-border); }
+.ik-theme-brutalist-plain__list li:first-child { border-top: 0; padding-top: 0; }
+.ik-theme-brutalist-plain__date { display: block; font-weight: bold; font-size: 12px; color: var(--ik-accent); }
+.ik-theme-brutalist-plain__badges { display: grid; grid-template-columns: 1fr 1fr; gap: 6px; margin: 0 0 10px; }
+.ik-theme-brutalist-plain__badge { display: flex; align-items: center; justify-content: center; text-align: center; min-height: 36px; padding: 3px 4px; font-size: 11px; line-height: 1.15; border: 1px solid var(--ik-border); background: var(--ik-badge-bg); color: var(--ik-badge-text); text-decoration: none; font-weight: bold; border-radius: var(--ik-radius); }
+.ik-theme-brutalist-plain__badge:hover { filter: brightness(1.12); }
+.ik-theme-brutalist-plain__digits { margin: 4px 0 0; }
+.ik-theme-brutalist-plain__digits > [aria-hidden] { display: flex; gap: 2px; justify-content: center; }
+.ik-theme-brutalist-plain__digit { display: block; min-width: 1.4em; text-align: center; padding: 2px 3px; background: var(--ik-digit-bg); color: var(--ik-digit-color); font-family: "Courier New", Courier, monospace; font-weight: bold; font-size: 18px; border: 1px solid var(--ik-border); }
+.ik-theme-brutalist-plain__counter { text-align: center; }
+.ik-theme-brutalist-plain__counter p { font-size: 12px; }
+.ik-theme-brutalist-plain__footer { margin: 4px 0 0; padding: 6px 4px 0; text-align: center; font-size: 12px; border-top: 1px solid var(--ik-border); position: relative; }
+.ik-theme-brutalist-plain__sr { position: absolute; width: 1px; height: 1px; overflow: hidden; clip-path: inset(50%); white-space: nowrap; }
+@media (max-width: 560px) { .ik-theme-brutalist-plain__body { grid-template-columns: minmax(0, 1fr); } }
+
+/* Theme: brutalist plain signature decorations */
+
+.ik-theme-brutalist-plain { font-size: 15px; border: 4px solid #000; }
+.ik-theme-brutalist-plain__banner { text-align: left; border-width: 4px; padding: 6px 10px; background: #ffe600; }
+.ik-theme-brutalist-plain__title { color: #000; font-size: clamp(26px, 7vw, 52px); font-weight: 900; text-transform: uppercase; letter-spacing: -0.02em; }
+.ik-theme-brutalist-plain__tag { text-decoration: underline; }
+.ik-theme-brutalist-plain__nav ul { gap: 0; border: 4px solid #000; margin-bottom: 10px; }
+.ik-theme-brutalist-plain__nav a { border: 0; border-right: 4px solid #000; background: #fff; color: #0000d8; text-decoration: underline; font-weight: bold; font-size: 15px; padding: 5px 14px; }
+.ik-theme-brutalist-plain__nav li:last-child a { border-right: 0; }
+.ik-theme-brutalist-plain__nav a[aria-current] { background: #000; color: #fff; text-decoration: none; }
+.ik-theme-brutalist-plain__box { border-width: 4px; box-shadow: 8px 8px 0 #000; margin-bottom: 16px; }
+.ik-theme-brutalist-plain__box h2 { color: #000; font-size: 22px; font-weight: 900; border-bottom: 4px solid #000; margin: -10px -12px 8px; padding: 4px 12px; background: #e6e6e6; }
+.ik-theme-brutalist-plain__list li { border-top: 2px solid #000; }
+.ik-theme-brutalist-plain__date { color: #0000d8; text-decoration: underline; font-size: 14px; }
+.ik-theme-brutalist-plain__badge { border: 4px solid #000; font-family: "Courier New", Courier, monospace; font-size: 12px; box-shadow: 4px 4px 0 #000; }
+.ik-theme-brutalist-plain__badge:nth-child(2n) { background: #fff; }
+.ik-theme-brutalist-plain__digit { border-radius: 0; font-size: 22px; border: 2px solid #000; }
+.ik-theme-brutalist-plain__footer { border-top: 4px solid #000; text-align: left; font-size: 13px; text-decoration: underline; }

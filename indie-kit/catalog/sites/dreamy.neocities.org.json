@@ -1,14 +1,74 @@
 {
   "site": "dreamy.neocities.org",
   "url": "https://dreamy.neocities.org",
-  "title": "",
-  "fetched": [],
-  "summary": "Not read: the shared WebFetch budget (100 per hour) was exhausted before this site could be fetched.",
-  "aesthetics": [],
+  "title": "Dreamycities",
+  "fetched": [
+    "https://dreamy.neocities.org/",
+    "https://dreamy.neocities.org/free/codes"
+  ],
+  "summary": "A butterfly-themed creator portal with art, freebies and project banners. Lacy, floral, organised.",
+  "aesthetics": [
+    "butterfly",
+    "lace",
+    "artist-portal"
+  ],
   "palette": [],
   "fonts": [],
-  "layout": "",
-  "elements": [],
-  "third_party": [],
-  "notable": ""
+  "layout": "Header banner, title, nested nav list, project banner row, main area, link-back box and footer.",
+  "elements": [
+    {
+      "pattern": "sidebar-link-boxes",
+      "category": "navigation",
+      "where": "https://dreamy.neocities.org/",
+      "desc": "Nested bullet nav grouped into commissions, freebies and a web portal.",
+      "standout": false
+    },
+    {
+      "pattern": "buttons-88x31-set",
+      "category": "decorations",
+      "where": "https://dreamy.neocities.org/",
+      "desc": "Three animated banners linking to separate projects.",
+      "standout": false
+    },
+    {
+      "pattern": "link-back-button-code",
+      "category": "social",
+      "where": "https://dreamy.neocities.org/",
+      "desc": "Banner image with copyable HTML code block.",
+      "standout": false
+    },
+    {
+      "pattern": "divider-lace-ribbon",
+      "category": "decorations",
+      "where": "https://dreamy.neocities.org/",
+      "desc": "Lace overlays and butterfly dividers and tiles drawn from a coordinated asset set.",
+      "standout": true
+    },
+    {
+      "pattern": "notice-warning-boxes",
+      "category": "content",
+      "where": "https://dreamy.neocities.org/free/codes",
+      "desc": "Under-construction notice on a codes page.",
+      "standout": false
+    },
+    {
+      "pattern": "tip-jar-support",
+      "category": "social",
+      "where": "https://dreamy.neocities.org/",
+      "desc": "Patreon button near the bottom.",
+      "standout": false
+    },
+    {
+      "pattern": "adoptables-grid",
+      "category": "social",
+      "where": "https://dreamy.neocities.org/",
+      "desc": "Adopts section in the art nav.",
+      "standout": false
+    }
+  ],
+  "third_party": [
+    "Patreon",
+    "Discord"
+  ],
+  "notable": "One asset family (butterflies, lace, tiles) used across header, dividers and nav."
 }

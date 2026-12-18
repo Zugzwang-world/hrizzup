@@ -1,0 +1,26 @@
+{
+  "id": "decorations/fairy-lights-string",
+  "name": "Fairy lights string",
+  "category": "decorations",
+  "pattern": "fairy-lights-string",
+  "summary": "Three swags of tiny coloured bulbs that twinkle out of step, with a switch that cycles twinkle, steady and off.",
+  "tags": ["lights", "string", "twinkle", "bulbs", "night", "cosy", "header"],
+  "aesthetics": ["cottagecore", "dreamcore", "handmade"],
+  "provenance": "common-pattern",
+  "sources": [],
+  "tokens": {
+    "--ik-wire": "wire colour",
+    "--ik-cap": "bulb socket colour",
+    "--ik-warm": "warm white bulb",
+    "--ik-pink": "pink bulb",
+    "--ik-teal": "teal bulb",
+    "--ik-gold": "gold bulb",
+    "--ik-violet": "violet bulb",
+    "--ik-twinkle": "length of one twinkle"
+  },
+  "slots": ["bulb colours (modifier classes)", "switch label", "starting mode (data-ik-mode)"],
+  "js": true,
+  "motion": "css",
+  "a11y": "The lights are decorative and hidden; the switch is a real button that announces its mode; reduced motion turns twinkle into steady glow; the glow only dims by half, slowly.",
+  "seen_on": []
+}

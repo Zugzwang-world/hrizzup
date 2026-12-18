@@ -1,0 +1,27 @@
+{
+  "id": "widgets/tabs-panel",
+  "name": "Tabs panel",
+  "category": "widgets",
+  "pattern": "tabs-panel",
+  "summary": "An accessible tabbed settings dialog in a bevelled retro control-panel look with arrow-key, Home and End support.",
+  "tags": ["tabs", "panel", "dialog", "settings", "keyboard", "aria"],
+  "aesthetics": ["os-retro", "90s"],
+  "provenance": "common-pattern",
+  "sources": [],
+  "tokens": {
+    "--ik-face": "window face colour",
+    "--ik-light": "bevel highlight",
+    "--ik-shadow": "bevel mid shadow",
+    "--ik-dark": "bevel dark edge",
+    "--ik-title-a": "title bar gradient start",
+    "--ik-title-b": "title bar gradient end",
+    "--ik-text": "text colour",
+    "--ik-focus": "focus outline colour",
+    "--ik-font": "font"
+  },
+  "slots": ["tab labels", "panel contents", "title text", "first tab (data-ik-start)"],
+  "js": true,
+  "motion": "none",
+  "a11y": "Standard tablist pattern with roving tabindex, arrow keys, Home and End, aria-selected, aria-controls and aria-labelledby; no animation.",
+  "seen_on": []
+}

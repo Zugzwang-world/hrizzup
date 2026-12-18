@@ -5,7 +5,7 @@ Fabric patches with a running-stitch border, in felt, denim, quilt and cross-sti
 A box that looks like a sewn patch: a textured fabric colour with a row of stitches set in from the edge. The stitches are hard-stop gradients, so their length, gap and thickness are tokens. The sampler variant uses little crossed threads instead.
 
 ## Seen on
-Common indie-web pattern.
+Common indie-web pattern; no single source.
 
 ## Anatomy
 - `.ik-border-stitched` - the patch (felt by default); holds the tokens

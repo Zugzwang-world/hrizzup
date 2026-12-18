@@ -1,0 +1,28 @@
+{
+  "id": "audio/album-shelf-flip",
+  "name": "Album shelf flip",
+  "category": "audio",
+  "pattern": "album-shelf-flip",
+  "summary": "Five CSS-drawn album sleeves on a wooden shelf that flip over to reveal playable track lists.",
+  "tags": ["albums", "shelf", "flip", "tracklist", "covers", "records"],
+  "aesthetics": ["handmade", "zine", "scene"],
+  "provenance": "common-pattern",
+  "sources": [],
+  "tokens": {
+    "--ik-font": "title type",
+    "--ik-mono": "caption and track type",
+    "--ik-wood": "shelf wood",
+    "--ik-wood-dark": "shelf shadow",
+    "--ik-wood-light": "shelf highlight",
+    "--ik-ink": "light text on the wall",
+    "--ik-sleeve-back": "sleeve back paper",
+    "--ik-sleeve-ink": "sleeve back text",
+    "--ik-accent": "playing track highlight",
+    "--ik-flip": "flip time"
+  },
+  "slots": ["shelf title and hint", "the ALBUMS table in script.js (name, band, art class, four tracks)", "cover art classes in style.css"],
+  "js": true,
+  "motion": "css",
+  "a11y": "Each sleeve is a button with aria-expanded and a spoken name; the hidden face is removed from focus; Escape flips back; the flip is instant under reduced motion.",
+  "seen_on": []
+}

@@ -1,0 +1,27 @@
+{
+  "id": "decorations/stamps-99x56-set",
+  "name": "Postage stamps (99x56 set)",
+  "category": "decorations",
+  "pattern": "stamps-99x56-set",
+  "summary": "Six landscape postage stamps with punched perforated edges, tiny CSS pictures and a click-to-cancel postmark.",
+  "tags": ["stamp", "postage", "perforated", "mail", "collection", "set"],
+  "aesthetics": ["stationery", "handmade", "zine"],
+  "provenance": "common-pattern",
+  "sources": [],
+  "tokens": {
+    "--ik-font": "denomination and caption font",
+    "--ik-paper": "stamp paper colour",
+    "--ik-ink": "outline and text colour",
+    "--ik-perf": "radius of the perforation holes",
+    "--ik-pitch": "spacing between holes",
+    "--ik-mark": "postmark ink colour",
+    "--ik-hue-a": "variant accent colour",
+    "--ik-hue-b": "variant sky or background colour",
+    "--ik-speed": "hover and postmark transition time"
+  },
+  "slots": ["denomination", "stamp name", "aria-label", "picture (variant modifier)"],
+  "js": true,
+  "motion": "css",
+  "a11y": "Each stamp is a toggle button describing the stamp; the postmark is decorative; visible focus ring; reduced motion drops the transitions.",
+  "seen_on": []
+}

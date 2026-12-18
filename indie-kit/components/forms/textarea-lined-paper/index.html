@@ -1,0 +1,36 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Lined paper textarea - indie-kit</title>
+<link rel="stylesheet" href="style.css">
+</head>
+<body class="ik-demo">
+<main class="ik-demo__stage">
+<div class="ik-demo__desk">
+<!-- ik:start -->
+<form class="ik-textarea-lined-paper" data-ik-max="400">
+  <div class="ik-textarea-lined-paper__tabs" role="group" aria-label="Paper style">
+    <button class="ik-textarea-lined-paper__tab" type="button" data-ik-paper="ruled" aria-pressed="true">Ruled</button>
+    <button class="ik-textarea-lined-paper__tab" type="button" data-ik-paper="grid" aria-pressed="false">Graph</button>
+    <button class="ik-textarea-lined-paper__tab" type="button" data-ik-paper="yellow" aria-pressed="false">Legal pad</button>
+  </div>
+  <div class="ik-textarea-lined-paper__sheet">
+    <span class="ik-textarea-lined-paper__hole" aria-hidden="true"></span>
+    <span class="ik-textarea-lined-paper__hole" aria-hidden="true"></span>
+    <span class="ik-textarea-lined-paper__hole" aria-hidden="true"></span>
+    <label class="ik-textarea-lined-paper__label" for="tlp-text">Dear diary,</label>
+    <textarea class="ik-textarea-lined-paper__text" id="tlp-text" rows="9" maxlength="400" placeholder="Today the cat learned to open the fridge and I think we are in trouble..."></textarea>
+  </div>
+  <div class="ik-textarea-lined-paper__foot">
+    <span class="ik-textarea-lined-paper__count" aria-live="polite">0 / 400</span>
+    <button class="ik-textarea-lined-paper__btn" type="button" data-ik-tear>Tear out page</button>
+  </div>
+</form>
+<!-- ik:end -->
+</div>
+</main>
+<script src="script.js"></script>
+</body>
+</html>

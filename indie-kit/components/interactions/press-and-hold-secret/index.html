@@ -1,0 +1,42 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Press-and-hold secret - indie-kit</title>
+<link rel="stylesheet" href="style.css">
+</head>
+<body class="ik-demo">
+<main class="ik-demo__stage">
+<!-- ik:start -->
+<section class="ik-press-and-hold-secret" data-ik-hold="1800" data-state="idle" aria-label="A sealed letter">
+  <h2 class="ik-press-and-hold-secret__title">A Letter From the Lighthouse Keeper</h2>
+  <div class="ik-press-and-hold-secret__stage">
+    <div class="ik-press-and-hold-secret__letter" aria-live="polite">
+      <p class="ik-press-and-hold-secret__sealed">This letter is sealed with the old wax. Press and hold the seal to break it. Do not let go too soon.</p>
+      <div class="ik-press-and-hold-secret__secret" hidden>
+        <p class="ik-press-and-hold-secret__salute">Dear stranger,</p>
+        <p>You held on. Nobody holds on anymore. The spare key is under the third blue stone, the biscuits are in the lamp room, and the foghorn is lonelier than it sounds. Come on a Thursday.</p>
+        <p class="ik-press-and-hold-secret__sign">&mdash; Ottoline</p>
+      </div>
+    </div>
+    <div class="ik-press-and-hold-secret__wrap">
+      <svg class="ik-press-and-hold-secret__ring" viewBox="0 0 120 120" xmlns="http://www.w3.org/2000/svg" aria-hidden="true" focusable="false">
+        <circle class="ik-press-and-hold-secret__track" cx="60" cy="60" r="54"/>
+        <circle class="ik-press-and-hold-secret__arc" cx="60" cy="60" r="54" pathLength="100"/>
+      </svg>
+      <button class="ik-press-and-hold-secret__seal" type="button" aria-describedby="ik-press-and-hold-secret-help">
+        <span class="ik-press-and-hold-secret__crest" aria-hidden="true">&#9875;</span>
+        <span class="ik-press-and-hold-secret__word">hold</span>
+      </button>
+    </div>
+  </div>
+  <p class="ik-press-and-hold-secret__help" id="ik-press-and-hold-secret-help">Hold with a finger or the mouse, or hold the Space bar or Enter key.</p>
+  <div class="ik-press-and-hold-secret__bar" role="progressbar" aria-label="Seal breaking" aria-valuemin="0" aria-valuemax="100" aria-valuenow="0"><span class="ik-press-and-hold-secret__fill"></span></div>
+  <button class="ik-press-and-hold-secret__reset" type="button" hidden>Seal it again</button>
+</section>
+<!-- ik:end -->
+</main>
+<script src="script.js"></script>
+</body>
+</html>

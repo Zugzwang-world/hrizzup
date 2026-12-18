@@ -1,0 +1,29 @@
+{
+  "id": "decorations/hanging-sign",
+  "name": "Hanging sign",
+  "category": "decorations",
+  "pattern": "hanging-sign",
+  "summary": "A wooden shop sign hanging by chains from an iron bracket, gently swaying, with a flip between open and closed and a push to set it swinging.",
+  "tags": ["sign", "hanging", "chains", "swing", "shop", "open closed", "wood"],
+  "aesthetics": ["cottagecore", "handmade", "scene"],
+  "provenance": "common-pattern",
+  "sources": [],
+  "tokens": {
+    "--ik-brick": "wall brick colour",
+    "--ik-mortar": "mortar colour",
+    "--ik-iron": "bracket and button colour",
+    "--ik-wood": "sign wood",
+    "--ik-wood-dark": "sign wood edge",
+    "--ik-paint": "painted lettering",
+    "--ik-paint-accent": "accent lettering",
+    "--ik-chain": "chain colour",
+    "--ik-sway": "time of one idle swing",
+    "--ik-angle": "idle swing angle",
+    "--ik-font": "sign font"
+  },
+  "slots": ["both faces' text", "tag text", "button labels"],
+  "js": true,
+  "motion": "css",
+  "a11y": "Only the visible face is exposed to screen readers; flip and push are real buttons; reduced motion stops the sway and the flip animation.",
+  "seen_on": []
+}

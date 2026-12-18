@@ -1,0 +1,102 @@
+/* Demo backdrop: a corkboard. */
+.ik-demo { margin: 0; }
+.ik-demo__stage {
+  min-height: 100vh;
+  box-sizing: border-box;
+  display: grid;
+  place-items: center;
+  padding: 14px;
+  background-color: #b98a55;
+  background-image:
+    radial-gradient(rgba(90, 55, 25, 0.35) 1px, transparent 1.6px),
+    radial-gradient(rgba(255, 220, 160, 0.3) 1px, transparent 1.6px);
+  background-size: 9px 9px, 13px 13px;
+  background-position: 0 0, 4px 6px;
+}
+
+/* Component */
+.ik-masonry-gallery {
+  --ik-font: "Trebuchet MS", sans-serif;
+  --ik-ink: #3a2a1d;
+  --ik-paper: #fffaf0;
+  --ik-board: #f2e3c4;
+  --ik-accent: #d1453b;
+  --ik-gap: 10px;
+  --ik-cols: 4;
+  --ik-tilt: 1.2deg;
+  --ik-shade: rgba(40, 20, 5, 0.35);
+  width: min(100%, 820px);
+  box-sizing: border-box;
+  padding: 12px;
+  font-family: var(--ik-font);
+  color: var(--ik-ink);
+  background: var(--ik-board);
+  border: 4px solid #6b4423;
+  box-shadow: 6px 6px 0 var(--ik-shade);
+  position: relative;
+}
+.ik-masonry-gallery__head { display: flex; flex-wrap: wrap; gap: 8px 16px; align-items: center; justify-content: space-between; margin-bottom: 10px; }
+.ik-masonry-gallery__title { margin: 0; font: bold clamp(18px, 4vw, 26px) Georgia, serif; }
+.ik-masonry-gallery__filters { display: flex; flex-wrap: wrap; gap: 6px; }
+.ik-masonry-gallery__chip {
+  padding: 3px 12px;
+  font: bold 13px var(--ik-font);
+  color: var(--ik-ink);
+  background: var(--ik-paper);
+  border: 2px solid var(--ik-ink);
+  border-radius: 14px;
+  cursor: pointer;
+}
+.ik-masonry-gallery__chip.is-on { background: var(--ik-accent); color: #fff; }
+.ik-masonry-gallery__chip:focus-visible,
+.ik-masonry-gallery__open:focus-visible,
+.ik-masonry-gallery__nav:focus-visible,
+.ik-masonry-gallery__close:focus-visible { outline: 3px solid var(--ik-accent); outline-offset: 2px; }
+.ik-masonry-gallery__grid { columns: var(--ik-cols); column-gap: var(--ik-gap); }
+.ik-masonry-gallery__tile {
+  break-inside: avoid;
+  margin: 0 0 var(--ik-gap);
+  background: var(--ik-paper);
+  padding: 6px 6px 4px;
+  border: 1px solid #c9b896;
+  box-shadow: 2px 3px 0 var(--ik-shade);
+  transition: transform 0.2s;
+}
+.ik-masonry-gallery__tile:nth-child(odd) { transform: rotate(var(--ik-tilt)); }
+.ik-masonry-gallery__tile:nth-child(even) { transform: rotate(calc(var(--ik-tilt) * -0.8)); }
+.ik-masonry-gallery__tile:hover { transform: rotate(0) scale(1.03); }
+.ik-masonry-gallery__tile[hidden] { display: none; }
+.ik-masonry-gallery__open { display: block; width: 100%; padding: 0; border: 0; background: none; cursor: zoom-in; font: inherit; color: inherit; text-align: left; }
+.ik-masonry-gallery__open figcaption,
+.ik-masonry-gallery__tile figcaption { padding: 4px 2px 2px; font: italic 12px Georgia, serif; }
+.ik-masonry-gallery__pic { display: block; width: 100%; background-size: cover; }
+.ik-masonry-gallery__h1 { aspect-ratio: 3 / 2; }
+.ik-masonry-gallery__h2 { aspect-ratio: 5 / 4; }
+.ik-masonry-gallery__h3 { aspect-ratio: 1; }
+
+/* the painted pictures (shared by tiles and the viewer) */
+.ik-masonry-gallery__pic--dusk { background: radial-gradient(circle at 70% 70%, #ffe29a 0 9%, transparent 10%), linear-gradient(#352a6b, #b2506e 55%, #f29a5a 75%, #1e1b33 75%); }
+.ik-masonry-gallery__pic--toast { background: radial-gradient(ellipse at 50% 50%, #f7c957 0 18%, #e0a24a 19% 40%, #c27d35 41% 46%, transparent 47%), radial-gradient(circle at 40% 45%, #d1453b 0 6%, transparent 7%), #efe3cf; }
+.ik-masonry-gallery__pic--cat { background: radial-gradient(circle at 36% 40%, #f3e36c 0 5%, #1a1a1a 6% 8%, transparent 9%), radial-gradient(circle at 64% 40%, #f3e36c 0 5%, #1a1a1a 6% 8%, transparent 9%), conic-gradient(from 200deg at 50% 62%, transparent 0 30%, #5a4636 30% 70%, transparent 70%), radial-gradient(circle at 50% 58%, #7d6650 0 36%, transparent 37%), #8fb3a1; }
+.ik-masonry-gallery__pic--rain { background: repeating-linear-gradient(105deg, rgba(255, 255, 255, 0.5) 0 2px, transparent 2px 14px), linear-gradient(#5d6f86, #8ea0b3); }
+.ik-masonry-gallery__pic--pie { background: radial-gradient(circle at 50% 50%, #d1453b 0 12%, #a1302b 13% 20%, transparent 21%), repeating-conic-gradient(#d9a45b 0 10deg, #c68b43 10deg 20deg), #f4d79c; background-size: 100% 100%, 90% 90%, auto; background-position: center; background-repeat: no-repeat; }
+.ik-masonry-gallery__pic--fish { background: radial-gradient(ellipse at 45% 50%, #ff8a3d 0 11%, transparent 12%), radial-gradient(circle at 36% 46%, #111 0 1.5%, transparent 2%), linear-gradient(115deg, transparent 0 55%, #ff8a3d 55% 62%, transparent 62%), radial-gradient(circle at 20% 80%, rgba(255, 255, 255, 0.5) 0 2%, transparent 2.5%), linear-gradient(#59b6c9, #1f6b88); }
+.ik-masonry-gallery__pic--moon { background: radial-gradient(circle at 60% 28%, #f7f1c6 0 12%, transparent 13%), linear-gradient(#0d1330 0 60%, #2a2f55 60% 100%); position: relative; }
+.ik-masonry-gallery__pic--noodle { background: repeating-radial-gradient(circle at 50% 55%, #f2d27a 0 4px, #e6b94f 4px 8px) , #3a2a2a; background-size: 70% 70%, auto; background-repeat: no-repeat; background-position: center; }
+.ik-masonry-gallery__pic--dog { background: radial-gradient(circle at 36% 44%, #111 0 4%, transparent 5%), radial-gradient(circle at 64% 44%, #111 0 4%, transparent 5%), radial-gradient(ellipse at 50% 62%, #111 0 6%, transparent 7%), radial-gradient(circle at 50% 52%, #d9a66a 0 34%, transparent 35%), radial-gradient(ellipse at 18% 40%, #7a4a26 0 12%, transparent 13%), radial-gradient(ellipse at 82% 40%, #7a4a26 0 12%, transparent 13%), #9bcf7a; }
+
+/* viewer */
+.ik-masonry-gallery__light { position: absolute; inset: 0; z-index: 3; display: flex; align-items: center; justify-content: center; gap: 8px; padding: 14px; background: rgba(30, 18, 8, 0.92); }
+.ik-masonry-gallery__light[hidden] { display: none; }
+.ik-masonry-gallery__big { flex: 1; min-width: 0; max-width: 460px; text-align: center; background: var(--ik-paper); padding: 8px 8px 4px; }
+.ik-masonry-gallery__bigpic { display: block; width: 100%; max-height: 52vh; aspect-ratio: 4 / 3; background-size: cover; }
+.ik-masonry-gallery__cap { margin: 6px 0; font: italic 14px Georgia, serif; }
+.ik-masonry-gallery__nav,
+.ik-masonry-gallery__close { flex: none; width: 36px; height: 36px; font: bold 16px "Courier New", monospace; color: var(--ik-ink); background: var(--ik-paper); border: 2px solid var(--ik-ink); cursor: pointer; }
+.ik-masonry-gallery__close { position: absolute; right: 8px; top: 8px; background: var(--ik-accent); color: #fff; }
+@media (max-width: 720px) { .ik-masonry-gallery { --ik-cols: 3; } }
+@media (max-width: 520px) { .ik-masonry-gallery { --ik-cols: 2; } }
+@media (max-width: 360px) { .ik-masonry-gallery { --ik-cols: 1; } .ik-masonry-gallery__nav { width: 28px; } }
+@media (prefers-reduced-motion: reduce) {
+  .ik-masonry-gallery__tile { transition: none; }
+}

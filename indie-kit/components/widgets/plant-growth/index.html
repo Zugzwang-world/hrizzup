@@ -1,0 +1,38 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Plant growth - indie-kit</title>
+<link rel="stylesheet" href="style.css">
+</head>
+<body class="ik-demo">
+<main class="ik-demo__stage">
+<!-- ik:start -->
+<section class="ik-plant-growth" data-ik-name="Bartholomew" data-ik-start-age="31" aria-labelledby="ik-pg-title">
+  <div class="ik-plant-growth__window">
+    <div class="ik-plant-growth__sun" aria-hidden="true"></div>
+    <svg class="ik-plant-growth__svg" viewBox="0 0 300 400" role="img" aria-label="A potted plant that grows a little every day"></svg>
+    <div class="ik-plant-growth__sill" aria-hidden="true"></div>
+  </div>
+  <div class="ik-plant-growth__panel">
+    <h1 class="ik-plant-growth__title" id="ik-pg-title">Bartholomew the Windowsill Plant</h1>
+    <p class="ik-plant-growth__age"><span class="ik-plant-growth__days">0</span> days old</p>
+    <p class="ik-plant-growth__stage" role="status" aria-live="polite"></p>
+    <p class="ik-plant-growth__mood"></p>
+    <div class="ik-plant-growth__actions">
+      <button type="button" class="ik-plant-growth__water">water Bartholomew</button>
+      <button type="button" class="ik-plant-growth__replant">replant (start over)</button>
+    </div>
+    <div class="ik-plant-growth__peek">
+      <label class="ik-plant-growth__peeklabel" for="ik-pg-range">peek into the future: <b class="ik-plant-growth__peekval">now</b></label>
+      <input class="ik-plant-growth__range" id="ik-pg-range" type="range" min="0" max="45" step="1" value="0">
+    </div>
+    <ol class="ik-plant-growth__log" aria-label="Growth stages"></ol>
+  </div>
+</section>
+<!-- ik:end -->
+</main>
+<script src="script.js"></script>
+</body>
+</html>

@@ -1,0 +1,29 @@
+{
+  "id": "audio/mixtape-tracklist",
+  "name": "Mixtape track list",
+  "category": "audio",
+  "pattern": "mixtape-tracklist",
+  "summary": "A handwritten J-card track list on ruled paper, with Side A and B tabs, clickable titles and a little cassette whose reels turn while it plays.",
+  "tags": ["mixtape", "cassette", "tracklist", "handwritten", "j-card", "playlist"],
+  "aesthetics": ["handmade", "stationery", "zine", "90s"],
+  "provenance": "common-pattern",
+  "sources": [],
+  "tokens": {
+    "--ik-hand": "handwriting type",
+    "--ik-mono": "small print type",
+    "--ik-paper": "card paper colour",
+    "--ik-ink": "pen colour",
+    "--ik-ink-red": "red pen colour",
+    "--ik-stripe": "spine stripe colour one",
+    "--ik-stripe-2": "spine stripe colour two",
+    "--ik-case": "cassette body",
+    "--ik-case-light": "cassette highlight",
+    "--ik-hl": "highlighter colour",
+    "--ik-reel-time": "reel turn time"
+  },
+  "slots": ["tape title and dedication", "side tabs", "the TRACKS table in script.js (side, title, root, scale, tempo, wave, seed, shown length)", "p.s. note"],
+  "js": true,
+  "motion": "css",
+  "a11y": "Track titles are real buttons with aria-current on the playing one, side tabs use aria-pressed, status is a polite live region; reels stop turning under reduced motion.",
+  "seen_on": []
+}

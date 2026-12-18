@@ -1,0 +1,33 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Goal progress bars - indie-kit</title>
+<link rel="stylesheet" href="style.css">
+</head>
+<body class="ik-demo">
+<main class="ik-demo__stage">
+<!-- ik:start -->
+<section class="ik-progress-goal-bars" aria-labelledby="ik-goals-title">
+  <header class="ik-progress-goal-bars__head">
+    <h1 class="ik-progress-goal-bars__title" id="ik-goals-title">&gt; YEAR_GOALS.EXE</h1>
+    <p class="ik-progress-goal-bars__sub">logged by hand, updated when i remember &middot; <span data-ik-overall>0%</span> overall</p>
+  </header>
+  <ul class="ik-progress-goal-bars__list" data-ik-list>
+    <li class="ik-progress-goal-bars__goal" data-ik-goal data-ik-name="Books read" data-ik-unit="books" data-ik-max="24" data-ik-value="9" data-ik-step="1" data-ik-tone="green"></li>
+    <li class="ik-progress-goal-bars__goal" data-ik-goal data-ik-name="Kilometres walked" data-ik-unit="km" data-ik-max="500" data-ik-value="212" data-ik-step="10" data-ik-tone="amber"></li>
+    <li class="ik-progress-goal-bars__goal" data-ik-goal data-ik-name="Zine pages drawn" data-ik-unit="pages" data-ik-max="32" data-ik-value="14" data-ik-step="2" data-ik-tone="pink"></li>
+    <li class="ik-progress-goal-bars__goal" data-ik-goal data-ik-name="Letters to pen pals" data-ik-unit="letters" data-ik-max="12" data-ik-value="12" data-ik-step="1" data-ik-tone="cyan"></li>
+    <li class="ik-progress-goal-bars__goal" data-ik-goal data-ik-name="Jars of jam" data-ik-unit="jars" data-ik-max="30" data-ik-value="3" data-ik-step="3" data-ik-tone="red"></li>
+  </ul>
+  <footer class="ik-progress-goal-bars__foot">
+    <p class="ik-progress-goal-bars__log" data-ik-log aria-live="polite">system ready_</p>
+    <button class="ik-progress-goal-bars__reset" type="button" data-ik-reset>reset all</button>
+  </footer>
+</section>
+<!-- ik:end -->
+</main>
+<script src="script.js"></script>
+</body>
+</html>

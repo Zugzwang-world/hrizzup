@@ -1,0 +1,46 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Custom checkboxes and radios - indie-kit</title>
+<link rel="stylesheet" href="style.css">
+</head>
+<body class="ik-demo">
+<main class="ik-demo__stage">
+<form class="ik-demo__sheet" action="#" onsubmit="return false">
+  <h1 class="ik-demo__title">fan survey!!</h1>
+  <!-- ik:start -->
+  <div class="ik-demo__cols">
+    <fieldset class="ik-checkbox-radio-custom ik-checkbox-radio-custom--hearts">
+      <legend>Things you love (pick many)</legend>
+      <label><input type="checkbox" name="love" checked><span>rainy days</span></label>
+      <label><input type="checkbox" name="love"><span>old cassette tapes</span></label>
+      <label><input type="checkbox" name="love" checked><span>pen pals</span></label>
+      <label><input type="checkbox" name="love"><span>glitter pens</span></label>
+    </fieldset>
+
+    <fieldset class="ik-checkbox-radio-custom ik-checkbox-radio-custom--stars">
+      <legend>Rate this page</legend>
+      <div class="ik-checkbox-radio-custom__stars">
+        <input type="radio" name="rate" id="ik-cbr-s5" value="5"><label for="ik-cbr-s5" title="5 stars"><span class="ik-checkbox-radio-custom__sr">5 stars</span></label>
+        <input type="radio" name="rate" id="ik-cbr-s4" value="4" checked><label for="ik-cbr-s4" title="4 stars"><span class="ik-checkbox-radio-custom__sr">4 stars</span></label>
+        <input type="radio" name="rate" id="ik-cbr-s3" value="3"><label for="ik-cbr-s3" title="3 stars"><span class="ik-checkbox-radio-custom__sr">3 stars</span></label>
+        <input type="radio" name="rate" id="ik-cbr-s2" value="2"><label for="ik-cbr-s2" title="2 stars"><span class="ik-checkbox-radio-custom__sr">2 stars</span></label>
+        <input type="radio" name="rate" id="ik-cbr-s1" value="1"><label for="ik-cbr-s1" title="1 star"><span class="ik-checkbox-radio-custom__sr">1 star</span></label>
+      </div>
+    </fieldset>
+
+    <fieldset class="ik-checkbox-radio-custom ik-checkbox-radio-custom--pixel">
+      <legend>Pick a class</legend>
+      <label><input type="radio" name="job" checked><span>Knight</span></label>
+      <label><input type="radio" name="job"><span>Mage</span></label>
+      <label><input type="radio" name="job"><span>Baker</span></label>
+      <label><input type="checkbox" name="hat"><span>wear a silly hat</span></label>
+    </fieldset>
+  </div>
+  <!-- ik:end -->
+</form>
+</main>
+</body>
+</html>

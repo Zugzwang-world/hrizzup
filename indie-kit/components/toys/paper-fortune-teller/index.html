@@ -1,0 +1,49 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Paper fortune teller - indie-kit</title>
+<link rel="stylesheet" href="style.css">
+</head>
+<body class="ik-demo">
+<main class="ik-demo__stage">
+<!-- ik:start -->
+<section class="ik-paper-fortune-teller" aria-label="Folding paper fortune teller">
+  <div class="ik-paper-fortune-teller__desk">
+    <svg class="ik-paper-fortune-teller__svg" viewBox="0 0 300 300" xmlns="http://www.w3.org/2000/svg">
+      <g class="ik-paper-fortune-teller__body">
+        <g class="ik-paper-fortune-teller__flap ik-paper-fortune-teller__flap--0" role="button" tabindex="0" data-slot="0">
+          <polygon points="150,150 150,6 294,150"/><text x="198" y="108" text-anchor="middle"></text>
+        </g>
+        <g class="ik-paper-fortune-teller__flap ik-paper-fortune-teller__flap--1" role="button" tabindex="0" data-slot="1">
+          <polygon points="150,150 294,150 150,294"/><text x="198" y="204" text-anchor="middle"></text>
+        </g>
+        <g class="ik-paper-fortune-teller__flap ik-paper-fortune-teller__flap--2" role="button" tabindex="0" data-slot="2">
+          <polygon points="150,150 150,294 6,150"/><text x="102" y="204" text-anchor="middle"></text>
+        </g>
+        <g class="ik-paper-fortune-teller__flap ik-paper-fortune-teller__flap--3" role="button" tabindex="0" data-slot="3">
+          <polygon points="150,150 6,150 150,6"/><text x="102" y="108" text-anchor="middle"></text>
+        </g>
+        <path class="ik-paper-fortune-teller__crease" d="M150 6 V294 M6 150 H294" fill="none"/>
+        <circle class="ik-paper-fortune-teller__pin" cx="150" cy="150" r="7"/>
+      </g>
+    </svg>
+  </div>
+  <div class="ik-paper-fortune-teller__card">
+    <h2 class="ik-paper-fortune-teller__title">Madame Folda's Fortunes</h2>
+    <ol class="ik-paper-fortune-teller__steps" aria-label="Steps">
+      <li class="is-current">Pick a colour</li>
+      <li>Pick a number</li>
+      <li>Pick a secret word</li>
+    </ol>
+    <p class="ik-paper-fortune-teller__say" role="status">Pick a colour from the paper and I'll spell it out.</p>
+    <p class="ik-paper-fortune-teller__fortune" hidden></p>
+    <button type="button" class="ik-paper-fortune-teller__again">Fold it again</button>
+  </div>
+</section>
+<!-- ik:end -->
+</main>
+<script src="script.js"></script>
+</body>
+</html>

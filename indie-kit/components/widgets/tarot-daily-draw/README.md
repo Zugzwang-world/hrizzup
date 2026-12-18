@@ -5,14 +5,15 @@ A flip-over card of the day from twelve invented tarot-style cards with original
 One face-down card. Press it and it turns over to today's card: the same card all day, picked by hashing the date, sometimes reversed. The deck is made-up (The Moth, The Teapot, The Lighthouse...), not a real tarot set.
 
 ## Seen on
-Common indie-web pattern.
+Common indie-web pattern; no single source.
 
 ## Anatomy
 - `.ik-tarot-daily-draw` - root cloth and tokens
-- `__title`, `__date` - heading and today's date
+- `__side` - the text column (beside the card from 640px wide, below it on phones)
+- `__title`, `__date`, `__intro` - heading, today's date and the deck-maker's note
 - `__card` - the button; `__inner` holds `__back` (with `__sigil`) and `__face`
 - `__num`, `__art`, `__name` - face parts; art is SVG filled by the script
-- `__reading`, `__orient`, `__meaning` - text below
+- `__reading`, `__orient`, `__meaning` - the reading, in a polite live region
 - `__bonus` - extra random card
 - `--shown`, `--reversed` - state classes
 

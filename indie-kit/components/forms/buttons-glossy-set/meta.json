@@ -1,0 +1,26 @@
+{
+  "id": "forms/buttons-glossy-set",
+  "name": "Glossy candy buttons",
+  "category": "forms",
+  "pattern": "buttons-glossy-set",
+  "summary": "Shiny pill buttons with a curved gloss highlight, a hard drop edge and five candy colourways that press down.",
+  "tags": ["button", "glossy", "candy", "web2", "pill", "cta"],
+  "aesthetics": ["glossy", "y2k", "2000s"],
+  "provenance": "common-pattern",
+  "sources": [],
+  "tokens": {
+    "--ik-top": "gradient top colour",
+    "--ik-bottom": "gradient bottom colour",
+    "--ik-rim": "outline and drop edge",
+    "--ik-glow": "soft shadow colour",
+    "--ik-text": "label colour",
+    "--ik-text-shadow": "label shadow",
+    "--ik-font": "label font",
+    "--ik-size": "label size",
+    "--ik-speed": "press and hover speed"
+  },
+  "slots": ["button labels", "colourway modifier (--aqua, --lime, --pink, --amber, --grape)", "size modifier (--big, --small)"],
+  "js": false,
+  "motion": "css",
+  "a11y": "Real buttons with a dashed focus ring; white text on saturated fills; with reduced motion the press is instant."
+}

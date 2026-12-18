@@ -1,0 +1,39 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Snake game - indie-kit</title>
+<link rel="stylesheet" href="style.css">
+</head>
+<body class="ik-demo">
+<main class="ik-demo__stage">
+<!-- ik:start -->
+<section class="ik-snake-game" data-ik-cols="22" data-ik-rows="15" data-ik-speed="115" aria-label="Snake game">
+  <div class="ik-snake-game__marquee">NEON&nbsp;NOODLE</div>
+  <div class="ik-snake-game__bezel">
+    <div class="ik-snake-game__scores">
+      <span>SCORE <b class="ik-snake-game__score">000</b></span>
+      <span>BEST <b class="ik-snake-game__best">000</b></span>
+    </div>
+    <div class="ik-snake-game__screen" tabindex="0" aria-label="Game board. Use arrow keys or WASD.">
+      <canvas class="ik-snake-game__canvas" width="528" height="360"></canvas>
+      <div class="ik-snake-game__overlay">
+        <p class="ik-snake-game__msg">PRESS START</p>
+        <button type="button" class="ik-snake-game__start">Start</button>
+      </div>
+    </div>
+  </div>
+  <div class="ik-snake-game__pad" role="group" aria-label="Direction buttons">
+    <button type="button" class="ik-snake-game__dir ik-snake-game__dir--up" data-dir="up" aria-label="Up">&#9650;</button>
+    <button type="button" class="ik-snake-game__dir ik-snake-game__dir--left" data-dir="left" aria-label="Left">&#9664;</button>
+    <button type="button" class="ik-snake-game__dir ik-snake-game__dir--down" data-dir="down" aria-label="Down">&#9660;</button>
+    <button type="button" class="ik-snake-game__dir ik-snake-game__dir--right" data-dir="right" aria-label="Right">&#9654;</button>
+  </div>
+  <p class="ik-snake-game__hint" aria-live="polite">Eat the glowing dots. Don't eat yourself.</p>
+</section>
+<!-- ik:end -->
+</main>
+<script src="script.js"></script>
+</body>
+</html>

@@ -1,0 +1,28 @@
+{
+  "id": "text-effects/new-updated-badge-inline",
+  "name": "Inline NEW! and UPDATED! badges",
+  "category": "text-effects",
+  "pattern": "new-updated-badge-inline",
+  "summary": "Small tilted NEW!, UPDATED!, HOT! and BETA badges that sit inline after links and wrap with the sentence.",
+  "tags": ["badge", "new", "updated", "sitemap", "inline", "changelog"],
+  "aesthetics": ["web1", "90s", "handmade"],
+  "provenance": "common-pattern",
+  "sources": [],
+  "tokens": {
+    "--ik-font": "page font",
+    "--ik-page": "paper colour",
+    "--ik-ink": "text and outline colour",
+    "--ik-link": "link colour",
+    "--ik-new-bg": "NEW! badge colour",
+    "--ik-new-fg": "NEW! text colour",
+    "--ik-updated-bg": "UPDATED! stripe colour",
+    "--ik-updated-fg": "UPDATED! text colour",
+    "--ik-hot-bg": "HOT! badge colour and focus ring",
+    "--ik-beta-bg": "BETA badge colour",
+    "--ik-bob": "length of the bob"
+  },
+  "slots": ["link texts", "which badge follows which link", "paragraph text"],
+  "js": false,
+  "motion": "css",
+  "a11y": "Badges are plain text next to the link so screen readers read \"Crew pictures NEW!\"; they bob by 2px every 1.6s and stop with reduced motion; text contrast is above 4.5:1."
+}

@@ -1,0 +1,27 @@
+{
+  "id": "social/adoptables-grid",
+  "name": "Adoptables grid",
+  "category": "social",
+  "pattern": "adoptables-grid",
+  "summary": "A grid of cute adoptable pals; adopt one to mark it yours and get a copyable code snippet for your own page.",
+  "tags": ["adoptables", "pets", "grid", "copy-code", "kawaii", "adopt"],
+  "aesthetics": ["kawaii", "handmade", "y2k"],
+  "provenance": "common-pattern",
+  "sources": [],
+  "tokens": {
+    "--ik-font": "handwriting font",
+    "--ik-paper": "panel background",
+    "--ik-text": "text colour",
+    "--ik-accent": "buttons and heading",
+    "--ik-border": "dashed borders",
+    "--ik-pet-bg": "pet card background",
+    "--ik-adopted-bg": "adopted card background",
+    "--ik-button-text": "button text",
+    "--ik-hop-time": "hop animation length"
+  },
+  "slots": ["pet art (inline svg)", "pet names and notes", "data-ik-id adoption ids"],
+  "js": true,
+  "motion": "css",
+  "a11y": "Every adopt button names its pet; results announced in a status line; the code field is labelled and read-only; hop animation is disabled with reduced motion.",
+  "seen_on": []
+}

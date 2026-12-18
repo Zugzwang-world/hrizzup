@@ -1,0 +1,28 @@
+{
+  "id": "decorations/constellation-lines",
+  "name": "Constellation lines",
+  "category": "decorations",
+  "pattern": "constellation-lines",
+  "summary": "A night sky of glowing stars that you join into named constellations; the lines draw themselves in.",
+  "tags": ["stars", "constellation", "night", "sky", "svg", "lines"],
+  "aesthetics": ["space", "handmade", "dreamcore"],
+  "provenance": "common-pattern",
+  "sources": [],
+  "tokens": {
+    "--ik-sky-top": "sky colour at the top",
+    "--ik-sky-bottom": "sky colour at the horizon",
+    "--ik-star": "star colour",
+    "--ik-star-glow": "star halo colour",
+    "--ik-line": "constellation line colour",
+    "--ik-label": "constellation name colour",
+    "--ik-chip": "button face",
+    "--ik-chip-on": "pressed button face",
+    "--ik-draw-time": "how long a line takes to draw",
+    "--ik-font": "text font"
+  },
+  "slots": ["constellation groups (stars, lines, name, lore in data-ik-lore)", "title and subtitle", "background star count (data-ik-sky-stars)"],
+  "js": true,
+  "motion": "css",
+  "a11y": "Constellations are toggled by real buttons that show pressed state and announce a line of lore politely; the sky has a text label; reduced motion shows lines instantly and stops twinkling.",
+  "seen_on": []
+}

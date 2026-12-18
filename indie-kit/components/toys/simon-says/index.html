@@ -1,0 +1,40 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Simon says - indie-kit</title>
+<link rel="stylesheet" href="style.css">
+</head>
+<body class="ik-demo">
+<main class="ik-demo__stage">
+<!-- ik:start -->
+<section class="ik-simon-says" aria-label="Memory game: repeat the pattern of lights" data-ik-win="12">
+  <div class="ik-simon-says__disc">
+    <button type="button" class="ik-simon-says__pad ik-simon-says__pad--green" data-pad="0" aria-label="Green pad (key 1)"></button>
+    <button type="button" class="ik-simon-says__pad ik-simon-says__pad--red" data-pad="1" aria-label="Red pad (key 2)"></button>
+    <button type="button" class="ik-simon-says__pad ik-simon-says__pad--yellow" data-pad="2" aria-label="Yellow pad (key 3)"></button>
+    <button type="button" class="ik-simon-says__pad ik-simon-says__pad--blue" data-pad="3" aria-label="Blue pad (key 4)"></button>
+    <div class="ik-simon-says__hub">
+      <p class="ik-simon-says__brand">Blinky&nbsp;Bob</p>
+      <p class="ik-simon-says__count" aria-live="polite" aria-label="Round">--</p>
+      <div class="ik-simon-says__row">
+        <button type="button" class="ik-simon-says__knob ik-simon-says__start">Start</button>
+        <button type="button" class="ik-simon-says__knob ik-simon-says__strict" aria-pressed="false">Strict</button>
+      </div>
+      <button type="button" class="ik-simon-says__knob ik-simon-says__sound" aria-pressed="false">Sound off</button>
+    </div>
+  </div>
+  <aside class="ik-simon-says__panel">
+    <h2 class="ik-simon-says__title">Watch. Remember. Repeat.</h2>
+    <p class="ik-simon-says__text ik-simon-says__status" role="status">Press Start. Reach round <span class="ik-simon-says__goal">12</span> to win a gold star.</p>
+    <p class="ik-simon-says__text">Best streak: <b class="ik-simon-says__best">0</b></p>
+    <p class="ik-simon-says__text ik-simon-says__tip">Keys 1 2 3 4 play the pads. Strict mode ends the game on a wrong note.</p>
+    <button type="button" class="ik-simon-says__knob ik-simon-says__reset">Reset</button>
+  </aside>
+</section>
+<!-- ik:end -->
+</main>
+<script src="script.js"></script>
+</body>
+</html>

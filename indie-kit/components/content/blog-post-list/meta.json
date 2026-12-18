@@ -1,0 +1,25 @@
+{
+  "id": "content/blog-post-list",
+  "name": "Blog post list with tags",
+  "category": "content",
+  "pattern": "blog-post-list",
+  "summary": "A terminal-window list of blog posts with dates, excerpts and #tags, plus tag buttons that filter the list.",
+  "tags": ["blog", "posts", "tags", "filter", "archive", "list"],
+  "aesthetics": ["terminal", "cyber", "minimal"],
+  "provenance": "common-pattern",
+  "sources": [],
+  "tokens": {
+    "--ik-font": "monospace font",
+    "--ik-bg": "window background",
+    "--ik-text": "main text",
+    "--ik-dim": "dates and excerpts",
+    "--ik-accent": "title and hover line",
+    "--ik-tag": "tags and filter buttons",
+    "--ik-border": "borders",
+    "--ik-bar-bg": "title bar"
+  },
+  "slots": ["window title", "filter buttons (data-tag)", "posts (data-tags on each li)", "dates", "headings and excerpts"],
+  "js": true,
+  "motion": "css",
+  "a11y": "Filter buttons use aria-pressed; the shown-count is a polite status; hidden posts are removed from reading order; the blinking cursor stops with reduced motion."
+}

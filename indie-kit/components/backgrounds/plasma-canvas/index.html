@@ -1,0 +1,36 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Old-school plasma (canvas) - indie-kit</title>
+<link rel="stylesheet" href="style.css">
+</head>
+<body class="ik-demo">
+<main class="ik-demo__stage">
+<!-- ik:start -->
+<div class="ik-plasma-canvas" data-ik-cols="128">
+  <canvas class="ik-plasma-canvas__canvas" aria-hidden="true"></canvas>
+  <section class="ik-plasma-canvas__card" aria-label="Intro credits">
+    <header class="ik-plasma-canvas__bar">
+      <span>PLASMA.COM</span>
+      <span>4096 bytes</span>
+    </header>
+    <div class="ik-plasma-canvas__body">
+      <h1 class="ik-plasma-canvas__title">TEA BREAK CREW presents</h1>
+      <p class="ik-plasma-canvas__text">our very first intro, coded in one weekend on a hand-me-down 486 with a fan that sounds like a kettle. No textures, no polygons: just four sine waves and a colour table.</p>
+      <ul class="ik-plasma-canvas__credits">
+        <li><b>code</b> wobble</li>
+        <li><b>music</b> mr. tracker</li>
+        <li><b>snacks</b> everyone</li>
+      </ul>
+      <button type="button" class="ik-plasma-canvas__btn">Re-colour</button>
+    </div>
+  </section>
+  <p class="ik-plasma-canvas__scroll" aria-hidden="true"><span>... greetings to the demoparty crowd, the cassette collectors, the guy who fixed our modem, and you for reading this far ... press the button to rotate the palette ... see you at the next one ...</span></p>
+</div>
+<!-- ik:end -->
+</main>
+<script src="script.js"></script>
+</body>
+</html>

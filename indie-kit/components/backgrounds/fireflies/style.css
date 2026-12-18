@@ -1,0 +1,108 @@
+.ik-demo { margin: 0; }
+.ik-demo__stage {
+  min-height: 100vh;
+  padding: 0;
+  box-sizing: border-box;
+  background: #0a1812;
+}
+
+.ik-fireflies {
+  --ik-font: Georgia, "Times New Roman", serif;
+  --ik-sky-top: #07120f;
+  --ik-sky-bottom: #1d3a2e;
+  --ik-glow: #d6f542;
+  --ik-glow-core: #fffbd0;
+  --ik-grass: #05100b;
+  --ik-grass-back: #0b2118;
+  --ik-card-bg: rgba(10, 22, 16, 0.86);
+  --ik-card-text: #eaf3d2;
+  --ik-card-edge: #c6d86b;
+  --ik-card-accent: #e6f27a;
+  position: relative;
+  isolation: isolate;
+  overflow: hidden;
+  min-height: 100vh;
+  box-sizing: border-box;
+  display: grid;
+  place-items: center;
+  padding: 24px 16px 70px;
+  font-family: var(--ik-font);
+  color: var(--ik-card-text);
+  background: linear-gradient(to bottom, var(--ik-sky-top), var(--ik-sky-bottom));
+}
+.ik-fireflies__scene {
+  position: absolute;
+  inset: 0;
+  z-index: -2;
+  pointer-events: none;
+}
+.ik-fireflies__scene--front {
+  z-index: 0;
+}
+.ik-fireflies__trees {
+  position: absolute;
+  left: 0;
+  right: 0;
+  bottom: 12%;
+  height: 46%;
+  background: var(--ik-grass-back);
+  clip-path: polygon(0 100%, 0 40%, 4% 18%, 8% 44%, 12% 6%, 17% 40%, 22% 24%, 27% 52%, 33% 14%, 38% 46%, 44% 30%, 50% 56%, 56% 10%, 61% 42%, 67% 22%, 72% 50%, 78% 8%, 83% 44%, 88% 26%, 94% 48%, 100% 20%, 100% 100%);
+}
+.ik-fireflies__grass {
+  position: absolute;
+  left: 0;
+  right: 0;
+  bottom: 0;
+  height: 17%;
+  min-height: 60px;
+  background: var(--ik-grass);
+  clip-path: polygon(0 100%, 0 40%, 1% 10%, 2% 50%, 3.5% 0, 5% 46%, 6.5% 14%, 8% 52%, 10% 4%, 11.5% 44%, 13% 20%, 15% 56%, 17% 6%, 18.5% 48%, 20% 16%, 22% 52%, 24% 2%, 25.5% 44%, 27% 22%, 29% 56%, 31% 8%, 33% 46%, 35% 18%, 37% 54%, 39% 4%, 41% 44%, 43% 14%, 45% 52%, 47% 6%, 49% 48%, 51% 20%, 53% 56%, 55% 2%, 57% 44%, 59% 16%, 61% 52%, 63% 8%, 65% 46%, 67% 22%, 69% 54%, 71% 4%, 73% 44%, 75% 14%, 77% 50%, 79% 6%, 81% 48%, 83% 18%, 85% 56%, 87% 2%, 89% 44%, 91% 20%, 93% 52%, 95% 8%, 97% 46%, 98.5% 16%, 100% 40%, 100% 100%);
+}
+.ik-fireflies__grass--back {
+  height: 20%;
+  bottom: 4%;
+  background: var(--ik-grass-back);
+  transform: scaleX(-1);
+}
+.ik-fireflies__canvas {
+  position: absolute;
+  inset: 0;
+  z-index: -1;
+  width: 100%;
+  height: 100%;
+  display: block;
+}
+.ik-fireflies__card {
+  position: relative;
+  box-sizing: border-box;
+  width: min(450px, 100%);
+  padding: 20px 24px 16px;
+  background: var(--ik-card-bg);
+  border: 2px dashed var(--ik-card-edge);
+  border-radius: 14px;
+  box-shadow: 0 0 40px rgba(214, 245, 66, 0.12);
+}
+.ik-fireflies__kicker {
+  margin: 0 0 4px;
+  font-size: 12px;
+  text-transform: uppercase;
+  letter-spacing: 0.2em;
+  color: var(--ik-card-accent);
+}
+.ik-fireflies__title {
+  margin: 0 0 8px;
+  font-size: clamp(26px, 7vw, 34px);
+  line-height: 1.1;
+  font-style: italic;
+  font-weight: normal;
+}
+.ik-fireflies__text {
+  margin: 0 0 10px;
+  font-size: 15px;
+  line-height: 1.55;
+}
+.ik-fireflies__links {
+  margin: 0;
+  font-size: 14px;
+}
+.ik-fireflies__links a { color: var(--ik-card-accent); }

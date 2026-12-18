@@ -1,0 +1,41 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Retro sliders - indie-kit</title>
+<link rel="stylesheet" href="style.css">
+</head>
+<body class="ik-demo">
+<main class="ik-demo__stage">
+<div class="ik-demo__deck">
+  <h1 class="ik-demo__title">SOUNDBOX 3000 <span>stereo mixer</span></h1>
+  <!-- ik:start -->
+  <div class="ik-demo__channels">
+    <div class="ik-range-slider-retro" data-ik-unit="%">
+      <label class="ik-range-slider-retro__label" for="ik-rsr-vol">Volume</label>
+      <input class="ik-range-slider-retro__input" id="ik-rsr-vol" type="range" min="0" max="100" value="70">
+      <output class="ik-range-slider-retro__out" for="ik-rsr-vol">70%</output>
+    </div>
+    <div class="ik-range-slider-retro ik-range-slider-retro--amber" data-ik-unit=" dB">
+      <label class="ik-range-slider-retro__label" for="ik-rsr-bass">Bass boost</label>
+      <input class="ik-range-slider-retro__input" id="ik-rsr-bass" type="range" min="-12" max="12" value="3">
+      <output class="ik-range-slider-retro__out" for="ik-rsr-bass">3 dB</output>
+    </div>
+    <div class="ik-range-slider-retro ik-range-slider-retro--pink" data-ik-unit="">
+      <label class="ik-range-slider-retro__label" for="ik-rsr-echo">Cave echo</label>
+      <input class="ik-range-slider-retro__input" id="ik-rsr-echo" type="range" min="0" max="10" step="1" value="4">
+      <output class="ik-range-slider-retro__out" for="ik-rsr-echo">4</output>
+    </div>
+    <div class="ik-range-slider-retro ik-range-slider-retro--blue" data-ik-unit="%">
+      <label class="ik-range-slider-retro__label" for="ik-rsr-bal">Screen glow</label>
+      <input class="ik-range-slider-retro__input" id="ik-rsr-bal" type="range" min="0" max="100" value="35">
+      <output class="ik-range-slider-retro__out" for="ik-rsr-bal">35%</output>
+    </div>
+  </div>
+  <!-- ik:end -->
+</div>
+</main>
+<script src="script.js"></script>
+</body>
+</html>

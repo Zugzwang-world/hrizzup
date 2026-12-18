@@ -1,0 +1,45 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Push pins and paper clips - indie-kit</title>
+<link rel="stylesheet" href="style.css">
+</head>
+<body class="ik-demo">
+<main class="ik-demo__stage">
+<!-- ik:start -->
+<section class="ik-pins-and-clips" aria-label="Pinboard with pinned and clipped notes">
+  <h1 class="ik-pins-and-clips__title">club noticeboard</h1>
+  <div class="ik-pins-and-clips__cork">
+    <article class="ik-pins-and-clips__card ik-pins-and-clips__card--flyer">
+      <button type="button" class="ik-pins-and-clips__pin ik-pins-and-clips__pin--red" aria-pressed="false" aria-label="Pull the red pin from the flyer"></button>
+      <h2>Chess &amp; cocoa</h2>
+      <p>Thursdays, 4pm, room 12. Bring a board. We have cocoa and one very smug trophy.</p>
+    </article>
+    <article class="ik-pins-and-clips__card ik-pins-and-clips__card--lost">
+      <button type="button" class="ik-pins-and-clips__pin ik-pins-and-clips__pin--blue ik-pins-and-clips__pin--l" aria-pressed="false" aria-label="Pull the left blue pin"></button>
+      <button type="button" class="ik-pins-and-clips__pin ik-pins-and-clips__pin--yellow ik-pins-and-clips__pin--r" aria-pressed="false" aria-label="Pull the right yellow pin"></button>
+      <h2>LOST: one mitten</h2>
+      <p>Green, left hand, knitted with a lopsided snowman. Reward: biscuits.</p>
+    </article>
+    <article class="ik-pins-and-clips__card ik-pins-and-clips__card--photo">
+      <svg class="ik-pins-and-clips__clip" viewBox="0 0 24 70" width="26" height="76" aria-hidden="true">
+        <path d="M8 40 V12 a6 6 0 0 1 12 0 V52 a9 9 0 0 1 -18 0 V16" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round"/>
+      </svg>
+      <div class="ik-pins-and-clips__photo" role="img" aria-label="A drawn picture of a sunny hill with a kite"></div>
+      <p>kite day!! (clipped, not pinned, so it stays flat)</p>
+    </article>
+    <article class="ik-pins-and-clips__card ik-pins-and-clips__card--menu">
+      <span class="ik-pins-and-clips__binder" aria-hidden="true"></span>
+      <h2>Lunch</h2>
+      <p>Soup of the day: soup.<br>Pudding: also soup, but sweet.</p>
+    </article>
+  </div>
+  <button type="button" class="ik-pins-and-clips__reset">pin it all back up</button>
+</section>
+<!-- ik:end -->
+</main>
+<script src="script.js"></script>
+</body>
+</html>

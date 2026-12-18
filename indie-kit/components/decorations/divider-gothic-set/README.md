@@ -5,7 +5,7 @@ Five dark ornamental dividers - iron chain, thorny vine, bat flock, fangs and mo
 Section breaks for a gothic or spooky page. Each is an SVG mask repeated across the width, filled with a metallic or glowing gradient. Pick one with a modifier class; the default is the chain.
 
 ## Seen on
-Common indie-web pattern.
+Common indie-web pattern; no single source.
 
 ## Anatomy
 - `.ik-divider-gothic-set` - the separator `div` (chain by default); holds the tokens

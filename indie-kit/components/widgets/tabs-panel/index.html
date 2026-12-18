@@ -1,0 +1,66 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Tabs panel - indie-kit</title>
+<link rel="stylesheet" href="style.css">
+</head>
+<body class="ik-demo">
+<main class="ik-demo__stage">
+<!-- ik:start -->
+<div class="ik-tabs-panel" data-ik-start="0">
+  <div class="ik-tabs-panel__bar">
+    <p class="ik-tabs-panel__brand">SYSTEM SETTINGS <span>for the Pebble 95</span></p>
+  </div>
+  <div class="ik-tabs-panel__tablist" role="tablist" aria-label="Pebble control panel">
+    <button class="ik-tabs-panel__tab" role="tab" id="ik-tp-t1" aria-controls="ik-tp-p1" aria-selected="true">General</button>
+    <button class="ik-tabs-panel__tab" role="tab" id="ik-tp-t2" aria-controls="ik-tp-p2" aria-selected="false" tabindex="-1">Display</button>
+    <button class="ik-tabs-panel__tab" role="tab" id="ik-tp-t3" aria-controls="ik-tp-p3" aria-selected="false" tabindex="-1">Sounds</button>
+    <button class="ik-tabs-panel__tab" role="tab" id="ik-tp-t4" aria-controls="ik-tp-p4" aria-selected="false" tabindex="-1">About</button>
+  </div>
+  <div class="ik-tabs-panel__panel" role="tabpanel" id="ik-tp-p1" aria-labelledby="ik-tp-t1">
+    <h2 class="ik-tabs-panel__h">General</h2>
+    <div class="ik-tabs-panel__row">
+      <div class="ik-tabs-panel__icon" aria-hidden="true">&#9638;</div>
+      <p>System: <b>Pebble 95, build 4.00.1141</b><br>Registered to: <b>Odile Marchetti-Wu</b><br>Memory: <b>16.0 MB RAM</b> (it is plenty)<br>This computer has been on for <b>3 days</b>. Please let it rest.</p>
+    </div>
+    <fieldset class="ik-tabs-panel__group">
+      <legend>Disk C: (the only one)</legend>
+      <div class="ik-tabs-panel__meter" aria-hidden="true"><span></span></div>
+      <p>412 MB used of 540 MB. Most of it is pictures of the cat.</p>
+    </fieldset>
+    <p class="ik-tabs-panel__note">Tip: use the arrow keys to move between tabs.</p>
+  </div>
+  <div class="ik-tabs-panel__panel" role="tabpanel" id="ik-tp-p2" aria-labelledby="ik-tp-t2" hidden>
+    <h2 class="ik-tabs-panel__h">Display</h2>
+    <div class="ik-tabs-panel__row">
+      <div class="ik-tabs-panel__monitor" aria-hidden="true"></div>
+      <p>Desktop colour: <b>Teal, the proper one</b><br>Screen area: <b>640 by 480 pixels</b><br>Colours: <b>256</b>, none of them subtle<br>Screensaver: <b>Drifting Pebbles</b> after 5 minutes</p>
+    </div>
+  </div>
+  <div class="ik-tabs-panel__panel" role="tabpanel" id="ik-tp-p3" aria-labelledby="ik-tp-t3" hidden>
+    <h2 class="ik-tabs-panel__h">Sounds</h2>
+    <ul class="ik-tabs-panel__list">
+      <li><span>Start up</span> <b>Gentle gong</b></li>
+      <li><span>Error</span> <b>Sad trombone (short)</b></li>
+      <li><span>Mail arrives</span> <b>Tiny doorbell</b></li>
+      <li><span>Shut down</span> <b>Soft sigh</b></li>
+    </ul>
+  </div>
+  <div class="ik-tabs-panel__panel" role="tabpanel" id="ik-tp-p4" aria-labelledby="ik-tp-t4" hidden>
+    <h2 class="ik-tabs-panel__h">About</h2>
+    <p>Made by hand in a spare bedroom, one afternoon at a time. If a tab does not work, it is probably shy. Press <kbd>End</kbd> to jump here and <kbd>Home</kbd> to go back.</p>
+    <p class="ik-tabs-panel__note">Pebble is a made-up system and has no relatives.</p>
+  </div>
+  <div class="ik-tabs-panel__buttons">
+    <p class="ik-tabs-panel__status" role="status">Ready.</p>
+    <button type="button" class="ik-tabs-panel__btn" data-ik-act="ok">OK</button>
+    <button type="button" class="ik-tabs-panel__btn" data-ik-act="cancel">Cancel</button>
+  </div>
+</div>
+<!-- ik:end -->
+</main>
+<script src="script.js"></script>
+</body>
+</html>

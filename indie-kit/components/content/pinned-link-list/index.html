@@ -1,0 +1,48 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Pinned link list - indie-kit</title>
+<link rel="stylesheet" href="style.css">
+</head>
+<body class="ik-demo">
+<main class="ik-demo__stage">
+<!-- ik:start -->
+<section class="ik-pinned-link-list" aria-labelledby="ik-pinned-name">
+  <header class="ik-pinned-link-list__head">
+    <div class="ik-pinned-link-list__avatar" aria-hidden="true"><span></span></div>
+    <div>
+      <h1 id="ik-pinned-name" class="ik-pinned-link-list__name">xX_static_kitten_Xx</h1>
+      <p class="ik-pinned-link-list__bio">drummer. bad at mornings. my links, newest at the bottom, best ones pinned.</p>
+    </div>
+  </header>
+  <ul class="ik-pinned-link-list__list">
+    <li class="ik-pinned-link-list__item" data-ik-id="demo">
+      <a href="#" class="ik-pinned-link-list__link"><b>NEW: the four-song demo tape</b><span>recorded in a wardrobe, mixed on a bus. out now, name your own price: zero.</span></a>
+      <button type="button" class="ik-pinned-link-list__pin" aria-pressed="false" aria-label="Pin: the four-song demo tape">&#128204;</button>
+    </li>
+    <li class="ik-pinned-link-list__item" data-ik-id="gigs">
+      <a href="#" class="ik-pinned-link-list__link"><b>gig dates</b><span>three shows left this year, all in rooms smaller than my bedroom.</span></a>
+      <button type="button" class="ik-pinned-link-list__pin" aria-pressed="false" aria-label="Pin: gig dates">&#128204;</button>
+    </li>
+    <li class="ik-pinned-link-list__item" data-ik-id="zine">
+      <a href="#" class="ik-pinned-link-list__link"><b>the sticker &amp; zine shop</b><span>glitter ink, limited run, posted in a padded envelope with a drawing.</span></a>
+      <button type="button" class="ik-pinned-link-list__pin" aria-pressed="false" aria-label="Pin: the sticker and zine shop">&#128204;</button>
+    </li>
+    <li class="ik-pinned-link-list__item" data-ik-id="mix">
+      <a href="#" class="ik-pinned-link-list__link"><b>my road mixtape</b><span>one hour, no skips, tested on a very slow train.</span></a>
+      <button type="button" class="ik-pinned-link-list__pin" aria-pressed="false" aria-label="Pin: my road mixtape">&#128204;</button>
+    </li>
+    <li class="ik-pinned-link-list__item" data-ik-id="gb">
+      <a href="#" class="ik-pinned-link-list__link"><b>guestbook</b><span>tell me your favourite chord. mine is whichever one is loudest.</span></a>
+      <button type="button" class="ik-pinned-link-list__pin" aria-pressed="false" aria-label="Pin: guestbook">&#128204;</button>
+    </li>
+  </ul>
+  <p class="ik-pinned-link-list__foot">tap the pin to pin a link to the top. only one fits. <button type="button" class="ik-pinned-link-list__unpin">unpin all</button></p>
+</section>
+<!-- ik:end -->
+</main>
+<script src="script.js"></script>
+</body>
+</html>

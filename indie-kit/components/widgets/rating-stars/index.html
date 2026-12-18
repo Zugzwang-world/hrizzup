@@ -1,0 +1,37 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Star rating - indie-kit</title>
+<link rel="stylesheet" href="style.css">
+</head>
+<body class="ik-demo">
+<main class="ik-demo__stage">
+<!-- ik:start -->
+<section class="ik-rating-stars" aria-labelledby="ik-rating-title">
+  <header class="ik-rating-stars__head">
+    <p class="ik-rating-stars__kicker">&#9825; peach-fuzz fanclub &#9825;</p>
+    <h1 class="ik-rating-stars__title" id="ik-rating-title">Rate the Mochi Moon mixtape page</h1>
+  </header>
+  <div class="ik-rating-stars__score">
+    <p class="ik-rating-stars__big" data-ik-avg>4.1</p>
+    <div class="ik-rating-stars__show" data-ik-show role="img" aria-label="Average 4.1 out of 5 stars">
+      <span class="ik-rating-stars__show-back" aria-hidden="true">&#9733;&#9733;&#9733;&#9733;&#9733;</span>
+      <span class="ik-rating-stars__show-front" data-ik-front aria-hidden="true">&#9733;&#9733;&#9733;&#9733;&#9733;</span>
+    </div>
+    <p class="ik-rating-stars__votes" data-ik-votes>21 votes</p>
+  </div>
+  <ul class="ik-rating-stars__bars" data-ik-bars aria-label="Votes by star count"></ul>
+  <fieldset class="ik-rating-stars__pick">
+    <legend class="ik-rating-stars__legend">Your turn!</legend>
+    <div class="ik-rating-stars__input" data-ik-input></div>
+    <p class="ik-rating-stars__word" data-ik-word aria-live="polite">Tap a star (or use the arrow keys).</p>
+    <button class="ik-rating-stars__reset" type="button" data-ik-reset>Take my vote back</button>
+  </fieldset>
+</section>
+<!-- ik:end -->
+</main>
+<script src="script.js"></script>
+</body>
+</html>

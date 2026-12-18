@@ -1,0 +1,35 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Confetti on click - indie-kit</title>
+<link rel="stylesheet" href="style.css">
+</head>
+<body class="ik-demo">
+<main class="ik-demo__stage">
+<!-- ik:start -->
+<section class="ik-confetti-on-click" aria-labelledby="ik-confetti-on-click-title">
+  <span class="ik-confetti-on-click__balloon ik-confetti-on-click__balloon--a" aria-hidden="true"></span>
+  <span class="ik-confetti-on-click__balloon ik-confetti-on-click__balloon--b" aria-hidden="true"></span>
+  <span class="ik-confetti-on-click__balloon ik-confetti-on-click__balloon--c" aria-hidden="true"></span>
+  <p class="ik-confetti-on-click__kicker">You are invited to the</p>
+  <h2 class="ik-confetti-on-click__title" id="ik-confetti-on-click-title">Gus Turns 40!</h2>
+  <p class="ik-confetti-on-click__sub">(in dog years he is 5, so there will be juice)</p>
+  <ul class="ik-confetti-on-click__facts">
+    <li><b>When</b> Saturday, 3 o'clock, sharp-ish</li>
+    <li><b>Where</b> Gus's garden, the one with the lopsided shed</li>
+    <li><b>Bring</b> a chair, an appetite, a very bad joke</li>
+  </ul>
+  <div class="ik-confetti-on-click__buttons">
+    <button type="button" class="ik-confetti-on-click__btn" data-ik-burst="90">RSVP: yes!</button>
+    <button type="button" class="ik-confetti-on-click__btn ik-confetti-on-click__btn--big" data-ik-burst="220">RSVP: yes, and a goat</button>
+  </div>
+  <p class="ik-confetti-on-click__count" role="status" aria-live="polite">Yeses so far: <b>12</b></p>
+  <canvas class="ik-confetti-on-click__canvas" aria-hidden="true"></canvas>
+</section>
+<!-- ik:end -->
+</main>
+<script src="script.js"></script>
+</body>
+</html>

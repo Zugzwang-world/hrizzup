@@ -1,0 +1,62 @@
+/* Demo backdrop: encyclopedia-grey page with a faint seal. */
+.ik-demo { margin: 0; }
+.ik-demo__stage {
+  min-height: 100vh;
+  box-sizing: border-box;
+  padding: clamp(8px, 3vw, 26px);
+  display: grid;
+  align-content: center;
+  grid-template-columns: repeat(auto-fill, minmax(min(100%, 300px), 1fr));
+  gap: 14px 16px;
+  padding-inline: max(12px, calc((100% - 860px) / 2));
+  background-color: #d8dde6;
+  background-image: repeating-linear-gradient(0deg, rgba(255, 255, 255, 0.5) 0 2px, transparent 2px 6px);
+}
+
+.ik-userbox-set {
+  --ik-font: Verdana, Geneva, sans-serif;
+  --ik-badge-bg: #7a4a1e;
+  --ik-badge-text: #ffffff;
+  --ik-bg: #f3e3cf;
+  --ik-text: #2b1a0a;
+  --ik-border: #7a4a1e;
+  --ik-badge-size: 72px;
+  display: flex;
+  align-items: stretch;
+  min-height: var(--ik-badge-size);
+  box-sizing: border-box;
+  font-family: var(--ik-font);
+  font-size: 17px;
+  line-height: 1.3;
+  color: var(--ik-text);
+  background: var(--ik-bg);
+  border: 2px solid var(--ik-border);
+  box-shadow: 2px 2px 0 rgba(0, 0, 0, 0.25);
+  min-width: 0;
+}
+.ik-userbox-set__badge {
+  flex: none;
+  display: grid;
+  place-items: center;
+  width: var(--ik-badge-size);
+  font: bold 28px Georgia, serif;
+  color: var(--ik-badge-text);
+  background: var(--ik-badge-bg);
+  border-right: 2px solid var(--ik-border);
+  overflow: hidden;
+}
+.ik-userbox-set__text { display: block; align-self: center; padding: 4px 10px; text-align: left; min-width: 0; }
+.ik-userbox-set--tea { --ik-badge-bg: #8b3a14; --ik-bg: #fbe6cf; --ik-border: #8b3a14; }
+.ik-userbox-set--cat { --ik-badge-bg: #5b4a8a; --ik-bg: #ece6fb; --ik-text: #231a40; --ik-border: #5b4a8a; }
+.ik-userbox-set--cat .ik-userbox-set__badge { font-size: 14px; font-family: "Courier New", Courier, monospace; }
+.ik-userbox-set--html { --ik-badge-bg: #14281a; --ik-badge-text: #5dff8a; --ik-bg: #dff3e4; --ik-text: #0f2a18; --ik-border: #14281a; }
+.ik-userbox-set--html .ik-userbox-set__badge { font-family: "Courier New", Courier, monospace; }
+.ik-userbox-set--night { --ik-badge-bg: #10163a; --ik-badge-text: #ffe27a; --ik-bg: #1d2452; --ik-text: #f0f3ff; --ik-border: #10163a; }
+.ik-userbox-set--lang { --ik-badge-bg: #1e6b34; --ik-badge-text: #ffffff; --ik-bg: #e8f5d9; --ik-text: #173a1f; --ik-border: #1e6b34; }
+.ik-userbox-set--lang .ik-userbox-set__badge { font-size: 15px; font-family: "Courier New", Courier, monospace; }
+.ik-userbox-set--rail { --ik-badge-bg: #a3201c; --ik-bg: #fde5e2; --ik-text: #3a0f0c; --ik-border: #a3201c; }
+.ik-userbox-set--retired { --ik-badge-bg: #5c6672; --ik-bg: #e8ebef; --ik-text: #1f252c; --ik-border: #5c6672; }
+.ik-userbox-set--retired .ik-userbox-set__badge { font-size: 18px; font-style: italic; }
+.ik-userbox-set--gnome { --ik-badge-bg: #c63a3a; --ik-badge-text: #ffffff; --ik-bg: #fff1c9; --ik-text: #3a2b00; --ik-border: #c63a3a; }
+.ik-userbox-set--soup { --ik-badge-bg: #d98a1e; --ik-badge-text: #2a1700; --ik-bg: #fff0d1; --ik-text: #3a2300; --ik-border: #d98a1e; }
+.ik-userbox-set--edits { --ik-badge-bg: #0645ad; --ik-bg: #e5eefc; --ik-text: #0a1f45; --ik-border: #0645ad; }

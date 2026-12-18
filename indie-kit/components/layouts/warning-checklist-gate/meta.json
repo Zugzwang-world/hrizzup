@@ -1,0 +1,33 @@
+{
+  "id": "layouts/warning-checklist-gate",
+  "name": "Warning checklist gate",
+  "category": "layouts",
+  "pattern": "splash-enter-page",
+  "summary": "A dark entrance page with a title, a short intro and three bold content warnings that must each be ticked before the ENTER link unlocks.",
+  "tags": ["splash", "warning", "content-notice", "enter", "gate", "checklist"],
+  "aesthetics": ["gothic", "web1", "spooky"],
+  "provenance": "observed",
+  "sources": [
+    {
+      "site": "ranfren.neocities.org",
+      "url": "https://ranfren.neocities.org/",
+      "note": "An entrance page with a title, a short intro, three bold warnings about music and disturbing or mature content, and a best-viewed note before you go in."
+    }
+  ],
+  "tokens": {
+    "--ik-font": "body serif font",
+    "--ik-display": "title and warning heading font",
+    "--ik-bg": "page background",
+    "--ik-paper": "card background",
+    "--ik-text": "main text colour",
+    "--ik-blood": "accent and warning heading colour",
+    "--ik-bone": "title and border colour",
+    "--ik-line": "warning box border",
+    "--ik-ok": "colour of a warning once ticked"
+  },
+  "slots": ["site name", "intro", "three warnings (heading and sentence)", "best-viewed note", "enter label"],
+  "js": true,
+  "motion": "none",
+  "a11y": "Each warning is a labelled checkbox; the enter link announces aria-disabled until all are ticked and a polite status line counts progress.",
+  "seen_on": []
+}

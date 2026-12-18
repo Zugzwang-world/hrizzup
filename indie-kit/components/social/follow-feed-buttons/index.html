@@ -1,0 +1,47 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Follow and RSS buttons - indie-kit</title>
+<link rel="stylesheet" href="style.css">
+</head>
+<body class="ik-demo">
+<main class="ik-demo__stage">
+<!-- ik:start -->
+<section class="ik-follow-feed-buttons" aria-labelledby="ik-ffb-title">
+  <div class="ik-follow-feed-buttons__top">
+    <span class="ik-follow-feed-buttons__rss" aria-hidden="true"><span class="ik-follow-feed-buttons__dot"></span><span class="ik-follow-feed-buttons__arc ik-follow-feed-buttons__arc--1"></span><span class="ik-follow-feed-buttons__arc ik-follow-feed-buttons__arc--2"></span></span>
+    <div>
+      <h2 class="ik-follow-feed-buttons__title" id="ik-ffb-title">Follow along!</h2>
+      <p class="ik-follow-feed-buttons__sub">No algorithm, no ads. Just a feed that updates when I do.</p>
+    </div>
+  </div>
+  <ul class="ik-follow-feed-buttons__list">
+    <li class="ik-follow-feed-buttons__item">
+      <div class="ik-follow-feed-buttons__what"><b>Main diary</b><span>long posts, about weekly</span></div>
+      <button type="button" class="ik-follow-feed-buttons__follow" data-id="diary" aria-pressed="false">Follow</button>
+    </li>
+    <li class="ik-follow-feed-buttons__item">
+      <div class="ik-follow-feed-buttons__what"><b>Photo log</b><span>one blurry picture a day</span></div>
+      <button type="button" class="ik-follow-feed-buttons__follow" data-id="photos" aria-pressed="false">Follow</button>
+    </li>
+    <li class="ik-follow-feed-buttons__item">
+      <div class="ik-follow-feed-buttons__what"><b>Mixtape drops</b><span>new playlist each full moon</span></div>
+      <button type="button" class="ik-follow-feed-buttons__follow" data-id="mixtapes" aria-pressed="false">Follow</button>
+    </li>
+  </ul>
+  <div class="ik-follow-feed-buttons__feed">
+    <label class="ik-follow-feed-buttons__label" for="ik-ffb-url">Or paste the feed into your reader:</label>
+    <div class="ik-follow-feed-buttons__copyrow">
+      <input class="ik-follow-feed-buttons__url" id="ik-ffb-url" type="text" readonly value="feeds.example.invalid/diary/feed.xml">
+      <button type="button" class="ik-follow-feed-buttons__copy">Copy</button>
+    </div>
+  </div>
+  <p class="ik-follow-feed-buttons__status" role="status"></p>
+</section>
+<!-- ik:end -->
+</main>
+<script src="script.js"></script>
+</body>
+</html>

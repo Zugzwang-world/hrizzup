@@ -1,0 +1,135 @@
+/* Demo backdrop: teal desktop with a dotted pattern, like an old paint program's desk. */
+.ik-demo { margin: 0; }
+.ik-demo__stage {
+  min-height: 100vh;
+  display: grid;
+  place-items: center;
+  padding: 16px;
+  box-sizing: border-box;
+  background-color: #008080;
+  background-image: radial-gradient(#006666 1.5px, transparent 1.6px);
+  background-size: 8px 8px;
+}
+.ik-demo__desk { width: min(620px, 100%); }
+.ik-demo__title {
+  margin: 0 0 12px;
+  font: bold clamp(16px, 4.5vw, 22px) "MS Sans Serif", Tahoma, Geneva, Verdana, sans-serif;
+  color: #ffffff;
+  text-shadow: 2px 2px 0 #004040;
+}
+
+/* Component */
+.ik-colour-swatch-picker {
+  --ik-font: "MS Sans Serif", Tahoma, Geneva, Verdana, sans-serif;
+  --ik-face: #c0c0c0;
+  --ik-light: #ffffff;
+  --ik-shadow: #808080;
+  --ik-dark: #000000;
+  --ik-text: #000000;
+  --ik-title-bg: #000080;
+  --ik-title-text: #ffffff;
+  --ik-swatch-size: clamp(28px, 8.5vw, 52px);
+  --ik-accent: #e0457b;
+  font-family: var(--ik-font);
+  color: var(--ik-text);
+  background: var(--ik-face);
+  border: 2px solid;
+  border-color: var(--ik-light) var(--ik-dark) var(--ik-dark) var(--ik-light);
+  box-shadow: inset -1px -1px 0 var(--ik-shadow), inset 1px 1px 0 #dfdfdf, 4px 4px 0 rgba(0, 0, 0, 0.4);
+  padding: 3px;
+  font-size: 14px;
+}
+.ik-colour-swatch-picker__title {
+  margin: 0 0 8px;
+  padding: 3px 6px;
+  font-size: 14px;
+  color: var(--ik-title-text);
+  background: var(--ik-title-bg);
+}
+.ik-colour-swatch-picker__grid {
+  display: grid;
+  grid-template-columns: repeat(8, var(--ik-swatch-size));
+  gap: 3px;
+  justify-content: center;
+  margin: 0 8px 10px;
+  padding: 6px;
+  background: #ffffff;
+  border: 2px solid;
+  border-color: var(--ik-shadow) var(--ik-light) var(--ik-light) var(--ik-shadow);
+  box-shadow: inset 1px 1px 0 var(--ik-dark);
+}
+.ik-colour-swatch-picker__swatch {
+  position: relative;
+  width: var(--ik-swatch-size);
+  height: var(--ik-swatch-size);
+  padding: 0;
+  cursor: pointer;
+  background: var(--ik-swatch);
+  border: 2px solid;
+  border-color: rgba(255, 255, 255, 0.6) rgba(0, 0, 0, 0.5) rgba(0, 0, 0, 0.5) rgba(255, 255, 255, 0.6);
+}
+.ik-colour-swatch-picker__swatch:hover { outline: 1px dotted var(--ik-dark); outline-offset: 1px; }
+.ik-colour-swatch-picker__swatch:focus-visible { outline: 2px dotted var(--ik-dark); outline-offset: 2px; }
+.ik-colour-swatch-picker__swatch[aria-checked="true"] {
+  outline: 2px solid var(--ik-dark);
+  outline-offset: 1px;
+  z-index: 1;
+}
+.ik-colour-swatch-picker__swatch[aria-checked="true"]::after {
+  content: "";
+  position: absolute;
+  inset: 25%;
+  background: var(--ik-tick, #fff);
+  clip-path: polygon(0 55%, 18% 40%, 38% 62%, 82% 12%, 100% 28%, 38% 100%);
+}
+.ik-colour-swatch-picker__readout {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: 8px 10px;
+  margin: 0 8px 10px;
+}
+.ik-colour-swatch-picker__chip {
+  width: 34px;
+  height: 24px;
+  background: var(--ik-accent);
+  border: 2px solid;
+  border-color: var(--ik-shadow) var(--ik-light) var(--ik-light) var(--ik-shadow);
+}
+.ik-colour-swatch-picker__name { flex: 1 1 120px; font-weight: bold; }
+.ik-colour-swatch-picker__hexlabel { display: flex; align-items: center; gap: 6px; }
+.ik-colour-swatch-picker__hex {
+  width: 8ch;
+  font: 14px "Courier New", Courier, monospace;
+  padding: 2px 4px;
+  color: var(--ik-text);
+  background: #fff;
+  border: 2px solid;
+  border-color: var(--ik-shadow) var(--ik-light) var(--ik-light) var(--ik-shadow);
+}
+.ik-colour-swatch-picker__hex:focus-visible { outline: 2px dotted var(--ik-dark); outline-offset: 1px; }
+.ik-colour-swatch-picker__hex[aria-invalid="true"] { background: #ffd6d6; }
+.ik-colour-swatch-picker__preview {
+  margin: 0 8px 8px;
+  padding: 0 0 10px;
+  background: #fff;
+  border: 2px solid var(--ik-dark);
+}
+.ik-colour-swatch-picker__ptitle {
+  margin: 0 0 8px;
+  padding: 4px 8px;
+  text-align: center;
+  font-weight: bold;
+  color: var(--ik-ptext, #fff);
+  background: var(--ik-accent);
+}
+.ik-colour-swatch-picker__ptext { margin: 0 10px; line-height: 1.6; font-size: 13px; }
+.ik-colour-swatch-picker__ptext a { color: var(--ik-accent-text, var(--ik-accent)); font-weight: bold; }
+.ik-colour-swatch-picker__pbtn {
+  font: inherit;
+  padding: 1px 8px;
+  color: var(--ik-ptext, #fff);
+  background: var(--ik-accent);
+  border: 2px solid var(--ik-dark);
+  cursor: pointer;
+}

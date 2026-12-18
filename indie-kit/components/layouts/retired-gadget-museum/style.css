@@ -1,0 +1,63 @@
+.ik-demo { margin: 0; }
+.ik-demo__stage { min-height: 100vh; box-sizing: border-box; background: #8e8b7c; }
+
+.ik-retired-gadget-museum {
+  --ik-font: "Trebuchet MS", Verdana, sans-serif;
+  --ik-mono: "Courier New", Courier, monospace;
+  --ik-case: #d9d5c3;
+  --ik-case-dark: #a6a18a;
+  --ik-ink: #25231b;
+  --ik-label: #1d3f9c;
+  --ik-yes: #1a6b2e;
+  --ik-no: #9c2418;
+  --ik-card: #f6f3e6;
+  font-family: var(--ik-font);
+  color: var(--ik-ink);
+  background-color: var(--ik-case);
+  background-image: repeating-linear-gradient(0deg, rgba(0, 0, 0, 0.04) 0 1px, transparent 1px 4px);
+  min-height: 100vh;
+  box-sizing: border-box;
+  padding: clamp(14px, 3vw, 30px) 14px 36px;
+  border-inline: 10px solid var(--ik-case-dark);
+}
+.ik-retired-gadget-museum *, .ik-retired-gadget-museum *::before, .ik-retired-gadget-museum *::after { box-sizing: border-box; }
+.ik-retired-gadget-museum__head { text-align: center; max-width: 560px; margin: 0 auto 18px; }
+.ik-retired-gadget-museum__title { margin: 0; font-family: var(--ik-mono); font-size: clamp(1.4rem, 5vw, 2.1rem); text-transform: uppercase; letter-spacing: 0.02em; border-block: 3px double var(--ik-ink); padding: 8px 0; }
+.ik-retired-gadget-museum__lede { margin: 10px 0 8px; font-style: italic; }
+.ik-retired-gadget-museum__filter { font-family: var(--ik-mono); font-size: 0.9rem; cursor: pointer; }
+.ik-retired-gadget-museum__filter-box { width: 18px; height: 18px; vertical-align: middle; accent-color: var(--ik-label); }
+.ik-retired-gadget-museum__filter-box:focus-visible { outline: 3px solid var(--ik-label); outline-offset: 2px; }
+
+.ik-retired-gadget-museum__column { width: min(100%, 520px); margin: 0 auto; display: grid; gap: 24px; }
+.ik-retired-gadget-museum__entry { background: var(--ik-card); border: 2px solid var(--ik-ink); box-shadow: 5px 5px 0 var(--ik-case-dark); padding: 14px 16px 16px; text-align: center; }
+.ik-retired-gadget-museum__entry[hidden] { display: none; }
+.ik-retired-gadget-museum__name { margin: 0 0 10px; font-size: 1.3rem; color: var(--ik-label); }
+.ik-retired-gadget-museum__maker { margin: 12px 0 0; font-size: 0.95rem; }
+.ik-retired-gadget-museum__when { margin: 2px 0 8px; font-size: 0.9rem; }
+.ik-retired-gadget-museum__desc { margin: 0 0 10px; line-height: 1.4; text-align: left; }
+.ik-retired-gadget-museum__status { display: inline-block; margin: 0; padding: 2px 10px; font-family: var(--ik-mono); font-weight: bold; font-size: 0.9rem; border: 2px solid currentColor; }
+.ik-retired-gadget-museum__status--yes { color: var(--ik-yes); }
+.ik-retired-gadget-museum__status--no { color: var(--ik-no); }
+
+/* The pictures: each gadget is drawn from boxes. */
+.ik-retired-gadget-museum__pic { position: relative; margin: 0 auto; width: min(100%, 300px); height: 240px; background: repeating-linear-gradient(45deg, #eae6d4 0 8px, #e1ddc9 8px 16px); border: 2px solid var(--ik-case-dark); }
+.ik-retired-gadget-museum__pic > * { position: absolute; display: block; }
+.ik-retired-gadget-museum__pic--console::before { content: ""; position: absolute; left: 50%; top: 14px; width: 150px; height: 212px; margin-left: -75px; background: #b9b8b0; border-radius: 8px 8px 38px 8px; box-shadow: inset -4px -4px 0 #8a897f, inset 3px 3px 0 #dcdbd3, 4px 4px 0 rgba(0, 0, 0, 0.25); }
+.ik-retired-gadget-museum__screen { left: 50%; top: 30px; width: 112px; height: 90px; margin-left: -56px; background: #8fa83c; border: 6px solid #4b4b52; border-radius: 4px 4px 14px 4px; box-shadow: inset 3px 3px 0 #5d7021; }
+.ik-retired-gadget-museum__dpad { left: calc(50% - 56px); top: 148px; width: 36px; height: 36px; background: linear-gradient(#2b2b30, #2b2b30) center / 100% 12px no-repeat, linear-gradient(#2b2b30, #2b2b30) center / 12px 100% no-repeat; }
+.ik-retired-gadget-museum__btn { width: 22px; height: 22px; border-radius: 50%; background: #a02a52; box-shadow: inset -2px -2px 0 #6e1836, 2px 2px 0 rgba(0, 0, 0, 0.3); }
+.ik-retired-gadget-museum__btn--a { left: calc(50% + 32px); top: 150px; }
+.ik-retired-gadget-museum__btn--b { left: calc(50% + 8px); top: 168px; }
+
+.ik-retired-gadget-museum__pic--tape::before { content: ""; position: absolute; left: 50%; top: 30px; width: 220px; height: 170px; margin-left: -110px; background: #e0632a; border-radius: 12px; box-shadow: inset -5px -5px 0 #a8431a, inset 4px 4px 0 #f08b58, 5px 5px 0 rgba(0, 0, 0, 0.25); }
+.ik-retired-gadget-museum__door { left: 50%; top: 46px; width: 170px; height: 90px; margin-left: -85px; background: rgba(40, 40, 50, 0.75); border: 4px solid #f2f0e6; display: flex !important; justify-content: space-around; align-items: center; }
+.ik-retired-gadget-museum__door i { width: 46px; height: 46px; border-radius: 50%; border: 8px solid #f2f0e6; background: #2a2a2e; }
+.ik-retired-gadget-museum__keys { left: 50%; top: 150px; width: 170px; height: 30px; margin-left: -85px; background: repeating-linear-gradient(90deg, #333 0 26px, transparent 26px 32px); border-radius: 3px; }
+
+.ik-retired-gadget-museum__pic--flip::before { content: ""; position: absolute; left: 50%; top: 10px; width: 120px; height: 100px; margin-left: -60px; background: #2f61c7; border-radius: 14px 14px 4px 4px; box-shadow: inset -3px -3px 0 #1d3f8c, inset 3px 3px 0 #5c8be0; }
+.ik-retired-gadget-museum__pic--flip::after { content: ""; position: absolute; left: 50%; top: 108px; width: 120px; height: 12px; margin-left: -60px; background: #1d3f8c; border-radius: 6px; }
+.ik-retired-gadget-museum__lcd { left: 50%; top: 24px; width: 84px; height: 62px; margin-left: -42px; background: #bfe0d0; border: 5px solid #17316e; border-radius: 4px; box-shadow: inset 2px 2px 0 #8fb8a4; }
+.ik-retired-gadget-museum__pad { left: 50%; top: 124px; width: 120px; height: 106px; margin-left: -60px; background:
+  radial-gradient(circle, #e8ecf6 0 7px, transparent 7.5px) 0 0 / 40px 26px,
+  #2f61c7;
+  border-radius: 4px 4px 22px 22px; box-shadow: inset -3px -3px 0 #1d3f8c, inset 3px 3px 0 #5c8be0; }

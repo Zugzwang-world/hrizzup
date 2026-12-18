@@ -1,0 +1,28 @@
+{
+  "id": "forms/colour-swatch-picker",
+  "name": "Colour swatch picker",
+  "category": "forms",
+  "pattern": "colour-swatch-picker",
+  "summary": "A chunky 16-colour palette window with named swatches, a hex box and a live preview card that takes on the chosen colour.",
+  "tags": ["colour", "palette", "swatch", "picker", "theme", "radio"],
+  "aesthetics": ["os-retro", "90s", "pixel"],
+  "provenance": "common-pattern",
+  "sources": [],
+  "tokens": {
+    "--ik-font": "font",
+    "--ik-face": "window face colour",
+    "--ik-light": "bevel highlight",
+    "--ik-shadow": "bevel shadow",
+    "--ik-dark": "bevel edge and outline",
+    "--ik-text": "text colour",
+    "--ik-title-bg": "title bar colour",
+    "--ik-title-text": "title bar text",
+    "--ik-swatch-size": "swatch size",
+    "--ik-accent": "chosen colour (written by the script)"
+  },
+  "slots": ["window title", "colour list and names (script.js COLOURS)", "preview text", "data-ik-default"],
+  "js": true,
+  "motion": "none",
+  "a11y": "Swatches form a radio group with arrow-key movement and colour names as labels; the preview picks black or white text for contrast and darkens link colour to reach 4.5:1.",
+  "seen_on": []
+}

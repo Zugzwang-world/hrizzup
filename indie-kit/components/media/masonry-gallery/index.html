@@ -1,0 +1,44 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Masonry gallery - indie-kit</title>
+<link rel="stylesheet" href="style.css">
+</head>
+<body class="ik-demo">
+<main class="ik-demo__stage">
+<!-- ik:start -->
+<section class="ik-masonry-gallery" aria-label="Sticker-and-snapshot wall">
+  <header class="ik-masonry-gallery__head">
+    <h2 class="ik-masonry-gallery__title">Lou's Snapshot Wall</h2>
+    <div class="ik-masonry-gallery__filters" role="group" aria-label="Filter pictures">
+      <button type="button" class="ik-masonry-gallery__chip is-on" data-ik-filter="all" aria-pressed="true">all</button>
+      <button type="button" class="ik-masonry-gallery__chip" data-ik-filter="sky" aria-pressed="false">sky</button>
+      <button type="button" class="ik-masonry-gallery__chip" data-ik-filter="food" aria-pressed="false">food</button>
+      <button type="button" class="ik-masonry-gallery__chip" data-ik-filter="pets" aria-pressed="false">pets</button>
+    </div>
+  </header>
+  <div class="ik-masonry-gallery__grid">
+    <figure class="ik-masonry-gallery__tile" data-ik-tag="sky"><button type="button" class="ik-masonry-gallery__open"><span class="ik-masonry-gallery__pic ik-masonry-gallery__pic--dusk ik-masonry-gallery__h2"></span><figcaption>Dusk over the bus depot</figcaption></button></figure>
+    <figure class="ik-masonry-gallery__tile" data-ik-tag="food"><button type="button" class="ik-masonry-gallery__open"><span class="ik-masonry-gallery__pic ik-masonry-gallery__pic--toast ik-masonry-gallery__h1"></span><figcaption>Toast, but fancy</figcaption></button></figure>
+    <figure class="ik-masonry-gallery__tile" data-ik-tag="pets"><button type="button" class="ik-masonry-gallery__open"><span class="ik-masonry-gallery__pic ik-masonry-gallery__pic--cat ik-masonry-gallery__h1"></span><figcaption>Biscuit, judging me</figcaption></button></figure>
+    <figure class="ik-masonry-gallery__tile" data-ik-tag="sky"><button type="button" class="ik-masonry-gallery__open"><span class="ik-masonry-gallery__pic ik-masonry-gallery__pic--rain ik-masonry-gallery__h1"></span><figcaption>Tuesday's rain</figcaption></button></figure>
+    <figure class="ik-masonry-gallery__tile" data-ik-tag="food"><button type="button" class="ik-masonry-gallery__open"><span class="ik-masonry-gallery__pic ik-masonry-gallery__pic--pie ik-masonry-gallery__h2"></span><figcaption>Cherry pie, first attempt</figcaption></button></figure>
+    <figure class="ik-masonry-gallery__tile" data-ik-tag="pets"><button type="button" class="ik-masonry-gallery__open"><span class="ik-masonry-gallery__pic ik-masonry-gallery__pic--fish ik-masonry-gallery__h1"></span><figcaption>Gus the goldfish</figcaption></button></figure>
+    <figure class="ik-masonry-gallery__tile" data-ik-tag="sky"><button type="button" class="ik-masonry-gallery__open"><span class="ik-masonry-gallery__pic ik-masonry-gallery__pic--moon ik-masonry-gallery__h3"></span><figcaption>Moon on the roof</figcaption></button></figure>
+    <figure class="ik-masonry-gallery__tile" data-ik-tag="food"><button type="button" class="ik-masonry-gallery__open"><span class="ik-masonry-gallery__pic ik-masonry-gallery__pic--noodle ik-masonry-gallery__h2"></span><figcaption>Noodles at 2am</figcaption></button></figure>
+    <figure class="ik-masonry-gallery__tile" data-ik-tag="pets"><button type="button" class="ik-masonry-gallery__open"><span class="ik-masonry-gallery__pic ik-masonry-gallery__pic--dog ik-masonry-gallery__h2"></span><figcaption>Mr. Wobbles, off lead</figcaption></button></figure>
+  </div>
+  <div class="ik-masonry-gallery__light" hidden role="dialog" aria-modal="true" aria-label="Picture viewer">
+    <button type="button" class="ik-masonry-gallery__nav" data-ik-go="-1" aria-label="Previous picture">&lt;</button>
+    <div class="ik-masonry-gallery__big"><span class="ik-masonry-gallery__bigpic"></span><p class="ik-masonry-gallery__cap"></p></div>
+    <button type="button" class="ik-masonry-gallery__nav" data-ik-go="1" aria-label="Next picture">&gt;</button>
+    <button type="button" class="ik-masonry-gallery__close" aria-label="Close viewer">X</button>
+  </div>
+</section>
+<!-- ik:end -->
+</main>
+<script src="script.js"></script>
+</body>
+</html>

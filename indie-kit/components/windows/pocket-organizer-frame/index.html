@@ -1,0 +1,66 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Pocket organizer frame - indie-kit</title>
+<link rel="stylesheet" href="style.css">
+</head>
+<body class="ik-demo">
+<main class="ik-demo__stage">
+<!-- ik:start -->
+<div class="ik-pocket-organizer-frame" data-ik-year="1997" data-ik-month="10" data-ik-today="17">
+  <div class="ik-pocket-organizer-frame__device">
+    <div class="ik-pocket-organizer-frame__brand"><span>Organa</span> <i>Pocket 300</i><b aria-hidden="true"></b></div>
+    <div class="ik-pocket-organizer-frame__lcdwrap">
+      <div class="ik-pocket-organizer-frame__lcd">
+        <div class="ik-pocket-organizer-frame__titlebar"><span data-ik-apptitle>Dates</span><span data-ik-clock>Mon 17 Nov</span></div>
+        <div class="ik-pocket-organizer-frame__body" data-ik-body tabindex="0" role="region" aria-label="Organizer screen">
+          <section class="ik-pocket-organizer-frame__app" data-ik-app="dates">
+            <p class="ik-pocket-organizer-frame__month" data-ik-monthname></p>
+            <div class="ik-pocket-organizer-frame__cal" role="grid" aria-label="Calendar" data-ik-cal></div>
+            <p class="ik-pocket-organizer-frame__event" data-ik-event aria-live="polite"></p>
+          </section>
+          <section class="ik-pocket-organizer-frame__app" data-ik-app="address" hidden>
+            <ul class="ik-pocket-organizer-frame__contacts" data-ik-contacts>
+              <li><button type="button" data-ik-name="Ace Brannigan" data-ik-tel="555-0142" data-ik-note="Rollerblades. Owes me a CD.">Ace Brannigan</button></li>
+              <li><button type="button" data-ik-name="Granny Pearl" data-ik-tel="555-0188" data-ik-note="Call Sundays. Ask about the parrot.">Granny Pearl</button></li>
+              <li><button type="button" data-ik-name="Library (Elm St)" data-ik-tel="555-0107" data-ik-note="Closes at 6. Fine: 40 cents.">Library (Elm St)</button></li>
+              <li><button type="button" data-ik-name="Pixel Pizza" data-ik-tel="555-0199" data-ik-note="Ask for extra olives, do not explain.">Pixel Pizza</button></li>
+            </ul>
+            <div class="ik-pocket-organizer-frame__card" data-ik-card aria-live="polite">Tap a name.</div>
+          </section>
+          <section class="ik-pocket-organizer-frame__app" data-ik-app="todo" hidden>
+            <ul class="ik-pocket-organizer-frame__todos" data-ik-todos></ul>
+            <form class="ik-pocket-organizer-frame__add" data-ik-addform>
+              <label class="ik-pocket-organizer-frame__sr" for="ik-poc-new">New to-do</label>
+              <input id="ik-poc-new" class="ik-pocket-organizer-frame__input" type="text" maxlength="40" placeholder="new task..." autocomplete="off">
+              <button type="submit" class="ik-pocket-organizer-frame__tap">Add</button>
+            </form>
+          </section>
+          <section class="ik-pocket-organizer-frame__app" data-ik-app="memo" hidden>
+            <label class="ik-pocket-organizer-frame__sr" for="ik-poc-memo">Memo</label>
+            <textarea id="ik-poc-memo" class="ik-pocket-organizer-frame__memo" rows="9" placeholder="Write a memo. It is saved on this page."></textarea>
+          </section>
+        </div>
+      </div>
+    </div>
+    <div class="ik-pocket-organizer-frame__keys" role="group" aria-label="Applications">
+      <button type="button" class="ik-pocket-organizer-frame__app-btn" data-ik-go="dates" aria-pressed="true"><span aria-hidden="true">&#9638;</span>Dates</button>
+      <button type="button" class="ik-pocket-organizer-frame__app-btn" data-ik-go="address" aria-pressed="false"><span aria-hidden="true">&#9743;</span>Names</button>
+      <button type="button" class="ik-pocket-organizer-frame__app-btn" data-ik-go="todo" aria-pressed="false"><span aria-hidden="true">&#10003;</span>To-do</button>
+      <button type="button" class="ik-pocket-organizer-frame__app-btn" data-ik-go="memo" aria-pressed="false"><span aria-hidden="true">&#9998;</span>Memo</button>
+      <span class="ik-pocket-organizer-frame__rocker">
+        <button type="button" data-ik-scroll="-1" aria-label="Scroll up">&#9650;</button>
+        <button type="button" data-ik-scroll="1" aria-label="Scroll down">&#9660;</button>
+      </span>
+    </div>
+    <button type="button" class="ik-pocket-organizer-frame__reset" data-ik-reset aria-label="Reset pinhole: clears saved to-dos and memo">reset</button>
+  </div>
+  <div class="ik-pocket-organizer-frame__stylus" aria-hidden="true"></div>
+</div>
+<!-- ik:end -->
+</main>
+<script src="script.js"></script>
+</body>
+</html>

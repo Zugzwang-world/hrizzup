@@ -4,19 +4,33 @@
   "category": "layouts",
   "pattern": "centered-container-box",
   "summary": "A single bordered box centred on a tiled wallpaper holding header, nav, content and footer, with a working mood picker.",
-  "tags": ["layout", "centered", "box", "wallpaper", "single-box", "kawaii"],
-  "aesthetics": ["kawaii", "2000s", "handmade"],
+  "tags": [
+    "layout",
+    "centered",
+    "box",
+    "wallpaper",
+    "single-box",
+    "sky"
+  ],
+  "aesthetics": [
+    "y2k",
+    "2000s",
+    "handmade"
+  ],
   "provenance": "common-pattern",
   "sources": [],
   "tokens": {
     "--ik-font": "page font stack",
     "--ik-box-bg": "box background",
     "--ik-ink": "text colour",
-    "--ik-border": "main border and accent pink",
     "--ik-accent": "nav bar colour",
     "--ik-accent-ink": "dark teal for nav text and focus",
     "--ik-sticker": "mood sticker background",
-    "--ik-box-width": "maximum width of the box"
+    "--ik-box-width": "maximum width of the box",
+    "--ik-border": "main border, dashed rules and pressed mood button",
+    "--ik-tint": "striped header, hover and footer tint",
+    "--ik-heading": "title and heading colour",
+    "--ik-link": "link colour"
   },
   "slots": [
     "title and tagline",

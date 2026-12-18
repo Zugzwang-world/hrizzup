@@ -1,0 +1,88 @@
+/* Demo backdrop: the component is the whole page. */
+.ik-demo { margin: 0; }
+.ik-demo__stage { min-height: 100vh; display: grid; background: #030712; }
+
+/* Component */
+.ik-aurora-waves {
+  --ik-font: "Trebuchet MS", Tahoma, sans-serif;
+  --ik-sky-top: #030818;
+  --ik-sky-mid: #07203a;
+  --ik-sky-low: #0f4a4a;
+  --ik-ribbon-1: #4dffa8;
+  --ik-ribbon-2: #2fd0d8;
+  --ik-ribbon-3: #b46bff;
+  --ik-land: #050912;
+  --ik-snow: #1a2c3e;
+  --ik-card: rgba(6, 14, 28, 0.78);
+  --ik-text: #e8f6f2;
+  --ik-glow: #ffd27a;
+  position: relative;
+  isolation: isolate;
+  overflow: hidden;
+  box-sizing: border-box;
+  min-height: 100vh;
+  padding: clamp(16px, 5vw, 48px);
+  display: grid;
+  align-items: start;
+  justify-items: start;
+  background: linear-gradient(to bottom, var(--ik-sky-top) 0%, var(--ik-sky-mid) 62%, var(--ik-sky-low) 100%);
+  font-family: var(--ik-font);
+  color: var(--ik-text);
+}
+.ik-aurora-waves__stars,
+.ik-aurora-waves__canvas,
+.ik-aurora-waves__land { position: absolute; left: 0; width: 100%; pointer-events: none; }
+.ik-aurora-waves__stars {
+  top: 0; height: 100%;
+  background-image:
+    radial-gradient(1px 1px at 20px 30px, #fff, transparent),
+    radial-gradient(1px 1px at 90px 120px, #cfe6ff, transparent),
+    radial-gradient(1.5px 1.5px at 160px 60px, #fff, transparent),
+    radial-gradient(1px 1px at 230px 170px, #ffeccf, transparent),
+    radial-gradient(1px 1px at 60px 210px, #fff, transparent);
+  background-size: 260px 240px;
+  opacity: 0.8;
+}
+.ik-aurora-waves__stars--twinkle {
+  background-position: 130px 90px;
+  background-size: 310px 280px;
+  animation: ik-aurora-waves-twinkle 5s ease-in-out infinite alternate;
+}
+.ik-aurora-waves__canvas {
+  top: 0; height: 100%;
+  filter: blur(2.5px);
+}
+.ik-aurora-waves__land { bottom: 0; height: 28%; min-height: 110px; }
+.ik-aurora-waves__snow { fill: var(--ik-snow); }
+.ik-aurora-waves__trees use,
+.ik-aurora-waves__cabin path { fill: var(--ik-land); }
+.ik-aurora-waves__window { fill: var(--ik-glow); }
+
+.ik-aurora-waves__card {
+  position: relative;
+  box-sizing: border-box;
+  width: min(100%, 380px);
+  margin-top: clamp(0px, 20vh, 150px);
+  padding: 18px 20px;
+  background: var(--ik-card);
+  border: 1px solid rgba(232, 246, 242, 0.28);
+  border-radius: 6px;
+  -webkit-backdrop-filter: blur(6px);
+  backdrop-filter: blur(6px);
+}
+.ik-aurora-waves__kicker { margin: 0 0 4px; font-size: 12px; letter-spacing: 0.18em; text-transform: uppercase; color: var(--ik-ribbon-1); }
+.ik-aurora-waves__title { margin: 0 0 8px; font-size: clamp(24px, 5.4vw, 32px); line-height: 1.1; font-weight: normal; }
+.ik-aurora-waves__text { margin: 0 0 12px; font-size: 15px; line-height: 1.55; }
+.ik-aurora-waves__links { margin: 0; display: flex; flex-wrap: wrap; gap: 14px; }
+.ik-aurora-waves__links a { color: var(--ik-ribbon-2); font-size: 14px; }
+.ik-aurora-waves__links a:hover,
+.ik-aurora-waves__links a:focus-visible { color: #fff; outline-offset: 3px; }
+
+@keyframes ik-aurora-waves-twinkle {
+  from { opacity: 0.25; }
+  to { opacity: 0.85; }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .ik-aurora-waves__stars--twinkle { animation: none; }
+}

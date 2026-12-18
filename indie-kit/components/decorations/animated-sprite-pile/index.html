@@ -1,0 +1,61 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Animated sprite pile - indie-kit</title>
+<link rel="stylesheet" href="style.css">
+</head>
+<body class="ik-demo">
+<main class="ik-demo__stage">
+<!-- ik:start -->
+<section class="ik-animated-sprite-pile" aria-labelledby="ik-pile-title">
+  <div class="ik-animated-sprite-pile__row ik-animated-sprite-pile__row--skyline" aria-hidden="true">
+    <span class="ik-animated-sprite-pile__sprite ik-animated-sprite-pile__sprite--castle" data-ik-sprite="castle" data-ik-delay="0"></span>
+    <span class="ik-animated-sprite-pile__sprite ik-animated-sprite-pile__sprite--castle ik-animated-sprite-pile__sprite--mint" data-ik-sprite="castle" data-ik-delay="-0.7"></span>
+    <span class="ik-animated-sprite-pile__sprite ik-animated-sprite-pile__sprite--castle ik-animated-sprite-pile__sprite--sky" data-ik-sprite="castle" data-ik-delay="-1.3"></span>
+    <span class="ik-animated-sprite-pile__sprite ik-animated-sprite-pile__sprite--castle ik-animated-sprite-pile__sprite--mint" data-ik-sprite="castle" data-ik-delay="-1.9"></span>
+    <span class="ik-animated-sprite-pile__sprite ik-animated-sprite-pile__sprite--castle" data-ik-sprite="castle" data-ik-delay="-0.4"></span>
+  </div>
+
+  <div class="ik-animated-sprite-pile__middle">
+    <figure class="ik-animated-sprite-pile__stamp">
+      <span class="ik-animated-sprite-pile__sprite ik-animated-sprite-pile__sprite--rose" data-ik-sprite="rose" aria-hidden="true"></span>
+      <figcaption>rose stamp no. 7</figcaption>
+    </figure>
+    <div class="ik-animated-sprite-pile__text">
+      <h1 id="ik-pile-title" class="ik-animated-sprite-pile__title">Marzipan Library</h1>
+      <p>Welcome, welcome! This is my little corner for pressed flowers, tea reviews and half-finished crochet. Everything that wiggles on this page wiggles on its own, no cursor needed.</p>
+      <p class="ik-animated-sprite-pile__small">Last tidied: a Tuesday. Mood: biscuit.</p>
+    </div>
+    <figure class="ik-animated-sprite-pile__stamp">
+      <span class="ik-animated-sprite-pile__sprite ik-animated-sprite-pile__sprite--note" data-ik-sprite="note" aria-hidden="true"></span>
+      <figcaption>humming: tune no. 3</figcaption>
+    </figure>
+  </div>
+
+  <div class="ik-animated-sprite-pile__row ik-animated-sprite-pile__row--hearts" aria-hidden="true">
+    <span class="ik-animated-sprite-pile__sprite ik-animated-sprite-pile__sprite--heart" data-ik-sprite="heart" data-ik-delay="0"></span>
+    <span class="ik-animated-sprite-pile__sprite ik-animated-sprite-pile__sprite--heart" data-ik-sprite="heart" data-ik-delay="-0.2"></span>
+    <span class="ik-animated-sprite-pile__sprite ik-animated-sprite-pile__sprite--heart" data-ik-sprite="heart" data-ik-delay="-0.4"></span>
+    <span class="ik-animated-sprite-pile__sprite ik-animated-sprite-pile__sprite--heart" data-ik-sprite="heart" data-ik-delay="-0.6"></span>
+    <span class="ik-animated-sprite-pile__sprite ik-animated-sprite-pile__sprite--heart" data-ik-sprite="heart" data-ik-delay="-0.8"></span>
+    <span class="ik-animated-sprite-pile__sprite ik-animated-sprite-pile__sprite--heart" data-ik-sprite="heart" data-ik-delay="-1"></span>
+    <span class="ik-animated-sprite-pile__sprite ik-animated-sprite-pile__sprite--heart" data-ik-sprite="heart" data-ik-delay="-1.2"></span>
+    <span class="ik-animated-sprite-pile__sprite ik-animated-sprite-pile__sprite--heart" data-ik-sprite="heart" data-ik-delay="-0.1"></span>
+    <span class="ik-animated-sprite-pile__sprite ik-animated-sprite-pile__sprite--heart" data-ik-sprite="heart" data-ik-delay="-0.5"></span>
+    <span class="ik-animated-sprite-pile__sprite ik-animated-sprite-pile__sprite--heart" data-ik-sprite="heart" data-ik-delay="-0.9"></span>
+  </div>
+
+  <p class="ik-animated-sprite-pile__signoff">
+    <span class="ik-animated-sprite-pile__sprite ik-animated-sprite-pile__sprite--castle ik-animated-sprite-pile__sprite--small" data-ik-sprite="castle" data-ik-delay="-0.3" aria-hidden="true"></span>
+    <span class="ik-animated-sprite-pile__words">bye for now - come back soon!</span>
+    <span class="ik-animated-sprite-pile__sprite ik-animated-sprite-pile__sprite--castle ik-animated-sprite-pile__sprite--small ik-animated-sprite-pile__sprite--sky" data-ik-sprite="castle" data-ik-delay="-1.1" aria-hidden="true"></span>
+  </p>
+  <button class="ik-animated-sprite-pile__freeze" type="button" aria-pressed="false">freeze all the wiggles</button>
+</section>
+<!-- ik:end -->
+</main>
+<script src="script.js"></script>
+</body>
+</html>

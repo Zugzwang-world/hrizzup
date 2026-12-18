@@ -1,0 +1,27 @@
+{
+  "id": "forms/buttons-bevel-set",
+  "name": "Bevelled buttons",
+  "category": "forms",
+  "pattern": "buttons-bevel-set",
+  "summary": "A family of chunky two-tone bevelled push buttons: default, wide, disabled and toggle-in toolbar squares.",
+  "tags": ["button", "bevel", "dialog", "toolbar", "retro", "form"],
+  "aesthetics": ["os-retro", "90s", "web1"],
+  "provenance": "common-pattern",
+  "sources": [],
+  "tokens": {
+    "--ik-face": "button face colour",
+    "--ik-light": "bright bevel edge",
+    "--ik-light-soft": "inner highlight edge",
+    "--ik-shadow": "inner shadow edge",
+    "--ik-edge": "dark outer edge",
+    "--ik-text": "label colour",
+    "--ik-text-disabled": "disabled label colour (reserved)",
+    "--ik-font": "label font",
+    "--ik-size": "label size",
+    "--ik-pad": "button padding"
+  },
+  "slots": ["button labels", "which button is the default (--default)", "toggle buttons (data-ik-toggle, aria-pressed)"],
+  "js": true,
+  "motion": "none",
+  "a11y": "Real buttons with a dotted focus box; toggles expose aria-pressed; disabled uses the disabled attribute; no animation."
+}

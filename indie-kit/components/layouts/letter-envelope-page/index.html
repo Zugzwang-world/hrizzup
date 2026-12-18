@@ -1,0 +1,57 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Letter envelope page - indie-kit</title>
+<link rel="stylesheet" href="style.css">
+</head>
+<body class="ik-demo">
+<main class="ik-demo__stage">
+<!-- ik:start -->
+<div class="ik-letter-envelope-page" data-ik-open="true">
+  <header class="ik-letter-envelope-page__envelope">
+    <div class="ik-letter-envelope-page__back"></div>
+    <div class="ik-letter-envelope-page__flap" aria-hidden="true"></div>
+    <div class="ik-letter-envelope-page__address">
+      <p class="ik-letter-envelope-page__to">To: <em>whoever clicked this</em></p>
+      <p class="ik-letter-envelope-page__from">From: Odile Marchetti-Brown<br>c/o 14 Teacup Lane, Little Wickering</p>
+    </div>
+    <div class="ik-letter-envelope-page__stamp" aria-hidden="true"><span>&#10047;</span><b>1st</b></div>
+    <div class="ik-letter-envelope-page__postmark" aria-hidden="true">LITTLE<br>WICKERING<br>12 MAY</div>
+    <button type="button" class="ik-letter-envelope-page__seal" aria-expanded="false" aria-controls="ik-letter-envelope-page-letter">
+      <span class="ik-letter-envelope-page__seal-wax" aria-hidden="true">O</span>
+      <span class="ik-letter-envelope-page__seal-text">Open the envelope</span>
+    </button>
+  </header>
+
+  <div class="ik-letter-envelope-page__reveal">
+    <article class="ik-letter-envelope-page__letter" id="ik-letter-envelope-page-letter">
+      <p class="ik-letter-envelope-page__date">Sunday, with rain</p>
+      <h1 class="ik-letter-envelope-page__greeting">Dear friend,</h1>
+      <p>Thank you for opening this. I keep my website like a drawer of letters: nothing flashy, just things I would tell you over tea if you were here and the kettle had cooperated.</p>
+      <p>This month I have been mending a blue cardigan, learning four chords on a borrowed ukulele, and writing a little about every bird that visits the windowsill (the sparrow is winning).</p>
+      <p>If you would like to read more, I have tucked the rest into the envelope flaps below. Write back whenever you like. I answer slowly, but I always answer.</p>
+      <p class="ik-letter-envelope-page__sign">Warmly yours,<br><span>Odile</span></p>
+      <nav class="ik-letter-envelope-page__ps" aria-label="More pages">
+        <p><strong>P.S.</strong> Also in the envelope:</p>
+        <ul>
+          <li><a href="#" aria-current="page">This letter</a></li>
+          <li><a href="#">Old letters</a></li>
+          <li><a href="#">Bird diary</a></li>
+          <li><a href="#">Pen pals</a></li>
+          <li><a href="#">Write to me</a></li>
+        </ul>
+      </nav>
+    </article>
+  </div>
+
+  <footer class="ik-letter-envelope-page__footer">
+    <p>Handwritten in HTML &middot; no reply needed, but welcome &middot; <a href="#">fold it back up</a></p>
+  </footer>
+</div>
+<!-- ik:end -->
+</main>
+<script src="script.js"></script>
+</body>
+</html>

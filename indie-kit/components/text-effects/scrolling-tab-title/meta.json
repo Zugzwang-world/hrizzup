@@ -1,0 +1,27 @@
+{
+  "id": "text-effects/scrolling-tab-title",
+  "name": "Scrolling tab title",
+  "category": "text-effects",
+  "pattern": "scrolling-tab-title",
+  "summary": "Browser tab title that crawls like a ticker, with an on/off switch, shown in a mock browser window.",
+  "tags": ["title", "tab", "ticker", "scroll", "document", "toggle"],
+  "aesthetics": ["web1", "90s", "os-retro"],
+  "provenance": "common-pattern",
+  "sources": [],
+  "tokens": {
+    "--ik-font": "font of the window and page",
+    "--ik-face": "window face colour",
+    "--ik-light": "bevel highlight",
+    "--ik-dark": "bevel shadow",
+    "--ik-title-from": "title bar gradient start",
+    "--ik-title-to": "title bar gradient end",
+    "--ik-page-bg": "page paper colour",
+    "--ik-ink": "text colour",
+    "--ik-accent": "heading and favicon colour",
+    "--ik-scroll-time": "pulse of the on-lamp"
+  },
+  "slots": ["scrolling text (data-ik-text)", "speed in ms per step (data-ik-speed)", "plain title when off (data-ik-plain)", "page content"],
+  "js": true,
+  "motion": "js",
+  "a11y": "A real button with aria-pressed controls the scroll; it starts off for reduced-motion visitors and the choice is remembered. Note that a moving document title is noisy for screen readers, so keep the switch visible."
+}

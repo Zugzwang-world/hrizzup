@@ -1,0 +1,27 @@
+{
+  "id": "forms/progress-bars-set",
+  "name": "Progress and loading bars",
+  "category": "forms",
+  "pattern": "progress-bars-set",
+  "summary": "Five working progress bars: installer blocks, barber-pole stripes, a game health bar, a bar that sticks at 99% and a five-step tracker.",
+  "tags": ["progress", "loading", "bar", "installer", "health-bar", "steps"],
+  "aesthetics": ["os-retro", "arcade", "90s"],
+  "provenance": "common-pattern",
+  "sources": [],
+  "tokens": {
+    "--ik-font": "font",
+    "--ik-text": "text colour",
+    "--ik-well": "track background",
+    "--ik-bar": "bar colour",
+    "--ik-bar-2": "second stripe colour",
+    "--ik-edge-light": "bevel highlight",
+    "--ik-edge-dark": "bevel shadow",
+    "--ik-card": "card background",
+    "--ik-bar-h": "bar height"
+  },
+  "slots": ["label text", "data-ik-mode (steady, drain, liar, steps)", "data-ik-speed", "button text"],
+  "js": true,
+  "motion": "js",
+  "a11y": "Each bar is role=progressbar with aria-valuenow kept current and a text percentage next to it; the again buttons are real buttons; reduced motion stops the stripe scroll and uses slow big steps.",
+  "seen_on": []
+}

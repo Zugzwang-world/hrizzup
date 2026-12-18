@@ -1,0 +1,28 @@
+{
+  "id": "forms/captcha-joke",
+  "name": "Silly are-you-human check",
+  "category": "forms",
+  "pattern": "captcha-joke",
+  "summary": "A parody robot check: tick the box, then solve a deliberately daft picture or cat-leg puzzle to be declared human.",
+  "tags": ["captcha", "human", "joke", "checkbox", "guestbook", "puzzle"],
+  "aesthetics": ["handmade", "minimal", "2000s"],
+  "provenance": "common-pattern",
+  "sources": [],
+  "tokens": {
+    "--ik-font": "font",
+    "--ik-card": "card background",
+    "--ik-edge": "card border",
+    "--ik-text": "text colour",
+    "--ik-accent": "header and button colour",
+    "--ik-ok": "success colour",
+    "--ik-bad": "failure colour",
+    "--ik-tile": "square background",
+    "--ik-tile-on": "selected square colour",
+    "--ik-tile-size": "square size"
+  },
+  "slots": ["checkbox label", "puzzles (script.js PUZZLES)", "success and failure jokes"],
+  "js": true,
+  "motion": "css",
+  "a11y": "Checkbox is a real button with role=checkbox; squares are toggle buttons with aria-pressed; results are announced through role=status; reduced motion removes the shake and logo spin.",
+  "seen_on": []
+}

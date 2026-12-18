@@ -1,0 +1,27 @@
+{
+  "id": "widgets/site-settings-panel",
+  "name": "Site settings panel",
+  "category": "widgets",
+  "pattern": "site-settings-panel",
+  "summary": "Switches for animations, sound and cursor sparkles with a live preview pad, remembered locally and respecting reduced motion.",
+  "tags": ["settings", "toggle", "switch", "preferences", "sound", "cursor"],
+  "aesthetics": ["cyber", "arcade", "terminal"],
+  "provenance": "common-pattern",
+  "sources": [],
+  "tokens": {
+    "--ik-bg": "panel background",
+    "--ik-card": "row background",
+    "--ik-line": "neon outline and focus colour",
+    "--ik-hot": "switch-on and accent colour",
+    "--ik-text": "main text",
+    "--ik-muted": "quiet text",
+    "--ik-off": "switch-off colour",
+    "--ik-font": "font",
+    "--ik-switch-time": "switch slide time"
+  },
+  "slots": ["setting names and descriptions", "starting states (data-ik-motion, data-ik-sound, data-ik-cursor)"],
+  "js": true,
+  "motion": "css",
+  "a11y": "Buttons with role=switch and aria-checked, polite status line, focusable preview pad for keyboard testing; defaults to animations off when reduced motion is requested; sound is opt-in.",
+  "seen_on": []
+}

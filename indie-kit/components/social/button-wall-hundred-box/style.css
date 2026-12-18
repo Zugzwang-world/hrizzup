@@ -1,0 +1,94 @@
+/* Demo backdrop: a soft teal graph-paper page. */
+.ik-demo { margin: 0; }
+.ik-demo__stage {
+  min-height: 100vh;
+  box-sizing: border-box;
+  padding: 16px 10px;
+  display: grid;
+  place-items: center;
+  background-color: #bfe3dc;
+  background-image: linear-gradient(#9ccdc4 1px, transparent 1px), linear-gradient(90deg, #9ccdc4 1px, transparent 1px);
+  background-size: 20px 20px;
+}
+
+/* Component */
+.ik-button-wall-hundred-box {
+  --ik-font: "Trebuchet MS", sans-serif;
+  --ik-page: #fffdf4;
+  --ik-ink: #1c3a36;
+  --ik-box: #e9f6f3;
+  --ik-edge: #2a6f66;
+  --ik-title: #2a6f66;
+  --ik-title-ink: #ffffff;
+  --ik-box-h: 380px;
+  font-family: var(--ik-font);
+  color: var(--ik-ink);
+  background: var(--ik-page);
+  border: 3px solid var(--ik-edge);
+  box-shadow: 6px 6px 0 rgba(20, 70, 64, 0.35);
+  width: min(100%, 860px);
+  box-sizing: border-box;
+  padding: 14px;
+  display: flex;
+  flex-wrap: wrap;
+  gap: 16px;
+  align-items: flex-start;
+}
+.ik-button-wall-hundred-box__intro { flex: 1 1 220px; min-width: 0; font-size: 14px; line-height: 1.5; }
+.ik-button-wall-hundred-box__title { margin: 0 0 8px; font-family: Georgia, serif; font-size: clamp(22px, 5vw, 28px); color: var(--ik-edge); }
+.ik-button-wall-hundred-box__intro p { margin: 0 0 10px; }
+.ik-button-wall-hundred-box__small { font-size: 12px; font-style: italic; }
+.ik-button-wall-hundred-box__box { flex: 0 1 560px; min-width: 0; max-width: 100%; box-sizing: border-box; background: var(--ik-box); border: 2px solid var(--ik-edge); }
+.ik-button-wall-hundred-box__boxtitle {
+  margin: 0;
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  padding: 3px 8px;
+  font-size: 14px;
+  color: var(--ik-title-ink);
+  background: linear-gradient(90deg, var(--ik-title), #4aa59a);
+}
+.ik-button-wall-hundred-box__dots { width: 36px; height: 10px; background: radial-gradient(circle, var(--ik-title-ink) 3px, transparent 3.5px) 0 0 / 12px 10px repeat-x; }
+.ik-button-wall-hundred-box__tools { display: flex; flex-wrap: wrap; align-items: center; justify-content: space-between; gap: 6px; padding: 6px 8px; border-bottom: 1px solid var(--ik-edge); font-size: 12px; font-weight: bold; }
+.ik-button-wall-hundred-box__search input { font: inherit; font-weight: normal; color: var(--ik-ink); background: #fff; border: 2px inset #8fb9b2; padding: 2px 6px; width: 150px; max-width: 100%; box-sizing: border-box; }
+.ik-button-wall-hundred-box__tally { font-family: "Courier New", Courier, monospace; font-weight: normal; }
+.ik-button-wall-hundred-box__grid {
+  list-style: none;
+  margin: 0;
+  padding: 8px;
+  display: grid;
+  grid-template-columns: repeat(auto-fill, 88px);
+  justify-content: center;
+  gap: 5px;
+  max-height: var(--ik-box-h);
+  overflow-y: auto;
+}
+.ik-button-wall-hundred-box__item[hidden], .ik-button-wall-hundred-box__none[hidden] { display: none; }
+.ik-button-wall-hundred-box__none { margin: 0; padding: 10px; font-size: 13px; text-align: center; }
+.ik-button-wall-hundred-box :focus-visible { outline: 3px solid #d4440b; outline-offset: 2px; }
+.ik-button-wall-hundred-box__btn {
+  --ik-bg: #333; --ik-fg: #fff; --ik-ac: #888;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  width: 88px;
+  height: 31px;
+  box-sizing: border-box;
+  overflow: hidden;
+  text-align: center;
+  text-decoration: none;
+  font: bold 10px/1.05 Verdana, Geneva, sans-serif;
+  color: var(--ik-fg);
+  background: var(--ik-bg);
+  border: 2px solid;
+  border-color: rgba(255, 255, 255, 0.55) rgba(0, 0, 0, 0.6) rgba(0, 0, 0, 0.6) rgba(255, 255, 255, 0.55);
+  padding: 0 3px;
+}
+.ik-button-wall-hundred-box__btn:hover { filter: brightness(1.12); }
+.ik-button-wall-hundred-box__btn--bar { background: linear-gradient(var(--ik-ac), var(--ik-ac)) bottom / 100% 4px no-repeat, var(--ik-bg); padding-bottom: 4px; }
+.ik-button-wall-hundred-box__btn--stripes { background: repeating-linear-gradient(45deg, color-mix(in srgb, var(--ik-ac) 35%, transparent) 0 4px, transparent 4px 8px), var(--ik-bg); }
+.ik-button-wall-hundred-box__btn--checker { background: conic-gradient(color-mix(in srgb, var(--ik-ac) 35%, transparent) 25%, transparent 0 50%, color-mix(in srgb, var(--ik-ac) 35%, transparent) 0 75%, transparent 0) 0 0 / 8px 8px, var(--ik-bg); }
+.ik-button-wall-hundred-box__btn--dots { background: radial-gradient(color-mix(in srgb, var(--ik-ac) 60%, transparent) 1.5px, transparent 2px) 0 0 / 6px 6px, var(--ik-bg); }
+.ik-button-wall-hundred-box__btn--fade { background: linear-gradient(90deg, var(--ik-bg) 55%, color-mix(in srgb, var(--ik-ac) 55%, var(--ik-bg))); }
+.ik-button-wall-hundred-box__btn--split { background: linear-gradient(90deg, var(--ik-bg) 70%, color-mix(in srgb, var(--ik-ac) 40%, var(--ik-bg)) 70%); }

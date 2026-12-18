@@ -1,0 +1,92 @@
+/* Demo backdrop: a candle-lit oak table. */
+.ik-demo { margin: 0; }
+.ik-demo__stage {
+  min-height: 100vh;
+  box-sizing: border-box;
+  display: grid;
+  place-items: center;
+  padding: 18px;
+  background-color: #2b1a10;
+  background-image:
+    radial-gradient(ellipse at 50% 30%, rgba(255, 190, 90, 0.28), transparent 62%),
+    repeating-linear-gradient(90deg, rgba(0, 0, 0, 0.18) 0 2px, transparent 2px 38px);
+}
+
+.ik-rpg-stats-sheet {
+  --ik-font: Georgia, serif;
+  --ik-display: "Times New Roman", Times, serif;
+  --ik-parchment: #ecd9a8;
+  --ik-parchment-dark: #cfb274;
+  --ik-ink: #3a1d12;
+  --ik-ink-soft: #6b3f26;
+  --ik-red: #8e1f1a;
+  --ik-hp: #b3302a;
+  --ik-mp: #2a5fa0;
+  --ik-sp: #3f7d3a;
+  --ik-stat: #7a4a22;
+  box-sizing: border-box;
+  width: min(780px, 100%);
+  padding: clamp(16px, 3.5vw, 30px);
+  font-family: var(--ik-font);
+  color: var(--ik-ink);
+  background: radial-gradient(ellipse at center, var(--ik-parchment) 55%, var(--ik-parchment-dark) 100%);
+  border: 3px double var(--ik-ink-soft);
+  box-shadow: 0 0 0 6px var(--ik-parchment-dark), 0 0 0 8px var(--ik-ink), 10px 12px 0 8px rgba(0, 0, 0, 0.45);
+}
+.ik-rpg-stats-sheet__head { display: grid; grid-template-columns: auto minmax(0, 1fr) auto; gap: 16px; align-items: center; padding-bottom: 12px; border-bottom: 3px double var(--ik-ink-soft); }
+.ik-rpg-stats-sheet__portrait {
+  position: relative;
+  width: 86px;
+  height: 100px;
+  background: linear-gradient(#7fa8c9, #cfe0d0);
+  border: 4px solid var(--ik-ink);
+  box-shadow: inset 0 0 0 2px var(--ik-parchment);
+  overflow: hidden;
+}
+.ik-rpg-stats-sheet__face { position: absolute; left: 50%; bottom: 8px; width: 40px; height: 44px; margin-left: -20px; border-radius: 45% 45% 50% 50%; background: #e8b98a; box-shadow: inset 8px -2px 0 -3px rgba(0, 0, 0, 0.1); }
+.ik-rpg-stats-sheet__face::before,
+.ik-rpg-stats-sheet__face::after { content: ""; position: absolute; top: 18px; width: 5px; height: 5px; border-radius: 50%; background: var(--ik-ink); }
+.ik-rpg-stats-sheet__face::before { left: 9px; }
+.ik-rpg-stats-sheet__face::after { right: 9px; }
+.ik-rpg-stats-sheet__hat { position: absolute; left: 50%; bottom: 44px; margin-left: -34px; width: 68px; height: 40px; background: var(--ik-red); clip-path: polygon(50% 0, 100% 80%, 90% 100%, 10% 100%, 0 80%); z-index: 1; }
+.ik-rpg-stats-sheet__name { margin: 0; font-family: var(--ik-display); font-size: clamp(26px, 5vw, 40px); font-style: italic; line-height: 1.05; color: var(--ik-red); }
+.ik-rpg-stats-sheet__sub { margin: 4px 0; font-size: 16px; font-weight: bold; }
+.ik-rpg-stats-sheet__class { font: inherit; color: var(--ik-ink); background: #f6e9c5; border: 2px solid var(--ik-ink-soft); padding: 1px 4px; }
+.ik-rpg-stats-sheet__class:focus-visible { outline: 3px solid var(--ik-red); outline-offset: 2px; }
+.ik-rpg-stats-sheet__motto { margin: 0; font-style: italic; font-size: 15px; }
+.ik-rpg-stats-sheet__pool { display: grid; place-items: center; width: 92px; padding: 8px 4px; text-align: center; background: var(--ik-ink); color: var(--ik-parchment); border-radius: 8px 8px 24px 24px; }
+.ik-rpg-stats-sheet__poolnum { font-family: var(--ik-display); font-size: 38px; line-height: 1; }
+.ik-rpg-stats-sheet__poollabel { font-size: 12px; letter-spacing: 0.08em; text-transform: uppercase; }
+.ik-rpg-stats-sheet__stats { list-style: none; margin: 14px 0; padding: 0; display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 8px 22px; }
+.ik-rpg-stats-sheet__stat { display: grid; grid-template-columns: 52px minmax(0, 1fr) auto; gap: 8px; align-items: center; }
+.ik-rpg-stats-sheet__abbr { font-family: var(--ik-display); font-weight: bold; font-size: 20px; letter-spacing: 0.1em; color: var(--ik-red); }
+.ik-rpg-stats-sheet__meter { position: relative; display: flex; gap: 3px; }
+.ik-rpg-stats-sheet__pip { flex: 1 1 0; height: 18px; min-width: 0; background: rgba(58, 29, 18, 0.15); border: 2px solid var(--ik-ink-soft); }
+.ik-rpg-stats-sheet__pip.is-on { background: var(--ik-stat); }
+.ik-rpg-stats-sheet__pip.is-bonus { background: repeating-linear-gradient(45deg, var(--ik-red) 0 4px, #c9453d 4px 8px); }
+.ik-rpg-stats-sheet__ctl { display: flex; align-items: center; gap: 4px; }
+.ik-rpg-stats-sheet__val { min-width: 2ch; text-align: center; font-weight: bold; font-size: 18px; }
+.ik-rpg-stats-sheet__btn { width: 28px; height: 28px; padding: 0; font: inherit; font-weight: bold; font-size: 18px; line-height: 1; color: var(--ik-parchment); background: var(--ik-ink); border: 2px solid var(--ik-ink); border-radius: 50%; cursor: pointer; }
+.ik-rpg-stats-sheet__btn:disabled { opacity: 0.35; cursor: not-allowed; }
+.ik-rpg-stats-sheet__btn:focus-visible,
+.ik-rpg-stats-sheet__reset:focus-visible { outline: 3px solid var(--ik-red); outline-offset: 2px; }
+.ik-rpg-stats-sheet__vitals { display: grid; gap: 8px; padding-top: 12px; border-top: 3px double var(--ik-ink-soft); }
+.ik-rpg-stats-sheet__vital { display: grid; grid-template-columns: 160px minmax(0, 1fr); gap: 10px; align-items: center; }
+.ik-rpg-stats-sheet__vlabel { font-size: 14px; font-weight: bold; letter-spacing: 0.1em; }
+.ik-rpg-stats-sheet__vbar { display: block; height: 18px; border: 3px solid var(--ik-ink); background: #f6e9c5; }
+.ik-rpg-stats-sheet__vfill { display: block; height: 100%; width: 0; transition: width 0.4s ease-out; }
+.ik-rpg-stats-sheet__vital--hp .ik-rpg-stats-sheet__vfill { background: var(--ik-hp); }
+.ik-rpg-stats-sheet__vital--mp .ik-rpg-stats-sheet__vfill { background: var(--ik-mp); }
+.ik-rpg-stats-sheet__vital--sp .ik-rpg-stats-sheet__vfill { background: var(--ik-sp); }
+.ik-rpg-stats-sheet__foot { display: flex; flex-wrap: wrap; align-items: center; gap: 8px 14px; margin: 14px 0 0; font-size: 14px; font-style: italic; }
+.ik-rpg-stats-sheet__reset { font: inherit; font-style: normal; font-weight: bold; padding: 6px 12px; color: var(--ik-parchment); background: var(--ik-red); border: 2px solid var(--ik-ink); border-radius: 4px 14px 4px 14px; cursor: pointer; }
+
+@media (prefers-reduced-motion: reduce) {
+  .ik-rpg-stats-sheet__vfill { transition: none; }
+}
+@media (max-width: 600px) {
+  .ik-rpg-stats-sheet__head { grid-template-columns: auto minmax(0, 1fr); }
+  .ik-rpg-stats-sheet__pool { grid-column: 1 / -1; width: auto; grid-template-columns: auto auto; gap: 10px; justify-content: center; border-radius: 8px; }
+  .ik-rpg-stats-sheet__stats { grid-template-columns: 1fr; }
+  .ik-rpg-stats-sheet__vital { grid-template-columns: 1fr; gap: 2px; }
+}

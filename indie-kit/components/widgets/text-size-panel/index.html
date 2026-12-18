@@ -1,0 +1,43 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Text size panel - indie-kit</title>
+<link rel="stylesheet" href="style.css">
+</head>
+<body class="ik-demo">
+<main class="ik-demo__stage">
+<!-- ik:start -->
+<div class="ik-text-size-panel" data-ik-size="3" data-ik-contrast="normal" data-ik-spacing="normal" data-ik-face="serif">
+  <div class="ik-text-size-panel__bar" role="group" aria-label="Reading comfort">
+    <span class="ik-text-size-panel__cap">Reading comfort</span>
+    <div class="ik-text-size-panel__grp" role="group" aria-label="Text size">
+      <button type="button" class="ik-text-size-panel__btn" data-ik-act="smaller" aria-label="Smaller text"><span class="ik-text-size-panel__a ik-text-size-panel__a--s">A</span>-</button>
+      <button type="button" class="ik-text-size-panel__btn" data-ik-act="reset" aria-label="Normal text size">A</button>
+      <button type="button" class="ik-text-size-panel__btn" data-ik-act="bigger" aria-label="Bigger text"><span class="ik-text-size-panel__a ik-text-size-panel__a--l">A</span>+</button>
+    </div>
+    <div class="ik-text-size-panel__grp" role="group" aria-label="Contrast">
+      <button type="button" class="ik-text-size-panel__btn" data-ik-contrast="normal" aria-pressed="true">paper</button>
+      <button type="button" class="ik-text-size-panel__btn" data-ik-contrast="high" aria-pressed="false">high contrast</button>
+      <button type="button" class="ik-text-size-panel__btn" data-ik-contrast="dark" aria-pressed="false">night</button>
+    </div>
+    <div class="ik-text-size-panel__grp" role="group" aria-label="Line spacing and typeface">
+      <button type="button" class="ik-text-size-panel__btn" data-ik-spacing="toggle" aria-pressed="false">roomy lines</button>
+      <button type="button" class="ik-text-size-panel__btn" data-ik-face="toggle" aria-pressed="false">plain font</button>
+    </div>
+  </div>
+  <p class="ik-text-size-panel__readout" role="status" aria-live="polite"></p>
+  <article class="ik-text-size-panel__paper">
+    <p class="ik-text-size-panel__kicker">The Tuesday Bulletin &middot; Vol. 4 &middot; free, like most things</p>
+    <h1 class="ik-text-size-panel__headline">Local Man Finally Reads the Instructions</h1>
+    <p class="ik-text-size-panel__byline">by Wilhelmina Pott, correspondent for sofas</p>
+    <p>Residents of Tuppence Lane gathered on Sunday to witness what experts are calling "an unusually calm assembly of a bookshelf." Mr. Anselm Burr, 53, confirmed that he had read all eleven pages of the manual before touching a screw.</p>
+    <p>"It said to start with part A," he told reporters. "So I started with part A. I cannot explain what came over me." Three shelves, one cat and zero spare screws later, the unit stands level, and the neighbours have applied for a plaque.</p>
+  </article>
+</div>
+<!-- ik:end -->
+</main>
+<script src="script.js"></script>
+</body>
+</html>

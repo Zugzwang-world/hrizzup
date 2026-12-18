@@ -1,0 +1,32 @@
+{
+  "id": "backgrounds/retro-grid-floor",
+  "name": "Retro grid floor with sun",
+  "category": "backgrounds",
+  "pattern": "retro-grid-floor",
+  "summary": "A synthwave horizon: striped sun, mountain range and a perspective neon grid that rolls toward you, pure CSS.",
+  "tags": ["synthwave", "grid", "sun", "perspective", "neon", "background"],
+  "aesthetics": ["vaporwave", "cyber", "arcade"],
+  "provenance": "common-pattern",
+  "sources": [],
+  "tokens": {
+    "--ik-font": "card body font",
+    "--ik-head-font": "card title font",
+    "--ik-sky-top": "top of the sky",
+    "--ik-sky-mid": "middle of the sky",
+    "--ik-sky-low": "glow at the horizon",
+    "--ik-sun-top": "top of the sun",
+    "--ik-sun-bottom": "bottom of the sun",
+    "--ik-grid": "grid line colour",
+    "--ik-floor": "floor colour",
+    "--ik-mountain": "mountain silhouette",
+    "--ik-speed": "time for the grid to roll one square",
+    "--ik-card-bg": "card background",
+    "--ik-card-text": "card text",
+    "--ik-card-accent": "card highlight colour"
+  },
+  "slots": ["card text, track list and links"],
+  "js": false,
+  "motion": "css",
+  "a11y": "The scene is aria-hidden; card text is pale on a near-opaque dark panel; with reduced motion the grid stops rolling.",
+  "seen_on": []
+}

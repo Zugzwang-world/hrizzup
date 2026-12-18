@@ -1,0 +1,38 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Playable piano keys - indie-kit</title>
+<link rel="stylesheet" href="style.css">
+</head>
+<body class="ik-demo">
+<main class="ik-demo__stage">
+<!-- ik:start -->
+<section class="ik-piano-keys-playable" aria-label="Piano keyboard">
+  <header class="ik-piano-keys-playable__top">
+    <h1 class="ik-piano-keys-playable__name">The Parlour Upright <small>Model No. 7, slightly out of tune</small></h1>
+    <p class="ik-piano-keys-playable__note" aria-live="polite">Play with the mouse, a finger, or the keys A S D F G...</p>
+  </header>
+  <div class="ik-piano-keys-playable__felt" aria-hidden="true"></div>
+  <div class="ik-piano-keys-playable__keys" role="group" aria-label="Keys"></div>
+  <div class="ik-piano-keys-playable__panel">
+    <div class="ik-piano-keys-playable__group" role="group" aria-label="Voice">
+      <button type="button" class="ik-piano-keys-playable__voice" data-voice="piano" aria-pressed="true">Piano</button>
+      <button type="button" class="ik-piano-keys-playable__voice" data-voice="organ" aria-pressed="false">Organ</button>
+      <button type="button" class="ik-piano-keys-playable__voice" data-voice="bell" aria-pressed="false">Bell</button>
+    </div>
+    <div class="ik-piano-keys-playable__group" role="group" aria-label="Octave">
+      <button type="button" class="ik-piano-keys-playable__oct" data-dir="-1" aria-label="Octave down">&minus; oct</button>
+      <span class="ik-piano-keys-playable__octnum" aria-live="polite">C4</span>
+      <button type="button" class="ik-piano-keys-playable__oct" data-dir="1" aria-label="Octave up">oct +</button>
+    </div>
+    <button type="button" class="ik-piano-keys-playable__demo">&#9835; Play me a tune</button>
+    <label class="ik-piano-keys-playable__vol">Vol <input class="ik-piano-keys-playable__slider" type="range" min="0" max="100" value="65"></label>
+  </div>
+</section>
+<!-- ik:end -->
+</main>
+<script src="script.js"></script>
+</body>
+</html>

@@ -1,0 +1,29 @@
+{
+  "id": "content/webmaster-says-box",
+  "name": "Webmaster says box",
+  "category": "content",
+  "pattern": "webmaster-says-box",
+  "summary": "A pinned avatar photo beside a speech-bubble note that types out rotating tips while the mascot's beak chatters.",
+  "tags": ["avatar", "speech", "bubble", "mascot", "tips", "webmaster"],
+  "aesthetics": ["handmade", "scene", "kawaii"],
+  "provenance": "common-pattern",
+  "sources": [],
+  "tokens": {
+    "--ik-photo": "photo border colour",
+    "--ik-ink": "text and outlines",
+    "--ik-note": "note paper",
+    "--ik-note-line": "note rule lines",
+    "--ik-accent": "kicker colour",
+    "--ik-pin": "drawing pin",
+    "--ik-btn-bg": "button background",
+    "--ik-btn-ink": "button text",
+    "--ik-avatar-size": "photo width",
+    "--ik-talk": "beak chatter speed",
+    "--ik-font": "font"
+  },
+  "slots": ["avatar SVG", "name and role", "tips list", "typing speed (data-ik-speed)"],
+  "js": true,
+  "motion": "js",
+  "a11y": "Speech is plain text not announced letter by letter, avatar has a text description, real button, full tips kept in markup; reduced motion shows text instantly with no chatter.",
+  "seen_on": []
+}

@@ -1,0 +1,27 @@
+{
+  "id": "content/dream-journal-entry",
+  "name": "Dream journal entry",
+  "category": "content",
+  "pattern": "dream-journal-entry",
+  "summary": "Midnight dream diary entry with tags, a clarity meter and a slider that makes the words fade like a fading memory.",
+  "tags": ["dream", "journal", "diary", "entry", "night", "memory"],
+  "aesthetics": ["dreamcore", "vaporwave", "handmade"],
+  "provenance": "common-pattern",
+  "sources": [],
+  "tokens": {
+    "--ik-font": "serif font",
+    "--ik-ui-font": "meta and control font",
+    "--ik-card": "card colour",
+    "--ik-text": "text colour",
+    "--ik-muted": "secondary text colour",
+    "--ik-glow": "pink glow and accent",
+    "--ik-glow-2": "teal accent",
+    "--ik-line": "border colour",
+    "--ik-fade-speed": "word fade time"
+  },
+  "slots": ["date and wake time", "tags", "title", "dream text (data-ik-fade)", "mood lines", "footer tip"],
+  "js": true,
+  "motion": "css",
+  "a11y": "The full text is kept in a visually hidden span so screen readers always read the complete entry; the slider is a native range input; reduced motion makes the fade instant.",
+  "seen_on": []
+}

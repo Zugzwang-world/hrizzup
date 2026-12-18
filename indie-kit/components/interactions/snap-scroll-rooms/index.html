@@ -1,0 +1,59 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Snap-scroll rooms - indie-kit</title>
+<link rel="stylesheet" href="style.css">
+</head>
+<body class="ik-demo">
+<main class="ik-demo__stage">
+<!-- ik:start -->
+<section class="ik-snap-scroll-rooms" aria-label="A tour of Juniper House">
+  <nav class="ik-snap-scroll-rooms__nav" aria-label="Rooms">
+    <button class="ik-snap-scroll-rooms__dot" type="button" data-room="0" aria-current="true"><span class="ik-snap-scroll-rooms__tip">Kitchen</span></button>
+    <button class="ik-snap-scroll-rooms__dot" type="button" data-room="1"><span class="ik-snap-scroll-rooms__tip">Library</span></button>
+    <button class="ik-snap-scroll-rooms__dot" type="button" data-room="2"><span class="ik-snap-scroll-rooms__tip">Attic</span></button>
+    <button class="ik-snap-scroll-rooms__dot" type="button" data-room="3"><span class="ik-snap-scroll-rooms__tip">Garden</span></button>
+  </nav>
+  <p class="ik-snap-scroll-rooms__count" aria-live="polite">Room 1 of 4 &middot; The Kitchen</p>
+  <div class="ik-snap-scroll-rooms__scroller" tabindex="0" role="region" aria-label="Rooms of Juniper House, scroll or use arrow keys">
+    <article class="ik-snap-scroll-rooms__room ik-snap-scroll-rooms__room--kitchen" data-name="The Kitchen">
+      <div class="ik-snap-scroll-rooms__art" aria-hidden="true"><i class="ik-snap-scroll-rooms__win"></i><i class="ik-snap-scroll-rooms__kettle"></i></div>
+      <div class="ik-snap-scroll-rooms__text">
+        <h2 class="ik-snap-scroll-rooms__name">The Kitchen</h2>
+        <p>Where the kettle is always warm and the toast is always slightly too brown. Pinned to the fridge: three postcards, a dentist reminder and a drawing of a very round cat.</p>
+        <p class="ik-snap-scroll-rooms__hint">scroll down for the library &darr;</p>
+      </div>
+    </article>
+    <article class="ik-snap-scroll-rooms__room ik-snap-scroll-rooms__room--library" data-name="The Library">
+      <div class="ik-snap-scroll-rooms__art" aria-hidden="true"><i class="ik-snap-scroll-rooms__shelf"></i><i class="ik-snap-scroll-rooms__lamp"></i></div>
+      <div class="ik-snap-scroll-rooms__text">
+        <h2 class="ik-snap-scroll-rooms__name">The Library</h2>
+        <p>Two hundred books, forty of which I have finished. The green armchair is claimed by whoever sits first; the footstool is claimed by me.</p>
+        <p class="ik-snap-scroll-rooms__hint">the attic is up the stairs &darr;</p>
+      </div>
+    </article>
+    <article class="ik-snap-scroll-rooms__room ik-snap-scroll-rooms__room--attic" data-name="The Attic Studio">
+      <div class="ik-snap-scroll-rooms__art" aria-hidden="true"><i class="ik-snap-scroll-rooms__lights"></i><i class="ik-snap-scroll-rooms__easel"></i></div>
+      <div class="ik-snap-scroll-rooms__text">
+        <h2 class="ik-snap-scroll-rooms__name">The Attic Studio</h2>
+        <p>Slanted ceiling, bumped heads, fairy lights. Watercolours dry on every surface. If a paint tube is missing, check my pockets.</p>
+        <p class="ik-snap-scroll-rooms__hint">out the back door &darr;</p>
+      </div>
+    </article>
+    <article class="ik-snap-scroll-rooms__room ik-snap-scroll-rooms__room--garden" data-name="The Back Garden">
+      <div class="ik-snap-scroll-rooms__art" aria-hidden="true"><i class="ik-snap-scroll-rooms__sun"></i><i class="ik-snap-scroll-rooms__flowers"></i></div>
+      <div class="ik-snap-scroll-rooms__text">
+        <h2 class="ik-snap-scroll-rooms__name">The Back Garden</h2>
+        <p>Sunflowers taller than the fence, a bench with a wobble, and a hedgehog named Gerald who has not signed the guestbook yet.</p>
+        <p class="ik-snap-scroll-rooms__hint">that is the end of the tour &mdash; thanks for visiting</p>
+      </div>
+    </article>
+  </div>
+</section>
+<!-- ik:end -->
+</main>
+<script src="script.js"></script>
+</body>
+</html>

@@ -1,0 +1,35 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Rating input (hearts) - indie-kit</title>
+<link rel="stylesheet" href="style.css">
+</head>
+<body class="ik-demo">
+<main class="ik-demo__stage">
+<div class="ik-demo__card">
+<h1 class="ik-demo__title">Mimi's Midnight Cocoa</h1>
+<p class="ik-demo__blurb">Recipe no. 14 from the Cosy Corner. Two spoons of cocoa, one spoon of cinnamon, and a marshmallow raft. Did it save your evening?</p>
+<!-- ik:start -->
+<form class="ik-rating-input-hearts" data-ik-max="5" data-ik-name="cocoa">
+  <fieldset class="ik-rating-input-hearts__set">
+    <legend class="ik-rating-input-hearts__legend">Rate this recipe</legend>
+    <div class="ik-rating-input-hearts__row">
+      <input class="ik-rating-input-hearts__input" type="radio" name="cocoa" id="cocoa-5" value="5"><label class="ik-rating-input-hearts__heart" for="cocoa-5" title="5 hearts: swoon"><span aria-hidden="true">&#9829;</span><span class="ik-rating-input-hearts__sr">5 hearts</span></label>
+      <input class="ik-rating-input-hearts__input" type="radio" name="cocoa" id="cocoa-4" value="4"><label class="ik-rating-input-hearts__heart" for="cocoa-4" title="4 hearts: lovely"><span aria-hidden="true">&#9829;</span><span class="ik-rating-input-hearts__sr">4 hearts</span></label>
+      <input class="ik-rating-input-hearts__input" type="radio" name="cocoa" id="cocoa-3" value="3"><label class="ik-rating-input-hearts__heart" for="cocoa-3" title="3 hearts: cosy"><span aria-hidden="true">&#9829;</span><span class="ik-rating-input-hearts__sr">3 hearts</span></label>
+      <input class="ik-rating-input-hearts__input" type="radio" name="cocoa" id="cocoa-2" value="2"><label class="ik-rating-input-hearts__heart" for="cocoa-2" title="2 hearts: meh"><span aria-hidden="true">&#9829;</span><span class="ik-rating-input-hearts__sr">2 hearts</span></label>
+      <input class="ik-rating-input-hearts__input" type="radio" name="cocoa" id="cocoa-1" value="1"><label class="ik-rating-input-hearts__heart" for="cocoa-1" title="1 heart: oh no"><span aria-hidden="true">&#9829;</span><span class="ik-rating-input-hearts__sr">1 heart</span></label>
+    </div>
+  </fieldset>
+  <p class="ik-rating-input-hearts__caption" aria-live="polite">Tap a heart to rate.</p>
+  <p class="ik-rating-input-hearts__tally">Average so far: <b class="ik-rating-input-hearts__avg">4.6</b> from <b class="ik-rating-input-hearts__count">38</b> cocoa fans</p>
+  <button class="ik-rating-input-hearts__clear" type="button">clear my rating</button>
+</form>
+<!-- ik:end -->
+</div>
+</main>
+<script src="script.js"></script>
+</body>
+</html>

@@ -1,0 +1,165 @@
+/* Demo backdrop: a 1960s hall carpet in teal and orange. */
+.ik-demo { margin: 0; }
+.ik-demo__stage {
+  min-height: 100vh;
+  box-sizing: border-box;
+  display: grid;
+  place-items: center;
+  padding: 18px;
+  background-color: #0e5e63;
+  background-image:
+    radial-gradient(circle at 50% 50%, #f08a24 0 4px, transparent 5px),
+    radial-gradient(circle at 0 0, #f4d27a 0 3px, transparent 4px),
+    radial-gradient(circle at 100% 100%, #f4d27a 0 3px, transparent 4px);
+  background-size: 40px 40px;
+}
+
+.ik-bingo-card {
+  --ik-font: "Trebuchet MS", sans-serif;
+  --ik-display: Impact, "Arial Narrow Bold", sans-serif;
+  --ik-card: #fff6dc;
+  --ik-ink: #2a1a10;
+  --ik-head: #d9482b;
+  --ik-head-text: #fff6dc;
+  --ik-line: #7a4a22;
+  --ik-dab: #c2185b;
+  --ik-ball: #f5f0e3;
+  --ik-panel: #14383d;
+  --ik-panel-text: #f7e9c4;
+  display: grid;
+  grid-template-columns: minmax(0, 480px) 220px;
+  justify-content: center;
+  gap: 18px;
+  align-items: start;
+  box-sizing: border-box;
+  width: min(800px, 100%);
+  font-family: var(--ik-font);
+  color: var(--ik-ink);
+}
+.ik-bingo-card__card {
+  position: relative;
+  padding: 12px;
+  background: var(--ik-card);
+  border: 5px solid var(--ik-ink);
+  outline: 3px solid var(--ik-head);
+  outline-offset: 3px;
+  box-shadow: 8px 8px 0 rgba(0, 0, 0, 0.45);
+}
+.ik-bingo-card__hall { margin: 0 0 8px; text-align: center; font-size: 12px; font-weight: bold; letter-spacing: 0.14em; }
+.ik-bingo-card__letters, .ik-bingo-card__grid { display: grid; grid-template-columns: repeat(5, minmax(0, 1fr)); gap: 4px; }
+.ik-bingo-card__letters span {
+  display: grid;
+  place-items: center;
+  padding: 2px 0;
+  font-family: var(--ik-display);
+  font-size: clamp(28px, 7vw, 46px);
+  color: var(--ik-head-text);
+  background: var(--ik-head);
+  border: 3px solid var(--ik-ink);
+  letter-spacing: 0.05em;
+}
+.ik-bingo-card__letters span:nth-child(even) { background: #14797f; }
+.ik-bingo-card__grid { margin-top: 4px; }
+.ik-bingo-card__cell {
+  position: relative;
+  aspect-ratio: 1;
+  min-width: 0;
+  padding: 0;
+  font: inherit;
+  font-size: clamp(20px, 5.5vw, 38px);
+  font-weight: bold;
+  color: var(--ik-ink);
+  background: #fffdf5;
+  border: 3px solid var(--ik-line);
+  cursor: pointer;
+}
+.ik-bingo-card__cell:hover { background: #ffeeb8; }
+.ik-bingo-card__cell:focus-visible { outline: 4px solid var(--ik-ink); outline-offset: 1px; z-index: 1; }
+.ik-bingo-card__cell::after {
+  content: "";
+  position: absolute;
+  inset: 12%;
+  border-radius: 50%;
+  background: radial-gradient(circle at 35% 30%, rgba(255, 255, 255, 0.5) 0 8%, transparent 9%), var(--ik-dab);
+  opacity: 0;
+  transform: scale(0.3);
+  mix-blend-mode: multiply;
+}
+.ik-bingo-card__cell[aria-pressed="true"]::after { opacity: 0.78; transform: scale(1); transition: transform 0.18s ease-out, opacity 0.12s; }
+.ik-bingo-card__cell--free { font-size: clamp(11px, 2.4vw, 17px); letter-spacing: 0.04em; background: #ffe08a; }
+.ik-bingo-card__cell--win { background: #ffd166; }
+.ik-bingo-card__cell--called { box-shadow: inset 0 0 0 3px #14797f; }
+.ik-bingo-card__banner {
+  position: absolute;
+  left: 50%;
+  top: 50%;
+  margin: 0;
+  padding: 6px 22px;
+  font-family: var(--ik-display);
+  font-size: clamp(40px, 11vw, 84px);
+  letter-spacing: 0.08em;
+  color: #fff6dc;
+  background: var(--ik-dab);
+  border: 5px solid var(--ik-ink);
+  box-shadow: 6px 6px 0 var(--ik-ink);
+  transform: translate(-50%, -50%) rotate(-6deg);
+  pointer-events: none;
+  animation: ik-bingo-card-bang 0.5s ease-out;
+}
+.ik-bingo-card__banner[hidden] { display: none; }
+.ik-bingo-card__caller {
+  padding: 14px;
+  color: var(--ik-panel-text);
+  background: var(--ik-panel);
+  border: 4px solid var(--ik-ink);
+  box-shadow: 6px 6px 0 rgba(0, 0, 0, 0.45);
+  text-align: center;
+}
+.ik-bingo-card__calllabel { margin: 0 0 8px; font-size: 12px; letter-spacing: 0.2em; font-weight: bold; }
+.ik-bingo-card__ball {
+  display: grid;
+  place-items: center;
+  width: 118px;
+  height: 118px;
+  margin: 0 auto 8px;
+  border-radius: 50%;
+  font-family: var(--ik-display);
+  font-size: 44px;
+  color: var(--ik-ink);
+  background: radial-gradient(circle at 35% 30%, #fff 0 14%, var(--ik-ball) 15% 55%, #cfc6ad 100%);
+  border: 4px solid var(--ik-head);
+  box-shadow: 0 6px 0 rgba(0, 0, 0, 0.4);
+}
+.ik-bingo-card__ball.is-rolling { animation: ik-bingo-card-bounce 0.4s ease-out; }
+.ik-bingo-card__recent { min-height: 2.8em; margin: 0 0 10px; font-size: 14px; line-height: 1.4; }
+.ik-bingo-card__btn {
+  display: block;
+  width: 100%;
+  margin-top: 8px;
+  padding: 10px 6px;
+  font: inherit;
+  font-weight: bold;
+  color: var(--ik-head-text);
+  background: var(--ik-head);
+  border: 3px solid var(--ik-ink);
+  box-shadow: 3px 3px 0 var(--ik-ink);
+  cursor: pointer;
+}
+.ik-bingo-card__btn--alt { color: var(--ik-ink); background: #f4d27a; }
+.ik-bingo-card__btn:active { transform: translate(2px, 2px); box-shadow: 1px 1px 0 var(--ik-ink); }
+.ik-bingo-card__btn:focus-visible { outline: 3px solid #fff; outline-offset: 2px; }
+.ik-bingo-card__tip { margin: 12px 0 0; font-size: 13px; line-height: 1.4; text-align: left; }
+
+@keyframes ik-bingo-card-bang { from { transform: translate(-50%, -50%) rotate(-6deg) scale(2.2); opacity: 0; } to { transform: translate(-50%, -50%) rotate(-6deg) scale(1); opacity: 1; } }
+@keyframes ik-bingo-card-bounce { 0% { transform: translateY(-40px) scale(0.8); } 60% { transform: translateY(6px); } 100% { transform: none; } }
+@media (prefers-reduced-motion: reduce) {
+  .ik-bingo-card__banner, .ik-bingo-card__ball.is-rolling { animation: none; }
+  .ik-bingo-card__cell[aria-pressed="true"]::after { transition: none; }
+}
+@media (max-width: 640px) {
+  .ik-bingo-card { grid-template-columns: 1fr; }
+  .ik-bingo-card__caller { display: grid; grid-template-columns: auto 1fr; gap: 6px 14px; align-items: center; text-align: left; }
+  .ik-bingo-card__calllabel, .ik-bingo-card__tip, .ik-bingo-card__btn { grid-column: 1 / -1; }
+  .ik-bingo-card__ball { grid-column: 1; grid-row: 2; margin: 0; width: 84px; height: 84px; font-size: 32px; }
+  .ik-bingo-card__recent { grid-column: 2; grid-row: 2; }
+}

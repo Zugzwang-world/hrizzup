@@ -1,0 +1,30 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Soundboard buttons - indie-kit</title>
+<link rel="stylesheet" href="style.css">
+</head>
+<body class="ik-demo">
+<main class="ik-demo__stage">
+<!-- ik:start -->
+<section class="ik-soundboard-buttons" aria-label="Blip soundboard">
+  <header class="ik-soundboard-buttons__head">
+    <h1 class="ik-soundboard-buttons__title">BLIP-O-MATIC 12</h1>
+    <p class="ik-soundboard-buttons__sub">press a pad or its key. all sounds cooked fresh in your browser.</p>
+  </header>
+  <div class="ik-soundboard-buttons__grid"></div>
+  <footer class="ik-soundboard-buttons__foot">
+    <p class="ik-soundboard-buttons__lcd" aria-live="polite">READY. HIT SOMETHING.</p>
+    <label class="ik-soundboard-buttons__vol">VOL
+      <input class="ik-soundboard-buttons__slider" type="range" min="0" max="100" value="55">
+    </label>
+    <button type="button" class="ik-soundboard-buttons__reset">PANIC</button>
+  </footer>
+</section>
+<!-- ik:end -->
+</main>
+<script src="script.js"></script>
+</body>
+</html>

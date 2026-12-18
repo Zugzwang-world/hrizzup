@@ -1,0 +1,29 @@
+{
+  "id": "interactions/cursor-pet-follower",
+  "name": "Cursor pet follower",
+  "category": "interactions",
+  "pattern": "cursor-pet-follower",
+  "summary": "A pixel-art pet named Gumdrop trots after the pointer in a fenced yard, eats dropped cookies and naps when idle.",
+  "tags": ["pet", "cursor", "follower", "pixel", "creature", "game"],
+  "aesthetics": ["pixel", "kawaii", "arcade"],
+  "provenance": "common-pattern",
+  "sources": [],
+  "tokens": {
+    "--ik-font": "text font",
+    "--ik-pixel": "size of one art pixel",
+    "--ik-grass-a": "lawn colour A",
+    "--ik-grass-b": "lawn colour B",
+    "--ik-fence": "fence wood",
+    "--ik-fence-dark": "fence shadow and sign",
+    "--ik-ink": "text and outline colour",
+    "--ik-outline": "pet outline",
+    "--ik-body": "pet body",
+    "--ik-cheek": "pet cheeks",
+    "--ik-eye": "pet eyes"
+  },
+  "slots": ["sign text", "caption text", "pet art (ASCII arrays in script.js)", "speed (data-ik-speed)", "nap delay (data-ik-sleep)"],
+  "js": true,
+  "motion": "js",
+  "a11y": "The yard is focusable: arrow keys move the pet and Enter drops a cookie; the score is a live region; with reduced motion the pet jumps to its spot without walking animation.",
+  "seen_on": []
+}

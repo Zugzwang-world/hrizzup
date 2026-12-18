@@ -1,0 +1,37 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Step sequencer toy - indie-kit</title>
+<link rel="stylesheet" href="style.css">
+</head>
+<body class="ik-demo">
+<main class="ik-demo__stage">
+<!-- ik:start -->
+<section class="ik-step-sequencer-toy" data-ik-steps="16" data-ik-tempo="108" aria-label="Step sequencer">
+  <header class="ik-step-sequencer-toy__top">
+    <div>
+      <h1 class="ik-step-sequencer-toy__name">TOAST-808 <small>pocket groovebox</small></h1>
+      <p class="ik-step-sequencer-toy__tag">tap squares. press play. make breakfast music.</p>
+    </div>
+    <p class="ik-step-sequencer-toy__bpm" aria-live="off"><span class="ik-step-sequencer-toy__bpm-num">108</span> BPM</p>
+  </header>
+  <div class="ik-step-sequencer-toy__board"></div>
+  <div class="ik-step-sequencer-toy__controls">
+    <button type="button" class="ik-step-sequencer-toy__play" aria-pressed="false">&#9654; PLAY</button>
+    <button type="button" class="ik-step-sequencer-toy__clear">CLEAR</button>
+    <button type="button" class="ik-step-sequencer-toy__demo">LOAD BEAT</button>
+    <label class="ik-step-sequencer-toy__field">TEMPO
+      <input class="ik-step-sequencer-toy__tempo" type="range" min="70" max="160" value="108">
+    </label>
+    <label class="ik-step-sequencer-toy__field">VOLUME
+      <input class="ik-step-sequencer-toy__volume" type="range" min="0" max="100" value="70">
+    </label>
+  </div>
+</section>
+<!-- ik:end -->
+</main>
+<script src="script.js"></script>
+</body>
+</html>

@@ -1,0 +1,31 @@
+{
+  "id": "forms/contact-form",
+  "name": "Contact form",
+  "category": "forms",
+  "pattern": "contact-form",
+  "summary": "A writing-paper contact form with an airmail border, a postage stamp, a character counter and a pretend send.",
+  "tags": ["contact", "form", "message", "letter", "email", "airmail"],
+  "aesthetics": ["stationery", "handmade", "cottagecore"],
+  "provenance": "common-pattern",
+  "sources": [],
+  "tokens": {
+    "--ik-paper": "paper colour",
+    "--ik-ink": "text and rule colour",
+    "--ik-line": "ruled line colour",
+    "--ik-airmail-red": "border stripe and stamp red",
+    "--ik-airmail-blue": "border stripe, title and stamp blue",
+    "--ik-field": "select background",
+    "--ik-accent": "send button colour",
+    "--ik-accent-text": "send button text",
+    "--ik-ok": "thank-you colour",
+    "--ik-error": "error colour",
+    "--ik-font": "body font",
+    "--ik-hand": "handwriting font for fields and title",
+    "--ik-size": "text size",
+    "--ik-speed": "thank-you fade time"
+  },
+  "slots": ["title and subtitle", "field labels, placeholders and topic options", "character limit (data-ik-max)", "thank-you text", "stamp text"],
+  "js": true,
+  "motion": "css",
+  "a11y": "Labelled fields, aria-invalid plus a role=status message that moves focus to the first problem, live character counter, thank-you panel focuses its button; reduced motion removes the fade."
+}

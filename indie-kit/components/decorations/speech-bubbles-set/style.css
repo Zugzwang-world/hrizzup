@@ -1,0 +1,236 @@
+/* Demo backdrop: a comic page with halftone dots. */
+.ik-demo { margin: 0; }
+.ik-demo__stage {
+  min-height: 100vh;
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(min(100%, 240px), 1fr));
+  gap: 34px 26px;
+  align-content: center;
+  padding: 36px 28px;
+  box-sizing: border-box;
+  background-color: #fff2c6;
+  background-image: radial-gradient(rgba(224, 90, 70, 0.28) 2px, transparent 2.5px);
+  background-size: 14px 14px;
+}
+
+/* Component: one item per bubble; modifiers pick the kind. */
+.ik-speech-bubbles-set {
+  --ik-ink: #20172b;
+  --ik-bubble: #ffffff;
+  --ik-shout: #ffe14a;
+  --ik-shout-text: #a3141d;
+  --ik-think: #f2f7ff;
+  --ik-narrator: #ffd24d;
+  --ik-retro-bg: #0f1d2e;
+  --ik-retro-text: #7dff9f;
+  --ik-font: "Comic Sans MS", "Comic Neue", "Chalkboard SE", cursive;
+  --ik-wiggle-time: 0.5s;
+  display: flex;
+  flex-direction: column;
+  align-items: flex-start;
+  font-family: var(--ik-font);
+  color: var(--ik-ink);
+}
+.ik-speech-bubbles-set__box {
+  position: relative;
+  box-sizing: border-box;
+  width: 100%;
+  min-height: 92px;
+  margin: 0 0 26px;
+  padding: 16px 18px;
+  display: grid;
+  align-items: center;
+  font-size: 15px;
+  line-height: 1.35;
+  background: var(--ik-bubble);
+  border: 3px solid var(--ik-ink);
+  border-radius: 22px;
+  box-shadow: 4px 4px 0 var(--ik-ink);
+}
+.ik-speech-bubbles-set__text { position: relative; z-index: 1; }
+.ik-speech-bubbles-set:hover .ik-speech-bubbles-set__box { animation: ik-speech-bubbles-set-wiggle var(--ik-wiggle-time) ease-in-out 1; }
+
+/* tails: a border triangle with a fill triangle on top */
+.ik-speech-bubbles-set--say .ik-speech-bubbles-set__box::before,
+.ik-speech-bubbles-set--say .ik-speech-bubbles-set__box::after,
+.ik-speech-bubbles-set--whisper .ik-speech-bubbles-set__box::before,
+.ik-speech-bubbles-set--whisper .ik-speech-bubbles-set__box::after {
+  content: "";
+  position: absolute;
+  left: 34px;
+  border-style: solid;
+  border-color: var(--ik-ink) transparent transparent;
+  border-width: 22px 4px 0 24px;
+  top: 100%;
+  margin-top: 0;
+}
+.ik-speech-bubbles-set--say .ik-speech-bubbles-set__box::after,
+.ik-speech-bubbles-set--whisper .ik-speech-bubbles-set__box::after {
+  left: 37px;
+  border-color: var(--ik-bubble) transparent transparent;
+  border-width: 17px 2px 0 18px;
+  margin-top: -3px;
+}
+.ik-speech-bubbles-set--say .ik-speech-bubbles-set__box::before { filter: drop-shadow(3px 3px 0 var(--ik-ink)); }
+
+/* thought: a cloud and three dwindling dots */
+.ik-speech-bubbles-set--think .ik-speech-bubbles-set__box {
+  background: var(--ik-think);
+  border-radius: 46% 54% 50% 50% / 60% 55% 45% 40%;
+  padding: 20px 26px;
+  text-align: center;
+  font-style: italic;
+}
+.ik-speech-bubbles-set--think .ik-speech-bubbles-set__box::before,
+.ik-speech-bubbles-set--think .ik-speech-bubbles-set__box::after {
+  content: "";
+  position: absolute;
+  border: 3px solid var(--ik-ink);
+  border-radius: 50%;
+  background: var(--ik-think);
+}
+.ik-speech-bubbles-set--think .ik-speech-bubbles-set__box::before { left: 34px; top: calc(100% + 4px); width: 14px; height: 14px; }
+.ik-speech-bubbles-set--think .ik-speech-bubbles-set__box::after { left: 26px; top: calc(100% + 20px); width: 8px; height: 8px; }
+
+/* shout: a spiky burst, built from two stacked clipped layers */
+.ik-speech-bubbles-set--shout .ik-speech-bubbles-set__box {
+  min-height: 130px;
+  border: 0;
+  border-radius: 0;
+  box-shadow: none;
+  background: var(--ik-ink);
+  clip-path: polygon(50% 0, 60% 14%, 78% 4%, 80% 22%, 97% 20%, 90% 38%, 100% 50%, 90% 62%, 97% 80%, 80% 78%, 78% 96%, 60% 86%, 50% 100%, 40% 86%, 22% 96%, 20% 78%, 3% 80%, 10% 62%, 0 50%, 10% 38%, 3% 20%, 20% 22%, 22% 4%, 40% 14%);
+  text-align: center;
+  filter: none;
+}
+.ik-speech-bubbles-set--shout .ik-speech-bubbles-set__box::before {
+  content: "";
+  position: absolute;
+  inset: 5px;
+  background: var(--ik-shout);
+  clip-path: polygon(50% 0, 60% 14%, 78% 4%, 80% 22%, 97% 20%, 90% 38%, 100% 50%, 90% 62%, 97% 80%, 80% 78%, 78% 96%, 60% 86%, 50% 100%, 40% 86%, 22% 96%, 20% 78%, 3% 80%, 10% 62%, 0 50%, 10% 38%, 3% 20%, 20% 22%, 22% 4%, 40% 14%);
+}
+.ik-speech-bubbles-set--shout .ik-speech-bubbles-set__text {
+  padding: 0 24px;
+  font-family: Impact, "Arial Narrow Bold", sans-serif;
+  font-size: 24px;
+  letter-spacing: 0.04em;
+  color: var(--ik-shout-text);
+  transform: rotate(-4deg);
+}
+
+/* whisper: dashed and shy */
+.ik-speech-bubbles-set--whisper .ik-speech-bubbles-set__box {
+  border-style: dashed;
+  box-shadow: none;
+  background: #fbfbfb;
+  font-size: 13px;
+  font-style: italic;
+  letter-spacing: 0.02em;
+}
+.ik-speech-bubbles-set--whisper .ik-speech-bubbles-set__box::before { border-top-color: #20172b; }
+.ik-speech-bubbles-set--whisper .ik-speech-bubbles-set__box::after { border-top-color: #fbfbfb; }
+
+/* retro: a blocky terminal chat box with a stepped tail */
+.ik-speech-bubbles-set--retro .ik-speech-bubbles-set__box {
+  background: var(--ik-retro-bg);
+  color: var(--ik-retro-text);
+  border: 0;
+  border-radius: 0;
+  font-family: "Courier New", Courier, monospace;
+  font-weight: bold;
+  box-shadow:
+    0 -4px 0 0 var(--ik-ink), 0 4px 0 0 var(--ik-ink), -4px 0 0 0 var(--ik-ink), 4px 0 0 0 var(--ik-ink),
+    8px 8px 0 0 rgba(0, 0, 0, 0.35);
+}
+.ik-speech-bubbles-set--retro .ik-speech-bubbles-set__box::after {
+  content: "";
+  position: absolute;
+  left: 24px;
+  top: calc(100% + 4px);
+  width: 8px;
+  height: 8px;
+  background: var(--ik-retro-bg);
+  box-shadow: 0 0 0 4px var(--ik-ink), 8px 8px 0 0 var(--ik-retro-bg), 8px 8px 0 4px var(--ik-ink);
+}
+.ik-speech-bubbles-set--retro .ik-speech-bubbles-set__text::after {
+  content: "";
+  display: inline-block;
+  width: 8px;
+  height: 14px;
+  margin-left: 4px;
+  vertical-align: -2px;
+  background: var(--ik-retro-text);
+  animation: ik-speech-bubbles-set-caret 1.2s steps(1) infinite;
+}
+
+/* narrator: a square caption box, no tail */
+.ik-speech-bubbles-set--narrator .ik-speech-bubbles-set__box {
+  background: var(--ik-narrator);
+  border-radius: 0;
+  font-size: 13px;
+  font-weight: bold;
+  text-transform: uppercase;
+  letter-spacing: 0.05em;
+  box-shadow: 5px 5px 0 var(--ik-ink);
+}
+
+/* tiny speakers */
+.ik-speech-bubbles-set__who {
+  position: relative;
+  width: 46px;
+  height: 46px;
+  margin-left: 18px;
+  border: 3px solid var(--ik-ink);
+  border-radius: 50%;
+  background:
+    radial-gradient(circle at 34% 40%, var(--ik-ink) 0 3px, transparent 3.5px),
+    radial-gradient(circle at 66% 40%, var(--ik-ink) 0 3px, transparent 3.5px),
+    radial-gradient(ellipse 22% 14% at 50% 68%, var(--ik-ink) 0 80%, transparent 85%),
+    var(--ik-who, #ff9ab0);
+}
+/* each named speaker gets its own expression: the mouth is drawn by ::after */
+.ik-speech-bubbles-set__who--bop,
+.ik-speech-bubbles-set__who--zig {
+  background:
+    radial-gradient(circle at 34% 40%, var(--ik-ink) 0 3px, transparent 3.5px),
+    radial-gradient(circle at 66% 40%, var(--ik-ink) 0 3px, transparent 3.5px),
+    var(--ik-who);
+}
+.ik-speech-bubbles-set__who--nib {
+  /* half-shut, thinking eyes */
+  background:
+    linear-gradient(var(--ik-ink), var(--ik-ink)) 27% 42% / 9px 3px no-repeat,
+    linear-gradient(var(--ik-ink), var(--ik-ink)) 73% 42% / 9px 3px no-repeat,
+    var(--ik-who);
+}
+.ik-speech-bubbles-set__who--bop::after,
+.ik-speech-bubbles-set__who--nib::after,
+.ik-speech-bubbles-set__who--zig::after {
+  content: "";
+  position: absolute;
+  left: 50%;
+  top: 56%;
+  box-sizing: border-box;
+  transform: translateX(-50%);
+}
+.ik-speech-bubbles-set__who--bop { --ik-who: #ff9ab0; }
+.ik-speech-bubbles-set__who--bop::after { width: 18px; height: 9px; border: 3px solid var(--ik-ink); border-top: 0; border-radius: 0 0 12px 12px; }
+.ik-speech-bubbles-set__who--nib { --ik-who: #8fd9ff; border-radius: 44% 44% 50% 50%; }
+.ik-speech-bubbles-set__who--nib::after { top: 62%; width: 10px; height: 3px; background: var(--ik-ink); transform: translateX(-30%) rotate(-12deg); }
+.ik-speech-bubbles-set__who--zig { --ik-who: #b5f08a; border-radius: 12px 50% 12px 50%; }
+.ik-speech-bubbles-set__who--zig::after { width: 22px; height: 11px; background: linear-gradient(var(--ik-ink) 0 55%, #ff6f7d 55%); border: 2px solid var(--ik-ink); border-radius: 2px 2px 12px 12px; }
+
+@keyframes ik-speech-bubbles-set-wiggle {
+  0%, 100% { transform: rotate(0); }
+  25% { transform: rotate(-1.5deg); }
+  75% { transform: rotate(1.5deg); }
+}
+@keyframes ik-speech-bubbles-set-caret {
+  0%, 49% { opacity: 1; }
+  50%, 100% { opacity: 0; }
+}
+@media (prefers-reduced-motion: reduce) {
+  .ik-speech-bubbles-set:hover .ik-speech-bubbles-set__box,
+  .ik-speech-bubbles-set--retro .ik-speech-bubbles-set__text::after { animation: none; }
+}

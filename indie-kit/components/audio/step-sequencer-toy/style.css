@@ -1,0 +1,95 @@
+/* Demo backdrop: a kitchen-table gingham cloth in butter and tomato. */
+.ik-demo { margin: 0; }
+.ik-demo__stage {
+  min-height: 100vh;
+  box-sizing: border-box;
+  display: grid;
+  place-items: center;
+  padding: 16px;
+  background-color: #fff3c4;
+  background-image:
+    linear-gradient(90deg, rgba(230, 90, 60, 0.35) 50%, transparent 50%),
+    linear-gradient(rgba(230, 90, 60, 0.35) 50%, transparent 50%);
+  background-size: 40px 40px;
+}
+
+/* Component */
+.ik-step-sequencer-toy {
+  --ik-font: "Trebuchet MS", sans-serif;
+  --ik-mono: "Courier New", Courier, monospace;
+  --ik-body: #f3e8cf;
+  --ik-body-dark: #b8a77f;
+  --ik-ink: #2a2118;
+  --ik-pad-off: #d9ccaa;
+  --ik-pad-on: #ff7a2f;
+  --ik-pad-edge: #5c4a2a;
+  --ik-head: #ffe168;
+  --ik-kick: #e6402b;
+  --ik-snare: #2a7fd1;
+  --ik-hat: #2fa35b;
+  --ik-bleep: #9b4fd1;
+  width: min(100%, 780px);
+  box-sizing: border-box;
+  padding: clamp(12px, 3vw, 24px);
+  font-family: var(--ik-font);
+  color: var(--ik-ink);
+  background: var(--ik-body);
+  border: 4px solid var(--ik-pad-edge);
+  border-radius: 14px;
+  box-shadow: inset 0 0 0 4px var(--ik-body-dark), 0 10px 0 var(--ik-pad-edge);
+}
+.ik-step-sequencer-toy__top { display: flex; flex-wrap: wrap; justify-content: space-between; align-items: center; gap: 10px; margin-bottom: 12px; }
+.ik-step-sequencer-toy__name { margin: 0; font: bold clamp(20px, 4.6vw, 30px) var(--ik-font); letter-spacing: 0.04em; }
+.ik-step-sequencer-toy__name small { font: 12px var(--ik-mono); letter-spacing: 0.1em; margin-left: 6px; }
+.ik-step-sequencer-toy__tag { margin: 4px 0 0; font-size: 13px; }
+.ik-step-sequencer-toy__bpm {
+  margin: 0; padding: 6px 12px;
+  font: bold 14px var(--ik-mono);
+  color: var(--ik-head); background: #1d1710;
+  border: 3px solid var(--ik-pad-edge); box-shadow: inset 2px 2px 0 #000;
+}
+.ik-step-sequencer-toy__bpm-num { font-size: 26px; }
+.ik-step-sequencer-toy__board { display: grid; gap: 8px; padding: 12px; background: var(--ik-body-dark); border: 3px solid var(--ik-pad-edge); border-radius: 8px; }
+.ik-step-sequencer-toy__row { display: grid; grid-template-columns: clamp(44px, 12vw, 76px) 1fr; gap: 8px; align-items: center; }
+.ik-step-sequencer-toy__label { font: bold clamp(10px, 2.4vw, 13px) var(--ik-mono); letter-spacing: 0.06em; color: var(--ik-ink); }
+.ik-step-sequencer-toy__steps { display: grid; grid-template-columns: repeat(16, minmax(0, 1fr)); gap: clamp(2px, 0.6vw, 5px); }
+.ik-step-sequencer-toy__step {
+  aspect-ratio: 1 / 1.35;
+  min-width: 0; padding: 0; cursor: pointer;
+  background: var(--ik-pad-off);
+  border: 2px solid var(--ik-pad-edge);
+  border-radius: 3px;
+  box-shadow: inset 0 3px 0 rgba(255, 255, 255, 0.5), 0 3px 0 var(--ik-pad-edge);
+}
+.ik-step-sequencer-toy__step:nth-child(4n + 1) { background: #cbbb92; }
+.ik-step-sequencer-toy__step[aria-pressed="true"] {
+  background: var(--tone, var(--ik-pad-on));
+  box-shadow: inset 0 3px 0 rgba(255, 255, 255, 0.5), 0 0 0 2px #fff8, 0 3px 0 var(--ik-pad-edge);
+}
+.ik-step-sequencer-toy__step--now { transform: translateY(2px); outline: 3px solid var(--ik-ink); outline-offset: 1px; }
+.ik-step-sequencer-toy__row[data-track="0"] { --tone: var(--ik-kick); }
+.ik-step-sequencer-toy__row[data-track="1"] { --tone: var(--ik-snare); }
+.ik-step-sequencer-toy__row[data-track="2"] { --tone: var(--ik-hat); }
+.ik-step-sequencer-toy__row[data-track="3"] { --tone: var(--ik-bleep); }
+.ik-step-sequencer-toy__controls { display: flex; flex-wrap: wrap; gap: 10px 14px; align-items: center; margin-top: 16px; }
+.ik-step-sequencer-toy__play,
+.ik-step-sequencer-toy__clear,
+.ik-step-sequencer-toy__demo {
+  font: bold 14px var(--ik-mono); letter-spacing: 0.08em;
+  padding: 10px 16px; cursor: pointer; color: var(--ik-ink);
+  background: var(--ik-head);
+  border: 3px solid var(--ik-pad-edge); border-radius: 6px;
+  box-shadow: 0 4px 0 var(--ik-pad-edge);
+}
+.ik-step-sequencer-toy__play[aria-pressed="true"] { background: var(--ik-kick); color: #fff; }
+.ik-step-sequencer-toy__clear, .ik-step-sequencer-toy__demo { background: var(--ik-pad-off); }
+.ik-step-sequencer-toy__play:active,
+.ik-step-sequencer-toy__clear:active,
+.ik-step-sequencer-toy__demo:active { transform: translateY(3px); box-shadow: 0 1px 0 var(--ik-pad-edge); }
+.ik-step-sequencer-toy__field { display: flex; flex-direction: column; gap: 2px; font: bold 11px var(--ik-mono); letter-spacing: 0.1em; }
+.ik-step-sequencer-toy__field input { width: 130px; max-width: 100%; accent-color: var(--ik-pad-on); }
+.ik-step-sequencer-toy button:focus-visible,
+.ik-step-sequencer-toy input:focus-visible { outline: 3px solid #1c4fd6; outline-offset: 2px; }
+@media (prefers-reduced-motion: reduce) {
+  .ik-step-sequencer-toy__step--now { transform: none; }
+}

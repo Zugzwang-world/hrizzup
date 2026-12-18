@@ -1,0 +1,37 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Boot screen intro - indie-kit</title>
+<link rel="stylesheet" href="style.css">
+</head>
+<body class="ik-demo">
+<main class="ik-demo__stage">
+<!-- ik:start -->
+<div class="ik-boot-screen-intro" data-ik-speed="1" data-ik-autoplay="true">
+  <div class="ik-boot-screen-intro__crt">
+    <div class="ik-boot-screen-intro__head" aria-hidden="true"><span>QuillBIOS v4.07</span><span>(c) 1998 Quill &amp; Daughters Micro Ltd.</span></div>
+    <pre class="ik-boot-screen-intro__text" aria-live="polite"></pre>
+    <p class="ik-boot-screen-intro__prompt" hidden>Press any key or click to continue<span class="ik-boot-screen-intro__caret" aria-hidden="true">_</span></p>
+    <div class="ik-boot-screen-intro__site" hidden>
+      <h1 class="ik-boot-screen-intro__site-title">Cobwebs &amp; Cassettes</h1>
+      <p class="ik-boot-screen-intro__site-line">A homepage about tape decks, thrift-store finds and the sound of rewinding.</p>
+      <nav class="ik-boot-screen-intro__menu" aria-label="Site">
+        <a href="#" class="ik-boot-screen-intro__link">1. Enter the tape library</a>
+        <a href="#" class="ik-boot-screen-intro__link">2. Read the repair diary</a>
+        <a href="#" class="ik-boot-screen-intro__link">3. Sign the guestbook</a>
+      </nav>
+    </div>
+    <div class="ik-boot-screen-intro__bar">
+      <span class="ik-boot-screen-intro__hint">Esc / Enter: skip</span>
+      <button type="button" class="ik-boot-screen-intro__btn" data-ik-act="skip">Skip</button>
+      <button type="button" class="ik-boot-screen-intro__btn" data-ik-act="replay">Reboot</button>
+    </div>
+  </div>
+</div>
+<!-- ik:end -->
+</main>
+<script src="script.js"></script>
+</body>
+</html>

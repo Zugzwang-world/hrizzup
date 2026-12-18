@@ -1,0 +1,28 @@
+{
+  "id": "toys/memory-match",
+  "name": "Memory match",
+  "category": "toys",
+  "pattern": "memory-match",
+  "summary": "A pinned paper card of face-down stickers; flip pairs in 3D to find every match, with move count and saved best.",
+  "tags": ["memory", "cards", "game", "match", "pairs", "flip"],
+  "aesthetics": ["kawaii", "stationery", "handmade"],
+  "provenance": "common-pattern",
+  "sources": [],
+  "tokens": {
+    "--ik-font": "font of text",
+    "--ik-paper": "card background",
+    "--ik-ink": "text and outline colour",
+    "--ik-back-a": "card back base colour",
+    "--ik-back-b": "card back dot colour",
+    "--ik-face": "card front colour",
+    "--ik-match": "matched card colour",
+    "--ik-accent": "title and button colour",
+    "--ik-flip": "flip duration",
+    "--ik-gap": "gap between cards"
+  },
+  "slots": ["title", "FACES list in script.js", "pair count (data-ik-pairs)"],
+  "js": true,
+  "motion": "css",
+  "a11y": "Cards are labelled buttons that reveal their name when flipped, status is a live region, and reduced motion removes the flip animation.",
+  "seen_on": []
+}

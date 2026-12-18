@@ -1,0 +1,47 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Site settings panel - indie-kit</title>
+<link rel="stylesheet" href="style.css">
+</head>
+<body class="ik-demo">
+<main class="ik-demo__stage">
+<!-- ik:start -->
+<section class="ik-site-settings-panel" data-ik-motion="on" data-ik-sound="off" data-ik-cursor="on" aria-labelledby="ik-ssp-title">
+  <header class="ik-site-settings-panel__head">
+    <h1 class="ik-site-settings-panel__title" id="ik-ssp-title">&gt; SITE_SETTINGS.EXE</h1>
+    <p class="ik-site-settings-panel__sub">make the website behave. it will pretend to listen.</p>
+  </header>
+  <div class="ik-site-settings-panel__body">
+    <ul class="ik-site-settings-panel__list">
+      <li class="ik-site-settings-panel__row">
+        <div class="ik-site-settings-panel__text"><span class="ik-site-settings-panel__name" id="ik-ssp-l1">Animations</span><span class="ik-site-settings-panel__desc">scrolling stars, wobbling logos, general twinkle</span></div>
+        <button type="button" class="ik-site-settings-panel__switch" role="switch" aria-checked="true" aria-labelledby="ik-ssp-l1" data-ik-key="motion"><span class="ik-site-settings-panel__knob"></span></button>
+      </li>
+      <li class="ik-site-settings-panel__row">
+        <div class="ik-site-settings-panel__text"><span class="ik-site-settings-panel__name" id="ik-ssp-l2">Sound effects</span><span class="ik-site-settings-panel__desc">little beeps. off until you say so</span></div>
+        <button type="button" class="ik-site-settings-panel__switch" role="switch" aria-checked="false" aria-labelledby="ik-ssp-l2" data-ik-key="sound"><span class="ik-site-settings-panel__knob"></span></button>
+      </li>
+      <li class="ik-site-settings-panel__row">
+        <div class="ik-site-settings-panel__text"><span class="ik-site-settings-panel__name" id="ik-ssp-l3">Cursor sparkles</span><span class="ik-site-settings-panel__desc">glitter behind the pointer, in the pad</span></div>
+        <button type="button" class="ik-site-settings-panel__switch" role="switch" aria-checked="true" aria-labelledby="ik-ssp-l3" data-ik-key="cursor"><span class="ik-site-settings-panel__knob"></span></button>
+      </li>
+    </ul>
+    <div class="ik-site-settings-panel__preview">
+      <p class="ik-site-settings-panel__cap">live preview</p>
+      <div class="ik-site-settings-panel__pad" tabindex="0" aria-label="Preview pad. Move a pointer over it, or press a key, to test the settings.">
+        <span class="ik-site-settings-panel__stars" aria-hidden="true"></span>
+        <span class="ik-site-settings-panel__logo">WELCOME, TRAVELLER</span>
+      </div>
+      <p class="ik-site-settings-panel__status" role="status" aria-live="polite">Settings load from this device.</p>
+      <button type="button" class="ik-site-settings-panel__reset">restore defaults</button>
+    </div>
+  </div>
+</section>
+<!-- ik:end -->
+</main>
+<script src="script.js"></script>
+</body>
+</html>

@@ -1,0 +1,29 @@
+{
+  "id": "media/sprite-animation-viewer",
+  "name": "Sprite animation viewer",
+  "category": "media",
+  "pattern": "sprite-animation-viewer",
+  "summary": "A pixel sprite lab playing a slime's sprite-sheet animations with CSS steps(), speed control and frame stepping.",
+  "tags": ["sprite", "pixel", "animation", "steps", "sheet", "game"],
+  "aesthetics": ["pixel", "arcade", "handmade"],
+  "provenance": "common-pattern",
+  "sources": [],
+  "tokens": {
+    "--ik-font": "font",
+    "--ik-panel": "panel colour",
+    "--ik-panel-light": "panel bevel colour",
+    "--ik-ink": "text colour",
+    "--ik-accent": "highlight colour",
+    "--ik-body": "sprite main colour",
+    "--ik-shade": "sprite shade colour",
+    "--ik-hi": "sprite highlight colour",
+    "--ik-eye": "sprite eye colour",
+    "--ik-zoom": "pixel enlargement",
+    "--ik-fps": "starting speed",
+    "--ik-width": "maximum width"
+  },
+  "slots": ["sprite sheets (SVG with data-anim and data-frames)", "animation radios", "title and file name", "data-ik-fps", "data-ik-zoom"],
+  "js": true,
+  "motion": "css",
+  "a11y": "Native radios, range and buttons; frame readout is polite; frame stepping works while paused; starts paused under reduced motion."
+}

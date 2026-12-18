@@ -1,0 +1,46 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Handwriting draw-on - indie-kit</title>
+<link rel="stylesheet" href="style.css">
+</head>
+<body class="ik-demo">
+<main class="ik-demo__stage">
+<!-- ik:start -->
+<figure class="ik-handwriting-draw" data-ik-gap="0.1">
+  <div class="ik-handwriting-draw__sheet">
+    <p class="ik-handwriting-draw__date">Tuesday, rainy, 4:10pm</p>
+    <svg class="ik-handwriting-draw__svg" viewBox="0 0 420 200" role="img" aria-label="hello! written by hand">
+      <title>hello!</title>
+      <g class="ik-handwriting-draw__ink" fill="none" stroke-linecap="round" stroke-linejoin="round">
+        <path class="ik-handwriting-draw__stroke" pathLength="1" d="M34 22 C32 60 30 110 28 142"/>
+        <path class="ik-handwriting-draw__stroke" pathLength="1" d="M28 104 C44 66 84 64 82 104 C81 124 80 138 92 142"/>
+        <path class="ik-handwriting-draw__stroke" pathLength="1" d="M106 108 C148 108 158 82 138 78 C114 74 102 104 106 126 C109 146 134 148 154 128"/>
+        <path class="ik-handwriting-draw__stroke" pathLength="1" d="M168 142 C164 100 176 46 192 26 C203 12 194 6 186 22 C176 44 174 100 186 138 C192 148 204 142 210 132"/>
+        <path class="ik-handwriting-draw__stroke" pathLength="1" d="M222 142 C218 100 230 46 246 26 C257 12 248 6 240 22 C230 44 228 100 240 138 C246 148 258 142 264 132"/>
+        <path class="ik-handwriting-draw__stroke" pathLength="1" d="M296 104 C284 76 252 88 260 122 C267 148 300 142 300 112 C300 92 294 90 296 104 C312 98 324 90 338 94"/>
+        <path class="ik-handwriting-draw__stroke" pathLength="1" d="M362 26 C360 62 358 92 357 118"/>
+        <path class="ik-handwriting-draw__stroke" pathLength="1" d="M356 140 C357 141 358 142 358 143"/>
+        <path class="ik-handwriting-draw__stroke ik-handwriting-draw__stroke--under" pathLength="1" d="M22 172 C110 158 210 186 318 164 C350 158 378 160 396 168"/>
+      </g>
+    </svg>
+    <p class="ik-handwriting-draw__note">&mdash; written live, one stroke at a time</p>
+  </div>
+  <figcaption class="ik-handwriting-draw__bar">
+    <button type="button" class="ik-handwriting-draw__replay">Write it again</button>
+    <label class="ik-handwriting-draw__label">Pen
+      <select class="ik-handwriting-draw__pen">
+        <option value="blue">blue gel</option>
+        <option value="red">red felt-tip</option>
+        <option value="green">green pencil</option>
+      </select>
+    </label>
+  </figcaption>
+</figure>
+<!-- ik:end -->
+</main>
+<script src="script.js"></script>
+</body>
+</html>

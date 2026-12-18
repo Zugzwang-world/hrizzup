@@ -1,0 +1,26 @@
+{
+  "id": "windows/rpg-dialogue-box",
+  "name": "RPG dialogue box",
+  "category": "windows",
+  "pattern": "rpg-dialogue-box",
+  "summary": "A 16-bit RPG text box with pixel portrait, name plate, typewriter text and a branching choice menu.",
+  "tags": ["dialogue", "rpg", "typewriter", "portrait", "game", "choices"],
+  "aesthetics": ["pixel", "arcade", "handmade"],
+  "provenance": "common-pattern",
+  "sources": [],
+  "tokens": {
+    "--ik-font": "text font",
+    "--ik-box-a": "panel gradient top",
+    "--ik-box-b": "panel gradient bottom",
+    "--ik-border": "panel and portrait border",
+    "--ik-ink": "text colour",
+    "--ik-name-bg": "name plate background",
+    "--ik-name-ink": "name plate text",
+    "--ik-cursor": "arrow and menu cursor",
+    "--ik-size": "text size"
+  },
+  "slots": ["script lines (li elements)", "speaker names", "choice menus (data-ik-options)", "typing speed (data-ik-speed)"],
+  "js": true,
+  "motion": "js",
+  "a11y": "Each line is announced whole through a hidden live region; arrow and choices are real buttons with focus rings; reduced motion shows lines at once and stops bobbing."
+}

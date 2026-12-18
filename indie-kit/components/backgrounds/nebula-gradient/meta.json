@@ -1,0 +1,27 @@
+{
+  "id": "backgrounds/nebula-gradient",
+  "name": "Layered space nebula",
+  "category": "backgrounds",
+  "pattern": "nebula-gradient",
+  "summary": "Four blurred colour clouds drifting between two star fields and a ringed planet, with gentle pointer parallax between the layers.",
+  "tags": ["nebula", "space", "stars", "parallax", "gradient", "css-only"],
+  "aesthetics": ["space", "dreamcore", "vaporwave"],
+  "provenance": "common-pattern",
+  "sources": [],
+  "tokens": {
+    "--ik-void": "deep space colour",
+    "--ik-violet": "first nebula cloud",
+    "--ik-teal": "second cloud",
+    "--ik-magenta": "third cloud",
+    "--ik-amber": "fourth cloud",
+    "--ik-star": "star colour",
+    "--ik-card": "card background",
+    "--ik-text": "card text",
+    "--ik-gold": "kicker, links and card trim",
+    "--ik-drift": "time for the clouds to drift one way"
+  },
+  "slots": ["kicker", "headline", "paragraph", "event list", "links"],
+  "js": true,
+  "motion": "css",
+  "a11y": "All sky layers are aria-hidden and ignore the pointer; parallax is skipped for touch and reduced motion; the card is light text on a dark panel and the twinkle is a slow fade."
+}

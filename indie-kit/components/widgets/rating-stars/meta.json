@@ -1,0 +1,28 @@
+{
+  "id": "widgets/rating-stars",
+  "name": "Star rating",
+  "category": "widgets",
+  "pattern": "rating-stars",
+  "summary": "A kawaii rating card with an average shown in partial stars, a vote histogram and a keyboard-friendly star input.",
+  "tags": ["rating", "stars", "vote", "review", "histogram", "input"],
+  "aesthetics": ["kawaii", "glossy", "handmade"],
+  "provenance": "common-pattern",
+  "sources": [],
+  "tokens": {
+    "--ik-font": "body font",
+    "--ik-display": "heading font",
+    "--ik-card": "card colour",
+    "--ik-ink": "text colour",
+    "--ik-star": "filled star colour",
+    "--ik-star-edge": "filled star outline",
+    "--ik-star-off": "empty star colour",
+    "--ik-accent": "frame and accent colour",
+    "--ik-bar": "histogram bar colour",
+    "--ik-size": "input star size"
+  },
+  "slots": ["kicker", "title", "feedback words and sample votes in script.js"],
+  "js": true,
+  "motion": "css",
+  "a11y": "Stars are a real radio group with labels, average has a text alternative, feedback is polite, reduced motion removes transitions.",
+  "seen_on": []
+}

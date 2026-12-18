@@ -1,0 +1,27 @@
+{
+  "id": "content/planner-weekly",
+  "name": "Weekly planner",
+  "category": "content",
+  "pattern": "planner-weekly",
+  "summary": "A spiral-bound week planner with seven day boxes, tick-off to-dos and a remembered state.",
+  "tags": ["planner", "todo", "week", "calendar", "checklist", "diary"],
+  "aesthetics": ["handmade", "stationery", "kawaii"],
+  "provenance": "common-pattern",
+  "sources": [],
+  "tokens": {
+    "--ik-paper": "paper colour",
+    "--ik-line": "ruled line colour",
+    "--ik-ink": "printed text colour",
+    "--ik-pen": "pen-blue task colour",
+    "--ik-accent": "dates, ticks and title",
+    "--ik-weekend": "weekend column tint",
+    "--ik-tape": "washi tape colour",
+    "--ik-font": "handwriting font",
+    "--ik-head-font": "heading font"
+  },
+  "slots": ["title", "goal note", "starter tasks per day"],
+  "js": true,
+  "motion": "none",
+  "a11y": "Real checkboxes with labels, labelled form, polite done-count; columns collapse on narrow screens.",
+  "seen_on": []
+}

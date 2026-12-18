@@ -1,0 +1,44 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Pen pal ad - indie-kit</title>
+<link rel="stylesheet" href="style.css">
+</head>
+<body class="ik-demo">
+<main class="ik-demo__stage">
+<!-- ik:start -->
+<article class="ik-pen-pal-ad" data-ik-theirs="ferns,puns,tea,maps,rain" aria-labelledby="ik-ppa-title">
+  <p class="ik-pen-pal-ad__kicker">&#9986; - - - - - classified &middot; friendship wanted - - - - -</p>
+  <h2 class="ik-pen-pal-ad__title" id="ik-ppa-title">PEN PAL WANTED</h2>
+  <p class="ik-pen-pal-ad__copy"><b>Juniper, 31,</b> north coast lighthouse keeper's assistant (the lighthouse is mostly a gift shop). Seeks letter-writing friend of any age over 18, any country, for long rambling notes, pressed ferns in the envelope and weather reports. Will reply within a fortnight. Spelling mistakes cherished.</p>
+  <div class="ik-pen-pal-ad__stamp" aria-hidden="true"><span>AIR</span><span>MAIL</span></div>
+  <fieldset class="ik-pen-pal-ad__interests">
+    <legend>Tick what you like, and see how we match:</legend>
+    <label class="ik-pen-pal-ad__chip"><input type="checkbox" value="ferns"><span>pressed ferns</span></label>
+    <label class="ik-pen-pal-ad__chip"><input type="checkbox" value="puns"><span>bad puns</span></label>
+    <label class="ik-pen-pal-ad__chip"><input type="checkbox" value="tea"><span>strong tea</span></label>
+    <label class="ik-pen-pal-ad__chip"><input type="checkbox" value="maps"><span>old maps</span></label>
+    <label class="ik-pen-pal-ad__chip"><input type="checkbox" value="rain"><span>rainy days</span></label>
+    <label class="ik-pen-pal-ad__chip"><input type="checkbox" value="synth"><span>synthesizers</span></label>
+    <label class="ik-pen-pal-ad__chip"><input type="checkbox" value="chess"><span>chess by post</span></label>
+    <label class="ik-pen-pal-ad__chip"><input type="checkbox" value="bread"><span>sourdough</span></label>
+  </fieldset>
+  <div class="ik-pen-pal-ad__match" aria-live="polite">
+    <div class="ik-pen-pal-ad__meter" aria-hidden="true"><span></span><span></span><span></span><span></span><span></span></div>
+    <p class="ik-pen-pal-ad__verdict">Tick a few boxes to see how well we'd get on.</p>
+  </div>
+  <button type="button" class="ik-pen-pal-ad__btn" aria-expanded="false">Write to Juniper</button>
+  <form class="ik-pen-pal-ad__form" hidden>
+    <label>Your name <input type="text" name="who" maxlength="24" required></label>
+    <label>First line of your first letter <input type="text" name="line" maxlength="90" required placeholder="Dear Juniper, ..."></label>
+    <button type="submit" class="ik-pen-pal-ad__btn">Seal it</button>
+  </form>
+  <p class="ik-pen-pal-ad__status" role="status"></p>
+</article>
+<!-- ik:end -->
+</main>
+<script src="script.js"></script>
+</body>
+</html>

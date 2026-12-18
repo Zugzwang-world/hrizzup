@@ -1,0 +1,33 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Sticky notepad - indie-kit</title>
+<link rel="stylesheet" href="style.css">
+</head>
+<body class="ik-demo">
+<main class="ik-demo__stage">
+<!-- ik:start -->
+<section class="ik-sticky-notepad ik-sticky-notepad--yellow" data-ik-colour="yellow" aria-label="Sticky notepad">
+  <span class="ik-sticky-notepad__pin" aria-hidden="true"></span>
+  <div class="ik-sticky-notepad__sheet" data-ik-sheet>
+    <label class="ik-sticky-notepad__label" for="ik-sticky-text">Note to self</label>
+    <textarea class="ik-sticky-notepad__text" id="ik-sticky-text" rows="8" maxlength="280" spellcheck="false" placeholder="Scribble something. It stays here when you come back." data-ik-text></textarea>
+    <p class="ik-sticky-notepad__meta"><span data-ik-count>0 / 280</span> <span class="ik-sticky-notepad__saved" data-ik-saved aria-live="polite"></span></p>
+  </div>
+  <div class="ik-sticky-notepad__tools">
+    <div class="ik-sticky-notepad__swatches" role="group" aria-label="Paper colour">
+      <button class="ik-sticky-notepad__swatch ik-sticky-notepad__swatch--yellow" type="button" data-ik-pick="yellow" aria-label="Yellow paper" aria-pressed="true"></button>
+      <button class="ik-sticky-notepad__swatch ik-sticky-notepad__swatch--pink" type="button" data-ik-pick="pink" aria-label="Pink paper" aria-pressed="false"></button>
+      <button class="ik-sticky-notepad__swatch ik-sticky-notepad__swatch--mint" type="button" data-ik-pick="mint" aria-label="Mint paper" aria-pressed="false"></button>
+      <button class="ik-sticky-notepad__swatch ik-sticky-notepad__swatch--sky" type="button" data-ik-pick="sky" aria-label="Sky paper" aria-pressed="false"></button>
+    </div>
+    <button class="ik-sticky-notepad__tear" type="button" data-ik-tear>Tear off &amp; start new</button>
+  </div>
+</section>
+<!-- ik:end -->
+</main>
+<script src="script.js"></script>
+</body>
+</html>

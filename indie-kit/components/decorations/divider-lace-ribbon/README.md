@@ -5,7 +5,7 @@ Five soft stationery dividers - scalloped lace, eyelet, satin bow, picot trim an
 Section breaks that look like trim sewn onto a letter. Lace patterns are SVG masks repeated across the width; the bow is a satin ribbon with a bow drawn in the middle. Choose one with a modifier class.
 
 ## Seen on
-Common indie-web pattern.
+Common indie-web pattern; no single source.
 
 ## Anatomy
 - `.ik-divider-lace-ribbon` - the separator `div`; holds the tokens

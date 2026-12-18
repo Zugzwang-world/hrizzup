@@ -1,0 +1,28 @@
+{
+  "id": "navigation/section-signposts",
+  "name": "Section signposts",
+  "category": "navigation",
+  "pattern": "section-signposts",
+  "summary": "A wooden signpost on a hill: each section is an arrow-shaped board pointing left or right, with distances and a green you-are-here board.",
+  "tags": ["signpost", "arrows", "menu", "wood", "sections", "nature"],
+  "aesthetics": ["handmade", "nature", "cottagecore"],
+  "provenance": "common-pattern",
+  "sources": [],
+  "tokens": {
+    "--ik-wood": "board wood colour",
+    "--ik-wood-dark": "board shade and crest outline",
+    "--ik-wood-light": "board highlight",
+    "--ik-paint": "painted lettering and crest colour",
+    "--ik-ink": "small text colour",
+    "--ik-current": "current section board colour",
+    "--ik-post": "post colour",
+    "--ik-ground": "grass hill colour",
+    "--ik-font": "small text font",
+    "--ik-font-sign": "painted sign lettering font",
+    "--ik-swing": "board straighten speed"
+  },
+  "slots": ["site crest and subtitle", "section names", "distance lines", "starting current section"],
+  "js": true,
+  "motion": "css",
+  "a11y": "A labelled nav with a list of real links; the current board has aria-current and a star; the flag text is announced politely; reduced motion removes the swing."
+}

@@ -1,0 +1,30 @@
+{
+  "id": "audio/soundboard-buttons",
+  "name": "Soundboard buttons",
+  "category": "audio",
+  "pattern": "soundboard-buttons",
+  "summary": "A grid of chunky arcade pads that each play a different synthesized blip, with keyboard shortcuts, volume and a panic reset.",
+  "tags": ["soundboard", "buttons", "blips", "sfx", "arcade", "keyboard"],
+  "aesthetics": ["arcade", "pixel", "maximalist"],
+  "provenance": "common-pattern",
+  "sources": [],
+  "tokens": {
+    "--ik-font": "label type",
+    "--ik-mono": "readout type",
+    "--ik-panel": "console colour",
+    "--ik-panel-edge": "dark outline",
+    "--ik-panel-light": "console highlight edge",
+    "--ik-pad-a": "pad colour one",
+    "--ik-pad-b": "pad colour two",
+    "--ik-pad-c": "pad colour three",
+    "--ik-pad-d": "pad colour four",
+    "--ik-ink": "text colour",
+    "--ik-lcd-bg": "readout background",
+    "--ik-lcd-ink": "readout text"
+  },
+  "slots": ["title and subtitle", "the sound list in script.js (key, glyph, name, recipe)"],
+  "js": true,
+  "motion": "none",
+  "a11y": "Every pad is a real button labelled with its name and key; the readout is a polite live region; the press effect is instant and not animated.",
+  "seen_on": []
+}

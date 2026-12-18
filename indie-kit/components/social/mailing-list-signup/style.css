@@ -1,0 +1,153 @@
+/* Demo backdrop: brown kraft paper with fibres. */
+.ik-demo { margin: 0; }
+.ik-demo__stage {
+  min-height: 100vh;
+  display: grid;
+  place-items: center;
+  padding: 16px;
+  box-sizing: border-box;
+  background-color: #c9a272;
+  background-image:
+    repeating-linear-gradient(20deg, rgba(120, 80, 30, 0.12) 0 1px, transparent 1px 7px),
+    repeating-linear-gradient(-35deg, rgba(255, 240, 210, 0.12) 0 1px, transparent 1px 9px);
+}
+
+.ik-mailing-list-signup {
+  --ik-font: "Courier New", Courier, monospace;
+  --ik-head-font: Georgia, "Times New Roman", serif;
+  --ik-card: #fbf3df;
+  --ik-ink: #2a2118;
+  --ik-muted: #5d4c38;
+  --ik-stamp: #2f6f9a;
+  --ik-stamp-red: #b3261e;
+  --ik-edge: #b0392a;
+  --ik-edge-alt: #2f6f9a;
+  --ik-thump-time: 0.45s;
+  position: relative;
+  display: grid;
+  grid-template-columns: 1fr 1fr;
+  gap: 22px;
+  width: min(100%, 680px);
+  box-sizing: border-box;
+  padding: 28px 24px 22px;
+  font-family: var(--ik-font);
+  color: var(--ik-ink);
+  background: var(--ik-card);
+  border: 10px solid transparent;
+  border-image: repeating-linear-gradient(135deg, var(--ik-edge) 0 14px, var(--ik-card) 14px 22px, var(--ik-edge-alt) 22px 36px, var(--ik-card) 36px 44px) 10;
+  box-shadow: 5px 7px 0 rgba(60, 35, 10, 0.4);
+  transform: rotate(-0.6deg);
+}
+.ik-mailing-list-signup__stamp {
+  position: absolute;
+  top: 8px;
+  right: 10px;
+  width: 64px;
+  height: 76px;
+  display: grid;
+  place-items: center;
+  text-align: center;
+  font: bold 11px var(--ik-font);
+  line-height: 1.3;
+  color: #fff;
+  background: var(--ik-stamp);
+  border: 4px double #fff;
+  outline: 3px dotted var(--ik-card);
+  box-shadow: 0 0 0 5px var(--ik-stamp);
+  z-index: 1;
+}
+.ik-mailing-list-signup__stamp span { font-size: 12px; }
+.ik-mailing-list-signup__postmark {
+  position: absolute;
+  top: 10px;
+  right: 82px;
+  width: 70px;
+  height: 70px;
+  display: grid;
+  place-items: center;
+  text-align: center;
+  font: bold 10px var(--ik-font);
+  line-height: 1.1;
+  letter-spacing: 0.1em;
+  color: var(--ik-stamp-red);
+  border: 3px solid var(--ik-stamp-red);
+  border-radius: 50%;
+  opacity: 0.8;
+  transform: rotate(-14deg);
+}
+.ik-mailing-list-signup__left { align-self: center; padding-top: 6px; }
+.ik-mailing-list-signup__title { margin: 0; font: italic bold clamp(26px, 6vw, 36px) var(--ik-head-font); line-height: 1.05; }
+.ik-mailing-list-signup__pitch { margin: 10px 0; font-size: 14px; line-height: 1.5; }
+.ik-mailing-list-signup__count { margin: 0; font-size: 13px; font-weight: bold; color: var(--ik-stamp); }
+.ik-mailing-list-signup__form { border-left: 2px solid var(--ik-ink); padding: 56px 0 0 20px; }
+.ik-mailing-list-signup__label { display: block; font-size: 13px; font-weight: bold; }
+.ik-mailing-list-signup__input {
+  display: block;
+  width: 100%;
+  box-sizing: border-box;
+  margin: 4px 0 10px;
+  padding: 6px 2px;
+  font: 15px var(--ik-font);
+  color: var(--ik-ink);
+  background: transparent;
+  border: 0;
+  border-bottom: 2px dashed var(--ik-ink);
+}
+.ik-mailing-list-signup__input.is-bad { border-bottom-color: var(--ik-stamp-red); background: rgba(179, 38, 30, 0.08); }
+.ik-mailing-list-signup__set { margin: 0 0 10px; padding: 0; border: 0; min-width: 0; }
+.ik-mailing-list-signup__legend { padding: 0; font-size: 13px; font-weight: bold; }
+.ik-mailing-list-signup__choice { display: block; font-size: 13px; padding: 2px 0; }
+.ik-mailing-list-signup__send,
+.ik-mailing-list-signup__undo {
+  font: bold 14px var(--ik-font);
+  color: #fff;
+  background: var(--ik-stamp-red);
+  padding: 8px 14px;
+  border: 2px solid var(--ik-ink);
+  box-shadow: 3px 3px 0 var(--ik-ink);
+  cursor: pointer;
+}
+.ik-mailing-list-signup__send:active { transform: translate(2px, 2px); box-shadow: 1px 1px 0 var(--ik-ink); }
+.ik-mailing-list-signup__input:focus-visible,
+.ik-mailing-list-signup__send:focus-visible,
+.ik-mailing-list-signup__undo:focus-visible,
+.ik-mailing-list-signup__choice input:focus-visible { outline: 3px solid var(--ik-stamp); outline-offset: 2px; }
+.ik-mailing-list-signup__msg { margin: 8px 0 0; min-height: 1.3em; font-size: 13px; font-weight: bold; color: var(--ik-stamp-red); }
+.ik-mailing-list-signup__done {
+  grid-column: 2;
+  grid-row: 1;
+  align-self: center;
+  text-align: center;
+  padding-top: 40px;
+}
+.ik-mailing-list-signup__done[hidden] { display: none; }
+.ik-mailing-list-signup.is-done .ik-mailing-list-signup__form { display: none; }
+.ik-mailing-list-signup__seal {
+  display: inline-block;
+  margin: 0 0 8px;
+  padding: 6px 14px;
+  font: bold 24px var(--ik-font);
+  line-height: 1.1;
+  letter-spacing: 0.1em;
+  color: var(--ik-stamp-red);
+  border: 4px solid var(--ik-stamp-red);
+  transform: rotate(-8deg);
+  animation: ik-mailing-list-signup-thump var(--ik-thump-time) ease-in;
+}
+@keyframes ik-mailing-list-signup-thump {
+  0% { transform: rotate(-8deg) scale(2.2); opacity: 0; }
+  70% { transform: rotate(-8deg) scale(0.92); opacity: 1; }
+  100% { transform: rotate(-8deg) scale(1); }
+}
+.ik-mailing-list-signup__thanks { margin: 0 0 12px; font-size: 14px; line-height: 1.45; }
+.ik-mailing-list-signup__undo { background: var(--ik-card); color: var(--ik-ink); font-size: 12px; padding: 5px 10px; }
+@media (max-width: 560px) {
+  .ik-mailing-list-signup { grid-template-columns: 1fr; padding-top: 24px; }
+  .ik-mailing-list-signup__left { padding-right: 80px; }
+  .ik-mailing-list-signup__postmark { display: none; }
+  .ik-mailing-list-signup__form { border-left: 0; border-top: 2px solid var(--ik-ink); padding: 14px 0 0; }
+  .ik-mailing-list-signup__done { grid-column: 1; grid-row: auto; padding-top: 10px; }
+}
+@media (prefers-reduced-motion: reduce) {
+  .ik-mailing-list-signup__seal { animation: none; }
+}

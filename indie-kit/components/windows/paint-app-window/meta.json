@@ -1,0 +1,28 @@
+{
+  "id": "windows/paint-app-window",
+  "name": "Paint program window",
+  "category": "windows",
+  "pattern": "paint-app-window",
+  "summary": "A tiny working paint program in a bevelled window: pencil, brush, spray, fill, stamp, eraser, palette, undo and clear.",
+  "tags": ["paint", "canvas", "drawing", "toolbox", "palette", "window", "toy"],
+  "aesthetics": ["os-retro", "90s", "handmade"],
+  "provenance": "common-pattern",
+  "sources": [],
+  "tokens": {
+    "--ik-font": "interface font",
+    "--ik-face": "window face",
+    "--ik-light": "bevel highlight",
+    "--ik-dark": "bevel shadow",
+    "--ik-title-a": "title bar gradient start",
+    "--ik-title-b": "title bar gradient end",
+    "--ik-title-text": "title bar text",
+    "--ik-sheet-bg": "canvas paper colour",
+    "--ik-select": "selected tool colour",
+    "--ik-ink": "interface text colour"
+  },
+  "slots": ["title text", "palette colours (COLOURS in script.js)", "canvas size (width and height attributes)"],
+  "js": true,
+  "motion": "none",
+  "a11y": "Tools and colours are buttons with pressed state; the canvas is focusable and can be drawn on with arrow keys, Space and Shift; the status line is a live region.",
+  "seen_on": []
+}

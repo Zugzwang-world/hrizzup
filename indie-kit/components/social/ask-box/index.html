@@ -1,0 +1,41 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Anonymous question box - indie-kit</title>
+<link rel="stylesheet" href="style.css">
+</head>
+<body class="ik-demo">
+<main class="ik-demo__stage">
+<!-- ik:start -->
+<section class="ik-ask-box" data-ik-max="140" aria-labelledby="ik-ab-title">
+  <div class="ik-ask-box__slot" aria-hidden="true"><span class="ik-ask-box__slip"></span></div>
+  <h2 class="ik-ask-box__title" id="ik-ab-title">Ask me anything!</h2>
+  <p class="ik-ask-box__sub">No name, no worries. I answer the good ones on Sundays (the silly ones too).</p>
+  <form class="ik-ask-box__form">
+    <label class="ik-ask-box__label" for="ik-ab-q">Your question</label>
+    <textarea class="ik-ask-box__field" id="ik-ab-q" rows="3" maxlength="140" placeholder="e.g. what is the best biscuit?"></textarea>
+    <div class="ik-ask-box__foot">
+      <span class="ik-ask-box__count" aria-live="off">140 left</span>
+      <button type="submit" class="ik-ask-box__send">Post it in the box</button>
+    </div>
+    <p class="ik-ask-box__note" role="status"></p>
+  </form>
+  <h3 class="ik-ask-box__sub-title">Answered lately</h3>
+  <ul class="ik-ask-box__answers">
+    <li class="ik-ask-box__qa">
+      <p class="ik-ask-box__q">Do you really handwrite every page first?</p>
+      <p class="ik-ask-box__a">Yes! Graph paper, green pencil. The pencil is named Gerald.</p>
+    </li>
+    <li class="ik-ask-box__qa">
+      <p class="ik-ask-box__q">What got you into making websites?</p>
+      <p class="ik-ask-box__a">A school computer lab, a rainy Friday, and one very blinking title.</p>
+    </li>
+  </ul>
+</section>
+<!-- ik:end -->
+</main>
+<script src="script.js"></script>
+</body>
+</html>

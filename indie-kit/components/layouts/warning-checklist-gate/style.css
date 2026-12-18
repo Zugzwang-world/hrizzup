@@ -1,0 +1,65 @@
+.ik-demo { margin: 0; }
+.ik-demo__stage { min-height: 100vh; box-sizing: border-box; background: #000; }
+
+.ik-warning-checklist-gate {
+  --ik-font: "Times New Roman", Times, serif;
+  --ik-display: Impact, "Arial Narrow Bold", sans-serif;
+  --ik-bg: #0a0708;
+  --ik-paper: #15100f;
+  --ik-text: #e8dcd0;
+  --ik-blood: #d4202f;
+  --ik-bone: #f3e9d8;
+  --ik-line: #5a2a2e;
+  --ik-ok: #6fcf7a;
+  font-family: var(--ik-font);
+  color: var(--ik-text);
+  background-color: var(--ik-bg);
+  background-image: repeating-linear-gradient(45deg, rgba(212, 32, 47, 0.07) 0 2px, transparent 2px 14px);
+  min-height: 100vh;
+  box-sizing: border-box;
+  display: grid;
+  place-items: center;
+  padding: 18px;
+}
+.ik-warning-checklist-gate *, .ik-warning-checklist-gate *::before, .ik-warning-checklist-gate *::after { box-sizing: border-box; }
+.ik-warning-checklist-gate__card {
+  width: min(100%, 640px);
+  background: var(--ik-paper);
+  border: 3px solid var(--ik-bone);
+  outline: 1px solid var(--ik-blood);
+  outline-offset: 5px;
+  padding: clamp(10px, 2vw, 16px) clamp(12px, 3vw, 22px);
+  text-align: center;
+}
+.ik-warning-checklist-gate__small { margin: 0; letter-spacing: 0.25em; font-size: 0.8rem; text-transform: uppercase; color: var(--ik-blood); }
+.ik-warning-checklist-gate__title { margin: 2px 0 6px; font-family: var(--ik-display); font-weight: normal; font-size: clamp(2.2rem, 8vw, 3.2rem); line-height: 1; letter-spacing: 0.04em; text-transform: uppercase; color: var(--ik-bone); text-shadow: 3px 3px 0 var(--ik-blood); }
+.ik-warning-checklist-gate__intro { margin: 0 auto 10px; max-width: 56ch; line-height: 1.3; font-size: 0.95rem; font-style: italic; }
+.ik-warning-checklist-gate__warnings { list-style: none; margin: 0 0 10px; padding: 0; display: grid; gap: 6px; text-align: left; }
+.ik-warning-checklist-gate__warn label { display: grid; grid-template-columns: 26px 1fr; column-gap: 10px; padding: 5px 10px; border: 2px solid var(--ik-line); cursor: pointer; background: #1c1413; }
+.ik-warning-checklist-gate__warn label:hover { border-color: var(--ik-blood); }
+.ik-warning-checklist-gate__box { grid-row: 1 / 3; width: 22px; height: 22px; margin: 2px 0 0; accent-color: var(--ik-blood); }
+.ik-warning-checklist-gate__box:focus-visible { outline: 3px solid var(--ik-bone); outline-offset: 2px; }
+.ik-warning-checklist-gate__w-head { font-family: var(--ik-display); letter-spacing: 0.1em; font-size: 1.2rem; font-weight: bold; color: var(--ik-blood); }
+.ik-warning-checklist-gate__w-body { font-size: 0.95rem; line-height: 1.3; }
+.ik-warning-checklist-gate__box:checked ~ .ik-warning-checklist-gate__w-head { color: var(--ik-ok); text-decoration: line-through; }
+.ik-warning-checklist-gate__status { margin: 0 0 8px; font-size: 0.9rem; letter-spacing: 0.08em; }
+.ik-warning-checklist-gate__enter {
+  display: inline-block;
+  padding: 8px 22px;
+  font-family: var(--ik-display);
+  font-size: 1.2rem;
+  letter-spacing: 0.12em;
+  text-decoration: none;
+  color: #fff;
+  background: var(--ik-blood);
+  border: 3px outset #ff6b78;
+  transition: transform 0.15s;
+}
+.ik-warning-checklist-gate__enter[aria-disabled="true"] { background: #3a2a2c; color: #b9a9a0; border: 3px inset #4d3a3c; cursor: not-allowed; }
+.ik-warning-checklist-gate__enter:not([aria-disabled="true"]):hover { transform: translateY(-2px); }
+.ik-warning-checklist-gate__enter:focus-visible { outline: 3px solid var(--ik-bone); outline-offset: 3px; }
+.ik-warning-checklist-gate__best { margin: 8px 0 0; font-size: 0.8rem; color: #b9a9a0; }
+
+@media (prefers-reduced-motion: reduce) {
+  .ik-warning-checklist-gate__enter { transition: none; }
+}

@@ -1,0 +1,30 @@
+{
+  "id": "windows/file-explorer",
+  "name": "File explorer window",
+  "category": "windows",
+  "pattern": "file-explorer",
+  "summary": "A folders-and-files window with a folder tree, address bar, back and up buttons, and switchable icon and list views.",
+  "tags": ["explorer", "folders", "files", "tree", "list-view", "window"],
+  "aesthetics": ["os-retro", "2000s", "handmade"],
+  "provenance": "common-pattern",
+  "sources": [],
+  "tokens": {
+    "--ik-font": "interface font",
+    "--ik-face": "window face",
+    "--ik-light": "bevel highlight",
+    "--ik-dark": "bevel shadow",
+    "--ik-title-a": "title bar gradient start",
+    "--ik-title-b": "title bar gradient end",
+    "--ik-title-text": "title bar text",
+    "--ik-pane": "file pane background",
+    "--ik-select": "selection colour",
+    "--ik-select-text": "selected text colour",
+    "--ik-folder": "folder icon colour",
+    "--ik-folder-dark": "folder icon outline"
+  },
+  "slots": ["folder tree (TREE object in script.js)", "starting view (data-ik-view)", "title text"],
+  "js": true,
+  "motion": "none",
+  "a11y": "Folders and files are real buttons in a listbox, Enter opens a folder, view buttons use aria-pressed, status line is a live region, focus rings are visible.",
+  "seen_on": []
+}

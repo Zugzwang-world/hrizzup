@@ -1,0 +1,1 @@
+audio/player-mini-bar\naudio/player-playlist\naudio/player-radio-tuner\naudio/player-skinned-compact\naudio/player-vinyl-turntable\naudio/pod-playlist-thumbs\naudio/recent-tracks-list\naudio/skin-swap-deck\naudio/soundboard-buttons\naudio/step-sequencer-toy\naudio/visualizer-bars-canvas\naudio/visualizer-oscilloscope\naudio/volume-knob-rotary\n

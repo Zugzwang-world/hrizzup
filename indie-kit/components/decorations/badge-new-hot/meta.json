@@ -1,0 +1,26 @@
+{
+  "id": "decorations/badge-new-hot",
+  "name": "NEW / HOT / UPDATED badges",
+  "category": "decorations",
+  "pattern": "badge-new-hot",
+  "summary": "Starburst stickers shouting NEW, HOT, UPDATED, COOL and FREE that wobble beside links and vanish once visited.",
+  "tags": ["badge", "new", "hot", "updated", "starburst", "sticker"],
+  "aesthetics": ["web1", "90s", "maximalist"],
+  "provenance": "common-pattern",
+  "sources": [],
+  "tokens": {
+    "--ik-font": "sticker lettering",
+    "--ik-size": "sticker size",
+    "--ik-shape": "clip-path polygon of the burst",
+    "--ik-face": "sticker colour",
+    "--ik-rim": "outer outline colour",
+    "--ik-ink": "text colour",
+    "--ik-tilt": "resting angle",
+    "--ik-speed": "wobble time"
+  },
+  "slots": ["sticker word", "variant modifier", "size modifier (--sm)"],
+  "js": true,
+  "motion": "css",
+  "a11y": "The sticker word is real text beside a real link; stickers are decorative-sized, not the only cue; reduced motion stops the wobble.",
+  "seen_on": []
+}

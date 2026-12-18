@@ -1,0 +1,30 @@
+{
+  "id": "widgets/my-local-time",
+  "name": "My local time",
+  "category": "widgets",
+  "pattern": "my-local-time",
+  "summary": "The owner's time in their own zone with a moving sun-and-moon sky, an hour-aware greeting, the gap to the visitor's clock and an hour slider.",
+  "tags": ["clock", "timezone", "local time", "greeting", "sky", "status"],
+  "aesthetics": ["dreamcore", "vaporwave", "handmade"],
+  "provenance": "common-pattern",
+  "sources": [],
+  "tokens": {
+    "--ik-day-a": "day sky top",
+    "--ik-day-b": "day sky bottom",
+    "--ik-dusk-a": "dusk sky top",
+    "--ik-dusk-b": "dusk sky bottom",
+    "--ik-night-a": "night sky top",
+    "--ik-night-b": "night sky bottom",
+    "--ik-text": "text colour",
+    "--ik-card": "readout panel colour",
+    "--ik-accent": "highlight colour",
+    "--ik-font": "text font",
+    "--ik-clock-font": "clock font",
+    "--ik-fade": "sky fade time"
+  },
+  "slots": ["time zone (data-ik-zone)", "city (data-ik-city)", "name (data-ik-name)", "greeting lines"],
+  "js": true,
+  "motion": "js",
+  "a11y": "Uses a time element, polite status greeting, labelled slider, decorative sky hidden from assistive tech; reduced motion removes fades and slows updates.",
+  "seen_on": []
+}

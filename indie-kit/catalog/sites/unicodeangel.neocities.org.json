@@ -1,14 +1,86 @@
 {
-  "site": "unicodeangel.neocities.org",
-  "url": "https://unicodeangel.neocities.org",
-  "title": "",
-  "fetched": [],
-  "summary": "Not read: the shared WebFetch budget (100 per hour) was exhausted before this site could be fetched.",
-  "aesthetics": [],
-  "palette": [],
-  "fonts": [],
-  "layout": "",
-  "elements": [],
-  "third_party": [],
-  "notable": ""
+ "site": "unicodeangel.neocities.org",
+ "url": "https://unicodeangel.neocities.org",
+ "title": "Unicode Angel",
+ "fetched": [
+  "https://unicodeangel.neocities.org/"
+ ],
+ "summary": "A panel-heavy site styled like old OS loader dialogs with mood widget, button codes and stats.",
+ "aesthetics": [
+  "y2k",
+  "loader"
+ ],
+ "palette": [],
+ "fonts": [],
+ "layout": "Loader image and title above a vertical nav table; stacked panels each ending in an X button; main column.",
+ "elements": [
+  {
+   "pattern": "window-win9x",
+   "category": "windows",
+   "where": "https://unicodeangel.neocities.org/",
+   "desc": "Panels MOOD, BUTTON, UPDATES, GALLERY, STATS with X-button headers like closable windows.",
+   "standout": true
+  },
+  {
+   "pattern": "loading-install-dialog",
+   "category": "windows",
+   "where": "https://unicodeangel.neocities.org/",
+   "desc": "Loader spinner image at top and dotted loader GIF as divider.",
+   "standout": true
+  },
+  {
+   "pattern": "status-mood-widget",
+   "category": "social",
+   "where": "https://unicodeangel.neocities.org/",
+   "desc": "MOOD panel with an imood widget.",
+   "standout": false
+  },
+  {
+   "pattern": "link-back-button-code",
+   "category": "social",
+   "where": "https://unicodeangel.neocities.org/",
+   "desc": "Button panel with copyable hotlink snippets.",
+   "standout": false
+  },
+  {
+   "pattern": "hit-counter-led",
+   "category": "social",
+   "where": "https://unicodeangel.neocities.org/",
+   "desc": "STATS panel with counter and 'digital ID number' label.",
+   "standout": false
+  },
+  {
+   "pattern": "site-age-counter",
+   "category": "widgets",
+   "where": "https://unicodeangel.neocities.org/",
+   "desc": "Created on and last updated timecode table.",
+   "standout": false
+  },
+  {
+   "pattern": "site-settings-panel",
+   "category": "widgets",
+   "where": "https://unicodeangel.neocities.org/",
+   "desc": "'TURN OFF' toggle for moving background.",
+   "standout": false
+  },
+  {
+   "pattern": "navbar-folder-tabs",
+   "category": "navigation",
+   "where": "https://unicodeangel.neocities.org/",
+   "desc": "Vertical nav table: HOME, INFO, BLOG, LINKS, CACHE.",
+   "standout": false
+  },
+  {
+   "pattern": "gallery-page",
+   "category": "layouts",
+   "where": "https://unicodeangel.neocities.org/",
+   "desc": "Fan art gallery link panel.",
+   "standout": false
+  }
+ ],
+ "third_party": [
+  "imood",
+  "fc2 counter"
+ ],
+ "notable": "Panel headers with X buttons make the whole page a stack of dismissable system windows."
 }

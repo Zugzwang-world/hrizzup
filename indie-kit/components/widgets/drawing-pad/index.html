@@ -1,0 +1,41 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Drawing pad - indie-kit</title>
+<link rel="stylesheet" href="style.css">
+</head>
+<body class="ik-demo">
+<main class="ik-demo__stage">
+<!-- ik:start -->
+<section class="ik-drawing-pad" aria-label="Drawing pad">
+  <header class="ik-drawing-pad__title">
+    <span class="ik-drawing-pad__title-text">Scribbler 95 - fridge-art.scr</span>
+    <span class="ik-drawing-pad__winbtns" aria-hidden="true"><i>_</i><i>&#9633;</i><i>x</i></span>
+  </header>
+  <div class="ik-drawing-pad__body">
+    <div class="ik-drawing-pad__toolbox" role="group" aria-label="Tools">
+      <button class="ik-drawing-pad__tool" type="button" data-ik-tool="pen" aria-pressed="true" title="Pencil">Pen</button>
+      <button class="ik-drawing-pad__tool" type="button" data-ik-tool="brush" aria-pressed="false" title="Fat brush">Brush</button>
+      <button class="ik-drawing-pad__tool" type="button" data-ik-tool="spray" aria-pressed="false" title="Spray can">Spray</button>
+      <button class="ik-drawing-pad__tool" type="button" data-ik-tool="eraser" aria-pressed="false" title="Eraser">Erase</button>
+      <label class="ik-drawing-pad__size">Size
+        <input class="ik-drawing-pad__range" type="range" min="1" max="24" value="4" data-ik-size>
+      </label>
+      <button class="ik-drawing-pad__act" type="button" data-ik-undo>Undo</button>
+      <button class="ik-drawing-pad__act" type="button" data-ik-clear>Clear</button>
+    </div>
+    <div class="ik-drawing-pad__well">
+      <canvas class="ik-drawing-pad__canvas" width="640" height="400" tabindex="0" aria-label="Drawing canvas. Press Enter to put the pen down or lift it, then use the arrow keys to draw." data-ik-canvas></canvas>
+      <span class="ik-drawing-pad__cursor" data-ik-cursor hidden></span>
+    </div>
+  </div>
+  <div class="ik-drawing-pad__palette" role="group" aria-label="Colours" data-ik-palette></div>
+  <footer class="ik-drawing-pad__status" data-ik-status aria-live="polite">Ready. Draw with a mouse, finger, or Enter plus arrow keys.</footer>
+</section>
+<!-- ik:end -->
+</main>
+<script src="script.js"></script>
+</body>
+</html>

@@ -1,0 +1,27 @@
+{
+  "id": "toys/fidget-switches",
+  "name": "Fidget switches and spinner",
+  "category": "toys",
+  "pattern": "fidget-switches",
+  "summary": "A grey control panel of satisfying things to fiddle with: toggle switches, a covered big red button, a click dial and a flickable spinner.",
+  "tags": ["fidget", "switches", "spinner", "toy", "buttons", "panel", "sound"],
+  "aesthetics": ["os-retro", "cyber", "handmade"],
+  "provenance": "common-pattern",
+  "sources": [],
+  "tokens": {
+    "--ik-font": "panel font",
+    "--ik-panel": "panel colour",
+    "--ik-panel-light": "bevel highlight",
+    "--ik-panel-dark": "bevel shadow",
+    "--ik-ink": "text colour",
+    "--ik-led-on": "lit lamp colour",
+    "--ik-led-off": "unlit lamp colour",
+    "--ik-warn": "big button red",
+    "--ik-spinner": "spinner arm colour",
+    "--ik-spin-friction": "spinner slow-down per frame (0 to 1, higher spins longer)"
+  },
+  "slots": ["panel title", "switch names", "button jokes (NOTES in script.js)"],
+  "js": true,
+  "motion": "js",
+  "a11y": "Switches use role=switch with aria-checked, the spinner flicks with Enter or Space, sounds start off, and reduced motion removes the lever and cover transitions."
+}

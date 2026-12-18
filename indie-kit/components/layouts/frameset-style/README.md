@@ -5,7 +5,7 @@ A fixed navigation pane beside an independently scrolling content pane with a dr
 Old sites used HTML frames so the menu never scrolled away. This rebuilds the feeling with a full-height grid: the nav pane stays put, the content pane scrolls on its own, links swap pages inside it, and the divider can be dragged. Below 600px the nav becomes a strip on top.
 
 ## Seen on
-Common indie-web pattern.
+Common indie-web pattern; no single source.
 
 ## Anatomy
 - `.ik-frameset-style` - root, full height of its container

@@ -1,0 +1,48 @@
+{
+  "id": "themes/theme-web1-academic",
+  "name": "Theme: plain 1996 homepage",
+  "category": "themes",
+  "pattern": "theme-web1-academic",
+  "summary": "The plainest skin: white page, black Times text, default blue links, horizontal rules, bullet lists and bevelled grey buttons.",
+  "tags": [
+    "theme",
+    "web1",
+    "academic",
+    "plain",
+    "default-style"
+  ],
+  "aesthetics": [
+    "web1",
+    "minimal",
+    "90s"
+  ],
+  "provenance": "common-pattern",
+  "sources": [],
+  "tokens": {
+    "--ik-size": "base text size",
+    "--ik-pad": "page padding",
+    "--ik-gap": "gap between boxes",
+    "--ik-bg": "page background",
+    "--ik-surface": "box and panel background",
+    "--ik-text": "body text colour",
+    "--ik-accent": "accent colour (current link, highlights)",
+    "--ik-border": "border and rule colour",
+    "--ik-head": "heading font stack",
+    "--ik-body": "body font stack",
+    "--ik-link": "link colour",
+    "--ik-focus": "keyboard focus ring colour"
+  },
+  "slots": [
+    "site title and tagline",
+    "five navigation links",
+    "about text",
+    "three dated updates",
+    "status line",
+    "four badge labels",
+    "visitor count",
+    "footer line"
+  ],
+  "js": false,
+  "motion": "none",
+  "a11y": "Plain headings, lists and links in reading order; the current page is marked with aria-current; text meets 4.5:1 contrast and any motion is switched off for reduced-motion users."
+}

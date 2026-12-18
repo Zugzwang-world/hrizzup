@@ -1,0 +1,42 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Scramble / decode text - indie-kit</title>
+<link rel="stylesheet" href="style.css">
+</head>
+<body class="ik-demo">
+<main class="ik-demo__stage">
+<!-- ik:start -->
+<section class="ik-scramble-decode-text" data-ik-speed="1" data-ik-glyphs="!<>-_/[]{}=+*^?#%$0123456789ABCDEF">
+  <header class="ik-scramble-decode-text__bar">
+    <span class="ik-scramble-decode-text__lamp" aria-hidden="true">&#9679; &#9679; &#9679;</span>
+    <span class="ik-scramble-decode-text__bar-title">GULL-ROCK RELAY // channel 7</span>
+  </header>
+  <div class="ik-scramble-decode-text__screen">
+    <p class="ik-scramble-decode-text__kicker"><span class="ik-scramble-decode-text__scramble">&gt; incoming transmission, priority: tea</span></p>
+    <h1 class="ik-scramble-decode-text__heading"><span class="ik-scramble-decode-text__scramble">LOG 0417: THE LIGHT IS FINE</span></h1>
+    <p class="ik-scramble-decode-text__line"><span class="ik-scramble-decode-text__scramble">from: keeper, Gull Rock lighthouse (population: me, one gull)</span></p>
+    <p class="ik-scramble-decode-text__line"><span class="ik-scramble-decode-text__scramble">The lamp turned all night. The gull stole my sandwich again, so I have decided we are now at war.</span></p>
+    <p class="ik-scramble-decode-text__line"><span class="ik-scramble-decode-text__scramble">Supply boat due thursday. Please send biscuits, a new kettle, and the good kind of string.</span></p>
+    <p class="ik-scramble-decode-text__line ik-scramble-decode-text__line--sign"><span class="ik-scramble-decode-text__scramble">-- end of message. stay dry. --</span></p>
+    <div class="ik-scramble-decode-text__signal">
+      <span class="ik-scramble-decode-text__signal-label">signal</span>
+      <span class="ik-scramble-decode-text__meter" aria-hidden="true"><span class="ik-scramble-decode-text__meter-fill"></span></span>
+      <span class="ik-scramble-decode-text__percent" aria-hidden="true">0%</span>
+    </div>
+    <div class="ik-scramble-decode-text__controls">
+      <button class="ik-scramble-decode-text__btn" type="button" data-ik-action="decode">decode again</button>
+      <button class="ik-scramble-decode-text__btn" type="button" data-ik-action="garble">garble</button>
+      <label class="ik-scramble-decode-text__speed">speed
+        <input type="range" min="1" max="4" step="1" value="1" class="ik-scramble-decode-text__range">
+      </label>
+    </div>
+  </div>
+</section>
+<!-- ik:end -->
+</main>
+<script src="script.js"></script>
+</body>
+</html>

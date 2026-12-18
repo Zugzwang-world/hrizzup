@@ -1,0 +1,39 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Search bar - indie-kit</title>
+<link rel="stylesheet" href="style.css">
+</head>
+<body class="ik-demo">
+<main class="ik-demo__stage">
+<div class="ik-demo__page">
+  <!-- ik:start -->
+  <div class="ik-search-bar-retro" data-ik-results="5">
+    <p class="ik-search-bar-retro__logo" aria-label="Fetchit! search the small web"><span>F</span><span>e</span><span>t</span><span>c</span><span>h</span><span>i</span><span>t</span><b>!</b></p>
+    <p class="ik-search-bar-retro__tagline">the web, fetched by a very good dog</p>
+    <form class="ik-search-bar-retro__form" action="#" role="search">
+      <div class="ik-search-bar-retro__scopes" role="radiogroup" aria-label="Search in">
+        <label><input type="radio" name="ik-sbr-scope" value="the web" checked> the web</label>
+        <label><input type="radio" name="ik-sbr-scope" value="pictures"> pictures</label>
+        <label><input type="radio" name="ik-sbr-scope" value="guestbooks"> guestbooks</label>
+      </div>
+      <div class="ik-search-bar-retro__row">
+        <div class="ik-search-bar-retro__box">
+          <input class="ik-search-bar-retro__input" type="search" name="q" placeholder="search the small web..." autocomplete="off" role="combobox" aria-expanded="false" aria-controls="ik-sbr-list" aria-autocomplete="list">
+          <ul class="ik-search-bar-retro__suggest" id="ik-sbr-list" role="listbox" hidden></ul>
+        </div>
+        <button class="ik-search-bar-retro__go" type="submit">Fetch!</button>
+      </div>
+      <button class="ik-search-bar-retro__lucky" type="button">I'm feeling wacky</button>
+    </form>
+    <div class="ik-search-bar-retro__results" aria-live="polite"></div>
+  </div>
+  <!-- ik:end -->
+  <p class="ik-demo__foot">&copy; 2001 Fetchit Inc. best viewed at 800x600. <a href="#">make us your homepage</a></p>
+</div>
+</main>
+<script src="script.js"></script>
+</body>
+</html>

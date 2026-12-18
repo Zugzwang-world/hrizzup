@@ -1,0 +1,27 @@
+{
+  "id": "content/museum-placard",
+  "name": "Museum placard",
+  "category": "content",
+  "pattern": "museum-placard",
+  "summary": "A gallery wall label beside a spotlit object on a plinth, with facts, a read-more fold and a large-print switch.",
+  "tags": ["museum", "placard", "label", "exhibit", "caption", "collection"],
+  "aesthetics": ["minimal", "stationery", "handmade"],
+  "provenance": "common-pattern",
+  "sources": [],
+  "tokens": {
+    "--ik-wall": "wall colour",
+    "--ik-card": "label paper",
+    "--ik-ink": "label text",
+    "--ik-muted": "secondary text",
+    "--ik-accent": "top bar and accents",
+    "--ik-light": "spotlight colour",
+    "--ik-title-font": "title font",
+    "--ik-font": "body font",
+    "--ik-scale": "text size multiplier"
+  },
+  "slots": ["object SVG", "room", "title", "maker", "fact rows", "blurb", "long text", "accession line"],
+  "js": true,
+  "motion": "none",
+  "a11y": "Buttons with aria-expanded and aria-pressed, definition list for facts, SVG described, large-print choice remembered.",
+  "seen_on": []
+}

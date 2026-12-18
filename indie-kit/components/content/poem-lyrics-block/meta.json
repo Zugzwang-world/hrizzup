@@ -1,0 +1,26 @@
+{
+  "id": "content/poem-lyrics-block",
+  "name": "Poem or lyrics block",
+  "category": "content",
+  "pattern": "poem-lyrics-block",
+  "summary": "A printed lyric sheet with drop cap, indented chorus, optional line numbers and a sing-along line highlighter.",
+  "tags": ["poem", "lyrics", "song", "verse", "stanza", "text"],
+  "aesthetics": ["stationery", "handmade", "cottagecore"],
+  "provenance": "common-pattern",
+  "sources": [],
+  "tokens": {
+    "--ik-paper": "sheet colour",
+    "--ik-ink": "text colour",
+    "--ik-accent": "rules, drop cap and chorus bar",
+    "--ik-hilite": "sing-along highlight",
+    "--ik-rule": "hairline border",
+    "--ik-font": "body font",
+    "--ik-title-font": "title font",
+    "--ik-size": "line size"
+  },
+  "slots": ["kicker", "title", "credit", "stanzas", "footer note", "tempo (data-ik-tempo)"],
+  "js": true,
+  "motion": "js",
+  "a11y": "Real toggle buttons with aria-pressed; each line is its own paragraph; sing-along stops when the tab hides; reduced motion removes the fade.",
+  "seen_on": []
+}

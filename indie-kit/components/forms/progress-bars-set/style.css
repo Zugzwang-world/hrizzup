@@ -1,0 +1,114 @@
+/* Demo backdrop: an installer window on a dusky violet desktop. */
+.ik-demo { margin: 0; }
+.ik-demo__stage {
+  min-height: 100vh;
+  display: grid;
+  place-items: center;
+  padding: 16px;
+  box-sizing: border-box;
+  background-color: #3b2a6e;
+  background-image: linear-gradient(45deg, #342562 25%, transparent 25% 75%, #342562 75%), linear-gradient(45deg, #342562 25%, transparent 25% 75%, #342562 75%);
+  background-size: 24px 24px;
+  background-position: 0 0, 12px 12px;
+}
+.ik-demo__panel {
+  width: min(760px, 100%);
+  box-sizing: border-box;
+  padding: 3px;
+  background: #d4d0c8;
+  border: 2px solid;
+  border-color: #fff #404040 #404040 #fff;
+  box-shadow: 6px 6px 0 rgba(0, 0, 0, 0.45);
+  font-family: Tahoma, Geneva, Verdana, sans-serif;
+}
+.ik-demo__title { margin: 0 0 8px; padding: 4px 8px; font-size: 14px; color: #fff; background: linear-gradient(90deg, #0a246a, #a6caf0); }
+.ik-demo__grid { display: grid; grid-template-columns: repeat(auto-fit, minmax(min(100%, 300px), 1fr)); gap: 10px; padding: 6px 8px 10px; }
+
+/* Component */
+.ik-progress-bars-set {
+  --ik-font: Tahoma, Geneva, Verdana, sans-serif;
+  --ik-text: #1a1a1a;
+  --ik-well: #ffffff;
+  --ik-bar: #0a246a;
+  --ik-bar-2: #3a6ea5;
+  --ik-edge-light: #ffffff;
+  --ik-edge-dark: #808080;
+  --ik-card: #e8e4dc;
+  --ik-bar-h: 26px;
+  font-family: var(--ik-font);
+  color: var(--ik-text);
+  background: var(--ik-card);
+  border: 2px solid;
+  border-color: var(--ik-edge-light) var(--ik-edge-dark) var(--ik-edge-dark) var(--ik-edge-light);
+  padding: 8px 10px 6px;
+  min-width: 0;
+}
+.ik-progress-bars-set__label { margin: 0 0 6px; font-size: 13px; }
+.ik-progress-bars-set__track {
+  position: relative;
+  height: var(--ik-bar-h);
+  padding: 2px;
+  box-sizing: border-box;
+  background: var(--ik-well);
+  border: 2px solid;
+  border-color: var(--ik-edge-dark) var(--ik-edge-light) var(--ik-edge-light) var(--ik-edge-dark);
+  overflow: hidden;
+}
+.ik-progress-bars-set__fill { display: block; height: 100%; width: var(--ik-value, 0%); background: var(--ik-bar); }
+.ik-progress-bars-set__readout { display: flex; justify-content: space-between; align-items: center; margin: 6px 0 0; font-size: 12px; font-weight: bold; }
+.ik-progress-bars-set__again {
+  font: inherit;
+  font-size: 11px;
+  font-weight: normal;
+  padding: 2px 8px;
+  color: var(--ik-text);
+  background: var(--ik-card);
+  border: 2px solid;
+  border-color: var(--ik-edge-light) var(--ik-edge-dark) var(--ik-edge-dark) var(--ik-edge-light);
+  cursor: pointer;
+}
+.ik-progress-bars-set__again:active { border-color: var(--ik-edge-dark) var(--ik-edge-light) var(--ik-edge-light) var(--ik-edge-dark); }
+.ik-progress-bars-set__again:focus-visible { outline: 2px dotted var(--ik-text); outline-offset: 2px; }
+
+/* Blocks: chunky segments, like an old installer */
+.ik-progress-bars-set--blocks .ik-progress-bars-set__fill {
+  background: repeating-linear-gradient(90deg, var(--ik-bar) 0 12px, transparent 12px 15px);
+}
+/* Stripes: a barber pole that creeps along */
+.ik-progress-bars-set--stripes { --ik-bar: #e0457b; --ik-bar-2: #ffd1e1; }
+.ik-progress-bars-set--stripes .ik-progress-bars-set__track { border-radius: 14px; }
+.ik-progress-bars-set--stripes .ik-progress-bars-set__fill {
+  border-radius: 10px;
+  background: repeating-linear-gradient(-45deg, var(--ik-bar) 0 10px, var(--ik-bar-2) 10px 20px);
+  background-size: 28px 28px;
+  animation: ik-progress-bars-set-barber 0.8s linear infinite;
+}
+@keyframes ik-progress-bars-set-barber { to { background-position: 28px 0; } }
+/* Health: a game-style drain bar */
+.ik-progress-bars-set--health { --ik-bar: #3bd16f; --ik-card: #2b2438; --ik-text: #f1ecff; --ik-edge-light: #6a5b8f; --ik-edge-dark: #120e1a; --ik-well: #120e1a; }
+.ik-progress-bars-set--health .ik-progress-bars-set__fill {
+  background: linear-gradient(#8bffb0, var(--ik-bar) 45%, #1c9a48);
+  transition: width 0.12s linear, background-color 0.2s;
+}
+.ik-progress-bars-set--health.is-low { --ik-bar: #f2b134; }
+.ik-progress-bars-set--health.is-critical { --ik-bar: #e8412f; }
+.ik-progress-bars-set--health .ik-progress-bars-set__again { background: #4a3c6e; }
+/* Liar: sprints to 99% and then loses the will to live */
+.ik-progress-bars-set--liar { --ik-bar: #1f8a2e; }
+.ik-progress-bars-set--liar .ik-progress-bars-set__fill { background: linear-gradient(#5fd070, var(--ik-bar)); }
+.ik-progress-bars-set--liar.is-stuck .ik-progress-bars-set__pct::after { content: " (still thinking)"; font-weight: normal; }
+/* Steps: five pips, a gap line drawn over the track */
+.ik-progress-bars-set--steps { --ik-bar: #8a3fc2; }
+.ik-progress-bars-set--steps .ik-progress-bars-set__track::after {
+  content: "";
+  position: absolute;
+  inset: 0;
+  background: repeating-linear-gradient(90deg, transparent 0 calc(20% - 4px), var(--ik-card) calc(20% - 4px) 20%);
+  pointer-events: none;
+}
+.ik-progress-bars-set--steps .ik-progress-bars-set__fill { transition: width 0.3s steps(4); }
+@media (prefers-reduced-motion: reduce) {
+  .ik-progress-bars-set--stripes .ik-progress-bars-set__fill { animation: none; }
+  .ik-progress-bars-set--health .ik-progress-bars-set__fill,
+  .ik-progress-bars-set--steps .ik-progress-bars-set__fill { transition: none; }
+}

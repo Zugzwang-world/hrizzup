@@ -1,0 +1,28 @@
+{
+  "id": "social/awards-shelf",
+  "name": "Site awards shelf",
+  "category": "social",
+  "pattern": "awards-shelf",
+  "summary": "A wooden trophy cabinet of drawn awards; pick one up to read the plaque with who gave it and why.",
+  "tags": ["awards", "trophies", "shelf", "badges", "achievements", "cabinet"],
+  "aesthetics": ["cottagecore", "handmade", "web1"],
+  "provenance": "common-pattern",
+  "sources": [],
+  "tokens": {
+    "--ik-font": "font",
+    "--ik-wood": "frame and plank colour",
+    "--ik-wood-dark": "dark wood edge",
+    "--ik-back": "cabinet back panel",
+    "--ik-gold": "metal colour",
+    "--ik-gold-dark": "metal shade",
+    "--ik-ribbon": "ribbon colour",
+    "--ik-ribbon-dark": "ribbon edge",
+    "--ik-ink": "text on dark surfaces",
+    "--ik-plaque": "plaque background",
+    "--ik-lift-time": "lift speed"
+  },
+  "slots": ["title", "intro", "award title", "giver", "year", "note", "shelf label"],
+  "js": true,
+  "motion": "css",
+  "a11y": "Awards are buttons with aria-pressed, art is hidden from screen readers, the plaque is a polite live region and reduced motion removes the lift."
+}

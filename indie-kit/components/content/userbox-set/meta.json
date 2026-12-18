@@ -1,0 +1,25 @@
+{
+  "id": "content/userbox-set",
+  "name": "Userbox set",
+  "category": "content",
+  "pattern": "userbox-set",
+  "summary": "Ten wiki-style userboxes: small two-part badges with an icon cell and a one-line statement about the page owner.",
+  "tags": ["userbox", "badge", "about", "wiki", "identity", "interests"],
+  "aesthetics": ["web1", "2000s", "minimal"],
+  "provenance": "common-pattern",
+  "sources": [],
+  "tokens": {
+    "--ik-font": "box font",
+    "--ik-badge-bg": "icon cell colour",
+    "--ik-badge-text": "icon cell glyph colour",
+    "--ik-bg": "text cell background",
+    "--ik-text": "text colour",
+    "--ik-border": "frame colour",
+    "--ik-badge-size": "icon cell width and minimum height"
+  },
+  "slots": ["glyph or short code in the icon cell", "statement text", "variant modifier class"],
+  "js": false,
+  "motion": "none",
+  "a11y": "Each box is plain text; the icon cell is aria-hidden decoration so screen readers read only the statement.",
+  "seen_on": []
+}

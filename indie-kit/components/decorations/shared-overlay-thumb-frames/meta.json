@@ -1,0 +1,50 @@
+{
+  "id": "decorations/shared-overlay-thumb-frames",
+  "name": "Shared overlay thumbnail frames",
+  "category": "decorations",
+  "pattern": "border-gradient-frame",
+  "summary": "Twelve thumbnails dressed by three shared frame overlays (gilt, stamp, film), one per row, switchable all at once.",
+  "tags": [
+    "frames",
+    "thumbnails",
+    "overlay",
+    "gallery",
+    "border",
+    "pictures"
+  ],
+  "aesthetics": [
+    "handmade",
+    "stationery",
+    "maximalist"
+  ],
+  "provenance": "observed",
+  "sources": [
+    {
+      "site": "incessantpain.neocities.org",
+      "url": "https://incessantpain.neocities.org/",
+      "note": "Thumbnails sit in frames made from one shared overlay image, with two alternate overlays used for different rows."
+    }
+  ],
+  "tokens": {
+    "--ik-overlay-gilt": "the gilt frame overlay (one gradient value)",
+    "--ik-overlay-stamp": "the postage-stamp frame overlay",
+    "--ik-overlay-film": "the film-strip frame overlay",
+    "--ik-ov-row1": "which overlay row 1 uses",
+    "--ik-ov-row2": "which overlay row 2 uses",
+    "--ik-ov-row3": "which overlay row 3 uses",
+    "--ik-panel": "gallery background",
+    "--ik-ink": "text",
+    "--ik-accent": "title and outline colour",
+    "--ik-focus": "focus ring",
+    "--ik-font": "font"
+  },
+  "slots": [
+    "title",
+    "picture scenes (the `__pic` variants)",
+    "plate numbers and names (data-ik-name)",
+    "row assignment of overlays"
+  ],
+  "js": true,
+  "motion": "css",
+  "a11y": "Pictures are buttons with name and plate number and `aria-pressed`, the style choice is a real radio group in a fieldset, the caption is a polite live region, and focus is a cyan ring."
+}

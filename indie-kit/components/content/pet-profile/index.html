@@ -1,0 +1,66 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Pet profile - indie-kit</title>
+<link rel="stylesheet" href="style.css">
+</head>
+<body class="ik-demo">
+<main class="ik-demo__stage">
+<!-- ik:start -->
+<article class="ik-pet-profile" aria-labelledby="ik-pet-profile-name">
+  <header class="ik-pet-profile__bar">
+    <h1 class="ik-pet-profile__name" id="ik-pet-profile-name">Sir Biscuit von Fluff</h1>
+    <span class="ik-pet-profile__badge">Good boy since 2021</span>
+  </header>
+  <div class="ik-pet-profile__grid">
+    <figure class="ik-pet-profile__photo">
+      <div class="ik-pet-profile__frame">
+        <svg class="ik-pet-profile__art" viewBox="0 0 200 180" role="img" aria-label="A round orange cat with a white belly">
+          <rect width="200" height="180" fill="#bfeaff"/>
+          <circle cx="40" cy="34" r="16" fill="#fff6a8"/>
+          <path d="M0 150 Q50 128 100 146 T200 140 V180 H0Z" fill="#8fd18a"/>
+          <ellipse cx="100" cy="132" rx="52" ry="38" fill="#f29a3d"/>
+          <ellipse cx="100" cy="142" rx="30" ry="24" fill="#fff0d6"/>
+          <polygon points="60,62 66,28 92,50" fill="#f29a3d"/><polygon points="140,62 134,28 108,50" fill="#f29a3d"/>
+          <polygon points="67,56 69,38 83,50" fill="#f8b5b5"/><polygon points="133,56 131,38 117,50" fill="#f8b5b5"/>
+          <ellipse cx="100" cy="76" rx="44" ry="38" fill="#f29a3d"/>
+          <path d="M84 52 l4 12 M100 48 v14 M116 52 l-4 12" stroke="#c9742a" stroke-width="4" stroke-linecap="round"/>
+          <g class="ik-pet-profile__eyes"><ellipse cx="84" cy="78" rx="6" ry="8" fill="#2b1b0e"/><ellipse cx="116" cy="78" rx="6" ry="8" fill="#2b1b0e"/><circle cx="86" cy="75" r="2" fill="#fff"/><circle cx="118" cy="75" r="2" fill="#fff"/></g>
+          <path d="M96 90 h8 l-4 5z" fill="#d9677a"/>
+          <path class="ik-pet-profile__mouth" d="M100 95 q-8 10 -14 3 M100 95 q8 10 14 3" fill="none" stroke="#2b1b0e" stroke-width="2.5" stroke-linecap="round"/>
+          <path d="M70 90 h-24 M70 96 l-22 6 M130 90 h24 M130 96 l22 6" stroke="#fff" stroke-width="2" stroke-linecap="round"/>
+          <path d="M150 138 q28 -10 22 -40" fill="none" stroke="#f29a3d" stroke-width="12" stroke-linecap="round"/>
+        </svg>
+        <p class="ik-pet-profile__bubble" role="status" aria-live="polite">mrrp. hello. I accept pets.</p>
+      </div>
+      <figcaption>Photo taken seconds before the sofa incident.</figcaption>
+    </figure>
+    <div class="ik-pet-profile__info">
+      <dl class="ik-pet-profile__facts">
+        <div><dt>Species</dt><dd>House cat (tubby)</dd></div>
+        <div><dt>Birthday</dt><dd>April 9</dd></div>
+        <div><dt>Favourite food</dt><dd>Anything on your plate</dd></div>
+        <div><dt>Hobbies</dt><dd>Knocking cups off tables, loafing</dd></div>
+        <div><dt>Nemesis</dt><dd>The vacuum, a moth</dd></div>
+      </dl>
+      <div class="ik-pet-profile__stats">
+        <label>Tummy <meter class="ik-pet-profile__meter" data-stat="tummy" min="0" max="10" value="6"></meter></label>
+        <label>Joy <meter class="ik-pet-profile__meter" data-stat="joy" min="0" max="10" value="5"></meter></label>
+        <label>Zoomies <meter class="ik-pet-profile__meter" data-stat="zoom" min="0" max="10" value="3"></meter></label>
+      </div>
+      <div class="ik-pet-profile__actions">
+        <button type="button" data-act="feed">&#127857; Feed</button>
+        <button type="button" data-act="pet">&#9996; Pet</button>
+        <button type="button" data-act="play">&#129526; Play</button>
+        <button type="button" data-act="nap">&#128164; Nap</button>
+      </div>
+    </div>
+  </div>
+</article>
+<!-- ik:end -->
+</main>
+<script src="script.js"></script>
+</body>
+</html>

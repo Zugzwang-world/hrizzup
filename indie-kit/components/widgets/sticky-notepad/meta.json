@@ -1,0 +1,26 @@
+{
+  "id": "widgets/sticky-notepad",
+  "name": "Sticky notepad",
+  "category": "widgets",
+  "pattern": "sticky-notepad",
+  "summary": "A pinned sticky note you can type on, recolour and tear off; text and colour persist in localStorage.",
+  "tags": ["note", "sticky", "notepad", "storage", "cork", "text"],
+  "aesthetics": ["stationery", "handmade", "scene"],
+  "provenance": "common-pattern",
+  "sources": [],
+  "tokens": {
+    "--ik-font": "handwriting font",
+    "--ik-paper": "paper colour",
+    "--ik-paper-edge": "paper bottom shading",
+    "--ik-ink": "text colour",
+    "--ik-pin": "push pin colour",
+    "--ik-line": "writing line colour",
+    "--ik-tilt": "note rotation",
+    "--ik-peel-time": "tear-off time"
+  },
+  "slots": ["label", "placeholder", "starter text in script.js", "first colour (data-ik-colour)"],
+  "js": true,
+  "motion": "css",
+  "a11y": "Labelled textarea, swatches are named toggle buttons, saved status is polite, reduced motion skips the peel.",
+  "seen_on": []
+}

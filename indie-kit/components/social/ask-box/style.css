@@ -1,0 +1,141 @@
+/* Demo backdrop: a green cutting-mat desk. */
+.ik-demo { margin: 0; }
+.ik-demo__stage {
+  min-height: 100vh;
+  display: grid;
+  place-items: center;
+  padding: 16px;
+  box-sizing: border-box;
+  background-color: #2f6b52;
+  background-image:
+    linear-gradient(rgba(255, 255, 255, 0.14) 1px, transparent 1px),
+    linear-gradient(90deg, rgba(255, 255, 255, 0.14) 1px, transparent 1px);
+  background-size: 24px 24px;
+}
+
+.ik-ask-box {
+  --ik-font: "Comic Sans MS", "Comic Neue", "Chalkboard SE", cursive;
+  --ik-paper: #fffdf2;
+  --ik-line: #a9cde8;
+  --ik-margin: #e8828f;
+  --ik-ink: #1f3a6b;
+  --ik-pencil: #2e7d4f;
+  --ik-box: #d94f3d;
+  --ik-box-dark: #8c261a;
+  --ik-note-bg: #fff3a0;
+  --ik-drop-time: 0.7s;
+  position: relative;
+  font-family: var(--ik-font);
+  color: var(--ik-ink);
+  width: min(100%, 560px);
+  box-sizing: border-box;
+  padding: 44px 18px 16px 52px;
+  background: var(--ik-paper);
+  background-image: repeating-linear-gradient(transparent 0 27px, var(--ik-line) 27px 28px);
+  border: 1px solid #b9b49a;
+  box-shadow: 5px 6px 0 rgba(0, 0, 0, 0.3);
+  font-size: 15px;
+  line-height: 28px;
+}
+.ik-ask-box::before {
+  content: "";
+  position: absolute;
+  top: 0;
+  bottom: 0;
+  left: 40px;
+  width: 2px;
+  background: var(--ik-margin);
+}
+.ik-ask-box::after {
+  content: "";
+  position: absolute;
+  left: 10px;
+  top: 40px;
+  bottom: 40px;
+  width: 14px;
+  background: radial-gradient(circle at 7px 7px, #2f6b52 5px, #8a8672 6px, transparent 7px);
+  background-size: 14px 56px;
+}
+.ik-ask-box__slot {
+  position: absolute;
+  top: -4px;
+  right: 18px;
+  width: 128px;
+  height: 52px;
+  background: linear-gradient(var(--ik-box), var(--ik-box-dark));
+  border: 3px solid #4d130b;
+  overflow: hidden;
+}
+.ik-ask-box__slot::before {
+  content: "";
+  position: absolute;
+  left: 14px;
+  right: 14px;
+  top: 28px;
+  height: 7px;
+  background: #1a0805;
+}
+.ik-ask-box__slip {
+  position: absolute;
+  left: 40px;
+  top: -30px;
+  width: 48px;
+  height: 30px;
+  background: var(--ik-note-bg);
+  transform: rotate(-6deg);
+  opacity: 0;
+}
+.ik-ask-box.is-dropping .ik-ask-box__slip { animation: ik-ask-box-drop var(--ik-drop-time) ease-in forwards; }
+@keyframes ik-ask-box-drop {
+  0% { opacity: 1; top: -30px; }
+  80% { opacity: 1; top: 25px; }
+  100% { opacity: 0; top: 34px; }
+}
+.ik-ask-box__title { margin: 0; font-size: clamp(24px, 6vw, 32px); line-height: 34px; color: var(--ik-pencil); transform: rotate(-1deg); }
+.ik-ask-box__sub { margin: 0 0 6px; font-size: 14px; max-width: 30em; }
+.ik-ask-box__label { display: block; font-size: 13px; font-weight: bold; }
+.ik-ask-box__field {
+  display: block;
+  width: 100%;
+  box-sizing: border-box;
+  resize: vertical;
+  font: inherit;
+  line-height: 28px;
+  color: var(--ik-ink);
+  background: rgba(255, 255, 255, 0.7);
+  border: 2px dashed var(--ik-pencil);
+  padding: 0 8px;
+}
+.ik-ask-box__field:focus-visible,
+.ik-ask-box__send:focus-visible { outline: 3px solid var(--ik-box); outline-offset: 2px; }
+.ik-ask-box__foot { display: flex; flex-wrap: wrap; align-items: center; justify-content: space-between; gap: 8px; margin-top: 4px; }
+.ik-ask-box__count { font-size: 13px; }
+.ik-ask-box__count.is-low { color: #b3261e; font-weight: bold; }
+.ik-ask-box__send {
+  font: bold 14px var(--ik-font);
+  line-height: 1.2;
+  color: #fff;
+  background: var(--ik-pencil);
+  padding: 6px 14px;
+  border: 2px solid #17482e;
+  border-radius: 2px 14px 2px 14px;
+  cursor: pointer;
+}
+.ik-ask-box__note { margin: 0; min-height: 28px; font-size: 13px; color: var(--ik-pencil); font-weight: bold; }
+.ik-ask-box__sub-title { margin: 4px 0 0; font-size: 16px; text-decoration: underline wavy var(--ik-margin); }
+.ik-ask-box__answers { list-style: none; margin: 0; padding: 0; }
+.ik-ask-box__qa { margin-bottom: 0; }
+.ik-ask-box__q { margin: 0; font-weight: bold; }
+.ik-ask-box__a { margin: 0; color: var(--ik-pencil); padding-left: 14px; }
+.ik-ask-box__a::before { content: "\2192  "; }
+.ik-ask-box__qa--wait .ik-ask-box__a { color: #6b6b6b; font-style: italic; }
+@media (max-width: 420px) {
+  .ik-ask-box { padding-left: 38px; padding-right: 10px; }
+  .ik-ask-box::before { left: 28px; }
+  .ik-ask-box::after { left: 6px; }
+  .ik-ask-box__slot { width: 84px; right: 8px; }
+  .ik-ask-box__slip { left: 18px; }
+}
+@media (prefers-reduced-motion: reduce) {
+  .ik-ask-box.is-dropping .ik-ask-box__slip { animation: none; }
+}

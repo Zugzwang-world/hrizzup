@@ -1,0 +1,104 @@
+/* Demo backdrop: sunny yellow-blue gingham. */
+.ik-demo { margin: 0; }
+.ik-demo__stage {
+  min-height: 100vh;
+  box-sizing: border-box;
+  display: grid;
+  place-items: center;
+  padding: clamp(8px, 3vw, 30px);
+  background-color: #6ec3f0;
+  background-image:
+    linear-gradient(90deg, rgba(255, 255, 255, 0.35) 50%, transparent 50%),
+    linear-gradient(rgba(255, 255, 255, 0.35) 50%, transparent 50%);
+  background-size: 40px 40px;
+}
+
+/* Component */
+.ik-instant-messenger-window {
+  --ik-font: Verdana, Geneva, sans-serif;
+  --ik-bar-a: #1d6fd6;
+  --ik-bar-b: #49b7f2;
+  --ik-bar-text: #ffffff;
+  --ik-face: #fff9d6;
+  --ik-edge: #1a3c7a;
+  --ik-me-color: #c0392b;
+  --ik-you-color: #1d4fb0;
+  --ik-online: #1f9d3a;
+  --ik-away: #d68a00;
+  --ik-paper: #ffffff;
+  display: flex;
+  flex-wrap: wrap;
+  gap: 18px;
+  align-items: stretch;
+  justify-content: center;
+  width: min(880px, 100%);
+  font-family: var(--ik-font);
+  font-size: 13px;
+  color: #14233f;
+}
+.ik-instant-messenger-window__win {
+  display: flex; flex-direction: column; min-width: 0; box-sizing: border-box; background: var(--ik-face);
+  border: 2px solid var(--ik-edge); border-radius: 10px 10px 4px 4px; overflow: hidden;
+  box-shadow: 0 0 0 2px #fff, 7px 8px 0 rgba(10, 40, 90, 0.4);
+}
+.ik-instant-messenger-window__list { flex: 0 0 230px; height: 470px; }
+.ik-instant-messenger-window__chat { flex: 1 1 340px; height: 470px; }
+.ik-instant-messenger-window__bar {
+  display: flex; align-items: center; gap: 8px; padding: 5px 10px; font-weight: 700; font-size: 14px;
+  background: linear-gradient(var(--ik-bar-b), var(--ik-bar-a)); color: var(--ik-bar-text); text-shadow: 0 1px 0 rgba(0, 0, 40, 0.5);
+}
+.ik-instant-messenger-window__runner {
+  width: 16px; height: 16px; border-radius: 50%; background: #ffd93b; border: 2px solid #fff;
+  box-shadow: inset -3px -3px 0 #e8a800;
+}
+.ik-instant-messenger-window__me { display: flex; flex-wrap: wrap; gap: 4px 8px; align-items: center; padding: 6px 8px; border-bottom: 2px solid var(--ik-edge); background: #fff0a3; }
+.ik-instant-messenger-window__me-name { font-weight: 700; flex: 1 1 100px; overflow: hidden; text-overflow: ellipsis; }
+.ik-instant-messenger-window__status { font: inherit; font-size: 12px; max-width: 100%; }
+.ik-instant-messenger-window__groups { flex: 1; overflow: auto; background: var(--ik-paper); padding: 4px 0; }
+.ik-instant-messenger-window__group-btn {
+  display: block; width: 100%; text-align: left; font: inherit; font-weight: 700; color: inherit; background: transparent; border: 0; padding: 3px 8px; cursor: pointer;
+}
+.ik-instant-messenger-window__group-btn::before { content: "\25BE "; }
+.ik-instant-messenger-window__group-btn[aria-expanded="false"]::before { content: "\25B8 "; }
+.ik-instant-messenger-window__buddy {
+  display: flex; align-items: center; gap: 6px; width: 100%; box-sizing: border-box; text-align: left;
+  font: inherit; color: inherit; background: transparent; border: 0; padding: 3px 8px 3px 22px; cursor: pointer;
+}
+.ik-instant-messenger-window__buddy:hover { background: #e4f1ff; }
+.ik-instant-messenger-window__buddy--on { background: var(--ik-bar-a); color: #fff; }
+.ik-instant-messenger-window__buddy--on:hover { background: var(--ik-bar-a); }
+.ik-instant-messenger-window__buddy--off { color: #6a7589; }
+.ik-instant-messenger-window__buddy--off.ik-instant-messenger-window__buddy--on { color: #fff; }
+.ik-instant-messenger-window__dot { flex: none; width: 10px; height: 10px; border-radius: 50%; background: #aab; border: 1px solid rgba(0, 0, 0, 0.4); }
+.ik-instant-messenger-window__dot--online { background: var(--ik-online); }
+.ik-instant-messenger-window__dot--away { background: var(--ik-away); }
+.ik-instant-messenger-window__unread { margin-left: auto; font-size: 11px; background: #e0245e; color: #fff; border-radius: 8px; padding: 0 6px; }
+.ik-instant-messenger-window__foot { padding: 4px 8px; font-size: 11px; border-top: 2px solid var(--ik-edge); background: #fff0a3; }
+.ik-instant-messenger-window__log {
+  flex: 1; overflow: auto; background: var(--ik-paper); padding: 8px 10px; line-height: 1.45; font-size: 14px;
+}
+.ik-instant-messenger-window__line { margin: 0 0 4px; overflow-wrap: anywhere; }
+.ik-instant-messenger-window__line b { margin-right: 4px; }
+.ik-instant-messenger-window__line--me b { color: var(--ik-me-color); }
+.ik-instant-messenger-window__line--you b { color: var(--ik-you-color); }
+.ik-instant-messenger-window__line--note { color: #5a6577; font-style: italic; font-size: 12px; }
+.ik-instant-messenger-window__typing { margin: 0; padding: 2px 10px; font-size: 12px; font-style: italic; background: #fff; color: #44506a; }
+.ik-instant-messenger-window__typing[hidden] { display: none; }
+.ik-instant-messenger-window__form { display: flex; gap: 6px; padding: 6px; border-top: 2px solid var(--ik-edge); background: var(--ik-face); }
+.ik-instant-messenger-window__input {
+  flex: 1; min-width: 0; resize: none; font: inherit; padding: 4px 6px; border: 2px solid var(--ik-edge); border-radius: 3px; background: #fff; color: #000;
+}
+.ik-instant-messenger-window__send {
+  font: inherit; font-weight: 700; color: #fff; padding: 0 16px; cursor: pointer; border: 2px solid var(--ik-edge); border-radius: 6px;
+  background: linear-gradient(#58d06a, #1f9d3a); text-shadow: 0 1px 0 rgba(0, 40, 0, 0.6);
+}
+.ik-instant-messenger-window__sr { position: absolute; width: 1px; height: 1px; overflow: hidden; clip-path: inset(50%); white-space: nowrap; }
+.ik-instant-messenger-window__group-btn:focus-visible,
+.ik-instant-messenger-window__buddy:focus-visible,
+.ik-instant-messenger-window__send:focus-visible,
+.ik-instant-messenger-window__input:focus-visible,
+.ik-instant-messenger-window__status:focus-visible { outline: 3px solid #ff8a00; outline-offset: -2px; }
+@media (max-width: 640px) {
+  .ik-instant-messenger-window__list { flex: 1 1 100%; height: 250px; }
+  .ik-instant-messenger-window__chat { height: 380px; }
+}

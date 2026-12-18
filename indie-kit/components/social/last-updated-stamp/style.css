@@ -1,0 +1,123 @@
+/* Demo backdrop: a scuffed desk top, wood grain from stripes. */
+.ik-demo { margin: 0; }
+.ik-demo__stage {
+  min-height: 100vh;
+  display: grid;
+  place-items: center;
+  padding: 20px;
+  box-sizing: border-box;
+  background-color: #7a4e2d;
+  background-image:
+    repeating-linear-gradient(90deg, rgba(0, 0, 0, 0.12) 0 2px, transparent 2px 46px),
+    repeating-linear-gradient(0deg, rgba(255, 255, 255, 0.05) 0 1px, transparent 1px 7px);
+}
+
+/* Component */
+.ik-last-updated-stamp {
+  --ik-font: "Courier New", Courier, monospace;
+  --ik-stamp-font: Impact, "Arial Narrow Bold", sans-serif;
+  --ik-paper: #fbf6e4;
+  --ik-ink-text: #2b2a33;
+  --ik-rule: #9fc2d9;
+  --ik-margin: #d77a7a;
+  --ik-stamp-ink: #b3261e;
+  --ik-stamp-size: clamp(15px, 3.4vw, 22px);
+  --ik-button-bg: #e9dcb4;
+  --ik-stamp-time: 0.45s;
+  font-family: var(--ik-font);
+  color: var(--ik-ink-text);
+  width: min(620px, 100%);
+}
+.ik-last-updated-stamp[data-ik-age="fresh"] { --ik-stamp-ink: #1b6b3a; }
+.ik-last-updated-stamp[data-ik-age="old"] { --ik-stamp-ink: #1e4e9a; }
+.ik-last-updated-stamp[data-ik-age="ancient"] { --ik-stamp-ink: #6b3f8a; }
+.ik-last-updated-stamp__paper {
+  position: relative;
+  padding: 26px 22px 30px 64px;
+  background-color: var(--ik-paper);
+  background-image:
+    linear-gradient(90deg, transparent 46px, var(--ik-margin) 46px 48px, transparent 48px),
+    repeating-linear-gradient(transparent 0 27px, var(--ik-rule) 27px 28px);
+  background-position: 0 0, 0 12px;
+  box-shadow: 5px 6px 0 rgba(0, 0, 0, 0.35);
+  transform: rotate(-0.8deg);
+  min-height: 380px;
+  box-sizing: border-box;
+}
+.ik-last-updated-stamp__title {
+  margin: 0 0 12px;
+  font-size: clamp(20px, 5vw, 27px);
+  line-height: 28px;
+  letter-spacing: 0.02em;
+}
+.ik-last-updated-stamp__line {
+  margin: 0;
+  font-size: clamp(13px, 3.2vw, 16px);
+  line-height: 28px;
+}
+.ik-last-updated-stamp__stamp {
+  position: relative;
+  display: inline-flex;
+  flex-direction: column;
+  align-items: center;
+  margin: 20px 0 0 auto;
+  float: right;
+  padding: 6px 16px 8px;
+  color: var(--ik-stamp-ink);
+  font-family: var(--ik-stamp-font);
+  font-size: var(--ik-stamp-size);
+  text-transform: uppercase;
+  letter-spacing: 0.12em;
+  border: 4px double var(--ik-stamp-ink);
+  border-radius: 6px;
+  transform: rotate(-7deg);
+  opacity: 0.88;
+  mix-blend-mode: multiply;
+}
+.ik-last-updated-stamp__top { font-size: 0.62em; letter-spacing: 0.3em; }
+.ik-last-updated-stamp__date { font-size: 1.7em; line-height: 1.1; }
+.ik-last-updated-stamp__ago {
+  margin-top: 2px;
+  padding: 0 8px;
+  font-size: 0.6em;
+  letter-spacing: 0.18em;
+  border-top: 2px solid var(--ik-stamp-ink);
+}
+.ik-last-updated-stamp__stamp--down { animation: ik-last-updated-stamp-thump var(--ik-stamp-time) cubic-bezier(0.3, 1.6, 0.5, 1); }
+@keyframes ik-last-updated-stamp-thump {
+  0% { transform: rotate(-7deg) scale(2.4); opacity: 0; }
+  70% { transform: rotate(-7deg) scale(0.94); opacity: 1; }
+  100% { transform: rotate(-7deg) scale(1); opacity: 0.88; }
+}
+.ik-last-updated-stamp__mood {
+  clear: both;
+  margin: 0;
+  padding-top: 14px;
+  font-size: 13px;
+  line-height: 20px;
+  font-style: italic;
+}
+.ik-last-updated-stamp__tools {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 10px;
+  margin: 18px 0 0;
+}
+.ik-last-updated-stamp__btn {
+  font: inherit;
+  font-size: 14px;
+  padding: 7px 12px;
+  color: var(--ik-ink-text);
+  background: var(--ik-button-bg);
+  border: 3px solid;
+  border-color: #fff8dc #5b4a22 #5b4a22 #fff8dc;
+  cursor: pointer;
+}
+.ik-last-updated-stamp__btn:active { border-color: #5b4a22 #fff8dc #fff8dc #5b4a22; }
+.ik-last-updated-stamp__btn:focus-visible { outline: 3px solid #fff; outline-offset: 2px; }
+@media (max-width: 420px) {
+  .ik-last-updated-stamp__paper { padding: 22px 12px 24px 40px; background-image: linear-gradient(90deg, transparent 28px, var(--ik-margin) 28px 30px, transparent 30px), repeating-linear-gradient(transparent 0 27px, var(--ik-rule) 27px 28px); }
+}
+@media (prefers-reduced-motion: reduce) {
+  .ik-last-updated-stamp__stamp--down { animation: none; }
+}

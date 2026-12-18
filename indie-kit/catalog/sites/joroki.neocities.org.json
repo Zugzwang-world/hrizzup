@@ -1,14 +1,41 @@
 {
   "site": "joroki.neocities.org",
-  "url": "https://joroki.neocities.org/",
-  "title": "",
-  "fetched": [],
-  "summary": "Not read: the shared WebFetch budget (100 per hour) was exhausted before this site's fetch, which was rejected with HTTP 403 and not retried.",
-  "aesthetics": [],
+  "url": "https://joroki.neocities.org",
+  "title": "joroki",
+  "fetched": [
+    "https://joroki.neocities.org/"
+  ],
+  "summary": "A text-first list-of-topics page. Quiet.",
+  "aesthetics": [
+    "text",
+    "minimal"
+  ],
   "palette": [],
   "fonts": [],
-  "layout": "",
-  "elements": [],
+  "layout": "Intro, bullet list of about 25 topics, star dividers, greeting, updates.",
+  "elements": [
+    {
+      "pattern": "divider-stars-sparkle",
+      "category": "decorations",
+      "where": "https://joroki.neocities.org/",
+      "desc": "Three-star glyph divider lines.",
+      "standout": false
+    },
+    {
+      "pattern": "changelog-update-log",
+      "category": "content",
+      "where": "https://joroki.neocities.org/",
+      "desc": "Dated notes in footer.",
+      "standout": false
+    },
+    {
+      "pattern": "now-page-block",
+      "category": "content",
+      "where": "https://joroki.neocities.org/",
+      "desc": "Long bulleted topic list as an index.",
+      "standout": false
+    }
+  ],
   "third_party": [],
-  "notable": ""
+  "notable": "Pure star-glyph dividers."
 }

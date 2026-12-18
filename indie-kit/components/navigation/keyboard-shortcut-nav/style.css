@@ -1,0 +1,146 @@
+/* Demo backdrop: a dark desk mat with a tiny dot grid. */
+.ik-demo { margin: 0; }
+.ik-demo__stage {
+  min-height: 100vh;
+  display: grid;
+  place-items: center;
+  padding: 16px;
+  box-sizing: border-box;
+  background-color: #1d1b22;
+  background-image: radial-gradient(#3a3744 1.5px, transparent 2px);
+  background-size: 20px 20px;
+}
+
+.ik-keyboard-shortcut-nav {
+  --ik-bg: #26232e;
+  --ik-panel: #f4efe2;
+  --ik-panel-text: #1b1824;
+  --ik-key-top: #f6f1e4;
+  --ik-key-side: #b8ae95;
+  --ik-key-text: #1b1824;
+  --ik-accent: #ff7a1a;
+  --ik-text: #f1ecdf;
+  --ik-font: "Courier New", Courier, monospace;
+  --ik-head-font: Impact, "Arial Narrow Bold", sans-serif;
+  --ik-press-time: 0.12s;
+  font-family: var(--ik-font);
+  color: var(--ik-text);
+  width: min(800px, 100%);
+  padding: clamp(14px, 3vw, 24px);
+  background: var(--ik-bg);
+  border: 4px solid #000000;
+  border-radius: 6px;
+  box-shadow: 0 0 0 4px var(--ik-accent), 8px 8px 0 4px #000000;
+  box-sizing: border-box;
+  position: relative;
+}
+.ik-keyboard-shortcut-nav *,
+.ik-keyboard-shortcut-nav *::before,
+.ik-keyboard-shortcut-nav *::after { box-sizing: border-box; }
+
+.ik-keyboard-shortcut-nav__top { display: flex; flex-wrap: wrap; align-items: baseline; justify-content: space-between; gap: 6px 18px; margin-bottom: 16px; }
+.ik-keyboard-shortcut-nav__title { margin: 0; font-family: var(--ik-head-font); font-weight: normal; font-size: clamp(30px, 7vw, 46px); letter-spacing: 0.04em; line-height: 1; }
+.ik-keyboard-shortcut-nav__title span { color: var(--ik-accent); }
+.ik-keyboard-shortcut-nav__tip { margin: 0; font-size: 14px; }
+.ik-keyboard-shortcut-nav__kbd,
+.ik-keyboard-shortcut-nav__key kbd {
+  font-family: inherit;
+  font-weight: bold;
+  color: var(--ik-key-text);
+  background: var(--ik-key-top);
+  border-radius: 5px;
+  box-shadow: 0 3px 0 var(--ik-key-side), 0 4px 0 #000000;
+}
+.ik-keyboard-shortcut-nav__kbd { display: inline-block; padding: 0 7px; margin: 0 2px; }
+
+.ik-keyboard-shortcut-nav__body { display: grid; grid-template-columns: minmax(150px, 220px) 1fr; gap: 20px; }
+.ik-keyboard-shortcut-nav__keys { list-style: none; margin: 0; padding: 0; display: grid; gap: 14px; align-content: start; }
+.ik-keyboard-shortcut-nav__key {
+  width: 100%;
+  display: flex;
+  align-items: center;
+  gap: 14px;
+  font: inherit;
+  font-size: 17px;
+  color: var(--ik-text);
+  background: transparent;
+  border: 0;
+  padding: 2px 0;
+  cursor: pointer;
+  text-align: left;
+}
+.ik-keyboard-shortcut-nav__key kbd {
+  display: grid;
+  place-items: center;
+  width: 54px;
+  height: 50px;
+  font-size: 24px;
+  border: 2px solid #000000;
+  transition: transform var(--ik-press-time), box-shadow var(--ik-press-time);
+}
+.ik-keyboard-shortcut-nav__key:hover span { text-decoration: underline; text-decoration-color: var(--ik-accent); text-decoration-thickness: 3px; text-underline-offset: 4px; }
+.ik-keyboard-shortcut-nav__key:focus-visible { outline: 3px solid var(--ik-accent); outline-offset: 4px; }
+.ik-keyboard-shortcut-nav__key[aria-pressed="true"] kbd,
+.ik-keyboard-shortcut-nav__key.ik-keyboard-shortcut-nav__key--down kbd {
+  background: var(--ik-accent);
+  transform: translateY(3px);
+  box-shadow: 0 0 0 var(--ik-key-side), 0 1px 0 #000000;
+}
+.ik-keyboard-shortcut-nav__key[aria-pressed="true"] span { color: var(--ik-accent); font-weight: bold; }
+.ik-keyboard-shortcut-nav__key[aria-pressed="true"] span::before { content: "\25B6\00a0"; }
+
+.ik-keyboard-shortcut-nav__screen {
+  min-height: 320px;
+  padding: clamp(14px, 3vw, 24px);
+  color: var(--ik-panel-text);
+  background: var(--ik-panel);
+  border: 3px solid #000000;
+  box-shadow: inset 0 0 0 3px var(--ik-key-side);
+  background-image: repeating-linear-gradient(0deg, rgba(0, 0, 0, 0.035) 0 1px, transparent 1px 4px);
+}
+.ik-keyboard-shortcut-nav__panel h2 { margin: 0 0 12px; font-family: var(--ik-head-font); font-weight: normal; font-size: 32px; letter-spacing: 0.06em; border-bottom: 4px solid var(--ik-accent); display: inline-block; }
+.ik-keyboard-shortcut-nav__panel p,
+.ik-keyboard-shortcut-nav__panel li { font-size: 16px; line-height: 1.55; margin: 0 0 10px; }
+.ik-keyboard-shortcut-nav__panel ul { margin: 0; padding-left: 20px; }
+.ik-keyboard-shortcut-nav__panel[hidden] { display: none; }
+.ik-keyboard-shortcut-nav__panel a { color: #a0360a; }
+.ik-keyboard-shortcut-nav__panel a:focus-visible { outline: 3px solid var(--ik-panel-text); outline-offset: 2px; }
+.ik-keyboard-shortcut-nav__swatches { display: flex; flex-wrap: wrap; gap: 8px; }
+.ik-keyboard-shortcut-nav__swatches i { display: block; width: 52px; height: 44px; border-radius: 6px; border: 2px solid #000000; background: var(--c, #e8c9a0); box-shadow: 0 4px 0 #00000055; }
+.ik-keyboard-shortcut-nav__swatches i:nth-child(2) { --c: #9ad1c0; }
+.ik-keyboard-shortcut-nav__swatches i:nth-child(3) { --c: #e58fa6; }
+.ik-keyboard-shortcut-nav__swatches i:nth-child(4) { --c: #7d8bd6; }
+.ik-keyboard-shortcut-nav__swatches i:nth-child(5) { --c: #f1d36b; }
+.ik-keyboard-shortcut-nav__swatches i:nth-child(6) { --c: #b0b0b0; }
+
+.ik-keyboard-shortcut-nav__toast {
+  position: absolute;
+  right: 18px;
+  bottom: 14px;
+  padding: 3px 10px;
+  font-size: 13px;
+  color: #1b1824;
+  background: var(--ik-accent);
+  border: 2px solid #000000;
+  opacity: 0;
+  transition: opacity 0.2s;
+}
+.ik-keyboard-shortcut-nav__toast--on { opacity: 1; }
+
+/* help hidden: the key legend shrinks to bare caps */
+.ik-keyboard-shortcut-nav--quiet .ik-keyboard-shortcut-nav__key span { display: none; }
+.ik-keyboard-shortcut-nav--quiet .ik-keyboard-shortcut-nav__body { grid-template-columns: 80px 1fr; }
+
+@media (max-width: 560px) {
+  .ik-keyboard-shortcut-nav__body { grid-template-columns: 1fr; }
+  .ik-keyboard-shortcut-nav__keys { grid-template-columns: repeat(3, 1fr); gap: 10px; }
+  .ik-keyboard-shortcut-nav__key { flex-direction: column; align-items: flex-start; gap: 6px; font-size: 14px; }
+  .ik-keyboard-shortcut-nav__key kbd { width: 46px; height: 42px; }
+  .ik-keyboard-shortcut-nav__screen { min-height: 220px; }
+  .ik-keyboard-shortcut-nav--quiet .ik-keyboard-shortcut-nav__body { grid-template-columns: 1fr; }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .ik-keyboard-shortcut-nav__key kbd,
+  .ik-keyboard-shortcut-nav__toast { transition: none; }
+}

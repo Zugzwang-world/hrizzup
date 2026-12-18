@@ -1,0 +1,29 @@
+{
+  "id": "content/events-list",
+  "name": "Events list",
+  "category": "content",
+  "pattern": "events-list",
+  "summary": "Band-flyer style dated events list with tilted date blocks, filter chips and an I'm-going toggle that remembers.",
+  "tags": ["events", "gigs", "calendar", "dates", "shows", "filter"],
+  "aesthetics": ["scene", "zine", "maximalist"],
+  "provenance": "common-pattern",
+  "sources": [],
+  "tokens": {
+    "--ik-font": "body font",
+    "--ik-heading-font": "title and date number font",
+    "--ik-bg": "panel background",
+    "--ik-card": "event card background",
+    "--ik-text": "main text colour",
+    "--ik-muted": "secondary text colour",
+    "--ik-pink": "accent colour",
+    "--ik-lime": "second accent colour",
+    "--ik-date-bg": "date block colour",
+    "--ik-date-text": "date block text colour",
+    "--ik-line": "outline colour"
+  },
+  "slots": ["title", "tagline", "events (date, name, blurb, tag)"],
+  "js": true,
+  "motion": "css",
+  "a11y": "Real time elements, an ordered list, filter chips and going buttons with aria-pressed, and a polite event count; reduced motion removes the pop.",
+  "seen_on": []
+}

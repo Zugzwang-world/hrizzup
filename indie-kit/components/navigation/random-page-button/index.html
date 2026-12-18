@@ -1,0 +1,48 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Surprise-me random page button - indie-kit</title>
+<link rel="stylesheet" href="style.css">
+</head>
+<body class="ik-demo">
+<main class="ik-demo__stage">
+<!-- ik:start -->
+<section class="ik-random-page-button" data-ik-spin="1300" aria-labelledby="ik-rpb-title">
+  <h1 class="ik-random-page-button__title" id="ik-rpb-title">&#9829; Mochi's Mystery Machine &#9829;</h1>
+  <p class="ik-random-page-button__sub">Can't pick a page? Let the capsule choose!</p>
+  <div class="ik-random-page-button__machine">
+    <div class="ik-random-page-button__dome" aria-hidden="true">
+      <span class="ik-random-page-button__ball ik-random-page-button__ball--a"></span>
+      <span class="ik-random-page-button__ball ik-random-page-button__ball--b"></span>
+      <span class="ik-random-page-button__ball ik-random-page-button__ball--c"></span>
+      <span class="ik-random-page-button__ball ik-random-page-button__ball--d"></span>
+    </div>
+    <div class="ik-random-page-button__screen">
+      <p class="ik-random-page-button__ticker" data-ik-ticker>? ? ?</p>
+    </div>
+    <button class="ik-random-page-button__button" type="button">Surprise me!</button>
+  </div>
+  <div class="ik-random-page-button__card" hidden>
+    <p class="ik-random-page-button__kicker">Your capsule says:</p>
+    <p class="ik-random-page-button__result"><a class="ik-random-page-button__go" href="#" data-ik-result>...</a></p>
+    <p class="ik-random-page-button__blurb" data-ik-blurb></p>
+  </div>
+  <p class="ik-random-page-button__history">Past pulls: <span data-ik-history>none yet</span></p>
+  <ul class="ik-random-page-button__pool" hidden>
+    <li data-ik-blurb="Forty-one photos of my cat Mochi asleep in boxes.">Box Cat Gallery</li>
+    <li data-ik-blurb="Handwritten recipes, mostly sugar, some rice.">Snack Recipes</li>
+    <li data-ik-blurb="Songs I loop while doing homework. Headphones recommended.">Study Playlist</li>
+    <li data-ik-blurb="Stickers, stamps and a very serious sticker policy.">Sticker Drawer</li>
+    <li data-ik-blurb="A diary entry about a rainy bus ride and a lost umbrella.">Rainy Day Diary</li>
+    <li data-ik-blurb="Friends' pages I think you should visit right now.">Friends Corner</li>
+    <li data-ik-blurb="Pixel drawings made at 2am. Please be kind to them.">Pixel Sketchbook</li>
+    <li data-ik-blurb="Ten wishes, nine achieved, one is a pony.">Wishing Well</li>
+  </ul>
+</section>
+<!-- ik:end -->
+</main>
+<script src="script.js"></script>
+</body>
+</html>

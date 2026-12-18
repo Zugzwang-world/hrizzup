@@ -1,0 +1,40 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Poll with result bars - indie-kit</title>
+<link rel="stylesheet" href="style.css">
+</head>
+<body class="ik-demo">
+<main class="ik-demo__stage">
+<!-- ik:start -->
+<section class="ik-poll-vote-widget" data-ik-base="41,23,58,12" aria-labelledby="ik-pvw-q">
+  <p class="ik-poll-vote-widget__bar-title">POLL.EXE <span aria-hidden="true">_ x</span></p>
+  <form class="ik-poll-vote-widget__form">
+    <fieldset class="ik-poll-vote-widget__set">
+      <legend class="ik-poll-vote-widget__q" id="ik-pvw-q">&gt; What should the site's mascot eat tonight?</legend>
+      <label class="ik-poll-vote-widget__opt"><input type="radio" name="ik-pvw" value="0"><span class="ik-poll-vote-widget__text">Cold noodles</span></label>
+      <label class="ik-poll-vote-widget__opt"><input type="radio" name="ik-pvw" value="1"><span class="ik-poll-vote-widget__text">Toast, but fancy</span></label>
+      <label class="ik-poll-vote-widget__opt"><input type="radio" name="ik-pvw" value="2"><span class="ik-poll-vote-widget__text">Leftover birthday cake</span></label>
+      <label class="ik-poll-vote-widget__opt"><input type="radio" name="ik-pvw" value="3"><span class="ik-poll-vote-widget__text">A single grape</span></label>
+    </fieldset>
+    <div class="ik-poll-vote-widget__actions">
+      <button type="submit" class="ik-poll-vote-widget__btn">[ VOTE ]</button>
+      <button type="button" class="ik-poll-vote-widget__btn ik-poll-vote-widget__btn--reset">[ RESET ]</button>
+      <span class="ik-poll-vote-widget__hint" role="status">pick one, then vote</span>
+    </div>
+  </form>
+  <ol class="ik-poll-vote-widget__results" hidden>
+    <li class="ik-poll-vote-widget__row"><span class="ik-poll-vote-widget__name">Cold noodles</span><span class="ik-poll-vote-widget__track"><span class="ik-poll-vote-widget__fill"></span></span><span class="ik-poll-vote-widget__pct"></span></li>
+    <li class="ik-poll-vote-widget__row"><span class="ik-poll-vote-widget__name">Toast, but fancy</span><span class="ik-poll-vote-widget__track"><span class="ik-poll-vote-widget__fill"></span></span><span class="ik-poll-vote-widget__pct"></span></li>
+    <li class="ik-poll-vote-widget__row"><span class="ik-poll-vote-widget__name">Leftover birthday cake</span><span class="ik-poll-vote-widget__track"><span class="ik-poll-vote-widget__fill"></span></span><span class="ik-poll-vote-widget__pct"></span></li>
+    <li class="ik-poll-vote-widget__row"><span class="ik-poll-vote-widget__name">A single grape</span><span class="ik-poll-vote-widget__track"><span class="ik-poll-vote-widget__fill"></span></span><span class="ik-poll-vote-widget__pct"></span></li>
+  </ol>
+  <p class="ik-poll-vote-widget__total"></p>
+</section>
+<!-- ik:end -->
+</main>
+<script src="script.js"></script>
+</body>
+</html>

@@ -1,0 +1,88 @@
+/* Demo backdrop: a moody living-room wall with striped wallpaper. */
+.ik-demo { margin: 0; }
+.ik-demo__stage {
+  min-height: 100vh;
+  box-sizing: border-box;
+  display: grid;
+  place-items: center;
+  padding: 18px 14px;
+  background-color: #2f4a43;
+  background-image: repeating-linear-gradient(90deg, rgba(255, 255, 255, 0.05) 0 18px, transparent 18px 36px);
+}
+
+/* Component */
+.ik-album-shelf-flip {
+  --ik-font: Georgia, "Times New Roman", serif;
+  --ik-mono: "Courier New", Courier, monospace;
+  --ik-wood: #8a5a2e;
+  --ik-wood-dark: #4b2d12;
+  --ik-wood-light: #b98350;
+  --ik-ink: #f6ead2;
+  --ik-sleeve-back: #efe3c6;
+  --ik-sleeve-ink: #2a1b0e;
+  --ik-accent: #e8602c;
+  --ik-flip: 0.7s;
+  width: min(100%, 880px);
+  font-family: var(--ik-font);
+  color: var(--ik-ink);
+}
+.ik-album-shelf-flip__title { margin: 0; font: italic bold clamp(22px, 5vw, 34px) var(--ik-font); text-shadow: 2px 2px 0 #00000066; }
+.ik-album-shelf-flip__hint { margin: 4px 0 16px; font: 13px var(--ik-mono); letter-spacing: 0.04em; opacity: 0.9; }
+.ik-album-shelf-flip__row { display: grid; grid-template-columns: repeat(5, minmax(0, 1fr)); gap: clamp(6px, 1.6vw, 16px); perspective: 1200px; align-items: end; }
+.ik-album-shelf-flip__album { position: relative; aspect-ratio: 1; min-width: 0; }
+.ik-album-shelf-flip__inner { position: absolute; inset: 0; transform-style: preserve-3d; transition: transform var(--ik-flip) cubic-bezier(0.3, 0.8, 0.3, 1); }
+.ik-album-shelf-flip__album--flipped .ik-album-shelf-flip__inner { transform: rotateY(180deg); }
+.ik-album-shelf-flip__album--flipped { z-index: 2; }
+.ik-album-shelf-flip__front,
+.ik-album-shelf-flip__back { position: absolute; inset: 0; backface-visibility: hidden; -webkit-backface-visibility: hidden; box-sizing: border-box; border: 2px solid #120a04; box-shadow: 3px 4px 0 rgba(0, 0, 0, 0.45); }
+.ik-album-shelf-flip__front { padding: 0; margin: 0; cursor: pointer; overflow: hidden; background: #333; text-align: left; font-family: var(--ik-font); }
+.ik-album-shelf-flip__front:hover { filter: brightness(1.1); }
+.ik-album-shelf-flip__art { position: absolute; inset: 0; }
+.ik-album-shelf-flip__cap {
+  position: absolute; left: 0; right: 0; bottom: 0; padding: 3px 5px;
+  font: bold clamp(8px, 1.6vw, 12px)/1.15 var(--ik-mono); color: #fff; background: rgba(0, 0, 0, 0.62);
+  overflow-wrap: anywhere;
+}
+.ik-album-shelf-flip__back {
+  transform: rotateY(180deg);
+  padding: clamp(4px, 1vw, 10px); overflow: hidden;
+  background: var(--ik-sleeve-back); color: var(--ik-sleeve-ink);
+  display: flex; flex-direction: column; gap: 2px;
+}
+.ik-album-shelf-flip__back h2 { margin: 0 0 2px; font: bold clamp(9px, 1.7vw, 13px)/1.1 var(--ik-font); border-bottom: 2px solid var(--ik-sleeve-ink); padding-bottom: 2px; overflow-wrap: anywhere; }
+.ik-album-shelf-flip__tracks { list-style: none; margin: 0; padding: 0; display: flex; flex-direction: column; gap: 1px; flex: 1; min-height: 0; }
+.ik-album-shelf-flip__song {
+  width: 100%; display: block; padding: 2px 2px; margin: 0; text-align: left; cursor: pointer;
+  font: clamp(8px, 1.5vw, 12px)/1.15 var(--ik-mono); color: var(--ik-sleeve-ink); background: transparent; border: 0; border-radius: 2px;
+  overflow-wrap: anywhere;
+}
+.ik-album-shelf-flip__song:hover { background: rgba(0, 0, 0, 0.1); }
+.ik-album-shelf-flip__song[aria-current="true"] { background: var(--ik-accent); color: #fff; }
+.ik-album-shelf-flip__album:not(.ik-album-shelf-flip__album--flipped) .ik-album-shelf-flip__back { visibility: hidden; transition: visibility 0s var(--ik-flip); }
+.ik-album-shelf-flip__album--flipped .ik-album-shelf-flip__front { visibility: hidden; transition: visibility 0s var(--ik-flip); }
+.ik-album-shelf-flip__plank {
+  height: 22px; margin-top: 6px;
+  background: linear-gradient(var(--ik-wood-light), var(--ik-wood) 40%, var(--ik-wood-dark));
+  border: 2px solid #1e1006; box-shadow: 0 10px 0 rgba(0, 0, 0, 0.35);
+}
+.ik-album-shelf-flip__bar { display: flex; flex-wrap: wrap; gap: 10px 14px; align-items: center; margin-top: 26px; padding: 10px 12px; background: rgba(0, 0, 0, 0.45); border: 2px solid var(--ik-wood-light); }
+.ik-album-shelf-flip__now { flex: 1 1 220px; margin: 0; font: bold 14px var(--ik-mono); min-width: 0; overflow-wrap: anywhere; }
+.ik-album-shelf-flip__stop { font: bold 13px var(--ik-mono); padding: 8px 12px; cursor: pointer; color: var(--ik-sleeve-ink); background: var(--ik-sleeve-back); border: 2px solid #120a04; box-shadow: 0 3px 0 #120a04; }
+.ik-album-shelf-flip__vol { display: flex; align-items: center; gap: 6px; font: 13px var(--ik-mono); }
+.ik-album-shelf-flip__slider { width: 100px; accent-color: var(--ik-accent); }
+.ik-album-shelf-flip button:focus-visible, .ik-album-shelf-flip input:focus-visible { outline: 3px solid #ffd23a; outline-offset: 2px; }
+
+/* Cover art, each its own little scene. */
+.ik-album-shelf-flip__art--tide { background: radial-gradient(circle at 50% 62%, #ffcf5c 0 18%, #ff8a3d 19% 30%, transparent 31%), repeating-radial-gradient(circle at 50% 62%, #146c78 0 8px, #0f5560 8px 16px); }
+.ik-album-shelf-flip__art--crane { background: linear-gradient(135deg, transparent 0 46%, #f6ead2 46% 54%, transparent 54%), linear-gradient(45deg, transparent 0 40%, #c4202e 40% 60%, transparent 60%), repeating-linear-gradient(90deg, #f6ead2 0 14px, #e7d8b6 14px 28px); }
+.ik-album-shelf-flip__art--bus { background: radial-gradient(circle at 80% 18%, #f6ead2 0 8%, transparent 9%), repeating-linear-gradient(90deg, #ffd45c 0 10px, transparent 10px 20px) 0 62% / 100% 16% no-repeat, linear-gradient(#10132c, #26306b); }
+.ik-album-shelf-flip__art--moss { background: radial-gradient(#9bd16a 1px, transparent 1.5px) 0 0 / 6px 6px, repeating-linear-gradient(0deg, #2d5a2f 0 5px, #234a26 5px 10px); }
+.ik-album-shelf-flip__art--comet { background: radial-gradient(circle at 76% 28%, #fff 0 5%, transparent 6%), linear-gradient(200deg, transparent 0 28%, rgba(255, 255, 255, 0.8) 29% 31%, transparent 32%), linear-gradient(160deg, #ff7eb6, #7a3bd1 60%, #28135c); }
+
+@media (max-width: 600px) {
+  .ik-album-shelf-flip__row { grid-template-columns: repeat(2, minmax(0, 1fr)); }
+  .ik-album-shelf-flip__album:last-child { grid-column: 1 / -1; width: 50%; justify-self: center; }
+}
+@media (prefers-reduced-motion: reduce) {
+  .ik-album-shelf-flip__inner { transition: none; }
+}

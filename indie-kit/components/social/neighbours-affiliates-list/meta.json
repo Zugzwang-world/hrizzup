@@ -1,0 +1,29 @@
+{
+  "id": "social/neighbours-affiliates-list",
+  "name": "Neighbours and affiliates list",
+  "category": "social",
+  "pattern": "neighbours-affiliates-list",
+  "summary": "A list of friend sites with CSS badges and blurbs, sortable, with visited ticks.",
+  "tags": ["friends", "links", "affiliates", "neighbours", "list", "badges"],
+  "aesthetics": ["web1", "90s", "maximalist"],
+  "provenance": "common-pattern",
+  "sources": [],
+  "tokens": {
+    "--ik-font": "body font",
+    "--ik-head-font": "heading font",
+    "--ik-page": "panel background",
+    "--ik-ink": "text colour",
+    "--ik-accent": "title and tick colour",
+    "--ik-link": "link colour",
+    "--ik-visited": "visited link colour",
+    "--ik-edge-light": "bevel highlight",
+    "--ik-edge-dark": "bevel shadow",
+    "--ik-banner-a": "banner stripe one",
+    "--ik-banner-b": "banner stripe two",
+    "--ik-row-alt": "alternate row colour"
+  },
+  "slots": ["intro text", "neighbour name", "blurb", "badge text", "footer note"],
+  "js": true,
+  "motion": "css",
+  "a11y": "Sort buttons expose pressed state, tally is a live region, badges are hidden decoration, focus rings are visible and reduced motion removes the slide-in."
+}

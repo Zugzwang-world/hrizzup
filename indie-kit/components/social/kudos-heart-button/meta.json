@@ -1,0 +1,26 @@
+{
+  "id": "social/kudos-heart-button",
+  "name": "Heart button with count",
+  "category": "social",
+  "pattern": "kudos-heart-button",
+  "summary": "A big glossy heart under a blog post that takes up to ten taps, floats hearts and keeps a count.",
+  "tags": ["like", "kudos", "heart", "count", "blog", "button"],
+  "aesthetics": ["glossy", "y2k", "kawaii"],
+  "provenance": "common-pattern",
+  "sources": [],
+  "tokens": {
+    "--ik-font": "font",
+    "--ik-card": "card colour",
+    "--ik-ink": "text colour",
+    "--ik-muted": "secondary text",
+    "--ik-heart": "filled heart colour",
+    "--ik-heart-dark": "heart outline and count colour",
+    "--ik-heart-off": "empty heart colour",
+    "--ik-edge": "border colour",
+    "--ik-pop-time": "pop animation length"
+  },
+  "slots": ["post meta", "headline", "excerpt", "count label", "starting count (data-ik-start)", "tap limit (data-ik-max)"],
+  "js": true,
+  "motion": "css",
+  "a11y": "Labelled button, live status line says how many you gave, undo is a real button, reduced motion removes pop and floating hearts."
+}

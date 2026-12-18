@@ -1,0 +1,76 @@
+/* Demo backdrop: a walnut shelf in a dim listening room. */
+.ik-demo { margin: 0; }
+.ik-demo__stage {
+  min-height: 100vh;
+  box-sizing: border-box;
+  display: grid;
+  place-items: center;
+  padding: 18px;
+  background-color: #2a1a12;
+  background-image:
+    repeating-linear-gradient(95deg, rgba(255, 190, 120, 0.06) 0 3px, transparent 3px 11px),
+    radial-gradient(ellipse at 50% 20%, rgba(255, 170, 70, 0.18), transparent 60%);
+}
+
+/* Component */
+.ik-volume-knob-rotary {
+  --ik-font: "Trebuchet MS", sans-serif;
+  --ik-mono: "Courier New", Courier, monospace;
+  --ik-panel: #1b1b1f;
+  --ik-panel-light: #3a3a42;
+  --ik-ink: #e8dcc0;
+  --ik-metal: #c9ccd1;
+  --ik-metal-dark: #6c7076;
+  --ik-glow: #ffb347;
+  --ik-mark: #1d1d22;
+  --ik-knob-size: clamp(84px, 18vw, 150px);
+  --ik-throw: 135deg;
+  width: min(100%, 760px);
+  box-sizing: border-box;
+  padding: clamp(12px, 3vw, 24px);
+  font-family: var(--ik-font);
+  color: var(--ik-ink);
+  background: linear-gradient(var(--ik-panel-light), var(--ik-panel) 12%);
+  border: 4px solid #0a0a0c;
+  border-radius: 6px;
+  box-shadow: inset 0 0 0 2px #55555e, 0 0 0 10px #5a3a22, 0 0 0 12px #2a180a, 0 20px 40px #000a;
+}
+.ik-volume-knob-rotary__head { display: flex; flex-wrap: wrap; justify-content: space-between; align-items: center; gap: 10px; }
+.ik-volume-knob-rotary__brand { margin: 0; font: bold clamp(20px, 5vw, 32px) Georgia, serif; letter-spacing: 0.3em; color: var(--ik-glow); text-shadow: 0 0 8px rgba(255, 179, 71, 0.45); }
+.ik-volume-knob-rotary__brand small { display: block; font: 11px var(--ik-mono); letter-spacing: 0.12em; color: var(--ik-ink); text-shadow: none; }
+.ik-volume-knob-rotary__power { display: flex; align-items: center; gap: 8px; padding: 8px 14px; cursor: pointer; font: bold 13px var(--ik-mono); letter-spacing: 0.1em; color: var(--ik-ink); background: linear-gradient(var(--ik-panel-light), #202026); border: 2px solid #0a0a0c; border-radius: 4px; box-shadow: 0 3px 0 #000; }
+.ik-volume-knob-rotary__lamp { width: 12px; height: 12px; border-radius: 50%; background: #3a1c10; box-shadow: inset 1px 1px 2px #000; }
+.ik-volume-knob-rotary__power[aria-pressed="true"] .ik-volume-knob-rotary__lamp { background: var(--ik-glow); box-shadow: 0 0 10px var(--ik-glow), 0 0 22px #ff7a00; }
+.ik-volume-knob-rotary__deck { display: flex; flex-wrap: wrap; align-items: center; justify-content: space-around; gap: 16px; margin: clamp(10px, 3vw, 24px) 0 6px; }
+.ik-volume-knob-rotary__unit { display: flex; flex-direction: column; align-items: center; gap: 10px; }
+.ik-volume-knob-rotary__unit--small { --ik-knob-size: clamp(60px, 12vw, 100px); }
+.ik-volume-knob-rotary__dial { position: relative; width: calc(var(--ik-knob-size) * 1.45); aspect-ratio: 1; display: grid; place-items: center; }
+.ik-volume-knob-rotary__ticks { position: absolute; inset: 0; }
+.ik-volume-knob-rotary__tick { position: absolute; left: 50%; top: 50%; width: 2px; height: 50%; margin-left: -1px; transform-origin: 50% 0; transform: rotate(calc(180deg + var(--a))); background: none; }
+.ik-volume-knob-rotary__tick::after { content: ""; position: absolute; bottom: 2px; left: 0; width: 2px; height: 8%; background: var(--ik-metal-dark); }
+.ik-volume-knob-rotary__tick--lit::after { background: var(--ik-glow); box-shadow: 0 0 6px var(--ik-glow); }
+.ik-volume-knob-rotary__tick--major::after { height: 11%; width: 3px; margin-left: -0.5px; }
+.ik-volume-knob-rotary__numeral { position: absolute; left: 50%; top: 50%; font: bold 11px var(--ik-mono); color: var(--ik-ink); transform: translate(-50%, -50%) rotate(var(--a)) translateY(calc(var(--ik-knob-size) * -0.73)) rotate(calc(var(--a) * -1)); }
+.ik-volume-knob-rotary__knob {
+  position: relative; width: var(--ik-knob-size); aspect-ratio: 1; border-radius: 50%; cursor: grab; touch-action: none; user-select: none;
+  background:
+    repeating-conic-gradient(from 0deg, rgba(0, 0, 0, 0.18) 0 2deg, transparent 2deg 5deg),
+    conic-gradient(from 20deg, #f4f5f7, var(--ik-metal) 15%, var(--ik-metal-dark) 30%, #e8eaee 50%, var(--ik-metal) 65%, var(--ik-metal-dark) 85%, #f4f5f7);
+  border: 3px solid #0d0d10;
+  box-shadow: 0 8px 14px #000c, inset 0 0 0 4px rgba(255, 255, 255, 0.35), inset 0 -6px 12px rgba(0, 0, 0, 0.4);
+  transform: rotate(var(--ik-angle, 0deg));
+}
+.ik-volume-knob-rotary__knob:active { cursor: grabbing; }
+.ik-volume-knob-rotary__cap { position: absolute; inset: 22%; border-radius: 50%; background: radial-gradient(circle at 35% 30%, #fafafa, var(--ik-metal) 55%, var(--ik-metal-dark)); box-shadow: inset 0 0 0 2px rgba(0, 0, 0, 0.25), 0 2px 5px rgba(0, 0, 0, 0.5); }
+.ik-volume-knob-rotary__cap i { position: absolute; left: 50%; top: -52%; width: 6px; height: 34%; margin-left: -3px; border-radius: 3px; background: var(--ik-mark); box-shadow: 0 0 0 1px rgba(255, 255, 255, 0.5); }
+.ik-volume-knob-rotary__knob:focus-visible { outline: 3px solid var(--ik-glow); outline-offset: 5px; }
+.ik-volume-knob-rotary__label { margin: 0; font: bold 13px var(--ik-mono); letter-spacing: 0.18em; }
+.ik-volume-knob-rotary__out { color: var(--ik-glow); margin-left: 6px; }
+.ik-volume-knob-rotary__meter { position: relative; width: clamp(130px, 28vw, 200px); aspect-ratio: 1.6; background: radial-gradient(ellipse at 50% 100%, #fff1c9, #e8c97e); border: 4px solid #0a0a0c; border-radius: 8px 8px 0 0; overflow: hidden; box-shadow: inset 0 0 14px rgba(120, 70, 0, 0.5); }
+.ik-volume-knob-rotary__needle { position: absolute; left: 50%; bottom: -4%; width: 2px; height: 84%; background: #8e1010; transform-origin: 50% 100%; transform: rotate(var(--ik-needle, -50deg)); transition: transform 0.12s; }
+.ik-volume-knob-rotary__scale { position: absolute; left: 0; right: 0; top: 10%; text-align: center; font: bold 11px var(--ik-mono); color: #3a2205; letter-spacing: 0.2em; }
+.ik-volume-knob-rotary__hint { margin: 10px 0 0; text-align: center; font: 12px var(--ik-mono); opacity: 0.85; }
+.ik-volume-knob-rotary__power:focus-visible { outline: 3px solid var(--ik-glow); outline-offset: 2px; }
+@media (prefers-reduced-motion: reduce) {
+  .ik-volume-knob-rotary__needle { transition: none; }
+}

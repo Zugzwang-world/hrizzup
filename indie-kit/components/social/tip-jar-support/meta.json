@@ -1,0 +1,29 @@
+{
+  "id": "social/tip-jar-support",
+  "name": "Tip jar",
+  "category": "social",
+  "pattern": "tip-jar-support",
+  "summary": "A glass jar that fills with falling coins and a goal meter; pick an amount and drop it in.",
+  "tags": ["tip", "donate", "support", "jar", "goal", "coins"],
+  "aesthetics": ["cottagecore", "handmade", "stationery"],
+  "provenance": "common-pattern",
+  "sources": [],
+  "tokens": {
+    "--ik-font": "font",
+    "--ik-card": "card background",
+    "--ik-ink": "text colour",
+    "--ik-muted": "secondary text",
+    "--ik-glass": "jar glass colour",
+    "--ik-outline": "jar outline",
+    "--ik-coin": "coin colour",
+    "--ik-coin-dark": "coin edge",
+    "--ik-lid": "lid and title colour",
+    "--ik-label": "jar label colour",
+    "--ik-accent": "meter and button colour",
+    "--ik-fall-time": "coin fall duration"
+  },
+  "slots": ["title", "pitch", "goal (data-ik-goal)", "starting coins (data-ik-start)", "jar label", "thank-you messages"],
+  "js": true,
+  "motion": "css",
+  "a11y": "Native radios in a fieldset and real buttons, progress given in text, status region for thanks, decorative jar hidden, reduced motion removes falling coins and transitions."
+}

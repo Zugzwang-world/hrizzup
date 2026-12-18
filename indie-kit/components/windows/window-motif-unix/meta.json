@@ -1,0 +1,27 @@
+{
+  "id": "windows/window-motif-unix",
+  "name": "Chunky workstation window",
+  "category": "windows",
+  "pattern": "window-motif-unix",
+  "summary": "Slab-framed workstation windows you can drag, raise, roll up, zoom and iconify on a stippled desktop.",
+  "tags": ["window", "workstation", "unix", "desktop", "draggable", "file-manager"],
+  "aesthetics": ["os-retro", "90s", "handmade"],
+  "provenance": "common-pattern",
+  "sources": [],
+  "tokens": {
+    "--ik-font": "UI font",
+    "--ik-mono": "monospace font",
+    "--ik-face": "window and button face",
+    "--ik-hi": "bevel highlight",
+    "--ik-lo": "bevel shadow",
+    "--ik-edge": "outer outline",
+    "--ik-title-on": "active title bar",
+    "--ik-title-off": "inactive title bar",
+    "--ik-ink": "text colour",
+    "--ik-border": "frame thickness"
+  },
+  "slots": ["window titles", "file entries and previews", "to-do text", "window positions"],
+  "js": true,
+  "motion": "css",
+  "a11y": "Window controls are labelled buttons with visible focus; the file list is a keyboard listbox; dragging is optional; reduced motion stops the meter."
+}

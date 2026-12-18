@@ -1,0 +1,42 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Pet rock - indie-kit</title>
+<link rel="stylesheet" href="style.css">
+</head>
+<body class="ik-demo">
+<main class="ik-demo__stage">
+<!-- ik:start -->
+<section class="ik-pet-rock" data-ik-name="Gerald" aria-label="Pet rock">
+  <header class="ik-pet-rock__head">
+    <h2 class="ik-pet-rock__title">Your Very Own Pet Rock</h2>
+    <p class="ik-pet-rock__sub">no feeding &middot; no walking &middot; no vet bills</p>
+  </header>
+  <div class="ik-pet-rock__box">
+    <p class="ik-pet-rock__bubble" aria-live="polite">...</p>
+    <button type="button" class="ik-pet-rock__rock" data-mood="content" aria-label="Pet the rock">
+      <span class="ik-pet-rock__brow ik-pet-rock__brow--l"></span>
+      <span class="ik-pet-rock__brow ik-pet-rock__brow--r"></span>
+      <span class="ik-pet-rock__eye ik-pet-rock__eye--l"></span>
+      <span class="ik-pet-rock__eye ik-pet-rock__eye--r"></span>
+      <span class="ik-pet-rock__mouth"></span>
+      <span class="ik-pet-rock__shine"></span>
+    </button>
+    <div class="ik-pet-rock__straw" aria-hidden="true"></div>
+  </div>
+  <div class="ik-pet-rock__row">
+    <button type="button" class="ik-pet-rock__btn" data-act="pet">Pet</button>
+    <button type="button" class="ik-pet-rock__btn" data-act="talk">Talk to it</button>
+    <button type="button" class="ik-pet-rock__btn" data-act="polish">Polish</button>
+    <button type="button" class="ik-pet-rock__btn" data-act="poke">Poke</button>
+    <button type="button" class="ik-pet-rock__btn ik-pet-rock__btn--ghost" data-act="reset">New rock</button>
+  </div>
+  <p class="ik-pet-rock__card">Mood: <strong class="ik-pet-rock__mood">content</strong> &middot; Bond: <span class="ik-pet-rock__bond">0</span>/100</p>
+</section>
+<!-- ik:end -->
+</main>
+<script src="script.js"></script>
+</body>
+</html>

@@ -1,0 +1,48 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Search and filter list - indie-kit</title>
+<link rel="stylesheet" href="style.css">
+</head>
+<body class="ik-demo">
+<main class="ik-demo__stage">
+<!-- ik:start -->
+<section class="ik-search-filter-list" aria-labelledby="ik-sfl-title">
+  <header class="ik-search-filter-list__head">
+    <h1 class="ik-search-filter-list__title" id="ik-sfl-title">Marguerite's Zine Drawer</h1>
+    <p class="ik-search-filter-list__sub">photocopied things i have hoarded since 2009. type to dig.</p>
+  </header>
+  <form class="ik-search-filter-list__controls" role="search" onsubmit="return false">
+    <label class="ik-search-filter-list__search">
+      <span class="ik-search-filter-list__label">Search the drawer</span>
+      <input class="ik-search-filter-list__input" type="search" placeholder="try: moth, bus, soup..." autocomplete="off">
+    </label>
+    <div class="ik-search-filter-list__chips" role="group" aria-label="Filter by kind">
+      <button type="button" class="ik-search-filter-list__chip" data-ik-filter="all" aria-pressed="true">all</button>
+      <button type="button" class="ik-search-filter-list__chip" data-ik-filter="comic" aria-pressed="false">comics</button>
+      <button type="button" class="ik-search-filter-list__chip" data-ik-filter="recipe" aria-pressed="false">recipes</button>
+      <button type="button" class="ik-search-filter-list__chip" data-ik-filter="travel" aria-pressed="false">travel</button>
+      <button type="button" class="ik-search-filter-list__chip" data-ik-filter="poetry" aria-pressed="false">poetry</button>
+    </div>
+    <button type="reset" class="ik-search-filter-list__reset">clear</button>
+  </form>
+  <p class="ik-search-filter-list__count" role="status" aria-live="polite"></p>
+  <ul class="ik-search-filter-list__list">
+    <li class="ik-search-filter-list__card" data-ik-kind="comic"><span class="ik-search-filter-list__no">No. 01</span><b>Moth Hours</b><i>a comic about a moth who runs a night shift</i><small>12 pages, 1 staple</small></li>
+    <li class="ik-search-filter-list__card" data-ik-kind="recipe"><span class="ik-search-filter-list__no">No. 02</span><b>Soup for Bad Weeks</b><i>nine soups, one pot, no excuses</i><small>8 pages, grease-stained</small></li>
+    <li class="ik-search-filter-list__card" data-ik-kind="travel"><span class="ik-search-filter-list__no">No. 03</span><b>The Night Bus to Nowhere Special</b><i>diary of a 14 hour coach ride</i><small>20 pages, one map</small></li>
+    <li class="ik-search-filter-list__card" data-ik-kind="poetry"><span class="ik-search-filter-list__no">No. 04</span><b>Small Hours, Small Poems</b><i>haiku-ish things written on receipts</i><small>6 pages, pink paper</small></li>
+    <li class="ik-search-filter-list__card" data-ik-kind="comic"><span class="ik-search-filter-list__no">No. 05</span><b>Bus Stop Ghosts</b><i>the ghosts wait too, but nobody comes</i><small>16 pages, glitter pen</small></li>
+    <li class="ik-search-filter-list__card" data-ik-kind="recipe"><span class="ik-search-filter-list__no">No. 06</span><b>Toast, Seventeen Ways</b><i>an unreasonable study of bread</i><small>10 pages, crumbs inside</small></li>
+    <li class="ik-search-filter-list__card" data-ik-kind="travel"><span class="ik-search-filter-list__no">No. 07</span><b>Lighthouse Coast Field Notes</b><i>sketches of moths, gulls and one angry goose</i><small>24 pages, sand</small></li>
+    <li class="ik-search-filter-list__card" data-ik-kind="poetry"><span class="ik-search-filter-list__no">No. 08</span><b>Letters to the Moon (Unsent)</b><i>thirty short ones, none answered</i><small>14 pages, blue ink</small></li>
+  </ul>
+  <p class="ik-search-filter-list__empty" hidden>Nothing in the drawer matches. The drawer is sorry.</p>
+</section>
+<!-- ik:end -->
+</main>
+<script src="script.js"></script>
+</body>
+</html>

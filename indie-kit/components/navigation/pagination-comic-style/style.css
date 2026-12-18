@@ -1,0 +1,120 @@
+/* Demo backdrop: newsprint with halftone dots. */
+.ik-demo { margin: 0; }
+.ik-demo__stage {
+  min-height: 100vh;
+  box-sizing: border-box;
+  display: grid;
+  place-items: center;
+  padding: 24px;
+  background-color: #efe6cf;
+  background-image: radial-gradient(rgba(60, 40, 20, 0.16) 1.4px, transparent 1.6px);
+  background-size: 9px 9px;
+}
+
+/* Component */
+.ik-pagination-comic-style {
+  --ik-font: "Comic Sans MS", "Comic Neue", "Chalkboard SE", cursive;
+  --ik-paper: #fffdf4;
+  --ik-ink: #1d1409;
+  --ik-accent: #d9381e;
+  --ik-accent-text: #ffffff;
+  --ik-btn: #ffd23f;
+  --ik-btn-dim: #cfc7ab;
+  --ik-panel-border: 4px;
+  --ik-focus: #1a4fa0;
+  width: min(820px, 100%);
+  box-sizing: border-box;
+  padding: 16px clamp(12px, 3vw, 24px) 20px;
+  font-family: var(--ik-font);
+  color: var(--ik-ink);
+  background: var(--ik-paper);
+  border: 4px solid var(--ik-ink);
+  box-shadow: 8px 8px 0 var(--ik-ink);
+}
+.ik-pagination-comic-style__head { text-align: center; margin-bottom: 12px; }
+.ik-pagination-comic-style__title {
+  margin: 0;
+  font: bold clamp(32px, 8vw, 54px) Impact, "Arial Narrow Bold", sans-serif;
+  letter-spacing: 0.05em;
+  text-transform: uppercase;
+  color: var(--ik-accent);
+  -webkit-text-stroke: 2px var(--ik-ink);
+  paint-order: stroke fill;
+  text-shadow: 4px 4px 0 var(--ik-ink);
+}
+.ik-pagination-comic-style__issue { margin: 6px 0 0; font-size: 14px; font-style: italic; }
+.ik-pagination-comic-style__strip {
+  display: grid;
+  grid-template-columns: repeat(3, 1fr);
+  gap: 8px;
+  padding: 8px;
+  background: var(--ik-ink);
+}
+.ik-pagination-comic-style__panel {
+  display: block;
+  width: 100%;
+  height: auto;
+  background: #fff;
+  border: var(--ik-panel-border) solid var(--ik-paper);
+  box-sizing: border-box;
+}
+.ik-pagination-comic-style__caption { margin: 10px 0 14px; text-align: center; font-weight: bold; font-size: 16px; }
+.ik-pagination-comic-style__nav { display: flex; flex-wrap: wrap; justify-content: center; gap: 8px; }
+.ik-pagination-comic-style__btn {
+  flex: 1 1 90px;
+  font: inherit;
+  font-weight: bold;
+  font-size: 16px;
+  padding: 9px 10px;
+  color: var(--ik-ink);
+  background: var(--ik-btn);
+  border: 3px solid var(--ik-ink);
+  box-shadow: 3px 3px 0 var(--ik-ink);
+  cursor: pointer;
+  text-transform: uppercase;
+  letter-spacing: 0.04em;
+}
+.ik-pagination-comic-style__btn:hover:not(:disabled) { transform: translate(-1px, -1px); box-shadow: 4px 4px 0 var(--ik-ink); }
+.ik-pagination-comic-style__btn:active:not(:disabled) { transform: translate(3px, 3px); box-shadow: none; }
+.ik-pagination-comic-style__btn:disabled { background: var(--ik-btn-dim); color: #5b5338; cursor: not-allowed; box-shadow: none; }
+.ik-pagination-comic-style__btn--latest { background: var(--ik-accent); color: var(--ik-accent-text); }
+.ik-pagination-comic-style__btn:focus-visible { outline: 3px solid var(--ik-focus); outline-offset: 2px; }
+.ik-pagination-comic-style__archive {
+  list-style: none;
+  margin: 14px 0 0;
+  padding: 10px;
+  display: grid;
+  grid-template-columns: repeat(auto-fill, minmax(150px, 1fr));
+  gap: 6px;
+  border: 3px dashed var(--ik-ink);
+  background: #f6efd8;
+}
+.ik-pagination-comic-style__archive[hidden] { display: none; }
+.ik-pagination-comic-style__entry {
+  width: 100%;
+  font: inherit;
+  font-size: 14px;
+  text-align: left;
+  padding: 6px 8px;
+  color: var(--ik-ink);
+  background: transparent;
+  border: 0;
+  border-bottom: 2px dotted var(--ik-ink);
+  cursor: pointer;
+}
+.ik-pagination-comic-style__entry:hover { background: var(--ik-btn); }
+.ik-pagination-comic-style__entry:focus-visible { outline: 3px solid var(--ik-focus); }
+.ik-pagination-comic-style__entry[aria-current="true"] { background: var(--ik-accent); color: var(--ik-accent-text); }
+.ik-pagination-comic-style__strip.is-turning { animation: ik-pagination-comic-style-turn 0.3s ease-out; }
+@keyframes ik-pagination-comic-style-turn {
+  from { opacity: 0.3; transform: translateX(14px); }
+  to { opacity: 1; transform: none; }
+}
+@media (max-width: 560px) {
+  .ik-pagination-comic-style__strip { grid-template-columns: 1fr; }
+}
+@media (prefers-reduced-motion: reduce) {
+  .ik-pagination-comic-style__strip.is-turning { animation: none; }
+  .ik-pagination-comic-style__btn:hover:not(:disabled),
+  .ik-pagination-comic-style__btn:active:not(:disabled) { transform: none; }
+}

@@ -1,0 +1,33 @@
+{
+  "id": "layouts/caution-tape-gate",
+  "name": "Caution tape gate",
+  "category": "layouts",
+  "pattern": "splash-enter-page",
+  "summary": "A yellow-and-black entrance page: a welcome sticker, two scrolling lines of caution tape, bulleted warnings and a big ENTER WEBSITE link.",
+  "tags": ["splash", "caution", "tape", "warnings", "enter", "construction"],
+  "aesthetics": ["web1", "90s", "maximalist"],
+  "provenance": "observed",
+  "sources": [
+    {
+      "site": "underwhite.neocities.org",
+      "url": "https://underwhite.neocities.org/",
+      "note": "A welcome animation, two repeated lines of caution tape, a bulleted list of warnings and an ENTER WEBSITE link."
+    }
+  ],
+  "tokens": {
+    "--ik-font": "body font",
+    "--ik-display": "headline and button font",
+    "--ik-yellow": "tape and button text colour",
+    "--ik-black": "tape stripes, borders and button",
+    "--ik-concrete": "page background",
+    "--ik-ink": "text colour",
+    "--ik-red": "welcome sticker and button shadow",
+    "--ik-stripe": "width of each tape stripe",
+    "--ik-scroll-time": "time for the tape text to run"
+  },
+  "slots": ["tape word", "welcome text", "title", "warning bullets", "enter label"],
+  "js": true,
+  "motion": "css",
+  "a11y": "Tape and welcome sticker are aria-hidden decoration; warnings are a real list; motion stops under reduced motion.",
+  "seen_on": []
+}

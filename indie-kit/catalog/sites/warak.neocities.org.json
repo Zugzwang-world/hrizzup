@@ -1,14 +1,14 @@
 {
-  "title": "warak.neocities.org",
-  "summary": "Nothing could be read: fetch failed with a client error.",
-  "site": "warak.neocities.org",
-  "url": "https://warak.neocities.org",
-  "palette": [],
-  "fonts": [],
-  "third_party": [],
-  "aesthetics": [],
-  "elements": [],
-  "fetched": [],
-  "layout": "",
-  "notable": ""
+ "site": "warak.neocities.org",
+ "url": "https://warak.neocities.org",
+ "title": "warak",
+ "fetched": [],
+ "summary": "Not readable: fetch failed.",
+ "aesthetics": [],
+ "palette": [],
+ "fonts": [],
+ "layout": "",
+ "elements": [],
+ "third_party": [],
+ "notable": ""
 }

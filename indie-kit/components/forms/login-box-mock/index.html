@@ -1,0 +1,39 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Member login box - indie-kit</title>
+<link rel="stylesheet" href="style.css">
+</head>
+<body class="ik-demo">
+<main class="ik-demo__stage">
+<div class="ik-demo__scene">
+  <p class="ik-demo__kicker">&#9760; the midnight society &#9760;</p>
+  <p class="ik-demo__hint">hint for the demo: the password is <code>bats</code></p>
+  <!-- ik:start -->
+  <form class="ik-login-box-mock" action="#" data-ik-password="bats" novalidate>
+    <h2 class="ik-login-box-mock__title">Members Only</h2>
+    <p class="ik-login-box-mock__sub">speak, friend, and enter</p>
+    <label class="ik-login-box-mock__field">
+      <span>Handle</span>
+      <input class="ik-login-box-mock__input" type="text" name="handle" autocomplete="off" placeholder="nightcrawler13">
+    </label>
+    <label class="ik-login-box-mock__field">
+      <span>Password</span>
+      <span class="ik-login-box-mock__pw">
+        <input class="ik-login-box-mock__input" type="password" name="pw" placeholder="shh...">
+        <button class="ik-login-box-mock__peek" type="button" aria-pressed="false">show</button>
+      </span>
+    </label>
+    <label class="ik-login-box-mock__remember"><input type="checkbox" name="remember" checked> keep me in the crypt</label>
+    <p class="ik-login-box-mock__msg" role="alert"></p>
+    <button class="ik-login-box-mock__submit" type="submit">Enter the Crypt</button>
+    <p class="ik-login-box-mock__links"><a href="#">forgot password?</a> &middot; <a href="#">join the society</a></p>
+  </form>
+  <!-- ik:end -->
+</div>
+</main>
+<script src="script.js"></script>
+</body>
+</html>

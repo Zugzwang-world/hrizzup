@@ -1,0 +1,27 @@
+{
+  "id": "text-effects/count-up-number",
+  "name": "Count-up number",
+  "category": "text-effects",
+  "pattern": "count-up-number",
+  "summary": "Statistic numbers that count up from zero with an ease-out when scrolled into view, with prefix, suffix, decimals and a replay button.",
+  "tags": ["counter", "stats", "numbers", "scroll", "animation", "dashboard"],
+  "aesthetics": ["handmade", "maximalist", "minimal"],
+  "provenance": "common-pattern",
+  "sources": [],
+  "tokens": {
+    "--ik-font": "big number font",
+    "--ik-body-font": "label font",
+    "--ik-ink": "text and outline colour",
+    "--ik-card-a": "first card colour",
+    "--ik-card-b": "second card colour",
+    "--ik-card-c": "third card colour",
+    "--ik-card-d": "fourth card colour",
+    "--ik-board": "panel colour",
+    "--ik-accent": "stripe and button colour"
+  },
+  "slots": ["numbers (data-ik-to)", "decimals (data-ik-decimals)", "prefix and suffix spans", "labels", "duration (data-ik-duration)"],
+  "js": true,
+  "motion": "js",
+  "a11y": "The final numbers are in the HTML, so without script they still read correctly; the replay is a native button; with reduced motion the final numbers show immediately.",
+  "seen_on": []
+}

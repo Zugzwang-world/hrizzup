@@ -1,0 +1,29 @@
+{
+  "id": "widgets/rpg-stats-sheet",
+  "name": "RPG stats sheet",
+  "category": "widgets",
+  "pattern": "rpg-stats-sheet",
+  "summary": "A parchment character sheet with a point-buy pip grid, a calling selector and live health, wonder and speed bars.",
+  "tags": ["rpg", "stats", "character", "sheet", "bars", "fantasy"],
+  "aesthetics": ["stationery", "handmade", "gothic"],
+  "provenance": "common-pattern",
+  "sources": [],
+  "tokens": {
+    "--ik-font": "body font",
+    "--ik-display": "title font",
+    "--ik-parchment": "paper centre colour",
+    "--ik-parchment-dark": "paper edge colour",
+    "--ik-ink": "text colour",
+    "--ik-ink-soft": "lines and borders",
+    "--ik-red": "name and bonus accent",
+    "--ik-hp": "hearth bar",
+    "--ik-mp": "wonder bar",
+    "--ik-sp": "swiftness bar",
+    "--ik-stat": "base stat pips"
+  },
+  "slots": ["name", "motto", "callings and stats in script.js", "point pool (data-ik-points)"],
+  "js": true,
+  "motion": "css",
+  "a11y": "Native select and buttons with spoken names, limits disable buttons, pool is polite, reduced motion removes bar easing.",
+  "seen_on": []
+}

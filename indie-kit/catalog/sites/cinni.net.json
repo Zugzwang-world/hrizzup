@@ -1,14 +1,85 @@
 {
   "site": "cinni.net",
   "url": "https://cinni.net",
-  "title": "",
-  "fetched": [],
-  "summary": "Not read: the shared WebFetch budget (100 per hour) was exhausted before this site could be fetched.",
-  "aesthetics": [],
+  "title": "cinni.net",
+  "fetched": [
+    "https://cinni.net/",
+    "https://cinni.net/toybox/",
+    "https://cinni.net/theme/"
+  ],
+  "summary": "A large cute web-hobbyist hub with about 29 nav entries, a theme switcher and many toys. Kawaii, generous, deeply cross-linked.",
+  "aesthetics": [
+    "kawaii",
+    "pastel",
+    "web-hobbyist"
+  ],
   "palette": [],
   "fonts": [],
-  "layout": "",
-  "elements": [],
-  "third_party": [],
-  "notable": ""
+  "layout": "Single column: banner with wing icons, badge row, 'change theme' link, long icon-bulleted nav list. Sub-pages are simple link-card indexes.",
+  "elements": [
+    {
+      "pattern": "theme-switcher",
+      "category": "widgets",
+      "where": "https://cinni.net/",
+      "desc": "A change-theme link near the top; a theme page offers skins, desktop icons, layouts and css snippets as a two-column grid of link cards.",
+      "standout": true
+    },
+    {
+      "pattern": "icon-button-nav",
+      "category": "navigation",
+      "where": "https://cinni.net/",
+      "desc": "Nav list of about 29 items each preceded by a small pixel icon.",
+      "standout": false
+    },
+    {
+      "pattern": "status-mood-widget",
+      "category": "social",
+      "where": "https://cinni.net/",
+      "desc": "Mood display widget with pastel purple and blue colours plus a live game online-status image.",
+      "standout": false
+    },
+    {
+      "pattern": "badge-new-hot",
+      "category": "decorations",
+      "where": "https://cinni.net/toybox/",
+      "desc": "New and work-in-progress tags placed beside category labels.",
+      "standout": false
+    },
+    {
+      "pattern": "index-card-grid",
+      "category": "layouts",
+      "where": "https://cinni.net/theme/",
+      "desc": "Four equal cards in a two-by-two grid, each with an animated thumbnail and heart-framed lowercase label.",
+      "standout": false
+    },
+    {
+      "pattern": "guestbook-classic",
+      "category": "social",
+      "where": "https://cinni.net/",
+      "desc": "Guestbook as a link to a hosted service.",
+      "standout": false
+    },
+    {
+      "pattern": "button-wall-88x31",
+      "category": "social",
+      "where": "https://cinni.net/",
+      "desc": "Row of badges for gif shop, entrance and exit site, oekaki and RSS.",
+      "standout": false
+    },
+    {
+      "pattern": "new:toybox-category-index",
+      "category": "content",
+      "where": "https://cinni.net/toybox/",
+      "desc": "Toybox page lists rows of categories, each an animated gif icon plus lowercase label, with an updated note flanked by small wings.",
+      "standout": false
+    }
+  ],
+  "third_party": [
+    "piclog",
+    "imood",
+    "Furcadia status",
+    "SmartGB",
+    "Ko-fi"
+  ],
+  "notable": "A theme page and swappable skins, and a toybox index with gif-icon categories."
 }

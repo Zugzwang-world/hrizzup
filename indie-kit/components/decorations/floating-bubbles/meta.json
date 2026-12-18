@@ -1,0 +1,30 @@
+{
+  "id": "decorations/floating-bubbles",
+  "name": "Floating bubbles",
+  "category": "decorations",
+  "pattern": "floating-bubbles",
+  "summary": "A fish-tank panel where glassy bubbles rise and sway behind a text card; poke one to pop it.",
+  "tags": ["bubbles", "rising", "aquarium", "pop", "background", "water"],
+  "aesthetics": ["handmade", "nature", "2000s"],
+  "provenance": "common-pattern",
+  "sources": [],
+  "tokens": {
+    "--ik-water-top": "water colour at the surface",
+    "--ik-water-bottom": "water colour at the bottom",
+    "--ik-bubble-rim": "bubble outline colour",
+    "--ik-bubble-fill": "faint bubble tint",
+    "--ik-glass": "tank glass border",
+    "--ik-sand": "gravel colour",
+    "--ik-weed": "seaweed colour",
+    "--ik-card-bg": "text card background",
+    "--ik-card-ink": "text card colour",
+    "--ik-font": "font stack",
+    "--ik-tank-height": "height of the tank and how far bubbles travel",
+    "--ik-float-time": "reserved speed token for restyles"
+  },
+  "slots": ["card title", "card text", "bubble count (data-ik-count)"],
+  "js": true,
+  "motion": "css",
+  "a11y": "Bubbles are decorative and hidden from keyboards; the Blow bubbles button and the pop count (live region) are the accessible parts; reduced motion freezes bubbles in place.",
+  "seen_on": []
+}

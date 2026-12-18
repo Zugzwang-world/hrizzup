@@ -1,0 +1,40 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Corner music toggle - indie-kit</title>
+<link rel="stylesheet" href="style.css">
+</head>
+<body class="ik-demo">
+<main class="ik-demo__stage">
+<article class="ik-demo__page">
+  <p class="ik-demo__kicker">~ moth's garden notes ~</p>
+  <h1 class="ik-demo__title">What bloomed this week</h1>
+  <p>The night-scented stock finally opened on Tuesday, right as the neighbour's porch light went out. I sat on the back step with tea and counted eleven moths. Eleven! One of them wore what I can only describe as a tiny fur collar.</p>
+  <p>The foxgloves are leaning again. I tied them up with the green wool from the sock that never became a sock. Next week: seed swap, slug diplomacy, and a map of where the bumblebees sleep.</p>
+  <p class="ik-demo__hint">Psst: there is a little speaker in the bottom corner. The page is silent until you tap it. Promise.</p>
+</article>
+<!-- ik:start -->
+<div class="ik-bgm-toggle-corner" data-ik-corner="right" data-ik-volume="0.5">
+  <p class="ik-bgm-toggle-corner__tip" id="ik-bgm-tip">tap for garden music</p>
+  <div class="ik-bgm-toggle-corner__panel">
+    <label class="ik-bgm-toggle-corner__vol">
+      <span class="ik-bgm-toggle-corner__sr">Music volume</span>
+      <input class="ik-bgm-toggle-corner__slider" type="range" min="0" max="100" value="50">
+    </label>
+    <button type="button" class="ik-bgm-toggle-corner__button" aria-pressed="false" aria-label="Background music" aria-describedby="ik-bgm-tip">
+      <svg class="ik-bgm-toggle-corner__icon" viewBox="0 0 16 16" width="32" height="32" shape-rendering="crispEdges" aria-hidden="true" xmlns="http://www.w3.org/2000/svg">
+        <path class="ik-bgm-toggle-corner__body" d="M2 6h3l4-3v10l-4-3H2z"/>
+        <path class="ik-bgm-toggle-corner__wave ik-bgm-toggle-corner__wave--1" d="M11 6h1v4h-1z"/>
+        <path class="ik-bgm-toggle-corner__wave ik-bgm-toggle-corner__wave--2" d="M13 4h1v8h-1z"/>
+        <path class="ik-bgm-toggle-corner__mute" d="M11 5h1v1h1v1h1V6h1v1h-1v1h1v1h-1v1h-1V9h-1v1h-1V9h1V8h-1V7h1V6h-1z"/>
+      </svg>
+    </button>
+  </div>
+</div>
+<!-- ik:end -->
+</main>
+<script src="script.js"></script>
+</body>
+</html>

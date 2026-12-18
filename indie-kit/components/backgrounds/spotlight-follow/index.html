@@ -1,0 +1,70 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Spotlight follow background - indie-kit</title>
+<link rel="stylesheet" href="style.css">
+</head>
+<body class="ik-demo">
+<main class="ik-demo__stage">
+<!-- ik:start -->
+<div class="ik-spotlight-follow" data-ik-radius="170" data-ik-idle="2500">
+  <svg class="ik-spotlight-follow__scene" viewBox="0 0 900 600" preserveAspectRatio="xMidYMid slice" aria-hidden="true" focusable="false">
+    <defs>
+      <pattern id="ik-spotlight-follow-bricks" width="90" height="40" patternUnits="userSpaceOnUse">
+        <rect width="90" height="40" class="ik-spotlight-follow__brick"/>
+        <path d="M0 0H90M0 20H90M0 40H90M0 0V20M45 20V40" class="ik-spotlight-follow__mortar"/>
+      </pattern>
+    </defs>
+    <rect width="900" height="600" fill="url(#ik-spotlight-follow-bricks)"/>
+    <g class="ik-spotlight-follow__chalk ik-spotlight-follow__c1">
+      <text x="70" y="90" transform="rotate(-5 70 90)" font-size="30">psst. you found the back room!</text>
+      <path d="M95 112 C 140 140, 190 135, 215 175" fill="none" stroke-width="3" stroke-linecap="round"/>
+      <path d="M215 175 l-16 -2 M215 175 l-3 -16" fill="none" stroke-width="3" stroke-linecap="round"/>
+      <text x="520" y="560" font-size="24" transform="rotate(2 520 560)">mind the third stair (it bites)</text>
+      <text x="40" y="330" font-size="22" transform="rotate(-90 40 330)">lost &amp; found closet est. 1998</text>
+    </g>
+    <g class="ik-spotlight-follow__chalk ik-spotlight-follow__c2">
+      <text x="330" y="310" font-size="26" transform="rotate(-3 330 310)">the cat knows the door code</text>
+      <text x="330" y="338" font-size="22" transform="rotate(-3 330 338)">(it is 4 - 4 - 1 - 9)</text>
+      <path d="M640 440 l50 50 M690 440 l-50 50" fill="none" stroke-width="9" stroke-linecap="round"/>
+      <path d="M130 500 C 220 420, 330 560, 430 480 S 580 410, 636 448" fill="none" stroke-width="3" stroke-dasharray="3 12" stroke-linecap="round"/>
+      <text x="560" y="410" font-size="20">treasure: one (1) sandwich</text>
+      <circle cx="760" cy="60" r="30" fill="none" stroke-width="3"/>
+      <path d="M770 36 a 26 26 0 1 0 0 48 a 20 20 0 1 1 0 -48z" stroke-width="2"/>
+    </g>
+    <g class="ik-spotlight-follow__chalk ik-spotlight-follow__c3">
+      <path d="M700 150 c -4 -50 62 -60 66 0 v 52 l -11 -10 l -11 12 l -11 -12 l -11 12 l -11 -10z" fill="none" stroke-width="3" stroke-linejoin="round"/>
+      <circle cx="722" cy="150" r="4"/><circle cx="745" cy="150" r="4"/>
+      <path d="M724 168 q 10 9 20 0" fill="none" stroke-width="3" stroke-linecap="round"/>
+      <text x="690" y="235" font-size="20">boo, politely</text>
+      <path d="M120 260 c 0 -22 34 -22 34 0 c 0 -22 34 -22 34 0 c 0 24 -34 48 -34 48 c 0 0 -34 -24 -34 -48z" transform="translate(0 20)" fill="none" stroke-width="3" stroke-linejoin="round"/>
+      <text x="108" y="355" font-size="20">o.k. + you</text>
+      <polyline points="560,150 600,190 650,170 690,120" fill="none" stroke-width="2"/>
+      <circle cx="560" cy="150" r="4"/><circle cx="600" cy="190" r="4"/><circle cx="650" cy="170" r="4"/><circle cx="690" cy="120" r="4"/>
+      <text x="470" y="215" font-size="18">the Wobbly Ladle (a constellation)</text>
+      <text x="260" y="450" font-size="18" transform="rotate(4 260 450)">if you read this, we are friends now</text>
+      <path d="M470 80 l8 18 l20 2 l-15 13 l5 20 l-18 -11 l-18 11 l5 -20 l-15 -13 l20 -2z" fill="none" stroke-width="3" stroke-linejoin="round"/>
+    </g>
+  </svg>
+  <div class="ik-spotlight-follow__dark" aria-hidden="true"></div>
+  <article class="ik-spotlight-follow__card">
+    <p class="ik-spotlight-follow__kicker">odalys's lost &amp; found closet</p>
+    <h1 class="ik-spotlight-follow__title">Bring a light.</h1>
+    <p class="ik-spotlight-follow__text">The closet is dark on purpose. Wave your lantern across the wall to read what the last visitors scribbled. Taps and arrow keys steer it too.</p>
+    <label class="ik-spotlight-follow__row">lantern size
+      <input class="ik-spotlight-follow__size" type="range" min="90" max="300" value="170">
+    </label>
+    <label class="ik-spotlight-follow__row">
+      <input class="ik-spotlight-follow__wander" type="checkbox" checked>
+      let it wander when I stop
+    </label>
+    <p class="ik-spotlight-follow__links"><a href="#">Sign the wall</a> <a href="#">Lost property</a></p>
+  </article>
+</div>
+<!-- ik:end -->
+</main>
+<script src="script.js"></script>
+</body>
+</html>

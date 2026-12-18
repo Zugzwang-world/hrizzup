@@ -1,0 +1,69 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>TV channel home - indie-kit</title>
+<link rel="stylesheet" href="style.css">
+</head>
+<body class="ik-demo">
+<main class="ik-demo__stage">
+<!-- ik:start -->
+<div class="ik-tv-channel-home">
+  <div class="ik-tv-channel-home__set">
+    <span class="ik-tv-channel-home__ant ik-tv-channel-home__ant--l" aria-hidden="true"></span><span class="ik-tv-channel-home__ant ik-tv-channel-home__ant--r" aria-hidden="true"></span>
+    <div class="ik-tv-channel-home__body">
+      <div class="ik-tv-channel-home__bezel">
+        <div class="ik-tv-channel-home__screen" data-ik-on="true">
+          <span class="ik-tv-channel-home__osd" aria-hidden="true">CH 01</span>
+          <div class="ik-tv-channel-home__show" id="ik-tch-show" role="region" aria-live="polite" aria-label="Channel content">
+            <section class="ik-tv-channel-home__ch" data-ik-ch="1">
+              <h1 class="ik-tv-channel-home__big">Channel Zero-One</h1>
+              <p class="ik-tv-channel-home__lead">Welcome to <b>Bob's Snack Hour</b>, the only website that is also a television. I'm Bob Alvarado-Finch. Press a number on the set to change the channel.</p>
+              <p class="ik-tv-channel-home__crawl">TONIGHT: crisps, cartoons, and a heated debate about toast. Stay tuned.</p>
+            </section>
+            <section class="ik-tv-channel-home__ch" data-ik-ch="2" hidden>
+              <h2 class="ik-tv-channel-home__big">Channel 02 &middot; Meet Bob</h2>
+              <p class="ik-tv-channel-home__lead">Thirty-four, night-shift librarian, collector of cereal-box toys. Lives with a one-eyed goldfish named Admiral. Believes every website deserves a theme tune.</p>
+            </section>
+            <section class="ik-tv-channel-home__ch" data-ik-ch="3" hidden>
+              <h2 class="ik-tv-channel-home__big">Channel 03 &middot; The Shows</h2>
+              <ul class="ik-tv-channel-home__guide"><li><a href="#">Toast Wars</a> <span>weekly review</span></li><li><a href="#">Goldfish Cam</a> <span>live-ish</span></li><li><a href="#">Cereal Toy Vault</a> <span>archive</span></li><li><a href="#">Late Night Links</a> <span>nightly</span></li></ul>
+            </section>
+            <section class="ik-tv-channel-home__ch" data-ik-ch="4" hidden>
+              <h2 class="ik-tv-channel-home__big">Channel 04 &middot; Schedule</h2>
+              <dl class="ik-tv-channel-home__sched"><dt>6:00</dt><dd>Morning Crumbs</dd><dt>9:30</dt><dd>Shelving Hour (silent)</dd><dt>14:00</dt><dd>Admiral's Big Swim</dd><dt>22:00</dt><dd>The Bob Report</dd></dl>
+            </section>
+            <section class="ik-tv-channel-home__ch" data-ik-ch="5" hidden>
+              <h2 class="ik-tv-channel-home__big">Channel 05 &middot; Call In</h2>
+              <p class="ik-tv-channel-home__lead">Phone lines are imaginary. Write to <a href="#">bob [at] snackhour.example</a> and Admiral will read it aloud.</p>
+            </section>
+          </div>
+          <span class="ik-tv-channel-home__static" aria-hidden="true"></span>
+          <span class="ik-tv-channel-home__glass" aria-hidden="true"></span>
+        </div>
+      </div>
+      <div class="ik-tv-channel-home__panel">
+        <p class="ik-tv-channel-home__brand">SNACKVISION</p>
+        <div class="ik-tv-channel-home__buttons" role="group" aria-label="Channels">
+          <button type="button" class="ik-tv-channel-home__btn" data-ik-set="1" aria-pressed="true">1<small>Home</small></button>
+          <button type="button" class="ik-tv-channel-home__btn" data-ik-set="2" aria-pressed="false">2<small>About</small></button>
+          <button type="button" class="ik-tv-channel-home__btn" data-ik-set="3" aria-pressed="false">3<small>Shows</small></button>
+          <button type="button" class="ik-tv-channel-home__btn" data-ik-set="4" aria-pressed="false">4<small>Guide</small></button>
+          <button type="button" class="ik-tv-channel-home__btn" data-ik-set="5" aria-pressed="false">5<small>Contact</small></button>
+        </div>
+        <div class="ik-tv-channel-home__row">
+          <button type="button" class="ik-tv-channel-home__knob" data-ik-step="1" aria-label="Next channel"><i aria-hidden="true"></i></button>
+          <button type="button" class="ik-tv-channel-home__power" data-ik-power aria-pressed="true">Power</button>
+        </div>
+        <p class="ik-tv-channel-home__grille" aria-hidden="true"></p>
+      </div>
+    </div>
+    <span class="ik-tv-channel-home__feet" aria-hidden="true"></span>
+  </div>
+</div>
+<!-- ik:end -->
+</main>
+<script src="script.js"></script>
+</body>
+</html>

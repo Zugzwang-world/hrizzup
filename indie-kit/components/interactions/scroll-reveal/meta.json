@@ -1,0 +1,27 @@
+{
+  "id": "interactions/scroll-reveal",
+  "name": "Scroll reveal",
+  "category": "interactions",
+  "pattern": "scroll-reveal",
+  "summary": "A photocopied zine in a scroll box whose blocks rise, slide, stamp or spin into view as you scroll.",
+  "tags": ["scroll", "reveal", "fade", "zine", "intersection", "entrance"],
+  "aesthetics": ["zine", "handmade", "stationery"],
+  "provenance": "common-pattern",
+  "sources": [],
+  "tokens": {
+    "--ik-font": "body font",
+    "--ik-head-font": "headline font",
+    "--ik-hand-font": "typewriter font",
+    "--ik-paper": "paper colour",
+    "--ik-ink": "ink colour",
+    "--ik-spot": "red spot colour",
+    "--ik-spot-2": "blue spot colour",
+    "--ik-reveal-time": "entrance duration",
+    "--ik-distance": "entrance travel distance"
+  },
+  "slots": ["zine copy", "entrance type per block (data-ik-reveal)"],
+  "js": true,
+  "motion": "css",
+  "a11y": "Content is in the page from the start; the scroll box is a keyboard-scrollable region; with reduced motion or no JavaScript everything is visible and still.",
+  "seen_on": []
+}

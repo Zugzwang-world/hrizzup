@@ -1,14 +1,50 @@
 {
-  "site": "sadgrl.online",
-  "url": "https://sadgrl.online",
-  "title": "",
-  "fetched": [],
-  "summary": "Not read: the shared WebFetch budget (100 per hour) was exhausted before this site could be fetched.",
-  "aesthetics": [],
-  "palette": [],
-  "fonts": [],
-  "layout": "",
-  "elements": [],
-  "third_party": [],
-  "notable": ""
+ "site": "sadgrl.online",
+ "url": "https://sadgrl.online",
+ "title": "sadgrl.online",
+ "fetched": [
+  "https://sadgrl.online/"
+ ],
+ "summary": "A clean modern personal site by a long-time webmaster, built with Astro, opening on an essay rather than a link hub.",
+ "aesthetics": [
+  "modern",
+  "personal"
+ ],
+ "palette": [],
+ "fonts": [],
+ "layout": "Single column with top nav bar, logo, hamburger icon and one article with a decorative image.",
+ "elements": [
+  {
+   "pattern": "navbar-button-row",
+   "category": "navigation",
+   "where": "https://sadgrl.online/",
+   "desc": "Top bar: Home, Writing, Links, About, Guides, Resources.",
+   "standout": false
+  },
+  {
+   "pattern": "mobile-drawer-retro",
+   "category": "navigation",
+   "where": "https://sadgrl.online/",
+   "desc": "Hamburger icon toggling the menu.",
+   "standout": false
+  },
+  {
+   "pattern": "blog-single-column",
+   "category": "layouts",
+   "where": "https://sadgrl.online/",
+   "desc": "Home page is a single essay with heading, rose image and closing line.",
+   "standout": true
+  },
+  {
+   "pattern": "guestbook-classic",
+   "category": "social",
+   "where": "https://sadgrl.online/",
+   "desc": "Inline link to an external hosted guestbook.",
+   "standout": false
+  }
+ ],
+ "third_party": [
+  "atabook guestbook"
+ ],
+ "notable": "Home page leads with a personal essay instead of a widget wall."
 }

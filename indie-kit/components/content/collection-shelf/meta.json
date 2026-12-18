@@ -1,0 +1,27 @@
+{
+  "id": "content/collection-shelf",
+  "name": "Collection shelf",
+  "category": "content",
+  "pattern": "collection-shelf",
+  "summary": "A wooden display cabinet of eight hand-drawn teapots; pick one and its plaque tells the story.",
+  "tags": ["collection", "shelf", "display", "gallery", "hobby", "showcase"],
+  "aesthetics": ["cottagecore", "handmade", "stationery"],
+  "provenance": "common-pattern",
+  "sources": [],
+  "tokens": {
+    "--ik-font": "text font",
+    "--ik-wood": "shelf wood",
+    "--ik-wood-dark": "shelf shadow wood",
+    "--ik-wood-light": "shelf highlight wood",
+    "--ik-back": "cabinet back panel",
+    "--ik-text": "text colour",
+    "--ik-plaque": "plaque background",
+    "--ik-plaque-text": "plaque text",
+    "--ik-glow": "selected item glow"
+  },
+  "slots": ["title", "subtitle", "items (svg art, label, data-ik-name, data-ik-note)", "data-ik-start=none to start with none picked"],
+  "js": true,
+  "motion": "css",
+  "a11y": "Each item is a toggle button with aria-pressed; the plaque is an aria-live region; art is hidden from screen readers and every item has a text label.",
+  "seen_on": []
+}

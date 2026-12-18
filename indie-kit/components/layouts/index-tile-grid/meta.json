@@ -1,0 +1,31 @@
+{
+  "id": "layouts/index-tile-grid",
+  "name": "Index tile grid",
+  "category": "layouts",
+  "pattern": "index-card-grid",
+  "summary": "A home page that is a grid of picture-and-label tiles, one per section: music, poetry, books, cards, shrines, notes, art and lists.",
+  "tags": ["grid", "tiles", "home", "sections", "index", "navigation"],
+  "aesthetics": ["handmade", "zine", "kawaii"],
+  "provenance": "observed",
+  "sources": [
+    { "site": "altalenae.neocities.org", "url": "https://altalenae.neocities.org/", "note": "A home page made of image-and-label tiles, one for each section of the site." }
+  ],
+  "tokens": {
+    "--ik-bg": "card background",
+    "--ik-ink": "text colour",
+    "--ik-line": "outline and shadow colour",
+    "--ik-tile-a": "tile picture colour A",
+    "--ik-tile-b": "tile picture colour B",
+    "--ik-tile-c": "tile picture colour C",
+    "--ik-tile-d": "tile picture colour D",
+    "--ik-hover": "hover shadow and focus colour",
+    "--ik-font": "body font",
+    "--ik-title-font": "title font",
+    "--ik-gap": "space between tiles"
+  },
+  "slots": ["site title and subtitle", "tile labels", "tile pictures (glyph or CSS background)", "footer line"],
+  "js": false,
+  "motion": "css",
+  "a11y": "Every tile is a link with visible text; pictures are hidden from screen readers; the current section uses aria-current; hover movement is removed with reduced motion.",
+  "seen_on": []
+}

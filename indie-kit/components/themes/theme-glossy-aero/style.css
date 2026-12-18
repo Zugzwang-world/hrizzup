@@ -1,0 +1,53 @@
+/* Demo backdrop: the page itself fills the stage. */
+.ik-demo{margin:0}
+.ik-demo__stage{min-height:100vh;box-sizing:border-box;background:#4aa8e8}
+
+/* Component */
+.ik-theme-glossy-aero{--ik-bg:#58b4ee;--ik-surface:rgba(255,255,255,.74);--ik-text:#0a2b45;--ik-accent:#2e8a1f;--ik-accent-text:#ffffff;--ik-border:rgba(255,255,255,.9);--ik-heading-font:"Trebuchet MS",Verdana,sans-serif;--ik-body-font:Verdana,Geneva,sans-serif;--ik-link:#0a4a8c;--ik-glass-edge:#5f95c2;}
+.ik-theme-glossy-aero{box-sizing:border-box;display:grid;grid-template-rows:auto auto 1fr auto;min-height:100vh;max-width:100%;position:relative;overflow:hidden;background:var(--ik-bg);color:var(--ik-text);font:14px/1.45 var(--ik-body-font)}
+.ik-theme-glossy-aero *,.ik-theme-glossy-aero *::before,.ik-theme-glossy-aero *::after{box-sizing:border-box}
+.ik-theme-glossy-aero__banner{position:relative;overflow:hidden;padding:16px 18px;text-align:center}
+.ik-theme-glossy-aero__title{position:relative;margin:0;font:700 clamp(26px,6vw,42px)/1.1 var(--ik-heading-font)}
+.ik-theme-glossy-aero__tagline{position:relative;margin:4px 0 0;font-size:13px}
+.ik-theme-glossy-aero__deco{display:none;position:absolute;pointer-events:none}
+.ik-theme-glossy-aero__nav{position:relative}
+.ik-theme-glossy-aero__nav ul{list-style:none;margin:0;padding:6px 10px;display:flex;flex-wrap:wrap;gap:6px;justify-content:center}
+.ik-theme-glossy-aero__nav a{display:block;padding:6px 12px;color:var(--ik-link);text-decoration:none;font-weight:700}
+.ik-theme-glossy-aero__body{position:relative;display:grid;grid-template-columns:minmax(0,1fr) 220px;gap:14px;padding:14px;align-items:start}
+.ik-theme-glossy-aero__main,.ik-theme-glossy-aero__side{display:grid;gap:14px;min-width:0;align-content:start}
+.ik-theme-glossy-aero__box{position:relative;background:var(--ik-surface);border:2px solid var(--ik-border);padding:10px 12px;min-width:0}
+.ik-theme-glossy-aero__heading{margin:0 0 6px;font:700 16px/1.2 var(--ik-heading-font)}
+.ik-theme-glossy-aero__box p{margin:0 0 6px}
+.ik-theme-glossy-aero__box p:last-child{margin-bottom:0}
+.ik-theme-glossy-aero__link{color:var(--ik-link)}
+.ik-theme-glossy-aero__updates ul{list-style:none;margin:0;padding:0;display:grid;gap:6px}
+.ik-theme-glossy-aero__updates time{font-weight:700;margin-right:6px;white-space:nowrap}
+.ik-theme-glossy-aero__badges ul{list-style:none;margin:0;padding:0;display:grid;grid-template-columns:1fr 1fr;gap:6px}
+.ik-theme-glossy-aero__badge{display:flex;align-items:center;justify-content:center;height:31px;font:700 11px/1 var(--ik-body-font);text-decoration:none;text-align:center;padding:0 4px;color:var(--ik-accent-text);background:var(--ik-accent);border:2px solid var(--ik-border)}
+.ik-theme-glossy-aero__count{margin:0;font:700 24px/1 "Courier New",Courier,monospace;letter-spacing:.12em;text-align:center}
+.ik-theme-glossy-aero__footer{position:relative;padding:10px 14px;text-align:center;font-size:12px}
+.ik-theme-glossy-aero__footer p{margin:0}
+.ik-theme-glossy-aero a:focus-visible{outline:3px solid var(--ik-focus,var(--ik-accent));outline-offset:2px}
+@media (max-width:620px){.ik-theme-glossy-aero__body{grid-template-columns:minmax(0,1fr)}.ik-theme-glossy-aero__nav a{padding:6px 9px}}
+
+.ik-theme-glossy-aero__sr{position:absolute;width:1px;height:1px;overflow:hidden;clip-path:inset(50%);white-space:nowrap}
+
+.ik-theme-glossy-aero{background:radial-gradient(circle at 82% 8%,#fffbd0 0 6%,rgba(255,244,170,.55) 10%,transparent 32%),linear-gradient(#2d8fe0 0,#7cc8f4 40%,#d4effc 62%,#8fd16b 62.5%,#4fa63a 100%)}
+.ik-theme-glossy-aero__banner{margin:14px 14px 0;border-radius:16px;border:1px solid var(--ik-glass-edge);background:linear-gradient(rgba(255,255,255,.7),rgba(255,255,255,.28) 50%,rgba(255,255,255,.18) 51%,rgba(255,255,255,.4));box-shadow:0 4px 18px rgba(8,50,100,.35),inset 0 0 0 1px #fff;padding:18px;backdrop-filter:blur(6px)}
+.ik-theme-glossy-aero__title{color:#0a3a66;text-shadow:0 1px 0 #fff,0 0 14px rgba(255,255,255,.9);font-weight:400;letter-spacing:.01em;font-size:clamp(28px,6vw,44px)}
+.ik-theme-glossy-aero__tagline{color:#0a2b45}
+.ik-theme-glossy-aero__deco{display:block;border-radius:50%;border:1px solid rgba(255,255,255,.9);background:radial-gradient(circle at 32% 25%,#fff 0 9%,rgba(255,255,255,.5) 12% 22%,rgba(150,225,255,.25) 60%,rgba(255,255,255,.1));box-shadow:inset 0 -6px 10px rgba(80,170,230,.35);animation:ik-theme-glossy-aero-rise 8s ease-in-out infinite}
+.ik-theme-glossy-aero__deco--a{width:48px;height:48px;left:6%;bottom:-6px}
+.ik-theme-glossy-aero__deco--b{width:26px;height:26px;right:8%;bottom:10px;animation-duration:6s;animation-delay:-3s}
+@keyframes ik-theme-glossy-aero-rise{0%,100%{transform:translateY(0)}50%{transform:translateY(-10px)}}
+.ik-theme-glossy-aero__nav{margin:10px 14px 0}
+.ik-theme-glossy-aero__nav ul{padding:0;gap:6px}
+.ik-theme-glossy-aero__nav a{border-radius:99px;border:1px solid var(--ik-glass-edge);background:linear-gradient(rgba(255,255,255,.95) 0,rgba(214,238,255,.85) 49%,rgba(150,205,245,.9) 50%,rgba(205,235,255,.95) 100%);box-shadow:0 2px 5px rgba(8,50,100,.3),inset 0 0 0 1px #fff;font-family:var(--ik-heading-font);font-weight:400;color:#0a3a66}
+.ik-theme-glossy-aero__nav a:hover,.ik-theme-glossy-aero__nav a:focus-visible,.ik-theme-glossy-aero__nav a[aria-current]{background:linear-gradient(#e9ffd8 0,#9be072 49%,#4aaa2d 50%,#8fdc66 100%);color:#073a05;box-shadow:0 0 12px rgba(120,230,90,.9),inset 0 0 0 1px #fff}
+.ik-theme-glossy-aero__box{border-radius:12px;border:1px solid var(--ik-glass-edge);backdrop-filter:blur(5px);box-shadow:0 4px 14px rgba(8,50,100,.3),inset 0 0 0 1px var(--ik-border),inset 0 28px 24px -22px #fff}
+.ik-theme-glossy-aero__heading{color:#0a3a66;font-weight:400;font-size:18px;text-shadow:0 1px 0 #fff;border-bottom:1px solid rgba(80,140,200,.4);padding-bottom:3px}
+.ik-theme-glossy-aero__updates time{color:#0a4a8c}
+.ik-theme-glossy-aero__badge{border-radius:6px;border:1px solid #1d5c12;background:linear-gradient(#a4e87d 0,#58b73c 50%,#2e8a1f 51%,#4cae32 100%);box-shadow:inset 0 1px 0 rgba(255,255,255,.7);text-shadow:0 -1px 0 rgba(0,0,0,.4)}
+.ik-theme-glossy-aero__count{color:#0a3a66;font-size:26px;text-shadow:0 1px 0 #fff;background:linear-gradient(#cfe9fb,#fff);border:1px solid var(--ik-glass-edge);border-radius:6px;padding:7px 4px;box-shadow:inset 0 2px 4px rgba(8,50,100,.3)}
+.ik-theme-glossy-aero__footer{color:#06240a;text-shadow:0 1px 0 rgba(255,255,255,.4);font-weight:700}
+@media (prefers-reduced-motion:reduce){.ik-theme-glossy-aero__deco{animation:none}}

@@ -1,14 +1,34 @@
 {
-  "site": "waw-software.neocities.org",
-  "url": "https://waw-software.neocities.org",
-  "title": "",
-  "fetched": [],
-  "summary": "Not read: the shared WebFetch budget (100 per hour) was exhausted before this site could be fetched.",
-  "aesthetics": [],
-  "palette": [],
-  "fonts": [],
-  "layout": "",
-  "elements": [],
-  "third_party": [],
-  "notable": ""
+ "site": "waw-software.neocities.org",
+ "url": "https://waw-software.neocities.org",
+ "title": "waw-software",
+ "fetched": [
+  "https://waw-software.neocities.org/"
+ ],
+ "summary": "A near-empty status page showing only server and client version labels and an empty NEWS label.",
+ "aesthetics": [
+  "software",
+  "minimal"
+ ],
+ "palette": [],
+ "fonts": [],
+ "layout": "Three text lines.",
+ "elements": [
+  {
+   "pattern": "new:version-status-header",
+   "category": "content",
+   "where": "https://waw-software.neocities.org/",
+   "desc": "SERVER and CLIENT version numbers shown like a software status line.",
+   "standout": true
+  },
+  {
+   "pattern": "changelog-update-log",
+   "category": "content",
+   "where": "https://waw-software.neocities.org/",
+   "desc": "Empty NEWS label.",
+   "standout": false
+  }
+ ],
+ "third_party": [],
+ "notable": "Site presented as software with server/client versions."
 }

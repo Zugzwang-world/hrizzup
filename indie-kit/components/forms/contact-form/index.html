@@ -1,0 +1,54 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Contact form - indie-kit</title>
+<link rel="stylesheet" href="style.css">
+</head>
+<body class="ik-demo">
+<main class="ik-demo__stage">
+<!-- ik:start -->
+<form class="ik-contact-form" action="#" data-ik-max="280" novalidate>
+  <div class="ik-contact-form__stamp" aria-hidden="true"><span>AIR<br>MAIL</span></div>
+  <h2 class="ik-contact-form__title">Write me a letter</h2>
+  <p class="ik-contact-form__sub">I answer everything, usually on Sundays, usually with tea.</p>
+  <div class="ik-contact-form__cols">
+    <label class="ik-contact-form__field">
+      <span>Your name</span>
+      <input type="text" name="name" required autocomplete="off" placeholder="Dear Pip,">
+    </label>
+    <label class="ik-contact-form__field">
+      <span>Your email</span>
+      <input type="email" name="email" required autocomplete="off" placeholder="so I can write back">
+    </label>
+  </div>
+  <label class="ik-contact-form__field">
+    <span>What's it about?</span>
+    <select name="topic">
+      <option>Just saying hello</option>
+      <option>A question about my zines</option>
+      <option>Trade links / webring</option>
+      <option>Found a broken link</option>
+    </select>
+  </label>
+  <label class="ik-contact-form__field">
+    <span>Your message</span>
+    <textarea name="message" rows="5" required placeholder="Take your time. The kettle's on."></textarea>
+  </label>
+  <div class="ik-contact-form__foot">
+    <span class="ik-contact-form__count" aria-live="polite"><b>280</b> characters left</span>
+    <button class="ik-contact-form__send" type="submit">Post it</button>
+  </div>
+  <p class="ik-contact-form__status" role="status"></p>
+  <div class="ik-contact-form__thanks" hidden>
+    <p class="ik-contact-form__thanks-title">Posted!</p>
+    <p>Your letter is on its way (to nowhere, since this is a demo). Thank you for writing.</p>
+    <button class="ik-contact-form__again" type="button">Write another</button>
+  </div>
+</form>
+<!-- ik:end -->
+</main>
+<script src="script.js"></script>
+</body>
+</html>

@@ -1,0 +1,55 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Secret unlocked popup - indie-kit</title>
+<link rel="stylesheet" href="style.css">
+</head>
+<body class="ik-demo">
+<main class="ik-demo__stage">
+<div class="ik-demo__page">
+  <h1 class="ik-demo__title">~ the lantern moth lodge ~</h1>
+  <p class="ik-demo__text">Welcome, night-wanderer. This is Odalys's little corner for moth photos, porch-light diaries and a very long list of things that glow. Scroll slowly. Something here is hiding.</p>
+  <ul class="ik-demo__list">
+    <li>Moth of the week: the Velvet Ember, found on a fence post</li>
+    <li>Porch light log, entries 1 to 61</li>
+    <li>Guestbook (please be kind to the moths)</li>
+  </ul>
+  <button type="button" class="ik-demo__relock" data-ik-relock>re-lock the secret</button>
+</div>
+<!-- ik:start -->
+<div class="ik-secret-unlocked-popup" data-ik-delay="250" hidden>
+  <div class="ik-secret-unlocked-popup__shade"></div>
+  <section class="ik-secret-unlocked-popup__window" role="dialog" aria-labelledby="ik-secret-title" aria-describedby="ik-secret-body">
+    <header class="ik-secret-unlocked-popup__bar">
+      <h2 class="ik-secret-unlocked-popup__title" id="ik-secret-title">SECRET UNLOCKED!</h2>
+      <a class="ik-secret-unlocked-popup__close" href="#secret-room" aria-label="Close this popup (the X is also a link to the secret room)" title="x">
+        <span aria-hidden="true">X</span>
+      </a>
+    </header>
+    <div class="ik-secret-unlocked-popup__body" id="ik-secret-body">
+      <svg class="ik-secret-unlocked-popup__icon" viewBox="0 0 32 32" width="96" height="96" aria-hidden="true" xmlns="http://www.w3.org/2000/svg">
+        <rect x="6" y="6" width="10" height="10" fill="#ffd23f"/>
+        <rect x="8" y="8" width="6" height="6" fill="#3b2a6b"/>
+        <rect x="16" y="9" width="12" height="4" fill="#ffd23f"/>
+        <rect x="22" y="13" width="3" height="5" fill="#ffd23f"/>
+        <rect x="26" y="13" width="3" height="3" fill="#ffd23f"/>
+        <rect x="6" y="6" width="10" height="2" fill="#fff3a8"/>
+        <rect x="3" y="22" width="2" height="2" fill="#7df9ff"/>
+        <rect x="27" y="22" width="2" height="2" fill="#7df9ff"/>
+        <rect x="14" y="26" width="2" height="2" fill="#ff7bd5"/>
+      </svg>
+      <p class="ik-secret-unlocked-popup__text">You scrolled all the way down, waited, and did not touch the moth. A true lantern-keeper. <strong>Look closely at the X.</strong></p>
+    </div>
+    <p class="ik-secret-unlocked-popup__fine">+50 glow points. no refunds.</p>
+  </section>
+</div>
+<aside class="ik-secret-unlocked-popup__room" id="secret-room" hidden>
+  <p class="ik-secret-unlocked-popup__room-text">You found the secret room. It holds one chair, one lamp and a bowl of sugar water for visiting moths. Sit as long as you like.</p>
+</aside>
+<!-- ik:end -->
+</main>
+<script src="script.js"></script>
+</body>
+</html>

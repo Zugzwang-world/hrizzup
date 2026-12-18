@@ -1,0 +1,29 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Bubble wrap pop - indie-kit</title>
+<link rel="stylesheet" href="style.css">
+</head>
+<body class="ik-demo">
+<main class="ik-demo__stage">
+<!-- ik:start -->
+<section class="ik-bubble-wrap-pop" data-ik-cols="9" data-ik-rows="5" aria-labelledby="ik-bubble-wrap-pop-title">
+  <div class="ik-bubble-wrap-pop__tape" aria-hidden="true"></div>
+  <header class="ik-bubble-wrap-pop__head">
+    <h2 class="ik-bubble-wrap-pop__title" id="ik-bubble-wrap-pop-title">FRAGILE <span>(you)</span></h2>
+    <p class="ik-bubble-wrap-pop__sub">Packing slip no. 7: one sheet of stress relief. Pop responsibly, or do not.</p>
+  </header>
+  <div class="ik-bubble-wrap-pop__sheet" role="group" aria-label="Sheet of bubbles. Arrow keys move, Enter or Space pops."></div>
+  <p class="ik-bubble-wrap-pop__status" role="status" aria-live="polite"></p>
+  <div class="ik-bubble-wrap-pop__bar">
+    <button type="button" class="ik-bubble-wrap-pop__btn" data-ik-action="sound" aria-pressed="false">Sound: off</button>
+    <button type="button" class="ik-bubble-wrap-pop__btn" data-ik-action="reset">New sheet</button>
+  </div>
+</section>
+<!-- ik:end -->
+</main>
+<script src="script.js"></script>
+</body>
+</html>

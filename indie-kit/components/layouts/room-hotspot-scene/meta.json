@@ -1,0 +1,39 @@
+{
+  "id": "layouts/room-hotspot-scene",
+  "name": "Room hotspot scene",
+  "category": "layouts",
+  "pattern": "room-map-navigation",
+  "summary": "A flat-colour attic room drawn in SVG where window, bookcase, radio, clock, plant, note and trapdoor are the links; hovering draws a marching outline.",
+  "tags": ["room", "map", "hotspots", "illustration", "navigation", "svg", "home"],
+  "aesthetics": ["handmade", "cottagecore", "stationery"],
+  "provenance": "observed",
+  "sources": [
+    { "site": "bridget.party", "url": "https://bridget.party/roomfall", "note": "A full-room illustration whose objects are links to site sections, with an animated highlight appearing on hover over a clean base picture." }
+  ],
+  "tokens": {
+    "--ik-wall": "wall colour",
+    "--ik-floor": "floor colour",
+    "--ik-floor-line": "floorboard lines",
+    "--ik-beam": "ceiling beam",
+    "--ik-line": "outline colour",
+    "--ik-wood": "furniture wood",
+    "--ik-rug": "rug colour",
+    "--ik-paper": "light paper tone",
+    "--ik-sky": "window sky",
+    "--ik-sun": "sun and brass",
+    "--ik-book-a": "book colour A",
+    "--ik-book-b": "book colour B",
+    "--ik-radio": "radio body",
+    "--ik-pot": "plant pot",
+    "--ik-leaf": "leaf green",
+    "--ik-sticky": "sticky note",
+    "--ik-door": "trapdoor",
+    "--ik-glow": "hover outline colour",
+    "--ik-font": "caption font"
+  },
+  "slots": ["each object's link, label and note", "caption bar text", "plain link list"],
+  "js": true,
+  "motion": "css",
+  "a11y": "Every object is a real link with an aria-label and a visible dashed outline on hover and keyboard focus; a plain text list repeats the links; the marching outline is a still outline with reduced motion.",
+  "seen_on": []
+}

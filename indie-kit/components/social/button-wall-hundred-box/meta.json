@@ -1,0 +1,48 @@
+{
+  "id": "social/button-wall-hundred-box",
+  "name": "Button wall: hundred-button box",
+  "category": "social",
+  "pattern": "button-wall-88x31",
+  "summary": "An 'Other Websites' box holding about a hundred 88x31 neighbour buttons in a scrolling grid, with a live search.",
+  "tags": [
+    "88x31",
+    "buttons",
+    "links",
+    "scroll-box",
+    "search",
+    "neighbours"
+  ],
+  "aesthetics": [
+    "web1",
+    "90s",
+    "handmade"
+  ],
+  "provenance": "observed",
+  "sources": [
+    {
+      "site": "thenitpickycat.neocities.org",
+      "url": "https://thenitpickycat.neocities.org/",
+      "note": "A grid of roughly a hundred 88x31 neighbour buttons inside an 'Other Websites' box."
+    }
+  ],
+  "tokens": {
+    "--ik-font": "body font",
+    "--ik-page": "page card colour",
+    "--ik-ink": "text colour",
+    "--ik-box": "box background",
+    "--ik-edge": "box border colour",
+    "--ik-title": "box title bar colour",
+    "--ik-title-ink": "box title text colour",
+    "--ik-box-h": "height before the box scrolls"
+  },
+  "slots": [
+    "intro text",
+    "box title",
+    "number of buttons (data-ik-count)",
+    "names, palettes and patterns in script.js"
+  ],
+  "js": true,
+  "motion": "none",
+  "a11y": "A labelled search narrows the list and announces the count; the scroll area is keyboard focusable; every button is a link with a name.",
+  "seen_on": []
+}

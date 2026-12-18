@@ -1,0 +1,55 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Under construction banner - indie-kit</title>
+<link rel="stylesheet" href="style.css">
+</head>
+<body class="ik-demo">
+<main class="ik-demo__stage">
+<!-- ik:start -->
+<section class="ik-under-construction-banner" data-ik-start="37" aria-label="This page is under construction">
+  <div class="ik-under-construction-banner__tape" aria-hidden="true"></div>
+  <header class="ik-under-construction-banner__head">
+    <svg class="ik-under-construction-banner__sign" viewBox="0 0 100 90" role="img" aria-label="Warning sign showing a person digging">
+      <path d="M50 4 L96 84 H4 Z" fill="#ffcc00" stroke="#1a1a1a" stroke-width="6" stroke-linejoin="round"/>
+      <circle cx="46" cy="38" r="6" fill="#1a1a1a"/>
+      <path d="M33 38 a13 11 0 0 1 26 0 Z" fill="#1a1a1a"/>
+      <path d="M46 46 L40 66 M46 46 L54 62 M42 54 L58 54" stroke="#1a1a1a" stroke-width="5" stroke-linecap="round"/>
+      <path d="M54 60 L70 72" stroke="#1a1a1a" stroke-width="4" stroke-linecap="round"/>
+      <path d="M66 70 h12 l-3 8 h-8 z" fill="#1a1a1a"/>
+    </svg>
+    <div>
+      <h1 class="ik-under-construction-banner__title">UNDER CONSTRUCTION</h1>
+      <p class="ik-under-construction-banner__sub">Mortimer's Corner of the Web is getting new rooms. Hard hats optional, patience required.</p>
+    </div>
+  </header>
+  <div class="ik-under-construction-banner__tape" aria-hidden="true"></div>
+  <div class="ik-under-construction-banner__body">
+    <div class="ik-under-construction-banner__meter">
+      <p class="ik-under-construction-banner__label">Site is <strong class="ik-under-construction-banner__pct">37%</strong> built</p>
+      <div class="ik-under-construction-banner__bar" role="progressbar" aria-valuemin="0" aria-valuemax="100" aria-valuenow="37" aria-label="Construction progress">
+        <span class="ik-under-construction-banner__fill"></span>
+      </div>
+      <p class="ik-under-construction-banner__msg" aria-live="polite">The builder is on a tea break.</p>
+      <div class="ik-under-construction-banner__actions">
+        <button type="button" class="ik-under-construction-banner__go">Bring the builder a biscuit</button>
+        <button type="button" class="ik-under-construction-banner__reset">Knock it down</button>
+      </div>
+    </div>
+    <ul class="ik-under-construction-banner__rooms">
+      <li data-ik-at="20">Front porch (home page)</li>
+      <li data-ik-at="40">Trophy room (links)</li>
+      <li data-ik-at="60">Guestbook nook</li>
+      <li data-ik-at="80">Photo attic</li>
+      <li data-ik-at="100">Secret basement</li>
+    </ul>
+  </div>
+  <div class="ik-under-construction-banner__tape" aria-hidden="true"></div>
+</section>
+<!-- ik:end -->
+</main>
+<script src="script.js"></script>
+</body>
+</html>

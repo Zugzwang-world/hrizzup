@@ -1,0 +1,87 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Room map navigation - indie-kit</title>
+<link rel="stylesheet" href="style.css">
+</head>
+<body class="ik-demo">
+<main class="ik-demo__stage">
+<!-- ik:start -->
+<div class="ik-room-map-navigation">
+  <header class="ik-room-map-navigation__head">
+    <h1 class="ik-room-map-navigation__title">Pim's Attic Room</h1>
+    <p class="ik-room-map-navigation__hint">Poke the furniture to find your way around. (The cat is also a page.)</p>
+  </header>
+  <div class="ik-room-map-navigation__room">
+    <svg class="ik-room-map-navigation__art" viewBox="0 0 900 440" xmlns="http://www.w3.org/2000/svg" aria-hidden="true" focusable="false">
+      <rect width="900" height="440" fill="#d6b08c"/>
+      <path d="M0 0H900V30H0Z" fill="#b98f69"/>
+      <path d="M0 0L60 0L0 70Z M900 0L840 0L900 70Z" fill="#a67c58"/>
+      <g fill="#c9a07a"><rect x="0" y="60" width="900" height="3"/><rect x="0" y="130" width="900" height="3"/><rect x="0" y="200" width="900" height="3"/><rect x="0" y="270" width="900" height="3"/></g>
+      <rect y="330" width="900" height="110" fill="#7d4f33"/>
+      <g fill="#6c4129"><rect y="350" width="900" height="3"/><rect y="385" width="900" height="3"/><rect y="418" width="900" height="3"/></g>
+      <rect y="326" width="900" height="8" fill="#5a331f"/>
+      <ellipse cx="450" cy="392" rx="230" ry="26" fill="#a34a4a"/>
+      <ellipse cx="450" cy="392" rx="190" ry="20" fill="none" stroke="#e8c36a" stroke-width="3" stroke-dasharray="10 8"/>
+      <!-- window -->
+      <rect x="44" y="34" width="182" height="172" fill="#4a3320"/>
+      <rect x="54" y="44" width="162" height="152" fill="#1d2a52"/>
+      <circle cx="170" cy="92" r="22" fill="#f5e9b8"/><circle cx="180" cy="86" r="19" fill="#1d2a52"/>
+      <g fill="#fff6c8"><rect x="80" y="70" width="4" height="4"/><rect x="108" y="110" width="3" height="3"/><rect x="140" y="64" width="3" height="3"/><rect x="92" y="150" width="4" height="4"/></g>
+      <path d="M54 196V160L80 140L100 156L130 128L160 150L190 134L216 156V196Z" fill="#111a38"/>
+      <rect x="132" y="44" width="6" height="152" fill="#4a3320"/><rect x="54" y="116" width="162" height="6" fill="#4a3320"/>
+      <rect x="38" y="206" width="194" height="10" fill="#6d4a2f"/>
+      <!-- desk -->
+      <rect x="270" y="236" width="260" height="14" fill="#8e5f3a"/>
+      <rect x="282" y="250" width="14" height="86" fill="#6f4628"/><rect x="504" y="250" width="14" height="86" fill="#6f4628"/>
+      <rect x="320" y="250" width="120" height="70" fill="#7b4f2f"/><rect x="330" y="262" width="100" height="6" fill="#d6b08c"/><rect x="330" y="288" width="100" height="6" fill="#d6b08c"/>
+      <rect x="318" y="140" width="130" height="94" fill="#cfc7b2"/><rect x="326" y="148" width="114" height="76" fill="#0f2a22"/>
+      <g fill="#59e0a0"><rect x="336" y="160" width="60" height="5"/><rect x="336" y="174" width="86" height="5"/><rect x="336" y="188" width="44" height="5"/><rect x="388" y="188" width="8" height="5"/></g>
+      <rect x="370" y="234" width="30" height="4" fill="#a39b86"/>
+      <rect x="470" y="206" width="36" height="30" fill="#e6e0cf"/><rect x="474" y="212" width="28" height="4" fill="#3c6e9e"/>
+      <path d="M486 206c-10-22 4-28-4-38" stroke="#3d7a3a" stroke-width="5" fill="none"/>
+      <!-- record table -->
+      <rect x="560" y="288" width="112" height="10" fill="#8e5f3a"/><rect x="568" y="298" width="10" height="38" fill="#6f4628"/><rect x="654" y="298" width="10" height="38" fill="#6f4628"/>
+      <rect x="566" y="258" width="100" height="30" fill="#2f2a2a"/><circle cx="610" cy="272" r="13" fill="#0e0e0e"/><circle cx="610" cy="272" r="4" fill="#d9534f"/>
+      <rect x="644" y="262" width="18" height="3" fill="#cfc7b2" transform="rotate(25 653 263)"/>
+      <!-- poster -->
+      <rect x="604" y="56" width="110" height="118" fill="#f1e6c8" stroke="#4a3320" stroke-width="5"/>
+      <circle cx="659" cy="102" r="26" fill="#e46b4c"/><path d="M606 174V132L636 112L659 134L690 108L712 130V172Z" fill="#2e6f6b"/>
+      <rect x="622" y="152" width="74" height="4" fill="#f1e6c8"/>
+      <!-- shelf -->
+      <rect x="738" y="36" width="136" height="302" fill="#5e3b22"/><rect x="746" y="44" width="120" height="286" fill="#43271a"/>
+      <g fill="#5e3b22"><rect x="746" y="112" width="120" height="8"/><rect x="746" y="188" width="120" height="8"/><rect x="746" y="264" width="120" height="8"/></g>
+      <g><rect x="752" y="64" width="12" height="48" fill="#c0504d"/><rect x="766" y="72" width="10" height="40" fill="#4d7ac0"/><rect x="778" y="60" width="14" height="52" fill="#e0b84a"/><rect x="794" y="70" width="9" height="42" fill="#5aa86a"/><rect x="806" y="64" width="12" height="48" fill="#a05ac0"/><rect x="822" y="76" width="14" height="36" fill="#c0504d"/><rect x="838" y="66" width="10" height="46" fill="#4d7ac0"/></g>
+      <g><rect x="752" y="140" width="16" height="48" fill="#e0b84a"/><rect x="770" y="150" width="10" height="38" fill="#c0504d"/><rect x="782" y="136" width="12" height="52" fill="#5aa86a"/><rect x="800" y="164" width="52" height="24" fill="#a05ac0"/></g>
+      <g><rect x="752" y="226" width="40" height="38" fill="#e6e0cf"/><circle cx="772" cy="244" r="9" fill="#d98a3a"/><rect x="806" y="214" width="14" height="50" fill="#4d7ac0"/><rect x="822" y="222" width="12" height="42" fill="#c0504d"/></g>
+      <g><rect x="756" y="290" width="100" height="40" fill="#8a6a45"/><rect x="762" y="298" width="88" height="6" fill="#43271a"/></g>
+      <!-- cat bed -->
+      <ellipse cx="195" cy="396" rx="76" ry="26" fill="#3f6f8f"/><ellipse cx="195" cy="390" rx="58" ry="16" fill="#d9c9a6"/>
+      <ellipse cx="195" cy="380" rx="34" ry="18" fill="#e08a3a"/><circle cx="170" cy="372" r="12" fill="#e08a3a"/>
+      <path d="M160 364L162 350L170 360ZM180 360L186 348L188 362Z" fill="#e08a3a"/><rect x="166" y="370" width="3" height="3" fill="#2b1d12"/><rect x="174" y="370" width="3" height="3" fill="#2b1d12"/>
+    </svg>
+    <ul class="ik-room-map-navigation__spots">
+      <li class="ik-room-map-navigation__spot ik-room-map-navigation__spot--window"><button type="button" data-ik-room="weather" data-ik-name="The Window" data-ik-text="A diary of every sky I have photographed from this attic. Mostly clouds. Some very good clouds." aria-label="The window: weather diary"><span>Weather diary</span></button></li>
+      <li class="ik-room-map-navigation__spot ik-room-map-navigation__spot--desk"><button type="button" data-ik-room="projects" data-ik-name="The Desk" data-ik-text="Websites, tiny games and half-built robots. The computer is warm; please do not touch the tea." aria-label="The desk: projects"><span>Projects</span></button></li>
+      <li class="ik-room-map-navigation__spot ik-room-map-navigation__spot--poster"><button type="button" data-ik-room="gallery" data-ik-name="The Poster" data-ik-text="Drawings and paintings, hung in order of how embarrassed I am about them." aria-label="The poster: gallery"><span>Gallery</span></button></li>
+      <li class="ik-room-map-navigation__spot ik-room-map-navigation__spot--records"><button type="button" data-ik-room="music" data-ik-name="The Record Player" data-ik-text="Mixes for rainy Sundays. Side A is for working, side B is for not working." aria-label="The record player: music mixes"><span>Mixes</span></button></li>
+      <li class="ik-room-map-navigation__spot ik-room-map-navigation__spot--shelf"><button type="button" data-ik-room="links" data-ik-name="The Bookshelf" data-ik-text="Links to friends, favourite corners of the web and a bookmark folder called 'later (never)'." aria-label="The bookshelf: links"><span>Links</span></button></li>
+      <li class="ik-room-map-navigation__spot ik-room-map-navigation__spot--cat"><button type="button" data-ik-room="about" data-ik-name="The Cat Bed" data-ik-text="That's Biscuit. I'm Pim. Everything else about us is on the About page." aria-label="The cat bed: about me"><span>About me</span></button></li>
+    </ul>
+  </div>
+  <div class="ik-room-map-navigation__panel" aria-live="polite">
+    <p class="ik-room-map-navigation__name">Welcome in</p>
+    <p class="ik-room-map-navigation__text">Click a glowing outline to see where it leads.</p>
+    <a class="ik-room-map-navigation__go" href="#">Go there &rarr;</a>
+  </div>
+  <nav class="ik-room-map-navigation__plain" aria-label="Plain list of pages">
+    <a href="#">Weather diary</a><a href="#">Projects</a><a href="#">Gallery</a><a href="#">Mixes</a><a href="#">Links</a><a href="#">About me</a>
+  </nav>
+</div>
+<!-- ik:end -->
+</main>
+<script src="script.js"></script>
+</body>
+</html>

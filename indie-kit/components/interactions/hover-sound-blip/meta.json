@@ -1,0 +1,29 @@
+{
+  "id": "interactions/hover-sound-blip",
+  "name": "Hover sound blip",
+  "category": "interactions",
+  "pattern": "hover-sound-blip",
+  "summary": "A synth-styled site menu whose keys play soft WebAudio blips on hover or focus, off until the visitor opts in.",
+  "tags": ["sound", "hover", "audio", "menu", "synth", "opt-in"],
+  "aesthetics": ["os-retro", "arcade", "handmade"],
+  "provenance": "common-pattern",
+  "sources": [],
+  "tokens": {
+    "--ik-font": "text font",
+    "--ik-case": "synth body colour",
+    "--ik-case-dark": "synth body edge",
+    "--ik-wood": "wooden side cheeks",
+    "--ik-ink": "text colour",
+    "--ik-pad": "key colour at rest",
+    "--ik-pad-lit": "key colour when lit",
+    "--ik-pad-text": "key text colour",
+    "--ik-lcd": "display background",
+    "--ik-lcd-ink": "display text",
+    "--ik-led": "power light colour"
+  },
+  "slots": ["title", "key labels and subtitles", "key pitch (data-ik-step)", "LCD messages"],
+  "js": true,
+  "motion": "none",
+  "a11y": "Sound is off until a toggle button is pressed; keys are links with visible focus and aria-current; the display is a live region; volume is adjustable.",
+  "seen_on": []
+}

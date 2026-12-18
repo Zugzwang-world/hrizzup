@@ -1,0 +1,64 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Notepad window - indie-kit</title>
+<link rel="stylesheet" href="style.css">
+</head>
+<body class="ik-demo">
+<main class="ik-demo__stage">
+<!-- ik:start -->
+<div class="ik-notepad-app" data-ik-key="demo" data-ik-wrap="true">
+  <div class="ik-notepad-app__titlebar">
+    <span class="ik-notepad-app__title"><span class="ik-notepad-app__dot" aria-hidden="true"></span><span class="ik-notepad-app__name">shopping-and-feelings.txt</span> - Jotter<span class="ik-notepad-app__dirty" hidden> *</span></span>
+    <span class="ik-notepad-app__ctrl" aria-hidden="true"><i>_</i><i>&#9633;</i><i>x</i></span>
+  </div>
+  <div class="ik-notepad-app__menubar" role="menubar" aria-label="Jotter menu">
+    <div class="ik-notepad-app__menu">
+      <button type="button" class="ik-notepad-app__menu-btn" aria-haspopup="true" aria-expanded="false">File</button>
+      <ul class="ik-notepad-app__drop" role="menu" hidden>
+        <li><button type="button" role="menuitem" data-ik-act="new">New page</button></li>
+        <li><button type="button" role="menuitem" data-ik-act="save">Save now</button></li>
+        <li><button type="button" role="menuitem" data-ik-act="reset">Restore demo text</button></li>
+      </ul>
+    </div>
+    <div class="ik-notepad-app__menu">
+      <button type="button" class="ik-notepad-app__menu-btn" aria-haspopup="true" aria-expanded="false">Edit</button>
+      <ul class="ik-notepad-app__drop" role="menu" hidden>
+        <li><button type="button" role="menuitem" data-ik-act="stamp">Insert time and date</button></li>
+        <li><button type="button" role="menuitem" data-ik-act="all">Select all</button></li>
+      </ul>
+    </div>
+    <div class="ik-notepad-app__menu">
+      <button type="button" class="ik-notepad-app__menu-btn" aria-haspopup="true" aria-expanded="false">Format</button>
+      <ul class="ik-notepad-app__drop" role="menu" hidden>
+        <li><button type="button" role="menuitem" data-ik-act="wrap">Word wrap: on</button></li>
+        <li><button type="button" role="menuitem" data-ik-act="bigger">Bigger letters</button></li>
+        <li><button type="button" role="menuitem" data-ik-act="smaller">Smaller letters</button></li>
+      </ul>
+    </div>
+  </div>
+  <label class="ik-notepad-app__sr" for="ik-notepad-text">Note text</label>
+  <textarea id="ik-notepad-text" class="ik-notepad-app__text" spellcheck="false">Things to do before the weekend
+
+- buy 2 lemons and a very small cactus
+- finish the fan page for the Marmalade Parade (track 3 still needs a name)
+- email Pru about the trading cards
+- water the cactus (carefully)
+
+Feelings log:
+Today I made a webring graphic and it finally lined up. Pixel-perfect. I am a tiny god.
+
+Note to self: this notepad remembers what you type. Close the tab, come back, it is still here.</textarea>
+  <div class="ik-notepad-app__status" aria-live="polite">
+    <span class="ik-notepad-app__pos">Ln 1, Col 1</span>
+    <span class="ik-notepad-app__count">0 characters</span>
+    <span class="ik-notepad-app__saved">saved</span>
+  </div>
+</div>
+<!-- ik:end -->
+</main>
+<script src="script.js"></script>
+</body>
+</html>

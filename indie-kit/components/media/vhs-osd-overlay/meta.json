@@ -1,0 +1,26 @@
+{
+  "id": "media/vhs-osd-overlay",
+  "name": "VHS on-screen display",
+  "category": "media",
+  "pattern": "vhs-osd-overlay",
+  "summary": "A home-video frame with a counting camcorder timestamp, PLAY/FF/REW display, tracking band and working deck buttons.",
+  "tags": ["vhs", "video", "osd", "timestamp", "tracking", "tape"],
+  "aesthetics": ["90s", "os-retro", "dreamcore"],
+  "provenance": "common-pattern",
+  "sources": [],
+  "tokens": {
+    "--ik-font": "OSD and button font",
+    "--ik-osd": "on-screen text colour",
+    "--ik-osd-shadow": "offset shadow of the OSD text",
+    "--ik-rec": "record light colour",
+    "--ik-tint": "colour cast over the picture",
+    "--ik-width": "maximum width",
+    "--ik-deck": "deck colour",
+    "--ik-deck-text": "deck button text colour",
+    "--ik-sweep-time": "tracking band crossing time"
+  },
+  "slots": ["picture or video", "start date (data-ik-start)", "tape length (data-ik-length)", "tape caption"],
+  "js": true,
+  "motion": "js",
+  "a11y": "Deck buttons are real buttons with aria-pressed; mode is announced politely; REC blink is slow and the band sweep stops under reduced motion."
+}

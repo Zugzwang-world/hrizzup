@@ -1,0 +1,57 @@
+/* Demo backdrop: dark rafters. */
+.ik-demo { margin: 0; }
+.ik-demo__stage {
+  min-height: 100vh;
+  display: grid;
+  place-items: center;
+  padding: 12px;
+  box-sizing: border-box;
+  background-color: #1d1722;
+  background-image: repeating-linear-gradient(90deg, #251d2b 0 40px, #1d1722 40px 44px);
+}
+
+.ik-room-hotspot-scene {
+  --ik-wall: #f1d9a8;
+  --ik-floor: #b97d4a;
+  --ik-floor-line: #9a6238;
+  --ik-beam: #7a4a2b;
+  --ik-line: #3a2418;
+  --ik-wood: #a8683a;
+  --ik-rug: #d95c5c;
+  --ik-paper: #fff6dc;
+  --ik-sky: #8fd3e8;
+  --ik-sun: #ffd24a;
+  --ik-book-a: #3e7cb1;
+  --ik-book-b: #e0a030;
+  --ik-radio: #6aa88a;
+  --ik-pot: #d97b4a;
+  --ik-leaf: #4f9a4a;
+  --ik-sticky: #fff07a;
+  --ik-door: #8a5430;
+  --ik-glow: #fff;
+  --ik-font: "Trebuchet MS", Verdana, sans-serif;
+  font-family: var(--ik-font);
+  width: min(100%, 760px);
+  background: var(--ik-line);
+  border: 4px solid var(--ik-line);
+  box-shadow: 0 0 0 3px var(--ik-wood), 8px 10px 0 rgba(0, 0, 0, 0.5);
+}
+.ik-room-hotspot-scene__svg { display: block; width: 100%; height: auto; }
+.ik-room-hotspot-scene__spot { cursor: pointer; outline: none; }
+.ik-room-hotspot-scene__halo { fill: none; stroke: var(--ik-glow); stroke-width: 4; stroke-dasharray: 8 6; opacity: 0; transition: opacity 0.15s; }
+.ik-room-hotspot-scene__spot:hover .ik-room-hotspot-scene__halo,
+.ik-room-hotspot-scene__spot:focus-visible .ik-room-hotspot-scene__halo { opacity: 1; animation: ik-room-hotspot-scene-march 1.2s linear infinite; }
+.ik-room-hotspot-scene__spot:hover > :not(.ik-room-hotspot-scene__halo),
+.ik-room-hotspot-scene__spot:focus-visible > :not(.ik-room-hotspot-scene__halo) { filter: brightness(1.15) saturate(1.15); }
+.ik-room-hotspot-scene__bar { display: flex; flex-wrap: wrap; gap: 8px 18px; align-items: center; justify-content: space-between; padding: 10px 14px; background: var(--ik-paper); color: var(--ik-line); font-size: 15px; }
+.ik-room-hotspot-scene__caption { margin: 0; flex: 1 1 260px; min-height: 2.6em; }
+.ik-room-hotspot-scene__links { list-style: none; margin: 0; padding: 0; display: flex; flex-wrap: wrap; gap: 4px 12px; font-size: 13px; }
+.ik-room-hotspot-scene__links a { color: #8a2f1f; }
+.ik-room-hotspot-scene__links a:focus-visible { outline: 2px dashed #8a2f1f; outline-offset: 2px; }
+
+@keyframes ik-room-hotspot-scene-march { to { stroke-dashoffset: -28; } }
+@media (prefers-reduced-motion: reduce) {
+  .ik-room-hotspot-scene__halo { transition: none; }
+  .ik-room-hotspot-scene__spot:hover .ik-room-hotspot-scene__halo,
+  .ik-room-hotspot-scene__spot:focus-visible .ik-room-hotspot-scene__halo { animation: none; }
+}

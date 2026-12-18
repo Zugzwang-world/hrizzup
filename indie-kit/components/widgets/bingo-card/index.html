@@ -1,0 +1,34 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Bingo card - indie-kit</title>
+<link rel="stylesheet" href="style.css">
+</head>
+<body class="ik-demo">
+<main class="ik-demo__stage">
+<!-- ik:start -->
+<section class="ik-bingo-card" aria-label="Bingo card">
+  <div class="ik-bingo-card__card">
+    <p class="ik-bingo-card__hall">LUCKY STAR SOCIAL CLUB &middot; TUESDAY SPECIAL</p>
+    <div class="ik-bingo-card__letters" aria-hidden="true">
+      <span>B</span><span>I</span><span>N</span><span>G</span><span>O</span>
+    </div>
+    <div class="ik-bingo-card__grid" role="group" aria-label="Bingo numbers" data-ik-grid></div>
+    <p class="ik-bingo-card__banner" data-ik-banner aria-live="assertive" hidden>BINGO!</p>
+  </div>
+  <aside class="ik-bingo-card__caller">
+    <p class="ik-bingo-card__calllabel">NOW CALLING</p>
+    <div class="ik-bingo-card__ball" data-ik-ball aria-live="polite" aria-label="Last number called: none yet">--</div>
+    <p class="ik-bingo-card__recent" data-ik-recent>Press the button to draw a ball.</p>
+    <button class="ik-bingo-card__btn" type="button" data-ik-call>Call a number</button>
+    <button class="ik-bingo-card__btn ik-bingo-card__btn--alt" type="button" data-ik-new>New card</button>
+    <p class="ik-bingo-card__tip">Tip: tap a square to dab it. Five in a row, column or corner-to-corner wins.</p>
+  </aside>
+</section>
+<!-- ik:end -->
+</main>
+<script src="script.js"></script>
+</body>
+</html>

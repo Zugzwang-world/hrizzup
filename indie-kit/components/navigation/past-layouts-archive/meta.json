@@ -1,0 +1,30 @@
+{
+  "id": "navigation/past-layouts-archive",
+  "name": "Past layouts archive",
+  "category": "navigation",
+  "pattern": "past-layouts-archive",
+  "summary": "A nav entry that opens a museum of the site's earlier designs: pick a version and see the same page wearing its old look.",
+  "tags": ["archive", "versions", "history", "layouts", "nostalgia", "preview"],
+  "aesthetics": ["web1", "handmade", "zine"],
+  "provenance": "observed",
+  "sources": [
+    { "site": "avenue.neocities.org", "url": "https://avenue.neocities.org/", "note": "A navigation entry and version pages that preserve the site's earlier designs." }
+  ],
+  "tokens": {
+    "--ik-paper": "archive page colour",
+    "--ik-ink": "text colour",
+    "--ik-accent": "accent and focus colour",
+    "--ik-nav": "nav bar colour",
+    "--ik-nav-text": "nav text colour",
+    "--ik-panel": "note and hover colour",
+    "--ik-line": "rules and borders",
+    "--ik-font": "body font",
+    "--ik-mono": "label font",
+    "--ik-flip-time": "preview swap animation time"
+  },
+  "slots": ["site name and nav links", "version list entries", "version captions and notes (VERSIONS in script.js)", "the mini page content"],
+  "js": true,
+  "motion": "css",
+  "a11y": "Versions are links with aria-current, older/newer are buttons that disable at the ends, the nav marks the current page; the preview fade stops under reduced motion.",
+  "seen_on": []
+}

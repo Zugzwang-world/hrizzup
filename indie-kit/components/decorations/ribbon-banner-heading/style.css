@@ -1,0 +1,151 @@
+.ik-demo { margin: 0; }
+.ik-demo__stage {
+  min-height: 100vh;
+  box-sizing: border-box;
+  display: grid;
+  place-items: center;
+  padding: 16px;
+  background-color: #f2dede;
+  background-image: radial-gradient(circle, #e8b9b9 3px, transparent 3.5px), radial-gradient(circle, #e8b9b9 3px, transparent 3.5px);
+  background-size: 30px 30px;
+  background-position: 0 0, 15px 15px;
+}
+
+.ik-ribbon-banner-heading {
+  --ik-red: #c8323c;
+  --ik-red-dark: #8e1f29;
+  --ik-red-fold: #5c1119;
+  --ik-teal: #1f8f8a;
+  --ik-teal-dark: #146560;
+  --ik-teal-fold: #0b3f3c;
+  --ik-gold: #f2b632;
+  --ik-gold-dark: #b97f0d;
+  --ik-card: #fffaf0;
+  --ik-ink: #35261c;
+  --ik-ribbon-text: #ffffff;
+  --ik-font: Georgia, serif;
+  width: min(100%, 840px);
+  box-sizing: border-box;
+  padding: 36px clamp(12px, 4vw, 32px) 30px;
+  background: var(--ik-card);
+  border: 3px double #b8845b;
+  font-family: var(--ik-font);
+  color: var(--ik-ink);
+  box-shadow: 6px 6px 0 rgba(120, 60, 60, 0.35);
+}
+.ik-ribbon-banner-heading__top { text-align: center; margin-bottom: 36px; }
+.ik-ribbon-banner-heading__lead { margin: 18px auto 0; max-width: 46ch; font-size: 17px; font-style: italic; line-height: 1.5; }
+.ik-ribbon-banner-heading__grid { display: flex; flex-wrap: wrap; gap: 24px; }
+.ik-ribbon-banner-heading__card {
+  flex: 1 1 280px;
+  min-width: 0;
+  box-sizing: border-box;
+  padding: 0 20px 20px;
+  background: #fff;
+  border: 2px solid #e1cfb4;
+  font-size: 16px;
+  line-height: 1.55;
+}
+.ik-ribbon-banner-heading__card p { margin: 0 0 12px; }
+.ik-ribbon-banner-heading__list { margin: 0 0 18px; padding-left: 20px; }
+.ik-ribbon-banner-heading__link { color: var(--ik-red-dark); font-weight: bold; }
+.ik-ribbon-banner-heading__link:hover { background: #ffe9a8; }
+.ik-ribbon-banner-heading__link:focus-visible { outline: 3px solid var(--ik-ink); outline-offset: 2px; }
+
+/* the ribbon itself */
+.ik-ribbon-banner-heading__ribbon {
+  --c: var(--ik-red);
+  --d: var(--ik-red-dark);
+  --f: var(--ik-red-fold);
+  position: relative;
+  display: inline-block;
+  margin: 0 22px;
+  padding: 10px 40px 11px;
+  font: bold clamp(22px, 5.5vw, 38px) / 1.15 var(--ik-font);
+  font-style: italic;
+  color: var(--ik-ribbon-text);
+  text-shadow: 1px 2px 0 rgba(0, 0, 0, 0.35);
+  background: linear-gradient(rgba(255, 255, 255, 0.22), transparent 45%, rgba(0, 0, 0, 0.12)), var(--c);
+  box-shadow: 0 3px 0 rgba(0, 0, 0, 0.2);
+  max-width: calc(100% - 44px);
+  box-sizing: border-box;
+  transition: transform 0.25s ease;
+}
+.ik-ribbon-banner-heading__ribbon > span { position: relative; z-index: 1; display: block; padding: 0 2px; }
+.ik-ribbon-banner-heading__ribbon::before,
+.ik-ribbon-banner-heading__ribbon::after {
+  content: "";
+  position: absolute;
+  top: 14px;
+  width: 54px;
+  height: 100%;
+  z-index: -1;
+  background: linear-gradient(to bottom left, var(--f) 50%, transparent 50%) right bottom / 14px 14px no-repeat, var(--d);
+}
+.ik-ribbon-banner-heading__ribbon::before { left: -36px; clip-path: polygon(0 0, 100% 0, 100% 100%, 0 100%, 22% 50%); }
+.ik-ribbon-banner-heading__ribbon::after {
+  right: -36px;
+  background: linear-gradient(to bottom right, var(--f) 50%, transparent 50%) left bottom / 14px 14px no-repeat, var(--d);
+  clip-path: polygon(0 0, 100% 0, 78% 50%, 100% 100%, 0 100%);
+}
+.ik-ribbon-banner-heading__ribbon:hover { transform: rotate(-1.2deg); }
+
+/* flag: sticks out of its card on the left, swallowtail on the right */
+.ik-ribbon-banner-heading__ribbon--teal {
+  --c: var(--ik-teal);
+  --d: var(--ik-teal-dark);
+  --f: var(--ik-teal-fold);
+  display: block;
+  margin: 18px -34px 18px -14px;
+  max-width: none;
+  padding: 8px 52px 9px 22px;
+  font-size: clamp(20px, 4.4vw, 28px);
+  clip-path: polygon(0 0, 100% 0, calc(100% - 22px) 50%, 100% 100%, 0 100%);
+  box-shadow: none;
+}
+.ik-ribbon-banner-heading__ribbon--teal::after { display: none; }
+.ik-ribbon-banner-heading__ribbon--teal::before { display: none; }
+/* gold flag shares the shape but is cut square on the right and drawn lower */
+.ik-ribbon-banner-heading__ribbon--gold {
+  --c: var(--ik-gold);
+  --d: var(--ik-gold-dark);
+  --f: #6c4806;
+  display: block;
+  margin: 18px -14px 18px -34px;
+  max-width: none;
+  padding: 8px 22px 9px 52px;
+  font-size: clamp(20px, 4.4vw, 28px);
+  color: #2e1f00;
+  text-shadow: 1px 1px 0 rgba(255, 255, 255, 0.45);
+  clip-path: polygon(0 0, 100% 0, 100% 100%, 0 100%, 22px 50%);
+  box-shadow: none;
+}
+.ik-ribbon-banner-heading__ribbon--gold::before,
+.ik-ribbon-banner-heading__ribbon--gold::after { display: none; }
+/* tag: small centred label with two swallowtails */
+.ik-ribbon-banner-heading__ribbon--tag {
+  --c: var(--ik-red);
+  display: block;
+  width: fit-content;
+  margin: 16px auto 4px;
+  max-width: 100%;
+  padding: 6px 34px;
+  font-size: 18px;
+  clip-path: polygon(0 0, 100% 0, calc(100% - 14px) 50%, 100% 100%, 0 100%, 14px 50%);
+  box-shadow: none;
+  transform: rotate(-2deg);
+}
+.ik-ribbon-banner-heading__ribbon--tag::before,
+.ik-ribbon-banner-heading__ribbon--tag::after { display: none; }
+.ik-ribbon-banner-heading__ribbon--tag:hover { transform: rotate(2deg); }
+@media (max-width: 380px) {
+  .ik-ribbon-banner-heading__ribbon { margin: 0 12px; padding: 8px 22px; }
+  .ik-ribbon-banner-heading__ribbon::before { left: -22px; width: 36px; }
+  .ik-ribbon-banner-heading__ribbon::after { right: -22px; width: 36px; }
+  .ik-ribbon-banner-heading__ribbon--teal { margin: 14px -22px 14px -12px; padding-right: 36px; }
+  .ik-ribbon-banner-heading__ribbon--gold { margin: 14px -12px 14px -22px; padding-left: 36px; }
+}
+@media (prefers-reduced-motion: reduce) {
+  .ik-ribbon-banner-heading__ribbon { transition: none; }
+  .ik-ribbon-banner-heading__ribbon:hover { transform: none; }
+}

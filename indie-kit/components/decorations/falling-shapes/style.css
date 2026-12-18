@@ -1,0 +1,116 @@
+/* Demo backdrop: a pastel spring garden with a blossom tree. */
+.ik-demo { margin: 0; }
+.ik-demo__stage { min-height: 100vh; box-sizing: border-box; display: grid; background: #cfeaf5; }
+.ik-demo__scene {
+  position: relative;
+  overflow: hidden;
+  min-height: 100vh;
+  background: linear-gradient(#bfe3f5, #fdf0f3 70%);
+}
+.ik-demo__sun {
+  position: absolute;
+  left: 10%;
+  top: 8%;
+  width: clamp(50px, 10vw, 90px);
+  aspect-ratio: 1;
+  border-radius: 50%;
+  background: #fff3b0;
+  box-shadow: 0 0 0 12px rgba(255, 243, 176, 0.5), 0 0 0 30px rgba(255, 243, 176, 0.25);
+}
+.ik-demo__meadow {
+  position: absolute;
+  left: -5%;
+  right: -5%;
+  bottom: 0;
+  height: 36%;
+  background:
+    radial-gradient(circle, #fff 0 2px, transparent 2.5px) 0 0 / 31px 23px,
+    radial-gradient(circle, #ffd0e0 0 2px, transparent 2.5px) 14px 10px / 43px 29px,
+    radial-gradient(ellipse 60% 100% at 30% 100%, #8fcf8a 0 98%, transparent 100%),
+    radial-gradient(ellipse 60% 90% at 78% 100%, #a9dc9a 0 98%, transparent 100%),
+    #8fcf8a;
+}
+.ik-demo__tree { position: absolute; right: 8%; bottom: 14%; width: clamp(160px, 34vw, 320px); height: clamp(220px, 60vh, 380px); }
+.ik-demo__trunk { position: absolute; left: 46%; bottom: 0; width: 9%; height: 46%; background: #7a5238; border-radius: 4px; }
+.ik-demo__crown {
+  position: absolute;
+  inset: 0 0 34% 0;
+  background:
+    radial-gradient(circle at 30% 60%, #ffc3d8 0 28%, transparent 29%),
+    radial-gradient(circle at 70% 58%, #ffb0cd 0 30%, transparent 31%),
+    radial-gradient(circle at 50% 30%, #ffd2e2 0 34%, transparent 35%),
+    radial-gradient(circle at 20% 38%, #ffb8d2 0 22%, transparent 23%),
+    radial-gradient(circle at 82% 36%, #ffc9dc 0 22%, transparent 23%);
+}
+.ik-demo__card {
+  position: absolute;
+  left: clamp(12px, 4vw, 44px);
+  top: clamp(90px, 20vh, 160px);
+  width: min(330px, calc(100% - 28px));
+  box-sizing: border-box;
+  padding: 16px 18px;
+  background: #fffdf7;
+  border: 2px solid #d49ab0;
+  box-shadow: 5px 5px 0 rgba(212, 154, 176, 0.5);
+  color: #3a2630;
+  font-family: Georgia, serif;
+  font-size: 15px;
+  line-height: 1.55;
+}
+.ik-demo__card h1 { margin: 0 0 8px; font-size: 20px; font-style: italic; color: #8a2b52; }
+.ik-demo__card p { margin: 0 0 8px; }
+.ik-demo__sig { text-align: right; font-style: italic; }
+
+/* Component: a transparent layer over its nearest positioned parent. */
+.ik-falling-shapes {
+  --ik-font: Georgia, serif;
+  --ik-panel-bg: rgba(255, 253, 247, 0.92);
+  --ik-panel-ink: #3a2630;
+  --ik-accent: #c0577f;
+  --ik-sway: 1;
+  position: absolute;
+  inset: 0;
+  pointer-events: none;
+  z-index: 5;
+  font-family: var(--ik-font);
+}
+.ik-falling-shapes__canvas { position: absolute; inset: 0; width: 100%; height: 100%; display: block; }
+.ik-falling-shapes__panel {
+  position: absolute;
+  left: 12px;
+  bottom: 12px;
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: 6px 8px;
+  max-width: calc(100% - 24px);
+  box-sizing: border-box;
+  padding: 8px 10px;
+  background: var(--ik-panel-bg);
+  border: 2px solid var(--ik-accent);
+  border-radius: 14px;
+  color: var(--ik-panel-ink);
+  font-size: 13px;
+  pointer-events: auto;
+}
+.ik-falling-shapes__pick,
+.ik-falling-shapes__stop {
+  font: inherit;
+  color: var(--ik-panel-ink);
+  background: #fff;
+  border: 2px solid var(--ik-accent);
+  border-radius: 999px;
+  padding: 2px 10px;
+  cursor: pointer;
+}
+.ik-falling-shapes__pick[aria-pressed="true"],
+.ik-falling-shapes__stop[aria-pressed="true"] { background: var(--ik-accent); color: #fff; }
+.ik-falling-shapes__field { display: inline-flex; align-items: center; gap: 6px; }
+.ik-falling-shapes__field input { width: 80px; accent-color: var(--ik-accent); }
+.ik-falling-shapes__pick:focus-visible,
+.ik-falling-shapes__stop:focus-visible,
+.ik-falling-shapes__field input:focus-visible { outline: 3px solid #1c4fa8; outline-offset: 2px; }
+
+@media (prefers-reduced-motion: reduce) {
+  .ik-falling-shapes__stop { display: none; }
+}

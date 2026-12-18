@@ -1,0 +1,118 @@
+/* Demo backdrop: a hot-pink tiled wallpaper, as the owner of this profile would pick. */
+.ik-demo { margin: 0; }
+.ik-demo__stage {
+  min-height: 100vh;
+  display: grid;
+  place-items: center;
+  padding: 16px;
+  box-sizing: border-box;
+  background-color: #ffb3d9;
+  background-image:
+    radial-gradient(#ff7fbf 22%, transparent 24%),
+    radial-gradient(#fff 12%, transparent 14%);
+  background-size: 26px 26px, 26px 26px;
+  background-position: 0 0, 13px 13px;
+}
+
+/* Component */
+.ik-profile-card-oldsocial {
+  --ik-font: Verdana, Geneva, Tahoma, sans-serif;
+  --ik-bar: #1f4fa3;
+  --ik-bar-text: #ffffff;
+  --ik-page: #ffffff;
+  --ik-text: #1a1a1a;
+  --ik-link: #0b4dbb;
+  --ik-box-head: #6aa3ff;
+  --ik-box-bg: #e6f0ff;
+  --ik-box-border: #1f4fa3;
+  --ik-button-bg: #fff2a8;
+  font-family: var(--ik-font);
+  font-size: 13px;
+  color: var(--ik-text);
+  background: var(--ik-page);
+  width: min(800px, 100%);
+  border: 3px solid var(--ik-box-border);
+  box-shadow: 6px 6px 0 rgba(0, 0, 0, 0.35);
+  box-sizing: border-box;
+}
+.ik-profile-card-oldsocial a { color: var(--ik-link); }
+.ik-profile-card-oldsocial__bar {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: 4px 14px;
+  padding: 6px 10px;
+  background: linear-gradient(#3b73d1, var(--ik-bar));
+  color: var(--ik-bar-text);
+}
+.ik-profile-card-oldsocial__bar a { color: var(--ik-bar-text); font-weight: bold; text-decoration: none; }
+.ik-profile-card-oldsocial__bar a:hover { text-decoration: underline; }
+.ik-profile-card-oldsocial__bar a[aria-current] { background: var(--ik-page); color: var(--ik-link); padding: 1px 6px; }
+.ik-profile-card-oldsocial__logo { margin-right: auto; font-size: 18px; font-style: italic; letter-spacing: -0.04em; text-shadow: 1px 1px 0 #0a2a66; }
+.ik-profile-card-oldsocial__name {
+  margin: 0;
+  padding: 8px 10px;
+  font-size: clamp(18px, 4.6vw, 26px);
+  color: #c4126b;
+  background: repeating-linear-gradient(90deg, #ffe3f1 0 8px, #fff 8px 16px);
+  border-bottom: 2px dotted var(--ik-box-border);
+}
+.ik-profile-card-oldsocial__cols {
+  display: grid;
+  grid-template-columns: minmax(180px, 250px) minmax(0, 1fr);
+  gap: 14px;
+  padding: 12px;
+}
+.ik-profile-card-oldsocial__photo { width: 100%; max-width: 230px; display: block; border: 3px ridge #b9c9e8; box-sizing: border-box; background: #fff; }
+.ik-profile-card-oldsocial__online { margin: 6px 0; font-weight: bold; color: #0c6b2a; }
+.ik-profile-card-oldsocial__dot { display: inline-block; width: 9px; height: 9px; border-radius: 50%; background: #1fbf4d; box-shadow: 0 0 0 2px #0c6b2a; }
+.ik-profile-card-oldsocial__mood { margin: 0 0 8px; }
+.ik-profile-card-oldsocial__select { font: inherit; padding: 1px 2px; }
+.ik-profile-card-oldsocial__actions { list-style: none; margin: 0; padding: 0; display: grid; gap: 6px; }
+.ik-profile-card-oldsocial__btn {
+  display: block;
+  box-sizing: border-box;
+  width: 100%;
+  font: inherit;
+  font-weight: bold;
+  text-align: center;
+  text-decoration: none;
+  padding: 5px 8px;
+  color: var(--ik-text);
+  background: var(--ik-button-bg);
+  border: 2px solid;
+  border-color: #fff #8a7a1e #8a7a1e #fff;
+  cursor: pointer;
+}
+.ik-profile-card-oldsocial a.ik-profile-card-oldsocial__btn { color: var(--ik-text); }
+.ik-profile-card-oldsocial__btn[aria-pressed="true"] { background: #b8f2c4; border-color: #1b6b3a #fff #fff #1b6b3a; }
+.ik-profile-card-oldsocial__btn:focus-visible,
+.ik-profile-card-oldsocial__select:focus-visible,
+.ik-profile-card-oldsocial textarea:focus-visible,
+.ik-profile-card-oldsocial a:focus-visible { outline: 3px solid #ff5aa8; outline-offset: 2px; }
+.ik-profile-card-oldsocial__compose { margin-top: 8px; display: grid; gap: 6px; }
+.ik-profile-card-oldsocial__compose[hidden] { display: none; }
+.ik-profile-card-oldsocial__compose textarea { width: 100%; box-sizing: border-box; font: inherit; resize: vertical; margin-top: 3px; }
+.ik-profile-card-oldsocial__note { margin: 6px 0 0; min-height: 1.3em; font-style: italic; color: #7a1d4d; }
+.ik-profile-card-oldsocial__headline { margin: 0 0 8px; font-style: italic; font-size: 14px; }
+.ik-profile-card-oldsocial__table { width: 100%; border-collapse: collapse; background: var(--ik-box-bg); border: 2px solid var(--ik-box-border); }
+.ik-profile-card-oldsocial__table caption {
+  text-align: left; font-weight: bold; color: #fff; padding: 3px 8px; background: var(--ik-box-head);
+  border: 2px solid var(--ik-box-border); border-bottom: 0; color: #0a1f4d;
+}
+.ik-profile-card-oldsocial__table th,
+.ik-profile-card-oldsocial__table td { padding: 4px 8px; text-align: left; vertical-align: top; border-top: 1px solid #b7cdf3; }
+.ik-profile-card-oldsocial__table th { width: 28%; font-weight: bold; color: #0a1f4d; background: #d3e3ff; }
+.ik-profile-card-oldsocial__h3 { margin: 12px 0 4px; padding: 2px 8px; font-size: 13px; color: #0a1f4d; background: var(--ik-box-head); border: 2px solid var(--ik-box-border); }
+.ik-profile-card-oldsocial__about { margin: 0; line-height: 1.45; }
+.ik-profile-card-oldsocial__top { list-style: none; margin: 0; padding: 0; display: grid; grid-template-columns: repeat(4, minmax(0, 1fr)); gap: 8px; text-align: center; }
+.ik-profile-card-oldsocial__top li { display: grid; gap: 3px; justify-items: center; font-weight: bold; overflow-wrap: anywhere; }
+.ik-profile-card-oldsocial__face { width: 100%; max-width: 64px; aspect-ratio: 1; border: 2px solid var(--ik-box-border); }
+.ik-profile-card-oldsocial__face--a { background: radial-gradient(circle at 35% 40%, #222 6%, transparent 7%), radial-gradient(circle at 65% 40%, #222 6%, transparent 7%), linear-gradient(#ffd166 55%, #ef476f 55%); }
+.ik-profile-card-oldsocial__face--b { background: radial-gradient(circle at 50% 55%, #fff 20%, transparent 21%), #06d6a0; }
+.ik-profile-card-oldsocial__face--c { background: conic-gradient(#8338ec, #ffbe0b, #8338ec); }
+.ik-profile-card-oldsocial__face--d { background: repeating-linear-gradient(45deg, #999 0 6px, #ddd 6px 12px); }
+@media (max-width: 560px) {
+  .ik-profile-card-oldsocial__cols { grid-template-columns: minmax(0, 1fr); }
+  .ik-profile-card-oldsocial__photo { max-width: 160px; }
+}

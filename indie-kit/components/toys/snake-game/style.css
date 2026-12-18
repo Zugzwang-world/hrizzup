@@ -1,0 +1,132 @@
+/* Demo backdrop: dark arcade carpet with neon confetti. */
+.ik-demo { margin: 0; }
+.ik-demo__stage {
+  min-height: 100vh;
+  display: grid;
+  place-items: center;
+  padding: 10px;
+  box-sizing: border-box;
+  background-color: #12062a;
+  background-image:
+    radial-gradient(#ff3fa4 2px, transparent 2.5px),
+    radial-gradient(#27e1ff 2px, transparent 2.5px),
+    radial-gradient(#ffe63f 1.5px, transparent 2px);
+  background-size: 70px 70px, 90px 90px, 50px 50px;
+  background-position: 0 0, 30px 40px, 15px 55px;
+}
+
+.ik-snake-game {
+  --ik-font: Impact, "Arial Narrow Bold", sans-serif;
+  --ik-cabinet: #2a1260;
+  --ik-cabinet-edge: #7c4dff;
+  --ik-board: #05040f;
+  --ik-grid: #14102e;
+  --ik-snake: #3dffa8;
+  --ik-snake-head: #eaffd0;
+  --ik-food: #ff3fa4;
+  --ik-glow: #27e1ff;
+  --ik-text: #d8f6ff;
+  font-family: var(--ik-font);
+  width: min(100%, 640px);
+  box-sizing: border-box;
+  padding: 10px 14px 12px;
+  background: linear-gradient(180deg, #3b1a85, var(--ik-cabinet));
+  border: 4px solid var(--ik-cabinet-edge);
+  border-radius: 14px 14px 6px 6px;
+  box-shadow: 0 0 0 4px #0a0420, 0 0 26px rgba(124, 77, 255, 0.7), 8px 10px 0 rgba(0, 0, 0, 0.5);
+  color: var(--ik-text);
+  text-align: center;
+}
+.ik-snake-game__marquee {
+  margin-bottom: 8px;
+  padding: 4px 0;
+  font-size: clamp(22px, 6vw, 36px);
+  letter-spacing: 0.18em;
+  color: var(--ik-food);
+  text-shadow: 0 0 6px var(--ik-food), 0 0 14px var(--ik-food), 3px 3px 0 #1a0638;
+  background: #0a0420;
+  border: 2px solid var(--ik-glow);
+}
+.ik-snake-game__bezel {
+  padding: 8px;
+  background: #0a0420;
+  border: 3px solid;
+  border-color: #000 #4a3a8c #4a3a8c #000;
+  border-radius: 6px;
+}
+.ik-snake-game__scores {
+  display: flex;
+  justify-content: space-between;
+  margin-bottom: 6px;
+  font-size: 15px;
+  letter-spacing: 0.1em;
+}
+.ik-snake-game__scores b { color: var(--ik-snake); font-weight: normal; text-shadow: 0 0 6px var(--ik-snake); }
+.ik-snake-game__screen {
+  position: relative;
+  line-height: 0;
+  border: 2px solid var(--ik-glow);
+  box-shadow: 0 0 12px rgba(39, 225, 255, 0.55);
+}
+.ik-snake-game__screen:focus-visible { outline: 3px solid var(--ik-food); outline-offset: 3px; }
+.ik-snake-game__canvas {
+  display: block;
+  width: 100%;
+  height: auto;
+  aspect-ratio: 528 / 360;
+  background: var(--ik-board);
+}
+.ik-snake-game__overlay {
+  position: absolute;
+  inset: 0;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  justify-content: center;
+  gap: 14px;
+  background: rgba(5, 4, 15, 0.78);
+  line-height: normal;
+}
+.ik-snake-game__overlay[hidden] { display: none; }
+.ik-snake-game__msg { margin: 0; font-size: clamp(22px, 6vw, 38px); letter-spacing: 0.15em; color: var(--ik-glow); text-shadow: 0 0 10px var(--ik-glow); }
+.ik-snake-game__start {
+  font: 22px var(--ik-font);
+  letter-spacing: 0.15em;
+  padding: 8px 26px;
+  color: #12062a;
+  background: var(--ik-snake);
+  border: 3px solid var(--ik-snake-head);
+  box-shadow: 0 0 14px var(--ik-snake), 4px 4px 0 #000;
+  cursor: pointer;
+}
+.ik-snake-game__start:focus-visible,
+.ik-snake-game__dir:focus-visible { outline: 3px solid var(--ik-food); outline-offset: 2px; }
+.ik-snake-game__pad {
+  display: grid;
+  grid-template: "u u u" 1fr "l d r" 1fr / 1fr 1fr 1fr;
+  width: 170px;
+  gap: 5px;
+  margin: 10px auto 0;
+}
+.ik-snake-game__dir {
+  height: 40px;
+  font-size: 18px;
+  color: var(--ik-text);
+  background: #3b1a85;
+  border: 2px solid var(--ik-cabinet-edge);
+  border-radius: 6px;
+  cursor: pointer;
+  box-shadow: 0 3px 0 #0a0420;
+}
+.ik-snake-game__dir:active { transform: translateY(3px); box-shadow: none; }
+.ik-snake-game__dir--up { grid-area: u; width: 56px; justify-self: center; }
+.ik-snake-game__dir--left { grid-area: l; }
+.ik-snake-game__dir--down { grid-area: d; }
+.ik-snake-game__dir--right { grid-area: r; }
+.ik-snake-game__hint { margin: 8px 0 0; font-size: 13px; letter-spacing: 0.08em; font-family: "Trebuchet MS", sans-serif; }
+@media (min-width: 700px) {
+  .ik-snake-game__pad { display: none; }
+}
+@media (prefers-reduced-motion: reduce) {
+  .ik-snake-game__dir:active { transform: none; }
+}

@@ -1,0 +1,56 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Magnifier lens - indie-kit</title>
+<link rel="stylesheet" href="style.css">
+</head>
+<body class="ik-demo">
+<main class="ik-demo__stage">
+<!-- ik:start -->
+<div class="ik-magnifier-lens" data-ik-zoom="2.8" data-ik-size="170">
+  <p class="ik-magnifier-lens__hint">Odalys drew this map in the back of the car. The small print is <em>very</em> small. Find the glass and look closer.</p>
+  <div class="ik-magnifier-lens__view" tabindex="0" role="group" aria-label="Treasure map with a magnifying glass. Arrow keys move the glass, plus and minus change the zoom.">
+    <div class="ik-magnifier-lens__scene">
+      <svg class="ik-magnifier-lens__art" viewBox="0 0 600 380" xmlns="http://www.w3.org/2000/svg" aria-hidden="true">
+        <rect class="ik-magnifier-lens__sea" x="0" y="0" width="600" height="380"/>
+        <g class="ik-magnifier-lens__wave" fill="none" stroke-width="2" stroke-linecap="round">
+          <path d="M30 330 q10 -9 20 0 t20 0 t20 0"/>
+          <path d="M470 340 q10 -9 20 0 t20 0 t20 0"/>
+          <path d="M60 130 q8 -7 16 0 t16 0"/>
+          <path d="M520 220 q8 -7 16 0 t16 0"/>
+        </g>
+        <path class="ik-magnifier-lens__land" d="M150 250 C120 180 190 110 270 120 C330 60 430 90 440 160 C500 170 520 250 450 290 C400 340 300 320 250 300 C200 320 160 300 150 250Z"/>
+        <path class="ik-magnifier-lens__hill" d="M280 150 l22 -34 l22 34z M320 160 l18 -26 l18 26z"/>
+        <path class="ik-magnifier-lens__trail" d="M200 260 C240 230 250 190 300 180 S380 190 400 230" fill="none" stroke-width="3" stroke-dasharray="2 7" stroke-linecap="round"/>
+        <path class="ik-magnifier-lens__mark" d="M390 220 l20 20 M410 220 l-20 20" stroke-width="5" stroke-linecap="round"/>
+        <g class="ik-magnifier-lens__rose" transform="translate(80 85)">
+          <circle r="34" fill="none" stroke-width="2"/>
+          <path d="M0 -42 L7 -7 L42 0 L7 7 L0 42 L-7 7 L-42 0 L-7 -7Z"/>
+          <text y="-46" text-anchor="middle" font-size="12">N</text>
+        </g>
+        <path class="ik-magnifier-lens__ship" d="M498 78 h26 l-5 9 h-16z M510 48 v30 M510 50 l14 12 h-14z"/>
+        <text class="ik-magnifier-lens__title" x="300" y="34" text-anchor="middle" font-size="22">~ Treasure Isle ~</text>
+        <text class="ik-magnifier-lens__label" x="205" y="205" font-size="12">Cape Maybe</text>
+        <text class="ik-magnifier-lens__label" x="318" y="112" font-size="11">Mt. Probably</text>
+        <text class="ik-magnifier-lens__label" x="395" y="262" font-size="12">X</text>
+        <text class="ik-magnifier-lens__fine" x="26" y="360" font-size="5">drawn by Odalys P.</text>
+        <text class="ik-magnifier-lens__secret" x="180" y="272" font-size="5.2">stepping stones: mostly stones</text>
+        <text class="ik-magnifier-lens__secret" x="352" y="252" font-size="5.2">the X is 3 paces left of where it looks</text>
+        <text class="ik-magnifier-lens__secret" x="40" y="200" font-size="5.2">here be mild inconvenience</text>
+        <text class="ik-magnifier-lens__secret" x="250" y="330" font-size="5.2">psst: the parrot is lying</text>
+        <text class="ik-magnifier-lens__secret" x="456" y="108" font-size="5.2">ship is a bathtub, do not tell</text>
+        <text class="ik-magnifier-lens__secret" x="30" y="352" font-size="5.2">ink: blackberries + spite</text>
+        <text class="ik-magnifier-lens__secret" x="470" y="360" font-size="5.2">you may copy this map (do not)</text>
+      </svg>
+    </div>
+    <div class="ik-magnifier-lens__glass" aria-hidden="true"><div class="ik-magnifier-lens__zoom"></div></div>
+  </div>
+  <p class="ik-magnifier-lens__sr">Fine print on the map, revealed by the glass: stepping stones are mostly stones; the X is three paces left of where it looks; here be mild inconvenience; the parrot is lying; the ship is a bathtub; the ink is blackberries and spite; you may copy this map, but do not.</p>
+</div>
+<!-- ik:end -->
+</main>
+<script src="script.js"></script>
+</body>
+</html>

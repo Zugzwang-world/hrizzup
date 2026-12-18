@@ -1,0 +1,68 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Skin-swap deck - indie-kit</title>
+<link rel="stylesheet" href="style.css">
+</head>
+<body class="ik-demo">
+<main class="ik-demo__stage">
+<article class="ik-demo__page">
+  <h1 class="ik-demo__h">Tiny Synth Diary</h1>
+  <p class="ik-demo__meta">posted late, as usual &middot; filed under: music, bleeps, snacks</p>
+  <p>I spent the whole weekend making thirteen little songs with nothing but a square wave and stubbornness. They are all below, in the player at the bottom of the page, which I have wrapped in three skins because I could not choose.</p>
+  <p>Press the <b>skin</b> button on the player to change its coat. Moss is my favourite. Bubblegum is my sister's. Chrome is for when I pretend to be a very serious person.</p>
+  <p>Song notes: nothing here is longer than forty seconds, every one of them loops, and track nine is the one I hum in the shower. Tell me which you like in the guestbook.</p>
+</article>
+<!-- ik:start -->
+<section class="ik-skin-swap-deck" data-ik-skin="moss" aria-label="Music player with swappable skins">
+  <div class="ik-skin-swap-deck__win ik-skin-swap-deck__main">
+    <div class="ik-skin-swap-deck__title"><span>DECK-95</span><button type="button" class="ik-skin-swap-deck__skinbtn" aria-label="Change skin">skin: <span class="ik-skin-swap-deck__skinname">moss</span></button></div>
+    <div class="ik-skin-swap-deck__screen">
+      <div class="ik-skin-swap-deck__lcd">
+        <p class="ik-skin-swap-deck__time" aria-hidden="true">0:00</p>
+        <p class="ik-skin-swap-deck__marquee" aria-live="polite"><span>1. Dragonfly Boot Disk</span></p>
+        <p class="ik-skin-swap-deck__tech">128 kbps &middot; 44 khz &middot; stereo</p>
+      </div>
+      <canvas class="ik-skin-swap-deck__spec" width="120" height="48" aria-hidden="true"></canvas>
+    </div>
+    <input class="ik-skin-swap-deck__seek" type="range" min="0" max="1000" value="0" aria-label="Seek">
+    <div class="ik-skin-swap-deck__keys">
+      <button type="button" class="ik-skin-swap-deck__key" data-act="prev" aria-label="Previous">&#9198;</button>
+      <button type="button" class="ik-skin-swap-deck__key" data-act="play" aria-label="Play">&#9654;</button>
+      <button type="button" class="ik-skin-swap-deck__key" data-act="pause" aria-label="Pause">&#10074;&#10074;</button>
+      <button type="button" class="ik-skin-swap-deck__key" data-act="stop" aria-label="Stop">&#9632;</button>
+      <button type="button" class="ik-skin-swap-deck__key" data-act="next" aria-label="Next">&#9197;</button>
+      <button type="button" class="ik-skin-swap-deck__key ik-skin-swap-deck__key--wide" data-act="shuffle" aria-pressed="false">shuf</button>
+      <button type="button" class="ik-skin-swap-deck__key ik-skin-swap-deck__key--wide" data-act="repeat" aria-pressed="false">rpt</button>
+    </div>
+    <div class="ik-skin-swap-deck__sliders">
+      <label>vol <input class="ik-skin-swap-deck__vol" type="range" min="0" max="100" value="65" aria-label="Volume"></label>
+      <label>bal <input class="ik-skin-swap-deck__pan" type="range" min="-100" max="100" value="0" aria-label="Balance"></label>
+    </div>
+  </div>
+  <div class="ik-skin-swap-deck__win ik-skin-swap-deck__lister">
+    <div class="ik-skin-swap-deck__title"><span>PLAYLIST</span><span class="ik-skin-swap-deck__total"></span></div>
+    <ol class="ik-skin-swap-deck__list">
+        <li class="ik-skin-swap-deck__row" data-seed="7" data-bpm="126" data-mode="maj" data-root="0" data-wave="square">Dragonfly Boot Disk</li>
+        <li class="ik-skin-swap-deck__row" data-seed="60" data-bpm="104" data-mode="min" data-root="7" data-wave="triangle">Level 3 (Water)</li>
+        <li class="ik-skin-swap-deck__row" data-seed="113" data-bpm="92" data-mode="min" data-root="2" data-wave="sawtooth">Beige Box Blues</li>
+        <li class="ik-skin-swap-deck__row" data-seed="166" data-bpm="138" data-mode="maj" data-root="9" data-wave="square">Floppy Waltz</li>
+        <li class="ik-skin-swap-deck__row" data-seed="219" data-bpm="112" data-mode="maj" data-root="4" data-wave="triangle">Sunday Tracker</li>
+        <li class="ik-skin-swap-deck__row" data-seed="272" data-bpm="84" data-mode="min" data-root="11" data-wave="square">Cheat Code Lullaby</li>
+        <li class="ik-skin-swap-deck__row" data-seed="325" data-bpm="132" data-mode="maj" data-root="6" data-wave="triangle">Xylo-Phone Home</li>
+        <li class="ik-skin-swap-deck__row" data-seed="378" data-bpm="118" data-mode="maj" data-root="1" data-wave="sawtooth">Lemon Memory</li>
+        <li class="ik-skin-swap-deck__row" data-seed="431" data-bpm="96" data-mode="min" data-root="8" data-wave="square">Pixel Rain</li>
+        <li class="ik-skin-swap-deck__row" data-seed="484" data-bpm="124" data-mode="min" data-root="3" data-wave="triangle">Modem Fireflies</li>
+        <li class="ik-skin-swap-deck__row" data-seed="537" data-bpm="78" data-mode="maj" data-root="10" data-wave="square">Goodnight, Dial-up</li>
+        <li class="ik-skin-swap-deck__row" data-seed="590" data-bpm="120" data-mode="maj" data-root="5" data-wave="square">Chiptune for Dad</li>
+        <li class="ik-skin-swap-deck__row" data-seed="643" data-bpm="140" data-mode="min" data-root="0" data-wave="sawtooth">Credits Roll (Again)</li>
+    </ol>
+  </div>
+</section>
+<!-- ik:end -->
+</main>
+<script src="script.js"></script>
+</body>
+</html>

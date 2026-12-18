@@ -1,0 +1,114 @@
+/* Demo backdrop: a gingham tablecloth. */
+.ik-demo { margin: 0; }
+.ik-demo__stage {
+  min-height: 100vh;
+  box-sizing: border-box;
+  display: grid;
+  place-items: center;
+  padding: 22px 16px;
+  background-color: #fbeaea;
+  background-image:
+    repeating-linear-gradient(0deg, rgba(200, 70, 80, 0.32) 0 24px, transparent 24px 48px),
+    repeating-linear-gradient(90deg, rgba(200, 70, 80, 0.32) 0 24px, transparent 24px 48px);
+}
+
+/* Component */
+.ik-definition-tooltip {
+  --ik-font-body: Georgia, "Times New Roman", serif;
+  --ik-font-head: "Comic Sans MS", "Comic Neue", "Chalkboard SE", cursive;
+  --ik-card: #fffaf0;
+  --ik-ink: #3a2f27;
+  --ik-sage: #5f7f5d;
+  --ik-sage-dark: #3e5a3e;
+  --ik-term: #a8402f;
+  --ik-tip-bg: #fff3d6;
+  --ik-tip-ink: #2f2a20;
+  --ik-time: 0.18s;
+  position: relative;
+  overflow-x: clip;
+  box-sizing: border-box;
+  width: min(760px, 100%);
+  padding: clamp(20px, 4vw, 40px) clamp(18px, 5vw, 52px) clamp(18px, 3vw, 30px);
+  font-family: var(--ik-font-body);
+  color: var(--ik-ink);
+  background: var(--ik-card);
+  border: 3px double var(--ik-sage);
+  border-radius: 6px;
+  box-shadow: 0 0 0 8px var(--ik-card), 0 0 0 11px var(--ik-sage), 0 18px 34px rgba(80, 40, 30, 0.35);
+}
+.ik-definition-tooltip__head { text-align: center; margin-bottom: 8px; }
+.ik-definition-tooltip__kicker { margin: 0; font: italic 13px var(--ik-font-body); letter-spacing: 0.06em; color: var(--ik-sage-dark); }
+.ik-definition-tooltip__title { margin: 4px 0 0; font: bold clamp(30px, 7vw, 52px)/1.1 var(--ik-font-head); color: var(--ik-sage-dark); }
+.ik-definition-tooltip__title::before,
+.ik-definition-tooltip__title::after { content: "\2767"; margin: 0 0.4em; font-size: 0.5em; vertical-align: middle; color: var(--ik-term); }
+.ik-definition-tooltip__hint {
+  margin: 12px 0 18px;
+  padding: 7px 12px;
+  font: 14px/1.4 var(--ik-font-body);
+  text-align: center;
+  background: #eef3e4;
+  border: 1px dashed var(--ik-sage);
+}
+.ik-definition-tooltip__count { display: inline-block; margin-left: 8px; font-weight: bold; color: var(--ik-sage-dark); }
+.ik-definition-tooltip__p { margin: 0 0 16px; font-size: clamp(16px, 2.7vw, 20px); line-height: 1.85; }
+.ik-definition-tooltip__sign { margin: 8px 0 0; text-align: right; font: italic 16px var(--ik-font-head); color: var(--ik-sage-dark); }
+
+/* a defined term and its tooltip */
+.ik-definition-tooltip__def { position: relative; display: inline; }
+.ik-definition-tooltip__term {
+  display: inline;
+  margin: 0;
+  padding: 0;
+  font: inherit;
+  color: var(--ik-term);
+  background: none;
+  border: 0;
+  border-bottom: 2px dotted var(--ik-term);
+  border-radius: 0;
+  cursor: help;
+}
+.ik-definition-tooltip__term:hover,
+.ik-definition-tooltip__def[data-ik-open] .ik-definition-tooltip__term { background: #ffe9c2; }
+.ik-definition-tooltip__term:focus-visible { outline: 3px solid var(--ik-sage-dark); outline-offset: 2px; }
+
+.ik-definition-tooltip__tip {
+  --ik-shift: 0px;
+  position: absolute;
+  left: 50%;
+  bottom: 100%;
+  z-index: 5;
+  width: min(270px, 78vw);
+  padding-bottom: 10px;
+  font-size: 15px;
+  line-height: 1.45;
+  text-align: left;
+  font-style: normal;
+  visibility: hidden;
+  opacity: 0;
+  transform: translate(calc(-50% + var(--ik-shift)), 6px);
+  transition: opacity var(--ik-time), transform var(--ik-time), visibility 0s linear var(--ik-time);
+}
+.ik-definition-tooltip__def[data-ik-side="bottom"] .ik-definition-tooltip__tip { bottom: auto; top: 100%; padding: 10px 0 0; transform: translate(calc(-50% + var(--ik-shift)), -6px); }
+.ik-definition-tooltip__bubble {
+  position: relative;
+  display: block;
+  padding: 10px 12px;
+  color: var(--ik-tip-ink);
+  background: var(--ik-tip-bg);
+  border: 2px solid var(--ik-sage-dark);
+  border-radius: 10px 10px 10px 2px;
+  box-shadow: 3px 3px 0 var(--ik-sage);
+}
+.ik-definition-tooltip__bubble b { display: block; margin-bottom: 2px; font: bold 15px var(--ik-font-head); color: var(--ik-term); }
+.ik-definition-tooltip__def:hover .ik-definition-tooltip__tip,
+.ik-definition-tooltip__def:focus-within .ik-definition-tooltip__tip,
+.ik-definition-tooltip__def[data-ik-open] .ik-definition-tooltip__tip {
+  visibility: visible;
+  opacity: 1;
+  transform: translate(calc(-50% + var(--ik-shift)), 0);
+  transition-delay: 0s;
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .ik-definition-tooltip__tip { transition: none; transform: translate(calc(-50% + var(--ik-shift)), 0); }
+}

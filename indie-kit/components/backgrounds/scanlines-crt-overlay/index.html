@@ -1,0 +1,38 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Scanlines and CRT overlay - indie-kit</title>
+<link rel="stylesheet" href="style.css">
+</head>
+<body class="ik-demo">
+<main class="ik-demo__stage">
+<!-- ik:start -->
+<div class="ik-scanlines-crt-overlay">
+  <section class="ik-scanlines-crt-overlay__screen" aria-label="Sample terminal page">
+    <h2 class="ik-scanlines-crt-overlay__title">HOLLOW PINE BBS</h2>
+    <p class="ik-scanlines-crt-overlay__line">14400 baud &middot; node 2 of 3 &middot; <span class="ik-scanlines-crt-overlay__dim">sysop: Wren</span></p>
+    <p class="ik-scanlines-crt-overlay__line">&gt; login: guest</p>
+    <p class="ik-scanlines-crt-overlay__line">Welcome, traveller. You are caller #1,204.</p>
+    <p class="ik-scanlines-crt-overlay__line ik-scanlines-crt-overlay__dim">--- message boards ---</p>
+    <ul class="ik-scanlines-crt-overlay__menu">
+      <li><a href="#">[1] the lighthouse club (3 new)</a></li>
+      <li><a href="#">[2] swap meet: cables &amp; keyboards</a></li>
+      <li><a href="#">[3] bad poetry corner</a></li>
+      <li><a href="#">[Q] hang up politely</a></li>
+    </ul>
+    <p class="ik-scanlines-crt-overlay__line">Your choice? <span class="ik-scanlines-crt-overlay__cursor" aria-hidden="true"></span></p>
+    <button type="button" class="ik-scanlines-crt-overlay__toggle" aria-pressed="true">CRT effect: on</button>
+  </section>
+  <div class="ik-scanlines-crt-overlay__lines" aria-hidden="true"></div>
+  <div class="ik-scanlines-crt-overlay__mask" aria-hidden="true"></div>
+  <div class="ik-scanlines-crt-overlay__roll" aria-hidden="true"></div>
+  <div class="ik-scanlines-crt-overlay__flicker" aria-hidden="true"></div>
+  <div class="ik-scanlines-crt-overlay__glass" aria-hidden="true"></div>
+</div>
+<!-- ik:end -->
+</main>
+<script src="script.js"></script>
+</body>
+</html>

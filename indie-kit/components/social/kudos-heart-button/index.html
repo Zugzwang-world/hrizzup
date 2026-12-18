@@ -1,0 +1,37 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Heart button with count - indie-kit</title>
+<link rel="stylesheet" href="style.css">
+</head>
+<body class="ik-demo">
+<main class="ik-demo__stage">
+<!-- ik:start -->
+<article class="ik-kudos-heart-button" data-ik-start="128" data-ik-max="10">
+  <header class="ik-kudos-heart-button__post">
+    <p class="ik-kudos-heart-button__meta">posted 9 November &middot; filed under <em>bread</em></p>
+    <h2 class="ik-kudos-heart-button__headline">I finally baked a loaf that did not become a doorstop</h2>
+    <p class="ik-kudos-heart-button__excerpt">Seven attempts, one sulking starter named Dennis, and an oven that runs hot on the left. But look at that crumb! Recipe and many crimes below.</p>
+  </header>
+  <div class="ik-kudos-heart-button__bar">
+    <button type="button" class="ik-kudos-heart-button__btn" aria-label="Give kudos">
+      <svg class="ik-kudos-heart-button__svg" viewBox="0 0 64 58" aria-hidden="true" focusable="false">
+        <path class="ik-kudos-heart-button__shape" d="M32 55 C6 36 2 22 6 13 C11 2 26 3 32 15 C38 3 53 2 58 13 C62 22 58 36 32 55Z"/>
+        <path class="ik-kudos-heart-button__shine" d="M13 15 C14 10 20 8 24 10"/>
+      </svg>
+      <span class="ik-kudos-heart-button__float" aria-hidden="true"></span>
+    </button>
+    <div class="ik-kudos-heart-button__read">
+      <p class="ik-kudos-heart-button__count"><span class="ik-kudos-heart-button__num">128</span> kudos</p>
+      <p class="ik-kudos-heart-button__mine" role="status">tap the heart. you can tap it up to 10 times!</p>
+      <button type="button" class="ik-kudos-heart-button__undo" hidden>take mine back</button>
+    </div>
+  </div>
+</article>
+<!-- ik:end -->
+</main>
+<script src="script.js"></script>
+</body>
+</html>

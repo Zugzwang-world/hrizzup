@@ -1,0 +1,44 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Floating toolbar - indie-kit</title>
+<link rel="stylesheet" href="style.css">
+</head>
+<body class="ik-demo">
+<main class="ik-demo__stage">
+  <article class="ik-demo__zine">
+    <h1 class="ik-demo__h1">Snail Mail Club</h1>
+    <p class="ik-demo__sub">issue no. 7 &mdash; a newsletter that arrives in an actual envelope</p>
+    <div class="ik-demo__cols">
+      <section>
+        <h2>Letters, please</h2>
+        <p>Write to us about anything small: a good cup, a bad pigeon, the way your street smells after rain. We print the best and mail them back to everyone, slowly.</p>
+        <p>Stamps are the real hero here. Last month a member sent a card with a stamp of a lighthouse, and the lighthouse had a tiny crack drawn on it by hand.</p>
+      </section>
+      <section>
+        <h2>This issue</h2>
+        <p>A folding map of a very ordinary park, six pressed leaves, and a recipe for toast that I will defend with my life.</p>
+        <p>Inside: instructions for making a pen from a feather you found, and what to do when the ink pools.</p>
+      </section>
+    </div>
+    <p class="ik-demo__hint">&larr; The little toolbar floats beside the page. Hover or focus a button for its name, flip it to the other side, or fold it away.</p>
+  </article>
+<!-- ik:start -->
+<aside class="ik-floating-toolbar" data-ik-side="left" aria-label="Quick links">
+  <button class="ik-floating-toolbar__fold" type="button" aria-expanded="true" aria-label="Fold toolbar"><span class="ik-floating-toolbar__chev" aria-hidden="true"></span></button>
+  <ul class="ik-floating-toolbar__list">
+    <li><a class="ik-floating-toolbar__btn" href="#" aria-label="Home"><span class="ik-floating-toolbar__glyph" aria-hidden="true">&#8962;</span><span class="ik-floating-toolbar__tip" aria-hidden="true">Home</span></a></li>
+    <li><a class="ik-floating-toolbar__btn" href="#" aria-label="Write to us"><span class="ik-floating-toolbar__glyph" aria-hidden="true">&#9993;</span><span class="ik-floating-toolbar__tip" aria-hidden="true">Write to us</span></a></li>
+    <li><a class="ik-floating-toolbar__btn" href="#" aria-label="Back issues"><span class="ik-floating-toolbar__glyph" aria-hidden="true">&#9776;</span><span class="ik-floating-toolbar__tip" aria-hidden="true">Back issues</span></a></li>
+    <li><a class="ik-floating-toolbar__btn" href="#" aria-label="Stamp swap"><span class="ik-floating-toolbar__glyph" aria-hidden="true">&#9733;</span><span class="ik-floating-toolbar__tip" aria-hidden="true">Stamp swap</span></a></li>
+    <li><a class="ik-floating-toolbar__btn" href="#" aria-label="Top of page"><span class="ik-floating-toolbar__glyph" aria-hidden="true">&#8593;</span><span class="ik-floating-toolbar__tip" aria-hidden="true">Top of page</span></a></li>
+  </ul>
+  <button class="ik-floating-toolbar__flip" type="button" aria-label="Move toolbar to the other side"><span aria-hidden="true">&#8644;</span></button>
+</aside>
+<!-- ik:end -->
+</main>
+<script src="script.js"></script>
+</body>
+</html>

@@ -1,0 +1,32 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Pagination (comic style) - indie-kit</title>
+<link rel="stylesheet" href="style.css">
+</head>
+<body class="ik-demo">
+<main class="ik-demo__stage">
+<!-- ik:start -->
+<div class="ik-pagination-comic-style" data-ik-start="4">
+  <header class="ik-pagination-comic-style__head">
+    <h1 class="ik-pagination-comic-style__title">Gus &amp; Moth</h1>
+    <p class="ik-pagination-comic-style__issue">a webcomic about a potato and a moth who share a lamp</p>
+  </header>
+  <div class="ik-pagination-comic-style__strip" aria-live="polite"></div>
+  <p class="ik-pagination-comic-style__caption"></p>
+  <nav class="ik-pagination-comic-style__nav" aria-label="Comic pages">
+    <button class="ik-pagination-comic-style__btn" type="button" data-go="first">&laquo; First</button>
+    <button class="ik-pagination-comic-style__btn" type="button" data-go="prev">&lsaquo; Prev</button>
+    <button class="ik-pagination-comic-style__btn ik-pagination-comic-style__btn--archive" type="button" data-go="archive" aria-expanded="false">Archive</button>
+    <button class="ik-pagination-comic-style__btn" type="button" data-go="next">Next &rsaquo;</button>
+    <button class="ik-pagination-comic-style__btn ik-pagination-comic-style__btn--latest" type="button" data-go="last">Latest &raquo;</button>
+  </nav>
+  <ol class="ik-pagination-comic-style__archive" hidden></ol>
+</div>
+<!-- ik:end -->
+</main>
+<script src="script.js"></script>
+</body>
+</html>

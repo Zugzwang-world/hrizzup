@@ -1,0 +1,139 @@
+/* Demo backdrop: gingham picnic cloth. */
+.ik-demo { margin: 0; }
+.ik-demo__stage {
+  min-height: 100vh;
+  display: grid;
+  place-items: center;
+  padding: 16px;
+  box-sizing: border-box;
+  background-color: #f7e6e6;
+  background-image:
+    repeating-linear-gradient(0deg, rgba(200, 55, 45, 0.35) 0 28px, transparent 28px 56px),
+    repeating-linear-gradient(90deg, rgba(200, 55, 45, 0.35) 0 28px, transparent 28px 56px);
+}
+
+.ik-postcard {
+  --ik-font: "Trebuchet MS", sans-serif;
+  --ik-hand: "Comic Sans MS", "Comic Neue", "Chalkboard SE", cursive;
+  --ik-card: #fffdf6;
+  --ik-ink: #2b3a67;
+  --ik-border: #fffdf6;
+  --ik-greet: #fff4c8;
+  --ik-greet-shadow: #b8412b;
+  --ik-flip-time: 0.8s;
+  font-family: var(--ik-font);
+  width: min(100%, 640px);
+  text-align: center;
+}
+.ik-postcard__card {
+  position: relative;
+  width: 100%;
+  aspect-ratio: 3 / 2;
+  transform-style: preserve-3d;
+  transition: transform var(--ik-flip-time) cubic-bezier(0.35, 0.1, 0.2, 1);
+  perspective: none;
+}
+.ik-postcard--flipped .ik-postcard__card { transform: rotateY(180deg); }
+.ik-postcard__side {
+  position: absolute;
+  inset: 0;
+  box-sizing: border-box;
+  backface-visibility: hidden;
+  border-radius: 3px;
+  box-shadow: 0 10px 18px rgba(60, 30, 30, 0.4);
+  overflow: hidden;
+}
+.ik-postcard__side--front { border: clamp(6px, 1.6vw, 12px) solid var(--ik-border); background: var(--ik-border); }
+.ik-postcard__art { position: absolute; inset: 0; width: 100%; height: 100%; display: block; }
+.ik-postcard__greet {
+  position: absolute;
+  left: 4%;
+  top: 6%;
+  margin: 0;
+  font-family: Impact, "Arial Narrow Bold", sans-serif;
+  font-weight: normal;
+  font-size: clamp(18px, 5.6vw, 38px);
+  line-height: 1;
+  color: var(--ik-greet);
+  letter-spacing: 0.03em;
+  text-align: left;
+  text-shadow: 2px 2px 0 var(--ik-greet-shadow), 3px 3px 0 rgba(0, 0, 0, 0.25);
+  transform: rotate(-3deg);
+}
+.ik-postcard__greet span { display: block; font-size: 1.75em; }
+.ik-postcard__caption {
+  position: absolute;
+  right: 3%;
+  bottom: 3%;
+  max-width: 48%;
+  margin: 0;
+  padding: 4px 8px;
+  font-size: clamp(9px, 2vw, 12px);
+  text-align: right;
+  color: #fffdf6;
+  background: rgba(35, 60, 80, 0.72);
+}
+.ik-postcard__side--back {
+  display: grid;
+  grid-template-columns: 1fr 2px 1fr;
+  gap: 4%;
+  padding: 5%;
+  color: var(--ik-ink);
+  background-color: var(--ik-card);
+  background-image: repeating-linear-gradient(transparent 0 6px, rgba(0, 0, 0, 0.015) 6px 7px);
+  transform: rotateY(180deg);
+}
+.ik-postcard__message {
+  font-family: var(--ik-hand);
+  font-size: clamp(9px, 2.1vw, 14px);
+  line-height: 1.5;
+  text-align: left;
+}
+.ik-postcard__message p { margin: 0 0 0.5em; }
+.ik-postcard__sig { text-align: right; font-size: 1.2em; }
+.ik-postcard__divider { background: #c9c2ac; }
+.ik-postcard__addr { position: relative; padding-top: 38%; }
+.ik-postcard__stamp {
+  position: absolute;
+  top: 0;
+  right: 0;
+  width: 22%;
+  min-width: 28px;
+  border: 3px solid #fffdf6;
+  outline: 1px dashed #b9ad8a;
+  box-shadow: 1px 2px 0 rgba(0, 0, 0, 0.2);
+}
+.ik-postcard__stamp svg { display: block; width: 100%; height: auto; }
+.ik-postcard__postmark {
+  position: absolute;
+  top: 2%;
+  right: 16%;
+  width: 55%;
+  opacity: 0.8;
+  transform: rotate(-8deg);
+}
+.ik-postcard__line {
+  margin: 0;
+  padding: 3px 0 0;
+  border-bottom: 1px solid #a9a38d;
+  font-family: var(--ik-hand);
+  font-size: clamp(9px, 2.1vw, 14px);
+  text-align: left;
+  height: 1.9em;
+  box-sizing: border-box;
+}
+.ik-postcard__flip {
+  margin-top: 18px;
+  font: inherit;
+  font-size: 14px;
+  color: #2b3a67;
+  background: #fff4c8;
+  border: 2px outset #fff4c8;
+  padding: 6px 16px;
+  cursor: pointer;
+}
+.ik-postcard__flip:active { border-style: inset; }
+.ik-postcard__flip:focus-visible { outline: 3px solid #1b4db3; outline-offset: 2px; }
+@media (prefers-reduced-motion: reduce) {
+  .ik-postcard__card { transition: none; }
+}

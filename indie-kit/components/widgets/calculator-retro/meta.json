@@ -1,0 +1,29 @@
+{
+  "id": "widgets/calculator-retro",
+  "name": "Retro pocket calculator",
+  "category": "widgets",
+  "pattern": "calculator-retro",
+  "summary": "A working four-function pocket calculator with a green LCD, memory keys, percent and keyboard support.",
+  "tags": ["calculator", "retro", "lcd", "keys", "maths", "pocket"],
+  "aesthetics": ["os-retro", "handmade", "glossy"],
+  "provenance": "common-pattern",
+  "sources": [],
+  "tokens": {
+    "--ik-case": "plastic shell colour",
+    "--ik-case-dark": "shell shadow colour",
+    "--ik-case-light": "shell highlight colour",
+    "--ik-lcd": "display background",
+    "--ik-lcd-ink": "display digits",
+    "--ik-key": "plain key colour",
+    "--ik-key-text": "key lettering",
+    "--ik-op": "operator key colour",
+    "--ik-eq": "equals key colour",
+    "--ik-clr": "clear key colour",
+    "--ik-font": "body font stack",
+    "--ik-lcd-font": "display font stack"
+  },
+  "slots": ["brand text", "footer line", "display width (data-ik-digits)"],
+  "js": true,
+  "motion": "none",
+  "a11y": "Real buttons with visible focus; the display is an output that announces politely; keys carry text labels; reduced motion removes the key dip."
+}

@@ -1,0 +1,93 @@
+/* Demo backdrop: diner checkerboard in mint and cream. */
+.ik-demo { margin: 0; }
+.ik-demo__stage {
+  min-height: 100vh;
+  display: grid;
+  place-items: center;
+  padding: 20px;
+  box-sizing: border-box;
+  background-color: #cdeedd;
+  background-image:
+    linear-gradient(45deg, #f6fff9 25%, transparent 25%, transparent 75%, #f6fff9 75%),
+    linear-gradient(45deg, #f6fff9 25%, transparent 25%, transparent 75%, #f6fff9 75%);
+  background-size: 48px 48px;
+  background-position: 0 0, 24px 24px;
+}
+
+.ik-count-up-number {
+  --ik-font: Impact, "Arial Narrow Bold", "Trebuchet MS", sans-serif;
+  --ik-body-font: "Trebuchet MS", Verdana, sans-serif;
+  --ik-ink: #3a1e12;
+  --ik-card-a: #ffe14d;
+  --ik-card-b: #ff8fa6;
+  --ik-card-c: #7fe0c0;
+  --ik-card-d: #9fc6ff;
+  --ik-board: #fff9ea;
+  --ik-accent: #e0452b;
+  width: min(100%, 800px);
+  box-sizing: border-box;
+  padding: clamp(14px, 4vw, 28px);
+  background: var(--ik-board);
+  color: var(--ik-ink);
+  font-family: var(--ik-body-font);
+  border: 4px solid var(--ik-ink);
+  box-shadow: 8px 8px 0 var(--ik-ink);
+  background-image: repeating-linear-gradient(90deg, var(--ik-accent) 0 18px, transparent 18px 36px);
+  background-size: 100% 12px;
+  background-repeat: no-repeat;
+  padding-top: calc(clamp(14px, 4vw, 28px) + 12px);
+}
+.ik-count-up-number__kicker { margin: 0; font-size: 13px; letter-spacing: 0.14em; text-transform: uppercase; }
+.ik-count-up-number__title {
+  margin: 2px 0 18px;
+  font: normal clamp(30px, 7vw, 52px)/1.05 var(--ik-font);
+  letter-spacing: 0.02em;
+  text-shadow: 3px 3px 0 #ffd0a8;
+}
+.ik-count-up-number__grid {
+  list-style: none;
+  margin: 0;
+  padding: 0;
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(min(100%, 170px), 1fr));
+  gap: 14px;
+}
+.ik-count-up-number__card {
+  padding: 14px 12px 12px;
+  text-align: center;
+  border: 3px solid var(--ik-ink);
+  box-shadow: 4px 4px 0 var(--ik-ink);
+  background: var(--ik-card-a);
+}
+.ik-count-up-number__card--b { background: var(--ik-card-b); transform: rotate(1deg); }
+.ik-count-up-number__card--c { background: var(--ik-card-c); transform: rotate(-1deg); }
+.ik-count-up-number__card--d { background: var(--ik-card-d); transform: rotate(0.8deg); }
+.ik-count-up-number__num {
+  margin: 0;
+  font: normal clamp(40px, 7vw, 62px)/1 var(--ik-font);
+  font-variant-numeric: tabular-nums;
+  letter-spacing: 0.01em;
+  white-space: nowrap;
+}
+.ik-count-up-number__pre,
+.ik-count-up-number__suf { font-size: 0.6em; vertical-align: 0.25em; }
+.ik-count-up-number__label { margin: 8px 0 0; font-size: 15px; font-weight: bold; line-height: 1.25; }
+.ik-count-up-number__bar { display: flex; flex-wrap: wrap; align-items: center; gap: 10px 16px; margin-top: 20px; font-size: 14px; }
+.ik-count-up-number__replay {
+  font: bold 15px var(--ik-body-font);
+  color: #fff;
+  padding: 8px 16px;
+  background: var(--ik-accent);
+  border: 3px solid var(--ik-ink);
+  box-shadow: 3px 3px 0 var(--ik-ink);
+  cursor: pointer;
+}
+.ik-count-up-number__replay:active { transform: translate(3px, 3px); box-shadow: none; }
+.ik-count-up-number__replay:focus-visible { outline: 3px dashed var(--ik-ink); outline-offset: 3px; }
+.ik-count-up-number__card--pop { animation: ik-count-up-number-pop 0.5s ease-out; }
+@keyframes ik-count-up-number-pop {
+  40% { scale: 1.06; }
+}
+@media (prefers-reduced-motion: reduce) {
+  .ik-count-up-number__card--pop { animation: none; }
+}

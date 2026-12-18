@@ -1,0 +1,53 @@
+/* Demo backdrop: the error page owns the whole screen, so the stage is unpadded. */
+.ik-demo { margin: 0; background: #000080; }
+.ik-demo__stage {
+  min-height: 100vh;
+  display: block;
+  padding: 0;
+  background: #000080;
+}
+
+.ik-blue-screen-error {
+  --ik-bg: #0000aa;
+  --ik-ink: #e8e8ff;
+  --ik-tag-bg: #c0c0c0;
+  --ik-tag-ink: #0000aa;
+  --ik-font: "Lucida Console", "Courier New", Courier, monospace;
+  --ik-size: clamp(12px, 2.1vw, 18px);
+  --ik-cursor-speed: 1.1s;
+  box-sizing: border-box;
+  min-height: 100vh;
+  padding: clamp(18px, 5vw, 56px) clamp(14px, 6vw, 80px);
+  background: var(--ik-bg);
+  color: var(--ik-ink);
+  font-family: var(--ik-font);
+  font-size: var(--ik-size);
+  line-height: 1.5;
+  /* a faint scanline so the blue feels like glass */
+  background-image: repeating-linear-gradient(0deg, rgba(0, 0, 0, 0.08) 0, rgba(0, 0, 0, 0.08) 1px, transparent 1px, transparent 3px);
+}
+.ik-blue-screen-error *, .ik-blue-screen-error *::before, .ik-blue-screen-error *::after { box-sizing: border-box; }
+.ik-blue-screen-error__title { margin: 0 0 1.4em; text-align: center; font-size: 1em; font-weight: normal; }
+.ik-blue-screen-error__tag {
+  display: inline-block; padding: 0 0.8em;
+  background: var(--ik-tag-bg); color: var(--ik-tag-ink);
+  letter-spacing: 0.08em; text-transform: uppercase;
+}
+.ik-blue-screen-error__p { margin: 0 0 1.1em; max-width: 68ch; }
+.ik-blue-screen-error__key {
+  font: inherit; color: var(--ik-ink); background: none; border: 0; padding: 0; margin: 0;
+  text-decoration: underline; text-underline-offset: 3px; cursor: pointer;
+}
+.ik-blue-screen-error__key:hover { background: var(--ik-ink); color: var(--ik-bg); text-decoration: none; }
+.ik-blue-screen-error__key:focus-visible { outline: 2px dotted var(--ik-ink); outline-offset: 3px; }
+.ik-blue-screen-error__tech {
+  margin: 1.4em 0; padding: 0; white-space: pre-wrap; overflow-wrap: anywhere;
+  font: inherit; font-size: 0.88em; max-width: 78ch;
+}
+.ik-blue-screen-error__dump { margin: 1.2em 0 0.4em; min-height: 1.5em; }
+.ik-blue-screen-error__prompt { margin: 0; }
+.ik-blue-screen-error__cursor { animation: ik-blue-screen-error-blink var(--ik-cursor-speed) steps(1) infinite; }
+@keyframes ik-blue-screen-error-blink { 50% { opacity: 0; } }
+@media (prefers-reduced-motion: reduce) {
+  .ik-blue-screen-error__cursor { animation: none; }
+}

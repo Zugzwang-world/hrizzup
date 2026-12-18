@@ -1,0 +1,28 @@
+{
+  "id": "content/zine-cutout-page",
+  "name": "Zine cutout page",
+  "category": "content",
+  "pattern": "zine-cutout-page",
+  "summary": "Photocopied zine page with ransom-note title letters, taped scraps and a sticker you can drag or arrow-key around the board.",
+  "tags": ["zine", "collage", "cutout", "drag", "punk"],
+  "aesthetics": ["zine", "handmade", "scene"],
+  "provenance": "common-pattern",
+  "sources": [],
+  "tokens": {
+    "--ik-font": "typewriter body font",
+    "--ik-head-font": "headline font",
+    "--ik-paper": "page colour",
+    "--ik-ink": "ink colour",
+    "--ik-accent": "sticker and focus colour",
+    "--ik-tape": "tape colour",
+    "--ik-cut-a": "title letter colour A",
+    "--ik-cut-b": "title letter colour B",
+    "--ik-cut-c": "title letter colour C",
+    "--ik-cut-d": "title letter colour D"
+  },
+  "slots": ["title letters", "issue line", "scrap content", "footer hint"],
+  "js": true,
+  "motion": "none",
+  "a11y": "The ransom title has a plain-text aria-label; each scrap is focusable and moves with arrow keys (Shift for bigger steps); Shuffle and Tidy up are native buttons; nothing animates beyond the drag itself.",
+  "seen_on": []
+}

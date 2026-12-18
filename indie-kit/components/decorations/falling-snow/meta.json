@@ -1,0 +1,23 @@
+{
+  "id": "decorations/falling-snow",
+  "name": "Falling snow",
+  "category": "decorations",
+  "pattern": "falling-snow",
+  "summary": "A transparent canvas layer of drifting snowflakes with an on/off button and flake and wind sliders.",
+  "tags": ["snow", "winter", "falling", "canvas", "overlay", "seasonal"],
+  "aesthetics": ["cottagecore", "nature", "dreamcore"],
+  "provenance": "common-pattern",
+  "sources": [],
+  "tokens": {
+    "--ik-font": "control panel font",
+    "--ik-flake": "flake colour",
+    "--ik-panel-bg": "control panel background",
+    "--ik-panel-ink": "control panel text",
+    "--ik-accent": "panel border and slider colour"
+  },
+  "slots": ["data-ik-density (flakes on a 900x600 area)", "data-ik-wind (-1 to 1)", "the control panel (can be removed)"],
+  "js": true,
+  "motion": "js",
+  "a11y": "The canvas is aria-hidden and ignores the pointer; the panel has a real toggle button and labelled sliders; reduced motion draws still flakes with no loop; the loop pauses when the tab is hidden or the layer is off-screen.",
+  "seen_on": []
+}

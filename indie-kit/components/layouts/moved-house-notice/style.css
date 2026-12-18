@@ -1,0 +1,53 @@
+.ik-demo { margin: 0; }
+.ik-demo__stage { min-height: 100vh; box-sizing: border-box; background: #e9dfc9; }
+
+.ik-moved-house-notice {
+  --ik-font: "Times New Roman", Times, serif;
+  --ik-mono: "Courier New", Courier, monospace;
+  --ik-floor: #e9dfc9;
+  --ik-card: #c8995a;
+  --ik-card-dark: #a77a3d;
+  --ik-tape: #e8d9a6;
+  --ik-ink: #2a1c0c;
+  --ik-label: #fffdf4;
+  --ik-link: #0a3fa5;
+  --ik-stamp: #b02a1c;
+  font-family: var(--ik-font);
+  color: var(--ik-ink);
+  min-height: 100vh;
+  box-sizing: border-box;
+  display: grid;
+  place-items: center;
+  align-content: center;
+  padding: 20px;
+  background:
+    repeating-linear-gradient(90deg, rgba(0, 0, 0, 0.05) 0 2px, transparent 2px 84px),
+    var(--ik-floor);
+}
+.ik-moved-house-notice *, .ik-moved-house-notice *::before, .ik-moved-house-notice *::after { box-sizing: border-box; }
+.ik-moved-house-notice__box {
+  position: relative;
+  width: min(100%, 600px);
+  padding: 34px clamp(14px, 4vw, 34px) 28px;
+  text-align: center;
+  background:
+    linear-gradient(90deg, transparent calc(50% - 22px), var(--ik-tape) calc(50% - 22px) calc(50% + 22px), transparent calc(50% + 22px)) top / 100% 62px no-repeat,
+    repeating-linear-gradient(0deg, rgba(0, 0, 0, 0.05) 0 1px, transparent 1px 5px),
+    var(--ik-card);
+  border: 3px solid var(--ik-card-dark);
+  box-shadow: 8px 10px 0 rgba(60, 40, 10, 0.3);
+  transform: rotate(-1deg);
+}
+.ik-moved-house-notice__this-way { margin: 0 0 16px; font-family: var(--ik-mono); font-weight: bold; letter-spacing: 0.2em; font-size: 0.8rem; color: #5a3a10; }
+.ik-moved-house-notice__label { background: var(--ik-label); border: 2px dashed var(--ik-ink); padding: 14px 16px 16px; transform: rotate(0.6deg); }
+.ik-moved-house-notice__from { margin: 0; font-family: var(--ik-mono); font-size: 0.8rem; text-align: left; border-bottom: 1px solid var(--ik-ink); padding-bottom: 6px; }
+.ik-moved-house-notice__heading { margin: 12px 0 4px; font-size: clamp(1.6rem, 6vw, 2.4rem); font-weight: bold; }
+.ik-moved-house-notice__to { margin: 0 0 10px; font-size: clamp(1.1rem, 4vw, 1.5rem); }
+.ik-moved-house-notice__link { color: var(--ik-link); word-break: break-word; }
+.ik-moved-house-notice__link:focus-visible { outline: 3px solid var(--ik-stamp); outline-offset: 3px; }
+.ik-moved-house-notice__timer { margin: 0 0 8px; font-family: var(--ik-mono); font-size: 0.9rem; }
+.ik-moved-house-notice__stop { font: inherit; font-family: var(--ik-mono); font-size: 0.85rem; padding: 3px 12px; color: var(--ik-stamp); background: transparent; border: 2px solid var(--ik-stamp); cursor: pointer; transform: rotate(-2deg); }
+.ik-moved-house-notice__stop:hover { background: var(--ik-stamp); color: #fff; }
+.ik-moved-house-notice__stop:focus-visible { outline: 3px solid var(--ik-ink); outline-offset: 2px; }
+.ik-moved-house-notice__fragile { margin: 16px 0 0; font-family: var(--ik-mono); font-weight: bold; font-size: 0.75rem; letter-spacing: 0.12em; color: var(--ik-stamp); border: 2px solid var(--ik-stamp); display: inline-block; padding: 2px 8px; transform: rotate(2deg); }
+.ik-moved-house-notice__small { margin: 22px 0 0; font-style: italic; font-size: 0.95rem; }

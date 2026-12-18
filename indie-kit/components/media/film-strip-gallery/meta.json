@@ -1,0 +1,26 @@
+{
+  "id": "media/film-strip-gallery",
+  "name": "Film strip gallery",
+  "category": "media",
+  "pattern": "film-strip-gallery",
+  "summary": "A scrolling 35mm film strip of drawn frames with sprocket holes; click a frame to print it large, with a b&w switch.",
+  "tags": ["film", "strip", "gallery", "photos", "contact-sheet", "darkroom"],
+  "aesthetics": ["handmade", "stationery", "zine"],
+  "provenance": "common-pattern",
+  "sources": [],
+  "tokens": {
+    "--ik-font": "caption font",
+    "--ik-mono": "edge print font",
+    "--ik-film": "film base colour",
+    "--ik-hole": "sprocket hole colour",
+    "--ik-edge-print": "edge number and selection colour",
+    "--ik-paper": "sheet paper colour",
+    "--ik-ink": "sheet text colour",
+    "--ik-frame-w": "width of each frame",
+    "--ik-width": "maximum width"
+  },
+  "slots": ["frame pictures (SVG or img)", "frame captions (data-caption)", "edge numbers", "title"],
+  "js": true,
+  "motion": "css",
+  "a11y": "Frames are buttons with aria-current and arrow-key movement; pictures have text descriptions; smooth scrolling and fades are removed under reduced motion."
+}

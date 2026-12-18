@@ -1,0 +1,43 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Scratch card reveal - indie-kit</title>
+<link rel="stylesheet" href="style.css">
+</head>
+<body class="ik-demo">
+<main class="ik-demo__stage">
+<!-- ik:start -->
+<div class="ik-scratch-card-reveal" data-ik-win-odds="0.34">
+  <div class="ik-scratch-card-reveal__ticket">
+    <p class="ik-scratch-card-reveal__brand">Lucky Lobster Fish Bar</p>
+    <h2 class="ik-scratch-card-reveal__title">INSTANT WIN!</h2>
+    <p class="ik-scratch-card-reveal__rule">Match three symbols. Scratch with a finger, a coin or your whole heart.</p>
+    <div class="ik-scratch-card-reveal__row">
+      <div class="ik-scratch-card-reveal__panel" tabindex="0" role="button" aria-label="Scratch panel 1. Press Enter to scratch it for you.">
+        <span class="ik-scratch-card-reveal__symbol" aria-hidden="true"></span>
+        <canvas class="ik-scratch-card-reveal__foil" aria-hidden="true"></canvas>
+      </div>
+      <div class="ik-scratch-card-reveal__panel" tabindex="0" role="button" aria-label="Scratch panel 2. Press Enter to scratch it for you.">
+        <span class="ik-scratch-card-reveal__symbol" aria-hidden="true"></span>
+        <canvas class="ik-scratch-card-reveal__foil" aria-hidden="true"></canvas>
+      </div>
+      <div class="ik-scratch-card-reveal__panel" tabindex="0" role="button" aria-label="Scratch panel 3. Press Enter to scratch it for you.">
+        <span class="ik-scratch-card-reveal__symbol" aria-hidden="true"></span>
+        <canvas class="ik-scratch-card-reveal__foil" aria-hidden="true"></canvas>
+      </div>
+    </div>
+    <p class="ik-scratch-card-reveal__result" role="status" aria-live="polite">Three panels, one dream.</p>
+    <div class="ik-scratch-card-reveal__buttons">
+      <button type="button" class="ik-scratch-card-reveal__btn" data-ik-action="auto">Scratch it for me</button>
+      <button type="button" class="ik-scratch-card-reveal__btn" data-ik-action="new">New card</button>
+    </div>
+    <p class="ik-scratch-card-reveal__small">No purchase necessary. Prizes are emotional. Card no. 0042.</p>
+  </div>
+</div>
+<!-- ik:end -->
+</main>
+<script src="script.js"></script>
+</body>
+</html>

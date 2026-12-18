@@ -1,0 +1,32 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Minesweeper lite - indie-kit</title>
+<link rel="stylesheet" href="style.css">
+</head>
+<body class="ik-demo">
+<main class="ik-demo__stage">
+<!-- ik:start -->
+<section class="ik-minesweeper-lite" data-ik-cols="9" data-ik-rows="9" data-ik-mines="10" aria-label="Minesweeper">
+  <div class="ik-minesweeper-lite__titlebar"><span>Mine Patrol 3.1</span><span class="ik-minesweeper-lite__tb-btns" aria-hidden="true"><i></i><i></i></span></div>
+  <div class="ik-minesweeper-lite__menu" aria-hidden="true"><span>Game</span><span>Help</span></div>
+  <div class="ik-minesweeper-lite__panel">
+    <div class="ik-minesweeper-lite__bar">
+      <output class="ik-minesweeper-lite__lcd ik-minesweeper-lite__mines" aria-label="Mines left">010</output>
+      <button type="button" class="ik-minesweeper-lite__face" aria-label="New game">:)</button>
+      <output class="ik-minesweeper-lite__lcd ik-minesweeper-lite__time" aria-label="Seconds">000</output>
+    </div>
+    <div class="ik-minesweeper-lite__grid" role="grid" aria-label="Minefield"></div>
+  </div>
+  <div class="ik-minesweeper-lite__foot">
+    <button type="button" class="ik-minesweeper-lite__flagmode" aria-pressed="false">Flag mode: off</button>
+    <p class="ik-minesweeper-lite__msg" aria-live="polite">Click to dig. Right-click, long-press or F to flag.</p>
+  </div>
+</section>
+<!-- ik:end -->
+</main>
+<script src="script.js"></script>
+</body>
+</html>

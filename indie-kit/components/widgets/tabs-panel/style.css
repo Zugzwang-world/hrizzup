@@ -1,0 +1,106 @@
+.ik-demo { margin: 0; }
+.ik-demo__stage {
+  min-height: 100vh;
+  box-sizing: border-box;
+  display: grid;
+  place-items: center;
+  padding: 20px;
+  background: #008080;
+}
+
+.ik-tabs-panel {
+  --ik-face: #c6c3b8;
+  --ik-light: #ffffff;
+  --ik-shadow: #7a7870;
+  --ik-dark: #1d1d1d;
+  --ik-title-a: #0a1f7a;
+  --ik-title-b: #3d7cc9;
+  --ik-text: #111111;
+  --ik-focus: #7a0a0a;
+  --ik-font: "MS Sans Serif", Tahoma, Geneva, Verdana, sans-serif;
+  font-family: var(--ik-font);
+  font-size: 15px;
+  color: var(--ik-text);
+  width: min(100%, 640px);
+  box-sizing: border-box;
+  padding: 3px;
+  background: var(--ik-face);
+  border: 2px solid;
+  border-color: var(--ik-light) var(--ik-dark) var(--ik-dark) var(--ik-light);
+  box-shadow: inset -1px -1px 0 var(--ik-shadow), 6px 6px 0 rgba(0, 0, 0, 0.4);
+}
+.ik-tabs-panel__bar { background: linear-gradient(90deg, var(--ik-title-a), var(--ik-title-b)); padding: 3px 6px; margin-bottom: 10px; }
+.ik-tabs-panel__brand { margin: 0; font-weight: bold; color: #fff; font-size: 14px; letter-spacing: 0.04em; }
+.ik-tabs-panel__brand span { font-weight: normal; opacity: 0.9; }
+.ik-tabs-panel__tablist { display: flex; flex-wrap: wrap; padding: 0 8px; position: relative; z-index: 1; margin-bottom: -2px; }
+.ik-tabs-panel__tab {
+  font: inherit;
+  color: var(--ik-text);
+  background: var(--ik-face);
+  padding: 6px 18px 4px;
+  margin: 3px -1px 0 0;
+  cursor: pointer;
+  border: 2px solid;
+  border-color: var(--ik-light) var(--ik-dark) transparent var(--ik-light);
+  border-radius: 3px 3px 0 0;
+  box-shadow: inset -1px 0 0 var(--ik-shadow);
+}
+.ik-tabs-panel__tab[aria-selected="true"] {
+  margin-top: 0;
+  padding-top: 9px;
+  padding-bottom: 6px;
+  font-weight: bold;
+  position: relative;
+  z-index: 2;
+}
+.ik-tabs-panel__tab:focus-visible { outline: 2px dotted var(--ik-focus); outline-offset: -6px; }
+.ik-tabs-panel__panel {
+  min-height: 250px;
+  margin: 0 8px;
+  padding: 14px 18px;
+  background: var(--ik-face);
+  border: 2px solid;
+  border-color: var(--ik-light) var(--ik-dark) var(--ik-dark) var(--ik-light);
+  box-shadow: inset -1px -1px 0 var(--ik-shadow);
+  line-height: 1.5;
+}
+.ik-tabs-panel__panel[hidden] { display: none; }
+.ik-tabs-panel__h { margin: 0 0 10px; padding-bottom: 4px; font-size: 16px; border-bottom: 2px groove var(--ik-light); }
+.ik-tabs-panel__row { display: flex; gap: 16px; align-items: flex-start; flex-wrap: wrap; }
+.ik-tabs-panel__row p { margin: 0; flex: 1 1 220px; }
+.ik-tabs-panel__icon {
+  width: 56px; height: 56px;
+  display: grid; place-items: center;
+  font-size: 40px;
+  color: #fff;
+  background: #0a7a6a;
+  border: 2px solid;
+  border-color: var(--ik-light) var(--ik-dark) var(--ik-dark) var(--ik-light);
+}
+.ik-tabs-panel__monitor {
+  width: 90px; height: 70px;
+  background: #008080;
+  border: 6px solid var(--ik-face);
+  outline: 2px solid var(--ik-dark);
+  box-shadow: inset 2px 2px 0 var(--ik-dark), 0 8px 0 -2px var(--ik-shadow);
+}
+.ik-tabs-panel__btn:active { border-color: var(--ik-dark) var(--ik-light) var(--ik-light) var(--ik-dark); box-shadow: inset 1px 1px 0 var(--ik-shadow); }
+.ik-tabs-panel__btn:focus-visible { outline: 1px dotted var(--ik-focus); outline-offset: -5px; }
+.ik-tabs-panel__group { margin: 16px 0 0; padding: 8px 12px 10px; border: 2px groove var(--ik-light); }
+.ik-tabs-panel__group legend { padding: 0 4px; }
+.ik-tabs-panel__group p { margin: 6px 0 0; font-size: 14px; }
+.ik-tabs-panel__meter { height: 18px; padding: 2px; background: #fff; border: 2px solid; border-color: var(--ik-shadow) var(--ik-light) var(--ik-light) var(--ik-shadow); }
+.ik-tabs-panel__meter span { display: block; width: 76%; height: 100%; background: repeating-linear-gradient(90deg, var(--ik-title-a) 0 12px, transparent 12px 14px); }
+.ik-tabs-panel__list { list-style: none; margin: 0; padding: 0; background: #fff; border: 2px inset var(--ik-shadow); }
+.ik-tabs-panel__list li { display: flex; justify-content: space-between; gap: 8px; flex-wrap: wrap; padding: 6px 10px; border-bottom: 1px dotted var(--ik-shadow); }
+.ik-tabs-panel__list li:last-child { border-bottom: 0; }
+.ik-tabs-panel__note { margin: 14px 0 0; font-size: 13px; font-style: italic; }
+.ik-tabs-panel kbd { font: inherit; font-size: 13px; padding: 0 5px; background: #fff; border: 1px solid var(--ik-dark); border-radius: 2px; }
+.ik-tabs-panel__buttons { display: flex; flex-wrap: wrap; justify-content: flex-end; align-items: center; gap: 8px; padding: 10px 8px 6px; }
+.ik-tabs-panel__status { flex: 1 1 200px; margin: 0; padding: 3px 8px; font-size: 13px; border: 1px solid; border-color: var(--ik-shadow) var(--ik-light) var(--ik-light) var(--ik-shadow); }
+.ik-tabs-panel__btn {
+  min-width: 74px; text-align: center; padding: 5px 10px;
+  font: inherit; color: var(--ik-text); background: var(--ik-face); cursor: pointer;
+  border: 2px solid; border-color: var(--ik-light) var(--ik-dark) var(--ik-dark) var(--ik-light);
+  box-shadow: inset -1px -1px 0 var(--ik-shadow);
+}

@@ -1,0 +1,43 @@
+{
+  "id": "layouts/personal-wiki-article",
+  "name": "Personal wiki article",
+  "category": "layouts",
+  "pattern": "personal-wiki-article",
+  "summary": "A homepage written as an encyclopedia article with an infobox, collapsible contents, footnotes and edit links.",
+  "tags": [
+    "wiki",
+    "article",
+    "infobox",
+    "contents",
+    "encyclopedia",
+    "layout"
+  ],
+  "aesthetics": [
+    "minimal",
+    "handmade"
+  ],
+  "provenance": "common-pattern",
+  "sources": [],
+  "tokens": {
+    "--ik-page": "page background",
+    "--ik-side": "sidebar background",
+    "--ik-border": "borders",
+    "--ik-text": "body text colour",
+    "--ik-link": "link colour",
+    "--ik-visited": "visited-link colour",
+    "--ik-box-bg": "box heading or panel background",
+    "--ik-box-head": "infobox header colour",
+    "--ik-font-body": "body font stack",
+    "--ik-font-head": "heading font stack"
+  },
+  "slots": [
+    "article title and lead",
+    "infobox rows",
+    "section headings and text",
+    "references"
+  ],
+  "js": true,
+  "motion": "none",
+  "a11y": "Contents list is a labelled nav with a show/hide button using aria-expanded; headings are in order; no animation.",
+  "seen_on": []
+}

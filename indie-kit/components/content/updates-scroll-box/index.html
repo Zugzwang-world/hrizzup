@@ -1,0 +1,35 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Updates scroll box - indie-kit</title>
+<link rel="stylesheet" href="style.css">
+</head>
+<body class="ik-demo">
+<main class="ik-demo__stage">
+  <!-- ik:start -->
+  <aside class="ik-updates-scroll-box" data-ik-speed="26" aria-labelledby="ik-usb-title">
+    <header class="ik-updates-scroll-box__head">
+      <h2 id="ik-usb-title">&#9733; LATEST NEWS &#9733;</h2>
+      <button type="button" class="ik-updates-scroll-box__toggle" aria-pressed="false">pause</button>
+    </header>
+    <div class="ik-updates-scroll-box__window" tabindex="0" role="region" aria-label="Recent updates, scrolls by itself">
+      <ul class="ik-updates-scroll-box__list">
+        <li><time>12.12</time> Added a <a href="#">sunset gradient generator</a>. It only does pink.</li>
+        <li><time>10.12</time> The mixtape page now has 14 tracks, 3 of them good.</li>
+        <li><time>07.12</time> Fixed the sparkle cursor. It was sparkling too hard.</li>
+        <li><time>03.12</time> New wallpaper pack: <a href="#">six grids at dusk</a>.</li>
+        <li><time>29.11</time> Moved the webring to the bottom, where webrings live.</li>
+        <li><time>24.11</time> Guestbook is open again. Please sign it. Please.</li>
+        <li><time>20.11</time> Wrote a long post about why I like rain on windows.</li>
+        <li><time>15.11</time> Site is now officially 3 years old. Thank you for staying!</li>
+      </ul>
+    </div>
+    <footer class="ik-updates-scroll-box__foot">hover, focus or press pause to read in peace</footer>
+  </aside>
+  <!-- ik:end -->
+</main>
+<script src="script.js"></script>
+</body>
+</html>

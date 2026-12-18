@@ -1,0 +1,27 @@
+{
+  "id": "navigation/world-map-menu",
+  "name": "World map menu",
+  "category": "navigation",
+  "pattern": "world-map-menu",
+  "summary": "A pixel-art overworld map whose labelled locations are the site sections; a little hero walks to the one you pick, with a dialog box describing it.",
+  "tags": ["map", "rpg", "overworld", "menu", "pixel", "locations"],
+  "aesthetics": ["pixel", "arcade", "handmade"],
+  "provenance": "common-pattern",
+  "sources": [],
+  "tokens": {
+    "--ik-grass-a": "grass checker colour one",
+    "--ik-grass-b": "grass checker colour two",
+    "--ik-water": "lake colour",
+    "--ik-rock": "mountain colour",
+    "--ik-road": "dotted road colour",
+    "--ik-box": "dialog and label box colour",
+    "--ik-box-line": "dialog and map border colour",
+    "--ik-ink": "text colour",
+    "--ik-hero-time": "walk time between places",
+    "--ik-font": "font"
+  },
+  "slots": ["location names", "location descriptions (data-ik-text)", "location icons and positions", "map title (aria-label)"],
+  "js": true,
+  "motion": "css",
+  "a11y": "A labelled nav of real links; hover or focus reads a place in a polite live dialog; the current place has aria-current plus a marker arrow; reduced motion makes the hero jump."
+}

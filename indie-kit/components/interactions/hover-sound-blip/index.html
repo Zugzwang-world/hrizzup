@@ -1,0 +1,47 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Hover sound blip - indie-kit</title>
+<link rel="stylesheet" href="style.css">
+</head>
+<body class="ik-demo">
+<main class="ik-demo__stage">
+<!-- ik:start -->
+<section class="ik-hover-sound-blip" aria-labelledby="ik-hover-sound-blip-title">
+  <header class="ik-hover-sound-blip__top">
+    <h2 class="ik-hover-sound-blip__title" id="ik-hover-sound-blip-title">BLIP-O-MATIC <span>site menu</span></h2>
+    <div class="ik-hover-sound-blip__lcd" aria-live="polite"><span class="ik-hover-sound-blip__lcd-note">--</span> <span class="ik-hover-sound-blip__lcd-text">sound is off</span></div>
+  </header>
+  <div class="ik-hover-sound-blip__controls">
+    <button type="button" class="ik-hover-sound-blip__switch" aria-pressed="false"><span class="ik-hover-sound-blip__led" aria-hidden="true"></span>Sound: off</button>
+    <label class="ik-hover-sound-blip__field">Volume
+      <input class="ik-hover-sound-blip__vol" type="range" min="0" max="100" value="45">
+    </label>
+    <label class="ik-hover-sound-blip__field">Voice
+      <select class="ik-hover-sound-blip__wave">
+        <option value="square">Square</option>
+        <option value="triangle">Triangle</option>
+        <option value="sine">Sine</option>
+        <option value="sawtooth">Saw</option>
+      </select>
+    </label>
+  </div>
+  <nav class="ik-hover-sound-blip__pads" aria-label="Site sections">
+    <a class="ik-hover-sound-blip__pad" href="#" data-ik-step="0" aria-current="page"><b>Home</b><small>the front door</small></a>
+    <a class="ik-hover-sound-blip__pad" href="#" data-ik-step="2"><b>Diary</b><small>mostly toast</small></a>
+    <a class="ik-hover-sound-blip__pad" href="#" data-ik-step="4"><b>Shrines</b><small>for snacks</small></a>
+    <a class="ik-hover-sound-blip__pad" href="#" data-ik-step="7"><b>Links</b><small>friends and weeds</small></a>
+    <a class="ik-hover-sound-blip__pad" href="#" data-ik-step="9"><b>Gallery</b><small>blurry on purpose</small></a>
+    <a class="ik-hover-sound-blip__pad" href="#" data-ik-step="12"><b>Guestbook</b><small>say hi, be kind</small></a>
+    <a class="ik-hover-sound-blip__pad" href="#" data-ik-step="14"><b>Webring</b><small>next, previous, lost</small></a>
+    <a class="ik-hover-sound-blip__pad" href="#" data-ik-step="16"><b>Contact</b><small>carrier pigeon ok</small></a>
+  </nav>
+  <p class="ik-hover-sound-blip__foot">Hover or tab across the keys. Sound stays off until you flip the switch.</p>
+</section>
+<!-- ik:end -->
+</main>
+<script src="script.js"></script>
+</body>
+</html>

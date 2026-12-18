@@ -1,0 +1,28 @@
+{
+  "id": "navigation/navbar-button-row",
+  "name": "Navbar button row",
+  "category": "navigation",
+  "pattern": "navbar-button-row",
+  "summary": "A wrapping row of chunky bevelled buttons for a fan-page header, with the current page pressed in.",
+  "tags": ["navbar", "buttons", "bevel", "header", "menu"],
+  "aesthetics": ["web1", "90s", "os-retro"],
+  "provenance": "common-pattern",
+  "sources": [],
+  "tokens": {
+    "--ik-font": "button font",
+    "--ik-bar-bg": "bar behind the buttons",
+    "--ik-btn-face": "button face colour",
+    "--ik-btn-light": "bevel highlight edge",
+    "--ik-btn-dark": "bevel shadow edge",
+    "--ik-btn-text": "button label colour",
+    "--ik-active-face": "current page button face",
+    "--ik-active-text": "current page label colour",
+    "--ik-focus": "keyboard focus ring colour",
+    "--ik-gap": "space between buttons"
+  },
+  "slots": ["link labels", "link hrefs", "which link has aria-current"],
+  "js": false,
+  "motion": "none",
+  "a11y": "A labelled nav with a list of real links; the current page uses aria-current and a visible focus ring; no animation.",
+  "seen_on": []
+}

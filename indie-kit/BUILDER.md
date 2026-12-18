@@ -65,6 +65,8 @@ component per line that captures the idea described, in your own code and art. Y
 only the description; do not fetch the site and do not imitate its text, names or
 characters.
 
+- Claim your slug before writing: `mkdir components/<category>/<slug>` (plain `mkdir`,
+  not `mkdir -p`). If it fails, another builder has that name: pick a different one.
 - Choose a short descriptive slug that says what makes this variant special, never the
   site's name. `ls` the category folder first; the folder must not exist yet, and if a
   similar component is already there, make yours clearly different in look and behaviour.

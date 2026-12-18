@@ -1,0 +1,46 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Aurora waves - indie-kit</title>
+<link rel="stylesheet" href="style.css">
+</head>
+<body class="ik-demo">
+<main class="ik-demo__stage">
+<!-- ik:start -->
+<div class="ik-aurora-waves" data-ik-ribbons="3" data-ik-speed="1">
+  <div class="ik-aurora-waves__stars" aria-hidden="true"></div>
+  <div class="ik-aurora-waves__stars ik-aurora-waves__stars--twinkle" aria-hidden="true"></div>
+  <canvas class="ik-aurora-waves__canvas" aria-hidden="true"></canvas>
+  <svg class="ik-aurora-waves__land" viewBox="0 0 900 170" preserveAspectRatio="xMidYMax slice" aria-hidden="true">
+    <defs>
+      <path id="ik-aurora-waves-pine" d="M0 0 L16 -30 L9 -30 L22 -60 L13 -60 L26 -96 L39 -60 L30 -60 L43 -30 L36 -30 L52 0Z"/>
+    </defs>
+    <path class="ik-aurora-waves__snow" d="M0 170 V128 Q120 108 260 124 T520 118 T760 126 T900 112 V170Z"/>
+    <g class="ik-aurora-waves__trees">
+      <use href="#ik-aurora-waves-pine" x="30" y="128" transform="translate(0 0) scale(1.5)" />
+      <use href="#ik-aurora-waves-pine" x="20" y="124"/>
+      <use href="#ik-aurora-waves-pine" x="130" y="120" transform="translate(-60 -4) scale(1.4)"/>
+      <use href="#ik-aurora-waves-pine" x="720" y="124" transform="translate(120 -2) scale(1.3)"/>
+      <use href="#ik-aurora-waves-pine" x="790" y="120"/>
+      <use href="#ik-aurora-waves-pine" x="840" y="128" transform="translate(220 -10) scale(1.5)"/>
+      <use href="#ik-aurora-waves-pine" x="590" y="120" transform="translate(40 4) scale(0.8)"/>
+    </g>
+    <g class="ik-aurora-waves__cabin">
+      <path d="M390 150 V118 H462 V150Z M382 120 L426 92 L470 120Z"/>
+      <rect class="ik-aurora-waves__window" x="408" y="128" width="14" height="12"/>
+    </g>
+  </svg>
+  <article class="ik-aurora-waves__card">
+    <p class="ik-aurora-waves__kicker">aurora watch &middot; tonight</p>
+    <h2 class="ik-aurora-waves__title">Kp 5: bring a flask</h2>
+    <p class="ik-aurora-waves__text">Clear skies over the lake from 10pm. Dress like an onion, park at the boat shed, and please keep your phone torches off. Cocoa provided by the cabin.</p>
+    <p class="ik-aurora-waves__links"><a href="#">forecast</a> <a href="#">last night's photos</a></p>
+  </article>
+</div>
+<!-- ik:end -->
+</main>
+<script src="script.js"></script>
+</body>
+</html>

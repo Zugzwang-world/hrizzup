@@ -1,14 +1,72 @@
 {
   "site": "gify.pet",
   "url": "https://gify.pet",
-  "title": "",
-  "fetched": [],
-  "summary": "Not read: the shared WebFetch budget (100 per hour) was exhausted before this site could be fetched.",
-  "aesthetics": [],
+  "title": "gify.pet",
+  "fetched": [
+    "https://gify.pet/"
+  ],
+  "summary": "A tool page for embeddable gif virtual pets, styled as a melonland-era Geocities page. Chatty and bright.",
+  "aesthetics": [
+    "geocities",
+    "90s",
+    "frog"
+  ],
   "palette": [],
   "fonts": [],
-  "layout": "",
-  "elements": [],
-  "third_party": [],
-  "notable": ""
+  "layout": "Fixed-width column with header gif, image-button nav, frog divider bars, sample pets, mock customise form, badges and footer.",
+  "elements": [
+    {
+      "pattern": "virtual-pet",
+      "category": "toys",
+      "where": "https://gify.pet/",
+      "desc": "Embeddable pets with name, element, sprite type, map and colour options carried in the address.",
+      "standout": true
+    },
+    {
+      "pattern": "new:pet-builder-form",
+      "category": "toys",
+      "where": "https://gify.pet/",
+      "desc": "Form to choose pet name, gender, element, type, map, background and table and text colours, generating embed code.",
+      "standout": false
+    },
+    {
+      "pattern": "divider-animated",
+      "category": "decorations",
+      "where": "https://gify.pet/",
+      "desc": "Animated frog bar gifs as section separators.",
+      "standout": false
+    },
+    {
+      "pattern": "badge-new-hot",
+      "category": "decorations",
+      "where": "https://gify.pet/",
+      "desc": "NEW gif badges beside list items.",
+      "standout": false
+    },
+    {
+      "pattern": "icon-button-nav",
+      "category": "navigation",
+      "where": "https://gify.pet/",
+      "desc": "Vertical list of image buttons.",
+      "standout": false
+    },
+    {
+      "pattern": "buttons-88x31-set",
+      "category": "decorations",
+      "where": "https://gify.pet/",
+      "desc": "Row of badges.",
+      "standout": false
+    },
+    {
+      "pattern": "bgm-toggle-corner",
+      "category": "audio",
+      "where": "https://gify.pet/",
+      "desc": "Footer audio link.",
+      "standout": false
+    }
+  ],
+  "third_party": [
+    "melonland"
+  ],
+  "notable": "Customisable embeddable pets set up through URL parameters."
 }

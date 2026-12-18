@@ -1,0 +1,30 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Don't-click button - indie-kit</title>
+<link rel="stylesheet" href="style.css">
+</head>
+<body class="ik-demo">
+<main class="ik-demo__stage">
+<!-- ik:start -->
+<section class="ik-dont-click-button" data-stage="0" aria-label="A button you were asked not to press">
+  <p class="ik-dont-click-button__plate">Department of Mild Consequences &middot; Panel 7-B</p>
+  <div class="ik-dont-click-button__lamps" aria-hidden="true">
+    <span class="ik-dont-click-button__lamp"></span>
+    <span class="ik-dont-click-button__lamp"></span>
+  </div>
+  <p class="ik-dont-click-button__sign">Please do not press the button.</p>
+  <div class="ik-dont-click-button__well">
+    <button class="ik-dont-click-button__btn" type="button"><span class="ik-dont-click-button__cap">Do not click</span></button>
+  </div>
+  <p class="ik-dont-click-button__say" aria-live="polite">Nothing is happening. Please keep it that way.</p>
+  <p class="ik-dont-click-button__count">presses on record: <b>0</b></p>
+  <button class="ik-dont-click-button__reset" type="button" hidden>Put the button back</button>
+</section>
+<!-- ik:end -->
+</main>
+<script src="script.js"></script>
+</body>
+</html>

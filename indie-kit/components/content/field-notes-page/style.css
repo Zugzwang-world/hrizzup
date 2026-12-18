@@ -1,0 +1,229 @@
+/* Demo backdrop: a worn desk, with the notebook lying open on it. */
+.ik-demo { margin: 0; }
+.ik-demo__stage {
+  min-height: 100vh;
+  box-sizing: border-box;
+  display: grid;
+  place-items: center;
+  padding: clamp(8px, 3vw, 28px);
+  background-color: #6b4a2f;
+  background-image:
+    repeating-linear-gradient(92deg, rgba(0, 0, 0, 0.12) 0 2px, transparent 2px 9px),
+    repeating-linear-gradient(88deg, rgba(255, 220, 170, 0.07) 0 1px, transparent 1px 23px);
+}
+
+/* Component */
+.ik-field-notes-page {
+  --ik-paper: #f5eed8;
+  --ik-grid: #b8cfc9;
+  --ik-ink: #2a3b5c;
+  --ik-text: #3d3526;
+  --ik-margin-line: #c46a5a;
+  --ik-accent: #a63d2f;
+  --ik-tape: #e8cf7a;
+  --ik-hand: "Bradley Hand", "Segoe Print", "Chalkboard SE", "Comic Sans MS", cursive;
+  --ik-print: "Courier New", Courier, monospace;
+  --ik-cell: 22px;
+  position: relative;
+  box-sizing: border-box;
+  width: min(100%, 860px);
+  padding: 22px clamp(14px, 4vw, 32px) 22px clamp(40px, 8vw, 70px);
+  color: var(--ik-text);
+  font-family: var(--ik-hand);
+  background-color: var(--ik-paper);
+  background-image:
+    linear-gradient(90deg, transparent calc(clamp(40px, 8vw, 70px) - 14px), var(--ik-margin-line) calc(clamp(40px, 8vw, 70px) - 14px), var(--ik-margin-line) calc(clamp(40px, 8vw, 70px) - 12px), transparent calc(clamp(40px, 8vw, 70px) - 12px)),
+    linear-gradient(var(--ik-grid) 1px, transparent 1px),
+    linear-gradient(90deg, var(--ik-grid) 1px, transparent 1px);
+  background-size: 100% 100%, var(--ik-cell) var(--ik-cell), var(--ik-cell) var(--ik-cell);
+  border-radius: 2px 6px 6px 2px;
+  box-shadow: 0 0 0 1px rgba(60, 40, 20, 0.35), 6px 8px 0 rgba(0, 0, 0, 0.28);
+  overflow: hidden;
+}
+/* punched binding holes */
+.ik-field-notes-page::before {
+  content: "";
+  position: absolute;
+  left: 10px;
+  top: 0;
+  bottom: 0;
+  width: 14px;
+  background: radial-gradient(circle at 7px 7px, #5a3d27 0 6px, rgba(0, 0, 0, 0.25) 6px 7px, transparent 7.5px) 0 0 / 14px 96px repeat-y;
+}
+/* a strip of tape on the top corner */
+.ik-field-notes-page::after {
+  content: "";
+  position: absolute;
+  top: -6px;
+  right: 40px;
+  width: 80px;
+  height: 24px;
+  background: var(--ik-tape);
+  opacity: 0.85;
+  transform: rotate(3deg);
+  clip-path: polygon(0 10%, 4% 0, 8% 12%, 12% 0, 100% 0, 96% 50%, 100% 100%, 0 100%, 4% 55%);
+}
+.ik-field-notes-page__vol {
+  margin: 0;
+  font-family: var(--ik-print);
+  font-size: 11px;
+  letter-spacing: 0.14em;
+  text-transform: uppercase;
+  color: var(--ik-accent);
+}
+.ik-field-notes-page__title {
+  margin: 2px 0 0;
+  font-size: clamp(26px, 5.4vw, 40px);
+  font-weight: normal;
+  line-height: 1.1;
+  color: var(--ik-ink);
+  text-decoration: underline wavy var(--ik-margin-line) 1px;
+  text-underline-offset: 6px;
+}
+.ik-field-notes-page__meta {
+  margin: 10px 0 0;
+  font-size: 15px;
+  color: var(--ik-text);
+}
+.ik-field-notes-page__body {
+  display: grid;
+  grid-template-columns: minmax(0, 1.25fr) minmax(0, 1fr) minmax(0, 0.55fr);
+  grid-template-areas: "sketches detail margin";
+  gap: 16px 22px;
+  margin-top: 18px;
+  align-items: start;
+}
+.ik-field-notes-page__sketches { grid-area: sketches; display: grid; gap: 10px; }
+.ik-field-notes-page__detail { grid-area: detail; }
+.ik-field-notes-page__margin { grid-area: margin; }
+
+.ik-field-notes-page__spec {
+  display: grid;
+  grid-template-columns: minmax(0, 1fr) auto;
+  align-items: center;
+  gap: 10px;
+  padding: 4px 8px;
+  font: inherit;
+  color: var(--ik-ink);
+  text-align: left;
+  background: rgba(245, 238, 216, 0.82);
+  border: 1.5px dashed transparent;
+  border-radius: 3px;
+  cursor: pointer;
+  transform: rotate(-0.8deg);
+  transition: transform 0.2s, border-color 0.2s;
+}
+.ik-field-notes-page__spec:nth-child(2) { transform: rotate(0.9deg); }
+.ik-field-notes-page__spec:hover { border-color: var(--ik-ink); }
+.ik-field-notes-page__spec[aria-pressed="true"] {
+  border-style: solid;
+  border-color: var(--ik-accent);
+  transform: rotate(0deg) scale(1.02);
+}
+.ik-field-notes-page__spec svg {
+  width: 100%;
+  max-height: 120px;
+  fill: none;
+  stroke: var(--ik-ink);
+  stroke-width: 1.8;
+  stroke-linecap: round;
+  stroke-linejoin: round;
+}
+.ik-field-notes-page__hatch { stroke-width: 1; opacity: 0.7; }
+.ik-field-notes-page__cap {
+  writing-mode: vertical-rl;
+  transform: rotate(180deg);
+  font-size: 13px;
+  color: var(--ik-text);
+}
+.ik-field-notes-page__name {
+  margin: 0;
+  font-size: 24px;
+  font-weight: normal;
+  color: var(--ik-accent);
+}
+.ik-field-notes-page__latin {
+  margin: 0 0 8px;
+  font-family: var(--ik-print);
+  font-size: 12px;
+  font-style: italic;
+}
+.ik-field-notes-page__note {
+  margin: 0 0 12px;
+  font-size: 17px;
+  line-height: var(--ik-cell);
+}
+.ik-field-notes-page__tally {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: 6px 8px;
+  margin: 0;
+  font-size: 15px;
+}
+.ik-field-notes-page__tick,
+.ik-field-notes-page__reset {
+  padding: 2px 9px;
+  font: inherit;
+  font-size: 14px;
+  color: var(--ik-ink);
+  background: var(--ik-tape);
+  border: 1.5px solid var(--ik-ink);
+  border-radius: 3px 8px 3px 8px;
+  cursor: pointer;
+}
+.ik-field-notes-page__reset { background: transparent; border-style: dashed; }
+.ik-field-notes-page__count {
+  min-width: 1.6em;
+  text-align: center;
+  font-size: 22px;
+  color: var(--ik-accent);
+  border-bottom: 2px solid var(--ik-ink);
+}
+.ik-field-notes-page__spec:focus-visible,
+.ik-field-notes-page__tick:focus-visible,
+.ik-field-notes-page__reset:focus-visible {
+  outline: 3px solid var(--ik-accent);
+  outline-offset: 2px;
+}
+.ik-field-notes-page__stamp {
+  display: inline-block;
+  margin: 0 0 10px;
+  padding: 2px 8px;
+  font-family: var(--ik-print);
+  font-size: 12px;
+  font-weight: bold;
+  letter-spacing: 0.1em;
+  color: var(--ik-accent);
+  border: 2px solid var(--ik-accent);
+  border-radius: 3px;
+  transform: rotate(-4deg);
+}
+.ik-field-notes-page__todo {
+  margin: 0 0 12px;
+  padding: 0;
+  list-style: none;
+  font-size: 15px;
+  line-height: var(--ik-cell);
+}
+.ik-field-notes-page__todo li::before { content: "\2610  "; }
+.ik-field-notes-page__todo li:has(s)::before { content: "\2611  "; }
+.ik-field-notes-page__scrawl {
+  margin: 0;
+  font-size: 15px;
+  color: var(--ik-ink);
+  transform: rotate(-2deg);
+}
+
+@media (max-width: 720px) {
+  .ik-field-notes-page__body {
+    grid-template-columns: minmax(0, 1fr);
+    grid-template-areas: "sketches" "detail" "margin";
+  }
+  .ik-field-notes-page__sketches { grid-template-columns: repeat(3, minmax(0, 1fr)); }
+  .ik-field-notes-page__spec { grid-template-columns: minmax(0, 1fr); }
+  .ik-field-notes-page__cap { writing-mode: horizontal-tb; transform: none; font-size: 11px; }
+}
+@media (prefers-reduced-motion: reduce) {
+  .ik-field-notes-page__spec { transition: none; }
+}

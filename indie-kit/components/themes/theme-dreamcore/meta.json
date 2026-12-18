@@ -1,0 +1,48 @@
+{
+  "id": "themes/theme-dreamcore",
+  "name": "Theme: dreamcore haze",
+  "category": "themes",
+  "pattern": "theme-dreamcore",
+  "summary": "A soft, eerie dreamcore homepage skin: hazy peach-lilac sky, frosted panels, a lone glowing doorway and a tiled liminal floor.",
+  "tags": [
+    "theme",
+    "dreamcore",
+    "liminal",
+    "soft",
+    "eerie",
+    "haze"
+  ],
+  "aesthetics": [
+    "dreamcore",
+    "nature",
+    "minimal"
+  ],
+  "provenance": "common-pattern",
+  "sources": [],
+  "tokens": {
+    "--ik-bg": "page background",
+    "--ik-surface": "box and panel background",
+    "--ik-text": "body text colour",
+    "--ik-accent": "accent colour (buttons, bars, highlights)",
+    "--ik-accent-text": "text colour on the accent",
+    "--ik-border": "border and bevel colour",
+    "--ik-heading-font": "heading font stack",
+    "--ik-body-font": "body font stack",
+    "--ik-link": "link and nav text colour",
+    "--ik-haze": "warm horizon colour",
+    "--ik-glow": "doorway glow colour"
+  },
+  "slots": [
+    "site title and tagline",
+    "five nav links",
+    "about text",
+    "three dated updates",
+    "status line",
+    "four badge labels",
+    "visitor number",
+    "footer line"
+  ],
+  "js": false,
+  "motion": "css",
+  "a11y": "Deep indigo text on frosted near-white panels clears 4.5:1; haze and doorway are decorative and hidden from assistive tech; slow drifting clouds and glow stop under reduced motion."
+}

@@ -1,0 +1,28 @@
+{
+  "id": "layouts/not-found-404",
+  "name": "Not found 404",
+  "category": "layouts",
+  "pattern": "not-found-404",
+  "summary": "A space-themed lost page with a planet for the zero, a drifting astronaut, a lost-for clock, a flare button and clear exits.",
+  "tags": ["404", "error", "not-found", "space", "astronaut", "home"],
+  "aesthetics": ["space", "handmade"],
+  "provenance": "common-pattern",
+  "sources": [],
+  "tokens": {
+    "--ik-font": "body font",
+    "--ik-mono": "technical font",
+    "--ik-bg": "space background",
+    "--ik-ink": "main text colour",
+    "--ik-dim": "muted text colour",
+    "--ik-accent": "buttons and highlights",
+    "--ik-planet": "planet colour",
+    "--ik-planet-band": "planet stripe colour",
+    "--ik-flare": "flare colour",
+    "--ik-bob": "astronaut drift speed"
+  },
+  "slots": ["logo", "headline", "explanation text", "flare replies", "suggested links"],
+  "js": true,
+  "motion": "js",
+  "a11y": "Real home link and buttons with focus rings, a live reply line, the clock pauses when the tab is hidden, and reduced motion stills the drift, the flare and the clock.",
+  "seen_on": []
+}

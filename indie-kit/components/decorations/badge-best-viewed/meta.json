@@ -1,0 +1,26 @@
+{
+  "id": "decorations/badge-best-viewed",
+  "name": "Best viewed in... badges",
+  "category": "decorations",
+  "pattern": "badge-best-viewed",
+  "summary": "Six jokey 'best viewed in' plaques with CSS icons, one of which reads your real window size and gives a verdict.",
+  "tags": ["badge", "best viewed", "browser", "resolution", "plaque", "web1"],
+  "aesthetics": ["web1", "90s", "os-retro", "handmade"],
+  "provenance": "common-pattern",
+  "sources": [],
+  "tokens": {
+    "--ik-font": "plaque font",
+    "--ik-face": "top of the face gradient",
+    "--ik-face2": "bottom of the face gradient",
+    "--ik-ink": "text colour",
+    "--ik-light": "bevel highlight",
+    "--ik-dark": "bevel shadow",
+    "--ik-accent": "big line colour",
+    "--ik-speed": "spare timing token for your own variants"
+  },
+  "slots": ["small line", "big line", "fine print", "target size (data-ik-target)", "variant modifier"],
+  "js": true,
+  "motion": "css",
+  "a11y": "All content is plain text; icons are aria-hidden; the live plaque updates once per frame on resize and is not an announcing region; reduced motion stops the small animations.",
+  "seen_on": []
+}

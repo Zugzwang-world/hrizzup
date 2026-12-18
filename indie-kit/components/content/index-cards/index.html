@@ -1,0 +1,97 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Index cards - indie-kit</title>
+<link rel="stylesheet" href="style.css">
+</head>
+<body class="ik-demo">
+<main class="ik-demo__stage">
+<!-- ik:start -->
+<section class="ik-index-cards" aria-label="Recipe box" data-ik-start="0">
+  <h2 class="ik-index-cards__box-title">From the kitchen of Odile Fenwick, recipe box no. 2</h2>
+  <div class="ik-index-cards__deck">
+    <article class="ik-index-cards__card" aria-label="Card 1 of 4">
+      <div class="ik-index-cards__inner">
+        <div class="ik-index-cards__face ik-index-cards__face--front">
+          <p class="ik-index-cards__tag">BAKES</p>
+          <h3 class="ik-index-cards__title">Lemon &amp; poppy loaf</h3>
+          <p class="ik-index-cards__line">3 eggs, beaten like they owe you money</p>
+          <p class="ik-index-cards__line">200g sugar &middot; 200g flour &middot; 1 tbsp poppy seeds</p>
+          <p class="ik-index-cards__line">Zest of 2 lemons, juice of 1 (drink the other)</p>
+          <p class="ik-index-cards__line">Bake 45 min at 170. Do NOT open the oven door.</p>
+          <p class="ik-index-cards__line">Glaze while warm. Wait. Wait more. Eat.</p>
+        </div>
+        <div class="ik-index-cards__face ik-index-cards__face--back" aria-hidden="true">
+          <p class="ik-index-cards__tag">BACK</p>
+          <p class="ik-index-cards__line">Made for Aunt Pru's 70th. She said "a bit lemony".</p>
+          <p class="ik-index-cards__line">It was meant to be lemony, Pru.</p>
+          <p class="ik-index-cards__line">Tin stain on the corner = 1998 flood. Leave it.</p>
+          <span class="ik-index-cards__stain" aria-hidden="true"></span>
+        </div>
+      </div>
+    </article>
+    <article class="ik-index-cards__card" aria-label="Card 2 of 4">
+      <div class="ik-index-cards__inner">
+        <div class="ik-index-cards__face ik-index-cards__face--front">
+          <p class="ik-index-cards__tag">SOUPS</p>
+          <h3 class="ik-index-cards__title">Rainy-day leek soup</h3>
+          <p class="ik-index-cards__line">4 leeks, washed twice (sand!)</p>
+          <p class="ik-index-cards__line">2 potatoes &middot; 1 onion &middot; lots of butter</p>
+          <p class="ik-index-cards__line">Sweat everything 15 min, then cover with stock</p>
+          <p class="ik-index-cards__line">Blitz. Pepper. Toast on the side, always.</p>
+        </div>
+        <div class="ik-index-cards__face ik-index-cards__face--back" aria-hidden="true">
+          <p class="ik-index-cards__tag">BACK</p>
+          <p class="ik-index-cards__line">Freezes well. Label it, or it becomes "mystery green".</p>
+          <p class="ik-index-cards__line">Serves 4 (or 2 after a long walk).</p>
+        </div>
+      </div>
+    </article>
+    <article class="ik-index-cards__card" aria-label="Card 3 of 4">
+      <div class="ik-index-cards__inner">
+        <div class="ik-index-cards__face ik-index-cards__face--front">
+          <p class="ik-index-cards__tag">SAUCES</p>
+          <h3 class="ik-index-cards__title">Sunday tomato sauce</h3>
+          <p class="ik-index-cards__line">2 tins tomatoes, crushed by hand</p>
+          <p class="ik-index-cards__line">4 garlic cloves, whole, smashed</p>
+          <p class="ik-index-cards__line">Olive oil, a bay leaf, a pinch of sugar</p>
+          <p class="ik-index-cards__line">Simmer 90 min while you read the paper</p>
+        </div>
+        <div class="ik-index-cards__face ik-index-cards__face--back" aria-hidden="true">
+          <p class="ik-index-cards__tag">BACK</p>
+          <p class="ik-index-cards__line">Fish out the bay leaf. Dad always forgot.</p>
+        </div>
+      </div>
+    </article>
+    <article class="ik-index-cards__card" aria-label="Card 4 of 4">
+      <div class="ik-index-cards__inner">
+        <div class="ik-index-cards__face ik-index-cards__face--front">
+          <p class="ik-index-cards__tag">PUDS</p>
+          <h3 class="ik-index-cards__title">Burnt-top rice pudding</h3>
+          <p class="ik-index-cards__line">100g pudding rice &middot; 1 litre milk</p>
+          <p class="ik-index-cards__line">3 tbsp sugar &middot; nutmeg (fresh, grate it)</p>
+          <p class="ik-index-cards__line">Low oven, 2 hours, stir once at the hour</p>
+          <p class="ik-index-cards__line">The skin is the best part. Fight for it.</p>
+        </div>
+        <div class="ik-index-cards__face ik-index-cards__face--back" aria-hidden="true">
+          <p class="ik-index-cards__tag">BACK</p>
+          <p class="ik-index-cards__line">Stand-in for birthdays when the cake fails.</p>
+          <p class="ik-index-cards__line">Jam in the middle = acceptable. Raisins = war.</p>
+        </div>
+      </div>
+    </article>
+  </div>
+  <div class="ik-index-cards__controls">
+    <button type="button" class="ik-index-cards__btn" data-act="prev">&lt; prev card</button>
+    <button type="button" class="ik-index-cards__btn" data-act="flip" aria-pressed="false">flip over</button>
+    <button type="button" class="ik-index-cards__btn" data-act="next">next card &gt;</button>
+  </div>
+  <p class="ik-index-cards__count" aria-live="polite">card 1 of 4</p>
+</section>
+<!-- ik:end -->
+</main>
+<script src="script.js"></script>
+</body>
+</html>

@@ -1,0 +1,34 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Todo list - indie-kit</title>
+<link rel="stylesheet" href="style.css">
+</head>
+<body class="ik-demo">
+<main class="ik-demo__stage">
+<!-- ik:start -->
+<section class="ik-todo-list" aria-labelledby="ik-todo-title">
+  <div class="ik-todo-list__rings" aria-hidden="true"></div>
+  <header class="ik-todo-list__head">
+    <h1 class="ik-todo-list__title" id="ik-todo-title">Saturday: things to do before the rain</h1>
+    <p class="ik-todo-list__tally" data-ik-tally aria-live="polite">0 of 0 done</p>
+  </header>
+  <form class="ik-todo-list__form" data-ik-form>
+    <label class="ik-todo-list__sr" for="ik-todo-input">New thing to do</label>
+    <input class="ik-todo-list__input" id="ik-todo-input" type="text" maxlength="60" placeholder="write it down here..." autocomplete="off" data-ik-input>
+    <button class="ik-todo-list__add" type="submit">Add</button>
+  </form>
+  <ul class="ik-todo-list__list" data-ik-list></ul>
+  <p class="ik-todo-list__empty" data-ik-empty hidden>Nothing left! Go stand outside and look at the sky.</p>
+  <footer class="ik-todo-list__foot">
+    <button class="ik-todo-list__link" type="button" data-ik-clear>Scribble out finished</button>
+    <button class="ik-todo-list__link" type="button" data-ik-reset>Start a fresh page</button>
+  </footer>
+</section>
+<!-- ik:end -->
+</main>
+<script src="script.js"></script>
+</body>
+</html>

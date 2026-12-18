@@ -1,0 +1,219 @@
+/* Demo backdrop: just the page; the component fills it. */
+.ik-demo { margin: 0; }
+.ik-demo__stage {
+  min-height: 100vh;
+  padding: 0;
+  box-sizing: border-box;
+  background: #04061a;
+}
+
+/* Component */
+.ik-starfield-twinkle-css {
+  --ik-font: Georgia, "Times New Roman", serif;
+  --ik-sky-top: #04061a;
+  --ik-sky-mid: #1b1550;
+  --ik-sky-bottom: #55307c;
+  --ik-star: #ffffff;
+  --ik-star-warm: #ffd9a0;
+  --ik-twinkle: 4s;
+  --ik-moon: #fff3c9;
+  --ik-ridge: #090a1a;
+  --ik-card-bg: rgba(8, 10, 32, 0.88);
+  --ik-card-text: #ece9ff;
+  --ik-card-accent: #ffd36b;
+  position: relative;
+  isolation: isolate;
+  overflow: hidden;
+  min-height: 100vh;
+  box-sizing: border-box;
+  display: grid;
+  place-items: center;
+  padding: 24px 16px 90px;
+  font-family: var(--ik-font);
+  color: var(--ik-card-text);
+  background: linear-gradient(to bottom, var(--ik-sky-top) 0%, var(--ik-sky-mid) 62%, var(--ik-sky-bottom) 100%);
+}
+.ik-starfield-twinkle-css__sky {
+  position: absolute;
+  inset: 0;
+  z-index: -1;
+}
+.ik-starfield-twinkle-css__stars {
+  position: absolute;
+  inset: 0;
+  animation: ik-starfield-twinkle-css-twinkle var(--ik-twinkle) ease-in-out infinite alternate;
+}
+.ik-starfield-twinkle-css__stars--far {
+  background-size: 240px 240px;
+  background-image:
+    radial-gradient(1px 1px at 14px 22px, var(--ik-star) 50%, transparent 55%),
+    radial-gradient(1px 1px at 60px 150px, var(--ik-star) 50%, transparent 55%),
+    radial-gradient(1px 1px at 98px 40px, var(--ik-star) 50%, transparent 55%),
+    radial-gradient(1px 1px at 130px 210px, var(--ik-star) 50%, transparent 55%),
+    radial-gradient(1px 1px at 170px 95px, var(--ik-star) 50%, transparent 55%),
+    radial-gradient(1px 1px at 205px 18px, var(--ik-star) 50%, transparent 55%),
+    radial-gradient(1px 1px at 222px 170px, var(--ik-star) 50%, transparent 55%),
+    radial-gradient(1px 1px at 40px 225px, var(--ik-star) 50%, transparent 55%),
+    radial-gradient(1px 1px at 115px 120px, var(--ik-star) 50%, transparent 55%),
+    radial-gradient(1px 1px at 188px 238px, var(--ik-star) 50%, transparent 55%);
+}
+.ik-starfield-twinkle-css__stars--mid {
+  background-size: 330px 330px;
+  animation-duration: calc(var(--ik-twinkle) * 1.25);
+  animation-delay: -1.3s;
+  background-image:
+    radial-gradient(1.5px 1.5px at 30px 60px, var(--ik-star) 50%, transparent 60%),
+    radial-gradient(1.5px 1.5px at 110px 20px, var(--ik-star) 50%, transparent 60%),
+    radial-gradient(1.5px 1.5px at 190px 120px, var(--ik-star) 50%, transparent 60%),
+    radial-gradient(1.5px 1.5px at 260px 70px, var(--ik-star) 50%, transparent 60%),
+    radial-gradient(1.5px 1.5px at 300px 240px, var(--ik-star) 50%, transparent 60%),
+    radial-gradient(1.5px 1.5px at 70px 200px, var(--ik-star) 50%, transparent 60%),
+    radial-gradient(1.5px 1.5px at 150px 290px, var(--ik-star) 50%, transparent 60%),
+    radial-gradient(1.5px 1.5px at 230px 205px, var(--ik-star) 50%, transparent 60%);
+}
+.ik-starfield-twinkle-css__stars--near {
+  background-size: 470px 470px;
+  animation-duration: calc(var(--ik-twinkle) * 0.85);
+  animation-delay: -2.1s;
+  background-image:
+    radial-gradient(2.5px 2.5px at 50px 80px, var(--ik-star) 35%, rgba(255, 255, 255, 0.25) 60%, transparent 80%),
+    radial-gradient(2.5px 2.5px at 200px 40px, var(--ik-star) 35%, rgba(255, 255, 255, 0.25) 60%, transparent 80%),
+    radial-gradient(2.5px 2.5px at 380px 150px, var(--ik-star) 35%, rgba(255, 255, 255, 0.25) 60%, transparent 80%),
+    radial-gradient(2.5px 2.5px at 300px 330px, var(--ik-star) 35%, rgba(255, 255, 255, 0.25) 60%, transparent 80%),
+    radial-gradient(2.5px 2.5px at 110px 400px, var(--ik-star) 35%, rgba(255, 255, 255, 0.25) 60%, transparent 80%),
+    radial-gradient(2.5px 2.5px at 440px 430px, var(--ik-star) 35%, rgba(255, 255, 255, 0.25) 60%, transparent 80%),
+    radial-gradient(2.5px 2.5px at 240px 230px, var(--ik-star) 35%, rgba(255, 255, 255, 0.25) 60%, transparent 80%);
+}
+.ik-starfield-twinkle-css__stars--warm {
+  background-size: 390px 390px;
+  animation-duration: calc(var(--ik-twinkle) * 1.6);
+  animation-delay: -0.7s;
+  background-image:
+    radial-gradient(2px 2px at 90px 60px, var(--ik-star-warm) 40%, transparent 75%),
+    radial-gradient(2px 2px at 310px 30px, var(--ik-star-warm) 40%, transparent 75%),
+    radial-gradient(2px 2px at 200px 200px, var(--ik-star-warm) 40%, transparent 75%),
+    radial-gradient(2px 2px at 350px 300px, var(--ik-star-warm) 40%, transparent 75%),
+    radial-gradient(2px 2px at 40px 330px, var(--ik-star-warm) 40%, transparent 75%);
+}
+.ik-starfield-twinkle-css__moon {
+  position: absolute;
+  top: 8%;
+  right: 10%;
+  width: clamp(54px, 11vw, 108px);
+  aspect-ratio: 1;
+  border-radius: 50%;
+  background:
+    radial-gradient(circle at 34% 38%, rgba(170, 150, 110, 0.45) 0 9%, transparent 10%),
+    radial-gradient(circle at 62% 30%, rgba(170, 150, 110, 0.35) 0 6%, transparent 7%),
+    radial-gradient(circle at 58% 64%, rgba(170, 150, 110, 0.4) 0 12%, transparent 13%),
+    radial-gradient(circle at 28% 72%, rgba(170, 150, 110, 0.3) 0 5%, transparent 6%),
+    var(--ik-moon);
+  box-shadow: 0 0 36px 8px rgba(255, 243, 201, 0.3), 0 0 110px 30px rgba(255, 243, 201, 0.12);
+}
+.ik-starfield-twinkle-css__shooter {
+  position: absolute;
+  top: 12%;
+  left: 8%;
+  width: 120px;
+  height: 2px;
+  background: linear-gradient(90deg, transparent, var(--ik-star));
+  opacity: 0;
+  transform: rotate(28deg);
+  animation: ik-starfield-twinkle-css-shoot 11s linear infinite;
+}
+.ik-starfield-twinkle-css__shooter--b {
+  top: 34%;
+  left: 52%;
+  width: 90px;
+  animation-duration: 15s;
+  animation-delay: -6s;
+}
+.ik-starfield-twinkle-css__ridge {
+  position: absolute;
+  left: 0;
+  right: 0;
+  bottom: 0;
+  height: 17%;
+  min-height: 70px;
+  background: var(--ik-ridge);
+  clip-path: polygon(0 62%, 3% 46%, 5% 58%, 8% 30%, 11% 56%, 14% 40%, 18% 64%, 23% 44%, 26% 20%, 29% 50%, 33% 36%, 37% 62%, 42% 42%, 45% 56%, 48% 26%, 51% 54%, 56% 38%, 60% 62%, 65% 44%, 68% 18%, 71% 50%, 75% 34%, 79% 60%, 84% 40%, 87% 56%, 90% 28%, 93% 52%, 97% 40%, 100% 58%, 100% 100%, 0 100%);
+}
+.ik-starfield-twinkle-css__window {
+  position: absolute;
+  left: 18%;
+  bottom: 22px;
+  width: 9px;
+  height: 7px;
+  background: var(--ik-star-warm);
+  box-shadow: 0 0 12px 3px rgba(255, 217, 160, 0.5);
+}
+.ik-starfield-twinkle-css__card {
+  box-sizing: border-box;
+  width: min(460px, 100%);
+  padding: 20px 22px 16px;
+  background: var(--ik-card-bg);
+  color: var(--ik-card-text);
+  border: 2px dotted var(--ik-card-accent);
+  box-shadow: 6px 6px 0 rgba(0, 0, 0, 0.45);
+}
+.ik-starfield-twinkle-css__sign {
+  float: right;
+  margin: 0 0 6px 10px;
+  max-width: 28%;
+  height: auto;
+  color: var(--ik-card-accent);
+}
+.ik-starfield-twinkle-css__title {
+  margin: 0;
+  font-size: clamp(20px, 5vw, 26px);
+  line-height: 1.15;
+  font-style: italic;
+  color: var(--ik-card-accent);
+}
+.ik-starfield-twinkle-css__sub {
+  margin: 4px 0 12px;
+  font-size: 13px;
+  letter-spacing: 0.05em;
+  opacity: 0.9;
+}
+.ik-starfield-twinkle-css__list {
+  clear: both;
+  margin: 0;
+  padding: 0;
+  list-style: none;
+  font-size: 15px;
+  line-height: 1.45;
+}
+.ik-starfield-twinkle-css__list li {
+  padding: 6px 0;
+  border-top: 1px dashed rgba(236, 233, 255, 0.35);
+}
+.ik-starfield-twinkle-css__list b {
+  display: inline-block;
+  margin-right: 6px;
+  color: var(--ik-card-accent);
+  font-weight: normal;
+  font-variant: small-caps;
+  letter-spacing: 0.06em;
+}
+.ik-starfield-twinkle-css__foot {
+  margin: 8px 0 0;
+  text-align: right;
+  font-size: 14px;
+  font-style: italic;
+}
+
+@keyframes ik-starfield-twinkle-css-twinkle {
+  from { opacity: 0.35; }
+  to { opacity: 1; }
+}
+@keyframes ik-starfield-twinkle-css-shoot {
+  0%, 90% { opacity: 0; transform: translate(0, 0) rotate(28deg); }
+  92% { opacity: 1; }
+  100% { opacity: 0; transform: translate(320px, 170px) rotate(28deg); }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .ik-starfield-twinkle-css__stars { animation: none; opacity: 0.85; }
+  .ik-starfield-twinkle-css__shooter { animation: none; opacity: 0; }
+}

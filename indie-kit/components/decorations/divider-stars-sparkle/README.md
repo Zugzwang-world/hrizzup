@@ -5,7 +5,7 @@ Five night-sky dividers - a row of stars, glinting sparkles, a constellation, a 
 Dividers made of star-shaped masks with a slow shimmer sweeping through them. Choose one with a modifier class.
 
 ## Seen on
-Common indie-web pattern.
+Common indie-web pattern; no single source.
 
 Our survey of popular Neocities sites saw versions of it on:
 

@@ -1,0 +1,145 @@
+.ik-demo { margin: 0; }
+.ik-demo__stage {
+  min-height: 100vh;
+  padding: 0;
+  box-sizing: border-box;
+  background: #111;
+}
+
+.ik-tv-static-noise {
+  --ik-font: "Courier New", Courier, monospace;
+  --ik-bar-1: #d9d9d9;
+  --ik-bar-2: #d6d12e;
+  --ik-bar-3: #28c4c9;
+  --ik-bar-4: #31c445;
+  --ik-bar-5: #c431b8;
+  --ik-bar-6: #d03232;
+  --ik-bar-7: #3236d0;
+  --ik-snow-opacity: 1;
+  --ik-ghost-opacity: 0.55;
+  --ik-osd-bg: #06090d;
+  --ik-osd-text: #e8f2ff;
+  --ik-osd-accent: #66ff99;
+  --ik-osd-edge: #e8f2ff;
+  --ik-fade: 0.7s;
+  position: relative;
+  isolation: isolate;
+  overflow: hidden;
+  min-height: 100vh;
+  box-sizing: border-box;
+  display: grid;
+  place-items: center;
+  padding: 24px 16px;
+  font-family: var(--ik-font);
+  color: var(--ik-osd-text);
+  background: #101214;
+}
+.ik-tv-static-noise__card-art {
+  position: absolute;
+  inset: 0;
+  z-index: -4;
+  display: flex;
+}
+.ik-tv-static-noise__card-art span { flex: 1; }
+.ik-tv-static-noise__card-art span:nth-child(1) { background: var(--ik-bar-1); }
+.ik-tv-static-noise__card-art span:nth-child(2) { background: var(--ik-bar-2); }
+.ik-tv-static-noise__card-art span:nth-child(3) { background: var(--ik-bar-3); }
+.ik-tv-static-noise__card-art span:nth-child(4) { background: var(--ik-bar-4); }
+.ik-tv-static-noise__card-art span:nth-child(5) { background: var(--ik-bar-5); }
+.ik-tv-static-noise__card-art span:nth-child(6) { background: var(--ik-bar-6); }
+.ik-tv-static-noise__card-art span:nth-child(7) { background: var(--ik-bar-7); }
+.ik-tv-static-noise__canvas {
+  position: absolute;
+  inset: 0;
+  z-index: -3;
+  width: 100%;
+  height: 100%;
+  display: block;
+  image-rendering: pixelated;
+  opacity: var(--ik-snow-opacity);
+  transition: opacity var(--ik-fade) ease;
+}
+.ik-tv-static-noise[data-ik-mode="ghost"] .ik-tv-static-noise__canvas { opacity: var(--ik-ghost-opacity); }
+.ik-tv-static-noise[data-ik-mode="clear"] .ik-tv-static-noise__canvas { opacity: 0; }
+.ik-tv-static-noise__roll {
+  position: absolute;
+  left: 0;
+  right: 0;
+  top: -30%;
+  height: 24%;
+  z-index: -2;
+  background: linear-gradient(to bottom, transparent, rgba(255, 255, 255, 0.1) 50%, transparent);
+  animation: ik-tv-static-noise-roll 7s linear infinite;
+}
+.ik-tv-static-noise__glass {
+  position: absolute;
+  inset: 0;
+  z-index: -1;
+  background:
+    repeating-linear-gradient(to bottom, rgba(0, 0, 0, 0.22) 0 1px, transparent 1px 3px),
+    radial-gradient(ellipse at center, transparent 55%, rgba(0, 0, 0, 0.6) 100%);
+}
+.ik-tv-static-noise__osd {
+  box-sizing: border-box;
+  width: min(420px, 100%);
+  padding: 16px 20px 18px;
+  background: var(--ik-osd-bg);
+  border: 3px solid var(--ik-osd-edge);
+  box-shadow: 6px 6px 0 rgba(0, 0, 0, 0.6);
+}
+.ik-tv-static-noise__channel {
+  display: flex;
+  justify-content: space-between;
+  gap: 12px;
+  margin: 0 0 8px;
+  font-size: 14px;
+  letter-spacing: 0.2em;
+  color: var(--ik-osd-accent);
+}
+.ik-tv-static-noise[data-ik-mode="clear"] .ik-tv-static-noise__state { visibility: hidden; }
+.ik-tv-static-noise__title {
+  margin: 0 0 8px;
+  font-size: clamp(24px, 6.4vw, 32px);
+  line-height: 1.1;
+  text-transform: uppercase;
+  letter-spacing: 0.06em;
+}
+.ik-tv-static-noise__text {
+  margin: 0 0 14px;
+  font-size: 15px;
+  line-height: 1.5;
+}
+.ik-tv-static-noise__tune {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 8px;
+}
+.ik-tv-static-noise__btn {
+  font: inherit;
+  font-size: 14px;
+  text-transform: uppercase;
+  letter-spacing: 0.1em;
+  padding: 6px 12px;
+  color: var(--ik-osd-text);
+  background: transparent;
+  border: 2px solid var(--ik-osd-text);
+  cursor: pointer;
+}
+.ik-tv-static-noise__btn[aria-pressed="true"] {
+  color: var(--ik-osd-bg);
+  background: var(--ik-osd-accent);
+  border-color: var(--ik-osd-accent);
+  font-weight: bold;
+}
+.ik-tv-static-noise__btn:focus-visible {
+  outline: 3px solid #ffffff;
+  outline-offset: 3px;
+}
+
+@keyframes ik-tv-static-noise-roll {
+  to { transform: translateY(560%); }
+}
+@media (prefers-reduced-motion: reduce) {
+  .ik-tv-static-noise__roll { animation: none; display: none; }
+  .ik-tv-static-noise__canvas { transition: none; }
+}

@@ -1,0 +1,142 @@
+/* Demo backdrop: pink gingham, the way a cosy fan page starts. */
+.ik-demo { margin: 0; }
+.ik-demo__stage {
+  min-height: 100vh;
+  box-sizing: border-box;
+  padding: 20px 14px;
+  display: grid;
+  place-items: center;
+  background-color: #ffe3ee;
+  background-image:
+    linear-gradient(90deg, rgba(255, 150, 190, 0.35) 50%, transparent 50%),
+    linear-gradient(rgba(255, 150, 190, 0.35) 50%, transparent 50%);
+  background-size: 28px 28px;
+}
+
+/* Component */
+.ik-animated-sprite-pile {
+  --ik-page: #fffaf4;
+  --ik-ink: #5a2140;
+  --ik-edge: #c2477f;
+  --ik-stone: #f3c6d8;
+  --ik-shade: #b9708f;
+  --ik-roof: #d6457e;
+  --ik-light: #ffe27a;
+  --ik-dark-light: #8a5a6e;
+  --ik-petal: #e0334f;
+  --ik-petal-dark: #a31d3a;
+  --ik-leaf: #3f9a52;
+  --ik-px: 6px;
+  --ik-beat: 1.4s;
+  font-family: "Trebuchet MS", sans-serif;
+  color: var(--ik-ink);
+  background: var(--ik-page);
+  border: 4px double var(--ik-edge);
+  outline: 3px solid var(--ik-page);
+  box-shadow: 0 0 0 6px var(--ik-edge);
+  width: min(100%, 820px);
+  box-sizing: border-box;
+  margin: 8px;
+  padding: 16px clamp(10px, 3vw, 28px) 14px;
+  text-align: center;
+}
+.ik-animated-sprite-pile__row { display: flex; flex-wrap: wrap; justify-content: center; align-items: flex-end; gap: 10px; }
+.ik-animated-sprite-pile__row--hearts { gap: 6px; margin: 10px 0; }
+.ik-animated-sprite-pile__sprite { display: block; --ik-d: 0s; }
+.ik-animated-sprite-pile__sprite--castle { width: calc(16 * var(--ik-px)); }
+.ik-animated-sprite-pile__sprite--small { --ik-px: 4px; }
+.ik-animated-sprite-pile__sprite--rose { width: calc(10 * var(--ik-px)); }
+.ik-animated-sprite-pile__sprite--note { width: calc(12 * var(--ik-px)); }
+.ik-animated-sprite-pile__sprite--heart { width: calc(7 * 3px); --ik-px: 3px; }
+.ik-animated-sprite-pile__sprite--mint { --ik-stone: #cdeede; --ik-shade: #6aa68a; --ik-roof: #2f9a73; }
+.ik-animated-sprite-pile__sprite--sky { --ik-stone: #d4e6fb; --ik-shade: #6f8fc4; --ik-roof: #4a6fd0; }
+.ik-animated-sprite-pile__art { display: block; width: 100%; height: auto; }
+
+.ik-animated-sprite-pile__px--s { fill: var(--ik-stone); }
+.ik-animated-sprite-pile__px--d, .ik-animated-sprite-pile__px--k { fill: var(--ik-shade); }
+.ik-animated-sprite-pile__px--r { fill: var(--ik-roof); }
+.ik-animated-sprite-pile__px--o { fill: var(--ik-ink); }
+.ik-animated-sprite-pile__px--f, .ik-animated-sprite-pile__px--g { fill: var(--ik-roof); }
+.ik-animated-sprite-pile__px--w { fill: var(--ik-light); }
+.ik-animated-sprite-pile__px--p { fill: var(--ik-petal); }
+.ik-animated-sprite-pile__px--q { fill: var(--ik-petal-dark); }
+.ik-animated-sprite-pile__px--l { fill: var(--ik-leaf); }
+.ik-animated-sprite-pile__px--t { fill: #2f7a41; }
+.ik-animated-sprite-pile__px--n { fill: var(--ik-ink); }
+.ik-animated-sprite-pile__px--h { fill: var(--ik-petal); }
+
+/* The "gif frames": every animation steps, so it looks flipbook-made. */
+.ik-animated-sprite-pile__px--f { animation: ik-animated-sprite-pile-flap 1s steps(1) infinite; animation-delay: var(--ik-d); }
+.ik-animated-sprite-pile__px--g { animation: ik-animated-sprite-pile-flap 1s steps(1) infinite reverse; animation-delay: var(--ik-d); }
+.ik-animated-sprite-pile__px--w { animation: ik-animated-sprite-pile-twinkle 2.4s steps(1) infinite; animation-delay: var(--ik-d); }
+.ik-animated-sprite-pile__px--w1 { animation-duration: 3s; }
+.ik-animated-sprite-pile__px--w2 { animation-duration: 1.9s; }
+.ik-animated-sprite-pile__sprite--rose .ik-animated-sprite-pile__art { transform-origin: 50% 100%; animation: ik-animated-sprite-pile-sway 1.6s steps(2) infinite alternate; }
+.ik-animated-sprite-pile__sprite--note .ik-animated-sprite-pile__art { animation: ik-animated-sprite-pile-bob 0.9s steps(3) infinite alternate; }
+.ik-animated-sprite-pile__sprite--heart .ik-animated-sprite-pile__art { animation: ik-animated-sprite-pile-beat var(--ik-beat) steps(1) infinite; animation-delay: var(--ik-d); }
+.ik-animated-sprite-pile--frozen .ik-animated-sprite-pile__px,
+.ik-animated-sprite-pile--frozen .ik-animated-sprite-pile__art { animation-play-state: paused; }
+
+.ik-animated-sprite-pile__middle {
+  display: flex;
+  flex-wrap: wrap;
+  justify-content: center;
+  align-items: center;
+  gap: 14px 22px;
+  margin-top: 14px;
+}
+.ik-animated-sprite-pile__stamp {
+  margin: 0;
+  padding: 10px 12px 6px;
+  background: #fff;
+  border: 2px dashed var(--ik-edge);
+  outline: 4px solid #fff;
+  outline-offset: 0;
+  font-size: 12px;
+  font-style: italic;
+}
+.ik-animated-sprite-pile__stamp figcaption { margin-top: 4px; }
+.ik-animated-sprite-pile__text { flex: 1 1 260px; max-width: 440px; font-size: 15px; line-height: 1.45; }
+.ik-animated-sprite-pile__text p { margin: 8px 0; }
+.ik-animated-sprite-pile__title {
+  margin: 0;
+  font-family: Georgia, serif;
+  font-size: clamp(26px, 6vw, 38px);
+  color: var(--ik-roof);
+  text-shadow: 2px 2px 0 #ffd0e2;
+}
+.ik-animated-sprite-pile__small { font-size: 12px; color: #6d3a58; }
+.ik-animated-sprite-pile__signoff {
+  display: flex;
+  justify-content: center;
+  align-items: flex-end;
+  gap: 14px;
+  margin: 6px 0 10px;
+}
+.ik-animated-sprite-pile__words {
+  align-self: center;
+  font-family: "Comic Sans MS", "Comic Neue", "Chalkboard SE", cursive;
+  font-size: clamp(14px, 3.5vw, 20px);
+  color: var(--ik-roof);
+}
+.ik-animated-sprite-pile__freeze {
+  font: inherit;
+  font-size: 13px;
+  padding: 4px 12px;
+  color: var(--ik-page);
+  background: var(--ik-roof);
+  border: 2px outset var(--ik-edge);
+  cursor: pointer;
+}
+.ik-animated-sprite-pile__freeze:focus-visible { outline: 3px solid var(--ik-ink); outline-offset: 2px; }
+
+@keyframes ik-animated-sprite-pile-flap { 0%, 49.9% { opacity: 1; } 50%, 100% { opacity: 0; } }
+@keyframes ik-animated-sprite-pile-twinkle { 0%, 60% { fill: var(--ik-light); } 61%, 100% { fill: var(--ik-dark-light); } }
+@keyframes ik-animated-sprite-pile-sway { from { transform: rotate(-4deg); } to { transform: rotate(4deg); } }
+@keyframes ik-animated-sprite-pile-bob { from { transform: translateY(0); } to { transform: translateY(-9px); } }
+@keyframes ik-animated-sprite-pile-beat { 0% { transform: scale(1); } 50% { transform: scale(1.25); } }
+@media (prefers-reduced-motion: reduce) {
+  .ik-animated-sprite-pile__px,
+  .ik-animated-sprite-pile__art { animation: none !important; }
+  .ik-animated-sprite-pile__px--g { opacity: 0; }
+}

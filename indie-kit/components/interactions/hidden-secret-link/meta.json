@@ -1,0 +1,26 @@
+{
+  "id": "interactions/hidden-secret-link",
+  "name": "Hidden secret link",
+  "category": "interactions",
+  "pattern": "hidden-secret-link",
+  "summary": "A tiny faint spider on a thread is secretly a link that glows as you near it and opens a recipe card reward.",
+  "tags": ["secret", "hidden", "link", "easter-egg", "reward", "gothic", "proximity"],
+  "aesthetics": ["gothic", "spooky", "handmade", "cottagecore"],
+  "provenance": "common-pattern",
+  "sources": [],
+  "tokens": {
+    "--ik-font": "all text",
+    "--ik-wall": "page background",
+    "--ik-paper": "card and note colour",
+    "--ik-ink": "card text colour",
+    "--ik-gold": "gold accent",
+    "--ik-wine": "wine-red accent",
+    "--ik-glow": "spider glow colour",
+    "--ik-hide": "resting visibility of the hidden link",
+    "--ik-sway": "sway length of the thread"
+  },
+  "slots": ["page text", "hint line", "reward card content", "glow distance (data-ik-radius)"],
+  "js": true,
+  "motion": "css",
+  "a11y": "The secret is a labelled link reachable by Tab, enlarged on focus; a hint line announces it exists; the reward is a modal dialog with focus handling and Escape; reduced motion stops flicker, sway and unfolding."
+}

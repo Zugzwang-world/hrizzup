@@ -1,0 +1,111 @@
+/* Demo backdrop: dark scanline room. */
+.ik-demo { margin: 0; }
+.ik-demo__stage {
+  min-height: 100vh;
+  box-sizing: border-box;
+  display: grid;
+  place-items: center;
+  padding: 18px;
+  background-color: #1b1230;
+  background-image: repeating-linear-gradient(0deg, rgba(255, 255, 255, 0.04) 0 2px, transparent 2px 4px);
+}
+
+.ik-pixel-art-editor {
+  --ik-font: "Courier New", Courier, monospace;
+  --ik-bg: #2a1d4a;
+  --ik-panel: #3b2a66;
+  --ik-edge: #0e0820;
+  --ik-hi: #6f57b8;
+  --ik-text: #f1e9ff;
+  --ik-accent: #ffcf3f;
+  --ik-accent-text: #2a1d4a;
+  --ik-check-a: #cfc7e6;
+  --ik-check-b: #aca2d0;
+  box-sizing: border-box;
+  width: min(840px, 100%);
+  padding: 12px;
+  font-family: var(--ik-font);
+  color: var(--ik-text);
+  background: var(--ik-bg);
+  border: 4px solid var(--ik-hi);
+  box-shadow: 0 0 0 4px var(--ik-edge), 8px 8px 0 4px rgba(0, 0, 0, 0.5);
+}
+.ik-pixel-art-editor__bar { display: flex; flex-wrap: wrap; align-items: baseline; justify-content: space-between; gap: 4px 16px; padding-bottom: 8px; border-bottom: 4px dashed var(--ik-hi); }
+.ik-pixel-art-editor__title { margin: 0; font-size: 26px; letter-spacing: 0.2em; color: var(--ik-accent); text-shadow: 3px 3px 0 var(--ik-edge); }
+.ik-pixel-art-editor__hint { margin: 0; font-size: 14px; }
+.ik-pixel-art-editor__main { display: grid; grid-template-columns: 112px minmax(0, 1fr) 180px; gap: 14px; margin-top: 12px; align-items: start; }
+.ik-pixel-art-editor__tools { display: flex; flex-direction: column; gap: 8px; }
+.ik-pixel-art-editor__tool,
+.ik-pixel-art-editor__act {
+  font: inherit;
+  font-weight: bold;
+  padding: 9px 6px;
+  color: var(--ik-text);
+  background: var(--ik-panel);
+  border: 3px solid var(--ik-edge);
+  box-shadow: inset 3px 3px 0 var(--ik-hi), inset -3px -3px 0 rgba(0, 0, 0, 0.35);
+  cursor: pointer;
+}
+.ik-pixel-art-editor__tool[aria-pressed="true"] { color: var(--ik-accent-text); background: var(--ik-accent); box-shadow: inset 3px 3px 0 #fff3b8, inset -3px -3px 0 #c79a12; }
+.ik-pixel-art-editor__act { display: block; width: 100%; margin-top: 8px; }
+.ik-pixel-art-editor__tool:focus-visible,
+.ik-pixel-art-editor__act:focus-visible,
+.ik-pixel-art-editor__swatch:focus-visible { outline: 3px solid #fff; outline-offset: 2px; }
+.ik-pixel-art-editor__canvaswrap {
+  position: relative;
+  width: 100%;
+  aspect-ratio: 1;
+  max-height: 460px;
+  max-width: 460px;
+  margin: 0 auto;
+  line-height: 0;
+  border: 4px solid var(--ik-edge);
+  background: repeating-conic-gradient(var(--ik-check-a) 0 25%, var(--ik-check-b) 0 50%) 0 0 / 12.5% 12.5%;
+  box-shadow: 0 0 0 3px var(--ik-hi);
+}
+.ik-pixel-art-editor__canvas {
+  display: block;
+  width: 100%;
+  height: 100%;
+  image-rendering: pixelated;
+  cursor: crosshair;
+  touch-action: none;
+}
+.ik-pixel-art-editor__canvas:focus-visible { outline: 3px solid var(--ik-accent); outline-offset: 3px; }
+.ik-pixel-art-editor__cursor {
+  position: absolute;
+  width: 6.25%;
+  height: 6.25%;
+  box-sizing: border-box;
+  border: 2px solid #fff;
+  outline: 2px solid #000;
+  pointer-events: none;
+}
+.ik-pixel-art-editor__side { min-width: 0; }
+.ik-pixel-art-editor__sidehead { margin: 0 0 6px; font-size: 13px; letter-spacing: 0.2em; color: var(--ik-accent); }
+.ik-pixel-art-editor__previews { display: flex; align-items: flex-end; gap: 10px; margin-bottom: 14px; }
+.ik-pixel-art-editor__preview {
+  display: block;
+  image-rendering: pixelated;
+  background: repeating-conic-gradient(var(--ik-check-a) 0 25%, var(--ik-check-b) 0 50%) 0 0 / 25% 25%;
+  border: 3px solid var(--ik-edge);
+}
+.ik-pixel-art-editor__preview--big { width: 96px; height: 96px; }
+.ik-pixel-art-editor__preview--small { width: 32px; height: 32px; border-width: 2px; }
+.ik-pixel-art-editor__palette { display: grid; grid-template-columns: repeat(4, minmax(0, 1fr)); gap: 6px; }
+.ik-pixel-art-editor__swatch {
+  aspect-ratio: 1;
+  min-width: 0;
+  padding: 0;
+  border: 3px solid var(--ik-edge);
+  cursor: pointer;
+}
+.ik-pixel-art-editor__swatch[aria-pressed="true"] { outline: 3px solid #fff; outline-offset: 1px; }
+.ik-pixel-art-editor__status { margin: 12px 0 0; padding-top: 8px; border-top: 4px dashed var(--ik-hi); font-size: 14px; }
+
+@media (max-width: 640px) {
+  .ik-pixel-art-editor__main { grid-template-columns: 1fr; }
+  .ik-pixel-art-editor__tools { flex-direction: row; flex-wrap: wrap; }
+  .ik-pixel-art-editor__tool { flex: 1 1 auto; }
+  .ik-pixel-art-editor__palette { grid-template-columns: repeat(8, minmax(0, 1fr)); }
+}

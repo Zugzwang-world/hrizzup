@@ -1,0 +1,71 @@
+.ik-demo { margin: 0; }
+.ik-demo__stage { min-height: 100vh; background: #8a5a35; }
+
+.ik-polaroid-wall-home {
+  --ik-cork: #c28a52;
+  --ik-cork-dark: #8f5d2f;
+  --ik-card: #fbf8ee;
+  --ik-ink: #35271b;
+  --ik-pin: #d6342c;
+  --ik-tape: rgba(255, 238, 160, 0.78);
+  --ik-title-bg: #fffbe8;
+  --ik-font-hand: "Comic Sans MS", "Comic Neue", "Chalkboard SE", cursive;
+  --ik-card-width: clamp(118px, 22vw, 190px);
+  box-sizing: border-box;
+  min-height: 100vh;
+  padding: clamp(10px, 3vw, 26px);
+  color: var(--ik-ink);
+  font-family: var(--ik-font-hand);
+  background-color: var(--ik-cork);
+  background-image:
+    radial-gradient(rgba(70, 40, 10, 0.35) 1px, transparent 1.6px),
+    radial-gradient(rgba(255, 220, 160, 0.4) 1px, transparent 1.8px),
+    radial-gradient(rgba(70, 40, 10, 0.2) 2px, transparent 2.5px);
+  background-size: 9px 9px, 13px 13px, 23px 23px;
+  background-position: 0 0, 5px 6px, 11px 3px;
+  box-shadow: inset 0 0 0 10px #6b4423, inset 0 0 40px rgba(0, 0, 0, 0.5);
+}
+.ik-polaroid-wall-home *, .ik-polaroid-wall-home *::before, .ik-polaroid-wall-home *::after { box-sizing: border-box; }
+.ik-polaroid-wall-home__head { width: fit-content; max-width: 100%; margin: 6px auto 12px; padding: 8px 20px; text-align: center; background: var(--ik-title-bg); box-shadow: 2px 3px 0 rgba(0, 0, 0, 0.3); transform: rotate(-1deg); background-image: repeating-linear-gradient(transparent 0 22px, #ddd5b0 22px 23px); }
+.ik-polaroid-wall-home__title { margin: 0; font-size: clamp(20px, 4.4vw, 32px); line-height: 1.15; }
+.ik-polaroid-wall-home__sub { margin: 2px 0 0; font-size: 13px; }
+.ik-polaroid-wall-home__wall { display: flex; flex-wrap: wrap; justify-content: center; gap: 16px clamp(8px, 2.4vw, 26px); margin: 0; padding: 4px 0 0; list-style: none; }
+.ik-polaroid-wall-home__item { width: var(--ik-card-width); }
+.ik-polaroid-wall-home__item--a { transform: rotate(-4deg); }
+.ik-polaroid-wall-home__item--b { transform: rotate(3deg) translateY(10px); }
+.ik-polaroid-wall-home__item--c { transform: rotate(-2deg); }
+.ik-polaroid-wall-home__item--d { transform: rotate(4deg); }
+.ik-polaroid-wall-home__item--e { transform: rotate(-3deg) translateY(8px); }
+.ik-polaroid-wall-home__item--f { transform: rotate(2deg); }
+.ik-polaroid-wall-home__card {
+  position: relative; display: block; padding: 9px 9px 8px; color: var(--ik-ink); text-decoration: none; text-align: center;
+  background: var(--ik-card); box-shadow: 2px 4px 0 rgba(0, 0, 0, 0.32), 0 0 0 1px rgba(0, 0, 0, 0.1);
+  transition: transform 0.2s ease, box-shadow 0.2s ease;
+}
+.ik-polaroid-wall-home__card:hover, .ik-polaroid-wall-home__card:focus-visible { transform: rotate(0deg) scale(1.08) translateY(-4px); box-shadow: 6px 10px 0 rgba(0, 0, 0, 0.35); z-index: 3; }
+.ik-polaroid-wall-home__card:focus-visible { outline: 3px solid #1a5fd0; outline-offset: 3px; }
+.ik-polaroid-wall-home__item:hover, .ik-polaroid-wall-home__item:focus-within { position: relative; z-index: 3; }
+.ik-polaroid-wall-home__pin { position: absolute; left: 50%; top: -7px; width: 16px; height: 16px; margin-left: -8px; border-radius: 50%; background: radial-gradient(circle at 35% 30%, #fff 0 2px, var(--ik-pin) 3px); box-shadow: 2px 3px 2px rgba(0, 0, 0, 0.4); z-index: 2; }
+.ik-polaroid-wall-home__pin--blue { --ik-pin: #2a62c8; }
+.ik-polaroid-wall-home__pin--green { --ik-pin: #2e9a4e; }
+.ik-polaroid-wall-home__tape { position: absolute; left: 50%; top: -11px; width: 62px; height: 20px; margin-left: -31px; background: var(--ik-tape); transform: rotate(-3deg); border: 1px solid rgba(0, 0, 0, 0.08); z-index: 2; }
+.ik-polaroid-wall-home__photo { display: block; aspect-ratio: 1; border: 1px solid rgba(0, 0, 0, 0.2); box-shadow: inset 0 0 14px rgba(0, 0, 0, 0.25); position: relative; overflow: hidden; }
+.ik-polaroid-wall-home__photo--hills { background: radial-gradient(circle at 74% 24%, #fff2a0 0 12%, transparent 13%), radial-gradient(ellipse 80% 40% at 25% 100%, #3d7a3a 0 98%, transparent), radial-gradient(ellipse 90% 45% at 90% 105%, #2c5e32 0 98%, transparent), linear-gradient(#8fd0ee, #d9f1f7 60%); }
+.ik-polaroid-wall-home__photo--cat { background: radial-gradient(circle at 36% 30%, #2a2a2a 0 4%, transparent 5%), radial-gradient(circle at 64% 30%, #2a2a2a 0 4%, transparent 5%), radial-gradient(circle at 50% 40%, #e68a8a 0 3%, transparent 4%), conic-gradient(from 160deg at 28% 22%, transparent 0 40deg, #d88a3c 40deg 70deg, transparent 70deg), conic-gradient(from 130deg at 72% 22%, transparent 0 40deg, #d88a3c 40deg 70deg, transparent 70deg), radial-gradient(circle at 50% 38%, #e19a4a 0 28%, transparent 29%), radial-gradient(ellipse 60% 40% at 50% 100%, #e19a4a 0 98%, transparent), linear-gradient(#cfe8d4, #a5c9ae); }
+.ik-polaroid-wall-home__photo--tape { background: radial-gradient(circle at 34% 50%, #151515 0 7%, #e9e4d6 8% 13%, transparent 14%), radial-gradient(circle at 66% 50%, #151515 0 7%, #e9e4d6 8% 13%, transparent 14%), linear-gradient(#f1d27a 0 22%, #2a2a33 22% 22%, #3a3a46 22% 100%); background-blend-mode: normal; }
+.ik-polaroid-wall-home__photo--night { background: radial-gradient(circle at 70% 24%, #f6efc8 0 8%, transparent 9%), radial-gradient(#fff 1px, transparent 1.5px) 0 0 / 22px 22px, linear-gradient(#0e1536, #3b2b6e 70%, #e07a5f 100%); }
+.ik-polaroid-wall-home__photo--night::after { content: ""; position: absolute; left: 0; right: 0; bottom: 0; height: 28%; background: linear-gradient(90deg, #120f24 0 12%, transparent 12% 18%, #120f24 18% 40%, transparent 40% 44%, #120f24 44% 70%, transparent 70% 74%, #120f24 74%); clip-path: polygon(0 40%, 10% 40%, 10% 0, 30% 0, 30% 25%, 45% 25%, 45% 10%, 70% 10%, 70% 35%, 100% 35%, 100% 100%, 0 100%); }
+.ik-polaroid-wall-home__photo--cup { background: radial-gradient(ellipse 22% 8% at 50% 47%, #5a3420 0 98%, transparent), radial-gradient(circle at 70% 55%, transparent 0 9%, #fff 10% 13%, transparent 14%), linear-gradient(#fff 0 0) 28% 47% / 44% 30% no-repeat, radial-gradient(ellipse 40% 8% at 50% 80%, #d8c19a 0 98%, transparent), #e9a7a2; }
+.ik-polaroid-wall-home__photo--me { background: radial-gradient(circle at 50% 34%, #f1c9a4 0 17%, transparent 18%), radial-gradient(ellipse 22% 14% at 50% 24%, #3a2418 0 98%, transparent), radial-gradient(ellipse 34% 30% at 50% 88%, #4c7fb5 0 98%, transparent), linear-gradient(#f7c6d9, #fbe3ec); }
+.ik-polaroid-wall-home__cap { display: block; margin-top: 6px; font-size: 16px; font-weight: bold; line-height: 1.15; }
+.ik-polaroid-wall-home__hint { display: block; font-size: 12px; color: #6a5444; }
+.ik-polaroid-wall-home__foot { margin: 18px 0 0; text-align: center; font-size: 13px; }
+.ik-polaroid-wall-home__foot a { color: #fff; background: rgba(40, 20, 5, 0.55); padding: 2px 8px; }
+.ik-polaroid-wall-home__foot a:focus-visible { outline: 3px solid #fff; outline-offset: 2px; }
+@media (max-width: 420px) {
+  .ik-polaroid-wall-home { --ik-card-width: calc(50% - 14px); }
+  .ik-polaroid-wall-home__wall { gap: 18px 10px; }
+}
+@media (prefers-reduced-motion: reduce) {
+  .ik-polaroid-wall-home__card { transition: none; }
+}

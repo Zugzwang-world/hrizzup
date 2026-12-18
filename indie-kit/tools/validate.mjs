@@ -149,7 +149,7 @@ function checkCss(css, slug, err, warn) {
         }
         if (!sel.startsWith('.ik-')) { err(`selector does not start with .ik-: "${sel.slice(0, 60)}"`); continue; }
         const head = /^\.ik-[-\w]*/.exec(sel)[0];
-        const ok = head === '.ik-demo' || head === '.ik-demo__stage' || head === `.ik-${slug}`
+        const ok = head === '.ik-demo' || head.startsWith('.ik-demo__') || head === `.ik-${slug}`
           || head.startsWith(`.ik-${slug}__`) || head.startsWith(`.ik-${slug}--`);
         if (!ok) warn(`selector "${sel.slice(0, 60)}" starts with .ik- but is neither the demo nor .ik-${slug}`);
       }

@@ -1,0 +1,26 @@
+{
+  "id": "text-effects/redacted-bars",
+  "name": "Redacted bars",
+  "category": "text-effects",
+  "pattern": "redacted-bars",
+  "summary": "Black censor bars over secret words that slide away on click or by security-clearance level, on a typed report in a manila folder.",
+  "tags": ["redacted", "censor", "bars", "reveal", "document", "secret"],
+  "aesthetics": ["handmade", "zine", "stationery"],
+  "provenance": "common-pattern",
+  "sources": [],
+  "tokens": {
+    "--ik-font": "typewriter font",
+    "--ik-paper": "sheet colour",
+    "--ik-folder": "folder colour",
+    "--ik-ink": "text colour",
+    "--ik-bar": "censor bar colour",
+    "--ik-reveal": "revealed text highlight",
+    "--ik-stamp": "red stamp colour",
+    "--ik-time": "bar slide time"
+  },
+  "slots": ["redacted phrases", "clearance level of each (data-ik-level)", "report text", "starting clearance (data-ik-clearance)"],
+  "js": true,
+  "motion": "css",
+  "a11y": "Bars are buttons with aria-expanded; hidden text is aria-hidden and named 'Redacted'; dial uses aria-pressed; reduced motion removes the slide.",
+  "seen_on": []
+}

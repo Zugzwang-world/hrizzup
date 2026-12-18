@@ -1,0 +1,28 @@
+{
+  "id": "backgrounds/circuit-lines",
+  "name": "Circuit lines background",
+  "category": "backgrounds",
+  "pattern": "circuit-lines",
+  "summary": "Dark circuit-board canvas with chips, 45-degree traces and little light pulses running along the copper.",
+  "tags": ["circuit", "pcb", "traces", "canvas", "tech", "pulses"],
+  "aesthetics": ["cyber", "terminal", "handmade"],
+  "provenance": "common-pattern",
+  "sources": [],
+  "tokens": {
+    "--ik-font": "font of the card and chip labels",
+    "--ik-bg": "board colour",
+    "--ik-grid": "faint pad grid colour",
+    "--ik-trace": "copper trace and chip outline colour",
+    "--ik-chip": "chip body fill",
+    "--ik-pulse": "travelling light colour",
+    "--ik-pad": "end pad ring and flash colour",
+    "--ik-card-bg": "card background",
+    "--ik-card-text": "card text colour",
+    "--ik-card-edge": "card border colour",
+    "--ik-card-kicker": "card small-caps line colour"
+  },
+  "slots": ["card kicker", "card title", "card text", "card links", "grid size (data-ik-cell)", "board seed (data-ik-seed)"],
+  "js": true,
+  "motion": "js",
+  "a11y": "The canvas is hidden from assistive tech; with reduced motion one still frame is drawn and nothing animates; the loop pauses when the tab is hidden."
+}

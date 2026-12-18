@@ -1,0 +1,127 @@
+/* Demo backdrop: kitchen wall, mint tiles with grout. */
+.ik-demo { margin: 0; }
+.ik-demo__stage {
+  min-height: 100vh;
+  display: grid;
+  place-items: center;
+  padding: 18px;
+  box-sizing: border-box;
+  background-color: #a8d5c4;
+  background-image:
+    linear-gradient(#8fbfac 2px, transparent 2px),
+    linear-gradient(90deg, #8fbfac 2px, transparent 2px);
+  background-size: 40px 40px;
+}
+
+/* Component */
+.ik-fridge-magnets-poetry {
+  --ik-font: "Trebuchet MS", Tahoma, sans-serif;
+  --ik-word-font: "Courier New", Courier, monospace;
+  --ik-door-a: #f6f7f4;
+  --ik-door-b: #d9ded9;
+  --ik-door-edge: #9aa39d;
+  --ik-ink: #20201c;
+  --ik-chrome-a: #f2f2f2;
+  --ik-chrome-b: #8c8f92;
+  --ik-word-size: clamp(12px, 2.3vw, 19px);
+  --ik-tile-a: #fff6d6;
+  --ik-tile-b: #ffd9e4;
+  --ik-tile-c: #d6efff;
+  --ik-tile-d: #e1f6cf;
+  width: min(100%, 820px);
+  font-family: var(--ik-font);
+  color: var(--ik-ink);
+}
+.ik-fridge-magnets-poetry__door {
+  position: relative;
+  padding: clamp(10px, 2vw, 18px) clamp(10px, 2vw, 18px) clamp(10px, 2vw, 18px) clamp(34px, 6vw, 56px);
+  background: linear-gradient(100deg, var(--ik-door-a), var(--ik-door-b));
+  border: 4px solid var(--ik-door-edge);
+  border-radius: 18px 18px 8px 8px;
+  box-shadow: inset 0 0 0 3px rgba(255, 255, 255, 0.7), inset -10px 0 24px rgba(0, 0, 0, 0.08), 10px 12px 0 rgba(30, 60, 50, 0.35);
+}
+.ik-fridge-magnets-poetry__handle {
+  position: absolute;
+  left: clamp(10px, 2vw, 16px);
+  width: clamp(10px, 1.8vw, 14px);
+  border-radius: 8px;
+  background: linear-gradient(90deg, var(--ik-chrome-a), var(--ik-chrome-b));
+  box-shadow: 2px 3px 4px rgba(0, 0, 0, 0.35);
+}
+.ik-fridge-magnets-poetry__handle--top { top: 34%; height: 26%; }
+.ik-fridge-magnets-poetry__handle--low { top: 66%; height: 24%; }
+.ik-fridge-magnets-poetry__note {
+  position: absolute;
+  top: 14px;
+  right: clamp(14px, 3vw, 28px);
+  z-index: 0;
+  margin: 0;
+  padding: 8px 12px;
+  font: bold clamp(12px, 2vw, 16px) "Comic Sans MS", "Comic Neue", "Chalkboard SE", cursive;
+  line-height: 1.25;
+  color: #2a2a55;
+  background: #fff9a8;
+  box-shadow: 2px 3px 0 rgba(0, 0, 0, 0.2);
+  transform: rotate(2deg);
+}
+.ik-fridge-magnets-poetry__note small { display: block; font-weight: normal; font-size: 0.8em; }
+.ik-fridge-magnets-poetry__board {
+  position: relative;
+  aspect-ratio: 2 / 1;
+  background: repeating-linear-gradient(0deg, transparent 0 79px, rgba(0, 0, 0, 0.1) 79px 80px);
+  touch-action: none;
+}
+.ik-fridge-magnets-poetry__word {
+  position: absolute;
+  padding: 3px 9px 4px;
+  font: bold var(--ik-word-size) var(--ik-word-font);
+  line-height: 1.2;
+  color: var(--ik-ink);
+  background: var(--ik-tile-a);
+  border: 0;
+  border-radius: 3px;
+  box-shadow: 1px 2px 0 rgba(0, 0, 0, 0.35), 0 0 0 1px rgba(0, 0, 0, 0.2), inset 0 -3px 0 rgba(0, 0, 0, 0.08);
+  cursor: grab;
+  user-select: none;
+  -webkit-user-select: none;
+  touch-action: none;
+  white-space: nowrap;
+}
+.ik-fridge-magnets-poetry__word:nth-child(4n + 2) { background: var(--ik-tile-b); }
+.ik-fridge-magnets-poetry__word:nth-child(4n + 3) { background: var(--ik-tile-c); }
+.ik-fridge-magnets-poetry__word:nth-child(4n) { background: var(--ik-tile-d); }
+.ik-fridge-magnets-poetry__word.is-held {
+  cursor: grabbing;
+  box-shadow: 4px 7px 6px rgba(0, 0, 0, 0.35), 0 0 0 1px rgba(0, 0, 0, 0.25);
+  filter: brightness(1.04);
+}
+.ik-fridge-magnets-poetry__word:focus-visible { outline: 3px solid #1b4fd8; outline-offset: 2px; }
+.ik-fridge-magnets-poetry__bar {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: 10px 12px;
+  margin-top: 14px;
+  padding: 10px 12px;
+  background: #fffdf0;
+  border: 3px solid var(--ik-ink);
+  box-shadow: 4px 4px 0 rgba(30, 60, 50, 0.4);
+}
+.ik-fridge-magnets-poetry__btn {
+  padding: 6px 14px;
+  font: bold 14px var(--ik-font);
+  color: var(--ik-ink);
+  background: #ffd23f;
+  border: 3px solid var(--ik-ink);
+  border-radius: 999px;
+  cursor: pointer;
+}
+.ik-fridge-magnets-poetry__btn:hover { background: #ffe27a; }
+.ik-fridge-magnets-poetry__btn:focus-visible { outline: 3px solid #1b4fd8; outline-offset: 2px; }
+.ik-fridge-magnets-poetry__poem { flex: 1 1 220px; margin: 0; font: italic 15px Georgia, serif; line-height: 1.4; }
+@media (max-width: 640px) {
+  .ik-fridge-magnets-poetry__board { aspect-ratio: auto; height: 480px; }
+}
+@media (prefers-reduced-motion: reduce) {
+  .ik-fridge-magnets-poetry__word { transition: none; }
+}

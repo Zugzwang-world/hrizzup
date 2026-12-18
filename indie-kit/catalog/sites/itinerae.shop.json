@@ -1,14 +1,101 @@
 {
   "site": "itinerae.shop",
-  "url": "https://itinerae.shop/",
-  "title": "",
-  "fetched": [],
-  "summary": "Not read: the shared WebFetch budget (100 per hour) was exhausted before this site's fetch, which was rejected with HTTP 403 and not retried.",
-  "aesthetics": [],
+  "url": "https://itinerae.shop",
+  "title": "itinerae shop",
+  "fetched": [
+    "https://itinerae.shop/"
+  ],
+  "summary": "A shop and tutorial page selling layouts, itself a showcase. Pastel, dense, tabbed.",
+  "aesthetics": [
+    "pastel",
+    "kawaii",
+    "shop"
+  ],
   "palette": [],
-  "fonts": [],
-  "layout": "",
-  "elements": [],
-  "third_party": [],
-  "notable": ""
+  "fonts": [
+    "Georgia",
+    "Arial",
+    "Verdana",
+    "Silkscreen",
+    "Press Start 2P"
+  ],
+  "layout": "Gif strip header, five-tab in-page nav, status panel and stacked boxed sections.",
+  "elements": [
+    {
+      "pattern": "navbar-folder-tabs",
+      "category": "navigation",
+      "where": "https://itinerae.shop/",
+      "desc": "Five tab buttons with muffin icons jumping to anchors.",
+      "standout": true
+    },
+    {
+      "pattern": "falling-shapes",
+      "category": "decorations",
+      "where": "https://itinerae.shop/",
+      "desc": "Falling butterflies effect snippet.",
+      "standout": false
+    },
+    {
+      "pattern": "scanlines-crt-overlay",
+      "category": "backgrounds",
+      "where": "https://itinerae.shop/",
+      "desc": "Scanline background effect.",
+      "standout": false
+    },
+    {
+      "pattern": "new:layout-product-gallery",
+      "category": "content",
+      "where": "https://itinerae.shop/",
+      "desc": "Thumbnails with free/premium tags, blurb and view demo and get code buttons.",
+      "standout": true
+    },
+    {
+      "pattern": "progress-goal-bars",
+      "category": "widgets",
+      "where": "https://itinerae.shop/",
+      "desc": "Project status table of project, details, status.",
+      "standout": false
+    },
+    {
+      "pattern": "status-mood-widget",
+      "category": "social",
+      "where": "https://itinerae.shop/",
+      "desc": "Open/closed lines for site, shop and commissions with follower count.",
+      "standout": false
+    },
+    {
+      "pattern": "changelog-update-log",
+      "category": "content",
+      "where": "https://itinerae.shop/",
+      "desc": "Dated entries with pink cat icons.",
+      "standout": false
+    },
+    {
+      "pattern": "mailbox-leave-letter",
+      "category": "social",
+      "where": "https://itinerae.shop/",
+      "desc": "Contact form with name, email, url and message.",
+      "standout": false
+    },
+    {
+      "pattern": "button-wall-88x31",
+      "category": "social",
+      "where": "https://itinerae.shop/",
+      "desc": "Walls of 88x31 and 32x32 buttons.",
+      "standout": false
+    },
+    {
+      "pattern": "poll-vote-widget",
+      "category": "social",
+      "where": "https://itinerae.shop/",
+      "desc": "Poll at the bottom.",
+      "standout": false
+    }
+  ],
+  "third_party": [
+    "widget.st",
+    "Ko-fi",
+    "Last.fm widget"
+  ],
+  "notable": "Selling layouts with live demos beside tutorial boxes."
 }

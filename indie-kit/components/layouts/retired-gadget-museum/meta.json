@@ -1,0 +1,33 @@
+{
+  "id": "layouts/retired-gadget-museum",
+  "name": "Retired gadget museum",
+  "category": "layouts",
+  "pattern": "museum-exhibit-page",
+  "summary": "A centred column of retired-device exhibits, each with a drawn picture, maker line with a flag, italic dates, a description and a still-have-it status.",
+  "tags": ["museum", "collection", "gadgets", "exhibit", "devices", "column"],
+  "aesthetics": ["web1", "handmade", "os-retro"],
+  "provenance": "observed",
+  "sources": [
+    {
+      "site": "tabf5.com",
+      "url": "https://tabf5.com/museum",
+      "note": "A centred column of device entries, each with a heading, a large image, a maker line with a flag emoji, an italic date and condition line, a description, and a note on whether the owner still has it."
+    }
+  ],
+  "tokens": {
+    "--ik-font": "body font",
+    "--ik-mono": "title and status font",
+    "--ik-case": "page plastic colour",
+    "--ik-case-dark": "edges and shadows",
+    "--ik-ink": "text colour",
+    "--ik-label": "entry heading colour",
+    "--ik-yes": "still-have-it colour",
+    "--ik-no": "gone colour",
+    "--ik-card": "exhibit card colour"
+  },
+  "slots": ["museum title", "intro", "per entry: name, picture, maker and flag, dates, description, status"],
+  "js": true,
+  "motion": "none",
+  "a11y": "Each picture is a role=img with a text description; the filter checkbox is labelled; nothing animates.",
+  "seen_on": []
+}

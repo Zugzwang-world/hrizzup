@@ -1,0 +1,28 @@
+{
+  "id": "navigation/channel-dial-switcher",
+  "name": "Channel dial switcher",
+  "category": "navigation",
+  "pattern": "channel-dial-switcher",
+  "summary": "A woodgrain 1970s television whose big rotary dial changes the section on screen, with a burst of static between channels.",
+  "tags": ["dial", "knob", "tv", "channel", "rotary", "tabs", "retro"],
+  "aesthetics": ["os-retro", "handmade", "maximalist"],
+  "provenance": "common-pattern",
+  "sources": [],
+  "tokens": {
+    "--ik-wood": "cabinet wood",
+    "--ik-wood-dark": "wood outline",
+    "--ik-wood-light": "wood highlight",
+    "--ik-glass": "screen glass",
+    "--ik-glow": "screen text colour",
+    "--ik-knob": "knob light colour",
+    "--ik-knob-dark": "knob shade",
+    "--ik-chrome": "chrome trim",
+    "--ik-font": "body font",
+    "--ik-turn-time": "dial turn and static time"
+  },
+  "slots": ["channels (article with data-ik-channel and data-ik-name)", "brand plate", "hint line"],
+  "js": true,
+  "motion": "css",
+  "a11y": "The knob is a focusable slider with aria-valuetext; arrows, Home, End and number keys change channel; numbered buttons also work for pointer users; the screen is a polite live region; reduced motion removes the turn and the static.",
+  "seen_on": []
+}

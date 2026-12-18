@@ -1,0 +1,27 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Flip-square mosaic - indie-kit</title>
+<link rel="stylesheet" href="style.css">
+</head>
+<body class="ik-demo">
+<main class="ik-demo__stage">
+<!-- ik:start -->
+<section class="ik-flip-square-mosaic" data-ik-cols="12" aria-labelledby="ik-fsm-prompt">
+  <header class="ik-flip-square-mosaic__head">
+    <h1 class="ik-flip-square-mosaic__prompt" id="ik-fsm-prompt">Click a square!</h1>
+    <p class="ik-flip-square-mosaic__count" role="status">0 of 96 squares turned over</p>
+  </header>
+  <div class="ik-flip-square-mosaic__board" role="group" aria-label="Mosaic of 96 squares"></div>
+  <footer class="ik-flip-square-mosaic__foot">
+    <p class="ik-flip-square-mosaic__note">every click turns a square and its four neighbours. there is a picture underneath.</p>
+    <button type="button" class="ik-flip-square-mosaic__reset">Turn them all back</button>
+  </footer>
+</section>
+<!-- ik:end -->
+</main>
+<script src="script.js"></script>
+</body>
+</html>

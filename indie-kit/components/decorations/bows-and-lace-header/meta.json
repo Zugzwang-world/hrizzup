@@ -1,0 +1,28 @@
+{
+  "id": "decorations/bows-and-lace-header",
+  "name": "Bows and lace header",
+  "category": "decorations",
+  "pattern": "bows-and-lace-header",
+  "summary": "A stationery-style page header with eyelet lace, a woven ribbon, a big centre bow and two small side bows.",
+  "tags": ["bow", "lace", "ribbon", "header", "trim", "stationery"],
+  "aesthetics": ["kawaii", "cottagecore", "stationery", "handmade"],
+  "provenance": "common-pattern",
+  "sources": [],
+  "tokens": {
+    "--ik-paper": "header background",
+    "--ik-ink": "text colour",
+    "--ik-ribbon": "ribbon and bow colour",
+    "--ik-ribbon-dark": "ribbon shadow edge",
+    "--ik-ribbon-light": "ribbon highlight",
+    "--ik-lace": "lace colour",
+    "--ik-lace-shadow": "lace outline",
+    "--ik-eyelet": "eyelet dots",
+    "--ik-font": "font stack",
+    "--ik-sway-time": "bow wobble period"
+  },
+  "slots": ["kicker line", "site title", "tagline"],
+  "js": false,
+  "motion": "css",
+  "a11y": "All trim is decorative and hidden from assistive tech; the title is a real heading; reduced motion stops the bow wobble.",
+  "seen_on": []
+}

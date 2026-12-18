@@ -1,0 +1,70 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Retro browser window - indie-kit</title>
+<link rel="stylesheet" href="style.css">
+</head>
+<body class="ik-demo">
+<main class="ik-demo__stage">
+<!-- ik:start -->
+<div class="ik-browser-window-retro" data-ik-load="700">
+  <div class="ik-browser-window-retro__titlebar">
+    <span class="ik-browser-window-retro__title">Starfish Navigator</span>
+    <span class="ik-browser-window-retro__ctrl" aria-hidden="true"><i>_</i><i>&#9633;</i><i>x</i></span>
+  </div>
+  <div class="ik-browser-window-retro__menu" aria-hidden="true"><span>File</span><span>Edit</span><span>View</span><span>Go</span><span>Bookmarks</span><span>Help</span></div>
+  <div class="ik-browser-window-retro__tools">
+    <button type="button" class="ik-browser-window-retro__tool" data-ik-cmd="back" disabled><span class="ik-browser-window-retro__glyph">&#9664;</span>Back</button>
+    <button type="button" class="ik-browser-window-retro__tool" data-ik-cmd="forward" disabled><span class="ik-browser-window-retro__glyph">&#9654;</span>Forward</button>
+    <button type="button" class="ik-browser-window-retro__tool" data-ik-cmd="stop" disabled><span class="ik-browser-window-retro__glyph ik-browser-window-retro__glyph--stop">&#9632;</span>Stop</button>
+    <button type="button" class="ik-browser-window-retro__tool" data-ik-cmd="reload"><span class="ik-browser-window-retro__glyph">&#8635;</span>Reload</button>
+    <button type="button" class="ik-browser-window-retro__tool" data-ik-cmd="home"><span class="ik-browser-window-retro__glyph">&#8962;</span>Home</button>
+    <span class="ik-browser-window-retro__throbber" aria-hidden="true"><span class="ik-browser-window-retro__orb"></span></span>
+  </div>
+  <form class="ik-browser-window-retro__location" action="#">
+    <label class="ik-browser-window-retro__label" for="ik-brw-url">Address:</label>
+    <input id="ik-brw-url" class="ik-browser-window-retro__url" type="text" value="starfish://pixel-pond/home.htm" spellcheck="false" autocomplete="off">
+    <button type="submit" class="ik-browser-window-retro__go">Go</button>
+  </form>
+  <div class="ik-browser-window-retro__view" aria-live="polite">
+    <article class="ik-browser-window-retro__page" data-ik-url="starfish://pixel-pond/home.htm" data-ik-title="Pixel Pond - Home">
+      <h1>~ Welcome to Pixel Pond ~</h1>
+      <p class="ik-browser-window-retro__marquee">best viewed in any browser at 800x600 &#9733; best viewed in any browser at 800x600 &#9733;</p>
+      <p>Hi, I'm Odalys and this is my little corner of the web. I keep frogs (two), a houseplant (one, thriving) and a list of every sandwich I have ever loved.</p>
+      <p>New this week: I finally fixed the guestbook, and the <a href="#" data-ik-go="starfish://pixel-pond/frogs.htm">frog page</a> has three new photos. Have a poke around, or read my <a href="#" data-ik-go="starfish://pixel-pond/links.htm">links</a>.</p>
+      <p class="ik-browser-window-retro__counter">You are visitor 00417</p>
+    </article>
+    <article class="ik-browser-window-retro__page" data-ik-url="starfish://pixel-pond/frogs.htm" data-ik-title="Pixel Pond - Frogs" hidden>
+      <h1>The Frogs</h1>
+      <div class="ik-browser-window-retro__frogs"><span class="ik-browser-window-retro__frog"></span><span class="ik-browser-window-retro__frog ik-browser-window-retro__frog--two"></span></div>
+      <p><b>Sir Reginald</b> is the big green one. Enjoys crickets, hates Mondays.</p>
+      <p><b>Noodle</b> is the small spotted one. Has never once done what I expected.</p>
+      <p><a href="#" data-ik-go="starfish://pixel-pond/home.htm">&laquo; back to the pond</a></p>
+    </article>
+    <article class="ik-browser-window-retro__page" data-ik-url="starfish://pixel-pond/links.htm" data-ik-title="Pixel Pond - Links" hidden>
+      <h1>Cool Links</h1>
+      <ul>
+        <li><a href="#" data-ik-go="starfish://pixel-pond/home.htm">Pixel Pond (you are here, sort of)</a></li>
+        <li><a href="#" data-ik-go="starfish://marmalade-parade/index.htm">Marmalade Parade fan shrine</a></li>
+        <li><a href="#" data-ik-go="starfish://tiny-orchards/index.htm">Tiny Orchards: a gardening diary</a></li>
+        <li><a href="#" data-ik-go="starfish://pixel-pond/frogs.htm">More frogs, because why not</a></li>
+      </ul>
+    </article>
+    <article class="ik-browser-window-retro__page ik-browser-window-retro__page--missing" data-ik-missing hidden>
+      <h1>404 - Page Not Found</h1>
+      <p>The page <b class="ik-browser-window-retro__missing-url"></b> has either moved, been deleted, or was eaten by Noodle.</p>
+      <p><a href="#" data-ik-go="starfish://pixel-pond/home.htm">Go back home</a></p>
+    </article>
+  </div>
+  <div class="ik-browser-window-retro__status">
+    <span class="ik-browser-window-retro__msg">Document: Done</span>
+    <span class="ik-browser-window-retro__bar" aria-hidden="true"><span class="ik-browser-window-retro__fill"></span></span>
+  </div>
+</div>
+<!-- ik:end -->
+</main>
+<script src="script.js"></script>
+</body>
+</html>

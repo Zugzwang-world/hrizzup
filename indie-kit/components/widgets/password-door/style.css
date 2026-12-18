@@ -1,0 +1,130 @@
+/* Demo backdrop: damp dungeon brickwork. */
+.ik-demo { margin: 0; }
+.ik-demo__stage {
+  min-height: 100vh;
+  display: grid;
+  place-items: center;
+  grid-template-columns: minmax(0, 1fr);
+  padding: 24px;
+  box-sizing: border-box;
+  background-color: #2b2a33;
+  background-image:
+    linear-gradient(rgba(0, 0, 0, 0.45) 2px, transparent 2px),
+    linear-gradient(90deg, rgba(0, 0, 0, 0.45) 2px, transparent 2px),
+    linear-gradient(90deg, rgba(255, 255, 255, 0.05) 0 50%, transparent 50%);
+  background-size: 100px 40px, 100px 40px, 100px 40px;
+}
+
+.ik-password-door {
+  --ik-stone: #55525e;
+  --ik-stone-dark: #35333d;
+  --ik-wood: #7a4b25;
+  --ik-wood-dark: #4a2b12;
+  --ik-iron: #2a2a2e;
+  --ik-glow: #ffcf6b;
+  --ik-parch: #eadcb4;
+  --ik-ink: #2c2216;
+  --ik-accent: #8a2a2a;
+  --ik-font: Georgia, serif;
+  --ik-ui-font: "Courier New", Courier, monospace;
+  --ik-swing: 1.1s;
+  width: min(100%, 860px);
+  box-sizing: border-box;
+  display: flex;
+  flex-wrap: wrap;
+  gap: 24px;
+  align-items: center;
+  justify-content: center;
+  font-family: var(--ik-font);
+}
+.ik-password-door *, .ik-password-door *::before, .ik-password-door *::after { box-sizing: border-box; }
+.ik-password-door__scene { flex: 0 1 320px; width: min(100%, 320px); perspective: 900px; }
+.ik-password-door__arch {
+  position: relative;
+  aspect-ratio: 3 / 4;
+  background: #120f16;
+  border: 14px solid var(--ik-stone);
+  border-bottom: 0;
+  border-radius: 999px 999px 0 0;
+  box-shadow: inset 0 0 0 4px var(--ik-stone-dark), 0 0 0 4px var(--ik-stone-dark);
+  overflow: hidden;
+}
+.ik-password-door__room {
+  position: absolute;
+  inset: 0;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  justify-content: center;
+  padding: 24% 12% 8%;
+  text-align: center;
+  color: #fff3d2;
+  background: radial-gradient(circle at 50% 70%, #a5601f, #3d2008 70%);
+}
+.ik-password-door__secret-title { position: relative; z-index: 1; margin: 0 0 6px; font: italic 700 22px var(--ik-font); color: var(--ik-glow); }
+.ik-password-door__secret { position: relative; z-index: 1; margin: 0; font-size: 14px; line-height: 1.45; }
+.ik-password-door__glow { position: absolute; left: 50%; bottom: 0; width: 120%; height: 40%; margin-left: -60%; background: radial-gradient(ellipse at 50% 100%, rgba(255, 207, 107, 0.5), transparent 70%); }
+.ik-password-door__leaf {
+  z-index: 2;
+  position: absolute;
+  inset: 0;
+  display: flex;
+  background: var(--ik-wood);
+  border-radius: 999px 999px 0 0;
+  transform-origin: 0 50%;
+  transition: transform var(--ik-swing) cubic-bezier(0.5, 0, 0.3, 1);
+  box-shadow: inset -6px 0 0 var(--ik-wood-dark), inset 0 8px 0 rgba(255, 255, 255, 0.07);
+  overflow: hidden;
+}
+.ik-password-door__plank { flex: 1; border-right: 3px solid var(--ik-wood-dark); background: repeating-linear-gradient(0deg, rgba(0, 0, 0, 0.13) 0 2px, transparent 2px 14px); }
+.ik-password-door__plank:last-of-type { border-right: 0; }
+.ik-password-door__leaf::before,
+.ik-password-door__leaf::after { content: ""; position: absolute; left: 0; right: 0; height: 10px; background: var(--ik-iron); box-shadow: 0 3px 0 rgba(0, 0, 0, 0.4); }
+.ik-password-door__leaf::before { top: 34%; }
+.ik-password-door__leaf::after { bottom: 18%; }
+.ik-password-door__ring { position: absolute; right: 14%; top: 56%; width: 30px; height: 30px; border: 5px solid #9d9aa5; border-radius: 50%; }
+.ik-password-door__eye { position: absolute; left: 50%; top: 18%; width: 46px; height: 26px; margin-left: -23px; background: #f4efd0; border: 3px solid var(--ik-iron); border-radius: 50% 50% 50% 50% / 100% 100% 0 0; }
+.ik-password-door__eye::after { content: ""; position: absolute; left: 50%; bottom: 0; width: 12px; height: 12px; margin-left: -6px; background: var(--ik-accent); border-radius: 50%; }
+.ik-password-door__step { height: 14px; margin: 0; background: var(--ik-stone); border: 3px solid var(--ik-stone-dark); }
+.ik-password-door--open .ik-password-door__leaf { transform: rotateY(-108deg); }
+.ik-password-door--shake .ik-password-door__arch { animation: ik-password-door-shake 0.4s; }
+.ik-password-door__panel {
+  flex: 1 1 280px;
+  min-width: 0;
+  padding: 20px;
+  color: var(--ik-ink);
+  background: var(--ik-parch);
+  border: 3px solid var(--ik-wood-dark);
+  box-shadow: inset 0 0 30px rgba(110, 70, 20, 0.35), 6px 6px 0 rgba(0, 0, 0, 0.5);
+}
+.ik-password-door__kicker { margin: 0; font: 700 13px var(--ik-ui-font); letter-spacing: 0.16em; text-transform: uppercase; color: var(--ik-accent); }
+.ik-password-door__riddle { margin: 6px 0 16px; font: italic clamp(19px, 4.8vw, 25px) / 1.35 var(--ik-font); }
+.ik-password-door__lab { display: block; margin-bottom: 4px; font: 700 12px var(--ik-ui-font); letter-spacing: 0.08em; text-transform: uppercase; }
+.ik-password-door__row { display: flex; gap: 6px; }
+.ik-password-door__input { flex: 1; min-width: 0; padding: 9px; font: 18px var(--ik-ui-font); color: var(--ik-ink); background: #fff9e6; border: 3px solid var(--ik-wood-dark); }
+.ik-password-door__knock,
+.ik-password-door__btn {
+  padding: 9px 14px;
+  font: 700 14px var(--ik-ui-font);
+  color: #fff3d2;
+  background: var(--ik-wood-dark);
+  border: 2px solid;
+  border-color: #a56d3f #25140a #25140a #a56d3f;
+  cursor: pointer;
+}
+.ik-password-door__btn { background: transparent; color: var(--ik-ink); border: 2px solid var(--ik-ink); padding: 6px 10px; }
+.ik-password-door__msg { min-height: 2.8em; margin: 12px 0 2px; font: 700 15px / 1.4 var(--ik-ui-font); }
+.ik-password-door__tries { margin: 0 0 10px; font: 13px var(--ik-ui-font); }
+.ik-password-door__buttons { display: flex; flex-wrap: wrap; gap: 8px; }
+.ik-password-door__note { margin: 12px 0 0; font: italic 12px / 1.4 var(--ik-font); color: #5a4a30; }
+.ik-password-door__knock:focus-visible,
+.ik-password-door__btn:focus-visible,
+.ik-password-door__input:focus-visible { outline: 3px solid #1e6fd6; outline-offset: 2px; }
+@keyframes ik-password-door-shake {
+  20%, 60% { transform: translateX(-7px); }
+  40%, 80% { transform: translateX(7px); }
+}
+@media (prefers-reduced-motion: reduce) {
+  .ik-password-door__leaf { transition: none; }
+  .ik-password-door--shake .ik-password-door__arch { animation: none; }
+}

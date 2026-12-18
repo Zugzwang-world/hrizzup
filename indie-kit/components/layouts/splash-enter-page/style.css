@@ -1,0 +1,118 @@
+.ik-demo { margin: 0; }
+.ik-demo__stage { min-height: 100vh; box-sizing: border-box; background: #000; }
+
+.ik-splash-enter-page {
+  --ik-font: "Times New Roman", Times, serif;
+  --ik-mono: "Courier New", Courier, monospace;
+  --ik-bg: #05031a;
+  --ik-star: #ffffff;
+  --ik-title-a: #fff6a8;
+  --ik-title-b: #ff3da6;
+  --ik-title-c: #3dd8ff;
+  --ik-text: #d8e4ff;
+  --ik-warn: #ffec3d;
+  --ik-btn: #c7c7cf;
+  --ik-door: #12104a;
+  --ik-open-time: 1.1s;
+  font-family: var(--ik-font);
+  color: var(--ik-text);
+  background-color: var(--ik-bg);
+  background-image:
+    radial-gradient(var(--ik-star) 1px, transparent 1.5px),
+    radial-gradient(#9fb8ff 1px, transparent 1.5px),
+    radial-gradient(#ff9fe0 1px, transparent 1.5px);
+  background-size: 53px 53px, 79px 79px, 131px 131px;
+  background-position: 0 0, 17px 31px, 60px 9px;
+  min-height: 100vh;
+  box-sizing: border-box;
+  position: relative;
+  overflow: hidden;
+  text-align: center;
+}
+.ik-splash-enter-page__splash { position: relative; min-height: 100vh; display: grid; place-items: center; padding: 8px 12px; box-sizing: border-box; }
+.ik-splash-enter-page__door {
+  position: absolute;
+  top: 0;
+  bottom: 0;
+  width: 50%;
+  z-index: 3;
+  background: repeating-linear-gradient(90deg, var(--ik-door) 0 18px, #1d1a6b 18px 20px);
+  transition: transform var(--ik-open-time) cubic-bezier(0.6, 0, 0.3, 1);
+  pointer-events: none;
+}
+.ik-splash-enter-page__door--l { left: 0; transform: translateX(-100%); border-right: 4px solid var(--ik-warn); }
+.ik-splash-enter-page__door--r { right: 0; transform: translateX(100%); border-left: 4px solid var(--ik-warn); }
+.ik-splash-enter-page.is-opening .ik-splash-enter-page__door { transform: translateX(0); }
+.ik-splash-enter-page__content { position: relative; z-index: 2; max-width: 620px; width: 100%; }
+.ik-splash-enter-page__tape {
+  margin: 0 0 8px;
+  padding: 2px 0;
+  font: bold 12px var(--ik-mono);
+  letter-spacing: 0.12em;
+  overflow: hidden;
+  white-space: nowrap;
+  color: #111;
+  background: var(--ik-warn);
+  border-top: 5px solid;
+  border-bottom: 5px solid;
+  border-image: repeating-linear-gradient(-45deg, var(--ik-warn) 0 8px, #111 8px 16px) 5;
+}
+.ik-splash-enter-page__hello { margin: 0; font: italic 18px var(--ik-font); color: var(--ik-title-c); letter-spacing: 0.2em; }
+.ik-splash-enter-page__title {
+  margin: 0;
+  font: bold clamp(44px, 12vw, 84px)/0.95 Impact, "Arial Narrow Bold", sans-serif;
+  letter-spacing: 0.05em;
+  color: transparent;
+  background: linear-gradient(var(--ik-title-a) 0 30%, var(--ik-title-b) 50%, var(--ik-title-c) 70% 100%);
+  -webkit-background-clip: text;
+  background-clip: text;
+  filter: drop-shadow(3px 3px 0 #000) drop-shadow(0 0 10px rgba(255, 61, 166, 0.6));
+}
+.ik-splash-enter-page__sub { margin: 6px 0 12px; font-size: 16px; color: var(--ik-title-a); }
+.ik-splash-enter-page__warn { display: inline-block; max-width: 480px; box-sizing: border-box; margin: 0 0 12px; padding: 6px 14px; text-align: left; font-size: 14px; line-height: 1.4; border: 2px dashed var(--ik-warn); }
+.ik-splash-enter-page__warn p { margin: 0 0 3px; }
+.ik-splash-enter-page__warn b { color: var(--ik-warn); }
+.ik-splash-enter-page__fine { font-size: 11px; color: #9fb0d8; }
+.ik-splash-enter-page__enter {
+  display: block;
+  margin: 0 auto 12px;
+  padding: 10px 44px;
+  font: bold 28px Impact, "Arial Narrow Bold", sans-serif;
+  letter-spacing: 0.2em;
+  color: #1a0a3a;
+  background: var(--ik-btn);
+  border: 4px solid;
+  border-color: #fff #4a4a58 #4a4a58 #fff;
+  box-shadow: 4px 4px 0 #000;
+  cursor: pointer;
+  animation: ik-splash-enter-page-pulse 1.8s steps(1) infinite;
+}
+.ik-splash-enter-page__enter:hover { background: #fff; }
+.ik-splash-enter-page__enter:active { border-color: #4a4a58 #fff #fff #4a4a58; transform: translate(2px, 2px); box-shadow: 2px 2px 0 #000; }
+.ik-splash-enter-page__enter:focus-visible, .ik-splash-enter-page__back:focus-visible, .ik-splash-enter-page__menu a:focus-visible { outline: 3px solid var(--ik-title-c); outline-offset: 3px; }
+.ik-splash-enter-page__best { margin: 0 0 8px; font-size: 13px; line-height: 1.4; }
+.ik-splash-enter-page__best b { color: var(--ik-title-b); }
+.ik-splash-enter-page__counter { margin: 0; font: 13px var(--ik-mono); }
+.ik-splash-enter-page__counter span { padding: 2px 6px; background: #000; border: 2px inset #6a6a7a; color: #4cff4c; letter-spacing: 0.1em; }
+.ik-splash-enter-page__inside { position: relative; z-index: 1; min-height: 100vh; box-sizing: border-box; padding: 40px 14px 20px; display: flex; flex-direction: column; align-items: center; justify-content: center; gap: 14px; }
+.ik-splash-enter-page__inside[hidden] { display: none; }
+.ik-splash-enter-page__welcome { margin: 0; font: bold clamp(26px, 6vw, 44px) Impact, "Arial Narrow Bold", sans-serif; color: var(--ik-title-a); letter-spacing: 0.05em; text-shadow: 3px 3px 0 var(--ik-title-b); }
+.ik-splash-enter-page__menu { display: flex; flex-wrap: wrap; justify-content: center; gap: 8px; }
+.ik-splash-enter-page__menu a { padding: 6px 16px; font: bold 16px var(--ik-font); color: #1a0a3a; text-decoration: none; background: var(--ik-btn); border: 3px solid; border-color: #fff #4a4a58 #4a4a58 #fff; }
+.ik-splash-enter-page__menu a[aria-current="page"] { background: var(--ik-title-a); }
+.ik-splash-enter-page__menu a:hover { background: #fff; }
+.ik-splash-enter-page__note { margin: 0; font-size: 13px; }
+.ik-splash-enter-page__back { font: inherit; color: var(--ik-title-c); background: none; border: 0; text-decoration: underline; cursor: pointer; padding: 0 4px; }
+.ik-splash-enter-page__inside.is-arriving { animation: ik-splash-enter-page-in 0.8s ease both; }
+@keyframes ik-splash-enter-page-pulse {
+  0%, 100% { color: #1a0a3a; }
+  50% { color: #b3125c; }
+}
+@keyframes ik-splash-enter-page-in {
+  from { opacity: 0; transform: scale(0.92); }
+  to { opacity: 1; transform: none; }
+}
+@media (prefers-reduced-motion: reduce) {
+  .ik-splash-enter-page__door { transition: none; }
+  .ik-splash-enter-page__enter, .ik-splash-enter-page__inside.is-arriving { animation: none; }
+}

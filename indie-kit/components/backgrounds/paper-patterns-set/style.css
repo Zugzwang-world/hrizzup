@@ -1,0 +1,149 @@
+/* Demo backdrop: three sheets laid side by side on a desk. */
+.ik-demo { margin: 0; }
+.ik-demo__stage {
+  min-height: 100vh;
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(min(100%, 240px), 1fr));
+  background: #3b2d24;
+  gap: 0;
+}
+
+/* Component */
+.ik-paper-patterns-set {
+  --ik-font: "Courier New", Courier, monospace;
+  --ik-hand: "Comic Sans MS", "Comic Neue", "Chalkboard SE", cursive;
+  --ik-paper: #f3f7ea;
+  --ik-ink: #22313a;
+  --ik-line: #c6ddcb;
+  --ik-line-strong: #8cbb9e;
+  --ik-accent: #d1453b;
+  --ik-card-bg: #fffef6;
+  --ik-cell: 16px;
+  position: relative;
+  box-sizing: border-box;
+  min-height: 380px;
+  padding: clamp(18px, 5vw, 36px);
+  display: grid;
+  place-items: center;
+  overflow: hidden;
+  color: var(--ik-ink);
+  font-family: var(--ik-font);
+  background-color: var(--ik-paper);
+}
+.ik-paper-patterns-set__tab {
+  position: absolute;
+  top: 0; left: 50%;
+  transform: translateX(-50%);
+  padding: 2px 14px 3px;
+  font-size: 12px;
+  letter-spacing: 0.14em;
+  text-transform: uppercase;
+  background: var(--ik-ink);
+  color: var(--ik-paper);
+}
+.ik-paper-patterns-set__card {
+  box-sizing: border-box;
+  width: min(100%, 250px);
+  padding: 16px 18px;
+  background: var(--ik-card-bg);
+  color: var(--ik-ink);
+  font-size: 14px;
+  line-height: 1.45;
+}
+.ik-paper-patterns-set__card p { margin: 0 0 8px; }
+.ik-paper-patterns-set__title { margin: 0 0 8px; font-size: 18px; line-height: 1.2; }
+.ik-paper-patterns-set__plot { display: block; width: 100%; height: auto; margin: 6px 0; }
+.ik-paper-patterns-set__note { font-size: 12px; opacity: 0.85; }
+.ik-paper-patterns-set__list { margin: 0 0 8px; padding-left: 18px; }
+
+/* Graph paper: fine grid every cell, a heavier line every five. */
+.ik-paper-patterns-set--graph {
+  background-image:
+    linear-gradient(var(--ik-line-strong) 1px, transparent 1px),
+    linear-gradient(90deg, var(--ik-line-strong) 1px, transparent 1px),
+    linear-gradient(var(--ik-line) 1px, transparent 1px),
+    linear-gradient(90deg, var(--ik-line) 1px, transparent 1px);
+  background-size:
+    calc(var(--ik-cell) * 5) calc(var(--ik-cell) * 5),
+    calc(var(--ik-cell) * 5) calc(var(--ik-cell) * 5),
+    var(--ik-cell) var(--ik-cell),
+    var(--ik-cell) var(--ik-cell);
+}
+.ik-paper-patterns-set--graph .ik-paper-patterns-set__card {
+  border: 1px solid var(--ik-line-strong);
+  box-shadow: 3px 3px 0 var(--ik-line-strong);
+  transform: rotate(-1.2deg);
+}
+
+/* Lined paper: ruled blue lines, a red margin, three punched holes. */
+.ik-paper-patterns-set--lined {
+  --ik-paper: #fbf6e4;
+  --ik-line: #9cb9d8;
+  --ik-ink: #2c3550;
+  --ik-card-bg: #fff3a6;
+  --ik-hole: #3b2d24;
+  --ik-cell: 28px;
+  font-family: var(--ik-hand);
+  background-image:
+    linear-gradient(90deg, transparent 58px, var(--ik-accent) 58px, var(--ik-accent) 60px, transparent 60px),
+    linear-gradient(transparent calc(var(--ik-cell) - 1px), var(--ik-line) calc(var(--ik-cell) - 1px));
+  background-size: 100% 100%, 100% var(--ik-cell);
+  background-position: 0 0, 0 12px;
+}
+.ik-paper-patterns-set--lined::before {
+  content: "";
+  position: absolute;
+  top: 0; bottom: 0; left: 12px;
+  width: 24px;
+  background:
+    radial-gradient(circle at 50% 16%, var(--ik-hole) 0 9px, transparent 10px),
+    radial-gradient(circle at 50% 50%, var(--ik-hole) 0 9px, transparent 10px),
+    radial-gradient(circle at 50% 84%, var(--ik-hole) 0 9px, transparent 10px);
+}
+.ik-paper-patterns-set--lined .ik-paper-patterns-set__tab { background: var(--ik-accent); color: #fff; }
+.ik-paper-patterns-set--lined .ik-paper-patterns-set__card {
+  margin-left: 40px;
+  box-shadow: 2px 3px 0 rgba(0, 0, 0, 0.18);
+  transform: rotate(1.5deg);
+}
+
+/* Blueprint: white lines on cyanotype blue, a title block for a card. */
+.ik-paper-patterns-set--blueprint {
+  --ik-paper: #123a8c;
+  --ik-ink: #eaf3ff;
+  --ik-line: rgba(234, 243, 255, 0.16);
+  --ik-line-strong: rgba(234, 243, 255, 0.38);
+  --ik-card-bg: rgba(10, 36, 100, 0.92);
+  --ik-cell: 20px;
+  background-image:
+    linear-gradient(var(--ik-line-strong) 1px, transparent 1px),
+    linear-gradient(90deg, var(--ik-line-strong) 1px, transparent 1px),
+    linear-gradient(var(--ik-line) 1px, transparent 1px),
+    linear-gradient(90deg, var(--ik-line) 1px, transparent 1px),
+    radial-gradient(ellipse at center, rgba(70, 120, 220, 0.5), transparent 75%);
+  background-size:
+    calc(var(--ik-cell) * 5) calc(var(--ik-cell) * 5),
+    calc(var(--ik-cell) * 5) calc(var(--ik-cell) * 5),
+    var(--ik-cell) var(--ik-cell),
+    var(--ik-cell) var(--ik-cell),
+    100% 100%;
+}
+.ik-paper-patterns-set--blueprint .ik-paper-patterns-set__card {
+  border: 2px solid var(--ik-ink);
+  outline: 1px solid var(--ik-line-strong);
+  outline-offset: 4px;
+  text-transform: uppercase;
+  letter-spacing: 0.06em;
+}
+.ik-paper-patterns-set--blueprint .ik-paper-patterns-set__title { font-size: 16px; }
+.ik-paper-patterns-set__block {
+  display: grid;
+  grid-template-columns: repeat(3, 1fr);
+  margin: 8px 0 0;
+  border: 1px solid var(--ik-ink);
+  font-size: 11px;
+}
+.ik-paper-patterns-set__block div { padding: 3px 6px; border-left: 1px solid var(--ik-ink); }
+.ik-paper-patterns-set__block div:first-child { border-left: 0; }
+.ik-paper-patterns-set__block dt { opacity: 0.8; font-size: 10px; }
+.ik-paper-patterns-set__block dd { margin: 0; }

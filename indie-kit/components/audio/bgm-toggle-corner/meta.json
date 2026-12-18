@@ -1,0 +1,28 @@
+{
+  "id": "audio/bgm-toggle-corner",
+  "name": "Corner music toggle",
+  "category": "audio",
+  "pattern": "bgm-toggle-corner",
+  "summary": "A pixel speaker button pinned to a page corner that starts and mutes looping background music, never autoplaying, with a hover volume slider.",
+  "tags": ["background-music", "speaker", "toggle", "corner", "mute", "volume"],
+  "aesthetics": ["pixel", "cottagecore", "handmade"],
+  "provenance": "common-pattern",
+  "sources": [],
+  "tokens": {
+    "--ik-font": "tooltip type",
+    "--ik-button-bg": "button face",
+    "--ik-button-light": "button highlight edge",
+    "--ik-button-dark": "button shadow edge",
+    "--ik-icon": "speaker icon colour",
+    "--ik-tip-bg": "tooltip background",
+    "--ik-tip-text": "tooltip text colour",
+    "--ik-inset": "distance from the corner",
+    "--ik-size": "button size",
+    "--ik-pulse": "invitation pulse length"
+  },
+  "slots": ["tooltip texts", "corner (data-ik-corner left or right)", "starting volume (data-ik-volume)"],
+  "js": true,
+  "motion": "css",
+  "a11y": "One real button with aria-pressed and a described tooltip; the slider is a labelled range that opens on hover or focus; the pulse and wave animation stop under reduced motion.",
+  "seen_on": []
+}

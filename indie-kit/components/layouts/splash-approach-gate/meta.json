@@ -1,0 +1,34 @@
+{
+  "id": "layouts/splash-approach-gate",
+  "name": "Splash: approach gate",
+  "category": "layouts",
+  "pattern": "splash-enter-page",
+  "summary": "A quiet guide page with viewing notes and one entry prompt worded as walking up to a house; the painted scene zooms in as you go.",
+  "tags": ["splash", "entrance", "guide", "prompt", "illustration", "gate"],
+  "aesthetics": ["cottagecore", "dreamcore", "handmade"],
+  "provenance": "observed",
+  "sources": [
+    { "site": "blamensir.neocities.org", "url": "https://blamensir.neocities.org/", "note": "A guide page with viewing instructions, an audio warning and one entry prompt phrased as approaching a building." }
+  ],
+  "tokens": {
+    "--ik-paper": "page background",
+    "--ik-ink": "text and line colour",
+    "--ik-accent": "button and link colour",
+    "--ik-sky": "scene sky",
+    "--ik-moon": "moon colour",
+    "--ik-far": "far hills",
+    "--ik-wall": "house wall",
+    "--ik-roof": "house roof",
+    "--ik-door": "door colour",
+    "--ik-glow": "window light",
+    "--ik-near": "foreground grass",
+    "--ik-path": "footpath",
+    "--ik-font": "font",
+    "--ik-walk-time": "zoom duration"
+  },
+  "slots": ["site title", "viewing notes", "button wording", "scene artwork"],
+  "js": true,
+  "motion": "css",
+  "a11y": "Instructions are an ordered list; the scene is decorative; the button is disabled once pressed and focus moves to the new link; sound plays only after the click and zoom is instant with reduced motion.",
+  "seen_on": []
+}

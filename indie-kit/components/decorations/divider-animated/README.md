@@ -5,7 +5,7 @@ Five moving horizontal rules - rainbow, barber pole, scanner, chasing bulbs and 
 The animated line that sat between sections on 90s pages, rebuilt in pure CSS. Each is one `<hr>`; pick a style with a modifier class. The base class is the rainbow.
 
 ## Seen on
-Common indie-web pattern.
+Common indie-web pattern; no single source.
 
 Our survey of popular Neocities sites saw versions of it on:
 

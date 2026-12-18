@@ -1,0 +1,30 @@
+{
+  "id": "widgets/traffic-light-settings-icons",
+  "name": "Traffic-light settings icons",
+  "category": "widgets",
+  "pattern": "site-settings-panel",
+  "summary": "Three little hardware icons in the header: a traffic light for colour, a radio for sound and a monitor for the plain classic version.",
+  "tags": ["settings", "icons", "colour", "sound", "classic", "header"],
+  "aesthetics": ["90s", "web1", "handmade"],
+  "provenance": "observed",
+  "sources": [
+    { "site": "melonking.net", "url": "https://melonking.net/melon.html", "note": "Icon toggles in the page: a traffic light for colour, a radio for sound and a monitor to switch to a Classic version." }
+  ],
+  "tokens": {
+    "--ik-page": "page background",
+    "--ik-ink": "text and outline colour",
+    "--ik-accent": "heading and lid colour",
+    "--ik-accent-2": "brand colour",
+    "--ik-plate": "toolbar colour",
+    "--ik-plate-dark": "toolbar shadow edge",
+    "--ik-glass": "monitor screen colour",
+    "--ik-font": "fancy body font",
+    "--ik-classic-font": "classic version font",
+    "--ik-press-time": "fade when colour switches"
+  },
+  "slots": ["site name", "page content", "status line"],
+  "js": true,
+  "motion": "js",
+  "a11y": "Icons are real buttons with aria-pressed and a label that says the current state in words; the status line is polite live text; sound starts only on click and the dial spin stops under reduced motion.",
+  "seen_on": []
+}

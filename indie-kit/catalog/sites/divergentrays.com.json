@@ -1,1 +1,63 @@
-{"site":"divergentrays.com","url":"https://divergentrays.com","title":"","fetched":[],"summary":"Not read: the shared WebFetch budget was exhausted (HTTP 403) before this site could be fetched.","aesthetics":[],"palette":[],"fonts":[],"layout":"","elements":[],"third_party":[],"notable":""}
+{
+  "site": "divergentrays.com",
+  "url": "https://divergentrays.com",
+  "title": "Divergent Rays",
+  "fetched": [
+    "https://divergentrays.com/"
+  ],
+  "summary": "A tiny nostalgic page with a neon palm-tree welcome banner and an animated X-ray tube. Warm 90s Miami feel.",
+  "aesthetics": [
+    "retro",
+    "miami",
+    "90s"
+  ],
+  "palette": [
+    "#800080",
+    "#008080"
+  ],
+  "fonts": [
+    "Miami Vice-style display font"
+  ],
+  "layout": "Single centred column with title, banner, prose, animated figure, retrospective and contact line.",
+  "elements": [
+    {
+      "pattern": "neon-glow-sign",
+      "category": "text-effects",
+      "where": "https://divergentrays.com/",
+      "desc": "Welcome banner of a palm tree in an oval with flashing neon lettering in blue, green, red and warm white.",
+      "standout": true
+    },
+    {
+      "pattern": "gradient-shift",
+      "category": "backgrounds",
+      "where": "https://divergentrays.com/",
+      "desc": "Banner backdrop runs purple to teal.",
+      "standout": false
+    },
+    {
+      "pattern": "sprite-animation-viewer",
+      "category": "media",
+      "where": "https://divergentrays.com/",
+      "desc": "Animated diagram of an X-ray tube beam diverging.",
+      "standout": false
+    },
+    {
+      "pattern": "fairy-lights-string",
+      "category": "decorations",
+      "where": "https://divergentrays.com/",
+      "desc": "Lights wrapped around palm trunk and fronds.",
+      "standout": false
+    },
+    {
+      "pattern": "browser-window-retro",
+      "category": "windows",
+      "where": "https://divergentrays.com/",
+      "desc": "Archived 1990s screenshot of the old site shown as a retrospective.",
+      "standout": false
+    }
+  ],
+  "third_party": [
+    "Wayback Machine"
+  ],
+  "notable": "The neon palm-tree sign with lights."
+}

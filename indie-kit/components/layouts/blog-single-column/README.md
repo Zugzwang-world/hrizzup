@@ -5,7 +5,7 @@ A narrow reading column with a featured post, a dated post list that filters by 
 The calm blog layout: one column about 38rem wide, centred, with generous type. A featured post opens the page, and below it an index of dates and titles. The column is already one column, so it only tightens its padding on phones (and drops the date above the title at 360px and below).
 
 ## Seen on
-Common indie-web pattern.
+Common indie-web pattern; no single source.
 
 ## Anatomy
 - `.ik-blog-single-column` - root with `data-ik-theme="day|night"` and the tokens

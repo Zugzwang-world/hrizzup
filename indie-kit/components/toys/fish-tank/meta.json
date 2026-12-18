@@ -1,0 +1,28 @@
+{
+  "id": "toys/fish-tank",
+  "name": "Fish tank",
+  "category": "toys",
+  "pattern": "fish-tank",
+  "summary": "A canvas aquarium where fish swim, chase the food you drop, and bubbles rise; add fish, dim the lights or reset.",
+  "tags": ["fish", "aquarium", "pet", "canvas", "feed", "game"],
+  "aesthetics": ["90s", "handmade", "nature"],
+  "provenance": "common-pattern",
+  "sources": [],
+  "tokens": {
+    "--ik-font": "font of text",
+    "--ik-wood": "frame wood colour",
+    "--ik-wood-dark": "frame edge colour",
+    "--ik-water-top": "water colour at the surface",
+    "--ik-water-bottom": "water colour at the bottom",
+    "--ik-sand": "sand colour",
+    "--ik-ink": "text colour",
+    "--ik-button": "button face",
+    "--ik-button-dark": "button shadow edge",
+    "--ik-light": "lamp strength"
+  },
+  "slots": ["tank title", "fish names and colours (SPECIES in script.js)", "starting fish count (data-ik-fish)"],
+  "js": true,
+  "motion": "js",
+  "a11y": "Buttons are real and focusable, with a keyboard alternative to clicking the water; status is a live region; reduced motion slows fish and stops bubbles.",
+  "seen_on": []
+}

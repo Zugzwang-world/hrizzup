@@ -1,0 +1,76 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Microblog mood log - indie-kit</title>
+<link rel="stylesheet" href="style.css">
+</head>
+<body class="ik-demo">
+<main class="ik-demo__stage">
+<!-- ik:start -->
+<section class="ik-microblog-mood-log" aria-labelledby="ik-mm-title" data-ik-max="30">
+  <header class="ik-microblog-mood-log__head">
+    <h2 id="ik-mm-title" class="ik-microblog-mood-log__title">tiny log of a tiny life</h2>
+    <p class="ik-microblog-mood-log__sub">short posts, one feeling each. newest on top.</p>
+  </header>
+  <form class="ik-microblog-mood-log__form" autocomplete="off">
+    <fieldset class="ik-microblog-mood-log__faces">
+      <legend>pick a face</legend>
+      <label><input type="radio" name="face" value="&#9749;" checked><span>&#9749;</span></label>
+      <label><input type="radio" name="face" value="&#127783;"><span>&#127783;</span></label>
+      <label><input type="radio" name="face" value="&#127800;"><span>&#127800;</span></label>
+      <label><input type="radio" name="face" value="&#128049;"><span>&#128049;</span></label>
+      <label><input type="radio" name="face" value="&#127925;"><span>&#127925;</span></label>
+      <label><input type="radio" name="face" value="&#127836;"><span>&#127836;</span></label>
+      <label><input type="radio" name="face" value="&#127769;"><span>&#127769;</span></label>
+    </fieldset>
+    <label class="ik-microblog-mood-log__field">what happened
+      <textarea name="post" rows="2" maxlength="140" required placeholder="max 140 letters, like a postcard"></textarea>
+    </label>
+    <div class="ik-microblog-mood-log__pair">
+      <label class="ik-microblog-mood-log__field">mood
+        <select name="mood"><option>cosy</option><option>drowsy</option><option>buzzing</option><option>wistful</option><option>smug</option><option>soggy</option></select>
+      </label>
+      <label class="ik-microblog-mood-log__field">doing
+        <input name="doing" maxlength="30" placeholder="eating toast">
+      </label>
+    </div>
+    <div class="ik-microblog-mood-log__actions">
+      <button type="submit" class="ik-microblog-mood-log__btn">post it</button>
+      <button type="button" class="ik-microblog-mood-log__btn ik-microblog-mood-log__btn--ghost" data-ik-reset>reset diary</button>
+      <span class="ik-microblog-mood-log__count" aria-hidden="true">140</span>
+    </div>
+  </form>
+  <ol class="ik-microblog-mood-log__list" aria-live="polite">
+    <li class="ik-microblog-mood-log__entry" data-ik-seed>
+      <span class="ik-microblog-mood-log__face" aria-hidden="true">&#127836;</span>
+      <div class="ik-microblog-mood-log__body">
+        <time class="ik-microblog-mood-log__date" datetime="2026-12-16">16-12-2026</time>
+        <p class="ik-microblog-mood-log__post">Made noodles at 3pm and called it lunch AND dinner.</p>
+        <p class="ik-microblog-mood-log__status">mood: smug &middot; doing: slurping</p>
+      </div>
+    </li>
+    <li class="ik-microblog-mood-log__entry" data-ik-seed>
+      <span class="ik-microblog-mood-log__face" aria-hidden="true">&#127783;</span>
+      <div class="ik-microblog-mood-log__body">
+        <time class="ik-microblog-mood-log__date" datetime="2026-12-12">12-12-2026</time>
+        <p class="ik-microblog-mood-log__post">Rain all day. The cat has decided the window is television.</p>
+        <p class="ik-microblog-mood-log__status">mood: drowsy &middot; doing: watching the cat watch</p>
+      </div>
+    </li>
+    <li class="ik-microblog-mood-log__entry" data-ik-seed>
+      <span class="ik-microblog-mood-log__face" aria-hidden="true">&#127800;</span>
+      <div class="ik-microblog-mood-log__body">
+        <time class="ik-microblog-mood-log__date" datetime="2026-12-03">03-12-2026</time>
+        <p class="ik-microblog-mood-log__post">The windowsill plant flowered. I told it I was proud. It said nothing, rudely.</p>
+        <p class="ik-microblog-mood-log__status">mood: buzzing &middot; doing: gardening, technically</p>
+      </div>
+    </li>
+  </ol>
+</section>
+<!-- ik:end -->
+</main>
+<script src="script.js"></script>
+</body>
+</html>

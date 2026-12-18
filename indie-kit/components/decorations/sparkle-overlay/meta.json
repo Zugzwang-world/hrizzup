@@ -1,0 +1,22 @@
+{
+  "id": "decorations/sparkle-overlay",
+  "name": "Sparkle overlay",
+  "category": "decorations",
+  "pattern": "sparkle-overlay",
+  "summary": "Wrap any element in twinkling four-point stars that wink out and reappear in new places, always or on hover.",
+  "tags": ["sparkle", "glitter", "twinkle", "stars", "overlay", "shine"],
+  "aesthetics": ["kawaii", "y2k", "dreamcore", "cottagecore"],
+  "provenance": "common-pattern",
+  "sources": [],
+  "tokens": {
+    "--ik-colors": "documented default star colour (the real list is data-ik-colors)",
+    "--ik-reach": "how far stars may sit outside the element",
+    "--ik-size": "default star size",
+    "--ik-speed": "default twinkle time"
+  },
+  "slots": ["the wrapped content", "data-ik-count", "data-ik-colors (comma list)", "data-ik-trigger (hover)"],
+  "js": true,
+  "motion": "css",
+  "a11y": "Stars are aria-hidden and ignore the pointer; hover mode also shows on keyboard focus; reduced motion leaves still stars; no star flashes faster than once per second.",
+  "seen_on": []
+}

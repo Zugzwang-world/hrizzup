@@ -1,14 +1,64 @@
 {
   "site": "ginder.neocities.org",
-  "url": "https://ginder.neocities.org/",
-  "title": "",
-  "fetched": [],
-  "summary": "Not read: the shared WebFetch budget (100 per hour) was exhausted before this site's fetch, which was rejected with HTTP 403 and not retried.",
-  "aesthetics": [],
+  "url": "https://ginder.neocities.org",
+  "title": "ginder",
+  "fetched": [
+    "https://ginder.neocities.org/"
+  ],
+  "summary": "A homepage dressed as a file-browser and desktop folders. Techy and playful.",
+  "aesthetics": [
+    "desktop",
+    "retro-os"
+  ],
   "palette": [],
   "fonts": [],
-  "layout": "",
-  "elements": [],
-  "third_party": [],
-  "notable": ""
+  "layout": "Title bar, nav, folder icon grid, text sections, an exe-styled profile panel and a log block.",
+  "elements": [
+    {
+      "pattern": "file-explorer",
+      "category": "windows",
+      "where": "https://ginder.neocities.org/",
+      "desc": "Three folder icons with labels like desktop items.",
+      "standout": false
+    },
+    {
+      "pattern": "properties-tabs-dialog",
+      "category": "windows",
+      "where": "https://ginder.neocities.org/",
+      "desc": "Profile panel framed as an .EXE window with menu label, bio and interests.",
+      "standout": true
+    },
+    {
+      "pattern": "changelog-update-log",
+      "category": "content",
+      "where": "https://ginder.neocities.org/",
+      "desc": "Updates in a block styled like a .LOG file.",
+      "standout": false
+    },
+    {
+      "pattern": "now-playing-card",
+      "category": "audio",
+      "where": "https://ginder.neocities.org/",
+      "desc": "Now Playing block with track, artist and mp3 link.",
+      "standout": false
+    },
+    {
+      "pattern": "hit-counter-led",
+      "category": "social",
+      "where": "https://ginder.neocities.org/",
+      "desc": "Counter image in footer.",
+      "standout": false
+    },
+    {
+      "pattern": "new:file-extension-section-labels",
+      "category": "content",
+      "where": "https://ginder.neocities.org/",
+      "desc": "Sections labelled as .txt, .exe and .log files.",
+      "standout": false
+    }
+  ],
+  "third_party": [
+    "FC2 counter"
+  ],
+  "notable": "Section labels disguised as file names and an EXE-style profile window."
 }

@@ -1,0 +1,29 @@
+{
+  "id": "widgets/progress-goal-bars",
+  "name": "Goal progress bars",
+  "category": "widgets",
+  "pattern": "progress-goal-bars",
+  "summary": "A terminal-style year-goals board with segmented progress bars, plus and minus buttons and a remembered total.",
+  "tags": ["progress", "goals", "bars", "tracker", "terminal", "stats"],
+  "aesthetics": ["terminal", "cyber", "minimal"],
+  "provenance": "common-pattern",
+  "sources": [],
+  "tokens": {
+    "--ik-font": "monitor font",
+    "--ik-screen": "screen background",
+    "--ik-text": "text colour",
+    "--ik-dim": "secondary text and borders",
+    "--ik-frame": "monitor bezel",
+    "--ik-green": "green bar tone",
+    "--ik-amber": "amber bar tone",
+    "--ik-pink": "pink bar tone",
+    "--ik-cyan": "cyan bar tone",
+    "--ik-red": "red bar tone",
+    "--ik-segments": "bar segment count"
+  },
+  "slots": ["goal list items with data attributes", "title", "subtitle"],
+  "js": true,
+  "motion": "css",
+  "a11y": "Bars are progressbars with names and spoken values, buttons describe their action, log is polite, reduced motion stops easing and blinking.",
+  "seen_on": []
+}

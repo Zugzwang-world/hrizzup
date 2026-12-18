@@ -1,0 +1,52 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Recipe card - indie-kit</title>
+<link rel="stylesheet" href="style.css">
+</head>
+<body class="ik-demo">
+<main class="ik-demo__stage">
+<!-- ik:start -->
+<article class="ik-recipe-card" data-ik-base="4">
+  <header class="ik-recipe-card__head">
+    <p class="ik-recipe-card__from">From the kitchen of Nana Wren</p>
+    <h2 class="ik-recipe-card__title">Burnt-Butter Pear Pancakes</h2>
+    <p class="ik-recipe-card__meta"><span>prep 10 min</span><span>cook 15 min</span><span>feeds <b class="ik-recipe-card__count">4</b></span></p>
+  </header>
+  <div class="ik-recipe-card__cols">
+    <section class="ik-recipe-card__ing" aria-labelledby="ik-rc-ing">
+      <h3 id="ik-rc-ing">Ingredients</h3>
+      <div class="ik-recipe-card__scale" role="group" aria-label="Servings">
+        <button type="button" class="ik-recipe-card__step" data-dir="-1" aria-label="fewer servings">&minus;</button>
+        <span class="ik-recipe-card__servings">4 servings</span>
+        <button type="button" class="ik-recipe-card__step" data-dir="1" aria-label="more servings">+</button>
+      </div>
+      <ul class="ik-recipe-card__list">
+        <li><label><input type="checkbox"> <span class="ik-recipe-card__qty" data-qty="200" data-unit="g">200 g</span> plain flour</label></li>
+        <li><label><input type="checkbox"> <span class="ik-recipe-card__qty" data-qty="2" data-unit="tsp">2 tsp</span> baking powder</label></li>
+        <li><label><input type="checkbox"> <span class="ik-recipe-card__qty" data-qty="2" data-unit="tbsp">2 tbsp</span> brown sugar</label></li>
+        <li><label><input type="checkbox"> <span class="ik-recipe-card__qty" data-qty="2" data-unit="eggs">2 eggs</span></label></li>
+        <li><label><input type="checkbox"> <span class="ik-recipe-card__qty" data-qty="300" data-unit="ml">300 ml</span> milk</label></li>
+        <li><label><input type="checkbox"> <span class="ik-recipe-card__qty" data-qty="60" data-unit="g">60 g</span> butter, browned</label></li>
+        <li><label><input type="checkbox"> <span class="ik-recipe-card__qty" data-qty="2" data-unit="pears">2 pears</span>, thin slices</label></li>
+      </ul>
+    </section>
+    <section class="ik-recipe-card__steps" aria-labelledby="ik-rc-steps">
+      <h3 id="ik-rc-steps">Method</h3>
+      <ol>
+        <li>Melt the butter in a pan until it smells like toast, then pour half into a jug to cool.</li>
+        <li>Whisk flour, baking powder and sugar. Add eggs, milk and the cooled butter. Lumps are fine, lumps are friends.</li>
+        <li>Fry ladlefuls in the rest of the butter. Lay pear slices on top before flipping.</li>
+        <li>Stack, drizzle, and eat standing up at the stove like Nana did.</li>
+      </ol>
+      <p class="ik-recipe-card__tip"><b>Nana's tip:</b> the first pancake is for the cook. It is the law.</p>
+    </section>
+  </div>
+</article>
+<!-- ik:end -->
+</main>
+<script src="script.js"></script>
+</body>
+</html>

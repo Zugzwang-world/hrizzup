@@ -3,6 +3,7 @@
 .ik-demo__stage {
   min-height: 100vh;
   display: grid;
+  grid-template-columns: minmax(0, 1fr);
   place-items: center;
   padding: 20px;
   box-sizing: border-box;
@@ -89,3 +90,21 @@
   .ik-player-mini-bar--long.ik-player-mini-bar--playing .ik-player-mini-bar__title { animation: none; }
   .ik-player-mini-bar__window { text-overflow: ellipsis; }
 }
+
+.ik-demo__card {
+  width: min(560px, 100%);
+  box-sizing: border-box;
+  padding: 18px 20px 14px;
+  background: #f6efdc;
+  border: 3px solid #151515;
+  box-shadow: 6px 6px 0 #151515;
+  line-height: 1.5;
+  font-size: 14px;
+}
+.ik-demo__title {
+  margin: 0 0 8px;
+  font: bold 22px Impact, 'Arial Narrow Bold', sans-serif;
+  letter-spacing: .04em;
+  text-transform: uppercase;
+}
+.ik-demo__foot { margin: 12px 0 0; font-size: 12px; }

@@ -1,0 +1,62 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Trading card with holographic tilt - indie-kit</title>
+<link rel="stylesheet" href="style.css">
+</head>
+<body class="ik-demo">
+<main class="ik-demo__stage">
+<!-- ik:start -->
+<section class="ik-trading-card-holo" data-foil="rainbow" aria-label="Collectible card: Mossling the Drowsy">
+  <div class="ik-trading-card-holo__side">
+    <h2 class="ik-trading-card-holo__side-title">Rare pull!</h2>
+    <p class="ik-trading-card-holo__side-text">Move your pointer over the card to tilt it into the light. On a keyboard, focus the card and use the arrow keys. Press Home to settle it.</p>
+    <p class="ik-trading-card-holo__side-label">Foil style</p>
+    <div class="ik-trading-card-holo__foils" role="group" aria-label="Foil style">
+      <button type="button" class="ik-trading-card-holo__foil" data-foil="rainbow" aria-pressed="true">rainbow</button>
+      <button type="button" class="ik-trading-card-holo__foil" data-foil="gold" aria-pressed="false">gold leaf</button>
+      <button type="button" class="ik-trading-card-holo__foil" data-foil="cosmos" aria-pressed="false">cosmos</button>
+    </div>
+  </div>
+  <div class="ik-trading-card-holo__stage">
+    <div class="ik-trading-card-holo__card" tabindex="0" role="img" aria-label="Trading card number 42 of 120, Mossling the Drowsy, a sleepy moss creature with 60 hit points. Attacks: Moss Slap, 20 damage; Sunbeam Nap, heals 30.">
+      <div class="ik-trading-card-holo__frame">
+        <div class="ik-trading-card-holo__top">
+          <span class="ik-trading-card-holo__name">Mossling the Drowsy</span>
+          <span class="ik-trading-card-holo__hp">HP <b>60</b></span>
+        </div>
+        <div class="ik-trading-card-holo__art">
+          <svg viewBox="0 0 200 130" preserveAspectRatio="xMidYMid slice" xmlns="http://www.w3.org/2000/svg" focusable="false" aria-hidden="true">
+            <defs><linearGradient id="ik-trading-card-holo-sky" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#1a1f4d"/><stop offset="1" stop-color="#3b6b6a"/></linearGradient></defs>
+            <rect width="200" height="130" fill="url(#ik-trading-card-holo-sky)"/>
+            <circle cx="160" cy="26" r="14" fill="#fff3c4"/><circle cx="154" cy="22" r="14" fill="#1a1f4d" opacity="0.3"/>
+            <g fill="#fff"><circle cx="30" cy="20" r="1.2"/><circle cx="62" cy="34" r="1"/><circle cx="108" cy="14" r="1.3"/><circle cx="130" cy="42" r="1"/><circle cx="18" cy="52" r="1"/></g>
+            <path d="M0 130 v-36 q30 -20 60 -6 q40 -22 80 -4 q40 -14 60 6 v40z" fill="#244b3f"/>
+            <path d="M0 130 v-18 q50 -14 100 -4 q60 -10 100 6 v16z" fill="#2f6b52"/>
+            <ellipse cx="100" cy="86" rx="38" ry="30" fill="#8bc66a"/>
+            <ellipse cx="100" cy="94" rx="26" ry="18" fill="#c8e49a"/>
+            <path d="M72 66 l-6 -18 l16 10z M128 66 l6 -18 l-16 10z" fill="#6aa04e"/>
+            <path d="M78 76 q6 -4 12 0 M110 76 q6 -4 12 0" fill="none" stroke="#2a3a2a" stroke-width="3" stroke-linecap="round"/>
+            <path d="M92 90 q8 6 16 0" fill="none" stroke="#2a3a2a" stroke-width="3" stroke-linecap="round"/>
+            <circle cx="72" cy="86" r="5" fill="#f3a3a3" opacity="0.7"/><circle cx="128" cy="86" r="5" fill="#f3a3a3" opacity="0.7"/>
+            <text x="138" y="62" font-size="12" fill="#fff" font-family="Georgia, serif">z</text><text x="146" y="52" font-size="9" fill="#fff" font-family="Georgia, serif">z</text>
+          </svg>
+        </div>
+        <p class="ik-trading-card-holo__type">Moss creature &middot; stage 1 &middot; evolves when it wakes (never)</p>
+        <div class="ik-trading-card-holo__move"><b>Moss Slap</b><span>20</span><i>A soft, damp, apologetic slap.</i></div>
+        <div class="ik-trading-card-holo__move"><b>Sunbeam Nap</b><span>+30</span><i>Heal 30. Skip your next turn.</i></div>
+        <p class="ik-trading-card-holo__flavour">Found asleep in a teacup on the third shelf. Has never once been on time, and is not sorry.</p>
+        <p class="ik-trading-card-holo__foot"><span>weak: salt &times;2</span><span>No. 042 / 120 &#9733;</span></p>
+      </div>
+      <div class="ik-trading-card-holo__foil-layer" aria-hidden="true"></div>
+      <div class="ik-trading-card-holo__glare" aria-hidden="true"></div>
+    </div>
+  </div>
+</section>
+<!-- ik:end -->
+</main>
+<script src="script.js"></script>
+</body>
+</html>

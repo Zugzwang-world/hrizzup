@@ -1,0 +1,27 @@
+{
+  "id": "social/contact-links-card",
+  "name": "Contact and elsewhere card",
+  "category": "social",
+  "pattern": "contact-links-card",
+  "summary": "A business-card panel with copyable email, availability light, local time and a grid of links to other places online.",
+  "tags": ["contact", "links", "email", "card", "profile", "elsewhere"],
+  "aesthetics": ["vaporwave", "y2k", "maximalist"],
+  "provenance": "common-pattern",
+  "sources": [],
+  "tokens": {
+    "--ik-font": "text font",
+    "--ik-mono": "monospace font",
+    "--ik-card": "card background",
+    "--ik-ink": "text and border colour",
+    "--ik-muted": "secondary text",
+    "--ik-pink": "heading accent",
+    "--ik-cyan": "offset shadow and avatar colour",
+    "--ik-yellow": "copy button and sidebar top",
+    "--ik-open": "availability light",
+    "--ik-pulse-time": "light pulse cycle"
+  },
+  "slots": ["name", "role", "email address", "availability text", "time zone (data-ik-zone)", "link labels", "link hints", "icon letters"],
+  "js": true,
+  "motion": "css",
+  "a11y": "Real links and buttons, status region for copy feedback, decorative icons hidden from screen readers, availability written as text, reduced motion stops the pulse."
+}

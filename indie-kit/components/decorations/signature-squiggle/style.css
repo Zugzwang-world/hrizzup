@@ -1,0 +1,115 @@
+.ik-demo { margin: 0; }
+.ik-demo__stage {
+  min-height: 100vh;
+  box-sizing: border-box;
+  display: grid;
+  place-items: center;
+  padding: 14px;
+  background: #d9c9a6;
+  background-image: radial-gradient(rgba(120, 90, 40, 0.18) 1px, transparent 1.5px);
+  background-size: 8px 8px;
+}
+
+.ik-signature-squiggle {
+  --ik-paper: #fffdf6;
+  --ik-text: #2d2a3c;
+  --ik-ink: #1d2f78;
+  --ik-ink-navy: #1d2f78;
+  --ik-ink-black: #17171c;
+  --ik-ink-plum: #6b1f66;
+  --ik-airmail-a: #c8333f;
+  --ik-airmail-b: #2a4fa8;
+  --ik-line: #d9d2bd;
+  --ik-draw: 1.1s;
+  --ik-font: "Comic Sans MS", "Comic Neue", "Chalkboard SE", cursive;
+  display: flex;
+  flex-wrap: wrap;
+  gap: 18px;
+  align-items: flex-start;
+  width: min(100%, 860px);
+  font-family: var(--ik-font);
+  color: var(--ik-text);
+}
+.ik-signature-squiggle[data-ik-ink="navy"] { --ik-ink: var(--ik-ink-navy); }
+.ik-signature-squiggle[data-ik-ink="black"] { --ik-ink: var(--ik-ink-black); }
+.ik-signature-squiggle[data-ik-ink="plum"] { --ik-ink: var(--ik-ink-plum); }
+.ik-signature-squiggle__letter {
+  flex: 1 1 400px;
+  box-sizing: border-box;
+  padding: 30px 32px 24px;
+  border: 12px solid transparent;
+  background:
+    linear-gradient(var(--ik-paper), var(--ik-paper)) padding-box,
+    repeating-linear-gradient(135deg, var(--ik-airmail-a) 0 16px, #ffffff 16px 28px, var(--ik-airmail-b) 28px 44px, #ffffff 44px 56px) border-box;
+  box-shadow: 6px 8px 0 rgba(60, 40, 10, 0.35);
+}
+.ik-signature-squiggle__date { margin: 0 0 14px; text-align: right; font-size: 14px; font-style: italic; }
+.ik-signature-squiggle__text { margin: 0 0 14px; font-size: 17px; line-height: 1.55; }
+.ik-signature-squiggle__sign { position: relative; width: min(100%, 320px); aspect-ratio: 360 / 150; margin: -4px 0 4px; }
+.ik-signature-squiggle__svg { display: none; position: absolute; inset: 0; width: 100%; height: 100%; overflow: visible; }
+.ik-signature-squiggle[data-ik-sig="loopy"] .ik-signature-squiggle__svg--loopy,
+.ik-signature-squiggle[data-ik-sig="spiky"] .ik-signature-squiggle__svg--spiky,
+.ik-signature-squiggle[data-ik-sig="hearty"] .ik-signature-squiggle__svg--hearty { display: block; }
+.ik-signature-squiggle__stroke {
+  fill: none;
+  stroke: var(--ik-ink);
+  stroke-width: 3.4;
+  stroke-linecap: round;
+  stroke-linejoin: round;
+  filter: drop-shadow(0 0 1px var(--ik-ink));
+}
+.ik-signature-squiggle__stroke--under { stroke-width: 2.4; }
+.ik-signature-squiggle__dot { fill: var(--ik-ink); }
+.ik-signature-squiggle--signing .ik-signature-squiggle__stroke {
+  stroke-dasharray: 1;
+  stroke-dashoffset: 1;
+  animation: ik-signature-squiggle-draw var(--ik-draw) cubic-bezier(0.2, 0.6, 0.4, 1) forwards;
+}
+.ik-signature-squiggle--signing .ik-signature-squiggle__stroke--under {
+  animation-duration: calc(var(--ik-draw) * 0.35);
+  animation-delay: calc(var(--ik-draw) + 0.1s);
+}
+.ik-signature-squiggle--signing .ik-signature-squiggle__dot {
+  opacity: 0;
+  animation: ik-signature-squiggle-dot 0.2s ease-out calc(var(--ik-draw) * 1.45) forwards;
+}
+.ik-signature-squiggle__ps { font-size: 14px; margin: 10px 0 0; color: #55506b; }
+.ik-signature-squiggle__tools {
+  flex: 0 1 190px;
+  min-width: 170px;
+  box-sizing: border-box;
+  margin: 0;
+  padding: 14px;
+  background: #e8dcc0;
+  border: 3px solid #5c4a2c;
+  box-shadow: inset 0 0 0 2px #fff4d6, 5px 6px 0 rgba(60, 40, 10, 0.35);
+}
+.ik-signature-squiggle__group { margin: 0 0 14px; padding: 0; border: 0; display: flex; flex-direction: column; gap: 6px; }
+.ik-signature-squiggle__group legend { padding: 0; margin-bottom: 6px; font: bold 12px "Courier New", Courier, monospace; letter-spacing: 0.14em; text-transform: uppercase; }
+.ik-signature-squiggle__group label { position: relative; display: block; cursor: pointer; }
+.ik-signature-squiggle__group input { position: absolute; opacity: 0; inset: 0; margin: 0; cursor: pointer; }
+.ik-signature-squiggle__group span { display: block; padding: 5px 10px; font-size: 14px; font-weight: bold; background: #fffaf0; border: 2px solid #5c4a2c; }
+.ik-signature-squiggle__group input:checked + span { background: #5c4a2c; color: #ffffff; }
+.ik-signature-squiggle__group input:focus-visible + span { outline: 3px solid #1d2f78; outline-offset: 2px; }
+.ik-signature-squiggle__ink span { border-left-width: 14px; border-left-color: var(--sw); }
+.ik-signature-squiggle__ink--navy { --sw: var(--ik-ink-navy); }
+.ik-signature-squiggle__ink--black { --sw: var(--ik-ink-black); }
+.ik-signature-squiggle__ink--plum { --sw: var(--ik-ink-plum); }
+.ik-signature-squiggle__btn {
+  width: 100%;
+  padding: 9px 10px;
+  font: bold 15px var(--ik-font);
+  color: #ffffff;
+  background: #1d2f78;
+  border: 3px solid;
+  border-color: #6b7fd0 #0e1840 #0e1840 #6b7fd0;
+  cursor: pointer;
+}
+.ik-signature-squiggle__btn:active { border-color: #0e1840 #6b7fd0 #6b7fd0 #0e1840; }
+.ik-signature-squiggle__btn:focus-visible { outline: 3px solid #1d2f78; outline-offset: 2px; }
+@keyframes ik-signature-squiggle-draw { to { stroke-dashoffset: 0; } }
+@keyframes ik-signature-squiggle-dot { to { opacity: 1; } }
+@media (prefers-reduced-motion: reduce) {
+  .ik-signature-squiggle--signing .ik-signature-squiggle__stroke { animation: none; stroke-dashoffset: 0; }
+  .ik-signature-squiggle--signing .ik-signature-squiggle__dot { animation: none; opacity: 1; }
+}

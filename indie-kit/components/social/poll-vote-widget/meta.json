@@ -1,0 +1,26 @@
+{
+  "id": "social/poll-vote-widget",
+  "name": "Poll with result bars",
+  "category": "social",
+  "pattern": "poll-vote-widget",
+  "summary": "A one-question poll in a terminal window; vote to reveal chunky percentage bars, with reset.",
+  "tags": ["poll", "vote", "survey", "results", "bars", "widget"],
+  "aesthetics": ["terminal", "os-retro", "cyber"],
+  "provenance": "common-pattern",
+  "sources": [],
+  "tokens": {
+    "--ik-font": "font",
+    "--ik-screen": "screen background",
+    "--ik-ink": "main text colour",
+    "--ik-dim": "muted text and outlines",
+    "--ik-chrome": "title bar colour",
+    "--ik-chrome-ink": "title bar text",
+    "--ik-bar": "result bar colour",
+    "--ik-bar-mine": "your vote bar colour",
+    "--ik-bar-time": "bar growth time"
+  },
+  "slots": ["question", "options", "starting counts (data-ik-base)", "window title"],
+  "js": true,
+  "motion": "css",
+  "a11y": "Native radios in a fieldset with legend, live status line, percentages given as text, reduced motion shows bars immediately."
+}

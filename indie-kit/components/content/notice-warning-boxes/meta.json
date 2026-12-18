@@ -1,0 +1,27 @@
+{
+  "id": "content/notice-warning-boxes",
+  "name": "Notice and warning boxes",
+  "category": "content",
+  "pattern": "notice-warning-boxes",
+  "summary": "Four callout boxes in a system-dialog style: info, hazard-striped warning, foldaway content note and stop notice, each collapsible.",
+  "tags": ["notice", "warning", "callout", "content-note", "alert", "info"],
+  "aesthetics": ["web1", "os-retro", "90s"],
+  "provenance": "common-pattern",
+  "sources": [],
+  "tokens": {
+    "--ik-font": "box font",
+    "--ik-bg": "box background",
+    "--ik-text": "text colour",
+    "--ik-border": "frame colour",
+    "--ik-icon-bg": "icon disc colour",
+    "--ik-icon-text": "icon glyph colour",
+    "--ik-stripe-a": "hazard stripe colour",
+    "--ik-stripe-b": "hazard stripe gap colour",
+    "--ik-speed": "reserved for custom transitions"
+  },
+  "slots": ["title", "message", "icon glyph", "variant modifier class"],
+  "js": true,
+  "motion": "none",
+  "a11y": "Each box is a note landmark; the content note hides its details inside a native details element; the close button has an aria-label and flips to a 'show again' label.",
+  "seen_on": []
+}

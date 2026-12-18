@@ -1,0 +1,25 @@
+{
+  "id": "widgets/media-log-table",
+  "name": "Media log table",
+  "category": "widgets",
+  "pattern": "media-log-table",
+  "summary": "A sortable table of films and games with rating bars, a type filter and a live average, on an amber terminal screen.",
+  "tags": ["table", "sort", "films", "games", "ratings", "log", "review"],
+  "aesthetics": ["terminal", "os-retro"],
+  "provenance": "common-pattern",
+  "sources": [],
+  "tokens": {
+    "--ik-screen": "screen background",
+    "--ik-glow": "main phosphor colour",
+    "--ik-dim": "secondary text",
+    "--ik-line": "table rules",
+    "--ik-hi": "highlight text and sort arrows",
+    "--ik-case": "monitor casing colour",
+    "--ik-font": "font"
+  },
+  "slots": ["table rows", "column titles", "heading and subtitle"],
+  "js": true,
+  "motion": "css",
+  "a11y": "Real table with caption and header scopes, sort buttons with aria-sort, polite average status, focusable scroll region; reduced motion stops the cursor blink.",
+  "seen_on": []
+}

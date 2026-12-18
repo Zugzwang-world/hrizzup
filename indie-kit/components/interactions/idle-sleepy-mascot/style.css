@@ -1,0 +1,164 @@
+/* Demo backdrop: quilted bedroom wall. */
+.ik-demo { margin: 0; }
+.ik-demo__stage {
+  min-height: 100vh;
+  display: grid;
+  place-items: center;
+  padding: 18px;
+  box-sizing: border-box;
+  background-color: #7a5c8c;
+  background-image:
+    radial-gradient(circle at 25% 25%, rgba(255, 255, 255, 0.14) 0 5px, transparent 6px),
+    radial-gradient(circle at 75% 75%, rgba(255, 255, 255, 0.14) 0 5px, transparent 6px);
+  background-size: 36px 36px;
+}
+
+.ik-idle-sleepy-mascot {
+  --ik-font: "Trebuchet MS", sans-serif;
+  --ik-wall: #f0d9c4;
+  --ik-wall-night: #3a3466;
+  --ik-fur: #fff4e6;
+  --ik-fur-line: #8c6a58;
+  --ik-ink: #3d2c3e;
+  --ik-cheek: #ff9aa8;
+  --ik-card: #fffaf0;
+  --ik-accent: #e0657e;
+  --ik-fade: 1.2s;
+  position: relative;
+  display: grid;
+  grid-template-columns: minmax(0, 1fr) minmax(0, 1fr);
+  gap: clamp(8px, 3vw, 28px);
+  align-items: center;
+  width: min(780px, 100%);
+  min-height: min(520px, 90vh);
+  box-sizing: border-box;
+  padding: clamp(14px, 3vw, 30px);
+  overflow: hidden;
+  font-family: var(--ik-font);
+  color: var(--ik-ink);
+  background: var(--ik-wall);
+  border: 6px solid #5a3f2f;
+  border-radius: 14px;
+  box-shadow: inset 0 0 0 4px #8d6a50, 8px 10px 0 rgba(30, 10, 40, 0.45);
+  transition: background-color var(--ik-fade);
+}
+.ik-idle-sleepy-mascot[data-state="drowsy"] { background-color: #c9b4b6; }
+.ik-idle-sleepy-mascot[data-state="asleep"] { background-color: var(--ik-wall-night); --ik-ink: #f6eefc; --ik-card: #2a2552; }
+.ik-idle-sleepy-mascot__window {
+  position: absolute;
+  top: 16px;
+  left: 20px;
+  width: clamp(44px, 9vw, 70px);
+  aspect-ratio: 3 / 4;
+  background: #172049;
+  border: 5px solid #5a3f2f;
+  box-shadow: inset 0 0 0 3px #8d6a50;
+  overflow: hidden;
+  opacity: 0.9;
+}
+.ik-idle-sleepy-mascot__window::after { content: ""; position: absolute; inset: 0; background: linear-gradient(90deg, transparent calc(50% - 2px), #5a3f2f calc(50% - 2px) calc(50% + 2px), transparent calc(50% + 2px)), linear-gradient(transparent calc(50% - 2px), #5a3f2f calc(50% - 2px) calc(50% + 2px), transparent calc(50% + 2px)); }
+.ik-idle-sleepy-mascot__moon { position: absolute; top: 14%; left: 20%; width: 34%; aspect-ratio: 1; border-radius: 50%; background: #fdf2c0; box-shadow: inset -5px -2px 0 #e7d28a; }
+.ik-idle-sleepy-mascot__star { position: absolute; width: 4px; height: 4px; background: #fff; box-shadow: 0 0 4px #fff; animation: ik-idle-sleepy-mascot-twinkle 2.4s ease-in-out infinite; }
+.ik-idle-sleepy-mascot__star--a { top: 60%; left: 20%; }
+.ik-idle-sleepy-mascot__star--b { top: 30%; left: 75%; animation-delay: 0.8s; }
+.ik-idle-sleepy-mascot__star--c { top: 78%; left: 70%; animation-delay: 1.6s; }
+.ik-idle-sleepy-mascot__room { position: relative; display: grid; place-items: center; padding-top: 24px; }
+.ik-idle-sleepy-mascot__room::after {
+  content: "";
+  position: absolute;
+  bottom: 4%;
+  width: 82%;
+  height: 22%;
+  z-index: 0;
+  border-radius: 50%;
+  background: radial-gradient(#c58aa0, #a86a86);
+  opacity: 0.55;
+}
+.ik-idle-sleepy-mascot__pet {
+  position: relative;
+  z-index: 1;
+  width: min(100%, 320px);
+  padding: 0;
+  cursor: pointer;
+  background: none;
+  border: 0;
+  border-radius: 50%;
+  transform-origin: 50% 90%;
+  animation: ik-idle-sleepy-mascot-bob 2.6s ease-in-out infinite;
+}
+.ik-idle-sleepy-mascot__pet:focus-visible { outline: 3px solid var(--ik-accent); outline-offset: 4px; }
+.ik-idle-sleepy-mascot__pet:active { transform: scale(0.96, 1.04); }
+.ik-idle-sleepy-mascot__svg { display: block; width: 100%; height: auto; overflow: visible; }
+.ik-idle-sleepy-mascot__ear,
+.ik-idle-sleepy-mascot__body { fill: var(--ik-fur); stroke: var(--ik-fur-line); stroke-width: 4; }
+.ik-idle-sleepy-mascot__inner { fill: var(--ik-cheek); opacity: 0.7; }
+.ik-idle-sleepy-mascot__eyes { fill: #2b1d2b; stroke: #2b1d2b; stroke-width: 4; stroke-linecap: round; display: none; }
+.ik-idle-sleepy-mascot__eyes--open { display: inline; stroke: none; }
+.ik-idle-sleepy-mascot__shine { fill: #fff; stroke: none; }
+.ik-idle-sleepy-mascot__cheek { fill: var(--ik-cheek); opacity: 0.8; }
+.ik-idle-sleepy-mascot__mouth { stroke: #2b1d2b; stroke-width: 4; stroke-linecap: round; }
+.ik-idle-sleepy-mascot__mouth--yawn { display: none; fill: #7a2f48; }
+.ik-idle-sleepy-mascot__cap { display: none; fill: #7b6bd9; stroke: #2b2760; stroke-width: 3; }
+.ik-idle-sleepy-mascot[data-state="drowsy"] .ik-idle-sleepy-mascot__eyes--open,
+.ik-idle-sleepy-mascot[data-state="asleep"] .ik-idle-sleepy-mascot__eyes--open { display: none; }
+.ik-idle-sleepy-mascot[data-state="drowsy"] .ik-idle-sleepy-mascot__eyes--half { display: inline; }
+.ik-idle-sleepy-mascot[data-state="drowsy"] .ik-idle-sleepy-mascot__mouth--awake { display: none; }
+.ik-idle-sleepy-mascot[data-state="drowsy"] .ik-idle-sleepy-mascot__mouth--yawn { display: inline; }
+.ik-idle-sleepy-mascot[data-state="asleep"] .ik-idle-sleepy-mascot__eyes--shut { display: inline; }
+.ik-idle-sleepy-mascot[data-state="asleep"] .ik-idle-sleepy-mascot__cap { display: inline; }
+.ik-idle-sleepy-mascot[data-state="asleep"] .ik-idle-sleepy-mascot__pet { animation: ik-idle-sleepy-mascot-breathe 4s ease-in-out infinite; }
+.ik-idle-sleepy-mascot[data-state="drowsy"] .ik-idle-sleepy-mascot__pet { animation-duration: 4.5s; }
+.ik-idle-sleepy-mascot__zzz { position: absolute; top: 4%; right: 14%; display: none; font-family: Georgia, serif; font-weight: bold; color: #d9d2ff; }
+.ik-idle-sleepy-mascot[data-state="asleep"] .ik-idle-sleepy-mascot__zzz { display: block; }
+.ik-idle-sleepy-mascot__zzz i { position: absolute; font-style: normal; opacity: 0; font-size: 20px; animation: ik-idle-sleepy-mascot-float 3.6s ease-in infinite; }
+.ik-idle-sleepy-mascot__zzz i:nth-child(2) { animation-delay: 1.2s; font-size: 26px; }
+.ik-idle-sleepy-mascot__zzz i:nth-child(3) { animation-delay: 2.4s; font-size: 32px; }
+.ik-idle-sleepy-mascot__card {
+  position: relative;
+  z-index: 1;
+  padding: clamp(12px, 2.5vw, 22px);
+  background: var(--ik-card);
+  border: 3px solid var(--ik-fur-line);
+  border-radius: 8px 22px 8px 22px;
+  box-shadow: 5px 5px 0 rgba(60, 30, 60, 0.3);
+  transition: background-color var(--ik-fade);
+}
+.ik-idle-sleepy-mascot__title { margin: 0 0 8px; font-family: Georgia, serif; font-style: italic; font-size: clamp(20px, 4vw, 30px); color: var(--ik-accent); }
+.ik-idle-sleepy-mascot[data-state="asleep"] .ik-idle-sleepy-mascot__title { color: #ffb3c4; }
+.ik-idle-sleepy-mascot__say { margin: 0 0 8px; min-height: 3em; font-size: 16px; line-height: 1.4; font-weight: bold; }
+.ik-idle-sleepy-mascot__how { margin: 0 0 12px; font-size: 14px; line-height: 1.4; }
+.ik-idle-sleepy-mascot__meter { height: 16px; padding: 2px; background: #3b2a3b; border-radius: 10px; }
+.ik-idle-sleepy-mascot__fill { display: block; width: 100%; height: 100%; background: linear-gradient(90deg, #ffb35c, #ff7d9a); border-radius: 8px; transition: width 0.3s linear; }
+.ik-idle-sleepy-mascot__label { margin: 4px 0 12px; font-size: 12px; letter-spacing: 0.1em; text-transform: uppercase; }
+.ik-idle-sleepy-mascot__nap {
+  font: inherit;
+  font-weight: bold;
+  padding: 8px 16px;
+  color: #fff;
+  cursor: pointer;
+  background: #5b4ac4;
+  border: 3px solid #2b2760;
+  border-radius: 4px 14px 4px 14px;
+  box-shadow: 0 3px 0 #2b2760;
+}
+.ik-idle-sleepy-mascot__nap:focus-visible { outline: 3px solid var(--ik-accent); outline-offset: 2px; }
+@keyframes ik-idle-sleepy-mascot-bob { 0%, 100% { transform: translateY(0); } 50% { transform: translateY(-6px) scale(1.01, 0.99); } }
+@keyframes ik-idle-sleepy-mascot-breathe { 0%, 100% { transform: scale(1, 1); } 50% { transform: scale(1.02, 0.98); } }
+@keyframes ik-idle-sleepy-mascot-float { 0% { opacity: 0; transform: translate(0, 20px); } 25% { opacity: 1; } 100% { opacity: 0; transform: translate(30px, -40px); } }
+@keyframes ik-idle-sleepy-mascot-twinkle { 50% { opacity: 0.3; } }
+@media (max-width: 560px) {
+  .ik-idle-sleepy-mascot { grid-template-columns: minmax(0, 1fr); }
+  .ik-idle-sleepy-mascot__pet { width: min(100%, 200px); }
+}
+@media (prefers-reduced-motion: reduce) {
+  .ik-idle-sleepy-mascot,
+  .ik-idle-sleepy-mascot__card,
+  .ik-idle-sleepy-mascot__fill { transition: none; }
+  .ik-idle-sleepy-mascot__pet,
+  .ik-idle-sleepy-mascot__star,
+  .ik-idle-sleepy-mascot__zzz i { animation: none !important; }
+  .ik-idle-sleepy-mascot__zzz i { opacity: 1; }
+  .ik-idle-sleepy-mascot__zzz i:nth-child(1) { left: 0; top: 30px; }
+  .ik-idle-sleepy-mascot__zzz i:nth-child(2) { left: 14px; top: 10px; }
+  .ik-idle-sleepy-mascot__zzz i:nth-child(3) { left: 30px; top: -14px; }
+}

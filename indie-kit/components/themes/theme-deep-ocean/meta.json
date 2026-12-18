@@ -1,0 +1,52 @@
+{
+  "id": "themes/theme-deep-ocean",
+  "name": "Theme: deep ocean",
+  "category": "themes",
+  "pattern": "theme-deep-ocean",
+  "summary": "Underwater skin: teal depth gradient, light rays, rising bubbles, blobby rounded panels and a wavy footer.",
+  "tags": [
+    "theme",
+    "ocean",
+    "underwater",
+    "bubbles",
+    "teal",
+    "waves",
+    "homepage"
+  ],
+  "aesthetics": [
+    "nature",
+    "dreamcore",
+    "glossy"
+  ],
+  "provenance": "common-pattern",
+  "sources": [],
+  "tokens": {
+    "--ik-bg": "page background",
+    "--ik-surface": "panel and banner surface",
+    "--ik-text": "body text colour",
+    "--ik-accent": "headings and highlights",
+    "--ik-accent-text": "text on accent-coloured controls",
+    "--ik-border": "borders and rules",
+    "--ik-font-head": "heading font",
+    "--ik-font-body": "body font",
+    "--ik-badge-bg": "badge button background",
+    "--ik-badge-text": "badge button text",
+    "--ik-digit-bg": "visitor counter digit background",
+    "--ik-digit-color": "visitor counter digit colour",
+    "--ik-bw": "border thickness",
+    "--ik-radius": "corner rounding"
+  },
+  "slots": [
+    "site title and tagline",
+    "5 navigation links",
+    "about-me text",
+    "3 dated updates",
+    "status line",
+    "4 badge buttons",
+    "visitor count digits",
+    "footer text"
+  ],
+  "js": false,
+  "motion": "css",
+  "a11y": "Real links and headings in reading order, current page marked with aria-current, text contrast 4.5:1 or better; decorative animation stops under reduced motion."
+}

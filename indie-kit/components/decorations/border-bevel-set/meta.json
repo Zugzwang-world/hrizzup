@@ -4,8 +4,20 @@
   "category": "decorations",
   "pattern": "border-bevel-set",
   "summary": "Six 3D bevelled boxes - outset, inset, ridge, groove, window frame, sunken field - plus pressable buttons.",
-  "tags": ["border", "bevel", "outset", "inset", "ridge", "groove", "button"],
-  "aesthetics": ["web1", "90s", "os-retro"],
+  "tags": [
+    "border",
+    "bevel",
+    "outset",
+    "inset",
+    "ridge",
+    "groove",
+    "button"
+  ],
+  "aesthetics": [
+    "web1",
+    "90s",
+    "os-retro"
+  ],
   "provenance": "common-pattern",
   "sources": [],
   "tokens": {
@@ -18,9 +30,14 @@
     "--ik-pad": "inner padding",
     "--ik-font": "font stack"
   },
-  "slots": ["title", "body text", "button labels"],
-  "js": false,
+  "slots": [
+    "title",
+    "body text",
+    "button labels",
+    "button messages (data-ik-say)"
+  ],
+  "js": true,
   "motion": "none",
-  "a11y": "Buttons are real buttons with a visible focus ring; text is high contrast; no motion.",
+  "a11y": "Buttons are real buttons with a visible focus ring; their message lands in a polite live region; text is high contrast; no motion.",
   "seen_on": []
 }

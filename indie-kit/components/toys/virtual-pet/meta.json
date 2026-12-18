@@ -1,0 +1,29 @@
+{
+  "id": "toys/virtual-pet",
+  "name": "Virtual pet",
+  "category": "toys",
+  "pattern": "virtual-pet",
+  "summary": "A handheld LCD pet you can feed, play with and put to sleep; it gets hungry, bored and tired over time.",
+  "tags": ["pet", "tamagotchi", "game", "feed", "sleep", "handheld"],
+  "aesthetics": ["90s", "kawaii", "pixel"],
+  "provenance": "common-pattern",
+  "sources": [],
+  "tokens": {
+    "--ik-font": "font of all text",
+    "--ik-shell": "egg plastic base colour",
+    "--ik-shell-dark": "egg plastic shadow",
+    "--ik-shell-light": "egg plastic highlight",
+    "--ik-lcd": "screen background",
+    "--ik-lcd-dark": "screen ink",
+    "--ik-pet": "pet colour",
+    "--ik-button": "button colour",
+    "--ik-button-dark": "button shadow colour",
+    "--ik-pet-size": "size of the pet",
+    "--ik-bounce": "bounce speed"
+  },
+  "slots": ["pet name (data-ik-name)", "tick length (data-ik-tick)", "brand line", "caption texts"],
+  "js": true,
+  "motion": "css",
+  "a11y": "Real buttons with focus rings, Sleep has aria-pressed, captions are a polite live region; reduced motion stops the animations.",
+  "seen_on": []
+}

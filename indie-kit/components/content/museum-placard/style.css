@@ -1,0 +1,97 @@
+/* Demo backdrop: a deep-plum gallery wall with a picture rail. */
+.ik-demo { margin: 0; }
+.ik-demo__stage {
+  min-height: 100vh;
+  display: grid;
+  place-items: center;
+  padding: 16px;
+  box-sizing: border-box;
+  background-color: #2a1c2e;
+  background-image:
+    linear-gradient(transparent 0 78%, #1a111d 78% 79%, #3a2840 79% 100%),
+    repeating-linear-gradient(90deg, rgba(255, 255, 255, 0.025) 0 2px, transparent 2px 6px);
+}
+
+.ik-museum-placard {
+  --ik-wall: #2a1c2e;
+  --ik-card: #f6f2ea;
+  --ik-ink: #1f1a22;
+  --ik-muted: #5d5260;
+  --ik-accent: #8a2a4a;
+  --ik-light: rgba(255, 238, 190, 0.38);
+  --ik-title-font: Georgia, serif;
+  --ik-font: "Trebuchet MS", sans-serif;
+  --ik-scale: 1;
+  display: grid;
+  grid-template-columns: minmax(0, 1fr) minmax(0, 1.05fr);
+  align-items: end;
+  gap: clamp(14px, 4vw, 44px);
+  width: min(860px, 100%);
+  font-family: var(--ik-font);
+  color: var(--ik-ink);
+}
+.ik-museum-placard--large { --ik-scale: 1.25; }
+.ik-museum-placard__exhibit { position: relative; display: grid; justify-items: center; padding-top: 10px; }
+.ik-museum-placard__beam {
+  position: absolute;
+  inset: -20px 0 28px;
+  background: radial-gradient(ellipse 60% 85% at 50% 0%, var(--ik-light), transparent 70%);
+  clip-path: polygon(40% 0, 60% 0, 100% 100%, 0 100%);
+  pointer-events: none;
+}
+.ik-museum-placard__object { position: relative; width: min(280px, 82%); height: auto; filter: drop-shadow(0 6px 10px rgba(0, 0, 0, 0.5)); }
+.ik-museum-placard__plinth {
+  width: min(320px, 96%);
+  height: clamp(60px, 14vw, 104px);
+  margin-top: -8px;
+  background: linear-gradient(90deg, #d8d3c8, #f4f0e6 40%, #bdb7aa);
+  box-shadow: 0 8px 0 rgba(0, 0, 0, 0.35);
+}
+.ik-museum-placard__card {
+  box-sizing: border-box;
+  padding: clamp(14px, 3vw, 24px);
+  background: var(--ik-card);
+  border-top: 5px solid var(--ik-accent);
+  box-shadow: 5px 7px 0 rgba(0, 0, 0, 0.45);
+  font-size: calc(14px * var(--ik-scale));
+  line-height: 1.5;
+}
+.ik-museum-placard__room { margin: 0 0 6px; font-size: 0.78em; letter-spacing: 0.16em; text-transform: uppercase; color: var(--ik-accent); }
+.ik-museum-placard__title {
+  margin: 0;
+  font-family: var(--ik-title-font);
+  font-size: calc(clamp(24px, 4.4vw, 34px) * var(--ik-scale));
+  font-weight: normal;
+  font-style: italic;
+  line-height: 1.1;
+}
+.ik-museum-placard__maker { margin: 6px 0 12px; font-weight: bold; }
+.ik-museum-placard__maker span { font-weight: normal; color: var(--ik-muted); }
+.ik-museum-placard__facts { margin: 0 0 12px; padding: 8px 0; border-top: 1px solid var(--ik-muted); border-bottom: 1px solid var(--ik-muted); }
+.ik-museum-placard__facts div { display: flex; gap: 10px; }
+.ik-museum-placard__facts dt { flex: 0 0 4.6em; font-size: 0.82em; letter-spacing: 0.1em; text-transform: uppercase; color: var(--ik-muted); }
+.ik-museum-placard__facts dd { margin: 0; }
+.ik-museum-placard__blurb { margin: 0 0 8px; }
+.ik-museum-placard__more { margin-bottom: 6px; padding-left: 10px; border-left: 3px solid var(--ik-accent); color: #2e2832; }
+.ik-museum-placard__more[hidden] { display: none; }
+.ik-museum-placard__more p { margin: 0 0 0.6em; }
+.ik-museum-placard__row { display: flex; flex-wrap: wrap; align-items: center; gap: 8px; margin-top: 10px; }
+.ik-museum-placard__btn {
+  font: inherit;
+  font-size: 0.85em;
+  padding: 4px 12px;
+  color: var(--ik-ink);
+  background: transparent;
+  border: 1px solid var(--ik-ink);
+  cursor: pointer;
+}
+.ik-museum-placard__btn:hover { background: #ebe3d4; }
+.ik-museum-placard__btn[aria-pressed="true"] { background: var(--ik-ink); color: var(--ik-card); }
+.ik-museum-placard__btn:focus-visible { outline: 3px solid var(--ik-accent); outline-offset: 2px; }
+.ik-museum-placard__acc { margin-left: auto; font-size: 0.75em; color: var(--ik-muted); letter-spacing: 0.04em; }
+@media (max-width: 620px) {
+  .ik-museum-placard { grid-template-columns: minmax(0, 1fr); }
+  .ik-museum-placard__object { width: min(200px, 70%); }
+  .ik-museum-placard__plinth { height: 44px; }
+  .ik-museum-placard__acc { margin-left: 0; width: 100%; }
+}

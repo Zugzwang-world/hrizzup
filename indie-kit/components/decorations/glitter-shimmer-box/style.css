@@ -1,0 +1,143 @@
+/* Demo backdrop: a diary page in bubble-gum pink with white polka dots. */
+.ik-demo { margin: 0; }
+.ik-demo__stage {
+  min-height: 100vh;
+  display: grid;
+  place-items: center;
+  padding: 24px 16px;
+  box-sizing: border-box;
+  background-color: #ff8fc7;
+  background-image: radial-gradient(#ffd0ea 6px, transparent 7px), radial-gradient(#ffd0ea 6px, transparent 7px);
+  background-size: 48px 48px;
+  background-position: 0 0, 24px 24px;
+}
+
+/* Component */
+.ik-glitter-shimmer-box {
+  --ik-plum: #2a0a3d;
+  --ik-plum-light: #4c1a6e;
+  --ik-ink: #fff4fb;
+  --ik-accent: #ffe14d;
+  --ik-glitter-a: #ffffff;
+  --ik-glitter-b: #ffd1ff;
+  --ik-glitter-c: #9fe8ff;
+  --ik-border-a: #ff4fa8;
+  --ik-border-b: #ffe14d;
+  --ik-border-c: #4fe3ff;
+  --ik-border-d: #a56bff;
+  --ik-font: "Trebuchet MS", sans-serif;
+  --ik-shimmer-time: 4s;
+  --ik-spark-time: 0.9s;
+  box-sizing: border-box;
+  width: min(100%, 640px);
+  padding: 8px;
+  font-family: var(--ik-font);
+  color: var(--ik-ink);
+  border-radius: 22px;
+  background: linear-gradient(115deg, var(--ik-border-a), var(--ik-border-b), var(--ik-border-c), var(--ik-border-d), var(--ik-border-a), var(--ik-border-b)) 0 0 / 300% 100%;
+  animation: ik-glitter-shimmer-box-border var(--ik-shimmer-time) linear infinite;
+  box-shadow: 0 0 0 3px #ffffff, 7px 8px 0 rgba(90, 10, 80, 0.4);
+}
+.ik-glitter-shimmer-box__inner {
+  position: relative;
+  overflow: hidden;
+  padding: 24px clamp(18px, 5vw, 36px) 26px;
+  background: radial-gradient(ellipse at 20% 0, var(--ik-plum-light), var(--ik-plum) 70%);
+  border-radius: 15px;
+}
+.ik-glitter-shimmer-box__glitter,
+.ik-glitter-shimmer-box__sparks { position: absolute; inset: 0; pointer-events: none; }
+/* two glitter layers with coprime tile sizes twinkle out of step */
+.ik-glitter-shimmer-box__glitter::before,
+.ik-glitter-shimmer-box__glitter::after { content: ""; position: absolute; inset: 0; }
+.ik-glitter-shimmer-box__glitter::before {
+  background:
+    radial-gradient(circle, var(--ik-glitter-a) 0 1px, transparent 1.6px) 3px 7px / 23px 29px,
+    radial-gradient(circle, var(--ik-glitter-b) 0 1.2px, transparent 1.8px) 15px 2px / 37px 31px,
+    radial-gradient(circle, var(--ik-glitter-c) 0 1px, transparent 1.6px) 9px 19px / 43px 41px;
+  opacity: calc(0.35 + var(--ik-level, 2) * 0.2);
+  animation: ik-glitter-shimmer-box-twinkle 2.6s ease-in-out infinite alternate;
+}
+.ik-glitter-shimmer-box__glitter::after {
+  background:
+    radial-gradient(circle, var(--ik-glitter-a) 0 1.3px, transparent 2px) 19px 11px / 47px 37px,
+    radial-gradient(circle, var(--ik-glitter-b) 0 1px, transparent 1.6px) 6px 25px / 29px 33px,
+    radial-gradient(circle, var(--ik-glitter-c) 0 1.2px, transparent 1.8px) 31px 5px / 53px 47px;
+  opacity: calc(0.25 + var(--ik-level, 2) * 0.2);
+  animation: ik-glitter-shimmer-box-twinkle 3.3s ease-in-out -1.5s infinite alternate-reverse;
+}
+.ik-glitter-shimmer-box[data-ik-level="1"] { --ik-level: 1; }
+.ik-glitter-shimmer-box[data-ik-level="2"] { --ik-level: 2; }
+.ik-glitter-shimmer-box[data-ik-level="3"] { --ik-level: 3; }
+.ik-glitter-shimmer-box__spark {
+  position: absolute;
+  left: var(--ik-x);
+  top: var(--ik-y);
+  width: var(--ik-s);
+  height: var(--ik-s);
+  margin: calc(var(--ik-s) / -2) 0 0 calc(var(--ik-s) / -2);
+  background: var(--ik-c, #ffffff);
+  clip-path: polygon(50% 0, 60% 40%, 100% 50%, 60% 60%, 50% 100%, 40% 60%, 0 50%, 40% 40%);
+  filter: drop-shadow(0 0 3px #ffffff);
+  animation: ik-glitter-shimmer-box-spark var(--ik-spark-time) ease-out forwards;
+}
+.ik-glitter-shimmer-box__kicker { position: relative; margin: 0 0 4px; font-size: 13px; letter-spacing: 0.24em; text-transform: uppercase; text-align: center; color: var(--ik-accent); }
+.ik-glitter-shimmer-box__title {
+  position: relative;
+  margin: 0 0 14px;
+  text-align: center;
+  font-size: clamp(26px, 7vw, 44px);
+  line-height: 1.1;
+  font-family: "Comic Sans MS", "Comic Neue", "Chalkboard SE", cursive;
+  background: linear-gradient(100deg, #fff 0%, #ffb8f0 25%, #fff3a8 50%, #a8f0ff 75%, #fff 100%) 0 0 / 250% 100%;
+  -webkit-background-clip: text;
+  background-clip: text;
+  -webkit-text-fill-color: transparent;
+  color: #ffd9f6;
+  animation: ik-glitter-shimmer-box-text 5s linear infinite;
+}
+.ik-glitter-shimmer-box__text { position: relative; margin: 0 0 12px; font-size: 16px; line-height: 1.55; }
+.ik-glitter-shimmer-box__list { position: relative; margin: 0 0 18px; padding-left: 20px; font-size: 15px; line-height: 1.7; list-style: "\2726  "; }
+.ik-glitter-shimmer-box__level { color: var(--ik-accent); }
+.ik-glitter-shimmer-box__more {
+  position: relative;
+  display: block;
+  margin: 0 auto;
+  padding: 9px 22px;
+  font: bold 16px "Comic Sans MS", "Comic Neue", "Chalkboard SE", cursive;
+  color: #3b0a47;
+  background: linear-gradient(#fff6a8, #ffd23d);
+  border: 3px solid;
+  border-color: #fffbd4 #b8860b #b8860b #fffbd4;
+  border-radius: 999px;
+  cursor: pointer;
+}
+.ik-glitter-shimmer-box__more:hover { background: linear-gradient(#ffffff, #ffe36e); }
+.ik-glitter-shimmer-box__more:active { border-color: #b8860b #fffbd4 #fffbd4 #b8860b; }
+.ik-glitter-shimmer-box__more:focus-visible { outline: 3px solid #ffffff; outline-offset: 3px; }
+
+@keyframes ik-glitter-shimmer-box-border {
+  from { background-position: 0 0; }
+  to { background-position: 300% 0; }
+}
+@keyframes ik-glitter-shimmer-box-twinkle {
+  from { opacity: 0.25; transform: translateY(0); }
+  to { opacity: 1; transform: translateY(2px); }
+}
+@keyframes ik-glitter-shimmer-box-spark {
+  0% { transform: scale(0) rotate(0); opacity: 0; }
+  35% { transform: scale(1) rotate(45deg); opacity: 1; }
+  100% { transform: scale(0.2) rotate(120deg); opacity: 0; }
+}
+@keyframes ik-glitter-shimmer-box-text {
+  from { background-position: 0 0; }
+  to { background-position: 250% 0; }
+}
+@media (prefers-reduced-motion: reduce) {
+  .ik-glitter-shimmer-box,
+  .ik-glitter-shimmer-box__glitter::before,
+  .ik-glitter-shimmer-box__glitter::after,
+  .ik-glitter-shimmer-box__title { animation: none; }
+  .ik-glitter-shimmer-box__glitter::before,
+  .ik-glitter-shimmer-box__glitter::after { opacity: 0.7; }
+}

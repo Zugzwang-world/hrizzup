@@ -1,0 +1,28 @@
+{
+  "id": "navigation/tag-cloud-nav",
+  "name": "Weighted tag cloud",
+  "category": "navigation",
+  "pattern": "tag-cloud-nav",
+  "summary": "A tag cloud on lined notebook paper where size and colour follow how often each tag is used, filtering a list of entries.",
+  "tags": ["tag cloud", "tags", "filter", "weighted", "blog", "categories", "notebook"],
+  "aesthetics": ["stationery", "handmade", "zine"],
+  "provenance": "common-pattern",
+  "sources": [],
+  "tokens": {
+    "--ik-paper": "paper colour",
+    "--ik-line": "ruled line colour",
+    "--ik-margin": "margin line and accent colour",
+    "--ik-ink": "main ink colour",
+    "--ik-ink-soft": "secondary text colour",
+    "--ik-hue": "starting hue of the tag colours",
+    "--ik-heading-font": "heading and tag font",
+    "--ik-body-font": "body font",
+    "--ik-min-size": "smallest tag size",
+    "--ik-max-size": "largest tag size"
+  },
+  "slots": ["title", "tags (text and data-ik-weight)", "entries (data-ik-tags, date, link)"],
+  "js": true,
+  "motion": "css",
+  "a11y": "Tags are toggle buttons with aria-pressed; a status line announces how many entries are showing; a Clear button appears while filtered; reduced motion removes the hover tilt.",
+  "seen_on": []
+}

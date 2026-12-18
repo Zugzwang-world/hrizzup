@@ -1,0 +1,28 @@
+{
+  "id": "windows/tooltip-balloon",
+  "name": "Tooltip and balloon help",
+  "category": "windows",
+  "pattern": "tooltip-balloon",
+  "summary": "Yellow hover tooltips and cartoon speech-balloon notices inside a grey control-panel window.",
+  "tags": ["tooltip", "balloon", "help", "notice", "tray", "window"],
+  "aesthetics": ["os-retro", "90s", "web1"],
+  "provenance": "common-pattern",
+  "sources": [],
+  "tokens": {
+    "--ik-font": "all text",
+    "--ik-face": "window and button face",
+    "--ik-light": "bevel highlight",
+    "--ik-dark": "bevel shadow",
+    "--ik-darker": "bevel outer shadow",
+    "--ik-title-a": "title bar gradient start",
+    "--ik-title-b": "title bar gradient end",
+    "--ik-tip-bg": "tooltip and balloon background",
+    "--ik-tip-ink": "tooltip and balloon text",
+    "--ik-ink": "body text",
+    "--ik-delay": "fade-in time"
+  },
+  "slots": ["data-ik-tip texts", "balloon titles and texts", "hover delay (data-ik-delay)", "balloon autoclose (data-ik-autoclose)"],
+  "js": true,
+  "motion": "css",
+  "a11y": "Tooltips show on focus as well as hover with aria-describedby; balloon openers use aria-expanded; Escape closes all; reduced motion removes fades."
+}

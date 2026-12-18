@@ -1,0 +1,87 @@
+/* Demo backdrop: a dark monitor-room wall with faint scanlines. */
+.ik-demo { margin: 0; }
+.ik-demo__stage {
+  min-height: 100vh;
+  box-sizing: border-box;
+  display: grid;
+  place-items: center;
+  padding: 18px;
+  background-color: #0a0d12;
+  background-image: repeating-linear-gradient(0deg, rgba(60, 255, 150, 0.05) 0 1px, transparent 1px 3px);
+}
+
+.ik-progress-goal-bars {
+  --ik-font: "Courier New", Courier, monospace;
+  --ik-screen: #07130d;
+  --ik-text: #b6f7d0;
+  --ik-dim: #6fae8b;
+  --ik-frame: #2a3340;
+  --ik-green: #39e58c;
+  --ik-amber: #ffb62e;
+  --ik-pink: #ff6fb1;
+  --ik-cyan: #4fd8ff;
+  --ik-red: #ff6a5a;
+  --ik-segments: 25;
+  box-sizing: border-box;
+  width: min(820px, 100%);
+  padding: clamp(14px, 3.5vw, 28px);
+  font-family: var(--ik-font);
+  color: var(--ik-text);
+  background: var(--ik-screen);
+  border: 10px solid var(--ik-frame);
+  border-radius: 18px;
+  box-shadow: inset 0 0 40px rgba(57, 229, 140, 0.18), 0 0 0 3px #12161d, 8px 10px 0 4px rgba(0, 0, 0, 0.6);
+}
+.ik-progress-goal-bars__head { margin-bottom: 14px; padding-bottom: 8px; border-bottom: 2px dashed var(--ik-dim); }
+.ik-progress-goal-bars__title { margin: 0; font-size: clamp(22px, 4.5vw, 32px); letter-spacing: 0.08em; color: var(--ik-green); text-shadow: 0 0 8px rgba(57, 229, 140, 0.6); }
+.ik-progress-goal-bars__sub { margin: 4px 0 0; font-size: 14px; color: var(--ik-dim); }
+.ik-progress-goal-bars__list { list-style: none; margin: 0; padding: 0; display: grid; gap: 14px; }
+.ik-progress-goal-bars__goal { --ik-tone: var(--ik-green); display: grid; grid-template-columns: minmax(0, 1fr) auto; gap: 4px 12px; align-items: center; }
+.ik-progress-goal-bars__goal[data-ik-tone="amber"] { --ik-tone: var(--ik-amber); }
+.ik-progress-goal-bars__goal[data-ik-tone="pink"] { --ik-tone: var(--ik-pink); }
+.ik-progress-goal-bars__goal[data-ik-tone="cyan"] { --ik-tone: var(--ik-cyan); }
+.ik-progress-goal-bars__goal[data-ik-tone="red"] { --ik-tone: var(--ik-red); }
+.ik-progress-goal-bars__row { grid-column: 1 / -1; display: flex; flex-wrap: wrap; justify-content: space-between; gap: 2px 10px; font-size: 16px; }
+.ik-progress-goal-bars__name { color: var(--ik-tone); font-weight: bold; }
+.ik-progress-goal-bars__count { color: var(--ik-text); }
+.ik-progress-goal-bars__bar {
+  height: 22px;
+  border: 2px solid var(--ik-tone);
+  padding: 2px;
+  box-sizing: border-box;
+  background: rgba(0, 0, 0, 0.35);
+}
+.ik-progress-goal-bars__fill {
+  height: 100%;
+  width: 0;
+  background: repeating-linear-gradient(90deg, var(--ik-tone) 0 calc(100% / var(--ik-segments) - 3px), transparent calc(100% / var(--ik-segments) - 3px) calc(100% / var(--ik-segments)));
+  background-size: calc(100% / var(--ik-fill-ratio, 1)) 100%;
+  background-repeat: no-repeat;
+  box-shadow: 0 0 10px var(--ik-tone);
+  transition: width 0.45s steps(12, end);
+}
+.ik-progress-goal-bars__btns { display: flex; gap: 6px; }
+.ik-progress-goal-bars__btn,
+.ik-progress-goal-bars__reset {
+  font: inherit;
+  font-weight: bold;
+  min-width: 36px;
+  padding: 3px 8px;
+  color: var(--ik-text);
+  background: transparent;
+  border: 2px solid var(--ik-dim);
+  cursor: pointer;
+}
+.ik-progress-goal-bars__btn:hover,
+.ik-progress-goal-bars__reset:hover { color: var(--ik-screen); background: var(--ik-text); }
+.ik-progress-goal-bars__btn:focus-visible,
+.ik-progress-goal-bars__reset:focus-visible { outline: 3px solid var(--ik-amber); outline-offset: 2px; }
+.ik-progress-goal-bars__goal.is-done .ik-progress-goal-bars__name::after { content: "  [COMPLETE]"; animation: ik-progress-goal-bars-blink 1.6s steps(1) infinite; }
+.ik-progress-goal-bars__foot { display: flex; flex-wrap: wrap; align-items: center; justify-content: space-between; gap: 8px; margin-top: 16px; padding-top: 8px; border-top: 2px dashed var(--ik-dim); }
+.ik-progress-goal-bars__log { margin: 0; font-size: 14px; color: var(--ik-dim); }
+
+@keyframes ik-progress-goal-bars-blink { 50% { opacity: 0.35; } }
+@media (prefers-reduced-motion: reduce) {
+  .ik-progress-goal-bars__fill { transition: none; }
+  .ik-progress-goal-bars__goal.is-done .ik-progress-goal-bars__name::after { animation: none; }
+}

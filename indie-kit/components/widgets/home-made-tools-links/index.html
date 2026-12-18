@@ -1,0 +1,68 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Home-made tools links - indie-kit</title>
+<link rel="stylesheet" href="style.css">
+</head>
+<body class="ik-demo">
+<main class="ik-demo__stage">
+<!-- ik:start -->
+<section class="ik-home-made-tools-links" aria-label="Quick links to my home-made tools">
+  <header class="ik-home-made-tools-links__head">
+    <h1 class="ik-home-made-tools-links__title">Xan's Tool Shed</h1>
+    <p class="ik-home-made-tools-links__sub">everything here was built by me, in an evening, and it mostly works.</p>
+  </header>
+  <nav class="ik-home-made-tools-links__rack" aria-label="Tools">
+    <a href="#" class="ik-home-made-tools-links__tag" data-tool="notepad"><span class="ik-home-made-tools-links__hook"></span>notepad</a>
+    <a href="#" class="ik-home-made-tools-links__tag" data-tool="phone"><span class="ik-home-made-tools-links__hook"></span>web phone</a>
+    <a href="#" class="ik-home-made-tools-links__tag" data-tool="ring"><span class="ik-home-made-tools-links__hook"></span>webring builder</a>
+    <a href="#" class="ik-home-made-tools-links__tag" data-tool="projects"><span class="ik-home-made-tools-links__hook"></span>small projects</a>
+  </nav>
+  <div class="ik-home-made-tools-links__bench">
+    <div class="ik-home-made-tools-links__tool" data-panel="notepad" hidden>
+      <h2 class="ik-home-made-tools-links__h">Notepad</h2>
+      <textarea class="ik-home-made-tools-links__pad" rows="7" aria-label="Notepad text" placeholder="type here. it saves itself."></textarea>
+      <p class="ik-home-made-tools-links__hint" data-field="padinfo">0 words</p>
+    </div>
+    <div class="ik-home-made-tools-links__tool" data-panel="phone" hidden>
+      <h2 class="ik-home-made-tools-links__h">Web phone</h2>
+      <div class="ik-home-made-tools-links__phone">
+        <p class="ik-home-made-tools-links__screen" data-field="screen" aria-live="polite">dial a number</p>
+        <div class="ik-home-made-tools-links__keys"></div>
+        <div class="ik-home-made-tools-links__row">
+          <button type="button" class="ik-home-made-tools-links__btn" data-act="call">call</button>
+          <button type="button" class="ik-home-made-tools-links__btn" data-act="back">&larr;</button>
+          <button type="button" class="ik-home-made-tools-links__btn" data-act="hang">hang up</button>
+        </div>
+      </div>
+    </div>
+    <div class="ik-home-made-tools-links__tool" data-panel="ring" hidden>
+      <h2 class="ik-home-made-tools-links__h">Webring builder</h2>
+      <label class="ik-home-made-tools-links__hint" for="ik-hmtl-sites">site names, separated by commas</label>
+      <input id="ik-hmtl-sites" class="ik-home-made-tools-links__input" type="text" value="mossy.pages, quill-and-bean, tiny.moon, cobalt-cat, old-lamp">
+      <div class="ik-home-made-tools-links__ringbar">
+        <button type="button" class="ik-home-made-tools-links__btn" data-act="prev">&laquo; prev</button>
+        <span class="ik-home-made-tools-links__ringname" data-field="ringname" aria-live="polite"></span>
+        <button type="button" class="ik-home-made-tools-links__btn" data-act="next">next &raquo;</button>
+      </div>
+      <textarea class="ik-home-made-tools-links__code" rows="4" readonly aria-label="Generated ring code" data-field="code"></textarea>
+    </div>
+    <div class="ik-home-made-tools-links__tool" data-panel="projects" hidden>
+      <h2 class="ik-home-made-tools-links__h">Small projects</h2>
+      <ul class="ik-home-made-tools-links__projects">
+        <li><b>pocket dice</b> - rolls a d6 and mocks you gently.</li>
+        <li><b>colour-of-the-day</b> - picks a hex from the date.</li>
+        <li><b>bean counter</b> - tallies the coffees. 412 so far.</li>
+        <li><b>cat clock</b> - tail sways with the seconds. Unfinished.</li>
+      </ul>
+    </div>
+    <p class="ik-home-made-tools-links__empty" data-field="empty">Pick a tool from the rack. They are heavier than they look.</p>
+  </div>
+</section>
+<!-- ik:end -->
+</main>
+<script src="script.js"></script>
+</body>
+</html>

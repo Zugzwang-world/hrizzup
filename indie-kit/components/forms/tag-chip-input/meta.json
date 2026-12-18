@@ -1,0 +1,28 @@
+{
+  "id": "forms/tag-chip-input",
+  "name": "Tag chip input",
+  "category": "forms",
+  "pattern": "tag-chip-input",
+  "summary": "A blog-entry tag box where words turn into removable pills, with suggestions, duplicate warnings and a tag limit.",
+  "tags": ["tags", "chips", "input", "blog", "autocomplete", "form"],
+  "aesthetics": ["2000s", "scene", "handmade"],
+  "provenance": "common-pattern",
+  "sources": [],
+  "tokens": {
+    "--ik-font": "font",
+    "--ik-text": "text colour",
+    "--ik-box-bg": "input box background",
+    "--ik-box-edge": "box and chip border colour",
+    "--ik-chip-bg": "main chip colour",
+    "--ik-chip-text": "chip text colour",
+    "--ik-chip-alt": "every third chip colour",
+    "--ik-focus": "focus ring colour",
+    "--ik-warn": "warning text colour",
+    "--ik-chip-time": "chip pop-in time"
+  },
+  "slots": ["label", "placeholder", "help text", "suggestion list (script.js)", "starting tags", "data-ik-max"],
+  "js": true,
+  "motion": "css",
+  "a11y": "Combobox pattern with listbox suggestions and arrow keys, remove buttons named per tag, status messages in a polite live region; reduced motion removes the pop and shake.",
+  "seen_on": []
+}

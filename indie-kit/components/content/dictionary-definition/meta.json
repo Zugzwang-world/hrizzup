@@ -1,0 +1,26 @@
+{
+  "id": "content/dictionary-definition",
+  "name": "Dictionary definition",
+  "category": "content",
+  "pattern": "dictionary-definition",
+  "summary": "A two-column printed dictionary page with guide words, pronunciation, numbered senses, examples and foldaway notes.",
+  "tags": ["dictionary", "glossary", "definition", "words", "lexicon", "entry"],
+  "aesthetics": ["handmade", "stationery", "minimal"],
+  "provenance": "common-pattern",
+  "sources": [],
+  "tokens": {
+    "--ik-font": "entry text font",
+    "--ik-ui-font": "guide words and pronunciation font",
+    "--ik-paper": "page colour",
+    "--ik-text": "text colour",
+    "--ik-word": "headword colour",
+    "--ik-muted": "examples and notes colour",
+    "--ik-rule": "rule lines",
+    "--ik-accent": "pronunciation and link colour"
+  },
+  "slots": ["guide words", "headword", "pronunciation", "part of speech", "senses", "examples", "origin or usage note", "footer"],
+  "js": false,
+  "motion": "none",
+  "a11y": "Ordered lists for senses and native details elements for notes, so keyboard and screen readers work without script.",
+  "seen_on": []
+}

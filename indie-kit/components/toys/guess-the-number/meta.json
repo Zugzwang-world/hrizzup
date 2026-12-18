@@ -1,0 +1,26 @@
+{
+  "id": "toys/guess-the-number",
+  "name": "Guess the number",
+  "category": "toys",
+  "pattern": "guess-the-number",
+  "summary": "A handheld number-guessing gadget with a green LCD, a shrinking range bar, a hot-and-cold thermometer and a remembered best score.",
+  "tags": ["game", "guess", "number", "lcd", "thermometer", "handheld"],
+  "aesthetics": ["90s", "os-retro", "handmade"],
+  "provenance": "common-pattern",
+  "sources": [],
+  "tokens": {
+    "--ik-font": "device font",
+    "--ik-case": "plastic case colour",
+    "--ik-case-light": "bevel highlight",
+    "--ik-case-dark": "bevel shadow",
+    "--ik-lcd": "LCD background",
+    "--ik-lcd-ink": "LCD text colour",
+    "--ik-key": "button colour",
+    "--ik-hot": "hot end of the thermometer",
+    "--ik-cold": "cold end of the thermometer"
+  },
+  "slots": ["device name", "range (data-ik-max)", "tries allowed (data-ik-tries)"],
+  "js": true,
+  "motion": "css",
+  "a11y": "A real labelled number field and submit button; feedback is in a status region and the history list is labelled; the thermometer is decorative and reduced motion removes its rise."
+}

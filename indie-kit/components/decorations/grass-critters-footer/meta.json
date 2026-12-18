@@ -1,0 +1,33 @@
+{
+  "id": "decorations/grass-critters-footer",
+  "name": "Grass critters footer",
+  "category": "decorations",
+  "pattern": "grass-critters-footer",
+  "summary": "A page footer of three layers of zigzag grass with a crawling snail, a wandering ladybug, a bee and a frog button that hops when poked.",
+  "tags": ["grass", "footer", "snail", "frog", "ladybug", "critters", "meadow"],
+  "aesthetics": ["nature", "handmade", "kawaii", "2000s"],
+  "provenance": "common-pattern",
+  "sources": [],
+  "tokens": {
+    "--ik-sky-top": "sky colour at the top",
+    "--ik-sky-bottom": "sky colour at the horizon",
+    "--ik-grass-back": "back grass layer",
+    "--ik-grass-mid": "middle grass layer",
+    "--ik-grass-front": "front grass layer",
+    "--ik-ground": "soil strip under the links",
+    "--ik-ink": "footer text colour",
+    "--ik-outline": "critter outline colour",
+    "--ik-frog": "frog green",
+    "--ik-frog-dark": "frog shade",
+    "--ik-ladybug": "ladybug shell",
+    "--ik-snail-shell": "snail shell",
+    "--ik-snail-body": "snail body",
+    "--ik-font": "font stack",
+    "--ik-crawl-time": "how long the snail takes to cross the page"
+  },
+  "slots": ["footer sentence", "footer links", "sign text", "frog hop interval (data-ik-hop in ms)"],
+  "js": true,
+  "motion": "css",
+  "a11y": "Critters other than the frog are hidden from assistive tech; the frog is a real button with a label; the footer links are normal with a current-page marker; reduced motion stills every critter and stops auto-hops.",
+  "seen_on": []
+}

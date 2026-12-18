@@ -1,0 +1,30 @@
+{
+  "id": "forms/login-box-mock",
+  "name": "Member login box",
+  "category": "forms",
+  "pattern": "login-box-mock",
+  "summary": "A gothic members-only login card with show-password, remember-me, friendly errors and a pretend sign-in.",
+  "tags": ["login", "members", "password", "form", "gothic", "fan club"],
+  "aesthetics": ["gothic", "spooky", "web1"],
+  "provenance": "common-pattern",
+  "sources": [],
+  "tokens": {
+    "--ik-card": "card background",
+    "--ik-card-edge": "outer frame colour",
+    "--ik-gold": "headings, borders and links",
+    "--ik-ink": "main text",
+    "--ik-muted": "secondary text",
+    "--ik-field": "input background",
+    "--ik-field-edge": "input border",
+    "--ik-accent": "button colour",
+    "--ik-accent-text": "button text",
+    "--ik-ok": "success message colour",
+    "--ik-error": "error message colour",
+    "--ik-font": "font",
+    "--ik-size": "text size"
+  },
+  "slots": ["title and subtitle", "field labels and placeholders", "demo password (data-ik-password)", "messages in script.js", "footer links"],
+  "js": true,
+  "motion": "css",
+  "a11y": "Labelled fields, errors announced through role=alert and aria-invalid, show/hide button with aria-pressed; reduced motion skips the shake."
+}

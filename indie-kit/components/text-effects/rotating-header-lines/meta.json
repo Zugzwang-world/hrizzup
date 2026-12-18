@@ -1,0 +1,32 @@
+{
+  "id": "text-effects/rotating-header-lines",
+  "name": "Rotating header lines",
+  "category": "text-effects",
+  "pattern": "rotating-header-lines",
+  "summary": "A zine masthead whose tagline strip rolls through several lines, with pause and step buttons.",
+  "tags": ["header", "tagline", "rotating", "ticker", "masthead", "zine"],
+  "aesthetics": ["zine", "handmade", "stationery"],
+  "provenance": "observed",
+  "sources": [
+    {
+      "site": "midifreak.online",
+      "url": "https://midifreak.online/",
+      "note": "The page header was seen cycling through different lines of text, apparently driven by a script."
+    }
+  ],
+  "tokens": {
+    "--ik-font-head": "masthead font",
+    "--ik-font-line": "tagline and button font",
+    "--ik-paper": "paper colour",
+    "--ik-ink": "ink and border colour",
+    "--ik-stamp": "red accent for the issue line",
+    "--ik-line-bg": "tagline strip background",
+    "--ik-line-color": "tagline text colour",
+    "--ik-line-size": "tagline text size",
+    "--ik-roll-time": "how long each roll takes"
+  },
+  "slots": ["issue line", "site name", "tagline list items", "interval (data-ik-interval, ms)"],
+  "js": true,
+  "motion": "js",
+  "a11y": "Only the visible line is exposed to screen readers, the strip pauses on hover and when the tab is hidden, has a pause button and step buttons, and starts paused with reduced motion."
+}

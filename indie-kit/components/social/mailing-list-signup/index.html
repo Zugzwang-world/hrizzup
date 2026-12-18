@@ -1,0 +1,41 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Newsletter signup - indie-kit</title>
+<link rel="stylesheet" href="style.css">
+</head>
+<body class="ik-demo">
+<main class="ik-demo__stage">
+<!-- ik:start -->
+<section class="ik-mailing-list-signup" aria-labelledby="ik-mls-title">
+  <div class="ik-mailing-list-signup__stamp" aria-hidden="true"><span>1st class<br>&#9993;</span></div>
+  <div class="ik-mailing-list-signup__postmark" aria-hidden="true">LETTER<br>BOX<br>*</div>
+  <div class="ik-mailing-list-signup__left">
+    <h2 class="ik-mailing-list-signup__title" id="ik-mls-title">The Tuesday Letter</h2>
+    <p class="ik-mailing-list-signup__pitch">One small email with a recipe, a drawing and something I overheard. I will never sell your address, because I have no idea how.</p>
+    <p class="ik-mailing-list-signup__count">&#9733; 312 neighbours already read it</p>
+  </div>
+  <form class="ik-mailing-list-signup__form" novalidate>
+    <label class="ik-mailing-list-signup__label" for="ik-mls-email">Write your address here</label>
+    <input class="ik-mailing-list-signup__input" id="ik-mls-email" type="email" autocomplete="email" placeholder="you@yourplace.invalid">
+    <fieldset class="ik-mailing-list-signup__set">
+      <legend class="ik-mailing-list-signup__legend">How often?</legend>
+      <label class="ik-mailing-list-signup__choice"><input type="radio" name="ik-mls-freq" value="weekly" checked> every Tuesday</label>
+      <label class="ik-mailing-list-signup__choice"><input type="radio" name="ik-mls-freq" value="monthly"> first Tuesday only</label>
+    </fieldset>
+    <button type="submit" class="ik-mailing-list-signup__send">Post me the letter</button>
+    <p class="ik-mailing-list-signup__msg" role="status"></p>
+  </form>
+  <div class="ik-mailing-list-signup__done" hidden>
+    <p class="ik-mailing-list-signup__seal" aria-hidden="true">SIGNED<br>UP!</p>
+    <p class="ik-mailing-list-signup__thanks"></p>
+    <button type="button" class="ik-mailing-list-signup__undo">Oops, wrong address</button>
+  </div>
+</section>
+<!-- ik:end -->
+</main>
+<script src="script.js"></script>
+</body>
+</html>

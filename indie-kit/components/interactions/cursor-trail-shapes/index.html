@@ -1,0 +1,54 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Cursor trail (stars or hearts) - indie-kit</title>
+<link rel="stylesheet" href="style.css">
+</head>
+<body class="ik-demo">
+<main class="ik-demo__stage">
+<!-- ik:start -->
+<div class="ik-cursor-trail-shapes" data-ik-shape="hearts" data-ik-gap="20" data-ik-colors="#ff6fa5,#ffb3d1,#ff9a5c,#8fe3cf,#c9a6ff">
+  <div class="ik-cursor-trail-shapes__layer" aria-hidden="true"></div>
+  <header class="ik-cursor-trail-shapes__banner">
+    <p class="ik-cursor-trail-shapes__kicker">~ open every day until the candy runs out ~</p>
+    <h1 class="ik-cursor-trail-shapes__title">Bunbun's Candy Shop</h1>
+    <p class="ik-cursor-trail-shapes__face" aria-hidden="true">( ^ u ^ )</p>
+  </header>
+  <div class="ik-cursor-trail-shapes__cols">
+    <section class="ik-cursor-trail-shapes__menu" aria-labelledby="ik-cts-menu">
+      <h2 class="ik-cursor-trail-shapes__h" id="ik-cts-menu">Today's sweets</h2>
+      <ul class="ik-cursor-trail-shapes__items">
+        <li><span>Gummy moons</span><b>3 pennies</b></li>
+        <li><span>Fizzy pocket stars</span><b>5 pennies</b></li>
+        <li><span>Strawberry cloud fluff</span><b>8 pennies</b></li>
+        <li><span>Mystery jar (shake it!)</span><b>? pennies</b></li>
+      </ul>
+      <a class="ik-cursor-trail-shapes__link" href="#">leave a review on the guest slate</a>
+    </section>
+    <section class="ik-cursor-trail-shapes__picker" aria-labelledby="ik-cts-pick">
+      <h2 class="ik-cursor-trail-shapes__h" id="ik-cts-pick">Pick your trail</h2>
+      <p class="ik-cursor-trail-shapes__note">Wiggle your mouse over the shop and sweets float up behind it. Touch and drag works too.</p>
+      <div class="ik-cursor-trail-shapes__choices" role="group" aria-label="Trail shape">
+        <button class="ik-cursor-trail-shapes__choice" type="button" data-ik-pick="hearts" aria-pressed="true">hearts</button>
+        <button class="ik-cursor-trail-shapes__choice" type="button" data-ik-pick="stars" aria-pressed="false">stars</button>
+        <button class="ik-cursor-trail-shapes__choice" type="button" data-ik-pick="mixed" aria-pressed="false">both!</button>
+        <button class="ik-cursor-trail-shapes__choice" type="button" data-ik-pick="off" aria-pressed="false">none</button>
+      </div>
+    </section>
+  </div>
+  <div class="ik-cursor-trail-shapes__jars" aria-hidden="true">
+    <span class="ik-cursor-trail-shapes__jar" data-flavour="moon"></span>
+    <span class="ik-cursor-trail-shapes__jar ik-cursor-trail-shapes__jar--b"></span>
+    <span class="ik-cursor-trail-shapes__jar ik-cursor-trail-shapes__jar--c"></span>
+    <span class="ik-cursor-trail-shapes__jar ik-cursor-trail-shapes__jar--d"></span>
+    <span class="ik-cursor-trail-shapes__jar ik-cursor-trail-shapes__jar--e"></span>
+  </div>
+  <p class="ik-cursor-trail-shapes__hours">shop hours: after school until the jars are empty</p>
+</div>
+<!-- ik:end -->
+</main>
+<script src="script.js"></script>
+</body>
+</html>

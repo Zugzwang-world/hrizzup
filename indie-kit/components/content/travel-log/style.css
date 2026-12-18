@@ -1,0 +1,81 @@
+/* Demo backdrop: kraft paper with faint ruled lines, a travel journal on a desk. */
+.ik-demo { margin: 0; }
+.ik-demo__stage {
+  min-height: 100vh;
+  box-sizing: border-box;
+  display: grid;
+  place-items: center;
+  padding: 16px;
+  background-color: #b98d5c;
+  background-image: repeating-linear-gradient(0deg, #00000010 0 1px, transparent 1px 7px), repeating-linear-gradient(90deg, #ffffff10 0 1px, transparent 1px 9px);
+}
+
+.ik-travel-log {
+  --ik-font: Georgia, "Times New Roman", serif;
+  --ik-hand-font: "Comic Sans MS", "Comic Neue", "Chalkboard SE", cursive;
+  --ik-paper: #fbf3dd;
+  --ik-ink: #3b2a1a;
+  --ik-line: #5b4128;
+  --ik-pin: #a8321f;
+  --ik-pin-active: #1f5f7a;
+  --ik-card: #fffdf4;
+  --ik-stamp: #1f5f7a;
+  --ik-sea: #a9d3dc;
+  font-family: var(--ik-font);
+  color: var(--ik-ink);
+  background: var(--ik-paper);
+  border: 3px solid var(--ik-line);
+  box-shadow: 6px 6px 0 #0004;
+  width: min(100%, 840px);
+  box-sizing: border-box;
+  padding: 14px 18px 18px;
+}
+.ik-travel-log *, .ik-travel-log *::before, .ik-travel-log *::after { box-sizing: border-box; }
+.ik-travel-log__title { margin: 0; font: italic 700 clamp(19px, 4.6vw, 28px)/1.15 var(--ik-font); }
+.ik-travel-log__sub { margin: 3px 0 10px; font-size: 14px; font-family: var(--ik-hand-font); }
+.ik-travel-log__layout { display: grid; grid-template-columns: minmax(0, 1.15fr) minmax(0, 1fr); gap: 16px; align-items: start; }
+.ik-travel-log__map { position: relative; border: 3px solid var(--ik-line); background: var(--ik-sea); outline: 2px dashed var(--ik-line); outline-offset: 3px; }
+.ik-travel-log__svg { display: block; width: 100%; height: auto; }
+.ik-travel-log__pins { list-style: none; margin: 0; padding: 0; position: absolute; inset: 0; }
+.ik-travel-log__pins li { position: absolute; transform: translate(-50%, -50%); }
+.ik-travel-log__pin {
+  width: 30px;
+  height: 30px;
+  border-radius: 50% 50% 50% 0;
+  transform: rotate(-45deg);
+  background: var(--ik-pin);
+  color: #fff;
+  border: 2px solid #3b0f08;
+  font: 700 14px var(--ik-font);
+  cursor: pointer;
+  display: grid;
+  place-items: center;
+  padding: 0;
+}
+.ik-travel-log__pin::after { content: attr(aria-label); display: none; }
+.ik-travel-log__pin { text-indent: 0; }
+.ik-travel-log__pin[aria-pressed="true"] { background: var(--ik-pin-active); border-color: #0b2a38; width: 36px; height: 36px; }
+.ik-travel-log__pin:focus-visible { outline: 3px solid #fff; outline-offset: 2px; }
+.ik-travel-log__pin { font-size: 0; }
+.ik-travel-log__pin::before { content: attr(data-n); font: 700 14px var(--ik-font); transform: rotate(45deg); }
+.ik-travel-log__stops { list-style: none; margin: 0 0 10px; padding: 0; display: grid; grid-template-columns: 1fr 1fr; gap: 6px; }
+.ik-travel-log__stop { width: 100%; text-align: left; font: 14px var(--ik-hand-font); color: var(--ik-ink); background: #f0e3bd; border: 2px solid var(--ik-line); padding: 5px 8px; cursor: pointer; }
+.ik-travel-log__stop b { display: block; font-size: 11px; letter-spacing: 0.1em; text-transform: uppercase; color: var(--ik-pin); }
+.ik-travel-log__stop[aria-current="true"] { background: var(--ik-pin-active); color: #fff; border-color: #0b2a38; }
+.ik-travel-log__stop[aria-current="true"] b { color: #ffe59a; }
+.ik-travel-log__stop:focus-visible { outline: 3px solid var(--ik-pin); outline-offset: 2px; }
+.ik-travel-log__card { position: relative; background: var(--ik-card); border: 2px solid var(--ik-line); padding: 12px 14px 12px; background-image: repeating-linear-gradient(transparent 0 23px, #c8d8e655 23px 24px); min-height: 190px; }
+.ik-travel-log__stamp { position: absolute; top: 8px; right: 10px; margin: 0; font: 700 10px/1.1 var(--ik-font); letter-spacing: 0.1em; text-align: center; color: var(--ik-stamp); border: 2px double var(--ik-stamp); padding: 4px 6px; transform: rotate(8deg); }
+.ik-travel-log__place { margin: 0 56px 0 0; font: 700 20px/1.1 var(--ik-hand-font); color: var(--ik-pin); }
+.ik-travel-log__when { margin: 2px 0 8px; font-size: 12.5px; font-style: italic; }
+.ik-travel-log__text { margin: 0; font: 14.5px/1.55 var(--ik-hand-font); }
+.ik-travel-log__rating { margin: 8px 0 0; font-size: 16px; color: var(--ik-pin); letter-spacing: 0.15em; }
+.ik-travel-log.is-flip .ik-travel-log__card { animation: ik-travel-log-flip 0.35s ease-out 1; }
+
+@keyframes ik-travel-log-flip { from { transform: translateY(6px) rotate(-1deg); opacity: 0.4; } to { transform: none; opacity: 1; } }
+@media (max-width: 640px) {
+  .ik-travel-log__layout { grid-template-columns: 1fr; }
+}
+@media (prefers-reduced-motion: reduce) {
+  .ik-travel-log.is-flip .ik-travel-log__card { animation: none; }
+}

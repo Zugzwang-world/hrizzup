@@ -1,0 +1,46 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>MIDI control strip - indie-kit</title>
+<link rel="stylesheet" href="style.css">
+</head>
+<body class="ik-demo">
+<main class="ik-demo__stage">
+<div class="ik-demo__icons" aria-hidden="true">
+  <span class="ik-demo__icon"><i></i>My Tunes</span>
+  <span class="ik-demo__icon"><i></i>Recycle Bin (empty!)</span>
+  <span class="ik-demo__icon"><i></i>readme.txt</span>
+</div>
+<!-- ik:start -->
+<section class="ik-midi-control-strip" aria-label="Media player">
+  <div class="ik-midi-control-strip__titlebar">
+    <span class="ik-midi-control-strip__wintitle">&#9835; Grotto Player 1.0</span>
+    <span class="ik-midi-control-strip__wincontrols" aria-hidden="true"><i>_</i><i>&#9633;</i><i>x</i></span>
+  </div>
+  <div class="ik-midi-control-strip__menu" aria-hidden="true"><span>File</span><span>View</span><span>Play</span><span>Help</span></div>
+  <div class="ik-midi-control-strip__display">
+    <div class="ik-midi-control-strip__lcd">
+      <p class="ik-midi-control-strip__time" aria-label="Elapsed time">00:00</p>
+      <div class="ik-midi-control-strip__ticker"><span class="ik-midi-control-strip__title">Press play to begin</span></div>
+    </div>
+    <div class="ik-midi-control-strip__eq" aria-hidden="true"></div>
+  </div>
+  <input class="ik-midi-control-strip__seek" type="range" min="0" max="1000" value="0" aria-label="Seek">
+  <div class="ik-midi-control-strip__strip" role="group" aria-label="Transport">
+    <button type="button" class="ik-midi-control-strip__btn" data-act="prev" aria-label="Previous track"><svg viewBox="0 0 16 16" aria-hidden="true" xmlns="http://www.w3.org/2000/svg"><path d="M3 3h2v10H3zM13 3v10L6 8z"/></svg></button>
+    <button type="button" class="ik-midi-control-strip__btn" data-act="play" aria-label="Play"><svg viewBox="0 0 16 16" aria-hidden="true" xmlns="http://www.w3.org/2000/svg"><path d="M4 2v12l9-6z"/></svg></button>
+    <button type="button" class="ik-midi-control-strip__btn" data-act="pause" aria-label="Pause"><svg viewBox="0 0 16 16" aria-hidden="true" xmlns="http://www.w3.org/2000/svg"><path d="M3 2h4v12H3zM9 2h4v12H9z"/></svg></button>
+    <button type="button" class="ik-midi-control-strip__btn" data-act="stop" aria-label="Stop"><svg viewBox="0 0 16 16" aria-hidden="true" xmlns="http://www.w3.org/2000/svg"><path d="M3 3h10v10H3z"/></svg></button>
+    <button type="button" class="ik-midi-control-strip__btn" data-act="next" aria-label="Next track"><svg viewBox="0 0 16 16" aria-hidden="true" xmlns="http://www.w3.org/2000/svg"><path d="M11 3h2v10h-2zM3 3l7 5-7 5z"/></svg></button>
+    <button type="button" class="ik-midi-control-strip__btn ik-midi-control-strip__mute" data-act="mute" aria-label="Mute" aria-pressed="false"><svg viewBox="0 0 16 16" aria-hidden="true" xmlns="http://www.w3.org/2000/svg"><path d="M2 6h3l4-3v10l-4-3H2z"/></svg></button>
+    <input class="ik-midi-control-strip__vol" type="range" min="0" max="100" value="60" aria-label="Volume">
+  </div>
+  <div class="ik-midi-control-strip__status"><span class="ik-midi-control-strip__state">Stopped</span><span class="ik-midi-control-strip__count">Track 1 of 5</span></div>
+</section>
+<!-- ik:end -->
+</main>
+<script src="script.js"></script>
+</body>
+</html>

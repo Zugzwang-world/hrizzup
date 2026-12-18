@@ -1,0 +1,27 @@
+{
+  "id": "content/fave-list-icons",
+  "name": "Favourites list with icons",
+  "category": "content",
+  "pattern": "fave-list-icons",
+  "summary": "A kawaii 'my favourite things' grid with SVG icon badges, one-line reasons and agree hearts for visitors.",
+  "tags": ["favourites", "list", "icons", "profile", "likes", "about-me"],
+  "aesthetics": ["kawaii", "y2k", "handmade"],
+  "provenance": "common-pattern",
+  "sources": [],
+  "tokens": {
+    "--ik-card": "card colour",
+    "--ik-ink": "text colour",
+    "--ik-accent": "title, labels and pressed heart",
+    "--ik-border": "borders",
+    "--ik-row": "row background",
+    "--ik-row-on": "agreed row background",
+    "--ik-muted": "reason text colour",
+    "--ik-icon-size": "icon badge size",
+    "--ik-font": "font"
+  },
+  "slots": ["intro line", "icons", "category labels", "favourites and reasons"],
+  "js": true,
+  "motion": "css",
+  "a11y": "Heart buttons have descriptive labels and aria-pressed; tally is a polite live region; reduced motion removes the tilt.",
+  "seen_on": []
+}

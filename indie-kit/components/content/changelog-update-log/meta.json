@@ -1,0 +1,29 @@
+{
+  "id": "content/changelog-update-log",
+  "name": "Changelog / update log",
+  "category": "content",
+  "pattern": "changelog-update-log",
+  "summary": "A grey desktop-window update log with version headings, dated releases, NEW/FIX/TWEAK badges and checkboxes to filter them.",
+  "tags": ["changelog", "updates", "log", "versions", "news", "whats-new"],
+  "aesthetics": ["os-retro", "90s", "web1"],
+  "provenance": "common-pattern",
+  "sources": [],
+  "tokens": {
+    "--ik-font": "interface font",
+    "--ik-mono": "log text font",
+    "--ik-face": "window grey",
+    "--ik-light": "bevel highlight",
+    "--ik-dark": "bevel shadow",
+    "--ik-darkest": "bevel outer shadow",
+    "--ik-title-from": "title bar gradient start",
+    "--ik-title-to": "title bar gradient end",
+    "--ik-paper": "log paper colour",
+    "--ik-new": "NEW badge colour",
+    "--ik-fix": "FIX badge colour",
+    "--ik-tweak": "TWEAK badge colour"
+  },
+  "slots": ["window title", "releases (version and date)", "entries with type and text", "footer line"],
+  "js": true,
+  "motion": "none",
+  "a11y": "The log is a keyboard-focusable scroll region; filters are real checkboxes in labels; badges carry text, not just colour; a status line reports how many entries show."
+}

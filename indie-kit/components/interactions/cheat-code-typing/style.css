@@ -1,0 +1,158 @@
+/* Demo backdrop: black arcade carpet with neon confetti. */
+.ik-demo { margin: 0; }
+.ik-demo__stage {
+  min-height: 100vh;
+  display: grid;
+  place-items: center;
+  padding: 18px;
+  box-sizing: border-box;
+  background-color: #0a0618;
+  background-image:
+    radial-gradient(#ff4fa3 2px, transparent 3px),
+    radial-gradient(#3de0ff 2px, transparent 3px),
+    radial-gradient(#ffe14d 2px, transparent 3px);
+  background-size: 90px 90px, 70px 70px, 110px 110px;
+  background-position: 0 0, 30px 40px, 60px 15px;
+}
+
+.ik-cheat-code-typing {
+  --ik-font: "Courier New", Courier, monospace;
+  --ik-bg: #1c1245;
+  --ik-panel: #2b1b66;
+  --ik-ink: #f3ecff;
+  --ik-dim: #b9a8f0;
+  --ik-hot: #ff4fa3;
+  --ik-cool: #3de0ff;
+  --ik-gold: #ffe14d;
+  --ik-fx-time: 4s;
+  position: relative;
+  width: min(760px, 100%);
+  box-sizing: border-box;
+  overflow: hidden;
+  padding: 18px clamp(12px, 3vw, 28px) 16px;
+  font-family: var(--ik-font);
+  color: var(--ik-ink);
+  background-color: var(--ik-bg);
+  background-image: repeating-linear-gradient(0deg, rgba(0, 0, 0, 0.22) 0 2px, transparent 2px 4px);
+  border: 4px solid var(--ik-hot);
+  box-shadow: 0 0 0 4px #000, 0 0 0 8px var(--ik-cool), 10px 12px 0 8px rgba(0, 0, 0, 0.6);
+  transition: rotate 0.5s cubic-bezier(0.3, 1.8, 0.5, 1);
+}
+.ik-cheat-code-typing > * { position: relative; z-index: 1; }
+.ik-cheat-code-typing > .ik-cheat-code-typing__fx { position: absolute; inset: 0; z-index: 0; pointer-events: none; overflow: hidden; }
+.ik-cheat-code-typing__head { text-align: center; margin-bottom: 12px; }
+.ik-cheat-code-typing__title {
+  margin: 0;
+  font-family: Impact, "Arial Narrow Bold", sans-serif;
+  font-weight: normal;
+  font-size: clamp(32px, 9vw, 58px);
+  letter-spacing: 0.08em;
+  text-transform: uppercase;
+  color: var(--ik-gold);
+  text-shadow: 3px 3px 0 var(--ik-hot), 6px 6px 0 #000;
+}
+.ik-cheat-code-typing__tag { margin: 4px 0 0; font-size: 13px; color: var(--ik-cool); letter-spacing: 0.1em; }
+.ik-cheat-code-typing__body {
+  padding: 12px clamp(10px, 2.5vw, 20px);
+  background: var(--ik-panel);
+  border: 3px solid;
+  border-color: #6c53d6 #120a33 #120a33 #6c53d6;
+}
+.ik-cheat-code-typing__lore { margin: 0 0 12px; font-size: 14px; line-height: 1.5; color: var(--ik-ink); }
+.ik-cheat-code-typing__codes {
+  list-style: none;
+  margin: 0;
+  padding: 0;
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(190px, 1fr));
+  gap: 8px;
+}
+.ik-cheat-code-typing__code {
+  padding: 8px 10px;
+  font-size: 13px;
+  color: var(--ik-dim);
+  background: #170e3d;
+  border: 2px dashed #5b46b8;
+}
+.ik-cheat-code-typing__word {
+  display: inline-block;
+  min-width: 5.5ch;
+  font-size: 18px;
+  font-weight: bold;
+  letter-spacing: 0.12em;
+  color: #8573d1;
+}
+.ik-cheat-code-typing__code.is-found { border-style: solid; border-color: var(--ik-gold); color: var(--ik-ink); }
+.ik-cheat-code-typing__code.is-found .ik-cheat-code-typing__word { color: var(--ik-gold); text-transform: uppercase; }
+.ik-cheat-code-typing__bar { margin-top: 12px; display: grid; gap: 10px; }
+.ik-cheat-code-typing__buffer {
+  margin: 0;
+  min-height: 1.5em;
+  padding: 6px 10px;
+  font-size: 18px;
+  color: var(--ik-cool);
+  background: #050212;
+  border: 2px solid #000;
+  box-shadow: inset 0 0 0 2px #2a2a5a;
+  overflow: hidden;
+  white-space: nowrap;
+}
+.ik-cheat-code-typing__cursor { animation: ik-cheat-code-typing-blink 1.2s steps(1) infinite; }
+.ik-cheat-code-typing__form { display: flex; flex-wrap: wrap; gap: 8px; align-items: center; font-size: 13px; }
+.ik-cheat-code-typing__label { flex: 1 1 100%; color: var(--ik-dim); }
+.ik-cheat-code-typing__input {
+  flex: 1 1 140px;
+  min-width: 0;
+  font: inherit;
+  font-size: 16px;
+  padding: 6px 8px;
+  color: var(--ik-ink);
+  background: #050212;
+  border: 2px solid var(--ik-cool);
+}
+.ik-cheat-code-typing__go {
+  font: inherit;
+  font-weight: bold;
+  padding: 7px 16px;
+  color: #1c1245;
+  background: var(--ik-gold);
+  border: 3px solid;
+  border-color: #fff4a8 #a88a00 #a88a00 #fff4a8;
+  cursor: pointer;
+  text-transform: uppercase;
+}
+.ik-cheat-code-typing__input:focus-visible,
+.ik-cheat-code-typing__go:focus-visible { outline: 3px solid var(--ik-hot); outline-offset: 2px; }
+.ik-cheat-code-typing__status { margin: 10px 0 0; font-size: 13px; color: var(--ik-gold); text-align: center; min-height: 1.3em; }
+
+/* Effects: each one is a state on the root, text stays readable throughout. */
+.ik-cheat-code-typing__bit {
+  position: absolute;
+  top: -30px;
+  font-size: 22px;
+  line-height: 1;
+  animation: ik-cheat-code-typing-fall var(--ik-fall, 3s) linear forwards;
+}
+.ik-cheat-code-typing__bit--ghost {
+  top: auto;
+  font-size: 34px;
+  opacity: 0.7;
+  animation: ik-cheat-code-typing-drift var(--ik-fall, 6s) linear forwards;
+}
+.ik-cheat-code-typing.is-disco { animation: ik-cheat-code-typing-hue 2.4s linear infinite; }
+.ik-cheat-code-typing.is-tilt { rotate: -3deg; }
+@keyframes ik-cheat-code-typing-fall {
+  to { transform: translateY(var(--ik-drop, 600px)) rotate(200deg); opacity: 0.2; }
+}
+@keyframes ik-cheat-code-typing-drift {
+  from { transform: translateX(-60px); }
+  to { transform: translateX(var(--ik-drop, 900px)) translateY(-30px); }
+}
+@keyframes ik-cheat-code-typing-hue { to { filter: hue-rotate(360deg); } }
+@keyframes ik-cheat-code-typing-blink { 50% { opacity: 0; } }
+@media (prefers-reduced-motion: reduce) {
+  .ik-cheat-code-typing { transition: none; }
+  .ik-cheat-code-typing.is-disco { animation: none; filter: hue-rotate(60deg); }
+  .ik-cheat-code-typing__bit { animation-duration: 0.01s; }
+  .ik-cheat-code-typing__cursor { animation: none; }
+}

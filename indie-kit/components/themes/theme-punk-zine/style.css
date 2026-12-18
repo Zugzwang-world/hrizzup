@@ -1,0 +1,95 @@
+/* Demo backdrop: punk zine wallpaper behind the page. */
+.ik-demo { margin: 0; }
+.ik-demo__stage { min-height: 100vh; display: grid; place-items: center; padding: 16px; box-sizing: border-box; background-color: #8c8c88; background-image: repeating-linear-gradient(135deg, rgba(0,0,0,0.12) 0 2px, transparent 2px 9px); }
+
+/* Token declarations: change these to re-skin the page. */
+.ik-theme-punk-zine {
+  --ik-bg: #d6d6d0;
+  --ik-surface: #f7f7f2;
+  --ik-text: #101010;
+  --ik-accent: #c4003f;
+  --ik-accent-text: #ffffff;
+  --ik-border: #101010;
+  --ik-font-head: Impact, "Arial Narrow Bold", sans-serif;
+  --ik-font-body: "Courier New", Courier, monospace;
+  --ik-badge-bg: #101010;
+  --ik-badge-text: #f7f7f2;
+  --ik-digit-bg: #101010;
+  --ik-digit-color: #f7f7f2;
+  --ik-bw: 3px;
+  --ik-radius: 0px;
+}
+
+.ik-theme-punk-zine { 
+  
+  font-family: var(--ik-font-body); color: var(--ik-text); background: var(--ik-bg);
+  box-sizing: border-box; width: 100%; max-width: 880px; margin: 0 auto; padding: clamp(8px, 2.4vw, 16px);
+  position: relative; font-size: 14px; line-height: 1.4; overflow: hidden;
+}
+.ik-theme-punk-zine *, .ik-theme-punk-zine *::before, .ik-theme-punk-zine *::after { box-sizing: border-box; }
+.ik-theme-punk-zine__banner { background: var(--ik-surface); border: var(--ik-bw) solid var(--ik-border); border-radius: var(--ik-radius); padding: 10px 14px; text-align: center; margin: 0 0 8px; position: relative; }
+.ik-theme-punk-zine__title { font-family: var(--ik-font-head); color: var(--ik-accent); font-size: clamp(22px, 6vw, 38px); line-height: 1.1; margin: 0; }
+.ik-theme-punk-zine__tag { margin: 3px 0 0; font-size: 13px; }
+.ik-theme-punk-zine__nav ul { display: flex; flex-wrap: wrap; gap: 6px; list-style: none; margin: 0 0 8px; padding: 0; }
+.ik-theme-punk-zine__nav a { display: block; padding: 4px 11px; border: 1px solid var(--ik-border); background: var(--ik-surface); color: var(--ik-text); text-decoration: none; font-family: var(--ik-font-head); font-size: 13px; border-radius: var(--ik-radius); }
+.ik-theme-punk-zine__nav a[aria-current] { background: var(--ik-accent); color: var(--ik-accent-text); }
+.ik-theme-punk-zine__nav a:hover { text-decoration: underline; }
+.ik-theme-punk-zine__nav a:focus-visible, .ik-theme-punk-zine__badge:focus-visible { outline: 3px solid var(--ik-accent); outline-offset: 2px; }
+.ik-theme-punk-zine__body { display: grid; grid-template-columns: minmax(0, 1fr) minmax(0, 215px); gap: 10px; align-items: start; }
+.ik-theme-punk-zine__main, .ik-theme-punk-zine__widgets { min-width: 0; }
+.ik-theme-punk-zine__box { background: var(--ik-surface); border: var(--ik-bw) solid var(--ik-border); border-radius: var(--ik-radius); padding: 10px 12px; margin: 0 0 10px; position: relative; }
+.ik-theme-punk-zine__box h2 { font-family: var(--ik-font-head); color: var(--ik-accent); font-size: 17px; margin: 0 0 6px; line-height: 1.2; }
+.ik-theme-punk-zine__box p { margin: 0 0 6px; }
+.ik-theme-punk-zine__box p:last-child { margin-bottom: 0; }
+.ik-theme-punk-zine__list { list-style: none; margin: 0; padding: 0; }
+.ik-theme-punk-zine__list li { padding: 4px 0; border-top: 1px dotted var(--ik-border); }
+.ik-theme-punk-zine__list li:first-child { border-top: 0; padding-top: 0; }
+.ik-theme-punk-zine__date { display: block; font-weight: bold; font-size: 12px; color: var(--ik-accent); }
+.ik-theme-punk-zine__badges { display: grid; grid-template-columns: 1fr 1fr; gap: 6px; margin: 0 0 10px; }
+.ik-theme-punk-zine__badge { display: flex; align-items: center; justify-content: center; text-align: center; min-height: 36px; padding: 3px 4px; font-size: 11px; line-height: 1.15; border: 1px solid var(--ik-border); background: var(--ik-badge-bg); color: var(--ik-badge-text); text-decoration: none; font-weight: bold; border-radius: var(--ik-radius); }
+.ik-theme-punk-zine__badge:hover { filter: brightness(1.12); }
+.ik-theme-punk-zine__digits { margin: 4px 0 0; }
+.ik-theme-punk-zine__digits > [aria-hidden] { display: flex; gap: 2px; justify-content: center; }
+.ik-theme-punk-zine__digit { display: block; min-width: 1.4em; text-align: center; padding: 2px 3px; background: var(--ik-digit-bg); color: var(--ik-digit-color); font-family: "Courier New", Courier, monospace; font-weight: bold; font-size: 18px; border: 1px solid var(--ik-border); }
+.ik-theme-punk-zine__counter { text-align: center; }
+.ik-theme-punk-zine__counter p { font-size: 12px; }
+.ik-theme-punk-zine__footer { margin: 4px 0 0; padding: 6px 4px 0; text-align: center; font-size: 12px; border-top: 1px solid var(--ik-border); position: relative; }
+.ik-theme-punk-zine__sr { position: absolute; width: 1px; height: 1px; overflow: hidden; clip-path: inset(50%); white-space: nowrap; }
+@media (max-width: 560px) { .ik-theme-punk-zine__body { grid-template-columns: minmax(0, 1fr); } }
+
+/* Theme: punk zine signature decorations */
+
+.ik-theme-punk-zine { background-image: radial-gradient(rgba(0,0,0,0.18) 1px, transparent 1.4px), repeating-linear-gradient(0deg, rgba(0,0,0,0.05) 0 1px, transparent 1px 4px); background-size: 7px 7px, auto; }
+.ik-theme-punk-zine__banner { background: var(--ik-surface); transform: rotate(-1.2deg); box-shadow: 5px 5px 0 var(--ik-text); padding: 12px 10px 14px; }
+.ik-theme-punk-zine__banner::before, .ik-theme-punk-zine__about::before { content: ""; position: absolute; top: -10px; left: 14%; width: 70px; height: 20px; background: rgba(230, 210, 120, 0.78); transform: rotate(-4deg); border-left: 2px dotted rgba(0,0,0,0.25); border-right: 2px dotted rgba(0,0,0,0.25); }
+.ik-theme-punk-zine__title { font-size: clamp(24px, 6.5vw, 46px); letter-spacing: 0.02em; }
+.ik-theme-punk-zine__cut { display: inline-block; padding: 0 4px; margin: 0 1px; line-height: 1.15; }
+.ik-theme-punk-zine__cut--0 { background: #101010; color: #f7f7f2; transform: rotate(-4deg); }
+.ik-theme-punk-zine__cut--1 { background: #ffffff; color: #101010; border: 2px solid #101010; transform: rotate(3deg); font-family: Georgia, serif; }
+.ik-theme-punk-zine__cut--2 { background: #c4003f; color: #ffffff; transform: rotate(-2deg) translateY(2px); }
+.ik-theme-punk-zine__cut--3 { background: #f2e86b; color: #101010; transform: rotate(5deg); font-family: "Courier New", monospace; }
+.ik-theme-punk-zine__cut--4 { background: #d6d6d0; color: #101010; transform: rotate(-3deg) translateY(-2px); border: 2px dashed #101010; }
+.ik-theme-punk-zine__tag { text-transform: lowercase; font-weight: bold; }
+.ik-theme-punk-zine__nav ul { gap: 8px; padding: 2px 4px; }
+.ik-theme-punk-zine__nav li:nth-child(odd) { transform: rotate(-2deg); }
+.ik-theme-punk-zine__nav li:nth-child(even) { transform: rotate(1.8deg); }
+.ik-theme-punk-zine__nav a { background: #f2e86b; border: 2px solid var(--ik-text); text-transform: uppercase; font-family: var(--ik-font-body); font-weight: bold; letter-spacing: 0.04em; }
+.ik-theme-punk-zine__nav li:nth-child(3) a { background: #ffffff; }
+.ik-theme-punk-zine__nav a[aria-current] { background: var(--ik-text); color: var(--ik-surface); }
+.ik-theme-punk-zine__box { box-shadow: 4px 4px 0 rgba(16,16,16,0.85); }
+.ik-theme-punk-zine__about { transform: rotate(0.6deg); }
+.ik-theme-punk-zine__updates { transform: rotate(-0.7deg); background: #ffffff; }
+.ik-theme-punk-zine__status { transform: rotate(1.5deg); background: #f2e86b; }
+.ik-theme-punk-zine__status::after { content: ""; position: absolute; right: 8px; top: -8px; width: 10px; height: 22px; border: 3px solid #5c5c5c; border-radius: 3px; background: #b9b9b9; transform: rotate(8deg); }
+.ik-theme-punk-zine__box h2 { background: var(--ik-text); color: var(--ik-surface); display: inline-block; padding: 0 8px; transform: rotate(-1deg); text-transform: uppercase; letter-spacing: 0.06em; font-weight: normal; }
+.ik-theme-punk-zine__status h2 { background: var(--ik-accent); }
+.ik-theme-punk-zine__date { background: var(--ik-text); color: var(--ik-surface); display: inline-block; padding: 0 5px; margin-right: 4px; }
+.ik-theme-punk-zine__badge { border-width: 2px; transform: rotate(-2deg); font-family: Impact, sans-serif; letter-spacing: 0.06em; font-weight: normal; font-size: 12px; }
+.ik-theme-punk-zine__badge:nth-child(2) { background: #c4003f; color: #fff; transform: rotate(2deg); }
+.ik-theme-punk-zine__badge:nth-child(3) { background: #f7f7f2; color: #101010; transform: rotate(1deg); }
+.ik-theme-punk-zine__badge:nth-child(4) { transform: rotate(-1deg); }
+.ik-theme-punk-zine__counter { background: #ffffff; transform: rotate(-1deg); }
+.ik-theme-punk-zine__digit { font-family: Impact, sans-serif; font-weight: normal; border-width: 2px; }
+.ik-theme-punk-zine__digit:nth-child(odd) { transform: rotate(-4deg); }
+.ik-theme-punk-zine__digit:nth-child(even) { transform: rotate(3deg); background: #c4003f; }
+.ik-theme-punk-zine__footer { border-top: 3px dashed var(--ik-text); font-weight: bold; }

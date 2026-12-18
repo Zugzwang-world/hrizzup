@@ -1,0 +1,53 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Fanlisting badge grid - indie-kit</title>
+<link rel="stylesheet" href="style.css">
+</head>
+<body class="ik-demo">
+<main class="ik-demo__stage">
+<!-- ik:start -->
+<section class="ik-fanlisting-badge-grid" aria-labelledby="ik-fl-title">
+  <header class="ik-fanlisting-badge-grid__head">
+    <h2 id="ik-fl-title" class="ik-fanlisting-badge-grid__title">Fanlistings &amp; Cliques</h2>
+    <p class="ik-fanlisting-badge-grid__sub">Forty things I am officially a fan of, and the clubs I belong to for them.</p>
+  </header>
+  <div class="ik-fanlisting-badge-grid__filters" role="group" aria-label="Filter fanlistings">
+    <button type="button" class="ik-fanlisting-badge-grid__chip" data-ik-cat="all" aria-pressed="true">everything</button>
+    <button type="button" class="ik-fanlisting-badge-grid__chip" data-ik-cat="food" aria-pressed="false">food</button>
+    <button type="button" class="ik-fanlisting-badge-grid__chip" data-ik-cat="nature" aria-pressed="false">nature</button>
+    <button type="button" class="ik-fanlisting-badge-grid__chip" data-ik-cat="sound" aria-pressed="false">sound</button>
+    <button type="button" class="ik-fanlisting-badge-grid__chip" data-ik-cat="craft" aria-pressed="false">craft</button>
+    <button type="button" class="ik-fanlisting-badge-grid__chip" data-ik-cat="places" aria-pressed="false">places</button>
+  </div>
+  <ul class="ik-fanlisting-badge-grid__grid"></ul>
+  <p class="ik-fanlisting-badge-grid__detail" aria-live="polite">Pick a badge to see my member number.</p>
+  <div class="ik-fanlisting-badge-grid__cliques">
+    <details class="ik-fanlisting-badge-grid__list" open>
+      <summary>Cliques I belong to (6 shown)</summary>
+      <ul>
+        <li><a href="#">The Society of People Who Like Toast Edges</a> <small>31 members</small></li>
+        <li><a href="#">Moths Are Fine, Actually</a> <small>74 members</small></li>
+        <li><a href="#">Rainy Window Appreciation</a> <small>112 members</small></li>
+        <li><a href="#">Cassette Rewinders United</a> <small>19 members</small></li>
+        <li><a href="#">Lighthouse Lovers, Inland Branch</a> <small>26 members</small></li>
+        <li><a href="#">Friends of the Last Biscuit</a> <small>9 members</small></li>
+      </ul>
+    </details>
+    <details class="ik-fanlisting-badge-grid__list">
+      <summary>Cliques I run (3)</summary>
+      <ul>
+        <li><a href="#">Cardigan Weather Club</a> <small>64 members, open</small></li>
+        <li><a href="#">Hand-Drawn Maps</a> <small>22 members, open</small></li>
+        <li><a href="#">Kettle Sounds</a> <small>7 members, recruiting</small></li>
+      </ul>
+    </details>
+  </div>
+</section>
+<!-- ik:end -->
+</main>
+<script src="script.js"></script>
+</body>
+</html>

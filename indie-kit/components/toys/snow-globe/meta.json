@@ -1,0 +1,30 @@
+{
+  "id": "toys/snow-globe",
+  "name": "Snow globe",
+  "category": "toys",
+  "pattern": "snow-globe",
+  "summary": "A glass snow globe with a tiny lit village: shake it, drag it or press the button and the snow swirls, then settles.",
+  "tags": ["snow", "globe", "shake", "toy", "winter", "canvas", "playable"],
+  "aesthetics": ["cottagecore", "handmade", "nature"],
+  "provenance": "common-pattern",
+  "sources": [],
+  "tokens": {
+    "--ik-font": "font of the note and plaque",
+    "--ik-sky-top": "night sky colour at the top of the globe",
+    "--ik-sky-bottom": "sky colour near the horizon",
+    "--ik-flake": "snowflake colour",
+    "--ik-ground": "snowy ground fill",
+    "--ik-roof": "cottage roof colour",
+    "--ik-glow": "lit window colour",
+    "--ik-wood": "wood colour of base and shelf",
+    "--ik-wood-dark": "dark end of the wood",
+    "--ik-brass": "brass plaque colour",
+    "--ik-paper": "note paper colour",
+    "--ik-ink": "note text colour",
+    "--ik-accent": "red accent for buttons and headings"
+  },
+  "slots": ["plaque text", "note title, text and hint", "flake count (data-ik-flakes)", "status messages in script.js", "the village drawing (inline SVG)"],
+  "js": true,
+  "motion": "js",
+  "a11y": "The globe is a real button (Enter or Space shakes it) and the Shake and Settle buttons work from the keyboard; the status line is polite; with reduced motion the snow is scattered once and then lies still."
+}

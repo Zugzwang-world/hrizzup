@@ -1,0 +1,45 @@
+{
+  "id": "social/button-wall-varied-badge-field",
+  "name": "Button wall: varied badge field",
+  "category": "social",
+  "pattern": "button-wall-88x31",
+  "summary": "A dense wrapping field of badges in many sizes and styles, from tiny squares to big blocks, with a button that shakes the pile.",
+  "tags": [
+    "badges",
+    "buttons",
+    "dense",
+    "mixed-sizes",
+    "wall",
+    "shuffle"
+  ],
+  "aesthetics": [
+    "web1",
+    "maximalist",
+    "90s"
+  ],
+  "provenance": "observed",
+  "sources": [
+    {
+      "site": "sweetheartmemory.neocities.org",
+      "url": "https://sweetheartmemory.neocities.org/home",
+      "note": "The densest part of the page was a wrapping field of small badge buttons in varied sizes and styles."
+    }
+  ],
+  "tokens": {
+    "--ik-font": "body font",
+    "--ik-page": "card background",
+    "--ik-ink": "text colour",
+    "--ik-edge": "frame and button colour",
+    "--ik-gap": "space between badges",
+    "--ik-pop": "highlight colour"
+  },
+  "slots": [
+    "title and subtitle",
+    "number of badges (data-ik-count)",
+    "shapes list, palettes and names in script.js"
+  ],
+  "js": true,
+  "motion": "css",
+  "a11y": "Each badge is a link with an accessible name, focus is clearly outlined, the count is a polite live region, and reduced motion removes the wiggle and shake.",
+  "seen_on": []
+}

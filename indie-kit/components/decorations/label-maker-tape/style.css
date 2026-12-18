@@ -1,0 +1,174 @@
+.ik-demo { margin: 0; }
+.ik-demo__stage {
+  min-height: 100vh;
+  box-sizing: border-box;
+  display: grid;
+  place-items: center;
+  padding: 14px;
+  background-color: #b8a07a;
+  background-image: repeating-linear-gradient(0deg, rgba(60, 40, 10, 0.12) 0 1px, transparent 1px 7px), repeating-linear-gradient(90deg, rgba(255, 255, 255, 0.07) 0 3px, transparent 3px 19px);
+}
+
+.ik-label-maker-tape {
+  --ik-body: #d6402b;
+  --ik-body-dark: #8e2314;
+  --ik-body-light: #ff7a62;
+  --ik-lcd: #b7c7a0;
+  --ik-lcd-ink: #1f2a14;
+  --ik-tape-navy: #1b2f66;
+  --ik-tape-clear: #eaf2f0;
+  --ik-tape-sun: #ffd23a;
+  --ik-tape-red: #c4262e;
+  --ik-tray: #f4ecd9;
+  --ik-ink: #2b1d12;
+  --ik-font: "Courier New", Courier, monospace;
+  display: flex;
+  flex-wrap: wrap;
+  gap: 20px;
+  align-items: flex-start;
+  justify-content: center;
+  width: min(100%, 860px);
+  font-family: var(--ik-font);
+  color: var(--ik-ink);
+}
+.ik-label-maker-tape__device {
+  position: relative;
+  flex: 1 1 320px;
+  max-width: 400px;
+  box-sizing: border-box;
+  margin: 0;
+  padding: 18px 20px 34px;
+  border-radius: 26px 26px 14px 14px;
+  background: linear-gradient(160deg, var(--ik-body-light), var(--ik-body) 30%, var(--ik-body-dark));
+  border: 3px solid #4d0f06;
+  box-shadow: inset 0 2px 0 rgba(255, 255, 255, 0.5), 6px 8px 0 rgba(40, 20, 0, 0.45);
+  color: #fff;
+}
+.ik-label-maker-tape__brand { margin: 0 0 12px; font: bold 18px Impact, "Arial Narrow Bold", sans-serif; letter-spacing: 0.12em; text-shadow: 1px 1px 0 #4d0f06; }
+.ik-label-maker-tape__brand span { display: block; font: 12px "Courier New", Courier, monospace; letter-spacing: 0.04em; font-style: italic; }
+.ik-label-maker-tape__screen { display: block; padding: 8px 10px 10px; background: #2b2f26; border: 3px solid; border-color: #121510 #5c6154 #5c6154 #121510; }
+.ik-label-maker-tape__screen-title { display: block; margin-bottom: 4px; color: #c9d6b5; font-size: 11px; letter-spacing: 0.1em; }
+.ik-label-maker-tape__input {
+  display: block;
+  width: 100%;
+  box-sizing: border-box;
+  padding: 8px 8px;
+  font: bold 18px var(--ik-font);
+  letter-spacing: 0.08em;
+  text-transform: uppercase;
+  color: var(--ik-lcd-ink);
+  background: var(--ik-lcd);
+  border: 0;
+  box-shadow: inset 2px 2px 0 rgba(0, 0, 0, 0.35);
+}
+.ik-label-maker-tape__input:focus-visible { outline: 3px solid #ffe45e; outline-offset: 2px; }
+.ik-label-maker-tape__carts { margin: 14px 0 0; padding: 0; border: 0; display: flex; flex-wrap: wrap; gap: 8px; }
+.ik-label-maker-tape__carts legend { padding: 0; margin-bottom: 6px; font-size: 12px; letter-spacing: 0.08em; text-transform: uppercase; }
+.ik-label-maker-tape__cart { position: relative; display: block; }
+.ik-label-maker-tape__cart input { position: absolute; opacity: 0; inset: 0; margin: 0; cursor: pointer; }
+.ik-label-maker-tape__cart span {
+  display: block;
+  padding: 5px 12px;
+  font-size: 13px;
+  font-weight: bold;
+  border: 3px solid;
+  border-color: #fff6 #0006 #0006 #fff6;
+  background: var(--k);
+  color: var(--kt);
+}
+.ik-label-maker-tape__cart--navy { --k: var(--ik-tape-navy); --kt: #ffffff; }
+.ik-label-maker-tape__cart--clear { --k: var(--ik-tape-clear); --kt: #1a1a1a; }
+.ik-label-maker-tape__cart--sun { --k: var(--ik-tape-sun); --kt: #1a1a1a; }
+.ik-label-maker-tape__cart--red { --k: var(--ik-tape-red); --kt: #ffffff; }
+.ik-label-maker-tape__cart input:checked + span { outline: 3px solid #fff; outline-offset: 2px; }
+.ik-label-maker-tape__cart input:focus-visible + span { outline: 3px dashed #ffe45e; outline-offset: 3px; }
+.ik-label-maker-tape__row { display: flex; gap: 10px; margin-top: 16px; flex-wrap: wrap; }
+.ik-label-maker-tape__print,
+.ik-label-maker-tape__clear {
+  padding: 8px 20px;
+  font: bold 16px var(--ik-font);
+  letter-spacing: 0.1em;
+  cursor: pointer;
+  color: #fff;
+  background: #2b2f26;
+  border: 3px solid;
+  border-color: #6d7466 #0c0e0a #0c0e0a #6d7466;
+}
+.ik-label-maker-tape__clear { font-size: 13px; letter-spacing: 0.02em; background: #4a4034; }
+.ik-label-maker-tape__print:active,
+.ik-label-maker-tape__clear:active { border-color: #0c0e0a #6d7466 #6d7466 #0c0e0a; }
+.ik-label-maker-tape__print:focus-visible,
+.ik-label-maker-tape__clear:focus-visible { outline: 3px solid #ffe45e; outline-offset: 2px; }
+.ik-label-maker-tape__slot { position: absolute; right: -3px; bottom: 26px; width: 12px; height: 54px; background: #1a0804; border-radius: 3px 0 0 3px; }
+.ik-label-maker-tape__tray {
+  flex: 1 1 320px;
+  max-width: 420px;
+  box-sizing: border-box;
+  padding: 16px 16px 14px;
+  background: var(--ik-tray);
+  border: 3px solid #5e4630;
+  box-shadow: 6px 8px 0 rgba(40, 20, 0, 0.45);
+}
+.ik-label-maker-tape__tray-title { margin: 0 0 12px; font-size: 13px; letter-spacing: 0.14em; text-transform: uppercase; }
+.ik-label-maker-tape__list { list-style: none; margin: 0; padding: 0; display: flex; flex-direction: column; gap: 12px; align-items: flex-start; min-height: 150px; }
+.ik-label-maker-tape__hint { margin: 12px 0 0; font-size: 12px; line-height: 1.4; }
+.ik-label-maker-tape__label {
+  --bg: var(--ik-tape-navy);
+  --fg: #ffffff;
+  position: relative;
+  display: flex;
+  align-items: center;
+  gap: 8px;
+  max-width: 100%;
+  box-sizing: border-box;
+  padding: 6px 8px 6px 16px;
+  font: bold 20px/1.1 var(--ik-font);
+  letter-spacing: 0.1em;
+  text-transform: uppercase;
+  color: var(--fg);
+  background: linear-gradient(rgba(255, 255, 255, 0.28), transparent 35%, rgba(0, 0, 0, 0.22)), var(--bg);
+  border-radius: 3px;
+  box-shadow: 0 2px 0 rgba(0, 0, 0, 0.35), inset 0 0 0 2px rgba(255, 255, 255, 0.18);
+  animation: ik-label-maker-tape-print 0.5s steps(10, end);
+}
+.ik-label-maker-tape__label > span {
+  min-width: 0;
+  overflow-wrap: anywhere;
+  text-shadow: 1px 1px 0 rgba(0, 0, 0, 0.55), -1px -1px 0 rgba(255, 255, 255, 0.35);
+}
+.ik-label-maker-tape__label--clear { --bg: var(--ik-tape-clear); --fg: #14181a; }
+.ik-label-maker-tape__label--clear > span { text-shadow: 1px 1px 0 rgba(255, 255, 255, 0.9), -1px -1px 0 rgba(0, 0, 0, 0.25); }
+.ik-label-maker-tape__label--sun { --bg: var(--ik-tape-sun); --fg: #1a1408; }
+.ik-label-maker-tape__label--sun > span { text-shadow: 1px 1px 0 rgba(255, 255, 255, 0.6), -1px -1px 0 rgba(0, 0, 0, 0.3); }
+.ik-label-maker-tape__label--red { --bg: var(--ik-tape-red); }
+.ik-label-maker-tape__label::before {
+  content: "";
+  position: absolute;
+  left: 5px;
+  top: 50%;
+  width: 4px;
+  height: 4px;
+  margin-top: -2px;
+  border-radius: 50%;
+  background: rgba(0, 0, 0, 0.3);
+}
+.ik-label-maker-tape__label button {
+  flex: none;
+  width: 24px;
+  height: 24px;
+  padding: 0;
+  font: bold 16px/1 var(--ik-font);
+  color: var(--fg);
+  background: rgba(0, 0, 0, 0.18);
+  border: 1px solid rgba(0, 0, 0, 0.35);
+  border-radius: 50%;
+  cursor: pointer;
+}
+.ik-label-maker-tape__label button:focus-visible { outline: 3px solid #fff; outline-offset: 1px; box-shadow: 0 0 0 5px #1a1a1a; }
+@keyframes ik-label-maker-tape-print {
+  from { clip-path: inset(0 100% 0 0); }
+  to { clip-path: inset(0 0 0 0); }
+}
+@media (prefers-reduced-motion: reduce) {
+  .ik-label-maker-tape__label { animation: none; }
+}

@@ -1,0 +1,27 @@
+{
+  "id": "layouts/notebook-paper-page",
+  "name": "Notebook paper page",
+  "category": "layouts",
+  "pattern": "notebook-paper-page",
+  "summary": "A diary page on ruled notebook paper with a margin line, punched holes and coloured divider tabs for navigation.",
+  "tags": ["notebook", "paper", "diary", "lined", "tabs", "handwritten"],
+  "aesthetics": ["stationery", "handmade"],
+  "provenance": "common-pattern",
+  "sources": [],
+  "tokens": {
+    "--ik-font": "handwriting font stack",
+    "--ik-paper": "paper colour",
+    "--ik-line": "ruled line colour",
+    "--ik-margin": "margin line and title colour",
+    "--ik-ink": "main ink colour",
+    "--ik-pencil": "secondary text colour",
+    "--ik-hole": "colour seen through punched holes",
+    "--ik-highlight": "highlighter colour",
+    "--ik-lh": "ruled line spacing"
+  },
+  "slots": ["owner line", "title", "diary entries", "to-do items", "tab names", "footer", "sticker text"],
+  "js": false,
+  "motion": "css",
+  "a11y": "Tabs are links with focus rings and aria-current; ink contrast is high; decorative holes and sticker are aria-hidden; reduced motion removes tab slide.",
+  "seen_on": []
+}

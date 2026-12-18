@@ -1,0 +1,26 @@
+{
+  "id": "text-effects/handwriting-draw",
+  "name": "Handwriting draw-on",
+  "category": "text-effects",
+  "pattern": "handwriting-draw",
+  "summary": "A hand-drawn word whose SVG strokes are written on one after another, on notebook paper, with a replay button and pen colours.",
+  "tags": ["handwriting", "svg", "stroke", "draw", "signature", "notebook"],
+  "aesthetics": ["handmade", "stationery", "zine", "minimal"],
+  "provenance": "common-pattern",
+  "sources": [],
+  "tokens": {
+    "--ik-font": "font for notes and buttons",
+    "--ik-paper": "paper colour",
+    "--ik-line": "ruled line colour",
+    "--ik-margin": "margin rule colour",
+    "--ik-ink": "pen colour",
+    "--ik-ink-width": "pen thickness in SVG units",
+    "--ik-draw-time": "time to draw one stroke",
+    "--ik-text": "caption text colour"
+  },
+  "slots": ["SVG strokes (paths with pathLength=1)", "date line", "note line", "data-ik-gap (stroke overlap)"],
+  "js": true,
+  "motion": "css",
+  "a11y": "The SVG has a title and aria-label with the written word; the replay button and pen select are native controls; with reduced motion the word is simply shown complete.",
+  "seen_on": []
+}

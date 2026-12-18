@@ -1,0 +1,45 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Idle screensaver - indie-kit</title>
+<link rel="stylesheet" href="style.css">
+</head>
+<body class="ik-demo">
+<main class="ik-demo__stage">
+<!-- ik:start -->
+<div class="ik-screensaver-idle" data-ik-mode="logo" data-ik-idle="10" data-ik-start-asleep="true">
+  <div class="ik-screensaver-idle__monitor">
+    <div class="ik-screensaver-idle__screen" tabindex="0" aria-label="Monitor. Move the pointer or press a key to wake it.">
+      <div class="ik-screensaver-idle__desktop">
+        <div class="ik-screensaver-idle__window">
+          <div class="ik-screensaver-idle__window-bar">notes.txt</div>
+          <p class="ik-screensaver-idle__window-text">Dear future me: the screensaver starts after a few idle seconds. Leave the mouse alone and watch it come back.</p>
+        </div>
+        <span class="ik-screensaver-idle__icon">Recycle<br>Bin</span>
+      </div>
+      <canvas class="ik-screensaver-idle__canvas" aria-hidden="true"></canvas>
+      <p class="ik-screensaver-idle__wake" aria-hidden="true">move to wake</p>
+    </div>
+    <div class="ik-screensaver-idle__chin"><span class="ik-screensaver-idle__led" aria-hidden="true"></span><span class="ik-screensaver-idle__brand">Hobbit-Vision 14</span></div>
+  </div>
+  <form class="ik-screensaver-idle__panel" action="#">
+    <h2 class="ik-screensaver-idle__panel-title">Screen Saver</h2>
+    <fieldset class="ik-screensaver-idle__group">
+      <legend>Pick one</legend>
+      <label><input type="radio" name="ik-ssi-mode" value="logo" checked> Bouncing logo</label>
+      <label><input type="radio" name="ik-ssi-mode" value="stars"> Starfield</label>
+      <label><input type="radio" name="ik-ssi-mode" value="bubbles"> Bubble drift</label>
+    </fieldset>
+    <label class="ik-screensaver-idle__wait">Wait <select class="ik-screensaver-idle__select"><option value="5">5 seconds</option><option value="10" selected>10 seconds</option><option value="20">20 seconds</option></select></label>
+    <p class="ik-screensaver-idle__count" aria-live="off">Sleeping.</p>
+    <p class="ik-screensaver-idle__hits">Logo corner hits: <b>0</b></p>
+    <button type="button" class="ik-screensaver-idle__btn" data-ik-act="preview">Preview</button>
+  </form>
+</div>
+<!-- ik:end -->
+</main>
+<script src="script.js"></script>
+</body>
+</html>

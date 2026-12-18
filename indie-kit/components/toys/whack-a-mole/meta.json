@@ -1,0 +1,28 @@
+{
+  "id": "toys/whack-a-mole",
+  "name": "Whack-a-mole",
+  "category": "toys",
+  "pattern": "whack-a-mole",
+  "summary": "A thirty-second lawn of nine holes where moles pop up to be whacked and garden gnomes cost points.",
+  "tags": ["whack", "mole", "game", "arcade", "timer", "score"],
+  "aesthetics": ["arcade", "handmade", "nature"],
+  "provenance": "common-pattern",
+  "sources": [],
+  "tokens": {
+    "--ik-font": "font of text",
+    "--ik-grass": "lawn colour",
+    "--ik-grass-dark": "lawn stripe and edge",
+    "--ik-dirt": "mound colour",
+    "--ik-dirt-dark": "outline colour",
+    "--ik-mole": "mole fur colour",
+    "--ik-nose": "nose colour",
+    "--ik-sign": "sign board colour",
+    "--ik-ink": "text colour",
+    "--ik-pop": "pop-up speed"
+  },
+  "slots": ["title", "round length (data-ik-seconds)", "messages in script.js"],
+  "js": true,
+  "motion": "js",
+  "a11y": "Holes are labelled buttons usable by Enter, Space or number keys; messages are a live region; reduced motion removes the slide.",
+  "seen_on": []
+}

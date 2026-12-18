@@ -1,0 +1,33 @@
+{
+  "id": "interactions/room-object-sounds",
+  "name": "Room object sounds",
+  "category": "interactions",
+  "pattern": "hover-sound-blip",
+  "summary": "A dusk bedroom where the door, calendar, vent, piano, drawer and computer each react and make their own synthesized sound, over a soft room tone.",
+  "tags": ["sound", "hover", "room", "webaudio", "objects", "ambient", "playful"],
+  "aesthetics": ["handmade", "dreamcore", "pixel"],
+  "provenance": "observed",
+  "sources": [
+    {
+      "site": "bridget.party",
+      "url": "https://bridget.party/roomfall",
+      "note": "Each object in the room has its own sound tied to hovering or clicking it, over an ambient room tone."
+    }
+  ],
+  "tokens": {
+    "--ik-wall": "wall colour",
+    "--ik-wall-dot": "wall dot pattern",
+    "--ik-floor": "floor colour",
+    "--ik-floor-line": "floor plank lines",
+    "--ik-glow": "lamp glow and highlight",
+    "--ik-ink": "outlines and panel",
+    "--ik-paper": "light text and paper",
+    "--ik-accent": "rug colour",
+    "--ik-font": "UI font"
+  },
+  "slots": ["objects (button with data-sound: door, calendar, vent, piano, drawer, pc)", "word bubbles", "tally text"],
+  "js": true,
+  "motion": "css",
+  "a11y": "Sound is off until the visitor presses the Sound button; every object is a real button that also reacts on keyboard focus; reduced motion shows the word bubble without movement.",
+  "seen_on": []
+}

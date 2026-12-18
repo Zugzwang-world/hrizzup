@@ -1,0 +1,26 @@
+{
+  "id": "widgets/daily-checkin-streak",
+  "name": "Daily check-in streak",
+  "category": "widgets",
+  "pattern": "daily-checkin-streak",
+  "summary": "A paper stamp card where visitors stamp today, with streak, best streak and a gold stamp every seventh day.",
+  "tags": ["streak", "check-in", "stamp", "calendar", "daily", "loyalty"],
+  "aesthetics": ["stationery", "handmade", "zine"],
+  "provenance": "common-pattern",
+  "sources": [],
+  "tokens": {
+    "--ik-paper": "card paper colour",
+    "--ik-cell": "square colour",
+    "--ik-ink": "text colour",
+    "--ik-line": "rules and borders",
+    "--ik-stamp": "stamp ink and title colour",
+    "--ik-gold": "gold stamp colour",
+    "--ik-today": "today outline and counter colour",
+    "--ik-font": "body font stack",
+    "--ik-title-font": "title font stack"
+  },
+  "slots": ["title and subtitle", "weeks shown (data-ik-weeks)", "sample history (data-ik-seed)", "messages in script.js"],
+  "js": true,
+  "motion": "css",
+  "a11y": "Squares carry text labels and a star shape as well as colour; the button disables once stamped; the message is a polite live region; the stamp animation is off with reduced motion."
+}

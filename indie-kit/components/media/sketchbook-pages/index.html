@@ -1,0 +1,67 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Sketchbook pages - indie-kit</title>
+<link rel="stylesheet" href="style.css">
+</head>
+<body class="ik-demo">
+<main class="ik-demo__stage">
+<!-- ik:start -->
+<section class="ik-sketchbook-pages" aria-label="Sketchbook spread">
+  <svg class="ik-sketchbook-pages__defs" width="0" height="0" aria-hidden="true" focusable="false" xmlns="http://www.w3.org/2000/svg">
+    <filter id="ik-sketchbook-wobble" x="-5%" y="-5%" width="110%" height="110%"><feTurbulence type="fractalNoise" baseFrequency="0.04" numOctaves="2" seed="4" result="n"/><feDisplacementMap in="SourceGraphic" in2="n" scale="3"/></filter>
+  </svg>
+  <div class="ik-sketchbook-pages__book">
+    <div class="ik-sketchbook-pages__page ik-sketchbook-pages__page--left">
+      <div class="ik-sketchbook-pages__spread" data-ik-spread="0">
+        <p class="ik-sketchbook-pages__note ik-sketchbook-pages__note--top">Sat. Rainy. Drew everything on the desk.</p>
+        <svg class="ik-sketchbook-pages__sketch" viewBox="0 0 240 200" aria-label="Pencil sketch of a mug, a pear and a lamp" role="img" xmlns="http://www.w3.org/2000/svg">
+          <g fill="none" stroke="#3b3b3b" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" filter="url(#ik-sketchbook-wobble)">
+            <path d="M30 80h60v70q0 14-30 14t-30-14z"/><path d="M90 96q26 0 22 20t-22 20"/><path d="M42 70q4-10 0-18M58 68q4-12 0-22M74 70q4-10 0-16" stroke-width="1.2"/>
+            <path d="M130 150q-14-30 6-52q20 6 18 30t-24 22z"/><path d="M146 98q2-12 10-14"/>
+            <path d="M190 164v-60M170 164h40M178 104h24l10-34h-44z"/><path d="M184 90h12M180 80h20" stroke-width="1"/>
+          </g>
+          <g stroke="#6a6a6a" stroke-width="1" fill="none" filter="url(#ik-sketchbook-wobble)"><path d="M36 100l28 6M36 110l24 5M36 120l20 4M138 118l8 4M138 126l10 4"/></g>
+        </svg>
+        <p class="ik-sketchbook-pages__note ik-sketchbook-pages__note--low">mug (chipped). pear (not for eating, apparently). lamp (flickers when I laugh)</p>
+      </div>
+      <div class="ik-sketchbook-pages__spread" data-ik-spread="1" hidden>
+        <p class="ik-sketchbook-pages__note ik-sketchbook-pages__note--top">Face practice. Eyes are hard!!</p>
+        <svg class="ik-sketchbook-pages__sketch" viewBox="0 0 240 200" aria-label="Pencil sketches of three faces" role="img" xmlns="http://www.w3.org/2000/svg">
+          <g fill="none" stroke="#3b3b3b" stroke-width="2" stroke-linecap="round" filter="url(#ik-sketchbook-wobble)">
+            <ellipse cx="62" cy="70" rx="34" ry="42"/><path d="M48 62q6-6 12 0M70 62q6-6 12 0M62 74v10l-5 3M50 96q12 8 24 0"/><path d="M34 52q10-30 52-14" stroke-width="3"/>
+            <ellipse cx="170" cy="76" rx="30" ry="38"/><circle cx="160" cy="68" r="4"/><circle cx="180" cy="68" r="4"/><path d="M158 94q12 12 24 0M150 36l10 10M190 34l-8 12"/>
+            <ellipse cx="110" cy="158" rx="26" ry="28"/><path d="M98 152h8M116 152h8M102 168q8 5 16 0"/>
+          </g>
+        </svg>
+        <p class="ik-sketchbook-pages__note ik-sketchbook-pages__note--low">left: serious. middle: surprised. bottom: sleepy (accurate)</p>
+      </div>
+      <span class="ik-sketchbook-pages__num">1</span>
+    </div>
+    <div class="ik-sketchbook-pages__rings" aria-hidden="true"></div>
+    <div class="ik-sketchbook-pages__page ik-sketchbook-pages__page--right">
+      <canvas class="ik-sketchbook-pages__canvas" width="360" height="300" role="img" aria-label="Blank drawing page. Draw with the pointer."></canvas>
+      <p class="ik-sketchbook-pages__hint">your turn! scribble here</p>
+      <span class="ik-sketchbook-pages__num">2</span>
+    </div>
+  </div>
+  <div class="ik-sketchbook-pages__bar">
+    <div class="ik-sketchbook-pages__tools" role="group" aria-label="Drawing tool">
+      <button class="ik-sketchbook-pages__btn is-on" type="button" data-ik-tool="pencil" aria-pressed="true">Pencil</button>
+      <button class="ik-sketchbook-pages__btn" type="button" data-ik-tool="red" aria-pressed="false">Red crayon</button>
+      <button class="ik-sketchbook-pages__btn" type="button" data-ik-tool="eraser" aria-pressed="false">Eraser</button>
+      <button class="ik-sketchbook-pages__btn" type="button" data-ik-tool="clear">Clear</button>
+    </div>
+    <div class="ik-sketchbook-pages__turn">
+      <button class="ik-sketchbook-pages__btn" type="button" data-ik-turn="-1">&lt; prev</button>
+      <button class="ik-sketchbook-pages__btn" type="button" data-ik-turn="1">next &gt;</button>
+    </div>
+  </div>
+</section>
+<!-- ik:end -->
+</main>
+<script src="script.js"></script>
+</body>
+</html>

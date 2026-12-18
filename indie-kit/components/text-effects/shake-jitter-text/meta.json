@@ -1,0 +1,28 @@
+{
+  "id": "text-effects/shake-jitter-text",
+  "name": "Shake / jitter text",
+  "category": "text-effects",
+  "pattern": "shake-jitter-text",
+  "summary": "Every letter trembles on its own random path, with a nerves slider and a deep-breath button on a coffee-ringed diary page.",
+  "tags": ["jitter", "shake", "nervous", "letters", "diary", "animation"],
+  "aesthetics": ["handmade", "zine", "stationery"],
+  "provenance": "common-pattern",
+  "sources": [],
+  "tokens": {
+    "--ik-font-body": "body font",
+    "--ik-font-head": "heading and label font",
+    "--ik-paper": "page colour",
+    "--ik-ink": "text colour",
+    "--ik-accent": "panic colour",
+    "--ik-calm": "calm colour",
+    "--ik-rule": "ruled line colour",
+    "--ik-amp": "how far a letter moves",
+    "--ik-tilt": "how far a letter rotates",
+    "--ik-speed": "seconds per shiver cycle"
+  },
+  "slots": ["any text in a __text element", "list of worries", "date line"],
+  "js": true,
+  "motion": "css",
+  "a11y": "Screen readers get the plain text once; letters are aria-hidden; slider and button are native controls; reduced motion stops the shaking.",
+  "seen_on": []
+}

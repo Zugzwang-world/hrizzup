@@ -1,0 +1,27 @@
+{
+  "id": "navigation/radial-menu",
+  "name": "Radial fan-out menu",
+  "category": "navigation",
+  "pattern": "radial-menu",
+  "summary": "A glowing core button that fans seven round links out into a circle, with a spinning ring and a live label in the middle.",
+  "tags": ["radial", "circular", "menu", "fan out", "wheel", "neon", "hud"],
+  "aesthetics": ["cyber", "arcade", "y2k"],
+  "provenance": "common-pattern",
+  "sources": [],
+  "tokens": {
+    "--ik-radius": "distance from the core to each item",
+    "--ik-item-size": "diameter of each item",
+    "--ik-core-size": "diameter of the core button",
+    "--ik-bg": "disc background",
+    "--ik-neon": "main glow colour",
+    "--ik-neon-2": "second glow colour for core and current page",
+    "--ik-text": "text colour",
+    "--ik-font": "font",
+    "--ik-open-time": "fan-out duration"
+  },
+  "slots": ["hint line", "menu items (glyph and name)", "data-ik-start (angle of the first item, degrees)", "data-ik-open (true to start open)"],
+  "js": true,
+  "motion": "css",
+  "a11y": "The core is a button with aria-expanded; items are links in a list, tabbable only while open, arrow keys move round the wheel, Esc closes and returns focus; reduced motion turns off the fan and spin.",
+  "seen_on": []
+}

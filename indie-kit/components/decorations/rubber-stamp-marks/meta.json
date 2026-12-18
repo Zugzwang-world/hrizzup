@@ -1,0 +1,27 @@
+{
+  "id": "decorations/rubber-stamp-marks",
+  "name": "Rubber stamp marks",
+  "category": "decorations",
+  "pattern": "rubber-stamp-marks",
+  "summary": "Inked rubber stamps you press onto a paper form: three stamps, four inks, uneven ink and a little thud.",
+  "tags": ["stamp", "rubber stamp", "ink", "paper", "approved", "seal", "office"],
+  "aesthetics": ["stationery", "handmade", "zine"],
+  "provenance": "common-pattern",
+  "sources": [],
+  "tokens": {
+    "--ik-paper": "paper colour",
+    "--ik-ink": "form text colour",
+    "--ik-line": "ruled line colour",
+    "--ik-red": "red ink",
+    "--ik-blue": "blue ink",
+    "--ik-green": "green ink",
+    "--ik-violet": "violet ink",
+    "--ik-desk": "tool tray colour",
+    "--ik-font": "typewriter font"
+  },
+  "slots": ["form text", "stamp artwork (SVG symbols)", "max stamps (data-ik-max)"],
+  "js": true,
+  "motion": "css",
+  "a11y": "Stamp and ink pickers are real radio groups; a button stamps without a pointer; a polite status counts stamps; marks are decorative; reduced motion removes the thud.",
+  "seen_on": []
+}

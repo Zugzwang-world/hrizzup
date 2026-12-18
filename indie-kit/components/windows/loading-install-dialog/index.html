@@ -1,0 +1,61 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Install progress dialog - indie-kit</title>
+<link rel="stylesheet" href="style.css">
+</head>
+<body class="ik-demo">
+<main class="ik-demo__stage">
+<!-- ik:start -->
+<div class="ik-loading-install-dialog" data-ik-speed="1" data-ik-autostart="false">
+  <div class="ik-loading-install-dialog__titlebar">
+    <span class="ik-loading-install-dialog__title">Setup - Bumblebee Screensaver Pack 2.0</span>
+    <span class="ik-loading-install-dialog__ctrl" aria-hidden="true"><i>x</i></span>
+  </div>
+  <div class="ik-loading-install-dialog__body">
+    <aside class="ik-loading-install-dialog__banner" aria-hidden="true"><span class="ik-loading-install-dialog__sun"></span><span class="ik-loading-install-dialog__banner-text">BUMBLE<br>BEE</span></aside>
+    <div class="ik-loading-install-dialog__main">
+      <section class="ik-loading-install-dialog__step" data-ik-step="licence">
+        <h2 class="ik-loading-install-dialog__h">Licence agreement</h2>
+        <p class="ik-loading-install-dialog__lead">Please read this carefully, then pretend you did.</p>
+        <div class="ik-loading-install-dialog__licence" tabindex="0" role="region" aria-label="Licence text">
+          <p>1. You may install this pack on as many computers as you like, provided each of them is named after a fruit.</p>
+          <p>2. The bees in the screensaver are fictional and do not require feeding. Please do not feed them anyway.</p>
+          <p>3. If the screensaver makes you hungry for honey, that is between you and your cupboard.</p>
+          <p>4. This software is provided "as is", which is to say, buzzing quietly in the corner.</p>
+          <p>5. By continuing you agree that waiting for a progress bar is a form of meditation.</p>
+        </div>
+        <label class="ik-loading-install-dialog__accept"><input type="checkbox" class="ik-loading-install-dialog__accept-box"> I accept the terms (all five)</label>
+      </section>
+      <section class="ik-loading-install-dialog__step" data-ik-step="progress" hidden>
+        <h2 class="ik-loading-install-dialog__h">Installing</h2>
+        <p class="ik-loading-install-dialog__lead">Setup is copying bees to your computer.</p>
+        <p class="ik-loading-install-dialog__file" aria-live="off">Preparing...</p>
+        <div class="ik-loading-install-dialog__track" role="progressbar" aria-label="Install progress" aria-valuemin="0" aria-valuemax="100" aria-valuenow="0"><span class="ik-loading-install-dialog__blocks"></span></div>
+        <p class="ik-loading-install-dialog__readout"><span class="ik-loading-install-dialog__pct">0%</span><span class="ik-loading-install-dialog__eta">about 1 minute left</span></p>
+        <p class="ik-loading-install-dialog__tip">Did you know? A bee visits about 50 flowers per trip. Setup visits about 50 files.</p>
+      </section>
+      <section class="ik-loading-install-dialog__step" data-ik-step="done" hidden>
+        <h2 class="ik-loading-install-dialog__h">All done!</h2>
+        <p class="ik-loading-install-dialog__lead">Bumblebee Screensaver Pack was installed successfully. 37 bees are now on your computer.</p>
+        <p class="ik-loading-install-dialog__lead">Restart is not required. It is just fun to say.</p>
+      </section>
+      <section class="ik-loading-install-dialog__step" data-ik-step="cancelled" hidden>
+        <h2 class="ik-loading-install-dialog__h">Setup was cancelled</h2>
+        <p class="ik-loading-install-dialog__lead">The bees were gently returned to where they came from. Nothing was installed.</p>
+      </section>
+    </div>
+  </div>
+  <div class="ik-loading-install-dialog__buttons">
+    <span class="ik-loading-install-dialog__msg" aria-live="polite"></span>
+    <button type="button" class="ik-loading-install-dialog__btn" data-ik-act="primary" disabled>Install</button>
+    <button type="button" class="ik-loading-install-dialog__btn" data-ik-act="cancel">Cancel</button>
+  </div>
+</div>
+<!-- ik:end -->
+</main>
+<script src="script.js"></script>
+</body>
+</html>

@@ -1,0 +1,99 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Phone screen frame - indie-kit</title>
+<link rel="stylesheet" href="style.css">
+</head>
+<body class="ik-demo">
+<main class="ik-demo__stage">
+<!-- ik:start -->
+<div class="ik-phone-screen-frame">
+  <section class="ik-phone-screen-frame__info">
+    <p class="ik-phone-screen-frame__kicker">best viewed on a very small screen</p>
+    <h1 class="ik-phone-screen-frame__title">Juniper's<br>Pocket Page</h1>
+    <p class="ik-phone-screen-frame__blurb">My whole website, shrunk to fit the flip phone I refuse to retire. Use the arrow pad, the number keys or just tap the screen. Everything on the LCD is real.</p>
+    <ul class="ik-phone-screen-frame__tips">
+      <li><b>&uarr; &darr;</b> move</li>
+      <li><b>OK</b> open</li>
+      <li><b>BACK</b> go back</li>
+      <li><b>1-6</b> jump to a menu item</li>
+    </ul>
+    <p class="ik-phone-screen-frame__legal">Phone not included. Battery: 3 bars and a prayer.</p>
+  </section>
+  <div class="ik-phone-screen-frame__phone">
+    <div class="ik-phone-screen-frame__lid">
+      <span class="ik-phone-screen-frame__speaker" aria-hidden="true"></span>
+      <div class="ik-phone-screen-frame__lcd" role="region" aria-label="Phone screen" aria-live="polite">
+        <p class="ik-phone-screen-frame__status"><span>&#9602;&#9604;&#9606; PIPIT-NET</span><span>12:07</span></p>
+        <div class="ik-phone-screen-frame__view" data-ik-view="home">
+          <h2 class="ik-phone-screen-frame__h">MAIN MENU</h2>
+          <ol class="ik-phone-screen-frame__menu">
+            <li><button type="button" data-ik-open="messages">1 Messages</button></li>
+            <li><button type="button" data-ik-open="about">2 About me</button></li>
+            <li><button type="button" data-ik-open="photos">3 Photos</button></li>
+            <li><button type="button" data-ik-open="links">4 Links</button></li>
+            <li><button type="button" data-ik-open="tones">5 Ringtones</button></li>
+            <li><button type="button" data-ik-open="settings">6 Settings</button></li>
+          </ol>
+        </div>
+        <div class="ik-phone-screen-frame__view" data-ik-view="messages" hidden>
+          <h2 class="ik-phone-screen-frame__h">MESSAGES (3)</h2>
+          <p class="ik-phone-screen-frame__sms"><b>Mum:</b> did u eat</p>
+          <p class="ik-phone-screen-frame__sms"><b>Dev:</b> gig sat! bring the good cable</p>
+          <p class="ik-phone-screen-frame__sms"><b>You:</b> the cable is a state of mind</p>
+        </div>
+        <div class="ik-phone-screen-frame__view" data-ik-view="about" hidden>
+          <h2 class="ik-phone-screen-frame__h">ABOUT ME</h2>
+          <p>Juniper, 27. Bass player, bike mechanic, owner of one (1) very loud ringtone.</p>
+          <p>I make zines about trains.</p>
+        </div>
+        <div class="ik-phone-screen-frame__view" data-ik-view="photos" hidden>
+          <h2 class="ik-phone-screen-frame__h">PHOTOS 1/1</h2>
+<pre class="ik-phone-screen-frame__art" aria-label="A smiling sun over two hills">    \ | /
+   -- O --    :)
+    / | \
+  ___/\___/^^\___
+ /^^           ^^\</pre>
+        </div>
+        <div class="ik-phone-screen-frame__view" data-ik-view="links" hidden>
+          <h2 class="ik-phone-screen-frame__h">LINKS</h2>
+          <p><a href="#">&gt; train-zine archive</a></p>
+          <p><a href="#">&gt; the band's page</a></p>
+          <p><a href="#">&gt; bike repair, explained</a></p>
+        </div>
+        <div class="ik-phone-screen-frame__view" data-ik-view="tones" hidden>
+          <h2 class="ik-phone-screen-frame__h">RINGTONES</h2>
+          <p>&#9835; Kettle Polka</p>
+          <p>&#9835; Sleepy Foghorn</p>
+          <p>&#9835; Seven Frogs (current)</p>
+        </div>
+        <div class="ik-phone-screen-frame__view" data-ik-view="settings" hidden>
+          <h2 class="ik-phone-screen-frame__h">SETTINGS</h2>
+          <p>Backlight: <b class="ik-phone-screen-frame__light">ON</b></p>
+          <p><button type="button" class="ik-phone-screen-frame__toggle">Toggle backlight</button></p>
+        </div>
+        <p class="ik-phone-screen-frame__soft"><span>Select</span><span>Back</span></p>
+      </div>
+    </div>
+    <div class="ik-phone-screen-frame__hinge" aria-hidden="true"></div>
+    <div class="ik-phone-screen-frame__base">
+      <div class="ik-phone-screen-frame__pad" role="group" aria-label="Navigation keys">
+        <button type="button" class="ik-phone-screen-frame__key ik-phone-screen-frame__key--soft" data-ik-act="ok" aria-label="Select">OK</button>
+        <button type="button" class="ik-phone-screen-frame__key ik-phone-screen-frame__key--up" data-ik-act="up" aria-label="Up">&#9650;</button>
+        <button type="button" class="ik-phone-screen-frame__key ik-phone-screen-frame__key--soft" data-ik-act="back" aria-label="Back">BACK</button>
+        <button type="button" class="ik-phone-screen-frame__key ik-phone-screen-frame__key--down" data-ik-act="down" aria-label="Down">&#9660;</button>
+      </div>
+      <div class="ik-phone-screen-frame__keys" role="group" aria-label="Number keys">
+        <button type="button" data-ik-num="1">1</button><button type="button" data-ik-num="2">2<small>abc</small></button><button type="button" data-ik-num="3">3<small>def</small></button>
+        <button type="button" data-ik-num="4">4<small>ghi</small></button><button type="button" data-ik-num="5">5<small>jkl</small></button><button type="button" data-ik-num="6">6<small>mno</small></button>
+      </div>
+    </div>
+  </div>
+</div>
+<!-- ik:end -->
+</main>
+<script src="script.js"></script>
+</body>
+</html>

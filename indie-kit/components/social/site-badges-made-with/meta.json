@@ -1,0 +1,26 @@
+{
+  "id": "social/site-badges-made-with",
+  "name": "Site badges (made with)",
+  "category": "social",
+  "pattern": "site-badges-made-with",
+  "summary": "A shelf of 88x31 style badges - made by hand, best viewed with eyes, no tracking - each giving copyable code when picked.",
+  "tags": ["badges", "buttons", "footer", "no-tracking", "made-by-hand", "88x31"],
+  "aesthetics": ["web1", "handmade", "90s"],
+  "provenance": "common-pattern",
+  "sources": [],
+  "tokens": {
+    "--ik-font": "heading and body font",
+    "--ik-badge-font": "font on the badges",
+    "--ik-board": "board background",
+    "--ik-text": "text colour",
+    "--ik-border": "outlines",
+    "--ik-badge-size": "badge scale (1em is 10 px of the 88x31 grid)",
+    "--ik-select": "selected badge ring",
+    "--ik-button-bg": "copy button"
+  },
+  "slots": ["badge labels (data-ik-code)", "badge icons (inline svg)", "board heading"],
+  "js": true,
+  "motion": "css",
+  "a11y": "Badges are toggle buttons with aria-pressed; the code box is a labelled readonly textarea; copy results are announced; hover lift is removed for reduced motion.",
+  "seen_on": []
+}

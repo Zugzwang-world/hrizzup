@@ -1,0 +1,60 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Museum placard - indie-kit</title>
+<link rel="stylesheet" href="style.css">
+</head>
+<body class="ik-demo">
+<main class="ik-demo__stage">
+<!-- ik:start -->
+<section class="ik-museum-placard" aria-label="Gallery display: Teapot With Opinions">
+  <div class="ik-museum-placard__exhibit">
+    <div class="ik-museum-placard__beam" aria-hidden="true"></div>
+    <svg class="ik-museum-placard__object" viewBox="0 0 220 200" xmlns="http://www.w3.org/2000/svg" role="img" aria-label="A round blue-glazed teapot with a crooked spout and a lid shaped like a thoughtful hat">
+      <defs>
+        <radialGradient id="ik-mp-glaze" cx="35%" cy="30%" r="80%">
+          <stop offset="0" stop-color="#7fd0e0"/><stop offset="0.6" stop-color="#2a7f9c"/><stop offset="1" stop-color="#14465c"/>
+        </radialGradient>
+      </defs>
+      <ellipse cx="110" cy="186" rx="70" ry="8" fill="#000" opacity="0.4"/>
+      <path d="M150 90 C192 70 200 118 168 132" fill="none" stroke="#14465c" stroke-width="12" stroke-linecap="round"/>
+      <path d="M62 100 C30 96 14 70 22 44 C26 40 32 44 34 54 C38 76 54 82 70 82Z" fill="#14465c"/>
+      <ellipse cx="110" cy="124" rx="62" ry="54" fill="url(#ik-mp-glaze)"/>
+      <path d="M56 100 Q110 140 164 100" fill="none" stroke="#e9f6f9" stroke-width="3" stroke-dasharray="6 6" opacity="0.8"/>
+      <path d="M86 74 C86 50 98 38 110 38 C122 38 134 50 134 74Z" fill="#14465c"/>
+      <circle cx="110" cy="32" r="7" fill="#e6b44c"/>
+      <ellipse cx="96" cy="118" rx="5" ry="6" fill="#0d2a38"/><ellipse cx="124" cy="118" rx="5" ry="6" fill="#0d2a38"/>
+      <path d="M96 140 q14 -8 28 0" fill="none" stroke="#0d2a38" stroke-width="3" stroke-linecap="round"/>
+      <path d="M88 104 l16 4 M132 104 l-16 4" stroke="#0d2a38" stroke-width="3" stroke-linecap="round"/>
+    </svg>
+    <div class="ik-museum-placard__plinth" aria-hidden="true"></div>
+  </div>
+  <aside class="ik-museum-placard__card">
+    <p class="ik-museum-placard__room">Room 4 &middot; Everyday Objects</p>
+    <h2 class="ik-museum-placard__title">Teapot With Opinions</h2>
+    <p class="ik-museum-placard__maker">Marguerite Olsen-Voss <span>(Norwegian-British, b. 1951)</span></p>
+    <dl class="ik-museum-placard__facts">
+      <div><dt>Date</dt><dd>1974</dd></div>
+      <div><dt>Medium</dt><dd>Glazed stoneware, gilt knob</dd></div>
+      <div><dt>Size</dt><dd>21 &times; 24 &times; 15 cm</dd></div>
+      <div><dt>Gift of</dt><dd>the Aldous-Pell family, 2009</dd></div>
+    </dl>
+    <p class="ik-museum-placard__blurb">Made for her mother's kitchen, this pot appears to disapprove of whoever is pouring. The crooked spout is deliberate.</p>
+    <div class="ik-museum-placard__more" id="ik-mp-more" hidden>
+      <p>Olsen-Voss threw the body in a single afternoon and spent three weeks on the face. Visitors to the family home report that the pot has been moved, rotated and politely turned away from the window, yet always ends up facing the door.</p>
+      <p>On loan to the museum's tea room between 2011 and 2014, it was never once used for tea.</p>
+    </div>
+    <div class="ik-museum-placard__row">
+      <button type="button" class="ik-museum-placard__btn" aria-expanded="false" aria-controls="ik-mp-more" data-action="more">Read more</button>
+      <button type="button" class="ik-museum-placard__btn" aria-pressed="false" data-action="large">Large print</button>
+      <span class="ik-museum-placard__acc">Acc. no. 2009.114.3 &middot; Audio guide 14</span>
+    </div>
+  </aside>
+</section>
+<!-- ik:end -->
+</main>
+<script src="script.js"></script>
+</body>
+</html>

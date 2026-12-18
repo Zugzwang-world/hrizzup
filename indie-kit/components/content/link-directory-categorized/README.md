@@ -1,0 +1,38 @@
+# Categorised link directory
+A portal-style web directory with categories, annotated links, new badges and a live filter box.
+
+## What it is
+The old-web "yellow pages": your favourite sites sorted into headed categories, each link with a short note, plus a filter that narrows them as you type.
+
+## Seen on
+Common indie-web pattern; no single source.
+
+## Anatomy
+- `.ik-link-directory-categorized` - root and tokens
+- `__head`, `__title`, `__search`, `__input` - title bar with filter
+- `__grid` - responsive columns of `__cat` blocks
+- `__cathead` and `__links` - category heading and its list; `__note`, `__new` inside items
+- `__empty`, `__foot` - no-match message and footer
+
+## Customise
+| Token | Controls |
+|---|---|
+| `--ik-font` | typeface |
+| `--ik-bg`, `--ik-text` | page and text |
+| `--ik-link`, `--ik-visited` | link colours |
+| `--ik-head-bg`, `--ik-head-text` | title bar |
+| `--ik-cat-bg`, `--ik-border` | category strips and frame |
+| `--ik-note`, `--ik-new` | notes and new badge |
+
+Slots: categories, links, notes, counts.
+
+## Behaviour
+Typing in the filter hides links that don't match and categories left empty; clearing it brings everything back. Nothing is stored.
+
+## Accessibility
+Labelled search field, real lists and links, visible focus. The form's submit is disabled so Enter does nothing surprising.
+
+## Remix ideas
+- A terminal bookmarks file with tree-style branches.
+- Kawaii sticker tabs, one pastel per category.
+- A one-column sidebar version with collapsible categories.

@@ -1,0 +1,28 @@
+{
+  "id": "media/pixel-art-showcase",
+  "name": "Pixel art showcase",
+  "category": "media",
+  "pattern": "pixel-art-showcase",
+  "summary": "A sprite-viewer window showing crisp scaled 16 by 16 pixel art with clickable palette swatches, grid and recolour.",
+  "tags": ["pixel", "sprites", "palette", "canvas", "retro", "art"],
+  "aesthetics": ["pixel", "arcade", "os-retro"],
+  "provenance": "common-pattern",
+  "sources": [],
+  "tokens": {
+    "--ik-font": "font",
+    "--ik-bg": "window background",
+    "--ik-panel": "panel colour",
+    "--ik-line": "border and title bar colour",
+    "--ik-text": "text colour",
+    "--ik-muted": "secondary text colour",
+    "--ik-accent": "active outline and button colour",
+    "--ik-check-a": "checkerboard colour one",
+    "--ik-check-b": "checkerboard colour two",
+    "--ik-px": "screen pixels per sprite pixel"
+  },
+  "slots": ["sprite maps in script.js", "tab buttons", "window title"],
+  "js": true,
+  "motion": "none",
+  "a11y": "All controls are buttons with aria-pressed where they toggle; the canvas has a descriptive label; no animation.",
+  "seen_on": []
+}

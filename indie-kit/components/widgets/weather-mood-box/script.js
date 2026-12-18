@@ -1,6 +1,7 @@
 (() => {
   'use strict';
   const KEY = 'ik:weather-mood-box:unit';
+  const NS = 'http://www.w3.org/2000/svg';
   const CLOUD = '<g class="c"><circle cx="24" cy="36" r="10" fill="CL"/><circle cx="36" cy="30" r="13" fill="CL"/><circle cx="46" cy="38" r="9" fill="CL"/><rect x="16" y="38" width="38" height="9" rx="4" fill="CL"/></g>';
   const ICONS = {
     sun: () => {
@@ -32,6 +33,14 @@
     storm: ['Thunder is just the sky moving furniture.', 'Lightning, so write fast and unplug things.'],
     fog: ['Visibility: three hedges. Proceed with snacks.', 'Fog so thick the streetlight wears a scarf.']
   };
+  const BROLLY = { clear: 'leave it home', partly: 'in the bag, just in case', cloud: 'by the door', rain: 'yes, the big one', snow: 'no, a sledge', storm: 'stay in instead', fog: 'not needed, mostly damp' };
+  const GOOD = {
+    clear: ['drying laundry', 'stargazing'], partly: ['a long walk', 'a short walk'], cloud: ['zine making', 'early bed'],
+    rain: ['soup', 'reading by the window'], snow: ['a snow cat', 'hot chocolate'], storm: ['blanket forts', 'counting thunder'], fog: ['mystery novels', 'mystery novels']
+  };
+  const wear = (c) => (c <= 2 ? 'the big scarf and two socks each' : c <= 9 ? 'a coat with pockets' : c <= 16 ? 'a jumper you like' : c <= 22 ? 'sleeves, optional' : 'a hat and sun cream');
+  const DAYS = ['Sun', 'Mon', 'Tue', 'Wed', 'Thu', 'Fri', 'Sat'];
+  const PARTS = (h) => (h < 6 ? 'small hours' : h < 12 ? 'morning' : h < 17 ? 'afternoon' : h < 21 ? 'evening' : 'night');
 
   const rng = (seed) => () => {
     seed = (seed + 0x6d2b79f5) | 0;
@@ -53,6 +62,11 @@
     const skyEl = root.querySelector('.ik-weather-mood-box__sky');
     const moodEl = root.querySelector('.ik-weather-mood-box__mood');
     const placeEl = root.querySelector('.ik-weather-mood-box__place');
+    const whenEl = root.querySelector('.ik-weather-mood-box__when');
+    const wearEl = root.querySelector('.ik-weather-mood-box__wear');
+    const brollyEl = root.querySelector('.ik-weather-mood-box__brolly');
+    const goodEl = root.querySelector('.ik-weather-mood-box__good');
+    const weekEl = root.querySelector('.ik-weather-mood-box__week');
     if (!icon || !tempEl) return;
     if (placeEl && root.dataset.ikPlace) placeEl.textContent = root.dataset.ikPlace;
     const south = root.dataset.ikHemisphere === 'south';
@@ -62,40 +76,73 @@
     let state = null;
 
     const style = getComputedStyle(root);
-    const paint = (kind, night) => {
-      const main = style.getPropertyValue('--ik-icon-main').trim() || '#ffb81c';
-      const cloud = style.getPropertyValue('--ik-icon-cloud').trim() || '#fff';
-      let key = kind;
-      if (kind === 'clear') key = night ? 'moon' : 'sun';
-      if (kind === 'partly' && night) key = 'cloud';
-      icon.innerHTML = ICONS[key]().replace(/MAIN/g, main).replace(/CLOUD/g, cloud);
-    };
 
-    const roll = () => {
-      const d = new Date();
-      const h = d.getHours();
-      const night = h < 6 || h >= 19;
+    const pickFor = (d, h, salt) => {
       const s = season(d.getMonth(), south);
-      const r = rng((d.getFullYear() * 10000 + (d.getMonth() + 1) * 100 + d.getDate()) * 31 + Math.floor(h / 4) + nudge * 977)();
+      const r = rng((d.getFullYear() * 10000 + (d.getMonth() + 1) * 100 + d.getDate()) * 31 + Math.floor(h / 4) + salt * 977)();
       const total = SEASONS[s].opts.reduce((a, o) => a + o[1], 0);
       let pick = r * total;
       let kind = 'cloud';
       for (const [k, w] of SEASONS[s].opts) { pick -= w; if (pick <= 0) { kind = k; break; } }
-      const swing = Math.round(rng(nudge * 13 + h)() * 4) - 2;
+      const swing = Math.round(rng(salt * 13 + h + d.getDate())() * 4) - 2;
       const dayCurve = Math.round(Math.sin(((h - 9) / 24) * Math.PI * 2) * 4);
       let c = SEASONS[s].base + swing + dayCurve;
       if (kind === 'snow') c = Math.min(c, 0);
-      state = { kind, night, c };
+      return { kind, c, s };
+    };
+    const roll = () => {
+      const d = new Date();
+      const h = d.getHours();
+      const night = h < 6 || h >= 19;
+      const now = pickFor(d, h, nudge);
+      const week = [1, 2, 3, 4].map((n) => {
+        const day = new Date(d.getFullYear(), d.getMonth(), d.getDate() + n);
+        return { label: DAYS[day.getDay()], ...pickFor(day, 14, nudge) };
+      });
+      state = { ...now, night, h, week };
       render();
+    };
+    const deg = (c) => `${fahrenheit ? Math.round(c * 9 / 5 + 32) : c}\u00b0${fahrenheit ? 'F' : 'C'}`;
+    const iconFor = (kind, night) => {
+      let key = kind;
+      if (kind === 'clear') key = night ? 'moon' : 'sun';
+      if (kind === 'partly' && night) key = 'cloud';
+      const main = style.getPropertyValue('--ik-icon-main').trim() || '#ffb81c';
+      const cloud = style.getPropertyValue('--ik-icon-cloud').trim() || '#fff';
+      return ICONS[key]().replace(/MAIN/g, main).replace(/CLOUD/g, cloud);
     };
     const render = () => {
       if (!state) return;
-      const t = fahrenheit ? Math.round(state.c * 9 / 5 + 32) : state.c;
-      tempEl.textContent = `${t}\u00b0${fahrenheit ? 'F' : 'C'}`;
+      tempEl.textContent = deg(state.c);
       const i = state.night ? 1 : 0;
       skyEl.textContent = NAMES[state.kind][i];
       moodEl.textContent = MOODS[state.kind][i];
-      paint(state.kind, state.night);
+      icon.innerHTML = iconFor(state.kind, state.night);
+      root.dataset.sky = state.kind;
+      if (state.night) root.dataset.night = ''; else delete root.dataset.night;
+      if (whenEl) whenEl.textContent = `${DAYS[new Date().getDay()]} ${PARTS(state.h)}, ${state.s}`;
+      if (wearEl) wearEl.textContent = wear(state.c);
+      if (brollyEl) brollyEl.textContent = BROLLY[state.kind];
+      if (goodEl) goodEl.textContent = GOOD[state.kind][i];
+      if (weekEl) {
+        weekEl.replaceChildren(...state.week.map((w) => {
+          const li = document.createElement('li');
+          li.className = 'ik-weather-mood-box__day';
+          const name = document.createElement('span');
+          name.textContent = w.label;
+          const svg = document.createElementNS(NS, 'svg');
+          svg.setAttribute('viewBox', '0 0 64 64');
+          svg.setAttribute('aria-hidden', 'true');
+          svg.innerHTML = iconFor(w.kind, false).replace(/ class="ik-weather-mood-box__(spin|drop)"/g, '');
+          const t = document.createElement('b');
+          t.textContent = deg(w.c);
+          const sr = document.createElement('span');
+          sr.className = 'ik-weather-mood-box__sr';
+          sr.textContent = NAMES[w.kind][0];
+          li.append(name, svg, t, sr);
+          return li;
+        }));
+      }
     };
 
     root.querySelectorAll('[data-act]').forEach((b) => {

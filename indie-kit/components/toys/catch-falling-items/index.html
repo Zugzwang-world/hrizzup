@@ -1,0 +1,36 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Catch falling items - indie-kit</title>
+<link rel="stylesheet" href="style.css">
+</head>
+<body class="ik-demo">
+<main class="ik-demo__stage">
+<!-- ik:start -->
+<section class="ik-catch-falling-items" aria-label="Orchard Dash, a catching game">
+  <header class="ik-catch-falling-items__marquee">
+    <h2 class="ik-catch-falling-items__title">Orchard Dash</h2>
+    <p class="ik-catch-falling-items__hud">
+      <span>SCORE <b class="ik-catch-falling-items__score">0</b></span>
+      <span>BEST <b class="ik-catch-falling-items__best">0</b></span>
+      <span>COMBO <b class="ik-catch-falling-items__combo">x1</b></span>
+      <span class="ik-catch-falling-items__lives" aria-label="Lives">&#9829;&#9829;&#9829;</span>
+    </p>
+  </header>
+  <div class="ik-catch-falling-items__screen">
+    <canvas class="ik-catch-falling-items__canvas" width="480" height="300" tabindex="0" aria-label="Game field. Move the basket with the mouse, touch or the left and right arrow keys."></canvas>
+    <p class="ik-catch-falling-items__msg" role="status" aria-live="polite">Catch the apples and golden stars. Dodge the soot bombs!</p>
+  </div>
+  <div class="ik-catch-falling-items__bar">
+    <button type="button" class="ik-catch-falling-items__btn ik-catch-falling-items__start">Start</button>
+    <button type="button" class="ik-catch-falling-items__btn ik-catch-falling-items__reset">Reset</button>
+    <span class="ik-catch-falling-items__tip">Mouse / touch / &larr; &rarr; to steer. Space to pause.</span>
+  </div>
+</section>
+<!-- ik:end -->
+</main>
+<script src="script.js"></script>
+</body>
+</html>

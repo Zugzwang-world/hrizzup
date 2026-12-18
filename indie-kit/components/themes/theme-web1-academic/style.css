@@ -1,0 +1,52 @@
+/* Demo backdrop */
+.ik-demo{margin:0}
+.ik-demo__stage{min-height:100vh;background:#ffffff}
+
+/* Component: Theme: plain 1996 homepage */
+.ik-theme-web1-academic{--ik-size:17px;--ik-pad:clamp(12px,4vw,40px);--ik-gap:14px;--ik-bg:#ffffff;--ik-surface:#ffffff;--ik-text:#000000;--ik-accent:#800000;--ik-border:#808080;--ik-head:"Times New Roman", Times, serif;--ik-body:"Times New Roman", Times, serif;--ik-link:#0000ee;--ik-focus:#ff0000}
+.ik-theme-web1-academic{box-sizing:border-box;min-height:100vh;display:grid;grid-template-columns:minmax(0,1fr) minmax(150px,240px);grid-template-areas:"banner banner" "nav nav" "main side" "foot foot";grid-template-rows:auto auto 1fr auto;gap:var(--ik-gap);padding:var(--ik-pad);background-color:var(--ik-bg);color:var(--ik-text);font-family:var(--ik-body);font-size:var(--ik-size);line-height:1.45;overflow-wrap:anywhere;position:relative}
+.ik-theme-web1-academic *,.ik-theme-web1-academic *::before,.ik-theme-web1-academic *::after{box-sizing:border-box}
+.ik-theme-web1-academic__banner{grid-area:banner;position:relative}
+.ik-theme-web1-academic__nav{grid-area:nav}
+.ik-theme-web1-academic__main{grid-area:main;display:flex;flex-direction:column;gap:var(--ik-gap);min-width:0}
+.ik-theme-web1-academic__side{grid-area:side;display:flex;flex-direction:column;gap:var(--ik-gap);min-width:0}
+.ik-theme-web1-academic__footer{grid-area:foot}
+.ik-theme-web1-academic__title,.ik-theme-web1-academic__heading{font-family:var(--ik-head);margin:0}
+.ik-theme-web1-academic__tagline,.ik-theme-web1-academic__footer p,.ik-theme-web1-academic__about p,.ik-theme-web1-academic__status p,.ik-theme-web1-academic__counter{margin:0}
+.ik-theme-web1-academic__about p+p{margin-top:.6em}
+.ik-theme-web1-academic__nav ul{list-style:none;margin:0;padding:0;display:flex;flex-wrap:wrap;gap:var(--ik-nav-gap,4px)}
+.ik-theme-web1-academic__list{list-style:none;margin:0;padding:0}
+.ik-theme-web1-academic :where(a){color:var(--ik-link)}
+.ik-theme-web1-academic a:focus-visible{outline:3px solid var(--ik-focus);outline-offset:2px}
+.ik-theme-web1-academic__badges{display:grid;grid-template-columns:1fr 1fr;gap:6px}
+.ik-theme-web1-academic__badge{display:block;text-align:center;text-decoration:none}
+.ik-theme-web1-academic__counter{display:flex;flex-wrap:wrap;align-items:center;gap:6px}
+.ik-theme-web1-academic__digits{display:inline-flex;gap:2px}
+@media (max-width:560px){.ik-theme-web1-academic{grid-template-columns:minmax(0,1fr);grid-template-areas:"banner" "nav" "main" "side" "foot"}}
+
+
+.ik-theme-web1-academic{align-content:start}
+.ik-theme-web1-academic__banner{border-bottom:2px solid #000;padding-bottom:6px}
+.ik-theme-web1-academic__title{font-size:clamp(24px,4.6vw,36px);font-weight:bold;color:#000}
+.ik-theme-web1-academic__tagline{font-style:italic;font-size:15px;margin-top:4px}
+.ik-theme-web1-academic__nav ul{gap:0}
+.ik-theme-web1-academic__nav li+li::before{content:" | ";white-space:pre}
+.ik-theme-web1-academic__link{color:var(--ik-link)}
+.ik-theme-web1-academic__link:visited{color:#551a8b}
+.ik-theme-web1-academic__link[aria-current]{color:#000;text-decoration:none;font-weight:bold}
+.ik-theme-web1-academic__about,.ik-theme-web1-academic__updates,.ik-theme-web1-academic__status{margin:0}
+.ik-theme-web1-academic__heading{font-size:23px;font-weight:bold;border-bottom:1px solid #000;padding-bottom:2px;margin-bottom:8px;color:var(--ik-accent)}
+.ik-theme-web1-academic__list{list-style:disc;padding-left:1.4em}
+.ik-theme-web1-academic__item{padding:2px 0}
+.ik-theme-web1-academic__date{font-weight:bold}
+.ik-theme-web1-academic__date::after{content:":"}
+.ik-theme-web1-academic__side{border-left:1px solid #000;padding-left:14px}
+.ik-theme-web1-academic__status .ik-theme-web1-academic__heading{font-size:19px}
+.ik-theme-web1-academic__badges{gap:4px}
+.ik-theme-web1-academic__badge{background:#c0c0c0;color:#000;font-family:Arial,Helvetica,sans-serif;font-size:12px;padding:5px 2px;border:2px solid;border-color:#fff #808080 #808080 #fff;text-decoration:none}
+.ik-theme-web1-academic__badge:active,.ik-theme-web1-academic__badge:hover{border-color:#808080 #fff #fff #808080}
+.ik-theme-web1-academic__counter{border-top:1px solid #000;padding-top:8px;font-size:15px}
+.ik-theme-web1-academic__digit{font-family:"Courier New",monospace;font-weight:bold;letter-spacing:0}
+.ik-theme-web1-academic__footer{border-top:2px solid #000;padding-top:6px;font-size:13px;font-style:italic}
+@media (max-width:560px){.ik-theme-web1-academic__side{border-left:0;padding-left:0}}
+

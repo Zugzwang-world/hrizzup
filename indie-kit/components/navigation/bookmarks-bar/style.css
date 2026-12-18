@@ -1,0 +1,103 @@
+/* Demo backdrop: a bliss-blue desktop with soft hills. */
+.ik-demo { margin: 0; }
+.ik-demo__stage {
+  min-height: 100vh;
+  display: grid;
+  place-items: center;
+  padding: 14px;
+  box-sizing: border-box;
+  background-color: #3a7bd5;
+  background-image: radial-gradient(ellipse 120% 40% at 30% 105%, #4aa84a 0 60%, transparent 61%), radial-gradient(ellipse 100% 35% at 90% 110%, #2f8a3a 0 60%, transparent 61%), linear-gradient(180deg, #2a62c4, #8cc3f5 70%);
+}
+
+.ik-bookmarks-bar {
+  --ik-face: #ece9d8;
+  --ik-title-1: #0a4fc8;
+  --ik-title-2: #3d8bf0;
+  --ik-title-text: #ffffff;
+  --ik-bar-1: #fdfcf4;
+  --ik-bar-2: #d6d2bc;
+  --ik-edge: #8b8667;
+  --ik-hover: #c1d2ee;
+  --ik-text: #14213d;
+  --ik-font: Tahoma, Geneva, Verdana, sans-serif;
+  font-family: var(--ik-font);
+  color: var(--ik-text);
+  width: min(780px, 100%);
+  height: min(520px, 92vh);
+  display: flex;
+  flex-direction: column;
+  background: var(--ik-face);
+  border: 3px solid var(--ik-title-1);
+  border-radius: 9px 9px 3px 3px;
+  box-shadow: 8px 10px 0 rgba(0, 20, 70, 0.35);
+  box-sizing: border-box;
+  position: relative;
+  font-size: 14px;
+}
+.ik-bookmarks-bar *,
+.ik-bookmarks-bar *::before,
+.ik-bookmarks-bar *::after { box-sizing: border-box; }
+
+.ik-bookmarks-bar__title { display: flex; align-items: center; gap: 8px; padding: 5px 6px; background: linear-gradient(180deg, var(--ik-title-2), var(--ik-title-1) 55%, #0b3fa6); color: var(--ik-title-text); font-weight: bold; font-size: 14px; text-shadow: 1px 1px 0 rgba(0, 0, 0, 0.5); border-radius: 5px 5px 0 0; }
+.ik-bookmarks-bar__globe { width: 16px; height: 16px; border-radius: 50%; background: radial-gradient(circle at 35% 30%, #bfe6ff, #2a8ae0 55%, #0c4a9a); border: 1px solid #08336e; flex: none; }
+.ik-bookmarks-bar__titletext { flex: 1; overflow: hidden; text-overflow: ellipsis; white-space: nowrap; }
+.ik-bookmarks-bar__winbtns { display: flex; gap: 3px; }
+.ik-bookmarks-bar__winbtns i { display: grid; place-items: center; width: 20px; height: 20px; font-style: normal; font-size: 12px; line-height: 1; color: #ffffff; background: linear-gradient(180deg, #7fb2ff, #2a64d4); border: 1px solid #ffffff; border-radius: 3px; }
+.ik-bookmarks-bar__winbtns i:last-child { background: linear-gradient(180deg, #f59a7a, #c8381a); }
+
+.ik-bookmarks-bar__tools { display: flex; align-items: center; gap: 8px; padding: 5px 8px; border-bottom: 1px solid var(--ik-edge); }
+.ik-bookmarks-bar__nav { padding: 2px 8px; font-size: 13px; color: #1c3d7a; }
+.ik-bookmarks-bar__address { flex: 1; min-width: 0; display: flex; align-items: center; gap: 8px; }
+.ik-bookmarks-bar__address b { font-weight: normal; color: #444444; }
+.ik-bookmarks-bar__url { flex: 1; min-width: 0; overflow: hidden; text-overflow: ellipsis; white-space: nowrap; padding: 2px 6px; background: #ffffff; border: 1px solid #7f9db9; font-size: 13px; }
+
+.ik-bookmarks-bar__bar { display: flex; align-items: stretch; gap: 4px; padding: 3px 6px; background: linear-gradient(180deg, var(--ik-bar-1), var(--ik-bar-2)); border-bottom: 1px solid var(--ik-edge); position: relative; z-index: 3; }
+.ik-bookmarks-bar__caption { align-self: center; padding-right: 8px; margin-right: 2px; border-right: 2px groove #ffffff; color: #555555; font-size: 13px; }
+.ik-bookmarks-bar__items { list-style: none; margin: 0; padding: 0; display: flex; flex-wrap: wrap; gap: 2px; flex: 1; }
+.ik-bookmarks-bar__item { position: relative; }
+.ik-bookmarks-bar__entry {
+  display: flex;
+  align-items: center;
+  gap: 5px;
+  height: 26px;
+  padding: 0 9px 0 6px;
+  font: inherit;
+  color: var(--ik-text);
+  text-decoration: none;
+  background: transparent;
+  border: 1px solid transparent;
+  border-radius: 3px;
+  cursor: pointer;
+  white-space: nowrap;
+}
+.ik-bookmarks-bar__entry:hover,
+.ik-bookmarks-bar__folder[aria-expanded="true"] { background: var(--ik-hover); border-color: #5b86c4; }
+.ik-bookmarks-bar__entry:focus-visible,
+.ik-bookmarks-bar__menuitem:focus-visible { outline: 2px dotted #000000; outline-offset: -3px; }
+.ik-bookmarks-bar__entry[aria-current="page"] { background: #ffffff; border-color: var(--ik-edge); font-weight: bold; }
+.ik-bookmarks-bar__caret { font-size: 10px; margin-left: 1px; }
+
+.ik-bookmarks-bar__ico { display: block; width: 16px; height: 14px; flex: none; }
+.ik-bookmarks-bar__ico--folder { background: linear-gradient(180deg, #ffe48a, #e0a820); border: 1px solid #8a6200; border-radius: 1px 4px 1px 1px; position: relative; }
+.ik-bookmarks-bar__ico--folder::before { content: ""; position: absolute; left: -1px; top: -4px; width: 7px; height: 4px; background: #e0a820; border: 1px solid #8a6200; border-bottom: 0; border-radius: 2px 2px 0 0; }
+.ik-bookmarks-bar__ico--page { width: 12px; height: 15px; margin: 0 2px; background: linear-gradient(135deg, #ffffff 60%, #bbd2f0); border: 1px solid #3b5f99; clip-path: polygon(0 0, 70% 0, 100% 28%, 100% 100%, 0 100%); }
+.ik-bookmarks-bar__ico--star { background: #f2b705; clip-path: polygon(50% 0, 62% 36%, 100% 38%, 70% 60%, 80% 100%, 50% 76%, 20% 100%, 30% 60%, 0 38%, 38% 36%); }
+
+.ik-bookmarks-bar__menu { list-style: none; margin: 0; padding: 3px; position: absolute; left: 0; top: 100%; min-width: 190px; background: #ffffff; border: 1px solid var(--ik-edge); box-shadow: 4px 4px 0 rgba(0, 0, 0, 0.3); z-index: 5; }
+.ik-bookmarks-bar__menu[hidden] { display: none; }
+.ik-bookmarks-bar__menu--right { left: auto; right: 0; }
+.ik-bookmarks-bar__menuitem { display: block; padding: 6px 12px; color: var(--ik-text); text-decoration: none; }
+.ik-bookmarks-bar__menuitem:hover { background: #2a64d4; color: #ffffff; }
+
+.ik-bookmarks-bar__view { flex: 1; overflow: auto; padding: clamp(14px, 3vw, 28px); background: #ffffff; margin: 0 3px; border: 1px solid #7f9db9; position: relative; z-index: 1; background-image: linear-gradient(90deg, #eef4ff 0 8%, transparent 8%); }
+.ik-bookmarks-bar__pagetitle { margin: 0 0 10px; font-family: "Trebuchet MS", sans-serif; font-size: clamp(24px, 5.4vw, 38px); color: #0a4fc8; border-bottom: 3px solid #f2b705; padding-bottom: 4px; }
+.ik-bookmarks-bar__pagetext { margin: 0 0 10px; font-size: 16px; line-height: 1.55; max-width: 44em; }
+.ik-bookmarks-bar__status { display: flex; justify-content: space-between; padding: 3px 10px; font-size: 12px; color: #333333; }
+.ik-bookmarks-bar__status span { color: #1c5b1c; }
+
+@media (max-width: 520px) {
+  .ik-bookmarks-bar__caption { display: none; }
+  .ik-bookmarks-bar__nav { padding: 2px 4px; }
+  .ik-bookmarks-bar__menu { min-width: 160px; }
+}

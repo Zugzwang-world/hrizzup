@@ -1,0 +1,29 @@
+{
+  "id": "windows/properties-tabs-dialog",
+  "name": "Properties tabs dialog",
+  "category": "windows",
+  "pattern": "properties-tabs-dialog",
+  "summary": "A tabbed Properties dialog used as an about-me page, with General, Interests, Specs and Contact tabs and working OK, Cancel and Apply.",
+  "tags": ["properties", "tabs", "dialog", "about-me", "profile", "settings", "window"],
+  "aesthetics": ["os-retro", "90s", "handmade"],
+  "provenance": "common-pattern",
+  "sources": [],
+  "tokens": {
+    "--ik-font": "interface font",
+    "--ik-face": "dialog face",
+    "--ik-light": "bevel highlight",
+    "--ik-dark": "bevel shadow",
+    "--ik-title-a": "title bar gradient start",
+    "--ik-title-b": "title bar gradient end",
+    "--ik-title-text": "title bar text",
+    "--ik-panel": "tab panel colour",
+    "--ik-accent": "name and checkbox accent",
+    "--ik-text": "text colour",
+    "--ik-meter": "spec meter colour"
+  },
+  "slots": ["name and title", "general facts (dl)", "interest checkboxes", "spec meters (--ik-fill)", "contact links"],
+  "js": true,
+  "motion": "none",
+  "a11y": "Proper tablist with roving tabindex and arrow, Home and End keys; panels are labelled by their tabs; Escape cancels; the apply message is a live region.",
+  "seen_on": []
+}

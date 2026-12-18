@@ -1,0 +1,33 @@
+{
+  "id": "navigation/clubhouse-two-panel-menu",
+  "name": "Clubhouse two-panel menu",
+  "category": "navigation",
+  "pattern": "site-directory-details",
+  "summary": "Two big side-by-side panels of nested link menus grouped into personal, art, graphics, collectibles and virtual items, with a flattened A-Z sitemap.",
+  "tags": ["menu", "directory", "nested", "sitemap", "panels", "toybox"],
+  "aesthetics": ["y2k", "maximalist", "handmade"],
+  "provenance": "observed",
+  "sources": [
+    {
+      "site": "keysklubhouse.com",
+      "url": "https://keysklubhouse.com/index2.html",
+      "note": "Two large nested link menus grouping a site into personal, art, graphics, collectibles and virtual items, with a sitemap as well."
+    }
+  ],
+  "tokens": {
+    "--ik-font": "body font",
+    "--ik-head-font": "banner and group heading font",
+    "--ik-paper": "frame background",
+    "--ik-ink": "text colour",
+    "--ik-line": "border colour",
+    "--ik-left": "left panel accent",
+    "--ik-right": "right panel accent",
+    "--ik-sun": "banner and footer colour",
+    "--ik-link": "link colour"
+  },
+  "slots": ["banner title and tagline", "group names", "nested links", "footer buttons"],
+  "js": true,
+  "motion": "css",
+  "a11y": "Group headings are buttons with aria-expanded; every link is reachable by keyboard; the sitemap button controls a region that is hidden when closed; arrow rotation stops with reduced motion.",
+  "seen_on": []
+}

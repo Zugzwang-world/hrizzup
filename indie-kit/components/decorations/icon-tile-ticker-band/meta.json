@@ -1,0 +1,30 @@
+{
+  "id": "decorations/icon-tile-ticker-band",
+  "name": "Icon-tile ticker band",
+  "category": "decorations",
+  "pattern": "icon-tile-news-strip",
+  "summary": "A one-row table band: rows of tiny repeated pixel icons drifting either side of a bold label, like a ticker.",
+  "tags": ["ticker", "band", "pixel", "icons", "news", "header"],
+  "aesthetics": ["web1", "pixel", "handmade"],
+  "provenance": "observed",
+  "sources": [
+    { "site": "ranfren.neocities.org", "url": "https://ranfren.neocities.org/main.html", "note": "A single table row packed with many repeated tiny character icons around a bold label, acting as a decorative ticker-like band." }
+  ],
+  "tokens": {
+    "--ik-font": "label font",
+    "--ik-band-bg": "band background",
+    "--ik-band-border": "border and shadow colour",
+    "--ik-icon-a": "main icon colour",
+    "--ik-icon-b": "accent icon colour",
+    "--ik-label-bg": "label cell background",
+    "--ik-label-fg": "label text colour",
+    "--ik-line-color": "caption line colour",
+    "--ik-icon-size": "size of each icon",
+    "--ik-speed": "time for one drift loop"
+  },
+  "slots": ["label text (data-ik-label)", "icon name (data-ik-icon: frog, star, cherry)", "caption line"],
+  "js": true,
+  "motion": "css",
+  "a11y": "Icons are hidden from screen readers, the label is a real header cell, a button pauses the drift, and reduced motion starts it paused.",
+  "seen_on": []
+}

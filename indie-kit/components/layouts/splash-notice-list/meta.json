@@ -1,0 +1,29 @@
+{
+  "id": "layouts/splash-notice-list",
+  "name": "Splash: notice list",
+  "category": "layouts",
+  "pattern": "splash-enter-page",
+  "summary": "A very blue entrance page: bobbing title, a lower-case list of honest warnings, and two 'i'm ready' links.",
+  "tags": ["splash", "entrance", "warnings", "notices", "blue", "gate"],
+  "aesthetics": ["web1", "90s", "handmade"],
+  "provenance": "observed",
+  "sources": [
+    { "site": "14-4ml.net", "url": "https://14-4ml.net/", "note": "An entrance with a title image and a short bulleted list of notices under a lower-case lead-in, ending in two links to music or home." }
+  ],
+  "tokens": {
+    "--ik-bg": "page card background",
+    "--ik-panel": "title banner stripes",
+    "--ik-text": "body text colour",
+    "--ik-accent": "title and bullet colour",
+    "--ik-hot": "lead-in and hover colour",
+    "--ik-border": "frame colour",
+    "--ik-font": "body font",
+    "--ik-title-font": "title font",
+    "--ik-wave-time": "title bob cycle length"
+  },
+  "slots": ["site name", "tagline", "lead-in sentence", "notice bullets", "two destination links"],
+  "js": false,
+  "motion": "css",
+  "a11y": "Plain headings, list and links in reading order; the title has a text label; the title bob stops with reduced motion.",
+  "seen_on": []
+}

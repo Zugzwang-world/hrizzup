@@ -1,0 +1,31 @@
+{
+  "id": "decorations/window-sill-plants",
+  "name": "Window sill plants",
+  "category": "decorations",
+  "pattern": "window-sill-plants",
+  "summary": "A row of five potted plants on a window sill that sway, perk up when you water them, and sit in a day or night window.",
+  "tags": ["plants", "window", "sill", "pots", "cosy", "watering", "garden"],
+  "aesthetics": ["cottagecore", "nature", "handmade"],
+  "provenance": "common-pattern",
+  "sources": [],
+  "tokens": {
+    "--ik-wall": "wallpaper colour",
+    "--ik-wall-stripe": "wallpaper stripe",
+    "--ik-frame": "window frame",
+    "--ik-sill": "sill wood",
+    "--ik-sky-top": "sky at the top",
+    "--ik-sky-bottom": "sky at the horizon",
+    "--ik-leaf": "leaf green",
+    "--ik-leaf-light": "lighter leaf",
+    "--ik-pot-terra": "terracotta pot",
+    "--ik-pot-blue": "blue pot",
+    "--ik-curtain": "curtain colour",
+    "--ik-ink": "text colour",
+    "--ik-sway": "plant sway time"
+  },
+  "slots": ["plant names", "status messages", "max watering level (data-ik-max)"],
+  "js": true,
+  "motion": "css",
+  "a11y": "Each plant is a real button named Water <name>; a polite status reports what happened; day/night and reset are buttons; reduced motion stops swaying, drops and bouncing.",
+  "seen_on": []
+}

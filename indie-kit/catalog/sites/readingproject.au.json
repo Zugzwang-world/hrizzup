@@ -1,14 +1,14 @@
 {
-  "title": "readingproject.au",
-  "summary": "Nothing could be read: fetch refused (blocked by robots rules).",
-  "site": "readingproject.au",
-  "url": "https://readingproject.au",
-  "palette": [],
-  "fonts": [],
-  "third_party": [],
-  "aesthetics": [],
-  "elements": [],
-  "fetched": [],
-  "layout": "",
-  "notable": ""
+ "site": "readingproject.au",
+ "url": "https://readingproject.au",
+ "title": "readingproject.au",
+ "fetched": [],
+ "summary": "Not readable: fetch failed or was refused.",
+ "aesthetics": [],
+ "palette": [],
+ "fonts": [],
+ "layout": "",
+ "elements": [],
+ "third_party": [],
+ "notable": ""
 }

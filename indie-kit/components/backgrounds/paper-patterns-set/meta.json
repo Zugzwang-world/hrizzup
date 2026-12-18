@@ -1,0 +1,25 @@
+{
+  "id": "backgrounds/paper-patterns-set",
+  "name": "Paper patterns set",
+  "category": "backgrounds",
+  "pattern": "paper-patterns-set",
+  "summary": "Three pure-CSS paper backgrounds: graph paper, ruled notebook paper with punched holes, and a blueprint grid.",
+  "tags": ["paper", "grid", "notebook", "blueprint", "css-only", "stationery"],
+  "aesthetics": ["stationery", "handmade", "zine"],
+  "provenance": "common-pattern",
+  "sources": [],
+  "tokens": {
+    "--ik-paper": "sheet colour",
+    "--ik-ink": "text and drawing colour",
+    "--ik-line": "fine rule colour",
+    "--ik-line-strong": "heavy rule colour",
+    "--ik-accent": "margin line and highlight colour",
+    "--ik-card-bg": "sample card background",
+    "--ik-cell": "grid or ruling spacing",
+    "--ik-font": "body font"
+  },
+  "slots": ["card heading and text", "which variant class each section wears"],
+  "js": false,
+  "motion": "none",
+  "a11y": "Plain static CSS; every card has an opaque background so text stays above 4.5:1 on any rule pattern, and there is no animation."
+}

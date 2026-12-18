@@ -1,1 +1,74 @@
-{"site":"abnormalsweater.neocities.org","url":"https://abnormalsweater.neocities.org","title":"","fetched":[],"summary":"Fetch refused: the shared WebFetch budget (100 per hour) was exhausted; not retried.","aesthetics":[],"palette":[],"fonts":[],"layout":"","elements":[],"third_party":[],"notable":""}
+{
+  "site": "abnormalsweater.neocities.org",
+  "url": "https://abnormalsweater.neocities.org",
+  "title": "abnormalsweater",
+  "fetched": [
+    "https://abnormalsweater.neocities.org/"
+  ],
+  "summary": "A single long personal hub: banner, link lists and a huge wall of tiny gifs. Feels like a dense, loving tumblr-era scrapbook.",
+  "aesthetics": [
+    "tumblr-core",
+    "anime",
+    "maximalist"
+  ],
+  "palette": [],
+  "fonts": [],
+  "layout": "One column: banner, gif row, bold-labelled bulleted nav, intro, tracklist text, then a very large image grid and a footer of buttons.",
+  "elements": [
+    {
+      "pattern": "link-directory-categorized",
+      "category": "content",
+      "where": "https://abnormalsweater.neocities.org/",
+      "desc": "Two bold lowercase labelled bullet lists: internal sections (archive, sitemap, drawings, writings, letters, dreams, diary) and a second list of off-site profiles and guestbook.",
+      "standout": false
+    },
+    {
+      "pattern": "animated-tile-wall",
+      "category": "media",
+      "where": "https://abnormalsweater.neocities.org/",
+      "desc": "Around 150 small mixed-size thumbnails and gifs packed in a flowing wall under the intro, acting as the visual body of the page.",
+      "standout": true
+    },
+    {
+      "pattern": "button-wall-88x31",
+      "category": "social",
+      "where": "https://abnormalsweater.neocities.org/",
+      "desc": "Row of about seven 88x31-style buttons in the footer with last-updated and credits lines.",
+      "standout": false
+    },
+    {
+      "pattern": "player-playlist",
+      "category": "audio",
+      "where": "https://abnormalsweater.neocities.org/",
+      "desc": "Music block as a bold-labelled text list of albums and tracks linking to a separate Webamp page.",
+      "standout": false
+    },
+    {
+      "pattern": "new:webamp-player-page",
+      "category": "audio",
+      "where": "https://abnormalsweater.neocities.org/",
+      "desc": "Dedicated page hosting a Winamp-style web player, reached from the home music block.",
+      "standout": false
+    },
+    {
+      "pattern": "last-updated-stamp",
+      "category": "social",
+      "where": "https://abnormalsweater.neocities.org/",
+      "desc": "Plain last-updated line near the footer.",
+      "standout": false
+    },
+    {
+      "pattern": "chatbox-shoutbox",
+      "category": "social",
+      "where": "https://abnormalsweater.neocities.org/",
+      "desc": "Chatbox offered as an outbound text link rather than embedded.",
+      "standout": false
+    }
+  ],
+  "third_party": [
+    "external chatbox",
+    "guestbook service",
+    "Webamp"
+  ],
+  "notable": "The enormous tiny-gif wall used as the home page body, with section labels for diary, dreams and letters as personal-site categories."
+}

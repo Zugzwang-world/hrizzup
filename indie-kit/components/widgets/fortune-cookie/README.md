@@ -9,8 +9,9 @@ Common indie-web pattern.
 
 ## Anatomy
 - `.ik-fortune-cookie` - root card and tokens
+- `__kicker` - small restaurant-and-table line above the heading
 - `__title` - heading
-- `__cookie` - the button; inside it `__svg`, `__plate`, `__plate-in`, `__half--l/--r`, `__body`, `__crease`
+- `__cookie` - the button; inside it `__svg`, `__plate`, `__plate-in`, `__half--l/--r`, `__body`, `__pocket` (the shaded fold inside each half), `__crease`
 - `--cracked` - state class on the button
 - `__slip`, `__text`, `__numbers` - the paper slip
 - `__again` - reset button; `__count` - cookies cracked

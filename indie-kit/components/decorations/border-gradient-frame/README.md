@@ -5,7 +5,7 @@ Four decorative frames - glossy aqua, gilt picture frame, sunset and shifting ho
 A panel framed by a thick border made of a gradient, so the colours flow around the corners. Four jewels sit on the corners (the gilt frame's solid sides cover them). The gilt variant swaps the gradient for four differently lit sides, which gives the real mitred corners of a picture frame.
 
 ## Seen on
-Common indie-web pattern.
+Common indie-web pattern; no single source.
 
 Our survey of popular Neocities sites saw versions of it on:
 

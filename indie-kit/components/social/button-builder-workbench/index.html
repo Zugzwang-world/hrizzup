@@ -1,0 +1,86 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Button builder workbench - indie-kit</title>
+<link rel="stylesheet" href="style.css">
+</head>
+<body class="ik-demo">
+<main class="ik-demo__stage">
+<!-- ik:start -->
+<section class="ik-button-builder-workbench" aria-labelledby="ik-bb-title">
+  <header class="ik-button-builder-workbench__head">
+    <h2 id="ik-bb-title" class="ik-button-builder-workbench__title">The Button Workshop</h2>
+    <p class="ik-button-builder-workbench__lede">Three little tools for the 88x31 life. Everything you make is plain HTML you can paste into your own page.</p>
+  </header>
+  <div class="ik-button-builder-workbench__tabs" role="tablist" aria-label="Tools">
+    <button type="button" role="tab" id="ik-bb-t1" aria-controls="ik-bb-p1" aria-selected="true" class="ik-button-builder-workbench__tab">1. Button maker</button>
+    <button type="button" role="tab" id="ik-bb-t2" aria-controls="ik-bb-p2" aria-selected="false" tabindex="-1" class="ik-button-builder-workbench__tab">2. Button box</button>
+    <button type="button" role="tab" id="ik-bb-t3" aria-controls="ik-bb-p3" aria-selected="false" tabindex="-1" class="ik-button-builder-workbench__tab">3. Blogbox</button>
+  </div>
+
+  <div id="ik-bb-p1" role="tabpanel" aria-labelledby="ik-bb-t1" class="ik-button-builder-workbench__panel">
+    <form class="ik-button-builder-workbench__form" data-ik-form="maker">
+      <label>Big text<input name="text" maxlength="12" value="frog club"></label>
+      <label>Small text<input name="sub" maxlength="16" value="ribbit.html"></label>
+      <label>Background<input name="bg" type="color" value="#1f5a2a"></label>
+      <label>Text colour<input name="fg" type="color" value="#f7ffe9"></label>
+      <label>Accent<input name="accent" type="color" value="#f7d23e"></label>
+      <label>Pattern<select name="pattern"><option value="bar">accent bar</option><option value="solid">solid</option><option value="stripes">stripes</option><option value="checker">checker</option><option value="dots">dots</option><option value="fade">fade</option></select></label>
+      <label>Border<select name="border"><option value="bevel">bevel</option><option value="flat">flat</option><option value="double">double</option><option value="none">none</option></select></label>
+    </form>
+    <div class="ik-button-builder-workbench__stage">
+      <p class="ik-button-builder-workbench__cap">actual size</p>
+      <div class="ik-button-builder-workbench__small" data-ik-preview="1"></div>
+      <p class="ik-button-builder-workbench__cap">three times bigger</p>
+      <div class="ik-button-builder-workbench__big" data-ik-preview="3"></div>
+      <p class="ik-button-builder-workbench__contrast" role="status" data-ik-contrast></p>
+      <div class="ik-button-builder-workbench__row">
+        <button type="button" class="ik-button-builder-workbench__btn" data-ik-add>add to my shelf</button>
+        <button type="button" class="ik-button-builder-workbench__btn" data-ik-copy="maker">copy HTML</button>
+      </div>
+    </div>
+    <label class="ik-button-builder-workbench__codelabel">Your code<textarea class="ik-button-builder-workbench__code" readonly rows="4" data-ik-code="maker"></textarea></label>
+  </div>
+
+  <div id="ik-bb-p2" role="tabpanel" aria-labelledby="ik-bb-t2" class="ik-button-builder-workbench__panel" hidden>
+    <form class="ik-button-builder-workbench__form" data-ik-form="box">
+      <label>Columns<select name="cols"><option>2</option><option selected>3</option><option>4</option></select></label>
+      <label>Box height<select name="rows"><option value="80">short</option><option value="120" selected>medium</option><option value="170">tall</option></select></label>
+      <label>Box title<input name="title" maxlength="20" value="My neighbours"></label>
+    </form>
+    <div class="ik-button-builder-workbench__stage">
+      <p class="ik-button-builder-workbench__cap">preview (scrolls when full)</p>
+      <div data-ik-boxpreview></div>
+      <div class="ik-button-builder-workbench__row">
+        <button type="button" class="ik-button-builder-workbench__btn" data-ik-clear>empty shelf</button>
+        <button type="button" class="ik-button-builder-workbench__btn" data-ik-copy="box">copy HTML</button>
+      </div>
+    </div>
+    <label class="ik-button-builder-workbench__codelabel">Your code<textarea class="ik-button-builder-workbench__code" readonly rows="4" data-ik-code="box"></textarea></label>
+  </div>
+
+  <div id="ik-bb-p3" role="tabpanel" aria-labelledby="ik-bb-t3" class="ik-button-builder-workbench__panel" hidden>
+    <form class="ik-button-builder-workbench__form" data-ik-form="blog">
+      <label>Blogbox title<input name="title" maxlength="24" value="Tiny diary"></label>
+      <label>Entries (one per line, date | words)<textarea name="entries" rows="5">18-12 | Made seven buttons. Kept two.
+17-12 | The shelf is getting crowded in a good way.
+15-12 | Learned what a blogbox is. Immediately made one.</textarea></label>
+      <label>Accent<input name="accent" type="color" value="#b3402a"></label>
+    </form>
+    <div class="ik-button-builder-workbench__stage">
+      <p class="ik-button-builder-workbench__cap">preview</p>
+      <div data-ik-blogpreview></div>
+      <div class="ik-button-builder-workbench__row">
+        <button type="button" class="ik-button-builder-workbench__btn" data-ik-copy="blog">copy HTML</button>
+      </div>
+    </div>
+    <label class="ik-button-builder-workbench__codelabel">Your code<textarea class="ik-button-builder-workbench__code" readonly rows="4" data-ik-code="blog"></textarea></label>
+  </div>
+</section>
+<!-- ik:end -->
+</main>
+<script src="script.js"></script>
+</body>
+</html>

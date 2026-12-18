@@ -1,0 +1,259 @@
+/* Demo backdrop: an early-2000s bulletin board, a pale blue page with a beveled reply panel. */
+.ik-demo { margin: 0; }
+.ik-demo__stage {
+  min-height: 100vh;
+  display: grid;
+  place-items: center;
+  padding: 24px 16px;
+  box-sizing: border-box;
+  background-color: #7fa3cf;
+  background-image: repeating-linear-gradient(0deg, rgba(255, 255, 255, 0.12) 0 1px, transparent 1px 4px);
+  font-family: Verdana, Tahoma, Geneva, sans-serif;
+}
+.ik-demo__stage > div {
+  box-sizing: border-box;
+  width: min(100%, 780px);
+  display: flex;
+  flex-wrap: wrap;
+  gap: 10px;
+  padding: 16px 18px 20px;
+  background: #eef3fa;
+  border: 2px solid #1c3b6b;
+  box-shadow: inset 0 0 0 1px #ffffff, 6px 6px 0 rgba(10, 30, 70, 0.35);
+}
+.ik-demo__stage > div > h2 {
+  flex: 1 0 100%;
+  margin: -16px -18px 4px;
+  padding: 8px 14px;
+  font-size: 14px;
+  color: #ffffff;
+  background: linear-gradient(#3f6fb5, #1f4684);
+}
+.ik-demo__stage > div > textarea {
+  flex: 1 0 100%;
+  box-sizing: border-box;
+  padding: 8px;
+  font: 14px/1.4 Verdana, Tahoma, Geneva, sans-serif;
+  color: #1a1a1a;
+  background: #ffffff;
+  border: 2px inset #8aa0c0;
+  resize: vertical;
+}
+.ik-demo__stage > div > p { flex: 1 0 100%; margin: 4px 0 0; font-size: 12px; color: #1c3b6b; }
+
+/* Component: each smiley is its own root; the modifier picks the face. */
+.ik-forum-smilies-set {
+  --ik-size: clamp(46px, 11vw, 76px);
+  --ik-face-light: #fff7a8;
+  --ik-face: #ffd92e;
+  --ik-face-dark: #e3a306;
+  --ik-line: #5a3400;
+  --ik-feature: #2b1a00;
+  --ik-tear: #4fc3f7;
+  --ik-blush: rgba(255, 90, 110, 0.55);
+  --ik-tile: #ffffff;
+  --ik-tile-edge: #9fb3cf;
+  --ik-font: "Courier New", Courier, monospace;
+  --ik-pop-time: 0.25s;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  gap: 4px;
+  width: calc(var(--ik-size) + 22px);
+  padding: 8px 4px 6px;
+  font: bold 14px/1 var(--ik-font);
+  color: #1c3b6b;
+  background: var(--ik-tile);
+  border: 2px solid;
+  border-color: #ffffff var(--ik-tile-edge) var(--ik-tile-edge) #ffffff;
+  cursor: pointer;
+}
+.ik-forum-smilies-set:hover { background: #fff9d6; }
+.ik-forum-smilies-set:active { border-color: var(--ik-tile-edge) #ffffff #ffffff var(--ik-tile-edge); }
+.ik-forum-smilies-set:focus-visible { outline: 3px solid #e8590c; outline-offset: 2px; }
+.ik-forum-smilies-set:hover .ik-forum-smilies-set__face { transform: scale(1.1) rotate(-6deg); }
+.ik-forum-smilies-set__face {
+  position: relative;
+  display: block;
+  width: var(--ik-size);
+  height: var(--ik-size);
+  box-sizing: border-box;
+  border: 2px solid var(--ik-line);
+  border-radius: 50%;
+  background: radial-gradient(circle at 35% 28%, var(--ik-face-light), var(--ik-face) 52%, var(--ik-face-dark));
+  box-shadow: inset -3px -4px 0 rgba(160, 90, 0, 0.18), 1px 2px 0 rgba(0, 0, 0, 0.25);
+  transition: transform var(--ik-pop-time) ease;
+}
+.ik-forum-smilies-set__face::before {
+  /* a glossy highlight on every face */
+  content: "";
+  position: absolute;
+  left: 18%;
+  top: 8%;
+  width: 36%;
+  height: 16%;
+  border-radius: 50%;
+  background: rgba(255, 255, 255, 0.55);
+  transform: rotate(-24deg);
+}
+.ik-forum-smilies-set__eyes,
+.ik-forum-smilies-set__mouth { position: absolute; display: block; }
+.ik-forum-smilies-set__eyes {
+  inset: 0;
+  background:
+    radial-gradient(ellipse 8% 12% at 33% 40%, var(--ik-feature) 96%, transparent 100%),
+    radial-gradient(ellipse 8% 12% at 67% 40%, var(--ik-feature) 96%, transparent 100%);
+}
+.ik-forum-smilies-set__mouth {
+  left: 24%;
+  right: 24%;
+  top: 52%;
+  bottom: 16%;
+  border: 3px solid var(--ik-feature);
+  border-top: 0;
+  border-radius: 0 0 100px 100px;
+  box-sizing: border-box;
+}
+.ik-forum-smilies-set__code { font-size: 12px; letter-spacing: 0.04em; }
+
+/* the faces */
+.ik-forum-smilies-set--grin .ik-forum-smilies-set__mouth {
+  left: 20%; right: 20%; top: 52%; bottom: 14%;
+  background: linear-gradient(#ffffff 0 38%, #b3262e 38%);
+  border-radius: 0 0 100px 100px;
+}
+.ik-forum-smilies-set--wink .ik-forum-smilies-set__eyes {
+  background:
+    radial-gradient(ellipse 8% 12% at 33% 40%, var(--ik-feature) 96%, transparent 100%),
+    radial-gradient(ellipse 13% 4% at 67% 40%, var(--ik-feature) 96%, transparent 100%);
+}
+.ik-forum-smilies-set--tongue .ik-forum-smilies-set__eyes {
+  background:
+    radial-gradient(ellipse 8% 12% at 33% 40%, var(--ik-feature) 96%, transparent 100%),
+    radial-gradient(ellipse 13% 4% at 67% 40%, var(--ik-feature) 96%, transparent 100%);
+}
+.ik-forum-smilies-set--tongue .ik-forum-smilies-set__mouth::after {
+  content: "";
+  position: absolute;
+  right: 12%;
+  top: 80%;
+  width: 36%;
+  height: 70%;
+  background: #ff6f91;
+  border: 2px solid var(--ik-feature);
+  border-radius: 0 0 100px 100px;
+}
+.ik-forum-smilies-set--cool .ik-forum-smilies-set__eyes {
+  background:
+    linear-gradient(#ffffff55, #ffffff55) 17% 31% / 12% 6% no-repeat,
+    linear-gradient(#111, #111) 50% 36% / 14% 5% no-repeat,
+    linear-gradient(#111, #111) 10% 34% / 80% 6% no-repeat,
+    linear-gradient(#1a2433, #05080d) 12% 36% / 34% 24% no-repeat,
+    linear-gradient(#1a2433, #05080d) 54% 36% / 34% 24% no-repeat;
+}
+.ik-forum-smilies-set--blush .ik-forum-smilies-set__eyes {
+  background:
+    radial-gradient(ellipse 12% 7% at 33% 40%, var(--ik-feature) 96%, transparent 100%),
+    radial-gradient(ellipse 12% 7% at 67% 40%, var(--ik-feature) 96%, transparent 100%),
+    radial-gradient(ellipse 14% 9% at 20% 60%, var(--ik-blush) 90%, transparent 100%),
+    radial-gradient(ellipse 14% 9% at 80% 60%, var(--ik-blush) 90%, transparent 100%);
+}
+.ik-forum-smilies-set--blush .ik-forum-smilies-set__eyes { clip-path: none; }
+.ik-forum-smilies-set--surprised .ik-forum-smilies-set__eyes {
+  background:
+    radial-gradient(circle at 33% 38%, #fff 0 9%, var(--ik-feature) 10% 15%, #fff 16% 17%, var(--ik-feature) 18%, transparent 20%),
+    radial-gradient(circle at 67% 38%, #fff 0 9%, var(--ik-feature) 10% 15%, #fff 16% 17%, var(--ik-feature) 18%, transparent 20%);
+}
+.ik-forum-smilies-set--surprised .ik-forum-smilies-set__mouth {
+  left: 38%; right: 38%; top: 58%; bottom: 14%;
+  background: var(--ik-feature);
+  border: 0;
+  border-radius: 50%;
+}
+.ik-forum-smilies-set--sad .ik-forum-smilies-set__mouth,
+.ik-forum-smilies-set--cry .ik-forum-smilies-set__mouth {
+  top: 62%;
+  bottom: 14%;
+  border-top: 3px solid var(--ik-feature);
+  border-bottom: 0;
+  border-radius: 100px 100px 0 0;
+}
+.ik-forum-smilies-set--sad .ik-forum-smilies-set__eyes {
+  background:
+    radial-gradient(ellipse 8% 12% at 33% 42%, var(--ik-feature) 96%, transparent 100%),
+    radial-gradient(ellipse 8% 12% at 67% 42%, var(--ik-feature) 96%, transparent 100%),
+    linear-gradient(160deg, transparent 44%, var(--ik-feature) 46% 58%, transparent 60%) 17% 20% / 26% 14% no-repeat,
+    linear-gradient(20deg, transparent 44%, var(--ik-feature) 46% 58%, transparent 60%) 57% 20% / 26% 14% no-repeat;
+}
+.ik-forum-smilies-set--cry .ik-forum-smilies-set__eyes {
+  background:
+    radial-gradient(ellipse 12% 4% at 33% 40%, var(--ik-feature) 96%, transparent 100%),
+    radial-gradient(ellipse 12% 4% at 67% 40%, var(--ik-feature) 96%, transparent 100%),
+    radial-gradient(ellipse 7% 20% at 28% 60%, var(--ik-tear) 92%, transparent 100%),
+    radial-gradient(ellipse 7% 20% at 72% 60%, var(--ik-tear) 92%, transparent 100%);
+  animation: ik-forum-smilies-set-weep 1.8s ease-in infinite;
+}
+.ik-forum-smilies-set--angry .ik-forum-smilies-set__face {
+  background: radial-gradient(circle at 35% 28%, #ffb199, #f2573b 55%, #b8280f);
+}
+.ik-forum-smilies-set--angry .ik-forum-smilies-set__eyes {
+  background:
+    radial-gradient(ellipse 8% 11% at 34% 44%, var(--ik-feature) 96%, transparent 100%),
+    radial-gradient(ellipse 8% 11% at 66% 44%, var(--ik-feature) 96%, transparent 100%),
+    linear-gradient(25deg, transparent 42%, var(--ik-feature) 45% 60%, transparent 63%) 14% 22% / 30% 16% no-repeat,
+    linear-gradient(-25deg, transparent 42%, var(--ik-feature) 45% 60%, transparent 63%) 56% 22% / 30% 16% no-repeat;
+}
+.ik-forum-smilies-set--angry .ik-forum-smilies-set__mouth {
+  top: 64%;
+  bottom: 14%;
+  left: 30%;
+  right: 30%;
+  border-top: 3px solid var(--ik-feature);
+  border-bottom: 0;
+  border-radius: 100px 100px 0 0;
+}
+.ik-forum-smilies-set--sleepy .ik-forum-smilies-set__eyes {
+  background:
+    radial-gradient(ellipse 12% 4% at 33% 42%, var(--ik-feature) 96%, transparent 100%),
+    radial-gradient(ellipse 12% 4% at 67% 42%, var(--ik-feature) 96%, transparent 100%);
+}
+.ik-forum-smilies-set--sleepy .ik-forum-smilies-set__mouth {
+  left: 36%; right: 36%; top: 66%; bottom: 20%;
+  border: 0;
+  border-top: 3px solid var(--ik-feature);
+  border-radius: 0;
+}
+.ik-forum-smilies-set--sleepy .ik-forum-smilies-set__face::after {
+  content: "z";
+  position: absolute;
+  right: -2px;
+  top: -6px;
+  font: bold 14px/1 var(--ik-font);
+  color: #2f6fb8;
+  animation: ik-forum-smilies-set-snooze 2.4s ease-in-out infinite;
+}
+.ik-forum-smilies-set--love .ik-forum-smilies-set__eyes {
+  background:
+    radial-gradient(circle at 28% 40%, #e11d48 0 7%, transparent 8%),
+    radial-gradient(circle at 38% 40%, #e11d48 0 7%, transparent 8%),
+    linear-gradient(45deg, transparent 40%, #e11d48 40%) 22% 40% / 22% 22% no-repeat,
+    radial-gradient(circle at 62% 40%, #e11d48 0 7%, transparent 8%),
+    radial-gradient(circle at 72% 40%, #e11d48 0 7%, transparent 8%),
+    linear-gradient(45deg, transparent 40%, #e11d48 40%) 56% 40% / 22% 22% no-repeat;
+}
+.ik-forum-smilies-set--love .ik-forum-smilies-set__eyes { transform: translateY(-4%); }
+
+@keyframes ik-forum-smilies-set-weep {
+  0%, 60% { transform: translateY(0); }
+  100% { transform: translateY(4%); }
+}
+@keyframes ik-forum-smilies-set-snooze {
+  0%, 100% { transform: translate(0, 0); opacity: 0.4; }
+  50% { transform: translate(2px, -3px); opacity: 1; }
+}
+@media (prefers-reduced-motion: reduce) {
+  .ik-forum-smilies-set__face { transition: none; }
+  .ik-forum-smilies-set:hover .ik-forum-smilies-set__face { transform: none; }
+  .ik-forum-smilies-set--cry .ik-forum-smilies-set__eyes,
+  .ik-forum-smilies-set--sleepy .ik-forum-smilies-set__face::after { animation: none; }
+}

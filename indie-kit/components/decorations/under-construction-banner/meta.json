@@ -1,0 +1,28 @@
+{
+  "id": "decorations/under-construction-banner",
+  "name": "Under construction banner",
+  "category": "decorations",
+  "pattern": "under-construction-banner",
+  "summary": "Marching hazard stripes, a wobbling digging sign and a playable progress bar for a page that is never quite finished.",
+  "tags": ["construction", "hazard", "stripes", "banner", "progress", "sign"],
+  "aesthetics": ["web1", "90s", "handmade"],
+  "provenance": "common-pattern",
+  "sources": [],
+  "tokens": {
+    "--ik-font": "headline font",
+    "--ik-body-font": "body font",
+    "--ik-hazard-a": "hazard yellow",
+    "--ik-hazard-b": "hazard black",
+    "--ik-plate": "dark plate behind the headline",
+    "--ik-ink": "text on the plate",
+    "--ik-panel": "lower panel colour",
+    "--ik-panel-ink": "text on the panel",
+    "--ik-fill": "progress bar colour",
+    "--ik-stripe-speed": "how fast the stripes march"
+  },
+  "slots": ["headline", "sub line", "room list", "starting progress (data-ik-start)"],
+  "js": true,
+  "motion": "css",
+  "a11y": "Progress is a labelled progressbar with a polite live message; buttons are real; reduced motion stops the stripes and the sign wobble.",
+  "seen_on": []
+}

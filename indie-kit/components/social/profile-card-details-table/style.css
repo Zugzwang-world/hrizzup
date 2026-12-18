@@ -1,0 +1,137 @@
+/* Demo backdrop: a plain sky-blue page, like the site around a profile. */
+.ik-demo { margin: 0; }
+.ik-demo__stage {
+  min-height: 100vh;
+  box-sizing: border-box;
+  padding: 16px 10px;
+  display: grid;
+  place-items: center;
+  background: #9cc3ea repeating-linear-gradient(90deg, rgba(255, 255, 255, 0.12) 0 2px, transparent 2px 6px);
+}
+
+/* Component */
+.ik-profile-card-details-table {
+  --ik-font: Verdana, Geneva, Tahoma, sans-serif;
+  --ik-page: #ffffff;
+  --ik-ink: #1b2b4a;
+  --ik-bar: #f28a1d;
+  --ik-bar-ink: #3a1d00;
+  --ik-head: #2d62b6;
+  --ik-head-ink: #ffffff;
+  --ik-line: #7ba0d6;
+  --ik-key: #e3eefc;
+  --ik-link: #0d3f9e;
+  font-family: var(--ik-font);
+  font-size: 13px;
+  color: var(--ik-ink);
+  background: var(--ik-page);
+  border: 2px solid var(--ik-head);
+  width: min(100%, 860px);
+  box-sizing: border-box;
+}
+.ik-profile-card-details-table__bar {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: 4px 16px;
+  padding: 6px 12px;
+  background: var(--ik-bar);
+  border-bottom: 2px solid var(--ik-head);
+}
+.ik-profile-card-details-table__logo { font-family: "Trebuchet MS", sans-serif; font-size: 20px; color: var(--ik-bar-ink); margin-right: 8px; letter-spacing: -0.5px; }
+.ik-profile-card-details-table__bar a { color: var(--ik-bar-ink); font-weight: bold; text-decoration: underline; }
+.ik-profile-card-details-table__bar a[aria-current="page"] { background: var(--ik-page); padding: 1px 6px; text-decoration: none; }
+.ik-profile-card-details-table a:focus-visible,
+.ik-profile-card-details-table button:focus-visible,
+.ik-profile-card-details-table select:focus-visible { outline: 3px solid #d4440b; outline-offset: 2px; }
+.ik-profile-card-details-table__cols { display: flex; flex-wrap: wrap; gap: 16px; padding: 14px; }
+.ik-profile-card-details-table__left { flex: 0 1 260px; min-width: 0; margin: 0 auto; }
+.ik-profile-card-details-table__right { flex: 1 1 340px; min-width: 0; }
+.ik-profile-card-details-table__name { margin: 0; font-family: "Trebuchet MS", sans-serif; font-size: 26px; color: var(--ik-head); }
+.ik-profile-card-details-table__quote { margin: 4px 0 10px; font-style: italic; }
+.ik-profile-card-details-table__photo {
+  width: 100%;
+  max-width: 260px;
+  aspect-ratio: 1;
+  border: 3px solid var(--ik-head);
+  box-shadow: 3px 3px 0 var(--ik-line);
+  box-sizing: border-box;
+}
+.ik-profile-card-details-table__login { margin: 6px 0 10px; font-size: 11px; }
+.ik-profile-card-details-table__box { border: 1px solid var(--ik-line); margin-bottom: 12px; }
+.ik-profile-card-details-table__contact { border: 1px solid var(--ik-line); }
+.ik-profile-card-details-table__box-title {
+  margin: 0;
+  padding: 3px 8px;
+  font-size: 13px;
+  background: var(--ik-head);
+  color: var(--ik-head-ink);
+}
+.ik-profile-card-details-table__actions { display: grid; grid-template-columns: 1fr 1fr; gap: 6px; padding: 8px; }
+.ik-profile-card-details-table__act, .ik-profile-card-details-table__more {
+  font: inherit;
+  font-size: 12px;
+  font-weight: bold;
+  padding: 5px 4px;
+  color: var(--ik-link);
+  background: linear-gradient(#ffffff, #cfe0f7);
+  border: 1px solid var(--ik-head);
+  cursor: pointer;
+}
+.ik-profile-card-details-table__act:active, .ik-profile-card-details-table__more:active { background: #b6d0f3; }
+.ik-profile-card-details-table__toast { margin: 0; padding: 0 8px 8px; min-height: 1.3em; font-size: 12px; color: #8a2d00; font-weight: bold; }
+.ik-profile-card-details-table__table { width: 100%; border-collapse: collapse; }
+.ik-profile-card-details-table__table th,
+.ik-profile-card-details-table__table td { padding: 5px 8px; border-top: 1px solid var(--ik-line); text-align: left; vertical-align: middle; }
+.ik-profile-card-details-table__table th { width: 30%; background: var(--ik-key); font-weight: bold; }
+.ik-profile-card-details-table__status { font: inherit; max-width: 100%; }
+.ik-profile-card-details-table__sr { position: absolute; width: 1px; height: 1px; overflow: hidden; clip-path: inset(50%); white-space: nowrap; }
+.ik-profile-card-details-table__about { margin: 0; padding: 8px; line-height: 1.5; }
+.ik-profile-card-details-table__more { margin: 8px; }
+.ik-profile-card-details-table__pics { list-style: none; margin: 0; padding: 0 8px 8px; display: grid; grid-template-columns: repeat(3, 1fr); gap: 6px; }
+.ik-profile-card-details-table__pics[hidden] { display: none; }
+.ik-profile-card-details-table__thumb { display: block; width: 100%; aspect-ratio: 4 / 3; border: 2px solid var(--ik-head); padding: 0; cursor: pointer; }
+.ik-profile-card-details-table__thumb:hover { border-color: #d4440b; }
+
+/* Little painted scenes: used by the main photo and the thumbnails. */
+.ik-profile-card-details-table__photo--sunset {
+  background:
+    linear-gradient(transparent 68%, #2b1b3d 68%),
+    radial-gradient(circle at 68% 62%, #ffe27a 0 11%, transparent 12%),
+    linear-gradient(#5b2a86, #ff7a59 75%);
+}
+.ik-profile-card-details-table__photo--peaks {
+  background:
+    conic-gradient(from 150deg at 30% 100%, transparent 0 0, #46556b 0 60deg, transparent 60deg),
+    conic-gradient(from 160deg at 72% 100%, transparent 0 0, #2e3a4c 0 40deg, transparent 40deg),
+    linear-gradient(#9bd0f5, #e8f4ff);
+}
+.ik-profile-card-details-table__photo--rain {
+  background:
+    repeating-linear-gradient(100deg, rgba(255, 255, 255, 0.55) 0 1px, transparent 1px 9px),
+    radial-gradient(ellipse at 50% 0, #cbd5df 0 40%, transparent 41%),
+    linear-gradient(#53657a, #8fa2b5);
+}
+.ik-profile-card-details-table__photo--cup {
+  background:
+    radial-gradient(ellipse at 50% 82%, #c8b6a0 0 38%, transparent 39%),
+    radial-gradient(circle at 50% 52%, #7a3d1e 0 16%, #f6efe6 17% 30%, transparent 31%),
+    #f1d9b7;
+}
+.ik-profile-card-details-table__photo--city {
+  background:
+    repeating-linear-gradient(90deg, #ffd35a 0 3px, transparent 3px 9px) 0 70% / 100% 40% no-repeat,
+    linear-gradient(90deg, #1c2540 0 20%, #263259 20% 45%, #151c33 45% 70%, #2c3a66 70%) 0 100% / 100% 60% no-repeat,
+    linear-gradient(#0a0f24, #3a2a5e);
+}
+.ik-profile-card-details-table__photo--garden {
+  background:
+    radial-gradient(circle at 20% 70%, #ff5fa2 0 7%, transparent 8%),
+    radial-gradient(circle at 48% 55%, #ffd23f 0 8%, transparent 9%),
+    radial-gradient(circle at 76% 72%, #ffffff 0 7%, transparent 8%),
+    linear-gradient(transparent 60%, #3f8f3a 60%),
+    linear-gradient(#bfe4ff, #e9f7ff);
+}
+@media (max-width: 420px) {
+  .ik-profile-card-details-table__actions { grid-template-columns: 1fr; }
+}

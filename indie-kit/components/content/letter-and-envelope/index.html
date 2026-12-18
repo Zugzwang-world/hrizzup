@@ -1,0 +1,48 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Letter and envelope - indie-kit</title>
+<link rel="stylesheet" href="style.css">
+</head>
+<body class="ik-demo">
+<main class="ik-demo__stage">
+<!-- ik:start -->
+<section class="ik-letter-and-envelope" aria-label="A letter in an airmail envelope">
+  <div class="ik-letter-and-envelope__scene">
+    <div class="ik-letter-and-envelope__envelope">
+      <div class="ik-letter-and-envelope__back"></div>
+      <article class="ik-letter-and-envelope__letter" id="ik-letter-paper" aria-label="The letter">
+        <p class="ik-letter-and-envelope__date">14th of November, rain again</p>
+        <p class="ik-letter-and-envelope__hello">Dear Wren,</p>
+        <p>The lighthouse is fine. The lamp still turns, the gulls still complain, and Mr. Pickett has finally admitted that the tea tastes better out of the blue mug.</p>
+        <p>I found your old kite behind the boiler. I have not flown it. I am saving it for a day that deserves it.</p>
+        <p>Write when the ferry runs again. Bring wool socks and bad jokes.</p>
+        <p class="ik-letter-and-envelope__sign">Yours, up the spiral stairs,<br><span>Ottoline</span></p>
+        <p class="ik-letter-and-envelope__ps">P.S. The postmark says Gullsend because the post office is also the bait shop. Do not sniff the letter.</p>
+      </article>
+      <div class="ik-letter-and-envelope__front">
+        <div class="ik-letter-and-envelope__stamp" aria-hidden="true">
+          <svg viewBox="0 0 40 48" xmlns="http://www.w3.org/2000/svg" focusable="false"><rect width="40" height="48" fill="#f5e9c8"/><circle cx="20" cy="18" r="8" fill="#e9b949"/><path d="M0 48 L14 28 L24 40 L30 32 L40 48Z" fill="#2f6f6a"/><rect x="3" y="3" width="34" height="42" fill="none" stroke="#a5382c" stroke-width="2"/></svg>
+        </div>
+        <div class="ik-letter-and-envelope__postmark" aria-hidden="true">
+          <svg viewBox="0 0 120 60" xmlns="http://www.w3.org/2000/svg" focusable="false" fill="none" stroke="currentColor" stroke-width="2"><circle cx="30" cy="30" r="26"/><circle cx="30" cy="30" r="19" stroke-width="1"/><text x="30" y="27" font-size="8" font-family="Courier New, monospace" fill="currentColor" stroke="none" text-anchor="middle">GULLSEND</text><text x="30" y="38" font-size="8" font-family="Courier New, monospace" fill="currentColor" stroke="none" text-anchor="middle">14 NOV</text><path d="M60 14 q8 -5 16 0 t16 0 t16 0 t12 0M60 26 q8 -5 16 0 t16 0 t16 0 t12 0M60 38 q8 -5 16 0 t16 0 t16 0 t12 0M60 50 q8 -5 16 0 t16 0 t16 0 t12 0"/></svg>
+        </div>
+        <p class="ik-letter-and-envelope__label">By air mail<span>via the Tuesday ferry</span></p>
+        <p class="ik-letter-and-envelope__address">Miss Wren Applegarth<br>Flat 3, Puffin Row<br>Little Dunmere</p>
+      </div>
+      <div class="ik-letter-and-envelope__flap"></div>
+      <div class="ik-letter-and-envelope__seal" aria-hidden="true">O</div>
+    </div>
+  </div>
+  <div class="ik-letter-and-envelope__controls">
+    <button type="button" class="ik-letter-and-envelope__btn" aria-expanded="false" aria-controls="ik-letter-paper">open the envelope</button>
+    <button type="button" class="ik-letter-and-envelope__btn ik-letter-and-envelope__btn--read" disabled>unfold &amp; read</button>
+  </div>
+</section>
+<!-- ik:end -->
+</main>
+<script src="script.js"></script>
+</body>
+</html>

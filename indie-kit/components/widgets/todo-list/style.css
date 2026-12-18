@@ -1,0 +1,132 @@
+/* Demo backdrop: a blue denim-ish desk with stitching. */
+.ik-demo { margin: 0; }
+.ik-demo__stage {
+  min-height: 100vh;
+  box-sizing: border-box;
+  display: grid;
+  grid-template-columns: minmax(0, 1fr);
+  justify-items: center;
+  align-items: center;
+  padding: 20px;
+  background-color: #35507a;
+  background-image: repeating-linear-gradient(45deg, rgba(255, 255, 255, 0.05) 0 2px, transparent 2px 8px);
+}
+
+.ik-todo-list {
+  --ik-font: "Comic Sans MS", "Comic Neue", "Chalkboard SE", cursive;
+  --ik-paper: #fffdf4;
+  --ik-line: #a8c8ec;
+  --ik-margin: #e8837c;
+  --ik-ink: #243a63;
+  --ik-done: #6d7690;
+  --ik-pen: #d33b6c;
+  --ik-ring: #9aa0ad;
+  --ik-size: clamp(17px, 2.9vw, 24px);
+  position: relative;
+  box-sizing: border-box;
+  width: min(700px, 100%);
+  padding: 34px clamp(16px, 4vw, 36px) 20px clamp(46px, 9vw, 84px);
+  font-family: var(--ik-font);
+  font-size: var(--ik-size);
+  color: var(--ik-ink);
+  background-color: var(--ik-paper);
+  background-image:
+    linear-gradient(90deg, transparent clamp(38px, 8vw, 70px), var(--ik-margin) clamp(38px, 8vw, 70px), var(--ik-margin) calc(clamp(38px, 8vw, 70px) + 2px), transparent calc(clamp(38px, 8vw, 70px) + 2px)),
+    repeating-linear-gradient(transparent 0 38px, var(--ik-line) 38px 39px);
+  background-position: 0 0, 0 22px;
+  border-radius: 4px 10px 10px 4px;
+  box-shadow: 8px 10px 0 rgba(10, 20, 40, 0.4);
+  transform: rotate(-0.6deg);
+}
+.ik-todo-list__rings {
+  position: absolute;
+  top: 0;
+  bottom: 0;
+  left: 8px;
+  width: 22px;
+  background: radial-gradient(circle at 11px 11px, #35507a 0 6px, var(--ik-ring) 6px 8px, transparent 8.5px) 0 0 / 22px 44px repeat-y;
+}
+.ik-todo-list__head { display: flex; flex-wrap: wrap; align-items: baseline; justify-content: space-between; gap: 4px 12px; }
+.ik-todo-list__title { margin: 0; font-size: 1.25em; font-weight: bold; line-height: 39px; }
+.ik-todo-list__tally { margin: 0; color: var(--ik-pen); font-size: 0.8em; transform: rotate(2deg); }
+.ik-todo-list__sr { position: absolute; width: 1px; height: 1px; overflow: hidden; clip-path: inset(50%); white-space: nowrap; }
+.ik-todo-list__form { display: flex; gap: 8px; margin: 0; height: 39px; align-items: center; }
+.ik-todo-list__input {
+  flex: 1 1 auto;
+  min-width: 0;
+  font: inherit;
+  color: inherit;
+  background: transparent;
+  border: 0;
+  border-bottom: 2px dashed var(--ik-pen);
+  padding: 2px 4px;
+}
+.ik-todo-list__input::placeholder { color: #66729a; }
+.ik-todo-list__input:focus-visible { outline: 3px solid var(--ik-pen); outline-offset: 1px; }
+.ik-todo-list__add {
+  font: inherit;
+  font-size: 0.85em;
+  padding: 2px 12px;
+  color: #fff;
+  background: var(--ik-pen);
+  border: 2px solid #8c1f46;
+  border-radius: 14px 4px 14px 4px;
+  cursor: pointer;
+}
+.ik-todo-list__add:focus-visible,
+.ik-todo-list__link:focus-visible,
+.ik-todo-list__check:focus-visible + .ik-todo-list__box,
+.ik-todo-list__del:focus-visible { outline: 3px solid var(--ik-pen); outline-offset: 2px; }
+.ik-todo-list__list { list-style: none; margin: 0; padding: 0; }
+.ik-todo-list__item { display: flex; align-items: center; gap: 10px; height: 39px; }
+.ik-todo-list__label { flex: 1 1 auto; display: flex; align-items: center; gap: 10px; min-width: 0; cursor: pointer; }
+.ik-todo-list__check { position: absolute; opacity: 0; width: 1px; height: 1px; }
+.ik-todo-list__box {
+  flex: none;
+  width: 22px;
+  height: 22px;
+  box-sizing: border-box;
+  border: 2px solid var(--ik-ink);
+  border-radius: 3px 6px 3px 5px;
+  display: grid;
+  place-items: center;
+  font-size: 22px;
+  line-height: 1;
+  color: var(--ik-pen);
+}
+.ik-todo-list__check:checked + .ik-todo-list__box::after { content: "\2713"; font-weight: bold; animation: ik-todo-list-pop 0.25s ease-out; }
+.ik-todo-list__text { overflow: hidden; text-overflow: ellipsis; white-space: nowrap; }
+.ik-todo-list__check:checked ~ .ik-todo-list__text { color: var(--ik-done); text-decoration: line-through 2px var(--ik-pen); }
+.ik-todo-list__del {
+  flex: none;
+  font: inherit;
+  color: var(--ik-done);
+  background: transparent;
+  border: 0;
+  cursor: pointer;
+  padding: 0 6px;
+}
+.ik-todo-list__del:hover { color: var(--ik-pen); }
+.ik-todo-list__empty { margin: 0; line-height: 39px; color: var(--ik-done); }
+.ik-todo-list__foot { display: flex; flex-wrap: wrap; gap: 4px 18px; margin-top: 8px; line-height: 39px; }
+.ik-todo-list__link {
+  font: inherit;
+  font-size: 0.8em;
+  color: var(--ik-ink);
+  background: transparent;
+  border: 0;
+  padding: 0;
+  text-decoration: underline wavy var(--ik-pen);
+  cursor: pointer;
+}
+
+@keyframes ik-todo-list-pop {
+  from { transform: scale(2.2) rotate(-20deg); opacity: 0; }
+  to { transform: none; opacity: 1; }
+}
+@media (prefers-reduced-motion: reduce) {
+  .ik-todo-list__check:checked + .ik-todo-list__box::after { animation: none; }
+}
+@media (max-width: 420px) {
+  .ik-todo-list { transform: none; }
+}

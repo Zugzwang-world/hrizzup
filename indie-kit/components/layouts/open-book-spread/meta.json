@@ -1,0 +1,42 @@
+{
+  "id": "layouts/open-book-spread",
+  "name": "Open book spread",
+  "category": "layouts",
+  "pattern": "open-book-spread",
+  "summary": "A two-page open book with stacked page edges and a gutter, with turn buttons that swap whole spreads.",
+  "tags": [
+    "book",
+    "pages",
+    "spread",
+    "journal",
+    "notebook",
+    "layout"
+  ],
+  "aesthetics": [
+    "stationery",
+    "cottagecore",
+    "handmade"
+  ],
+  "provenance": "common-pattern",
+  "sources": [],
+  "tokens": {
+    "--ik-paper": "page or paper colour",
+    "--ik-paper-shade": "page-edge shading",
+    "--ik-ink": "main text colour",
+    "--ik-accent": "accent colour for headings and links",
+    "--ik-cover": "book cover colour",
+    "--ik-cover-edge": "cover edge and button shadow",
+    "--ik-font-body": "body font stack",
+    "--ik-font-head": "heading font stack",
+    "--ik-flip-time": "page-turn duration"
+  },
+  "slots": [
+    "book title",
+    "page contents for each spread",
+    "folio numbers"
+  ],
+  "js": true,
+  "motion": "css",
+  "a11y": "Real buttons turn the pages and arrow keys work inside the book; the page counter is a live region; reduced motion removes the page-flip animation.",
+  "seen_on": []
+}

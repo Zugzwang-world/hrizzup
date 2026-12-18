@@ -1,0 +1,59 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Neighbour activity feed - indie-kit</title>
+<link rel="stylesheet" href="style.css">
+</head>
+<body class="ik-demo">
+<main class="ik-demo__stage">
+<!-- ik:start -->
+<section class="ik-neighbour-activity-feed" aria-labelledby="ik-naf-title">
+  <header class="ik-neighbour-activity-feed__head">
+    <h2 class="ik-neighbour-activity-feed__title" id="ik-naf-title">Over the garden fence</h2>
+    <p class="ik-neighbour-activity-feed__sub">what the neighbours have been up to</p>
+  </header>
+  <div class="ik-neighbour-activity-feed__filters" role="group" aria-label="Show street">
+    <button type="button" class="ik-neighbour-activity-feed__chip" data-ik-street="all" aria-pressed="true">All streets</button>
+    <button type="button" class="ik-neighbour-activity-feed__chip" data-ik-street="maple" aria-pressed="false">Maple Lane</button>
+    <button type="button" class="ik-neighbour-activity-feed__chip" data-ik-street="pixel" aria-pressed="false">Pixel Street</button>
+    <button type="button" class="ik-neighbour-activity-feed__chip" data-ik-street="moss" aria-pressed="false">Moss Road</button>
+  </div>
+  <ul class="ik-neighbour-activity-feed__list">
+    <li class="ik-neighbour-activity-feed__item" data-ik-street="maple" data-ik-unseen="true">
+      <span class="ik-neighbour-activity-feed__house ik-neighbour-activity-feed__house--red" aria-hidden="true"></span>
+      <div class="ik-neighbour-activity-feed__text"><p><a href="#">number 4, Pru</a> added a new page: <em>"Pickling for beginners"</em></p>
+      <span class="ik-neighbour-activity-feed__when">12 minutes ago &middot; Maple Lane</span></div>
+      <button type="button" class="ik-neighbour-activity-feed__wave" aria-label="Wave at Pru, 0 waves so far">&#128075; <span>0</span></button>
+    </li>
+    <li class="ik-neighbour-activity-feed__item" data-ik-street="pixel" data-ik-unseen="true">
+      <span class="ik-neighbour-activity-feed__house ik-neighbour-activity-feed__house--blue" aria-hidden="true"></span>
+      <div class="ik-neighbour-activity-feed__text"><p><a href="#">number 11, Okonkwo</a> signed your guestbook and left a drawing of a goose</p>
+      <span class="ik-neighbour-activity-feed__when">1 hour ago &middot; Pixel Street</span></div>
+      <button type="button" class="ik-neighbour-activity-feed__wave" aria-label="Wave at Okonkwo, 2 waves so far">&#128075; <span>2</span></button>
+    </li>
+    <li class="ik-neighbour-activity-feed__item" data-ik-street="moss">
+      <span class="ik-neighbour-activity-feed__house ik-neighbour-activity-feed__house--green" aria-hidden="true"></span>
+      <div class="ik-neighbour-activity-feed__text"><p><a href="#">the Mossy Cottage</a> changed their theme to "autumn leaves, slightly damp"</p>
+      <span class="ik-neighbour-activity-feed__when">yesterday &middot; Moss Road</span></div>
+      <button type="button" class="ik-neighbour-activity-feed__wave" aria-label="Wave at the Mossy Cottage, 5 waves so far">&#128075; <span>5</span></button>
+    </li>
+    <li class="ik-neighbour-activity-feed__item" data-ik-street="maple">
+      <span class="ik-neighbour-activity-feed__house ik-neighbour-activity-feed__house--yellow" aria-hidden="true"></span>
+      <div class="ik-neighbour-activity-feed__text"><p><a href="#">number 9, Bramble</a> moved in! Say hello to the new neighbour</p>
+      <span class="ik-neighbour-activity-feed__when">2 days ago &middot; Maple Lane</span></div>
+      <button type="button" class="ik-neighbour-activity-feed__wave" aria-label="Wave at Bramble, 9 waves so far">&#128075; <span>9</span></button>
+    </li>
+  </ul>
+  <p class="ik-neighbour-activity-feed__foot">
+    <button type="button" class="ik-neighbour-activity-feed__btn" data-ik-action="refresh">Look out of the window</button>
+    <button type="button" class="ik-neighbour-activity-feed__btn" data-ik-action="seen">Mark all as seen</button>
+    <span class="ik-neighbour-activity-feed__status" role="status"></span>
+  </p>
+</section>
+<!-- ik:end -->
+</main>
+<script src="script.js"></script>
+</body>
+</html>

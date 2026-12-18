@@ -1,0 +1,51 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Review card with stars - indie-kit</title>
+<link rel="stylesheet" href="style.css">
+</head>
+<body class="ik-demo">
+<main class="ik-demo__stage">
+<!-- ik:start -->
+<article class="ik-review-card-stars" data-ik-max="5">
+  <header class="ik-review-card-stars__masthead">
+    <span>THE MARROW LANE GAZETTE</span>
+    <span>reviews desk &middot; issue no. 41</span>
+  </header>
+  <div class="ik-review-card-stars__layout">
+    <div class="ik-review-card-stars__poster" role="img" aria-label="Poster drawn in three colours: a bus under a huge moon">
+      <span class="ik-review-card-stars__moon"></span>
+      <span class="ik-review-card-stars__bus"></span>
+      <span class="ik-review-card-stars__road"></span>
+      <b class="ik-review-card-stars__poster-text">LAST BUS</b>
+    </div>
+    <div class="ik-review-card-stars__main">
+      <p class="ik-review-card-stars__kind">FILM &middot; 94 minutes &middot; seen on a rainy Tuesday</p>
+      <h2 class="ik-review-card-stars__title">The Last Bus to Marrow Lane</h2>
+      <p class="ik-review-card-stars__stars" aria-label="Our rating: 4 out of 5 stars"><span aria-hidden="true">&#9733;&#9733;&#9733;&#9733;<i>&#9733;</i></span> <b>4 / 5</b></p>
+      <p class="ik-review-card-stars__text">Six strangers, one night bus and a driver who knows more than he says. It is slow in the way a good kettle is slow: you stop noticing the wait. The ending made me miss my own stop, which I count as a compliment.</p>
+      <p class="ik-review-card-stars__verdict"><strong>Good:</strong> the rain, the soundtrack, the man with the parrot. <strong>Not good:</strong> a subplot about a lost umbrella that goes nowhere.</p>
+      <form class="ik-review-card-stars__vote" aria-labelledby="ik-rcs-q">
+        <fieldset>
+          <legend id="ik-rcs-q">Your turn: how many stars?</legend>
+          <span class="ik-review-card-stars__pick">
+            <input type="radio" name="ik-rcs" id="ik-rcs-5" value="5"><label for="ik-rcs-5" title="5 stars">&#9733;</label>
+            <input type="radio" name="ik-rcs" id="ik-rcs-4" value="4"><label for="ik-rcs-4" title="4 stars">&#9733;</label>
+            <input type="radio" name="ik-rcs" id="ik-rcs-3" value="3"><label for="ik-rcs-3" title="3 stars">&#9733;</label>
+            <input type="radio" name="ik-rcs" id="ik-rcs-2" value="2"><label for="ik-rcs-2" title="2 stars">&#9733;</label>
+            <input type="radio" name="ik-rcs" id="ik-rcs-1" value="1"><label for="ik-rcs-1" title="1 star">&#9733;</label>
+          </span>
+          <span class="ik-review-card-stars__readout" role="status">not rated yet</span>
+          <button type="button" class="ik-review-card-stars__clear">clear</button>
+        </fieldset>
+      </form>
+    </div>
+  </div>
+</article>
+<!-- ik:end -->
+</main>
+<script src="script.js"></script>
+</body>
+</html>

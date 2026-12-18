@@ -1,0 +1,29 @@
+{
+  "id": "windows/email-inbox-window",
+  "name": "Email inbox window",
+  "category": "windows",
+  "pattern": "email-inbox-window",
+  "summary": "A three-pane mail window with folders, an unread-aware message list, a reading pane and a write-to-me form for guest messages.",
+  "tags": ["email", "inbox", "updates", "guestbook", "mail", "window", "messages"],
+  "aesthetics": ["os-retro", "stationery", "handmade"],
+  "provenance": "common-pattern",
+  "sources": [],
+  "tokens": {
+    "--ik-font": "interface font",
+    "--ik-face": "window face",
+    "--ik-edge": "outlines and shadows",
+    "--ik-title-a": "title bar gradient start",
+    "--ik-title-b": "title bar gradient end",
+    "--ik-title-text": "title bar text",
+    "--ik-accent": "unread dots and compose button",
+    "--ik-pane": "list and reader background",
+    "--ik-select": "selected row",
+    "--ik-unread": "unread text colour",
+    "--ik-muted": "secondary text"
+  },
+  "slots": ["starting messages (SEED in script.js)", "owner name (data-ik-owner)"],
+  "js": true,
+  "motion": "none",
+  "a11y": "Folders, rows and actions are real buttons; the list is a labelled listbox; the reader is a polite live region; the compose form uses labelled fields and Escape cancels it.",
+  "seen_on": []
+}

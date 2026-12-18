@@ -1,0 +1,61 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Vignette and film grain - indie-kit</title>
+<link rel="stylesheet" href="style.css">
+</head>
+<body class="ik-demo">
+<main class="ik-demo__stage">
+<!-- ik:start -->
+<div class="ik-vignette-grain" data-ik-grain="55" data-ik-vignette="70">
+  <svg class="ik-vignette-grain__scene" viewBox="0 0 900 600" preserveAspectRatio="xMidYMid slice" aria-hidden="true">
+    <defs>
+      <linearGradient id="ik-vignette-grain-sky" x1="0" y1="0" x2="0" y2="1">
+        <stop class="ik-vignette-grain__s1" offset="0"/>
+        <stop class="ik-vignette-grain__s2" offset="0.6"/>
+        <stop class="ik-vignette-grain__s3" offset="1"/>
+      </linearGradient>
+      <linearGradient id="ik-vignette-grain-sea" x1="0" y1="0" x2="0" y2="1">
+        <stop class="ik-vignette-grain__w1" offset="0"/>
+        <stop class="ik-vignette-grain__w2" offset="1"/>
+      </linearGradient>
+    </defs>
+    <rect width="900" height="400" fill="url(#ik-vignette-grain-sky)"/>
+    <circle class="ik-vignette-grain__halo" cx="640" cy="352" r="150"/>
+    <circle class="ik-vignette-grain__sun" cx="640" cy="352" r="62"/>
+    <path class="ik-vignette-grain__cloud" d="M60 150 q60 -26 130 -6 q50 -20 100 6 q-30 16 -120 12 q-60 10 -110 -12z"/>
+    <path class="ik-vignette-grain__cloud" d="M520 96 q50 -20 110 -2 q40 -14 84 6 q-30 12 -110 10 q-50 8 -84 -14z"/>
+    <path class="ik-vignette-grain__bird" d="M340 120 q10 -12 20 0 q10 -12 20 0"/>
+    <path class="ik-vignette-grain__bird" d="M400 150 q8 -9 16 0 q8 -9 16 0"/>
+    <rect x="0" y="398" width="900" height="202" fill="url(#ik-vignette-grain-sea)"/>
+    <path class="ik-vignette-grain__glint" d="M590 410 h100 M575 428 h130 M600 448 h90 M560 470 h150 M610 494 h80 M585 520 h120"/>
+    <path class="ik-vignette-grain__rock" d="M0 600 V470 q60 -40 130 -30 q40 -50 110 -34 q20 40 80 60 q40 20 60 50 q-10 44 -40 54z"/>
+    <g class="ik-vignette-grain__tower">
+      <path d="M150 412 L166 236 H208 L224 412z"/>
+      <path class="ik-vignette-grain__band" d="M156 350 H218 L221 380 H153z M162 290 H212 L214 316 H160z"/>
+      <path d="M160 236 H214 L206 218 H168z"/>
+      <rect class="ik-vignette-grain__lamp" x="172" y="196" width="30" height="22"/>
+      <path d="M166 196 L187 168 L208 196z"/>
+    </g>
+  </svg>
+  <div class="ik-vignette-grain__dust" aria-hidden="true"></div>
+  <div class="ik-vignette-grain__grain" aria-hidden="true"></div>
+  <div class="ik-vignette-grain__scratch" aria-hidden="true"></div>
+  <div class="ik-vignette-grain__vignette" aria-hidden="true"></div>
+  <article class="ik-vignette-grain__card">
+    <p class="ik-vignette-grain__reel">REEL 14 &middot; super 8 &middot; no sound</p>
+    <h2 class="ik-vignette-grain__title">The last summer of the old ferry</h2>
+    <p class="ik-vignette-grain__text">Grandad's camera, one afternoon at the point, a lighthouse that nobody had painted since 1971. Scanned on a borrowed projector; the dust and the flicker came free.</p>
+    <div class="ik-vignette-grain__controls">
+      <label>grain <input type="range" min="0" max="100" value="55" data-ik-control="grain"></label>
+      <label>vignette <input type="range" min="0" max="100" value="70" data-ik-control="vignette"></label>
+    </div>
+  </article>
+</div>
+<!-- ik:end -->
+</main>
+<script src="script.js"></script>
+</body>
+</html>

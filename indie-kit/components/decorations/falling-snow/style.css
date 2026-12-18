@@ -1,0 +1,121 @@
+/* Demo backdrop: the scene fills the stage; everything here is demo-only art. */
+.ik-demo { margin: 0; }
+.ik-demo__stage { min-height: 100vh; box-sizing: border-box; display: grid; place-items: stretch; background: #070d1f; }
+.ik-demo__scene {
+  position: relative;
+  overflow: hidden;
+  min-height: 100vh;
+  background: linear-gradient(#070d1f 0%, #14285a 55%, #3b5a94 100%);
+}
+.ik-demo__moon {
+  position: absolute;
+  right: 12%;
+  top: 9%;
+  width: clamp(44px, 9vw, 84px);
+  aspect-ratio: 1;
+  border-radius: 50%;
+  background: #fff6d6;
+  box-shadow: 0 0 40px 10px rgba(255, 246, 214, 0.35);
+}
+.ik-demo__hills {
+  position: absolute;
+  left: -10%;
+  right: -10%;
+  bottom: 14%;
+  height: 34%;
+  background:
+    radial-gradient(ellipse 40% 100% at 25% 100%, #aebfdc 0 98%, transparent 100%),
+    radial-gradient(ellipse 45% 85% at 72% 100%, #c4d2ea 0 98%, transparent 100%);
+}
+.ik-demo__ground {
+  position: absolute;
+  left: 0;
+  right: 0;
+  bottom: 0;
+  height: 22%;
+  background: linear-gradient(#f4f8ff, #cfdcf2);
+  border-radius: 60% 60% 0 0 / 28% 28% 0 0;
+}
+.ik-demo__trees { position: absolute; left: 0; right: 0; bottom: 14%; height: 40%; pointer-events: none; }
+.ik-demo__trees span {
+  position: absolute;
+  bottom: 0;
+  width: clamp(40px, 8vw, 80px);
+  height: 100%;
+  background: linear-gradient(#e9f0ff 0 6%, #1d5a45 6%);
+  clip-path: polygon(50% 0, 66% 24%, 58% 24%, 78% 52%, 64% 52%, 90% 84%, 56% 84%, 56% 100%, 44% 100%, 44% 84%, 10% 84%, 36% 52%, 22% 52%, 42% 24%, 34% 24%);
+}
+.ik-demo__trees span:nth-child(1) { left: 4%; height: 80%; }
+.ik-demo__trees span:nth-child(2) { left: 14%; height: 100%; }
+.ik-demo__trees span:nth-child(3) { right: 6%; height: 90%; }
+.ik-demo__trees span:nth-child(4) { right: 17%; height: 70%; }
+.ik-demo__cabin { position: absolute; left: 50%; bottom: 16%; width: clamp(130px, 24vw, 230px); height: clamp(80px, 15vw, 140px); margin-left: calc(clamp(130px, 24vw, 230px) / -2 + 8%); background: #6b3f26; border: 3px solid #3a2012; box-sizing: border-box; }
+.ik-demo__roof { position: absolute; left: -12%; right: -12%; bottom: 100%; height: 70%; background: linear-gradient(#f4f8ff 0 22%, #8a3a2a 22%); clip-path: polygon(50% 0, 100% 100%, 0 100%); }
+.ik-demo__window { position: absolute; left: 14%; top: 24%; width: 28%; height: 34%; background: #ffd976; border: 3px solid #3a2012; box-shadow: 0 0 22px 6px rgba(255, 217, 118, 0.55); }
+.ik-demo__door { position: absolute; right: 14%; bottom: 0; width: 24%; height: 58%; background: #3a2012; }
+.ik-demo__note {
+  position: absolute;
+  left: clamp(12px, 4vw, 40px);
+  top: clamp(12px, 4vw, 40px);
+  width: min(300px, calc(100% - 100px));
+  box-sizing: border-box;
+  padding: 14px 16px;
+  background: rgba(8, 14, 36, 0.78);
+  border: 2px solid #8fb2f0;
+  color: #eaf1ff;
+  font-family: Georgia, serif;
+  font-size: 14px;
+  line-height: 1.5;
+}
+.ik-demo__note h1 { margin: 0 0 6px; font-size: 18px; color: #fff; }
+.ik-demo__note p { margin: 0; }
+
+/* Component: a transparent layer over its nearest positioned parent. */
+.ik-falling-snow {
+  --ik-font: "Trebuchet MS", sans-serif;
+  --ik-flake: #ffffff;
+  --ik-panel-bg: rgba(7, 13, 31, 0.82);
+  --ik-panel-ink: #eaf1ff;
+  --ik-accent: #8fb2f0;
+  position: absolute;
+  inset: 0;
+  pointer-events: none;
+  z-index: 5;
+  color: var(--ik-flake);
+  font-family: var(--ik-font);
+}
+.ik-falling-snow__canvas { position: absolute; inset: 0; width: 100%; height: 100%; display: block; }
+.ik-falling-snow__panel {
+  position: absolute;
+  right: 12px;
+  bottom: 12px;
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: 8px 14px;
+  max-width: calc(100% - 24px);
+  box-sizing: border-box;
+  padding: 8px 12px;
+  background: var(--ik-panel-bg);
+  border: 2px solid var(--ik-accent);
+  color: var(--ik-panel-ink);
+  font-size: 13px;
+  pointer-events: auto;
+}
+.ik-falling-snow__toggle {
+  font: inherit;
+  color: #070d1f;
+  background: var(--ik-panel-ink);
+  border: 2px solid var(--ik-accent);
+  padding: 3px 10px;
+  cursor: pointer;
+}
+.ik-falling-snow__toggle[aria-pressed="false"] { background: transparent; color: var(--ik-panel-ink); }
+.ik-falling-snow__field { display: inline-flex; align-items: center; gap: 6px; }
+.ik-falling-snow__field input { width: 86px; accent-color: var(--ik-accent); }
+.ik-falling-snow__toggle:focus-visible,
+.ik-falling-snow__field input:focus-visible { outline: 3px solid #ffd976; outline-offset: 2px; }
+
+@media (prefers-reduced-motion: reduce) {
+  .ik-falling-snow__toggle { cursor: default; }
+}

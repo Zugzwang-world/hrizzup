@@ -1,0 +1,61 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Roadmap struck links - indie-kit</title>
+<link rel="stylesheet" href="style.css">
+</head>
+<body class="ik-demo">
+<main class="ik-demo__stage">
+<!-- ik:start -->
+<nav class="ik-roadmap-struck-links" aria-label="Site sections, including ones not built yet">
+  <h1 class="ik-roadmap-struck-links__title">the grove: what grows where</h1>
+  <p class="ik-roadmap-struck-links__sub">chalked lines are open. crossed-out ones are still seeds.</p>
+  <div class="ik-roadmap-struck-links__cols">
+    <section>
+      <h2 class="ik-roadmap-struck-links__head">open now</h2>
+      <ul class="ik-roadmap-struck-links__list">
+        <li><a href="#" aria-current="page">the clearing <small>(home)</small></a></li>
+        <li><a href="#">moss &amp; lichen notes</a></li>
+        <li><a href="#">tree ring diary</a></li>
+        <li><a href="#">bird calls, badly spelled</a></li>
+        <li><a href="#">guestbook stump</a></li>
+      </ul>
+    </section>
+    <section>
+      <h2 class="ik-roadmap-struck-links__head">still growing</h2>
+      <ul class="ik-roadmap-struck-links__list ik-roadmap-struck-links__list--future">
+        <li data-ik-id="mushroom-map" data-ik-stage="2">
+          <span class="ik-roadmap-struck-links__stage" aria-hidden="true"></span>
+          <s>mushroom map</s> <em>autumn</em>
+          <button type="button" class="ik-roadmap-struck-links__nudge" aria-label="Nudge the mushroom map">nudge <b>0</b></button>
+        </li>
+        <li data-ik-id="pond-cam" data-ik-stage="1">
+          <span class="ik-roadmap-struck-links__stage" aria-hidden="true"></span>
+          <s>pond webcam</s> <em>maybe spring</em>
+          <button type="button" class="ik-roadmap-struck-links__nudge" aria-label="Nudge the pond webcam">nudge <b>0</b></button>
+        </li>
+        <li data-ik-id="seed-swap" data-ik-stage="3">
+          <span class="ik-roadmap-struck-links__stage" aria-hidden="true"></span>
+          <s>seed swap board</s> <em>next month</em>
+          <button type="button" class="ik-roadmap-struck-links__nudge" aria-label="Nudge the seed swap board">nudge <b>0</b></button>
+        </li>
+        <li data-ik-id="night-walks" data-ik-stage="1">
+          <span class="ik-roadmap-struck-links__stage" aria-hidden="true"></span>
+          <s>night walk recordings</s> <em>someday</em>
+          <button type="button" class="ik-roadmap-struck-links__nudge" aria-label="Nudge the night walk recordings">nudge <b>0</b></button>
+        </li>
+      </ul>
+    </section>
+  </div>
+  <p class="ik-roadmap-struck-links__foot">
+    <span class="ik-roadmap-struck-links__msg" aria-live="polite">nudge a seed to tell me which to water first.</span>
+    <button type="button" class="ik-roadmap-struck-links__reset">wipe the board</button>
+  </p>
+</nav>
+<!-- ik:end -->
+</main>
+<script src="script.js"></script>
+</body>
+</html>

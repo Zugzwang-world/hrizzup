@@ -1,0 +1,41 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Whack-a-mole - indie-kit</title>
+<link rel="stylesheet" href="style.css">
+</head>
+<body class="ik-demo">
+<main class="ik-demo__stage">
+<!-- ik:start -->
+<section class="ik-whack-a-mole" data-ik-seconds="30" aria-label="Whack-a-mole">
+  <header class="ik-whack-a-mole__sign">
+    <h2 class="ik-whack-a-mole__title">Mole Patrol</h2>
+    <p class="ik-whack-a-mole__stats">
+      <span>Time <b class="ik-whack-a-mole__time">30</b></span>
+      <span>Score <b class="ik-whack-a-mole__score">0</b></span>
+      <span>Best <b class="ik-whack-a-mole__best">0</b></span>
+    </p>
+  </header>
+  <div class="ik-whack-a-mole__lawn" role="group" aria-label="Nine holes. Keys 1 to 9 also whack.">
+    <button type="button" class="ik-whack-a-mole__hole" aria-label="Hole 1, empty"><span class="ik-whack-a-mole__critter"></span><span class="ik-whack-a-mole__mound"></span></button>
+    <button type="button" class="ik-whack-a-mole__hole" aria-label="Hole 2, empty"><span class="ik-whack-a-mole__critter"></span><span class="ik-whack-a-mole__mound"></span></button>
+    <button type="button" class="ik-whack-a-mole__hole" aria-label="Hole 3, empty"><span class="ik-whack-a-mole__critter"></span><span class="ik-whack-a-mole__mound"></span></button>
+    <button type="button" class="ik-whack-a-mole__hole" aria-label="Hole 4, empty"><span class="ik-whack-a-mole__critter"></span><span class="ik-whack-a-mole__mound"></span></button>
+    <button type="button" class="ik-whack-a-mole__hole" aria-label="Hole 5, empty"><span class="ik-whack-a-mole__critter"></span><span class="ik-whack-a-mole__mound"></span></button>
+    <button type="button" class="ik-whack-a-mole__hole" aria-label="Hole 6, empty"><span class="ik-whack-a-mole__critter"></span><span class="ik-whack-a-mole__mound"></span></button>
+    <button type="button" class="ik-whack-a-mole__hole" aria-label="Hole 7, empty"><span class="ik-whack-a-mole__critter"></span><span class="ik-whack-a-mole__mound"></span></button>
+    <button type="button" class="ik-whack-a-mole__hole" aria-label="Hole 8, empty"><span class="ik-whack-a-mole__critter"></span><span class="ik-whack-a-mole__mound"></span></button>
+    <button type="button" class="ik-whack-a-mole__hole" aria-label="Hole 9, empty"><span class="ik-whack-a-mole__critter"></span><span class="ik-whack-a-mole__mound"></span></button>
+  </div>
+  <div class="ik-whack-a-mole__foot">
+    <button type="button" class="ik-whack-a-mole__start">Start digging!</button>
+    <p class="ik-whack-a-mole__msg" aria-live="polite">Whack the moles. Leave the garden gnomes alone!</p>
+  </div>
+</section>
+<!-- ik:end -->
+</main>
+<script src="script.js"></script>
+</body>
+</html>

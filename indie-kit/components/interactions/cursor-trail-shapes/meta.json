@@ -1,0 +1,26 @@
+{
+  "id": "interactions/cursor-trail-shapes",
+  "name": "Cursor trail (stars or hearts)",
+  "category": "interactions",
+  "pattern": "cursor-trail-shapes",
+  "summary": "Floating hearts or stars follow the pointer; the shape is configurable and a picker lets visitors choose.",
+  "tags": ["cursor", "trail", "hearts", "stars", "pointer", "configurable", "kawaii"],
+  "aesthetics": ["kawaii", "y2k", "handmade"],
+  "provenance": "common-pattern",
+  "sources": [],
+  "tokens": {
+    "--ik-font": "all text",
+    "--ik-pink": "main accent",
+    "--ik-pink-soft": "pale accent tint",
+    "--ik-ink": "text colour",
+    "--ik-card": "panel background",
+    "--ik-mint": "panel border accent",
+    "--ik-gingham": "check pattern colour",
+    "--ik-shape-size": "reference shape size",
+    "--ik-float-time": "how long a shape floats"
+  },
+  "slots": ["shop text", "shape (data-ik-shape)", "colours (data-ik-colors)", "trail spacing (data-ik-gap)"],
+  "js": true,
+  "motion": "css",
+  "a11y": "Decorative layer is aria-hidden and ignores the pointer; shape picker is buttons with aria-pressed including a none option; reduced motion makes shapes rarer and fade in place."
+}

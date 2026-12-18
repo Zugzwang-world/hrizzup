@@ -1,0 +1,24 @@
+{
+  "id": "navigation/alphabet-index-bar",
+  "name": "A to Z jump bar",
+  "category": "navigation",
+  "pattern": "alphabet-index-bar",
+  "summary": "A glowing green-screen directory with an A to Z bar that jumps to each letter, dims empty letters and follows your scrolling.",
+  "tags": ["alphabet", "index", "directory", "a-z", "jump", "list", "terminal"],
+  "aesthetics": ["terminal", "cyber", "90s"],
+  "provenance": "common-pattern",
+  "sources": [],
+  "tokens": {
+    "--ik-screen": "screen background",
+    "--ik-glow": "main phosphor colour",
+    "--ik-dim": "secondary phosphor colour",
+    "--ik-hot": "current letter and big letter colour",
+    "--ik-border": "screen border",
+    "--ik-font": "monospace font"
+  },
+  "slots": ["screen title and subtitle", "groups (data-ik-letter, id, links with notes)"],
+  "js": true,
+  "motion": "css",
+  "a11y": "Letters with entries are real links, empty ones are aria-disabled; the current letter is aria-current; typing a letter inside the component jumps to it; the list is focusable for the keyboard; reduced motion stops smooth scrolling and the cursor blink.",
+  "seen_on": []
+}

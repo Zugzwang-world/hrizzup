@@ -1,0 +1,36 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Rising bubbles - indie-kit</title>
+<link rel="stylesheet" href="style.css">
+</head>
+<body class="ik-demo">
+<main class="ik-demo__stage">
+<!-- ik:start -->
+<div class="ik-bubbles-underwater" data-ik-max="70" data-ik-rate="1">
+  <div class="ik-bubbles-underwater__rays" aria-hidden="true"></div>
+  <svg class="ik-bubbles-underwater__floor" viewBox="0 0 900 200" preserveAspectRatio="xMidYMax slice" aria-hidden="true">
+    <g class="ik-bubbles-underwater__weed ik-bubbles-underwater__weed--a"><path d="M120 200 C100 160 140 130 112 90 C104 70 124 56 120 36 C140 64 128 78 136 100 C148 130 118 160 138 200Z"/></g>
+    <g class="ik-bubbles-underwater__weed ik-bubbles-underwater__weed--b"><path d="M168 200 C150 170 186 150 170 118 C164 100 178 90 176 72 C194 96 184 108 190 126 C198 154 176 170 190 200Z"/></g>
+    <g class="ik-bubbles-underwater__weed ik-bubbles-underwater__weed--c"><path d="M760 200 C742 164 784 140 760 100 C752 80 772 66 766 44 C790 72 778 88 786 108 C798 142 764 168 782 200Z"/></g>
+    <g class="ik-bubbles-underwater__weed ik-bubbles-underwater__weed--a"><path d="M812 200 C800 176 826 160 812 134 C806 120 818 112 816 98 C830 116 824 126 828 140 C834 164 818 176 828 200Z"/></g>
+    <path class="ik-bubbles-underwater__sand" d="M0 200 V156 Q150 132 300 152 T600 148 T900 142 V200Z"/>
+    <path class="ik-bubbles-underwater__shell" d="M360 160 a14 12 0 0 1 28 0 z M372 160 v-11 M366 160 l2 -10 M378 160 l-2 -10"/>
+    <ellipse class="ik-bubbles-underwater__rock" cx="520" cy="166" rx="34" ry="16"/>
+    <ellipse class="ik-bubbles-underwater__rock ik-bubbles-underwater__rock--small" cx="552" cy="170" rx="18" ry="10"/>
+  </svg>
+  <canvas class="ik-bubbles-underwater__canvas"></canvas>
+  <article class="ik-bubbles-underwater__card">
+    <p class="ik-bubbles-underwater__kicker">tank 4 &middot; feeding at 5pm</p>
+    <h2 class="ik-bubbles-underwater__title">The Snail Club</h2>
+    <p class="ik-bubbles-underwater__text">Seven snails, two shrimp and a very nervous neon tetra named Pudding. Water was changed on Sunday. Please do not tap the glass; do pop the bubbles.</p>
+    <button type="button" class="ik-bubbles-underwater__blow">blow some bubbles</button>
+  </article>
+</div>
+<!-- ik:end -->
+</main>
+<script src="script.js"></script>
+</body>
+</html>

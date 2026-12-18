@@ -1,0 +1,33 @@
+{
+  "id": "backgrounds/tv-static-noise",
+  "name": "TV static noise",
+  "category": "backgrounds",
+  "pattern": "tv-static-noise",
+  "summary": "Animated analogue-TV snow on a canvas, with scanlines, a rolling bar, and Snow / Ghost / Tune in buttons that reveal a test card.",
+  "tags": ["static", "noise", "tv", "crt", "analog", "background"],
+  "aesthetics": ["scene", "dreamcore", "spooky", "90s"],
+  "provenance": "common-pattern",
+  "sources": [],
+  "tokens": {
+    "--ik-font": "card font",
+    "--ik-bar-1": "test card bar 1",
+    "--ik-bar-2": "test card bar 2",
+    "--ik-bar-3": "test card bar 3",
+    "--ik-bar-4": "test card bar 4",
+    "--ik-bar-5": "test card bar 5",
+    "--ik-bar-6": "test card bar 6",
+    "--ik-bar-7": "test card bar 7",
+    "--ik-snow-opacity": "static strength in Snow mode",
+    "--ik-ghost-opacity": "static strength in Ghost mode",
+    "--ik-osd-bg": "on-screen box background",
+    "--ik-osd-text": "on-screen box text",
+    "--ik-osd-accent": "channel label and selected button",
+    "--ik-osd-edge": "on-screen box border",
+    "--ik-fade": "time to fade between modes"
+  },
+  "slots": ["on-screen text", "data-ik-mode (snow, ghost or clear)", "data-ik-fps (grain refresh rate, max 12)"],
+  "js": true,
+  "motion": "js",
+  "a11y": "Canvas, test card and glass are aria-hidden; mode buttons are real buttons with aria-pressed; the grain refreshes at 10 times a second or less and keeps the average brightness steady; with reduced motion the static is a still frame and the rolling bar is hidden.",
+  "seen_on": []
+}

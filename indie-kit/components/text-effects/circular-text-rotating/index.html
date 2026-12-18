@@ -1,0 +1,74 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Rotating circular text - indie-kit</title>
+<link rel="stylesheet" href="style.css">
+</head>
+<body class="ik-demo">
+<main class="ik-demo__stage">
+<!-- ik:start -->
+<section class="ik-circular-text-rotating">
+  <h1 class="ik-circular-text-rotating__title">Official Frog Club Badge Wall</h1>
+  <div class="ik-circular-text-rotating__wall">
+    <figure class="ik-circular-text-rotating__badge ik-circular-text-rotating__badge--big">
+      <svg class="ik-circular-text-rotating__svg" viewBox="0 0 300 300" role="img" aria-label="Frog Club members only, summer 2003. Ribbit.">
+        <defs>
+          <path id="ik-ctr-outer" d="M150 150 m-112 0 a112 112 0 1 1 224 0 a112 112 0 1 1 -224 0"/>
+          <path id="ik-ctr-inner" d="M150 150 m-72 0 a72 72 0 1 1 144 0 a72 72 0 1 1 -144 0"/>
+        </defs>
+        <circle class="ik-circular-text-rotating__disc" cx="150" cy="150" r="146"/>
+        <circle class="ik-circular-text-rotating__ring" cx="150" cy="150" r="136"/>
+        <g class="ik-circular-text-rotating__spin">
+          <text class="ik-circular-text-rotating__text"><textPath href="#ik-ctr-outer" textLength="690" lengthAdjust="spacing">&#9733; FROG CLUB &#9733; MEMBERS ONLY &#9733; SUMMER 2003 &#9733; NO FLIES ALLOWED </textPath></text>
+        </g>
+        <g class="ik-circular-text-rotating__spin ik-circular-text-rotating__spin--back">
+          <text class="ik-circular-text-rotating__text ik-circular-text-rotating__text--small"><textPath href="#ik-ctr-inner" textLength="440" lengthAdjust="spacing">RIBBIT &#183; RIBBIT &#183; RIBBIT &#183; RIBBIT &#183; </textPath></text>
+        </g>
+        <g class="ik-circular-text-rotating__face">
+          <circle cx="150" cy="156" r="40" fill="#5fd35f" stroke="#12331a" stroke-width="4"/>
+          <circle cx="132" cy="128" r="15" fill="#5fd35f" stroke="#12331a" stroke-width="4"/>
+          <circle cx="168" cy="128" r="15" fill="#5fd35f" stroke="#12331a" stroke-width="4"/>
+          <circle cx="132" cy="128" r="6" fill="#12331a"/>
+          <circle cx="168" cy="128" r="6" fill="#12331a"/>
+          <path d="M126 160 Q150 182 174 160" fill="none" stroke="#12331a" stroke-width="4" stroke-linecap="round"/>
+          <circle cx="118" cy="156" r="6" fill="#ff8aa8" opacity="0.8"/>
+          <circle cx="182" cy="156" r="6" fill="#ff8aa8" opacity="0.8"/>
+        </g>
+      </svg>
+    </figure>
+    <div class="ik-circular-text-rotating__side">
+      <figure class="ik-circular-text-rotating__badge ik-circular-text-rotating__badge--small ik-circular-text-rotating__badge--pink">
+        <svg class="ik-circular-text-rotating__svg" viewBox="0 0 200 200" role="img" aria-label="Best friends forever, since forever">
+          <defs><path id="ik-ctr-small-a" d="M100 100 m-74 0 a74 74 0 1 1 148 0 a74 74 0 1 1 -148 0"/></defs>
+          <circle class="ik-circular-text-rotating__disc" cx="100" cy="100" r="96"/>
+          <g class="ik-circular-text-rotating__spin ik-circular-text-rotating__spin--fast">
+            <text class="ik-circular-text-rotating__text ik-circular-text-rotating__text--tiny"><textPath href="#ik-ctr-small-a" textLength="456" lengthAdjust="spacing">BEST FRIENDS FOREVER &#9829; SINCE FOREVER &#9829; </textPath></text>
+          </g>
+          <path d="M100 128 C60 98 70 66 90 72 C98 75 100 82 100 82 C100 82 102 75 110 72 C130 66 140 98 100 128 Z" fill="#fff" stroke="#6b0f3a" stroke-width="3"/>
+        </svg>
+      </figure>
+      <figure class="ik-circular-text-rotating__badge ik-circular-text-rotating__badge--small ik-circular-text-rotating__badge--blue">
+        <svg class="ik-circular-text-rotating__svg" viewBox="0 0 200 200" role="img" aria-label="Under construction forever">
+          <defs><path id="ik-ctr-small-b" d="M100 100 m-74 0 a74 74 0 1 1 148 0 a74 74 0 1 1 -148 0"/></defs>
+          <circle class="ik-circular-text-rotating__disc" cx="100" cy="100" r="96"/>
+          <g class="ik-circular-text-rotating__spin ik-circular-text-rotating__spin--back">
+            <text class="ik-circular-text-rotating__text ik-circular-text-rotating__text--tiny"><textPath href="#ik-ctr-small-b" textLength="456" lengthAdjust="spacing">UNDER CONSTRUCTION &#9632; FOREVER &#9632; HARD HATS &#9632; </textPath></text>
+          </g>
+          <path d="M60 118 L140 118 L124 80 L76 80 Z" fill="#ffd21f" stroke="#10243f" stroke-width="3" stroke-linejoin="round"/>
+          <rect x="56" y="118" width="88" height="12" fill="#ffd21f" stroke="#10243f" stroke-width="3"/>
+        </svg>
+      </figure>
+    </div>
+  </div>
+  <div class="ik-circular-text-rotating__bar">
+    <button type="button" class="ik-circular-text-rotating__pause" aria-pressed="false">Pause spinning</button>
+    <span class="ik-circular-text-rotating__tip">hover a badge to hold it still</span>
+  </div>
+</section>
+<!-- ik:end -->
+</main>
+<script src="script.js"></script>
+</body>
+</html>

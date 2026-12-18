@@ -1,0 +1,156 @@
+/* Demo backdrop: a village-hall wall, wood panelling below a green dado line. */
+.ik-demo { margin: 0; }
+.ik-demo__stage {
+  min-height: 100vh;
+  box-sizing: border-box;
+  display: grid;
+  place-items: center;
+  padding: 16px;
+  background:
+    linear-gradient(#2c4a3b 0 55%, #5a3a22 55%) ;
+}
+.ik-demo__hall {
+  width: min(100%, 860px);
+  box-sizing: border-box;
+  padding: clamp(14px, 3vw, 28px);
+  background:
+    repeating-linear-gradient(90deg, rgba(0, 0, 0, 0.08) 0 2px, transparent 2px 22px),
+    #e9dfc6;
+  border: 10px solid #4a2d18;
+  box-shadow: 6px 8px 0 rgba(0, 0, 0, 0.4), inset 0 0 0 3px #c9a85a;
+  font-family: Georgia, serif;
+  color: #2a2013;
+  text-align: center;
+}
+.ik-demo__title { margin: 0; font-size: clamp(26px, 5vw, 42px); font-style: italic; color: #5a1a2a; }
+.ik-demo__lead { margin: 4px 0 22px; font-size: 15px; }
+.ik-demo__row { display: flex; flex-wrap: wrap; justify-content: center; align-items: flex-start; gap: 22px 18px; }
+.ik-demo__citation {
+  min-height: 3em;
+  margin: 22px auto 0;
+  max-width: 620px;
+  padding: 10px 14px;
+  font-size: 15px;
+  font-style: italic;
+  background: #fffaf0;
+  border: 2px solid #c9a85a;
+  outline: 1px solid #4a2d18;
+  outline-offset: 2px;
+}
+
+/* Component: each award is a root button. */
+.ik-award-ribbons {
+  --ik-font: Georgia, serif;
+  --ik-size: 124px;
+  --ik-main: #d9a521;
+  --ik-dark: #8a6200;
+  --ik-light: #ffe27a;
+  --ik-ink: #4a3000;
+  --ik-swing: 3deg;
+  --ik-speed: 4s;
+  display: inline-flex;
+  flex-direction: column;
+  align-items: center;
+  gap: 8px;
+  width: var(--ik-size);
+  padding: 0;
+  border: 0;
+  background: none;
+  cursor: pointer;
+  font-family: var(--ik-font);
+  color: #2a2013;
+}
+/* The badge sways, not the button, so the click target stays still. */
+.ik-award-ribbons__badge { transform-origin: 50% 0; animation: ik-award-ribbons-swing var(--ik-speed) ease-in-out infinite alternate; }
+.ik-award-ribbons:nth-child(even) .ik-award-ribbons__badge { animation-delay: -1.7s; }
+.ik-award-ribbons:hover .ik-award-ribbons__badge,
+.ik-award-ribbons:focus-visible .ik-award-ribbons__badge { animation-duration: 1.2s; }
+.ik-award-ribbons:focus-visible { outline: 3px solid #1c4fa8; outline-offset: 6px; }
+.ik-award-ribbons__badge { position: relative; display: block; width: var(--ik-size); height: calc(var(--ik-size) * 1.32); }
+.ik-award-ribbons__tail {
+  position: absolute;
+  top: 46%;
+  width: 30%;
+  height: 54%;
+  background: linear-gradient(90deg, var(--ik-main), var(--ik-dark));
+  clip-path: polygon(0 0, 100% 0, 100% 100%, 50% 84%, 0 100%);
+  filter: drop-shadow(0 0 0 #000);
+}
+.ik-award-ribbons__tail:nth-of-type(1) { left: 22%; transform: rotate(10deg); }
+.ik-award-ribbons__tail:nth-of-type(2) { right: 22%; transform: rotate(-10deg); background: linear-gradient(90deg, var(--ik-dark), var(--ik-main)); }
+.ik-award-ribbons__disc {
+  position: absolute;
+  top: 0;
+  left: 0;
+  width: var(--ik-size);
+  height: var(--ik-size);
+  background:
+    radial-gradient(circle at 36% 30%, var(--ik-light), var(--ik-main) 55%, var(--ik-dark));
+  clip-path: polygon(100% 50%, 99.4% 53.2%, 97.6% 56.3%, 95.1% 59%, 94.7% 62%, 95.7% 65.5%, 95.8% 69%, 94.8% 72.1%, 92.7% 74.7%, 89.7% 76.5%, 86.2% 77.8%, 85% 80.7%, 84.3% 84.3%, 82.8% 87.4%, 80.4% 89.6%, 77.3% 90.9%, 73.8% 91.1%, 70% 90.7%, 68% 93.3%, 65.7% 96.2%, 62.9% 98.1%, 59.7% 98.9%, 56.4% 98.5%, 53.1% 97.1%, 50% 95%, 46.9% 97.1%, 43.6% 98.5%, 40.3% 98.9%, 37.1% 98.1%, 34.3% 96.2%, 32% 93.3%, 30% 90.7%, 26.3% 91.1%, 22.7% 90.9%, 19.6% 89.6%, 17.2% 87.4%, 15.7% 84.3%, 15% 80.7%, 13.8% 77.8%, 10.3% 76.5%, 7.3% 74.7%, 5.2% 72.1%, 4.2% 69%, 4.3% 65.5%, 5.3% 62%, 4.9% 59%, 2.4% 56.3%, 0.6% 53.2%, 0% 50%, 0.6% 46.8%, 2.4% 43.7%, 4.9% 41%, 5.3% 38%, 4.3% 34.5%, 4.2% 31%, 5.2% 27.9%, 7.3% 25.3%, 10.3% 23.5%, 13.8% 22.2%, 15% 19.3%, 15.7% 15.7%, 17.2% 12.6%, 19.6% 10.4%, 22.7% 9.1%, 26.2% 8.9%, 30% 9.3%, 32% 6.7%, 34.3% 3.8%, 37.1% 1.9%, 40.3% 1.1%, 43.6% 1.5%, 46.9% 2.9%, 50% 5%, 53.1% 2.9%, 56.4% 1.5%, 59.7% 1.1%, 62.9% 1.9%, 65.7% 3.8%, 68% 6.7%, 70% 9.3%, 73.8% 8.9%, 77.3% 9.1%, 80.4% 10.4%, 82.8% 12.6%, 84.3% 15.7%, 85% 19.3%, 86.2% 22.2%, 89.7% 23.5%, 92.7% 25.3%, 94.8% 27.9%, 95.8% 31%, 95.7% 34.5%, 94.7% 38%, 95.1% 41%, 97.6% 43.7%, 99.4% 46.8%);
+}
+.ik-award-ribbons__ring {
+  position: absolute;
+  top: 17%;
+  left: 17%;
+  width: 66%;
+  height: calc(var(--ik-size) * 0.66);
+  display: grid;
+  place-items: center;
+  border-radius: 50%;
+  background: var(--ik-light);
+  box-shadow: inset 0 0 0 3px var(--ik-main), inset 0 0 0 5px var(--ik-dark);
+}
+.ik-award-ribbons__mark {
+  font-size: calc(var(--ik-size) * 0.22);
+  font-weight: bold;
+  font-style: italic;
+  color: var(--ik-ink);
+  letter-spacing: -0.02em;
+}
+.ik-award-ribbons__caption { font-size: 13px; line-height: 1.2; font-style: italic; }
+.ik-award-ribbons[aria-pressed="true"] .ik-award-ribbons__caption { font-weight: bold; text-decoration: underline; }
+.ik-award-ribbons[aria-pressed="true"] .ik-award-ribbons__disc { filter: brightness(1.12) drop-shadow(0 0 6px rgba(255, 255, 255, 0.7)); }
+
+.ik-award-ribbons--blue { --ik-main: #2f64c8; --ik-dark: #14316d; --ik-light: #cfe0ff; --ik-ink: #10265a; }
+.ik-award-ribbons--red { --ik-main: #c8312f; --ik-dark: #6d1414; --ik-light: #ffd3d0; --ik-ink: #5a0f0f; }
+.ik-award-ribbons--green { --ik-main: #2f9a4a; --ik-dark: #145a28; --ik-light: #d3f5da; --ik-ink: #0d3d1a; }
+.ik-award-ribbons--purple { --ik-main: #7f3fbf; --ik-dark: #3e1a66; --ik-light: #ecd9ff; --ik-ink: #30124f; }
+
+/* Banner: a long ribbon with folded, notched ends. */
+.ik-award-ribbons--banner { --ik-size: 300px; --ik-main: #b3262d; --ik-dark: #6d1217; --ik-light: #ffe27a; flex-basis: 100%; width: 100%; align-items: center; margin-bottom: 4px; }
+.ik-award-ribbons--banner .ik-award-ribbons__badge { width: min(100%, 420px); height: 58px; }
+.ik-award-ribbons--banner .ik-award-ribbons__badge::before,
+.ik-award-ribbons--banner .ik-award-ribbons__badge::after {
+  content: "";
+  position: absolute;
+  top: 12px;
+  width: 50px;
+  height: 44px;
+  background: var(--ik-dark);
+  clip-path: polygon(0 0, 100% 0, 100% 100%, 0 100%, 24% 50%);
+}
+.ik-award-ribbons--banner .ik-award-ribbons__badge::before { left: 0; }
+.ik-award-ribbons--banner .ik-award-ribbons__badge::after { right: 0; transform: scaleX(-1); }
+.ik-award-ribbons--banner .ik-award-ribbons__band {
+  position: absolute;
+  inset: 0 28px 12px;
+  display: grid;
+  place-items: center;
+  background: linear-gradient(var(--ik-main), #8c1a20);
+  color: var(--ik-light);
+  font-size: clamp(16px, 4.4vw, 24px);
+  font-weight: bold;
+  letter-spacing: 0.14em;
+  box-shadow: 0 3px 0 var(--ik-dark), inset 0 0 0 3px rgba(255, 226, 122, 0.55);
+  z-index: 1;
+}
+
+@keyframes ik-award-ribbons-swing { from { transform: rotate(calc(var(--ik-swing) * -1)); } to { transform: rotate(var(--ik-swing)); } }
+
+@media (max-width: 380px) {
+  .ik-award-ribbons { --ik-size: 104px; }
+  .ik-award-ribbons--banner { --ik-size: 280px; }
+}
+@media (prefers-reduced-motion: reduce) {
+  .ik-award-ribbons__badge { animation: none; }
+}

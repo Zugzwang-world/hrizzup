@@ -1,0 +1,79 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Neighbours and affiliates list - indie-kit</title>
+<link rel="stylesheet" href="style.css">
+</head>
+<body class="ik-demo">
+<main class="ik-demo__stage">
+<!-- ik:start -->
+<section class="ik-neighbours-affiliates-list" aria-labelledby="ik-nal-title">
+  <header class="ik-neighbours-affiliates-list__head">
+    <h2 class="ik-neighbours-affiliates-list__title" id="ik-nal-title">~ The Neighbours ~</h2>
+    <p class="ik-neighbours-affiliates-list__intro">Sites on my street. Wave at them, they wave back (eventually).</p>
+  </header>
+  <div class="ik-neighbours-affiliates-list__bar" role="group" aria-label="Sort neighbours">
+    <button type="button" class="ik-neighbours-affiliates-list__sort is-on" data-sort="newest" aria-pressed="true">Newest</button>
+    <button type="button" class="ik-neighbours-affiliates-list__sort" data-sort="az" aria-pressed="false">A to Z</button>
+    <button type="button" class="ik-neighbours-affiliates-list__sort" data-sort="shuffle" aria-pressed="false">Shuffle</button>
+    <span class="ik-neighbours-affiliates-list__tally" aria-live="polite"></span>
+  </div>
+  <ul class="ik-neighbours-affiliates-list__list">
+    <li class="ik-neighbours-affiliates-list__item" data-name="Moth Lamp Diary" data-added="6" data-id="moth">
+      <span class="ik-neighbours-affiliates-list__badge ik-neighbours-affiliates-list__badge--a" aria-hidden="true">moth lamp</span>
+      <div class="ik-neighbours-affiliates-list__body">
+        <a class="ik-neighbours-affiliates-list__link" href="#">Moth Lamp Diary</a>
+        <p class="ik-neighbours-affiliates-list__blurb">Night walks, porch bulbs and a very detailed moth census. Updated whenever Ines can't sleep.</p>
+      </div>
+      <span class="ik-neighbours-affiliates-list__mark" aria-hidden="true"></span>
+    </li>
+    <li class="ik-neighbours-affiliates-list__item" data-name="Pixel Pantry" data-added="5" data-id="pantry">
+      <span class="ik-neighbours-affiliates-list__badge ik-neighbours-affiliates-list__badge--b" aria-hidden="true">pixel pantry</span>
+      <div class="ik-neighbours-affiliates-list__body">
+        <a class="ik-neighbours-affiliates-list__link" href="#">Pixel Pantry</a>
+        <p class="ik-neighbours-affiliates-list__blurb">Tiny sprites of snacks, free to use. The pickle jar is my favourite thing on the internet.</p>
+      </div>
+      <span class="ik-neighbours-affiliates-list__mark" aria-hidden="true"></span>
+    </li>
+    <li class="ik-neighbours-affiliates-list__item" data-name="Quiet Radio 9" data-added="4" data-id="radio">
+      <span class="ik-neighbours-affiliates-list__badge ik-neighbours-affiliates-list__badge--c" aria-hidden="true">quiet radio</span>
+      <div class="ik-neighbours-affiliates-list__body">
+        <a class="ik-neighbours-affiliates-list__link" href="#">Quiet Radio 9</a>
+        <p class="ik-neighbours-affiliates-list__blurb">Playlists for folding laundry. Affiliate since our shared love of kettle sounds.</p>
+      </div>
+      <span class="ik-neighbours-affiliates-list__mark" aria-hidden="true"></span>
+    </li>
+    <li class="ik-neighbours-affiliates-list__item" data-name="Bramble &amp; Bit" data-added="3" data-id="bramble">
+      <span class="ik-neighbours-affiliates-list__badge ik-neighbours-affiliates-list__badge--d" aria-hidden="true">bramble</span>
+      <div class="ik-neighbours-affiliates-list__body">
+        <a class="ik-neighbours-affiliates-list__link" href="#">Bramble &amp; Bit</a>
+        <p class="ik-neighbours-affiliates-list__blurb">Hedgerow foraging notes written by a retired bus driver. Wonderfully grumpy about nettles.</p>
+      </div>
+      <span class="ik-neighbours-affiliates-list__mark" aria-hidden="true"></span>
+    </li>
+    <li class="ik-neighbours-affiliates-list__item" data-name="Zeppelin Cafe Fan Club" data-added="2" data-id="zep">
+      <span class="ik-neighbours-affiliates-list__badge ik-neighbours-affiliates-list__badge--e" aria-hidden="true">zep cafe</span>
+      <div class="ik-neighbours-affiliates-list__body">
+        <a class="ik-neighbours-affiliates-list__link" href="#">Zeppelin Cafe Fan Club</a>
+        <p class="ik-neighbours-affiliates-list__blurb">A shrine to a cafe that may never have existed. Members get a cake emoji.</p>
+      </div>
+      <span class="ik-neighbours-affiliates-list__mark" aria-hidden="true"></span>
+    </li>
+    <li class="ik-neighbours-affiliates-list__item" data-name="Static Garden" data-added="1" data-id="static">
+      <span class="ik-neighbours-affiliates-list__badge ik-neighbours-affiliates-list__badge--f" aria-hidden="true">static</span>
+      <div class="ik-neighbours-affiliates-list__body">
+        <a class="ik-neighbours-affiliates-list__link" href="#">Static Garden</a>
+        <p class="ik-neighbours-affiliates-list__blurb">Glitch art grown from old screenshots. Our very first link swap, back in the spring.</p>
+      </div>
+      <span class="ik-neighbours-affiliates-list__mark" aria-hidden="true"></span>
+    </li>
+  </ul>
+  <p class="ik-neighbours-affiliates-list__foot">Want to swap links? Grab my button, drop me a line, and I'll add you within the week.</p>
+</section>
+<!-- ik:end -->
+</main>
+<script src="script.js"></script>
+</body>
+</html>

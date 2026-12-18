@@ -1,0 +1,32 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Karaoke lyrics scroller - indie-kit</title>
+<link rel="stylesheet" href="style.css">
+</head>
+<body class="ik-demo">
+<main class="ik-demo__stage">
+<!-- ik:start -->
+<section class="ik-lyrics-karaoke-scroller" aria-label="Karaoke lyrics">
+  <header class="ik-lyrics-karaoke-scroller__top">
+    <p class="ik-lyrics-karaoke-scroller__badge">KARAOKE NITE</p>
+    <h1 class="ik-lyrics-karaoke-scroller__song">"Sing It Wrong" <small>by The Sock Philosophers</small></h1>
+  </header>
+  <div class="ik-lyrics-karaoke-scroller__screen">
+    <ol class="ik-lyrics-karaoke-scroller__lines"></ol>
+  </div>
+  <div class="ik-lyrics-karaoke-scroller__bar">
+    <button type="button" class="ik-lyrics-karaoke-scroller__play" aria-label="Play">&#9654;</button>
+    <button type="button" class="ik-lyrics-karaoke-scroller__restart" aria-label="Back to the top">&#9198;</button>
+    <div class="ik-lyrics-karaoke-scroller__meter" aria-hidden="true"><span class="ik-lyrics-karaoke-scroller__meter-fill"></span></div>
+    <label class="ik-lyrics-karaoke-scroller__vol">VOL <input class="ik-lyrics-karaoke-scroller__slider" type="range" min="0" max="100" value="60"></label>
+  </div>
+  <p class="ik-lyrics-karaoke-scroller__tip">click any line to jump there</p>
+</section>
+<!-- ik:end -->
+</main>
+<script src="script.js"></script>
+</body>
+</html>

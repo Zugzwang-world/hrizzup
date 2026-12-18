@@ -1,0 +1,25 @@
+{
+  "id": "content/likes-dislikes-columns",
+  "name": "Likes and dislikes columns",
+  "category": "content",
+  "pattern": "likes-dislikes-columns",
+  "summary": "Two columns of likes and dislikes written on taped-up lined notebook paper, with ticks and crosses.",
+  "tags": ["likes", "dislikes", "list", "personal", "favourites", "notebook"],
+  "aesthetics": ["stationery", "handmade", "zine"],
+  "provenance": "common-pattern",
+  "sources": [],
+  "tokens": {
+    "--ik-font": "handwriting font stack",
+    "--ik-paper": "paper colour",
+    "--ik-line": "ruled line colour",
+    "--ik-margin": "margin line and wavy underline",
+    "--ik-ink": "ink colour",
+    "--ik-like": "likes colour",
+    "--ik-dislike": "dislikes colour",
+    "--ik-tape": "washi tape colour"
+  },
+  "slots": ["title", "aside note", "list items", "footer line"],
+  "js": false,
+  "motion": "none",
+  "a11y": "Two real lists under headings; ticks and crosses are decorative, the headings say which list is which; struck-through items stay readable."
+}

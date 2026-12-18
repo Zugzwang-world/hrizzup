@@ -1,0 +1,26 @@
+{
+  "id": "backgrounds/scanlines-crt-overlay",
+  "name": "Scanlines and CRT overlay",
+  "category": "backgrounds",
+  "pattern": "scanlines-crt-overlay",
+  "summary": "A phosphor-green terminal page under a CRT glass overlay: scanlines, RGB mask, rolling bar, faint flicker and curved vignette, with an on/off switch.",
+  "tags": ["crt", "scanlines", "terminal", "retro", "overlay", "flicker"],
+  "aesthetics": ["terminal", "cyber", "90s"],
+  "provenance": "common-pattern",
+  "sources": [],
+  "tokens": {
+    "--ik-phosphor": "text and glow colour",
+    "--ik-phosphor-dim": "secondary text colour",
+    "--ik-glass": "screen base colour",
+    "--ik-glow": "text glow colour",
+    "--ik-line-dark": "scanline darkness",
+    "--ik-line-gap": "scanline spacing",
+    "--ik-roll-time": "time for the bright bar to cross",
+    "--ik-warp": "corner roundness of the glass",
+    "--ik-font": "terminal font"
+  },
+  "slots": ["board title", "menu lines", "prompt text", "effect toggle label"],
+  "js": true,
+  "motion": "css",
+  "a11y": "Overlay layers are aria-hidden and ignore the pointer; the toggle is a real button with aria-pressed; flicker is a 3% brightness swing and reduced motion stops all of it."
+}

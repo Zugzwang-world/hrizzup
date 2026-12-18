@@ -1,0 +1,28 @@
+{
+  "id": "social/cliques-fanlistings",
+  "name": "Cliques and fanlistings",
+  "category": "social",
+  "pattern": "cliques-fanlistings",
+  "summary": "A wall of joined-club badges, filterable by topic, that flip to show member number and join date.",
+  "tags": ["fanlisting", "clique", "badges", "clubs", "membership", "flip"],
+  "aesthetics": ["kawaii", "y2k", "handmade"],
+  "provenance": "common-pattern",
+  "sources": [],
+  "tokens": {
+    "--ik-font": "font",
+    "--ik-card": "card background",
+    "--ik-ink": "text colour",
+    "--ik-line": "borders and active chip",
+    "--ik-pink": "pink badge colour",
+    "--ik-mint": "mint badge colour",
+    "--ik-butter": "butter badge colour",
+    "--ik-lilac": "lilac badge colour",
+    "--ik-sky": "sky badge colour",
+    "--ik-peach": "peach badge colour",
+    "--ik-flip-time": "flip duration"
+  },
+  "slots": ["title", "blurb", "club names", "glyphs", "member numbers", "join dates", "filter tags"],
+  "js": true,
+  "motion": "css",
+  "a11y": "Badges and filter chips are buttons with aria-pressed, the count is a status region, both badge faces stay readable, reduced motion removes the flip."
+}

@@ -1,1 +1,94 @@
-{"site":"jeith.com","url":"https://jeith.com","title":"","fetched":[],"summary":"Fetch refused: the shared WebFetch budget (100 per hour) was exhausted; not retried.","aesthetics":[],"palette":[],"fonts":[],"layout":"","elements":[],"third_party":[],"notable":""}
+{
+  "site": "jeith.com",
+  "url": "https://jeith.com",
+  "title": "jeith",
+  "fetched": [
+    "https://jeith.com/",
+    "https://jeith.com/shrines"
+  ],
+  "summary": "A cosy Wii and Nintendo flavoured personal site with a lot of tiny widgets. Cream-coloured and playful.",
+  "aesthetics": [
+    "wii",
+    "cream",
+    "nostalgic"
+  ],
+  "palette": [
+    "#efefe1",
+    "#AAAAFF"
+  ],
+  "fonts": [],
+  "layout": "Centred column on cream; gifs border, updates, nav buttons, guestbook, poll, buttons, album, clubs.",
+  "elements": [
+    {
+      "pattern": "icon-button-nav",
+      "category": "navigation",
+      "where": "https://jeith.com/",
+      "desc": "Eight buttons each with a tiny cat gif.",
+      "standout": false
+    },
+    {
+      "pattern": "poll-vote-widget",
+      "category": "social",
+      "where": "https://jeith.com/",
+      "desc": "Poll with four options.",
+      "standout": false
+    },
+    {
+      "pattern": "link-back-button-code",
+      "category": "social",
+      "where": "https://jeith.com/",
+      "desc": "Button with HTML snippet.",
+      "standout": false
+    },
+    {
+      "pattern": "webring-badge-widget",
+      "category": "social",
+      "where": "https://jeith.com/",
+      "desc": "Wii-themed webring.",
+      "standout": false
+    },
+    {
+      "pattern": "currently-widget",
+      "category": "social",
+      "where": "https://jeith.com/",
+      "desc": "Album of the month cover.",
+      "standout": false
+    },
+    {
+      "pattern": "status-mood-widget",
+      "category": "social",
+      "where": "https://jeith.com/",
+      "desc": "Mood widget and temperature.",
+      "standout": false
+    },
+    {
+      "pattern": "visitor-stats-box",
+      "category": "social",
+      "where": "https://jeith.com/",
+      "desc": "Counter image and Flag Counter map.",
+      "standout": false
+    },
+    {
+      "pattern": "shrine-page",
+      "category": "layouts",
+      "where": "https://jeith.com/shrines",
+      "desc": "Shrine page with logo link, stamp strip of about eleven badges, nav and guestbook.",
+      "standout": true
+    },
+    {
+      "pattern": "bgm-toggle-corner",
+      "category": "audio",
+      "where": "https://jeith.com/",
+      "desc": "Background music as link, autoplay planned.",
+      "standout": false
+    }
+  ],
+  "third_party": [
+    "Flag Counter",
+    "pollcode",
+    "imood",
+    "SmartGB",
+    "FC2 counter"
+  ],
+  "notable": "Wii-themed ring and shrine stamp strip."
+}

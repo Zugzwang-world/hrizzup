@@ -1,14 +1,14 @@
 {
-  "site": "samsolarsystem.neocities.org",
-  "url": "https://samsolarsystem.neocities.org/",
-  "title": "",
-  "fetched": [],
-  "summary": "Not read: the shared WebFetch budget (100 per hour) was exhausted before this site's fetch, which was rejected with HTTP 403 and not retried.",
-  "aesthetics": [],
-  "palette": [],
-  "fonts": [],
-  "layout": "",
-  "elements": [],
-  "third_party": [],
-  "notable": ""
+ "site": "samsolarsystem.neocities.org",
+ "url": "https://samsolarsystem.neocities.org",
+ "title": "samsolarsystem.neocities.org",
+ "fetched": [],
+ "summary": "Not readable: fetch failed or was refused.",
+ "aesthetics": [],
+ "palette": [],
+ "fonts": [],
+ "layout": "",
+ "elements": [],
+ "third_party": [],
+ "notable": ""
 }

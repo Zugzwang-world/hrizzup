@@ -1,0 +1,29 @@
+{
+  "id": "windows/handheld-console-frame",
+  "name": "Handheld console frame",
+  "category": "windows",
+  "pattern": "handheld-console-frame",
+  "summary": "A mint handheld game console shell whose D-pad, A and B buttons turn and scroll the pages shown on its LCD.",
+  "tags": ["console", "handheld", "frame", "gameboy-style", "lcd", "buttons"],
+  "aesthetics": ["pixel", "arcade", "90s"],
+  "provenance": "common-pattern",
+  "sources": [],
+  "tokens": {
+    "--ik-font": "LCD and label font",
+    "--ik-body": "shell colour",
+    "--ik-body-dark": "shell shadow side",
+    "--ik-body-light": "shell highlight",
+    "--ik-bezel": "screen surround",
+    "--ik-bezel-text": "bezel label text",
+    "--ik-lcd-0": "LCD darkest shade",
+    "--ik-lcd-1": "LCD dark shade",
+    "--ik-lcd-2": "LCD light shade",
+    "--ik-lcd-3": "LCD lightest shade",
+    "--ik-btn": "A and B buttons",
+    "--ik-btn-dark": "button underside"
+  },
+  "slots": ["page articles", "brand text", "bezel labels"],
+  "js": true,
+  "motion": "css",
+  "a11y": "Console buttons are labelled real buttons with focus rings; the screen is a focusable scroll region; arrows, Z, X and Enter work on it; reduced motion stops blinking."
+}

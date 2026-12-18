@@ -1,0 +1,26 @@
+{
+  "id": "forms/toggle-switch-set",
+  "name": "Toggle switches",
+  "category": "forms",
+  "pattern": "toggle-switch-set",
+  "summary": "Four checkbox-based switch styles: wall rocker, ON/OFF slider, glowing lamp button and a pixel flip, no script needed.",
+  "tags": ["toggle", "switch", "checkbox", "settings", "led", "control panel"],
+  "aesthetics": ["os-retro", "pixel", "cyber", "handmade"],
+  "provenance": "common-pattern",
+  "sources": [],
+  "tokens": {
+    "--ik-off": "track colour when off",
+    "--ik-on": "track colour when on",
+    "--ik-thumb": "thumb highlight colour",
+    "--ik-thumb-edge": "thumb edge colour",
+    "--ik-ink": "outline and label colour",
+    "--ik-led": "lamp colour",
+    "--ik-font": "label font",
+    "--ik-size": "label and switch size",
+    "--ik-speed": "flip speed"
+  },
+  "slots": ["labels", "variant (--rocker, --slide, --led, --pixel)", "initial state (checked, disabled)"],
+  "js": false,
+  "motion": "css",
+  "a11y": "Native checkboxes with role=switch, so Space toggles and screen readers say on or off; focus ring shows on the track; reduced motion makes the flip instant."
+}

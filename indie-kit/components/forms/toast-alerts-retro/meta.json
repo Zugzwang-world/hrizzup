@@ -1,0 +1,30 @@
+{
+  "id": "forms/toast-alerts-retro",
+  "name": "Retro toasts and alerts",
+  "category": "forms",
+  "pattern": "toast-alerts-retro",
+  "summary": "Old-desktop notice windows that slide in as toasts with a countdown bar, plus a proper OK/Cancel alert dialog.",
+  "tags": ["toast", "alert", "dialog", "notification", "desktop", "message"],
+  "aesthetics": ["os-retro", "90s", "pixel"],
+  "provenance": "common-pattern",
+  "sources": [],
+  "tokens": {
+    "--ik-font": "font",
+    "--ik-desktop": "desktop colour",
+    "--ik-face": "window face",
+    "--ik-light": "bevel highlight",
+    "--ik-shadow": "bevel shadow",
+    "--ik-dark": "bevel edge and text",
+    "--ik-title": "title bar colour",
+    "--ik-info": "info colour",
+    "--ik-ok": "success colour",
+    "--ik-warn": "warning colour",
+    "--ik-error": "error colour",
+    "--ik-slide-time": "toast slide-in time"
+  },
+  "slots": ["messages (script.js MESSAGES)", "dialog title and text", "data-ik-time (toast life in ms)", "desktop icon names"],
+  "js": true,
+  "motion": "css",
+  "a11y": "Toasts sit in a polite live region with labelled close buttons and pause when hovered; the dialog is role=alertdialog, takes focus and closes with Escape; reduced motion removes slides and the countdown bar.",
+  "seen_on": []
+}

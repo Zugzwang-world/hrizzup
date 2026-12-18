@@ -1,0 +1,49 @@
+{
+  "id": "themes/theme-old-forum",
+  "name": "Theme: forum skin",
+  "category": "themes",
+  "pattern": "theme-old-forum",
+  "summary": "A message-board skin: blue gradient header, tab-strip navigation, table-style boxes with striped rows and a tiny board-software footer.",
+  "tags": [
+    "theme",
+    "forum",
+    "message-board",
+    "tabs",
+    "2000s"
+  ],
+  "aesthetics": [
+    "2000s",
+    "web1",
+    "os-retro"
+  ],
+  "provenance": "common-pattern",
+  "sources": [],
+  "tokens": {
+    "--ik-size": "base text size",
+    "--ik-pad": "page padding",
+    "--ik-gap": "gap between boxes",
+    "--ik-bg": "page background",
+    "--ik-surface": "box and panel background",
+    "--ik-text": "body text colour",
+    "--ik-accent": "accent colour (current link, highlights)",
+    "--ik-border": "border and rule colour",
+    "--ik-head": "heading font stack",
+    "--ik-body": "body font stack",
+    "--ik-link": "link colour",
+    "--ik-focus": "keyboard focus ring colour",
+    "--ik-bar": "dark header and heading-bar colour"
+  },
+  "slots": [
+    "site title and tagline",
+    "five navigation links",
+    "about text",
+    "three dated updates",
+    "status line",
+    "four badge labels",
+    "visitor count",
+    "footer line"
+  ],
+  "js": false,
+  "motion": "none",
+  "a11y": "Plain headings, lists and links in reading order; the current page is marked with aria-current; text meets 4.5:1 contrast and any motion is switched off for reduced-motion users."
+}
