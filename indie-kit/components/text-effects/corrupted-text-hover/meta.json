@@ -22,5 +22,11 @@
   "js": true,
   "motion": "js",
   "a11y": "Each element keeps its real words in aria-label, is focusable, and corrupts on focus as well as hover; with reduced motion it shows one static damaged frame instead of animating.",
-  "seen_on": []
+  "seen_on": [
+    {
+      "site": "ohmi.art",
+      "url": "https://ohmi.art/",
+      "note": "Glitched text block with stacked diacritics as corrupted text."
+    }
+  ]
 }

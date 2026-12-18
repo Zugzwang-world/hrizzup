@@ -19,8 +19,19 @@
     "--ik-font-head": "heading font",
     "--ik-font-body": "body font"
   },
-  "slots": ["site title", "tagline", "five nav links", "about text", "three dated updates", "status line", "four badge labels", "visitor number", "footer line"],
+  "slots": [
+    "site title",
+    "tagline",
+    "five nav links",
+    "about text",
+    "three dated updates",
+    "status line",
+    "four badge labels",
+    "visitor number",
+    "footer line"
+  ],
   "js": false,
   "motion": "none",
-  "a11y": "Plain landmarks (header, nav, aside, footer) with aria-current on the active link; decorative drop caps are aria-hidden; no motion."
+  "a11y": "Plain landmarks (header, nav, aside, footer) with aria-current on the active link; decorative drop caps are aria-hidden; no motion.",
+  "seen_on": []
 }

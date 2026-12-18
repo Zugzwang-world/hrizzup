@@ -21,9 +21,26 @@
     "--ik-cheek": "pet cheeks",
     "--ik-eye": "pet eyes"
   },
-  "slots": ["sign text", "caption text", "pet art (ASCII arrays in script.js)", "speed (data-ik-speed)", "nap delay (data-ik-sleep)"],
+  "slots": [
+    "sign text",
+    "caption text",
+    "pet art (ASCII arrays in script.js)",
+    "speed (data-ik-speed)",
+    "nap delay (data-ik-sleep)"
+  ],
   "js": true,
   "motion": "js",
   "a11y": "The yard is focusable: arrow keys move the pet and Enter drops a cookie; the score is a live region; with reduced motion the pet jumps to its spot without walking animation.",
-  "seen_on": []
+  "seen_on": [
+    {
+      "site": "cco0orn.neocities.org",
+      "url": "https://cco0orn.neocities.org/",
+      "note": "Tiny floating character image drifting on the page."
+    },
+    {
+      "site": "corruptedunicorn.neocities.org",
+      "url": "https://corruptedunicorn.neocities.org/",
+      "note": "Neko cat that chases the pointer, linked from the heading."
+    }
+  ]
 }

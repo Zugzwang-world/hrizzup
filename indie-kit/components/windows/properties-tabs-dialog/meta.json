@@ -21,9 +21,21 @@
     "--ik-text": "text colour",
     "--ik-meter": "spec meter colour"
   },
-  "slots": ["name and title", "general facts (dl)", "interest checkboxes", "spec meters (--ik-fill)", "contact links"],
+  "slots": [
+    "name and title",
+    "general facts (dl)",
+    "interest checkboxes",
+    "spec meters (--ik-fill)",
+    "contact links"
+  ],
   "js": true,
   "motion": "none",
   "a11y": "Proper tablist with roving tabindex and arrow, Home and End keys; panels are labelled by their tabs; Escape cancels; the apply message is a live region.",
-  "seen_on": []
+  "seen_on": [
+    {
+      "site": "ginder.neocities.org",
+      "url": "https://ginder.neocities.org/",
+      "note": "Profile panel framed as an .EXE window with menu label, bio and interests."
+    }
+  ]
 }

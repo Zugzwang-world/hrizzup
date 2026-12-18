@@ -7,6 +7,10 @@ The "what's new" scroller from a thousand home pages, done in CSS. Two copies of
 ## Seen on
 Common indie-web pattern; no single source.
 
+Our survey of popular Neocities sites saw versions of it on:
+
+- [displayman.neocities.org](https://displayman.neocities.org/) - Fresh-news headline list in a scrolling-style block.
+
 ## Anatomy
 - `.ik-marquee-vertical-news` - root, tokens, paper frame
 - `__title`, `__sub` - masthead and dateline

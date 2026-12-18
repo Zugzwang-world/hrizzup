@@ -22,7 +22,12 @@
     "--ik-hat": "hat row colour",
     "--ik-bleep": "bleep row colour"
   },
-  "slots": ["title and tagline", "starting tempo (data-ik-tempo)", "step count (data-ik-steps)", "the demo beat in script.js"],
+  "slots": [
+    "title and tagline",
+    "starting tempo (data-ik-tempo)",
+    "step count (data-ik-steps)",
+    "the demo beat in script.js"
+  ],
   "js": true,
   "motion": "js",
   "a11y": "Every pad is a real button with a spoken name and aria-pressed; sliders are labelled; the playhead is a heavy outline, not a flash, and updates more slowly under reduced motion.",

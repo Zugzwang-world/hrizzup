@@ -30,6 +30,11 @@
       "site": "midifreak.online",
       "url": "https://midifreak.online/",
       "note": "A Webamp player started inline with about thirteen tracks and a custom skin file, sitting near the bottom of the page."
+    },
+    {
+      "site": "tofokyo.com",
+      "url": "https://tofokyo.com/",
+      "note": "Webamp player with skins and songs, works on desktop and mobile; note says songs may take minutes to load."
     }
   ]
 }

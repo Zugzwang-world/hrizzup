@@ -7,6 +7,11 @@ A friendly gate for a profile or about page: what you post, who will enjoy it, w
 ## Seen on
 Common indie-web pattern; no single source.
 
+Our survey of popular Neocities sites saw versions of it on:
+
+- [exo.pet](https://exo.pet/) - Section headed 'before you follow'.
+- [lupinus.neocities.org](https://lupinus.neocities.org/) - Site manifesto section titled why it's political.
+
 ## Anatomy
 - `.ik-before-you-follow-block` - the ticket and token holder
 - `__top` with `__admit`, `__title`, `__intro`

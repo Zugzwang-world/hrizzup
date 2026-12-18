@@ -23,5 +23,16 @@
   "js": true,
   "motion": "css",
   "a11y": "Hotspots are buttons with aria-expanded and aria-controls; Escape closes; every note is also listed below the picture; reduced motion stops the pulse.",
-  "seen_on": []
+  "seen_on": [
+    {
+      "site": "keymapsgb.neocities.org",
+      "url": "https://keymapsgb.neocities.org/",
+      "note": "Great Britain image divided into squares; click a square to open its keymap."
+    },
+    {
+      "site": "blamensir.neocities.org",
+      "url": "https://blamensir.neocities.org/",
+      "note": "Hover tip says hovering objects or text reveals more information."
+    }
+  ]
 }

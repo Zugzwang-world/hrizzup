@@ -22,5 +22,11 @@
   "js": true,
   "motion": "css",
   "a11y": "The lights are decorative and hidden; the switch is a real button that announces its mode; reduced motion turns twinkle into steady glow; the glow only dims by half, slowly.",
-  "seen_on": []
+  "seen_on": [
+    {
+      "site": "divergentrays.com",
+      "url": "https://divergentrays.com/",
+      "note": "Lights wrapped around palm trunk and fronds."
+    }
+  ]
 }

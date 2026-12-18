@@ -25,5 +25,11 @@
   "js": true,
   "motion": "css",
   "a11y": "Real buttons in order, fully keyboard operable (dodging reacts only to pointers); reply is a polite live region; reduced motion stops the dodge.",
-  "seen_on": []
+  "seen_on": [
+    {
+      "site": "vulpecula.neocities.org",
+      "url": "https://vulpecula.neocities.org/",
+      "note": "Gate asking to proceed with bracketed '[ > yes ]' and '[ > no ]' buttons after a warning about bones and taxidermy imagery."
+    }
+  ]
 }

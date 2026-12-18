@@ -18,7 +18,14 @@
     "--ik-foil-opacity": "foil strength",
     "--ik-ease": "tilt settle time"
   },
-  "slots": ["card name, hit points, type line", "two moves", "flavour text", "artwork SVG", "set number", "side-panel copy"],
+  "slots": [
+    "card name, hit points, type line",
+    "two moves",
+    "flavour text",
+    "artwork SVG",
+    "set number",
+    "side-panel copy"
+  ],
   "js": true,
   "motion": "js",
   "a11y": "The card is focusable and tilts with the arrow keys (Home to reset); its aria-label describes the card; foil buttons use aria-pressed; with reduced motion the tilt is off and only the foil shifts.",

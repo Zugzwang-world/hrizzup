@@ -20,5 +20,6 @@
   "slots": ["discovery items (data-ik-find)", "title", "beam radius (data-ik-radius)"],
   "js": true,
   "motion": "js",
-  "a11y": "All text is real page content; a lights-on toggle removes the dark; arrow keys move the beam when focused; beam size has buttons; reduced motion stops the idle wandering and blinking."
+  "a11y": "All text is real page content; a lights-on toggle removes the dark; arrow keys move the beam when focused; beam size has buttons; reduced motion stops the idle wandering and blinking.",
+  "seen_on": []
 }

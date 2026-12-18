@@ -26,9 +26,24 @@
   "a11y": "Real labels and buttons, visible focus, entry count announced politely; the new-entry highlight is skipped with reduced motion.",
   "seen_on": [
     {
+      "site": "sabrin.party",
+      "url": "https://sabrin.party/",
+      "note": "Guestbook with a playlist of songs visitors submitted."
+    },
+    {
       "site": "14-4ml.net",
       "url": "https://14-4ml.net/home.html",
       "note": "Guestbook entry in the nav, hosted on an outside guestbook service."
+    },
+    {
+      "site": "angelogistics.neocities.org",
+      "url": "https://angelogistics.neocities.org/",
+      "note": "Guestbook heading linking to a cbox."
+    },
+    {
+      "site": "bluemoonfalls.com",
+      "url": "https://bluemoonfalls.com/",
+      "note": "Public comments page linked from navigation."
     },
     {
       "site": "bmh.neocities.org",
@@ -39,21 +54,6 @@
       "site": "caramelfevers.neocities.org",
       "url": "https://caramelfevers.neocities.org/home",
       "note": "Link to an external guestbook."
-    },
-    {
-      "site": "displayman.neocities.org",
-      "url": "https://displayman.neocities.org/",
-      "note": "Guestbook with sign and view buttons and a comment box."
-    },
-    {
-      "site": "freckleskies.neocities.org",
-      "url": "https://freckleskies.neocities.org/home",
-      "note": "'sign my' guestbook link to an outside service."
-    },
-    {
-      "site": "incessantpain.neocities.org",
-      "url": "https://incessantpain.neocities.org/",
-      "note": "Text link to an external guestbook."
     }
   ]
 }

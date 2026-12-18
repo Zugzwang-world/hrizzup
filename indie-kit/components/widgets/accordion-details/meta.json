@@ -22,5 +22,11 @@
   "js": true,
   "motion": "css",
   "a11y": "Native details and summary give keyboard and screen reader behaviour; thick focus outlines; reduced motion removes the fade and arrow turn.",
-  "seen_on": []
+  "seen_on": [
+    {
+      "site": "aliceinavocadoland.neocities.org",
+      "url": "https://aliceinavocadoland.neocities.org/",
+      "note": "Each text section ends with a 'click once to hide text' line that collapses it."
+    }
+  ]
 }

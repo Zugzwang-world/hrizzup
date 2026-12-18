@@ -23,5 +23,37 @@
   "slots": ["title", "subtitle", "feed names", "feed blurbs", "feed address"],
   "js": true,
   "motion": "css",
-  "a11y": "Toggle buttons use aria-pressed with named labels, the feed address is a labelled read-only input, status region announces results, reduced motion stops the icon pulse."
+  "a11y": "Toggle buttons use aria-pressed with named labels, the feed address is a labelled read-only input, status region announces results, reduced motion stops the icon pulse.",
+  "seen_on": [
+    {
+      "site": "14-4ml.net",
+      "url": "https://14-4ml.net/home.html",
+      "note": "Footer row of small icons for RSS, mail, Bandcamp, SoundCloud, Bluesky, YouTube and Instagram."
+    },
+    {
+      "site": "bluemoonfalls.com",
+      "url": "https://bluemoonfalls.com/",
+      "note": "RSS feed link in the sidebar and mobile menu."
+    },
+    {
+      "site": "frills.dev",
+      "url": "https://frills.dev/",
+      "note": "RSS feeds for all, blog, bookmarks, changelog."
+    },
+    {
+      "site": "kopawz.neocities.org",
+      "url": "https://kopawz.neocities.org/",
+      "note": "RSS button with invitation to use a feed reader."
+    },
+    {
+      "site": "pirahxcx.neocities.org",
+      "url": "https://pirahxcx.neocities.org/",
+      "note": "Atom feed button."
+    },
+    {
+      "site": "shens.world",
+      "url": "https://shens.world/",
+      "note": "RSS icon for the updates feed."
+    }
+  ]
 }

@@ -4,19 +4,8 @@
   "category": "text-effects",
   "pattern": "marquee-horizontal",
   "summary": "Seamless CSS news tickers on a bevelled radio-station panel: two LED bars scrolling opposite ways, each pausing on hover or focus.",
-  "tags": [
-    "marquee",
-    "ticker",
-    "scroll",
-    "news",
-    "banner",
-    "css"
-  ],
-  "aesthetics": [
-    "web1",
-    "90s",
-    "handmade"
-  ],
+  "tags": ["marquee", "ticker", "scroll", "news", "banner", "css"],
+  "aesthetics": ["web1", "90s", "handmade"],
   "provenance": "common-pattern",
   "sources": [],
   "tokens": {

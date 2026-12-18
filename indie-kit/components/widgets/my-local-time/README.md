@@ -7,6 +7,11 @@ A big clock for wherever the owner lives, over a little hill-and-sky picture whe
 ## Seen on
 Common indie-web pattern; no single source.
 
+Our survey of popular Neocities sites saw versions of it on:
+
+- [frills.dev](https://frills.dev/) - Local time line in bio.
+- [howsoonisnow.org](https://howsoonisnow.org/) - You stopped by from with time-of-day, weather and moon icons.
+
 ## Anatomy
 - `.ik-my-local-time` - root. Settings: `data-ik-zone` (an IANA zone name), `data-ik-city`, `data-ik-name`
 - `__sky` (`data-ik-phase` is `day`, `dusk` or `night`), with `__stars`, `__orb`, `__hill`

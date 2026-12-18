@@ -22,5 +22,36 @@
   "js": true,
   "motion": "css",
   "a11y": "Badges are toggle buttons with aria-pressed; the code box is a labelled readonly textarea; copy results are announced; hover lift is removed for reduced motion.",
-  "seen_on": []
+  "seen_on": [
+    {
+      "site": "corruptedunicorn.neocities.org",
+      "url": "https://corruptedunicorn.neocities.org/",
+      "note": "Row of GIF buttons with humorous title tooltips."
+    },
+    {
+      "site": "anlucas.neocities.org",
+      "url": "https://anlucas.neocities.org/",
+      "note": "Badge section with lava-lamp gifs, built-with and Neocities buttons."
+    },
+    {
+      "site": "arkmsworld.neocities.org",
+      "url": "https://arkmsworld.neocities.org/front_porch.html",
+      "note": "Rows of small badges for free-software, privacy and web-hosting causes."
+    },
+    {
+      "site": "blackmagegaming.com",
+      "url": "https://blackmagegaming.com/",
+      "note": "Badges for handcoded, mobile unfriendly and made by a human not AI."
+    },
+    {
+      "site": "bluef00t.neocities.org",
+      "url": "https://bluef00t.neocities.org/",
+      "note": "World Wide Web badge image near the bottom."
+    },
+    {
+      "site": "calzonie.neocities.org",
+      "url": "https://calzonie.neocities.org/",
+      "note": "Neocities badge button."
+    }
+  ]
 }

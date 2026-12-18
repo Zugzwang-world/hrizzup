@@ -30,19 +30,29 @@
       "note": "Plain native audio elements inline with each release rather than one global player; nothing autoplays."
     },
     {
+      "site": "bluef00t.neocities.org",
+      "url": "https://bluef00t.neocities.org/",
+      "note": "Small transparent Bandcamp embed with dark grey background and blue links, single track."
+    },
+    {
       "site": "displayman.neocities.org",
       "url": "https://displayman.neocities.org/",
       "note": "Crescendo-style MIDI player box with play, pause and stop icons and a download link."
     },
     {
-      "site": "kelprot.neocities.org",
-      "url": "https://kelprot.neocities.org/home.html",
-      "note": "'sounds' box with text labels for previous, play and next."
+      "site": "ghostingpen.net",
+      "url": "https://ghostingpen.net/",
+      "note": "Compact player with timestamp, previous, play, next and volume."
     },
     {
-      "site": "monsieurdoll.neocities.org",
-      "url": "https://monsieurdoll.neocities.org/",
-      "note": "Three image controls (back, play, next) beside a time display at the top."
+      "site": "ginacities.com",
+      "url": "https://ginacities.com/",
+      "note": "Now playing line, prev/play/next/repeat, time and volume."
+    },
+    {
+      "site": "howsoonisnow.org",
+      "url": "https://howsoonisnow.org/",
+      "note": "Pulled-from-Spotify widget with refresh icon, album art and timer."
     }
   ]
 }

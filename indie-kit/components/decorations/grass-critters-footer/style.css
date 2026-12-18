@@ -35,7 +35,8 @@
   position: relative;
   overflow: hidden;
   box-sizing: border-box;
-  height: clamp(340px, 64vh, 420px);
+  height: 24rem;
+  max-width: 100%;
   font-family: var(--ik-font);
   color: var(--ik-ink);
   background: linear-gradient(var(--ik-sky-top), var(--ik-sky-bottom));
@@ -318,3 +319,6 @@
   .ik-grass-critters-footer__frog--hop { animation: none; }
   .ik-grass-critters-footer__snail { left: 18%; }
 }
+
+/* Demo only: the footer's height follows the window, as before. */
+.ik-demo__stage .ik-grass-critters-footer { height: clamp(340px, 64vh, 420px); }

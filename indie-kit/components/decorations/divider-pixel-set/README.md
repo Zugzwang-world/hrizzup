@@ -7,6 +7,15 @@ A family of section dividers. Each is a single `<hr>` whose shape is a tiny pixe
 ## Seen on
 Common indie-web pattern; no single source.
 
+Our survey of popular Neocities sites saw versions of it on:
+
+- [zhongvie.neocities.org](https://zhongvie.neocities.org/) - Pixel-art hanging flowers between sections and a tree stump by the intro.
+- [chicagosoftcore.net](https://chicagosoftcore.net/) - Two dotted divider images and a small mascot in footer.
+- [lupinus.neocities.org](https://lupinus.neocities.org/) - Red line dividers between sections.
+- [neonaut.neocities.org](https://neonaut.neocities.org/) - Succulent divider image.
+- [scenemime.neocities.org](https://scenemime.neocities.org/) - Green button-pattern image used as section dividers.
+- [seafare.neocities.org](https://seafare.neocities.org/) - Decorative GIF/image dividers with sea motifs (shells, sun).
+
 ## Anatomy
 - `.ik-divider-pixel-set` - the `<hr>`; holds the tokens
 - `--hearts`, `--checker`, `--zigzag`, `--stars`, `--vine`, `--gems` - variants that swap the tile and colours

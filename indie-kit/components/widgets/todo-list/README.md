@@ -7,6 +7,15 @@ Lined notebook paper with a red margin and punched rings. Add things, tick them 
 ## Seen on
 Common indie-web pattern; no single source.
 
+Our survey of popular Neocities sites saw versions of it on:
+
+- [caramelfevers.neocities.org](https://caramelfevers.neocities.org/home) - A public bulleted to-do list of planned site features.
+- [cloverstar.neocities.org](https://cloverstar.neocities.org/) - To-do heading at the bottom, currently empty.
+- [gamera.neocities.org](https://gamera.neocities.org/) - Star-bullet to-do with finished items struck out.
+- [kelprot.neocities.org](https://kelprot.neocities.org/home.html) - Short four-item todo list on the page.
+- [nenrikido.neocities.org](https://nenrikido.neocities.org/) - Struck-through and open items, each with a new gif.
+- [nyaa.neocities.org](https://nyaa.neocities.org/) - Static to-do list with struck-through finished items.
+
 ## Anatomy
 - `.ik-todo-list` - root, tokens
 - `__rings` - the spiral holes; `__head` with `__title` and `__tally`

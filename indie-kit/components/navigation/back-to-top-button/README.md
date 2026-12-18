@@ -7,6 +7,10 @@ A scrollable field-notes page with a sticky "Blast off!" pill in the corner. The
 ## Seen on
 Common indie-web pattern; no single source.
 
+Our survey of popular Neocities sites saw versions of it on:
+
+- [silvallyplushie.neocities.org](https://silvallyplushie.neocities.org/) - 'Back to top' anchor at the bottom.
+
 ## Anatomy
 - `.ik-back-to-top-button` - the scrolling root (region), with `data-ik-threshold` and optional `data-ik-scope="window"`
 - `__page` - the content (`__h1`, `__lede`, `__end`)

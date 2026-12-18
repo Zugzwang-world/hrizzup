@@ -24,5 +24,16 @@
   "js": false,
   "motion": "none",
   "a11y": "Plain headings and lists; the tick and cross icons are decoration and each list has a text heading, so meaning never depends on colour.",
-  "seen_on": []
+  "seen_on": [
+    {
+      "site": "exo.pet",
+      "url": "https://exo.pet/",
+      "note": "Section headed 'before you follow'."
+    },
+    {
+      "site": "lupinus.neocities.org",
+      "url": "https://lupinus.neocities.org/",
+      "note": "Site manifesto section titled why it's political."
+    }
+  ]
 }

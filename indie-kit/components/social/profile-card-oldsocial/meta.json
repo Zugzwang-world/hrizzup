@@ -24,5 +24,26 @@
   "js": true,
   "motion": "none",
   "a11y": "Details are a real table with row headers; buttons report pressed and expanded states; status messages are announced politely.",
-  "seen_on": []
+  "seen_on": [
+    {
+      "site": "combatbaby.neocities.org",
+      "url": "https://combatbaby.neocities.org/",
+      "note": "Profile block with name, quote, details key/value table (status, hometown, sign) and a view more pics button."
+    },
+    {
+      "site": "avenue.neocities.org",
+      "url": "https://avenue.neocities.org/",
+      "note": "Webmistress profile block under the intro."
+    },
+    {
+      "site": "frills.dev",
+      "url": "https://frills.dev/",
+      "note": "Bio card with avatar, details with icons: pronouns, star sign, location, local time."
+    },
+    {
+      "site": "pirahxcx.neocities.org",
+      "url": "https://pirahxcx.neocities.org/",
+      "note": "About block with four captioned avatar images, the first clickable."
+    }
+  ]
 }

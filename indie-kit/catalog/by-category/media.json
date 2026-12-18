@@ -1,8 +1,39 @@
 {
   "category": "media",
-  "generated": "2026-12-18T14:25:14.961Z",
-  "observed_patterns": 16,
+  "generated": "2026-12-18T15:02:18.537Z",
+  "observed_patterns": 19,
   "patterns": [
+    {
+      "pattern": "sprite-animation-viewer",
+      "hint": "steps() sprite animation drawn in CSS or SVG",
+      "count": 4,
+      "observations": [
+        {
+          "site": "divergentrays.com",
+          "where": "https://divergentrays.com/",
+          "desc": "Animated diagram of an X-ray tube beam diverging.",
+          "standout": false
+        },
+        {
+          "site": "doqmeat.neocities.org",
+          "where": "https://doqmeat.neocities.org/",
+          "desc": "Two cat gifs bracketing the message.",
+          "standout": false
+        },
+        {
+          "site": "numbersstory.com",
+          "where": "https://numbersstory.com/",
+          "desc": "Animated GIFs of characters darting across.",
+          "standout": false
+        },
+        {
+          "site": "tophatcats.neocities.org",
+          "where": "https://tophatcats.neocities.org/",
+          "desc": "Visual-kei gifs and pixel icons (mentioned).",
+          "standout": false
+        }
+      ]
+    },
     {
       "pattern": "animated-tile-wall",
       "hint": "wall of small looping animated tiles",
@@ -29,26 +60,26 @@
       ]
     },
     {
-      "pattern": "sprite-animation-viewer",
-      "hint": "steps() sprite animation drawn in CSS or SVG",
+      "pattern": "art-gallery-wall",
+      "hint": "framed pictures on a wall with placards",
       "count": 3,
       "observations": [
         {
-          "site": "divergentrays.com",
-          "where": "https://divergentrays.com/",
-          "desc": "Animated diagram of an X-ray tube beam diverging.",
+          "site": "daliwali.neocities.org",
+          "where": "https://daliwali.neocities.org/",
+          "desc": "Art section of about twenty-one thumbnails each with a title.",
           "standout": false
         },
         {
-          "site": "doqmeat.neocities.org",
-          "where": "https://doqmeat.neocities.org/",
-          "desc": "Two cat gifs bracketing the message.",
+          "site": "feelingmachine.moe",
+          "where": "https://feelingmachine.moe/",
+          "desc": "Gallery and archive of commissions and personal work.",
           "standout": false
         },
         {
-          "site": "numbersstory.com",
-          "where": "https://numbersstory.com/",
-          "desc": "Animated GIFs of characters darting across.",
+          "site": "koy.fish",
+          "where": "https://koy.fish/",
+          "desc": "Sections for stylized banners and rendered illustrations.",
           "standout": false
         }
       ]
@@ -99,25 +130,6 @@
           "site": "ourpleguy.neocities.org",
           "where": "https://ourpleguy.neocities.org/",
           "desc": "Privacy-enhanced YouTube embed under a welcome image.",
-          "standout": false
-        }
-      ]
-    },
-    {
-      "pattern": "art-gallery-wall",
-      "hint": "framed pictures on a wall with placards",
-      "count": 2,
-      "observations": [
-        {
-          "site": "daliwali.neocities.org",
-          "where": "https://daliwali.neocities.org/",
-          "desc": "Art section of about twenty-one thumbnails each with a title.",
-          "standout": false
-        },
-        {
-          "site": "feelingmachine.moe",
-          "where": "https://feelingmachine.moe/",
-          "desc": "Gallery and archive of commissions and personal work.",
           "standout": false
         }
       ]
@@ -187,6 +199,19 @@
       ]
     },
     {
+      "pattern": "new:lost-and-found-grid",
+      "hint": "",
+      "count": 1,
+      "observations": [
+        {
+          "site": "angelogistics.neocities.org",
+          "where": "https://angelogistics.neocities.org/",
+          "desc": "Two rows of five thumbnails framed as a lost and found box.",
+          "standout": false
+        }
+      ]
+    },
+    {
       "pattern": "new:pic-of-the-month",
       "hint": "",
       "count": 1,
@@ -213,6 +238,19 @@
       ]
     },
     {
+      "pattern": "photo-lightbox",
+      "hint": "thumbnail grid with keyboard-friendly lightbox",
+      "count": 1,
+      "observations": [
+        {
+          "site": "philia995.neocities.org",
+          "where": "https://philia995.neocities.org/",
+          "desc": "Four recent-photo thumbnails with a see-more link.",
+          "standout": false
+        }
+      ]
+    },
+    {
       "pattern": "pixel-art-showcase",
       "hint": "crisp scaled pixel art with palette swatches",
       "count": 1,
@@ -221,6 +259,19 @@
           "site": "artwork.neocities.org",
           "where": "https://artwork.neocities.org/",
           "desc": "Row of about eleven small character gifs.",
+          "standout": false
+        }
+      ]
+    },
+    {
+      "pattern": "screenshot-gallery-retro",
+      "hint": "game screenshot gallery with captions and counters",
+      "count": 1,
+      "observations": [
+        {
+          "site": "blackmagegaming.com",
+          "where": "https://blackmagegaming.com/",
+          "desc": "GIF strip of classic arcade games in an Arcade section.",
           "standout": false
         }
       ]
@@ -282,7 +333,6 @@
     "vhs-osd-overlay",
     "film-strip-gallery",
     "polaroid-stack",
-    "photo-lightbox",
     "slideshow-fade",
     "carousel-coverflow",
     "photobooth-strip",
@@ -291,7 +341,6 @@
     "photo-album-flip",
     "cube-gallery-3d",
     "slide-projector",
-    "viewfinder-camera-frame",
-    "screenshot-gallery-retro"
+    "viewfinder-camera-frame"
   ]
 }

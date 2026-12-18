@@ -4,19 +4,8 @@
   "category": "forms",
   "pattern": "search-bar-retro",
   "summary": "A bevelled early-web search portal with a pixel dog mascot, scope radios, keyboard suggestions, topic shortcuts and fake local results.",
-  "tags": [
-    "search",
-    "portal",
-    "autocomplete",
-    "form",
-    "suggestions",
-    "mascot"
-  ],
-  "aesthetics": [
-    "web1",
-    "90s",
-    "2000s"
-  ],
+  "tags": ["search", "portal", "autocomplete", "form", "suggestions", "mascot"],
+  "aesthetics": ["web1", "90s", "2000s"],
   "provenance": "common-pattern",
   "sources": [],
   "tokens": {
@@ -46,5 +35,6 @@
   ],
   "js": true,
   "motion": "none",
-  "a11y": "role=search form with a combobox input, a listbox of suggestions and aria-activedescendant; arrows, Enter and Escape work; results are announced through a polite live region."
+  "a11y": "role=search form with a combobox input, a listbox of suggestions and aria-activedescendant; arrows, Enter and Escape work; results are announced through a polite live region.",
+  "seen_on": []
 }

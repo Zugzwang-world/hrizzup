@@ -20,7 +20,7 @@
   --ik-tip-bg: #fff6b8;
   position: relative;
   flex: 1;
-  min-height: min(600px, 100vh);
+  min-height: 24rem;
   display: flex;
   flex-direction: column;
   font-family: var(--ik-font);
@@ -234,3 +234,6 @@
 @media (prefers-reduced-motion: reduce) {
   .ik-system-tray-clock__icon::after { transition: none; }
 }
+
+/* Demo only: fill the demo page; the lifted component sizes to its container. */
+.ik-demo__stage .ik-system-tray-clock { min-height: min(600px, 100vh); }

@@ -20,7 +20,12 @@
     "--ik-sleep-band": "sleep hours on the strip",
     "--ik-sky-time": "sky change speed"
   },
-  "slots": ["city (data-ik-city)", "UTC offset (data-ik-offset)", "sleep hours (data-ik-sleep-start, data-ik-sleep-end)", "name and advice text"],
+  "slots": [
+    "city (data-ik-city)",
+    "UTC offset (data-ik-offset)",
+    "sleep hours (data-ik-sleep-start, data-ik-sleep-end)",
+    "name and advice text"
+  ],
   "js": true,
   "motion": "css",
   "a11y": "The verdict is a status region in words; the visual window and strip are hidden from assistive tech; the slider is a native range with a label; transitions are removed for reduced motion.",

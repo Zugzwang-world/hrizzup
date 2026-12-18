@@ -21,5 +21,16 @@
   "js": false,
   "motion": "none",
   "a11y": "role=separator with no text, not focusable; no motion; colour is decorative.",
-  "seen_on": []
+  "seen_on": [
+    {
+      "site": "dreamy.neocities.org",
+      "url": "https://dreamy.neocities.org/",
+      "note": "Lace overlays and butterfly dividers and tiles drawn from a coordinated asset set."
+    },
+    {
+      "site": "starry-knight.neocities.org",
+      "url": "https://starry-knight.neocities.org/",
+      "note": "Three lily-of-the-valley divider graphics."
+    }
+  ]
 }

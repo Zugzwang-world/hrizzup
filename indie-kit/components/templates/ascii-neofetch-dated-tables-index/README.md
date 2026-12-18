@@ -8,7 +8,7 @@ A starter template for the austere, archival "my page is a printout" site. It is
 - [eldritchdata.neocities.org](https://eldritchdata.neocities.org): borrows the structure and mood only: a text-heavy hacker-style page with an ASCII banner beside a neofetch-like panel, a contact block with key fingerprints, profile fields, big dated tables grouped by topic, quotations and plain categorised link lists. Every name, word and fingerprint here is invented.
 
 ## Anatomy
-- `.ik-ascii-neofetch-dated-tables-index__banner` - `ascii-art-banner`
+- `.ik-ascii-neofetch-dated-tables-index__banner` - `ascii-art-banner`; below 480px a short boxed `__banner--short` (decorative, aria-hidden) replaces the wide figlet so the name stays legible at 16px on phones
 - `.ik-ascii-neofetch-dated-tables-index__sysinfo` (`__fetch`, `__swatches`) - `terminal-output-block`
 - `.ik-ascii-neofetch-dated-tables-index__nav` - `navbar-button-row` (as an `ls` listing)
 - `.ik-ascii-neofetch-dated-tables-index__contact` - `contact-links-card`

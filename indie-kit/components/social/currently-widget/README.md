@@ -7,6 +7,15 @@ The "currently..." list from about pages and sidebars: seven lines, each with an
 ## Seen on
 Common indie-web pattern; no single source.
 
+Our survey of popular Neocities sites saw versions of it on:
+
+- [howsoonisnow.org](https://howsoonisnow.org/) - Watching from Letterboxd and playing from Steam, loading live.
+- [altalenae.neocities.org](https://altalenae.neocities.org/) - Status box embedded as an iframe from a status service.
+- [avenue.neocities.org](https://avenue.neocities.org/) - 'At the Moment' list of date, time, mood, music and weather with a track link.
+- [fish2fish.neocities.org](https://fish2fish.neocities.org/mainpage/main.html) - Current section heading followed by a final row of four small GIFs.
+- [frammyjammy.com](https://frammyjammy.com/) - Status panel: mood icon, eating, drinking, listening, watching, playing and reading lines with a last-updated stamp.
+- [frills.dev](https://frills.dev/) - Last played music and currently reading with StoryGraph links.
+
 ## Anatomy
 - `.ik-currently-widget` - root card and token holder
 - `__title`, `__hint` - heading and hint line

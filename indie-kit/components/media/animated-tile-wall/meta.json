@@ -26,5 +26,22 @@
   "slots": ["tiles (modifier class plus keyframes)", "tile names", "banner text", "footer line"],
   "js": true,
   "motion": "css",
-  "a11y": "Tiles are buttons with aria-pressed; stop-all and slow-mo controls; starts paused under reduced motion; no fast flashing."
+  "a11y": "Tiles are buttons with aria-pressed; stop-all and slow-mo controls; starts paused under reduced motion; no fast flashing.",
+  "seen_on": [
+    {
+      "site": "abnormalsweater.neocities.org",
+      "url": "https://abnormalsweater.neocities.org/",
+      "note": "Around 150 small mixed-size thumbnails and gifs packed in a flowing wall under the intro, acting as the visual body of the page."
+    },
+    {
+      "site": "ghostingpen.net",
+      "url": "https://ghostingpen.net/",
+      "note": "One gif repeated about forty times as a footer strip."
+    },
+    {
+      "site": "unexplainedsightingsofcowboys.neocities.org",
+      "url": "https://unexplainedsightingsofcowboys.neocities.org/",
+      "note": "Strip and gallery of small character images and gifs, many unlabelled."
+    }
+  ]
 }

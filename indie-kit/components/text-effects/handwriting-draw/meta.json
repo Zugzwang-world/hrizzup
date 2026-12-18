@@ -18,7 +18,12 @@
     "--ik-draw-time": "time to draw one stroke",
     "--ik-text": "caption text colour"
   },
-  "slots": ["SVG strokes (paths with pathLength=1)", "date line", "note line", "data-ik-gap (stroke overlap)"],
+  "slots": [
+    "SVG strokes (paths with pathLength=1)",
+    "date line",
+    "note line",
+    "data-ik-gap (stroke overlap)"
+  ],
   "js": true,
   "motion": "css",
   "a11y": "The SVG has a title and aria-label with the written word; the replay button and pen select are native controls; with reduced motion the word is simply shown complete.",

@@ -20,8 +20,14 @@
     "--ik-font": "body font stack",
     "--ik-digit-font": "digit font stack"
   },
-  "slots": ["title", "hint line", "focus, break, long minutes (data-ik-focus, -break, -long)", "rounds (data-ik-rounds)"],
+  "slots": [
+    "title",
+    "hint line",
+    "focus, break, long minutes (data-ik-focus, -break, -long)",
+    "rounds (data-ik-rounds)"
+  ],
   "js": true,
   "motion": "js",
-  "a11y": "Time has role=timer; every control is a button or checkbox with visible focus; modes use aria-pressed; sound is opt-in; reduced motion removes ring smoothing and the end shake."
+  "a11y": "Time has role=timer; every control is a button or checkbox with visible focus; modes use aria-pressed; sound is opt-in; reduced motion removes ring smoothing and the end shake.",
+  "seen_on": []
 }

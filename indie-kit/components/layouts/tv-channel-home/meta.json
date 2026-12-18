@@ -4,19 +4,8 @@
   "category": "layouts",
   "pattern": "tv-channel-home",
   "summary": "A wood-cased CRT television whose screen shows each site section as a channel, with number buttons, a knob and power.",
-  "tags": [
-    "tv",
-    "channels",
-    "crt",
-    "sections",
-    "retro",
-    "layout"
-  ],
-  "aesthetics": [
-    "os-retro",
-    "handmade",
-    "scene"
-  ],
+  "tags": ["tv", "channels", "crt", "sections", "retro", "layout"],
+  "aesthetics": ["os-retro", "handmade", "scene"],
   "provenance": "common-pattern",
   "sources": [],
   "tokens": {
@@ -31,11 +20,7 @@
     "--ik-font-screen": "screen font stack",
     "--ik-switch-time": "channel switch duration"
   },
-  "slots": [
-    "brand name",
-    "channel pages",
-    "channel button labels"
-  ],
+  "slots": ["brand name", "channel pages", "channel button labels"],
   "js": true,
   "motion": "css",
   "a11y": "Channel buttons use aria-pressed; the screen is a polite live region; the static burst is a quick fade that reduced motion removes; the power button hides the picture.",

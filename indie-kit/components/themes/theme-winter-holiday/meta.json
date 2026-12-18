@@ -4,20 +4,8 @@
   "category": "themes",
   "pattern": "theme-winter-holiday",
   "summary": "Snowy seasonal skin: midnight blue sky with falling snow, candy-cane banner, snow-capped panels and a string of glowing lights.",
-  "tags": [
-    "theme",
-    "winter",
-    "holiday",
-    "snow",
-    "seasonal",
-    "festive",
-    "homepage"
-  ],
-  "aesthetics": [
-    "cottagecore",
-    "handmade",
-    "nature"
-  ],
+  "tags": ["theme", "winter", "holiday", "snow", "seasonal", "festive", "homepage"],
+  "aesthetics": ["cottagecore", "handmade", "nature"],
   "provenance": "common-pattern",
   "sources": [],
   "tokens": {
@@ -48,5 +36,6 @@
   ],
   "js": false,
   "motion": "css",
-  "a11y": "Real links and headings in reading order, current page marked with aria-current, text contrast 4.5:1 or better; decorative animation stops under reduced motion."
+  "a11y": "Real links and headings in reading order, current page marked with aria-current, text contrast 4.5:1 or better; decorative animation stops under reduced motion.",
+  "seen_on": []
 }

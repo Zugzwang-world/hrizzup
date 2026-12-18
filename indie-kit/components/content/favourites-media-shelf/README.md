@@ -7,6 +7,10 @@ The "my favourites" grid, rebuilt as furniture. Books stand as spines of differe
 ## Seen on
 Common indie-web pattern; no single source.
 
+Our survey of popular Neocities sites saw versions of it on:
+
+- [xiokka.neocities.org](https://xiokka.neocities.org/) - Favourites lists of movies, series, music artists, games grouped by platform, and manga, each with a small image.
+
 ## Anatomy
 - `.ik-favourites-media-shelf` - root, tokens
 - `__title` - heading above the case

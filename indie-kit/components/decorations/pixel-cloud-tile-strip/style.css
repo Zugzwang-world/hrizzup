@@ -26,7 +26,7 @@
   font-family: var(--ik-font);
   color: var(--ik-ink);
   background: var(--ik-page);
-  min-height: min(100vh, 600px);
+  min-height: 20rem;
   display: flex;
   flex-direction: column;
 }
@@ -114,3 +114,6 @@
 @media (prefers-reduced-motion: reduce) {
   .ik-pixel-cloud-tile-strip__tile { animation: none; }
 }
+
+/* Demo only: fill the window, as before. */
+.ik-demo__stage .ik-pixel-cloud-tile-strip { min-height: min(100vh, 600px); }

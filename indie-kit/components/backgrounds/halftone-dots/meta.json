@@ -21,5 +21,6 @@
   "slots": ["caption", "headline", "paragraph", "links", "burst word"],
   "js": false,
   "motion": "css",
-  "a11y": "Dots are decorative and aria-hidden; the card is opaque black-on-white; reduced motion freezes the drift."
+  "a11y": "Dots are decorative and aria-hidden; the card is opaque black-on-white; reduced motion freezes the drift.",
+  "seen_on": []
 }

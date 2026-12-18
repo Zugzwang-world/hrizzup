@@ -22,5 +22,11 @@
   "js": true,
   "motion": "css",
   "a11y": "Only the current card face is exposed to screen readers; prev, next and flip are buttons with aria-pressed and a live card counter; reduced motion removes the flip and slide.",
-  "seen_on": []
+  "seen_on": [
+    {
+      "site": "bogleech.com",
+      "url": "https://bogleech.com/",
+      "note": "Thumbnail, bold title and one-line blurb cards for each article."
+    }
+  ]
 }

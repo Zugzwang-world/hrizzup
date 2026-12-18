@@ -18,8 +18,46 @@
     "--ik-border": "borders",
     "--ik-bar-bg": "title bar"
   },
-  "slots": ["window title", "filter buttons (data-tag)", "posts (data-tags on each li)", "dates", "headings and excerpts"],
+  "slots": [
+    "window title",
+    "filter buttons (data-tag)",
+    "posts (data-tags on each li)",
+    "dates",
+    "headings and excerpts"
+  ],
   "js": true,
   "motion": "css",
-  "a11y": "Filter buttons use aria-pressed; the shown-count is a polite status; hidden posts are removed from reading order; the blinking cursor stops with reduced motion."
+  "a11y": "Filter buttons use aria-pressed; the shown-count is a polite status; hidden posts are removed from reading order; the blinking cursor stops with reduced motion.",
+  "seen_on": [
+    {
+      "site": "aywren.com",
+      "url": "https://aywren.com/",
+      "note": "Vertical list of dated posts, each with title and short excerpt."
+    },
+    {
+      "site": "bungles.net",
+      "url": "https://bungles.net/",
+      "note": "Recent list of eight dated posts."
+    },
+    {
+      "site": "combatbaby.neocities.org",
+      "url": "https://combatbaby.neocities.org/",
+      "note": "Four dated entries with flower bullets and view-more links."
+    },
+    {
+      "site": "daliwali.neocities.org",
+      "url": "https://daliwali.neocities.org/",
+      "note": "Journal as a list of year links from 2009 to the present."
+    },
+    {
+      "site": "dimden.neocities.org",
+      "url": "https://dimden.neocities.org/",
+      "note": "Ten dated posts with titles."
+    },
+    {
+      "site": "linwood.neocities.org",
+      "url": "https://linwood.neocities.org/",
+      "note": "Latest blog post card with title, date, excerpt and read-more link."
+    }
+  ]
 }

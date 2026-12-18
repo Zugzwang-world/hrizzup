@@ -7,6 +7,10 @@ The calm blog layout: one column about 38rem wide, centred, with generous type. 
 ## Seen on
 Common indie-web pattern; no single source.
 
+Our survey of popular Neocities sites saw versions of it on:
+
+- [sadgrl.online](https://sadgrl.online/) - Home page is a single essay with heading, rose image and closing line.
+
 ## Anatomy
 - `.ik-blog-single-column` - root with `data-ik-theme="day|night"` and the tokens
 - `__page` - the centred column

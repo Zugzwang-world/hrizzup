@@ -7,6 +7,10 @@ A single review: the thing reviewed, your star score, a few honest paragraphs an
 ## Seen on
 Common indie-web pattern; no single source.
 
+Our survey of popular Neocities sites saw versions of it on:
+
+- [tatsumoto.neocities.org](https://tatsumoto.neocities.org/) - Feature sections: Free forever, Mass immersion, Anki decks, community.
+
 ## Anatomy
 - `.ik-review-card-stars` - root, tokens, `data-ik-max` (informational)
 - `__masthead` - black strip

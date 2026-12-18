@@ -21,9 +21,25 @@
     "--ik-hl": "highlighter colour",
     "--ik-reel-time": "reel turn time"
   },
-  "slots": ["tape title and dedication", "side tabs", "the TRACKS table in script.js (side, title, root, scale, tempo, wave, seed, shown length)", "p.s. note"],
+  "slots": [
+    "tape title and dedication",
+    "side tabs",
+    "the TRACKS table in script.js (side, title, root, scale, tempo, wave, seed, shown length)",
+    "p.s. note"
+  ],
   "js": true,
   "motion": "css",
   "a11y": "Track titles are real buttons with aria-current on the playing one, side tabs use aria-pressed, status is a polite live region; reels stop turning under reduced motion.",
-  "seen_on": []
+  "seen_on": [
+    {
+      "site": "fauux.neocities.org",
+      "url": "https://fauux.neocities.org/tracklist.html",
+      "note": "Plain list of themed italic section labels with artist - track lines linked outward."
+    },
+    {
+      "site": "lainzine.org",
+      "url": "https://lainzine.org/",
+      "note": "Mixtape image linking to outside track site and PDF thumbnail."
+    }
+  ]
 }

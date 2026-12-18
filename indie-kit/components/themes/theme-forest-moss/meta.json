@@ -4,20 +4,8 @@
   "category": "themes",
   "pattern": "theme-forest-moss",
   "summary": "Mossy forest skin: bark-brown wooden frames, parchment-green panels, leaf dividers and a mossy fringe over the navigation.",
-  "tags": [
-    "theme",
-    "forest",
-    "moss",
-    "wood",
-    "nature",
-    "leaves",
-    "homepage"
-  ],
-  "aesthetics": [
-    "cottagecore",
-    "nature",
-    "handmade"
-  ],
+  "tags": ["theme", "forest", "moss", "wood", "nature", "leaves", "homepage"],
+  "aesthetics": ["cottagecore", "nature", "handmade"],
   "provenance": "common-pattern",
   "sources": [],
   "tokens": {
@@ -48,5 +36,6 @@
   ],
   "js": false,
   "motion": "none",
-  "a11y": "Real links and headings in reading order, current page marked with aria-current, text contrast 4.5:1 or better."
+  "a11y": "Real links and headings in reading order, current page marked with aria-current, text contrast 4.5:1 or better.",
+  "seen_on": []
 }

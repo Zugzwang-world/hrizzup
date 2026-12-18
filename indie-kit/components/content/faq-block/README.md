@@ -7,6 +7,14 @@ The FAQ page of a fan club, shrine or tiny business. Each question is a line tha
 ## Seen on
 Common indie-web pattern; no single source.
 
+Our survey of popular Neocities sites saw versions of it on:
+
+- [funnyorangecat.neocities.org](https://funnyorangecat.neocities.org/) - FAQ noting mobile support in progress and how to view source.
+- [nomnomnami.com](https://nomnomnami.com/) - FAQ section above a contact form.
+- [ourpleguy.neocities.org](https://ourpleguy.neocities.org/) - Four Q&A pairs about story, characters, updates and playable content.
+- [plasticdino.net](https://plasticdino.net/) - Bold question headings with short answers about reuse of the work, site help, tools and the username meaning.
+- [vanillamilkshake.neocities.org](https://vanillamilkshake.neocities.org/) - Frequently-asked-questions section near the bottom.
+
 ## Anatomy
 - `.ik-faq-block` - root, tokens
 - `__head` - `__orn`, `__title`, `__sub` and `__tools` (the two buttons, `data-act="open"` or `"close"`)

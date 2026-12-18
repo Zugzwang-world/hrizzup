@@ -21,5 +21,6 @@
   "slots": ["room names (data-name)", "room captions", "room artwork", "dot labels"],
   "js": true,
   "motion": "css",
-  "a11y": "Native scroll snapping keeps keyboard scrolling working on a focusable labelled region; dots are buttons with aria-current; the counter is aria-live; reduced motion makes jumps instant."
+  "a11y": "Native scroll snapping keeps keyboard scrolling working on a focusable labelled region; dots are buttons with aria-current; the counter is aria-live; reduced motion makes jumps instant.",
+  "seen_on": []
 }

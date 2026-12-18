@@ -1,7 +1,7 @@
 {
   "category": "toys",
-  "generated": "2026-12-18T14:25:14.961Z",
-  "observed_patterns": 9,
+  "generated": "2026-12-18T15:02:18.537Z",
+  "observed_patterns": 10,
   "patterns": [
     {
       "pattern": "virtual-pet",
@@ -143,6 +143,19 @@
           "site": "howsoonisnow.org",
           "where": "https://howsoonisnow.org/",
           "desc": "Cow name generator with Moo! button; plus cowsay speech box and ASCII cows.",
+          "standout": true
+        }
+      ]
+    },
+    {
+      "pattern": "new:map-collection-game",
+      "hint": "",
+      "count": 1,
+      "observations": [
+        {
+          "site": "devhank.neocities.org",
+          "where": "https://devhank.neocities.org/",
+          "desc": "Map-based magnet, sticker and travel-bag collecting games each with a how-to-play note; sticker book variants (glossy, transparent, hologram).",
           "standout": true
         }
       ]

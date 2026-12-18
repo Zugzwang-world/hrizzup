@@ -22,5 +22,6 @@
   "slots": ["word list (WORDS in script.js)", "hint texts", "title"],
   "js": true,
   "motion": "css",
-  "a11y": "Letters are real buttons and physical keys also guess; the word has a spoken label of letters and blanks; results are announced in a status region; reduced motion draws parts at once."
+  "a11y": "Letters are real buttons and physical keys also guess; the word has a spoken label of letters and blanks; results are announced in a status region; reduced motion draws parts at once.",
+  "seen_on": []
 }

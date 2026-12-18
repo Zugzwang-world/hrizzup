@@ -2,7 +2,7 @@
 A chalkboard counter that says plainly its number is updated by hand, with tally marks, an edit form and a staleness note.
 
 ## What it is
-"There is currently 0 jokes." A counter that is honest about being manual: the board admits the number comes from a person with a pencil, shows when it was last touched and tells you when it has probably gone stale. The owner (in the demo, anyone) can open the edit form and write a new number.
+"There is currently 7 jokes." A counter that is honest about being manual: the board admits the number comes from a person with a pencil, shows when it was last touched and tells you when it has probably gone stale. The owner (in the demo, anyone) can open the edit form and write a new number, and a chalk `<details>` list (`__file`) shows a few of the jokes on file.
 
 ## Seen on
 - [njn.neocities.org](https://njn.neocities.org/): a counter sentence about the number of jokes, stated to be updated by hand. Ours is an original rebuild of the idea.

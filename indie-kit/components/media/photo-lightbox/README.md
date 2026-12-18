@@ -7,6 +7,10 @@ An exercise-book style photo album. Eight drawn pictures sit in a grid; picking 
 ## Seen on
 Common indie-web pattern; no single source.
 
+Our survey of popular Neocities sites saw versions of it on:
+
+- [philia995.neocities.org](https://philia995.neocities.org/) - Four recent-photo thumbnails with a see-more link.
+
 ## Anatomy
 - `.ik-photo-lightbox` - root, holds tokens
 - `__title`, `__sub` - heading and hint

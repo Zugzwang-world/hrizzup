@@ -19,7 +19,12 @@
     "--ik-accent-text": "text on the accent colour",
     "--ik-tip-bg": "tooltip background"
   },
-  "slots": ["desktop note text", "tray icons and tooltips", "12 or 24 hour clock (data-ik-24h)", "seconds (data-ik-seconds)"],
+  "slots": [
+    "desktop note text",
+    "tray icons and tooltips",
+    "12 or 24 hour clock (data-ik-24h)",
+    "seconds (data-ik-seconds)"
+  ],
   "js": true,
   "motion": "none",
   "a11y": "Tray icons are real buttons with labels, popups open from buttons and close with Escape, the clock label updates; tooltip fade is removed for reduced motion.",

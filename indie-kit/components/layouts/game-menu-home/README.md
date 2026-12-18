@@ -7,6 +7,10 @@ A whole-page shell that treats the homepage as a game's start menu. The menu on 
 ## Seen on
 Common indie-web pattern; no single source.
 
+Our survey of popular Neocities sites saw versions of it on:
+
+- [daliwali.neocities.org](https://daliwali.neocities.org/) - Games section with two entries each showing a preview image, logo and a small notes link.
+
 ## Anatomy
 - `.ik-game-menu-home` - root and page shell, holds the tokens
 - `__header`, `__title`, `__kicker`, `__tag` - logo block

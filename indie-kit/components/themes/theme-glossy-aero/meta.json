@@ -4,18 +4,8 @@
   "category": "themes",
   "pattern": "theme-glossy-aero",
   "summary": "A glass-panel homepage skin under a bright blue sky, with gloss highlights, glowing sun and drifting bubbles.",
-  "tags": [
-    "theme",
-    "glossy",
-    "aero",
-    "glass",
-    "sky",
-    "bubbles"
-  ],
-  "aesthetics": [
-    "glossy",
-    "2000s"
-  ],
+  "tags": ["theme", "glossy", "aero", "glass", "sky", "bubbles"],
+  "aesthetics": ["glossy", "2000s"],
   "provenance": "common-pattern",
   "sources": [],
   "tokens": {
@@ -42,5 +32,6 @@
   ],
   "js": false,
   "motion": "css",
-  "a11y": "Dark navy text on near-white glass, large focus rings on glass buttons, decorative bubbles are hidden from assistive tech and stop under reduced motion."
+  "a11y": "Dark navy text on near-white glass, large focus rings on glass buttons, decorative bubbles are hidden from assistive tech and stop under reduced motion.",
+  "seen_on": []
 }

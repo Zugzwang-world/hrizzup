@@ -4,19 +4,8 @@
   "category": "motion",
   "pattern": "slide-in-directions",
   "summary": "Four slide-in entrances, from the left, right, top or bottom, sharing one set of tokens.",
-  "tags": [
-    "entrance",
-    "slide",
-    "directions",
-    "left",
-    "right",
-    "edge"
-  ],
-  "aesthetics": [
-    "web1",
-    "minimal",
-    "90s"
-  ],
+  "tags": ["entrance", "slide", "directions", "left", "right", "edge"],
+  "aesthetics": ["web1", "minimal", "90s"],
   "provenance": "common-pattern",
   "sources": [],
   "tokens": {
@@ -26,11 +15,7 @@
     "--ik-distance": "start offset",
     "--ik-step": "delay added per --ik-i"
   },
-  "slots": [
-    "the animated element (any element)",
-    "--ik-i stagger index (optional)",
-    "demo replay button"
-  ],
+  "slots": ["the animated element (any element)", "--ik-i stagger index (optional)", "demo replay button"],
   "js": true,
   "motion": "css",
   "a11y": "Pure CSS motion on any element; the demo script only replays it. With reduced motion the effect becomes a short fade (exits fade out) with no movement.",

@@ -22,5 +22,16 @@
   "js": false,
   "motion": "none",
   "a11y": "Patterns are purely decorative pseudo-elements with no interaction; the label is dark text on cream so text stays readable over any tile.",
-  "seen_on": []
+  "seen_on": [
+    {
+      "site": "ita.toys",
+      "url": "https://ita.toys/",
+      "note": "Gingham-patterned top border image above the header."
+    },
+    {
+      "site": "tabf5.com",
+      "url": "https://tabf5.com/museum",
+      "note": "Tiled texture on the page border around the content."
+    }
+  ]
 }

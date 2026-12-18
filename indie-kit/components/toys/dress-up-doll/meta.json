@@ -25,5 +25,11 @@
   "js": true,
   "motion": "none",
   "a11y": "The doll is an image with a label; all controls are buttons with aria-pressed and labelled swatches; nothing animates.",
-  "seen_on": []
+  "seen_on": [
+    {
+      "site": "nukochannel.neocities.org",
+      "url": "https://nukochannel.neocities.org/",
+      "note": "Dress-Up page linked in nav."
+    }
+  ]
 }

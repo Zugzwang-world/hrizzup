@@ -7,6 +7,10 @@ A string of fairy lights draped across the top of a page. Each bulb has its own 
 ## Seen on
 Common indie-web pattern; no single source.
 
+Our survey of popular Neocities sites saw versions of it on:
+
+- [divergentrays.com](https://divergentrays.com/) - Lights wrapped around palm trunk and fronds.
+
 ## Anatomy
 - `.ik-fairy-lights-string` - root, tokens and `data-ik-mode`
 - `__svg` - the drawing (decorative); `__wire` is the cable

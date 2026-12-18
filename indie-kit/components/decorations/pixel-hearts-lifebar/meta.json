@@ -22,7 +22,13 @@
     "--ik-font": "font stack",
     "--ik-beat-time": "heartbeat period at low health"
   },
-  "slots": ["game name", "title", "status messages", "max hearts (data-ik-max)", "start value in half hearts (data-ik-value)"],
+  "slots": [
+    "game name",
+    "title",
+    "status messages",
+    "max hearts (data-ik-max)",
+    "start value in half hearts (data-ik-value)"
+  ],
   "js": true,
   "motion": "css",
   "a11y": "The bar is an image with a spoken summary such as '3 and a half hearts out of 5'; hearts and buttons are real buttons; status changes are announced; reduced motion removes bump and beat.",

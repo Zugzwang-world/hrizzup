@@ -18,7 +18,12 @@
     "--ik-stamp": "red stamp colour",
     "--ik-time": "bar slide time"
   },
-  "slots": ["redacted phrases", "clearance level of each (data-ik-level)", "report text", "starting clearance (data-ik-clearance)"],
+  "slots": [
+    "redacted phrases",
+    "clearance level of each (data-ik-level)",
+    "report text",
+    "starting clearance (data-ik-clearance)"
+  ],
   "js": true,
   "motion": "css",
   "a11y": "Bars are buttons with aria-expanded; hidden text is aria-hidden and named 'Redacted'; dial uses aria-pressed; reduced motion removes the slide.",

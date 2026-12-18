@@ -7,6 +7,10 @@ A small cafe's menu board that doubles as a price list and a tiny site map: the 
 ## Seen on
 Common indie-web pattern; no single source.
 
+Our survey of popular Neocities sites saw versions of it on:
+
+- [nyaa.neocities.org](https://nyaa.neocities.org/cafe) - Cafe page of repeated entry blocks: icon header, bulleted item list with icon bullets, full-width illustration, small clover note.
+
 ## Anatomy
 - `.ik-menu-board` - root, tokens and `data-ik-currency`
 - `__head`, `__title`, `__tag` - cafe name and tagline

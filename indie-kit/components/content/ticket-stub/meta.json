@@ -18,7 +18,14 @@
     "--ik-notch": "radius of the perforation notches",
     "--ik-tear-time": "tear animation duration"
   },
-  "slots": ["venue name", "film or event title", "tagline", "date, doors, row, seat, price", "fine print", "ticket number"],
+  "slots": [
+    "venue name",
+    "film or event title",
+    "tagline",
+    "date, doors, row, seat, price",
+    "fine print",
+    "ticket number"
+  ],
   "js": true,
   "motion": "css",
   "a11y": "A button with aria-pressed tears or restores the stub and a polite status line announces it; clicking the stub works too; reduced motion makes it instant.",

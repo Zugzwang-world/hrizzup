@@ -23,5 +23,21 @@
   "js": true,
   "motion": "css",
   "a11y": "Unit buttons use aria-pressed, the counter is a timer role without live announcements, reduced motion removes the tilt and birthday pulse.",
-  "seen_on": []
+  "seen_on": [
+    {
+      "site": "anlucas.neocities.org",
+      "url": "https://anlucas.neocities.org/",
+      "note": "Plaque gif with copyright line and 'est.' date."
+    },
+    {
+      "site": "keymapsgb.neocities.org",
+      "url": "https://keymapsgb.neocities.org/",
+      "note": "History note: 2004 Geocities, 2009 Google Sites, 2021 Neocities, with view count."
+    },
+    {
+      "site": "unicodeangel.neocities.org",
+      "url": "https://unicodeangel.neocities.org/",
+      "note": "Created on and last updated timecode table."
+    }
+  ]
 }

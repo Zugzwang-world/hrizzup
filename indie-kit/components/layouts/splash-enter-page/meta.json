@@ -22,9 +22,47 @@
     "--ik-door": "door colour",
     "--ik-open-time": "door slide time"
   },
-  "slots": ["site title", "tagline", "warning text", "best-viewed-in line", "counter digits", "inside menu links"],
+  "slots": [
+    "site title",
+    "tagline",
+    "warning text",
+    "best-viewed-in line",
+    "counter digits",
+    "inside menu links"
+  ],
   "js": true,
   "motion": "js",
   "a11y": "ENTER is a button; focus moves to the first inside link and back; decorative tape is hidden; the pulse is slower than 3 flashes a second and stops under reduced motion.",
-  "seen_on": []
+  "seen_on": [
+    {
+      "site": "14-4ml.net",
+      "url": "https://14-4ml.net/",
+      "note": "Entrance page with a title image, then a short bulleted list of notices (needs JavaScript, animated GIFs, profanity, very blue colours, no autoplay) under a…"
+    },
+    {
+      "site": "aliceinavocadoland.neocities.org",
+      "url": "https://aliceinavocadoland.neocities.org/",
+      "note": "Entrance with content warnings (flashing images, autoplay music, regional notice) before the visitor chooses a way in."
+    },
+    {
+      "site": "blamensir.neocities.org",
+      "url": "https://blamensir.neocities.org/",
+      "note": "Guide page with viewing instructions, an audio warning and a single entry prompt phrased as approaching the monastery."
+    },
+    {
+      "site": "blinkie-net.neocities.org",
+      "url": "https://blinkie-net.neocities.org/",
+      "note": "Warning about bright colours, flashing, profanity, desktop-best; all-caps prompt to click a character gif to enter."
+    },
+    {
+      "site": "bugkisser.neocities.org",
+      "url": "https://bugkisser.neocities.org/",
+      "note": "Gate page where the way in is a GIF under an 'oops, you died!' line."
+    },
+    {
+      "site": "fish2fish.neocities.org",
+      "url": "https://fish2fish.neocities.org/",
+      "note": "Minimal gate: short line, greeting heading and one clickable fish image that is the only way in."
+    }
+  ]
 }

@@ -24,5 +24,11 @@
   "js": true,
   "motion": "none",
   "a11y": "Toggle buttons expose state, the canvas can be drawn on with Enter and arrow keys with a visible cursor, status is a polite live region.",
-  "seen_on": []
+  "seen_on": [
+    {
+      "site": "howsoonisnow.org",
+      "url": "https://howsoonisnow.org/",
+      "note": "DRAW 4 ME! canvas with undo, fill, eraser, brush size, Submit, Clear, Download."
+    }
+  ]
 }

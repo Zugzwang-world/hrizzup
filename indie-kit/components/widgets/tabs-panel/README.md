@@ -7,6 +7,10 @@ A "System Settings" window for an invented computer, with four tabs (General, Di
 ## Seen on
 Common indie-web pattern; no single source.
 
+Our survey of popular Neocities sites saw versions of it on:
+
+- [frammyjammy.com](https://frammyjammy.com/) - Info box with four tabs (news, videos, profile, contact) that show a loading placeholder before content.
+
 ## Anatomy
 - `.ik-tabs-panel` - root, token holder, `data-ik-start` picks the first tab
 - `__bar`, `__brand` - the title bar

@@ -23,8 +23,16 @@
     "--ik-card-text": "card text colour",
     "--ik-card-accent": "card accent colour"
   },
-  "slots": ["card kicker", "card title", "card text", "card list", "card links", "leaf limit (data-ik-leaves)"],
+  "slots": [
+    "card kicker",
+    "card title",
+    "card text",
+    "card list",
+    "card links",
+    "leaf limit (data-ik-leaves)"
+  ],
   "js": true,
   "motion": "js",
-  "a11y": "Canvas and branches are decorative and hidden from assistive tech; reduced motion shows one still scatter of leaves; the loop pauses when the tab is hidden."
+  "a11y": "Canvas and branches are decorative and hidden from assistive tech; reduced motion shows one still scatter of leaves; the loop pauses when the tab is hidden.",
+  "seen_on": []
 }

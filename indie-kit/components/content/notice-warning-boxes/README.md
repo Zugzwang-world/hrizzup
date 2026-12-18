@@ -7,6 +7,15 @@ A family of callouts for the things you want visitors to see first: general info
 ## Seen on
 Common indie-web pattern; no single source.
 
+Our survey of popular Neocities sites saw versions of it on:
+
+- [eggramen.neocities.org](https://eggramen.neocities.org/) - Beware of lingering construction sign with handwritten marker note.
+- [ne0nbandit.art](https://ne0nbandit.art/) - Warning box with heading and bulleted list of site features: chromatic aberration, autoplay music, decorative gifs, hidden achievements.
+- [aacil.neocities.org](https://aacil.neocities.org/) - Warning pages before sensitive topics.
+- [bisha.neocities.org](https://bisha.neocities.org/) - Tiny note recommending desktop and mobile browsers.
+- [blamensir.neocities.org](https://blamensir.neocities.org/) - Notes on screen size, aligning the window to a dotted border frame, and autoplay sound.
+- [bluemoonfalls.com](https://bluemoonfalls.com/) - Notices: JavaScript-needed note, hard-refresh tip, and a lost-media call for help.
+
 ## Anatomy
 - `.ik-notice-warning-boxes` plus a variant (`--info` is the default look, `--warning`, `--content`, `--stop`)
 - `__icon` - the round glyph

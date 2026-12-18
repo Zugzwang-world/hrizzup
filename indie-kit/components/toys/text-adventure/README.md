@@ -7,6 +7,11 @@ Scenes are plain data. Each scene has text, an optional item to pick up and a li
 ## Seen on
 Common indie-web pattern; no single source.
 
+Our survey of popular Neocities sites saw versions of it on:
+
+- [arkmsworld.neocities.org](https://arkmsworld.neocities.org/front_porch.html) - Page-to-page navigation by direction (path west, trail east, grass south, enter), each leading to a new scene.
+- [eggramen.neocities.org](https://eggramen.neocities.org/) - Second-person narration, In front of you is EGGRAMEN, with verb links Inspect ramen, Go home.
+
 ## Anatomy
 - `.ik-text-adventure` - root and tokens
 - `__bar`: `__dots`, `__title`, `__restart`

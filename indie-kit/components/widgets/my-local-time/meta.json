@@ -26,5 +26,16 @@
   "js": true,
   "motion": "js",
   "a11y": "Uses a time element, polite status greeting, labelled slider, decorative sky hidden from assistive tech; reduced motion removes fades and slows updates.",
-  "seen_on": []
+  "seen_on": [
+    {
+      "site": "frills.dev",
+      "url": "https://frills.dev/",
+      "note": "Local time line in bio."
+    },
+    {
+      "site": "howsoonisnow.org",
+      "url": "https://howsoonisnow.org/",
+      "note": "You stopped by from with time-of-day, weather and moon icons."
+    }
+  ]
 }

@@ -18,7 +18,12 @@
     "--ik-warn": "accent colour",
     "--ik-scan": "scanline colour"
   },
-  "slots": ["text in each __scramble element", "glyph set (data-ik-glyphs)", "speed (data-ik-speed)", "title bar text"],
+  "slots": [
+    "text in each __scramble element",
+    "glyph set (data-ik-glyphs)",
+    "speed (data-ik-speed)",
+    "title bar text"
+  ],
   "js": true,
   "motion": "js",
   "a11y": "Screen readers read a hidden plain-text copy; animated letters are aria-hidden; buttons and slider are native; reduced motion shows the decoded text at once.",

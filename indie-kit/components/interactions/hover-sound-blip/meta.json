@@ -25,5 +25,11 @@
   "js": true,
   "motion": "none",
   "a11y": "Sound is off until a toggle button is pressed; keys are links with visible focus and aria-current; the display is a live region; volume is adjustable.",
-  "seen_on": []
+  "seen_on": [
+    {
+      "site": "bridget.party",
+      "url": "https://bridget.party/roomfall",
+      "note": "Each object has its own sound (door creak, piano, PC startup, drawer, calendar flip, vent) tied to hover or click, over an ambient room tone."
+    }
+  ]
 }

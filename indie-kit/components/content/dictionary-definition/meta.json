@@ -18,7 +18,16 @@
     "--ik-rule": "rule lines",
     "--ik-accent": "pronunciation and link colour"
   },
-  "slots": ["guide words", "headword", "pronunciation", "part of speech", "senses", "examples", "origin or usage note", "footer"],
+  "slots": [
+    "guide words",
+    "headword",
+    "pronunciation",
+    "part of speech",
+    "senses",
+    "examples",
+    "origin or usage note",
+    "footer"
+  ],
   "js": false,
   "motion": "none",
   "a11y": "Ordered lists for senses and native details elements for notes, so keyboard and screen readers work without script.",

@@ -7,6 +7,10 @@ Six hand-built treatments: slanted blue, rainbow climb, gold medal, red wave, gr
 ## Seen on
 Common indie-web pattern; no single source.
 
+Our survey of popular Neocities sites saw versions of it on:
+
+- [artwork.neocities.org](https://artwork.neocities.org/) - Uppercase, letter-spaced title flanked by flower symbols.
+
 ## Anatomy
 - `.ik-wordart-styles` - root, tokens, window chrome
 - `__titlebar`, `__icon`, `__window-title` - the title bar

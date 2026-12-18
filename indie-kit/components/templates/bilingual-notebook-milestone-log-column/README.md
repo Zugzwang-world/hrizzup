@@ -12,7 +12,7 @@ A long, information-dense fan-guide page: today's word, an update log, a view-mi
 2. `__word` - daily one-word message from an editable list (daily-message-textfile)
 3. `__updates` - dated update list (changelog-update-log)
 4. `__milestones` - counter, milestone dates, ranking table (view-milestone-log)
-5. `__quiz` - two-question personality quiz (quiz-personality)
+5. `__quiz` - two-question personality quiz (quiz-personality): the two questions sit side by side on wide screens, and the result line shows a short bilingual hint until you answer (reset brings the hint back)
 6. `__menu` - link list as a restaurant menu (link-directory-categorized)
 7. `__ring` - previous, random, next (webring-nav-bar)
 8. `__contact` - two-column table (contact-links-card)

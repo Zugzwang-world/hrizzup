@@ -7,6 +7,11 @@ Snapshots of different heights packed into columns like prints on a corkboard, e
 ## Seen on
 Common indie-web pattern; no single source.
 
+Our survey of popular Neocities sites saw versions of it on:
+
+- [substack.net](https://substack.net/) - Dense wrapping grid of ~80 uncaptioned thumbnails, each linking to a separate work or project folder.
+- [zhongvie.neocities.org](https://zhongvie.neocities.org/) - Masonry grid with lightbox shown as a test section.
+
 ## Anatomy
 - `.ik-masonry-gallery` - root, tokens
 - `__head`, `__title`, `__filters` with `__chip` buttons (`data-ik-filter`)

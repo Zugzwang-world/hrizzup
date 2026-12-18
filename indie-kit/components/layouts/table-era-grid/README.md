@@ -7,6 +7,13 @@ Before CSS layout, whole pages were nested HTML tables with `cellspacing`, bevel
 ## Seen on
 Common indie-web pattern; no single source.
 
+Our survey of popular Neocities sites saw versions of it on:
+
+- [anlucas.neocities.org](https://anlucas.neocities.org/) - Welcome blurb in a single-cell table with fireplace gif.
+- [bmh.neocities.org](https://bmh.neocities.org/) - Centred table page with seasonal header image linking home and a left column of image buttons with spacer GIFs.
+- [combatbaby.neocities.org](https://combatbaby.neocities.org/) - Centred table layout with partner sites in a small table.
+- [nuthead.neocities.org](https://nuthead.neocities.org/) - Page built as a one-cell table centring everything.
+
 ## Anatomy
 - `.ik-table-era-grid` - root and token holder
 - `__grid` - the grey outer "table"

@@ -7,6 +7,13 @@ The adoptables page: a shelf of little creatures drawn by the site owner, each w
 ## Seen on
 Common indie-web pattern; no single source.
 
+Our survey of popular Neocities sites saw versions of it on:
+
+- [blinkie-net.neocities.org](https://blinkie-net.neocities.org/) - Animated censor-bar badge linking to an adoption page.
+- [dreamy.neocities.org](https://dreamy.neocities.org/) - Adopts section in the art nav.
+- [sakuraducky.neocities.org](https://sakuraducky.neocities.org/) - Adoptables as a top-level section.
+- [thegardenofmadeline.neocities.org](https://thegardenofmadeline.neocities.org/) - Adopts section of clown images.
+
 ## Anatomy
 - `.ik-adoptables-grid` - root and tokens
 - `__head`, `__title`, `__sub`

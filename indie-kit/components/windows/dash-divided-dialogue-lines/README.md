@@ -28,7 +28,7 @@ A chat with a lighthouse keeper in the style of an old role-playing game: pixel 
 Slots: the `NODES` array at the top of `script.js` (each node has `who`, `text`, optional `you`, `choices: [[label, nodeIndex]]` and `go`).
 
 ## Behaviour
-Lines type out letter by letter; pressing next while typing finishes the line, pressing it again moves on. Choices jump to a branch which rejoins the main story. At the end "talk again" restarts. Nothing is stored. With reduced motion, lines appear whole.
+The scene opens mid-conversation: the first two lines are already shown whole, so the panel is never empty at rest. After that, lines type out letter by letter; pressing next while typing finishes the line, pressing it again moves on. Choices jump to a branch which rejoins the main story. At the end "talk again" restarts. Nothing is stored. With reduced motion, lines appear whole.
 
 ## Accessibility
 The log is a polite live region you can focus and scroll with the keyboard. Focus stays on the next or choice button. Cream text on navy passes 4.5:1. Dim old lines remain above 4.5:1.

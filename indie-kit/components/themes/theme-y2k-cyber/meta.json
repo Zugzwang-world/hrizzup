@@ -4,19 +4,8 @@
   "category": "themes",
   "pattern": "theme-y2k-cyber",
   "summary": "A brushed-silver and acid-lime homepage skin with floating bubbles, pill buttons and an LCD counter.",
-  "tags": [
-    "theme",
-    "y2k",
-    "silver",
-    "lime",
-    "bubbles",
-    "techno"
-  ],
-  "aesthetics": [
-    "y2k",
-    "cyber",
-    "glossy"
-  ],
+  "tags": ["theme", "y2k", "silver", "lime", "bubbles", "techno"],
+  "aesthetics": ["y2k", "cyber", "glossy"],
   "provenance": "common-pattern",
   "sources": [],
   "tokens": {
@@ -45,5 +34,6 @@
   ],
   "js": false,
   "motion": "css",
-  "a11y": "Links have visible focus rings, the current page is marked, decorative bubbles are hidden from assistive tech and stop floating under reduced motion."
+  "a11y": "Links have visible focus rings, the current page is marked, decorative bubbles are hidden from assistive tech and stop floating under reduced motion.",
+  "seen_on": []
 }

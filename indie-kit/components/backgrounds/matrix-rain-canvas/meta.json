@@ -23,5 +23,11 @@
   "js": true,
   "motion": "js",
   "a11y": "The canvas is aria-hidden and the card sits on a near-opaque dark panel; the loop pauses in hidden tabs and with reduced motion the rain is drawn once and stays still.",
-  "seen_on": []
+  "seen_on": [
+    {
+      "site": "neonaut.neocities.org",
+      "url": "https://neonaut.neocities.org/",
+      "note": "Matrix-style background credited in footer."
+    }
+  ]
 }

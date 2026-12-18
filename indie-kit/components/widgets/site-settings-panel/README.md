@@ -7,6 +7,15 @@ A "settings.exe" card in neon arcade colours. Switches change data attributes on
 ## Seen on
 Common indie-web pattern; no single source.
 
+Our survey of popular Neocities sites saw versions of it on:
+
+- [frammyjammy.com](https://frammyjammy.com/settings) - Dedicated page of three toggle buttons: pause all flashing animation, switch CRT scanline/shadow effects, and hide sidebar screens and rainbow text, each with…
+- [melonking.net](https://melonking.net/melon.html) - Traffic-light icon toggles colour, a radio icon toggles sound, a monitor icon switches to a Classic version.
+- [neocities.corru.observer](https://neocities.corru.observer/) - Visual preferences as two-option toggles: quality, interface size, palette, backdrop intensity, widescreen, plus control preferences.
+- [petrapixel.neocities.org](https://petrapixel.neocities.org/) - Four small GIF toggles at the top for dark mode, font, reduced motion and sounds, plus skip-to-content link.
+- [ransei.neocities.org](https://ransei.neocities.org/) - A note explains how to disable animations and GIFs before entering.
+- [skep.place](https://skep.place/) - Footer toggles for light/dark, a 'Radioactive' mode and OpenDyslexic font.
+
 ## Anatomy
 - `.ik-site-settings-panel` - root; `data-ik-motion`, `data-ik-sound`, `data-ik-cursor` hold the live state (`on` or `off`)
 - `__head`, `__title`, `__sub` - heading

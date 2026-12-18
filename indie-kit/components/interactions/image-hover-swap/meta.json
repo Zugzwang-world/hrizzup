@@ -20,5 +20,12 @@
   "slots": ["picture A and B (SVG or img)", "captions A and B", "button aria-label"],
   "js": true,
   "motion": "css",
-  "a11y": "Each photo is a button with an aria-label naming both states; focus-visible swaps like hover; tap toggles aria-pressed on touch; pictures are aria-hidden; reduced motion makes the swap instant."
+  "a11y": "Each photo is a button with an aria-label naming both states; focus-visible swaps like hover; tap toggles aria-pressed on touch; pictures are aria-hidden; reduced motion makes the swap instant.",
+  "seen_on": [
+    {
+      "site": "bridget.party",
+      "url": "https://bridget.party/roomfall",
+      "note": "Hover GIFs laid over the base picture, with a blocker layer to stop stray pointer events."
+    }
+  ]
 }

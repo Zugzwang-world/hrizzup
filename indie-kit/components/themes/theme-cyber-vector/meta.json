@@ -4,19 +4,8 @@
   "category": "themes",
   "pattern": "theme-cyber-vector",
   "summary": "A y2k cyber skin: black screen, chrome-gradient lettering, inline-SVG metal hearts and spikes, chamfered panels and hot-red accents.",
-  "tags": [
-    "theme",
-    "cyber",
-    "chrome",
-    "vector",
-    "hearts",
-    "y2k"
-  ],
-  "aesthetics": [
-    "cyber",
-    "y2k",
-    "gothic"
-  ],
+  "tags": ["theme", "cyber", "chrome", "vector", "hearts", "y2k"],
+  "aesthetics": ["cyber", "y2k", "gothic"],
   "provenance": "common-pattern",
   "sources": [],
   "tokens": {
@@ -47,5 +36,6 @@
   ],
   "js": false,
   "motion": "none",
-  "a11y": "Plain headings, lists and links in reading order; the current page is marked with aria-current; text meets 4.5:1 contrast and any motion is switched off for reduced-motion users."
+  "a11y": "Plain headings, lists and links in reading order; the current page is marked with aria-current; text meets 4.5:1 contrast and any motion is switched off for reduced-motion users.",
+  "seen_on": []
 }

@@ -25,5 +25,11 @@
   "js": true,
   "motion": "none",
   "a11y": "Buddies are buttons, the transcript is a polite log region, the message field has a hidden label, Enter sends and Shift+Enter makes a new line.",
-  "seen_on": []
+  "seen_on": [
+    {
+      "site": "combatbaby.neocities.org",
+      "url": "https://combatbaby.neocities.org/",
+      "note": "Decorative AIM-style chat widget image at the footer."
+    }
+  ]
 }

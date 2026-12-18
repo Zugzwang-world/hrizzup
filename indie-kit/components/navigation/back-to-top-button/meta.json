@@ -21,9 +21,20 @@
     "--ik-height": "scroll box height",
     "--ik-launch-time": "launch animation length"
   },
-  "slots": ["button label", "page content", "scroll threshold (data-ik-threshold)", "starting scroll offset (data-ik-start)"],
+  "slots": [
+    "button label",
+    "page content",
+    "scroll threshold (data-ik-threshold)",
+    "starting scroll offset (data-ik-start)"
+  ],
   "js": true,
   "motion": "css",
   "a11y": "Real labelled button, not focusable while hidden, focusable scroll region; reduced motion uses instant scroll and no animation.",
-  "seen_on": []
+  "seen_on": [
+    {
+      "site": "silvallyplushie.neocities.org",
+      "url": "https://silvallyplushie.neocities.org/",
+      "note": "'Back to top' anchor at the bottom."
+    }
+  ]
 }

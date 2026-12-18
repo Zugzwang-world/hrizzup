@@ -30,9 +30,29 @@
       "note": "Several self-built players and a mini widget plus a cooking playlist."
     },
     {
+      "site": "abnormalsweater.neocities.org",
+      "url": "https://abnormalsweater.neocities.org/",
+      "note": "Music block as a bold-labelled text list of albums and tracks linking to a separate Webamp page."
+    },
+    {
+      "site": "lilithpup.dev",
+      "url": "https://lilithpup.dev/",
+      "note": "Boxed music player pointing at a playlist."
+    },
+    {
+      "site": "nenrikido.neocities.org",
+      "url": "https://nenrikido.neocities.org/",
+      "note": "Music player with play control and PLAYLIST."
+    },
+    {
       "site": "nomnomnami.com",
       "url": "https://nomnomnami.com/",
       "note": "Soundtrack player with dated entries."
+    },
+    {
+      "site": "philia995.neocities.org",
+      "url": "https://philia995.neocities.org/",
+      "note": "Audio widget showing loading and 00:00, plus a text playlist of artist and track."
     }
   ]
 }

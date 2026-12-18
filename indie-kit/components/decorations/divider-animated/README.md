@@ -7,6 +7,15 @@ The animated line that sat between sections on 90s pages, rebuilt in pure CSS. E
 ## Seen on
 Common indie-web pattern; no single source.
 
+Our survey of popular Neocities sites saw versions of it on:
+
+- [pixelsafari.neocities.org](https://pixelsafari.neocities.org/) - Animated vine GIFs between sections.
+- [artwork.neocities.org](https://artwork.neocities.org/) - Christmas lights, glitter and rainbow strawberry gif dividers.
+- [corruptedunicorn.neocities.org](https://corruptedunicorn.neocities.org/) - Animated GIF dividers framing intro and close.
+- [feelingmachine.moe](https://feelingmachine.moe/) - Trans-coloured divider gif and png.
+- [gify.pet](https://gify.pet/) - Animated frog bar gifs as section separators.
+- [keysklubhouse.com](https://keysklubhouse.com/index2.html) - Rainbow-heart GIF dividers between nav blocks.
+
 ## Anatomy
 - `.ik-divider-animated` - the `<hr>` (rainbow by default); holds the tokens
 - `--barber` - diagonal stripes sliding sideways

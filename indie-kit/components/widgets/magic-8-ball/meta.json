@@ -25,5 +25,11 @@
   "js": true,
   "motion": "css",
   "a11y": "The ball is a real button, the form submits with Enter, the answer is announced through a status region; reduced motion skips the shake.",
-  "seen_on": []
+  "seen_on": [
+    {
+      "site": "devhank.neocities.org",
+      "url": "https://devhank.neocities.org/",
+      "note": "Embedded magic 8 ball widget."
+    }
+  ]
 }

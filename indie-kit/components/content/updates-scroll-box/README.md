@@ -7,6 +7,11 @@ The little "latest news" window found in the sidebar of old homepages, where the
 ## Seen on
 Common indie-web pattern; no single source.
 
+Our survey of popular Neocities sites saw versions of it on:
+
+- [spotofmummery.com](https://spotofmummery.com/) - Newest Adventures and Updates & Chat! sections.
+- [sygnus.org](https://sygnus.org/) - Site Updates section.
+
 ## Anatomy
 - `.ik-updates-scroll-box` - root; `data-ik-speed` is the seconds per loop
 - `__head` - `h2` title and the `__toggle` pause button

@@ -21,8 +21,14 @@
     "--ik-key-ink": "hardware button label",
     "--ik-accent": "active app button"
   },
-  "slots": ["month, year, today (data attributes)", "events table in the script", "contacts", "starting to-dos and memo"],
+  "slots": [
+    "month, year, today (data attributes)",
+    "events table in the script",
+    "contacts",
+    "starting to-dos and memo"
+  ],
   "js": true,
   "motion": "none",
-  "a11y": "All controls are real labelled buttons, checkboxes or inputs with focus rings; selected app uses aria-pressed; event and card lines are live regions; no animation."
+  "a11y": "All controls are real labelled buttons, checkboxes or inputs with focus rings; selected app uses aria-pressed; event and card lines are live regions; no animation.",
+  "seen_on": []
 }

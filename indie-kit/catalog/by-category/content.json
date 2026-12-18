@@ -1,12 +1,12 @@
 {
   "category": "content",
-  "generated": "2026-12-18T14:25:14.961Z",
-  "observed_patterns": 49,
+  "generated": "2026-12-18T15:02:18.537Z",
+  "observed_patterns": 55,
   "patterns": [
     {
       "pattern": "changelog-update-log",
       "hint": "site update log",
-      "count": 48,
+      "count": 57,
       "observations": [
         {
           "site": "cloverbell.neocities.org",
@@ -45,9 +45,33 @@
           "standout": true
         },
         {
+          "site": "3599.neocities.org",
+          "where": "https://3599.neocities.org/",
+          "desc": "Update history loaded from a text file.",
+          "standout": false
+        },
+        {
           "site": "altalenae.neocities.org",
           "where": "https://altalenae.neocities.org/",
           "desc": "Updates listed as short DD.MM dated links grouped under a bold year, with small prev/next pager arrows.",
+          "standout": false
+        },
+        {
+          "site": "angelogistics.neocities.org",
+          "where": "https://angelogistics.neocities.org/",
+          "desc": "Dated updates list, newest first.",
+          "standout": false
+        },
+        {
+          "site": "artivadar.neocities.org",
+          "where": "https://artivadar.neocities.org/",
+          "desc": "Long dated update log with inline links.",
+          "standout": false
+        },
+        {
+          "site": "blackmagegaming.com",
+          "where": "https://blackmagegaming.com/",
+          "desc": "Dated new-update section.",
           "standout": false
         },
         {
@@ -66,6 +90,12 @@
           "site": "caramelfevers.neocities.org",
           "where": "https://caramelfevers.neocities.org/home",
           "desc": "Dated, reverse-chronological announcements list with inline links.",
+          "standout": false
+        },
+        {
+          "site": "cco0orn.neocities.org",
+          "where": "https://cco0orn.neocities.org/",
+          "desc": "Reverse-chronological dated log.",
           "standout": false
         },
         {
@@ -135,6 +165,12 @@
           "standout": false
         },
         {
+          "site": "isntreal.neocities.org",
+          "where": "https://isntreal.neocities.org/",
+          "desc": "Dated log mentioning layout changes.",
+          "standout": false
+        },
+        {
           "site": "itinerae.shop",
           "where": "https://itinerae.shop/",
           "desc": "Dated entries with pink cat icons.",
@@ -189,6 +225,12 @@
           "standout": false
         },
         {
+          "site": "lupinus.neocities.org",
+          "where": "https://lupinus.neocities.org/",
+          "desc": "Update log and to-do list.",
+          "standout": false
+        },
+        {
           "site": "lydels.neocities.org",
           "where": "https://lydels.neocities.org/",
           "desc": "Update banner with date and link to the games page.",
@@ -234,6 +276,12 @@
           "site": "petrapixel.neocities.org",
           "where": "https://petrapixel.neocities.org/",
           "desc": "Dated changelog above the blinkie area.",
+          "standout": false
+        },
+        {
+          "site": "philia995.neocities.org",
+          "where": "https://philia995.neocities.org/",
+          "desc": "Dated updates log with links to each entry.",
           "standout": false
         },
         {
@@ -291,6 +339,12 @@
           "standout": false
         },
         {
+          "site": "tophatcats.neocities.org",
+          "where": "https://tophatcats.neocities.org/",
+          "desc": "Updates section on home page.",
+          "standout": false
+        },
+        {
           "site": "waw-software.neocities.org",
           "where": "https://waw-software.neocities.org/",
           "desc": "Empty NEWS label.",
@@ -301,7 +355,7 @@
     {
       "pattern": "notice-warning-boxes",
       "hint": "info, warning and content-note boxes",
-      "count": 36,
+      "count": 42,
       "observations": [
         {
           "site": "eggramen.neocities.org",
@@ -343,6 +397,18 @@
           "site": "bridget.party",
           "where": "https://bridget.party/",
           "desc": "Cheeky 'be warned, this site may contain' list (sounds, hover sounds, large images, unoptimized code, green goop) plus a desktop-only recommendation note.",
+          "standout": false
+        },
+        {
+          "site": "bugkisser.neocities.org",
+          "where": "https://bugkisser.neocities.org/",
+          "desc": "Bold content warning naming which pages to avoid, plus build notice (1920x1080, Chrome, autoplay).",
+          "standout": false
+        },
+        {
+          "site": "cloudcover.neocities.org",
+          "where": "https://cloudcover.neocities.org/",
+          "desc": "Warnings section about autoplaying GIFs, bright colours and epilepsy, with a small GIF beside it.",
           "standout": false
         },
         {
@@ -466,6 +532,12 @@
           "standout": false
         },
         {
+          "site": "qtbeans.neocities.org",
+          "where": "https://qtbeans.neocities.org/",
+          "desc": "Notice for 1920x1080 design, no hotlinking and adult content warning.",
+          "standout": false
+        },
+        {
           "site": "ranfren.neocities.org",
           "where": "https://ranfren.neocities.org/",
           "desc": "Three stacked bold warnings about autoplay music and content, shown before any content.",
@@ -475,6 +547,12 @@
           "site": "sakuraducky.neocities.org",
           "where": "https://sakuraducky.neocities.org/",
           "desc": "Casual notice about an upcoming makeover and to-do about desktop fixes.",
+          "standout": false
+        },
+        {
+          "site": "saskaw.neocities.org",
+          "where": "https://saskaw.neocities.org/",
+          "desc": "Disclaimer block warning of non-mobile-friendly layout, autoplaying music and flashing lights.",
           "standout": false
         },
         {
@@ -508,6 +586,12 @@
           "standout": false
         },
         {
+          "site": "vulpecula.neocities.org",
+          "where": "https://vulpecula.neocities.org/",
+          "desc": "Desktop 1920x1080 recommendation plus content notice.",
+          "standout": false
+        },
+        {
           "site": "webforests.neocities.org",
           "where": "https://webforests.neocities.org/",
           "desc": "Bold notices on screen size, gifs and mature content.",
@@ -518,13 +602,19 @@
           "where": "https://win99.dev/",
           "desc": "Fallback message when JavaScript is disabled.",
           "standout": false
+        },
+        {
+          "site": "wrender.neocities.org",
+          "where": "https://wrender.neocities.org/",
+          "desc": "Warning for gifs, bright colours, swearing and mobile.",
+          "standout": false
         }
       ]
     },
     {
       "pattern": "link-directory-categorized",
       "hint": "categorised link list",
-      "count": 17,
+      "count": 19,
       "observations": [
         {
           "site": "axayacatl.neocities.org",
@@ -543,6 +633,12 @@
           "where": "https://webforests.neocities.org/home",
           "desc": "Sections INFO, ART, HOBBIES, FOR YOU and MY OTHER SITES, each a list with small indent-icon bullets and thumbnails.",
           "standout": true
+        },
+        {
+          "site": "3599.neocities.org",
+          "where": "https://3599.neocities.org/",
+          "desc": "Link collection section and menu list titled like a restaurant menu.",
+          "standout": false
         },
         {
           "site": "abnormalsweater.neocities.org",
@@ -572,6 +668,12 @@
           "site": "caduceusthedealer.neocities.org",
           "where": "https://caduceusthedealer.neocities.org/",
           "desc": "Each CYOA name linked with a one-line description.",
+          "standout": false
+        },
+        {
+          "site": "chicagosoftcore.net",
+          "where": "https://chicagosoftcore.net/",
+          "desc": "Ten nav links each with >> prefix and short description (blog, gallery, shrines, graveyard, etc.).",
           "standout": false
         },
         {
@@ -633,12 +735,18 @@
     {
       "pattern": "blog-post-list",
       "hint": "post list with tags",
-      "count": 13,
+      "count": 15,
       "observations": [
         {
           "site": "aywren.com",
           "where": "https://aywren.com/",
           "desc": "Vertical list of dated posts, each with title and short excerpt.",
+          "standout": false
+        },
+        {
+          "site": "bungles.net",
+          "where": "https://bungles.net/",
+          "desc": "Recent list of eight dated posts.",
           "standout": false
         },
         {
@@ -708,6 +816,12 @@
           "standout": false
         },
         {
+          "site": "tophatcats.neocities.org",
+          "where": "https://tophatcats.neocities.org/",
+          "desc": "Latest blog entry teaser.",
+          "standout": false
+        },
+        {
           "site": "wayrift.com",
           "where": "https://wayrift.com/",
           "desc": "Four dated entries in month-day-year style.",
@@ -718,7 +832,7 @@
     {
       "pattern": "about-me-card",
       "hint": "about card",
-      "count": 9,
+      "count": 12,
       "observations": [
         {
           "site": "emreed.net",
@@ -733,15 +847,33 @@
           "standout": false
         },
         {
+          "site": "koy.fish",
+          "where": "https://koy.fish/",
+          "desc": "Short bio of the illustrator.",
+          "standout": false
+        },
+        {
           "site": "linwood.neocities.org",
           "where": "https://linwood.neocities.org/",
           "desc": "Welcome heading with 'what's going on here?' subheading and intro paragraph.",
           "standout": false
         },
         {
+          "site": "meyyebs.neocities.org",
+          "where": "https://meyyebs.neocities.org/",
+          "desc": "Short intro stating the mood goal and promising silly fonts and pixels later, ending with a two-word tagline separated by slashes.",
+          "standout": false
+        },
+        {
           "site": "plasticdino.net",
           "where": "https://plasticdino.net/",
           "desc": "Profile with small icon-labelled fields (name, age, pronouns, favourite music) then a bio paragraph.",
+          "standout": false
+        },
+        {
+          "site": "prophetesque.gay",
+          "where": "https://prophetesque.gay/",
+          "desc": "Greeting heading followed by intro about wanting a site off the mainstream web and topics covered.",
           "standout": false
         },
         {
@@ -779,7 +911,7 @@
     {
       "pattern": "credits-list",
       "hint": "credits and thanks",
-      "count": 6,
+      "count": 8,
       "observations": [
         {
           "site": "aacil.neocities.org",
@@ -800,6 +932,12 @@
           "standout": false
         },
         {
+          "site": "cco0orn.neocities.org",
+          "where": "https://cco0orn.neocities.org/",
+          "desc": "Credits for the floating image, flakes and cursor.",
+          "standout": false
+        },
+        {
           "site": "clubnintendoarchives.neocities.org",
           "where": "https://clubnintendoarchives.neocities.org/",
           "desc": "Footer credits for creator and graphics, art portfolio link and fansite disclaimer.",
@@ -815,6 +953,12 @@
           "site": "fig-leaf.neocities.org",
           "where": "https://fig-leaf.neocities.org/",
           "desc": "Footer line crediting the layout's designer with a link.",
+          "standout": false
+        },
+        {
+          "site": "koy.fish",
+          "where": "https://koy.fish/",
+          "desc": "Project entries and art credit line.",
           "standout": false
         }
       ]
@@ -857,6 +1001,43 @@
       ]
     },
     {
+      "pattern": "now-page-block",
+      "hint": "what I am doing now",
+      "count": 5,
+      "observations": [
+        {
+          "site": "frills.dev",
+          "where": "https://frills.dev/",
+          "desc": "Latest status note about site rebuild with link to past statuses.",
+          "standout": false
+        },
+        {
+          "site": "joroki.neocities.org",
+          "where": "https://joroki.neocities.org/",
+          "desc": "Long bulleted topic list as an index.",
+          "standout": false
+        },
+        {
+          "site": "linwood.neocities.org",
+          "where": "https://linwood.neocities.org/",
+          "desc": "'current status:' label slot.",
+          "standout": false
+        },
+        {
+          "site": "solflo.neocities.org",
+          "where": "https://solflo.neocities.org/",
+          "desc": "Links to a now page and a haunts page.",
+          "standout": false
+        },
+        {
+          "site": "unexplainedsightingsofcowboys.neocities.org",
+          "where": "https://unexplainedsightingsofcowboys.neocities.org/",
+          "desc": "Games I'm playing, split into multiplayer and singleplayer subheadings.",
+          "standout": false
+        }
+      ]
+    },
+    {
       "pattern": "collection-shelf",
       "hint": "collection showcase shelf",
       "count": 4,
@@ -883,37 +1064,6 @@
           "site": "soapbubbleseal.net",
           "where": "https://soapbubbleseal.net/",
           "desc": "Topic pages for wardrobe, coordinates, spotlights, stationery, a database and a minidisc gallery.",
-          "standout": false
-        }
-      ]
-    },
-    {
-      "pattern": "now-page-block",
-      "hint": "what I am doing now",
-      "count": 4,
-      "observations": [
-        {
-          "site": "frills.dev",
-          "where": "https://frills.dev/",
-          "desc": "Latest status note about site rebuild with link to past statuses.",
-          "standout": false
-        },
-        {
-          "site": "joroki.neocities.org",
-          "where": "https://joroki.neocities.org/",
-          "desc": "Long bulleted topic list as an index.",
-          "standout": false
-        },
-        {
-          "site": "linwood.neocities.org",
-          "where": "https://linwood.neocities.org/",
-          "desc": "'current status:' label slot.",
-          "standout": false
-        },
-        {
-          "site": "unexplainedsightingsofcowboys.neocities.org",
-          "where": "https://unexplainedsightingsofcowboys.neocities.org/",
-          "desc": "Games I'm playing, split into multiplayer and singleplayer subheadings.",
           "standout": false
         }
       ]
@@ -970,6 +1120,25 @@
           "site": "eldritchdata.neocities.org",
           "where": "https://eldritchdata.neocities.org/",
           "desc": "Pipe-delimited tables listing titles with published and updated dates, grouped by topic headings.",
+          "standout": false
+        }
+      ]
+    },
+    {
+      "pattern": "before-you-follow-block",
+      "hint": "interests and boundaries block",
+      "count": 2,
+      "observations": [
+        {
+          "site": "exo.pet",
+          "where": "https://exo.pet/",
+          "desc": "Section headed 'before you follow'.",
+          "standout": false
+        },
+        {
+          "site": "lupinus.neocities.org",
+          "where": "https://lupinus.neocities.org/",
+          "desc": "Site manifesto section titled why it's political.",
           "standout": false
         }
       ]
@@ -1070,19 +1239,6 @@
       ]
     },
     {
-      "pattern": "before-you-follow-block",
-      "hint": "interests and boundaries block",
-      "count": 1,
-      "observations": [
-        {
-          "site": "exo.pet",
-          "where": "https://exo.pet/",
-          "desc": "Section headed 'before you follow'.",
-          "standout": false
-        }
-      ]
-    },
-    {
       "pattern": "bestiary-entry",
       "hint": "creature field-guide entry",
       "count": 1,
@@ -1135,6 +1291,19 @@
       ]
     },
     {
+      "pattern": "likes-dislikes-columns",
+      "hint": "likes and dislikes",
+      "count": 1,
+      "observations": [
+        {
+          "site": "angelogistics.neocities.org",
+          "where": "https://angelogistics.neocities.org/",
+          "desc": "Five sparkle-bulleted self-description lines.",
+          "standout": false
+        }
+      ]
+    },
+    {
       "pattern": "menu-board",
       "hint": "cafe menu as a site map or price list",
       "count": 1,
@@ -1170,6 +1339,32 @@
           "where": "https://numbersstory.com/",
           "desc": "Featured box with weekly date range, character icon and caption.",
           "standout": true
+        }
+      ]
+    },
+    {
+      "pattern": "new:commission-status",
+      "hint": "",
+      "count": 1,
+      "observations": [
+        {
+          "site": "koy.fish",
+          "where": "https://koy.fish/",
+          "desc": "Line stating if commissions are currently open.",
+          "standout": false
+        }
+      ]
+    },
+    {
+      "pattern": "new:daily-message-textfile",
+      "hint": "",
+      "count": 1,
+      "observations": [
+        {
+          "site": "3599.neocities.org",
+          "where": "https://3599.neocities.org/",
+          "desc": "A 'today's one word' message read from a text file the owner edits.",
+          "standout": false
         }
       ]
     },
@@ -1343,6 +1538,19 @@
       ]
     },
     {
+      "pattern": "new:site-goals-list",
+      "hint": "",
+      "count": 1,
+      "observations": [
+        {
+          "site": "blackmagegaming.com",
+          "where": "https://blackmagegaming.com/",
+          "desc": "'my goals for this site are' list.",
+          "standout": false
+        }
+      ]
+    },
+    {
       "pattern": "new:site-history-footnote",
       "hint": "",
       "count": 1,
@@ -1352,6 +1560,19 @@
           "where": "https://sygnus.org/",
           "desc": "Footer note tracing site from 1998 Geocities page to current layout since 2004.",
           "standout": true
+        }
+      ]
+    },
+    {
+      "pattern": "new:site-of-the-month",
+      "hint": "",
+      "count": 1,
+      "observations": [
+        {
+          "site": "philia995.neocities.org",
+          "where": "https://philia995.neocities.org/",
+          "desc": "Featured website-of-the-month callout with button.",
+          "standout": false
         }
       ]
     },
@@ -1403,6 +1624,19 @@
           "site": "waw-software.neocities.org",
           "where": "https://waw-software.neocities.org/",
           "desc": "SERVER and CLIENT version numbers shown like a software status line.",
+          "standout": true
+        }
+      ]
+    },
+    {
+      "pattern": "new:wardrobe-coord-catalogue",
+      "hint": "",
+      "count": 1,
+      "observations": [
+        {
+          "site": "tophatcats.neocities.org",
+          "where": "https://tophatcats.neocities.org/",
+          "desc": "Pages for fashion wardrobe and outfit coordination collections by style.",
           "standout": true
         }
       ]
@@ -1500,7 +1734,6 @@
     }
   ],
   "taxonomy_patterns_not_seen": [
-    "likes-dislikes-columns",
     "recipe-card",
     "interview-qa",
     "dictionary-definition",

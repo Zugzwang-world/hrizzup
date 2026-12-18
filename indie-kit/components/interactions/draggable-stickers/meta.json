@@ -18,8 +18,21 @@
     "--ik-sticker-size": "sticker size",
     "--ik-outline": "die-cut border colour"
   },
-  "slots": ["sticker artwork (inline SVG)", "aria-labels", "hint text", "start positions (data-ik-x, data-ik-y)", "resting tilt (data-ik-rot)"],
+  "slots": [
+    "sticker artwork (inline SVG)",
+    "aria-labels",
+    "hint text",
+    "start positions (data-ik-x, data-ik-y)",
+    "resting tilt (data-ik-rot)"
+  ],
   "js": true,
   "motion": "css",
-  "a11y": "Stickers are buttons reached by Tab and moved with arrow keys; a status line announces reset; drag uses pointer capture; reduced motion removes the lift transition."
+  "a11y": "Stickers are buttons reached by Tab and moved with arrow keys; a status line announces reset; drag uses pointer capture; reduced motion removes the lift transition.",
+  "seen_on": [
+    {
+      "site": "kiwimeowo.neocities.org",
+      "url": "https://kiwimeowo.neocities.org/",
+      "note": "Seven character images at the top that visitors can drag, with a hint line."
+    }
+  ]
 }

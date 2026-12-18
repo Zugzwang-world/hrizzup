@@ -22,5 +22,36 @@
   "js": true,
   "motion": "css",
   "a11y": "The roll pauses on hover, focus or via a toggle button; with reduced motion it starts still as a normal scrollable region and the button is hidden.",
-  "seen_on": []
+  "seen_on": [
+    {
+      "site": "aacil.neocities.org",
+      "url": "https://aacil.neocities.org/",
+      "note": "Long list of image artists with licence badge."
+    },
+    {
+      "site": "altalenae.neocities.org",
+      "url": "https://altalenae.neocities.org/",
+      "note": "Italic Source lines paired with drawings, crediting each artwork."
+    },
+    {
+      "site": "bootlegdomain.neocities.org",
+      "url": "https://bootlegdomain.neocities.org/",
+      "note": "Footer credit linking the free layout source."
+    },
+    {
+      "site": "cco0orn.neocities.org",
+      "url": "https://cco0orn.neocities.org/",
+      "note": "Credits for the floating image, flakes and cursor."
+    },
+    {
+      "site": "clubnintendoarchives.neocities.org",
+      "url": "https://clubnintendoarchives.neocities.org/",
+      "note": "Footer credits for creator and graphics, art portfolio link and fansite disclaimer."
+    },
+    {
+      "site": "eggramen.neocities.org",
+      "url": "https://eggramen.neocities.org/",
+      "note": "Credits link."
+    }
+  ]
 }

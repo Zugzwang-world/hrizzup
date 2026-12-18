@@ -7,6 +7,15 @@ The little animated banners people collected on the old web, rebuilt with no ima
 ## Seen on
 Common indie-web pattern; no single source.
 
+Our survey of popular Neocities sites saw versions of it on:
+
+- [fairygore.neocities.org](https://fairygore.neocities.org/) - Dense grid of small animated banners, many flashing or holographic, each linking to an interest.
+- [anlucas.neocities.org](https://anlucas.neocities.org/) - Pink banner of two rows of flickering star gifs around a 'celebrating 10 years' caption.
+- [antikrist.lol](https://antikrist.lol/) - Four blinkies and an orca gif in a row.
+- [artwork.neocities.org](https://artwork.neocities.org/) - Nine animated character badges with hover labels.
+- [blinkie-net.neocities.org](https://blinkie-net.neocities.org/) - Animated character gif doubling as the enter link.
+- [combatbaby.neocities.org](https://combatbaby.neocities.org/) - Dozens of animated blinkie pairs in stacked rows, with an emoticon strip.
+
 ## Anatomy
 - `.ik-blinkies-150x20-set` - root, one per blinkie; variants `--coffee`, `--cats`, `--ghost`, `--static`, `--moon`, `--pizza`, `--offline`, `--slime`
 - `__icon` - the small picture on the left (optional)

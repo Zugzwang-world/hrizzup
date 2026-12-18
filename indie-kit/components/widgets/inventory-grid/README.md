@@ -7,6 +7,10 @@ Twenty-four slots, twelve filled with invented junk and treasure. Peek at an ite
 ## Seen on
 Common indie-web pattern; no single source.
 
+Our survey of popular Neocities sites saw versions of it on:
+
+- [altalenae.neocities.org](https://altalenae.neocities.org/inventory.html) - Inventory section with sub-pages for trinkets, dvds and bag, entered from a row of six inline links under a rule.
+
 ## Anatomy
 - `.ik-inventory-grid` - root; `data-ik-cols` sets the columns (4 rows are always shown)
 - `__head` - `__title`, `__coins`

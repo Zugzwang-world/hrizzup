@@ -4,19 +4,8 @@
   "category": "themes",
   "pattern": "theme-geocities-chaos",
   "summary": "A gloriously loud tiled-background homepage skin made accessible: solid readable panels, rainbow banner, construction stripes and a marquee.",
-  "tags": [
-    "theme",
-    "maximalist",
-    "tiled",
-    "rainbow",
-    "marquee",
-    "construction"
-  ],
-  "aesthetics": [
-    "web1",
-    "90s",
-    "maximalist"
-  ],
+  "tags": ["theme", "maximalist", "tiled", "rainbow", "marquee", "construction"],
+  "aesthetics": ["web1", "90s", "maximalist"],
   "provenance": "common-pattern",
   "sources": [],
   "tokens": {
@@ -46,5 +35,6 @@
   ],
   "js": false,
   "motion": "css",
-  "a11y": "All text sits on solid high-contrast panels, never on the loud tiles; decoration is hidden from assistive tech; the little spinning stars stop under reduced motion and never flash."
+  "a11y": "All text sits on solid high-contrast panels, never on the loud tiles; decoration is hidden from assistive tech; the little spinning stars stop under reduced motion and never flash.",
+  "seen_on": []
 }

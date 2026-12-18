@@ -19,8 +19,17 @@
     "--ik-check": "tick and step number colour",
     "--ik-border": "card edge colour"
   },
-  "slots": ["from line", "title", "times", "ingredients (data-qty and data-unit on each amount)", "method steps", "tip", "data-ik-base (servings the recipe is written for)"],
+  "slots": [
+    "from line",
+    "title",
+    "times",
+    "ingredients (data-qty and data-unit on each amount)",
+    "method steps",
+    "tip",
+    "data-ik-base (servings the recipe is written for)"
+  ],
   "js": true,
   "motion": "none",
-  "a11y": "Real checkboxes in labels, an ordered list for the method, servings buttons with text labels that disable at the limits; no animation."
+  "a11y": "Real checkboxes in labels, an ordered list for the method, servings buttons with text labels that disable at the limits; no animation.",
+  "seen_on": []
 }

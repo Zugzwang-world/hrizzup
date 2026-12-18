@@ -24,5 +24,36 @@
   "js": true,
   "motion": "css",
   "a11y": "One real button with aria-pressed and a described tooltip; the slider is a labelled range that opens on hover or focus; the pulse and wave animation stop under reduced motion.",
-  "seen_on": []
+  "seen_on": [
+    {
+      "site": "ichomancer.com",
+      "url": "https://ichomancer.com/",
+      "note": "'Start with music playing?' prompt with ENTER button before the site loads."
+    },
+    {
+      "site": "dimden.neocities.org",
+      "url": "https://dimden.neocities.org/",
+      "note": "Mute control in bottom bar; music line shows checking then song and artist."
+    },
+    {
+      "site": "fuchi.neocities.org",
+      "url": "https://fuchi.neocities.org/",
+      "note": "CD icon linking to an externally hosted mp3; page warns about autoplay."
+    },
+    {
+      "site": "gify.pet",
+      "url": "https://gify.pet/",
+      "note": "Footer audio link."
+    },
+    {
+      "site": "hbaguette.neocities.org",
+      "url": "https://hbaguette.neocities.org/",
+      "note": "Toggle Music control at the top of the page."
+    },
+    {
+      "site": "jeith.com",
+      "url": "https://jeith.com/",
+      "note": "Background music as link, autoplay planned."
+    }
+  ]
 }

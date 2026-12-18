@@ -23,5 +23,21 @@
   "js": true,
   "motion": "css",
   "a11y": "Stickers are buttons; placed stickers move with arrow keys and peel with Delete; slots disable while peeled; reduced motion removes the slap and tilt.",
-  "seen_on": []
+  "seen_on": [
+    {
+      "site": "lazer-bunny.neocities.org",
+      "url": "https://lazer-bunny.neocities.org/toybox",
+      "note": "Dozens of linked pixel thumbnails in loose rows, with hover tooltips."
+    },
+    {
+      "site": "humanfinny.neocities.org",
+      "url": "https://humanfinny.neocities.org/",
+      "note": "Sticker collection shown through a sticker-sheet club."
+    },
+    {
+      "site": "nukochannel.neocities.org",
+      "url": "https://nukochannel.neocities.org/",
+      "note": "Archive pages of stickers, banners, sets and reactions."
+    }
+  ]
 }

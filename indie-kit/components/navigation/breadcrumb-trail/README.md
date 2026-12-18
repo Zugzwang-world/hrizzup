@@ -7,6 +7,11 @@ Home, then Coast, then Lighthouse: each crumb is a link back up the tree and the
 ## Seen on
 Common indie-web pattern; no single source.
 
+Our survey of popular Neocities sites saw versions of it on:
+
+- [14-4ml.net](https://14-4ml.net/music) - Top bar with a '← home' link and an arrow-led sub-nav line (overview, editorial, mixes).
+- [fig-leaf.neocities.org](https://fig-leaf.neocities.org/) - Single slash-prefixed homepage link as a breadcrumb.
+
 ## Anatomy
 - `.ik-breadcrumb-trail` - root, with `data-ik-start="home/coast/lighthouse"`
 - `__nav` / `__list` / `__item` - the labelled ordered list of crumbs

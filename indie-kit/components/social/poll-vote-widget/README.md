@@ -7,6 +7,15 @@ The "vote in my poll" box. Choose an answer, press vote, and the blocky bars gro
 ## Seen on
 Common indie-web pattern; no single source.
 
+Our survey of popular Neocities sites saw versions of it on:
+
+- [fauux.neocities.org](https://fauux.neocities.org/) - Strawpoll embeds in posts.
+- [howsoonisnow.org](https://howsoonisnow.org/) - Which operating system do you use? with Vote and Results buttons.
+- [isntreal.neocities.org](https://isntreal.neocities.org/) - Embedded poll.
+- [itinerae.shop](https://itinerae.shop/) - Poll at the bottom.
+- [jeith.com](https://jeith.com/) - Poll with four options.
+- [kiwimeowo.neocities.org](https://kiwimeowo.neocities.org/) - Which-OC-is-your-favourite poll.
+
 ## Anatomy
 - `.ik-poll-vote-widget` - root; `data-ik-base` holds starting counts per option, comma separated
 - `__bar-title` - the window title bar

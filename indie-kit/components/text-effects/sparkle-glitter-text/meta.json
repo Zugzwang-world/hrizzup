@@ -26,5 +26,11 @@
   "js": true,
   "motion": "js",
   "a11y": "Headline stays plain text; stars are aria-hidden and slow; the timer stops offscreen; reduced motion shows a few still stars; real button.",
-  "seen_on": []
+  "seen_on": [
+    {
+      "site": "y2kid.xyz",
+      "url": "https://y2kid.xyz/",
+      "note": "Two mirrored angel GIFs flanking the intro."
+    }
+  ]
 }

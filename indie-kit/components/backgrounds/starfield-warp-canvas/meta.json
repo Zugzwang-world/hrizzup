@@ -20,7 +20,12 @@
     "--ik-button-text": "button label colour",
     "--ik-readout": "speed readout and engaged button colour"
   },
-  "slots": ["card text", "data-ik-count (number of stars)", "data-ik-cruise (idle speed)", "data-ik-warp (warp speed)"],
+  "slots": [
+    "card text",
+    "data-ik-count (number of stars)",
+    "data-ik-cruise (idle speed)",
+    "data-ik-warp (warp speed)"
+  ],
   "js": true,
   "motion": "js",
   "a11y": "The canvas is aria-hidden; the warp button is a real toggle with aria-pressed and a live speed readout; the loop pauses in hidden tabs and, with reduced motion, the stars are drawn once and stay still.",

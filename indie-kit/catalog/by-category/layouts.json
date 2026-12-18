@@ -1,12 +1,12 @@
 {
   "category": "layouts",
-  "generated": "2026-12-18T14:25:14.961Z",
-  "observed_patterns": 22,
+  "generated": "2026-12-18T15:02:18.537Z",
+  "observed_patterns": 23,
   "patterns": [
     {
       "pattern": "splash-enter-page",
       "hint": "entrance page with ENTER button, warnings and best-viewed-in notes",
-      "count": 30,
+      "count": 36,
       "observations": [
         {
           "site": "14-4ml.net",
@@ -30,6 +30,12 @@
           "site": "blinkie-net.neocities.org",
           "where": "https://blinkie-net.neocities.org/",
           "desc": "Warning about bright colours, flashing, profanity, desktop-best; all-caps prompt to click a character gif to enter.",
+          "standout": true
+        },
+        {
+          "site": "bugkisser.neocities.org",
+          "where": "https://bugkisser.neocities.org/",
+          "desc": "Gate page where the way in is a GIF under an 'oops, you died!' line.",
           "standout": true
         },
         {
@@ -63,6 +69,12 @@
           "standout": true
         },
         {
+          "site": "qtbeans.neocities.org",
+          "where": "https://qtbeans.neocities.org/",
+          "desc": "Enter button to desktop home and a separate Mobile button to a responsive version.",
+          "standout": true
+        },
+        {
           "site": "ranfren.neocities.org",
           "where": "https://ranfren.neocities.org/",
           "desc": "Entrance page with a title, intro, three bold warnings (music, disturbing and mature content) and a best-viewed note before entering.",
@@ -93,6 +105,12 @@
           "standout": true
         },
         {
+          "site": "wrender.neocities.org",
+          "where": "https://wrender.neocities.org/",
+          "desc": "ENTER link to home and 'No thanks' leading off site.",
+          "standout": true
+        },
+        {
           "site": "y2kid.xyz",
           "where": "https://y2kid.xyz/",
           "desc": "Animated 'click here' GIF button as the only way to the home page.",
@@ -108,6 +126,24 @@
           "site": "bridget.party",
           "where": "https://bridget.party/",
           "desc": "Entry page with garden and signpost images and a clickable door image leading into the room.",
+          "standout": false
+        },
+        {
+          "site": "bungles.net",
+          "where": "https://bungles.net/",
+          "desc": "'< click to proceed >' link with Enter here tooltip.",
+          "standout": false
+        },
+        {
+          "site": "cloudcover.neocities.org",
+          "where": "https://cloudcover.neocities.org/",
+          "desc": "Entrance page with letter-spaced lowercase title, welcome heading and a single animated GIF button to home.",
+          "standout": false
+        },
+        {
+          "site": "corruptedunicorn.neocities.org",
+          "where": "https://corruptedunicorn.neocities.org/",
+          "desc": "Intro lines and clickable banner leading to home page.",
           "standout": false
         },
         {
@@ -242,7 +278,7 @@
     {
       "pattern": "sitemap-page",
       "hint": "every page listed as a tree with notes",
-      "count": 6,
+      "count": 7,
       "observations": [
         {
           "site": "liedown1.neocities.org",
@@ -269,6 +305,12 @@
           "standout": false
         },
         {
+          "site": "mism4tchedsocks.neocities.org",
+          "where": "https://mism4tchedsocks.neocities.org/",
+          "desc": "Map link at top and bottom.",
+          "standout": false
+        },
+        {
           "site": "pixelglade.neocities.org",
           "where": "https://pixelglade.neocities.org/",
           "desc": "Text lists sections like freebies, resources, favourites and sitemap.",
@@ -278,6 +320,37 @@
           "site": "shens.world",
           "where": "https://shens.world/",
           "desc": "Separate sitemap page linked from nav.",
+          "standout": false
+        }
+      ]
+    },
+    {
+      "pattern": "room-map-navigation",
+      "hint": "illustrated room or map with clickable hotspots as navigation",
+      "count": 4,
+      "observations": [
+        {
+          "site": "bridget.party",
+          "where": "https://bridget.party/roomfall",
+          "desc": "Full-room illustration where drawer, piano, PC, boat, tablet, vent, door, clock, iPod and sticky note are links to site sections; hovering swaps in an animated highlight GIF over a clean base plate.",
+          "standout": true
+        },
+        {
+          "site": "mism4tchedsocks.neocities.org",
+          "where": "https://mism4tchedsocks.neocities.org/",
+          "desc": "Furniture items as links: desk for portfolio, fridge for collections, sofa for shrines, wardrobe for blogs, mirror for about, window for visual.",
+          "standout": true
+        },
+        {
+          "site": "pseudepigraph.neocities.org",
+          "where": "https://pseudepigraph.neocities.org/",
+          "desc": "Building cross-section where library, gallery and about are icons placed on floors, with a cat between floors.",
+          "standout": true
+        },
+        {
+          "site": "arkmsworld.neocities.org",
+          "where": "https://arkmsworld.neocities.org/front_porch.html",
+          "desc": "Inline links in the descriptive paragraph act as exits.",
           "standout": false
         }
       ]
@@ -421,25 +494,6 @@
       ]
     },
     {
-      "pattern": "room-map-navigation",
-      "hint": "illustrated room or map with clickable hotspots as navigation",
-      "count": 2,
-      "observations": [
-        {
-          "site": "bridget.party",
-          "where": "https://bridget.party/roomfall",
-          "desc": "Full-room illustration where drawer, piano, PC, boat, tablet, vent, door, clock, iPod and sticky note are links to site sections; hovering swaps in an animated highlight GIF over a clean base plate.",
-          "standout": true
-        },
-        {
-          "site": "arkmsworld.neocities.org",
-          "where": "https://arkmsworld.neocities.org/front_porch.html",
-          "desc": "Inline links in the descriptive paragraph act as exits.",
-          "standout": false
-        }
-      ]
-    },
-    {
       "pattern": "webcomic-reader-page",
       "hint": "comic page with header, page image, nav, blurb and comments",
       "count": 2,
@@ -493,6 +547,19 @@
           "site": "daliwali.neocities.org",
           "where": "https://daliwali.neocities.org/",
           "desc": "Games section with two entries each showing a preview image, logo and a small notes link.",
+          "standout": false
+        }
+      ]
+    },
+    {
+      "pattern": "holy-grail-three-column",
+      "hint": "header, left nav, main, right extras, footer",
+      "count": 1,
+      "observations": [
+        {
+          "site": "lupinus.neocities.org",
+          "where": "https://lupinus.neocities.org/",
+          "desc": "Centre content with left sidebar of resources and neighbour buttons and right sidebar of magazine and OC pages.",
           "standout": false
         }
       ]
@@ -605,7 +672,6 @@
   "taxonomy_patterns_not_seen": [
     "sidebar-left-classic",
     "sidebar-right-classic",
-    "holy-grail-three-column",
     "centered-container-box",
     "frameset-style",
     "bento-grid-home",

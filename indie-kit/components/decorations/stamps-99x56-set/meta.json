@@ -23,5 +23,36 @@
   "js": true,
   "motion": "css",
   "a11y": "Each stamp is a toggle button describing the stamp; the postmark is decorative; visible focus ring; reduced motion drops the transitions.",
-  "seen_on": []
+  "seen_on": [
+    {
+      "site": "y2kid.xyz",
+      "url": "https://y2kid.xyz/",
+      "note": "About sixty small stamp and badge images in a dense grid."
+    },
+    {
+      "site": "cco0orn.neocities.org",
+      "url": "https://cco0orn.neocities.org/",
+      "note": "Stamps that double as links to the owner's other accounts, with a click-to-visit note."
+    },
+    {
+      "site": "fairygore.neocities.org",
+      "url": "https://fairygore.neocities.org/",
+      "note": "Stamp and sticker image grid."
+    },
+    {
+      "site": "isntreal.neocities.org",
+      "url": "https://isntreal.neocities.org/",
+      "note": "Collection of anime character stamps."
+    },
+    {
+      "site": "kopawz.neocities.org",
+      "url": "https://kopawz.neocities.org/",
+      "note": "Stamp Hoard and Button Hoard pages."
+    },
+    {
+      "site": "mimikitty49.neocities.org",
+      "url": "https://mimikitty49.neocities.org/",
+      "note": "Row of about ten small mixed-format stamps, unlinked."
+    }
+  ]
 }

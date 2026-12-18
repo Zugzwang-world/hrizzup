@@ -20,8 +20,27 @@
     "--ik-face": "mood face colour",
     "--ik-sky": "weather cloud colour"
   },
-  "slots": ["date tile", "title", "post time", "mood, weather, music and other details", "entry paragraphs", "tags"],
+  "slots": [
+    "date tile",
+    "title",
+    "post time",
+    "mood, weather, music and other details",
+    "entry paragraphs",
+    "tags"
+  ],
   "js": true,
   "motion": "none",
-  "a11y": "Details are a definition list; the face is described by the mood text beside it; mood buttons are real buttons with aria-pressed; contrast is above 4.5:1."
+  "a11y": "Details are a definition list; the face is described by the mood text beside it; mood buttons are real buttons with aria-pressed; contrast is above 4.5:1.",
+  "seen_on": [
+    {
+      "site": "caehdus.neocities.org",
+      "url": "https://caehdus.neocities.org/",
+      "note": "Stream-of-consciousness thoughts page linked from a framed heading with flanking stars."
+    },
+    {
+      "site": "humanfinny.neocities.org",
+      "url": "https://humanfinny.neocities.org/",
+      "note": "Blog posts headed by weekday and date followed by free text."
+    }
+  ]
 }

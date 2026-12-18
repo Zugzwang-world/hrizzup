@@ -5,7 +5,12 @@ A little desktop of hand-drawn icons you can select and open into windows.
 A sage-green desktop with six CSS-drawn icons (document, folder, globe, disk, cat, bin). Click to select, double-click or Enter to open a small window with that icon's note, arrow keys to move around. A good way to present links, projects or an "about me" as a desktop.
 
 ## Seen on
-Common indie-web pattern.
+Common indie-web pattern; no single source.
+
+Our survey of popular Neocities sites saw versions of it on:
+
+- [ohmi.art](https://ohmi.art/) - Row of Win98-style icons: Home, Winsafe.exe, Directory, Connect, ?, Chao.
+- [howsoonisnow.org](https://howsoonisnow.org/) - Icon-labelled badges like winmine.exe and New Folder.
 
 ## Anatomy
 - `.ik-desktop-icons-grid` - root, tokens

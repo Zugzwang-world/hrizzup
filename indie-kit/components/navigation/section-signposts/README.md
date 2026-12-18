@@ -7,6 +7,10 @@ A site menu dressed as a trail signpost. Every board is a link; arrows alternate
 ## Seen on
 Common indie-web pattern; no single source.
 
+Our survey of popular Neocities sites saw versions of it on:
+
+- [bridget.party](https://bridget.party/) - Signpost image that changes on hover.
+
 ## Anatomy
 - `.ik-section-signposts` - root nav, scene and token holder
 - `__crest` - the painted title plaque

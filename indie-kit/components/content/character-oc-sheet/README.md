@@ -7,6 +7,11 @@ Original-character fans keep reference sheets for their creations. This one borr
 ## Seen on
 Common indie-web pattern; no single source.
 
+Our survey of popular Neocities sites saw versions of it on:
+
+- [numbersstory.com](https://numbersstory.com/) - Character directory and Tidbits directory.
+- [spotofmummery.com](https://spotofmummery.com/) - RP Profile reference for the character.
+
 ## Anatomy
 - `.ik-character-oc-sheet` - root, tokens
 - `__head` - `__name` and `__class`

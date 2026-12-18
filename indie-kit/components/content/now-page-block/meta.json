@@ -27,5 +27,31 @@
   "js": true,
   "motion": "css",
   "a11y": "Notes are a plain list with headings; the date is a time element; the 'days ago' text is added as plain text; hover tilt is removed for reduced motion.",
-  "seen_on": []
+  "seen_on": [
+    {
+      "site": "frills.dev",
+      "url": "https://frills.dev/",
+      "note": "Latest status note about site rebuild with link to past statuses."
+    },
+    {
+      "site": "joroki.neocities.org",
+      "url": "https://joroki.neocities.org/",
+      "note": "Long bulleted topic list as an index."
+    },
+    {
+      "site": "linwood.neocities.org",
+      "url": "https://linwood.neocities.org/",
+      "note": "'current status:' label slot."
+    },
+    {
+      "site": "solflo.neocities.org",
+      "url": "https://solflo.neocities.org/",
+      "note": "Links to a now page and a haunts page."
+    },
+    {
+      "site": "unexplainedsightingsofcowboys.neocities.org",
+      "url": "https://unexplainedsightingsofcowboys.neocities.org/",
+      "note": "Games I'm playing, split into multiplayer and singleplayer subheadings."
+    }
+  ]
 }

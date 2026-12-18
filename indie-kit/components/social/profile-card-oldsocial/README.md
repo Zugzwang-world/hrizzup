@@ -7,6 +7,13 @@ The profile page of an early social network, boiled down to one liftable card. I
 ## Seen on
 Common indie-web pattern; no single source.
 
+Our survey of popular Neocities sites saw versions of it on:
+
+- [combatbaby.neocities.org](https://combatbaby.neocities.org/) - Profile block with name, quote, details key/value table (status, hometown, sign) and a view more pics button.
+- [avenue.neocities.org](https://avenue.neocities.org/) - Webmistress profile block under the intro.
+- [frills.dev](https://frills.dev/) - Bio card with avatar, details with icons: pronouns, star sign, location, local time.
+- [pirahxcx.neocities.org](https://pirahxcx.neocities.org/) - About block with four captioned avatar images, the first clickable.
+
 ## Anatomy
 - `.ik-profile-card-oldsocial` - root and tokens
 - `__bar` - the site's top navigation (`__logo` inside)

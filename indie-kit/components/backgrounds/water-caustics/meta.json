@@ -23,5 +23,6 @@
   "slots": ["kicker", "title", "rules list", "hours line", "data-ik-pixel", "data-ik-speed"],
   "js": true,
   "motion": "js",
-  "a11y": "The canvas, tiles and lane ropes are decorative and aria-hidden; the sign is dark navy on near-white; the loop stops when hidden and reduced motion shows one still frame."
+  "a11y": "The canvas, tiles and lane ropes are decorative and aria-hidden; the sign is dark navy on near-white; the loop stops when hidden and reduced motion shows one still frame.",
+  "seen_on": []
 }

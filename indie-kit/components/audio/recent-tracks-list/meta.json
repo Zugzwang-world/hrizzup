@@ -34,6 +34,16 @@
       "site": "kelprot.neocities.org",
       "url": "https://kelprot.neocities.org/home.html",
       "note": "Last.fm recently-played image widget."
+    },
+    {
+      "site": "scenemime.neocities.org",
+      "url": "https://scenemime.neocities.org/",
+      "note": "Last.fm widget styled in site brown."
+    },
+    {
+      "site": "skep.place",
+      "url": "https://skep.place/",
+      "note": "Latest Cheers section as short positive notes list."
     }
   ]
 }

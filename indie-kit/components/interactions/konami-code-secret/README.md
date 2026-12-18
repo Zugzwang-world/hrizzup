@@ -7,6 +7,10 @@ A fan-page easter egg: the page quietly listens for a secret sequence of keys. A
 ## Seen on
 Common indie-web pattern; no single source.
 
+Our survey of popular Neocities sites saw versions of it on:
+
+- [underwhite.neocities.org](https://underwhite.neocities.org/home) - Link to a Konami-code embed.
+
 ## Anatomy
 - `.ik-konami-code-secret` - root: the page; `data-ik-code` holds the key sequence, space-separated
 - `--unlocked` - modifier added once the secret has been found

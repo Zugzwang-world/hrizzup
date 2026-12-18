@@ -7,6 +7,11 @@ A paper-look month grid that builds itself for any month. Days listed in `data-i
 ## Seen on
 Common indie-web pattern; no single source.
 
+Our survey of popular Neocities sites saw versions of it on:
+
+- [avenue.neocities.org](https://avenue.neocities.org/) - Static month calendar table with a day marked missing.
+- [devhank.neocities.org](https://devhank.neocities.org/) - Two month calendar tables with days linking to boards and videos.
+
 ## Anatomy
 - `.ik-calendar-month` - root page, tokens and `data-ik-*` config
 - `__rings` - decorative spiral binding

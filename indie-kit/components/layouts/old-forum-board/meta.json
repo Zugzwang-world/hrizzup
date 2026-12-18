@@ -4,19 +4,8 @@
   "category": "layouts",
   "pattern": "old-forum-board",
   "summary": "A bulletin-board-style homepage: forum categories in tables, last-post columns and a pinned thread with a poster profile.",
-  "tags": [
-    "forum",
-    "board",
-    "threads",
-    "index",
-    "table",
-    "layout"
-  ],
-  "aesthetics": [
-    "web1",
-    "2000s",
-    "os-retro"
-  ],
+  "tags": ["forum", "board", "threads", "index", "table", "layout"],
+  "aesthetics": ["web1", "2000s", "os-retro"],
   "provenance": "common-pattern",
   "sources": [],
   "tokens": {
@@ -30,12 +19,7 @@
     "--ik-text": "body text colour",
     "--ik-font": "main font stack"
   },
-  "slots": [
-    "board name and tagline",
-    "category names and forum rows",
-    "pinned thread text",
-    "user names"
-  ],
+  "slots": ["board name and tagline", "category names and forum rows", "pinned thread text", "user names"],
   "js": true,
   "motion": "none",
   "a11y": "Real table markup with column headers; category fold buttons expose aria-expanded and are keyboard operable; no animation.",

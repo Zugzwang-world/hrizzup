@@ -4,20 +4,8 @@
   "category": "layouts",
   "pattern": "diary-journal-page",
   "summary": "A ruled diary page of dated entries with mood and now-playing lines, a mood filter and sticky-note sidebar.",
-  "tags": [
-    "diary",
-    "journal",
-    "entries",
-    "mood",
-    "blog",
-    "layout"
-  ],
-  "aesthetics": [
-    "stationery",
-    "kawaii",
-    "handmade",
-    "y2k"
-  ],
+  "tags": ["diary", "journal", "entries", "mood", "blog", "layout"],
+  "aesthetics": ["stationery", "kawaii", "handmade", "y2k"],
   "provenance": "common-pattern",
   "sources": [],
   "tokens": {
@@ -31,13 +19,20 @@
     "--ik-font-hand": "handwriting font stack",
     "--ik-font-type": "typewriter font stack"
   },
-  "slots": [
-    "diary title and owner",
-    "entry date, mood, music line and text",
-    "sidebar notes"
-  ],
+  "slots": ["diary title and owner", "entry date, mood, music line and text", "sidebar notes"],
   "js": true,
   "motion": "none",
   "a11y": "Mood filter buttons use aria-pressed and filter by hiding entries with the hidden attribute; no flashing; reduced motion has nothing to stop.",
-  "seen_on": []
+  "seen_on": [
+    {
+      "site": "miela583.neocities.org",
+      "url": "https://miela583.neocities.org/",
+      "note": "Dated entries each logging one game played the day before."
+    },
+    {
+      "site": "fauux.neocities.org",
+      "url": "https://fauux.neocities.org/",
+      "note": "Posts stacked with title, byline, date and rule."
+    }
+  ]
 }

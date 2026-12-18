@@ -7,6 +7,10 @@ A desk full of thick-bordered paper windows. Grab a title bar and move one; clic
 ## Seen on
 Common indie-web pattern; no single source.
 
+Our survey of popular Neocities sites saw versions of it on:
+
+- [nenrikido.neocities.org](https://nenrikido.neocities.org/) - Drag cards by their header to move them.
+
 ## Anatomy
 - `.ik-window-draggable` - root, tokens and `data-ik-step` (keyboard nudge in px)
 - `__bar`, `__hint`, `__tidy` - instructions and the reset button

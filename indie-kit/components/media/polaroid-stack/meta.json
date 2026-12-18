@@ -20,5 +20,6 @@
   "slots": ["pictures (SVG or img)", "captions", "title", "button text"],
   "js": true,
   "motion": "css",
-  "a11y": "Prints are real buttons; only the top one is tabbable in stack mode; the spread toggle reports aria-pressed; motion is removed under reduced motion."
+  "a11y": "Prints are real buttons; only the top one is tabbable in stack mode; the spread toggle reports aria-pressed; motion is removed under reduced motion.",
+  "seen_on": []
 }

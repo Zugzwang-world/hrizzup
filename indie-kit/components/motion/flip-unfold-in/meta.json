@@ -4,19 +4,8 @@
   "category": "motion",
   "pattern": "flip-unfold-in",
   "summary": "Entrances that turn in 3D: flip around a vertical or horizontal axis, or unfold like a hinged card.",
-  "tags": [
-    "entrance",
-    "flip",
-    "unfold",
-    "3d",
-    "rotate",
-    "card"
-  ],
-  "aesthetics": [
-    "y2k",
-    "glossy",
-    "cyber"
-  ],
+  "tags": ["entrance", "flip", "unfold", "3d", "rotate", "card"],
+  "aesthetics": ["y2k", "glossy", "cyber"],
   "provenance": "common-pattern",
   "sources": [],
   "tokens": {
@@ -27,11 +16,7 @@
     "--ik-angle": "starting turn away",
     "--ik-step": "delay added per --ik-i"
   },
-  "slots": [
-    "the animated element (any element)",
-    "--ik-i stagger index (optional)",
-    "demo replay button"
-  ],
+  "slots": ["the animated element (any element)", "--ik-i stagger index (optional)", "demo replay button"],
   "js": true,
   "motion": "css",
   "a11y": "Pure CSS motion on any element; the demo script only replays it. With reduced motion the effect becomes a short fade (exits fade out) with no movement.",

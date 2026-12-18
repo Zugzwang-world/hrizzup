@@ -20,8 +20,13 @@
     "--ik-size": "label size",
     "--ik-pad": "button padding"
   },
-  "slots": ["button labels", "which button is the default (--default)", "toggle buttons (data-ik-toggle, aria-pressed)"],
+  "slots": [
+    "button labels",
+    "which button is the default (--default)",
+    "toggle buttons (data-ik-toggle, aria-pressed)"
+  ],
   "js": true,
   "motion": "none",
-  "a11y": "Real buttons with a dotted focus box; toggles expose aria-pressed; disabled uses the disabled attribute; no animation."
+  "a11y": "Real buttons with a dotted focus box; toggles expose aria-pressed; disabled uses the disabled attribute; no animation.",
+  "seen_on": []
 }

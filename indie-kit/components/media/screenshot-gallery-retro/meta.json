@@ -22,9 +22,21 @@
     "--ik-screen": "screen background",
     "--ik-wipe-time": "length of the picture wipe"
   },
-  "slots": ["window title", "six screenshots (inline SVG scenes)", "per-shot title, level, caption, data-views, data-likes", "footer note", "data-ik-views-label"],
+  "slots": [
+    "window title",
+    "six screenshots (inline SVG scenes)",
+    "per-shot title, level, caption, data-views, data-likes",
+    "footer note",
+    "data-ik-views-label"
+  ],
   "js": true,
   "motion": "css",
   "a11y": "Thumbnails are real buttons with aria-current, arrow keys switch shots, the caption title is a polite live region, and the wipe is skipped with reduced motion.",
-  "seen_on": []
+  "seen_on": [
+    {
+      "site": "blackmagegaming.com",
+      "url": "https://blackmagegaming.com/",
+      "note": "GIF strip of classic arcade games in an Arcade section."
+    }
+  ]
 }

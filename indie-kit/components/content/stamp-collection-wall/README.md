@@ -7,6 +7,10 @@ The collector's page: a board of small hand-made stamps with punched edges, a fe
 ## Seen on
 Common indie-web pattern; no single source.
 
+Our survey of popular Neocities sites saw versions of it on:
+
+- [liedown1.neocities.org](https://liedown1.neocities.org/figures.html) - Plain headings (blinkies, stamps, itty bitty, bumperstickers, barriers, small gifs, large gifs) each followed by a run of inline images sorted by size and type.
+
 ## Anatomy
 - `.ik-stamp-collection-wall` - root and tokens
 - `__head`, `__title`, `__count`, `__intro` - heading

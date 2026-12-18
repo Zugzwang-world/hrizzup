@@ -7,6 +7,10 @@ An invented "Burrow OS" desktop in sage and plum, with a taskbar along the botto
 ## Seen on
 Common indie-web pattern; no single source.
 
+Our survey of popular Neocities sites saw versions of it on:
+
+- [lilithpup.dev](https://lilithpup.dev/) - Footer rendered as a taskbar with a START button and OS-style icon, with badges and a date stamp.
+
 ## Anatomy
 - `.ik-taskbar-start-nav` - root desktop shell
 - `__desktop` with `__icons` and `__window` (`__titlebar`, `__body`, `__h1`, `__text`)

@@ -7,6 +7,10 @@ The speech panel of a console role-playing game, set over a tiny night village d
 ## Seen on
 Common indie-web pattern; no single source.
 
+Our survey of popular Neocities sites saw versions of it on:
+
+- [sicksadlibrary.neocities.org](https://sicksadlibrary.neocities.org/) - Short dialogue lines each preceded by a dash divider, read as a conversation with the library.
+
 ## Anatomy
 - `.ik-rpg-dialogue-box` - root; holds tokens, `data-ik-speed`
 - `__scene` - the SVG backdrop

@@ -7,6 +7,10 @@ A configurable cousin of falling snow. Instead of dots it draws one of four hand
 ## Seen on
 Common indie-web pattern; no single source.
 
+Our survey of popular Neocities sites saw versions of it on:
+
+- [itinerae.shop](https://itinerae.shop/) - Falling butterflies effect snippet.
+
 ## Anatomy
 - `.ik-falling-shapes` - root; an absolutely positioned layer (inside a positioned parent), settings in `data-ik-*`
 - `__canvas` - where the shapes are drawn

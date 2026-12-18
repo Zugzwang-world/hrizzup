@@ -21,5 +21,12 @@
   "slots": ["card heading and text", "which variant class each section wears"],
   "js": false,
   "motion": "none",
-  "a11y": "Plain static CSS; every card has an opaque background so text stays above 4.5:1 on any rule pattern, and there is no animation."
+  "a11y": "Plain static CSS; every card has an opaque background so text stays above 4.5:1 on any rule pattern, and there is no animation.",
+  "seen_on": [
+    {
+      "site": "artivadar.neocities.org",
+      "url": "https://artivadar.neocities.org/",
+      "note": "Paper image used as section background and divider."
+    }
+  ]
 }

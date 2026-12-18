@@ -7,6 +7,15 @@ The little strip people tuck under a blog post or into a sidebar: one button, on
 ## Seen on
 Common indie-web pattern; no single source.
 
+Our survey of popular Neocities sites saw versions of it on:
+
+- [14-4ml.net](https://14-4ml.net/music) - Plain native audio elements inline with each release rather than one global player; nothing autoplays.
+- [bluef00t.neocities.org](https://bluef00t.neocities.org/) - Small transparent Bandcamp embed with dark grey background and blue links, single track.
+- [displayman.neocities.org](https://displayman.neocities.org/) - Crescendo-style MIDI player box with play, pause and stop icons and a download link.
+- [ghostingpen.net](https://ghostingpen.net/) - Compact player with timestamp, previous, play, next and volume.
+- [ginacities.com](https://ginacities.com/) - Now playing line, prev/play/next/repeat, time and volume.
+- [howsoonisnow.org](https://howsoonisnow.org/) - Pulled-from-Spotify widget with refresh icon, album art and timer.
+
 ## Anatomy
 - `.ik-player-mini-bar` - root; `data-ik-tracks` lists tune numbers (0 to 7) from the built-in demo set
 - `__play` and `__next` - the two buttons

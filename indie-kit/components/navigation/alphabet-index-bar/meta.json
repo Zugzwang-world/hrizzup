@@ -20,5 +20,11 @@
   "js": true,
   "motion": "css",
   "a11y": "Letters with entries are real links, empty ones are aria-disabled; the current letter is aria-current; typing a letter inside the component jumps to it; the list is focusable for the keyboard; reduced motion stops smooth scrolling and the cursor blink.",
-  "seen_on": []
+  "seen_on": [
+    {
+      "site": "bogleech.com",
+      "url": "https://bogleech.com/mortasheen.htm",
+      "note": "Row of 13 anchor links jumping to category sections."
+    }
+  ]
 }

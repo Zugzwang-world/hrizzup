@@ -4,19 +4,8 @@
   "category": "widgets",
   "pattern": "weather-mood-box",
   "summary": "A glossy pretend-weather gadget: invented sky, temperature, mood line, outfit advice and a four-day outlook from the season and hour, no network.",
-  "tags": [
-    "weather",
-    "widget",
-    "mood",
-    "season",
-    "sidebar",
-    "fake"
-  ],
-  "aesthetics": [
-    "y2k",
-    "glossy",
-    "2000s"
-  ],
+  "tags": ["weather", "widget", "mood", "season", "sidebar", "fake"],
+  "aesthetics": ["y2k", "glossy", "2000s"],
   "provenance": "common-pattern",
   "sources": [],
   "tokens": {

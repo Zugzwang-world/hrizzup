@@ -7,6 +7,11 @@ A way to present facts about yourself as a fake command-line session: commands a
 ## Seen on
 Common indie-web pattern; no single source.
 
+Our survey of popular Neocities sites saw versions of it on:
+
+- [eldritchdata.neocities.org](https://eldritchdata.neocities.org/) - Neofetch-style list of PC, desktop, window manager, theme, icons, terminal, browser and editor.
+- [neocities.corru.observer](https://neocities.corru.observer/) - Top stack of terse command-like control lines and an epoch value.
+
 ## Anatomy
 - `.ik-terminal-output-block` - root, tokens, `data-ik-speed` (ms per typed character)
 - `__bezel` and `__screen` - the monitor casing and glass (scanlines on `::after`)

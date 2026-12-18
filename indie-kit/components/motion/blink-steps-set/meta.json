@@ -16,7 +16,11 @@
     "--ik-off": "opacity while dark (0; try 0.2 for a dim blink)",
     "--ik-count": "how many cycles: infinite or a number"
   },
-  "slots": ["a small element: badge, dot, word, caret", "--ik-i stagger index", "modifier: --slow, --fast, --double, --caret"],
+  "slots": [
+    "a small element: badge, dot, word, caret",
+    "--ik-i stagger index",
+    "modifier: --slow, --fast, --double, --caret"
+  ],
   "js": true,
   "motion": "css",
   "a11y": "Every variant stays at or under 2.5 blinks a second and is meant for small elements, never large areas. Reduced motion shows the element steadily. The demo script adds a pause switch.",

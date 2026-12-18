@@ -7,6 +7,10 @@ The old hobbyist webcam page: a picture that "updates every 10 seconds", a camer
 ## Seen on
 Common indie-web pattern; no single source.
 
+Our survey of popular Neocities sites saw versions of it on:
+
+- [displayman.neocities.org](https://displayman.neocities.org/) - Image links to webcam feeds.
+
 ## Anatomy
 - `.ik-webcam-frame` - root, tokens and `data-ik-refresh` (seconds)
 - `__head` with `__title` and `__status` (`__dot`, `__state`)

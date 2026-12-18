@@ -7,6 +7,15 @@ The "what am I up to" box from profile pages and away messages. The current mood
 ## Seen on
 Common indie-web pattern; no single source.
 
+Our survey of popular Neocities sites saw versions of it on:
+
+- [antikrist.lol](https://antikrist.lol/) - Stats section with iMood widget and a temperature line.
+- [dimden.neocities.org](https://dimden.neocities.org/) - Systems status: OK table listing each service with OK marks.
+- [ita.toys](https://ita.toys/) - Animated gif acting as a mood indicator.
+- [lydels.neocities.org](https://lydels.neocities.org/) - Microblog entries dated DD-MM-YYYY, each with an emoji, short post and a mood or activity status line.
+- [alicesdumbstuff.neocities.org](https://alicesdumbstuff.neocities.org/main/main.html) - Embedded mood-tracker widget showing the owner's current mood.
+- [cinni.net](https://cinni.net/) - Mood display widget with pastel purple and blue colours plus a live game online-status image.
+
 ## Anatomy
 - `.ik-status-mood-widget` - root window and token holder
 - `__title` (with `__clock`) - the title bar

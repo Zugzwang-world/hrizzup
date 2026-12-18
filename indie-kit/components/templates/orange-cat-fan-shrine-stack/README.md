@@ -1,11 +1,11 @@
 # Orange cat fan shrine stack
-A single-joke fan page for an invented grumpy orange cat: shrines, a dress-up toy, chat box, FAQ, button wall, rings and cliques in one orange column.
+A fan page for Tolly, an invented ginger ferry-terminal cat from an invented picture-book series: shrines, a dress-up toy, chat box, FAQ, button wall, rings and cliques in one orange column.
 
 ## What it is
-A starter template for the cosy "fandom with the full widget stack" page. Under a one-joke title and a short main nav, the column stacks a shrine list, status and clap button, toys, a chat box, FAQ and credits, a button wall, updates, fan webrings and cliques.
+A starter template for the cosy "fandom with the full widget stack" page. Under a one-line title and a short main nav, the column stacks a shrine list, status and clap button, toys, a chat box, FAQ and credits, a button wall, updates, fan webrings and cliques.
 
 ## Seen on
-- [funnyorangecat.neocities.org](https://funnyorangecat.neocities.org): borrows the structure and mood only: a cat-fan single column with a title and main nav, shrines to fandoms and characters, then FAQ, credits, buttons, status, updates, rings and cliques, plus a clap button and links to dress-up games. The cat, strip, characters and every word here are our own inventions.
+- [funnyorangecat.neocities.org](https://funnyorangecat.neocities.org): borrows the structure and mood only: a cat-fan single column with a title and main nav, shrines to fandoms and characters, then FAQ, credits, buttons, status, updates, rings and cliques, plus a clap button and links to dress-up games. The cat, the picture books, their author, the characters and every word here are our own inventions.
 
 ## Anatomy
 - `.ik-orange-cat-fan-shrine-stack__header` - title banner with the cat head
@@ -33,7 +33,7 @@ A starter template for the cosy "fandom with the full widget stack" page. Under 
 Slots: title and subtitle, nav links, shrine entries, mood list (in the script), FAQ questions, credits, button labels, update entries, ring names, clique names.
 
 ## Behaviour
-Poking the cat cycles its mood. The clap button adds a clap. The dress-up buttons toggle a hat, glasses and a scarf on the SVG cat. The chat box adds your message to the list. Everything is remembered in `localStorage` under keys starting `ik:orange-cat-fan-shrine-stack`. The cat's head gives a small twitch every few seconds; reduced motion stops it.
+Waving at the cat cycles its mood. The clap button adds a clap. The dress-up buttons toggle a hat, glasses and a scarf on the SVG cat. The chat box adds your message to the list. Everything is remembered in `localStorage` under keys starting `ik:orange-cat-fan-shrine-stack`. The cat's head gives a small twitch every few seconds; reduced motion stops it.
 
 ## Accessibility
 FAQ uses native `details`; toggles use `aria-pressed`; the mood, claps and chat list are live regions; the dress-up cat has a text label. All text is dark on light or light on near-black at 4.5:1 or better.

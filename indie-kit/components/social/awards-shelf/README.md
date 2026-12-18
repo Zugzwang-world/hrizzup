@@ -7,6 +7,10 @@ Indie sites love to show off the prizes they have won. This is a two-shelf cabin
 ## Seen on
 Common indie-web pattern; no single source.
 
+Our survey of popular Neocities sites saw versions of it on:
+
+- [lazer-bunny.neocities.org](https://lazer-bunny.neocities.org/toybox) - Rows of award badges.
+
 ## Anatomy
 - `.ik-awards-shelf` - root with tokens
 - `__title`, `__sub` - heading and intro

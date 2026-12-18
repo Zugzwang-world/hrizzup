@@ -4,19 +4,8 @@
   "category": "themes",
   "pattern": "theme-mac-1bit",
   "summary": "A strictly black-and-white homepage skin: dithered desktop, striped title bars, drop-shadowed windows and inverting menus.",
-  "tags": [
-    "theme",
-    "1-bit",
-    "monochrome",
-    "dither",
-    "desktop",
-    "windows"
-  ],
-  "aesthetics": [
-    "os-retro",
-    "minimal",
-    "handmade"
-  ],
+  "tags": ["theme", "1-bit", "monochrome", "dither", "desktop", "windows"],
+  "aesthetics": ["os-retro", "minimal", "handmade"],
   "provenance": "common-pattern",
   "sources": [],
   "tokens": {
@@ -44,5 +33,6 @@
   ],
   "js": false,
   "motion": "none",
-  "a11y": "Pure black on white at maximum contrast; hover and current states invert colours so they never rely on hue; nothing moves."
+  "a11y": "Pure black on white at maximum contrast; hover and current states invert colours so they never rely on hue; nothing moves.",
+  "seen_on": []
 }

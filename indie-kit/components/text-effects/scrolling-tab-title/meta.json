@@ -20,8 +20,14 @@
     "--ik-accent": "heading and favicon colour",
     "--ik-scroll-time": "pulse of the on-lamp"
   },
-  "slots": ["scrolling text (data-ik-text)", "speed in ms per step (data-ik-speed)", "plain title when off (data-ik-plain)", "page content"],
+  "slots": [
+    "scrolling text (data-ik-text)",
+    "speed in ms per step (data-ik-speed)",
+    "plain title when off (data-ik-plain)",
+    "page content"
+  ],
   "js": true,
   "motion": "js",
-  "a11y": "A real button with aria-pressed controls the scroll; it starts off for reduced-motion visitors and the choice is remembered. Note that a moving document title is noisy for screen readers, so keep the switch visible."
+  "a11y": "A real button with aria-pressed controls the scroll; it starts off for reduced-motion visitors and the choice is remembered. Note that a moving document title is noisy for screen readers, so keep the switch visible.",
+  "seen_on": []
 }

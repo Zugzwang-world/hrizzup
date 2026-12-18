@@ -4,20 +4,8 @@
   "category": "toys",
   "pattern": "whack-a-mole",
   "summary": "A thirty-second fairground booth with nine lawn holes: whack the moles, spare Gerald the gnome, beat your best on the LED strip.",
-  "tags": [
-    "whack-a-mole",
-    "arcade",
-    "game",
-    "fairground",
-    "timer",
-    "high-score",
-    "garden"
-  ],
-  "aesthetics": [
-    "arcade",
-    "handmade",
-    "nature"
-  ],
+  "tags": ["whack-a-mole", "arcade", "game", "fairground", "timer", "high-score", "garden"],
+  "aesthetics": ["arcade", "handmade", "nature"],
   "provenance": "common-pattern",
   "sources": [],
   "tokens": {

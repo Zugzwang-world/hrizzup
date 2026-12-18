@@ -24,5 +24,11 @@
   "js": true,
   "motion": "css",
   "a11y": "Plain labelled form; the open button reports expanded; counts and results are announced; the flag and slot animations are removed for reduced motion.",
-  "seen_on": []
+  "seen_on": [
+    {
+      "site": "itinerae.shop",
+      "url": "https://itinerae.shop/",
+      "note": "Contact form with name, email, url and message."
+    }
+  ]
 }

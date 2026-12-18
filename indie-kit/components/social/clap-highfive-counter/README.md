@@ -7,6 +7,12 @@ A reaction counter for a page or post, in the spirit of a clap button. Pressing 
 ## Seen on
 Common indie-web pattern; no single source.
 
+Our survey of popular Neocities sites saw versions of it on:
+
+- [cloverstar.neocities.org](https://cloverstar.neocities.org/) - Web Clap embed for visitors to send claps.
+- [funnyorangecat.neocities.org](https://funnyorangecat.neocities.org/) - Clap button.
+- [petrapixel.neocities.org](https://petrapixel.neocities.org/) - Clap button widget.
+
 ## Anatomy
 - `.ik-clap-highfive-counter` - root, `data-ik-start` is the starting total
 - `__title`, `__total` (`__num`, `__sr`, `__unit`)

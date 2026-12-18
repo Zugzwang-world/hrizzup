@@ -7,6 +7,11 @@ A personal year-goals tracker in terminal style. Each goal has a name, a count, 
 ## Seen on
 Common indie-web pattern; no single source.
 
+Our survey of popular Neocities sites saw versions of it on:
+
+- [silvallyplushie.neocities.org](https://silvallyplushie.neocities.org/) - Site progress list: each work-in-progress page with percent label, note and image divider as a bar.
+- [itinerae.shop](https://itinerae.shop/) - Project status table of project, details, status.
+
 ## Anatomy
 - `.ik-progress-goal-bars` - root and tokens
 - `__head` - `__title`, `__sub` with the overall percentage

@@ -24,5 +24,16 @@
   "js": true,
   "motion": "js",
   "a11y": "role=log with real text, cursor hidden from assistive tech, skip button, session shown instantly under reduced motion.",
-  "seen_on": []
+  "seen_on": [
+    {
+      "site": "eldritchdata.neocities.org",
+      "url": "https://eldritchdata.neocities.org/",
+      "note": "Neofetch-style list of PC, desktop, window manager, theme, icons, terminal, browser and editor."
+    },
+    {
+      "site": "neocities.corru.observer",
+      "url": "https://neocities.corru.observer/",
+      "note": "Top stack of terse command-like control lines and an epoch value."
+    }
+  ]
 }

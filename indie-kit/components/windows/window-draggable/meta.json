@@ -29,5 +29,11 @@
   "js": true,
   "motion": "none",
   "a11y": "Title bars are focusable and move with arrow keys; focus raises a window; windows stay inside the desk; nothing animates.",
-  "seen_on": []
+  "seen_on": [
+    {
+      "site": "nenrikido.neocities.org",
+      "url": "https://nenrikido.neocities.org/",
+      "note": "Drag cards by their header to move them."
+    }
+  ]
 }

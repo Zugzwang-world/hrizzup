@@ -23,5 +23,11 @@
   "js": false,
   "motion": "css",
   "a11y": "The sky is decorative and hidden from screen readers; the current page link has aria-current; with reduced motion the clouds sit still.",
-  "seen_on": []
+  "seen_on": [
+    {
+      "site": "kry.pt",
+      "url": "https://kry.pt/",
+      "note": "Five identical cloud texture images in a horizontal strip across the top."
+    }
+  ]
 }

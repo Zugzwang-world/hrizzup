@@ -23,5 +23,16 @@
   "js": true,
   "motion": "none",
   "a11y": "Dial is a native range input with spoken frequency, readout is a polite live region, power and presets are labelled buttons; no automatic motion.",
-  "seen_on": []
+  "seen_on": [
+    {
+      "site": "gamera.neocities.org",
+      "url": "https://gamera.neocities.org/",
+      "note": "Header radio bar with OFFLINE/LIVE indicator and play button."
+    },
+    {
+      "site": "kwsx.neocities.org",
+      "url": "https://kwsx.neocities.org/",
+      "note": "Station branding with a screen thumbnail; player itself not visible."
+    }
+  ]
 }

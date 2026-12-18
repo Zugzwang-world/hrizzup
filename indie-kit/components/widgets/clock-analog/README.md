@@ -7,6 +7,10 @@ A round clock drawn entirely in SVG, driven by the visitor's own clock. The capt
 ## Seen on
 Common indie-web pattern; no single source.
 
+Our survey of popular Neocities sites saw versions of it on:
+
+- [displayman.neocities.org](https://displayman.neocities.org/) - Live clocks, countdown to the year 2000 and time-left-today widgets.
+
 ## Anatomy
 - `.ik-clock-analog` - root figure, holds tokens
 - `__svg` - the drawing; `__rim`, `__rim-inner`, `__face` are the rings and dial

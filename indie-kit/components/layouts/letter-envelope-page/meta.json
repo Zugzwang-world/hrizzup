@@ -21,7 +21,14 @@
     "--ik-wax": "wax seal colour",
     "--ik-speed": "opening animation time"
   },
-  "slots": ["addressee and sender", "postmark text", "letter paragraphs", "sign-off", "P.S. navigation links", "footer line"],
+  "slots": [
+    "addressee and sender",
+    "postmark text",
+    "letter paragraphs",
+    "sign-off",
+    "P.S. navigation links",
+    "footer line"
+  ],
   "js": true,
   "motion": "css",
   "a11y": "The seal is a real button with aria-expanded; focus moves to the letter when it opens; the 'fold it back up' link restores the seal; transitions are removed under reduced motion.",

@@ -7,6 +7,11 @@ A desktop-pet in a fenced yard: it walks toward your pointer, hops in a two-fram
 ## Seen on
 Common indie-web pattern; no single source.
 
+Our survey of popular Neocities sites saw versions of it on:
+
+- [cco0orn.neocities.org](https://cco0orn.neocities.org/) - Tiny floating character image drifting on the page.
+- [corruptedunicorn.neocities.org](https://corruptedunicorn.neocities.org/) - Neko cat that chases the pointer, linked from the heading.
+
 ## Anatomy
 - `.ik-cursor-pet-follower` - root (the yard), tokens, `data-ik-speed` (px per second) and `data-ik-sleep` (ms until nap)
 - `__sign`, `__text`, `__score` - the yard's copy and cookie count

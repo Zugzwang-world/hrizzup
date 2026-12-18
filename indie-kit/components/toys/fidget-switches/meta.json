@@ -23,5 +23,6 @@
   "slots": ["panel title", "switch names", "button jokes (NOTES in script.js)"],
   "js": true,
   "motion": "js",
-  "a11y": "Switches use role=switch with aria-checked, the spinner flicks with Enter or Space, sounds start off, and reduced motion removes the lever and cover transitions."
+  "a11y": "Switches use role=switch with aria-checked, the spinner flicks with Enter or Space, sounds start off, and reduced motion removes the lever and cover transitions.",
+  "seen_on": []
 }

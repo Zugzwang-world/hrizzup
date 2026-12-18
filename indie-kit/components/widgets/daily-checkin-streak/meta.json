@@ -19,8 +19,14 @@
     "--ik-font": "body font stack",
     "--ik-title-font": "title font stack"
   },
-  "slots": ["title and subtitle", "weeks shown (data-ik-weeks)", "sample history (data-ik-seed)", "messages in script.js"],
+  "slots": [
+    "title and subtitle",
+    "weeks shown (data-ik-weeks)",
+    "sample history (data-ik-seed)",
+    "messages in script.js"
+  ],
   "js": true,
   "motion": "css",
-  "a11y": "Squares carry text labels and a star shape as well as colour; the button disables once stamped; the message is a polite live region; the stamp animation is off with reduced motion."
+  "a11y": "Squares carry text labels and a star shape as well as colour; the button disables once stamped; the message is a polite live region; the stamp animation is off with reduced motion.",
+  "seen_on": []
 }

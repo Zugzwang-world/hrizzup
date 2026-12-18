@@ -4,19 +4,8 @@
   "category": "audio",
   "pattern": "now-playing-card",
   "summary": "A vaporwave listening-to card with CSS sunset art, a live equaliser, play, like and skip.",
-  "tags": [
-    "now-playing",
-    "listening",
-    "card",
-    "equalizer",
-    "widget",
-    "music"
-  ],
-  "aesthetics": [
-    "vaporwave",
-    "y2k",
-    "dreamcore"
-  ],
+  "tags": ["now-playing", "listening", "card", "equalizer", "widget", "music"],
+  "aesthetics": ["vaporwave", "y2k", "dreamcore"],
   "provenance": "common-pattern",
   "sources": [],
   "tokens": {
@@ -47,6 +36,11 @@
       "note": "'latest release. . .' block with album cover, linked title and a 'listen on Bandcamp' link."
     },
     {
+      "site": "bungles.net",
+      "url": "https://bungles.net/",
+      "note": "Now playing widget that loads data."
+    },
+    {
       "site": "fairygore.neocities.org",
       "url": "https://fairygore.neocities.org/",
       "note": "A box showing a favourite track, artist and year."
@@ -57,14 +51,14 @@
       "note": "Small now-playing widget with cover thumbnail, linked track title and a pause icon; background MP3 linked at the top."
     },
     {
+      "site": "ginder.neocities.org",
+      "url": "https://ginder.neocities.org/",
+      "note": "Now Playing block with track, artist and mp3 link."
+    },
+    {
       "site": "kiwimeowo.neocities.org",
       "url": "https://kiwimeowo.neocities.org/",
       "note": "Listening block with Last.fm placeholder."
-    },
-    {
-      "site": "ne0nbandit.art",
-      "url": "https://ne0nbandit.art/",
-      "note": "Now Playing line linking to the track source."
     }
   ]
 }

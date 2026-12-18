@@ -7,6 +7,10 @@ A little plastic digital watch face. Each digit is seven clipped segments; unlit
 ## Seen on
 Common indie-web pattern; no single source.
 
+Our survey of popular Neocities sites saw versions of it on:
+
+- [tabf5.com](https://tabf5.com/) - Date stamp and live clock with timezone in the header, filled in by script.
+
 ## Anatomy
 - `.ik-clock-digital-lcd` - root and token holder
 - `__case`, `__badge` - the watch body and its printed badge

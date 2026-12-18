@@ -7,6 +7,13 @@ Show off a collection (teapots here, but pins, cassettes or shells work) on shel
 ## Seen on
 Common indie-web pattern; no single source.
 
+Our survey of popular Neocities sites saw versions of it on:
+
+- [jadeeverstone.com](https://jadeeverstone.com/) - Featured zine with thumbnail, blurb and store link.
+- [meowco.neocities.org](https://meowco.neocities.org/) - My TCG partners list naming cards by set.
+- [numbersstory.com](https://numbersstory.com/) - View All Characters and Latest Literature links to collections.
+- [soapbubbleseal.net](https://soapbubbleseal.net/) - Topic pages for wardrobe, coordinates, spotlights, stationery, a database and a minidisc gallery.
+
 ## Anatomy
 - `.ik-collection-shelf` - root and tokens
 - `__title`, `__sub` - heading and caption

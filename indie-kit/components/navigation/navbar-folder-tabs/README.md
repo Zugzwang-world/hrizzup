@@ -7,6 +7,11 @@ A row of file-folder tabs above a ruled page. The selected tab rises, takes the 
 ## Seen on
 Common indie-web pattern; no single source.
 
+Our survey of popular Neocities sites saw versions of it on:
+
+- [itinerae.shop](https://itinerae.shop/) - Five tab buttons with muffin icons jumping to anchors.
+- [unicodeangel.neocities.org](https://unicodeangel.neocities.org/) - Vertical nav table: HOME, INFO, BLOG, LINKS, CACHE.
+
 ## Anatomy
 - `.ik-navbar-folder-tabs` - root, holds tokens
 - `__tabs` - the tablist row

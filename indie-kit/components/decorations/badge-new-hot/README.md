@@ -7,6 +7,12 @@ Five attention stickers built from nested `clip-path` shapes: a 12-point burst, 
 ## Seen on
 Common indie-web pattern; no single source.
 
+Our survey of popular Neocities sites saw versions of it on:
+
+- [cinni.net](https://cinni.net/toybox/) - New and work-in-progress tags placed beside category labels.
+- [foggybear42.site](https://foggybear42.site/home) - Small NEW GIF flags updated content.
+- [gify.pet](https://gify.pet/) - NEW gif badges beside list items.
+
 ## Anatomy
 - `.ik-badge-new-hot` - root, one per sticker; variants `--new`, `--hot`, `--updated`, `--cool`, `--free`; size modifier `--sm`
 - `__face` - the coloured inner shape (the root is the outline)

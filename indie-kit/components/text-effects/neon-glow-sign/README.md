@@ -7,6 +7,10 @@ Layered text-shadows make a tube glow, a darker grey shows the unlit tubes, and 
 ## Seen on
 Common indie-web pattern; no single source.
 
+Our survey of popular Neocities sites saw versions of it on:
+
+- [divergentrays.com](https://divergentrays.com/) - Welcome banner of a palm tree in an oval with flashing neon lettering in blue, green, red and warm white.
+
 ## Anatomy
 - `.ik-neon-glow-sign` - root, tokens
 - `__switch` - checkbox drawn as a cream toggle plate with a lever; must come before `__board`

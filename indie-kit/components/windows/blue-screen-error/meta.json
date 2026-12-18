@@ -20,5 +20,6 @@
   "slots": ["explanation copy", "stop code text", "home link href", "dump speed (data-ik-speed)"],
   "js": true,
   "motion": "js",
-  "a11y": "Real link and button with visible focus; Enter follows the home link; the dump is not announced per step; reduced motion shows it complete and stops the blink."
+  "a11y": "Real link and button with visible focus; Enter follows the home link; the dump is not announced per step; reduced motion shows it complete and stops the blink.",
+  "seen_on": []
 }

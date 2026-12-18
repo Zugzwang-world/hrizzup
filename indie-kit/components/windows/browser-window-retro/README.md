@@ -7,6 +7,11 @@ A lilac, bevelled browser frame holding a tiny three-page site. Links, typed add
 ## Seen on
 Common indie-web pattern; no single source.
 
+Our survey of popular Neocities sites saw versions of it on:
+
+- [divergentrays.com](https://divergentrays.com/) - Archived 1990s screenshot of the old site shown as a retrospective.
+- [ichomancer.com](https://ichomancer.com/) - Browser-style toolbar mock: back, forward, open in tab, copy, search, download image.
+
 ## Anatomy
 - `.ik-browser-window-retro` - root and tokens
 - `__titlebar`, `__menu` - title and decorative menu row

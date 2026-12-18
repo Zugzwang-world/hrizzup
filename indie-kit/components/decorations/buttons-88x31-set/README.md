@@ -7,6 +7,15 @@ The small badges people swapped to link their sites to each other. Each is an `<
 ## Seen on
 Common indie-web pattern; no single source.
 
+Our survey of popular Neocities sites saw versions of it on:
+
+- [14-4ml.net](https://14-4ml.net/home.html) - A single 88x31 site button in the main column for linking back.
+- [bisha.neocities.org](https://bisha.neocities.org/) - A single labelled site button holding an animated gif for link-back.
+- [bluemoonfalls.com](https://bluemoonfalls.com/) - Site button image offered for linking back.
+- [bungles.net](https://bungles.net/) - Three 88x31 buttons.
+- [dreamy.neocities.org](https://dreamy.neocities.org/) - Three animated banners linking to separate projects.
+- [feelingmachine.moe](https://feelingmachine.moe/) - Two footer button gifs.
+
 ## Anatomy
 - `.ik-buttons-88x31-set` - root, one per button; variants `--hand`, `--any`, `--tea`, `--valid`, `--ring`, `--cats`, `--sound`, `--pals`, `--link`
 - `__icon` - the picture on the left

@@ -21,8 +21,14 @@
     "--ik-font": "body font stack",
     "--ik-title-font": "title font stack"
   },
-  "slots": ["note titles and dates", "starting stage (data-ik-stage)", "heading and lede", "messages in script.js"],
+  "slots": [
+    "note titles and dates",
+    "starting stage (data-ik-stage)",
+    "heading and lede",
+    "messages in script.js"
+  ],
   "js": true,
   "motion": "css",
-  "a11y": "Filters use aria-pressed; tags have descriptive labels; stage is shown by icon and word as well as colour; the message is a polite live region; the pop is skipped with reduced motion."
+  "a11y": "Filters use aria-pressed; tags have descriptive labels; stage is shown by icon and word as well as colour; the message is a polite live region; the pop is skipped with reduced motion.",
+  "seen_on": []
 }

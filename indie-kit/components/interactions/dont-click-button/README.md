@@ -7,6 +7,10 @@ A classic bit of web mischief on an industrial warning panel. Each click moves t
 ## Seen on
 Common indie-web pattern; no single source.
 
+Our survey of popular Neocities sites saw versions of it on:
+
+- [use.iframe.chat](https://use.iframe.chat/) - A Whoops section reading Made you look, lol; nothing happens.
+
 ## Anatomy
 - `.ik-dont-click-button` - root, panel and tokens; `data-stage` (0 to 7) is the current stage
 - `__plate`, `__sign` - the printed labels

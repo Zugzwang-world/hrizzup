@@ -19,8 +19,19 @@
     "--ik-font-head": "heading font",
     "--ik-font-body": "body font"
   },
-  "slots": ["site title", "tagline", "five nav links", "about text", "three dated updates", "status line", "four badge labels", "visitor number", "footer line"],
+  "slots": [
+    "site title",
+    "tagline",
+    "five nav links",
+    "about text",
+    "three dated updates",
+    "status line",
+    "four badge labels",
+    "visitor number",
+    "footer line"
+  ],
   "js": false,
   "motion": "none",
-  "a11y": "Plain landmarks with aria-current on the active link; decorative moon row is aria-hidden; no motion; light text on dark plum above 4.5:1."
+  "a11y": "Plain landmarks with aria-current on the active link; decorative moon row is aria-hidden; no motion; light text on dark plum above 4.5:1.",
+  "seen_on": []
 }

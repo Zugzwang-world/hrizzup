@@ -28,5 +28,16 @@
   "js": true,
   "motion": "css",
   "a11y": "Each tile is a real toggle button with aria-pressed, a text label and a visible focus ring; the artwork is hidden from assistive tech; reduced motion removes the hop.",
-  "seen_on": []
+  "seen_on": [
+    {
+      "site": "cloverbell.neocities.org",
+      "url": "https://cloverbell.neocities.org/",
+      "note": "Small pixel icons and picofday image."
+    },
+    {
+      "site": "xiokka.neocities.org",
+      "url": "https://xiokka.neocities.org/",
+      "note": "Pixel art pieces and a small widget in the buttons area."
+    }
+  ]
 }

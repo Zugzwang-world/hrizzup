@@ -7,6 +7,10 @@ A friendly contact form dressed as a mailbox. The letter is written on ruled pap
 ## Seen on
 Common indie-web pattern; no single source.
 
+Our survey of popular Neocities sites saw versions of it on:
+
+- [itinerae.shop](https://itinerae.shop/) - Contact form with name, email, url and message.
+
 ## Anatomy
 - `.ik-mailbox-leave-letter` - root and tokens
 - `__scene` with `__box` (`__flag`, `__body`, `__slot`, `__name`, `__post`) and `__count`

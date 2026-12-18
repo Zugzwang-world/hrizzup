@@ -7,6 +7,15 @@ The old "under construction" notice, grown up into a small panel: animated yello
 ## Seen on
 Common indie-web pattern; no single source.
 
+Our survey of popular Neocities sites saw versions of it on:
+
+- [displayman.neocities.org](https://displayman.neocities.org/) - Animated under-construction GIFs near the welcome heading.
+- [foggybear42.site](https://foggybear42.site/home) - Construction sign graphic and strikethrough links mark work in progress.
+- [liedown1.neocities.org](https://liedown1.neocities.org/) - Women-at-work animated GIF near the footer.
+- [lilithpup.dev](https://lilithpup.dev/) - Warning box saying the site is still under construction.
+- [ohmi.art](https://ohmi.art/) - WIP heading with warning icon banner at top.
+- [pseudepigraph.neocities.org](https://pseudepigraph.neocities.org/) - Under construction banner image.
+
 ## Anatomy
 - `.ik-under-construction-banner` - root, tokens and `data-ik-start`
 - `__tape` - animated hazard stripe bars

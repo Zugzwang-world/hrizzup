@@ -19,9 +19,35 @@
     "--ik-plaque-text": "plaque text",
     "--ik-glow": "selected item glow"
   },
-  "slots": ["title", "subtitle", "items (svg art, label, data-ik-name, data-ik-note)", "data-ik-start=none to start with none picked"],
+  "slots": [
+    "title",
+    "subtitle",
+    "items (svg art, label, data-ik-name, data-ik-note)",
+    "data-ik-start=none to start with none picked"
+  ],
   "js": true,
   "motion": "css",
   "a11y": "Each item is a toggle button with aria-pressed; the plaque is an aria-live region; art is hidden from screen readers and every item has a text label.",
-  "seen_on": []
+  "seen_on": [
+    {
+      "site": "jadeeverstone.com",
+      "url": "https://jadeeverstone.com/",
+      "note": "Featured zine with thumbnail, blurb and store link."
+    },
+    {
+      "site": "meowco.neocities.org",
+      "url": "https://meowco.neocities.org/",
+      "note": "My TCG partners list naming cards by set."
+    },
+    {
+      "site": "numbersstory.com",
+      "url": "https://numbersstory.com/",
+      "note": "View All Characters and Latest Literature links to collections."
+    },
+    {
+      "site": "soapbubbleseal.net",
+      "url": "https://soapbubbleseal.net/",
+      "note": "Topic pages for wardrobe, coordinates, spotlights, stationery, a database and a minidisc gallery."
+    }
+  ]
 }

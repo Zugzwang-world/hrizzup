@@ -16,7 +16,12 @@
     "--ik-scale": "how much the front figure grows as it pops",
     "--ik-radius": "corner radius of the card frame"
   },
-  "slots": ["background layer (--ik-i: 0)", "middle layers (--ik-i: 1, 2)", "front layer outside the frame (--ik-i: 3)", "caption"],
+  "slots": [
+    "background layer (--ik-i: 0)",
+    "middle layers (--ik-i: 1, 2)",
+    "front layer outside the frame (--ik-i: 3)",
+    "caption"
+  ],
   "js": true,
   "motion": "css",
   "a11y": "Also fires on keyboard focus-visible; each card carries a text description via aria-label; with reduced motion the layers stay put.",

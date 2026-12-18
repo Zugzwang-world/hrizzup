@@ -22,5 +22,21 @@
   "js": true,
   "motion": "css",
   "a11y": "The sticker word is real text beside a real link; stickers are decorative-sized, not the only cue; reduced motion stops the wobble.",
-  "seen_on": []
+  "seen_on": [
+    {
+      "site": "cinni.net",
+      "url": "https://cinni.net/toybox/",
+      "note": "New and work-in-progress tags placed beside category labels."
+    },
+    {
+      "site": "foggybear42.site",
+      "url": "https://foggybear42.site/home",
+      "note": "Small NEW GIF flags updated content."
+    },
+    {
+      "site": "gify.pet",
+      "url": "https://gify.pet/",
+      "note": "NEW gif badges beside list items."
+    }
+  ]
 }

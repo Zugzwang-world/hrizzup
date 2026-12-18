@@ -7,6 +7,15 @@ The fansite tradition of collecting badges for every fanlisting and clique you h
 ## Seen on
 Common indie-web pattern; no single source.
 
+Our survey of popular Neocities sites saw versions of it on:
+
+- [scenemime.neocities.org](https://scenemime.neocities.org/) - Grid of about 19 fanlisting buttons and about 13 quiz-result buttons.
+- [vanillamilkshake.neocities.org](https://vanillamilkshake.neocities.org/) - Grid of about 40 small linked fan badges for fanlistings, followed by clique lists.
+- [antikrist.lol](https://antikrist.lol/) - Cliques page linked in nav.
+- [artwork.neocities.org](https://artwork.neocities.org/) - Links to adopted pixels, cliques and guestbook.
+- [avenue.neocities.org](https://avenue.neocities.org/) - Rings and Cliques section with site-of-the-month and clique badges.
+- [caitsith.neocities.org](https://caitsith.neocities.org/) - Large linked images for a clique webring and a pictochat page.
+
 ## Anatomy
 - `.ik-cliques-fanlistings` - root with tokens
 - `__title`, `__sub` - heading and blurb

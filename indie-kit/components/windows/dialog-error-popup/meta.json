@@ -4,20 +4,8 @@
   "category": "windows",
   "pattern": "dialog-error-popup",
   "summary": "Text-mode guestbook app that throws a fatal error dialog: icon, details toggle, OK button, shake and a synthesised beep.",
-  "tags": [
-    "error",
-    "dialog",
-    "popup",
-    "alert",
-    "text mode",
-    "joke",
-    "modal"
-  ],
-  "aesthetics": [
-    "terminal",
-    "os-retro",
-    "pixel"
-  ],
+  "tags": ["error", "dialog", "popup", "alert", "text mode", "joke", "modal"],
+  "aesthetics": ["terminal", "os-retro", "pixel"],
   "provenance": "common-pattern",
   "sources": [],
   "tokens": {
@@ -53,6 +41,21 @@
       "site": "underwhite.neocities.org",
       "url": "https://underwhite.neocities.org/home",
       "note": "A 'Secret Unlocked' popup with a close X holding a hidden link."
+    },
+    {
+      "site": "ichomancer.com",
+      "url": "https://ichomancer.com/",
+      "note": "'System notice' warning block with warning symbols (live testing, photosensitivity, cookies)."
+    },
+    {
+      "site": "ohmi.art",
+      "url": "https://ohmi.art/",
+      "note": "Critical-error icon pair linking to a character page."
+    },
+    {
+      "site": "thegardenofmadeline.neocities.org",
+      "url": "https://thegardenofmadeline.neocities.org/",
+      "note": "Section headings with a close x glyph mimic small windows."
     }
   ]
 }

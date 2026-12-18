@@ -20,9 +20,19 @@
     "--ik-accent": "playing track highlight",
     "--ik-flip": "flip time"
   },
-  "slots": ["shelf title and hint", "the ALBUMS table in script.js (name, band, art class, four tracks)", "cover art classes in style.css"],
+  "slots": [
+    "shelf title and hint",
+    "the ALBUMS table in script.js (name, band, art class, four tracks)",
+    "cover art classes in style.css"
+  ],
   "js": true,
   "motion": "css",
   "a11y": "Each sleeve is a button with aria-expanded and a spoken name; the hidden face is removed from focus; Escape flips back; the flip is instant under reduced motion.",
-  "seen_on": []
+  "seen_on": [
+    {
+      "site": "14-4ml.net",
+      "url": "https://14-4ml.net/music",
+      "note": "Single-column release archive grouped under year headings; each release has a cover, title, date line, blurb and a native audio player plus listen/download…"
+    }
+  ]
 }

@@ -7,6 +7,12 @@ A hand-made "gif collection": pinwheel, bouncing ball, heartbeat, equaliser, typ
 ## Seen on
 Common indie-web pattern; no single source.
 
+Our survey of popular Neocities sites saw versions of it on:
+
+- [abnormalsweater.neocities.org](https://abnormalsweater.neocities.org/) - Around 150 small mixed-size thumbnails and gifs packed in a flowing wall under the intro, acting as the visual body of the page.
+- [ghostingpen.net](https://ghostingpen.net/) - One gif repeated about forty times as a footer strip.
+- [unexplainedsightingsofcowboys.neocities.org](https://unexplainedsightingsofcowboys.neocities.org/) - Strip and gallery of small character images and gifs, many unlabelled.
+
 ## Anatomy
 - `.ik-animated-tile-wall` - root with tokens
 - `__head` (`__title`, `__sub`) - construction-stripe banner

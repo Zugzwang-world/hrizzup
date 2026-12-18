@@ -22,5 +22,6 @@
   "slots": ["page text", "menu items (data-act)", "actions (act() in script.js)"],
   "js": true,
   "motion": "css",
-  "a11y": "role=menu with arrow-key navigation, Escape and focus return; opens from the menu key, Shift+F10, long-press or a visible button; reduced motion removes the animations."
+  "a11y": "role=menu with arrow-key navigation, Escape and focus return; opens from the menu key, Shift+F10, long-press or a visible button; reduced motion removes the animations.",
+  "seen_on": []
 }

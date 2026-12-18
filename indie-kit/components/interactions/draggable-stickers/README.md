@@ -7,6 +7,10 @@ A sticker board: each sticker is a real button holding a small inline SVG with a
 ## Seen on
 Common indie-web pattern; no single source.
 
+Our survey of popular Neocities sites saw versions of it on:
+
+- [kiwimeowo.neocities.org](https://kiwimeowo.neocities.org/) - Seven character images at the top that visitors can drag, with a hint line.
+
 ## Anatomy
 - `.ik-draggable-stickers` - root; optional `data-ik-store` names the storage slot
 - `__hint` - instructions note

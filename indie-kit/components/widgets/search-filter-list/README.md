@@ -7,6 +7,10 @@ A personal-site collection page (here a drawer of photocopied zines) with a live
 ## Seen on
 Common indie-web pattern; no single source.
 
+Our survey of popular Neocities sites saw versions of it on:
+
+- [keymapsgb.neocities.org](https://keymapsgb.neocities.org/) - Search pages for railways and airfields.
+
 ## Anatomy
 - `.ik-search-filter-list` - root and token holder
 - `__head`, `__title`, `__sub` - the drawer label

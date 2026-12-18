@@ -21,5 +21,6 @@
   "slots": ["title", "paragraph", "nav links", "pause button label", "the tile art (data URI in style.css)"],
   "js": true,
   "motion": "css",
-  "a11y": "Wallpaper layers are aria-hidden; a real pause button with aria-pressed stops the slide and the choice is remembered; reduced motion turns it off entirely."
+  "a11y": "Wallpaper layers are aria-hidden; a real pause button with aria-pressed stops the slide and the choice is remembered; reduced motion turns it off entirely.",
+  "seen_on": []
 }

@@ -7,6 +7,10 @@ A pure CSS sphere with a window. Ask a question (or just press the ball), it sha
 ## Seen on
 Common indie-web pattern; no single source.
 
+Our survey of popular Neocities sites saw versions of it on:
+
+- [devhank.neocities.org](https://devhank.neocities.org/) - Embedded magic 8 ball widget.
+
 ## Anatomy
 - `.ik-magic-8-ball` - root panel and tokens
 - `__title`, `__form`, `__label`, `__input`, `__shake` - the question form

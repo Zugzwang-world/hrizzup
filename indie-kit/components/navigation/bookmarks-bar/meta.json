@@ -20,7 +20,12 @@
     "--ik-text": "text colour",
     "--ik-font": "UI font"
   },
-  "slots": ["window title", "bar entries (links and folders)", "folder menu items (data-ik-page)", "page view text"],
+  "slots": [
+    "window title",
+    "bar entries (links and folders)",
+    "folder menu items (data-ik-page)",
+    "page view text"
+  ],
   "js": true,
   "motion": "none",
   "a11y": "Folders are buttons with aria-haspopup and aria-expanded and menus with menuitem links; Left and Right move along the bar, Down opens a folder, Up and Down move in a menu, Esc closes and returns focus; the current page uses aria-current.",

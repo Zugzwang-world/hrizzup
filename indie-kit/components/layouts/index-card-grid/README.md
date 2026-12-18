@@ -7,6 +7,15 @@ A directory-or-collection layout: a wooden drawer header, tab dividers and a res
 ## Seen on
 Common indie-web pattern; no single source.
 
+Our survey of popular Neocities sites saw versions of it on:
+
+- [altalenae.neocities.org](https://altalenae.neocities.org/) - Home is a grid of image-and-label tiles, one per section: music, poetry, bookshelf, tarot, shrines, notes, art, lists and more.
+- [artwork.neocities.org](https://artwork.neocities.org/) - Fifteen square quilt-style image buttons linking to seasonal or themed subpages.
+- [bluef00t.neocities.org](https://bluef00t.neocities.org/) - Each section (Art, Music, Misc, Webmaster) is a row of small image thumbnails that act as section links.
+- [caduceusthedealer.neocities.org](https://caduceusthedealer.neocities.org/) - Three linked entries each with a short pitch.
+- [cinni.net](https://cinni.net/theme/) - Four equal cards in a two-by-two grid, each with an animated thumbnail and heart-framed lowercase label.
+- [erikhoudini.com](https://erikhoudini.com/) - Image cards, each a linked banner with bold title and blurb: blog, magazine, crypt, collective.
+
 ## Anatomy
 - `.ik-index-card-grid` - root and page shell, holds the tokens
 - `__head` with `__drawer`, `__title`, `__lede` - the drawer front

@@ -7,6 +7,15 @@ A row of swatch radio buttons above a small sample homepage. Choosing a swatch c
 ## Seen on
 Common indie-web pattern; no single source.
 
+Our survey of popular Neocities sites saw versions of it on:
+
+- [aacil.neocities.org](https://aacil.neocities.org/) - Light, Cream and Dark options.
+- [bluemoonfalls.com](https://bluemoonfalls.com/) - Footer dropdown changes both the colour scheme and the header graphics of the whole site.
+- [cinni.net](https://cinni.net/) - A change-theme link near the top; a theme page offers skins, desktop icons, layouts and css snippets as a two-column grid of link cards.
+- [kiwimeowo.neocities.org](https://kiwimeowo.neocities.org/) - Selector for auto, morning, afternoon, sunset, night themes.
+- [localghost.dev](https://localghost.dev/) - Heading 'Choose a theme!' over icon buttons for seven themes (lofi city, garden, minimalist, 2003, vaporwave, 1999 and more) that reskin the whole site.
+- [nenrikido.neocities.org](https://nenrikido.neocities.org/) - Five emoji buttons switch the whole theme, with matching theme poll.
+
 ## Anatomy
 - `.ik-theme-switcher` - root; carries `data-ik-theme` (current) and `data-ik-default`
 - `__picker`, `__legend` - the fieldset of choices

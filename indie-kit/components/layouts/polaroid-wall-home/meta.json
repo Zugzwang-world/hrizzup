@@ -4,19 +4,8 @@
   "category": "layouts",
   "pattern": "polaroid-wall-home",
   "summary": "A corkboard homepage of pinned polaroids; each CSS-drawn photo is a link that straightens and lifts on hover.",
-  "tags": [
-    "snapshot",
-    "photos",
-    "corkboard",
-    "gallery",
-    "home",
-    "layout"
-  ],
-  "aesthetics": [
-    "handmade",
-    "stationery",
-    "cottagecore"
-  ],
+  "tags": ["snapshot", "photos", "corkboard", "gallery", "home", "layout"],
+  "aesthetics": ["handmade", "stationery", "cottagecore"],
   "provenance": "common-pattern",
   "sources": [],
   "tokens": {
@@ -30,11 +19,7 @@
     "--ik-font-hand": "handwriting font stack",
     "--ik-card-width": "snapshot width"
   },
-  "slots": [
-    "wall title and subtitle",
-    "six captions and hints",
-    "footer line"
-  ],
+  "slots": ["wall title and subtitle", "six captions and hints", "footer line"],
   "js": false,
   "motion": "css",
   "a11y": "Each snapshot is one link whose text is its caption; the pictures are aria-hidden decoration; hover and focus both lift the card; reduced motion removes the transition.",

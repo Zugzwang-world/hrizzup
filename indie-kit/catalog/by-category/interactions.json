@@ -1,7 +1,7 @@
 {
   "category": "interactions",
-  "generated": "2026-12-18T14:25:14.961Z",
-  "observed_patterns": 16,
+  "generated": "2026-12-18T15:02:18.537Z",
+  "observed_patterns": 17,
   "patterns": [
     {
       "pattern": "hidden-secret-link",
@@ -49,8 +49,14 @@
     {
       "pattern": "cursor-custom-set",
       "hint": "custom cursors from inline SVG",
-      "count": 2,
+      "count": 3,
       "observations": [
+        {
+          "site": "cco0orn.neocities.org",
+          "where": "https://cco0orn.neocities.org/",
+          "desc": "Custom cursor effect, credited.",
+          "standout": false
+        },
         {
           "site": "displayman.neocities.org",
           "where": "https://displayman.neocities.org/",
@@ -61,6 +67,25 @@
           "site": "liedown1.neocities.org",
           "where": "https://liedown1.neocities.org/",
           "desc": "A small cursor image link repeated at top and bottom of pages.",
+          "standout": false
+        }
+      ]
+    },
+    {
+      "pattern": "cursor-pet-follower",
+      "hint": "small original creature follows the pointer",
+      "count": 2,
+      "observations": [
+        {
+          "site": "cco0orn.neocities.org",
+          "where": "https://cco0orn.neocities.org/",
+          "desc": "Tiny floating character image drifting on the page.",
+          "standout": false
+        },
+        {
+          "site": "corruptedunicorn.neocities.org",
+          "where": "https://corruptedunicorn.neocities.org/",
+          "desc": "Neko cat that chases the pointer, linked from the heading.",
           "standout": false
         }
       ]
@@ -261,7 +286,6 @@
     "flip-card",
     "tilt-card-3d",
     "eyes-follow-cursor",
-    "cursor-pet-follower",
     "bubble-wrap-pop",
     "confetti-on-click",
     "fridge-magnets-poetry",

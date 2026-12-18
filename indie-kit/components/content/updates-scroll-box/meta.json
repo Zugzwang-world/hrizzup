@@ -23,5 +23,17 @@
   "slots": ["title", "update items (date and text)", "footer hint", "data-ik-speed"],
   "js": true,
   "motion": "css",
-  "a11y": "Scrolling pauses on hover, focus and with a labelled pause button; the duplicate loop copy is hidden from screen readers; with reduced motion the box becomes a plain scrollable list and the button is hidden."
+  "a11y": "Scrolling pauses on hover, focus and with a labelled pause button; the duplicate loop copy is hidden from screen readers; with reduced motion the box becomes a plain scrollable list and the button is hidden.",
+  "seen_on": [
+    {
+      "site": "spotofmummery.com",
+      "url": "https://spotofmummery.com/",
+      "note": "Newest Adventures and Updates & Chat! sections."
+    },
+    {
+      "site": "sygnus.org",
+      "url": "https://sygnus.org/",
+      "note": "Site Updates section."
+    }
+  ]
 }

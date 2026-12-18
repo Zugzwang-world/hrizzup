@@ -22,5 +22,6 @@
   "slots": ["frame pictures (SVG or img)", "frame captions (data-caption)", "edge numbers", "title"],
   "js": true,
   "motion": "css",
-  "a11y": "Frames are buttons with aria-current and arrow-key movement; pictures have text descriptions; smooth scrolling and fades are removed under reduced motion."
+  "a11y": "Frames are buttons with aria-current and arrow-key movement; pictures have text descriptions; smooth scrolling and fades are removed under reduced motion.",
+  "seen_on": []
 }

@@ -7,6 +7,10 @@ The terminal "digital rain" background. One drop per column steps down the canva
 ## Seen on
 Common indie-web pattern; no single source.
 
+Our survey of popular Neocities sites saw versions of it on:
+
+- [neonaut.neocities.org](https://neonaut.neocities.org/) - Matrix-style background credited in footer.
+
 ## Anatomy
 - `.ik-matrix-rain-canvas` - root, tokens and `data-ik-*` settings
 - `__canvas` - the rain (`aria-hidden`)

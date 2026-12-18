@@ -23,5 +23,36 @@
   "js": true,
   "motion": "none",
   "a11y": "Each box is a note landmark; the content note hides its details inside a native details element; the close button has an aria-label and flips to a 'show again' label.",
-  "seen_on": []
+  "seen_on": [
+    {
+      "site": "eggramen.neocities.org",
+      "url": "https://eggramen.neocities.org/",
+      "note": "Beware of lingering construction sign with handwritten marker note."
+    },
+    {
+      "site": "ne0nbandit.art",
+      "url": "https://ne0nbandit.art/",
+      "note": "Warning box with heading and bulleted list of site features: chromatic aberration, autoplay music, decorative gifs, hidden achievements."
+    },
+    {
+      "site": "aacil.neocities.org",
+      "url": "https://aacil.neocities.org/",
+      "note": "Warning pages before sensitive topics."
+    },
+    {
+      "site": "bisha.neocities.org",
+      "url": "https://bisha.neocities.org/",
+      "note": "Tiny note recommending desktop and mobile browsers."
+    },
+    {
+      "site": "blamensir.neocities.org",
+      "url": "https://blamensir.neocities.org/",
+      "note": "Notes on screen size, aligning the window to a dotted border frame, and autoplay sound."
+    },
+    {
+      "site": "bluemoonfalls.com",
+      "url": "https://bluemoonfalls.com/",
+      "note": "Notices: JavaScript-needed note, hard-refresh tip, and a lost-media call for help."
+    }
+  ]
 }

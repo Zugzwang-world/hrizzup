@@ -9,7 +9,7 @@ A narrow page with a header drawing, a short welcome with a find-a-page filter, 
 
 ## Anatomy
 1. `__header` - picture and title
-2. `__intro` - welcome and filter
+2. `__intro` - welcome, an "on the desk this week" note (`__now`) and filter
 3. `__nav` / `__links` - symbol links (`decorated-unicode-headings`, `sidebar-link-boxes`; the `__old` label is `new:struck-through-nav-label`)
 4. `__rule` - divider
 5. `__webring` - badge (`webring-badge-widget`)

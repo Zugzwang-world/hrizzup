@@ -7,6 +7,10 @@ Four original sprites (a mushroom, a robot, a cat and a ghost) drawn from text m
 ## Seen on
 Common indie-web pattern; no single source.
 
+Our survey of popular Neocities sites saw versions of it on:
+
+- [artwork.neocities.org](https://artwork.neocities.org/) - Row of about eleven small character gifs.
+
 ## Anatomy
 - `.ik-pixel-art-showcase` - root, tokens, `data-ik-scale` (pixels per sprite pixel)
 - `__title` and `__name` - the window bar

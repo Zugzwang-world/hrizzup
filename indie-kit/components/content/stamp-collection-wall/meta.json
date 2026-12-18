@@ -22,5 +22,11 @@
   "js": true,
   "motion": "css",
   "a11y": "Each stamp is a toggle button with aria-pressed and a live count and detail line; blinkies pulse gently under 1 Hz and stop under reduced motion.",
-  "seen_on": []
+  "seen_on": [
+    {
+      "site": "liedown1.neocities.org",
+      "url": "https://liedown1.neocities.org/figures.html",
+      "note": "Plain headings (blinkies, stamps, itty bitty, bumperstickers, barriers, small gifs, large gifs) each followed by a run of inline images sorted by size and type."
+    }
+  ]
 }

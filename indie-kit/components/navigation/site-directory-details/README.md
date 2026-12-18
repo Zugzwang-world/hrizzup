@@ -7,6 +7,11 @@ A sitemap that folds away. Each section is a wooden drawer built from a native `
 ## Seen on
 Common indie-web pattern; no single source.
 
+Our survey of popular Neocities sites saw versions of it on:
+
+- [keysklubhouse.com](https://keysklubhouse.com/index2.html) - Two large nested link menus grouped into personal, art, graphics, collectibles and virtual items, plus sitemap.
+- [solflo.neocities.org](https://solflo.neocities.org/) - Collapsible sections using details tags (mentioned).
+
 ## Anatomy
 - `.ik-site-directory-details` - root `nav` (the cabinet)
 - `__head`, `__title`, `__sub`, `__tools`, `__btn` - heading and the Open all / Close all buttons (`data-ik-action="open"` or `"close"`)

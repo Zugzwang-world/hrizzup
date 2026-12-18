@@ -7,6 +7,10 @@ Dig squares to reveal how many mines touch them, flag the ones you suspect and c
 ## Seen on
 Common indie-web pattern; no single source.
 
+Our survey of popular Neocities sites saw versions of it on:
+
+- [howsoonisnow.org](https://howsoonisnow.org/) - Playable Minesweeper.
+
 ## Anatomy
 - `.ik-minesweeper-lite` - root; `data-ik-cols`, `data-ik-rows`, `data-ik-mines`
 - `__titlebar`, `__menu` - the window dressing

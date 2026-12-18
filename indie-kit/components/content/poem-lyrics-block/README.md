@@ -7,6 +7,10 @@ Poems and song words deserve better than a wall of text. This block keeps line b
 ## Seen on
 Common indie-web pattern; no single source.
 
+Our survey of popular Neocities sites saw versions of it on:
+
+- [hillhouse.neocities.org](https://hillhouse.neocities.org/) - Quoted novel passage about the house standing against its hills.
+
 ## Anatomy
 - `.ik-poem-lyrics-block` - root, tokens, `data-ik-tempo` (milliseconds per line)
 - `__head` with `__kicker`, `__title`, `__by`

@@ -24,5 +24,6 @@
   "slots": ["legends", "option labels", "star count (add or remove radio and label pairs, in reverse order)"],
   "js": false,
   "motion": "css",
-  "a11y": "Genuine inputs inside labels and fieldsets, so keyboard, arrow-key radio groups and screen readers work; stars have hidden text; reduced motion removes the pop."
+  "a11y": "Genuine inputs inside labels and fieldsets, so keyboard, arrow-key radio groups and screen readers work; stars have hidden text; reduced motion removes the pop.",
+  "seen_on": []
 }

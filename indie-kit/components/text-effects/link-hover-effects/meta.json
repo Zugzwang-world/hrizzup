@@ -22,5 +22,11 @@
   "js": false,
   "motion": "css",
   "a11y": "Every effect also fires on keyboard focus and has a visible focus outline; with reduced motion the effects switch instantly without sliding.",
-  "seen_on": []
+  "seen_on": [
+    {
+      "site": "arkmsworld.neocities.org",
+      "url": "https://arkmsworld.neocities.org/",
+      "note": "A single inline word link in italic body copy is the only way forward."
+    }
+  ]
 }

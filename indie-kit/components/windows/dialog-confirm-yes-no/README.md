@@ -5,7 +5,11 @@ A kawaii question dialog with two buttons, where the No button is a little shy.
 A cute confirm box: gingham desktop, candy-stripe title bar, a round "?" bubble and two pill buttons. On a mouse the No button hops away a few times before it gives in. Whatever you choose gets a reply, and "Ask again" resets the box. Use it for a guestbook question, a poll or a gentle joke.
 
 ## Seen on
-Common indie-web pattern.
+Common indie-web pattern; no single source.
+
+Our survey of popular Neocities sites saw versions of it on:
+
+- [vulpecula.neocities.org](https://vulpecula.neocities.org/) - Gate asking to proceed with bracketed '[ > yes ]' and '[ > no ]' buttons after a warning about bones and taxidermy imagery.
 
 ## Anatomy
 - `.ik-dialog-confirm-yes-no` - root, tokens, `data-ik-dodges` (how many hops, 0 to turn off)

@@ -20,7 +20,14 @@
     "--ik-font": "font stack",
     "--ik-unroll-time": "how long rolling takes"
   },
-  "slots": ["heading", "body paragraphs", "signature", "seal letter", "button labels", "data-ik-start=rolled to begin closed"],
+  "slots": [
+    "heading",
+    "body paragraphs",
+    "signature",
+    "seal letter",
+    "button labels",
+    "data-ik-start=rolled to begin closed"
+  ],
   "js": true,
   "motion": "css",
   "a11y": "A real button with aria-expanded controls the scroll; rolled content is inert so it leaves the tab order; reduced motion makes it open and close instantly.",

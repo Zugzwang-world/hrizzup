@@ -7,6 +7,15 @@ The "find me" box of a personal site. A loud sunset-gradient sidebar holds an av
 ## Seen on
 Common indie-web pattern; no single source.
 
+Our survey of popular Neocities sites saw versions of it on:
+
+- [3599.neocities.org](https://3599.neocities.org/) - Two-column table of social links.
+- [bisha.neocities.org](https://bisha.neocities.org/) - Small text link to the profile page marked with an angle bracket.
+- [corru.works](https://corru.works/) - Row of about eleven outside profiles.
+- [eldritchdata.neocities.org](https://eldritchdata.neocities.org/) - Contact block with handles and key fingerprints in plain text.
+- [emreed.net](https://emreed.net/) - Bold link row: blog/RSS, itch.io, fediverse, newsletter, email, bluesky.
+- [ghostingpen.net](https://ghostingpen.net/) - Three by two grid of small icon buttons under a WHERE AM I heading.
+
 ## Anatomy
 - `.ik-contact-links-card` - root with tokens
 - `__side` with `__avatar`, `__open` (`__light`) and `__time` (`__clock`)

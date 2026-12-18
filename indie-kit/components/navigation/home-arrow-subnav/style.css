@@ -22,7 +22,7 @@
   color: var(--ik-ink);
   background: var(--ik-bg);
   width: min(100%, 940px);
-  min-height: min(100vh, 600px);
+  min-height: 0;
   box-sizing: border-box;
   border-left: 2px solid var(--ik-line);
   border-right: 2px solid var(--ik-line);
@@ -67,3 +67,6 @@
 @media (prefers-reduced-motion: reduce) {
   .ik-home-arrow-subnav__home span, .ik-home-arrow-subnav__sub a span { transition: none; }
 }
+
+/* Demo only: fill the demo page; the lifted component sizes to its container. */
+.ik-demo__stage .ik-home-arrow-subnav { min-height: min(100vh, 600px); }

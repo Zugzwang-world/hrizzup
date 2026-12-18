@@ -22,5 +22,22 @@
   "slots": ["pictures", "placard title, artist, year, medium", "artist notes (data-note)", "gallery name"],
   "js": true,
   "motion": "css",
-  "a11y": "Frames are buttons with aria-pressed; notes announced politely; spotlight is decorative; transitions removed under reduced motion."
+  "a11y": "Frames are buttons with aria-pressed; notes announced politely; spotlight is decorative; transitions removed under reduced motion.",
+  "seen_on": [
+    {
+      "site": "daliwali.neocities.org",
+      "url": "https://daliwali.neocities.org/",
+      "note": "Art section of about twenty-one thumbnails each with a title."
+    },
+    {
+      "site": "feelingmachine.moe",
+      "url": "https://feelingmachine.moe/",
+      "note": "Gallery and archive of commissions and personal work."
+    },
+    {
+      "site": "koy.fish",
+      "url": "https://koy.fish/",
+      "note": "Sections for stylized banners and rendered illustrations."
+    }
+  ]
 }

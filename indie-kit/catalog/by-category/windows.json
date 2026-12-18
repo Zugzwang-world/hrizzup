@@ -1,7 +1,7 @@
 {
   "category": "windows",
-  "generated": "2026-12-18T14:25:14.961Z",
-  "observed_patterns": 15,
+  "generated": "2026-12-18T15:02:18.537Z",
+  "observed_patterns": 16,
   "patterns": [
     {
       "pattern": "dialog-error-popup",
@@ -37,7 +37,7 @@
     {
       "pattern": "window-win9x",
       "hint": "classic grey bevel window with title bar and control buttons",
-      "count": 3,
+      "count": 4,
       "observations": [
         {
           "site": "lazer-bunny.neocities.org",
@@ -55,6 +55,12 @@
           "site": "eggramen.neocities.org",
           "where": "https://eggramen.neocities.org/",
           "desc": "Heading with minimise, maximise, close glyphs.",
+          "standout": false
+        },
+        {
+          "site": "qtbeans.neocities.org",
+          "where": "https://qtbeans.neocities.org/",
+          "desc": "Webring widget presented as a classic OS dialog.",
           "standout": false
         }
       ]
@@ -98,6 +104,25 @@
       ]
     },
     {
+      "pattern": "tooltip-balloon",
+      "hint": "yellow tooltip and balloon help",
+      "count": 2,
+      "observations": [
+        {
+          "site": "blackmagegaming.com",
+          "where": "https://blackmagegaming.com/",
+          "desc": "Desktop-style game icon in footer with tooltip showing a fake file path.",
+          "standout": true
+        },
+        {
+          "site": "kopawz.neocities.org",
+          "where": "https://kopawz.neocities.org/",
+          "desc": "Site button with tooltip warning against hotlinking.",
+          "standout": false
+        }
+      ]
+    },
+    {
       "pattern": "boot-screen-intro",
       "hint": "boot or BIOS text sequence as site intro",
       "count": 1,
@@ -119,6 +144,19 @@
           "site": "hbaguette.neocities.org",
           "where": "https://hbaguette.neocities.org/",
           "desc": "Title image flanked by left and right CRT frame gifs.",
+          "standout": true
+        }
+      ]
+    },
+    {
+      "pattern": "dialog-confirm-yes-no",
+      "hint": "question dialog with two buttons",
+      "count": 1,
+      "observations": [
+        {
+          "site": "vulpecula.neocities.org",
+          "where": "https://vulpecula.neocities.org/",
+          "desc": "Gate asking to proceed with bracketed '[ > yes ]' and '[ > no ]' buttons after a warning about bones and taxidermy imagery.",
           "standout": true
         }
       ]
@@ -215,19 +253,6 @@
       ]
     },
     {
-      "pattern": "tooltip-balloon",
-      "hint": "yellow tooltip and balloon help",
-      "count": 1,
-      "observations": [
-        {
-          "site": "kopawz.neocities.org",
-          "where": "https://kopawz.neocities.org/",
-          "desc": "Site button with tooltip warning against hotlinking.",
-          "standout": false
-        }
-      ]
-    },
-    {
       "pattern": "window-draggable",
       "hint": "draggable windows with focus stacking",
       "count": 1,
@@ -247,7 +272,6 @@
     "window-aqua-glossy",
     "window-terminal",
     "window-minimise-taskbar",
-    "dialog-confirm-yes-no",
     "popup-cascade",
     "system-tray-clock",
     "notepad-app",

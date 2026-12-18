@@ -22,8 +22,36 @@
     "--ik-fps": "starting speed",
     "--ik-width": "maximum width"
   },
-  "slots": ["sprite sheets (SVG with data-anim and data-frames)", "animation radios", "title and file name", "data-ik-fps", "data-ik-zoom"],
+  "slots": [
+    "sprite sheets (SVG with data-anim and data-frames)",
+    "animation radios",
+    "title and file name",
+    "data-ik-fps",
+    "data-ik-zoom"
+  ],
   "js": true,
   "motion": "css",
-  "a11y": "Native radios, range and buttons; frame readout is polite; frame stepping works while paused; starts paused under reduced motion."
+  "a11y": "Native radios, range and buttons; frame readout is polite; frame stepping works while paused; starts paused under reduced motion.",
+  "seen_on": [
+    {
+      "site": "divergentrays.com",
+      "url": "https://divergentrays.com/",
+      "note": "Animated diagram of an X-ray tube beam diverging."
+    },
+    {
+      "site": "doqmeat.neocities.org",
+      "url": "https://doqmeat.neocities.org/",
+      "note": "Two cat gifs bracketing the message."
+    },
+    {
+      "site": "numbersstory.com",
+      "url": "https://numbersstory.com/",
+      "note": "Animated GIFs of characters darting across."
+    },
+    {
+      "site": "tophatcats.neocities.org",
+      "url": "https://tophatcats.neocities.org/",
+      "note": "Visual-kei gifs and pixel icons (mentioned)."
+    }
+  ]
 }

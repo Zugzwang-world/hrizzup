@@ -7,6 +7,12 @@ A board of original vinyl-style stickers (toast, cool star, mushroom, cassette, 
 ## Seen on
 Common indie-web pattern; no single source.
 
+Our survey of popular Neocities sites saw versions of it on:
+
+- [caehdus.neocities.org](https://caehdus.neocities.org/) - Header cluster of a butterfly, stars, flower and animated title, and a row of four stickers under the thoughts heading.
+- [frammyjammy.com](https://frammyjammy.com/) - Rows of sticker images used as section decoration.
+- [fuchi.neocities.org](https://fuchi.neocities.org/) - Sticker graphic linking out to a sticker-book site.
+
 ## Anatomy
 - `.ik-sticker-pack` - the root; `data-ik-step` sets the arrow-key step in percent
 - `__board` - the lid the stickers live on

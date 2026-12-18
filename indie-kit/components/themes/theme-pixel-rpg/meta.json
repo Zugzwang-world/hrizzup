@@ -4,18 +4,8 @@
   "category": "themes",
   "pattern": "theme-pixel-rpg",
   "summary": "A blue-window pixel RPG homepage skin: stepped pixel borders, a pointing-hand cursor menu, HP bars and a gold counter.",
-  "tags": [
-    "theme",
-    "pixel",
-    "rpg",
-    "menu",
-    "retro-game",
-    "arcade"
-  ],
-  "aesthetics": [
-    "pixel",
-    "arcade"
-  ],
+  "tags": ["theme", "pixel", "rpg", "menu", "retro-game", "arcade"],
+  "aesthetics": ["pixel", "arcade"],
   "provenance": "common-pattern",
   "sources": [],
   "tokens": {
@@ -42,5 +32,6 @@
   ],
   "js": false,
   "motion": "css",
-  "a11y": "White and yellow text on deep blue is above 7:1; selected menu items are marked by a pointer glyph and colour; the sprite bobs and cursor wiggle are tiny and stop under reduced motion."
+  "a11y": "White and yellow text on deep blue is above 7:1; selected menu items are marked by a pointer glyph and colour; the sprite bobs and cursor wiggle are tiny and stop under reduced motion.",
+  "seen_on": []
 }

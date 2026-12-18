@@ -23,5 +23,6 @@
   "slots": ["brand name", "hint text", "the doodle drawn in preset() in script.js"],
   "js": true,
   "motion": "css",
-  "a11y": "Knobs are focusable sliders driven by arrow keys, the screen also takes arrow keys, and the shake animation is replaced by an instant clear under reduced motion."
+  "a11y": "Knobs are focusable sliders driven by arrow keys, the screen also takes arrow keys, and the shake animation is replaced by an instant clear under reduced motion.",
+  "seen_on": []
 }

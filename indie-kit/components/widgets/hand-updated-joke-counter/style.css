@@ -117,3 +117,9 @@
 @media (prefers-reduced-motion: reduce) {
   .ik-hand-updated-joke-counter__num--wrote { animation: none; }
 }
+
+/* Chalk list of jokes on file: a peek at the evidence behind the number. */
+.ik-hand-updated-joke-counter__file { margin: 10px 0 4px; font-size: 15px; line-height: 1.45; }
+.ik-hand-updated-joke-counter__file summary { cursor: pointer; text-decoration: underline dashed; text-underline-offset: 4px; }
+.ik-hand-updated-joke-counter__file summary:focus-visible { outline: 2px dashed currentColor; outline-offset: 3px; }
+.ik-hand-updated-joke-counter__file ol { margin: 6px 0 0; padding-left: 22px; }

@@ -15,7 +15,10 @@
     "--ik-distance": "size of the first, biggest jolt",
     "--ik-angle": "size of the matching tilt"
   },
-  "slots": ["any element", "the trigger: set data-ik-hit=\"shake\" on the element, then remove it on animationend"],
+  "slots": [
+    "any element",
+    "the trigger: set data-ik-hit=\"shake\" on the element, then remove it on animationend"
+  ],
   "js": true,
   "motion": "css",
   "a11y": "Shakes only follow the visitor's own press and have an on/off switch; under reduced motion or with the switch off a hit becomes a single brief brightening with no movement.",

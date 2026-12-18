@@ -7,6 +7,10 @@ A chunky beige monitor on a stand. The curved glass shows an amber-phosphor bull
 ## Seen on
 Common indie-web pattern; no single source.
 
+Our survey of popular Neocities sites saw versions of it on:
+
+- [hbaguette.neocities.org](https://hbaguette.neocities.org/) - Title image flanked by left and right CRT frame gifs.
+
 ## Anatomy
 - `.ik-crt-monitor-frame` - root; tokens and `data-ik-power` (`on` or `off`)
 - `__case`, `__bezel`, `__glass` - the plastic, the sunken bezel and the curved glass

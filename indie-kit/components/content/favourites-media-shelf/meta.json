@@ -19,8 +19,19 @@
     "--ik-accent": "kind label colour",
     "--ik-focus": "selected and focus ring"
   },
-  "slots": ["shelf title", "items (data-title, data-kind, data-note on each button)", "spine colours (--ik-c per item)"],
+  "slots": [
+    "shelf title",
+    "items (data-title, data-kind, data-note on each button)",
+    "spine colours (--ik-c per item)"
+  ],
   "js": true,
   "motion": "css",
-  "a11y": "Each item is a real button with aria-pressed; the note card is a polite live region; Tab reaches every item; selected items are outlined as well as lifted; with reduced motion items do not slide."
+  "a11y": "Each item is a real button with aria-pressed; the note card is a polite live region; Tab reaches every item; selected items are outlined as well as lifted; with reduced motion items do not slide.",
+  "seen_on": [
+    {
+      "site": "xiokka.neocities.org",
+      "url": "https://xiokka.neocities.org/",
+      "note": "Favourites lists of movies, series, music artists, games grouped by platform, and manga, each with a small image."
+    }
+  ]
 }

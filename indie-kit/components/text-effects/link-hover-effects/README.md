@@ -7,6 +7,10 @@ A set of drop-in hover styles for links. Each is a modifier class on `.ik-link-h
 ## Seen on
 Common indie-web pattern; no single source.
 
+Our survey of popular Neocities sites saw versions of it on:
+
+- [arkmsworld.neocities.org](https://arkmsworld.neocities.org/) - A single inline word link in italic body copy is the only way forward.
+
 ## Anatomy
 - `.ik-link-hover-effects` - root; tokens live here
 - `__link` - the shared link base

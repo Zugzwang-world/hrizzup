@@ -26,5 +26,21 @@
   "js": true,
   "motion": "none",
   "a11y": "Every pad is a real button labelled with its name and key; the readout is a polite live region; the press effect is instant and not animated.",
-  "seen_on": []
+  "seen_on": [
+    {
+      "site": "fauux.neocities.org",
+      "url": "https://fauux.neocities.org/",
+      "note": "Footer links to raw sound files."
+    },
+    {
+      "site": "horrorgifs.neocities.org",
+      "url": "https://horrorgifs.neocities.org/",
+      "note": "Scary sounds wav offered as plain download link."
+    },
+    {
+      "site": "tabf5.com",
+      "url": "https://tabf5.com/museum",
+      "note": "Clicking a device image plays a sound sample."
+    }
+  ]
 }

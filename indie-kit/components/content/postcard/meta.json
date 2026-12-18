@@ -18,7 +18,13 @@
     "--ik-greet-shadow": "greeting drop-shadow colour",
     "--ik-flip-time": "flip duration"
   },
-  "slots": ["greeting and place name", "picture caption", "message", "address lines", "stamp and postmark SVG"],
+  "slots": [
+    "greeting and place name",
+    "picture caption",
+    "message",
+    "address lines",
+    "stamp and postmark SVG"
+  ],
   "js": true,
   "motion": "css",
   "a11y": "The hidden side is aria-hidden; a button with aria-pressed turns the card, and clicking the card works too; reduced motion makes the flip instant.",

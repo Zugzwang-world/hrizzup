@@ -23,5 +23,16 @@
   "js": true,
   "motion": "css",
   "a11y": "Tiles are buttons; chips use aria-pressed; the viewer is a modal with arrow keys, Escape, focus trap and focus return; reduced motion removes hover transitions.",
-  "seen_on": []
+  "seen_on": [
+    {
+      "site": "substack.net",
+      "url": "https://substack.net/",
+      "note": "Dense wrapping grid of ~80 uncaptioned thumbnails, each linking to a separate work or project folder."
+    },
+    {
+      "site": "zhongvie.neocities.org",
+      "url": "https://zhongvie.neocities.org/",
+      "note": "Masonry grid with lightbox shown as a test section."
+    }
+  ]
 }

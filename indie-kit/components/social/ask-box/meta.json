@@ -23,5 +23,6 @@
   "slots": ["title", "blurb", "placeholder", "answered questions", "character limit (data-ik-max)"],
   "js": true,
   "motion": "css",
-  "a11y": "Labelled textarea, status region for feedback, count shown as text, reduced motion skips the slip drop."
+  "a11y": "Labelled textarea, status region for feedback, count shown as text, reduced motion skips the slip drop.",
+  "seen_on": []
 }

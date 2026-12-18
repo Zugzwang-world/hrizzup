@@ -20,7 +20,10 @@
     "--ik-ease-spring": "bounces around the finish (linear() curve)",
     "--ik-ease-steps": "six chunky hops"
   },
-  "slots": ["any element to race (modifiers --linear, --swift, --smooth, --back, --spring, --steps pick the curve)", "lane labels and curve drawings"],
+  "slots": [
+    "any element to race (modifiers --linear, --swift, --smooth, --back, --spring, --steps pick the curve)",
+    "lane labels and curve drawings"
+  ],
   "js": true,
   "motion": "css",
   "a11y": "Racers are decorative or ordinary elements; every control is a real button, switch or radio; the demo can pause or restart; with reduced motion nothing runs.",

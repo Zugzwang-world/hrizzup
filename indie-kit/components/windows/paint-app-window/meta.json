@@ -20,7 +20,11 @@
     "--ik-select": "selected tool colour",
     "--ik-ink": "interface text colour"
   },
-  "slots": ["title text", "palette colours (COLOURS in script.js)", "canvas size (width and height attributes)"],
+  "slots": [
+    "title text",
+    "palette colours (COLOURS in script.js)",
+    "canvas size (width and height attributes)"
+  ],
   "js": true,
   "motion": "none",
   "a11y": "Tools and colours are buttons with pressed state; the canvas is focusable and can be drawn on with arrow keys, Space and Shift; the status line is a live region.",

@@ -23,5 +23,6 @@
   "slots": ["window titles", "file entries and previews", "to-do text", "window positions"],
   "js": true,
   "motion": "css",
-  "a11y": "Window controls are labelled buttons with visible focus; the file list is a keyboard listbox; dragging is optional; reduced motion stops the meter."
+  "a11y": "Window controls are labelled buttons with visible focus; the file list is a keyboard listbox; dragging is optional; reduced motion stops the meter.",
+  "seen_on": []
 }

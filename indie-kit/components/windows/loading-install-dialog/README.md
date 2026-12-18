@@ -7,6 +7,10 @@ A gentle joke dressed as software: tick the licence box, press Install, and watc
 ## Seen on
 Common indie-web pattern; no single source.
 
+Our survey of popular Neocities sites saw versions of it on:
+
+- [unicodeangel.neocities.org](https://unicodeangel.neocities.org/) - Loader spinner image at top and dotted loader GIF as divider.
+
 ## Anatomy
 - `.ik-loading-install-dialog` - root and tokens
 - `__titlebar` - title

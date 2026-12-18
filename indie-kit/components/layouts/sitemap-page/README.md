@@ -7,6 +7,15 @@ A sitemap that behaves like a directory listing: green phosphor text, box-drawn 
 ## Seen on
 Common indie-web pattern; no single source.
 
+Our survey of popular Neocities sites saw versions of it on:
+
+- [liedown1.neocities.org](https://liedown1.neocities.org/sitemap) - Bulleted list of about 22 pages with tiny animated 'new' GIFs beside some, plus a second heading listing pages of a sister site.
+- [hillhouse.neocities.org](https://hillhouse.neocities.org/) - Pages in progress list: fashion inspo, pixel club, gallery, mixtapes, covers, poems.
+- [incessantpain.neocities.org](https://incessantpain.neocities.org/) - Sitemap link in the footer.
+- [ita.toys](https://ita.toys/) - Plain text nav at bottom to blog, crafts, diary, scans, profile, wardrobe, itacore, links, updates.
+- [mism4tchedsocks.neocities.org](https://mism4tchedsocks.neocities.org/) - Map link at top and bottom.
+- [pixelglade.neocities.org](https://pixelglade.neocities.org/) - Text lists sections like freebies, resources, favourites and sitemap.
+
 ## Anatomy
 - `.ik-sitemap-page` - shell
 - `__head`, `__title`, `__intro`, `__tools`, `__btn` - header and controls

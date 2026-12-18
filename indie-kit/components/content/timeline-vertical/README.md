@@ -7,6 +7,10 @@ A personal-history timeline: dated entries hang off a central dotted line, alter
 ## Seen on
 Common indie-web pattern; no single source.
 
+Our survey of popular Neocities sites saw versions of it on:
+
+- [exo.pet](https://exo.pet/) - Three dated subsections of long prose.
+
 ## Anatomy
 - `.ik-timeline-vertical` - root, tokens
 - `__title`, `__intro` - heading and blurb

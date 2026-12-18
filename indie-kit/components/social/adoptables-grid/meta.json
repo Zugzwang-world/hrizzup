@@ -23,5 +23,26 @@
   "js": true,
   "motion": "css",
   "a11y": "Every adopt button names its pet; results announced in a status line; the code field is labelled and read-only; hop animation is disabled with reduced motion.",
-  "seen_on": []
+  "seen_on": [
+    {
+      "site": "blinkie-net.neocities.org",
+      "url": "https://blinkie-net.neocities.org/",
+      "note": "Animated censor-bar badge linking to an adoption page."
+    },
+    {
+      "site": "dreamy.neocities.org",
+      "url": "https://dreamy.neocities.org/",
+      "note": "Adopts section in the art nav."
+    },
+    {
+      "site": "sakuraducky.neocities.org",
+      "url": "https://sakuraducky.neocities.org/",
+      "note": "Adoptables as a top-level section."
+    },
+    {
+      "site": "thegardenofmadeline.neocities.org",
+      "url": "https://thegardenofmadeline.neocities.org/",
+      "note": "Adopts section of clown images."
+    }
+  ]
 }

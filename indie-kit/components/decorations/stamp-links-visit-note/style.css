@@ -33,7 +33,7 @@
   transition: transform var(--ik-lift) ease;
 }
 .ik-stamp-links-visit-note__stamp svg { display: block; width: 100%; height: auto; }
-.ik-stamp-links-visit-note__label { display: block; text-align: center; font-size: 12px; padding: 3px 0 2px; letter-spacing: .04em; }
+.ik-stamp-links-visit-note__label { display: block; text-align: center; font-size: clamp(14px, 3.6vw, 15px); padding: 3px 0 2px; letter-spacing: .04em; }
 .ik-stamp-links-visit-note__stamp:nth-child(odd) { transform: rotate(-1.5deg); }
 .ik-stamp-links-visit-note__sheet li:nth-child(even) .ik-stamp-links-visit-note__stamp { transform: rotate(1.8deg); }
 .ik-stamp-links-visit-note__sheet li:nth-child(odd) .ik-stamp-links-visit-note__stamp { transform: rotate(-1.6deg); }

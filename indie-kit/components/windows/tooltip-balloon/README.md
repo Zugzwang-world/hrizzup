@@ -7,6 +7,11 @@ Two kinds of little help text from the era of grey desktop software. A tooltip i
 ## Seen on
 Common indie-web pattern; no single source.
 
+Our survey of popular Neocities sites saw versions of it on:
+
+- [blackmagegaming.com](https://blackmagegaming.com/) - Desktop-style game icon in footer with tooltip showing a fake file path.
+- [kopawz.neocities.org](https://kopawz.neocities.org/) - Site button with tooltip warning against hotlinking.
+
 ## Anatomy
 - `.ik-tooltip-balloon` - root, the whole scene; holds tokens and `data-ik-*` settings
 - `__window`, `__titlebar`, `__toolbar`, `__body` - the bevelled window the demo lives in

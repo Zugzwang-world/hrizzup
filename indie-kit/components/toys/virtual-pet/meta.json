@@ -25,5 +25,36 @@
   "js": true,
   "motion": "css",
   "a11y": "Real buttons with focus rings, Sleep has aria-pressed, captions are a polite live region; reduced motion stops the animations.",
-  "seen_on": []
+  "seen_on": [
+    {
+      "site": "caitsith.neocities.org",
+      "url": "https://caitsith.neocities.org/",
+      "note": "Four small tamaNOTchi pet images, each linking to its pet page."
+    },
+    {
+      "site": "gify.pet",
+      "url": "https://gify.pet/",
+      "note": "Embeddable pets with name, element, sprite type, map and colour options carried in the address."
+    },
+    {
+      "site": "ginacities.com",
+      "url": "https://ginacities.com/",
+      "note": "'My pet doggy' section with embedded Godot game to adopt a dog."
+    },
+    {
+      "site": "shens.world",
+      "url": "https://shens.world/",
+      "note": "Click-to-feed 'tamaNOTchi' images."
+    },
+    {
+      "site": "alicesdumbstuff.neocities.org",
+      "url": "https://alicesdumbstuff.neocities.org/main/main.html",
+      "note": "Tamagotchi-style click-to-feed element presented with a scrolling banner."
+    },
+    {
+      "site": "caehdus.neocities.org",
+      "url": "https://caehdus.neocities.org/",
+      "note": "Clickable pet banner linking out to a feed-the-pet page."
+    }
+  ]
 }

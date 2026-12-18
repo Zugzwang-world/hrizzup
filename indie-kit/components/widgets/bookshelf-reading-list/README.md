@@ -7,6 +7,10 @@ Two shelves of CSS-drawn spines in different heights, widths and colours. A gold
 ## Seen on
 Common indie-web pattern; no single source.
 
+Our survey of popular Neocities sites saw versions of it on:
+
+- [daliwali.neocities.org](https://daliwali.neocities.org/) - Bookshelf page linked from the intro nav, next to inventory and links.
+
 ## Anatomy
 - `.ik-bookshelf-reading-list` - root and token holder
 - `__head`, `__title`, `__sub` and `__legend` with `__filter` buttons

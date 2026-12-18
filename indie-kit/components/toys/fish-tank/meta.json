@@ -20,7 +20,11 @@
     "--ik-button-dark": "button shadow edge",
     "--ik-light": "lamp strength"
   },
-  "slots": ["tank title", "fish names and colours (SPECIES in script.js)", "starting fish count (data-ik-fish)"],
+  "slots": [
+    "tank title",
+    "fish names and colours (SPECIES in script.js)",
+    "starting fish count (data-ik-fish)"
+  ],
   "js": true,
   "motion": "js",
   "a11y": "Buttons are real and focusable, with a keyboard alternative to clicking the water; status is a live region; reduced motion slows fish and stops bubbles.",

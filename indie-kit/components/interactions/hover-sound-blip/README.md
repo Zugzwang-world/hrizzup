@@ -7,6 +7,10 @@ A navigation menu dressed as a little 1980s synthesiser. Sweeping the pointer or
 ## Seen on
 Common indie-web pattern; no single source.
 
+Our survey of popular Neocities sites saw versions of it on:
+
+- [bridget.party](https://bridget.party/roomfall) - Each object has its own sound (door creak, piano, PC startup, drawer, calendar flip, vent) tied to hover or click, over an ambient room tone.
+
 ## Anatomy
 - `.ik-hover-sound-blip` - root, tokens
 - `__top` > `__title`, `__lcd` (`__lcd-note`, `__lcd-text`) - heading and display

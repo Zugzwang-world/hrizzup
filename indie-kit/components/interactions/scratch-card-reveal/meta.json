@@ -18,7 +18,13 @@
     "--ik-win": "winner message colour",
     "--ik-symbol-size": "size of the hidden symbols"
   },
-  "slots": ["brand and title text", "rule and small print", "symbol set (script.js)", "win odds (data-ik-win-odds)", "result messages"],
+  "slots": [
+    "brand and title text",
+    "rule and small print",
+    "symbol set (script.js)",
+    "win odds (data-ik-win-odds)",
+    "result messages"
+  ],
   "js": true,
   "motion": "js",
   "a11y": "Each panel is a keyboard button that scratches itself on Enter; hidden symbols are revealed to screen readers when uncovered and the result is a live region; reduced motion removes the foil at once.",

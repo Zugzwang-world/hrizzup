@@ -7,6 +7,15 @@ The "about me" box every personal page opens with: a picture, a name, a few fact
 ## Seen on
 Common indie-web pattern; no single source.
 
+Our survey of popular Neocities sites saw versions of it on:
+
+- [emreed.net](https://emreed.net/) - Portrait, short bio paragraph.
+- [jadeeverstone.com](https://jadeeverstone.com/) - Greeting from the artist introducing themselves as illustrator and comic maker.
+- [koy.fish](https://koy.fish/) - Short bio of the illustrator.
+- [linwood.neocities.org](https://linwood.neocities.org/) - Welcome heading with 'what's going on here?' subheading and intro paragraph.
+- [meyyebs.neocities.org](https://meyyebs.neocities.org/) - Short intro stating the mood goal and promising silly fonts and pixels later, ending with a two-word tagline separated by slashes.
+- [plasticdino.net](https://plasticdino.net/) - Profile with small icon-labelled fields (name, age, pronouns, favourite music) then a bio paragraph.
+
 ## Anatomy
 - `.ik-about-me-card` - root, holds the tokens
 - `__bar` - gradient title bar with `__bar-title` and decorative `__bar-dots`

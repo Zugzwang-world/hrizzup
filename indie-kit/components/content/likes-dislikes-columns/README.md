@@ -7,6 +7,10 @@ The "things I like / things I don't" list every personal page has. Here it is a 
 ## Seen on
 Common indie-web pattern; no single source.
 
+Our survey of popular Neocities sites saw versions of it on:
+
+- [angelogistics.neocities.org](https://angelogistics.neocities.org/) - Five sparkle-bulleted self-description lines.
+
 ## Anatomy
 - `.ik-likes-dislikes-columns` - root, the paper and tokens
 - `__title`, `__note` - heading and aside

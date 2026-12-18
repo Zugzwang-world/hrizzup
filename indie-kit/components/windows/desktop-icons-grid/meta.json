@@ -4,19 +4,8 @@
   "category": "windows",
   "pattern": "desktop-icons-grid",
   "summary": "CSS-drawn desktop icons in columns, with a taskbar and clock; select and open little windows by keyboard, Enter or double-click.",
-  "tags": [
-    "desktop",
-    "icons",
-    "taskbar",
-    "windows",
-    "navigation",
-    "selection"
-  ],
-  "aesthetics": [
-    "os-retro",
-    "pixel",
-    "handmade"
-  ],
+  "tags": ["desktop", "icons", "taskbar", "windows", "navigation", "selection"],
+  "aesthetics": ["os-retro", "pixel", "handmade"],
   "provenance": "common-pattern",
   "sources": [],
   "tokens": {
@@ -45,5 +34,16 @@
   "js": true,
   "motion": "css",
   "a11y": "Labelled listbox with aria-selected and roving tab stop; arrows and Enter work; windows have real close buttons; reduced motion removes the open animation.",
-  "seen_on": []
+  "seen_on": [
+    {
+      "site": "ohmi.art",
+      "url": "https://ohmi.art/",
+      "note": "Row of Win98-style icons: Home, Winsafe.exe, Directory, Connect, ?, Chao."
+    },
+    {
+      "site": "howsoonisnow.org",
+      "url": "https://howsoonisnow.org/",
+      "note": "Icon-labelled badges like winmine.exe and New Folder."
+    }
+  ]
 }

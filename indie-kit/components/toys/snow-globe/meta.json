@@ -23,8 +23,15 @@
     "--ik-ink": "note text colour",
     "--ik-accent": "red accent for buttons and headings"
   },
-  "slots": ["plaque text", "note title, text and hint", "flake count (data-ik-flakes)", "status messages in script.js", "the village drawing (inline SVG)"],
+  "slots": [
+    "plaque text",
+    "note title, text and hint",
+    "flake count (data-ik-flakes)",
+    "status messages in script.js",
+    "the village drawing (inline SVG)"
+  ],
   "js": true,
   "motion": "js",
-  "a11y": "The globe is a real button (Enter or Space shakes it) and the Shake and Settle buttons work from the keyboard; the status line is polite; with reduced motion the snow is scattered once and then lies still."
+  "a11y": "The globe is a real button (Enter or Space shakes it) and the Shake and Settle buttons work from the keyboard; the status line is polite; with reduced motion the snow is scattered once and then lies still.",
+  "seen_on": []
 }

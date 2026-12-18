@@ -7,6 +7,10 @@ A top-down record player: a grooved black record with a printed label spins on a
 ## Seen on
 Common indie-web pattern; no single source.
 
+Our survey of popular Neocities sites saw versions of it on:
+
+- [cloverbell.neocities.org](https://cloverbell.neocities.org/) - Record player image above a table with 00:00 timer.
+
 ## Anatomy
 - `.ik-player-vinyl-turntable` - root; `data-ik-tracks` picks tunes (0 to 7)
 - `__plinth` - the dark deck plate (a size container)

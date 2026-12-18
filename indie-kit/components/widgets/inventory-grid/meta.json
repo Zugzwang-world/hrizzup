@@ -27,5 +27,11 @@
   "js": true,
   "motion": "css",
   "a11y": "Listbox of named options with arrow-key movement, tooltip content repeated in a live detail panel, reduced motion removes fades.",
-  "seen_on": []
+  "seen_on": [
+    {
+      "site": "altalenae.neocities.org",
+      "url": "https://altalenae.neocities.org/inventory.html",
+      "note": "Inventory section with sub-pages for trinkets, dvds and bag, entered from a row of six inline links under a rule."
+    }
+  ]
 }

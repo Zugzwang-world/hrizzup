@@ -7,6 +7,10 @@ CSS `writing-mode: vertical-rl` turns each section into a tall column that reads
 ## Seen on
 Common indie-web pattern; no single source.
 
+Our survey of popular Neocities sites saw versions of it on:
+
+- [mism4tchedsocks.neocities.org](https://mism4tchedsocks.neocities.org/) - Window label stacked letter by letter vertically.
+
 ## Anatomy
 - `.ik-vertical-text-columns` - root and tokens
 - `__scroll` - the paper, a right-to-left flex row (a fixed-height frame)

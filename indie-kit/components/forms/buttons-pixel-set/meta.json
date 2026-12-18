@@ -21,5 +21,6 @@
   "slots": ["button labels", "colourway modifier (--go, --sky, --heart, --quit)"],
   "js": false,
   "motion": "none",
-  "a11y": "Real buttons with a thick yellow focus outline; dark text on light faces; the disabled button uses the disabled attribute; nothing animates."
+  "a11y": "Real buttons with a thick yellow focus outline; dark text on light faces; the disabled button uses the disabled attribute; nothing animates.",
+  "seen_on": []
 }

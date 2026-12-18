@@ -27,5 +27,11 @@
   "js": true,
   "motion": "none",
   "a11y": "Start button exposes aria-expanded, menu items are links reachable by arrows, Esc closes, the window is a live region; nothing animates.",
-  "seen_on": []
+  "seen_on": [
+    {
+      "site": "lilithpup.dev",
+      "url": "https://lilithpup.dev/",
+      "note": "Footer rendered as a taskbar with a START button and OS-style icon, with badges and a date stamp."
+    }
+  ]
 }

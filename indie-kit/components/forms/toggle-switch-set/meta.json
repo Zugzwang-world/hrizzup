@@ -22,5 +22,6 @@
   "slots": ["labels", "variant (--rocker, --slide, --led, --pixel)", "initial state (checked, disabled)"],
   "js": false,
   "motion": "css",
-  "a11y": "Native checkboxes with role=switch, so Space toggles and screen readers say on or off; focus ring shows on the track; reduced motion makes the flip instant."
+  "a11y": "Native checkboxes with role=switch, so Space toggles and screen readers say on or off; focus ring shows on the track; reduced motion makes the flip instant.",
+  "seen_on": []
 }

@@ -5,7 +5,7 @@ A joke intro where closing a pop-up window makes another, in a staircase, until 
 The old ad-page gag, done kindly: press ENTER and little windows pile up diagonally with silly copy; every close summons the next one. There is always a "Close them all" escape hatch, and the ending is friendly. Use it as a splash page, a 404 joke or an April-fools gate.
 
 ## Seen on
-Common indie-web pattern.
+Common indie-web pattern; no single source.
 
 ## Anatomy
 - `.ik-popup-cascade` - root, tokens, `data-ik-delay` (ms between pop-ups), `data-ik-first` (how many open at once)

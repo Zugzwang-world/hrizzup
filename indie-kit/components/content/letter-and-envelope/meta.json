@@ -20,7 +20,14 @@
     "--ik-seal": "wax seal colour",
     "--ik-open-time": "flap and letter movement time"
   },
-  "slots": ["letter date, greeting, paragraphs and sign-off", "address lines", "stamp art (inline SVG)", "postmark town and date", "air mail label", "wax seal initial"],
+  "slots": [
+    "letter date, greeting, paragraphs and sign-off",
+    "address lines",
+    "stamp art (inline SVG)",
+    "postmark town and date",
+    "air mail label",
+    "wax seal initial"
+  ],
   "js": true,
   "motion": "css",
   "a11y": "Buttons toggle the envelope (aria-expanded) and the reading view; Escape closes it; the letter text is always in the page; reduced motion removes the slide and flap turn.",

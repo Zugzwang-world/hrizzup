@@ -27,5 +27,26 @@
   "js": true,
   "motion": "none",
   "a11y": "Real labelled buttons with visible focus; status text is a polite live region; no animation.",
-  "seen_on": []
+  "seen_on": [
+    {
+      "site": "lazer-bunny.neocities.org",
+      "url": "https://lazer-bunny.neocities.org/",
+      "note": "Each panel has bubble icon, heading and dash, box, x glyph controls."
+    },
+    {
+      "site": "unicodeangel.neocities.org",
+      "url": "https://unicodeangel.neocities.org/",
+      "note": "Panels MOOD, BUTTON, UPDATES, GALLERY, STATS with X-button headers like closable windows."
+    },
+    {
+      "site": "eggramen.neocities.org",
+      "url": "https://eggramen.neocities.org/",
+      "note": "Heading with minimise, maximise, close glyphs."
+    },
+    {
+      "site": "qtbeans.neocities.org",
+      "url": "https://qtbeans.neocities.org/",
+      "note": "Webring widget presented as a classic OS dialog."
+    }
+  ]
 }

@@ -63,11 +63,11 @@
 .ik-orange-cat-fan-shrine-stack__emblem--cat { background: var(--ik-accent); }
 .ik-orange-cat-fan-shrine-stack__emblem--cat::before, .ik-orange-cat-fan-shrine-stack__emblem--cat::after { content: ""; position: absolute; top: 9px; width: 5px; height: 7px; background: var(--ik-text); border-radius: 50%; left: 8px; }
 .ik-orange-cat-fan-shrine-stack__emblem--cat::after { left: auto; right: 8px; }
-.ik-orange-cat-fan-shrine-stack__emblem--dog { background: #d9b48a; }
-.ik-orange-cat-fan-shrine-stack__emblem--dog::before { content: ""; position: absolute; left: 6px; top: 7px; width: 5px; height: 5px; background: var(--ik-text); border-radius: 50%; box-shadow: 15px 0 0 var(--ik-text), -3px -3px 0 4px #a0764a; }
+.ik-orange-cat-fan-shrine-stack__emblem--dog { background: #e8ecef; }
+.ik-orange-cat-fan-shrine-stack__emblem--dog::before { content: ""; position: absolute; left: 6px; top: 7px; width: 5px; height: 5px; background: var(--ik-text); border-radius: 50%; box-shadow: 15px 0 0 var(--ik-text), -3px -3px 0 4px #9aa6ad; }
 .ik-orange-cat-fan-shrine-stack__emblem--owl { background: #8a6a4a; }
 .ik-orange-cat-fan-shrine-stack__emblem--owl::before { content: ""; position: absolute; left: 5px; top: 8px; width: 9px; height: 9px; background: #ffe36a; border: 2px solid var(--ik-text); border-radius: 50%; box-shadow: 14px 0 0 -0px #ffe36a; }
-.ik-orange-cat-fan-shrine-stack__emblem--pie { background: #e8b25a; border-style: double; border-width: 6px; }
+.ik-orange-cat-fan-shrine-stack__emblem--pie { background: #ffd23f; border-style: double; border-width: 6px; }
 .ik-orange-cat-fan-shrine-stack__emblem--pie::before { content: ""; position: absolute; inset: 4px; background: repeating-linear-gradient(45deg, #b4540c 0 3px, transparent 3px 6px); border-radius: 50%; }
 
 .ik-orange-cat-fan-shrine-stack__mood-line { margin-bottom: 8px; }

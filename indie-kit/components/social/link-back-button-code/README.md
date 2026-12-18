@@ -7,6 +7,15 @@ The "link to me" box: a tiny banner for your site and the HTML a visitor pastes 
 ## Seen on
 Common indie-web pattern; no single source.
 
+Our survey of popular Neocities sites saw versions of it on:
+
+- [palmistshouse.net](https://palmistshouse.net/) - A button with a tooltip asking others to use it freely but not hotlink.
+- [antikrist.lol](https://antikrist.lol/) - Link Me with site button.
+- [avenue.neocities.org](https://avenue.neocities.org/) - 'Link to Me?' strip of four buttons.
+- [blackmagegaming.com](https://blackmagegaming.com/) - Link back button with copyable HTML snippet.
+- [chicagosoftcore.net](https://chicagosoftcore.net/) - LINK ME prompt with the site's button and mirror button.
+- [dimden.neocities.org](https://dimden.neocities.org/) - Hotlink prompt with 88x31 button.
+
 ## Anatomy
 - `.ik-link-back-button-code` - root card with `data-ik-name`, `data-ik-tag`, `data-ik-url`
 - `__title`, `__intro` - heading and blurb

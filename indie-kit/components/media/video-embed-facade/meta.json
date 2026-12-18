@@ -24,5 +24,21 @@
   "js": true,
   "motion": "css",
   "a11y": "Real buttons with labels and visible focus; focus moves to the player; with reduced motion the load delay and scene animation are removed.",
-  "seen_on": []
+  "seen_on": [
+    {
+      "site": "artwork.neocities.org",
+      "url": "https://artwork.neocities.org/",
+      "note": "Looping autoplay YouTube video at top."
+    },
+    {
+      "site": "forestfolke.neocities.org",
+      "url": "https://forestfolke.neocities.org/",
+      "note": "Featured Video section with a controls-hidden YouTube embed."
+    },
+    {
+      "site": "ourpleguy.neocities.org",
+      "url": "https://ourpleguy.neocities.org/",
+      "note": "Privacy-enhanced YouTube embed under a welcome image."
+    }
+  ]
 }

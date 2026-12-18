@@ -18,8 +18,16 @@
     "--ik-ratio": "picture aspect ratio",
     "--ik-width": "maximum width"
   },
-  "slots": ["before picture", "after picture", "tag labels", "title", "caption", "starting position (data-ik-start)"],
+  "slots": [
+    "before picture",
+    "after picture",
+    "tag labels",
+    "title",
+    "caption",
+    "starting position (data-ik-start)"
+  ],
   "js": true,
   "motion": "none",
-  "a11y": "A native labelled range input provides drag, touch and keyboard control with spoken values; the handle shows a focus ring; no animation."
+  "a11y": "A native labelled range input provides drag, touch and keyboard control with spoken values; the handle shows a focus ring; no animation.",
+  "seen_on": []
 }

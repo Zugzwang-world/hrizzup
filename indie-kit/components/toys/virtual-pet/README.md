@@ -7,6 +7,15 @@ A tiny creature that gets hungry, bored and sleepy over time. Three round button
 ## Seen on
 Common indie-web pattern; no single source.
 
+Our survey of popular Neocities sites saw versions of it on:
+
+- [caitsith.neocities.org](https://caitsith.neocities.org/) - Four small tamaNOTchi pet images, each linking to its pet page.
+- [gify.pet](https://gify.pet/) - Embeddable pets with name, element, sprite type, map and colour options carried in the address.
+- [ginacities.com](https://ginacities.com/) - 'My pet doggy' section with embedded Godot game to adopt a dog.
+- [shens.world](https://shens.world/) - Click-to-feed 'tamaNOTchi' images.
+- [alicesdumbstuff.neocities.org](https://alicesdumbstuff.neocities.org/main/main.html) - Tamagotchi-style click-to-feed element presented with a scrolling banner.
+- [caehdus.neocities.org](https://caehdus.neocities.org/) - Clickable pet banner linking out to a feed-the-pet page.
+
 ## Anatomy
 - `.ik-virtual-pet` - root, settings in `data-ik-name` and `data-ik-tick`
 - `__shell` - the plastic egg; `__brand` the logo line

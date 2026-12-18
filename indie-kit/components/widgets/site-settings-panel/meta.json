@@ -19,9 +19,43 @@
     "--ik-font": "font",
     "--ik-switch-time": "switch slide time"
   },
-  "slots": ["setting names and descriptions", "starting states (data-ik-motion, data-ik-sound, data-ik-cursor)"],
+  "slots": [
+    "setting names and descriptions",
+    "starting states (data-ik-motion, data-ik-sound, data-ik-cursor)"
+  ],
   "js": true,
   "motion": "css",
   "a11y": "Buttons with role=switch and aria-checked, polite status line, focusable preview pad for keyboard testing; defaults to animations off when reduced motion is requested; sound is opt-in.",
-  "seen_on": []
+  "seen_on": [
+    {
+      "site": "frammyjammy.com",
+      "url": "https://frammyjammy.com/settings",
+      "note": "Dedicated page of three toggle buttons: pause all flashing animation, switch CRT scanline/shadow effects, and hide sidebar screens and rainbow text, each with…"
+    },
+    {
+      "site": "melonking.net",
+      "url": "https://melonking.net/melon.html",
+      "note": "Traffic-light icon toggles colour, a radio icon toggles sound, a monitor icon switches to a Classic version."
+    },
+    {
+      "site": "neocities.corru.observer",
+      "url": "https://neocities.corru.observer/",
+      "note": "Visual preferences as two-option toggles: quality, interface size, palette, backdrop intensity, widescreen, plus control preferences."
+    },
+    {
+      "site": "petrapixel.neocities.org",
+      "url": "https://petrapixel.neocities.org/",
+      "note": "Four small GIF toggles at the top for dark mode, font, reduced motion and sounds, plus skip-to-content link."
+    },
+    {
+      "site": "ransei.neocities.org",
+      "url": "https://ransei.neocities.org/",
+      "note": "A note explains how to disable animations and GIFs before entering."
+    },
+    {
+      "site": "skep.place",
+      "url": "https://skep.place/",
+      "note": "Footer toggles for light/dark, a 'Radioactive' mode and OpenDyslexic font."
+    }
+  ]
 }

@@ -7,6 +7,10 @@ A video slot dressed as a chunky old television. Each "channel" is a small drawn
 ## Seen on
 Common indie-web pattern; no single source.
 
+Our survey of popular Neocities sites saw versions of it on:
+
+- [monsieurdoll.neocities.org](https://monsieurdoll.neocities.org/) - A PSP-themed section with around eight YouTube embeds plus one hosted MP4 and navigation arrows instructions.
+
 ## Anatomy
 - `.ik-tv-crt-video-frame` - root with tokens and `data-ik-static` (static burst in ms)
 - `__cabinet`, `__bezel`, `__screen` - wood case, plastic frame, the glass

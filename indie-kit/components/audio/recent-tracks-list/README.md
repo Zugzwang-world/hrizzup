@@ -7,6 +7,12 @@ The log of what someone has been listening to, in the loud style of a 2006 scene
 ## Seen on
 Common indie-web pattern; no single source.
 
+Our survey of popular Neocities sites saw versions of it on:
+
+- [kelprot.neocities.org](https://kelprot.neocities.org/home.html) - Last.fm recently-played image widget.
+- [scenemime.neocities.org](https://scenemime.neocities.org/) - Last.fm widget styled in site brown.
+- [skep.place](https://skep.place/) - Latest Cheers section as short positive notes list.
+
 ## Anatomy
 - `.ik-recent-tracks-list` - root; `data-ik-tracks` picks tunes (0 to 7), `data-ik-max` is the visible row count, `data-ik-seed` is `tune:minutes-ago` pairs for the starting history
 - `__head` - `__heading`, `__user`

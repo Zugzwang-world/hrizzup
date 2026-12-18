@@ -21,5 +21,6 @@
   "slots": ["ring texts inside textPath", "textLength (circumference)", "centre art"],
   "js": true,
   "motion": "css",
-  "a11y": "Each badge is an SVG with a text label; the pause button toggles aria-pressed, hovering a badge holds it still, and reduced-motion visitors get static badges with no button."
+  "a11y": "Each badge is an SVG with a text label; the pause button toggles aria-pressed, hovering a badge holds it still, and reduced-motion visitors get static badges with no button.",
+  "seen_on": []
 }

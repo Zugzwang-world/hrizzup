@@ -7,6 +7,10 @@ The gallery every game fan site had: click a thumbnail, the shot appears on a bi
 ## Seen on
 Common indie-web pattern; no single source.
 
+Our survey of popular Neocities sites saw versions of it on:
+
+- [blackmagegaming.com](https://blackmagegaming.com/) - GIF strip of classic arcade games in an Arcade section.
+
 ## Anatomy
 - `.ik-screenshot-gallery-retro` - root window and token holder
 - `__bar`, `__title`, `__total` - title bar and the all-shots view counter

@@ -18,7 +18,12 @@
     "--ik-font": "label font",
     "--ik-ease": "magnify smoothing time"
   },
-  "slots": ["icons (inline svg and label text)", "per-icon --ik-top and --ik-bot gradient colours", "data-ik-max (largest scale)", "data-ik-reach (pixels the swell reaches)"],
+  "slots": [
+    "icons (inline svg and label text)",
+    "per-icon --ik-top and --ik-bot gradient colours",
+    "data-ik-max (largest scale)",
+    "data-ik-reach (pixels the swell reaches)"
+  ],
   "js": true,
   "motion": "js",
   "a11y": "Real links with text labels; the focused icon magnifies for keyboard users and the current page has aria-current; with reduced motion nothing magnifies.",

@@ -7,6 +7,11 @@ The standard layout of a self-published webcomic: logo banner, site links, a pag
 ## Seen on
 Common indie-web pattern; no single source.
 
+Our survey of popular Neocities sites saw versions of it on:
+
+- [knifebeetle.neocities.org](https://knifebeetle.neocities.org/) - Genre label, title, byline, premise paragraph used as a comic listing card.
+- [wayrift.com](https://wayrift.com/) - Starred 'newest comic, click to read' callout on top.
+
 ## Anatomy
 - `.ik-webcomic-reader-page` - root and tokens; `data-ik-page` is the starting page
 - `__header`, `__logo`, `__tag`, `__site` - banner and site nav

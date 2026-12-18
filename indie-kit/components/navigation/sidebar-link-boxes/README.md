@@ -7,6 +7,15 @@ The personal-site sidebar: "Around Here", "Snack Break", "Cool Friends". Each bo
 ## Seen on
 Common indie-web pattern; no single source.
 
+Our survey of popular Neocities sites saw versions of it on:
+
+- [dimden.neocities.org](https://dimden.neocities.org/) - Navigation titled Stars with a warp-star image and links.
+- [freckleskies.neocities.org](https://freckleskies.neocities.org/home) - Link rows labelled 'local folders:', 'external:' and 'shortcuts:' that read like directory listings.
+- [philia995.neocities.org](https://philia995.neocities.org/) - Nav grouped under three labels: sitely, personal and offsite, with sections such as commonplace, collections and film log.
+- [vampirevalentine.neocities.org](https://vampirevalentine.neocities.org/) - Three groups labelled me, you, links out; site pages split into about-me versus for-visitor pages.
+- [14-4ml.net](https://14-4ml.net/home.html) - Left column of ten items (about, music, updates, files, blog, cool sites, guestbook, contact, home, splash), each with a small icon, a lower-case label and a…
+- [antikrist.lol](https://antikrist.lol/) - Vertical list of text links to home, about, blog, links, cliques, toybox, shrines, garden, sitemap.
+
 ## Anatomy
 - `.ik-sidebar-link-boxes` - root `<aside>`, holds the tokens and the width
 - `__box` - one `<nav>` box; modifiers `--mint` and `--sun` swap its colours

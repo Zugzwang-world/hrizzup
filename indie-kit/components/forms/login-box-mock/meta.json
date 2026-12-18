@@ -23,8 +23,15 @@
     "--ik-font": "font",
     "--ik-size": "text size"
   },
-  "slots": ["title and subtitle", "field labels and placeholders", "demo password (data-ik-password)", "messages in script.js", "footer links"],
+  "slots": [
+    "title and subtitle",
+    "field labels and placeholders",
+    "demo password (data-ik-password)",
+    "messages in script.js",
+    "footer links"
+  ],
   "js": true,
   "motion": "css",
-  "a11y": "Labelled fields, errors announced through role=alert and aria-invalid, show/hide button with aria-pressed; reduced motion skips the shake."
+  "a11y": "Labelled fields, errors announced through role=alert and aria-invalid, show/hide button with aria-pressed; reduced motion skips the shake.",
+  "seen_on": []
 }

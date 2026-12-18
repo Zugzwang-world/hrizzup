@@ -4,19 +4,8 @@
   "category": "layouts",
   "pattern": "floating-boxes-void",
   "summary": "A few small glowing boxes drift on a dark starry void, with a moon and a lot of empty space on purpose.",
-  "tags": [
-    "void",
-    "stars",
-    "floating",
-    "boxes",
-    "minimal",
-    "layout"
-  ],
-  "aesthetics": [
-    "space",
-    "dreamcore",
-    "minimal"
-  ],
+  "tags": ["void", "stars", "floating", "boxes", "minimal", "layout"],
+  "aesthetics": ["space", "dreamcore", "minimal"],
   "provenance": "common-pattern",
   "sources": [],
   "tokens": {
@@ -31,13 +20,7 @@
     "--ik-font-mono": "monospace font stack",
     "--ik-drift": "floating speed"
   },
-  "slots": [
-    "greeting",
-    "nav links",
-    "sky note",
-    "now box",
-    "sign-off"
-  ],
+  "slots": ["greeting", "nav links", "sky note", "now box", "sign-off"],
   "js": false,
   "motion": "css",
   "a11y": "The star layer is aria-hidden; the nav is a labelled nav; the drift is gentle and stops with reduced motion.",

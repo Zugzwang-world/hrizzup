@@ -7,6 +7,10 @@ A spooky inn's FAQ. Each question is a `<details>` element so it works without a
 ## Seen on
 Common indie-web pattern; no single source.
 
+Our survey of popular Neocities sites saw versions of it on:
+
+- [aliceinavocadoland.neocities.org](https://aliceinavocadoland.neocities.org/) - Each text section ends with a 'click once to hide text' line that collapses it.
+
 ## Anatomy
 - `.ik-accordion-details` - root, token holder, `data-ik-single="true"` for one-at-a-time
 - `__head`, `__crest`, `__title`, `__sub` - heading block

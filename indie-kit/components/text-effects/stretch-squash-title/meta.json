@@ -22,5 +22,12 @@
   "slots": ["title text (data-ik-split)", "kicker and sub-line", "starting stretch (data-ik-stretch)"],
   "js": true,
   "motion": "css",
-  "a11y": "The title keeps its full text in aria-label while the split letters are hidden from screen readers; the slider and Hold still button are native controls, and reduced motion removes every wobble."
+  "a11y": "The title keeps its full text in aria-label while the split letters are hidden from screen readers; the slider and Hold still button are native controls, and reduced motion removes every wobble.",
+  "seen_on": [
+    {
+      "site": "cloudcover.neocities.org",
+      "url": "https://cloudcover.neocities.org/",
+      "note": "Title with wide letter spacing in lowercase."
+    }
+  ]
 }

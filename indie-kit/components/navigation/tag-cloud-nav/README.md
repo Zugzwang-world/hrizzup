@@ -7,6 +7,10 @@ Tags are scattered in a cloud. The bigger and warmer the word, the heavier its w
 ## Seen on
 Common indie-web pattern; no single source.
 
+Our survey of popular Neocities sites saw versions of it on:
+
+- [aacil.neocities.org](https://aacil.neocities.org/) - About 45 topic links, some via warning pages first.
+
 ## Anatomy
 - `.ik-tag-cloud-nav` - root, drawn as a ruled notebook page
 - `__title` - heading

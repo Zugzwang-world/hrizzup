@@ -7,6 +7,10 @@ A site header that sits in a sky: clouds drift slowly across, a sun glows in the
 ## Seen on
 Common indie-web pattern; no single source.
 
+Our survey of popular Neocities sites saw versions of it on:
+
+- [kry.pt](https://kry.pt/) - Five identical cloud texture images in a horizontal strip across the top.
+
 ## Anatomy
 - `.ik-cloud-header` - root, holds the tokens
 - `__sky` - decorative layer (clouds, sun, bank); `aria-hidden`

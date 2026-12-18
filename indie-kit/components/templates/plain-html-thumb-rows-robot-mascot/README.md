@@ -11,8 +11,8 @@ A starter template for the plain-HTML fan and zine hub. Nothing is boxed or deco
 - `.ik-plain-html-thumb-rows-robot-mascot__header` with `__eye` - `new:eyebar-gif-header`
 - `.ik-plain-html-thumb-rows-robot-mascot__nav` - `navbar-button-row`
 - `.ik-plain-html-thumb-rows-robot-mascot__updates` - `changelog-update-log`
-- `.ik-plain-html-thumb-rows-robot-mascot__mascot` - `new:mascot-feature-blurb`
-- `.ik-plain-html-thumb-rows-robot-mascot__row` (Art, Music, Misc, Webmaster) with `__thumbs` / `__thumb` - `index-card-grid`
+- `.ik-plain-html-thumb-rows-robot-mascot__mascot` - `new:mascot-feature-blurb`: Sprocket is one inline SVG (antenna, blushing face, heartbeat chest screen, one arm waving)
+- `.ik-plain-html-thumb-rows-robot-mascot__row` (Art, Music, Misc, Webmaster) with `__thumbs` / `__thumb` - `index-card-grid`; each thumbnail is an inline SVG on a cream mat with a small offset shadow and a slight alternating tilt that straightens on hover or focus
 - `.ik-plain-html-thumb-rows-robot-mascot__player` - `player-mini-bar`
 - `.ik-plain-html-thumb-rows-robot-mascot__footer` with `__badge` - `site-badges-made-with` and `footer-link-bar`
 

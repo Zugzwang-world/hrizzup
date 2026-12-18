@@ -25,5 +25,21 @@
   "js": true,
   "motion": "css",
   "a11y": "Badges are labelled groups with state and percent, toast is a status region, buttons are native, reduced motion removes pops and slides.",
-  "seen_on": []
+  "seen_on": [
+    {
+      "site": "ichomancer.com",
+      "url": "https://ichomancer.com/",
+      "note": "Achievements panel with close control."
+    },
+    {
+      "site": "lilithpup.dev",
+      "url": "https://lilithpup.dev/",
+      "note": "Window-style modal with close icon listing achievement categories and a hall of fame with pixel avatars."
+    },
+    {
+      "site": "ne0nbandit.art",
+      "url": "https://ne0nbandit.art/",
+      "note": "Hidden achievements advertised in the warning list."
+    }
+  ]
 }

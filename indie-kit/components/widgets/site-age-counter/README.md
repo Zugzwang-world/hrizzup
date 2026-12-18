@@ -7,6 +7,12 @@ The footer flex that says how long the site has survived. Set a birth date once;
 ## Seen on
 Common indie-web pattern; no single source.
 
+Our survey of popular Neocities sites saw versions of it on:
+
+- [anlucas.neocities.org](https://anlucas.neocities.org/) - Plaque gif with copyright line and 'est.' date.
+- [keymapsgb.neocities.org](https://keymapsgb.neocities.org/) - History note: 2004 Geocities, 2009 Google Sites, 2021 Neocities, with view count.
+- [unicodeangel.neocities.org](https://unicodeangel.neocities.org/) - Created on and last updated timecode table.
+
 ## Anatomy
 - `.ik-site-age-counter` - root paper, tokens, `data-ik-*` config
 - `__frame` - inner gold border

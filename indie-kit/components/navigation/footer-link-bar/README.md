@@ -7,6 +7,15 @@ The tiny fine-print strip at the bottom of every personal site: a row of links d
 ## Seen on
 Common indie-web pattern; no single source.
 
+Our survey of popular Neocities sites saw versions of it on:
+
+- [bluef00t.neocities.org](https://bluef00t.neocities.org/) - Footer with site birth date, credits link and a cryptic in-joke line.
+- [caehdus.neocities.org](https://caehdus.neocities.org/) - No nav bar; one plain row of text links at the bottom for about, resources, journal, media logs, links and projects.
+- [marea.net.ar](https://marea.net.ar/) - Credits link and obfuscated contact line.
+- [mermaidgrey.neocities.org](https://mermaidgrey.neocities.org/) - Footer with a two-name credit line.
+- [ohmi.art](https://ohmi.art/) - Slash-separated text nav: Home, Commissions, Characters, Gallery, Support.
+- [pixelsafari.neocities.org](https://pixelsafari.neocities.org/) - Bold footer repeating nav links separated by hyphens.
+
 ## Anatomy
 - `.ik-footer-link-bar` - root `footer` and token holder
 - `__nav`, `__links`, `__link` - the pipe-separated link row; `aria-current="page"` marks the current page

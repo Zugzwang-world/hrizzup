@@ -7,6 +7,15 @@ The little "leave a shout" box found in sidebars: a scrolling log of short messa
 ## Seen on
 Common indie-web pattern; no single source.
 
+Our survey of popular Neocities sites saw versions of it on:
+
+- [14-4ml.net](https://14-4ml.net/home.html) - Chatbox section with an apologetic note that it may not show in browsers with tracking disabled.
+- [abnormalsweater.neocities.org](https://abnormalsweater.neocities.org/) - Chatbox offered as an outbound text link rather than embedded.
+- [avenue.neocities.org](https://avenue.neocities.org/) - Comment? section with an external chatbox.
+- [devhank.neocities.org](https://devhank.neocities.org/) - Cbox chatbox in place of a guestbook.
+- [dimden.neocities.org](https://dimden.neocities.org/) - Chat widget titled in Japanese hotel wording with Send button, script-driven.
+- [funnyorangecat.neocities.org](https://funnyorangecat.neocities.org/) - Embedded chat iframe.
+
 ## Anatomy
 - `.ik-chatbox-shoutbox` - root
 - `__bar` (`__lamp`, `__title`, `__topic`) - the header strip

@@ -21,7 +21,11 @@
     "--ik-ink": "light text colour",
     "--ik-spin": "record rotation time"
   },
-  "slots": ["diner name", "the track table in script.js (title, root, scale, tempo, wave, seed)", "starting credits"],
+  "slots": [
+    "diner name",
+    "the track table in script.js (title, root, scale, tempo, wave, seed)",
+    "starting credits"
+  ],
   "js": true,
   "motion": "css",
   "a11y": "All keys are real buttons with spoken names and aria-pressed for the chosen letter; the display is a polite live region; the spinning record and sign glow stop under reduced motion.",

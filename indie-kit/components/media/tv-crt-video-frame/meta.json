@@ -20,8 +20,21 @@
     "--ik-tv-width": "maximum TV width",
     "--ik-static-time": "nominal static burst length"
   },
-  "slots": ["scene art or video per channel", "channel names (data-name)", "brand text", "caption", "static length (data-ik-static)"],
+  "slots": [
+    "scene art or video per channel",
+    "channel names (data-name)",
+    "brand text",
+    "caption",
+    "static length (data-ik-static)"
+  ],
   "js": true,
   "motion": "js",
-  "a11y": "Knob, dial and power are labelled real controls; scenes have text descriptions; static, flicker and collapse are skipped under reduced motion."
+  "a11y": "Knob, dial and power are labelled real controls; scenes have text descriptions; static, flicker and collapse are skipped under reduced motion.",
+  "seen_on": [
+    {
+      "site": "monsieurdoll.neocities.org",
+      "url": "https://monsieurdoll.neocities.org/",
+      "note": "A PSP-themed section with around eight YouTube embeds plus one hosted MP4 and navigation arrows instructions."
+    }
+  ]
 }

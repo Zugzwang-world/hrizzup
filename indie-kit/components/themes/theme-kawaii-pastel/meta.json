@@ -4,18 +4,8 @@
   "category": "themes",
   "pattern": "theme-kawaii-pastel",
   "summary": "A soft pink pastel homepage skin with polka dots, dashed candy borders, sparkles and a heart-shaped counter.",
-  "tags": [
-    "theme",
-    "kawaii",
-    "pastel",
-    "cute",
-    "pink",
-    "hearts"
-  ],
-  "aesthetics": [
-    "kawaii",
-    "handmade"
-  ],
+  "tags": ["theme", "kawaii", "pastel", "cute", "pink", "hearts"],
+  "aesthetics": ["kawaii", "handmade"],
   "provenance": "common-pattern",
   "sources": [],
   "tokens": {
@@ -43,5 +33,6 @@
   ],
   "js": false,
   "motion": "css",
-  "a11y": "Plum text on cream and pink candy surfaces above 4.5:1; sparkles are decorative and hidden from assistive tech; the twinkle and hover lift stop under reduced motion."
+  "a11y": "Plum text on cream and pink candy surfaces above 4.5:1; sparkles are decorative and hidden from assistive tech; the twinkle and hover lift stop under reduced motion.",
+  "seen_on": []
 }

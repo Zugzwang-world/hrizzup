@@ -7,6 +7,10 @@ The classic "hover to see the other picture" trick: a before/after, day/night or
 ## Seen on
 Common indie-web pattern; no single source.
 
+Our survey of popular Neocities sites saw versions of it on:
+
+- [bridget.party](https://bridget.party/roomfall) - Hover GIFs laid over the base picture, with a blocker layer to stop stray pointer events.
+
 ## Anatomy
 - `.ik-image-hover-swap` - one snapshot (root class on each item); modifiers `--lighthouse`, `--oak`, `--cat` only change the tilt
 - `__photo` - the `<button>` holding everything; carries `aria-pressed`

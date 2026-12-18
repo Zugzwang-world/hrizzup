@@ -24,5 +24,11 @@
   "js": true,
   "motion": "css",
   "a11y": "Each entry heading is a real button with aria-expanded controlling its text; focus ring is visible; reduced motion removes the arrow turn.",
-  "seen_on": []
+  "seen_on": [
+    {
+      "site": "exo.pet",
+      "url": "https://exo.pet/",
+      "note": "Three dated subsections of long prose."
+    }
+  ]
 }

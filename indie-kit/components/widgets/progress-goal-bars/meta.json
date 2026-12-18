@@ -25,5 +25,16 @@
   "js": true,
   "motion": "css",
   "a11y": "Bars are progressbars with names and spoken values, buttons describe their action, log is polite, reduced motion stops easing and blinking.",
-  "seen_on": []
+  "seen_on": [
+    {
+      "site": "silvallyplushie.neocities.org",
+      "url": "https://silvallyplushie.neocities.org/",
+      "note": "Site progress list: each work-in-progress page with percent label, note and image divider as a bar."
+    },
+    {
+      "site": "itinerae.shop",
+      "url": "https://itinerae.shop/",
+      "note": "Project status table of project, details, status."
+    }
+  ]
 }

@@ -4,20 +4,8 @@
   "category": "themes",
   "pattern": "theme-candy-pop",
   "summary": "Sugar-rush skin: pink polka-dot paper, chunky outlined gumdrop nav buttons, rainbow panels and sprinkle borders.",
-  "tags": [
-    "theme",
-    "candy",
-    "pastel",
-    "kawaii",
-    "pink",
-    "sweet",
-    "homepage"
-  ],
-  "aesthetics": [
-    "kawaii",
-    "y2k",
-    "maximalist"
-  ],
+  "tags": ["theme", "candy", "pastel", "kawaii", "pink", "sweet", "homepage"],
+  "aesthetics": ["kawaii", "y2k", "maximalist"],
   "provenance": "common-pattern",
   "sources": [],
   "tokens": {
@@ -48,5 +36,6 @@
   ],
   "js": false,
   "motion": "none",
-  "a11y": "Real links and headings in reading order, current page marked with aria-current, text contrast 4.5:1 or better."
+  "a11y": "Real links and headings in reading order, current page marked with aria-current, text contrast 4.5:1 or better.",
+  "seen_on": []
 }

@@ -1,6 +1,6 @@
 # indie-kit tools
 
-Plain scripts, run from the repository root, `/home/user/indie-kit`. The `.mjs` tools are
+Plain scripts, run from the `indie-kit` folder. The `.mjs` tools are
 Node 22 with built-ins only and share helpers in `lib.mjs`. The `.cjs` tools also use the
 globally installed Playwright and its Chromium. The `.py` tools are Python 3, standard
 library only. The `.sh` wrappers need bash and `flock`.
@@ -96,6 +96,12 @@ preview images, live demo in the detail view, links to files) and
 thumbnails in sandboxed iframes, at most ~16 alive at once, README, tokens, sources and
 copy buttons for the HTML snippet, CSS and JS). The page's own CSS and script are in
 `tools/gallery-src/`.
+
+**assemble.mjs** - `node tools/assemble.mjs --out <file.html> [--title "..."] <category/slug> ...`
+writes one self-contained page holding the liftable snippet, CSS and script of each named
+component, in order, with the demo-only rules left out. It reports ids used by more than one
+component and selectors that are not scoped under a component's root class. The pages in
+`examples/` were made with it.
 
 **build-artifact.mjs** - builds the hosted gallery, a small static site in `dist/artifact/`
 (deleted and rebuilt each run): `index.html`, `app.css` and `app.js` (from

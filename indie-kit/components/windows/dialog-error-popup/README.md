@@ -5,11 +5,14 @@ A boxy "fatal error" dialog drawn like a text-mode screen, with an icon, a detai
 A joke error message for a guestbook, a 404 or a fake loading gag. It sits inside a blue text-mode screen: double-line border, a hard block shadow, a red icon tile and a title that cuts through the top edge. Pressing Continue raises the dialog with a little shake and a two-note square-wave "bonk".
 
 ## Seen on
-Common indie-web pattern.
+Common indie-web pattern; no single source.
 
 Our survey of popular Neocities sites saw versions of it on:
 
 - [underwhite.neocities.org](https://underwhite.neocities.org/home) - A 'Secret Unlocked' popup with a close X holding a hidden link.
+- [ichomancer.com](https://ichomancer.com/) - 'System notice' warning block with warning symbols (live testing, photosensitivity, cookies).
+- [ohmi.art](https://ohmi.art/) - Critical-error icon pair linking to a character page.
+- [thegardenofmadeline.neocities.org](https://thegardenofmadeline.neocities.org/) - Section headings with a close x glyph mimic small windows.
 
 ## Anatomy
 - `.ik-dialog-error-popup` - root, tokens, `data-ik-sound` (`on` or `off`), `data-ik-open` (`load` shows the error at page load, silently)

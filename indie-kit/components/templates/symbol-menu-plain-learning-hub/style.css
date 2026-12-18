@@ -52,3 +52,7 @@
 .ik-symbol-menu-plain-learning-hub__small { font-size: 13px; margin-top: 4px; }
 @media (min-width: 560px) { .ik-symbol-menu-plain-learning-hub__links { columns: 2; column-gap: 24px; } .ik-symbol-menu-plain-learning-hub__links li { break-inside: avoid; } }
 @media (max-width: 420px) { .ik-symbol-menu-plain-learning-hub { padding: 12px; } .ik-symbol-menu-plain-learning-hub__header { flex-direction: column; align-items: flex-start; } }
+
+/* "on the desk" note: a little ruled index card under the welcome */
+.ik-symbol-menu-plain-learning-hub__now { margin: 8px 0 12px; padding: 6px 10px; border-left: 3px solid currentColor; background: rgba(0,0,0,.035); font-size: .95em; }
+.ik-symbol-menu-plain-learning-hub__nav li { padding-bottom: 3px; border-bottom: 1px dotted rgba(0,0,0,.18); }

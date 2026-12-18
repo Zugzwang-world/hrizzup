@@ -40,11 +40,12 @@
 .ik-bilingual-notebook-milestone-log-column__table caption { text-align: left; font-weight: bold; margin-bottom: 3px; }
 .ik-bilingual-notebook-milestone-log-column__table th, .ik-bilingual-notebook-milestone-log-column__table td { border: 1px solid var(--ik-border); padding: 2px 6px; text-align: left; }
 .ik-bilingual-notebook-milestone-log-column__table thead th, .ik-bilingual-notebook-milestone-log-column__contact th { background: #e3efd9; }
-.ik-bilingual-notebook-milestone-log-column__quiz fieldset { border: 1px solid var(--ik-line); margin: 0 0 8px; padding: 4px 10px 6px; }
+.ik-bilingual-notebook-milestone-log-column__quiz form { display: flex; flex-wrap: wrap; gap: 8px; align-items: flex-end; }
+.ik-bilingual-notebook-milestone-log-column__quiz fieldset { flex: 1 1 200px; border: 1px solid var(--ik-line); margin: 0 0 8px; padding: 4px 10px 6px; }
 .ik-bilingual-notebook-milestone-log-column__quiz label { display: block; padding: 1px 0; }
 .ik-bilingual-notebook-milestone-log-column__quiz button, .ik-bilingual-notebook-milestone-log-column__ringbtns button, .ik-bilingual-notebook-milestone-log-column__counter button { font: inherit; padding: 3px 10px; background: var(--ik-accent-2); color: #fff; border: 2px solid var(--ik-border); border-radius: 0; cursor: pointer; box-shadow: 2px 2px 0 var(--ik-border); }
 .ik-bilingual-notebook-milestone-log-column__quiz button:active, .ik-bilingual-notebook-milestone-log-column__ringbtns button:active, .ik-bilingual-notebook-milestone-log-column__counter button:active { transform: translate(2px,2px); box-shadow: none; }
-.ik-bilingual-notebook-milestone-log-column__result { margin: 8px 0 0; min-height: 1.6em; font-weight: bold; color: var(--ik-accent); }
+.ik-bilingual-notebook-milestone-log-column__result { margin: 10px 0 0; padding: 6px 10px; border: 1px dashed var(--ik-line); background: var(--ik-marker); color: var(--ik-text); min-height: 1.6em; font-weight: bold; }
 .ik-bilingual-notebook-milestone-log-column__menu h3 { margin: 8px 0 2px; font-size: 13px; letter-spacing: .2em; color: var(--ik-accent); }
 .ik-bilingual-notebook-milestone-log-column__menu h3 small { letter-spacing: 0; color: #55634f; }
 .ik-bilingual-notebook-milestone-log-column__menu ul { list-style: none; margin: 0; padding: 0; }

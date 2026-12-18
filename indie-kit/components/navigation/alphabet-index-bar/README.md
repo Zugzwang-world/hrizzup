@@ -7,6 +7,10 @@ Long directories of links need a way in. This one shows a bar of 26 letters abov
 ## Seen on
 Common indie-web pattern; no single source.
 
+Our survey of popular Neocities sites saw versions of it on:
+
+- [bogleech.com](https://bogleech.com/mortasheen.htm) - Row of 13 anchor links jumping to category sections.
+
 ## Anatomy
 - `.ik-alphabet-index-bar` - root, drawn as a phosphor screen
 - `__head`, `__title`, `__sub`, `__cursor` - heading text and a blinking block

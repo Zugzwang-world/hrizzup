@@ -9,18 +9,26 @@
 <body class="ik-demo">
 <main class="ik-demo__stage">
 <!-- ik:start -->
-<section class="ik-hand-updated-joke-counter" aria-labelledby="ik-hujc-title" data-ik-start="0" data-ik-updated="2026-03-02">
+<section class="ik-hand-updated-joke-counter" aria-labelledby="ik-hujc-title" data-ik-start="7" data-ik-updated="2026-03-02">
   <h2 class="ik-hand-updated-joke-counter__title" id="ik-hujc-title">The Joke Ledger</h2>
   <div class="ik-hand-updated-joke-counter__board">
-    <p class="ik-hand-updated-joke-counter__sentence">There is currently <strong class="ik-hand-updated-joke-counter__num" data-ik-num>0</strong> <span data-ik-unit>jokes</span>.</p>
+    <p class="ik-hand-updated-joke-counter__sentence">There is currently <strong class="ik-hand-updated-joke-counter__num" data-ik-num>7</strong> <span data-ik-unit>jokes</span>.</p>
     <div class="ik-hand-updated-joke-counter__tally" data-ik-tally aria-hidden="true"></div>
   </div>
+  <details class="ik-hand-updated-joke-counter__file" open>
+    <summary>Jokes on file (the good ones)</summary>
+    <ol>
+      <li>The ghost who failed the exam: he was too transparent.</li>
+      <li>A snail bought a fast car and painted an S on it. "Look at that S car go!"</li>
+      <li>My kettle and I are not speaking. It started it.</li>
+    </ol>
+  </details>
   <p class="ik-hand-updated-joke-counter__honest">This number is updated <em>by hand</em>, by me, whenever I remember. Last touched <time data-ik-when>2026-03-02</time> <span data-ik-stale></span></p>
   <div class="ik-hand-updated-joke-counter__tools">
     <button class="ik-hand-updated-joke-counter__btn" type="button" data-ik-edit aria-expanded="false">Update by hand</button>
     <form class="ik-hand-updated-joke-counter__form" data-ik-form hidden>
       <label class="ik-hand-updated-joke-counter__label" for="ik-hujc-input">New number of jokes</label>
-      <input class="ik-hand-updated-joke-counter__input" id="ik-hujc-input" type="number" min="0" max="9999" inputmode="numeric" value="0">
+      <input class="ik-hand-updated-joke-counter__input" id="ik-hujc-input" type="number" min="0" max="9999" inputmode="numeric" value="7">
       <button class="ik-hand-updated-joke-counter__btn ik-hand-updated-joke-counter__btn--go" type="submit">Write it down</button>
       <button class="ik-hand-updated-joke-counter__btn" type="button" data-ik-rub>Rub out</button>
     </form>

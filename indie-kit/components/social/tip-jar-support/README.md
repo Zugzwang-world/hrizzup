@@ -7,6 +7,15 @@ The "support this site" box, as a little scene: an inline-SVG jar, a hand-letter
 ## Seen on
 Common indie-web pattern; no single source.
 
+Our survey of popular Neocities sites saw versions of it on:
+
+- [caduceusthedealer.neocities.org](https://caduceusthedealer.neocities.org/) - Patreon link noting work is free, tips optional.
+- [corru.works](https://corru.works/) - Ko-fi supporters link.
+- [devhank.neocities.org](https://devhank.neocities.org/) - Support row with 'pick a drink' wording and donation buttons.
+- [dreamy.neocities.org](https://dreamy.neocities.org/) - Patreon button near the bottom.
+- [erikhoudini.com](https://erikhoudini.com/) - Support panels with tiered membership lists and Patreon, Ko-fi and shop buttons.
+- [petrapixel.neocities.org](https://petrapixel.neocities.org/) - Ko-fi tip jar and follow buttons with Kirby sprite.
+
 ## Anatomy
 - `.ik-tip-jar-support` - root; `data-ik-goal` is the target, `data-ik-start` coins already given
 - `__jarbox` with `__jar` (SVG: `__coins`, `__cover`) and `__drops` for falling `__coin`s

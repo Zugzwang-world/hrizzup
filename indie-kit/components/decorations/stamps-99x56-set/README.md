@@ -7,6 +7,15 @@ A family of stamps at a 99:56 landscape ratio. The perforation is a real mask, s
 ## Seen on
 Common indie-web pattern; no single source.
 
+Our survey of popular Neocities sites saw versions of it on:
+
+- [y2kid.xyz](https://y2kid.xyz/) - About sixty small stamp and badge images in a dense grid.
+- [cco0orn.neocities.org](https://cco0orn.neocities.org/) - Stamps that double as links to the owner's other accounts, with a click-to-visit note.
+- [fairygore.neocities.org](https://fairygore.neocities.org/) - Stamp and sticker image grid.
+- [isntreal.neocities.org](https://isntreal.neocities.org/) - Collection of anime character stamps.
+- [kopawz.neocities.org](https://kopawz.neocities.org/) - Stamp Hoard and Button Hoard pages.
+- [mimikitty49.neocities.org](https://mimikitty49.neocities.org/) - Row of about ten small mixed-format stamps, unlinked.
+
 ## Anatomy
 - `.ik-stamps-99x56-set` - root, one per stamp; variants `--pine`, `--sea`, `--fox`, `--moon`, `--tram`, `--bloom`
 - `__paper` - the paper layer (its mask punches the left and right holes; the root's mask punches top and bottom)

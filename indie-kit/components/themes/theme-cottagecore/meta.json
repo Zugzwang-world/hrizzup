@@ -4,19 +4,8 @@
   "category": "themes",
   "pattern": "theme-cottagecore",
   "summary": "A gingham-and-sage cottagecore homepage skin with stitched cards, handwritten headings, floral sprigs and a seed-packet counter.",
-  "tags": [
-    "theme",
-    "cottagecore",
-    "gingham",
-    "floral",
-    "handwritten",
-    "cosy"
-  ],
-  "aesthetics": [
-    "cottagecore",
-    "nature",
-    "handmade"
-  ],
+  "tags": ["theme", "cottagecore", "gingham", "floral", "handwritten", "cosy"],
+  "aesthetics": ["cottagecore", "nature", "handmade"],
   "provenance": "common-pattern",
   "sources": [],
   "tokens": {
@@ -44,5 +33,6 @@
   ],
   "js": false,
   "motion": "none",
-  "a11y": "Dark brown on warm cream is high contrast, tag-style links show a clear current state and focus ring, and nothing moves."
+  "a11y": "Dark brown on warm cream is high contrast, tag-style links show a clear current state and focus ring, and nothing moves.",
+  "seen_on": []
 }

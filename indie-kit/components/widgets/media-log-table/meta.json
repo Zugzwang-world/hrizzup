@@ -21,5 +21,21 @@
   "js": true,
   "motion": "css",
   "a11y": "Real table with caption and header scopes, sort buttons with aria-sort, polite average status, focusable scroll region; reduced motion stops the cursor blink.",
-  "seen_on": []
+  "seen_on": [
+    {
+      "site": "gamera.neocities.org",
+      "url": "https://gamera.neocities.org/gamelog",
+      "note": "Review entries in tables: cover, title row, developer/year/platform row, long review; year pager with star-bracketed current year."
+    },
+    {
+      "site": "caehdus.neocities.org",
+      "url": "https://caehdus.neocities.org/",
+      "note": "Link to a media-logs, layouts and inventory section."
+    },
+    {
+      "site": "miela583.neocities.org",
+      "url": "https://miela583.neocities.org/",
+      "note": "Game Index page implied as the log of every game."
+    }
+  ]
 }

@@ -7,6 +7,15 @@ How an indie site says "subscribe, but without a platform". Each feed has its ow
 ## Seen on
 Common indie-web pattern; no single source.
 
+Our survey of popular Neocities sites saw versions of it on:
+
+- [14-4ml.net](https://14-4ml.net/home.html) - Footer row of small icons for RSS, mail, Bandcamp, SoundCloud, Bluesky, YouTube and Instagram.
+- [bluemoonfalls.com](https://bluemoonfalls.com/) - RSS feed link in the sidebar and mobile menu.
+- [frills.dev](https://frills.dev/) - RSS feeds for all, blog, bookmarks, changelog.
+- [kopawz.neocities.org](https://kopawz.neocities.org/) - RSS button with invitation to use a feed reader.
+- [pirahxcx.neocities.org](https://pirahxcx.neocities.org/) - Atom feed button.
+- [shens.world](https://shens.world/) - RSS icon for the updates feed.
+
 ## Anatomy
 - `.ik-follow-feed-buttons` - root with tokens
 - `__top` with `__rss` (`__dot`, `__arc--1`, `__arc--2`), `__title`, `__sub`

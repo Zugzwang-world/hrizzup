@@ -4,19 +4,8 @@
   "category": "toys",
   "pattern": "text-adventure",
   "summary": "A tiny choose-your-path engine on a green terminal: scenes as data with ASCII location art, item-locked choices, a pocket list and saved progress.",
-  "tags": [
-    "game",
-    "story",
-    "adventure",
-    "terminal",
-    "choices",
-    "inventory"
-  ],
-  "aesthetics": [
-    "terminal",
-    "os-retro",
-    "cyber"
-  ],
+  "tags": ["game", "story", "adventure", "terminal", "choices", "inventory"],
+  "aesthetics": ["terminal", "os-retro", "cyber"],
   "provenance": "common-pattern",
   "sources": [],
   "tokens": {
@@ -29,12 +18,20 @@
     "--ik-frame": "frame and divider colour",
     "--ik-choice-bg": "choice button background"
   },
-  "slots": [
-    "title",
-    "scene data (SCENES in script.js: text, where, art, give, choices)",
-    "inventory header"
-  ],
+  "slots": ["title", "scene data (SCENES in script.js: text, where, art, give, choices)", "inventory header"],
   "js": true,
   "motion": "css",
-  "a11y": "The story log is a polite live region, choices are real buttons also on number keys, locked choices are disabled and say what is needed, and the cursor blink stops with reduced motion."
+  "a11y": "The story log is a polite live region, choices are real buttons also on number keys, locked choices are disabled and say what is needed, and the cursor blink stops with reduced motion.",
+  "seen_on": [
+    {
+      "site": "arkmsworld.neocities.org",
+      "url": "https://arkmsworld.neocities.org/front_porch.html",
+      "note": "Page-to-page navigation by direction (path west, trail east, grass south, enter), each leading to a new scene."
+    },
+    {
+      "site": "eggramen.neocities.org",
+      "url": "https://eggramen.neocities.org/",
+      "note": "Second-person narration, In front of you is EGGRAMEN, with verb links Inspect ramen, Go home."
+    }
+  ]
 }

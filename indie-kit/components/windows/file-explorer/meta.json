@@ -26,5 +26,11 @@
   "js": true,
   "motion": "none",
   "a11y": "Folders and files are real buttons in a listbox, Enter opens a folder, view buttons use aria-pressed, status line is a live region, focus rings are visible.",
-  "seen_on": []
+  "seen_on": [
+    {
+      "site": "ginder.neocities.org",
+      "url": "https://ginder.neocities.org/",
+      "note": "Three folder icons with labels like desktop items."
+    }
+  ]
 }

@@ -7,6 +7,12 @@ The "take me somewhere" button, staged as a toy capsule dispenser. It never repe
 ## Seen on
 Common indie-web pattern; no single source.
 
+Our survey of popular Neocities sites saw versions of it on:
+
+- [jamesland.org](https://jamesland.org/) - Random game and random video pickers with skip-animation and exclude checkboxes.
+- [numbersstory.com](https://numbersstory.com/) - Links to Random Character and Random World.
+- [plasticdino.net](https://plasticdino.net/) - Link to a random splash-text generator.
+
 ## Anatomy
 - `.ik-random-page-button` - root; reads `data-ik-spin`
 - `__title`, `__sub` - heading text

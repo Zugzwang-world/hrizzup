@@ -4,19 +4,8 @@
   "category": "layouts",
   "pattern": "centered-container-box",
   "summary": "A single bordered box centred on a tiled wallpaper holding header, nav, content and footer, with a working mood picker.",
-  "tags": [
-    "layout",
-    "centered",
-    "box",
-    "wallpaper",
-    "single-box",
-    "sky"
-  ],
-  "aesthetics": [
-    "y2k",
-    "2000s",
-    "handmade"
-  ],
+  "tags": ["layout", "centered", "box", "wallpaper", "single-box", "sky"],
+  "aesthetics": ["y2k", "2000s", "handmade"],
   "provenance": "common-pattern",
   "sources": [],
   "tokens": {

@@ -22,7 +22,12 @@
     "--ik-error": "error colour",
     "--ik-slide-time": "toast slide-in time"
   },
-  "slots": ["messages (script.js MESSAGES)", "dialog title and text", "data-ik-time (toast life in ms)", "desktop icon names"],
+  "slots": [
+    "messages (script.js MESSAGES)",
+    "dialog title and text",
+    "data-ik-time (toast life in ms)",
+    "desktop icon names"
+  ],
   "js": true,
   "motion": "css",
   "a11y": "Toasts sit in a polite live region with labelled close buttons and pause when hovered; the dialog is role=alertdialog, takes focus and closes with Escape; reduced motion removes slides and the countdown bar.",

@@ -7,6 +7,10 @@ A birthday or holiday wishlist so friends can say "I've got this one". Claimed c
 ## Seen on
 Common indie-web pattern; no single source.
 
+Our survey of popular Neocities sites saw versions of it on:
+
+- [ghostingpen.net](https://ghostingpen.net/inventory/) - Wishlist as one inventory section.
+
 ## Anatomy
 - `.ik-wishlist` - root and tokens
 - `__head`, `__title`, `__sub`, `__count` - header and live tally

@@ -20,9 +20,22 @@
     "--ik-text": "body text colour",
     "--ik-slide-time": "how long the drawer takes to slide"
   },
-  "slots": ["window title", "site name", "page article", "drawer heading", "menu links", "start open (data-ik-open)"],
+  "slots": [
+    "window title",
+    "site name",
+    "page article",
+    "drawer heading",
+    "menu links",
+    "start open (data-ik-open)"
+  ],
   "js": true,
   "motion": "css",
   "a11y": "The toggle is a button with aria-expanded; opening focuses the current link and makes the page inert, Esc or the scrim closes and returns focus; reduced motion removes the slide.",
-  "seen_on": []
+  "seen_on": [
+    {
+      "site": "sadgrl.online",
+      "url": "https://sadgrl.online/",
+      "note": "Hamburger icon toggling the menu."
+    }
+  ]
 }

@@ -14,7 +14,10 @@
     "--ik-ease": "easing of each swing",
     "--ik-distance": "how far it drifts either way from rest"
   },
-  "slots": ["any element or SVG layer", "--ik-i set in markup staggers where each element starts in its loop"],
+  "slots": [
+    "any element or SVG layer",
+    "--ik-i set in markup staggers where each element starts in its loop"
+  ],
   "js": true,
   "motion": "css",
   "a11y": "Decorative layers are aria-hidden; the demo has a real pause switch; with reduced motion nothing moves.",

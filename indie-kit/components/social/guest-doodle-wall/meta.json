@@ -23,5 +23,16 @@
   "js": true,
   "motion": "css",
   "a11y": "The pad can be drawn on with arrow keys and Space for the pen; colours and sizes are pressed-state buttons; results are announced; the pin animation is off with reduced motion.",
-  "seen_on": []
+  "seen_on": [
+    {
+      "site": "howsoonisnow.org",
+      "url": "https://howsoonisnow.org/",
+      "note": "Doodlez gallery of visitor drawings."
+    },
+    {
+      "site": "sabrin.party",
+      "url": "https://sabrin.party/",
+      "note": "Prompt to click and leave a doodle under a fanclubs heading."
+    }
+  ]
 }

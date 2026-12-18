@@ -4,18 +4,8 @@
   "category": "themes",
   "pattern": "theme-cassette-futurism",
   "summary": "A chunky retro-future hardware skin: beige panels with screws, orange stripe, key-style navigation, LED status and an amber CRT updates screen.",
-  "tags": [
-    "theme",
-    "cassette-futurism",
-    "hardware",
-    "amber-crt",
-    "keys"
-  ],
-  "aesthetics": [
-    "space",
-    "os-retro",
-    "terminal"
-  ],
+  "tags": ["theme", "cassette-futurism", "hardware", "amber-crt", "keys"],
+  "aesthetics": ["space", "os-retro", "terminal"],
   "provenance": "common-pattern",
   "sources": [],
   "tokens": {
@@ -46,5 +36,6 @@
   ],
   "js": false,
   "motion": "css",
-  "a11y": "Plain headings, lists and links in reading order; the current page is marked with aria-current; text meets 4.5:1 contrast and any motion is switched off for reduced-motion users."
+  "a11y": "Plain headings, lists and links in reading order; the current page is marked with aria-current; text meets 4.5:1 contrast and any motion is switched off for reduced-motion users.",
+  "seen_on": []
 }

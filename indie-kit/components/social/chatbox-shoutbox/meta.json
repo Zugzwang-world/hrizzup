@@ -4,19 +4,8 @@
   "category": "social",
   "pattern": "chatbox-shoutbox",
   "summary": "A green-screen chat log with a who's-here list, smiley buttons, a nickname field and a resident bot, saved in your browser.",
-  "tags": [
-    "shoutbox",
-    "chat",
-    "tagboard",
-    "messages",
-    "terminal",
-    "visitors"
-  ],
-  "aesthetics": [
-    "terminal",
-    "web1",
-    "cyber"
-  ],
+  "tags": ["shoutbox", "chat", "tagboard", "messages", "terminal", "visitors"],
+  "aesthetics": ["terminal", "web1", "cyber"],
   "provenance": "common-pattern",
   "sources": [],
   "tokens": {
@@ -52,29 +41,29 @@
       "note": "Chatbox section with an apologetic note that it may not show in browsers with tracking disabled."
     },
     {
+      "site": "abnormalsweater.neocities.org",
+      "url": "https://abnormalsweater.neocities.org/",
+      "note": "Chatbox offered as an outbound text link rather than embedded."
+    },
+    {
       "site": "avenue.neocities.org",
       "url": "https://avenue.neocities.org/",
       "note": "Comment? section with an external chatbox."
     },
     {
-      "site": "kelprot.neocities.org",
-      "url": "https://kelprot.neocities.org/home.html",
-      "note": "Chatbox panel next to a visitors counter label."
+      "site": "devhank.neocities.org",
+      "url": "https://devhank.neocities.org/",
+      "note": "Cbox chatbox in place of a guestbook."
     },
     {
-      "site": "monsieurdoll.neocities.org",
-      "url": "https://monsieurdoll.neocities.org/",
-      "note": "External chat box embedded in a chat section."
+      "site": "dimden.neocities.org",
+      "url": "https://dimden.neocities.org/",
+      "note": "Chat widget titled in Japanese hotel wording with Send button, script-driven."
     },
     {
-      "site": "nyaa.neocities.org",
-      "url": "https://nyaa.neocities.org/",
-      "note": "Comment box embedded from a chatbox service at page bottom."
-    },
-    {
-      "site": "stupied.neocities.org",
-      "url": "https://stupied.neocities.org/",
-      "note": "Chatbox section."
+      "site": "funnyorangecat.neocities.org",
+      "url": "https://funnyorangecat.neocities.org/",
+      "note": "Embedded chat iframe."
     }
   ]
 }

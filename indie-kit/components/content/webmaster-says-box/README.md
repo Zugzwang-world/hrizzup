@@ -7,6 +7,13 @@ The classic "a word from your webmaster" corner: a mascot (here Pip the owl, dra
 ## Seen on
 Common indie-web pattern; no single source.
 
+Our survey of popular Neocities sites saw versions of it on:
+
+- [kiwimeowo.neocities.org](https://kiwimeowo.neocities.org/) - OC dialogue box with avatar speech lines and a Refresh button.
+- [clubnintendoarchives.neocities.org](https://clubnintendoarchives.neocities.org/) - Character-attributed greeting at the top, quote-style, as if a mascot speaks.
+- [faoggot.neocities.org](https://faoggot.neocities.org/) - Invitation to see what a character has to say.
+- [webforests.neocities.org](https://webforests.neocities.org/home) - Mascot image beside a mossy computer screen near the welcome.
+
 ## Anatomy
 - `.ik-webmaster-says-box` - root, tokens, `data-ik-speed` (ms per character)
 - `__who`, `__frame`, `__avatar`, `__name` - the pinned photo (`__beak-top`, `__beak-bottom`, `__eye` are parts of the SVG)

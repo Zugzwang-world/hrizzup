@@ -23,5 +23,36 @@
   "js": true,
   "motion": "css",
   "a11y": "Buttons are real links with visible focus and readable text; icons are decorative; animation stops under reduced motion.",
-  "seen_on": []
+  "seen_on": [
+    {
+      "site": "14-4ml.net",
+      "url": "https://14-4ml.net/home.html",
+      "note": "A single 88x31 site button in the main column for linking back."
+    },
+    {
+      "site": "bisha.neocities.org",
+      "url": "https://bisha.neocities.org/",
+      "note": "A single labelled site button holding an animated gif for link-back."
+    },
+    {
+      "site": "bluemoonfalls.com",
+      "url": "https://bluemoonfalls.com/",
+      "note": "Site button image offered for linking back."
+    },
+    {
+      "site": "bungles.net",
+      "url": "https://bungles.net/",
+      "note": "Three 88x31 buttons."
+    },
+    {
+      "site": "dreamy.neocities.org",
+      "url": "https://dreamy.neocities.org/",
+      "note": "Three animated banners linking to separate projects."
+    },
+    {
+      "site": "feelingmachine.moe",
+      "url": "https://feelingmachine.moe/",
+      "note": "Two footer button gifs."
+    }
+  ]
 }

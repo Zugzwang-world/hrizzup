@@ -22,5 +22,16 @@
   "js": true,
   "motion": "css",
   "a11y": "Fieldset with legend, native buttons, polite step count, focus moves to the result heading, reduced motion removes the stamp-in.",
-  "seen_on": []
+  "seen_on": [
+    {
+      "site": "3599.neocities.org",
+      "url": "https://3599.neocities.org/",
+      "note": "Quiz about Neocities and its users."
+    },
+    {
+      "site": "isntreal.neocities.org",
+      "url": "https://isntreal.neocities.org/",
+      "note": "Which-character-are-you quizzes."
+    }
+  ]
 }

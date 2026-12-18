@@ -7,6 +7,15 @@ The old web's polite ultimatum, rebuilt as a set of larger plaques. Each has a d
 ## Seen on
 Common indie-web pattern; no single source.
 
+Our survey of popular Neocities sites saw versions of it on:
+
+- [bmh.neocities.org](https://bmh.neocities.org/) - Small badges for the old tools used (FrontPage, Paint Shop Pro, Animation Shop, Firefox, Winamp).
+- [dokode.moe](https://dokode.moe/) - Technical notice listing autoplay audio, iframes, JavaScript, no ads, min 900px width, Firefox recommended, not for young children.
+- [bugkisser.neocities.org](https://bugkisser.neocities.org/) - Mobile-unfriendly and resolution notice.
+- [calzonie.neocities.org](https://calzonie.neocities.org/) - Joke button reading 'best viewed with eyes'.
+- [cloudcover.neocities.org](https://cloudcover.neocities.org/) - Note on the design resolution (1920x1080) and recommending landscape view.
+- [displayman.neocities.org](https://displayman.neocities.org/) - Best-viewed-in banners for two old browsers with a resolution note.
+
 ## Anatomy
 - `.ik-badge-best-viewed` - root, one per plaque; variants `--browser`, `--res`, `--eyes`, `--night`, `--crt`, `--live`
 - `__icon` - the drawn picture

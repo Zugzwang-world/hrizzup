@@ -19,8 +19,15 @@
     "--ik-choice-bg": "choice button fill",
     "--ik-size": "text size"
   },
-  "slots": ["story JSON nodes", "speaker names", "sprite moods", "typing speed (data-ik-speed)", "auto delay (data-ik-auto)"],
+  "slots": [
+    "story JSON nodes",
+    "speaker names",
+    "sprite moods",
+    "typing speed (data-ik-speed)",
+    "auto delay (data-ik-auto)"
+  ],
   "js": true,
   "motion": "js",
-  "a11y": "Each line is announced whole via a hidden live region; all controls are real buttons with focus rings and aria-pressed; reduced motion shows text at once and stops the blink."
+  "a11y": "Each line is announced whole via a hidden live region; all controls are real buttons with focus rings and aria-pressed; reduced motion shows text at once and stops the blink.",
+  "seen_on": []
 }

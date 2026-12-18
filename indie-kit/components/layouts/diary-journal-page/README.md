@@ -7,6 +7,11 @@ A teenager's web diary: ruled paper with a red margin and punched holes, handwri
 ## Seen on
 Common indie-web pattern; no single source.
 
+Our survey of popular Neocities sites saw versions of it on:
+
+- [miela583.neocities.org](https://miela583.neocities.org/) - Dated entries each logging one game played the day before.
+- [fauux.neocities.org](https://fauux.neocities.org/) - Posts stacked with title, byline, date and rule.
+
 ## Anatomy
 - `.ik-diary-journal-page` - shell
 - `__sheet`, `__holes` - the paper

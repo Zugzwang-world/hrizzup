@@ -4,19 +4,8 @@
   "category": "text-effects",
   "pattern": "wordart-styles",
   "summary": "Six classic word-art looks in a retro desktop window: type your text, pick a style card and see it big in the preview.",
-  "tags": [
-    "wordart",
-    "headline",
-    "gradient",
-    "outline",
-    "bevel",
-    "gallery"
-  ],
-  "aesthetics": [
-    "90s",
-    "os-retro",
-    "maximalist"
-  ],
+  "tags": ["wordart", "headline", "gradient", "outline", "bevel", "gallery"],
+  "aesthetics": ["90s", "os-retro", "maximalist"],
   "provenance": "common-pattern",
   "sources": [],
   "tokens": {
@@ -34,14 +23,15 @@
     "--ik-big-size": "preview word-art size",
     "--ik-pick": "selected card highlight"
   },
-  "slots": [
-    "typed text",
-    "style captions",
-    "window title",
-    "status bar note"
-  ],
+  "slots": ["typed text", "style captions", "window title", "status bar note"],
   "js": true,
   "motion": "none",
   "a11y": "All looks are real text; labelled input; style cards are toggle buttons with aria-pressed and a visible focus ring; the chosen style is announced politely; no animation.",
-  "seen_on": []
+  "seen_on": [
+    {
+      "site": "artwork.neocities.org",
+      "url": "https://artwork.neocities.org/",
+      "note": "Uppercase, letter-spaced title flanked by flower symbols."
+    }
+  ]
 }

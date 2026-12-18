@@ -7,6 +7,10 @@ A cream window with a blue title bar listing a personal workshop site as a tree.
 ## Seen on
 Common indie-web pattern; no single source.
 
+Our survey of popular Neocities sites saw versions of it on:
+
+- [petrapixel.neocities.org](https://petrapixel.neocities.org/) - Collapsible nav groups (Website, Lists, Creations, Fun Stuff, Coding) with pixel icon links and new badges.
+
 ## Anatomy
 - `.ik-sitemap-tree-collapsible` - root window
 - `__bar`, `__title`, `__tools`, `__tool` - title bar and Open all / Close all buttons (`data-act`)

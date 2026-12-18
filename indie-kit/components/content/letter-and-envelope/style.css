@@ -25,12 +25,14 @@
   --ik-open-time: 0.7s;
   font-family: var(--ik-font);
   width: min(100%, 560px);
+  min-width: 0;
+  container-type: inline-size;
   text-align: center;
   color: #f3ead2;
 }
 .ik-letter-and-envelope__scene {
   position: relative;
-  height: calc(min(100vw - 32px, 560px) * 0.615 + 160px);
+  height: calc(100cqw * 0.615 + 160px);
   display: flex;
   align-items: flex-end;
   justify-content: center;
@@ -205,3 +207,6 @@
   .ik-letter-and-envelope__flap,
   .ik-letter-and-envelope__seal { transition: none; }
 }
+
+/* Demo only: the scene's height follows the page width, as before. */
+.ik-demo__stage .ik-letter-and-envelope__scene { height: calc(min(100vw - 32px, 560px) * 0.615 + 160px); }

@@ -24,5 +24,11 @@
   "js": true,
   "motion": "css",
   "a11y": "Real buttons with aria-pressed, polite live region for the track name, visible focus; spinning and arm swing stop under reduced motion.",
-  "seen_on": []
+  "seen_on": [
+    {
+      "site": "cloverbell.neocities.org",
+      "url": "https://cloverbell.neocities.org/",
+      "note": "Record player image above a table with 00:00 timer."
+    }
+  ]
 }

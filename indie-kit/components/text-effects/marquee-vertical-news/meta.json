@@ -4,19 +4,8 @@
   "category": "text-effects",
   "pattern": "marquee-vertical-news",
   "summary": "Newspaper-style box of headlines scrolling upward in CSS, paused by hover or focus.",
-  "tags": [
-    "marquee",
-    "news",
-    "scroll",
-    "vertical",
-    "headlines",
-    "css"
-  ],
-  "aesthetics": [
-    "web1",
-    "handmade",
-    "zine"
-  ],
+  "tags": ["marquee", "news", "scroll", "vertical", "headlines", "css"],
+  "aesthetics": ["web1", "handmade", "zine"],
   "provenance": "common-pattern",
   "sources": [],
   "tokens": {
@@ -30,13 +19,7 @@
     "--ik-size": "text size",
     "--ik-pin": "drawing-pin colour"
   },
-  "slots": [
-    "masthead",
-    "dateline",
-    "headline items (duplicated)",
-    "foot line",
-    "edition stamp"
-  ],
+  "slots": ["masthead", "dateline", "headline items (duplicated)", "foot line", "edition stamp"],
   "js": false,
   "motion": "css",
   "a11y": "Duplicate list is aria-hidden; window is focusable and pauses on focus or hover; reduced motion stops the scroll and allows manual scrolling.",

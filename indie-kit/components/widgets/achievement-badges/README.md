@@ -7,6 +7,12 @@ Nine enamel-pin badges, locked ones greyed with a question mark and a progress b
 ## Seen on
 Common indie-web pattern; no single source.
 
+Our survey of popular Neocities sites saw versions of it on:
+
+- [ichomancer.com](https://ichomancer.com/) - Achievements panel with close control.
+- [lilithpup.dev](https://lilithpup.dev/) - Window-style modal with close icon listing achievement categories and a hall of fame with pixel avatars.
+- [ne0nbandit.art](https://ne0nbandit.art/) - Hidden achievements advertised in the warning list.
+
 ## Anatomy
 - `.ik-achievement-badges` - root and tokens
 - `__head` - `__title`, `__count`, `__meter`

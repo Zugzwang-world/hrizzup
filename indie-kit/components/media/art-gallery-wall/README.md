@@ -7,6 +7,12 @@ A tiny museum room: deep teal wall, gilt, black, wood and white frames of mixed 
 ## Seen on
 Common indie-web pattern; no single source.
 
+Our survey of popular Neocities sites saw versions of it on:
+
+- [daliwali.neocities.org](https://daliwali.neocities.org/) - Art section of about twenty-one thumbnails each with a title.
+- [feelingmachine.moe](https://feelingmachine.moe/) - Gallery and archive of commissions and personal work.
+- [koy.fish](https://koy.fish/) - Sections for stylized banners and rendered illustrations.
+
 ## Anatomy
 - `.ik-art-gallery-wall` - root with tokens
 - `__spot` - the spotlight layer; `__sign` - the gallery name

@@ -19,9 +19,32 @@
     "--ik-hot": "highlight colour",
     "--ik-size": "table text size"
   },
-  "slots": ["title", "hint", "caption", "columns and rows", "data-ik-value on cells with display formatting", "footer"],
+  "slots": [
+    "title",
+    "hint",
+    "caption",
+    "columns and rows",
+    "data-ik-value on cells with display formatting",
+    "footer"
+  ],
   "js": true,
   "motion": "none",
   "a11y": "A real table with caption and scope; headings are buttons that set aria-sort; the sort status is announced politely; the table scrolls inside its own box on narrow screens.",
-  "seen_on": []
+  "seen_on": [
+    {
+      "site": "aacil.neocities.org",
+      "url": "https://aacil.neocities.org/",
+      "note": "Counts: symbols, pageviews, disabled artists."
+    },
+    {
+      "site": "combatbaby.neocities.org",
+      "url": "https://combatbaby.neocities.org/",
+      "note": "Two-column interests table with General, Music, Movies, TV, Games rows."
+    },
+    {
+      "site": "eldritchdata.neocities.org",
+      "url": "https://eldritchdata.neocities.org/",
+      "note": "Pipe-delimited tables listing titles with published and updated dates, grouped by topic headings."
+    }
+  ]
 }

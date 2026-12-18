@@ -17,8 +17,14 @@
     "--ik-size": "label size",
     "--ik-speed": "hover and press speed"
   },
-  "slots": ["labels", "colour modifier (--yellow, --pink, --mint, --blue, --orange, --white)", "shape modifier (--round, --tag)", "current page (aria-current)"],
+  "slots": [
+    "labels",
+    "colour modifier (--yellow, --pink, --mint, --blue, --orange, --white)",
+    "shape modifier (--round, --tag)",
+    "current page (aria-current)"
+  ],
   "js": false,
   "motion": "css",
-  "a11y": "Works on links or buttons; the current page is marked with aria-current and a wavy underline; thick focus outline; reduced motion removes the lift and press transitions."
+  "a11y": "Works on links or buttons; the current page is marked with aria-current and a wavy underline; thick focus outline; reduced motion removes the lift and press transitions.",
+  "seen_on": []
 }

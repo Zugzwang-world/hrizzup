@@ -7,6 +7,15 @@ The "last updated" line every personal site carries, drawn as an ink stamp. It s
 ## Seen on
 Common indie-web pattern; no single source.
 
+Our survey of popular Neocities sites saw versions of it on:
+
+- [abnormalsweater.neocities.org](https://abnormalsweater.neocities.org/) - Plain last-updated line near the footer.
+- [antikrist.lol](https://antikrist.lol/) - Last Updated date in footer with est. years.
+- [clubnintendoarchives.neocities.org](https://clubnintendoarchives.neocities.org/) - Dated last-updated line near the top.
+- [frammyjammy.com](https://frammyjammy.com/) - Timestamp in the status panel.
+- [incessantpain.neocities.org](https://incessantpain.neocities.org/) - Dated footer line with a tiny icon and animated divider GIF.
+- [marea.net.ar](https://marea.net.ar/) - Last updated date at the bottom.
+
 ## Anatomy
 - `.ik-last-updated-stamp` - root, holds tokens and `data-ik-date`
 - `__paper` - the lined page the stamp lands on (`__title`, `__line` are demo content)

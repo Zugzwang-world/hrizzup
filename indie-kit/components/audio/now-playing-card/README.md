@@ -7,6 +7,15 @@ The little sidebar widget that tells visitors what is on your speakers. Click th
 ## Seen on
 Common indie-web pattern; no single source.
 
+Our survey of popular Neocities sites saw versions of it on:
+
+- [14-4ml.net](https://14-4ml.net/home.html) - 'latest release. . .' block with album cover, linked title and a 'listen on Bandcamp' link.
+- [bungles.net](https://bungles.net/) - Now playing widget that loads data.
+- [fairygore.neocities.org](https://fairygore.neocities.org/) - A box showing a favourite track, artist and year.
+- [foggybear42.site](https://foggybear42.site/home) - Small now-playing widget with cover thumbnail, linked track title and a pause icon; background MP3 linked at the top.
+- [ginder.neocities.org](https://ginder.neocities.org/) - Now Playing block with track, artist and mp3 link.
+- [kiwimeowo.neocities.org](https://kiwimeowo.neocities.org/) - Listening block with Last.fm placeholder.
+
 ## Anatomy
 - `.ik-now-playing-card` - root; `data-ik-tracks` picks tunes (0 to 7), `data-ik-bars` sets the bar count (default 14)
 - `__titlebar` - `__caption` and `__dots`

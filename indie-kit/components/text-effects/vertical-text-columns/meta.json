@@ -20,5 +20,12 @@
   "slots": ["title", "column headings", "poem lines", "seal character", "button labels"],
   "js": true,
   "motion": "none",
-  "a11y": "Text is real text in DOM order; the direction switch is a native button with aria-pressed and the choice is remembered; narrow screens let the scroll pan sideways inside its own frame."
+  "a11y": "Text is real text in DOM order; the direction switch is a native button with aria-pressed and the choice is remembered; narrow screens let the scroll pan sideways inside its own frame.",
+  "seen_on": [
+    {
+      "site": "mism4tchedsocks.neocities.org",
+      "url": "https://mism4tchedsocks.neocities.org/",
+      "note": "Window label stacked letter by letter vertically."
+    }
+  ]
 }

@@ -20,9 +20,19 @@
     "--ik-press": "pressed key colour",
     "--ik-brass": "trim and accent"
   },
-  "slots": ["instrument name and caption", "the demo tune (DEMO in script.js)", "computer key map (KEYMAP in script.js)"],
+  "slots": [
+    "instrument name and caption",
+    "the demo tune (DEMO in script.js)",
+    "computer key map (KEYMAP in script.js)"
+  ],
   "js": true,
   "motion": "none",
   "a11y": "Every key is a real button with a note name that responds to Enter and Space; white keys are in the tab order; the note readout is polite; there is no animation beyond a small press offset removed under reduced motion.",
-  "seen_on": []
+  "seen_on": [
+    {
+      "site": "kelprot.neocities.org",
+      "url": "https://kelprot.neocities.org/home.html",
+      "note": "Embedded playable piano."
+    }
+  ]
 }

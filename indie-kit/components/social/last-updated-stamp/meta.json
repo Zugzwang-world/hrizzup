@@ -24,5 +24,36 @@
   "js": true,
   "motion": "css",
   "a11y": "Real buttons with visible focus; the date is a time element and the freshness line is polite live text; with reduced motion the stamp just appears.",
-  "seen_on": []
+  "seen_on": [
+    {
+      "site": "abnormalsweater.neocities.org",
+      "url": "https://abnormalsweater.neocities.org/",
+      "note": "Plain last-updated line near the footer."
+    },
+    {
+      "site": "antikrist.lol",
+      "url": "https://antikrist.lol/",
+      "note": "Last Updated date in footer with est. years."
+    },
+    {
+      "site": "clubnintendoarchives.neocities.org",
+      "url": "https://clubnintendoarchives.neocities.org/",
+      "note": "Dated last-updated line near the top."
+    },
+    {
+      "site": "frammyjammy.com",
+      "url": "https://frammyjammy.com/",
+      "note": "Timestamp in the status panel."
+    },
+    {
+      "site": "incessantpain.neocities.org",
+      "url": "https://incessantpain.neocities.org/",
+      "note": "Dated footer line with a tiny icon and animated divider GIF."
+    },
+    {
+      "site": "marea.net.ar",
+      "url": "https://marea.net.ar/",
+      "note": "Last updated date at the bottom."
+    }
+  ]
 }

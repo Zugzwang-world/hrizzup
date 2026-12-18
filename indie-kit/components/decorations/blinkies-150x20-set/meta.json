@@ -20,5 +20,36 @@
   "js": true,
   "motion": "css",
   "a11y": "Each blinkie is an image-role element with a text label; a pause button stops every animation; reduced motion starts them paused; nothing flashes above 3 per second.",
-  "seen_on": []
+  "seen_on": [
+    {
+      "site": "fairygore.neocities.org",
+      "url": "https://fairygore.neocities.org/",
+      "note": "Dense grid of small animated banners, many flashing or holographic, each linking to an interest."
+    },
+    {
+      "site": "anlucas.neocities.org",
+      "url": "https://anlucas.neocities.org/",
+      "note": "Pink banner of two rows of flickering star gifs around a 'celebrating 10 years' caption."
+    },
+    {
+      "site": "antikrist.lol",
+      "url": "https://antikrist.lol/",
+      "note": "Four blinkies and an orca gif in a row."
+    },
+    {
+      "site": "artwork.neocities.org",
+      "url": "https://artwork.neocities.org/",
+      "note": "Nine animated character badges with hover labels."
+    },
+    {
+      "site": "blinkie-net.neocities.org",
+      "url": "https://blinkie-net.neocities.org/",
+      "note": "Animated character gif doubling as the enter link."
+    },
+    {
+      "site": "combatbaby.neocities.org",
+      "url": "https://combatbaby.neocities.org/",
+      "note": "Dozens of animated blinkie pairs in stacked rows, with an emoticon strip."
+    }
+  ]
 }

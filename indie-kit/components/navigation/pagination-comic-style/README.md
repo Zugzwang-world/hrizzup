@@ -7,6 +7,14 @@ The webcomic reader bar. Five chunky buttons turn between six three-panel strips
 ## Seen on
 Common indie-web pattern; no single source.
 
+Our survey of popular Neocities sites saw versions of it on:
+
+- [altalenae.neocities.org](https://altalenae.neocities.org/) - Previous / 1/1 / Next control with arrow images beneath the updates.
+- [frammyjammy.com](https://frammyjammy.com/) - Devlogs carousel with previous/next arrows.
+- [humanfinny.neocities.org](https://humanfinny.neocities.org/) - Page navigators with a bracketed current page, plus 'Back to Directory' buttons.
+- [miela583.neocities.org](https://miela583.neocities.org/) - 'View Older Posts >>' and 'View the Game Index >>' links with arrow convention.
+- [tabf5.com](https://tabf5.com/museum) - Left and right SVG arrow buttons at the sides of the page on desktop to move between sections.
+
 ## Anatomy
 - `.ik-pagination-comic-style` - root, with `data-ik-start` (page number to open)
 - `__head`, `__title`, `__issue` - the masthead

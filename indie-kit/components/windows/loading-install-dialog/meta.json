@@ -21,9 +21,21 @@
     "--ik-block": "progress block colour",
     "--ik-text": "text colour"
   },
-  "slots": ["product name and licence text", "file names (FILES in script.js)", "tips (TIPS)", "install speed (data-ik-speed)", "auto start (data-ik-autostart)"],
+  "slots": [
+    "product name and licence text",
+    "file names (FILES in script.js)",
+    "tips (TIPS)",
+    "install speed (data-ik-speed)",
+    "auto start (data-ik-autostart)"
+  ],
   "js": true,
   "motion": "js",
   "a11y": "The bar is a role=progressbar with a live value, buttons and the checkbox are real controls, status messages are polite; reduced motion removes shimmer and speeds the install up.",
-  "seen_on": []
+  "seen_on": [
+    {
+      "site": "unicodeangel.neocities.org",
+      "url": "https://unicodeangel.neocities.org/",
+      "note": "Loader spinner image at top and dotted loader GIF as divider."
+    }
+  ]
 }

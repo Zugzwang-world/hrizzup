@@ -20,7 +20,13 @@
     "--ik-panel-edge": "panel border colour",
     "--ik-pop-time": "length of the pop"
   },
-  "slots": ["legend text", "mood captions (script.js WORDS)", "average and count", "heart count (more radios)", "data-ik-name"],
+  "slots": [
+    "legend text",
+    "mood captions (script.js WORDS)",
+    "average and count",
+    "heart count (more radios)",
+    "data-ik-name"
+  ],
   "js": true,
   "motion": "css",
   "a11y": "Real radio inputs in a fieldset: arrow keys move between hearts, each heart has a hidden text label, the caption is a polite live region, and reduced motion removes the pop.",

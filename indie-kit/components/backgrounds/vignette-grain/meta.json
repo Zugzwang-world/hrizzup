@@ -24,5 +24,6 @@
   "slots": ["reel label", "title", "paragraph", "data-ik-grain", "data-ik-vignette"],
   "js": true,
   "motion": "css",
-  "a11y": "Scene and film layers are aria-hidden; the card text is cream on near-black; sliders are native range inputs; reduced motion stops grain, dust, scratch and flicker."
+  "a11y": "Scene and film layers are aria-hidden; the card text is cream on near-black; sliders are native range inputs; reduced motion stops grain, dust, scratch and flicker.",
+  "seen_on": []
 }

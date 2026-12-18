@@ -18,5 +18,16 @@
   "js": true,
   "motion": "css",
   "a11y": "Stars are aria-hidden and ignore the pointer; hover mode also shows on keyboard focus; reduced motion leaves still stars; no star flashes faster than once per second.",
-  "seen_on": []
+  "seen_on": [
+    {
+      "site": "anlucas.neocities.org",
+      "url": "https://anlucas.neocities.org/",
+      "note": "Row of five animated gifs (fireworks, candle cake, neon) flanking the welcome heading."
+    },
+    {
+      "site": "plasticdino.net",
+      "url": "https://plasticdino.net/",
+      "note": "Header title with a rainbow sparkle gif beside it and a tiny faux window-close control."
+    }
+  ]
 }

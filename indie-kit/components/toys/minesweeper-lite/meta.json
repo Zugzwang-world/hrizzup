@@ -24,5 +24,11 @@
   "js": true,
   "motion": "none",
   "a11y": "Cells are labelled buttons with arrow-key navigation, Enter/Space to dig and F to flag; results go to a live region; nothing animates.",
-  "seen_on": []
+  "seen_on": [
+    {
+      "site": "howsoonisnow.org",
+      "url": "https://howsoonisnow.org/",
+      "note": "Playable Minesweeper."
+    }
+  ]
 }

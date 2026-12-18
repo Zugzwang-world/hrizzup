@@ -4,19 +4,8 @@
   "category": "text-effects",
   "pattern": "neon-glow-sign",
   "summary": "Noodle-bar neon sign with glowing tube text, a neon bowl pictogram, one flaky letter and a working wall-switch toggle.",
-  "tags": [
-    "neon",
-    "glow",
-    "sign",
-    "flicker",
-    "text-shadow",
-    "switch"
-  ],
-  "aesthetics": [
-    "cyber",
-    "vaporwave",
-    "maximalist"
-  ],
+  "tags": ["neon", "glow", "sign", "flicker", "text-shadow", "switch"],
+  "aesthetics": ["cyber", "vaporwave", "maximalist"],
   "provenance": "common-pattern",
   "sources": [],
   "tokens": {
@@ -44,5 +33,11 @@
   "js": false,
   "motion": "css",
   "a11y": "Real text; the wall switch is a real labelled checkbox with a focus ring; the flicker is two dips per five seconds and stops under reduced motion.",
-  "seen_on": []
+  "seen_on": [
+    {
+      "site": "divergentrays.com",
+      "url": "https://divergentrays.com/",
+      "note": "Welcome banner of a palm tree in an oval with flashing neon lettering in blue, green, red and warm white."
+    }
+  ]
 }

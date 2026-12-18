@@ -7,6 +7,11 @@ Five tape patterns (stripes, dots, checks, zigzag, hearts) drawn only with CSS g
 ## Seen on
 Common indie-web pattern; no single source.
 
+Our survey of popular Neocities sites saw versions of it on:
+
+- [fairygore.neocities.org](https://fairygore.neocities.org/) - 'Pockets' section collages washi tape, a drawing, stamps and stickers.
+- [frammyjammy.com](https://frammyjammy.com/settings) - Tape-strip image divides sections.
+
 ## Anatomy
 - `.ik-washi-tape-strips` - root, holds tokens
 - `__title`, `__hint` - heading and instruction line

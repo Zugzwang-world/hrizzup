@@ -4,19 +4,8 @@
   "category": "motion",
   "pattern": "stamp-slam-in",
   "summary": "A rubber-stamp slam: it lands big and turned, thumps down, bounces and ends flat with ink-dark pressure.",
-  "tags": [
-    "entrance",
-    "stamp",
-    "slam",
-    "impact",
-    "ink",
-    "approved"
-  ],
-  "aesthetics": [
-    "stationery",
-    "handmade",
-    "zine"
-  ],
+  "tags": ["entrance", "stamp", "slam", "impact", "ink", "approved"],
+  "aesthetics": ["stationery", "handmade", "zine"],
   "provenance": "common-pattern",
   "sources": [],
   "tokens": {
@@ -27,11 +16,7 @@
     "--ik-angle": "starting turn",
     "--ik-ink": "impact darkness"
   },
-  "slots": [
-    "the animated element (any element)",
-    "--ik-i stagger index (optional)",
-    "demo replay button"
-  ],
+  "slots": ["the animated element (any element)", "--ik-i stagger index (optional)", "demo replay button"],
   "js": true,
   "motion": "css",
   "a11y": "Pure CSS motion on any element; the demo script only replays it. With reduced motion the effect becomes a short fade (exits fade out) with no movement.",

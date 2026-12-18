@@ -7,6 +7,11 @@ The classic little window you would find on a 1999 desktop, in our own skin: a c
 ## Seen on
 Common indie-web pattern; no single source.
 
+Our survey of popular Neocities sites saw versions of it on:
+
+- [midifreak.online](https://midifreak.online/) - A Webamp player started inline with about thirteen tracks and a custom skin file, sitting near the bottom of the page.
+- [tofokyo.com](https://tofokyo.com/) - Webamp player with skins and songs, works on desktop and mobile; note says songs may take minutes to load.
+
 ## Anatomy
 - `.ik-player-skinned-compact` - root; `data-ik-tracks` picks tunes (0 to 7)
 - `__titlebar` - `__logo`, `__app`, `__shade`

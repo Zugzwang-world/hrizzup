@@ -28,5 +28,11 @@
   "js": true,
   "motion": "none",
   "a11y": "Native buttons with aria-pressed for filters and theme; dates use time elements; line length stays near 65 characters; both themes keep text above 4.5:1; no animation.",
-  "seen_on": []
+  "seen_on": [
+    {
+      "site": "sadgrl.online",
+      "url": "https://sadgrl.online/",
+      "note": "Home page is a single essay with heading, rose image and closing line."
+    }
+  ]
 }

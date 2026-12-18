@@ -7,6 +7,11 @@ A glitter effect for anything: a title, a picture, a button. The script drops a 
 ## Seen on
 Common indie-web pattern; no single source.
 
+Our survey of popular Neocities sites saw versions of it on:
+
+- [anlucas.neocities.org](https://anlucas.neocities.org/) - Row of five animated gifs (fireworks, candle cake, neon) flanking the welcome heading.
+- [plasticdino.net](https://plasticdino.net/) - Header title with a rainbow sparkle gif beside it and a tiny faux window-close control.
+
 ## Anatomy
 - `.ik-sparkle-overlay` - root, wraps the content; settings in `data-ik-*`
 - `__stars` - the layer the script adds (extends past the content by `--ik-reach`)

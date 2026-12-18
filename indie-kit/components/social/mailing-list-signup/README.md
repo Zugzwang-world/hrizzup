@@ -7,6 +7,15 @@ The "get my letter in your inbox" form of a personal newsletter, dressed as an a
 ## Seen on
 Common indie-web pattern; no single source.
 
+Our survey of popular Neocities sites saw versions of it on:
+
+- [alicesdumbstuff.neocities.org](https://alicesdumbstuff.neocities.org/main/main.html) - An 'add my site' button for link exchange.
+- [emreed.net](https://emreed.net/) - Newsletter link.
+- [erikhoudini.com](https://erikhoudini.com/) - Mailing-list form.
+- [nomnomnami.com](https://nomnomnami.com/) - Newsletter teaser box near the top with a letters archive.
+- [tofokyo.com](https://tofokyo.com/) - Newsletter sign-up for site updates.
+- [vinizinho.net](https://vinizinho.net/) - Mail icon with inline signup link.
+
 ## Anatomy
 - `.ik-mailing-list-signup` - root postcard with tokens
 - `__stamp`, `__postmark` - decorative

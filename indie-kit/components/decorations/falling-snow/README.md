@@ -7,6 +7,11 @@ A seasonal overlay: soft round flakes of varied size fall, sway and drift across
 ## Seen on
 Common indie-web pattern; no single source.
 
+Our survey of popular Neocities sites saw versions of it on:
+
+- [cco0orn.neocities.org](https://cco0orn.neocities.org/) - Floating flakes effect layer, credited.
+- [kiwimeowo.neocities.org](https://kiwimeowo.neocities.org/) - CSS snowflake effect.
+
 ## Anatomy
 - `.ik-falling-snow` - root; an absolutely positioned layer (put it inside a positioned parent), settings in `data-ik-*`
 - `__canvas` - where the flakes are drawn

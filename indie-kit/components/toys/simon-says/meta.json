@@ -26,5 +26,6 @@
   "slots": ["brand name on the hub", "title and tip text", "rounds to win (data-ik-win)"],
   "js": true,
   "motion": "js",
-  "a11y": "Pads are real labelled buttons, keys 1 to 4 also play them, the status line is a live region, sound starts off, and with reduced motion lit pads show a plain ring instead of a glow."
+  "a11y": "Pads are real labelled buttons, keys 1 to 4 also play them, the status line is a live region, sound starts off, and with reduced motion lit pads show a plain ring instead of a glow.",
+  "seen_on": []
 }

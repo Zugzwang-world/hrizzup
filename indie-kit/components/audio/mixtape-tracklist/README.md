@@ -7,6 +7,11 @@ The paper insert from a homemade tape, on ruled paper with a striped spine and a
 ## Seen on
 Common indie-web pattern; no single source.
 
+Our survey of popular Neocities sites saw versions of it on:
+
+- [fauux.neocities.org](https://fauux.neocities.org/tracklist.html) - Plain list of themed italic section labels with artist - track lines linked outward.
+- [lainzine.org](https://lainzine.org/) - Mixtape image linking to outside track site and PDF thumbnail.
+
 ## Anatomy
 - `.ik-mixtape-tracklist` - root
 - `__jcard` with `__spine` and `__paper` - the insert; `__title`, `__for`, `__tabs` (`__tab`), `__tracks` (`__track`, `__num`, `__name`, `__time`), `__scrawl`

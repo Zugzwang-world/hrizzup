@@ -20,7 +20,11 @@
     "--ik-draw-time": "how long a line takes to draw",
     "--ik-font": "text font"
   },
-  "slots": ["constellation groups (stars, lines, name, lore in data-ik-lore)", "title and subtitle", "background star count (data-ik-sky-stars)"],
+  "slots": [
+    "constellation groups (stars, lines, name, lore in data-ik-lore)",
+    "title and subtitle",
+    "background star count (data-ik-sky-stars)"
+  ],
   "js": true,
   "motion": "css",
   "a11y": "Constellations are toggled by real buttons that show pressed state and announce a line of lore politely; the sky has a text label; reduced motion shows lines instantly and stops twinkling.",

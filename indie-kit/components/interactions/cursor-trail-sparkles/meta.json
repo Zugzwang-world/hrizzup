@@ -23,5 +23,6 @@
   "slots": ["diary text", "nav links", "star colours (data-ik-colors)", "trail spacing (data-ik-gap)"],
   "js": true,
   "motion": "css",
-  "a11y": "Decorative layer is aria-hidden and ignores the pointer; toggle is a button with aria-pressed; links burst on focus; reduced motion makes stars fade in place and less frequent."
+  "a11y": "Decorative layer is aria-hidden and ignores the pointer; toggle is a button with aria-pressed; links burst on focus; reduced motion makes stars fade in place and less frequent.",
+  "seen_on": []
 }

@@ -22,5 +22,6 @@
   "slots": ["title", "opponent name", "match length (data-ik-first-to)"],
   "js": true,
   "motion": "css",
-  "a11y": "Choices are real buttons with R, P and S shortcuts; round results are announced in a status region; with reduced motion the countdown and bobbing are skipped and the result shows at once."
+  "a11y": "Choices are real buttons with R, P and S shortcuts; round results are announced in a status region; with reduced motion the countdown and bobbing are skipped and the result shows at once.",
+  "seen_on": []
 }

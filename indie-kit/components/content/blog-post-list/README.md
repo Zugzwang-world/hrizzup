@@ -7,6 +7,15 @@ The archive page of a personal blog. Posts sit in an ordered list, newest first,
 ## Seen on
 Common indie-web pattern; no single source.
 
+Our survey of popular Neocities sites saw versions of it on:
+
+- [aywren.com](https://aywren.com/) - Vertical list of dated posts, each with title and short excerpt.
+- [bungles.net](https://bungles.net/) - Recent list of eight dated posts.
+- [combatbaby.neocities.org](https://combatbaby.neocities.org/) - Four dated entries with flower bullets and view-more links.
+- [daliwali.neocities.org](https://daliwali.neocities.org/) - Journal as a list of year links from 2009 to the present.
+- [dimden.neocities.org](https://dimden.neocities.org/) - Ten dated posts with titles.
+- [linwood.neocities.org](https://linwood.neocities.org/) - Latest blog post card with title, date, excerpt and read-more link.
+
 ## Anatomy
 - `.ik-blog-post-list` - root, tokens
 - `__bar` - fake window title bar

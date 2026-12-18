@@ -7,6 +7,10 @@ The "mood" background: an oversized four-colour gradient whose position drifts b
 ## Seen on
 Common indie-web pattern; no single source.
 
+Our survey of popular Neocities sites saw versions of it on:
+
+- [divergentrays.com](https://divergentrays.com/) - Banner backdrop runs purple to teal.
+
 ## Anatomy
 - `.ik-gradient-shift` - root, tokens, and the current palette in `data-ik-palette`
 - `__wash` - the sliding gradient (`aria-hidden`)

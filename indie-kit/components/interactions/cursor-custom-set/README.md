@@ -7,6 +7,12 @@ Indie pages love a custom pointer. This set needs no image files: each cursor is
 ## Seen on
 Common indie-web pattern; no single source.
 
+Our survey of popular Neocities sites saw versions of it on:
+
+- [cco0orn.neocities.org](https://cco0orn.neocities.org/) - Custom cursor effect, credited.
+- [displayman.neocities.org](https://displayman.neocities.org/) - Lightning-style cursor taken from a cursor site.
+- [liedown1.neocities.org](https://liedown1.neocities.org/) - A small cursor image link repeated at top and bottom of pages.
+
 ## Anatomy
 - `.ik-cursor-custom-set` - one case; the root class goes on every item
 - `--arrow`, `--paw`, `--wand`, `--glove`, `--target`, `--pencil` - variants that only set the cursor tokens and the band colour

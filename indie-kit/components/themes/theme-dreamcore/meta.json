@@ -4,19 +4,8 @@
   "category": "themes",
   "pattern": "theme-dreamcore",
   "summary": "A soft, eerie dreamcore homepage skin: hazy peach-lilac sky, frosted panels, a lone glowing doorway and a tiled liminal floor.",
-  "tags": [
-    "theme",
-    "dreamcore",
-    "liminal",
-    "soft",
-    "eerie",
-    "haze"
-  ],
-  "aesthetics": [
-    "dreamcore",
-    "nature",
-    "minimal"
-  ],
+  "tags": ["theme", "dreamcore", "liminal", "soft", "eerie", "haze"],
+  "aesthetics": ["dreamcore", "nature", "minimal"],
   "provenance": "common-pattern",
   "sources": [],
   "tokens": {
@@ -44,5 +33,6 @@
   ],
   "js": false,
   "motion": "css",
-  "a11y": "Deep indigo text on frosted near-white panels clears 4.5:1; haze and doorway are decorative and hidden from assistive tech; slow drifting clouds and glow stop under reduced motion."
+  "a11y": "Deep indigo text on frosted near-white panels clears 4.5:1; haze and doorway are decorative and hidden from assistive tech; slow drifting clouds and glow stop under reduced motion.",
+  "seen_on": []
 }

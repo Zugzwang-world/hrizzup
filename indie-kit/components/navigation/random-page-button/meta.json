@@ -23,5 +23,21 @@
   "js": true,
   "motion": "js",
   "a11y": "A real button; the result link receives focus when it lands; reduced motion skips the shuffle and the capsule shake.",
-  "seen_on": []
+  "seen_on": [
+    {
+      "site": "jamesland.org",
+      "url": "https://jamesland.org/",
+      "note": "Random game and random video pickers with skip-animation and exclude checkboxes."
+    },
+    {
+      "site": "numbersstory.com",
+      "url": "https://numbersstory.com/",
+      "note": "Links to Random Character and Random World."
+    },
+    {
+      "site": "plasticdino.net",
+      "url": "https://plasticdino.net/",
+      "note": "Link to a random splash-text generator."
+    }
+  ]
 }

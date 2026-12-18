@@ -7,6 +7,10 @@ Cream index cards with a red header line and blue rules, stacked like a card fil
 ## Seen on
 Common indie-web pattern; no single source.
 
+Our survey of popular Neocities sites saw versions of it on:
+
+- [bogleech.com](https://bogleech.com/) - Thumbnail, bold title and one-line blurb cards for each article.
+
 ## Anatomy
 - `.ik-index-cards` - root with tokens and `data-ik-start`
 - `__box-title` - heading above the deck

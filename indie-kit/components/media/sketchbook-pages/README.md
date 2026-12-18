@@ -7,6 +7,10 @@ Left page: inline SVG drawings roughened by an SVG turbulence filter, with handw
 ## Seen on
 Common indie-web pattern; no single source.
 
+Our survey of popular Neocities sites saw versions of it on:
+
+- [sneekrealm.neocities.org](https://sneekrealm.neocities.org/) - MS Paint forest doodle with an own-drawings credit line.
+
 ## Anatomy
 - `.ik-sketchbook-pages` - root, tokens
 - `__defs` - the hidden SVG with the wobble filter

@@ -44,7 +44,8 @@
       const b = form.querySelector('input[name=q2]:checked');
       out.textContent = a && b ? results[a.value + b.value] : 'ぜんぶ選んでね。';
     });
-    form.addEventListener('reset', () => { out.textContent = ''; });
+    const hint = out.innerHTML;
+    form.addEventListener('reset', () => { out.innerHTML = hint; });
 
     // webring
     const ring = ['雲のはしっこ', 'ねこ島ノート', '駅前メモ帳', 'よもぎノート', '星くずの郵便局'];

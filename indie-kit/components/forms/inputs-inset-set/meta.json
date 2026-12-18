@@ -20,8 +20,14 @@
     "--ik-font": "field font",
     "--ik-size": "field text size"
   },
-  "slots": ["labels", "placeholders", "field type (text, email, password, textarea)", "variant (--dark, --area)"],
+  "slots": [
+    "labels",
+    "placeholders",
+    "field type (text, email, password, textarea)",
+    "variant (--dark, --area)"
+  ],
   "js": false,
   "motion": "none",
-  "a11y": "Native inputs wrapped in labels; a clear amber focus ring; invalid values turn red but the browser's own validation still applies; no animation."
+  "a11y": "Native inputs wrapped in labels; a clear amber focus ring; invalid values turn red but the browser's own validation still applies; no animation.",
+  "seen_on": []
 }

@@ -26,5 +26,11 @@
   "js": true,
   "motion": "css",
   "a11y": "Real buttons with aria-pressed on the switch, a status region for the countdown, timer pauses when hidden, and animations stop with reduced motion.",
-  "seen_on": []
+  "seen_on": [
+    {
+      "site": "displayman.neocities.org",
+      "url": "https://displayman.neocities.org/",
+      "note": "Image links to webcam feeds."
+    }
+  ]
 }

@@ -7,6 +7,10 @@ A homepage that pretends to be an operating system. Content lives in windows tha
 ## Seen on
 Common indie-web pattern; no single source.
 
+Our survey of popular Neocities sites saw versions of it on:
+
+- [win99.dev](https://win99.dev/) - Whole site is a desktop between Windows 98, Me and 2000 with CE and webOS-style mobile shells.
+
 ## Anatomy
 - `.ik-desktop-os-home` - root, fills its container's height
 - `__desk` - the desktop surface; `__icons` and `__icon` (buttons with `data-ik-icon`)

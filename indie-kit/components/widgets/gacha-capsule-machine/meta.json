@@ -26,5 +26,12 @@
   "slots": ["PRIZES list in script.js", "SHAPES paths", "odds (WEIGHT)", "sign text"],
   "js": true,
   "motion": "css",
-  "a11y": "Real labelled buttons with visible focus and managed focus; results announced in a live region; shelf has a text summary; animations are off with reduced motion."
+  "a11y": "Real labelled buttons with visible focus and managed focus; results announced in a live region; shelf has a text summary; animations are off with reduced motion.",
+  "seen_on": [
+    {
+      "site": "jamesland.org",
+      "url": "https://jamesland.org/",
+      "note": "Prize machine with sound clip and image button."
+    }
+  ]
 }

@@ -25,5 +25,11 @@
   "js": true,
   "motion": "none",
   "a11y": "Folder buttons use aria-expanded, closed branches are hidden from tab order, arrow keys walk visible items, and the page count is a status region.",
-  "seen_on": []
+  "seen_on": [
+    {
+      "site": "petrapixel.neocities.org",
+      "url": "https://petrapixel.neocities.org/",
+      "note": "Collapsible nav groups (Website, Lists, Creations, Fun Stuff, Coding) with pixel icon links and new badges."
+    }
+  ]
 }

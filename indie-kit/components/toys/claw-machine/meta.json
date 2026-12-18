@@ -24,8 +24,14 @@
     "--ik-drop-btn": "drop button colour",
     "--ik-prize": "width of one prize as a fraction of the window"
   },
-  "slots": ["sign title and tagline", "coin count (data-ik-tries)", "number of prizes (data-ik-prizes, up to 7)", "prize art and names in script.js"],
+  "slots": [
+    "sign title and tagline",
+    "coin count (data-ik-tries)",
+    "number of prizes (data-ik-prizes, up to 7)",
+    "prize art and names in script.js"
+  ],
   "js": true,
   "motion": "js",
-  "a11y": "Arrow keys and Space work on the window, the arrow and drop buttons are real buttons, messages go to a status region, and reduced motion speeds the claw up and stops the lights."
+  "a11y": "Arrow keys and Space work on the window, the arrow and drop buttons are real buttons, messages go to a status region, and reduced motion speeds the claw up and stops the lights.",
+  "seen_on": []
 }

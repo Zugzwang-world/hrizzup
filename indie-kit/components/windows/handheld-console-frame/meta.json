@@ -3,8 +3,8 @@
   "name": "Handheld console frame",
   "category": "windows",
   "pattern": "handheld-console-frame",
-  "summary": "A mint handheld game console shell whose D-pad, A and B buttons turn and scroll the pages shown on its LCD.",
-  "tags": ["console", "handheld", "frame", "brick-handheld", "lcd", "buttons"],
+  "summary": "A terracotta pebble-shaped handheld with a brass-ringed paper-white screen; its row of arrow keys, A and B keys turn and scroll the pages shown on it.",
+  "tags": ["console", "handheld", "frame", "pebble-handheld", "lcd", "buttons"],
   "aesthetics": ["pixel", "arcade", "90s"],
   "provenance": "common-pattern",
   "sources": [],
@@ -25,5 +25,6 @@
   "slots": ["page articles", "brand text", "bezel labels"],
   "js": true,
   "motion": "css",
-  "a11y": "Console buttons are labelled real buttons with focus rings; the screen is a focusable scroll region; arrows, Z, X and Enter work on it; reduced motion stops blinking."
+  "a11y": "Console buttons are labelled real buttons with focus rings; the screen is a focusable scroll region; arrows, Z, X and Enter work on it; reduced motion stops blinking.",
+  "seen_on": []
 }

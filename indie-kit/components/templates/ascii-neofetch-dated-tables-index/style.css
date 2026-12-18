@@ -108,3 +108,10 @@
   .ik-ascii-neofetch-dated-tables-index__cursor { animation: none; }
 }
 @media (max-width: 480px) { .ik-ascii-neofetch-dated-tables-index pre.ik-ascii-neofetch-dated-tables-index__block { white-space: pre-wrap; overflow-wrap: anywhere; } .ik-ascii-neofetch-dated-tables-index pre.ik-ascii-neofetch-dated-tables-index__banner { font-size: 8px; } }
+
+/* phones: swap the wide figlet banner for a short boxed one that stays legible */
+.ik-ascii-neofetch-dated-tables-index__banner--short { display: none; font-size: 16px; }
+@media (max-width: 480px) {
+  .ik-ascii-neofetch-dated-tables-index pre.ik-ascii-neofetch-dated-tables-index__banner:not(.ik-ascii-neofetch-dated-tables-index__banner--short) { display: none; }
+  .ik-ascii-neofetch-dated-tables-index pre.ik-ascii-neofetch-dated-tables-index__banner--short { display: block; font-size: 16px; }
+}

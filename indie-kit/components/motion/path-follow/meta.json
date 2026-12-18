@@ -15,7 +15,11 @@
     "--ik-w": "half the route's width",
     "--ik-h": "half the route's height"
   },
-  "slots": ["any element", "route variant: --eight, --oval or --wave", "--ik-i set in markup spaces several travellers along the same route"],
+  "slots": [
+    "any element",
+    "route variant: --eight, --oval or --wave",
+    "--ik-i set in markup spaces several travellers along the same route"
+  ],
   "js": true,
   "motion": "css",
   "a11y": "Travellers are ordinary elements, so a travelling link stays focusable; decorative duplicates are aria-hidden; the demo has a pause switch; with reduced motion everything rests at the start of its route.",

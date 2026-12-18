@@ -22,5 +22,6 @@
   "slots": ["PLACES list in script.js", "pin positions", "title and subtitle", "map artwork (SVG)"],
   "js": true,
   "motion": "css",
-  "a11y": "Pins are named buttons with aria-current on the selected one; the card is a polite live region; prev/next buttons give another keyboard route; bobbing stops with reduced motion."
+  "a11y": "Pins are named buttons with aria-current on the selected one; the card is a polite live region; prev/next buttons give another keyboard route; bobbing stops with reduced motion.",
+  "seen_on": []
 }

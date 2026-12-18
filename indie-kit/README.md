@@ -35,7 +35,9 @@ BUILDER.md, REVIEWER.md, PHONE.md   briefs for the agents that built, reviewed a
 gallery/                        a browsing page for this folder on disk (generated)
 dist/indie-kit-gallery.html     the whole library in one shareable, offline file (generated)
 dist/artifact/                  the hosted gallery: a small static site (generated)
-tools/                          validation, screenshots, index, catalogue and gallery builders
+docs/USING-WITH-AN-AI-BUILDER.md  how an AI site-builder finds, lifts, restyles and combines parts
+examples/                       three pages assembled from kit parts with tools/assemble.mjs
+tools/                          validation, screenshots, index, catalogue and gallery builders, and the assembler
 assignments/                    work slices handed to agents, and their ledgers
 logs/                           run logs and logs/shots.json
 ```
@@ -126,6 +128,17 @@ description of a pattern.
 - `INDEX.md`: every component as a table per category.
 - `catalog/SITES.md`: every catalogued site with the components that rebuild its parts.
 
+## Using it with an AI builder
+
+- `docs/USING-WITH-AN-AI-BUILDER.md` is the short guide: how to find parts in `index.json`,
+  how to start from a template or from `catalog/recipes.json` ("a page like site X"), how to
+  lift a part, restyle it through its `--ik-*` tokens, and combine parts on one page.
+- `node tools/assemble.mjs --out page.html <category/slug> ...` puts the liftable snippets of
+  the named components on one self-contained page and reports id clashes and unscoped rules.
+- `examples/` holds three pages made that way, each from nine components, with the exact
+  commands in `examples/README.md`. They were opened in a browser at desktop and phone width
+  with no errors and no clashes between parts.
+
 ## Rebuilding the indexes
 
 See `tools/README.md` for every tool. A full rebuild, from this folder:
@@ -155,3 +168,14 @@ node tools/build-artifact.mjs
   Other phone sizes were not looked at one by one.
 - A few folder names use an era word such as `win9x` or `geocities` as a style description.
   They describe a look; they are not products or brands, and nothing from them is copied.
+- Each part keeps its own palette, so a page assembled from several parts reads as a scrapbook
+  of styles until their `--ik-*` tokens are set to one shared palette.
+- Page-level parts (templates, layouts, backgrounds, themes, splash and boot screens, desktops)
+  size themselves by the viewport on purpose. Two device frames (`windows/flip-phone-frame`,
+  `windows/pocket-organizer-frame`) and two badge sets still size by the viewport too, and can
+  overflow a column narrower than about 300px.
+- Some CSS drawings follow the general look of an era's hardware and software (handheld consoles,
+  pocket players, 1990s desktops). Reviewers redrew the ones that read as one specific product;
+  look again before using any of them commercially.
+- The last 36 components and 15 templates had one review pass and a phone look; only the ten
+  weakest of them got a polish pass.

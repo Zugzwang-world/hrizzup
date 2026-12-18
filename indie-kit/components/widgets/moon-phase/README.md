@@ -7,6 +7,10 @@ A sidebar moon that works offline. It counts days from a known new moon in the y
 ## Seen on
 Common indie-web pattern; no single source.
 
+Our survey of popular Neocities sites saw versions of it on:
+
+- [nenrikido.neocities.org](https://nenrikido.neocities.org/) - Lunar section: the moon today.
+
 ## Anatomy
 - `.ik-moon-phase` - root panel, tokens and config
 - `__svg` with `__halo`, `__dark`, `__lit`, `__rim` - the drawing; `__craters` (`--dim`, `--lit`) are drawn by the script

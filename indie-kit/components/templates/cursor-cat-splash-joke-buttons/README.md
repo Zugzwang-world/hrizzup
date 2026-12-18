@@ -2,7 +2,7 @@
 A one-column old-web splash page with a pointer-chasing cat, an enter banner, a mood badge and a row of joke badges.
 
 ## What it is
-A starter home page for a tiny, weird personal site. Everything is invented: the Mothball Parlour, its owner Pim, and the cat.
+A starter home page for a tiny, weird personal site. Everything is invented: the Mothball Burrow, its owner Pim, and the cat.
 
 ## Seen on
 [corruptedunicorn.neocities.org](https://corruptedunicorn.neocities.org): borrows the single-column splash layout, the cursor pet, the mood badge and the badge row with hover jokes. Original rebuild; no text or art copied.

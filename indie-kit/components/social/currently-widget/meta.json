@@ -4,19 +4,8 @@
   "category": "social",
   "pattern": "currently-widget",
   "summary": "A cottagecore card listing what you are reading, watching, playing, hearing, eating, making and feeling, each editable with a tap.",
-  "tags": [
-    "currently",
-    "reading",
-    "watching",
-    "playing",
-    "listening",
-    "now"
-  ],
-  "aesthetics": [
-    "cottagecore",
-    "stationery",
-    "handmade"
-  ],
+  "tags": ["currently", "reading", "watching", "playing", "listening", "now"],
+  "aesthetics": ["cottagecore", "stationery", "handmade"],
   "provenance": "common-pattern",
   "sources": [],
   "tokens": {
@@ -30,15 +19,16 @@
     "--ik-hover": "hover highlight",
     "--ik-size": "base text size (everything scales from it)"
   },
-  "slots": [
-    "title",
-    "seven rows (key, icon, label, value)",
-    "footer line"
-  ],
+  "slots": ["title", "seven rows (key, icon, label, value)", "footer line"],
   "js": true,
   "motion": "css",
   "a11y": "Each value is a real button that becomes a labelled text field; Enter saves, Escape cancels, focus returns to the button; the save highlight is off with reduced motion.",
   "seen_on": [
+    {
+      "site": "howsoonisnow.org",
+      "url": "https://howsoonisnow.org/",
+      "note": "Watching from Letterboxd and playing from Steam, loading live."
+    },
     {
       "site": "altalenae.neocities.org",
       "url": "https://altalenae.neocities.org/",
@@ -60,14 +50,9 @@
       "note": "Status panel: mood icon, eating, drinking, listening, watching, playing and reading lines with a last-updated stamp."
     },
     {
-      "site": "kelprot.neocities.org",
-      "url": "https://kelprot.neocities.org/home.html",
-      "note": "Local-time clock and mood image widget under 'The time is' and 'I am currently' lines."
-    },
-    {
-      "site": "lydels.neocities.org",
-      "url": "https://lydels.neocities.org/",
-      "note": "Stats block of currently playing, last game beaten and yearly games-finished count."
+      "site": "frills.dev",
+      "url": "https://frills.dev/",
+      "note": "Last played music and currently reading with StoryGraph links."
     }
   ]
 }

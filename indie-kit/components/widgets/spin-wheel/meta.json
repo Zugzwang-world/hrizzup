@@ -26,5 +26,6 @@
   "slots": ["title", "choices (data-ik-options, separated by |)", "result messages in script.js"],
   "js": true,
   "motion": "css",
-  "a11y": "The result is announced in a live region; controls are real buttons and a labelled input; with reduced motion the wheel jumps to the result."
+  "a11y": "The result is announced in a live region; controls are real buttons and a labelled input; with reduced motion the wheel jumps to the result.",
+  "seen_on": []
 }

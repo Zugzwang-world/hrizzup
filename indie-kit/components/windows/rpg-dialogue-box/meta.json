@@ -19,8 +19,20 @@
     "--ik-cursor": "arrow and menu cursor",
     "--ik-size": "text size"
   },
-  "slots": ["script lines (li elements)", "speaker names", "choice menus (data-ik-options)", "typing speed (data-ik-speed)"],
+  "slots": [
+    "script lines (li elements)",
+    "speaker names",
+    "choice menus (data-ik-options)",
+    "typing speed (data-ik-speed)"
+  ],
   "js": true,
   "motion": "js",
-  "a11y": "Each line is announced whole through a hidden live region; arrow and choices are real buttons with focus rings; reduced motion shows lines at once and stops bobbing."
+  "a11y": "Each line is announced whole through a hidden live region; arrow and choices are real buttons with focus rings; reduced motion shows lines at once and stops bobbing.",
+  "seen_on": [
+    {
+      "site": "sicksadlibrary.neocities.org",
+      "url": "https://sicksadlibrary.neocities.org/",
+      "note": "Short dialogue lines each preceded by a dash divider, read as a conversation with the library."
+    }
+  ]
 }

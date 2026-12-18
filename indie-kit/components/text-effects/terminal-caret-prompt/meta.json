@@ -23,5 +23,6 @@
   "slots": ["prompt text (data-ik-prompt)", "welcome lines", "command responses in the script"],
   "js": true,
   "motion": "css",
-  "a11y": "A real text input (visually hidden, with a label) receives all typing so keyboards, IME and screen readers work; output is a polite live log; the caret blinks about once a second and stays solid with reduced motion."
+  "a11y": "A real text input (visually hidden, with a label) receives all typing so keyboards, IME and screen readers work; output is a polite live log; the caret blinks about once a second and stays solid with reduced motion.",
+  "seen_on": []
 }

@@ -7,6 +7,15 @@ The old-web "yellow pages": your favourite sites sorted into headed categories, 
 ## Seen on
 Common indie-web pattern; no single source.
 
+Our survey of popular Neocities sites saw versions of it on:
+
+- [axayacatl.neocities.org](https://axayacatl.neocities.org/realms) - Long vertical list where every section heading is a link to a sub-page under a realms path, with a one-paragraph blurb beneath; some entries open PDFs or a JPG.
+- [kopawz.neocities.org](https://kopawz.neocities.org/) - About 14 icon-labelled links with named rooms: Creative Cove, Trivia Center, Review Corner, Tune Cave, Button Hoard, Stamp Hoard.
+- [webforests.neocities.org](https://webforests.neocities.org/home) - Sections INFO, ART, HOBBIES, FOR YOU and MY OTHER SITES, each a list with small indent-icon bullets and thumbnails.
+- [3599.neocities.org](https://3599.neocities.org/) - Link collection section and menu list titled like a restaurant menu.
+- [abnormalsweater.neocities.org](https://abnormalsweater.neocities.org/) - Two bold lowercase labelled bullet lists: internal sections (archive, sitemap, drawings, writings, letters, dreams, diary) and a second list of off-site…
+- [aliceinavocadoland.neocities.org](https://aliceinavocadoland.neocities.org/) - Short outgoing-links list and a credits list for image and texture sources.
+
 ## Anatomy
 - `.ik-link-directory-categorized` - root and tokens
 - `__head`, `__title`, `__search`, `__input` - title bar with filter

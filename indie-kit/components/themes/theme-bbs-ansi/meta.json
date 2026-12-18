@@ -4,18 +4,8 @@
   "category": "themes",
   "pattern": "theme-bbs-ansi",
   "summary": "A dial-up bulletin board skin: black screen, sixteen-colour ANSI palette, double-line boxes, shaded block gradients and a status bar.",
-  "tags": [
-    "theme",
-    "bbs",
-    "ansi",
-    "terminal",
-    "box-drawing"
-  ],
-  "aesthetics": [
-    "terminal",
-    "90s",
-    "pixel"
-  ],
+  "tags": ["theme", "bbs", "ansi", "terminal", "box-drawing"],
+  "aesthetics": ["terminal", "90s", "pixel"],
   "provenance": "common-pattern",
   "sources": [],
   "tokens": {
@@ -46,5 +36,6 @@
   ],
   "js": false,
   "motion": "css",
-  "a11y": "Plain headings, lists and links in reading order; the current page is marked with aria-current; text meets 4.5:1 contrast and any motion is switched off for reduced-motion users."
+  "a11y": "Plain headings, lists and links in reading order; the current page is marked with aria-current; text meets 4.5:1 contrast and any motion is switched off for reduced-motion users.",
+  "seen_on": []
 }

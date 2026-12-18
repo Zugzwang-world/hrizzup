@@ -7,6 +7,14 @@ A "now page": a living snapshot of what you are focused on this season. Six pinn
 ## Seen on
 Common indie-web pattern; no single source.
 
+Our survey of popular Neocities sites saw versions of it on:
+
+- [frills.dev](https://frills.dev/) - Latest status note about site rebuild with link to past statuses.
+- [joroki.neocities.org](https://joroki.neocities.org/) - Long bulleted topic list as an index.
+- [linwood.neocities.org](https://linwood.neocities.org/) - 'current status:' label slot.
+- [solflo.neocities.org](https://solflo.neocities.org/) - Links to a now page and a haunts page.
+- [unexplainedsightingsofcowboys.neocities.org](https://unexplainedsightingsofcowboys.neocities.org/) - Games I'm playing, split into multiplayer and singleplayer subheadings.
+
 ## Anatomy
 - `.ik-now-page-block` - root, tokens, `data-ik-updated` (a `YYYY-MM-DD` date)
 - `__head`, `__title`, `__lede`, `__when`, `__ago` - header and date line (`__ago` is filled by script)

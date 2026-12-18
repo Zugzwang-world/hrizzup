@@ -7,6 +7,10 @@ A glass dome full of tumbling capsules, a big crank, and a chute. Turning the cr
 ## Seen on
 Common indie-web pattern; no single source.
 
+Our survey of popular Neocities sites saw versions of it on:
+
+- [jamesland.org](https://jamesland.org/) - Prize machine with sound clip and image button.
+
 ## Anatomy
 - `.ik-gacha-capsule-machine` - root, holds the tokens
 - `__unit` - the machine: `__sign`, `__dome` (`__pile` with script-made `__cap` capsules, `__shine`), `__body` (`__crank` with `__knob`, `__chute` with `__flap` and `__drop`), `__feet`

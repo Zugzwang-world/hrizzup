@@ -7,6 +7,10 @@ A family of stationery backdrops made only from stacked `linear-gradient`s. Each
 ## Seen on
 Common indie-web pattern; no single source.
 
+Our survey of popular Neocities sites saw versions of it on:
+
+- [artivadar.neocities.org](https://artivadar.neocities.org/) - Paper image used as section background and divider.
+
 ## Anatomy
 - `.ik-paper-patterns-set` - root of every sheet; holds the tokens
 - `--graph`, `--lined`, `--blueprint` - variant modifiers that draw the pattern

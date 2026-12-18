@@ -22,5 +22,11 @@
   "js": true,
   "motion": "css",
   "a11y": "Each claim is a labelled checkbox; the counter is announced politely; the stamp is decoration, the struck-through name and the checkbox carry the state; reduced motion drops the stamp animation.",
-  "seen_on": []
+  "seen_on": [
+    {
+      "site": "ghostingpen.net",
+      "url": "https://ghostingpen.net/inventory/",
+      "note": "Wishlist as one inventory section."
+    }
+  ]
 }

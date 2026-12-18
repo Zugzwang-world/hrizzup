@@ -7,6 +7,11 @@ A painted bedroom with five hotspots. Each opens a speech card pinned beside the
 ## Seen on
 Common indie-web pattern; no single source.
 
+Our survey of popular Neocities sites saw versions of it on:
+
+- [keymapsgb.neocities.org](https://keymapsgb.neocities.org/) - Great Britain image divided into squares; click a square to open its keymap.
+- [blamensir.neocities.org](https://blamensir.neocities.org/) - Hover tip says hovering objects or text reveals more information.
+
 ## Anatomy
 - `.ik-image-hotspots` - root, tokens
 - `__picture` - the positioned box holding `__art` (inline SVG)

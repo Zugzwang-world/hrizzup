@@ -26,9 +26,19 @@
   "a11y": "Icon buttons carry aria-labels and focus rings; the current site name is a polite live region; the dots are decorative and the orbit stops with reduced motion.",
   "seen_on": [
     {
+      "site": "transring.neocities.org",
+      "url": "https://transring.neocities.org/",
+      "note": "Ring widget introduced by an 'explore...' label."
+    },
+    {
       "site": "altalenae.neocities.org",
       "url": "https://altalenae.neocities.org/",
       "note": "One badge image linking to a clique ring."
+    },
+    {
+      "site": "gamera.neocities.org",
+      "url": "https://gamera.neocities.org/",
+      "note": "Geekring banner."
     },
     {
       "site": "humanfinny.neocities.org",
@@ -36,9 +46,14 @@
       "note": "A self-insert webring widget embedded on the page."
     },
     {
-      "site": "sakuradreams.neocities.org",
-      "url": "https://sakuradreams.neocities.org/",
-      "note": "Webring reference and linked pixel clubs."
+      "site": "jeith.com",
+      "url": "https://jeith.com/",
+      "note": "Wii-themed webring."
+    },
+    {
+      "site": "letslearntogether.neocities.org",
+      "url": "https://letslearntogether.neocities.org/",
+      "note": "One mental-health webring badge image."
     }
   ]
 }

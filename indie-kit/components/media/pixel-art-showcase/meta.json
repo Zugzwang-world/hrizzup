@@ -24,5 +24,11 @@
   "js": true,
   "motion": "none",
   "a11y": "All controls are buttons with aria-pressed where they toggle; the canvas has a descriptive label; no animation.",
-  "seen_on": []
+  "seen_on": [
+    {
+      "site": "artwork.neocities.org",
+      "url": "https://artwork.neocities.org/",
+      "note": "Row of about eleven small character gifs."
+    }
+  ]
 }

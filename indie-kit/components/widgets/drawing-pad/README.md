@@ -7,6 +7,10 @@ A canvas wrapped in an old-desktop paint program frame. Draw with a mouse, a fin
 ## Seen on
 Common indie-web pattern; no single source.
 
+Our survey of popular Neocities sites saw versions of it on:
+
+- [howsoonisnow.org](https://howsoonisnow.org/) - DRAW 4 ME! canvas with undo, fill, eraser, brush size, Submit, Clear, Download.
+
 ## Anatomy
 - `.ik-drawing-pad` - root and tokens
 - `__title` - gradient title bar with fake window buttons

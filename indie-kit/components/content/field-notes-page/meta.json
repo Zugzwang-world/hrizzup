@@ -20,7 +20,12 @@
     "--ik-print": "small printed-label font stack",
     "--ik-cell": "grid square size and line height"
   },
-  "slots": ["page number and title", "date and weather line", "specimens (data-ik-name, data-ik-latin, data-ik-note, inline SVG sketch)", "margin to-do list and scrawl"],
+  "slots": [
+    "page number and title",
+    "date and weather line",
+    "specimens (data-ik-name, data-ik-latin, data-ik-note, inline SVG sketch)",
+    "margin to-do list and scrawl"
+  ],
   "js": true,
   "motion": "css",
   "a11y": "Each sketch is a real button with a pressed state and a described image; the notes panel is a polite live region; reduced motion removes the tilt transitions.",

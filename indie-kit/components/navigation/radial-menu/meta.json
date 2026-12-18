@@ -19,7 +19,12 @@
     "--ik-font": "font",
     "--ik-open-time": "fan-out duration"
   },
-  "slots": ["hint line", "menu items (glyph and name)", "data-ik-start (angle of the first item, degrees)", "data-ik-open (true to start open)"],
+  "slots": [
+    "hint line",
+    "menu items (glyph and name)",
+    "data-ik-start (angle of the first item, degrees)",
+    "data-ik-open (true to start open)"
+  ],
   "js": true,
   "motion": "css",
   "a11y": "The core is a button with aria-expanded; items are links in a list, tabbable only while open, arrow keys move round the wheel, Esc closes and returns focus; reduced motion turns off the fan and spin.",

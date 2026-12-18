@@ -7,6 +7,10 @@ Poppy stands in a little scene while a panel of rounded buttons changes her hair
 ## Seen on
 Common indie-web pattern; no single source.
 
+Our survey of popular Neocities sites saw versions of it on:
+
+- [nukochannel.neocities.org](https://nukochannel.neocities.org/) - Dress-Up page linked in nav.
+
 ## Anatomy
 - `.ik-dress-up-doll` - root, carries the colour tokens
 - `__stage-box` with `__name` and `__doll` (a stack of `__l` layers; those with `data-slot` and `data-opt` are shown or hidden)

@@ -22,5 +22,6 @@
   "slots": ["kicker", "headline", "paragraph", "link", "button label", "data-ik-count", "data-ik-speed"],
   "js": true,
   "motion": "js",
-  "a11y": "The canvas is decorative and slow; the bursts are an extra (the button gives keyboard access); the loop pauses when hidden and reduced motion draws still confetti; the card is dark on cream."
+  "a11y": "The canvas is decorative and slow; the bursts are an extra (the button gives keyboard access); the loop pauses when hidden and reduced motion draws still confetti; the card is dark on cream.",
+  "seen_on": []
 }

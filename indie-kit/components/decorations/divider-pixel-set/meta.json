@@ -24,19 +24,34 @@
   "a11y": "A plain hr, announced as a separator and not focusable; no motion; colour is decorative only.",
   "seen_on": [
     {
+      "site": "zhongvie.neocities.org",
+      "url": "https://zhongvie.neocities.org/",
+      "note": "Pixel-art hanging flowers between sections and a tree stump by the intro."
+    },
+    {
+      "site": "chicagosoftcore.net",
+      "url": "https://chicagosoftcore.net/",
+      "note": "Two dotted divider images and a small mascot in footer."
+    },
+    {
+      "site": "lupinus.neocities.org",
+      "url": "https://lupinus.neocities.org/",
+      "note": "Red line dividers between sections."
+    },
+    {
       "site": "neonaut.neocities.org",
       "url": "https://neonaut.neocities.org/",
       "note": "Succulent divider image."
     },
     {
+      "site": "scenemime.neocities.org",
+      "url": "https://scenemime.neocities.org/",
+      "note": "Green button-pattern image used as section dividers."
+    },
+    {
       "site": "seafare.neocities.org",
       "url": "https://seafare.neocities.org/",
       "note": "Decorative GIF/image dividers with sea motifs (shells, sun)."
-    },
-    {
-      "site": "vanillamilkshake.neocities.org",
-      "url": "https://vanillamilkshake.neocities.org/",
-      "note": "Repeated strips of petals, snowflakes and tiny pixel images used as dividers."
     }
   ]
 }

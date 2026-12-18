@@ -19,7 +19,15 @@
     "--ik-card": "card fill",
     "--ik-border": "card border colour"
   },
-  "slots": ["name and title", "nav links", "portrait art", "fact rows", "likes and dislikes", "right-now lines", "footer"],
+  "slots": [
+    "name and title",
+    "nav links",
+    "portrait art",
+    "fact rows",
+    "likes and dislikes",
+    "right-now lines",
+    "footer"
+  ],
   "js": false,
   "motion": "none",
   "a11y": "Facts are a real table with row headers, the portrait has a text label, the current page is marked, and nothing moves.",

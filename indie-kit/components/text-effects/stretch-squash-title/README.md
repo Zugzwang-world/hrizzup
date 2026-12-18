@@ -7,6 +7,10 @@ Old banner-ad text that bounced like rubber. Each letter scales from a wide, sho
 ## Seen on
 Common indie-web pattern; no single source.
 
+Our survey of popular Neocities sites saw versions of it on:
+
+- [cloudcover.neocities.org](https://cloudcover.neocities.org/) - Title with wide letter spacing in lowercase.
+
 ## Anatomy
 - `.ik-stretch-squash-title` - root, tokens and `data-ik-stretch`
 - `__banner`, `__kicker`, `__sub` - the banner and its small lines

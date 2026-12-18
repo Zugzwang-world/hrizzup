@@ -4,20 +4,8 @@
   "category": "themes",
   "pattern": "theme-stationery",
   "summary": "Notebook-paper skin: ruled lines and red margin, spiral holes, washi tape, sticky-note updates and tabbed index nav.",
-  "tags": [
-    "theme",
-    "stationery",
-    "notebook",
-    "paper",
-    "washi",
-    "sticky",
-    "homepage"
-  ],
-  "aesthetics": [
-    "stationery",
-    "handmade",
-    "cottagecore"
-  ],
+  "tags": ["theme", "stationery", "notebook", "paper", "washi", "sticky", "homepage"],
+  "aesthetics": ["stationery", "handmade", "cottagecore"],
   "provenance": "common-pattern",
   "sources": [],
   "tokens": {
@@ -48,5 +36,6 @@
   ],
   "js": false,
   "motion": "none",
-  "a11y": "Real links and headings in reading order, current page marked with aria-current, text contrast 4.5:1 or better."
+  "a11y": "Real links and headings in reading order, current page marked with aria-current, text contrast 4.5:1 or better.",
+  "seen_on": []
 }

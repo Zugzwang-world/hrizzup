@@ -31,6 +31,11 @@
       "site": "avenue.neocities.org",
       "url": "https://avenue.neocities.org/",
       "note": "Static month calendar table with a day marked missing."
+    },
+    {
+      "site": "devhank.neocities.org",
+      "url": "https://devhank.neocities.org/",
+      "note": "Two month calendar tables with days linking to boards and videos."
     }
   ]
 }

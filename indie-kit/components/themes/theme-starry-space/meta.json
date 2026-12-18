@@ -4,20 +4,8 @@
   "category": "themes",
   "pattern": "theme-starry-space",
   "summary": "Deep-space skin with layered stars that twinkle slowly, a ringed planet in the banner, orbit-pill navigation and glowing panels.",
-  "tags": [
-    "theme",
-    "space",
-    "stars",
-    "galaxy",
-    "planet",
-    "night",
-    "homepage"
-  ],
-  "aesthetics": [
-    "space",
-    "cyber",
-    "dreamcore"
-  ],
+  "tags": ["theme", "space", "stars", "galaxy", "planet", "night", "homepage"],
+  "aesthetics": ["space", "cyber", "dreamcore"],
   "provenance": "common-pattern",
   "sources": [],
   "tokens": {
@@ -48,5 +36,6 @@
   ],
   "js": false,
   "motion": "css",
-  "a11y": "Real links and headings in reading order, current page marked with aria-current, text contrast 4.5:1 or better; decorative animation stops under reduced motion."
+  "a11y": "Real links and headings in reading order, current page marked with aria-current, text contrast 4.5:1 or better; decorative animation stops under reduced motion.",
+  "seen_on": []
 }

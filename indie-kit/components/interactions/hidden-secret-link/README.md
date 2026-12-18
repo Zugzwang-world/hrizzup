@@ -7,6 +7,15 @@ The "find the hidden link" game: one very small, faint thing on the page that is
 ## Seen on
 Common indie-web pattern; no single source.
 
+Our survey of popular Neocities sites saw versions of it on:
+
+- [corru.works](https://corru.works/) - Animated critta gif linking to CRITTAMODE page.
+- [eggramen.neocities.org](https://eggramen.neocities.org/) - Important special bonus page link that goes to robots.txt.
+- [kopawz.neocities.org](https://kopawz.neocities.org/) - Rotating Sans gif linking to a not-found page.
+- [fauux.neocities.org](https://fauux.neocities.org/) - Bracketed 'go visible' link leading to a hidden page.
+- [ourpleguy.neocities.org](https://ourpleguy.neocities.org/) - Clickable picture at the bottom links to a hidden lie page.
+- [simpsonshomer.neocities.org](https://simpsonshomer.neocities.org/) - Only interactive element is a small memorial image link.
+
 ## Anatomy
 - `.ik-hidden-secret-link` - root: the whole page; optional `data-ik-radius` sets how near the pointer must be for the glow (pixels)
 - `__secret` - the hidden `<a>` (about 26 pixels wide, so it is still a reasonable touch target); `__thread` and `__spider` are its parts

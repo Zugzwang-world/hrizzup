@@ -21,8 +21,20 @@
     "--ik-font-body": "labels and dates font",
     "--ik-lift-time": "hover lift speed"
   },
-  "slots": ["older entry title, date and picture", "newer entry title, date and picture", "badge text", "index link text"],
+  "slots": [
+    "older entry title, date and picture",
+    "newer entry title, date and picture",
+    "badge text",
+    "index link text"
+  ],
   "js": false,
   "motion": "css",
-  "a11y": "A labelled nav landmark with real links using rel prev and next; the current page badge uses aria-current; focus shows a dashed outline; reduced motion removes the lift."
+  "a11y": "A labelled nav landmark with real links using rel prev and next; the current page badge uses aria-current; focus shows a dashed outline; reduced motion removes the lift.",
+  "seen_on": [
+    {
+      "site": "silvallyplushie.neocities.org",
+      "url": "https://silvallyplushie.neocities.org/",
+      "note": "'See older news' archive link."
+    }
+  ]
 }

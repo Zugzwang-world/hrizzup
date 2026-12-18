@@ -1,7 +1,7 @@
 {
   "category": "backgrounds",
-  "generated": "2026-12-18T14:25:14.961Z",
-  "observed_patterns": 4,
+  "generated": "2026-12-18T15:02:18.537Z",
+  "observed_patterns": 6,
   "patterns": [
     {
       "pattern": "scanlines-crt-overlay",
@@ -42,6 +42,25 @@
       ]
     },
     {
+      "pattern": "tv-static-noise",
+      "hint": "animated noise",
+      "count": 2,
+      "observations": [
+        {
+          "site": "bungles.net",
+          "where": "https://bungles.net/",
+          "desc": "Looping webm background clips.",
+          "standout": false
+        },
+        {
+          "site": "wrender.neocities.org",
+          "where": "https://wrender.neocities.org/",
+          "desc": "Static GIF at page bottom.",
+          "standout": false
+        }
+      ]
+    },
+    {
       "pattern": "gradient-shift",
       "hint": "slow animated gradient",
       "count": 1,
@@ -66,6 +85,19 @@
           "standout": false
         }
       ]
+    },
+    {
+      "pattern": "paper-patterns-set",
+      "hint": "graph paper, lined paper, blueprint",
+      "count": 1,
+      "observations": [
+        {
+          "site": "artivadar.neocities.org",
+          "where": "https://artivadar.neocities.org/",
+          "desc": "Paper image used as section background and divider.",
+          "standout": false
+        }
+      ]
     }
   ],
   "taxonomy_patterns_not_seen": [
@@ -76,9 +108,7 @@
     "lava-lamp-blobs",
     "rain-canvas",
     "fireflies",
-    "tv-static-noise",
     "plasma-canvas",
-    "paper-patterns-set",
     "halftone-dots",
     "vignette-grain",
     "aurora-waves",

@@ -19,8 +19,23 @@
     "--ik-poster-2": "poster highlight (moon, lettering)",
     "--ik-rule": "outline colour"
   },
-  "slots": ["masthead", "poster art", "kicker line", "title", "score", "review text", "good and not-good line"],
+  "slots": [
+    "masthead",
+    "poster art",
+    "kicker line",
+    "title",
+    "score",
+    "review text",
+    "good and not-good line"
+  ],
   "js": true,
   "motion": "none",
-  "a11y": "The score has a text label; the picker is a real radio group (arrow keys work) with a status line that says the chosen rating in words; stars are not the only signal."
+  "a11y": "The score has a text label; the picker is a real radio group (arrow keys work) with a status line that says the chosen rating in words; stars are not the only signal.",
+  "seen_on": [
+    {
+      "site": "tatsumoto.neocities.org",
+      "url": "https://tatsumoto.neocities.org/",
+      "note": "Feature sections: Free forever, Mass immersion, Anki decks, community."
+    }
+  ]
 }

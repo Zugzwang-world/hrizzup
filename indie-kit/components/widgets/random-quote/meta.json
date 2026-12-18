@@ -20,7 +20,12 @@
     "--ik-button-text": "main button text",
     "--ik-slide-time": "card slide-in time"
   },
-  "slots": ["quotes list in script.js", "card label", "stamp text", "autoload pinned quote (data-ik-autoload)"],
+  "slots": [
+    "quotes list in script.js",
+    "card label",
+    "stamp text",
+    "autoload pinned quote (data-ik-autoload)"
+  ],
   "js": true,
   "motion": "css",
   "a11y": "Quote sits in a polite live region, controls are native buttons with focus rings, reduced motion removes the slide-in.",

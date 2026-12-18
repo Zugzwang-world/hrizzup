@@ -4,20 +4,8 @@
   "category": "themes",
   "pattern": "theme-brutalist-plain",
   "summary": "Raw default-looking skin: system serif, hard black borders, blue underlined links, huge bold headings and no polish at all.",
-  "tags": [
-    "theme",
-    "brutalist",
-    "plain",
-    "default",
-    "bold",
-    "raw",
-    "homepage"
-  ],
-  "aesthetics": [
-    "web1",
-    "minimal",
-    "handmade"
-  ],
+  "tags": ["theme", "brutalist", "plain", "default", "bold", "raw", "homepage"],
+  "aesthetics": ["web1", "minimal", "handmade"],
   "provenance": "common-pattern",
   "sources": [],
   "tokens": {
@@ -48,5 +36,6 @@
   ],
   "js": false,
   "motion": "none",
-  "a11y": "Real links and headings in reading order, current page marked with aria-current, text contrast 4.5:1 or better."
+  "a11y": "Real links and headings in reading order, current page marked with aria-current, text contrast 4.5:1 or better.",
+  "seen_on": []
 }

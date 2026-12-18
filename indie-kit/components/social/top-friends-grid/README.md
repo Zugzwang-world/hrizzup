@@ -7,6 +7,10 @@ The agonising "Top 8" of a 2000s profile page: a bright panel, a grid of avatar 
 ## Seen on
 Common indie-web pattern; no single source.
 
+Our survey of popular Neocities sites saw versions of it on:
+
+- [combatbaby.neocities.org](https://combatbaby.neocities.org/) - Friend space grid of avatars with a view-all link.
+
 ## Anatomy
 - `.ik-top-friends-grid` - root with tokens
 - `__title`, `__sub` - heading bar and blurb

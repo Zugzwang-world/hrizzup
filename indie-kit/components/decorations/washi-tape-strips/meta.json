@@ -23,5 +23,16 @@
   "js": true,
   "motion": "css",
   "a11y": "Each strip is a toggle button with a label; focus is visible; with reduced motion the peel jumps without animating.",
-  "seen_on": []
+  "seen_on": [
+    {
+      "site": "fairygore.neocities.org",
+      "url": "https://fairygore.neocities.org/",
+      "note": "'Pockets' section collages washi tape, a drawing, stamps and stickers."
+    },
+    {
+      "site": "frammyjammy.com",
+      "url": "https://frammyjammy.com/settings",
+      "note": "Tape-strip image divides sections."
+    }
+  ]
 }

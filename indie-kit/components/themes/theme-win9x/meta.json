@@ -4,19 +4,8 @@
   "category": "themes",
   "pattern": "theme-win9x",
   "summary": "A grey-bevel, teal-desktop homepage skin: navy title bars, raised buttons, sunken fields, desktop shortcut icons and a taskbar footer.",
-  "tags": [
-    "theme",
-    "desktop",
-    "bevel",
-    "grey",
-    "teal",
-    "retro-os"
-  ],
-  "aesthetics": [
-    "os-retro",
-    "90s",
-    "web1"
-  ],
+  "tags": ["theme", "desktop", "bevel", "grey", "teal", "retro-os"],
+  "aesthetics": ["os-retro", "90s", "web1"],
   "provenance": "common-pattern",
   "sources": [],
   "tokens": {
@@ -49,5 +38,6 @@
   ],
   "js": false,
   "motion": "none",
-  "a11y": "Black text on grey with strong bevels, a visible focus ring on every control, the current page marked with a pressed-in state; nothing moves."
+  "a11y": "Black text on grey with strong bevels, a visible focus ring on every control, the current page marked with a pressed-in state; nothing moves.",
+  "seen_on": []
 }

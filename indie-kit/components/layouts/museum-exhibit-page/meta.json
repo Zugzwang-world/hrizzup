@@ -19,9 +19,22 @@
     "--ik-plaque": "number plaque brass",
     "--ik-placard": "placard paper"
   },
-  "slots": ["museum name and tagline", "wing navigation", "exhibit art (inline SVG)", "exhibit number, name, meta", "long placard text", "footer notes"],
+  "slots": [
+    "museum name and tagline",
+    "wing navigation",
+    "exhibit art (inline SVG)",
+    "exhibit number, name, meta",
+    "long placard text",
+    "footer notes"
+  ],
   "js": true,
   "motion": "css",
   "a11y": "Placard toggles are real buttons with aria-expanded; each picture has an aria-label; the current wing uses aria-current; the fade is removed under reduced motion.",
-  "seen_on": []
+  "seen_on": [
+    {
+      "site": "tabf5.com",
+      "url": "https://tabf5.com/museum",
+      "note": "Centred column of device entries, each with a heading, large image, maker line with flag emoji, italic date and status line, description, and a Still-have-it…"
+    }
+  ]
 }

@@ -1,12 +1,12 @@
 {
   "category": "text-effects",
-  "generated": "2026-12-18T14:25:14.961Z",
-  "observed_patterns": 16,
+  "generated": "2026-12-18T15:02:18.537Z",
+  "observed_patterns": 18,
   "patterns": [
     {
       "pattern": "decorated-unicode-headings",
       "hint": "headings framed with symbols and kaomoji",
-      "count": 14,
+      "count": 15,
       "observations": [
         {
           "site": "corru.works",
@@ -48,6 +48,12 @@
           "site": "fairygore.neocities.org",
           "where": "https://fairygore.neocities.org/",
           "desc": "Title framed with a star and bow and a quoted tagline.",
+          "standout": false
+        },
+        {
+          "site": "fearoffun.neocities.org",
+          "where": "https://fearoffun.neocities.org/",
+          "desc": "Heading reading as an ellipsis dream line.",
           "standout": false
         },
         {
@@ -295,6 +301,32 @@
       ]
     },
     {
+      "pattern": "stretch-squash-title",
+      "hint": "title that stretches like old banner text",
+      "count": 1,
+      "observations": [
+        {
+          "site": "cloudcover.neocities.org",
+          "where": "https://cloudcover.neocities.org/",
+          "desc": "Title with wide letter spacing in lowercase.",
+          "standout": false
+        }
+      ]
+    },
+    {
+      "pattern": "vertical-text-columns",
+      "hint": "vertical writing columns",
+      "count": 1,
+      "observations": [
+        {
+          "site": "mism4tchedsocks.neocities.org",
+          "where": "https://mism4tchedsocks.neocities.org/",
+          "desc": "Window label stacked letter by letter vertically.",
+          "standout": false
+        }
+      ]
+    },
+    {
       "pattern": "wordart-styles",
       "hint": "several classic word-art looks",
       "count": 1,
@@ -330,10 +362,8 @@
     "scrolling-tab-title",
     "arcade-shadow-text",
     "handwriting-draw",
-    "vertical-text-columns",
     "count-up-number",
     "circular-text-rotating",
-    "stretch-squash-title",
     "terminal-caret-prompt"
   ]
 }

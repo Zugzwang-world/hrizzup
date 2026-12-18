@@ -21,8 +21,16 @@
     "--ik-card-edge": "card border colour",
     "--ik-card-kicker": "card small-caps line colour"
   },
-  "slots": ["card kicker", "card title", "card text", "card links", "grid size (data-ik-cell)", "board seed (data-ik-seed)"],
+  "slots": [
+    "card kicker",
+    "card title",
+    "card text",
+    "card links",
+    "grid size (data-ik-cell)",
+    "board seed (data-ik-seed)"
+  ],
   "js": true,
   "motion": "js",
-  "a11y": "The canvas is hidden from assistive tech; with reduced motion one still frame is drawn and nothing animates; the loop pauses when the tab is hidden."
+  "a11y": "The canvas is hidden from assistive tech; with reduced motion one still frame is drawn and nothing animates; the loop pauses when the tab is hidden.",
+  "seen_on": []
 }

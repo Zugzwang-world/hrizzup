@@ -7,6 +7,11 @@ Section breaks that look like trim sewn onto a letter. Lace patterns are SVG mas
 ## Seen on
 Common indie-web pattern; no single source.
 
+Our survey of popular Neocities sites saw versions of it on:
+
+- [dreamy.neocities.org](https://dreamy.neocities.org/) - Lace overlays and butterfly dividers and tiles drawn from a coordinated asset set.
+- [starry-knight.neocities.org](https://starry-knight.neocities.org/) - Three lily-of-the-valley divider graphics.
+
 ## Anatomy
 - `.ik-divider-lace-ribbon` - the separator `div`; holds the tokens
 - `--scallop` (default), `--eyelet`, `--picot`, `--daisy` - repeating lace masks

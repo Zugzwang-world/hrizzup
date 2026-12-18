@@ -22,5 +22,36 @@
   "js": true,
   "motion": "css",
   "a11y": "All content is plain text; icons are aria-hidden; the live plaque updates once per frame on resize and is not an announcing region; reduced motion stops the small animations.",
-  "seen_on": []
+  "seen_on": [
+    {
+      "site": "bmh.neocities.org",
+      "url": "https://bmh.neocities.org/",
+      "note": "Small badges for the old tools used (FrontPage, Paint Shop Pro, Animation Shop, Firefox, Winamp)."
+    },
+    {
+      "site": "dokode.moe",
+      "url": "https://dokode.moe/",
+      "note": "Technical notice listing autoplay audio, iframes, JavaScript, no ads, min 900px width, Firefox recommended, not for young children."
+    },
+    {
+      "site": "bugkisser.neocities.org",
+      "url": "https://bugkisser.neocities.org/",
+      "note": "Mobile-unfriendly and resolution notice."
+    },
+    {
+      "site": "calzonie.neocities.org",
+      "url": "https://calzonie.neocities.org/",
+      "note": "Joke button reading 'best viewed with eyes'."
+    },
+    {
+      "site": "cloudcover.neocities.org",
+      "url": "https://cloudcover.neocities.org/",
+      "note": "Note on the design resolution (1920x1080) and recommending landscape view."
+    },
+    {
+      "site": "displayman.neocities.org",
+      "url": "https://displayman.neocities.org/",
+      "note": "Best-viewed-in banners for two old browsers with a resolution note."
+    }
+  ]
 }

@@ -26,5 +26,11 @@
   "js": true,
   "motion": "css",
   "a11y": "Native labelled select with optgroups and a real GO button; result is announced via a polite live region; reduced motion skips the pop-in.",
-  "seen_on": []
+  "seen_on": [
+    {
+      "site": "jamesland.org",
+      "url": "https://jamesland.org/",
+      "note": "Language switcher links for several languages."
+    }
+  ]
 }

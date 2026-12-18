@@ -23,5 +23,11 @@
   "js": true,
   "motion": "none",
   "a11y": "Standard tablist pattern with roving tabindex, arrow keys, Home and End, aria-selected, aria-controls and aria-labelledby; no animation.",
-  "seen_on": []
+  "seen_on": [
+    {
+      "site": "frammyjammy.com",
+      "url": "https://frammyjammy.com/",
+      "note": "Info box with four tabs (news, videos, profile, contact) that show a loading placeholder before content."
+    }
+  ]
 }

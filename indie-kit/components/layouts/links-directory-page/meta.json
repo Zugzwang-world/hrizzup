@@ -21,7 +21,14 @@
     "--ik-head-ink": "header and category title text",
     "--ik-tag": "accent for markers and tags"
   },
-  "slots": ["site title", "intro line", "category names and links", "link descriptions", "tags", "button labels"],
+  "slots": [
+    "site title",
+    "intro line",
+    "category names and links",
+    "link descriptions",
+    "tags",
+    "button labels"
+  ],
   "js": true,
   "motion": "none",
   "a11y": "The search is labelled and filters live; links have focus and visited states; columns collapse to one on narrow screens.",

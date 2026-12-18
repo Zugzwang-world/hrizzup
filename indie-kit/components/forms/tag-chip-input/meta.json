@@ -4,19 +4,8 @@
   "category": "forms",
   "pattern": "tag-chip-input",
   "summary": "A journal tag box where words become punched bus-ticket chips, with suggestions, duplicate warnings, a tag limit and saved tags.",
-  "tags": [
-    "tags",
-    "chips",
-    "input",
-    "blog",
-    "autocomplete",
-    "tickets"
-  ],
-  "aesthetics": [
-    "2000s",
-    "handmade",
-    "stationery"
-  ],
+  "tags": ["tags", "chips", "input", "blog", "autocomplete", "tickets"],
+  "aesthetics": ["2000s", "handmade", "stationery"],
   "provenance": "common-pattern",
   "sources": [],
   "tokens": {

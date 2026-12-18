@@ -4,19 +4,8 @@
   "category": "social",
   "pattern": "cliques-fanlistings",
   "summary": "A wall of joined-club badges, filterable by topic, that flip to show member number and join date.",
-  "tags": [
-    "fanlisting",
-    "clique",
-    "badges",
-    "clubs",
-    "membership",
-    "flip"
-  ],
-  "aesthetics": [
-    "kawaii",
-    "y2k",
-    "handmade"
-  ],
+  "tags": ["fanlisting", "clique", "badges", "clubs", "membership", "flip"],
+  "aesthetics": ["kawaii", "y2k", "handmade"],
   "provenance": "common-pattern",
   "sources": [],
   "tokens": {
@@ -34,16 +23,40 @@
     "--ik-title": "title, glyphs and member tab",
     "--ik-focus": "focus outline"
   },
-  "slots": [
-    "title",
-    "blurb",
-    "club names",
-    "glyphs",
-    "member numbers",
-    "join dates",
-    "filter tags"
-  ],
+  "slots": ["title", "blurb", "club names", "glyphs", "member numbers", "join dates", "filter tags"],
   "js": true,
   "motion": "css",
-  "a11y": "Badges and filter chips are buttons with aria-pressed, the count is a status region, both badge faces stay readable, reduced motion removes the flip."
+  "a11y": "Badges and filter chips are buttons with aria-pressed, the count is a status region, both badge faces stay readable, reduced motion removes the flip.",
+  "seen_on": [
+    {
+      "site": "scenemime.neocities.org",
+      "url": "https://scenemime.neocities.org/",
+      "note": "Grid of about 19 fanlisting buttons and about 13 quiz-result buttons."
+    },
+    {
+      "site": "vanillamilkshake.neocities.org",
+      "url": "https://vanillamilkshake.neocities.org/",
+      "note": "Grid of about 40 small linked fan badges for fanlistings, followed by clique lists."
+    },
+    {
+      "site": "antikrist.lol",
+      "url": "https://antikrist.lol/",
+      "note": "Cliques page linked in nav."
+    },
+    {
+      "site": "artwork.neocities.org",
+      "url": "https://artwork.neocities.org/",
+      "note": "Links to adopted pixels, cliques and guestbook."
+    },
+    {
+      "site": "avenue.neocities.org",
+      "url": "https://avenue.neocities.org/",
+      "note": "Rings and Cliques section with site-of-the-month and clique badges."
+    },
+    {
+      "site": "caitsith.neocities.org",
+      "url": "https://caitsith.neocities.org/",
+      "note": "Large linked images for a clique webring and a pictochat page."
+    }
+  ]
 }

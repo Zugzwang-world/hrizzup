@@ -25,5 +25,11 @@
   "js": true,
   "motion": "css",
   "a11y": "Spines are labelled buttons with aria-pressed, status shown in words and shape, detail card is a polite live region; reduced motion removes the lift transition.",
-  "seen_on": []
+  "seen_on": [
+    {
+      "site": "daliwali.neocities.org",
+      "url": "https://daliwali.neocities.org/",
+      "note": "Bookshelf page linked from the intro nav, next to inventory and links."
+    }
+  ]
 }

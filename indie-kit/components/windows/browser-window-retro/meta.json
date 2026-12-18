@@ -22,9 +22,24 @@
     "--ik-orb": "throbber colour",
     "--ik-load-time": "fake load duration"
   },
-  "slots": ["page articles with data-ik-url and data-ik-title", "title text", "fake load time (data-ik-load)"],
+  "slots": [
+    "page articles with data-ik-url and data-ik-title",
+    "title text",
+    "fake load time (data-ik-load)"
+  ],
   "js": true,
   "motion": "css",
   "a11y": "Toolbar and Go are real buttons, the address field has a label, the page area is a polite live region; reduced motion stops the throbber, marquee and progress sweep.",
-  "seen_on": []
+  "seen_on": [
+    {
+      "site": "divergentrays.com",
+      "url": "https://divergentrays.com/",
+      "note": "Archived 1990s screenshot of the old site shown as a retrospective."
+    },
+    {
+      "site": "ichomancer.com",
+      "url": "https://ichomancer.com/",
+      "note": "Browser-style toolbar mock: back, forward, open in tab, copy, search, download image."
+    }
+  ]
 }

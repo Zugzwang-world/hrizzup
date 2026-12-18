@@ -7,6 +7,10 @@ Mark any element with `data-ik-corrupt`. On hover or keyboard focus, more and mo
 ## Seen on
 Common indie-web pattern; no single source.
 
+Our survey of popular Neocities sites saw versions of it on:
+
+- [ohmi.art](https://ohmi.art/) - Glitched text block with stacked diacritics as corrupted text.
+
 ## Anatomy
 - `.ik-corrupted-text-hover` - root and tokens
 - `[data-ik-corrupt]` - any line, heading or link that should corrupt

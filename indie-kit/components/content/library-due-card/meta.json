@@ -19,7 +19,12 @@
     "--ik-wood": "stamp handle wood colour",
     "--ik-press-time": "stamp press speed"
   },
-  "slots": ["call number, title, author", "pre-stamped rows", "due period in days (data-ik-days)", "borrower names (in script.js)"],
+  "slots": [
+    "call number, title, author",
+    "pre-stamped rows",
+    "due period in days (data-ik-days)",
+    "borrower names (in script.js)"
+  ],
   "js": true,
   "motion": "css",
   "a11y": "The stamp is a native button; a polite status line reports how many lines are left; stamped dates are plain text; reduced motion removes the thunk and press.",

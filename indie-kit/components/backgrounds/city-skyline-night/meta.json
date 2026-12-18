@@ -24,8 +24,16 @@
     "--ik-card-edge": "card border colour",
     "--ik-card-accent": "card accent colour"
   },
-  "slots": ["card kicker", "card title", "card text", "card links", "city seed (data-ik-seed)", "drift on or off (data-ik-drift)"],
+  "slots": [
+    "card kicker",
+    "card title",
+    "card text",
+    "card links",
+    "city seed (data-ik-seed)",
+    "drift on or off (data-ik-drift)"
+  ],
   "js": true,
   "motion": "js",
-  "a11y": "Canvas is decorative and hidden from assistive tech; reduced motion shows one still frame; motion is slow and nothing flashes; the loop pauses when the tab is hidden."
+  "a11y": "Canvas is decorative and hidden from assistive tech; reduced motion shows one still frame; motion is slow and nothing flashes; the loop pauses when the tab is hidden.",
+  "seen_on": []
 }

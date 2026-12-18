@@ -20,7 +20,13 @@
     "--ik-text": "text colour",
     "--ik-led": "power light"
   },
-  "slots": ["idle seconds (data-ik-idle)", "starting mode (data-ik-mode)", "start asleep (data-ik-start-asleep)", "logo text (drawLogo in script.js)", "awake desktop content"],
+  "slots": [
+    "idle seconds (data-ik-idle)",
+    "starting mode (data-ik-mode)",
+    "start asleep (data-ik-start-asleep)",
+    "logo text (drawLogo in script.js)",
+    "awake desktop content"
+  ],
   "js": true,
   "motion": "js",
   "a11y": "The monitor is focusable and any key wakes it, settings are native radios and a select, a Preview button forces it on; with reduced motion the saver shows a still frame; drawing pauses when the tab is hidden.",

@@ -7,6 +7,12 @@ A scoreboard-style data table for league standings, game stats or collection cou
 ## Seen on
 Common indie-web pattern; no single source.
 
+Our survey of popular Neocities sites saw versions of it on:
+
+- [aacil.neocities.org](https://aacil.neocities.org/) - Counts: symbols, pageviews, disabled artists.
+- [combatbaby.neocities.org](https://combatbaby.neocities.org/) - Two-column interests table with General, Music, Movies, TV, Games rows.
+- [eldritchdata.neocities.org](https://eldritchdata.neocities.org/) - Pipe-delimited tables listing titles with published and updated dates, grouped by topic headings.
+
 ## Anatomy
 - `.ik-stats-table-retro` - root and tokens
 - `__title`, `__hint` - heading and tip

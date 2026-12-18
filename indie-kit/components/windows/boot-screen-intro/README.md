@@ -7,6 +7,10 @@ A site intro dressed as a computer starting up: a header strip, drive checks, a 
 ## Seen on
 Common indie-web pattern; no single source.
 
+Our survey of popular Neocities sites saw versions of it on:
+
+- [win99.dev](https://win99.dev/) - Starting Windows_ code-style loading text.
+
 ## Anatomy
 - `.ik-boot-screen-intro` - root, monitor case and tokens
 - `__crt` - the screen; `__head` - BIOS header strip

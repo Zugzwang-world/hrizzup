@@ -20,8 +20,20 @@
     "--ik-slime": "sprite body colour",
     "--ik-slime-dark": "sprite outline colour"
   },
-  "slots": ["page text", "key sequence (data-ik-code)", "reward text", "sprite grid and palette in script.js"],
+  "slots": [
+    "page text",
+    "key sequence (data-ik-code)",
+    "reward text",
+    "sprite grid and palette in script.js"
+  ],
   "js": true,
   "motion": "css",
-  "a11y": "Works by keyboard and on-screen buttons; the reward is a labelled modal dialog with focus in and out and Escape to close; typing in fields is ignored; reduced motion stops pop-in and bobbing."
+  "a11y": "Works by keyboard and on-screen buttons; the reward is a labelled modal dialog with focus in and out and Escape to close; typing in fields is ignored; reduced motion stops pop-in and bobbing.",
+  "seen_on": [
+    {
+      "site": "underwhite.neocities.org",
+      "url": "https://underwhite.neocities.org/home",
+      "note": "Link to a Konami-code embed."
+    }
+  ]
 }

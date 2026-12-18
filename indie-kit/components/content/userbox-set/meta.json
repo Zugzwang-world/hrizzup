@@ -21,5 +21,11 @@
   "js": false,
   "motion": "none",
   "a11y": "Each box is plain text; the icon cell is aria-hidden decoration so screen readers read only the statement.",
-  "seen_on": []
+  "seen_on": [
+    {
+      "site": "zhongvie.neocities.org",
+      "url": "https://zhongvie.neocities.org/",
+      "note": "Chip row with flag or icon plus label: game dev, coffee, personality type."
+    }
+  ]
 }

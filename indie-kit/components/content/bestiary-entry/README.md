@@ -7,6 +7,10 @@ Part old field guide, part RPG monster manual. A framed illustration with a soft
 ## Seen on
 Common indie-web pattern; no single source.
 
+Our survey of popular Neocities sites saw versions of it on:
+
+- [bogleech.com](https://bogleech.com/mortasheen.htm) - Grids of creature thumbnails each linking to a detail page with name and tagline.
+
 ## Anatomy
 - `.ik-bestiary-entry` - root, tokens
 - `__plate` with `__art` (inline SVG, glowing `__lamp`) and `__fig` caption

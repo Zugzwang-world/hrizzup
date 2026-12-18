@@ -4,19 +4,8 @@
   "category": "motion",
   "pattern": "curtain-iris-wipe",
   "summary": "Reveal content like a stage: curtains that part from the middle, a drape that drops, an iris that opens.",
-  "tags": [
-    "reveal",
-    "wipe",
-    "curtain",
-    "iris",
-    "clip-path",
-    "theatre"
-  ],
-  "aesthetics": [
-    "maximalist",
-    "handmade",
-    "stationery"
-  ],
+  "tags": ["reveal", "wipe", "curtain", "iris", "clip-path", "theatre"],
+  "aesthetics": ["maximalist", "handmade", "stationery"],
   "provenance": "common-pattern",
   "sources": [],
   "tokens": {
@@ -26,11 +15,7 @@
     "--ik-from": "starting clip-path shape",
     "--ik-to": "ending clip-path shape"
   },
-  "slots": [
-    "the animated element (any element)",
-    "--ik-i stagger index (optional)",
-    "demo replay button"
-  ],
+  "slots": ["the animated element (any element)", "--ik-i stagger index (optional)", "demo replay button"],
   "js": true,
   "motion": "css",
   "a11y": "Pure CSS motion on any element; the demo script only replays it. With reduced motion the effect becomes a short fade (exits fade out) with no movement.",

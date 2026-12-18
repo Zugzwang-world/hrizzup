@@ -23,5 +23,11 @@
   "js": true,
   "motion": "css",
   "a11y": "Labelled search input, chips are buttons with aria-pressed, result count is a polite live region; reduced motion removes the pop-in.",
-  "seen_on": []
+  "seen_on": [
+    {
+      "site": "keymapsgb.neocities.org",
+      "url": "https://keymapsgb.neocities.org/",
+      "note": "Search pages for railways and airfields."
+    }
+  ]
 }

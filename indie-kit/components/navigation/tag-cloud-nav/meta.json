@@ -24,5 +24,11 @@
   "js": true,
   "motion": "css",
   "a11y": "Tags are toggle buttons with aria-pressed; a status line announces how many entries are showing; a Clear button appears while filtered; reduced motion removes the hover tilt.",
-  "seen_on": []
+  "seen_on": [
+    {
+      "site": "aacil.neocities.org",
+      "url": "https://aacil.neocities.org/",
+      "note": "About 45 topic links, some via warning pages first."
+    }
+  ]
 }

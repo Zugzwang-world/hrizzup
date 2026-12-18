@@ -23,5 +23,6 @@
   "slots": ["post text", "author line", "reaction symbols", "reaction names", "starting counts (data-n)"],
   "js": true,
   "motion": "css",
-  "a11y": "Pills are buttons with aria-pressed and a visible word, symbols are hidden from screen readers, a status region announces changes, reduced motion removes the bump."
+  "a11y": "Pills are buttons with aria-pressed and a visible word, symbols are hidden from screen readers, a status region announces changes, reduced motion removes the bump.",
+  "seen_on": []
 }

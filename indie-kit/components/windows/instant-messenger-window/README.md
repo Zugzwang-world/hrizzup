@@ -7,6 +7,10 @@ Two sunny, rounded windows side by side. The buddy list has collapsible groups, 
 ## Seen on
 Common indie-web pattern; no single source.
 
+Our survey of popular Neocities sites saw versions of it on:
+
+- [combatbaby.neocities.org](https://combatbaby.neocities.org/) - Decorative AIM-style chat widget image at the footer.
+
 ## Anatomy
 - `.ik-instant-messenger-window` - root and tokens
 - `__list` - buddy list window: `__me`, `__status`, `__groups`, `__group-btn`, `__buddy`, `__dot`, `__unread`

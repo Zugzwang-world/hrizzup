@@ -7,6 +7,10 @@ A whole-page shell for showing a collection (photos, crafts, projects, shelf ite
 ## Seen on
 Common indie-web pattern; no single source.
 
+Our survey of popular Neocities sites saw versions of it on:
+
+- [tabf5.com](https://tabf5.com/museum) - Centred column of device entries, each with a heading, large image, maker line with flag emoji, italic date and status line, description, and a Still-have-it…
+
 ## Anatomy
 - `.ik-museum-exhibit-page` - root, page shell and tokens
 - `__header`, `__est`, `__title`, `__nav` - banner and wing links (`aria-current` marks the current one)

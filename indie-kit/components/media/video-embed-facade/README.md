@@ -7,6 +7,12 @@ A lightweight stand-in for a heavy video embed: a painted poster, title bar, len
 ## Seen on
 Common indie-web pattern; no single source.
 
+Our survey of popular Neocities sites saw versions of it on:
+
+- [artwork.neocities.org](https://artwork.neocities.org/) - Looping autoplay YouTube video at top.
+- [forestfolke.neocities.org](https://forestfolke.neocities.org/) - Featured Video section with a controls-hidden YouTube embed.
+- [ourpleguy.neocities.org](https://ourpleguy.neocities.org/) - Privacy-enhanced YouTube embed under a welcome image.
+
 ## Anatomy
 - `.ik-video-embed-facade` - root, holds tokens, `data-ik-title`, `data-ik-length`
 - `__screen` - the 16:9 box

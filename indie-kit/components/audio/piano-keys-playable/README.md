@@ -7,6 +7,10 @@ Fifteen white and ten black keys in a wooden case with a red felt strip. Press a
 ## Seen on
 Common indie-web pattern; no single source.
 
+Our survey of popular Neocities sites saw versions of it on:
+
+- [kelprot.neocities.org](https://kelprot.neocities.org/home.html) - Embedded playable piano.
+
 ## Anatomy
 - `.ik-piano-keys-playable` - root
 - `__top` (`__name`, `__note`) - title and note readout

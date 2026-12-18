@@ -126,7 +126,10 @@
     if (cat === category) return;
     category = cat;
     if (cat) location.hash = cat;
-    else history.replaceState(null, '', location.pathname + location.search);
+    else {
+      // Clear the hash without adding a history entry; fall back to an empty hash where the frame refuses.
+      try { history.replaceState(null, '', location.pathname + location.search); } catch (e) { location.hash = ''; }
+    }
     apply();
     var y = els.grid.getBoundingClientRect().top + window.scrollY - 160;
     if (window.scrollY > y) window.scrollTo(0, Math.max(0, y));

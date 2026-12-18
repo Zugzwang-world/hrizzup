@@ -1,12 +1,12 @@
 {
   "category": "widgets",
-  "generated": "2026-12-18T14:25:14.961Z",
-  "observed_patterns": 28,
+  "generated": "2026-12-18T15:02:18.537Z",
+  "observed_patterns": 30,
   "patterns": [
     {
       "pattern": "theme-switcher",
       "hint": "palette switcher remembered locally",
-      "count": 10,
+      "count": 12,
       "observations": [
         {
           "site": "aacil.neocities.org",
@@ -45,6 +45,12 @@
           "standout": true
         },
         {
+          "site": "bungles.net",
+          "where": "https://bungles.net/",
+          "desc": "Theme selector at the top of nav.",
+          "standout": false
+        },
+        {
           "site": "frills.dev",
           "where": "https://frills.dev/",
           "desc": "Toggle dark theme control; light and dark both supported.",
@@ -60,6 +66,12 @@
           "site": "shens.world",
           "where": "https://shens.world/",
           "desc": "Sun/moon symbol in the header, probably a light/dark toggle.",
+          "standout": false
+        },
+        {
+          "site": "solflo.neocities.org",
+          "where": "https://solflo.neocities.org/",
+          "desc": "Light and dark themes follow the browser preference.",
           "standout": false
         },
         {
@@ -244,6 +256,25 @@
       ]
     },
     {
+      "pattern": "calendar-month",
+      "hint": "month calendar with marked days",
+      "count": 2,
+      "observations": [
+        {
+          "site": "avenue.neocities.org",
+          "where": "https://avenue.neocities.org/",
+          "desc": "Static month calendar table with a day marked missing.",
+          "standout": false
+        },
+        {
+          "site": "devhank.neocities.org",
+          "where": "https://devhank.neocities.org/",
+          "desc": "Two month calendar tables with days linking to boards and videos.",
+          "standout": false
+        }
+      ]
+    },
+    {
       "pattern": "my-local-time",
       "hint": "it is 3am for me clock with greeting",
       "count": 2,
@@ -282,6 +313,25 @@
       ]
     },
     {
+      "pattern": "quiz-personality",
+      "hint": "which-are-you quiz",
+      "count": 2,
+      "observations": [
+        {
+          "site": "3599.neocities.org",
+          "where": "https://3599.neocities.org/",
+          "desc": "Quiz about Neocities and its users.",
+          "standout": false
+        },
+        {
+          "site": "isntreal.neocities.org",
+          "where": "https://isntreal.neocities.org/",
+          "desc": "Which-character-are-you quizzes.",
+          "standout": false
+        }
+      ]
+    },
+    {
       "pattern": "accordion-details",
       "hint": "accordion",
       "count": 1,
@@ -303,19 +353,6 @@
           "site": "daliwali.neocities.org",
           "where": "https://daliwali.neocities.org/",
           "desc": "Bookshelf page linked from the intro nav, next to inventory and links.",
-          "standout": false
-        }
-      ]
-    },
-    {
-      "pattern": "calendar-month",
-      "hint": "month calendar with marked days",
-      "count": 1,
-      "observations": [
-        {
-          "site": "avenue.neocities.org",
-          "where": "https://avenue.neocities.org/",
-          "desc": "Static month calendar table with a day marked missing.",
           "standout": false
         }
       ]
@@ -382,6 +419,19 @@
           "where": "https://altalenae.neocities.org/inventory.html",
           "desc": "Inventory section with sub-pages for trinkets, dvds and bag, entered from a row of six inline links under a rule.",
           "standout": true
+        }
+      ]
+    },
+    {
+      "pattern": "magic-8-ball",
+      "hint": "ask and shake",
+      "count": 1,
+      "observations": [
+        {
+          "site": "devhank.neocities.org",
+          "where": "https://devhank.neocities.org/",
+          "desc": "Embedded magic 8 ball widget.",
+          "standout": false
         }
       ]
     },
@@ -547,13 +597,11 @@
     "weather-mood-box",
     "countdown-timer",
     "fortune-cookie",
-    "magic-8-ball",
     "tarot-daily-draw",
     "dice-roller",
     "random-quote",
     "sticky-notepad",
     "pixel-art-editor",
-    "quiz-personality",
     "bingo-card",
     "rating-stars",
     "rpg-stats-sheet",

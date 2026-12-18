@@ -21,8 +21,20 @@
     "--ik-scale": "button size, changed per stage",
     "--ik-shake-time": "length of one wiggle"
   },
-  "slots": ["sign text", "plate text", "stage lines (LINES in script.js)", "stage captions (CAPS in script.js)"],
+  "slots": [
+    "sign text",
+    "plate text",
+    "stage lines (LINES in script.js)",
+    "stage captions (CAPS in script.js)"
+  ],
   "js": true,
   "motion": "css",
-  "a11y": "Real button usable by keyboard and touch (only a mouse is ever dodged); commentary is an aria-live region; lamps pulse slowly and all motion stops with reduced motion."
+  "a11y": "Real button usable by keyboard and touch (only a mouse is ever dodged); commentary is an aria-live region; lamps pulse slowly and all motion stops with reduced motion.",
+  "seen_on": [
+    {
+      "site": "use.iframe.chat",
+      "url": "https://use.iframe.chat/",
+      "note": "A Whoops section reading Made you look, lol; nothing happens."
+    }
+  ]
 }

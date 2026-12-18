@@ -7,6 +7,15 @@ The strip every webring member pastes into their footer so visitors can wander t
 ## Seen on
 Common indie-web pattern; no single source.
 
+Our survey of popular Neocities sites saw versions of it on:
+
+- [qtbeans.neocities.org](https://qtbeans.neocities.org/) - Windows-style dialog titled as a webring with Previous, Random, Next buttons, plus a bar with arrows.
+- [3599.neocities.org](https://3599.neocities.org/) - Japanese webring prev/random/next block.
+- [artivadar.neocities.org](https://artivadar.neocities.org/) - Prev/next arrows and a NO AI ring widget.
+- [avenue.neocities.org](https://avenue.neocities.org/) - Previous/random/next link sets for several rings and arrow-style prev/next for another.
+- [caitsith.neocities.org](https://caitsith.neocities.org/) - Ghostring bar with previous, home and next links plus a second prev, rand, next text row.
+- [devhank.neocities.org](https://devhank.neocities.org/) - Webring prev/random/next controls plus a CSS webring.
+
 ## Anatomy
 - `.ik-webring-nav-bar` - root `<nav>` holding the ring settings
 - `__name` - the ring's title

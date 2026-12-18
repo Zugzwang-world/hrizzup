@@ -7,6 +7,11 @@ A family of wallpaper patterns. Every pattern lives in the `::before` of its pan
 ## Seen on
 Common indie-web pattern; no single source.
 
+Our survey of popular Neocities sites saw versions of it on:
+
+- [ita.toys](https://ita.toys/) - Gingham-patterned top border image above the header.
+- [tabf5.com](https://tabf5.com/museum) - Tiled texture on the page border around the content.
+
 ## Anatomy
 - `.ik-tile-patterns-set` - the shared root (one per pattern) holding the tokens
 - `--checker`, `--gingham`, `--polka`, `--stripes`, `--argyle`, `--stars`, `--hearts` - variant modifiers, each setting its own tokens and one `::before` rule (argyle adds `::after` for stitches)

@@ -7,6 +7,13 @@ A tiny editor-style panel. Gloop the slime walks, hops or naps. The big preview 
 ## Seen on
 Common indie-web pattern; no single source.
 
+Our survey of popular Neocities sites saw versions of it on:
+
+- [divergentrays.com](https://divergentrays.com/) - Animated diagram of an X-ray tube beam diverging.
+- [doqmeat.neocities.org](https://doqmeat.neocities.org/) - Two cat gifs bracketing the message.
+- [numbersstory.com](https://numbersstory.com/) - Animated GIFs of characters darting across.
+- [tophatcats.neocities.org](https://tophatcats.neocities.org/) - Visual-kei gifs and pixel icons (mentioned).
+
 ## Anatomy
 - `.ik-sprite-animation-viewer` - root with tokens, `data-ik-fps` and `data-ik-zoom`
 - `__bar` - title strip; `__cell` - checkerboard preview window

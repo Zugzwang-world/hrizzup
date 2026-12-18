@@ -61,7 +61,7 @@
       current = el('span', 'text');
       line.append(rule, who, current);
       log.appendChild(line);
-      if (!speed) {
+      if (!speed || node.instant) {
         current.textContent = node.text;
       } else {
         let n = 0;
@@ -105,6 +105,10 @@
       }
     };
 
+    // Open mid-scene: the first two lines are already said, so the panel is never empty at rest.
+    const instant = (node) => { say(Object.assign({ instant: true }, node)); };
+    instant(NODES[0]); index = 1;
+    instant(NODES[1]); index = 2;
     step();
   });
 })();

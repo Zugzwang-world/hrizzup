@@ -18,7 +18,13 @@
     "--ik-accent": "void button colour",
     "--ik-feed-time": "time for a line to print"
   },
-  "slots": ["shop name, address, date, till", "menu items (data-name, data-price)", "starting order (data-ik-start, menu indexes)", "tax rate (data-ik-tax)", "footer lines and barcode"],
+  "slots": [
+    "shop name, address, date, till",
+    "menu items (data-name, data-price)",
+    "starting order (data-ik-start, menu indexes)",
+    "tax rate (data-ik-tax)",
+    "footer lines and barcode"
+  ],
   "js": true,
   "motion": "css",
   "a11y": "Menu items and reset are native buttons; the printed lines sit in a polite live region; reduced motion prints lines instantly.",

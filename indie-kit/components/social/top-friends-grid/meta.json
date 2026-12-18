@@ -25,5 +25,12 @@
   "slots": ["title", "blurb", "friend names", "avatar glyphs"],
   "js": true,
   "motion": "css",
-  "a11y": "Tiles are buttons with aria-pressed, moves are announced in a status region, focus stays on the moved friend, reduced motion removes the hop."
+  "a11y": "Tiles are buttons with aria-pressed, moves are announced in a status region, focus stays on the moved friend, reduced motion removes the hop.",
+  "seen_on": [
+    {
+      "site": "combatbaby.neocities.org",
+      "url": "https://combatbaby.neocities.org/",
+      "note": "Friend space grid of avatars with a view-all link."
+    }
+  ]
 }

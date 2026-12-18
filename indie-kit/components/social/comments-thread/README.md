@@ -7,6 +7,10 @@ Blog-style comments where each comment can be answered, and answers nest under i
 ## Seen on
 Common indie-web pattern; no single source.
 
+Our survey of popular Neocities sites saw versions of it on:
+
+- [humanfinny.neocities.org](https://humanfinny.neocities.org/) - Per-entry comments on the Cool Stuff pages through an outside comment service.
+
 ## Anatomy
 - `.ik-comments-thread` - root and token holder
 - `__title` - highlighted heading

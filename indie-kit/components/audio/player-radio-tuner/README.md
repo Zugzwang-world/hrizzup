@@ -7,6 +7,11 @@ A 1950s bakelite radio: drag the red needle across the dial and music fades up o
 ## Seen on
 Common indie-web pattern; no single source.
 
+Our survey of popular Neocities sites saw versions of it on:
+
+- [gamera.neocities.org](https://gamera.neocities.org/) - Header radio bar with OFFLINE/LIVE indicator and play button.
+- [kwsx.neocities.org](https://kwsx.neocities.org/) - Station branding with a screen thumbnail; player itself not visible.
+
 ## Anatomy
 - `.ik-player-radio-tuner` - root; `data-ik-stations` is `tenths-of-MHz:tune-number:name`, comma separated
 - `__crown` - `__eye` (lock lamp) and `__badge`

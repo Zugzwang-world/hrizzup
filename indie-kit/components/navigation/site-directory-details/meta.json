@@ -25,5 +25,16 @@
   "js": true,
   "motion": "css",
   "a11y": "Native details and summary give keyboard and screen reader behaviour for free; the current page is aria-current; Open all and Close all are plain buttons; reduced motion removes the reveal.",
-  "seen_on": []
+  "seen_on": [
+    {
+      "site": "keysklubhouse.com",
+      "url": "https://keysklubhouse.com/index2.html",
+      "note": "Two large nested link menus grouped into personal, art, graphics, collectibles and virtual items, plus sitemap."
+    },
+    {
+      "site": "solflo.neocities.org",
+      "url": "https://solflo.neocities.org/",
+      "note": "Collapsible sections using details tags (mentioned)."
+    }
+  ]
 }

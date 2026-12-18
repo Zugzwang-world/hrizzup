@@ -23,5 +23,37 @@
   "slots": ["title", "pitch", "subscriber count", "frequency options", "thank-you text"],
   "js": true,
   "motion": "css",
-  "a11y": "Labelled input, native radios in a fieldset, errors given as text in a status region, focus managed after submit and undo, reduced motion removes the stamp thump."
+  "a11y": "Labelled input, native radios in a fieldset, errors given as text in a status region, focus managed after submit and undo, reduced motion removes the stamp thump.",
+  "seen_on": [
+    {
+      "site": "alicesdumbstuff.neocities.org",
+      "url": "https://alicesdumbstuff.neocities.org/main/main.html",
+      "note": "An 'add my site' button for link exchange."
+    },
+    {
+      "site": "emreed.net",
+      "url": "https://emreed.net/",
+      "note": "Newsletter link."
+    },
+    {
+      "site": "erikhoudini.com",
+      "url": "https://erikhoudini.com/",
+      "note": "Mailing-list form."
+    },
+    {
+      "site": "nomnomnami.com",
+      "url": "https://nomnomnami.com/",
+      "note": "Newsletter teaser box near the top with a letters archive."
+    },
+    {
+      "site": "tofokyo.com",
+      "url": "https://tofokyo.com/",
+      "note": "Newsletter sign-up for site updates."
+    },
+    {
+      "site": "vinizinho.net",
+      "url": "https://vinizinho.net/",
+      "note": "Mail icon with inline signup link."
+    }
+  ]
 }

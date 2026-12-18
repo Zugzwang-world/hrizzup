@@ -7,6 +7,10 @@ The little "This user ..." badges people stack on a profile page. Each is an ico
 ## Seen on
 Common indie-web pattern; no single source.
 
+Our survey of popular Neocities sites saw versions of it on:
+
+- [zhongvie.neocities.org](https://zhongvie.neocities.org/) - Chip row with flag or icon plus label: game dev, coffee, personality type.
+
 ## Anatomy
 - `.ik-userbox-set` - one box and its tokens; add a modifier (`--tea`, `--cat`, `--html`, `--night`, `--lang`, `--rail`, `--retired`, `--gnome`, `--soup`, `--edits`) or make your own
 - `__badge` - the icon cell (a glyph, emoticon or short code)

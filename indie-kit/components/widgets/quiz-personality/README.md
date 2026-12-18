@@ -7,6 +7,11 @@ A five-question personality quiz in zine print style that ends on a stamped resu
 ## Seen on
 Common indie-web pattern; no single source.
 
+Our survey of popular Neocities sites saw versions of it on:
+
+- [3599.neocities.org](https://3599.neocities.org/) - Quiz about Neocities and its users.
+- [isntreal.neocities.org](https://isntreal.neocities.org/) - Which-character-are-you quizzes.
+
 ## Anatomy
 - `.ik-quiz-personality` - root and tokens
 - `__head` - `__kicker` and `__title`

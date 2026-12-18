@@ -22,5 +22,26 @@
   "js": true,
   "motion": "css",
   "a11y": "Hotspots are labelled buttons with focus rings, the caption is a live region, a plain link list duplicates the menu, and reduced motion stops the idle glow.",
-  "seen_on": []
+  "seen_on": [
+    {
+      "site": "bridget.party",
+      "url": "https://bridget.party/roomfall",
+      "note": "Full-room illustration where drawer, piano, PC, boat, tablet, vent, door, clock, iPod and sticky note are links to site sections; hovering swaps in an…"
+    },
+    {
+      "site": "mism4tchedsocks.neocities.org",
+      "url": "https://mism4tchedsocks.neocities.org/",
+      "note": "Furniture items as links: desk for portfolio, fridge for collections, sofa for shrines, wardrobe for blogs, mirror for about, window for visual."
+    },
+    {
+      "site": "pseudepigraph.neocities.org",
+      "url": "https://pseudepigraph.neocities.org/",
+      "note": "Building cross-section where library, gallery and about are icons placed on floors, with a cat between floors."
+    },
+    {
+      "site": "arkmsworld.neocities.org",
+      "url": "https://arkmsworld.neocities.org/front_porch.html",
+      "note": "Inline links in the descriptive paragraph act as exits."
+    }
+  ]
 }

@@ -22,5 +22,6 @@
   "slots": ["title", "instructions text", "starting segment count (data-ik-segments)"],
   "js": true,
   "motion": "js",
-  "a11y": "The canvas is focusable and paints with arrow keys; mode buttons use aria-pressed; auto-painting is opt-in, stops when the tab hides, and the starter art is drawn without animation."
+  "a11y": "The canvas is focusable and paints with arrow keys; mode buttons use aria-pressed; auto-painting is opt-in, stops when the tab hides, and the starter art is drawn without animation.",
+  "seen_on": []
 }

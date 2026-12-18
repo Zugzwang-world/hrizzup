@@ -7,6 +7,10 @@ A bound little dictionary with ruled paper, a double-ruled date line and a turne
 ## Seen on
 Common indie-web pattern; no single source.
 
+Our survey of popular Neocities sites saw versions of it on:
+
+- [thegardenofmadeline.neocities.org](https://thegardenofmadeline.neocities.org/) - Wiki of the Day link.
+
 ## Anatomy
 - `.ik-on-this-day` - root, holds tokens and `data-ik-mode` (`word` or `fact`)
 - `__top`, `__brand`, `__tabs`, `__tab` - the cover strip and the Word/Fact switch

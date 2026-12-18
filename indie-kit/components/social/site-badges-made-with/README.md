@@ -7,6 +7,15 @@ The row of tiny badges at the foot of a personal site that says what the site is
 ## Seen on
 Common indie-web pattern; no single source.
 
+Our survey of popular Neocities sites saw versions of it on:
+
+- [corruptedunicorn.neocities.org](https://corruptedunicorn.neocities.org/) - Row of GIF buttons with humorous title tooltips.
+- [anlucas.neocities.org](https://anlucas.neocities.org/) - Badge section with lava-lamp gifs, built-with and Neocities buttons.
+- [arkmsworld.neocities.org](https://arkmsworld.neocities.org/front_porch.html) - Rows of small badges for free-software, privacy and web-hosting causes.
+- [blackmagegaming.com](https://blackmagegaming.com/) - Badges for handcoded, mobile unfriendly and made by a human not AI.
+- [bluef00t.neocities.org](https://bluef00t.neocities.org/) - World Wide Web badge image near the bottom.
+- [calzonie.neocities.org](https://calzonie.neocities.org/) - Neocities badge button.
+
 ## Anatomy
 - `.ik-site-badges-made-with` - root and tokens
 - `__title`, `__hint` - heading and tip

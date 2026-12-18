@@ -23,5 +23,21 @@
   "js": true,
   "motion": "css",
   "a11y": "One real button labelled 'Give a high five'; the total is read once as plain text; the combo shout is a status region; floating +1s and transitions are off with reduced motion.",
-  "seen_on": []
+  "seen_on": [
+    {
+      "site": "cloverstar.neocities.org",
+      "url": "https://cloverstar.neocities.org/",
+      "note": "Web Clap embed for visitors to send claps."
+    },
+    {
+      "site": "funnyorangecat.neocities.org",
+      "url": "https://funnyorangecat.neocities.org/",
+      "note": "Clap button."
+    },
+    {
+      "site": "petrapixel.neocities.org",
+      "url": "https://petrapixel.neocities.org/",
+      "note": "Clap button widget."
+    }
+  ]
 }

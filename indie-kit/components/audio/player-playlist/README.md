@@ -7,6 +7,15 @@ A tracklist you can click: each line is a song, the current one is highlighted i
 ## Seen on
 Common indie-web pattern; no single source.
 
+Our survey of popular Neocities sites saw versions of it on:
+
+- [pirahxcx.neocities.org](https://pirahxcx.neocities.org/) - Several self-built players and a mini widget plus a cooking playlist.
+- [abnormalsweater.neocities.org](https://abnormalsweater.neocities.org/) - Music block as a bold-labelled text list of albums and tracks linking to a separate Webamp page.
+- [lilithpup.dev](https://lilithpup.dev/) - Boxed music player pointing at a playlist.
+- [nenrikido.neocities.org](https://nenrikido.neocities.org/) - Music player with play control and PLAYLIST.
+- [nomnomnami.com](https://nomnomnami.com/) - Soundtrack player with dated entries.
+- [philia995.neocities.org](https://philia995.neocities.org/) - Audio widget showing loading and 00:00, plus a text playlist of artist and track.
+
 ## Anatomy
 - `.ik-player-playlist` - root; `data-ik-tracks` picks tunes (0 to 7)
 - `__tape`, `__heading`, `__sub` - the decoration and titles

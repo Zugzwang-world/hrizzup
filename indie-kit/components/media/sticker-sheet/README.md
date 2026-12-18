@@ -7,6 +7,12 @@ Eight original stickers drawn in inline SVG, each with a white die-cut border ma
 ## Seen on
 Common indie-web pattern; no single source.
 
+Our survey of popular Neocities sites saw versions of it on:
+
+- [lazer-bunny.neocities.org](https://lazer-bunny.neocities.org/toybox) - Dozens of linked pixel thumbnails in loose rows, with hover tooltips.
+- [humanfinny.neocities.org](https://humanfinny.neocities.org/) - Sticker collection shown through a sticker-sheet club.
+- [nukochannel.neocities.org](https://nukochannel.neocities.org/) - Archive pages of stickers, banners, sets and reactions.
+
 ## Anatomy
 - `.ik-sticker-sheet` - root, tokens
 - `__sheet` with `__title`, `__sub` and `__grid` of `__slot` buttons, each holding an `__art` SVG

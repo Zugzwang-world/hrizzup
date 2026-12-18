@@ -25,8 +25,11 @@
   --ik-accent: #ffd6a0;
   position: relative;
   width: min(100%, 860px);
-  height: clamp(420px, 70vw, 560px);
-  max-height: 100vh;
+  min-width: 0;
+  height: auto;
+  aspect-ratio: 860 / 560;
+  min-height: 420px;
+  max-height: 560px;
   overflow: hidden;
   font-family: var(--ik-font);
   color: var(--ik-text);
@@ -113,3 +116,6 @@
   .ik-visual-novel-dialogue-refresh__avatar,
   .ik-visual-novel-dialogue-refresh__next--wait { animation: none; }
 }
+
+/* Demo only: size the window by the page, as before. */
+.ik-demo__stage .ik-visual-novel-dialogue-refresh { aspect-ratio: auto; min-height: 0; height: clamp(420px, 70vw, 560px); max-height: 100vh; }

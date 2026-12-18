@@ -29,9 +29,24 @@
       "note": "Animated sparkle GIF with a text emoticon line as divider."
     },
     {
+      "site": "gamera.neocities.org",
+      "url": "https://gamera.neocities.org/",
+      "note": "Star-glyph divider rows around nav."
+    },
+    {
+      "site": "joroki.neocities.org",
+      "url": "https://joroki.neocities.org/",
+      "note": "Three-star glyph divider lines."
+    },
+    {
       "site": "mimikitty49.neocities.org",
       "url": "https://mimikitty49.neocities.org/",
       "note": "Horizontal star GIF divider."
+    },
+    {
+      "site": "plasticdino.net",
+      "url": "https://plasticdino.net/",
+      "note": "Two pastel star gif dividers separating sections."
     }
   ]
 }

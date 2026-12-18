@@ -7,6 +7,15 @@ The staple of every early personal site: a form, a "sign the book" button and a 
 ## Seen on
 Common indie-web pattern; no single source.
 
+Our survey of popular Neocities sites saw versions of it on:
+
+- [sabrin.party](https://sabrin.party/) - Guestbook with a playlist of songs visitors submitted.
+- [14-4ml.net](https://14-4ml.net/home.html) - Guestbook entry in the nav, hosted on an outside guestbook service.
+- [angelogistics.neocities.org](https://angelogistics.neocities.org/) - Guestbook heading linking to a cbox.
+- [bluemoonfalls.com](https://bluemoonfalls.com/) - Public comments page linked from navigation.
+- [bmh.neocities.org](https://bmh.neocities.org/) - Guestbook link to an external guestbook service.
+- [caramelfevers.neocities.org](https://caramelfevers.neocities.org/home) - Link to an external guestbook.
+
 ## Anatomy
 - `.ik-guestbook-classic` - root section and token holder
 - `__title`, `__intro` - heading and welcome line

@@ -23,5 +23,6 @@
   "slots": ["brand and model text", "hint text", "shake sensitivity (data-ik-shakes)", "status messages"],
   "js": true,
   "motion": "css",
-  "a11y": "Canvas is keyboard-drawable with Delete to clear and a real button as the non-gesture route; results announced in a status line; reduced motion wipes instantly without rattle."
+  "a11y": "Canvas is keyboard-drawable with Delete to clear and a real button as the non-gesture route; results announced in a status line; reduced motion wipes instantly without rattle.",
+  "seen_on": []
 }

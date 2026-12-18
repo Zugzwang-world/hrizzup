@@ -7,6 +7,10 @@ A tiny fake desktop at sunset with a Start button. The menu has a vertical banne
 ## Seen on
 Common indie-web pattern; no single source.
 
+Our survey of popular Neocities sites saw versions of it on:
+
+- [nenrikido.neocities.org](https://nenrikido.neocities.org/) - START button and panel with close, icon, site name, sitemap link, system info (OS Nenrikido 1.8, Host Neocities).
+
 ## Anatomy
 - `.ik-start-menu` - root, tokens
 - `__desk`, `__sun`, `__welcome`, `__note` - the desktop and its status note

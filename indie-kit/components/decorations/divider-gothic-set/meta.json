@@ -22,5 +22,11 @@
   "js": false,
   "motion": "none",
   "a11y": "role=separator with no text, not focusable; no motion.",
-  "seen_on": []
+  "seen_on": [
+    {
+      "site": "horrorgifs.neocities.org",
+      "url": "https://horrorgifs.neocities.org/",
+      "note": "Free downloadable horror dividers and backgrounds."
+    }
+  ]
 }

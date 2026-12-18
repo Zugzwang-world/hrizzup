@@ -20,7 +20,13 @@
     "--ik-card": "file row background",
     "--ik-hover-time": "hover transition length"
   },
-  "slots": ["title and hint text", "stamp text", "data-ik-max (file limit)", "data-ik-speed (fake upload speed)", "sample file names"],
+  "slots": [
+    "title and hint text",
+    "stamp text",
+    "data-ik-max (file limit)",
+    "data-ik-speed (fake upload speed)",
+    "sample file names"
+  ],
   "js": true,
   "motion": "css",
   "a11y": "The hatch is a focusable button (Enter or Space opens the file picker), file rows have labelled remove buttons, and progress is announced through a polite live list; reduced motion skips the fake progress.",

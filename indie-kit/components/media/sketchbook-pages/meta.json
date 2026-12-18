@@ -23,5 +23,11 @@
   "js": true,
   "motion": "none",
   "a11y": "Sketches have text labels, tool buttons use aria-pressed, page turning is keyboard operable; drawing itself needs a pointer.",
-  "seen_on": []
+  "seen_on": [
+    {
+      "site": "sneekrealm.neocities.org",
+      "url": "https://sneekrealm.neocities.org/",
+      "note": "MS Paint forest doodle with an own-drawings credit line."
+    }
+  ]
 }

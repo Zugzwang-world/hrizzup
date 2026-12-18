@@ -22,5 +22,6 @@
   "slots": ["device name", "range (data-ik-max)", "tries allowed (data-ik-tries)"],
   "js": true,
   "motion": "css",
-  "a11y": "A real labelled number field and submit button; feedback is in a status region and the history list is labelled; the thermometer is decorative and reduced motion removes its rise."
+  "a11y": "A real labelled number field and submit button; feedback is in a status region and the history list is labelled; the thermometer is decorative and reduced motion removes its rise.",
+  "seen_on": []
 }

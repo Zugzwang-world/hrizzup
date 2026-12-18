@@ -20,5 +20,6 @@
   "slots": ["label", "note", "drawing (inline SVG)", "variant class"],
   "js": false,
   "motion": "css",
-  "a11y": "Real links with a strong focus ring; effects also run on focus and press; only the drawing moves in most variants; reduced motion removes all movement and underlines the label instead."
+  "a11y": "Real links with a strong focus ring; effects also run on focus and press; only the drawing moves in most variants; reduced motion removes all movement and underlines the label instead.",
+  "seen_on": []
 }

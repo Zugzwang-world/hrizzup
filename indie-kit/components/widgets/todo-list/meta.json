@@ -23,5 +23,36 @@
   "js": true,
   "motion": "css",
   "a11y": "Rows are labelled checkboxes, delete buttons name their item, tally is a polite live region, reduced motion drops the tick pop.",
-  "seen_on": []
+  "seen_on": [
+    {
+      "site": "caramelfevers.neocities.org",
+      "url": "https://caramelfevers.neocities.org/home",
+      "note": "A public bulleted to-do list of planned site features."
+    },
+    {
+      "site": "cloverstar.neocities.org",
+      "url": "https://cloverstar.neocities.org/",
+      "note": "To-do heading at the bottom, currently empty."
+    },
+    {
+      "site": "gamera.neocities.org",
+      "url": "https://gamera.neocities.org/",
+      "note": "Star-bullet to-do with finished items struck out."
+    },
+    {
+      "site": "kelprot.neocities.org",
+      "url": "https://kelprot.neocities.org/home.html",
+      "note": "Short four-item todo list on the page."
+    },
+    {
+      "site": "nenrikido.neocities.org",
+      "url": "https://nenrikido.neocities.org/",
+      "note": "Struck-through and open items, each with a new gif."
+    },
+    {
+      "site": "nyaa.neocities.org",
+      "url": "https://nyaa.neocities.org/",
+      "note": "Static to-do list with struck-through finished items."
+    }
+  ]
 }

@@ -7,6 +7,10 @@ The tiny-footprint navigation of old personal sites: one `<select>` listing ever
 ## Seen on
 Common indie-web pattern; no single source.
 
+Our survey of popular Neocities sites saw versions of it on:
+
+- [jamesland.org](https://jamesland.org/) - Language switcher links for several languages.
+
 ## Anatomy
 - `.ik-select-jump-menu` - root `<form>`; `data-ik-auto="true"` makes it jump on change
 - `__gloss` - the glossy panel

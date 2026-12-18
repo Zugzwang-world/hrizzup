@@ -21,5 +21,12 @@
   "slots": ["title", "aside note", "list items", "footer line"],
   "js": false,
   "motion": "none",
-  "a11y": "Two real lists under headings; ticks and crosses are decorative, the headings say which list is which; struck-through items stay readable."
+  "a11y": "Two real lists under headings; ticks and crosses are decorative, the headings say which list is which; struck-through items stay readable.",
+  "seen_on": [
+    {
+      "site": "angelogistics.neocities.org",
+      "url": "https://angelogistics.neocities.org/",
+      "note": "Five sparkle-bulleted self-description lines."
+    }
+  ]
 }

@@ -21,9 +21,47 @@
     "--ik-stamp-out": "lent-out stamp colour",
     "--ik-gap": "space between cards"
   },
-  "slots": ["drawer label", "title", "intro line", "cards (title, call number, note, stamp)", "tab names", "footer line"],
+  "slots": [
+    "drawer label",
+    "title",
+    "intro line",
+    "cards (title, call number, note, stamp)",
+    "tab names",
+    "footer line"
+  ],
   "js": true,
   "motion": "css",
   "a11y": "Filter tabs are buttons with aria-pressed and a polite card count; links show focus; reduced motion removes the hover lift.",
-  "seen_on": []
+  "seen_on": [
+    {
+      "site": "altalenae.neocities.org",
+      "url": "https://altalenae.neocities.org/",
+      "note": "Home is a grid of image-and-label tiles, one per section: music, poetry, bookshelf, tarot, shrines, notes, art, lists and more."
+    },
+    {
+      "site": "artwork.neocities.org",
+      "url": "https://artwork.neocities.org/",
+      "note": "Fifteen square quilt-style image buttons linking to seasonal or themed subpages."
+    },
+    {
+      "site": "bluef00t.neocities.org",
+      "url": "https://bluef00t.neocities.org/",
+      "note": "Each section (Art, Music, Misc, Webmaster) is a row of small image thumbnails that act as section links."
+    },
+    {
+      "site": "caduceusthedealer.neocities.org",
+      "url": "https://caduceusthedealer.neocities.org/",
+      "note": "Three linked entries each with a short pitch."
+    },
+    {
+      "site": "cinni.net",
+      "url": "https://cinni.net/theme/",
+      "note": "Four equal cards in a two-by-two grid, each with an animated thumbnail and heart-framed lowercase label."
+    },
+    {
+      "site": "erikhoudini.com",
+      "url": "https://erikhoudini.com/",
+      "note": "Image cards, each a linked banner with bold title and blurb: blog, magazine, crypt, collective."
+    }
+  ]
 }

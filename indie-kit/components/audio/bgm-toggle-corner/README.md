@@ -7,6 +7,15 @@ The polite way to give a personal page a soundtrack: a small chunky speaker in t
 ## Seen on
 Common indie-web pattern; no single source.
 
+Our survey of popular Neocities sites saw versions of it on:
+
+- [ichomancer.com](https://ichomancer.com/) - 'Start with music playing?' prompt with ENTER button before the site loads.
+- [dimden.neocities.org](https://dimden.neocities.org/) - Mute control in bottom bar; music line shows checking then song and artist.
+- [fuchi.neocities.org](https://fuchi.neocities.org/) - CD icon linking to an externally hosted mp3; page warns about autoplay.
+- [gify.pet](https://gify.pet/) - Footer audio link.
+- [hbaguette.neocities.org](https://hbaguette.neocities.org/) - Toggle Music control at the top of the page.
+- [jeith.com](https://jeith.com/) - Background music as link, autoplay planned.
+
 ## Anatomy
 - `.ik-bgm-toggle-corner` - root, absolutely positioned in the nearest positioned parent
 - `__tip` - the caption above the button

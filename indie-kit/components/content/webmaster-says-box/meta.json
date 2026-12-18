@@ -25,5 +25,26 @@
   "js": true,
   "motion": "js",
   "a11y": "Speech is plain text not announced letter by letter, avatar has a text description, real button, full tips kept in markup; reduced motion shows text instantly with no chatter.",
-  "seen_on": []
+  "seen_on": [
+    {
+      "site": "kiwimeowo.neocities.org",
+      "url": "https://kiwimeowo.neocities.org/",
+      "note": "OC dialogue box with avatar speech lines and a Refresh button."
+    },
+    {
+      "site": "clubnintendoarchives.neocities.org",
+      "url": "https://clubnintendoarchives.neocities.org/",
+      "note": "Character-attributed greeting at the top, quote-style, as if a mascot speaks."
+    },
+    {
+      "site": "faoggot.neocities.org",
+      "url": "https://faoggot.neocities.org/",
+      "note": "Invitation to see what a character has to say."
+    },
+    {
+      "site": "webforests.neocities.org",
+      "url": "https://webforests.neocities.org/home",
+      "note": "Mascot image beside a mossy computer screen near the welcome."
+    }
+  ]
 }

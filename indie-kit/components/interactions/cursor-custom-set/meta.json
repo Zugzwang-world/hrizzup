@@ -22,5 +22,22 @@
   "slots": ["cursor names", "captions", "link text", "the SVG artwork in each --ik-cursor token"],
   "js": false,
   "motion": "css",
-  "a11y": "Only the pointer picture changes; each case also shows its artwork for touch users; cursors have contrasting outlines; links keep visible focus rings; reduced motion removes the hover lift."
+  "a11y": "Only the pointer picture changes; each case also shows its artwork for touch users; cursors have contrasting outlines; links keep visible focus rings; reduced motion removes the hover lift.",
+  "seen_on": [
+    {
+      "site": "cco0orn.neocities.org",
+      "url": "https://cco0orn.neocities.org/",
+      "note": "Custom cursor effect, credited."
+    },
+    {
+      "site": "displayman.neocities.org",
+      "url": "https://displayman.neocities.org/",
+      "note": "Lightning-style cursor taken from a cursor site."
+    },
+    {
+      "site": "liedown1.neocities.org",
+      "url": "https://liedown1.neocities.org/",
+      "note": "A small cursor image link repeated at top and bottom of pages."
+    }
+  ]
 }

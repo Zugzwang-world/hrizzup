@@ -25,5 +25,16 @@
   "js": true,
   "motion": "css",
   "a11y": "Labelled nav with an ordered list, aria-current on the last crumb, a polite live region and visible focus; reduced motion skips the fade.",
-  "seen_on": []
+  "seen_on": [
+    {
+      "site": "14-4ml.net",
+      "url": "https://14-4ml.net/music",
+      "note": "Top bar with a '← home' link and an arrow-led sub-nav line (overview, editorial, mixes)."
+    },
+    {
+      "site": "fig-leaf.neocities.org",
+      "url": "https://fig-leaf.neocities.org/",
+      "note": "Single slash-prefixed homepage link as a breadcrumb."
+    }
+  ]
 }

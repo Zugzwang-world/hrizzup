@@ -61,7 +61,7 @@
 
 .ik-plain-html-thumb-rows-robot-mascot__thumbs { list-style: none; margin: 0; padding: 0; display: flex; flex-wrap: wrap; gap: 14px 16px; }
 .ik-plain-html-thumb-rows-robot-mascot__thumb { display: block; width: 100px; text-align: center; font-size: 13px; line-height: 1.2; }
-.ik-plain-html-thumb-rows-robot-mascot__thumb svg { display: block; width: 96px; height: 96px; margin: 0 auto 3px; border: 2px solid var(--ik-link); }
+.ik-plain-html-thumb-rows-robot-mascot__thumb svg { display: block; box-sizing: border-box; width: 96px; height: 96px; margin: 0 auto 5px; padding: 4px; background: #fffdf4; border: 2px solid var(--ik-link); box-shadow: 3px 3px 0 rgba(0,0,0,.18); }
 .ik-plain-html-thumb-rows-robot-mascot__thumb:visited svg { border-color: var(--ik-visited); }
 .ik-plain-html-thumb-rows-robot-mascot__thumb:hover svg { border-color: var(--ik-accent); }
 .ik-plain-html-thumb-rows-robot-mascot__cap { display: block; }
@@ -90,3 +90,9 @@
 @media (prefers-reduced-motion: reduce) {
   .ik-plain-html-thumb-rows-robot-mascot__pupil, .ik-plain-html-thumb-rows-robot-mascot__eye { animation: none; }
 }
+
+/* a hand-made touch: each thumbnail sits on a cream mat with a small offset shadow, tilted a hair */
+.ik-plain-html-thumb-rows-robot-mascot__thumb { padding: 2px 0 6px; }
+.ik-plain-html-thumb-rows-robot-mascot li:nth-child(odd) > .ik-plain-html-thumb-rows-robot-mascot__thumb svg { transform: rotate(-1.2deg); }
+.ik-plain-html-thumb-rows-robot-mascot li:nth-child(even) > .ik-plain-html-thumb-rows-robot-mascot__thumb svg { transform: rotate(1deg); }
+.ik-plain-html-thumb-rows-robot-mascot__thumb:hover svg, .ik-plain-html-thumb-rows-robot-mascot__thumb:focus-visible svg { transform: none; }

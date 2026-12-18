@@ -27,6 +27,31 @@
   "a11y": "A plain hr separator, not focusable; slow loops with nothing flashing above once a second; all motion stops under reduced motion.",
   "seen_on": [
     {
+      "site": "pixelsafari.neocities.org",
+      "url": "https://pixelsafari.neocities.org/",
+      "note": "Animated vine GIFs between sections."
+    },
+    {
+      "site": "artwork.neocities.org",
+      "url": "https://artwork.neocities.org/",
+      "note": "Christmas lights, glitter and rainbow strawberry gif dividers."
+    },
+    {
+      "site": "corruptedunicorn.neocities.org",
+      "url": "https://corruptedunicorn.neocities.org/",
+      "note": "Animated GIF dividers framing intro and close."
+    },
+    {
+      "site": "feelingmachine.moe",
+      "url": "https://feelingmachine.moe/",
+      "note": "Trans-coloured divider gif and png."
+    },
+    {
+      "site": "gify.pet",
+      "url": "https://gify.pet/",
+      "note": "Animated frog bar gifs as section separators."
+    },
+    {
       "site": "keysklubhouse.com",
       "url": "https://keysklubhouse.com/index2.html",
       "note": "Rainbow-heart GIF dividers between nav blocks."

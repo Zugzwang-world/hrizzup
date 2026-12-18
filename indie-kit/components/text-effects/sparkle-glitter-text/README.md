@@ -7,6 +7,10 @@ A headline filled with a pink and ice-blue gradient peppered with tiny glints. A
 ## Seen on
 Common indie-web pattern; no single source.
 
+Our survey of popular Neocities sites saw versions of it on:
+
+- [y2kid.xyz](https://y2kid.xyz/) - Two mirrored angel GIFs flanking the intro.
+
 ## Anatomy
 - `.ik-sparkle-glitter-text` - root, tokens, `data-ik-rate`, `data-ik-max`
 - `__small`, `__line` - plain text

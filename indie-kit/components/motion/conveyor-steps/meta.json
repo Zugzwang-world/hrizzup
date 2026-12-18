@@ -14,7 +14,10 @@
     "--ik-steps": "how many items one copy holds, and how many jumps per cycle",
     "--ik-ease": "timing; steps(...) by default, linear for a smooth belt"
   },
-  "slots": ["the items (list the set twice, the second copy aria-hidden)", "a wrapper with container-type: inline-size sets the slot width"],
+  "slots": [
+    "the items (list the set twice, the second copy aria-hidden)",
+    "a wrapper with container-type: inline-size sets the slot width"
+  ],
   "js": true,
   "motion": "css",
   "a11y": "The duplicate copy is aria-hidden and its links are out of the tab order; the demo has an E-STOP switch; with reduced motion the belt does not move.",

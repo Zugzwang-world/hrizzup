@@ -23,5 +23,6 @@
   "slots": ["cover pictures", "title/artist/year (data attributes)", "bar title"],
   "js": true,
   "motion": "css",
-  "a11y": "Focusable stage with arrow, Home and End keys plus real buttons; title announced politely; glide removed under reduced motion."
+  "a11y": "Focusable stage with arrow, Home and End keys plus real buttons; title announced politely; glide removed under reduced motion.",
+  "seen_on": []
 }

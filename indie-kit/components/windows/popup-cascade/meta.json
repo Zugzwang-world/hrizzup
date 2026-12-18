@@ -4,20 +4,8 @@
   "category": "windows",
   "pattern": "popup-cascade",
   "summary": "Joke intro: press enter and silly pop-ups stair-step down the page; each close summons the next, with a Close-all escape hatch.",
-  "tags": [
-    "popup",
-    "cascade",
-    "joke",
-    "intro",
-    "ads",
-    "windows",
-    "splash"
-  ],
-  "aesthetics": [
-    "maximalist",
-    "web1",
-    "90s"
-  ],
+  "tags": ["popup", "cascade", "joke", "intro", "ads", "windows", "splash"],
+  "aesthetics": ["maximalist", "web1", "90s"],
   "provenance": "common-pattern",
   "sources": [],
   "tokens": {

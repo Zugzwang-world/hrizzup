@@ -7,6 +7,15 @@ The "what's new" page of a personal site, written like a software release note. 
 ## Seen on
 Common indie-web pattern; no single source.
 
+Our survey of popular Neocities sites saw versions of it on:
+
+- [cloverbell.neocities.org](https://cloverbell.neocities.org/) - Updates feed 2021-2025: icon, bracketed bold date, note, separated by rules; icons cycle key, rabbit, latte, shortcake.
+- [emreed.net](https://emreed.net/) - About 90 dated entries back to 2018, each with uppercase date, label like NEW BLOG or NEW GAME, and link.
+- [sakuradreams.neocities.org](https://sakuradreams.neocities.org/) - Long reverse-chronological DD.MM.YY list back to 2023, with inline subpage links.
+- [seafare.neocities.org](https://seafare.neocities.org/) - Update feed styled as a captain's log with bold date stamps and deep links to subpages.
+- [unexplainedsightingsofcowboys.neocities.org](https://unexplainedsightingsofcowboys.neocities.org/) - Logs section with year headings and quarterly links.
+- [vinizinho.net](https://vinizinho.net/) - Long bulleted list of dated entries, each with bold date and link.
+
 ## Anatomy
 - `.ik-changelog-update-log` - root, tokens
 - `__titlebar` - heading and decorative `__ctl` buttons

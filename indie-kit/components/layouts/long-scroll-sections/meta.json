@@ -4,19 +4,8 @@
   "category": "layouts",
   "pattern": "long-scroll-sections",
   "summary": "A seed-packet garden site on one long page: anchored sections, a sticky mini-nav that follows your place, and a reading-progress line.",
-  "tags": [
-    "scroll",
-    "sections",
-    "sticky",
-    "anchors",
-    "progress",
-    "layout"
-  ],
-  "aesthetics": [
-    "cottagecore",
-    "nature",
-    "handmade"
-  ],
+  "tags": ["scroll", "sections", "sticky", "anchors", "progress", "layout"],
+  "aesthetics": ["cottagecore", "nature", "handmade"],
   "provenance": "common-pattern",
   "sources": [],
   "tokens": {

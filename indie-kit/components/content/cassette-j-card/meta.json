@@ -18,7 +18,13 @@
     "--ik-spine": "spine colour",
     "--ik-spin-time": "reel rotation period"
   },
-  "slots": ["band and album titles", "cover art SVG", "side A and side B tracks with times", "credits", "cassette label text"],
+  "slots": [
+    "band and album titles",
+    "cover art SVG",
+    "side A and side B tracks with times",
+    "credits",
+    "cassette label text"
+  ],
   "js": true,
   "motion": "css",
   "a11y": "Side buttons and each track are native buttons with aria-pressed; hidden side is removed from reading order; no sound plays; reduced motion stops the reel spin.",

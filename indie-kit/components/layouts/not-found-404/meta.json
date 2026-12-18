@@ -24,5 +24,21 @@
   "js": true,
   "motion": "js",
   "a11y": "Real home link and buttons with focus rings, a live reply line, the clock pauses when the tab is hidden, and reduced motion stills the drift, the flare and the clock.",
-  "seen_on": []
+  "seen_on": [
+    {
+      "site": "bootlegdomain.neocities.org",
+      "url": "https://bootlegdomain.neocities.org/",
+      "note": "Moved-site page with a single click-here button to the new home."
+    },
+    {
+      "site": "fauux.neocities.org",
+      "url": "https://fauux.neocities.org/",
+      "note": "A glitch folder with a custom not-found page and face pages."
+    },
+    {
+      "site": "melonking.net",
+      "url": "https://melonking.net/melon.html",
+      "note": "A link to a custom not-found page."
+    }
+  ]
 }

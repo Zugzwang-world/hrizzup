@@ -4,19 +4,8 @@
   "category": "social",
   "pattern": "visitor-stats-box",
   "summary": "A glossy Y2K stats panel: visitors online now, total, today, record, open-since date and a seven-day bar chart.",
-  "tags": [
-    "stats",
-    "visitors",
-    "online",
-    "counter",
-    "sidebar",
-    "since"
-  ],
-  "aesthetics": [
-    "y2k",
-    "glossy",
-    "2000s"
-  ],
+  "tags": ["stats", "visitors", "online", "counter", "sidebar", "since"],
+  "aesthetics": ["y2k", "glossy", "2000s"],
   "provenance": "common-pattern",
   "sources": [],
   "tokens": {
@@ -55,6 +44,16 @@
       "site": "hellokittyminigun.neocities.org",
       "url": "https://hellokittyminigun.neocities.org/",
       "note": "A 'Site Views' label for a counter, with no value visible in the capture."
+    },
+    {
+      "site": "jeith.com",
+      "url": "https://jeith.com/",
+      "note": "Counter image and Flag Counter map."
+    },
+    {
+      "site": "pixelsafari.neocities.org",
+      "url": "https://pixelsafari.neocities.org/",
+      "note": "'has served... total visitors since 2023' line."
     },
     {
       "site": "sakuradreams.neocities.org",

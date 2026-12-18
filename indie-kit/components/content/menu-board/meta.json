@@ -19,9 +19,20 @@
     "--ik-hand": "chalk lettering font stack",
     "--ik-plain": "small label font stack"
   },
-  "slots": ["cafe name and tagline", "sections with data-ik-section", "items (data-ik-name, data-ik-price, one-line description)", "currency (data-ik-currency)"],
+  "slots": [
+    "cafe name and tagline",
+    "sections with data-ik-section",
+    "items (data-ik-name, data-ik-price, one-line description)",
+    "currency (data-ik-currency)"
+  ],
   "js": true,
   "motion": "none",
   "a11y": "Section filters are toggle buttons, each dish is a real button, the slip is a polite live region and every control has a visible focus ring.",
-  "seen_on": []
+  "seen_on": [
+    {
+      "site": "nyaa.neocities.org",
+      "url": "https://nyaa.neocities.org/cafe",
+      "note": "Cafe page of repeated entry blocks: icon header, bulleted item list with icon bullets, full-width illustration, small clover note."
+    }
+  ]
 }

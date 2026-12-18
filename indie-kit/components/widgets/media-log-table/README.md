@@ -7,6 +7,12 @@ A personal "what I watched and played" table on a glowing amber monitor. Click a
 ## Seen on
 Common indie-web pattern; no single source.
 
+Our survey of popular Neocities sites saw versions of it on:
+
+- [gamera.neocities.org](https://gamera.neocities.org/gamelog) - Review entries in tables: cover, title row, developer/year/platform row, long review; year pager with star-bracketed current year.
+- [caehdus.neocities.org](https://caehdus.neocities.org/) - Link to a media-logs, layouts and inventory section.
+- [miela583.neocities.org](https://miela583.neocities.org/) - Game Index page implied as the log of every game.
+
 ## Anatomy
 - `.ik-media-log-table` - root and token holder
 - `__head`, `__title`, `__sub` - heading

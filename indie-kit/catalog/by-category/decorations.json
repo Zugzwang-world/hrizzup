@@ -1,12 +1,12 @@
 {
   "category": "decorations",
-  "generated": "2026-12-18T14:25:14.961Z",
-  "observed_patterns": 26,
+  "generated": "2026-12-18T15:02:18.537Z",
+  "observed_patterns": 27,
   "patterns": [
     {
       "pattern": "buttons-88x31-set",
       "hint": "88x31 buttons drawn in CSS",
-      "count": 14,
+      "count": 17,
       "observations": [
         {
           "site": "14-4ml.net",
@@ -24,6 +24,12 @@
           "site": "bluemoonfalls.com",
           "where": "https://bluemoonfalls.com/",
           "desc": "Site button image offered for linking back.",
+          "standout": false
+        },
+        {
+          "site": "bungles.net",
+          "where": "https://bungles.net/",
+          "desc": "Three 88x31 buttons.",
           "standout": false
         },
         {
@@ -75,9 +81,21 @@
           "standout": false
         },
         {
+          "site": "marea.net.ar",
+          "where": "https://marea.net.ar/",
+          "desc": "Two versions of the site's own 88x31 button.",
+          "standout": false
+        },
+        {
           "site": "neocities.corru.observer",
           "where": "https://neocities.corru.observer/",
           "desc": "Footer 88x31 banner and gif.",
+          "standout": false
+        },
+        {
+          "site": "saskaw.neocities.org",
+          "where": "https://saskaw.neocities.org/",
+          "desc": "Strip of about six 88x31 badges including hosting and webring buttons.",
           "standout": false
         },
         {
@@ -97,7 +115,7 @@
     {
       "pattern": "badge-best-viewed",
       "hint": "best-viewed-in style badges",
-      "count": 11,
+      "count": 14,
       "observations": [
         {
           "site": "bmh.neocities.org",
@@ -112,9 +130,21 @@
           "standout": true
         },
         {
+          "site": "bugkisser.neocities.org",
+          "where": "https://bugkisser.neocities.org/",
+          "desc": "Mobile-unfriendly and resolution notice.",
+          "standout": false
+        },
+        {
           "site": "calzonie.neocities.org",
           "where": "https://calzonie.neocities.org/",
           "desc": "Joke button reading 'best viewed with eyes'.",
+          "standout": false
+        },
+        {
+          "site": "cloudcover.neocities.org",
+          "where": "https://cloudcover.neocities.org/",
+          "desc": "Note on the design resolution (1920x1080) and recommending landscape view.",
           "standout": false
         },
         {
@@ -164,13 +194,19 @@
           "where": "https://vampirevalentine.neocities.org/",
           "desc": "Footer: hosted by Neocities, best viewed at 2560x1440 in Chrome.",
           "standout": false
+        },
+        {
+          "site": "wrender.neocities.org",
+          "where": "https://wrender.neocities.org/",
+          "desc": "Credit line stating editor and tested browsers and 1920x1080.",
+          "standout": false
         }
       ]
     },
     {
       "pattern": "blinkies-150x20-set",
       "hint": "animated blinkies",
-      "count": 11,
+      "count": 13,
       "observations": [
         {
           "site": "fairygore.neocities.org",
@@ -209,6 +245,12 @@
           "standout": false
         },
         {
+          "site": "devhank.neocities.org",
+          "where": "https://devhank.neocities.org/",
+          "desc": "Many blinkies, some joke status ones.",
+          "standout": false
+        },
+        {
           "site": "ichomancer.com",
           "where": "https://ichomancer.com/",
           "desc": "Large repeated grids of animated blinkies.",
@@ -227,6 +269,12 @@
           "standout": false
         },
         {
+          "site": "saskaw.neocities.org",
+          "where": "https://saskaw.neocities.org/",
+          "desc": "Row of animated blinkies from other sites.",
+          "standout": false
+        },
+        {
           "site": "scenemime.neocities.org",
           "where": "https://scenemime.neocities.org/",
           "desc": "Row of identity and cause blinkies under the title.",
@@ -241,15 +289,100 @@
       ]
     },
     {
+      "pattern": "stamps-99x56-set",
+      "hint": "small rectangular stamps with perforated edge",
+      "count": 11,
+      "observations": [
+        {
+          "site": "y2kid.xyz",
+          "where": "https://y2kid.xyz/",
+          "desc": "About sixty small stamp and badge images in a dense grid.",
+          "standout": true
+        },
+        {
+          "site": "cco0orn.neocities.org",
+          "where": "https://cco0orn.neocities.org/",
+          "desc": "Stamps that double as links to the owner's other accounts, with a click-to-visit note.",
+          "standout": false
+        },
+        {
+          "site": "fairygore.neocities.org",
+          "where": "https://fairygore.neocities.org/",
+          "desc": "Stamp and sticker image grid.",
+          "standout": false
+        },
+        {
+          "site": "isntreal.neocities.org",
+          "where": "https://isntreal.neocities.org/",
+          "desc": "Collection of anime character stamps.",
+          "standout": false
+        },
+        {
+          "site": "kopawz.neocities.org",
+          "where": "https://kopawz.neocities.org/",
+          "desc": "Stamp Hoard and Button Hoard pages.",
+          "standout": false
+        },
+        {
+          "site": "mimikitty49.neocities.org",
+          "where": "https://mimikitty49.neocities.org/",
+          "desc": "Row of about ten small mixed-format stamps, unlinked.",
+          "standout": false
+        },
+        {
+          "site": "pixelsafari.neocities.org",
+          "where": "https://pixelsafari.neocities.org/",
+          "desc": "Pride flag stamps and decorative image cluster.",
+          "standout": false
+        },
+        {
+          "site": "saskaw.neocities.org",
+          "where": "https://saskaw.neocities.org/",
+          "desc": "Row of about five small stamps hosted across sites.",
+          "standout": false
+        },
+        {
+          "site": "starry-knight.neocities.org",
+          "where": "https://starry-knight.neocities.org/",
+          "desc": "Stamp and button collection under Plant Pets (frogs and creature fans).",
+          "standout": false
+        },
+        {
+          "site": "twelvemen.neocities.org",
+          "where": "https://twelvemen.neocities.org/",
+          "desc": "Four image stamp buttons.",
+          "standout": false
+        },
+        {
+          "site": "zhongvie.neocities.org",
+          "where": "https://zhongvie.neocities.org/",
+          "desc": "Row of small character stamps and slimes.",
+          "standout": false
+        }
+      ]
+    },
+    {
       "pattern": "divider-pixel-set",
       "hint": "set of pixel dividers",
-      "count": 8,
+      "count": 10,
       "observations": [
         {
           "site": "zhongvie.neocities.org",
           "where": "https://zhongvie.neocities.org/",
           "desc": "Pixel-art hanging flowers between sections and a tree stump by the intro.",
           "standout": true
+        },
+        {
+          "site": "chicagosoftcore.net",
+          "where": "https://chicagosoftcore.net/",
+          "desc": "Two dotted divider images and a small mascot in footer.",
+          "standout": false
+        },
+        {
+          "site": "lupinus.neocities.org",
+          "where": "https://lupinus.neocities.org/",
+          "desc": "Red line dividers between sections.",
+          "standout": false
         },
         {
           "site": "neonaut.neocities.org",
@@ -296,64 +429,9 @@
       ]
     },
     {
-      "pattern": "stamps-99x56-set",
-      "hint": "small rectangular stamps with perforated edge",
-      "count": 8,
-      "observations": [
-        {
-          "site": "y2kid.xyz",
-          "where": "https://y2kid.xyz/",
-          "desc": "About sixty small stamp and badge images in a dense grid.",
-          "standout": true
-        },
-        {
-          "site": "fairygore.neocities.org",
-          "where": "https://fairygore.neocities.org/",
-          "desc": "Stamp and sticker image grid.",
-          "standout": false
-        },
-        {
-          "site": "kopawz.neocities.org",
-          "where": "https://kopawz.neocities.org/",
-          "desc": "Stamp Hoard and Button Hoard pages.",
-          "standout": false
-        },
-        {
-          "site": "mimikitty49.neocities.org",
-          "where": "https://mimikitty49.neocities.org/",
-          "desc": "Row of about ten small mixed-format stamps, unlinked.",
-          "standout": false
-        },
-        {
-          "site": "pixelsafari.neocities.org",
-          "where": "https://pixelsafari.neocities.org/",
-          "desc": "Pride flag stamps and decorative image cluster.",
-          "standout": false
-        },
-        {
-          "site": "starry-knight.neocities.org",
-          "where": "https://starry-knight.neocities.org/",
-          "desc": "Stamp and button collection under Plant Pets (frogs and creature fans).",
-          "standout": false
-        },
-        {
-          "site": "twelvemen.neocities.org",
-          "where": "https://twelvemen.neocities.org/",
-          "desc": "Four image stamp buttons.",
-          "standout": false
-        },
-        {
-          "site": "zhongvie.neocities.org",
-          "where": "https://zhongvie.neocities.org/",
-          "desc": "Row of small character stamps and slimes.",
-          "standout": false
-        }
-      ]
-    },
-    {
       "pattern": "under-construction-banner",
       "hint": "construction stripes and sign",
-      "count": 6,
+      "count": 7,
       "observations": [
         {
           "site": "displayman.neocities.org",
@@ -386,6 +464,12 @@
           "standout": false
         },
         {
+          "site": "pseudepigraph.neocities.org",
+          "where": "https://pseudepigraph.neocities.org/",
+          "desc": "Under construction banner image.",
+          "standout": false
+        },
+        {
           "site": "underwhite.neocities.org",
           "where": "https://underwhite.neocities.org/",
           "desc": "Caution-tape style banner lines in radioactive and crime-scene wording.",
@@ -396,7 +480,7 @@
     {
       "pattern": "divider-animated",
       "hint": "rainbow and barber-pole lines",
-      "count": 5,
+      "count": 6,
       "observations": [
         {
           "site": "pixelsafari.neocities.org",
@@ -408,6 +492,12 @@
           "site": "artwork.neocities.org",
           "where": "https://artwork.neocities.org/",
           "desc": "Christmas lights, glitter and rainbow strawberry gif dividers.",
+          "standout": false
+        },
+        {
+          "site": "corruptedunicorn.neocities.org",
+          "where": "https://corruptedunicorn.neocities.org/",
+          "desc": "Animated GIF dividers framing intro and close.",
           "standout": false
         },
         {
@@ -537,6 +627,25 @@
       ]
     },
     {
+      "pattern": "falling-snow",
+      "hint": "snowfall layer",
+      "count": 2,
+      "observations": [
+        {
+          "site": "cco0orn.neocities.org",
+          "where": "https://cco0orn.neocities.org/",
+          "desc": "Floating flakes effect layer, credited.",
+          "standout": false
+        },
+        {
+          "site": "kiwimeowo.neocities.org",
+          "where": "https://kiwimeowo.neocities.org/",
+          "desc": "CSS snowflake effect.",
+          "standout": false
+        }
+      ]
+    },
+    {
       "pattern": "pixel-icons-set",
       "hint": "icons drawn with box-shadow pixels",
       "count": 2,
@@ -659,15 +768,15 @@
       ]
     },
     {
-      "pattern": "falling-snow",
-      "hint": "snowfall layer",
+      "pattern": "new:adspace-strip",
+      "hint": "",
       "count": 1,
       "observations": [
         {
-          "site": "kiwimeowo.neocities.org",
-          "where": "https://kiwimeowo.neocities.org/",
-          "desc": "CSS snowflake effect.",
-          "standout": false
+          "site": "lupinus.neocities.org",
+          "where": "https://lupinus.neocities.org/",
+          "desc": "Parody ADSPACE strip of images for friends' sites.",
+          "standout": true
         }
       ]
     },

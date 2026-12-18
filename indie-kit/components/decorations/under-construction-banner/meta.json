@@ -24,5 +24,36 @@
   "js": true,
   "motion": "css",
   "a11y": "Progress is a labelled progressbar with a polite live message; buttons are real; reduced motion stops the stripes and the sign wobble.",
-  "seen_on": []
+  "seen_on": [
+    {
+      "site": "displayman.neocities.org",
+      "url": "https://displayman.neocities.org/",
+      "note": "Animated under-construction GIFs near the welcome heading."
+    },
+    {
+      "site": "foggybear42.site",
+      "url": "https://foggybear42.site/home",
+      "note": "Construction sign graphic and strikethrough links mark work in progress."
+    },
+    {
+      "site": "liedown1.neocities.org",
+      "url": "https://liedown1.neocities.org/",
+      "note": "Women-at-work animated GIF near the footer."
+    },
+    {
+      "site": "lilithpup.dev",
+      "url": "https://lilithpup.dev/",
+      "note": "Warning box saying the site is still under construction."
+    },
+    {
+      "site": "ohmi.art",
+      "url": "https://ohmi.art/",
+      "note": "WIP heading with warning icon banner at top."
+    },
+    {
+      "site": "pseudepigraph.neocities.org",
+      "url": "https://pseudepigraph.neocities.org/",
+      "note": "Under construction banner image."
+    }
+  ]
 }

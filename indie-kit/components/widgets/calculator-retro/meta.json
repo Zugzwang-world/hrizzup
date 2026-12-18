@@ -25,5 +25,6 @@
   "slots": ["brand text", "footer line", "display width (data-ik-digits)"],
   "js": true,
   "motion": "none",
-  "a11y": "Real buttons with visible focus; the display is an output that announces politely; keys carry text labels; reduced motion removes the key dip."
+  "a11y": "Real buttons with visible focus; the display is an output that announces politely; keys carry text labels; reduced motion removes the key dip.",
+  "seen_on": []
 }

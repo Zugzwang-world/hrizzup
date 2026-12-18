@@ -23,8 +23,17 @@
     "--ik-card-text": "card text colour",
     "--ik-card-accent": "card accent colour"
   },
-  "slots": ["SVG chalk scribbles", "card kicker", "card title", "card text", "card links", "start radius (data-ik-radius)", "idle delay (data-ik-idle)"],
+  "slots": [
+    "SVG chalk scribbles",
+    "card kicker",
+    "card title",
+    "card text",
+    "card links",
+    "start radius (data-ik-radius)",
+    "idle delay (data-ik-idle)"
+  ],
   "js": true,
   "motion": "js",
-  "a11y": "Decorative scene is hidden from assistive tech; the slider and checkbox are native; arrow keys steer the light; reduced motion disables easing and wandering."
+  "a11y": "Decorative scene is hidden from assistive tech; the slider and checkbox are native; arrow keys steer the light; reduced motion disables easing and wandering.",
+  "seen_on": []
 }

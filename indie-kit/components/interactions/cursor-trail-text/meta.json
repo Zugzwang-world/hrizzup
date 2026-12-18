@@ -21,5 +21,6 @@
   "slots": ["board text", "snake message (data-ik-text)", "letter spacing (data-ik-spacing)"],
   "js": true,
   "motion": "js",
-  "a11y": "Letters are aria-hidden over the real page; arrow keys steer when the root is focused; reduced motion swaps the snake for a still caption; backing patches keep text readable."
+  "a11y": "Letters are aria-hidden over the real page; arrow keys steer when the root is focused; reduced motion swaps the snake for a still caption; backing patches keep text readable.",
+  "seen_on": []
 }

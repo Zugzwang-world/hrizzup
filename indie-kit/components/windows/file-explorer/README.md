@@ -7,6 +7,10 @@ A sage-and-cream explorer window for browsing an invented hard drive. Folders op
 ## Seen on
 Common indie-web pattern; no single source.
 
+Our survey of popular Neocities sites saw versions of it on:
+
+- [ginder.neocities.org](https://ginder.neocities.org/) - Three folder icons with labels like desktop items.
+
 ## Anatomy
 - `.ik-file-explorer` - root and tokens
 - `__titlebar`, `__ctrl` - title bar and decorative buttons

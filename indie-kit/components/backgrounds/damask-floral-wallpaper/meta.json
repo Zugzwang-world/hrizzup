@@ -23,5 +23,6 @@
   "slots": ["kicker", "heading", "paragraph", "colourway names", "data-ik-colourway"],
   "js": true,
   "motion": "none",
-  "a11y": "The SVG wallpaper is aria-hidden and static; the colourway buttons are real buttons with aria-pressed and focus rings; card text is dark on cream."
+  "a11y": "The SVG wallpaper is aria-hidden and static; the colourway buttons are real buttons with aria-pressed and focus rings; card text is dark on cream.",
+  "seen_on": []
 }

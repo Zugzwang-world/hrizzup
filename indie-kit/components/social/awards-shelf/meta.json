@@ -24,5 +24,12 @@
   "slots": ["title", "intro", "award title", "giver", "year", "note", "shelf label"],
   "js": true,
   "motion": "css",
-  "a11y": "Awards are buttons with aria-pressed, art is hidden from screen readers, the plaque is a polite live region and reduced motion removes the lift."
+  "a11y": "Awards are buttons with aria-pressed, art is hidden from screen readers, the plaque is a polite live region and reduced motion removes the lift.",
+  "seen_on": [
+    {
+      "site": "lazer-bunny.neocities.org",
+      "url": "https://lazer-bunny.neocities.org/toybox",
+      "note": "Rows of award badges."
+    }
+  ]
 }

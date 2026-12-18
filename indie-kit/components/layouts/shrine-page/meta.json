@@ -20,9 +20,33 @@
     "--ik-flame": "candle flame colour",
     "--ik-flame-time": "flame flicker speed"
   },
-  "slots": ["fandom name", "intro text", "gallery captions", "fact list", "why I love it text", "link list", "footer"],
+  "slots": [
+    "fandom name",
+    "intro text",
+    "gallery captions",
+    "fact list",
+    "why I love it text",
+    "link list",
+    "footer"
+  ],
   "js": true,
   "motion": "css",
   "a11y": "The candle is a toggle button with aria-pressed; contrast is high; panels stack on narrow screens; reduced motion stills the flame.",
-  "seen_on": []
+  "seen_on": [
+    {
+      "site": "funnyorangecat.neocities.org",
+      "url": "https://funnyorangecat.neocities.org/",
+      "note": "List of shrines to fandoms and characters."
+    },
+    {
+      "site": "jeith.com",
+      "url": "https://jeith.com/shrines",
+      "note": "Shrine page with logo link, stamp strip of about eleven badges, nav and guestbook."
+    },
+    {
+      "site": "seafare.neocities.org",
+      "url": "https://seafare.neocities.org/",
+      "note": "Nine game and fandom shrines listed as a section of the nav, each its own subsite."
+    }
+  ]
 }

@@ -27,5 +27,11 @@
   "js": true,
   "motion": "none",
   "a11y": "Icons, window buttons, taskbar items and the Start menu are real buttons with visible focus; Enter opens an icon; Escape closes the menu; windows can be moved by pointer; there is no animation.",
-  "seen_on": []
+  "seen_on": [
+    {
+      "site": "win99.dev",
+      "url": "https://win99.dev/",
+      "note": "Whole site is a desktop between Windows 98, Me and 2000 with CE and webOS-style mobile shells."
+    }
+  ]
 }

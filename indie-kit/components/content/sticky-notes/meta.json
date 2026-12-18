@@ -19,7 +19,11 @@
     "--ik-mint": "green note colour",
     "--ik-note-size": "note width"
   },
-  "slots": ["board title", "note texts", "note positions (data-x, data-y in percent) and tilt (data-tilt in degrees)"],
+  "slots": [
+    "board title",
+    "note texts",
+    "note positions (data-x, data-y in percent) and tilt (data-tilt in degrees)"
+  ],
   "js": true,
   "motion": "css",
   "a11y": "Notes are real textareas; the grip button moves a note with the arrow keys (Shift for bigger steps); close is a labelled button; reduced motion removes the lift.",

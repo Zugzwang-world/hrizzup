@@ -7,6 +7,10 @@ Your "about me" as the Properties box of an imaginary object: a pixel-ish cat av
 ## Seen on
 Common indie-web pattern; no single source.
 
+Our survey of popular Neocities sites saw versions of it on:
+
+- [ginder.neocities.org](https://ginder.neocities.org/) - Profile panel framed as an .EXE window with menu label, bio and interests.
+
 ## Anatomy
 - `.ik-properties-tabs-dialog` - root and tokens
 - `__titlebar`, `__ctrl` - title bar

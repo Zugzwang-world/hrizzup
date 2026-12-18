@@ -18,7 +18,12 @@
     "--ik-body-font": "body font",
     "--ik-scroll-time": "highlight transition time"
   },
-  "slots": ["contents heading", "contents entries", "article title and sections", "data-ik-offset (px a section counts as reached)"],
+  "slots": [
+    "contents heading",
+    "contents entries",
+    "article title and sections",
+    "data-ik-offset (px a section counts as reached)"
+  ],
   "js": true,
   "motion": "css",
   "a11y": "A labelled nav of real links; the current section gets aria-current=location; the scroll area is focusable for keyboard scrolling; reduced motion turns smooth scrolling off.",

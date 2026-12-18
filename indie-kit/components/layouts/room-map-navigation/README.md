@@ -7,6 +7,13 @@ A pixel-style SVG bedroom with six clickable pieces of furniture (window, desk, 
 ## Seen on
 Common indie-web pattern; no single source.
 
+Our survey of popular Neocities sites saw versions of it on:
+
+- [bridget.party](https://bridget.party/roomfall) - Full-room illustration where drawer, piano, PC, boat, tablet, vent, door, clock, iPod and sticky note are links to site sections; hovering swaps in an…
+- [mism4tchedsocks.neocities.org](https://mism4tchedsocks.neocities.org/) - Furniture items as links: desk for portfolio, fridge for collections, sofa for shrines, wardrobe for blogs, mirror for about, window for visual.
+- [pseudepigraph.neocities.org](https://pseudepigraph.neocities.org/) - Building cross-section where library, gallery and about are icons placed on floors, with a cat between floors.
+- [arkmsworld.neocities.org](https://arkmsworld.neocities.org/front_porch.html) - Inline links in the descriptive paragraph act as exits.
+
 ## Anatomy
 - `.ik-room-map-navigation` - root and page shell
 - `__head` with `__title`, `__hint`

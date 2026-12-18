@@ -7,6 +7,11 @@ The personal-diary post in the style of old blogging sites: a date tile, a title
 ## Seen on
 Common indie-web pattern; no single source.
 
+Our survey of popular Neocities sites saw versions of it on:
+
+- [caehdus.neocities.org](https://caehdus.neocities.org/) - Stream-of-consciousness thoughts page linked from a framed heading with flanking stars.
+- [humanfinny.neocities.org](https://humanfinny.neocities.org/) - Blog posts headed by weekday and date followed by free text.
+
 ## Anatomy
 - `.ik-diary-entry` - root; `data-mood` sets the face and mood
 - `__head` - `__date` (`__day`, `__month`), `__titles` (`__title`, `__time`)

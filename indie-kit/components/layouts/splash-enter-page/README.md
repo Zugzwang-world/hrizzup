@@ -7,6 +7,15 @@ The "front door" of a personal site. Visitors see a chrome-gradient title, a haz
 ## Seen on
 Common indie-web pattern; no single source.
 
+Our survey of popular Neocities sites saw versions of it on:
+
+- [14-4ml.net](https://14-4ml.net/) - Entrance page with a title image, then a short bulleted list of notices (needs JavaScript, animated GIFs, profanity, very blue colours, no autoplay) under a…
+- [aliceinavocadoland.neocities.org](https://aliceinavocadoland.neocities.org/) - Entrance with content warnings (flashing images, autoplay music, regional notice) before the visitor chooses a way in.
+- [blamensir.neocities.org](https://blamensir.neocities.org/) - Guide page with viewing instructions, an audio warning and a single entry prompt phrased as approaching the monastery.
+- [blinkie-net.neocities.org](https://blinkie-net.neocities.org/) - Warning about bright colours, flashing, profanity, desktop-best; all-caps prompt to click a character gif to enter.
+- [bugkisser.neocities.org](https://bugkisser.neocities.org/) - Gate page where the way in is a GIF under an 'oops, you died!' line.
+- [fish2fish.neocities.org](https://fish2fish.neocities.org/) - Minimal gate: short line, greeting heading and one clickable fish image that is the only way in.
+
 ## Anatomy
 - `.ik-splash-enter-page` - root; gets `is-opening` while the doors move
 - `__splash` - the entrance; `__door--l` / `--r` are the sliding doors; `__content` holds `__tape`, `__hello`, `__title`, `__sub`, `__warn` (`__fine`), `__enter`, `__best`, `__counter`

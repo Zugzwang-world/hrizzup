@@ -21,5 +21,6 @@
   "slots": ["title", "sealed text", "secret message", "crest glyph", "hold time (data-ik-hold)"],
   "js": true,
   "motion": "js",
-  "a11y": "Hold works with pointer, touch, Space or Enter; progress is a labelled progressbar; the secret is announced via aria-live and focus moves to reset; reduced motion removes trembling."
+  "a11y": "Hold works with pointer, touch, Space or Enter; progress is a labelled progressbar; the secret is announced via aria-live and focus moves to reset; reduced motion removes trembling.",
+  "seen_on": []
 }

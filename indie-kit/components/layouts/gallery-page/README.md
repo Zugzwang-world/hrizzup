@@ -7,6 +7,11 @@ An art portfolio layout: spotlit wall, serif title, uppercase navigation, a resp
 ## Seen on
 Common indie-web pattern; no single source.
 
+Our survey of popular Neocities sites saw versions of it on:
+
+- [linwood.neocities.org](https://linwood.neocities.org/) - Latest art section teasing a 'view gallery' link.
+- [unicodeangel.neocities.org](https://unicodeangel.neocities.org/) - Fan art gallery link panel.
+
 ## Anatomy
 - `.ik-gallery-page` - root and page shell
 - `__head`, `__title`, `__nav`

@@ -21,8 +21,48 @@
     "--ik-chip-bg": "interest chip background",
     "--ik-shadow": "hard drop-shadow colour"
   },
-  "slots": ["avatar drawing", "name and pronouns", "tagline", "fact rows", "blurb", "interest chips", "links"],
+  "slots": [
+    "avatar drawing",
+    "name and pronouns",
+    "tagline",
+    "fact rows",
+    "blurb",
+    "interest chips",
+    "links"
+  ],
   "js": false,
   "motion": "none",
-  "a11y": "Plain semantic markup (article, figure, definition list, list); the avatar has a text description; link buttons show a clear focus outline."
+  "a11y": "Plain semantic markup (article, figure, definition list, list); the avatar has a text description; link buttons show a clear focus outline.",
+  "seen_on": [
+    {
+      "site": "emreed.net",
+      "url": "https://emreed.net/",
+      "note": "Portrait, short bio paragraph."
+    },
+    {
+      "site": "jadeeverstone.com",
+      "url": "https://jadeeverstone.com/",
+      "note": "Greeting from the artist introducing themselves as illustrator and comic maker."
+    },
+    {
+      "site": "koy.fish",
+      "url": "https://koy.fish/",
+      "note": "Short bio of the illustrator."
+    },
+    {
+      "site": "linwood.neocities.org",
+      "url": "https://linwood.neocities.org/",
+      "note": "Welcome heading with 'what's going on here?' subheading and intro paragraph."
+    },
+    {
+      "site": "meyyebs.neocities.org",
+      "url": "https://meyyebs.neocities.org/",
+      "note": "Short intro stating the mood goal and promising silly fonts and pixels later, ending with a two-word tagline separated by slashes."
+    },
+    {
+      "site": "plasticdino.net",
+      "url": "https://plasticdino.net/",
+      "note": "Profile with small icon-labelled fields (name, age, pronouns, favourite music) then a bio paragraph."
+    }
+  ]
 }

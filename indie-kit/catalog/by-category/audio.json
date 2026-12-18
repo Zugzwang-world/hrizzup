@@ -1,8 +1,81 @@
 {
   "category": "audio",
-  "generated": "2026-12-18T14:25:14.961Z",
+  "generated": "2026-12-18T15:02:18.537Z",
   "observed_patterns": 19,
   "patterns": [
+    {
+      "pattern": "now-playing-card",
+      "hint": "listening-to card with animated equaliser",
+      "count": 11,
+      "observations": [
+        {
+          "site": "14-4ml.net",
+          "where": "https://14-4ml.net/home.html",
+          "desc": "'latest release. . .' block with album cover, linked title and a 'listen on Bandcamp' link.",
+          "standout": false
+        },
+        {
+          "site": "bungles.net",
+          "where": "https://bungles.net/",
+          "desc": "Now playing widget that loads data.",
+          "standout": false
+        },
+        {
+          "site": "fairygore.neocities.org",
+          "where": "https://fairygore.neocities.org/",
+          "desc": "A box showing a favourite track, artist and year.",
+          "standout": false
+        },
+        {
+          "site": "foggybear42.site",
+          "where": "https://foggybear42.site/home",
+          "desc": "Small now-playing widget with cover thumbnail, linked track title and a pause icon; background MP3 linked at the top.",
+          "standout": false
+        },
+        {
+          "site": "ginder.neocities.org",
+          "where": "https://ginder.neocities.org/",
+          "desc": "Now Playing block with track, artist and mp3 link.",
+          "standout": false
+        },
+        {
+          "site": "kiwimeowo.neocities.org",
+          "where": "https://kiwimeowo.neocities.org/",
+          "desc": "Listening block with Last.fm placeholder.",
+          "standout": false
+        },
+        {
+          "site": "ne0nbandit.art",
+          "where": "https://ne0nbandit.art/",
+          "desc": "Now Playing line linking to the track source.",
+          "standout": false
+        },
+        {
+          "site": "petrapixel.neocities.org",
+          "where": "https://petrapixel.neocities.org/",
+          "desc": "Last.fm listening-to entry with animated equaliser GIF.",
+          "standout": false
+        },
+        {
+          "site": "skep.place",
+          "where": "https://skep.place/",
+          "desc": "Currently Listening: album art plus artist, album and label link; no player.",
+          "standout": false
+        },
+        {
+          "site": "tofokyo.com",
+          "where": "https://tofokyo.com/",
+          "desc": "Text listing of the current track.",
+          "standout": false
+        },
+        {
+          "site": "vulpecula.neocities.org",
+          "where": "https://vulpecula.neocities.org/",
+          "desc": "Live Spotify widget in footer.",
+          "standout": false
+        }
+      ]
+    },
     {
       "pattern": "player-mini-bar",
       "hint": "compact play/pause, title and progress",
@@ -71,67 +144,6 @@
       ]
     },
     {
-      "pattern": "now-playing-card",
-      "hint": "listening-to card with animated equaliser",
-      "count": 9,
-      "observations": [
-        {
-          "site": "14-4ml.net",
-          "where": "https://14-4ml.net/home.html",
-          "desc": "'latest release. . .' block with album cover, linked title and a 'listen on Bandcamp' link.",
-          "standout": false
-        },
-        {
-          "site": "fairygore.neocities.org",
-          "where": "https://fairygore.neocities.org/",
-          "desc": "A box showing a favourite track, artist and year.",
-          "standout": false
-        },
-        {
-          "site": "foggybear42.site",
-          "where": "https://foggybear42.site/home",
-          "desc": "Small now-playing widget with cover thumbnail, linked track title and a pause icon; background MP3 linked at the top.",
-          "standout": false
-        },
-        {
-          "site": "ginder.neocities.org",
-          "where": "https://ginder.neocities.org/",
-          "desc": "Now Playing block with track, artist and mp3 link.",
-          "standout": false
-        },
-        {
-          "site": "kiwimeowo.neocities.org",
-          "where": "https://kiwimeowo.neocities.org/",
-          "desc": "Listening block with Last.fm placeholder.",
-          "standout": false
-        },
-        {
-          "site": "ne0nbandit.art",
-          "where": "https://ne0nbandit.art/",
-          "desc": "Now Playing line linking to the track source.",
-          "standout": false
-        },
-        {
-          "site": "petrapixel.neocities.org",
-          "where": "https://petrapixel.neocities.org/",
-          "desc": "Last.fm listening-to entry with animated equaliser GIF.",
-          "standout": false
-        },
-        {
-          "site": "skep.place",
-          "where": "https://skep.place/",
-          "desc": "Currently Listening: album art plus artist, album and label link; no player.",
-          "standout": false
-        },
-        {
-          "site": "tofokyo.com",
-          "where": "https://tofokyo.com/",
-          "desc": "Text listing of the current track.",
-          "standout": false
-        }
-      ]
-    },
-    {
       "pattern": "bgm-toggle-corner",
       "hint": "corner speaker button for background music, never autoplays",
       "count": 8,
@@ -189,7 +201,7 @@
     {
       "pattern": "player-playlist",
       "hint": "player with selectable track list",
-      "count": 5,
+      "count": 6,
       "observations": [
         {
           "site": "pirahxcx.neocities.org",
@@ -219,6 +231,12 @@
           "site": "nomnomnami.com",
           "where": "https://nomnomnami.com/",
           "desc": "Soundtrack player with dated entries.",
+          "standout": false
+        },
+        {
+          "site": "philia995.neocities.org",
+          "where": "https://philia995.neocities.org/",
+          "desc": "Audio widget showing loading and 00:00, plus a text playlist of artist and track.",
           "standout": false
         }
       ]
@@ -288,6 +306,25 @@
           "site": "lainzine.org",
           "where": "https://lainzine.org/",
           "desc": "Mixtape image linking to outside track site and PDF thumbnail.",
+          "standout": false
+        }
+      ]
+    },
+    {
+      "pattern": "player-radio-tuner",
+      "hint": "dial tuner with stations",
+      "count": 2,
+      "observations": [
+        {
+          "site": "gamera.neocities.org",
+          "where": "https://gamera.neocities.org/",
+          "desc": "Header radio bar with OFFLINE/LIVE indicator and play button.",
+          "standout": true
+        },
+        {
+          "site": "kwsx.neocities.org",
+          "where": "https://kwsx.neocities.org/",
+          "desc": "Station branding with a screen thumbnail; player itself not visible.",
           "standout": false
         }
       ]
@@ -424,19 +461,6 @@
           "site": "combatbaby.neocities.org",
           "where": "https://combatbaby.neocities.org/",
           "desc": "iPod-styled playlist box with about twenty tracks, thumbnails and listen buttons that link to video.",
-          "standout": true
-        }
-      ]
-    },
-    {
-      "pattern": "player-radio-tuner",
-      "hint": "dial tuner with stations",
-      "count": 1,
-      "observations": [
-        {
-          "site": "gamera.neocities.org",
-          "where": "https://gamera.neocities.org/",
-          "desc": "Header radio bar with OFFLINE/LIVE indicator and play button.",
           "standout": true
         }
       ]

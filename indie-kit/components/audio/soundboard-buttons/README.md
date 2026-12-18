@@ -7,6 +7,12 @@ Twelve pads: hop, coin, zap, boom, ding, heal, oops, level up, wobble, bloop, sp
 ## Seen on
 Common indie-web pattern; no single source.
 
+Our survey of popular Neocities sites saw versions of it on:
+
+- [fauux.neocities.org](https://fauux.neocities.org/) - Footer links to raw sound files.
+- [horrorgifs.neocities.org](https://horrorgifs.neocities.org/) - Scary sounds wav offered as plain download link.
+- [tabf5.com](https://tabf5.com/museum) - Clicking a device image plays a sound sample.
+
 ## Anatomy
 - `.ik-soundboard-buttons` - root
 - `__head`, `__title`, `__sub` - the sign

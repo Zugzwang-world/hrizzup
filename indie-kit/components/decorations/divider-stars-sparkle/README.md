@@ -7,6 +7,14 @@ Dividers made of star-shaped masks with a slow shimmer sweeping through them. Ch
 ## Seen on
 Common indie-web pattern; no single source.
 
+Our survey of popular Neocities sites saw versions of it on:
+
+- [fuchi.neocities.org](https://fuchi.neocities.org/) - Animated sparkle GIF with a text emoticon line as divider.
+- [gamera.neocities.org](https://gamera.neocities.org/) - Star-glyph divider rows around nav.
+- [joroki.neocities.org](https://joroki.neocities.org/) - Three-star glyph divider lines.
+- [mimikitty49.neocities.org](https://mimikitty49.neocities.org/) - Horizontal star GIF divider.
+- [plasticdino.net](https://plasticdino.net/) - Two pastel star gif dividers separating sections.
+
 ## Anatomy
 - `.ik-divider-stars-sparkle` - the separator `div`; holds the tokens (default look: five-point stars)
 - `--sparkle`, `--constellation`, `--dust` - other mask tiles

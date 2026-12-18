@@ -7,6 +7,15 @@ The friends-and-neighbours page staple: a cluster of tiny banner buttons. Here t
 ## Seen on
 Common indie-web pattern; no single source.
 
+Our survey of popular Neocities sites saw versions of it on:
+
+- [artivadar.neocities.org](https://artivadar.neocities.org/) - Wall of about 130 88x31 buttons titled 'Sites that are way cooler than mine'.
+- [monsieurdoll.neocities.org](https://monsieurdoll.neocities.org/) - Wall of about 30 small buttons to neighbour sites.
+- [plasticdino.net](https://plasticdino.net/) - About twenty 88x31 buttons linking to friend sites and webring-style neighbours.
+- [scenemime.neocities.org](https://scenemime.neocities.org/) - Wall of about 60 indie site buttons titled Cool Indie Websites!.
+- [sweetheartmemory.neocities.org](https://sweetheartmemory.neocities.org/home) - Densest part of the page: a wrapping field of small badge buttons in varied sizes and styles.
+- [thenitpickycat.neocities.org](https://thenitpickycat.neocities.org/) - Grid of roughly a hundred 88x31 neighbour buttons in an 'Other Websites' box.
+
 ## Anatomy
 - `.ik-button-wall-88x31` - root board and token holder
 - `__title`, `__intro` - heading and note

@@ -7,6 +7,15 @@ A little electronics-panel counter. Each digit is seven SVG segments that glow r
 ## Seen on
 Common indie-web pattern; no single source.
 
+Our survey of popular Neocities sites saw versions of it on:
+
+- [bmh.neocities.org](https://bmh.neocities.org/) - Digits hit counter labelled since June 2020.
+- [cloverbell.neocities.org](https://cloverbell.neocities.org/) - FC2 visitor counter.
+- [cloverstar.neocities.org](https://cloverstar.neocities.org/) - Visitor counter under the intro.
+- [dimden.neocities.org](https://dimden.neocities.org/) - Hit counter image.
+- [displayman.neocities.org](https://displayman.neocities.org/) - Flag counter and animated counter images.
+- [ginder.neocities.org](https://ginder.neocities.org/) - Counter image in footer.
+
 ## Anatomy
 - `.ik-hit-counter-led` - root panel holding tokens and `data-ik-*` settings
 - `__label` - line above the display

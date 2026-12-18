@@ -22,5 +22,37 @@
   "slots": ["page text", "hint line", "reward card content", "glow distance (data-ik-radius)"],
   "js": true,
   "motion": "css",
-  "a11y": "The secret is a labelled link reachable by Tab, enlarged on focus; a hint line announces it exists; the reward is a modal dialog with focus handling and Escape; reduced motion stops flicker, sway and unfolding."
+  "a11y": "The secret is a labelled link reachable by Tab, enlarged on focus; a hint line announces it exists; the reward is a modal dialog with focus handling and Escape; reduced motion stops flicker, sway and unfolding.",
+  "seen_on": [
+    {
+      "site": "corru.works",
+      "url": "https://corru.works/",
+      "note": "Animated critta gif linking to CRITTAMODE page."
+    },
+    {
+      "site": "eggramen.neocities.org",
+      "url": "https://eggramen.neocities.org/",
+      "note": "Important special bonus page link that goes to robots.txt."
+    },
+    {
+      "site": "kopawz.neocities.org",
+      "url": "https://kopawz.neocities.org/",
+      "note": "Rotating Sans gif linking to a not-found page."
+    },
+    {
+      "site": "fauux.neocities.org",
+      "url": "https://fauux.neocities.org/",
+      "note": "Bracketed 'go visible' link leading to a hidden page."
+    },
+    {
+      "site": "ourpleguy.neocities.org",
+      "url": "https://ourpleguy.neocities.org/",
+      "note": "Clickable picture at the bottom links to a hidden lie page."
+    },
+    {
+      "site": "simpsonshomer.neocities.org",
+      "url": "https://simpsonshomer.neocities.org/",
+      "note": "Only interactive element is a small memorial image link."
+    }
+  ]
 }

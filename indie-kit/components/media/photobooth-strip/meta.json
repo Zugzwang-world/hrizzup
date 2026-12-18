@@ -21,5 +21,6 @@
   "slots": ["four frame pictures", "sign text", "date line", "countdown seconds (data-ik-countdown)"],
   "js": true,
   "motion": "js",
-  "a11y": "One real button, countdown announced as a status, pictures described; flash is rare and removed under reduced motion."
+  "a11y": "One real button, countdown announced as a status, pictures described; flash is rare and removed under reduced motion.",
+  "seen_on": []
 }

@@ -4,20 +4,8 @@
   "category": "windows",
   "pattern": "window-terminal",
   "summary": "Dark phosphor terminal window with an ASCII boot banner, a working prompt, history, tab completion and quick-command buttons.",
-  "tags": [
-    "terminal",
-    "shell",
-    "prompt",
-    "command line",
-    "window",
-    "about page",
-    "console"
-  ],
-  "aesthetics": [
-    "terminal",
-    "cyber",
-    "os-retro"
-  ],
+  "tags": ["terminal", "shell", "prompt", "command line", "window", "about page", "console"],
+  "aesthetics": ["terminal", "cyber", "os-retro"],
   "provenance": "common-pattern",
   "sources": [],
   "tokens": {

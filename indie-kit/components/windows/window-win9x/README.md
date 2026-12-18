@@ -7,6 +7,13 @@ The 90s desktop window, rebuilt in our own CSS: raised bevels drawn with stacked
 ## Seen on
 Common indie-web pattern; no single source.
 
+Our survey of popular Neocities sites saw versions of it on:
+
+- [lazer-bunny.neocities.org](https://lazer-bunny.neocities.org/) - Each panel has bubble icon, heading and dash, box, x glyph controls.
+- [unicodeangel.neocities.org](https://unicodeangel.neocities.org/) - Panels MOOD, BUTTON, UPDATES, GALLERY, STATS with X-button headers like closable windows.
+- [eggramen.neocities.org](https://eggramen.neocities.org/) - Heading with minimise, maximise, close glyphs.
+- [qtbeans.neocities.org](https://qtbeans.neocities.org/) - Webring widget presented as a classic OS dialog.
+
 ## Anatomy
 - `.ik-window-win9x` - root, holds the tokens and the width
 - `__frame` - the bevelled outer window (focus target, drives the active title colour)

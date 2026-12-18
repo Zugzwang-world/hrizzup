@@ -7,6 +7,10 @@ A grey bevelled window in the manner of 1990s desktop players: previous, play, p
 ## Seen on
 Common indie-web pattern; no single source.
 
+Our survey of popular Neocities sites saw versions of it on:
+
+- [fig-leaf.neocities.org](https://fig-leaf.neocities.org/) - Play/pause image button beside an embedded mp3.
+
 ## Anatomy
 - `.ik-midi-control-strip` - root window
 - `__titlebar`, `__wintitle`, `__wincontrols`, `__menu` - window chrome

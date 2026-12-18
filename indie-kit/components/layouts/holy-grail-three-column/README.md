@@ -7,6 +7,10 @@ The "holy grail" of 2000s layout puzzles, solved with CSS grid: fixed side colum
 ## Seen on
 Common indie-web pattern; no single source.
 
+Our survey of popular Neocities sites saw versions of it on:
+
+- [lupinus.neocities.org](https://lupinus.neocities.org/) - Centre content with left sidebar of resources and neighbour buttons and right sidebar of magazine and OC pages.
+
 ## Anatomy
 - `.ik-holy-grail-three-column` - root grid and token holder
 - `__header` with `__title`, `__sub`

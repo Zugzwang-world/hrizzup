@@ -22,8 +22,14 @@
     "--ik-font": "body font stack",
     "--ik-ui-font": "form font stack"
   },
-  "slots": ["RIDDLES list in script.js", "secret room text", "miss messages", "hint threshold (data-ik-hint-after)"],
+  "slots": [
+    "RIDDLES list in script.js",
+    "secret room text",
+    "miss messages",
+    "hint threshold (data-ik-hint-after)"
+  ],
   "js": true,
   "motion": "css",
-  "a11y": "Labelled input and real buttons; riddle and messages are live regions; the secret is hidden from assistive tech until opened; door swing and shake are off with reduced motion."
+  "a11y": "Labelled input and real buttons; riddle and messages are live regions; the secret is hidden from assistive tech until opened; door swing and shake are off with reduced motion.",
+  "seen_on": []
 }

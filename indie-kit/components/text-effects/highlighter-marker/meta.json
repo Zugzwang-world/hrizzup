@@ -20,7 +20,12 @@
     "--ik-blue": "blue ink",
     "--ik-draw": "stroke draw time"
   },
-  "slots": ["highlighted phrases", "starting pen per phrase (data-ik-pen)", "title and paragraphs", "stagger (data-ik-stagger)"],
+  "slots": [
+    "highlighted phrases",
+    "starting pen per phrase (data-ik-pen)",
+    "title and paragraphs",
+    "stagger (data-ik-stagger)"
+  ],
   "js": true,
   "motion": "css",
   "a11y": "Pens are buttons and phrases are focusable role=button spans (Enter or Space), both with aria-pressed; dark text on translucent ink; reduced motion draws strokes instantly.",

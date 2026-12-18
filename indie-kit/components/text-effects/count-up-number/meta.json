@@ -19,7 +19,13 @@
     "--ik-board": "panel colour",
     "--ik-accent": "stripe and button colour"
   },
-  "slots": ["numbers (data-ik-to)", "decimals (data-ik-decimals)", "prefix and suffix spans", "labels", "duration (data-ik-duration)"],
+  "slots": [
+    "numbers (data-ik-to)",
+    "decimals (data-ik-decimals)",
+    "prefix and suffix spans",
+    "labels",
+    "duration (data-ik-duration)"
+  ],
   "js": true,
   "motion": "js",
   "a11y": "The final numbers are in the HTML, so without script they still read correctly; the replay is a native button; with reduced motion the final numbers show immediately.",

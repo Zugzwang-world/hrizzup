@@ -25,5 +25,37 @@
   "slots": ["intro text", "neighbour name", "blurb", "badge text", "footer note"],
   "js": true,
   "motion": "css",
-  "a11y": "Sort buttons expose pressed state, tally is a live region, badges are hidden decoration, focus rings are visible and reduced motion removes the slide-in."
+  "a11y": "Sort buttons expose pressed state, tally is a live region, badges are hidden decoration, focus rings are visible and reduced motion removes the slide-in.",
+  "seen_on": [
+    {
+      "site": "badgraph1csghost.neocities.org",
+      "url": "https://badgraph1csghost.neocities.org/",
+      "note": "'Neocities Neighbours' as rows of site names separated by vertical bars in three rows."
+    },
+    {
+      "site": "caramelfevers.neocities.org",
+      "url": "https://caramelfevers.neocities.org/home",
+      "note": "A centred owl box that showcases a neighbour site, with a small close 'x' beneath."
+    },
+    {
+      "site": "lainzine.org",
+      "url": "https://lainzine.org/",
+      "note": "Four friend sites listed."
+    },
+    {
+      "site": "petrapixel.neocities.org",
+      "url": "https://petrapixel.neocities.org/",
+      "note": "Supporter and neighbour button grids with hover previews."
+    },
+    {
+      "site": "prophetesque.gay",
+      "url": "https://prophetesque.gay/",
+      "note": "Affiliates section headed 'Friends, and others; check 'em out!'."
+    },
+    {
+      "site": "sygnus.org",
+      "url": "https://sygnus.org/",
+      "note": "Sister Sites section with webcomic and prequel."
+    }
+  ]
 }

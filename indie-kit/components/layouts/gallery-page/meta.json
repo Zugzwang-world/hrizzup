@@ -24,5 +24,16 @@
   "js": true,
   "motion": "css",
   "a11y": "Frames are buttons; the lightbox is a modal dialog with arrow, Escape and Tab handling and focus return; artworks have text descriptions; reduced motion removes fades.",
-  "seen_on": []
+  "seen_on": [
+    {
+      "site": "linwood.neocities.org",
+      "url": "https://linwood.neocities.org/",
+      "note": "Latest art section teasing a 'view gallery' link."
+    },
+    {
+      "site": "unicodeangel.neocities.org",
+      "url": "https://unicodeangel.neocities.org/",
+      "note": "Fan art gallery link panel."
+    }
+  ]
 }

@@ -22,5 +22,16 @@
   "js": false,
   "motion": "css",
   "a11y": "Real figure, blockquote and figcaption elements; only the terminal cursor animates and it is switched off for reduced motion.",
-  "seen_on": []
+  "seen_on": [
+    {
+      "site": "twelvemen.neocities.org",
+      "url": "https://twelvemen.neocities.org/",
+      "note": "About ten short quotes from varied sources with attributions, some jokes."
+    },
+    {
+      "site": "eldritchdata.neocities.org",
+      "url": "https://eldritchdata.neocities.org/",
+      "note": "Quotations section under titled headings."
+    }
+  ]
 }

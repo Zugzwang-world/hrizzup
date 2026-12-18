@@ -20,7 +20,10 @@
     "--ik-size": "article text size",
     "--ik-leading": "article line height"
   },
-  "slots": ["article content", "starting settings (data-ik-size, data-ik-contrast, data-ik-spacing, data-ik-face)"],
+  "slots": [
+    "article content",
+    "starting settings (data-ik-size, data-ik-contrast, data-ik-spacing, data-ik-face)"
+  ],
   "js": true,
   "motion": "none",
   "a11y": "Real buttons with labels and aria-pressed, polite status line, a true high-contrast mode, text scales to 28px without breaking layout; no animation.",

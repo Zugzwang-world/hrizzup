@@ -18,9 +18,44 @@
     "--ik-font": "link font",
     "--ik-print-font": "small print font"
   },
-  "slots": ["footer links (mark current with aria-current=page)", "badges (name, caption, colour modifier)", "copyright line"],
+  "slots": [
+    "footer links (mark current with aria-current=page)",
+    "badges (name, caption, colour modifier)",
+    "copyright line"
+  ],
   "js": false,
   "motion": "none",
   "a11y": "A labelled nav of real links with a current-page marker that is not colour alone; badges are links with titles; no scripts or animation.",
-  "seen_on": []
+  "seen_on": [
+    {
+      "site": "bluef00t.neocities.org",
+      "url": "https://bluef00t.neocities.org/",
+      "note": "Footer with site birth date, credits link and a cryptic in-joke line."
+    },
+    {
+      "site": "caehdus.neocities.org",
+      "url": "https://caehdus.neocities.org/",
+      "note": "No nav bar; one plain row of text links at the bottom for about, resources, journal, media logs, links and projects."
+    },
+    {
+      "site": "marea.net.ar",
+      "url": "https://marea.net.ar/",
+      "note": "Credits link and obfuscated contact line."
+    },
+    {
+      "site": "mermaidgrey.neocities.org",
+      "url": "https://mermaidgrey.neocities.org/",
+      "note": "Footer with a two-name credit line."
+    },
+    {
+      "site": "ohmi.art",
+      "url": "https://ohmi.art/",
+      "note": "Slash-separated text nav: Home, Commissions, Characters, Gallery, Support."
+    },
+    {
+      "site": "pixelsafari.neocities.org",
+      "url": "https://pixelsafari.neocities.org/",
+      "note": "Bold footer repeating nav links separated by hyphens."
+    }
+  ]
 }

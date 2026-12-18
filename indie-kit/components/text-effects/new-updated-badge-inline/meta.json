@@ -24,5 +24,17 @@
   "slots": ["link texts", "which badge follows which link", "paragraph text"],
   "js": false,
   "motion": "css",
-  "a11y": "Badges are plain text next to the link so screen readers read \"Crew pictures NEW!\"; they bob by 2px every 1.6s and stop with reduced motion; text contrast is above 4.5:1."
+  "a11y": "Badges are plain text next to the link so screen readers read \"Crew pictures NEW!\"; they bob by 2px every 1.6s and stop with reduced motion; text contrast is above 4.5:1.",
+  "seen_on": [
+    {
+      "site": "keysklubhouse.com",
+      "url": "https://keysklubhouse.com/index2.html",
+      "note": "Animated NEW GIFs beside many entries."
+    },
+    {
+      "site": "webforests.neocities.org",
+      "url": "https://webforests.neocities.org/home",
+      "note": "Small NEW badge gif beside the shrines entry."
+    }
+  ]
 }

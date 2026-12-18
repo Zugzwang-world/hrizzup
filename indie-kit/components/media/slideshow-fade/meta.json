@@ -22,5 +22,6 @@
   "slots": ["slide pictures and captions", "window title", "interval (data-ik-interval)"],
   "js": true,
   "motion": "css",
-  "a11y": "Carousel roles, aria-hidden on inactive slides, real pause button, pauses on hover, focus and hidden tabs; starts paused under reduced motion."
+  "a11y": "Carousel roles, aria-hidden on inactive slides, real pause button, pauses on hover, focus and hidden tabs; starts paused under reduced motion.",
+  "seen_on": []
 }

@@ -17,7 +17,9 @@
     "--ik-scale": "peak scale for tada",
     "--ik-iterations": "1 for a one-shot, infinite to repeat"
   },
-  "slots": ["any element, plus one variant: --shake, --nod, --tada or --wobble; optional --ik-i stagger index"],
+  "slots": [
+    "any element, plus one variant: --shake, --nod, --tada or --wobble; optional --ik-i stagger index"
+  ],
   "js": true,
   "motion": "css",
   "a11y": "Plays once by default; the demo script only restarts it; the repeat loop is opt-in and stops from the same button; with reduced motion every variant becomes a short fade.",

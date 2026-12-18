@@ -101,6 +101,7 @@
           "social/doodlez-gallery-lightbox"
         ],
         "components": [
+          "social/fanclub-doodle-booth",
           "social/guest-doodle-wall"
         ]
       },
@@ -580,7 +581,7 @@
     "palette": [],
     "fonts": [],
     "layout": "One long scrolling page: header with theme symbol, nav repeated top and bottom, stacked headed sections.",
-    "template": null,
+    "template": "templates/sun-moon-button-wall-sprawl",
     "elements": [
       {
         "pattern": "theme-switcher",
@@ -673,7 +674,9 @@
       {
         "pattern": "geekcode-block",
         "desc": "Geek code self-description block as a section.",
-        "rebuilt_here": [],
+        "rebuilt_here": [
+          "content/geek-code-sheet"
+        ],
         "components": []
       },
       {
@@ -711,7 +714,7 @@
     "palette": [],
     "fonts": [],
     "layout": "Single column of small framed sections whose headings end with an x glyph; mobile warning on top.",
-    "template": null,
+    "template": "templates/pink-frog-window-heading-garden",
     "elements": [
       {
         "pattern": "dialog-error-popup",
@@ -759,13 +762,16 @@
         "rebuilt_here": [],
         "components": [
           "social/webring-explore-label-widget",
+          "social/webring-line-plus-arrow-row",
           "social/webring-badge-widget"
         ]
       },
       {
         "pattern": "save-point-snacks",
         "desc": "A 'Save Point' section with clickable drink and snack GIFs, game save-point style.",
-        "rebuilt_here": [],
+        "rebuilt_here": [
+          "interactions/save-point-snacks"
+        ],
         "components": []
       },
       {
@@ -1007,6 +1013,7 @@
           "content/now-status-note-archive"
         ],
         "components": [
+          "content/now-playing-two-shelves",
           "content/now-page-block"
         ]
       },
@@ -1108,7 +1115,7 @@
         "components": [
           "audio/bold-label-music-block",
           "audio/cooking-playlist-trio",
-          "audio/player-playlist"
+          "audio/loading-clock-text-playlist"
         ]
       },
       {
@@ -1244,7 +1251,7 @@
         "components": [
           "audio/bold-label-music-block",
           "audio/cooking-playlist-trio",
-          "audio/player-playlist"
+          "audio/loading-clock-text-playlist"
         ]
       },
       {
@@ -1462,7 +1469,7 @@
       "DaFont fonts (unnamed)"
     ],
     "layout": "Single column: title, main nav, shrines list, then FAQ, credits, buttons, status, updates, webrings, cliques.",
-    "template": null,
+    "template": "templates/orange-cat-fan-shrine-stack",
     "elements": [
       {
         "pattern": "guestbook-classic",
@@ -1545,7 +1552,9 @@
       {
         "pattern": "shrine-page",
         "desc": "List of shrines to fandoms and characters.",
-        "rebuilt_here": [],
+        "rebuilt_here": [
+          "layouts/shrine-list-index"
+        ],
         "components": [
           "layouts/shrine-subsite-nav",
           "layouts/stamp-strip-shrine",
@@ -1809,7 +1818,7 @@
       "Courier New"
     ],
     "layout": "Single column with green divider images; nav block near top then Fun Stuff, Welcome, Last.fm/Status, Updates, Websites.",
-    "template": null,
+    "template": "templates/cocoa-brown-blinkie-stamp-hub",
     "elements": [
       {
         "pattern": "blinkies-150x20-set",
@@ -2101,6 +2110,7 @@
         "rebuilt_here": [],
         "components": [
           "social/webring-explore-label-widget",
+          "social/webring-line-plus-arrow-row",
           "social/webring-badge-widget"
         ]
       },
@@ -2327,6 +2337,7 @@
           "content/interests-two-column-table"
         ],
         "components": [
+          "content/pipe-ruled-writing-index",
           "content/stats-table-retro"
         ]
       },
@@ -2457,6 +2468,7 @@
         "rebuilt_here": [],
         "components": [
           "media/gif-tile-flow",
+          "media/unlabelled-sprite-tile-strip",
           "media/animated-tile-wall"
         ]
       }
@@ -2624,6 +2636,7 @@
         "rebuilt_here": [],
         "components": [
           "social/webring-explore-label-widget",
+          "social/webring-line-plus-arrow-row",
           "social/webring-badge-widget"
         ]
       },
@@ -2664,6 +2677,7 @@
           "layouts/stamp-strip-shrine"
         ],
         "components": [
+          "layouts/shrine-list-index",
           "layouts/shrine-subsite-nav",
           "layouts/shrine-page"
         ]
@@ -2739,6 +2753,7 @@
         "desc": "Site button with tooltip warning against hotlinking.",
         "rebuilt_here": [],
         "components": [
+          "windows/desktop-icon-path-tooltip",
           "windows/tooltip-balloon"
         ]
       },
@@ -2779,9 +2794,9 @@
         "desc": "Stamp Hoard and Button Hoard pages.",
         "rebuilt_here": [],
         "components": [
+          "decorations/stamp-links-visit-note",
           "decorations/stamp-wall-99x56",
-          "decorations/stamps-pond-shelf",
-          "decorations/stamps-99x56-set"
+          "decorations/stamps-pond-shelf"
         ]
       }
     ]
@@ -3156,6 +3171,7 @@
         "rebuilt_here": [],
         "components": [
           "social/webring-explore-label-widget",
+          "social/webring-line-plus-arrow-row",
           "social/webring-badge-widget"
         ]
       },
@@ -3195,9 +3211,9 @@
         "desc": "Pride flag stamps and decorative image cluster.",
         "rebuilt_here": [],
         "components": [
+          "decorations/stamp-links-visit-note",
           "decorations/stamp-wall-99x56",
-          "decorations/stamps-pond-shelf",
-          "decorations/stamps-99x56-set"
+          "decorations/stamps-pond-shelf"
         ]
       }
     ]
@@ -3622,7 +3638,7 @@
     "palette": [],
     "fonts": [],
     "layout": "Single stacked column divided by horizontal rules: header, text nav, then themed sections each with image-thumbnail links.",
-    "template": null,
+    "template": "templates/plain-html-thumb-rows-robot-mascot",
     "elements": [
       {
         "pattern": "navbar-button-row",
@@ -3695,7 +3711,9 @@
       {
         "pattern": "eyebar-gif-header",
         "desc": "Two small animated eye decorations flank the title.",
-        "rebuilt_here": [],
+        "rebuilt_here": [
+          "decorations/watching-eyes-title-flank"
+        ],
         "components": []
       }
     ]
@@ -3812,12 +3830,14 @@
     "palette": [],
     "fonts": [],
     "layout": "One long stack: heading, banner rows, icon links, blinkies, calendar tables, bio list, cliques list, donation row.",
-    "template": null,
+    "template": "templates/orange-maximalist-collection-page",
     "elements": [
       {
         "pattern": "map-collection-game",
         "desc": "Map-based magnet, sticker and travel-bag collecting games each with a how-to-play note; sticker book variants (glossy, transparent, hologram).",
-        "rebuilt_here": [],
+        "rebuilt_here": [
+          "toys/map-sticker-collecting-book"
+        ],
         "components": []
       },
       {
@@ -4117,6 +4137,7 @@
         "rebuilt_here": [],
         "components": [
           "text-effects/ascii-block-footer-logo",
+          "text-effects/banner-with-sysinfo-panel",
           "text-effects/ascii-art-banner"
         ]
       },
@@ -4259,6 +4280,7 @@
         "rebuilt_here": [],
         "components": [
           "social/webring-explore-label-widget",
+          "social/webring-line-plus-arrow-row",
           "social/webring-badge-widget"
         ]
       },
@@ -4558,6 +4580,98 @@
     ]
   },
   {
+    "site": "lupinus.neocities.org",
+    "url": "https://lupinus.neocities.org",
+    "summary": "Political, goth-leaning three-column personal hub with image-button nav, charity buttons, ad space and manifesto. Dense with webrings.",
+    "aesthetics": [
+      "goth",
+      "activist",
+      "maximalist"
+    ],
+    "palette": [],
+    "fonts": [],
+    "layout": "Centre column with left and right sidebars, section dividers by a red line image.",
+    "template": "templates/crimson-goth-three-column-adspace",
+    "elements": [
+      {
+        "pattern": "holy-grail-three-column",
+        "desc": "Centre content with left sidebar of resources and neighbour buttons and right sidebar of magazine and OC pages.",
+        "rebuilt_here": [
+          "layouts/three-column-resource-sidebars"
+        ],
+        "components": [
+          "layouts/holy-grail-three-column"
+        ]
+      },
+      {
+        "pattern": "navbar-button-row",
+        "desc": "Image buttons for home, gallery, cast, blinkies, shrines, ecology, readz, blurg.",
+        "rebuilt_here": [],
+        "components": [
+          "navigation/asterisk-divider-link-row",
+          "navigation/eye-separated-link-row",
+          "navigation/mirrored-header-footer-links"
+        ]
+      },
+      {
+        "pattern": "link-back-button-code",
+        "desc": "Link-back button with raw snippet.",
+        "rebuilt_here": [],
+        "components": [
+          "social/button-copy-snippet-ask",
+          "social/include-my-badges-copy",
+          "social/link-me-two-sizes-code"
+        ]
+      },
+      {
+        "pattern": "adspace-strip",
+        "desc": "Parody ADSPACE strip of images for friends' sites.",
+        "rebuilt_here": [
+          "decorations/adspace-parody-strip"
+        ],
+        "components": []
+      },
+      {
+        "pattern": "changelog-update-log",
+        "desc": "Update log and to-do list.",
+        "rebuilt_here": [],
+        "components": [
+          "content/captains-log-updates",
+          "content/key-rabbit-latte-update-feed",
+          "content/update-label-stack"
+        ]
+      },
+      {
+        "pattern": "cliques-fanlistings",
+        "desc": "Fanlists and webrings grid.",
+        "rebuilt_here": [],
+        "components": [
+          "social/big-banner-clique-and-chatroom",
+          "social/cliques-struck-defunct",
+          "social/fanlisting-badge-grid"
+        ]
+      },
+      {
+        "pattern": "divider-pixel-set",
+        "desc": "Red line dividers between sections.",
+        "rebuilt_here": [],
+        "components": [
+          "decorations/hanging-flower-pixel-dividers",
+          "decorations/petal-snow-strip-dividers",
+          "decorations/seaside-pixel-dividers"
+        ]
+      },
+      {
+        "pattern": "before-you-follow-block",
+        "desc": "Site manifesto section titled why it's political.",
+        "rebuilt_here": [],
+        "components": [
+          "content/before-you-follow-block"
+        ]
+      }
+    ]
+  },
+  {
     "site": "monsieurdoll.neocities.org",
     "url": "https://monsieurdoll.neocities.org",
     "summary": "A long single-column fan and hobby homepage with a music bar, link wall and many embedded videos. Melancholic tone.",
@@ -4768,7 +4882,7 @@
     "palette": [],
     "fonts": [],
     "layout": "Banner, grouped nav block (sitely, personal, offsite), then stacked sections: welcome, linking, updates, photos, playlist, footer.",
-    "template": null,
+    "template": "templates/portal-grouped-nav-site-of-month",
     "elements": [
       {
         "pattern": "sidebar-link-boxes",
@@ -4783,7 +4897,9 @@
       {
         "pattern": "player-playlist",
         "desc": "Audio widget showing loading and 00:00, plus a text playlist of artist and track.",
-        "rebuilt_here": [],
+        "rebuilt_here": [
+          "audio/loading-clock-text-playlist"
+        ],
         "components": [
           "audio/bold-label-music-block",
           "audio/cooking-playlist-trio",
@@ -4839,7 +4955,9 @@
       {
         "pattern": "site-of-the-month",
         "desc": "Featured website-of-the-month callout with button.",
-        "rebuilt_here": [],
+        "rebuilt_here": [
+          "content/site-of-the-month-callout"
+        ],
         "components": []
       }
     ]
@@ -5152,7 +5270,7 @@
     "palette": [],
     "fonts": [],
     "layout": "Long single column of headed sections with some tables; separate mobile page.",
-    "template": null,
+    "template": "templates/bilingual-notebook-milestone-log-column",
     "elements": [
       {
         "pattern": "changelog-update-log",
@@ -5167,13 +5285,17 @@
       {
         "pattern": "daily-message-textfile",
         "desc": "A 'today's one word' message read from a text file the owner edits.",
-        "rebuilt_here": [],
+        "rebuilt_here": [
+          "content/word-of-the-day-textfile"
+        ],
         "components": []
       },
       {
         "pattern": "view-milestone-log",
         "desc": "Log of dates the view counter hit round numbers, plus a view-count ranking table.",
-        "rebuilt_here": [],
+        "rebuilt_here": [
+          "social/view-milestone-log-ranking"
+        ],
         "components": []
       },
       {
@@ -5249,6 +5371,7 @@
           "media/gif-tile-flow"
         ],
         "components": [
+          "media/unlabelled-sprite-tile-strip",
           "media/animated-tile-wall"
         ]
       },
@@ -5270,6 +5393,7 @@
         ],
         "components": [
           "audio/cooking-playlist-trio",
+          "audio/loading-clock-text-playlist",
           "audio/player-playlist"
         ]
       },
@@ -5478,6 +5602,88 @@
     ]
   },
   {
+    "site": "blackmagegaming.com",
+    "url": "https://blackmagegaming.com",
+    "summary": "Handcoded retro gaming personal site with icon-button nav, update log and an anti-AI badge. Single column with horizontal rules.",
+    "aesthetics": [
+      "retro",
+      "gaming",
+      "handcoded"
+    ],
+    "palette": [],
+    "fonts": [],
+    "layout": "Banner, row of nine icon buttons, title and tagline, badges, dated update log with rules, footer.",
+    "template": "templates/arcade-icon-row-update-log",
+    "elements": [
+      {
+        "pattern": "icon-button-nav",
+        "desc": "Nine icon buttons: checklist, about, guestbook, frogs, games, blog, updates, goodies, links.",
+        "rebuilt_here": [],
+        "components": [
+          "navigation/animated-icon-sidebar-list",
+          "navigation/eleven-button-88x31-nav",
+          "navigation/framed-picture-buttons"
+        ]
+      },
+      {
+        "pattern": "site-badges-made-with",
+        "desc": "Badges for handcoded, mobile unfriendly and made by a human not AI.",
+        "rebuilt_here": [],
+        "components": [
+          "social/cause-badge-rows",
+          "social/colophon-two-buttons",
+          "social/site-badges-lava-lamps"
+        ]
+      },
+      {
+        "pattern": "link-back-button-code",
+        "desc": "Link back button with copyable HTML snippet.",
+        "rebuilt_here": [],
+        "components": [
+          "social/button-copy-snippet-ask",
+          "social/include-my-badges-copy",
+          "social/link-me-two-sizes-code"
+        ]
+      },
+      {
+        "pattern": "changelog-update-log",
+        "desc": "Dated new-update section.",
+        "rebuilt_here": [],
+        "components": [
+          "content/captains-log-updates",
+          "content/key-rabbit-latte-update-feed",
+          "content/update-label-stack"
+        ]
+      },
+      {
+        "pattern": "screenshot-gallery-retro",
+        "desc": "GIF strip of classic arcade games in an Arcade section.",
+        "rebuilt_here": [],
+        "components": [
+          "media/screenshot-gallery-retro"
+        ]
+      },
+      {
+        "pattern": "tooltip-balloon",
+        "desc": "Desktop-style game icon in footer with tooltip showing a fake file path.",
+        "rebuilt_here": [
+          "windows/desktop-icon-path-tooltip"
+        ],
+        "components": [
+          "windows/tooltip-balloon"
+        ]
+      },
+      {
+        "pattern": "site-goals-list",
+        "desc": "'my goals for this site are' list.",
+        "rebuilt_here": [
+          "content/site-goals-checklist"
+        ],
+        "components": []
+      }
+    ]
+  },
+  {
     "site": "bluemoonfalls.com",
     "url": "https://bluemoonfalls.com",
     "summary": "Fan site for Pokemon generations 1 and 2 with practical tools, update log and guestbook. Informational and tool-oriented with themeable skins.",
@@ -5584,6 +5790,8 @@
           "layouts/room-hotspot-scene"
         ],
         "components": [
+          "layouts/room-furniture-link-map",
+          "layouts/tower-floors-cat-map",
           "layouts/room-map-navigation"
         ]
       },
@@ -5643,6 +5851,88 @@
         "rebuilt_here": [],
         "components": [
           "navigation/section-signposts"
+        ]
+      }
+    ]
+  },
+  {
+    "site": "bungles.net",
+    "url": "https://bungles.net",
+    "summary": "Dark-scheme labyrinth-themed hub with theme selector, grouped links, recent posts, now playing widget and looping background videos.",
+    "aesthetics": [
+      "dark",
+      "labyrinth",
+      "shrines"
+    ],
+    "palette": [],
+    "fonts": [],
+    "layout": "Single column: nav with theme selector, Audiovisual and Textual link groups, status, recent posts, buttons, comments, now playing.",
+    "template": "templates/dark-maze-theme-link-groups",
+    "elements": [
+      {
+        "pattern": "theme-switcher",
+        "desc": "Theme selector at the top of nav.",
+        "rebuilt_here": [],
+        "components": [
+          "widgets/emoji-theme-buttons-poll",
+          "widgets/footer-dropdown-skin-header",
+          "widgets/seven-skin-icon-switcher"
+        ]
+      },
+      {
+        "pattern": "splash-enter-page",
+        "desc": "'< click to proceed >' link with Enter here tooltip.",
+        "rebuilt_here": [],
+        "components": [
+          "layouts/caution-tape-gate",
+          "layouts/fog-door-entrance",
+          "layouts/splash-approach-gate"
+        ]
+      },
+      {
+        "pattern": "now-playing-card",
+        "desc": "Now playing widget that loads data.",
+        "rebuilt_here": [],
+        "components": [
+          "audio/latest-release-teaser",
+          "audio/listening-now-sleeve",
+          "audio/pause-icon-now-playing"
+        ]
+      },
+      {
+        "pattern": "blog-post-list",
+        "desc": "Recent list of eight dated posts.",
+        "rebuilt_here": [],
+        "components": [
+          "content/blog-dated-posts-search",
+          "content/blog-latest-post-card",
+          "content/edit-note-post-list"
+        ]
+      },
+      {
+        "pattern": "ideas-map-link",
+        "desc": "Textual links include an Ideas Map and a joke 'Forbidden Archives'.",
+        "rebuilt_here": [
+          "navigation/ideas-map-forbidden-links"
+        ],
+        "components": []
+      },
+      {
+        "pattern": "buttons-88x31-set",
+        "desc": "Three 88x31 buttons.",
+        "rebuilt_here": [],
+        "components": [
+          "decorations/button-cluster-88x31",
+          "decorations/fan-site-badge-trio",
+          "decorations/link-back-button-copybox"
+        ]
+      },
+      {
+        "pattern": "tv-static-noise",
+        "desc": "Looping webm background clips.",
+        "rebuilt_here": [],
+        "components": [
+          "backgrounds/tv-static-noise"
         ]
       }
     ]
@@ -6107,6 +6397,7 @@
         "rebuilt_here": [],
         "components": [
           "social/webring-explore-label-widget",
+          "social/webring-line-plus-arrow-row",
           "social/webring-badge-widget"
         ]
       },
@@ -6149,6 +6440,87 @@
           "navigation/arrow-pager-comic-counter",
           "navigation/older-posts-chevron-links",
           "navigation/side-arrow-section-pager"
+        ]
+      }
+    ]
+  },
+  {
+    "site": "isntreal.neocities.org",
+    "url": "https://isntreal.neocities.org",
+    "summary": "Anime-fan personal page with stamps, blinkies, quizzes, poll, changelog and webrings. Layout colours revised over time.",
+    "aesthetics": [
+      "anime",
+      "stamps",
+      "personal"
+    ],
+    "palette": [],
+    "fonts": [],
+    "layout": "Single column: intro, buttons, currently lists, stamp collection, log, webrings.",
+    "template": "templates/anime-stamp-quiz-poll-column",
+    "elements": [
+      {
+        "pattern": "currently-widget",
+        "desc": "Currently watching and currently working on lists.",
+        "rebuilt_here": [],
+        "components": [
+          "social/currently-clock-mood-lines",
+          "social/currently-credited-card",
+          "social/currently-games-finished-tally"
+        ]
+      },
+      {
+        "pattern": "stamps-99x56-set",
+        "desc": "Collection of anime character stamps.",
+        "rebuilt_here": [],
+        "components": [
+          "decorations/stamp-links-visit-note",
+          "decorations/stamp-wall-99x56",
+          "decorations/stamps-pond-shelf"
+        ]
+      },
+      {
+        "pattern": "quiz-personality",
+        "desc": "Which-character-are-you quizzes.",
+        "rebuilt_here": [],
+        "components": [
+          "widgets/quiz-personality"
+        ]
+      },
+      {
+        "pattern": "poll-vote-widget",
+        "desc": "Embedded poll.",
+        "rebuilt_here": [],
+        "components": [
+          "social/ballot-slip-os-poll",
+          "social/poll-vote-widget"
+        ]
+      },
+      {
+        "pattern": "parrot-protection-badge",
+        "desc": "'Protected by a PARROT' widget with a fact and link.",
+        "rebuilt_here": [
+          "social/parrot-protection-badge"
+        ],
+        "components": []
+      },
+      {
+        "pattern": "changelog-update-log",
+        "desc": "Dated log mentioning layout changes.",
+        "rebuilt_here": [],
+        "components": [
+          "content/captains-log-updates",
+          "content/key-rabbit-latte-update-feed",
+          "content/update-label-stack"
+        ]
+      },
+      {
+        "pattern": "cliques-fanlistings",
+        "desc": "Fanlisting and webring badges.",
+        "rebuilt_here": [],
+        "components": [
+          "social/big-banner-clique-and-chatroom",
+          "social/cliques-struck-defunct",
+          "social/fanlisting-badge-grid"
         ]
       }
     ]
@@ -6474,6 +6846,7 @@
         "rebuilt_here": [],
         "components": [
           "social/webring-explore-label-widget",
+          "social/webring-line-plus-arrow-row",
           "social/webring-badge-widget"
         ]
       },
@@ -6580,6 +6953,7 @@
           "layouts/shrine-subsite-nav"
         ],
         "components": [
+          "layouts/shrine-list-index",
           "layouts/stamp-strip-shrine",
           "layouts/shrine-page"
         ]
@@ -6860,6 +7234,7 @@
         "rebuilt_here": [],
         "components": [
           "content/interests-two-column-table",
+          "content/pipe-ruled-writing-index",
           "content/stats-table-retro"
         ]
       },
@@ -6917,7 +7292,7 @@
     "palette": [],
     "fonts": [],
     "layout": "Stacked sections on a paper.png texture: banner row, welcome, navigation, updates, links, shoutouts, button wall, footer.",
-    "template": null,
+    "template": "templates/paper-scrapbook-button-wall-shoutouts",
     "elements": [
       {
         "pattern": "button-wall-88x31",
@@ -6942,7 +7317,9 @@
       {
         "pattern": "shoutout-corner",
         "desc": "Small shoutout corner for friends with links.",
-        "rebuilt_here": [],
+        "rebuilt_here": [
+          "social/shoutout-corner-friends"
+        ],
         "components": []
       },
       {
@@ -7119,6 +7496,78 @@
           "social/guestbook-nav-outside-host",
           "social/guestbook-outbound-ferry-link",
           "social/guestbook-two-hosts-notice"
+        ]
+      }
+    ]
+  },
+  {
+    "site": "cco0orn.neocities.org",
+    "url": "https://cco0orn.neocities.org",
+    "summary": "Personal hideout with link stamps, bio, update log, floating flakes and a custom cursor effect. Credits the effect authors.",
+    "aesthetics": [
+      "personal",
+      "webcore"
+    ],
+    "palette": [],
+    "fonts": [],
+    "layout": "Single column: title, stamp links, link sections, bio, update log, credits.",
+    "template": "templates/frosty-hideout-stamps-flakes-column",
+    "elements": [
+      {
+        "pattern": "stamps-99x56-set",
+        "desc": "Stamps that double as links to the owner's other accounts, with a click-to-visit note.",
+        "rebuilt_here": [
+          "decorations/stamp-links-visit-note"
+        ],
+        "components": [
+          "decorations/stamp-wall-99x56",
+          "decorations/stamps-pond-shelf",
+          "decorations/stamps-99x56-set"
+        ]
+      },
+      {
+        "pattern": "falling-snow",
+        "desc": "Floating flakes effect layer, credited.",
+        "rebuilt_here": [],
+        "components": [
+          "decorations/falling-snow"
+        ]
+      },
+      {
+        "pattern": "cursor-custom-set",
+        "desc": "Custom cursor effect, credited.",
+        "rebuilt_here": [],
+        "components": [
+          "interactions/cursor-image-link-picker",
+          "interactions/cursor-custom-set"
+        ]
+      },
+      {
+        "pattern": "cursor-pet-follower",
+        "desc": "Tiny floating character image drifting on the page.",
+        "rebuilt_here": [],
+        "components": [
+          "interactions/cursor-pet-follower"
+        ]
+      },
+      {
+        "pattern": "changelog-update-log",
+        "desc": "Reverse-chronological dated log.",
+        "rebuilt_here": [],
+        "components": [
+          "content/captains-log-updates",
+          "content/key-rabbit-latte-update-feed",
+          "content/update-label-stack"
+        ]
+      },
+      {
+        "pattern": "credits-list",
+        "desc": "Credits for the floating image, flakes and cursor.",
+        "rebuilt_here": [],
+        "components": [
+          "content/credits-art-source-lines",
+          "content/footer-credits-disclaimer",
+          "content/credits-list"
         ]
       }
     ]
@@ -7352,12 +7801,14 @@
     "palette": [],
     "fonts": [],
     "layout": "One very long monospace-feeling text page: banner, system info, contact, profile fields, then categorised index tables and quotations.",
-    "template": null,
+    "template": "templates/ascii-neofetch-dated-tables-index",
     "elements": [
       {
         "pattern": "ascii-art-banner",
         "desc": "ASCII banner at the top beside a system-info panel.",
-        "rebuilt_here": [],
+        "rebuilt_here": [
+          "text-effects/banner-with-sysinfo-panel"
+        ],
         "components": [
           "text-effects/ascii-block-footer-logo",
           "text-effects/ascii-art-banner"
@@ -7366,7 +7817,9 @@
       {
         "pattern": "terminal-output-block",
         "desc": "Neofetch-style list of PC, desktop, window manager, theme, icons, terminal, browser and editor.",
-        "rebuilt_here": [],
+        "rebuilt_here": [
+          "content/fetch-card-spec-readout"
+        ],
         "components": [
           "content/terminal-control-lines-epoch",
           "content/terminal-output-block"
@@ -7375,7 +7828,9 @@
       {
         "pattern": "stats-table-retro",
         "desc": "Pipe-delimited tables listing titles with published and updated dates, grouped by topic headings.",
-        "rebuilt_here": [],
+        "rebuilt_here": [
+          "content/pipe-ruled-writing-index"
+        ],
         "components": [
           "content/interests-two-column-table",
           "content/stats-table-retro"
@@ -7531,6 +7986,7 @@
           "text-effects/ascii-block-footer-logo"
         ],
         "components": [
+          "text-effects/banner-with-sysinfo-panel",
           "text-effects/ascii-art-banner"
         ]
       },
@@ -7607,9 +8063,9 @@
         "desc": "Stamp and sticker image grid.",
         "rebuilt_here": [],
         "components": [
+          "decorations/stamp-links-visit-note",
           "decorations/stamp-wall-99x56",
-          "decorations/stamps-pond-shelf",
-          "decorations/stamps-99x56-set"
+          "decorations/stamps-pond-shelf"
         ]
       },
       {
@@ -8223,6 +8679,7 @@
         ],
         "components": [
           "audio/bold-label-music-block",
+          "audio/loading-clock-text-playlist",
           "audio/player-playlist"
         ]
       },
@@ -8347,6 +8804,7 @@
           "decorations/stamps-pond-shelf"
         ],
         "components": [
+          "decorations/stamp-links-visit-note",
           "decorations/stamp-wall-99x56",
           "decorations/stamps-99x56-set"
         ]
@@ -8576,9 +9034,9 @@
         "desc": "Four image stamp buttons.",
         "rebuilt_here": [],
         "components": [
+          "decorations/stamp-links-visit-note",
           "decorations/stamp-wall-99x56",
-          "decorations/stamps-pond-shelf",
-          "decorations/stamps-99x56-set"
+          "decorations/stamps-pond-shelf"
         ]
       },
       {
@@ -8622,12 +9080,14 @@
     "palette": [],
     "fonts": [],
     "layout": "Long single page: banner with notice, image strip, status note, games list, bio, gallery, logs list, footer.",
-    "template": null,
+    "template": "templates/maximalist-fandom-games-diary-log",
     "elements": [
       {
         "pattern": "now-page-block",
         "desc": "Games I'm playing, split into multiplayer and singleplayer subheadings.",
-        "rebuilt_here": [],
+        "rebuilt_here": [
+          "content/now-playing-two-shelves"
+        ],
         "components": [
           "content/now-status-note-archive",
           "content/now-page-block"
@@ -8646,7 +9106,9 @@
       {
         "pattern": "animated-tile-wall",
         "desc": "Strip and gallery of small character images and gifs, many unlabelled.",
-        "rebuilt_here": [],
+        "rebuilt_here": [
+          "media/unlabelled-sprite-tile-strip"
+        ],
         "components": [
           "media/gif-tile-flow",
           "media/animated-tile-wall"
@@ -8787,9 +9249,9 @@
         "desc": "Row of small character stamps and slimes.",
         "rebuilt_here": [],
         "components": [
+          "decorations/stamp-links-visit-note",
           "decorations/stamp-wall-99x56",
-          "decorations/stamps-pond-shelf",
-          "decorations/stamps-99x56-set"
+          "decorations/stamps-pond-shelf"
         ]
       },
       {
@@ -8983,7 +9445,7 @@
     "palette": [],
     "fonts": [],
     "layout": "Stacked: nav row, banner, intro, art links, guestbook, image grid, dated updates, footer line.",
-    "template": null,
+    "template": "templates/emoji-nav-wyrm-lost-and-found-column",
     "elements": [
       {
         "pattern": "navbar-button-row",
@@ -9008,7 +9470,9 @@
       {
         "pattern": "lost-and-found-grid",
         "desc": "Two rows of five thumbnails framed as a lost and found box.",
-        "rebuilt_here": [],
+        "rebuilt_here": [
+          "media/lost-and-found-box-grid"
+        ],
         "components": []
       },
       {
@@ -9164,6 +9628,71 @@
     ]
   },
   {
+    "site": "chicagosoftcore.net",
+    "url": "https://chicagosoftcore.net",
+    "summary": "Friendly hub with a logo, described link list and a big cool-sites button grid. Soft, playful sign-off.",
+    "aesthetics": [
+      "webcore",
+      "friendly"
+    ],
+    "palette": [],
+    "fonts": [],
+    "layout": "Single column: logo, welcome, described nav list, link-me, button grid, footer with dividers.",
+    "template": "templates/soft-clubhouse-described-links-button-grid",
+    "elements": [
+      {
+        "pattern": "link-directory-categorized",
+        "desc": "Ten nav links each with >> prefix and short description (blog, gallery, shrines, graveyard, etc.).",
+        "rebuilt_here": [],
+        "components": [
+          "content/link-sections-icon-bullets",
+          "content/lowercase-link-lists-tooltips",
+          "content/lowercase-twin-link-lists"
+        ]
+      },
+      {
+        "pattern": "button-wall-88x31",
+        "desc": "Grid of about 60 buttons headed COOL SITES.",
+        "rebuilt_here": [],
+        "components": [
+          "social/button-wall-hundred-box",
+          "social/button-wall-neighbour-cabinet",
+          "social/button-wall-swap-meet"
+        ]
+      },
+      {
+        "pattern": "link-back-button-code",
+        "desc": "LINK ME prompt with the site's button and mirror button.",
+        "rebuilt_here": [],
+        "components": [
+          "social/button-copy-snippet-ask",
+          "social/include-my-badges-copy",
+          "social/link-me-two-sizes-code"
+        ]
+      },
+      {
+        "pattern": "guestbook-classic",
+        "desc": "Link to external guestbook service.",
+        "rebuilt_here": [],
+        "components": [
+          "social/guestbook-nav-outside-host",
+          "social/guestbook-outbound-ferry-link",
+          "social/guestbook-two-hosts-notice"
+        ]
+      },
+      {
+        "pattern": "divider-pixel-set",
+        "desc": "Two dotted divider images and a small mascot in footer.",
+        "rebuilt_here": [],
+        "components": [
+          "decorations/hanging-flower-pixel-dividers",
+          "decorations/petal-snow-strip-dividers",
+          "decorations/seaside-pixel-dividers"
+        ]
+      }
+    ]
+  },
+  {
     "site": "corruptedunicorn.neocities.org",
     "url": "https://corruptedunicorn.neocities.org",
     "summary": "Old-web style splash with a pet cat following the cursor, GIF button row with joke hover texts and an imood mood badge.",
@@ -9174,7 +9703,7 @@
     "palette": [],
     "fonts": [],
     "layout": "Single column: Neko heading, intro lines, GIF dividers, button row, mood widget, sign-off.",
-    "template": null,
+    "template": "templates/cursor-cat-splash-joke-buttons",
     "elements": [
       {
         "pattern": "cursor-pet-follower",
@@ -9502,7 +10031,7 @@
     "palette": [],
     "fonts": [],
     "layout": "Centred column: logo, text nav, spaced welcome divider, sections divided by GIFs, moon footer.",
-    "template": null,
+    "template": "templates/moonlit-gif-divider-centered-column",
     "elements": [
       {
         "pattern": "navbar-button-row",
@@ -9545,7 +10074,9 @@
       {
         "pattern": "moon-table-footer",
         "desc": "About the moon banner table in the footer with a row of tiny GIFs.",
-        "rebuilt_here": [],
+        "rebuilt_here": [
+          "widgets/moon-table-footer"
+        ],
         "components": []
       }
     ]
@@ -9626,7 +10157,7 @@
     "palette": [],
     "fonts": [],
     "layout": "Block-based page: welcome, stream, about, status, chat, lists.",
-    "template": null,
+    "template": "templates/streamer-status-chat-wip-blocks",
     "elements": [
       {
         "pattern": "currently-widget",
@@ -9651,7 +10182,9 @@
       {
         "pattern": "working-on-and-unfinished-pages",
         "desc": "Honest lists of what is being worked on and unfinished pages.",
-        "rebuilt_here": [],
+        "rebuilt_here": [
+          "content/wip-and-unfinished-ledger"
+        ],
         "components": []
       },
       {
@@ -9812,7 +10345,7 @@
     "palette": [],
     "fonts": [],
     "layout": "Single column: header image and title, vertical nav list, rule, footer.",
-    "template": null,
+    "template": "templates/symbol-menu-plain-learning-hub",
     "elements": [
       {
         "pattern": "decorated-unicode-headings",
@@ -9840,6 +10373,7 @@
         "rebuilt_here": [],
         "components": [
           "social/webring-explore-label-widget",
+          "social/webring-line-plus-arrow-row",
           "social/webring-badge-widget"
         ]
       },
@@ -9856,7 +10390,9 @@
       {
         "pattern": "struck-through-nav-label",
         "desc": "A menu label 'Daily' is struck through to read 'Blog', showing the site's rename history.",
-        "rebuilt_here": [],
+        "rebuilt_here": [
+          "text-effects/struck-nav-rename"
+        ],
         "components": []
       }
     ]
@@ -9900,6 +10436,7 @@
         "desc": "'current status:' label slot.",
         "rebuilt_here": [],
         "components": [
+          "content/now-playing-two-shelves",
           "content/now-status-note-archive",
           "content/now-page-block"
         ]
@@ -10038,6 +10575,7 @@
           "content/terminal-control-lines-epoch"
         ],
         "components": [
+          "content/fetch-card-spec-readout",
           "content/terminal-output-block"
         ]
       },
@@ -10097,7 +10635,7 @@
         "components": [
           "audio/bold-label-music-block",
           "audio/cooking-playlist-trio",
-          "audio/player-playlist"
+          "audio/loading-clock-text-playlist"
         ]
       },
       {
@@ -10133,7 +10671,7 @@
     "palette": [],
     "fonts": [],
     "layout": "Single column: header image, image-plus-label nav, counter, train GIFs, button column.",
-    "template": null,
+    "template": "templates/railway-portal-button-nav-column",
     "elements": [
       {
         "pattern": "icon-button-nav",
@@ -10156,7 +10694,9 @@
       {
         "pattern": "train-gif-dividers",
         "desc": "Repeated animated freight-train GIFs used as dividers.",
-        "rebuilt_here": [],
+        "rebuilt_here": [
+          "decorations/freight-train-dividers"
+        ],
         "components": []
       },
       {
@@ -10255,7 +10795,7 @@
     "palette": [],
     "fonts": [],
     "layout": "Single column splash: images, notice, warning, two buttons, cliques badges, webring widgets.",
-    "template": null,
+    "template": "templates/teal-splash-clique-wall-webring-dialog",
     "elements": [
       {
         "pattern": "splash-enter-page",
@@ -10320,7 +10860,7 @@
     "palette": [],
     "fonts": [],
     "layout": "Single column: text link list, announcement, dated notice, button grid.",
-    "template": null,
+    "template": "templates/artist-commission-adoptables-text-nav",
     "elements": [
       {
         "pattern": "navbar-button-row",
@@ -10383,12 +10923,14 @@
     "palette": [],
     "fonts": [],
     "layout": "Single column: animated header, welcome, a 'choose the zone' grid of image links, then rows of blinkies, buttons and stamps.",
-    "template": null,
+    "template": "templates/ocean-depth-zone-grid-blinkie-home",
     "elements": [
       {
         "pattern": "ocean-depth-zone-nav",
         "desc": "Navigation framed as descending ocean zones (sunlight, twilight, midnight, abyss, trenches), each an image link in a grid under a 'choose the zone' prompt.",
-        "rebuilt_here": [],
+        "rebuilt_here": [
+          "navigation/ocean-zone-depth-grid"
+        ],
         "components": []
       },
       {
@@ -10426,9 +10968,9 @@
         "desc": "Row of about five small stamps hosted across sites.",
         "rebuilt_here": [],
         "components": [
+          "decorations/stamp-links-visit-note",
           "decorations/stamp-wall-99x56",
-          "decorations/stamps-pond-shelf",
-          "decorations/stamps-99x56-set"
+          "decorations/stamps-pond-shelf"
         ]
       }
     ]
@@ -10493,6 +11035,69 @@
         "components": [
           "navigation/prev-next-post-links"
         ]
+      }
+    ]
+  },
+  {
+    "site": "solflo.neocities.org",
+    "url": "https://solflo.neocities.org",
+    "summary": "Plain, no-JavaScript 'memento box' homepage with Gemini links and smolweb leanings. Light and dark follow browser preference.",
+    "aesthetics": [
+      "smolweb",
+      "minimal",
+      "text"
+    ],
+    "palette": [],
+    "fonts": [],
+    "layout": "Single column: top line, image, webmaster blurb, link lists.",
+    "template": "templates/smolweb-memento-box-light-dark",
+    "elements": [
+      {
+        "pattern": "now-page-block",
+        "desc": "Links to a now page and a haunts page.",
+        "rebuilt_here": [],
+        "components": [
+          "content/now-playing-two-shelves",
+          "content/now-status-note-archive",
+          "content/now-page-block"
+        ]
+      },
+      {
+        "pattern": "theme-switcher",
+        "desc": "Light and dark themes follow the browser preference.",
+        "rebuilt_here": [],
+        "components": [
+          "widgets/emoji-theme-buttons-poll",
+          "widgets/footer-dropdown-skin-header",
+          "widgets/seven-skin-icon-switcher"
+        ]
+      },
+      {
+        "pattern": "site-directory-details",
+        "desc": "Collapsible sections using details tags (mentioned).",
+        "rebuilt_here": [],
+        "components": [
+          "navigation/clubhouse-two-panel-menu",
+          "navigation/site-directory-details"
+        ]
+      },
+      {
+        "pattern": "follow-feed-buttons",
+        "desc": "RSS feed and status.cafe profile links.",
+        "rebuilt_here": [],
+        "components": [
+          "social/follow-icon-footer-strip",
+          "social/follow-rss-view-source",
+          "social/follow-feed-buttons"
+        ]
+      },
+      {
+        "pattern": "gemini-protocol-links",
+        "desc": "Links to Gemini-protocol pages labelled for Gemini clients with a proxy portal alternative.",
+        "rebuilt_here": [
+          "navigation/gemini-capsule-links-portal"
+        ],
+        "components": []
       }
     ]
   },
@@ -10587,6 +11192,7 @@
           "decorations/stamp-wall-99x56"
         ],
         "components": [
+          "decorations/stamp-links-visit-note",
           "decorations/stamps-pond-shelf",
           "decorations/stamps-99x56-set"
         ]
@@ -10709,8 +11315,9 @@
         "desc": "Inline links in the descriptive paragraph act as exits.",
         "rebuilt_here": [],
         "components": [
+          "layouts/room-furniture-link-map",
           "layouts/room-hotspot-scene",
-          "layouts/room-map-navigation"
+          "layouts/tower-floors-cat-map"
         ]
       },
       {
@@ -10923,7 +11530,9 @@
       {
         "pattern": "html-tag-showcase",
         "desc": "Page displays bold, italic, sub, sup, ins, del and mark text, lists and a table as a learning diary.",
-        "rebuilt_here": [],
+        "rebuilt_here": [
+          "content/html-tag-study-diary"
+        ],
         "components": []
       },
       {
@@ -11342,6 +11951,57 @@
     ]
   },
   {
+    "site": "koy.fish",
+    "url": "https://koy.fish",
+    "summary": "Illustrator portfolio page with banners, illustrations, commission status and project blurbs. Only text readable.",
+    "aesthetics": [
+      "portfolio"
+    ],
+    "palette": [],
+    "fonts": [],
+    "layout": "Bio, project entries, then gallery sections.",
+    "template": null,
+    "elements": [
+      {
+        "pattern": "about-me-card",
+        "desc": "Short bio of the illustrator.",
+        "rebuilt_here": [],
+        "components": [
+          "content/about-me-lowercase-greeting",
+          "content/first-site-welcome",
+          "content/profile-card-icon-fields"
+        ]
+      },
+      {
+        "pattern": "art-gallery-wall",
+        "desc": "Sections for stylized banners and rendered illustrations.",
+        "rebuilt_here": [],
+        "components": [
+          "media/twenty-one-thumb-art-index",
+          "media/art-gallery-wall"
+        ]
+      },
+      {
+        "pattern": "commission-status",
+        "desc": "Line stating if commissions are currently open.",
+        "rebuilt_here": [
+          "content/commission-status-line"
+        ],
+        "components": []
+      },
+      {
+        "pattern": "credits-list",
+        "desc": "Project entries and art credit line.",
+        "rebuilt_here": [],
+        "components": [
+          "content/credits-art-source-lines",
+          "content/footer-credits-disclaimer",
+          "content/credits-list"
+        ]
+      }
+    ]
+  },
+  {
     "site": "marea.net.ar",
     "url": "https://marea.net.ar",
     "summary": "Minimal warm-beige homepage with a banner and six icon-only links to sub-worlds (cafe, planetarium, beach). Quiet and affectionate.",
@@ -11500,9 +12160,64 @@
         "desc": "Row of about ten small mixed-format stamps, unlinked.",
         "rebuilt_here": [],
         "components": [
+          "decorations/stamp-links-visit-note",
           "decorations/stamp-wall-99x56",
-          "decorations/stamps-pond-shelf",
-          "decorations/stamps-99x56-set"
+          "decorations/stamps-pond-shelf"
+        ]
+      }
+    ]
+  },
+  {
+    "site": "mism4tchedsocks.neocities.org",
+    "url": "https://mism4tchedsocks.neocities.org",
+    "summary": "Room-style home where sections are furniture: desk, fridge, sofa, wardrobe, mirror, window. Desktop-first with a map link.",
+    "aesthetics": [
+      "room",
+      "cozy",
+      "illustrated"
+    ],
+    "palette": [],
+    "fonts": [],
+    "layout": "Map link, then image buttons arranged like furniture, passage image, footer.",
+    "template": null,
+    "elements": [
+      {
+        "pattern": "room-map-navigation",
+        "desc": "Furniture items as links: desk for portfolio, fridge for collections, sofa for shrines, wardrobe for blogs, mirror for about, window for visual.",
+        "rebuilt_here": [
+          "layouts/room-furniture-link-map"
+        ],
+        "components": [
+          "layouts/room-hotspot-scene",
+          "layouts/tower-floors-cat-map",
+          "layouts/room-map-navigation"
+        ]
+      },
+      {
+        "pattern": "vertical-text-columns",
+        "desc": "Window label stacked letter by letter vertically.",
+        "rebuilt_here": [],
+        "components": [
+          "text-effects/vertical-text-columns"
+        ]
+      },
+      {
+        "pattern": "last-updated-stamp",
+        "desc": "Footer with since-year and last updated field loaded dynamically.",
+        "rebuilt_here": [],
+        "components": [
+          "social/footer-dated-line-divider",
+          "social/last-updated-stamp"
+        ]
+      },
+      {
+        "pattern": "sitemap-page",
+        "desc": "Map link at top and bottom.",
+        "rebuilt_here": [],
+        "components": [
+          "layouts/craft-room-footer-text-nav",
+          "layouts/freebies-resources-text-lists",
+          "layouts/new-badge-sitemap"
         ]
       }
     ]
@@ -11696,7 +12411,9 @@
       {
         "pattern": "rpg-dialogue-box",
         "desc": "Short dialogue lines each preceded by a dash divider, read as a conversation with the library.",
-        "rebuilt_here": [],
+        "rebuilt_here": [
+          "windows/dash-divided-dialogue-lines"
+        ],
         "components": [
           "windows/rpg-dialogue-box"
         ]
@@ -11714,7 +12431,9 @@
       {
         "pattern": "consent-gate-yes-button",
         "desc": "Single YES button as the only navigation, framing entry as consent.",
-        "rebuilt_here": [],
+        "rebuilt_here": [
+          "interactions/consent-gate-yes-button"
+        ],
         "components": []
       }
     ]
@@ -11827,6 +12546,58 @@
     ]
   },
   {
+    "site": "tophatcats.neocities.org",
+    "url": "https://tophatcats.neocities.org",
+    "summary": "Lolita and visual-kei fashion personal site with wardrobe and coord pages, updates and blog excerpt. Only text was readable.",
+    "aesthetics": [
+      "lolita",
+      "visual-kei",
+      "personal"
+    ],
+    "palette": [],
+    "fonts": [],
+    "layout": "Welcome image then updates and latest blog entry sections; desktop-preferred.",
+    "template": null,
+    "elements": [
+      {
+        "pattern": "changelog-update-log",
+        "desc": "Updates section on home page.",
+        "rebuilt_here": [],
+        "components": [
+          "content/captains-log-updates",
+          "content/key-rabbit-latte-update-feed",
+          "content/update-label-stack"
+        ]
+      },
+      {
+        "pattern": "blog-post-list",
+        "desc": "Latest blog entry teaser.",
+        "rebuilt_here": [],
+        "components": [
+          "content/blog-dated-posts-search",
+          "content/blog-latest-post-card",
+          "content/edit-note-post-list"
+        ]
+      },
+      {
+        "pattern": "wardrobe-coord-catalogue",
+        "desc": "Pages for fashion wardrobe and outfit coordination collections by style.",
+        "rebuilt_here": [
+          "content/outfit-coord-wardrobe"
+        ],
+        "components": []
+      },
+      {
+        "pattern": "sprite-animation-viewer",
+        "desc": "Visual-kei gifs and pixel icons (mentioned).",
+        "rebuilt_here": [],
+        "components": [
+          "media/sprite-animation-viewer"
+        ]
+      }
+    ]
+  },
+  {
     "site": "wayrift.com",
     "url": "https://wayrift.com",
     "summary": "Long-running webcomic home (text only captured): newest comic callout, blurb, dated blog and network links.",
@@ -11930,6 +12701,60 @@
           "navigation/dagger-footer-strip",
           "navigation/plain-footer-link-row",
           "navigation/slash-divided-footer-nav"
+        ]
+      }
+    ]
+  },
+  {
+    "site": "wrender.neocities.org",
+    "url": "https://wrender.neocities.org",
+    "summary": "Splash page with animated header, warning, ENTER and 'No thanks' choices and a TV-static GIF at the bottom.",
+    "aesthetics": [
+      "webcore",
+      "bright",
+      "splash"
+    ],
+    "palette": [],
+    "fonts": [],
+    "layout": "Single column splash.",
+    "template": null,
+    "elements": [
+      {
+        "pattern": "splash-enter-page",
+        "desc": "ENTER link to home and 'No thanks' leading off site.",
+        "rebuilt_here": [],
+        "components": [
+          "layouts/caution-tape-gate",
+          "layouts/fog-door-entrance",
+          "layouts/splash-approach-gate"
+        ]
+      },
+      {
+        "pattern": "notice-warning-boxes",
+        "desc": "Warning for gifs, bright colours, swearing and mobile.",
+        "rebuilt_here": [],
+        "components": [
+          "content/be-warned-checklist",
+          "content/construction-sign-marker-note",
+          "content/double-bang-content-warning"
+        ]
+      },
+      {
+        "pattern": "tv-static-noise",
+        "desc": "Static GIF at page bottom.",
+        "rebuilt_here": [],
+        "components": [
+          "backgrounds/tv-static-noise"
+        ]
+      },
+      {
+        "pattern": "badge-best-viewed",
+        "desc": "Credit line stating editor and tested browsers and 1920x1080.",
+        "rebuilt_here": [],
+        "components": [
+          "decorations/best-viewed-badge-stack",
+          "decorations/ingredients-label-notice",
+          "decorations/old-browser-banners"
         ]
       }
     ]
@@ -12072,6 +12897,52 @@
         "rebuilt_here": [],
         "components": [
           "social/adoptables-grid"
+        ]
+      }
+    ]
+  },
+  {
+    "site": "bugkisser.neocities.org",
+    "url": "https://bugkisser.neocities.org",
+    "summary": "Content-warning gate page with a game-over joke line and one GIF link into the site. Minimal and desktop-only.",
+    "aesthetics": [
+      "gate",
+      "bright",
+      "game-over"
+    ],
+    "palette": [],
+    "fonts": [],
+    "layout": "Single column: title, joke line with GIF link, warning, build notice, two GIFs.",
+    "template": null,
+    "elements": [
+      {
+        "pattern": "splash-enter-page",
+        "desc": "Gate page where the way in is a GIF under an 'oops, you died!' line.",
+        "rebuilt_here": [],
+        "components": [
+          "layouts/caution-tape-gate",
+          "layouts/fog-door-entrance",
+          "layouts/splash-approach-gate"
+        ]
+      },
+      {
+        "pattern": "notice-warning-boxes",
+        "desc": "Bold content warning naming which pages to avoid, plus build notice (1920x1080, Chrome, autoplay).",
+        "rebuilt_here": [],
+        "components": [
+          "content/be-warned-checklist",
+          "content/construction-sign-marker-note",
+          "content/double-bang-content-warning"
+        ]
+      },
+      {
+        "pattern": "badge-best-viewed",
+        "desc": "Mobile-unfriendly and resolution notice.",
+        "rebuilt_here": [],
+        "components": [
+          "decorations/best-viewed-badge-stack",
+          "decorations/ingredients-label-notice",
+          "decorations/old-browser-banners"
         ]
       }
     ]
@@ -12243,6 +13114,7 @@
         "desc": "Long bulleted topic list as an index.",
         "rebuilt_here": [],
         "components": [
+          "content/now-playing-two-shelves",
           "content/now-status-note-archive",
           "content/now-page-block"
         ]
@@ -12468,7 +13340,9 @@
       {
         "pattern": "manual-joke-counter",
         "desc": "Counter reading 'There is currently 0 jokes', stated as hand-updated.",
-        "rebuilt_here": [],
+        "rebuilt_here": [
+          "widgets/hand-updated-joke-counter"
+        ],
         "components": []
       }
     ]
@@ -12567,6 +13441,54 @@
     ]
   },
   {
+    "site": "pseudepigraph.neocities.org",
+    "url": "https://pseudepigraph.neocities.org",
+    "summary": "A 'cabinet of curiosities' home drawn as an illustrated building with sky and floors, where icons on the scene are the navigation.",
+    "aesthetics": [
+      "illustrated",
+      "building",
+      "curiosity-cabinet"
+    ],
+    "palette": [],
+    "fonts": [],
+    "layout": "Stacked illustration strips (sky, first floor, second floor) with icon links placed on them.",
+    "template": null,
+    "elements": [
+      {
+        "pattern": "room-map-navigation",
+        "desc": "Building cross-section where library, gallery and about are icons placed on floors, with a cat between floors.",
+        "rebuilt_here": [
+          "layouts/tower-floors-cat-map"
+        ],
+        "components": [
+          "layouts/room-furniture-link-map",
+          "layouts/room-hotspot-scene",
+          "layouts/room-map-navigation"
+        ]
+      },
+      {
+        "pattern": "under-construction-banner",
+        "desc": "Under construction banner image.",
+        "rebuilt_here": [],
+        "components": [
+          "decorations/construction-sign-wip",
+          "decorations/hazard-tape-lines",
+          "decorations/under-construction-banner"
+        ]
+      },
+      {
+        "pattern": "icon-button-nav",
+        "desc": "Logo links to a navigation page, plus three icon links.",
+        "rebuilt_here": [],
+        "components": [
+          "navigation/animated-icon-sidebar-list",
+          "navigation/eleven-button-88x31-nav",
+          "navigation/framed-picture-buttons"
+        ]
+      }
+    ]
+  },
+  {
     "site": "purplehello98.neocities.org",
     "url": "https://purplehello98.neocities.org",
     "summary": "A tiny webring landing page made almost only of ring widgets. Sparse and hobbyist.",
@@ -12592,7 +13514,9 @@
       {
         "pattern": "webring-badge-widget",
         "desc": "Text-line ring with previous and next links, and a separate previous/next arrow button row.",
-        "rebuilt_here": [],
+        "rebuilt_here": [
+          "social/webring-line-plus-arrow-row"
+        ],
         "components": [
           "social/webring-explore-label-widget",
           "social/webring-badge-widget"
@@ -12601,7 +13525,9 @@
       {
         "pattern": "pcb-circuit-badge-widget",
         "desc": "Green circuit-board graphic badge with gold connector stripes, a bullet-hole letter and arrow pads acting as ring prev/next buttons.",
-        "rebuilt_here": [],
+        "rebuilt_here": [
+          "decorations/circuit-board-ring-badge"
+        ],
         "components": []
       }
     ]
@@ -12622,7 +13548,9 @@
       {
         "pattern": "song-of-the-week",
         "desc": "A 'song of the week' entry in the updates section.",
-        "rebuilt_here": [],
+        "rebuilt_here": [
+          "audio/song-of-the-week-update"
+        ],
         "components": []
       },
       {
@@ -12638,7 +13566,9 @@
       {
         "pattern": "guest-doodle-wall",
         "desc": "Prompt to click and leave a doodle under a fanclubs heading.",
-        "rebuilt_here": [],
+        "rebuilt_here": [
+          "social/fanclub-doodle-booth"
+        ],
         "components": [
           "social/doodlez-gallery-lightbox",
           "social/guest-doodle-wall"
@@ -12860,6 +13790,7 @@
           "social/webring-explore-label-widget"
         ],
         "components": [
+          "social/webring-line-plus-arrow-row",
           "social/webring-badge-widget"
         ]
       },
@@ -12960,6 +13891,52 @@
           "navigation/dagger-footer-strip",
           "navigation/pipe-separated-footer",
           "navigation/plain-footer-link-row"
+        ]
+      }
+    ]
+  },
+  {
+    "site": "vulpecula.neocities.org",
+    "url": "https://vulpecula.neocities.org",
+    "summary": "Entry gate with a content warning and yes/no choice; footer credits pixel assets and a live Spotify widget.",
+    "aesthetics": [
+      "gate",
+      "pixel",
+      "oddities"
+    ],
+    "palette": [],
+    "fonts": [],
+    "layout": "Gate page with two buttons and footer.",
+    "template": null,
+    "elements": [
+      {
+        "pattern": "dialog-confirm-yes-no",
+        "desc": "Gate asking to proceed with bracketed '[ > yes ]' and '[ > no ]' buttons after a warning about bones and taxidermy imagery.",
+        "rebuilt_here": [
+          "windows/bracket-yes-no-gate"
+        ],
+        "components": [
+          "windows/dialog-confirm-yes-no"
+        ]
+      },
+      {
+        "pattern": "notice-warning-boxes",
+        "desc": "Desktop 1920x1080 recommendation plus content notice.",
+        "rebuilt_here": [],
+        "components": [
+          "content/be-warned-checklist",
+          "content/construction-sign-marker-note",
+          "content/double-bang-content-warning"
+        ]
+      },
+      {
+        "pattern": "now-playing-card",
+        "desc": "Live Spotify widget in footer.",
+        "rebuilt_here": [],
+        "components": [
+          "audio/latest-release-teaser",
+          "audio/listening-now-sleeve",
+          "audio/pause-icon-now-playing"
         ]
       }
     ]
@@ -13104,6 +14081,41 @@
         "rebuilt_here": [],
         "components": [
           "media/sprite-animation-viewer"
+        ]
+      }
+    ]
+  },
+  {
+    "site": "fearoffun.neocities.org",
+    "url": "https://fearoffun.neocities.org",
+    "summary": "Sparse personal site with a dreamy heading and a plain text nav row.",
+    "aesthetics": [
+      "minimal",
+      "dreamy"
+    ],
+    "palette": [],
+    "fonts": [],
+    "layout": "Heading then single nav row.",
+    "template": null,
+    "elements": [
+      {
+        "pattern": "navbar-button-row",
+        "desc": "Plain text row: about me, blog, notes, artwork, poetry, guestbook, explore.",
+        "rebuilt_here": [],
+        "components": [
+          "navigation/asterisk-divider-link-row",
+          "navigation/eye-separated-link-row",
+          "navigation/mirrored-header-footer-links"
+        ]
+      },
+      {
+        "pattern": "decorated-unicode-headings",
+        "desc": "Heading reading as an ellipsis dream line.",
+        "rebuilt_here": [],
+        "components": [
+          "text-effects/fullwidth-wave-title",
+          "text-effects/strikethrough-ornament-prose",
+          "text-effects/underscore-bang-headings"
         ]
       }
     ]
@@ -13510,6 +14522,29 @@
     ]
   },
   {
+    "site": "kwsx.neocities.org",
+    "url": "https://kwsx.neocities.org",
+    "summary": "Radio station page that read as nearly empty: a single screen thumbnail, canonical pointing to a separate radio domain.",
+    "aesthetics": [
+      "radio"
+    ],
+    "palette": [],
+    "fonts": [],
+    "layout": "Single image only.",
+    "template": null,
+    "elements": [
+      {
+        "pattern": "player-radio-tuner",
+        "desc": "Station branding with a screen thumbnail; player itself not visible.",
+        "rebuilt_here": [],
+        "components": [
+          "audio/live-radio-header-bar",
+          "audio/player-radio-tuner"
+        ]
+      }
+    ]
+  },
+  {
     "site": "melonland.net",
     "url": "https://melonland.net",
     "summary": "Only head metadata captured: a navigation embed from a separate nav host, theme colours and social preview. Body not visible.",
@@ -13675,6 +14710,17 @@
     "elements": []
   },
   {
+    "site": "colorworld.world",
+    "url": "https://colorworld.world",
+    "summary": "Not read: fetch failed (client error).",
+    "aesthetics": [],
+    "palette": [],
+    "fonts": [],
+    "layout": "",
+    "template": null,
+    "elements": []
+  },
+  {
     "site": "dannarchy.com",
     "url": "https://dannarchy.com",
     "summary": "Nothing could be read: fetch failed with a client error.",
@@ -13774,6 +14820,17 @@
     "elements": []
   },
   {
+    "site": "nanacore.net",
+    "url": "https://nanacore.net",
+    "summary": "Not read: fetch refused (robots disallowed).",
+    "aesthetics": [],
+    "palette": [],
+    "fonts": [],
+    "layout": "",
+    "template": null,
+    "elements": []
+  },
+  {
     "site": "oopsiedoodle.com",
     "url": "https://oopsiedoodle.com",
     "summary": "Not readable: fetch failed or was refused.",
@@ -13832,6 +14889,28 @@
     "site": "shittymeat999.neocities.org",
     "url": "https://shittymeat999.neocities.org",
     "summary": "Not readable: fetch failed or was refused.",
+    "aesthetics": [],
+    "palette": [],
+    "fonts": [],
+    "layout": "",
+    "template": null,
+    "elements": []
+  },
+  {
+    "site": "silliestgoose.online",
+    "url": "https://silliestgoose.online",
+    "summary": "Not read: fetch failed (client error).",
+    "aesthetics": [],
+    "palette": [],
+    "fonts": [],
+    "layout": "",
+    "template": null,
+    "elements": []
+  },
+  {
+    "site": "sputniksputnik.neocities.org",
+    "url": "https://sputniksputnik.neocities.org",
+    "summary": "Not read: fetch refused (robots disallowed).",
     "aesthetics": [],
     "palette": [],
     "fonts": [],

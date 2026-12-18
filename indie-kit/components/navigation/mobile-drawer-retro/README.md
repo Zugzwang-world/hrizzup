@@ -7,6 +7,10 @@ The off-canvas drawer menu every phone site uses, rebuilt as an old desktop prog
 ## Seen on
 Common indie-web pattern; no single source.
 
+Our survey of popular Neocities sites saw versions of it on:
+
+- [sadgrl.online](https://sadgrl.online/) - Hamburger icon toggling the menu.
+
 ## Anatomy
 - `.ik-mobile-drawer-retro` - root and token holder; gets `--open` while the drawer is open
 - `__titlebar`, `__titletext`, `__winbtns` - decorative window chrome

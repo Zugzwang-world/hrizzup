@@ -7,6 +7,11 @@ Tiny sprites with no image files: one empty `<span>` per icon whose `box-shadow`
 ## Seen on
 Common indie-web pattern; no single source.
 
+Our survey of popular Neocities sites saw versions of it on:
+
+- [cloverbell.neocities.org](https://cloverbell.neocities.org/) - Small pixel icons and picofday image.
+- [xiokka.neocities.org](https://xiokka.neocities.org/) - Pixel art pieces and a small widget in the buttons area.
+
 ## Anatomy
 - `.ik-pixel-icons-set` - one slot (root, a `<button>`); the modifier (`--heart`, `--star`, `--coin`, `--key`, `--mushroom`, `--skull`, `--mail`, `--potion`, `--gem`, `--cat`) chooses the sprite
 - `__well` - the 12 x 12 pixel area

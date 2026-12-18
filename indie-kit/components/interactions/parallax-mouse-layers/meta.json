@@ -26,5 +26,6 @@
   "slots": ["layer artwork (inline SVG)", "title text", "links", "glide speed (data-ik-ease)"],
   "js": true,
   "motion": "js",
-  "a11y": "Scenery layers are aria-hidden; links stay real links with focus rings; arrow keys shift layers when the root is focused; reduced motion turns movement off entirely."
+  "a11y": "Scenery layers are aria-hidden; links stay real links with focus rings; arrow keys shift layers when the root is focused; reduced motion turns movement off entirely.",
+  "seen_on": []
 }

@@ -24,5 +24,36 @@
   "js": false,
   "motion": "none",
   "a11y": "A labelled nav with a list of real links; the current page uses aria-current and a visible focus ring; no animation.",
-  "seen_on": []
+  "seen_on": [
+    {
+      "site": "feelingmachine.moe",
+      "url": "https://feelingmachine.moe/",
+      "note": "Links art, afterdark art, about, waifu, links, more, separated by eye emoji."
+    },
+    {
+      "site": "melonland.net",
+      "url": "https://melonland.net/",
+      "note": "Shared site-wide navigation loaded as an embed from a nav subdomain, with a selectable 'basic' theme passed in the URL."
+    },
+    {
+      "site": "aacil.neocities.org",
+      "url": "https://aacil.neocities.org/",
+      "note": "Symbol search, map, About, What is AAC, resources, copyright, FAQs."
+    },
+    {
+      "site": "altalenae.neocities.org",
+      "url": "https://altalenae.neocities.org/",
+      "note": "Small top menu of text links in a list with a star icon."
+    },
+    {
+      "site": "angelogistics.neocities.org",
+      "url": "https://angelogistics.neocities.org/",
+      "note": "Emoji-prefixed row of text links to book, blog and other sections."
+    },
+    {
+      "site": "artwork.neocities.org",
+      "url": "https://artwork.neocities.org/",
+      "note": "Bulleted internal nav: sitemap, updates, about, pixels, photos, artwork, graphics, shrines."
+    }
+  ]
 }

@@ -83,3 +83,12 @@
   .ik-watching-eyes-title-flank__lid { animation: none; }
 }
 @media (max-width: 420px) { .ik-watching-eyes-title-flank { flex-wrap: wrap; } .ik-watching-eyes-title-flank__mid { order: -1; flex: 1 1 100%; } }
+
+/* Demo only: a little page body under the header so the frame feels lived in. */
+.ik-demo__page { box-sizing: border-box; width: min(820px, 100%); margin-top: 22px; display: flex; flex-wrap: wrap; gap: 14px 22px; align-items: center; padding: 14px 20px; border: 2px dashed #8f74c4; color: #f3eaff; font: 15px/1.5 Georgia, serif; }
+.ik-demo__doodle { width: 120px; flex: 0 0 auto; }
+.ik-demo__page > div { flex: 1 1 240px; min-width: 0; }
+.ik-demo__page h2 { margin: 0 0 4px; font-size: 18px; font-style: italic; color: #ffe08a; }
+.ik-demo__page ul { margin: 0; padding-left: 18px; }
+.ik-demo__page b { color: #ffc6e8; }
+.ik-demo__stage { align-content: center; }

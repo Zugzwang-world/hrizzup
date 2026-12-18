@@ -20,8 +20,14 @@
     "--ik-hero-time": "walk time between places",
     "--ik-font": "font"
   },
-  "slots": ["location names", "location descriptions (data-ik-text)", "location icons and positions", "map title (aria-label)"],
+  "slots": [
+    "location names",
+    "location descriptions (data-ik-text)",
+    "location icons and positions",
+    "map title (aria-label)"
+  ],
   "js": true,
   "motion": "css",
-  "a11y": "A labelled nav of real links; hover or focus reads a place in a polite live dialog; the current place has aria-current plus a marker arrow; reduced motion makes the hero jump."
+  "a11y": "A labelled nav of real links; hover or focus reads a place in a polite live dialog; the current place has aria-current plus a marker arrow; reduced motion makes the hero jump.",
+  "seen_on": []
 }

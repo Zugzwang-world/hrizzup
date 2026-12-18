@@ -1,11 +1,25 @@
 {
   "id": "templates/scene-profile-pocket-player",
-  "name": "Scene profile with click-wheel player",
+  "name": "Scene profile with pocket player",
   "category": "templates",
   "pattern": "home-page-template",
-  "summary": "Old-social scene profile page: banner, icon nav, details table, top friends, click-wheel playlist player, blinkies, blog list and a chat window.",
-  "tags": ["template", "homepage", "profile", "scene", "clickwheel", "playlist", "friends", "blog"],
-  "aesthetics": ["scene", "y2k", "maximalist", "2000s"],
+  "summary": "Old-social scene profile page: banner, icon nav, details table, top friends, pocket playlist player with a key strip, blinkies, blog list and a chat window.",
+  "tags": [
+    "template",
+    "homepage",
+    "profile",
+    "scene",
+    "pocket-player",
+    "playlist",
+    "friends",
+    "blog"
+  ],
+  "aesthetics": [
+    "scene",
+    "y2k",
+    "maximalist",
+    "2000s"
+  ],
   "provenance": "observed",
   "sources": [
     {
@@ -21,11 +35,23 @@
     "--ik-accent": "hot pink accent",
     "--ik-accent-2": "neon green accent",
     "--ik-border": "heavy outline colour",
-    "--ik-clickwheel": "player body colour",
+    "--ik-clickwheel": "player shell colour",
     "--ik-font-head": "heading font",
     "--ik-font-body": "body font"
   },
-  "slots": ["banner", "icon nav", "profile", "details table", "top friends", "playlist player", "blinkies", "interests", "blog", "chat window", "partner sites"],
+  "slots": [
+    "banner",
+    "icon nav",
+    "profile",
+    "details table",
+    "top friends",
+    "playlist player",
+    "blinkies",
+    "interests",
+    "blog",
+    "chat window",
+    "partner sites"
+  ],
   "js": true,
   "motion": "css",
   "a11y": "Tables use row headers, every player control is a real button, sound starts only on a press, and reduced motion stops the blinkie flashes.",

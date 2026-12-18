@@ -19,8 +19,13 @@
     "--ik-size": "label size",
     "--ik-speed": "press and hover speed"
   },
-  "slots": ["button labels", "colourway modifier (--aqua, --lime, --pink, --amber, --grape)", "size modifier (--big, --small)"],
+  "slots": [
+    "button labels",
+    "colourway modifier (--aqua, --lime, --pink, --amber, --grape)",
+    "size modifier (--big, --small)"
+  ],
   "js": false,
   "motion": "css",
-  "a11y": "Real buttons with a dashed focus ring; white text on saturated fills; with reduced motion the press is instant."
+  "a11y": "Real buttons with a dashed focus ring; white text on saturated fills; with reduced motion the press is instant.",
+  "seen_on": []
 }

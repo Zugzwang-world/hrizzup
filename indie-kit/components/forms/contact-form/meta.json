@@ -24,8 +24,15 @@
     "--ik-size": "text size",
     "--ik-speed": "thank-you fade time"
   },
-  "slots": ["title and subtitle", "field labels, placeholders and topic options", "character limit (data-ik-max)", "thank-you text", "stamp text"],
+  "slots": [
+    "title and subtitle",
+    "field labels, placeholders and topic options",
+    "character limit (data-ik-max)",
+    "thank-you text",
+    "stamp text"
+  ],
   "js": true,
   "motion": "css",
-  "a11y": "Labelled fields, aria-invalid plus a role=status message that moves focus to the first problem, live character counter, thank-you panel focuses its button; reduced motion removes the fade."
+  "a11y": "Labelled fields, aria-invalid plus a role=status message that moves focus to the first problem, live character counter, thank-you panel focuses its button; reduced motion removes the fade.",
+  "seen_on": []
 }

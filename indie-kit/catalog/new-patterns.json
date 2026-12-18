@@ -19,6 +19,19 @@
     ]
   },
   {
+    "pattern": "new:adspace-strip",
+    "category": "decorations",
+    "count": 1,
+    "sites": [
+      {
+        "site": "lupinus.neocities.org",
+        "where": "https://lupinus.neocities.org/",
+        "desc": "Parody ADSPACE strip of images for friends' sites.",
+        "standout": true
+      }
+    ]
+  },
+  {
     "pattern": "new:all-caps-dialogue-link",
     "category": "text-effects",
     "count": 1,
@@ -149,6 +162,19 @@
     ]
   },
   {
+    "pattern": "new:commission-status",
+    "category": "content",
+    "count": 1,
+    "sites": [
+      {
+        "site": "koy.fish",
+        "where": "https://koy.fish/",
+        "desc": "Line stating if commissions are currently open.",
+        "standout": false
+      }
+    ]
+  },
+  {
     "pattern": "new:consent-gate-yes-button",
     "category": "interactions",
     "count": 1,
@@ -197,6 +223,19 @@
         "where": "https://winter537.org/scromble.html",
         "desc": "Plain text page 'retrospect': reverse-chronological bold date lines each followed by artist - track pairs, italics marking special songs, legend note suggesting Ctrl+F search, pipe-separated nav with playlist and last.fm links.",
         "standout": true
+      }
+    ]
+  },
+  {
+    "pattern": "new:daily-message-textfile",
+    "category": "content",
+    "count": 1,
+    "sites": [
+      {
+        "site": "3599.neocities.org",
+        "where": "https://3599.neocities.org/",
+        "desc": "A 'today's one word' message read from a text file the owner edits.",
+        "standout": false
       }
     ]
   },
@@ -370,6 +409,19 @@
     ]
   },
   {
+    "pattern": "new:gemini-protocol-links",
+    "category": "navigation",
+    "count": 1,
+    "sites": [
+      {
+        "site": "solflo.neocities.org",
+        "where": "https://solflo.neocities.org/",
+        "desc": "Links to Gemini-protocol pages labelled for Gemini clients with a proxy portal alternative.",
+        "standout": true
+      }
+    ]
+  },
+  {
     "pattern": "new:gif-only-decoration-density",
     "category": "decorations",
     "count": 1,
@@ -448,6 +500,19 @@
     ]
   },
   {
+    "pattern": "new:ideas-map-link",
+    "category": "navigation",
+    "count": 1,
+    "sites": [
+      {
+        "site": "bungles.net",
+        "where": "https://bungles.net/",
+        "desc": "Textual links include an Ideas Map and a joke 'Forbidden Archives'.",
+        "standout": true
+      }
+    ]
+  },
+  {
     "pattern": "new:image-of-the-week",
     "category": "media",
     "count": 1,
@@ -513,6 +578,19 @@
     ]
   },
   {
+    "pattern": "new:lost-and-found-grid",
+    "category": "media",
+    "count": 1,
+    "sites": [
+      {
+        "site": "angelogistics.neocities.org",
+        "where": "https://angelogistics.neocities.org/",
+        "desc": "Two rows of five thumbnails framed as a lost and found box.",
+        "standout": false
+      }
+    ]
+  },
+  {
     "pattern": "new:manual-joke-counter",
     "category": "widgets",
     "count": 1,
@@ -521,6 +599,19 @@
         "site": "njn.neocities.org",
         "where": "https://njn.neocities.org/",
         "desc": "Counter reading 'There is currently 0 jokes', stated as hand-updated.",
+        "standout": true
+      }
+    ]
+  },
+  {
+    "pattern": "new:map-collection-game",
+    "category": "toys",
+    "count": 1,
+    "sites": [
+      {
+        "site": "devhank.neocities.org",
+        "where": "https://devhank.neocities.org/",
+        "desc": "Map-based magnet, sticker and travel-bag collecting games each with a how-to-play note; sticker book variants (glossy, transparent, hologram).",
         "standout": true
       }
     ]
@@ -599,6 +690,32 @@
         "site": "bridget.party",
         "where": "https://bridget.party/roomfall",
         "desc": "Room objects (TV, GameCube, boat, piano, tablet, PC, chair, iPod) have fall animations and an 'oops' state, as if the site tips over on entering.",
+        "standout": true
+      }
+    ]
+  },
+  {
+    "pattern": "new:ocean-depth-zone-nav",
+    "category": "navigation",
+    "count": 1,
+    "sites": [
+      {
+        "site": "saskaw.neocities.org",
+        "where": "https://saskaw.neocities.org/",
+        "desc": "Navigation framed as descending ocean zones (sunlight, twilight, midnight, abyss, trenches), each an image link in a grid under a 'choose the zone' prompt.",
+        "standout": true
+      }
+    ]
+  },
+  {
+    "pattern": "new:parrot-protection-badge",
+    "category": "social",
+    "count": 1,
+    "sites": [
+      {
+        "site": "isntreal.neocities.org",
+        "where": "https://isntreal.neocities.org/",
+        "desc": "'Protected by a PARROT' widget with a fact and link.",
         "standout": true
       }
     ]
@@ -773,6 +890,19 @@
     ]
   },
   {
+    "pattern": "new:shoutout-corner",
+    "category": "social",
+    "count": 1,
+    "sites": [
+      {
+        "site": "artivadar.neocities.org",
+        "where": "https://artivadar.neocities.org/",
+        "desc": "Small shoutout corner for friends with links.",
+        "standout": false
+      }
+    ]
+  },
+  {
     "pattern": "new:shrunk-mobile-viewport",
     "category": "layouts",
     "count": 1,
@@ -799,6 +929,19 @@
     ]
   },
   {
+    "pattern": "new:site-goals-list",
+    "category": "content",
+    "count": 1,
+    "sites": [
+      {
+        "site": "blackmagegaming.com",
+        "where": "https://blackmagegaming.com/",
+        "desc": "'my goals for this site are' list.",
+        "standout": false
+      }
+    ]
+  },
+  {
     "pattern": "new:site-history-footnote",
     "category": "content",
     "count": 1,
@@ -808,6 +951,19 @@
         "where": "https://sygnus.org/",
         "desc": "Footer note tracing site from 1998 Geocities page to current layout since 2004.",
         "standout": true
+      }
+    ]
+  },
+  {
+    "pattern": "new:site-of-the-month",
+    "category": "content",
+    "count": 1,
+    "sites": [
+      {
+        "site": "philia995.neocities.org",
+        "where": "https://philia995.neocities.org/",
+        "desc": "Featured website-of-the-month callout with button.",
+        "standout": false
       }
     ]
   },
@@ -1003,6 +1159,32 @@
         "where": "https://thenitpickycat.neocities.org/",
         "desc": "Highlighted videos each with title, date, platform icon links and a native video element.",
         "standout": false
+      }
+    ]
+  },
+  {
+    "pattern": "new:view-milestone-log",
+    "category": "social",
+    "count": 1,
+    "sites": [
+      {
+        "site": "3599.neocities.org",
+        "where": "https://3599.neocities.org/",
+        "desc": "Log of dates the view counter hit round numbers, plus a view-count ranking table.",
+        "standout": true
+      }
+    ]
+  },
+  {
+    "pattern": "new:wardrobe-coord-catalogue",
+    "category": "content",
+    "count": 1,
+    "sites": [
+      {
+        "site": "tophatcats.neocities.org",
+        "where": "https://tophatcats.neocities.org/",
+        "desc": "Pages for fashion wardrobe and outfit coordination collections by style.",
+        "standout": true
       }
     ]
   },

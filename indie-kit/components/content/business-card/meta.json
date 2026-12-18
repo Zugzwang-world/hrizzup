@@ -17,7 +17,13 @@
     "--ik-edge": "card thickness edge colour",
     "--ik-flip-time": "flip duration"
   },
-  "slots": ["studio name and trade line", "person name and role", "contact rows", "code SVG", "email to copy (in script.js)"],
+  "slots": [
+    "studio name and trade line",
+    "person name and role",
+    "contact rows",
+    "code SVG",
+    "email to copy (in script.js)"
+  ],
   "js": true,
   "motion": "css",
   "a11y": "Buttons flip the card (aria-pressed), change stock and copy the email, with a polite status line; the hidden face is aria-hidden; reduced motion makes flips instant.",

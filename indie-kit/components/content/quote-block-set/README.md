@@ -7,6 +7,11 @@ A quote with attribution, in four skins. The base class holds the layout; each m
 ## Seen on
 Common indie-web pattern; no single source.
 
+Our survey of popular Neocities sites saw versions of it on:
+
+- [twelvemen.neocities.org](https://twelvemen.neocities.org/) - About ten short quotes from varied sources with attributions, some jokes.
+- [eldritchdata.neocities.org](https://eldritchdata.neocities.org/) - Quotations section under titled headings.
+
 ## Anatomy
 - `.ik-quote-block-set` - the figure and token holder
 - `--lace`, `--terminal`, `--slip`, `--chalk` - variants

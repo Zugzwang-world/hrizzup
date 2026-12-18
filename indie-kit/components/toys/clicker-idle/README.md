@@ -7,6 +7,10 @@ Tap the glowing moon mushroom to collect spores, then spend them on tools that r
 ## Seen on
 Common indie-web pattern; no single source.
 
+Our survey of popular Neocities sites saw versions of it on:
+
+- [ichomancer.com](https://ichomancer.com/) - 'Secret Shop' with five upgrade cards (auto-collect, spawn rate, multiplier, lure, prestige) and purchase buttons.
+
 ## Anatomy
 - `.ik-clicker-idle` - root
 - `__field` with `__title`, `__count` (`__spores`), `__rate` (`__per-sec`, `__per-click`), `__shroom` button (`__cap`, `__stem`), `__floaters`, `__tip`

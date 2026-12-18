@@ -4,19 +4,8 @@
   "category": "layouts",
   "pattern": "newspaper-front-page",
   "summary": "A broadsheet homepage with a masthead, ruled columns, a lead story with art, classifieds and letters.",
-  "tags": [
-    "newspaper",
-    "masthead",
-    "columns",
-    "headlines",
-    "classifieds",
-    "layout"
-  ],
-  "aesthetics": [
-    "zine",
-    "handmade",
-    "minimal"
-  ],
+  "tags": ["newspaper", "masthead", "columns", "headlines", "classifieds", "layout"],
+  "aesthetics": ["zine", "handmade", "minimal"],
   "provenance": "common-pattern",
   "sources": [],
   "tokens": {

@@ -28,5 +28,11 @@
   "js": true,
   "motion": "none",
   "a11y": "ARIA menu pattern with arrow, Home, End, Escape and Tab handling; focus returns to Start; submenus stack inline on narrow screens; no animation.",
-  "seen_on": []
+  "seen_on": [
+    {
+      "site": "nenrikido.neocities.org",
+      "url": "https://nenrikido.neocities.org/",
+      "note": "START button and panel with close, icon, site name, sitemap link, system info (OS Nenrikido 1.8, Host Neocities)."
+    }
+  ]
 }

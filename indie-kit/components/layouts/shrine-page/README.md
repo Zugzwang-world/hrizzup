@@ -7,6 +7,12 @@ A devotional single-page layout for an invented game, drawn as parchment scrolls
 ## Seen on
 Common indie-web pattern; no single source.
 
+Our survey of popular Neocities sites saw versions of it on:
+
+- [funnyorangecat.neocities.org](https://funnyorangecat.neocities.org/) - List of shrines to fandoms and characters.
+- [jeith.com](https://jeith.com/shrines) - Shrine page with logo link, stamp strip of about eleven badges, nav and guestbook.
+- [seafare.neocities.org](https://seafare.neocities.org/) - Nine game and fandom shrines listed as a section of the nav, each its own subsite.
+
 ## Anatomy
 - `.ik-shrine-page` - root and page shell (`data-ik-lit` is the starting tally)
 - `__banner` with `__sky`, `__kicker`, `__title`, `__nav`

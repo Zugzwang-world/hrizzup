@@ -1,12 +1,12 @@
 {
   "category": "navigation",
-  "generated": "2026-12-18T14:25:14.961Z",
-  "observed_patterns": 29,
+  "generated": "2026-12-18T15:02:18.537Z",
+  "observed_patterns": 32,
   "patterns": [
     {
       "pattern": "navbar-button-row",
       "hint": "row of bevelled buttons",
-      "count": 43,
+      "count": 46,
       "observations": [
         {
           "site": "feelingmachine.moe",
@@ -30,6 +30,12 @@
           "site": "altalenae.neocities.org",
           "where": "https://altalenae.neocities.org/",
           "desc": "Small top menu of text links in a list with a star icon.",
+          "standout": false
+        },
+        {
+          "site": "angelogistics.neocities.org",
+          "where": "https://angelogistics.neocities.org/",
+          "desc": "Emoji-prefixed row of text links to book, blog and other sections.",
           "standout": false
         },
         {
@@ -87,6 +93,12 @@
           "standout": false
         },
         {
+          "site": "fearoffun.neocities.org",
+          "where": "https://fearoffun.neocities.org/",
+          "desc": "Plain text row: about me, blog, notes, artwork, poetry, guestbook, explore.",
+          "standout": false
+        },
+        {
           "site": "fig-leaf.neocities.org",
           "where": "https://fig-leaf.neocities.org/",
           "desc": "Row of seven text links: homepage, diary, recipes, gallery, layouts, library, map.",
@@ -132,6 +144,12 @@
           "site": "localghost.dev",
           "where": "https://localghost.dev/",
           "desc": "Bulleted list of four links: about, blog, talks, links.",
+          "standout": false
+        },
+        {
+          "site": "lupinus.neocities.org",
+          "where": "https://lupinus.neocities.org/",
+          "desc": "Image buttons for home, gallery, cast, blinkies, shrines, ecology, readz, blurg.",
           "standout": false
         },
         {
@@ -271,7 +289,7 @@
     {
       "pattern": "icon-button-nav",
       "hint": "pixel icon plus label buttons",
-      "count": 18,
+      "count": 21,
       "observations": [
         {
           "site": "anlucas.neocities.org",
@@ -286,9 +304,21 @@
           "standout": true
         },
         {
+          "site": "marea.net.ar",
+          "where": "https://marea.net.ar/",
+          "desc": "Six unlabelled icon links to about, a cafe, planetarium, beach and a todo page.",
+          "standout": true
+        },
+        {
           "site": "aliceinavocadoland.neocities.org",
           "where": "https://aliceinavocadoland.neocities.org/",
           "desc": "Three framed picture buttons with captions: a computer for entry, a music player for a music blog, and leaves for about me.",
+          "standout": false
+        },
+        {
+          "site": "blackmagegaming.com",
+          "where": "https://blackmagegaming.com/",
+          "desc": "Nine icon buttons: checklist, about, guestbook, frogs, games, blog, updates, goodies, links.",
           "standout": false
         },
         {
@@ -370,6 +400,12 @@
           "standout": false
         },
         {
+          "site": "pseudepigraph.neocities.org",
+          "where": "https://pseudepigraph.neocities.org/",
+          "desc": "Logo links to a navigation page, plus three icon links.",
+          "standout": false
+        },
+        {
           "site": "starry-knight.neocities.org",
           "where": "https://starry-knight.neocities.org/",
           "desc": "A tree icon returns home; nav bar marked WIP.",
@@ -386,7 +422,7 @@
     {
       "pattern": "sidebar-link-boxes",
       "hint": "titled boxes with link lists",
-      "count": 17,
+      "count": 19,
       "observations": [
         {
           "site": "dimden.neocities.org",
@@ -398,6 +434,12 @@
           "site": "freckleskies.neocities.org",
           "where": "https://freckleskies.neocities.org/home",
           "desc": "Link rows labelled 'local folders:', 'external:' and 'shortcuts:' that read like directory listings.",
+          "standout": true
+        },
+        {
+          "site": "philia995.neocities.org",
+          "where": "https://philia995.neocities.org/",
+          "desc": "Nav grouped under three labels: sitely, personal and offsite, with sections such as commonplace, collections and film log.",
           "standout": true
         },
         {
@@ -416,6 +458,12 @@
           "site": "antikrist.lol",
           "where": "https://antikrist.lol/",
           "desc": "Vertical list of text links to home, about, blog, links, cliques, toybox, shrines, garden, sitemap.",
+          "standout": false
+        },
+        {
+          "site": "artivadar.neocities.org",
+          "where": "https://artivadar.neocities.org/",
+          "desc": "Text nav to about, writing, art, OCs, blog, guestbook, resources.",
           "standout": false
         },
         {
@@ -495,7 +543,7 @@
     {
       "pattern": "footer-link-bar",
       "hint": "small-print footer with links and badges",
-      "count": 10,
+      "count": 11,
       "observations": [
         {
           "site": "bluef00t.neocities.org",
@@ -507,6 +555,12 @@
           "site": "caehdus.neocities.org",
           "where": "https://caehdus.neocities.org/",
           "desc": "No nav bar; one plain row of text links at the bottom for about, resources, journal, media logs, links and projects.",
+          "standout": false
+        },
+        {
+          "site": "marea.net.ar",
+          "where": "https://marea.net.ar/",
+          "desc": "Credits link and obfuscated contact line.",
           "standout": false
         },
         {
@@ -660,6 +714,25 @@
       ]
     },
     {
+      "pattern": "site-directory-details",
+      "hint": "collapsible \"site directory\" using details and summary",
+      "count": 2,
+      "observations": [
+        {
+          "site": "keysklubhouse.com",
+          "where": "https://keysklubhouse.com/index2.html",
+          "desc": "Two large nested link menus grouped into personal, art, graphics, collectibles and virtual items, plus sitemap.",
+          "standout": true
+        },
+        {
+          "site": "solflo.neocities.org",
+          "where": "https://solflo.neocities.org/",
+          "desc": "Collapsible sections using details tags (mentioned).",
+          "standout": false
+        }
+      ]
+    },
+    {
       "pattern": "alphabet-index-bar",
       "hint": "A to Z jump bar for directories",
       "count": 1,
@@ -725,6 +798,32 @@
       ]
     },
     {
+      "pattern": "new:gemini-protocol-links",
+      "hint": "",
+      "count": 1,
+      "observations": [
+        {
+          "site": "solflo.neocities.org",
+          "where": "https://solflo.neocities.org/",
+          "desc": "Links to Gemini-protocol pages labelled for Gemini clients with a proxy portal alternative.",
+          "standout": true
+        }
+      ]
+    },
+    {
+      "pattern": "new:ideas-map-link",
+      "hint": "",
+      "count": 1,
+      "observations": [
+        {
+          "site": "bungles.net",
+          "where": "https://bungles.net/",
+          "desc": "Textual links include an Ideas Map and a joke 'Forbidden Archives'.",
+          "standout": true
+        }
+      ]
+    },
+    {
       "pattern": "new:language-switch-header",
       "hint": "",
       "count": 1,
@@ -759,6 +858,19 @@
           "site": "tabf5.com",
           "where": "https://tabf5.com/",
           "desc": "Navigation is a numbered list 0-9 plus star and hash, each number paired with a label, like phone keypad shortcuts.",
+          "standout": true
+        }
+      ]
+    },
+    {
+      "pattern": "new:ocean-depth-zone-nav",
+      "hint": "",
+      "count": 1,
+      "observations": [
+        {
+          "site": "saskaw.neocities.org",
+          "where": "https://saskaw.neocities.org/",
+          "desc": "Navigation framed as descending ocean zones (sunlight, twilight, midnight, abyss, trenches), each an image link in a grid under a 'choose the zone' prompt.",
           "standout": true
         }
       ]
@@ -877,19 +989,6 @@
           "where": "https://jamesland.org/",
           "desc": "Language switcher links for several languages.",
           "standout": false
-        }
-      ]
-    },
-    {
-      "pattern": "site-directory-details",
-      "hint": "collapsible \"site directory\" using details and summary",
-      "count": 1,
-      "observations": [
-        {
-          "site": "keysklubhouse.com",
-          "where": "https://keysklubhouse.com/index2.html",
-          "desc": "Two large nested link menus grouped into personal, art, graphics, collectibles and virtual items, plus sitemap.",
-          "standout": true
         }
       ]
     },

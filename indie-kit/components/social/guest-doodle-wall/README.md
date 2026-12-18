@@ -7,6 +7,11 @@ A visual guestbook. Visitors scribble on a canvas pad, choose a crayon and thick
 ## Seen on
 Common indie-web pattern; no single source.
 
+Our survey of popular Neocities sites saw versions of it on:
+
+- [howsoonisnow.org](https://howsoonisnow.org/) - Doodlez gallery of visitor drawings.
+- [sabrin.party](https://sabrin.party/) - Prompt to click and leave a doodle under a fanclubs heading.
+
 ## Anatomy
 - `.ik-guest-doodle-wall` - root and tokens
 - `__easel`: `__canvas`, `__tools` (`__swatch`, `__size`), `__sign` (`__name`, `__btn`), `__status`

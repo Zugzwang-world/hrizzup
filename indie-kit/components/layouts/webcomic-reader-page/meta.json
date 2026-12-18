@@ -19,9 +19,27 @@
     "--ik-card": "blurb and comment card",
     "--ik-line": "comment dividers"
   },
-  "slots": ["comic title and tagline", "site nav links", "comic pages (inline SVG)", "page blurbs", "starter comments", "footer credits"],
+  "slots": [
+    "comic title and tagline",
+    "site nav links",
+    "comic pages (inline SVG)",
+    "page blurbs",
+    "starter comments",
+    "footer credits"
+  ],
   "js": true,
   "motion": "css",
   "a11y": "Pager buttons and the page select are real controls with disabled ends; each comic has a descriptive aria-label; Left/Right arrow keys turn pages; the page turn fade is removed under reduced motion.",
-  "seen_on": []
+  "seen_on": [
+    {
+      "site": "knifebeetle.neocities.org",
+      "url": "https://knifebeetle.neocities.org/",
+      "note": "Genre label, title, byline, premise paragraph used as a comic listing card."
+    },
+    {
+      "site": "wayrift.com",
+      "url": "https://wayrift.com/",
+      "note": "Starred 'newest comic, click to read' callout on top."
+    }
+  ]
 }

@@ -7,6 +7,10 @@ The footer of a blog entry: where to go back to, where to go next. Each card sho
 ## Seen on
 Common indie-web pattern; no single source.
 
+Our survey of popular Neocities sites saw versions of it on:
+
+- [silvallyplushie.neocities.org](https://silvallyplushie.neocities.org/) - 'See older news' archive link.
+
 ## Anatomy
 - `.ik-prev-next-post-links` - root nav and token holder
 - `__card` with `--prev` / `--next` - the two postcards

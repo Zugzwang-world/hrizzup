@@ -7,6 +7,11 @@ A pile of transparent layers that sit over any content and make it look like it 
 ## Seen on
 Common indie-web pattern; no single source.
 
+Our survey of popular Neocities sites saw versions of it on:
+
+- [frammyjammy.com](https://frammyjammy.com/settings) - Pure-CSS CRT scanlines and radial shadow overlay that can be switched off.
+- [itinerae.shop](https://itinerae.shop/) - Scanline background effect.
+
 ## Anatomy
 - `.ik-scanlines-crt-overlay` - root and tokens
 - `__screen` - the content under the glass (`__title`, `__line`, `__menu`, `__cursor`, `__toggle`)

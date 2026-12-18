@@ -22,5 +22,11 @@
   "js": true,
   "motion": "js",
   "a11y": "Real toggle buttons with aria-pressed; each line is its own paragraph; sing-along stops when the tab hides; reduced motion removes the fade.",
-  "seen_on": []
+  "seen_on": [
+    {
+      "site": "hillhouse.neocities.org",
+      "url": "https://hillhouse.neocities.org/",
+      "note": "Quoted novel passage about the house standing against its hills."
+    }
+  ]
 }

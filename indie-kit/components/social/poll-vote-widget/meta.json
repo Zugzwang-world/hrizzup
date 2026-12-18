@@ -22,5 +22,37 @@
   "slots": ["question", "options", "starting counts (data-ik-base)", "window title"],
   "js": true,
   "motion": "css",
-  "a11y": "Native radios in a fieldset with legend, live status line, percentages given as text, reduced motion shows bars immediately."
+  "a11y": "Native radios in a fieldset with legend, live status line, percentages given as text, reduced motion shows bars immediately.",
+  "seen_on": [
+    {
+      "site": "fauux.neocities.org",
+      "url": "https://fauux.neocities.org/",
+      "note": "Strawpoll embeds in posts."
+    },
+    {
+      "site": "howsoonisnow.org",
+      "url": "https://howsoonisnow.org/",
+      "note": "Which operating system do you use? with Vote and Results buttons."
+    },
+    {
+      "site": "isntreal.neocities.org",
+      "url": "https://isntreal.neocities.org/",
+      "note": "Embedded poll."
+    },
+    {
+      "site": "itinerae.shop",
+      "url": "https://itinerae.shop/",
+      "note": "Poll at the bottom."
+    },
+    {
+      "site": "jeith.com",
+      "url": "https://jeith.com/",
+      "note": "Poll with four options."
+    },
+    {
+      "site": "kiwimeowo.neocities.org",
+      "url": "https://kiwimeowo.neocities.org/",
+      "note": "Which-OC-is-your-favourite poll."
+    }
+  ]
 }

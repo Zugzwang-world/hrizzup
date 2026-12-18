@@ -7,6 +7,12 @@ A full-page error layout with personality. The message is jokey but the exits ar
 ## Seen on
 Common indie-web pattern; no single source.
 
+Our survey of popular Neocities sites saw versions of it on:
+
+- [bootlegdomain.neocities.org](https://bootlegdomain.neocities.org/) - Moved-site page with a single click-here button to the new home.
+- [fauux.neocities.org](https://fauux.neocities.org/) - A glitch folder with a custom not-found page and face pages.
+- [melonking.net](https://melonking.net/melon.html) - A link to a custom not-found page.
+
 ## Anatomy
 - `.ik-not-found-404` - root and page shell
 - `__top` with `__logo`, `__status`

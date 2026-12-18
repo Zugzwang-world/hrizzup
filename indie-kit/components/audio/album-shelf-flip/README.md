@@ -7,6 +7,10 @@ A row of invented albums, each cover a different little CSS scene (a tidepool su
 ## Seen on
 Common indie-web pattern; no single source.
 
+Our survey of popular Neocities sites saw versions of it on:
+
+- [14-4ml.net](https://14-4ml.net/music) - Single-column release archive grouped under year headings; each release has a cover, title, date line, blurb and a native audio player plus listen/download…
+
 ## Anatomy
 - `.ik-album-shelf-flip` - root
 - `__title`, `__hint` - heading

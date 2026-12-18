@@ -4,19 +4,8 @@
   "category": "themes",
   "pattern": "theme-terminal-green",
   "summary": "A green-on-black terminal homepage skin with scanlines, bracketed links, prompt-style headings and a blinking cursor.",
-  "tags": [
-    "theme",
-    "terminal",
-    "phosphor",
-    "green",
-    "monospace",
-    "hacker"
-  ],
-  "aesthetics": [
-    "terminal",
-    "cyber",
-    "minimal"
-  ],
+  "tags": ["theme", "terminal", "phosphor", "green", "monospace", "hacker"],
+  "aesthetics": ["terminal", "cyber", "minimal"],
   "provenance": "common-pattern",
   "sources": [],
   "tokens": {
@@ -44,5 +33,6 @@
   ],
   "js": false,
   "motion": "css",
-  "a11y": "Bright green on near-black is above 10:1; links are bracketed so they do not rely on colour alone; the cursor blinks about once a second and stops under reduced motion; scanlines are a non-interactive overlay."
+  "a11y": "Bright green on near-black is above 10:1; links are bracketed so they do not rely on colour alone; the cursor blinks about once a second and stops under reduced motion; scanlines are a non-interactive overlay.",
+  "seen_on": []
 }

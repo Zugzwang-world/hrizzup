@@ -20,8 +20,20 @@
     "--ik-body-font": "body font stack",
     "--ik-head-size": "size of the headword"
   },
-  "slots": ["WORDS list in script.js", "FACTS list in script.js", "brand line", "starting tab (data-ik-mode)"],
+  "slots": [
+    "WORDS list in script.js",
+    "FACTS list in script.js",
+    "brand line",
+    "starting tab (data-ik-mode)"
+  ],
   "js": true,
   "motion": "css",
-  "a11y": "Entry changes are announced through a polite live region; tabs and navigation are buttons; the page-in slide is removed with reduced motion."
+  "a11y": "Entry changes are announced through a polite live region; tabs and navigation are buttons; the page-in slide is removed with reduced motion.",
+  "seen_on": [
+    {
+      "site": "thegardenofmadeline.neocities.org",
+      "url": "https://thegardenofmadeline.neocities.org/",
+      "note": "Wiki of the Day link."
+    }
+  ]
 }

@@ -15,7 +15,11 @@
     "--ik-angle": "angle turned per cycle, normally 360deg",
     "--ik-direction": "normal or reverse"
   },
-  "slots": ["any element that should rotate", "--ik-i stagger index", "modifier: --slow, --fast, --steps, --reverse"],
+  "slots": [
+    "any element that should rotate",
+    "--ik-i stagger index",
+    "modifier: --slow, --fast, --steps, --reverse"
+  ],
   "js": true,
   "motion": "css",
   "a11y": "Rotation only; text on a spinning badge is decorative or has an aria-label. Reduced motion stops all spinning. The demo script adds a pause switch.",

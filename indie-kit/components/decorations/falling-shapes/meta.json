@@ -15,9 +15,19 @@
     "--ik-accent": "panel border and pressed-button colour",
     "--ik-sway": "reserved sway multiplier for your own tweaks"
   },
-  "slots": ["data-ik-shape (petal, heart, star, leaf)", "data-ik-count (per 900x600 pixels)", "the control panel (can be removed)"],
+  "slots": [
+    "data-ik-shape (petal, heart, star, leaf)",
+    "data-ik-count (per 900x600 pixels)",
+    "the control panel (can be removed)"
+  ],
   "js": true,
   "motion": "js",
   "a11y": "The canvas is aria-hidden and ignores the pointer; controls are real buttons and a labelled slider; reduced motion draws still shapes and hides the pause button; the loop pauses when the tab is hidden or the layer is off-screen.",
-  "seen_on": []
+  "seen_on": [
+    {
+      "site": "itinerae.shop",
+      "url": "https://itinerae.shop/",
+      "note": "Falling butterflies effect snippet."
+    }
+  ]
 }

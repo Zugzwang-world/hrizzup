@@ -7,6 +7,15 @@ The small, sidebar-sized cousin of the webring bar. Every dot on the orbit is a 
 ## Seen on
 Common indie-web pattern; no single source.
 
+Our survey of popular Neocities sites saw versions of it on:
+
+- [transring.neocities.org](https://transring.neocities.org/) - Ring widget introduced by an 'explore...' label.
+- [altalenae.neocities.org](https://altalenae.neocities.org/) - One badge image linking to a clique ring.
+- [gamera.neocities.org](https://gamera.neocities.org/) - Geekring banner.
+- [humanfinny.neocities.org](https://humanfinny.neocities.org/) - A self-insert webring widget embedded on the page.
+- [jeith.com](https://jeith.com/) - Wii-themed webring.
+- [letslearntogether.neocities.org](https://letslearntogether.neocities.org/) - One mental-health webring badge image.
+
 ## Anatomy
 - `.ik-webring-badge-widget` - root `<aside>` with the pixel-cut corners
 - `__name` - ring name

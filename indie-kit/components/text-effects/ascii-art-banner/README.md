@@ -7,6 +7,12 @@ Classic text-mode lettering: each letter is a 5 x 7 bitmap drawn with `#`, `@` o
 ## Seen on
 Common indie-web pattern; no single source.
 
+Our survey of popular Neocities sites saw versions of it on:
+
+- [eldritchdata.neocities.org](https://eldritchdata.neocities.org/) - ASCII banner at the top beside a system-info panel.
+- [exo.pet](https://exo.pet/) - Large block-character ASCII logo as footer.
+- [freckleskies.neocities.org](https://freckleskies.neocities.org/home) - Code-block ASCII banner serving as the page title.
+
 ## Anatomy
 - `.ik-ascii-art-banner` - root (the paper), holds tokens and `data-ik-style` (`solid`, `shadow` or `dots`)
 - `__box` - the clipping box a banner scales to fit

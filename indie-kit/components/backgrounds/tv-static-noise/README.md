@@ -7,6 +7,11 @@ The "no signal" background. A tiny 180-cell-wide canvas is refilled with random 
 ## Seen on
 Common indie-web pattern; no single source.
 
+Our survey of popular Neocities sites saw versions of it on:
+
+- [bungles.net](https://bungles.net/) - Looping webm background clips.
+- [wrender.neocities.org](https://wrender.neocities.org/) - Static GIF at page bottom.
+
 ## Anatomy
 - `.ik-tv-static-noise` - root, tokens, `data-ik-mode`, `data-ik-fps`
 - `__card-art` - the test card bars (`aria-hidden`)

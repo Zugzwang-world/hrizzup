@@ -7,6 +7,15 @@ The classic fan-page navigation: one raised button per page on a dark bar. The p
 ## Seen on
 Common indie-web pattern; no single source.
 
+Our survey of popular Neocities sites saw versions of it on:
+
+- [feelingmachine.moe](https://feelingmachine.moe/) - Links art, afterdark art, about, waifu, links, more, separated by eye emoji.
+- [melonland.net](https://melonland.net/) - Shared site-wide navigation loaded as an embed from a nav subdomain, with a selectable 'basic' theme passed in the URL.
+- [aacil.neocities.org](https://aacil.neocities.org/) - Symbol search, map, About, What is AAC, resources, copyright, FAQs.
+- [altalenae.neocities.org](https://altalenae.neocities.org/) - Small top menu of text links in a list with a star icon.
+- [angelogistics.neocities.org](https://angelogistics.neocities.org/) - Emoji-prefixed row of text links to book, blog and other sections.
+- [artwork.neocities.org](https://artwork.neocities.org/) - Bulleted internal nav: sitemap, updates, about, pixels, photos, artwork, graphics, shrines.
+
 ## Anatomy
 - `.ik-navbar-button-row` - root `<nav>`, holds the tokens and the dark bar
 - `__list` - the `<ul>` that wraps buttons onto new rows on narrow screens

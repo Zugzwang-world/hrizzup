@@ -22,5 +22,6 @@
   "slots": ["messages (data-ik-from, data-ik-body)", "outer display text", "soft key labels", "data-ik-open"],
   "js": true,
   "motion": "css",
-  "a11y": "Every key is a labelled real button with focus ring; the dial line is a live region; a closed phone is inert except its open button; reduced motion makes the flip instant."
+  "a11y": "Every key is a labelled real button with focus ring; the dial line is a live region; a closed phone is inert except its open button; reduced motion makes the flip instant.",
+  "seen_on": []
 }

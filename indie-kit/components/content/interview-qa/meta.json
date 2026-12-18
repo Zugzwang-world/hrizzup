@@ -19,8 +19,17 @@
     "--ik-accent-2": "answerer's name tag",
     "--ik-border": "outline and shadow colour"
   },
-  "slots": ["kicker", "headline", "byline", "pull quote", "doodle", "question and answer turns", "footer links"],
+  "slots": [
+    "kicker",
+    "headline",
+    "byline",
+    "pull quote",
+    "doodle",
+    "question and answer turns",
+    "footer links"
+  ],
   "js": false,
   "motion": "none",
-  "a11y": "The dialogue is a description list so each speaker name is paired with their words; name tags are text; bubbles are high contrast."
+  "a11y": "The dialogue is a description list so each speaker name is paired with their words; name tags are text; bubbles are high contrast.",
+  "seen_on": []
 }

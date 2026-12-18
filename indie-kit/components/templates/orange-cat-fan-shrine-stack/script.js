@@ -7,7 +7,7 @@
   const save = (name, value) => {
     try { localStorage.setItem(KEY + ':' + name, String(value)); } catch (err) { /* private mode */ }
   };
-  const MOODS = ['horizontal', 'unimpressed', 'plotting a snack', 'asleep (do not disturb)', 'judging the pie', 'pretending not to care', 'suspiciously cheerful'];
+  const MOODS = ['watching for the 6:40', 'sniffing a mooring rope', 'greeting the passengers', 'counting gulls (badly)', 'checking the gangplank', 'helping at the ticket hatch', 'waving the last ferry off'];
 
   document.querySelectorAll('.ik-orange-cat-fan-shrine-stack').forEach((root) => {
     // Mood poke.

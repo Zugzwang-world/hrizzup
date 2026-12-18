@@ -4,18 +4,8 @@
   "category": "themes",
   "pattern": "theme-vaporwave",
   "summary": "A pink-and-teal vaporwave homepage skin with a striped sun, a perspective grid floor and floating geometric relics.",
-  "tags": [
-    "theme",
-    "vaporwave",
-    "pink",
-    "teal",
-    "grid",
-    "sunset"
-  ],
-  "aesthetics": [
-    "vaporwave",
-    "90s"
-  ],
+  "tags": ["theme", "vaporwave", "pink", "teal", "grid", "sunset"],
+  "aesthetics": ["vaporwave", "90s"],
   "provenance": "common-pattern",
   "sources": [],
   "tokens": {
@@ -43,5 +33,6 @@
   ],
   "js": false,
   "motion": "css",
-  "a11y": "High-contrast light text on deep purple, current page marked, decorative sun, grid and shapes are hidden from assistive tech and stop moving under reduced motion."
+  "a11y": "High-contrast light text on deep purple, current page marked, decorative sun, grid and shapes are hidden from assistive tech and stop moving under reduced motion.",
+  "seen_on": []
 }
