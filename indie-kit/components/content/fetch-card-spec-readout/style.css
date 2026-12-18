@@ -1,0 +1,81 @@
+/* Demo backdrop: a soft wallpaper gradient, like a rice screenshot. */
+.ik-demo { margin: 0; }
+.ik-demo__stage {
+  min-height: 100vh;
+  display: grid;
+  place-items: center;
+  padding: 24px;
+  box-sizing: border-box;
+  background: linear-gradient(160deg, #3b2a5a 0%, #7b3f6e 45%, #e08a5f 100%);
+}
+
+/* Component */
+.ik-fetch-card-spec-readout {
+  --ik-font: "Courier New", Courier, monospace;
+  --ik-bg: #1e1b2e;
+  --ik-bar: #2c2842;
+  --ik-text: #e4defa;
+  --ik-key: #ff9ecb;
+  --ik-accent: #8de0c2;
+  --ik-logo-a: #e0556b;
+  --ik-logo-b: #f6e9d0;
+  --ik-border: #8de0c2;
+  --ik-size: clamp(12px, 2.5vw, 18px);
+  font-family: var(--ik-font);
+  color: var(--ik-text);
+  width: min(780px, 100%);
+  box-sizing: border-box;
+  background: var(--ik-bg);
+  border: 3px solid var(--ik-border);
+  box-shadow: 0 0 0 3px var(--ik-bg), 10px 12px 0 rgba(0,0,0,0.35);
+  font-size: var(--ik-size);
+}
+.ik-fetch-card-spec-readout[data-ik-scheme="1"] {
+  --ik-bg: #f3ecd9; --ik-bar: #ddd0ae; --ik-text: #3a3322; --ik-key: #b3401f; --ik-accent: #1c6b57; --ik-logo-a: #d6762b; --ik-logo-b: #fff8e6; --ik-border: #3a3322;
+}
+.ik-fetch-card-spec-readout[data-ik-scheme="2"] {
+  --ik-bg: #06140c; --ik-bar: #0f2a19; --ik-text: #8dfca8; --ik-key: #e9ff7a; --ik-accent: #5cf0ff; --ik-logo-a: #2ee06c; --ik-logo-b: #04200f; --ik-border: #2ee06c;
+}
+.ik-fetch-card-spec-readout__bar { display: flex; align-items: center; gap: 12px; background: var(--ik-bar); padding: 6px 10px; border-bottom: 3px solid var(--ik-border); flex-wrap: wrap; }
+.ik-fetch-card-spec-readout__dots { display: flex; gap: 6px; }
+.ik-fetch-card-spec-readout__dots i { width: 12px; height: 12px; border-radius: 50%; background: var(--ik-key); display: block; }
+.ik-fetch-card-spec-readout__dots i:nth-child(2) { background: var(--ik-accent); }
+.ik-fetch-card-spec-readout__dots i:nth-child(3) { background: var(--ik-text); }
+.ik-fetch-card-spec-readout__path { flex: 1 1 auto; font-size: 0.8em; }
+.ik-fetch-card-spec-readout__swap {
+  font: inherit;
+  font-size: 0.8em;
+  background: var(--ik-bg);
+  color: var(--ik-accent);
+  border: 2px solid var(--ik-accent);
+  padding: 2px 8px;
+  cursor: pointer;
+}
+.ik-fetch-card-spec-readout__swap:hover { background: var(--ik-accent); color: var(--ik-bg); }
+.ik-fetch-card-spec-readout__swap:focus-visible { outline: 3px dashed var(--ik-key); outline-offset: 2px; }
+.ik-fetch-card-spec-readout__screen { padding: 14px 18px 18px; }
+.ik-fetch-card-spec-readout__cmd { margin: 0 0 14px; }
+.ik-fetch-card-spec-readout__user { color: var(--ik-accent); font-weight: bold; }
+.ik-fetch-card-spec-readout__sym { color: var(--ik-key); }
+.ik-fetch-card-spec-readout__split { display: flex; gap: 22px; align-items: center; flex-wrap: wrap; }
+.ik-fetch-card-spec-readout__logo { flex: 0 0 auto; width: min(190px, 42vw); height: auto; margin: 0 auto; }
+.ik-fetch-card-spec-readout__cap { fill: var(--ik-logo-a); }
+.ik-fetch-card-spec-readout__spot { fill: var(--ik-logo-b); }
+.ik-fetch-card-spec-readout__stem { fill: var(--ik-logo-b); stroke: var(--ik-logo-a); stroke-width: 3; }
+.ik-fetch-card-spec-readout__list { margin: 0; flex: 1 1 260px; min-width: 0; line-height: 1.7; }
+.ik-fetch-card-spec-readout__list > div { display: flex; gap: 10px; }
+.ik-fetch-card-spec-readout__list dt { color: var(--ik-key); font-weight: bold; flex: 0 0 5.6em; }
+.ik-fetch-card-spec-readout__list > div:first-child dt { color: var(--ik-accent); flex: 1 1 100%; }
+.ik-fetch-card-spec-readout__list dd { margin: 0; min-width: 0; overflow-wrap: anywhere; }
+.ik-fetch-card-spec-readout__rule { display: none; }
+.ik-fetch-card-spec-readout__swatches { margin: 16px 0 0; display: flex; gap: 0; }
+.ik-fetch-card-spec-readout__swatches i { flex: 1 1 0; height: 22px; display: block; }
+.ik-fetch-card-spec-readout__swatches i:nth-child(1) { background: var(--ik-key); }
+.ik-fetch-card-spec-readout__swatches i:nth-child(2) { background: var(--ik-accent); }
+.ik-fetch-card-spec-readout__swatches i:nth-child(3) { background: var(--ik-logo-a); }
+.ik-fetch-card-spec-readout__swatches i:nth-child(4) { background: var(--ik-logo-b); }
+.ik-fetch-card-spec-readout__swatches i:nth-child(5) { background: var(--ik-text); }
+.ik-fetch-card-spec-readout__swatches i:nth-child(6) { background: var(--ik-bar); }
+.ik-fetch-card-spec-readout__swatches i:nth-child(7) { background: var(--ik-border); }
+.ik-fetch-card-spec-readout__swatches i:nth-child(8) { background: var(--ik-bg); }
+@media (prefers-reduced-motion: reduce) { .ik-fetch-card-spec-readout * { transition: none; } }

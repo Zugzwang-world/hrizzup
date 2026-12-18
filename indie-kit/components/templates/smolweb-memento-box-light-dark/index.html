@@ -1,0 +1,106 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Memento box home page (small web) - indie-kit</title>
+<link rel="stylesheet" href="style.css">
+</head>
+<body class="ik-demo">
+<main class="ik-demo__stage">
+<!-- ik:start -->
+<div class="ik-smolweb-memento-box-light-dark">
+  <input type="radio" name="ik-smolweb-theme" id="ik-smolweb-theme-auto" class="ik-smolweb-memento-box-light-dark__radio ik-smolweb-memento-box-light-dark__radio--auto" checked>
+  <input type="radio" name="ik-smolweb-theme" id="ik-smolweb-theme-light" class="ik-smolweb-memento-box-light-dark__radio ik-smolweb-memento-box-light-dark__radio--light">
+  <input type="radio" name="ik-smolweb-theme" id="ik-smolweb-theme-dark" class="ik-smolweb-memento-box-light-dark__radio ik-smolweb-memento-box-light-dark__radio--dark">
+
+  <div class="ik-smolweb-memento-box-light-dark__page">
+    <header class="ik-smolweb-memento-box-light-dark__top">
+      <p class="ik-smolweb-memento-box-light-dark__topline">the memento box of <b>Wren Halloway</b> &middot; est. 2024 &middot; no scripts, no trackers, no fuss</p>
+      <fieldset class="ik-smolweb-memento-box-light-dark__themes">
+        <legend>colours</legend>
+        <label for="ik-smolweb-theme-auto">as my browser likes</label>
+        <label for="ik-smolweb-theme-light">light</label>
+        <label for="ik-smolweb-theme-dark">dark</label>
+      </fieldset>
+    </header>
+
+    <figure class="ik-smolweb-memento-box-light-dark__image">
+      <svg viewBox="0 0 240 110" role="img" aria-label="A drawing of an open wooden box holding a key, a feather and a button" xmlns="http://www.w3.org/2000/svg">
+        <rect class="ik-smolweb-memento-box-light-dark__svg-sky" x="0" y="0" width="240" height="110"/>
+        <path class="ik-smolweb-memento-box-light-dark__svg-box" d="M50 54h140l-10 44H60z"/>
+        <path class="ik-smolweb-memento-box-light-dark__svg-lid" d="M44 54h152l-6-14H50z"/>
+        <circle class="ik-smolweb-memento-box-light-dark__svg-ink" cx="96" cy="42" r="7"/>
+        <path class="ik-smolweb-memento-box-light-dark__svg-ink" d="M101 44l30-18 3 5-22 17z"/>
+        <path class="ik-smolweb-memento-box-light-dark__svg-leaf" d="M150 50c14-30 36-30 44-34-2 22-18 36-44 34z"/>
+        <circle class="ik-smolweb-memento-box-light-dark__svg-button" cx="120" cy="74" r="9"/>
+        <circle class="ik-smolweb-memento-box-light-dark__svg-hole" cx="117" cy="72" r="1.5"/><circle class="ik-smolweb-memento-box-light-dark__svg-hole" cx="123" cy="72" r="1.5"/>
+      </svg>
+      <figcaption>fig. 1: the box, lid open. contents may shift.</figcaption>
+    </figure>
+
+    <section class="ik-smolweb-memento-box-light-dark__about">
+      <h1>hello, i keep a small box on the internet</h1>
+      <p>i'm Wren, the webmaster. this page is plain on purpose: it loads fast, works in old browsers, and reads fine in a text reader. everything here is a keepsake: a link, a note, a thing i wanted to find again.</p>
+    </section>
+
+    <section class="ik-smolweb-memento-box-light-dark__now">
+      <h2>what's going on</h2>
+      <ul>
+        <li><a href="#">now</a> &mdash; what i'm doing this season (mending a bicycle, learning a slow song)</li>
+        <li><a href="#">haunts</a> &mdash; the places on the web i keep returning to</li>
+      </ul>
+    </section>
+
+    <section class="ik-smolweb-memento-box-light-dark__directory">
+      <h2>the drawers</h2>
+      <details open>
+        <summary>writing</summary>
+        <ul>
+          <li><a href="#">notes on slow computers</a></li>
+          <li><a href="#">a short guide to keeping a logbook</a></li>
+          <li><a href="#">the tea ledger</a></li>
+        </ul>
+      </details>
+      <details>
+        <summary>small tools</summary>
+        <ul>
+          <li><a href="#">a text-only moon calendar</a></li>
+          <li><a href="#">the bookmark pile, sorted by mood</a></li>
+        </ul>
+      </details>
+      <details>
+        <summary>friends and neighbours</summary>
+        <ul>
+          <li><a href="#">Odalys's herb garden notes</a></li>
+          <li><a href="#">Teodor's radio logs</a></li>
+          <li><a href="#">the Lantern ring of small sites</a></li>
+        </ul>
+      </details>
+    </section>
+
+    <section class="ik-smolweb-memento-box-light-dark__gemini">
+      <h2>for gemini clients</h2>
+      <p>there's a capsule too, for the text-only crowd. these addresses open in a gemini client:</p>
+      <ul>
+        <li><a href="#">gemini://wren.example.invalid/</a> &mdash; the capsule's front door</li>
+        <li><a href="#">gemini://wren.example.invalid/log/</a> &mdash; the gemlog</li>
+      </ul>
+      <p>no client? <a href="#">read the capsule through a web portal</a> instead. same words, more rectangles.</p>
+    </section>
+
+    <section class="ik-smolweb-memento-box-light-dark__follow">
+      <h2>keep up</h2>
+      <p><a href="#" class="ik-smolweb-memento-box-light-dark__feed">&#9783; feed (RSS)</a> &middot; <a href="#">status profile</a> &mdash; short notes on how i am</p>
+    </section>
+
+    <footer class="ik-smolweb-memento-box-light-dark__footer">
+      <hr>
+      <p>last tidied 12 december. no cookies were baked. <a href="#">back to top</a></p>
+    </footer>
+  </div>
+</div>
+<!-- ik:end -->
+</main>
+</body>
+</html>

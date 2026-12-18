@@ -10,6 +10,7 @@ The "link to me" corner of a personal site: one proud 88x31 button in the main c
 ## Anatomy
 - `.ik-link-back-button-copybox` - root, tokens and `data-ik-site`, `data-ik-url`, `data-ik-file`
 - `__wall` - the dark display area with `__eyebrow` and `__size` captions
+- `__friends` - a "friend's links page" preview: `__shelf` of six real-size `__mini` buttons (five invented neighbours plus `__mini--you`, which follows the picked colour through `data-ik-colour` and blinks its outline unless reduced motion is on), with a `__you` caption
 - `__button` (+ `--night`, `--day`, `--ember`) - the 88x31 button with `__moth`, `__text`, `__name`, `__tag`
 - `__panel` - the take-it box: `__title`, `__lead`, `__picker`, `__code`, `__copy`, `__status`
 

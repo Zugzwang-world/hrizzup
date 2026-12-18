@@ -89,7 +89,14 @@
 .ik-normal-or-beta-chooser__use:focus-visible { outline: 4px solid var(--ik-ink); outline-offset: 3px; background: #fff; color: var(--ik-ink); }
 .ik-normal-or-beta-chooser__status { margin: 18px 0 0; padding-top: 10px; border-top: 3px dashed var(--ik-ink); font-weight: bold; min-height: 1.5em; }
 @keyframes ik-normal-or-beta-chooser-wobble { 0%, 100% { transform: translateY(0); } 50% { transform: translateY(-3px); } }
+/* hand-drawn pigeons in each card's corner */
+.ik-normal-or-beta-chooser__bird { position: absolute; top: 10px; right: 12px; width: clamp(48px, 9vw, 72px); height: auto; }
+.ik-normal-or-beta-chooser__bird--beta { animation: ik-normal-or-beta-chooser-hop 1.2s steps(2) infinite; }
+@keyframes ik-normal-or-beta-chooser-hop { 50% { transform: translateY(-4px) rotate(-6deg); } }
+.ik-normal-or-beta-chooser__note { margin: 6px 0 0; font-size: 13px; font-style: italic; color: #3a3a3a; }
+
 @media (prefers-reduced-motion: reduce) {
+  .ik-normal-or-beta-chooser__bird--beta { animation: none; }
   .ik-normal-or-beta-chooser__option { transition: none; }
   .ik-normal-or-beta-chooser__option:hover,
   .ik-normal-or-beta-chooser__option:focus-within { transform: none; }

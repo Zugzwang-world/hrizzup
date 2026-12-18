@@ -11,7 +11,8 @@ Many hand-made sites show a small note when the browser refuses to autoplay musi
 - `.ik-sound-blocked-fireside-bgm` - root and tokens; gets `is-allowed` and `is-playing`
 - `__notice`, `__notice-text`, `__allow` - the blocked-sound bar
 - `__room`, `__window`, `__sign`, `__lines` - the scene
-- `__fireplace`, `__mantel`, `__hearth`, `__flame`, `__log` - the fire
+- `__fireplace`, `__mantel`, `__hearth`, `__flame`, `__log` - the fire (the hearth bricks are pure CSS gradients coloured by `--ik-brick` and `--ik-brick-line`)
+- `__tea` with `__steam`, and `__cat` - the teacup and the sleeping cat on the mantel, inline SVG; the cat breathes slowly while music plays
 - `__label`, `__tag`, `__name`, `__toggle`, `__vol` - the music strip
 
 ## Customise
@@ -30,7 +31,7 @@ Slots: the notice and scene text, the track name, and the chord and melody strin
 No audio is made until "allow sound" is clicked. The toggle then mutes and resumes, the slider sets volume, and the music stops when the tab is hidden. Nothing is stored. To use a real file, replace the engine with an `<audio>` element and call `play()` from the same click.
 
 ## Accessibility
-Real buttons with focus rings, a labelled range input, `aria-pressed` on the toggle. Reduced motion freezes the flames and falling snow.
+Real buttons with focus rings, a labelled range input, `aria-pressed` on the toggle. Reduced motion freezes the flames, falling snow, steam and the cat's breathing.
 
 ## Remix ideas
 - A seaside kiosk: waves instead of flames, gull sounds as crackles.

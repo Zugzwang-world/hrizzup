@@ -1,0 +1,38 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Gemini capsule links with portal - indie-kit</title>
+<link rel="stylesheet" href="style.css">
+</head>
+<body class="ik-demo">
+<main class="ik-demo__stage">
+<!-- ik:start -->
+<section class="ik-gemini-capsule-links-portal" data-ik-mode="client">
+  <header class="ik-gemini-capsule-links-portal__bar">
+    <span class="ik-gemini-capsule-links-portal__lights" aria-hidden="true">● ● ●</span>
+    <span class="ik-gemini-capsule-links-portal__title">capsule-links.txt</span>
+  </header>
+  <div class="ik-gemini-capsule-links-portal__body">
+    <h2 class="ik-gemini-capsule-links-portal__heading">## my capsule, also in small text</h2>
+    <p class="ik-gemini-capsule-links-portal__note">These pages live on the small web, in the Gemini protocol. Open them with a Gemini client, or flip the switch to use a web portal instead.</p>
+    <label class="ik-gemini-capsule-links-portal__switch">
+      <input type="checkbox" class="ik-gemini-capsule-links-portal__toggle">
+      <span class="ik-gemini-capsule-links-portal__switchtext">I have no Gemini client, use the portal</span>
+    </label>
+    <ul class="ik-gemini-capsule-links-portal__list">
+      <li><a href="#" class="ik-gemini-capsule-links-portal__link" data-client="gemini://moss.example/gemlog/" data-portal="portal.example/moss/gemlog/"><span class="ik-gemini-capsule-links-portal__bullet">=&gt;</span> <span class="ik-gemini-capsule-links-portal__addr">gemini://moss.example/gemlog/</span> <span class="ik-gemini-capsule-links-portal__desc">gemlog: weekly dispatches</span></a></li>
+      <li><a href="#" class="ik-gemini-capsule-links-portal__link" data-client="gemini://moss.example/recipes/" data-portal="portal.example/moss/recipes/"><span class="ik-gemini-capsule-links-portal__bullet">=&gt;</span> <span class="ik-gemini-capsule-links-portal__addr">gemini://moss.example/recipes/</span> <span class="ik-gemini-capsule-links-portal__desc">soup, mostly</span></a></li>
+      <li><a href="#" class="ik-gemini-capsule-links-portal__link" data-client="gemini://moss.example/poems.gmi" data-portal="portal.example/moss/poems.gmi"><span class="ik-gemini-capsule-links-portal__bullet">=&gt;</span> <span class="ik-gemini-capsule-links-portal__addr">gemini://moss.example/poems.gmi</span> <span class="ik-gemini-capsule-links-portal__desc">poems about radiators</span></a></li>
+      <li><a href="#" class="ik-gemini-capsule-links-portal__link" data-client="gemini://moss.example/about.gmi" data-portal="portal.example/moss/about.gmi"><span class="ik-gemini-capsule-links-portal__bullet">=&gt;</span> <span class="ik-gemini-capsule-links-portal__addr">gemini://moss.example/about.gmi</span> <span class="ik-gemini-capsule-links-portal__desc">who is moss</span></a></li>
+    </ul>
+    <p class="ik-gemini-capsule-links-portal__status" aria-live="polite">mode: gemini client</p>
+    <p class="ik-gemini-capsule-links-portal__hint">tip: clients such as the ones in the small-web directory are tiny and free.</p>
+  </div>
+</section>
+<!-- ik:end -->
+</main>
+<script src="script.js"></script>
+</body>
+</html>

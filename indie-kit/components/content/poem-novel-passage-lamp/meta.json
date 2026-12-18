@@ -3,12 +3,27 @@
   "name": "Novel passage with lamp",
   "category": "content",
   "pattern": "poem-lyrics-block",
-  "summary": "A quoted passage from an invented novel about a house leaning on its hills, beside a night scene whose windows light with a lamp switch, with text-size buttons.",
-  "tags": ["quote", "novel", "passage", "excerpt", "gothic", "reading"],
-  "aesthetics": ["gothic", "spooky", "stationery"],
+  "summary": "A quoted passage from an invented novel beside a night scene whose windows light at a lamp switch, with text-size buttons.",
+  "tags": [
+    "quote",
+    "novel",
+    "passage",
+    "excerpt",
+    "gothic",
+    "reading"
+  ],
+  "aesthetics": [
+    "gothic",
+    "spooky",
+    "stationery"
+  ],
   "provenance": "observed",
   "sources": [
-    { "site": "hillhouse.neocities.org", "url": "https://hillhouse.neocities.org/", "note": "Features a quoted passage from a novel describing a house standing against its surrounding hills." }
+    {
+      "site": "hillhouse.neocities.org",
+      "url": "https://hillhouse.neocities.org/",
+      "note": "Features a quoted passage from a novel describing a house standing against its surrounding hills."
+    }
   ],
   "tokens": {
     "--ik-font": "serif reading font",
@@ -21,7 +36,12 @@
     "--ik-dim": "page colour when the lamp is off",
     "--ik-size": "text scale multiplier"
   },
-  "slots": ["chapter line", "passage paragraphs", "citation", "scene drawing (inline SVG)"],
+  "slots": [
+    "chapter line",
+    "passage paragraphs",
+    "citation",
+    "scene drawing (inline SVG)"
+  ],
   "js": true,
   "motion": "css",
   "a11y": "Real buttons with aria-pressed for the lamp and labelled text-size buttons; the passage is a blockquote with a figcaption citation; reduced motion stops window glow and fades.",

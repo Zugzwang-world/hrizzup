@@ -1,0 +1,90 @@
+/* Demo backdrop: a dusky sea horizon with pixel waves. */
+.ik-demo { margin: 0; }
+.ik-demo__stage {
+  min-height: 100vh;
+  box-sizing: border-box;
+  display: grid;
+  place-items: center;
+  padding: 18px;
+  background-color: #1f3b57;
+  background-image:
+    repeating-linear-gradient(0deg, transparent 0 22px, rgba(255, 255, 255, 0.07) 22px 24px),
+    linear-gradient(#2b4f73, #16293d);
+}
+
+.ik-dash-divided-dialogue-lines {
+  --ik-font: "Courier New", Courier, monospace;
+  --ik-frame: #f4e8c8;
+  --ik-frame-dark: #7b6a3c;
+  --ik-bar: #27406b;
+  --ik-bar-text: #fff7de;
+  --ik-panel: #14213a;
+  --ik-text: #f6f1e0;
+  --ik-name: #ffd23f;
+  --ik-you: #8fe3c8;
+  --ik-dash: #5f7aa8;
+  --ik-type-speed: 22;
+  box-sizing: border-box;
+  width: min(100%, 780px);
+  font-family: var(--ik-font);
+  color: var(--ik-text);
+  background: var(--ik-frame);
+  border: 4px solid var(--ik-frame-dark);
+  box-shadow: 0 0 0 3px #000, 8px 8px 0 3px rgba(0, 0, 0, 0.5);
+}
+.ik-dash-divided-dialogue-lines__bar { display: flex; justify-content: space-between; align-items: center; gap: 10px; padding: 6px 10px; color: var(--ik-bar-text); background: var(--ik-bar); border-bottom: 3px solid var(--ik-frame-dark); }
+.ik-dash-divided-dialogue-lines__title { font-size: clamp(12px, 2.2vw, 15px); font-weight: 700; }
+.ik-dash-divided-dialogue-lines__pips { display: flex; gap: 5px; }
+.ik-dash-divided-dialogue-lines__pips i { width: 12px; height: 12px; background: var(--ik-frame); border: 2px solid var(--ik-frame-dark); }
+.ik-dash-divided-dialogue-lines__body { display: flex; gap: 12px; padding: 12px; background: var(--ik-frame); }
+.ik-dash-divided-dialogue-lines__portrait { flex: 0 0 auto; margin: 0; align-self: flex-start; color: #3a2e12; text-align: center; font-size: 12px; font-weight: 700; }
+.ik-dash-divided-dialogue-lines__portrait svg { display: block; width: clamp(64px, 16vw, 128px); height: auto; border: 3px solid var(--ik-frame-dark); image-rendering: pixelated; }
+.ik-dash-divided-dialogue-lines__log {
+  flex: 1 1 auto;
+  min-width: 0;
+  height: clamp(230px, 46vh, 330px);
+  box-sizing: border-box;
+  padding: 10px 14px;
+  overflow-y: auto;
+  background: var(--ik-panel);
+  border: 3px solid var(--ik-frame-dark);
+  box-shadow: inset 0 0 0 2px #000;
+}
+.ik-dash-divided-dialogue-lines__log:focus-visible { outline: 3px solid var(--ik-name); outline-offset: 2px; }
+.ik-dash-divided-dialogue-lines__line { margin: 0 0 8px; }
+.ik-dash-divided-dialogue-lines__rule { display: block; height: 0; margin: 0 0 6px; border: 0; border-top: 3px dashed var(--ik-dash); }
+.ik-dash-divided-dialogue-lines__who { margin-right: 0.5em; font-weight: 700; color: var(--ik-name); }
+.ik-dash-divided-dialogue-lines__line--you .ik-dash-divided-dialogue-lines__who { color: var(--ik-you); }
+.ik-dash-divided-dialogue-lines__text { font-size: clamp(14px, 2.6vw, 19px); line-height: 1.45; }
+.ik-dash-divided-dialogue-lines__line--old { opacity: 0.72; }
+.ik-dash-divided-dialogue-lines__actions { display: flex; flex-wrap: wrap; justify-content: flex-end; gap: 8px; padding: 8px 12px 12px; background: var(--ik-frame); }
+.ik-dash-divided-dialogue-lines__next,
+.ik-dash-divided-dialogue-lines__choice {
+  padding: 6px 14px;
+  font: inherit;
+  font-size: clamp(13px, 2.3vw, 16px);
+  font-weight: 700;
+  color: var(--ik-bar-text);
+  background: var(--ik-bar);
+  border: 3px solid var(--ik-frame-dark);
+  box-shadow: 3px 3px 0 var(--ik-frame-dark);
+  cursor: pointer;
+}
+.ik-dash-divided-dialogue-lines__choice { text-align: left; }
+.ik-dash-divided-dialogue-lines__next:hover,
+.ik-dash-divided-dialogue-lines__choice:hover { background: #35558c; }
+.ik-dash-divided-dialogue-lines__next:active,
+.ik-dash-divided-dialogue-lines__choice:active { transform: translate(2px, 2px); box-shadow: 1px 1px 0 var(--ik-frame-dark); }
+.ik-dash-divided-dialogue-lines__next:focus-visible,
+.ik-dash-divided-dialogue-lines__choice:focus-visible { outline: 3px solid #b3261e; outline-offset: 2px; }
+.ik-dash-divided-dialogue-lines__next:not(:disabled) span { animation: ik-dash-divided-dialogue-lines-bob 1.2s steps(2) infinite; }
+
+@keyframes ik-dash-divided-dialogue-lines-bob { 50% { transform: translateY(2px); } }
+@media (max-width: 480px) {
+  .ik-dash-divided-dialogue-lines__body { flex-direction: column; }
+  .ik-dash-divided-dialogue-lines__portrait svg { width: 72px; }
+  .ik-dash-divided-dialogue-lines__portrait { display: flex; align-items: center; gap: 10px; }
+}
+@media (prefers-reduced-motion: reduce) {
+  .ik-dash-divided-dialogue-lines__next span { animation: none; }
+}

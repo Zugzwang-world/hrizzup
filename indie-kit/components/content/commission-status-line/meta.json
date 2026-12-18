@@ -1,0 +1,27 @@
+{
+  "id": "content/commission-status-line",
+  "name": "Commission status sign",
+  "category": "content",
+  "pattern": "commission-status",
+  "summary": "A hanging shop sign that says whether commissions are open or closed, with slot pips and a flip button, driven by one data attribute.",
+  "tags": ["commissions", "status", "open", "closed", "artist", "sign"],
+  "aesthetics": ["handmade", "scene", "minimal"],
+  "provenance": "observed",
+  "sources": [{"site": "koy.fish", "url": "https://koy.fish/", "note": "A single line stating whether commissions are currently open."}],
+  "tokens": {
+    "--ik-open": "colour when open",
+    "--ik-closed": "colour when closed",
+    "--ik-sign": "sign board colour",
+    "--ik-ink": "text colour",
+    "--ik-trim": "wooden frame colour",
+    "--ik-font": "body font",
+    "--ik-display": "big word font",
+    "--ik-swing": "swing time",
+    "--ik-lamp": "button colour"
+  },
+  "slots": ["shop name", "data-ik-status", "data-ik-slots", "data-ik-total"],
+  "js": true,
+  "motion": "css",
+  "a11y": "The state is real text in a polite live region and never colour alone; the flip is a real button and the swing stops under reduced motion.",
+  "seen_on": []
+}

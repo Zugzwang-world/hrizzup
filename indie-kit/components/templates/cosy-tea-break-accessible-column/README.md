@@ -12,8 +12,8 @@ A starter page for a writer or hobbyist who wants a quiet front door that anyone
 2. `__header` - cup drawing, title and tagline
 3. `__nav` - four link clusters (`navbar-button-row`)
 4. `__updates` - recent updates with an RSS link (`changelog-update-log`)
-5. `__listening` - album art and credits, no player (`now-playing-card`)
-6. `__cheers` - short positive notes (`recent-tracks-list`)
+5. `__listening` - album art and credits, no player (`now-playing-card`), then `__tracks`, three earlier plays with weekdays (`recent-tracks-list`)
+6. `__cheers` - short positive notes, a plain list
 7. `__contact` - email shown on request (`contact-links-card`)
 8. `__footer` - display switches (`site-settings-panel`)
 

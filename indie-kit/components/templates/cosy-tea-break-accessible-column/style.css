@@ -75,3 +75,9 @@
 @media (prefers-reduced-motion: reduce) {
   .ik-cosy-tea-break-accessible-column, .ik-cosy-tea-break-accessible-column * { animation: none !important; transition: none !important; }
 }
+
+/* recently played */
+.ik-cosy-tea-break-accessible-column__subhead { font: 600 0.95em var(--ik-font-body, inherit); color: var(--ik-muted); margin: 14px 0 4px; }
+.ik-cosy-tea-break-accessible-column__tracks { margin: 0; padding-left: 22px; }
+.ik-cosy-tea-break-accessible-column__tracks li { padding: 2px 0; }
+.ik-cosy-tea-break-accessible-column__tracks span { color: var(--ik-muted); font-size: 0.9em; }

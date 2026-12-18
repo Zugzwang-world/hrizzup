@@ -1,0 +1,42 @@
+.ik-demo { margin: 0; min-height: 100vh; background: #151515; font-family: Arial, Helvetica, sans-serif; }
+.ik-demo__stage { box-sizing: border-box; min-height: 100vh; padding: clamp(8px, 3vw, 28px); display: flex; align-items: center; justify-content: center;
+  background: repeating-linear-gradient(45deg, #1b1b1b 0 14px, #181818 14px 28px); }
+
+.ik-adspace-parody-strip {
+  --ik-bg: #f4f1e6; --ik-ink: #1a1a1a; --ik-bar: #111; --ik-bar-ink: #f7e24b; --ik-border: #1a1a1a;
+  --ik-font: Arial, Helvetica, sans-serif; --ik-display: Impact, "Arial Narrow Bold", sans-serif; --ik-scroll: 28s;
+  --ik-c1: #e8453c; --ik-c2: #2a7fd6; --ik-c3: #f2a93b; --ik-c4: #7a3fb5; --ik-c5: #2f9e5b; --ik-c6: #d6358b;
+  box-sizing: border-box; width: min(100%, 840px); padding: clamp(10px, 2.5vw, 20px); background: var(--ik-bg); color: var(--ik-ink); font-family: var(--ik-font);
+  border: 4px solid var(--ik-border); box-shadow: 8px 8px 0 #000; }
+.ik-adspace-parody-strip__head { display: flex; align-items: center; gap: 10px 16px; flex-wrap: wrap; padding: 8px 12px; background: var(--ik-bar); color: var(--ik-bar-ink); }
+.ik-adspace-parody-strip__brand { font-family: var(--ik-display); font-size: clamp(1.6rem, 6vw, 2.6rem); letter-spacing: .12em; line-height: 1; }
+.ik-adspace-parody-strip__slogan { flex: 1 1 200px; font-size: .85rem; font-style: italic; color: #fff; }
+.ik-adspace-parody-strip__pause { font: inherit; font-size: .8rem; font-weight: bold; padding: 4px 10px; color: var(--ik-ink); background: var(--ik-bar-ink); border: 2px solid #fff; cursor: pointer; }
+.ik-adspace-parody-strip__pause:focus-visible, .ik-adspace-parody-strip__ad:focus-visible, .ik-adspace-parody-strip__slot:focus-visible { outline: 3px solid #1c5fd6; outline-offset: 2px; }
+.ik-adspace-parody-strip__window { overflow: hidden; margin: 14px 0; border: 3px solid var(--ik-border); background: #fff; padding: 8px 0; }
+.ik-adspace-parody-strip__track { display: flex; gap: 10px; width: max-content; animation: ik-adspace-parody-strip-scroll var(--ik-scroll) linear infinite; }
+.ik-adspace-parody-strip:hover .ik-adspace-parody-strip__track, .ik-adspace-parody-strip--paused .ik-adspace-parody-strip__track { animation-play-state: paused; }
+.ik-adspace-parody-strip__ad { flex: none; width: 234px; height: 100px; box-sizing: border-box; padding: 10px 12px; display: flex; flex-direction: column; justify-content: center; gap: 4px; text-decoration: none; color: #fff; border: 3px solid var(--ik-border); position: relative; overflow: hidden; }
+.ik-adspace-parody-strip__ad::after { content: "AD"; position: absolute; right: 0; top: 0; padding: 0 5px; font-size: .6rem; background: #000; color: #fff; }
+.ik-adspace-parody-strip__ad-name { font-family: var(--ik-display); font-weight: normal; font-size: 1.5rem; letter-spacing: .04em; text-shadow: 2px 2px 0 rgba(0,0,0,.5); }
+.ik-adspace-parody-strip__ad-tag { font-size: .85rem; font-weight: bold; text-shadow: 1px 1px 0 rgba(0,0,0,.6); }
+.ik-adspace-parody-strip__ad--a { background: radial-gradient(circle at 85% 80%, #ffd0c2 0 14px, transparent 15px), var(--ik-c1); }
+.ik-adspace-parody-strip__ad--b { background: repeating-linear-gradient(90deg, var(--ik-c2) 0 12px, #1f66ad 12px 24px); }
+.ik-adspace-parody-strip__ad--c { background: radial-gradient(circle, rgba(255,255,255,.25) 3px, transparent 4px) 0 0 / 14px 14px, #b36a1c; }
+.ik-adspace-parody-strip__ad--d { background: linear-gradient(135deg, var(--ik-c4) 50%, #3b1a63 50%); }
+.ik-adspace-parody-strip__ad--e { background: linear-gradient(180deg, #0f2a4a, #0f2a4a 60%, #25528a); }
+.ik-adspace-parody-strip__ad--f { background: repeating-linear-gradient(-45deg, #8a6a1f 0 10px, #6f5416 10px 20px); }
+.ik-adspace-parody-strip__row { display: grid; grid-template-columns: repeat(3, 1fr); gap: 10px; }
+.ik-adspace-parody-strip__slot { display: flex; flex-direction: column; gap: 4px; justify-content: center; text-align: center; padding: 14px 8px; min-height: 76px; box-sizing: border-box; text-decoration: none; color: var(--ik-ink); border: 3px dashed var(--ik-border); background: #fff9b8; }
+.ik-adspace-parody-strip__slot b { font-family: var(--ik-display); font-weight: normal; font-size: 1.25rem; letter-spacing: .05em; }
+.ik-adspace-parody-strip__slot span { font-size: .8rem; }
+.ik-adspace-parody-strip__slot--alt { background: #c9f0d2; }
+.ik-adspace-parody-strip__fine { margin: 12px 0 0; font-size: .75rem; text-align: center; }
+@keyframes ik-adspace-parody-strip-scroll { to { transform: translateX(calc(-50% - 5px)); } }
+@media (max-width: 560px) { .ik-adspace-parody-strip__row { grid-template-columns: 1fr; } }
+@media (prefers-reduced-motion: reduce) { .ik-adspace-parody-strip__track { animation: none; } .ik-adspace-parody-strip__window { overflow-x: auto; } }
+@media (max-width: 480px) {
+  .ik-adspace-parody-strip__ad { width: min(180px, 62vw); height: auto; min-height: 84px; padding: 8px 10px; }
+  .ik-adspace-parody-strip__ad-name { font-size: 1.15rem; overflow-wrap: anywhere; }
+  .ik-adspace-parody-strip__ad-tag { font-size: .75rem; }
+}

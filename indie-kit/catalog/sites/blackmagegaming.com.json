@@ -1,0 +1,9 @@
+{"site":"blackmagegaming.com","url":"https://blackmagegaming.com","title":"Black Mage Gaming","fetched":["https://blackmagegaming.com/"],"summary":"Handcoded retro gaming personal site with icon-button nav, update log and an anti-AI badge. Single column with horizontal rules.","aesthetics":["retro","gaming","handcoded"],"palette":[],"fonts":[],"layout":"Banner, row of nine icon buttons, title and tagline, badges, dated update log with rules, footer.","elements":[
+{"pattern":"icon-button-nav","category":"navigation","where":"https://blackmagegaming.com/","desc":"Nine icon buttons: checklist, about, guestbook, frogs, games, blog, updates, goodies, links.","standout":false},
+{"pattern":"site-badges-made-with","category":"social","where":"https://blackmagegaming.com/","desc":"Badges for handcoded, mobile unfriendly and made by a human not AI.","standout":false},
+{"pattern":"link-back-button-code","category":"social","where":"https://blackmagegaming.com/","desc":"Link back button with copyable HTML snippet.","standout":false},
+{"pattern":"changelog-update-log","category":"content","where":"https://blackmagegaming.com/","desc":"Dated new-update section.","standout":false},
+{"pattern":"screenshot-gallery-retro","category":"media","where":"https://blackmagegaming.com/","desc":"GIF strip of classic arcade games in an Arcade section.","standout":false},
+{"pattern":"tooltip-balloon","category":"windows","where":"https://blackmagegaming.com/","desc":"Desktop-style game icon in footer with tooltip showing a fake file path.","standout":true},
+{"pattern":"new:site-goals-list","category":"content","where":"https://blackmagegaming.com/","desc":"'my goals for this site are' list.","standout":false}],
+"third_party":["Neocities"],"notable":"Desktop icon footer with file path tooltip."}

@@ -1,0 +1,34 @@
+{
+  "id": "widgets/moon-table-footer",
+  "name": "Moon table footer",
+  "category": "widgets",
+  "pattern": "moon-table-footer",
+  "summary": "A table-built page footer with an About-the-moon banner and a row of eight tiny bobbing moon phases, tonight's one glowing.",
+  "tags": ["footer", "moon", "table", "phases", "banner", "night", "widget"],
+  "aesthetics": ["cottagecore", "nature", "web1"],
+  "provenance": "observed",
+  "sources": [
+    {
+      "site": "forestfolke.neocities.org",
+      "url": "https://forestfolke.neocities.org/",
+      "note": "The footer was a table holding an about-the-moon banner with a row of tiny animated pictures under it."
+    }
+  ],
+  "tokens": {
+    "--ik-font": "serif font",
+    "--ik-sky": "deep sky colour",
+    "--ik-sky-2": "lighter sky colour",
+    "--ik-text": "main text colour",
+    "--ik-dim": "secondary text colour",
+    "--ik-lit": "lit part of the moon",
+    "--ik-shade": "dark part of the moon",
+    "--ik-line": "table lines",
+    "--ik-glow": "tonight's phase glow",
+    "--ik-twinkle": "bob period of the little moons"
+  },
+  "slots": ["table caption", "banner scene and sentence", "phase facts (FACTS in script.js)", "footer small print"],
+  "js": true,
+  "motion": "css",
+  "a11y": "A real table with a caption; each phase is a button with aria-pressed and its explanation is announced politely; labels drop below 480px but the readout names the phase; bobbing stops with reduced motion.",
+  "seen_on": []
+}

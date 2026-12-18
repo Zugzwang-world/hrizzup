@@ -59,6 +59,31 @@
   ];
   document.querySelectorAll('.ik-microblog-scrapbook-gif-wall').forEach((root) => {
     const amp = root.querySelector('[data-webamp]');
+    const wall = root.querySelector('.ik-microblog-scrapbook-gif-wall__wall');
+    let lastCols = 0;
+    const fillWall = () => {
+      if (!wall) return;
+      const cols = getComputedStyle(wall).gridTemplateColumns.split(' ').filter(Boolean).length;
+      if (!cols || cols === lastCols) return;
+      lastCols = cols;
+      wall.querySelectorAll('[data-ik-filler]').forEach((n) => n.remove());
+      let area = 0;
+      wall.querySelectorAll('.ik-microblog-scrapbook-gif-wall__t').forEach((t) => {
+        const c = t.classList;
+        const w = c.contains('ik-microblog-scrapbook-gif-wall__t--w3') ? 3 : c.contains('ik-microblog-scrapbook-gif-wall__t--w2') ? 2 : 1;
+        area += Math.min(w, cols) * (c.contains('ik-microblog-scrapbook-gif-wall__t--h2') ? 2 : 1);
+      });
+      const need = (cols - (area % cols)) % cols;
+      for (let i = 0; i < need; i += 1) {
+        const li = document.createElement('li');
+        li.className = 'ik-microblog-scrapbook-gif-wall__t ik-microblog-scrapbook-gif-wall__t--pat' + ((i % 6) + 1);
+        li.setAttribute('data-ik-filler', '');
+        li.setAttribute('aria-hidden', 'true');
+        wall.appendChild(li);
+      }
+    };
+    fillWall();
+    if (wall && 'ResizeObserver' in window) new ResizeObserver(fillWall).observe(wall);
     const synth = createSynth(TRACKS);
     const playBtn = root.querySelector('[data-w="play"]');
     const ttl = root.querySelector('[data-wtitle]'); const tm = root.querySelector('[data-wtime]');

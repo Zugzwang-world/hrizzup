@@ -1,0 +1,10 @@
+{"site":"lupinus.neocities.org","url":"https://lupinus.neocities.org","title":"Vamp's Nest","fetched":["https://lupinus.neocities.org/"],"summary":"Political, goth-leaning three-column personal hub with image-button nav, charity buttons, ad space and manifesto. Dense with webrings.","aesthetics":["goth","activist","maximalist"],"palette":[],"fonts":[],"layout":"Centre column with left and right sidebars, section dividers by a red line image.","elements":[
+{"pattern":"holy-grail-three-column","category":"layouts","where":"https://lupinus.neocities.org/","desc":"Centre content with left sidebar of resources and neighbour buttons and right sidebar of magazine and OC pages.","standout":false},
+{"pattern":"navbar-button-row","category":"navigation","where":"https://lupinus.neocities.org/","desc":"Image buttons for home, gallery, cast, blinkies, shrines, ecology, readz, blurg.","standout":false},
+{"pattern":"link-back-button-code","category":"social","where":"https://lupinus.neocities.org/","desc":"Link-back button with raw snippet.","standout":false},
+{"pattern":"new:adspace-strip","category":"decorations","where":"https://lupinus.neocities.org/","desc":"Parody ADSPACE strip of images for friends' sites.","standout":true},
+{"pattern":"changelog-update-log","category":"content","where":"https://lupinus.neocities.org/","desc":"Update log and to-do list.","standout":false},
+{"pattern":"cliques-fanlistings","category":"social","where":"https://lupinus.neocities.org/","desc":"Fanlists and webrings grid.","standout":false},
+{"pattern":"divider-pixel-set","category":"decorations","where":"https://lupinus.neocities.org/","desc":"Red line dividers between sections.","standout":false},
+{"pattern":"before-you-follow-block","category":"content","where":"https://lupinus.neocities.org/","desc":"Site manifesto section titled why it's political.","standout":false}],
+"third_party":["Letterboxd","Tumblr","Bluesky","YouTube"],"notable":"Adspace strip and manifesto block."}

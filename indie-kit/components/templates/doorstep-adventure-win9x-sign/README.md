@@ -13,7 +13,7 @@ A tiny front door for a site that is not finished yet. The whole page is one old
 - `__scene` - the pixel-ish doorstep drawing
 - `__narration` - the story, the live log and the verb list (`text-adventure`)
 - `__sign` - hazard plate and marker note (`notice-warning-boxes`)
-- `__bonus` and `__robots` - the "important special bonus page" that opens a fake plain text file (`hidden-secret-link`)
+- `__bonus` and `__robots` - the mislabelled "top secret extra room" link that opens a fake plain text file (`hidden-secret-link`)
 - `__credits` - credits link (`credits-list`)
 - `__status` - items and turns counters
 

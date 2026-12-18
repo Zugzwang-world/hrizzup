@@ -1,12 +1,79 @@
 {
   "category": "widgets",
-  "generated": "2026-12-18T12:39:33.860Z",
-  "observed_patterns": 13,
+  "generated": "2026-12-18T14:25:14.961Z",
+  "observed_patterns": 28,
   "patterns": [
+    {
+      "pattern": "theme-switcher",
+      "hint": "palette switcher remembered locally",
+      "count": 10,
+      "observations": [
+        {
+          "site": "aacil.neocities.org",
+          "where": "https://aacil.neocities.org/",
+          "desc": "Light, Cream and Dark options.",
+          "standout": true
+        },
+        {
+          "site": "bluemoonfalls.com",
+          "where": "https://bluemoonfalls.com/",
+          "desc": "Footer dropdown changes both the colour scheme and the header graphics of the whole site.",
+          "standout": true
+        },
+        {
+          "site": "cinni.net",
+          "where": "https://cinni.net/",
+          "desc": "A change-theme link near the top; a theme page offers skins, desktop icons, layouts and css snippets as a two-column grid of link cards.",
+          "standout": true
+        },
+        {
+          "site": "kiwimeowo.neocities.org",
+          "where": "https://kiwimeowo.neocities.org/",
+          "desc": "Selector for auto, morning, afternoon, sunset, night themes.",
+          "standout": true
+        },
+        {
+          "site": "localghost.dev",
+          "where": "https://localghost.dev/",
+          "desc": "Heading 'Choose a theme!' over icon buttons for seven themes (lofi city, garden, minimalist, 2003, vaporwave, 1999 and more) that reskin the whole site.",
+          "standout": true
+        },
+        {
+          "site": "nenrikido.neocities.org",
+          "where": "https://nenrikido.neocities.org/",
+          "desc": "Five emoji buttons switch the whole theme, with matching theme poll.",
+          "standout": true
+        },
+        {
+          "site": "frills.dev",
+          "where": "https://frills.dev/",
+          "desc": "Toggle dark theme control; light and dark both supported.",
+          "standout": false
+        },
+        {
+          "site": "ginacities.com",
+          "where": "https://ginacities.com/",
+          "desc": "Moon icon toggles dark mode at the top.",
+          "standout": false
+        },
+        {
+          "site": "shens.world",
+          "where": "https://shens.world/",
+          "desc": "Sun/moon symbol in the header, probably a light/dark toggle.",
+          "standout": false
+        },
+        {
+          "site": "zumi.neocities.org",
+          "where": "https://zumi.neocities.org/",
+          "desc": "Text label naming the current theme ('Original') as a switcher.",
+          "standout": false
+        }
+      ]
+    },
     {
       "pattern": "site-settings-panel",
       "hint": "toggles for motion, sound and cursor effects",
-      "count": 3,
+      "count": 8,
       "observations": [
         {
           "site": "frammyjammy.com",
@@ -21,22 +88,64 @@
           "standout": true
         },
         {
+          "site": "neocities.corru.observer",
+          "where": "https://neocities.corru.observer/",
+          "desc": "Visual preferences as two-option toggles: quality, interface size, palette, backdrop intensity, widescreen, plus control preferences.",
+          "standout": true
+        },
+        {
+          "site": "petrapixel.neocities.org",
+          "where": "https://petrapixel.neocities.org/",
+          "desc": "Four small GIF toggles at the top for dark mode, font, reduced motion and sounds, plus skip-to-content link.",
+          "standout": true
+        },
+        {
           "site": "ransei.neocities.org",
           "where": "https://ransei.neocities.org/",
           "desc": "A note explains how to disable animations and GIFs before entering.",
           "standout": true
+        },
+        {
+          "site": "skep.place",
+          "where": "https://skep.place/",
+          "desc": "Footer toggles for light/dark, a 'Radioactive' mode and OpenDyslexic font.",
+          "standout": true
+        },
+        {
+          "site": "swiftyshq.neocities.org",
+          "where": "https://swiftyshq.neocities.org/",
+          "desc": "Skiplinks and alternate site styles for colour contrast mentioned.",
+          "standout": false
+        },
+        {
+          "site": "unicodeangel.neocities.org",
+          "where": "https://unicodeangel.neocities.org/",
+          "desc": "'TURN OFF' toggle for moving background.",
+          "standout": false
         }
       ]
     },
     {
       "pattern": "todo-list",
       "hint": "todo list remembered locally",
-      "count": 3,
+      "count": 6,
       "observations": [
         {
           "site": "caramelfevers.neocities.org",
           "where": "https://caramelfevers.neocities.org/home",
           "desc": "A public bulleted to-do list of planned site features.",
+          "standout": false
+        },
+        {
+          "site": "cloverstar.neocities.org",
+          "where": "https://cloverstar.neocities.org/",
+          "desc": "To-do heading at the bottom, currently empty.",
+          "standout": false
+        },
+        {
+          "site": "gamera.neocities.org",
+          "where": "https://gamera.neocities.org/",
+          "desc": "Star-bullet to-do with finished items struck out.",
           "standout": false
         },
         {
@@ -46,9 +155,128 @@
           "standout": false
         },
         {
+          "site": "nenrikido.neocities.org",
+          "where": "https://nenrikido.neocities.org/",
+          "desc": "Struck-through and open items, each with a new gif.",
+          "standout": false
+        },
+        {
           "site": "nyaa.neocities.org",
           "where": "https://nyaa.neocities.org/",
           "desc": "Static to-do list with struck-through finished items.",
+          "standout": false
+        }
+      ]
+    },
+    {
+      "pattern": "achievement-badges",
+      "hint": "locked and unlocked achievements",
+      "count": 3,
+      "observations": [
+        {
+          "site": "ichomancer.com",
+          "where": "https://ichomancer.com/",
+          "desc": "Achievements panel with close control.",
+          "standout": true
+        },
+        {
+          "site": "lilithpup.dev",
+          "where": "https://lilithpup.dev/",
+          "desc": "Window-style modal with close icon listing achievement categories and a hall of fame with pixel avatars.",
+          "standout": true
+        },
+        {
+          "site": "ne0nbandit.art",
+          "where": "https://ne0nbandit.art/",
+          "desc": "Hidden achievements advertised in the warning list.",
+          "standout": false
+        }
+      ]
+    },
+    {
+      "pattern": "media-log-table",
+      "hint": "sortable log of films or games with ratings",
+      "count": 3,
+      "observations": [
+        {
+          "site": "gamera.neocities.org",
+          "where": "https://gamera.neocities.org/gamelog",
+          "desc": "Review entries in tables: cover, title row, developer/year/platform row, long review; year pager with star-bracketed current year.",
+          "standout": true
+        },
+        {
+          "site": "caehdus.neocities.org",
+          "where": "https://caehdus.neocities.org/",
+          "desc": "Link to a media-logs, layouts and inventory section.",
+          "standout": false
+        },
+        {
+          "site": "miela583.neocities.org",
+          "where": "https://miela583.neocities.org/",
+          "desc": "Game Index page implied as the log of every game.",
+          "standout": false
+        }
+      ]
+    },
+    {
+      "pattern": "site-age-counter",
+      "hint": "site is N days old",
+      "count": 3,
+      "observations": [
+        {
+          "site": "anlucas.neocities.org",
+          "where": "https://anlucas.neocities.org/",
+          "desc": "Plaque gif with copyright line and 'est.' date.",
+          "standout": false
+        },
+        {
+          "site": "keymapsgb.neocities.org",
+          "where": "https://keymapsgb.neocities.org/",
+          "desc": "History note: 2004 Geocities, 2009 Google Sites, 2021 Neocities, with view count.",
+          "standout": false
+        },
+        {
+          "site": "unicodeangel.neocities.org",
+          "where": "https://unicodeangel.neocities.org/",
+          "desc": "Created on and last updated timecode table.",
+          "standout": false
+        }
+      ]
+    },
+    {
+      "pattern": "my-local-time",
+      "hint": "it is 3am for me clock with greeting",
+      "count": 2,
+      "observations": [
+        {
+          "site": "frills.dev",
+          "where": "https://frills.dev/",
+          "desc": "Local time line in bio.",
+          "standout": false
+        },
+        {
+          "site": "howsoonisnow.org",
+          "where": "https://howsoonisnow.org/",
+          "desc": "You stopped by from with time-of-day, weather and moon icons.",
+          "standout": false
+        }
+      ]
+    },
+    {
+      "pattern": "progress-goal-bars",
+      "hint": "goal progress bars",
+      "count": 2,
+      "observations": [
+        {
+          "site": "silvallyplushie.neocities.org",
+          "where": "https://silvallyplushie.neocities.org/",
+          "desc": "Site progress list: each work-in-progress page with percent label, note and image divider as a bar.",
+          "standout": true
+        },
+        {
+          "site": "itinerae.shop",
+          "where": "https://itinerae.shop/",
+          "desc": "Project status table of project, details, status.",
           "standout": false
         }
       ]
@@ -62,19 +290,6 @@
           "site": "aliceinavocadoland.neocities.org",
           "where": "https://aliceinavocadoland.neocities.org/",
           "desc": "Each text section ends with a 'click once to hide text' line that collapses it.",
-          "standout": false
-        }
-      ]
-    },
-    {
-      "pattern": "achievement-badges",
-      "hint": "locked and unlocked achievements",
-      "count": 1,
-      "observations": [
-        {
-          "site": "ne0nbandit.art",
-          "where": "https://ne0nbandit.art/",
-          "desc": "Hidden achievements advertised in the warning list.",
           "standout": false
         }
       ]
@@ -132,6 +347,32 @@
       ]
     },
     {
+      "pattern": "drawing-pad",
+      "hint": "drawing pad",
+      "count": 1,
+      "observations": [
+        {
+          "site": "howsoonisnow.org",
+          "where": "https://howsoonisnow.org/",
+          "desc": "DRAW 4 ME! canvas with undo, fill, eraser, brush size, Submit, Clear, Download.",
+          "standout": true
+        }
+      ]
+    },
+    {
+      "pattern": "gacha-capsule-machine",
+      "hint": "capsule machine with random prize",
+      "count": 1,
+      "observations": [
+        {
+          "site": "jamesland.org",
+          "where": "https://jamesland.org/",
+          "desc": "Prize machine with sound clip and image button.",
+          "standout": true
+        }
+      ]
+    },
+    {
       "pattern": "inventory-grid",
       "hint": "item inventory grid with tooltips",
       "count": 1,
@@ -140,6 +381,58 @@
           "site": "altalenae.neocities.org",
           "where": "https://altalenae.neocities.org/inventory.html",
           "desc": "Inventory section with sub-pages for trinkets, dvds and bag, entered from a row of six inline links under a rule.",
+          "standout": true
+        }
+      ]
+    },
+    {
+      "pattern": "moon-phase",
+      "hint": "current moon phase computed locally",
+      "count": 1,
+      "observations": [
+        {
+          "site": "nenrikido.neocities.org",
+          "where": "https://nenrikido.neocities.org/",
+          "desc": "Lunar section: the moon today.",
+          "standout": false
+        }
+      ]
+    },
+    {
+      "pattern": "new:data-import-export-panel",
+      "hint": "",
+      "count": 1,
+      "observations": [
+        {
+          "site": "neocities.corru.observer",
+          "where": "https://neocities.corru.observer/",
+          "desc": "Import file, export file, select, delete buttons plus string import and a URL list textarea with Save.",
+          "standout": true
+        }
+      ]
+    },
+    {
+      "pattern": "new:emote-count-digit-gifs",
+      "hint": "",
+      "count": 1,
+      "observations": [
+        {
+          "site": "nukochannel.neocities.org",
+          "where": "https://nukochannel.neocities.org/",
+          "desc": "Current number of emotes shown as four heart-number gif digits.",
+          "standout": true
+        }
+      ]
+    },
+    {
+      "pattern": "new:fan-tool-pages",
+      "hint": "",
+      "count": 1,
+      "observations": [
+        {
+          "site": "bluemoonfalls.com",
+          "where": "https://bluemoonfalls.com/",
+          "desc": "Interactive game tools (move reminder, distribution station, egg previewer) as site's main pages.",
           "standout": true
         }
       ]
@@ -158,6 +451,32 @@
       ]
     },
     {
+      "pattern": "new:manual-joke-counter",
+      "hint": "",
+      "count": 1,
+      "observations": [
+        {
+          "site": "njn.neocities.org",
+          "where": "https://njn.neocities.org/",
+          "desc": "Counter reading 'There is currently 0 jokes', stated as hand-updated.",
+          "standout": true
+        }
+      ]
+    },
+    {
+      "pattern": "new:moon-table-footer",
+      "hint": "",
+      "count": 1,
+      "observations": [
+        {
+          "site": "forestfolke.neocities.org",
+          "where": "https://forestfolke.neocities.org/",
+          "desc": "About the moon banner table in the footer with a row of tiny GIFs.",
+          "standout": true
+        }
+      ]
+    },
+    {
       "pattern": "new:self-hosted-webtools-links",
       "hint": "",
       "count": 1,
@@ -167,6 +486,45 @@
           "where": "https://xiokka.neocities.org/",
           "desc": "Row of quick links to home-made tools: a notepad, web phone, a web-ring builder widget and small projects.",
           "standout": true
+        }
+      ]
+    },
+    {
+      "pattern": "new:time-of-day-picker",
+      "hint": "",
+      "count": 1,
+      "observations": [
+        {
+          "site": "localghost.dev",
+          "where": "https://localghost.dev/",
+          "desc": "Sun icon with text options Now, Sunrise, Daytime, Sunset, Night that force the site's lighting/palette to that time.",
+          "standout": true
+        }
+      ]
+    },
+    {
+      "pattern": "on-this-day",
+      "hint": "word or fact of the day",
+      "count": 1,
+      "observations": [
+        {
+          "site": "thegardenofmadeline.neocities.org",
+          "where": "https://thegardenofmadeline.neocities.org/",
+          "desc": "Wiki of the Day link.",
+          "standout": false
+        }
+      ]
+    },
+    {
+      "pattern": "search-filter-list",
+      "hint": "client-side search and filter",
+      "count": 1,
+      "observations": [
+        {
+          "site": "keymapsgb.neocities.org",
+          "where": "https://keymapsgb.neocities.org/",
+          "desc": "Search pages for railways and airfields.",
+          "standout": false
         }
       ]
     },
@@ -182,54 +540,32 @@
           "standout": false
         }
       ]
-    },
-    {
-      "pattern": "theme-switcher",
-      "hint": "palette switcher remembered locally",
-      "count": 1,
-      "observations": [
-        {
-          "site": "kiwimeowo.neocities.org",
-          "where": "https://kiwimeowo.neocities.org/",
-          "desc": "Selector for auto, morning, afternoon, sunset, night themes.",
-          "standout": true
-        }
-      ]
     }
   ],
   "taxonomy_patterns_not_seen": [
     "clock-flip",
-    "moon-phase",
     "weather-mood-box",
     "countdown-timer",
-    "site-age-counter",
     "fortune-cookie",
     "magic-8-ball",
     "tarot-daily-draw",
     "dice-roller",
     "random-quote",
     "sticky-notepad",
-    "drawing-pad",
     "pixel-art-editor",
     "quiz-personality",
     "bingo-card",
     "rating-stars",
-    "progress-goal-bars",
     "rpg-stats-sheet",
-    "search-filter-list",
     "text-size-panel",
-    "media-log-table",
     "year-in-pixels",
-    "my-local-time",
     "zodiac-wheel",
     "plant-growth",
-    "on-this-day",
     "places-map-pins",
     "digital-garden-status",
     "stopwatch-pomodoro",
     "calculator-retro",
     "spin-wheel",
-    "gacha-capsule-machine",
     "daily-checkin-streak",
     "password-door"
   ]

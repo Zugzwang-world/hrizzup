@@ -1,0 +1,40 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Map sticker collecting book - indie-kit</title>
+<link rel="stylesheet" href="style.css">
+</head>
+<body class="ik-demo">
+<main class="ik-demo__stage">
+<!-- ik:start -->
+<section class="ik-map-sticker-collecting-book" data-ik-finish="glossy">
+  <h2 class="ik-map-sticker-collecting-book__title">Pocket Atlas Sticker Trip</h2>
+  <p class="ik-map-sticker-collecting-book__how"><b>How to play:</b> tap a pin on the map to visit a town and bring home its sticker. Fill the book! Pick a finish for the stickers you collect.</p>
+  <div class="ik-map-sticker-collecting-book__layout">
+    <div class="ik-map-sticker-collecting-book__map" role="group" aria-label="Map of towns">
+      <button type="button" class="ik-map-sticker-collecting-book__pin" data-i="0" data-x="14%" data-y="28%">Pond</button>
+      <button type="button" class="ik-map-sticker-collecting-book__pin" data-i="1" data-x="42%" data-y="14%">Kite</button>
+      <button type="button" class="ik-map-sticker-collecting-book__pin" data-i="2" data-x="74%" data-y="30%">Lamp</button>
+      <button type="button" class="ik-map-sticker-collecting-book__pin" data-i="3" data-x="26%" data-y="62%">Boat</button>
+      <button type="button" class="ik-map-sticker-collecting-book__pin" data-i="4" data-x="56%" data-y="52%">Tree</button>
+      <button type="button" class="ik-map-sticker-collecting-book__pin" data-i="5" data-x="80%" data-y="74%">Moon</button>
+    </div>
+    <div class="ik-map-sticker-collecting-book__book">
+      <div class="ik-map-sticker-collecting-book__finishes" role="radiogroup" aria-label="Sticker finish">
+        <button type="button" role="radio" aria-checked="true" data-finish="glossy">Glossy</button>
+        <button type="button" role="radio" aria-checked="false" data-finish="clear">Clear</button>
+        <button type="button" role="radio" aria-checked="false" data-finish="holo">Hologram</button>
+      </div>
+      <ul class="ik-map-sticker-collecting-book__slots"></ul>
+      <p class="ik-map-sticker-collecting-book__count" aria-live="polite">0 of 6 stickers</p>
+      <button type="button" class="ik-map-sticker-collecting-book__reset">Empty the book</button>
+    </div>
+  </div>
+</section>
+<!-- ik:end -->
+</main>
+<script src="script.js"></script>
+</body>
+</html>

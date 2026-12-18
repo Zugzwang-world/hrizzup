@@ -54,8 +54,8 @@
   margin: 0;
   padding: 6px 4px;
   display: grid;
-  grid-template-columns: repeat(auto-fill, minmax(min(100%, 190px), 1fr));
-  gap: 16px 14px;
+  grid-template-columns: repeat(auto-fill, minmax(min(100%, 168px), 1fr));
+  gap: 14px 14px;
 }
 .ik-mixed-source-quote-wall__card {
   position: relative;
@@ -66,9 +66,10 @@
   transition: transform 0.25s ease, box-shadow 0.25s ease;
 }
 .ik-mixed-source-quote-wall__card[hidden] { display: none; }
-.ik-mixed-source-quote-wall__card:nth-child(3n+1) { transform: rotate(-1.6deg); }
-.ik-mixed-source-quote-wall__card:nth-child(3n+2) { transform: rotate(1.2deg); }
-.ik-mixed-source-quote-wall__card:nth-child(3n) { transform: rotate(-0.4deg); }
+.ik-mixed-source-quote-wall__card:nth-child(4n+1) { transform: rotate(-1.6deg); }
+.ik-mixed-source-quote-wall__card:nth-child(4n+2) { transform: rotate(1.2deg); }
+.ik-mixed-source-quote-wall__card:nth-child(4n+3) { transform: rotate(-0.6deg); }
+.ik-mixed-source-quote-wall__card:nth-child(4n) { transform: rotate(1.8deg); }
 .ik-mixed-source-quote-wall__card::before {
   content: "";
   position: absolute;
@@ -85,7 +86,7 @@
 .ik-mixed-source-quote-wall__card p { margin: 0 0 8px; font: italic 16px/1.35 var(--ik-serif); }
 .ik-mixed-source-quote-wall__card footer { font-size: 12px; line-height: 1.35; }
 .ik-mixed-source-quote-wall__card cite { font-style: italic; }
-.ik-mixed-source-quote-wall__card--picked {
+.ik-mixed-source-quote-wall__card.ik-mixed-source-quote-wall__card--picked {
   transform: rotate(0deg) scale(1.08);
   z-index: 1;
   box-shadow: 0 0 0 4px var(--ik-hi), 6px 8px 0 rgba(0, 0, 0, 0.5);

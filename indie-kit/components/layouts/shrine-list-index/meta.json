@@ -1,0 +1,35 @@
+{
+  "id": "layouts/shrine-list-index",
+  "name": "Shrine list index",
+  "category": "layouts",
+  "pattern": "shrine-page",
+  "summary": "A whole-page layout that lists a fan's shrines to stories and characters as emblem cards with status badges and a working filter.",
+  "tags": ["shrines", "fandom", "directory", "layout", "list", "fan-page", "sidebar"],
+  "aesthetics": ["cottagecore", "handmade", "stationery"],
+  "provenance": "observed",
+  "sources": [
+    {
+      "site": "funnyorangecat.neocities.org",
+      "url": "https://funnyorangecat.neocities.org/",
+      "note": "The page was a list of shrines, each devoted to a fandom or a character."
+    }
+  ],
+  "tokens": {
+    "--ik-font": "serif font",
+    "--ik-hand": "sans font for menus",
+    "--ik-bg": "page colour",
+    "--ik-ink": "text colour",
+    "--ik-head": "banner and link colour",
+    "--ik-head-2": "banner shadow and footer colour",
+    "--ik-card": "shrine card colour",
+    "--ik-line": "borders and shadows",
+    "--ik-accent": "hover and current-page accent",
+    "--ik-open": "open badge colour",
+    "--ik-wip": "building badge colour"
+  },
+  "slots": ["site title and tagline", "menu links", "shrine cards (name, kind, status, date, emblem)", "footer note"],
+  "js": true,
+  "motion": "none",
+  "a11y": "Landmarked header, nav, section and footer; filter buttons use aria-pressed and the shown-count updates; status is written as text, not just colour.",
+  "seen_on": []
+}

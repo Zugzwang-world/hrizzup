@@ -16,7 +16,7 @@
   --ik-font: "Trebuchet MS", Tahoma, sans-serif;
   --ik-mono: "Courier New", Courier, monospace;
   --ik-slide-time: .45s;
-  position: relative; box-sizing: border-box; min-height: 100vh; padding: 20px; display: grid; grid-template-columns: minmax(0, 1fr) minmax(0, 420px); gap: 20px; align-items: center;
+  position: relative; box-sizing: border-box; min-height: 30rem; padding: 20px; display: grid; grid-template-columns: minmax(0, 1fr) minmax(0, 420px); gap: 20px; align-items: center;
   font-family: var(--ik-font); color: var(--ik-ink); overflow: hidden;
   background:
     radial-gradient(ellipse 60% 70% at 25% 60%, rgba(255, 214, 120, var(--ik-glow, 0)), transparent 70%),
@@ -91,3 +91,6 @@
 @media (prefers-reduced-motion: reduce) {
   .ik-trophy-room-popup-panel *, .ik-trophy-room-popup-panel *::before { transition: none !important; animation: none !important; }
 }
+
+/* Demo only: the stage fills the viewport; lifted, the block keeps its own rem height. */
+.ik-demo__stage .ik-trophy-room-popup-panel { min-height: 100vh; }

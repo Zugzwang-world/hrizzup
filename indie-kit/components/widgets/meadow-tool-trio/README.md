@@ -13,6 +13,7 @@ Interactive game tools as a site's main pages, as seen on [bluemoonfalls.com](ht
 - `__tabs`, `__tab` - the tablist
 - `__screen`, `__panel` - the LCD and the three tool panels
 - `__chip`, `__move`, `__slider` - controls in the move reminder
+- `__slots`, `__slot`, `__slot-num`, `__slot-name`, `__slot-type` - the four numbered set slots (`__slot--empty` when unfilled)
 - `__gifts`, `__gift`, `__tag`, `__claim` - the distribution list
 - `__egg`, `__meter`, `__odds`, `__go` - the egg previewer
 

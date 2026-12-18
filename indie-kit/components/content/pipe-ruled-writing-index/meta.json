@@ -1,0 +1,33 @@
+{
+  "id": "content/pipe-ruled-writing-index",
+  "name": "Pipe-ruled writing index",
+  "category": "content",
+  "pattern": "stats-table-retro",
+  "summary": "A plain-text writing index: topic headings with pipe-ruled tables of titles, published and updated dates, and a live filter.",
+  "tags": ["index", "writing", "table", "dates", "archive", "plaintext"],
+  "aesthetics": ["web1", "terminal", "minimal"],
+  "provenance": "observed",
+  "sources": [
+    {
+      "site": "eldritchdata.neocities.org",
+      "url": "https://eldritchdata.neocities.org/",
+      "note": "Writing is listed in pipe-separated tables of title, published and updated dates, grouped under topic headings."
+    }
+  ],
+  "tokens": {
+    "--ik-font": "monospace font",
+    "--ik-bg": "page colour",
+    "--ik-ink": "text colour",
+    "--ik-link": "link colour",
+    "--ik-visited": "visited link colour",
+    "--ik-head": "topic heading colour",
+    "--ik-pipe": "pipe and rule colour",
+    "--ik-mark": "highlight colour",
+    "--ik-border": "frame colour"
+  },
+  "slots": ["page title and lead", "topic headings", "rows of title, published, updated"],
+  "js": true,
+  "motion": "none",
+  "a11y": "Real tables with scoped headers; the pipes are drawn with CSS so they are not read out; the filter is a labelled search input.",
+  "seen_on": []
+}

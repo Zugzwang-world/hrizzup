@@ -87,7 +87,7 @@
 .ik-shouting-heading-ring-nav-chaos-page__mid { display: grid; grid-template-columns: minmax(150px, 220px) 1fr; gap: 16px; }
 .ik-shouting-heading-ring-nav-chaos-page__button, .ik-shouting-heading-ring-nav-chaos-page__guestbook { padding: 10px 14px; background: var(--ik-surface); border: 4px solid var(--ik-border); }
 .ik-shouting-heading-ring-nav-chaos-page__button { background: var(--ik-accent-2); transform: rotate(-1deg); }
-.ik-shouting-heading-ring-nav-chaos-page__btn88 {
+.ik-shouting-heading-ring-nav-chaos-page a.ik-shouting-heading-ring-nav-chaos-page__btn88 {
   display: block; width: 88px; height: 31px; margin: 6px 0 10px; font: 400 12px/13px var(--ik-heading-font); text-align: center; text-decoration: none; letter-spacing: 0.06em; padding-top: 2px;
   color: #fff; background: linear-gradient(#ff7a2f, #c4290c); border: 2px solid; border-color: #ffd0b0 #5a1000 #5a1000 #ffd0b0; zoom: 1.5;
 }
@@ -98,7 +98,7 @@
   width: 100%; padding: 4px 8px; font: 14px var(--ik-font); color: var(--ik-text); background: #fff; border: 3px solid var(--ik-border);
 }
 .ik-shouting-heading-ring-nav-chaos-page__form button { margin-top: 8px; }
-.ik-shouting-heading-ring-nav-chaos-page__entries { margin: 10px 0 0; padding-left: 22px; font-size: 14px; max-height: 150px; overflow-y: auto; }
+.ik-shouting-heading-ring-nav-chaos-page__entries { margin: 10px 0 0; padding-left: 2.4em; font-size: 14px; max-height: 150px; overflow-y: auto; }
 .ik-shouting-heading-ring-nav-chaos-page__entries li { margin-bottom: 3px; overflow-wrap: anywhere; }
 
 .ik-shouting-heading-ring-nav-chaos-page__footer { margin-top: 18px; padding: 10px 14px; text-align: center; color: var(--ik-page); background: var(--ik-text); border: 4px dashed var(--ik-accent); }

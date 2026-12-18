@@ -107,7 +107,7 @@
 .ik-draggable-shape-nav__tools button:active { box-shadow: none; transform: translate(4px, 4px); }
 .ik-draggable-shape-nav__tools button:focus-visible { outline: 3px dashed var(--ik-ink); outline-offset: 3px; }
 @media (max-width: 520px) {
-  .ik-draggable-shape-nav__page { width: 72%; padding: 10px; }
+  .ik-draggable-shape-nav__page { top: 40%; width: 64%; padding: 8px; }
   .ik-draggable-shape-nav__blurb { font-size: 12px; }
 }
 @media (prefers-reduced-motion: reduce) {

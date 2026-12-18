@@ -1,50 +1,157 @@
 # indie-kit
 
 indie-kit is a reference library of indie-web components: the things people build by hand on
-personal sites, such as guestbooks, webrings, window frames, music players, hit counters and
-shrines. Each component is original code and art, rebuilt from a pattern, with a live demo,
-a README and machine-readable tags. Alongside it is a catalogue of where each pattern was
-seen on real, popular indie sites.
+personal sites, such as guestbooks, webrings, window frames, music players, hit counters,
+shrines and whole home pages. Every component is original code and art, rebuilt from a
+pattern, with a live demo, a README and machine-readable tags.
 
-It is meant to be read by people and by an AI-assisted site builder that picks components
-and restyles them through their design tokens.
+Alongside the components is a catalogue of real, popular indie sites (mostly on Neocities):
+what each one is made of, and which kit components rebuild each part.
 
-## Layout
+It is reference material for an AI-assisted builder of indie personal sites. The builder
+reads the indexes, picks components (or a whole-page template), lifts them into a page and
+restyles them through their design tokens. People can browse and use it the same way.
+
+For the numbers (how many components, per category, how many sites), see `INDEX.md`,
+`index.json` and the top of `catalog/SITES.md`. They are generated, so they are always current.
+
+## Folder map
 
 ```
-components/<category>/<slug>/   one component: index.html, style.css, script.js (if needed),
-                                README.md, meta.json, preview.jpg (generated)
+components/<category>/<slug>/   one component (see "A component folder" below)
+index.json, INDEX.md            the component index: every meta.json plus where its pattern was seen (generated)
 catalog/sites/*.json            research notes, one file per surveyed site
-catalog/patterns.json           every pattern seen, with the sites (generated)
-catalog/new-patterns.json       patterns not yet in the taxonomy (generated)
-catalog/by-category/*.json      observations grouped by pattern, per category (generated)
-catalog/SOURCES.md              every surveyed site (generated)
+catalog/SITES.md                each site broken down into kit components, richest sites first (generated)
+catalog/recipes.json            the same, for tools: "a page like site X" from kit parts (generated)
+catalog/SOURCES.md              every surveyed site in one list (generated)
+catalog/patterns.json           every pattern seen in research, with its sites (generated)
+catalog/new-patterns.json       patterns found in research that are not in the taxonomy (generated)
+catalog/by-category/*.json      research observations grouped by pattern, per category (generated)
+catalog/site-lists.txt          the site addresses that were surveyed
 taxonomy.tsv                    categories and pattern keys: category|pattern-key|hint
 SPEC.md                         the contract every component follows
-RESEARCH.md                     the shape of a research file
-index.json, INDEX.md            the component index (generated)
-gallery/                        browsing page for this folder (generated)
-dist/indie-kit-gallery.html     the whole library in one shareable file (generated)
-tools/                          validation, screenshots, index and gallery builders
+RESEARCH.md                     how a site was surveyed and the shape of a research file
+BUILDER.md, REVIEWER.md, PHONE.md   briefs for the agents that built, reviewed and phone-checked components
+gallery/                        a browsing page for this folder on disk (generated)
+dist/indie-kit-gallery.html     the whole library in one shareable, offline file (generated)
+dist/artifact/                  the hosted gallery: a small static site (generated)
+tools/                          validation, screenshots, index, catalogue and gallery builders
+assignments/                    work slices handed to agents, and their ledgers
 logs/                           run logs and logs/shots.json
 ```
 
-## Rules
+## The 17 categories
 
-1. Original code and art only: ideas are rebuilt, nothing is copied from any site or product.
-2. No network: no CDNs, web fonts, remote images or embeds; art is CSS, SVG, canvas or Unicode.
-3. Honest sources: a site is cited only where it was really observed; otherwise "common pattern".
+| Category | What is in it |
+|---|---|
+| `audio` | music players, playlists, now-playing cards and other sound toys (all sound synthesized) |
+| `backgrounds` | tiled patterns, starfields, rain, grids and other full-area backdrops |
+| `content` | about-me cards, favourites lists, reviews, diaries, character sheets and other text blocks |
+| `decorations` | dividers, borders, 88x31 buttons, stamps, blinkies and other ornaments |
+| `forms` | buttons, inputs, checkboxes and whole small forms in period styles |
+| `interactions` | cursor trails, click bursts, hover effects and other reactions to the visitor |
+| `layouts` | page skeletons: sidebars, three columns, table-era grids, splash and entry pages |
+| `media` | photo frames, galleries, lightboxes, slideshows and video frames |
+| `motion` | reusable animation presets (float, wobble, spin, pulse...) to put on anything |
+| `navigation` | nav bars, tabs, link boxes, jump menus, breadcrumbs and sitemaps |
+| `social` | guestbooks, chatboxes, comments, webrings, hit counters and follow buttons |
+| `templates` | whole home pages, each put together the way one featured site is |
+| `text-effects` | marquees, blinking, rainbow, glitch, typewriter and other animated or styled text |
+| `themes` | whole-look style sets (a desktop OS look, vaporwave, chaotic early-web) |
+| `toys` | virtual pets, small games and other things to play with |
+| `widgets` | clocks, calendars, moon phases, mood and status boxes |
+| `windows` | window frames and desktop chrome: old OS windows, terminals, draggable windows |
+
+`taxonomy.tsv` lists every pattern key in each category, with a hint.
+
+## A component folder
+
+`components/<category>/<slug>/` holds:
+
+- `index.html`: a standalone demo page. The part to lift sits between `<!-- ik:start -->` and
+  `<!-- ik:end -->`; its root element has the class `ik-<slug>`.
+- `style.css`: all styling. Demo-only backdrop rules use `.ik-demo` and `.ik-demo__stage`;
+  everything else starts with `.ik-<slug>`. Colours, fonts, sizes and speeds are `--ik-*`
+  custom properties (design tokens) on the root class.
+- `script.js` (only when needed): one self-contained function that sets up every
+  `.ik-<slug>` on the page, configured through `data-ik-*` attributes.
+- `README.md`: what it is, where it was seen, its parts, its tokens and slots, behaviour,
+  accessibility and remix ideas.
+- `meta.json`: id, name, category, pattern, summary, tags, aesthetics, provenance, sources,
+  tokens, slots, whether it uses script, what kind of motion it has, and an accessibility note.
+- `preview.jpg`: a 900x600 screenshot (generated).
+
+`SPEC.md` has the full contract.
+
+### Lifting a component into a page
+
+1. Copy the markup between the `ik:start` and `ik:end` markers into your page.
+2. Copy `style.css` without the `.ik-demo` and `.ik-demo__stage` rules (those only stage the demo).
+3. If there is a `script.js`, include it once, after the markup, before `</body>`.
+4. Restyle by changing the `--ik-*` tokens (listed in meta.json and the README's "Customise"
+   table), and replace the demo text in the slots with your own.
+
+There are no outside files to fetch: no web fonts, CDNs, remote images or embeds. Art is CSS,
+SVG, canvas or Unicode, and sound is made in the browser.
+
+For a whole page, start from a `templates/` component: its root is the page shell and each
+section is a named part (`__nav`, `__updates`, ...) that can be swapped or removed. Its
+README's "Anatomy" maps each section to a kit pattern. `catalog/recipes.json` does the same
+for every catalogued site, so a builder can assemble "a page like site X" from kit parts.
+
+## Provenance and source links
+
+All code, text and art in indie-kit are original. Nothing is copied from any site or product:
+no code, wording, images, characters or brand names. Ideas are rebuilt from a written
+description of a pattern.
+
+- `"provenance": "observed"` means the component was built from one research observation.
+  Its `sources` name the site and the page where the pattern was seen, with a one-line note
+  in our own words. Templates are always observed, with one source: the site whose structure
+  and mood they follow.
+- `"provenance": "common-pattern"` means it is a widespread indie-web idea with no single
+  source. `sources` is empty, and `seen_on` lists up to six catalogued sites where the
+  pattern was observed, as examples.
+- A site is cited only where it was really observed during the survey, never from memory.
+  A citation says where a pattern was seen; it is not a claim that anything was taken from it.
 
 ## Browsing
 
-- Open `gallery/index.html` in a browser to browse this folder: search, filter by category,
-  and open any component to see its live demo, tokens, sources and files.
-- Or open `dist/indie-kit-gallery.html`, a single self-contained file that works offline and can
-  be shared on its own. It also shows each README and lets you copy the HTML, CSS and JS.
-- `INDEX.md` lists every component as a table per category.
+- `gallery/index.html`: open it in a browser to browse this folder. Search, filter by
+  category, and open any component to see its live demo, tokens, sources and files.
+- `dist/indie-kit-gallery.html`: one self-contained file that works offline and can be
+  shared on its own. It also shows each README and lets you copy the HTML, CSS and JS.
+- `dist/artifact/`: the hosted gallery, a small static site with sprite-sheet thumbnails
+  and code loaded on demand.
+- `INDEX.md`: every component as a table per category.
+- `catalog/SITES.md`: every catalogued site with the components that rebuild its parts.
 
-## Rebuilding
+## Rebuilding the indexes
 
-See `tools/README.md`. In short: `node tools/validate.mjs --all`, `node tools/shots.cjs --all`,
-`node tools/build-index.mjs`, `node tools/enrich.mjs`, `node tools/build-index.mjs`,
-`node tools/build-gallery.mjs`.
+See `tools/README.md` for every tool. A full rebuild, from this folder:
+
+```
+node tools/validate.mjs --all
+node tools/shots.cjs --all
+node tools/build-index.mjs
+node tools/enrich.mjs
+node tools/build-index.mjs
+node tools/build-sites.mjs
+node tools/build-gallery.mjs
+node tools/build-artifact.mjs
+```
+
+## Known limits
+
+- Ids inside a snippet are prefixed with the component's slug, so they do not clash with
+  other components. Two copies of the same component on one page still share ids: suffix
+  them (and any `for`, `aria-*` or `href="#..."` that points at them) in the second copy.
+- Audio is synthesized with WebAudio and starts only after a click. It was checked for
+  errors, not by ear.
+- Previews were shot in headless Chromium, which has no proprietary fonts such as Impact,
+  so some headings in `preview.jpg` show a fallback font. The CSS still asks for the
+  intended font first.
+- Phone layouts were checked by machine for sideways scrolling and looked at 360px wide.
+  Other phone sizes were not looked at one by one.
+- A few folder names use an era word such as `win9x` or `geocities` as a style description.
+  They describe a look; they are not products or brands, and nothing from them is copied.

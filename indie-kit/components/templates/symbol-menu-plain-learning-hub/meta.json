@@ -1,0 +1,32 @@
+{
+  "id": "templates/symbol-menu-plain-learning-hub",
+  "name": "Plain learning hub with symbol-per-link menu",
+  "category": "templates",
+  "pattern": "home-page-template",
+  "summary": "Calm old-school one-column hub: header picture, a vertical menu with a different symbol per link, struck-through renamed label, webring badge and footer badge.",
+  "tags": ["template", "plain-html", "menu", "educational", "symbols", "webring", "single-column"],
+  "aesthetics": ["web1", "minimal", "handmade"],
+  "provenance": "observed",
+  "sources": [
+    {
+      "site": "letslearntogether.neocities.org",
+      "url": "https://letslearntogether.neocities.org",
+      "note": "Borrows the plain single column: a header picture with a title, a long vertical list where each link starts with its own symbol and some have bracketed notes, a struck-through renamed label, one webring badge and a footer badge with a copyright range."
+    }
+  ],
+  "tokens": {
+    "--ik-page-bg": "column background",
+    "--ik-surface": "field colour",
+    "--ik-text": "body text",
+    "--ik-accent": "link blue",
+    "--ik-accent-2": "visited purple and symbols",
+    "--ik-border": "rule and frame colour",
+    "--ik-heading-font": "heading font",
+    "--ik-body-font": "body font"
+  },
+  "slots": ["header", "intro", "menu", "rule", "webring", "footer"],
+  "js": true,
+  "motion": "none",
+  "a11y": "Symbols are aria-hidden so links read by name; the struck label keeps its text; badges carry aria-labels; the filter announces how many pages match.",
+  "seen_on": []
+}

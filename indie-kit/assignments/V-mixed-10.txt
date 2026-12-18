@@ -1,0 +1,11 @@
+interactions/consent-gate-yes-button
+interactions/save-point-snacks
+layouts/shrine-list-index
+media/unlabelled-sprite-tile-strip
+social/fanclub-doodle-booth
+social/webring-line-plus-arrow-row
+text-effects/banner-with-sysinfo-panel
+text-effects/struck-nav-rename
+widgets/hand-updated-joke-counter
+widgets/moon-table-footer
+windows/dash-divided-dialogue-lines

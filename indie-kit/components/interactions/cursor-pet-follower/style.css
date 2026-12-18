@@ -145,3 +145,7 @@
   .ik-cursor-pet-follower__pet.is-asleep .ik-cursor-pet-follower__zzz { animation: none; }
   .ik-cursor-pet-follower__heart { animation: none; }
 }
+
+@media (max-width: 480px) {
+  .ik-cursor-pet-follower__score { top: 74px; left: 18px; right: auto; }
+}

@@ -1,0 +1,1722 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Retro home</title>
+<style>
+/* page shell (assemble.mjs) */
+*, *::before, *::after { box-sizing: border-box; }
+html { -webkit-text-size-adjust: 100%; }
+body.ik-page { margin: 0; background: var(--ik-page-bg, #f4f4f2); color: var(--ik-page-ink, #222); font-family: system-ui, sans-serif; line-height: 1.4; overflow-wrap: anywhere; }
+.ik-page__main { max-width: 64rem; margin: 0 auto; padding: 1rem clamp(.5rem, 3vw, 2rem); display: flex; flex-direction: column; gap: 1.5rem; }
+.ik-page__part { min-width: 0; max-width: 100%; }
+.ik-page__part img, .ik-page__part video, .ik-page__part canvas, .ik-page__part svg { max-width: 100%; }
+
+/* ==== navigation/directory-listing-sidebar ==== */
+.ik-directory-listing-sidebar {
+  --ik-font: "Courier New", Courier, monospace;
+  --ik-screen: #161208;
+  --ik-glow: #ffb94a;
+  --ik-dim: #c58a2c;
+  --ik-hot: #fff1c9;
+  --ik-select: #ffb94a;
+  --ik-select-text: #161208;
+  --ik-chrome: #5a4220;
+  --ik-chrome-text: #ffe8b8;
+  --ik-side-width: 330px;
+  width: min(100%, 860px);
+  font-family: var(--ik-font);
+  color: var(--ik-glow);
+  background: var(--ik-screen);
+  border: 3px solid var(--ik-chrome);
+  box-shadow: 0 0 0 2px #000, 8px 8px 0 rgba(0, 0, 0, 0.5);
+}
+.ik-directory-listing-sidebar__bar {
+  display: flex;
+  justify-content: space-between;
+  gap: 8px;
+  padding: 4px 10px;
+  background: var(--ik-chrome);
+  color: var(--ik-chrome-text);
+  font-size: 13px;
+  font-weight: bold;
+}
+.ik-directory-listing-sidebar__body {
+  display: grid;
+  grid-template-columns: minmax(0, var(--ik-side-width)) minmax(0, 1fr);
+  min-height: 500px;
+  background-image: repeating-linear-gradient(rgba(0, 0, 0, 0.18) 0 1px, transparent 1px 3px);
+}
+.ik-directory-listing-sidebar__side {
+  padding: 12px 10px;
+  border-right: 2px dashed var(--ik-dim);
+  min-width: 0;
+}
+.ik-directory-listing-sidebar__group + .ik-directory-listing-sidebar__group { margin-top: 22px; }
+.ik-directory-listing-sidebar__head {
+  margin: 0 0 4px;
+  font-size: 16px;
+  font-weight: normal;
+  color: var(--ik-hot);
+  text-shadow: 0 0 6px var(--ik-glow);
+}
+.ik-directory-listing-sidebar__rows { list-style: none; margin: 0; padding: 0; }
+.ik-directory-listing-sidebar__rows a {
+  display: flex;
+  gap: 10px;
+  padding: 1px 4px;
+  color: var(--ik-glow);
+  text-decoration: none;
+  font-size: 15px;
+  line-height: 1.85;
+}
+.ik-directory-listing-sidebar__perm { flex: none; width: 10ch; color: var(--ik-dim); }
+.ik-directory-listing-sidebar__name { min-width: 0; overflow-wrap: anywhere; }
+.ik-directory-listing-sidebar__rows a:hover .ik-directory-listing-sidebar__name { text-decoration: underline; }
+.ik-directory-listing-sidebar__rows a:focus-visible { outline: 2px dotted var(--ik-hot); outline-offset: 1px; }
+.ik-directory-listing-sidebar__rows a[aria-current="page"] {
+  background: var(--ik-select);
+  color: var(--ik-select-text);
+}
+.ik-directory-listing-sidebar__rows a[aria-current="page"] .ik-directory-listing-sidebar__perm { color: var(--ik-select-text); }
+.ik-directory-listing-sidebar__pane { padding: 14px 18px; min-width: 0; }
+.ik-directory-listing-sidebar__prompt { margin: 0 0 12px; font-size: 14px; color: var(--ik-dim); overflow-wrap: anywhere; }
+.ik-directory-listing-sidebar__path { color: var(--ik-hot); }
+.ik-directory-listing-sidebar__cmd { color: var(--ik-glow); }
+.ik-directory-listing-sidebar__out { margin: 0 0 16px; font-size: 20px; line-height: 1.6; color: var(--ik-hot); text-shadow: 0 0 5px rgba(255, 185, 74, 0.5); }
+.ik-directory-listing-sidebar__tip { margin: 0; font-size: 12px; color: var(--ik-dim); }
+.ik-directory-listing-sidebar__tip::after {
+  content: "";
+  display: inline-block;
+  width: 0.6em;
+  height: 1em;
+  margin-left: 2px;
+  vertical-align: text-bottom;
+  background: var(--ik-glow);
+  animation: ik-directory-listing-sidebar-blink 1.6s steps(1) infinite;
+}
+@keyframes ik-directory-listing-sidebar-blink {
+  0%, 60% { opacity: 1; }
+  61%, 100% { opacity: 0; }
+}
+@media (max-width: 620px) {
+.ik-directory-listing-sidebar__body { grid-template-columns: minmax(0, 1fr); }
+.ik-directory-listing-sidebar__side { border-right: 0; border-bottom: 2px dashed var(--ik-dim); }
+}
+@media (prefers-reduced-motion: reduce) {
+.ik-directory-listing-sidebar__tip::after { animation: none; }
+}
+
+/* ==== text-effects/ascii-art-banner ==== */
+.ik-ascii-art-banner {
+  --ik-font: "Courier New", Courier, monospace;
+  --ik-ink: #1a1f44;
+  --ik-bar: #dcefd2;
+  --ik-paper: #fdfbef;
+  --ik-hole: #5b5f66;
+  --ik-edge: #c7d8bd;
+  --ik-accent: #a3241c;
+  --ik-band: 38px;
+  box-sizing: border-box;
+  position: relative;
+  min-width: 0;
+  width: min(860px, 100%);
+  padding: 10px clamp(30px, 6vw, 48px) 14px;
+  font-family: var(--ik-font);
+  color: var(--ik-ink);
+  background-color: var(--ik-paper);
+  background-image: repeating-linear-gradient(180deg, var(--ik-bar) 0 var(--ik-band), var(--ik-paper) var(--ik-band) calc(var(--ik-band) * 2));
+  box-shadow: 0 18px 36px rgba(0, 0, 0, 0.5);
+}
+.ik-ascii-art-banner::before,
+.ik-ascii-art-banner::after {
+  content: "";
+  position: absolute;
+  top: 0;
+  bottom: 0;
+  width: clamp(22px, 4.5vw, 34px);
+  background:
+    radial-gradient(circle at 50% 50%, var(--ik-hole) 0 5px, transparent 5.5px) 0 0 / 100% 24px repeat-y,
+    var(--ik-edge);
+}
+.ik-ascii-art-banner::before { left: 0; border-right: 2px dashed #9db38f; }
+.ik-ascii-art-banner::after { right: 0; border-left: 2px dashed #9db38f; }
+.ik-ascii-art-banner__top { display: flex; justify-content: space-between; flex-wrap: wrap; gap: 4px 12px; padding: 4px 0 8px; font-size: 12px; letter-spacing: 0.1em; border-bottom: 2px solid var(--ik-ink); }
+.ik-ascii-art-banner__sheet { padding: clamp(10px, 2vw, 18px) 0; }
+.ik-ascii-art-banner__box { overflow: hidden; margin-bottom: clamp(10px, 2.4vw, 20px); }
+.ik-ascii-art-banner__art {
+  margin: 0;
+  font-family: var(--ik-font);
+  font-weight: bold;
+  line-height: 1.04;
+  letter-spacing: 0;
+  white-space: pre;
+  color: var(--ik-ink);
+  min-height: 1em;
+}
+.ik-ascii-art-banner__note { margin: 6px 0 0; font-size: clamp(13px, 2.2vw, 15px); line-height: 1.5; background: rgba(253, 251, 239, 0.9); padding: 6px 8px; }
+.ik-ascii-art-banner__controls { display: flex; flex-wrap: wrap; align-items: center; gap: 10px 16px; padding-top: 8px; border-top: 2px solid var(--ik-ink); }
+.ik-ascii-art-banner__label { display: flex; align-items: center; gap: 8px; font-size: 12px; letter-spacing: 0.1em; text-transform: uppercase; }
+.ik-ascii-art-banner__input {
+  box-sizing: border-box;
+  width: min(190px, 46vw);
+  padding: 5px 8px;
+  font: bold 15px var(--ik-font);
+  color: var(--ik-ink);
+  text-transform: uppercase;
+  background: #fff;
+  border: 2px solid var(--ik-ink);
+  border-radius: 0;
+}
+.ik-ascii-art-banner__styles { display: flex; gap: 6px; }
+.ik-ascii-art-banner__btn {
+  padding: 5px 12px;
+  font: bold 13px var(--ik-font);
+  color: var(--ik-ink);
+  background: #fff;
+  border: 2px solid var(--ik-ink);
+  border-radius: 0;
+  box-shadow: 2px 2px 0 var(--ik-ink);
+  cursor: pointer;
+}
+.ik-ascii-art-banner__btn[aria-pressed="true"] { color: #fff; background: var(--ik-ink); box-shadow: none; transform: translate(2px, 2px); }
+.ik-ascii-art-banner__print { color: #fff; background: var(--ik-accent); border-color: var(--ik-ink); }
+.ik-ascii-art-banner__input:focus-visible,
+.ik-ascii-art-banner__btn:focus-visible { outline: 3px solid var(--ik-accent); outline-offset: 2px; }
+
+/* ==== content/link-directory-categorized ==== */
+.ik-link-directory-categorized {
+  --ik-font: Verdana, Geneva, sans-serif;
+  --ik-bg: #ffffff;
+  --ik-text: #1a1a1a;
+  --ik-link: #0d3fa6;
+  --ik-visited: #5b2a8a;
+  --ik-head-bg: #0d3fa6;
+  --ik-head-text: #ffffff;
+  --ik-cat-bg: #e8f0ff;
+  --ik-border: #0d3fa6;
+  --ik-note: #4d4d4d;
+  --ik-new: #c4161c;
+  font-family: var(--ik-font);
+  color: var(--ik-text);
+  background: var(--ik-bg);
+  border: 3px solid var(--ik-border);
+  width: min(860px, 100%);
+  box-sizing: border-box;
+  box-shadow: 6px 6px 0 rgba(13, 63, 166, 0.45);
+}
+.ik-link-directory-categorized__head {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 8px 16px;
+  align-items: center;
+  justify-content: space-between;
+  padding: 10px 14px;
+  color: var(--ik-head-text);
+  background: var(--ik-head-bg);
+  background-image: linear-gradient(rgba(255, 255, 255, 0.22), transparent 55%);
+}
+.ik-link-directory-categorized__title { margin: 0; font-size: clamp(18px, 4vw, 26px); font-style: italic; letter-spacing: -0.02em; }
+.ik-link-directory-categorized__title span { font-style: normal; font-size: 0.6em; letter-spacing: 0.1em; text-transform: uppercase; opacity: 0.95; }
+.ik-link-directory-categorized__search { display: flex; align-items: center; gap: 6px; font-size: 13px; }
+.ik-link-directory-categorized__input { font: 14px var(--ik-font); padding: 4px 6px; border: 2px inset #8aa; background: #fff; color: #111; width: min(200px, 48vw); }
+.ik-link-directory-categorized__input:focus-visible { outline: 3px solid #ffd54a; outline-offset: 1px; }
+.ik-link-directory-categorized__grid {
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(min(100%, 340px), 1fr));
+  gap: 0;
+}
+.ik-link-directory-categorized__cat { padding: 10px 14px 12px; border-bottom: 1px solid #b7c8ea; border-right: 1px solid #b7c8ea; min-width: 0; }
+.ik-link-directory-categorized__cathead {
+  margin: 0 0 6px;
+  padding: 3px 8px;
+  font-size: 16px;
+  background: var(--ik-cat-bg);
+  border-left: 6px solid var(--ik-border);
+  color: var(--ik-link);
+}
+.ik-link-directory-categorized__cathead small { color: var(--ik-note); font-weight: normal; }
+.ik-link-directory-categorized__links { list-style: square; margin: 0; padding-left: 26px; font-size: 14px; line-height: 1.7; }
+.ik-link-directory-categorized__links a { color: var(--ik-link); font-weight: bold; }
+.ik-link-directory-categorized__links a:visited { color: var(--ik-visited); }
+.ik-link-directory-categorized a:focus-visible { outline: 3px solid var(--ik-new); outline-offset: 2px; }
+.ik-link-directory-categorized__note { font-size: 12px; color: var(--ik-note); }
+.ik-link-directory-categorized__note::before { content: "- "; }
+.ik-link-directory-categorized__new { font-size: 11px; color: var(--ik-new); text-transform: uppercase; }
+.ik-link-directory-categorized__links li[hidden],
+.ik-link-directory-categorized__cat[hidden] { display: none; }
+.ik-link-directory-categorized__empty { margin: 14px; font-style: italic; text-align: center; }
+.ik-link-directory-categorized__foot { margin: 0; padding: 8px 14px; font-size: 12px; text-align: center; background: var(--ik-cat-bg); color: var(--ik-note); }
+.ik-link-directory-categorized__foot a { color: var(--ik-link); }
+
+/* ==== content/changelog-update-log ==== */
+.ik-changelog-update-log {
+  --ik-font: "MS Sans Serif", Tahoma, Geneva, Verdana, sans-serif;
+  --ik-mono: "Courier New", Courier, monospace;
+  --ik-face: #c6c6c6;
+  --ik-light: #ffffff;
+  --ik-dark: #6b6b6b;
+  --ik-darkest: #1a1a1a;
+  --ik-title-from: #0a2a7a;
+  --ik-title-to: #3a7bd5;
+  --ik-paper: #fffff2;
+  --ik-text: #111;
+  --ik-new: #1d7a34;
+  --ik-fix: #b3261e;
+  --ik-tweak: #7a4a00;
+  width: min(840px, 100%);
+  box-sizing: border-box;
+  padding: 3px;
+  font-family: var(--ik-font);
+  font-size: 16px;
+  color: var(--ik-text);
+  background: var(--ik-face);
+  border: 2px solid;
+  border-color: var(--ik-light) var(--ik-darkest) var(--ik-darkest) var(--ik-light);
+  box-shadow: inset -1px -1px 0 var(--ik-dark), inset 1px 1px 0 #dfdfdf, 6px 6px 0 rgba(0, 0, 0, 0.4);
+}
+.ik-changelog-update-log__titlebar {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 8px;
+  padding: 3px 4px;
+  color: #fff;
+  background: linear-gradient(90deg, var(--ik-title-from), var(--ik-title-to));
+}
+.ik-changelog-update-log__titlebar h2 { margin: 0; font-size: 14px; overflow: hidden; text-overflow: ellipsis; white-space: nowrap; }
+.ik-changelog-update-log__ctl { display: flex; gap: 2px; flex: 0 0 auto; }
+.ik-changelog-update-log__ctl i {
+  width: 18px;
+  height: 16px;
+  font: bold 12px/14px var(--ik-font);
+  text-align: center;
+  font-style: normal;
+  color: var(--ik-text);
+  background: var(--ik-face);
+  border: 2px solid;
+  border-color: var(--ik-light) var(--ik-darkest) var(--ik-darkest) var(--ik-light);
+  box-sizing: border-box;
+}
+.ik-changelog-update-log__tools {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: 6px 14px;
+  padding: 8px 6px;
+}
+.ik-changelog-update-log__tools label { display: inline-flex; align-items: center; gap: 5px; cursor: pointer; }
+.ik-changelog-update-log__tools input { margin: 0; width: 14px; height: 14px; accent-color: var(--ik-title-from); }
+.ik-changelog-update-log__tools input:focus-visible { outline: 2px dotted var(--ik-text); outline-offset: 2px; }
+.ik-changelog-update-log__status { margin-left: auto; font-size: 12px; }
+.ik-changelog-update-log__badge {
+  display: inline-block;
+  min-width: 48px;
+  padding: 0 4px;
+  font: bold 11px/16px var(--ik-font);
+  text-align: center;
+  letter-spacing: 0.06em;
+  color: #fff;
+  background: var(--ik-text);
+}
+.ik-changelog-update-log__badge--new { background: var(--ik-new); }
+.ik-changelog-update-log__badge--fix { background: var(--ik-fix); }
+.ik-changelog-update-log__badge--tweak { background: var(--ik-tweak); }
+.ik-changelog-update-log__scroll {
+  height: 410px;
+  overflow: auto;
+  padding: 10px 14px;
+  font-family: var(--ik-mono);
+  font-size: 16px;
+  line-height: 1.5;
+  background: var(--ik-paper);
+  border: 2px solid;
+  border-color: var(--ik-dark) var(--ik-light) var(--ik-light) var(--ik-dark);
+  box-shadow: inset 1px 1px 0 var(--ik-darkest);
+}
+.ik-changelog-update-log__scroll:focus-visible { outline: 2px dotted var(--ik-text); outline-offset: -5px; }
+.ik-changelog-update-log__release { margin-bottom: 14px; }
+.ik-changelog-update-log__release[hidden] { display: none; }
+.ik-changelog-update-log__release h3 {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 2px 12px;
+  margin: 0 0 4px;
+  padding-bottom: 2px;
+  font-size: 16px;
+  border-bottom: 2px dashed var(--ik-dark);
+}
+.ik-changelog-update-log__release time { font-weight: normal; font-size: 13px; color: #444; }
+.ik-changelog-update-log__release ul { margin: 0; padding: 0; list-style: none; }
+.ik-changelog-update-log__release li { margin-bottom: 4px; }
+.ik-changelog-update-log__release li[hidden] { display: none; }
+.ik-changelog-update-log__foot {
+  margin-top: 3px;
+  padding: 3px 6px;
+  font-size: 12px;
+  border: 1px solid;
+  border-color: var(--ik-dark) var(--ik-light) var(--ik-light) var(--ik-dark);
+}
+@media (max-width: 420px) {
+.ik-changelog-update-log__scroll { height: 300px; padding: 8px; }
+}
+
+/* ==== social/guestbook-classic ==== */
+.ik-guestbook-classic {
+  --ik-font: "Times New Roman", Times, serif;
+  --ik-paper: #f6ebcc;
+  --ik-ink: #2b1d0e;
+  --ik-accent: #8a1c1c;
+  --ik-border: #c9a24a;
+  --ik-rule: #b89a5e;
+  --ik-field-bg: #fffaf0;
+  --ik-btn-face: #d8c9a0;
+  --ik-btn-light: #fff8dc;
+  --ik-btn-dark: #6e5a2c;
+  font-family: var(--ik-font);
+  color: var(--ik-ink);
+  background: var(--ik-paper);
+  width: min(560px, 100%);
+  box-sizing: border-box;
+  padding: 14px 16px 16px;
+  border: 6px double var(--ik-border);
+  outline: 3px solid #000;
+  box-shadow: 6px 6px 0 rgba(0, 0, 0, 0.5);
+  font-size: 15px;
+}
+.ik-guestbook-classic__title {
+  margin: 0 0 4px;
+  text-align: center;
+  font-size: clamp(20px, 5.5vw, 28px);
+  font-style: italic;
+  color: var(--ik-accent);
+  text-shadow: 1px 1px 0 var(--ik-border);
+}
+.ik-guestbook-classic__intro { margin: 0 0 10px; text-align: center; font-size: 14px; }
+.ik-guestbook-classic__form { display: grid; gap: 3px; }
+.ik-guestbook-classic__label { font-weight: bold; font-size: 13px; }
+.ik-guestbook-classic__input {
+  font: inherit;
+  color: var(--ik-ink);
+  background: var(--ik-field-bg);
+  border: 2px solid;
+  border-color: var(--ik-btn-dark) var(--ik-btn-light) var(--ik-btn-light) var(--ik-btn-dark);
+  padding: 3px 5px;
+  width: 100%;
+  box-sizing: border-box;
+}
+.ik-guestbook-classic__textarea { resize: vertical; min-height: 3.5em; }
+.ik-guestbook-classic__input:focus-visible,
+.ik-guestbook-classic__btn:focus-visible { outline: 2px dashed var(--ik-accent); outline-offset: 2px; }
+.ik-guestbook-classic__buttons { display: flex; flex-wrap: wrap; gap: 8px; margin-top: 6px; }
+.ik-guestbook-classic__btn {
+  font: inherit;
+  font-weight: bold;
+  color: var(--ik-ink);
+  background: var(--ik-btn-face);
+  border: 2px solid;
+  border-color: var(--ik-btn-light) var(--ik-btn-dark) var(--ik-btn-dark) var(--ik-btn-light);
+  padding: 3px 12px;
+  cursor: pointer;
+}
+.ik-guestbook-classic__btn:active { border-color: var(--ik-btn-dark) var(--ik-btn-light) var(--ik-btn-light) var(--ik-btn-dark); }
+.ik-guestbook-classic__rule { border: 0; border-top: 3px double var(--ik-rule); margin: 12px 0 6px; }
+.ik-guestbook-classic__count { margin: 0 0 6px; font-size: 13px; font-style: italic; }
+.ik-guestbook-classic__list {
+  list-style: none;
+  margin: 0;
+  padding: 0 4px 0 0;
+  max-height: 230px;
+  overflow-y: auto;
+}
+.ik-guestbook-classic__entry {
+  padding: 6px 0 7px;
+  border-bottom: 1px dotted var(--ik-rule);
+  animation: ik-guestbook-classic-ink 0.8s ease-out;
+}
+.ik-guestbook-classic__meta { margin: 0; font-size: 13px; }
+.ik-guestbook-classic__who { color: var(--ik-accent); }
+.ik-guestbook-classic__when { opacity: 0.85; }
+.ik-guestbook-classic__text { margin: 2px 0 0; overflow-wrap: anywhere; }
+@keyframes ik-guestbook-classic-ink {
+  from { background: #f0d98a; }
+  to { background: transparent; }
+}
+@media (prefers-reduced-motion: reduce) {
+.ik-guestbook-classic__entry { animation: none; }
+}
+
+/* ==== social/webring-nav-bar ==== */
+.ik-webring-nav-bar {
+  --ik-font: "Trebuchet MS", sans-serif;
+  --ik-mono: "Courier New", Courier, monospace;
+  --ik-bg: #1a0733;
+  --ik-text: #f3e9ff;
+  --ik-pink: #ff71ce;
+  --ik-cyan: #01cdfe;
+  --ik-yellow: #fffb96;
+  --ik-btn-text: #1a0733;
+  --ik-hop-time: 0.5s;
+  font-family: var(--ik-font);
+  color: var(--ik-text);
+  background: var(--ik-bg);
+  width: min(760px, 100%);
+  box-sizing: border-box;
+  padding: 18px clamp(10px, 3vw, 26px) 14px;
+  text-align: center;
+  border: 3px solid var(--ik-cyan);
+  box-shadow: 5px 5px 0 var(--ik-pink), 0 0 0 1px #000;
+}
+.ik-webring-nav-bar__name {
+  margin: 0 0 4px;
+  font-size: clamp(17px, 5vw, 30px);
+  font-weight: bold;
+  letter-spacing: 0.12em;
+  text-transform: uppercase;
+  color: var(--ik-pink);
+  text-shadow: 2px 2px 0 var(--ik-cyan);
+}
+.ik-webring-nav-bar__here { margin: 0 0 12px; font-size: clamp(14px, 3.6vw, 18px); }
+.ik-webring-nav-bar__site { color: var(--ik-yellow); }
+.ik-webring-nav-bar__pos { font-family: var(--ik-mono); font-size: 0.85em; }
+.ik-webring-nav-bar__links { list-style: none; margin: 0; padding: 0; display: flex; flex-wrap: wrap; justify-content: center; gap: 12px; }
+.ik-webring-nav-bar__link {
+  display: block;
+  padding: 6px 18px;
+  font-weight: bold;
+  font-size: clamp(14px, 3.4vw, 18px);
+  color: var(--ik-btn-text);
+  text-decoration: none;
+  background: var(--ik-cyan);
+  border: 2px solid;
+  border-color: #b8f4ff #00718f #00718f #b8f4ff;
+}
+.ik-webring-nav-bar__links li:nth-child(2) .ik-webring-nav-bar__link { background: var(--ik-pink); border-color: #ffc7ec #a3306f #a3306f #ffc7ec; }
+.ik-webring-nav-bar__link:hover { filter: brightness(1.12); }
+.ik-webring-nav-bar__link:active { border-color: #00718f #b8f4ff #b8f4ff #00718f; }
+.ik-webring-nav-bar__link:focus-visible { outline: 3px dashed var(--ik-yellow); outline-offset: 2px; }
+.ik-webring-nav-bar__status { margin: 12px 0 0; font-family: var(--ik-mono); font-size: 14px; color: var(--ik-cyan); min-height: 1.4em; }
+.ik-webring-nav-bar--hop .ik-webring-nav-bar__site { animation: ik-webring-nav-bar-hop var(--ik-hop-time) ease-out; }
+@keyframes ik-webring-nav-bar-hop {
+  0% { transform: translateY(0); }
+  40% { transform: translateY(-6px); color: var(--ik-pink); }
+  100% { transform: translateY(0); }
+}
+.ik-webring-nav-bar__site { display: inline-block; }
+.ik-webring-nav-bar__track {
+  list-style: none;
+  margin: 0 0 14px;
+  padding: 0;
+  display: flex;
+  flex-wrap: wrap;
+  justify-content: center;
+  gap: 6px 0;
+}
+.ik-webring-nav-bar__stop {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  gap: 4px;
+  flex: 1 1 70px;
+  max-width: 100px;
+  font-family: var(--ik-mono);
+  font-size: 11px;
+  line-height: 1.15;
+  color: var(--ik-text);
+  
+  background: linear-gradient(var(--ik-pink), var(--ik-pink)) 0 7px / 100% 2px no-repeat;
+}
+.ik-webring-nav-bar__stop::before {
+  content: "";
+  width: 12px;
+  height: 12px;
+  background: var(--ik-bg);
+  border: 2px solid var(--ik-cyan);
+  box-sizing: border-box;
+}
+.ik-webring-nav-bar__stop--here { color: var(--ik-yellow); font-weight: bold; }
+.ik-webring-nav-bar__stop--here::before { background: var(--ik-yellow); border-color: var(--ik-pink); box-shadow: 0 0 0 3px var(--ik-bg), 0 0 0 5px var(--ik-yellow); }
+@media (prefers-reduced-motion: reduce) {
+.ik-webring-nav-bar--hop .ik-webring-nav-bar__site { animation: none; }
+}
+
+/* ==== toys/guess-the-number ==== */
+.ik-guess-the-number {
+  --ik-font: "Courier New", Courier, monospace;
+  --ik-case: #3b6ea8;
+  --ik-case-light: #7fa7d6;
+  --ik-case-dark: #1e3f6b;
+  --ik-lcd: #b4c98a;
+  --ik-lcd-ink: #1f2a12;
+  --ik-key: #f3d36b;
+  --ik-hot: #d4271f;
+  --ik-cold: #2a63d4;
+  --ik-heat: 0;
+  font-family: var(--ik-font);
+  display: flex;
+  flex-wrap: wrap;
+  align-items: stretch;
+  justify-content: center;
+  gap: 18px;
+  width: min(100%, 780px);
+}
+.ik-guess-the-number__device {
+  flex: 1 1 340px;
+  min-width: 0;
+  box-sizing: border-box;
+  padding: 16px 18px 14px;
+  color: #fff;
+  background: var(--ik-case);
+  border: 5px solid;
+  border-color: var(--ik-case-light) var(--ik-case-dark) var(--ik-case-dark) var(--ik-case-light);
+  border-radius: 18px 18px 40px 18px;
+  box-shadow: 8px 8px 0 rgba(0, 0, 0, 0.35);
+}
+.ik-guess-the-number__brand { margin: 0 0 10px; font: bold clamp(15px, 4.2vw, 20px) Georgia, serif; letter-spacing: 0.1em; text-transform: uppercase; text-shadow: 2px 2px 0 var(--ik-case-dark); }
+.ik-guess-the-number__brand i { color: var(--ik-key); }
+.ik-guess-the-number__lcd {
+  padding: 10px 12px;
+  color: var(--ik-lcd-ink);
+  background: var(--ik-lcd);
+  background-image: repeating-linear-gradient(0deg, rgba(0, 0, 0, 0.07) 0 1px, transparent 1px 3px);
+  border: 4px solid;
+  border-color: #000 var(--ik-case-light) var(--ik-case-light) #000;
+  box-shadow: inset 0 0 14px rgba(0, 0, 0, 0.3);
+}
+.ik-guess-the-number__line { margin: 0; font-size: clamp(14px, 3.6vw, 18px); font-weight: bold; line-height: 1.3; text-transform: uppercase; }
+.ik-guess-the-number__msg { min-height: 2.6em; }
+.ik-guess-the-number__track {
+  position: relative;
+  height: 16px;
+  margin: 10px 0 4px;
+  
+  background:
+    repeating-linear-gradient(90deg, var(--ik-lcd-ink) 0 2px, transparent 2px 10%) 0 100% / 100% 4px no-repeat,
+    repeating-linear-gradient(90deg, rgba(31, 42, 18, 0.14) 0 5px, transparent 5px 7px);
+  border: 2px solid var(--ik-lcd-ink);
+}
+.ik-guess-the-number__window { position: absolute; top: 2px; bottom: 5px; left: var(--ik-lo, 0%); right: var(--ik-hi, 0%); background: repeating-linear-gradient(90deg, var(--ik-lcd-ink) 0 5px, transparent 5px 7px); }
+.ik-guess-the-number__range { font-size: 14px; text-align: center; }
+.ik-guess-the-number__history { display: flex; flex-wrap: wrap; gap: 5px; min-height: 28px; margin: 8px 0 0; padding: 0; list-style: none; }
+.ik-guess-the-number__history li { padding: 1px 6px; font-size: 13px; font-weight: bold; color: var(--ik-lcd); background: var(--ik-lcd-ink); }
+.ik-guess-the-number__form { display: flex; flex-wrap: wrap; align-items: center; gap: 8px; margin-top: 12px; }
+.ik-guess-the-number__label { flex: 1 0 100%; font-size: 13px; text-transform: uppercase; letter-spacing: 0.1em; }
+.ik-guess-the-number__input {
+  flex: 1 1 90px;
+  min-width: 0;
+  box-sizing: border-box;
+  padding: 6px 8px;
+  font: bold 22px var(--ik-font);
+  color: var(--ik-lcd-ink);
+  background: #e9f0d6;
+  border: 3px solid;
+  border-color: #000 #fff #fff #000;
+}
+.ik-guess-the-number__input:focus-visible, .ik-guess-the-number__go:focus-visible, .ik-guess-the-number__foot button:focus-visible { outline: 3px solid var(--ik-key); outline-offset: 2px; }
+.ik-guess-the-number__go, .ik-guess-the-number__foot button {
+  font: bold 15px var(--ik-font);
+  padding: 8px 14px;
+  color: #3a2b00;
+  background: var(--ik-key);
+  border: 3px solid;
+  border-color: #fff0b0 #8a6a00 #8a6a00 #fff0b0;
+  border-radius: 6px;
+  cursor: pointer;
+}
+.ik-guess-the-number__go:active, .ik-guess-the-number__foot button:active { border-color: #8a6a00 #fff0b0 #fff0b0 #8a6a00; }
+.ik-guess-the-number__go:disabled { opacity: 0.55; cursor: not-allowed; }
+.ik-guess-the-number__foot { display: flex; flex-wrap: wrap; align-items: center; gap: 8px; margin: 12px 0 0; font-size: 13px; }
+.ik-guess-the-number__foot button { padding: 4px 10px; font-size: 12px; }
+.ik-guess-the-number__foot span { flex: 1 1 140px; }
+.ik-guess-the-number__thermo { flex: 0 0 74px; display: flex; flex-direction: column; align-items: center; gap: 6px; padding: 10px 6px; font: bold 12px var(--ik-font); color: #3a2b00; background: #fff6dc; border: 4px solid #3a2b00; box-shadow: 6px 6px 0 rgba(0, 0, 0, 0.3); }
+.ik-guess-the-number__hot { color: var(--ik-hot); }
+.ik-guess-the-number__cold { color: var(--ik-cold); }
+.ik-guess-the-number__tube { position: relative; flex: 1; min-height: 190px; width: 22px; background: #fff; border: 3px solid #3a2b00; border-radius: 11px; overflow: hidden; }
+.ik-guess-the-number__mercury {
+  position: absolute;
+  left: 0;
+  right: 0;
+  bottom: 0;
+  height: calc(var(--ik-heat) * 1%);
+  background: linear-gradient(var(--ik-hot), #ff7a3d);
+  transition: height 0.6s cubic-bezier(0.3, 1.4, 0.5, 1);
+}
+.ik-guess-the-number--cold .ik-guess-the-number__mercury { background: var(--ik-cold); }
+@media (prefers-reduced-motion: reduce) {
+.ik-guess-the-number__mercury { transition: none; }
+}
+
+/* ==== decorations/buttons-88x31-set ==== */
+.ik-buttons-88x31-set {
+  --ik-font: Verdana, Geneva, Tahoma, sans-serif;
+  --ik-scale: 2.8;
+  --ik-face: #c0c0c0;
+  --ik-face2: #9a9a9a;
+  --ik-ink: #111;
+  --ik-light: #fff;
+  --ik-dark: #404040;
+  --ik-accent: #c00;
+  --ik-speed: 3s;
+  position: relative;
+  display: grid;
+  grid-template-columns: calc(var(--ik-scale) * 24px) 1fr;
+  grid-template-rows: 1fr 1fr;
+  align-items: center;
+  box-sizing: border-box;
+  width: calc(88px * var(--ik-scale));
+  height: calc(31px * var(--ik-scale));
+  max-width: 100%;
+  overflow: hidden;
+  padding: 0 calc(var(--ik-scale) * 2px);
+  border: calc(var(--ik-scale) * 1px) solid;
+  border-color: var(--ik-light) var(--ik-dark) var(--ik-dark) var(--ik-light);
+  outline-offset: 3px;
+  background: linear-gradient(var(--ik-face), var(--ik-face2));
+  color: var(--ik-ink);
+  font-family: var(--ik-font);
+  text-decoration: none;
+  line-height: 1;
+  cursor: pointer;
+}
+.ik-buttons-88x31-set:active,
+.ik-buttons-88x31-set.is-picked {
+  border-color: var(--ik-dark) var(--ik-light) var(--ik-light) var(--ik-dark);
+}
+.ik-buttons-88x31-set:active { padding-top: 2px; }
+.ik-buttons-88x31-set:focus-visible { outline: 3px solid #ffd400; box-shadow: 0 0 0 3px #111; }
+.ik-buttons-88x31-set__icon {
+  position: relative;
+  grid-row: 1 / 3;
+  justify-self: center;
+  width: calc(var(--ik-scale) * 18px);
+  height: calc(var(--ik-scale) * 18px);
+}
+.ik-buttons-88x31-set__top {
+  align-self: end;
+  font-size: calc(var(--ik-scale) * 5.2px);
+  letter-spacing: 0.06em;
+  text-transform: uppercase;
+  text-align: center;
+  padding-bottom: 1px;
+}
+.ik-buttons-88x31-set__main {
+  align-self: start;
+  font-size: calc(var(--ik-scale) * 7.4px);
+  font-weight: 900;
+  letter-spacing: 0.03em;
+  text-align: center;
+  white-space: nowrap;
+}
+.ik-buttons-88x31-set--hand .ik-buttons-88x31-set__icon::before {
+  content: "</>";
+  position: absolute;
+  inset: 0;
+  display: grid;
+  place-items: center;
+  font: bold calc(var(--ik-scale) * 8.5px) "Courier New", Courier, monospace;
+  color: #0b4f9c;
+}
+.ik-buttons-88x31-set--any { --ik-face: #bfe4ff; --ik-face2: #5aa6e6; --ik-ink: #06223d; --ik-light: #e6f5ff; --ik-dark: #1c4f80; }
+.ik-buttons-88x31-set--any .ik-buttons-88x31-set__icon {
+  border-radius: 50%;
+  background:
+    linear-gradient(90deg, transparent 47%, #06223d 47% 53%, transparent 53%),
+    linear-gradient(transparent 47%, #06223d 47% 53%, transparent 53%),
+    radial-gradient(ellipse 30% 100% at 50% 50%, transparent 0 70%, #06223d 72% 82%, transparent 84%),
+    #5ec26a;
+  box-shadow: inset 0 0 0 calc(var(--ik-scale) * 1px) #06223d;
+}
+.ik-buttons-88x31-set--tea { --ik-face: #b9e08b; --ik-face2: #6fa23c; --ik-ink: #10240a; --ik-light: #e6f6c8; --ik-dark: #2d5314; }
+.ik-buttons-88x31-set--tea .ik-buttons-88x31-set__icon {
+  background: linear-gradient(#fffaf0, #fffaf0) 0 38% / 78% 52% no-repeat;
+  border-radius: 0 0 40% 40%;
+  height: calc(var(--ik-scale) * 15px);
+}
+.ik-buttons-88x31-set--tea .ik-buttons-88x31-set__icon::before {
+  content: "";
+  position: absolute;
+  right: -6%;
+  top: 45%;
+  width: 34%;
+  height: 30%;
+  border: calc(var(--ik-scale) * 1.2px) solid #fffaf0;
+  border-left: 0;
+  border-radius: 0 50% 50% 0;
+}
+.ik-buttons-88x31-set--tea .ik-buttons-88x31-set__icon::after {
+  content: "";
+  position: absolute;
+  left: 20%;
+  top: -2%;
+  width: 38%;
+  height: 30%;
+  background: repeating-linear-gradient(90deg, #10240a 0 20%, transparent 20% 50%);
+  animation: ik-buttons-88x31-set-steam 2s ease-in-out infinite;
+}
+.ik-buttons-88x31-set--valid { --ik-face: #ffffff; --ik-face2: #dfe9f7; --ik-ink: #12306b; --ik-dark: #12306b; --ik-light: #ffffff; }
+.ik-buttons-88x31-set--valid .ik-buttons-88x31-set__icon::before {
+  content: "\2713";
+  position: absolute;
+  inset: 0;
+  display: grid;
+  place-items: center;
+  font: bold calc(var(--ik-scale) * 14px) Verdana, sans-serif;
+  color: #1a8a3a;
+}
+.ik-buttons-88x31-set--ring { --ik-face: #2b2250; --ik-face2: #14102c; --ik-ink: #f3ecff; --ik-light: #7d6bd1; --ik-dark: #0a0818; }
+.ik-buttons-88x31-set--ring .ik-buttons-88x31-set__icon {
+  border-radius: 50%;
+  border: calc(var(--ik-scale) * 2px) dashed #ffd34d;
+  animation: ik-buttons-88x31-set-spin 12s linear infinite;
+}
+.ik-buttons-88x31-set--ring .ik-buttons-88x31-set__icon::before {
+  content: "";
+  position: absolute;
+  inset: 28%;
+  border-radius: 50%;
+  background: #ffd34d;
+}
+.ik-buttons-88x31-set--cats { --ik-face: #ffc27a; --ik-face2: #ee8a2a; --ik-ink: #2b1200; --ik-light: #ffe2bb; --ik-dark: #7a3e00; }
+.ik-buttons-88x31-set--cats .ik-buttons-88x31-set__icon {
+  background:
+    radial-gradient(circle at 50% 66%, #2b1200 0 26%, transparent 28%),
+    radial-gradient(circle at 20% 44%, #2b1200 0 11%, transparent 13%),
+    radial-gradient(circle at 40% 24%, #2b1200 0 11%, transparent 13%),
+    radial-gradient(circle at 62% 24%, #2b1200 0 11%, transparent 13%),
+    radial-gradient(circle at 82% 44%, #2b1200 0 11%, transparent 13%);
+}
+.ik-buttons-88x31-set--sound { --ik-face: #2a2a2a; --ik-face2: #0c0c0c; --ik-ink: #f2f2f2; --ik-light: #777; --ik-dark: #000; }
+.ik-buttons-88x31-set--sound .ik-buttons-88x31-set__icon::before {
+  content: "";
+  position: absolute;
+  inset: 22% 30% 22% 6%;
+  background: #f2f2f2;
+  clip-path: polygon(0 32%, 38% 32%, 100% 0, 100% 100%, 38% 68%, 0 68%);
+}
+.ik-buttons-88x31-set--sound .ik-buttons-88x31-set__icon::after {
+  content: "";
+  position: absolute;
+  left: 4%;
+  right: 4%;
+  top: 46%;
+  height: calc(var(--ik-scale) * 2px);
+  background: #ff5252;
+  transform: rotate(-45deg);
+}
+.ik-buttons-88x31-set--pals { --ik-face: #8e4fd8; --ik-face2: #4a1f8f; --ik-ink: #fff; --ik-light: #c9a3ff; --ik-dark: #20084a; }
+.ik-buttons-88x31-set--pals::after {
+  content: "";
+  position: absolute;
+  inset: 0;
+  pointer-events: none;
+  background: repeating-linear-gradient(transparent 0 calc(var(--ik-scale) * 2px), rgba(0, 0, 0, 0.18) calc(var(--ik-scale) * 2px) calc(var(--ik-scale) * 3px));
+  animation: ik-buttons-88x31-set-scan 3s linear infinite;
+}
+.ik-buttons-88x31-set--pals .ik-buttons-88x31-set__icon {
+  background: #ff8fc2;
+  clip-path: polygon(0 20%, 20% 0, 40% 0, 50% 14%, 60% 0, 80% 0, 100% 20%, 100% 50%, 50% 100%, 0 50%);
+  animation: ik-buttons-88x31-set-beat 1.2s ease-in-out infinite;
+}
+.ik-buttons-88x31-set--link { --ik-face: #fff7c2; --ik-face2: #ffe066; --ik-ink: #3d2300; --ik-light: #fff; --ik-dark: #a06a00; }
+.ik-buttons-88x31-set--link::before {
+  content: "";
+  position: absolute;
+  inset: 0;
+  border: calc(var(--ik-scale) * 2px) solid transparent;
+  background: linear-gradient(90deg, #ff5ea8, #ffb300, #3ad17c, #3a9bff, #ff5ea8) 0 0 / 300% 100% border-box;
+  -webkit-mask: linear-gradient(#000 0 0) padding-box exclude, linear-gradient(#000 0 0);
+  mask: linear-gradient(#000 0 0) padding-box exclude, linear-gradient(#000 0 0);
+  animation: ik-buttons-88x31-set-slide 4s linear infinite;
+}
+.ik-buttons-88x31-set--link .ik-buttons-88x31-set__icon::before {
+  content: "\00AB\00BB";
+  position: absolute;
+  inset: 0;
+  display: grid;
+  place-items: center;
+  font: 900 calc(var(--ik-scale) * 11px) "Courier New", monospace;
+  color: #c4004e;
+}
+@keyframes ik-buttons-88x31-set-steam { 0%, 100% { transform: translateY(20%); opacity: 0.2; } 50% { transform: translateY(-25%); opacity: 1; } }
+@keyframes ik-buttons-88x31-set-spin { to { transform: rotate(360deg); } }
+@keyframes ik-buttons-88x31-set-scan { to { transform: translateY(calc(var(--ik-scale) * 3px)); } }
+@keyframes ik-buttons-88x31-set-beat { 0%, 100% { transform: scale(1); } 50% { transform: scale(1.15); } }
+@keyframes ik-buttons-88x31-set-slide { to { background-position: 300% 0; } }
+@media (max-width: 480px) {
+.ik-buttons-88x31-set { --ik-scale: 2.4; }
+}
+@media (prefers-reduced-motion: reduce) {
+.ik-buttons-88x31-set,
+  .ik-buttons-88x31-set *,
+  .ik-buttons-88x31-set::before,
+  .ik-buttons-88x31-set::after { animation: none !important; }
+}
+
+/* ==== content/footer-credits-disclaimer ==== */
+.ik-footer-credits-disclaimer {
+  --ik-bg: #20264f;
+  --ik-ink: #f4f1ff;
+  --ik-muted: #c5c9f0;
+  --ik-gold: #ffd24a;
+  --ik-gold-dark: #8a6410;
+  --ik-line: #5b64b3;
+  --ik-stamp: #ff7a8a;
+  --ik-font-head: Impact, "Arial Narrow Bold", sans-serif;
+  --ik-font-body: "Trebuchet MS", Tahoma, sans-serif;
+  background: var(--ik-bg);
+  color: var(--ik-ink);
+  font-family: var(--ik-font-body);
+  border-top: 6px double var(--ik-gold);
+  box-shadow: 0 -4px 0 var(--ik-gold-dark), 6px 6px 0 rgba(0, 0, 0, 0.3);
+  background-image: radial-gradient(var(--ik-line) 1px, transparent 1.5px);
+  background-size: 14px 14px;
+}
+.ik-footer-credits-disclaimer__cols { display: grid; grid-template-columns: repeat(auto-fit, minmax(210px, 1fr)); gap: 0; }
+.ik-footer-credits-disclaimer__col { padding: 18px 22px; border-right: 2px dashed var(--ik-line); line-height: 1.45; font-size: 15px; }
+.ik-footer-credits-disclaimer__col:last-child { border-right: 0; }
+.ik-footer-credits-disclaimer__head { margin: 0 0 6px; font: normal 14px var(--ik-font-head); letter-spacing: 0.2em; text-transform: uppercase; color: var(--ik-gold); }
+.ik-footer-credits-disclaimer__big { margin: 0 0 6px; font: bold 18px/1.2 var(--ik-font-body); }
+.ik-footer-credits-disclaimer__col p { margin: 0 0 8px; color: var(--ik-muted); }
+.ik-footer-credits-disclaimer__col .ik-footer-credits-disclaimer__big { color: var(--ik-ink); }
+.ik-footer-credits-disclaimer__links { margin: 0; padding: 0; list-style: none; display: grid; gap: 5px; }
+.ik-footer-credits-disclaimer__link { color: var(--ik-gold); font-weight: bold; text-underline-offset: 3px; }
+.ik-footer-credits-disclaimer__link:hover { background: var(--ik-gold); color: var(--ik-bg); text-decoration: none; }
+.ik-footer-credits-disclaimer__link:focus-visible { outline: 3px solid var(--ik-ink); outline-offset: 2px; }
+.ik-footer-credits-disclaimer__legal { display: flex; flex-wrap: wrap; gap: 18px; align-items: center; padding: 16px 22px 20px; background: rgba(8, 10, 30, 0.6); border-top: 2px solid var(--ik-line); }
+.ik-footer-credits-disclaimer__stamp {
+  flex: none;
+  padding: 6px 12px;
+  border: 3px solid var(--ik-stamp);
+  color: var(--ik-stamp);
+  font: normal 18px/1.1 var(--ik-font-head);
+  letter-spacing: 0.14em;
+  text-align: center;
+  text-transform: uppercase;
+  transform: rotate(-5deg);
+  outline: 2px solid var(--ik-stamp);
+  outline-offset: 2px;
+}
+.ik-footer-credits-disclaimer__fine { flex: 1 1 320px; font-size: 14px; line-height: 1.5; color: var(--ik-muted); }
+.ik-footer-credits-disclaimer__short { margin: 0 0 6px; }
+.ik-footer-credits-disclaimer__short strong { color: var(--ik-ink); }
+.ik-footer-credits-disclaimer__more summary { cursor: pointer; color: var(--ik-gold); font-weight: bold; }
+.ik-footer-credits-disclaimer__more summary:focus-visible { outline: 3px solid var(--ik-ink); outline-offset: 2px; }
+.ik-footer-credits-disclaimer__more p { margin: 6px 0 0; }
+@media (max-width: 600px) {
+.ik-footer-credits-disclaimer__col { border-right: 0; border-bottom: 2px dashed var(--ik-line); }
+}
+
+</style>
+</head>
+<body class="ik-page">
+<main class="ik-page__main">
+<section class="ik-page__part" data-ik-part="navigation/directory-listing-sidebar">
+<div class="ik-directory-listing-sidebar">
+  <div class="ik-directory-listing-sidebar__bar"><span>moth-lamp.net : ~/</span><span>[ _ ] [ x ]</span></div>
+  <div class="ik-directory-listing-sidebar__body">
+    <nav class="ik-directory-listing-sidebar__side" aria-label="Site links">
+      <section class="ik-directory-listing-sidebar__group">
+        <h2 class="ik-directory-listing-sidebar__head">local folders:</h2>
+        <ul class="ik-directory-listing-sidebar__rows">
+          <li><a href="#" data-ik-kind="dir" data-ik-path="~/" data-ik-text="Welcome to the lamp. Everything on this site lives in a folder, and every folder is a little room. Start with diary/ if you like reading, or fossils/ if you like pictures of rocks." aria-current="page"><span class="ik-directory-listing-sidebar__perm">drwxr-xr-x</span><span class="ik-directory-listing-sidebar__name">home/</span></a></li>
+          <li><a href="#" data-ik-kind="dir" data-ik-path="~/diary/" data-ik-text="42 entries, newest first. Latest: 'I repaired a radio and now it only plays the shipping forecast.' Written in biro, typed up by lamplight."><span class="ik-directory-listing-sidebar__perm">drwxr-xr-x</span><span class="ik-directory-listing-sidebar__name">diary/</span></a></li>
+          <li><a href="#" data-ik-kind="dir" data-ik-path="~/fossils/" data-ik-text="Thirty-one photographed stones, each with a name I made up. The one shaped like a sleeping dog is the best."><span class="ik-directory-listing-sidebar__perm">drwxr-xr-x</span><span class="ik-directory-listing-sidebar__name">fossils/</span></a></li>
+          <li><a href="#" data-ik-kind="dir" data-ik-path="~/zines/" data-ik-text="Photocopied zines, scanned flat. Issue 3 is about moths and is slightly out of focus on purpose."><span class="ik-directory-listing-sidebar__perm">drwxr-xr-x</span><span class="ik-directory-listing-sidebar__name">zines/</span></a></li>
+          <li><a href="#" data-ik-kind="file" data-ik-path="~/readme.txt" data-ik-text="readme.txt - please be kind to the guestbook, do not feed the counter, and mind the step."><span class="ik-directory-listing-sidebar__perm">-rw-r--r--</span><span class="ik-directory-listing-sidebar__name">readme.txt</span></a></li>
+        </ul>
+      </section>
+      <section class="ik-directory-listing-sidebar__group">
+        <h2 class="ik-directory-listing-sidebar__head">external:</h2>
+        <ul class="ik-directory-listing-sidebar__rows">
+          <li><a href="#" data-ik-kind="ext" data-ik-path="(other site)" data-ik-text="A neighbour's garden of pressed flowers. This link would open somewhere else, and take you off the lamp."><span class="ik-directory-listing-sidebar__perm">lrwxrwxrwx</span><span class="ik-directory-listing-sidebar__name">pressed-flowers &#8599;</span></a></li>
+          <li><a href="#" data-ik-kind="ext" data-ik-path="(other site)" data-ik-text="A friend's tiny radio station that plays one song a day. Today's is a kazoo."><span class="ik-directory-listing-sidebar__perm">lrwxrwxrwx</span><span class="ik-directory-listing-sidebar__name">kazoo-radio &#8599;</span></a></li>
+          <li><a href="#" data-ik-kind="ext" data-ik-path="(other site)" data-ik-text="The webring of lamp-keepers. Eleven sites, one of them is mine, one is a mystery."><span class="ik-directory-listing-sidebar__perm">lrwxrwxrwx</span><span class="ik-directory-listing-sidebar__name">lamp-ring &#8599;</span></a></li>
+        </ul>
+      </section>
+      <section class="ik-directory-listing-sidebar__group">
+        <h2 class="ik-directory-listing-sidebar__head">shortcuts:</h2>
+        <ul class="ik-directory-listing-sidebar__rows">
+          <li><a href="#" data-ik-kind="alias" data-ik-path="~/guestbook" data-ik-text="Shortcut to the guestbook. 187 signatures so far, 3 of them are just the word 'moth'."><span class="ik-directory-listing-sidebar__perm">alias</span><span class="ik-directory-listing-sidebar__name">guestbook</span></a></li>
+          <li><a href="#" data-ik-kind="alias" data-ik-path="~/latest" data-ik-text="Shortcut to whatever I changed last. Right now: a typo in a haiku."><span class="ik-directory-listing-sidebar__perm">alias</span><span class="ik-directory-listing-sidebar__name">latest</span></a></li>
+        </ul>
+      </section>
+    </nav>
+    <section class="ik-directory-listing-sidebar__pane" aria-live="polite">
+      <p class="ik-directory-listing-sidebar__prompt"><span>lamp@moth</span>:<span class="ik-directory-listing-sidebar__path">~/</span>$ <span class="ik-directory-listing-sidebar__cmd">ls -l</span></p>
+      <p class="ik-directory-listing-sidebar__out">Welcome to the lamp. Everything on this site lives in a folder, and every folder is a little room. Start with diary/ if you like reading, or fossils/ if you like pictures of rocks.</p>
+      <p class="ik-directory-listing-sidebar__tip">tip: use the up and down arrow keys to move along the list_</p>
+    </section>
+  </div>
+</div>
+</section>
+
+<section class="ik-page__part" data-ik-part="text-effects/ascii-art-banner">
+<section class="ik-ascii-art-banner" data-ik-style="shadow">
+  <header class="ik-ascii-art-banner__top">
+    <span>JOB 0042 &middot; HOMEPAGE.TXT</span>
+    <span>PAGE 1 OF 14</span>
+  </header>
+  <div class="ik-ascii-art-banner__sheet">
+    <div class="ik-ascii-art-banner__box"><pre class="ik-ascii-art-banner__art" role="img" aria-label="WELCOME" data-ik-text="WELCOME"></pre></div>
+    <div class="ik-ascii-art-banner__box"><pre class="ik-ascii-art-banner__art ik-ascii-art-banner__art--live" role="img" aria-label="TO MY SITE" data-ik-text="TO MY SITE"></pre></div>
+    <p class="ik-ascii-art-banner__note">Printed on the office dot-matrix machine after hours. It jammed twice and
+      once ate a sandwich. Everything below is the same text at any width, because the banner is a font size, not a picture.</p>
+  </div>
+  <div class="ik-ascii-art-banner__controls">
+    <label class="ik-ascii-art-banner__label">line two
+      <input class="ik-ascii-art-banner__input" type="text" maxlength="14" value="TO MY SITE" autocomplete="off">
+    </label>
+    <div class="ik-ascii-art-banner__styles" role="group" aria-label="Ink style">
+      <button type="button" class="ik-ascii-art-banner__btn" data-ik-style="solid" aria-pressed="false">solid</button>
+      <button type="button" class="ik-ascii-art-banner__btn" data-ik-style="shadow" aria-pressed="true">shadow</button>
+      <button type="button" class="ik-ascii-art-banner__btn" data-ik-style="dots" aria-pressed="false">dots</button>
+    </div>
+    <button type="button" class="ik-ascii-art-banner__btn ik-ascii-art-banner__print">print again</button>
+  </div>
+</section>
+</section>
+
+<section class="ik-page__part" data-ik-part="content/link-directory-categorized">
+<section class="ik-link-directory-categorized" aria-labelledby="ld-title">
+  <header class="ik-link-directory-categorized__head">
+    <h2 class="ik-link-directory-categorized__title" id="ld-title">Spindle &amp; Thread <span>Web Directory</span></h2>
+    <form class="ik-link-directory-categorized__search" role="search">
+      <label for="ld-q">Filter links:</label>
+      <input id="ld-q" class="ik-link-directory-categorized__input" type="search" placeholder="try &quot;cat&quot; or &quot;recipe&quot;" autocomplete="off">
+    </form>
+  </header>
+  <div class="ik-link-directory-categorized__grid">
+    <section class="ik-link-directory-categorized__cat">
+      <h3 class="ik-link-directory-categorized__cathead">Crafts &amp; Making <small>(4)</small></h3>
+      <ul class="ik-link-directory-categorized__links">
+        <li><a href="#">Wool Wednesday</a> <span class="ik-link-directory-categorized__note">knitting diary</span></li>
+        <li><a href="#">The Button Jar</a> <span class="ik-link-directory-categorized__note">vintage buttons</span> <b class="ik-link-directory-categorized__new">new!</b></li>
+        <li><a href="#">Pattern Library of Doom</a> <span class="ik-link-directory-categorized__note">free sewing recipes</span></li>
+        <li><a href="#">Glue &amp; Glitter Club</a> <span class="ik-link-directory-categorized__note">scrapbook ideas</span></li>
+      </ul>
+    </section>
+    <section class="ik-link-directory-categorized__cat">
+      <h3 class="ik-link-directory-categorized__cathead">Animals <small>(3)</small></h3>
+      <ul class="ik-link-directory-categorized__links">
+        <li><a href="#">Cat Photos of Elm Street</a> <span class="ik-link-directory-categorized__note">cat gallery</span></li>
+        <li><a href="#">Hedgehog Hotel</a> <span class="ik-link-directory-categorized__note">rescue stories</span> <b class="ik-link-directory-categorized__new">new!</b></li>
+        <li><a href="#">Pigeon Fancy Weekly</a> <span class="ik-link-directory-categorized__note">bird newsletter</span></li>
+      </ul>
+    </section>
+    <section class="ik-link-directory-categorized__cat">
+      <h3 class="ik-link-directory-categorized__cathead">Food <small>(3)</small></h3>
+      <ul class="ik-link-directory-categorized__links">
+        <li><a href="#">Soup for One</a> <span class="ik-link-directory-categorized__note">recipe notebook</span></li>
+        <li><a href="#">The Toast Archive</a> <span class="ik-link-directory-categorized__note">200 toppings</span></li>
+        <li><a href="#">Midnight Noodle Society</a> <span class="ik-link-directory-categorized__note">cat-friendly recipes</span></li>
+      </ul>
+    </section>
+    <section class="ik-link-directory-categorized__cat">
+      <h3 class="ik-link-directory-categorized__cathead">Tech Tinkering <small>(4)</small></h3>
+      <ul class="ik-link-directory-categorized__links">
+        <li><a href="#">Beige Box Museum</a> <span class="ik-link-directory-categorized__note">old computers</span></li>
+        <li><a href="#">HTML by Hand</a> <span class="ik-link-directory-categorized__note">tutorials</span></li>
+        <li><a href="#">Modem Noises Radio</a> <span class="ik-link-directory-categorized__note">dial-up sounds</span></li>
+        <li><a href="#">Tiny Server Diary</a> <span class="ik-link-directory-categorized__note">self-hosting</span></li>
+      </ul>
+    </section>
+  </div>
+  <p class="ik-link-directory-categorized__empty" hidden>Nothing here matches. Try a shorter word.</p>
+  <p class="ik-link-directory-categorized__foot">14 links in 4 categories &middot; <a href="#">suggest a site</a> &middot; <a href="#">report a dead link</a></p>
+</section>
+</section>
+
+<section class="ik-page__part" data-ik-part="content/changelog-update-log">
+<section class="ik-changelog-update-log" aria-labelledby="ik-cul-title">
+  <header class="ik-changelog-update-log__titlebar">
+    <h2 id="ik-cul-title">WHATSNEW.TXT - Site Update Log</h2>
+    <span class="ik-changelog-update-log__ctl" aria-hidden="true"><i>_</i><i>&#9633;</i><i>x</i></span>
+  </header>
+  <div class="ik-changelog-update-log__tools" role="group" aria-label="Show entry types">
+    <label><input type="checkbox" data-type="new" checked> <span class="ik-changelog-update-log__badge ik-changelog-update-log__badge--new">NEW</span></label>
+    <label><input type="checkbox" data-type="fix" checked> <span class="ik-changelog-update-log__badge ik-changelog-update-log__badge--fix">FIX</span></label>
+    <label><input type="checkbox" data-type="tweak" checked> <span class="ik-changelog-update-log__badge ik-changelog-update-log__badge--tweak">TWEAK</span></label>
+    <span class="ik-changelog-update-log__status" role="status"></span>
+  </div>
+  <div class="ik-changelog-update-log__scroll" tabindex="0" role="region" aria-label="Update entries">
+    <article class="ik-changelog-update-log__release">
+      <h3>v3.2 <time datetime="2026-11-28">28 Nov 2026</time></h3>
+      <ul>
+        <li data-type="new"><span class="ik-changelog-update-log__badge ik-changelog-update-log__badge--new">NEW</span> A shrine page for my houseplants. There are eleven. They all have names.</li>
+        <li data-type="fix"><span class="ik-changelog-update-log__badge ik-changelog-update-log__badge--fix">FIX</span> The guestbook no longer eats entries that contain an ampersand.</li>
+        <li data-type="tweak"><span class="ik-changelog-update-log__badge ik-changelog-update-log__badge--tweak">TWEAK</span> Links are 20% more purple. Science.</li>
+      </ul>
+    </article>
+    <article class="ik-changelog-update-log__release">
+      <h3>v3.1 <time datetime="2026-11-03">3 Nov 2026</time></h3>
+      <ul>
+        <li data-type="new"><span class="ik-changelog-update-log__badge ik-changelog-update-log__badge--new">NEW</span> Button wall: 31 buttons, 4 of them mine.</li>
+        <li data-type="fix"><span class="ik-changelog-update-log__badge ik-changelog-update-log__badge--fix">FIX</span> The "back to top" link now actually goes to the top, not the middle.</li>
+      </ul>
+    </article>
+    <article class="ik-changelog-update-log__release">
+      <h3>v3.0 <time datetime="2026-10-09">9 Oct 2026</time></h3>
+      <ul>
+        <li data-type="new"><span class="ik-changelog-update-log__badge ik-changelog-update-log__badge--new">NEW</span> Whole-site redesign. Please be kind to the sidebar.</li>
+        <li data-type="tweak"><span class="ik-changelog-update-log__badge ik-changelog-update-log__badge--tweak">TWEAK</span> Moved the cat photo from the home page to every page.</li>
+        <li data-type="fix"><span class="ik-changelog-update-log__badge ik-changelog-update-log__badge--fix">FIX</span> Removed the music that started on its own. Sorry. I did not know either.</li>
+      </ul>
+    </article>
+    <article class="ik-changelog-update-log__release">
+      <h3>v2.9 <time datetime="2026-09-01">1 Sep 2026</time></h3>
+      <ul>
+        <li data-type="tweak"><span class="ik-changelog-update-log__badge ik-changelog-update-log__badge--tweak">TWEAK</span> Spelling check on the whole "about" page (found 14 crimes).</li>
+      </ul>
+    </article>
+  </div>
+  <footer class="ik-changelog-update-log__foot">last saved: yesterday &middot; 4 releases</footer>
+</section>
+</section>
+
+<section class="ik-page__part" data-ik-part="social/guestbook-classic">
+<section class="ik-guestbook-classic" data-ik-max="40" aria-labelledby="ik-gb-title">
+  <h2 class="ik-guestbook-classic__title" id="ik-gb-title">~ The Lighthouse Guestbook ~</h2>
+  <p class="ik-guestbook-classic__intro">Ahoy, traveller! Sign my book before you sail on. Be kind, be brief, no spam (the gulls will know).</p>
+  <form class="ik-guestbook-classic__form" autocomplete="off">
+    <label class="ik-guestbook-classic__label" for="ik-gb-name">Your name</label>
+    <input class="ik-guestbook-classic__input" id="ik-gb-name" name="name" maxlength="30" required>
+    <label class="ik-guestbook-classic__label" for="ik-gb-from">Where from?</label>
+    <input class="ik-guestbook-classic__input" id="ik-gb-from" name="from" maxlength="30" placeholder="a harbour, a city, the moon...">
+    <label class="ik-guestbook-classic__label" for="ik-gb-msg">Message</label>
+    <textarea class="ik-guestbook-classic__input ik-guestbook-classic__textarea" id="ik-gb-msg" name="msg" rows="3" maxlength="240" required></textarea>
+    <div class="ik-guestbook-classic__buttons">
+      <button class="ik-guestbook-classic__btn" type="submit">Sign the book</button>
+      <button class="ik-guestbook-classic__btn" type="reset">Smudge it out</button>
+    </div>
+  </form>
+  <hr class="ik-guestbook-classic__rule">
+  <p class="ik-guestbook-classic__count" aria-live="polite"></p>
+  <ol class="ik-guestbook-classic__list">
+    <li class="ik-guestbook-classic__entry">
+      <p class="ik-guestbook-classic__meta"><strong class="ik-guestbook-classic__who">Captain Biscuit</strong> from Port Marrow <span class="ik-guestbook-classic__when">on 3 June 2004</span></p>
+      <p class="ik-guestbook-classic__text">Found your page by following a lantern. Love the foghorn button!!</p>
+    </li>
+    <li class="ik-guestbook-classic__entry">
+      <p class="ik-guestbook-classic__meta"><strong class="ik-guestbook-classic__who">Wren</strong> from Upper Tidewick <span class="ik-guestbook-classic__when">on 21 May 2004</span></p>
+      <p class="ik-guestbook-classic__text">Your rope-knot tutorial saved my kite. Signed, a grateful kite.</p>
+    </li>
+    <li class="ik-guestbook-classic__entry">
+      <p class="ik-guestbook-classic__meta"><strong class="ik-guestbook-classic__who">mothlamp</strong> from somewhere damp <span class="ik-guestbook-classic__when">on 2 May 2004</span></p>
+      <p class="ik-guestbook-classic__text">first! (i think?) nice site, 10/10 would navigate again</p>
+    </li>
+  </ol>
+</section>
+</section>
+
+<section class="ik-page__part" data-ik-part="social/webring-nav-bar">
+<nav class="ik-webring-nav-bar" aria-label="Moonlit Hollow webring" data-ik-start="2" data-ik-sites="Glowworm Diary|Pixel Orchard|Tiny Tea Society|Void Pet Shop|Lantern Radio|Mossy Modem|Cassette Cove">
+  <p class="ik-webring-nav-bar__name">&#9790; the Moonlit Hollow Ring &#9790;</p>
+  <p class="ik-webring-nav-bar__here">you are visiting <strong class="ik-webring-nav-bar__site">Tiny Tea Society</strong> <span class="ik-webring-nav-bar__pos">(3 of 7)</span></p>
+  <ol class="ik-webring-nav-bar__track" aria-label="Ring members"></ol>
+  <ul class="ik-webring-nav-bar__links">
+    <li><a class="ik-webring-nav-bar__link" href="#" data-ik-go="prev">&laquo; prev</a></li>
+    <li><a class="ik-webring-nav-bar__link" href="#" data-ik-go="random">random ?!</a></li>
+    <li><a class="ik-webring-nav-bar__link" href="#" data-ik-go="next">next &raquo;</a></li>
+  </ul>
+  <p class="ik-webring-nav-bar__status" role="status">ring is humming. press a button.</p>
+</nav>
+</section>
+
+<section class="ik-page__part" data-ik-part="toys/guess-the-number">
+<section class="ik-guess-the-number" aria-label="Guess the number game" data-ik-max="100" data-ik-tries="8">
+  <div class="ik-guess-the-number__device">
+    <p class="ik-guess-the-number__brand">Pocket <i>Oracle</i> 3000</p>
+    <div class="ik-guess-the-number__lcd">
+      <p class="ik-guess-the-number__line ik-guess-the-number__msg" role="status">I'm thinking of a number from 1 to 100.</p>
+      <div class="ik-guess-the-number__track" aria-hidden="true"><span class="ik-guess-the-number__window"></span></div>
+      <p class="ik-guess-the-number__line ik-guess-the-number__range">1 &hellip; 100</p>
+      <ul class="ik-guess-the-number__history" aria-label="Your guesses"></ul>
+    </div>
+    <form class="ik-guess-the-number__form" autocomplete="off">
+      <label class="ik-guess-the-number__label" for="ik-guess-input">Your guess</label>
+      <input class="ik-guess-the-number__input" id="ik-guess-input" type="number" inputmode="numeric" min="1" max="100" step="1" required>
+      <button type="submit" class="ik-guess-the-number__go">Guess!</button>
+    </form>
+    <p class="ik-guess-the-number__foot">
+      <button type="button" class="ik-guess-the-number__new">New number</button>
+      <button type="button" class="ik-guess-the-number__reset">Clear record</button>
+      <span>Tries left <b class="ik-guess-the-number__left">8</b> &middot; Best <b class="ik-guess-the-number__best">--</b></span>
+    </p>
+  </div>
+  <div class="ik-guess-the-number__thermo" aria-hidden="true">
+    <span class="ik-guess-the-number__hot">HOT</span>
+    <div class="ik-guess-the-number__tube"><div class="ik-guess-the-number__mercury"></div></div>
+    <span class="ik-guess-the-number__cold">COLD</span>
+  </div>
+</section>
+</section>
+
+<section class="ik-page__part" data-ik-part="decorations/buttons-88x31-set">
+<a class="ik-buttons-88x31-set ik-buttons-88x31-set--hand" href="#" data-ik-name="HAND CODED">
+  <span class="ik-buttons-88x31-set__icon" aria-hidden="true"></span>
+  <span class="ik-buttons-88x31-set__top">100% HAND</span><span class="ik-buttons-88x31-set__main">CODED</span>
+</a>
+<a class="ik-buttons-88x31-set ik-buttons-88x31-set--any" href="#" data-ik-name="ANY BROWSER">
+  <span class="ik-buttons-88x31-set__icon" aria-hidden="true"></span>
+  <span class="ik-buttons-88x31-set__top">works in</span><span class="ik-buttons-88x31-set__main">ANY BROWSER</span>
+</a>
+<a class="ik-buttons-88x31-set ik-buttons-88x31-set--tea" href="#" data-ik-name="POWERED BY TEA">
+  <span class="ik-buttons-88x31-set__icon" aria-hidden="true"></span>
+  <span class="ik-buttons-88x31-set__top">POWERED BY</span><span class="ik-buttons-88x31-set__main">TEA</span>
+</a>
+<a class="ik-buttons-88x31-set ik-buttons-88x31-set--valid" href="#" data-ik-name="VALID-ISH">
+  <span class="ik-buttons-88x31-set__icon" aria-hidden="true"></span>
+  <span class="ik-buttons-88x31-set__top">HTML 3.2</span><span class="ik-buttons-88x31-set__main">VALID-ISH</span>
+</a>
+<a class="ik-buttons-88x31-set ik-buttons-88x31-set--ring" href="#" data-ik-name="ODD SITES RING">
+  <span class="ik-buttons-88x31-set__icon" aria-hidden="true"></span>
+  <span class="ik-buttons-88x31-set__top">the ring of</span><span class="ik-buttons-88x31-set__main">ODD SITES</span>
+</a>
+<a class="ik-buttons-88x31-set ik-buttons-88x31-set--cats" href="#" data-ik-name="CATS OK">
+  <span class="ik-buttons-88x31-set__icon" aria-hidden="true"></span>
+  <span class="ik-buttons-88x31-set__top">on keyboard</span><span class="ik-buttons-88x31-set__main">CATS OK</span>
+</a>
+<a class="ik-buttons-88x31-set ik-buttons-88x31-set--sound" href="#" data-ik-name="SOUND OFF">
+  <span class="ik-buttons-88x31-set__icon" aria-hidden="true"></span>
+  <span class="ik-buttons-88x31-set__top">no autoplay</span><span class="ik-buttons-88x31-set__main">SOUND OFF</span>
+</a>
+<a class="ik-buttons-88x31-set ik-buttons-88x31-set--pals" href="#" data-ik-name="PIXEL PALS">
+  <span class="ik-buttons-88x31-set__icon" aria-hidden="true"></span>
+  <span class="ik-buttons-88x31-set__top">friends of</span><span class="ik-buttons-88x31-set__main">PIXEL PALS</span>
+</a>
+<a class="ik-buttons-88x31-set ik-buttons-88x31-set--link" href="#" data-ik-name="LINK ME">
+  <span class="ik-buttons-88x31-set__icon" aria-hidden="true"></span>
+  <span class="ik-buttons-88x31-set__top">please</span><span class="ik-buttons-88x31-set__main">LINK ME!</span>
+</a>
+</section>
+
+<section class="ik-page__part" data-ik-part="content/footer-credits-disclaimer">
+<footer class="ik-footer-credits-disclaimer">
+  <div class="ik-footer-credits-disclaimer__cols">
+    <section class="ik-footer-credits-disclaimer__col" aria-labelledby="ik-fcd-a">
+      <h2 class="ik-footer-credits-disclaimer__head" id="ik-fcd-a">Run by</h2>
+      <p class="ik-footer-credits-disclaimer__big">Tansy &amp; the 2am keyboard</p>
+      <p>Pages typed by hand since 2009. Hosted on a free little plot of the web, kept tidy with a lint roller.</p>
+    </section>
+    <section class="ik-footer-credits-disclaimer__col" aria-labelledby="ik-fcd-b">
+      <h2 class="ik-footer-credits-disclaimer__head" id="ik-fcd-b">Graphics</h2>
+      <p class="ik-footer-credits-disclaimer__big">Banners &amp; buttons by Tansy</p>
+      <p>Pixel bees, stripes and the honeycomb tile are all mine; please ask before borrowing.</p>
+      <p><a class="ik-footer-credits-disclaimer__link" href="#">Art portfolio &rarr;</a></p>
+    </section>
+    <section class="ik-footer-credits-disclaimer__col" aria-labelledby="ik-fcd-c">
+      <h2 class="ik-footer-credits-disclaimer__head" id="ik-fcd-c">Elsewhere</h2>
+      <ul class="ik-footer-credits-disclaimer__links">
+        <li><a class="ik-footer-credits-disclaimer__link" href="#">Guestbook</a></li>
+        <li><a class="ik-footer-credits-disclaimer__link" href="#">Link us back</a></li>
+        <li><a class="ik-footer-credits-disclaimer__link" href="#">Webring</a></li>
+        <li><a class="ik-footer-credits-disclaimer__link" href="#">Site changelog</a></li>
+      </ul>
+    </section>
+  </div>
+  <div class="ik-footer-credits-disclaimer__legal">
+    <span class="ik-footer-credits-disclaimer__stamp" aria-hidden="true">unofficial<br>fan site</span>
+    <div class="ik-footer-credits-disclaimer__fine">
+      <p class="ik-footer-credits-disclaimer__short"><strong>Bumblebop Archive is a fan-made site.</strong> It is not made, endorsed or checked by the people behind the Bumblebop games.</p>
+      <details class="ik-footer-credits-disclaimer__more">
+        <summary>Read the fine print</summary>
+        <p>All game names, characters and artwork belong to their makers. Screenshots are shown small, for love and for reference. No money changes hands here and nothing is for sale. If you are a rights holder and want something taken down, write to us and it will be gone the same day.</p>
+      </details>
+    </div>
+  </div>
+</footer>
+</section>
+</main>
+<script>
+/* ==== navigation/directory-listing-sidebar ==== */
+(() => {
+  'use strict';
+  const P = 'ik-directory-listing-sidebar';
+
+  document.querySelectorAll('.ik-directory-listing-sidebar').forEach((root) => {
+    const links = [...root.querySelectorAll(`.${P}__rows a`)];
+    const path = root.querySelector(`.${P}__path`);
+    const cmd = root.querySelector(`.${P}__cmd`);
+    const out = root.querySelector(`.${P}__out`);
+
+    const open = (a) => {
+      links.forEach((o) => o.removeAttribute('aria-current'));
+      a.setAttribute('aria-current', 'page');
+      const kind = a.dataset.ikKind;
+      if (path) path.textContent = a.dataset.ikPath || '~/';
+      if (cmd) cmd.textContent = kind === 'dir' ? 'ls -l' : kind === 'file' ? 'cat' : kind === 'ext' ? 'open --elsewhere' : 'goto';
+      if (out) out.textContent = a.dataset.ikText || '';
+    };
+
+    links.forEach((a, i) => {
+      a.addEventListener('click', (ev) => { ev.preventDefault(); open(a); });
+      a.addEventListener('keydown', (ev) => {
+        const step = ev.key === 'ArrowDown' ? 1 : ev.key === 'ArrowUp' ? -1 : 0;
+        if (!step) return;
+        ev.preventDefault();
+        const next = links[(i + step + links.length) % links.length];
+        next.focus();
+      });
+    });
+  });
+})();
+
+</script>
+<script>
+/* ==== text-effects/ascii-art-banner ==== */
+(() => {
+  'use strict';
+
+  const reduce = window.matchMedia('(prefers-reduced-motion: reduce)');
+
+  // A 5 x 7 bitmap font used to draw each banner out of plain characters.
+  const FONT = {
+    A: '.###. #...# #...# ##### #...# #...# #...#',
+    B: '####. #...# #...# ####. #...# #...# ####.',
+    C: '.#### #.... #.... #.... #.... #.... .####',
+    D: '####. #...# #...# #...# #...# #...# ####.',
+    E: '##### #.... #.... ####. #.... #.... #####',
+    F: '##### #.... #.... ####. #.... #.... #....',
+    G: '.#### #.... #.... #..## #...# #...# .###.',
+    H: '#...# #...# #...# ##### #...# #...# #...#',
+    I: '##### ..#.. ..#.. ..#.. ..#.. ..#.. #####',
+    J: '..### ...#. ...#. ...#. ...#. #..#. .##..',
+    K: '#...# #..#. #.#.. ##... #.#.. #..#. #...#',
+    L: '#.... #.... #.... #.... #.... #.... #####',
+    M: '#...# ##.## #.#.# #.#.# #...# #...# #...#',
+    N: '#...# ##..# #.#.# #..## #...# #...# #...#',
+    O: '.###. #...# #...# #...# #...# #...# .###.',
+    P: '####. #...# #...# ####. #.... #.... #....',
+    Q: '.###. #...# #...# #...# #.#.# #..#. .##.#',
+    R: '####. #...# #...# ####. #.#.. #..#. #...#',
+    S: '.#### #.... #.... .###. ....# ....# ####.',
+    T: '##### ..#.. ..#.. ..#.. ..#.. ..#.. ..#..',
+    U: '#...# #...# #...# #...# #...# #...# .###.',
+    V: '#...# #...# #...# #...# #...# .#.#. ..#..',
+    W: '#...# #...# #...# #.#.# #.#.# ##.## #...#',
+    X: '#...# #...# .#.#. ..#.. .#.#. #...# #...#',
+    Y: '#...# #...# .#.#. ..#.. ..#.. ..#.. ..#..',
+    Z: '##### ....# ...#. ..#.. .#... #.... #####',
+    0: '.###. #...# #..## #.#.# ##..# #...# .###.',
+    1: '..#.. .##.. ..#.. ..#.. ..#.. ..#.. .###.',
+    2: '.###. #...# ....# ...#. ..#.. .#... #####',
+    3: '####. ....# ....# .###. ....# ....# ####.',
+    4: '...#. ..##. .#.#. #..#. ##### ...#. ...#.',
+    5: '##### #.... ####. ....# ....# #...# .###.',
+    6: '.###. #.... #.... ####. #...# #...# .###.',
+    7: '##### ....# ...#. ..#.. .#... .#... .#...',
+    8: '.###. #...# #...# .###. #...# #...# .###.',
+    9: '.###. #...# #...# .#### ....# ....# .###.',
+    '!': '..#.. ..#.. ..#.. ..#.. ..#.. ..... ..#..',
+    '?': '.###. #...# ....# ...#. ..#.. ..... ..#..',
+    '.': '..... ..... ..... ..... ..... .##.. .##..',
+    ',': '..... ..... ..... ..... .##.. ..#.. .#...',
+    '-': '..... ..... ..... ##### ..... ..... .....',
+    ':': '..... .##.. .##.. ..... .##.. .##.. .....',
+    "'": '..#.. ..#.. ..... ..... ..... ..... .....',
+    '+': '..... ..#.. ..#.. ##### ..#.. ..#.. .....',
+    '*': '..... #.#.# .###. ##### .###. #.#.# .....',
+    ' ': '... ... ... ... ... ... ...',
+  };
+
+  // Each style: character for a lit pixel, for a shadow pixel, and for empty paper.
+  const STYLES = {
+    solid: { fill: '#', shade: '', back: ' ' },
+    shadow: { fill: '@', shade: ':', back: ' ' },
+    dots: { fill: 'o', shade: '', back: '.' },
+  };
+
+  const build = (text, styleName) => {
+    const style = STYLES[styleName] || STYLES.solid;
+    const glyphs = [...text.toUpperCase()].map((ch) => (FONT[ch] || FONT['?']).split(' '));
+    const lines = [];
+    for (let y = 0; y < 8; y += 1) {
+      let line = '';
+      glyphs.forEach((rows) => {
+        const w = rows[0].length;
+        for (let x = 0; x < w; x += 1) {
+          const lit = !!rows[y] && rows[y][x] === '#';
+          const above = y > 0 && rows[y - 1] && x > 0 && rows[y - 1][x - 1] === '#';
+          let c = style.back;
+          if (lit) c = style.fill;
+          else if (style.shade && above) c = style.shade;
+          line += c + c;
+        }
+        line += style.back + style.back;
+      });
+      lines.push(line);
+    }
+    if (!STYLES[styleName] || !style.shade) lines.pop();
+    return lines.map((l) => l.replace(/\s+$/, ''));
+  };
+
+  document.querySelectorAll('.ik-ascii-art-banner').forEach((root) => {
+    const banners = [...root.querySelectorAll('.ik-ascii-art-banner__art')];
+    const input = root.querySelector('.ik-ascii-art-banner__input');
+    const styleButtons = [...root.querySelectorAll('[data-ik-style]')];
+    const printBtn = root.querySelector('.ik-ascii-art-banner__print');
+    let styleName = root.dataset.ikStyle || 'solid';
+    let timer = 0;
+
+    // Scale each banner so its widest line exactly fills its box.
+    const fit = (pre) => {
+      const cols = parseInt(pre.dataset.cols, 10) || 1;
+      const avail = pre.parentElement.clientWidth;
+      const size = Math.max(3, Math.min(24, avail / (cols * 0.605)));
+      pre.style.fontSize = size.toFixed(2) + 'px';
+    };
+
+    const draw = (pre, count) => {
+      const lines = pre.ikLines || [];
+      pre.textContent = lines.slice(0, count === undefined ? lines.length : count).join('\n');
+    };
+
+    const setText = (pre, text) => {
+      pre.ikLines = build(text, styleName);
+      pre.dataset.cols = String(Math.max(1, ...pre.ikLines.map((l) => l.length)));
+      pre.setAttribute('aria-label', text);
+      draw(pre);
+      fit(pre);
+    };
+
+    banners.forEach((pre) => setText(pre, pre.dataset.ikText || pre.getAttribute('aria-label') || 'HELLO'));
+
+    const refit = () => banners.forEach(fit);
+    if ('ResizeObserver' in window) new ResizeObserver(refit).observe(root);
+    else window.addEventListener('resize', refit);
+
+    const rebuild = () => banners.forEach((pre) => setText(pre, pre.dataset.ikText));
+
+    if (input) {
+      const live = banners.find((b) => b.classList.contains('ik-ascii-art-banner__art--live'));
+      input.addEventListener('input', () => {
+        if (!live) return;
+        live.dataset.ikText = input.value.trim() || '?';
+        setText(live, live.dataset.ikText);
+      });
+    }
+
+    styleButtons.forEach((btn) => {
+      btn.addEventListener('click', () => {
+        styleName = btn.dataset.ikStyle;
+        styleButtons.forEach((b) => b.setAttribute('aria-pressed', String(b === btn)));
+        rebuild();
+      });
+    });
+
+    // "print again": the rows arrive one at a time, like a dot-matrix head.
+    if (printBtn) {
+      printBtn.addEventListener('click', () => {
+        if (reduce.matches) return;
+        clearInterval(timer);
+        const most = Math.max(...banners.map((b) => b.ikLines.length));
+        let n = 0;
+        banners.forEach((b) => draw(b, 0));
+        timer = setInterval(() => {
+          n += 1;
+          banners.forEach((b) => draw(b, n));
+          if (n >= most) clearInterval(timer);
+        }, 90);
+      });
+    }
+  });
+})();
+
+</script>
+<script>
+/* ==== content/link-directory-categorized ==== */
+(() => {
+  'use strict';
+  document.querySelectorAll('.ik-link-directory-categorized').forEach((root) => {
+    const input = root.querySelector('.ik-link-directory-categorized__input');
+    const empty = root.querySelector('.ik-link-directory-categorized__empty');
+    const cats = [...root.querySelectorAll('.ik-link-directory-categorized__cat')];
+    if (!input) return;
+    const form = input.closest('form');
+    if (form) form.addEventListener('submit', (e) => e.preventDefault());
+
+    input.addEventListener('input', () => {
+      const q = input.value.trim().toLowerCase();
+      let shown = 0;
+      cats.forEach((cat) => {
+        let any = false;
+        cat.querySelectorAll('li').forEach((li) => {
+          const hit = !q || li.textContent.toLowerCase().includes(q);
+          li.hidden = !hit;
+          if (hit) any = true;
+        });
+        cat.hidden = !any;
+        if (any) shown += 1;
+      });
+      if (empty) empty.hidden = shown !== 0;
+    });
+  });
+})();
+
+</script>
+<script>
+/* ==== content/changelog-update-log ==== */
+(() => {
+  'use strict';
+
+  document.querySelectorAll('.ik-changelog-update-log').forEach((root) => {
+    const boxes = [...root.querySelectorAll('.ik-changelog-update-log__tools input[data-type]')];
+    const items = [...root.querySelectorAll('.ik-changelog-update-log__release li[data-type]')];
+    const releases = [...root.querySelectorAll('.ik-changelog-update-log__release')];
+    const status = root.querySelector('.ik-changelog-update-log__status');
+    if (!boxes.length || !items.length) return;
+
+    const apply = () => {
+      const on = new Set(boxes.filter((b) => b.checked).map((b) => b.dataset.type));
+      let shown = 0;
+      items.forEach((li) => {
+        const visible = on.has(li.dataset.type);
+        li.hidden = !visible;
+        if (visible) shown += 1;
+      });
+      releases.forEach((rel) => {
+        rel.hidden = !rel.querySelector('li:not([hidden])');
+      });
+      if (status) status.textContent = `showing ${shown} of ${items.length} entries`;
+    };
+
+    boxes.forEach((b) => b.addEventListener('change', apply));
+    apply();
+  });
+})();
+
+</script>
+<script>
+/* ==== social/guestbook-classic ==== */
+(() => {
+  'use strict';
+  const KEY = 'ik:guestbook-classic';
+  const P = 'ik-guestbook-classic';
+  const MONTHS = ['January', 'February', 'March', 'April', 'May', 'June', 'July', 'August', 'September', 'October', 'November', 'December'];
+
+  document.querySelectorAll('.' + P).forEach((root) => {
+    const form = root.querySelector('.' + P + '__form');
+    const list = root.querySelector('.' + P + '__list');
+    const count = root.querySelector('.' + P + '__count');
+    if (!form || !list) return;
+    const max = parseInt(root.dataset.ikMax, 10) || 40;
+
+    const refresh = () => {
+      const n = list.children.length;
+      if (count) count.textContent = n + (n === 1 ? ' signature' : ' signatures') + ' so far';
+    };
+
+    const build = (e) => {
+      const li = document.createElement('li');
+      li.className = P + '__entry';
+      const meta = document.createElement('p');
+      meta.className = P + '__meta';
+      const who = document.createElement('strong');
+      who.className = P + '__who';
+      who.textContent = e.name;
+      meta.appendChild(who);
+      meta.appendChild(document.createTextNode((e.from ? ' from ' + e.from : '') + ' '));
+      const when = document.createElement('span');
+      when.className = P + '__when';
+      when.textContent = 'on ' + e.date;
+      meta.appendChild(when);
+      const text = document.createElement('p');
+      text.className = P + '__text';
+      text.textContent = e.msg;
+      li.appendChild(meta);
+      li.appendChild(text);
+      return li;
+    };
+
+    let saved = [];
+    try {
+      saved = JSON.parse(localStorage.getItem(KEY) || '[]');
+      if (!Array.isArray(saved)) saved = [];
+    } catch (err) { saved = []; }
+    saved.forEach((e) => list.insertBefore(build(e), list.firstChild));
+    refresh();
+
+    form.addEventListener('submit', (ev) => {
+      ev.preventDefault();
+      const data = new FormData(form);
+      const name = String(data.get('name') || '').trim();
+      const msg = String(data.get('msg') || '').trim();
+      if (!name || !msg) return;
+      const d = new Date();
+      const entry = {
+        name: name.slice(0, 30),
+        from: String(data.get('from') || '').trim().slice(0, 30),
+        msg: msg.slice(0, 240),
+        date: d.getDate() + ' ' + MONTHS[d.getMonth()] + ' ' + d.getFullYear()
+      };
+      list.insertBefore(build(entry), list.firstChild);
+      while (list.children.length > max) list.removeChild(list.lastChild);
+      list.scrollTop = 0;
+      saved.push(entry);
+      try { localStorage.setItem(KEY, JSON.stringify(saved.slice(-max))); } catch (err) { /* storage off */ }
+      form.reset();
+      refresh();
+    });
+  });
+})();
+
+</script>
+<script>
+/* ==== social/webring-nav-bar ==== */
+(() => {
+  'use strict';
+  const P = 'ik-webring-nav-bar';
+  const calm = window.matchMedia('(prefers-reduced-motion: reduce)');
+
+  document.querySelectorAll('.' + P).forEach((root) => {
+    const sites = (root.dataset.ikSites || '').split('|').map((s) => s.trim()).filter(Boolean);
+    const siteEl = root.querySelector('.' + P + '__site');
+    const posEl = root.querySelector('.' + P + '__pos');
+    const status = root.querySelector('.' + P + '__status');
+    if (sites.length < 2 || !siteEl) return;
+    let here = Math.min(sites.length - 1, Math.max(0, parseInt(root.dataset.ikStart, 10) || 0));
+
+    // The track: one stop per member, the current one lit.
+    const track = root.querySelector('.' + P + '__track');
+    const stops = track ? sites.map((name) => {
+      const li = document.createElement('li');
+      li.className = P + '__stop';
+      li.textContent = name;
+      track.appendChild(li);
+      return li;
+    }) : [];
+    const mark = () => stops.forEach((li, i) => {
+      li.classList.toggle(P + '__stop--here', i === here);
+      if (i === here) li.setAttribute('aria-current', 'true'); else li.removeAttribute('aria-current');
+    });
+    mark();
+
+    const show = (msg) => {
+      siteEl.textContent = sites[here];
+      if (posEl) posEl.textContent = '(' + (here + 1) + ' of ' + sites.length + ')';
+      if (status) status.textContent = msg;
+      mark();
+      if (!calm.matches) {
+        root.classList.remove(P + '--hop');
+        void root.offsetWidth; // restart the hop
+        root.classList.add(P + '--hop');
+      }
+    };
+
+    root.querySelectorAll('[data-ik-go]').forEach((a) => {
+      a.addEventListener('click', (ev) => {
+        // A real ring would follow the link; the demo just hops in place.
+        ev.preventDefault();
+        const dir = a.dataset.ikGo;
+        let msg;
+        if (dir === 'prev') {
+          here = (here - 1 + sites.length) % sites.length;
+          msg = 'hopped back to ' + sites[here];
+        } else if (dir === 'next') {
+          here = (here + 1) % sites.length;
+          msg = 'hopped forward to ' + sites[here];
+        } else {
+          let n = here;
+          while (n === here) n = Math.floor(Math.random() * sites.length);
+          here = n;
+          msg = 'the ring spun and chose ' + sites[here];
+        }
+        show(msg);
+      });
+    });
+  });
+})();
+
+</script>
+<script>
+/* ==== toys/guess-the-number ==== */
+(() => {
+  'use strict';
+  const KEY = 'ik:guess-the-number';
+  const TEMPS = [
+    [2, 'Scorching! Almost there.'], [5, 'Hot!'], [10, 'Warm.'], [20, 'Cool.'], [40, 'Cold.'], [1000, 'Freezing. Brr.'],
+  ];
+
+  document.querySelectorAll('.ik-guess-the-number').forEach((root) => {
+    const q = (c) => root.querySelector('.ik-guess-the-number__' + c);
+    const msg = q('msg'); const rangeEl = q('range'); const hist = q('history'); const input = q('input');
+    const goBtn = q('go'); const leftEl = q('left'); const bestEl = q('best'); const win = q('window');
+    const max = Math.max(10, parseInt(root.dataset.ikMax, 10) || 100);
+    const maxTries = Math.max(3, parseInt(root.dataset.ikTries, 10) || 8);
+    input.max = max;
+    let secret = 0; let lo = 1; let hi = max; let tries = 0; let over = false; let best = 0;
+    try { best = parseInt(localStorage.getItem(KEY), 10) || 0; } catch (err) { best = 0; }
+
+    const showRange = () => {
+      rangeEl.textContent = lo + ' \u2026 ' + hi;
+      win.style.setProperty('--ik-lo', ((lo - 1) / max * 100) + '%');
+      win.style.setProperty('--ik-hi', ((max - hi) / max * 100) + '%');
+      leftEl.textContent = maxTries - tries; bestEl.textContent = best || '--';
+    };
+    const heat = (pct, cold) => { root.style.setProperty('--ik-heat', pct); root.classList.toggle('ik-guess-the-number--cold', cold); };
+
+    const fresh = () => {
+      secret = 1 + Math.floor(Math.random() * max); lo = 1; hi = max; tries = 0; over = false;
+      hist.textContent = ''; msg.textContent = "I'm thinking of a number from 1 to " + max + '.';
+      goBtn.disabled = false; input.disabled = false; input.value = ''; heat(6, true); showRange();
+    };
+
+    q('form').addEventListener('submit', (e) => {
+      e.preventDefault();
+      if (over) return;
+      const g = parseInt(input.value, 10);
+      if (Number.isNaN(g) || g < 1 || g > max) { msg.textContent = 'Type a whole number from 1 to ' + max + '.'; return; }
+      tries += 1;
+      const li = document.createElement('li');
+      const dist = Math.abs(g - secret);
+      if (g === secret) {
+        over = true; li.textContent = g + ' \u2713';
+        msg.textContent = 'YES! It was ' + secret + '. You got it in ' + tries + (tries === 1 ? ' try!' : ' tries!');
+        if (!best || tries < best) { best = tries; try { localStorage.setItem(KEY, String(best)); } catch (err) { /* ignore */ } }
+        heat(100, false); lo = hi = g;
+      } else {
+        const dir = g < secret ? 'higher' : 'lower'; li.textContent = g + (g < secret ? ' \u25B2' : ' \u25BC');
+        if (g < secret) lo = Math.max(lo, g + 1); else hi = Math.min(hi, g - 1);
+        const t = TEMPS.find((x) => dist <= x[0]);
+        msg.textContent = g + '? Go ' + dir + '. ' + t[1];
+        heat(Math.max(6, Math.round(100 - (dist / max) * 130)), dist > max * 0.2);
+        if (tries >= maxTries) { over = true; msg.textContent = 'Out of tries! It was ' + secret + '. Press New number.'; }
+      }
+      hist.appendChild(li); showRange();
+      if (over) { goBtn.disabled = true; input.disabled = true; } else { input.value = ''; input.focus(); }
+    });
+    q('new').addEventListener('click', fresh);
+    q('reset').addEventListener('click', () => { best = 0; try { localStorage.removeItem(KEY); } catch (err) { /* ignore */ } fresh(); });
+    fresh();
+  });
+})();
+
+</script>
+<script>
+/* ==== decorations/buttons-88x31-set ==== */
+(() => {
+  'use strict';
+
+  const buttons = [...document.querySelectorAll('.ik-buttons-88x31-set')];
+  const boxes = [...document.querySelectorAll('.ik-buttons-88x31-set__code')];
+
+  // Picking a button shows the snippet a visitor would paste to link to you.
+  buttons.forEach((btn) => {
+    btn.addEventListener('click', (event) => {
+      event.preventDefault();
+      buttons.forEach((b) => b.classList.toggle('is-picked', b === btn));
+      const name = btn.dataset.ikName || btn.textContent.trim();
+      const code = '<a href="your-site-address"><img src="' + name.toLowerCase().replace(/[^a-z0-9]+/g, '-') +
+        '.gif" width="88" height="31" alt="' + name + '"></a>';
+      boxes.forEach((box) => {
+        box.value = code;
+        box.select();
+      });
+    });
+  });
+})();
+
+</script>
+</body>
+</html>

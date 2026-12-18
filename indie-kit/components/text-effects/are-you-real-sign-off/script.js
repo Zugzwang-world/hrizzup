@@ -20,10 +20,12 @@
         return;
       }
       // First visit: the question is already there, so only the answer arrives.
-      const lead = replay === true ? 300 + 1600 + gap : gap;
+      const raw = getComputedStyle(root).getPropertyValue('--ik-reveal-time').trim();
+      const reveal = (parseFloat(raw) * (/ms$/.test(raw) ? 1 : 1000)) || 1100;
+      const lead = replay === true ? 300 + reveal + gap : gap;
       later(() => root.classList.add('is-first'), 300);
       later(() => root.classList.add('is-second'), lead);
-      later(() => root.classList.add('is-done'), lead + 1600 + 600);
+      later(() => root.classList.add('is-done'), lead + reveal + 400);
     };
 
     // Only start when the sign-off scrolls into view, like finishing the page.

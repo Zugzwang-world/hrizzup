@@ -79,8 +79,8 @@
 .ik-profile-card-icon-fields__bio-title { position: absolute; top: -13px; left: 14px; margin: 0; padding: 0 8px; background: var(--ik-accent); border: 2px solid var(--ik-ink); font: bold 13px/20px var(--ik-font-head); text-transform: uppercase; }
 .ik-profile-card-icon-fields__bio p { margin: 14px 0 0; line-height: 1.55; font-size: 15.5px; }
 @media (max-width: 480px) {
-  .ik-profile-card-icon-fields__label { flex-basis: 6.2em; font-size: 11px; }
-  .ik-profile-card-icon-fields__label span { overflow-wrap: anywhere; }
+  .ik-profile-card-icon-fields__row { flex-direction: column; }
+  .ik-profile-card-icon-fields__label { flex: none; font-size: 12px; border-right: 0; border-bottom: 2px solid var(--ik-ink); }
   .ik-profile-card-icon-fields__body { padding: 14px 12px 4px; }
   .ik-profile-card-icon-fields__bio { margin: 14px 12px 16px; }
 }

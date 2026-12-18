@@ -1,0 +1,142 @@
+/* Demo backdrop: graph paper on a cork-brown desk. */
+.ik-demo { margin: 0; }
+.ik-demo__stage {
+  min-height: 100vh;
+  box-sizing: border-box;
+  display: grid;
+  place-items: center;
+  padding: 20px;
+  background-color: #7a5a3a;
+  background-image: radial-gradient(#6a4c30 1.5px, transparent 2px);
+  background-size: 14px 14px;
+}
+
+.ik-struck-nav-rename {
+  --ik-font: "Trebuchet MS", sans-serif;
+  --ik-hand: "Comic Sans MS", "Comic Neue", "Chalkboard SE", cursive;
+  --ik-paper: #fffbe8;
+  --ik-grid: #cfe3f3;
+  --ik-ink: #2b2a45;
+  --ik-old: #8a2f45;
+  --ik-new: #1b5e8a;
+  --ik-accent: #ffd84d;
+  --ik-draw-time: 0.7s;
+  position: relative;
+  box-sizing: border-box;
+  width: min(100%, 820px);
+  padding: clamp(16px, 4vw, 40px);
+  font-family: var(--ik-font);
+  color: var(--ik-ink);
+  background-color: var(--ik-paper);
+  background-image:
+    linear-gradient(var(--ik-grid) 1px, transparent 1px),
+    linear-gradient(90deg, var(--ik-grid) 1px, transparent 1px);
+  background-size: 24px 24px;
+  border: 3px solid var(--ik-ink);
+  box-shadow: 8px 8px 0 #3d2a18;
+}
+.ik-struck-nav-rename__title {
+  margin: 0;
+  font-family: var(--ik-hand);
+  font-size: clamp(26px, 6vw, 52px);
+  font-weight: 700;
+  transform: rotate(-1.5deg);
+}
+.ik-struck-nav-rename__tag { margin: 4px 0 18px; font-size: clamp(13px, 2.2vw, 17px); font-style: italic; }
+.ik-struck-nav-rename__nav {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 10px 14px;
+  padding: 12px 0;
+  border-top: 3px double var(--ik-ink);
+  border-bottom: 3px double var(--ik-ink);
+}
+.ik-struck-nav-rename__link {
+  position: relative;
+  display: inline-flex;
+  align-items: baseline;
+  gap: 0.4em;
+  padding: 6px 10px;
+  font-size: clamp(16px, 2.8vw, 22px);
+  font-weight: 700;
+  color: var(--ik-ink);
+  text-decoration: none;
+  background: transparent;
+  border: 2px solid transparent;
+}
+.ik-struck-nav-rename__link:hover,
+.ik-struck-nav-rename__link:focus-visible {
+  border-color: var(--ik-ink);
+  background: var(--ik-accent);
+  outline: none;
+}
+.ik-struck-nav-rename__link:focus-visible { box-shadow: 0 0 0 3px var(--ik-new); }
+.ik-struck-nav-rename__link--current { background: var(--ik-ink); color: var(--ik-paper); }
+.ik-struck-nav-rename__link--current:hover,
+.ik-struck-nav-rename__link--current:focus-visible { background: var(--ik-ink); color: var(--ik-accent); }
+
+.ik-struck-nav-rename__old {
+  position: relative;
+  display: inline-block;
+  text-decoration: none;
+  color: var(--ik-old);
+  font-weight: 400;
+  max-width: 6em;
+  overflow: hidden;
+  transition: max-width 0.4s ease, opacity 0.3s ease, margin 0.4s ease;
+}
+.ik-struck-nav-rename__old::after {
+  content: "";
+  position: absolute;
+  left: -2px;
+  right: -2px;
+  top: 52%;
+  height: 3px;
+  background: var(--ik-old);
+  transform-origin: left center;
+  transform: rotate(-2deg) scaleX(1);
+  animation: ik-struck-nav-rename-draw var(--ik-draw-time) cubic-bezier(.6, 0, .3, 1) both;
+}
+.ik-struck-nav-rename__new { font-family: var(--ik-hand); color: var(--ik-new); transform: rotate(-2deg) translateY(-3px); }
+.ik-struck-nav-rename__sr {
+  position: absolute;
+  width: 1px;
+  height: 1px;
+  overflow: hidden;
+  clip-path: inset(50%);
+  white-space: nowrap;
+}
+.ik-struck-nav-rename--hide-old .ik-struck-nav-rename__old { max-width: 0; opacity: 0; margin-right: -0.4em; }
+
+.ik-struck-nav-rename__note {
+  min-height: 1.4em;
+  margin: 10px 0 0;
+  font-family: var(--ik-hand);
+  font-size: 15px;
+  color: var(--ik-new);
+}
+.ik-struck-nav-rename__toggle {
+  margin: 8px 0 0;
+  padding: 6px 12px;
+  font: inherit;
+  font-size: 14px;
+  font-weight: 700;
+  color: var(--ik-ink);
+  background: var(--ik-accent);
+  border: 2px solid var(--ik-ink);
+  box-shadow: 3px 3px 0 var(--ik-ink);
+  cursor: pointer;
+}
+.ik-struck-nav-rename__toggle:active { transform: translate(2px, 2px); box-shadow: 1px 1px 0 var(--ik-ink); }
+.ik-struck-nav-rename__toggle:focus-visible { outline: 3px solid var(--ik-new); outline-offset: 2px; }
+.ik-struck-nav-rename__body { margin-top: 22px; max-width: 60ch; font-size: clamp(15px, 2.2vw, 18px); line-height: 1.55; }
+.ik-struck-nav-rename__h { margin: 0 0 6px; font-family: var(--ik-hand); font-size: clamp(20px, 3.4vw, 28px); }
+
+@keyframes ik-struck-nav-rename-draw {
+  from { transform: rotate(-2deg) scaleX(0); }
+  to { transform: rotate(-2deg) scaleX(1); }
+}
+@media (prefers-reduced-motion: reduce) {
+  .ik-struck-nav-rename__old { transition: none; }
+  .ik-struck-nav-rename__old::after { animation: none; }
+}

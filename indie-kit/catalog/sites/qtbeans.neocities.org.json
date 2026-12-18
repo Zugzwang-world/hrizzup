@@ -1,0 +1,7 @@
+{"site":"qtbeans.neocities.org","url":"https://qtbeans.neocities.org","title":"qtbeans art","fetched":["https://qtbeans.neocities.org/"],"summary":"Splash page with animated header, warnings, Enter and Mobile buttons and a huge clique and webring section. Desktop-first.","aesthetics":["webcore","splash","cliques"],"palette":[],"fonts":[],"layout":"Single column splash: images, notice, warning, two buttons, cliques badges, webring widgets.","elements":[
+{"pattern":"splash-enter-page","category":"layouts","where":"https://qtbeans.neocities.org/","desc":"Enter button to desktop home and a separate Mobile button to a responsive version.","standout":true},
+{"pattern":"cliques-fanlistings","category":"social","where":"https://qtbeans.neocities.org/","desc":"About 40 small badge buttons with hover captions such as cheerful phrases.","standout":false},
+{"pattern":"webring-nav-bar","category":"social","where":"https://qtbeans.neocities.org/","desc":"Windows-style dialog titled as a webring with Previous, Random, Next buttons, plus a bar with arrows.","standout":true},
+{"pattern":"notice-warning-boxes","category":"content","where":"https://qtbeans.neocities.org/","desc":"Notice for 1920x1080 design, no hotlinking and adult content warning.","standout":false},
+{"pattern":"window-win9x","category":"windows","where":"https://qtbeans.neocities.org/","desc":"Webring widget presented as a classic OS dialog.","standout":false}],
+"third_party":["catbox"],"notable":"Dual Enter/Mobile choice on splash; webring as OS dialog."}

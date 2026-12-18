@@ -59,7 +59,7 @@
 
     // ---- move reminder
     let buddy = 0;
-    let chosen = [];
+    let chosen = ['Dust Flap', 'Lamp Glow', 'Spore Puff'];
     const level = q('[data-ik-level]');
     const list = q('[data-ik-movelist]');
     const setOut = q('[data-ik-setout]');
@@ -87,6 +87,17 @@
       chosen = chosen.filter((n) => BUDDIES[buddy].moves.some((m) => m[0] === n && m[1] <= lv));
       let cost = 0;
       chosen.forEach((n) => { const m = BUDDIES[buddy].moves.find((x) => x[0] === n); cost += m[1] === 1 ? 0 : m[1] <= 10 ? 1 : 2; });
+      const slots = q('[data-ik-slots]');
+      if (slots) {
+        slots.textContent = '';
+        for (let i = 0; i < 4; i += 1) {
+          const n = chosen[i];
+          const m = n && BUDDIES[buddy].moves.find((x) => x[0] === n);
+          const li = el('li', P + 'slot' + (m ? '' : ' ' + P + 'slot--empty'));
+          li.append(el('span', P + 'slot-num', String(i + 1)), el('span', P + 'slot-name', m ? m[0] : '- empty -'), el('span', P + 'slot-type', m ? m[2] : ''));
+          slots.appendChild(li);
+        }
+      }
       setOut.textContent = chosen.length
         ? BUDDIES[buddy].name + ' knows: ' + chosen.join(', ') + '. Reminder cost: ' + cost + ' shell' + (cost === 1 ? '' : 's') + '.'
         : BUDDIES[buddy].name + ' has no set yet. Tap a move above.';

@@ -29,7 +29,6 @@
 
     const paintLine = (text) => {
       const row = document.createElement('span');
-      const m = text.match(/^(.*?)(\.{3,}\s*)?(\S+)?$/);
       if (text.includes('.....')) {
         const parts = text.split(/(\.{3,})/);
         row.append(parts[0]);
@@ -41,7 +40,7 @@
         val.textContent = parts.slice(2).join('');
         row.append(dots, val);
       } else {
-        row.textContent = m ? text : text;
+        row.textContent = text;
       }
       row.append('\n');
       return row;

@@ -1,0 +1,6 @@
+{"site":"koy.fish","url":"https://koy.fish","title":"Koy Boi","fetched":["https://koy.fish/"],"summary":"Illustrator portfolio page with banners, illustrations, commission status and project blurbs. Only text readable.","aesthetics":["portfolio"],"palette":[],"fonts":[],"layout":"Bio, project entries, then gallery sections.","elements":[
+{"pattern":"about-me-card","category":"content","where":"https://koy.fish/","desc":"Short bio of the illustrator.","standout":false},
+{"pattern":"art-gallery-wall","category":"media","where":"https://koy.fish/","desc":"Sections for stylized banners and rendered illustrations.","standout":false},
+{"pattern":"new:commission-status","category":"content","where":"https://koy.fish/","desc":"Line stating if commissions are currently open.","standout":false},
+{"pattern":"credits-list","category":"content","where":"https://koy.fish/","desc":"Project entries and art credit line.","standout":false}],
+"third_party":[],"notable":"Commission status line."}

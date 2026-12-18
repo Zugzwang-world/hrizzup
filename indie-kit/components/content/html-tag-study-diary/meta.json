@@ -1,0 +1,33 @@
+{
+  "id": "content/html-tag-study-diary",
+  "name": "HTML tag study diary",
+  "category": "content",
+  "pattern": "html-tag-showcase",
+  "summary": "A lined-notebook learning diary that shows bold, italic, sub, sup, ins, del, mark, lists and a table, with a toggle that labels each tag.",
+  "tags": ["diary", "html", "tags", "learning", "table", "notebook"],
+  "aesthetics": ["handmade", "stationery", "web1"],
+  "provenance": "observed",
+  "sources": [
+    {
+      "site": "calzonie.neocities.org",
+      "url": "https://calzonie.neocities.org/",
+      "note": "A learning diary page that puts bold, italic, sub, sup, ins, del and mark text, lists and a table on show."
+    }
+  ],
+  "tokens": {
+    "--ik-font": "handwriting font",
+    "--ik-paper": "page colour",
+    "--ik-line": "ruled line colour",
+    "--ik-margin": "margin line and underline colour",
+    "--ik-ink": "text colour",
+    "--ik-mark": "highlighter colour",
+    "--ik-ins": "inserted text colour",
+    "--ik-del": "deleted text colour",
+    "--ik-tag": "tag label colour"
+  },
+  "slots": ["diary title", "week line", "two pages of notes", "quiz table rows"],
+  "js": true,
+  "motion": "none",
+  "a11y": "Uses real semantic elements (ins, del, mark, table with caption and scoped headers); the tag toggle is a button with aria-pressed.",
+  "seen_on": []
+}

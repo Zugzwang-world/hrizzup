@@ -1,0 +1,34 @@
+{
+  "id": "interactions/save-point-snacks",
+  "name": "Save point snacks",
+  "category": "interactions",
+  "pattern": "save-point-snacks",
+  "summary": "A game-style save point with clickable pixel snacks that refill HP and MP, plus a working save slot.",
+  "tags": ["save-point", "snacks", "rpg", "game", "click", "pixel", "stats"],
+  "aesthetics": ["pixel", "arcade", "handmade"],
+  "provenance": "observed",
+  "sources": [
+    {
+      "site": "thegardenofmadeline.neocities.org",
+      "url": "https://thegardenofmadeline.neocities.org/",
+      "note": "A section called Save Point offered clickable drink and snack pictures in the manner of a video-game rest stop."
+    }
+  ],
+  "tokens": {
+    "--ik-font": "font",
+    "--ik-window": "menu top colour",
+    "--ik-window-2": "menu bottom colour",
+    "--ik-edge": "window border colour",
+    "--ik-text": "text colour",
+    "--ik-hp": "HP bar colour",
+    "--ik-mp": "MP bar colour",
+    "--ik-crystal": "crystal and file-line colour",
+    "--ik-gold": "title and button colour",
+    "--ik-glow-time": "crystal pulse period"
+  },
+  "slots": ["title", "intro line", "snack buttons (data-ik-name, data-ik-hp, data-ik-mp, data-ik-line)", "pixel art for each snack"],
+  "js": true,
+  "motion": "css",
+  "a11y": "Snacks are real buttons with a visible gold focus frame; results are announced in a polite status line; reduced motion stops the crystal pulse and bar sweeps.",
+  "seen_on": []
+}

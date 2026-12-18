@@ -1,0 +1,9 @@
+{"site":"bungles.net","url":"https://bungles.net","title":"Bunglepaws's Labyrinth","fetched":["https://bungles.net/"],"summary":"Dark-scheme labyrinth-themed hub with theme selector, grouped links, recent posts, now playing widget and looping background videos.","aesthetics":["dark","labyrinth","shrines"],"palette":[],"fonts":[],"layout":"Single column: nav with theme selector, Audiovisual and Textual link groups, status, recent posts, buttons, comments, now playing.","elements":[
+{"pattern":"theme-switcher","category":"widgets","where":"https://bungles.net/","desc":"Theme selector at the top of nav.","standout":false},
+{"pattern":"splash-enter-page","category":"layouts","where":"https://bungles.net/","desc":"'< click to proceed >' link with Enter here tooltip.","standout":false},
+{"pattern":"now-playing-card","category":"audio","where":"https://bungles.net/","desc":"Now playing widget that loads data.","standout":false},
+{"pattern":"blog-post-list","category":"content","where":"https://bungles.net/","desc":"Recent list of eight dated posts.","standout":false},
+{"pattern":"new:ideas-map-link","category":"navigation","where":"https://bungles.net/","desc":"Textual links include an Ideas Map and a joke 'Forbidden Archives'.","standout":true},
+{"pattern":"buttons-88x31-set","category":"decorations","where":"https://bungles.net/","desc":"Three 88x31 buttons.","standout":false},
+{"pattern":"tv-static-noise","category":"backgrounds","where":"https://bungles.net/","desc":"Looping webm background clips.","standout":false}],
+"third_party":[],"notable":"Ideas Map and themed groups."}

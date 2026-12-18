@@ -1,0 +1,7 @@
+{"site":"chicagosoftcore.net","url":"https://chicagosoftcore.net","title":"Chicago Softcore","fetched":["https://chicagosoftcore.net/"],"summary":"Friendly hub with a logo, described link list and a big cool-sites button grid. Soft, playful sign-off.","aesthetics":["webcore","friendly"],"palette":[],"fonts":[],"layout":"Single column: logo, welcome, described nav list, link-me, button grid, footer with dividers.","elements":[
+{"pattern":"link-directory-categorized","category":"content","where":"https://chicagosoftcore.net/","desc":"Ten nav links each with >> prefix and short description (blog, gallery, shrines, graveyard, etc.).","standout":false},
+{"pattern":"button-wall-88x31","category":"social","where":"https://chicagosoftcore.net/","desc":"Grid of about 60 buttons headed COOL SITES.","standout":false},
+{"pattern":"link-back-button-code","category":"social","where":"https://chicagosoftcore.net/","desc":"LINK ME prompt with the site's button and mirror button.","standout":false},
+{"pattern":"guestbook-classic","category":"social","where":"https://chicagosoftcore.net/","desc":"Link to external guestbook service.","standout":false},
+{"pattern":"divider-pixel-set","category":"decorations","where":"https://chicagosoftcore.net/","desc":"Two dotted divider images and a small mascot in footer.","standout":false}],
+"third_party":["atabook"],"notable":"Nav entries with one-line descriptions."}

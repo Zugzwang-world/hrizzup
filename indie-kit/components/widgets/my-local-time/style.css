@@ -76,6 +76,9 @@
 .ik-my-local-time__now { font: inherit; padding: 4px 10px; cursor: pointer; color: var(--ik-text); background: transparent; border: 2px solid var(--ik-accent); }
 .ik-my-local-time__now:focus-visible, .ik-my-local-time__range:focus-visible { outline: 3px solid #fff; outline-offset: 2px; }
 @keyframes ik-my-local-time-twinkle { 0%, 100% { opacity: 1; } 50% { opacity: 0.6; } }
+@media (max-width: 480px) {
+  .ik-my-local-time__orb { top: min(var(--ik-orb-y, 20%), 80px); }
+}
 @media (prefers-reduced-motion: reduce) {
   .ik-my-local-time__sky, .ik-my-local-time__stars, .ik-my-local-time__orb { transition: none; }
   .ik-my-local-time__sky[data-ik-phase="night"] .ik-my-local-time__stars { animation: none; }

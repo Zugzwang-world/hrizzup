@@ -1,0 +1,69 @@
+/* Demo backdrop: a dim computer-room desk. */
+.ik-demo { margin: 0; }
+.ik-demo__stage {
+  min-height: 100vh;
+  display: grid;
+  place-items: center;
+  padding: 20px;
+  box-sizing: border-box;
+  background-color: #2d3139;
+  background-image: linear-gradient(135deg, rgba(255,255,255,0.05) 25%, transparent 25% 50%, rgba(255,255,255,0.05) 50% 75%, transparent 75%);
+  background-size: 8px 8px;
+}
+
+/* Component */
+.ik-geek-code-sheet {
+  --ik-font: "Courier New", Courier, monospace;
+  --ik-paper: #f4f8ec;
+  --ik-band: #cfe6c3;
+  --ik-ink: #1b2a1e;
+  --ik-tok: #0b5d2a;
+  --ik-hot: #8a1c8a;
+  --ik-feed: #e9ecd8;
+  --ik-hole: #2d3139;
+  --ik-size: clamp(14px, 3.2vw, 24px);
+  font-family: var(--ik-font);
+  color: var(--ik-ink);
+  display: flex;
+  width: min(820px, 100%);
+  box-sizing: border-box;
+  background: var(--ik-feed);
+  box-shadow: 6px 6px 0 rgba(0,0,0,0.5);
+}
+.ik-geek-code-sheet__holes {
+  flex: 0 0 22px;
+  background:
+    radial-gradient(circle, var(--ik-hole) 5px, transparent 6px) center 0 / 22px 28px repeat-y;
+}
+.ik-geek-code-sheet__paper {
+  flex: 1 1 auto;
+  min-width: 0;
+  padding: 16px 14px;
+  background: repeating-linear-gradient(var(--ik-paper) 0 32px, var(--ik-band) 32px 64px);
+  border-left: 1px dashed #9ab88c;
+  border-right: 1px dashed #9ab88c;
+}
+.ik-geek-code-sheet__title { margin: 0; font-size: clamp(11px, 2.4vw, 16px); letter-spacing: 0.05em; line-height: 32px; font-weight: bold; overflow-wrap: anywhere; }
+.ik-geek-code-sheet__ver { margin: 0; font-size: clamp(11px, 2.2vw, 14px); line-height: 32px; }
+.ik-geek-code-sheet__code {
+  margin: 0;
+  font: inherit;
+  font-size: var(--ik-size);
+  line-height: 64px;
+  white-space: pre-wrap;
+}
+.ik-geek-code-sheet__tok {
+  font: inherit;
+  color: var(--ik-tok);
+  background: transparent;
+  border: 0;
+  border-bottom: 2px dotted var(--ik-tok);
+  padding: 0 2px;
+  cursor: pointer;
+  font-weight: bold;
+}
+.ik-geek-code-sheet__tok:hover { background: #fff6a8; }
+.ik-geek-code-sheet__tok[aria-pressed="true"] { background: var(--ik-hot); color: #fff; border-color: var(--ik-hot); }
+.ik-geek-code-sheet__tok:focus-visible { outline: 3px solid var(--ik-hot); outline-offset: 1px; }
+.ik-geek-code-sheet__out { margin: 0; min-height: 64px; font-size: clamp(13px, 2.5vw, 17px); line-height: 32px; font-weight: bold; }
+@media (prefers-reduced-motion: reduce) { .ik-geek-code-sheet * { transition: none; } }

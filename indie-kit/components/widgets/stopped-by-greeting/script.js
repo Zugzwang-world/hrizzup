@@ -77,11 +77,11 @@
     const hour = now.getHours();
 
     const parts = [
-      [5, 'early morning', 'this early morning'],
-      [9, 'morning', 'this fine morning'],
-      [12, 'afternoon', 'this sunny afternoon'],
-      [17, 'evening', 'this golden evening'],
-      [21, 'night', 'this quiet night'],
+      [5, 'early morning', 'a sleepy', 'early morning'],
+      [9, 'morning', 'a fine', 'morning'],
+      [12, 'afternoon', 'a lazy', 'afternoon'],
+      [17, 'evening', 'a golden', 'evening'],
+      [21, 'night', 'a quiet', 'night'],
     ];
     let part = parts[parts.length - 1];
     parts.forEach((p) => { if (hour >= p[0]) part = p; });
@@ -93,14 +93,15 @@
     let place = 'somewhere lovely';
     try {
       const tz = Intl.DateTimeFormat().resolvedOptions().timeZone || '';
-      if (tz.includes('/')) place = 'near ' + tz.split('/').pop().replace(/_/g, ' ');
+      const city = tz.includes('/') && !tz.startsWith('Etc/') ? tz.split('/').pop().replace(/_/g, ' ') : '';
+      if (city) place = 'near ' + city;
     } catch (err) { /* keep default */ }
     const placeEl = out('place');
     if (placeEl) placeEl.textContent = place;
 
     const day = now.toLocaleDateString(undefined, { weekday: 'long' });
     const whenEl = out('when');
-    if (whenEl) whenEl.textContent = 'on ' + part[2].replace('this', 'a') + ', ' + day;
+    if (whenEl) whenEl.textContent = 'on ' + part[2] + ' ' + day + ' ' + part[3];
     const dayEl = out('daypart');
     if (dayEl) dayEl.textContent = part[1];
     const clockEl = out('clock');

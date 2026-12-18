@@ -27,7 +27,7 @@ A home page for an archive of hand-drawn reference maps. A drawn island sits und
 Slots: `data-ik-since` (start year), each cell's `data-sheet`, `data-name`, `data-rail`, `data-mine`, `data-air`, the notices, the page list with `data-kind`.
 
 ## Behaviour
-Clicking a square selects it and fills the sheet panel; typing in the search box or choosing a kind hides non-matching pages; years online comes from `data-ik-since`; the view count adds one per visit in this browser and is kept in `localStorage` under `ik:map-grid-hotspot-archive`. No animation.
+The first land square is selected on load so the sheet panel always shows a sheet; clicking a square selects it and fills the panel; typing in the search box or choosing a kind hides non-matching pages; years online comes from `data-ik-since`; the view count adds one per visit in this browser and is kept in `localStorage` under `ik:map-grid-hotspot-archive`. No animation.
 
 ## Accessibility
 Squares are buttons with `aria-pressed` inside a labelled group; sea squares are not focusable; the sheet panel is a polite live region; focus rings are visible.

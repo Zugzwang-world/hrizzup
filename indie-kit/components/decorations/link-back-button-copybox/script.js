@@ -18,6 +18,8 @@
       const name = file.replace(/(\.[a-z]+)$/, '-' + colour + '$1');
       code.value = '<a href="' + url + '"><img src="' + name + '" width="88" height="31" alt="' + site + '"></a>';
       button.className = 'ik-link-back-button-copybox__button ik-link-back-button-copybox__button--' + colour;
+      const mini = root.querySelector('.ik-link-back-button-copybox__mini--you');
+      if (mini) mini.dataset.ikColour = colour;
     };
 
     radios.forEach((r) => r.addEventListener('change', () => {

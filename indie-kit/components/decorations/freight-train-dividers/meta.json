@@ -1,0 +1,35 @@
+{
+  "id": "decorations/freight-train-dividers",
+  "name": "Freight train dividers",
+  "category": "decorations",
+  "pattern": "train-gif-dividers",
+  "summary": "Page dividers where a drawn freight train rolls along a track again and again, in day, dusk and night colours.",
+  "tags": ["divider", "train", "animated", "separator", "railway", "decoration"],
+  "aesthetics": ["handmade", "pixel", "nature"],
+  "provenance": "observed",
+  "sources": [
+    {
+      "site": "onio.club",
+      "url": "https://onio.club/",
+      "note": "Animated freight-train pictures are repeated down the page as dividers between sections."
+    }
+  ],
+  "tokens": {
+    "--ik-font": "body font",
+    "--ik-paper": "page card colour",
+    "--ik-ink": "outline and text colour",
+    "--ik-sky": "day sky",
+    "--ik-sky-dusk": "dusk sky",
+    "--ik-sky-night": "night sky",
+    "--ik-loco": "locomotive colour",
+    "--ik-car-a": "first car colour",
+    "--ik-car-b": "second car colour",
+    "--ik-ground": "track bed colour",
+    "--ik-speed": "time for one train length to pass"
+  },
+  "slots": ["text between dividers", "rail modifiers: --dusk, --night, --slow, --back"],
+  "js": true,
+  "motion": "css",
+  "a11y": "Dividers have role separator and the art is hidden from screen readers; motion stops under reduced motion and when the tab is hidden.",
+  "seen_on": []
+}

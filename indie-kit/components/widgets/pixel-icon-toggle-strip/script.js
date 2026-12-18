@@ -33,12 +33,11 @@
       const k = b.dataset.ikToggle;
       state[k] = root.dataset['ik' + k[0].toUpperCase() + k.slice(1)] === onValue[k];
     });
-    try {
-      const saved = JSON.parse(localStorage.getItem(KEY));
-      if (saved) Object.keys(state).forEach((k) => { if (typeof saved[k] === 'boolean') state[k] = saved[k]; });
-    } catch (err) { /* ignore */ }
+    let saved = null;
+    try { saved = JSON.parse(localStorage.getItem(KEY)); } catch (err) { saved = null; }
+    if (saved) Object.keys(state).forEach((k) => { if (typeof saved[k] === 'boolean') state[k] = saved[k]; });
     // First visit: honour the visitor's operating-system choice for motion.
-    if (reduced && !localStorage.getItem(KEY)) state.calm = true;
+    else if (reduced) state.calm = true;
 
     const paint = () => {
       buttons.forEach((b) => {

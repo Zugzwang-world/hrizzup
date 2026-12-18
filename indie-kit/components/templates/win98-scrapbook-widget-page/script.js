@@ -81,7 +81,7 @@
     /* poll */
     const poll = $('[data-poll]');
     if (poll) {
-      const labels = ['Windows', 'Mac', 'Linux', 'Toaster'];
+      const labels = ['Paneworks', 'Orchard', 'Burrow', 'Toaster'];
       const counts = store.get('poll') || [41, 23, 17, 6];
       const box = $('[data-resultsbox]');
       const show = () => {
@@ -127,11 +127,15 @@
             (__)\       )\/\
                 ||----w |
                 ||     ||`;
-      moo.addEventListener('click', () => {
-        const name = pick(first) + ' ' + pick(last), line = pick(says);
-        $('[data-cowname]').textContent = 'Your cow is named ' + name;
+      const say = (line) => {
         const w = Math.max(line.length, 10);
-        $('[data-cowsay]').textContent = ' ' + '_'.repeat(w + 2) + '\n< ' + line.padEnd(w) + ' >\n ' + '-'.repeat(w + 2) + '\n' + cow;
+        $('[data-moosay]').textContent = ' ' + '_'.repeat(w + 2) + '\n< ' + line.padEnd(w) + ' >\n ' + '-'.repeat(w + 2) + '\n' + cow;
+      };
+      say('Press Moo. I will wait.');
+      moo.addEventListener('click', () => {
+        const name = pick(first) + ' ' + pick(last);
+        $('[data-cowname]').textContent = 'Your cow is named ' + name;
+        say(pick(says));
       });
     }
 
@@ -155,7 +159,7 @@
       });
     }
 
-    /* minesweeper */
+    /* dust sweeper */
     const grid = $('[data-minegrid]');
     if (grid) {
       const N = 9, M = 10;

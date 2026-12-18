@@ -19,7 +19,7 @@
   --ik-card-width: 210px;
   --ik-lift: 0.12s;
   position: relative;
-  min-height: 100vh;
+  min-height: 30rem;
   box-sizing: border-box;
   overflow: hidden;
   font-family: var(--ik-font);
@@ -96,3 +96,6 @@
   .ik-drag-cards-by-header__disc { animation: none; }
   .ik-drag-cards-by-header__card { transition: none; }
 }
+
+/* Demo only: the stage fills the viewport; lifted, the block keeps its own rem height. */
+.ik-demo__stage .ik-drag-cards-by-header { min-height: 100vh; }

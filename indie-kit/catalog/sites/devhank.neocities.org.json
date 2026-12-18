@@ -1,0 +1,10 @@
+{"site":"devhank.neocities.org","url":"https://devhank.neocities.org","title":"Neko","fetched":["https://devhank.neocities.org/"],"summary":"Long dense maximalist page of banners, blinkies, cliques, calendars and several small collection games. Hints to scroll, hover and click everything.","aesthetics":["maximalist","webcore","orange"],"palette":[],"fonts":[],"layout":"One long stack: heading, banner rows, icon links, blinkies, calendar tables, bio list, cliques list, donation row.","elements":[
+{"pattern":"new:map-collection-game","category":"toys","where":"https://devhank.neocities.org/","desc":"Map-based magnet, sticker and travel-bag collecting games each with a how-to-play note; sticker book variants (glossy, transparent, hologram).","standout":true},
+{"pattern":"magic-8-ball","category":"widgets","where":"https://devhank.neocities.org/","desc":"Embedded magic 8 ball widget.","standout":false},
+{"pattern":"chatbox-shoutbox","category":"social","where":"https://devhank.neocities.org/","desc":"Cbox chatbox in place of a guestbook.","standout":false},
+{"pattern":"webring-nav-bar","category":"social","where":"https://devhank.neocities.org/","desc":"Webring prev/random/next controls plus a CSS webring.","standout":false},
+{"pattern":"calendar-month","category":"widgets","where":"https://devhank.neocities.org/","desc":"Two month calendar tables with days linking to boards and videos.","standout":false},
+{"pattern":"cliques-fanlistings","category":"social","where":"https://devhank.neocities.org/","desc":"Long list of cliques and fan pages.","standout":false},
+{"pattern":"tip-jar-support","category":"social","where":"https://devhank.neocities.org/","desc":"Support row with 'pick a drink' wording and donation buttons.","standout":false},
+{"pattern":"blinkies-150x20-set","category":"decorations","where":"https://devhank.neocities.org/","desc":"Many blinkies, some joke status ones.","standout":false}],
+"third_party":["widget.st","cbox","Pinterest","YouTube","Ko-fi","Patreon","PayPal"],"notable":"Collection games on maps and drink-picking tip jar."}

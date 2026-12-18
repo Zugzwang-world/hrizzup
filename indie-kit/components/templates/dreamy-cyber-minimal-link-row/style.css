@@ -45,7 +45,7 @@
 .ik-dreamy-cyber-minimal-link-row__title {
   margin: 8px 0 14px; font: normal clamp(26px, 6vw, 46px)/1.2 var(--ik-heading-font);
   color: #eef3ff; text-shadow: 0 0 18px rgba(143,227,255,0.55);
-  animation: ik-dreamy-cyber-minimal-link-row-fade 2.4s ease-out both;
+  animation: ik-dreamy-cyber-minimal-link-row-fade 1s ease-out both;
 }
 .ik-dreamy-cyber-minimal-link-row__nav { display: flex; flex-wrap: wrap; justify-content: center; gap: 4px 10px; font: 15px var(--ik-heading-font); }
 .ik-dreamy-cyber-minimal-link-row__nav span { color: var(--ik-glow); }

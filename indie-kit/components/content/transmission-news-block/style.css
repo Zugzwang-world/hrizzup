@@ -14,7 +14,7 @@
   font-family: var(--ik-font);
   color: var(--ik-ink);
   width: min(900px, 100%);
-  min-height: 100vh;
+  min-height: 30rem;
   box-sizing: border-box;
   padding: clamp(12px, 2.6vw, 24px);
   background-color: var(--ik-bg);
@@ -58,3 +58,6 @@
 @keyframes ik-transmission-news-block-blink { 50% { opacity: 0.55; } }
 @media (max-width: 480px) { .ik-transmission-news-block__pic { flex-basis: 100%; width: 100%; } }
 @media (prefers-reduced-motion: reduce) { .ik-transmission-news-block__entry:first-of-type .ik-transmission-news-block__tag span:first-child { animation: none; } }
+
+/* Demo only: the stage fills the viewport; lifted, the block keeps its own rem height. */
+.ik-demo__stage .ik-transmission-news-block { min-height: 100vh; }

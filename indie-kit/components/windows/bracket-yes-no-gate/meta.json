@@ -1,0 +1,26 @@
+{
+  "id": "windows/bracket-yes-no-gate",
+  "name": "Bracket yes/no content gate",
+  "category": "windows",
+  "pattern": "dialog-confirm-yes-no",
+  "summary": "A plain monospace content-warning gate whose answers are bracketed text buttons: [ > yes ] and [ > no ].",
+  "tags": ["dialog", "gate", "content-warning", "confirm", "terminal", "yes-no"],
+  "aesthetics": ["terminal", "gothic", "minimal"],
+  "provenance": "observed",
+  "sources": [{"site": "vulpecula.neocities.org", "url": "https://vulpecula.neocities.org/", "note": "A warning gate before the site, answered with bracketed yes and no text buttons."}],
+  "tokens": {
+    "--ik-font": "monospace font",
+    "--ik-bg": "panel background",
+    "--ik-text": "main text",
+    "--ik-dim": "quiet text and rules",
+    "--ik-accent": "yes highlight and question",
+    "--ik-warn": "title and no highlight",
+    "--ik-border": "frame colour",
+    "--ik-size": "text size"
+  },
+  "slots": ["title", "warning text", "question", "reply to no", "data-ik-remember"],
+  "js": true,
+  "motion": "css",
+  "a11y": "Real buttons with arrow-key movement between them; answers show on hover and focus; the reply is a polite live region; reduced motion stops the caret blink.",
+  "seen_on": []
+}

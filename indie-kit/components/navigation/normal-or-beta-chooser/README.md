@@ -14,6 +14,7 @@ Observed on [use.iframe.chat](https://use.iframe.chat/), which offers two option
 - `__tag`, `__name`, `__desc` - card text
 - `__gauge` and `__pip` - five-pip stability meter (`__pip--on` for lit)
 - `__use` - the link
+- `__bird` (`--beta` hops unless reduced motion is on) - inline SVG pigeon mascots in each card corner, and `__note` - a one-line caption naming them
 - `__status` - polite message
 
 ## Customise

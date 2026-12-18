@@ -1,0 +1,26 @@
+{
+  "id": "templates/crimson-goth-three-column-adspace",
+  "name": "Crimson goth three-column hub",
+  "category": "templates",
+  "pattern": "home-page-template",
+  "summary": "Dark crimson three-column personal hub with button nav, parody adspace strip, manifesto, update log with to-do, link-back code and webrings.",
+  "tags": ["template", "goth", "three-column", "adspace", "manifesto", "webring"],
+  "aesthetics": ["gothic", "maximalist", "handmade"],
+  "provenance": "observed",
+  "sources": [{"site": "lupinus.neocities.org", "url": "https://lupinus.neocities.org", "note": "Borrows the centre column flanked by two sidebars, red line dividers, a parody ad strip and a manifesto block, in a goth activist mood."}],
+  "tokens": {
+    "--ik-bg": "page background",
+    "--ik-surface": "box background",
+    "--ik-text": "text colour",
+    "--ik-accent": "headings and dividers",
+    "--ik-accent-2": "links",
+    "--ik-border": "borders",
+    "--ik-heading-font": "heading font",
+    "--ik-body-font": "body font"
+  },
+  "slots": ["banner", "nav", "resources", "neighbours", "welcome", "adspace", "manifesto", "update log and to-do", "link-back", "magazine", "OC pages", "fanlists and rings", "footer"],
+  "js": true,
+  "motion": "none",
+  "a11y": "Landmarks, real links, checkboxes and buttons with visible focus; collapses to one column on narrow screens; nothing animates.",
+  "seen_on": []
+}

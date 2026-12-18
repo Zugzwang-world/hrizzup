@@ -1,0 +1,32 @@
+{
+  "id": "content/wip-and-unfinished-ledger",
+  "name": "Work-in-progress ledger",
+  "category": "content",
+  "pattern": "working-on-and-unfinished-pages",
+  "summary": "Two honest lists on a taped workbench card: projects in progress with expandable notes and bars, and pages that are still unfinished.",
+  "tags": ["wip", "progress", "unfinished", "projects", "honest", "status"],
+  "aesthetics": ["handmade", "web1", "minimal"],
+  "provenance": "observed",
+  "sources": [
+    {
+      "site": "hisahito.neocities.org",
+      "url": "https://hisahito.neocities.org/",
+      "note": "The page keeps frank lists of what its owner is working on and which pages are not finished."
+    }
+  ],
+  "tokens": {
+    "--ik-font": "body font",
+    "--ik-paper": "card colour",
+    "--ik-ink": "text colour",
+    "--ik-tape": "warning tape and button colour",
+    "--ik-good": "progress bar colour",
+    "--ik-bad": "unfinished-pages accent",
+    "--ik-bar-bg": "empty bar colour",
+    "--ik-border": "outline colour"
+  },
+  "slots": ["title and subtitle", "project names, percentages and notes", "unfinished page links and remarks", "last tidied line"],
+  "js": true,
+  "motion": "none",
+  "a11y": "Notes use native details elements; bars have text labels and the percent is also written out; the sort button has aria-pressed.",
+  "seen_on": []
+}

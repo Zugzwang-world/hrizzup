@@ -1,0 +1,68 @@
+.ik-demo { margin: 0; }
+.ik-demo__stage { min-height: 100vh; box-sizing: border-box; padding: 0; background: #b8c9d6 repeating-linear-gradient(0deg, transparent 0 3px, rgba(255,255,255,.25) 3px 4px); }
+.ik-portal-grouped-nav-site-of-month {
+  --ik-bg: #fbf8ef;
+  --ik-surface: #ffffff;
+  --ik-text: #2b3440;
+  --ik-accent: #2f6f8f;
+  --ik-accent-2: #a8433a;
+  --ik-border: #8aa3b5;
+  --ik-heading-font: Georgia, serif;
+  --ik-body-font: Verdana, Geneva, sans-serif;
+  position: relative;
+  font: 13px/1.5 var(--ik-body-font);
+  color: var(--ik-text);
+  background: var(--ik-bg);
+  max-width: 760px;
+  margin: 0 auto;
+  padding: 10px;
+  box-sizing: border-box;
+  border-left: 1px solid var(--ik-border);
+  border-right: 1px solid var(--ik-border);
+  display: grid;
+  gap: 8px;
+}
+.ik-portal-grouped-nav-site-of-month a { color: var(--ik-accent); }
+.ik-portal-grouped-nav-site-of-month a:focus-visible, .ik-portal-grouped-nav-site-of-month button:focus-visible, .ik-portal-grouped-nav-site-of-month pre:focus-visible { outline: 2px solid var(--ik-accent-2); outline-offset: 2px; }
+.ik-portal-grouped-nav-site-of-month__banner { text-align: center; padding: 18px 8px; background: linear-gradient(#cfe3ee, #eaf3f7); border: 1px solid var(--ik-border); }
+.ik-portal-grouped-nav-site-of-month__title { margin: 0; font: italic normal clamp(26px, 6vw, 42px)/1 var(--ik-heading-font); color: var(--ik-accent); }
+.ik-portal-grouped-nav-site-of-month__sub { margin: 4px 0 0; font-size: 12px; }
+.ik-portal-grouped-nav-site-of-month__nav { display: grid; grid-template-columns: repeat(auto-fit, minmax(150px, 1fr)); gap: 8px; }
+.ik-portal-grouped-nav-site-of-month__group { background: var(--ik-surface); border: 1px solid var(--ik-border); }
+.ik-portal-grouped-nav-site-of-month__label { margin: 0; padding: 2px 8px; font: bold 12px var(--ik-body-font); text-transform: lowercase; letter-spacing: 2px; color: #fff; background: var(--ik-accent); }
+.ik-portal-grouped-nav-site-of-month__group ul { list-style: none; margin: 0; padding: 4px 8px; }
+.ik-portal-grouped-nav-site-of-month__group a[aria-current="page"] { color: var(--ik-accent-2); font-weight: bold; }
+.ik-portal-grouped-nav-site-of-month__welcome, .ik-portal-grouped-nav-site-of-month__linking, .ik-portal-grouped-nav-site-of-month__updates, .ik-portal-grouped-nav-site-of-month__photos, .ik-portal-grouped-nav-site-of-month__playlist, .ik-portal-grouped-nav-site-of-month__sotm, .ik-portal-grouped-nav-site-of-month__rings { background: var(--ik-surface); border: 1px solid var(--ik-border); padding: 8px 10px; }
+.ik-portal-grouped-nav-site-of-month__h { margin: 0 0 4px; font: normal 18px var(--ik-heading-font); color: var(--ik-accent-2); border-bottom: 1px solid var(--ik-border); }
+.ik-portal-grouped-nav-site-of-month p { margin: 0 0 6px; }
+.ik-portal-grouped-nav-site-of-month__badges { display: flex; gap: 6px; margin-bottom: 6px; }
+.ik-portal-grouped-nav-site-of-month__badge { width: 88px; height: 31px; line-height: 31px; text-align: center; font: bold 11px var(--ik-body-font); text-decoration: none; color: #fff !important; border: 1px solid #000; }
+.ik-portal-grouped-nav-site-of-month__badge--1 { background: linear-gradient(#3a89ad, #1f4f68); }
+.ik-portal-grouped-nav-site-of-month__badge--2 { background: linear-gradient(#c75b4f, #7d2a22); }
+.ik-portal-grouped-nav-site-of-month__code { margin: 0; padding: 4px 6px; background: #eef2f5; border: 1px solid var(--ik-border); overflow-x: auto; font: 12px "Courier New", monospace; }
+.ik-portal-grouped-nav-site-of-month__updates ul { margin: 0; padding-left: 16px; }
+.ik-portal-grouped-nav-site-of-month__thumbs { display: grid; grid-template-columns: repeat(4, 1fr); gap: 6px; }
+.ik-portal-grouped-nav-site-of-month__thumb { aspect-ratio: 4 / 3; border: 3px solid var(--ik-surface); outline: 1px solid var(--ik-border); cursor: pointer; padding: 0; position: relative; display: block; }
+.ik-portal-grouped-nav-site-of-month__thumb span { position: absolute; left: 0; right: 0; bottom: 0; background: rgba(0,0,0,.55); color: #fff; font-size: 11px; padding: 1px 3px; text-align: left; }
+.ik-portal-grouped-nav-site-of-month__thumb--1, .ik-portal-grouped-nav-site-of-month__lbpic--1 { background: linear-gradient(#9cc8e0 0 50%, #3f7f9a 50% 70%, #d8c89a 70%); }
+.ik-portal-grouped-nav-site-of-month__thumb--2, .ik-portal-grouped-nav-site-of-month__lbpic--2 { background: radial-gradient(circle at 50% 35%, #ffe9a0 0 14%, #7a4a2a 15% 30%, transparent 31%), #3a2a3a; }
+.ik-portal-grouped-nav-site-of-month__thumb--3, .ik-portal-grouped-nav-site-of-month__lbpic--3 { background: repeating-linear-gradient(100deg, #8aa0ae 0 6px, #6f8696 6px 8px); }
+.ik-portal-grouped-nav-site-of-month__thumb--4, .ik-portal-grouped-nav-site-of-month__lbpic--4 { background: radial-gradient(circle at 30% 40%, #f3d5c2 0 14%, transparent 15%), radial-gradient(circle at 65% 55%, #e9c9a8 0 16%, transparent 17%), #7a5c42; }
+.ik-portal-grouped-nav-site-of-month__more { text-align: right; margin: 6px 0 0 !important; }
+.ik-portal-grouped-nav-site-of-month__player { display: flex; align-items: center; gap: 8px; background: #26323d; color: #8fe0a0; padding: 4px 8px; font-family: "Courier New", monospace; }
+.ik-portal-grouped-nav-site-of-month__play { background: var(--ik-surface); border: 2px outset var(--ik-border); cursor: pointer; width: 34px; height: 26px; }
+.ik-portal-grouped-nav-site-of-month__tracks { margin: 6px 0 0; padding-left: 20px; }
+.ik-portal-grouped-nav-site-of-month__tracks li.ik-portal-grouped-nav-site-of-month__playing { font-weight: bold; color: var(--ik-accent-2); }
+.ik-portal-grouped-nav-site-of-month__sotmbox { display: flex; gap: 10px; align-items: center; background: #fff6d8; border: 2px dashed var(--ik-accent-2); padding: 8px; }
+.ik-portal-grouped-nav-site-of-month__sotmpic { flex: none; width: 64px; height: 64px; display: grid; place-items: center; font-size: 36px; background: #cfe3ee; border: 1px solid var(--ik-border); }
+.ik-portal-grouped-nav-site-of-month__visit { display: inline-block; background: var(--ik-accent); color: #fff !important; padding: 2px 10px; text-decoration: none; border: 2px outset var(--ik-border); }
+.ik-portal-grouped-nav-site-of-month__ring { display: flex; flex-wrap: wrap; gap: 4px 8px; align-items: center; justify-content: space-between; background: #eef2f5; border: 1px solid var(--ik-border); padding: 3px 8px; margin-bottom: 4px; font-size: 12px; }
+.ik-portal-grouped-nav-site-of-month__ring span { flex: 1 1 140px; text-align: center; font-weight: bold; }
+.ik-portal-grouped-nav-site-of-month__footer { text-align: center; font-size: 12px; }
+.ik-portal-grouped-nav-site-of-month__led { display: inline-block; background: #200; color: #ff3b2f; padding: 0 6px; font: bold 14px "Courier New", monospace; letter-spacing: 3px; border: 2px inset #555; }
+.ik-portal-grouped-nav-site-of-month__lightbox { position: absolute; inset: 0; background: rgba(20,30,40,.8); display: grid; place-items: center; z-index: 5; }
+.ik-portal-grouped-nav-site-of-month__lightbox[hidden] { display: none; }
+.ik-portal-grouped-nav-site-of-month__lbbox { background: #fff; padding: 8px; width: min(420px, 90%); text-align: center; border: 2px solid var(--ik-accent); }
+.ik-portal-grouped-nav-site-of-month__lbpic { aspect-ratio: 4 / 3; border: 1px solid var(--ik-border); }
+.ik-portal-grouped-nav-site-of-month__lbclose { cursor: pointer; padding: 2px 12px; }
+@media (max-width: 420px) { .ik-portal-grouped-nav-site-of-month__thumbs { grid-template-columns: repeat(2, 1fr); } .ik-portal-grouped-nav-site-of-month__sotmbox { flex-direction: column; text-align: center; } }

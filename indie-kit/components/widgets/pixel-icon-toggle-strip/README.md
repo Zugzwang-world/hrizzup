@@ -12,14 +12,15 @@ A row of small accessibility and comfort switches that sits at the top of a page
 - `__skip` - the skip link, visible only on focus
 - `__strip` - the button row; `__btn` each button with `__icon` (an 8 by 8 SVG, `__off` and `__on` groups) and `__label`
 - `__head`, `__title`, `__tag` - the page header
-- `__content`, `__post`, `__note`, `__pet` - the page body
+- `__content`, `__post` (with `__date` line and `__now` "currently" stickers), `__note`, `__pet` - the page body
 
 ## Customise
 | Token | Controls |
 |---|---|
 | `--ik-page`, `--ik-surface` | page and strip backgrounds |
 | `--ik-text`, `--ik-border`, `--ik-icon` | text, outlines, icon fill |
-| `--ik-accent` | pressed buttons and heading |
+| `--ik-accent` | heading and focus rings |
+| `--ik-on-bg`, `--ik-on-text` | pressed button fill and its text and icon (kept at 4.5:1 in both schemes) |
 | `--ik-heading-font`, `--ik-body-font` | fonts (the font toggle swaps both) |
 | `--ik-bob-time` | pet bounce speed |
 

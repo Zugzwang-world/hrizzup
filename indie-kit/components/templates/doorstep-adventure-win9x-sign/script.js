@@ -4,16 +4,16 @@
 
   const REPLIES = {
     inspect: [
-      'You lean over the bowl. A soft egg floats there like a small moon. It looks back.',
-      'You inspect it again. There is a very small flag in the noodles. It says: HELLO.',
-      'The ramen is now slightly colder, which feels like a personal failure.'
+      'You lean over the bowl. A round dumpling bobs there like a small moon. It looks back.',
+      'You inspect it again. There is a very small flag stuck in the dumpling. It says: HELLO.',
+      'The broth is now slightly colder, which feels like a personal failure.'
     ],
     knock: [
       'You knock twice. Somewhere inside, a kettle clears its throat.',
       'You knock again. A note slides under the door: "back in five (years)".'
     ],
     sign: [
-      'The sign reads BEWARE OF LINGERING CONSTRUCTION. Underneath, in marker, someone has written an apology.'
+      'The sign reads MIND THE WET PAINT AND LOOSE PIXELS. Underneath, in marker, someone has written an apology.'
     ]
   };
 

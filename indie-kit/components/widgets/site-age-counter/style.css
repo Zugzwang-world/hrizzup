@@ -51,6 +51,9 @@
 
 @keyframes ik-site-age-counter-glow { 0%, 100% { opacity: 1; } 50% { opacity: 0.55; } }
 
+@media (max-width: 480px) {
+  .ik-site-age-counter__seal { position: relative; right: auto; bottom: auto; margin: 14px auto 0; }
+}
 @media (prefers-reduced-motion: reduce) {
   .ik-site-age-counter { transform: none; }
   .ik-site-age-counter--birthday .ik-site-age-counter__top { animation: none; }

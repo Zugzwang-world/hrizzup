@@ -6,7 +6,7 @@ A decoy link in the shape of a mascot. It turns in 3D with a happy face on one s
 - [kopawz.neocities.org](https://kopawz.neocities.org/): a rotating character graphic links to a not-found page. Ours is an original rebuild of the idea, with its own mascot and an in-page 404.
 ## Anatomy
 - `.ik-spinning-mascot-404-link` - root, `data-ik-view` is `home` or `missing`
-- `__home`: `__eyebrow`, `__title`, `__text`, `__nav`, `__mascot` link (`__coin` with two `__face` SVGs), `__hint`, `__floor`
+- `__home`: `__eyebrow`, `__title`, `__text`, `__nav`, `__mascot` link (`__coin` with two `__face` SVGs), `__mall` (inline SVG shopfronts, palms and stars behind the mascot), `__hint` (a dashed name card), `__floor`
 - `__missing`: `__code`, `__missing-title`, `__missing-text`, `__server`, `__back`
 ## Customise
 | Token | Controls |

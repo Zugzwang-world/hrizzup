@@ -22,7 +22,7 @@
       ideal.style.width = `${Math.min(100, (IDEAL_W / w) * 100)}%`;
       ideal.style.height = `${Math.min(100, (IDEAL_H / h) * 100)}%`;
       let text;
-      if (w < 500) text = 'A pocket-sized window! Netscape never dreamed of this. Everything stacks nicely, though.';
+      if (w < 500) text = 'A pocket-sized window! Gullwing 3.0 never dreamed of this. Everything stacks nicely, though.';
       else if (w <= 900) text = 'Perfect. This is exactly how the webmaster saw it. Proceed.';
       else if (w <= 1400) text = 'A roomy window. Plenty of margin for the page to stretch its legs.';
       else text = 'Whoa, a giant monitor! The page will float in the middle like a postage stamp.';

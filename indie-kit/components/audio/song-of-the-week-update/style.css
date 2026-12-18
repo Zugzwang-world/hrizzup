@@ -1,0 +1,117 @@
+/* Demo backdrop: lilac notebook paper with pink margin line. */
+.ik-demo { margin: 0; }
+.ik-demo__stage {
+  min-height: 100vh;
+  box-sizing: border-box;
+  display: grid;
+  place-items: center;
+  padding: 18px;
+  background-color: #e5dcf5;
+  background-image:
+    linear-gradient(90deg, transparent 58px, #f08bb0 58px, #f08bb0 60px, transparent 60px),
+    repeating-linear-gradient(#e5dcf5 0 27px, #c7b9e6 27px 28px);
+}
+
+.ik-song-of-the-week-update {
+  --ik-font: "Trebuchet MS", sans-serif;
+  --ik-hand: "Comic Sans MS", "Comic Neue", "Chalkboard SE", cursive;
+  --ik-paper: #fffdf6;
+  --ik-ink: #2b2140;
+  --ik-accent: #e0457f;
+  --ik-accent-soft: #ffd0e2;
+  --ik-tape: #bfe8d4;
+  --ik-line: #c7b9e6;
+  --ik-spin-time: 3.2s;
+  box-sizing: border-box;
+  width: min(100%, 700px);
+  padding: clamp(14px, 3vw, 26px);
+  font-family: var(--ik-font);
+  color: var(--ik-ink);
+  background: var(--ik-paper);
+  border: 2px solid var(--ik-ink);
+  box-shadow: 6px 6px 0 var(--ik-accent);
+}
+.ik-song-of-the-week-update__h {
+  margin: 0 0 14px;
+  font-family: var(--ik-hand);
+  font-size: clamp(22px, 4.6vw, 32px);
+  text-align: center;
+  color: var(--ik-accent);
+}
+.ik-song-of-the-week-update__list { margin: 0; padding: 0; list-style: none; display: grid; gap: 14px; }
+.ik-song-of-the-week-update__entry {
+  display: grid;
+  grid-template-columns: 4.2em 1fr;
+  gap: 12px;
+  align-items: start;
+  padding-bottom: 12px;
+  border-bottom: 2px dashed var(--ik-line);
+}
+.ik-song-of-the-week-update__entry:last-child { border-bottom: 0; padding-bottom: 0; }
+.ik-song-of-the-week-update__date {
+  padding: 3px 4px;
+  font-family: var(--ik-hand);
+  font-size: 14px;
+  font-weight: 700;
+  text-align: center;
+  background: var(--ik-tape);
+  transform: rotate(-3deg);
+}
+.ik-song-of-the-week-update__text { margin: 0; font-size: clamp(14px, 2.4vw, 17px); line-height: 1.5; }
+.ik-song-of-the-week-update__song {
+  min-width: 0;
+  padding: 12px 14px 14px;
+  background: var(--ik-accent-soft);
+  border: 2px solid var(--ik-ink);
+}
+.ik-song-of-the-week-update__label { margin: 0 0 10px; font-family: var(--ik-hand); font-weight: 700; font-size: 15px; color: var(--ik-accent); text-transform: lowercase; }
+.ik-song-of-the-week-update__deck { display: flex; align-items: center; gap: 14px; }
+.ik-song-of-the-week-update__disc { flex: 0 0 auto; width: clamp(60px, 14vw, 92px); height: auto; }
+.ik-song-of-the-week-update--playing .ik-song-of-the-week-update__disc { animation: ik-song-of-the-week-update-spin var(--ik-spin-time) linear infinite; }
+.ik-song-of-the-week-update__meta { min-width: 0; }
+.ik-song-of-the-week-update__title { margin: 0; font-family: var(--ik-hand); font-size: clamp(18px, 3.4vw, 26px); font-weight: 700; }
+.ik-song-of-the-week-update__by { margin: 2px 0 6px; font-size: 14px; font-style: italic; }
+.ik-song-of-the-week-update__why { margin: 0; font-size: clamp(13px, 2.2vw, 15px); line-height: 1.4; }
+.ik-song-of-the-week-update__controls { display: flex; flex-wrap: wrap; align-items: center; gap: 10px 12px; margin: 12px 0; }
+.ik-song-of-the-week-update__play {
+  padding: 6px 14px;
+  font: inherit;
+  font-weight: 700;
+  font-size: 15px;
+  color: #fff;
+  background: var(--ik-accent);
+  border: 2px solid var(--ik-ink);
+  box-shadow: 3px 3px 0 var(--ik-ink);
+  cursor: pointer;
+}
+.ik-song-of-the-week-update__play:active { transform: translate(2px, 2px); box-shadow: 1px 1px 0 var(--ik-ink); }
+.ik-song-of-the-week-update__progress { flex: 1 1 100px; height: 10px; background: var(--ik-paper); border: 2px solid var(--ik-ink); }
+.ik-song-of-the-week-update__progress span { display: block; height: 100%; width: 0; background: var(--ik-ink); }
+.ik-song-of-the-week-update__vol { display: flex; align-items: center; gap: 6px; font-size: 14px; }
+.ik-song-of-the-week-update__vol input { width: 80px; accent-color: var(--ik-accent); }
+.ik-song-of-the-week-update__past-h { margin: 6px 0 4px; font-size: 13px; font-weight: 700; text-transform: uppercase; letter-spacing: 0.1em; }
+.ik-song-of-the-week-update__past { display: flex; flex-wrap: wrap; gap: 6px; }
+.ik-song-of-the-week-update__chip {
+  padding: 3px 10px;
+  font: inherit;
+  font-size: 13px;
+  color: var(--ik-ink);
+  background: var(--ik-paper);
+  border: 2px solid var(--ik-ink);
+  border-radius: 99px;
+  cursor: pointer;
+}
+.ik-song-of-the-week-update__chip[aria-pressed="true"] { color: #fff; background: var(--ik-ink); }
+.ik-song-of-the-week-update__note { margin: 10px 0 0; font-size: 12px; color: #4a3d6b; }
+.ik-song-of-the-week-update__play:focus-visible,
+.ik-song-of-the-week-update__chip:focus-visible,
+.ik-song-of-the-week-update__vol input:focus-visible { outline: 3px solid var(--ik-ink); outline-offset: 2px; }
+
+@keyframes ik-song-of-the-week-update-spin { to { transform: rotate(360deg); } }
+@media (max-width: 480px) {
+  .ik-song-of-the-week-update__entry { grid-template-columns: 1fr; gap: 6px; }
+  .ik-song-of-the-week-update__date { justify-self: start; padding: 3px 10px; }
+}
+@media (prefers-reduced-motion: reduce) {
+  .ik-song-of-the-week-update--playing .ik-song-of-the-week-update__disc { animation: none; }
+}

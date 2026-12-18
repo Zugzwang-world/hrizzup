@@ -56,3 +56,6 @@
 .ik-theme-gothic-vampire__count{color:#ff7385;font-family:Georgia,serif;font-size:22px;letter-spacing:.14em;text-shadow:0 0 10px rgba(193,18,31,.8)}
 .ik-theme-gothic-vampire__footer{border-top:3px double var(--ik-border);color:#c9a9a0;font-style:italic;background:#12070a}
 @media (prefers-reduced-motion:reduce){.ik-theme-gothic-vampire__deco--b::before{animation:none}}
+
+/* Phone: keep the tagline clear of the moon and candle */
+@media (max-width:480px){.ik-theme-gothic-vampire__tagline{padding-inline:50px}.ik-theme-gothic-vampire__title{padding-inline:36px;font-size:clamp(20px,5.6vw,26px)}}

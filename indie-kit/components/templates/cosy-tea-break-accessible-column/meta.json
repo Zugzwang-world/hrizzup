@@ -22,7 +22,7 @@
     "--ik-font-body": "body font",
     "--ik-spacing": "line height"
   },
-  "slots": ["skip link", "header", "nav clusters", "updates", "currently listening", "cheers", "contact", "display settings"],
+  "slots": ["skip link", "header", "nav clusters", "updates", "currently listening", "recently played", "cheers", "contact", "display settings"],
   "js": true,
   "motion": "css",
   "a11y": "Visible skip link that moves focus, landmark nav, aria-pressed display switches, email revealed on request, easy-read font toggle, dark mode, and reduced motion stops the steam.",

@@ -13,6 +13,7 @@ An unsettling little sign-off for the foot of a page. Two lines appear one after
 - `__stage` - holds `__ask` (first line), `__then` (second line, with `__real`) and `__gloss`
 - `__text` - the span that actually animates
 - `__again` - the replay button
+- `__colophon` - the zine's end matter: `__end` rule, `__sig` signature line and `__links` (previous issue, archive, note, top)
 
 ## Customise
 | Token | Controls |
@@ -22,9 +23,10 @@ An unsettling little sign-off for the foot of a page. Two lines appear one after
 | `--ik-bg`, `--ik-text`, `--ik-dim` | panel, text and quiet text |
 | `--ik-glow` | the soft glow around the lines |
 | `--ik-real` | the colour of the word Real |
-| `--ik-reveal-time` | how long each line takes to appear |
+| `--ik-line` | panel border and dashed colophon rule |
+| `--ik-reveal-time` | how long each line takes to appear (the script reads it for its pauses) |
 
-Slots: both questions, the thank-you line, the gloss and `data-ik-delay` (pause between lines in milliseconds).
+Slots: both questions, the thank-you line, the gloss, the signature, the four colophon links and `data-ik-delay` (pause between lines in milliseconds).
 
 ## Behaviour
 When the sign-off scrolls into view (or at once, in old browsers) the first line fades in, then the second after a pause, then the gloss. The replay button restarts it. Nothing is stored. With reduced motion everything is simply shown at once. Without the script all text is visible.

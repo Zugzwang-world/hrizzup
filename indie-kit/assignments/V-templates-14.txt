@@ -1,0 +1,5 @@
+templates/dark-maze-theme-link-groups
+templates/emoji-nav-wyrm-lost-and-found-column
+templates/frosty-hideout-stamps-flakes-column
+templates/ocean-depth-zone-grid-blinkie-home
+templates/orange-maximalist-collection-page

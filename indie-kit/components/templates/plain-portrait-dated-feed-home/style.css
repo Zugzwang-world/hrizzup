@@ -123,7 +123,7 @@
 .ik-plain-portrait-dated-feed-home__cell + .ik-plain-portrait-dated-feed-home__cell { border-left: 2px solid var(--ik-border); }
 .ik-plain-portrait-dated-feed-home__sign { display: inline-block; padding: 4px 12px; font: bold 0.95rem var(--ik-font-label); color: #fff !important; background: var(--ik-link); border: 2px outset #9bb4f2; text-decoration: none; }
 .ik-plain-portrait-dated-feed-home__button88 {
-  display: inline-block; width: 88px; height: 31px; line-height: 31px; text-align: center; overflow: hidden;
+  display: inline-block; width: 88px; height: 31px; line-height: 27px; box-sizing: border-box; text-align: center; overflow: hidden;
   font: bold 10px var(--ik-font-label); color: #fff7d6; background: repeating-linear-gradient(45deg, #2f7d5b 0 6px, #286b4e 6px 12px);
   border: 2px outset #7cc7a2; margin-bottom: 4px;
 }

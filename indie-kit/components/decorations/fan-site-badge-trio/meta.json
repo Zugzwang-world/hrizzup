@@ -3,11 +3,29 @@
   "name": "Fan-site badge trio",
   "category": "decorations",
   "pattern": "buttons-88x31-set",
-  "summary": "A shelf of three drawn 88x31 badges: a fan-club button, a webring badge with working arrows and a rating badge.",
-  "tags": ["88x31", "badge", "webring", "fan-site", "rating", "sidebar"],
-  "aesthetics": ["web1", "90s", "pixel", "nature"],
+  "summary": "A shelf of three drawn 88x31 badges: fan-club button, webring badge with working arrows, rating badge, and a link-code copy box.",
+  "tags": [
+    "88x31",
+    "badge",
+    "webring",
+    "fan-site",
+    "rating",
+    "sidebar"
+  ],
+  "aesthetics": [
+    "web1",
+    "90s",
+    "pixel",
+    "nature"
+  ],
   "provenance": "observed",
-  "sources": [{"site": "webforests.neocities.org", "url": "https://webforests.neocities.org/home", "note": "A home page showed fan-site buttons together with a webring badge and a content-rating badge."}],
+  "sources": [
+    {
+      "site": "webforests.neocities.org",
+      "url": "https://webforests.neocities.org/home",
+      "note": "A home page showed fan-site buttons together with a webring badge and a content-rating badge."
+    }
+  ],
   "tokens": {
     "--ik-font": "caption and badge font",
     "--ik-unit": "size of one badge pixel",
@@ -22,8 +40,14 @@
     "--ik-cream": "paper colour",
     "--ik-rose": "mushroom cap colour"
   },
-  "slots": ["ring members (data-ik-members)", "badge words", "rating legend"],
+  "slots": [
+    "ring members (data-ik-members)",
+    "badge words",
+    "rating legend",
+    "shrine note",
+    "link-code file names and alt text"
+  ],
   "js": true,
   "motion": "none",
-  "a11y": "Links and button are labelled, rating uses aria-expanded, ring status is a polite live region; no animation."
+  "a11y": "Links and buttons are labelled, rating uses aria-expanded, the code box has a label, ring and copy status are polite live regions; no animation."
 }

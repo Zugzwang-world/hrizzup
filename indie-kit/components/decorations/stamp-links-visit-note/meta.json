@@ -1,0 +1,26 @@
+{
+  "id": "decorations/stamp-links-visit-note",
+  "name": "Stamp links with visit note",
+  "category": "decorations",
+  "pattern": "stamps-99x56-set",
+  "summary": "A sheet of perforated 99x56 stamps that lead to your other accounts; pressing one opens a handwritten visit note first.",
+  "tags": ["stamps", "links", "accounts", "postage", "note", "buttons"],
+  "aesthetics": ["stationery", "handmade", "cottagecore"],
+  "provenance": "observed",
+  "sources": [{"site": "cco0orn.neocities.org", "url": "https://cco0orn.neocities.org/", "note": "Small stamps that double as links to the owner's other accounts, with a note shown on click."}],
+  "tokens": {
+    "--ik-font": "font of labels and note",
+    "--ik-paper": "stamp paper colour",
+    "--ik-ink": "text colour",
+    "--ik-postmark": "postmark and active label colour",
+    "--ik-accent": "link and focus colour",
+    "--ik-note-bg": "visit note background",
+    "--ik-gap": "space between stamps",
+    "--ik-lift": "hover lift time"
+  },
+  "slots": ["stamp art (inline SVG, 99x56)", "data-name", "data-note", "link href"],
+  "js": true,
+  "motion": "css",
+  "a11y": "Stamps are real buttons with aria-pressed; the note is a polite live region; Escape closes it; reduced motion removes the lift and fade.",
+  "seen_on": []
+}

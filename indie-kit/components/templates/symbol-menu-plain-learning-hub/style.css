@@ -1,0 +1,54 @@
+.ik-demo { margin: 0; }
+.ik-demo__stage { min-height: 100vh; box-sizing: border-box; background: #c9d6e2; padding: 0; }
+.ik-symbol-menu-plain-learning-hub {
+  --ik-page-bg: #f7f9fb;
+  --ik-surface: #ffffff;
+  --ik-text: #1f2d3a;
+  --ik-accent: #1a4fa0;
+  --ik-accent-2: #7a2a8a;
+  --ik-border: #35506b;
+  --ik-heading-font: Georgia, serif;
+  --ik-body-font: "Times New Roman", Times, serif;
+  font-family: var(--ik-body-font);
+  font-size: 17px;
+  color: var(--ik-text);
+  background: var(--ik-page-bg);
+  max-width: 640px;
+  margin: 0 auto;
+  min-height: 100vh;
+  padding: 16px 22px 22px;
+  box-sizing: border-box;
+  border-left: 1px solid var(--ik-border);
+  border-right: 1px solid var(--ik-border);
+}
+.ik-symbol-menu-plain-learning-hub a { color: var(--ik-accent); }
+.ik-symbol-menu-plain-learning-hub a:visited { color: var(--ik-accent-2); }
+.ik-symbol-menu-plain-learning-hub a:focus-visible, .ik-symbol-menu-plain-learning-hub input:focus-visible { outline: 2px solid var(--ik-accent-2); outline-offset: 2px; }
+.ik-symbol-menu-plain-learning-hub p { margin: 0 0 8px; }
+.ik-symbol-menu-plain-learning-hub__sr { position: absolute; width: 1px; height: 1px; overflow: hidden; clip-path: inset(50%); white-space: nowrap; }
+.ik-symbol-menu-plain-learning-hub__header { display: flex; gap: 16px; align-items: center; border-bottom: 3px double var(--ik-border); padding-bottom: 10px; margin-bottom: 10px; }
+.ik-symbol-menu-plain-learning-hub__pic { width: 120px; flex: none; border: 2px solid var(--ik-border); }
+.ik-symbol-menu-plain-learning-hub__title { font-family: var(--ik-heading-font); font-size: clamp(26px, 6vw, 36px); margin: 0; }
+.ik-symbol-menu-plain-learning-hub__sub { font-style: italic; margin: 2px 0 0 !important; }
+.ik-symbol-menu-plain-learning-hub__intro { font-size: 16px; }
+.ik-symbol-menu-plain-learning-hub__filter-label { font-size: 14px; margin-right: 6px; }
+.ik-symbol-menu-plain-learning-hub__filter { font: inherit; font-size: 15px; padding: 2px 6px; border: 1px solid var(--ik-border); background: var(--ik-surface); color: var(--ik-text); width: min(220px, 60%); }
+.ik-symbol-menu-plain-learning-hub__count { font-size: 13px; min-height: 1.3em; margin-top: 4px !important; color: var(--ik-accent-2); }
+.ik-symbol-menu-plain-learning-hub__links { list-style: none; margin: 0; padding: 0; columns: 1; }
+.ik-symbol-menu-plain-learning-hub__links li { padding: 3px 0; }
+.ik-symbol-menu-plain-learning-hub__links li[hidden] { display: none; }
+.ik-symbol-menu-plain-learning-hub__links a { text-decoration: none; font-size: 19px; }
+.ik-symbol-menu-plain-learning-hub__links a:hover { text-decoration: underline; }
+.ik-symbol-menu-plain-learning-hub__links a[aria-current] { font-weight: bold; }
+.ik-symbol-menu-plain-learning-hub__links small { font-size: 14px; color: var(--ik-text); opacity: 0.8; }
+.ik-symbol-menu-plain-learning-hub__sym { display: inline-block; width: 1.6em; text-align: center; color: var(--ik-accent-2); }
+.ik-symbol-menu-plain-learning-hub__old { color: #7a7a7a; text-decoration-thickness: 2px; }
+.ik-symbol-menu-plain-learning-hub__rule { border: 0; border-top: 1px solid var(--ik-border); margin: 14px 0; }
+.ik-symbol-menu-plain-learning-hub__webring { text-align: center; }
+.ik-symbol-menu-plain-learning-hub__ringbadge { display: inline-block; width: 88px; }
+.ik-symbol-menu-plain-learning-hub__ringbadge svg, .ik-symbol-menu-plain-learning-hub__madewith svg { display: block; width: 88px; height: 31px; }
+.ik-symbol-menu-plain-learning-hub__footer { text-align: center; }
+.ik-symbol-menu-plain-learning-hub__madewith { display: inline-block; margin-top: 6px; }
+.ik-symbol-menu-plain-learning-hub__small { font-size: 13px; margin-top: 4px; }
+@media (min-width: 560px) { .ik-symbol-menu-plain-learning-hub__links { columns: 2; column-gap: 24px; } .ik-symbol-menu-plain-learning-hub__links li { break-inside: avoid; } }
+@media (max-width: 420px) { .ik-symbol-menu-plain-learning-hub { padding: 12px; } .ik-symbol-menu-plain-learning-hub__header { flex-direction: column; align-items: flex-start; } }

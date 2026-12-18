@@ -1,0 +1,27 @@
+{
+  "id": "templates/smolweb-memento-box-light-dark",
+  "name": "Memento box home page (small web)",
+  "category": "templates",
+  "pattern": "home-page-template",
+  "summary": "Plain no-script home page with an image, webmaster blurb, collapsible link drawers, feed links and light or dark colours.",
+  "tags": ["smolweb", "minimal", "text", "details", "dark-mode", "homepage"],
+  "aesthetics": ["minimal", "handmade"],
+  "provenance": "observed",
+  "sources": [
+    { "site": "solflo.neocities.org", "url": "https://solflo.neocities.org", "note": "Borrows the plain no-script single column: a top line, one picture, a webmaster blurb and lists of links, with colours that follow the browser." }
+  ],
+  "tokens": {
+    "--ik-bg": "page background",
+    "--ik-surface": "drawer and picture background",
+    "--ik-text": "text colour",
+    "--ik-accent": "link colour",
+    "--ik-border": "rules and outlines",
+    "--ik-heading-font": "heading font stack",
+    "--ik-body-font": "body font stack",
+    "--ik-measure": "maximum text width"
+  },
+  "slots": ["top line", "image", "about blurb", "now and haunts links", "details drawers", "gemini links", "feed links", "footer"],
+  "js": false,
+  "motion": "none",
+  "a11y": "No script at all; native details elements and radio inputs work from the keyboard, colours follow the browser preference with a manual override, text keeps high contrast in both schemes."
+}

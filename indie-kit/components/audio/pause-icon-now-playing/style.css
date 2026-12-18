@@ -104,3 +104,8 @@
   .ik-pause-icon-now-playing[data-state="playing"] .ik-pause-icon-now-playing__eq i { animation: none; height: 10px; }
   .ik-pause-icon-now-playing[data-state="playing"] .ik-pause-icon-now-playing__cover { animation: none; }
 }
+@media (max-width: 420px) {
+  .ik-pause-icon-now-playing { gap: 8px; padding: 8px; }
+  .ik-pause-icon-now-playing__cover { width: 72px; height: 72px; }
+  .ik-pause-icon-now-playing__btn { width: 48px; height: 48px; }
+}

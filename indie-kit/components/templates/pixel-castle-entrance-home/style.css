@@ -111,7 +111,7 @@
 .ik-pixel-castle-entrance-home__home { max-width: 720px; margin: 0 auto; padding: 18px 12px 28px; display: grid; gap: 18px; }
 .ik-pixel-castle-entrance-home__home:focus { outline: none; }
 .ik-pixel-castle-entrance-home__sitename { font-family: var(--ik-font-head); font-weight: normal; font-size: clamp(24px, 6vw, 36px); text-align: center; margin: 0 0 8px; color: var(--ik-accent); text-shadow: 2px 2px 0 var(--ik-surface); }
-.ik-pixel-castle-entrance-home__gifrow { display: flex; justify-content: center; flex-wrap: wrap; gap: 10px; padding: 10px; background: var(--ik-surface); border: 3px double var(--ik-border); }
+.ik-pixel-castle-entrance-home ul.ik-pixel-castle-entrance-home__gifrow { display: flex; align-items: center; justify-content: center; flex-wrap: wrap; gap: 10px; padding: 10px; background: var(--ik-surface); border: 3px double var(--ik-border); }
 .ik-pixel-castle-entrance-home__gif { width: 44px; height: 44px; padding: 6px; background: #ffe0f2; border: 2px solid var(--ik-border); }
 .ik-pixel-castle-entrance-home__gif svg { width: 100%; height: 100%; }
 .ik-pixel-castle-entrance-home__gif--rose { color: #d6246e; animation: ik-pixel-castle-entrance-home-bob var(--ik-speed) ease-in-out infinite; }

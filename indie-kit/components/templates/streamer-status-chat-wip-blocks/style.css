@@ -1,0 +1,82 @@
+.ik-demo { margin: 0; }
+.ik-demo__stage { min-height: 100vh; box-sizing: border-box; background: #120a2e; background-image: linear-gradient(135deg, #1b0f45 25%, transparent 25%), linear-gradient(225deg, #1b0f45 25%, transparent 25%); background-size: 40px 40px; }
+.ik-streamer-status-chat-wip-blocks {
+  --ik-page-bg: #170d3a;
+  --ik-surface: #241657;
+  --ik-surface-2: #2e1d6e;
+  --ik-text: #ece7ff;
+  --ik-accent: #8f6bff;
+  --ik-accent-2: #5cf2c0;
+  --ik-border: #4a35a3;
+  --ik-live: #ff5f7a;
+  --ik-heading-font: "Trebuchet MS", sans-serif;
+  --ik-body-font: Verdana, Geneva, sans-serif;
+  font-family: var(--ik-body-font);
+  color: var(--ik-text);
+  background: var(--ik-page-bg);
+  max-width: 900px;
+  margin: 0 auto;
+  padding: 12px;
+  box-sizing: border-box;
+  display: grid;
+  grid-template-columns: minmax(0, 2fr) minmax(0, 1fr);
+  grid-template-areas: "welcome welcome" "stream chat" "about currently" "wip embed" "footer footer";
+  gap: 12px;
+  font-size: 13px;
+  line-height: 1.45;
+}
+.ik-streamer-status-chat-wip-blocks__welcome { grid-area: welcome; } .ik-streamer-status-chat-wip-blocks__stream { grid-area: stream; } .ik-streamer-status-chat-wip-blocks__chat { grid-area: chat; }
+.ik-streamer-status-chat-wip-blocks__about { grid-area: about; } .ik-streamer-status-chat-wip-blocks__currently { grid-area: currently; } .ik-streamer-status-chat-wip-blocks__wip { grid-area: wip; }
+.ik-streamer-status-chat-wip-blocks__embed { grid-area: embed; } .ik-streamer-status-chat-wip-blocks__footer { grid-area: footer; text-align: center; }
+.ik-streamer-status-chat-wip-blocks__block { background: var(--ik-surface); border: 2px solid var(--ik-border); border-radius: 4px; padding: 10px 12px; min-width: 0; box-shadow: 0 3px 0 #0b0522; }
+.ik-streamer-status-chat-wip-blocks h1, .ik-streamer-status-chat-wip-blocks h2, .ik-streamer-status-chat-wip-blocks h3 { font-family: var(--ik-heading-font); margin: 0 0 6px; }
+.ik-streamer-status-chat-wip-blocks h1 { font-size: clamp(24px, 5vw, 34px); color: var(--ik-accent-2); }
+.ik-streamer-status-chat-wip-blocks h2 { font-size: 13px; text-transform: uppercase; letter-spacing: 0.14em; color: var(--ik-accent); border-bottom: 1px solid var(--ik-border); padding-bottom: 4px; }
+.ik-streamer-status-chat-wip-blocks h3 { font-size: 12px; text-transform: uppercase; color: var(--ik-accent-2); margin-top: 8px; }
+.ik-streamer-status-chat-wip-blocks p { margin: 0 0 6px; }
+.ik-streamer-status-chat-wip-blocks a { color: var(--ik-accent-2); }
+.ik-streamer-status-chat-wip-blocks button, .ik-streamer-status-chat-wip-blocks input, .ik-streamer-status-chat-wip-blocks textarea { font: inherit; }
+.ik-streamer-status-chat-wip-blocks :focus-visible { outline: 2px solid var(--ik-accent-2); outline-offset: 2px; }
+.ik-streamer-status-chat-wip-blocks__sr { position: absolute; width: 1px; height: 1px; overflow: hidden; clip-path: inset(50%); white-space: nowrap; }
+.ik-streamer-status-chat-wip-blocks__badge { display: inline-block; font-size: 11px; background: var(--ik-surface-2); border: 1px solid var(--ik-accent); padding: 2px 8px; border-radius: 10px; color: var(--ik-accent-2); }
+
+.ik-streamer-status-chat-wip-blocks__live { display: inline-block; width: 9px; height: 9px; border-radius: 50%; background: #666; margin-right: 4px; }
+.ik-streamer-status-chat-wip-blocks__screen { aspect-ratio: 16 / 9; background: radial-gradient(circle at 50% 40%, #3a2a8a, #0f0830); border: 2px solid var(--ik-border); display: grid; place-items: center; text-align: center; }
+.ik-streamer-status-chat-wip-blocks__offline { display: grid; gap: 4px; }
+.ik-streamer-status-chat-wip-blocks__offline strong { font-size: 22px; letter-spacing: 0.3em; text-transform: uppercase; }
+.ik-streamer-status-chat-wip-blocks__offline small { font-size: 12px; color: var(--ik-accent-2); }
+.ik-streamer-status-chat-wip-blocks__zzz { font-size: 20px; color: var(--ik-accent); animation: ik-streamer-status-chat-wip-blocks-zzz 2.8s ease-in-out infinite; }
+.ik-streamer-status-chat-wip-blocks__schedule { margin-top: 6px; font-size: 12px; color: var(--ik-accent); }
+
+.ik-streamer-status-chat-wip-blocks__messages { list-style: none; margin: 0 0 8px; padding: 6px; height: 138px; overflow-y: auto; background: #0f0830; border: 1px solid var(--ik-border); }
+.ik-streamer-status-chat-wip-blocks__messages li { padding: 2px 0; overflow-wrap: anywhere; }
+.ik-streamer-status-chat-wip-blocks__messages b { margin-right: 4px; }
+.ik-streamer-status-chat-wip-blocks__u1 { color: #ff9bd0; } .ik-streamer-status-chat-wip-blocks__u2 { color: #ffd37a; } .ik-streamer-status-chat-wip-blocks__u3 { color: #7fd0ff; } .ik-streamer-status-chat-wip-blocks__u4 { color: var(--ik-accent-2); }
+.ik-streamer-status-chat-wip-blocks__form { display: flex; gap: 4px; }
+.ik-streamer-status-chat-wip-blocks__input { flex: 1; min-width: 0; background: #0f0830; color: var(--ik-text); border: 1px solid var(--ik-border); padding: 4px 6px; }
+.ik-streamer-status-chat-wip-blocks__send, .ik-streamer-status-chat-wip-blocks__copy, .ik-streamer-status-chat-wip-blocks__mood button { background: var(--ik-accent); color: #0f0830; border: 0; padding: 4px 10px; border-radius: 3px; cursor: pointer; font-weight: bold; }
+.ik-streamer-status-chat-wip-blocks__send:hover, .ik-streamer-status-chat-wip-blocks__copy:hover { background: var(--ik-accent-2); }
+
+.ik-streamer-status-chat-wip-blocks__list { display: grid; grid-template-columns: auto 1fr; gap: 3px 10px; margin: 0 0 8px; }
+.ik-streamer-status-chat-wip-blocks__list dt { color: var(--ik-accent); text-transform: uppercase; font-size: 11px; letter-spacing: 0.1em; padding-top: 1px; }
+.ik-streamer-status-chat-wip-blocks__list dd { margin: 0; }
+.ik-streamer-status-chat-wip-blocks__mood { display: flex; flex-wrap: wrap; gap: 4px; }
+.ik-streamer-status-chat-wip-blocks__mood button { background: var(--ik-surface-2); color: var(--ik-text); border: 1px solid var(--ik-border); }
+.ik-streamer-status-chat-wip-blocks__mood button[aria-pressed="true"] { background: var(--ik-accent-2); color: #0f0830; border-color: var(--ik-accent-2); }
+
+.ik-streamer-status-chat-wip-blocks__tasks, .ik-streamer-status-chat-wip-blocks__unfinished { margin: 0; padding: 0; list-style: none; }
+.ik-streamer-status-chat-wip-blocks__tasks li, .ik-streamer-status-chat-wip-blocks__unfinished li { padding: 2px 0; }
+.ik-streamer-status-chat-wip-blocks__bar { display: inline-block; width: 60px; height: 8px; background: #0f0830; border: 1px solid var(--ik-border); vertical-align: middle; margin-right: 4px; }
+.ik-streamer-status-chat-wip-blocks__fill { display: block; height: 100%; background: var(--ik-accent-2); }
+.ik-streamer-status-chat-wip-blocks__fill--70 { width: 70%; } .ik-streamer-status-chat-wip-blocks__fill--40 { width: 40%; }
+.ik-streamer-status-chat-wip-blocks__unfinished li::before { content: "\2692  "; color: var(--ik-accent); }
+
+.ik-streamer-status-chat-wip-blocks__code { width: 100%; box-sizing: border-box; background: #0f0830; color: var(--ik-accent-2); border: 1px dashed var(--ik-accent); padding: 6px; font-family: "Courier New", Courier, monospace; font-size: 11px; resize: none; }
+.ik-streamer-status-chat-wip-blocks__copy { margin-top: 4px; }
+.ik-streamer-status-chat-wip-blocks__copied { margin-left: 8px; color: var(--ik-accent-2); font-size: 12px; }
+
+@keyframes ik-streamer-status-chat-wip-blocks-zzz { 0%, 100% { transform: translateY(3px); opacity: 0.5; } 50% { transform: translateY(-4px); opacity: 1; } }
+@media (max-width: 640px) {
+  .ik-streamer-status-chat-wip-blocks { grid-template-columns: minmax(0, 1fr); grid-template-areas: "welcome" "stream" "chat" "about" "currently" "wip" "embed" "footer"; }
+}
+@media (prefers-reduced-motion: reduce) { .ik-streamer-status-chat-wip-blocks__zzz { animation: none; } }

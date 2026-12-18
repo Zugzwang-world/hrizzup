@@ -2,7 +2,7 @@
 A very long, grey-bevel personal home page packed with small working widgets, games and a drawing pad.
 
 ## What it is
-A starter home page for a maximal "attic" site: a title-bar header, five link boxes, a warning notice, then a grid of widgets (radio, currently, local time, poll, webring dialog, cow names, pocket bin, Minesweeper-style game, drawing pad with a doodle wall), a link-back button area, desktop icons and a footer. Everything is invented; replace the copy with your own.
+A starter home page for a maximal "attic" site: a title-bar header, five link boxes, a warning notice, then a two-column masonry of widgets that pack snugly whatever their height (radio, currently, local time, poll, webring dialog, cow names, pocket bin, mine-sweeping game, drawing pad with a doodle wall), a link-back button area, desktop icons and a footer. Everything is invented; replace the copy with your own.
 
 ## Seen on
 [howsoonisnow.org](https://howsoonisnow.org) - borrows the long scrolling scrapbook of desktop-style boxes, the five-section nav, the notice box, the widget pile and the visitor doodle wall. Original rebuild: no text, names or art come from the site.
@@ -17,7 +17,7 @@ A starter home page for a maximal "attic" site: a title-bar header, five link bo
 7. `__time-widget` - local time, weather, moon (`my-local-time`)
 8. `__poll` - vote and results (`poll-vote-widget`)
 9. `__webring` - Previous, Random, Next dialog (`webring-nav-bar`)
-10. `__cow` - name generator and cowsay (`cow-name-generator`)
+10. `__cow` - name generator and talking-cow box (`cow-name-generator`)
 11. `__trash` - pockets and bin (`trash-can-widget`)
 12. `__mines` - playable game (`minesweeper-lite`)
 13. `__draw` - drawing pad (`drawing-pad`)

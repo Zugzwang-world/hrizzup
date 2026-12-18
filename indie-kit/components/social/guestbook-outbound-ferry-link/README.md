@@ -9,7 +9,7 @@ Inspired by a guestbook offered as a single outbound text link on [seafare.neoci
 
 ## Anatomy
 - `.ik-guestbook-outbound-ferry-link` - root and tokens
-- `__sea` - decorative sky, sun, `__boat` and `__waves`
+- `__sea` - decorative inline SVG `__scene`: sky, sun, clouds, gulls, the guestbook `__island` (hut, palm, a SIGN ME board, a pier), the `__boat` ferry (with an inner `__hull-bob`) and `__waves`
 - `__sign` - wooden sign with `__title`, `__text`, the `__link` and `__small`
 - `__ticket` - the warning (`__ticket-head`, `__ticket-body`, `__go`, `__stay`, `__stamp`)
 
@@ -17,7 +17,8 @@ Inspired by a guestbook offered as a single outbound text link on [seafare.neoci
 | Token | Controls |
 |---|---|
 | `--ik-font` | all text |
-| `--ik-sky`, `--ik-sea`, `--ik-sea-dark` | scenery colours |
+| `--ik-sky`, `--ik-sea`, `--ik-sea-dark` | sky, water, waves and ferry windows |
+| `--ik-sand`, `--ik-leaf` | the island's beach, hill and palm |
 | `--ik-wood`, `--ik-wood-dark` | the sign planks |
 | `--ik-sign-ink`, `--ik-link` | sign text and link colour |
 | `--ik-ticket`, `--ik-ticket-ink`, `--ik-stamp` | ticket paper, text and stamp |
@@ -26,7 +27,7 @@ Inspired by a guestbook offered as a single outbound text link on [seafare.neoci
 Slots: the heading, the sentence, the link text and its `href`, the visitor tally, and the ticket text.
 
 ## Behaviour
-Clicking the link opens the ticket and moves focus to "Board the ferry", which in the demo only thumps a BON VOYAGE stamp. "Stay on shore" or Escape closes it. On a real site, remove the click handler so the link goes straight to the hosted guestbook. Nothing is stored. Reduced motion stills the boat, waves and stamp.
+Clicking the link opens the ticket and moves focus to "Board the ferry", which in the demo thumps a BON VOYAGE stamp and sails the ferry across to the island's pier. "Stay on shore" or Escape closes it. On a real site, remove the click handler so the link goes straight to the hosted guestbook. Nothing is stored. Reduced motion stills the bobbing, waves and stamp; the ferry moves to the pier at once instead of sailing.
 
 ## Accessibility
 The link carries `aria-expanded` and `aria-controls` for the ticket; focus moves in on open and returns on close; Escape closes it. Scenery is hidden from screen readers. Text sits on dark wood at high contrast.

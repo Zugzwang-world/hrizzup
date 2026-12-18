@@ -62,7 +62,7 @@
   border-radius: 4px;
 }
 .ik-cozy-splash-gate-stacked-sections__notice p { margin: 6px 0; }
-.ik-cozy-splash-gate-stacked-sections__enter {
+.ik-cozy-splash-gate-stacked-sections a.ik-cozy-splash-gate-stacked-sections__enter {
   display: inline-block;
   padding: 8px 22px;
   font: 700 20px var(--ik-heading-font);
@@ -122,7 +122,8 @@
   overflow: hidden; white-space: nowrap; margin-bottom: 6px;
   background: var(--ik-text); color: #ffe9a8; font: 700 13px var(--ik-font); padding: 3px 0;
 }
-.ik-cozy-splash-gate-stacked-sections__banner span { display: inline-block; padding-left: 100%; animation: ik-cozy-splash-gate-stacked-sections-scroll 14s linear infinite; }
+/* The ribbon is full at rest: the message repeats four times and slides half its width, so the loop is seamless. */
+.ik-cozy-splash-gate-stacked-sections__banner span { display: inline-block; padding-left: 8px; animation: ik-cozy-splash-gate-stacked-sections-scroll 18s linear infinite; }
 .ik-cozy-splash-gate-stacked-sections__blob {
   position: relative; display: block; width: 110px; margin: 0 auto; padding: 0; cursor: pointer;
   background: none; border: 0; transition: transform 0.15s;
@@ -172,7 +173,7 @@
 .ik-cozy-splash-gate-stacked-sections__footer p { margin: 4px 0; }
 
 @keyframes ik-cozy-splash-gate-stacked-sections-bob { 0%, 100% { transform: rotate(-2deg); } 50% { transform: rotate(2deg) translateY(-4px); } }
-@keyframes ik-cozy-splash-gate-stacked-sections-scroll { to { transform: translateX(-100%); } }
+@keyframes ik-cozy-splash-gate-stacked-sections-scroll { to { transform: translateX(-50%); } }
 @keyframes ik-cozy-splash-gate-stacked-sections-munch { 30% { transform: scale(1.15, 0.8); } 60% { transform: scale(0.92, 1.1); } }
 @keyframes ik-cozy-splash-gate-stacked-sections-float { from { transform: translateY(0); opacity: 1; } to { transform: translateY(-46px); opacity: 0; } }
 @keyframes ik-cozy-splash-gate-stacked-sections-tilt { 0%, 100% { transform: rotate(-0.6deg); } 50% { transform: rotate(0.6deg); } }

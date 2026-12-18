@@ -1,0 +1,5 @@
+templates/anime-stamp-quiz-poll-column
+templates/arcade-icon-row-update-log
+templates/bilingual-notebook-milestone-log-column
+templates/crimson-goth-three-column-adspace
+templates/cursor-cat-splash-joke-buttons

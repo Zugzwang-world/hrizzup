@@ -95,8 +95,8 @@
 
 .ik-warm-changelog-bilingual-home__badges { display: flex; justify-content: center; gap: 12px; margin-top: 18px; padding-top: 12px; border-top: 3px double var(--ik-border); }
 .ik-warm-changelog-bilingual-home__badge { display: grid; place-items: center; width: 88px; height: 31px; font: bold 10px/1.1 "Courier New", Courier, monospace; text-align: center; text-decoration: none; text-transform: uppercase; border: 2px outset #fff; }
-.ik-warm-changelog-bilingual-home__badge--home { background: linear-gradient(#f2b632, #d9822b); color: #3e2310; }
-.ik-warm-changelog-bilingual-home__badge--host { background: linear-gradient(#8fc0c4, #4f8d95); color: #07262a; }
+.ik-warm-changelog-bilingual-home .ik-warm-changelog-bilingual-home__badge--home { background: linear-gradient(#f2b632, #d9822b); color: #3e2310; }
+.ik-warm-changelog-bilingual-home .ik-warm-changelog-bilingual-home__badge--host { background: linear-gradient(#8fc0c4, #4f8d95); color: #07262a; }
 .ik-warm-changelog-bilingual-home__badge:hover { filter: brightness(1.1); }
 
 @keyframes ik-warm-changelog-bilingual-home-slow { to { transform: rotate(360deg); } }

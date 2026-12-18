@@ -1,0 +1,199 @@
+.ik-demo { margin: 0; }
+.ik-demo__stage {
+  min-height: 100vh;
+  box-sizing: border-box;
+  padding: 0;
+  background-color: #2a1740;
+  background-image:
+    radial-gradient(#7a4fb0 1.2px, transparent 1.6px),
+    radial-gradient(#ffd9f0 1px, transparent 1.4px);
+  background-size: 36px 36px, 54px 54px;
+  background-position: 0 0, 18px 27px;
+}
+
+.ik-cursor-cat-splash-joke-buttons {
+  --ik-bg: #2a1740;
+  --ik-surface: #3b2260;
+  --ik-text: #f6ecff;
+  --ik-accent: #ff8fd0;
+  --ik-accent-2: #7ff0d4;
+  --ik-border: #ffd36b;
+  --ik-heading-font: "Comic Sans MS", "Comic Neue", "Chalkboard SE", cursive;
+  --ik-body-font: "Trebuchet MS", sans-serif;
+  --ik-btn-w: 88px;
+  --ik-wiggle: 3s;
+  position: relative;
+  box-sizing: border-box;
+  max-width: 760px;
+  margin: 0 auto;
+  padding: clamp(14px, 3vw, 28px) clamp(12px, 3vw, 24px) 40px;
+  text-align: center;
+  color: var(--ik-text);
+  font-family: var(--ik-body-font);
+  font-size: clamp(14px, 2.2vw, 17px);
+  line-height: 1.5;
+  background: color-mix(in srgb, var(--ik-bg) 80%, transparent);
+  border-inline: 3px dotted var(--ik-border);
+  min-height: 100vh;
+}
+.ik-cursor-cat-splash-joke-buttons * { box-sizing: border-box; }
+.ik-cursor-cat-splash-joke-buttons p { margin: 0.4em 0; }
+.ik-cursor-cat-splash-joke-buttons :where(a) { color: var(--ik-accent-2); }
+.ik-cursor-cat-splash-joke-buttons a:focus-visible,
+.ik-cursor-cat-splash-joke-buttons button:focus-visible { outline: 3px solid var(--ik-border); outline-offset: 2px; }
+
+.ik-cursor-cat-splash-joke-buttons__kicker { color: var(--ik-accent-2); letter-spacing: 0.15em; margin: 0; }
+.ik-cursor-cat-splash-joke-buttons__title {
+  margin: 0.1em 0;
+  font-family: var(--ik-heading-font);
+  font-size: clamp(34px, 9vw, 64px);
+  line-height: 1.05;
+  text-shadow: 3px 3px 0 #6b2f8f, 5px 5px 0 #1b0d2c;
+}
+.ik-cursor-cat-splash-joke-buttons__catlink { color: var(--ik-accent); text-decoration: none; }
+.ik-cursor-cat-splash-joke-buttons__catlink:hover { text-decoration: underline wavy var(--ik-accent-2); }
+.ik-cursor-cat-splash-joke-buttons__tagline { font-style: italic; color: #e5d2ff; }
+
+.ik-cursor-cat-splash-joke-buttons__divider {
+  height: 16px;
+  margin: 10px 0;
+  background-image:
+    repeating-linear-gradient(90deg, var(--ik-accent) 0 8px, transparent 8px 16px),
+    repeating-linear-gradient(90deg, transparent 0 8px, var(--ik-accent-2) 8px 16px);
+  background-size: 32px 6px, 32px 6px;
+  background-position: 0 0, 0 9px;
+  background-repeat: repeat-x;
+  animation: ik-cursor-cat-splash-joke-buttons-march 2s steps(4) infinite;
+}
+.ik-cursor-cat-splash-joke-buttons__divider--b {
+  background-image: radial-gradient(circle, var(--ik-border) 3px, transparent 4px), radial-gradient(circle, var(--ik-accent) 2px, transparent 3px);
+  background-size: 24px 16px, 24px 16px;
+  background-position: 0 0, 12px 0;
+}
+.ik-cursor-cat-splash-joke-buttons__divider--c {
+  background-image: repeating-linear-gradient(135deg, var(--ik-border) 0 6px, transparent 6px 12px);
+  background-size: 24px 16px;
+  background-position: 0 0;
+}
+@keyframes ik-cursor-cat-splash-joke-buttons-march { to { background-position: 32px 0, 32px 9px; } }
+
+.ik-cursor-cat-splash-joke-buttons__intro { max-width: 34em; margin-inline: auto; }
+.ik-cursor-cat-splash-joke-buttons__catswitch,
+.ik-cursor-cat-splash-joke-buttons__moods button {
+  font: inherit;
+  font-size: 0.85em;
+  color: var(--ik-text);
+  background: var(--ik-surface);
+  border: 2px outset var(--ik-border);
+  padding: 2px 10px;
+  cursor: pointer;
+}
+.ik-cursor-cat-splash-joke-buttons__catswitch[aria-pressed="false"],
+.ik-cursor-cat-splash-joke-buttons__moods button[aria-pressed="true"] { background: #6b2f8f; border-style: inset; }
+
+.ik-cursor-cat-splash-joke-buttons__enter { margin: 16px 0 8px; }
+.ik-cursor-cat-splash-joke-buttons__banner {
+  display: inline-flex;
+  align-items: center;
+  gap: 12px;
+  max-width: 100%;
+  padding: 10px 20px;
+  font-family: var(--ik-heading-font);
+  font-size: clamp(16px, 3.4vw, 24px);
+  color: #2a1740;
+  text-decoration: none;
+  background: repeating-linear-gradient(45deg, var(--ik-border) 0 10px, #ffe9a6 10px 20px);
+  border: 4px ridge var(--ik-accent);
+  box-shadow: 6px 6px 0 #1b0d2c;
+}
+.ik-cursor-cat-splash-joke-buttons__banner:hover { filter: brightness(1.08); transform: translate(-1px, -1px); }
+.ik-cursor-cat-splash-joke-buttons__banner-star { display: inline-block; animation: ik-cursor-cat-splash-joke-buttons-spin 4s linear infinite; }
+@keyframes ik-cursor-cat-splash-joke-buttons-spin { to { transform: rotate(360deg); } }
+.ik-cursor-cat-splash-joke-buttons__fine { font-size: 0.8em; color: #d7c2f5; }
+
+.ik-cursor-cat-splash-joke-buttons__mood {
+  margin: 14px auto;
+  max-width: 28em;
+  padding: 10px;
+  background: var(--ik-surface);
+  border: 3px double var(--ik-accent-2);
+}
+.ik-cursor-cat-splash-joke-buttons__mood-label { margin: 0; }
+.ik-cursor-cat-splash-joke-buttons__badge {
+  display: inline-flex;
+  align-items: center;
+  gap: 8px;
+  margin: 6px 0;
+  padding: 4px 12px;
+  color: #1b0d2c;
+  background: linear-gradient(#fff6c9, #ffd36b);
+  border: 2px solid #1b0d2c;
+  border-radius: 2px;
+  font-weight: bold;
+}
+.ik-cursor-cat-splash-joke-buttons__face { font-family: "Courier New", Courier, monospace; font-size: 1.3em; }
+.ik-cursor-cat-splash-joke-buttons__moods { display: flex; gap: 6px; justify-content: center; flex-wrap: wrap; }
+
+.ik-cursor-cat-splash-joke-buttons__badges {
+  display: flex;
+  flex-wrap: wrap;
+  justify-content: center;
+  gap: 8px;
+  margin: 8px 0;
+  padding: 0;
+  list-style: none;
+}
+.ik-cursor-cat-splash-joke-buttons__btn {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  width: var(--ik-btn-w);
+  height: 31px;
+  font: bold 12px "Courier New", Courier, monospace;
+  text-decoration: none;
+  text-transform: uppercase;
+  color: #1b0d2c;
+  border: 2px outset #fff;
+  image-rendering: pixelated;
+}
+.ik-cursor-cat-splash-joke-buttons__btn:hover { animation: ik-cursor-cat-splash-joke-buttons-wobble 0.5s ease-in-out 2; }
+@keyframes ik-cursor-cat-splash-joke-buttons-wobble { 25% { transform: rotate(-4deg); } 75% { transform: rotate(4deg); } }
+.ik-cursor-cat-splash-joke-buttons__btn--a { background: linear-gradient(#ffe0b0, #ff9f6b); }
+.ik-cursor-cat-splash-joke-buttons__btn--b { background: linear-gradient(#c8fff0, #5fd6b8); }
+.ik-cursor-cat-splash-joke-buttons__btn--c { background: linear-gradient(#e0e0ff, #8a8aff); }
+.ik-cursor-cat-splash-joke-buttons__btn--d { background: linear-gradient(#ffd0ec, #ff7fc6); }
+.ik-cursor-cat-splash-joke-buttons__btn--e { background: linear-gradient(#2a1740, #2a1740) center / 100% 56% no-repeat, repeating-linear-gradient(45deg, #ffe45e 0 6px, #2a1740 6px 12px); color: #ffe45e; white-space: nowrap; letter-spacing: 0; font-size: 10px; }
+.ik-cursor-cat-splash-joke-buttons__btn--f { background: linear-gradient(#e8e8e8, #a8a8a8); }
+.ik-cursor-cat-splash-joke-buttons__joke {
+  min-height: 1.6em;
+  font-family: "Courier New", Courier, monospace;
+  color: var(--ik-border);
+}
+.ik-cursor-cat-splash-joke-buttons__signoff { margin-top: 10px; color: #e5d2ff; }
+
+.ik-cursor-cat-splash-joke-buttons__cat {
+  position: fixed;
+  left: 0;
+  top: 0;
+  z-index: 20;
+  width: 48px;
+  height: 48px;
+  pointer-events: none;
+  transform: translate(calc(var(--ik-x, 40px) - 24px), calc(var(--ik-y, 40px) - 24px));
+}
+.ik-cursor-cat-splash-joke-buttons__cat svg { display: block; }
+.ik-cursor-cat-splash-joke-buttons__cat--flip svg { transform: scaleX(-1); }
+.ik-cursor-cat-splash-joke-buttons__cat--asleep svg { animation: ik-cursor-cat-splash-joke-buttons-breathe 3s ease-in-out infinite; }
+@keyframes ik-cursor-cat-splash-joke-buttons-breathe { 50% { transform: scale(1.06, 0.94); } }
+.ik-cursor-cat-splash-joke-buttons[data-ik-cat="off"] .ik-cursor-cat-splash-joke-buttons__cat { display: none; }
+
+@media (max-width: 380px) {
+  .ik-cursor-cat-splash-joke-buttons { border-inline-width: 0; }
+  .ik-cursor-cat-splash-joke-buttons__banner { padding: 8px 10px; gap: 6px; }
+}
+@media (prefers-reduced-motion: reduce) {
+  .ik-cursor-cat-splash-joke-buttons__divider,
+  .ik-cursor-cat-splash-joke-buttons__banner-star,
+  .ik-cursor-cat-splash-joke-buttons__btn:hover,
+  .ik-cursor-cat-splash-joke-buttons__cat--asleep svg { animation: none; }
+}

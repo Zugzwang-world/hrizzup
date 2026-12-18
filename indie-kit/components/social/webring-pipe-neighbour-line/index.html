@@ -8,19 +8,28 @@
 </head>
 <body class="ik-demo">
 <main class="ik-demo__stage">
-<p class="ik-demo__note">the very bottom of my page, just above the counter</p>
+<article class="ik-demo__post">
+  <p class="ik-demo__date">thursday, 11:48pm &middot; mood: candlelit</p>
+  <h1 class="ik-demo__title">the moth came back</h1>
+  <p class="ik-demo__body">Third night running. It sits on the porch lamp like it pays rent. I have named it Gerald and drawn it twice for the gallery page. If you see a brown moth near your own lamp, say hi from me, then hop around the ring below and leave someone a guestbook note.</p>
+</article>
 <!-- ik:start -->
-<nav class="ik-webring-pipe-neighbour-line" aria-label="Lantern Loop webring" data-ik-members="rainbarrel|stitchwitch|quietbyte|marmalade-moon|tinydrum|paperkite|nightbus|you-are-here|cloudledger|pinecone-post|glasshouse|softserve">
-  <p class="ik-webring-pipe-neighbour-line__name">&#9670; The Lantern Loop</p>
+<nav class="ik-webring-pipe-neighbour-line" aria-label="Lantern Loop webring" data-ik-show="7" data-ik-members="rainbarrel|stitchwitch|quietbyte|marmalade-moon|tinydrum|paperkite|nightbus|you-are-here|cloudledger|pinecone-post|glasshouse|softserve" data-ik-notes="rain sounds and a very long poem|cross-stitch patterns, all free|a calm little coding diary|jam recipes and moon photos|drum loops made on a toaster laptop|kite plans and kite crashes|bus routes drawn as constellations|that's this page, hello|a ledger of every cloud I liked|letters to a pinecone collector|terrarium logs, week 41|ice cream reviews, rated in spoons">
+  <p class="ik-webring-pipe-neighbour-line__name"><span class="ik-webring-pipe-neighbour-line__lamp" aria-hidden="true"></span>The Lantern Loop<span class="ik-webring-pipe-neighbour-line__lamp" aria-hidden="true"></span></p>
   <ul class="ik-webring-pipe-neighbour-line__list"></ul>
   <p class="ik-webring-pipe-neighbour-line__controls">
-    <button class="ik-webring-pipe-neighbour-line__step" type="button" data-ik-step="-1" aria-label="Shift neighbours back">&lt;</button>
-    <button class="ik-webring-pipe-neighbour-line__step" type="button" data-ik-step="1" aria-label="Shift neighbours forward">&gt;</button>
+    <button class="ik-webring-pipe-neighbour-line__step" type="button" data-ik-step="-1" aria-label="Shift neighbours back">&laquo; prev</button>
     <a class="ik-webring-pipe-neighbour-line__make" href="#">make your own ring</a>
+    <button class="ik-webring-pipe-neighbour-line__step" type="button" data-ik-step="1" aria-label="Shift neighbours forward">next &raquo;</button>
   </p>
-  <p class="ik-webring-pipe-neighbour-line__status" role="status" aria-live="polite">centre of the loop: <b class="ik-webring-pipe-neighbour-line__here"></b></p>
+  <p class="ik-webring-pipe-neighbour-line__status" role="status" aria-live="polite">lamp lit at: <b class="ik-webring-pipe-neighbour-line__here"></b> <span class="ik-webring-pipe-neighbour-line__note"></span></p>
 </nav>
 <!-- ik:end -->
+<footer class="ik-demo__foot">
+  <span>you are visitor <b>004,211</b></span>
+  <span>hand-typed in a text editor, no tracking, no cookies</span>
+  <span>&copy; 2026 Gerald's landlord</span>
+</footer>
 </main>
 <script src="script.js"></script>
 </body>

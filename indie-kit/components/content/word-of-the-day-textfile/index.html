@@ -1,0 +1,46 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Today's word from a text file - indie-kit</title>
+<link rel="stylesheet" href="style.css">
+</head>
+<body class="ik-demo">
+<main class="ik-demo__stage">
+<!-- ik:start -->
+<section class="ik-word-of-the-day-textfile" aria-label="Today's one word">
+  <div class="ik-word-of-the-day-textfile__bar">
+    <span class="ik-word-of-the-day-textfile__file">today.txt - Jotpad</span>
+    <span class="ik-word-of-the-day-textfile__dots" aria-hidden="true"><i></i><i></i><i></i></span>
+  </div>
+  <div class="ik-word-of-the-day-textfile__menu" aria-hidden="true"><span>File</span><span>Edit</span><span>Search</span><span>Help</span></div>
+  <pre class="ik-word-of-the-day-textfile__source" hidden>
+lantern | a light you carry so the dark has company
+pocket | the smallest room in any coat
+drizzle | rain that cannot be bothered
+marmalade | proof that bitter things can be fixed
+tuesday | a day pretending to be a plan
+kettle | the first singer of the morning
+moss | slow green that always wins
+static | the radio clearing its throat
+button | a tiny door for a shirt
+</pre>
+  <div class="ik-word-of-the-day-textfile__paper">
+    <p class="ik-word-of-the-day-textfile__line">// the one word for <span class="ik-word-of-the-day-textfile__date">today</span></p>
+    <h1 class="ik-word-of-the-day-textfile__word" aria-live="polite">lantern</h1>
+    <p class="ik-word-of-the-day-textfile__mean">a light you carry so the dark has company</p>
+    <p class="ik-word-of-the-day-textfile__line">// edited by hand, every morning, with tea<span class="ik-word-of-the-day-textfile__caret" aria-hidden="true">_</span></p>
+  </div>
+  <div class="ik-word-of-the-day-textfile__tools">
+    <button type="button" class="ik-word-of-the-day-textfile__btn" data-step="-1">&lt; yesterday</button>
+    <button type="button" class="ik-word-of-the-day-textfile__btn" data-step="0">today</button>
+    <button type="button" class="ik-word-of-the-day-textfile__btn" data-step="1">tomorrow &gt;</button>
+  </div>
+  <p class="ik-word-of-the-day-textfile__status">line 1 of 9 | utf-8 | words live in the hidden list above</p>
+</section>
+<!-- ik:end -->
+</main>
+<script src="script.js"></script>
+</body>
+</html>

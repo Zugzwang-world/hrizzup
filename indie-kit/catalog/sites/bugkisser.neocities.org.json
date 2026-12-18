@@ -1,0 +1,5 @@
+{"site":"bugkisser.neocities.org","url":"https://bugkisser.neocities.org","title":"hehe, we broke hell","fetched":["https://bugkisser.neocities.org/"],"summary":"Content-warning gate page with a game-over joke line and one GIF link into the site. Minimal and desktop-only.","aesthetics":["gate","bright","game-over"],"palette":[],"fonts":[],"layout":"Single column: title, joke line with GIF link, warning, build notice, two GIFs.","elements":[
+{"pattern":"splash-enter-page","category":"layouts","where":"https://bugkisser.neocities.org/","desc":"Gate page where the way in is a GIF under an 'oops, you died!' line.","standout":true},
+{"pattern":"notice-warning-boxes","category":"content","where":"https://bugkisser.neocities.org/","desc":"Bold content warning naming which pages to avoid, plus build notice (1920x1080, Chrome, autoplay).","standout":false},
+{"pattern":"badge-best-viewed","category":"decorations","where":"https://bugkisser.neocities.org/","desc":"Mobile-unfriendly and resolution notice.","standout":false}],
+"third_party":["catbox"],"notable":"Game-over phrasing for the enter link."}

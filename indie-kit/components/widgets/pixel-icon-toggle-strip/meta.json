@@ -4,8 +4,19 @@
   "category": "widgets",
   "pattern": "site-settings-panel",
   "summary": "Four tiny pixel-icon buttons for dark mode, plain font, reduced motion and sounds, plus a skip-to-content link, on a pastel diary page.",
-  "tags": ["settings", "dark-mode", "font", "reduced-motion", "sound", "skip-link"],
-  "aesthetics": ["pixel", "kawaii", "handmade"],
+  "tags": [
+    "settings",
+    "dark-mode",
+    "font",
+    "reduced-motion",
+    "sound",
+    "skip-link"
+  ],
+  "aesthetics": [
+    "pixel",
+    "kawaii",
+    "handmade"
+  ],
   "provenance": "observed",
   "sources": [
     {
@@ -18,14 +29,20 @@
     "--ik-page": "page background",
     "--ik-surface": "strip and note background",
     "--ik-text": "text colour",
-    "--ik-accent": "pressed buttons and headings",
+    "--ik-accent": "title and focus colour",
     "--ik-border": "outlines and shadows",
     "--ik-icon": "icon colour",
+    "--ik-on-bg": "pressed button background",
+    "--ik-on-text": "pressed button text and icon",
     "--ik-heading-font": "heading font",
     "--ik-body-font": "body font",
     "--ik-bob-time": "pet bounce speed"
   },
-  "slots": ["site title and tagline", "post content", "toggle labels"],
+  "slots": [
+    "site title and tagline",
+    "post content",
+    "toggle labels"
+  ],
   "js": true,
   "motion": "css",
   "a11y": "Toggles are real buttons with aria-pressed; a skip link appears on focus and moves focus to the content; the calm toggle and the OS reduced-motion setting stop the bounce; sound is off until chosen.",

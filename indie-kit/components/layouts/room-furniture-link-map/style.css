@@ -1,0 +1,72 @@
+.ik-demo { margin: 0; }
+.ik-demo__stage { min-height: 100vh; box-sizing: border-box; display: grid; place-items: stretch; background: #3a2a3f; }
+
+.ik-room-furniture-link-map {
+  --ik-font: "Trebuchet MS", sans-serif;
+  --ik-wall: #e9b9c4;
+  --ik-wall-stripe: #dfa6b4;
+  --ik-floor: #b07a4c;
+  --ik-floor-line: #8f5f37;
+  --ik-wood: #7a4a2a;
+  --ik-ink: #2c1a22;
+  --ik-paper: #fff4dc;
+  --ik-accent: #2f6f6a;
+  --ik-hover-lift: 160ms;
+  font-family: var(--ik-font); color: var(--ik-ink);
+  display: flex; flex-direction: column; min-height: 100vh; background: var(--ik-wall);
+}
+.ik-room-furniture-link-map__header { padding: 12px 18px 8px; background: var(--ik-wood); color: var(--ik-paper); border-bottom: 4px solid var(--ik-ink); }
+.ik-room-furniture-link-map__title { margin: 0; font-size: clamp(20px, 4vw, 32px); }
+.ik-room-furniture-link-map__hint { margin: 2px 0 0; font-size: clamp(12px, 2vw, 15px); }
+.ik-room-furniture-link-map__room { position: relative; flex: 1; min-height: 440px; overflow: hidden; container-type: inline-size; }
+.ik-room-furniture-link-map__wall { position: absolute; inset: 0 0 38% 0; background: repeating-linear-gradient(90deg, var(--ik-wall) 0 28px, var(--ik-wall-stripe) 28px 56px); border-bottom: 10px solid var(--ik-wood); }
+.ik-room-furniture-link-map__floor { position: absolute; inset: 62% 0 0 0; background: repeating-linear-gradient(90deg, transparent 0 78px, var(--ik-floor-line) 78px 80px), var(--ik-floor); }
+.ik-room-furniture-link-map__rug { position: absolute; left: 30%; right: 30%; bottom: 6%; height: 14%; border-radius: 50%; background: repeating-radial-gradient(ellipse, #8e3b52 0 8px, #f1d3a0 8px 14px); border: 3px solid var(--ik-ink); opacity: .9; }
+.ik-room-furniture-link-map__item { position: absolute; display: block; text-decoration: none; color: inherit; transition: transform var(--ik-hover-lift) ease; }
+.ik-room-furniture-link-map__art { position: absolute; inset: 0; display: block; border: 3px solid var(--ik-ink); box-sizing: border-box; }
+.ik-room-furniture-link-map__tag {
+  position: absolute; left: 50%; bottom: calc(100% + 6px); transform: translateX(-50%); white-space: nowrap; background: var(--ik-paper); border: 2px solid var(--ik-ink);
+  padding: 2px 8px; font-size: 13px; opacity: 0; pointer-events: none; transition: opacity var(--ik-hover-lift);
+}
+.ik-room-furniture-link-map__item:hover, .ik-room-furniture-link-map__item:focus-visible { transform: translateY(-5px); z-index: 3; }
+.ik-room-furniture-link-map__item:hover .ik-room-furniture-link-map__tag, .ik-room-furniture-link-map__item:focus-visible .ik-room-furniture-link-map__tag { opacity: 1; }
+.ik-room-furniture-link-map__item:focus-visible { outline: 3px solid var(--ik-accent); outline-offset: 4px; }
+/* window */
+.ik-room-furniture-link-map__item--window { left: 6%; top: 8%; width: 24%; height: 34%; }
+.ik-room-furniture-link-map__item--window .ik-room-furniture-link-map__art { background: linear-gradient(#9fd3ee 60%, #6aa65a 60%); border-width: 6px; border-color: var(--ik-wood); }
+.ik-room-furniture-link-map__item--window i:first-child { position: absolute; left: 50%; top: 0; bottom: 0; width: 6px; background: var(--ik-wood); }
+.ik-room-furniture-link-map__item--window i:last-child { position: absolute; left: 62%; top: 14%; width: 22%; height: 16%; border-radius: 50%; background: #fff; box-shadow: -14px 6px 0 -2px #fff; }
+/* mirror */
+.ik-room-furniture-link-map__item--mirror { left: 38%; top: 6%; width: 14%; height: 36%; }
+.ik-room-furniture-link-map__item--mirror .ik-room-furniture-link-map__art { border-radius: 50% / 40%; border-width: 6px; border-color: #c8963e; background: linear-gradient(120deg, #d7eef2 0 40%, #fff 42% 48%, #bfe0e8 50%); }
+/* wardrobe */
+.ik-room-furniture-link-map__item--wardrobe { right: 6%; top: 6%; width: 20%; height: 52%; }
+.ik-room-furniture-link-map__item--wardrobe .ik-room-furniture-link-map__art { background: linear-gradient(90deg, #8a5532 49%, var(--ik-ink) 49% 51%, #8a5532 51%); box-shadow: inset 0 0 0 5px #a06a42; }
+.ik-room-furniture-link-map__item--wardrobe i { position: absolute; left: 40%; top: 46%; width: 6%; height: 8%; background: #f2d37c; box-shadow: 14px 0 0 #f2d37c; }
+/* desk */
+.ik-room-furniture-link-map__item--desk { left: 4%; top: 50%; width: 28%; height: 26%; }
+.ik-room-furniture-link-map__item--desk .ik-room-furniture-link-map__art { background: linear-gradient(#a56a3b 0 22%, transparent 22%), linear-gradient(90deg, #7a4a2a 0 8%, transparent 8% 92%, #7a4a2a 92%); border: 0; border-top: 3px solid var(--ik-ink); }
+.ik-room-furniture-link-map__item--desk i { position: absolute; left: 22%; top: -34%; width: 30%; height: 38%; background: #2d4a58; border: 3px solid var(--ik-ink); box-shadow: 0 0 0 3px #c9c2b4 inset; }
+/* fridge */
+.ik-room-furniture-link-map__item--fridge { left: 36%; top: 46%; width: 10%; height: 30%; }
+.ik-room-furniture-link-map__item--fridge .ik-room-furniture-link-map__art { background: linear-gradient(#e8f1f1 0 38%, var(--ik-ink) 38% 40%, #e8f1f1 40%); }
+.ik-room-furniture-link-map__item--fridge i { position: absolute; right: 12%; top: 12%; width: 8%; height: 18%; background: #7b8a8a; }
+/* sofa */
+.ik-room-furniture-link-map__item--sofa { right: 4%; top: 58%; width: 34%; height: 24%; }
+.ik-room-furniture-link-map__item--sofa .ik-room-furniture-link-map__art { background: #3f7f78; border-radius: 14px 14px 6px 6px; }
+.ik-room-furniture-link-map__item--sofa i { position: absolute; left: 12%; right: 12%; top: 34%; bottom: 14%; background: #4f9b93; border: 3px solid var(--ik-ink); border-radius: 8px; }
+.ik-room-furniture-link-map__footer { padding: 8px 18px; background: var(--ik-wood); color: var(--ik-paper); font-size: 13px; border-top: 4px solid var(--ik-ink); }
+.ik-room-furniture-link-map__footer a { color: #ffe29a; }
+@container (max-width: 600px) {
+  .ik-room-furniture-link-map__tag { font-size: 11px; padding: 1px 5px; white-space: normal; width: max-content; max-width: 28cqw; text-align: center; }
+  .ik-room-furniture-link-map__item--mirror .ik-room-furniture-link-map__tag { left: 20%; }
+  .ik-room-furniture-link-map__item--wardrobe .ik-room-furniture-link-map__tag { left: 30%; }
+}
+@media (max-width: 480px) {
+  .ik-room-furniture-link-map__room { min-height: 500px; }
+  .ik-room-furniture-link-map__item--sofa { top: 53%; height: 22%; }
+  .ik-room-furniture-link-map__rug { bottom: 4%; height: 12%; }
+}
+@media (prefers-reduced-motion: reduce) {
+  .ik-room-furniture-link-map__item, .ik-room-furniture-link-map__tag { transition: none; }
+}

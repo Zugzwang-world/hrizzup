@@ -107,7 +107,8 @@
 .ik-icon-row-launcher__clock { margin-left: auto; font-size: 13px; padding: 3px 10px; border: 2px solid; border-color: var(--ik-lo) var(--ik-hi) var(--ik-hi) var(--ik-lo); }
 @keyframes ik-icon-row-launcher-open { from { transform: scale(0.9); opacity: 0; } to { transform: scale(1); opacity: 1; } }
 @media (max-width: 520px) {
-  .ik-icon-row-launcher__icon { width: 30%; }
+  .ik-icon-row-launcher__icons > li { flex: 0 0 30%; min-width: 0; }
+  .ik-icon-row-launcher__icon { width: 100%; }
   .ik-icon-row-launcher__icons { justify-content: flex-start; }
 }
 @media (prefers-reduced-motion: reduce) {

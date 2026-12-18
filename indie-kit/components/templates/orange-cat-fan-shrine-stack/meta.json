@@ -1,0 +1,29 @@
+{
+  "id": "templates/orange-cat-fan-shrine-stack",
+  "name": "Orange cat fan shrine stack",
+  "category": "templates",
+  "pattern": "home-page-template",
+  "summary": "A cosy orange fan-site column: shrines, working dress-up toy, clap button, chat box, FAQ, button wall, rings and cliques.",
+  "tags": ["template", "homepage", "fansite", "shrine", "faq", "chatbox", "button-wall"],
+  "aesthetics": ["web1", "handmade", "maximalist"],
+  "provenance": "observed",
+  "sources": [
+    { "site": "funnyorangecat.neocities.org", "url": "https://funnyorangecat.neocities.org", "note": "Borrows the single-joke title, short main nav, shrines list and the full stack of classic fan-site widgets below it." }
+  ],
+  "tokens": {
+    "--ik-bg": "page colour",
+    "--ik-panel": "panel background",
+    "--ik-text": "body text",
+    "--ik-link": "link colour",
+    "--ik-accent": "main orange",
+    "--ik-accent-deep": "darker orange",
+    "--ik-border": "frames",
+    "--ik-stripe": "stripe colour",
+    "--ik-heading-font": "heading font stack",
+    "--ik-body-font": "body font stack"
+  },
+  "slots": ["title and subtitle", "nav links", "shrine entries", "mood list", "FAQ", "credits", "button labels", "update entries", "ring names", "clique names"],
+  "js": true,
+  "motion": "css",
+  "a11y": "Native details for the FAQ, aria-pressed toggles, live regions for mood, claps and chat; visible focus; the only movement is a small head twitch that reduced motion stops."
+}

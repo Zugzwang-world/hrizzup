@@ -1,0 +1,24 @@
+{
+  "id": "social/parrot-protection-badge",
+  "name": "Parrot protection badge",
+  "category": "social",
+  "pattern": "parrot-protection-badge",
+  "summary": "A 'protected by a parrot' badge with a swaying painted parrot, a rotating silly fact and an adopt link.",
+  "tags": ["badge", "parrot", "widget", "fact", "joke", "sidebar"],
+  "aesthetics": ["handmade", "maximalist", "nature"],
+  "provenance": "observed",
+  "sources": [{"site": "isntreal.neocities.org", "url": "https://isntreal.neocities.org/", "note": "A 'Protected by a PARROT' widget that shows a fact and a link."}],
+  "tokens": {
+    "--ik-font": "font",
+    "--ik-card": "card colour",
+    "--ik-ink": "text colour",
+    "--ik-green": "button colour",
+    "--ik-red": "banner colour",
+    "--ik-gold": "seal stripe colour",
+    "--ik-border": "border colour"
+  },
+  "slots": ["banner text", "facts (in script)", "link text and target"],
+  "js": true,
+  "motion": "css",
+  "a11y": "The parrot SVG has a label, the fact is a polite live region, the button is native; reduced motion stops the sway."
+}

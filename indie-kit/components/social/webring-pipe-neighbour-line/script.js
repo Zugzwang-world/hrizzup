@@ -6,6 +6,8 @@
     const members = (root.dataset.ikMembers || '').split('|').filter(Boolean);
     const list = root.querySelector('.ik-webring-pipe-neighbour-line__list');
     const here = root.querySelector('.ik-webring-pipe-neighbour-line__here');
+    const noteEl = root.querySelector('.ik-webring-pipe-neighbour-line__note');
+    const notes = (root.dataset.ikNotes || '').split('|');
     const show = Math.min(parseInt(root.dataset.ikShow, 10) || 7, members.length);
     const total = members.length;
     if (!total) return;
@@ -25,11 +27,13 @@
         a.href = '#';
         a.textContent = members[idx];
         a.dataset.ikIndex = String(idx);
+        if (notes[idx]) a.title = notes[idx];
         if (i === 0) a.setAttribute('aria-current', 'true');
         li.appendChild(a);
         list.appendChild(li);
       }
       here.textContent = members[centre];
+      if (noteEl) noteEl.textContent = notes[centre] ? '(' + notes[centre] + ')' : '';
       try { localStorage.setItem(KEY, String(centre)); } catch (err) { /* private mode */ }
     }
 

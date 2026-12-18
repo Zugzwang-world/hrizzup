@@ -1,0 +1,28 @@
+{
+  "id": "templates/soft-clubhouse-described-links-button-grid",
+  "name": "Soft clubhouse (described links and button grid)",
+  "category": "templates",
+  "pattern": "home-page-template",
+  "summary": "Friendly single-column hub: logo, welcome, ten described links, a link-me box, a sixty-button wall, guestbook link and dotted-divider footer.",
+  "tags": ["template", "home", "directory", "buttons", "link-me", "guestbook", "friendly"],
+  "aesthetics": ["handmade", "web1", "kawaii"],
+  "provenance": "observed",
+  "sources": [
+    { "site": "chicagosoftcore.net", "url": "https://chicagosoftcore.net", "note": "Borrows the friendly stacked hub: logo, welcome, nav entries each with a short description, a link-me prompt, a big cool-sites button grid and a soft sign-off with dotted dividers." }
+  ],
+  "tokens": {
+    "--ik-bg": "page surface",
+    "--ik-surface": "box background",
+    "--ik-text": "text colour",
+    "--ik-accent": "links and headings",
+    "--ik-border": "box borders",
+    "--ik-heading-font": "heading font",
+    "--ik-body-font": "body font",
+    "--ik-dot": "divider dots"
+  },
+  "slots": ["logo", "welcome", "described nav", "link me", "button wall", "guestbook link", "footer"],
+  "js": true,
+  "motion": "css",
+  "a11y": "Real links, a labelled read-only textarea with a copy button, current page marked; logo wobble and button hover tilt stop under reduced motion.",
+  "seen_on": []
+}

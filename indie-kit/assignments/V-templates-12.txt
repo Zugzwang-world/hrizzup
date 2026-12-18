@@ -1,0 +1,6 @@
+templates/pink-frog-window-heading-garden
+templates/plain-html-thumb-rows-robot-mascot
+templates/railway-portal-button-nav-column
+templates/streamer-status-chat-wip-blocks
+templates/sun-moon-button-wall-sprawl
+templates/symbol-menu-plain-learning-hub

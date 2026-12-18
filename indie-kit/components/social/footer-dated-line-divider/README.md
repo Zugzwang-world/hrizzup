@@ -11,6 +11,7 @@ Inspired by the dated footer line with a tiny icon and an animated divider image
 - `.ik-footer-dated-line-divider` - the `footer` root (class `is-paused` when stilled); `data-ik-date` holds the update date
 - `__rule` - the animated divider
 - `__line` - the text line with `__icon` (inline SVG), `__date` (a `time` element) and `__ago`
+- `__sub` - a small sign-off line with the `__top` back-to-top link
 - `__pause` - the pause button
 
 ## Customise
@@ -22,7 +23,7 @@ Inspired by the dated footer line with a tiny icon and an animated divider image
 | `--ik-icon` | the heart |
 | `--ik-scroll-time` | how long one crawl takes |
 
-Slots: the visible date text, `data-ik-date` (ISO date), the "last updated" wording and the icon.
+Slots: the visible date text, `data-ik-date` (ISO date), the "last updated" wording, the icon, and the sign-off line with its back-to-top link.
 
 ## Behaviour
 The script computes the age from `data-ik-date` ("today", "yesterday", "N days ago", then months) and wires the pause button, which toggles `is-paused` and `aria-pressed`. Nothing is stored. With reduced motion the divider and heart are still, and the page starts in the paused state.

@@ -1,0 +1,9 @@
+{"site":"isntreal.neocities.org","url":"https://isntreal.neocities.org","title":"isntreal","fetched":["https://isntreal.neocities.org/"],"summary":"Anime-fan personal page with stamps, blinkies, quizzes, poll, changelog and webrings. Layout colours revised over time.","aesthetics":["anime","stamps","personal"],"palette":[],"fonts":[],"layout":"Single column: intro, buttons, currently lists, stamp collection, log, webrings.","elements":[
+{"pattern":"currently-widget","category":"social","where":"https://isntreal.neocities.org/","desc":"Currently watching and currently working on lists.","standout":false},
+{"pattern":"stamps-99x56-set","category":"decorations","where":"https://isntreal.neocities.org/","desc":"Collection of anime character stamps.","standout":false},
+{"pattern":"quiz-personality","category":"widgets","where":"https://isntreal.neocities.org/","desc":"Which-character-are-you quizzes.","standout":false},
+{"pattern":"poll-vote-widget","category":"social","where":"https://isntreal.neocities.org/","desc":"Embedded poll.","standout":false},
+{"pattern":"new:parrot-protection-badge","category":"social","where":"https://isntreal.neocities.org/","desc":"'Protected by a PARROT' widget with a fact and link.","standout":true},
+{"pattern":"changelog-update-log","category":"content","where":"https://isntreal.neocities.org/","desc":"Dated log mentioning layout changes.","standout":false},
+{"pattern":"cliques-fanlistings","category":"social","where":"https://isntreal.neocities.org/","desc":"Fanlisting and webring badges.","standout":false}],
+"third_party":["pollcode","theOtaku"],"notable":"Parrot protection widget."}

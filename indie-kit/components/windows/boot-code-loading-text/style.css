@@ -40,7 +40,14 @@
   content: ""; display: inline-block; width: 0.55em; height: 0.12em; margin-left: 0.15em; background: var(--ik-accent); vertical-align: baseline;
   animation: ik-boot-code-loading-text-cursor var(--ik-cursor-speed) steps(1) infinite;
 }
-.ik-boot-code-loading-text__log { margin: 0; flex: 1 1 auto; min-height: 9em; white-space: pre-wrap; word-break: break-word; font: inherit; color: var(--ik-text); }
+.ik-boot-code-loading-text__body { flex: 1 1 auto; display: flex; flex-wrap: wrap; align-items: flex-start; gap: clamp(12px, 3vw, 32px); }
+.ik-boot-code-loading-text__panel { flex: 0 1 19em; min-width: 0; padding: 10px 14px; border: 2px double var(--ik-dim); color: var(--ik-dim); font-size: 0.8em; }
+.ik-boot-code-loading-text__logo { margin: 0 0 8px; font: inherit; font-size: 1.15em; line-height: 1.15; color: var(--ik-accent); text-shadow: 0 0 8px rgba(255,176,0,0.35); }
+.ik-boot-code-loading-text__spec { margin: 0; display: grid; gap: 4px; }
+.ik-boot-code-loading-text__spec div { display: grid; grid-template-columns: 6ch 1fr; gap: 0 8px; }
+.ik-boot-code-loading-text__spec dt { color: var(--ik-ok); }
+.ik-boot-code-loading-text__spec dd { margin: 0; color: var(--ik-text); }
+.ik-boot-code-loading-text__log { margin: 0; flex: 1 1 22em; min-width: 0; min-height: 9em; white-space: pre-wrap; word-break: break-word; font: inherit; color: var(--ik-text); }
 .ik-boot-code-loading-text__log .ik-boot-code-loading-text__ok { color: var(--ik-ok); }
 .ik-boot-code-loading-text__log .ik-boot-code-loading-text__tag { color: var(--ik-accent); }
 .ik-boot-code-loading-text__meter {

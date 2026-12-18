@@ -1,0 +1,5 @@
+{"site":"vulpecula.neocities.org","url":"https://vulpecula.neocities.org","title":"vulpecula","fetched":["https://vulpecula.neocities.org/"],"summary":"Entry gate with a content warning and yes/no choice; footer credits pixel assets and a live Spotify widget.","aesthetics":["gate","pixel","oddities"],"palette":[],"fonts":[],"layout":"Gate page with two buttons and footer.","elements":[
+{"pattern":"dialog-confirm-yes-no","category":"windows","where":"https://vulpecula.neocities.org/","desc":"Gate asking to proceed with bracketed '[ > yes ]' and '[ > no ]' buttons after a warning about bones and taxidermy imagery.","standout":true},
+{"pattern":"notice-warning-boxes","category":"content","where":"https://vulpecula.neocities.org/","desc":"Desktop 1920x1080 recommendation plus content notice.","standout":false},
+{"pattern":"now-playing-card","category":"audio","where":"https://vulpecula.neocities.org/","desc":"Live Spotify widget in footer.","standout":false}],
+"third_party":["Spotify (6klabs widget)","Neocities"],"notable":"Consent gate with yes/no."}

@@ -3,11 +3,28 @@
   "name": "Guestbook ferry link",
   "category": "social",
   "pattern": "guestbook-classic",
-  "summary": "A guestbook that is a single text link out to a hosted service, on a harbour sign with a ferry-ticket leaving warning.",
-  "tags": ["guestbook", "link", "outbound", "hosted", "notice", "sign"],
-  "aesthetics": ["handmade", "nature", "web1"],
+  "summary": "A guestbook that is one text link out to a hosted service: a harbour sign, an island to sail to, and a ferry-ticket leaving warning.",
+  "tags": [
+    "guestbook",
+    "link",
+    "outbound",
+    "hosted",
+    "notice",
+    "sign"
+  ],
+  "aesthetics": [
+    "handmade",
+    "nature",
+    "web1"
+  ],
   "provenance": "observed",
-  "sources": [{"site": "seafare.neocities.org", "url": "https://seafare.neocities.org/", "note": "The guestbook is offered only as a single text link out to a hosted guestbook service."}],
+  "sources": [
+    {
+      "site": "seafare.neocities.org",
+      "url": "https://seafare.neocities.org/",
+      "note": "The guestbook is offered only as a single text link out to a hosted guestbook service."
+    }
+  ],
   "tokens": {
     "--ik-font": "all text",
     "--ik-sky": "sky colour",
@@ -20,11 +37,18 @@
     "--ik-ticket": "ticket paper",
     "--ik-ticket-ink": "ticket text",
     "--ik-stamp": "stamp colour",
-    "--ik-bob": "boat bobbing speed"
+    "--ik-bob": "boat bobbing speed",
+    "--ik-sand": "island beach",
+    "--ik-leaf": "island hill and palm leaves"
   },
-  "slots": ["heading", "sentence and link", "visitor tally", "ticket warning text"],
+  "slots": [
+    "heading",
+    "sentence and link",
+    "visitor tally",
+    "ticket warning text"
+  ],
   "js": true,
   "motion": "css",
-  "a11y": "The link has aria-expanded and aria-controls; focus moves into the ticket and back; Escape closes; reduced motion stills the boat, waves and stamp.",
+  "a11y": "The link has aria-expanded and aria-controls; focus moves into the ticket and back; Escape closes; reduced motion stills the waves and stamp, and the ferry jumps instead of sailing.",
   "seen_on": []
 }

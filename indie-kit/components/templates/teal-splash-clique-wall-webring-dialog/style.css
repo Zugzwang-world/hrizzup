@@ -1,0 +1,91 @@
+/* Demo backdrop: a teal desktop with faint dots. */
+.ik-demo { margin: 0; }
+.ik-demo__stage { min-height: 100vh; box-sizing: border-box; padding: 0; background-color: #1d5f63; background-image: radial-gradient(#2f7f82 1.5px, transparent 2px); background-size: 14px 14px; }
+
+.ik-teal-splash-clique-wall-webring-dialog {
+  --ik-page-bg: #153f48;
+  --ik-surface: #e9e4f7;
+  --ik-text: #1f1b33;
+  --ik-accent: #e0508a;
+  --ik-accent-2: #2aa89b;
+  --ik-border: #3b2f6b;
+  --ik-heading-font: Impact, "Arial Narrow Bold", sans-serif;
+  --ik-body-font: "Trebuchet MS", Tahoma, sans-serif;
+  --ik-mono: "Courier New", Courier, monospace;
+  --ik-chrome: #c9c9d6;
+  --ik-title-from: #2b2a8f;
+  --ik-title-to: #5a8fe0;
+  box-sizing: border-box; width: 100%; min-height: 100vh; padding: 14px clamp(10px, 4vw, 48px) 20px;
+  background: var(--ik-page-bg); color: #f3f0ff; font-family: var(--ik-body-font); font-size: 15px; line-height: 1.45;
+  display: flex; flex-direction: column; align-items: center; gap: 14px;
+  background-image: linear-gradient(180deg, rgba(255,255,255,.04) 0 50%, transparent 50% 100%); background-size: 100% 4px;
+}
+.ik-teal-splash-clique-wall-webring-dialog *, .ik-teal-splash-clique-wall-webring-dialog *::before, .ik-teal-splash-clique-wall-webring-dialog *::after { box-sizing: border-box; }
+.ik-teal-splash-clique-wall-webring-dialog > * { width: min(100%, 760px); }
+.ik-teal-splash-clique-wall-webring-dialog a { color: #ffd86b; }
+.ik-teal-splash-clique-wall-webring-dialog__header { text-align: center; border: 3px double var(--ik-accent-2); background: #0e2e36; padding: 8px 10px 10px; position: relative; overflow: hidden; }
+.ik-teal-splash-clique-wall-webring-dialog__marquee { overflow: hidden; white-space: nowrap; font-family: var(--ik-mono); font-size: 13px; color: #9be8d8; border-bottom: 1px dotted var(--ik-accent-2); padding-bottom: 4px; }
+.ik-teal-splash-clique-wall-webring-dialog__marquee span { display: inline-block; padding-left: 100%; animation: ik-teal-splash-clique-wall-webring-dialog-scroll 22s linear infinite; }
+.ik-teal-splash-clique-wall-webring-dialog__title { margin: 6px 0 0; font-family: var(--ik-heading-font); font-weight: 400; letter-spacing: .08em; font-size: clamp(34px, 9vw, 64px); color: #fff; text-shadow: 3px 3px 0 var(--ik-accent), 6px 6px 0 var(--ik-border); }
+.ik-teal-splash-clique-wall-webring-dialog__tagline { margin: 4px 0 0; font-style: italic; color: #cfe9ff; }
+.ik-teal-splash-clique-wall-webring-dialog__mascot { margin-top: 6px; font-size: 30px; color: #ffd86b; }
+.ik-teal-splash-clique-wall-webring-dialog__moth { display: inline-block; animation: ik-teal-splash-clique-wall-webring-dialog-flutter 2.4s ease-in-out infinite; }
+.ik-teal-splash-clique-wall-webring-dialog__notices { display: grid; gap: 8px; }
+.ik-teal-splash-clique-wall-webring-dialog__notice { border: 2px solid; padding: 7px 10px; font-size: 14px; background: var(--ik-surface); color: var(--ik-text); box-shadow: 3px 3px 0 #000a; }
+.ik-teal-splash-clique-wall-webring-dialog__notice b { display: inline-block; margin-right: 6px; padding: 0 6px; color: #fff; font-family: var(--ik-mono); letter-spacing: .06em; }
+.ik-teal-splash-clique-wall-webring-dialog__notice--info { border-color: #2b6bb8; } .ik-teal-splash-clique-wall-webring-dialog__notice--info b { background: #2b6bb8; }
+.ik-teal-splash-clique-wall-webring-dialog__notice--stop { border-color: #a8231f; background: #fbe3e1; } .ik-teal-splash-clique-wall-webring-dialog__notice--stop b { background: #a8231f; }
+.ik-teal-splash-clique-wall-webring-dialog__notice--warn { border-color: #8a5b00; background: #fff1c9; } .ik-teal-splash-clique-wall-webring-dialog__notice--warn b { background: #8a5b00; }
+.ik-teal-splash-clique-wall-webring-dialog__enter { text-align: center; padding: 6px 0; }
+.ik-teal-splash-clique-wall-webring-dialog .ik-teal-splash-clique-wall-webring-dialog__btn { display: inline-block; margin: 4px 8px; padding: 12px 34px; font-family: var(--ik-heading-font); font-size: 28px; letter-spacing: .1em; text-decoration: none; color: #fff; background: var(--ik-accent); border: 3px outset #ffb3d0; box-shadow: 4px 4px 0 #000a; }
+.ik-teal-splash-clique-wall-webring-dialog .ik-teal-splash-clique-wall-webring-dialog__btn--mobile { background: var(--ik-accent-2); border-color: #a4efe3; font-size: 20px; padding: 16px 22px; color: #06302c; }
+.ik-teal-splash-clique-wall-webring-dialog__btn:hover { transform: translate(-1px,-1px); filter: brightness(1.1); }
+.ik-teal-splash-clique-wall-webring-dialog__btn:active { border-style: inset; transform: translate(2px,2px); box-shadow: none; }
+.ik-teal-splash-clique-wall-webring-dialog__btn:focus-visible, .ik-teal-splash-clique-wall-webring-dialog__dialogbtns button:focus-visible, .ik-teal-splash-clique-wall-webring-dialog__badge a:focus-visible, .ik-teal-splash-clique-wall-webring-dialog__ringbar a:focus-visible { outline: 3px dashed #ffd86b; outline-offset: 2px; }
+.ik-teal-splash-clique-wall-webring-dialog__entercap { margin: 6px 0 0; font-family: var(--ik-mono); font-size: 13px; color: #cfe9ff; }
+.ik-teal-splash-clique-wall-webring-dialog__home { background: var(--ik-surface); color: var(--ik-text); border: 3px ridge var(--ik-border); padding: 10px 14px; }
+.ik-teal-splash-clique-wall-webring-dialog__home[hidden] { display: none; }
+.ik-teal-splash-clique-wall-webring-dialog__home a { color: #4a2fb0; }
+.ik-teal-splash-clique-wall-webring-dialog__h2 { margin: 0 0 6px; font-family: var(--ik-heading-font); font-weight: 400; font-size: 22px; letter-spacing: .06em; color: #ffd86b; }
+.ik-teal-splash-clique-wall-webring-dialog__home .ik-teal-splash-clique-wall-webring-dialog__h2 { color: var(--ik-border); }
+.ik-teal-splash-clique-wall-webring-dialog__homelinks { display: flex; flex-wrap: wrap; gap: 8px; list-style: none; margin: 8px 0 0; padding: 0; }
+.ik-teal-splash-clique-wall-webring-dialog__homelinks a { display: block; padding: 3px 12px; border: 2px outset #fff; background: #d6cff2; text-decoration: none; font-weight: bold; }
+.ik-teal-splash-clique-wall-webring-dialog__cliques { border: 2px dashed var(--ik-accent-2); padding: 10px; background: #0e2e36; }
+.ik-teal-splash-clique-wall-webring-dialog__caption { margin: 0 0 8px; min-height: 22px; font-family: var(--ik-mono); font-size: 14px; color: #ffe9a0; }
+.ik-teal-splash-clique-wall-webring-dialog__badges { list-style: none; margin: 0; padding: 0; display: grid; grid-template-columns: repeat(auto-fill, minmax(70px, 1fr)); gap: 6px; }
+.ik-teal-splash-clique-wall-webring-dialog__badge a { display: flex; align-items: center; justify-content: center; gap: 3px; height: 24px; border: 2px outset #fff8; color: #1a1330; text-decoration: none; font: bold 11px/1 var(--ik-mono); text-transform: lowercase; background: #ff8fb8; }
+.ik-teal-splash-clique-wall-webring-dialog__badge:nth-child(8n+2) a { background: #7fd6c8; } .ik-teal-splash-clique-wall-webring-dialog__badge:nth-child(8n+3) a { background: #ffd86b; }
+.ik-teal-splash-clique-wall-webring-dialog__badge:nth-child(8n+4) a { background: #b79cff; } .ik-teal-splash-clique-wall-webring-dialog__badge:nth-child(8n+5) a { background: #8ec5ff; }
+.ik-teal-splash-clique-wall-webring-dialog__badge:nth-child(8n+6) a { background: #ff9f7a; } .ik-teal-splash-clique-wall-webring-dialog__badge:nth-child(8n+7) a { background: #a6e08a; }
+.ik-teal-splash-clique-wall-webring-dialog__badge:nth-child(8n+8) a { background: #f58ad8; }
+.ik-teal-splash-clique-wall-webring-dialog__badge a:hover, .ik-teal-splash-clique-wall-webring-dialog__badge a:focus-visible { transform: translateY(-2px) rotate(-3deg); border-style: inset; }
+.ik-teal-splash-clique-wall-webring-dialog__badge a { transition: transform .12s; }
+.ik-teal-splash-clique-wall-webring-dialog__webring { display: grid; gap: 8px; justify-items: center; }
+.ik-teal-splash-clique-wall-webring-dialog__dialog { width: min(100%, 420px); background: var(--ik-chrome); border: 2px solid; border-color: #fff #404040 #404040 #fff; box-shadow: 1px 1px 0 #000, 5px 5px 0 #000a; color: #111; font-family: "MS Sans Serif", Tahoma, Geneva, sans-serif; padding: 3px; }
+.ik-teal-splash-clique-wall-webring-dialog__titlebar { display: flex; align-items: center; gap: 6px; padding: 3px 4px; background: linear-gradient(90deg, var(--ik-title-from), var(--ik-title-to)); color: #fff; font-weight: bold; font-size: 13px; }
+.ik-teal-splash-clique-wall-webring-dialog__tbtext { flex: 1; overflow: hidden; text-overflow: ellipsis; white-space: nowrap; }
+.ik-teal-splash-clique-wall-webring-dialog__tbbtns { display: flex; gap: 2px; }
+.ik-teal-splash-clique-wall-webring-dialog__tbbtns i { width: 16px; height: 14px; display: grid; place-items: center; background: var(--ik-chrome); color: #000; font: bold 10px/1 monospace; border: 1px solid; border-color: #fff #404040 #404040 #fff; }
+.ik-teal-splash-clique-wall-webring-dialog__dialogbody { display: grid; grid-template-columns: 48px 1fr; gap: 6px 12px; padding: 14px 12px 10px; font-size: 13px; align-items: center; }
+.ik-teal-splash-clique-wall-webring-dialog__ringicon { margin: 0; font-size: 38px; color: #c28a00; text-align: center; grid-row: span 2; }
+.ik-teal-splash-clique-wall-webring-dialog__ringtext, .ik-teal-splash-clique-wall-webring-dialog__ringnext { margin: 0; }
+.ik-teal-splash-clique-wall-webring-dialog__ringnext a { color: #0000c0; }
+.ik-teal-splash-clique-wall-webring-dialog__dialogbtns { grid-column: 1 / -1; display: flex; justify-content: center; gap: 8px; flex-wrap: wrap; margin-top: 6px; }
+.ik-teal-splash-clique-wall-webring-dialog__dialogbtns button { min-width: 84px; padding: 4px 8px; font: 13px "MS Sans Serif", Tahoma, sans-serif; color: #111; background: var(--ik-chrome); border: 2px solid; border-color: #fff #404040 #404040 #fff; cursor: pointer; }
+.ik-teal-splash-clique-wall-webring-dialog__dialogbtns button:active { border-color: #404040 #fff #fff #404040; padding: 5px 7px 3px 9px; }
+.ik-teal-splash-clique-wall-webring-dialog__ringbar { display: flex; align-items: center; gap: 10px; padding: 4px 12px; border: 2px solid var(--ik-accent-2); background: #0e2e36; font-family: var(--ik-mono); font-size: 13px; }
+.ik-teal-splash-clique-wall-webring-dialog__ringbar a { text-decoration: none; padding: 2px 6px; }
+.ik-teal-splash-clique-wall-webring-dialog__footer { text-align: center; font-size: 12px; color: #b9d4dc; border-top: 1px dotted #5b8c97; padding-top: 10px; }
+@keyframes ik-teal-splash-clique-wall-webring-dialog-scroll { to { transform: translateX(-100%); } }
+@keyframes ik-teal-splash-clique-wall-webring-dialog-flutter { 0%,100% { transform: translateY(0) rotate(-4deg); } 50% { transform: translateY(-5px) rotate(4deg); } }
+@media (max-width: 480px) {
+  .ik-teal-splash-clique-wall-webring-dialog__btn { padding: 10px 22px; font-size: 22px; }
+  .ik-teal-splash-clique-wall-webring-dialog__dialogbody { grid-template-columns: 1fr; }
+  .ik-teal-splash-clique-wall-webring-dialog__ringicon { grid-row: auto; }
+}
+@media (prefers-reduced-motion: reduce) {
+  .ik-teal-splash-clique-wall-webring-dialog__marquee span { animation: none; padding-left: 0; white-space: normal; }
+  .ik-teal-splash-clique-wall-webring-dialog__moth { animation: none; }
+  .ik-teal-splash-clique-wall-webring-dialog__badge a, .ik-teal-splash-clique-wall-webring-dialog__btn { transition: none; transform: none; }
+}
+.ik-teal-splash-clique-wall-webring-dialog--compact > * { width: min(100%, 420px); }

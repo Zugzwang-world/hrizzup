@@ -154,10 +154,10 @@
   to { transform: scale(0.9, 1.02); }
 }
 @media (max-width: 520px) {
-  .ik-peel-sticker-pack__head { height: 226px; }
-  .ik-peel-sticker-pack__title { top: 96px; }
-  .ik-peel-sticker-pack__sub { top: 160px; }
-  .ik-peel-sticker-pack__sticker--a-flower { top: 160px; right: 4%; }
+  .ik-peel-sticker-pack__head { height: 266px; }
+  .ik-peel-sticker-pack__title { top: 140px; font-size: clamp(20px, 6.4vw, 28px); white-space: nowrap; }
+  .ik-peel-sticker-pack__sub { top: 200px; }
+  .ik-peel-sticker-pack__sticker--a-flower { top: 170px; right: 4%; }
 }
 @media (prefers-reduced-motion: reduce) {
   .ik-peel-sticker-pack__ch, .ik-peel-sticker-pack__fl { animation: none; }

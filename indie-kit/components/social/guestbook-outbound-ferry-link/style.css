@@ -23,6 +23,8 @@
   --ik-ticket: #fff3cf;
   --ik-ticket-ink: #3a2412;
   --ik-stamp: #b3261e;
+  --ik-sand: #f1d99a;
+  --ik-leaf: #4f8a4a;
   --ik-bob: 3.2s;
   position: relative;
   font-family: var(--ik-font);
@@ -35,35 +37,50 @@
   gap: 14px;
   padding: 14px;
   overflow: hidden;
-  background: linear-gradient(var(--ik-sky) 0 45%, var(--ik-sea) 45%);
+  background: var(--ik-sea);
   border: 5px solid var(--ik-wood-dark);
   box-shadow: 8px 8px 0 rgba(58, 36, 18, 0.4);
 }
-.ik-guestbook-outbound-ferry-link__sea { position: absolute; inset: 0; pointer-events: none; }
-.ik-guestbook-outbound-ferry-link__sun { position: absolute; right: 12%; top: 8%; width: clamp(40px, 8vw, 70px); aspect-ratio: 1; border-radius: 50%; background: #fff2a8; box-shadow: 0 0 0 8px rgba(255, 242, 168, 0.4); }
-.ik-guestbook-outbound-ferry-link__boat {
-  position: absolute;
-  left: 8%;
-  top: 28%;
-  width: clamp(80px, 16vw, 140px);
-  height: clamp(36px, 7vw, 60px);
-  background: #b3261e;
-  clip-path: polygon(0 40%, 100% 40%, 88% 100%, 12% 100%);
+.ik-guestbook-outbound-ferry-link__sea { position: absolute; inset: 0 0 auto; height: 62%; pointer-events: none; }
+.ik-guestbook-outbound-ferry-link__scene { display: block; width: 100%; height: 100%; }
+.ik-guestbook-outbound-ferry-link__sky { fill: var(--ik-sky); }
+.ik-guestbook-outbound-ferry-link__sun { fill: #fff2a8; }
+.ik-guestbook-outbound-ferry-link__halo { fill: #fff2a8; opacity: 0.4; }
+.ik-guestbook-outbound-ferry-link__cloud { fill: #fff; opacity: 0.9; }
+.ik-guestbook-outbound-ferry-link__gull { fill: none; stroke: var(--ik-wood-dark); stroke-width: 2; stroke-linecap: round; }
+.ik-guestbook-outbound-ferry-link__far { fill: #8fbcc4; }
+.ik-guestbook-outbound-ferry-link__water { fill: var(--ik-sea); }
+.ik-guestbook-outbound-ferry-link__hill { fill: var(--ik-leaf); }
+.ik-guestbook-outbound-ferry-link__sand { fill: var(--ik-sand); }
+.ik-guestbook-outbound-ferry-link__hut { fill: var(--ik-ticket); stroke: var(--ik-wood-dark); stroke-width: 2; }
+.ik-guestbook-outbound-ferry-link__roof { fill: var(--ik-stamp); stroke: var(--ik-wood-dark); stroke-width: 2; stroke-linejoin: round; }
+.ik-guestbook-outbound-ferry-link__door { fill: var(--ik-wood-dark); }
+.ik-guestbook-outbound-ferry-link__trunk { fill: none; stroke: var(--ik-wood); stroke-width: 5; stroke-linecap: round; }
+.ik-guestbook-outbound-ferry-link__leaf { fill: var(--ik-leaf); stroke: var(--ik-wood-dark); stroke-width: 1; }
+.ik-guestbook-outbound-ferry-link__post,
+.ik-guestbook-outbound-ferry-link__pier { fill: var(--ik-wood-dark); }
+.ik-guestbook-outbound-ferry-link__board { fill: var(--ik-wood); stroke: var(--ik-wood-dark); stroke-width: 1.5; }
+.ik-guestbook-outbound-ferry-link__boardtext { fill: var(--ik-sign-ink); font: bold 7.5px "Courier New", Courier, monospace; letter-spacing: 0.06em; }
+.ik-guestbook-outbound-ferry-link__hull { fill: var(--ik-stamp); stroke: var(--ik-wood-dark); stroke-width: 2; stroke-linejoin: round; }
+.ik-guestbook-outbound-ferry-link__stripe { fill: var(--ik-ticket); }
+.ik-guestbook-outbound-ferry-link__cabin { fill: var(--ik-ticket); stroke: var(--ik-wood-dark); stroke-width: 2; }
+.ik-guestbook-outbound-ferry-link__window { fill: var(--ik-sea-dark); }
+.ik-guestbook-outbound-ferry-link__funnel { fill: var(--ik-wood-dark); }
+.ik-guestbook-outbound-ferry-link__band { fill: var(--ik-link); }
+.ik-guestbook-outbound-ferry-link__flag { fill: var(--ik-link); stroke: var(--ik-wood-dark); stroke-width: 1.5; }
+.ik-guestbook-outbound-ferry-link__boat { transform-box: view-box; transition: transform 2.6s ease-in-out; }
+.ik-guestbook-outbound-ferry-link.is-sailing .ik-guestbook-outbound-ferry-link__boat { transform: translateX(340px); }
+.ik-guestbook-outbound-ferry-link__hull-bob {
+  transform-box: fill-box;
+  transform-origin: 50% 100%;
   animation: ik-guestbook-outbound-ferry-link-bob var(--ik-bob) ease-in-out infinite;
 }
-.ik-guestbook-outbound-ferry-link__boat i { position: absolute; display: block; }
-.ik-guestbook-outbound-ferry-link__boat i:nth-child(1) { left: 20%; top: -30%; width: 50%; height: 30%; background: #fff; }
-.ik-guestbook-outbound-ferry-link__boat i:nth-child(2) { left: 50%; top: -75%; width: 10%; height: 45%; background: #444; }
-.ik-guestbook-outbound-ferry-link__boat i:nth-child(3) { left: 8%; top: 52%; width: 84%; height: 8%; background: #fff; }
 .ik-guestbook-outbound-ferry-link__waves {
-  position: absolute;
-  left: 0;
-  right: 0;
-  top: 45%;
-  height: 22px;
-  margin-top: -11px;
-  background: radial-gradient(circle at 50% 100%, var(--ik-sea) 8px, transparent 9px) 0 0 / 24px 22px repeat-x;
-  animation: ik-guestbook-outbound-ferry-link-drift 6s linear infinite;
+  fill: none;
+  stroke: var(--ik-sea-dark);
+  stroke-width: 3;
+  stroke-linecap: round;
+  animation: ik-guestbook-outbound-ferry-link-drift 4s linear infinite;
 }
 .ik-guestbook-outbound-ferry-link__sign {
   position: relative;
@@ -118,11 +135,12 @@
 }
 .ik-guestbook-outbound-ferry-link__stamp:empty { display: none; }
 .ik-guestbook-outbound-ferry-link__stamp.is-stamped { animation: ik-guestbook-outbound-ferry-link-thump 0.3s ease-out; }
-@keyframes ik-guestbook-outbound-ferry-link-bob { 0%, 100% { transform: translateY(0) rotate(-1.5deg); } 50% { transform: translateY(6px) rotate(1.5deg); } }
-@keyframes ik-guestbook-outbound-ferry-link-drift { to { background-position: 24px 0; } }
+@keyframes ik-guestbook-outbound-ferry-link-bob { 0%, 100% { transform: translateY(0) rotate(-1.5deg); } 50% { transform: translateY(4px) rotate(1.5deg); } }
+@keyframes ik-guestbook-outbound-ferry-link-drift { to { transform: translateX(-40px); } }
 @keyframes ik-guestbook-outbound-ferry-link-thump { from { transform: rotate(-10deg) scale(2); opacity: 0; } to { transform: rotate(-10deg) scale(1); opacity: 1; } }
 @media (prefers-reduced-motion: reduce) {
-  .ik-guestbook-outbound-ferry-link__boat,
+  .ik-guestbook-outbound-ferry-link__hull-bob,
   .ik-guestbook-outbound-ferry-link__waves,
   .ik-guestbook-outbound-ferry-link__stamp.is-stamped { animation: none; }
+  .ik-guestbook-outbound-ferry-link__boat { transition: none; }
 }

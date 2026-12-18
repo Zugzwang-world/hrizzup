@@ -12,7 +12,7 @@
     home: () => 'You pull up your collar and walk home with an empty stomach and a story about nearly eating something wonderful. THE END: a damp, hungry evening. {{Start again|restart}}.',
   };
 
-  const START_STATE = () => ({ chili: false, token: false });
+  const START_STATE = () => ({ chili: false, token: false, egg: false });
 
   document.querySelectorAll('.ik-noodle-bowl-verb-adventure').forEach((root) => {
     const story = root.querySelector('.ik-noodle-bowl-verb-adventure__story');
@@ -55,6 +55,10 @@
     const show = (id, picked) => {
       if (id === 'chili') state.chili = true;
       if (id === 'dig') state.token = true;
+      if (id === 'egg') state.egg = true;
+      root.classList.toggle('is-chili', state.chili);
+      root.classList.toggle('is-token', state.token);
+      root.classList.toggle('is-egg', !!state.egg);
       freezeOld(picked);
       const p = document.createElement('p');
       p.className = 'ik-noodle-bowl-verb-adventure__line ik-noodle-bowl-verb-adventure__line--now';

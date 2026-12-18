@@ -1,0 +1,7 @@
+{"site":"angelogistics.neocities.org","url":"https://angelogistics.neocities.org","title":"a dragon's convenant","fetched":["https://angelogistics.neocities.org/"],"summary":"Single-column personal hub with emoji-led nav, art links, guestbook and a lost-and-found image grid. Playful dragon persona.","aesthetics":["personal","emoji"],"palette":[],"fonts":[],"layout":"Stacked: nav row, banner, intro, art links, guestbook, image grid, dated updates, footer line.","elements":[
+{"pattern":"navbar-button-row","category":"navigation","where":"https://angelogistics.neocities.org/","desc":"Emoji-prefixed row of text links to book, blog and other sections.","standout":false},
+{"pattern":"guestbook-classic","category":"social","where":"https://angelogistics.neocities.org/","desc":"Guestbook heading linking to a cbox.","standout":false},
+{"pattern":"new:lost-and-found-grid","category":"media","where":"https://angelogistics.neocities.org/","desc":"Two rows of five thumbnails framed as a lost and found box.","standout":false},
+{"pattern":"changelog-update-log","category":"content","where":"https://angelogistics.neocities.org/","desc":"Dated updates list, newest first.","standout":false},
+{"pattern":"likes-dislikes-columns","category":"content","where":"https://angelogistics.neocities.org/","desc":"Five sparkle-bulleted self-description lines.","standout":false}],
+"third_party":["cbox"],"notable":"Lost & found image grid and 'boiler room' footer."}

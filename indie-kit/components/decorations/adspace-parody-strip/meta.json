@@ -1,0 +1,28 @@
+{
+  "id": "decorations/adspace-parody-strip",
+  "name": "Adspace parody strip",
+  "category": "decorations",
+  "pattern": "adspace-strip",
+  "summary": "A fake ad network for your friends' sites: a scrolling strip of drawn banners with a pause button and silly 'your ad here' slots.",
+  "tags": ["ads", "banners", "friends", "parody", "marquee", "links"],
+  "aesthetics": ["web1", "90s", "maximalist", "handmade"],
+  "provenance": "observed",
+  "sources": [{"site": "lupinus.neocities.org", "url": "https://lupinus.neocities.org/", "note": "A parody ADSPACE strip of images that advertise friends' sites."}],
+  "tokens": {
+    "--ik-bg": "panel colour",
+    "--ik-ink": "text colour",
+    "--ik-bar": "header bar colour",
+    "--ik-bar-ink": "header accent colour",
+    "--ik-border": "border colour",
+    "--ik-font": "body font",
+    "--ik-display": "banner heading font",
+    "--ik-scroll": "time for one full scroll",
+    "--ik-c1": "first banner colour",
+    "--ik-c2": "second banner colour"
+  },
+  "slots": ["six banner links with name and tagline", "three fake offer slots", "slogan"],
+  "js": true,
+  "motion": "css",
+  "a11y": "Banners are real links; the repeated copy is hidden from keyboard and screen readers; a Pause button and hover stop the scroll, and reduced motion shows a static scrollable strip.",
+  "seen_on": []
+}

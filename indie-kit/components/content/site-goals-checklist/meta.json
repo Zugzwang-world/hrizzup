@@ -1,0 +1,25 @@
+{
+  "id": "content/site-goals-checklist",
+  "name": "Site goals chalkboard",
+  "category": "content",
+  "pattern": "site-goals-list",
+  "summary": "A chalkboard list headed 'my goals for this site are' with tickable goals, a chalk progress bar and a wipe button.",
+  "tags": ["goals", "checklist", "todo", "chalkboard", "plans", "progress"],
+  "aesthetics": ["handmade", "stationery", "scene"],
+  "provenance": "observed",
+  "sources": [{"site": "blackmagegaming.com", "url": "https://blackmagegaming.com/", "note": "A short list introduced as the owner's goals for the site."}],
+  "tokens": {
+    "--ik-board": "board colour",
+    "--ik-chalk": "chalk text colour",
+    "--ik-chalk-dim": "finished goal colour",
+    "--ik-tick": "tick and bar colour",
+    "--ik-frame": "wooden frame colour",
+    "--ik-font": "font",
+    "--ik-draw": "tick and bar speed"
+  },
+  "slots": ["heading", "goal list items", "checked state of each box"],
+  "js": true,
+  "motion": "css",
+  "a11y": "Goals are real labelled checkboxes with visible focus; progress is also written as text; ticks and the bar stop animating under reduced motion.",
+  "seen_on": []
+}

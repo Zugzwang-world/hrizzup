@@ -9,6 +9,13 @@
     ['Room 401', 'Breakfast was a boiled egg and a tiny fish. Perfect.'],
     ['Night Desk', 'Lost item found: one glove, left hand, pleased about it.']
   ];
+  const SEED = [
+    ['Room 307', 'Good evening, lobby. The lift hums a little tune between floors 2 and 3.'],
+    ['Room 615', 'It is the same tune every time. I have started humming back.'],
+    ['Night Desk', 'Kettles are in the cupboard by the koi tank. Please do not feed the koi crisps.'],
+    ['Room 220', 'Who keeps leaving tiny paper cranes on the stairs? I love them. Please continue.'],
+    ['Room 409', 'Rain on the window, slippers on, tea on. Best night of the trip so far.']
+  ];
   const WELCOME = 'Welcome to the lobby. Ring the bell to say something. Rooms answer when they feel like it.';
 
   document.querySelectorAll('.ik-hotel-lobby-chatbox').forEach((root) => {
@@ -48,6 +55,7 @@
     };
 
     add('', WELCOME, 'desk', false);
+    SEED.forEach((g) => add(g[0], g[1], '', false));
     history.forEach((h) => add(h[0], h[1], h[2], false));
 
     const guestSpeaks = () => {
@@ -62,7 +70,7 @@
     };
     document.addEventListener('visibilitychange', schedule);
     if (!history.length) {
-      for (let i = 0; i < 3; i += 1) guestSpeaks();
+      guestSpeaks();
     }
     schedule();
 

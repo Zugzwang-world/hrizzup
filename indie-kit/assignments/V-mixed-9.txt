@@ -1,0 +1,11 @@
+audio/song-of-the-week-update
+content/fetch-card-spec-readout
+content/geek-code-sheet
+content/html-tag-study-diary
+content/now-playing-two-shelves
+content/pipe-ruled-writing-index
+content/robot-mascot-pledge-blurb
+content/wip-and-unfinished-ledger
+decorations/circuit-board-ring-badge
+decorations/freight-train-dividers
+decorations/watching-eyes-title-flank

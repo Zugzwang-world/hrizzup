@@ -1,0 +1,35 @@
+{
+  "id": "templates/railway-portal-button-nav-column",
+  "name": "Railway portal with icon nav and train dividers",
+  "category": "templates",
+  "pattern": "home-page-template",
+  "summary": "Playful old-web railway portal: station sign, icon-and-label nav, LED visitor counter, animated train dividers, 88x31 button column and guestbook link.",
+  "tags": ["template", "railway", "web1", "portal", "counter", "buttons", "single-column"],
+  "aesthetics": ["web1", "handmade", "90s"],
+  "provenance": "observed",
+  "sources": [
+    {
+      "site": "onio.club",
+      "url": "https://onio.club",
+      "note": "Borrows the single narrow column: a header picture, a vertical nav of picture-plus-label links, a visitor counter, animated trains used as dividers, a column of small neighbour buttons and a guestbook link."
+    }
+  ],
+  "tokens": {
+    "--ik-page-bg": "column paper colour",
+    "--ik-surface": "nav box colour",
+    "--ik-text": "body text",
+    "--ik-accent": "rust red",
+    "--ik-accent-2": "signal yellow",
+    "--ik-border": "rail green outline",
+    "--ik-led-bg": "counter housing",
+    "--ik-led": "lit segment colour",
+    "--ik-heading-font": "heading font",
+    "--ik-body-font": "body font",
+    "--ik-speed": "time for a train to cross"
+  },
+  "slots": ["header", "dividers", "nav", "counter", "buttons", "guestbook", "footer"],
+  "js": true,
+  "motion": "css",
+  "a11y": "Nav icons are decorative with text labels; counter has a spoken number; whistle is opt-in sound with a status line; trains are aria-hidden and stop under reduced motion.",
+  "seen_on": []
+}

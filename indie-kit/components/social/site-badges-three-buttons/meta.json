@@ -4,11 +4,26 @@
   "category": "social",
   "pattern": "site-badges-made-with",
   "summary": "A tray of three pixel-drawn 88x31 badges: a site tag, a generator badge and a host badge, each giving its link-back code when picked.",
-  "tags": ["badges", "88x31", "buttons", "made with", "footer", "link back"],
-  "aesthetics": ["pixel", "web1", "handmade"],
+  "tags": [
+    "badges",
+    "88x31",
+    "buttons",
+    "made with",
+    "footer",
+    "link back"
+  ],
+  "aesthetics": [
+    "pixel",
+    "web1",
+    "handmade"
+  ],
   "provenance": "observed",
   "sources": [
-    { "site": "zumi.neocities.org", "url": "https://zumi.neocities.org/", "note": "Three small image buttons sit together: the site's own tag, a generator badge and a hosting badge." }
+    {
+      "site": "zumi.neocities.org",
+      "url": "https://zumi.neocities.org/",
+      "note": "Three small image buttons sit together: the site's own tag, a generator badge and a hosting badge."
+    }
   ],
   "tokens": {
     "--ik-font": "font stack",
@@ -18,9 +33,15 @@
     "--ik-edge": "borders and shadows",
     "--ik-code-bg": "code box background",
     "--ik-code-fg": "code box text",
-    "--ik-accent": "selected and copy button colour"
+    "--ik-accent": "selected and copy button colour",
+    "--ik-shelf": "wooden shelf the badges stand on"
   },
-  "slots": ["title", "the three SVG badges", "code for each badge (data-ik-code)", "kind labels"],
+  "slots": [
+    "title",
+    "the three SVG badges",
+    "code for each badge (data-ik-code)",
+    "kind labels"
+  ],
   "js": true,
   "motion": "css",
   "a11y": "Each badge is a button with a full aria-label and aria-pressed; the hint is a polite live region; the SVG art is hidden from assistive tech; hover motion stops under reduced motion.",

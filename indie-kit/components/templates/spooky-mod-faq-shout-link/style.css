@@ -16,7 +16,7 @@
   --ik-surface: #1e1022;
   --ik-ink: #e8dcc8;
   --ik-muted: #b8a994;
-  --ik-accent: #d1304a;
+  --ik-accent: #ec5a6e;
   --ik-accent-2: #e0a63a;
   --ik-border: #5a2030;
   --ik-heading-font: Georgia, "Times New Roman", serif;
@@ -84,10 +84,10 @@
 
 .ik-spooky-mod-faq-shout-link__welcome { margin-bottom: 14px; }
 .ik-spooky-mod-faq-shout-link__banner {
-  position: relative; display: grid; place-items: center; min-height: 92px; padding: 10px;
+  position: relative; display: grid; place-items: center; min-height: 92px; padding: 10px 44px;
   border: 2px solid var(--ik-border); border-bottom: 0;
   background:
-    radial-gradient(circle at 80% 30%, #e8dcc8 0 14px, transparent 15px),
+    radial-gradient(circle at right 22px top 20px, #e8dcc8 0 11px, transparent 12px),
     linear-gradient(#10142a, #2a1030 70%, #050308 70%);
 }
 .ik-spooky-mod-faq-shout-link__banner::after {

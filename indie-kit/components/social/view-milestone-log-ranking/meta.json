@@ -1,0 +1,23 @@
+{
+  "id": "social/view-milestone-log-ranking",
+  "name": "View milestone log with ranking",
+  "category": "social",
+  "pattern": "view-milestone-log",
+  "summary": "A ledger of the dates your view counter hit round numbers, plus a most-viewed pages ranking table that updates with new visits.",
+  "tags": ["counter", "milestones", "log", "ranking", "stats", "views"],
+  "aesthetics": ["web1", "handmade", "stationery"],
+  "provenance": "observed",
+  "sources": [{"site": "3599.neocities.org", "url": "https://3599.neocities.org/", "note": "A log of the dates the view counter reached round numbers, alongside a view-count ranking table."}],
+  "tokens": {
+    "--ik-font": "monospace font",
+    "--ik-bg": "ledger paper",
+    "--ik-ink": "text and border colour",
+    "--ik-accent": "headings and shadow colour",
+    "--ik-hi": "highlight colour",
+    "--ik-line": "rule colour"
+  },
+  "slots": ["title", "existing milestone entries", "page names and shares (in script)", "data-ik-views start total", "data-ik-step milestone size"],
+  "js": true,
+  "motion": "css",
+  "a11y": "Total is an output in a live region, the ranking is a real table with headers, buttons have focus outlines; reduced motion removes the pop on new entries."
+}

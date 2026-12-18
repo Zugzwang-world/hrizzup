@@ -2,7 +2,7 @@
 A plain, notebook-ruled personal homepage: a welcome note, a flashing-pictures warning, a "current status" line, and teaser cards for the latest blog post and latest art.
 
 ## What it is
-A starter home page for a small personal site that mostly points elsewhere. The front room has a friendly intro, one honest warning about two other pages, a status slot you can change, and two teasers that make the visitor want to go and read or look. Wren, the S.S. Splinter and all the pictures are invented.
+A starter home page for a small personal site that mostly points elsewhere. The front room has a friendly intro, one honest warning about two other pages, a status slot you can change, and two teasers that make the visitor want to go and read or look. Juniper, the S.S. Splinter and all the pictures are invented.
 
 ## Seen on
 [linwood.neocities.org](https://linwood.neocities.org) - borrows the shape of a welcome heading with a "what's going on here?" subheading, a content warning for specific flashing pages, a "current status" slot and teaser cards for the newest post and newest art. Original text and artwork.

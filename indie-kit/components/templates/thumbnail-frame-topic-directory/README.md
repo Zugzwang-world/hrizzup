@@ -2,7 +2,7 @@
 A quirky collector's home page: a grid of framed square thumbnails with lowercase taglines, plus guestbook, buttons and sitemap links.
 
 ## What it is
-A directory-style home page for someone who keeps many small topic pages. Each topic is a drawn square in one of two patterned frames, a bold label and a tiny tagline. Under the grid sit a few plain links, an animated bead divider and a dated footer.
+A directory-style home page for someone who keeps many small topic pages. Each topic is a little hand-drawn inline SVG picture (a moth, a bus ticket, a puddle, a wrong clock...) in one of two patterned frames, a bold label and a tiny tagline. Under the grid sit a few plain links, an animated bead divider and a dated footer.
 
 ## Seen on
 [incessantpain.neocities.org](https://incessantpain.neocities.org): borrows the single column of framed thumbnail-and-label blocks, the two alternating frame overlays, the guestbook, button-page and sitemap links and the dated footer. All content and art here are original.

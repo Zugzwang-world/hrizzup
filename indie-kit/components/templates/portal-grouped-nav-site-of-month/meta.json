@@ -1,0 +1,26 @@
+{
+  "id": "templates/portal-grouped-nav-site-of-month",
+  "name": "Early-2000s portal with grouped nav",
+  "category": "templates",
+  "pattern": "home-page-template",
+  "summary": "Calm early-2000s personal portal: sitely/personal/offsite nav, welcome, linking badges, updates, photo lightbox, playlist, site of the month and webrings.",
+  "tags": ["template", "portal", "2000s", "updates", "playlist", "webring"],
+  "aesthetics": ["2000s", "minimal", "handmade"],
+  "provenance": "observed",
+  "sources": [{"site": "philia995.neocities.org", "url": "https://philia995.neocities.org", "note": "Borrows the banner, nav grouped under three labels and the stack of welcome, linking, updates, photos, playlist and footer sections."}],
+  "tokens": {
+    "--ik-bg": "page background",
+    "--ik-surface": "box background",
+    "--ik-text": "text colour",
+    "--ik-accent": "labels and links",
+    "--ik-accent-2": "headings and current page",
+    "--ik-border": "borders",
+    "--ik-heading-font": "heading font",
+    "--ik-body-font": "body font"
+  },
+  "slots": ["banner", "grouped nav", "welcome", "linking", "updates", "photos", "playlist", "site of the month", "webrings", "footer counter"],
+  "js": true,
+  "motion": "none",
+  "a11y": "Native links and buttons, labelled groups, a dialog lightbox closed with its button or Escape; sound starts only on pressing play.",
+  "seen_on": []
+}

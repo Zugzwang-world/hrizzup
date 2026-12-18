@@ -1,0 +1,4 @@
+{"site":"fearoffun.neocities.org","url":"https://fearoffun.neocities.org","title":"fearoffun","fetched":["https://fearoffun.neocities.org/"],"summary":"Sparse personal site with a dreamy heading and a plain text nav row.","aesthetics":["minimal","dreamy"],"palette":[],"fonts":[],"layout":"Heading then single nav row.","elements":[
+{"pattern":"navbar-button-row","category":"navigation","where":"https://fearoffun.neocities.org/","desc":"Plain text row: about me, blog, notes, artwork, poetry, guestbook, explore.","standout":false},
+{"pattern":"decorated-unicode-headings","category":"text-effects","where":"https://fearoffun.neocities.org/","desc":"Heading reading as an ellipsis dream line.","standout":false}],
+"third_party":[],"notable":"Sparse dream-line heading."}

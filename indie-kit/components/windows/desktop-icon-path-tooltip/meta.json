@@ -1,0 +1,26 @@
+{
+  "id": "windows/desktop-icon-path-tooltip",
+  "name": "Desktop icon with file-path tooltip",
+  "category": "windows",
+  "pattern": "tooltip-balloon",
+  "summary": "A retro desktop-style game icon in a footer; hovering or focusing it shows a yellow tooltip with a pretend file path.",
+  "tags": ["tooltip", "icon", "desktop", "footer", "game", "file-path"],
+  "aesthetics": ["os-retro", "90s", "pixel"],
+  "provenance": "observed",
+  "sources": [{"site": "blackmagegaming.com", "url": "https://blackmagegaming.com/", "note": "A desktop-style game icon in the footer whose tooltip shows a fake file path."}],
+  "tokens": {
+    "--ik-font": "font",
+    "--ik-label": "icon label colour",
+    "--ik-label-select": "selected label background",
+    "--ik-tip-bg": "tooltip background",
+    "--ik-tip-ink": "tooltip text",
+    "--ik-tip-border": "tooltip border",
+    "--ik-icon-size": "icon size",
+    "--ik-delay": "tooltip delay"
+  },
+  "slots": ["icon art", "label", "tooltip rows (name, type, path, size)", "link href"],
+  "js": false,
+  "motion": "css",
+  "a11y": "The icon is a real link tied to a role=tooltip by aria-describedby; the tooltip shows on hover and keyboard focus; reduced motion removes the fade and delay transition.",
+  "seen_on": []
+}

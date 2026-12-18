@@ -1,8 +1,51 @@
 {
   "category": "interactions",
-  "generated": "2026-12-18T12:39:33.860Z",
-  "observed_patterns": 8,
+  "generated": "2026-12-18T14:25:14.961Z",
+  "observed_patterns": 16,
   "patterns": [
+    {
+      "pattern": "hidden-secret-link",
+      "hint": "tiny hidden link with reward",
+      "count": 6,
+      "observations": [
+        {
+          "site": "corru.works",
+          "where": "https://corru.works/",
+          "desc": "Animated critta gif linking to CRITTAMODE page.",
+          "standout": true
+        },
+        {
+          "site": "eggramen.neocities.org",
+          "where": "https://eggramen.neocities.org/",
+          "desc": "Important special bonus page link that goes to robots.txt.",
+          "standout": true
+        },
+        {
+          "site": "kopawz.neocities.org",
+          "where": "https://kopawz.neocities.org/",
+          "desc": "Rotating Sans gif linking to a not-found page.",
+          "standout": true
+        },
+        {
+          "site": "fauux.neocities.org",
+          "where": "https://fauux.neocities.org/",
+          "desc": "Bracketed 'go visible' link leading to a hidden page.",
+          "standout": false
+        },
+        {
+          "site": "ourpleguy.neocities.org",
+          "where": "https://ourpleguy.neocities.org/",
+          "desc": "Clickable picture at the bottom links to a hidden lie page.",
+          "standout": false
+        },
+        {
+          "site": "simpsonshomer.neocities.org",
+          "where": "https://simpsonshomer.neocities.org/",
+          "desc": "Only interactive element is a small memorial image link.",
+          "standout": false
+        }
+      ]
+    },
     {
       "pattern": "cursor-custom-set",
       "hint": "custom cursors from inline SVG",
@@ -18,6 +61,19 @@
           "site": "liedown1.neocities.org",
           "where": "https://liedown1.neocities.org/",
           "desc": "A small cursor image link repeated at top and bottom of pages.",
+          "standout": false
+        }
+      ]
+    },
+    {
+      "pattern": "dont-click-button",
+      "hint": "button that escalates when clicked",
+      "count": 1,
+      "observations": [
+        {
+          "site": "use.iframe.chat",
+          "where": "https://use.iframe.chat/",
+          "desc": "A Whoops section reading Made you look, lol; nothing happens.",
           "standout": false
         }
       ]
@@ -62,6 +118,19 @@
       ]
     },
     {
+      "pattern": "interactions-hide-cursor",
+      "hint": "",
+      "count": 1,
+      "observations": [
+        {
+          "site": "dimden.neocities.org",
+          "where": "https://dimden.neocities.org/",
+          "desc": "Option to hide custom cursor.",
+          "standout": false
+        }
+      ]
+    },
+    {
       "pattern": "konami-code-secret",
       "hint": "secret code easter egg",
       "count": 1,
@@ -88,6 +157,19 @@
       ]
     },
     {
+      "pattern": "new:consent-gate-yes-button",
+      "hint": "",
+      "count": 1,
+      "observations": [
+        {
+          "site": "sicksadlibrary.neocities.org",
+          "where": "https://sicksadlibrary.neocities.org/",
+          "desc": "Single YES button as the only navigation, framing entry as consent.",
+          "standout": true
+        }
+      ]
+    },
+    {
       "pattern": "new:gif-play-stop-control",
       "hint": "",
       "count": 1,
@@ -97,6 +179,19 @@
           "where": "https://kiwimeowo.neocities.org/",
           "desc": "Play/Stop control that freezes animated gifs.",
           "standout": false
+        }
+      ]
+    },
+    {
+      "pattern": "new:hidden-trinket-link",
+      "hint": "",
+      "count": 1,
+      "observations": [
+        {
+          "site": "antikrist.lol",
+          "where": "https://antikrist.lol/",
+          "desc": "Small trinket image below footer links to a knickknacks page.",
+          "standout": true
         }
       ]
     },
@@ -112,6 +207,45 @@
           "standout": true
         }
       ]
+    },
+    {
+      "pattern": "new:refresh-avatar-button",
+      "hint": "",
+      "count": 1,
+      "observations": [
+        {
+          "site": "frills.dev",
+          "where": "https://frills.dev/",
+          "desc": "Refresh avatar button swaps illustration, with More avatars link.",
+          "standout": true
+        }
+      ]
+    },
+    {
+      "pattern": "new:save-point-snacks",
+      "hint": "",
+      "count": 1,
+      "observations": [
+        {
+          "site": "thegardenofmadeline.neocities.org",
+          "where": "https://thegardenofmadeline.neocities.org/",
+          "desc": "A 'Save Point' section with clickable drink and snack GIFs, game save-point style.",
+          "standout": true
+        }
+      ]
+    },
+    {
+      "pattern": "new:souvenir-click-widget",
+      "hint": "",
+      "count": 1,
+      "observations": [
+        {
+          "site": "cloverbell.neocities.org",
+          "where": "https://cloverbell.neocities.org/",
+          "desc": "Click me for a souvenir with rainbow star gif.",
+          "standout": true
+        }
+      ]
     }
   ],
   "taxonomy_patterns_not_seen": [
@@ -120,7 +254,6 @@
     "cursor-trail-text",
     "click-burst-particles",
     "hover-wiggle-set",
-    "hidden-secret-link",
     "flashlight-dark-reveal",
     "parallax-mouse-layers",
     "magnifier-lens",
@@ -134,7 +267,6 @@
     "fridge-magnets-poetry",
     "scroll-reveal",
     "scroll-progress-retro",
-    "dont-click-button",
     "cheat-code-typing",
     "custom-context-menu",
     "tab-away-title",

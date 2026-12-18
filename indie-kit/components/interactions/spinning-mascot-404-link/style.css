@@ -68,6 +68,9 @@
 .ik-spinning-mascot-404-link__face { position: absolute; inset: 0; width: 100%; height: 100%; backface-visibility: hidden; filter: drop-shadow(0 8px 0 rgba(0, 0, 0, 0.25)); }
 .ik-spinning-mascot-404-link__face--back { transform: rotateY(180deg); }
 .ik-spinning-mascot-404-link__hint { position: relative; z-index: 1; margin: 6px 0 0; font-size: 14px; color: var(--ik-accent); }
+.ik-spinning-mascot-404-link__mall { position: absolute; left: 0; right: 0; bottom: 24%; width: 100%; height: clamp(70px, 24%, 140px); pointer-events: none; }
+.ik-spinning-mascot-404-link__mascot, .ik-spinning-mascot-404-link__hint { z-index: 2; }
+.ik-spinning-mascot-404-link__hint { display: table; margin: 8px auto 0 !important; padding: 4px 10px; background: #1a0b33; border: 2px dashed var(--ik-accent); border-radius: 4px; }
 .ik-spinning-mascot-404-link__floor {
   position: absolute; left: 0; right: 0; bottom: 0; height: 36%;
   background:

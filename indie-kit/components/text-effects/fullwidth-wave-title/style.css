@@ -49,3 +49,6 @@
 .ik-fullwidth-wave-title :is(input, button):focus-visible { outline: 3px solid var(--ik-title-a); outline-offset: 2px; }
 @keyframes ik-fullwidth-wave-title-drift { from { transform: translateX(0); } to { transform: translateX(-1em); } }
 @media (prefers-reduced-motion: reduce) { .ik-fullwidth-wave-title__wave span { animation: none; } }
+
+/* Phone: wrap at word gaps, not mid-word */
+@media (max-width:480px){.ik-fullwidth-wave-title__title,.ik-fullwidth-wave-title__tag{word-break:keep-all;overflow-wrap:anywhere}}

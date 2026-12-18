@@ -1,0 +1,56 @@
+{
+  "id": "templates/bilingual-notebook-milestone-log-column",
+  "name": "Bilingual notebook with milestone log",
+  "category": "templates",
+  "pattern": "home-page-template",
+  "summary": "Japanese-first fan-guide home on ruled notebook paper: daily word, update log, view-milestone log, quiz, webring, contact table and a menu-style link list.",
+  "tags": [
+    "template",
+    "japanese",
+    "notebook",
+    "milestones",
+    "quiz",
+    "webring",
+    "links"
+  ],
+  "aesthetics": [
+    "handmade",
+    "stationery",
+    "minimal",
+    "web1"
+  ],
+  "provenance": "observed",
+  "sources": [
+    {
+      "site": "3599.neocities.org",
+      "url": "https://3599.neocities.org",
+      "note": "Borrows the idea of many small headed sections in one long column: daily word, update history, milestone and ranking tables, a quiz, a ring block, contact table and a menu-styled link list."
+    }
+  ],
+  "tokens": {
+    "--ik-page-bg": "page paper",
+    "--ik-surface": "box background",
+    "--ik-text": "text",
+    "--ik-accent": "red-pen accent",
+    "--ik-accent-2": "green accent",
+    "--ik-border": "outlines",
+    "--ik-heading-font": "serif heading font",
+    "--ik-body-font": "body font",
+    "--ik-line": "ruled-line colour",
+    "--ik-marker": "highlighter yellow"
+  },
+  "slots": [
+    "header",
+    "daily word",
+    "updates",
+    "milestones",
+    "quiz",
+    "menu",
+    "webring",
+    "contact",
+    "footer"
+  ],
+  "js": true,
+  "motion": "none",
+  "a11y": "Headings in order, real tables with captions and scopes, radio fieldsets for the quiz, polite status for results, all controls are buttons."
+}

@@ -1,0 +1,107 @@
+/* Demo backdrop: an anti-static mat on a workbench. */
+.ik-demo { margin: 0; }
+.ik-demo__stage {
+  min-height: 100vh;
+  display: grid;
+  place-items: center;
+  padding: 20px;
+  box-sizing: border-box;
+  background-color: #2f3a3a;
+  background-image: linear-gradient(45deg, #384545 25%, transparent 25% 75%, #384545 75%), linear-gradient(45deg, #384545 25%, transparent 25% 75%, #384545 75%);
+  background-size: 40px 40px;
+  background-position: 0 0, 20px 20px;
+}
+
+/* Component */
+.ik-circuit-board-ring-badge {
+  --ik-font: "Courier New", Courier, monospace;
+  --ik-board: #1f7a3a;
+  --ik-board-dark: #0f4a22;
+  --ik-trace: #6fd48a;
+  --ik-gold: #e8bf45;
+  --ik-gold-dark: #9a7418;
+  --ik-ink: #f4fff1;
+  --ik-cap: #d8f0d8;
+  --ik-hole: #14100a;
+  font-family: var(--ik-font);
+  text-align: center;
+  width: min(820px, 100%);
+}
+.ik-circuit-board-ring-badge__cap { margin: 8px 0; color: var(--ik-cap); font-size: clamp(12px, 2.5vw, 17px); letter-spacing: 0.1em; }
+.ik-circuit-board-ring-badge__cap a { color: var(--ik-gold); }
+.ik-circuit-board-ring-badge__cap a:focus-visible { outline: 3px solid var(--ik-gold); outline-offset: 2px; }
+.ik-circuit-board-ring-badge__board {
+  position: relative;
+  display: grid;
+  grid-template-columns: auto 1fr auto;
+  align-items: center;
+  gap: 8px;
+  padding: 30px 24px 48px;
+  background: radial-gradient(circle at 30% 20%, var(--ik-board) 0, var(--ik-board-dark) 140%);
+  border: 4px solid #0a2e16;
+  border-radius: 10px;
+  box-shadow: inset 0 0 0 2px var(--ik-trace), 6px 8px 0 rgba(0,0,0,0.4);
+  color: var(--ik-trace);
+  overflow: hidden;
+}
+.ik-circuit-board-ring-badge__board::before, .ik-circuit-board-ring-badge__board::after {
+  content: "";
+  position: absolute;
+  top: 8px;
+  width: 12px;
+  height: 12px;
+  border-radius: 50%;
+  background: var(--ik-hole);
+  box-shadow: 0 0 0 3px var(--ik-gold);
+}
+.ik-circuit-board-ring-badge__board::before { left: 8px; }
+.ik-circuit-board-ring-badge__board::after { right: 8px; }
+.ik-circuit-board-ring-badge__traces { position: absolute; inset: 0; width: 100%; height: 100%; opacity: 0.55; pointer-events: none; fill: currentColor; }
+.ik-circuit-board-ring-badge__fingers {
+  position: absolute;
+  left: 8%;
+  right: 8%;
+  bottom: 0;
+  height: 24px;
+  background: repeating-linear-gradient(90deg, var(--ik-gold) 0 14px, transparent 14px 20px);
+  border-bottom: 3px solid var(--ik-gold-dark);
+}
+.ik-circuit-board-ring-badge__pad {
+  position: relative;
+  z-index: 1;
+  width: clamp(46px, 12vw, 92px);
+  height: clamp(46px, 12vw, 92px);
+  font: inherit;
+  font-size: clamp(16px, 3.4vw, 24px);
+  color: var(--ik-hole);
+  background: linear-gradient(145deg, #f6dc7e, var(--ik-gold) 55%, var(--ik-gold-dark));
+  border: 3px solid var(--ik-gold-dark);
+  border-radius: 50%;
+  cursor: pointer;
+  box-shadow: 0 4px 0 #5a430c;
+}
+.ik-circuit-board-ring-badge__pad:hover { filter: brightness(1.1); }
+.ik-circuit-board-ring-badge__pad:active { transform: translateY(3px); box-shadow: 0 1px 0 #5a430c; }
+.ik-circuit-board-ring-badge__pad:focus-visible { outline: 3px solid var(--ik-ink); outline-offset: 3px; }
+.ik-circuit-board-ring-badge__core { position: relative; z-index: 1; display: grid; gap: 2px; justify-items: center; color: var(--ik-ink); min-width: 0; }
+.ik-circuit-board-ring-badge__letter {
+  font-family: Impact, "Arial Narrow Bold", sans-serif;
+  font-size: clamp(48px, 13vw, 110px);
+  line-height: 1;
+  position: relative;
+  color: var(--ik-gold);
+  text-shadow: 3px 3px 0 var(--ik-board-dark);
+}
+.ik-circuit-board-ring-badge__letter i {
+  position: absolute;
+  left: 38%;
+  top: 22%;
+  width: 0.22em;
+  height: 0.22em;
+  border-radius: 50%;
+  background: var(--ik-hole);
+  box-shadow: 0 0 0 0.04em #ffffff55, inset 0 0.02em 0.04em #000;
+}
+.ik-circuit-board-ring-badge__site { font-size: clamp(15px, 4vw, 30px); font-weight: bold; letter-spacing: 0.04em; overflow-wrap: anywhere; }
+.ik-circuit-board-ring-badge__count { font-size: clamp(11px, 2.4vw, 14px); color: var(--ik-trace); }
+@media (prefers-reduced-motion: reduce) { .ik-circuit-board-ring-badge__pad:active { transform: none; } }

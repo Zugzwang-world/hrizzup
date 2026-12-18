@@ -123,6 +123,7 @@
 .ik-floating-toolbar__btn:hover .ik-floating-toolbar__tip,
 .ik-floating-toolbar__btn:focus-visible .ik-floating-toolbar__tip { opacity: 1; visibility: visible; }
 @media (max-width: 520px) {
+  .ik-demo__stage { padding: 16px 12px 16px 60px; }
   .ik-floating-toolbar { --ik-offset: 4px; padding: 6px 4px; }
   .ik-floating-toolbar__btn { width: 36px; height: 36px; font-size: 18px; }
 }

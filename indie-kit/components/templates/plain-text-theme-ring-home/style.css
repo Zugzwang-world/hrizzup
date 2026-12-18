@@ -68,5 +68,6 @@
 
 @media (max-width: 420px) {
   .ik-plain-text-theme-ring-home__doodle { width: 48px; }
-  .ik-plain-text-theme-ring-home__ring { flex-direction: column; }
+  .ik-plain-text-theme-ring-home__ring { flex-direction: column; gap: 4px; }
+  .ik-plain-text-theme-ring-home__ring-home { flex: none; }
 }

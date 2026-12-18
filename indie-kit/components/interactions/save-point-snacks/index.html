@@ -1,0 +1,50 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Save point snacks - indie-kit</title>
+<link rel="stylesheet" href="style.css">
+</head>
+<body class="ik-demo">
+<main class="ik-demo__stage">
+<!-- ik:start -->
+<section class="ik-save-point-snacks" aria-labelledby="ik-sps-title">
+  <h2 class="ik-save-point-snacks__title" id="ik-sps-title"><span class="ik-save-point-snacks__crystal" aria-hidden="true"></span> SAVE POINT <span class="ik-save-point-snacks__crystal" aria-hidden="true"></span></h2>
+  <p class="ik-save-point-snacks__lede">You found a quiet corner of the site. Pick a snack. Rest a while.</p>
+  <div class="ik-save-point-snacks__stats" aria-label="Your party status">
+    <p class="ik-save-point-snacks__stat">HP <span class="ik-save-point-snacks__bar"><span class="ik-save-point-snacks__fill ik-save-point-snacks__fill--hp" data-ik-hp></span></span> <output data-ik-hp-text>38/60</output></p>
+    <p class="ik-save-point-snacks__stat">MP <span class="ik-save-point-snacks__bar"><span class="ik-save-point-snacks__fill ik-save-point-snacks__fill--mp" data-ik-mp></span></span> <output data-ik-mp-text>9/30</output></p>
+  </div>
+  <ul class="ik-save-point-snacks__items">
+    <li><button class="ik-save-point-snacks__item" type="button" data-ik-name="Warm Tea" data-ik-hp="8" data-ik-mp="6" data-ik-line="Steam curls up. Your shoulders drop an inch.">
+      <svg viewBox="0 0 16 16" shape-rendering="crispEdges" aria-hidden="true"><path fill="#fff" d="M5 1h1v2H5zM8 0h1v3H8z" opacity=".7"/><path fill="#c46b3a" d="M2 5h10v7a2 2 0 0 1-2 2H4a2 2 0 0 1-2-2z"/><path fill="#e8985e" d="M2 5h10v2H2z"/><path fill="#c46b3a" d="M12 6h2v1h1v3h-1v1h-2v-1h1V7h-1z"/><path fill="#7a3d1c" d="M3 7h8v1H3z"/></svg>
+      <span>Warm Tea</span></button></li>
+    <li><button class="ik-save-point-snacks__item" type="button" data-ik-name="Fizz Can" data-ik-hp="5" data-ik-mp="12" data-ik-line="Pssht! Your brain feels like a shaken sparkler.">
+      <svg viewBox="0 0 16 16" shape-rendering="crispEdges" aria-hidden="true"><path fill="#4fb6d6" d="M4 2h8v12H4z"/><path fill="#a8e6f5" d="M4 2h8v2H4z"/><path fill="#2a7f9c" d="M4 12h8v2H4z"/><path fill="#fff" d="M6 6h4v1H6zM6 8h4v1H6z"/><path fill="#ffd84d" d="M7 5h2v5H7z" opacity=".0"/></svg>
+      <span>Fizz Can</span></button></li>
+    <li><button class="ik-save-point-snacks__item" type="button" data-ik-name="Moon Cookie" data-ik-hp="10" data-ik-mp="2" data-ik-line="Crunch. Crumbs everywhere. Worth it.">
+      <svg viewBox="0 0 16 16" shape-rendering="crispEdges" aria-hidden="true"><path fill="#d9a05b" d="M4 2h8v1h2v2h1v6h-1v2h-2v1H4v-1H2v-2H1V5h1V3h2z"/><path fill="#7a4a24" d="M5 5h2v2H5zM10 4h2v2h-2zM8 9h2v2H8zM4 10h2v2H4zM11 9h1v1h-1z"/></svg>
+      <span>Moon Cookie</span></button></li>
+    <li><button class="ik-save-point-snacks__item" type="button" data-ik-name="Rice Triangle" data-ik-hp="14" data-ik-mp="0" data-ik-line="Plain, perfect, a little salty. HP up.">
+      <svg viewBox="0 0 16 16" shape-rendering="crispEdges" aria-hidden="true"><path fill="#f5f5ee" d="M7 2h2v1h1v2h1v2h1v2h1v2h1v2H1v-2h1v-2h1V7h1V5h1V3h1z"/><path fill="#d6d6c8" d="M2 12h12v1H2z"/><path fill="#22332b" d="M4 9h8v5H4z"/><path fill="#3f5a4b" d="M4 9h8v1H4z"/></svg>
+      <span>Rice Triangle</span></button></li>
+    <li><button class="ik-save-point-snacks__item" type="button" data-ik-name="Berry Slice" data-ik-hp="12" data-ik-mp="8" data-ik-line="Sweet, soft, slightly dangerous to your diet. Saved anyway.">
+      <svg viewBox="0 0 16 16" shape-rendering="crispEdges" aria-hidden="true"><path fill="#e9567c" d="M7 1h2v2H7z"/><path fill="#fff4e0" d="M1 6h14v3H1z"/><path fill="#f7c9d6" d="M1 4h14v2H1z"/><path fill="#fff4e0" d="M1 9h14v1H1z"/><path fill="#c98a4a" d="M1 10h14v4H1z"/><path fill="#a86d34" d="M1 13h14v1H1z"/></svg>
+      <span>Berry Slice</span></button></li>
+    <li><button class="ik-save-point-snacks__item" type="button" data-ik-name="Noodle Cup" data-ik-hp="18" data-ik-mp="3" data-ik-line="Three minutes. You counted every one of them.">
+      <svg viewBox="0 0 16 16" shape-rendering="crispEdges" aria-hidden="true"><path fill="#f2d16b" d="M3 3h10v2H3zM4 2h2v1H4zM8 1h2v2H8z"/><path fill="#e6553e" d="M2 5h12l-1 9H3z"/><path fill="#fff" d="M4 8h8v2H4z"/><path fill="#2b2a45" d="M6 8h1v2H6zM9 8h1v2H9z"/></svg>
+      <span>Noodle Cup</span></button></li>
+  </ul>
+  <p class="ik-save-point-snacks__log" role="status" aria-live="polite">Nothing eaten yet. The crystal hums, waiting.</p>
+  <div class="ik-save-point-snacks__actions">
+    <button class="ik-save-point-snacks__btn" type="button" data-ik-save>Save game</button>
+    <button class="ik-save-point-snacks__btn ik-save-point-snacks__btn--quiet" type="button" data-ik-reset>New game</button>
+    <p class="ik-save-point-snacks__file" data-ik-file>Slot 1: empty</p>
+  </div>
+</section>
+<!-- ik:end -->
+</main>
+<script src="script.js"></script>
+</body>
+</html>

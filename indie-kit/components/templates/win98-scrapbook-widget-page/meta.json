@@ -3,7 +3,7 @@
   "name": "Win98 scrapbook widget page",
   "category": "templates",
   "pattern": "home-page-template",
-  "summary": "Very long grey-bevel scrapbook home page: section boxes, notice, radio, poll, webring dialog, minesweeper, drawing pad, doodle wall and a cow machine.",
+  "summary": "Very long grey-bevel scrapbook home page: section boxes, notice, radio, poll, webring dialog, mine game, drawing pad, doodle wall and a cow machine.",
   "tags": ["template", "homepage", "win98", "scrapbook", "widgets", "minesweeper", "drawing", "poll"],
   "aesthetics": ["os-retro", "90s", "maximalist", "handmade"],
   "provenance": "observed",

@@ -1,0 +1,3 @@
+{"site":"kwsx.neocities.org","url":"https://kwsx.neocities.org","title":"KWSX Radio","fetched":["https://kwsx.neocities.org/"],"summary":"Radio station page that read as nearly empty: a single screen thumbnail, canonical pointing to a separate radio domain.","aesthetics":["radio"],"palette":[],"fonts":[],"layout":"Single image only.","elements":[
+{"pattern":"player-radio-tuner","category":"audio","where":"https://kwsx.neocities.org/","desc":"Station branding with a screen thumbnail; player itself not visible.","standout":false}],
+"third_party":[],"notable":"Nothing further readable."}

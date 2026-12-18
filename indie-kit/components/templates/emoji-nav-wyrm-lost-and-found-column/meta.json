@@ -1,0 +1,28 @@
+{
+  "id": "templates/emoji-nav-wyrm-lost-and-found-column",
+  "name": "Emoji nav wyrm burrow (lost & found column)",
+  "category": "templates",
+  "pattern": "home-page-template",
+  "summary": "Single-column personal hub with an emoji nav row, a small dragon banner, sparkle self-description, guestbook scrap and a lost-and-found grid.",
+  "tags": ["template", "home", "emoji", "personal", "guestbook", "changelog"],
+  "aesthetics": ["handmade", "kawaii", "zine"],
+  "provenance": "observed",
+  "sources": [
+    { "site": "angelogistics.neocities.org", "url": "https://angelogistics.neocities.org", "note": "Borrows the stacked single-column order (emoji nav, banner, intro, art links, guestbook, image grid, dated updates, quirky footer) and its playful creature-owner mood." }
+  ],
+  "tokens": {
+    "--ik-bg": "page surface",
+    "--ik-surface": "section box background",
+    "--ik-text": "body text",
+    "--ik-accent": "links and bullets",
+    "--ik-border": "box borders",
+    "--ik-heading-font": "heading font",
+    "--ik-body-font": "body font",
+    "--ik-glow": "banner title and button colour"
+  },
+  "slots": ["nav", "banner", "intro", "likes", "art links", "guestbook", "lost and found", "updates", "footer"],
+  "js": true,
+  "motion": "css",
+  "a11y": "Real links, buttons and a labelled input; claimed items use aria-pressed; the banner bob stops under reduced motion.",
+  "seen_on": []
+}

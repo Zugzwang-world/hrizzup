@@ -21,7 +21,7 @@
   --ik-screen: #d9d4c0;
   --ik-change-time: 0.45s;
   width: 100%;
-  min-height: 100vh;
+  min-height: 30rem;
   display: grid;
   place-items: center;
   font-family: var(--ik-font);
@@ -101,3 +101,6 @@
   .ik-slide-projector__slide,
   .ik-slide-projector__dust { animation: none; }
 }
+
+/* Demo only: the stage fills the viewport; lifted, the block keeps its own rem height. */
+.ik-demo__stage .ik-slide-projector { min-height: 100vh; }

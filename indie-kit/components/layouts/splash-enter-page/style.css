@@ -112,6 +112,9 @@
   from { opacity: 0; transform: scale(0.92); }
   to { opacity: 1; transform: none; }
 }
+@media (max-width: 480px) {
+  .ik-splash-enter-page__tape { white-space: normal; letter-spacing: 0.06em; line-height: 1.3; }
+}
 @media (prefers-reduced-motion: reduce) {
   .ik-splash-enter-page__door { transition: none; }
   .ik-splash-enter-page__enter, .ik-splash-enter-page__inside.is-arriving { animation: none; }

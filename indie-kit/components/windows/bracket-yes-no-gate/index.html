@@ -1,0 +1,33 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Bracket yes/no gate - indie-kit</title>
+<link rel="stylesheet" href="style.css">
+</head>
+<body class="ik-demo">
+<main class="ik-demo__stage">
+<div class="ik-demo__site" id="ik-demo-site" hidden>
+  <h1>the bone room</h1>
+  <p>you chose to come in. mind the shelves; everything here is a drawing of a thing, not a thing.</p>
+  <p><a href="#" class="ik-demo__again">&lt; back to the gate</a></p>
+</div>
+<!-- ik:start -->
+<section class="ik-bracket-yes-no-gate" role="dialog" aria-modal="false" aria-labelledby="ik-bracket-gate-title" data-ik-remember="false">
+  <p class="ik-bracket-yes-no-gate__rule" aria-hidden="true">+----------------------------------+</p>
+  <h1 class="ik-bracket-yes-no-gate__title" id="ik-bracket-gate-title">before you enter</h1>
+  <p class="ik-bracket-yes-no-gate__text">this site shows drawings of bones, skulls and preserved animals. nothing real, but it can be a lot.</p>
+  <p class="ik-bracket-yes-no-gate__ask">do you wish to proceed?</p>
+  <p class="ik-bracket-yes-no-gate__choices">
+    <button type="button" class="ik-bracket-yes-no-gate__btn ik-bracket-yes-no-gate__btn--yes" data-ik-choice="yes">[ &gt; yes ]</button>
+    <button type="button" class="ik-bracket-yes-no-gate__btn ik-bracket-yes-no-gate__btn--no" data-ik-choice="no">[ &gt; no ]</button>
+  </p>
+  <p class="ik-bracket-yes-no-gate__reply" role="status" aria-live="polite"></p>
+  <p class="ik-bracket-yes-no-gate__rule" aria-hidden="true">+----------------------------------+</p>
+</section>
+<!-- ik:end -->
+</main>
+<script src="script.js"></script>
+</body>
+</html>

@@ -1,0 +1,78 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Fanclub doodle booth - indie-kit</title>
+<link rel="stylesheet" href="style.css">
+</head>
+<body class="ik-demo">
+<main class="ik-demo__stage">
+<!-- ik:start -->
+<section class="ik-fanclub-doodle-booth" aria-labelledby="ik-fdb-h" data-ik-max="12">
+  <h2 class="ik-fanclub-doodle-booth__h" id="ik-fdb-h">fanclubs</h2>
+  <p class="ik-fanclub-doodle-booth__sub">members of the Marmalade Moth Appreciation Society, drawn by hand</p>
+  <button class="ik-fanclub-doodle-booth__open" type="button" aria-expanded="true" aria-controls="ik-fdb-booth">&#9998; click here to leave a doodle</button>
+  <div class="ik-fanclub-doodle-booth__booth" id="ik-fdb-booth">
+    <canvas class="ik-fanclub-doodle-booth__canvas" width="320" height="220" aria-label="Doodle canvas. Draw with a pointer, or use the stamp buttons with the keyboard."></canvas>
+    <div class="ik-fanclub-doodle-booth__tools">
+      <div class="ik-fanclub-doodle-booth__group" role="group" aria-label="Colour">
+        <button type="button" class="ik-fanclub-doodle-booth__swatch" data-ik-color="#2b2140" aria-label="Ink" aria-pressed="true"></button>
+        <button type="button" class="ik-fanclub-doodle-booth__swatch" data-ik-color="#e0453a" aria-label="Tomato" aria-pressed="false"></button>
+        <button type="button" class="ik-fanclub-doodle-booth__swatch" data-ik-color="#f2a900" aria-label="Marigold" aria-pressed="false"></button>
+        <button type="button" class="ik-fanclub-doodle-booth__swatch" data-ik-color="#1a9a8a" aria-label="Teal" aria-pressed="false"></button>
+        <button type="button" class="ik-fanclub-doodle-booth__swatch" data-ik-color="#8a4fd0" aria-label="Grape" aria-pressed="false"></button>
+      </div>
+      <div class="ik-fanclub-doodle-booth__group" role="group" aria-label="Brush size">
+        <button type="button" class="ik-fanclub-doodle-booth__tool" data-ik-size="2" aria-pressed="false">thin</button>
+        <button type="button" class="ik-fanclub-doodle-booth__tool" data-ik-size="5" aria-pressed="true">mid</button>
+        <button type="button" class="ik-fanclub-doodle-booth__tool" data-ik-size="11" aria-pressed="false">fat</button>
+      </div>
+      <div class="ik-fanclub-doodle-booth__group" role="group" aria-label="Stamps">
+        <button type="button" class="ik-fanclub-doodle-booth__tool" data-ik-stamp="star" aria-label="Stamp a star">&#9733;</button>
+        <button type="button" class="ik-fanclub-doodle-booth__tool" data-ik-stamp="heart" aria-label="Stamp a heart">&#9829;</button>
+        <button type="button" class="ik-fanclub-doodle-booth__tool" data-ik-stamp="face" aria-label="Stamp a smiley">&#9786;</button>
+      </div>
+      <div class="ik-fanclub-doodle-booth__group">
+        <button type="button" class="ik-fanclub-doodle-booth__tool" data-ik-undo>undo</button>
+        <button type="button" class="ik-fanclub-doodle-booth__tool" data-ik-clear>clear</button>
+        <button type="button" class="ik-fanclub-doodle-booth__pin" data-ik-pin>pin it!</button>
+      </div>
+    </div>
+  </div>
+  <ul class="ik-fanclub-doodle-booth__wall" data-ik-wall aria-label="Pinned doodles">
+    <li class="ik-fanclub-doodle-booth__note ik-fanclub-doodle-booth__note--seed">
+      <svg viewBox="0 0 160 110" role="img" aria-label="A drawing of a smiling moth with big antennae">
+        <rect width="160" height="110" fill="#fffaf0"/>
+        <path d="M80 30c-20-22-52-10-50 14 2 22 34 22 50 6 16 16 48 16 50-6 2-24-30-36-50-14z" fill="#f2a900" stroke="#2b2140" stroke-width="3" stroke-linejoin="round"/>
+        <ellipse cx="80" cy="62" rx="8" ry="24" fill="#8a4fd0" stroke="#2b2140" stroke-width="3"/>
+        <path d="M76 38q-8-18-18-18M84 38q8-18 18-18" fill="none" stroke="#2b2140" stroke-width="3" stroke-linecap="round"/>
+        <circle cx="77" cy="56" r="2" fill="#2b2140"/><circle cx="83" cy="56" r="2" fill="#2b2140"/>
+      </svg>
+      <span>member no. 1</span>
+    </li>
+    <li class="ik-fanclub-doodle-booth__note ik-fanclub-doodle-booth__note--seed">
+      <svg viewBox="0 0 160 110" role="img" aria-label="A drawing of a lamp with a star above it">
+        <rect width="160" height="110" fill="#fffaf0"/>
+        <path d="M58 70l12-34h20l12 34z" fill="#e0453a" stroke="#2b2140" stroke-width="3" stroke-linejoin="round"/>
+        <path d="M80 70v26M64 98h32" stroke="#2b2140" stroke-width="4" stroke-linecap="round"/>
+        <path d="M118 22l4 9 10 1-8 7 3 10-9-6-9 6 3-10-8-7 10-1z" fill="#f2a900" stroke="#2b2140" stroke-width="2.5" stroke-linejoin="round"/>
+      </svg>
+      <span>member no. 2</span>
+    </li>
+    <li class="ik-fanclub-doodle-booth__note ik-fanclub-doodle-booth__note--seed">
+      <svg viewBox="0 0 160 110" role="img" aria-label="A drawing of a wobbly teal heart">
+        <rect width="160" height="110" fill="#fffaf0"/>
+        <path d="M80 92C20 56 36 16 62 24c10 3 15 10 18 18 3-8 8-15 18-18 26-8 42 32-18 68z" fill="#1a9a8a" stroke="#2b2140" stroke-width="3" stroke-linejoin="round"/>
+        <path d="M52 40q6-8 14-6" stroke="#fffaf0" stroke-width="4" fill="none" stroke-linecap="round"/>
+      </svg>
+      <span>member no. 3</span>
+    </li>
+  </ul>
+  <p class="ik-fanclub-doodle-booth__msg" role="status" aria-live="polite"></p>
+</section>
+<!-- ik:end -->
+</main>
+<script src="script.js"></script>
+</body>
+</html>

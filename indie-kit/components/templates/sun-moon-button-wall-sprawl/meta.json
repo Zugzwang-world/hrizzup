@@ -1,0 +1,31 @@
+{
+  "id": "templates/sun-moon-button-wall-sprawl",
+  "name": "Sun and moon sprawl home page",
+  "category": "templates",
+  "pattern": "home-page-template",
+  "summary": "A long maximalist hand-built home page with a sun/moon theme switch, button wall, webrings, feedable pets and a geek-code block.",
+  "tags": ["template", "homepage", "button-wall", "webring", "pets", "theme-switch"],
+  "aesthetics": ["web1", "maximalist", "handmade"],
+  "provenance": "observed",
+  "sources": [
+    { "site": "shens.world", "url": "https://shens.world", "note": "Borrows the structure and mood of a long personal page with a repeated nav, pets, a button wall, webrings and a geek-code section." }
+  ],
+  "tokens": {
+    "--ik-bg": "page background",
+    "--ik-surface": "box background",
+    "--ik-surface-alt": "stripes and secondary surfaces",
+    "--ik-text": "body text and nav bar",
+    "--ik-link": "link colour",
+    "--ik-accent": "highlight colour",
+    "--ik-border": "frames and bevels",
+    "--ik-led": "counter and code text colour",
+    "--ik-led-bg": "counter and code background",
+    "--ik-heading-font": "heading font stack",
+    "--ik-body-font": "body font stack",
+    "--ik-mono-font": "monospace font stack"
+  },
+  "slots": ["site title and tagline", "nav links", "about text", "update entries", "mood options", "pet names", "badge labels", "webring names", "geek code", "footer text"],
+  "js": true,
+  "motion": "css",
+  "a11y": "Real buttons and links with visible focus, aria-pressed on the theme switch, live regions for mood and pets; reduced motion stops the spinning sun, bobbing pets and hunger timer."
+}

@@ -1,17 +1,47 @@
 {
   "category": "text-effects",
-  "generated": "2026-12-18T12:39:33.860Z",
-  "observed_patterns": 7,
+  "generated": "2026-12-18T14:25:14.961Z",
+  "observed_patterns": 16,
   "patterns": [
     {
       "pattern": "decorated-unicode-headings",
       "hint": "headings framed with symbols and kaomoji",
-      "count": 4,
+      "count": 14,
       "observations": [
+        {
+          "site": "corru.works",
+          "where": "https://corru.works/",
+          "desc": "Headings like !!_CORRU__NEWS_!! and .._CORRU__WORKS_...",
+          "standout": true
+        },
+        {
+          "site": "fauux.neocities.org",
+          "where": "https://fauux.neocities.org/",
+          "desc": "Title in fullwidth characters framed by bracket glyphs and wave symbols.",
+          "standout": true
+        },
+        {
+          "site": "letslearntogether.neocities.org",
+          "where": "https://letslearntogether.neocities.org/",
+          "desc": "Each of 14 nav links is prefixed with a different symbol (check, star, note, sigma, peace sign, infinity, heart) and some carry parenthetical descriptions.",
+          "standout": true
+        },
         {
           "site": "axayacatl.neocities.org",
           "where": "https://axayacatl.neocities.org/realms",
           "desc": "Headings and paragraphs use combining marks and strikethrough characters as ornament.",
+          "standout": false
+        },
+        {
+          "site": "calzonie.neocities.org",
+          "where": "https://calzonie.neocities.org/",
+          "desc": "Greetings in several languages with stretched letters as heading lines.",
+          "standout": false
+        },
+        {
+          "site": "cloverbell.neocities.org",
+          "where": "https://cloverbell.neocities.org/",
+          "desc": "Titles in decorative bracket glyphs.",
           "standout": false
         },
         {
@@ -27,9 +57,64 @@
           "standout": false
         },
         {
+          "site": "forestfolke.neocities.org",
+          "where": "https://forestfolke.neocities.org/",
+          "desc": "Welcome divider written with spaced letters; snowflake and circle glyph divider at foot.",
+          "standout": false
+        },
+        {
+          "site": "kry.pt",
+          "where": "https://kry.pt/",
+          "desc": "Site name set in stylized Unicode letters as a heading link into the main section.",
+          "standout": false
+        },
+        {
+          "site": "starry-knight.neocities.org",
+          "where": "https://starry-knight.neocities.org/",
+          "desc": "Kaomoji faces in text.",
+          "standout": false
+        },
+        {
           "site": "sweetheartmemory.neocities.org",
           "where": "https://sweetheartmemory.neocities.org/home",
           "desc": "Large playful lowercase heading framed by symbols.",
+          "standout": false
+        },
+        {
+          "site": "swirl.neocities.org",
+          "where": "https://swirl.neocities.org/",
+          "desc": "Goodbye line with date and a music-note kaomoji as sign-off.",
+          "standout": false
+        },
+        {
+          "site": "tofokyo.com",
+          "where": "https://tofokyo.com/",
+          "desc": "Site name framed with star symbols in welcome banner.",
+          "standout": false
+        }
+      ]
+    },
+    {
+      "pattern": "ascii-art-banner",
+      "hint": "ASCII banner that scales",
+      "count": 3,
+      "observations": [
+        {
+          "site": "eldritchdata.neocities.org",
+          "where": "https://eldritchdata.neocities.org/",
+          "desc": "ASCII banner at the top beside a system-info panel.",
+          "standout": true
+        },
+        {
+          "site": "exo.pet",
+          "where": "https://exo.pet/",
+          "desc": "Large block-character ASCII logo as footer.",
+          "standout": true
+        },
+        {
+          "site": "freckleskies.neocities.org",
+          "where": "https://freckleskies.neocities.org/home",
+          "desc": "Code-block ASCII banner serving as the page title.",
           "standout": false
         }
       ]
@@ -54,15 +139,15 @@
       ]
     },
     {
-      "pattern": "ascii-art-banner",
-      "hint": "ASCII banner that scales",
+      "pattern": "corrupted-text-hover",
+      "hint": "text corrupts on hover",
       "count": 1,
       "observations": [
         {
-          "site": "freckleskies.neocities.org",
-          "where": "https://freckleskies.neocities.org/home",
-          "desc": "Code-block ASCII banner serving as the page title.",
-          "standout": false
+          "site": "ohmi.art",
+          "where": "https://ohmi.art/",
+          "desc": "Glitched text block with stacked diacritics as corrupted text.",
+          "standout": true
         }
       ]
     },
@@ -93,6 +178,58 @@
       ]
     },
     {
+      "pattern": "neon-glow-sign",
+      "hint": "flickering neon sign",
+      "count": 1,
+      "observations": [
+        {
+          "site": "divergentrays.com",
+          "where": "https://divergentrays.com/",
+          "desc": "Welcome banner of a palm tree in an oval with flashing neon lettering in blue, green, red and warm white.",
+          "standout": true
+        }
+      ]
+    },
+    {
+      "pattern": "new:all-caps-dialogue-link",
+      "hint": "",
+      "count": 1,
+      "observations": [
+        {
+          "site": "ourpleguy.neocities.org",
+          "where": "https://ourpleguy.neocities.org/",
+          "desc": "Long block of all-caps dialogue that is itself the link to a story page.",
+          "standout": true
+        }
+      ]
+    },
+    {
+      "pattern": "new:filename-exe-headings",
+      "hint": "",
+      "count": 1,
+      "observations": [
+        {
+          "site": "ohmi.art",
+          "where": "https://ohmi.art/",
+          "desc": "Headings written as program names such as 'Have_You_Seen_Her.exe'.",
+          "standout": false
+        }
+      ]
+    },
+    {
+      "pattern": "new:question-sign-off",
+      "hint": "",
+      "count": 1,
+      "observations": [
+        {
+          "site": "lainzine.org",
+          "where": "https://lainzine.org/",
+          "desc": "Closing Japanese line asking if you are real, then what is Real?",
+          "standout": true
+        }
+      ]
+    },
+    {
       "pattern": "new:rotating-header-lines",
       "hint": "",
       "count": 1,
@@ -101,6 +238,32 @@
           "site": "midifreak.online",
           "where": "https://midifreak.online/",
           "desc": "Header shows rotating text lines, likely script-driven.",
+          "standout": false
+        }
+      ]
+    },
+    {
+      "pattern": "new:struck-through-nav-label",
+      "hint": "",
+      "count": 1,
+      "observations": [
+        {
+          "site": "letslearntogether.neocities.org",
+          "where": "https://letslearntogether.neocities.org/",
+          "desc": "A menu label 'Daily' is struck through to read 'Blog', showing the site's rename history.",
+          "standout": false
+        }
+      ]
+    },
+    {
+      "pattern": "new:y2k-countdown-notice",
+      "hint": "",
+      "count": 1,
+      "observations": [
+        {
+          "site": "jamesland.org",
+          "where": "https://jamesland.org/",
+          "desc": "Joke line telling visitors to turn their computer off before midnight on 12/31/99.",
           "standout": false
         }
       ]
@@ -117,6 +280,32 @@
           "standout": false
         }
       ]
+    },
+    {
+      "pattern": "sparkle-glitter-text",
+      "hint": "twinkling sparkles on text",
+      "count": 1,
+      "observations": [
+        {
+          "site": "y2kid.xyz",
+          "where": "https://y2kid.xyz/",
+          "desc": "Two mirrored angel GIFs flanking the intro.",
+          "standout": false
+        }
+      ]
+    },
+    {
+      "pattern": "wordart-styles",
+      "hint": "several classic word-art looks",
+      "count": 1,
+      "observations": [
+        {
+          "site": "artwork.neocities.org",
+          "where": "https://artwork.neocities.org/",
+          "desc": "Uppercase, letter-spaced title flanked by flower symbols.",
+          "standout": false
+        }
+      ]
     }
   ],
   "taxonomy_patterns_not_seen": [
@@ -126,10 +315,7 @@
     "wave-bounce-letters",
     "typewriter-typing",
     "glitch-text",
-    "neon-glow-sign",
     "extruded-3d-text",
-    "wordart-styles",
-    "sparkle-glitter-text",
     "shake-jitter-text",
     "scramble-decode-text",
     "flame-text",
@@ -144,7 +330,6 @@
     "scrolling-tab-title",
     "arcade-shadow-text",
     "handwriting-draw",
-    "corrupted-text-hover",
     "vertical-text-columns",
     "count-up-number",
     "circular-text-rotating",

@@ -10,7 +10,7 @@
     const title = q('__sheet-title');
     const body = q('__sheet-body');
     const open = q('__sheet-open');
-    cells.forEach((cell) => cell.addEventListener('click', () => {
+    const pick = (cell) => {
       cells.forEach((c) => c.setAttribute('aria-pressed', String(c === cell)));
       const d = cell.dataset;
       title.textContent = `Sheet ${d.sheet}: ${d.name}`;
@@ -18,7 +18,11 @@
       const b = (n, t) => { const s = document.createElement('b'); s.textContent = n; body.append(s, ` ${t}`); };
       b(d.rail, 'railway maps, '); b(d.mine, 'mine plans, '); b(d.air, 'airfields.');
       open.hidden = false;
-    }));
+    };
+    cells.forEach((cell) => cell.addEventListener('click', () => pick(cell)));
+    // Show one sheet at rest so the panel never starts empty.
+    const first = cells.find((c) => c.getAttribute('aria-pressed') === 'true') || cells[0];
+    if (first) pick(first);
 
     // Search and kind filter.
     const input = q('__query');

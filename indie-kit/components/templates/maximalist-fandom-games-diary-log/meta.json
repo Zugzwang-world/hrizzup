@@ -1,0 +1,35 @@
+{
+  "id": "templates/maximalist-fandom-games-diary-log",
+  "name": "Maximalist games diary with quarterly logs",
+  "category": "templates",
+  "pattern": "home-page-template",
+  "summary": "Cluttered fandom games diary: notice boxes, critter strip, status note, games list, bio, tile wall, quarterly logs, picture email and a dated footer.",
+  "tags": ["template", "diary", "games", "fandom", "maximalist", "logs", "gallery"],
+  "aesthetics": ["maximalist", "handmade", "scene"],
+  "provenance": "observed",
+  "sources": [
+    {
+      "site": "unexplainedsightingsofcowboys.neocities.org",
+      "url": "https://unexplainedsightingsofcowboys.neocities.org",
+      "note": "Borrows the long cluttered single page: a notice under the banner, a strip and wall of small unlabelled character tiles, a games list split by play style, and logs grouped by year and quarter."
+    }
+  ],
+  "tokens": {
+    "--ik-page-bg": "page behind everything",
+    "--ik-surface": "cream panel colour",
+    "--ik-text": "ink text colour",
+    "--ik-accent": "hot pink accent",
+    "--ik-accent-2": "cyan accent",
+    "--ik-accent-3": "lime accent",
+    "--ik-warn": "caution yellow",
+    "--ik-border": "panel outline",
+    "--ik-heading-font": "heading font",
+    "--ik-body-font": "body font",
+    "--ik-wiggle": "tile wiggle speed"
+  },
+  "slots": ["banner", "notices", "strip", "status", "games", "about", "gallery", "logs", "contact", "footer"],
+  "js": true,
+  "motion": "css",
+  "a11y": "Spoiler reveal is a toggle button with aria-pressed; logs use details; email image has a text label; marquee is decorative and stops under reduced motion.",
+  "seen_on": []
+}

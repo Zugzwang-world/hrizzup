@@ -42,6 +42,7 @@
 .ik-viewing-caveats-spec-sheet__foot { margin: 14px 0 0; font: 11px var(--ik-mono); letter-spacing: 0.08em; border-top: 2px dashed var(--ik-rule); padding-top: 8px; }
 @media (max-width: 560px) {
   .ik-viewing-caveats-spec-sheet__table, .ik-viewing-caveats-spec-sheet__table tbody, .ik-viewing-caveats-spec-sheet__table tr, .ik-viewing-caveats-spec-sheet__table td, .ik-viewing-caveats-spec-sheet__table th { display: block; width: auto !important; }
+  .ik-viewing-caveats-spec-sheet__cap { display: block; }
   .ik-viewing-caveats-spec-sheet__table thead { position: absolute; left: -9999px; }
   .ik-viewing-caveats-spec-sheet__table tr { margin-bottom: 12px; }
 }

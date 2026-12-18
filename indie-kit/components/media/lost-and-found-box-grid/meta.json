@@ -1,0 +1,27 @@
+{
+  "id": "media/lost-and-found-box-grid",
+  "name": "Lost and found box grid",
+  "category": "media",
+  "pattern": "lost-and-found-grid",
+  "summary": "Two rows of five drawn thumbnails in a cardboard lost-and-found box; tap one to read its tag and claim it.",
+  "tags": ["grid", "thumbnails", "lost and found", "box", "gallery", "tags"],
+  "aesthetics": ["handmade", "stationery", "scene"],
+  "provenance": "observed",
+  "sources": [{"site": "angelogistics.neocities.org", "url": "https://angelogistics.neocities.org/", "note": "Two rows of five thumbnails framed as a lost and found box."}],
+  "tokens": {
+    "--ik-box": "cardboard colour",
+    "--ik-box-dark": "box edge colour",
+    "--ik-label": "label paper colour",
+    "--ik-ink": "ink colour",
+    "--ik-tag": "item tag colour",
+    "--ik-string": "string and claim colour",
+    "--ik-font": "body font",
+    "--ik-label-font": "box label font",
+    "--ik-wobble": "hover movement speed"
+  },
+  "slots": ["ten item buttons with data-name and data-where", "inline SVG art for each item", "box label"],
+  "js": true,
+  "motion": "css",
+  "a11y": "Each item is a button with a text name and a pressed state; messages are in a polite live region; hover movement stops under reduced motion.",
+  "seen_on": []
+}

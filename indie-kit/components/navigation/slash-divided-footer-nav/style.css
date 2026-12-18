@@ -12,18 +12,18 @@
 .ik-demo__sheet {
   width: min(100%, 780px);
   box-sizing: border-box;
-  padding: 36px clamp(16px, 5vw, 48px) 26px;
+  padding: 26px clamp(16px, 5vw, 44px) 22px;
   background: #fbf6ea;
   border: 2px solid #2a2118;
   box-shadow: 8px 8px 0 #2a2118;
   color: #2a2118;
   font-family: Georgia, serif;
 }
-.ik-demo__title { margin: 0; font-size: clamp(34px, 8vw, 64px); font-weight: normal; letter-spacing: -0.02em; font-style: italic; }
-.ik-demo__tag { margin: 4px 0 18px; font-size: 16px; color: #5a4a38; }
+.ik-demo__title { margin: 0; font-size: clamp(32px, 7vw, 52px); font-weight: normal; letter-spacing: -0.02em; font-style: italic; }
+.ik-demo__tag { margin: 2px 0 14px; font-size: 16px; color: #5a4a38; }
 .ik-demo__art { border: 2px solid #2a2118; background: #f4d9a9; line-height: 0; }
-.ik-demo__svg { width: 100%; height: auto; display: block; }
-.ik-demo__blurb { margin: 18px 0 30px; font-size: 18px; line-height: 1.55; max-width: 560px; }
+.ik-demo__svg { width: 100%; height: clamp(110px, 24vw, 190px); display: block; }
+.ik-demo__blurb { margin: 14px 0 22px; font-size: 17px; line-height: 1.55; max-width: 560px; }
 
 /* Component */
 .ik-slash-divided-footer-nav {

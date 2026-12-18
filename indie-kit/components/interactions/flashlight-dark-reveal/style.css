@@ -150,3 +150,11 @@
   .ik-flashlight-dark-reveal__dark,
   .ik-flashlight-dark-reveal__glow { transition: none; }
 }
+
+@media (max-width: 480px) {
+  .ik-flashlight-dark-reveal__scene { min-height: 780px; }
+  .ik-flashlight-dark-reveal__item--hands { left: 6%; top: 30%; }
+  .ik-flashlight-dark-reveal__item--chest { right: 6%; top: 42%; }
+  .ik-flashlight-dark-reveal__item--shrooms { left: 6%; bottom: 5%; }
+  .ik-flashlight-dark-reveal__item--map { left: 40%; bottom: 20%; }
+}

@@ -1,16 +1,18 @@
 # Boot code loading text
-A full-screen start-up sequence: a BIOS banner, a "Starting Pebble_" heading, typed system-check lines, a block progress bar and an enter link.
+A full-screen start-up sequence: a BIOS banner, a "Starting Pebble" heading with a blinking cursor, typed system-check lines, a block progress bar and an enter link.
 
 ## What it is
 An intro screen that behaves like an old computer starting up. A heading with a blinking underscore cursor sits over a log of silly checks ("feed the guestbook ... fed") that types itself out, while a chunky block bar fills. When it finishes, an "Enter the site" link and a Reboot button appear.
 
 ## Seen on
-[win99.dev](https://win99.dev/): a start-up message in code-style lettering ("Starting Windows_"). Ours is an original rebuild of the idea, with its own invented system and text.
+[win99.dev](https://win99.dev/): a start-up message in code-style lettering (a "Starting ..." line with a trailing underscore cursor). Ours is an original rebuild of the idea, with its own invented system and text.
 
 ## Anatomy
 - `.ik-boot-code-loading-text` - root; `data-ik-speed` is milliseconds per character
 - `__bios` - top banner; `__head` - the "Starting ..." heading with cursor
+- `__body` - wraps the log and the side panel; they stack on narrow screens
 - `__log` - the typed lines, read from its `data-ik-lines` attribute, one per line
+- `__panel` - a boxed system summary: `__logo` (ASCII pebble) and `__spec` (a `<dl>` of invented hardware lines)
 - `__meter` and `__fill` - the progress bar
 - `__foot` - `__status`, `__skip`, `__enter`, `__again`
 
@@ -24,7 +26,7 @@ An intro screen that behaves like an old computer starting up. A heading with a 
 | `--ik-size` | base text size |
 | `--ik-cursor-speed` | cursor blink period |
 
-Slots: heading, banner text, the lines in `data-ik-lines` (use `.....` to get a coloured dotted leader and result), `data-ik-speed`, the enter link target.
+Slots: heading, banner text, the side panel's logo and spec lines, the lines in `data-ik-lines` (use `.....` to get a coloured dotted leader and result), `data-ik-speed`, the enter link target.
 
 ## Behaviour
 The script types each line, pausing briefly between lines, and fills the bar by progress. Skip (button or Escape) completes it instantly; Reboot replays it. Typing pauses while the tab is hidden. Nothing is stored. With reduced motion the finished screen is shown straight away and the cursor does not blink.

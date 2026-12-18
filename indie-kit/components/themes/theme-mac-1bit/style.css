@@ -65,3 +65,6 @@
 .ik-theme-mac-1bit__can--small{width:clamp(40px,7vw,56px);opacity:1}
 .ik-theme-mac-1bit__doodle figcaption{flex:1 1 14em;min-width:0}
 .ik-theme-mac-1bit__doodle figcaption b{font-family:var(--ik-heading-font)}
+
+/* Phone: keep the tagline clear of the corner icon */
+@media (max-width:480px){.ik-theme-mac-1bit__banner{padding-right:60px}}

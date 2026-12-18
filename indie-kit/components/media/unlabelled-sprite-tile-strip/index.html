@@ -1,0 +1,27 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Unlabelled sprite tile strip - indie-kit</title>
+<link rel="stylesheet" href="style.css">
+</head>
+<body class="ik-demo">
+<main class="ik-demo__stage">
+<!-- ik:start -->
+<section class="ik-unlabelled-sprite-tile-strip" aria-labelledby="ik-ustp-h">
+  <h2 class="ik-unlabelled-sprite-tile-strip__h" id="ik-ustp-h">Sightings of the Small Folk</h2>
+  <p class="ik-unlabelled-sprite-tile-strip__sub">Most are unlabelled. Nobody has agreed on their names. Click one to give it a name of your own.</p>
+  <div class="ik-unlabelled-sprite-tile-strip__strip" data-ik-strip aria-hidden="true"><div class="ik-unlabelled-sprite-tile-strip__track" data-ik-track></div></div>
+  <ul class="ik-unlabelled-sprite-tile-strip__wall" data-ik-wall aria-label="Gallery of small characters"></ul>
+  <form class="ik-unlabelled-sprite-tile-strip__namer" data-ik-namer>
+    <label class="ik-unlabelled-sprite-tile-strip__label" for="ik-ustp-name" data-ik-which>Pick a sprite to name it</label>
+    <input class="ik-unlabelled-sprite-tile-strip__input" id="ik-ustp-name" type="text" maxlength="24" placeholder="sir wobble?" disabled>
+    <button class="ik-unlabelled-sprite-tile-strip__btn" type="submit" disabled>name it</button>
+  </form>
+</section>
+<!-- ik:end -->
+</main>
+<script src="script.js"></script>
+</body>
+</html>

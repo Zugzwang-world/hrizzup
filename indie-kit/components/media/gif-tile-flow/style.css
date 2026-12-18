@@ -21,7 +21,7 @@
   color: var(--ik-text);
   background: var(--ik-bg);
   width: 100%;
-  min-height: 100vh;
+  min-height: 30rem;
   box-sizing: border-box;
   padding: clamp(6px, 1.5vw, 12px);
 }
@@ -81,3 +81,6 @@
   .ik-gif-tile-flow__tile, .ik-gif-tile-flow__tile::before { animation: none !important; transition: none; }
   .ik-gif-tile-flow__tile:hover { transform: none; }
 }
+
+/* Demo only: the stage fills the viewport; lifted, the block keeps its own rem height. */
+.ik-demo__stage .ik-gif-tile-flow { min-height: 100vh; }

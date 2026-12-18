@@ -21,9 +21,10 @@
   --ik-lcd: #b9c98a;
   --ik-lcd-ink: #26301a;
   --ik-title: #3a2f60;
-  --ik-size: clamp(76px, 15vw, 128px);
+  --ik-size: clamp(76px, 16vw, 150px);
   font-family: var(--ik-font);
-  width: min(560px, 100%);
+  width: min(660px, 100%);
+  position: relative;
   box-sizing: border-box;
   padding: clamp(14px, 3vw, 28px);
   background: var(--ik-case);
@@ -31,6 +32,27 @@
   border-color: var(--ik-case-light) var(--ik-case-dark) var(--ik-case-dark) var(--ik-case-light);
   border-radius: 14px 14px 40px 14px;
   box-shadow: 8px 8px 0 rgba(0, 0, 0, 0.35);
+}
+/* Power LED and speaker slots on the gadget's case. */
+.ik-where-am-i-icon-grid::before {
+  content: "";
+  position: absolute;
+  top: clamp(14px, 3vw, 28px);
+  left: clamp(14px, 3vw, 28px);
+  width: 10px;
+  height: 10px;
+  border-radius: 50%;
+  background: var(--ik-tile-ink);
+  box-shadow: 0 0 6px var(--ik-tile-ink), inset -2px -2px 0 rgba(0, 0, 0, 0.25);
+}
+.ik-where-am-i-icon-grid::after {
+  content: "";
+  position: absolute;
+  top: clamp(14px, 3vw, 28px);
+  right: clamp(18px, 4vw, 36px);
+  width: 34px;
+  height: 12px;
+  background: repeating-linear-gradient(90deg, var(--ik-case-dark) 0 3px, transparent 3px 7px);
 }
 .ik-where-am-i-icon-grid__title {
   margin: 0 0 14px;

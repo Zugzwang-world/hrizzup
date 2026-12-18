@@ -1,0 +1,56 @@
+{
+  "id": "templates/paper-scrapbook-button-wall-shoutouts",
+  "name": "Paper scrapbook with button wall",
+  "category": "templates",
+  "pattern": "home-page-template",
+  "summary": "Writer-artist hub on speckled paper: banner, welcome, side nav, update log, link boxes, shoutout corner, a searchable wall of 132 88x31 buttons and a ring.",
+  "tags": [
+    "template",
+    "paper",
+    "button-wall",
+    "updates",
+    "shoutouts",
+    "webring",
+    "writer"
+  ],
+  "aesthetics": [
+    "stationery",
+    "handmade",
+    "zine",
+    "cottagecore"
+  ],
+  "provenance": "observed",
+  "sources": [
+    {
+      "site": "artivadar.neocities.org",
+      "url": "https://artivadar.neocities.org",
+      "note": "Borrows the stack of paper-textured sections: banner row, welcome, text navigation, update log, links, a shoutout corner and a huge friendly wall of small buttons."
+    }
+  ],
+  "tokens": {
+    "--ik-page-bg": "paper colour",
+    "--ik-surface": "lighter paper for boxes",
+    "--ik-text": "ink colour",
+    "--ik-accent": "red ink accent",
+    "--ik-accent-2": "teal link colour",
+    "--ik-border": "pencil outline",
+    "--ik-heading-font": "serif heading font",
+    "--ik-body-font": "body font",
+    "--ik-hand": "handwritten notes font",
+    "--ik-fibre": "paper fibre speckle"
+  },
+  "slots": [
+    "banner",
+    "welcome",
+    "nav",
+    "updates",
+    "links",
+    "shoutouts",
+    "button wall",
+    "ring",
+    "footer"
+  ],
+  "js": true,
+  "motion": "css",
+  "a11y": "Landmarks and ordered headings, current page marked, wall filter is a labelled search field with a polite count, doodles stop under reduced motion."
+}

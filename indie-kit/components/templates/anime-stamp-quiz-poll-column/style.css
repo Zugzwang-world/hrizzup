@@ -1,0 +1,87 @@
+.ik-demo { margin: 0; }
+.ik-demo__stage { min-height: 100vh; background-color: #fbe3ea; background-image: radial-gradient(#f6c4d3 2px, transparent 2.5px); background-size: 22px 22px; }
+
+.ik-anime-stamp-quiz-poll-column {
+  --ik-bg: #fff8f3;
+  --ik-surface: #ffffff;
+  --ik-text: #4a2f3a;
+  --ik-accent: #d9487a;
+  --ik-accent-2: #7a63d1;
+  --ik-border: #f2a7c0;
+  --ik-heading-font: "Comic Sans MS", "Comic Neue", "Chalkboard SE", cursive;
+  --ik-body-font: "Trebuchet MS", Tahoma, sans-serif;
+  max-width: 760px;
+  margin: 0 auto;
+  padding: 14px 16px 22px;
+  box-sizing: border-box;
+  background: var(--ik-bg);
+  color: var(--ik-text);
+  font-family: var(--ik-body-font);
+  font-size: 14px;
+  line-height: 1.4;
+  border-left: 4px dotted var(--ik-border);
+  border-right: 4px dotted var(--ik-border);
+}
+.ik-anime-stamp-quiz-poll-column * { box-sizing: border-box; }
+.ik-anime-stamp-quiz-poll-column h1,
+.ik-anime-stamp-quiz-poll-column h2,
+.ik-anime-stamp-quiz-poll-column h3 { font-family: var(--ik-heading-font); margin: 0; }
+.ik-anime-stamp-quiz-poll-column ul { list-style: none; margin: 0; padding: 0; }
+.ik-anime-stamp-quiz-poll-column a { color: var(--ik-accent-2); }
+.ik-anime-stamp-quiz-poll-column h2 { font-size: 17px; color: var(--ik-accent); margin-bottom: 6px; }
+.ik-anime-stamp-quiz-poll-column section,
+.ik-anime-stamp-quiz-poll-column footer { margin-top: 12px; background: var(--ik-surface); border: 2px dashed var(--ik-border); padding: 8px 12px; border-radius: 4px; }
+.ik-anime-stamp-quiz-poll-column__intro { text-align: center; }
+.ik-anime-stamp-quiz-poll-column__intro h1 { font-size: clamp(30px, 8vw, 46px); color: var(--ik-accent); text-shadow: 2px 2px 0 #ffd5e3; }
+.ik-anime-stamp-quiz-poll-column__intro p { margin: 4px auto 0; max-width: 46ch; }
+.ik-anime-stamp-quiz-poll-column__buttons { display: flex; flex-wrap: wrap; justify-content: center; gap: 6px; margin-top: 10px; }
+.ik-anime-stamp-quiz-poll-column__buttons a { padding: 3px 14px; background: #ffd5e3; color: var(--ik-text); text-decoration: none; border: 2px solid var(--ik-accent); border-radius: 12px; font-family: var(--ik-heading-font); }
+.ik-anime-stamp-quiz-poll-column__buttons a:hover, .ik-anime-stamp-quiz-poll-column__buttons a[aria-current] { background: var(--ik-accent); color: #fff; }
+.ik-anime-stamp-quiz-poll-column a:focus-visible, .ik-anime-stamp-quiz-poll-column button:focus-visible, .ik-anime-stamp-quiz-poll-column input:focus-visible { outline: 2px solid var(--ik-accent-2); outline-offset: 2px; }
+
+.ik-anime-stamp-quiz-poll-column__lists { display: grid; grid-template-columns: 1fr 1fr; gap: 12px; }
+.ik-anime-stamp-quiz-poll-column h3 { font-size: 13px; color: var(--ik-accent-2); }
+.ik-anime-stamp-quiz-poll-column__lists li::before { content: "\2605 "; color: var(--ik-accent); }
+
+.ik-anime-stamp-quiz-poll-column__stamps ul { display: flex; flex-wrap: wrap; gap: 8px; justify-content: center; }
+.ik-anime-stamp-quiz-poll-column__stamps li { width: 99px; height: 56px; position: relative; border: 2px solid var(--ik-text); background: var(--c); overflow: hidden; image-rendering: pixelated; }
+.ik-anime-stamp-quiz-poll-column__stamps li::before { content: ""; position: absolute; inset: 3px; border: 1px dashed #ffffffcc; }
+.ik-anime-stamp-quiz-poll-column__stamps i { position: absolute; left: 10px; bottom: 0; width: 28px; height: 30px; border-radius: 14px 14px 0 0; background: var(--h); box-shadow: inset 0 -12px 0 var(--k), 6px 8px 0 -4px #fff, 16px 8px 0 -4px #fff; }
+.ik-anime-stamp-quiz-poll-column__stamps span { position: absolute; right: 6px; bottom: 4px; font: bold 11px "Courier New", monospace; color: var(--ik-text); background: #ffffffcc; padding: 0 3px; }
+.ik-anime-stamp-quiz-poll-column__stamps .s1 { --c: #ffe0b8; --h: #8a5a3c; --k: #ffb7c9; }
+.ik-anime-stamp-quiz-poll-column__stamps .s2 { --c: #b8e0ff; --h: #2d3c6e; --k: #d9487a; }
+.ik-anime-stamp-quiz-poll-column__stamps .s3 { --c: #d4f0d0; --h: #9aa6b4; --k: #5fb58a; }
+.ik-anime-stamp-quiz-poll-column__stamps .s4 { --c: #e8d4ff; --h: #f0e6a8; --k: #7a63d1; }
+.ik-anime-stamp-quiz-poll-column__stamps .s5 { --c: #c6f0e4; --h: #3e8f6a; --k: #4a2f3a; }
+.ik-anime-stamp-quiz-poll-column__stamps .s6 { --c: #ffe9a8; --h: #f08a2c; --k: #fff; }
+
+.ik-anime-stamp-quiz-poll-column__duo { display: grid; grid-template-columns: 1fr 1fr; gap: 12px; }
+.ik-anime-stamp-quiz-poll-column__duo section { margin-top: 12px; }
+.ik-anime-stamp-quiz-poll-column fieldset { border: 0; padding: 0; margin: 0 0 6px; }
+.ik-anime-stamp-quiz-poll-column legend { font-weight: bold; padding: 0; }
+.ik-anime-stamp-quiz-poll-column label { display: block; }
+.ik-anime-stamp-quiz-poll-column input[type="radio"] { accent-color: var(--ik-accent); margin-right: 6px; }
+.ik-anime-stamp-quiz-poll-column button { font: bold 12px var(--ik-heading-font); background: var(--ik-accent); color: #fff; border: 0; padding: 4px 12px; border-radius: 10px; cursor: pointer; margin-top: 4px; }
+.ik-anime-stamp-quiz-poll-column__result { margin: 6px 0 0; font-weight: bold; color: var(--ik-accent-2); }
+.ik-anime-stamp-quiz-poll-column__bars li { display: flex; align-items: center; gap: 6px; margin-top: 4px; font-size: 12px; }
+.ik-anime-stamp-quiz-poll-column__bars b { flex: 0 0 52px; font-weight: normal; }
+.ik-anime-stamp-quiz-poll-column__bars em { display: block; height: 10px; background: var(--ik-accent); width: var(--w, 0%); transition: width 0.5s; font-style: normal; }
+.ik-anime-stamp-quiz-poll-column__bars span { flex: 1; }
+
+.ik-anime-stamp-quiz-poll-column__parrot { display: flex; gap: 12px; align-items: center; background: #e9f7ee !important; border-color: #5fb58a !important; }
+.ik-anime-stamp-quiz-poll-column__parrot .bird { flex: 0 0 44px; height: 52px; background: radial-gradient(circle at 60% 28%, #fff 0 3px, #222 3px 5px, transparent 5px), radial-gradient(circle at 85% 36%, #ffb02e 0 5px, transparent 6px), #3fb36b; border-radius: 22px 22px 14px 14px; border: 2px solid #1f6f42; }
+.ik-anime-stamp-quiz-poll-column__parrot h2 { color: #1f7a48; }
+.ik-anime-stamp-quiz-poll-column__parrot p { margin: 0 0 4px; }
+.ik-anime-stamp-quiz-poll-column__log li { padding: 2px 0; border-bottom: 1px dotted var(--ik-border); }
+.ik-anime-stamp-quiz-poll-column__log time { font-family: "Courier New", monospace; color: var(--ik-accent-2); margin-right: 6px; }
+.ik-anime-stamp-quiz-poll-column__rings { text-align: center; }
+.ik-anime-stamp-quiz-poll-column__rings p { margin: 0 0 6px; }
+.ik-anime-stamp-quiz-poll-column__rings ul { display: flex; flex-wrap: wrap; justify-content: center; gap: 6px; }
+.ik-anime-stamp-quiz-poll-column__rings li { font-size: 11px; padding: 3px 8px; background: #ffd5e3; border: 1px solid var(--ik-accent); }
+
+@media (max-width: 600px) {
+  .ik-anime-stamp-quiz-poll-column__duo, .ik-anime-stamp-quiz-poll-column__lists { grid-template-columns: 1fr; }
+}
+@media (prefers-reduced-motion: reduce) {
+  .ik-anime-stamp-quiz-poll-column__bars em { transition: none; }
+}

@@ -128,6 +128,30 @@
 .ik-link-back-button-copybox__copy:focus-visible, .ik-link-back-button-copybox__code:focus-visible, .ik-link-back-button-copybox__picker input:focus-visible { outline: 3px solid #1d4ed8; outline-offset: 2px; }
 .ik-link-back-button-copybox__status { font-size: 13px; font-weight: bold; color: #14532d; }
 
+/* friends' wall: the button at 1x among invented neighbours */
+.ik-link-back-button-copybox__wall { gap: 16px; }
+.ik-link-back-button-copybox__friends { margin: 0; padding: 10px 10px 8px; background: #120d1c; border: 2px dashed #6b5a93; text-align: center; max-width: 100%; box-sizing: border-box; }
+.ik-link-back-button-copybox__friends figcaption, .ik-link-back-button-copybox__you { margin: 0 0 8px; font-size: 12px; color: #cdbfe6; }
+.ik-link-back-button-copybox__you { margin: 6px 0 0; color: #ffd27a; }
+.ik-link-back-button-copybox__shelf { display: grid; grid-template-columns: repeat(3, 88px); gap: 4px; justify-content: center; margin: 0; padding: 0; list-style: none; }
+.ik-link-back-button-copybox__mini {
+  display: flex; align-items: center; justify-content: center;
+  width: 88px; height: 31px; box-sizing: border-box;
+  font: bold 10px/1 "Courier New", Courier, monospace; letter-spacing: 0.04em;
+  border: 2px solid; border-color: #ffffff80 #00000080 #00000080 #ffffff80;
+}
+.ik-link-back-button-copybox__mini--a { background: linear-gradient(#0f5e5a, #0a3b39); color: #b8fff4; }
+.ik-link-back-button-copybox__mini--b { background: #fff7e0; color: #5a2d0c; font-style: italic; }
+.ik-link-back-button-copybox__mini--c { background: repeating-linear-gradient(45deg, #ffd6e0 0 6px, #ffc1d0 6px 12px); color: #6b1033; }
+.ik-link-back-button-copybox__mini--d { background: #1d2b1d; color: #a8f08a; }
+.ik-link-back-button-copybox__mini--e { background: linear-gradient(90deg, #2b1a5e, #5a2b8e); color: #ffe27a; }
+.ik-link-back-button-copybox__mini--you { background: linear-gradient(#1e3a5f, #0b1b2e); color: #ffd27a; outline: 2px solid #ffd27a; outline-offset: 1px; animation: ik-link-back-button-copybox-glow 1.6s steps(2) infinite; }
+.ik-link-back-button-copybox__mini--you[data-ik-colour="day"] { background: linear-gradient(#fff1b8, #e9c46a); color: #3a2410; }
+.ik-link-back-button-copybox__mini--you[data-ik-colour="ember"] { background: linear-gradient(#7f1d1d, #3b0d0d); color: #ffe4c4; }
+@keyframes ik-link-back-button-copybox-glow { 50% { outline-color: #ff9f1c; } }
+@media (prefers-reduced-motion: reduce) { .ik-link-back-button-copybox__mini--you { animation: none; } }
+@media (max-width: 340px) { .ik-link-back-button-copybox__shelf { grid-template-columns: repeat(2, 88px); } }
+
 @media (max-width: 420px) {
   .ik-link-back-button-copybox { gap: 16px; }
   .ik-link-back-button-copybox__panel { padding: 16px 12px; }

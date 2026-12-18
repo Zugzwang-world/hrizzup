@@ -1,0 +1,101 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>The Hollow Stair - dark maze hub template</title>
+<link rel="stylesheet" href="style.css">
+</head>
+<body class="ik-demo">
+<main class="ik-demo__stage">
+<!-- ik:start -->
+<div class="ik-dark-maze-theme-link-groups" data-ik-theme="ember">
+  <canvas class="ik-dark-maze-theme-link-groups__static" aria-hidden="true"></canvas>
+
+  <div class="ik-dark-maze-theme-link-groups__splash">
+    <h1>The Hollow Stair</h1>
+    <p>a small hub in a large maze</p>
+    <a href="#" class="ik-dark-maze-theme-link-groups__enter" title="Enter here">&lt; click to proceed &gt;</a>
+  </div>
+
+  <div class="ik-dark-maze-theme-link-groups__page">
+    <header class="ik-dark-maze-theme-link-groups__nav">
+      <strong>The Hollow Stair</strong>
+      <label class="ik-dark-maze-theme-link-groups__themes">Lamp:
+        <select aria-label="Theme">
+          <option value="ember">Ember</option>
+          <option value="moss">Moss</option>
+          <option value="bone">Bone</option>
+        </select>
+      </label>
+    </header>
+
+    <div class="ik-dark-maze-theme-link-groups__grid">
+      <section class="ik-dark-maze-theme-link-groups__group">
+        <h2>Sound &amp; Sight</h2>
+        <ul>
+          <li><a href="#">Echo Gallery</a></li>
+          <li><a href="#">Lantern Reels</a></li>
+          <li><a href="#">Tape Hiss Radio</a></li>
+          <li><a href="#">Wall Rubbings</a></li>
+        </ul>
+      </section>
+      <section class="ik-dark-maze-theme-link-groups__group">
+        <h2>Words</h2>
+        <ul>
+          <li><a href="#">Ideas Map</a></li>
+          <li><a href="#">Field Notes</a></li>
+          <li><a href="#">Dead-End Poems</a></li>
+          <li><a href="#">Forbidden Archives (just a cupboard)</a></li>
+        </ul>
+      </section>
+      <section class="ik-dark-maze-theme-link-groups__status">
+        <h2>Status</h2>
+        <p>Lost on level 4. Carrying chalk and two biscuits. Do not feed the minotaur.</p>
+      </section>
+      <section class="ik-dark-maze-theme-link-groups__nowplaying" aria-live="polite">
+        <h2>Now playing</h2>
+        <p class="ik-dark-maze-theme-link-groups__track">Listening to the wall...</p>
+        <button type="button" class="ik-dark-maze-theme-link-groups__refresh">Refresh</button>
+      </section>
+    </div>
+
+    <section class="ik-dark-maze-theme-link-groups__posts">
+      <h2>Recent posts</h2>
+      <ul>
+        <li><time>2026-12-14</time> <a href="#">A door that opens inward</a></li>
+        <li><time>2026-12-09</time> <a href="#">Counting turns left</a></li>
+        <li><time>2026-12-03</time> <a href="#">The stair that loops</a></li>
+        <li><time>2026-11-27</time> <a href="#">Chalk marks, a defence</a></li>
+        <li><time>2026-11-20</time> <a href="#">Hum of the lower rooms</a></li>
+        <li><time>2026-11-12</time> <a href="#">What the map leaves out</a></li>
+        <li><time>2026-11-05</time> <a href="#">A candle inventory</a></li>
+        <li><time>2026-10-30</time> <a href="#">First lamp lit</a></li>
+      </ul>
+    </section>
+
+    <section class="ik-dark-maze-theme-link-groups__buttons" aria-label="88 by 31 buttons">
+      <a href="#" class="ik-dark-maze-theme-link-groups__btn ik-dark-maze-theme-link-groups__btn--a">LOST<br>&amp; FOUND</a>
+      <a href="#" class="ik-dark-maze-theme-link-groups__btn ik-dark-maze-theme-link-groups__btn--b">TURN<br>LEFT</a>
+      <a href="#" class="ik-dark-maze-theme-link-groups__btn ik-dark-maze-theme-link-groups__btn--c">NO<br>EXIT</a>
+    </section>
+
+    <section class="ik-dark-maze-theme-link-groups__comments">
+      <h2>Scratched on the wall</h2>
+      <form>
+        <label for="ik-maze-note">Leave a note</label>
+        <input id="ik-maze-note" type="text" maxlength="80" placeholder="say something short...">
+        <button type="submit">Scratch</button>
+      </form>
+      <ul class="ik-dark-maze-theme-link-groups__notes">
+        <li><b>moth</b>: found your second biscuit.</li>
+        <li><b>lamplighter</b>: level 4 has a nice echo.</li>
+      </ul>
+    </section>
+  </div>
+</div>
+<!-- ik:end -->
+</main>
+<script src="script.js"></script>
+</body>
+</html>

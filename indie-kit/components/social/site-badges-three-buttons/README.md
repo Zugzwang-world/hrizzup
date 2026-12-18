@@ -10,7 +10,7 @@ The classic trio at the bottom of a personal site: "this is my site", "this is h
 ## Anatomy
 - `.ik-site-badges-three-buttons` - root board
 - `__title` - heading
-- `__tray` / `__slot` - the list and its three items
+- `__tray` / `__slot` - the list and its three items; the tray's thick bottom border is the shelf they stand on
 - `__badge` - the button wrapping one inline SVG drawn on an 88 by 31 grid
 - `__kind` - the small caption under each
 - `__drawer` with `__hint`, `__code`, `__copy`
@@ -19,10 +19,11 @@ The classic trio at the bottom of a personal site: "this is my site", "this is h
 | Token | Controls |
 |---|---|
 | `--ik-font` | font stack |
-| `--ik-scale` | size multiple of the 88x31 grid (2.4 by default) |
+| `--ik-scale` | size multiple of the 88x31 grid (2.55 by default) |
 | `--ik-board`, `--ik-ink`, `--ik-edge` | board colours |
 | `--ik-code-bg`, `--ik-code-fg` | the code box |
 | `--ik-accent` | selection and copy button |
+| `--ik-shelf` | the wooden shelf under the tray |
 
 Slots: edit the SVG rects and text of each badge, and the `data-ik-code` snippet on its button.
 

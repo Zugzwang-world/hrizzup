@@ -1,0 +1,113 @@
+/* Demo backdrop: a mossy page with the footer pinned at its bottom edge. */
+.ik-demo { margin: 0; }
+.ik-demo__stage {
+  min-height: 100vh;
+  box-sizing: border-box;
+  display: flex;
+  flex-direction: column;
+  justify-content: space-between;
+  padding: 0;
+  background-color: #dfe8cf;
+  background-image: radial-gradient(#cfdcba 2px, transparent 2.5px);
+  background-size: 22px 22px;
+}
+.ik-demo__page { padding: clamp(14px, 3vw, 28px); max-width: 640px; font-family: Georgia, serif; color: #2b3a24; }
+.ik-demo__h { margin: 0 0 8px; font-size: clamp(28px, 6vw, 48px); font-style: italic; }
+.ik-demo__p { margin: 0 0 10px; font-size: clamp(15px, 2.4vw, 19px); line-height: 1.5; }
+
+.ik-moon-table-footer {
+  --ik-font: Georgia, serif;
+  --ik-sky: #16183f;
+  --ik-sky-2: #232668;
+  --ik-text: #f3eec8;
+  --ik-dim: #b9b7e0;
+  --ik-lit: #fdf5c4;
+  --ik-shade: #2a2d6e;
+  --ik-line: #5558a8;
+  --ik-glow: #ffe98a;
+  --ik-twinkle: 3.6s;
+  box-sizing: border-box;
+  padding: clamp(10px, 2.5vw, 24px) clamp(10px, 4vw, 40px);
+  font-family: var(--ik-font);
+  color: var(--ik-text);
+  background: linear-gradient(var(--ik-sky-2), var(--ik-sky));
+  border-top: 4px double var(--ik-line);
+}
+.ik-moon-table-footer__defs { position: absolute; }
+.ik-moon-table-footer__table {
+  width: min(100%, 780px);
+  margin: 0 auto;
+  table-layout: fixed;
+  border-collapse: separate;
+  border-spacing: 0;
+  border: 3px solid var(--ik-line);
+  background: var(--ik-sky);
+}
+.ik-moon-table-footer__caption {
+  padding: 0 0 6px;
+  font-size: clamp(12px, 2.2vw, 15px);
+  letter-spacing: 0.3em;
+  text-transform: uppercase;
+  color: var(--ik-dim);
+}
+.ik-moon-table-footer__table td { padding: 0; }
+.ik-moon-table-footer__banner { position: relative; border-bottom: 3px solid var(--ik-line); }
+.ik-moon-table-footer__scene { display: block; width: 100%; height: clamp(70px, 13vw, 112px); }
+.ik-moon-table-footer__about {
+  margin: 0;
+  padding: 10px 14px;
+  font-size: clamp(13px, 2.3vw, 17px);
+  font-style: italic;
+  background: var(--ik-sky-2);
+  border-top: 2px dotted var(--ik-line);
+}
+.ik-moon-table-footer__about strong { color: var(--ik-glow); font-style: normal; }
+.ik-moon-table-footer__row td { border-right: 1px dashed var(--ik-line); }
+.ik-moon-table-footer__row td:last-child { border-right: 0; }
+.ik-moon-table-footer__phase {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  gap: 2px;
+  width: 100%;
+  padding: 6px 2px 4px;
+  font: inherit;
+  font-size: clamp(9px, 1.7vw, 13px);
+  color: var(--ik-dim);
+  background: transparent;
+  border: 0;
+  cursor: pointer;
+}
+.ik-moon-table-footer__phase svg { width: min(80%, 44px); height: auto; overflow: visible; animation: ik-moon-table-footer-bob var(--ik-twinkle) ease-in-out infinite; }
+.ik-moon-table-footer__row td:nth-child(2n) .ik-moon-table-footer__phase svg { animation-delay: -1.2s; }
+.ik-moon-table-footer__row td:nth-child(3n) .ik-moon-table-footer__phase svg { animation-delay: -2.4s; }
+.ik-moon-table-footer__dark { fill: var(--ik-shade); stroke: var(--ik-line); stroke-width: 1; }
+.ik-moon-table-footer__lit { fill: var(--ik-lit); }
+.ik-moon-table-footer__phase:hover,
+.ik-moon-table-footer__phase:focus-visible { background: rgba(255, 255, 255, 0.1); color: var(--ik-text); outline: none; }
+.ik-moon-table-footer__phase:focus-visible { box-shadow: inset 0 0 0 3px var(--ik-glow); }
+.ik-moon-table-footer__phase[aria-pressed="true"] { color: var(--ik-glow); background: rgba(255, 233, 138, 0.12); }
+.ik-moon-table-footer__phase--tonight svg { filter: drop-shadow(0 0 5px var(--ik-glow)); }
+.ik-moon-table-footer__phase--tonight span::after { content: " *"; color: var(--ik-glow); }
+.ik-moon-table-footer__readout {
+  padding: 10px 14px !important;
+  min-height: 3em;
+  font-size: clamp(13px, 2.2vw, 16px);
+  line-height: 1.45;
+  border-top: 3px solid var(--ik-line);
+  background: var(--ik-sky-2);
+}
+.ik-moon-table-footer__small { margin: 12px 0 0; text-align: center; font-size: 13px; color: var(--ik-dim); }
+.ik-moon-table-footer__small a { color: var(--ik-text); }
+.ik-moon-table-footer__small a:focus-visible { outline: 3px solid var(--ik-glow); }
+
+@keyframes ik-moon-table-footer-bob {
+  0%, 100% { transform: translateY(0) rotate(-3deg); }
+  50% { transform: translateY(-3px) rotate(3deg); }
+}
+@media (max-width: 480px) {
+  .ik-moon-table-footer__phase span { display: none; }
+}
+@media (prefers-reduced-motion: reduce) {
+  .ik-moon-table-footer__phase svg { animation: none; }
+}

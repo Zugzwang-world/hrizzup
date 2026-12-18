@@ -1,0 +1,65 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Work-in-progress ledger - indie-kit</title>
+<link rel="stylesheet" href="style.css">
+</head>
+<body class="ik-demo">
+<main class="ik-demo__stage">
+<!-- ik:start -->
+<section class="ik-wip-and-unfinished-ledger" data-ik-sort="off">
+  <header class="ik-wip-and-unfinished-ledger__head">
+    <h1 class="ik-wip-and-unfinished-ledger__title">The Honest Workbench</h1>
+    <p class="ik-wip-and-unfinished-ledger__sub">what I'm tinkering with, and what's still a hole in the wall</p>
+  </header>
+  <div class="ik-wip-and-unfinished-ledger__cols">
+    <div class="ik-wip-and-unfinished-ledger__col">
+      <h2 class="ik-wip-and-unfinished-ledger__h">&#128295; Working on right now</h2>
+      <ul class="ik-wip-and-unfinished-ledger__list" data-ik-list>
+        <li class="ik-wip-and-unfinished-ledger__item" data-ik-pct="70">
+          <details>
+            <summary><span class="ik-wip-and-unfinished-ledger__name">Moth field guide</span><span class="ik-wip-and-unfinished-ledger__bar" role="img" aria-label="70 percent done"><i></i></span><b>70%</b></summary>
+            <p>Eleven species drawn, nine to go. The wing patterns are slow.</p>
+          </details>
+        </li>
+        <li class="ik-wip-and-unfinished-ledger__item" data-ik-pct="35">
+          <details>
+            <summary><span class="ik-wip-and-unfinished-ledger__name">Guestbook rewrite</span><span class="ik-wip-and-unfinished-ledger__bar" role="img" aria-label="35 percent done"><i></i></span><b>35%</b></summary>
+            <p>Old one ate half the entries. I am sorry, if yours was one of them.</p>
+          </details>
+        </li>
+        <li class="ik-wip-and-unfinished-ledger__item" data-ik-pct="90">
+          <details>
+            <summary><span class="ik-wip-and-unfinished-ledger__name">Mixtape page</span><span class="ik-wip-and-unfinished-ledger__bar" role="img" aria-label="90 percent done"><i></i></span><b>90%</b></summary>
+            <p>Only the track notes are missing. Always the track notes.</p>
+          </details>
+        </li>
+        <li class="ik-wip-and-unfinished-ledger__item" data-ik-pct="15">
+          <details>
+            <summary><span class="ik-wip-and-unfinished-ledger__name">Pixel garden</span><span class="ik-wip-and-unfinished-ledger__bar" role="img" aria-label="15 percent done"><i></i></span><b>15%</b></summary>
+            <p>One flower. It is a very good flower.</p>
+          </details>
+        </li>
+      </ul>
+      <button type="button" class="ik-wip-and-unfinished-ledger__sort" data-ik-sortbtn aria-pressed="false">sort by how close to done</button>
+    </div>
+    <div class="ik-wip-and-unfinished-ledger__col ik-wip-and-unfinished-ledger__col--bad">
+      <h2 class="ik-wip-and-unfinished-ledger__h">&#128679; Unfinished pages (please don't judge)</h2>
+      <ul class="ik-wip-and-unfinished-ledger__pages">
+        <li><a href="#">/shrine/</a> <em>only a title so far</em></li>
+        <li><a href="#">/recipes/</a> <em>three recipes, two are untested</em></li>
+        <li><a href="#">/links/</a> <em>half the links are dead, sorting them</em></li>
+        <li><a href="#">/about/stuff-i-like/</a> <em>blank. mysterious.</em></li>
+        <li><a href="#">/gallery/2019/</a> <em>photos not scanned yet</em></li>
+      </ul>
+      <p class="ik-wip-and-unfinished-ledger__foot">last tidied: a rainy tuesday</p>
+    </div>
+  </div>
+</section>
+<!-- ik:end -->
+</main>
+<script src="script.js"></script>
+</body>
+</html>

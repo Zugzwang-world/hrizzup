@@ -1,0 +1,24 @@
+{
+  "id": "social/shoutout-corner-friends",
+  "name": "Shoutout corner",
+  "category": "social",
+  "pattern": "shoutout-corner",
+  "summary": "A small taped-paper corner that shouts out a handful of friends' sites with a line on each, plus a surprise-me picker.",
+  "tags": ["friends", "shoutout", "links", "corner", "sidebar", "neighbours"],
+  "aesthetics": ["kawaii", "handmade", "stationery"],
+  "provenance": "observed",
+  "sources": [{"site": "artivadar.neocities.org", "url": "https://artivadar.neocities.org/", "note": "A small shoutout corner that points to friends with links."}],
+  "tokens": {
+    "--ik-font": "handwriting-style font",
+    "--ik-card": "paper colour",
+    "--ik-ink": "text colour",
+    "--ik-accent": "title, underline and shadow colour",
+    "--ik-tape": "corner fold and button colour",
+    "--ik-hover": "highlight colour",
+    "--ik-border": "outline colour"
+  },
+  "slots": ["title", "intro line", "friend names, links and one-line reasons"],
+  "js": true,
+  "motion": "css",
+  "a11y": "Plain links in a list with visible focus; the picker result is a polite output; reduced motion stops the star spin."
+}

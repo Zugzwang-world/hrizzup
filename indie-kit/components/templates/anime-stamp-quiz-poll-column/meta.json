@@ -1,0 +1,25 @@
+{
+  "id": "templates/anime-stamp-quiz-poll-column",
+  "name": "Anime fan page with stamps, quiz and poll (home page)",
+  "category": "templates",
+  "pattern": "home-page-template",
+  "summary": "Pastel single-column fan page: intro, buttons, currently lists, stamp collection, quiz, poll, parrot protection widget, change log and webrings.",
+  "tags": ["template", "anime", "stamps", "quiz", "poll", "fan-page", "webring"],
+  "aesthetics": ["kawaii", "handmade", "web1"],
+  "provenance": "observed",
+  "sources": [{"site": "isntreal.neocities.org", "url": "https://isntreal.neocities.org", "note": "Borrows the single-column order of intro, buttons, currently lists, stamp collection, quiz, poll, change log and webring badges with a personal fan mood."}],
+  "tokens": {
+    "--ik-bg": "page background",
+    "--ik-surface": "box background",
+    "--ik-text": "body text",
+    "--ik-accent": "headings and buttons",
+    "--ik-accent-2": "links and sub-headings",
+    "--ik-border": "dotted frames",
+    "--ik-heading-font": "heading font",
+    "--ik-body-font": "body font"
+  },
+  "slots": ["intro", "site buttons", "currently lists", "stamp collection", "quiz", "poll", "parrot widget", "change log", "fanlistings and webrings"],
+  "js": true,
+  "motion": "css",
+  "a11y": "Quiz and poll are real radio groups with buttons; results are live regions; bar growth is skipped under reduced motion."
+}

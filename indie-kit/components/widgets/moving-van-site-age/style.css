@@ -45,6 +45,8 @@
 .ik-moving-van-site-age__van { position: absolute; z-index: 2; top: 20px; left: calc(var(--ik-pos, 0) * (100% - 76px) / 2); width: 76px; height: 52px; transition: left var(--ik-drive-time) cubic-bezier(0.5, 0, 0.3, 1); }
 .ik-moving-van-site-age__van-body { position: absolute; left: 0; top: 0; width: 76px; height: 40px; background: var(--ik-van); border: 3px solid var(--ik-ink); border-radius: 6px 14px 4px 4px; }
 .ik-moving-van-site-age__van-body i { position: absolute; right: 4px; top: 5px; width: 18px; height: 14px; background: #bfe6ff; border: 2px solid var(--ik-ink); border-radius: 2px 8px 2px 2px; }
+.ik-moving-van-site-age__van-body::before { content: ""; position: absolute; left: 4px; right: 28px; top: 12px; height: 6px; background: repeating-linear-gradient(90deg, var(--ik-line) 0 6px, var(--ik-ink) 6px 9px); }
+.ik-moving-van-site-age__van-body::after { content: ""; position: absolute; right: -6px; bottom: 6px; width: 5px; height: 6px; background: var(--ik-line); border: 2px solid var(--ik-ink); }
 .ik-moving-van-site-age__wheel { position: absolute; bottom: 0; width: 16px; height: 16px; background: #222; border: 3px solid #bbb; border-radius: 50%; }
 .ik-moving-van-site-age__wheel--a { left: 10px; }
 .ik-moving-van-site-age__wheel--b { right: 10px; }

@@ -1,0 +1,32 @@
+{
+  "id": "interactions/consent-gate-yes-button",
+  "name": "Consent gate with one YES",
+  "category": "interactions",
+  "pattern": "consent-gate-yes-button",
+  "summary": "An entrance where the only way in is a single big YES button, asking consent in a few gentle steps before opening the menu.",
+  "tags": ["gate", "consent", "entrance", "button", "splash", "navigation", "story"],
+  "aesthetics": ["gothic", "stationery", "handmade"],
+  "provenance": "observed",
+  "sources": [
+    {
+      "site": "sicksadlibrary.neocities.org",
+      "url": "https://sicksadlibrary.neocities.org/",
+      "note": "The entry page offered one YES button as the only navigation, so going in felt like giving consent."
+    }
+  ],
+  "tokens": {
+    "--ik-font": "serif font",
+    "--ik-paper": "card colour",
+    "--ik-ink": "text colour",
+    "--ik-wine": "button and heading colour",
+    "--ik-wine-dark": "button edge colour",
+    "--ik-gold": "rules, focus ring and link underlines",
+    "--ik-muted": "small print colour",
+    "--ik-press-time": "button press speed"
+  },
+  "slots": ["kicker and title", "consent questions (ASKS in script.js)", "links shown inside", "small print lines"],
+  "js": true,
+  "motion": "css",
+  "a11y": "The YES button is a real button that keeps focus between questions, the question card is a polite live region, focus moves to the first link when the gate opens, and reduced motion removes the fade.",
+  "seen_on": []
+}

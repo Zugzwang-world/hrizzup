@@ -6,7 +6,7 @@
   // invented hatch tables: egg -> [steps needed, hatchling]
   const EGGS = {
     speckled: [[0, 'a Pebblepup'], [1024, 'a Pebblepup or a Dune Skink'], [2560, 'a Dune Skink, maybe a Sandkelpie']],
-    pearl: [[0, 'a Foamling'], [1536, 'a Foamling or a Glimmerfin'], [3584, 'a Glimmerfin, rarely a Moon Kelpie']],
+    opal: [[0, 'a Foamling'], [1536, 'a Foamling or a Glimmerfin'], [3584, 'a Glimmerfin, rarely a Moon Kelpie']],
     ribbed: [[0, 'a Tuft Mole'], [2048, 'a Tuft Mole or a Burrow Wren'], [4608, 'a Burrow Wren, rarely an Ember Hare']]
   };
 

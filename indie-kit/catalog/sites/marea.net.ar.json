@@ -1,0 +1,6 @@
+{"site":"marea.net.ar","url":"https://marea.net.ar","title":"marea","fetched":["https://marea.net.ar/"],"summary":"Minimal warm-beige homepage with a banner and six icon-only links to sub-worlds (cafe, planetarium, beach). Quiet and affectionate.","aesthetics":["cozy","minimal"],"palette":["#ebddbe"],"fonts":[],"layout":"Single centred column: h1, banner image, icon link row, tagline, footer with badges.","elements":[
+{"pattern":"icon-button-nav","category":"navigation","where":"https://marea.net.ar/","desc":"Six unlabelled icon links to about, a cafe, planetarium, beach and a todo page.","standout":true},
+{"pattern":"last-updated-stamp","category":"social","where":"https://marea.net.ar/","desc":"Last updated date at the bottom.","standout":false},
+{"pattern":"buttons-88x31-set","category":"decorations","where":"https://marea.net.ar/","desc":"Two versions of the site's own 88x31 button.","standout":false},
+{"pattern":"footer-link-bar","category":"navigation","where":"https://marea.net.ar/","desc":"Credits link and obfuscated contact line.","standout":false}],
+"third_party":[],"notable":"Icon-only nav to themed mini-worlds."}

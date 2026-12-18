@@ -1,8 +1,59 @@
 {
   "category": "backgrounds",
-  "generated": "2026-12-18T12:39:33.860Z",
-  "observed_patterns": 3,
+  "generated": "2026-12-18T14:25:14.961Z",
+  "observed_patterns": 4,
   "patterns": [
+    {
+      "pattern": "scanlines-crt-overlay",
+      "hint": "scanlines and flicker overlay",
+      "count": 2,
+      "observations": [
+        {
+          "site": "frammyjammy.com",
+          "where": "https://frammyjammy.com/settings",
+          "desc": "Pure-CSS CRT scanlines and radial shadow overlay that can be switched off.",
+          "standout": false
+        },
+        {
+          "site": "itinerae.shop",
+          "where": "https://itinerae.shop/",
+          "desc": "Scanline background effect.",
+          "standout": false
+        }
+      ]
+    },
+    {
+      "pattern": "tile-patterns-set",
+      "hint": "checker, gingham, polka, stripes, argyle, stars, hearts",
+      "count": 2,
+      "observations": [
+        {
+          "site": "ita.toys",
+          "where": "https://ita.toys/",
+          "desc": "Gingham-patterned top border image above the header.",
+          "standout": false
+        },
+        {
+          "site": "tabf5.com",
+          "where": "https://tabf5.com/museum",
+          "desc": "Tiled texture on the page border around the content.",
+          "standout": false
+        }
+      ]
+    },
+    {
+      "pattern": "gradient-shift",
+      "hint": "slow animated gradient",
+      "count": 1,
+      "observations": [
+        {
+          "site": "divergentrays.com",
+          "where": "https://divergentrays.com/",
+          "desc": "Banner backdrop runs purple to teal.",
+          "standout": false
+        }
+      ]
+    },
     {
       "pattern": "matrix-rain-canvas",
       "hint": "falling glyph rain",
@@ -15,39 +66,12 @@
           "standout": false
         }
       ]
-    },
-    {
-      "pattern": "scanlines-crt-overlay",
-      "hint": "scanlines and flicker overlay",
-      "count": 1,
-      "observations": [
-        {
-          "site": "frammyjammy.com",
-          "where": "https://frammyjammy.com/settings",
-          "desc": "Pure-CSS CRT scanlines and radial shadow overlay that can be switched off.",
-          "standout": false
-        }
-      ]
-    },
-    {
-      "pattern": "tile-patterns-set",
-      "hint": "checker, gingham, polka, stripes, argyle, stars, hearts",
-      "count": 1,
-      "observations": [
-        {
-          "site": "tabf5.com",
-          "where": "https://tabf5.com/museum",
-          "desc": "Tiled texture on the page border around the content.",
-          "standout": false
-        }
-      ]
     }
   ],
   "taxonomy_patterns_not_seen": [
     "starfield-twinkle-css",
     "starfield-warp-canvas",
     "clouds-drifting",
-    "gradient-shift",
     "retro-grid-floor",
     "lava-lamp-blobs",
     "rain-canvas",

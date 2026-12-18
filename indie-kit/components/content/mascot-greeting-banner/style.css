@@ -40,6 +40,9 @@
   letter-spacing: 0.1em;
   text-transform: uppercase;
 }
+@media (max-width: 480px) {
+  .ik-mascot-greeting-banner__ticker { white-space: normal; text-align: center; font-size: 13px; line-height: 1.35; }
+}
 .ik-mascot-greeting-banner__row { display: flex; flex-wrap: wrap; align-items: center; gap: 24px; padding: clamp(16px, 4vw, 34px); }
 .ik-mascot-greeting-banner__who { margin: 0 auto; flex: none; text-align: center; }
 .ik-mascot-greeting-banner__pic { width: var(--ik-mascot-size); height: auto; display: block; animation: ik-mascot-greeting-banner-bob var(--ik-bob-time) ease-in-out infinite; }

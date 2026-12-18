@@ -66,7 +66,7 @@
 .ik-minimal-fan-text-nav-cd-button-row__sticker svg { width: 56px; flex: none; transform: rotate(-8deg); filter: drop-shadow(2px 2px 0 rgba(0, 0, 0, 0.35)); }
 
 .ik-minimal-fan-text-nav-cd-button-row__buttons { display: flex; flex-wrap: wrap; gap: 6px; margin-top: 14px; }
-.ik-minimal-fan-text-nav-cd-button-row__btn {
+.ik-minimal-fan-text-nav-cd-button-row a.ik-minimal-fan-text-nav-cd-button-row__btn {
   width: 88px; height: 31px; line-height: 27px; text-align: center; text-decoration: none; overflow: hidden; white-space: nowrap;
   font: 700 11px "Trebuchet MS", Tahoma, sans-serif; letter-spacing: 0.04em; color: #20204a; border: 2px solid; border-color: #ffffffaa #00000066 #00000066 #ffffffaa;
 }

@@ -1,0 +1,60 @@
+.ik-demo { margin: 0; }
+.ik-demo__stage { min-height: 100vh; box-sizing: border-box; padding: 14px; background-color: #ffe9f0; background-image: radial-gradient(#ffc9dc 2px, transparent 2.5px); background-size: 18px 18px; }
+
+.ik-soft-clubhouse-described-links-button-grid {
+  --ik-bg: #fff8ec;
+  --ik-surface: #ffeccc;
+  --ik-text: #3b2415;
+  --ik-accent: #b3245f;
+  --ik-border: #7a4b2a;
+  --ik-heading-font: "Comic Sans MS", "Comic Neue", "Chalkboard SE", cursive;
+  --ik-body-font: "Trebuchet MS", sans-serif;
+  --ik-dot: #e0457b;
+  box-sizing: border-box; max-width: 640px; margin: 0 auto; padding: 14px 16px 18px;
+  background: var(--ik-bg); color: var(--ik-text); font-family: var(--ik-body-font); font-size: 16px; line-height: 1.5;
+  border: 3px solid var(--ik-border); border-radius: 6px; box-shadow: 5px 5px 0 #d99aa8;
+}
+.ik-soft-clubhouse-described-links-button-grid * { box-sizing: border-box; }
+.ik-soft-clubhouse-described-links-button-grid h1, .ik-soft-clubhouse-described-links-button-grid h2 { font-family: var(--ik-heading-font); margin: 0 0 6px; }
+.ik-soft-clubhouse-described-links-button-grid h2 { font-size: 1.15rem; color: var(--ik-accent); }
+.ik-soft-clubhouse-described-links-button-grid p { margin: 0 0 8px; }
+.ik-soft-clubhouse-described-links-button-grid a { color: var(--ik-accent); }
+.ik-soft-clubhouse-described-links-button-grid a:focus-visible, .ik-soft-clubhouse-described-links-button-grid button:focus-visible, .ik-soft-clubhouse-described-links-button-grid textarea:focus-visible { outline: 3px solid var(--ik-text); outline-offset: 2px; }
+.ik-soft-clubhouse-described-links-button-grid__logo { text-align: center; }
+.ik-soft-clubhouse-described-links-button-grid__logo svg { animation: ik-soft-clubhouse-described-links-button-grid-wobble 4s ease-in-out infinite; }
+.ik-soft-clubhouse-described-links-button-grid__logo h1 { font-size: clamp(1.5rem, 7vw, 2.3rem); color: var(--ik-text); text-shadow: 2px 2px 0 #ffc9dc; }
+.ik-soft-clubhouse-described-links-button-grid__logo p { font-size: .85rem; margin: 0; }
+.ik-soft-clubhouse-described-links-button-grid__welcome { padding: 8px 12px; background: var(--ik-surface); border: 2px dashed var(--ik-border); margin: 10px 0; }
+.ik-soft-clubhouse-described-links-button-grid__nav ul { list-style: none; margin: 0; padding: 0; }
+.ik-soft-clubhouse-described-links-button-grid__nav li { border-bottom: 1px dotted var(--ik-border); }
+.ik-soft-clubhouse-described-links-button-grid__nav a { display: block; padding: 4px 6px; text-decoration: none; color: var(--ik-text); }
+.ik-soft-clubhouse-described-links-button-grid__nav a span { color: var(--ik-accent); font-weight: bold; margin-right: 8px; text-decoration: underline; }
+.ik-soft-clubhouse-described-links-button-grid__nav a:hover, .ik-soft-clubhouse-described-links-button-grid__nav a[aria-current] { background: #ffd1e1; }
+.ik-soft-clubhouse-described-links-button-grid__divider { border: 0; height: 10px; margin: 14px 0; background-image: radial-gradient(circle, var(--ik-dot) 3px, transparent 3.5px); background-size: 14px 10px; background-repeat: repeat-x; background-position: center; }
+.ik-soft-clubhouse-described-links-button-grid__linkme { padding: 8px 12px; background: var(--ik-surface); border: 2px solid var(--ik-border); margin-bottom: 12px; }
+.ik-soft-clubhouse-described-links-button-grid__mine { display: flex; gap: 10px; margin: 6px 0; }
+.ik-soft-clubhouse-described-links-button-grid__codelabel { display: block; font-size: .85rem; }
+.ik-soft-clubhouse-described-links-button-grid__code { width: 100%; font: .8rem "Courier New", monospace; padding: 4px; color: var(--ik-text); background: #fff; border: 2px inset var(--ik-border); resize: none; }
+.ik-soft-clubhouse-described-links-button-grid__copy { margin-top: 6px; padding: 3px 12px; font: inherit; cursor: pointer; color: var(--ik-text); background: #ffd1e1; border: 2px outset var(--ik-border); }
+.ik-soft-clubhouse-described-links-button-grid__copy:active { border-style: inset; }
+.ik-soft-clubhouse-described-links-button-grid__copied { margin-left: 8px; font-size: .85rem; }
+.ik-soft-clubhouse-described-links-button-grid__btn { display: flex; align-items: center; justify-content: center; text-align: center; width: 88px; height: 31px; font: bold 10px/1 "Trebuchet MS", sans-serif; color: #fff; border: 2px outset rgba(255, 255, 255, .7); text-shadow: 1px 1px 0 rgba(0, 0, 0, .55); }
+.ik-soft-clubhouse-described-links-button-grid__btn--mine { background: linear-gradient(#ee6a9b, #b3245f); }
+.ik-soft-clubhouse-described-links-button-grid__btn--mirror { background: linear-gradient(#5fa7c7, #2a6a8d); }
+.ik-soft-clubhouse-described-links-button-grid__buttons { padding: 8px 12px; background: var(--ik-surface); border: 2px solid var(--ik-border); margin-bottom: 12px; }
+.ik-soft-clubhouse-described-links-button-grid__buttons h2 { text-align: center; letter-spacing: .25em; }
+.ik-soft-clubhouse-described-links-button-grid__bw-note { text-align: center; font-size: .8rem; }
+.ik-soft-clubhouse-described-links-button-grid__wall { display: grid; grid-template-columns: repeat(auto-fill, minmax(88px, 1fr)); gap: 6px; justify-items: center; margin: 0; padding: 0; list-style: none; }
+.ik-soft-clubhouse-described-links-button-grid__wall .ik-soft-clubhouse-described-links-button-grid__btn { transition: transform .15s; cursor: pointer; }
+.ik-soft-clubhouse-described-links-button-grid__wall a:hover .ik-soft-clubhouse-described-links-button-grid__btn, .ik-soft-clubhouse-described-links-button-grid__wall a:focus-visible .ik-soft-clubhouse-described-links-button-grid__btn { transform: scale(1.1) rotate(-2deg); }
+.ik-soft-clubhouse-described-links-button-grid__wall a { display: block; line-height: 0; }
+.ik-soft-clubhouse-described-links-button-grid__guest { text-align: center; }
+.ik-soft-clubhouse-described-links-button-grid__footer { text-align: center; }
+.ik-soft-clubhouse-described-links-button-grid__footer p { font-size: .85rem; margin: 4px 0 0; }
+@keyframes ik-soft-clubhouse-described-links-button-grid-wobble { 50% { transform: rotate(3deg) translateY(-2px); } }
+@media (max-width: 480px) { .ik-soft-clubhouse-described-links-button-grid { padding: 10px; } .ik-soft-clubhouse-described-links-button-grid__mine { flex-wrap: wrap; } }
+@media (prefers-reduced-motion: reduce) {
+  .ik-soft-clubhouse-described-links-button-grid__logo svg { animation: none; }
+  .ik-soft-clubhouse-described-links-button-grid__wall .ik-soft-clubhouse-described-links-button-grid__btn { transition: none; }
+  .ik-soft-clubhouse-described-links-button-grid__wall a:hover .ik-soft-clubhouse-described-links-button-grid__btn { transform: none; }
+}

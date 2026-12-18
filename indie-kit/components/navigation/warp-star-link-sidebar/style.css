@@ -20,7 +20,11 @@
 }
 .ik-demo__page {
   flex: 1 1 260px;
-  max-width: 440px;
+  max-width: 470px;
+  box-sizing: border-box;
+  padding: 18px 22px 14px;
+  background: rgba(14, 7, 36, 0.92);
+  border: 2px dotted #7d63e8;
   color: #e6defc;
   font-family: Georgia, serif;
   line-height: 1.6;
@@ -33,6 +37,11 @@
   font-weight: normal;
 }
 .ik-demo__text { margin: 0 0 14px; font-size: 17px; }
+.ik-demo__sub { margin: 0 0 6px; font: bold 14px "Trebuchet MS", sans-serif; letter-spacing: 0.25em; text-transform: uppercase; color: #b7a4ff; }
+.ik-demo__log { list-style: none; margin: 0 0 14px; padding: 0; font-size: 16px; }
+.ik-demo__log li { padding: 6px 0; border-bottom: 1px dashed #4a3a8a; }
+.ik-demo__date { display: inline-block; min-width: 4.2em; color: #ffe9a8; font-family: "Courier New", Courier, monospace; font-size: 14px; }
+.ik-demo__note { margin: 0; font-size: 14px; color: #c9bdf0; font-style: italic; }
 
 /* Component */
 .ik-warp-star-link-sidebar {
@@ -91,7 +100,18 @@
   animation: ik-warp-star-link-sidebar-spin var(--ik-warp-speed) linear infinite;
 }
 .ik-warp-star-link-sidebar__core { fill: var(--ik-star-core); stroke: none; }
-.ik-warp-star-link-sidebar__list { list-style: none; margin: 0; padding: 8px 10px 14px; }
+.ik-warp-star-link-sidebar__list { list-style: none; margin: 0; padding: 8px 10px 8px; }
+.ik-warp-star-link-sidebar__status {
+  margin: 0 10px 12px;
+  padding: 6px 8px;
+  border-top: 1px dashed var(--ik-panel-edge);
+  font-size: 13px;
+  letter-spacing: 0.05em;
+  color: var(--ik-link);
+}
+.ik-warp-star-link-sidebar__where { color: var(--ik-link-hover); font-weight: bold; }
+.ik-warp-star-link-sidebar--warping .ik-warp-star-link-sidebar__body { animation-duration: 0.45s; }
+.ik-warp-star-link-sidebar--warping .ik-warp-star-link-sidebar__streaks { animation-duration: 0.25s; opacity: 1; stroke: var(--ik-link-hover); }
 .ik-warp-star-link-sidebar__link {
   display: block;
   padding: 7px 8px 7px 34px;
@@ -137,6 +157,8 @@
   .ik-warp-star-link-sidebar__streaks,
   .ik-warp-star-link-sidebar__body { animation: none; }
   .ik-warp-star-link-sidebar__link::before { transition: none; }
+  .ik-warp-star-link-sidebar--warping .ik-warp-star-link-sidebar__body,
+  .ik-warp-star-link-sidebar--warping .ik-warp-star-link-sidebar__streaks { animation: none; }
 }
 @media (max-width: 480px) {
   .ik-demo__stage { padding: 16px; }

@@ -1,0 +1,7 @@
+{"site":"corruptedunicorn.neocities.org","url":"https://corruptedunicorn.neocities.org","title":"Welcome to the Wrong Side of the Rainbow","fetched":["https://corruptedunicorn.neocities.org/"],"summary":"Old-web style splash with a pet cat following the cursor, GIF button row with joke hover texts and an imood mood badge.","aesthetics":["old-web","weird"],"palette":[],"fonts":[],"layout":"Single column: Neko heading, intro lines, GIF dividers, button row, mood widget, sign-off.","elements":[
+{"pattern":"cursor-pet-follower","category":"interactions","where":"https://corruptedunicorn.neocities.org/","desc":"Neko cat that chases the pointer, linked from the heading.","standout":false},
+{"pattern":"splash-enter-page","category":"layouts","where":"https://corruptedunicorn.neocities.org/","desc":"Intro lines and clickable banner leading to home page.","standout":false},
+{"pattern":"status-mood-widget","category":"social","where":"https://corruptedunicorn.neocities.org/","desc":"'The Internet is feeling' with an imood badge.","standout":false},
+{"pattern":"site-badges-made-with","category":"social","where":"https://corruptedunicorn.neocities.org/","desc":"Row of GIF buttons with humorous title tooltips.","standout":true},
+{"pattern":"divider-animated","category":"decorations","where":"https://corruptedunicorn.neocities.org/","desc":"Animated GIF dividers framing intro and close.","standout":false}],
+"third_party":["imood","webneko","Cornify"],"notable":"Hover-tooltip jokes on every button."}

@@ -1,0 +1,109 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<title>Indie kit library</title>
+<meta name="claude:search" content="A browsable library of about a thousand original indie-web components, such as guestbooks, webrings, window frames, music players and hit counters. Search by name, tag or source site, filter by category, and open any component to see it running live. Each one shows where the pattern was seen and its HTML, CSS and JS, ready to copy.">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="color-scheme" content="light dark">
+<link rel="stylesheet" href="app.css">
+</head>
+<body>
+<a class="skip" href="#grid">Skip to the components</a>
+<div class="page" id="page">
+  <header class="masthead">
+    <div class="masthead__text">
+      <p class="eyebrow">Reference library</p>
+      <h1>Indie kit library</h1>
+      <p class="counts" id="counts">{{COUNTS}}</p>
+    </div>
+    <button class="btn btn--quiet" type="button" id="theme-btn" aria-label="Colour theme: automatic">Theme: auto</button>
+  </header>
+
+  <nav class="cats" aria-label="Categories">
+    <ul class="cats__list" id="cats"></ul>
+    <label class="cats__pick" for="cat-pick">Category
+      <select id="cat-pick"></select>
+    </label>
+  </nav>
+
+  <div class="toolbar" role="search">
+    <label class="visually-hidden" for="q">Search components</label>
+    <input class="toolbar__search" id="q" type="search" placeholder="Search names, tags, patterns or sites" autocomplete="off" spellcheck="false">
+    <label class="visually-hidden" for="origin">Where it comes from</label>
+    <select class="toolbar__select" id="origin">
+      <option value="">Any origin</option>
+      <option value="observed">Rebuilt from a real site</option>
+      <option value="common-pattern">Common pattern</option>
+    </select>
+    <label class="check" for="has-js"><input type="checkbox" id="has-js"> Has script</label>
+  </div>
+  <p class="status" id="status" role="status" aria-live="polite">Loading the library</p>
+
+  <main class="results">
+    <ul class="grid" id="grid" aria-label="Components"></ul>
+    <p class="empty" id="empty" hidden>Nothing matches. Try fewer words, another category or clear the filters.</p>
+  </main>
+</div>
+
+<div class="detail" id="detail" hidden>
+  <div class="detail__scrim" id="detail-scrim"></div>
+  <section class="detail__panel" id="detail-panel" role="dialog" aria-modal="true" aria-labelledby="d-title" tabindex="-1">
+    <div class="detail__bar">
+      <div class="detail__heading">
+        <p class="detail__cat" id="d-cat"></p>
+        <h2 id="d-title">Component</h2>
+      </div>
+      <button class="btn" type="button" id="d-close">Close</button>
+    </div>
+    <div class="detail__body">
+      <div class="preview">
+        <div class="preview__bar">
+          <div class="seg" role="group" aria-label="Preview width">
+            <button class="seg__btn" type="button" id="w-desktop" aria-pressed="true">Desktop</button>
+            <button class="seg__btn" type="button" id="w-phone" aria-pressed="false">Phone</button>
+          </div>
+          <button class="btn btn--quiet" type="button" id="d-reload">Restart</button>
+        </div>
+        <div class="preview__stage" id="d-stage">
+          <div class="preview__thumb" id="d-thumb" role="img" aria-label="Screenshot"></div>
+          <div class="preview__frame" id="d-frame"></div>
+        </div>
+        <p class="preview__note" id="d-note" role="status"></p>
+      </div>
+      <div class="facts">
+        <p class="facts__summary" id="d-summary"></p>
+        <dl class="facts__list">
+          <div><dt>Pattern</dt><dd id="d-pattern"></dd></div>
+          <div><dt>Origin</dt><dd id="d-origin"></dd></div>
+          <div><dt>Tags</dt><dd><ul class="tags" id="d-tags"></ul></dd></div>
+          <div><dt>Look</dt><dd id="d-look"></dd></div>
+          <div><dt>Seen on</dt><dd><ul class="seen" id="d-seen"></ul></dd></div>
+        </dl>
+      </div>
+      <div class="code">
+        <div class="code__tabs" role="tablist" aria-label="Source files">
+          <button class="code__tab" type="button" role="tab" id="tab-html" aria-controls="panel-html" aria-selected="true">HTML</button>
+          <button class="code__tab" type="button" role="tab" id="tab-css" aria-controls="panel-css" aria-selected="false" tabindex="-1">CSS</button>
+          <button class="code__tab" type="button" role="tab" id="tab-js" aria-controls="panel-js" aria-selected="false" tabindex="-1">JS</button>
+        </div>
+        <div class="code__panel" id="panel-html" role="tabpanel" aria-labelledby="tab-html">
+          <div class="code__head"><span class="code__file">index.html</span><button class="btn btn--small" type="button" id="copy-html">Copy</button></div>
+          <pre class="code__pre" id="pre-html" tabindex="0"><code></code></pre>
+        </div>
+        <div class="code__panel" id="panel-css" role="tabpanel" aria-labelledby="tab-css" hidden>
+          <div class="code__head"><span class="code__file">style.css</span><button class="btn btn--small" type="button" id="copy-css">Copy</button></div>
+          <pre class="code__pre" id="pre-css" tabindex="0"><code></code></pre>
+        </div>
+        <div class="code__panel" id="panel-js" role="tabpanel" aria-labelledby="tab-js" hidden>
+          <div class="code__head"><span class="code__file">script.js</span><button class="btn btn--small" type="button" id="copy-js">Copy</button></div>
+          <pre class="code__pre" id="pre-js" tabindex="0"><code></code></pre>
+        </div>
+      </div>
+    </div>
+  </section>
+</div>
+
+<script src="app.js"></script>
+</body>
+</html>

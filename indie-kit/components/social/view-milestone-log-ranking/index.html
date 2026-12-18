@@ -1,0 +1,41 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>View milestone log and ranking - indie-kit</title>
+<link rel="stylesheet" href="style.css">
+</head>
+<body class="ik-demo">
+<main class="ik-demo__stage">
+<!-- ik:start -->
+<section class="ik-view-milestone-log-ranking" data-ik-views="9987" data-ik-step="1000">
+  <h2 class="ik-view-milestone-log-ranking__title">Views Ledger</h2>
+  <p class="ik-view-milestone-log-ranking__total">Total views: <output class="ik-view-milestone-log-ranking__num" aria-live="polite">9,987</output></p>
+  <div class="ik-view-milestone-log-ranking__cols">
+    <div>
+      <h3 class="ik-view-milestone-log-ranking__sub">Round-number log</h3>
+      <ol class="ik-view-milestone-log-ranking__log" reversed>
+        <li><b>5,000</b> <span>reached 2 Sep 2025, a Tuesday</span></li>
+        <li><b>2,500</b> <span>reached 11 Jun 2025, after the toaster post</span></li>
+        <li><b>1,000</b> <span>reached 30 Mar 2025, mum, probably</span></li>
+        <li><b>100</b> <span>reached 4 Jan 2025, all me</span></li>
+      </ol>
+    </div>
+    <div>
+      <h3 class="ik-view-milestone-log-ranking__sub">Most viewed pages</h3>
+      <table class="ik-view-milestone-log-ranking__table">
+        <caption class="ik-view-milestone-log-ranking__cap">Page ranking by views</caption>
+        <thead><tr><th scope="col">#</th><th scope="col">Page</th><th scope="col">Views</th></tr></thead>
+        <tbody></tbody>
+      </table>
+    </div>
+  </div>
+  <button type="button" class="ik-view-milestone-log-ranking__visit">Simulate 5 visits</button>
+  <button type="button" class="ik-view-milestone-log-ranking__reset">Reset</button>
+</section>
+<!-- ik:end -->
+</main>
+<script src="script.js"></script>
+</body>
+</html>

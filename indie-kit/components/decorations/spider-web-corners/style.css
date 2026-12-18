@@ -122,7 +122,7 @@
 @media (max-width: 620px) {
   .ik-spider-web-corners__cols { grid-template-columns: 1fr; }
   .ik-spider-web-corners__aside { padding-top: 0; }
-  .ik-spider-web-corners__head-block { padding-left: 0; padding-right: 0; }
+  .ik-spider-web-corners__head-block { padding-left: 0; padding-right: 0; padding-top: 44px; }
   .ik-spider-web-corners__dangler { right: 8px; }
   .ik-spider-web-corners { --ik-thread-down: 64px; }
 }

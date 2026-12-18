@@ -88,7 +88,7 @@
 .ik-kawaii-desktop-card-hub__mouth { fill: none; stroke: var(--ik-border); stroke-width: 3; stroke-linecap: round; }
 .ik-kawaii-desktop-card-hub__cheek { fill: var(--ik-accent-2); opacity: 0.8; }
 .ik-kawaii-desktop-card-hub__shadow { fill: var(--ik-border); opacity: 0.25; }
-.ik-kawaii-desktop-card-hub__bubble { background: var(--ik-surface); border: 2px solid var(--ik-border); border-radius: 12px; padding: 3px 10px; font-size: 12px; }
+.ik-kawaii-desktop-card-hub__bubble { background: var(--ik-surface); border: 2px solid var(--ik-border); border-radius: 12px; padding: 3px 12px; font-size: 12px; width: max-content; max-width: 100%; box-sizing: border-box; }
 .ik-kawaii-desktop-card-hub__pet.is-asleep .ik-kawaii-desktop-card-hub__eyes circle { r: 1.5; }
 .ik-kawaii-desktop-card-hub__pet.is-asleep .ik-kawaii-desktop-card-hub__petsvg { animation-duration: 5s; }
 .ik-kawaii-desktop-card-hub__pet meter { width: 70px; vertical-align: middle; }
@@ -146,4 +146,9 @@
 @media (prefers-reduced-motion: reduce) {
   .ik-kawaii-desktop-card-hub__petsvg, .ik-kawaii-desktop-card-hub__new { animation: none; }
   .ik-kawaii-desktop-card-hub__pollopts i { transition: none; }
+}
+
+/* Narrow phones: drop the decorative stars so the title never wraps onto the tagline. */
+@media (max-width: 420px) {
+  .ik-kawaii-desktop-card-hub__logo span[aria-hidden="true"] { display: none; }
 }

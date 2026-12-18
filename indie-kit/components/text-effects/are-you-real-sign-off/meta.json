@@ -4,11 +4,26 @@
   "category": "text-effects",
   "pattern": "question-sign-off",
   "summary": "A page-closing Japanese line asking if you are real, then what Real is, appearing out of a blur with an English gloss.",
-  "tags": ["sign-off", "footer", "japanese", "question", "fade", "eerie"],
-  "aesthetics": ["dreamcore", "vaporwave", "minimal"],
+  "tags": [
+    "sign-off",
+    "footer",
+    "japanese",
+    "question",
+    "fade",
+    "eerie"
+  ],
+  "aesthetics": [
+    "dreamcore",
+    "vaporwave",
+    "minimal"
+  ],
   "provenance": "observed",
   "sources": [
-    { "site": "lainzine.org", "url": "https://lainzine.org/", "note": "The page ends with a Japanese line asking whether you are real, followed by the question of what Real is." }
+    {
+      "site": "lainzine.org",
+      "url": "https://lainzine.org/",
+      "note": "The page ends with a Japanese line asking whether you are real, followed by the question of what Real is."
+    }
   ],
   "tokens": {
     "--ik-font": "Japanese lines font",
@@ -18,9 +33,17 @@
     "--ik-dim": "quiet text",
     "--ik-glow": "glow colour",
     "--ik-real": "colour of the word Real",
-    "--ik-reveal-time": "line reveal duration"
+    "--ik-reveal-time": "line reveal duration",
+    "--ik-line": "panel border and colophon rule"
   },
-  "slots": ["the two questions", "thank-you line", "English gloss", "pause between lines (data-ik-delay)"],
+  "slots": [
+    "the two questions",
+    "thank-you line",
+    "English gloss",
+    "signature line",
+    "colophon links",
+    "pause between lines (data-ik-delay)"
+  ],
   "js": true,
   "motion": "css",
   "a11y": "Lines carry lang=ja and an English gloss is real text; text is visible without script; reduced motion shows everything at once; one slow flicker only."

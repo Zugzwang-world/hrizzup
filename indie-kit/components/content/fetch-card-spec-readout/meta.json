@@ -1,0 +1,34 @@
+{
+  "id": "content/fetch-card-spec-readout",
+  "name": "Fetch card spec readout",
+  "category": "content",
+  "pattern": "terminal-output-block",
+  "summary": "A system-info card in a terminal window: logo on the left, key and value lines for machine, desktop, theme and tools, with a colour-scheme switcher.",
+  "tags": ["terminal", "setup", "specs", "fetch", "desktop", "uses"],
+  "aesthetics": ["terminal", "cyber", "minimal"],
+  "provenance": "observed",
+  "sources": [
+    {
+      "site": "eldritchdata.neocities.org",
+      "url": "https://eldritchdata.neocities.org/",
+      "note": "The page lists the owner's computer, desktop, window manager, theme, icons, terminal, browser and editor in a system-fetch style block."
+    }
+  ],
+  "tokens": {
+    "--ik-font": "monospace font",
+    "--ik-bg": "window background",
+    "--ik-bar": "title bar",
+    "--ik-text": "value text",
+    "--ik-key": "key labels",
+    "--ik-accent": "user name and button",
+    "--ik-logo-a": "logo main colour",
+    "--ik-logo-b": "logo second colour",
+    "--ik-border": "window border",
+    "--ik-size": "text size"
+  },
+  "slots": ["prompt user and host", "logo drawing", "key and value lines", "scheme names in script.js"],
+  "js": true,
+  "motion": "none",
+  "a11y": "The logo is labelled, the list is a real description list, and the scheme button is a native button; all three schemes keep text at high contrast.",
+  "seen_on": []
+}

@@ -1,12 +1,79 @@
 {
   "category": "audio",
-  "generated": "2026-12-18T12:39:33.860Z",
-  "observed_patterns": 11,
+  "generated": "2026-12-18T14:25:14.961Z",
+  "observed_patterns": 19,
   "patterns": [
+    {
+      "pattern": "player-mini-bar",
+      "hint": "compact play/pause, title and progress",
+      "count": 10,
+      "observations": [
+        {
+          "site": "14-4ml.net",
+          "where": "https://14-4ml.net/music",
+          "desc": "Plain native audio elements inline with each release rather than one global player; nothing autoplays.",
+          "standout": false
+        },
+        {
+          "site": "bluef00t.neocities.org",
+          "where": "https://bluef00t.neocities.org/",
+          "desc": "Small transparent Bandcamp embed with dark grey background and blue links, single track.",
+          "standout": false
+        },
+        {
+          "site": "displayman.neocities.org",
+          "where": "https://displayman.neocities.org/",
+          "desc": "Crescendo-style MIDI player box with play, pause and stop icons and a download link.",
+          "standout": false
+        },
+        {
+          "site": "ghostingpen.net",
+          "where": "https://ghostingpen.net/",
+          "desc": "Compact player with timestamp, previous, play, next and volume.",
+          "standout": false
+        },
+        {
+          "site": "ginacities.com",
+          "where": "https://ginacities.com/",
+          "desc": "Now playing line, prev/play/next/repeat, time and volume.",
+          "standout": false
+        },
+        {
+          "site": "howsoonisnow.org",
+          "where": "https://howsoonisnow.org/",
+          "desc": "Pulled-from-Spotify widget with refresh icon, album art and timer.",
+          "standout": false
+        },
+        {
+          "site": "ichomancer.com",
+          "where": "https://ichomancer.com/",
+          "desc": "Hidden-visual SoundCloud iframe, autoplay off.",
+          "standout": false
+        },
+        {
+          "site": "kelprot.neocities.org",
+          "where": "https://kelprot.neocities.org/home.html",
+          "desc": "'sounds' box with text labels for previous, play and next.",
+          "standout": false
+        },
+        {
+          "site": "monsieurdoll.neocities.org",
+          "where": "https://monsieurdoll.neocities.org/",
+          "desc": "Three image controls (back, play, next) beside a time display at the top.",
+          "standout": false
+        },
+        {
+          "site": "vinizinho.net",
+          "where": "https://vinizinho.net/",
+          "desc": "Embedded audio track with fallback message, plus pull quote set off by rules.",
+          "standout": false
+        }
+      ]
+    },
     {
       "pattern": "now-playing-card",
       "hint": "listening-to card with animated equaliser",
-      "count": 5,
+      "count": 9,
       "observations": [
         {
           "site": "14-4ml.net",
@@ -27,6 +94,12 @@
           "standout": false
         },
         {
+          "site": "ginder.neocities.org",
+          "where": "https://ginder.neocities.org/",
+          "desc": "Now Playing block with track, artist and mp3 link.",
+          "standout": false
+        },
+        {
           "site": "kiwimeowo.neocities.org",
           "where": "https://kiwimeowo.neocities.org/",
           "desc": "Listening block with Last.fm placeholder.",
@@ -37,36 +110,23 @@
           "where": "https://ne0nbandit.art/",
           "desc": "Now Playing line linking to the track source.",
           "standout": false
-        }
-      ]
-    },
-    {
-      "pattern": "player-mini-bar",
-      "hint": "compact play/pause, title and progress",
-      "count": 4,
-      "observations": [
+        },
         {
-          "site": "14-4ml.net",
-          "where": "https://14-4ml.net/music",
-          "desc": "Plain native audio elements inline with each release rather than one global player; nothing autoplays.",
+          "site": "petrapixel.neocities.org",
+          "where": "https://petrapixel.neocities.org/",
+          "desc": "Last.fm listening-to entry with animated equaliser GIF.",
           "standout": false
         },
         {
-          "site": "displayman.neocities.org",
-          "where": "https://displayman.neocities.org/",
-          "desc": "Crescendo-style MIDI player box with play, pause and stop icons and a download link.",
+          "site": "skep.place",
+          "where": "https://skep.place/",
+          "desc": "Currently Listening: album art plus artist, album and label link; no player.",
           "standout": false
         },
         {
-          "site": "kelprot.neocities.org",
-          "where": "https://kelprot.neocities.org/home.html",
-          "desc": "'sounds' box with text labels for previous, play and next.",
-          "standout": false
-        },
-        {
-          "site": "monsieurdoll.neocities.org",
-          "where": "https://monsieurdoll.neocities.org/",
-          "desc": "Three image controls (back, play, next) beside a time display at the top.",
+          "site": "tofokyo.com",
+          "where": "https://tofokyo.com/",
+          "desc": "Text listing of the current track.",
           "standout": false
         }
       ]
@@ -74,12 +134,42 @@
     {
       "pattern": "bgm-toggle-corner",
       "hint": "corner speaker button for background music, never autoplays",
-      "count": 3,
+      "count": 8,
       "observations": [
+        {
+          "site": "ichomancer.com",
+          "where": "https://ichomancer.com/",
+          "desc": "'Start with music playing?' prompt with ENTER button before the site loads.",
+          "standout": true
+        },
+        {
+          "site": "dimden.neocities.org",
+          "where": "https://dimden.neocities.org/",
+          "desc": "Mute control in bottom bar; music line shows checking then song and artist.",
+          "standout": false
+        },
         {
           "site": "fuchi.neocities.org",
           "where": "https://fuchi.neocities.org/",
           "desc": "CD icon linking to an externally hosted mp3; page warns about autoplay.",
+          "standout": false
+        },
+        {
+          "site": "gify.pet",
+          "where": "https://gify.pet/",
+          "desc": "Footer audio link.",
+          "standout": false
+        },
+        {
+          "site": "hbaguette.neocities.org",
+          "where": "https://hbaguette.neocities.org/",
+          "desc": "Toggle Music control at the top of the page.",
+          "standout": false
+        },
+        {
+          "site": "jeith.com",
+          "where": "https://jeith.com/",
+          "desc": "Background music as link, autoplay planned.",
           "standout": false
         },
         {
@@ -99,7 +189,7 @@
     {
       "pattern": "player-playlist",
       "hint": "player with selectable track list",
-      "count": 2,
+      "count": 5,
       "observations": [
         {
           "site": "pirahxcx.neocities.org",
@@ -108,10 +198,116 @@
           "standout": true
         },
         {
+          "site": "abnormalsweater.neocities.org",
+          "where": "https://abnormalsweater.neocities.org/",
+          "desc": "Music block as a bold-labelled text list of albums and tracks linking to a separate Webamp page.",
+          "standout": false
+        },
+        {
+          "site": "lilithpup.dev",
+          "where": "https://lilithpup.dev/",
+          "desc": "Boxed music player pointing at a playlist.",
+          "standout": false
+        },
+        {
+          "site": "nenrikido.neocities.org",
+          "where": "https://nenrikido.neocities.org/",
+          "desc": "Music player with play control and PLAYLIST.",
+          "standout": false
+        },
+        {
           "site": "nomnomnami.com",
           "where": "https://nomnomnami.com/",
           "desc": "Soundtrack player with dated entries.",
           "standout": false
+        }
+      ]
+    },
+    {
+      "pattern": "recent-tracks-list",
+      "hint": "scrobble-style recently played list",
+      "count": 3,
+      "observations": [
+        {
+          "site": "kelprot.neocities.org",
+          "where": "https://kelprot.neocities.org/home.html",
+          "desc": "Last.fm recently-played image widget.",
+          "standout": false
+        },
+        {
+          "site": "scenemime.neocities.org",
+          "where": "https://scenemime.neocities.org/",
+          "desc": "Last.fm widget styled in site brown.",
+          "standout": false
+        },
+        {
+          "site": "skep.place",
+          "where": "https://skep.place/",
+          "desc": "Latest Cheers section as short positive notes list.",
+          "standout": false
+        }
+      ]
+    },
+    {
+      "pattern": "soundboard-buttons",
+      "hint": "grid of buttons that play synthesized blips",
+      "count": 3,
+      "observations": [
+        {
+          "site": "fauux.neocities.org",
+          "where": "https://fauux.neocities.org/",
+          "desc": "Footer links to raw sound files.",
+          "standout": false
+        },
+        {
+          "site": "horrorgifs.neocities.org",
+          "where": "https://horrorgifs.neocities.org/",
+          "desc": "Scary sounds wav offered as plain download link.",
+          "standout": false
+        },
+        {
+          "site": "tabf5.com",
+          "where": "https://tabf5.com/museum",
+          "desc": "Clicking a device image plays a sound sample.",
+          "standout": false
+        }
+      ]
+    },
+    {
+      "pattern": "mixtape-tracklist",
+      "hint": "handwritten J-card track list",
+      "count": 2,
+      "observations": [
+        {
+          "site": "fauux.neocities.org",
+          "where": "https://fauux.neocities.org/tracklist.html",
+          "desc": "Plain list of themed italic section labels with artist - track lines linked outward.",
+          "standout": true
+        },
+        {
+          "site": "lainzine.org",
+          "where": "https://lainzine.org/",
+          "desc": "Mixtape image linking to outside track site and PDF thumbnail.",
+          "standout": false
+        }
+      ]
+    },
+    {
+      "pattern": "player-skinned-compact",
+      "hint": "compact skinned desktop player with EQ bars (own design)",
+      "count": 2,
+      "observations": [
+        {
+          "site": "midifreak.online",
+          "where": "https://midifreak.online/",
+          "desc": "A Webamp player started inline with about thirteen tracks and a custom skin file, sitting near the bottom of the page.",
+          "standout": true
+        },
+        {
+          "site": "tofokyo.com",
+          "where": "https://tofokyo.com/",
+          "desc": "Webamp player with skins and songs, works on desktop and mobile; note says songs may take minutes to load.",
+          "standout": true
         }
       ]
     },
@@ -137,6 +333,71 @@
           "site": "fig-leaf.neocities.org",
           "where": "https://fig-leaf.neocities.org/",
           "desc": "Play/pause image button beside an embedded mp3.",
+          "standout": false
+        }
+      ]
+    },
+    {
+      "pattern": "new:bare-audio-ambient-link",
+      "hint": "",
+      "count": 1,
+      "observations": [
+        {
+          "site": "lainzine.org",
+          "where": "https://lainzine.org/",
+          "desc": "Link to ogg file, no visible player markup.",
+          "standout": false
+        }
+      ]
+    },
+    {
+      "pattern": "new:bare-mp3-link-theme",
+      "hint": "",
+      "count": 1,
+      "observations": [
+        {
+          "site": "simpsonshomer.neocities.org",
+          "where": "https://simpsonshomer.neocities.org/",
+          "desc": "Plain link to an MP3 theme cover with credit line, not an embedded player.",
+          "standout": false
+        }
+      ]
+    },
+    {
+      "pattern": "new:daily-listening-log",
+      "hint": "",
+      "count": 1,
+      "observations": [
+        {
+          "site": "winter537.org",
+          "where": "https://winter537.org/scromble.html",
+          "desc": "Plain text page 'retrospect': reverse-chronological bold date lines each followed by artist - track pairs, italics marking special songs, legend note suggesting Ctrl+F search, pipe-separated nav with playlist and last.fm links.",
+          "standout": true
+        }
+      ]
+    },
+    {
+      "pattern": "new:song-of-the-week",
+      "hint": "",
+      "count": 1,
+      "observations": [
+        {
+          "site": "sabrin.party",
+          "where": "https://sabrin.party/",
+          "desc": "A 'song of the week' entry in the updates section.",
+          "standout": false
+        }
+      ]
+    },
+    {
+      "pattern": "new:webamp-player-page",
+      "hint": "",
+      "count": 1,
+      "observations": [
+        {
+          "site": "abnormalsweater.neocities.org",
+          "where": "https://abnormalsweater.neocities.org/",
+          "desc": "Dedicated page hosting a Winamp-style web player, reached from the home music block.",
           "standout": false
         }
       ]
@@ -168,40 +429,27 @@
       ]
     },
     {
-      "pattern": "player-skinned-compact",
-      "hint": "compact skinned desktop player with EQ bars (own design)",
+      "pattern": "player-radio-tuner",
+      "hint": "dial tuner with stations",
       "count": 1,
       "observations": [
         {
-          "site": "midifreak.online",
-          "where": "https://midifreak.online/",
-          "desc": "A Webamp player started inline with about thirteen tracks and a custom skin file, sitting near the bottom of the page.",
+          "site": "gamera.neocities.org",
+          "where": "https://gamera.neocities.org/",
+          "desc": "Header radio bar with OFFLINE/LIVE indicator and play button.",
           "standout": true
         }
       ]
     },
     {
-      "pattern": "recent-tracks-list",
-      "hint": "scrobble-style recently played list",
+      "pattern": "player-vinyl-turntable",
+      "hint": "spinning record and tonearm",
       "count": 1,
       "observations": [
         {
-          "site": "kelprot.neocities.org",
-          "where": "https://kelprot.neocities.org/home.html",
-          "desc": "Last.fm recently-played image widget.",
-          "standout": false
-        }
-      ]
-    },
-    {
-      "pattern": "soundboard-buttons",
-      "hint": "grid of buttons that play synthesized blips",
-      "count": 1,
-      "observations": [
-        {
-          "site": "tabf5.com",
-          "where": "https://tabf5.com/museum",
-          "desc": "Clicking a device image plays a sound sample.",
+          "site": "cloverbell.neocities.org",
+          "where": "https://cloverbell.neocities.org/",
+          "desc": "Record player image above a table with 00:00 timer.",
           "standout": false
         }
       ]
@@ -209,15 +457,12 @@
   ],
   "taxonomy_patterns_not_seen": [
     "player-cassette",
-    "player-vinyl-turntable",
     "player-cd-discman",
-    "player-radio-tuner",
     "player-boombox",
     "visualizer-bars-canvas",
     "visualizer-oscilloscope",
     "step-sequencer-toy",
     "jukebox-selector",
-    "mixtape-tracklist",
     "lyrics-karaoke-scroller",
     "volume-knob-rotary",
     "music-box-crank"

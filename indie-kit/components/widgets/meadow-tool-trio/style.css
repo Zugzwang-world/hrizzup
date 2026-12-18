@@ -89,6 +89,13 @@
 }
 .ik-meadow-tool-trio__move[aria-pressed="true"] { background: var(--ik-accent); color: var(--ik-accent-text); }
 .ik-meadow-tool-trio__move:disabled { cursor: not-allowed; color: #5d6b4a; background: transparent; border-style: dashed; }
+.ik-meadow-tool-trio__slots { list-style: none; margin: 4px 0 8px; padding: 0; display: grid; grid-template-columns: repeat(auto-fit, minmax(150px, 1fr)); gap: 6px; }
+.ik-meadow-tool-trio__slot { display: grid; grid-template-columns: auto 1fr; grid-template-rows: auto auto; column-gap: 8px; align-items: center; min-height: 58px; padding: 6px 8px; background: var(--ik-lcd-dark); border: 3px solid; border-color: #7f9158 #f4f8dc #f4f8dc #7f9158; }
+.ik-meadow-tool-trio__slot-num { grid-row: 1 / 3; display: grid; place-items: center; width: 28px; height: 28px; font-weight: bold; color: var(--ik-accent-text); background: var(--ik-shell); border: 2px solid var(--ik-shell-dark); }
+.ik-meadow-tool-trio__slot-name { font-weight: bold; font-size: 14px; }
+.ik-meadow-tool-trio__slot-type { font-size: 12px; text-transform: uppercase; letter-spacing: 0.08em; }
+.ik-meadow-tool-trio__slot--empty .ik-meadow-tool-trio__slot-name { font-weight: normal; color: #4f5a41; }
+.ik-meadow-tool-trio__slot--empty .ik-meadow-tool-trio__slot-num { background: transparent; color: #4f5a41; border-style: dashed; border-color: #4f5a41; }
 .ik-meadow-tool-trio__readout { margin: 6px 0 0; padding: 6px 8px; font-size: 13px; line-height: 1.4; background: rgba(255, 255, 255, 0.4); border-left: 6px solid var(--ik-shell); }
 .ik-meadow-tool-trio__gifts { list-style: none; margin: 0; padding: 0; display: grid; gap: 6px; }
 .ik-meadow-tool-trio__gift { display: flex; flex-wrap: wrap; gap: 8px; align-items: center; padding: 6px 10px; background: #f4f8dc; border: 2px solid var(--ik-ink); }

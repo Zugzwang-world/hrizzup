@@ -1,7 +1,7 @@
 # Hotel lobby chatbox
 A chat widget dressed as a hotel lobby sign: rooms talk in the log, guests ring the bell to send, history is kept locally.
 ## What it is
-A shoutbox with a gold-and-navy front-desk sign. Other "rooms" chat on a timer so the lobby never feels empty; you send your own line under a room name, and the Front Desk answers politely.
+A shoutbox with a gold-and-navy front-desk sign. It opens with five invented lines from earlier in the evening, other "rooms" keep chatting on a timer so the lobby never feels empty; you send your own line under a room name, and the Front Desk answers politely.
 ## Seen on
 - [dimden.neocities.org](https://dimden.neocities.org/): a script-driven chat widget titled in Japanese hotel wording, with a Send button. Ours is an original rebuild of the idea, with its own sign and copy.
 ## Anatomy

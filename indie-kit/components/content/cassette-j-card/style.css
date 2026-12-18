@@ -152,6 +152,7 @@
 @keyframes ik-cassette-j-card-spin { to { transform: rotate(360deg); } }
 @media (max-width: 560px) {
   .ik-cassette-j-card__card { grid-template-columns: 1fr; }
+  .ik-cassette-j-card__titles { top: 24%; }
   .ik-cassette-j-card__spine { min-height: 34px; }
   .ik-cassette-j-card__spine span { writing-mode: horizontal-tb; transform: none; }
   .ik-cassette-j-card__back { border-left: 2px solid var(--ik-ink); }

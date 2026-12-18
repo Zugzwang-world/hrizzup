@@ -1,0 +1,42 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Struck-through nav label - indie-kit</title>
+<link rel="stylesheet" href="style.css">
+</head>
+<body class="ik-demo">
+<main class="ik-demo__stage">
+<!-- ik:start -->
+<header class="ik-struck-nav-rename">
+  <p class="ik-struck-nav-rename__title">Pip's Pocket Notebook</p>
+  <p class="ik-struck-nav-rename__tag">scribbles, snacks &amp; small machines since 2019</p>
+  <nav class="ik-struck-nav-rename__nav" aria-label="Main">
+    <a class="ik-struck-nav-rename__link ik-struck-nav-rename__link--current" href="#" aria-current="page">Home</a>
+    <a class="ik-struck-nav-rename__link" href="#" data-ik-renamed="renamed in spring 2021">
+      <s class="ik-struck-nav-rename__old">Daily</s>
+      <span class="ik-struck-nav-rename__new">Blog</span>
+      <span class="ik-struck-nav-rename__sr">(was Daily)</span>
+    </a>
+    <a class="ik-struck-nav-rename__link" href="#" data-ik-renamed="renamed in winter 2022">
+      <s class="ik-struck-nav-rename__old">Pics</s>
+      <span class="ik-struck-nav-rename__new">Drawings</span>
+      <span class="ik-struck-nav-rename__sr">(was Pics)</span>
+    </a>
+    <a class="ik-struck-nav-rename__link" href="#">Shelf</a>
+    <a class="ik-struck-nav-rename__link" href="#">Guestbook</a>
+  </nav>
+  <p class="ik-struck-nav-rename__note" role="status" aria-live="polite">Hover or tab to a crossed-out word to see when it changed.</p>
+  <button class="ik-struck-nav-rename__toggle" type="button" aria-pressed="true">Hide old names</button>
+  <div class="ik-struck-nav-rename__body">
+    <h2 class="ik-struck-nav-rename__h">Latest scribble</h2>
+    <p>I wrote "Daily" on the menu when I was sure I would post every day. I did not. Three weeks later the page was mostly a list of toast reviews, so now it says Blog and nobody is lied to.</p>
+    <p>The old words stay on the menu, crossed out, like a name on a lunchbox. It is a small museum of me changing my mind.</p>
+  </div>
+</header>
+<!-- ik:end -->
+</main>
+<script src="script.js"></script>
+</body>
+</html>

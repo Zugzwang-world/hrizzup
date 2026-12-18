@@ -26,7 +26,7 @@
     "--ik-star-core": "star centre and current-page colour",
     "--ik-warp-speed": "seconds per star rotation"
   },
-  "slots": ["box title", "link labels and hrefs", "current page (data-ik-current)"],
+  "slots": ["box title", "link labels and hrefs", "current page (data-ik-current)", "status line wording", "warp burst length (data-ik-warp-ms)"],
   "js": true,
   "motion": "css",
   "a11y": "A labelled nav landmark with real links; the current page uses aria-current; the star art is hidden from screen readers and stops with reduced motion.",

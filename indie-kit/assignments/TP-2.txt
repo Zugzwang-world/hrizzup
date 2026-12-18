@@ -1,0 +1,7 @@
+templates/ocean-depth-zone-grid-blinkie-home
+templates/orange-maximalist-collection-page
+templates/paper-scrapbook-button-wall-shoutouts
+templates/portal-grouped-nav-site-of-month
+templates/smolweb-memento-box-light-dark
+templates/soft-clubhouse-described-links-button-grid
+templates/teal-splash-clique-wall-webring-dialog

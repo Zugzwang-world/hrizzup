@@ -21,32 +21,65 @@
   --ik-moss-light: #8cc45a;
   --ik-screen: #0d2314;
   --ik-screen-text: #9dff8a;
+  --ik-ink: #1c2c14;
+  --ik-label: #e9f5d2;
+  --ik-stone: #6d7266;
   --ik-font: "Courier New", Courier, monospace;
-  --ik-type-time: 0.03s;
+  --ik-type-time: 28ms;
   display: flex;
   flex-wrap: wrap;
   align-items: flex-end;
   justify-content: center;
-  gap: clamp(8px, 3vw, 36px);
-  width: min(100%, 820px);
+  gap: clamp(8px, 3vw, 40px);
+  width: min(100%, 860px);
   font-family: var(--ik-font);
 }
-.ik-mossy-monitor-mascot__mascot { margin: 0; text-align: center; color: #e9f5d2; flex: 0 0 auto; }
-.ik-mossy-monitor-mascot__mascot svg { width: clamp(100px, 20vw, 170px); height: auto; display: block; margin: 0 auto; animation: ik-mossy-monitor-mascot-bob 2.4s ease-in-out infinite; }
-.ik-mossy-monitor-mascot__name { margin-top: 6px; font-size: 13px; letter-spacing: 0.05em; }
-.ik-mossy-monitor-mascot__monitor { flex: 1 1 300px; max-width: 520px; min-width: 0; }
+
+/* Pip */
+.ik-mossy-monitor-mascot__mascot { margin: 0; text-align: center; color: var(--ik-label); flex: 0 0 auto; }
+.ik-mossy-monitor-mascot__mascot svg {
+  width: clamp(120px, 26vw, 220px);
+  height: auto;
+  display: block;
+  margin: 0 auto;
+  transform-origin: 50% 100%;
+}
+.ik-mossy-monitor-mascot__mascot svg > :not(.ik-mossy-monitor-mascot__rock):not(.ik-mossy-monitor-mascot__rockmoss) {
+  animation: ik-mossy-monitor-mascot-bob 2.4s ease-in-out infinite;
+}
+.ik-mossy-monitor-mascot__rock { fill: var(--ik-stone); stroke: var(--ik-ink); stroke-width: 3; }
+.ik-mossy-monitor-mascot__rockmoss { fill: var(--ik-moss-light); stroke: var(--ik-moss); stroke-width: 2; }
+.ik-mossy-monitor-mascot__name {
+  display: inline-block;
+  margin-top: 10px;
+  padding: 6px 12px 7px;
+  font-size: 17px;
+  font-weight: 700;
+  letter-spacing: 0.08em;
+  color: var(--ik-ink);
+  background: var(--ik-label);
+  border: 2px solid var(--ik-ink);
+  box-shadow: 3px 3px 0 var(--ik-ink);
+  transform: rotate(-2deg);
+}
+.ik-mossy-monitor-mascot__name small { display: block; font-size: 11px; font-weight: 400; letter-spacing: 0.02em; }
+
+/* Monitor */
+.ik-mossy-monitor-mascot__monitor { flex: 1 1 320px; max-width: 580px; min-width: 0; }
 .ik-mossy-monitor-mascot__bezel {
   position: relative;
-  padding: clamp(12px, 2.5vw, 22px);
+  padding: clamp(12px, 2.5vw, 24px) clamp(12px, 2.5vw, 24px) clamp(30px, 4vw, 40px);
   background: linear-gradient(145deg, var(--ik-case), var(--ik-case-dark));
+  border: 2px solid var(--ik-ink);
   border-radius: 18px 18px 10px 10px;
   box-shadow: inset 3px 3px 0 rgba(255, 255, 255, 0.5), inset -4px -4px 0 rgba(0, 0, 0, 0.25), 0 8px 0 rgba(0, 0, 0, 0.3);
-  overflow: hidden;
 }
 .ik-mossy-monitor-mascot__screen {
   position: relative;
-  min-height: clamp(150px, 28vw, 230px);
-  padding: 14px 16px;
+  display: flex;
+  flex-direction: column;
+  min-height: clamp(180px, 32vw, 260px);
+  padding: 14px 18px 12px;
   box-sizing: border-box;
   background: radial-gradient(ellipse at center, #14391f, var(--ik-screen) 80%);
   color: var(--ik-screen-text);
@@ -54,14 +87,63 @@
   box-shadow: inset 0 0 24px rgba(0, 0, 0, 0.8), inset 0 0 0 3px #1b1b14;
   overflow: hidden;
 }
-.ik-mossy-monitor-mascot__head { margin: 0 0 10px; font-size: 13px; opacity: 0.8; }
-.ik-mossy-monitor-mascot__text { margin: 0; font-size: clamp(15px, 2.6vw, 20px); line-height: 1.45; text-shadow: 0 0 6px rgba(157, 255, 138, 0.6); }
+.ik-mossy-monitor-mascot__head {
+  display: flex;
+  flex-wrap: wrap;
+  justify-content: space-between;
+  gap: 4px 12px;
+  margin: 0 0 12px;
+  padding-bottom: 6px;
+  font-size: 13px;
+  border-bottom: 1px dashed currentColor;
+}
+.ik-mossy-monitor-mascot__count { opacity: 0.85; }
+.ik-mossy-monitor-mascot__text {
+  flex: 1;
+  margin: 0;
+  font-size: clamp(16px, 2.8vw, 22px);
+  line-height: 1.45;
+  text-shadow: 0 0 6px rgba(157, 255, 138, 0.6);
+}
 .ik-mossy-monitor-mascot__text::after { content: "\2588"; margin-left: 2px; animation: ik-mossy-monitor-mascot-blink 1.1s steps(1) infinite; }
+.ik-mossy-monitor-mascot__status {
+  display: flex;
+  flex-wrap: wrap;
+  justify-content: space-between;
+  gap: 4px 12px;
+  margin: 12px 0 0;
+  padding: 3px 8px;
+  font-size: 12px;
+  color: var(--ik-screen);
+  background: var(--ik-screen-text);
+}
+.ik-mossy-monitor-mascot__dots { letter-spacing: 0.2em; }
 .ik-mossy-monitor-mascot__scan {
   position: absolute;
   inset: 0;
   background: repeating-linear-gradient(0deg, rgba(0, 0, 0, 0.25) 0 1px, transparent 1px 3px);
   pointer-events: none;
+}
+.ik-mossy-monitor-mascot__brand {
+  position: absolute;
+  left: clamp(14px, 3vw, 28px);
+  bottom: 8px;
+  font-size: 11px;
+  font-weight: 700;
+  letter-spacing: 0.12em;
+  color: var(--ik-ink);
+}
+.ik-mossy-monitor-mascot__brand i { font-weight: 400; font-style: normal; letter-spacing: 0.04em; }
+.ik-mossy-monitor-mascot__led {
+  position: absolute;
+  right: clamp(40px, 9vw, 80px);
+  bottom: 11px;
+  width: 10px;
+  height: 10px;
+  border: 2px solid var(--ik-ink);
+  border-radius: 50%;
+  background: var(--ik-moss-light);
+  box-shadow: 0 0 6px var(--ik-moss-light);
 }
 .ik-mossy-monitor-mascot__moss {
   position: absolute;
@@ -69,42 +151,70 @@
   border-radius: 50% 50% 40% 60%;
   box-shadow: 14px 4px 0 -2px var(--ik-moss), -12px 6px 0 -4px var(--ik-moss-light);
 }
-.ik-mossy-monitor-mascot__moss--a { left: -6px; top: -8px; width: 70px; height: 34px; }
-.ik-mossy-monitor-mascot__moss--b { right: 14px; top: -10px; width: 90px; height: 28px; }
-.ik-mossy-monitor-mascot__moss--c { right: -8px; bottom: -6px; width: 60px; height: 40px; }
+.ik-mossy-monitor-mascot__moss--a { left: -8px; top: -10px; width: 80px; height: 36px; }
+.ik-mossy-monitor-mascot__moss--b { right: 16px; top: -12px; width: 100px; height: 30px; }
+.ik-mossy-monitor-mascot__moss--c { right: -10px; bottom: -8px; width: 64px; height: 42px; }
+/* A little fern made of stacked leaf strokes, hanging from the top-left moss. */
+.ik-mossy-monitor-mascot__fern {
+  position: absolute;
+  left: 18px;
+  top: 18px;
+  width: 6px;
+  height: 46px;
+  background: var(--ik-moss);
+  border-radius: 3px;
+  box-shadow:
+    -7px 8px 0 -1px var(--ik-moss-light), 7px 14px 0 -1px var(--ik-moss-light),
+    -7px 22px 0 -1px var(--ik-moss), 7px 30px 0 -1px var(--ik-moss),
+    -6px 38px 0 -2px var(--ik-moss-light);
+  pointer-events: none;
+}
+.ik-mossy-monitor-mascot__stand {
+  position: relative;
+  width: 26%;
+  height: 18px;
+  margin: 0 auto;
+  background: linear-gradient(90deg, var(--ik-case-dark), var(--ik-case) 40%, var(--ik-case-dark));
+  border: 2px solid var(--ik-ink);
+  border-top: 0;
+}
+.ik-mossy-monitor-mascot__stand::after {
+  content: "";
+  position: absolute;
+  left: -50%;
+  right: -50%;
+  bottom: -12px;
+  height: 12px;
+  background: linear-gradient(var(--ik-case), var(--ik-case-dark));
+  border: 2px solid var(--ik-ink);
+  border-radius: 0 0 14px 14px;
+  box-shadow: 0 6px 0 rgba(0, 0, 0, 0.3);
+}
 .ik-mossy-monitor-mascot__controls {
   display: flex;
   align-items: center;
   justify-content: center;
-  gap: 12px;
-  margin-top: 12px;
-  color: #e9f5d2;
-  font-size: 14px;
+  gap: 14px;
+  margin-top: 30px;
 }
 .ik-mossy-monitor-mascot__btn {
-  font: 700 14px var(--ik-font);
-  padding: 6px 12px;
-  color: #1c2c14;
+  font: 700 15px var(--ik-font);
+  padding: 7px 14px;
+  color: var(--ik-ink);
   background: var(--ik-moss-light);
-  border: 2px solid #1c2c14;
+  border: 2px solid var(--ik-ink);
   border-radius: 4px;
-  box-shadow: 2px 2px 0 #1c2c14;
+  box-shadow: 3px 3px 0 var(--ik-ink);
   cursor: pointer;
 }
-.ik-mossy-monitor-mascot__btn:active { transform: translate(2px, 2px); box-shadow: none; }
-.ik-mossy-monitor-mascot__btn:focus-visible { outline: 3px dashed #fff; outline-offset: 2px; }
-.ik-mossy-monitor-mascot__stand {
-  width: 38%;
-  height: 16px;
-  margin: 8px auto 0;
-  background: linear-gradient(var(--ik-case), var(--ik-case-dark));
-  border-radius: 0 0 14px 14px;
-  box-shadow: 0 6px 0 rgba(0, 0, 0, 0.3);
-}
+.ik-mossy-monitor-mascot__btn:hover { background: var(--ik-label); }
+.ik-mossy-monitor-mascot__btn:active { transform: translate(3px, 3px); box-shadow: none; }
+.ik-mossy-monitor-mascot__btn:focus-visible { outline: 3px dashed var(--ik-label); outline-offset: 3px; }
 
 @keyframes ik-mossy-monitor-mascot-bob { 50% { transform: translateY(-5px); } }
 @keyframes ik-mossy-monitor-mascot-blink { 50% { opacity: 0; } }
 @media (prefers-reduced-motion: reduce) {
-  .ik-mossy-monitor-mascot__mascot svg,
+  .ik-mossy-monitor-mascot__mascot svg > *,
   .ik-mossy-monitor-mascot__text::after { animation: none; }
+  .ik-mossy-monitor-mascot__btn:active { transform: none; }
 }

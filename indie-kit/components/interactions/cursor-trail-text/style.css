@@ -136,3 +136,8 @@
 @media (prefers-reduced-motion: reduce) {
   .ik-cursor-trail-text__cursor { animation: none; }
 }
+
+@media (max-width: 480px) {
+  .ik-cursor-trail-text__table { font-size: 14px; }
+  .ik-cursor-trail-text__table td { padding-right: 4px; }
+}

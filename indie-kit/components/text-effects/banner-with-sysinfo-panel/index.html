@@ -1,0 +1,47 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>ASCII banner with system panel - indie-kit</title>
+<link rel="stylesheet" href="style.css">
+</head>
+<body class="ik-demo">
+<main class="ik-demo__stage">
+<!-- ik:start -->
+<section class="ik-banner-with-sysinfo-panel" data-ik-since="2021-03-14T09:00:00">
+  <div class="ik-banner-with-sysinfo-panel__bar">
+    <span class="ik-banner-with-sysinfo-panel__dot"></span>
+    <span class="ik-banner-with-sysinfo-panel__dot"></span>
+    <span class="ik-banner-with-sysinfo-panel__dot"></span>
+    <span class="ik-banner-with-sysinfo-panel__bartitle">guest@mothlab: ~</span>
+  </div>
+  <div class="ik-banner-with-sysinfo-panel__screen">
+    <p class="ik-banner-with-sysinfo-panel__prompt">$ cat banner.txt &amp;&amp; sysinfo</p>
+    <div class="ik-banner-with-sysinfo-panel__row">
+      <pre class="ik-banner-with-sysinfo-panel__art" aria-label="MOTH, drawn in text characters"> __  __   ___   _____  _   _
+|  \/  | / _ \ |_   _|| | | |
+| |\/| || | | |  | |  | |_| |
+| |  | || |_| |  | |  |  _  |
+|_|  |_| \___/   |_|  |_| |_|
+   ~ lamp-lit notes on night things ~</pre>
+      <dl class="ik-banner-with-sysinfo-panel__info">
+        <div><dt>os</dt><dd>mothOS 3.1 "lantern"</dd></div>
+        <div><dt>host</dt><dd>mothlab.local</dd></div>
+        <div><dt>uptime</dt><dd data-ik-uptime>-</dd></div>
+        <div><dt>time</dt><dd data-ik-time>-</dd></div>
+        <div><dt>screen</dt><dd data-ik-screen>-</dd></div>
+        <div><dt>shell</dt><dd>wing-sh 0.9</dd></div>
+        <div><dt>mood</dt><dd>sleepy, caffeinated</dd></div>
+        <div class="ik-banner-with-sysinfo-panel__swatches" aria-hidden="true"><i></i><i></i><i></i><i></i><i></i><i></i></div>
+      </dl>
+    </div>
+    <p class="ik-banner-with-sysinfo-panel__motd">motd: the porch light is on. please do not feed the moths after midnight.</p>
+    <p class="ik-banner-with-sysinfo-panel__prompt">$ <span class="ik-banner-with-sysinfo-panel__caret"></span></p>
+  </div>
+</section>
+<!-- ik:end -->
+</main>
+<script src="script.js"></script>
+</body>
+</html>

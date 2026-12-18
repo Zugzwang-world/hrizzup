@@ -1,0 +1,111 @@
+.ik-demo { margin: 0; }
+.ik-demo__stage {
+  min-height: 100vh;
+  box-sizing: border-box;
+  background-color: #070b1f;
+  background-image: radial-gradient(#cfd8ff 1px, transparent 1.5px), radial-gradient(#6f7fd0 1px, transparent 1.5px);
+  background-size: 90px 90px, 53px 53px;
+  background-position: 10px 20px, 40px 5px;
+}
+
+.ik-moonlit-gif-divider-centered-column {
+  --ik-page-bg: #0c1030;
+  --ik-surface: #151a45;
+  --ik-text: #dfe5ff;
+  --ik-accent: #f4e6a8;
+  --ik-accent-2: #9aa6ff;
+  --ik-border: #3b4496;
+  --ik-heading-font: Georgia, serif;
+  --ik-body-font: "Trebuchet MS", sans-serif;
+  --ik-twinkle: 3s;
+  font-family: var(--ik-body-font);
+  color: var(--ik-text);
+  background: var(--ik-page-bg);
+  max-width: 560px;
+  margin: 0 auto;
+  padding: 18px 20px 24px;
+  box-sizing: border-box;
+  text-align: center;
+  font-size: 15px;
+  line-height: 1.5;
+  border-left: 1px solid var(--ik-border);
+  border-right: 1px solid var(--ik-border);
+  min-height: 100vh;
+}
+.ik-moonlit-gif-divider-centered-column > * { min-width: 0; }
+.ik-moonlit-gif-divider-centered-column h1, .ik-moonlit-gif-divider-centered-column h2 { font-family: var(--ik-heading-font); font-weight: normal; margin: 0 0 8px; color: var(--ik-accent); }
+.ik-moonlit-gif-divider-centered-column h2 { font-size: 20px; font-style: italic; }
+.ik-moonlit-gif-divider-centered-column p { margin: 0 0 8px; }
+.ik-moonlit-gif-divider-centered-column a { color: var(--ik-accent-2); }
+.ik-moonlit-gif-divider-centered-column a:focus-visible, .ik-moonlit-gif-divider-centered-column button:focus-visible { outline: 2px solid var(--ik-accent); outline-offset: 3px; }
+.ik-moonlit-gif-divider-centered-column__sr { position: absolute; width: 1px; height: 1px; overflow: hidden; clip-path: inset(50%); white-space: nowrap; }
+
+.ik-moonlit-gif-divider-centered-column__crescent { width: 54px; height: 54px; border-radius: 50%; margin: 0 auto 6px; background: transparent; box-shadow: 12px 6px 0 0 var(--ik-accent); transform: translateX(-6px) rotate(-12deg); }
+.ik-moonlit-gif-divider-centered-column__title { font-size: clamp(30px, 8vw, 42px); letter-spacing: 0.06em; text-shadow: 0 0 14px #5560c0; }
+.ik-moonlit-gif-divider-centered-column__tag { color: var(--ik-accent-2); font-size: 13px; letter-spacing: 0.1em; }
+
+.ik-moonlit-gif-divider-centered-column__nav { padding: 8px 0; margin: 6px 0 14px; border-top: 1px dotted var(--ik-border); border-bottom: 1px dotted var(--ik-border); }
+.ik-moonlit-gif-divider-centered-column__nav a { margin: 0 4px; text-decoration: none; letter-spacing: 0.08em; }
+.ik-moonlit-gif-divider-centered-column__nav a:hover, .ik-moonlit-gif-divider-centered-column__nav a[aria-current] { color: var(--ik-accent); text-decoration: underline; text-underline-offset: 4px; }
+
+.ik-moonlit-gif-divider-centered-column__spaced { letter-spacing: 0.15em; }
+.ik-moonlit-gif-divider-centered-column__disclaimer { font-size: 12px; color: var(--ik-accent-2); border: 1px dashed var(--ik-border); padding: 6px 10px; }
+
+.ik-moonlit-gif-divider-centered-column__sep { display: flex; justify-content: center; align-items: center; gap: 16px; height: 34px; margin: 14px 0; position: relative; overflow: hidden; }
+.ik-moonlit-gif-divider-centered-column__sep i { display: block; flex: none; }
+.ik-moonlit-gif-divider-centered-column__sep--stars i { width: 10px; height: 10px; background: var(--ik-accent); clip-path: polygon(50% 0, 62% 38%, 100% 50%, 62% 62%, 50% 100%, 38% 62%, 0 50%, 38% 38%); animation: ik-moonlit-gif-divider-centered-column-twinkle var(--ik-twinkle) ease-in-out infinite; }
+.ik-moonlit-gif-divider-centered-column__sep--stars i:nth-child(2n) { animation-delay: -1s; transform: scale(1.4); }
+.ik-moonlit-gif-divider-centered-column__sep--stars i:nth-child(3n) { animation-delay: -2s; }
+.ik-moonlit-gif-divider-centered-column__sep--moths i { width: 22px; height: 14px; background: var(--ik-accent-2); clip-path: polygon(0 10%, 45% 50%, 50% 0, 55% 50%, 100% 10%, 80% 100%, 50% 70%, 20% 100%); animation: ik-moonlit-gif-divider-centered-column-flutter 1.4s ease-in-out infinite; }
+.ik-moonlit-gif-divider-centered-column__sep--moths i:nth-child(2) { animation-delay: -0.5s; background: var(--ik-accent); }
+.ik-moonlit-gif-divider-centered-column__sep--moths i:nth-child(3) { animation-delay: -0.9s; }
+
+.ik-moonlit-gif-divider-centered-column__updates, .ik-moonlit-gif-divider-centered-column__video { background: var(--ik-surface); border: 1px solid var(--ik-border); padding: 12px 14px; }
+.ik-moonlit-gif-divider-centered-column__log { list-style: none; margin: 0 0 8px; padding: 0; text-align: left; }
+.ik-moonlit-gif-divider-centered-column__log li { padding: 4px 0; border-bottom: 1px dotted var(--ik-border); }
+.ik-moonlit-gif-divider-centered-column__log time { color: var(--ik-accent); margin-right: 6px; font-size: 13px; }
+.ik-moonlit-gif-divider-centered-column__more { font: inherit; font-size: 13px; background: none; color: var(--ik-accent-2); border: 1px solid var(--ik-border); padding: 3px 10px; cursor: pointer; }
+.ik-moonlit-gif-divider-centered-column__more:hover { color: var(--ik-accent); }
+.ik-moonlit-gif-divider-centered-column__archive { margin-top: 8px; }
+
+.ik-moonlit-gif-divider-centered-column__screen { position: relative; aspect-ratio: 16 / 9; border: 2px solid var(--ik-border); overflow: hidden; background: #050818; }
+.ik-moonlit-gif-divider-centered-column__scene { position: absolute; inset: 0; }
+.ik-moonlit-gif-divider-centered-column__sky { position: absolute; inset: 0; background: linear-gradient(#0a0f33, #2b2f7a 70%, #5a4a8a); }
+.ik-moonlit-gif-divider-centered-column__orb { position: absolute; width: 22%; aspect-ratio: 1; left: 62%; top: 12%; border-radius: 50%; background: var(--ik-accent); box-shadow: 0 0 24px 6px #8c86c0; }
+.ik-moonlit-gif-divider-centered-column__hill { position: absolute; left: -10%; right: -10%; bottom: -30%; height: 60%; background: #080a22; border-radius: 50% 50% 0 0; }
+.ik-moonlit-gif-divider-centered-column__owl { position: absolute; left: 28%; bottom: 24%; width: 12%; aspect-ratio: 3 / 4; background: #3a2f5a; border-radius: 50% 50% 30% 30%; box-shadow: inset 0 0 0 2px #5a4a8a; }
+.ik-moonlit-gif-divider-centered-column__owl::before, .ik-moonlit-gif-divider-centered-column__owl::after { content: ""; position: absolute; top: 25%; width: 26%; aspect-ratio: 1; border-radius: 50%; background: var(--ik-accent); }
+.ik-moonlit-gif-divider-centered-column__owl::before { left: 16%; } .ik-moonlit-gif-divider-centered-column__owl::after { right: 16%; }
+.ik-moonlit-gif-divider-centered-column__scene[data-playing="true"] .ik-moonlit-gif-divider-centered-column__orb { animation: ik-moonlit-gif-divider-centered-column-moonrise 6s ease-in-out infinite alternate; }
+.ik-moonlit-gif-divider-centered-column__scene[data-playing="true"] .ik-moonlit-gif-divider-centered-column__owl { animation: ik-moonlit-gif-divider-centered-column-bob 1.6s ease-in-out infinite; }
+.ik-moonlit-gif-divider-centered-column__play { position: absolute; inset: 0; margin: auto; width: 56px; height: 56px; border-radius: 50%; border: 2px solid var(--ik-accent); background: rgba(7, 11, 31, 0.75); color: var(--ik-accent); font-size: 22px; cursor: pointer; padding: 0; }
+.ik-moonlit-gif-divider-centered-column__play.is-playing { inset: auto 8px 8px auto; width: 34px; height: 34px; font-size: 14px; opacity: 0.35; }
+.ik-moonlit-gif-divider-centered-column__play.is-playing:hover, .ik-moonlit-gif-divider-centered-column__play.is-playing:focus-visible { opacity: 1; }
+.ik-moonlit-gif-divider-centered-column__caption { margin: 8px 0 0; font-size: 13px; font-style: italic; }
+
+.ik-moonlit-gif-divider-centered-column__glyphs { margin: 18px 0 8px; letter-spacing: 0.4em; color: var(--ik-accent-2); }
+
+.ik-moonlit-gif-divider-centered-column__moon { margin: 0 auto 10px; border-collapse: separate; border-spacing: 4px; border: 1px solid var(--ik-border); background: var(--ik-surface); padding: 8px; max-width: 100%; }
+.ik-moonlit-gif-divider-centered-column__moon caption { font-family: var(--ik-heading-font); font-style: italic; color: var(--ik-accent); caption-side: top; padding-bottom: 4px; }
+.ik-moonlit-gif-divider-centered-column__moon td { font-size: 13px; padding: 2px; }
+.ik-moonlit-gif-divider-centered-column__phases td { width: 20%; }
+.ik-moonlit-gif-divider-centered-column__phase { display: block; width: 28px; height: 28px; margin: 0 auto; border-radius: 50%; background: var(--ik-accent); box-shadow: inset 0 0 0 1px var(--ik-border); }
+.ik-moonlit-gif-divider-centered-column__phase--new { background: #1b2060; }
+.ik-moonlit-gif-divider-centered-column__phase--cres { background: radial-gradient(circle at 75% 50%, var(--ik-accent) 0 45%, #1b2060 46%); }
+.ik-moonlit-gif-divider-centered-column__phase--half { background: linear-gradient(90deg, #1b2060 50%, var(--ik-accent) 50%); }
+.ik-moonlit-gif-divider-centered-column__phase--gib { background: radial-gradient(circle at 20% 50%, #1b2060 0 30%, var(--ik-accent) 31%); }
+.ik-moonlit-gif-divider-centered-column__phases td.is-tonight { outline: 2px solid var(--ik-accent); outline-offset: 1px; animation: ik-moonlit-gif-divider-centered-column-twinkle var(--ik-twinkle) ease-in-out infinite; }
+.ik-moonlit-gif-divider-centered-column__copy { font-size: 12px; color: var(--ik-accent-2); }
+
+@keyframes ik-moonlit-gif-divider-centered-column-twinkle { 0%, 100% { opacity: 1; } 50% { opacity: 0.35; } }
+@keyframes ik-moonlit-gif-divider-centered-column-flutter { 0%, 100% { transform: translateY(-5px) scaleX(1); } 50% { transform: translateY(5px) scaleX(0.6); } }
+@keyframes ik-moonlit-gif-divider-centered-column-moonrise { to { transform: translateY(14%); } }
+@keyframes ik-moonlit-gif-divider-centered-column-bob { 0%, 100% { transform: translateY(0); } 50% { transform: translateY(-5%) rotate(3deg); } }
+
+@media (max-width: 400px) {
+  .ik-moonlit-gif-divider-centered-column { padding: 14px 12px; }
+  .ik-moonlit-gif-divider-centered-column__sep { gap: 8px; }
+}
+@media (prefers-reduced-motion: reduce) {
+  .ik-moonlit-gif-divider-centered-column__sep i, .ik-moonlit-gif-divider-centered-column__scene[data-playing="true"] .ik-moonlit-gif-divider-centered-column__orb, .ik-moonlit-gif-divider-centered-column__scene[data-playing="true"] .ik-moonlit-gif-divider-centered-column__owl, .ik-moonlit-gif-divider-centered-column__phases td.is-tonight { animation: none; }
+}

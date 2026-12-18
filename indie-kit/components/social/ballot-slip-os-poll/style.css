@@ -114,3 +114,11 @@
 @media (prefers-reduced-motion: reduce) {
   .ik-ballot-slip-os-poll__fill { transition: none; }
 }
+
+@media (max-width: 480px) {
+  .ik-ballot-slip-os-poll__strip {
+    white-space: normal;
+    letter-spacing: 0.08em;
+    line-height: 1.4;
+  }
+}

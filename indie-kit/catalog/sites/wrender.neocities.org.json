@@ -1,0 +1,6 @@
+{"site":"wrender.neocities.org","url":"https://wrender.neocities.org","title":"Wrendering...","fetched":["https://wrender.neocities.org/"],"summary":"Splash page with animated header, warning, ENTER and 'No thanks' choices and a TV-static GIF at the bottom.","aesthetics":["webcore","bright","splash"],"palette":[],"fonts":[],"layout":"Single column splash.","elements":[
+{"pattern":"splash-enter-page","category":"layouts","where":"https://wrender.neocities.org/","desc":"ENTER link to home and 'No thanks' leading off site.","standout":true},
+{"pattern":"notice-warning-boxes","category":"content","where":"https://wrender.neocities.org/","desc":"Warning for gifs, bright colours, swearing and mobile.","standout":false},
+{"pattern":"tv-static-noise","category":"backgrounds","where":"https://wrender.neocities.org/","desc":"Static GIF at page bottom.","standout":false},
+{"pattern":"badge-best-viewed","category":"decorations","where":"https://wrender.neocities.org/","desc":"Credit line stating editor and tested browsers and 1920x1080.","standout":false}],
+"third_party":[],"notable":"Opt-out button on the splash."}

@@ -1,0 +1,57 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Wardrobe coordination catalogue - indie-kit</title>
+<link rel="stylesheet" href="style.css">
+</head>
+<body class="ik-demo">
+<main class="ik-demo__stage">
+<!-- ik:start -->
+<section class="ik-outfit-coord-wardrobe" aria-label="Wardrobe catalogue">
+  <header class="ik-outfit-coord-wardrobe__head">
+    <h1 class="ik-outfit-coord-wardrobe__title">Mothball's Wardrobe</h1>
+    <p class="ik-outfit-coord-wardrobe__sub">outfits I actually put together, sorted by style</p>
+  </header>
+  <div class="ik-outfit-coord-wardrobe__tabs" role="tablist" aria-label="Style">
+    <button class="ik-outfit-coord-wardrobe__tab" role="tab" aria-selected="true" data-style="meadow" type="button">Meadow</button>
+    <button class="ik-outfit-coord-wardrobe__tab" role="tab" aria-selected="false" data-style="midnight" type="button">Midnight</button>
+    <button class="ik-outfit-coord-wardrobe__tab" role="tab" aria-selected="false" data-style="sprint" type="button">Sprint</button>
+  </div>
+  <div class="ik-outfit-coord-wardrobe__body">
+    <ul class="ik-outfit-coord-wardrobe__list">
+      <li class="ik-outfit-coord-wardrobe__set" data-style="meadow"><button type="button" class="ik-outfit-coord-wardrobe__pick" data-name="Picnic in the Rain" data-top="#f2e6c8" data-bottom="#7d9a6a" data-shoes="#8a5a3c" data-extra="#c9505c" data-note="Cream blouse, moss skirt, red ribbon. Wear with wellies.">Picnic in the Rain</button></li>
+      <li class="ik-outfit-coord-wardrobe__set" data-style="meadow"><button type="button" class="ik-outfit-coord-wardrobe__pick" data-name="Jam Jar Sunday" data-top="#e9a7a0" data-bottom="#f2e6c8" data-shoes="#6b4a35" data-extra="#7d9a6a" data-note="Rose knit, oat trousers, a sage scarf for the bus.">Jam Jar Sunday</button></li>
+      <li class="ik-outfit-coord-wardrobe__set" data-style="meadow"><button type="button" class="ik-outfit-coord-wardrobe__pick" data-name="Hedgerow Walk" data-top="#a9b98a" data-bottom="#6b4a35" data-shoes="#3e2d22" data-extra="#f2d27a" data-note="Olive cardigan over brown cords. Pockets for snails.">Hedgerow Walk</button></li>
+      <li class="ik-outfit-coord-wardrobe__set" data-style="midnight" hidden><button type="button" class="ik-outfit-coord-wardrobe__pick" data-name="Bat Signal Brunch" data-top="#2a2433" data-bottom="#4a2a5c" data-shoes="#111" data-extra="#c7a6ff" data-note="Black tee, plum skirt, lilac choker. Sunglasses indoors.">Bat Signal Brunch</button></li>
+      <li class="ik-outfit-coord-wardrobe__set" data-style="midnight" hidden><button type="button" class="ik-outfit-coord-wardrobe__pick" data-name="Graveyard Shift" data-top="#5a1f2b" data-bottom="#1c1c26" data-shoes="#0d0d0d" data-extra="#d9d9e8" data-note="Wine shirt, black jeans, silver chain. Very quiet shoes.">Graveyard Shift</button></li>
+      <li class="ik-outfit-coord-wardrobe__set" data-style="midnight" hidden><button type="button" class="ik-outfit-coord-wardrobe__pick" data-name="Moth Parade" data-top="#d9d9e8" data-bottom="#2a2433" data-shoes="#5a1f2b" data-extra="#f2d27a" data-note="Pale top, dark tights, one gold brooch shaped like a moth.">Moth Parade</button></li>
+      <li class="ik-outfit-coord-wardrobe__set" data-style="sprint" hidden><button type="button" class="ik-outfit-coord-wardrobe__pick" data-name="Bus Chaser" data-top="#f26b3a" data-bottom="#263a5c" data-shoes="#f2f2f2" data-extra="#f2d27a" data-note="Orange tee, navy shorts, white trainers. Zero regrets.">Bus Chaser</button></li>
+      <li class="ik-outfit-coord-wardrobe__set" data-style="sprint" hidden><button type="button" class="ik-outfit-coord-wardrobe__pick" data-name="Court Jester" data-top="#3aa6a0" data-bottom="#f2f2f2" data-shoes="#f26b3a" data-extra="#263a5c" data-note="Teal polo, white skort, orange socks. Headband optional.">Court Jester</button></li>
+      <li class="ik-outfit-coord-wardrobe__set" data-style="sprint" hidden><button type="button" class="ik-outfit-coord-wardrobe__pick" data-name="Lap Seven" data-top="#263a5c" data-bottom="#3aa6a0" data-shoes="#f2d27a" data-extra="#f26b3a" data-note="Navy zip top, teal leggings, mustard shoes. Reflective bits.">Lap Seven</button></li>
+    </ul>
+    <figure class="ik-outfit-coord-wardrobe__stand">
+      <svg class="ik-outfit-coord-wardrobe__doll" viewBox="0 0 120 220" xmlns="http://www.w3.org/2000/svg" role="img" aria-label="Outfit preview">
+        <rect x="55" y="10" width="10" height="6" fill="#bfa98a"/>
+        <circle cx="60" cy="30" r="14" fill="#e8cfae" stroke="#5b4636" stroke-width="2"/>
+        <path class="ik-outfit-coord-wardrobe__top" d="M36 52h48l8 52h-14l-2-24-2 24H46l-2-24-2 24H28z" stroke="#5b4636" stroke-width="2"/>
+        <path class="ik-outfit-coord-wardrobe__bottom" d="M42 104h36l6 62H66l-6-40-6 40H36z" stroke="#5b4636" stroke-width="2"/>
+        <rect class="ik-outfit-coord-wardrobe__extra" x="44" y="50" width="32" height="6" stroke="#5b4636" stroke-width="2"/>
+        <path class="ik-outfit-coord-wardrobe__shoes" d="M34 166h22v12H30zM64 166h22l4 12H64z" stroke="#5b4636" stroke-width="2"/>
+        <rect x="20" y="186" width="80" height="6" fill="#bfa98a"/>
+      </svg>
+      <figcaption class="ik-outfit-coord-wardrobe__card">
+        <strong class="ik-outfit-coord-wardrobe__name">Picnic in the Rain</strong>
+        <span class="ik-outfit-coord-wardrobe__note">Cream blouse, moss skirt, red ribbon. Wear with wellies.</span>
+        <span class="ik-outfit-coord-wardrobe__chips"><i class="ik-outfit-coord-wardrobe__chip" data-for="top"></i><i class="ik-outfit-coord-wardrobe__chip" data-for="bottom"></i><i class="ik-outfit-coord-wardrobe__chip" data-for="shoes"></i><i class="ik-outfit-coord-wardrobe__chip" data-for="extra"></i></span>
+      </figcaption>
+    </figure>
+  </div>
+  <p class="ik-outfit-coord-wardrobe__foot">9 outfits catalogued. Add yours on the next page of the notebook.</p>
+</section>
+<!-- ik:end -->
+</main>
+<script src="script.js"></script>
+</body>
+</html>

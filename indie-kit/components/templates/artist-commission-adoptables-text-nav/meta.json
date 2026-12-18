@@ -1,0 +1,32 @@
+{
+  "id": "templates/artist-commission-adoptables-text-nav",
+  "name": "Artist commission shop with adoptables grid",
+  "category": "templates",
+  "pattern": "home-page-template",
+  "summary": "Soft pink artist shop home: text link list, commissions announcement, dated stamp, makeover notice, adoptables grid with reserve buttons and a 2x3 link-back button grid.",
+  "tags": ["template", "artist", "commissions", "adoptables", "shop", "pastel", "single-column"],
+  "aesthetics": ["kawaii", "handmade", "stationery"],
+  "provenance": "observed",
+  "sources": [
+    {
+      "site": "sakuraducky.neocities.org",
+      "url": "https://sakuraducky.neocities.org",
+      "note": "Borrows the commission-shop structure: a plain text link list as navigation, an announcement, a date framed by glyphs, a casual makeover notice with a to-do, adoptables as a section and a grid of link-back buttons."
+    }
+  ],
+  "tokens": {
+    "--ik-page-bg": "column background",
+    "--ik-surface": "card colour",
+    "--ik-text": "body text",
+    "--ik-accent": "raspberry accent",
+    "--ik-accent-2": "mint accent",
+    "--ik-border": "pink border",
+    "--ik-heading-font": "heading font",
+    "--ik-body-font": "body font"
+  },
+  "slots": ["header", "nav", "announce", "updated", "notice", "adoptables", "buttons", "footer"],
+  "js": true,
+  "motion": "none",
+  "a11y": "Nav marks the current page; reserve buttons use aria-pressed and a status line; the price table has a caption and column headers; sold ducks are disabled.",
+  "seen_on": []
+}

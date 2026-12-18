@@ -98,3 +98,10 @@
   .ik-cute-left-menu-microblog-home__counter svg { animation: none; }
   .ik-cute-left-menu-microblog-home__menu a:hover { transform: none; }
 }
+
+/* Stats fill their half of the row: the list grows and the hand-written note sits at the foot. */
+.ik-cute-left-menu-microblog-home__stats { display: flex; flex-direction: column; }
+.ik-cute-left-menu-microblog-home__stats dl { flex: 1 0 auto; }
+.ik-cute-left-menu-microblog-home__meter { display: inline-block; vertical-align: middle; width: 6em; max-width: 50%; height: 0.7em; border: 2px solid var(--ik-border); border-radius: 99px; background: #fff; overflow: hidden; }
+.ik-cute-left-menu-microblog-home__meter i { display: block; height: 100%; background: repeating-linear-gradient(45deg, #ffd1e2 0 4px, #ffb3cf 4px 8px); }
+.ik-cute-left-menu-microblog-home__statnote { margin: 6px 0 0; padding-top: 6px; border-top: 2px dotted var(--ik-border); font-size: 0.78rem; color: #6b5aa0; }

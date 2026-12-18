@@ -10,8 +10,8 @@ The friends-and-neighbours button collection, laid out as two gently moving belt
 ## Anatomy
 - `.ik-twenty-neighbour-button-rail` - root card
 - `__head` (`__title`, `__sub`)
+- `__bar` - `__pause`, `__size`, `__readout` (placed before the belts, so the pause control comes first in reading and tab order)
 - `__belts` > `__belt` (`--back` runs the other way) > `__track` > `__item` > `__btn` (`--b1` to `--b20`, plus `--mine`)
-- `__bar` - `__pause`, `__size`, `__readout`
 - `__mine` - `__mine-label`, `__code`
 - modifiers on the root: `--paused`, `--wall`
 

@@ -10,7 +10,8 @@ Observed on [eggramen.neocities.org](https://eggramen.neocities.org/), whose sec
 ## Anatomy
 - `.ik-noodle-bowl-verb-adventure` - root counter-top scene
 - `__sign`, `__title`, `__lantern` - shop sign
-- `__view`, `__bowl` - an inline SVG bowl with animated steam
+- `__view`, `__scene`, `__bowl` - an inline SVG stall scene: rainy window, menu card, the cook, and the bowl with animated steam; `__chili`, `__glint` and `__egg` in the picture follow the story
+- `__caption`, `__clock` - the place-and-time line under the picture
 - `__story` - the log; each paragraph is `__line`, the current one `__line--now`, past ones `__line--old`
 - `__verb` - an in-sentence action button; `__picked` marks the choice you made
 - `__foot`, `__inv`, `__restart` - pocket list and restart
@@ -28,7 +29,7 @@ Observed on [eggramen.neocities.org](https://eggramen.neocities.org/), whose sec
 Slots: the `ROOMS` table in `script.js`. Each entry returns a sentence with `{{label|target}}` verb links; `state` holds simple flags.
 
 ## Behaviour
-Clicking a verb freezes the old paragraph (showing what you chose), appends the next, and moves keyboard focus to its first verb. Items and flags live in memory only; Start again resets. Steam and lanterns animate gently; with reduced motion they are still.
+Clicking a verb freezes the old paragraph (showing what you chose), appends the next, and moves keyboard focus to its first verb. Items and flags live in memory only; Start again resets. The script also sets `is-chili`, `is-token` and `is-egg` on the root, so the picture changes with the story: chili flecks appear, the glint vanishes once you dig out the token, the egg goes once eaten. Steam, rain, the glint and the lanterns animate gently; with reduced motion they are still.
 
 ## Accessibility
 Verbs are real buttons in reading order, the story is a polite live region, focus moves to the new choices, and past choices stay visible as text.

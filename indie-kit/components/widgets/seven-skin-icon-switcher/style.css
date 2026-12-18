@@ -16,7 +16,7 @@
   --ik-radius: 4px;
   --ik-border-width: 2px;
   --ik-shadow: 4px 4px 0 rgba(0,0,0,.35);
-  box-sizing: border-box; min-height: 100vh; padding: 12px; display: flex; flex-direction: column; gap: 10px;
+  box-sizing: border-box; min-height: 30rem; padding: 12px; display: flex; flex-direction: column; gap: 10px;
   font: 14px/1.45 var(--ik-body-font); color: var(--ik-text);
   background: var(--ik-bg-art) 0 0 / var(--ik-bg-size), var(--ik-bg);
   transition: background-color .4s, color .4s;
@@ -154,9 +154,13 @@
 
 @media (max-width: 560px) {
   .ik-seven-skin-icon-switcher__grid { grid-template-columns: 1fr; }
+  .ik-seven-skin-icon-switcher[data-ik-theme="lofi"] .ik-seven-skin-icon-switcher__banner { background-image: radial-gradient(circle at 97% 9px, #ffd678 0 6px, transparent 7px), var(--ik-banner-bg); }
   .ik-seven-skin-icon-switcher__btn { width: 40px; height: 40px; }
 }
 @media (prefers-reduced-motion: reduce) {
   .ik-seven-skin-icon-switcher, .ik-seven-skin-icon-switcher__btn { transition: none; }
   .ik-seven-skin-icon-switcher__btn:hover { transform: none; }
 }
+
+/* Demo only: the stage fills the viewport; lifted, the block keeps its own rem height. */
+.ik-demo__stage .ik-seven-skin-icon-switcher { min-height: 100vh; }

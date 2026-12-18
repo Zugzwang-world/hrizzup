@@ -13,6 +13,7 @@
       ticket.hidden = true;
       stamp.textContent = '';
       stamp.classList.remove('is-stamped');
+      root.classList.remove('is-sailing');
       link.setAttribute('aria-expanded', 'false');
     };
     // A real site would simply let the link go. The demo asks first, so the
@@ -28,6 +29,7 @@
       stamp.classList.remove('is-stamped');
       void stamp.offsetWidth;
       stamp.classList.add('is-stamped');
+      root.classList.add('is-sailing');
     });
     stay.addEventListener('click', () => { close(); link.focus(); });
     root.addEventListener('keydown', (event) => {

@@ -13,6 +13,8 @@ A small framed navigation box for the side column. The title bar names the box, 
 - `__art` - decorative wrapper with the SVG (`__star`, `__streaks`, `__body`, `__core`)
 - `__list` - the `ul` of links
 - `__link` - one link; `aria-current="page"` marks the current page
+- `__status` / `__where` - the "now orbiting" line naming the current page (polite live region)
+- `--warping` - modifier the script adds for a moment after a click, speeding up the star
 
 ## Customise
 | Token | Controls |
@@ -24,10 +26,10 @@ A small framed navigation box for the side column. The title bar names the box, 
 | `--ik-star`, `--ik-star-core` | star colours |
 | `--ik-warp-speed` | seconds per rotation (try 2s to 12s) |
 
-Slots: the title, the links (text and `href`), and `data-ik-current` naming which `data-ik-page` is current.
+Slots: the title, the links (text and `href`), the status wording, `data-ik-current` naming which `data-ik-page` is current, and `data-ik-warp-ms` (how long the fast spin lasts, default 1200).
 
 ## Behaviour
-The script marks the current link with `aria-current` and, in the demo only, moves the marker when a link is clicked. On a real site, set `aria-current` in your markup and delete the click handler. Nothing is stored. Reduced motion stops the spin, the streaks and the bullet twirl.
+The script marks the current link with `aria-current`, writes its name into the status line and, in the demo only, moves the marker when a link is clicked and adds `--warping` for about a second so the star spins up and the streaks race. On a real site, set `aria-current` in your markup and delete the click handler. Nothing is stored. Reduced motion stops the spin, the streaks and the bullet twirl, and the script skips the warp burst.
 
 ## Accessibility
 Labelled `nav`, real links, visible focus ring, current page announced. The star is `aria-hidden`. Link text is pale on deep violet, well above 4.5:1.

@@ -21,7 +21,7 @@
   --ik-ui-font: "Trebuchet MS", Tahoma, sans-serif;
   position: relative;
   box-sizing: border-box;
-  min-height: 100vh;
+  min-height: 30rem;
   display: flex;
   flex-direction: column;
   justify-content: space-between;
@@ -145,7 +145,7 @@
 .ik-sun-arc-lighting-picker__btn:focus-visible { outline: 3px solid var(--ik-ink); outline-offset: 2px; }
 
 .ik-sun-arc-lighting-picker__card {
-  width: min(440px, 100%); padding: 16px 18px; background: var(--ik-card); border: 2px solid var(--ik-ink);
+  width: min(440px, 100% - 40px); padding: 16px 18px; background: var(--ik-card); border: 2px solid var(--ik-ink);
   box-shadow: 4px 4px 0 var(--ik-ink); transition: background-color var(--ik-fade), color var(--ik-fade);
 }
 .ik-sun-arc-lighting-picker__title { margin: 0 0 8px; font-size: clamp(20px, 3.4vw, 28px); }
@@ -160,3 +160,6 @@
   .ik-sun-arc-lighting-picker,
   .ik-sun-arc-lighting-picker * { transition-duration: .01s !important; animation: none !important; }
 }
+
+/* Demo only: the stage fills the viewport; lifted, the block keeps its own rem height. */
+.ik-demo__stage .ik-sun-arc-lighting-picker { min-height: 100vh; }

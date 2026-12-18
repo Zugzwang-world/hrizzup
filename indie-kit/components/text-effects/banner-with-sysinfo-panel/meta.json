@@ -1,0 +1,33 @@
+{
+  "id": "text-effects/banner-with-sysinfo-panel",
+  "name": "ASCII banner with system panel",
+  "category": "text-effects",
+  "pattern": "ascii-art-banner",
+  "summary": "A text-drawn site banner sitting beside a live system-info panel (uptime, clock, screen size) in an amber terminal window.",
+  "tags": ["ascii", "banner", "terminal", "system", "uptime", "header", "monospace"],
+  "aesthetics": ["terminal", "web1", "handmade"],
+  "provenance": "observed",
+  "sources": [
+    {
+      "site": "eldritchdata.neocities.org",
+      "url": "https://eldritchdata.neocities.org/",
+      "note": "The page opened with an ASCII-art banner at the top, placed next to a panel of system information."
+    }
+  ],
+  "tokens": {
+    "--ik-font": "monospace font",
+    "--ik-bg": "terminal background",
+    "--ik-fg": "main text and banner colour",
+    "--ik-dim": "prompt and panel border colour",
+    "--ik-key": "info labels colour",
+    "--ik-chrome": "title bar colour",
+    "--ik-border": "window border colour",
+    "--ik-art-size": "size of the ASCII banner",
+    "--ik-caret-speed": "caret blink period"
+  },
+  "slots": ["ASCII banner text", "info rows", "since date (data-ik-since)", "message of the day"],
+  "js": true,
+  "motion": "css",
+  "a11y": "The banner has a text label so screen readers do not read the symbols; the clock is plain text updated quietly; the caret stops blinking and seconds are dropped with reduced motion.",
+  "seen_on": []
+}

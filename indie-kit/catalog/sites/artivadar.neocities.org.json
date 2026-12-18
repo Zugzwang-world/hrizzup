@@ -1,0 +1,8 @@
+{"site":"artivadar.neocities.org","url":"https://artivadar.neocities.org","title":"A. R. Tivadar and her Stuff","fetched":["https://artivadar.neocities.org/"],"summary":"Writer-artist hub with paper-texture sections, update log and a wall of about 130 buttons to other sites. Best on desktop.","aesthetics":["paper","personal","button-wall"],"palette":[],"fonts":[],"layout":"Stacked sections on a paper.png texture: banner row, welcome, navigation, updates, links, shoutouts, button wall, footer.","elements":[
+{"pattern":"button-wall-88x31","category":"social","where":"https://artivadar.neocities.org/","desc":"Wall of about 130 88x31 buttons titled 'Sites that are way cooler than mine'.","standout":true},
+{"pattern":"changelog-update-log","category":"content","where":"https://artivadar.neocities.org/","desc":"Long dated update log with inline links.","standout":false},
+{"pattern":"new:shoutout-corner","category":"social","where":"https://artivadar.neocities.org/","desc":"Small shoutout corner for friends with links.","standout":false},
+{"pattern":"webring-nav-bar","category":"social","where":"https://artivadar.neocities.org/","desc":"Prev/next arrows and a NO AI ring widget.","standout":false},
+{"pattern":"paper-patterns-set","category":"backgrounds","where":"https://artivadar.neocities.org/","desc":"Paper image used as section background and divider.","standout":false},
+{"pattern":"sidebar-link-boxes","category":"navigation","where":"https://artivadar.neocities.org/","desc":"Text nav to about, writing, art, OCs, blog, guestbook, resources.","standout":false}],
+"third_party":["Neocities"],"notable":"Huge friendly button wall."}

@@ -1,17 +1,123 @@
 {
   "category": "media",
-  "generated": "2026-12-18T12:39:33.860Z",
-  "observed_patterns": 8,
+  "generated": "2026-12-18T14:25:14.961Z",
+  "observed_patterns": 16,
   "patterns": [
+    {
+      "pattern": "animated-tile-wall",
+      "hint": "wall of small looping animated tiles",
+      "count": 3,
+      "observations": [
+        {
+          "site": "abnormalsweater.neocities.org",
+          "where": "https://abnormalsweater.neocities.org/",
+          "desc": "Around 150 small mixed-size thumbnails and gifs packed in a flowing wall under the intro, acting as the visual body of the page.",
+          "standout": true
+        },
+        {
+          "site": "ghostingpen.net",
+          "where": "https://ghostingpen.net/",
+          "desc": "One gif repeated about forty times as a footer strip.",
+          "standout": false
+        },
+        {
+          "site": "unexplainedsightingsofcowboys.neocities.org",
+          "where": "https://unexplainedsightingsofcowboys.neocities.org/",
+          "desc": "Strip and gallery of small character images and gifs, many unlabelled.",
+          "standout": false
+        }
+      ]
+    },
+    {
+      "pattern": "sprite-animation-viewer",
+      "hint": "steps() sprite animation drawn in CSS or SVG",
+      "count": 3,
+      "observations": [
+        {
+          "site": "divergentrays.com",
+          "where": "https://divergentrays.com/",
+          "desc": "Animated diagram of an X-ray tube beam diverging.",
+          "standout": false
+        },
+        {
+          "site": "doqmeat.neocities.org",
+          "where": "https://doqmeat.neocities.org/",
+          "desc": "Two cat gifs bracketing the message.",
+          "standout": false
+        },
+        {
+          "site": "numbersstory.com",
+          "where": "https://numbersstory.com/",
+          "desc": "Animated GIFs of characters darting across.",
+          "standout": false
+        }
+      ]
+    },
+    {
+      "pattern": "sticker-sheet",
+      "hint": "sticker sheet display",
+      "count": 3,
+      "observations": [
+        {
+          "site": "lazer-bunny.neocities.org",
+          "where": "https://lazer-bunny.neocities.org/toybox",
+          "desc": "Dozens of linked pixel thumbnails in loose rows, with hover tooltips.",
+          "standout": true
+        },
+        {
+          "site": "humanfinny.neocities.org",
+          "where": "https://humanfinny.neocities.org/",
+          "desc": "Sticker collection shown through a sticker-sheet club.",
+          "standout": false
+        },
+        {
+          "site": "nukochannel.neocities.org",
+          "where": "https://nukochannel.neocities.org/",
+          "desc": "Archive pages of stickers, banners, sets and reactions.",
+          "standout": false
+        }
+      ]
+    },
+    {
+      "pattern": "video-embed-facade",
+      "hint": "click-to-load video placeholder",
+      "count": 3,
+      "observations": [
+        {
+          "site": "artwork.neocities.org",
+          "where": "https://artwork.neocities.org/",
+          "desc": "Looping autoplay YouTube video at top.",
+          "standout": false
+        },
+        {
+          "site": "forestfolke.neocities.org",
+          "where": "https://forestfolke.neocities.org/",
+          "desc": "Featured Video section with a controls-hidden YouTube embed.",
+          "standout": false
+        },
+        {
+          "site": "ourpleguy.neocities.org",
+          "where": "https://ourpleguy.neocities.org/",
+          "desc": "Privacy-enhanced YouTube embed under a welcome image.",
+          "standout": false
+        }
+      ]
+    },
     {
       "pattern": "art-gallery-wall",
       "hint": "framed pictures on a wall with placards",
-      "count": 1,
+      "count": 2,
       "observations": [
         {
           "site": "daliwali.neocities.org",
           "where": "https://daliwali.neocities.org/",
           "desc": "Art section of about twenty-one thumbnails each with a title.",
+          "standout": false
+        },
+        {
+          "site": "feelingmachine.moe",
+          "where": "https://feelingmachine.moe/",
+          "desc": "Gallery and archive of commissions and personal work.",
           "standout": false
         }
       ]
@@ -19,12 +125,37 @@
     {
       "pattern": "image-hotspots",
       "hint": "picture with labelled hotspots",
-      "count": 1,
+      "count": 2,
       "observations": [
+        {
+          "site": "keymapsgb.neocities.org",
+          "where": "https://keymapsgb.neocities.org/",
+          "desc": "Great Britain image divided into squares; click a square to open its keymap.",
+          "standout": true
+        },
         {
           "site": "blamensir.neocities.org",
           "where": "https://blamensir.neocities.org/",
           "desc": "Hover tip says hovering objects or text reveals more information.",
+          "standout": false
+        }
+      ]
+    },
+    {
+      "pattern": "masonry-gallery",
+      "hint": "masonry grid",
+      "count": 2,
+      "observations": [
+        {
+          "site": "substack.net",
+          "where": "https://substack.net/",
+          "desc": "Dense wrapping grid of ~80 uncaptioned thumbnails, each linking to a separate work or project folder.",
+          "standout": true
+        },
+        {
+          "site": "zhongvie.neocities.org",
+          "where": "https://zhongvie.neocities.org/",
+          "desc": "Masonry grid with lightbox shown as a test section.",
           "standout": false
         }
       ]
@@ -38,6 +169,19 @@
           "site": "alicesdumbstuff.neocities.org",
           "where": "https://alicesdumbstuff.neocities.org/main/main.html",
           "desc": "A weekly featured image section on the main page.",
+          "standout": false
+        }
+      ]
+    },
+    {
+      "pattern": "new:livestream-embed-box",
+      "hint": "",
+      "count": 1,
+      "observations": [
+        {
+          "site": "lilithpup.dev",
+          "where": "https://lilithpup.dev/",
+          "desc": "Muted autoplay livestream iframe box sitting among the info boxes.",
           "standout": false
         }
       ]
@@ -69,15 +213,41 @@
       ]
     },
     {
-      "pattern": "sticker-sheet",
-      "hint": "sticker sheet display",
+      "pattern": "pixel-art-showcase",
+      "hint": "crisp scaled pixel art with palette swatches",
       "count": 1,
       "observations": [
         {
-          "site": "humanfinny.neocities.org",
-          "where": "https://humanfinny.neocities.org/",
-          "desc": "Sticker collection shown through a sticker-sheet club.",
+          "site": "artwork.neocities.org",
+          "where": "https://artwork.neocities.org/",
+          "desc": "Row of about eleven small character gifs.",
           "standout": false
+        }
+      ]
+    },
+    {
+      "pattern": "shrines-grid-photo",
+      "hint": "",
+      "count": 1,
+      "observations": [
+        {
+          "site": "frills.dev",
+          "where": "https://frills.dev/",
+          "desc": "Three pet photos linking to a Curios page.",
+          "standout": false
+        }
+      ]
+    },
+    {
+      "pattern": "sketchbook-pages",
+      "hint": "sketchbook spread with pencil textures",
+      "count": 1,
+      "observations": [
+        {
+          "site": "sneekrealm.neocities.org",
+          "where": "https://sneekrealm.neocities.org/",
+          "desc": "MS Paint forest doodle with an own-drawings credit line.",
+          "standout": true
         }
       ]
     },
@@ -117,14 +287,8 @@
     "carousel-coverflow",
     "photobooth-strip",
     "before-after-slider",
-    "sprite-animation-viewer",
-    "animated-tile-wall",
-    "video-embed-facade",
-    "masonry-gallery",
     "zoom-pan-viewer",
     "photo-album-flip",
-    "pixel-art-showcase",
-    "sketchbook-pages",
     "cube-gallery-3d",
     "slide-projector",
     "viewfinder-camera-frame",

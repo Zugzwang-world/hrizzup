@@ -1,0 +1,7 @@
+{"site":"solflo.neocities.org","url":"https://solflo.neocities.org","title":"solflo","fetched":["https://solflo.neocities.org/"],"summary":"Plain, no-JavaScript 'memento box' homepage with Gemini links and smolweb leanings. Light and dark follow browser preference.","aesthetics":["smolweb","minimal","text"],"palette":[],"fonts":[],"layout":"Single column: top line, image, webmaster blurb, link lists.","elements":[
+{"pattern":"now-page-block","category":"content","where":"https://solflo.neocities.org/","desc":"Links to a now page and a haunts page.","standout":false},
+{"pattern":"theme-switcher","category":"widgets","where":"https://solflo.neocities.org/","desc":"Light and dark themes follow the browser preference.","standout":false},
+{"pattern":"site-directory-details","category":"navigation","where":"https://solflo.neocities.org/","desc":"Collapsible sections using details tags (mentioned).","standout":false},
+{"pattern":"follow-feed-buttons","category":"social","where":"https://solflo.neocities.org/","desc":"RSS feed and status.cafe profile links.","standout":false},
+{"pattern":"new:gemini-protocol-links","category":"navigation","where":"https://solflo.neocities.org/","desc":"Links to Gemini-protocol pages labelled for Gemini clients with a proxy portal alternative.","standout":true}],
+"third_party":["status.cafe"],"notable":"Gemini links and the memento box framing."}

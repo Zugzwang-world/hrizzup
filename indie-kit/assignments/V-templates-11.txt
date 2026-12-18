@@ -1,0 +1,6 @@
+templates/artist-commission-adoptables-text-nav
+templates/ascii-neofetch-dated-tables-index
+templates/cocoa-brown-blinkie-stamp-hub
+templates/maximalist-fandom-games-diary-log
+templates/moonlit-gif-divider-centered-column
+templates/orange-cat-fan-shrine-stack

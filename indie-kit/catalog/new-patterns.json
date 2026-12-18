@@ -19,6 +19,19 @@
     ]
   },
   {
+    "pattern": "new:all-caps-dialogue-link",
+    "category": "text-effects",
+    "count": 1,
+    "sites": [
+      {
+        "site": "ourpleguy.neocities.org",
+        "where": "https://ourpleguy.neocities.org/",
+        "desc": "Long block of all-caps dialogue that is itself the link to a story page.",
+        "standout": true
+      }
+    ]
+  },
+  {
     "pattern": "new:approaching-loading-teaser",
     "category": "layouts",
     "count": 1,
@@ -45,6 +58,58 @@
     ]
   },
   {
+    "pattern": "new:asterisk-bullet-text-pages",
+    "category": "content",
+    "count": 1,
+    "sites": [
+      {
+        "site": "ghostingpen.net",
+        "where": "https://ghostingpen.net/inventory/",
+        "desc": "Inventory pages in uppercase headings with asterisk bullets and bold category labels, linking every-day-carry, bags, wardrobe, wishlist.",
+        "standout": true
+      }
+    ]
+  },
+  {
+    "pattern": "new:banner-ad-slot",
+    "category": "social",
+    "count": 1,
+    "sites": [
+      {
+        "site": "tofokyo.com",
+        "where": "https://tofokyo.com/",
+        "desc": "Text invitation to contact owner about placing banner ads.",
+        "standout": false
+      }
+    ]
+  },
+  {
+    "pattern": "new:bare-audio-ambient-link",
+    "category": "audio",
+    "count": 1,
+    "sites": [
+      {
+        "site": "lainzine.org",
+        "where": "https://lainzine.org/",
+        "desc": "Link to ogg file, no visible player markup.",
+        "standout": false
+      }
+    ]
+  },
+  {
+    "pattern": "new:bare-mp3-link-theme",
+    "category": "audio",
+    "count": 1,
+    "sites": [
+      {
+        "site": "simpsonshomer.neocities.org",
+        "where": "https://simpsonshomer.neocities.org/",
+        "desc": "Plain link to an MP3 theme cover with credit line, not an embedded player.",
+        "standout": false
+      }
+    ]
+  },
+  {
     "pattern": "new:button-builder-tools",
     "category": "social",
     "count": 1,
@@ -53,6 +118,19 @@
         "site": "erikhoudini.com",
         "where": "https://erikhoudini.com/",
         "desc": "Linked tools for building 88x31 button boxes, a button iframe and a blogbox.",
+        "standout": true
+      }
+    ]
+  },
+  {
+    "pattern": "new:character-of-the-week",
+    "category": "content",
+    "count": 1,
+    "sites": [
+      {
+        "site": "numbersstory.com",
+        "where": "https://numbersstory.com/",
+        "desc": "Featured box with weekly date range, character icon and caption.",
         "standout": true
       }
     ]
@@ -67,6 +145,227 @@
         "where": "https://lydels.neocities.org/",
         "desc": "A clickable grid of squares with a click-on-a-square prompt.",
         "standout": false
+      }
+    ]
+  },
+  {
+    "pattern": "new:consent-gate-yes-button",
+    "category": "interactions",
+    "count": 1,
+    "sites": [
+      {
+        "site": "sicksadlibrary.neocities.org",
+        "where": "https://sicksadlibrary.neocities.org/",
+        "desc": "Single YES button as the only navigation, framing entry as consent.",
+        "standout": true
+      }
+    ]
+  },
+  {
+    "pattern": "new:countdown-redirect-notice",
+    "category": "layouts",
+    "count": 1,
+    "sites": [
+      {
+        "site": "doqmeat.neocities.org",
+        "where": "https://doqmeat.neocities.org/",
+        "desc": "Moved hosts message counting down from 10 before redirecting to new domain, with link.",
+        "standout": true
+      }
+    ]
+  },
+  {
+    "pattern": "new:cow-name-generator",
+    "category": "toys",
+    "count": 1,
+    "sites": [
+      {
+        "site": "howsoonisnow.org",
+        "where": "https://howsoonisnow.org/",
+        "desc": "Cow name generator with Moo! button; plus cowsay speech box and ASCII cows.",
+        "standout": true
+      }
+    ]
+  },
+  {
+    "pattern": "new:daily-listening-log",
+    "category": "audio",
+    "count": 1,
+    "sites": [
+      {
+        "site": "winter537.org",
+        "where": "https://winter537.org/scromble.html",
+        "desc": "Plain text page 'retrospect': reverse-chronological bold date lines each followed by artist - track pairs, italics marking special songs, legend note suggesting Ctrl+F search, pipe-separated nav with playlist and last.fm links.",
+        "standout": true
+      }
+    ]
+  },
+  {
+    "pattern": "new:data-import-export-panel",
+    "category": "widgets",
+    "count": 1,
+    "sites": [
+      {
+        "site": "neocities.corru.observer",
+        "where": "https://neocities.corru.observer/",
+        "desc": "Import file, export file, select, delete buttons plus string import and a URL list textarea with Save.",
+        "standout": true
+      }
+    ]
+  },
+  {
+    "pattern": "new:draggable-shape-nav",
+    "category": "navigation",
+    "count": 1,
+    "sites": [
+      {
+        "site": "bisha.neocities.org",
+        "where": "https://bisha.neocities.org/",
+        "desc": "Navigation is a set of shapes you can drag around and click to travel, replacing any menu bar.",
+        "standout": true
+      }
+    ]
+  },
+  {
+    "pattern": "new:email-as-image",
+    "category": "social",
+    "count": 1,
+    "sites": [
+      {
+        "site": "zumi.neocities.org",
+        "where": "https://zumi.neocities.org/",
+        "desc": "Email address shown as a graphic instead of text to deter scrapers.",
+        "standout": true
+      }
+    ]
+  },
+  {
+    "pattern": "new:emote-count-digit-gifs",
+    "category": "widgets",
+    "count": 1,
+    "sites": [
+      {
+        "site": "nukochannel.neocities.org",
+        "where": "https://nukochannel.neocities.org/",
+        "desc": "Current number of emotes shown as four heart-number gif digits.",
+        "standout": true
+      }
+    ]
+  },
+  {
+    "pattern": "new:eyebar-gif-header",
+    "category": "decorations",
+    "count": 1,
+    "sites": [
+      {
+        "site": "bluef00t.neocities.org",
+        "where": "https://bluef00t.neocities.org/",
+        "desc": "Two small animated eye decorations flank the title.",
+        "standout": false
+      }
+    ]
+  },
+  {
+    "pattern": "new:fan-tool-pages",
+    "category": "widgets",
+    "count": 1,
+    "sites": [
+      {
+        "site": "bluemoonfalls.com",
+        "where": "https://bluemoonfalls.com/",
+        "desc": "Interactive game tools (move reminder, distribution station, egg previewer) as site's main pages.",
+        "standout": true
+      }
+    ]
+  },
+  {
+    "pattern": "new:featured-creature-box",
+    "category": "content",
+    "count": 1,
+    "sites": [
+      {
+        "site": "cloverstar.neocities.org",
+        "where": "https://cloverstar.neocities.org/",
+        "desc": "Bordered info box featuring one butterfly species with image.",
+        "standout": true
+      }
+    ]
+  },
+  {
+    "pattern": "new:featured-item-carousel",
+    "category": "content",
+    "count": 1,
+    "sites": [
+      {
+        "site": "gamera.neocities.org",
+        "where": "https://gamera.neocities.org/",
+        "desc": "Featured game heading with arrow buttons to flip through games, blurb and gifs.",
+        "standout": false
+      }
+    ]
+  },
+  {
+    "pattern": "new:file-extension-section-labels",
+    "category": "content",
+    "count": 1,
+    "sites": [
+      {
+        "site": "ginder.neocities.org",
+        "where": "https://ginder.neocities.org/",
+        "desc": "Sections labelled as .txt, .exe and .log files.",
+        "standout": false
+      }
+    ]
+  },
+  {
+    "pattern": "new:filename-exe-headings",
+    "category": "text-effects",
+    "count": 1,
+    "sites": [
+      {
+        "site": "ohmi.art",
+        "where": "https://ohmi.art/",
+        "desc": "Headings written as program names such as 'Have_You_Seen_Her.exe'.",
+        "standout": false
+      }
+    ]
+  },
+  {
+    "pattern": "new:free-asset-vault",
+    "category": "content",
+    "count": 1,
+    "sites": [
+      {
+        "site": "horrorgifs.neocities.org",
+        "where": "https://horrorgifs.neocities.org/",
+        "desc": "Page announcing thousands of free downloadable gifs and sounds.",
+        "standout": true
+      }
+    ]
+  },
+  {
+    "pattern": "new:free-code-snippets-note",
+    "category": "content",
+    "count": 1,
+    "sites": [
+      {
+        "site": "goooby.neocities.org",
+        "where": "https://goooby.neocities.org/",
+        "desc": "Footer invites visitors to take inspiration and reuse old code.",
+        "standout": false
+      }
+    ]
+  },
+  {
+    "pattern": "new:geekcode-block",
+    "category": "content",
+    "count": 1,
+    "sites": [
+      {
+        "site": "shens.world",
+        "where": "https://shens.world/",
+        "desc": "Geek code self-description block as a section.",
+        "standout": true
       }
     ]
   },
@@ -97,6 +396,45 @@
     ]
   },
   {
+    "pattern": "new:haunted-host-welcome",
+    "category": "content",
+    "count": 1,
+    "sites": [
+      {
+        "site": "hillhouse.neocities.org",
+        "where": "https://hillhouse.neocities.org/",
+        "desc": "Welcome from the house owner saying ghosts are mostly friendly.",
+        "standout": true
+      }
+    ]
+  },
+  {
+    "pattern": "new:hidden-trinket-link",
+    "category": "interactions",
+    "count": 1,
+    "sites": [
+      {
+        "site": "antikrist.lol",
+        "where": "https://antikrist.lol/",
+        "desc": "Small trinket image below footer links to a knickknacks page.",
+        "standout": true
+      }
+    ]
+  },
+  {
+    "pattern": "new:html-tag-showcase",
+    "category": "content",
+    "count": 1,
+    "sites": [
+      {
+        "site": "calzonie.neocities.org",
+        "where": "https://calzonie.neocities.org/",
+        "desc": "Page displays bold, italic, sub, sup, ins, del and mark text, lists and a table as a learning diary.",
+        "standout": true
+      }
+    ]
+  },
+  {
     "pattern": "new:icon-tile-news-strip",
     "category": "decorations",
     "count": 1,
@@ -123,6 +461,32 @@
     ]
   },
   {
+    "pattern": "new:language-switch-header",
+    "category": "navigation",
+    "count": 1,
+    "sites": [
+      {
+        "site": "tatsumoto.neocities.org",
+        "where": "https://tatsumoto.neocities.org/",
+        "desc": "English / Russian language switch in header.",
+        "standout": false
+      }
+    ]
+  },
+  {
+    "pattern": "new:layout-product-gallery",
+    "category": "content",
+    "count": 1,
+    "sites": [
+      {
+        "site": "itinerae.shop",
+        "where": "https://itinerae.shop/",
+        "desc": "Thumbnails with free/premium tags, blurb and view demo and get code buttons.",
+        "standout": true
+      }
+    ]
+  },
+  {
     "pattern": "new:live-data-dashboard",
     "category": "widgets",
     "count": 1,
@@ -132,6 +496,71 @@
         "where": "https://displayman.neocities.org/",
         "desc": "Stack of live-data images: ISS position, solar data, weather map, moon phase, reservoir levels.",
         "standout": true
+      }
+    ]
+  },
+  {
+    "pattern": "new:livestream-embed-box",
+    "category": "media",
+    "count": 1,
+    "sites": [
+      {
+        "site": "lilithpup.dev",
+        "where": "https://lilithpup.dev/",
+        "desc": "Muted autoplay livestream iframe box sitting among the info boxes.",
+        "standout": false
+      }
+    ]
+  },
+  {
+    "pattern": "new:manual-joke-counter",
+    "category": "widgets",
+    "count": 1,
+    "sites": [
+      {
+        "site": "njn.neocities.org",
+        "where": "https://njn.neocities.org/",
+        "desc": "Counter reading 'There is currently 0 jokes', stated as hand-updated.",
+        "standout": true
+      }
+    ]
+  },
+  {
+    "pattern": "new:mascot-feature-blurb",
+    "category": "content",
+    "count": 1,
+    "sites": [
+      {
+        "site": "bluef00t.neocities.org",
+        "where": "https://bluef00t.neocities.org/",
+        "desc": "A recurring robot mascot illustration with a quoted blurb and a bold public-health reminder, acting as a friendly site spokesperson.",
+        "standout": true
+      }
+    ]
+  },
+  {
+    "pattern": "new:moon-table-footer",
+    "category": "widgets",
+    "count": 1,
+    "sites": [
+      {
+        "site": "forestfolke.neocities.org",
+        "where": "https://forestfolke.neocities.org/",
+        "desc": "About the moon banner table in the footer with a row of tiny GIFs.",
+        "standout": true
+      }
+    ]
+  },
+  {
+    "pattern": "new:moved-site-logo-link",
+    "category": "layouts",
+    "count": 1,
+    "sites": [
+      {
+        "site": "allyratworld.neocities.org",
+        "where": "https://allyratworld.neocities.org/",
+        "desc": "Site moved notice where the linked logo is the click-through if redirect fails.",
+        "standout": false
       }
     ]
   },
@@ -188,6 +617,32 @@
     ]
   },
   {
+    "pattern": "new:pcb-circuit-badge-widget",
+    "category": "decorations",
+    "count": 1,
+    "sites": [
+      {
+        "site": "purplehello98.neocities.org",
+        "where": "https://purplehello98.neocities.org/",
+        "desc": "Green circuit-board graphic badge with gold connector stripes, a bullet-hole letter and arrow pads acting as ring prev/next buttons.",
+        "standout": true
+      }
+    ]
+  },
+  {
+    "pattern": "new:pet-builder-form",
+    "category": "toys",
+    "count": 1,
+    "sites": [
+      {
+        "site": "gify.pet",
+        "where": "https://gify.pet/",
+        "desc": "Form to choose pet name, gender, element, type, map, background and table and text colours, generating embed code.",
+        "standout": false
+      }
+    ]
+  },
+  {
     "pattern": "new:pic-of-the-month",
     "category": "media",
     "count": 1,
@@ -214,6 +669,71 @@
     ]
   },
   {
+    "pattern": "new:plant-pets-collection",
+    "category": "content",
+    "count": 1,
+    "sites": [
+      {
+        "site": "starry-knight.neocities.org",
+        "where": "https://starry-knight.neocities.org/",
+        "desc": "Section listing plants as pets with stamps.",
+        "standout": false
+      }
+    ]
+  },
+  {
+    "pattern": "new:project-showcase-list",
+    "category": "content",
+    "count": 1,
+    "sites": [
+      {
+        "site": "dimden.neocities.org",
+        "where": "https://dimden.neocities.org/",
+        "desc": "Projects with descriptions plus row of smaller project links.",
+        "standout": false
+      }
+    ]
+  },
+  {
+    "pattern": "new:question-sign-off",
+    "category": "text-effects",
+    "count": 1,
+    "sites": [
+      {
+        "site": "lainzine.org",
+        "where": "https://lainzine.org/",
+        "desc": "Closing Japanese line asking if you are real, then what is Real?",
+        "standout": true
+      }
+    ]
+  },
+  {
+    "pattern": "new:redirect-notice-archive",
+    "category": "layouts",
+    "count": 1,
+    "sites": [
+      {
+        "site": "koinuko.neocities.org",
+        "where": "https://koinuko.neocities.org/",
+        "desc": "Moved-site page with links to live domain and an archive mirror plus a 10 second automatic redirect.",
+        "standout": false
+      }
+    ]
+  },
+  {
+    "pattern": "new:refresh-avatar-button",
+    "category": "interactions",
+    "count": 1,
+    "sites": [
+      {
+        "site": "frills.dev",
+        "where": "https://frills.dev/",
+        "desc": "Refresh avatar button swaps illustration, with More avatars link.",
+        "standout": true
+      }
+    ]
+  },
+  {
     "pattern": "new:rotating-header-lines",
     "category": "text-effects",
     "count": 1,
@@ -227,6 +747,19 @@
     ]
   },
   {
+    "pattern": "new:save-point-snacks",
+    "category": "interactions",
+    "count": 1,
+    "sites": [
+      {
+        "site": "thegardenofmadeline.neocities.org",
+        "where": "https://thegardenofmadeline.neocities.org/",
+        "desc": "A 'Save Point' section with clickable drink and snack GIFs, game save-point style.",
+        "standout": true
+      }
+    ]
+  },
+  {
     "pattern": "new:self-hosted-webtools-links",
     "category": "widgets",
     "count": 1,
@@ -235,6 +768,97 @@
         "site": "xiokka.neocities.org",
         "where": "https://xiokka.neocities.org/",
         "desc": "Row of quick links to home-made tools: a notepad, web phone, a web-ring builder widget and small projects.",
+        "standout": true
+      }
+    ]
+  },
+  {
+    "pattern": "new:shrunk-mobile-viewport",
+    "category": "layouts",
+    "count": 1,
+    "sites": [
+      {
+        "site": "twelvemen.neocities.org",
+        "where": "https://twelvemen.neocities.org/",
+        "desc": "Viewport initial-scale 0.33 shrinks the whole page on phones.",
+        "standout": false
+      }
+    ]
+  },
+  {
+    "pattern": "new:single-photo-manifesto-home",
+    "category": "layouts",
+    "count": 1,
+    "sites": [
+      {
+        "site": "winter537.org",
+        "where": "https://winter537.org/",
+        "desc": "Home is one black-and-white historical exhibition photo under a short heading.",
+        "standout": true
+      }
+    ]
+  },
+  {
+    "pattern": "new:site-history-footnote",
+    "category": "content",
+    "count": 1,
+    "sites": [
+      {
+        "site": "sygnus.org",
+        "where": "https://sygnus.org/",
+        "desc": "Footer note tracing site from 1998 Geocities page to current layout since 2004.",
+        "standout": true
+      }
+    ]
+  },
+  {
+    "pattern": "new:skip-link-navigation",
+    "category": "navigation",
+    "count": 1,
+    "sites": [
+      {
+        "site": "dimden.neocities.org",
+        "where": "https://dimden.neocities.org/",
+        "desc": "Skip to MENU link at top for accessibility.",
+        "standout": false
+      }
+    ]
+  },
+  {
+    "pattern": "new:skip-to-nav-link",
+    "category": "navigation",
+    "count": 1,
+    "sites": [
+      {
+        "site": "skep.place",
+        "where": "https://skep.place/",
+        "desc": "Visible 'jump to navigation' skip link at top.",
+        "standout": false
+      }
+    ]
+  },
+  {
+    "pattern": "new:song-of-the-week",
+    "category": "audio",
+    "count": 1,
+    "sites": [
+      {
+        "site": "sabrin.party",
+        "where": "https://sabrin.party/",
+        "desc": "A 'song of the week' entry in the updates section.",
+        "standout": false
+      }
+    ]
+  },
+  {
+    "pattern": "new:souvenir-click-widget",
+    "category": "interactions",
+    "count": 1,
+    "sites": [
+      {
+        "site": "cloverbell.neocities.org",
+        "where": "https://cloverbell.neocities.org/",
+        "desc": "Click me for a souvenir with rainbow star gif.",
         "standout": true
       }
     ]
@@ -253,6 +877,19 @@
     ]
   },
   {
+    "pattern": "new:struck-through-nav-label",
+    "category": "text-effects",
+    "count": 1,
+    "sites": [
+      {
+        "site": "letslearntogether.neocities.org",
+        "where": "https://letslearntogether.neocities.org/",
+        "desc": "A menu label 'Daily' is struck through to read 'Blog', showing the site's rename history.",
+        "standout": false
+      }
+    ]
+  },
+  {
     "pattern": "new:thumbnail-detail-picker",
     "category": "content",
     "count": 1,
@@ -261,6 +898,97 @@
         "site": "nomnomnami.com",
         "where": "https://nomnomnami.com/",
         "desc": "Clickable game thumbnails that open a detail block (rating, date, engine); clicking again returns to the picker. Callout labels mark popular and favourite entries.",
+        "standout": true
+      }
+    ]
+  },
+  {
+    "pattern": "new:time-of-day-picker",
+    "category": "widgets",
+    "count": 1,
+    "sites": [
+      {
+        "site": "localghost.dev",
+        "where": "https://localghost.dev/",
+        "desc": "Sun icon with text options Now, Sunrise, Daytime, Sunset, Night that force the site's lighting/palette to that time.",
+        "standout": true
+      }
+    ]
+  },
+  {
+    "pattern": "new:toybox-category-index",
+    "category": "content",
+    "count": 1,
+    "sites": [
+      {
+        "site": "cinni.net",
+        "where": "https://cinni.net/toybox/",
+        "desc": "Toybox page lists rows of categories, each an animated gif icon plus lowercase label, with an updated note flanked by small wings.",
+        "standout": false
+      }
+    ]
+  },
+  {
+    "pattern": "new:train-gif-dividers",
+    "category": "decorations",
+    "count": 1,
+    "sites": [
+      {
+        "site": "onio.club",
+        "where": "https://onio.club/",
+        "desc": "Repeated animated freight-train GIFs used as dividers.",
+        "standout": true
+      }
+    ]
+  },
+  {
+    "pattern": "new:transmission-news-entry",
+    "category": "content",
+    "count": 1,
+    "sites": [
+      {
+        "site": "corru.works",
+        "where": "https://corru.works/",
+        "desc": "News entries framed as ::TRANSMISSION:: blocks with image and date.",
+        "standout": true
+      }
+    ]
+  },
+  {
+    "pattern": "new:trash-can-widget",
+    "category": "toys",
+    "count": 1,
+    "sites": [
+      {
+        "site": "howsoonisnow.org",
+        "where": "https://howsoonisnow.org/",
+        "desc": "Empty Your Pockets / Throw Out The Trash widget.",
+        "standout": true
+      }
+    ]
+  },
+  {
+    "pattern": "new:version-chooser-normal-beta",
+    "category": "navigation",
+    "count": 1,
+    "sites": [
+      {
+        "site": "use.iframe.chat",
+        "where": "https://use.iframe.chat/",
+        "desc": "Two options, Normal and Beta, each with stability description and Use link.",
+        "standout": true
+      }
+    ]
+  },
+  {
+    "pattern": "new:version-status-header",
+    "category": "content",
+    "count": 1,
+    "sites": [
+      {
+        "site": "waw-software.neocities.org",
+        "where": "https://waw-software.neocities.org/",
+        "desc": "SERVER and CLIENT version numbers shown like a software status line.",
         "standout": true
       }
     ]
@@ -292,6 +1020,19 @@
     ]
   },
   {
+    "pattern": "new:webamp-player-page",
+    "category": "audio",
+    "count": 1,
+    "sites": [
+      {
+        "site": "abnormalsweater.neocities.org",
+        "where": "https://abnormalsweater.neocities.org/",
+        "desc": "Dedicated page hosting a Winamp-style web player, reached from the home music block.",
+        "standout": false
+      }
+    ]
+  },
+  {
     "pattern": "new:webring-win7-dialog",
     "category": "windows",
     "count": 1,
@@ -301,6 +1042,58 @@
         "where": "https://foggybear42.site/",
         "desc": "Webring navigation shown as a Windows 7 style dialog with icon and Previous, Random, Next buttons.",
         "standout": true
+      }
+    ]
+  },
+  {
+    "pattern": "new:where-to-start-guide",
+    "category": "navigation",
+    "count": 1,
+    "sites": [
+      {
+        "site": "numbersstory.com",
+        "where": "https://numbersstory.com/",
+        "desc": "Heading section that steers newcomers to intro, FAQ and magic pages.",
+        "standout": true
+      }
+    ]
+  },
+  {
+    "pattern": "new:working-on-and-unfinished-pages",
+    "category": "content",
+    "count": 1,
+    "sites": [
+      {
+        "site": "hisahito.neocities.org",
+        "where": "https://hisahito.neocities.org/",
+        "desc": "Honest lists of what is being worked on and unfinished pages.",
+        "standout": true
+      }
+    ]
+  },
+  {
+    "pattern": "new:wow-gif-flanking-announcement",
+    "category": "decorations",
+    "count": 1,
+    "sites": [
+      {
+        "site": "emreed.net",
+        "where": "https://emreed.net/",
+        "desc": "Two wow gifs flanking the novel announcement.",
+        "standout": false
+      }
+    ]
+  },
+  {
+    "pattern": "new:y2k-countdown-notice",
+    "category": "text-effects",
+    "count": 1,
+    "sites": [
+      {
+        "site": "jamesland.org",
+        "where": "https://jamesland.org/",
+        "desc": "Joke line telling visitors to turn their computer off before midnight on 12/31/99.",
+        "standout": false
       }
     ]
   }
