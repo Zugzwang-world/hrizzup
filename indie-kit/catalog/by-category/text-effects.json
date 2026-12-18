@@ -1,0 +1,154 @@
+{
+  "category": "text-effects",
+  "generated": "2026-12-18T12:39:33.860Z",
+  "observed_patterns": 7,
+  "patterns": [
+    {
+      "pattern": "decorated-unicode-headings",
+      "hint": "headings framed with symbols and kaomoji",
+      "count": 4,
+      "observations": [
+        {
+          "site": "axayacatl.neocities.org",
+          "where": "https://axayacatl.neocities.org/realms",
+          "desc": "Headings and paragraphs use combining marks and strikethrough characters as ornament.",
+          "standout": false
+        },
+        {
+          "site": "fairygore.neocities.org",
+          "where": "https://fairygore.neocities.org/",
+          "desc": "Title framed with a star and bow and a quoted tagline.",
+          "standout": false
+        },
+        {
+          "site": "fig-leaf.neocities.org",
+          "where": "https://fig-leaf.neocities.org/",
+          "desc": "Site name framed by sparkle symbols with a short tagline.",
+          "standout": false
+        },
+        {
+          "site": "sweetheartmemory.neocities.org",
+          "where": "https://sweetheartmemory.neocities.org/home",
+          "desc": "Large playful lowercase heading framed by symbols.",
+          "standout": false
+        }
+      ]
+    },
+    {
+      "pattern": "new-updated-badge-inline",
+      "hint": "inline NEW! and UPDATED! badges",
+      "count": 2,
+      "observations": [
+        {
+          "site": "keysklubhouse.com",
+          "where": "https://keysklubhouse.com/index2.html",
+          "desc": "Animated NEW GIFs beside many entries.",
+          "standout": false
+        },
+        {
+          "site": "webforests.neocities.org",
+          "where": "https://webforests.neocities.org/home",
+          "desc": "Small NEW badge gif beside the shrines entry.",
+          "standout": false
+        }
+      ]
+    },
+    {
+      "pattern": "ascii-art-banner",
+      "hint": "ASCII banner that scales",
+      "count": 1,
+      "observations": [
+        {
+          "site": "freckleskies.neocities.org",
+          "where": "https://freckleskies.neocities.org/home",
+          "desc": "Code-block ASCII banner serving as the page title.",
+          "standout": false
+        }
+      ]
+    },
+    {
+      "pattern": "link-hover-effects",
+      "hint": "set of link hover styles",
+      "count": 1,
+      "observations": [
+        {
+          "site": "arkmsworld.neocities.org",
+          "where": "https://arkmsworld.neocities.org/",
+          "desc": "A single inline word link in italic body copy is the only way forward.",
+          "standout": false
+        }
+      ]
+    },
+    {
+      "pattern": "marquee-vertical-news",
+      "hint": "vertical scrolling news box",
+      "count": 1,
+      "observations": [
+        {
+          "site": "displayman.neocities.org",
+          "where": "https://displayman.neocities.org/",
+          "desc": "Fresh-news headline list in a scrolling-style block.",
+          "standout": false
+        }
+      ]
+    },
+    {
+      "pattern": "new:rotating-header-lines",
+      "hint": "",
+      "count": 1,
+      "observations": [
+        {
+          "site": "midifreak.online",
+          "where": "https://midifreak.online/",
+          "desc": "Header shows rotating text lines, likely script-driven.",
+          "standout": false
+        }
+      ]
+    },
+    {
+      "pattern": "rainbow-cycle-text",
+      "hint": "per-letter rainbow cycle",
+      "count": 1,
+      "observations": [
+        {
+          "site": "frammyjammy.com",
+          "where": "https://frammyjammy.com/settings",
+          "desc": "Rainbow animated text that the settings page can disable.",
+          "standout": false
+        }
+      ]
+    }
+  ],
+  "taxonomy_patterns_not_seen": [
+    "marquee-horizontal",
+    "blink-text",
+    "gradient-text",
+    "wave-bounce-letters",
+    "typewriter-typing",
+    "glitch-text",
+    "neon-glow-sign",
+    "extruded-3d-text",
+    "wordart-styles",
+    "sparkle-glitter-text",
+    "shake-jitter-text",
+    "scramble-decode-text",
+    "flame-text",
+    "chrome-metal-text",
+    "sticker-outline-text",
+    "pixel-bitmap-heading",
+    "spoiler-reveal-text",
+    "highlighter-marker",
+    "redacted-bars",
+    "definition-tooltip",
+    "drop-cap-illuminated",
+    "scrolling-tab-title",
+    "arcade-shadow-text",
+    "handwriting-draw",
+    "corrupted-text-hover",
+    "vertical-text-columns",
+    "count-up-number",
+    "circular-text-rotating",
+    "stretch-squash-title",
+    "terminal-caret-prompt"
+  ]
+}

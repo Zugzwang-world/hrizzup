@@ -1,0 +1,29 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Extruded 3D text - indie-kit</title>
+<link rel="stylesheet" href="style.css">
+</head>
+<body class="ik-demo">
+<main class="ik-demo__stage">
+<!-- ik:start -->
+<section class="ik-extruded-3d-text" data-ik-angle="45" data-ik-depth="0.8">
+  <p class="ik-extruded-3d-text__small">The Hornet Street Hornets present</p>
+  <h1 class="ik-extruded-3d-text__title">Summer Bash!</h1>
+  <p class="ik-extruded-3d-text__line">Saturday, 4 o'clock, behind the bowling alley. Bring a chair and one (1) cake.</p>
+  <div class="ik-extruded-3d-text__panel" role="group" aria-label="Light controls">
+    <label class="ik-extruded-3d-text__field">Light angle
+      <input class="ik-extruded-3d-text__range" data-ik-angle-input type="range" min="0" max="360" value="45">
+    </label>
+    <label class="ik-extruded-3d-text__field">Depth
+      <input class="ik-extruded-3d-text__range" data-ik-depth-input type="range" min="0.2" max="1.2" step="0.05" value="0.8">
+    </label>
+  </div>
+</section>
+<!-- ik:end -->
+</main>
+<script src="script.js"></script>
+</body>
+</html>

@@ -1,0 +1,367 @@
+{
+  "category": "decorations",
+  "generated": "2026-12-18T12:39:33.860Z",
+  "observed_patterns": 16,
+  "patterns": [
+    {
+      "pattern": "buttons-88x31-set",
+      "hint": "88x31 buttons drawn in CSS",
+      "count": 7,
+      "observations": [
+        {
+          "site": "14-4ml.net",
+          "where": "https://14-4ml.net/home.html",
+          "desc": "A single 88x31 site button in the main column for linking back.",
+          "standout": false
+        },
+        {
+          "site": "freckleskies.neocities.org",
+          "where": "https://freckleskies.neocities.org/home",
+          "desc": "A row of small GIF buttons under the navigation.",
+          "standout": false
+        },
+        {
+          "site": "fuchi.neocities.org",
+          "where": "https://fuchi.neocities.org/",
+          "desc": "Row of six small image buttons all linking home.",
+          "standout": false
+        },
+        {
+          "site": "incessantpain.neocities.org",
+          "where": "https://incessantpain.neocities.org/",
+          "desc": "Link to a separate button page.",
+          "standout": false
+        },
+        {
+          "site": "kelprot.neocities.org",
+          "where": "https://kelprot.neocities.org/home.html",
+          "desc": "Clusters of 88x31 buttons and stamps stacked in groups, mostly image-only.",
+          "standout": false
+        },
+        {
+          "site": "underwhite.neocities.org",
+          "where": "https://underwhite.neocities.org/",
+          "desc": "Eight small badge buttons (Neocities, XP, freeware etc.).",
+          "standout": false
+        },
+        {
+          "site": "webforests.neocities.org",
+          "where": "https://webforests.neocities.org/home",
+          "desc": "Fan-site buttons, a webring badge and a content-rating badge.",
+          "standout": false
+        }
+      ]
+    },
+    {
+      "pattern": "under-construction-banner",
+      "hint": "construction stripes and sign",
+      "count": 4,
+      "observations": [
+        {
+          "site": "displayman.neocities.org",
+          "where": "https://displayman.neocities.org/",
+          "desc": "Animated under-construction GIFs near the welcome heading.",
+          "standout": false
+        },
+        {
+          "site": "foggybear42.site",
+          "where": "https://foggybear42.site/home",
+          "desc": "Construction sign graphic and strikethrough links mark work in progress.",
+          "standout": false
+        },
+        {
+          "site": "liedown1.neocities.org",
+          "where": "https://liedown1.neocities.org/",
+          "desc": "Women-at-work animated GIF near the footer.",
+          "standout": false
+        },
+        {
+          "site": "underwhite.neocities.org",
+          "where": "https://underwhite.neocities.org/",
+          "desc": "Caution-tape style banner lines in radioactive and crime-scene wording.",
+          "standout": false
+        }
+      ]
+    },
+    {
+      "pattern": "badge-best-viewed",
+      "hint": "best-viewed-in style badges",
+      "count": 3,
+      "observations": [
+        {
+          "site": "bmh.neocities.org",
+          "where": "https://bmh.neocities.org/",
+          "desc": "Small badges for the old tools used (FrontPage, Paint Shop Pro, Animation Shop, Firefox, Winamp).",
+          "standout": true
+        },
+        {
+          "site": "displayman.neocities.org",
+          "where": "https://displayman.neocities.org/",
+          "desc": "Best-viewed-in banners for two old browsers with a resolution note.",
+          "standout": false
+        },
+        {
+          "site": "liedown1.neocities.org",
+          "where": "https://liedown1.neocities.org/",
+          "desc": "Stack of small badge images (notice, 88x31 buttons, stamp, icon) separated by line breaks.",
+          "standout": false
+        }
+      ]
+    },
+    {
+      "pattern": "blinkies-150x20-set",
+      "hint": "animated blinkies",
+      "count": 3,
+      "observations": [
+        {
+          "site": "fairygore.neocities.org",
+          "where": "https://fairygore.neocities.org/",
+          "desc": "Dense grid of small animated banners, many flashing or holographic, each linking to an interest.",
+          "standout": true
+        },
+        {
+          "site": "combatbaby.neocities.org",
+          "where": "https://combatbaby.neocities.org/",
+          "desc": "Dozens of animated blinkie pairs in stacked rows, with an emoticon strip.",
+          "standout": false
+        },
+        {
+          "site": "keysklubhouse.com",
+          "where": "https://keysklubhouse.com/",
+          "desc": "About a dozen blinkies in rows, mostly social and political causes.",
+          "standout": false
+        }
+      ]
+    },
+    {
+      "pattern": "divider-pixel-set",
+      "hint": "set of pixel dividers",
+      "count": 3,
+      "observations": [
+        {
+          "site": "neonaut.neocities.org",
+          "where": "https://neonaut.neocities.org/",
+          "desc": "Succulent divider image.",
+          "standout": false
+        },
+        {
+          "site": "seafare.neocities.org",
+          "where": "https://seafare.neocities.org/",
+          "desc": "Decorative GIF/image dividers with sea motifs (shells, sun).",
+          "standout": false
+        },
+        {
+          "site": "vanillamilkshake.neocities.org",
+          "where": "https://vanillamilkshake.neocities.org/",
+          "desc": "Repeated strips of petals, snowflakes and tiny pixel images used as dividers.",
+          "standout": false
+        }
+      ]
+    },
+    {
+      "pattern": "divider-stars-sparkle",
+      "hint": "star and sparkle dividers",
+      "count": 2,
+      "observations": [
+        {
+          "site": "fuchi.neocities.org",
+          "where": "https://fuchi.neocities.org/",
+          "desc": "Animated sparkle GIF with a text emoticon line as divider.",
+          "standout": false
+        },
+        {
+          "site": "mimikitty49.neocities.org",
+          "where": "https://mimikitty49.neocities.org/",
+          "desc": "Horizontal star GIF divider.",
+          "standout": false
+        }
+      ]
+    },
+    {
+      "pattern": "stamps-99x56-set",
+      "hint": "small rectangular stamps with perforated edge",
+      "count": 2,
+      "observations": [
+        {
+          "site": "fairygore.neocities.org",
+          "where": "https://fairygore.neocities.org/",
+          "desc": "Stamp and sticker image grid.",
+          "standout": false
+        },
+        {
+          "site": "mimikitty49.neocities.org",
+          "where": "https://mimikitty49.neocities.org/",
+          "desc": "Row of about ten small mixed-format stamps, unlinked.",
+          "standout": false
+        }
+      ]
+    },
+    {
+      "pattern": "sticker-pack",
+      "hint": "die-cut stickers with white edge and peel",
+      "count": 2,
+      "observations": [
+        {
+          "site": "frammyjammy.com",
+          "where": "https://frammyjammy.com/",
+          "desc": "Rows of sticker images used as section decoration.",
+          "standout": false
+        },
+        {
+          "site": "fuchi.neocities.org",
+          "where": "https://fuchi.neocities.org/",
+          "desc": "Sticker graphic linking out to a sticker-book site.",
+          "standout": false
+        }
+      ]
+    },
+    {
+      "pattern": "washi-tape-strips",
+      "hint": "tape strips",
+      "count": 2,
+      "observations": [
+        {
+          "site": "fairygore.neocities.org",
+          "where": "https://fairygore.neocities.org/",
+          "desc": "'Pockets' section collages washi tape, a drawing, stamps and stickers.",
+          "standout": false
+        },
+        {
+          "site": "frammyjammy.com",
+          "where": "https://frammyjammy.com/settings",
+          "desc": "Tape-strip image divides sections.",
+          "standout": false
+        }
+      ]
+    },
+    {
+      "pattern": "badge-new-hot",
+      "hint": "NEW, HOT, UPDATED bursts",
+      "count": 1,
+      "observations": [
+        {
+          "site": "foggybear42.site",
+          "where": "https://foggybear42.site/home",
+          "desc": "Small NEW GIF flags updated content.",
+          "standout": false
+        }
+      ]
+    },
+    {
+      "pattern": "border-gradient-frame",
+      "hint": "9-slice style gradient frames",
+      "count": 1,
+      "observations": [
+        {
+          "site": "incessantpain.neocities.org",
+          "where": "https://incessantpain.neocities.org/",
+          "desc": "Thumbnails sit in frames made from a shared overlay image, with two alternate overlays for different rows.",
+          "standout": true
+        }
+      ]
+    },
+    {
+      "pattern": "divider-animated",
+      "hint": "rainbow and barber-pole lines",
+      "count": 1,
+      "observations": [
+        {
+          "site": "keysklubhouse.com",
+          "where": "https://keysklubhouse.com/index2.html",
+          "desc": "Rainbow-heart GIF dividers between nav blocks.",
+          "standout": false
+        }
+      ]
+    },
+    {
+      "pattern": "falling-snow",
+      "hint": "snowfall layer",
+      "count": 1,
+      "observations": [
+        {
+          "site": "kiwimeowo.neocities.org",
+          "where": "https://kiwimeowo.neocities.org/",
+          "desc": "CSS snowflake effect.",
+          "standout": false
+        }
+      ]
+    },
+    {
+      "pattern": "new:gif-only-decoration-density",
+      "hint": "",
+      "count": 1,
+      "observations": [
+        {
+          "site": "sweetheartmemory.neocities.org",
+          "where": "https://sweetheartmemory.neocities.org/home",
+          "desc": "All motion comes from repeated animated GIFs: pixel castles, rose stamp, music icon, sign-off flanked by GIFs.",
+          "standout": false
+        }
+      ]
+    },
+    {
+      "pattern": "new:icon-tile-news-strip",
+      "hint": "",
+      "count": 1,
+      "observations": [
+        {
+          "site": "ranfren.neocities.org",
+          "where": "https://ranfren.neocities.org/main.html",
+          "desc": "A one-row table filled with many repeated tiny character icons with a bold label in the middle, acting as a ticker-like decorative band.",
+          "standout": false
+        }
+      ]
+    },
+    {
+      "pattern": "pixel-icons-set",
+      "hint": "icons drawn with box-shadow pixels",
+      "count": 1,
+      "observations": [
+        {
+          "site": "xiokka.neocities.org",
+          "where": "https://xiokka.neocities.org/",
+          "desc": "Pixel art pieces and a small widget in the buttons area.",
+          "standout": false
+        }
+      ]
+    }
+  ],
+  "taxonomy_patterns_not_seen": [
+    "divider-lace-ribbon",
+    "divider-gothic-set",
+    "border-pixel-box",
+    "border-stitched",
+    "border-bevel-set",
+    "border-scalloped-lace",
+    "corner-ornaments",
+    "pins-and-clips",
+    "award-ribbons",
+    "sparkle-overlay",
+    "falling-shapes",
+    "floating-bubbles",
+    "pixel-hearts-lifebar",
+    "bows-and-lace-header",
+    "photo-frames-set",
+    "tape-corner-photo",
+    "parchment-scroll-box",
+    "speech-bubbles-set",
+    "forum-smilies-set",
+    "glitter-shimmer-box",
+    "flower-garden-footer",
+    "grass-critters-footer",
+    "cloud-header",
+    "fairy-lights-string",
+    "desk-toys-css",
+    "spinning-logo-coin",
+    "torn-paper-edge",
+    "page-curl-corner",
+    "ribbon-banner-heading",
+    "label-maker-tape",
+    "rubber-stamp-marks",
+    "signature-squiggle",
+    "hanging-sign",
+    "window-sill-plants",
+    "spider-web-corners",
+    "constellation-lines"
+  ]
+}

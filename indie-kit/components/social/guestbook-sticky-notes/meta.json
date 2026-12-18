@@ -1,0 +1,28 @@
+{
+  "id": "social/guestbook-sticky-notes",
+  "name": "Guestbook (sticky notes)",
+  "category": "social",
+  "pattern": "guestbook-sticky-notes",
+  "summary": "A cork board where visitors pin tilted, coloured post-it notes that stay in their browser.",
+  "tags": ["guestbook", "sticky", "notes", "cork", "board", "visitors"],
+  "aesthetics": ["handmade", "stationery", "zine"],
+  "provenance": "common-pattern",
+  "sources": [],
+  "tokens": {
+    "--ik-font": "handwriting font stack",
+    "--ik-cork": "cork base colour",
+    "--ik-cork-dark": "cork speckle colour",
+    "--ik-frame": "wooden frame colour",
+    "--ik-ink": "note text colour",
+    "--ik-note-0": "lemon paper",
+    "--ik-note-1": "peach paper",
+    "--ik-note-2": "mint paper",
+    "--ik-note-3": "sky paper",
+    "--ik-pin": "push-pin red"
+  },
+  "slots": ["board title", "seed notes", "max notes (data-ik-max)"],
+  "js": true,
+  "motion": "css",
+  "a11y": "Real form controls with labels and visible focus; colour choice is also named in text; the pin-up animation and hover tilt are removed with reduced motion.",
+  "seen_on": []
+}

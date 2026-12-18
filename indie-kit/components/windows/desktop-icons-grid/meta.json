@@ -1,0 +1,30 @@
+{
+  "id": "windows/desktop-icons-grid",
+  "name": "Desktop icons grid",
+  "category": "windows",
+  "pattern": "desktop-icons-grid",
+  "summary": "Selectable CSS-drawn desktop icons that open small windows with keyboard arrows, Enter and double-click.",
+  "tags": ["desktop", "icons", "grid", "windows", "navigation", "selection", "menu"],
+  "aesthetics": ["os-retro", "pixel", "handmade"],
+  "provenance": "common-pattern",
+  "sources": [],
+  "tokens": {
+    "--ik-font": "font",
+    "--ik-desk": "wallpaper colour",
+    "--ik-desk-dots": "wallpaper dot colour",
+    "--ik-ink": "outline and text colour",
+    "--ik-label": "icon label text",
+    "--ik-label-bg": "icon label background",
+    "--ik-select": "selection colour",
+    "--ik-select-text": "selected label text",
+    "--ik-win": "window body",
+    "--ik-win-bar": "window title bar",
+    "--ik-win-bar-text": "window title text",
+    "--ik-icon-size": "icon picture size"
+  },
+  "slots": ["icon names", "icon texts (data-ik-text)", "icon picture (data-ik-art)"],
+  "js": true,
+  "motion": "css",
+  "a11y": "Labelled listbox with aria-selected and roving tab stop; arrows and Enter work; windows have real close buttons; reduced motion removes the open animation.",
+  "seen_on": []
+}

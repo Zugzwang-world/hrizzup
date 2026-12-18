@@ -1,0 +1,26 @@
+{
+  "id": "decorations/border-scalloped-lace",
+  "name": "Scalloped lace borders",
+  "category": "decorations",
+  "pattern": "border-scalloped-lace",
+  "summary": "Paper cards with a scalloped doily edge, punched eyelets and a dotted stitch, in cream, blue and mint.",
+  "tags": ["border", "scalloped", "lace", "doily", "card", "paper"],
+  "aesthetics": ["cottagecore", "stationery", "kawaii", "handmade"],
+  "provenance": "common-pattern",
+  "sources": [],
+  "tokens": {
+    "--ik-r": "scallop radius",
+    "--ik-paper": "card colour",
+    "--ik-hole": "eyelet dot colour",
+    "--ik-stitch": "dotted stitch colour",
+    "--ik-fg": "text colour",
+    "--ik-title": "title colour",
+    "--ik-pad": "padding inside the scallops",
+    "--ik-font": "font stack"
+  },
+  "slots": ["title", "body text", "signature"],
+  "js": false,
+  "motion": "none",
+  "a11y": "Plain text in an article; decorative stitch ignores pointer events; high contrast; no motion.",
+  "seen_on": []
+}

@@ -1,0 +1,23 @@
+{
+  "site": "freckleskies.neocities.org",
+  "url": "https://freckleskies.neocities.org/",
+  "title": "freckleskies",
+  "fetched": ["https://freckleskies.neocities.org/", "https://freckleskies.neocities.org/home"],
+  "summary": "A filesystem-flavoured personal site with a one-line poetic entry page and a home with ASCII banner, folder-style links and a long changelog. Quiet and techy.",
+  "aesthetics": ["terminal", "ascii", "filesystem", "text-first"],
+  "palette": [],
+  "fonts": [],
+  "layout": "Entry page with a single heading and one link; home is one column: ASCII banner and navigation rows, rule, button row, then an updates list.",
+  "elements": [
+    {"pattern": "splash-enter-page", "category": "layouts", "where": "https://freckleskies.neocities.org/", "desc": "Near-empty entrance showing a poetic heading, a path-style subtitle like a home directory, and one '/home' link.", "standout": true},
+    {"pattern": "ascii-art-banner", "category": "text-effects", "where": "https://freckleskies.neocities.org/home", "desc": "Code-block ASCII banner serving as the page title.", "standout": false},
+    {"pattern": "sidebar-link-boxes", "category": "navigation", "where": "https://freckleskies.neocities.org/home", "desc": "Link rows labelled 'local folders:', 'external:' and 'shortcuts:' that read like directory listings.", "standout": true},
+    {"pattern": "buttons-88x31-set", "category": "decorations", "where": "https://freckleskies.neocities.org/home", "desc": "A row of small GIF buttons under the navigation.", "standout": false},
+    {"pattern": "changelog-update-log", "category": "content", "where": "https://freckleskies.neocities.org/home", "desc": "Bulleted updates list, newest first, dated DD/MM/YY, linking to sections.", "standout": false},
+    {"pattern": "guestbook-classic", "category": "social", "where": "https://freckleskies.neocities.org/home", "desc": "'sign my' guestbook link to an outside service.", "standout": false},
+    {"pattern": "visitor-stats-box", "category": "social", "where": "https://freckleskies.neocities.org/home", "desc": "A 'hosted around ??? visitors' line plus a last-update field that fall back to placeholders when scripts fail.", "standout": false},
+    {"pattern": "new:noscript-navbar-note", "category": "navigation", "where": "https://freckleskies.neocities.org/home", "desc": "Rule-separated note saying navigation bars may be missing without JavaScript, since nav is injected by script.", "standout": false}
+  ],
+  "third_party": ["SmartGB guestbook", "YouTube links"],
+  "notable": "Navigation written as filesystem paths; the entry page's path-style subtitle."
+}

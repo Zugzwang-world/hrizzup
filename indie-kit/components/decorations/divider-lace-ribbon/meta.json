@@ -1,0 +1,25 @@
+{
+  "id": "decorations/divider-lace-ribbon",
+  "name": "Lace and ribbon dividers",
+  "category": "decorations",
+  "pattern": "divider-lace-ribbon",
+  "summary": "Five stationery dividers - scalloped lace, eyelet, satin bow, picot trim, daisy chain - as recolourable masks.",
+  "tags": ["divider", "lace", "ribbon", "bow", "stationery", "set", "cute"],
+  "aesthetics": ["cottagecore", "stationery", "kawaii"],
+  "provenance": "common-pattern",
+  "sources": [],
+  "tokens": {
+    "--ik-ink": "lace or ribbon colour",
+    "--ik-ink-2": "ribbon edge and bow colour",
+    "--ik-shape": "mask tile (inline SVG)",
+    "--ik-tile-w": "width of one repeat",
+    "--ik-tile-h": "height of one repeat and of the divider",
+    "--ik-width": "divider width",
+    "--ik-gap": "space above and below"
+  },
+  "slots": ["variant modifier class"],
+  "js": false,
+  "motion": "none",
+  "a11y": "role=separator with no text, not focusable; no motion; colour is decorative.",
+  "seen_on": []
+}

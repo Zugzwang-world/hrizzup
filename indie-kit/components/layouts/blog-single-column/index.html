@@ -1,0 +1,61 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Blog single column - indie-kit</title>
+<link rel="stylesheet" href="style.css">
+</head>
+<body class="ik-demo">
+<main class="ik-demo__stage">
+<!-- ik:start -->
+<div class="ik-blog-single-column" data-ik-theme="day">
+  <div class="ik-blog-single-column__page">
+    <header class="ik-blog-single-column__header">
+      <p class="ik-blog-single-column__site"><a href="#">slow notes</a></p>
+      <nav class="ik-blog-single-column__nav" aria-label="Main">
+        <a href="#" aria-current="page">writing</a>
+        <a href="#">about</a>
+        <a href="#">feed</a>
+        <button type="button" class="ik-blog-single-column__theme" data-ik-toggle aria-pressed="false">night mode</button>
+      </nav>
+    </header>
+
+    <div class="ik-blog-single-column__main">
+      <article class="ik-blog-single-column__feature">
+        <p class="ik-blog-single-column__date">14 April 2026 &middot; 5 min read</p>
+        <h1 class="ik-blog-single-column__title"><a href="#">On keeping a very small garden of ideas</a></h1>
+        <p class="ik-blog-single-column__lede">I used to collect ideas like stamps: carefully, in bulk, and without ever posting a letter. This spring I tried the opposite. One idea a week, watered daily, allowed to die if it must.</p>
+        <p>The result is not impressive. Mostly it is a list of half-sentences on the back of envelopes. But two of them grew legs, and one has become the thing I do on Sunday mornings with tea going cold beside me.</p>
+        <p class="ik-blog-single-column__more"><a href="#">Keep reading &rarr;</a></p>
+      </article>
+
+      <section aria-labelledby="ik-blog-single-column-all">
+        <h2 id="ik-blog-single-column-all" class="ik-blog-single-column__heading">All writing</h2>
+        <div class="ik-blog-single-column__filters" role="group" aria-label="Filter by topic">
+          <button type="button" data-ik-filter="all" aria-pressed="true">everything</button>
+          <button type="button" data-ik-filter="notes" aria-pressed="false">notes</button>
+          <button type="button" data-ik-filter="making" aria-pressed="false">making</button>
+          <button type="button" data-ik-filter="walks" aria-pressed="false">walks</button>
+        </div>
+        <ol class="ik-blog-single-column__list">
+          <li data-ik-tags="notes"><time datetime="2026-04-14">Apr 14</time><a href="#">On keeping a very small garden of ideas</a></li>
+          <li data-ik-tags="making"><time datetime="2026-03-30">Mar 30</time><a href="#">I built a radio out of a biscuit tin</a></li>
+          <li data-ik-tags="walks"><time datetime="2026-03-11">Mar 11</time><a href="#">The canal in March, with a flask</a></li>
+          <li data-ik-tags="notes"><time datetime="2026-02-19">Feb 19</time><a href="#">Why I stopped numbering my to-do lists</a></li>
+          <li data-ik-tags="making walks"><time datetime="2026-01-28">Jan 28</time><a href="#">A bench, a hammer and a very patient neighbour</a></li>
+        </ol>
+        <p class="ik-blog-single-column__empty" data-ik-empty hidden>Nothing under that heading yet. Give me a week.</p>
+      </section>
+    </div>
+
+    <footer class="ik-blog-single-column__footer">
+      <p>Written by Wren Hallam in a rented room with good light. No tracking, no popups. <a href="#">Say hello</a>.</p>
+    </footer>
+  </div>
+</div>
+<!-- ik:end -->
+</main>
+<script src="script.js"></script>
+</body>
+</html>

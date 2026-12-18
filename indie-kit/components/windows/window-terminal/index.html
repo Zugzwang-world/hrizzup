@@ -1,0 +1,31 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Window (terminal) - indie-kit</title>
+<link rel="stylesheet" href="style.css">
+</head>
+<body class="ik-demo">
+<main class="ik-demo__stage">
+<!-- ik:start -->
+<div class="ik-window-terminal" data-ik-user="guest" data-ik-host="moth-lamp">
+  <div class="ik-window-terminal__frame" role="group" aria-label="Terminal window">
+    <div class="ik-window-terminal__titlebar">
+      <span class="ik-window-terminal__dots" aria-hidden="true"><i></i><i></i><i></i></span>
+      <span class="ik-window-terminal__title">guest@moth-lamp: ~</span>
+    </div>
+    <div class="ik-window-terminal__screen">
+      <div class="ik-window-terminal__out" role="log" aria-live="polite" aria-label="Terminal output"></div>
+      <form class="ik-window-terminal__form" autocomplete="off">
+        <label class="ik-window-terminal__prompt" for="ik-window-terminal-input">guest@moth-lamp:~$</label>
+        <input class="ik-window-terminal__input" id="ik-window-terminal-input" type="text" spellcheck="false" autocapitalize="off" autocomplete="off" autocorrect="off">
+      </form>
+    </div>
+  </div>
+</div>
+<!-- ik:end -->
+</main>
+<script src="script.js"></script>
+</body>
+</html>

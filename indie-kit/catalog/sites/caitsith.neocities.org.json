@@ -1,0 +1,54 @@
+{
+  "title": "caitsith",
+  "fetched": [
+    "https://caitsith.neocities.org/"
+  ],
+  "summary": "A home page made almost entirely of images: a header banner, a long run of buttons, webring bars and pet graphics. No headings at all.",
+  "aesthetics": [
+    "early-web",
+    "button-heavy"
+  ],
+  "third_party": [
+    "Ghostring",
+    "Geekring",
+    "coffeebug webring",
+    "tamaNOTchi",
+    "No AI webring"
+  ],
+  "layout": "Single stacked column of images: header, about twenty small buttons, three large link images, a pet row, and a footer band with arrows.",
+  "elements": [
+    {
+      "pattern": "button-wall-88x31",
+      "category": "social",
+      "where": "https://caitsith.neocities.org/",
+      "desc": "About twenty 88x31 buttons in a run, mostly causes, tools and affiliations.",
+      "standout": false
+    },
+    {
+      "pattern": "webring-nav-bar",
+      "category": "social",
+      "where": "https://caitsith.neocities.org/",
+      "desc": "Ghostring bar with previous, home and next links plus a second prev, rand, next text row.",
+      "standout": false
+    },
+    {
+      "pattern": "virtual-pet",
+      "category": "toys",
+      "where": "https://caitsith.neocities.org/",
+      "desc": "Four small tamaNOTchi pet images, each linking to its pet page.",
+      "standout": true
+    },
+    {
+      "pattern": "cliques-fanlistings",
+      "category": "social",
+      "where": "https://caitsith.neocities.org/",
+      "desc": "Large linked images for a clique webring and a pictochat page.",
+      "standout": false
+    }
+  ],
+  "notable": "Whole page is image links; pet-feeding images as a row.",
+  "site": "caitsith.neocities.org",
+  "url": "https://caitsith.neocities.org",
+  "palette": [],
+  "fonts": []
+}

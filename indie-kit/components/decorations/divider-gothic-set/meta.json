@@ -1,0 +1,26 @@
+{
+  "id": "decorations/divider-gothic-set",
+  "name": "Gothic dividers",
+  "category": "decorations",
+  "pattern": "divider-gothic-set",
+  "summary": "Five dark ornamental dividers - chain, thorns, bats, fangs and moon phases - as recolourable masks.",
+  "tags": ["divider", "gothic", "bats", "chain", "thorns", "set", "dark"],
+  "aesthetics": ["gothic", "spooky", "scene"],
+  "provenance": "common-pattern",
+  "sources": [],
+  "tokens": {
+    "--ik-ink": "gradient top colour",
+    "--ik-ink-2": "gradient bottom colour",
+    "--ik-glow": "halo colour",
+    "--ik-shape": "mask tile (inline SVG)",
+    "--ik-tile-w": "width of one repeat",
+    "--ik-tile-h": "height of one repeat and of the divider",
+    "--ik-width": "divider width",
+    "--ik-gap": "space above and below"
+  },
+  "slots": ["variant modifier class"],
+  "js": false,
+  "motion": "none",
+  "a11y": "role=separator with no text, not focusable; no motion.",
+  "seen_on": []
+}

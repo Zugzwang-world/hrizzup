@@ -1,0 +1,33 @@
+{
+  "id": "windows/window-draggable",
+  "name": "Draggable windows",
+  "category": "windows",
+  "pattern": "window-draggable",
+  "summary": "Zine-style windows on a desk: drag by the title bar, click to bring to front, arrow keys to nudge, button to tidy up.",
+  "tags": ["window", "draggable", "z-index", "desktop", "stacking", "zine", "pointer"],
+  "aesthetics": ["zine", "handmade", "stationery"],
+  "provenance": "common-pattern",
+  "sources": [],
+  "tokens": {
+    "--ik-font": "font",
+    "--ik-ink": "border and text colour",
+    "--ik-desk": "desk colour",
+    "--ik-pink": "pink window colour",
+    "--ik-mint": "mint window colour",
+    "--ik-yellow": "yellow window colour",
+    "--ik-shadow": "hard shadow colour",
+    "--ik-border": "border thickness",
+    "--ik-desk-height": "desk height",
+    "--ik-win-width": "window width"
+  },
+  "slots": [
+    "window titles",
+    "window content",
+    "starting positions (data-ik-x, data-ik-y)",
+    "nudge step (data-ik-step)"
+  ],
+  "js": true,
+  "motion": "none",
+  "a11y": "Title bars are focusable and move with arrow keys; focus raises a window; windows stay inside the desk; nothing animates.",
+  "seen_on": []
+}

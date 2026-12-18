@@ -1,0 +1,6 @@
+{"site":"mimikitty49.neocities.org","url":"https://mimikitty49.neocities.org","title":"mimikitty49","fetched":["https://mimikitty49.neocities.org/"],"summary":"An entrance page with warning block, enter image and stamp row. Loud, flashy and sticker-like.","aesthetics":["maximalist","flashy","scene"],"palette":[],"fonts":[],"layout":"Centred stack: header image, censor GIF, welcome GIF, warning, star divider, enter GIF and image, stamp row.","elements":[
+{"pattern":"splash-enter-page","category":"layouts","where":"https://mimikitty49.neocities.org/","desc":"Header art, a WARNING block listing content notes, then a clickable enter image.","standout":false},
+{"pattern":"notice-warning-boxes","category":"content","where":"https://mimikitty49.neocities.org/","desc":"Double-exclamation WARNING heading with content notes (flashing colours, autoplay, mature art).","standout":false},
+{"pattern":"divider-stars-sparkle","category":"decorations","where":"https://mimikitty49.neocities.org/","desc":"Horizontal star GIF divider.","standout":false},
+{"pattern":"stamps-99x56-set","category":"decorations","where":"https://mimikitty49.neocities.org/","desc":"Row of about ten small mixed-format stamps, unlinked.","standout":false}],
+"third_party":[],"notable":"A censor GIF placed above the warning."}

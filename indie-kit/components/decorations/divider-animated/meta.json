@@ -1,0 +1,35 @@
+{
+  "id": "decorations/divider-animated",
+  "name": "Animated dividers",
+  "category": "decorations",
+  "pattern": "divider-animated",
+  "summary": "Rainbow, barber-pole, scanner, chasing-bulb and wave rules that move, in pure CSS.",
+  "tags": ["divider", "animated", "rainbow", "barber-pole", "hr", "90s"],
+  "aesthetics": ["web1", "90s", "maximalist"],
+  "provenance": "common-pattern",
+  "sources": [],
+  "tokens": {
+    "--ik-c1": "red / first colour",
+    "--ik-c2": "yellow / second colour",
+    "--ik-c3": "green / third colour",
+    "--ik-c4": "blue / fourth colour",
+    "--ik-c5": "violet / fifth colour",
+    "--ik-light": "white stripe of the barber pole",
+    "--ik-bar": "dark base of scanner and bulbs",
+    "--ik-h": "thickness",
+    "--ik-speed": "seconds per loop",
+    "--ik-width": "line width",
+    "--ik-gap": "space above and below"
+  },
+  "slots": ["variant modifier class"],
+  "js": false,
+  "motion": "css",
+  "a11y": "A plain hr separator, not focusable; slow loops with nothing flashing above once a second; all motion stops under reduced motion.",
+  "seen_on": [
+    {
+      "site": "keysklubhouse.com",
+      "url": "https://keysklubhouse.com/index2.html",
+      "note": "Rainbow-heart GIF dividers between nav blocks."
+    }
+  ]
+}

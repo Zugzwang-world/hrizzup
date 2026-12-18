@@ -1,0 +1,54 @@
+{
+  "id": "social/hit-counter-led",
+  "name": "Hit counter (LED)",
+  "category": "social",
+  "pattern": "hit-counter-led",
+  "summary": "A red seven-segment visitor counter on a steel panel that lights all segments, then settles on your number.",
+  "tags": ["counter", "visitors", "led", "seven-segment", "hits", "footer"],
+  "aesthetics": ["web1", "90s", "arcade"],
+  "provenance": "common-pattern",
+  "sources": [],
+  "tokens": {
+    "--ik-font": "label font",
+    "--ik-plate": "panel colour",
+    "--ik-plate-edge": "display bezel highlight",
+    "--ik-label": "label text colour",
+    "--ik-led-on": "lit segment colour",
+    "--ik-led-off": "unlit segment colour",
+    "--ik-glow": "segment glow colour",
+    "--ik-glass": "display glass colour",
+    "--ik-digit-width": "width of one digit",
+    "--ik-power-up": "segment fade time"
+  },
+  "slots": ["label text", "model line", "starting number (data-ik-start)", "digit count (data-ik-digits)"],
+  "js": true,
+  "motion": "js",
+  "a11y": "The plain number is available once to screen readers and the SVG digits are hidden; the power-up sweep is skipped with reduced motion.",
+  "seen_on": [
+    {
+      "site": "bmh.neocities.org",
+      "url": "https://bmh.neocities.org/",
+      "note": "Digits hit counter labelled since June 2020."
+    },
+    {
+      "site": "displayman.neocities.org",
+      "url": "https://displayman.neocities.org/",
+      "note": "Flag counter and animated counter images."
+    },
+    {
+      "site": "keysklubhouse.com",
+      "url": "https://keysklubhouse.com/",
+      "note": "'You are view #' line with a third-party counter badge."
+    },
+    {
+      "site": "lydels.neocities.org",
+      "url": "https://lydels.neocities.org/",
+      "note": "Visitor counter shown with a train emoji and a count."
+    },
+    {
+      "site": "sakuradreams.neocities.org",
+      "url": "https://sakuradreams.neocities.org/",
+      "note": "Total-visits image counter."
+    }
+  ]
+}

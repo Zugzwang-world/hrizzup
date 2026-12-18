@@ -1,0 +1,26 @@
+{
+  "title": "pizzacatdelights",
+  "fetched": [
+    "https://pizzacatdelights.neocities.org/"
+  ],
+  "summary": "A landing page with a welcome heading and warnings. It says it is built for Firefox at 1600x900 and carries a content warning for flashing, bright colours, language, violence and adult themes.",
+  "aesthetics": [
+    "maximalist"
+  ],
+  "layout": "Short intro with notes; no more layout visible.",
+  "elements": [
+    {
+      "pattern": "notice-warning-boxes",
+      "category": "content",
+      "where": "https://pizzacatdelights.neocities.org/",
+      "desc": "Content warning list plus a best-viewed note for browser and resolution.",
+      "standout": false
+    }
+  ],
+  "notable": "Upfront content-warning and viewing-size note.",
+  "site": "pizzacatdelights.neocities.org",
+  "url": "https://pizzacatdelights.neocities.org",
+  "palette": [],
+  "fonts": [],
+  "third_party": []
+}

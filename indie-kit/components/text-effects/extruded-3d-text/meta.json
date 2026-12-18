@@ -1,0 +1,29 @@
+{
+  "id": "text-effects/extruded-3d-text",
+  "name": "Extruded 3D text",
+  "category": "text-effects",
+  "pattern": "extruded-3d-text",
+  "summary": "Block letters with a layered-shadow extrusion and live light angle and depth sliders.",
+  "tags": ["3d", "extrude", "text-shadow", "headline", "sliders", "banner"],
+  "aesthetics": ["90s", "web1", "maximalist"],
+  "provenance": "common-pattern",
+  "sources": [],
+  "tokens": {
+    "--ik-font": "headline font",
+    "--ik-body-font": "body font",
+    "--ik-panel": "card colour",
+    "--ik-ink": "text colour",
+    "--ik-face": "letter face colour",
+    "--ik-ext-a": "near extrusion colour",
+    "--ik-ext-b": "far extrusion colour",
+    "--ik-outline": "outline and frame colour",
+    "--ik-dx": "extrusion x step (script sets it)",
+    "--ik-dy": "extrusion y step (script sets it)",
+    "--ik-size": "headline size"
+  },
+  "slots": ["headline", "small line", "body line", "angle (data-ik-angle)", "depth (data-ik-depth)"],
+  "js": true,
+  "motion": "none",
+  "a11y": "Real text with native labelled range sliders and visible focus; only a short shadow transition, removed under reduced motion.",
+  "seen_on": []
+}

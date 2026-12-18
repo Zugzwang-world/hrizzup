@@ -1,0 +1,58 @@
+{
+  "id": "social/webring-nav-bar",
+  "name": "Webring nav bar",
+  "category": "social",
+  "pattern": "webring-nav-bar",
+  "summary": "A webring bar with the ring's name, your position in it, and previous, random and next buttons.",
+  "tags": ["webring", "navigation", "ring", "random", "neighbours"],
+  "aesthetics": ["vaporwave", "web1", "y2k"],
+  "provenance": "common-pattern",
+  "sources": [],
+  "tokens": {
+    "--ik-font": "main font stack",
+    "--ik-mono": "monospace font for status",
+    "--ik-bg": "bar background",
+    "--ik-text": "text colour",
+    "--ik-pink": "ring name and random button",
+    "--ik-cyan": "border and prev/next buttons",
+    "--ik-yellow": "current site highlight",
+    "--ik-btn-text": "button label colour",
+    "--ik-hop-time": "length of the hop animation"
+  },
+  "slots": ["ring name", "site list (data-ik-sites, separated by |)", "starting position (data-ik-start)"],
+  "js": true,
+  "motion": "css",
+  "a11y": "Real links with visible focus; the status line is a polite live region that names the new site; the hop animation is off with reduced motion.",
+  "seen_on": [
+    {
+      "site": "avenue.neocities.org",
+      "url": "https://avenue.neocities.org/",
+      "note": "Previous/random/next link sets for several rings and arrow-style prev/next for another."
+    },
+    {
+      "site": "caitsith.neocities.org",
+      "url": "https://caitsith.neocities.org/",
+      "note": "Ghostring bar with previous, home and next links plus a second prev, rand, next text row."
+    },
+    {
+      "site": "foggybear42.site",
+      "url": "https://foggybear42.site/",
+      "note": "Sanrio webring block with previous and next arrow images around a central character image and a what's-this link."
+    },
+    {
+      "site": "frammyjammy.com",
+      "url": "https://frammyjammy.com/",
+      "note": "Footer link to a web-ring membership and a random-site link."
+    },
+    {
+      "site": "kelprot.neocities.org",
+      "url": "https://kelprot.neocities.org/home.html",
+      "note": "Prev, random, next ring row."
+    },
+    {
+      "site": "neonaut.neocities.org",
+      "url": "https://neonaut.neocities.org/",
+      "note": "Four small image buttons: previous, main, random, next."
+    }
+  ]
+}

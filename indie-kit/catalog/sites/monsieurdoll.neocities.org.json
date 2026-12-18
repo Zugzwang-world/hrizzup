@@ -1,0 +1,82 @@
+{
+  "site": "monsieurdoll.neocities.org",
+  "url": "https://monsieurdoll.neocities.org",
+  "title": "monsieurdoll",
+  "fetched": [
+    "https://monsieurdoll.neocities.org/"
+  ],
+  "summary": "A long single-column fan and hobby homepage with a music bar, link wall and many embedded videos. Melancholic tone.",
+  "aesthetics": [
+    "fan",
+    "maximalist",
+    "melancholic"
+  ],
+  "palette": [],
+  "fonts": [],
+  "layout": "Single column: player bar, banners, title, list nav, changelog, welcome, button wall, video section.",
+  "elements": [
+    {
+      "pattern": "player-mini-bar",
+      "category": "audio",
+      "where": "https://monsieurdoll.neocities.org/",
+      "desc": "Three image controls (back, play, next) beside a time display at the top.",
+      "standout": false
+    },
+    {
+      "pattern": "icon-button-nav",
+      "category": "navigation",
+      "where": "https://monsieurdoll.neocities.org/",
+      "desc": "Vertical list nav with small animated GIF icons: about, blog, shrines, my stuff, sources, archive, guestbook.",
+      "standout": false
+    },
+    {
+      "pattern": "link-back-button-code",
+      "category": "social",
+      "where": "https://monsieurdoll.neocities.org/",
+      "desc": "'Link me' area with 88x31 and 32x32 buttons and copyable code.",
+      "standout": false
+    },
+    {
+      "pattern": "button-wall-88x31",
+      "category": "social",
+      "where": "https://monsieurdoll.neocities.org/",
+      "desc": "Wall of about 30 small buttons to neighbour sites.",
+      "standout": true
+    },
+    {
+      "pattern": "cliques-fanlistings",
+      "category": "social",
+      "where": "https://monsieurdoll.neocities.org/",
+      "desc": "About twelve 50x50 fanlist and webring buttons.",
+      "standout": false
+    },
+    {
+      "pattern": "changelog-update-log",
+      "category": "content",
+      "where": "https://monsieurdoll.neocities.org/",
+      "desc": "Dated update list.",
+      "standout": false
+    },
+    {
+      "pattern": "chatbox-shoutbox",
+      "category": "social",
+      "where": "https://monsieurdoll.neocities.org/",
+      "desc": "External chat box embedded in a chat section.",
+      "standout": false
+    },
+    {
+      "pattern": "tv-crt-video-frame",
+      "category": "media",
+      "where": "https://monsieurdoll.neocities.org/",
+      "desc": "A PSP-themed section with around eight YouTube embeds plus one hosted MP4 and navigation arrows instructions.",
+      "standout": false
+    }
+  ],
+  "third_party": [
+    "YouTube",
+    "Nicovideo",
+    "cbox.ws",
+    "atabook"
+  ],
+  "notable": "A handheld-console themed video section."
+}

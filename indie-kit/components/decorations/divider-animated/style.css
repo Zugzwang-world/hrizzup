@@ -1,0 +1,156 @@
+/* Demo backdrop: black with a tiled star field, the page every 90s hot-links list lived on. */
+.ik-demo { margin: 0; }
+.ik-demo__stage {
+  min-height: 100vh;
+  display: grid;
+  place-items: center;
+  padding: 20px;
+  box-sizing: border-box;
+  background-color: #000010;
+  background-image:
+    radial-gradient(#ffffff 1px, transparent 1.5px),
+    radial-gradient(#6aa0ff 1px, transparent 1.5px),
+    radial-gradient(#ff7aff 1px, transparent 1.5px);
+  background-size: 53px 53px, 79px 79px, 97px 97px;
+  background-position: 0 0, 17px 31px, 40px 11px;
+}
+
+/* Component */
+.ik-divider-animated {
+  --ik-c1: #ff2a2a;
+  --ik-c2: #ffd400;
+  --ik-c3: #2bd94a;
+  --ik-c4: #2a6bff;
+  --ik-c5: #b02aff;
+  --ik-light: #ffffff;
+  --ik-bar: #101018;
+  --ik-h: 8px;
+  --ik-speed: 2.4s;
+  --ik-width: min(100%, 500px);
+  --ik-gap: 14px;
+  position: relative;
+  display: block;
+  box-sizing: border-box;
+  width: var(--ik-width);
+  height: var(--ik-h);
+  margin: var(--ik-gap) auto;
+  padding: 0;
+  border: 0;
+  background-image: linear-gradient(90deg, var(--ik-c1), var(--ik-c2), var(--ik-c3), var(--ik-c4), var(--ik-c5), var(--ik-c1));
+  background-size: 200px 100%;
+  background-repeat: repeat-x;
+  box-shadow: 0 1px 0 #ffffff55 inset, 0 -2px 0 #00000066 inset, 0 0 0 1px #000, 0 0 10px #ff2aff66;
+  animation: ik-divider-animated-slide var(--ik-speed) linear infinite;
+}
+.ik-divider-animated--barber {
+  --ik-h: 12px;
+  background-image: linear-gradient(45deg, var(--ik-c1) 0 25%, var(--ik-light) 25% 50%, var(--ik-c4) 50% 75%, var(--ik-light) 75% 100%);
+  background-size: 80px 80px;
+  box-shadow: 0 2px 0 #ffffff80 inset, 0 -3px 0 #00000070 inset, 0 0 0 2px #000, 0 0 0 3px #ffffff;
+  animation-name: ik-divider-animated-barber;
+  animation-duration: calc(var(--ik-speed) / 2);
+}
+.ik-divider-animated--scanner {
+  --ik-h: 10px;
+  overflow: hidden;
+  background: var(--ik-bar);
+  box-shadow: 0 0 0 2px var(--ik-c1), 0 0 10px #ff2a2a88;
+  animation: none;
+}
+.ik-divider-animated--scanner::before {
+  content: "";
+  position: absolute;
+  top: 0;
+  left: 0;
+  width: 28%;
+  height: 100%;
+  background: linear-gradient(90deg, transparent, var(--ik-c1) 70%, #ffb0b0);
+  filter: drop-shadow(0 0 3px var(--ik-c1));
+  animation: ik-divider-animated-scan var(--ik-speed) ease-in-out infinite alternate;
+}
+.ik-divider-animated--bulbs {
+  --ik-h: 14px;
+  overflow: hidden;
+  background: var(--ik-bar);
+  box-shadow: 0 0 0 2px var(--ik-c2) inset, 0 0 0 1px #000;
+  animation: none;
+}
+.ik-divider-animated--bulbs::before,
+.ik-divider-animated--bulbs::after {
+  content: "";
+  position: absolute;
+  inset: 0;
+  background-image: radial-gradient(circle, var(--ik-c2) 0 3px, rgba(255, 212, 0, 0.0) 4.5px);
+  background-size: 24px 100%;
+  background-repeat: repeat-x;
+  animation: ik-divider-animated-bulb calc(var(--ik-speed) / 2) steps(1) infinite;
+}
+.ik-divider-animated--bulbs::after {
+  background-image: radial-gradient(circle, var(--ik-c1) 0 3px, rgba(255, 42, 42, 0.0) 4.5px);
+  background-position: 12px 0;
+  animation-delay: calc(var(--ik-speed) / -4);
+  animation-direction: reverse;
+}
+.ik-divider-animated--wave {
+  --ik-h: 18px;
+  background-image: linear-gradient(90deg, var(--ik-c1), var(--ik-c2), var(--ik-c3), var(--ik-c4), var(--ik-c5), var(--ik-c1));
+  background-size: 100% 100%;
+  box-shadow: none;
+  -webkit-mask-image: url("data:image/svg+xml,<svg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 8'><path d='M0 4Q6 -1 12 4T24 4' fill='none' stroke='black' stroke-width='1.8'/></svg>");
+  mask-image: url("data:image/svg+xml,<svg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 8'><path d='M0 4Q6 -1 12 4T24 4' fill='none' stroke='black' stroke-width='1.8'/></svg>");
+  -webkit-mask-repeat: repeat-x;
+  mask-repeat: repeat-x;
+  -webkit-mask-size: 54px 18px;
+  mask-size: 54px 18px;
+  animation: ik-divider-animated-wave var(--ik-speed) linear infinite;
+}
+
+@keyframes ik-divider-animated-slide {
+  from { background-position-x: 0; }
+  to { background-position-x: 200px; }
+}
+@keyframes ik-divider-animated-barber {
+  from { background-position-x: 0; }
+  to { background-position-x: 80px; }
+}
+@keyframes ik-divider-animated-scan {
+  from { left: 0; }
+  to { left: 72%; }
+}
+@keyframes ik-divider-animated-bulb {
+  0% { opacity: 1; }
+  50% { opacity: 0.18; }
+}
+@keyframes ik-divider-animated-wave {
+  from { -webkit-mask-position-x: 0; mask-position-x: 0; }
+  to { -webkit-mask-position-x: 54px; mask-position-x: 54px; }
+}
+@media (prefers-reduced-motion: reduce) {
+  .ik-divider-animated,
+  .ik-divider-animated::before,
+  .ik-divider-animated::after { animation: none; }
+  .ik-divider-animated--scanner::before { left: 36%; }
+}
+
+/* Demo page */
+.ik-divider-animated__page {
+  width: min(100%, 580px);
+  box-sizing: border-box;
+  padding: 18px clamp(12px, 4vw, 26px) 10px;
+  background: #00000099;
+  border: 3px ridge #00e5ff;
+  font-family: "Comic Sans MS", "Comic Neue", "Chalkboard SE", cursive;
+  color: #eaffea;
+}
+.ik-divider-animated__title {
+  margin: 0 0 6px;
+  font-family: Impact, "Arial Narrow Bold", sans-serif;
+  font-size: clamp(26px, 8vw, 40px);
+  font-weight: normal;
+  letter-spacing: 0.08em;
+  text-align: center;
+  color: #ffe94d;
+  text-shadow: 3px 3px 0 #ff2a8a;
+}
+.ik-divider-animated__text { margin: 0; font-size: 14px; line-height: 1.5; }
+.ik-divider-animated__note { margin: 0 0 6px; font-size: 12px; text-align: center; color: #a8e8ff; }

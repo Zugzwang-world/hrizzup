@@ -1,0 +1,57 @@
+/* Demo backdrop: gingham kitchen wallpaper. */
+.ik-demo { margin: 0; }
+.ik-demo__stage {
+  min-height: 100vh;
+  display: grid;
+  place-items: center;
+  padding: 24px;
+  box-sizing: border-box;
+  background-color: #f6e9d0;
+  background-image:
+    linear-gradient(90deg, rgba(196, 70, 60, 0.28) 50%, transparent 50%),
+    linear-gradient(rgba(196, 70, 60, 0.28) 50%, transparent 50%);
+  background-size: 36px 36px;
+}
+
+.ik-clock-analog {
+  --ik-rim: #b8862b;
+  --ik-rim-dark: #6e4b10;
+  --ik-face: #fff8e6;
+  --ik-tick: #3a2a1a;
+  --ik-hand: #2b1d12;
+  --ik-second: #c4382c;
+  --ik-brand: #8a6a45;
+  --ik-size: min(78vw, 340px);
+  --ik-font: Georgia, serif;
+  margin: 0;
+  width: var(--ik-size);
+  font-family: var(--ik-font);
+  text-align: center;
+  color: #3a2a1a;
+}
+.ik-clock-analog__svg { display: block; width: 100%; height: auto; filter: drop-shadow(4px 5px 0 rgba(60, 30, 10, 0.35)); }
+.ik-clock-analog__rim { fill: var(--ik-rim); stroke: var(--ik-rim-dark); stroke-width: 2; }
+.ik-clock-analog__rim-inner { fill: none; stroke: #f3d68a; stroke-width: 2; }
+.ik-clock-analog__face { fill: var(--ik-face); stroke: var(--ik-rim-dark); stroke-width: 1.5; }
+.ik-clock-analog__ticks line { stroke: var(--ik-tick); stroke-linecap: round; }
+.ik-clock-analog__ticks text { fill: var(--ik-tick); font: bold 15px Georgia, serif; text-anchor: middle; dominant-baseline: central; }
+.ik-clock-analog__brand { fill: var(--ik-brand); font: italic 7px Georgia, serif; letter-spacing: 1.6px; }
+.ik-clock-analog__brand--small { font-size: 6px; letter-spacing: 0.6px; }
+.ik-clock-analog__hand rect { fill: var(--ik-hand); }
+.ik-clock-analog__hand--second rect { fill: var(--ik-second); }
+.ik-clock-analog__hand--second circle { fill: var(--ik-second); }
+.ik-clock-analog__hand { filter: drop-shadow(1px 2px 0 rgba(0, 0, 0, 0.25)); }
+.ik-clock-analog__pin { fill: var(--ik-second); stroke: var(--ik-hand); stroke-width: 1.5; }
+.ik-clock-analog__caption {
+  margin-top: 14px;
+  padding: 6px 10px;
+  display: inline-block;
+  background: #fff8e6;
+  border: 2px dashed var(--ik-rim-dark);
+  font-size: 15px;
+  font-style: italic;
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .ik-clock-analog__hand { transition: none; }
+}

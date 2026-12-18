@@ -1,0 +1,68 @@
+/* Demo backdrop: brushed-metal rack panel with screw holes. */
+.ik-demo { margin: 0; }
+.ik-demo__stage {
+  min-height: 100vh;
+  display: grid;
+  place-items: center;
+  padding: 24px 12px;
+  box-sizing: border-box;
+  background-color: #8a9099;
+  background-image:
+    repeating-linear-gradient(90deg, rgba(255, 255, 255, 0.07) 0 1px, rgba(0, 0, 0, 0.06) 1px 2px),
+    radial-gradient(circle at 14px 14px, #4a4f57 0 3px, transparent 4px);
+  background-size: 3px 3px, 120px 120px;
+}
+
+.ik-hit-counter-led {
+  --ik-font: "Courier New", Courier, monospace;
+  --ik-plate: #1a1c20;
+  --ik-plate-edge: #4b5058;
+  --ik-label: #c9ced6;
+  --ik-led-on: #ff3b2a;
+  --ik-led-off: #3a1512;
+  --ik-glow: rgba(255, 59, 42, 0.7);
+  --ik-glass: #0a0505;
+  --ik-digit-width: clamp(18px, 6.2vw, 34px);
+  --ik-power-up: 0.12s;
+  font-family: var(--ik-font);
+  color: var(--ik-label);
+  background: var(--ik-plate);
+  max-width: 100%;
+  box-sizing: border-box;
+  padding: 10px 12px 8px;
+  border: 3px solid;
+  border-color: #7b8089 #23262b #23262b #7b8089;
+  box-shadow: 5px 5px 0 rgba(0, 0, 0, 0.45);
+  text-align: center;
+}
+.ik-hit-counter-led__label { margin: 0; font-size: 11px; letter-spacing: 0.14em; }
+.ik-hit-counter-led__number { margin: 8px 0; }
+.ik-hit-counter-led__sr { position: absolute; width: 1px; height: 1px; overflow: hidden; clip-path: inset(50%); white-space: nowrap; }
+.ik-hit-counter-led__display {
+  display: inline-flex;
+  gap: calc(var(--ik-digit-width) * 0.18);
+  padding: 8px 10px;
+  background: var(--ik-glass);
+  border: 3px solid;
+  border-color: #000 var(--ik-plate-edge) var(--ik-plate-edge) #000;
+}
+.ik-hit-counter-led__digit { width: var(--ik-digit-width); height: calc(var(--ik-digit-width) * 1.7); display: block; overflow: visible; }
+.ik-hit-counter-led__seg { fill: var(--ik-led-off); transition: fill var(--ik-power-up); }
+.ik-hit-counter-led__seg--on { fill: var(--ik-led-on); filter: drop-shadow(0 0 2px var(--ik-glow)); }
+.ik-hit-counter-led__foot { margin: 0; display: flex; justify-content: space-between; align-items: center; gap: 8px; flex-wrap: wrap; font-size: 11px; }
+.ik-hit-counter-led__model { letter-spacing: 0.1em; }
+.ik-hit-counter-led__poke {
+  font: inherit;
+  font-size: 11px;
+  color: #1a1c20;
+  background: #c9ced6;
+  border: 2px solid;
+  border-color: #fff #6b7079 #6b7079 #fff;
+  padding: 1px 8px;
+  cursor: pointer;
+}
+.ik-hit-counter-led__poke:active { border-color: #6b7079 #fff #fff #6b7079; }
+.ik-hit-counter-led__poke:focus-visible { outline: 2px solid #ffd75e; outline-offset: 2px; }
+@media (prefers-reduced-motion: reduce) {
+  .ik-hit-counter-led__seg { transition: none; }
+}

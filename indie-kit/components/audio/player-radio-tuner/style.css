@@ -1,0 +1,119 @@
+/* Demo backdrop: a 1950s kitchen, turquoise and cream checks. */
+.ik-demo { margin: 0; }
+.ik-demo__stage {
+  min-height: 100vh;
+  display: grid;
+  place-items: center;
+  padding: 20px 12px;
+  box-sizing: border-box;
+  background-color: #8fd6cf;
+  background-image:
+    linear-gradient(45deg, #f6efd8 25%, transparent 25% 75%, #f6efd8 75%),
+    linear-gradient(45deg, #f6efd8 25%, transparent 25% 75%, #f6efd8 75%);
+  background-size: 56px 56px;
+  background-position: 0 0, 28px 28px;
+}
+
+/* Component */
+.ik-player-radio-tuner {
+  --ik-font: Georgia, serif;
+  --ik-bakelite: #5a2d16;
+  --ik-bakelite-light: #8a5236;
+  --ik-cream: #f1e2b8;
+  --ik-ink: #3a2410;
+  --ik-brass: #c9a04a;
+  --ik-needle: #d1301f;
+  --ik-eye: #86ff6a;
+  --ik-cloth: #c9b27a;
+  box-sizing: border-box;
+  width: min(520px, 100%);
+  padding: 12px 14px 10px;
+  font-family: var(--ik-font);
+  color: var(--ik-cream);
+  background: linear-gradient(100deg, var(--ik-bakelite-light), var(--ik-bakelite) 22%, var(--ik-bakelite) 78%, #3b1b0b);
+  border: 3px solid #2a1206;
+  border-radius: 90px 90px 14px 14px / 56px 56px 14px 14px;
+  box-shadow: inset 0 3px 0 rgba(255, 200, 150, 0.25), 8px 8px 0 rgba(30, 60, 60, 0.5);
+}
+.ik-player-radio-tuner__crown { display: flex; justify-content: center; align-items: center; gap: 12px; padding-top: 8px; }
+.ik-player-radio-tuner__eye {
+  width: 22px;
+  height: 22px;
+  background: radial-gradient(circle, var(--ik-eye) 0 25%, #1b5a14 70%, #0b2a08);
+  border-radius: 50%;
+  border: 3px solid var(--ik-brass);
+  opacity: calc(0.25 + var(--ik-lock, 0) * 0.75);
+  box-shadow: 0 0 calc(var(--ik-lock, 0) * 14px) var(--ik-eye);
+}
+.ik-player-radio-tuner__badge { padding: 1px 12px; font-size: 11px; font-style: italic; letter-spacing: 0.12em; text-transform: uppercase; color: #3a2410; background: linear-gradient(var(--ik-brass), #8a6a24); border-radius: 3px; }
+.ik-player-radio-tuner__dial {
+  position: relative;
+  height: 74px;
+  margin-top: 10px;
+  color: var(--ik-ink);
+  background: linear-gradient(var(--ik-cream), #d8c48e);
+  border: 4px solid var(--ik-brass);
+  border-radius: 8px;
+  box-shadow: inset 0 0 0 2px #7a5b1a, inset 0 0 14px rgba(120, 70, 10, 0.5);
+}
+.ik-player-radio-tuner--on .ik-player-radio-tuner__dial { background: linear-gradient(#fff3c4, #f0d98a 70%, #e0b858); }
+.ik-player-radio-tuner__scale { position: absolute; left: 12px; right: 12px; top: 4px; display: flex; justify-content: space-between; font-size: 11px; font-weight: bold; }
+.ik-player-radio-tuner__marks {
+  position: absolute;
+  left: 12px;
+  right: 12px;
+  top: 20px;
+  height: 26px;
+  background:
+    repeating-linear-gradient(90deg, var(--ik-ink) 0 1px, transparent 1px 10%) 0 0 / 100% 100% no-repeat,
+    repeating-linear-gradient(90deg, var(--ik-ink) 0 1px, transparent 1px 2%) 0 100% / 100% 40% no-repeat;
+}
+.ik-player-radio-tuner__stn { position: absolute; top: 48px; font-size: 9px; font-weight: bold; transform: translateX(-50%); white-space: nowrap; }
+.ik-player-radio-tuner__stn::before { content: ""; position: absolute; left: 50%; top: -8px; width: 5px; height: 5px; margin-left: -2.5px; background: var(--ik-needle); border-radius: 50%; }
+.ik-player-radio-tuner__tune { position: absolute; inset: 0; width: 100%; height: 100%; margin: 0; padding: 0 8px; box-sizing: border-box; background: transparent; -webkit-appearance: none; appearance: none; cursor: ew-resize; }
+.ik-player-radio-tuner__tune::-webkit-slider-runnable-track { height: 66px; background: transparent; }
+.ik-player-radio-tuner__tune::-moz-range-track { height: 66px; background: transparent; }
+.ik-player-radio-tuner__tune::-webkit-slider-thumb { -webkit-appearance: none; width: 6px; height: 66px; background: var(--ik-needle); border: 0; border-radius: 0; box-shadow: 0 0 5px rgba(209, 48, 31, 0.8), 0 0 0 1px rgba(80, 0, 0, 0.5); }
+.ik-player-radio-tuner__tune::-moz-range-thumb { width: 4px; height: 66px; background: var(--ik-needle); border: 0; border-radius: 0; box-shadow: 0 0 5px rgba(209, 48, 31, 0.8); }
+.ik-player-radio-tuner__tune:focus-visible { outline: 3px solid #fff3b0; outline-offset: 2px; }
+.ik-player-radio-tuner__readout { display: flex; justify-content: space-between; gap: 10px; margin: 8px 2px 4px; font-size: 14px; }
+.ik-player-radio-tuner__freq { font: bold 18px "Courier New", Courier, monospace; color: #ffd98a; }
+.ik-player-radio-tuner__lower { display: flex; flex-wrap: wrap; gap: 12px; margin-top: 6px; }
+.ik-player-radio-tuner__grille {
+  flex: 1 1 200px;
+  min-height: 110px;
+  background:
+    repeating-linear-gradient(45deg, rgba(60, 35, 10, 0.55) 0 2px, transparent 2px 6px),
+    repeating-linear-gradient(-45deg, rgba(60, 35, 10, 0.55) 0 2px, transparent 2px 6px),
+    var(--ik-cloth);
+  border: 4px solid var(--ik-brass);
+  border-radius: 6px;
+  box-shadow: inset 0 0 12px rgba(40, 20, 0, 0.7);
+}
+.ik-player-radio-tuner__knobs { flex: 1 1 150px; display: flex; flex-direction: column; gap: 8px; align-items: stretch; }
+.ik-player-radio-tuner__power {
+  align-self: flex-start;
+  width: 62px;
+  height: 62px;
+  font: bold 9px var(--ik-font);
+  letter-spacing: 0.08em;
+  color: #3a2410;
+  background: repeating-conic-gradient(from 0deg, #e6c878 0 15deg, #b58e3a 15deg 30deg);
+  border: 4px solid #2a1206;
+  border-radius: 50%;
+  box-shadow: 0 4px 0 #2a1206, inset 0 0 0 3px rgba(255, 255, 255, 0.25);
+  cursor: pointer;
+}
+.ik-player-radio-tuner__power span { display: block; padding: 3px 0; background: var(--ik-cream); border-radius: 3px; }
+.ik-player-radio-tuner__power[aria-pressed="true"] { transform: translateY(3px) rotate(60deg); box-shadow: 0 1px 0 #2a1206, inset 0 0 0 3px rgba(255, 255, 255, 0.25); }
+.ik-player-radio-tuner__power[aria-pressed="true"] span { transform: rotate(-60deg); }
+.ik-player-radio-tuner__power:focus-visible, .ik-player-radio-tuner__volume:focus-visible, .ik-player-radio-tuner__pre:focus-visible { outline: 3px solid #fff3b0; outline-offset: 2px; }
+.ik-player-radio-tuner__vol { display: flex; flex-direction: column; font-size: 10px; letter-spacing: 0.14em; }
+.ik-player-radio-tuner__volume { width: 100%; accent-color: var(--ik-brass); }
+.ik-player-radio-tuner__presets { display: flex; flex-wrap: wrap; gap: 4px; }
+.ik-player-radio-tuner__pre { width: 30px; height: 26px; padding: 0; font: bold 12px var(--ik-font); color: var(--ik-ink); background: linear-gradient(#f6ecd0, #c8b27a); border: 2px solid #2a1206; border-radius: 3px; box-shadow: 0 2px 0 #2a1206; cursor: pointer; }
+.ik-player-radio-tuner__pre:active { transform: translateY(2px); box-shadow: none; }
+.ik-player-radio-tuner__now { min-height: 1.3em; margin: 8px 0 0; font-size: 11px; font-style: italic; text-align: center; color: #e8cfa0; }
+@media (prefers-reduced-motion: reduce) {
+  .ik-player-radio-tuner__power { transition: none; }
+}

@@ -1,0 +1,87 @@
+/* Demo backdrop: pink gingham, the tablecloth under every recipe card. */
+.ik-demo { margin: 0; }
+.ik-demo__stage {
+  min-height: 100vh;
+  display: grid;
+  place-items: center;
+  padding: 20px;
+  box-sizing: border-box;
+  background-color: #fbeef0;
+  background-image:
+    linear-gradient(90deg, rgba(236, 140, 160, 0.4) 50%, transparent 50%),
+    linear-gradient(rgba(236, 140, 160, 0.4) 50%, transparent 50%);
+  background-size: 36px 36px;
+}
+
+/* Component: scallops are a mask of one centre block plus a row of half-circles on each side. */
+.ik-border-scalloped-lace {
+  --ik-r: 12px;
+  --ik-paper: #fffaf0;
+  --ik-hole: #e8cfd2;
+  --ik-stitch: #d9a2ad;
+  --ik-fg: #4a2d34;
+  --ik-title: #a2475c;
+  --ik-pad: 22px;
+  --ik-font: Georgia, serif;
+  --ik-d: calc(var(--ik-r) * 2);
+  position: relative;
+  box-sizing: border-box;
+  width: 100%;
+  margin: 0 0 22px;
+  padding: calc(var(--ik-r) + var(--ik-pad));
+  color: var(--ik-fg);
+  font-family: var(--ik-font);
+  background:
+    radial-gradient(circle, var(--ik-hole) 0 2px, transparent 2.6px) top / var(--ik-d) calc(var(--ik-r) * 1.4) round no-repeat,
+    radial-gradient(circle, var(--ik-hole) 0 2px, transparent 2.6px) bottom / var(--ik-d) calc(var(--ik-r) * 1.4) round no-repeat,
+    radial-gradient(circle, var(--ik-hole) 0 2px, transparent 2.6px) left / calc(var(--ik-r) * 1.4) var(--ik-d) no-repeat round,
+    radial-gradient(circle, var(--ik-hole) 0 2px, transparent 2.6px) right / calc(var(--ik-r) * 1.4) var(--ik-d) no-repeat round,
+    var(--ik-paper);
+  -webkit-mask:
+    linear-gradient(#000, #000) center / calc(100% - var(--ik-r) * 2) calc(100% - var(--ik-r) * 2) no-repeat,
+    radial-gradient(circle at 50% 100%, #000 calc(var(--ik-r) - 0.5px), transparent var(--ik-r)) top / var(--ik-d) var(--ik-r) round no-repeat,
+    radial-gradient(circle at 50% 0, #000 calc(var(--ik-r) - 0.5px), transparent var(--ik-r)) bottom / var(--ik-d) var(--ik-r) round no-repeat,
+    radial-gradient(circle at 100% 50%, #000 calc(var(--ik-r) - 0.5px), transparent var(--ik-r)) left / var(--ik-r) var(--ik-d) no-repeat round,
+    radial-gradient(circle at 0 50%, #000 calc(var(--ik-r) - 0.5px), transparent var(--ik-r)) right / var(--ik-r) var(--ik-d) no-repeat round;
+  mask:
+    linear-gradient(#000, #000) center / calc(100% - var(--ik-r) * 2) calc(100% - var(--ik-r) * 2) no-repeat,
+    radial-gradient(circle at 50% 100%, #000 calc(var(--ik-r) - 0.5px), transparent var(--ik-r)) top / var(--ik-d) var(--ik-r) round no-repeat,
+    radial-gradient(circle at 50% 0, #000 calc(var(--ik-r) - 0.5px), transparent var(--ik-r)) bottom / var(--ik-d) var(--ik-r) round no-repeat,
+    radial-gradient(circle at 100% 50%, #000 calc(var(--ik-r) - 0.5px), transparent var(--ik-r)) left / var(--ik-r) var(--ik-d) no-repeat round,
+    radial-gradient(circle at 0 50%, #000 calc(var(--ik-r) - 0.5px), transparent var(--ik-r)) right / var(--ik-r) var(--ik-d) no-repeat round;
+}
+/* A dotted running stitch inside the scallops. */
+.ik-border-scalloped-lace::before {
+  content: "";
+  position: absolute;
+  inset: calc(var(--ik-r) + 7px);
+  border: 1.5px dotted var(--ik-stitch);
+  pointer-events: none;
+}
+.ik-border-scalloped-lace__title { margin: 0 0 6px; font-size: 19px; font-weight: normal; font-style: italic; color: var(--ik-title); }
+.ik-border-scalloped-lace__text { margin: 0; font-size: 15px; line-height: 1.55; }
+.ik-border-scalloped-lace__sign { margin: 8px 0 0; font-size: 14px; text-align: right; font-style: italic; color: var(--ik-title); }
+
+.ik-border-scalloped-lace--blue {
+  --ik-r: 9px;
+  --ik-paper: #eef4ff;
+  --ik-hole: #aebfe0;
+  --ik-stitch: #7c93c9;
+  --ik-fg: #1f2f55;
+  --ik-title: #2c4a9a;
+}
+.ik-border-scalloped-lace--mint {
+  --ik-r: 16px;
+  --ik-paper: #e9f7ee;
+  --ik-hole: #a9d3b7;
+  --ik-stitch: #6aa882;
+  --ik-fg: #1c3b2a;
+  --ik-title: #2d7a4e;
+}
+
+.ik-border-scalloped-lace__shelf {
+  width: min(100%, 460px);
+  padding: 4px;
+  box-sizing: border-box;
+  filter: drop-shadow(0 2px 2px rgba(120, 50, 70, 0.35));
+}

@@ -1,0 +1,28 @@
+{
+  "id": "audio/player-vinyl-turntable",
+  "name": "Vinyl turntable player",
+  "category": "audio",
+  "pattern": "player-vinyl-turntable",
+  "summary": "A walnut turntable with a spinning record, a tonearm that tracks the song, 33/45 switch and volume.",
+  "tags": ["vinyl", "turntable", "record", "player", "tonearm", "music"],
+  "aesthetics": ["handmade", "maximalist", "web1"],
+  "provenance": "common-pattern",
+  "sources": [],
+  "tokens": {
+    "--ik-font": "all text",
+    "--ik-wood": "cabinet colour",
+    "--ik-wood-light": "cabinet trim",
+    "--ik-chrome": "platter and arm metal",
+    "--ik-chrome-dark": "metal shadow",
+    "--ik-vinyl": "record colour",
+    "--ik-label-a": "record label main colour",
+    "--ik-label-b": "record label rim colour",
+    "--ik-accent": "cartridge and pressed buttons",
+    "--ik-spin": "seconds per record turn"
+  },
+  "slots": ["label lines", "nameplate", "track list (data-ik-tracks)", "track names"],
+  "js": true,
+  "motion": "css",
+  "a11y": "Real buttons with aria-pressed, polite live region for the track name, visible focus; spinning and arm swing stop under reduced motion.",
+  "seen_on": []
+}

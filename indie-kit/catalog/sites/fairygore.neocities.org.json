@@ -1,0 +1,63 @@
+{
+  "site": "fairygore.neocities.org",
+  "url": "https://fairygore.neocities.org",
+  "title": "fairygore",
+  "fetched": [
+    "https://fairygore.neocities.org/"
+  ],
+  "summary": "A scrapbook-style personal page with a dense blinkie wall and a collage of decorative items. Whimsical and fairy-themed.",
+  "aesthetics": [
+    "scrapbook",
+    "whimsical",
+    "kawaii"
+  ],
+  "palette": [],
+  "fonts": [],
+  "layout": "Single page: header with star and bow, welcome, bio, now-playing, pockets collage, blinkie wall, footer.",
+  "elements": [
+    {
+      "pattern": "blinkies-150x20-set",
+      "category": "decorations",
+      "where": "https://fairygore.neocities.org/",
+      "desc": "Dense grid of small animated banners, many flashing or holographic, each linking to an interest.",
+      "standout": true
+    },
+    {
+      "pattern": "now-playing-card",
+      "category": "audio",
+      "where": "https://fairygore.neocities.org/",
+      "desc": "A box showing a favourite track, artist and year.",
+      "standout": false
+    },
+    {
+      "pattern": "washi-tape-strips",
+      "category": "decorations",
+      "where": "https://fairygore.neocities.org/",
+      "desc": "'Pockets' section collages washi tape, a drawing, stamps and stickers.",
+      "standout": false
+    },
+    {
+      "pattern": "stamps-99x56-set",
+      "category": "decorations",
+      "where": "https://fairygore.neocities.org/",
+      "desc": "Stamp and sticker image grid.",
+      "standout": false
+    },
+    {
+      "pattern": "decorated-unicode-headings",
+      "category": "text-effects",
+      "where": "https://fairygore.neocities.org/",
+      "desc": "Title framed with a star and bow and a quoted tagline.",
+      "standout": false
+    },
+    {
+      "pattern": "site-badges-made-with",
+      "category": "social",
+      "where": "https://fairygore.neocities.org/",
+      "desc": "Footer with a playful anti-theft fairies note and site age range.",
+      "standout": false
+    }
+  ],
+  "third_party": [],
+  "notable": "A pockets collage of tape, stamps and drawings."
+}

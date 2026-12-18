@@ -1,0 +1,27 @@
+{
+  "id": "decorations/border-pixel-box",
+  "name": "Pixel box borders",
+  "category": "decorations",
+  "pattern": "border-pixel-box",
+  "summary": "Stepped notched-corner boxes like old RPG dialogue windows, with name tag and bobbing arrow, in three themes.",
+  "tags": ["border", "pixel", "box", "dialogue", "rpg", "frame"],
+  "aesthetics": ["pixel", "arcade", "terminal"],
+  "provenance": "common-pattern",
+  "sources": [],
+  "tokens": {
+    "--ik-px": "size of one pixel step",
+    "--ik-border": "inner border colour",
+    "--ik-border-out": "outer border colour",
+    "--ik-bg": "box fill",
+    "--ik-fg": "text colour",
+    "--ik-accent": "next-arrow colour",
+    "--ik-pad": "inner padding",
+    "--ik-font": "font stack",
+    "--ik-drop": "hard drop-shadow colour"
+  },
+  "slots": ["name tag", "body text", "next arrow"],
+  "js": false,
+  "motion": "css",
+  "a11y": "Plain text in a section; the arrow is aria-hidden and stops under reduced motion; high contrast.",
+  "seen_on": []
+}

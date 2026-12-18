@@ -1,0 +1,35 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Weather mood box - indie-kit</title>
+<link rel="stylesheet" href="style.css">
+</head>
+<body class="ik-demo">
+<main class="ik-demo__stage">
+<!-- ik:start -->
+<aside class="ik-weather-mood-box" data-ik-place="Puddleton-on-Sea" data-ik-hemisphere="north" aria-label="Pretend weather">
+  <header class="ik-weather-mood-box__bar">
+    <span class="ik-weather-mood-box__place">Puddleton-on-Sea</span>
+    <span class="ik-weather-mood-box__fake">100% invented</span>
+  </header>
+  <div class="ik-weather-mood-box__body">
+    <svg class="ik-weather-mood-box__icon" viewBox="0 0 64 64" xmlns="http://www.w3.org/2000/svg" aria-hidden="true"></svg>
+    <div class="ik-weather-mood-box__reading">
+      <p class="ik-weather-mood-box__temp">--</p>
+      <p class="ik-weather-mood-box__sky">checking the sky</p>
+    </div>
+  </div>
+  <p class="ik-weather-mood-box__mood" aria-live="polite"></p>
+  <div class="ik-weather-mood-box__buttons">
+    <button type="button" class="ik-weather-mood-box__btn" data-act="unit">&deg;C / &deg;F</button>
+    <button type="button" class="ik-weather-mood-box__btn" data-act="again">ask again</button>
+  </div>
+  <p class="ik-weather-mood-box__fine">No satellites were consulted. Bring a coat anyway.</p>
+</aside>
+<!-- ik:end -->
+</main>
+<script src="script.js"></script>
+</body>
+</html>

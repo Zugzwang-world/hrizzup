@@ -1,0 +1,27 @@
+{
+  "id": "windows/window-mac-classic",
+  "name": "Window (1-bit striped)",
+  "category": "windows",
+  "pattern": "window-mac-classic",
+  "summary": "Monochrome window with a striped title bar, close and zoom boxes, and a double-click roll-up, on a dithered desktop.",
+  "tags": ["window", "monochrome", "striped", "title bar", "desktop", "document", "retro"],
+  "aesthetics": ["os-retro", "minimal", "pixel"],
+  "provenance": "common-pattern",
+  "sources": [],
+  "tokens": {
+    "--ik-font": "UI font",
+    "--ik-ink": "line and text colour",
+    "--ik-paper": "paper colour",
+    "--ik-stripe-gap": "stripe spacing hint",
+    "--ik-shadow": "drop shadow colour",
+    "--ik-select": "icon label highlight",
+    "--ik-select-text": "icon label highlight text",
+    "--ik-width": "window width",
+    "--ik-body-height": "document area height"
+  },
+  "slots": ["title", "info bar texts", "document content", "icon label"],
+  "js": true,
+  "motion": "none",
+  "a11y": "Real labelled buttons; title bar and scroll area are focusable with visible outlines; Enter on the title rolls the window up; no animation.",
+  "seen_on": []
+}

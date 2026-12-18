@@ -1,0 +1,114 @@
+/* Demo backdrop: a dark brick wall, because it is a button wall. */
+.ik-demo { margin: 0; }
+.ik-demo__stage {
+  min-height: 100vh;
+  display: grid;
+  place-items: center;
+  padding: 20px 12px;
+  box-sizing: border-box;
+  background-color: #4a2a22;
+  background-image:
+    linear-gradient(#2e1813 2px, transparent 2px),
+    linear-gradient(90deg, #2e1813 2px, transparent 2px),
+    linear-gradient(90deg, #2e1813 2px, transparent 2px);
+  background-size: 48px 24px, 48px 48px, 48px 48px;
+  background-position: 0 0, 0 0, 24px 24px;
+}
+
+.ik-button-wall-88x31 {
+  --ik-font: "Trebuchet MS", sans-serif;
+  --ik-pixel-font: "Courier New", Courier, monospace;
+  --ik-board: #e8dcc0;
+  --ik-ink: #2b2118;
+  --ik-edge: #2b2118;
+  --ik-gap: 8px;
+  --ik-wiggle: 0.35s;
+  font-family: var(--ik-font);
+  color: var(--ik-ink);
+  background: var(--ik-board);
+  width: min(520px, 100%);
+  box-sizing: border-box;
+  padding: 12px 14px 10px;
+  border: 3px solid var(--ik-edge);
+  box-shadow: 0 0 0 3px var(--ik-board), 0 0 0 5px var(--ik-edge), 7px 7px 0 5px rgba(0, 0, 0, 0.45);
+  text-align: center;
+}
+.ik-button-wall-88x31__title { margin: 0; font-size: clamp(16px, 4.8vw, 21px); letter-spacing: 0.06em; text-transform: uppercase; }
+.ik-button-wall-88x31__intro { margin: 2px 0 10px; font-size: 12px; }
+.ik-button-wall-88x31__grid {
+  list-style: none;
+  margin: 0;
+  padding: 10px 6px;
+  display: grid;
+  grid-template-columns: repeat(auto-fill, 88px);
+  gap: var(--ik-gap);
+  justify-content: center;
+  background: #cdbf9e;
+  border: 2px solid;
+  border-color: #8f8264 #fff7e0 #fff7e0 #8f8264;
+}
+.ik-button-wall-88x31__grid li { margin: 0; }
+.ik-button-wall-88x31__btn {
+  position: relative;
+  display: grid;
+  place-items: center;
+  width: 88px;
+  height: 31px;
+  box-sizing: border-box;
+  overflow: hidden;
+  text-decoration: none;
+  background-color: var(--ik-bg);
+  border: 2px solid;
+  border-color: rgba(255, 255, 255, 0.85) rgba(0, 0, 0, 0.6) rgba(0, 0, 0, 0.6) rgba(255, 255, 255, 0.85);
+  image-rendering: pixelated;
+}
+.ik-button-wall-88x31__btn[data-p="stripes"] { background-image: repeating-linear-gradient(90deg, var(--ik-pat) 0 6px, transparent 6px 12px); }
+.ik-button-wall-88x31__btn[data-p="checker"] { background-image: conic-gradient(var(--ik-pat) 25%, transparent 0 50%, var(--ik-pat) 0 75%, transparent 0); background-size: 10px 10px; }
+.ik-button-wall-88x31__btn[data-p="dots"] { background-image: radial-gradient(var(--ik-pat) 2px, transparent 2.5px); background-size: 8px 8px; }
+.ik-button-wall-88x31__btn[data-p="grad"] { background-image: linear-gradient(100deg, var(--ik-bg), var(--ik-pat)); }
+.ik-button-wall-88x31__btn[data-p="grid"] { background-image: linear-gradient(var(--ik-pat) 1px, transparent 1px), linear-gradient(90deg, var(--ik-pat) 1px, transparent 1px); background-size: 8px 8px; }
+.ik-button-wall-88x31__btn[data-p="rays"] { background-image: repeating-conic-gradient(var(--ik-pat) 0 10deg, transparent 10deg 20deg); }
+.ik-button-wall-88x31__btn[data-p="scan"] { background-image: repeating-linear-gradient(0deg, var(--ik-pat) 0 1px, transparent 1px 3px); }
+.ik-button-wall-88x31__btn[data-p="zig"] { background-image: linear-gradient(135deg, var(--ik-pat) 25%, transparent 25%), linear-gradient(225deg, var(--ik-pat) 25%, transparent 25%); background-size: 12px 12px; }
+.ik-button-wall-88x31__btn[data-p="brick"] { background-image: linear-gradient(var(--ik-pat) 1px, transparent 1px), linear-gradient(90deg, var(--ik-pat) 1px, transparent 1px); background-size: 16px 8px; }
+.ik-button-wall-88x31__btn[data-p="diag"] { background-image: repeating-linear-gradient(45deg, var(--ik-pat) 0 3px, transparent 3px 8px); }
+.ik-button-wall-88x31__btn[data-p="plain"] { background-image: linear-gradient(var(--ik-pat), var(--ik-pat)); background-size: 100% 1px; background-position: 0 50%; background-repeat: no-repeat; }
+.ik-button-wall-88x31__btn[data-p="stars"] { background-image: radial-gradient(var(--ik-pat) 1px, transparent 1.4px), radial-gradient(var(--ik-pat) 0.8px, transparent 1.2px); background-size: 17px 13px, 11px 9px; background-position: 2px 3px, 7px 1px; }
+.ik-button-wall-88x31__txt {
+  padding: 0 4px;
+  font-family: var(--ik-pixel-font);
+  font-size: 10px;
+  font-weight: bold;
+  line-height: 1.05;
+  letter-spacing: 0.08em;
+  color: var(--ik-fg);
+  background: var(--ik-plate);
+  box-shadow: 0 0 0 1px var(--ik-fg);
+}
+.ik-button-wall-88x31__btn:hover,
+.ik-button-wall-88x31__btn:focus-visible { animation: ik-button-wall-88x31-wiggle var(--ik-wiggle) steps(4) 1; }
+.ik-button-wall-88x31__btn:focus-visible,
+.ik-button-wall-88x31__shuffle:focus-visible { outline: 3px solid #1a5fd0; outline-offset: 2px; }
+.ik-button-wall-88x31__bar { display: flex; align-items: center; justify-content: space-between; flex-wrap: wrap; gap: 8px; margin: 10px 0 0; font-family: var(--ik-pixel-font); font-size: 12px; }
+.ik-button-wall-88x31__shuffle {
+  font: inherit;
+  font-weight: bold;
+  color: var(--ik-ink);
+  background: #f4e9c9;
+  border: 2px solid;
+  border-color: #fff7e0 #8f8264 #8f8264 #fff7e0;
+  padding: 1px 12px;
+  cursor: pointer;
+}
+.ik-button-wall-88x31__shuffle:active { border-color: #8f8264 #fff7e0 #fff7e0 #8f8264; }
+@keyframes ik-button-wall-88x31-wiggle {
+  0% { transform: translate(0, 0); }
+  25% { transform: translate(-2px, 1px); }
+  50% { transform: translate(2px, -1px); }
+  75% { transform: translate(-1px, -1px); }
+  100% { transform: translate(0, 0); }
+}
+@media (prefers-reduced-motion: reduce) {
+  .ik-button-wall-88x31__btn:hover,
+  .ik-button-wall-88x31__btn:focus-visible { animation: none; }
+}

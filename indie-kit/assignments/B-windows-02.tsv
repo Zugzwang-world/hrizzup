@@ -1,0 +1,12 @@
+windows|system-tray-clock|tray area with clock and tiny icons
+windows|notepad-app|editable notepad window that remembers text
+windows|file-explorer|folders and files window with list and icon views
+windows|browser-window-retro|old browser chrome with address bar and content slot
+windows|paint-app-window|tiny paint program
+windows|instant-messenger-window|buddy list and chat window (generic)
+windows|email-inbox-window|inbox mock used for updates or guest messages
+windows|properties-tabs-dialog|tabbed properties dialog used as an about-me
+windows|loading-install-dialog|fake install or loading progress dialog
+windows|boot-screen-intro|boot or BIOS text sequence as site intro
+windows|screensaver-idle|idle screensaver: bouncing logo or starfield
+windows|login-user-select|login screen with user tiles

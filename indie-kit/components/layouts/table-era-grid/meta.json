@@ -1,0 +1,49 @@
+{
+  "id": "layouts/table-era-grid",
+  "name": "Table-era grid",
+  "category": "layouts",
+  "pattern": "table-era-grid",
+  "summary": "A bordered-cell page grid imitating 90s table layouts with CSS grid: logo, banner, nav, content, scores, news and footer cells.",
+  "tags": ["layout", "tables", "grid", "bevel", "page-shell", "90s"],
+  "aesthetics": ["web1", "90s", "arcade"],
+  "provenance": "common-pattern",
+  "sources": [],
+  "tokens": {
+    "--ik-font": "serif body font",
+    "--ik-sans": "font for small labels and nav",
+    "--ik-spacing": "gap between cells (cellspacing)",
+    "--ik-table-bg": "grey table background",
+    "--ik-cell-light": "bevel highlight",
+    "--ik-cell-dark": "bevel shadow",
+    "--ik-logo-bg": "logo cell and cell-heading colour",
+    "--ik-hot-bg": "banner cell colour",
+    "--ik-nav-bg": "navigation cell colour",
+    "--ik-main-bg": "main cell colour",
+    "--ik-side-bg": "news cell colour",
+    "--ik-ink": "default text colour"
+  },
+  "slots": [
+    "club name and tagline",
+    "banner blurb",
+    "nav links",
+    "main text",
+    "scores list",
+    "news items",
+    "footer"
+  ],
+  "js": false,
+  "motion": "none",
+  "a11y": "Real nav, aside and footer landmarks; DOM order is logical for the one-column phone layout; visible focus; no motion.",
+  "seen_on": [
+    {
+      "site": "bmh.neocities.org",
+      "url": "https://bmh.neocities.org/",
+      "note": "Centred table page with seasonal header image linking home and a left column of image buttons with spacer GIFs."
+    },
+    {
+      "site": "combatbaby.neocities.org",
+      "url": "https://combatbaby.neocities.org/",
+      "note": "Centred table layout with partner sites in a small table."
+    }
+  ]
+}

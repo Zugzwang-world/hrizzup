@@ -1,0 +1,98 @@
+{
+  "site": "vanillamilkshake.neocities.org",
+  "url": "https://vanillamilkshake.neocities.org",
+  "title": "heaven on earth v3",
+  "fetched": [
+    "https://vanillamilkshake.neocities.org/",
+    "https://vanillamilkshake.neocities.org/v3"
+  ],
+  "summary": "A fan-oriented personal site dense with fanlistings, webrings and cliques, with a seasonal holiday theme. Cosy, pink and sparkly, with lots of animated GIFs.",
+  "aesthetics": [
+    "fansite",
+    "cute",
+    "y2k",
+    "seasonal"
+  ],
+  "palette": [],
+  "fonts": [],
+  "layout": "Left navigation column with small animated icons beside each link, and a stacked centre column of boxes ending in a badge footer.",
+  "elements": [
+    {
+      "pattern": "sidebar-link-boxes",
+      "category": "navigation",
+      "where": "https://vanillamilkshake.neocities.org/",
+      "desc": "Nav links grouped under headings for pages, shrines and off-site links, each paired with a tiny animated image.",
+      "standout": false
+    },
+    {
+      "pattern": "currently-widget",
+      "category": "social",
+      "where": "https://vanillamilkshake.neocities.org/",
+      "desc": "Stats box listing what is currently being watched, read and listened to, with a credited picture.",
+      "standout": false
+    },
+    {
+      "pattern": "status-mood-widget",
+      "category": "social",
+      "where": "https://vanillamilkshake.neocities.org/",
+      "desc": "Mood widget embedded in the fun-facts list.",
+      "standout": false
+    },
+    {
+      "pattern": "cliques-fanlistings",
+      "category": "social",
+      "where": "https://vanillamilkshake.neocities.org/",
+      "desc": "Grid of about 40 small linked fan badges for fanlistings, followed by clique lists.",
+      "standout": true
+    },
+    {
+      "pattern": "webring-nav-bar",
+      "category": "social",
+      "where": "https://vanillamilkshake.neocities.org/",
+      "desc": "Several webring widgets with previous/random/next controls and ring badges, including a no-AI ring.",
+      "standout": false
+    },
+    {
+      "pattern": "chatbox-shoutbox",
+      "category": "social",
+      "where": "https://vanillamilkshake.neocities.org/",
+      "desc": "Embedded chat box.",
+      "standout": false
+    },
+    {
+      "pattern": "poll-vote-widget",
+      "category": "social",
+      "where": "https://vanillamilkshake.neocities.org/",
+      "desc": "Embedded poll with a list of options.",
+      "standout": false
+    },
+    {
+      "pattern": "faq-block",
+      "category": "content",
+      "where": "https://vanillamilkshake.neocities.org/",
+      "desc": "Frequently-asked-questions section near the bottom.",
+      "standout": false
+    },
+    {
+      "pattern": "divider-pixel-set",
+      "category": "decorations",
+      "where": "https://vanillamilkshake.neocities.org/",
+      "desc": "Repeated strips of petals, snowflakes and tiny pixel images used as dividers.",
+      "standout": false
+    },
+    {
+      "pattern": "site-badges-made-with",
+      "category": "social",
+      "where": "https://vanillamilkshake.neocities.org/",
+      "desc": "Footer grid of retro badges and linked images.",
+      "standout": false
+    }
+  ],
+  "third_party": [
+    "Cbox",
+    "pollcode.com",
+    "AngelNet webring",
+    "Retronaut ring"
+  ],
+  "notable": "Seasonal re-skinning of the whole page and a very large fanlisting/clique badge wall as the main social feature."
+}

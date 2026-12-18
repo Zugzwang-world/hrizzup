@@ -1,0 +1,44 @@
+{
+  "id": "social/webring-badge-widget",
+  "name": "Webring badge widget",
+  "category": "social",
+  "pattern": "webring-badge-widget",
+  "summary": "A compact square webring badge: a slowly turning ring of member dots, the current site, and three buttons.",
+  "tags": ["webring", "badge", "widget", "sidebar", "ring", "kawaii"],
+  "aesthetics": ["kawaii", "pixel", "handmade"],
+  "provenance": "common-pattern",
+  "sources": [],
+  "tokens": {
+    "--ik-font": "font stack",
+    "--ik-size": "badge width",
+    "--ik-bg": "badge background",
+    "--ik-text": "text colour",
+    "--ik-border": "outline and pixel edge colour",
+    "--ik-dot": "member dot colour",
+    "--ik-dot-here": "current member dot",
+    "--ik-star": "centre star",
+    "--ik-btn": "button face",
+    "--ik-spin": "time for one orbit turn"
+  },
+  "slots": ["ring name", "site list (data-ik-sites, separated by |)", "starting position (data-ik-start)"],
+  "js": true,
+  "motion": "css",
+  "a11y": "Icon buttons carry aria-labels and focus rings; the current site name is a polite live region; the dots are decorative and the orbit stops with reduced motion.",
+  "seen_on": [
+    {
+      "site": "altalenae.neocities.org",
+      "url": "https://altalenae.neocities.org/",
+      "note": "One badge image linking to a clique ring."
+    },
+    {
+      "site": "humanfinny.neocities.org",
+      "url": "https://humanfinny.neocities.org/",
+      "note": "A self-insert webring widget embedded on the page."
+    },
+    {
+      "site": "sakuradreams.neocities.org",
+      "url": "https://sakuradreams.neocities.org/",
+      "note": "Webring reference and linked pixel clubs."
+    }
+  ]
+}

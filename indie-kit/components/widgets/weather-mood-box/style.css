@@ -1,0 +1,63 @@
+/* Demo backdrop: pale blue sky stripes with fluffy-ish dots. */
+.ik-demo { margin: 0; }
+.ik-demo__stage {
+  min-height: 100vh;
+  display: grid;
+  place-items: center;
+  padding: 24px;
+  box-sizing: border-box;
+  background-color: #cfe9f7;
+  background-image:
+    radial-gradient(rgba(255, 255, 255, 0.9) 6px, transparent 7px),
+    radial-gradient(rgba(255, 255, 255, 0.6) 4px, transparent 5px);
+  background-size: 64px 40px, 38px 26px;
+  background-position: 0 0, 20px 14px;
+}
+
+.ik-weather-mood-box {
+  --ik-bar-top: #5db0ff;
+  --ik-bar-bottom: #1b62c9;
+  --ik-panel: #f4faff;
+  --ik-panel-line: #1b62c9;
+  --ik-text: #12294d;
+  --ik-temp: #0e4aa0;
+  --ik-button: #ffd45a;
+  --ik-icon-main: #ffb81c;
+  --ik-icon-cloud: #fdfdfd;
+  --ik-font: "Trebuchet MS", sans-serif;
+  width: min(100%, 320px);
+  box-sizing: border-box;
+  font-family: var(--ik-font);
+  color: var(--ik-text);
+  background: var(--ik-panel);
+  border: 2px solid var(--ik-panel-line);
+  border-radius: 12px;
+  overflow: hidden;
+  box-shadow: 4px 5px 0 rgba(18, 41, 77, 0.35);
+}
+.ik-weather-mood-box__bar { display: flex; justify-content: space-between; align-items: center; gap: 8px; padding: 6px 10px; color: #fff; font-weight: bold; font-size: 14px; background: linear-gradient(var(--ik-bar-top) 0 48%, var(--ik-bar-bottom) 52%); text-shadow: 0 1px 0 rgba(0, 0, 0, 0.4); border-bottom: 2px solid var(--ik-panel-line); }
+.ik-weather-mood-box__fake { font-size: 10px; text-transform: uppercase; letter-spacing: 0.08em; padding: 1px 6px; border: 1px solid #fff; border-radius: 8px; white-space: nowrap; }
+.ik-weather-mood-box__body { display: flex; align-items: center; gap: 12px; padding: 12px 14px 4px; }
+.ik-weather-mood-box__icon { flex: none; width: 84px; height: 84px; }
+.ik-weather-mood-box__reading { min-width: 0; }
+.ik-weather-mood-box__temp { margin: 0; font: bold 40px/1 var(--ik-font); color: var(--ik-temp); }
+.ik-weather-mood-box__sky { margin: 2px 0 0; font-size: 16px; text-transform: capitalize; }
+.ik-weather-mood-box__mood { margin: 6px 14px 10px; padding: 8px 10px; font-size: 14px; line-height: 1.35; font-style: italic; background: #fff; border: 1px dashed var(--ik-panel-line); border-radius: 6px; min-height: 3.4em; }
+.ik-weather-mood-box__buttons { display: flex; gap: 8px; padding: 0 14px; }
+.ik-weather-mood-box__btn { flex: 1; padding: 6px 4px; font: bold 13px var(--ik-font); color: var(--ik-text); background: linear-gradient(#fff 0 45%, var(--ik-button) 55%); border: 2px solid var(--ik-panel-line); border-radius: 14px; cursor: pointer; }
+.ik-weather-mood-box__btn:active { transform: translateY(1px); filter: brightness(0.93); }
+.ik-weather-mood-box__btn:focus-visible { outline: 3px solid var(--ik-temp); outline-offset: 2px; }
+.ik-weather-mood-box__fine { margin: 10px 14px 12px; font-size: 11px; color: #3d557f; text-align: center; }
+.ik-weather-mood-box__icon .ik-weather-mood-box__spin { transform-origin: 32px 32px; animation: ik-weather-mood-box-spin 24s linear infinite; }
+.ik-weather-mood-box__icon .ik-weather-mood-box__drop { animation: ik-weather-mood-box-fall 1.6s ease-in infinite; }
+.ik-weather-mood-box__icon .ik-weather-mood-box__drop:nth-child(2n) { animation-delay: 0.5s; }
+.ik-weather-mood-box__icon .ik-weather-mood-box__drop:nth-child(3n) { animation-delay: 1s; }
+
+@keyframes ik-weather-mood-box-spin { to { transform: rotate(360deg); } }
+@keyframes ik-weather-mood-box-fall { 0% { transform: translateY(-4px); opacity: 0; } 30% { opacity: 1; } 100% { transform: translateY(8px); opacity: 0; } }
+
+@media (prefers-reduced-motion: reduce) {
+  .ik-weather-mood-box__icon .ik-weather-mood-box__spin,
+  .ik-weather-mood-box__icon .ik-weather-mood-box__drop { animation: none; opacity: 1; }
+  .ik-weather-mood-box__btn:active { transform: none; }
+}

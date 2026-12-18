@@ -1,0 +1,33 @@
+{
+  "id": "layouts/frameset-style",
+  "name": "Frameset style",
+  "category": "layouts",
+  "pattern": "frameset-style",
+  "summary": "A fixed navigation pane beside an independently scrolling content pane with a draggable divider, imitating old two-frame sites.",
+  "tags": ["layout", "frameset", "frames", "scrolling", "navigation", "resizable"],
+  "aesthetics": ["web1", "90s", "nature"],
+  "provenance": "common-pattern",
+  "sources": [],
+  "tokens": {
+    "--ik-font": "content font stack",
+    "--ik-sans": "navigation font stack",
+    "--ik-nav-width": "width of the nav pane (the divider changes this)",
+    "--ik-nav-bg": "nav pane background",
+    "--ik-nav-ink": "nav text colour",
+    "--ik-pane-bg": "content pane background",
+    "--ik-ink": "content text colour",
+    "--ik-accent": "accent for headings, divider and scrollbar",
+    "--ik-border": "divider and frame border colour"
+  },
+  "slots": [
+    "logo text",
+    "nav links (data-ik-open)",
+    "pages (data-ik-page)",
+    "address bar text",
+    "default split (data-ik-split)"
+  ],
+  "js": true,
+  "motion": "none",
+  "a11y": "Divider is a focusable separator moved with the left and right arrow keys; the scrolling pane is a focusable region so keyboards can scroll it; current page uses aria-current; no animation.",
+  "seen_on": []
+}

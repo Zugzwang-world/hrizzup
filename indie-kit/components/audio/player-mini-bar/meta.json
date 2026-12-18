@@ -1,0 +1,48 @@
+{
+  "id": "audio/player-mini-bar",
+  "name": "Mini bar player",
+  "category": "audio",
+  "pattern": "player-mini-bar",
+  "summary": "A compact one-row music player with play/pause, scrolling title, seek bar and next, with a synthesised loop.",
+  "tags": ["music", "player", "compact", "progress", "audio", "bar"],
+  "aesthetics": ["zine", "handmade", "minimal"],
+  "provenance": "common-pattern",
+  "sources": [],
+  "tokens": {
+    "--ik-font": "all text",
+    "--ik-paper": "bar background",
+    "--ik-ink": "borders, text and hard shadow",
+    "--ik-accent": "play button and seek thumb",
+    "--ik-accent-2": "progress fill and focus ring",
+    "--ik-muted": "small label text",
+    "--ik-shadow": "offset shadow",
+    "--ik-height": "minimum bar height",
+    "--ik-marquee-speed": "title scroll duration"
+  },
+  "slots": ["label text", "track list (data-ik-tracks)", "track titles"],
+  "js": true,
+  "motion": "css",
+  "a11y": "Native buttons and range input with spoken time; visible focus rings; the title stops scrolling under reduced motion.",
+  "seen_on": [
+    {
+      "site": "14-4ml.net",
+      "url": "https://14-4ml.net/music",
+      "note": "Plain native audio elements inline with each release rather than one global player; nothing autoplays."
+    },
+    {
+      "site": "displayman.neocities.org",
+      "url": "https://displayman.neocities.org/",
+      "note": "Crescendo-style MIDI player box with play, pause and stop icons and a download link."
+    },
+    {
+      "site": "kelprot.neocities.org",
+      "url": "https://kelprot.neocities.org/home.html",
+      "note": "'sounds' box with text labels for previous, play and next."
+    },
+    {
+      "site": "monsieurdoll.neocities.org",
+      "url": "https://monsieurdoll.neocities.org/",
+      "note": "Three image controls (back, play, next) beside a time display at the top."
+    }
+  ]
+}

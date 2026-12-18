@@ -1,0 +1,40 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Now playing card - indie-kit</title>
+<link rel="stylesheet" href="style.css">
+</head>
+<body class="ik-demo">
+<main class="ik-demo__stage">
+<!-- ik:start -->
+<aside class="ik-now-playing-card" data-ik-tracks="4,6,2,7" aria-label="What I am listening to">
+  <header class="ik-now-playing-card__titlebar">
+    <span class="ik-now-playing-card__caption">&#9835; listening_to.exe</span>
+    <span class="ik-now-playing-card__dots" aria-hidden="true"><i></i><i></i><i></i></span>
+  </header>
+  <div class="ik-now-playing-card__main">
+    <button class="ik-now-playing-card__art" type="button" aria-label="Play">
+      <span class="ik-now-playing-card__sun" aria-hidden="true"></span>
+      <span class="ik-now-playing-card__grid" aria-hidden="true"></span>
+      <span class="ik-now-playing-card__glyph" aria-hidden="true">&#9654;</span>
+    </button>
+    <div class="ik-now-playing-card__text">
+      <p class="ik-now-playing-card__status">&#9679; paused</p>
+      <p class="ik-now-playing-card__title">title</p>
+      <p class="ik-now-playing-card__artist">artist</p>
+    </div>
+  </div>
+  <div class="ik-now-playing-card__eq" aria-hidden="true"></div>
+  <footer class="ik-now-playing-card__foot">
+    <button class="ik-now-playing-card__like" type="button" aria-pressed="false">&#9825; like</button>
+    <button class="ik-now-playing-card__skip" type="button">skip &#9655;&#9655;</button>
+    <span class="ik-now-playing-card__count">on repeat since tuesday</span>
+  </footer>
+</aside>
+<!-- ik:end -->
+</main>
+<script src="script.js"></script>
+</body>
+</html>

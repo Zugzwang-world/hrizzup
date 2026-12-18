@@ -1,0 +1,334 @@
+{
+  "category": "layouts",
+  "generated": "2026-12-18T12:39:33.860Z",
+  "observed_patterns": 12,
+  "patterns": [
+    {
+      "pattern": "splash-enter-page",
+      "hint": "entrance page with ENTER button, warnings and best-viewed-in notes",
+      "count": 18,
+      "observations": [
+        {
+          "site": "14-4ml.net",
+          "where": "https://14-4ml.net/",
+          "desc": "Entrance page with a title image, then a short bulleted list of notices (needs JavaScript, animated GIFs, profanity, very blue colours, no autoplay) under a lower-case heading 'before you proceed, you should know that this site...', ending in two links worded 'i'm ready. take me...' to music or home.",
+          "standout": true
+        },
+        {
+          "site": "aliceinavocadoland.neocities.org",
+          "where": "https://aliceinavocadoland.neocities.org/",
+          "desc": "Entrance with content warnings (flashing images, autoplay music, regional notice) before the visitor chooses a way in.",
+          "standout": true
+        },
+        {
+          "site": "blamensir.neocities.org",
+          "where": "https://blamensir.neocities.org/",
+          "desc": "Guide page with viewing instructions, an audio warning and a single entry prompt phrased as approaching the monastery.",
+          "standout": true
+        },
+        {
+          "site": "fish2fish.neocities.org",
+          "where": "https://fish2fish.neocities.org/",
+          "desc": "Minimal gate: short line, greeting heading and one clickable fish image that is the only way in.",
+          "standout": true
+        },
+        {
+          "site": "foggybear42.site",
+          "where": "https://foggybear42.site/",
+          "desc": "Content-warning bullet list then two ways in: a clickable animated bear GIF or a plain text link.",
+          "standout": true
+        },
+        {
+          "site": "freckleskies.neocities.org",
+          "where": "https://freckleskies.neocities.org/",
+          "desc": "Near-empty entrance showing a poetic heading, a path-style subtitle like a home directory, and one '/home' link.",
+          "standout": true
+        },
+        {
+          "site": "kelprot.neocities.org",
+          "where": "https://kelprot.neocities.org/",
+          "desc": "Entry page of fog and action-line gifs, an open-door image as the way in, and a bold notice about autoplay, bright colours and intended screen size.",
+          "standout": true
+        },
+        {
+          "site": "ranfren.neocities.org",
+          "where": "https://ranfren.neocities.org/",
+          "desc": "Entrance page with a title, intro, three bold warnings (music, disturbing and mature content) and a best-viewed note before entering.",
+          "standout": true
+        },
+        {
+          "site": "underwhite.neocities.org",
+          "where": "https://underwhite.neocities.org/",
+          "desc": "Welcome gif, two repeated caution-tape lines, bulleted warnings and an ENTER WEBSITE link.",
+          "standout": true
+        },
+        {
+          "site": "alicesdumbstuff.neocities.org",
+          "where": "https://alicesdumbstuff.neocities.org/",
+          "desc": "Greeting, logo image, and a notice that the site is not built for mobile and has autoplay audio and flashing images, with one link in.",
+          "standout": false
+        },
+        {
+          "site": "bridget.party",
+          "where": "https://bridget.party/",
+          "desc": "Entry page with garden and signpost images and a clickable door image leading into the room.",
+          "standout": false
+        },
+        {
+          "site": "keysklubhouse.com",
+          "where": "https://keysklubhouse.com/",
+          "desc": "Rainbow star GIFs frame an animated enter button.",
+          "standout": false
+        },
+        {
+          "site": "melonking.net",
+          "where": "https://melonking.net/",
+          "desc": "Animated enter GIF, greeting, autoplay-audio notice and an MP3 credit.",
+          "standout": false
+        },
+        {
+          "site": "mimikitty49.neocities.org",
+          "where": "https://mimikitty49.neocities.org/",
+          "desc": "Header art, a WARNING block listing content notes, then a clickable enter image.",
+          "standout": false
+        },
+        {
+          "site": "ne0nbandit.art",
+          "where": "https://ne0nbandit.art/",
+          "desc": "Entrance with banner image, notices and a closing ENTER link to the home page.",
+          "standout": false
+        },
+        {
+          "site": "ransei.neocities.org",
+          "where": "https://ransei.neocities.org/",
+          "desc": "Dark landing page with the site name in capitals and a single enter link to the home page.",
+          "standout": false
+        },
+        {
+          "site": "sweetheartmemory.neocities.org",
+          "where": "https://sweetheartmemory.neocities.org/",
+          "desc": "Entrance page: banner, dotted title, welcome note with bold first letter, est. year line, row of six thumbnails and one link in; warns of heavy graphics and autoplay.",
+          "standout": false
+        },
+        {
+          "site": "webforests.neocities.org",
+          "where": "https://webforests.neocities.org/",
+          "desc": "Landing with logo, ocarina picture, notices about iframes, autoplay music and mature content, and an enter-the-forest link.",
+          "standout": false
+        }
+      ]
+    },
+    {
+      "pattern": "index-card-grid",
+      "hint": "grid of cards for directories or collections",
+      "count": 3,
+      "observations": [
+        {
+          "site": "altalenae.neocities.org",
+          "where": "https://altalenae.neocities.org/",
+          "desc": "Home is a grid of image-and-label tiles, one per section: music, poetry, bookshelf, tarot, shrines, notes, art, lists and more.",
+          "standout": true
+        },
+        {
+          "site": "erikhoudini.com",
+          "where": "https://erikhoudini.com/",
+          "desc": "Image cards, each a linked banner with bold title and blurb: blog, magazine, crypt, collective.",
+          "standout": false
+        },
+        {
+          "site": "incessantpain.neocities.org",
+          "where": "https://incessantpain.neocities.org/",
+          "desc": "About a dozen topic blocks, each a framed square thumbnail with label and a lowercase tagline.",
+          "standout": false
+        }
+      ]
+    },
+    {
+      "pattern": "new:redirect-stub-page",
+      "hint": "",
+      "count": 2,
+      "observations": [
+        {
+          "site": "ribose.neocities.org",
+          "where": "https://ribose.neocities.org/",
+          "desc": "A bare 'redirecting to' heading with one link to the new home domain, left behind after a move.",
+          "standout": false
+        },
+        {
+          "site": "thenitpickycat.neocities.org",
+          "where": "https://thenitpickycat.neocities.org/guestbook",
+          "desc": "Guestbook page is only a redirect stub titled as redirecting to the guestbook.",
+          "standout": false
+        }
+      ]
+    },
+    {
+      "pattern": "room-map-navigation",
+      "hint": "illustrated room or map with clickable hotspots as navigation",
+      "count": 2,
+      "observations": [
+        {
+          "site": "bridget.party",
+          "where": "https://bridget.party/roomfall",
+          "desc": "Full-room illustration where drawer, piano, PC, boat, tablet, vent, door, clock, iPod and sticky note are links to site sections; hovering swaps in an animated highlight GIF over a clean base plate.",
+          "standout": true
+        },
+        {
+          "site": "arkmsworld.neocities.org",
+          "where": "https://arkmsworld.neocities.org/front_porch.html",
+          "desc": "Inline links in the descriptive paragraph act as exits.",
+          "standout": false
+        }
+      ]
+    },
+    {
+      "pattern": "sitemap-page",
+      "hint": "every page listed as a tree with notes",
+      "count": 2,
+      "observations": [
+        {
+          "site": "liedown1.neocities.org",
+          "where": "https://liedown1.neocities.org/sitemap",
+          "desc": "Bulleted list of about 22 pages with tiny animated 'new' GIFs beside some, plus a second heading listing pages of a sister site.",
+          "standout": true
+        },
+        {
+          "site": "incessantpain.neocities.org",
+          "where": "https://incessantpain.neocities.org/",
+          "desc": "Sitemap link in the footer.",
+          "standout": false
+        }
+      ]
+    },
+    {
+      "pattern": "table-era-grid",
+      "hint": "bordered-cell page grid that imitates 90s table layouts using CSS grid",
+      "count": 2,
+      "observations": [
+        {
+          "site": "bmh.neocities.org",
+          "where": "https://bmh.neocities.org/",
+          "desc": "Centred table page with seasonal header image linking home and a left column of image buttons with spacer GIFs.",
+          "standout": false
+        },
+        {
+          "site": "combatbaby.neocities.org",
+          "where": "https://combatbaby.neocities.org/",
+          "desc": "Centred table layout with partner sites in a small table.",
+          "standout": false
+        }
+      ]
+    },
+    {
+      "pattern": "game-menu-home",
+      "hint": "RPG title or save-select screen as the homepage menu",
+      "count": 1,
+      "observations": [
+        {
+          "site": "daliwali.neocities.org",
+          "where": "https://daliwali.neocities.org/",
+          "desc": "Games section with two entries each showing a preview image, logo and a small notes link.",
+          "standout": false
+        }
+      ]
+    },
+    {
+      "pattern": "museum-exhibit-page",
+      "hint": "numbered exhibits with placards",
+      "count": 1,
+      "observations": [
+        {
+          "site": "tabf5.com",
+          "where": "https://tabf5.com/museum",
+          "desc": "Centred column of device entries, each with a heading, large image, maker line with flag emoji, italic date and status line, description, and a Still-have-it status.",
+          "standout": true
+        }
+      ]
+    },
+    {
+      "pattern": "new:approaching-loading-teaser",
+      "hint": "",
+      "count": 1,
+      "observations": [
+        {
+          "site": "i-land.online",
+          "where": "https://i-land.online/",
+          "desc": "A bare 'approaching...' line used as a teaser or loading state before a hand-drawn web game.",
+          "standout": false
+        }
+      ]
+    },
+    {
+      "pattern": "new:archived-homepage-versions",
+      "hint": "",
+      "count": 1,
+      "observations": [
+        {
+          "site": "daliwali.neocities.org",
+          "where": "https://daliwali.neocities.org/",
+          "desc": "Archive links to previous homepage versions per year, kept live as index-2024, 2025 and 2026 pages.",
+          "standout": true
+        }
+      ]
+    },
+    {
+      "pattern": "not-found-404",
+      "hint": "custom lost-page with personality and a way home",
+      "count": 1,
+      "observations": [
+        {
+          "site": "melonking.net",
+          "where": "https://melonking.net/melon.html",
+          "desc": "A link to a custom not-found page.",
+          "standout": false
+        }
+      ]
+    },
+    {
+      "pattern": "shrine-page",
+      "hint": "fan shrine: banner, intro, gallery, facts, why-i-love-it, links",
+      "count": 1,
+      "observations": [
+        {
+          "site": "seafare.neocities.org",
+          "where": "https://seafare.neocities.org/",
+          "desc": "Nine game and fandom shrines listed as a section of the nav, each its own subsite.",
+          "standout": false
+        }
+      ]
+    }
+  ],
+  "taxonomy_patterns_not_seen": [
+    "sidebar-left-classic",
+    "sidebar-right-classic",
+    "holy-grail-three-column",
+    "centered-container-box",
+    "frameset-style",
+    "bento-grid-home",
+    "scrapbook-collage",
+    "desktop-os-home",
+    "blog-single-column",
+    "split-screen-identity",
+    "zine-magazine-spread",
+    "terminal-fullscreen",
+    "notebook-paper-page",
+    "corkboard-pinboard",
+    "phone-screen-frame",
+    "links-directory-page",
+    "gallery-page",
+    "about-me-page",
+    "open-book-spread",
+    "newspaper-front-page",
+    "old-forum-board",
+    "personal-wiki-article",
+    "diary-journal-page",
+    "floating-boxes-void",
+    "tabbed-single-page",
+    "long-scroll-sections",
+    "polaroid-wall-home",
+    "filing-cabinet-folders",
+    "tv-channel-home",
+    "letter-envelope-page",
+    "webcomic-reader-page"
+  ]
+}

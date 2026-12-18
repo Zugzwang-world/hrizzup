@@ -1,0 +1,49 @@
+{
+  "site": "arkmsworld.neocities.org",
+  "url": "https://arkmsworld.neocities.org",
+  "title": "Arkm's World",
+  "fetched": [
+    "https://arkmsworld.neocities.org/",
+    "https://arkmsworld.neocities.org/front_porch.html"
+  ],
+  "summary": "A text adventure told through pages, where each link is a direction. Quiet and atmospheric.",
+  "aesthetics": [
+    "atmospheric",
+    "interactive-fiction"
+  ],
+  "palette": [],
+  "fonts": [],
+  "layout": "Centred single column of paragraphs, images and badges.",
+  "elements": [
+    {
+      "pattern": "text-adventure",
+      "category": "toys",
+      "where": "https://arkmsworld.neocities.org/front_porch.html",
+      "desc": "Page-to-page navigation by direction (path west, trail east, grass south, enter), each leading to a new scene.",
+      "standout": true
+    },
+    {
+      "pattern": "room-map-navigation",
+      "category": "layouts",
+      "where": "https://arkmsworld.neocities.org/front_porch.html",
+      "desc": "Inline links in the descriptive paragraph act as exits.",
+      "standout": false
+    },
+    {
+      "pattern": "site-badges-made-with",
+      "category": "social",
+      "where": "https://arkmsworld.neocities.org/front_porch.html",
+      "desc": "Rows of small badges for free-software, privacy and web-hosting causes.",
+      "standout": false
+    },
+    {
+      "pattern": "link-hover-effects",
+      "category": "text-effects",
+      "where": "https://arkmsworld.neocities.org/",
+      "desc": "A single inline word link in italic body copy is the only way forward.",
+      "standout": false
+    }
+  ],
+  "third_party": [],
+  "notable": "Exploring a house and woods by following inline word links."
+}

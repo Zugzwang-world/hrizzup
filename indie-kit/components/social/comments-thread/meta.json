@@ -1,0 +1,33 @@
+{
+  "id": "social/comments-thread",
+  "name": "Comments thread",
+  "category": "social",
+  "pattern": "comments-thread",
+  "summary": "A nested comment thread with inline reply forms, dashed thread lines and a zine-photocopy look.",
+  "tags": ["comments", "thread", "replies", "nested", "blog", "discussion"],
+  "aesthetics": ["zine", "handmade", "minimal"],
+  "provenance": "common-pattern",
+  "sources": [],
+  "tokens": {
+    "--ik-font": "body font stack",
+    "--ik-head-font": "label and heading font",
+    "--ik-paper": "page colour",
+    "--ik-ink": "text colour",
+    "--ik-muted": "secondary text and thread lines",
+    "--ik-line": "borders and shadow",
+    "--ik-hi": "highlighter yellow",
+    "--ik-accent": "reply links and badge",
+    "--ik-indent": "reply indentation"
+  },
+  "slots": ["post title", "seed comments (nested lists)", "max reply depth (data-ik-depth)"],
+  "js": true,
+  "motion": "css",
+  "a11y": "Real buttons and labelled fields with visible focus; reply forms get focus when opened; the drop-in animation is removed with reduced motion.",
+  "seen_on": [
+    {
+      "site": "humanfinny.neocities.org",
+      "url": "https://humanfinny.neocities.org/",
+      "note": "Per-entry comments on the Cool Stuff pages through an outside comment service."
+    }
+  ]
+}

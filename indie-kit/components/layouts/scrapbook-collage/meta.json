@@ -1,0 +1,33 @@
+{
+  "id": "layouts/scrapbook-collage",
+  "name": "Scrapbook collage",
+  "category": "layouts",
+  "pattern": "scrapbook-collage",
+  "summary": "Overlapping rotated cards, taped photos, a ticket stub and a pressed flower on a cork board; pins shuffle the pile and it stacks on phones.",
+  "tags": ["layout", "scrapbook", "collage", "polaroid", "tape", "overlap"],
+  "aesthetics": ["handmade", "zine", "cottagecore", "stationery"],
+  "provenance": "common-pattern",
+  "sources": [],
+  "tokens": {
+    "--ik-hand": "handwriting font stack",
+    "--ik-serif": "body serif stack",
+    "--ik-ink": "text colour",
+    "--ik-paper": "default card colour",
+    "--ik-card-b": "note card colour",
+    "--ik-card-c": "flower card colour",
+    "--ik-tape": "washi tape colour",
+    "--ik-pin": "push pin colour",
+    "--ik-lift": "card shadow"
+  },
+  "slots": [
+    "title and subtitle",
+    "photos (inline SVG) and captions",
+    "note list",
+    "ticket text",
+    "per-card rotation (--ik-r)"
+  ],
+  "js": true,
+  "motion": "css",
+  "a11y": "Each card has a real button (the pin) that raises it; cards straighten on hover or focus-within, which is switched off for reduced motion; images carry aria-labels.",
+  "seen_on": []
+}

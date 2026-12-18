@@ -1,0 +1,96 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Desktop OS home - indie-kit</title>
+<link rel="stylesheet" href="style.css">
+</head>
+<body class="ik-demo">
+<main class="ik-demo__stage">
+<!-- ik:start -->
+<div class="ik-desktop-os-home">
+  <div class="ik-desktop-os-home__desk">
+    <ul class="ik-desktop-os-home__icons">
+      <li>
+        <button type="button" class="ik-desktop-os-home__icon" data-ik-icon="welcome">
+          <svg viewBox="0 0 32 32" width="40" height="40" aria-hidden="true" xmlns="http://www.w3.org/2000/svg"><path d="M5 3h16l6 6v20H5z" fill="#fff" stroke="#222" stroke-width="2"/><path d="M21 3v6h6" fill="#cfd3ff" stroke="#222" stroke-width="2"/><path d="M9 15h14M9 19h14M9 23h9" stroke="#4a4ac8" stroke-width="2"/></svg>
+          <span>READ_ME.txt</span>
+        </button>
+      </li>
+      <li>
+        <button type="button" class="ik-desktop-os-home__icon" data-ik-icon="diary">
+          <svg viewBox="0 0 32 32" width="40" height="40" aria-hidden="true" xmlns="http://www.w3.org/2000/svg"><rect x="6" y="3" width="20" height="26" fill="#f0c24a" stroke="#222" stroke-width="2"/><path d="M6 8h20" stroke="#222" stroke-width="2"/><path d="M10 13h12M10 17h12M10 21h8" stroke="#7a5a10" stroke-width="2"/><circle cx="9" cy="5.5" r="1.4" fill="#222"/><circle cx="14" cy="5.5" r="1.4" fill="#222"/></svg>
+          <span>Pocket Diary</span>
+        </button>
+      </li>
+      <li>
+        <button type="button" class="ik-desktop-os-home__icon" data-ik-icon="links">
+          <svg viewBox="0 0 32 32" width="40" height="40" aria-hidden="true" xmlns="http://www.w3.org/2000/svg"><path d="M2 8h10l3 3h15v17H2z" fill="#f4d46a" stroke="#222" stroke-width="2"/><path d="M2 14h28" stroke="#222" stroke-width="2"/></svg>
+          <span>Good Links</span>
+        </button>
+      </li>
+      <li>
+        <button type="button" class="ik-desktop-os-home__icon" data-ik-icon="bin">
+          <svg viewBox="0 0 32 32" width="40" height="40" aria-hidden="true" xmlns="http://www.w3.org/2000/svg"><path d="M7 9h18l-2 20H9z" fill="#b8c4d6" stroke="#222" stroke-width="2"/><path d="M5 9h22M12 9V5h8v4" fill="none" stroke="#222" stroke-width="2"/><path d="M12 14v10M16 14v10M20 14v10" stroke="#222" stroke-width="1.5"/></svg>
+          <span>Bin</span>
+        </button>
+      </li>
+    </ul>
+
+    <section class="ik-desktop-os-home__window" data-ik-window="welcome" data-ik-title="READ_ME.txt" data-ik-x="130" data-ik-y="18" hidden>
+      <div class="ik-desktop-os-home__titlebar"><span class="ik-desktop-os-home__wtitle">READ_ME.txt</span><button type="button" class="ik-desktop-os-home__wbtn" data-ik-min aria-label="Minimise READ_ME.txt">_</button><button type="button" class="ik-desktop-os-home__wbtn" data-ik-close aria-label="Close READ_ME.txt">x</button></div>
+      <div class="ik-desktop-os-home__wbody">
+        <h1>Hello, I'm Pim.</h1>
+        <p>Welcome to BurrowOS 0.9, the operating system that is a website. I live on a small server under a staircase. Open things. Drag things. Close things. Nothing here can break (probably).</p>
+        <p>Tip: double-click an icon, or click it once to select and again to open. The Start button has everything too.</p>
+      </div>
+    </section>
+
+    <section class="ik-desktop-os-home__window" data-ik-window="diary" data-ik-title="Pocket Diary" data-ik-x="300" data-ik-y="110" hidden>
+      <div class="ik-desktop-os-home__titlebar"><span class="ik-desktop-os-home__wtitle">Pocket Diary</span><button type="button" class="ik-desktop-os-home__wbtn" data-ik-min aria-label="Minimise Pocket Diary">_</button><button type="button" class="ik-desktop-os-home__wbtn" data-ik-close aria-label="Close Pocket Diary">x</button></div>
+      <div class="ik-desktop-os-home__wbody">
+        <h2>Tuesday</h2>
+        <p>Defragmented my sock drawer. Found a floppy disk from 2001 labelled "DO NOT OPEN (homework)". Opened it. It was homework.</p>
+        <h2>Wednesday</h2>
+        <p>Rain all day. Wrote three lines of poetry and a to-do list; the to-do list is better.</p>
+      </div>
+    </section>
+
+    <section class="ik-desktop-os-home__window" data-ik-window="links" data-ik-title="Good Links" data-ik-x="90" data-ik-y="150" hidden>
+      <div class="ik-desktop-os-home__titlebar"><span class="ik-desktop-os-home__wtitle">Good Links</span><button type="button" class="ik-desktop-os-home__wbtn" data-ik-min aria-label="Minimise Good Links">_</button><button type="button" class="ik-desktop-os-home__wbtn" data-ik-close aria-label="Close Good Links">x</button></div>
+      <div class="ik-desktop-os-home__wbody">
+        <ul class="ik-desktop-os-home__linklist">
+          <li><a href="#">Friends' burrows</a></li>
+          <li><a href="#">The Tiny Font Museum</a></li>
+          <li><a href="#">Recipes for one egg</a></li>
+          <li><a href="#">Webring: Under-Stair Sites</a></li>
+        </ul>
+      </div>
+    </section>
+
+    <section class="ik-desktop-os-home__window" data-ik-window="bin" data-ik-title="Bin" data-ik-x="360" data-ik-y="40" hidden>
+      <div class="ik-desktop-os-home__titlebar"><span class="ik-desktop-os-home__wtitle">Bin</span><button type="button" class="ik-desktop-os-home__wbtn" data-ik-min aria-label="Minimise Bin">_</button><button type="button" class="ik-desktop-os-home__wbtn" data-ik-close aria-label="Close Bin">x</button></div>
+      <div class="ik-desktop-os-home__wbody">
+        <p>The bin contains: one sock (left), a draft of a love letter to a printer, and 0 regrets.</p>
+      </div>
+    </section>
+  </div>
+
+  <div class="ik-desktop-os-home__bar">
+    <button type="button" class="ik-desktop-os-home__start" data-ik-start aria-expanded="false">&#9670; Start</button>
+    <div class="ik-desktop-os-home__tasks" aria-label="Open windows"></div>
+    <span class="ik-desktop-os-home__clock" data-ik-clock>--:--</span>
+    <ul class="ik-desktop-os-home__menu" hidden>
+      <li><button type="button" data-ik-launch="welcome">READ_ME.txt</button></li>
+      <li><button type="button" data-ik-launch="diary">Pocket Diary</button></li>
+      <li><button type="button" data-ik-launch="links">Good Links</button></li>
+      <li><button type="button" data-ik-launch="bin">Bin</button></li>
+    </ul>
+  </div>
+</div>
+<!-- ik:end -->
+</main>
+<script src="script.js"></script>
+</body>
+</html>

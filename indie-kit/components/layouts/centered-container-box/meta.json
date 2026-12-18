@@ -1,0 +1,33 @@
+{
+  "id": "layouts/centered-container-box",
+  "name": "Centered container box",
+  "category": "layouts",
+  "pattern": "centered-container-box",
+  "summary": "A single bordered box centred on a tiled wallpaper holding header, nav, content and footer, with a working mood picker.",
+  "tags": ["layout", "centered", "box", "wallpaper", "single-box", "kawaii"],
+  "aesthetics": ["kawaii", "2000s", "handmade"],
+  "provenance": "common-pattern",
+  "sources": [],
+  "tokens": {
+    "--ik-font": "page font stack",
+    "--ik-box-bg": "box background",
+    "--ik-ink": "text colour",
+    "--ik-border": "main border and accent pink",
+    "--ik-accent": "nav bar colour",
+    "--ik-accent-ink": "dark teal for nav text and focus",
+    "--ik-sticker": "mood sticker background",
+    "--ik-box-width": "maximum width of the box"
+  },
+  "slots": [
+    "title and tagline",
+    "nav links",
+    "intro text",
+    "mood options (data-ik-mood)",
+    "list items",
+    "footer"
+  ],
+  "js": true,
+  "motion": "none",
+  "a11y": "Mood buttons are real buttons with aria-pressed and a visible focus ring; no motion beyond a slight static tilt, removed for reduced motion.",
+  "seen_on": []
+}

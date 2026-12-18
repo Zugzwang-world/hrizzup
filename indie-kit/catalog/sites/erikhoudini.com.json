@@ -1,0 +1,67 @@
+{
+  "site": "erikhoudini.com",
+  "url": "https://erikhoudini.com",
+  "title": "Erik Houdini",
+  "fetched": [
+    "https://erikhoudini.com/"
+  ],
+  "summary": "A creator hub with image-card sections, support tiers and indie-web tools. Busy but organised.",
+  "aesthetics": [
+    "zine",
+    "creator"
+  ],
+  "palette": [],
+  "fonts": [],
+  "layout": "Single column with text nav and hero (portrait, signature, fundraiser banner); image-card sections separated by rules.",
+  "elements": [
+    {
+      "pattern": "navbar-button-row",
+      "category": "navigation",
+      "where": "https://erikhoudini.com/",
+      "desc": "Text-link top bar.",
+      "standout": false
+    },
+    {
+      "pattern": "tip-jar-support",
+      "category": "social",
+      "where": "https://erikhoudini.com/",
+      "desc": "Support panels with tiered membership lists and Patreon, Ko-fi and shop buttons.",
+      "standout": false
+    },
+    {
+      "pattern": "mailing-list-signup",
+      "category": "social",
+      "where": "https://erikhoudini.com/",
+      "desc": "Mailing-list form.",
+      "standout": false
+    },
+    {
+      "pattern": "index-card-grid",
+      "category": "layouts",
+      "where": "https://erikhoudini.com/",
+      "desc": "Image cards, each a linked banner with bold title and blurb: blog, magazine, crypt, collective.",
+      "standout": false
+    },
+    {
+      "pattern": "new:button-builder-tools",
+      "category": "social",
+      "where": "https://erikhoudini.com/",
+      "desc": "Linked tools for building 88x31 button boxes, a button iframe and a blogbox.",
+      "standout": true
+    },
+    {
+      "pattern": "link-directory-categorized",
+      "category": "content",
+      "where": "https://erikhoudini.com/",
+      "desc": "A 'network' section pointing to sibling sites.",
+      "standout": false
+    }
+  ],
+  "third_party": [
+    "GoFundMe",
+    "Patreon",
+    "Ko-fi",
+    "itch.io"
+  ],
+  "notable": "Home-made generators that let other sites make button boxes."
+}

@@ -1,0 +1,35 @@
+{
+  "id": "audio/player-skinned-compact",
+  "name": "Skinned compact player",
+  "category": "audio",
+  "pattern": "player-skinned-compact",
+  "summary": "A compact desktop-style player with amber LCD, live equaliser bars, seek, volume, shuffle and roll-up.",
+  "tags": ["player", "skin", "equalizer", "desktop", "lcd", "music"],
+  "aesthetics": ["os-retro", "cyber", "90s"],
+  "provenance": "common-pattern",
+  "sources": [],
+  "tokens": {
+    "--ik-font": "UI type",
+    "--ik-lcd-font": "LCD type",
+    "--ik-metal": "casing colour",
+    "--ik-metal-light": "bevel highlight",
+    "--ik-metal-dark": "bevel shadow",
+    "--ik-copper": "title bar and sliders",
+    "--ik-copper-dark": "title bar edge",
+    "--ik-lcd-bg": "LCD background",
+    "--ik-lcd": "lit LCD segments",
+    "--ik-lcd-dim": "unlit LCD segments",
+    "--ik-hot": "top equaliser bars"
+  },
+  "slots": ["app name", "info line", "track list (data-ik-tracks)", "track names"],
+  "js": true,
+  "motion": "js",
+  "a11y": "Native buttons and sliders, aria-pressed on shuffle, aria-expanded on roll-up; bars are decorative, updated slowly and title scroll stops under reduced motion.",
+  "seen_on": [
+    {
+      "site": "midifreak.online",
+      "url": "https://midifreak.online/",
+      "note": "A Webamp player started inline with about thirteen tracks and a custom skin file, sitting near the bottom of the page."
+    }
+  ]
+}

@@ -1,0 +1,43 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Currently widget - indie-kit</title>
+<link rel="stylesheet" href="style.css">
+</head>
+<body class="ik-demo">
+<main class="ik-demo__stage">
+<!-- ik:start -->
+<section class="ik-currently-widget" aria-labelledby="ik-cw-title">
+  <h2 class="ik-currently-widget__title" id="ik-cw-title">&#10048; currently &#10048;</h2>
+  <p class="ik-currently-widget__hint">(tap any line to change it)</p>
+  <ul class="ik-currently-widget__list">
+    <li class="ik-currently-widget__row" data-ik-key="reading">
+      <span class="ik-currently-widget__icon" aria-hidden="true">&#128214;</span>
+      <span class="ik-currently-widget__kind">reading</span>
+      <button class="ik-currently-widget__value" type="button">A Field Guide to Puddles</button>
+    </li>
+    <li class="ik-currently-widget__row" data-ik-key="watching">
+      <span class="ik-currently-widget__icon" aria-hidden="true">&#127916;</span>
+      <span class="ik-currently-widget__kind">watching</span>
+      <button class="ik-currently-widget__value" type="button">the one about the lighthouse cat, again</button>
+    </li>
+    <li class="ik-currently-widget__row" data-ik-key="playing">
+      <span class="ik-currently-widget__icon" aria-hidden="true">&#127922;</span>
+      <span class="ik-currently-widget__kind">playing</span>
+      <button class="ik-currently-widget__value" type="button">Turnip Kingdom Solitaire</button>
+    </li>
+    <li class="ik-currently-widget__row" data-ik-key="listening">
+      <span class="ik-currently-widget__icon" aria-hidden="true">&#127911;</span>
+      <span class="ik-currently-widget__kind">listening</span>
+      <button class="ik-currently-widget__value" type="button">rain on a tin roof (1 hr loop)</button>
+    </li>
+  </ul>
+  <p class="ik-currently-widget__foot">updated when i remember &#9825;</p>
+</section>
+<!-- ik:end -->
+</main>
+<script src="script.js"></script>
+</body>
+</html>

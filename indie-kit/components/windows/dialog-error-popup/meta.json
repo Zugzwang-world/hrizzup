@@ -1,0 +1,37 @@
+{
+  "id": "windows/dialog-error-popup",
+  "name": "Error dialog (text-mode)",
+  "category": "windows",
+  "pattern": "dialog-error-popup",
+  "summary": "Text-mode fatal error dialog with an icon, details toggle, OK button, shake and a synthesised beep.",
+  "tags": ["error", "dialog", "popup", "alert", "text mode", "joke", "modal"],
+  "aesthetics": ["terminal", "os-retro", "pixel"],
+  "provenance": "common-pattern",
+  "sources": [],
+  "tokens": {
+    "--ik-font": "monospace font",
+    "--ik-screen": "screen colour",
+    "--ik-screen-text": "screen text colour",
+    "--ik-box": "dialog face",
+    "--ik-box-ink": "dialog text",
+    "--ik-box-edge": "dialog border",
+    "--ik-shadow": "block shadow",
+    "--ik-icon-bg": "icon tile colour",
+    "--ik-icon-ink": "icon glyph colour",
+    "--ik-title-bg": "title plate colour",
+    "--ik-title-ink": "title text colour",
+    "--ik-key-bg": "Continue key colour",
+    "--ik-shake": "shake duration"
+  },
+  "slots": ["title", "message", "details text", "console lines", "sound on/off (data-ik-sound)"],
+  "js": true,
+  "motion": "css",
+  "a11y": "role=alertdialog with label and description; focus moves in and returns; Escape closes; Tab is trapped; reduced motion removes the shake.",
+  "seen_on": [
+    {
+      "site": "underwhite.neocities.org",
+      "url": "https://underwhite.neocities.org/home",
+      "note": "A 'Secret Unlocked' popup with a close X holding a hidden link."
+    }
+  ]
+}

@@ -1,0 +1,40 @@
+# Neon glow sign
+A glowing noodle-bar sign with one flaky letter and a wall switch that really turns it off.
+
+## What it is
+Layered text-shadows make a tube glow, a darker grey shows the unlit tubes, and one letter stutters every few seconds like a tired transformer. A checkbox is the wall switch: untick it and the sign goes dark.
+
+## Seen on
+Common indie-web pattern.
+
+## Anatomy
+- `.ik-neon-glow-sign` - root, tokens
+- `__switch` - checkbox, must come before `__board`
+- `__board` - dark sign backing
+- `__arch`, `__main`, `__sub` - three lines of tube text
+- `__flick` - wrap any letter to make it flicker
+- `__label` - label for the switch
+
+## Customise
+| Token | Controls |
+|---|---|
+| `--ik-font`, `--ik-main-font` | small and big fonts |
+| `--ik-tube-a`, `--ik-tube-b` | pink and cyan tube colours |
+| `--ik-tube-off` | unlit tube colour |
+| `--ik-board`, `--ik-board-edge` | sign backing and frame |
+| `--ik-glow` | overall brightness, 0 to 1 |
+| `--ik-flicker` | time between stutters |
+| `--ik-size` | main word size |
+
+Slots: three lines of text, which letter flickers, switch label.
+
+## Behaviour
+No JavaScript. `:checked` on the switch lights the tubes with stacked text-shadows; the flicker is two quick dips within a five-second loop, far below three a second. With reduced motion the flicker stops and fades are removed.
+
+## Accessibility
+Text is real text; unlit state is deliberately low contrast, but the sign starts lit and the switch is a labelled checkbox with focus ring. Lit text passes 4.5:1 on the dark board.
+
+## Remix ideas
+- A green and amber "MOTEL" sign with a missing letter.
+- A pastel pink heart-shaped neon in a kawaii bedroom.
+- A cyberpunk kanji-style sign built with invented glyphs.

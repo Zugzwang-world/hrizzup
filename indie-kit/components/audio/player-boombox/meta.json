@@ -1,0 +1,26 @@
+{
+  "id": "audio/player-boombox",
+  "name": "Boombox player",
+  "category": "audio",
+  "pattern": "player-boombox",
+  "summary": "A 1980s boombox whose speaker cones pulse to the real bass, with LED meter, spinning spools and piano keys.",
+  "tags": ["boombox", "speakers", "stereo", "bass", "player", "music"],
+  "aesthetics": ["90s", "maximalist", "arcade"],
+  "provenance": "common-pattern",
+  "sources": [],
+  "tokens": {
+    "--ik-font": "sticker and label type",
+    "--ik-mono": "LCD and body type",
+    "--ik-body": "casing colour",
+    "--ik-silver": "metal highlight",
+    "--ik-silver-dark": "metal shadow",
+    "--ik-hot": "hot LEDs and volume",
+    "--ik-neon": "sticker, cool LEDs and pressed key",
+    "--ik-cone": "speaker cone colour"
+  },
+  "slots": ["sticker text", "small print", "track list (data-ik-tracks)", "track names"],
+  "js": true,
+  "motion": "js",
+  "a11y": "Real buttons with aria-pressed, native volume slider, visible focus; speaker pulse and spools stop under reduced motion and the meter slows to a few updates a second.",
+  "seen_on": []
+}

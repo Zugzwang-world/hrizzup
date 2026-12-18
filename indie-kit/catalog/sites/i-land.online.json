@@ -1,0 +1,7 @@
+{"site":"i-land.online","url":"https://i-land.online","title":"approaching the i-land","fetched":["https://i-land.online/"],
+"summary":"Home page is a near-empty stub reading 'approaching...' and described as a hand-drawn web game. Content likely loads by script, so little could be read.",
+"aesthetics":["hand-drawn","game"],"palette":[],"fonts":[],
+"layout":"Single line of text on the fetched page; real layout not visible.",
+"elements":[
+{"pattern":"new:approaching-loading-teaser","category":"layouts","where":"https://i-land.online/","desc":"A bare 'approaching...' line used as a teaser or loading state before a hand-drawn web game.","standout":false}],
+"third_party":[],"notable":"A hand-drawn web game announced by a single minimal arrival line."}

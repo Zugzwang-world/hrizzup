@@ -1,0 +1,414 @@
+{
+  "category": "navigation",
+  "generated": "2026-12-18T12:39:33.860Z",
+  "observed_patterns": 14,
+  "patterns": [
+    {
+      "pattern": "navbar-button-row",
+      "hint": "row of bevelled buttons",
+      "count": 16,
+      "observations": [
+        {
+          "site": "altalenae.neocities.org",
+          "where": "https://altalenae.neocities.org/",
+          "desc": "Small top menu of text links in a list with a star icon.",
+          "standout": false
+        },
+        {
+          "site": "avenue.neocities.org",
+          "where": "https://avenue.neocities.org/",
+          "desc": "Horizontal text nav to blog, about, fanlistings, archives, credits, hobby log, photo log and past layouts.",
+          "standout": false
+        },
+        {
+          "site": "axayacatl.neocities.org",
+          "where": "https://axayacatl.neocities.org/",
+          "desc": "One horizontal row of short lowercase links with oddly split or decorated words, acting as the whole homepage, covering about, diary, artwork, music, ask, shop, realms, poetry, photos, terminal, inventor and press.",
+          "standout": false
+        },
+        {
+          "site": "bmh.neocities.org",
+          "where": "https://bmh.neocities.org/",
+          "desc": "Stacked image buttons for main sections plus buttons, guestbook and contact.",
+          "standout": false
+        },
+        {
+          "site": "bogleech.com",
+          "where": "https://bogleech.com/",
+          "desc": "Row of about 13 image buttons linking to main sections.",
+          "standout": false
+        },
+        {
+          "site": "displayman.neocities.org",
+          "where": "https://displayman.neocities.org/",
+          "desc": "Table-based grid of icon buttons plus a text anchor bar to sections.",
+          "standout": false
+        },
+        {
+          "site": "erikhoudini.com",
+          "where": "https://erikhoudini.com/",
+          "desc": "Text-link top bar.",
+          "standout": false
+        },
+        {
+          "site": "fig-leaf.neocities.org",
+          "where": "https://fig-leaf.neocities.org/",
+          "desc": "Row of seven text links: homepage, diary, recipes, gallery, layouts, library, map.",
+          "standout": false
+        },
+        {
+          "site": "kiwimeowo.neocities.org",
+          "where": "https://kiwimeowo.neocities.org/",
+          "desc": "Fourteen text links shown twice.",
+          "standout": false
+        },
+        {
+          "site": "melonking.net",
+          "where": "https://melonking.net/melon.html",
+          "desc": "Seven text links to frames pages (pixel art, textures, virtual pet, GIFs, map, land).",
+          "standout": false
+        },
+        {
+          "site": "mermaidgrey.neocities.org",
+          "where": "https://mermaidgrey.neocities.org/",
+          "desc": "Short row of four plain text links (welcome, doll page, about, info) under the hero photo.",
+          "standout": false
+        },
+        {
+          "site": "midifreak.online",
+          "where": "https://midifreak.online/",
+          "desc": "Row of text links: home, music, stuff, a project page, a game page and a sitemap.",
+          "standout": false
+        },
+        {
+          "site": "ranfren.neocities.org",
+          "where": "https://ranfren.neocities.org/main.html",
+          "desc": "Plain uppercase text links in one row (main, about, character data, comics, gallery, links, store) above a divider line of asterisks.",
+          "standout": false
+        },
+        {
+          "site": "sakuradreams.neocities.org",
+          "where": "https://sakuradreams.neocities.org/",
+          "desc": "Row of six links: Home, About, Goodies, Collections, Misc, Links.",
+          "standout": false
+        },
+        {
+          "site": "seafare.neocities.org",
+          "where": "https://seafare.neocities.org/",
+          "desc": "Row of nine small icon links at the very top, each pointing home.",
+          "standout": false
+        },
+        {
+          "site": "thenitpickycat.neocities.org",
+          "where": "https://thenitpickycat.neocities.org/",
+          "desc": "Seven text links to images, videos, blogs, characters, guestbook and other pages, repeated in header and footer.",
+          "standout": false
+        }
+      ]
+    },
+    {
+      "pattern": "sidebar-link-boxes",
+      "hint": "titled boxes with link lists",
+      "count": 8,
+      "observations": [
+        {
+          "site": "freckleskies.neocities.org",
+          "where": "https://freckleskies.neocities.org/home",
+          "desc": "Link rows labelled 'local folders:', 'external:' and 'shortcuts:' that read like directory listings.",
+          "standout": true
+        },
+        {
+          "site": "14-4ml.net",
+          "where": "https://14-4ml.net/home.html",
+          "desc": "Left column of ten items (about, music, updates, files, blog, cool sites, guestbook, contact, home, splash), each with a small icon, a lower-case label and a one-line description.",
+          "standout": false
+        },
+        {
+          "site": "fuchi.neocities.org",
+          "where": "https://fuchi.neocities.org/",
+          "desc": "Seven plain text links stacked: about, blog, collection, shrines, archive, credits and more.",
+          "standout": false
+        },
+        {
+          "site": "nyaa.neocities.org",
+          "where": "https://nyaa.neocities.org/",
+          "desc": "Two titled groups, internal directory and outgoing sites, with heart/icon bullets and NEW GIF badges.",
+          "standout": false
+        },
+        {
+          "site": "seafare.neocities.org",
+          "where": "https://seafare.neocities.org/",
+          "desc": "Three titled groups of link lists with small icon bullets, split into personal pages, fandom shrines and misc.",
+          "standout": false
+        },
+        {
+          "site": "sweetheartmemory.neocities.org",
+          "where": "https://sweetheartmemory.neocities.org/home",
+          "desc": "Stacked text links, each with a small GIF bullet and an ellipsis-style prefix.",
+          "standout": false
+        },
+        {
+          "site": "underwhite.neocities.org",
+          "where": "https://underwhite.neocities.org/home",
+          "desc": "Nav grouped under labels: personal, recipes, sitely, offsite.",
+          "standout": false
+        },
+        {
+          "site": "vanillamilkshake.neocities.org",
+          "where": "https://vanillamilkshake.neocities.org/",
+          "desc": "Nav links grouped under headings for pages, shrines and off-site links, each paired with a tiny animated image.",
+          "standout": false
+        }
+      ]
+    },
+    {
+      "pattern": "icon-button-nav",
+      "hint": "pixel icon plus label buttons",
+      "count": 7,
+      "observations": [
+        {
+          "site": "caramelfevers.neocities.org",
+          "where": "https://caramelfevers.neocities.org/home",
+          "desc": "Long vertical list of small pixel icons each beside a label, linking to about 19 sub-pages (lounge, blog, wardrobe, dream journal, music shrine, sitemap, fortune).",
+          "standout": true
+        },
+        {
+          "site": "aliceinavocadoland.neocities.org",
+          "where": "https://aliceinavocadoland.neocities.org/",
+          "desc": "Three framed picture buttons with captions: a computer for entry, a music player for a music blog, and leaves for about me.",
+          "standout": false
+        },
+        {
+          "site": "combatbaby.neocities.org",
+          "where": "https://combatbaby.neocities.org/",
+          "desc": "Eight icon buttons in a row linking to subpages.",
+          "standout": false
+        },
+        {
+          "site": "fish2fish.neocities.org",
+          "where": "https://fish2fish.neocities.org/mainpage/main.html",
+          "desc": "Row of about ten small animated GIF buttons, several linking to sections, others pure decoration.",
+          "standout": false
+        },
+        {
+          "site": "melonking.net",
+          "where": "https://melonking.net/melon.html",
+          "desc": "Four animated GIF buttons: globe, chat, guestbook book, pet icon.",
+          "standout": false
+        },
+        {
+          "site": "monsieurdoll.neocities.org",
+          "where": "https://monsieurdoll.neocities.org/",
+          "desc": "Vertical list nav with small animated GIF icons: about, blog, shrines, my stuff, sources, archive, guestbook.",
+          "standout": false
+        },
+        {
+          "site": "neonaut.neocities.org",
+          "where": "https://neonaut.neocities.org/",
+          "desc": "Stacked list of about 8 links each paired with a small decorative image.",
+          "standout": false
+        }
+      ]
+    },
+    {
+      "pattern": "pagination-comic-style",
+      "hint": "first, prev, archive, next, latest",
+      "count": 4,
+      "observations": [
+        {
+          "site": "altalenae.neocities.org",
+          "where": "https://altalenae.neocities.org/",
+          "desc": "Previous / 1/1 / Next control with arrow images beneath the updates.",
+          "standout": false
+        },
+        {
+          "site": "frammyjammy.com",
+          "where": "https://frammyjammy.com/",
+          "desc": "Devlogs carousel with previous/next arrows.",
+          "standout": false
+        },
+        {
+          "site": "humanfinny.neocities.org",
+          "where": "https://humanfinny.neocities.org/",
+          "desc": "Page navigators with a bracketed current page, plus 'Back to Directory' buttons.",
+          "standout": false
+        },
+        {
+          "site": "tabf5.com",
+          "where": "https://tabf5.com/museum",
+          "desc": "Left and right SVG arrow buttons at the sides of the page on desktop to move between sections.",
+          "standout": false
+        }
+      ]
+    },
+    {
+      "pattern": "footer-link-bar",
+      "hint": "small-print footer with links and badges",
+      "count": 3,
+      "observations": [
+        {
+          "site": "mermaidgrey.neocities.org",
+          "where": "https://mermaidgrey.neocities.org/",
+          "desc": "Footer with a two-name credit line.",
+          "standout": false
+        },
+        {
+          "site": "sweetheartmemory.neocities.org",
+          "where": "https://sweetheartmemory.neocities.org/home",
+          "desc": "Footer strip of links marked with dagger symbols (guestbook, profile, email) above a pixel-art divider.",
+          "standout": false
+        },
+        {
+          "site": "xiokka.neocities.org",
+          "where": "https://xiokka.neocities.org/",
+          "desc": "Footer navigation list with small icons.",
+          "standout": false
+        }
+      ]
+    },
+    {
+      "pattern": "breadcrumb-trail",
+      "hint": "you-are-here trail",
+      "count": 2,
+      "observations": [
+        {
+          "site": "14-4ml.net",
+          "where": "https://14-4ml.net/music",
+          "desc": "Top bar with a '← home' link and an arrow-led sub-nav line (overview, editorial, mixes).",
+          "standout": false
+        },
+        {
+          "site": "fig-leaf.neocities.org",
+          "where": "https://fig-leaf.neocities.org/",
+          "desc": "Single slash-prefixed homepage link as a breadcrumb.",
+          "standout": false
+        }
+      ]
+    },
+    {
+      "pattern": "alphabet-index-bar",
+      "hint": "A to Z jump bar for directories",
+      "count": 1,
+      "observations": [
+        {
+          "site": "bogleech.com",
+          "where": "https://bogleech.com/mortasheen.htm",
+          "desc": "Row of 13 anchor links jumping to category sections.",
+          "standout": false
+        }
+      ]
+    },
+    {
+      "pattern": "navigation-desktop-mobile-split",
+      "hint": "",
+      "count": 1,
+      "observations": [
+        {
+          "site": "liedown1.neocities.org",
+          "where": "https://liedown1.neocities.org/",
+          "desc": "Top two links: a desktop sitemap and a separate mobile directory page.",
+          "standout": false
+        }
+      ]
+    },
+    {
+      "pattern": "new:noscript-navbar-note",
+      "hint": "",
+      "count": 1,
+      "observations": [
+        {
+          "site": "freckleskies.neocities.org",
+          "where": "https://freckleskies.neocities.org/home",
+          "desc": "Rule-separated note saying navigation bars may be missing without JavaScript, since nav is injected by script.",
+          "standout": false
+        }
+      ]
+    },
+    {
+      "pattern": "new:numeric-keypad-nav",
+      "hint": "",
+      "count": 1,
+      "observations": [
+        {
+          "site": "tabf5.com",
+          "where": "https://tabf5.com/",
+          "desc": "Navigation is a numbered list 0-9 plus star and hash, each number paired with a label, like phone keypad shortcuts.",
+          "standout": true
+        }
+      ]
+    },
+    {
+      "pattern": "new:past-layouts-archive",
+      "hint": "",
+      "count": 1,
+      "observations": [
+        {
+          "site": "avenue.neocities.org",
+          "where": "https://avenue.neocities.org/",
+          "desc": "Nav entry and version pages preserving earlier site designs.",
+          "standout": true
+        }
+      ]
+    },
+    {
+      "pattern": "new:struck-through-future-links",
+      "hint": "",
+      "count": 1,
+      "observations": [
+        {
+          "site": "webforests.neocities.org",
+          "where": "https://webforests.neocities.org/home",
+          "desc": "Unavailable planned sections shown struck through as a roadmap.",
+          "standout": true
+        }
+      ]
+    },
+    {
+      "pattern": "section-signposts",
+      "hint": "wooden signpost with arrows as links",
+      "count": 1,
+      "observations": [
+        {
+          "site": "bridget.party",
+          "where": "https://bridget.party/",
+          "desc": "Signpost image that changes on hover.",
+          "standout": false
+        }
+      ]
+    },
+    {
+      "pattern": "site-directory-details",
+      "hint": "collapsible \"site directory\" using details and summary",
+      "count": 1,
+      "observations": [
+        {
+          "site": "keysklubhouse.com",
+          "where": "https://keysklubhouse.com/index2.html",
+          "desc": "Two large nested link menus grouped into personal, art, graphics, collectibles and virtual items, plus sitemap.",
+          "standout": true
+        }
+      ]
+    }
+  ],
+  "taxonomy_patterns_not_seen": [
+    "navbar-folder-tabs",
+    "dropdown-menu-css",
+    "select-jump-menu",
+    "back-to-top-button",
+    "sitemap-tree-collapsible",
+    "taskbar-start-nav",
+    "floating-toolbar",
+    "mobile-drawer-retro",
+    "toc-sticky",
+    "random-page-button",
+    "radial-menu",
+    "icon-dock",
+    "tag-cloud-nav",
+    "keyboard-shortcut-nav",
+    "channel-dial-switcher",
+    "bookmarks-bar",
+    "prev-next-post-links",
+    "elevator-floor-nav",
+    "world-map-menu"
+  ]
+}

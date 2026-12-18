@@ -1,0 +1,34 @@
+{
+  "id": "audio/player-clickwheel",
+  "name": "Click wheel player",
+  "category": "audio",
+  "pattern": "player-clickwheel",
+  "summary": "A glossy pocket player with a menu screen and a draggable scroll wheel that browses songs and sets volume.",
+  "tags": ["clickwheel", "pocket", "player", "mp3", "wheel", "menu"],
+  "aesthetics": ["y2k", "glossy", "2000s"],
+  "provenance": "common-pattern",
+  "sources": [],
+  "tokens": {
+    "--ik-font": "all text",
+    "--ik-body": "casing colour",
+    "--ik-body-edge": "casing edge",
+    "--ik-screen": "LCD background",
+    "--ik-screen-ink": "LCD text",
+    "--ik-select": "highlight, progress and focus",
+    "--ik-wheel": "wheel face",
+    "--ik-wheel-ink": "wheel legends",
+    "--ik-center": "centre button",
+    "--ik-wheel-size": "wheel diameter"
+  },
+  "slots": ["menu names", "track list (data-ik-tracks)", "track names", "hint text"],
+  "js": true,
+  "motion": "none",
+  "a11y": "Wheel is a focusable group with arrow, Enter and Escape keys; spots are labelled buttons; screen is a polite live region; no animation.",
+  "seen_on": [
+    {
+      "site": "combatbaby.neocities.org",
+      "url": "https://combatbaby.neocities.org/",
+      "note": "iPod-styled playlist box with about twenty tracks, thumbnails and listen buttons that link to video."
+    }
+  ]
+}

@@ -1,0 +1,84 @@
+/* Demo backdrop: team-colour diagonal stripes, like a gym banner. */
+.ik-demo { margin: 0; }
+.ik-demo__stage {
+  min-height: 100vh;
+  display: grid;
+  place-items: center;
+  padding: 24px;
+  box-sizing: border-box;
+  background-color: #0e6e6e;
+  background-image: repeating-linear-gradient(-45deg, #0b5a5a 0 22px, #0e6e6e 22px 44px);
+}
+
+.ik-extruded-3d-text {
+  --ik-font: Impact, "Arial Narrow Bold", sans-serif;
+  --ik-body-font: "Trebuchet MS", sans-serif;
+  --ik-panel: #fff6dc;
+  --ik-ink: #2a1d12;
+  --ik-face: #ffd23f;
+  --ik-ext-a: #e8590c;
+  --ik-ext-b: #7a2308;
+  --ik-outline: #2a1d12;
+  --ik-dx: 0.57;
+  --ik-dy: 0.57;
+  --ik-size: clamp(2.8rem, 14vw, 5.6rem);
+  font-family: var(--ik-body-font);
+  width: min(100%, 600px);
+  box-sizing: border-box;
+  padding: 18px 18px 16px;
+  text-align: center;
+  color: var(--ik-ink);
+  background: var(--ik-panel);
+  border: 4px solid var(--ik-outline);
+  box-shadow: 6px 6px 0 var(--ik-outline);
+}
+.ik-extruded-3d-text__small { margin: 0 0 6px; font-size: 0.85rem; font-weight: bold; letter-spacing: 0.12em; text-transform: uppercase; }
+.ik-extruded-3d-text__title {
+  margin: 6px 0 22px;
+  padding: 0 14px 14px 0;
+  font-family: var(--ik-font);
+  font-size: var(--ik-size);
+  font-weight: normal;
+  line-height: 1;
+  letter-spacing: 0.04em;
+  text-transform: uppercase;
+  color: var(--ik-face);
+  -webkit-text-stroke: 2px var(--ik-outline);
+  paint-order: stroke fill;
+  text-shadow:
+    calc(var(--ik-dx) * 1px) calc(var(--ik-dy) * 1px) 0 var(--ik-ext-a),
+    calc(var(--ik-dx) * 2px) calc(var(--ik-dy) * 2px) 0 var(--ik-ext-a),
+    calc(var(--ik-dx) * 3px) calc(var(--ik-dy) * 3px) 0 var(--ik-ext-a),
+    calc(var(--ik-dx) * 4px) calc(var(--ik-dy) * 4px) 0 var(--ik-ext-a),
+    calc(var(--ik-dx) * 5px) calc(var(--ik-dy) * 5px) 0 var(--ik-ext-a),
+    calc(var(--ik-dx) * 6px) calc(var(--ik-dy) * 6px) 0 var(--ik-ext-a),
+    calc(var(--ik-dx) * 7px) calc(var(--ik-dy) * 7px) 0 var(--ik-ext-a),
+    calc(var(--ik-dx) * 8px) calc(var(--ik-dy) * 8px) 0 var(--ik-ext-b),
+    calc(var(--ik-dx) * 9px) calc(var(--ik-dy) * 9px) 0 var(--ik-ext-b),
+    calc(var(--ik-dx) * 10px) calc(var(--ik-dy) * 10px) 0 var(--ik-ext-b),
+    calc(var(--ik-dx) * 11px) calc(var(--ik-dy) * 11px) 0 var(--ik-ext-b),
+    calc(var(--ik-dx) * 12px) calc(var(--ik-dy) * 12px) 0 var(--ik-ext-b),
+    calc(var(--ik-dx) * 13px) calc(var(--ik-dy) * 13px) 0 var(--ik-ext-b),
+    calc(var(--ik-dx) * 14px) calc(var(--ik-dy) * 14px) 0 var(--ik-ext-b),
+    calc(var(--ik-dx) * 18px) calc(var(--ik-dy) * 18px) 8px rgba(0, 0, 0, 0.45);
+  transition: text-shadow 0.15s;
+}
+.ik-extruded-3d-text__line { margin: 0 0 14px; font-size: 1rem; line-height: 1.4; }
+.ik-extruded-3d-text__panel {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 10px 20px;
+  justify-content: center;
+  margin: 0;
+  padding: 10px;
+  background: #ead9a8;
+  border: 3px solid;
+  border-color: #fffdf0 #8c7a45 #8c7a45 #fffdf0;
+}
+.ik-extruded-3d-text__field { display: flex; flex-direction: column; gap: 4px; font-size: 0.85rem; font-weight: bold; }
+.ik-extruded-3d-text__range { width: min(100%, 200px); accent-color: var(--ik-ext-a); }
+.ik-extruded-3d-text__range:focus-visible { outline: 3px solid var(--ik-ink); outline-offset: 3px; }
+
+@media (prefers-reduced-motion: reduce) {
+  .ik-extruded-3d-text__title { transition: none; }
+}

@@ -1,0 +1,73 @@
+{
+  "category": "backgrounds",
+  "generated": "2026-12-18T12:39:33.860Z",
+  "observed_patterns": 3,
+  "patterns": [
+    {
+      "pattern": "matrix-rain-canvas",
+      "hint": "falling glyph rain",
+      "count": 1,
+      "observations": [
+        {
+          "site": "neonaut.neocities.org",
+          "where": "https://neonaut.neocities.org/",
+          "desc": "Matrix-style background credited in footer.",
+          "standout": false
+        }
+      ]
+    },
+    {
+      "pattern": "scanlines-crt-overlay",
+      "hint": "scanlines and flicker overlay",
+      "count": 1,
+      "observations": [
+        {
+          "site": "frammyjammy.com",
+          "where": "https://frammyjammy.com/settings",
+          "desc": "Pure-CSS CRT scanlines and radial shadow overlay that can be switched off.",
+          "standout": false
+        }
+      ]
+    },
+    {
+      "pattern": "tile-patterns-set",
+      "hint": "checker, gingham, polka, stripes, argyle, stars, hearts",
+      "count": 1,
+      "observations": [
+        {
+          "site": "tabf5.com",
+          "where": "https://tabf5.com/museum",
+          "desc": "Tiled texture on the page border around the content.",
+          "standout": false
+        }
+      ]
+    }
+  ],
+  "taxonomy_patterns_not_seen": [
+    "starfield-twinkle-css",
+    "starfield-warp-canvas",
+    "clouds-drifting",
+    "gradient-shift",
+    "retro-grid-floor",
+    "lava-lamp-blobs",
+    "rain-canvas",
+    "fireflies",
+    "tv-static-noise",
+    "plasma-canvas",
+    "paper-patterns-set",
+    "halftone-dots",
+    "vignette-grain",
+    "aurora-waves",
+    "water-caustics",
+    "scrolling-tile-diagonal",
+    "bubbles-underwater",
+    "confetti-drift",
+    "nebula-gradient",
+    "damask-floral-wallpaper",
+    "dither-gradient",
+    "circuit-lines",
+    "spotlight-follow",
+    "falling-leaves-autumn",
+    "city-skyline-night"
+  ]
+}

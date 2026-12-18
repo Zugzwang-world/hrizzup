@@ -1,0 +1,113 @@
+/* Demo backdrop: dithered teal desktop. */
+.ik-demo { margin: 0; }
+.ik-demo__stage {
+  min-height: 100vh;
+  display: grid;
+  place-items: center;
+  padding: 20px 12px;
+  box-sizing: border-box;
+  background-color: #008080;
+  background-image:
+    linear-gradient(45deg, #007272 25%, transparent 25%, transparent 75%, #007272 75%),
+    linear-gradient(45deg, #007272 25%, transparent 25%, transparent 75%, #007272 75%);
+  background-size: 4px 4px;
+  background-position: 0 0, 2px 2px;
+}
+
+.ik-status-mood-widget {
+  --ik-font: "MS Sans Serif", Tahoma, Geneva, Verdana, sans-serif;
+  --ik-face: #d4d0c8;
+  --ik-light: #ffffff;
+  --ik-shadow: #808080;
+  --ik-dark: #404040;
+  --ik-title-a: #1c2f8a;
+  --ik-title-b: #3b63b8;
+  --ik-title-text: #ffffff;
+  --ik-screen: #fffbe0;
+  --ik-text: #111111;
+  --ik-pop: 0.35s;
+  font-family: var(--ik-font);
+  font-size: 13px;
+  color: var(--ik-text);
+  background: var(--ik-face);
+  width: min(340px, 100%);
+  box-sizing: border-box;
+  padding: 3px;
+  border: 2px solid;
+  border-color: var(--ik-light) var(--ik-dark) var(--ik-dark) var(--ik-light);
+  box-shadow: inset -1px -1px 0 var(--ik-shadow), 5px 5px 0 rgba(0, 0, 0, 0.4);
+}
+.ik-status-mood-widget__title {
+  display: flex;
+  justify-content: space-between;
+  gap: 8px;
+  padding: 2px 6px;
+  font-weight: bold;
+  color: var(--ik-title-text);
+  background: linear-gradient(90deg, var(--ik-title-a), var(--ik-title-b));
+}
+.ik-status-mood-widget__clock { font-family: "Courier New", Courier, monospace; font-weight: normal; }
+.ik-status-mood-widget__show {
+  display: flex;
+  gap: 10px;
+  align-items: center;
+  margin: 6px 0;
+  padding: 8px;
+  background: var(--ik-screen);
+  border: 2px solid;
+  border-color: var(--ik-shadow) var(--ik-light) var(--ik-light) var(--ik-shadow);
+}
+.ik-status-mood-widget__emoji { font-size: 40px; line-height: 1; flex: none; }
+.ik-status-mood-widget__emoji--pop { animation: ik-status-mood-widget-pop var(--ik-pop) ease-out; }
+.ik-status-mood-widget__who, .ik-status-mood-widget__text, .ik-status-mood-widget__when { margin: 0; }
+.ik-status-mood-widget__text { margin: 2px 0; font-style: italic; overflow-wrap: anywhere; }
+.ik-status-mood-widget__when { font-size: 11px; color: #4a4a4a; }
+.ik-status-mood-widget__form { display: grid; gap: 4px; padding: 0 2px 2px; }
+.ik-status-mood-widget__picker { display: flex; flex-wrap: wrap; gap: 4px; margin: 0; padding: 2px 6px 6px; border: 2px groove var(--ik-light); }
+.ik-status-mood-widget__picker legend { padding: 0 4px; font-size: 12px; }
+.ik-status-mood-widget__picker label { position: relative; }
+.ik-status-mood-widget__picker input { position: absolute; opacity: 0; inset: 0; }
+.ik-status-mood-widget__picker span {
+  display: block;
+  width: 32px;
+  line-height: 28px;
+  text-align: center;
+  font-size: 18px;
+  background: var(--ik-face);
+  border: 2px solid;
+  border-color: var(--ik-light) var(--ik-dark) var(--ik-dark) var(--ik-light);
+  cursor: pointer;
+}
+.ik-status-mood-widget__picker input:checked + span { border-color: var(--ik-dark) var(--ik-light) var(--ik-light) var(--ik-dark); background: #fff7a8; }
+.ik-status-mood-widget__picker input:focus-visible + span,
+.ik-status-mood-widget__input:focus-visible,
+.ik-status-mood-widget__btn:focus-visible { outline: 1px dotted #000; outline-offset: 2px; box-shadow: 0 0 0 2px #fff; }
+.ik-status-mood-widget__input {
+  font: inherit;
+  padding: 3px 4px;
+  background: #fff;
+  border: 2px solid;
+  border-color: var(--ik-shadow) var(--ik-light) var(--ik-light) var(--ik-shadow);
+  box-sizing: border-box;
+  width: 100%;
+}
+.ik-status-mood-widget__btn {
+  font: inherit;
+  justify-self: end;
+  min-width: 80px;
+  padding: 3px 10px;
+  color: var(--ik-text);
+  background: var(--ik-face);
+  border: 2px solid;
+  border-color: var(--ik-light) var(--ik-dark) var(--ik-dark) var(--ik-light);
+  cursor: pointer;
+}
+.ik-status-mood-widget__btn:active { border-color: var(--ik-dark) var(--ik-light) var(--ik-light) var(--ik-dark); }
+@keyframes ik-status-mood-widget-pop {
+  0% { transform: scale(0.4) rotate(-12deg); }
+  70% { transform: scale(1.2) rotate(4deg); }
+  100% { transform: none; }
+}
+@media (prefers-reduced-motion: reduce) {
+  .ik-status-mood-widget__emoji--pop { animation: none; }
+}

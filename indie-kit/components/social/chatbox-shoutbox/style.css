@@ -1,0 +1,106 @@
+/* Demo backdrop: charcoal desktop with faint scanlines. */
+.ik-demo { margin: 0; }
+.ik-demo__stage {
+  min-height: 100vh;
+  display: grid;
+  place-items: center;
+  padding: 16px;
+  box-sizing: border-box;
+  background-color: #1b1d22;
+  background-image: repeating-linear-gradient(0deg, rgba(255, 255, 255, 0.04) 0 1px, transparent 1px 3px);
+}
+
+.ik-chatbox-shoutbox {
+  --ik-font: "Courier New", Courier, monospace;
+  --ik-bg: #05110a;
+  --ik-text: #b6f5c4;
+  --ik-dim: #6fb487;
+  --ik-bar: #0f3d22;
+  --ik-line: #1e7a45;
+  --ik-nick-1: #ffd75e;
+  --ik-nick-2: #ff8fc2;
+  --ik-nick-3: #7fd6ff;
+  --ik-nick-4: #ffa66b;
+  --ik-height: 220px;
+  font-family: var(--ik-font);
+  font-size: 13px;
+  color: var(--ik-text);
+  background: var(--ik-bg);
+  width: min(380px, 100%);
+  box-sizing: border-box;
+  border: 2px solid var(--ik-line);
+  box-shadow: 0 0 0 3px #000, 0 0 18px rgba(46, 204, 113, 0.25);
+}
+.ik-chatbox-shoutbox__bar {
+  display: flex;
+  align-items: center;
+  gap: 8px;
+  padding: 4px 8px;
+  background: var(--ik-bar);
+  border-bottom: 2px solid var(--ik-line);
+}
+.ik-chatbox-shoutbox__lamp {
+  width: 8px;
+  height: 8px;
+  background: #5dff8f;
+  box-shadow: 0 0 6px #5dff8f;
+  animation: ik-chatbox-shoutbox-blink 2s steps(1) infinite;
+}
+.ik-chatbox-shoutbox__title { margin: 0; font-size: 13px; letter-spacing: 0.05em; }
+.ik-chatbox-shoutbox__topic { margin-left: auto; font-size: 11px; color: var(--ik-dim); white-space: nowrap; overflow: hidden; text-overflow: ellipsis; min-width: 0; }
+.ik-chatbox-shoutbox__log {
+  list-style: none;
+  margin: 0;
+  padding: 6px 8px;
+  height: var(--ik-height);
+  overflow-y: auto;
+  box-sizing: border-box;
+}
+.ik-chatbox-shoutbox__line { padding: 1px 0; overflow-wrap: anywhere; }
+.ik-chatbox-shoutbox__time { color: var(--ik-dim); }
+.ik-chatbox-shoutbox__nick { font-weight: bold; color: var(--ik-nick-1); }
+.ik-chatbox-shoutbox__nick[data-n="2"] { color: var(--ik-nick-2); }
+.ik-chatbox-shoutbox__nick[data-n="3"] { color: var(--ik-nick-3); }
+.ik-chatbox-shoutbox__nick[data-n="4"] { color: var(--ik-nick-4); }
+.ik-chatbox-shoutbox__form {
+  display: flex;
+  gap: 4px;
+  padding: 6px;
+  border-top: 2px solid var(--ik-line);
+  background: var(--ik-bar);
+}
+.ik-chatbox-shoutbox__sr { position: absolute; width: 1px; height: 1px; overflow: hidden; clip-path: inset(50%); white-space: nowrap; }
+.ik-chatbox-shoutbox__nickinput,
+.ik-chatbox-shoutbox__msg {
+  font: inherit;
+  color: var(--ik-text);
+  background: var(--ik-bg);
+  border: 1px solid var(--ik-line);
+  padding: 3px 4px;
+  min-width: 0;
+  box-sizing: border-box;
+}
+.ik-chatbox-shoutbox__nickinput { width: 5.5em; flex: none; }
+.ik-chatbox-shoutbox__msg { flex: 1; }
+.ik-chatbox-shoutbox__btn {
+  font: inherit;
+  font-weight: bold;
+  color: #05110a;
+  background: var(--ik-text);
+  border: 2px solid;
+  border-color: #eafff0 #4c8a62 #4c8a62 #eafff0;
+  padding: 2px 8px;
+  cursor: pointer;
+}
+.ik-chatbox-shoutbox__btn:active { border-color: #4c8a62 #eafff0 #eafff0 #4c8a62; }
+.ik-chatbox-shoutbox__log:focus-visible,
+.ik-chatbox-shoutbox__nickinput:focus-visible,
+.ik-chatbox-shoutbox__msg:focus-visible,
+.ik-chatbox-shoutbox__btn:focus-visible { outline: 2px solid #ffd75e; outline-offset: 1px; }
+@keyframes ik-chatbox-shoutbox-blink {
+  0%, 60% { opacity: 1; }
+  61%, 100% { opacity: 0.35; }
+}
+@media (prefers-reduced-motion: reduce) {
+  .ik-chatbox-shoutbox__lamp { animation: none; }
+}

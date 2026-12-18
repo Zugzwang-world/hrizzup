@@ -1,0 +1,35 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Shoutbox - indie-kit</title>
+<link rel="stylesheet" href="style.css">
+</head>
+<body class="ik-demo">
+<main class="ik-demo__stage">
+<!-- ik:start -->
+<section class="ik-chatbox-shoutbox" data-ik-max="30" aria-label="Shoutbox">
+  <header class="ik-chatbox-shoutbox__bar">
+    <span class="ik-chatbox-shoutbox__lamp" aria-hidden="true"></span>
+    <h2 class="ik-chatbox-shoutbox__title">#shoutbox</h2>
+    <span class="ik-chatbox-shoutbox__topic">be nice, it's 3am somewhere</span>
+  </header>
+  <ul class="ik-chatbox-shoutbox__log" role="log" aria-live="polite" tabindex="0" aria-label="Recent shouts">
+    <li class="ik-chatbox-shoutbox__line"><span class="ik-chatbox-shoutbox__time">02:41</span> <b class="ik-chatbox-shoutbox__nick" data-n="1">&lt;sodium&gt;</b> anyone else's cursor trail still stuck on a comet</li>
+    <li class="ik-chatbox-shoutbox__line"><span class="ik-chatbox-shoutbox__time">02:43</span> <b class="ik-chatbox-shoutbox__nick" data-n="2">&lt;halfpipe&gt;</b> that's a feature</li>
+    <li class="ik-chatbox-shoutbox__line"><span class="ik-chatbox-shoutbox__time">02:47</span> <b class="ik-chatbox-shoutbox__nick" data-n="3">&lt;gullbot&gt;</b> *squawk* welcome to the box. type below and hit enter.</li>
+  </ul>
+  <form class="ik-chatbox-shoutbox__form" autocomplete="off">
+    <label class="ik-chatbox-shoutbox__sr" for="ik-sb-nick">Nickname</label>
+    <input class="ik-chatbox-shoutbox__nickinput" id="ik-sb-nick" maxlength="12" value="guest" aria-label="Nickname">
+    <label class="ik-chatbox-shoutbox__sr" for="ik-sb-msg">Message</label>
+    <input class="ik-chatbox-shoutbox__msg" id="ik-sb-msg" maxlength="100" placeholder="shout something..." required>
+    <button class="ik-chatbox-shoutbox__btn" type="submit">SEND</button>
+  </form>
+</section>
+<!-- ik:end -->
+</main>
+<script src="script.js"></script>
+</body>
+</html>

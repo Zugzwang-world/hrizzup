@@ -1,0 +1,35 @@
+{
+  "id": "layouts/sidebar-left-classic",
+  "name": "Sidebar left (classic)",
+  "category": "layouts",
+  "pattern": "sidebar-left-classic",
+  "summary": "Page shell with a banner header, fixed-width left navigation column, bordered content boxes and a footer; one column on phones.",
+  "tags": ["layout", "sidebar", "navigation", "page-shell", "header", "footer"],
+  "aesthetics": ["web1", "90s", "handmade"],
+  "provenance": "common-pattern",
+  "sources": [],
+  "tokens": {
+    "--ik-font": "page font stack",
+    "--ik-nav-width": "width of the left navigation column",
+    "--ik-page-bg": "page background",
+    "--ik-ink": "main text colour",
+    "--ik-header-bg": "header, box title and footer background",
+    "--ik-header-ink": "text on the header",
+    "--ik-accent": "accent for shadows, rules and headings",
+    "--ik-nav-bg": "navigation column background",
+    "--ik-box-border": "border colour of boxes and page edges",
+    "--ik-link": "link colour"
+  },
+  "slots": [
+    "site title and tagline",
+    "banner logo (inline SVG)",
+    "nav links",
+    "sidebar widgets",
+    "content boxes",
+    "footer text"
+  ],
+  "js": false,
+  "motion": "none",
+  "a11y": "Landmarks for header, nav, main and footer, the current page marked with aria-current, visible dashed focus outline; no motion.",
+  "seen_on": []
+}

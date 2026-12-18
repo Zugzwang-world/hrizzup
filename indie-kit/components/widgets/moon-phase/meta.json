@@ -1,0 +1,27 @@
+{
+  "id": "widgets/moon-phase",
+  "name": "Moon phase",
+  "category": "widgets",
+  "pattern": "moon-phase",
+  "summary": "An SVG moon whose lit shape is computed locally from the date, with phase name, percent lit, next full and new moon and a date picker.",
+  "tags": ["moon", "phase", "astronomy", "svg", "date", "sidebar"],
+  "aesthetics": ["vaporwave", "space", "dreamcore"],
+  "provenance": "common-pattern",
+  "sources": [],
+  "tokens": {
+    "--ik-sky": "panel background",
+    "--ik-border": "panel border and shadow accent",
+    "--ik-lit": "lit moon colour",
+    "--ik-lit-crater": "crater colour on the lit side",
+    "--ik-dark": "unlit moon colour",
+    "--ik-text": "text colour",
+    "--ik-accent": "labels and buttons",
+    "--ik-font": "font",
+    "--ik-size": "moon width"
+  },
+  "slots": ["panel title", "jokes list in script.js", "hemisphere (data-ik-hemisphere north or south)"],
+  "js": true,
+  "motion": "none",
+  "a11y": "The SVG label states the phase and percent lit; the date input and button are native controls with visible focus; nothing moves.",
+  "seen_on": []
+}

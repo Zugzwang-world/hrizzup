@@ -1,0 +1,37 @@
+{
+  "id": "decorations/sticker-pack",
+  "name": "Sticker pack",
+  "category": "decorations",
+  "pattern": "sticker-pack",
+  "summary": "Six die-cut SVG stickers with a white edge that drag around a laptop lid and peel up on click.",
+  "tags": ["stickers", "die-cut", "peel", "drag", "decoration", "laptop"],
+  "aesthetics": ["kawaii", "handmade", "maximalist", "y2k"],
+  "provenance": "common-pattern",
+  "sources": [],
+  "tokens": {
+    "--ik-board": "lid colour",
+    "--ik-board-2": "lid shade colour",
+    "--ik-paper": "die-cut border colour",
+    "--ik-cut": "die-cut border thickness",
+    "--ik-lift": "peel lift height",
+    "--ik-accent": "focus outline colour",
+    "--ik-font": "font stack",
+    "--ik-height": "lid height"
+  },
+  "slots": ["stickers (inline SVG buttons)", "heading", "status messages"],
+  "js": true,
+  "motion": "css",
+  "a11y": "Stickers are labelled buttons movable by pointer or arrow keys, peeled with Enter or Space, announced in a live region; reduced motion removes the transitions.",
+  "seen_on": [
+    {
+      "site": "frammyjammy.com",
+      "url": "https://frammyjammy.com/",
+      "note": "Rows of sticker images used as section decoration."
+    },
+    {
+      "site": "fuchi.neocities.org",
+      "url": "https://fuchi.neocities.org/",
+      "note": "Sticker graphic linking out to a sticker-book site."
+    }
+  ]
+}

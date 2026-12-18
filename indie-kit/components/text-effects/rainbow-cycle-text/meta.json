@@ -1,0 +1,36 @@
+{
+  "id": "text-effects/rainbow-cycle-text",
+  "name": "Rainbow cycle text",
+  "category": "text-effects",
+  "pattern": "rainbow-cycle-text",
+  "summary": "Per-letter rainbow colour wave on a headline, with a pause button.",
+  "tags": ["rainbow", "colour", "letters", "headline", "cycle", "wave"],
+  "aesthetics": ["90s", "y2k", "arcade"],
+  "provenance": "common-pattern",
+  "sources": [],
+  "tokens": {
+    "--ik-font": "headline font",
+    "--ik-bg": "panel colour",
+    "--ik-border": "frame colour",
+    "--ik-c1": "cycle colour 1",
+    "--ik-c2": "cycle colour 2",
+    "--ik-c3": "cycle colour 3",
+    "--ik-c4": "cycle colour 4",
+    "--ik-c5": "cycle colour 5",
+    "--ik-c6": "cycle colour 6",
+    "--ik-text": "normal text colour",
+    "--ik-speed": "one full cycle",
+    "--ik-size": "headline size"
+  },
+  "slots": ["headline text", "small line", "body line", "letter offset (data-ik-step)"],
+  "js": true,
+  "motion": "css",
+  "a11y": "Headline text is kept in aria-label with letters hidden; a pause button with aria-pressed; reduced motion freezes a static rainbow.",
+  "seen_on": [
+    {
+      "site": "frammyjammy.com",
+      "url": "https://frammyjammy.com/settings",
+      "note": "Rainbow animated text that the settings page can disable."
+    }
+  ]
+}

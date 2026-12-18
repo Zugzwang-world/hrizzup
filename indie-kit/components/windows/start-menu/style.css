@@ -1,0 +1,136 @@
+/* Demo backdrop: mint and lavender checks, a vaporwave tablecloth. */
+.ik-demo { margin: 0; }
+.ik-demo__stage {
+  min-height: 100vh;
+  box-sizing: border-box;
+  padding: 24px;
+  display: grid;
+  place-items: center;
+  background-color: #cfeee4;
+  background-image:
+    linear-gradient(45deg, #d9ccff 25%, transparent 25% 75%, #d9ccff 75%),
+    linear-gradient(45deg, #d9ccff 25%, transparent 25% 75%, #d9ccff 75%);
+  background-size: 48px 48px;
+  background-position: 0 0, 24px 24px;
+}
+
+/* Component */
+.ik-start-menu {
+  --ik-font: "Trebuchet MS", Verdana, sans-serif;
+  --ik-ink: #2a1a55;
+  --ik-menu: #f4eaff;
+  --ik-menu-edge: #3b2a6b;
+  --ik-hover: #3b2a6b;
+  --ik-hover-text: #ffffff;
+  --ik-side-top: #ff8fd0;
+  --ik-side-bottom: #7a5cff;
+  --ik-bar-a: #ff9ad5;
+  --ik-bar-b: #a58bff;
+  --ik-start: #9ff3d9;
+  --ik-sky-a: #ff7eb6;
+  --ik-sky-b: #ffcf8a;
+  --ik-sky-c: #5b3f9e;
+  box-sizing: border-box;
+  position: relative;
+  width: 100%;
+  max-width: 720px;
+  font-family: var(--ik-font);
+  font-size: 14px;
+  color: var(--ik-ink);
+  border: 3px solid var(--ik-menu-edge);
+  box-shadow: 6px 6px 0 var(--ik-menu-edge);
+}
+.ik-start-menu *, .ik-start-menu *::before, .ik-start-menu *::after { box-sizing: border-box; }
+.ik-start-menu__desk {
+  position: relative;
+  height: 400px;
+  overflow: visible;
+  background:
+    repeating-linear-gradient(90deg, #ffffff22 0 1px, transparent 1px 40px),
+    linear-gradient(var(--ik-sky-c) 0, var(--ik-sky-a) 45%, var(--ik-sky-b) 70%, var(--ik-sky-c) 70.2%, #2b1b5c 100%);
+}
+.ik-start-menu__sun { position: absolute; left: 62%; top: 22%; width: 120px; height: 120px; border-radius: 50%; background: repeating-linear-gradient(#ffe29a 0 14px, transparent 14px 18px) , radial-gradient(circle, #ffe29a, #ff9a6b); background-blend-mode: normal; opacity: 0.9; clip-path: circle(50%); max-width: 30%; aspect-ratio: 1; height: auto; }
+.ik-start-menu__welcome { position: absolute; left: 16px; top: 14px; margin: 0; padding: 6px 12px; font-size: 18px; font-weight: bold; color: #ffffff; background: rgba(42, 26, 85, 0.85); border: 2px solid #ffffff; }
+.ik-start-menu__welcome span { font-size: 12px; font-weight: normal; }
+.ik-start-menu__note { position: absolute; right: 12px; bottom: 12px; margin: 0; padding: 3px 8px; max-width: 70%; color: var(--ik-ink); background: var(--ik-menu); border: 2px solid var(--ik-menu-edge); }
+.ik-start-menu__off { position: absolute; inset: 0; z-index: 30; display: grid; place-content: center; gap: 12px; padding: 12px; text-align: center; color: #ffcf8a; background: #0b0618; font-family: "Courier New", Courier, monospace; font-size: 17px; }
+.ik-start-menu__off[hidden] { display: none; }
+.ik-start-menu__off p { margin: 0; }
+.ik-start-menu__wake { justify-self: center; font: inherit; padding: 4px 14px; color: #0b0618; background: #ffcf8a; border: 0; cursor: pointer; }
+.ik-start-menu__wake:focus-visible,
+.ik-start-menu__start:focus-visible,
+.ik-start-menu__item:focus-visible { outline: 3px solid #ffd400; outline-offset: -3px; }
+.ik-start-menu__menu {
+  position: absolute;
+  left: 0;
+  bottom: 0;
+  z-index: 20;
+  display: flex;
+  background: var(--ik-menu);
+  border: 3px solid var(--ik-menu-edge);
+  border-left-width: 0;
+  box-shadow: 5px 5px 0 rgba(42, 26, 85, 0.6);
+}
+.ik-start-menu__menu[hidden] { display: none; }
+.ik-start-menu__side { flex: none; width: 34px; display: flex; align-items: flex-end; justify-content: center; padding: 8px 0; background: linear-gradient(var(--ik-side-top), var(--ik-side-bottom)); }
+.ik-start-menu__side span { writing-mode: vertical-rl; transform: rotate(180deg); font-family: Impact, "Arial Narrow Bold", sans-serif; font-size: 20px; letter-spacing: 0.12em; color: #ffffff; text-shadow: 2px 2px 0 #3b2a6b; }
+.ik-start-menu__list, .ik-start-menu__sub { margin: 0; padding: 3px; list-style: none; }
+.ik-start-menu__list { min-width: 190px; }
+.ik-start-menu__li { position: relative; }
+.ik-start-menu__item {
+  position: relative;
+  display: flex;
+  align-items: center;
+  gap: 10px;
+  width: 100%;
+  padding: 8px 10px 8px 12px;
+  font: inherit;
+  color: var(--ik-ink);
+  text-align: left;
+  background: none;
+  border: 0;
+  cursor: pointer;
+  white-space: nowrap;
+}
+.ik-start-menu__list > .ik-start-menu__li > .ik-start-menu__item { font-size: 15px; padding: 11px 12px; }
+.ik-start-menu__glyph { width: 20px; text-align: center; font-size: 18px; }
+.ik-start-menu__arrow { margin-left: auto; width: 0; height: 0; border: 5px solid transparent; border-left: 7px solid currentColor; border-right: 0; }
+.ik-start-menu__item:hover,
+.ik-start-menu__li--open > .ik-start-menu__item { color: var(--ik-hover-text); background: var(--ik-hover); }
+.ik-start-menu__sub {
+  display: none;
+  position: absolute;
+  left: 100%;
+  top: -6px;
+  min-width: 180px;
+  background: var(--ik-menu);
+  border: 3px solid var(--ik-menu-edge);
+  box-shadow: 5px 5px 0 rgba(42, 26, 85, 0.6);
+  z-index: 25;
+}
+.ik-start-menu__li--open > .ik-start-menu__sub { display: block; }
+.ik-start-menu__rule { height: 0; margin: 4px 6px; border-top: 2px solid var(--ik-menu-edge); border-bottom: 2px solid #ffffff; }
+.ik-start-menu__taskbar { display: flex; align-items: center; justify-content: space-between; gap: 8px; padding: 5px 8px; background: linear-gradient(var(--ik-bar-a), var(--ik-bar-b)); border-top: 3px solid var(--ik-menu-edge); }
+.ik-start-menu__start {
+  font: inherit;
+  font-weight: bold;
+  font-size: 15px;
+  padding: 5px 16px;
+  color: var(--ik-ink);
+  background: var(--ik-start);
+  border: 3px solid var(--ik-menu-edge);
+  border-radius: 14px 14px 14px 4px;
+  box-shadow: 2px 2px 0 var(--ik-menu-edge);
+  cursor: pointer;
+}
+.ik-start-menu__start[aria-expanded="true"] { transform: translate(2px, 2px); box-shadow: none; background: #7de6c4; }
+.ik-start-menu__tray { display: flex; align-items: center; gap: 8px; padding: 3px 10px; color: var(--ik-ink); font-weight: bold; background: #f4eaff; border: 2px inset #a58bff; }
+@media (max-width: 560px) {
+  .ik-start-menu__menu { max-width: 100%; }
+  .ik-start-menu__list { min-width: 0; width: 100%; }
+  .ik-start-menu__sub { position: static; min-width: 0; box-shadow: none; border-width: 0 0 0 3px; margin-left: 14px; }
+  .ik-start-menu__item { white-space: normal; }
+}
+@media (prefers-reduced-motion: reduce) {
+  .ik-start-menu * { transition: none !important; animation: none !important; }
+}

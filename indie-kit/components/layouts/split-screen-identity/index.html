@@ -1,0 +1,63 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Split-screen identity - indie-kit</title>
+<link rel="stylesheet" href="style.css">
+</head>
+<body class="ik-demo">
+<main class="ik-demo__stage">
+<!-- ik:start -->
+<div class="ik-split-screen-identity" data-ik-palette="0">
+  <section class="ik-split-screen-identity__identity" aria-label="Who this is">
+    <svg class="ik-split-screen-identity__art" viewBox="0 0 200 160" preserveAspectRatio="xMidYMax meet" aria-hidden="true" xmlns="http://www.w3.org/2000/svg">
+      <rect x="0" y="146" width="200" height="14" class="ik-split-screen-identity__shelf"/>
+      <path d="M30 146 C14 120 18 96 34 84 L34 70 H58 V84 C74 96 78 120 62 146Z" class="ik-split-screen-identity__vase-a"/>
+      <path d="M86 146 C80 126 82 104 92 90 C84 80 88 62 100 62 C112 62 116 80 108 90 C118 104 120 126 114 146Z" class="ik-split-screen-identity__vase-b"/>
+      <path d="M130 146 L134 100 H168 L172 146Z" class="ik-split-screen-identity__vase-c"/>
+      <ellipse cx="151" cy="100" rx="17" ry="5" class="ik-split-screen-identity__vase-d"/>
+      <circle cx="46" cy="104" r="6" class="ik-split-screen-identity__dot"/>
+      <circle cx="100" cy="112" r="7" class="ik-split-screen-identity__dot"/>
+      <path d="M138 118 H164 M137 128 H165" class="ik-split-screen-identity__stripe"/>
+      <circle cx="170" cy="26" r="14" class="ik-split-screen-identity__sun"/>
+    </svg>
+    <div class="ik-split-screen-identity__who">
+      <p class="ik-split-screen-identity__role">ceramicist &middot; tea-bowl enthusiast</p>
+      <h1 class="ik-split-screen-identity__name">Odile<br>Marchetti-Wu</h1>
+      <p class="ik-split-screen-identity__place">Studio 4, behind the bakery</p>
+      <button type="button" class="ik-split-screen-identity__shuffle" data-ik-shuffle>Shuffle glaze</button>
+    </div>
+  </section>
+
+  <div class="ik-split-screen-identity__content">
+    <nav class="ik-split-screen-identity__nav" aria-label="Sections">
+      <a href="#" aria-current="page">About</a>
+      <a href="#">Work</a>
+      <a href="#">Shop</a>
+      <a href="#">Contact</a>
+    </nav>
+    <section class="ik-split-screen-identity__section">
+      <h2>About</h2>
+      <p>I throw pots, mostly bowls, mostly slightly wonky. I fire them in a kiln named Gertrude who has strong feelings about weather. Everything is food-safe, dishwasher-hopeful and made in small batches of eleven (the twelfth always cracks).</p>
+    </section>
+    <section class="ik-split-screen-identity__section">
+      <h2>Work in progress</h2>
+      <ul class="ik-split-screen-identity__list">
+        <li><b>Tide bowls</b> - speckled, with a wave rim</li>
+        <li><b>Moth mugs</b> - handles shaped like folded wings</li>
+        <li><b>The big jug</b> - for people who mean it about tea</li>
+      </ul>
+    </section>
+    <section class="ik-split-screen-identity__section">
+      <h2>Next kiln opening</h2>
+      <p>Saturday the 9th, noon. Come early for the seconds shelf; every flaw has a story and a discount.</p>
+    </section>
+    <footer class="ik-split-screen-identity__footer"><p>Say hi: <a href="#">odile at the-bakery-studio</a></p></footer>
+  </div>
+</div>
+<!-- ik:end -->
+</main>
+<script src="script.js"></script>
+</body>
+</html>

@@ -1,0 +1,41 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Skinned compact player - indie-kit</title>
+<link rel="stylesheet" href="style.css">
+</head>
+<body class="ik-demo">
+<main class="ik-demo__stage">
+<!-- ik:start -->
+<section class="ik-player-skinned-compact" data-ik-tracks="1,4,2,6,0,5" aria-label="Wavelet desktop player">
+  <header class="ik-player-skinned-compact__titlebar">
+    <span class="ik-player-skinned-compact__logo" aria-hidden="true">&#9650;</span>
+    <span class="ik-player-skinned-compact__app">WAVELET 1.0 <i>(registered to: you)</i></span>
+    <button class="ik-player-skinned-compact__shade" type="button" aria-expanded="true" aria-label="Roll up window">_</button>
+  </header>
+  <div class="ik-player-skinned-compact__body">
+    <div class="ik-player-skinned-compact__screen">
+      <div class="ik-player-skinned-compact__clock"><span class="ik-player-skinned-compact__ghost" aria-hidden="true">8:88</span><output class="ik-player-skinned-compact__time">0:00</output></div>
+      <div class="ik-player-skinned-compact__eq" aria-hidden="true"></div>
+      <div class="ik-player-skinned-compact__ticker"><span class="ik-player-skinned-compact__title">title</span></div>
+      <p class="ik-player-skinned-compact__info">128 kbps &middot; 22 kHz &middot; <b>SYNTH</b> &middot; <span class="ik-player-skinned-compact__num">1/6</span></p>
+    </div>
+    <input class="ik-player-skinned-compact__seek" type="range" min="0" max="1000" value="0" aria-label="Seek">
+    <div class="ik-player-skinned-compact__row">
+      <button class="ik-player-skinned-compact__btn ik-player-skinned-compact__prev" type="button" aria-label="Previous">|&#9664;</button>
+      <button class="ik-player-skinned-compact__btn ik-player-skinned-compact__play" type="button" aria-label="Play">&#9654;</button>
+      <button class="ik-player-skinned-compact__btn ik-player-skinned-compact__pause" type="button" aria-label="Pause">&#10074;&#10074;</button>
+      <button class="ik-player-skinned-compact__btn ik-player-skinned-compact__stop" type="button" aria-label="Stop">&#9632;</button>
+      <button class="ik-player-skinned-compact__btn ik-player-skinned-compact__next" type="button" aria-label="Next">&#9654;|</button>
+      <button class="ik-player-skinned-compact__tog ik-player-skinned-compact__shuf" type="button" aria-pressed="false">SHUF</button>
+      <label class="ik-player-skinned-compact__vol">VOL<input class="ik-player-skinned-compact__volume" type="range" min="0" max="100" value="70"></label>
+    </div>
+  </div>
+</section>
+<!-- ik:end -->
+</main>
+<script src="script.js"></script>
+</body>
+</html>

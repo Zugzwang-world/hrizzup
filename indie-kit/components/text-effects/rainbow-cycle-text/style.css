@@ -1,0 +1,93 @@
+/* Demo backdrop: a checkered rink floor in near-black. */
+.ik-demo { margin: 0; }
+.ik-demo__stage {
+  min-height: 100vh;
+  display: grid;
+  place-items: center;
+  padding: 24px;
+  box-sizing: border-box;
+  background-color: #0b0818;
+  background-image:
+    linear-gradient(45deg, #17122e 25%, transparent 25%, transparent 75%, #17122e 75%),
+    linear-gradient(45deg, #17122e 25%, transparent 25%, transparent 75%, #17122e 75%);
+  background-size: 56px 56px;
+  background-position: 0 0, 28px 28px;
+}
+
+.ik-rainbow-cycle-text {
+  --ik-font: Impact, "Arial Narrow Bold", sans-serif;
+  --ik-bg: #120d26;
+  --ik-border: #ff4fa3;
+  --ik-c1: #ff5a5a;
+  --ik-c2: #ffb347;
+  --ik-c3: #fff25a;
+  --ik-c4: #5aff8c;
+  --ik-c5: #5ad1ff;
+  --ik-c6: #c58bff;
+  --ik-text: #e8e2ff;
+  --ik-speed: 3.2s;
+  --ik-size: clamp(2rem, 10vw, 4.2rem);
+  font-family: var(--ik-font);
+  width: min(100%, 640px);
+  box-sizing: border-box;
+  padding: 18px 18px 16px;
+  text-align: center;
+  background: var(--ik-bg);
+  color: var(--ik-text);
+  border: 4px double var(--ik-border);
+  box-shadow: 0 0 0 3px var(--ik-bg), 0 0 22px rgba(255, 79, 163, 0.55);
+}
+.ik-rainbow-cycle-text__small {
+  margin: 0;
+  font-family: "Trebuchet MS", sans-serif;
+  font-size: 0.9rem;
+  letter-spacing: 0.3em;
+  text-transform: uppercase;
+  color: var(--ik-c3);
+}
+.ik-rainbow-cycle-text__title {
+  margin: 6px 0 10px;
+  font-size: var(--ik-size);
+  font-weight: normal;
+  line-height: 1.05;
+  letter-spacing: 0.04em;
+  text-transform: uppercase;
+  text-wrap: balance;
+}
+.ik-rainbow-cycle-text__word { display: inline-block; white-space: nowrap; }
+.ik-rainbow-cycle-text__ch {
+  display: inline-block;
+  animation: ik-rainbow-cycle-text-hue var(--ik-speed) linear infinite;
+  animation-delay: calc(var(--i, 0) * var(--ik-step, -0.12s));
+}
+.ik-rainbow-cycle-text--paused .ik-rainbow-cycle-text__ch { animation-play-state: paused; }
+.ik-rainbow-cycle-text__line { margin: 0 0 12px; font-family: "Trebuchet MS", sans-serif; font-size: 1rem; line-height: 1.4; }
+.ik-rainbow-cycle-text__btn {
+  font: bold 0.85rem "Trebuchet MS", sans-serif;
+  padding: 6px 14px;
+  color: #120d26;
+  background: var(--ik-c3);
+  border: 3px solid;
+  border-color: #fffbb0 #8a7d00 #8a7d00 #fffbb0;
+  cursor: pointer;
+}
+.ik-rainbow-cycle-text__btn:active { border-color: #8a7d00 #fffbb0 #fffbb0 #8a7d00; }
+.ik-rainbow-cycle-text__btn:focus-visible { outline: 3px solid var(--ik-c5); outline-offset: 3px; }
+
+@keyframes ik-rainbow-cycle-text-hue {
+  0%, 100% { color: var(--ik-c1); }
+  16.6% { color: var(--ik-c2); }
+  33.3% { color: var(--ik-c3); }
+  50% { color: var(--ik-c4); }
+  66.6% { color: var(--ik-c5); }
+  83.3% { color: var(--ik-c6); }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .ik-rainbow-cycle-text__ch { animation: none; color: var(--ik-c3); }
+  .ik-rainbow-cycle-text__ch:nth-child(6n + 1) { color: var(--ik-c1); }
+  .ik-rainbow-cycle-text__ch:nth-child(6n + 2) { color: var(--ik-c2); }
+  .ik-rainbow-cycle-text__ch:nth-child(6n + 4) { color: var(--ik-c4); }
+  .ik-rainbow-cycle-text__ch:nth-child(6n + 5) { color: var(--ik-c5); }
+  .ik-rainbow-cycle-text__ch:nth-child(6n) { color: var(--ik-c6); }
+}

@@ -1,0 +1,35 @@
+{
+  "id": "layouts/bento-grid-home",
+  "name": "Bento grid home",
+  "category": "layouts",
+  "pattern": "bento-grid-home",
+  "summary": "A homepage made of chunky little boxes for about, status, local time, links, updates, a drawing and a high-five button.",
+  "tags": ["layout", "bento", "grid", "homepage", "tiles", "portfolio"],
+  "aesthetics": ["handmade", "zine", "minimal"],
+  "provenance": "common-pattern",
+  "sources": [],
+  "tokens": {
+    "--ik-font": "page font stack",
+    "--ik-ink": "text colour",
+    "--ik-border": "tile border and shadow colour",
+    "--ik-tile-a": "about tile colour",
+    "--ik-tile-b": "status tile colour",
+    "--ik-tile-c": "high-five tile colour",
+    "--ik-tile-d": "clock tile colour",
+    "--ik-tile-e": "links tile and highlight colour",
+    "--ik-gap": "gap between tiles",
+    "--ik-shadow": "tile hard shadow"
+  },
+  "slots": [
+    "name and bio",
+    "status text",
+    "link list",
+    "update items",
+    "inline SVG drawing",
+    "high-five label"
+  ],
+  "js": true,
+  "motion": "css",
+  "a11y": "Tiles are sections or nav with headings; the high-five is a native button; the drawing has an aria-label; the pulsing dot and press effect stop under reduced motion; nothing flashes.",
+  "seen_on": []
+}

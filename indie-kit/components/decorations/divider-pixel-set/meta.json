@@ -1,0 +1,42 @@
+{
+  "id": "decorations/divider-pixel-set",
+  "name": "Pixel dividers",
+  "category": "decorations",
+  "pattern": "divider-pixel-set",
+  "summary": "Six pixel-art horizontal rules - hearts, checker, zigzag, stars, vine, gems - as recolourable masks.",
+  "tags": ["divider", "pixel", "hr", "separator", "set", "retro"],
+  "aesthetics": ["pixel", "web1", "kawaii"],
+  "provenance": "common-pattern",
+  "sources": [],
+  "tokens": {
+    "--ik-ink": "gradient start colour",
+    "--ik-ink-2": "gradient middle colour",
+    "--ik-px": "size of one pixel",
+    "--ik-tile-w": "tile width in pixels",
+    "--ik-tile-h": "tile height in pixels",
+    "--ik-shape": "mask tile (inline SVG)",
+    "--ik-width": "line width",
+    "--ik-gap": "space above and below"
+  },
+  "slots": ["variant modifier class"],
+  "js": false,
+  "motion": "none",
+  "a11y": "A plain hr, announced as a separator and not focusable; no motion; colour is decorative only.",
+  "seen_on": [
+    {
+      "site": "neonaut.neocities.org",
+      "url": "https://neonaut.neocities.org/",
+      "note": "Succulent divider image."
+    },
+    {
+      "site": "seafare.neocities.org",
+      "url": "https://seafare.neocities.org/",
+      "note": "Decorative GIF/image dividers with sea motifs (shells, sun)."
+    },
+    {
+      "site": "vanillamilkshake.neocities.org",
+      "url": "https://vanillamilkshake.neocities.org/",
+      "note": "Repeated strips of petals, snowflakes and tiny pixel images used as dividers."
+    }
+  ]
+}

@@ -1,0 +1,88 @@
+/* Demo backdrop: pond-green tiles with a little lily-pad dot. */
+.ik-demo { margin: 0; }
+.ik-demo__stage {
+  min-height: 100vh;
+  display: grid;
+  place-items: center;
+  padding: 24px;
+  box-sizing: border-box;
+  background-color: #0f4d3a;
+  background-image:
+    radial-gradient(circle at 30% 30%, #1d7a58 0 5px, transparent 6px),
+    linear-gradient(45deg, #0c4332 25%, transparent 25% 75%, #0c4332 75%);
+  background-size: 48px 48px, 24px 24px;
+}
+
+.ik-blink-text {
+  --ik-font: "Comic Sans MS", "Comic Neue", "Chalkboard SE", cursive;
+  --ik-sign-bg: #fff3b0;
+  --ik-ink: #1b1b1b;
+  --ik-hazard-a: #ffcc00;
+  --ik-hazard-b: #1b1b1b;
+  --ik-blink-color: #b00020;
+  --ik-blink-alt: #0b4fb3;
+  --ik-period: 1.2s;
+  --ik-size: 1.05rem;
+  position: relative;
+  width: min(100%, 460px);
+  font-family: var(--ik-font);
+  color: var(--ik-ink);
+}
+.ik-blink-text__stop { position: absolute; right: 12px; bottom: 14px; width: 18px; height: 18px; margin: 0; z-index: 1; }
+.ik-blink-text__stop:focus-visible { outline: 3px solid var(--ik-blink-alt); outline-offset: 2px; }
+.ik-blink-text__sign {
+  padding: 14px 14px 12px;
+  background: var(--ik-sign-bg);
+  border: 4px solid var(--ik-ink);
+  box-shadow: 6px 6px 0 rgba(0, 0, 0, 0.45);
+  font-size: var(--ik-size);
+  line-height: 1.5;
+}
+.ik-blink-text__hazard {
+  margin: -14px -14px 12px;
+  padding: 10px 8px;
+  text-align: center;
+  font-size: 1.35rem;
+  font-weight: bold;
+  letter-spacing: 0.06em;
+  background: repeating-linear-gradient(-45deg, var(--ik-hazard-a) 0 14px, var(--ik-hazard-b) 14px 28px);
+}
+.ik-blink-text__hazard .ik-blink-text__blink {
+  padding: 2px 10px;
+  background: var(--ik-hazard-a);
+  border: 2px solid var(--ik-ink);
+}
+.ik-blink-text__body { margin: 0 0 10px; }
+.ik-blink-text__label { display: block; margin-right: 28px; font-size: 0.8rem; }
+
+.ik-blink-text__blink {
+  color: var(--ik-blink-color);
+  font-weight: bold;
+  animation: ik-blink-text-hard var(--ik-period) steps(1, end) infinite;
+}
+.ik-blink-text__hazard .ik-blink-text__blink { color: var(--ik-ink); }
+.ik-blink-text__blink--new { animation-delay: -0.4s; }
+.ik-blink-text__blink--soft {
+  color: var(--ik-blink-alt);
+  animation-name: ik-blink-text-soft;
+  animation-timing-function: ease-in-out;
+}
+.ik-blink-text__blink--odd {
+  color: var(--ik-blink-alt);
+  animation-duration: calc(var(--ik-period) * 1.7);
+}
+.ik-blink-text__stop:checked ~ .ik-blink-text__sign .ik-blink-text__blink { animation: none; }
+
+/* Never faster than once a second: on for most of the cycle, off for a short beat. */
+@keyframes ik-blink-text-hard {
+  0%, 62% { opacity: 1; }
+  62.1%, 100% { opacity: 0; }
+}
+@keyframes ik-blink-text-soft {
+  0%, 100% { opacity: 1; }
+  50% { opacity: 0.25; }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .ik-blink-text__blink { animation: none; text-decoration: underline wavy; }
+}

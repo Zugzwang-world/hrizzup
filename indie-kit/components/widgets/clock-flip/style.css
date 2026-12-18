@@ -1,0 +1,58 @@
+/* Demo backdrop: 70s wood-grain shelf. */
+.ik-demo { margin: 0; }
+.ik-demo__stage {
+  min-height: 100vh;
+  display: grid;
+  place-items: center;
+  padding: 24px;
+  box-sizing: border-box;
+  background-color: #7a4a26;
+  background-image:
+    repeating-linear-gradient(90deg, rgba(60, 28, 8, 0.28) 0 2px, transparent 2px 9px),
+    repeating-linear-gradient(90deg, rgba(255, 190, 120, 0.1) 0 1px, transparent 1px 23px);
+}
+
+.ik-clock-flip {
+  --ik-body: #e8641b;
+  --ik-body-dark: #a8420c;
+  --ik-card: #1c1a19;
+  --ik-card-edge: #060606;
+  --ik-digit: #f7ead2;
+  --ik-flip-time: 0.5s;
+  --ik-font: "Trebuchet MS", sans-serif;
+  --ik-card-w: clamp(30px, 9vw, 64px);
+  --ik-card-h: calc(var(--ik-card-w) * 1.5);
+  font-family: var(--ik-font);
+  max-width: 100%;
+  padding: 16px 16px 12px;
+  background: var(--ik-body);
+  border: 4px solid var(--ik-body-dark);
+  border-radius: 18px 18px 6px 6px;
+  box-shadow: inset 0 4px 0 rgba(255, 255, 255, 0.35), 0 10px 0 var(--ik-body-dark), 0 18px 0 rgba(0, 0, 0, 0.35);
+}
+.ik-clock-flip__sr { position: absolute; width: 1px; height: 1px; overflow: hidden; clip-path: inset(50%); margin: 0; }
+.ik-clock-flip__deck { display: flex; align-items: center; justify-content: center; gap: calc(var(--ik-card-w) * 0.08); padding: 10px; background: #2a1a10; border-radius: 6px; box-shadow: inset 0 3px 8px #000; }
+.ik-clock-flip__group { display: flex; gap: 3px; margin-right: calc(var(--ik-card-w) * 0.2); }
+.ik-clock-flip__group:last-child { margin-right: 0; }
+.ik-clock-flip__group--sec { transform: scale(0.7); transform-origin: left center; margin-right: calc(var(--ik-card-w) * -0.6); }
+.ik-clock-flip__card { position: relative; display: block; width: var(--ik-card-w); height: var(--ik-card-h); perspective: 400px; font: bold calc(var(--ik-card-h) * 0.78)/var(--ik-card-h) var(--ik-font); color: var(--ik-digit); }
+.ik-clock-flip__half, .ik-clock-flip__flap { position: absolute; left: 0; right: 0; height: 50%; overflow: hidden; background: var(--ik-card); text-align: center; backface-visibility: hidden; border: 1px solid var(--ik-card-edge); }
+.ik-clock-flip__half b, .ik-clock-flip__flap b { display: block; height: 200%; font-weight: bold; }
+.ik-clock-flip__half--top, .ik-clock-flip__flap--top { top: 0; border-radius: 4px 4px 0 0; border-bottom: 1px solid #000; background-image: linear-gradient(#2c2a29, var(--ik-card)); }
+.ik-clock-flip__half--bottom, .ik-clock-flip__flap--bottom { bottom: 0; border-radius: 0 0 4px 4px; background-image: linear-gradient(var(--ik-card), #262423); }
+.ik-clock-flip__half--bottom b, .ik-clock-flip__flap--bottom b { transform: translateY(-50%); }
+.ik-clock-flip__flap { visibility: hidden; }
+.ik-clock-flip__flap--top { transform-origin: 50% 100%; }
+.ik-clock-flip__flap--bottom { transform-origin: 50% 0; }
+.ik-clock-flip__card--flipping .ik-clock-flip__flap { visibility: visible; }
+.ik-clock-flip__card--flipping .ik-clock-flip__flap--top { animation: ik-clock-flip-top calc(var(--ik-flip-time) / 2) ease-in forwards; }
+.ik-clock-flip__card--flipping .ik-clock-flip__flap--bottom { transform: rotateX(90deg); animation: ik-clock-flip-bottom calc(var(--ik-flip-time) / 2) ease-out calc(var(--ik-flip-time) / 2) forwards; }
+.ik-clock-flip__card::after { content: ""; position: absolute; left: 0; right: 0; top: calc(50% - 1px); height: 2px; background: #000; z-index: 5; }
+.ik-clock-flip__label { margin: 12px 0 0; font-size: 12px; color: #fff3df; text-align: center; letter-spacing: 0.04em; }
+
+@keyframes ik-clock-flip-top { from { transform: rotateX(0); } to { transform: rotateX(-90deg); } }
+@keyframes ik-clock-flip-bottom { from { transform: rotateX(90deg); } to { transform: rotateX(0); } }
+
+@media (prefers-reduced-motion: reduce) {
+  .ik-clock-flip__card--flipping .ik-clock-flip__flap { animation: none; visibility: hidden; }
+}

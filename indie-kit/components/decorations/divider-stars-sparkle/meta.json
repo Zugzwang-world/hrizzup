@@ -1,0 +1,37 @@
+{
+  "id": "decorations/divider-stars-sparkle",
+  "name": "Star and sparkle dividers",
+  "category": "decorations",
+  "pattern": "divider-stars-sparkle",
+  "summary": "Five night-sky dividers - stars, sparkles, constellation, comet and glitter dust - with a slow shimmer.",
+  "tags": ["divider", "stars", "sparkle", "glitter", "night", "set", "shimmer"],
+  "aesthetics": ["y2k", "kawaii", "space", "dreamcore"],
+  "provenance": "common-pattern",
+  "sources": [],
+  "tokens": {
+    "--ik-ink": "main colour",
+    "--ik-ink-2": "bright shimmer colour",
+    "--ik-shape": "mask tile (inline SVG)",
+    "--ik-tile-w": "width of one repeat",
+    "--ik-tile-h": "height of one repeat and of the divider",
+    "--ik-width": "divider width",
+    "--ik-gap": "space above and below",
+    "--ik-shimmer": "seconds per shimmer sweep"
+  },
+  "slots": ["variant modifier class"],
+  "js": false,
+  "motion": "css",
+  "a11y": "role=separator with no text, not focusable; slow shimmer that stops under reduced motion.",
+  "seen_on": [
+    {
+      "site": "fuchi.neocities.org",
+      "url": "https://fuchi.neocities.org/",
+      "note": "Animated sparkle GIF with a text emoticon line as divider."
+    },
+    {
+      "site": "mimikitty49.neocities.org",
+      "url": "https://mimikitty49.neocities.org/",
+      "note": "Horizontal star GIF divider."
+    }
+  ]
+}

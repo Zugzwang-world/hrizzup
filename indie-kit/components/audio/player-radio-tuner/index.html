@@ -1,0 +1,34 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Radio tuner player - indie-kit</title>
+<link rel="stylesheet" href="style.css">
+</head>
+<body class="ik-demo">
+<main class="ik-demo__stage">
+<!-- ik:start -->
+<section class="ik-player-radio-tuner" data-ik-stations="895:3:WLMP Lamplight Radio,937:0:KOOM The Moth Hour,981:5:WRAD Radiator Gospel,1029:7:KQHC Quiet Hours,1063:2:WPKT Pocket Tide FM" aria-label="Tabletop radio">
+  <div class="ik-player-radio-tuner__crown" aria-hidden="true"><span class="ik-player-radio-tuner__eye"></span><span class="ik-player-radio-tuner__badge">Aerodyne &middot; Model 5T</span></div>
+  <div class="ik-player-radio-tuner__dial">
+    <div class="ik-player-radio-tuner__scale" aria-hidden="true"><span class="ik-player-radio-tuner__ends">88</span><span class="ik-player-radio-tuner__ends">98</span><span class="ik-player-radio-tuner__ends">108 MHz</span></div>
+    <div class="ik-player-radio-tuner__marks" aria-hidden="true"></div>
+    <input class="ik-player-radio-tuner__tune" type="range" min="880" max="1080" step="1" value="860" aria-label="Tuning dial" aria-valuetext="88.0 megahertz">
+  </div>
+  <p class="ik-player-radio-tuner__readout" aria-live="polite"><b class="ik-player-radio-tuner__freq">88.0</b> <span class="ik-player-radio-tuner__station">hiss</span></p>
+  <div class="ik-player-radio-tuner__lower">
+    <div class="ik-player-radio-tuner__grille" aria-hidden="true"></div>
+    <div class="ik-player-radio-tuner__knobs">
+      <button class="ik-player-radio-tuner__power" type="button" aria-pressed="false"><span>POWER</span></button>
+      <label class="ik-player-radio-tuner__vol">VOLUME<input class="ik-player-radio-tuner__volume" type="range" min="0" max="100" value="65"></label>
+      <div class="ik-player-radio-tuner__presets" role="group" aria-label="Station presets"></div>
+    </div>
+  </div>
+  <p class="ik-player-radio-tuner__now"></p>
+</section>
+<!-- ik:end -->
+</main>
+<script src="script.js"></script>
+</body>
+</html>

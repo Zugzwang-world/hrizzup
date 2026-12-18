@@ -1,0 +1,535 @@
+{
+  "category": "content",
+  "generated": "2026-12-18T12:39:33.860Z",
+  "observed_patterns": 18,
+  "patterns": [
+    {
+      "pattern": "changelog-update-log",
+      "hint": "site update log",
+      "count": 16,
+      "observations": [
+        {
+          "site": "sakuradreams.neocities.org",
+          "where": "https://sakuradreams.neocities.org/",
+          "desc": "Long reverse-chronological DD.MM.YY list back to 2023, with inline subpage links.",
+          "standout": true
+        },
+        {
+          "site": "seafare.neocities.org",
+          "where": "https://seafare.neocities.org/",
+          "desc": "Update feed styled as a captain's log with bold date stamps and deep links to subpages.",
+          "standout": true
+        },
+        {
+          "site": "altalenae.neocities.org",
+          "where": "https://altalenae.neocities.org/",
+          "desc": "Updates listed as short DD.MM dated links grouped under a bold year, with small prev/next pager arrows.",
+          "standout": false
+        },
+        {
+          "site": "caramelfevers.neocities.org",
+          "where": "https://caramelfevers.neocities.org/home",
+          "desc": "Dated, reverse-chronological announcements list with inline links.",
+          "standout": false
+        },
+        {
+          "site": "freckleskies.neocities.org",
+          "where": "https://freckleskies.neocities.org/home",
+          "desc": "Bulleted updates list, newest first, dated DD/MM/YY, linking to sections.",
+          "standout": false
+        },
+        {
+          "site": "humanfinny.neocities.org",
+          "where": "https://humanfinny.neocities.org/",
+          "desc": "Dated update entries in DD.MM.YY format, newest first, describing small site changes.",
+          "standout": false
+        },
+        {
+          "site": "kelprot.neocities.org",
+          "where": "https://kelprot.neocities.org/home.html",
+          "desc": "Newest-first dated updates with an old-updates link.",
+          "standout": false
+        },
+        {
+          "site": "lydels.neocities.org",
+          "where": "https://lydels.neocities.org/",
+          "desc": "Update banner with date and link to the games page.",
+          "standout": false
+        },
+        {
+          "site": "mermaidgrey.neocities.org",
+          "where": "https://mermaidgrey.neocities.org/",
+          "desc": "About ten stacked entries, each with a repeated small 'update' label, a one-line description of what was added, and a day/month/year date.",
+          "standout": false
+        },
+        {
+          "site": "monsieurdoll.neocities.org",
+          "where": "https://monsieurdoll.neocities.org/",
+          "desc": "Dated update list.",
+          "standout": false
+        },
+        {
+          "site": "nomnomnami.com",
+          "where": "https://nomnomnami.com/",
+          "desc": "Numbered release list.",
+          "standout": false
+        },
+        {
+          "site": "nyaa.neocities.org",
+          "where": "https://nyaa.neocities.org/",
+          "desc": "Update log plus featured-page and latest-page blocks and a latest photo.",
+          "standout": false
+        },
+        {
+          "site": "pirahxcx.neocities.org",
+          "where": "https://pirahxcx.neocities.org/",
+          "desc": "Updates feed with an Atom feed icon button.",
+          "standout": false
+        },
+        {
+          "site": "ranfren.neocities.org",
+          "where": "https://ranfren.neocities.org/main.html",
+          "desc": "Bulleted list where each item starts with a bold bracketed date followed by links.",
+          "standout": false
+        },
+        {
+          "site": "soapbubbleseal.net",
+          "where": "https://soapbubbleseal.net/",
+          "desc": "Homepage carries a dated update log.",
+          "standout": false
+        },
+        {
+          "site": "thenitpickycat.neocities.org",
+          "where": "https://thenitpickycat.neocities.org/",
+          "desc": "Dated list of site changes including notes on removed counters and an added Flash emulator.",
+          "standout": false
+        }
+      ]
+    },
+    {
+      "pattern": "notice-warning-boxes",
+      "hint": "info, warning and content-note boxes",
+      "count": 12,
+      "observations": [
+        {
+          "site": "ne0nbandit.art",
+          "where": "https://ne0nbandit.art/",
+          "desc": "Warning box with heading and bulleted list of site features: chromatic aberration, autoplay music, decorative gifs, hidden achievements.",
+          "standout": true
+        },
+        {
+          "site": "blamensir.neocities.org",
+          "where": "https://blamensir.neocities.org/",
+          "desc": "Notes on screen size, aligning the window to a dotted border frame, and autoplay sound.",
+          "standout": false
+        },
+        {
+          "site": "bridget.party",
+          "where": "https://bridget.party/",
+          "desc": "Cheeky 'be warned, this site may contain' list (sounds, hover sounds, large images, unoptimized code, green goop) plus a desktop-only recommendation note.",
+          "standout": false
+        },
+        {
+          "site": "fish2fish.neocities.org",
+          "where": "https://fish2fish.neocities.org/mainpage/main.html",
+          "desc": "Plain-text note that the page is not mobile-optimised.",
+          "standout": false
+        },
+        {
+          "site": "frammyjammy.com",
+          "where": "https://frammyjammy.com/",
+          "desc": "Content-warning notice and mental-health disclaimer link above the main content.",
+          "standout": false
+        },
+        {
+          "site": "mimikitty49.neocities.org",
+          "where": "https://mimikitty49.neocities.org/",
+          "desc": "Double-exclamation WARNING heading with content notes (flashing colours, autoplay, mature art).",
+          "standout": false
+        },
+        {
+          "site": "nyaa.neocities.org",
+          "where": "https://nyaa.neocities.org/",
+          "desc": "Please-read notice about not copying plus a screen-size recommendation banner.",
+          "standout": false
+        },
+        {
+          "site": "olliveen.neocities.org",
+          "where": "https://olliveen.neocities.org/",
+          "desc": "Site Info section lists viewing caveats: fixed display size, browser, slow loading, bright layouts.",
+          "standout": false
+        },
+        {
+          "site": "pizzacatdelights.neocities.org",
+          "where": "https://pizzacatdelights.neocities.org/",
+          "desc": "Content warning list plus a best-viewed note for browser and resolution.",
+          "standout": false
+        },
+        {
+          "site": "ranfren.neocities.org",
+          "where": "https://ranfren.neocities.org/",
+          "desc": "Three stacked bold warnings about autoplay music and content, shown before any content.",
+          "standout": false
+        },
+        {
+          "site": "stupied.neocities.org",
+          "where": "https://stupied.neocities.org/",
+          "desc": "Content-warning block listing what content to expect.",
+          "standout": false
+        },
+        {
+          "site": "webforests.neocities.org",
+          "where": "https://webforests.neocities.org/",
+          "desc": "Bold notices on screen size, gifs and mature content.",
+          "standout": false
+        }
+      ]
+    },
+    {
+      "pattern": "link-directory-categorized",
+      "hint": "categorised link list",
+      "count": 9,
+      "observations": [
+        {
+          "site": "axayacatl.neocities.org",
+          "where": "https://axayacatl.neocities.org/realms",
+          "desc": "Long vertical list where every section heading is a link to a sub-page under a realms path, with a one-paragraph blurb beneath; some entries open PDFs or a JPG.",
+          "standout": true
+        },
+        {
+          "site": "webforests.neocities.org",
+          "where": "https://webforests.neocities.org/home",
+          "desc": "Sections INFO, ART, HOBBIES, FOR YOU and MY OTHER SITES, each a list with small indent-icon bullets and thumbnails.",
+          "standout": true
+        },
+        {
+          "site": "aliceinavocadoland.neocities.org",
+          "where": "https://aliceinavocadoland.neocities.org/",
+          "desc": "Short outgoing-links list and a credits list for image and texture sources.",
+          "standout": false
+        },
+        {
+          "site": "badgraph1csghost.neocities.org",
+          "where": "https://badgraph1csghost.neocities.org/",
+          "desc": "Sections: Helpful Hyperlinks, Pages, Blog Posts, Resources, Miscellaneous.",
+          "standout": false
+        },
+        {
+          "site": "bogleech.com",
+          "where": "https://bogleech.com/",
+          "desc": "Long numbered chapter index lists.",
+          "standout": false
+        },
+        {
+          "site": "daliwali.neocities.org",
+          "where": "https://daliwali.neocities.org/",
+          "desc": "Long categorised link lists: articles with a bold group, odds and ends, archive.",
+          "standout": false
+        },
+        {
+          "site": "erikhoudini.com",
+          "where": "https://erikhoudini.com/",
+          "desc": "A 'network' section pointing to sibling sites.",
+          "standout": false
+        },
+        {
+          "site": "foggybear42.site",
+          "where": "https://foggybear42.site/home",
+          "desc": "Plain bulleted link lists under lowercase headings (about me, stuff i like, stuff i made, toybox, file dumps, other sites), with hover tooltips.",
+          "standout": false
+        },
+        {
+          "site": "stupied.neocities.org",
+          "where": "https://stupied.neocities.org/",
+          "desc": "Outlinks section with a heading and list.",
+          "standout": false
+        }
+      ]
+    },
+    {
+      "pattern": "blog-post-list",
+      "hint": "post list with tags",
+      "count": 5,
+      "observations": [
+        {
+          "site": "aywren.com",
+          "where": "https://aywren.com/",
+          "desc": "Vertical list of dated posts, each with title and short excerpt.",
+          "standout": false
+        },
+        {
+          "site": "combatbaby.neocities.org",
+          "where": "https://combatbaby.neocities.org/",
+          "desc": "Four dated entries with flower bullets and view-more links.",
+          "standout": false
+        },
+        {
+          "site": "daliwali.neocities.org",
+          "where": "https://daliwali.neocities.org/",
+          "desc": "Journal as a list of year links from 2009 to the present.",
+          "standout": false
+        },
+        {
+          "site": "midifreak.online",
+          "where": "https://midifreak.online/",
+          "desc": "Dated entries with short lowercase headlines and optional edit notes appended to a post.",
+          "standout": false
+        },
+        {
+          "site": "pirahxcx.neocities.org",
+          "where": "https://pirahxcx.neocities.org/",
+          "desc": "Brain Dump: short dated posts with headings.",
+          "standout": false
+        }
+      ]
+    },
+    {
+      "pattern": "credits-list",
+      "hint": "credits and thanks",
+      "count": 2,
+      "observations": [
+        {
+          "site": "altalenae.neocities.org",
+          "where": "https://altalenae.neocities.org/",
+          "desc": "Italic Source lines paired with drawings, crediting each artwork.",
+          "standout": false
+        },
+        {
+          "site": "fig-leaf.neocities.org",
+          "where": "https://fig-leaf.neocities.org/",
+          "desc": "Footer line crediting the layout's designer with a link.",
+          "standout": false
+        }
+      ]
+    },
+    {
+      "pattern": "faq-block",
+      "hint": "FAQ",
+      "count": 2,
+      "observations": [
+        {
+          "site": "nomnomnami.com",
+          "where": "https://nomnomnami.com/",
+          "desc": "FAQ section above a contact form.",
+          "standout": false
+        },
+        {
+          "site": "vanillamilkshake.neocities.org",
+          "where": "https://vanillamilkshake.neocities.org/",
+          "desc": "Frequently-asked-questions section near the bottom.",
+          "standout": false
+        }
+      ]
+    },
+    {
+      "pattern": "webmaster-says-box",
+      "hint": "avatar with speech box",
+      "count": 2,
+      "observations": [
+        {
+          "site": "kiwimeowo.neocities.org",
+          "where": "https://kiwimeowo.neocities.org/",
+          "desc": "OC dialogue box with avatar speech lines and a Refresh button.",
+          "standout": true
+        },
+        {
+          "site": "webforests.neocities.org",
+          "where": "https://webforests.neocities.org/home",
+          "desc": "Mascot image beside a mossy computer screen near the welcome.",
+          "standout": false
+        }
+      ]
+    },
+    {
+      "pattern": "about-me-card",
+      "hint": "about card",
+      "count": 1,
+      "observations": [
+        {
+          "site": "toribytez.neocities.org",
+          "where": "https://toribytez.neocities.org/",
+          "desc": "Short welcome mentioning it's a first, experimental site, with a recommended 1920x1080 desktop view.",
+          "standout": false
+        }
+      ]
+    },
+    {
+      "pattern": "bestiary-entry",
+      "hint": "creature field-guide entry",
+      "count": 1,
+      "observations": [
+        {
+          "site": "bogleech.com",
+          "where": "https://bogleech.com/mortasheen.htm",
+          "desc": "Grids of creature thumbnails each linking to a detail page with name and tagline.",
+          "standout": true
+        }
+      ]
+    },
+    {
+      "pattern": "collection-shelf",
+      "hint": "collection showcase shelf",
+      "count": 1,
+      "observations": [
+        {
+          "site": "soapbubbleseal.net",
+          "where": "https://soapbubbleseal.net/",
+          "desc": "Topic pages for wardrobe, coordinates, spotlights, stationery, a database and a minidisc gallery.",
+          "standout": false
+        }
+      ]
+    },
+    {
+      "pattern": "diary-entry",
+      "hint": "diary entry with mood and weather",
+      "count": 1,
+      "observations": [
+        {
+          "site": "humanfinny.neocities.org",
+          "where": "https://humanfinny.neocities.org/",
+          "desc": "Blog posts headed by weekday and date followed by free text.",
+          "standout": false
+        }
+      ]
+    },
+    {
+      "pattern": "favourites-media-shelf",
+      "hint": "favourites grid",
+      "count": 1,
+      "observations": [
+        {
+          "site": "xiokka.neocities.org",
+          "where": "https://xiokka.neocities.org/",
+          "desc": "Favourites lists of movies, series, music artists, games grouped by platform, and manga, each with a small image.",
+          "standout": false
+        }
+      ]
+    },
+    {
+      "pattern": "index-cards",
+      "hint": "ruled index cards",
+      "count": 1,
+      "observations": [
+        {
+          "site": "bogleech.com",
+          "where": "https://bogleech.com/",
+          "desc": "Thumbnail, bold title and one-line blurb cards for each article.",
+          "standout": false
+        }
+      ]
+    },
+    {
+      "pattern": "menu-board",
+      "hint": "cafe menu as a site map or price list",
+      "count": 1,
+      "observations": [
+        {
+          "site": "nyaa.neocities.org",
+          "where": "https://nyaa.neocities.org/cafe",
+          "desc": "Cafe page of repeated entry blocks: icon header, bulleted item list with icon bullets, full-width illustration, small clover note.",
+          "standout": true
+        }
+      ]
+    },
+    {
+      "pattern": "new:pinned-post",
+      "hint": "",
+      "count": 1,
+      "observations": [
+        {
+          "site": "badgraph1csghost.neocities.org",
+          "where": "https://badgraph1csghost.neocities.org/",
+          "desc": "A pinned post at the top of the link list.",
+          "standout": false
+        }
+      ]
+    },
+    {
+      "pattern": "new:thumbnail-detail-picker",
+      "hint": "",
+      "count": 1,
+      "observations": [
+        {
+          "site": "nomnomnami.com",
+          "where": "https://nomnomnami.com/",
+          "desc": "Clickable game thumbnails that open a detail block (rating, date, engine); clicking again returns to the picker. Callout labels mark popular and favourite entries.",
+          "standout": true
+        }
+      ]
+    },
+    {
+      "pattern": "stamp-collection-wall",
+      "hint": "wall of collected stamps and blinkies",
+      "count": 1,
+      "observations": [
+        {
+          "site": "liedown1.neocities.org",
+          "where": "https://liedown1.neocities.org/figures.html",
+          "desc": "Plain headings (blinkies, stamps, itty bitty, bumperstickers, barriers, small gifs, large gifs) each followed by a run of inline images sorted by size and type.",
+          "standout": true
+        }
+      ]
+    },
+    {
+      "pattern": "stats-table-retro",
+      "hint": "retro data table",
+      "count": 1,
+      "observations": [
+        {
+          "site": "combatbaby.neocities.org",
+          "where": "https://combatbaby.neocities.org/",
+          "desc": "Two-column interests table with General, Music, Movies, TV, Games rows.",
+          "standout": false
+        }
+      ]
+    }
+  ],
+  "taxonomy_patterns_not_seen": [
+    "character-oc-sheet",
+    "likes-dislikes-columns",
+    "review-card-stars",
+    "recipe-card",
+    "updates-scroll-box",
+    "interview-qa",
+    "timeline-vertical",
+    "quote-block-set",
+    "dictionary-definition",
+    "wishlist",
+    "now-page-block",
+    "before-you-follow-block",
+    "userbox-set",
+    "sticky-notes",
+    "letter-and-envelope",
+    "postcard",
+    "ticket-stub",
+    "receipt",
+    "library-due-card",
+    "id-card-passport",
+    "business-card",
+    "trading-card-holo",
+    "file-folder-tabs",
+    "cassette-j-card",
+    "cd-jewel-case",
+    "planner-weekly",
+    "ransom-note-letters",
+    "poem-lyrics-block",
+    "code-block-retro",
+    "terminal-output-block",
+    "wiki-infobox",
+    "fave-list-icons",
+    "newspaper-clipping",
+    "museum-placard",
+    "tier-list",
+    "comparison-table",
+    "commission-price-sheet",
+    "rules-terms-box",
+    "events-list",
+    "resume-retro",
+    "pet-profile",
+    "travel-log",
+    "dream-journal-entry",
+    "pixel-club-grid",
+    "zine-cutout-page",
+    "field-notes-page"
+  ]
+}

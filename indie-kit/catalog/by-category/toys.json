@@ -1,0 +1,77 @@
+{
+  "category": "toys",
+  "generated": "2026-12-18T12:39:33.860Z",
+  "observed_patterns": 2,
+  "patterns": [
+    {
+      "pattern": "virtual-pet",
+      "hint": "feed, play, sleep virtual pet (original)",
+      "count": 4,
+      "observations": [
+        {
+          "site": "caitsith.neocities.org",
+          "where": "https://caitsith.neocities.org/",
+          "desc": "Four small tamaNOTchi pet images, each linking to its pet page.",
+          "standout": true
+        },
+        {
+          "site": "alicesdumbstuff.neocities.org",
+          "where": "https://alicesdumbstuff.neocities.org/main/main.html",
+          "desc": "Tamagotchi-style click-to-feed element presented with a scrolling banner.",
+          "standout": false
+        },
+        {
+          "site": "displayman.neocities.org",
+          "where": "https://displayman.neocities.org/",
+          "desc": "Embedded virtual pet widget.",
+          "standout": false
+        },
+        {
+          "site": "melonking.net",
+          "where": "https://melonking.net/melon.html",
+          "desc": "Embedded virtual-pet image from an external pet site.",
+          "standout": false
+        }
+      ]
+    },
+    {
+      "pattern": "text-adventure",
+      "hint": "tiny choose-your-path engine",
+      "count": 1,
+      "observations": [
+        {
+          "site": "arkmsworld.neocities.org",
+          "where": "https://arkmsworld.neocities.org/front_porch.html",
+          "desc": "Page-to-page navigation by direction (path west, trail east, grass south, enter), each leading to a new scene.",
+          "standout": true
+        }
+      ]
+    }
+  ],
+  "taxonomy_patterns_not_seen": [
+    "fish-tank",
+    "pet-rock",
+    "snake-game",
+    "memory-match",
+    "tic-tac-toe",
+    "whack-a-mole",
+    "minesweeper-lite",
+    "breakout-paddle",
+    "sliding-puzzle",
+    "dress-up-doll",
+    "clicker-idle",
+    "catch-falling-items",
+    "simon-says",
+    "hangman",
+    "etch-sketch",
+    "kaleidoscope",
+    "fidget-switches",
+    "guess-the-number",
+    "rock-paper-scissors",
+    "paper-fortune-teller",
+    "mad-libs",
+    "maze-walker",
+    "claw-machine",
+    "snow-globe"
+  ]
+}

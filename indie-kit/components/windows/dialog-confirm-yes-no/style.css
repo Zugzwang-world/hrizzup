@@ -1,0 +1,106 @@
+/* Demo backdrop: pastel gingham with little hearts. */
+.ik-demo { margin: 0; }
+.ik-demo__stage {
+  min-height: 100vh;
+  box-sizing: border-box;
+  padding: 24px;
+  display: grid;
+  place-items: center;
+  background-color: #ffe9f1;
+  background-image:
+    linear-gradient(90deg, rgba(255, 170, 205, 0.35) 50%, transparent 50%),
+    linear-gradient(rgba(255, 170, 205, 0.35) 50%, transparent 50%);
+  background-size: 40px 40px;
+}
+
+/* Component */
+.ik-dialog-confirm-yes-no {
+  --ik-font: "Comic Sans MS", "Comic Neue", "Chalkboard SE", cursive;
+  --ik-pink: #ff7eb6;
+  --ik-pink-deep: #c2386f;
+  --ik-cream: #fff8f0;
+  --ik-ink: #4a2336;
+  --ik-yes: #7fd8b4;
+  --ik-yes-ink: #0f3a2a;
+  --ik-no: #c9b6f2;
+  --ik-no-ink: #2b1b52;
+  --ik-border: 3px;
+  --ik-hop: 0.18s;
+  box-sizing: border-box;
+  width: 100%;
+  max-width: 440px;
+  font-family: var(--ik-font);
+  font-size: 15px;
+  color: var(--ik-ink);
+}
+.ik-dialog-confirm-yes-no *, .ik-dialog-confirm-yes-no *::before, .ik-dialog-confirm-yes-no *::after { box-sizing: border-box; }
+.ik-dialog-confirm-yes-no__box {
+  background: var(--ik-cream);
+  border: var(--ik-border) solid var(--ik-pink-deep);
+  border-radius: 14px;
+  overflow: hidden;
+  box-shadow: 5px 6px 0 var(--ik-pink);
+}
+.ik-dialog-confirm-yes-no__bar {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 8px;
+  padding: 6px 12px;
+  font-weight: bold;
+  color: #ffffff;
+  background: repeating-linear-gradient(45deg, var(--ik-pink-deep) 0 10px, #b02e62 10px 20px);
+  text-shadow: 1px 1px 0 #8f1f4c;
+}
+.ik-dialog-confirm-yes-no__bartitle { text-align: center; }
+.ik-dialog-confirm-yes-no__main { display: flex; align-items: center; gap: 14px; padding: 16px 16px 6px; }
+.ik-dialog-confirm-yes-no__mark {
+  flex: none;
+  display: grid;
+  place-items: center;
+  width: 54px;
+  height: 54px;
+  font-size: 34px;
+  font-weight: bold;
+  color: #ffffff;
+  background: var(--ik-pink);
+  border: var(--ik-border) solid var(--ik-pink-deep);
+  border-radius: 50%;
+  box-shadow: inset -4px -4px 0 rgba(0, 0, 0, 0.12);
+}
+.ik-dialog-confirm-yes-no__q { margin: 0; font-size: 18px; font-weight: bold; line-height: 1.25; }
+.ik-dialog-confirm-yes-no__sub { margin: 4px 0 0; font-size: 13px; }
+.ik-dialog-confirm-yes-no__arena {
+  position: relative;
+  display: flex;
+  justify-content: center;
+  gap: 18px;
+  height: 120px;
+  margin: 6px 12px 12px;
+  padding-top: 14px;
+}
+.ik-dialog-confirm-yes-no__btn {
+  font: inherit;
+  font-weight: bold;
+  padding: 9px 22px;
+  border: var(--ik-border) solid var(--ik-pink-deep);
+  border-radius: 999px;
+  cursor: pointer;
+  box-shadow: 0 4px 0 var(--ik-pink-deep);
+}
+.ik-dialog-confirm-yes-no__btn:active { transform: translateY(3px); box-shadow: 0 1px 0 var(--ik-pink-deep); }
+.ik-dialog-confirm-yes-no__btn--yes { align-self: flex-start; color: var(--ik-yes-ink); background: var(--ik-yes); }
+.ik-dialog-confirm-yes-no__btn--no {
+  align-self: flex-start;
+  color: var(--ik-no-ink);
+  background: var(--ik-no);
+  transition: transform var(--ik-hop) ease-out;
+}
+.ik-dialog-confirm-yes-no__btn--again { color: var(--ik-ink); background: #ffe27a; }
+.ik-dialog-confirm-yes-no__btn:focus-visible { outline: 3px dashed var(--ik-ink); outline-offset: 3px; }
+.ik-dialog-confirm-yes-no__result { padding: 8px 16px 18px; text-align: center; }
+.ik-dialog-confirm-yes-no__result[hidden], .ik-dialog-confirm-yes-no__arena[hidden] { display: none; }
+.ik-dialog-confirm-yes-no__reply { margin: 0 0 12px; font-size: 17px; line-height: 1.4; }
+@media (prefers-reduced-motion: reduce) {
+  .ik-dialog-confirm-yes-no__btn--no { transition: none; }
+}

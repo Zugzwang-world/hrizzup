@@ -1,0 +1,59 @@
+{
+  "title": "midifreak",
+  "fetched": [
+    "https://midifreak.online/"
+  ],
+  "summary": "A single-column personal blog with a music player and a long feed of dated posts. Casual lowercase voice and a guestbook link keep it homely.",
+  "aesthetics": [
+    "personal-blog",
+    "winamp-nostalgia"
+  ],
+  "third_party": [
+    "Webamp",
+    "catbox.moe",
+    "Neocities"
+  ],
+  "layout": "Header with rotating text lines, a nav row, an intro blurb with links, then a stacked feed of about twenty dated posts, with a player near the bottom.",
+  "elements": [
+    {
+      "pattern": "player-skinned-compact",
+      "category": "audio",
+      "where": "https://midifreak.online/",
+      "desc": "A Webamp player started inline with about thirteen tracks and a custom skin file, sitting near the bottom of the page.",
+      "standout": true
+    },
+    {
+      "pattern": "navbar-button-row",
+      "category": "navigation",
+      "where": "https://midifreak.online/",
+      "desc": "Row of text links: home, music, stuff, a project page, a game page and a sitemap.",
+      "standout": false
+    },
+    {
+      "pattern": "blog-post-list",
+      "category": "content",
+      "where": "https://midifreak.online/",
+      "desc": "Dated entries with short lowercase headlines and optional edit notes appended to a post.",
+      "standout": false
+    },
+    {
+      "pattern": "contact-links-card",
+      "category": "social",
+      "where": "https://midifreak.online/",
+      "desc": "Intro block of links to video, chat, support and social profiles plus a sign-my-guestbook link.",
+      "standout": false
+    },
+    {
+      "pattern": "new:rotating-header-lines",
+      "category": "text-effects",
+      "where": "https://midifreak.online/",
+      "desc": "Header shows rotating text lines, likely script-driven.",
+      "standout": false
+    }
+  ],
+  "notable": "Webamp embedded with a custom skin as the site's music player. Edit notes inline on posts.",
+  "site": "midifreak.online",
+  "url": "https://midifreak.online",
+  "palette": [],
+  "fonts": []
+}

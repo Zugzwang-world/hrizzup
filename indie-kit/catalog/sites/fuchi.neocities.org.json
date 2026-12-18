@@ -1,0 +1,7 @@
+{"site":"fuchi.neocities.org","url":"https://fuchi.neocities.org","title":"fuchi","fetched":["https://fuchi.neocities.org/"],"summary":"A minimal personal fan homepage, stacked text nav and a music link with autoplay warning. Soft, informal and sparse.","aesthetics":["minimal","fansite","soft"],"palette":[],"fonts":[],"layout":"Single column: seven-link text nav, sparkle divider, intro, music link, picture, sticker link, button row.","elements":[
+{"pattern":"sidebar-link-boxes","category":"navigation","where":"https://fuchi.neocities.org/","desc":"Seven plain text links stacked: about, blog, collection, shrines, archive, credits and more.","standout":false},
+{"pattern":"divider-stars-sparkle","category":"decorations","where":"https://fuchi.neocities.org/","desc":"Animated sparkle GIF with a text emoticon line as divider.","standout":false},
+{"pattern":"bgm-toggle-corner","category":"audio","where":"https://fuchi.neocities.org/","desc":"CD icon linking to an externally hosted mp3; page warns about autoplay.","standout":false},
+{"pattern":"sticker-pack","category":"decorations","where":"https://fuchi.neocities.org/","desc":"Sticker graphic linking out to a sticker-book site.","standout":false},
+{"pattern":"buttons-88x31-set","category":"decorations","where":"https://fuchi.neocities.org/","desc":"Row of six small image buttons all linking home.","standout":false}],
+"third_party":["file.garden audio","carrd.co sticker book","Atabook"],"notable":"Very economical home: just a text nav, a CD icon and a button row."}

@@ -1,0 +1,92 @@
+/* Demo backdrop: brushed grey desk mat with fine horizontal grain. */
+.ik-demo { margin: 0; }
+.ik-demo__stage {
+  min-height: 100vh;
+  display: grid;
+  place-items: center;
+  padding: 24px;
+  box-sizing: border-box;
+  background-color: #5c6670;
+  background-image: repeating-linear-gradient(0deg, rgba(255, 255, 255, 0.05) 0 1px, rgba(0, 0, 0, 0.06) 1px 2px);
+}
+
+.ik-clock-digital-lcd {
+  --ik-case: #26292e;
+  --ik-case-edge: #4b5058;
+  --ik-lcd: #b4c29a;
+  --ik-lcd-ghost: rgba(40, 55, 30, 0.1);
+  --ik-ink: #1f2a17;
+  --ik-light: #d6f2ff;
+  --ik-button: #8a919c;
+  --ik-font: "Courier New", Courier, monospace;
+  --ik-digit-h: clamp(46px, 14vw, 84px);
+  font-family: var(--ik-font);
+  max-width: 100%;
+}
+.ik-clock-digital-lcd__case {
+  padding: 14px 16px 16px;
+  background: var(--ik-case);
+  border: 4px solid;
+  border-color: var(--ik-case-edge) #0d0e10 #0d0e10 var(--ik-case-edge);
+  border-radius: 6px;
+  box-shadow: 6px 6px 0 rgba(0, 0, 0, 0.4);
+}
+.ik-clock-digital-lcd__badge { margin: 0 0 8px; color: #c9ced6; font-size: 12px; letter-spacing: 0.2em; }
+.ik-clock-digital-lcd__badge b { color: #ffb347; }
+.ik-clock-digital-lcd__badge span { display: block; font-size: 9px; letter-spacing: 0.08em; color: #aeb4bd; }
+.ik-clock-digital-lcd__screen {
+  position: relative;
+  padding: 10px 14px 8px;
+  background: var(--ik-lcd);
+  border: 3px solid;
+  border-color: #0d0e10 var(--ik-case-edge) var(--ik-case-edge) #0d0e10;
+  box-shadow: inset 3px 3px 0 rgba(0, 0, 0, 0.22);
+  color: var(--ik-ink);
+  transition: background-color 0.2s;
+}
+.ik-clock-digital-lcd--lit .ik-clock-digital-lcd__screen { background: var(--ik-light); }
+.ik-clock-digital-lcd__flags { margin: 0 0 4px; display: flex; gap: 10px; font-size: 11px; font-weight: bold; }
+.ik-clock-digital-lcd__flags span { opacity: 0.12; }
+.ik-clock-digital-lcd--am .ik-clock-digital-lcd__am,
+.ik-clock-digital-lcd--pm .ik-clock-digital-lcd__pm,
+.ik-clock-digital-lcd--alarm-on .ik-clock-digital-lcd__alarm { opacity: 1; }
+.ik-clock-digital-lcd__alarm { margin-left: auto; }
+.ik-clock-digital-lcd__time { margin: 0; }
+.ik-clock-digital-lcd__sr { position: absolute; width: 1px; height: 1px; overflow: hidden; clip-path: inset(50%); }
+.ik-clock-digital-lcd__digits { display: flex; align-items: flex-end; justify-content: center; gap: calc(var(--ik-digit-h) * 0.1); }
+.ik-clock-digital-lcd__digit { position: relative; display: block; width: calc(var(--ik-digit-h) * 0.52); height: var(--ik-digit-h); flex: none; }
+.ik-clock-digital-lcd__digit--small { --s: 0.42; width: calc(var(--ik-digit-h) * 0.52 * 0.42); height: calc(var(--ik-digit-h) * 0.42); }
+.ik-clock-digital-lcd__seg { position: absolute; background: var(--ik-lcd-ghost); }
+.ik-clock-digital-lcd__seg--on { background: var(--ik-ink); box-shadow: 2px 2px 0 rgba(0, 0, 0, 0.18); }
+.ik-clock-digital-lcd__seg--h { left: 11%; width: 78%; height: 11%; clip-path: polygon(8% 50%, 22% 0, 78% 0, 92% 50%, 78% 100%, 22% 100%); }
+.ik-clock-digital-lcd__seg--v { width: 17%; height: 43%; clip-path: polygon(50% 6%, 100% 20%, 100% 80%, 50% 94%, 0 80%, 0 20%); }
+.ik-clock-digital-lcd__seg--a { top: 0; }
+.ik-clock-digital-lcd__seg--g { top: 44.5%; }
+.ik-clock-digital-lcd__seg--d { top: 89%; }
+.ik-clock-digital-lcd__seg--f, .ik-clock-digital-lcd__seg--b { top: 5%; }
+.ik-clock-digital-lcd__seg--e, .ik-clock-digital-lcd__seg--c { top: 52%; }
+.ik-clock-digital-lcd__seg--f, .ik-clock-digital-lcd__seg--e { left: 0; }
+.ik-clock-digital-lcd__seg--b, .ik-clock-digital-lcd__seg--c { left: 83%; }
+.ik-clock-digital-lcd__colon { display: flex; flex-direction: column; justify-content: center; gap: 22%; width: calc(var(--ik-digit-h) * 0.12); height: var(--ik-digit-h); }
+.ik-clock-digital-lcd__colon i { display: block; aspect-ratio: 1; background: var(--ik-ink); }
+.ik-clock-digital-lcd__colon--off i { background: var(--ik-lcd-ghost); }
+.ik-clock-digital-lcd__date { margin: 8px 0 0; font-size: 14px; font-weight: bold; letter-spacing: 0.25em; }
+.ik-clock-digital-lcd__buttons { margin-top: 12px; display: flex; flex-wrap: wrap; gap: 8px; justify-content: space-between; }
+.ik-clock-digital-lcd__btn {
+  flex: 1 1 80px;
+  padding: 7px 4px;
+  font: bold 11px var(--ik-font);
+  letter-spacing: 0.1em;
+  color: #15171a;
+  background: var(--ik-button);
+  border: 3px solid;
+  border-color: #cfd3da #3d4249 #3d4249 #cfd3da;
+  cursor: pointer;
+}
+.ik-clock-digital-lcd__btn:active { border-color: #3d4249 #cfd3da #cfd3da #3d4249; }
+.ik-clock-digital-lcd__btn:focus-visible { outline: 3px solid #ffb347; outline-offset: 2px; }
+.ik-clock-digital-lcd__btn[aria-pressed="true"] { background: #ffb347; }
+
+@media (prefers-reduced-motion: reduce) {
+  .ik-clock-digital-lcd__screen { transition: none; }
+}

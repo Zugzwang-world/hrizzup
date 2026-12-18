@@ -1,0 +1,30 @@
+{
+  "id": "windows/window-terminal",
+  "name": "Window (terminal)",
+  "category": "windows",
+  "pattern": "window-terminal",
+  "summary": "Dark phosphor terminal window with a working prompt, command history, tab completion and a few playful commands.",
+  "tags": ["terminal", "shell", "prompt", "command line", "window", "about page", "console"],
+  "aesthetics": ["terminal", "cyber", "os-retro"],
+  "provenance": "common-pattern",
+  "sources": [],
+  "tokens": {
+    "--ik-font": "monospace font",
+    "--ik-bg": "screen colour",
+    "--ik-fg": "text colour",
+    "--ik-dim": "dim text colour",
+    "--ik-accent": "prompt and command colour",
+    "--ik-chrome": "window frame colour",
+    "--ik-chrome-text": "title text colour",
+    "--ik-dot-a": "first title dot",
+    "--ik-dot-b": "second title dot",
+    "--ik-dot-c": "third title dot",
+    "--ik-glow": "text glow",
+    "--ik-width": "window width"
+  },
+  "slots": ["user and host (data-ik-user, data-ik-host)", "files list", "fortunes", "boot lines"],
+  "js": true,
+  "motion": "css",
+  "a11y": "Output is a polite log; the prompt labels the input; focus ring on the window; reduced motion removes the switch-on animation.",
+  "seen_on": []
+}

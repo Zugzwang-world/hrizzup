@@ -1,0 +1,38 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Fortune cookie - indie-kit</title>
+<link rel="stylesheet" href="style.css">
+</head>
+<body class="ik-demo">
+<main class="ik-demo__stage">
+<!-- ik:start -->
+<section class="ik-fortune-cookie" aria-label="Fortune cookie">
+  <h2 class="ik-fortune-cookie__title">Dessert Is Served</h2>
+  <button type="button" class="ik-fortune-cookie__cookie" aria-label="Crack the cookie open">
+    <svg class="ik-fortune-cookie__svg" viewBox="0 0 220 150" xmlns="http://www.w3.org/2000/svg" aria-hidden="true">
+      <ellipse class="ik-fortune-cookie__plate" cx="110" cy="124" rx="100" ry="18"/>
+      <ellipse class="ik-fortune-cookie__plate-in" cx="110" cy="122" rx="78" ry="12"/>
+      <g class="ik-fortune-cookie__half ik-fortune-cookie__half--l">
+        <path class="ik-fortune-cookie__body" d="M30 96C26 52 80 30 110 44L110 112C80 122 34 120 30 96Z"/>
+        <path class="ik-fortune-cookie__crease" d="M52 92C60 68 82 56 104 54M44 100C70 108 92 104 106 98"/>
+      </g>
+      <g class="ik-fortune-cookie__half ik-fortune-cookie__half--r">
+        <path class="ik-fortune-cookie__body" d="M190 96C194 52 140 30 110 44L110 112C140 122 186 120 190 96Z"/>
+        <path class="ik-fortune-cookie__crease" d="M168 92C160 68 138 56 116 54M176 100C150 108 128 104 114 98"/>
+      </g>
+    </svg>
+  </button>
+  <div class="ik-fortune-cookie__slip-wrap">
+    <p class="ik-fortune-cookie__slip" aria-live="polite"><span class="ik-fortune-cookie__text">Tap the cookie. Destiny is a little crumbly.</span><span class="ik-fortune-cookie__numbers"></span></p>
+  </div>
+  <button type="button" class="ik-fortune-cookie__again" hidden>another cookie, please</button>
+  <p class="ik-fortune-cookie__count"></p>
+</section>
+<!-- ik:end -->
+</main>
+<script src="script.js"></script>
+</body>
+</html>

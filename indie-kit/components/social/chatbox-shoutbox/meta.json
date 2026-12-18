@@ -1,0 +1,60 @@
+{
+  "id": "social/chatbox-shoutbox",
+  "name": "Shoutbox",
+  "category": "social",
+  "pattern": "chatbox-shoutbox",
+  "summary": "A tiny green-screen chat log with a nickname field and a resident bot, saved in your browser.",
+  "tags": ["shoutbox", "chat", "tagboard", "messages", "terminal", "visitors"],
+  "aesthetics": ["terminal", "web1", "cyber"],
+  "provenance": "common-pattern",
+  "sources": [],
+  "tokens": {
+    "--ik-font": "monospace font stack",
+    "--ik-bg": "screen background",
+    "--ik-text": "main text colour",
+    "--ik-dim": "timestamps and topic",
+    "--ik-bar": "title and form bar",
+    "--ik-line": "borders",
+    "--ik-nick-1": "nick colour 1",
+    "--ik-nick-2": "nick colour 2",
+    "--ik-nick-3": "nick colour 3",
+    "--ik-nick-4": "nick colour 4",
+    "--ik-height": "height of the log"
+  },
+  "slots": ["channel name", "topic line", "seed messages", "max lines (data-ik-max)"],
+  "js": true,
+  "motion": "css",
+  "a11y": "The log is a polite live region and keyboard-scrollable; inputs are labelled; the status lamp stops blinking with reduced motion.",
+  "seen_on": [
+    {
+      "site": "14-4ml.net",
+      "url": "https://14-4ml.net/home.html",
+      "note": "Chatbox section with an apologetic note that it may not show in browsers with tracking disabled."
+    },
+    {
+      "site": "avenue.neocities.org",
+      "url": "https://avenue.neocities.org/",
+      "note": "Comment? section with an external chatbox."
+    },
+    {
+      "site": "kelprot.neocities.org",
+      "url": "https://kelprot.neocities.org/home.html",
+      "note": "Chatbox panel next to a visitors counter label."
+    },
+    {
+      "site": "monsieurdoll.neocities.org",
+      "url": "https://monsieurdoll.neocities.org/",
+      "note": "External chat box embedded in a chat section."
+    },
+    {
+      "site": "nyaa.neocities.org",
+      "url": "https://nyaa.neocities.org/",
+      "note": "Comment box embedded from a chatbox service at page bottom."
+    },
+    {
+      "site": "stupied.neocities.org",
+      "url": "https://stupied.neocities.org/",
+      "note": "Chatbox section."
+    }
+  ]
+}

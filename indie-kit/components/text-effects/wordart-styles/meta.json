@@ -1,0 +1,29 @@
+{
+  "id": "text-effects/wordart-styles",
+  "name": "Word-art styles",
+  "category": "text-effects",
+  "pattern": "wordart-styles",
+  "summary": "Six classic word-art looks in a retro desktop window that all re-render your typed text.",
+  "tags": ["wordart", "headline", "gradient", "outline", "bevel", "gallery"],
+  "aesthetics": ["90s", "os-retro", "maximalist"],
+  "provenance": "common-pattern",
+  "sources": [],
+  "tokens": {
+    "--ik-font": "window font",
+    "--ik-display-font": "word-art font",
+    "--ik-win-face": "window face",
+    "--ik-win-light": "bevel highlight",
+    "--ik-win-dark": "bevel shadow",
+    "--ik-title-a": "title bar start",
+    "--ik-title-b": "title bar end",
+    "--ik-cell-light": "light card colour",
+    "--ik-cell-dark": "dark card colour",
+    "--ik-ink": "window text colour",
+    "--ik-size": "word-art size"
+  },
+  "slots": ["typed text", "style captions", "window title"],
+  "js": true,
+  "motion": "none",
+  "a11y": "All looks are real text; labelled input with focus ring; no animation.",
+  "seen_on": []
+}

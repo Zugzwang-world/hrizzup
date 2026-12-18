@@ -1,0 +1,58 @@
+{
+  "site": "alicesdumbstuff.neocities.org",
+  "url": "https://alicesdumbstuff.neocities.org",
+  "title": "alice's alcove",
+  "fetched": [
+    "https://alicesdumbstuff.neocities.org/",
+    "https://alicesdumbstuff.neocities.org/main/main.html"
+  ],
+  "summary": "A cosy personal site with a small entrance page and a main page of stacked sections. Playful and hand-made.",
+  "aesthetics": [
+    "personal",
+    "cozy"
+  ],
+  "palette": [],
+  "fonts": [],
+  "layout": "Entrance: greeting, logo, notice, one link. Main page: single-column stack of headed sections (navigation, introduction, stats, image of the week, misc).",
+  "elements": [
+    {
+      "pattern": "splash-enter-page",
+      "category": "layouts",
+      "where": "https://alicesdumbstuff.neocities.org/",
+      "desc": "Greeting, logo image, and a notice that the site is not built for mobile and has autoplay audio and flashing images, with one link in.",
+      "standout": false
+    },
+    {
+      "pattern": "status-mood-widget",
+      "category": "social",
+      "where": "https://alicesdumbstuff.neocities.org/main/main.html",
+      "desc": "Embedded mood-tracker widget showing the owner's current mood.",
+      "standout": false
+    },
+    {
+      "pattern": "virtual-pet",
+      "category": "toys",
+      "where": "https://alicesdumbstuff.neocities.org/main/main.html",
+      "desc": "Tamagotchi-style click-to-feed element presented with a scrolling banner.",
+      "standout": false
+    },
+    {
+      "pattern": "mailing-list-signup",
+      "category": "social",
+      "where": "https://alicesdumbstuff.neocities.org/main/main.html",
+      "desc": "An 'add my site' button for link exchange.",
+      "standout": false
+    },
+    {
+      "pattern": "new:image-of-the-week",
+      "category": "media",
+      "where": "https://alicesdumbstuff.neocities.org/main/main.html",
+      "desc": "A weekly featured image section on the main page.",
+      "standout": false
+    }
+  ],
+  "third_party": [
+    "external mood-tracker widget"
+  ],
+  "notable": "A feed-the-pet banner combined with a mood widget in the stats area."
+}

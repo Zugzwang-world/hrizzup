@@ -1,0 +1,43 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Cassette player - indie-kit</title>
+<link rel="stylesheet" href="style.css">
+</head>
+<body class="ik-demo">
+<main class="ik-demo__stage">
+<!-- ik:start -->
+<section class="ik-player-cassette" data-ik-tracks="3,1,7,5" aria-label="Cassette deck">
+  <div class="ik-player-cassette__tape">
+    <span class="ik-player-cassette__screw ik-player-cassette__screw--tl" aria-hidden="true"></span>
+    <span class="ik-player-cassette__screw ik-player-cassette__screw--tr" aria-hidden="true"></span>
+    <div class="ik-player-cassette__label">
+      <p class="ik-player-cassette__side">SIDE A <b>C-60</b></p>
+      <p class="ik-player-cassette__title">title</p>
+      <p class="ik-player-cassette__artist">artist</p>
+      <span class="ik-player-cassette__stripe" aria-hidden="true"></span>
+    </div>
+    <div class="ik-player-cassette__window" aria-hidden="true">
+      <span class="ik-player-cassette__reel ik-player-cassette__reel--left"><span class="ik-player-cassette__hub"></span></span>
+      <span class="ik-player-cassette__strip"></span>
+      <span class="ik-player-cassette__reel ik-player-cassette__reel--right"><span class="ik-player-cassette__hub"></span></span>
+    </div>
+    <span class="ik-player-cassette__notch" aria-hidden="true"><i></i><i></i></span>
+  </div>
+  <div class="ik-player-cassette__deck">
+    <output class="ik-player-cassette__counter" aria-label="Tape counter">000</output>
+    <button class="ik-player-cassette__key ik-player-cassette__rew" type="button"><span aria-hidden="true">&#9664;&#9664;</span><em>PREV</em></button>
+    <button class="ik-player-cassette__key ik-player-cassette__play" type="button" aria-pressed="false"><span aria-hidden="true">&#9654;</span><em>PLAY</em></button>
+    <button class="ik-player-cassette__key ik-player-cassette__stop" type="button"><span aria-hidden="true">&#9632;</span><em>PAUSE</em></button>
+    <button class="ik-player-cassette__key ik-player-cassette__ff" type="button"><span aria-hidden="true">&#9654;&#9654;</span><em>NEXT</em></button>
+    <label class="ik-player-cassette__vol"><em>VOL</em><input class="ik-player-cassette__volume" type="range" min="0" max="100" value="70"></label>
+  </div>
+  <p class="ik-player-cassette__joke">please rewind before returning. we mean it. - Mum</p>
+</section>
+<!-- ik:end -->
+</main>
+<script src="script.js"></script>
+</body>
+</html>

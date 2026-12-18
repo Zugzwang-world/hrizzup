@@ -1,0 +1,64 @@
+{
+  "title": "ranfren",
+  "fetched": [
+    "https://ranfren.neocities.org/",
+    "https://ranfren.neocities.org/main.html"
+  ],
+  "summary": "A comic-archive fan-style site with a warning-gated entrance page and a text-link main page. Heavy use of animated GIFs and 88x31 buttons gives it a classic early-web feel.",
+  "aesthetics": [
+    "retro",
+    "early-web",
+    "gif-heavy"
+  ],
+  "layout": "Entrance is a single centred column with warnings, a sprite link and badge rows; the main page is a single column with a text nav bar, a news strip, and a dated link list.",
+  "elements": [
+    {
+      "pattern": "splash-enter-page",
+      "category": "layouts",
+      "where": "https://ranfren.neocities.org/",
+      "desc": "Entrance page with a title, intro, three bold warnings (music, disturbing and mature content) and a best-viewed note before entering.",
+      "standout": true
+    },
+    {
+      "pattern": "notice-warning-boxes",
+      "category": "content",
+      "where": "https://ranfren.neocities.org/",
+      "desc": "Three stacked bold warnings about autoplay music and content, shown before any content.",
+      "standout": false
+    },
+    {
+      "pattern": "button-wall-88x31",
+      "category": "social",
+      "where": "https://ranfren.neocities.org/",
+      "desc": "Two rows of about two dozen small 88x31-style badge images in the footer, some linked.",
+      "standout": false
+    },
+    {
+      "pattern": "navbar-button-row",
+      "category": "navigation",
+      "where": "https://ranfren.neocities.org/main.html",
+      "desc": "Plain uppercase text links in one row (main, about, character data, comics, gallery, links, store) above a divider line of asterisks.",
+      "standout": false
+    },
+    {
+      "pattern": "new:icon-tile-news-strip",
+      "category": "decorations",
+      "where": "https://ranfren.neocities.org/main.html",
+      "desc": "A one-row table filled with many repeated tiny character icons with a bold label in the middle, acting as a ticker-like decorative band.",
+      "standout": false
+    },
+    {
+      "pattern": "changelog-update-log",
+      "category": "content",
+      "where": "https://ranfren.neocities.org/main.html",
+      "desc": "Bulleted list where each item starts with a bold bracketed date followed by links.",
+      "standout": false
+    }
+  ],
+  "notable": "A clickable animated sprite doubles as the 'continue' button on the entrance. The icon-tile band is a cheap, charming news strip.",
+  "site": "ranfren.neocities.org",
+  "url": "https://ranfren.neocities.org",
+  "palette": [],
+  "fonts": [],
+  "third_party": []
+}

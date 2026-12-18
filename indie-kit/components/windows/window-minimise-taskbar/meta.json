@@ -1,0 +1,30 @@
+{
+  "id": "windows/window-minimise-taskbar",
+  "name": "Windows with a taskbar",
+  "category": "windows",
+  "pattern": "window-minimise-taskbar",
+  "summary": "A mini desktop where windows minimise toward a bottom taskbar, restore from their buttons, close, reopen and stack.",
+  "tags": ["taskbar", "minimise", "window", "desktop", "panel", "launcher", "clock"],
+  "aesthetics": ["os-retro", "2000s", "cyber"],
+  "provenance": "common-pattern",
+  "sources": [],
+  "tokens": {
+    "--ik-font": "font",
+    "--ik-desk-a": "wallpaper centre colour",
+    "--ik-desk-b": "wallpaper edge colour",
+    "--ik-panel": "taskbar colour",
+    "--ik-panel-edge": "taskbar border",
+    "--ik-panel-text": "taskbar text",
+    "--ik-accent": "active highlight",
+    "--ik-accent-text": "text on the highlight",
+    "--ik-win": "window body colour",
+    "--ik-win-ink": "window text colour",
+    "--ik-idle-bar": "unfocused title colour",
+    "--ik-speed": "minimise animation time"
+  },
+  "slots": ["window titles and content", "launcher letters", "start positions (--ik-x, --ik-y)"],
+  "js": true,
+  "motion": "css",
+  "a11y": "Real labelled buttons; task buttons are aria-pressed; hidden windows are removed from tab order; reduced motion makes minimise instant.",
+  "seen_on": []
+}

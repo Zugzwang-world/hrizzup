@@ -1,0 +1,61 @@
+{
+  "site": "nomnomnami.com",
+  "url": "https://nomnomnami.com",
+  "title": "nomnomnami",
+  "fetched": [
+    "https://nomnomnami.com/"
+  ],
+  "summary": "A developer hub for visual novels and games with a click-to-open game picker. Friendly portfolio.",
+  "aesthetics": [
+    "portfolio",
+    "game-dev"
+  ],
+  "palette": [],
+  "fonts": [],
+  "layout": "Long single page: intro, newsletter, game picker, music, songs, comics, FAQ, contact, release list, footer.",
+  "elements": [
+    {
+      "pattern": "new:thumbnail-detail-picker",
+      "category": "content",
+      "where": "https://nomnomnami.com/",
+      "desc": "Clickable game thumbnails that open a detail block (rating, date, engine); clicking again returns to the picker. Callout labels mark popular and favourite entries.",
+      "standout": true
+    },
+    {
+      "pattern": "mailing-list-signup",
+      "category": "social",
+      "where": "https://nomnomnami.com/",
+      "desc": "Newsletter teaser box near the top with a letters archive.",
+      "standout": false
+    },
+    {
+      "pattern": "player-playlist",
+      "category": "audio",
+      "where": "https://nomnomnami.com/",
+      "desc": "Soundtrack player with dated entries.",
+      "standout": false
+    },
+    {
+      "pattern": "faq-block",
+      "category": "content",
+      "where": "https://nomnomnami.com/",
+      "desc": "FAQ section above a contact form.",
+      "standout": false
+    },
+    {
+      "pattern": "changelog-update-log",
+      "category": "content",
+      "where": "https://nomnomnami.com/",
+      "desc": "Numbered release list.",
+      "standout": false
+    }
+  ],
+  "third_party": [
+    "Patreon",
+    "Steam",
+    "YouTube",
+    "Tumblr",
+    "Cohost"
+  ],
+  "notable": "The picker where each thumbnail swaps in its own detail panel."
+}

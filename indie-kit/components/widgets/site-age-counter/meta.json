@@ -1,0 +1,27 @@
+{
+  "id": "widgets/site-age-counter",
+  "name": "Site age counter",
+  "category": "widgets",
+  "pattern": "site-age-counter",
+  "summary": "A certificate-style 'this site is N days old' counter with years-months-days split, unit buttons and a birthday message.",
+  "tags": ["age", "counter", "anniversary", "days", "footer", "certificate"],
+  "aesthetics": ["stationery", "handmade", "cottagecore"],
+  "provenance": "common-pattern",
+  "sources": [],
+  "tokens": {
+    "--ik-paper": "paper colour",
+    "--ik-ink": "text colour",
+    "--ik-border": "outer border and pressed button",
+    "--ik-border-2": "inner gold border",
+    "--ik-big": "big number colour",
+    "--ik-seal": "wax seal colour",
+    "--ik-button": "unit button face",
+    "--ik-font": "body font",
+    "--ik-display-font": "heading and number font"
+  },
+  "slots": ["site name (data-ik-site)", "birth date (data-ik-born YYYY-MM-DD)", "jokes list in script.js"],
+  "js": true,
+  "motion": "css",
+  "a11y": "Unit buttons use aria-pressed, the counter is a timer role without live announcements, reduced motion removes the tilt and birthday pulse.",
+  "seen_on": []
+}

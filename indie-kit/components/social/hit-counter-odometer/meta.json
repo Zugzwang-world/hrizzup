@@ -1,0 +1,29 @@
+{
+  "id": "social/hit-counter-odometer",
+  "name": "Hit counter (odometer)",
+  "category": "social",
+  "pattern": "hit-counter-odometer",
+  "summary": "Rolling-digit visitor counter in a bevelled frame, with a label and a since-date.",
+  "tags": ["counter", "visitors", "odometer", "footer", "stats"],
+  "aesthetics": ["web1", "90s"],
+  "provenance": "common-pattern",
+  "sources": [],
+  "tokens": {
+    "--ik-font": "font of the label and digits",
+    "--ik-label-color": "label and since-date text colour",
+    "--ik-frame-light": "bevel highlight edge",
+    "--ik-frame-mid": "frame face",
+    "--ik-frame-dark": "bevel shadow edge",
+    "--ik-digit-bg": "digit drum colour",
+    "--ik-digit-color": "digit colour",
+    "--ik-digit-last-bg": "last (units) drum colour",
+    "--ik-digit-last-color": "last (units) digit colour",
+    "--ik-digit-size": "digit size",
+    "--ik-roll-time": "how long the roll takes"
+  },
+  "slots": ["label text", "since line", "starting number (data-ik-start)", "digit count (data-ik-digits)"],
+  "js": true,
+  "motion": "css",
+  "a11y": "Screen readers get the plain number once; the drums are hidden from them; with reduced motion the digits appear without rolling.",
+  "seen_on": []
+}

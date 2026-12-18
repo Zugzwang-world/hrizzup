@@ -1,0 +1,31 @@
+{
+  "id": "windows/window-win9x",
+  "name": "Window (grey bevel)",
+  "category": "windows",
+  "pattern": "window-win9x",
+  "summary": "Classic grey bevelled window with gradient title bar, menu, status bar and working roll-up, widen and close buttons.",
+  "tags": ["window", "bevel", "title bar", "desktop", "retro", "notepad", "frame"],
+  "aesthetics": ["os-retro", "90s", "web1"],
+  "provenance": "common-pattern",
+  "sources": [],
+  "tokens": {
+    "--ik-font": "UI font",
+    "--ik-mono": "text area font",
+    "--ik-face": "window and button face",
+    "--ik-light": "bevel highlight",
+    "--ik-mid": "bevel shade",
+    "--ik-dark": "bevel outline",
+    "--ik-title-a": "active title gradient start",
+    "--ik-title-b": "active title gradient end",
+    "--ik-inactive-a": "unfocused title gradient start",
+    "--ik-inactive-b": "unfocused title gradient end",
+    "--ik-paper": "text area background",
+    "--ik-ink": "text colour",
+    "--ik-width": "window width"
+  },
+  "slots": ["title text", "menu items and messages", "body text", "desktop icon label"],
+  "js": true,
+  "motion": "none",
+  "a11y": "Real labelled buttons with visible focus; status text is a polite live region; no animation.",
+  "seen_on": []
+}

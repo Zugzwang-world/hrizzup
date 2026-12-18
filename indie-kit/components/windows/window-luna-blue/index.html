@@ -1,0 +1,52 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Window (rounded blue) - indie-kit</title>
+<link rel="stylesheet" href="style.css">
+</head>
+<body class="ik-demo">
+<main class="ik-demo__stage">
+<!-- ik:start -->
+<div class="ik-window-luna-blue">
+  <div class="ik-window-luna-blue__frame" tabindex="-1" role="group" aria-label="Folder window: Mix Tapes">
+    <div class="ik-window-luna-blue__titlebar">
+      <span class="ik-window-luna-blue__icon" aria-hidden="true"></span>
+      <span class="ik-window-luna-blue__title">Mix Tapes</span>
+      <span class="ik-window-luna-blue__controls">
+        <button type="button" class="ik-window-luna-blue__btn ik-window-luna-blue__btn--min" data-ik-act="min" aria-label="Roll up window"></button>
+        <button type="button" class="ik-window-luna-blue__btn ik-window-luna-blue__btn--max" data-ik-act="max" aria-label="Widen window"></button>
+        <button type="button" class="ik-window-luna-blue__btn ik-window-luna-blue__btn--close" data-ik-act="close" aria-label="Close window"></button>
+      </span>
+    </div>
+    <div class="ik-window-luna-blue__content">
+      <aside class="ik-window-luna-blue__side">
+        <div class="ik-window-luna-blue__panel">
+          <h2 class="ik-window-luna-blue__panelhead">Tape tasks</h2>
+          <ul class="ik-window-luna-blue__tasks">
+            <li>Rewind a tape</li>
+            <li>Draw on the J-card</li>
+            <li>Dub for a friend</li>
+          </ul>
+        </div>
+        <div class="ik-window-luna-blue__panel">
+          <h2 class="ik-window-luna-blue__panelhead">Details</h2>
+          <p class="ik-window-luna-blue__details" aria-live="polite">Pick a tape to see who made it and why it is sad.</p>
+        </div>
+      </aside>
+      <ul class="ik-window-luna-blue__files">
+        <li><button type="button" class="ik-window-luna-blue__file" data-ik-info="Side A: songs for long bus rides. 46 min, one chewed ribbon."><span class="ik-window-luna-blue__tape" aria-hidden="true"></span>bus-rides</button></li>
+        <li><button type="button" class="ik-window-luna-blue__file" data-ik-info="Dubbed for Marguerite, 2004. Contains one very brave hidden track."><span class="ik-window-luna-blue__tape" aria-hidden="true"></span>for-marguerite</button></li>
+        <li><button type="button" class="ik-window-luna-blue__file" data-ik-info="Recorded off the radio. The DJ talks over every intro. Treasured."><span class="ik-window-luna-blue__tape" aria-hidden="true"></span>radio-rips</button></li>
+        <li><button type="button" class="ik-window-luna-blue__file" data-ik-info="Rainy-day instrumentals. Best played at 3pm with the curtains shut."><span class="ik-window-luna-blue__tape" aria-hidden="true"></span>curtains-shut</button></li>
+      </ul>
+    </div>
+  </div>
+  <button type="button" class="ik-window-luna-blue__restore" data-ik-act="restore" hidden>Mix Tapes - click to bring back</button>
+</div>
+<!-- ik:end -->
+</main>
+<script src="script.js"></script>
+</body>
+</html>

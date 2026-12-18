@@ -1,0 +1,15 @@
+{"site":"underwhite.neocities.org","url":"https://underwhite.neocities.org","title":"Underwhite","fetched":["https://underwhite.neocities.org/","https://underwhite.neocities.org/home"],
+"summary":"A deliberately warning-laden, joke-heavy site with caution-tape banners, a secret popup and gif clutter. Loud, ironic and widget-packed.",
+"aesthetics":["chaotic","ironic","web1.0-revival","y2k"],"palette":[],"fonts":["JF-Dot-Shinonome-14"],
+"layout":"Single column: landing with caution banners, warning list and enter link; home with grouped text nav, widgets and a button row.",
+"elements":[
+{"pattern":"splash-enter-page","category":"layouts","where":"https://underwhite.neocities.org/","desc":"Welcome gif, two repeated caution-tape lines, bulleted warnings and an ENTER WEBSITE link.","standout":true},
+{"pattern":"under-construction-banner","category":"decorations","where":"https://underwhite.neocities.org/","desc":"Caution-tape style banner lines in radioactive and crime-scene wording.","standout":false},
+{"pattern":"dialog-error-popup","category":"windows","where":"https://underwhite.neocities.org/home","desc":"A 'Secret Unlocked' popup with a close X holding a hidden link.","standout":true},
+{"pattern":"status-mood-widget","category":"social","where":"https://underwhite.neocities.org/home","desc":"Mood image plus status line and a 'right now I'm' block.","standout":false},
+{"pattern":"bgm-toggle-corner","category":"audio","where":"https://underwhite.neocities.org/home","desc":"Sound-blocked notice and background music label with fireplace gif.","standout":false},
+{"pattern":"sidebar-link-boxes","category":"navigation","where":"https://underwhite.neocities.org/home","desc":"Nav grouped under labels: personal, recipes, sitely, offsite.","standout":false},
+{"pattern":"buttons-88x31-set","category":"decorations","where":"https://underwhite.neocities.org/","desc":"Eight small badge buttons (Neocities, XP, freeware etc.).","standout":false},
+{"pattern":"konami-code-secret","category":"interactions","where":"https://underwhite.neocities.org/home","desc":"Link to a Konami-code embed.","standout":false},
+{"pattern":"link-back-button-code","category":"social","where":"https://underwhite.neocities.org/home","desc":"'Wanna link my button' section with html snippets.","standout":false}],
+"third_party":["imood","dimden.dev","file.garden","catbox","straw.page"],"notable":"Joke-warning landing page and a secret-unlocked popup."}

@@ -1,0 +1,12 @@
+audio|visualizer-oscilloscope|scope line driven by WebAudio
+audio|bgm-toggle-corner|corner speaker button for background music, never autoplays
+audio|soundboard-buttons|grid of buttons that play synthesized blips
+audio|step-sequencer-toy|small step sequencer
+audio|jukebox-selector|letter and number selection jukebox
+audio|mixtape-tracklist|handwritten J-card track list
+audio|album-shelf-flip|album covers that flip to track lists
+audio|lyrics-karaoke-scroller|line-by-line highlighted lyrics
+audio|piano-keys-playable|playable keyboard
+audio|midi-control-strip|tiny old-style media control strip
+audio|volume-knob-rotary|rotary volume knob control
+audio|music-box-crank|music box you crank with a melody

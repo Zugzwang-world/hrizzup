@@ -1,0 +1,58 @@
+{
+  "id": "audio/now-playing-card",
+  "name": "Now playing card",
+  "category": "audio",
+  "pattern": "now-playing-card",
+  "summary": "A vaporwave listening-to card with CSS sunset art, a live equaliser, play, like and skip.",
+  "tags": ["now-playing", "listening", "card", "equalizer", "widget", "music"],
+  "aesthetics": ["vaporwave", "y2k", "dreamcore"],
+  "provenance": "common-pattern",
+  "sources": [],
+  "tokens": {
+    "--ik-font": "headline type",
+    "--ik-mono": "small text type",
+    "--ik-pink": "accent pink",
+    "--ik-cyan": "accent cyan",
+    "--ik-mint": "playing accent",
+    "--ik-violet": "title bar and lines",
+    "--ik-cream": "titles and borders",
+    "--ik-card": "card background"
+  },
+  "slots": [
+    "caption",
+    "footer line",
+    "track list (data-ik-tracks)",
+    "track names",
+    "bar count (data-ik-bars)"
+  ],
+  "js": true,
+  "motion": "js",
+  "a11y": "Art is a real button with Play/Pause label, like has aria-pressed, equaliser is hidden from screen readers and slows under reduced motion.",
+  "seen_on": [
+    {
+      "site": "14-4ml.net",
+      "url": "https://14-4ml.net/home.html",
+      "note": "'latest release. . .' block with album cover, linked title and a 'listen on Bandcamp' link."
+    },
+    {
+      "site": "fairygore.neocities.org",
+      "url": "https://fairygore.neocities.org/",
+      "note": "A box showing a favourite track, artist and year."
+    },
+    {
+      "site": "foggybear42.site",
+      "url": "https://foggybear42.site/home",
+      "note": "Small now-playing widget with cover thumbnail, linked track title and a pause icon; background MP3 linked at the top."
+    },
+    {
+      "site": "kiwimeowo.neocities.org",
+      "url": "https://kiwimeowo.neocities.org/",
+      "note": "Listening block with Last.fm placeholder."
+    },
+    {
+      "site": "ne0nbandit.art",
+      "url": "https://ne0nbandit.art/",
+      "note": "Now Playing line linking to the track source."
+    }
+  ]
+}

@@ -1,0 +1,34 @@
+{
+  "title": "lostletters",
+  "fetched": [
+    "https://lostletters.neocities.org/"
+  ],
+  "summary": "A nostalgic homage to early-2000s girls' online subcultures, in a single-column flow with a welcome, latest post and a status section.",
+  "aesthetics": [
+    "y2k",
+    "nostalgic"
+  ],
+  "layout": "Single-column flow: welcome block, latest post, status section.",
+  "elements": [
+    {
+      "pattern": "guestbook-classic",
+      "category": "social",
+      "where": "https://lostletters.neocities.org/",
+      "desc": "Intro invites visitors to sign a guestbook.",
+      "standout": false
+    },
+    {
+      "pattern": "status-mood-widget",
+      "category": "social",
+      "where": "https://lostletters.neocities.org/",
+      "desc": "Status section marked with a music-note emoji, like a status feed.",
+      "standout": false
+    }
+  ],
+  "notable": "Status section as a feed on the homepage.",
+  "site": "lostletters.neocities.org",
+  "url": "https://lostletters.neocities.org",
+  "palette": [],
+  "fonts": [],
+  "third_party": []
+}

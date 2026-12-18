@@ -1,0 +1,32 @@
+{
+  "id": "text-effects/gradient-text",
+  "name": "Gradient text",
+  "category": "text-effects",
+  "pattern": "gradient-text",
+  "summary": "Gradient-filled headlines: sliding sunset, banded chrome and mint, on a vaporwave poster panel.",
+  "tags": ["gradient", "headline", "chrome", "sunset", "fill", "css"],
+  "aesthetics": ["vaporwave", "y2k", "glossy"],
+  "provenance": "common-pattern",
+  "sources": [],
+  "tokens": {
+    "--ik-font": "headline font",
+    "--ik-panel": "panel colour",
+    "--ik-border": "frame colour",
+    "--ik-grad-1": "sunset stop 1",
+    "--ik-grad-2": "sunset stop 2",
+    "--ik-grad-3": "sunset stop 3",
+    "--ik-chrome-1": "chrome highlight",
+    "--ik-chrome-2": "chrome mid",
+    "--ik-chrome-3": "chrome horizon line",
+    "--ik-mint-1": "mint stop 1",
+    "--ik-mint-2": "mint stop 2",
+    "--ik-note": "small text colour",
+    "--ik-speed": "sunset slide time",
+    "--ik-size": "headline size"
+  },
+  "slots": ["eyebrow", "three headlines", "caption"],
+  "js": false,
+  "motion": "css",
+  "a11y": "Real text with a solid fallback colour; light gradient stops on a dark panel keep contrast; reduced motion stops the slide.",
+  "seen_on": []
+}

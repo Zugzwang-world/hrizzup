@@ -1,0 +1,79 @@
+{
+  "category": "windows",
+  "generated": "2026-12-18T12:39:33.860Z",
+  "observed_patterns": 3,
+  "patterns": [
+    {
+      "pattern": "dialog-error-popup",
+      "hint": "error dialog with icon and OK button",
+      "count": 1,
+      "observations": [
+        {
+          "site": "underwhite.neocities.org",
+          "where": "https://underwhite.neocities.org/home",
+          "desc": "A 'Secret Unlocked' popup with a close X holding a hidden link.",
+          "standout": true
+        }
+      ]
+    },
+    {
+      "pattern": "instant-messenger-window",
+      "hint": "buddy list and chat window (generic)",
+      "count": 1,
+      "observations": [
+        {
+          "site": "combatbaby.neocities.org",
+          "where": "https://combatbaby.neocities.org/",
+          "desc": "Decorative AIM-style chat widget image at the footer.",
+          "standout": false
+        }
+      ]
+    },
+    {
+      "pattern": "new:webring-win7-dialog",
+      "hint": "",
+      "count": 1,
+      "observations": [
+        {
+          "site": "foggybear42.site",
+          "where": "https://foggybear42.site/",
+          "desc": "Webring navigation shown as a Windows 7 style dialog with icon and Previous, Random, Next buttons.",
+          "standout": true
+        }
+      ]
+    }
+  ],
+  "taxonomy_patterns_not_seen": [
+    "window-win9x",
+    "window-luna-blue",
+    "window-mac-classic",
+    "window-aqua-glossy",
+    "window-terminal",
+    "window-draggable",
+    "window-minimise-taskbar",
+    "dialog-confirm-yes-no",
+    "popup-cascade",
+    "desktop-icons-grid",
+    "start-menu",
+    "system-tray-clock",
+    "notepad-app",
+    "file-explorer",
+    "browser-window-retro",
+    "paint-app-window",
+    "email-inbox-window",
+    "properties-tabs-dialog",
+    "loading-install-dialog",
+    "boot-screen-intro",
+    "screensaver-idle",
+    "login-user-select",
+    "tooltip-balloon",
+    "blue-screen-error",
+    "window-motif-unix",
+    "rpg-dialogue-box",
+    "visual-novel-textbox",
+    "handheld-console-frame",
+    "crt-monitor-frame",
+    "flip-phone-frame",
+    "pocket-organizer-frame"
+  ]
+}

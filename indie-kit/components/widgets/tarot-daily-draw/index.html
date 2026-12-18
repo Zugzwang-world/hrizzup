@@ -1,0 +1,35 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Tarot daily draw - indie-kit</title>
+<link rel="stylesheet" href="style.css">
+</head>
+<body class="ik-demo">
+<main class="ik-demo__stage">
+<!-- ik:start -->
+<section class="ik-tarot-daily-draw" aria-label="Card of the day">
+  <h2 class="ik-tarot-daily-draw__title">Card of the Day</h2>
+  <p class="ik-tarot-daily-draw__date"></p>
+  <button type="button" class="ik-tarot-daily-draw__card" aria-label="Face-down card. Press to turn it over">
+    <span class="ik-tarot-daily-draw__inner">
+      <span class="ik-tarot-daily-draw__back" aria-hidden="true"><span class="ik-tarot-daily-draw__sigil">&#10022;</span></span>
+      <span class="ik-tarot-daily-draw__face">
+        <span class="ik-tarot-daily-draw__num"></span>
+        <svg class="ik-tarot-daily-draw__art" viewBox="0 0 100 140" xmlns="http://www.w3.org/2000/svg" aria-hidden="true"></svg>
+        <span class="ik-tarot-daily-draw__name"></span>
+      </span>
+    </span>
+  </button>
+  <div class="ik-tarot-daily-draw__reading" aria-live="polite">
+    <p class="ik-tarot-daily-draw__orient">The deck is shuffled. Same card all day, so no peeking twice.</p>
+    <p class="ik-tarot-daily-draw__meaning"></p>
+  </div>
+  <button type="button" class="ik-tarot-daily-draw__bonus" hidden>draw a bonus card (cheating)</button>
+</section>
+<!-- ik:end -->
+</main>
+<script src="script.js"></script>
+</body>
+</html>

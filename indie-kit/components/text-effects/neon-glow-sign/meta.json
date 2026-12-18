@@ -1,0 +1,28 @@
+{
+  "id": "text-effects/neon-glow-sign",
+  "name": "Neon glow sign",
+  "category": "text-effects",
+  "pattern": "neon-glow-sign",
+  "summary": "Glowing neon tube sign with one flaky letter and a working wall-switch checkbox.",
+  "tags": ["neon", "glow", "sign", "flicker", "text-shadow", "switch"],
+  "aesthetics": ["cyber", "vaporwave", "maximalist"],
+  "provenance": "common-pattern",
+  "sources": [],
+  "tokens": {
+    "--ik-font": "small text font",
+    "--ik-main-font": "big word font",
+    "--ik-tube-a": "pink tube colour",
+    "--ik-tube-b": "cyan tube colour",
+    "--ik-tube-off": "unlit tube colour",
+    "--ik-board": "sign backing",
+    "--ik-board-edge": "sign frame",
+    "--ik-glow": "overall brightness, 0 to 1",
+    "--ik-flicker": "time between stutters",
+    "--ik-size": "main word size"
+  },
+  "slots": ["three lines of sign text", "flickering letter", "switch label"],
+  "js": false,
+  "motion": "css",
+  "a11y": "Real text, labelled checkbox switch with focus ring; flicker is two dips per five seconds and stops under reduced motion.",
+  "seen_on": []
+}

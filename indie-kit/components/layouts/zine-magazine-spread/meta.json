@@ -1,0 +1,34 @@
+{
+  "id": "layouts/zine-magazine-spread",
+  "name": "Zine magazine spread",
+  "category": "layouts",
+  "pattern": "zine-magazine-spread",
+  "summary": "A multi-column editorial spread with a cut-and-paste masthead, drop cap, pull quote and boxes, plus a button to turn to the next spread.",
+  "tags": ["layout", "zine", "magazine", "editorial", "columns", "pull-quote"],
+  "aesthetics": ["zine", "handmade", "maximalist"],
+  "provenance": "common-pattern",
+  "sources": [],
+  "tokens": {
+    "--ik-serif": "body serif stack",
+    "--ik-display": "headline font stack",
+    "--ik-mono": "label font stack",
+    "--ik-paper": "page colour",
+    "--ik-ink": "ink colour",
+    "--ik-spot": "spot colour (magenta)",
+    "--ik-spot-ink": "text on the spot colour",
+    "--ik-highlight": "highlighter yellow",
+    "--ik-turn-time": "page-turn animation length"
+  },
+  "slots": [
+    "masthead words and issue line",
+    "headline, kicker and byline",
+    "article paragraphs",
+    "pull quote",
+    "side box",
+    "spreads (data-ik-spread)"
+  ],
+  "js": true,
+  "motion": "css",
+  "a11y": "Page-turn buttons are native and disable at the ends; the page count is a polite live region; left and right arrow keys also turn pages; the slide-in is removed for reduced motion.",
+  "seen_on": []
+}

@@ -1,0 +1,133 @@
+{
+  "category": "media",
+  "generated": "2026-12-18T12:39:33.860Z",
+  "observed_patterns": 8,
+  "patterns": [
+    {
+      "pattern": "art-gallery-wall",
+      "hint": "framed pictures on a wall with placards",
+      "count": 1,
+      "observations": [
+        {
+          "site": "daliwali.neocities.org",
+          "where": "https://daliwali.neocities.org/",
+          "desc": "Art section of about twenty-one thumbnails each with a title.",
+          "standout": false
+        }
+      ]
+    },
+    {
+      "pattern": "image-hotspots",
+      "hint": "picture with labelled hotspots",
+      "count": 1,
+      "observations": [
+        {
+          "site": "blamensir.neocities.org",
+          "where": "https://blamensir.neocities.org/",
+          "desc": "Hover tip says hovering objects or text reveals more information.",
+          "standout": false
+        }
+      ]
+    },
+    {
+      "pattern": "new:image-of-the-week",
+      "hint": "",
+      "count": 1,
+      "observations": [
+        {
+          "site": "alicesdumbstuff.neocities.org",
+          "where": "https://alicesdumbstuff.neocities.org/main/main.html",
+          "desc": "A weekly featured image section on the main page.",
+          "standout": false
+        }
+      ]
+    },
+    {
+      "pattern": "new:pic-of-the-month",
+      "hint": "",
+      "count": 1,
+      "observations": [
+        {
+          "site": "caramelfevers.neocities.org",
+          "where": "https://caramelfevers.neocities.org/home",
+          "desc": "Bold label above a full-width monthly photo, with a captioned thumbnail card linking to the photo album.",
+          "standout": false
+        }
+      ]
+    },
+    {
+      "pattern": "new:video-highlights-box",
+      "hint": "",
+      "count": 1,
+      "observations": [
+        {
+          "site": "thenitpickycat.neocities.org",
+          "where": "https://thenitpickycat.neocities.org/",
+          "desc": "Highlighted videos each with title, date, platform icon links and a native video element.",
+          "standout": false
+        }
+      ]
+    },
+    {
+      "pattern": "sticker-sheet",
+      "hint": "sticker sheet display",
+      "count": 1,
+      "observations": [
+        {
+          "site": "humanfinny.neocities.org",
+          "where": "https://humanfinny.neocities.org/",
+          "desc": "Sticker collection shown through a sticker-sheet club.",
+          "standout": false
+        }
+      ]
+    },
+    {
+      "pattern": "tv-crt-video-frame",
+      "hint": "video slot inside a CRT TV with knobs and static",
+      "count": 1,
+      "observations": [
+        {
+          "site": "monsieurdoll.neocities.org",
+          "where": "https://monsieurdoll.neocities.org/",
+          "desc": "A PSP-themed section with around eight YouTube embeds plus one hosted MP4 and navigation arrows instructions.",
+          "standout": false
+        }
+      ]
+    },
+    {
+      "pattern": "webcam-frame",
+      "hint": "cam frame with timestamp and status",
+      "count": 1,
+      "observations": [
+        {
+          "site": "displayman.neocities.org",
+          "where": "https://displayman.neocities.org/",
+          "desc": "Image links to webcam feeds.",
+          "standout": false
+        }
+      ]
+    }
+  ],
+  "taxonomy_patterns_not_seen": [
+    "vhs-osd-overlay",
+    "film-strip-gallery",
+    "polaroid-stack",
+    "photo-lightbox",
+    "slideshow-fade",
+    "carousel-coverflow",
+    "photobooth-strip",
+    "before-after-slider",
+    "sprite-animation-viewer",
+    "animated-tile-wall",
+    "video-embed-facade",
+    "masonry-gallery",
+    "zoom-pan-viewer",
+    "photo-album-flip",
+    "pixel-art-showcase",
+    "sketchbook-pages",
+    "cube-gallery-3d",
+    "slide-projector",
+    "viewfinder-camera-frame",
+    "screenshot-gallery-retro"
+  ]
+}

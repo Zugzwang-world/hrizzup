@@ -1,0 +1,16 @@
+{
+  "site": "ribose.neocities.org",
+  "url": "https://ribose.neocities.org",
+  "title": "ribo.zone",
+  "fetched": ["https://ribose.neocities.org/"],
+  "summary": "Only a redirect stub pointing to another domain; no design could be read here.",
+  "aesthetics": [],
+  "palette": [],
+  "fonts": [],
+  "layout": "One heading and a link.",
+  "elements": [
+    {"pattern": "new:redirect-stub-page", "category": "layouts", "where": "https://ribose.neocities.org/", "desc": "A bare 'redirecting to' heading with one link to the new home domain, left behind after a move.", "standout": false}
+  ],
+  "third_party": [],
+  "notable": "Nothing beyond the redirect; the destination domain was not in the assignment."
+}

@@ -1,0 +1,96 @@
+/* Demo backdrop: a repeated tiny checker, like a 90s body background. */
+.ik-demo { margin: 0; }
+.ik-demo__stage {
+  min-height: 100vh;
+  box-sizing: border-box;
+  padding: 0;
+  background-color: #006666;
+  background-image:
+    linear-gradient(45deg, #007777 25%, transparent 25%, transparent 75%, #007777 75%),
+    linear-gradient(45deg, #007777 25%, transparent 25%, transparent 75%, #007777 75%);
+  background-size: 16px 16px;
+  background-position: 0 0, 8px 8px;
+}
+
+.ik-table-era-grid {
+  --ik-font: "Times New Roman", Times, serif;
+  --ik-sans: Arial, Helvetica, sans-serif;
+  --ik-spacing: 3px;
+  --ik-table-bg: #c0c0c0;
+  --ik-cell-light: #ffffff;
+  --ik-cell-dark: #808080;
+  --ik-logo-bg: #000066;
+  --ik-hot-bg: #cc0000;
+  --ik-nav-bg: #ffcc00;
+  --ik-main-bg: #ffffcc;
+  --ik-side-bg: #ccffff;
+  --ik-ink: #000000;
+  font-family: var(--ik-font);
+  color: var(--ik-ink);
+  max-width: 880px;
+  margin: 0 auto;
+  padding: 10px;
+  min-height: 100vh;
+  box-sizing: border-box;
+}
+.ik-table-era-grid * { box-sizing: border-box; }
+.ik-table-era-grid a { color: #0000cc; }
+.ik-table-era-grid a:visited { color: #551a8b; }
+.ik-table-era-grid__grid {
+  display: grid;
+  grid-template-columns: 150px minmax(0, 1fr) 180px;
+  grid-template-areas:
+    "logo logo banner"
+    "nav main side"
+    "nav scores side"
+    "foot foot foot";
+  gap: var(--ik-spacing);
+  padding: var(--ik-spacing);
+  background: var(--ik-table-bg);
+  border: 3px outset var(--ik-cell-light);
+}
+.ik-table-era-grid__cell {
+  padding: 8px 10px;
+  font-size: 15px;
+  line-height: 1.4;
+  border: 2px solid;
+  border-color: var(--ik-cell-dark) var(--ik-cell-light) var(--ik-cell-light) var(--ik-cell-dark);
+  min-width: 0;
+}
+.ik-table-era-grid__cell p { margin: 0 0 8px; }
+.ik-table-era-grid__cell--logo { grid-area: logo; color: #ffff00; background: var(--ik-logo-bg); }
+.ik-table-era-grid__cell--banner { grid-area: banner; color: #fff; text-align: center; background: var(--ik-hot-bg); }
+.ik-table-era-grid__cell--nav { grid-area: nav; background: var(--ik-nav-bg); }
+.ik-table-era-grid__cell--main { grid-area: main; background: var(--ik-main-bg); }
+.ik-table-era-grid__cell--scores { grid-area: scores; color: #33ff33; background: #000; font-family: "Courier New", monospace; }
+.ik-table-era-grid__cell--side { grid-area: side; background: var(--ik-side-bg); font-size: 13px; }
+.ik-table-era-grid__cell--foot { grid-area: foot; padding: 4px 10px; font-size: 12px; text-align: center; background: var(--ik-table-bg); }
+.ik-table-era-grid__cell--foot p { margin: 0; }
+.ik-table-era-grid__title { margin: 0; font-family: Impact, "Arial Narrow Bold", sans-serif; font-size: clamp(22px, 6vw, 38px); font-weight: normal; letter-spacing: .06em; text-shadow: 3px 3px 0 #ff00ff; }
+.ik-table-era-grid__small { margin: 0 !important; font-family: var(--ik-sans); font-size: 12px !important; }
+.ik-table-era-grid__hot { margin: 0 0 4px !important; font-family: Impact, sans-serif; font-size: 22px; letter-spacing: .1em; }
+.ik-table-era-grid__cell-head { padding: 1px 4px; font-family: var(--ik-sans); font-size: 12px; font-weight: bold; letter-spacing: .08em; color: #fff; background: var(--ik-logo-bg); }
+.ik-table-era-grid__cell--scores .ik-table-era-grid__cell-head { color: #000; background: #33ff33; }
+.ik-table-era-grid__cell--nav a {
+  display: block;
+  margin-bottom: 4px;
+  padding: 3px 6px;
+  font-family: var(--ik-sans);
+  font-size: 13px;
+  font-weight: bold;
+  color: #000066;
+  text-decoration: none;
+  background: #ffe680;
+  border: 2px outset #fff3b0;
+}
+.ik-table-era-grid__cell--nav a:hover,
+.ik-table-era-grid__cell--nav a:focus-visible,
+.ik-table-era-grid__cell--nav a[aria-current="page"] { border-style: inset; background: #fff; outline: 1px dotted #000; outline-offset: -4px; }
+.ik-table-era-grid__cell--scores ol { margin: 0; padding-left: 22px; font-size: 14px; line-height: 1.6; }
+
+@media (max-width: 640px) {
+  .ik-table-era-grid__grid {
+    grid-template-columns: minmax(0, 1fr);
+    grid-template-areas: "logo" "banner" "nav" "main" "scores" "side" "foot";
+  }
+}

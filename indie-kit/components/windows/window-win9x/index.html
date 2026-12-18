@@ -1,0 +1,56 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Window (grey bevel) - indie-kit</title>
+<link rel="stylesheet" href="style.css">
+</head>
+<body class="ik-demo">
+<main class="ik-demo__stage">
+<!-- ik:start -->
+<div class="ik-window-win9x">
+  <div class="ik-window-win9x__frame" tabindex="-1" role="group" aria-label="Scratchpad window, diary.txt">
+    <div class="ik-window-win9x__titlebar">
+      <span class="ik-window-win9x__icon" aria-hidden="true"></span>
+      <span class="ik-window-win9x__title">diary.txt - Scratchpad</span>
+      <span class="ik-window-win9x__controls">
+        <button type="button" class="ik-window-win9x__btn ik-window-win9x__btn--min" data-ik-act="min" aria-label="Roll up window"></button>
+        <button type="button" class="ik-window-win9x__btn ik-window-win9x__btn--max" data-ik-act="max" aria-label="Widen window"></button>
+        <button type="button" class="ik-window-win9x__btn ik-window-win9x__btn--close" data-ik-act="close" aria-label="Close window"></button>
+      </span>
+    </div>
+    <div class="ik-window-win9x__menu">
+      <button type="button" class="ik-window-win9x__menuitem" data-ik-act="menu" data-ik-msg="File: nothing to open, you are already inside."><u>F</u>ile</button>
+      <button type="button" class="ik-window-win9x__menuitem" data-ik-act="menu" data-ik-msg="Edit: you can edit the box below. Go wild."><u>E</u>dit</button>
+      <button type="button" class="ik-window-win9x__menuitem" data-ik-act="menu" data-ik-msg="Search: the cat is under the sofa."><u>S</u>earch</button>
+      <button type="button" class="ik-window-win9x__menuitem" data-ik-act="menu" data-ik-msg="Help: have you tried turning it off and on again?"><u>H</u>elp</button>
+    </div>
+    <div class="ik-window-win9x__body">
+      <label class="ik-window-win9x__sr" for="ik-window-win9x-text">Diary text</label>
+      <textarea class="ik-window-win9x__text" id="ik-window-win9x-text" spellcheck="false">Tuesday, rainy.
+Finally got the modem to stop screaming at me. Mum
+picked up the phone mid-download AGAIN. 4 hours gone.
+
+Things to do this week:
+ - finish the shrine for my hamster, Admiral Biscuit
+ - learn what a "frameset" is
+ - 56k or bust
+
+(this window is real. type in it. roll it up. close it.)</textarea>
+    </div>
+    <div class="ik-window-win9x__status">
+      <span class="ik-window-win9x__msg" aria-live="polite">Ready</span>
+      <span class="ik-window-win9x__count">0 chars</span>
+    </div>
+  </div>
+  <button type="button" class="ik-window-win9x__restore" data-ik-act="restore" hidden>
+    <span class="ik-window-win9x__restoreicon" aria-hidden="true"></span>
+    <span class="ik-window-win9x__restorelabel">diary.txt</span>
+  </button>
+</div>
+<!-- ik:end -->
+</main>
+<script src="script.js"></script>
+</body>
+</html>

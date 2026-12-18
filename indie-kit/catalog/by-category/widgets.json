@@ -1,0 +1,236 @@
+{
+  "category": "widgets",
+  "generated": "2026-12-18T12:39:33.860Z",
+  "observed_patterns": 13,
+  "patterns": [
+    {
+      "pattern": "site-settings-panel",
+      "hint": "toggles for motion, sound and cursor effects",
+      "count": 3,
+      "observations": [
+        {
+          "site": "frammyjammy.com",
+          "where": "https://frammyjammy.com/settings",
+          "desc": "Dedicated page of three toggle buttons: pause all flashing animation, switch CRT scanline/shadow effects, and hide sidebar screens and rainbow text, each with a short explanation.",
+          "standout": true
+        },
+        {
+          "site": "melonking.net",
+          "where": "https://melonking.net/melon.html",
+          "desc": "Traffic-light icon toggles colour, a radio icon toggles sound, a monitor icon switches to a Classic version.",
+          "standout": true
+        },
+        {
+          "site": "ransei.neocities.org",
+          "where": "https://ransei.neocities.org/",
+          "desc": "A note explains how to disable animations and GIFs before entering.",
+          "standout": true
+        }
+      ]
+    },
+    {
+      "pattern": "todo-list",
+      "hint": "todo list remembered locally",
+      "count": 3,
+      "observations": [
+        {
+          "site": "caramelfevers.neocities.org",
+          "where": "https://caramelfevers.neocities.org/home",
+          "desc": "A public bulleted to-do list of planned site features.",
+          "standout": false
+        },
+        {
+          "site": "kelprot.neocities.org",
+          "where": "https://kelprot.neocities.org/home.html",
+          "desc": "Short four-item todo list on the page.",
+          "standout": false
+        },
+        {
+          "site": "nyaa.neocities.org",
+          "where": "https://nyaa.neocities.org/",
+          "desc": "Static to-do list with struck-through finished items.",
+          "standout": false
+        }
+      ]
+    },
+    {
+      "pattern": "accordion-details",
+      "hint": "accordion",
+      "count": 1,
+      "observations": [
+        {
+          "site": "aliceinavocadoland.neocities.org",
+          "where": "https://aliceinavocadoland.neocities.org/",
+          "desc": "Each text section ends with a 'click once to hide text' line that collapses it.",
+          "standout": false
+        }
+      ]
+    },
+    {
+      "pattern": "achievement-badges",
+      "hint": "locked and unlocked achievements",
+      "count": 1,
+      "observations": [
+        {
+          "site": "ne0nbandit.art",
+          "where": "https://ne0nbandit.art/",
+          "desc": "Hidden achievements advertised in the warning list.",
+          "standout": false
+        }
+      ]
+    },
+    {
+      "pattern": "bookshelf-reading-list",
+      "hint": "shelf of book spines",
+      "count": 1,
+      "observations": [
+        {
+          "site": "daliwali.neocities.org",
+          "where": "https://daliwali.neocities.org/",
+          "desc": "Bookshelf page linked from the intro nav, next to inventory and links.",
+          "standout": false
+        }
+      ]
+    },
+    {
+      "pattern": "calendar-month",
+      "hint": "month calendar with marked days",
+      "count": 1,
+      "observations": [
+        {
+          "site": "avenue.neocities.org",
+          "where": "https://avenue.neocities.org/",
+          "desc": "Static month calendar table with a day marked missing.",
+          "standout": false
+        }
+      ]
+    },
+    {
+      "pattern": "clock-analog",
+      "hint": "analog clock",
+      "count": 1,
+      "observations": [
+        {
+          "site": "displayman.neocities.org",
+          "where": "https://displayman.neocities.org/",
+          "desc": "Live clocks, countdown to the year 2000 and time-left-today widgets.",
+          "standout": false
+        }
+      ]
+    },
+    {
+      "pattern": "clock-digital-lcd",
+      "hint": "LCD digital clock",
+      "count": 1,
+      "observations": [
+        {
+          "site": "tabf5.com",
+          "where": "https://tabf5.com/",
+          "desc": "Date stamp and live clock with timezone in the header, filled in by script.",
+          "standout": false
+        }
+      ]
+    },
+    {
+      "pattern": "inventory-grid",
+      "hint": "item inventory grid with tooltips",
+      "count": 1,
+      "observations": [
+        {
+          "site": "altalenae.neocities.org",
+          "where": "https://altalenae.neocities.org/inventory.html",
+          "desc": "Inventory section with sub-pages for trinkets, dvds and bag, entered from a row of six inline links under a rule.",
+          "standout": true
+        }
+      ]
+    },
+    {
+      "pattern": "new:live-data-dashboard",
+      "hint": "",
+      "count": 1,
+      "observations": [
+        {
+          "site": "displayman.neocities.org",
+          "where": "https://displayman.neocities.org/",
+          "desc": "Stack of live-data images: ISS position, solar data, weather map, moon phase, reservoir levels.",
+          "standout": true
+        }
+      ]
+    },
+    {
+      "pattern": "new:self-hosted-webtools-links",
+      "hint": "",
+      "count": 1,
+      "observations": [
+        {
+          "site": "xiokka.neocities.org",
+          "where": "https://xiokka.neocities.org/",
+          "desc": "Row of quick links to home-made tools: a notepad, web phone, a web-ring builder widget and small projects.",
+          "standout": true
+        }
+      ]
+    },
+    {
+      "pattern": "tabs-panel",
+      "hint": "accessible tabs",
+      "count": 1,
+      "observations": [
+        {
+          "site": "frammyjammy.com",
+          "where": "https://frammyjammy.com/",
+          "desc": "Info box with four tabs (news, videos, profile, contact) that show a loading placeholder before content.",
+          "standout": false
+        }
+      ]
+    },
+    {
+      "pattern": "theme-switcher",
+      "hint": "palette switcher remembered locally",
+      "count": 1,
+      "observations": [
+        {
+          "site": "kiwimeowo.neocities.org",
+          "where": "https://kiwimeowo.neocities.org/",
+          "desc": "Selector for auto, morning, afternoon, sunset, night themes.",
+          "standout": true
+        }
+      ]
+    }
+  ],
+  "taxonomy_patterns_not_seen": [
+    "clock-flip",
+    "moon-phase",
+    "weather-mood-box",
+    "countdown-timer",
+    "site-age-counter",
+    "fortune-cookie",
+    "magic-8-ball",
+    "tarot-daily-draw",
+    "dice-roller",
+    "random-quote",
+    "sticky-notepad",
+    "drawing-pad",
+    "pixel-art-editor",
+    "quiz-personality",
+    "bingo-card",
+    "rating-stars",
+    "progress-goal-bars",
+    "rpg-stats-sheet",
+    "search-filter-list",
+    "text-size-panel",
+    "media-log-table",
+    "year-in-pixels",
+    "my-local-time",
+    "zodiac-wheel",
+    "plant-growth",
+    "on-this-day",
+    "places-map-pins",
+    "digital-garden-status",
+    "stopwatch-pomodoro",
+    "calculator-retro",
+    "spin-wheel",
+    "gacha-capsule-machine",
+    "daily-checkin-streak",
+    "password-door"
+  ]
+}

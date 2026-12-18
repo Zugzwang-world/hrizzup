@@ -1,0 +1,12 @@
+audio|player-mini-bar|compact play/pause, title and progress
+audio|player-playlist|player with selectable track list
+audio|player-cassette|cassette with spinning reels
+audio|player-vinyl-turntable|spinning record and tonearm
+audio|player-cd-discman|spinning disc portable player
+audio|player-skinned-compact|compact skinned desktop player with EQ bars (own design)
+audio|player-radio-tuner|dial tuner with stations
+audio|player-boombox|boombox with speakers that pulse
+audio|player-clickwheel|pocket music player with a wheel
+audio|now-playing-card|listening-to card with animated equaliser
+audio|recent-tracks-list|scrobble-style recently played list
+audio|visualizer-bars-canvas|analyser bars driven by WebAudio

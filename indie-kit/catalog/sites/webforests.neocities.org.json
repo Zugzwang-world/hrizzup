@@ -1,0 +1,14 @@
+{"site":"webforests.neocities.org","url":"https://webforests.neocities.org","title":"Webforest","fetched":["https://webforests.neocities.org/","https://webforests.neocities.org/home"],
+"summary":"A fantasy-forest personal site with a landing page and a sectioned home hub of icon-bulleted link lists. Medieval logo, mascot and fan buttons give a cosy shrine feel.",
+"aesthetics":["fantasy","forest","web1.0-revival","shrine"],"palette":[],"fonts":[],
+"layout":"Landing page: logo, ocarina image, repeated nav and an enter link. Home: single column with nav twice, logo, welcome block and grouped link lists.",
+"elements":[
+{"pattern":"splash-enter-page","category":"layouts","where":"https://webforests.neocities.org/","desc":"Landing with logo, ocarina picture, notices about iframes, autoplay music and mature content, and an enter-the-forest link.","standout":false},
+{"pattern":"link-directory-categorized","category":"content","where":"https://webforests.neocities.org/home","desc":"Sections INFO, ART, HOBBIES, FOR YOU and MY OTHER SITES, each a list with small indent-icon bullets and thumbnails.","standout":true},
+{"pattern":"new:struck-through-future-links","category":"navigation","where":"https://webforests.neocities.org/home","desc":"Unavailable planned sections shown struck through as a roadmap.","standout":true},
+{"pattern":"new-updated-badge-inline","category":"text-effects","where":"https://webforests.neocities.org/home","desc":"Small NEW badge gif beside the shrines entry.","standout":false},
+{"pattern":"buttons-88x31-set","category":"decorations","where":"https://webforests.neocities.org/home","desc":"Fan-site buttons, a webring badge and a content-rating badge.","standout":false},
+{"pattern":"link-back-button-code","category":"social","where":"https://webforests.neocities.org/home","desc":"Own site button to save and link back.","standout":false},
+{"pattern":"webmaster-says-box","category":"content","where":"https://webforests.neocities.org/home","desc":"Mascot image beside a mossy computer screen near the welcome.","standout":false},
+{"pattern":"notice-warning-boxes","category":"content","where":"https://webforests.neocities.org/","desc":"Bold notices on screen size, gifs and mature content.","standout":false}],
+"third_party":["atabook guestbook","webring badge","Mabsland rating badge"],"notable":"Struck-through future sections and a mascot-led, icon-bulleted hub list."}

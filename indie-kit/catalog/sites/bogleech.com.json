@@ -1,0 +1,62 @@
+{
+  "site": "bogleech.com",
+  "url": "https://bogleech.com",
+  "title": "Bogleech",
+  "fetched": [
+    "https://bogleech.com/",
+    "https://bogleech.com/mortasheen.htm"
+  ],
+  "summary": "A long-running creature, review and horror site with huge thumbnail archives. Dense, weird and fan-art-forward.",
+  "aesthetics": [
+    "old-web",
+    "bestiary",
+    "zine"
+  ],
+  "palette": [],
+  "fonts": [],
+  "layout": "Image-button nav header over a feed of thumbnail cards followed by plain link-list indexes.",
+  "elements": [
+    {
+      "pattern": "navbar-button-row",
+      "category": "navigation",
+      "where": "https://bogleech.com/",
+      "desc": "Row of about 13 image buttons linking to main sections.",
+      "standout": false
+    },
+    {
+      "pattern": "index-cards",
+      "category": "content",
+      "where": "https://bogleech.com/",
+      "desc": "Thumbnail, bold title and one-line blurb cards for each article.",
+      "standout": false
+    },
+    {
+      "pattern": "alphabet-index-bar",
+      "category": "navigation",
+      "where": "https://bogleech.com/mortasheen.htm",
+      "desc": "Row of 13 anchor links jumping to category sections.",
+      "standout": false
+    },
+    {
+      "pattern": "bestiary-entry",
+      "category": "content",
+      "where": "https://bogleech.com/mortasheen.htm",
+      "desc": "Grids of creature thumbnails each linking to a detail page with name and tagline.",
+      "standout": true
+    },
+    {
+      "pattern": "link-directory-categorized",
+      "category": "content",
+      "where": "https://bogleech.com/",
+      "desc": "Long numbered chapter index lists.",
+      "standout": false
+    }
+  ],
+  "third_party": [
+    "Patreon",
+    "Etsy",
+    "Ko-fi",
+    "YouTube"
+  ],
+  "notable": "Category jump bar over huge thumbnail bestiary grids."
+}

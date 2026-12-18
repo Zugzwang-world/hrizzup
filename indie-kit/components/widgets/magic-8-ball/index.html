@@ -1,0 +1,32 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Magic 8-ball - indie-kit</title>
+<link rel="stylesheet" href="style.css">
+</head>
+<body class="ik-demo">
+<main class="ik-demo__stage">
+<!-- ik:start -->
+<section class="ik-magic-8-ball" aria-label="Oracle ball">
+  <h2 class="ik-magic-8-ball__title">Madame Bubo&rsquo;s Oracle Orb</h2>
+  <form class="ik-magic-8-ball__form" autocomplete="off">
+    <label class="ik-magic-8-ball__label" for="ik-magic-8-ball-q">Think of a yes-or-no question:</label>
+    <input class="ik-magic-8-ball__input" id="ik-magic-8-ball-q" type="text" maxlength="80" placeholder="Will the pizza arrive hot?">
+    <button type="submit" class="ik-magic-8-ball__shake">SHAKE IT</button>
+  </form>
+  <button type="button" class="ik-magic-8-ball__ball" aria-label="The orb. Press to shake it">
+    <span class="ik-magic-8-ball__shine" aria-hidden="true"></span>
+    <span class="ik-magic-8-ball__window" aria-hidden="true">
+      <span class="ik-magic-8-ball__eight">8</span>
+      <span class="ik-magic-8-ball__tri"><span class="ik-magic-8-ball__answer"></span></span>
+    </span>
+  </button>
+  <p class="ik-magic-8-ball__result" role="status" aria-live="polite">The orb is waiting. It has all night.</p>
+</section>
+<!-- ik:end -->
+</main>
+<script src="script.js"></script>
+</body>
+</html>

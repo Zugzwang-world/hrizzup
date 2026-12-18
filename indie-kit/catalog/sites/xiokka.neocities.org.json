@@ -1,0 +1,87 @@
+{
+  "site": "xiokka.neocities.org",
+  "url": "https://xiokka.neocities.org",
+  "title": "xiokka",
+  "fetched": [
+    "https://xiokka.neocities.org/",
+    "https://xiokka.neocities.org/notepad.html"
+  ],
+  "summary": "A text-heavy classic personal homepage with huge button walls, favourites lists and self-made web tools. Dense, unpolished and proudly old-web.",
+  "aesthetics": [
+    "old-web",
+    "button-wall",
+    "text-heavy"
+  ],
+  "palette": [],
+  "fonts": [],
+  "layout": "One stacked column of sections separated by rules and banner strips; the page itself warns it is not mobile friendly.",
+  "elements": [
+    {
+      "pattern": "button-wall-88x31",
+      "category": "social",
+      "where": "https://xiokka.neocities.org/",
+      "desc": "Large grids of 88x31 and 100px button images from other sites, some animated, plus the author's own buttons.",
+      "standout": true
+    },
+    {
+      "pattern": "contact-links-card",
+      "category": "social",
+      "where": "https://xiokka.neocities.org/",
+      "desc": "Social profile links, an email, and three RSS feed links.",
+      "standout": false
+    },
+    {
+      "pattern": "favourites-media-shelf",
+      "category": "content",
+      "where": "https://xiokka.neocities.org/",
+      "desc": "Favourites lists of movies, series, music artists, games grouped by platform, and manga, each with a small image.",
+      "standout": false
+    },
+    {
+      "pattern": "follow-feed-buttons",
+      "category": "social",
+      "where": "https://xiokka.neocities.org/",
+      "desc": "RSS feed links for personal and updates feeds.",
+      "standout": false
+    },
+    {
+      "pattern": "site-badges-made-with",
+      "category": "social",
+      "where": "https://xiokka.neocities.org/",
+      "desc": "Advocacy badges and a footer navigation list with icons.",
+      "standout": false
+    },
+    {
+      "pattern": "pixel-icons-set",
+      "category": "decorations",
+      "where": "https://xiokka.neocities.org/",
+      "desc": "Pixel art pieces and a small widget in the buttons area.",
+      "standout": false
+    },
+    {
+      "pattern": "guestbook-classic",
+      "category": "social",
+      "where": "https://xiokka.neocities.org/",
+      "desc": "Guestbook linked from a quick-links row.",
+      "standout": false
+    },
+    {
+      "pattern": "new:self-hosted-webtools-links",
+      "category": "widgets",
+      "where": "https://xiokka.neocities.org/",
+      "desc": "Row of quick links to home-made tools: a notepad, web phone, a web-ring builder widget and small projects.",
+      "standout": true
+    },
+    {
+      "pattern": "footer-link-bar",
+      "category": "navigation",
+      "where": "https://xiokka.neocities.org/",
+      "desc": "Footer navigation list with small icons.",
+      "standout": false
+    }
+  ],
+  "third_party": [
+    "Webweaver (own)"
+  ],
+  "notable": "A personal link row pointing at the owner's own small web tools, and the sheer scale of the button exchange."
+}

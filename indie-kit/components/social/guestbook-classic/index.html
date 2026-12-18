@@ -1,0 +1,48 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Guestbook (classic) - indie-kit</title>
+<link rel="stylesheet" href="style.css">
+</head>
+<body class="ik-demo">
+<main class="ik-demo__stage">
+<!-- ik:start -->
+<section class="ik-guestbook-classic" data-ik-max="40" aria-labelledby="ik-gb-title">
+  <h2 class="ik-guestbook-classic__title" id="ik-gb-title">~ The Lighthouse Guestbook ~</h2>
+  <p class="ik-guestbook-classic__intro">Ahoy, traveller! Sign my book before you sail on. Be kind, be brief, no spam (the gulls will know).</p>
+  <form class="ik-guestbook-classic__form" autocomplete="off">
+    <label class="ik-guestbook-classic__label" for="ik-gb-name">Your name</label>
+    <input class="ik-guestbook-classic__input" id="ik-gb-name" name="name" maxlength="30" required>
+    <label class="ik-guestbook-classic__label" for="ik-gb-from">Where from?</label>
+    <input class="ik-guestbook-classic__input" id="ik-gb-from" name="from" maxlength="30" placeholder="a harbour, a city, the moon...">
+    <label class="ik-guestbook-classic__label" for="ik-gb-msg">Message</label>
+    <textarea class="ik-guestbook-classic__input ik-guestbook-classic__textarea" id="ik-gb-msg" name="msg" rows="3" maxlength="240" required></textarea>
+    <div class="ik-guestbook-classic__buttons">
+      <button class="ik-guestbook-classic__btn" type="submit">Sign the book</button>
+      <button class="ik-guestbook-classic__btn" type="reset">Smudge it out</button>
+    </div>
+  </form>
+  <hr class="ik-guestbook-classic__rule">
+  <p class="ik-guestbook-classic__count" aria-live="polite"></p>
+  <ol class="ik-guestbook-classic__list">
+    <li class="ik-guestbook-classic__entry">
+      <p class="ik-guestbook-classic__meta"><strong class="ik-guestbook-classic__who">Captain Biscuit</strong> from Port Marrow <span class="ik-guestbook-classic__when">on 3 June 2004</span></p>
+      <p class="ik-guestbook-classic__text">Found your page by following a lantern. Love the foghorn button!!</p>
+    </li>
+    <li class="ik-guestbook-classic__entry">
+      <p class="ik-guestbook-classic__meta"><strong class="ik-guestbook-classic__who">Wren</strong> from Upper Tidewick <span class="ik-guestbook-classic__when">on 21 May 2004</span></p>
+      <p class="ik-guestbook-classic__text">Your rope-knot tutorial saved my kite. Signed, a grateful kite.</p>
+    </li>
+    <li class="ik-guestbook-classic__entry">
+      <p class="ik-guestbook-classic__meta"><strong class="ik-guestbook-classic__who">mothlamp</strong> from somewhere damp <span class="ik-guestbook-classic__when">on 2 May 2004</span></p>
+      <p class="ik-guestbook-classic__text">first! (i think?) nice site, 10/10 would navigate again</p>
+    </li>
+  </ol>
+</section>
+<!-- ik:end -->
+</main>
+<script src="script.js"></script>
+</body>
+</html>

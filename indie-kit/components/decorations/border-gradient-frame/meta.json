@@ -1,0 +1,34 @@
+{
+  "id": "decorations/border-gradient-frame",
+  "name": "Gradient frames",
+  "category": "decorations",
+  "pattern": "border-gradient-frame",
+  "summary": "Gradient border frames with corner jewels - glossy aqua, gilt picture frame, sunset and shifting holo.",
+  "tags": ["border", "frame", "gradient", "glossy", "gilt", "corners"],
+  "aesthetics": ["y2k", "glossy", "2000s", "maximalist"],
+  "provenance": "common-pattern",
+  "sources": [],
+  "tokens": {
+    "--ik-b": "border thickness",
+    "--ik-radius": "outer corner rounding",
+    "--ik-frame": "frame gradient",
+    "--ik-fill": "panel fill",
+    "--ik-fg": "text colour",
+    "--ik-title": "title colour",
+    "--ik-jewel": "corner jewel colour",
+    "--ik-glow": "outer glow colour",
+    "--ik-speed": "seconds per sheen loop",
+    "--ik-font": "font stack"
+  },
+  "slots": ["title", "body text"],
+  "js": false,
+  "motion": "css",
+  "a11y": "Frame is decorative and not focusable; text is high contrast; the holo sheen is slow and stops under reduced motion.",
+  "seen_on": [
+    {
+      "site": "incessantpain.neocities.org",
+      "url": "https://incessantpain.neocities.org/",
+      "note": "Thumbnails sit in frames made from a shared overlay image, with two alternate overlays for different rows."
+    }
+  ]
+}

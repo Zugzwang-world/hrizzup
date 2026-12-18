@@ -1,0 +1,39 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Guestbook (sticky notes) - indie-kit</title>
+<link rel="stylesheet" href="style.css">
+</head>
+<body class="ik-demo">
+<main class="ik-demo__stage">
+<!-- ik:start -->
+<section class="ik-guestbook-sticky-notes" data-ik-max="24" aria-labelledby="ik-gsn-title">
+  <h2 class="ik-guestbook-sticky-notes__title" id="ik-gsn-title">leave a note on my board!</h2>
+  <form class="ik-guestbook-sticky-notes__form" autocomplete="off">
+    <label class="ik-guestbook-sticky-notes__label" for="ik-gsn-msg">Your note</label>
+    <textarea class="ik-guestbook-sticky-notes__input" id="ik-gsn-msg" rows="2" maxlength="120" required placeholder="say something nice (or weird)"></textarea>
+    <label class="ik-guestbook-sticky-notes__label" for="ik-gsn-name">Sign it</label>
+    <input class="ik-guestbook-sticky-notes__input" id="ik-gsn-name" maxlength="20" required placeholder="your name">
+    <fieldset class="ik-guestbook-sticky-notes__colours">
+      <legend>Paper</legend>
+      <label><input type="radio" name="colour" value="0" checked><span class="ik-guestbook-sticky-notes__swatch" data-c="0">lemon</span></label>
+      <label><input type="radio" name="colour" value="1"><span class="ik-guestbook-sticky-notes__swatch" data-c="1">peach</span></label>
+      <label><input type="radio" name="colour" value="2"><span class="ik-guestbook-sticky-notes__swatch" data-c="2">mint</span></label>
+      <label><input type="radio" name="colour" value="3"><span class="ik-guestbook-sticky-notes__swatch" data-c="3">sky</span></label>
+    </fieldset>
+    <button class="ik-guestbook-sticky-notes__btn" type="submit">Pin it up</button>
+  </form>
+  <ul class="ik-guestbook-sticky-notes__board">
+    <li class="ik-guestbook-sticky-notes__note" data-c="0" style="--ik-tilt:-3deg"><p>your frog drawings made my whole week</p><span>- Pim</span></li>
+    <li class="ik-guestbook-sticky-notes__note" data-c="2" style="--ik-tilt:2deg"><p>found you through a mixtape tracklist. hello!</p><span>- dusk_ferry</span></li>
+    <li class="ik-guestbook-sticky-notes__note" data-c="1" style="--ik-tilt:-1.5deg"><p>please add more bees</p><span>- Oona</span></li>
+    <li class="ik-guestbook-sticky-notes__note" data-c="3" style="--ik-tilt:3deg"><p>I came for the stickers, I stayed for the stickers</p><span>- Mr. Quill</span></li>
+  </ul>
+</section>
+<!-- ik:end -->
+</main>
+<script src="script.js"></script>
+</body>
+</html>

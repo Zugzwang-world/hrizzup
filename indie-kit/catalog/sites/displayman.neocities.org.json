@@ -1,0 +1,119 @@
+{
+  "site": "displayman.neocities.org",
+  "url": "https://displayman.neocities.org",
+  "title": "Displayman",
+  "fetched": [
+    "https://displayman.neocities.org/",
+    "https://displayman.neocities.org/Musicote.html"
+  ],
+  "summary": "A Spanish/English late-90s style homepage packed with live-data widgets, counters and banner walls. Authentic table-era look with no stylesheet.",
+  "aesthetics": [
+    "90s",
+    "geocities",
+    "table-era"
+  ],
+  "palette": [],
+  "fonts": [],
+  "layout": "Centred single column built on tables: banner row, welcome heading, icon nav grid, then long sections, with a tiled body background.",
+  "elements": [
+    {
+      "pattern": "navbar-button-row",
+      "category": "navigation",
+      "where": "https://displayman.neocities.org/",
+      "desc": "Table-based grid of icon buttons plus a text anchor bar to sections.",
+      "standout": false
+    },
+    {
+      "pattern": "under-construction-banner",
+      "category": "decorations",
+      "where": "https://displayman.neocities.org/",
+      "desc": "Animated under-construction GIFs near the welcome heading.",
+      "standout": false
+    },
+    {
+      "pattern": "player-mini-bar",
+      "category": "audio",
+      "where": "https://displayman.neocities.org/",
+      "desc": "Crescendo-style MIDI player box with play, pause and stop icons and a download link.",
+      "standout": false
+    },
+    {
+      "pattern": "badge-best-viewed",
+      "category": "decorations",
+      "where": "https://displayman.neocities.org/",
+      "desc": "Best-viewed-in banners for two old browsers with a resolution note.",
+      "standout": false
+    },
+    {
+      "pattern": "marquee-vertical-news",
+      "category": "text-effects",
+      "where": "https://displayman.neocities.org/",
+      "desc": "Fresh-news headline list in a scrolling-style block.",
+      "standout": false
+    },
+    {
+      "pattern": "guestbook-classic",
+      "category": "social",
+      "where": "https://displayman.neocities.org/",
+      "desc": "Guestbook with sign and view buttons and a comment box.",
+      "standout": false
+    },
+    {
+      "pattern": "clock-analog",
+      "category": "widgets",
+      "where": "https://displayman.neocities.org/",
+      "desc": "Live clocks, countdown to the year 2000 and time-left-today widgets.",
+      "standout": false
+    },
+    {
+      "pattern": "virtual-pet",
+      "category": "toys",
+      "where": "https://displayman.neocities.org/",
+      "desc": "Embedded virtual pet widget.",
+      "standout": false
+    },
+    {
+      "pattern": "webcam-frame",
+      "category": "media",
+      "where": "https://displayman.neocities.org/",
+      "desc": "Image links to webcam feeds.",
+      "standout": false
+    },
+    {
+      "pattern": "hit-counter-led",
+      "category": "social",
+      "where": "https://displayman.neocities.org/",
+      "desc": "Flag counter and animated counter images.",
+      "standout": false
+    },
+    {
+      "pattern": "cursor-custom-set",
+      "category": "interactions",
+      "where": "https://displayman.neocities.org/",
+      "desc": "Lightning-style cursor taken from a cursor site.",
+      "standout": false
+    },
+    {
+      "pattern": "new:live-data-dashboard",
+      "category": "widgets",
+      "where": "https://displayman.neocities.org/",
+      "desc": "Stack of live-data images: ISS position, solar data, weather map, moon phase, reservoir levels.",
+      "standout": true
+    },
+    {
+      "pattern": "button-wall-88x31",
+      "category": "social",
+      "where": "https://displayman.neocities.org/",
+      "desc": "Large end-of-page collection of button images.",
+      "standout": false
+    }
+  ],
+  "third_party": [
+    "smartgb",
+    "Flag Counter",
+    "timeanddate",
+    "htmlcommentbox",
+    "meteoblue"
+  ],
+  "notable": "A home page used as a live dashboard of world data, built like 1999."
+}

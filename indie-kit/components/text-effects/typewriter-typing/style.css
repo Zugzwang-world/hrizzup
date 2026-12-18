@@ -1,0 +1,96 @@
+/* Demo backdrop: a dark walnut desk with wood grain stripes. */
+.ik-demo { margin: 0; }
+.ik-demo__stage {
+  min-height: 100vh;
+  display: grid;
+  place-items: center;
+  padding: 24px;
+  box-sizing: border-box;
+  background-color: #4a2e1c;
+  background-image:
+    repeating-linear-gradient(90deg, rgba(0, 0, 0, 0.14) 0 2px, transparent 2px 23px),
+    repeating-linear-gradient(90deg, rgba(255, 220, 170, 0.06) 0 5px, transparent 5px 41px);
+}
+
+.ik-typewriter-typing {
+  --ik-font: "Courier New", Courier, monospace;
+  --ik-paper: #f6efdc;
+  --ik-paper-edge: #d7c9a4;
+  --ik-ink: #1f1a17;
+  --ik-ribbon: #d49a92;
+  --ik-caret: #1f1a17;
+  --ik-btn-bg: #2e2a26;
+  --ik-btn-text: #f6efdc;
+  --ik-blink: 1.06s;
+  --ik-size: clamp(0.95rem, 3.6vw, 1.15rem);
+  font-family: var(--ik-font);
+  width: min(100%, 520px);
+  text-align: center;
+}
+.ik-typewriter-typing__head {
+  margin: 0 0 8px;
+  font-size: 0.8rem;
+  letter-spacing: 0.15em;
+  text-transform: uppercase;
+  color: #f1dfb8;
+}
+.ik-typewriter-typing__paper {
+  position: relative;
+  min-height: 250px;
+  box-sizing: border-box;
+  padding: 22px 22px 18px 46px;
+  text-align: left;
+  color: var(--ik-ink);
+  background-color: var(--ik-paper);
+  background-image: linear-gradient(90deg, transparent 33px, var(--ik-ribbon) 33px 35px, transparent 35px);
+  border-bottom: 5px solid var(--ik-paper-edge);
+  box-shadow: 0 0 0 1px var(--ik-paper-edge), 6px 8px 0 rgba(0, 0, 0, 0.4);
+  transform: rotate(0.6deg);
+}
+.ik-typewriter-typing__sr {
+  position: absolute;
+  width: 1px;
+  height: 1px;
+  overflow: hidden;
+  clip-path: inset(50%);
+  white-space: nowrap;
+}
+.ik-typewriter-typing__out {
+  margin: 0;
+  font-size: var(--ik-size);
+  line-height: 1.6;
+  white-space: pre-wrap;
+  overflow-wrap: anywhere;
+}
+.ik-typewriter-typing__text { text-shadow: 0.4px 0 0 var(--ik-ink); }
+.ik-typewriter-typing__caret {
+  display: inline-block;
+  width: 0.6em;
+  height: 1.1em;
+  margin-left: 1px;
+  vertical-align: text-bottom;
+  background: var(--ik-caret);
+  animation: ik-typewriter-typing-blink var(--ik-blink) steps(1, end) infinite;
+}
+.ik-typewriter-typing--typing .ik-typewriter-typing__caret { animation: none; }
+.ik-typewriter-typing__btn {
+  margin-top: 14px;
+  font: bold 0.9rem var(--ik-font);
+  padding: 6px 14px;
+  color: var(--ik-btn-text);
+  background: var(--ik-btn-bg);
+  border: 3px solid;
+  border-color: #6d6760 #0f0d0b #0f0d0b #6d6760;
+  cursor: pointer;
+}
+.ik-typewriter-typing__btn:active { border-color: #0f0d0b #6d6760 #6d6760 #0f0d0b; }
+.ik-typewriter-typing__btn:focus-visible { outline: 3px solid #ffd45e; outline-offset: 3px; }
+
+@keyframes ik-typewriter-typing-blink {
+  0%, 50% { opacity: 1; }
+  50.1%, 100% { opacity: 0; }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .ik-typewriter-typing__caret { animation: none; }
+}

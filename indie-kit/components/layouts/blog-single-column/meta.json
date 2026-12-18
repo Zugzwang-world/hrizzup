@@ -1,0 +1,32 @@
+{
+  "id": "layouts/blog-single-column",
+  "name": "Blog single column",
+  "category": "layouts",
+  "pattern": "blog-single-column",
+  "summary": "A narrow reading column with a featured post, a dated post list that filters by topic, and a day/night toggle.",
+  "tags": ["layout", "blog", "single-column", "reading", "posts", "dates"],
+  "aesthetics": ["minimal", "zine", "stationery"],
+  "provenance": "common-pattern",
+  "sources": [],
+  "tokens": {
+    "--ik-font": "reading font stack",
+    "--ik-mono": "dates and UI font stack",
+    "--ik-bg": "page colour",
+    "--ik-ink": "text colour",
+    "--ik-muted": "secondary text colour",
+    "--ik-accent": "accent for headings and focus",
+    "--ik-rule": "hairline rules",
+    "--ik-measure": "width of the reading column"
+  },
+  "slots": [
+    "site name and nav",
+    "featured post",
+    "post list items (data-ik-tags)",
+    "filter buttons (data-ik-filter)",
+    "footer"
+  ],
+  "js": true,
+  "motion": "none",
+  "a11y": "Native buttons with aria-pressed for filters and theme; dates use time elements; line length stays near 65 characters; both themes keep text above 4.5:1; no animation.",
+  "seen_on": []
+}

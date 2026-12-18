@@ -1,0 +1,32 @@
+{
+  "id": "windows/popup-cascade",
+  "name": "Pop-up cascade",
+  "category": "windows",
+  "pattern": "popup-cascade",
+  "summary": "Joke intro: press enter and silly pop-ups stair-step down the page; each close summons the next, with a Close-all escape hatch.",
+  "tags": ["popup", "cascade", "joke", "intro", "ads", "windows", "splash"],
+  "aesthetics": ["maximalist", "web1", "90s"],
+  "provenance": "common-pattern",
+  "sources": [],
+  "tokens": {
+    "--ik-font": "font",
+    "--ik-page": "storefront colour",
+    "--ik-ink": "outline and text colour",
+    "--ik-hot": "hot pink accent",
+    "--ik-cool": "cyan accent",
+    "--ik-sun": "yellow accent",
+    "--ik-lime": "lime accent",
+    "--ik-border": "border thickness",
+    "--ik-pop-width": "pop-up width",
+    "--ik-pop-speed": "pop-in speed"
+  },
+  "slots": [
+    "pop-up titles, text and themes (pool list)",
+    "headline and tagline",
+    "delay and first count (data-ik-delay, data-ik-first)"
+  ],
+  "js": true,
+  "motion": "css",
+  "a11y": "Pop-ups are labelled dialogs with real close buttons; Escape closes the top one; Close-all is always shown; count is a polite live region; reduced motion removes animation.",
+  "seen_on": []
+}

@@ -1,0 +1,64 @@
+{
+  "id": "social/link-back-button-code",
+  "name": "Link-back button and code",
+  "category": "social",
+  "pattern": "link-back-button-code",
+  "summary": "An 88x31 site button made in pure CSS, with a colour picker and a copy-able HTML snippet that matches it exactly.",
+  "tags": ["button", "88x31", "link-back", "snippet", "copy", "promo"],
+  "aesthetics": ["web1", "scene", "handmade"],
+  "provenance": "common-pattern",
+  "sources": [],
+  "tokens": {
+    "--ik-font": "font stack",
+    "--ik-mono": "code font",
+    "--ik-bg": "card colour",
+    "--ik-ink": "text colour",
+    "--ik-border": "outlines",
+    "--ik-accent": "highlight and copy button",
+    "--ik-code-bg": "code box background",
+    "--ik-code-text": "code text colour",
+    "--ik-stripe": "reserved accent stripe colour"
+  },
+  "slots": [
+    "site name (data-ik-name)",
+    "tagline (data-ik-tag)",
+    "your address (data-ik-url)",
+    "intro text",
+    "colourways in script.js"
+  ],
+  "js": true,
+  "motion": "css",
+  "a11y": "Native radios, textarea and button with focus rings; the copy result is a polite status message; the button has an aria-label; the confirmation animation is off with reduced motion.",
+  "seen_on": [
+    {
+      "site": "avenue.neocities.org",
+      "url": "https://avenue.neocities.org/",
+      "note": "'Link to Me?' strip of four buttons."
+    },
+    {
+      "site": "lydels.neocities.org",
+      "url": "https://lydels.neocities.org/",
+      "note": "Link-back box with copy-paste code."
+    },
+    {
+      "site": "monsieurdoll.neocities.org",
+      "url": "https://monsieurdoll.neocities.org/",
+      "note": "'Link me' area with 88x31 and 32x32 buttons and copyable code."
+    },
+    {
+      "site": "nyaa.neocities.org",
+      "url": "https://nyaa.neocities.org/",
+      "note": "Own banner with copyable HTML snippet."
+    },
+    {
+      "site": "sakuradreams.neocities.org",
+      "url": "https://sakuradreams.neocities.org/",
+      "note": "One 88x31-style site button."
+    },
+    {
+      "site": "seafare.neocities.org",
+      "url": "https://seafare.neocities.org/",
+      "note": "Two link-back banner images with a polite do-not-hotlink note."
+    }
+  ]
+}

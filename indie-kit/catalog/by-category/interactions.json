@@ -1,0 +1,146 @@
+{
+  "category": "interactions",
+  "generated": "2026-12-18T12:39:33.860Z",
+  "observed_patterns": 8,
+  "patterns": [
+    {
+      "pattern": "cursor-custom-set",
+      "hint": "custom cursors from inline SVG",
+      "count": 2,
+      "observations": [
+        {
+          "site": "displayman.neocities.org",
+          "where": "https://displayman.neocities.org/",
+          "desc": "Lightning-style cursor taken from a cursor site.",
+          "standout": false
+        },
+        {
+          "site": "liedown1.neocities.org",
+          "where": "https://liedown1.neocities.org/",
+          "desc": "A small cursor image link repeated at top and bottom of pages.",
+          "standout": false
+        }
+      ]
+    },
+    {
+      "pattern": "draggable-stickers",
+      "hint": "drag stickers anywhere, remembered",
+      "count": 1,
+      "observations": [
+        {
+          "site": "kiwimeowo.neocities.org",
+          "where": "https://kiwimeowo.neocities.org/",
+          "desc": "Seven character images at the top that visitors can drag, with a hint line.",
+          "standout": true
+        }
+      ]
+    },
+    {
+      "pattern": "hover-sound-blip",
+      "hint": "soft synthesized blip on hover, opt-in",
+      "count": 1,
+      "observations": [
+        {
+          "site": "bridget.party",
+          "where": "https://bridget.party/roomfall",
+          "desc": "Each object has its own sound (door creak, piano, PC startup, drawer, calendar flip, vent) tied to hover or click, over an ambient room tone.",
+          "standout": true
+        }
+      ]
+    },
+    {
+      "pattern": "image-hover-swap",
+      "hint": "picture swaps on hover",
+      "count": 1,
+      "observations": [
+        {
+          "site": "bridget.party",
+          "where": "https://bridget.party/roomfall",
+          "desc": "Hover GIFs laid over the base picture, with a blocker layer to stop stray pointer events.",
+          "standout": false
+        }
+      ]
+    },
+    {
+      "pattern": "konami-code-secret",
+      "hint": "secret code easter egg",
+      "count": 1,
+      "observations": [
+        {
+          "site": "underwhite.neocities.org",
+          "where": "https://underwhite.neocities.org/home",
+          "desc": "Link to a Konami-code embed.",
+          "standout": false
+        }
+      ]
+    },
+    {
+      "pattern": "new:click-the-square-grid",
+      "hint": "",
+      "count": 1,
+      "observations": [
+        {
+          "site": "lydels.neocities.org",
+          "where": "https://lydels.neocities.org/",
+          "desc": "A clickable grid of squares with a click-on-a-square prompt.",
+          "standout": false
+        }
+      ]
+    },
+    {
+      "pattern": "new:gif-play-stop-control",
+      "hint": "",
+      "count": 1,
+      "observations": [
+        {
+          "site": "kiwimeowo.neocities.org",
+          "where": "https://kiwimeowo.neocities.org/",
+          "desc": "Play/Stop control that freezes animated gifs.",
+          "standout": false
+        }
+      ]
+    },
+    {
+      "pattern": "new:object-fall-transition",
+      "hint": "",
+      "count": 1,
+      "observations": [
+        {
+          "site": "bridget.party",
+          "where": "https://bridget.party/roomfall",
+          "desc": "Room objects (TV, GameCube, boat, piano, tablet, PC, chair, iPod) have fall animations and an 'oops' state, as if the site tips over on entering.",
+          "standout": true
+        }
+      ]
+    }
+  ],
+  "taxonomy_patterns_not_seen": [
+    "cursor-trail-sparkles",
+    "cursor-trail-shapes",
+    "cursor-trail-text",
+    "click-burst-particles",
+    "hover-wiggle-set",
+    "hidden-secret-link",
+    "flashlight-dark-reveal",
+    "parallax-mouse-layers",
+    "magnifier-lens",
+    "scratch-card-reveal",
+    "flip-card",
+    "tilt-card-3d",
+    "eyes-follow-cursor",
+    "cursor-pet-follower",
+    "bubble-wrap-pop",
+    "confetti-on-click",
+    "fridge-magnets-poetry",
+    "scroll-reveal",
+    "scroll-progress-retro",
+    "dont-click-button",
+    "cheat-code-typing",
+    "custom-context-menu",
+    "tab-away-title",
+    "idle-sleepy-mascot",
+    "snap-scroll-rooms",
+    "press-and-hold-secret",
+    "shake-to-clear"
+  ]
+}

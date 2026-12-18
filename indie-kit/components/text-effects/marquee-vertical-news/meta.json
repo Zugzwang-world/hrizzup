@@ -1,0 +1,32 @@
+{
+  "id": "text-effects/marquee-vertical-news",
+  "name": "Marquee (vertical news)",
+  "category": "text-effects",
+  "pattern": "marquee-vertical-news",
+  "summary": "Newspaper-style box of headlines scrolling upward in CSS, paused by hover or focus.",
+  "tags": ["marquee", "news", "scroll", "vertical", "headlines", "css"],
+  "aesthetics": ["web1", "handmade", "zine"],
+  "provenance": "common-pattern",
+  "sources": [],
+  "tokens": {
+    "--ik-font": "font",
+    "--ik-paper": "paper colour",
+    "--ik-ink": "text colour",
+    "--ik-accent": "masthead and headline colour",
+    "--ik-rule": "rules and frame",
+    "--ik-height": "window height",
+    "--ik-speed": "time for one loop",
+    "--ik-size": "text size"
+  },
+  "slots": ["masthead", "dateline", "headline items (duplicated)", "foot line"],
+  "js": false,
+  "motion": "css",
+  "a11y": "Duplicate list is aria-hidden; window is focusable and pauses on focus or hover; reduced motion stops the scroll and allows manual scrolling.",
+  "seen_on": [
+    {
+      "site": "displayman.neocities.org",
+      "url": "https://displayman.neocities.org/",
+      "note": "Fresh-news headline list in a scrolling-style block."
+    }
+  ]
+}

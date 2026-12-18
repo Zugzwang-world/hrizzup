@@ -1,0 +1,45 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Error dialog (text-mode) - indie-kit</title>
+<link rel="stylesheet" href="style.css">
+</head>
+<body class="ik-demo">
+<main class="ik-demo__stage">
+<!-- ik:start -->
+<div class="ik-dialog-error-popup" data-ik-sound="on">
+  <div class="ik-dialog-error-popup__screen">
+    <p class="ik-dialog-error-popup__line">PLUM-DOS 4.2 &nbsp; (c) the Plum Basement Collective</p>
+    <p class="ik-dialog-error-popup__line">C:\GUESTBOOK&gt; run signing.exe</p>
+    <p class="ik-dialog-error-popup__line">Loading signing.exe ... done.</p>
+    <p class="ik-dialog-error-popup__line">Press the key below to continue. Nothing bad will happen.</p>
+    <p class="ik-dialog-error-popup__line">
+      <button type="button" class="ik-dialog-error-popup__trigger">[ Continue ]</button>
+    </p>
+    <p class="ik-dialog-error-popup__line ik-dialog-error-popup__count" aria-live="polite">Errors so far: 0</p>
+
+    <div class="ik-dialog-error-popup__veil" hidden>
+      <div class="ik-dialog-error-popup__box" role="alertdialog" aria-modal="true" aria-labelledby="ik-dialog-error-popup-title" aria-describedby="ik-dialog-error-popup-msg">
+        <h2 class="ik-dialog-error-popup__title" id="ik-dialog-error-popup-title">Fatal Error</h2>
+        <div class="ik-dialog-error-popup__main">
+          <span class="ik-dialog-error-popup__icon" aria-hidden="true">X</span>
+          <div class="ik-dialog-error-popup__text">
+            <p id="ik-dialog-error-popup-msg" class="ik-dialog-error-popup__msg">Guestbook has performed an illegal hug.<br>Error 0x2A: too much kindness in buffer.</p>
+            <p class="ik-dialog-error-popup__more" hidden>Details: the buffer held 4 compliments. The limit is 3. Please return one to the shop.</p>
+          </div>
+        </div>
+        <div class="ik-dialog-error-popup__buttons">
+          <button type="button" class="ik-dialog-error-popup__btn ik-dialog-error-popup__btn--details" aria-expanded="false">&lt; Details &gt;</button>
+          <button type="button" class="ik-dialog-error-popup__btn ik-dialog-error-popup__btn--ok">&lt; OK &gt;</button>
+        </div>
+      </div>
+    </div>
+  </div>
+</div>
+<!-- ik:end -->
+</main>
+<script src="script.js"></script>
+</body>
+</html>

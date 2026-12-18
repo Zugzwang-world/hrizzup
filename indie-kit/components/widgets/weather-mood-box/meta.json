@@ -1,0 +1,33 @@
+{
+  "id": "widgets/weather-mood-box",
+  "name": "Weather mood box",
+  "category": "widgets",
+  "pattern": "weather-mood-box",
+  "summary": "A glossy pretend-weather widget that invents plausible sky, temperature and a mood line from the season and hour, with no network.",
+  "tags": ["weather", "widget", "mood", "season", "sidebar", "fake"],
+  "aesthetics": ["y2k", "glossy", "2000s"],
+  "provenance": "common-pattern",
+  "sources": [],
+  "tokens": {
+    "--ik-bar-top": "title bar gloss top",
+    "--ik-bar-bottom": "title bar gloss bottom",
+    "--ik-panel": "panel background",
+    "--ik-panel-line": "borders",
+    "--ik-text": "text colour",
+    "--ik-temp": "temperature colour",
+    "--ik-button": "button accent",
+    "--ik-icon-main": "sun colour",
+    "--ik-icon-cloud": "cloud colour",
+    "--ik-font": "font"
+  },
+  "slots": [
+    "place name (data-ik-place)",
+    "hemisphere (data-ik-hemisphere)",
+    "mood lines in script.js",
+    "fine print"
+  ],
+  "js": true,
+  "motion": "css",
+  "a11y": "Reading and mood sit in a polite live region, icons are decorative, buttons are native; reduced motion stops the sun spin and rain.",
+  "seen_on": []
+}

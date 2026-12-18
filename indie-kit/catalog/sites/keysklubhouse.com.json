@@ -1,0 +1,87 @@
+{
+  "site": "keysklubhouse.com",
+  "url": "https://keysklubhouse.com",
+  "title": "Keys Klubhouse",
+  "fetched": [
+    "https://keysklubhouse.com/",
+    "https://keysklubhouse.com/index2.html"
+  ],
+  "summary": "A neon-rainbow indie web hub with big directories of cliques, goodies and badges. Exuberant.",
+  "aesthetics": [
+    "rainbow",
+    "maximalist",
+    "y2k"
+  ],
+  "palette": [
+    "#b800fc",
+    "#fcb800"
+  ],
+  "fonts": [],
+  "layout": "Entrance: centred column with enter GIF, welcome, blinkies, character. Index: header image, nested link menus, rainbow dividers, button grid.",
+  "elements": [
+    {
+      "pattern": "splash-enter-page",
+      "category": "layouts",
+      "where": "https://keysklubhouse.com/",
+      "desc": "Rainbow star GIFs frame an animated enter button.",
+      "standout": false
+    },
+    {
+      "pattern": "hit-counter-led",
+      "category": "social",
+      "where": "https://keysklubhouse.com/",
+      "desc": "'You are view #' line with a third-party counter badge.",
+      "standout": false
+    },
+    {
+      "pattern": "blinkies-150x20-set",
+      "category": "decorations",
+      "where": "https://keysklubhouse.com/",
+      "desc": "About a dozen blinkies in rows, mostly social and political causes.",
+      "standout": false
+    },
+    {
+      "pattern": "site-directory-details",
+      "category": "navigation",
+      "where": "https://keysklubhouse.com/index2.html",
+      "desc": "Two large nested link menus grouped into personal, art, graphics, collectibles and virtual items, plus sitemap.",
+      "standout": true
+    },
+    {
+      "pattern": "cliques-fanlistings",
+      "category": "social",
+      "where": "https://keysklubhouse.com/index2.html",
+      "desc": "Lists of pixel cliques and fanlistings, defunct ones struck through.",
+      "standout": false
+    },
+    {
+      "pattern": "new-updated-badge-inline",
+      "category": "text-effects",
+      "where": "https://keysklubhouse.com/index2.html",
+      "desc": "Animated NEW GIFs beside many entries.",
+      "standout": false
+    },
+    {
+      "pattern": "divider-animated",
+      "category": "decorations",
+      "where": "https://keysklubhouse.com/index2.html",
+      "desc": "Rainbow-heart GIF dividers between nav blocks.",
+      "standout": false
+    },
+    {
+      "pattern": "status-mood-widget",
+      "category": "social",
+      "where": "https://keysklubhouse.com/index2.html",
+      "desc": "Mood badge and status-profile badge.",
+      "standout": false
+    }
+  ],
+  "third_party": [
+    "incr.easrng.net counter",
+    "imood",
+    "timeanddate",
+    "smartgb",
+    "Status.Cafe"
+  ],
+  "notable": "Struck-through defunct cliques kept as a graveyard list."
+}

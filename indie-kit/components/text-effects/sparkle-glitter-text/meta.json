@@ -1,0 +1,30 @@
+{
+  "id": "text-effects/sparkle-glitter-text",
+  "name": "Sparkle glitter text",
+  "category": "text-effects",
+  "pattern": "sparkle-glitter-text",
+  "summary": "Glitter-gradient script headline with twinkling four-point stars and a shake-out burst button.",
+  "tags": ["sparkle", "glitter", "stars", "twinkle", "headline", "magic"],
+  "aesthetics": ["kawaii", "dreamcore", "y2k"],
+  "provenance": "common-pattern",
+  "sources": [],
+  "tokens": {
+    "--ik-font": "body font",
+    "--ik-display-font": "headline font",
+    "--ik-panel": "panel colour",
+    "--ik-border": "frame colour",
+    "--ik-text": "normal text colour",
+    "--ik-glitter-a": "glitter stop 1",
+    "--ik-glitter-b": "glitter stop 2",
+    "--ik-glitter-c": "glitter stop 3",
+    "--ik-spark": "star colour",
+    "--ik-spark-glow": "star glow colour",
+    "--ik-spark-time": "star lifetime",
+    "--ik-size": "headline size"
+  },
+  "slots": ["headline text", "small line", "body line", "rate (data-ik-rate)", "max stars (data-ik-max)"],
+  "js": true,
+  "motion": "js",
+  "a11y": "Headline stays plain text; stars are aria-hidden and slow; the timer stops offscreen; reduced motion shows a few still stars; real button.",
+  "seen_on": []
+}

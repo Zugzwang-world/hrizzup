@@ -1,0 +1,12 @@
+widgets|clock-analog|analog clock
+widgets|clock-digital-lcd|LCD digital clock
+widgets|clock-flip|flip clock
+widgets|calendar-month|month calendar with marked days
+widgets|moon-phase|current moon phase computed locally
+widgets|weather-mood-box|pretend weather by season and hour, no network
+widgets|countdown-timer|countdown to a date
+widgets|site-age-counter|site is N days old
+widgets|fortune-cookie|crack for a fortune
+widgets|magic-8-ball|ask and shake
+widgets|tarot-daily-draw|daily card with original CSS art
+widgets|dice-roller|dice with pips

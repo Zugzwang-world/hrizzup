@@ -1,0 +1,35 @@
+{
+  "title": "Ransei's Void",
+  "fetched": [
+    "https://ransei.neocities.org/"
+  ],
+  "summary": "A minimal black landing page for a blog about astronomy, Linux, games and Japan. It has a big title, one link inward and a note on turning off animations.",
+  "aesthetics": [
+    "dark",
+    "minimal",
+    "space"
+  ],
+  "layout": "A large heading, one call-to-action link, then a short note about visual effects.",
+  "elements": [
+    {
+      "pattern": "splash-enter-page",
+      "category": "layouts",
+      "where": "https://ransei.neocities.org/",
+      "desc": "Dark landing page with the site name in capitals and a single enter link to the home page.",
+      "standout": false
+    },
+    {
+      "pattern": "site-settings-panel",
+      "category": "widgets",
+      "where": "https://ransei.neocities.org/",
+      "desc": "A note explains how to disable animations and GIFs before entering.",
+      "standout": true
+    }
+  ],
+  "notable": "Offers a reduced-motion choice right at the entrance.",
+  "site": "ransei.neocities.org",
+  "url": "https://ransei.neocities.org",
+  "palette": [],
+  "fonts": [],
+  "third_party": []
+}

@@ -1,0 +1,3159 @@
+[
+  {
+    "pattern": "splash-enter-page",
+    "category": "layouts",
+    "count": 18,
+    "sites": [
+      {
+        "site": "14-4ml.net",
+        "where": "https://14-4ml.net/",
+        "desc": "Entrance page with a title image, then a short bulleted list of notices (needs JavaScript, animated GIFs, profanity, very blue colours, no autoplay) under a lower-case heading 'before you proceed, you should know that this site...', ending in two links worded 'i'm ready. take me...' to music or home.",
+        "standout": true
+      },
+      {
+        "site": "aliceinavocadoland.neocities.org",
+        "where": "https://aliceinavocadoland.neocities.org/",
+        "desc": "Entrance with content warnings (flashing images, autoplay music, regional notice) before the visitor chooses a way in.",
+        "standout": true
+      },
+      {
+        "site": "blamensir.neocities.org",
+        "where": "https://blamensir.neocities.org/",
+        "desc": "Guide page with viewing instructions, an audio warning and a single entry prompt phrased as approaching the monastery.",
+        "standout": true
+      },
+      {
+        "site": "fish2fish.neocities.org",
+        "where": "https://fish2fish.neocities.org/",
+        "desc": "Minimal gate: short line, greeting heading and one clickable fish image that is the only way in.",
+        "standout": true
+      },
+      {
+        "site": "foggybear42.site",
+        "where": "https://foggybear42.site/",
+        "desc": "Content-warning bullet list then two ways in: a clickable animated bear GIF or a plain text link.",
+        "standout": true
+      },
+      {
+        "site": "freckleskies.neocities.org",
+        "where": "https://freckleskies.neocities.org/",
+        "desc": "Near-empty entrance showing a poetic heading, a path-style subtitle like a home directory, and one '/home' link.",
+        "standout": true
+      },
+      {
+        "site": "kelprot.neocities.org",
+        "where": "https://kelprot.neocities.org/",
+        "desc": "Entry page of fog and action-line gifs, an open-door image as the way in, and a bold notice about autoplay, bright colours and intended screen size.",
+        "standout": true
+      },
+      {
+        "site": "ranfren.neocities.org",
+        "where": "https://ranfren.neocities.org/",
+        "desc": "Entrance page with a title, intro, three bold warnings (music, disturbing and mature content) and a best-viewed note before entering.",
+        "standout": true
+      },
+      {
+        "site": "underwhite.neocities.org",
+        "where": "https://underwhite.neocities.org/",
+        "desc": "Welcome gif, two repeated caution-tape lines, bulleted warnings and an ENTER WEBSITE link.",
+        "standout": true
+      },
+      {
+        "site": "alicesdumbstuff.neocities.org",
+        "where": "https://alicesdumbstuff.neocities.org/",
+        "desc": "Greeting, logo image, and a notice that the site is not built for mobile and has autoplay audio and flashing images, with one link in.",
+        "standout": false
+      },
+      {
+        "site": "bridget.party",
+        "where": "https://bridget.party/",
+        "desc": "Entry page with garden and signpost images and a clickable door image leading into the room.",
+        "standout": false
+      },
+      {
+        "site": "keysklubhouse.com",
+        "where": "https://keysklubhouse.com/",
+        "desc": "Rainbow star GIFs frame an animated enter button.",
+        "standout": false
+      },
+      {
+        "site": "melonking.net",
+        "where": "https://melonking.net/",
+        "desc": "Animated enter GIF, greeting, autoplay-audio notice and an MP3 credit.",
+        "standout": false
+      },
+      {
+        "site": "mimikitty49.neocities.org",
+        "where": "https://mimikitty49.neocities.org/",
+        "desc": "Header art, a WARNING block listing content notes, then a clickable enter image.",
+        "standout": false
+      },
+      {
+        "site": "ne0nbandit.art",
+        "where": "https://ne0nbandit.art/",
+        "desc": "Entrance with banner image, notices and a closing ENTER link to the home page.",
+        "standout": false
+      },
+      {
+        "site": "ransei.neocities.org",
+        "where": "https://ransei.neocities.org/",
+        "desc": "Dark landing page with the site name in capitals and a single enter link to the home page.",
+        "standout": false
+      },
+      {
+        "site": "sweetheartmemory.neocities.org",
+        "where": "https://sweetheartmemory.neocities.org/",
+        "desc": "Entrance page: banner, dotted title, welcome note with bold first letter, est. year line, row of six thumbnails and one link in; warns of heavy graphics and autoplay.",
+        "standout": false
+      },
+      {
+        "site": "webforests.neocities.org",
+        "where": "https://webforests.neocities.org/",
+        "desc": "Landing with logo, ocarina picture, notices about iframes, autoplay music and mature content, and an enter-the-forest link.",
+        "standout": false
+      }
+    ]
+  },
+  {
+    "pattern": "changelog-update-log",
+    "category": "content",
+    "count": 16,
+    "sites": [
+      {
+        "site": "sakuradreams.neocities.org",
+        "where": "https://sakuradreams.neocities.org/",
+        "desc": "Long reverse-chronological DD.MM.YY list back to 2023, with inline subpage links.",
+        "standout": true
+      },
+      {
+        "site": "seafare.neocities.org",
+        "where": "https://seafare.neocities.org/",
+        "desc": "Update feed styled as a captain's log with bold date stamps and deep links to subpages.",
+        "standout": true
+      },
+      {
+        "site": "altalenae.neocities.org",
+        "where": "https://altalenae.neocities.org/",
+        "desc": "Updates listed as short DD.MM dated links grouped under a bold year, with small prev/next pager arrows.",
+        "standout": false
+      },
+      {
+        "site": "caramelfevers.neocities.org",
+        "where": "https://caramelfevers.neocities.org/home",
+        "desc": "Dated, reverse-chronological announcements list with inline links.",
+        "standout": false
+      },
+      {
+        "site": "freckleskies.neocities.org",
+        "where": "https://freckleskies.neocities.org/home",
+        "desc": "Bulleted updates list, newest first, dated DD/MM/YY, linking to sections.",
+        "standout": false
+      },
+      {
+        "site": "humanfinny.neocities.org",
+        "where": "https://humanfinny.neocities.org/",
+        "desc": "Dated update entries in DD.MM.YY format, newest first, describing small site changes.",
+        "standout": false
+      },
+      {
+        "site": "kelprot.neocities.org",
+        "where": "https://kelprot.neocities.org/home.html",
+        "desc": "Newest-first dated updates with an old-updates link.",
+        "standout": false
+      },
+      {
+        "site": "lydels.neocities.org",
+        "where": "https://lydels.neocities.org/",
+        "desc": "Update banner with date and link to the games page.",
+        "standout": false
+      },
+      {
+        "site": "mermaidgrey.neocities.org",
+        "where": "https://mermaidgrey.neocities.org/",
+        "desc": "About ten stacked entries, each with a repeated small 'update' label, a one-line description of what was added, and a day/month/year date.",
+        "standout": false
+      },
+      {
+        "site": "monsieurdoll.neocities.org",
+        "where": "https://monsieurdoll.neocities.org/",
+        "desc": "Dated update list.",
+        "standout": false
+      },
+      {
+        "site": "nomnomnami.com",
+        "where": "https://nomnomnami.com/",
+        "desc": "Numbered release list.",
+        "standout": false
+      },
+      {
+        "site": "nyaa.neocities.org",
+        "where": "https://nyaa.neocities.org/",
+        "desc": "Update log plus featured-page and latest-page blocks and a latest photo.",
+        "standout": false
+      },
+      {
+        "site": "pirahxcx.neocities.org",
+        "where": "https://pirahxcx.neocities.org/",
+        "desc": "Updates feed with an Atom feed icon button.",
+        "standout": false
+      },
+      {
+        "site": "ranfren.neocities.org",
+        "where": "https://ranfren.neocities.org/main.html",
+        "desc": "Bulleted list where each item starts with a bold bracketed date followed by links.",
+        "standout": false
+      },
+      {
+        "site": "soapbubbleseal.net",
+        "where": "https://soapbubbleseal.net/",
+        "desc": "Homepage carries a dated update log.",
+        "standout": false
+      },
+      {
+        "site": "thenitpickycat.neocities.org",
+        "where": "https://thenitpickycat.neocities.org/",
+        "desc": "Dated list of site changes including notes on removed counters and an added Flash emulator.",
+        "standout": false
+      }
+    ]
+  },
+  {
+    "pattern": "navbar-button-row",
+    "category": "navigation",
+    "count": 16,
+    "sites": [
+      {
+        "site": "altalenae.neocities.org",
+        "where": "https://altalenae.neocities.org/",
+        "desc": "Small top menu of text links in a list with a star icon.",
+        "standout": false
+      },
+      {
+        "site": "avenue.neocities.org",
+        "where": "https://avenue.neocities.org/",
+        "desc": "Horizontal text nav to blog, about, fanlistings, archives, credits, hobby log, photo log and past layouts.",
+        "standout": false
+      },
+      {
+        "site": "axayacatl.neocities.org",
+        "where": "https://axayacatl.neocities.org/",
+        "desc": "One horizontal row of short lowercase links with oddly split or decorated words, acting as the whole homepage, covering about, diary, artwork, music, ask, shop, realms, poetry, photos, terminal, inventor and press.",
+        "standout": false
+      },
+      {
+        "site": "bmh.neocities.org",
+        "where": "https://bmh.neocities.org/",
+        "desc": "Stacked image buttons for main sections plus buttons, guestbook and contact.",
+        "standout": false
+      },
+      {
+        "site": "bogleech.com",
+        "where": "https://bogleech.com/",
+        "desc": "Row of about 13 image buttons linking to main sections.",
+        "standout": false
+      },
+      {
+        "site": "displayman.neocities.org",
+        "where": "https://displayman.neocities.org/",
+        "desc": "Table-based grid of icon buttons plus a text anchor bar to sections.",
+        "standout": false
+      },
+      {
+        "site": "erikhoudini.com",
+        "where": "https://erikhoudini.com/",
+        "desc": "Text-link top bar.",
+        "standout": false
+      },
+      {
+        "site": "fig-leaf.neocities.org",
+        "where": "https://fig-leaf.neocities.org/",
+        "desc": "Row of seven text links: homepage, diary, recipes, gallery, layouts, library, map.",
+        "standout": false
+      },
+      {
+        "site": "kiwimeowo.neocities.org",
+        "where": "https://kiwimeowo.neocities.org/",
+        "desc": "Fourteen text links shown twice.",
+        "standout": false
+      },
+      {
+        "site": "melonking.net",
+        "where": "https://melonking.net/melon.html",
+        "desc": "Seven text links to frames pages (pixel art, textures, virtual pet, GIFs, map, land).",
+        "standout": false
+      },
+      {
+        "site": "mermaidgrey.neocities.org",
+        "where": "https://mermaidgrey.neocities.org/",
+        "desc": "Short row of four plain text links (welcome, doll page, about, info) under the hero photo.",
+        "standout": false
+      },
+      {
+        "site": "midifreak.online",
+        "where": "https://midifreak.online/",
+        "desc": "Row of text links: home, music, stuff, a project page, a game page and a sitemap.",
+        "standout": false
+      },
+      {
+        "site": "ranfren.neocities.org",
+        "where": "https://ranfren.neocities.org/main.html",
+        "desc": "Plain uppercase text links in one row (main, about, character data, comics, gallery, links, store) above a divider line of asterisks.",
+        "standout": false
+      },
+      {
+        "site": "sakuradreams.neocities.org",
+        "where": "https://sakuradreams.neocities.org/",
+        "desc": "Row of six links: Home, About, Goodies, Collections, Misc, Links.",
+        "standout": false
+      },
+      {
+        "site": "seafare.neocities.org",
+        "where": "https://seafare.neocities.org/",
+        "desc": "Row of nine small icon links at the very top, each pointing home.",
+        "standout": false
+      },
+      {
+        "site": "thenitpickycat.neocities.org",
+        "where": "https://thenitpickycat.neocities.org/",
+        "desc": "Seven text links to images, videos, blogs, characters, guestbook and other pages, repeated in header and footer.",
+        "standout": false
+      }
+    ]
+  },
+  {
+    "pattern": "button-wall-88x31",
+    "category": "social",
+    "count": 13,
+    "sites": [
+      {
+        "site": "monsieurdoll.neocities.org",
+        "where": "https://monsieurdoll.neocities.org/",
+        "desc": "Wall of about 30 small buttons to neighbour sites.",
+        "standout": true
+      },
+      {
+        "site": "sweetheartmemory.neocities.org",
+        "where": "https://sweetheartmemory.neocities.org/home",
+        "desc": "Densest part of the page: a wrapping field of small badge buttons in varied sizes and styles.",
+        "standout": true
+      },
+      {
+        "site": "thenitpickycat.neocities.org",
+        "where": "https://thenitpickycat.neocities.org/",
+        "desc": "Grid of roughly a hundred 88x31 neighbour buttons in an 'Other Websites' box.",
+        "standout": true
+      },
+      {
+        "site": "xiokka.neocities.org",
+        "where": "https://xiokka.neocities.org/",
+        "desc": "Large grids of 88x31 and 100px button images from other sites, some animated, plus the author's own buttons.",
+        "standout": true
+      },
+      {
+        "site": "altalenae.neocities.org",
+        "where": "https://altalenae.neocities.org/",
+        "desc": "Row of 88x31 style badges for web history and community sites.",
+        "standout": false
+      },
+      {
+        "site": "badgraph1csghost.neocities.org",
+        "where": "https://badgraph1csghost.neocities.org/",
+        "desc": "Site Buttons section near the footer.",
+        "standout": false
+      },
+      {
+        "site": "caitsith.neocities.org",
+        "where": "https://caitsith.neocities.org/",
+        "desc": "About twenty 88x31 buttons in a run, mostly causes, tools and affiliations.",
+        "standout": false
+      },
+      {
+        "site": "displayman.neocities.org",
+        "where": "https://displayman.neocities.org/",
+        "desc": "Large end-of-page collection of button images.",
+        "standout": false
+      },
+      {
+        "site": "foggybear42.site",
+        "where": "https://foggybear42.site/",
+        "desc": "Dense row of 88x31 badge images linking to other sites, a guestbook and email.",
+        "standout": false
+      },
+      {
+        "site": "humanfinny.neocities.org",
+        "where": "https://humanfinny.neocities.org/",
+        "desc": "A scrolling strip of buttons mentioned in the updates.",
+        "standout": false
+      },
+      {
+        "site": "nyaa.neocities.org",
+        "where": "https://nyaa.neocities.org/",
+        "desc": "About ten linked buttons labelled sites to visit, doubling as a friends exchange.",
+        "standout": false
+      },
+      {
+        "site": "ranfren.neocities.org",
+        "where": "https://ranfren.neocities.org/",
+        "desc": "Two rows of about two dozen small 88x31-style badge images in the footer, some linked.",
+        "standout": false
+      },
+      {
+        "site": "soapbubbleseal.net",
+        "where": "https://soapbubbleseal.net/",
+        "desc": "88x31 banners and contributor banners shown.",
+        "standout": false
+      }
+    ]
+  },
+  {
+    "pattern": "notice-warning-boxes",
+    "category": "content",
+    "count": 12,
+    "sites": [
+      {
+        "site": "ne0nbandit.art",
+        "where": "https://ne0nbandit.art/",
+        "desc": "Warning box with heading and bulleted list of site features: chromatic aberration, autoplay music, decorative gifs, hidden achievements.",
+        "standout": true
+      },
+      {
+        "site": "blamensir.neocities.org",
+        "where": "https://blamensir.neocities.org/",
+        "desc": "Notes on screen size, aligning the window to a dotted border frame, and autoplay sound.",
+        "standout": false
+      },
+      {
+        "site": "bridget.party",
+        "where": "https://bridget.party/",
+        "desc": "Cheeky 'be warned, this site may contain' list (sounds, hover sounds, large images, unoptimized code, green goop) plus a desktop-only recommendation note.",
+        "standout": false
+      },
+      {
+        "site": "fish2fish.neocities.org",
+        "where": "https://fish2fish.neocities.org/mainpage/main.html",
+        "desc": "Plain-text note that the page is not mobile-optimised.",
+        "standout": false
+      },
+      {
+        "site": "frammyjammy.com",
+        "where": "https://frammyjammy.com/",
+        "desc": "Content-warning notice and mental-health disclaimer link above the main content.",
+        "standout": false
+      },
+      {
+        "site": "mimikitty49.neocities.org",
+        "where": "https://mimikitty49.neocities.org/",
+        "desc": "Double-exclamation WARNING heading with content notes (flashing colours, autoplay, mature art).",
+        "standout": false
+      },
+      {
+        "site": "nyaa.neocities.org",
+        "where": "https://nyaa.neocities.org/",
+        "desc": "Please-read notice about not copying plus a screen-size recommendation banner.",
+        "standout": false
+      },
+      {
+        "site": "olliveen.neocities.org",
+        "where": "https://olliveen.neocities.org/",
+        "desc": "Site Info section lists viewing caveats: fixed display size, browser, slow loading, bright layouts.",
+        "standout": false
+      },
+      {
+        "site": "pizzacatdelights.neocities.org",
+        "where": "https://pizzacatdelights.neocities.org/",
+        "desc": "Content warning list plus a best-viewed note for browser and resolution.",
+        "standout": false
+      },
+      {
+        "site": "ranfren.neocities.org",
+        "where": "https://ranfren.neocities.org/",
+        "desc": "Three stacked bold warnings about autoplay music and content, shown before any content.",
+        "standout": false
+      },
+      {
+        "site": "stupied.neocities.org",
+        "where": "https://stupied.neocities.org/",
+        "desc": "Content-warning block listing what content to expect.",
+        "standout": false
+      },
+      {
+        "site": "webforests.neocities.org",
+        "where": "https://webforests.neocities.org/",
+        "desc": "Bold notices on screen size, gifs and mature content.",
+        "standout": false
+      }
+    ]
+  },
+  {
+    "pattern": "guestbook-classic",
+    "category": "social",
+    "count": 10,
+    "sites": [
+      {
+        "site": "14-4ml.net",
+        "where": "https://14-4ml.net/home.html",
+        "desc": "Guestbook entry in the nav, hosted on an outside guestbook service.",
+        "standout": false
+      },
+      {
+        "site": "bmh.neocities.org",
+        "where": "https://bmh.neocities.org/",
+        "desc": "Guestbook link to an external guestbook service.",
+        "standout": false
+      },
+      {
+        "site": "caramelfevers.neocities.org",
+        "where": "https://caramelfevers.neocities.org/home",
+        "desc": "Link to an external guestbook.",
+        "standout": false
+      },
+      {
+        "site": "displayman.neocities.org",
+        "where": "https://displayman.neocities.org/",
+        "desc": "Guestbook with sign and view buttons and a comment box.",
+        "standout": false
+      },
+      {
+        "site": "freckleskies.neocities.org",
+        "where": "https://freckleskies.neocities.org/home",
+        "desc": "'sign my' guestbook link to an outside service.",
+        "standout": false
+      },
+      {
+        "site": "incessantpain.neocities.org",
+        "where": "https://incessantpain.neocities.org/",
+        "desc": "Text link to an external guestbook.",
+        "standout": false
+      },
+      {
+        "site": "lostletters.neocities.org",
+        "where": "https://lostletters.neocities.org/",
+        "desc": "Intro invites visitors to sign a guestbook.",
+        "standout": false
+      },
+      {
+        "site": "sakuradreams.neocities.org",
+        "where": "https://sakuradreams.neocities.org/",
+        "desc": "External guestbook link.",
+        "standout": false
+      },
+      {
+        "site": "seafare.neocities.org",
+        "where": "https://seafare.neocities.org/",
+        "desc": "Guestbook is a single text link out to a hosted guestbook service.",
+        "standout": false
+      },
+      {
+        "site": "xiokka.neocities.org",
+        "where": "https://xiokka.neocities.org/",
+        "desc": "Guestbook linked from a quick-links row.",
+        "standout": false
+      }
+    ]
+  },
+  {
+    "pattern": "link-back-button-code",
+    "category": "social",
+    "count": 9,
+    "sites": [
+      {
+        "site": "avenue.neocities.org",
+        "where": "https://avenue.neocities.org/",
+        "desc": "'Link to Me?' strip of four buttons.",
+        "standout": false
+      },
+      {
+        "site": "lydels.neocities.org",
+        "where": "https://lydels.neocities.org/",
+        "desc": "Link-back box with copy-paste code.",
+        "standout": false
+      },
+      {
+        "site": "monsieurdoll.neocities.org",
+        "where": "https://monsieurdoll.neocities.org/",
+        "desc": "'Link me' area with 88x31 and 32x32 buttons and copyable code.",
+        "standout": false
+      },
+      {
+        "site": "nyaa.neocities.org",
+        "where": "https://nyaa.neocities.org/",
+        "desc": "Own banner with copyable HTML snippet.",
+        "standout": false
+      },
+      {
+        "site": "sakuradreams.neocities.org",
+        "where": "https://sakuradreams.neocities.org/",
+        "desc": "One 88x31-style site button.",
+        "standout": false
+      },
+      {
+        "site": "seafare.neocities.org",
+        "where": "https://seafare.neocities.org/",
+        "desc": "Two link-back banner images with a polite do-not-hotlink note.",
+        "standout": false
+      },
+      {
+        "site": "thenitpickycat.neocities.org",
+        "where": "https://thenitpickycat.neocities.org/",
+        "desc": "Own 88x31 button shown with embed code beneath.",
+        "standout": false
+      },
+      {
+        "site": "underwhite.neocities.org",
+        "where": "https://underwhite.neocities.org/home",
+        "desc": "'Wanna link my button' section with html snippets.",
+        "standout": false
+      },
+      {
+        "site": "webforests.neocities.org",
+        "where": "https://webforests.neocities.org/home",
+        "desc": "Own site button to save and link back.",
+        "standout": false
+      }
+    ]
+  },
+  {
+    "pattern": "link-directory-categorized",
+    "category": "content",
+    "count": 9,
+    "sites": [
+      {
+        "site": "axayacatl.neocities.org",
+        "where": "https://axayacatl.neocities.org/realms",
+        "desc": "Long vertical list where every section heading is a link to a sub-page under a realms path, with a one-paragraph blurb beneath; some entries open PDFs or a JPG.",
+        "standout": true
+      },
+      {
+        "site": "webforests.neocities.org",
+        "where": "https://webforests.neocities.org/home",
+        "desc": "Sections INFO, ART, HOBBIES, FOR YOU and MY OTHER SITES, each a list with small indent-icon bullets and thumbnails.",
+        "standout": true
+      },
+      {
+        "site": "aliceinavocadoland.neocities.org",
+        "where": "https://aliceinavocadoland.neocities.org/",
+        "desc": "Short outgoing-links list and a credits list for image and texture sources.",
+        "standout": false
+      },
+      {
+        "site": "badgraph1csghost.neocities.org",
+        "where": "https://badgraph1csghost.neocities.org/",
+        "desc": "Sections: Helpful Hyperlinks, Pages, Blog Posts, Resources, Miscellaneous.",
+        "standout": false
+      },
+      {
+        "site": "bogleech.com",
+        "where": "https://bogleech.com/",
+        "desc": "Long numbered chapter index lists.",
+        "standout": false
+      },
+      {
+        "site": "daliwali.neocities.org",
+        "where": "https://daliwali.neocities.org/",
+        "desc": "Long categorised link lists: articles with a bold group, odds and ends, archive.",
+        "standout": false
+      },
+      {
+        "site": "erikhoudini.com",
+        "where": "https://erikhoudini.com/",
+        "desc": "A 'network' section pointing to sibling sites.",
+        "standout": false
+      },
+      {
+        "site": "foggybear42.site",
+        "where": "https://foggybear42.site/home",
+        "desc": "Plain bulleted link lists under lowercase headings (about me, stuff i like, stuff i made, toybox, file dumps, other sites), with hover tooltips.",
+        "standout": false
+      },
+      {
+        "site": "stupied.neocities.org",
+        "where": "https://stupied.neocities.org/",
+        "desc": "Outlinks section with a heading and list.",
+        "standout": false
+      }
+    ]
+  },
+  {
+    "pattern": "webring-nav-bar",
+    "category": "social",
+    "count": 9,
+    "sites": [
+      {
+        "site": "avenue.neocities.org",
+        "where": "https://avenue.neocities.org/",
+        "desc": "Previous/random/next link sets for several rings and arrow-style prev/next for another.",
+        "standout": false
+      },
+      {
+        "site": "caitsith.neocities.org",
+        "where": "https://caitsith.neocities.org/",
+        "desc": "Ghostring bar with previous, home and next links plus a second prev, rand, next text row.",
+        "standout": false
+      },
+      {
+        "site": "foggybear42.site",
+        "where": "https://foggybear42.site/",
+        "desc": "Sanrio webring block with previous and next arrow images around a central character image and a what's-this link.",
+        "standout": false
+      },
+      {
+        "site": "frammyjammy.com",
+        "where": "https://frammyjammy.com/",
+        "desc": "Footer link to a web-ring membership and a random-site link.",
+        "standout": false
+      },
+      {
+        "site": "kelprot.neocities.org",
+        "where": "https://kelprot.neocities.org/home.html",
+        "desc": "Prev, random, next ring row.",
+        "standout": false
+      },
+      {
+        "site": "neonaut.neocities.org",
+        "where": "https://neonaut.neocities.org/",
+        "desc": "Four small image buttons: previous, main, random, next.",
+        "standout": false
+      },
+      {
+        "site": "stupied.neocities.org",
+        "where": "https://stupied.neocities.org/",
+        "desc": "Webring membership with previous/random/next row.",
+        "standout": false
+      },
+      {
+        "site": "thenitpickycat.neocities.org",
+        "where": "https://thenitpickycat.neocities.org/",
+        "desc": "OC webring with prev, random, next buttons plus a second ring widget.",
+        "standout": false
+      },
+      {
+        "site": "vanillamilkshake.neocities.org",
+        "where": "https://vanillamilkshake.neocities.org/",
+        "desc": "Several webring widgets with previous/random/next controls and ring badges, including a no-AI ring.",
+        "standout": false
+      }
+    ]
+  },
+  {
+    "pattern": "sidebar-link-boxes",
+    "category": "navigation",
+    "count": 8,
+    "sites": [
+      {
+        "site": "freckleskies.neocities.org",
+        "where": "https://freckleskies.neocities.org/home",
+        "desc": "Link rows labelled 'local folders:', 'external:' and 'shortcuts:' that read like directory listings.",
+        "standout": true
+      },
+      {
+        "site": "14-4ml.net",
+        "where": "https://14-4ml.net/home.html",
+        "desc": "Left column of ten items (about, music, updates, files, blog, cool sites, guestbook, contact, home, splash), each with a small icon, a lower-case label and a one-line description.",
+        "standout": false
+      },
+      {
+        "site": "fuchi.neocities.org",
+        "where": "https://fuchi.neocities.org/",
+        "desc": "Seven plain text links stacked: about, blog, collection, shrines, archive, credits and more.",
+        "standout": false
+      },
+      {
+        "site": "nyaa.neocities.org",
+        "where": "https://nyaa.neocities.org/",
+        "desc": "Two titled groups, internal directory and outgoing sites, with heart/icon bullets and NEW GIF badges.",
+        "standout": false
+      },
+      {
+        "site": "seafare.neocities.org",
+        "where": "https://seafare.neocities.org/",
+        "desc": "Three titled groups of link lists with small icon bullets, split into personal pages, fandom shrines and misc.",
+        "standout": false
+      },
+      {
+        "site": "sweetheartmemory.neocities.org",
+        "where": "https://sweetheartmemory.neocities.org/home",
+        "desc": "Stacked text links, each with a small GIF bullet and an ellipsis-style prefix.",
+        "standout": false
+      },
+      {
+        "site": "underwhite.neocities.org",
+        "where": "https://underwhite.neocities.org/home",
+        "desc": "Nav grouped under labels: personal, recipes, sitely, offsite.",
+        "standout": false
+      },
+      {
+        "site": "vanillamilkshake.neocities.org",
+        "where": "https://vanillamilkshake.neocities.org/",
+        "desc": "Nav links grouped under headings for pages, shrines and off-site links, each paired with a tiny animated image.",
+        "standout": false
+      }
+    ]
+  },
+  {
+    "pattern": "buttons-88x31-set",
+    "category": "decorations",
+    "count": 7,
+    "sites": [
+      {
+        "site": "14-4ml.net",
+        "where": "https://14-4ml.net/home.html",
+        "desc": "A single 88x31 site button in the main column for linking back.",
+        "standout": false
+      },
+      {
+        "site": "freckleskies.neocities.org",
+        "where": "https://freckleskies.neocities.org/home",
+        "desc": "A row of small GIF buttons under the navigation.",
+        "standout": false
+      },
+      {
+        "site": "fuchi.neocities.org",
+        "where": "https://fuchi.neocities.org/",
+        "desc": "Row of six small image buttons all linking home.",
+        "standout": false
+      },
+      {
+        "site": "incessantpain.neocities.org",
+        "where": "https://incessantpain.neocities.org/",
+        "desc": "Link to a separate button page.",
+        "standout": false
+      },
+      {
+        "site": "kelprot.neocities.org",
+        "where": "https://kelprot.neocities.org/home.html",
+        "desc": "Clusters of 88x31 buttons and stamps stacked in groups, mostly image-only.",
+        "standout": false
+      },
+      {
+        "site": "underwhite.neocities.org",
+        "where": "https://underwhite.neocities.org/",
+        "desc": "Eight small badge buttons (Neocities, XP, freeware etc.).",
+        "standout": false
+      },
+      {
+        "site": "webforests.neocities.org",
+        "where": "https://webforests.neocities.org/home",
+        "desc": "Fan-site buttons, a webring badge and a content-rating badge.",
+        "standout": false
+      }
+    ]
+  },
+  {
+    "pattern": "chatbox-shoutbox",
+    "category": "social",
+    "count": 7,
+    "sites": [
+      {
+        "site": "14-4ml.net",
+        "where": "https://14-4ml.net/home.html",
+        "desc": "Chatbox section with an apologetic note that it may not show in browsers with tracking disabled.",
+        "standout": false
+      },
+      {
+        "site": "avenue.neocities.org",
+        "where": "https://avenue.neocities.org/",
+        "desc": "Comment? section with an external chatbox.",
+        "standout": false
+      },
+      {
+        "site": "kelprot.neocities.org",
+        "where": "https://kelprot.neocities.org/home.html",
+        "desc": "Chatbox panel next to a visitors counter label.",
+        "standout": false
+      },
+      {
+        "site": "monsieurdoll.neocities.org",
+        "where": "https://monsieurdoll.neocities.org/",
+        "desc": "External chat box embedded in a chat section.",
+        "standout": false
+      },
+      {
+        "site": "nyaa.neocities.org",
+        "where": "https://nyaa.neocities.org/",
+        "desc": "Comment box embedded from a chatbox service at page bottom.",
+        "standout": false
+      },
+      {
+        "site": "stupied.neocities.org",
+        "where": "https://stupied.neocities.org/",
+        "desc": "Chatbox section.",
+        "standout": false
+      },
+      {
+        "site": "vanillamilkshake.neocities.org",
+        "where": "https://vanillamilkshake.neocities.org/",
+        "desc": "Embedded chat box.",
+        "standout": false
+      }
+    ]
+  },
+  {
+    "pattern": "currently-widget",
+    "category": "social",
+    "count": 7,
+    "sites": [
+      {
+        "site": "altalenae.neocities.org",
+        "where": "https://altalenae.neocities.org/",
+        "desc": "Status box embedded as an iframe from a status service.",
+        "standout": false
+      },
+      {
+        "site": "avenue.neocities.org",
+        "where": "https://avenue.neocities.org/",
+        "desc": "'At the Moment' list of date, time, mood, music and weather with a track link.",
+        "standout": false
+      },
+      {
+        "site": "fish2fish.neocities.org",
+        "where": "https://fish2fish.neocities.org/mainpage/main.html",
+        "desc": "Current section heading followed by a final row of four small GIFs.",
+        "standout": false
+      },
+      {
+        "site": "frammyjammy.com",
+        "where": "https://frammyjammy.com/",
+        "desc": "Status panel: mood icon, eating, drinking, listening, watching, playing and reading lines with a last-updated stamp.",
+        "standout": false
+      },
+      {
+        "site": "kelprot.neocities.org",
+        "where": "https://kelprot.neocities.org/home.html",
+        "desc": "Local-time clock and mood image widget under 'The time is' and 'I am currently' lines.",
+        "standout": false
+      },
+      {
+        "site": "lydels.neocities.org",
+        "where": "https://lydels.neocities.org/",
+        "desc": "Stats block of currently playing, last game beaten and yearly games-finished count.",
+        "standout": false
+      },
+      {
+        "site": "vanillamilkshake.neocities.org",
+        "where": "https://vanillamilkshake.neocities.org/",
+        "desc": "Stats box listing what is currently being watched, read and listened to, with a credited picture.",
+        "standout": false
+      }
+    ]
+  },
+  {
+    "pattern": "icon-button-nav",
+    "category": "navigation",
+    "count": 7,
+    "sites": [
+      {
+        "site": "caramelfevers.neocities.org",
+        "where": "https://caramelfevers.neocities.org/home",
+        "desc": "Long vertical list of small pixel icons each beside a label, linking to about 19 sub-pages (lounge, blog, wardrobe, dream journal, music shrine, sitemap, fortune).",
+        "standout": true
+      },
+      {
+        "site": "aliceinavocadoland.neocities.org",
+        "where": "https://aliceinavocadoland.neocities.org/",
+        "desc": "Three framed picture buttons with captions: a computer for entry, a music player for a music blog, and leaves for about me.",
+        "standout": false
+      },
+      {
+        "site": "combatbaby.neocities.org",
+        "where": "https://combatbaby.neocities.org/",
+        "desc": "Eight icon buttons in a row linking to subpages.",
+        "standout": false
+      },
+      {
+        "site": "fish2fish.neocities.org",
+        "where": "https://fish2fish.neocities.org/mainpage/main.html",
+        "desc": "Row of about ten small animated GIF buttons, several linking to sections, others pure decoration.",
+        "standout": false
+      },
+      {
+        "site": "melonking.net",
+        "where": "https://melonking.net/melon.html",
+        "desc": "Four animated GIF buttons: globe, chat, guestbook book, pet icon.",
+        "standout": false
+      },
+      {
+        "site": "monsieurdoll.neocities.org",
+        "where": "https://monsieurdoll.neocities.org/",
+        "desc": "Vertical list nav with small animated GIF icons: about, blog, shrines, my stuff, sources, archive, guestbook.",
+        "standout": false
+      },
+      {
+        "site": "neonaut.neocities.org",
+        "where": "https://neonaut.neocities.org/",
+        "desc": "Stacked list of about 8 links each paired with a small decorative image.",
+        "standout": false
+      }
+    ]
+  },
+  {
+    "pattern": "site-badges-made-with",
+    "category": "social",
+    "count": 7,
+    "sites": [
+      {
+        "site": "arkmsworld.neocities.org",
+        "where": "https://arkmsworld.neocities.org/front_porch.html",
+        "desc": "Rows of small badges for free-software, privacy and web-hosting causes.",
+        "standout": false
+      },
+      {
+        "site": "fairygore.neocities.org",
+        "where": "https://fairygore.neocities.org/",
+        "desc": "Footer with a playful anti-theft fairies note and site age range.",
+        "standout": false
+      },
+      {
+        "site": "hellokittyminigun.neocities.org",
+        "where": "https://hellokittyminigun.neocities.org/",
+        "desc": "Short notice that some pages autoplay music and that the site reads best on desktop at about 90% zoom, plus a hosted-since sign-off.",
+        "standout": false
+      },
+      {
+        "site": "ne0nbandit.art",
+        "where": "https://ne0nbandit.art/",
+        "desc": "Animated 100 percent human badge.",
+        "standout": false
+      },
+      {
+        "site": "tabf5.com",
+        "where": "https://tabf5.com/",
+        "desc": "A Human Made badge link in the header block.",
+        "standout": false
+      },
+      {
+        "site": "vanillamilkshake.neocities.org",
+        "where": "https://vanillamilkshake.neocities.org/",
+        "desc": "Footer grid of retro badges and linked images.",
+        "standout": false
+      },
+      {
+        "site": "xiokka.neocities.org",
+        "where": "https://xiokka.neocities.org/",
+        "desc": "Advocacy badges and a footer navigation list with icons.",
+        "standout": false
+      }
+    ]
+  },
+  {
+    "pattern": "status-mood-widget",
+    "category": "social",
+    "count": 6,
+    "sites": [
+      {
+        "site": "lydels.neocities.org",
+        "where": "https://lydels.neocities.org/",
+        "desc": "Microblog entries dated DD-MM-YYYY, each with an emoji, short post and a mood or activity status line.",
+        "standout": true
+      },
+      {
+        "site": "alicesdumbstuff.neocities.org",
+        "where": "https://alicesdumbstuff.neocities.org/main/main.html",
+        "desc": "Embedded mood-tracker widget showing the owner's current mood.",
+        "standout": false
+      },
+      {
+        "site": "keysklubhouse.com",
+        "where": "https://keysklubhouse.com/index2.html",
+        "desc": "Mood badge and status-profile badge.",
+        "standout": false
+      },
+      {
+        "site": "lostletters.neocities.org",
+        "where": "https://lostletters.neocities.org/",
+        "desc": "Status section marked with a music-note emoji, like a status feed.",
+        "standout": false
+      },
+      {
+        "site": "underwhite.neocities.org",
+        "where": "https://underwhite.neocities.org/home",
+        "desc": "Mood image plus status line and a 'right now I'm' block.",
+        "standout": false
+      },
+      {
+        "site": "vanillamilkshake.neocities.org",
+        "where": "https://vanillamilkshake.neocities.org/",
+        "desc": "Mood widget embedded in the fun-facts list.",
+        "standout": false
+      }
+    ]
+  },
+  {
+    "pattern": "blog-post-list",
+    "category": "content",
+    "count": 5,
+    "sites": [
+      {
+        "site": "aywren.com",
+        "where": "https://aywren.com/",
+        "desc": "Vertical list of dated posts, each with title and short excerpt.",
+        "standout": false
+      },
+      {
+        "site": "combatbaby.neocities.org",
+        "where": "https://combatbaby.neocities.org/",
+        "desc": "Four dated entries with flower bullets and view-more links.",
+        "standout": false
+      },
+      {
+        "site": "daliwali.neocities.org",
+        "where": "https://daliwali.neocities.org/",
+        "desc": "Journal as a list of year links from 2009 to the present.",
+        "standout": false
+      },
+      {
+        "site": "midifreak.online",
+        "where": "https://midifreak.online/",
+        "desc": "Dated entries with short lowercase headlines and optional edit notes appended to a post.",
+        "standout": false
+      },
+      {
+        "site": "pirahxcx.neocities.org",
+        "where": "https://pirahxcx.neocities.org/",
+        "desc": "Brain Dump: short dated posts with headings.",
+        "standout": false
+      }
+    ]
+  },
+  {
+    "pattern": "cliques-fanlistings",
+    "category": "social",
+    "count": 5,
+    "sites": [
+      {
+        "site": "vanillamilkshake.neocities.org",
+        "where": "https://vanillamilkshake.neocities.org/",
+        "desc": "Grid of about 40 small linked fan badges for fanlistings, followed by clique lists.",
+        "standout": true
+      },
+      {
+        "site": "avenue.neocities.org",
+        "where": "https://avenue.neocities.org/",
+        "desc": "Rings and Cliques section with site-of-the-month and clique badges.",
+        "standout": false
+      },
+      {
+        "site": "caitsith.neocities.org",
+        "where": "https://caitsith.neocities.org/",
+        "desc": "Large linked images for a clique webring and a pictochat page.",
+        "standout": false
+      },
+      {
+        "site": "keysklubhouse.com",
+        "where": "https://keysklubhouse.com/index2.html",
+        "desc": "Lists of pixel cliques and fanlistings, defunct ones struck through.",
+        "standout": false
+      },
+      {
+        "site": "monsieurdoll.neocities.org",
+        "where": "https://monsieurdoll.neocities.org/",
+        "desc": "About twelve 50x50 fanlist and webring buttons.",
+        "standout": false
+      }
+    ]
+  },
+  {
+    "pattern": "contact-links-card",
+    "category": "social",
+    "count": 5,
+    "sites": [
+      {
+        "site": "liedown1.neocities.org",
+        "where": "https://liedown1.neocities.org/",
+        "desc": "Email button image linking to a contact page.",
+        "standout": false
+      },
+      {
+        "site": "midifreak.online",
+        "where": "https://midifreak.online/",
+        "desc": "Intro block of links to video, chat, support and social profiles plus a sign-my-guestbook link.",
+        "standout": false
+      },
+      {
+        "site": "pirahxcx.neocities.org",
+        "where": "https://pirahxcx.neocities.org/",
+        "desc": "Row of captioned badge links to profile sites.",
+        "standout": false
+      },
+      {
+        "site": "thenitpickycat.neocities.org",
+        "where": "https://thenitpickycat.neocities.org/",
+        "desc": "Row of icon links for social profiles.",
+        "standout": false
+      },
+      {
+        "site": "xiokka.neocities.org",
+        "where": "https://xiokka.neocities.org/",
+        "desc": "Social profile links, an email, and three RSS feed links.",
+        "standout": false
+      }
+    ]
+  },
+  {
+    "pattern": "hit-counter-led",
+    "category": "social",
+    "count": 5,
+    "sites": [
+      {
+        "site": "bmh.neocities.org",
+        "where": "https://bmh.neocities.org/",
+        "desc": "Digits hit counter labelled since June 2020.",
+        "standout": false
+      },
+      {
+        "site": "displayman.neocities.org",
+        "where": "https://displayman.neocities.org/",
+        "desc": "Flag counter and animated counter images.",
+        "standout": false
+      },
+      {
+        "site": "keysklubhouse.com",
+        "where": "https://keysklubhouse.com/",
+        "desc": "'You are view #' line with a third-party counter badge.",
+        "standout": false
+      },
+      {
+        "site": "lydels.neocities.org",
+        "where": "https://lydels.neocities.org/",
+        "desc": "Visitor counter shown with a train emoji and a count.",
+        "standout": false
+      },
+      {
+        "site": "sakuradreams.neocities.org",
+        "where": "https://sakuradreams.neocities.org/",
+        "desc": "Total-visits image counter.",
+        "standout": false
+      }
+    ]
+  },
+  {
+    "pattern": "now-playing-card",
+    "category": "audio",
+    "count": 5,
+    "sites": [
+      {
+        "site": "14-4ml.net",
+        "where": "https://14-4ml.net/home.html",
+        "desc": "'latest release. . .' block with album cover, linked title and a 'listen on Bandcamp' link.",
+        "standout": false
+      },
+      {
+        "site": "fairygore.neocities.org",
+        "where": "https://fairygore.neocities.org/",
+        "desc": "A box showing a favourite track, artist and year.",
+        "standout": false
+      },
+      {
+        "site": "foggybear42.site",
+        "where": "https://foggybear42.site/home",
+        "desc": "Small now-playing widget with cover thumbnail, linked track title and a pause icon; background MP3 linked at the top.",
+        "standout": false
+      },
+      {
+        "site": "kiwimeowo.neocities.org",
+        "where": "https://kiwimeowo.neocities.org/",
+        "desc": "Listening block with Last.fm placeholder.",
+        "standout": false
+      },
+      {
+        "site": "ne0nbandit.art",
+        "where": "https://ne0nbandit.art/",
+        "desc": "Now Playing line linking to the track source.",
+        "standout": false
+      }
+    ]
+  },
+  {
+    "pattern": "decorated-unicode-headings",
+    "category": "text-effects",
+    "count": 4,
+    "sites": [
+      {
+        "site": "axayacatl.neocities.org",
+        "where": "https://axayacatl.neocities.org/realms",
+        "desc": "Headings and paragraphs use combining marks and strikethrough characters as ornament.",
+        "standout": false
+      },
+      {
+        "site": "fairygore.neocities.org",
+        "where": "https://fairygore.neocities.org/",
+        "desc": "Title framed with a star and bow and a quoted tagline.",
+        "standout": false
+      },
+      {
+        "site": "fig-leaf.neocities.org",
+        "where": "https://fig-leaf.neocities.org/",
+        "desc": "Site name framed by sparkle symbols with a short tagline.",
+        "standout": false
+      },
+      {
+        "site": "sweetheartmemory.neocities.org",
+        "where": "https://sweetheartmemory.neocities.org/home",
+        "desc": "Large playful lowercase heading framed by symbols.",
+        "standout": false
+      }
+    ]
+  },
+  {
+    "pattern": "pagination-comic-style",
+    "category": "navigation",
+    "count": 4,
+    "sites": [
+      {
+        "site": "altalenae.neocities.org",
+        "where": "https://altalenae.neocities.org/",
+        "desc": "Previous / 1/1 / Next control with arrow images beneath the updates.",
+        "standout": false
+      },
+      {
+        "site": "frammyjammy.com",
+        "where": "https://frammyjammy.com/",
+        "desc": "Devlogs carousel with previous/next arrows.",
+        "standout": false
+      },
+      {
+        "site": "humanfinny.neocities.org",
+        "where": "https://humanfinny.neocities.org/",
+        "desc": "Page navigators with a bracketed current page, plus 'Back to Directory' buttons.",
+        "standout": false
+      },
+      {
+        "site": "tabf5.com",
+        "where": "https://tabf5.com/museum",
+        "desc": "Left and right SVG arrow buttons at the sides of the page on desktop to move between sections.",
+        "standout": false
+      }
+    ]
+  },
+  {
+    "pattern": "player-mini-bar",
+    "category": "audio",
+    "count": 4,
+    "sites": [
+      {
+        "site": "14-4ml.net",
+        "where": "https://14-4ml.net/music",
+        "desc": "Plain native audio elements inline with each release rather than one global player; nothing autoplays.",
+        "standout": false
+      },
+      {
+        "site": "displayman.neocities.org",
+        "where": "https://displayman.neocities.org/",
+        "desc": "Crescendo-style MIDI player box with play, pause and stop icons and a download link.",
+        "standout": false
+      },
+      {
+        "site": "kelprot.neocities.org",
+        "where": "https://kelprot.neocities.org/home.html",
+        "desc": "'sounds' box with text labels for previous, play and next.",
+        "standout": false
+      },
+      {
+        "site": "monsieurdoll.neocities.org",
+        "where": "https://monsieurdoll.neocities.org/",
+        "desc": "Three image controls (back, play, next) beside a time display at the top.",
+        "standout": false
+      }
+    ]
+  },
+  {
+    "pattern": "under-construction-banner",
+    "category": "decorations",
+    "count": 4,
+    "sites": [
+      {
+        "site": "displayman.neocities.org",
+        "where": "https://displayman.neocities.org/",
+        "desc": "Animated under-construction GIFs near the welcome heading.",
+        "standout": false
+      },
+      {
+        "site": "foggybear42.site",
+        "where": "https://foggybear42.site/home",
+        "desc": "Construction sign graphic and strikethrough links mark work in progress.",
+        "standout": false
+      },
+      {
+        "site": "liedown1.neocities.org",
+        "where": "https://liedown1.neocities.org/",
+        "desc": "Women-at-work animated GIF near the footer.",
+        "standout": false
+      },
+      {
+        "site": "underwhite.neocities.org",
+        "where": "https://underwhite.neocities.org/",
+        "desc": "Caution-tape style banner lines in radioactive and crime-scene wording.",
+        "standout": false
+      }
+    ]
+  },
+  {
+    "pattern": "virtual-pet",
+    "category": "toys",
+    "count": 4,
+    "sites": [
+      {
+        "site": "caitsith.neocities.org",
+        "where": "https://caitsith.neocities.org/",
+        "desc": "Four small tamaNOTchi pet images, each linking to its pet page.",
+        "standout": true
+      },
+      {
+        "site": "alicesdumbstuff.neocities.org",
+        "where": "https://alicesdumbstuff.neocities.org/main/main.html",
+        "desc": "Tamagotchi-style click-to-feed element presented with a scrolling banner.",
+        "standout": false
+      },
+      {
+        "site": "displayman.neocities.org",
+        "where": "https://displayman.neocities.org/",
+        "desc": "Embedded virtual pet widget.",
+        "standout": false
+      },
+      {
+        "site": "melonking.net",
+        "where": "https://melonking.net/melon.html",
+        "desc": "Embedded virtual-pet image from an external pet site.",
+        "standout": false
+      }
+    ]
+  },
+  {
+    "pattern": "badge-best-viewed",
+    "category": "decorations",
+    "count": 3,
+    "sites": [
+      {
+        "site": "bmh.neocities.org",
+        "where": "https://bmh.neocities.org/",
+        "desc": "Small badges for the old tools used (FrontPage, Paint Shop Pro, Animation Shop, Firefox, Winamp).",
+        "standout": true
+      },
+      {
+        "site": "displayman.neocities.org",
+        "where": "https://displayman.neocities.org/",
+        "desc": "Best-viewed-in banners for two old browsers with a resolution note.",
+        "standout": false
+      },
+      {
+        "site": "liedown1.neocities.org",
+        "where": "https://liedown1.neocities.org/",
+        "desc": "Stack of small badge images (notice, 88x31 buttons, stamp, icon) separated by line breaks.",
+        "standout": false
+      }
+    ]
+  },
+  {
+    "pattern": "bgm-toggle-corner",
+    "category": "audio",
+    "count": 3,
+    "sites": [
+      {
+        "site": "fuchi.neocities.org",
+        "where": "https://fuchi.neocities.org/",
+        "desc": "CD icon linking to an externally hosted mp3; page warns about autoplay.",
+        "standout": false
+      },
+      {
+        "site": "ne0nbandit.art",
+        "where": "https://ne0nbandit.art/",
+        "desc": "Autoplay notice with play/pause control.",
+        "standout": false
+      },
+      {
+        "site": "underwhite.neocities.org",
+        "where": "https://underwhite.neocities.org/home",
+        "desc": "Sound-blocked notice and background music label with fireplace gif.",
+        "standout": false
+      }
+    ]
+  },
+  {
+    "pattern": "blinkies-150x20-set",
+    "category": "decorations",
+    "count": 3,
+    "sites": [
+      {
+        "site": "fairygore.neocities.org",
+        "where": "https://fairygore.neocities.org/",
+        "desc": "Dense grid of small animated banners, many flashing or holographic, each linking to an interest.",
+        "standout": true
+      },
+      {
+        "site": "combatbaby.neocities.org",
+        "where": "https://combatbaby.neocities.org/",
+        "desc": "Dozens of animated blinkie pairs in stacked rows, with an emoticon strip.",
+        "standout": false
+      },
+      {
+        "site": "keysklubhouse.com",
+        "where": "https://keysklubhouse.com/",
+        "desc": "About a dozen blinkies in rows, mostly social and political causes.",
+        "standout": false
+      }
+    ]
+  },
+  {
+    "pattern": "divider-pixel-set",
+    "category": "decorations",
+    "count": 3,
+    "sites": [
+      {
+        "site": "neonaut.neocities.org",
+        "where": "https://neonaut.neocities.org/",
+        "desc": "Succulent divider image.",
+        "standout": false
+      },
+      {
+        "site": "seafare.neocities.org",
+        "where": "https://seafare.neocities.org/",
+        "desc": "Decorative GIF/image dividers with sea motifs (shells, sun).",
+        "standout": false
+      },
+      {
+        "site": "vanillamilkshake.neocities.org",
+        "where": "https://vanillamilkshake.neocities.org/",
+        "desc": "Repeated strips of petals, snowflakes and tiny pixel images used as dividers.",
+        "standout": false
+      }
+    ]
+  },
+  {
+    "pattern": "follow-feed-buttons",
+    "category": "social",
+    "count": 3,
+    "sites": [
+      {
+        "site": "14-4ml.net",
+        "where": "https://14-4ml.net/home.html",
+        "desc": "Footer row of small icons for RSS, mail, Bandcamp, SoundCloud, Bluesky, YouTube and Instagram.",
+        "standout": false
+      },
+      {
+        "site": "pirahxcx.neocities.org",
+        "where": "https://pirahxcx.neocities.org/",
+        "desc": "Atom feed button.",
+        "standout": false
+      },
+      {
+        "site": "xiokka.neocities.org",
+        "where": "https://xiokka.neocities.org/",
+        "desc": "RSS feed links for personal and updates feeds.",
+        "standout": false
+      }
+    ]
+  },
+  {
+    "pattern": "footer-link-bar",
+    "category": "navigation",
+    "count": 3,
+    "sites": [
+      {
+        "site": "mermaidgrey.neocities.org",
+        "where": "https://mermaidgrey.neocities.org/",
+        "desc": "Footer with a two-name credit line.",
+        "standout": false
+      },
+      {
+        "site": "sweetheartmemory.neocities.org",
+        "where": "https://sweetheartmemory.neocities.org/home",
+        "desc": "Footer strip of links marked with dagger symbols (guestbook, profile, email) above a pixel-art divider.",
+        "standout": false
+      },
+      {
+        "site": "xiokka.neocities.org",
+        "where": "https://xiokka.neocities.org/",
+        "desc": "Footer navigation list with small icons.",
+        "standout": false
+      }
+    ]
+  },
+  {
+    "pattern": "index-card-grid",
+    "category": "layouts",
+    "count": 3,
+    "sites": [
+      {
+        "site": "altalenae.neocities.org",
+        "where": "https://altalenae.neocities.org/",
+        "desc": "Home is a grid of image-and-label tiles, one per section: music, poetry, bookshelf, tarot, shrines, notes, art, lists and more.",
+        "standout": true
+      },
+      {
+        "site": "erikhoudini.com",
+        "where": "https://erikhoudini.com/",
+        "desc": "Image cards, each a linked banner with bold title and blurb: blog, magazine, crypt, collective.",
+        "standout": false
+      },
+      {
+        "site": "incessantpain.neocities.org",
+        "where": "https://incessantpain.neocities.org/",
+        "desc": "About a dozen topic blocks, each a framed square thumbnail with label and a lowercase tagline.",
+        "standout": false
+      }
+    ]
+  },
+  {
+    "pattern": "mailing-list-signup",
+    "category": "social",
+    "count": 3,
+    "sites": [
+      {
+        "site": "alicesdumbstuff.neocities.org",
+        "where": "https://alicesdumbstuff.neocities.org/main/main.html",
+        "desc": "An 'add my site' button for link exchange.",
+        "standout": false
+      },
+      {
+        "site": "erikhoudini.com",
+        "where": "https://erikhoudini.com/",
+        "desc": "Mailing-list form.",
+        "standout": false
+      },
+      {
+        "site": "nomnomnami.com",
+        "where": "https://nomnomnami.com/",
+        "desc": "Newsletter teaser box near the top with a letters archive.",
+        "standout": false
+      }
+    ]
+  },
+  {
+    "pattern": "poll-vote-widget",
+    "category": "social",
+    "count": 3,
+    "sites": [
+      {
+        "site": "kiwimeowo.neocities.org",
+        "where": "https://kiwimeowo.neocities.org/",
+        "desc": "Which-OC-is-your-favourite poll.",
+        "standout": false
+      },
+      {
+        "site": "nyaa.neocities.org",
+        "where": "https://nyaa.neocities.org/",
+        "desc": "Monthly poll embedded from a free poll service.",
+        "standout": false
+      },
+      {
+        "site": "vanillamilkshake.neocities.org",
+        "where": "https://vanillamilkshake.neocities.org/",
+        "desc": "Embedded poll with a list of options.",
+        "standout": false
+      }
+    ]
+  },
+  {
+    "pattern": "profile-card-oldsocial",
+    "category": "social",
+    "count": 3,
+    "sites": [
+      {
+        "site": "combatbaby.neocities.org",
+        "where": "https://combatbaby.neocities.org/",
+        "desc": "Profile block with name, quote, details key/value table (status, hometown, sign) and a view more pics button.",
+        "standout": true
+      },
+      {
+        "site": "avenue.neocities.org",
+        "where": "https://avenue.neocities.org/",
+        "desc": "Webmistress profile block under the intro.",
+        "standout": false
+      },
+      {
+        "site": "pirahxcx.neocities.org",
+        "where": "https://pirahxcx.neocities.org/",
+        "desc": "About block with four captioned avatar images, the first clickable.",
+        "standout": false
+      }
+    ]
+  },
+  {
+    "pattern": "site-settings-panel",
+    "category": "widgets",
+    "count": 3,
+    "sites": [
+      {
+        "site": "frammyjammy.com",
+        "where": "https://frammyjammy.com/settings",
+        "desc": "Dedicated page of three toggle buttons: pause all flashing animation, switch CRT scanline/shadow effects, and hide sidebar screens and rainbow text, each with a short explanation.",
+        "standout": true
+      },
+      {
+        "site": "melonking.net",
+        "where": "https://melonking.net/melon.html",
+        "desc": "Traffic-light icon toggles colour, a radio icon toggles sound, a monitor icon switches to a Classic version.",
+        "standout": true
+      },
+      {
+        "site": "ransei.neocities.org",
+        "where": "https://ransei.neocities.org/",
+        "desc": "A note explains how to disable animations and GIFs before entering.",
+        "standout": true
+      }
+    ]
+  },
+  {
+    "pattern": "todo-list",
+    "category": "widgets",
+    "count": 3,
+    "sites": [
+      {
+        "site": "caramelfevers.neocities.org",
+        "where": "https://caramelfevers.neocities.org/home",
+        "desc": "A public bulleted to-do list of planned site features.",
+        "standout": false
+      },
+      {
+        "site": "kelprot.neocities.org",
+        "where": "https://kelprot.neocities.org/home.html",
+        "desc": "Short four-item todo list on the page.",
+        "standout": false
+      },
+      {
+        "site": "nyaa.neocities.org",
+        "where": "https://nyaa.neocities.org/",
+        "desc": "Static to-do list with struck-through finished items.",
+        "standout": false
+      }
+    ]
+  },
+  {
+    "pattern": "visitor-stats-box",
+    "category": "social",
+    "count": 3,
+    "sites": [
+      {
+        "site": "freckleskies.neocities.org",
+        "where": "https://freckleskies.neocities.org/home",
+        "desc": "A 'hosted around ??? visitors' line plus a last-update field that fall back to placeholders when scripts fail.",
+        "standout": false
+      },
+      {
+        "site": "hellokittyminigun.neocities.org",
+        "where": "https://hellokittyminigun.neocities.org/",
+        "desc": "A 'Site Views' label for a counter, with no value visible in the capture.",
+        "standout": false
+      },
+      {
+        "site": "sakuradreams.neocities.org",
+        "where": "https://sakuradreams.neocities.org/",
+        "desc": "Live visitors-online image counter.",
+        "standout": false
+      }
+    ]
+  },
+  {
+    "pattern": "webring-badge-widget",
+    "category": "social",
+    "count": 3,
+    "sites": [
+      {
+        "site": "altalenae.neocities.org",
+        "where": "https://altalenae.neocities.org/",
+        "desc": "One badge image linking to a clique ring.",
+        "standout": false
+      },
+      {
+        "site": "humanfinny.neocities.org",
+        "where": "https://humanfinny.neocities.org/",
+        "desc": "A self-insert webring widget embedded on the page.",
+        "standout": false
+      },
+      {
+        "site": "sakuradreams.neocities.org",
+        "where": "https://sakuradreams.neocities.org/",
+        "desc": "Webring reference and linked pixel clubs.",
+        "standout": false
+      }
+    ]
+  },
+  {
+    "pattern": "breadcrumb-trail",
+    "category": "navigation",
+    "count": 2,
+    "sites": [
+      {
+        "site": "14-4ml.net",
+        "where": "https://14-4ml.net/music",
+        "desc": "Top bar with a '← home' link and an arrow-led sub-nav line (overview, editorial, mixes).",
+        "standout": false
+      },
+      {
+        "site": "fig-leaf.neocities.org",
+        "where": "https://fig-leaf.neocities.org/",
+        "desc": "Single slash-prefixed homepage link as a breadcrumb.",
+        "standout": false
+      }
+    ]
+  },
+  {
+    "pattern": "credits-list",
+    "category": "content",
+    "count": 2,
+    "sites": [
+      {
+        "site": "altalenae.neocities.org",
+        "where": "https://altalenae.neocities.org/",
+        "desc": "Italic Source lines paired with drawings, crediting each artwork.",
+        "standout": false
+      },
+      {
+        "site": "fig-leaf.neocities.org",
+        "where": "https://fig-leaf.neocities.org/",
+        "desc": "Footer line crediting the layout's designer with a link.",
+        "standout": false
+      }
+    ]
+  },
+  {
+    "pattern": "cursor-custom-set",
+    "category": "interactions",
+    "count": 2,
+    "sites": [
+      {
+        "site": "displayman.neocities.org",
+        "where": "https://displayman.neocities.org/",
+        "desc": "Lightning-style cursor taken from a cursor site.",
+        "standout": false
+      },
+      {
+        "site": "liedown1.neocities.org",
+        "where": "https://liedown1.neocities.org/",
+        "desc": "A small cursor image link repeated at top and bottom of pages.",
+        "standout": false
+      }
+    ]
+  },
+  {
+    "pattern": "divider-stars-sparkle",
+    "category": "decorations",
+    "count": 2,
+    "sites": [
+      {
+        "site": "fuchi.neocities.org",
+        "where": "https://fuchi.neocities.org/",
+        "desc": "Animated sparkle GIF with a text emoticon line as divider.",
+        "standout": false
+      },
+      {
+        "site": "mimikitty49.neocities.org",
+        "where": "https://mimikitty49.neocities.org/",
+        "desc": "Horizontal star GIF divider.",
+        "standout": false
+      }
+    ]
+  },
+  {
+    "pattern": "faq-block",
+    "category": "content",
+    "count": 2,
+    "sites": [
+      {
+        "site": "nomnomnami.com",
+        "where": "https://nomnomnami.com/",
+        "desc": "FAQ section above a contact form.",
+        "standout": false
+      },
+      {
+        "site": "vanillamilkshake.neocities.org",
+        "where": "https://vanillamilkshake.neocities.org/",
+        "desc": "Frequently-asked-questions section near the bottom.",
+        "standout": false
+      }
+    ]
+  },
+  {
+    "pattern": "last-updated-stamp",
+    "category": "social",
+    "count": 2,
+    "sites": [
+      {
+        "site": "frammyjammy.com",
+        "where": "https://frammyjammy.com/",
+        "desc": "Timestamp in the status panel.",
+        "standout": false
+      },
+      {
+        "site": "incessantpain.neocities.org",
+        "where": "https://incessantpain.neocities.org/",
+        "desc": "Dated footer line with a tiny icon and animated divider GIF.",
+        "standout": false
+      }
+    ]
+  },
+  {
+    "pattern": "neighbours-affiliates-list",
+    "category": "social",
+    "count": 2,
+    "sites": [
+      {
+        "site": "badgraph1csghost.neocities.org",
+        "where": "https://badgraph1csghost.neocities.org/",
+        "desc": "'Neocities Neighbours' as rows of site names separated by vertical bars in three rows.",
+        "standout": false
+      },
+      {
+        "site": "caramelfevers.neocities.org",
+        "where": "https://caramelfevers.neocities.org/home",
+        "desc": "A centred owl box that showcases a neighbour site, with a small close 'x' beneath.",
+        "standout": false
+      }
+    ]
+  },
+  {
+    "pattern": "new-updated-badge-inline",
+    "category": "text-effects",
+    "count": 2,
+    "sites": [
+      {
+        "site": "keysklubhouse.com",
+        "where": "https://keysklubhouse.com/index2.html",
+        "desc": "Animated NEW GIFs beside many entries.",
+        "standout": false
+      },
+      {
+        "site": "webforests.neocities.org",
+        "where": "https://webforests.neocities.org/home",
+        "desc": "Small NEW badge gif beside the shrines entry.",
+        "standout": false
+      }
+    ]
+  },
+  {
+    "pattern": "new:redirect-stub-page",
+    "category": "layouts",
+    "count": 2,
+    "sites": [
+      {
+        "site": "ribose.neocities.org",
+        "where": "https://ribose.neocities.org/",
+        "desc": "A bare 'redirecting to' heading with one link to the new home domain, left behind after a move.",
+        "standout": false
+      },
+      {
+        "site": "thenitpickycat.neocities.org",
+        "where": "https://thenitpickycat.neocities.org/guestbook",
+        "desc": "Guestbook page is only a redirect stub titled as redirecting to the guestbook.",
+        "standout": false
+      }
+    ]
+  },
+  {
+    "pattern": "player-playlist",
+    "category": "audio",
+    "count": 2,
+    "sites": [
+      {
+        "site": "pirahxcx.neocities.org",
+        "where": "https://pirahxcx.neocities.org/",
+        "desc": "Several self-built players and a mini widget plus a cooking playlist.",
+        "standout": true
+      },
+      {
+        "site": "nomnomnami.com",
+        "where": "https://nomnomnami.com/",
+        "desc": "Soundtrack player with dated entries.",
+        "standout": false
+      }
+    ]
+  },
+  {
+    "pattern": "room-map-navigation",
+    "category": "layouts",
+    "count": 2,
+    "sites": [
+      {
+        "site": "bridget.party",
+        "where": "https://bridget.party/roomfall",
+        "desc": "Full-room illustration where drawer, piano, PC, boat, tablet, vent, door, clock, iPod and sticky note are links to site sections; hovering swaps in an animated highlight GIF over a clean base plate.",
+        "standout": true
+      },
+      {
+        "site": "arkmsworld.neocities.org",
+        "where": "https://arkmsworld.neocities.org/front_porch.html",
+        "desc": "Inline links in the descriptive paragraph act as exits.",
+        "standout": false
+      }
+    ]
+  },
+  {
+    "pattern": "sitemap-page",
+    "category": "layouts",
+    "count": 2,
+    "sites": [
+      {
+        "site": "liedown1.neocities.org",
+        "where": "https://liedown1.neocities.org/sitemap",
+        "desc": "Bulleted list of about 22 pages with tiny animated 'new' GIFs beside some, plus a second heading listing pages of a sister site.",
+        "standout": true
+      },
+      {
+        "site": "incessantpain.neocities.org",
+        "where": "https://incessantpain.neocities.org/",
+        "desc": "Sitemap link in the footer.",
+        "standout": false
+      }
+    ]
+  },
+  {
+    "pattern": "stamps-99x56-set",
+    "category": "decorations",
+    "count": 2,
+    "sites": [
+      {
+        "site": "fairygore.neocities.org",
+        "where": "https://fairygore.neocities.org/",
+        "desc": "Stamp and sticker image grid.",
+        "standout": false
+      },
+      {
+        "site": "mimikitty49.neocities.org",
+        "where": "https://mimikitty49.neocities.org/",
+        "desc": "Row of about ten small mixed-format stamps, unlinked.",
+        "standout": false
+      }
+    ]
+  },
+  {
+    "pattern": "sticker-pack",
+    "category": "decorations",
+    "count": 2,
+    "sites": [
+      {
+        "site": "frammyjammy.com",
+        "where": "https://frammyjammy.com/",
+        "desc": "Rows of sticker images used as section decoration.",
+        "standout": false
+      },
+      {
+        "site": "fuchi.neocities.org",
+        "where": "https://fuchi.neocities.org/",
+        "desc": "Sticker graphic linking out to a sticker-book site.",
+        "standout": false
+      }
+    ]
+  },
+  {
+    "pattern": "table-era-grid",
+    "category": "layouts",
+    "count": 2,
+    "sites": [
+      {
+        "site": "bmh.neocities.org",
+        "where": "https://bmh.neocities.org/",
+        "desc": "Centred table page with seasonal header image linking home and a left column of image buttons with spacer GIFs.",
+        "standout": false
+      },
+      {
+        "site": "combatbaby.neocities.org",
+        "where": "https://combatbaby.neocities.org/",
+        "desc": "Centred table layout with partner sites in a small table.",
+        "standout": false
+      }
+    ]
+  },
+  {
+    "pattern": "washi-tape-strips",
+    "category": "decorations",
+    "count": 2,
+    "sites": [
+      {
+        "site": "fairygore.neocities.org",
+        "where": "https://fairygore.neocities.org/",
+        "desc": "'Pockets' section collages washi tape, a drawing, stamps and stickers.",
+        "standout": false
+      },
+      {
+        "site": "frammyjammy.com",
+        "where": "https://frammyjammy.com/settings",
+        "desc": "Tape-strip image divides sections.",
+        "standout": false
+      }
+    ]
+  },
+  {
+    "pattern": "webmaster-says-box",
+    "category": "content",
+    "count": 2,
+    "sites": [
+      {
+        "site": "kiwimeowo.neocities.org",
+        "where": "https://kiwimeowo.neocities.org/",
+        "desc": "OC dialogue box with avatar speech lines and a Refresh button.",
+        "standout": true
+      },
+      {
+        "site": "webforests.neocities.org",
+        "where": "https://webforests.neocities.org/home",
+        "desc": "Mascot image beside a mossy computer screen near the welcome.",
+        "standout": false
+      }
+    ]
+  },
+  {
+    "pattern": "about-me-card",
+    "category": "content",
+    "count": 1,
+    "sites": [
+      {
+        "site": "toribytez.neocities.org",
+        "where": "https://toribytez.neocities.org/",
+        "desc": "Short welcome mentioning it's a first, experimental site, with a recommended 1920x1080 desktop view.",
+        "standout": false
+      }
+    ]
+  },
+  {
+    "pattern": "accordion-details",
+    "category": "widgets",
+    "count": 1,
+    "sites": [
+      {
+        "site": "aliceinavocadoland.neocities.org",
+        "where": "https://aliceinavocadoland.neocities.org/",
+        "desc": "Each text section ends with a 'click once to hide text' line that collapses it.",
+        "standout": false
+      }
+    ]
+  },
+  {
+    "pattern": "achievement-badges",
+    "category": "widgets",
+    "count": 1,
+    "sites": [
+      {
+        "site": "ne0nbandit.art",
+        "where": "https://ne0nbandit.art/",
+        "desc": "Hidden achievements advertised in the warning list.",
+        "standout": false
+      }
+    ]
+  },
+  {
+    "pattern": "album-shelf-flip",
+    "category": "audio",
+    "count": 1,
+    "sites": [
+      {
+        "site": "14-4ml.net",
+        "where": "https://14-4ml.net/music",
+        "desc": "Single-column release archive grouped under year headings; each release has a cover, title, date line, blurb and a native audio player plus listen/download link lists.",
+        "standout": false
+      }
+    ]
+  },
+  {
+    "pattern": "alphabet-index-bar",
+    "category": "navigation",
+    "count": 1,
+    "sites": [
+      {
+        "site": "bogleech.com",
+        "where": "https://bogleech.com/mortasheen.htm",
+        "desc": "Row of 13 anchor links jumping to category sections.",
+        "standout": false
+      }
+    ]
+  },
+  {
+    "pattern": "art-gallery-wall",
+    "category": "media",
+    "count": 1,
+    "sites": [
+      {
+        "site": "daliwali.neocities.org",
+        "where": "https://daliwali.neocities.org/",
+        "desc": "Art section of about twenty-one thumbnails each with a title.",
+        "standout": false
+      }
+    ]
+  },
+  {
+    "pattern": "ascii-art-banner",
+    "category": "text-effects",
+    "count": 1,
+    "sites": [
+      {
+        "site": "freckleskies.neocities.org",
+        "where": "https://freckleskies.neocities.org/home",
+        "desc": "Code-block ASCII banner serving as the page title.",
+        "standout": false
+      }
+    ]
+  },
+  {
+    "pattern": "badge-new-hot",
+    "category": "decorations",
+    "count": 1,
+    "sites": [
+      {
+        "site": "foggybear42.site",
+        "where": "https://foggybear42.site/home",
+        "desc": "Small NEW GIF flags updated content.",
+        "standout": false
+      }
+    ]
+  },
+  {
+    "pattern": "bestiary-entry",
+    "category": "content",
+    "count": 1,
+    "sites": [
+      {
+        "site": "bogleech.com",
+        "where": "https://bogleech.com/mortasheen.htm",
+        "desc": "Grids of creature thumbnails each linking to a detail page with name and tagline.",
+        "standout": true
+      }
+    ]
+  },
+  {
+    "pattern": "bookshelf-reading-list",
+    "category": "widgets",
+    "count": 1,
+    "sites": [
+      {
+        "site": "daliwali.neocities.org",
+        "where": "https://daliwali.neocities.org/",
+        "desc": "Bookshelf page linked from the intro nav, next to inventory and links.",
+        "standout": false
+      }
+    ]
+  },
+  {
+    "pattern": "border-gradient-frame",
+    "category": "decorations",
+    "count": 1,
+    "sites": [
+      {
+        "site": "incessantpain.neocities.org",
+        "where": "https://incessantpain.neocities.org/",
+        "desc": "Thumbnails sit in frames made from a shared overlay image, with two alternate overlays for different rows.",
+        "standout": true
+      }
+    ]
+  },
+  {
+    "pattern": "calendar-month",
+    "category": "widgets",
+    "count": 1,
+    "sites": [
+      {
+        "site": "avenue.neocities.org",
+        "where": "https://avenue.neocities.org/",
+        "desc": "Static month calendar table with a day marked missing.",
+        "standout": false
+      }
+    ]
+  },
+  {
+    "pattern": "clock-analog",
+    "category": "widgets",
+    "count": 1,
+    "sites": [
+      {
+        "site": "displayman.neocities.org",
+        "where": "https://displayman.neocities.org/",
+        "desc": "Live clocks, countdown to the year 2000 and time-left-today widgets.",
+        "standout": false
+      }
+    ]
+  },
+  {
+    "pattern": "clock-digital-lcd",
+    "category": "widgets",
+    "count": 1,
+    "sites": [
+      {
+        "site": "tabf5.com",
+        "where": "https://tabf5.com/",
+        "desc": "Date stamp and live clock with timezone in the header, filled in by script.",
+        "standout": false
+      }
+    ]
+  },
+  {
+    "pattern": "collection-shelf",
+    "category": "content",
+    "count": 1,
+    "sites": [
+      {
+        "site": "soapbubbleseal.net",
+        "where": "https://soapbubbleseal.net/",
+        "desc": "Topic pages for wardrobe, coordinates, spotlights, stationery, a database and a minidisc gallery.",
+        "standout": false
+      }
+    ]
+  },
+  {
+    "pattern": "comments-thread",
+    "category": "social",
+    "count": 1,
+    "sites": [
+      {
+        "site": "humanfinny.neocities.org",
+        "where": "https://humanfinny.neocities.org/",
+        "desc": "Per-entry comments on the Cool Stuff pages through an outside comment service.",
+        "standout": false
+      }
+    ]
+  },
+  {
+    "pattern": "dialog-error-popup",
+    "category": "windows",
+    "count": 1,
+    "sites": [
+      {
+        "site": "underwhite.neocities.org",
+        "where": "https://underwhite.neocities.org/home",
+        "desc": "A 'Secret Unlocked' popup with a close X holding a hidden link.",
+        "standout": true
+      }
+    ]
+  },
+  {
+    "pattern": "diary-entry",
+    "category": "content",
+    "count": 1,
+    "sites": [
+      {
+        "site": "humanfinny.neocities.org",
+        "where": "https://humanfinny.neocities.org/",
+        "desc": "Blog posts headed by weekday and date followed by free text.",
+        "standout": false
+      }
+    ]
+  },
+  {
+    "pattern": "divider-animated",
+    "category": "decorations",
+    "count": 1,
+    "sites": [
+      {
+        "site": "keysklubhouse.com",
+        "where": "https://keysklubhouse.com/index2.html",
+        "desc": "Rainbow-heart GIF dividers between nav blocks.",
+        "standout": false
+      }
+    ]
+  },
+  {
+    "pattern": "draggable-stickers",
+    "category": "interactions",
+    "count": 1,
+    "sites": [
+      {
+        "site": "kiwimeowo.neocities.org",
+        "where": "https://kiwimeowo.neocities.org/",
+        "desc": "Seven character images at the top that visitors can drag, with a hint line.",
+        "standout": true
+      }
+    ]
+  },
+  {
+    "pattern": "falling-snow",
+    "category": "decorations",
+    "count": 1,
+    "sites": [
+      {
+        "site": "kiwimeowo.neocities.org",
+        "where": "https://kiwimeowo.neocities.org/",
+        "desc": "CSS snowflake effect.",
+        "standout": false
+      }
+    ]
+  },
+  {
+    "pattern": "favourites-media-shelf",
+    "category": "content",
+    "count": 1,
+    "sites": [
+      {
+        "site": "xiokka.neocities.org",
+        "where": "https://xiokka.neocities.org/",
+        "desc": "Favourites lists of movies, series, music artists, games grouped by platform, and manga, each with a small image.",
+        "standout": false
+      }
+    ]
+  },
+  {
+    "pattern": "game-menu-home",
+    "category": "layouts",
+    "count": 1,
+    "sites": [
+      {
+        "site": "daliwali.neocities.org",
+        "where": "https://daliwali.neocities.org/",
+        "desc": "Games section with two entries each showing a preview image, logo and a small notes link.",
+        "standout": false
+      }
+    ]
+  },
+  {
+    "pattern": "hover-sound-blip",
+    "category": "interactions",
+    "count": 1,
+    "sites": [
+      {
+        "site": "bridget.party",
+        "where": "https://bridget.party/roomfall",
+        "desc": "Each object has its own sound (door creak, piano, PC startup, drawer, calendar flip, vent) tied to hover or click, over an ambient room tone.",
+        "standout": true
+      }
+    ]
+  },
+  {
+    "pattern": "image-hotspots",
+    "category": "media",
+    "count": 1,
+    "sites": [
+      {
+        "site": "blamensir.neocities.org",
+        "where": "https://blamensir.neocities.org/",
+        "desc": "Hover tip says hovering objects or text reveals more information.",
+        "standout": false
+      }
+    ]
+  },
+  {
+    "pattern": "image-hover-swap",
+    "category": "interactions",
+    "count": 1,
+    "sites": [
+      {
+        "site": "bridget.party",
+        "where": "https://bridget.party/roomfall",
+        "desc": "Hover GIFs laid over the base picture, with a blocker layer to stop stray pointer events.",
+        "standout": false
+      }
+    ]
+  },
+  {
+    "pattern": "index-cards",
+    "category": "content",
+    "count": 1,
+    "sites": [
+      {
+        "site": "bogleech.com",
+        "where": "https://bogleech.com/",
+        "desc": "Thumbnail, bold title and one-line blurb cards for each article.",
+        "standout": false
+      }
+    ]
+  },
+  {
+    "pattern": "instant-messenger-window",
+    "category": "windows",
+    "count": 1,
+    "sites": [
+      {
+        "site": "combatbaby.neocities.org",
+        "where": "https://combatbaby.neocities.org/",
+        "desc": "Decorative AIM-style chat widget image at the footer.",
+        "standout": false
+      }
+    ]
+  },
+  {
+    "pattern": "inventory-grid",
+    "category": "widgets",
+    "count": 1,
+    "sites": [
+      {
+        "site": "altalenae.neocities.org",
+        "where": "https://altalenae.neocities.org/inventory.html",
+        "desc": "Inventory section with sub-pages for trinkets, dvds and bag, entered from a row of six inline links under a rule.",
+        "standout": true
+      }
+    ]
+  },
+  {
+    "pattern": "konami-code-secret",
+    "category": "interactions",
+    "count": 1,
+    "sites": [
+      {
+        "site": "underwhite.neocities.org",
+        "where": "https://underwhite.neocities.org/home",
+        "desc": "Link to a Konami-code embed.",
+        "standout": false
+      }
+    ]
+  },
+  {
+    "pattern": "link-hover-effects",
+    "category": "text-effects",
+    "count": 1,
+    "sites": [
+      {
+        "site": "arkmsworld.neocities.org",
+        "where": "https://arkmsworld.neocities.org/",
+        "desc": "A single inline word link in italic body copy is the only way forward.",
+        "standout": false
+      }
+    ]
+  },
+  {
+    "pattern": "marquee-vertical-news",
+    "category": "text-effects",
+    "count": 1,
+    "sites": [
+      {
+        "site": "displayman.neocities.org",
+        "where": "https://displayman.neocities.org/",
+        "desc": "Fresh-news headline list in a scrolling-style block.",
+        "standout": false
+      }
+    ]
+  },
+  {
+    "pattern": "matrix-rain-canvas",
+    "category": "backgrounds",
+    "count": 1,
+    "sites": [
+      {
+        "site": "neonaut.neocities.org",
+        "where": "https://neonaut.neocities.org/",
+        "desc": "Matrix-style background credited in footer.",
+        "standout": false
+      }
+    ]
+  },
+  {
+    "pattern": "menu-board",
+    "category": "content",
+    "count": 1,
+    "sites": [
+      {
+        "site": "nyaa.neocities.org",
+        "where": "https://nyaa.neocities.org/cafe",
+        "desc": "Cafe page of repeated entry blocks: icon header, bulleted item list with icon bullets, full-width illustration, small clover note.",
+        "standout": true
+      }
+    ]
+  },
+  {
+    "pattern": "midi-control-strip",
+    "category": "audio",
+    "count": 1,
+    "sites": [
+      {
+        "site": "fig-leaf.neocities.org",
+        "where": "https://fig-leaf.neocities.org/",
+        "desc": "Play/pause image button beside an embedded mp3.",
+        "standout": false
+      }
+    ]
+  },
+  {
+    "pattern": "museum-exhibit-page",
+    "category": "layouts",
+    "count": 1,
+    "sites": [
+      {
+        "site": "tabf5.com",
+        "where": "https://tabf5.com/museum",
+        "desc": "Centred column of device entries, each with a heading, large image, maker line with flag emoji, italic date and status line, description, and a Still-have-it status.",
+        "standout": true
+      }
+    ]
+  },
+  {
+    "pattern": "navigation-desktop-mobile-split",
+    "category": "navigation",
+    "count": 1,
+    "sites": [
+      {
+        "site": "liedown1.neocities.org",
+        "where": "https://liedown1.neocities.org/",
+        "desc": "Top two links: a desktop sitemap and a separate mobile directory page.",
+        "standout": false
+      }
+    ]
+  },
+  {
+    "pattern": "new:approaching-loading-teaser",
+    "category": "layouts",
+    "count": 1,
+    "sites": [
+      {
+        "site": "i-land.online",
+        "where": "https://i-land.online/",
+        "desc": "A bare 'approaching...' line used as a teaser or loading state before a hand-drawn web game.",
+        "standout": false
+      }
+    ]
+  },
+  {
+    "pattern": "new:archived-homepage-versions",
+    "category": "layouts",
+    "count": 1,
+    "sites": [
+      {
+        "site": "daliwali.neocities.org",
+        "where": "https://daliwali.neocities.org/",
+        "desc": "Archive links to previous homepage versions per year, kept live as index-2024, 2025 and 2026 pages.",
+        "standout": true
+      }
+    ]
+  },
+  {
+    "pattern": "new:button-builder-tools",
+    "category": "social",
+    "count": 1,
+    "sites": [
+      {
+        "site": "erikhoudini.com",
+        "where": "https://erikhoudini.com/",
+        "desc": "Linked tools for building 88x31 button boxes, a button iframe and a blogbox.",
+        "standout": true
+      }
+    ]
+  },
+  {
+    "pattern": "new:click-the-square-grid",
+    "category": "interactions",
+    "count": 1,
+    "sites": [
+      {
+        "site": "lydels.neocities.org",
+        "where": "https://lydels.neocities.org/",
+        "desc": "A clickable grid of squares with a click-on-a-square prompt.",
+        "standout": false
+      }
+    ]
+  },
+  {
+    "pattern": "new:gif-only-decoration-density",
+    "category": "decorations",
+    "count": 1,
+    "sites": [
+      {
+        "site": "sweetheartmemory.neocities.org",
+        "where": "https://sweetheartmemory.neocities.org/home",
+        "desc": "All motion comes from repeated animated GIFs: pixel castles, rose stamp, music icon, sign-off flanked by GIFs.",
+        "standout": false
+      }
+    ]
+  },
+  {
+    "pattern": "new:gif-play-stop-control",
+    "category": "interactions",
+    "count": 1,
+    "sites": [
+      {
+        "site": "kiwimeowo.neocities.org",
+        "where": "https://kiwimeowo.neocities.org/",
+        "desc": "Play/Stop control that freezes animated gifs.",
+        "standout": false
+      }
+    ]
+  },
+  {
+    "pattern": "new:icon-tile-news-strip",
+    "category": "decorations",
+    "count": 1,
+    "sites": [
+      {
+        "site": "ranfren.neocities.org",
+        "where": "https://ranfren.neocities.org/main.html",
+        "desc": "A one-row table filled with many repeated tiny character icons with a bold label in the middle, acting as a ticker-like decorative band.",
+        "standout": false
+      }
+    ]
+  },
+  {
+    "pattern": "new:image-of-the-week",
+    "category": "media",
+    "count": 1,
+    "sites": [
+      {
+        "site": "alicesdumbstuff.neocities.org",
+        "where": "https://alicesdumbstuff.neocities.org/main/main.html",
+        "desc": "A weekly featured image section on the main page.",
+        "standout": false
+      }
+    ]
+  },
+  {
+    "pattern": "new:live-data-dashboard",
+    "category": "widgets",
+    "count": 1,
+    "sites": [
+      {
+        "site": "displayman.neocities.org",
+        "where": "https://displayman.neocities.org/",
+        "desc": "Stack of live-data images: ISS position, solar data, weather map, moon phase, reservoir levels.",
+        "standout": true
+      }
+    ]
+  },
+  {
+    "pattern": "new:noscript-navbar-note",
+    "category": "navigation",
+    "count": 1,
+    "sites": [
+      {
+        "site": "freckleskies.neocities.org",
+        "where": "https://freckleskies.neocities.org/home",
+        "desc": "Rule-separated note saying navigation bars may be missing without JavaScript, since nav is injected by script.",
+        "standout": false
+      }
+    ]
+  },
+  {
+    "pattern": "new:numeric-keypad-nav",
+    "category": "navigation",
+    "count": 1,
+    "sites": [
+      {
+        "site": "tabf5.com",
+        "where": "https://tabf5.com/",
+        "desc": "Navigation is a numbered list 0-9 plus star and hash, each number paired with a label, like phone keypad shortcuts.",
+        "standout": true
+      }
+    ]
+  },
+  {
+    "pattern": "new:object-fall-transition",
+    "category": "interactions",
+    "count": 1,
+    "sites": [
+      {
+        "site": "bridget.party",
+        "where": "https://bridget.party/roomfall",
+        "desc": "Room objects (TV, GameCube, boat, piano, tablet, PC, chair, iPod) have fall animations and an 'oops' state, as if the site tips over on entering.",
+        "standout": true
+      }
+    ]
+  },
+  {
+    "pattern": "new:past-layouts-archive",
+    "category": "navigation",
+    "count": 1,
+    "sites": [
+      {
+        "site": "avenue.neocities.org",
+        "where": "https://avenue.neocities.org/",
+        "desc": "Nav entry and version pages preserving earlier site designs.",
+        "standout": true
+      }
+    ]
+  },
+  {
+    "pattern": "new:pic-of-the-month",
+    "category": "media",
+    "count": 1,
+    "sites": [
+      {
+        "site": "caramelfevers.neocities.org",
+        "where": "https://caramelfevers.neocities.org/home",
+        "desc": "Bold label above a full-width monthly photo, with a captioned thumbnail card linking to the photo album.",
+        "standout": false
+      }
+    ]
+  },
+  {
+    "pattern": "new:pinned-post",
+    "category": "content",
+    "count": 1,
+    "sites": [
+      {
+        "site": "badgraph1csghost.neocities.org",
+        "where": "https://badgraph1csghost.neocities.org/",
+        "desc": "A pinned post at the top of the link list.",
+        "standout": false
+      }
+    ]
+  },
+  {
+    "pattern": "new:rotating-header-lines",
+    "category": "text-effects",
+    "count": 1,
+    "sites": [
+      {
+        "site": "midifreak.online",
+        "where": "https://midifreak.online/",
+        "desc": "Header shows rotating text lines, likely script-driven.",
+        "standout": false
+      }
+    ]
+  },
+  {
+    "pattern": "new:self-hosted-webtools-links",
+    "category": "widgets",
+    "count": 1,
+    "sites": [
+      {
+        "site": "xiokka.neocities.org",
+        "where": "https://xiokka.neocities.org/",
+        "desc": "Row of quick links to home-made tools: a notepad, web phone, a web-ring builder widget and small projects.",
+        "standout": true
+      }
+    ]
+  },
+  {
+    "pattern": "new:struck-through-future-links",
+    "category": "navigation",
+    "count": 1,
+    "sites": [
+      {
+        "site": "webforests.neocities.org",
+        "where": "https://webforests.neocities.org/home",
+        "desc": "Unavailable planned sections shown struck through as a roadmap.",
+        "standout": true
+      }
+    ]
+  },
+  {
+    "pattern": "new:thumbnail-detail-picker",
+    "category": "content",
+    "count": 1,
+    "sites": [
+      {
+        "site": "nomnomnami.com",
+        "where": "https://nomnomnami.com/",
+        "desc": "Clickable game thumbnails that open a detail block (rating, date, engine); clicking again returns to the picker. Callout labels mark popular and favourite entries.",
+        "standout": true
+      }
+    ]
+  },
+  {
+    "pattern": "new:video-highlights-box",
+    "category": "media",
+    "count": 1,
+    "sites": [
+      {
+        "site": "thenitpickycat.neocities.org",
+        "where": "https://thenitpickycat.neocities.org/",
+        "desc": "Highlighted videos each with title, date, platform icon links and a native video element.",
+        "standout": false
+      }
+    ]
+  },
+  {
+    "pattern": "new:web-history-badges",
+    "category": "social",
+    "count": 1,
+    "sites": [
+      {
+        "site": "bmh.neocities.org",
+        "where": "https://bmh.neocities.org/",
+        "desc": "Badges linking to archived pages from older hosts, a web-history gallery.",
+        "standout": true
+      }
+    ]
+  },
+  {
+    "pattern": "new:webring-win7-dialog",
+    "category": "windows",
+    "count": 1,
+    "sites": [
+      {
+        "site": "foggybear42.site",
+        "where": "https://foggybear42.site/",
+        "desc": "Webring navigation shown as a Windows 7 style dialog with icon and Previous, Random, Next buttons.",
+        "standout": true
+      }
+    ]
+  },
+  {
+    "pattern": "not-found-404",
+    "category": "layouts",
+    "count": 1,
+    "sites": [
+      {
+        "site": "melonking.net",
+        "where": "https://melonking.net/melon.html",
+        "desc": "A link to a custom not-found page.",
+        "standout": false
+      }
+    ]
+  },
+  {
+    "pattern": "piano-keys-playable",
+    "category": "audio",
+    "count": 1,
+    "sites": [
+      {
+        "site": "kelprot.neocities.org",
+        "where": "https://kelprot.neocities.org/home.html",
+        "desc": "Embedded playable piano.",
+        "standout": false
+      }
+    ]
+  },
+  {
+    "pattern": "pixel-icons-set",
+    "category": "decorations",
+    "count": 1,
+    "sites": [
+      {
+        "site": "xiokka.neocities.org",
+        "where": "https://xiokka.neocities.org/",
+        "desc": "Pixel art pieces and a small widget in the buttons area.",
+        "standout": false
+      }
+    ]
+  },
+  {
+    "pattern": "player-clickwheel",
+    "category": "audio",
+    "count": 1,
+    "sites": [
+      {
+        "site": "combatbaby.neocities.org",
+        "where": "https://combatbaby.neocities.org/",
+        "desc": "iPod-styled playlist box with about twenty tracks, thumbnails and listen buttons that link to video.",
+        "standout": true
+      }
+    ]
+  },
+  {
+    "pattern": "player-skinned-compact",
+    "category": "audio",
+    "count": 1,
+    "sites": [
+      {
+        "site": "midifreak.online",
+        "where": "https://midifreak.online/",
+        "desc": "A Webamp player started inline with about thirteen tracks and a custom skin file, sitting near the bottom of the page.",
+        "standout": true
+      }
+    ]
+  },
+  {
+    "pattern": "rainbow-cycle-text",
+    "category": "text-effects",
+    "count": 1,
+    "sites": [
+      {
+        "site": "frammyjammy.com",
+        "where": "https://frammyjammy.com/settings",
+        "desc": "Rainbow animated text that the settings page can disable.",
+        "standout": false
+      }
+    ]
+  },
+  {
+    "pattern": "recent-tracks-list",
+    "category": "audio",
+    "count": 1,
+    "sites": [
+      {
+        "site": "kelprot.neocities.org",
+        "where": "https://kelprot.neocities.org/home.html",
+        "desc": "Last.fm recently-played image widget.",
+        "standout": false
+      }
+    ]
+  },
+  {
+    "pattern": "scanlines-crt-overlay",
+    "category": "backgrounds",
+    "count": 1,
+    "sites": [
+      {
+        "site": "frammyjammy.com",
+        "where": "https://frammyjammy.com/settings",
+        "desc": "Pure-CSS CRT scanlines and radial shadow overlay that can be switched off.",
+        "standout": false
+      }
+    ]
+  },
+  {
+    "pattern": "section-signposts",
+    "category": "navigation",
+    "count": 1,
+    "sites": [
+      {
+        "site": "bridget.party",
+        "where": "https://bridget.party/",
+        "desc": "Signpost image that changes on hover.",
+        "standout": false
+      }
+    ]
+  },
+  {
+    "pattern": "shrine-page",
+    "category": "layouts",
+    "count": 1,
+    "sites": [
+      {
+        "site": "seafare.neocities.org",
+        "where": "https://seafare.neocities.org/",
+        "desc": "Nine game and fandom shrines listed as a section of the nav, each its own subsite.",
+        "standout": false
+      }
+    ]
+  },
+  {
+    "pattern": "site-directory-details",
+    "category": "navigation",
+    "count": 1,
+    "sites": [
+      {
+        "site": "keysklubhouse.com",
+        "where": "https://keysklubhouse.com/index2.html",
+        "desc": "Two large nested link menus grouped into personal, art, graphics, collectibles and virtual items, plus sitemap.",
+        "standout": true
+      }
+    ]
+  },
+  {
+    "pattern": "soundboard-buttons",
+    "category": "audio",
+    "count": 1,
+    "sites": [
+      {
+        "site": "tabf5.com",
+        "where": "https://tabf5.com/museum",
+        "desc": "Clicking a device image plays a sound sample.",
+        "standout": false
+      }
+    ]
+  },
+  {
+    "pattern": "stamp-collection-wall",
+    "category": "content",
+    "count": 1,
+    "sites": [
+      {
+        "site": "liedown1.neocities.org",
+        "where": "https://liedown1.neocities.org/figures.html",
+        "desc": "Plain headings (blinkies, stamps, itty bitty, bumperstickers, barriers, small gifs, large gifs) each followed by a run of inline images sorted by size and type.",
+        "standout": true
+      }
+    ]
+  },
+  {
+    "pattern": "stats-table-retro",
+    "category": "content",
+    "count": 1,
+    "sites": [
+      {
+        "site": "combatbaby.neocities.org",
+        "where": "https://combatbaby.neocities.org/",
+        "desc": "Two-column interests table with General, Music, Movies, TV, Games rows.",
+        "standout": false
+      }
+    ]
+  },
+  {
+    "pattern": "sticker-sheet",
+    "category": "media",
+    "count": 1,
+    "sites": [
+      {
+        "site": "humanfinny.neocities.org",
+        "where": "https://humanfinny.neocities.org/",
+        "desc": "Sticker collection shown through a sticker-sheet club.",
+        "standout": false
+      }
+    ]
+  },
+  {
+    "pattern": "tabs-panel",
+    "category": "widgets",
+    "count": 1,
+    "sites": [
+      {
+        "site": "frammyjammy.com",
+        "where": "https://frammyjammy.com/",
+        "desc": "Info box with four tabs (news, videos, profile, contact) that show a loading placeholder before content.",
+        "standout": false
+      }
+    ]
+  },
+  {
+    "pattern": "text-adventure",
+    "category": "toys",
+    "count": 1,
+    "sites": [
+      {
+        "site": "arkmsworld.neocities.org",
+        "where": "https://arkmsworld.neocities.org/front_porch.html",
+        "desc": "Page-to-page navigation by direction (path west, trail east, grass south, enter), each leading to a new scene.",
+        "standout": true
+      }
+    ]
+  },
+  {
+    "pattern": "theme-switcher",
+    "category": "widgets",
+    "count": 1,
+    "sites": [
+      {
+        "site": "kiwimeowo.neocities.org",
+        "where": "https://kiwimeowo.neocities.org/",
+        "desc": "Selector for auto, morning, afternoon, sunset, night themes.",
+        "standout": true
+      }
+    ]
+  },
+  {
+    "pattern": "tile-patterns-set",
+    "category": "backgrounds",
+    "count": 1,
+    "sites": [
+      {
+        "site": "tabf5.com",
+        "where": "https://tabf5.com/museum",
+        "desc": "Tiled texture on the page border around the content.",
+        "standout": false
+      }
+    ]
+  },
+  {
+    "pattern": "tip-jar-support",
+    "category": "social",
+    "count": 1,
+    "sites": [
+      {
+        "site": "erikhoudini.com",
+        "where": "https://erikhoudini.com/",
+        "desc": "Support panels with tiered membership lists and Patreon, Ko-fi and shop buttons.",
+        "standout": false
+      }
+    ]
+  },
+  {
+    "pattern": "top-friends-grid",
+    "category": "social",
+    "count": 1,
+    "sites": [
+      {
+        "site": "combatbaby.neocities.org",
+        "where": "https://combatbaby.neocities.org/",
+        "desc": "Friend space grid of avatars with a view-all link.",
+        "standout": false
+      }
+    ]
+  },
+  {
+    "pattern": "tv-crt-video-frame",
+    "category": "media",
+    "count": 1,
+    "sites": [
+      {
+        "site": "monsieurdoll.neocities.org",
+        "where": "https://monsieurdoll.neocities.org/",
+        "desc": "A PSP-themed section with around eight YouTube embeds plus one hosted MP4 and navigation arrows instructions.",
+        "standout": false
+      }
+    ]
+  },
+  {
+    "pattern": "webcam-frame",
+    "category": "media",
+    "count": 1,
+    "sites": [
+      {
+        "site": "displayman.neocities.org",
+        "where": "https://displayman.neocities.org/",
+        "desc": "Image links to webcam feeds.",
+        "standout": false
+      }
+    ]
+  }
+]

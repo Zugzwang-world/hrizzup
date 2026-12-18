@@ -1,0 +1,91 @@
+/* Demo backdrop: pink polka-dot wallpaper, the box floats in the middle. */
+.ik-demo { margin: 0; }
+.ik-demo__stage {
+  min-height: 100vh;
+  box-sizing: border-box;
+  padding: 0;
+  background-color: #ffd6e8;
+  background-image:
+    radial-gradient(#fff 5px, transparent 6px),
+    radial-gradient(#ffb3d4 4px, transparent 5px);
+  background-size: 40px 40px;
+  background-position: 0 0, 20px 20px;
+}
+
+.ik-centered-container-box {
+  --ik-font: "Comic Sans MS", "Comic Neue", "Chalkboard SE", cursive;
+  --ik-box-bg: #fffafc;
+  --ik-ink: #5a2a47;
+  --ik-border: #e0559a;
+  --ik-accent: #7fd1c4;
+  --ik-accent-ink: #1f4a44;
+  --ik-sticker: #fff1a8;
+  --ik-box-width: 520px;
+  font-family: var(--ik-font);
+  color: var(--ik-ink);
+  min-height: 100vh;
+  box-sizing: border-box;
+  display: grid;
+  place-items: center;
+  padding: 24px 12px;
+}
+.ik-centered-container-box * { box-sizing: border-box; }
+.ik-centered-container-box a { color: #a1226a; }
+.ik-centered-container-box__box {
+  width: min(100%, var(--ik-box-width));
+  background: var(--ik-box-bg);
+  border: 4px solid var(--ik-border);
+  border-radius: 18px;
+  box-shadow: 0 0 0 4px #fff, 0 0 0 7px var(--ik-border), 8px 10px 0 7px rgba(90, 42, 71, .25);
+  overflow: hidden;
+}
+.ik-centered-container-box__header {
+  padding: 10px 16px 8px;
+  text-align: center;
+  background: repeating-linear-gradient(45deg, #ffe3f0 0 10px, #fff 10px 20px);
+  border-bottom: 3px dashed var(--ik-border);
+}
+.ik-centered-container-box__sparkle { margin: 0; font-size: 14px; letter-spacing: .4em; color: var(--ik-border); }
+.ik-centered-container-box__title { margin: 2px 0; font-size: clamp(24px, 8vw, 34px); color: #b8246f; text-shadow: 2px 2px 0 #fff; }
+.ik-centered-container-box__tagline { margin: 0; font-size: 13px; }
+.ik-centered-container-box__nav { display: flex; flex-wrap: wrap; justify-content: center; gap: 6px; padding: 8px; background: var(--ik-accent); border-bottom: 3px dashed var(--ik-border); }
+.ik-centered-container-box__nav a {
+  padding: 2px 12px;
+  font-size: 14px;
+  font-weight: bold;
+  text-decoration: none;
+  color: var(--ik-accent-ink);
+  background: #fff;
+  border: 2px solid var(--ik-accent-ink);
+  border-radius: 999px;
+}
+.ik-centered-container-box__nav a:hover,
+.ik-centered-container-box__nav a:focus-visible,
+.ik-centered-container-box__nav a[aria-current="page"] { color: #fff; background: var(--ik-accent-ink); outline: 2px dotted #fff; outline-offset: -4px; }
+.ik-centered-container-box__content { padding: 12px 18px; }
+.ik-centered-container-box__heading { margin: 0 0 6px; font-size: 20px; color: var(--ik-border); }
+.ik-centered-container-box__content p { margin: 0 0 8px; font-size: 14px; line-height: 1.5; }
+.ik-centered-container-box__mood { padding: 6px 10px; background: var(--ik-sticker); border: 2px dashed #a58a00; transform: rotate(-1deg); }
+.ik-centered-container-box__moods { display: flex; flex-wrap: wrap; gap: 6px; margin-bottom: 10px; }
+.ik-centered-container-box__moods button {
+  padding: 3px 10px;
+  font: inherit;
+  font-size: 13px;
+  color: var(--ik-ink);
+  cursor: pointer;
+  background: #fff;
+  border: 2px solid var(--ik-border);
+  border-radius: 10px;
+  box-shadow: 2px 2px 0 var(--ik-border);
+}
+.ik-centered-container-box__moods button:hover { background: #ffe3f0; }
+.ik-centered-container-box__moods button:active { transform: translate(2px, 2px); box-shadow: none; }
+.ik-centered-container-box__moods button:focus-visible { outline: 3px solid var(--ik-accent-ink); outline-offset: 2px; }
+.ik-centered-container-box__moods button[aria-pressed="true"] { background: var(--ik-border); color: #fff; }
+.ik-centered-container-box__list { margin: 0; padding-left: 20px; font-size: 13px; line-height: 1.6; list-style: "\2661  "; }
+.ik-centered-container-box__footer { padding: 8px; font-size: 12px; text-align: center; background: #ffe3f0; border-top: 3px dashed var(--ik-border); }
+.ik-centered-container-box__footer p { margin: 2px 0; }
+@media (prefers-reduced-motion: reduce) {
+  .ik-centered-container-box__moods button:active { transform: none; }
+  .ik-centered-container-box__mood { transform: none; }
+}

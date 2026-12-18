@@ -1,0 +1,33 @@
+{
+  "id": "layouts/sidebar-right-classic",
+  "name": "Sidebar right (classic)",
+  "category": "layouts",
+  "pattern": "sidebar-right-classic",
+  "summary": "Journal-style page shell with tabbed header, posts on the left and a column of widgets on the right; stacks to one column on phones.",
+  "tags": ["layout", "sidebar", "widgets", "blog", "page-shell", "tabs"],
+  "aesthetics": ["cottagecore", "2000s", "handmade"],
+  "provenance": "common-pattern",
+  "sources": [],
+  "tokens": {
+    "--ik-font": "page font stack",
+    "--ik-paper": "page and widget background",
+    "--ik-ink": "body text colour",
+    "--ik-leaf": "mid green for rules and widget titles",
+    "--ik-leaf-dark": "dark green for borders, titles and footer",
+    "--ik-blush": "header background tint",
+    "--ik-side-bg": "widget column background",
+    "--ik-side-width": "width of the right column",
+    "--ik-link": "link colour"
+  },
+  "slots": [
+    "kicker and site title",
+    "tab links",
+    "posts",
+    "widgets (about, pick, archives, friends)",
+    "footer line"
+  ],
+  "js": false,
+  "motion": "none",
+  "a11y": "Header, main-column posts, aside with label and footer landmarks; current tab uses aria-current; visible dashed focus outline; no motion.",
+  "seen_on": []
+}

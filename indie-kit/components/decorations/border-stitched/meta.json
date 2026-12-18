@@ -1,0 +1,29 @@
+{
+  "id": "decorations/border-stitched",
+  "name": "Stitched borders",
+  "category": "decorations",
+  "pattern": "border-stitched",
+  "summary": "Fabric patches with a hand-sewn running-stitch border in felt, denim, quilt and cross-stitch versions.",
+  "tags": ["border", "stitched", "fabric", "patch", "felt", "craft"],
+  "aesthetics": ["handmade", "cottagecore", "stationery"],
+  "provenance": "common-pattern",
+  "sources": [],
+  "tokens": {
+    "--ik-fabric": "cloth colour",
+    "--ik-texture": "weave or felt texture layers",
+    "--ik-thread": "stitch colour",
+    "--ik-inset": "distance of stitches from the edge",
+    "--ik-stitch": "stitch length",
+    "--ik-skip": "gap between stitches",
+    "--ik-weight": "thread thickness",
+    "--ik-text": "body text colour",
+    "--ik-title": "title colour",
+    "--ik-radius": "patch corner rounding",
+    "--ik-font": "font stack"
+  },
+  "slots": ["title", "body text"],
+  "js": false,
+  "motion": "none",
+  "a11y": "Decorative stitching is a non-interactive pseudo-element; text stays at 4.5:1 or better; no motion.",
+  "seen_on": []
+}

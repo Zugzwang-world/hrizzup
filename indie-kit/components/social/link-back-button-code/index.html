@@ -1,0 +1,35 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Link-back button and code - indie-kit</title>
+<link rel="stylesheet" href="style.css">
+</head>
+<body class="ik-demo">
+<main class="ik-demo__stage">
+<!-- ik:start -->
+<section class="ik-link-back-button-code" data-ik-name="HIVE MIND" data-ik-tag="bzzz zine" data-ik-url="YOUR-SITE-ADDRESS" aria-labelledby="ik-lb-title">
+  <h2 class="ik-link-back-button-code__title" id="ik-lb-title">Link to the Hive!</h2>
+  <p class="ik-link-back-button-code__intro">Like what you see? Grab my button and paste it on your page. It is only CSS, so it never goes missing.</p>
+  <div class="ik-link-back-button-code__preview">
+    <a class="ik-link-back-button-code__button" href="#"></a>
+  </div>
+  <fieldset class="ik-link-back-button-code__picker">
+    <legend>Pick a colour</legend>
+    <label><input type="radio" name="ik-lb-style" value="honey" checked><span>honey</span></label>
+    <label><input type="radio" name="ik-lb-style" value="mint"><span>mint</span></label>
+    <label><input type="radio" name="ik-lb-style" value="grape"><span>grape</span></label>
+  </fieldset>
+  <label class="ik-link-back-button-code__label" for="ik-lb-code">Copy this HTML</label>
+  <textarea class="ik-link-back-button-code__code" id="ik-lb-code" rows="5" readonly spellcheck="false"></textarea>
+  <div class="ik-link-back-button-code__row">
+    <button class="ik-link-back-button-code__copy" type="button">Copy code</button>
+    <span class="ik-link-back-button-code__msg" role="status"></span>
+  </div>
+</section>
+<!-- ik:end -->
+</main>
+<script src="script.js"></script>
+</body>
+</html>

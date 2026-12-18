@@ -1,0 +1,307 @@
+[
+  {
+    "pattern": "new:redirect-stub-page",
+    "category": "layouts",
+    "count": 2,
+    "sites": [
+      {
+        "site": "ribose.neocities.org",
+        "where": "https://ribose.neocities.org/",
+        "desc": "A bare 'redirecting to' heading with one link to the new home domain, left behind after a move.",
+        "standout": false
+      },
+      {
+        "site": "thenitpickycat.neocities.org",
+        "where": "https://thenitpickycat.neocities.org/guestbook",
+        "desc": "Guestbook page is only a redirect stub titled as redirecting to the guestbook.",
+        "standout": false
+      }
+    ]
+  },
+  {
+    "pattern": "new:approaching-loading-teaser",
+    "category": "layouts",
+    "count": 1,
+    "sites": [
+      {
+        "site": "i-land.online",
+        "where": "https://i-land.online/",
+        "desc": "A bare 'approaching...' line used as a teaser or loading state before a hand-drawn web game.",
+        "standout": false
+      }
+    ]
+  },
+  {
+    "pattern": "new:archived-homepage-versions",
+    "category": "layouts",
+    "count": 1,
+    "sites": [
+      {
+        "site": "daliwali.neocities.org",
+        "where": "https://daliwali.neocities.org/",
+        "desc": "Archive links to previous homepage versions per year, kept live as index-2024, 2025 and 2026 pages.",
+        "standout": true
+      }
+    ]
+  },
+  {
+    "pattern": "new:button-builder-tools",
+    "category": "social",
+    "count": 1,
+    "sites": [
+      {
+        "site": "erikhoudini.com",
+        "where": "https://erikhoudini.com/",
+        "desc": "Linked tools for building 88x31 button boxes, a button iframe and a blogbox.",
+        "standout": true
+      }
+    ]
+  },
+  {
+    "pattern": "new:click-the-square-grid",
+    "category": "interactions",
+    "count": 1,
+    "sites": [
+      {
+        "site": "lydels.neocities.org",
+        "where": "https://lydels.neocities.org/",
+        "desc": "A clickable grid of squares with a click-on-a-square prompt.",
+        "standout": false
+      }
+    ]
+  },
+  {
+    "pattern": "new:gif-only-decoration-density",
+    "category": "decorations",
+    "count": 1,
+    "sites": [
+      {
+        "site": "sweetheartmemory.neocities.org",
+        "where": "https://sweetheartmemory.neocities.org/home",
+        "desc": "All motion comes from repeated animated GIFs: pixel castles, rose stamp, music icon, sign-off flanked by GIFs.",
+        "standout": false
+      }
+    ]
+  },
+  {
+    "pattern": "new:gif-play-stop-control",
+    "category": "interactions",
+    "count": 1,
+    "sites": [
+      {
+        "site": "kiwimeowo.neocities.org",
+        "where": "https://kiwimeowo.neocities.org/",
+        "desc": "Play/Stop control that freezes animated gifs.",
+        "standout": false
+      }
+    ]
+  },
+  {
+    "pattern": "new:icon-tile-news-strip",
+    "category": "decorations",
+    "count": 1,
+    "sites": [
+      {
+        "site": "ranfren.neocities.org",
+        "where": "https://ranfren.neocities.org/main.html",
+        "desc": "A one-row table filled with many repeated tiny character icons with a bold label in the middle, acting as a ticker-like decorative band.",
+        "standout": false
+      }
+    ]
+  },
+  {
+    "pattern": "new:image-of-the-week",
+    "category": "media",
+    "count": 1,
+    "sites": [
+      {
+        "site": "alicesdumbstuff.neocities.org",
+        "where": "https://alicesdumbstuff.neocities.org/main/main.html",
+        "desc": "A weekly featured image section on the main page.",
+        "standout": false
+      }
+    ]
+  },
+  {
+    "pattern": "new:live-data-dashboard",
+    "category": "widgets",
+    "count": 1,
+    "sites": [
+      {
+        "site": "displayman.neocities.org",
+        "where": "https://displayman.neocities.org/",
+        "desc": "Stack of live-data images: ISS position, solar data, weather map, moon phase, reservoir levels.",
+        "standout": true
+      }
+    ]
+  },
+  {
+    "pattern": "new:noscript-navbar-note",
+    "category": "navigation",
+    "count": 1,
+    "sites": [
+      {
+        "site": "freckleskies.neocities.org",
+        "where": "https://freckleskies.neocities.org/home",
+        "desc": "Rule-separated note saying navigation bars may be missing without JavaScript, since nav is injected by script.",
+        "standout": false
+      }
+    ]
+  },
+  {
+    "pattern": "new:numeric-keypad-nav",
+    "category": "navigation",
+    "count": 1,
+    "sites": [
+      {
+        "site": "tabf5.com",
+        "where": "https://tabf5.com/",
+        "desc": "Navigation is a numbered list 0-9 plus star and hash, each number paired with a label, like phone keypad shortcuts.",
+        "standout": true
+      }
+    ]
+  },
+  {
+    "pattern": "new:object-fall-transition",
+    "category": "interactions",
+    "count": 1,
+    "sites": [
+      {
+        "site": "bridget.party",
+        "where": "https://bridget.party/roomfall",
+        "desc": "Room objects (TV, GameCube, boat, piano, tablet, PC, chair, iPod) have fall animations and an 'oops' state, as if the site tips over on entering.",
+        "standout": true
+      }
+    ]
+  },
+  {
+    "pattern": "new:past-layouts-archive",
+    "category": "navigation",
+    "count": 1,
+    "sites": [
+      {
+        "site": "avenue.neocities.org",
+        "where": "https://avenue.neocities.org/",
+        "desc": "Nav entry and version pages preserving earlier site designs.",
+        "standout": true
+      }
+    ]
+  },
+  {
+    "pattern": "new:pic-of-the-month",
+    "category": "media",
+    "count": 1,
+    "sites": [
+      {
+        "site": "caramelfevers.neocities.org",
+        "where": "https://caramelfevers.neocities.org/home",
+        "desc": "Bold label above a full-width monthly photo, with a captioned thumbnail card linking to the photo album.",
+        "standout": false
+      }
+    ]
+  },
+  {
+    "pattern": "new:pinned-post",
+    "category": "content",
+    "count": 1,
+    "sites": [
+      {
+        "site": "badgraph1csghost.neocities.org",
+        "where": "https://badgraph1csghost.neocities.org/",
+        "desc": "A pinned post at the top of the link list.",
+        "standout": false
+      }
+    ]
+  },
+  {
+    "pattern": "new:rotating-header-lines",
+    "category": "text-effects",
+    "count": 1,
+    "sites": [
+      {
+        "site": "midifreak.online",
+        "where": "https://midifreak.online/",
+        "desc": "Header shows rotating text lines, likely script-driven.",
+        "standout": false
+      }
+    ]
+  },
+  {
+    "pattern": "new:self-hosted-webtools-links",
+    "category": "widgets",
+    "count": 1,
+    "sites": [
+      {
+        "site": "xiokka.neocities.org",
+        "where": "https://xiokka.neocities.org/",
+        "desc": "Row of quick links to home-made tools: a notepad, web phone, a web-ring builder widget and small projects.",
+        "standout": true
+      }
+    ]
+  },
+  {
+    "pattern": "new:struck-through-future-links",
+    "category": "navigation",
+    "count": 1,
+    "sites": [
+      {
+        "site": "webforests.neocities.org",
+        "where": "https://webforests.neocities.org/home",
+        "desc": "Unavailable planned sections shown struck through as a roadmap.",
+        "standout": true
+      }
+    ]
+  },
+  {
+    "pattern": "new:thumbnail-detail-picker",
+    "category": "content",
+    "count": 1,
+    "sites": [
+      {
+        "site": "nomnomnami.com",
+        "where": "https://nomnomnami.com/",
+        "desc": "Clickable game thumbnails that open a detail block (rating, date, engine); clicking again returns to the picker. Callout labels mark popular and favourite entries.",
+        "standout": true
+      }
+    ]
+  },
+  {
+    "pattern": "new:video-highlights-box",
+    "category": "media",
+    "count": 1,
+    "sites": [
+      {
+        "site": "thenitpickycat.neocities.org",
+        "where": "https://thenitpickycat.neocities.org/",
+        "desc": "Highlighted videos each with title, date, platform icon links and a native video element.",
+        "standout": false
+      }
+    ]
+  },
+  {
+    "pattern": "new:web-history-badges",
+    "category": "social",
+    "count": 1,
+    "sites": [
+      {
+        "site": "bmh.neocities.org",
+        "where": "https://bmh.neocities.org/",
+        "desc": "Badges linking to archived pages from older hosts, a web-history gallery.",
+        "standout": true
+      }
+    ]
+  },
+  {
+    "pattern": "new:webring-win7-dialog",
+    "category": "windows",
+    "count": 1,
+    "sites": [
+      {
+        "site": "foggybear42.site",
+        "where": "https://foggybear42.site/",
+        "desc": "Webring navigation shown as a Windows 7 style dialog with icon and Previous, Random, Next buttons.",
+        "standout": true
+      }
+    ]
+  }
+]

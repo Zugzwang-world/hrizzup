@@ -1,0 +1,41 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Status and mood widget - indie-kit</title>
+<link rel="stylesheet" href="style.css">
+</head>
+<body class="ik-demo">
+<main class="ik-demo__stage">
+<!-- ik:start -->
+<section class="ik-status-mood-widget" data-ik-name="marzipan" aria-label="Current status">
+  <header class="ik-status-mood-widget__title"><span>status.exe</span><span class="ik-status-mood-widget__clock" aria-hidden="true">--:--</span></header>
+  <div class="ik-status-mood-widget__show">
+    <span class="ik-status-mood-widget__emoji" aria-hidden="true">&#128564;</span>
+    <div>
+      <p class="ik-status-mood-widget__who"><strong>marzipan</strong> is <span class="ik-status-mood-widget__mood">sleepy</span></p>
+      <p class="ik-status-mood-widget__text" role="status">avoiding the laundry mountain, one nap at a time</p>
+      <p class="ik-status-mood-widget__when">set <span class="ik-status-mood-widget__ago">a while ago</span></p>
+    </div>
+  </div>
+  <form class="ik-status-mood-widget__form" autocomplete="off">
+    <fieldset class="ik-status-mood-widget__picker">
+      <legend>pick a mood</legend>
+      <label><input type="radio" name="mood" value="happy" data-e="&#128522;"><span title="happy">&#128522;</span></label>
+      <label><input type="radio" name="mood" value="sleepy" data-e="&#128564;" checked><span title="sleepy">&#128564;</span></label>
+      <label><input type="radio" name="mood" value="busy" data-e="&#128187;"><span title="busy">&#128187;</span></label>
+      <label><input type="radio" name="mood" value="spooky" data-e="&#128123;"><span title="spooky">&#128123;</span></label>
+      <label><input type="radio" name="mood" value="snacky" data-e="&#127850;"><span title="snacky">&#127850;</span></label>
+      <label><input type="radio" name="mood" value="blue" data-e="&#127783;"><span title="blue">&#127783;</span></label>
+    </fieldset>
+    <label class="ik-status-mood-widget__label" for="ik-sm-text">what's up?</label>
+    <input class="ik-status-mood-widget__input" id="ik-sm-text" maxlength="80" placeholder="type a status..." required>
+    <button class="ik-status-mood-widget__btn" type="submit">Update</button>
+  </form>
+</section>
+<!-- ik:end -->
+</main>
+<script src="script.js"></script>
+</body>
+</html>

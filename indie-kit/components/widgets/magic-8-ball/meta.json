@@ -1,0 +1,29 @@
+{
+  "id": "widgets/magic-8-ball",
+  "name": "Magic 8-ball",
+  "category": "widgets",
+  "pattern": "magic-8-ball",
+  "summary": "A glossy black fortune orb: type a question, shake it, and an answer floats up in the blue window with a small aside.",
+  "tags": ["8-ball", "oracle", "random", "toy", "question", "fortune"],
+  "aesthetics": ["gothic", "maximalist", "spooky"],
+  "provenance": "common-pattern",
+  "sources": [],
+  "tokens": {
+    "--ik-ball": "ball body colour",
+    "--ik-ball-hi": "ball highlight",
+    "--ik-window": "window colour",
+    "--ik-tri": "answer triangle colour",
+    "--ik-answer": "answer text colour",
+    "--ik-panel": "panel background",
+    "--ik-border": "gold frame",
+    "--ik-text": "text colour",
+    "--ik-font": "font",
+    "--ik-size": "ball size",
+    "--ik-shake-time": "shake duration"
+  },
+  "slots": ["title", "answers list in script.js", "placeholder question"],
+  "js": true,
+  "motion": "css",
+  "a11y": "The ball is a real button, the form submits with Enter, the answer is announced through a status region; reduced motion skips the shake.",
+  "seen_on": []
+}

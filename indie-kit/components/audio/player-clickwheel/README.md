@@ -1,0 +1,45 @@
+# Click wheel player
+A glossy pocket music player with a tiny menu screen and a scroll wheel you can really drag around.
+
+## What it is
+A white pocket player from the early 2000s, drawn in our own design ("Pebble"): a small LCD with a main menu, a songs list and a Now Playing page, and a circular wheel with MENU, previous, next and play/pause spots around a centre select button. Dragging a finger or mouse round the ring scrolls the list, or turns the volume on the Now Playing page. Songs are short synthesised loops.
+
+## Seen on
+Common indie-web pattern.
+
+Our survey of popular Neocities sites saw versions of it on:
+
+- [combatbaby.neocities.org](https://combatbaby.neocities.org/) - iPod-styled playlist box with about twenty tracks, thumbnails and listen buttons that link to video.
+
+## Anatomy
+- `.ik-player-clickwheel` - root; `data-ik-tracks` picks tunes (0 to 7)
+- `__screen` - `__bar` (`__state`, `__heading`, `__battery`) and `__body`, which the script fills with `__row` / `__row--sel` lists or the `__np` page (`__art`, `__meter`, `__track`, `__fill`, `__num`)
+- `__wheel` - the ring, with `__menu`, `__back`, `__fwd`, `__pp` spots and the `__ok` centre button
+- `__hint` - the instruction line
+- `--dim` modifier (the Backlight menu item)
+
+## Customise
+| Token | Controls |
+|---|---|
+| `--ik-font` | all text |
+| `--ik-body`, `--ik-body-edge` | casing |
+| `--ik-screen`, `--ik-screen-ink` | LCD background and text |
+| `--ik-select` | highlighted row, progress and focus |
+| `--ik-wheel`, `--ik-wheel-ink` | wheel face and legends |
+| `--ik-center` | centre button |
+| `--ik-wheel-size` | wheel diameter |
+
+Slots: menu names (`MAIN` in the script), `data-ik-tracks`, hint text, `TUNES` names.
+
+To use a real file, remove the engine and map `load`, `play`, `pause`, `pos`, `dur`, `volume` onto an `Audio` element.
+
+## Behaviour
+Drag round the wheel (30 degrees per step), roll the mouse wheel over it, or focus it and use the arrow keys, Enter and Escape. Choosing a song loads it and plays. The hardware spots work from any page. Backlight dims the screen. Nothing is stored. The only motion is the progress bar, which stays smooth; there are no animations to reduce.
+
+## Accessibility
+The wheel is a focusable group with arrow-key, Enter and Escape support; the spots are real buttons with labels; the screen is a polite live region; drag is optional.
+
+## Remix ideas
+- A pastel jelly-bean case in five colours with a coloured wheel.
+- A black-and-green terminal screen with monospaced menu rows.
+- A square sticker-covered MP3 stick with a four-way pad instead of a wheel.

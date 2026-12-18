@@ -1,0 +1,225 @@
+{
+  "category": "audio",
+  "generated": "2026-12-18T12:39:33.860Z",
+  "observed_patterns": 11,
+  "patterns": [
+    {
+      "pattern": "now-playing-card",
+      "hint": "listening-to card with animated equaliser",
+      "count": 5,
+      "observations": [
+        {
+          "site": "14-4ml.net",
+          "where": "https://14-4ml.net/home.html",
+          "desc": "'latest release. . .' block with album cover, linked title and a 'listen on Bandcamp' link.",
+          "standout": false
+        },
+        {
+          "site": "fairygore.neocities.org",
+          "where": "https://fairygore.neocities.org/",
+          "desc": "A box showing a favourite track, artist and year.",
+          "standout": false
+        },
+        {
+          "site": "foggybear42.site",
+          "where": "https://foggybear42.site/home",
+          "desc": "Small now-playing widget with cover thumbnail, linked track title and a pause icon; background MP3 linked at the top.",
+          "standout": false
+        },
+        {
+          "site": "kiwimeowo.neocities.org",
+          "where": "https://kiwimeowo.neocities.org/",
+          "desc": "Listening block with Last.fm placeholder.",
+          "standout": false
+        },
+        {
+          "site": "ne0nbandit.art",
+          "where": "https://ne0nbandit.art/",
+          "desc": "Now Playing line linking to the track source.",
+          "standout": false
+        }
+      ]
+    },
+    {
+      "pattern": "player-mini-bar",
+      "hint": "compact play/pause, title and progress",
+      "count": 4,
+      "observations": [
+        {
+          "site": "14-4ml.net",
+          "where": "https://14-4ml.net/music",
+          "desc": "Plain native audio elements inline with each release rather than one global player; nothing autoplays.",
+          "standout": false
+        },
+        {
+          "site": "displayman.neocities.org",
+          "where": "https://displayman.neocities.org/",
+          "desc": "Crescendo-style MIDI player box with play, pause and stop icons and a download link.",
+          "standout": false
+        },
+        {
+          "site": "kelprot.neocities.org",
+          "where": "https://kelprot.neocities.org/home.html",
+          "desc": "'sounds' box with text labels for previous, play and next.",
+          "standout": false
+        },
+        {
+          "site": "monsieurdoll.neocities.org",
+          "where": "https://monsieurdoll.neocities.org/",
+          "desc": "Three image controls (back, play, next) beside a time display at the top.",
+          "standout": false
+        }
+      ]
+    },
+    {
+      "pattern": "bgm-toggle-corner",
+      "hint": "corner speaker button for background music, never autoplays",
+      "count": 3,
+      "observations": [
+        {
+          "site": "fuchi.neocities.org",
+          "where": "https://fuchi.neocities.org/",
+          "desc": "CD icon linking to an externally hosted mp3; page warns about autoplay.",
+          "standout": false
+        },
+        {
+          "site": "ne0nbandit.art",
+          "where": "https://ne0nbandit.art/",
+          "desc": "Autoplay notice with play/pause control.",
+          "standout": false
+        },
+        {
+          "site": "underwhite.neocities.org",
+          "where": "https://underwhite.neocities.org/home",
+          "desc": "Sound-blocked notice and background music label with fireplace gif.",
+          "standout": false
+        }
+      ]
+    },
+    {
+      "pattern": "player-playlist",
+      "hint": "player with selectable track list",
+      "count": 2,
+      "observations": [
+        {
+          "site": "pirahxcx.neocities.org",
+          "where": "https://pirahxcx.neocities.org/",
+          "desc": "Several self-built players and a mini widget plus a cooking playlist.",
+          "standout": true
+        },
+        {
+          "site": "nomnomnami.com",
+          "where": "https://nomnomnami.com/",
+          "desc": "Soundtrack player with dated entries.",
+          "standout": false
+        }
+      ]
+    },
+    {
+      "pattern": "album-shelf-flip",
+      "hint": "album covers that flip to track lists",
+      "count": 1,
+      "observations": [
+        {
+          "site": "14-4ml.net",
+          "where": "https://14-4ml.net/music",
+          "desc": "Single-column release archive grouped under year headings; each release has a cover, title, date line, blurb and a native audio player plus listen/download link lists.",
+          "standout": false
+        }
+      ]
+    },
+    {
+      "pattern": "midi-control-strip",
+      "hint": "tiny old-style media control strip",
+      "count": 1,
+      "observations": [
+        {
+          "site": "fig-leaf.neocities.org",
+          "where": "https://fig-leaf.neocities.org/",
+          "desc": "Play/pause image button beside an embedded mp3.",
+          "standout": false
+        }
+      ]
+    },
+    {
+      "pattern": "piano-keys-playable",
+      "hint": "playable keyboard",
+      "count": 1,
+      "observations": [
+        {
+          "site": "kelprot.neocities.org",
+          "where": "https://kelprot.neocities.org/home.html",
+          "desc": "Embedded playable piano.",
+          "standout": false
+        }
+      ]
+    },
+    {
+      "pattern": "player-clickwheel",
+      "hint": "pocket music player with a wheel",
+      "count": 1,
+      "observations": [
+        {
+          "site": "combatbaby.neocities.org",
+          "where": "https://combatbaby.neocities.org/",
+          "desc": "iPod-styled playlist box with about twenty tracks, thumbnails and listen buttons that link to video.",
+          "standout": true
+        }
+      ]
+    },
+    {
+      "pattern": "player-skinned-compact",
+      "hint": "compact skinned desktop player with EQ bars (own design)",
+      "count": 1,
+      "observations": [
+        {
+          "site": "midifreak.online",
+          "where": "https://midifreak.online/",
+          "desc": "A Webamp player started inline with about thirteen tracks and a custom skin file, sitting near the bottom of the page.",
+          "standout": true
+        }
+      ]
+    },
+    {
+      "pattern": "recent-tracks-list",
+      "hint": "scrobble-style recently played list",
+      "count": 1,
+      "observations": [
+        {
+          "site": "kelprot.neocities.org",
+          "where": "https://kelprot.neocities.org/home.html",
+          "desc": "Last.fm recently-played image widget.",
+          "standout": false
+        }
+      ]
+    },
+    {
+      "pattern": "soundboard-buttons",
+      "hint": "grid of buttons that play synthesized blips",
+      "count": 1,
+      "observations": [
+        {
+          "site": "tabf5.com",
+          "where": "https://tabf5.com/museum",
+          "desc": "Clicking a device image plays a sound sample.",
+          "standout": false
+        }
+      ]
+    }
+  ],
+  "taxonomy_patterns_not_seen": [
+    "player-cassette",
+    "player-vinyl-turntable",
+    "player-cd-discman",
+    "player-radio-tuner",
+    "player-boombox",
+    "visualizer-bars-canvas",
+    "visualizer-oscilloscope",
+    "step-sequencer-toy",
+    "jukebox-selector",
+    "mixtape-tracklist",
+    "lyrics-karaoke-scroller",
+    "volume-knob-rotary",
+    "music-box-crank"
+  ]
+}

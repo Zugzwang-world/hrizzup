@@ -1,0 +1,32 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Playlist player - indie-kit</title>
+<link rel="stylesheet" href="style.css">
+</head>
+<body class="ik-demo">
+<main class="ik-demo__stage">
+<!-- ik:start -->
+<section class="ik-player-playlist" data-ik-tracks="3,0,7,5,4" aria-label="Mixtape player">
+  <span class="ik-player-playlist__tape" aria-hidden="true"></span>
+  <h2 class="ik-player-playlist__heading">Mixtape for rainy bus rides</h2>
+  <p class="ik-player-playlist__sub">made for: Dee &middot; side A &middot; do NOT lend to Marcus (he never returns them)</p>
+  <ol class="ik-player-playlist__list"></ol>
+  <div class="ik-player-playlist__deck">
+    <button class="ik-player-playlist__btn ik-player-playlist__prev" type="button" aria-label="Previous track">&#9198;</button>
+    <button class="ik-player-playlist__btn ik-player-playlist__play" type="button" aria-label="Play">&#9654;</button>
+    <button class="ik-player-playlist__btn ik-player-playlist__next" type="button" aria-label="Next track">&#9197;</button>
+    <span class="ik-player-playlist__time">0:00 / 0:00</span>
+    <label class="ik-player-playlist__vol">vol
+      <input class="ik-player-playlist__volume" type="range" min="0" max="100" value="70">
+    </label>
+  </div>
+  <p class="ik-player-playlist__note">p.s. track 3 is for crying on the 47 bus. headphones recommended!! &#9825;</p>
+</section>
+<!-- ik:end -->
+</main>
+<script src="script.js"></script>
+</body>
+</html>

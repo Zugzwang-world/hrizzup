@@ -1,0 +1,27 @@
+{
+  "id": "decorations/corner-ornaments",
+  "name": "Corner ornaments",
+  "category": "decorations",
+  "pattern": "corner-ornaments",
+  "summary": "Four-corner box decorations - zine brackets, flourishes, fleur and HUD ticks - one mask mirrored into all corners.",
+  "tags": ["corners", "brackets", "flourish", "ornament", "frame", "box"],
+  "aesthetics": ["zine", "stationery", "cyber", "handmade"],
+  "provenance": "common-pattern",
+  "sources": [],
+  "tokens": {
+    "--ik-ink": "corner colour",
+    "--ik-shape": "top-left corner mask (inline SVG)",
+    "--ik-size": "corner size",
+    "--ik-inset": "distance from the edge",
+    "--ik-bg": "box fill",
+    "--ik-fg": "text colour",
+    "--ik-line": "hairline around the box",
+    "--ik-pad": "inner padding",
+    "--ik-font": "font stack"
+  },
+  "slots": ["title", "body text", "link"],
+  "js": false,
+  "motion": "css",
+  "a11y": "Corners are aria-hidden and non-interactive; link has a focus ring; hover nudge is removed under reduced motion.",
+  "seen_on": []
+}
