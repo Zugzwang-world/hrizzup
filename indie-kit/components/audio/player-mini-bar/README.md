@@ -5,14 +5,7 @@ A compact one-row player: play/pause, scrolling title, seek bar, time and next.
 The little strip people tuck under a blog post or into a sidebar: one button, one title, one line of progress. This one is drawn like a photocopied zine label, with hard offset shadows and a yellow stamp button. The sound is a tiny looping melody synthesised in the browser, so there are no audio files.
 
 ## Seen on
-Common indie-web pattern.
-
-Our survey of popular Neocities sites saw versions of it on:
-
-- [14-4ml.net](https://14-4ml.net/music) - Plain native audio elements inline with each release rather than one global player; nothing autoplays.
-- [displayman.neocities.org](https://displayman.neocities.org/) - Crescendo-style MIDI player box with play, pause and stop icons and a download link.
-- [kelprot.neocities.org](https://kelprot.neocities.org/home.html) - 'sounds' box with text labels for previous, play and next.
-- [monsieurdoll.neocities.org](https://monsieurdoll.neocities.org/) - Three image controls (back, play, next) beside a time display at the top.
+Common indie-web pattern; no single source.
 
 ## Anatomy
 - `.ik-player-mini-bar` - root; `data-ik-tracks` lists tune numbers (0 to 7) from the built-in demo set

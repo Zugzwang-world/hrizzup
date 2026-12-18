@@ -1,0 +1,41 @@
+{
+  "title": "The Nonjoke Network",
+  "fetched": [
+    "https://njn.neocities.org/"
+  ],
+  "summary": "A tiny deadpan joke site announcing zero jokes. Minimal and no-JavaScript.",
+  "aesthetics": [
+    "minimal",
+    "deadpan"
+  ],
+  "palette": [],
+  "fonts": [],
+  "layout": "Heading, notice, four-link nav and one line of copy.",
+  "elements": [
+    {
+      "pattern": "badge-best-viewed",
+      "category": "decorations",
+      "where": "https://njn.neocities.org/",
+      "desc": "Notice 'We do not support javascript' stated as a feature.",
+      "standout": false
+    },
+    {
+      "pattern": "navbar-button-row",
+      "category": "navigation",
+      "where": "https://njn.neocities.org/",
+      "desc": "Four links NewsBlog, FAQ, About Us, Releases with entry counts in parentheses.",
+      "standout": false
+    },
+    {
+      "pattern": "new:manual-joke-counter",
+      "category": "widgets",
+      "where": "https://njn.neocities.org/",
+      "desc": "Counter reading 'There is currently 0 jokes', stated as hand-updated.",
+      "standout": true
+    }
+  ],
+  "third_party": [],
+  "notable": "A deadpan manually updated counter of zero.",
+  "site": "njn.neocities.org",
+  "url": "https://njn.neocities.org"
+}

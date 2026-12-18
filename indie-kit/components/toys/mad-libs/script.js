@@ -36,7 +36,7 @@
     },
   ];
 
-  document.querySelectorAll('.ik-mad-libs').forEach((root) => {
+  document.querySelectorAll('.ik-mad-libs').forEach((root, inst) => {
     const q = (c) => root.querySelector('.ik-mad-libs__' + c);
     const fieldsEl = q('fields'); const storyEl = q('story'); const titleEl = q('title'); const countEl = q('count');
     let idx = 0; let inputs = [];
@@ -59,7 +59,7 @@
         const wrap = document.createElement('div'); wrap.className = 'ik-mad-libs__field';
         const label = document.createElement('label'); label.className = 'ik-mad-libs__label'; label.textContent = (i + 1) + '. ' + b[0];
         const input = document.createElement('input'); input.className = 'ik-mad-libs__input'; input.type = 'text'; input.maxLength = 28;
-        input.id = 'ik-mad-libs-' + i; label.htmlFor = input.id; input.addEventListener('input', renderStory);
+        input.id = 'ik-mad-libs-' + inst + '-' + i; label.htmlFor = input.id; input.addEventListener('input', renderStory);
         wrap.appendChild(label); wrap.appendChild(input); fieldsEl.appendChild(wrap); inputs.push(input);
       });
       renderStory();

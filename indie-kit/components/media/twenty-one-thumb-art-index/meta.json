@@ -1,0 +1,27 @@
+{
+  "id": "media/twenty-one-thumb-art-index",
+  "name": "Twenty-one thumbnail art index",
+  "category": "media",
+  "pattern": "art-gallery-wall",
+  "summary": "A graph-paper grid of 21 titled SVG thumbnails that open in a steppable viewer with medium and year.",
+  "tags": ["gallery", "art", "thumbnails", "portfolio", "viewer", "grid"],
+  "aesthetics": ["handmade", "stationery", "zine"],
+  "provenance": "observed",
+  "sources": [{"site": "daliwali.neocities.org", "url": "https://daliwali.neocities.org/", "note": "An art section showed about twenty-one thumbnails, each with its own title."}],
+  "tokens": {
+    "--ik-font": "body font",
+    "--ik-hand": "heading font",
+    "--ik-paper": "graph paper colour",
+    "--ik-grid-line": "graph line colour",
+    "--ik-ink": "text colour",
+    "--ik-accent": "heading colour",
+    "--ik-tape": "tape colour",
+    "--ik-card": "thumbnail card colour",
+    "--ik-card-edge": "thumbnail border colour",
+    "--ik-size": "minimum thumbnail width"
+  },
+  "slots": ["heading and count line", "thumbnail pictures", "titles, media and years"],
+  "js": true,
+  "motion": "css",
+  "a11y": "Thumbnails are buttons named by title; the viewer is a modal dialog with focus trap, arrow keys and Escape; hover lift is removed under reduced motion."
+}

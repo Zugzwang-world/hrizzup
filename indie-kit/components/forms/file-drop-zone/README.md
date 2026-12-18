@@ -33,6 +33,6 @@ Dropping, or choosing via the picker, adds rows up to the limit. Each row fills 
 Hatch is `role="button"` with `tabindex="0"`, Enter and Space open the picker, status text is in a live list, remove buttons have names with the file name.
 
 ## Remix ideas
-- A Win95-style "Copying files..." dialog with flying paper animation.
+- A Win9x-style "Copying files..." dialog with flying paper animation.
 - A black-and-neon cyber vault with a scanning line.
 - A cottagecore seed packet slot where each file becomes a pressed flower.

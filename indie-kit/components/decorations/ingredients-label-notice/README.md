@@ -2,7 +2,7 @@
 A food-packet "Site Facts" label that lists what a site contains and what it asks of the visitor.
 
 ## What it is
-The technical notice many hand-made sites put at the door (autoplay sound, iframes, JavaScript, no ads, minimum width, recommended browser, not for young children) rebuilt as a nutrition-style label stuck to a cardboard box. Two rows check you live: your window width against the minimum, and whether your browser is the recommended one. A checkbox unlocks the "Enter the site" link.
+The technical notice many hand-made sites put at the door (autoplay sound, iframes, JavaScript, no ads, minimum width, recommended browser, not for young children) rebuilt as a nutrition-style label stuck to a cardboard box. Two rows check you live: your window width against the minimum, and whether your browser is fresh enough (a feature test for grid and aspect-ratio, never a brand sniff). A checkbox unlocks the "Enter the site" link.
 
 ## Seen on
 [dokode.moe](https://dokode.moe/) shows a technical notice with this list of requirements. This is an original rebuild of the idea, with our own label design and copy.
@@ -26,7 +26,7 @@ The technical notice many hand-made sites put at the door (autoplay sound, ifram
 Slots: the rows and their values, `data-ik-min-width`, the small print.
 
 ## Behaviour
-The script reads the window width and browser name on load and on resize (debounced), colours the two rows and writes a friendly verdict. The link stays disabled until the box is ticked. Nothing is stored. Reduced motion removes the nudge on the enabled link.
+The script reads the window width and tests two CSS features on load and on resize (debounced), colours the two rows and writes a friendly verdict. The link stays disabled until the box is ticked. Nothing is stored. Reduced motion removes the nudge on the enabled link.
 
 ## Accessibility
 Plain list markup, a polite live region for the verdict, and a native checkbox. The disabled link uses `aria-disabled` and explains itself when pressed. Text is near-black on cream.

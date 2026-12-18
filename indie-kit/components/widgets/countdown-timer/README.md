@@ -5,7 +5,7 @@ An arcade-scoreboard countdown to a date, in days, hours, minutes and seconds, w
 Four chunky digit boxes counting down to an event. The demo repeats every year (21 June), so it never goes stale; use a fixed date for one-off events.
 
 ## Seen on
-Common indie-web pattern.
+Common indie-web pattern; no single source.
 
 ## Anatomy
 - `.ik-countdown-timer` - root, tokens, `data-ik-*` config

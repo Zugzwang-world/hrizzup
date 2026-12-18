@@ -1,0 +1,195 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Pocket Attic - Win98 scrapbook widget page - indie-kit</title>
+<link rel="stylesheet" href="style.css">
+</head>
+<body class="ik-demo">
+<main class="ik-demo__stage">
+<!-- ik:start -->
+<div class="ik-win98-scrapbook-widget-page">
+  <header class="ik-win98-scrapbook-widget-page__header">
+    <div class="ik-win98-scrapbook-widget-page__titlebar"><span class="ik-win98-scrapbook-widget-page__titleicon" aria-hidden="true">&#9638;</span><span>POCKET ATTIC - a very large heap of my stuff</span><span class="ik-win98-scrapbook-widget-page__tbtns" aria-hidden="true"><i>_</i><i>&#9633;</i><i>x</i></span></div>
+    <div class="ik-win98-scrapbook-widget-page__banner">
+      <h1 class="ik-win98-scrapbook-widget-page__sitename">Pocket Attic</h1>
+      <p class="ik-win98-scrapbook-widget-page__tagline">dust, doodles, a small cow situation &amp; one (1) minesweeper</p>
+    </div>
+  </header>
+
+  <nav class="ik-win98-scrapbook-widget-page__nav" aria-label="Sections">
+    <section class="ik-win98-scrapbook-widget-page__navbox"><h2><span aria-hidden="true">&#128214;</span> About</h2>
+      <ul><li><a href="#" aria-current="page">Who is Wren?</a></li><li><a href="#">This computer</a></li><li><a href="#">Contact (carrier pigeon)</a></li></ul></section>
+    <section class="ik-win98-scrapbook-widget-page__navbox"><h2><span aria-hidden="true">&#9961;</span> Shrines</h2>
+      <ul><li><a href="#">Toast shrine</a></li><li><a href="#">Lighthouse shrine</a></li><li><a href="#">Left-sock shrine</a></li></ul></section>
+    <section class="ik-win98-scrapbook-widget-page__navbox"><h2><span aria-hidden="true">&#128193;</span> Scrapbook</h2>
+      <ul><li><a href="#">Ticket stubs</a></li><li><a href="#">Bus-window photos</a></li><li><a href="#">Pressed leaves</a></li></ul></section>
+    <section class="ik-win98-scrapbook-widget-page__navbox"><h2><span aria-hidden="true">&#9998;</span> Writings</h2>
+      <ul><li><a href="#">Tiny essays</a></li><li><a href="#">Bad poems</a></li><li><a href="#">Dream log</a></li></ul></section>
+    <section class="ik-win98-scrapbook-widget-page__navbox"><h2><span aria-hidden="true">&#128075;</span> Goodbye</h2>
+      <ul><li><a href="#">Guestbook</a></li><li><a href="#">Leave a doodle</a></li><li><a href="#">Close the attic</a></li></ul></section>
+  </nav>
+
+  <section class="ik-win98-scrapbook-widget-page__intro">
+    <h2>Hi, I'm Wren, and this is my attic.</h2>
+    <p>Everything I ever liked is up here, in boxes with no labels. Scroll down to find a radio, a poll, a drawing pad that anyone may scribble on, and a cow name machine I will not apologise for. Please wipe your feet on the welcome mat (it is a gif).</p>
+  </section>
+
+  <section class="ik-win98-scrapbook-widget-page__notice" aria-labelledby="win98-scrapbook-widget-page-notice">
+    <div class="ik-win98-scrapbook-widget-page__notice-art" aria-hidden="true">
+      <svg viewBox="0 0 48 48" width="56" height="56" xmlns="http://www.w3.org/2000/svg"><g stroke="#111" stroke-width="2" fill="none" stroke-linecap="round"><path d="M24 4v14"/><path d="M8 14l9 9M40 14l-9 9M5 30l11-4M43 30l-11-4M10 42l9-10M38 42l-9-10"/></g><ellipse cx="24" cy="28" rx="8" ry="10" fill="#111"/><circle cx="21" cy="25" r="2" fill="#c33"/><circle cx="27" cy="25" r="2" fill="#c33"/></svg>
+    </div>
+    <div>
+      <h2 id="win98-scrapbook-widget-page-notice">Before you proceed...</h2>
+      <ul>
+        <li>The spider in the corner is called Gerald. He is fine. You are fine.</li>
+        <li>Some pages open in a new window. Some of those windows are sad.</li>
+        <li>No hotlinking my pictures, please - take a copy and say hi.</li>
+        <li>If something is broken, it was like that when I got here.</li>
+      </ul>
+    </div>
+  </section>
+
+  <div class="ik-win98-scrapbook-widget-page__grid">
+    <section class="ik-win98-scrapbook-widget-page__panel ik-win98-scrapbook-widget-page__player" aria-labelledby="win98-scrapbook-widget-page-player">
+      <h2 class="ik-win98-scrapbook-widget-page__ptitle" id="win98-scrapbook-widget-page-player">Now on the attic radio</h2>
+      <div class="ik-win98-scrapbook-widget-page__playerbody">
+        <div class="ik-win98-scrapbook-widget-page__art" data-art></div>
+        <div class="ik-win98-scrapbook-widget-page__playertext">
+          <p class="ik-win98-scrapbook-widget-page__track" data-track>...</p>
+          <p class="ik-win98-scrapbook-widget-page__artist" data-artist></p>
+          <p class="ik-win98-scrapbook-widget-page__time"><span data-elapsed>0:00</span> <span class="ik-win98-scrapbook-widget-page__bar"><span data-bar></span></span> <span data-length>0:00</span></p>
+        </div>
+        <button type="button" class="ik-win98-scrapbook-widget-page__btn" data-refresh aria-label="Refresh: pull another song">&#8635;</button>
+      </div>
+    </section>
+
+    <section class="ik-win98-scrapbook-widget-page__panel ik-win98-scrapbook-widget-page__currently" aria-labelledby="win98-scrapbook-widget-page-currently">
+      <h2 class="ik-win98-scrapbook-widget-page__ptitle" id="win98-scrapbook-widget-page-currently">Currently...</h2>
+      <dl class="ik-win98-scrapbook-widget-page__cur">
+        <dt>Watching</dt><dd data-watching>loading</dd>
+        <dt>Playing</dt><dd data-playing>loading</dd>
+        <dt>Eating</dt><dd data-eating>loading</dd>
+      </dl>
+    </section>
+
+    <section class="ik-win98-scrapbook-widget-page__panel ik-win98-scrapbook-widget-page__time-widget" aria-labelledby="win98-scrapbook-widget-page-time">
+      <h2 class="ik-win98-scrapbook-widget-page__ptitle" id="win98-scrapbook-widget-page-time">Where you at?</h2>
+      <p class="ik-win98-scrapbook-widget-page__stopped">You stopped by from <strong data-place>somewhere</strong> at <strong data-clock>--:--</strong>.</p>
+      <p class="ik-win98-scrapbook-widget-page__icons"><span data-daypart></span> <span data-weather></span> <span data-moon></span></p>
+      <p class="ik-win98-scrapbook-widget-page__small" data-timenote></p>
+    </section>
+
+    <section class="ik-win98-scrapbook-widget-page__panel ik-win98-scrapbook-widget-page__poll" aria-labelledby="win98-scrapbook-widget-page-poll">
+      <h2 class="ik-win98-scrapbook-widget-page__ptitle" id="win98-scrapbook-widget-page-poll">Poll of the week</h2>
+      <form data-poll>
+        <fieldset><legend>Which operating system do you use?</legend>
+          <label><input type="radio" name="win98-scrapbook-widget-page-os" value="0"> Windows something</label>
+          <label><input type="radio" name="win98-scrapbook-widget-page-os" value="1"> A Mac, a nice one</label>
+          <label><input type="radio" name="win98-scrapbook-widget-page-os" value="2"> Linux (I will tell you)</label>
+          <label><input type="radio" name="win98-scrapbook-widget-page-os" value="3"> A toaster with ambitions</label>
+        </fieldset>
+        <p class="ik-win98-scrapbook-widget-page__row"><button type="submit" class="ik-win98-scrapbook-widget-page__btn">Vote</button> <button type="button" class="ik-win98-scrapbook-widget-page__btn" data-results>Results</button></p>
+        <div class="ik-win98-scrapbook-widget-page__results" data-resultsbox aria-live="polite"></div>
+      </form>
+    </section>
+
+    <section class="ik-win98-scrapbook-widget-page__panel ik-win98-scrapbook-widget-page__webring" aria-labelledby="win98-scrapbook-widget-page-ring">
+      <h2 class="ik-win98-scrapbook-widget-page__ptitle" id="win98-scrapbook-widget-page-ring">Ring of Odd Attics</h2>
+      <div class="ik-win98-scrapbook-widget-page__dialog">
+        <p class="ik-win98-scrapbook-widget-page__dialogtext"><span class="ik-win98-scrapbook-widget-page__dialogicon" aria-hidden="true">?</span> Do you wish to leave this attic for another attic?</p>
+        <p class="ik-win98-scrapbook-widget-page__ringnow" data-ringnow aria-live="polite">You are at: Pocket Attic</p>
+        <p class="ik-win98-scrapbook-widget-page__row"><button type="button" class="ik-win98-scrapbook-widget-page__btn" data-ring="-1">Previous</button> <button type="button" class="ik-win98-scrapbook-widget-page__btn" data-ring="0">Random</button> <button type="button" class="ik-win98-scrapbook-widget-page__btn" data-ring="1">Next</button></p>
+      </div>
+    </section>
+
+    <section class="ik-win98-scrapbook-widget-page__panel ik-win98-scrapbook-widget-page__cow" aria-labelledby="win98-scrapbook-widget-page-cow">
+      <h2 class="ik-win98-scrapbook-widget-page__ptitle" id="win98-scrapbook-widget-page-cow">Cow name generator</h2>
+      <p><button type="button" class="ik-win98-scrapbook-widget-page__btn ik-win98-scrapbook-widget-page__btn--big" data-moo>Moo!</button></p>
+      <p class="ik-win98-scrapbook-widget-page__cowname" data-cowname aria-live="polite">press the button, meet your cow</p>
+      <pre class="ik-win98-scrapbook-widget-page__cowsay" data-cowsay aria-hidden="true"></pre>
+    </section>
+
+    <section class="ik-win98-scrapbook-widget-page__panel ik-win98-scrapbook-widget-page__trash" aria-labelledby="win98-scrapbook-widget-page-trash">
+      <h2 class="ik-win98-scrapbook-widget-page__ptitle" id="win98-scrapbook-widget-page-trash">Pockets &amp; bin</h2>
+      <p class="ik-win98-scrapbook-widget-page__row"><button type="button" class="ik-win98-scrapbook-widget-page__btn" data-empty>Empty your pockets</button> <button type="button" class="ik-win98-scrapbook-widget-page__btn" data-throw>Throw out the trash</button></p>
+      <ul class="ik-win98-scrapbook-widget-page__pockets" data-pockets aria-live="polite"><li class="ik-win98-scrapbook-widget-page__muted">(your pockets are full of secrets)</li></ul>
+      <p class="ik-win98-scrapbook-widget-page__small">Bin has eaten <strong data-binfill>0</strong> things this visit.</p>
+    </section>
+
+    <section class="ik-win98-scrapbook-widget-page__panel ik-win98-scrapbook-widget-page__mines" id="win98-scrapbook-widget-page-mines" aria-labelledby="win98-scrapbook-widget-page-minesh">
+      <h2 class="ik-win98-scrapbook-widget-page__ptitle" id="win98-scrapbook-widget-page-minesh">winmine.exe - Dust Sweeper</h2>
+      <div class="ik-win98-scrapbook-widget-page__minehead">
+        <span class="ik-win98-scrapbook-widget-page__lcd" data-minesleft aria-label="mines left">010</span>
+        <button type="button" class="ik-win98-scrapbook-widget-page__btn ik-win98-scrapbook-widget-page__face" data-face aria-label="New game">:)</button>
+        <span class="ik-win98-scrapbook-widget-page__lcd" data-minetime aria-label="seconds">000</span>
+      </div>
+      <div class="ik-win98-scrapbook-widget-page__minegrid" data-minegrid role="grid" aria-label="Minesweeper board"></div>
+      <p class="ik-win98-scrapbook-widget-page__row"><button type="button" class="ik-win98-scrapbook-widget-page__btn" data-flagmode aria-pressed="false">Flag mode: off</button></p>
+      <p class="ik-win98-scrapbook-widget-page__small">Click to dig. Right-click or use flag mode to plant a flag.</p>
+    </section>
+
+    <section class="ik-win98-scrapbook-widget-page__panel ik-win98-scrapbook-widget-page__draw" aria-labelledby="win98-scrapbook-widget-page-draw">
+      <h2 class="ik-win98-scrapbook-widget-page__ptitle" id="win98-scrapbook-widget-page-draw">DRAW 4 ME!</h2>
+      <canvas class="ik-win98-scrapbook-widget-page__canvas" width="300" height="200" data-canvas aria-label="Drawing canvas. Draw with a pointer."></canvas>
+      <div class="ik-win98-scrapbook-widget-page__tools">
+        <button type="button" class="ik-win98-scrapbook-widget-page__btn" data-tool="pen" aria-pressed="true">Pen</button>
+        <button type="button" class="ik-win98-scrapbook-widget-page__btn" data-tool="eraser" aria-pressed="false">Eraser</button>
+        <button type="button" class="ik-win98-scrapbook-widget-page__btn" data-tool="fill" aria-pressed="false">Fill</button>
+        <label class="ik-win98-scrapbook-widget-page__size">Size <input type="range" min="1" max="18" value="4" data-size></label>
+      </div>
+      <div class="ik-win98-scrapbook-widget-page__swatches" data-swatches role="group" aria-label="Colours"></div>
+      <div class="ik-win98-scrapbook-widget-page__tools">
+        <button type="button" class="ik-win98-scrapbook-widget-page__btn" data-undo>Undo</button>
+        <button type="button" class="ik-win98-scrapbook-widget-page__btn" data-clear>Clear</button>
+        <button type="button" class="ik-win98-scrapbook-widget-page__btn" data-submit>Submit</button>
+        <button type="button" class="ik-win98-scrapbook-widget-page__btn" data-download>Download</button>
+      </div>
+    </section>
+
+    <section class="ik-win98-scrapbook-widget-page__panel ik-win98-scrapbook-widget-page__doodles" aria-labelledby="win98-scrapbook-widget-page-doodles">
+      <h2 class="ik-win98-scrapbook-widget-page__ptitle" id="win98-scrapbook-widget-page-doodles">Doodlez (by you lot)</h2>
+      <ul class="ik-win98-scrapbook-widget-page__wall" data-wall>
+        <li><figure><svg viewBox="0 0 120 80" xmlns="http://www.w3.org/2000/svg" role="img" aria-label="A smiling sun over a hill"><rect width="120" height="80" fill="#fff"/><circle cx="90" cy="20" r="11" fill="#f5c400"/><path d="M0 70q30-30 70-8t50-6v24H0z" fill="#4a9d3f"/><path d="M84 38l-4 5m10-6v6m8-3l4 4" stroke="#f5c400" stroke-width="3"/></svg><figcaption>sun, by Mo</figcaption></figure></li>
+        <li><figure><svg viewBox="0 0 120 80" xmlns="http://www.w3.org/2000/svg" role="img" aria-label="A lopsided house"><rect width="120" height="80" fill="#fff"/><path d="M30 40l32-24 30 26v32H30z" fill="#d9534f" stroke="#222" stroke-width="2"/><rect x="52" y="48" width="14" height="26" fill="#6b4a2b"/><rect x="72" y="48" width="12" height="10" fill="#7ec8ff" stroke="#222"/></svg><figcaption>house (wonky), by pip_pip</figcaption></figure></li>
+        <li><figure><svg viewBox="0 0 120 80" xmlns="http://www.w3.org/2000/svg" role="img" aria-label="A cat with a long tail"><rect width="120" height="80" fill="#fff"/><ellipse cx="55" cy="52" rx="26" ry="16" fill="#777"/><circle cx="82" cy="40" r="12" fill="#777"/><path d="M76 30l2-9 6 7m4-2l5-7 2 10" fill="#777"/><path d="M30 56q-20-4-14-24" stroke="#777" stroke-width="5" fill="none"/><circle cx="79" cy="39" r="1.6"/><circle cx="87" cy="39" r="1.6"/></svg><figcaption>cat, by anon</figcaption></figure></li>
+      </ul>
+    </section>
+  </div>
+
+  <section class="ik-win98-scrapbook-widget-page__buttons" aria-labelledby="win98-scrapbook-widget-page-buttons">
+    <h2 class="ik-win98-scrapbook-widget-page__ptitle" id="win98-scrapbook-widget-page-buttons">Link to the attic</h2>
+    <p class="ik-win98-scrapbook-widget-page__btnrow">
+      <a href="#" class="ik-win98-scrapbook-widget-page__b88 ik-win98-scrapbook-widget-page__b88--a">POCKET<br>ATTIC</a>
+      <a href="#" class="ik-win98-scrapbook-widget-page__b88 ik-win98-scrapbook-widget-page__b88--b">dust &amp; doodles</a>
+      <a href="#" class="ik-win98-scrapbook-widget-page__b88 ik-win98-scrapbook-widget-page__b88--c">cow-ready</a>
+      <a href="#" class="ik-win98-scrapbook-widget-page__b88 ik-win98-scrapbook-widget-page__b88--d">best in 800x600</a>
+    </p>
+    <label for="win98-scrapbook-widget-page-code">Copy this code onto your own page:</label>
+    <textarea id="win98-scrapbook-widget-page-code" class="ik-win98-scrapbook-widget-page__code" rows="3" readonly data-code>&lt;a href="/"&gt;&lt;img src="pocket-attic-88x31.gif" width="88" height="31" alt="Pocket Attic"&gt;&lt;/a&gt;</textarea>
+    <p class="ik-win98-scrapbook-widget-page__row"><button type="button" class="ik-win98-scrapbook-widget-page__btn" data-copy>Copy code</button> <span class="ik-win98-scrapbook-widget-page__small" data-copied aria-live="polite"></span></p>
+  </section>
+
+  <section class="ik-win98-scrapbook-widget-page__desktop" aria-labelledby="win98-scrapbook-widget-page-desk">
+    <h2 class="ik-win98-scrapbook-widget-page__ptitle" id="win98-scrapbook-widget-page-desk">My Attic (C:)</h2>
+    <ul class="ik-win98-scrapbook-widget-page__icongrid">
+      <li><a href="#win98-scrapbook-widget-page-mines"><span aria-hidden="true">&#128163;</span>winmine.exe</a></li>
+      <li><a href="#"><span aria-hidden="true">&#128193;</span>New Folder</a></li>
+      <li><a href="#"><span aria-hidden="true">&#128196;</span>readme.txt</a></li>
+      <li><a href="#"><span aria-hidden="true">&#128308;</span>cow.exe</a></li>
+      <li><a href="#"><span aria-hidden="true">&#128190;</span>save_me.dat</a></li>
+      <li><a href="#"><span aria-hidden="true">&#128465;</span>Bin</a></li>
+    </ul>
+  </section>
+
+  <footer class="ik-win98-scrapbook-widget-page__footer">
+    <p>Best viewed with a window you can resize. Made by hand on a rainy Tuesday. &copy; Wren, forever-ish.</p>
+    <p class="ik-win98-scrapbook-widget-page__small">Visitors this session: <strong data-visits>1</strong></p>
+  </footer>
+</div>
+<!-- ik:end -->
+</main>
+<script src="script.js"></script>
+</body>
+</html>

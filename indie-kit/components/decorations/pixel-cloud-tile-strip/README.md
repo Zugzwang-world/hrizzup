@@ -11,7 +11,7 @@ A repeated-texture header: one cloud tile is defined as an inline SVG symbol and
 - `.ik-pixel-cloud-tile-strip` - root (the whole header) and tokens; `data-ik-tiles` sets the count
 - `__defs` - hidden SVG holding the `ik-pcts-tile` symbol
 - `__strip` and `__tile` - the grid and each tile (`--ik-i` staggers the bob)
-- `__body`, `__title`, `__tag`, `__nav`, `__text`, `__controls`, `__btn` - the page content under the sky
+- `__body`, `__title`, `__tag`, `__nav`, `__text`, `__log` (a dated weather diary), `__controls`, `__btn` - the page content under the sky
 
 ## Customise
 | Token | Controls |

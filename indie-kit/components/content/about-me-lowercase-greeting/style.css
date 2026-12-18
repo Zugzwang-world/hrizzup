@@ -1,0 +1,105 @@
+/* Demo backdrop: a murky pond with drifting reed stripes. */
+.ik-demo { margin: 0; }
+.ik-demo__stage {
+  min-height: 100vh;
+  box-sizing: border-box;
+  display: grid;
+  place-items: center;
+  padding: 24px;
+  background-color: #1e3a2f;
+  background-image:
+    repeating-linear-gradient(100deg, rgba(255,255,255,.04) 0 2px, transparent 2px 28px),
+    radial-gradient(circle at 20% 80%, #2f5a43 0 40px, transparent 41px),
+    radial-gradient(circle at 85% 20%, #2f5a43 0 30px, transparent 31px);
+}
+
+.ik-about-me-lowercase-greeting {
+  --ik-font: "Trebuchet MS", Verdana, sans-serif;
+  --ik-bg: #efe6c8;
+  --ik-ink: #2a2a1f;
+  --ik-accent: #c8553d;
+  --ik-pond: #a8d08d;
+  --ik-border: #24412e;
+  --ik-chip: #fff8dc;
+  --ik-greet-size: clamp(22px, 4.6vw, 40px);
+  display: grid;
+  grid-template-columns: minmax(0, 4fr) minmax(0, 7fr);
+  gap: clamp(14px, 3vw, 32px);
+  align-items: center;
+  width: min(100%, 840px);
+  box-sizing: border-box;
+  padding: clamp(16px, 3.5vw, 34px);
+  font-family: var(--ik-font);
+  color: var(--ik-ink);
+  background: var(--ik-bg);
+  border: 4px solid var(--ik-border);
+  border-radius: 46% 54% 52% 48% / 8% 10% 8% 10%;
+  box-shadow: 8px 8px 0 #0f221a;
+}
+.ik-about-me-lowercase-greeting__pond {
+  background:
+    radial-gradient(ellipse at 50% 90%, rgba(255,255,255,.35) 0 18%, transparent 19%),
+    var(--ik-pond);
+  border: 3px solid var(--ik-border);
+  border-radius: 50%;
+  padding: 8% 6% 4%;
+  aspect-ratio: 1 / 0.9;
+  display: grid;
+  place-items: center;
+}
+.ik-about-me-lowercase-greeting__critter { width: 90%; height: auto; display: block; }
+.ik-about-me-lowercase-greeting__pupil { transition: transform 0.2s; }
+.ik-about-me-lowercase-greeting--poked .ik-about-me-lowercase-greeting__critter { animation: ik-about-me-lowercase-greeting-hop 0.5s ease-out; }
+.ik-about-me-lowercase-greeting__greet {
+  margin: 0 0 8px;
+  font-size: var(--ik-greet-size);
+  line-height: 1.12;
+  font-weight: 700;
+  letter-spacing: -0.01em;
+  color: var(--ik-border);
+}
+.ik-about-me-lowercase-greeting__me { margin: 0 0 14px; font-size: clamp(15px, 2.2vw, 18px); line-height: 1.45; }
+.ik-about-me-lowercase-greeting__facts { margin: 0 0 16px; display: grid; gap: 6px; }
+.ik-about-me-lowercase-greeting__facts div {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 4px 10px;
+  align-items: baseline;
+  background: var(--ik-chip);
+  padding: 5px 10px;
+  border-left: 5px solid var(--ik-accent);
+  font-size: clamp(14px, 2vw, 16px);
+}
+.ik-about-me-lowercase-greeting__facts dt { font-weight: 700; color: var(--ik-accent); min-width: 5.5em; }
+.ik-about-me-lowercase-greeting__facts dd { margin: 0; }
+.ik-about-me-lowercase-greeting__row { display: flex; flex-wrap: wrap; gap: 8px; }
+.ik-about-me-lowercase-greeting__poke,
+.ik-about-me-lowercase-greeting__link {
+  font: inherit;
+  font-size: 15px;
+  padding: 6px 14px;
+  border: 3px solid var(--ik-border);
+  border-radius: 999px;
+  color: var(--ik-border);
+  background: var(--ik-chip);
+  text-decoration: none;
+  cursor: pointer;
+}
+.ik-about-me-lowercase-greeting__poke { background: var(--ik-accent); color: #fff; font-weight: 700; }
+.ik-about-me-lowercase-greeting__poke:hover,
+.ik-about-me-lowercase-greeting__link:hover { background: var(--ik-border); color: #fff; }
+.ik-about-me-lowercase-greeting__poke:focus-visible,
+.ik-about-me-lowercase-greeting__link:focus-visible { outline: 3px solid var(--ik-ink); outline-offset: 2px; }
+@keyframes ik-about-me-lowercase-greeting-hop {
+  0% { transform: translateY(0) scale(1); }
+  40% { transform: translateY(-14px) scale(1.04, 0.96); }
+  100% { transform: translateY(0) scale(1); }
+}
+@media (max-width: 600px) {
+  .ik-about-me-lowercase-greeting { grid-template-columns: minmax(0, 1fr); border-radius: 18px; }
+  .ik-about-me-lowercase-greeting__pond { max-width: 220px; margin: 0 auto; width: 100%; }
+}
+@media (prefers-reduced-motion: reduce) {
+  .ik-about-me-lowercase-greeting--poked .ik-about-me-lowercase-greeting__critter { animation: none; }
+  .ik-about-me-lowercase-greeting__pupil { transition: none; }
+}

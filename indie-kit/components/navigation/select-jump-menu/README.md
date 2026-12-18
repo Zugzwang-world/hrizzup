@@ -36,4 +36,4 @@ A real label tied to a native `<select>` with `<optgroup>`s, and a real button; 
 ## Remix ideas
 - Terminal prompt: `cd /pages/` with a dashed select.
 - Pastel kawaii select with a star on the GO button.
-- A beveled grey Windows-style combo box.
+- A beveled grey win9x-look combo box.

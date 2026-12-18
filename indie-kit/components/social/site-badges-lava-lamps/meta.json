@@ -1,0 +1,29 @@
+{
+  "id": "social/site-badges-lava-lamps",
+  "name": "Lava lamp badge shelf",
+  "category": "social",
+  "pattern": "site-badges-made-with",
+  "summary": "A badge section where four CSS lava lamps bubble on a shelf you can switch on and off, above built-with and host buttons.",
+  "tags": ["badges", "lava lamp", "buttons", "built with", "animated", "retro"],
+  "aesthetics": ["maximalist", "handmade", "dreamcore"],
+  "provenance": "observed",
+  "sources": [
+    { "site": "anlucas.neocities.org", "url": "https://anlucas.neocities.org/", "note": "A badge section mixes animated lava-lamp pictures with built-with and hosting buttons." }
+  ],
+  "tokens": {
+    "--ik-font": "font stack",
+    "--ik-panel": "panel background",
+    "--ik-edge": "frame and title colour",
+    "--ik-text": "text colour",
+    "--ik-pink": "first lamp colour",
+    "--ik-lime": "second lamp colour",
+    "--ik-blue": "third lamp colour",
+    "--ik-amber": "fourth lamp colour",
+    "--ik-glow-speed": "time for one blob to rise"
+  },
+  "slots": ["title", "lamp colours and count", "button labels and links"],
+  "js": true,
+  "motion": "css",
+  "a11y": "Lamps are toggle buttons with aria-pressed and labels naming colour and state; blobs stop moving under reduced motion and when a lamp is off; badges are plain links.",
+  "seen_on": []
+}

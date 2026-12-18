@@ -1,0 +1,29 @@
+{
+  "id": "widgets/heart-digit-emotes",
+  "name": "Heart-digit emote counter",
+  "category": "widgets",
+  "pattern": "emote-count-digit-gifs",
+  "summary": "An emote-shop counter that shows the number as one coloured heart per digit, with a shelf of tiny faces and working buttons.",
+  "tags": ["counter", "emotes", "hearts", "digits", "kawaii", "svg"],
+  "aesthetics": ["kawaii", "handmade", "y2k"],
+  "provenance": "observed",
+  "sources": [{"site": "nukochannel.neocities.org", "url": "https://nukochannel.neocities.org/", "note": "The current number of emotes is shown as four heart-shaped digit pictures."}],
+  "tokens": {
+    "--ik-font": "all text",
+    "--ik-ink": "text and outline colour",
+    "--ik-panel": "card face",
+    "--ik-border": "card frame",
+    "--ik-heart-1": "heart colour, first place",
+    "--ik-heart-2": "heart colour, second place",
+    "--ik-heart-3": "heart colour, third place",
+    "--ik-heart-4": "heart colour, fourth place",
+    "--ik-heart-text": "digit colour",
+    "--ik-heart-size": "heart width",
+    "--ik-pop-time": "pop animation length"
+  },
+  "slots": ["shop banner", "title", "footer line", "start number (data-ik-count)", "digit count (data-ik-digits)"],
+  "js": true,
+  "motion": "css",
+  "a11y": "Number is read once as hidden text and the hearts are aria-hidden; buttons are real buttons; the pop is skipped under reduced motion.",
+  "seen_on": []
+}

@@ -78,14 +78,11 @@
 .ik-demo__button:focus-visible { outline: 2px dotted #000; outline-offset: -8px; }
 .ik-demo__rocket { display: block; max-width: 100%; height: auto; }
 .ik-demo__photo {
+  display: block;
   width: min(100%, 230px);
-  aspect-ratio: 16 / 10;
+  height: auto;
   border: 3px solid #101820;
-  background:
-    radial-gradient(circle at 80% 22%, #fff7c2 0 8%, transparent 9%),
-    linear-gradient(135deg, transparent 0 56%, #121a3a 56% 62%, transparent 62%) 20% 70% / 24% 30% no-repeat,
-    linear-gradient(135deg, transparent 0 56%, #121a3a 56% 62%, transparent 62%) 68% 74% / 20% 24% no-repeat,
-    linear-gradient(#0b1d4a 0 62%, #1d4f8c 62% 100%);
+  background: #0b1d4a;
 }
 .ik-demo__foot { margin: 8px 2px 0; font-size: 13px; }
 

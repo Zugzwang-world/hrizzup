@@ -1,0 +1,41 @@
+{
+  "title": "MEOWCO",
+  "fetched": [
+    "https://meowco.neocities.org/"
+  ],
+  "summary": "An entrance page to a trading-card-collecting site with a single ENTER button. Short and silly.",
+  "aesthetics": [
+    "splash",
+    "tcg"
+  ],
+  "palette": [],
+  "fonts": [],
+  "layout": "Entrance heading and button, then a partners list and copyright footer.",
+  "elements": [
+    {
+      "pattern": "splash-enter-page",
+      "category": "layouts",
+      "where": "https://meowco.neocities.org/",
+      "desc": "You Are Now Entering MEOWCO with an ENTER button.",
+      "standout": false
+    },
+    {
+      "pattern": "collection-shelf",
+      "category": "content",
+      "where": "https://meowco.neocities.org/",
+      "desc": "My TCG partners list naming cards by set.",
+      "standout": false
+    },
+    {
+      "pattern": "notice-warning-boxes",
+      "category": "content",
+      "where": "https://meowco.neocities.org/",
+      "desc": "Rights owner disclaimer footer.",
+      "standout": false
+    }
+  ],
+  "third_party": [],
+  "notable": "Card trade partners as a collection list.",
+  "site": "meowco.neocities.org",
+  "url": "https://meowco.neocities.org"
+}

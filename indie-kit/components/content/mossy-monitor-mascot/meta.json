@@ -1,0 +1,28 @@
+{
+  "id": "content/mossy-monitor-mascot",
+  "name": "Mossy monitor mascot",
+  "category": "content",
+  "pattern": "webmaster-says-box",
+  "summary": "A drawn frog mascot beside a moss-covered green-screen monitor that types out the webmaster's notes, with prev and next.",
+  "tags": ["webmaster", "mascot", "monitor", "welcome", "notes", "moss", "frog"],
+  "aesthetics": ["nature", "handmade", "terminal", "web1"],
+  "provenance": "observed",
+  "sources": [
+    { "site": "webforests.neocities.org", "url": "https://webforests.neocities.org/home", "note": "A mascot picture sits next to a moss-grown computer screen near the welcome text on the home page." }
+  ],
+  "tokens": {
+    "--ik-case": "monitor plastic",
+    "--ik-case-dark": "monitor plastic shade",
+    "--ik-moss": "moss base green",
+    "--ik-moss-light": "moss highlight and buttons",
+    "--ik-screen": "screen background",
+    "--ik-screen-text": "screen text colour",
+    "--ik-font": "font",
+    "--ik-type-time": "reserved typing pace"
+  },
+  "slots": ["mascot drawing and name", "notes (NOTES array in script.js)", "screen heading"],
+  "js": true,
+  "motion": "js",
+  "a11y": "The screen text is a polite live region and the prev and next controls are real buttons; the bobbing, blinking cursor, typing and eye-following all stop or become instant under reduced motion.",
+  "seen_on": []
+}

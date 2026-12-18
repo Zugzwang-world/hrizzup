@@ -32,6 +32,6 @@ No script. CSS only: cards tilt a little and straighten and lift on hover or key
 Real links in a labelled `nav`, with `rel="prev"` and `rel="next"`. The badge carries `aria-current="page"`. Decorative pictures and tape are hidden from screen readers.
 
 ## Remix ideas
-- Polaroid frames with handwriting captions and a washi-tape pattern.
+- Snapshot frames with handwriting captions and a washi-tape pattern.
 - Dark terminal look: two bracketed `[< prev]` and `[next >]` boxes with a blinking cursor.
 - Library due-date slips, with the entry number stamped in a purple ink.

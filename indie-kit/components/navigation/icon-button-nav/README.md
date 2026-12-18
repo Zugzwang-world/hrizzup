@@ -38,4 +38,4 @@ Icons are `aria-hidden`; each link is named by its visible label. Hover and keyb
 ## Remix ideas
 - Swap icons for tiny food items for a recipe site.
 - A single column down a sidebar with 24px icons.
-- Monochrome Game-Boy greens with a wiggling pointer hand.
+- Monochrome pea-soup handheld greens with a wiggling pointer hand.

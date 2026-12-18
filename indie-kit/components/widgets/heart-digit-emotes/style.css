@@ -1,0 +1,77 @@
+/* Demo backdrop: pastel polka-dot wallpaper. */
+.ik-demo { margin: 0; }
+.ik-demo__stage {
+  min-height: 100vh;
+  display: grid;
+  place-items: center;
+  padding: 20px;
+  box-sizing: border-box;
+  background-color: #ffe3ee;
+  background-image:
+    radial-gradient(#ffc1da 6px, transparent 7px),
+    radial-gradient(#fff 5px, transparent 6px);
+  background-size: 48px 48px;
+  background-position: 0 0, 24px 24px;
+}
+
+.ik-heart-digit-emotes {
+  --ik-font: "Comic Sans MS", "Comic Neue", "Chalkboard SE", cursive;
+  --ik-ink: #6b2a48;
+  --ik-panel: #fff8fb;
+  --ik-border: #f58ab4;
+  --ik-heart-1: #ff7aa8;
+  --ik-heart-2: #ffa57a;
+  --ik-heart-3: #7ad6b0;
+  --ik-heart-4: #b794f4;
+  --ik-heart-text: #ffffff;
+  --ik-heart-size: clamp(54px, 13vw, 124px);
+  --ik-pop-time: 0.45s;
+  font-family: var(--ik-font);
+  color: var(--ik-ink);
+  width: min(780px, 100%);
+  box-sizing: border-box;
+  text-align: center;
+  padding: clamp(14px, 3vw, 30px);
+  background: var(--ik-panel);
+  border: 4px dashed var(--ik-border);
+  border-radius: 28px;
+  box-shadow: 0 0 0 6px #fff, 0 0 0 10px var(--ik-border), 10px 12px 0 10px rgba(180, 70, 120, 0.25);
+}
+.ik-heart-digit-emotes__ribbon { margin: 0; font-size: clamp(12px, 2.2vw, 17px); letter-spacing: 0.12em; color: #c2457f; }
+.ik-heart-digit-emotes__title { margin: 4px 0 0; font-size: clamp(22px, 5vw, 40px); font-weight: bold; }
+.ik-heart-digit-emotes__number { margin: 10px 0; }
+.ik-heart-digit-emotes__sr { position: absolute; width: 1px; height: 1px; overflow: hidden; clip-path: inset(50%); white-space: nowrap; }
+.ik-heart-digit-emotes__hearts { display: inline-flex; justify-content: center; flex-wrap: nowrap; gap: clamp(0px, 1vw, 8px); }
+.ik-heart-digit-emotes__heart { width: var(--ik-heart-size); height: calc(var(--ik-heart-size) * 0.93); overflow: visible; filter: drop-shadow(3px 4px 0 rgba(150, 50, 100, 0.3)); }
+.ik-heart-digit-emotes__heart:nth-child(4n + 1) { --ik-fill: var(--ik-heart-1); }
+.ik-heart-digit-emotes__heart:nth-child(4n + 2) { --ik-fill: var(--ik-heart-2); }
+.ik-heart-digit-emotes__heart:nth-child(4n + 3) { --ik-fill: var(--ik-heart-3); }
+.ik-heart-digit-emotes__heart:nth-child(4n + 4) { --ik-fill: var(--ik-heart-4); }
+.ik-heart-digit-emotes__body { fill: var(--ik-fill); stroke: var(--ik-ink); stroke-width: 2.5; stroke-linejoin: round; }
+.ik-heart-digit-emotes__shine { fill: rgba(255, 255, 255, 0.6); }
+.ik-heart-digit-emotes__digit { fill: var(--ik-heart-text); stroke: var(--ik-ink); stroke-width: 1.6; paint-order: stroke; font: bold 30px var(--ik-font); text-anchor: middle; }
+.ik-heart-digit-emotes__heart--pop { transform-origin: 50% 60%; animation: ik-heart-digit-emotes-pop var(--ik-pop-time) cubic-bezier(0.3, 1.6, 0.5, 1); }
+.ik-heart-digit-emotes__shelf { list-style: none; margin: 0 auto 14px; padding: 8px; display: flex; flex-wrap: wrap; justify-content: center; gap: 8px; max-width: 560px; background: #ffe9f2; border: 3px solid var(--ik-border); border-radius: 14px; }
+.ik-heart-digit-emotes__emote {
+  position: relative; width: clamp(34px, 7vw, 48px); aspect-ratio: 1; border-radius: 50%;
+  background: var(--ik-bg, #ffd966); border: 2px solid var(--ik-ink);
+}
+.ik-heart-digit-emotes__emote::before, .ik-heart-digit-emotes__emote::after {
+  content: ""; position: absolute; top: 36%; width: 12%; height: 18%; background: var(--ik-ink); border-radius: 50%;
+}
+.ik-heart-digit-emotes__emote::before { left: 28%; }
+.ik-heart-digit-emotes__emote::after { right: 28%; }
+.ik-heart-digit-emotes__mouth { position: absolute; left: 33%; right: 33%; bottom: 20%; height: 20%; border: 2px solid var(--ik-ink); border-top: 0; border-radius: 0 0 40px 40px; }
+.ik-heart-digit-emotes__emote--o .ik-heart-digit-emotes__mouth { left: 40%; right: 40%; height: 22%; border: 2px solid var(--ik-ink); border-radius: 50%; }
+.ik-heart-digit-emotes__emote--flat .ik-heart-digit-emotes__mouth { height: 0; border-radius: 0; border-bottom: 0; border-top: 2px solid var(--ik-ink); }
+.ik-heart-digit-emotes__controls { display: flex; flex-wrap: wrap; gap: 8px; justify-content: center; }
+.ik-heart-digit-emotes__btn {
+  font: inherit; font-weight: bold; font-size: clamp(13px, 2.4vw, 16px); padding: 8px 14px; cursor: pointer;
+  color: var(--ik-ink); background: #ffe3ee; border: 3px solid var(--ik-ink); border-radius: 999px; box-shadow: 0 4px 0 var(--ik-ink);
+}
+.ik-heart-digit-emotes__btn:active { transform: translateY(3px); box-shadow: 0 1px 0 var(--ik-ink); }
+.ik-heart-digit-emotes__btn--main { background: var(--ik-heart-1); color: #3d0d26; }
+.ik-heart-digit-emotes__btn:focus-visible { outline: 3px solid var(--ik-heart-4); outline-offset: 3px; }
+.ik-heart-digit-emotes__foot { margin: 14px 0 0; font-size: clamp(11px, 1.9vw, 14px); }
+@keyframes ik-heart-digit-emotes-pop { 0% { transform: scale(0.6) rotate(-12deg); } 70% { transform: scale(1.12) rotate(4deg); } 100% { transform: scale(1) rotate(0); } }
+@media (prefers-reduced-motion: reduce) { .ik-heart-digit-emotes__heart--pop { animation: none; } }

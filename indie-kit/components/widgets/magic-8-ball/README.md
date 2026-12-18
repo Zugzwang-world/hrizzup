@@ -1,11 +1,11 @@
-# Magic 8-ball
+# Fortune eight-orb
 A glossy black fortune orb: type a question, shake it, and an answer floats up in the blue window with a small aside.
 
 ## What it is
 A pure CSS sphere with a window. Ask a question (or just press the ball), it shakes, and one of fifteen replies in the old yes/maybe/no spread appears, with a joke below.
 
 ## Seen on
-Common indie-web pattern.
+Common indie-web pattern; no single source.
 
 ## Anatomy
 - `.ik-magic-8-ball` - root panel and tokens

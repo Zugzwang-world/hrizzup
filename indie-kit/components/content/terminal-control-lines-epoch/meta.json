@@ -1,0 +1,28 @@
+{
+  "id": "content/terminal-control-lines-epoch",
+  "name": "Terminal control lines with epoch",
+  "category": "content",
+  "pattern": "terminal-output-block",
+  "summary": "A stack of terse KEY / VALUE control lines you can flip, topped by a big live epoch clock, with three phosphor tints.",
+  "tags": ["terminal", "status", "epoch", "controls", "toggles", "hud"],
+  "aesthetics": ["terminal", "cyber", "os-retro"],
+  "provenance": "observed",
+  "sources": [
+    { "site": "neocities.corru.observer", "url": "https://neocities.corru.observer/", "note": "Opens with a top stack of short command-like control lines and a numeric epoch value." }
+  ],
+  "tokens": {
+    "--ik-font": "monospace font",
+    "--ik-bg": "screen background",
+    "--ik-fg": "main text and glow colour",
+    "--ik-dim": "off and secondary colour",
+    "--ik-hot": "bright value colour",
+    "--ik-line-bg": "control line background",
+    "--ik-border": "frame colour",
+    "--ik-size": "line text size"
+  },
+  "slots": ["title and revision", "control lines (key, on text, off text)", "ready prompt"],
+  "js": true,
+  "motion": "js",
+  "a11y": "Each line is a toggle button with aria-pressed and a text value; the clock is not announced; the clock pauses while the tab is hidden; reduced motion stops the lamp and cursor.",
+  "seen_on": []
+}

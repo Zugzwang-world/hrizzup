@@ -39,6 +39,6 @@ The [hide]/[show] button collapses the contents list. Demo links are kept from j
 Contents list is a labelled nav with a show/hide button using aria-expanded; headings are in order; no animation.
 
 ## Remix ideas
-- Fandom-style wiki with a bright header and a dark mode.
+- Big fan-wiki look with a bright header and a dark mode.
 - Field guide entry for a plant with a Latin name box.
 - Library catalogue card look, all typewriter and index tabs.

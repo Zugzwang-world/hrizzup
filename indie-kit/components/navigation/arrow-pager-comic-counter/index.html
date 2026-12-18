@@ -1,0 +1,72 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Arrow pager with page counter - indie-kit</title>
+<link rel="stylesheet" href="style.css">
+</head>
+<body class="ik-demo">
+<main class="ik-demo__stage">
+<!-- ik:start -->
+<section class="ik-arrow-pager-comic-counter" aria-label="Comic: The Toast Incident" data-ik-start="1">
+  <h1 class="ik-arrow-pager-comic-counter__title">The Toast Incident <small>a comic by Wren</small></h1>
+  <div class="ik-arrow-pager-comic-counter__pages" aria-live="polite">
+    <figure class="ik-arrow-pager-comic-counter__page" data-ik-page>
+      <svg viewBox="0 0 360 220" xmlns="http://www.w3.org/2000/svg" role="img" aria-label="A sleepy bear in pyjamas stares at a toaster.">
+        <rect width="360" height="220" fill="#ffe9a8"/><rect y="150" width="360" height="70" fill="#d9a066"/>
+        <rect x="200" y="100" width="90" height="60" rx="8" fill="#9aa5b1" stroke="#222" stroke-width="3"/><rect x="215" y="92" width="22" height="12" fill="#222"/><rect x="250" y="92" width="22" height="12" fill="#222"/>
+        <ellipse cx="100" cy="140" rx="46" ry="52" fill="#8a5a3a" stroke="#222" stroke-width="3"/><circle cx="70" cy="96" r="14" fill="#8a5a3a" stroke="#222" stroke-width="3"/><circle cx="130" cy="96" r="14" fill="#8a5a3a" stroke="#222" stroke-width="3"/>
+        <path d="M82 128 h14 M110 128 h14" stroke="#222" stroke-width="4" stroke-linecap="round"/><ellipse cx="102" cy="148" rx="9" ry="6" fill="#222"/>
+        <rect x="20" y="10" width="170" height="40" rx="14" fill="#fff" stroke="#222" stroke-width="3"/><text x="105" y="36" text-anchor="middle" font-family="Trebuchet MS, sans-serif" font-size="15" fill="#222">mornings are a lie.</text>
+      </svg>
+      <figcaption>Page 1: a bear meets a toaster.</figcaption>
+    </figure>
+    <figure class="ik-arrow-pager-comic-counter__page" data-ik-page hidden>
+      <svg viewBox="0 0 360 220" xmlns="http://www.w3.org/2000/svg" role="img" aria-label="Two slices of toast fly out of the toaster in a burst of lines.">
+        <rect width="360" height="220" fill="#ffd1d1"/><g stroke="#e05a5a" stroke-width="3"><path d="M180 130 L180 10 M180 130 L90 30 M180 130 L270 30 M180 130 L40 90 M180 130 L320 90"/></g>
+        <rect x="120" y="140" width="120" height="70" rx="8" fill="#9aa5b1" stroke="#222" stroke-width="3"/>
+        <rect x="108" y="40" width="50" height="50" rx="10" fill="#e8b66a" stroke="#222" stroke-width="3" transform="rotate(-18 133 65)"/><rect x="204" y="30" width="50" height="50" rx="10" fill="#e8b66a" stroke="#222" stroke-width="3" transform="rotate(16 229 55)"/>
+        <text x="180" y="190" text-anchor="middle" font-family="Impact, sans-serif" font-size="34" fill="#fff" stroke="#222" stroke-width="2">PHWOOMP!</text>
+      </svg>
+      <figcaption>Page 2: the toast launches.</figcaption>
+    </figure>
+    <figure class="ik-arrow-pager-comic-counter__page" data-ik-page hidden>
+      <svg viewBox="0 0 360 220" xmlns="http://www.w3.org/2000/svg" role="img" aria-label="The bear catches a slice of toast on its nose.">
+        <rect width="360" height="220" fill="#cfe8ff"/><rect y="160" width="360" height="60" fill="#8fbf7a"/>
+        <ellipse cx="180" cy="150" rx="56" ry="58" fill="#8a5a3a" stroke="#222" stroke-width="3"/><circle cx="142" cy="102" r="15" fill="#8a5a3a" stroke="#222" stroke-width="3"/><circle cx="218" cy="102" r="15" fill="#8a5a3a" stroke="#222" stroke-width="3"/>
+        <circle cx="162" cy="135" r="6" fill="#222"/><circle cx="198" cy="135" r="6" fill="#222"/><ellipse cx="180" cy="158" rx="11" ry="8" fill="#222"/>
+        <rect x="160" y="132" width="40" height="40" rx="8" fill="#e8b66a" stroke="#222" stroke-width="3" transform="rotate(-10 180 152)" opacity="0.95"/>
+        <rect x="200" y="12" width="140" height="40" rx="14" fill="#fff" stroke="#222" stroke-width="3"/><text x="270" y="38" text-anchor="middle" font-family="Trebuchet MS, sans-serif" font-size="15" fill="#222">nose-catch. nailed it.</text>
+      </svg>
+      <figcaption>Page 3: a nose-catch.</figcaption>
+    </figure>
+    <figure class="ik-arrow-pager-comic-counter__page" data-ik-page hidden>
+      <svg viewBox="0 0 360 220" xmlns="http://www.w3.org/2000/svg" role="img" aria-label="The bear eats toast happily while the toaster smokes a little.">
+        <rect width="360" height="220" fill="#ffe9a8"/><rect y="150" width="360" height="70" fill="#d9a066"/>
+        <rect x="220" y="100" width="90" height="60" rx="8" fill="#9aa5b1" stroke="#222" stroke-width="3"/><path d="M250 90 q-10 -20 4 -32 q14 -12 2 -30 M280 90 q-10 -16 2 -26" fill="none" stroke="#777" stroke-width="5" stroke-linecap="round"/>
+        <ellipse cx="110" cy="140" rx="46" ry="52" fill="#8a5a3a" stroke="#222" stroke-width="3"/><circle cx="80" cy="96" r="14" fill="#8a5a3a" stroke="#222" stroke-width="3"/><circle cx="140" cy="96" r="14" fill="#8a5a3a" stroke="#222" stroke-width="3"/>
+        <path d="M90 126 q8 -8 16 0 M118 126 q8 -8 16 0" fill="none" stroke="#222" stroke-width="4" stroke-linecap="round"/><path d="M96 148 q14 14 28 0" fill="none" stroke="#222" stroke-width="4" stroke-linecap="round"/>
+        <rect x="20" y="10" width="190" height="40" rx="14" fill="#fff" stroke="#222" stroke-width="3"/><text x="115" y="36" text-anchor="middle" font-family="Trebuchet MS, sans-serif" font-size="15" fill="#222">ok. mornings are fine.</text>
+      </svg>
+      <figcaption>Page 4: the end (of the toast).</figcaption>
+    </figure>
+  </div>
+  <nav class="ik-arrow-pager-comic-counter__pager" aria-label="Comic pages">
+    <button type="button" class="ik-arrow-pager-comic-counter__btn" data-ik-dir="-1">
+      <svg class="ik-arrow-pager-comic-counter__arrow" viewBox="0 0 24 24" aria-hidden="true" xmlns="http://www.w3.org/2000/svg"><path d="M20 12 H6 M12 5 L5 12 L12 19" fill="none" stroke="currentColor" stroke-width="4" stroke-linecap="square"/></svg>
+      <span>Previous</span>
+    </button>
+    <p class="ik-arrow-pager-comic-counter__count"><b data-ik-now>1</b> / <span data-ik-total>4</span></p>
+    <button type="button" class="ik-arrow-pager-comic-counter__btn" data-ik-dir="1">
+      <span>Next</span>
+      <svg class="ik-arrow-pager-comic-counter__arrow" viewBox="0 0 24 24" aria-hidden="true" xmlns="http://www.w3.org/2000/svg"><path d="M4 12 H18 M12 5 L19 12 L12 19" fill="none" stroke="currentColor" stroke-width="4" stroke-linecap="square"/></svg>
+    </button>
+  </nav>
+  <p class="ik-arrow-pager-comic-counter__hint">tip: the left and right arrow keys turn pages too.</p>
+</section>
+<!-- ik:end -->
+</main>
+<script src="script.js"></script>
+</body>
+</html>

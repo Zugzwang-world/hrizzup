@@ -5,7 +5,7 @@ Overlapping rotated cards, taped photos, a ticket stub and a pressed flower on a
 A page laid out like a real scrapbook: every piece of content is a paper card tilted by its own angle, overlapping its neighbours with washi tape and pins. Three columns on wide screens, two under 680px, one under 440px (where tilt halves and overlaps vanish, so nothing is clipped).
 
 ## Seen on
-Common indie-web pattern.
+Common indie-web pattern; no single source.
 
 ## Anatomy
 - `.ik-scrapbook-collage` - root and tokens

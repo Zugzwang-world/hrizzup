@@ -90,7 +90,7 @@
   --ik-ease: linear;
   --ik-steps: 8;
   --ik-from: inset(0 100% 0 0);
-  animation: ik-clip-steps-reveal-run var(--ik-duration) steps(var(--ik-steps), end) var(--ik-delay) backwards;
+  animation: ik-clip-steps-reveal-run var(--ik-duration) steps(var(--ik-steps), end) calc(var(--ik-delay) + var(--ik-i, 0) * 0.12s) backwards;
 }
 .ik-clip-steps-reveal--across { --ik-from: inset(0 100% 0 0); }
 .ik-clip-steps-reveal--down { --ik-from: inset(0 0 100% 0); }
@@ -104,5 +104,5 @@
   to { opacity: 1; }
 }
 @media (prefers-reduced-motion: reduce) {
-  .ik-clip-steps-reveal.ik-clip-steps-reveal { animation: ik-clip-steps-reveal-soft 0.3s linear var(--ik-delay) backwards; }
+  .ik-clip-steps-reveal.ik-clip-steps-reveal { animation: ik-clip-steps-reveal-soft 0.3s linear calc(var(--ik-delay) + var(--ik-i, 0) * 0.12s) backwards; }
 }

@@ -1,0 +1,43 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Banner ad inquiry slot - indie-kit</title>
+<link rel="stylesheet" href="style.css">
+</head>
+<body class="ik-demo">
+<main class="ik-demo__stage">
+<!-- ik:start -->
+<aside class="ik-banner-ad-inquiry-slot" data-ik-size="468x60" aria-labelledby="ik-bai-title">
+  <p class="ik-banner-ad-inquiry-slot__label">Advertisement &mdash; kind of</p>
+  <h2 class="ik-banner-ad-inquiry-slot__title" id="ik-bai-title">Your banner could live here.</h2>
+  <p class="ik-banner-ad-inquiry-slot__text">This site has no trackers, no popups and about 340 loyal readers who still read footers. If you make something nice, I'd like to show it. Pick a size to see how it would sit.</p>
+  <div class="ik-banner-ad-inquiry-slot__sizes" role="group" aria-label="Banner size">
+    <button type="button" class="ik-banner-ad-inquiry-slot__size" data-size="468x60" aria-pressed="true">468 &times; 60</button>
+    <button type="button" class="ik-banner-ad-inquiry-slot__size" data-size="88x31" aria-pressed="false">88 &times; 31</button>
+    <button type="button" class="ik-banner-ad-inquiry-slot__size" data-size="120x240" aria-pressed="false">120 &times; 240</button>
+  </div>
+  <div class="ik-banner-ad-inquiry-slot__stage">
+    <div class="ik-banner-ad-inquiry-slot__slot" aria-label="Empty banner slot">
+      <span class="ik-banner-ad-inquiry-slot__slot-text">your banner here</span>
+      <span class="ik-banner-ad-inquiry-slot__slot-size">468 &times; 60</span>
+    </div>
+  </div>
+  <form class="ik-banner-ad-inquiry-slot__form">
+    <label class="ik-banner-ad-inquiry-slot__field">Your name or site
+      <input class="ik-banner-ad-inquiry-slot__input" name="who" type="text" autocomplete="off" placeholder="the tea-mug fan club" maxlength="40">
+    </label>
+    <button type="submit" class="ik-banner-ad-inquiry-slot__make">Write my message</button>
+  </form>
+  <div class="ik-banner-ad-inquiry-slot__draft" hidden>
+    <textarea class="ik-banner-ad-inquiry-slot__textarea" rows="4" readonly aria-label="Message draft to send to the site owner"></textarea>
+    <button type="button" class="ik-banner-ad-inquiry-slot__copy">Copy message</button>
+    <span class="ik-banner-ad-inquiry-slot__copied" role="status"></span>
+  </div>
+</aside>
+<!-- ik:end -->
+</main>
+<script src="script.js"></script>
+</body>
+</html>

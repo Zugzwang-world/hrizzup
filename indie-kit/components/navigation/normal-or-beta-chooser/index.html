@@ -1,0 +1,37 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Normal or beta chooser - indie-kit</title>
+<link rel="stylesheet" href="style.css">
+</head>
+<body class="ik-demo">
+<main class="ik-demo__stage">
+<!-- ik:start -->
+<nav class="ik-normal-or-beta-chooser" aria-labelledby="ik-chooser-title">
+  <h2 class="ik-normal-or-beta-chooser__title" id="ik-chooser-title">Which Pigeonpost would you like today?</h2>
+  <p class="ik-normal-or-beta-chooser__lede">Same chat, two speeds. You can switch back whenever you like; we will not be offended (the pigeons might).</p>
+  <ul class="ik-normal-or-beta-chooser__options">
+    <li class="ik-normal-or-beta-chooser__option ik-normal-or-beta-chooser__option--normal" data-ik-name="Normal">
+      <p class="ik-normal-or-beta-chooser__tag">Recommended</p>
+      <h3 class="ik-normal-or-beta-chooser__name">Normal</h3>
+      <p class="ik-normal-or-beta-chooser__gauge" aria-label="Stability: 5 out of 5"><span class="ik-normal-or-beta-chooser__pip ik-normal-or-beta-chooser__pip--on"></span><span class="ik-normal-or-beta-chooser__pip ik-normal-or-beta-chooser__pip--on"></span><span class="ik-normal-or-beta-chooser__pip ik-normal-or-beta-chooser__pip--on"></span><span class="ik-normal-or-beta-chooser__pip ik-normal-or-beta-chooser__pip--on"></span><span class="ik-normal-or-beta-chooser__pip ik-normal-or-beta-chooser__pip--on"></span></p>
+      <p class="ik-normal-or-beta-chooser__desc"><b>Rock steady.</b> Tested for weeks, updated once a month, and boring in the nicest possible way. If something breaks, it is a genuine surprise and we apologise.</p>
+      <a class="ik-normal-or-beta-chooser__use" href="#">Use Normal <span aria-hidden="true">&rarr;</span></a>
+    </li>
+    <li class="ik-normal-or-beta-chooser__option ik-normal-or-beta-chooser__option--beta" data-ik-name="Beta">
+      <p class="ik-normal-or-beta-chooser__tag">Adventurous</p>
+      <h3 class="ik-normal-or-beta-chooser__name">Beta</h3>
+      <p class="ik-normal-or-beta-chooser__gauge" aria-label="Stability: 2 out of 5"><span class="ik-normal-or-beta-chooser__pip ik-normal-or-beta-chooser__pip--on"></span><span class="ik-normal-or-beta-chooser__pip ik-normal-or-beta-chooser__pip--on"></span><span class="ik-normal-or-beta-chooser__pip"></span><span class="ik-normal-or-beta-chooser__pip"></span><span class="ik-normal-or-beta-chooser__pip"></span></p>
+      <p class="ik-normal-or-beta-chooser__desc"><b>Shiny and wobbly.</b> New buttons the day they are drawn, changes most evenings, and the occasional blank screen. Great for tinkerers; keep a spare tab handy.</p>
+      <a class="ik-normal-or-beta-chooser__use" href="#">Use Beta <span aria-hidden="true">&rarr;</span></a>
+    </li>
+  </ul>
+  <p class="ik-normal-or-beta-chooser__status" role="status" aria-live="polite">No choice made yet.</p>
+</nav>
+<!-- ik:end -->
+</main>
+<script src="script.js"></script>
+</body>
+</html>

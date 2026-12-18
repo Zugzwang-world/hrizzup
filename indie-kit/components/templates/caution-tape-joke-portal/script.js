@@ -15,7 +15,7 @@
       });
     });
 
-    // secret popup: Konami code or the link
+    // secret popup: up-up-down-down cheat code or the link
     const popup = root.querySelector('[data-ik-popup]');
     let opener = null;
     const open = (from) => {

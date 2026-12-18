@@ -14,6 +14,8 @@ A "surprise me" navigation block for sites with more than one kind of thing to e
 - `__name`, `__lcd`, `__result`, `__go` - title with activity light, shuffling display, spoken result and the destination link
 - `__row`, `__pick`, `__check` - Pick button and the skip tick box
 - `__leave`, `__count` - the exclude fieldset and the pool size
+- `__tape`, `__log` (with `data-ik-log`) - a lined strip listing the last three picks, newest first
+- `__plate` - the brass nameplate under the rack
 - a hidden `ul` with `data-ik-pool` holds the items; each `li` carries `data-tags`
 
 ## Customise
@@ -29,7 +31,7 @@ A "surprise me" navigation block for sites with more than one kind of thing to e
 Slots: items and tags in each hidden list, the `data-ik-exclude` values (they must match tags), and the verb on the link.
 
 ## Behaviour
-Pick filters the pool by the ticked exclusions, avoids repeating the last result, then shuffles names with slowing steps before landing. The link replaces `href="#"` in a real site. Skip and exclusion choices are stored under `ik:dual-random-pickers`. With reduced motion the result is instant.
+Pick filters the pool by the ticked exclusions, avoids repeating the last result, then shuffles names with slowing steps before landing. Each landing is added to the deck's "last picks" strip (three kept, not stored). The link replaces `href="#"` in a real site. Skip and exclusion choices are stored under `ik:dual-random-pickers`. With reduced motion the result is instant.
 
 ## Accessibility
 Real buttons, checkboxes and a fieldset with a legend. The rapidly changing display is `aria-hidden`; only the final choice is announced through a polite live region, and focus moves to the result link. The Pick button is disabled while shuffling or when nothing is left.

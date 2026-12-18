@@ -1,0 +1,34 @@
+{
+  "id": "decorations/flanking-wow-announcement",
+  "name": "Flanking wow announcement",
+  "category": "decorations",
+  "pattern": "wow-gif-flanking-announcement",
+  "summary": "A big news banner with a wobbling, spinning WOW starburst on each side, in opposite phase, and a button to make them pop again.",
+  "tags": ["announcement", "banner", "wow", "starburst", "news", "sprite"],
+  "aesthetics": ["web1", "90s", "maximalist"],
+  "provenance": "observed",
+  "sources": [
+    {
+      "site": "emreed.net",
+      "url": "https://emreed.net/",
+      "note": "The home page announces a novel with a pair of excited animated 'wow' pictures standing either side of the headline."
+    }
+  ],
+  "tokens": {
+    "--ik-font": "body font",
+    "--ik-title-font": "headline font",
+    "--ik-panel": "announcement panel colour",
+    "--ik-ink": "text colour",
+    "--ik-border": "outer border colour",
+    "--ik-burst": "starburst fill",
+    "--ik-burst-edge": "starburst outline",
+    "--ik-word": "WOW lettering and kicker colour",
+    "--ik-accent": "link button colour",
+    "--ik-sprite-size": "size of each side sprite",
+    "--ik-speed": "wobble period"
+  },
+  "slots": ["kicker line", "headline", "sub line", "link", "sprite word"],
+  "js": true,
+  "motion": "css",
+  "a11y": "The sprites are decorative and hidden from screen readers; the link and button are real controls; with reduced motion nothing wobbles, spins or pops."
+}

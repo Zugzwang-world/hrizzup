@@ -1,0 +1,34 @@
+{
+  "id": "templates/game-dev-thumbnail-picker-hub",
+  "name": "Game dev thumbnail picker hub",
+  "category": "templates",
+  "pattern": "home-page-template",
+  "summary": "A friendly indie game studio hub: a click-to-open game picker with callouts, newsletter box, soundtrack player, devlog comic, FAQ, contact form and numbered release list.",
+  "tags": ["template", "game-dev", "portfolio", "picker", "newsletter", "faq", "home-page"],
+  "aesthetics": ["handmade", "kawaii", "arcade"],
+  "provenance": "observed",
+  "sources": [
+    {
+      "site": "nomnomnami.com",
+      "url": "https://nomnomnami.com",
+      "note": "Borrows the structure of a game developer's hub: a long single page with an intro, a newsletter teaser, a picker where each thumbnail swaps in its own detail panel, a soundtrack player, a comic, an FAQ above a contact form and a release list."
+    }
+  ],
+  "tokens": {
+    "--ik-bg": "sky page background",
+    "--ik-surface": "card surface",
+    "--ik-ink": "text colour",
+    "--ik-accent": "coral accent",
+    "--ik-border": "outline colour",
+    "--ik-teal": "teal headings",
+    "--ik-sun": "sun yellow highlight",
+    "--ik-heading-font": "heading font stack",
+    "--ik-font": "body font stack",
+    "--ik-thumb": "game thumbnail size"
+  },
+  "slots": ["intro", "newsletter", "game picker", "soundtrack", "comic", "faq", "contact form", "release list", "footer"],
+  "js": true,
+  "motion": "css",
+  "a11y": "Each thumbnail is a button with aria-expanded and focus returns to it when the detail closes; forms report in live regions; FAQ uses native details; music starts only on press; reduced motion stops the mascot bob.",
+  "seen_on": []
+}

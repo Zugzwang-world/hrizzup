@@ -1,0 +1,35 @@
+{
+  "id": "templates/emote-archive-heart-digit-hub",
+  "name": "Emote archive hub with heart digits",
+  "category": "templates",
+  "pattern": "home-page-template",
+  "summary": "A cute collector's archive home: banner, button-table nav, heart-shaped emote count, sticker sheet, dress-up doll, link-me code, button wall and a kindness notice.",
+  "tags": ["archive", "stickers", "dress up", "counter", "button wall", "kawaii", "guestbook"],
+  "aesthetics": ["kawaii", "y2k", "2000s"],
+  "provenance": "observed",
+  "sources": [
+    {
+      "site": "nukochannel.neocities.org",
+      "url": "https://nukochannel.neocities.org",
+      "note": "Borrows the shape of an emote-archive home: a banner and welcome, an eight-link nav table, a link-me button with code, a counter, a wall of nine small buttons, sticker and dress-up sections and a credit notice."
+    }
+  ],
+  "tokens": {
+    "--ik-bg": "page background",
+    "--ik-surface": "box background",
+    "--ik-text": "body text colour",
+    "--ik-accent": "titles and active link colour",
+    "--ik-border": "box edge colour",
+    "--ik-sky": "sky tint",
+    "--ik-lemon": "lemon tint",
+    "--ik-mint": "mint tint",
+    "--ik-lilac": "lilac tint",
+    "--ik-font-head": "heading font",
+    "--ik-font-body": "body font"
+  },
+  "slots": ["banner", "welcome", "nav", "count", "stickers", "doll", "linkme", "cool", "footer"],
+  "js": true,
+  "motion": "css",
+  "a11y": "Stickers and wardrobe items are real buttons with pressed states; the heart digits are hidden from screen readers and replaced by a spoken number; reduced motion stops the hop and heartbeat.",
+  "seen_on": []
+}

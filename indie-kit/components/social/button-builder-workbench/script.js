@@ -189,7 +189,7 @@
         const on = n === i;
         t.setAttribute('aria-selected', String(on));
         t.tabIndex = on ? 0 : -1;
-        document.getElementById(t.getAttribute('aria-controls')).hidden = !on;
+        root.querySelector('#' + CSS.escape(t.getAttribute('aria-controls'))).hidden = !on;
       });
       if (focus) tabs[i].focus();
       if (i === 1) renderBox();

@@ -1,0 +1,28 @@
+{
+  "id": "audio/bottom-bar-mute-nowplaying",
+  "name": "Bottom bar mute and now playing",
+  "category": "audio",
+  "pattern": "bgm-toggle-corner",
+  "summary": "A bottom bar with a speaker toggle and a music line that says checking, then the song and artist.",
+  "tags": ["bgm", "mute", "now playing", "bottom bar", "chiptune", "toggle"],
+  "aesthetics": ["pixel", "arcade", "handmade"],
+  "provenance": "observed",
+  "sources": [
+    { "site": "dimden.neocities.org", "url": "https://dimden.neocities.org/", "note": "The bottom bar has a mute control and a music line that first reads checking, then shows the song and artist." }
+  ],
+  "tokens": {
+    "--ik-font": "font",
+    "--ik-page": "demo page background",
+    "--ik-ink": "demo text and borders",
+    "--ik-card": "demo card background",
+    "--ik-bar-bg": "bar background",
+    "--ik-bar-text": "bar text",
+    "--ik-bar-accent": "speaker and song colour",
+    "--ik-bar-edge": "bar border and button edge",
+    "--ik-wave-time": "speaker pulse speed"
+  },
+  "slots": ["song list (SONGS in script.js)", "bar links", "page content"],
+  "js": true,
+  "motion": "js",
+  "a11y": "A real toggle button with aria-pressed and a label naming its action; sound only after a click; reduced motion stops the dot counter and speaker pulse."
+}

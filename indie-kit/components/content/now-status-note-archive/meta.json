@@ -1,0 +1,29 @@
+{
+  "id": "content/now-status-note-archive",
+  "name": "Now status note with archive",
+  "category": "content",
+  "pattern": "now-page-block",
+  "summary": "A bold 'now' panel with the latest status note about rebuilding a site, a progress bar and a way to step back through past statuses.",
+  "tags": ["now", "status", "update", "archive", "progress", "note"],
+  "aesthetics": ["minimal", "handmade", "terminal"],
+  "provenance": "observed",
+  "sources": [
+    { "site": "frills.dev", "url": "https://frills.dev/", "note": "Shows the newest short status note about rebuilding the site, with a link onward to the older statuses." }
+  ],
+  "tokens": {
+    "--ik-font": "body font",
+    "--ik-mono": "dates, buttons and big word font",
+    "--ik-bg": "panel colour",
+    "--ik-ink": "text and outline colour",
+    "--ik-accent": "progress bar and link colour",
+    "--ik-hi": "highlighter colour",
+    "--ik-side-bg": "left column background",
+    "--ik-side-text": "left column text",
+    "--ik-meter-bg": "progress bar track"
+  },
+  "slots": ["person name", "statuses (list items with data-date)", "progress label and width", "archive link"],
+  "js": true,
+  "motion": "css",
+  "a11y": "The note is a polite live region; older and newer are real buttons that disable at the ends; the progress bar has a text label; reduced motion stops the live dot pulse.",
+  "seen_on": []
+}

@@ -1,0 +1,34 @@
+{
+  "title": "SWIRL is alive and breathing",
+  "fetched": [
+    "https://swirl.neocities.org/"
+  ],
+  "summary": "A discontinued site reduced to a farewell note with a kaomoji. Minimal.",
+  "aesthetics": [
+    "minimal",
+    "farewell"
+  ],
+  "palette": [],
+  "fonts": [],
+  "layout": "Single text block, two lines.",
+  "elements": [
+    {
+      "pattern": "decorated-unicode-headings",
+      "category": "text-effects",
+      "where": "https://swirl.neocities.org/",
+      "desc": "Goodbye line with date and a music-note kaomoji as sign-off.",
+      "standout": false
+    },
+    {
+      "pattern": "last-updated-stamp",
+      "category": "social",
+      "where": "https://swirl.neocities.org/",
+      "desc": "Plain date stamp marking the closing of the site.",
+      "standout": false
+    }
+  ],
+  "third_party": [],
+  "notable": "Site retired as a one-line farewell.",
+  "site": "swirl.neocities.org",
+  "url": "https://swirl.neocities.org"
+}

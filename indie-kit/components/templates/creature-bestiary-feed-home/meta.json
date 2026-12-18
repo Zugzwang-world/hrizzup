@@ -1,0 +1,34 @@
+{
+  "id": "templates/creature-bestiary-feed-home",
+  "name": "Creature bestiary feed home",
+  "category": "templates",
+  "pattern": "home-page-template",
+  "summary": "Dense zine-style creature site: thirteen image-button nav tiles, thumbnail article cards, an A-to-M jump bar, a bestiary grid and a long numbered index.",
+  "tags": ["template", "homepage", "bestiary", "zine", "thumbnails", "index", "creatures"],
+  "aesthetics": ["zine", "handmade", "scene"],
+  "provenance": "observed",
+  "sources": [
+    {
+      "site": "bogleech.com",
+      "url": "https://bogleech.com",
+      "note": "Borrows the long creature-site layout: a row of image buttons on top, a feed of thumbnail-and-blurb cards, a jump bar to sections, grids of creature thumbnails and long plain chapter lists."
+    }
+  ],
+  "tokens": {
+    "--ik-bg": "page background (swamp green)",
+    "--ik-surface": "card paper colour",
+    "--ik-text": "text on cards",
+    "--ik-accent": "orange accent",
+    "--ik-accent-2": "acid green accent",
+    "--ik-border": "card borders",
+    "--ik-ink": "text on the dark page",
+    "--ik-font-head": "heading font",
+    "--ik-font-body": "body font",
+    "--ik-font-mono": "labels and counters font"
+  },
+  "slots": ["header", "nav", "feed", "alpha", "bestiary", "directory", "footer"],
+  "js": true,
+  "motion": "none",
+  "a11y": "Real lists and links; creature art is generated, decorative and hidden from screen readers; the jump bar moves focus to the chosen card; hover tilt is off under reduced motion.",
+  "seen_on": []
+}

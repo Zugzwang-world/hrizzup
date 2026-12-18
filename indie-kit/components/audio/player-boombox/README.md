@@ -5,7 +5,7 @@ A chunky stereo with two speakers that really pulse to the bass, an LED meter, s
 A 1980s street-corner boombox: silver carry handle, two big speaker grilles, a cassette door with turning spools, a ten-segment LED meter and four keys. The speaker cones swell with the bass of the actual audio signal, the small tweeters with the highs. The tunes are short synthesised loops, so there are no audio files.
 
 ## Seen on
-Common indie-web pattern.
+Common indie-web pattern; no single source.
 
 ## Anatomy
 - `.ik-player-boombox` - root; `data-ik-tracks` picks tunes (0 to 7)

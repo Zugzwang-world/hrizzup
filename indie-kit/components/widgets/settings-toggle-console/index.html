@@ -1,0 +1,81 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Settings toggle console - indie-kit</title>
+<link rel="stylesheet" href="style.css">
+</head>
+<body class="ik-demo">
+<main class="ik-demo__stage">
+<!-- ik:start -->
+<section class="ik-settings-toggle-console" aria-label="Site settings" data-ik-palette="amber" data-ik-quality="high" data-ik-size="m" data-ik-backdrop="2" data-ik-wide="off" data-ik-hints="on" data-ik-hold="off">
+  <header class="ik-settings-toggle-console__bar">
+    <span class="ik-settings-toggle-console__title">// PREFERENCES.SYS</span>
+    <button type="button" class="ik-settings-toggle-console__reset">reset</button>
+  </header>
+  <div class="ik-settings-toggle-console__body">
+    <form class="ik-settings-toggle-console__panel" onsubmit="return false">
+      <fieldset class="ik-settings-toggle-console__group">
+        <legend>Display</legend>
+        <div class="ik-settings-toggle-console__row" role="radiogroup" aria-label="Quality">
+          <span class="ik-settings-toggle-console__name">Quality</span>
+          <label class="ik-settings-toggle-console__opt"><input type="radio" name="quality" value="low"><span>low</span></label>
+          <label class="ik-settings-toggle-console__opt"><input type="radio" name="quality" value="high" checked><span>high</span></label>
+        </div>
+        <div class="ik-settings-toggle-console__row" role="radiogroup" aria-label="Interface size">
+          <span class="ik-settings-toggle-console__name">Interface size</span>
+          <label class="ik-settings-toggle-console__opt"><input type="radio" name="size" value="s"><span>S</span></label>
+          <label class="ik-settings-toggle-console__opt"><input type="radio" name="size" value="m" checked><span>M</span></label>
+          <label class="ik-settings-toggle-console__opt"><input type="radio" name="size" value="l"><span>L</span></label>
+        </div>
+        <div class="ik-settings-toggle-console__row" role="radiogroup" aria-label="Palette">
+          <span class="ik-settings-toggle-console__name">Palette</span>
+          <label class="ik-settings-toggle-console__opt"><input type="radio" name="palette" value="amber" checked><span>amber</span></label>
+          <label class="ik-settings-toggle-console__opt"><input type="radio" name="palette" value="cyan"><span>cyan</span></label>
+          <label class="ik-settings-toggle-console__opt"><input type="radio" name="palette" value="rose"><span>rose</span></label>
+        </div>
+        <div class="ik-settings-toggle-console__row">
+          <label class="ik-settings-toggle-console__name" for="ik-stc-backdrop">Backdrop intensity</label>
+          <input id="ik-stc-backdrop" class="ik-settings-toggle-console__range" type="range" name="backdrop" min="0" max="3" step="1" value="2">
+          <output class="ik-settings-toggle-console__out" for="ik-stc-backdrop">2</output>
+        </div>
+        <div class="ik-settings-toggle-console__row" role="radiogroup" aria-label="Widescreen">
+          <span class="ik-settings-toggle-console__name">Widescreen</span>
+          <label class="ik-settings-toggle-console__opt"><input type="radio" name="wide" value="off" checked><span>off</span></label>
+          <label class="ik-settings-toggle-console__opt"><input type="radio" name="wide" value="on"><span>on</span></label>
+        </div>
+      </fieldset>
+      <fieldset class="ik-settings-toggle-console__group">
+        <legend>Controls</legend>
+        <div class="ik-settings-toggle-console__row" role="radiogroup" aria-label="Key hints">
+          <span class="ik-settings-toggle-console__name">Key hints</span>
+          <label class="ik-settings-toggle-console__opt"><input type="radio" name="hints" value="off"><span>hidden</span></label>
+          <label class="ik-settings-toggle-console__opt"><input type="radio" name="hints" value="on" checked><span>shown</span></label>
+        </div>
+        <div class="ik-settings-toggle-console__row" role="radiogroup" aria-label="Pointer mode">
+          <span class="ik-settings-toggle-console__name">Pointer mode</span>
+          <label class="ik-settings-toggle-console__opt"><input type="radio" name="hold" value="off" checked><span>tap</span></label>
+          <label class="ik-settings-toggle-console__opt"><input type="radio" name="hold" value="on"><span>hold</span></label>
+        </div>
+      </fieldset>
+    </form>
+    <div class="ik-settings-toggle-console__preview" aria-live="polite">
+      <div class="ik-settings-toggle-console__screen">
+        <div class="ik-settings-toggle-console__grid" aria-hidden="true"></div>
+        <div class="ik-settings-toggle-console__radar" aria-hidden="true"></div>
+        <div class="ik-settings-toggle-console__readout">
+          <p class="ik-settings-toggle-console__line">SIGNAL LOCKED · 14.7 kHz</p>
+          <p class="ik-settings-toggle-console__line">drift: 0.03 · crew: 4</p>
+          <p class="ik-settings-toggle-console__hint">[SPACE] ping &nbsp; [TAB] next</p>
+        </div>
+      </div>
+      <p class="ik-settings-toggle-console__summary">quality high · size M · amber</p>
+    </div>
+  </div>
+</section>
+<!-- ik:end -->
+</main>
+<script src="script.js"></script>
+</body>
+</html>

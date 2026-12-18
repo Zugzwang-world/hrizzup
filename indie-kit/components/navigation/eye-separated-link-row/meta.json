@@ -1,0 +1,34 @@
+{
+  "id": "navigation/eye-separated-link-row",
+  "name": "Eye-separated link row",
+  "category": "navigation",
+  "pattern": "navbar-button-row",
+  "summary": "A gothic row of text links divided by small drawn eyes that blink and follow the pointer or the focused link.",
+  "tags": ["navbar", "links", "separator", "eyes", "gothic", "row"],
+  "aesthetics": ["gothic", "dreamcore", "spooky"],
+  "provenance": "observed",
+  "sources": [
+    {
+      "site": "feelingmachine.moe",
+      "url": "https://feelingmachine.moe/",
+      "note": "A top navigation of plain links for art, after-dark art, about, a character page, links and more, with an eye emoji placed between each pair."
+    }
+  ],
+  "tokens": {
+    "--ik-bg": "page background",
+    "--ik-text": "text colour",
+    "--ik-muted": "secondary text",
+    "--ik-accent": "hover, current link and glow",
+    "--ik-line": "borders and eyelids",
+    "--ik-iris": "iris colour",
+    "--ik-sclera": "eye white",
+    "--ik-pupil": "pupil colour",
+    "--ik-head-font": "heading font",
+    "--ik-body-font": "body font"
+  },
+  "slots": ["site name and tagline", "link labels", "card text"],
+  "js": true,
+  "motion": "js",
+  "a11y": "Links are in a nav list; the eyes are decorative and hidden from assistive tech; the current page uses aria-current; blinking is slow and stops under reduced motion, which also keeps the pupils still.",
+  "seen_on": []
+}

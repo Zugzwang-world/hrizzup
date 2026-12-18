@@ -1,0 +1,30 @@
+{
+  "id": "content/faq-pixel-quest-menu",
+  "name": "FAQ (pixel quest menu)",
+  "category": "content",
+  "pattern": "faq-block",
+  "summary": "Four story, character, update and playable-content questions as a game menu, answered by a typewriter dialogue box.",
+  "tags": ["faq", "questions", "game", "dialogue", "menu", "typewriter"],
+  "aesthetics": ["pixel", "arcade", "handmade"],
+  "provenance": "observed",
+  "sources": [
+    { "site": "ourpleguy.neocities.org", "url": "https://ourpleguy.neocities.org/", "note": "A short FAQ answering four questions about the story, its characters, how often it updates and whether it is playable." }
+  ],
+  "tokens": {
+    "--ik-font": "font for everything",
+    "--ik-panel": "outer panel colour",
+    "--ik-border": "bright pixel border",
+    "--ik-border-shadow": "second, darker border",
+    "--ik-text": "body text colour",
+    "--ik-accent": "title, speaker name and arrow colour",
+    "--ik-select-bg": "selected question background",
+    "--ik-select-text": "selected question text",
+    "--ik-dialog-bg": "dialogue box background",
+    "--ik-pixel": "border thickness"
+  },
+  "slots": ["title", "four questions (button text)", "four answers (data-answer)", "speaker name", "typing speed (data-ik-speed, ms per letter)"],
+  "js": true,
+  "motion": "js",
+  "a11y": "Questions are a tablist with arrow-key movement; the answer sits in a labelled live region; a skip button and reduced motion show the full answer at once.",
+  "seen_on": []
+}

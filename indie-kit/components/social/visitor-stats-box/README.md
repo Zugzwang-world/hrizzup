@@ -5,13 +5,7 @@ A glossy Y2K stats panel with visitors online now, total visits, today, record a
 The sidebar box that proudly lists how popular a site is. Numbers sit in little black LCD windows under a shiny aqua title bar.
 
 ## Seen on
-Common indie-web pattern.
-
-Our survey of popular Neocities sites saw versions of it on:
-
-- [freckleskies.neocities.org](https://freckleskies.neocities.org/home) - A 'hosted around ??? visitors' line plus a last-update field that fall back to placeholders when scripts fail.
-- [hellokittyminigun.neocities.org](https://hellokittyminigun.neocities.org/) - A 'Site Views' label for a counter, with no value visible in the capture.
-- [sakuradreams.neocities.org](https://sakuradreams.neocities.org/) - Live visitors-online image counter.
+Common indie-web pattern; no single source.
 
 ## Anatomy
 - `.ik-visitor-stats-box` - root `<aside>`, tokens and `data-ik-*` settings

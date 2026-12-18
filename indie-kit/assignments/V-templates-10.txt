@@ -1,0 +1,10 @@
+templates/sparkle-title-bookish-single-column
+templates/spooky-mod-faq-shout-link
+templates/sticker-diary-footer-link-nav
+templates/symbol-library-three-theme-home
+templates/text-forward-brain-dump-stack
+templates/thumbnail-frame-topic-directory
+templates/warm-changelog-bilingual-home
+templates/welcome-note-latest-teasers
+templates/win98-scrapbook-widget-page
+templates/y2k-eye-nav-art-wall

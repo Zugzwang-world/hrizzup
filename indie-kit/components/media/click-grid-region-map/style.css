@@ -1,0 +1,85 @@
+.ik-demo { margin: 0; }
+.ik-demo__stage {
+  min-height: 100vh;
+  display: grid;
+  place-items: center;
+  padding: 18px;
+  box-sizing: border-box;
+  background-color: #2b3a4a;
+  background-image: linear-gradient(rgba(255,255,255,0.05) 1px, transparent 1px), linear-gradient(90deg, rgba(255,255,255,0.05) 1px, transparent 1px);
+  background-size: 24px 24px;
+}
+
+.ik-click-grid-region-map {
+  --ik-font: Georgia, serif;
+  --ik-ui-font: "Trebuchet MS", sans-serif;
+  --ik-paper: #f6ecd0;
+  --ik-ink: #2a2216;
+  --ik-line: #7a5a2c;
+  --ik-grid: rgba(42, 34, 22, 0.55);
+  --ik-hover: rgba(255, 255, 255, 0.28);
+  --ik-select: #d6402b;
+  --ik-page: #fffaf0;
+  display: grid;
+  grid-template-columns: minmax(0, 1.9fr) minmax(0, 1fr);
+  gap: clamp(10px, 2vw, 22px);
+  align-items: start;
+  width: min(880px, 100%);
+  box-sizing: border-box;
+  padding: clamp(10px, 2vw, 20px);
+  font-family: var(--ik-font);
+  color: var(--ik-ink);
+  background: var(--ik-paper);
+  border: 4px double var(--ik-line);
+  box-shadow: 6px 6px 0 rgba(0,0,0,0.4);
+}
+.ik-click-grid-region-map__defs { position: absolute; width: 0; height: 0; overflow: hidden; }
+.ik-click-grid-region-map__title { margin: 0; font: italic 700 clamp(22px, 4vw, 34px)/1.1 var(--ik-font); }
+.ik-click-grid-region-map__tip { margin: 4px 0 10px; font: clamp(12px, 1.8vw, 15px)/1.35 var(--ik-ui-font); color: #5b4a30; }
+.ik-click-grid-region-map__map { position: relative; border: 3px solid var(--ik-line); line-height: 0; }
+.ik-click-grid-region-map__chart { display: block; width: 100%; height: auto; aspect-ratio: 3 / 2; }
+.ik-click-grid-region-map__grid {
+  position: absolute; inset: 0;
+  display: grid; grid-template-columns: repeat(6, 1fr); grid-template-rows: repeat(4, 1fr);
+}
+.ik-click-grid-region-map__cell {
+  position: relative; margin: 0; padding: 0; background: transparent; cursor: pointer;
+  border: 1px solid var(--ik-grid); border-radius: 0;
+  font: 700 11px var(--ik-ui-font); color: #fff; text-shadow: 0 0 3px #000;
+}
+.ik-click-grid-region-map__cell::before {
+  content: attr(data-ik-ref); position: absolute; left: 3px; top: 1px; line-height: 1.2; opacity: 0.85;
+}
+.ik-click-grid-region-map__cell:hover { background: var(--ik-hover); }
+.ik-click-grid-region-map__cell:focus-visible { outline: 3px solid #fff; outline-offset: -3px; background: var(--ik-hover); }
+.ik-click-grid-region-map__cell[aria-pressed="true"] {
+  background: rgba(214, 64, 43, 0.22); border: 3px solid var(--ik-select); box-shadow: 0 0 0 2px #fff inset;
+  animation: ik-click-grid-region-map-pulse 1.8s ease-in-out infinite;
+}
+.ik-click-grid-region-map__page {
+  box-sizing: border-box; padding: clamp(10px, 1.8vw, 16px); background: var(--ik-page);
+  border: 2px solid var(--ik-line); box-shadow: 4px 4px 0 rgba(122,90,44,0.35);
+  font-family: var(--ik-ui-font);
+}
+.ik-click-grid-region-map__ref { margin: 0 0 8px; font: 700 12px var(--ik-ui-font); letter-spacing: 0.18em; text-transform: uppercase; color: var(--ik-select); }
+.ik-click-grid-region-map__zoom { display: block; width: 100%; max-width: 240px; aspect-ratio: 1; margin: 0 auto 10px; border: 3px solid var(--ik-line); background: #6fb9cf; image-rendering: auto; }
+.ik-click-grid-region-map__name { margin: 0 0 6px; font: italic 700 clamp(19px, 3vw, 25px)/1.15 var(--ik-font); }
+.ik-click-grid-region-map__note { margin: 0; font-size: clamp(13px, 1.9vw, 15px); line-height: 1.45; min-height: 6em; }
+.ik-click-grid-region-map__nav { margin: 10px 0 0; display: flex; gap: 8px; justify-content: space-between; }
+.ik-click-grid-region-map__prev, .ik-click-grid-region-map__next {
+  flex: 1; padding: 6px 8px; font: 700 13px var(--ik-ui-font); color: var(--ik-ink); background: #ead9a8; cursor: pointer;
+  border: 2px solid var(--ik-line); box-shadow: 2px 2px 0 var(--ik-line);
+}
+.ik-click-grid-region-map__prev:active, .ik-click-grid-region-map__next:active { transform: translate(2px, 2px); box-shadow: none; }
+.ik-click-grid-region-map__prev:focus-visible, .ik-click-grid-region-map__next:focus-visible { outline: 3px solid var(--ik-select); outline-offset: 2px; }
+
+@keyframes ik-click-grid-region-map-pulse { 0%, 100% { background-color: rgba(214,64,43,0.14); } 50% { background-color: rgba(214,64,43,0.3); } }
+
+@media (max-width: 640px) {
+  .ik-click-grid-region-map { grid-template-columns: minmax(0, 1fr); }
+  .ik-click-grid-region-map__zoom { max-width: 180px; }
+  .ik-click-grid-region-map__cell::before { font-size: 9px; }
+}
+@media (prefers-reduced-motion: reduce) {
+  .ik-click-grid-region-map__cell[aria-pressed="true"] { animation: none; }
+}

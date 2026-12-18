@@ -1,0 +1,92 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Explorer folders, exe profile and log home - indie-kit</title>
+<link rel="stylesheet" href="style.css">
+</head>
+<body class="ik-demo">
+<main class="ik-demo__stage">
+<!-- ik:start -->
+<div class="ik-explorer-folders-log-profile-home">
+  <header class="ik-explorer-folders-log-profile-home__titlebar">
+    <span class="ik-explorer-folders-log-profile-home__titletext"><span aria-hidden="true">&#9638;</span> C:\HOME\kestrel_ridge.html</span>
+    <span class="ik-explorer-folders-log-profile-home__wbtns" aria-hidden="true"><i>_</i><i>&#9633;</i><i>x</i></span>
+  </header>
+  <nav class="ik-explorer-folders-log-profile-home__nav" aria-label="Main">
+    <span class="ik-explorer-folders-log-profile-home__menulabel">Go to:</span>
+    <a href="#" aria-current="page">home.htm</a><a href="#">about.txt</a><a href="#">links.lnk</a><a href="#">shrine.dir</a><a href="#">mail.exe</a>
+  </nav>
+
+  <div class="ik-explorer-folders-log-profile-home__body">
+    <div class="ik-explorer-folders-log-profile-home__main">
+      <section class="ik-explorer-folders-log-profile-home__folders" aria-labelledby="ik-ef-fold">
+        <h2 id="ik-ef-fold"><span>my_stuff.dir</span></h2>
+        <ul class="ik-explorer-folders-log-profile-home__icons">
+          <li><button type="button" data-folder="pictures" aria-pressed="false"><svg viewBox="0 0 48 40" aria-hidden="true"><path d="M2 6h16l4 5h24v27H2z" fill="#e9c24c" stroke="#5a4210" stroke-width="2"/><path d="M2 16h44v22H2z" fill="#f6dd7e" stroke="#5a4210" stroke-width="2"/></svg><span>pictures</span></button></li>
+          <li><button type="button" data-folder="music" aria-pressed="false"><svg viewBox="0 0 48 40" aria-hidden="true"><path d="M2 6h16l4 5h24v27H2z" fill="#e9c24c" stroke="#5a4210" stroke-width="2"/><path d="M2 16h44v22H2z" fill="#f6dd7e" stroke="#5a4210" stroke-width="2"/><path d="M20 33v-12l10-2v10" fill="none" stroke="#2f5d8a" stroke-width="2.4"/><circle cx="18" cy="33" r="2.5" fill="#2f5d8a"/><circle cx="28" cy="31" r="2.5" fill="#2f5d8a"/></svg><span>music</span></button></li>
+          <li><button type="button" data-folder="junk" aria-pressed="false"><svg viewBox="0 0 48 40" aria-hidden="true"><path d="M2 6h16l4 5h24v27H2z" fill="#9bb8c9" stroke="#2b3f4a" stroke-width="2"/><path d="M2 16h44v22H2z" fill="#c5dbe8" stroke="#2b3f4a" stroke-width="2"/><path d="M14 24l20 10M34 24L14 34" stroke="#b5432b" stroke-width="2.4"/></svg><span>junk_drawer</span></button></li>
+        </ul>
+        <div class="ik-explorer-folders-log-profile-home__listing" aria-live="polite" data-listing>Click a folder to look inside.</div>
+      </section>
+
+      <section class="ik-explorer-folders-log-profile-home__readme" aria-labelledby="ik-ef-read">
+        <h2 id="ik-ef-read"><span>readme.txt</span></h2>
+        <p>hi. i'm Kes. i fix old radios on weekdays and draw maps of imaginary towns on weekends. this is my little home on the net, laid out like the computer i learned on.</p>
+        <p>nothing here is finished. everything here is mine. double (or single) click a folder, poke at the profile, read the log. mind the junk drawer.</p>
+      </section>
+
+      <section class="ik-explorer-folders-log-profile-home__log" aria-labelledby="ik-ef-log">
+        <h2 id="ik-ef-log"><span>updates.log</span></h2>
+        <pre tabindex="0">[2026-12-14] added /junk_drawer. regret nothing.
+[2026-12-02] fixed the broken link to the map of Little Brine
+[2026-11-19] new track in /music (a slow one, for rain)
+[2026-11-03] moved the site to a folder that is not on fire
+[2026-10-21] first commit of this layout. hello world, again.
+&gt; _</pre>
+      </section>
+    </div>
+
+    <aside class="ik-explorer-folders-log-profile-home__side">
+      <section class="ik-explorer-folders-log-profile-home__profile" aria-labelledby="ik-ef-prof">
+        <div class="ik-explorer-folders-log-profile-home__ptitle" id="ik-ef-prof">kes_profile.exe</div>
+        <div class="ik-explorer-folders-log-profile-home__menubar" aria-hidden="true"><u>F</u>ile&nbsp; <u>E</u>dit&nbsp; <u>V</u>iew&nbsp; <u>H</u>elp</div>
+        <div class="ik-explorer-folders-log-profile-home__tabs" role="tablist" aria-label="Profile sections">
+          <button type="button" role="tab" id="ik-ef-t1" aria-selected="true" aria-controls="ik-ef-p1">bio</button>
+          <button type="button" role="tab" id="ik-ef-t2" aria-selected="false" aria-controls="ik-ef-p2" tabindex="-1">interests</button>
+          <button type="button" role="tab" id="ik-ef-t3" aria-selected="false" aria-controls="ik-ef-p3" tabindex="-1">system</button>
+        </div>
+        <div class="ik-explorer-folders-log-profile-home__panel" role="tabpanel" id="ik-ef-p1" aria-labelledby="ik-ef-t1">
+          <p><b>Name:</b> Kestrel "Kes" Ridge<br><b>Age:</b> old enough to remember dial tones<br><b>Lives:</b> a hill with bad signal<br><b>Status:</b> compiling coffee</p>
+        </div>
+        <div class="ik-explorer-folders-log-profile-home__panel" role="tabpanel" id="ik-ef-p2" aria-labelledby="ik-ef-t2" hidden>
+          <ul><li>valve radios</li><li>cartography of fake places</li><li>tracker music</li><li>pickled things</li></ul>
+        </div>
+        <div class="ik-explorer-folders-log-profile-home__panel" role="tabpanel" id="ik-ef-p3" aria-labelledby="ik-ef-t3" hidden>
+          <p><b>OS:</b> Hillside 98 (self-built)<br><b>RAM:</b> 64 MB of opinions<br><b>Uptime:</b> <span data-uptime>0s</span></p>
+        </div>
+      </section>
+
+      <section class="ik-explorer-folders-log-profile-home__now" aria-labelledby="ik-ef-now">
+        <h2 id="ik-ef-now"><span>now_playing.mp3</span></h2>
+        <p><b>Track:</b> Rain on the Tin Roof<br><b>Artist:</b> The Kettle Orchestra (me, mostly)</p>
+        <p><a href="#">download rain_on_the_tin_roof.mp3 (3.1 MB)</a></p>
+      </section>
+    </aside>
+  </div>
+
+  <footer class="ik-explorer-folders-log-profile-home__footer">
+    <div class="ik-explorer-folders-log-profile-home__counter" role="img" aria-label="Visitor counter" >
+      <span class="ik-explorer-folders-log-profile-home__ledlabel">visitors</span>
+      <span class="ik-explorer-folders-log-profile-home__led" data-led>000000</span>
+    </div>
+    <p class="ik-explorer-folders-log-profile-home__copy">&#169; 2026 Kes Ridge. best viewed on a computer that hums.</p>
+    <span class="ik-explorer-folders-log-profile-home__clock" data-clock>12:00</span>
+  </footer>
+</div>
+<!-- ik:end -->
+</main>
+<script src="script.js"></script>
+</body>
+</html>

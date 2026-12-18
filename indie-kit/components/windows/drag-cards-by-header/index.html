@@ -1,0 +1,55 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Drag cards by their header - indie-kit</title>
+<link rel="stylesheet" href="style.css">
+</head>
+<body class="ik-demo">
+<main class="ik-demo__stage">
+<!-- ik:start -->
+<section class="ik-drag-cards-by-header" aria-label="Pin board of cards you can move">
+  <p class="ik-drag-cards-by-header__hint">Grab a card by its coloured header and move it. Arrow keys work too. <button class="ik-drag-cards-by-header__reset" type="button">Tidy up</button></p>
+
+  <article class="ik-drag-cards-by-header__card ik-drag-cards-by-header__card--mint" data-ik-x="3" data-ik-y="12">
+    <button class="ik-drag-cards-by-header__grip" type="button" aria-label="Move card: Today's chores">&#9776; Today's chores</button>
+    <ul class="ik-drag-cards-by-header__body ik-drag-cards-by-header__list">
+      <li>water the tomato (he's dramatic)</li>
+      <li>reply to 3 guestbook notes</li>
+      <li>fix the broken marquee</li>
+      <li>nap</li>
+    </ul>
+  </article>
+
+  <article class="ik-drag-cards-by-header__card ik-drag-cards-by-header__card--rose" data-ik-x="34" data-ik-y="8">
+    <button class="ik-drag-cards-by-header__grip" type="button" aria-label="Move card: Now playing">&#9776; Now playing</button>
+    <div class="ik-drag-cards-by-header__body">
+      <p class="ik-drag-cards-by-header__disc" aria-hidden="true"></p>
+      <p class="ik-drag-cards-by-header__line"><strong>"Kettle Weather"</strong><br>by the Quiet Ferns</p>
+    </div>
+  </article>
+
+  <article class="ik-drag-cards-by-header__card ik-drag-cards-by-header__card--sun" data-ik-x="64" data-ik-y="14">
+    <button class="ik-drag-cards-by-header__grip" type="button" aria-label="Move card: Pancake recipe">&#9776; Pancake recipe</button>
+    <p class="ik-drag-cards-by-header__body ik-drag-cards-by-header__line">1 cup flour, 1 egg, a splash of oat milk, a pinch of salt, patience. Flip when the bubbles stop apologising.</p>
+  </article>
+
+  <article class="ik-drag-cards-by-header__card ik-drag-cards-by-header__card--sky" data-ik-x="10" data-ik-y="52">
+    <button class="ik-drag-cards-by-header__grip" type="button" aria-label="Move card: Site news">&#9776; Site news</button>
+    <p class="ik-drag-cards-by-header__body ik-drag-cards-by-header__line"><strong>12 Dec</strong> new button wall<br><strong>3 Dec</strong> moved hosts, nothing broke<br><strong>20 Nov</strong> this board!</p>
+  </article>
+
+  <article class="ik-drag-cards-by-header__card ik-drag-cards-by-header__card--lilac" data-ik-x="52" data-ik-y="54">
+    <button class="ik-drag-cards-by-header__grip" type="button" aria-label="Move card: Mood">&#9776; Mood</button>
+    <div class="ik-drag-cards-by-header__body">
+      <p class="ik-drag-cards-by-header__face" aria-hidden="true">(&#183;&#8255;&#183;)</p>
+      <p class="ik-drag-cards-by-header__line">cautiously cheerful, with biscuits</p>
+    </div>
+  </article>
+</section>
+<!-- ik:end -->
+</main>
+<script src="script.js"></script>
+</body>
+</html>

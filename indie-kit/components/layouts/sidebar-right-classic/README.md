@@ -5,7 +5,7 @@ Journal-style page shell with tabbed header, posts on the left and a column of w
 The blog-era layout: reading comes first, extras (about, plant of the week, archives, friends) sit in a column on the right. Below 640px the widgets drop under the posts and flow into a grid.
 
 ## Seen on
-Common indie-web pattern.
+Common indie-web pattern; no single source.
 
 ## Anatomy
 - `.ik-sidebar-right-classic` - root and token holder

@@ -64,7 +64,16 @@
 .ik-game-diary-radio-tables__arrow:active { border-style: inset; }
 .ik-game-diary-radio-tables__slide { flex: 1; min-width: 0; display: grid; gap: 8px; }
 .ik-game-diary-radio-tables__art { height: 96px; border: 2px solid var(--ik-border); image-rendering: pixelated; }
-.ik-game-diary-radio-tables__art[data-art="0"] { background: radial-gradient(circle at 70% 30%, #ffe27a 0 14px, transparent 15px), linear-gradient(#ffb36b 0 55%, #5aa05a 55% 100%); }
+.ik-game-diary-radio-tables__art[data-art="0"] { background:
+  radial-gradient(circle at 24% 80%, #fff4ff 0 4px, #a44aa8 5px 7px, transparent 8px),
+  radial-gradient(circle at 34% 88%, #fff4ff 0 4px, #a44aa8 5px 7px, transparent 8px),
+  radial-gradient(circle at 15% 90%, #fff4ff 0 3px, #a44aa8 4px 6px, transparent 7px),
+  repeating-linear-gradient(90deg, #d9455f 0 9px, #fff8e6 9px 18px) 66% 46% / 72px 14px no-repeat,
+  linear-gradient(#7a4a2c, #7a4a2c) 66% 74% / 60px 28px no-repeat,
+  linear-gradient(#5a3620, #5a3620) 66% 60% / 4px 30px no-repeat,
+  radial-gradient(ellipse 90% 70% at 40% 125%, #4f9a4f 0 72%, transparent 73%),
+  radial-gradient(circle at 82% 34%, #ffe27a 0 13px, transparent 14px),
+  linear-gradient(#6a55c4 0 18%, #ff8a6b 55%, #ffc27a 100%); }
 .ik-game-diary-radio-tables__art[data-art="1"] { background: repeating-linear-gradient(90deg, #222 0 12px, #3a3a3a 12px 24px), linear-gradient(#222, #222); background-blend-mode: normal; box-shadow: inset 0 -26px 0 #d9455f, inset 0 -30px 0 #fff; }
 .ik-game-diary-radio-tables__art[data-art="2"] { background: radial-gradient(circle at 30% 60%, #b4ffd0 0 5px, transparent 6px), radial-gradient(circle at 60% 35%, #b4ffd0 0 4px, transparent 5px), radial-gradient(circle at 80% 70%, #b4ffd0 0 6px, transparent 7px), #14283a; }
 .ik-game-diary-radio-tables__art[data-art="3"] { background: conic-gradient(#d9455f 0 25%, #ffe27a 0 50%, #2e8f8a 0 75%, #6a55c4 0) center / 24px 24px; }
@@ -88,6 +97,12 @@
 .ik-game-diary-radio-tables__entry th, .ik-game-diary-radio-tables__entry td { border: 1px solid #c9bfe6; padding: 4px 8px; text-align: left; vertical-align: top; }
 .ik-game-diary-radio-tables__entry th { background: #e5defa; font-family: var(--ik-font-head); }
 .ik-game-diary-radio-tables__entry .ik-game-diary-radio-tables__cover { width: 64px; background: #4b3a7a; color: #ffe27a; text-align: center; font: 700 11px var(--ik-font-head); }
+.ik-game-diary-radio-tables__cover { position: relative; height: 88px; vertical-align: bottom !important; padding: 0 !important; }
+.ik-game-diary-radio-tables__cover span { position: absolute; left: 0; right: 0; bottom: 0; background: #1a1540; padding: 2px 0; font-size: 9px; letter-spacing: 0.05em; }
+.ik-game-diary-radio-tables__cover--lantern { background: radial-gradient(circle at 30% 30%, #ffe27a 0 4px, #ff9f43 5px 7px, transparent 9px), radial-gradient(circle at 72% 44%, #ffe27a 0 4px, #ff9f43 5px 7px, transparent 9px), linear-gradient(100deg, transparent 0 40%, #fff 40% 44%, transparent 44%) 0 100% / 100% 40% no-repeat, linear-gradient(#2a2257 0 55%, #3a3a3a 55%) !important; }
+.ik-game-diary-radio-tables__cover--moth { background: radial-gradient(circle at 30% 30%, #b4ffd0 0 3px, transparent 4px), radial-gradient(circle at 70% 22%, #b4ffd0 0 2px, transparent 3px), radial-gradient(circle at 55% 50%, #e9dcff 0 6px, transparent 7px), radial-gradient(ellipse 70% 30% at 50% 100%, #2e7a4f 0 90%, transparent 92%), #14283a !important; }
+.ik-game-diary-radio-tables__cover--block { background: linear-gradient(#ffd6e7, #ffd6e7) 50% 72% / 40px 14px no-repeat, linear-gradient(#ffe27a, #ffe27a) 50% 52% / 32px 12px no-repeat, linear-gradient(#d9455f, #d9455f) 50% 34% / 24px 10px no-repeat, radial-gradient(circle at 50% 16%, #fff 0 4px, transparent 5px), #2e8f8a !important; }
+.ik-game-diary-radio-tables__cover--turnip { background: radial-gradient(circle at 50% 58%, #fff4ff 0 9px, #a44aa8 10px 14px, transparent 15px), linear-gradient(60deg, transparent 45%, #4f9a4f 45% 55%, transparent 55%) 40% 18% / 18px 22px no-repeat, linear-gradient(-60deg, transparent 45%, #4f9a4f 45% 55%, transparent 55%) 60% 18% / 18px 22px no-repeat, #ffc27a !important; }
 .ik-game-diary-radio-tables__entry caption { text-align: left; font: 700 15px var(--ik-font-head); color: var(--ik-accent); padding: 2px 0; caption-side: top; }
 
 .ik-game-diary-radio-tables__webring { display: flex; flex-wrap: wrap; justify-content: center; align-items: center; gap: 10px; margin: 0 12px 12px; padding: 8px; background: #1a1540; color: #ffe27a; border: 2px ridge #8a7ad0; font: 700 12px var(--ik-font-head); letter-spacing: 0.08em; }

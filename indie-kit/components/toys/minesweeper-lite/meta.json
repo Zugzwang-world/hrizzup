@@ -1,10 +1,10 @@
 {
   "id": "toys/minesweeper-lite",
-  "name": "Minesweeper lite",
+  "name": "Mine Patrol lite",
   "category": "toys",
   "pattern": "minesweeper-lite",
-  "summary": "A grey-bevel desktop minesweeper with safe first click, flood fill, flags, LCD counter, timer and a touch flag mode.",
-  "tags": ["minesweeper", "mines", "game", "puzzle", "desktop", "flags"],
+  "summary": "A grey-bevel desktop mine-clearing puzzle with safe first click, flood fill, flags, LCD counter, timer and a touch flag mode.",
+  "tags": ["minefield", "mines", "game", "puzzle", "desktop", "flags"],
   "aesthetics": ["os-retro", "90s", "web1"],
   "provenance": "common-pattern",
   "sources": [],

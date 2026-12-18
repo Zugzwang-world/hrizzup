@@ -1,0 +1,124 @@
+/* Demo backdrop: kraft paper with a faint fibre texture, pinned-zine feel. */
+.ik-demo { margin: 0; }
+.ik-demo__stage {
+  min-height: 100vh;
+  display: grid;
+  place-items: center;
+  padding: 20px;
+  box-sizing: border-box;
+  background-color: #c9a977;
+  background-image:
+    repeating-linear-gradient(8deg, rgba(120, 80, 30, 0.07) 0 2px, transparent 2px 7px),
+    radial-gradient(rgba(255, 255, 255, 0.18) 1px, transparent 1.5px);
+  background-size: auto, 9px 9px;
+}
+
+.ik-webring-multi-ring-sets {
+  --ik-font: "Courier New", Courier, monospace;
+  --ik-head-font: Georgia, "Times New Roman", serif;
+  --ik-paper: #fffaf0;
+  --ik-ink: #2b2118;
+  --ik-line: #2b2118;
+  --ik-a: #e8503a;
+  --ik-b: #2d7f8f;
+  --ik-c: #7a9a2b;
+  --ik-tape: rgba(245, 214, 110, 0.85);
+  font-family: var(--ik-font);
+  color: var(--ik-ink);
+  background: var(--ik-paper);
+  width: min(100%, 840px);
+  box-sizing: border-box;
+  padding: clamp(14px, 3.2vw, 30px);
+  border: 2px solid var(--ik-line);
+  box-shadow: 6px 7px 0 rgba(43, 33, 24, 0.4);
+  position: relative;
+  transform: rotate(-0.6deg);
+}
+.ik-webring-multi-ring-sets::before {
+  content: "";
+  position: absolute;
+  top: -14px;
+  left: 50%;
+  width: 110px;
+  height: 28px;
+  margin-left: -55px;
+  background: var(--ik-tape);
+  transform: rotate(2deg);
+  box-shadow: 0 1px 2px rgba(0, 0, 0, 0.2);
+}
+.ik-webring-multi-ring-sets__title {
+  margin: 0;
+  font: italic bold clamp(24px, 5vw, 42px)/1.1 var(--ik-head-font);
+  text-align: center;
+}
+.ik-webring-multi-ring-sets__intro { text-align: center; margin: 0.4em 0 1.2em; font-size: clamp(12px, 1.9vw, 15px); }
+.ik-webring-multi-ring-sets__rings {
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(min(100%, 210px), 1fr));
+  gap: clamp(12px, 2.4vw, 22px);
+}
+.ik-webring-multi-ring-sets__ring {
+  --ik-accent: var(--ik-a);
+  border: 2px solid var(--ik-line);
+  padding: 12px;
+  text-align: center;
+  background: #fff;
+  box-shadow: 4px 4px 0 var(--ik-accent);
+}
+.ik-webring-multi-ring-sets__ring:nth-child(2) { --ik-accent: var(--ik-b); transform: rotate(0.8deg); }
+.ik-webring-multi-ring-sets__ring:nth-child(3) { --ik-accent: var(--ik-c); transform: rotate(-0.5deg); }
+.ik-webring-multi-ring-sets__name {
+  margin: 0;
+  padding: 0.25em 0;
+  font: bold clamp(17px, 2.6vw, 22px) var(--ik-head-font);
+  border-bottom: 3px double var(--ik-line);
+}
+.ik-webring-multi-ring-sets__count { margin: 0.6em 0; font-size: 0.85em; }
+.ik-webring-multi-ring-sets__num { color: var(--ik-accent); font-size: 1.4em; }
+.ik-webring-multi-ring-sets__links {
+  margin: 0;
+  padding: 0;
+  list-style: none;
+  display: flex;
+  flex-wrap: wrap;
+  gap: 6px;
+  justify-content: center;
+}
+.ik-webring-multi-ring-sets__links a {
+  display: inline-block;
+  padding: 0.35em 0.7em;
+  font-size: 0.9em;
+  color: var(--ik-ink);
+  text-decoration: none;
+  border: 2px solid var(--ik-line);
+  background: var(--ik-paper);
+  transition: transform 0.12s, background 0.12s;
+}
+.ik-webring-multi-ring-sets__links a:hover { background: var(--ik-accent); color: #fff; transform: translateY(-2px); }
+.ik-webring-multi-ring-sets__links a:focus-visible { outline: 3px solid var(--ik-ink); outline-offset: 2px; }
+.ik-webring-multi-ring-sets__ring--arrows .ik-webring-multi-ring-sets__links a {
+  font-size: 1.5em;
+  line-height: 1;
+  min-width: 1.6em;
+  border-radius: 50%;
+  padding: 0.25em;
+  text-align: center;
+}
+.ik-webring-multi-ring-sets__ticket {
+  margin: 1.4em 0 0;
+  padding: 0.7em 1em;
+  border: 2px dashed var(--ik-line);
+  font-size: clamp(12px, 2vw, 15px);
+  background: #fff4d2;
+}
+.ik-webring-multi-ring-sets__dest { font-weight: bold; }
+.ik-webring-multi-ring-sets__dest.ik-webring-multi-ring-sets__dest--hop { animation: ik-webring-multi-ring-sets-stamp 0.35s ease-out; display: inline-block; }
+@keyframes ik-webring-multi-ring-sets-stamp {
+  from { transform: scale(1.35) rotate(-4deg); opacity: 0; }
+  to { transform: none; opacity: 1; }
+}
+@media (max-width: 480px) { .ik-webring-multi-ring-sets { transform: none; } }
+@media (prefers-reduced-motion: reduce) {
+  .ik-webring-multi-ring-sets__links a { transition: none; }
+  .ik-webring-multi-ring-sets__dest.ik-webring-multi-ring-sets__dest--hop { animation: none; }
+}

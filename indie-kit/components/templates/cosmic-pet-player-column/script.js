@@ -11,7 +11,7 @@
   const SCALE = [261.63, 293.66, 329.63, 392.0, 440.0, 523.25, 587.33, 659.25];
   const TRACKS = [
     { title: 'Cosy Comet (demo tune)', step: 0.28, wave: 'triangle', notes: '0-2-4-2-5-4-2-0-1-2-4-2-1---0---' },
-    { title: 'Biscuit Waltz (demo tune)', step: 0.22, wave: 'square', notes: '4-5-7-5-4-2-0-2-4---2---1-2-4-2-' },
+    { title: 'Noodle Waltz (demo tune)', step: 0.22, wave: 'square', notes: '4-5-7-5-4-2-0-2-4---2---1-2-4-2-' },
     { title: 'Lantern Lift (demo tune)', step: 0.32, wave: 'sine', notes: '0-0-4-4-5-5-4---3-3-2-2-1-1-0---' }
   ];
 
@@ -141,10 +141,10 @@
     const say = $('[data-ik-say]');
     const hungerEl = $('[data-ik-hunger]');
     const joyEl = $('[data-ik-joy]');
-    let pet = { adopted: false, name: 'Biscuit', hunger: 70, joy: 70 };
+    let pet = { adopted: false, name: 'Noodle', hunger: 70, joy: 70 };
     try {
       const raw = JSON.parse(localStorage.getItem(PET_KEY));
-      if (raw && typeof raw === 'object' && raw.adopted) pet = { adopted: true, name: String(raw.name || 'Biscuit').slice(0, 12), hunger: clamp(Number(raw.hunger) || 0, 0, 100), joy: clamp(Number(raw.joy) || 0, 0, 100) };
+      if (raw && typeof raw === 'object' && raw.adopted) pet = { adopted: true, name: String(raw.name || 'Noodle').slice(0, 12), hunger: clamp(Number(raw.hunger) || 0, 0, 100), joy: clamp(Number(raw.joy) || 0, 0, 100) };
     } catch (err) { /* ignore a broken save */ }
     const store = () => { try { localStorage.setItem(PET_KEY, JSON.stringify(pet)); } catch (err) { /* private mode */ } };
     const speak = (text) => { if (say) say.textContent = text; };
@@ -177,7 +177,7 @@
     };
     const on = (sel, fn) => { const el = $(sel); if (el) el.addEventListener('click', fn); };
     on('[data-ik-adopt]', () => {
-      pet = { adopted: true, name: ((nameIn && nameIn.value.trim()) || 'Biscuit').slice(0, 12), hunger: 70, joy: 70 };
+      pet = { adopted: true, name: ((nameIn && nameIn.value.trim()) || 'Noodle').slice(0, 12), hunger: 70, joy: 70 };
       showPet();
       speak(`${pet.name} says hello! Woof!`);
       store();
@@ -187,7 +187,7 @@
     on('[data-ik-play-with]', () => act(() => { pet.joy += 20; pet.hunger -= 6; }, 'Zoomies!!'));
     on('[data-ik-pat]', () => act(() => { pet.joy += 8; }, 'Happy tail noises.'));
     on('[data-ik-release]', () => {
-      pet = { adopted: false, name: 'Biscuit', hunger: 70, joy: 70 };
+      pet = { adopted: false, name: 'Noodle', hunger: 70, joy: 70 };
       showPet();
       store();
       if (nameIn) nameIn.focus();

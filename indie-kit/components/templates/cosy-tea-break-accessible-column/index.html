@@ -1,0 +1,96 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Cosy tea-break accessible column - indie-kit template</title>
+<link rel="stylesheet" href="style.css">
+</head>
+<body class="ik-demo">
+<main class="ik-demo__stage">
+<!-- ik:start -->
+<div class="ik-cosy-tea-break-accessible-column" data-ik-scheme="light" data-ik-glow="off" data-ik-font="normal">
+  <a class="ik-cosy-tea-break-accessible-column__skip" href="#ik-ctbac-nav" data-ik-skip>jump to navigation</a>
+
+  <header class="ik-cosy-tea-break-accessible-column__header">
+    <svg class="ik-cosy-tea-break-accessible-column__cup" viewBox="0 0 80 64" width="80" height="64" role="img" aria-label="A steaming teacup on a saucer">
+      <path d="M26 6q-6 8 0 14M40 2q-6 10 0 18M54 6q-6 8 0 14" class="c-steam"/>
+      <path d="M14 26h48v12q0 16-24 16T14 38z" class="c-cup"/><path d="M62 30h6q8 0 8 8t-8 8h-8" class="c-handle"/><ellipse cx="38" cy="58" rx="30" ry="4" class="c-saucer"/>
+      <path d="M22 32h32" class="c-tea"/>
+    </svg>
+    <div>
+      <h1 class="ik-cosy-tea-break-accessible-column__title">Marlow's Tea Break</h1>
+      <p class="ik-cosy-tea-break-accessible-column__tagline">put the kettle on. have a read. nothing here is urgent.</p>
+    </div>
+  </header>
+
+  <nav class="ik-cosy-tea-break-accessible-column__nav" id="ik-ctbac-nav" tabindex="-1" aria-label="Main">
+    <ul>
+      <li><a href="#" aria-current="page">home</a></li>
+      <li><a href="#">about</a></li>
+    </ul>
+    <ul>
+      <li><a href="#">writings</a></li>
+    </ul>
+    <ul>
+      <li><a href="#">blog</a></li>
+      <li><a href="#">cheers</a></li>
+      <li><a href="#">reports</a></li>
+    </ul>
+    <ul>
+      <li><a href="#">archives</a></li>
+    </ul>
+  </nav>
+
+  <section class="ik-cosy-tea-break-accessible-column__updates" aria-labelledby="ik-ctbac-up">
+    <h2 id="ik-ctbac-up">Recent updates</h2>
+    <ul>
+      <li><time datetime="2026-12-16">16 Dec 2026</time> &ndash; new essay in writings: "On the quiet shelf"</li>
+      <li><time datetime="2026-12-09">9 Dec 2026</time> &ndash; added three cheers, trimmed the reports page</li>
+      <li><time datetime="2026-11-30">30 Nov 2026</time> &ndash; the archives now sort newest first</li>
+    </ul>
+    <p><a href="#">subscribe by RSS</a></p>
+  </section>
+
+  <section class="ik-cosy-tea-break-accessible-column__listening" aria-labelledby="ik-ctbac-li">
+    <h2 id="ik-ctbac-li">Currently listening</h2>
+    <div class="ik-cosy-tea-break-accessible-column__album">
+      <svg viewBox="0 0 96 96" width="96" height="96" role="img" aria-label="Album cover: a pale moon over a teal hill">
+        <rect width="96" height="96" class="a-sky"/><circle cx="60" cy="34" r="16" class="a-moon"/><path d="M0 70q30-30 60-6t36-8v40H0z" class="a-hill"/><path d="M0 82q40-14 96 0v14H0z" class="a-hill2"/>
+      </svg>
+      <p><b>Low Tide Letters</b><br>by The Paper Lanterns<br><a href="#">on Quiet Harbour Records</a></p>
+    </div>
+    <p class="ik-cosy-tea-break-accessible-column__small">no player here. i'd rather you listen somewhere that pays them.</p>
+  </section>
+
+  <section class="ik-cosy-tea-break-accessible-column__cheers" aria-labelledby="ik-ctbac-ch">
+    <h2 id="ik-ctbac-ch">Latest cheers</h2>
+    <ul>
+      <li>cheers to the neighbour who left a lemon tree cutting on my step</li>
+      <li>cheers to a train that was early, for once</li>
+      <li>cheers to whoever fixed the library heating</li>
+      <li>cheers to the second cup, which was better than the first</li>
+    </ul>
+  </section>
+
+  <section class="ik-cosy-tea-break-accessible-column__contact" aria-labelledby="ik-ctbac-co">
+    <h2 id="ik-ctbac-co">Say hello</h2>
+    <p>write to me at <span data-ik-email><button type="button" class="ik-cosy-tea-break-accessible-column__reveal" data-ik-reveal>show my address</button></span>. i reply within a week or two, tea permitting.</p>
+  </section>
+
+  <footer class="ik-cosy-tea-break-accessible-column__footer">
+    <h2>Display settings</h2>
+    <ul class="ik-cosy-tea-break-accessible-column__switches">
+      <li><button type="button" data-ik-switch="scheme" aria-pressed="false">dark mode</button></li>
+      <li><button type="button" data-ik-switch="glow" aria-pressed="false">radioactive mode</button></li>
+      <li><button type="button" data-ik-switch="font" aria-pressed="false">easy-read font</button></li>
+    </ul>
+    <p class="ik-cosy-tea-break-accessible-column__small">your choices are remembered on this device. radioactive mode is just very green. it is perfectly safe.</p>
+    <p class="ik-cosy-tea-break-accessible-column__small">&copy; 2026 Marlow. hand-written, no trackers.</p>
+  </footer>
+</div>
+<!-- ik:end -->
+</main>
+<script src="script.js"></script>
+</body>
+</html>

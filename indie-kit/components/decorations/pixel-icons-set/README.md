@@ -32,6 +32,6 @@ Hover makes the sprite hop. Pressing a slot equips it (a gold border and badge) 
 Slots are buttons with `aria-pressed`, a visible label and a focus ring. The sprites themselves are decoration.
 
 ## Remix ideas
-- A Game-Boy four-greens palette for every icon.
+- A four-greens handheld-LCD palette for every icon.
 - Bigger 16-pixel sprites for a shop page with prices.
 - Use the icons as bullet points in a list or as navigation buttons.

@@ -38,4 +38,4 @@ Toggle buttons with `aria-pressed`, scenes with text descriptions, one clear lin
 ## Remix ideas
 - A black-and-white film-contact-sheet version with sprocket borders.
 - A newspaper front-page photo box with a headline caption.
-- A Polaroid pinned to a corkboard with the album link on the back.
+- A Snapshot pinned to a corkboard with the album link on the back.

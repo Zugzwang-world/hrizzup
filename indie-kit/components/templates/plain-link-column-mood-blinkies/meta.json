@@ -1,0 +1,33 @@
+{
+  "id": "templates/plain-link-column-mood-blinkies",
+  "name": "Plain link column home with mood and blinkies",
+  "category": "templates",
+  "pattern": "home-page-template",
+  "summary": "A quiet old-web home page: a plain link column, a mood and temperature stats box, a blinkie row, a link-me button and a trinket under the footer.",
+  "tags": ["home page", "link list", "blinkies", "mood", "link me", "footer", "old web"],
+  "aesthetics": ["web1", "minimal", "handmade"],
+  "provenance": "observed",
+  "sources": [
+    {
+      "site": "antikrist.lol",
+      "url": "https://antikrist.lol",
+      "note": "Borrows the quiet layout: a vertical text-link nav, a link-me button, a stats block with a mood widget, a blinkie row and a footer with a hidden trinket."
+    }
+  ],
+  "tokens": {
+    "--ik-bg": "page background",
+    "--ik-surface": "box background",
+    "--ik-text": "body text colour",
+    "--ik-accent": "link and title colour",
+    "--ik-border": "box and rule colour",
+    "--ik-muted": "secondary text colour",
+    "--ik-heading-bg": "box heading bar colour",
+    "--ik-font-head": "heading font",
+    "--ik-font-body": "body font"
+  },
+  "slots": ["header", "nav", "links", "linkme", "welcome", "stats", "blinkies", "recent", "footer", "trinket"],
+  "js": true,
+  "motion": "css",
+  "a11y": "Native links, buttons and a readonly textarea; the mood is announced politely; the trinket opens with a plain anchor; blinkie motion stops under reduced motion.",
+  "seen_on": []
+}

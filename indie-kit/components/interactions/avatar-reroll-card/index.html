@@ -1,0 +1,37 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Avatar reroll card - indie-kit</title>
+<link rel="stylesheet" href="style.css">
+</head>
+<body class="ik-demo">
+<main class="ik-demo__stage">
+<!-- ik:start -->
+<section class="ik-avatar-reroll-card" aria-label="Profile card" data-ik-count="12">
+  <div class="ik-avatar-reroll-card__main">
+    <div class="ik-avatar-reroll-card__frame">
+      <div class="ik-avatar-reroll-card__avatar" data-ik-avatar role="img" aria-label="Your current avatar"></div>
+    </div>
+    <div class="ik-avatar-reroll-card__info">
+      <p class="ik-avatar-reroll-card__tag">now showing</p>
+      <h1 class="ik-avatar-reroll-card__name">Pip Marlowe-Okafor</h1>
+      <p class="ik-avatar-reroll-card__seed">avatar no. <span data-ik-seed>0000</span></p>
+      <p class="ik-avatar-reroll-card__bio">Collects bus tickets, hums at the fridge, runs a tiny newsletter about puddles. Does not look like this, but likes this one.</p>
+      <div class="ik-avatar-reroll-card__actions">
+        <button type="button" class="ik-avatar-reroll-card__refresh" data-ik-refresh>&#8635; Refresh avatar</button>
+        <a class="ik-avatar-reroll-card__more" href="#" data-ik-more aria-expanded="false" aria-controls="ik-arc-grid">More avatars &rarr;</a>
+      </div>
+    </div>
+  </div>
+  <div class="ik-avatar-reroll-card__drawer" id="ik-arc-grid" data-ik-drawer hidden>
+    <p class="ik-avatar-reroll-card__drawer-title">pick one (or <button type="button" class="ik-avatar-reroll-card__shuffle" data-ik-shuffle>shuffle the whole shelf</button>)</p>
+    <ul class="ik-avatar-reroll-card__grid" data-ik-grid></ul>
+  </div>
+</section>
+<!-- ik:end -->
+</main>
+<script src="script.js"></script>
+</body>
+</html>

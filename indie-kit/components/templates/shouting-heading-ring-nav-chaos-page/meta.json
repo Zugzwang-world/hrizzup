@@ -1,0 +1,34 @@
+{
+  "id": "templates/shouting-heading-ring-nav-chaos-page",
+  "name": "Shouting heading and ring nav chaos page",
+  "category": "templates",
+  "pattern": "home-page-template",
+  "summary": "A loud joke-first homepage: shouting title, picture, warning boxes, link row, webring bar, linkable button, guestbook and a steal-my-code footer.",
+  "tags": ["template", "chaotic", "webring", "guestbook", "warning", "buttons", "home-page"],
+  "aesthetics": ["maximalist", "web1", "handmade"],
+  "provenance": "observed",
+  "sources": [
+    {
+      "site": "goooby.neocities.org",
+      "url": "https://goooby.neocities.org",
+      "note": "Borrows the repeated shouting heading, content warning with work-in-progress note, long text link row, webring page, linkable button, guestbook and a footer that invites reuse of its code."
+    }
+  ],
+  "tokens": {
+    "--ik-page": "main background",
+    "--ik-surface": "white boxes",
+    "--ik-text": "ink and outlines",
+    "--ik-accent": "pink accent",
+    "--ik-accent-2": "teal accent",
+    "--ik-link": "link colour",
+    "--ik-border": "box borders",
+    "--ik-heading-font": "heading font stack",
+    "--ik-font": "body font stack",
+    "--ik-scroll": "banner speed (reserved)"
+  },
+  "slots": ["title", "picture", "notices", "nav", "ring", "button", "guestbook", "footer"],
+  "js": true,
+  "motion": "css",
+  "a11y": "Real buttons, links and labelled inputs with strong focus rings; decorative banners are hidden from screen readers; the title shake stops under reduced motion.",
+  "seen_on": []
+}

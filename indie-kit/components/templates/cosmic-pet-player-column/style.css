@@ -65,7 +65,7 @@
   cursor: pointer;
 }
 .ik-cosmic-pet-player-column__theme svg { display: block; width: 100%; height: 100%; }
-.ik-cosmic-pet-player-column__header { text-align: center; }
+.ik-cosmic-pet-player-column__header { text-align: center; text-shadow: 0 0 6px var(--ik-page-bg), 0 0 2px var(--ik-page-bg); }
 .ik-cosmic-pet-player-column__planet { width: clamp(90px, 22vw, 130px); height: auto; animation: ik-cosmic-pet-player-column-float 5s ease-in-out infinite; }
 .ik-cosmic-pet-player-column__title { margin: 0; font: bold clamp(1.7rem, 7vw, 2.6rem) / 1.1 var(--ik-heading-font); color: var(--ik-accent); }
 .ik-cosmic-pet-player-column__tagline { margin: 6px auto 0; max-width: 32em; }
@@ -123,17 +123,19 @@
 .ik-cosmic-pet-player-column__progress { height: 6px; margin-top: 10px; background: var(--ik-border); border-radius: 3px; overflow: hidden; }
 .ik-cosmic-pet-player-column__progress span { display: block; height: 100%; width: 0; background: var(--ik-accent-2); }
 
-.ik-cosmic-pet-player-column__banner {
+.ik-cosmic-pet-player-column a.ik-cosmic-pet-player-column__banner {
   display: grid;
   place-items: center;
   width: 88px;
   height: 31px;
   margin: 4px 0 10px;
-  font: bold 11px / 1 "Courier New", Courier, monospace;
+  font: bold 10px / 1.1 "Courier New", Courier, monospace;
   color: #fff;
+  text-align: center;
+  text-shadow: 1px 1px 0 #2a1b6b, -1px -1px 0 #2a1b6b, 1px -1px 0 #2a1b6b, -1px 1px 0 #2a1b6b;
   text-decoration: none;
   text-transform: uppercase;
-  letter-spacing: 0.04em;
+  letter-spacing: 0.02em;
   border: 2px solid #ffcf70;
   background: #2a1b6b radial-gradient(#fff 1px, transparent 1.5px) 0 0 / 11px 11px;
   animation: ik-cosmic-pet-player-column-drift 4s linear infinite;
@@ -163,7 +165,7 @@
 .ik-cosmic-pet-player-column__contact li { padding: 3px 0; }
 .ik-cosmic-pet-player-column__contact span { font-size: 0.85rem; opacity: 0.85; }
 .ik-cosmic-pet-player-column__wall { display: flex; flex-wrap: wrap; gap: 8px; }
-.ik-cosmic-pet-player-column__b88 {
+.ik-cosmic-pet-player-column a.ik-cosmic-pet-player-column__b88 {
   display: grid;
   place-items: center;
   width: 88px;

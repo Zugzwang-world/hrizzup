@@ -5,7 +5,7 @@ A walnut turntable with a spinning record, a tonearm that drops and creeps inwar
 A top-down record player: a grooved black record with a printed label spins on a chrome platter, and the tonearm swings out over the record when you press start, then slowly moves toward the middle as the song goes on. The 33/45 switch changes how fast it spins; the arrows change the record. Music is a short synthesised loop with no audio files.
 
 ## Seen on
-Common indie-web pattern.
+Common indie-web pattern; no single source.
 
 ## Anatomy
 - `.ik-player-vinyl-turntable` - root; `data-ik-tracks` picks tunes (0 to 7)

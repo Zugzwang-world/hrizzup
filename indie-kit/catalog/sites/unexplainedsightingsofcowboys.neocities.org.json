@@ -1,0 +1,65 @@
+{
+  "title": "Best friends with: Chernobyl's very own Elephant's Foot",
+  "fetched": [
+    "https://unexplainedsightingsofcowboys.neocities.org/"
+  ],
+  "summary": "A personal fan and games diary page packed with images and gifs, with quarterly logs. Chaotic and cluttered.",
+  "aesthetics": [
+    "maximalist",
+    "fandom",
+    "diary"
+  ],
+  "palette": [],
+  "fonts": [],
+  "layout": "Long single page: banner with notice, image strip, status note, games list, bio, gallery, logs list, footer.",
+  "elements": [
+    {
+      "pattern": "now-page-block",
+      "category": "content",
+      "where": "https://unexplainedsightingsofcowboys.neocities.org/",
+      "desc": "Games I'm playing, split into multiplayer and singleplayer subheadings.",
+      "standout": false
+    },
+    {
+      "pattern": "notice-warning-boxes",
+      "category": "content",
+      "where": "https://unexplainedsightingsofcowboys.neocities.org/",
+      "desc": "Spoiler and maturity notice below the title.",
+      "standout": false
+    },
+    {
+      "pattern": "animated-tile-wall",
+      "category": "media",
+      "where": "https://unexplainedsightingsofcowboys.neocities.org/",
+      "desc": "Strip and gallery of small character images and gifs, many unlabelled.",
+      "standout": false
+    },
+    {
+      "pattern": "changelog-update-log",
+      "category": "content",
+      "where": "https://unexplainedsightingsofcowboys.neocities.org/",
+      "desc": "Logs section with year headings and quarterly links.",
+      "standout": true
+    },
+    {
+      "pattern": "last-updated-stamp",
+      "category": "social",
+      "where": "https://unexplainedsightingsofcowboys.neocities.org/",
+      "desc": "Footer with created and last-updated dates.",
+      "standout": false
+    },
+    {
+      "pattern": "contact-links-card",
+      "category": "social",
+      "where": "https://unexplainedsightingsofcowboys.neocities.org/",
+      "desc": "Contact via an email image instead of a mailto link, plus itch.io link.",
+      "standout": false
+    }
+  ],
+  "third_party": [
+    "itch.io"
+  ],
+  "notable": "Logs split by quarter under year headings.",
+  "site": "unexplainedsightingsofcowboys.neocities.org",
+  "url": "https://unexplainedsightingsofcowboys.neocities.org"
+}

@@ -1,0 +1,28 @@
+{
+  "id": "content/project-cards-and-mini-links",
+  "name": "Project cards and mini links",
+  "category": "content",
+  "pattern": "project-showcase-list",
+  "summary": "Numbered main projects with descriptions and status badges, then a row of smaller project chips, filterable by status.",
+  "tags": ["projects", "portfolio", "showcase", "list", "links", "filter"],
+  "aesthetics": ["handmade", "minimal", "terminal"],
+  "provenance": "observed",
+  "sources": [
+    { "site": "dimden.neocities.org", "url": "https://dimden.neocities.org/", "note": "Projects there are shown with descriptions, followed by a row of smaller project links." }
+  ],
+  "tokens": {
+    "--ik-paper": "panel paper",
+    "--ik-ink": "text and outline colour",
+    "--ik-accent": "numbers and link underline",
+    "--ik-line": "borders and shadows",
+    "--ik-chip": "mini link fill",
+    "--ik-done": "finished badge colour",
+    "--ik-wip": "tinkering badge colour",
+    "--ik-font": "body font",
+    "--ik-display": "heading font"
+  },
+  "slots": ["section title", "main projects (name, link, status, description, tags)", "mini link chips"],
+  "js": true,
+  "motion": "css",
+  "a11y": "Ordered list, real links and toggle buttons with aria-pressed, status given in words, polite empty message, chip movement removed under reduced motion."
+}

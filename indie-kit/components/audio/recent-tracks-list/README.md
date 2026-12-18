@@ -5,11 +5,7 @@ A scrobble-style "recently played" list with thumbnails, relative times and play
 The log of what someone has been listening to, in the loud style of a 2006 scene profile: black and hot pink, a lime heading, chequered or striped cover squares, "3 min ago" stamps and a little equaliser on the "now playing" line. Press a row's play button and after three seconds of listening the song lands at the top of the list as "just now". Songs are short synthesised loops.
 
 ## Seen on
-Common indie-web pattern.
-
-Our survey of popular Neocities sites saw versions of it on:
-
-- [kelprot.neocities.org](https://kelprot.neocities.org/home.html) - Last.fm recently-played image widget.
+Common indie-web pattern; no single source.
 
 ## Anatomy
 - `.ik-recent-tracks-list` - root; `data-ik-tracks` picks tunes (0 to 7), `data-ik-max` is the visible row count, `data-ik-seed` is `tune:minutes-ago` pairs for the starting history

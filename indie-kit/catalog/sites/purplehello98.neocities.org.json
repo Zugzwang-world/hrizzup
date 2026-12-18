@@ -1,0 +1,44 @@
+{
+  "title": "PurpleHello98",
+  "fetched": [
+    "https://purplehello98.neocities.org/"
+  ],
+  "summary": "A tiny webring landing page made almost only of ring widgets. Sparse and hobbyist.",
+  "aesthetics": [
+    "webring",
+    "minimal"
+  ],
+  "palette": [],
+  "fonts": [],
+  "layout": "Single column: title, ring button rows, short paragraph, circuit graphic, prev/next row.",
+  "elements": [
+    {
+      "pattern": "webring-nav-bar",
+      "category": "social",
+      "where": "https://purplehello98.neocities.org/",
+      "desc": "Row of three image buttons (previous, home, next) for a ring of personal sites.",
+      "standout": false
+    },
+    {
+      "pattern": "webring-badge-widget",
+      "category": "social",
+      "where": "https://purplehello98.neocities.org/",
+      "desc": "Text-line ring with previous and next links, and a separate previous/next arrow button row.",
+      "standout": false
+    },
+    {
+      "pattern": "new:pcb-circuit-badge-widget",
+      "category": "decorations",
+      "where": "https://purplehello98.neocities.org/",
+      "desc": "Green circuit-board graphic badge with gold connector stripes, a bullet-hole letter and arrow pads acting as ring prev/next buttons.",
+      "standout": true
+    }
+  ],
+  "third_party": [
+    "webri.ng",
+    "Hotline Webring"
+  ],
+  "notable": "Circuit-board shaped webring widget with arrow pads.",
+  "site": "purplehello98.neocities.org",
+  "url": "https://purplehello98.neocities.org"
+}

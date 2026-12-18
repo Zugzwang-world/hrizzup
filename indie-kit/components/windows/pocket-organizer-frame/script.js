@@ -10,7 +10,7 @@
   };
   const write = (k, v) => { try { localStorage.setItem(`${KEY}:${k}`, JSON.stringify(v)); } catch (err) { /* ignore */ } };
 
-  document.querySelectorAll('.ik-pocket-organizer-frame').forEach((root) => {
+  document.querySelectorAll('.ik-pocket-organizer-frame').forEach((root, inst) => {
     const q = (s) => root.querySelector(s);
     const qa = (s) => [...root.querySelectorAll(s)];
     const year = parseInt(root.dataset.ikYear, 10) || 1997;
@@ -67,7 +67,7 @@
       todos.forEach((item, i) => {
         const li = document.createElement('li');
         const cb = document.createElement('input');
-        cb.type = 'checkbox'; cb.id = `ik-poc-t${i}`; cb.checked = item.d;
+        cb.type = 'checkbox'; cb.id = `ik-poc-t${inst}-${i}`; cb.checked = item.d;
         const lb = document.createElement('label');
         lb.htmlFor = cb.id; lb.textContent = item.t;
         const del = document.createElement('button');

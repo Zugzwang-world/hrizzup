@@ -1,0 +1,28 @@
+{
+  "id": "toys/moo-name-generator-cowsay",
+  "name": "Moo name generator with cowsay",
+  "category": "toys",
+  "pattern": "cow-name-generator",
+  "summary": "A MOO! button that invents silly cow names, shown by an ASCII cow in a speech bubble, with moods, a herd list and optional moo.",
+  "tags": ["generator", "cow", "ascii", "names", "toy", "random", "cowsay"],
+  "aesthetics": ["handmade", "nature", "terminal"],
+  "provenance": "observed",
+  "sources": [
+    { "site": "howsoonisnow.org", "url": "https://howsoonisnow.org/", "note": "The site has a cow name generator with a Moo! button, a cowsay-style speech box and ASCII cows." }
+  ],
+  "tokens": {
+    "--ik-sky": "sky colour",
+    "--ik-hill": "near hill colour",
+    "--ik-hill-dark": "far hill colour",
+    "--ik-paper": "panel paper",
+    "--ik-ink": "text and outline colour",
+    "--ik-accent": "button and title colour",
+    "--ik-wood": "fence colour",
+    "--ik-font": "body font",
+    "--ik-display": "heading font"
+  },
+  "slots": ["title", "name word lists (FIRST, TITLE, LAST)", "random sayings (SAYS)"],
+  "js": true,
+  "motion": "css",
+  "a11y": "Generated name is a polite live region, all controls are native with focus rings, sound is opt-in via a checkbox, and the pop-in animation stops under reduced motion."
+}

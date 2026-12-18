@@ -34,5 +34,5 @@ Buttons name the stat they change and disable at their limits; the pool count is
 
 ## Remix ideas
 - A sci-fi ship-crew sheet in cyan on black.
-- A pet-stats sheet for a tamagotchi-style virtual creature.
+- A pet-stats sheet for a pocket-pet-style virtual creature.
 - A band-member trading card with guitar, hair and attitude stats.

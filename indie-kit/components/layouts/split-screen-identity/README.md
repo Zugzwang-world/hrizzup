@@ -5,7 +5,7 @@ Two halves: a bold art-and-name panel on the left and independently scrolling co
 A portfolio-style page that introduces a person with a poster-like half (art, huge name, role) next to a half for the actual content. The left stays still while the right scrolls. Under 640px the halves stack and the page scrolls normally.
 
 ## Seen on
-Common indie-web pattern.
+Common indie-web pattern; no single source.
 
 ## Anatomy
 - `.ik-split-screen-identity` - root grid with `data-ik-palette`

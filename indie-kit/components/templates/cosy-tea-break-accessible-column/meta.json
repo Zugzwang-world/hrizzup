@@ -1,0 +1,30 @@
+{
+  "id": "templates/cosy-tea-break-accessible-column",
+  "name": "Cosy tea-break accessible column",
+  "category": "templates",
+  "pattern": "home-page-template",
+  "summary": "A warm text-first personal hub: visible skip link, clustered nav, updates, now listening, cheers, hidden email and display toggles.",
+  "tags": ["template", "home page", "accessible", "text-first", "dark mode", "skip link", "cosy"],
+  "aesthetics": ["cottagecore", "minimal", "handmade"],
+  "provenance": "observed",
+  "sources": [
+    { "site": "skep.place", "url": "https://skep.place", "note": "Borrows the single centred column with a visible skip link, a spaced nav in clusters, small-headed sections and footer toggles for colour, a themed mode and an easy-read font." }
+  ],
+  "tokens": {
+    "--ik-bg": "page background",
+    "--ik-surface": "card and button background",
+    "--ik-text": "body text",
+    "--ik-accent": "link accent",
+    "--ik-accent-2": "hover and focus accent",
+    "--ik-border": "rules and borders",
+    "--ik-muted": "secondary text",
+    "--ik-font-head": "heading font",
+    "--ik-font-body": "body font",
+    "--ik-spacing": "line height"
+  },
+  "slots": ["skip link", "header", "nav clusters", "updates", "currently listening", "cheers", "contact", "display settings"],
+  "js": true,
+  "motion": "css",
+  "a11y": "Visible skip link that moves focus, landmark nav, aria-pressed display switches, email revealed on request, easy-read font toggle, dark mode, and reduced motion stops the steam.",
+  "seen_on": []
+}

@@ -1,0 +1,105 @@
+/* Demo backdrop: the page fills the frame. */
+.ik-demo { margin: 0; }
+.ik-demo__stage { min-height: 100vh; box-sizing: border-box; background: #f2efe6; }
+
+/* Component */
+.ik-deadpan-quote-anthology {
+  --ik-bg: #f2efe6;
+  --ik-surface: #fbfaf5;
+  --ik-text: #1d1d1b;
+  --ik-accent: #b3231a;
+  --ik-border: #1d1d1b;
+  --ik-muted: #5a5750;
+  --ik-font-head: Georgia, "Times New Roman", serif;
+  --ik-font-body: "Times New Roman", Times, serif;
+  --ik-font-mono: "Courier New", Courier, monospace;
+  --ik-measure: 860px;
+  background: var(--ik-bg);
+  color: var(--ik-text);
+  font-family: var(--ik-font-body);
+  font-size: 18px;
+  line-height: 1.45;
+  padding: 18px clamp(14px, 4vw, 40px) 22px;
+  max-width: var(--ik-measure);
+  margin: 0 auto;
+  box-sizing: border-box;
+}
+.ik-deadpan-quote-anthology *, .ik-deadpan-quote-anthology *::before, .ik-deadpan-quote-anthology *::after { box-sizing: border-box; }
+.ik-deadpan-quote-anthology ul, .ik-deadpan-quote-anthology ol { list-style: none; margin: 0; padding: 0; }
+.ik-deadpan-quote-anthology a { color: var(--ik-text); }
+.ik-deadpan-quote-anthology a:focus-visible, .ik-deadpan-quote-anthology button:focus-visible { outline: 2px solid var(--ik-accent); outline-offset: 3px; }
+
+.ik-deadpan-quote-anthology__banner { text-align: left; }
+.ik-deadpan-quote-anthology__slices { display: flex; align-items: flex-end; height: 56px; gap: 3px; margin-bottom: 8px; }
+.ik-deadpan-quote-anthology__slices span { flex: 1; background: var(--ik-text); }
+.ik-deadpan-quote-anthology__slices span:nth-child(1) { height: 100%; } .ik-deadpan-quote-anthology__slices span:nth-child(2) { height: 72%; }
+.ik-deadpan-quote-anthology__slices span:nth-child(3) { height: 88%; background: var(--ik-accent); } .ik-deadpan-quote-anthology__slices span:nth-child(4) { height: 40%; }
+.ik-deadpan-quote-anthology__slices span:nth-child(5) { height: 64%; } .ik-deadpan-quote-anthology__slices span:nth-child(6) { height: 100%; }
+.ik-deadpan-quote-anthology__slices span:nth-child(7) { height: 28%; } .ik-deadpan-quote-anthology__slices span:nth-child(8) { height: 80%; }
+.ik-deadpan-quote-anthology__title { font-family: var(--ik-font-head); font-weight: normal; font-size: clamp(26px, 6.2vw, 50px); line-height: 1.05; margin: 0; letter-spacing: -0.01em; }
+.ik-deadpan-quote-anthology__subtitle { margin: 4px 0 0; font-style: italic; color: var(--ik-muted); }
+
+.ik-deadpan-quote-anthology__nav ul { display: flex; flex-wrap: wrap; gap: 4px 22px; padding: 10px 0 8px; font-family: var(--ik-font-mono); font-size: 16px; }
+.ik-deadpan-quote-anthology__nav a { text-decoration: none; padding-bottom: 1px; border-bottom: 1px solid transparent; }
+.ik-deadpan-quote-anthology__nav a:hover { border-bottom-color: var(--ik-text); }
+.ik-deadpan-quote-anthology__nav a[aria-current="page"] { color: var(--ik-accent); border-bottom: 2px solid var(--ik-accent); }
+
+.ik-deadpan-quote-anthology__rule { height: 7px; margin: 10px 0; background: repeating-linear-gradient(90deg, var(--ik-text) 0 14px, transparent 14px 20px, var(--ik-text) 20px 22px, transparent 22px 28px); }
+.ik-deadpan-quote-anthology__rule--thick { height: 10px; background: repeating-linear-gradient(90deg, var(--ik-text) 0 40px, transparent 40px 46px, var(--ik-accent) 46px 56px, transparent 56px 62px); }
+
+.ik-deadpan-quote-anthology__feature { display: flex; align-items: center; gap: clamp(12px, 4vw, 36px); padding: 4px 0; }
+.ik-deadpan-quote-anthology__graphic { flex: none; width: clamp(96px, 22vw, 190px); color: var(--ik-text); }
+.ik-deadpan-quote-anthology__steam { stroke-dasharray: 5 4; animation: ik-deadpan-quote-anthology-steam 2.4s linear infinite; }
+.ik-deadpan-quote-anthology__feature-title { font-family: var(--ik-font-mono); font-weight: normal; font-size: 14px; text-transform: uppercase; letter-spacing: 0.16em; color: var(--ik-muted); margin: 0 0 4px; }
+.ik-deadpan-quote-anthology__pick { margin: 0; padding: 0 0 0 14px; border-left: 4px solid var(--ik-accent); }
+.ik-deadpan-quote-anthology__pick-text { margin: 0; font-family: var(--ik-font-head); font-size: clamp(19px, 3.4vw, 28px); line-height: 1.25; }
+.ik-deadpan-quote-anthology__pick-by { margin-top: 4px; font-size: 15px; color: var(--ik-muted); }
+.ik-deadpan-quote-anthology__pick-by::before { content: "\2014\00a0"; }
+.ik-deadpan-quote-anthology__again, .ik-deadpan-quote-anthology__updated {
+  font-family: var(--ik-font-mono); font-size: 15px; cursor: pointer;
+  background: var(--ik-surface); color: var(--ik-text);
+  border: 2px solid var(--ik-border); padding: 4px 12px; margin-top: 10px;
+  box-shadow: 3px 3px 0 var(--ik-border);
+}
+.ik-deadpan-quote-anthology__again:hover, .ik-deadpan-quote-anthology__updated:hover { background: var(--ik-text); color: var(--ik-bg); }
+.ik-deadpan-quote-anthology__again:active, .ik-deadpan-quote-anthology__updated:active { box-shadow: 0 0 0 var(--ik-border); transform: translate(3px, 3px); }
+
+.ik-deadpan-quote-anthology__heading { font-family: var(--ik-font-mono); font-weight: normal; font-size: 15px; text-transform: lowercase; margin: 0 0 8px; color: var(--ik-accent); }
+.ik-deadpan-quote-anthology__list { columns: 2 280px; column-gap: 36px; counter-reset: ik-deadpan-quote-anthology-q; }
+.ik-deadpan-quote-anthology__list li { break-inside: avoid; margin: 0 0 14px; counter-increment: ik-deadpan-quote-anthology-q; position: relative; padding-left: 26px; }
+.ik-deadpan-quote-anthology__list li::before { content: counter(ik-deadpan-quote-anthology-q); position: absolute; left: 0; top: 2px; font-family: var(--ik-font-mono); font-size: 13px; color: var(--ik-muted); }
+.ik-deadpan-quote-anthology__list blockquote { margin: 0; }
+.ik-deadpan-quote-anthology__list p { margin: 0; }
+.ik-deadpan-quote-anthology__list footer { font-size: 14px; color: var(--ik-muted); font-style: italic; }
+.ik-deadpan-quote-anthology__list footer::before { content: "\2014\00a0"; }
+.ik-deadpan-quote-anthology__list li.ik-deadpan-quote-anthology__is-picked p { background: linear-gradient(transparent 55%, #f0c9c3 55%); }
+
+.ik-deadpan-quote-anthology__stamps ul { display: flex; flex-wrap: wrap; gap: 10px; justify-content: center; }
+.ik-deadpan-quote-anthology__stamp {
+  display: grid; place-items: center; width: 99px; height: 56px; text-align: center;
+  font-family: var(--ik-font-mono); font-size: 11px; line-height: 1.2; text-decoration: none;
+  border: 2px solid var(--ik-border); background: var(--ik-surface);
+  outline: 3px dotted var(--ik-text); outline-offset: -7px;
+}
+.ik-deadpan-quote-anthology__stamp--two { background: var(--ik-text); color: var(--ik-bg); outline-color: var(--ik-bg); }
+.ik-deadpan-quote-anthology__stamp--three { background: var(--ik-accent); color: #fff; outline-color: #fff; }
+.ik-deadpan-quote-anthology__stamp--four { background: repeating-linear-gradient(135deg, var(--ik-surface) 0 6px, #e6e0cf 6px 12px); }
+.ik-deadpan-quote-anthology__stamp:hover { transform: rotate(-3deg); }
+.ik-deadpan-quote-anthology__stamp:focus-visible { outline-color: var(--ik-accent); outline-offset: 2px; }
+
+.ik-deadpan-quote-anthology__footer { text-align: center; margin-top: 12px; }
+.ik-deadpan-quote-anthology__updated { margin-top: 0; display: inline-flex; gap: 10px; align-items: baseline; }
+.ik-deadpan-quote-anthology__updated-label { color: inherit; opacity: 0.85; }
+.ik-deadpan-quote-anthology__log { font-family: var(--ik-font-mono); font-size: 14px; margin: 10px auto 0; max-width: 56ch; }
+.ik-deadpan-quote-anthology__fine { font-size: 13px; color: var(--ik-muted); margin: 8px 0 0; }
+
+@keyframes ik-deadpan-quote-anthology-steam { to { stroke-dashoffset: -18; } }
+@media (prefers-reduced-motion: reduce) {
+  .ik-deadpan-quote-anthology__steam { animation: none; }
+  .ik-deadpan-quote-anthology__stamp, .ik-deadpan-quote-anthology__again, .ik-deadpan-quote-anthology__updated { transition: none; }
+  .ik-deadpan-quote-anthology__stamp:hover, .ik-deadpan-quote-anthology__again:active, .ik-deadpan-quote-anthology__updated:active { transform: none; }
+}
+@media (max-width: 520px) {
+  .ik-deadpan-quote-anthology__feature { flex-direction: column; align-items: flex-start; }
+  .ik-deadpan-quote-anthology__graphic { width: 120px; }
+}

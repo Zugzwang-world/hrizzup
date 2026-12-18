@@ -5,11 +5,7 @@ A seven-segment LCD wristwatch clock with ghost segments, AM/PM flags, 12/24h bu
 A little plastic digital watch face. Each digit is seven clipped segments; unlit ones stay faintly visible, like real LCD glass.
 
 ## Seen on
-Common indie-web pattern.
-
-Our survey of popular Neocities sites saw versions of it on:
-
-- [tabf5.com](https://tabf5.com/) - Date stamp and live clock with timezone in the header, filled in by script.
+Common indie-web pattern; no single source.
 
 ## Anatomy
 - `.ik-clock-digital-lcd` - root and token holder

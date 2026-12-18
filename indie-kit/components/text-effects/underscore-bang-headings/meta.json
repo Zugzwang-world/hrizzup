@@ -1,0 +1,27 @@
+{
+  "id": "text-effects/underscore-bang-headings",
+  "name": "Underscore and bang headings",
+  "category": "text-effects",
+  "pattern": "decorated-unicode-headings",
+  "summary": "Section titles wrapped in typed punctuation like !!_WORD__WORD_!! with a small heading maker that copies the text.",
+  "tags": ["headings", "ascii", "punctuation", "title", "terminal", "generator"],
+  "aesthetics": ["terminal", "cyber", "zine", "handmade"],
+  "provenance": "observed",
+  "sources": [{"site": "corru.works", "url": "https://corru.works/", "note": "Headings written entirely in caps and wrapped in bangs, dots and underscores, such as a news title framed by exclamation marks."}],
+  "tokens": {
+    "--ik-font": "heading and body font",
+    "--ik-bg": "panel background",
+    "--ik-ink": "body text colour",
+    "--ik-head": "heading word colour",
+    "--ik-deco": "punctuation colour",
+    "--ik-deco-alt": "punctuation colour for dots and tilde frames",
+    "--ik-line": "rules and borders",
+    "--ik-size": "heading size",
+    "--ik-pulse": "punctuation pulse time"
+  },
+  "slots": ["heading words", "frame style (data-frame)", "blurb text"],
+  "js": true,
+  "motion": "css",
+  "a11y": "The punctuation is aria-hidden and each heading has a plain-words aria-label; reduced motion stops the soft pulse and hover spacing.",
+  "seen_on": []
+}

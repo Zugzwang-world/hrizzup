@@ -5,7 +5,7 @@ A vector cookie that cracks into two halves on click and reveals a random origin
 A tiny toy: click (or press Enter on) the cookie, it snaps in two on a plate, and a paper slip appears with one of twenty daft fortunes and six lucky numbers.
 
 ## Seen on
-Common indie-web pattern.
+Common indie-web pattern; no single source.
 
 ## Anatomy
 - `.ik-fortune-cookie` - root card and tokens

@@ -1,0 +1,30 @@
+{
+  "id": "content/two-door-collection-links",
+  "name": "Two-door collection links",
+  "category": "content",
+  "pattern": "collection-shelf",
+  "summary": "Two arched library doors, one for all characters and one for the latest literature, that swing open to peek at what is inside.",
+  "tags": ["collection", "doors", "characters", "stories", "links", "library"],
+  "aesthetics": ["stationery", "handmade", "cottagecore"],
+  "provenance": "observed",
+  "sources": [
+    { "site": "numbersstory.com", "url": "https://numbersstory.com/", "note": "The home page points visitors to two collections with plain links, one for every character and one for the newest writing." }
+  ],
+  "tokens": {
+    "--ik-paper": "card background",
+    "--ik-ink": "text colour",
+    "--ik-wood": "frame wood",
+    "--ik-wood-dark": "frame outline and arch edge",
+    "--ik-door-a": "characters door colour",
+    "--ik-door-b": "literature door colour",
+    "--ik-gold": "knob and underline",
+    "--ik-heading-font": "heading font",
+    "--ik-body-font": "body font",
+    "--ik-open-time": "door swing time"
+  },
+  "slots": ["kicker and title", "door labels", "counts", "notes", "peek pictures", "link targets"],
+  "js": true,
+  "motion": "css",
+  "a11y": "Each door is a real link with a description; hover or focus opens it, and a first press on touch opens it before a second press follows; reduced motion removes the swing.",
+  "seen_on": []
+}

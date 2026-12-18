@@ -1,0 +1,90 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Cute left menu microblog home - indie-kit</title>
+<link rel="stylesheet" href="style.css">
+</head>
+<body class="ik-demo">
+<main class="ik-demo__stage">
+<!-- ik:start -->
+<div class="ik-cute-left-menu-microblog-home">
+  <aside class="ik-cute-left-menu-microblog-home__menu">
+    <p class="ik-cute-left-menu-microblog-home__logo">&#9733; mimi's<br>tune &amp; game<br>nook &#9733;</p>
+    <nav aria-label="Main">
+      <ul>
+        <li><a href="#" aria-current="page">&#9829; home</a></li>
+        <li><a href="#">&#9835; music</a></li>
+        <li><a href="#">&#9733; games</a></li>
+        <li><a href="#">&#10047; about me</a></li>
+        <li><a href="#">&#9993; contact</a></li>
+        <li><a href="#">&#9728; links</a></li>
+      </ul>
+    </nav>
+    <div class="ik-cute-left-menu-microblog-home__counter" role="img" aria-label="Visitor counter">
+      <svg viewBox="0 0 40 24" aria-hidden="true"><rect x="2" y="8" width="20" height="10" rx="2" fill="#ff8fb1"/><rect x="22" y="4" width="10" height="14" rx="2" fill="#7fd1c7"/><rect x="24" y="6" width="6" height="5" fill="#fff"/><rect x="4" y="2" width="6" height="6" fill="#ffd86b"/><circle cx="8" cy="20" r="3" fill="#5b4a8a"/><circle cx="18" cy="20" r="3" fill="#5b4a8a"/><circle cx="28" cy="20" r="3" fill="#5b4a8a"/></svg>
+      <span class="ik-cute-left-menu-microblog-home__led" data-led>00000</span>
+      <small>visitors</small>
+    </div>
+  </aside>
+
+  <div class="ik-cute-left-menu-microblog-home__content">
+    <a class="ik-cute-left-menu-microblog-home__banner" href="#"><b>NEW 17-12-2026</b> the games page has a new shelf! go see &#9654;</a>
+
+    <section class="ik-cute-left-menu-microblog-home__hello" aria-labelledby="ik-cl-hello">
+      <h1 id="ik-cl-hello">&#9733; hiya, welcome in! &#9733;</h1>
+      <p>i'm Mimi. i make small tunes, finish too many games and write down tiny thoughts. this site is a pile of cushions &mdash; take one.</p>
+    </section>
+
+    <section class="ik-cute-left-menu-microblog-home__blog" aria-labelledby="ik-cl-blog">
+      <h2 id="ik-cl-blog">&#9998; microblog</h2>
+      <article>
+        <p class="ik-cute-left-menu-microblog-home__post"><span class="ik-cute-left-menu-microblog-home__emoji" aria-hidden="true">&#9749;</span> <time>17-12-2026</time><br>made cocoa so thick the spoon stood up. 10/10 would stir again.</p>
+        <p class="ik-cute-left-menu-microblog-home__status">mood: <b>toasty</b> &middot; doing: <b>level 3 of a slow puzzle game</b></p>
+      </article>
+      <article>
+        <p class="ik-cute-left-menu-microblog-home__post"><span class="ik-cute-left-menu-microblog-home__emoji" aria-hidden="true">&#9835;</span> <time>12-12-2026</time><br>finished a little song for my plant. the plant did not clap. the plant is a plant.</p>
+        <p class="ik-cute-left-menu-microblog-home__status">mood: <b>proud</b> &middot; doing: <b>mixing</b></p>
+      </article>
+      <article>
+        <p class="ik-cute-left-menu-microblog-home__post"><span class="ik-cute-left-menu-microblog-home__emoji" aria-hidden="true">&#9729;</span> <time>05-12-2026</time><br>rainy day, three games in a row, no regrets.</p>
+        <p class="ik-cute-left-menu-microblog-home__status">mood: <b>cloudy-cosy</b> &middot; doing: <b>nothing, loudly</b></p>
+      </article>
+    </section>
+
+    <div class="ik-cute-left-menu-microblog-home__row">
+      <section class="ik-cute-left-menu-microblog-home__stats" aria-labelledby="ik-cl-stats">
+        <h2 id="ik-cl-stats">&#9733; stats</h2>
+        <dl>
+          <dt>currently playing</dt><dd>Lantern Bakery Tycoon</dd>
+          <dt>last game beaten</dt><dd>Moth &amp; Mushroom</dd>
+          <dt>games finished in 2026</dt><dd><b>23</b></dd>
+        </dl>
+      </section>
+
+      <section class="ik-cute-left-menu-microblog-home__grid" aria-labelledby="ik-cl-grid">
+        <h2 id="ik-cl-grid">&#10047; click a square!</h2>
+        <p data-gridmsg role="status">find the 5 hidden hearts</p>
+        <div class="ik-cute-left-menu-microblog-home__squares" data-squares></div>
+        <button type="button" data-gridreset>shuffle &amp; reset</button>
+      </section>
+    </div>
+
+    <section class="ik-cute-left-menu-microblog-home__linkback" aria-labelledby="ik-cl-link">
+      <h2 id="ik-cl-link">&#9993; link to me!</h2>
+      <p>copy this code to put my button on your site:</p>
+      <div class="ik-cute-left-menu-microblog-home__buttonrow">
+        <span class="ik-cute-left-menu-microblog-home__btn88" aria-hidden="true">mimi's nook</span>
+        <textarea readonly rows="2" aria-label="Button code" data-code>&lt;a href="#"&gt;&lt;img src="mimis-nook-88x31.gif" alt="Mimi's nook"&gt;&lt;/a&gt;</textarea>
+        <button type="button" data-copy>copy</button>
+      </div>
+    </section>
+    <footer class="ik-cute-left-menu-microblog-home__footer">made with &#9829; and too many tabs open</footer>
+  </div>
+</div>
+<!-- ik:end -->
+</main>
+<script src="script.js"></script>
+</body>
+</html>

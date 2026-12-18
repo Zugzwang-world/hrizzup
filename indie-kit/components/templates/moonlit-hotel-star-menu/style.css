@@ -1,0 +1,134 @@
+/* Demo backdrop: a deep night sky with sparse stars. */
+.ik-demo { margin: 0; }
+.ik-demo__stage {
+  min-height: 100vh;
+  box-sizing: border-box;
+  padding: 0;
+  background-color: #070820;
+  background-image: radial-gradient(#fff 0.8px, transparent 1.2px), radial-gradient(#b9b4ff 0.8px, transparent 1.2px);
+  background-size: 90px 90px, 140px 140px;
+  background-position: 0 0, 40px 60px;
+}
+
+.ik-moonlit-hotel-star-menu {
+  --ik-bg: #0f1030;
+  --ik-surface: #181a47;
+  --ik-text: #e8e6ff;
+  --ik-accent: #ffd86b;
+  --ik-accent-2: #9d8cff;
+  --ik-border: #4b4fb0;
+  --ik-ok: #7dffb0;
+  --ik-font-head: Georgia, "Times New Roman", serif;
+  --ik-font-body: "Trebuchet MS", Verdana, sans-serif;
+  --ik-mono: "Courier New", Courier, monospace;
+  position: relative;
+  box-sizing: border-box;
+  max-width: 760px;
+  margin: 0 auto;
+  padding: 0 14px 64px;
+  background: var(--ik-bg);
+  color: var(--ik-text);
+  font: 15px/1.55 var(--ik-font-body);
+  border-inline: 2px solid var(--ik-border);
+  min-height: 100vh;
+}
+.ik-moonlit-hotel-star-menu *, .ik-moonlit-hotel-star-menu *::before, .ik-moonlit-hotel-star-menu *::after { box-sizing: border-box; }
+.ik-moonlit-hotel-star-menu h1, .ik-moonlit-hotel-star-menu h2, .ik-moonlit-hotel-star-menu h3, .ik-moonlit-hotel-star-menu p, .ik-moonlit-hotel-star-menu ul, .ik-moonlit-hotel-star-menu ol, .ik-moonlit-hotel-star-menu table { margin: 0; padding: 0; }
+.ik-moonlit-hotel-star-menu ul, .ik-moonlit-hotel-star-menu ol { list-style: none; }
+.ik-moonlit-hotel-star-menu a { color: var(--ik-accent); text-underline-offset: 3px; }
+.ik-moonlit-hotel-star-menu a:hover { color: #fff; }
+.ik-moonlit-hotel-star-menu a:focus-visible, .ik-moonlit-hotel-star-menu button:focus-visible, .ik-moonlit-hotel-star-menu input:focus-visible, .ik-moonlit-hotel-star-menu [tabindex]:focus-visible { outline: 3px solid var(--ik-accent); outline-offset: 2px; }
+.ik-moonlit-hotel-star-menu__sr { position: absolute; width: 1px; height: 1px; overflow: hidden; clip-path: inset(50%); white-space: nowrap; }
+.ik-moonlit-hotel-star-menu__skip { position: absolute; left: 8px; top: -60px; z-index: 100; background: var(--ik-accent); color: #1a1230 !important; padding: 6px 12px; font-weight: 700; text-decoration: none; }
+.ik-moonlit-hotel-star-menu__skip:focus { top: 8px; }
+
+.ik-moonlit-hotel-star-menu__header { position: relative; padding: 18px 0 8px; text-align: center; overflow: hidden; }
+.ik-moonlit-hotel-star-menu__moonart { display: block; width: 100%; height: auto; max-height: 190px; margin-bottom: -38px; }
+.ik-moonlit-hotel-star-menu__moon { fill: #f6efc8; }
+.ik-moonlit-hotel-star-menu__crater { fill: #ddd29c; }
+.ik-moonlit-hotel-star-menu__hotel { fill: #05061a; stroke: var(--ik-border); stroke-width: 1; }
+.ik-moonlit-hotel-star-menu__windows rect { fill: var(--ik-accent); }
+.ik-moonlit-hotel-star-menu__twinkles circle { fill: #fff; animation: ik-moonlit-hotel-star-menu-twinkle 3.2s ease-in-out infinite; }
+.ik-moonlit-hotel-star-menu__twinkles circle:nth-child(2n) { animation-delay: 1s; } .ik-moonlit-hotel-star-menu__twinkles circle:nth-child(3n) { animation-delay: 2s; }
+.ik-moonlit-hotel-star-menu__title { position: relative; font: 700 clamp(22px, 5.4vw, 40px)/1.1 var(--ik-font-head); letter-spacing: 0.14em; color: var(--ik-accent); text-shadow: 0 0 14px #ffd86b66, 2px 2px 0 #05061a; }
+.ik-moonlit-hotel-star-menu__small { display: block; font: 12px var(--ik-font-body); letter-spacing: 0.4em; text-transform: uppercase; color: var(--ik-accent-2); margin-bottom: 4px; }
+.ik-moonlit-hotel-star-menu__ja { display: block; font-size: 0.5em; letter-spacing: 0.5em; color: var(--ik-text); margin-top: 4px; }
+.ik-moonlit-hotel-star-menu__sub { margin-top: 8px; font: italic 13px var(--ik-font-head); color: var(--ik-accent-2); letter-spacing: 0.04em; }
+
+.ik-moonlit-hotel-star-menu section, .ik-moonlit-hotel-star-menu nav.ik-moonlit-hotel-star-menu__menu { margin-top: 18px; padding: 12px 14px; background: var(--ik-surface); border: 1px solid var(--ik-border); border-radius: 2px; box-shadow: 0 0 0 3px var(--ik-bg), 0 0 0 4px var(--ik-border); }
+.ik-moonlit-hotel-star-menu h2 { font: 700 18px var(--ik-font-head); color: var(--ik-accent); letter-spacing: 0.08em; margin-bottom: 8px; padding-bottom: 4px; border-bottom: 1px dashed var(--ik-border); display: flex; align-items: center; gap: 8px; flex-wrap: wrap; }
+.ik-moonlit-hotel-star-menu__aside { margin-top: 8px; font-size: 13px; color: var(--ik-accent-2); }
+.ik-moonlit-hotel-star-menu section p + p { margin-top: 8px; }
+
+.ik-moonlit-hotel-star-menu__posts li { display: flex; gap: 12px; padding: 3px 0; border-bottom: 1px dotted #ffffff22; }
+.ik-moonlit-hotel-star-menu__posts time { font: 13px var(--ik-mono); color: var(--ik-accent-2); flex: none; }
+
+.ik-moonlit-hotel-star-menu__wall { display: flex; flex-wrap: wrap; gap: 6px; }
+.ik-moonlit-hotel-star-menu__b { display: flex; align-items: center; justify-content: center; width: 88px; height: 31px; text-align: center; font: 700 10px/1.05 var(--ik-mono); text-decoration: none; color: #fff; border: 1px solid #000; box-shadow: inset 1px 1px #ffffff55; overflow: hidden; }
+.ik-moonlit-hotel-star-menu__b:hover { filter: brightness(1.25); color: inherit; }
+.ik-moonlit-hotel-star-menu__b--1 { background: linear-gradient(#3a2d82, #1a1148); color: #ffd86b; }
+.ik-moonlit-hotel-star-menu__b--2 { background: #0a0a0a; color: #7dffb0; }
+.ik-moonlit-hotel-star-menu__b--3 { background: repeating-linear-gradient(90deg, #7a2553 0 6px, #5a1a3d 6px 12px); color: #ffe3f1; }
+.ik-moonlit-hotel-star-menu__b--4 { background: #f2e9c9; color: #3a2d82; }
+.ik-moonlit-hotel-star-menu__b--5 { background: linear-gradient(90deg, #0e5a6b, #1b7c8f); color: #e0fbff; }
+.ik-moonlit-hotel-star-menu__b--6 { background: #2b2b2b; color: #ffb36b; }
+.ik-moonlit-hotel-star-menu__b--7 { background: radial-gradient(circle at 30% 50%, #ffd86b 0 3px, #26205c 4px); color: #ffd86b; padding-left: 14px; }
+.ik-moonlit-hotel-star-menu__b--8 { background: #d9d4ff; color: #231b5a; }
+
+.ik-moonlit-hotel-star-menu__featured { display: grid; gap: 10px; }
+.ik-moonlit-hotel-star-menu__featured li { padding: 8px 10px; background: #0f1030; border-left: 3px solid var(--ik-accent); }
+.ik-moonlit-hotel-star-menu__featured h3 { font: 700 16px var(--ik-font-head); }
+.ik-moonlit-hotel-star-menu__chips { margin-top: 10px; display: flex; flex-wrap: wrap; gap: 6px 12px; font-size: 13px; }
+.ik-moonlit-hotel-star-menu__chips span { color: var(--ik-accent-2); }
+
+.ik-moonlit-hotel-star-menu__okall, .ik-moonlit-hotel-star-menu__ok { color: var(--ik-ok); font-weight: 700; }
+.ik-moonlit-hotel-star-menu__okall.is-checking, .ik-moonlit-hotel-star-menu__ok.is-checking { color: var(--ik-accent); }
+.ik-moonlit-hotel-star-menu__table { width: 100%; border-collapse: collapse; font-size: 14px; }
+.ik-moonlit-hotel-star-menu__table th, .ik-moonlit-hotel-star-menu__table td { text-align: left; padding: 4px 8px; border-bottom: 1px solid #ffffff22; font-weight: 400; }
+.ik-moonlit-hotel-star-menu__table thead th { font: 700 12px var(--ik-mono); text-transform: uppercase; letter-spacing: 0.1em; color: var(--ik-accent-2); }
+.ik-moonlit-hotel-star-menu__table td:last-child { font: 12px var(--ik-mono); color: var(--ik-accent-2); }
+.ik-moonlit-hotel-star-menu__note { font-size: 12px; font-weight: 400; color: var(--ik-accent-2); font-family: var(--ik-font-body); letter-spacing: 0; }
+.ik-moonlit-hotel-star-menu__btn { font: 700 13px var(--ik-font-body); color: #1a1230; background: var(--ik-accent); border: 0; padding: 5px 14px; min-height: 30px; cursor: pointer; border-radius: 2px; box-shadow: 0 3px 0 #a07f1e; }
+.ik-moonlit-hotel-star-menu__btn:active { transform: translateY(2px); box-shadow: 0 1px 0 #a07f1e; }
+.ik-moonlit-hotel-star-menu__status p:last-child { margin-top: 10px; }
+
+.ik-moonlit-hotel-star-menu__msgs { height: 150px; overflow-y: auto; background: #0a0b26; border: 1px solid var(--ik-border); padding: 6px 8px; display: grid; gap: 4px; align-content: start; font-size: 14px; }
+.ik-moonlit-hotel-star-menu__msg b { color: var(--ik-accent); font-family: var(--ik-mono); font-size: 12px; margin-right: 6px; }
+.ik-moonlit-hotel-star-menu__msg--me b { color: var(--ik-ok); }
+.ik-moonlit-hotel-star-menu__chatform { display: flex; gap: 6px; margin-top: 8px; }
+.ik-moonlit-hotel-star-menu__chatform input { font: 14px var(--ik-font-body); padding: 5px 8px; background: #0a0b26; color: var(--ik-text); border: 1px solid var(--ik-border); min-width: 0; }
+.ik-moonlit-hotel-star-menu__chatform input[data-nick] { width: 84px; flex: none; }
+.ik-moonlit-hotel-star-menu__chatform input[data-say] { flex: 1; }
+
+.ik-moonlit-hotel-star-menu__menu ul { display: flex; flex-wrap: wrap; gap: 6px 18px; }
+.ik-moonlit-hotel-star-menu__menu li a { text-decoration: none; letter-spacing: 0.06em; }
+.ik-moonlit-hotel-star-menu__menu li a::before { content: "\2726  "; color: var(--ik-accent-2); }
+.ik-moonlit-hotel-star-menu__menu li a[aria-current] { color: #fff; font-weight: 700; }
+.ik-moonlit-hotel-star-menu__cursoropt { margin-top: 10px; font-size: 12px; color: var(--ik-accent-2); }
+.ik-moonlit-hotel-star-menu__cursoropt input { accent-color: var(--ik-accent); }
+
+.ik-moonlit-hotel-star-menu__ringrow { display: flex; justify-content: space-between; gap: 8px; flex-wrap: wrap; align-items: center; }
+.ik-moonlit-hotel-star-menu__ringrow span { font: italic 15px var(--ik-font-head); }
+.ik-moonlit-hotel-star-menu__counter { display: flex; align-items: center; justify-content: space-between; gap: 10px; flex-wrap: wrap; }
+.ik-moonlit-hotel-star-menu__led { font: 700 24px var(--ik-mono); letter-spacing: 6px; color: #ff4d3d; background: #120404; padding: 4px 12px; border: 2px inset #3a1010; text-shadow: 0 0 8px #ff4d3d99; }
+.ik-moonlit-hotel-star-menu__hotlink .ik-moonlit-hotel-star-menu__b { width: 88px; height: 31px; margin-top: 6px; }
+.ik-moonlit-hotel-star-menu__footer { margin-top: 18px; font-size: 12px; text-align: center; color: var(--ik-accent-2); }
+
+.ik-moonlit-hotel-star-menu__bar { position: fixed; left: 50%; bottom: 0; transform: translateX(-50%); width: min(100%, 760px); z-index: 20; display: flex; justify-content: space-between; align-items: center; gap: 10px; padding: 6px 12px; background: #04051a; border-top: 2px solid var(--ik-accent); color: var(--ik-text); font: 13px var(--ik-mono); }
+.ik-moonlit-hotel-star-menu__music { min-width: 0; overflow: hidden; text-overflow: ellipsis; white-space: nowrap; }
+.ik-moonlit-hotel-star-menu__star { position: fixed; left: 0; top: 0; z-index: 90; pointer-events: none; font-size: 22px; color: var(--ik-accent); text-shadow: 0 0 8px var(--ik-accent); opacity: 0; transform: translate(var(--ik-x, -50px), var(--ik-y, -50px)); }
+.ik-moonlit-hotel-star-menu__star.is-on { opacity: 0.9; }
+
+@keyframes ik-moonlit-hotel-star-menu-twinkle { 0%, 100% { opacity: 0.25; } 50% { opacity: 1; } }
+
+@media (max-width: 480px) {
+  .ik-moonlit-hotel-star-menu__posts li { flex-direction: column; gap: 0; }
+  .ik-moonlit-hotel-star-menu__chatform { flex-wrap: wrap; }
+  .ik-moonlit-hotel-star-menu__chatform input[data-nick] { width: 100%; }
+  .ik-moonlit-hotel-star-menu__ringrow { justify-content: center; text-align: center; }
+}
+@media (pointer: coarse) { .ik-moonlit-hotel-star-menu__star, .ik-moonlit-hotel-star-menu__cursoropt { display: none; } }
+@media (prefers-reduced-motion: reduce) {
+  .ik-moonlit-hotel-star-menu__twinkles circle { animation: none; }
+  .ik-moonlit-hotel-star-menu__btn:active { transform: none; }
+}

@@ -1,0 +1,93 @@
+/* Demo backdrop: a faint damask wallpaper in plum and black. */
+.ik-demo { margin: 0; }
+.ik-demo__stage {
+  min-height: 100vh;
+  box-sizing: border-box;
+  padding: 14px;
+  background-color: #0c0813;
+  background-image:
+    radial-gradient(circle at 50% 50%, #1e1430 0 6px, transparent 7px),
+    radial-gradient(circle at 0 0, #1e1430 0 6px, transparent 7px),
+    radial-gradient(circle at 36px 36px, #1e1430 0 6px, transparent 7px);
+  background-size: 36px 36px;
+}
+
+.ik-haunted-house-host-guest-home {
+  --ik-bg: #17101f;
+  --ik-surface: #241a31;
+  --ik-text: #ebe2d0;
+  --ik-accent: #e0aa45;
+  --ik-border: #6a4a80;
+  --ik-blood: #d4556a;
+  --ik-font-head: Georgia, "Times New Roman", serif;
+  --ik-font-body: "Times New Roman", Times, serif;
+  width: min(100%, 860px);
+  margin: 0 auto;
+  box-sizing: border-box;
+  padding: 16px clamp(12px, 3vw, 24px) 18px;
+  background: var(--ik-bg);
+  color: var(--ik-text);
+  font: 17px/1.5 var(--ik-font-body);
+  border: 3px double var(--ik-border);
+  box-shadow: 0 0 40px rgba(224, 170, 69, 0.15), 8px 8px 0 #000;
+}
+.ik-haunted-house-host-guest-home * { box-sizing: border-box; }
+.ik-haunted-house-host-guest-home a { color: var(--ik-accent); }
+.ik-haunted-house-host-guest-home a:focus-visible,
+.ik-haunted-house-host-guest-home button:focus-visible,
+.ik-haunted-house-host-guest-home input:focus-visible,
+.ik-haunted-house-host-guest-home textarea:focus-visible { outline: 3px solid var(--ik-accent); outline-offset: 2px; }
+.ik-haunted-house-host-guest-home h2 { margin: 0 0 6px; font: italic 1.25rem var(--ik-font-head); color: var(--ik-accent); }
+.ik-haunted-house-host-guest-home h3 { margin: 8px 0 2px; font: italic 1rem var(--ik-font-head); color: var(--ik-accent); }
+.ik-haunted-house-host-guest-home p { margin: 0 0 8px; }
+
+.ik-haunted-house-host-guest-home__heading { text-align: center; }
+.ik-haunted-house-host-guest-home__house { display: block; width: min(100%, 300px); height: auto; margin: 0 auto; border: 2px solid var(--ik-border); }
+.ik-haunted-house-host-guest-home__win { animation: ik-haunted-house-host-guest-home-glow 5s ease-in-out infinite; }
+.ik-haunted-house-host-guest-home__win--b { animation-delay: -2.3s; }
+.ik-haunted-house-host-guest-home__title { margin: 6px 0 0; font: italic clamp(2rem, 8vw, 3.4rem)/1 var(--ik-font-head); color: var(--ik-text); text-shadow: 0 0 14px rgba(224, 170, 69, 0.55), 2px 2px 0 #000; letter-spacing: 0.04em; }
+.ik-haunted-house-host-guest-home__sub { margin: 2px 0 10px; font-variant: small-caps; letter-spacing: 0.14em; color: #c9b7d9; }
+
+.ik-haunted-house-host-guest-home__host { display: flex; gap: 14px; align-items: center; margin-bottom: 12px; padding: 10px 14px; background: var(--ik-surface); border: 1px solid var(--ik-border); }
+.ik-haunted-house-host-guest-home__ghost { width: 64px; flex: none; animation: ik-haunted-house-host-guest-home-bob 4s ease-in-out infinite; }
+.ik-haunted-house-host-guest-home__host h2 { margin: 0 0 4px; }
+.ik-haunted-house-host-guest-home__host p { margin: 0; }
+
+.ik-haunted-house-host-guest-home__notice { margin-bottom: 12px; padding: 8px 14px; border-left: 4px solid var(--ik-blood); background: rgba(212, 85, 106, 0.1); }
+.ik-haunted-house-host-guest-home__notice h2 { color: var(--ik-blood); font-size: 1.05rem; }
+.ik-haunted-house-host-guest-home__notice ul { margin: 0; padding: 0; list-style: none; font-size: 0.95rem; }
+.ik-haunted-house-host-guest-home__notice li::before { content: "\27A4  "; color: var(--ik-blood); }
+
+.ik-haunted-house-host-guest-home__passage { margin: 0 0 14px; padding: 12px 18px; text-align: center; font-style: italic; font-size: 1.08rem; border-top: 1px solid var(--ik-border); border-bottom: 1px solid var(--ik-border); }
+.ik-haunted-house-host-guest-home__passage p { margin: 0 0 6px; }
+.ik-haunted-house-host-guest-home__passage footer { font-size: 0.85rem; font-style: normal; color: #c9b7d9; }
+
+.ik-haunted-house-host-guest-home__cols { display: grid; grid-template-columns: minmax(0, 1.1fr) minmax(0, 1fr); gap: 14px; }
+.ik-haunted-house-host-guest-home__col { display: grid; gap: 12px; align-content: start; }
+.ik-haunted-house-host-guest-home__guestbook,
+.ik-haunted-house-host-guest-home__currently,
+.ik-haunted-house-host-guest-home__pages { padding: 10px 14px; background: var(--ik-surface); border: 1px solid var(--ik-border); }
+.ik-haunted-house-host-guest-home__form { display: grid; gap: 4px; font-size: 0.9rem; }
+.ik-haunted-house-host-guest-home__form input,
+.ik-haunted-house-host-guest-home__form textarea { width: 100%; padding: 4px 6px; font: 0.95rem var(--ik-font-body); color: var(--ik-text); background: #0f0a16; border: 1px solid var(--ik-border); resize: vertical; }
+.ik-haunted-house-host-guest-home__form button { justify-self: start; margin-top: 4px; padding: 4px 14px; font: italic 1rem var(--ik-font-head); color: #17101f; background: var(--ik-accent); border: 2px solid #8a6420; cursor: pointer; }
+.ik-haunted-house-host-guest-home__form button:hover { background: #f3c566; }
+.ik-haunted-house-host-guest-home__entries { margin: 10px 0 0; padding: 0; list-style: none; max-height: 130px; overflow-y: auto; font-size: 0.92rem; }
+.ik-haunted-house-host-guest-home__entries li { padding: 4px 0; border-top: 1px dashed var(--ik-border); }
+.ik-haunted-house-host-guest-home__entries b { color: var(--ik-accent); margin-right: 6px; }
+.ik-haunted-house-host-guest-home__pages ul { margin: 0; padding: 0; list-style: none; font-size: 0.95rem; }
+.ik-haunted-house-host-guest-home__pages li::before { content: "\2766  "; color: var(--ik-blood); }
+.ik-haunted-house-host-guest-home__pages small { color: #b8a4cc; }
+.ik-haunted-house-host-guest-home__footer { margin-top: 12px; text-align: center; font-size: 0.85rem; color: #b8a4cc; }
+.ik-haunted-house-host-guest-home__footer p { margin: 0; }
+
+@keyframes ik-haunted-house-host-guest-home-glow { 0%, 100% { opacity: 1; } 50% { opacity: 0.55; } }
+@keyframes ik-haunted-house-host-guest-home-bob { 0%, 100% { transform: translateY(0); } 50% { transform: translateY(-6px); } }
+@media (max-width: 620px) {
+  .ik-haunted-house-host-guest-home__cols { grid-template-columns: minmax(0, 1fr); }
+  .ik-haunted-house-host-guest-home__host { flex-wrap: wrap; justify-content: center; text-align: center; }
+}
+@media (prefers-reduced-motion: reduce) {
+  .ik-haunted-house-host-guest-home__win,
+  .ik-haunted-house-host-guest-home__ghost { animation: none; }
+}

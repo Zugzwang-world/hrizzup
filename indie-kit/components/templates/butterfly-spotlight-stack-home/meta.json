@@ -1,0 +1,35 @@
+{
+  "id": "templates/butterfly-spotlight-stack-home",
+  "name": "Butterfly spotlight stacked home",
+  "category": "templates",
+  "pattern": "home-page-template",
+  "summary": "Cheerful single-column home: meadow banner, LED visitor counter, clap button, status and mood, a changing butterfly spotlight box, updates and a to-do list.",
+  "tags": ["template", "homepage", "counter", "clap", "mood", "butterfly", "todo", "changelog"],
+  "aesthetics": ["nature", "handmade", "web1"],
+  "provenance": "observed",
+  "sources": [
+    {
+      "site": "cloverstar.neocities.org",
+      "url": "https://cloverstar.neocities.org",
+      "note": "Borrows the chatty single stack from banner down to a to-do list: visitor counter, clap widget, dated update list, status and mood line, and a bordered box featuring one butterfly."
+    }
+  ],
+  "tokens": {
+    "--ik-bg": "page background",
+    "--ik-surface": "box background",
+    "--ik-text": "text colour",
+    "--ik-accent": "clover green",
+    "--ik-accent-2": "butter yellow",
+    "--ik-border": "box borders",
+    "--ik-sky": "banner sky colour",
+    "--ik-led": "counter digit colour",
+    "--ik-led-bg": "counter background",
+    "--ik-font-head": "heading font",
+    "--ik-font-body": "body font"
+  },
+  "slots": ["banner", "intro", "claps", "status", "spotlight", "updates", "todo", "footer"],
+  "js": true,
+  "motion": "css",
+  "a11y": "Real buttons, labelled inputs, aria-pressed mood buttons and checkbox to-dos; wing flapping and the clap pop stop under reduced motion.",
+  "seen_on": []
+}

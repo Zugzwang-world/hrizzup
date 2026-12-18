@@ -18,7 +18,7 @@
 
   const esc = (s) => s.replace(/[&<>"]/g, (c) => ({ '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;' }[c]));
 
-  document.querySelectorAll('.ik-search-bar-retro').forEach((root) => {
+  document.querySelectorAll('.ik-search-bar-retro').forEach((root, inst) => {
     const form = root.querySelector('.ik-search-bar-retro__form');
     const input = root.querySelector('.ik-search-bar-retro__input');
     const list = root.querySelector('.ik-search-bar-retro__suggest');
@@ -41,7 +41,7 @@
       hits.forEach((s, i) => {
         const li = document.createElement('li');
         li.role = 'option';
-        li.id = `ik-sbr-opt-${i}`;
+        li.id = `ik-sbr-opt-${inst}-${i}`;
         const at = s.indexOf(q);
         li.innerHTML = `${esc(s.slice(0, at))}<b>${esc(s.slice(at, at + q.length))}</b>${esc(s.slice(at + q.length))}`;
         li.dataset.text = s;

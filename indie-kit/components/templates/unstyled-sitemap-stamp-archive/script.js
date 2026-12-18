@@ -36,8 +36,11 @@
     const imgs = [...root.querySelectorAll(`.${P}__img`)].filter((i) => !i.classList.contains(`${P}__img--barrier`));
     imgs.forEach((i) => {
       i.tabIndex = 0;
+      i.setAttribute('role', 'button');
+      i.setAttribute('aria-pressed', 'false');
       i.addEventListener('click', () => {
         i.classList.toggle('is-taken');
+        i.setAttribute('aria-pressed', String(i.classList.contains('is-taken')));
         const n = imgs.filter((x) => x.classList.contains('is-taken')).length;
         if (taken) taken.textContent = `click any picture to take it (${n} taken)`;
       });

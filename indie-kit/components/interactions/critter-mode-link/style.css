@@ -1,0 +1,88 @@
+/* Demo backdrop: a dim cellar wall with a damp-stone texture. */
+.ik-demo { margin: 0; }
+.ik-demo__stage {
+  min-height: 100vh;
+  box-sizing: border-box;
+  display: grid;
+  place-items: center;
+  padding: 24px;
+  background-color: #0e1a17;
+  background-image:
+    radial-gradient(ellipse at 20% 10%, rgba(70, 140, 110, .22), transparent 55%),
+    repeating-linear-gradient(0deg, transparent 0 46px, rgba(255,255,255,.04) 46px 48px),
+    repeating-linear-gradient(90deg, transparent 0 94px, rgba(255,255,255,.04) 94px 96px);
+}
+
+/* Component */
+.ik-critter-mode-link {
+  --ik-bg: #14241f;
+  --ik-text: #d7f3e3;
+  --ik-muted: #8fb9a4;
+  --ik-accent: #7dffb3;
+  --ik-critter: #6ad6a0;
+  --ik-border: #2f5c4a;
+  --ik-font: "Courier New", Courier, monospace;
+  --ik-head-font: Georgia, serif;
+  --ik-flip-time: 0.45s;
+  position: relative;
+  box-sizing: border-box;
+  width: min(100%, 780px);
+  padding: clamp(18px, 4vw, 44px);
+  padding-bottom: clamp(100px, 18vw, 150px);
+  color: var(--ik-text);
+  background: var(--ik-bg);
+  border: 2px solid var(--ik-border);
+  box-shadow: 0 0 0 6px #0a1411, 0 0 40px rgba(125, 255, 179, 0.12);
+  font-family: var(--ik-font);
+  overflow: hidden;
+  transition: background-color var(--ik-flip-time), color var(--ik-flip-time);
+}
+.ik-critter-mode-link__kicker { margin: 0 0 8px; font-size: 14px; letter-spacing: 0.12em; text-transform: uppercase; color: var(--ik-accent); }
+.ik-critter-mode-link__title { margin: 0 0 18px; font: clamp(26px, 5.4vw, 46px) / 1.1 var(--ik-head-font); }
+.ik-critter-mode-link__body { margin: 0 0 18px; max-width: 36em; font-size: clamp(15px, 2.4vw, 19px); line-height: 1.65; }
+.ik-critter-mode-link__log { list-style: none; margin: 0; padding: 0; display: flex; flex-wrap: wrap; gap: 8px; }
+.ik-critter-mode-link__log li { padding: 4px 10px; font-size: 14px; color: var(--ik-muted); border: 1px solid var(--ik-border); }
+.ik-critter-mode-link__critter {
+  position: absolute;
+  right: clamp(10px, 4vw, 36px);
+  bottom: clamp(30px, 5vw, 44px);
+  width: clamp(80px, 16vw, 130px);
+  padding: 0;
+  color: var(--ik-critter);
+  background: none;
+  border: 0;
+  cursor: pointer;
+  animation: ik-critter-mode-link-bob 2.6s ease-in-out infinite;
+}
+.ik-critter-mode-link__critter svg { display: block; width: 100%; height: auto; }
+.ik-critter-mode-link__critter:hover { color: var(--ik-accent); }
+.ik-critter-mode-link__critter:focus-visible { outline: 3px solid var(--ik-accent); outline-offset: 4px; }
+.ik-critter-mode-link__eyes { transform-origin: 60px 63px; animation: ik-critter-mode-link-blink 5s infinite; }
+.ik-critter-mode-link__antennae { transform-origin: 60px 30px; animation: ik-critter-mode-link-wave 1.9s ease-in-out infinite alternate; }
+.ik-critter-mode-link__caption { position: absolute; left: clamp(18px, 4vw, 44px); bottom: 14px; right: 150px; margin: 0; font-size: 13px; color: var(--ik-muted); }
+
+/* CRITTER MODE: warm paper, round type, the critter takes the page over. */
+.ik-critter-mode-link[data-ik-mode="on"] {
+  --ik-bg: #ffd9ec;
+  --ik-text: #4a1a3a;
+  --ik-muted: #7a3e66;
+  --ik-accent: #c0127a;
+  --ik-critter: #ff5fae;
+  --ik-border: #e08cbb;
+  --ik-font: "Comic Sans MS", "Comic Neue", "Chalkboard SE", cursive;
+  --ik-head-font: "Comic Sans MS", "Comic Neue", "Chalkboard SE", cursive;
+}
+.ik-critter-mode-link[data-ik-mode="on"] .ik-critter-mode-link__critter { animation: ik-critter-mode-link-hop 0.9s ease-in-out infinite; }
+.ik-critter-mode-link[data-ik-mode="on"] .ik-critter-mode-link__title { transform: rotate(-1.5deg); }
+@keyframes ik-critter-mode-link-bob { 0%, 100% { transform: translateY(0); } 50% { transform: translateY(-5px); } }
+@keyframes ik-critter-mode-link-hop { 0%, 100% { transform: translateY(0) scaleY(1); } 40% { transform: translateY(-16px) scaleY(1.05); } 70% { transform: translateY(0) scaleY(.92); } }
+@keyframes ik-critter-mode-link-blink { 0%, 93%, 100% { transform: scaleY(1); } 96% { transform: scaleY(0.1); } }
+@keyframes ik-critter-mode-link-wave { from { transform: rotate(-4deg); } to { transform: rotate(4deg); } }
+@media (max-width: 520px) { .ik-critter-mode-link__caption { right: 18px; bottom: 6px; } }
+@media (prefers-reduced-motion: reduce) {
+  .ik-critter-mode-link { transition: none; }
+  .ik-critter-mode-link__critter,
+  .ik-critter-mode-link[data-ik-mode="on"] .ik-critter-mode-link__critter,
+  .ik-critter-mode-link__eyes,
+  .ik-critter-mode-link__antennae { animation: none; }
+}

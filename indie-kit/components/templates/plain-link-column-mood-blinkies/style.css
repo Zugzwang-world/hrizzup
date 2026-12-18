@@ -1,0 +1,241 @@
+/* Demo backdrop: plain page stock, the room the page sits in. */
+.ik-demo { margin: 0; }
+.ik-demo__stage {
+  min-height: 100vh;
+  box-sizing: border-box;
+  padding: 0;
+  background: #c9c5b8;
+}
+
+.ik-plain-link-column-mood-blinkies {
+  --ik-bg: #d8d3c4;
+  --ik-surface: #f4f0e4;
+  --ik-text: #2b2a26;
+  --ik-accent: #3f6b61;
+  --ik-border: #8d887a;
+  --ik-muted: #5d5a50;
+  --ik-heading-bg: #cfd9d0;
+  --ik-font-head: Georgia, "Times New Roman", serif;
+  --ik-font-body: "Courier New", Courier, monospace;
+  background: var(--ik-bg);
+  color: var(--ik-text);
+  font-family: var(--ik-font-body);
+  font-size: 15px;
+  line-height: 1.5;
+  min-height: 100vh;
+  box-sizing: border-box;
+  padding: clamp(10px, 2.5vw, 22px);
+  background-image: linear-gradient(rgba(255, 255, 255, 0.25) 1px, transparent 1px);
+  background-size: 100% 4px;
+}
+.ik-plain-link-column-mood-blinkies *,
+.ik-plain-link-column-mood-blinkies *::before,
+.ik-plain-link-column-mood-blinkies *::after { box-sizing: border-box; }
+
+.ik-plain-link-column-mood-blinkies a { color: var(--ik-accent); }
+.ik-plain-link-column-mood-blinkies a:hover { background: var(--ik-heading-bg); }
+.ik-plain-link-column-mood-blinkies a:focus-visible,
+.ik-plain-link-column-mood-blinkies button:focus-visible,
+.ik-plain-link-column-mood-blinkies textarea:focus-visible {
+  outline: 3px solid #b0562e;
+  outline-offset: 2px;
+}
+
+.ik-plain-link-column-mood-blinkies__header {
+  text-align: center;
+  padding: 6px 0 14px;
+  border-bottom: 1px dashed var(--ik-border);
+  margin-bottom: 14px;
+}
+.ik-plain-link-column-mood-blinkies__title {
+  margin: 0;
+  font-family: var(--ik-font-head);
+  font-style: italic;
+  font-weight: normal;
+  font-size: clamp(30px, 7vw, 54px);
+  letter-spacing: 0.04em;
+  color: var(--ik-accent);
+}
+.ik-plain-link-column-mood-blinkies__tagline {
+  margin: 2px 0 0;
+  color: var(--ik-muted);
+  font-size: 14px;
+}
+
+.ik-plain-link-column-mood-blinkies__layout {
+  display: grid;
+  grid-template-columns: minmax(150px, 210px) minmax(0, 1fr);
+  gap: 16px;
+  align-items: start;
+}
+.ik-plain-link-column-mood-blinkies__side,
+.ik-plain-link-column-mood-blinkies__content {
+  display: flex;
+  flex-direction: column;
+  gap: 14px;
+  min-width: 0;
+}
+
+.ik-plain-link-column-mood-blinkies__nav,
+.ik-plain-link-column-mood-blinkies__links,
+.ik-plain-link-column-mood-blinkies__linkme,
+.ik-plain-link-column-mood-blinkies__welcome,
+.ik-plain-link-column-mood-blinkies__stats,
+.ik-plain-link-column-mood-blinkies__blinkies,
+.ik-plain-link-column-mood-blinkies__recent {
+  background: var(--ik-surface);
+  border: 1px solid var(--ik-border);
+  padding: 0 0 10px;
+  box-shadow: 3px 3px 0 rgba(60, 55, 40, 0.25);
+}
+.ik-plain-link-column-mood-blinkies__welcome,
+.ik-plain-link-column-mood-blinkies__stats,
+.ik-plain-link-column-mood-blinkies__blinkies,
+.ik-plain-link-column-mood-blinkies__recent { padding-bottom: 12px; }
+
+.ik-plain-link-column-mood-blinkies__heading {
+  margin: 0 0 8px;
+  padding: 3px 10px;
+  background: var(--ik-heading-bg);
+  border-bottom: 1px solid var(--ik-border);
+  font-family: var(--ik-font-head);
+  font-size: 15px;
+  font-weight: normal;
+  font-style: italic;
+  letter-spacing: 0.06em;
+}
+.ik-plain-link-column-mood-blinkies__welcome > :not(h2),
+.ik-plain-link-column-mood-blinkies__stats > :not(h2),
+.ik-plain-link-column-mood-blinkies__blinkies > :not(h2),
+.ik-plain-link-column-mood-blinkies__recent > :not(h2),
+.ik-plain-link-column-mood-blinkies__linkme > :not(h2) { margin-left: 10px; margin-right: 10px; }
+.ik-plain-link-column-mood-blinkies__welcome p { margin-top: 0; margin-bottom: 8px; }
+
+.ik-plain-link-column-mood-blinkies__list {
+  list-style: none;
+  margin: 0;
+  padding: 0 10px;
+}
+.ik-plain-link-column-mood-blinkies__list li::before { content: "\00bb\00a0"; color: var(--ik-border); }
+.ik-plain-link-column-mood-blinkies__list a[aria-current="page"] {
+  color: var(--ik-text);
+  font-weight: bold;
+  text-decoration: none;
+  background: var(--ik-heading-bg);
+}
+
+.ik-plain-link-column-mood-blinkies__button { display: inline-block; line-height: 0; border: 1px solid var(--ik-border); }
+.ik-plain-link-column-mood-blinkies__button:hover { background: transparent; }
+.ik-plain-link-column-mood-blinkies__codelabel { display: block; margin-top: 8px; font-size: 12px; color: var(--ik-muted); }
+.ik-plain-link-column-mood-blinkies__code {
+  width: calc(100% - 20px);
+  font: 11px/1.3 var(--ik-font-body);
+  color: var(--ik-text);
+  background: #fffdf6;
+  border: 1px solid var(--ik-border);
+  resize: none;
+  padding: 4px;
+}
+.ik-plain-link-column-mood-blinkies__copy,
+.ik-plain-link-column-mood-blinkies__moodpick button,
+.ik-plain-link-column-mood-blinkies__unit {
+  font: inherit;
+  font-size: 13px;
+  color: var(--ik-text);
+  background: var(--ik-heading-bg);
+  border: 1px solid var(--ik-border);
+  border-bottom-width: 2px;
+  border-right-width: 2px;
+  padding: 1px 8px;
+  cursor: pointer;
+}
+.ik-plain-link-column-mood-blinkies__copy { margin-top: 4px; }
+.ik-plain-link-column-mood-blinkies__moodpick button[aria-pressed="true"] {
+  background: var(--ik-accent);
+  color: #fff;
+  border-color: #2a4a43;
+}
+
+.ik-plain-link-column-mood-blinkies__moodline { margin: 0 0 8px; font-size: 16px; }
+.ik-plain-link-column-mood-blinkies__face {
+  display: inline-block;
+  min-width: 3.2em;
+  text-align: center;
+  padding: 0 4px;
+  margin-right: 6px;
+  border: 1px solid var(--ik-border);
+  background: #fffdf6;
+  font-weight: bold;
+}
+.ik-plain-link-column-mood-blinkies__moodpick { display: flex; flex-wrap: wrap; gap: 6px; margin-bottom: 10px; }
+.ik-plain-link-column-mood-blinkies__temp { margin-top: 0; margin-bottom: 0; }
+
+.ik-plain-link-column-mood-blinkies__row {
+  list-style: none;
+  padding: 0;
+  margin-top: 0;
+  margin-bottom: 0;
+  display: flex;
+  flex-wrap: wrap;
+  gap: 8px;
+  align-items: center;
+}
+.ik-plain-link-column-mood-blinkies__blinkie {
+  display: block;
+  width: 150px;
+  max-width: 100%;
+  height: 20px;
+  overflow: hidden;
+  white-space: nowrap;
+  font: bold 10px/18px "Courier New", Courier, monospace;
+  text-align: center;
+  letter-spacing: 0.05em;
+  border: 1px solid #1c1c1c;
+  position: relative;
+}
+.ik-plain-link-column-mood-blinkies__blinkie > * { display: inline; }
+.ik-plain-link-column-mood-blinkies__blinkie--moss { background: repeating-linear-gradient(90deg, #2f5d3a 0 6px, #3e7a4b 6px 12px); color: #eaffd9; }
+.ik-plain-link-column-mood-blinkies__blinkie--tea { background: linear-gradient(#f3d9a8, #c88f4b); color: #3a2410; }
+.ik-plain-link-column-mood-blinkies__blinkie--rain { background: linear-gradient(#41566b, #263647); color: #d4ebff; animation: ik-plain-link-column-mood-blinkies-rain 2.4s steps(4) infinite; background-size: 100% 100%; }
+.ik-plain-link-column-mood-blinkies__blinkie--night { background: #14122b; color: #ffe9a8; animation: ik-plain-link-column-mood-blinkies-twinkle 2s steps(2) infinite; }
+.ik-plain-link-column-mood-blinkies__seal { display: block; animation: ik-plain-link-column-mood-blinkies-drift 3s ease-in-out infinite alternate; }
+
+@keyframes ik-plain-link-column-mood-blinkies-rain { 0% { opacity: 1; } 50% { opacity: 0.85; } 100% { opacity: 1; } }
+@keyframes ik-plain-link-column-mood-blinkies-twinkle { 0% { color: #ffe9a8; } 100% { color: #b9a6ff; } }
+@keyframes ik-plain-link-column-mood-blinkies-drift { from { transform: translateX(0); } to { transform: translateX(10px); } }
+
+.ik-plain-link-column-mood-blinkies__notes { list-style: none; padding: 0; margin-top: 0; margin-bottom: 0; }
+.ik-plain-link-column-mood-blinkies__notes li { padding: 3px 0; border-bottom: 1px dotted var(--ik-border); }
+.ik-plain-link-column-mood-blinkies__notes span { color: var(--ik-accent); font-weight: bold; margin-right: 6px; }
+
+.ik-plain-link-column-mood-blinkies__footer {
+  margin-top: 16px;
+  padding-top: 10px;
+  border-top: 1px dashed var(--ik-border);
+  text-align: center;
+  font-size: 13px;
+  color: var(--ik-muted);
+}
+.ik-plain-link-column-mood-blinkies__footer p { margin: 2px 0; }
+.ik-plain-link-column-mood-blinkies__trinket { display: inline-block; margin-top: 8px; line-height: 0; opacity: 0.8; padding: 4px; }
+.ik-plain-link-column-mood-blinkies__trinket:hover { opacity: 1; background: transparent; }
+.ik-plain-link-column-mood-blinkies__knickknacks {
+  display: none;
+  max-width: 340px;
+  margin: 8px auto 0;
+  padding: 8px 12px;
+  background: var(--ik-surface);
+  border: 1px solid var(--ik-border);
+  color: var(--ik-text);
+}
+.ik-plain-link-column-mood-blinkies__knickknacks:target { display: block; }
+
+@media (max-width: 640px) {
+  .ik-plain-link-column-mood-blinkies__layout { grid-template-columns: minmax(0, 1fr); }
+  .ik-plain-link-column-mood-blinkies__nav .ik-plain-link-column-mood-blinkies__list { columns: 2; }
+}
+@media (prefers-reduced-motion: reduce) {
+  .ik-plain-link-column-mood-blinkies__blinkie--rain,
+  .ik-plain-link-column-mood-blinkies__blinkie--night,
+  .ik-plain-link-column-mood-blinkies__seal { animation: none; }
+}

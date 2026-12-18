@@ -1,0 +1,74 @@
+/* Demo backdrop: kitchen-wall wallpaper with tiny teacups. */
+.ik-demo { margin: 0; }
+.ik-demo__stage {
+  min-height: 100vh;
+  display: grid;
+  place-items: center;
+  padding: 16px;
+  box-sizing: border-box;
+  background-color: #f6e7b4;
+  background-image: radial-gradient(#e9c86a 3px, transparent 4px), radial-gradient(#e9c86a 3px, transparent 4px);
+  background-size: 36px 36px;
+  background-position: 0 0, 18px 18px;
+}
+
+.ik-draw-for-me-canvas {
+  --ik-font: "Comic Sans MS", "Comic Neue", "Chalkboard SE", cursive;
+  --ik-ink: #2c2a4a;
+  --ik-paper: #fffdf3;
+  --ik-line: #bcd5ef;
+  --ik-margin: #ee8a8a;
+  --ik-board: #4c8c8a;
+  --ik-board-dark: #2f5f5e;
+  --ik-accent: #e5533d;
+  --ik-accent-text: #ffffff;
+  --ik-tape: rgba(255, 224, 120, 0.85);
+  font-family: var(--ik-font);
+  color: var(--ik-ink);
+  width: min(860px, 100%);
+  box-sizing: border-box;
+  padding: clamp(10px, 2.4vw, 18px);
+  background: var(--ik-board);
+  border: 4px solid var(--ik-board-dark);
+  border-radius: 10px;
+  box-shadow: 6px 6px 0 rgba(40, 70, 70, 0.4);
+}
+.ik-draw-for-me-canvas * { box-sizing: border-box; }
+.ik-draw-for-me-canvas__head { display: flex; flex-wrap: wrap; align-items: baseline; justify-content: space-between; gap: 6px 16px; margin-bottom: 10px; color: #fff; }
+.ik-draw-for-me-canvas__title { margin: 0; font-size: clamp(26px, 6vw, 44px); letter-spacing: 0.06em; text-shadow: 3px 3px 0 var(--ik-accent), 5px 5px 0 var(--ik-board-dark); transform: rotate(-2deg); }
+.ik-draw-for-me-canvas__prompt { margin: 0; font-size: clamp(13px, 2.2vw, 17px); }
+.ik-draw-for-me-canvas__prompt strong { color: #ffe27a; }
+.ik-draw-for-me-canvas__mini { font: inherit; font-size: 12px; margin-left: 6px; padding: 2px 8px; cursor: pointer; color: var(--ik-ink); background: #ffe27a; border: 2px solid var(--ik-ink); border-radius: 6px; }
+.ik-draw-for-me-canvas__work { display: grid; grid-template-columns: minmax(0, 1.7fr) minmax(190px, 1fr); gap: 14px; align-items: start; }
+.ik-draw-for-me-canvas__paper {
+  position: relative; padding: 10px;
+  background-color: var(--ik-paper);
+  background-image: linear-gradient(90deg, transparent 38px, var(--ik-margin) 38px 40px, transparent 40px), repeating-linear-gradient(transparent 0 21px, var(--ik-line) 21px 22px);
+  border: 3px solid var(--ik-ink);
+  transform: rotate(-0.6deg);
+}
+.ik-draw-for-me-canvas__paper::before { content: ""; position: absolute; top: -12px; left: 50%; width: 90px; height: 22px; margin-left: -45px; background: var(--ik-tape); transform: rotate(2deg); }
+.ik-draw-for-me-canvas__canvas { display: block; width: 100%; height: auto; aspect-ratio: 8 / 5; background: #fff; border: 2px solid var(--ik-ink); cursor: crosshair; touch-action: none; }
+.ik-draw-for-me-canvas__canvas:focus-visible { outline: 4px solid var(--ik-accent); outline-offset: 2px; }
+.ik-draw-for-me-canvas__tools { display: grid; gap: 10px; padding: 10px; background: #fff3c9; border: 3px solid var(--ik-ink); }
+.ik-draw-for-me-canvas__group { display: flex; flex-wrap: wrap; gap: 5px; }
+.ik-draw-for-me-canvas__tool, .ik-draw-for-me-canvas__act {
+  flex: 1 1 auto; font: inherit; font-weight: bold; font-size: 13px; padding: 6px 8px; cursor: pointer;
+  color: var(--ik-ink); background: #fff; border: 2px solid var(--ik-ink); border-radius: 6px; box-shadow: 0 3px 0 var(--ik-ink);
+}
+.ik-draw-for-me-canvas__tool[aria-pressed="true"] { background: #bde5ff; transform: translateY(2px); box-shadow: 0 1px 0 var(--ik-ink); }
+.ik-draw-for-me-canvas__act--go { background: var(--ik-accent); color: var(--ik-accent-text); }
+.ik-draw-for-me-canvas__size { font-size: 13px; font-weight: bold; }
+.ik-draw-for-me-canvas__size input { display: block; width: 100%; margin: 4px 0 0; accent-color: var(--ik-accent); }
+.ik-draw-for-me-canvas__swatches { display: grid; grid-template-columns: repeat(6, 1fr); gap: 5px; }
+.ik-draw-for-me-canvas__swatch { aspect-ratio: 1; min-height: 26px; cursor: pointer; background: var(--ik-sw); border: 2px solid var(--ik-ink); border-radius: 50%; }
+.ik-draw-for-me-canvas__swatch[aria-pressed="true"] { outline: 3px solid var(--ik-ink); outline-offset: 2px; }
+.ik-draw-for-me-canvas button:focus-visible, .ik-draw-for-me-canvas input:focus-visible { outline: 3px solid var(--ik-accent); outline-offset: 2px; }
+.ik-draw-for-me-canvas__say { margin: 0; font-size: 12px; min-height: 2.6em; line-height: 1.3; }
+.ik-draw-for-me-canvas__wall { margin-top: 12px; display: flex; flex-wrap: wrap; align-items: center; gap: 8px 14px; color: #fff; }
+.ik-draw-for-me-canvas__wall-title { margin: 0; font-size: 15px; font-weight: bold; }
+.ik-draw-for-me-canvas__fridge { list-style: none; margin: 0; padding: 0; display: flex; flex-wrap: wrap; gap: 10px; min-height: 54px; }
+.ik-draw-for-me-canvas__fridge:empty::before { content: "(nothing yet - be the first!)"; font-size: 13px; opacity: 0.9; }
+.ik-draw-for-me-canvas__pin { width: 84px; padding: 4px; background: #fff; border: 2px solid var(--ik-ink); transform: rotate(var(--ik-tilt, 2deg)); box-shadow: 3px 3px 0 rgba(0, 0, 0, 0.3); }
+.ik-draw-for-me-canvas__pin img { display: block; width: 100%; height: auto; }
+@media (max-width: 640px) { .ik-draw-for-me-canvas__work { grid-template-columns: 1fr; } }

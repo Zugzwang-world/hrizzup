@@ -35,5 +35,5 @@ The photograph has a descriptive `aria-label`. One `h1`. Contrast is high. Links
 
 ## Remix ideas
 - Sepia tint and a deckled paper border for a family-archive feel.
-- Replace the photo with a colour polaroid and a handwritten heading.
+- Replace the photo with a colour snapshot and a handwritten heading.
 - Make the photo a link: the only door into the site.

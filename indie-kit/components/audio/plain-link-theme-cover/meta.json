@@ -1,0 +1,26 @@
+{
+  "id": "audio/plain-link-theme-cover",
+  "name": "Plain link theme cover",
+  "category": "audio",
+  "pattern": "bare-mp3-link-theme",
+  "summary": "A bare text link to a cover of a theme tune with size and credit line, deliberately not a player.",
+  "tags": ["mp3", "link", "cover", "credit", "fan page", "audio"],
+  "aesthetics": ["web1", "minimal"],
+  "provenance": "observed",
+  "sources": [
+    { "site": "simpsonshomer.neocities.org", "url": "https://simpsonshomer.neocities.org/", "note": "A plain link to an MP3 cover of a show's theme with a credit line, rather than an embedded player." }
+  ],
+  "tokens": {
+    "--ik-font": "page font",
+    "--ik-bg": "page background",
+    "--ik-text": "text colour",
+    "--ik-link": "link colour",
+    "--ik-link-playing": "link and status colour while playing",
+    "--ik-quiet": "credit and note text",
+    "--ik-rule": "rules and borders"
+  },
+  "slots": ["link text", "file size", "credit line", "tempo (data-ik-bpm)"],
+  "js": true,
+  "motion": "none",
+  "a11y": "A real link with aria-pressed and a polite status line; sound starts only on click; no animation."
+}

@@ -5,11 +5,7 @@ A spiral-bound wall calendar with month paging, today circled in red pen and sta
 A paper-look month grid that builds itself for any month. Days listed in `data-ik-marks` get a star; clicking one shows its note below.
 
 ## Seen on
-Common indie-web pattern.
-
-Our survey of popular Neocities sites saw versions of it on:
-
-- [avenue.neocities.org](https://avenue.neocities.org/) - Static month calendar table with a day marked missing.
+Common indie-web pattern; no single source.
 
 ## Anatomy
 - `.ik-calendar-month` - root page, tokens and `data-ik-*` config

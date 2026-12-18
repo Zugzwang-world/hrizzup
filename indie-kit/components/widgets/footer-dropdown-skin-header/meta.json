@@ -1,0 +1,33 @@
+{
+  "id": "widgets/footer-dropdown-skin-header",
+  "name": "Footer dropdown skin with header art",
+  "category": "widgets",
+  "pattern": "theme-switcher",
+  "summary": "A footer dropdown that swaps the whole page's colour scheme and the header's drawn scene together.",
+  "tags": ["theme", "switcher", "dropdown", "skin", "header", "footer"],
+  "aesthetics": ["handmade", "cottagecore", "minimal"],
+  "provenance": "observed",
+  "sources": [
+    {
+      "site": "bluemoonfalls.com",
+      "url": "https://bluemoonfalls.com/",
+      "note": "A dropdown in the footer changes both the colour scheme and the header graphics of the whole site."
+    }
+  ],
+  "tokens": {
+    "--ik-page": "page background",
+    "--ik-surface": "nav, box and footer background",
+    "--ik-text": "text colour",
+    "--ik-accent": "headings and hover",
+    "--ik-border": "outlines and shadow",
+    "--ik-heading-font": "heading font",
+    "--ik-body-font": "body font",
+    "--ik-title-color": "title text over the header art",
+    "--ik-fade-time": "skin change fade"
+  },
+  "slots": ["site title and subtitle", "post and sidebar text", "skin names in the select", "header scenes (one SVG per skin)"],
+  "js": true,
+  "motion": "css",
+  "a11y": "A native labelled select; the header scenes are decorative and hidden from assistive tech; the fade is removed under reduced motion.",
+  "seen_on": []
+}

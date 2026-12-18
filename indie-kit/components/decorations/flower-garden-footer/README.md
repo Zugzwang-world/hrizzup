@@ -36,4 +36,4 @@ Garden pieces are `aria-hidden`; the footer text is normal paragraph text on a d
 ## Remix ideas
 - Autumn: sunflowers, fallen leaves and a scarecrow instead of daisies.
 - Night garden: dark blue sky, glowing fireflies and moon flowers.
-- Pixel-art flowers on a Game-Boy green screen.
+- Pixel-art flowers on a pea-green handheld LCD.

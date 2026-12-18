@@ -2,7 +2,7 @@
 A bubbly profile card with a drawn avatar, quick facts on notebook lines, interest chips and link buttons.
 
 ## What it is
-The "about me" box every personal page opens with: a picture, a name, a few facts, a short hello and where to go next. This one is a gradient title bar over a cream card with a hard drop-shadow, and the avatar is a Polaroid-style drawing tilted a little.
+The "about me" box every personal page opens with: a picture, a name, a few facts, a short hello and where to go next. This one is a gradient title bar over a cream card with a hard drop-shadow, and the avatar is a Snapshot-style drawing tilted a little.
 
 ## Seen on
 Common indie-web pattern; no single source.

@@ -1,0 +1,34 @@
+{
+  "id": "templates/moonlit-hotel-star-menu",
+  "name": "Moonlit hotel star-menu page",
+  "category": "templates",
+  "pattern": "home-page-template",
+  "summary": "Single long night-sky page: moon lettering, blog list, 88x31 wall, projects, live-style status table, chat desk, star menu, radio bar and webring.",
+  "tags": ["template", "homepage", "night", "hotel", "status", "chat", "buttons", "webring"],
+  "aesthetics": ["space", "handmade", "web1", "minimal"],
+  "provenance": "observed",
+  "sources": [
+    {
+      "site": "dimden.neocities.org",
+      "url": "https://dimden.neocities.org",
+      "note": "Borrows the one long dark page with moon-art lettering, a services status table, a script-driven chat box, a star-labelled menu and a bottom bar with a mute control."
+    }
+  ],
+  "tokens": {
+    "--ik-bg": "page column background",
+    "--ik-surface": "section box background",
+    "--ik-text": "text colour",
+    "--ik-accent": "gold accent",
+    "--ik-accent-2": "lilac secondary accent",
+    "--ik-border": "box outline colour",
+    "--ik-ok": "status OK green",
+    "--ik-font-head": "heading font",
+    "--ik-font-body": "body font",
+    "--ik-mono": "monospace font"
+  },
+  "slots": ["skip-link", "header", "about", "blog", "buttons", "projects", "status", "chat", "menu", "ring", "counter", "hotlink", "footer", "bar"],
+  "js": true,
+  "motion": "css",
+  "a11y": "Skip to MENU link first; real tables, labelled chat inputs and a live region; sound is off until the mute button is pressed; the follower star can be hidden and never shows on touch or reduced motion.",
+  "seen_on": []
+}

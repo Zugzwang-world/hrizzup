@@ -1,0 +1,32 @@
+{
+  "id": "media/click-grid-region-map",
+  "name": "Click-a-square region map",
+  "category": "media",
+  "pattern": "image-hotspots",
+  "summary": "A hand-drawn island chart split into a lettered grid; click any square to open its zoomed picture and note in a side page.",
+  "tags": ["map", "grid", "hotspots", "image-map", "zoom", "atlas"],
+  "aesthetics": ["handmade", "stationery", "nature"],
+  "provenance": "observed",
+  "sources": [
+    {
+      "site": "keymapsgb.neocities.org",
+      "url": "https://keymapsgb.neocities.org/",
+      "note": "A map of a country is cut into squares and each square can be clicked to open the page that belongs to that part of the map."
+    }
+  ],
+  "tokens": {
+    "--ik-font": "heading and note font",
+    "--ik-ui-font": "labels and buttons font",
+    "--ik-paper": "outer paper colour",
+    "--ik-ink": "text colour",
+    "--ik-line": "frame and rule colour",
+    "--ik-grid": "grid line colour",
+    "--ik-hover": "hover highlight",
+    "--ik-select": "selected square colour",
+    "--ik-page": "detail page colour"
+  },
+  "slots": ["map art (SVG group #ik-cgrm-art)", "squares (data-ik-title, data-ik-note, data-ik-col, data-ik-row)", "title and tip"],
+  "js": true,
+  "motion": "css",
+  "a11y": "Every square is a button named by its reference and place; the chosen one has aria-pressed; arrow keys move across the grid; the detail page is a polite live region; reduced motion stops the selected square's pulse."
+}

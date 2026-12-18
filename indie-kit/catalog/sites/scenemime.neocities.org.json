@@ -1,0 +1,100 @@
+{
+  "title": "scenemime's home",
+  "fetched": [
+    "https://scenemime.neocities.org/"
+  ],
+  "summary": "A huge sprawling personal hub with blinkies, fanlistings, stamp-lined updates and a ~60-button indie site wall. Warm brown tones, cosy and crammed.",
+  "aesthetics": [
+    "web1.0",
+    "scene",
+    "cosy"
+  ],
+  "palette": [
+    "#4b291a",
+    "#7c442c"
+  ],
+  "fonts": [
+    "Courier New"
+  ],
+  "layout": "Single column with green divider images; nav block near top then Fun Stuff, Welcome, Last.fm/Status, Updates, Websites.",
+  "elements": [
+    {
+      "pattern": "blinkies-150x20-set",
+      "category": "decorations",
+      "where": "https://scenemime.neocities.org/",
+      "desc": "Row of identity and cause blinkies under the title.",
+      "standout": false
+    },
+    {
+      "pattern": "sidebar-link-boxes",
+      "category": "navigation",
+      "where": "https://scenemime.neocities.org/",
+      "desc": "Grouped nav lists: Media, Blogs, Collections, plus wardrobe, kitchen and crafts rooms; red arrow gif marks home.",
+      "standout": false
+    },
+    {
+      "pattern": "divider-pixel-set",
+      "category": "decorations",
+      "where": "https://scenemime.neocities.org/",
+      "desc": "Green button-pattern image used as section dividers.",
+      "standout": false
+    },
+    {
+      "pattern": "webring-nav-bar",
+      "category": "social",
+      "where": "https://scenemime.neocities.org/",
+      "desc": "No-AI ring with previous, random, next.",
+      "standout": false
+    },
+    {
+      "pattern": "cliques-fanlistings",
+      "category": "social",
+      "where": "https://scenemime.neocities.org/",
+      "desc": "Grid of about 19 fanlisting buttons and about 13 quiz-result buttons.",
+      "standout": true
+    },
+    {
+      "pattern": "recent-tracks-list",
+      "category": "audio",
+      "where": "https://scenemime.neocities.org/",
+      "desc": "Last.fm widget styled in site brown.",
+      "standout": false
+    },
+    {
+      "pattern": "status-mood-widget",
+      "category": "social",
+      "where": "https://scenemime.neocities.org/",
+      "desc": "Status Cafe widget.",
+      "standout": false
+    },
+    {
+      "pattern": "changelog-update-log",
+      "category": "content",
+      "where": "https://scenemime.neocities.org/",
+      "desc": "Dated entries headed by a row of ten stamps.",
+      "standout": false
+    },
+    {
+      "pattern": "button-wall-88x31",
+      "category": "social",
+      "where": "https://scenemime.neocities.org/",
+      "desc": "Wall of about 60 indie site buttons titled Cool Indie Websites!.",
+      "standout": true
+    },
+    {
+      "pattern": "guestbook-classic",
+      "category": "social",
+      "where": "https://scenemime.neocities.org/",
+      "desc": "Guestbook button.",
+      "standout": false
+    }
+  ],
+  "third_party": [
+    "Last.fm",
+    "Status Cafe",
+    "Piclog"
+  ],
+  "notable": "Huge indie-site button wall; ribbon images sewn to widgets.",
+  "site": "scenemime.neocities.org",
+  "url": "https://scenemime.neocities.org"
+}

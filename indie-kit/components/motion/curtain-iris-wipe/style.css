@@ -86,7 +86,7 @@
   --ik-ease: cubic-bezier(0.6, 0, 0.2, 1);
   --ik-from: inset(0 50% 0 50%);
   --ik-to: inset(0 0 0 0);
-  animation: ik-curtain-iris-wipe-run var(--ik-duration) var(--ik-ease) var(--ik-delay) backwards;
+  animation: ik-curtain-iris-wipe-run var(--ik-duration) var(--ik-ease) calc(var(--ik-delay) + var(--ik-i, 0) * 0.12s) backwards;
 }
 .ik-curtain-iris-wipe--curtain { --ik-from: inset(0 50% 0 50%); }
 .ik-curtain-iris-wipe--drape { --ik-from: inset(0 0 100% 0); }
@@ -101,5 +101,5 @@
   to { opacity: 1; }
 }
 @media (prefers-reduced-motion: reduce) {
-  .ik-curtain-iris-wipe.ik-curtain-iris-wipe { animation: ik-curtain-iris-wipe-soft 0.3s linear var(--ik-delay) backwards; }
+  .ik-curtain-iris-wipe.ik-curtain-iris-wipe { animation: ik-curtain-iris-wipe-soft 0.3s linear calc(var(--ik-delay) + var(--ik-i, 0) * 0.12s) backwards; }
 }

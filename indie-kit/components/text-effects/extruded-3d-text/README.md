@@ -5,7 +5,7 @@ Chunky block letters pushed into the page by fourteen stacked shadows, with slid
 The old school-gym-banner look: a face colour, an outline, then a long two-tone extrusion that gets darker with depth and ends in a soft cast shadow. Two range sliders turn the whole block around live.
 
 ## Seen on
-Common indie-web pattern.
+Common indie-web pattern; no single source.
 
 ## Anatomy
 - `.ik-extruded-3d-text` - root, tokens, `data-ik-angle`, `data-ik-depth`

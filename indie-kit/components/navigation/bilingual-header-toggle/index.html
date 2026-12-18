@@ -1,0 +1,44 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Bilingual header toggle - indie-kit</title>
+<link rel="stylesheet" href="style.css">
+</head>
+<body class="ik-demo">
+<main class="ik-demo__stage">
+<!-- ik:start -->
+<div class="ik-bilingual-header-toggle" data-ik-default="en">
+  <header class="ik-bilingual-header-toggle__bar">
+    <a class="ik-bilingual-header-toggle__brand" href="#">
+      <span class="ik-bilingual-header-toggle__mark" aria-hidden="true">Ж</span>
+      <span class="ik-bilingual-header-toggle__name">
+        <span data-ik-en>Pelmeni &amp; Pixels</span>
+        <span data-ik-ru>Пельмени и пиксели</span>
+      </span>
+    </a>
+    <nav class="ik-bilingual-header-toggle__nav" aria-label="Site">
+      <a href="#" aria-current="page"><span data-ik-en>Notes</span><span data-ik-ru>Заметки</span></a>
+      <a href="#"><span data-ik-en>Recipes</span><span data-ik-ru>Рецепты</span></a>
+      <a href="#"><span data-ik-en>Guestbook</span><span data-ik-ru>Гостевая</span></a>
+    </nav>
+    <div class="ik-bilingual-header-toggle__switch" role="group" aria-label="Language / Язык">
+      <button type="button" class="ik-bilingual-header-toggle__btn" data-ik-lang="en" lang="en" aria-pressed="true">English</button>
+      <span class="ik-bilingual-header-toggle__slash" aria-hidden="true">/</span>
+      <button type="button" class="ik-bilingual-header-toggle__btn" data-ik-lang="ru" lang="ru" aria-pressed="false">Русский</button>
+    </div>
+  </header>
+  <article class="ik-bilingual-header-toggle__page">
+    <p class="ik-bilingual-header-toggle__date"><span data-ik-en>Posted 4 November</span><span data-ik-ru>Опубликовано 4 ноября</span></p>
+    <h1 class="ik-bilingual-header-toggle__title"><span data-ik-en>How I fold a dumpling in the dark</span><span data-ik-ru>Как я леплю пельмени в темноте</span></h1>
+    <p><span data-ik-en>My grandmother could pinch forty dumplings a minute with the kitchen light off. I manage nine, and four of them leak. These are my notes on the pinch, the wrist and the flour.</span><span data-ik-ru>Моя бабушка защипывала сорок пельменей в минуту при выключенном свете. Я справляюсь с девятью, и четыре текут. Вот мои заметки про щепоть, запястье и муку.</span></p>
+    <p><span data-ik-en>Pick a language in the top corner. The whole page changes, and the site remembers your choice next time.</span><span data-ik-ru>Выберите язык в правом верхнем углу. Меняется вся страница, и сайт запоминает ваш выбор.</span></p>
+    <p class="ik-bilingual-header-toggle__foot"><span data-ik-en>Translated by hand, with tea. Mistakes are mine.</span><span data-ik-ru>Переведено вручную, за чаем. Ошибки мои.</span></p>
+  </article>
+</div>
+<!-- ik:end -->
+</main>
+<script src="script.js"></script>
+</body>
+</html>

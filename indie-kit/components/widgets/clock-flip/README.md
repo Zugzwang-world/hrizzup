@@ -5,7 +5,7 @@ A 1970s bedside flip clock whose digit cards really fold over with a CSS 3D flap
 Hours, minutes and (optionally) smaller seconds on split cards. When a digit changes, the old top half folds down and the new bottom half drops into place.
 
 ## Seen on
-Common indie-web pattern.
+Common indie-web pattern; no single source.
 
 ## Anatomy
 - `.ik-clock-flip` - root casing and tokens

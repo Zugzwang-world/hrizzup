@@ -1,0 +1,92 @@
+.ik-demo { margin: 0; }
+.ik-demo__stage {
+  min-height: 100vh;
+  box-sizing: border-box;
+  background-color: #1d1d3f;
+  background-image: radial-gradient(#3a3a72 1.5px, transparent 2px);
+  background-size: 28px 28px;
+}
+
+.ik-minimal-fan-text-nav-cd-button-row {
+  --ik-page: #25254d;
+  --ik-surface: #33336a;
+  --ik-text: #f1e9ff;
+  --ik-accent: #ffb8d4;
+  --ik-accent-2: #a9d8ff;
+  --ik-link: #ffc9de;
+  --ik-border: #6b5a8e;
+  --ik-heading-font: "Trebuchet MS", Tahoma, sans-serif;
+  --ik-font: "Trebuchet MS", Tahoma, sans-serif;
+  --ik-spin: 5s;
+  font-family: var(--ik-font);
+  color: var(--ik-text);
+  background: var(--ik-page);
+  max-width: 560px;
+  min-height: 100vh;
+  margin: 0 auto;
+  padding: 22px 24px 26px;
+  box-sizing: border-box;
+  border-inline: 2px solid var(--ik-border);
+  line-height: 1.6;
+  font-size: 16px;
+}
+.ik-minimal-fan-text-nav-cd-button-row *, .ik-minimal-fan-text-nav-cd-button-row *::before, .ik-minimal-fan-text-nav-cd-button-row *::after { box-sizing: border-box; }
+.ik-minimal-fan-text-nav-cd-button-row a { color: var(--ik-link); }
+.ik-minimal-fan-text-nav-cd-button-row a:focus-visible,
+.ik-minimal-fan-text-nav-cd-button-row button:focus-visible { outline: 3px solid var(--ik-accent-2); outline-offset: 3px; }
+
+.ik-minimal-fan-text-nav-cd-button-row__nav ul { list-style: none; margin: 0; padding: 0; display: grid; gap: 1px; justify-items: start; }
+.ik-minimal-fan-text-nav-cd-button-row__nav a { text-decoration: none; padding: 0 4px; font-size: 17px; }
+.ik-minimal-fan-text-nav-cd-button-row__nav a::before { content: "\2022 "; color: var(--ik-accent-2); }
+.ik-minimal-fan-text-nav-cd-button-row__nav a:hover { text-decoration: underline wavy; text-underline-offset: 4px; }
+.ik-minimal-fan-text-nav-cd-button-row__nav a[aria-current] { color: var(--ik-text); font-weight: 700; background: var(--ik-surface); }
+
+.ik-minimal-fan-text-nav-cd-button-row__divider { margin: 14px 0; text-align: center; font-size: 17px; color: var(--ik-accent); letter-spacing: 0.1em; }
+.ik-minimal-fan-text-nav-cd-button-row__divider span { display: inline-block; margin: 0 4px; animation: ik-minimal-fan-text-nav-cd-button-row-twinkle 2.8s ease-in-out infinite; }
+.ik-minimal-fan-text-nav-cd-button-row__divider span:nth-child(2) { animation-delay: 0.5s; }
+.ik-minimal-fan-text-nav-cd-button-row__divider span:nth-child(3) { animation-delay: 1s; }
+.ik-minimal-fan-text-nav-cd-button-row__divider span:nth-child(4) { animation-delay: 1.5s; }
+
+.ik-minimal-fan-text-nav-cd-button-row__intro h1 { margin: 0 0 6px; font: 700 24px var(--ik-heading-font); color: var(--ik-accent); letter-spacing: 0.03em; }
+.ik-minimal-fan-text-nav-cd-button-row__intro p { margin: 0 0 8px; font-size: 15px; }
+
+.ik-minimal-fan-text-nav-cd-button-row__music { display: flex; align-items: center; gap: 14px; margin: 12px 0; padding: 8px 10px; background: var(--ik-surface); border: 1px dashed var(--ik-border); }
+.ik-minimal-fan-text-nav-cd-button-row__cd { flex: none; width: 76px; height: 76px; padding: 0; cursor: pointer; background: none; border: 0; border-radius: 50%; }
+.ik-minimal-fan-text-nav-cd-button-row__cd svg { display: block; width: 100%; height: 100%; }
+.ik-minimal-fan-text-nav-cd-button-row__cd[aria-pressed="true"] svg { animation: ik-minimal-fan-text-nav-cd-button-row-spin var(--ik-spin) linear infinite; }
+.ik-minimal-fan-text-nav-cd-button-row__music-text { margin: 0; font-size: 14px; }
+.ik-minimal-fan-text-nav-cd-button-row__music-text small { color: #d6c8f0; }
+
+.ik-minimal-fan-text-nav-cd-button-row__picture { margin: 12px 0; }
+.ik-minimal-fan-text-nav-cd-button-row__picture svg { display: block; width: 100%; height: auto; border: 2px solid var(--ik-border); }
+
+.ik-minimal-fan-text-nav-cd-button-row__sticker { margin: 10px 0; }
+.ik-minimal-fan-text-nav-cd-button-row__sticker a { display: inline-flex; align-items: center; gap: 10px; font-size: 14px; text-decoration: none; }
+.ik-minimal-fan-text-nav-cd-button-row__sticker a:hover span { text-decoration: underline; }
+.ik-minimal-fan-text-nav-cd-button-row__sticker svg { width: 56px; flex: none; transform: rotate(-8deg); filter: drop-shadow(2px 2px 0 rgba(0, 0, 0, 0.35)); }
+
+.ik-minimal-fan-text-nav-cd-button-row__buttons { display: flex; flex-wrap: wrap; gap: 6px; margin-top: 14px; }
+.ik-minimal-fan-text-nav-cd-button-row__btn {
+  width: 88px; height: 31px; line-height: 27px; text-align: center; text-decoration: none; overflow: hidden; white-space: nowrap;
+  font: 700 11px "Trebuchet MS", Tahoma, sans-serif; letter-spacing: 0.04em; color: #20204a; border: 2px solid; border-color: #ffffffaa #00000066 #00000066 #ffffffaa;
+}
+.ik-minimal-fan-text-nav-cd-button-row__btn:hover { filter: brightness(1.12); }
+.ik-minimal-fan-text-nav-cd-button-row__btn--1 { background: linear-gradient(#ffd0e2, #ff9fc4); }
+.ik-minimal-fan-text-nav-cd-button-row__btn--2 { background: linear-gradient(#cfeaff, #94c8f4); }
+.ik-minimal-fan-text-nav-cd-button-row__btn--3 { background: linear-gradient(#fff3b8, #f2d36b); }
+.ik-minimal-fan-text-nav-cd-button-row__btn--4 { background: linear-gradient(#e0d0ff, #b79ef0); }
+.ik-minimal-fan-text-nav-cd-button-row__btn--5 { background: linear-gradient(#d4f5cf, #98d890); }
+.ik-minimal-fan-text-nav-cd-button-row__btn--6 { background: repeating-linear-gradient(90deg, #ffc9a8 0 8px, #ffe3d0 8px 16px); }
+.ik-minimal-fan-text-nav-cd-button-row__foot { margin: 14px 0 0; font-size: 13px; color: #d6c8f0; }
+
+@keyframes ik-minimal-fan-text-nav-cd-button-row-twinkle { 0%, 100% { opacity: 1; transform: scale(1); } 50% { opacity: 0.4; transform: scale(0.75); } }
+@keyframes ik-minimal-fan-text-nav-cd-button-row-spin { to { transform: rotate(360deg); } }
+
+@media (max-width: 420px) {
+  .ik-minimal-fan-text-nav-cd-button-row { padding: 16px 12px 20px; }
+  .ik-minimal-fan-text-nav-cd-button-row__music { flex-direction: column; text-align: center; }
+}
+@media (prefers-reduced-motion: reduce) {
+  .ik-minimal-fan-text-nav-cd-button-row__divider span,
+  .ik-minimal-fan-text-nav-cd-button-row__cd[aria-pressed="true"] svg { animation: none; }
+}

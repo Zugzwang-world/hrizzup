@@ -15,7 +15,7 @@ Sections in page order, with the kit pattern each corresponds to:
 - `.ik-kawaii-hub-cards__navblock` - the 29-item site map with `__tag` markers (`icon-button-nav`, `badge-new-hot`)
 - `.ik-kawaii-hub-cards__mood` - mood chips and online status (`status-mood-widget`)
 - `.ik-kawaii-hub-cards__cards` - two-by-two animated cards (`index-card-grid`)
-- `.ik-kawaii-hub-cards__toybox` - animated icon rows and an updated note (`toybox-category-index`)
+- `.ik-kawaii-hub-cards__toybox` - two-column rows of animated drawn icons (pet, dress, crystal ball, maze, game pad, crayon), each with a short `__toynote`, plus an updated note (`toybox-category-index`)
 - `.ik-kawaii-hub-cards__guest` - guestbook link (`guestbook-classic`)
 - `.ik-kawaii-hub-cards__wall` - closing badge row (`button-wall-88x31`)
 

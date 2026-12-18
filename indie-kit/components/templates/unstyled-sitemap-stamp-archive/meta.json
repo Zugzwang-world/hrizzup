@@ -4,8 +4,22 @@
   "category": "templates",
   "pattern": "home-page-template",
   "summary": "A near-unstyled archive home: a long sitemap with new! tags, a filterable wall of blinkies and stamps, badge stack, cursor link and an under-construction strip.",
-  "tags": ["template", "sitemap", "archive", "stamps", "blinkies", "unstyled", "badges", "cursor"],
-  "aesthetics": ["web1", "zine", "handmade", "minimal"],
+  "tags": [
+    "template",
+    "sitemap",
+    "archive",
+    "stamps",
+    "blinkies",
+    "unstyled",
+    "badges",
+    "cursor"
+  ],
+  "aesthetics": [
+    "web1",
+    "zine",
+    "handmade",
+    "minimal"
+  ],
   "provenance": "observed",
   "sources": [
     {
@@ -24,9 +38,20 @@
     "--ik-font-head": "heading font",
     "--ik-font-body": "body font"
   },
-  "slots": ["cursor link", "version nav", "header", "sitemap", "sister sitemap", "graphics wall", "badge stack", "contact", "construction strip", "footer"],
+  "slots": [
+    "cursor link",
+    "version nav",
+    "header",
+    "sitemap",
+    "sister sitemap",
+    "graphics wall",
+    "badge stack",
+    "contact",
+    "construction strip",
+    "footer"
+  ],
   "js": true,
   "motion": "css",
-  "a11y": "Filters are buttons with pressed state; pictures are keyboard focusable and toggle with Enter or Space; the new tags and hammering worker stop under reduced motion.",
+  "a11y": "Filters are buttons with pressed state; pictures are labelled toggle buttons (aria-pressed) taken with Enter or Space; the new tags and hammering worker stop under reduced motion.",
   "seen_on": []
 }

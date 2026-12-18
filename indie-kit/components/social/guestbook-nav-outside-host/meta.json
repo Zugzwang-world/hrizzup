@@ -1,0 +1,28 @@
+{
+  "id": "social/guestbook-nav-outside-host",
+  "name": "Guestbook link to an outside host",
+  "category": "social",
+  "pattern": "guestbook-classic",
+  "summary": "A site nav whose Guestbook entry is hosted on another service, with a polite 'stepping outside' prompt and a mock of the hosted page.",
+  "tags": ["guestbook", "navigation", "external", "hosted", "notice", "link"],
+  "aesthetics": ["web1", "handmade", "cottagecore"],
+  "provenance": "observed",
+  "sources": [
+    { "site": "14-4ml.net", "url": "https://14-4ml.net/home.html", "note": "The guestbook is one entry in the site's navigation, but it is hosted on an outside guestbook service." }
+  ],
+  "tokens": {
+    "--ik-font": "page font stack",
+    "--ik-ui-font": "navigation and button font",
+    "--ik-paper": "page background",
+    "--ik-ink": "text colour",
+    "--ik-accent": "accent and current-page colour",
+    "--ik-nav-bg": "navigation bar background",
+    "--ik-nav-text": "navigation text",
+    "--ik-outside-bg": "background of the outside host mock"
+  },
+  "slots": ["site name", "navigation links", "welcome text", "dialog wording", "mock host name, address and entries"],
+  "js": true,
+  "motion": "css",
+  "a11y": "The external link announces that it opens on another site; the prompt is an aria-modal dialog with focus moved in, trapped, closed by Escape; reduced motion removes the entrance animation.",
+  "seen_on": []
+}

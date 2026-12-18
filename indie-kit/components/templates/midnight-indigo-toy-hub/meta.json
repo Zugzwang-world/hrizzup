@@ -1,0 +1,30 @@
+{
+  "id": "templates/midnight-indigo-toy-hub",
+  "name": "Midnight indigo toy hub",
+  "category": "templates",
+  "pattern": "home-page-template",
+  "summary": "A playful night-sky hub: tiny gate, text nav, animated icon doors, a colour/sound/classic toggle trio and a virtual pet.",
+  "tags": ["template", "home page", "hub", "toy", "virtual pet", "toggles", "maximalist"],
+  "aesthetics": ["maximalist", "handmade", "space"],
+  "provenance": "observed",
+  "sources": [
+    { "site": "melonking.net", "url": "https://melonking.net", "note": "Borrows the tiny entrance, the row of text links, the animated icon buttons and the colour, sound and classic toggle trio on a deep indigo ground." }
+  ],
+  "tokens": {
+    "--ik-bg": "page background",
+    "--ik-surface": "raised panel colour",
+    "--ik-surface-2": "inset panel colour",
+    "--ik-text": "body text",
+    "--ik-accent": "main accent (headings, links)",
+    "--ik-accent-2": "second accent (hover, pet)",
+    "--ik-border": "borders and bevels",
+    "--ik-font-head": "heading font",
+    "--ik-font-body": "body font",
+    "--ik-glow": "glow shadow around the gate"
+  },
+  "slots": ["gate", "nav", "icons", "settings", "pet", "lost", "footer"],
+  "js": true,
+  "motion": "css",
+  "a11y": "Real buttons with aria-pressed, a status line for the pet, sound off until asked, and reduced motion stops every animation.",
+  "seen_on": []
+}

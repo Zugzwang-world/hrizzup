@@ -2,7 +2,7 @@
 Photocopied cut-and-paste skin: ransom-note title, tilted paper scraps, tape strips, staples and harsh black-and-white.
 
 ## What it is
-A complete skin for the shared sample homepage: site-title banner, five-link navigation, an about-me box, three dated updates, a widgets column (status line, four badge buttons, visitor counter) and a footer. Every theme in this set uses the same skeleton, so the skins can be compared side by side; this one is the "xerox it. staple it. leave it on a bus." look.
+A complete skin for the shared sample homepage: site-title banner, five-link navigation, an about-me box, three dated updates, a widgets column (status line, four badge buttons, visitor counter) and a footer. Every theme in this set uses the same skeleton, so the skins can be compared side by side; this one is the "photocopy it. staple it. leave it on a bus." look.
 
 ## Seen on
 Common indie-web pattern; no single source.

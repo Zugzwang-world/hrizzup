@@ -1,0 +1,36 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Jiggle badge button row - indie-kit</title>
+<link rel="stylesheet" href="style.css">
+</head>
+<body class="ik-demo">
+<main class="ik-demo__stage">
+<div class="ik-demo__page">
+  <h1 class="ik-demo__title">~ goldfish pond ~</h1>
+  <p class="ik-demo__text">the pond has a nav bar made of tiny buttons. the ones with words go places. the shiny ones just want to be looked at (and booped).</p>
+  <!-- ik:start -->
+  <nav class="ik-jiggle-badge-button-row" aria-label="Pond navigation">
+    <ul class="ik-jiggle-badge-button-row__list">
+      <li><a class="ik-jiggle-badge-button-row__btn ik-jiggle-badge-button-row__btn--home" href="#" aria-current="page"><span>HOME</span></a></li>
+      <li><span class="ik-jiggle-badge-button-row__btn ik-jiggle-badge-button-row__btn--fish" data-ik-boop><span aria-hidden="true">&gt;&lt;(((&deg;&gt;</span><span class="ik-jiggle-badge-button-row__sr">decoration: swimming fish</span></span></li>
+      <li><a class="ik-jiggle-badge-button-row__btn ik-jiggle-badge-button-row__btn--diary" href="#"><span>DIARY</span></a></li>
+      <li><span class="ik-jiggle-badge-button-row__btn ik-jiggle-badge-button-row__btn--heart" data-ik-boop><span aria-hidden="true">&#9829; &#9829; &#9829;</span><span class="ik-jiggle-badge-button-row__sr">decoration: hearts</span></span></li>
+      <li><a class="ik-jiggle-badge-button-row__btn ik-jiggle-badge-button-row__btn--art" href="#"><span>ART</span></a></li>
+      <li><span class="ik-jiggle-badge-button-row__btn ik-jiggle-badge-button-row__btn--view" data-ik-boop><span aria-hidden="true">BEST VIEWED<br>WITH EYES</span><span class="ik-jiggle-badge-button-row__sr">decoration: best viewed with eyes</span></span></li>
+      <li><a class="ik-jiggle-badge-button-row__btn ik-jiggle-badge-button-row__btn--shrine" href="#"><span>SHRINE</span></a></li>
+      <li><span class="ik-jiggle-badge-button-row__btn ik-jiggle-badge-button-row__btn--star" data-ik-boop><span aria-hidden="true">&#9733; NEW! &#9733;</span><span class="ik-jiggle-badge-button-row__sr">decoration: new star</span></span></li>
+      <li><a class="ik-jiggle-badge-button-row__btn ik-jiggle-badge-button-row__btn--links" href="#"><span>LINKS</span></a></li>
+      <li><span class="ik-jiggle-badge-button-row__btn ik-jiggle-badge-button-row__btn--bubble" data-ik-boop><span aria-hidden="true">o O &deg; o</span><span class="ik-jiggle-badge-button-row__sr">decoration: bubbles</span></span></li>
+    </ul>
+    <p class="ik-jiggle-badge-button-row__note" role="status">pond boops so far: <b data-ik-count>0</b></p>
+  </nav>
+  <!-- ik:end -->
+  <p class="ik-demo__text ik-demo__small">tip: the plain tab-key only visits the real links. the decorations are boop-only (click or tap).</p>
+</div>
+</main>
+<script src="script.js"></script>
+</body>
+</html>

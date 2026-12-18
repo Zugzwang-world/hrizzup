@@ -1,0 +1,46 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Live watching and playing cards - indie-kit</title>
+<link rel="stylesheet" href="style.css">
+</head>
+<body class="ik-demo">
+<main class="ik-demo__stage">
+<!-- ik:start -->
+<section class="ik-live-watching-playing-cards" aria-labelledby="ik-lwpc-t" data-ik-delay="500">
+  <header class="ik-live-watching-playing-cards__head">
+    <h2 class="ik-live-watching-playing-cards__title" id="ik-lwpc-t">currently, live-ish</h2>
+    <p class="ik-live-watching-playing-cards__sync" role="status"><span class="ik-live-watching-playing-cards__dot" aria-hidden="true"></span><span class="ik-live-watching-playing-cards__synctext">fetching...</span></p>
+    <button class="ik-live-watching-playing-cards__refresh" type="button">Refresh</button>
+  </header>
+  <div class="ik-live-watching-playing-cards__cards">
+    <article class="ik-live-watching-playing-cards__card ik-live-watching-playing-cards__card--watch" data-ik-kind="watch" aria-busy="true">
+      <p class="ik-live-watching-playing-cards__kind">now watching <span class="ik-live-watching-playing-cards__src">via filmdiary</span></p>
+      <div class="ik-live-watching-playing-cards__poster ik-live-watching-playing-cards__poster--film" aria-hidden="true"><span class="ik-live-watching-playing-cards__art"></span></div>
+      <div class="ik-live-watching-playing-cards__info">
+        <h3 class="ik-live-watching-playing-cards__name"><span class="ik-live-watching-playing-cards__skel">&nbsp;</span></h3>
+        <p class="ik-live-watching-playing-cards__meta"><span class="ik-live-watching-playing-cards__skel">&nbsp;</span></p>
+        <p class="ik-live-watching-playing-cards__stars" aria-label="Rating pending"></p>
+        <p class="ik-live-watching-playing-cards__note"><span class="ik-live-watching-playing-cards__skel">&nbsp;</span></p>
+      </div>
+    </article>
+    <article class="ik-live-watching-playing-cards__card ik-live-watching-playing-cards__card--play" data-ik-kind="play" aria-busy="true">
+      <p class="ik-live-watching-playing-cards__kind">now playing <span class="ik-live-watching-playing-cards__src">via gamelibrary</span></p>
+      <div class="ik-live-watching-playing-cards__poster ik-live-watching-playing-cards__poster--game" aria-hidden="true"><span class="ik-live-watching-playing-cards__art"></span></div>
+      <div class="ik-live-watching-playing-cards__info">
+        <h3 class="ik-live-watching-playing-cards__name"><span class="ik-live-watching-playing-cards__skel">&nbsp;</span></h3>
+        <p class="ik-live-watching-playing-cards__meta"><span class="ik-live-watching-playing-cards__skel">&nbsp;</span></p>
+        <p class="ik-live-watching-playing-cards__bar" aria-hidden="true"><span class="ik-live-watching-playing-cards__fill"></span></p>
+        <p class="ik-live-watching-playing-cards__note"><span class="ik-live-watching-playing-cards__skel">&nbsp;</span></p>
+      </div>
+    </article>
+  </div>
+  <p class="ik-live-watching-playing-cards__foot">Demo data is invented and "loaded" on a timer; swap in your own fetch.</p>
+</section>
+<!-- ik:end -->
+</main>
+<script src="script.js"></script>
+</body>
+</html>

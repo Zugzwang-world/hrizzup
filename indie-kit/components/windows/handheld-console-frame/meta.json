@@ -4,7 +4,7 @@
   "category": "windows",
   "pattern": "handheld-console-frame",
   "summary": "A mint handheld game console shell whose D-pad, A and B buttons turn and scroll the pages shown on its LCD.",
-  "tags": ["console", "handheld", "frame", "gameboy-style", "lcd", "buttons"],
+  "tags": ["console", "handheld", "frame", "brick-handheld", "lcd", "buttons"],
   "aesthetics": ["pixel", "arcade", "90s"],
   "provenance": "common-pattern",
   "sources": [],

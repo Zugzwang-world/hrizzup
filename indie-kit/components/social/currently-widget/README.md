@@ -5,16 +5,7 @@ A cottagecore card listing what you are reading, watching, playing, hearing, eat
 The "currently..." list from about pages and sidebars: seven lines, each with an icon, a label and your present obsession. Written in italic serif on a pressed-paper card.
 
 ## Seen on
-Common indie-web pattern.
-
-Our survey of popular Neocities sites saw versions of it on:
-
-- [altalenae.neocities.org](https://altalenae.neocities.org/) - Status box embedded as an iframe from a status service.
-- [avenue.neocities.org](https://avenue.neocities.org/) - 'At the Moment' list of date, time, mood, music and weather with a track link.
-- [fish2fish.neocities.org](https://fish2fish.neocities.org/mainpage/main.html) - Current section heading followed by a final row of four small GIFs.
-- [frammyjammy.com](https://frammyjammy.com/) - Status panel: mood icon, eating, drinking, listening, watching, playing and reading lines with a last-updated stamp.
-- [kelprot.neocities.org](https://kelprot.neocities.org/home.html) - Local-time clock and mood image widget under 'The time is' and 'I am currently' lines.
-- [lydels.neocities.org](https://lydels.neocities.org/) - Stats block of currently playing, last game beaten and yearly games-finished count.
+Common indie-web pattern; no single source.
 
 ## Anatomy
 - `.ik-currently-widget` - root card and token holder

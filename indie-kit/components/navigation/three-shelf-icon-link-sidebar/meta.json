@@ -1,0 +1,34 @@
+{
+  "id": "navigation/three-shelf-icon-link-sidebar",
+  "name": "Three-shelf icon link sidebar",
+  "category": "navigation",
+  "pattern": "sidebar-link-boxes",
+  "summary": "A sidebar of three titled link groups (personal pages, fandom shrines, misc), each link with a small icon bullet.",
+  "tags": ["sidebar", "links", "groups", "icons", "navigation", "nautical"],
+  "aesthetics": ["handmade", "nature", "web1"],
+  "provenance": "observed",
+  "sources": [
+    {
+      "site": "seafare.neocities.org",
+      "url": "https://seafare.neocities.org/",
+      "note": "Three titled groups of link lists with small icon bullets, split into personal pages, fandom shrines and misc."
+    }
+  ],
+  "tokens": {
+    "--ik-font": "font of headings and links",
+    "--ik-bg": "sidebar background",
+    "--ik-heading-bg": "group heading background",
+    "--ik-heading-color": "group heading text",
+    "--ik-link": "link text colour",
+    "--ik-link-hover-bg": "hover and focus background",
+    "--ik-icon": "icon colour",
+    "--ik-current-bg": "current page background",
+    "--ik-current-color": "current page text",
+    "--ik-rule": "dotted rules and icon borders"
+  },
+  "slots": ["group headings", "link labels, icons and hrefs", "current page (data-ik-current)"],
+  "js": true,
+  "motion": "css",
+  "a11y": "A labelled nav with real headings and lists; the current page uses aria-current; icons are hidden from screen readers; icon tilt stops with reduced motion.",
+  "seen_on": []
+}

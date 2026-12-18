@@ -1,9 +1,10 @@
 (() => {
   'use strict';
 
-  document.querySelectorAll('.ik-tooltip-balloon').forEach((root) => {
+  document.querySelectorAll('.ik-tooltip-balloon').forEach((root, inst) => {
     const tip = root.querySelector('.ik-tooltip-balloon__tip');
     if (!tip) return;
+    if (inst > 0) tip.id = `${tip.id || 'ik-tb-tip'}-${inst}`;
     const delay = parseInt(root.dataset.ikDelay, 10) || 450;
     const autoclose = parseInt(root.dataset.ikAutoclose, 10) || 0;
     let timer = 0;

@@ -1,0 +1,29 @@
+{
+  "id": "decorations/toybox-new-wip-tags",
+  "name": "Toybox drawers with NEW, WIP and HOT tags",
+  "category": "decorations",
+  "pattern": "badge-new-hot",
+  "summary": "Cardboard drawers with label plates and small NEW, HOT and WIP tags beside each name, plus a filter that dims the rest.",
+  "tags": ["badge", "new", "wip", "hot", "tag", "labels", "index"],
+  "aesthetics": ["handmade", "web1", "stationery"],
+  "provenance": "observed",
+  "sources": [{"site": "cinni.net", "url": "https://cinni.net/toybox/", "note": "A toybox index put small new and work-in-progress tags next to its category labels."}],
+  "tokens": {
+    "--ik-font": "body font",
+    "--ik-hand": "label font",
+    "--ik-box": "cardboard colour",
+    "--ik-box-light": "bevel highlight",
+    "--ik-box-dark": "bevel shadow",
+    "--ik-ink": "text colour",
+    "--ik-plate": "label plate colour",
+    "--ik-new": "NEW tag colour",
+    "--ik-hot": "HOT tag colour",
+    "--ik-wip-a": "WIP border colour",
+    "--ik-wip-b": "WIP stripe colour",
+    "--ik-pulse": "base tag animation time"
+  },
+  "slots": ["drawer names", "counts", "tags per drawer"],
+  "js": true,
+  "motion": "css",
+  "a11y": "Filter buttons use aria-pressed, tags are real text, dimmed drawers stay focusable; animation stops under reduced motion."
+}

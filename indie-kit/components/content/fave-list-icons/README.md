@@ -35,4 +35,4 @@ Each heart is a real button with a descriptive `aria-label` and `aria-pressed`; 
 ## Remix ideas
 - A pixel-art version with 16x16 sprite icons and chunky borders.
 - A gothic "dark favourites" list with bat and skull badges in black and plum.
-- A scrapbook version with tape strips, polaroid-style icons and handwritten reasons.
+- A scrapbook version with tape strips, snapshot-style icons and handwritten reasons.

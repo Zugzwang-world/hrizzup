@@ -36,5 +36,5 @@ Switches are real buttons with `role="switch"` and `aria-checked`, labelled by t
 
 ## Remix ideas
 - A pastel "cozy mode" panel with a rainbow cursor trail option.
-- A Windows-style options dialog with check boxes and an OK button.
+- A win9x-look options dialog with check boxes and an OK button.
 - Add a font-size slider and a "calm mode" that sets everything off at once.

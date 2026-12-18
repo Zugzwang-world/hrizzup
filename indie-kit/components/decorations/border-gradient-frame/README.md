@@ -7,10 +7,6 @@ A panel framed by a thick border made of a gradient, so the colours flow around 
 ## Seen on
 Common indie-web pattern; no single source.
 
-Our survey of popular Neocities sites saw versions of it on:
-
-- [incessantpain.neocities.org](https://incessantpain.neocities.org/) - Thumbnails sit in frames made from a shared overlay image, with two alternate overlays for different rows.
-
 ## Anatomy
 - `.ik-border-gradient-frame` - the frame (aqua by default); holds the tokens
 - `--aqua` (adds a glass gloss `::before`), `--gilt`, `--sunset`, `--holo`

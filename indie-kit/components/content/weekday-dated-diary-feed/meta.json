@@ -1,0 +1,28 @@
+{
+  "id": "content/weekday-dated-diary-feed",
+  "name": "Weekday-dated diary feed",
+  "category": "content",
+  "pattern": "diary-entry",
+  "summary": "A plain typewriter blog where each entry is headed by its weekday and date, with weekday filters and a box to pin a new entry.",
+  "tags": ["diary", "blog", "journal", "weekday", "entries", "plain-text"],
+  "aesthetics": ["web1", "minimal", "zine"],
+  "provenance": "observed",
+  "sources": [
+    { "site": "humanfinny.neocities.org", "url": "https://humanfinny.neocities.org/", "note": "The page is a run of blog posts, each opened by the weekday and date and followed by free-flowing text." }
+  ],
+  "tokens": {
+    "--ik-paper": "page paper",
+    "--ik-ink": "text and rule colour",
+    "--ik-muted": "secondary text",
+    "--ik-rule": "borders and heavy rules",
+    "--ik-accent": "weekday name colour",
+    "--ik-wash": "highlight on a new entry",
+    "--ik-heading-font": "heading font",
+    "--ik-body-font": "body font"
+  },
+  "slots": ["title and subtitle", "entries with weekday, date and paragraphs"],
+  "js": true,
+  "motion": "css",
+  "a11y": "Filters are toggle buttons with aria-pressed, the form has a real label and a status line; the entrance animation is removed under reduced motion.",
+  "seen_on": []
+}

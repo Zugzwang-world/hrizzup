@@ -1,0 +1,44 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Warp-star link sidebar - indie-kit</title>
+<link rel="stylesheet" href="style.css">
+</head>
+<body class="ik-demo">
+<main class="ik-demo__stage">
+<div class="ik-demo__page">
+  <h1 class="ik-demo__title">nova's observatory</h1>
+  <p class="ik-demo__text">welcome in! this is my little corner of the night sky. pick a star on the left and i'll fly you there. the big one at the top spins if you let it. (it does not do anything else. it just likes spinning.)</p>
+  <p class="ik-demo__text">last tidied: a clear night in late autumn.</p>
+</div>
+<!-- ik:start -->
+<nav class="ik-warp-star-link-sidebar" aria-labelledby="ik-warp-title" data-ik-current="home">
+  <h2 class="ik-warp-star-link-sidebar__title" id="ik-warp-title">Stars</h2>
+  <div class="ik-warp-star-link-sidebar__art" aria-hidden="true">
+    <svg class="ik-warp-star-link-sidebar__star" viewBox="0 0 120 120" xmlns="http://www.w3.org/2000/svg">
+      <g class="ik-warp-star-link-sidebar__streaks">
+        <path d="M60 60 L8 60 M60 60 L112 60 M60 60 L22 22 M60 60 L98 98 M60 60 L22 98 M60 60 L98 22 M60 60 L60 6 M60 60 L60 114"/>
+      </g>
+      <g class="ik-warp-star-link-sidebar__body">
+        <polygon points="60,14 71,45 104,46 78,66 87,98 60,79 33,98 42,66 16,46 49,45"/>
+        <polygon class="ik-warp-star-link-sidebar__core" points="60,34 66,52 85,53 70,64 75,82 60,71 45,82 50,64 35,53 54,52"/>
+      </g>
+    </svg>
+  </div>
+  <ul class="ik-warp-star-link-sidebar__list">
+    <li><a class="ik-warp-star-link-sidebar__link" href="#" data-ik-page="home">Home base</a></li>
+    <li><a class="ik-warp-star-link-sidebar__link" href="#" data-ik-page="about">About the stargazer</a></li>
+    <li><a class="ik-warp-star-link-sidebar__link" href="#" data-ik-page="sky">Sky diary</a></li>
+    <li><a class="ik-warp-star-link-sidebar__link" href="#" data-ik-page="charts">Star charts</a></li>
+    <li><a class="ik-warp-star-link-sidebar__link" href="#" data-ik-page="shrine">Comet shrine</a></li>
+    <li><a class="ik-warp-star-link-sidebar__link" href="#" data-ik-page="guestbook">Guestbook</a></li>
+    <li><a class="ik-warp-star-link-sidebar__link" href="#" data-ik-page="links">Neighbour stars</a></li>
+  </ul>
+</nav>
+<!-- ik:end -->
+</main>
+<script src="script.js"></script>
+</body>
+</html>

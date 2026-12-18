@@ -1,0 +1,33 @@
+{
+  "id": "content/key-rabbit-latte-update-feed",
+  "name": "Key-rabbit-latte update feed",
+  "category": "content",
+  "pattern": "changelog-update-log",
+  "summary": "A years-long updates feed where each entry has a pixel icon, a bold bracketed date and a note, with the icons taking turns.",
+  "tags": ["updates", "changelog", "feed", "pixel", "icons", "dates"],
+  "aesthetics": ["kawaii", "pixel", "handmade"],
+  "provenance": "observed",
+  "sources": [
+    {
+      "site": "cloverbell.neocities.org",
+      "url": "https://cloverbell.neocities.org/",
+      "note": "An updates feed running 2021 to 2025: icon, bracketed bold date, a note, separated by rules, with the icons cycling through a small set."
+    }
+  ],
+  "tokens": {
+    "--ik-font": "body font",
+    "--ik-bg": "panel background",
+    "--ik-border": "frame and icon border",
+    "--ik-text": "text colour",
+    "--ik-date": "date colour",
+    "--ik-link": "link colour",
+    "--ik-rule": "dashed separator colour",
+    "--ik-title-bg": "title and footer bar",
+    "--ik-icon-size": "icon box size"
+  },
+  "slots": ["entries (icon symbol, date, note, link)", "title", "footer line"],
+  "js": false,
+  "motion": "css",
+  "a11y": "An ordered list inside a labelled section, newest first; icons are decorative and hidden from screen readers; the hover tilt stops with reduced motion.",
+  "seen_on": []
+}

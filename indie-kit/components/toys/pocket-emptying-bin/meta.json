@@ -1,0 +1,30 @@
+{
+  "id": "toys/pocket-emptying-bin",
+  "name": "Pocket emptying bin",
+  "category": "toys",
+  "pattern": "trash-can-widget",
+  "summary": "Tip out your pockets and throw each item into a street bin that fills up, with your own items and a reset.",
+  "tags": ["trash", "bin", "pockets", "toy", "widget", "decluttering"],
+  "aesthetics": ["handmade", "pixel", "minimal"],
+  "provenance": "observed",
+  "sources": [
+    { "site": "howsoonisnow.org", "url": "https://howsoonisnow.org/", "note": "The site has an Empty Your Pockets / Throw Out The Trash widget." }
+  ],
+  "tokens": {
+    "--ik-wall": "panel background",
+    "--ik-ink": "main text colour",
+    "--ik-muted": "secondary text colour",
+    "--ik-metal": "bin metal",
+    "--ik-metal-dark": "bin shadow metal",
+    "--ik-lamp": "title glow and focus ring",
+    "--ik-accent": "throw-it-all button",
+    "--ik-chip": "item chip colour",
+    "--ik-chip-ink": "item chip text",
+    "--ik-font": "body font",
+    "--ik-display": "heading font"
+  },
+  "slots": ["title", "starting pocket items (START)", "quips (QUIPS)", "bin capacity (data-ik-capacity)"],
+  "js": true,
+  "motion": "js",
+  "a11y": "Items are labelled buttons, results go to a polite live region, the bin art is decorative, and the throwing flight and lid wobble are skipped under reduced motion."
+}

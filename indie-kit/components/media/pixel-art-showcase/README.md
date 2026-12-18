@@ -33,6 +33,6 @@ The script paints sprites with `fillRect`, scales through CSS with `image-render
 All controls are real buttons with `aria-pressed` where they toggle; the big canvas has a text label naming the sprite and colour count; the name is a status region. No motion is used.
 
 ## Remix ideas
-- A Game Boy green-four-shade palette with an LCD frame around the canvas.
+- A four-shade pea-green handheld palette with an LCD frame around the canvas.
 - Animated two-frame idle loops that switch every half second.
 - A shop shelf of sprites with price tags and a coin counter.

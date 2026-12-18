@@ -2,7 +2,7 @@
 Photocopied zine page with ransom-note title letters, taped scraps and a sticker you can drag or arrow-key around the board.
 
 ## What it is
-A one-page collage in the spirit of a stapled, xeroxed fanzine: mismatched cut-out letters spell the title, a how-to list, a halftone figure, a rant on black paper and a star-shaped sticker, all slightly crooked.
+A one-page collage in the spirit of a stapled, photocopied fanzine: mismatched cut-out letters spell the title, a how-to list, a halftone figure, a rant on black paper and a star-shaped sticker, all slightly crooked.
 
 ## Seen on
 Common indie-web pattern; no single source.

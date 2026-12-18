@@ -1,0 +1,28 @@
+{
+  "id": "social/where-am-i-icon-grid",
+  "name": "Where am I icon grid",
+  "category": "social",
+  "pattern": "contact-links-card",
+  "summary": "A three-by-two grid of chunky pixel-icon link buttons on a handheld gadget whose LCD describes each one.",
+  "tags": ["contact", "links", "icons", "grid", "pixel", "buttons"],
+  "aesthetics": ["pixel", "90s", "arcade"],
+  "provenance": "observed",
+  "sources": [{"site": "ghostingpen.net", "url": "https://ghostingpen.net/", "note": "A WHERE AM I heading over a three by two grid of small icon buttons linking to other places online."}],
+  "tokens": {
+    "--ik-font": "all text",
+    "--ik-case-light": "gadget bevel highlight",
+    "--ik-case": "gadget body",
+    "--ik-case-dark": "gadget bevel shadow",
+    "--ik-tile": "button background",
+    "--ik-tile-ink": "icon and label colour",
+    "--ik-lcd": "screen background",
+    "--ik-lcd-ink": "screen text",
+    "--ik-title": "heading colour",
+    "--ik-size": "button size"
+  },
+  "slots": ["heading", "six buttons (label, icon, link, screen line)"],
+  "js": true,
+  "motion": "css",
+  "a11y": "Real links with text labels and decorative icons; the screen is a polite live region; reduced motion fills the progress bar without stepping.",
+  "seen_on": []
+}

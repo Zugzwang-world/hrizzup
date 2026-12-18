@@ -5,16 +5,7 @@ A retro desktop window showing your mood emoji, status text, how long ago you se
 The "what am I up to" box from profile pages and away messages. The current mood is a big emoji; below, a small form lets you change it.
 
 ## Seen on
-Common indie-web pattern.
-
-Our survey of popular Neocities sites saw versions of it on:
-
-- [lydels.neocities.org](https://lydels.neocities.org/) - Microblog entries dated DD-MM-YYYY, each with an emoji, short post and a mood or activity status line.
-- [alicesdumbstuff.neocities.org](https://alicesdumbstuff.neocities.org/main/main.html) - Embedded mood-tracker widget showing the owner's current mood.
-- [keysklubhouse.com](https://keysklubhouse.com/index2.html) - Mood badge and status-profile badge.
-- [lostletters.neocities.org](https://lostletters.neocities.org/) - Status section marked with a music-note emoji, like a status feed.
-- [underwhite.neocities.org](https://underwhite.neocities.org/home) - Mood image plus status line and a 'right now I'm' block.
-- [vanillamilkshake.neocities.org](https://vanillamilkshake.neocities.org/) - Mood widget embedded in the fun-facts list.
+Common indie-web pattern; no single source.
 
 ## Anatomy
 - `.ik-status-mood-widget` - root window and token holder

@@ -1,0 +1,84 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Magenta console settings blocks - indie-kit template</title>
+<link rel="stylesheet" href="style.css">
+</head>
+<body class="ik-demo">
+<main class="ik-demo__stage">
+<!-- ik:start -->
+<div class="ik-magenta-console-settings-blocks" data-ik-quality="high" data-ik-size="normal" data-ik-palette="magenta" data-ik-backdrop="dim" data-ik-wide="off" data-ik-input="pointer">
+  <div class="ik-magenta-console-settings-blocks__shell">
+    <section class="ik-magenta-console-settings-blocks__stack" aria-label="Console output">
+      <pre class="ik-magenta-console-settings-blocks__log" tabindex="0">&gt; boot /dev/lantern --quiet
+&gt; mount saves://local ........ ok
+&gt; load prefs ................. ok
+&gt; epoch <span data-ik-epoch>0</span>
+&gt; WARNING: this console is a fiction. no ship was harmed.<span class="ik-magenta-console-settings-blocks__cursor" aria-hidden="true">_</span></pre>
+    </section>
+
+    <header class="ik-magenta-console-settings-blocks__head">
+      <h1>LANTERN//SETTINGS</h1>
+      <p>preferences for the <em>Drowsy Lantern</em>, a small unfinished game about a night ferry. these are saved on your own device only.</p>
+    </header>
+
+    <section class="ik-magenta-console-settings-blocks__settings" aria-labelledby="ik-mcsb-vis">
+      <h2 id="ik-mcsb-vis">[ visual preferences ]</h2>
+      <div class="ik-magenta-console-settings-blocks__row"><span id="ik-mcsb-l1">quality</span>
+        <div class="ik-magenta-console-settings-blocks__opts" role="group" aria-labelledby="ik-mcsb-l1">
+          <button type="button" data-ik-set="quality" data-ik-val="low">low</button><button type="button" data-ik-set="quality" data-ik-val="high">high</button></div></div>
+      <div class="ik-magenta-console-settings-blocks__row"><span id="ik-mcsb-l2">interface size</span>
+        <div class="ik-magenta-console-settings-blocks__opts" role="group" aria-labelledby="ik-mcsb-l2">
+          <button type="button" data-ik-set="size" data-ik-val="normal">normal</button><button type="button" data-ik-set="size" data-ik-val="large">large</button></div></div>
+      <div class="ik-magenta-console-settings-blocks__row"><span id="ik-mcsb-l3">palette</span>
+        <div class="ik-magenta-console-settings-blocks__opts" role="group" aria-labelledby="ik-mcsb-l3">
+          <button type="button" data-ik-set="palette" data-ik-val="magenta">magenta</button><button type="button" data-ik-set="palette" data-ik-val="green">phosphor</button></div></div>
+      <div class="ik-magenta-console-settings-blocks__row"><span id="ik-mcsb-l4">backdrop intensity</span>
+        <div class="ik-magenta-console-settings-blocks__opts" role="group" aria-labelledby="ik-mcsb-l4">
+          <button type="button" data-ik-set="backdrop" data-ik-val="dim">dim</button><button type="button" data-ik-set="backdrop" data-ik-val="bright">bright</button></div></div>
+      <div class="ik-magenta-console-settings-blocks__row"><span id="ik-mcsb-l5">widescreen</span>
+        <div class="ik-magenta-console-settings-blocks__opts" role="group" aria-labelledby="ik-mcsb-l5">
+          <button type="button" data-ik-set="wide" data-ik-val="off">off</button><button type="button" data-ik-set="wide" data-ik-val="on">on</button></div></div>
+      <h2 id="ik-mcsb-ctl">[ control preferences ]</h2>
+      <div class="ik-magenta-console-settings-blocks__row"><span id="ik-mcsb-l6">prompt hints</span>
+        <div class="ik-magenta-console-settings-blocks__opts" role="group" aria-labelledby="ik-mcsb-l6">
+          <button type="button" data-ik-set="input" data-ik-val="pointer">pointer</button><button type="button" data-ik-set="input" data-ik-val="keys">keys</button></div></div>
+      <p class="ik-magenta-console-settings-blocks__hint" data-ik-hint role="status"></p>
+    </section>
+
+    <section class="ik-magenta-console-settings-blocks__notices" aria-label="Notices">
+      <div class="ik-magenta-console-settings-blocks__notice"><b>ATTENTION</b> this page stores settings in your browser. nothing leaves it. clearing site data removes them.</div>
+      <div class="ik-magenta-console-settings-blocks__notice"><b>LEGAL, SORT OF</b> the Drowsy Lantern, its ferry, its lamps and all its tiny fog are made up. any resemblance to a real night boat is the fog's fault.</div>
+    </section>
+
+    <section class="ik-magenta-console-settings-blocks__data" aria-labelledby="ik-mcsb-data">
+      <h2 id="ik-mcsb-data">[ save data ]</h2>
+      <div class="ik-magenta-console-settings-blocks__buttons">
+        <button type="button" data-ik-export>export</button>
+        <button type="button" data-ik-import>import</button>
+        <button type="button" data-ik-select>select all</button>
+        <button type="button" data-ik-delete>delete saved</button>
+      </div>
+      <label class="ik-magenta-console-settings-blocks__label" for="ik-mcsb-string">save string</label>
+      <textarea id="ik-mcsb-string" rows="2" data-ik-string spellcheck="false" placeholder="press export, or paste a string here and press import"></textarea>
+      <label class="ik-magenta-console-settings-blocks__label" for="ik-mcsb-urls">mod list (one address per line)</label>
+      <textarea id="ik-mcsb-urls" rows="2" data-ik-urls spellcheck="false" placeholder="lamp-pack.example/mod-1&#10;fog-pack.example/mod-2"></textarea>
+      <div class="ik-magenta-console-settings-blocks__buttons"><button type="button" data-ik-save>save</button><span data-ik-msg role="status"></span></div>
+    </section>
+
+    <footer class="ik-magenta-console-settings-blocks__footer">
+      <svg class="ik-magenta-console-settings-blocks__button88" viewBox="0 0 88 31" width="88" height="31" role="img" aria-label="88 by 31 banner: lantern club">
+        <rect width="88" height="31" class="b-bg"/><rect x="1.5" y="1.5" width="85" height="28" class="b-line"/>
+        <path d="M14 8h10l2 4-2 10H14l-2-10z" class="b-lamp"/><text x="32" y="14">LANTERN</text><text x="32" y="24">club 4ever</text>
+      </svg>
+      <p>drowsy lantern console v0.3 &middot; <a href="#">back to the ferry</a></p>
+    </footer>
+  </div>
+</div>
+<!-- ik:end -->
+</main>
+<script src="script.js"></script>
+</body>
+</html>

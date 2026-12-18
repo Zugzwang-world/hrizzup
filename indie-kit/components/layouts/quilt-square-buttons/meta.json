@@ -1,0 +1,28 @@
+{
+  "id": "layouts/quilt-square-buttons",
+  "name": "Quilt of square buttons",
+  "category": "layouts",
+  "pattern": "index-card-grid",
+  "summary": "A home page laid out as a five-by-three quilt of fifteen square patchwork buttons, one per seasonal subpage, with season filters.",
+  "tags": ["quilt", "index", "grid", "buttons", "seasonal", "subpages", "patchwork"],
+  "aesthetics": ["handmade", "cottagecore", "stationery"],
+  "provenance": "observed",
+  "sources": [
+    { "site": "artwork.neocities.org", "url": "https://artwork.neocities.org/", "note": "The index is a block of fifteen square, quilt-like picture buttons that lead to seasonal or themed subpages." }
+  ],
+  "tokens": {
+    "--ik-cloth": "quilt backing and page colour",
+    "--ik-thread": "sashing between patches",
+    "--ik-ink": "text colour",
+    "--ik-border": "quilt border colour",
+    "--ik-patch-size": "side of one patch",
+    "--ik-gap": "sashing width",
+    "--ik-heading-font": "heading font",
+    "--ik-body-font": "body font"
+  },
+  "slots": ["title and subtitle", "patch names, season tags and links", "patch backgrounds"],
+  "js": true,
+  "motion": "css",
+  "a11y": "Patches are real links in a list, filters are toggle buttons, the status line is a live region; hover tilt is removed under reduced motion and focus gets a visible ring.",
+  "seen_on": []
+}

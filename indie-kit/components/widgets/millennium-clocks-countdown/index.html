@@ -1,0 +1,61 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Millennium clocks and countdown - indie-kit</title>
+<link rel="stylesheet" href="style.css">
+</head>
+<body class="ik-demo">
+<main class="ik-demo__stage">
+<!-- ik:start -->
+<section class="ik-millennium-clocks-countdown" data-ik-target="" data-ik-target-label="the new year" aria-label="Clocks and countdowns">
+  <header class="ik-millennium-clocks-countdown__bar">
+    <span class="ik-millennium-clocks-countdown__bar-title">TIME CENTER v2.0</span>
+    <span class="ik-millennium-clocks-countdown__bar-dots" aria-hidden="true"><i></i><i></i><i></i></span>
+  </header>
+  <div class="ik-millennium-clocks-countdown__body">
+    <div class="ik-millennium-clocks-countdown__clocks">
+      <figure class="ik-millennium-clocks-countdown__clock" data-ik-zone="local">
+        <svg viewBox="0 0 100 100" role="img" aria-label="Analogue clock, your local time">
+          <circle cx="50" cy="50" r="47" class="ik-millennium-clocks-countdown__face"/>
+          <g class="ik-millennium-clocks-countdown__ticks"></g>
+          <line class="ik-millennium-clocks-countdown__hand ik-millennium-clocks-countdown__hand--h" x1="50" y1="54" x2="50" y2="28"/>
+          <line class="ik-millennium-clocks-countdown__hand ik-millennium-clocks-countdown__hand--m" x1="50" y1="56" x2="50" y2="15"/>
+          <line class="ik-millennium-clocks-countdown__hand ik-millennium-clocks-countdown__hand--s" x1="50" y1="60" x2="50" y2="10"/>
+          <circle cx="50" cy="50" r="3.2" class="ik-millennium-clocks-countdown__pin"/>
+        </svg>
+        <figcaption>Your time<br><b class="ik-millennium-clocks-countdown__digits">--:--:--</b></figcaption>
+      </figure>
+      <figure class="ik-millennium-clocks-countdown__clock" data-ik-zone="utc">
+        <svg viewBox="0 0 100 100" role="img" aria-label="Analogue clock, universal time">
+          <circle cx="50" cy="50" r="47" class="ik-millennium-clocks-countdown__face"/>
+          <g class="ik-millennium-clocks-countdown__ticks"></g>
+          <line class="ik-millennium-clocks-countdown__hand ik-millennium-clocks-countdown__hand--h" x1="50" y1="54" x2="50" y2="28"/>
+          <line class="ik-millennium-clocks-countdown__hand ik-millennium-clocks-countdown__hand--m" x1="50" y1="56" x2="50" y2="15"/>
+          <line class="ik-millennium-clocks-countdown__hand ik-millennium-clocks-countdown__hand--s" x1="50" y1="60" x2="50" y2="10"/>
+          <circle cx="50" cy="50" r="3.2" class="ik-millennium-clocks-countdown__pin"/>
+        </svg>
+        <figcaption>World time (UTC)<br><b class="ik-millennium-clocks-countdown__digits">--:--:--</b></figcaption>
+      </figure>
+    </div>
+    <div class="ik-millennium-clocks-countdown__panel">
+      <div class="ik-millennium-clocks-countdown__block">
+        <h2>Countdown to <span class="ik-millennium-clocks-countdown__target-name">the new year</span></h2>
+        <p class="ik-millennium-clocks-countdown__big" data-ik-out="countdown">-- days -- hrs -- min -- sec</p>
+      </div>
+      <div class="ik-millennium-clocks-countdown__block">
+        <h2>Time left today</h2>
+        <p class="ik-millennium-clocks-countdown__big" data-ik-out="today">--:--:--</p>
+        <div class="ik-millennium-clocks-countdown__meter" role="img" aria-label="Share of today already gone"><span class="ik-millennium-clocks-countdown__meter-fill"></span></div>
+        <p class="ik-millennium-clocks-countdown__small" data-ik-out="gone">0% of today is gone</p>
+      </div>
+      <p class="ik-millennium-clocks-countdown__small">Best viewed at 800x600 in a browser that remembers what year it is.</p>
+    </div>
+  </div>
+</section>
+<!-- ik:end -->
+</main>
+<script src="script.js"></script>
+</body>
+</html>

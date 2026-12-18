@@ -34,6 +34,6 @@ Clicking a frame clones its picture into the print area and shows its caption. A
 Frames are buttons; the selected one has `aria-current`. Each picture carries a text description and the caption is announced politely. Strip scrolls by keyboard and pointer.
 
 ## Remix ideas
-- A Polaroid-border lightbox with handwriting captions on the white strip.
+- A Snapshot-border lightbox with handwriting captions on the white strip.
 - A cinema reel with warm tungsten glow and a flickering projector beam.
 - A medical X-ray light box with blue-white back-lighting and clip labels.

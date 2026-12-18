@@ -1,0 +1,27 @@
+{
+  "id": "templates/cute-left-menu-microblog-home",
+  "name": "Cute left menu and microblog home",
+  "category": "templates",
+  "pattern": "home-page-template",
+  "summary": "A cheerful pastel music-and-games homepage: left menu with a train counter, update banner, microblog with moods, stats block, click-the-square game and link-back code.",
+  "tags": ["microblog", "left menu", "status", "stats", "games", "counter", "cute"],
+  "aesthetics": ["kawaii", "y2k", "handmade"],
+  "provenance": "observed",
+  "sources": [{"site": "lydels.neocities.org", "url": "https://lydels.neocities.org", "note": "Borrows the single column with a left-side menu and stacked blocks: a counter, an update banner, a dated microblog with a mood line per entry, a currently-playing stats block, a clickable grid of squares and a link-back box."}],
+  "tokens": {
+    "--ik-bg": "page colour",
+    "--ik-surface": "block colour",
+    "--ik-text": "text",
+    "--ik-accent": "pink headings and highlights",
+    "--ik-mint": "hover and square colour",
+    "--ik-lilac": "menu and tag background",
+    "--ik-border": "outlines and shadows",
+    "--ik-font-head": "heading font",
+    "--ik-font-body": "body font"
+  },
+  "slots": ["left menu", "visitor counter", "update banner", "greeting", "microblog entries with status", "stats block", "square grid game", "link-back code", "footer"],
+  "js": true,
+  "motion": "css",
+  "a11y": "Menu marks the current page; each grid square is a button whose label says what it hides once opened, with a status line announcing progress; the copy button and shuffle are real buttons; the train bob stops under reduced motion.",
+  "seen_on": []
+}

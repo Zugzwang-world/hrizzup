@@ -1,0 +1,29 @@
+{
+  "id": "toys/noodle-bowl-verb-adventure",
+  "name": "Noodle bowl verb adventure",
+  "category": "toys",
+  "pattern": "text-adventure",
+  "summary": "A one-bowl second-person text adventure where the verbs inside the sentences are the links, with three endings.",
+  "tags": ["text adventure", "interactive fiction", "story", "game", "second person", "choices"],
+  "aesthetics": ["handmade", "stationery", "cottagecore"],
+  "provenance": "observed",
+  "sources": [
+    { "site": "eggramen.neocities.org", "url": "https://eggramen.neocities.org/", "note": "A second-person narrative there says what is in front of you and offers verb links like Inspect and Go home." }
+  ],
+  "tokens": {
+    "--ik-wood": "counter plank colour",
+    "--ik-wood-light": "plank line colour",
+    "--ik-paper": "story page colour",
+    "--ik-ink": "text colour",
+    "--ik-verb": "verb link colour",
+    "--ik-verb-hover": "verb hover highlight",
+    "--ik-sign": "shop sign colour",
+    "--ik-glow": "lantern and highlight colour",
+    "--ik-font": "story font",
+    "--ik-display": "sign and button font"
+  },
+  "slots": ["sign title", "room texts in ROOMS (script.js)", "inventory line"],
+  "js": true,
+  "motion": "css",
+  "a11y": "Verbs are real buttons inside the prose, the story is a polite live region, focus moves to the new choices, and steam and lantern motion stop under reduced motion."
+}

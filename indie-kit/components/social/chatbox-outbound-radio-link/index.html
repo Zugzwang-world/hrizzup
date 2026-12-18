@@ -1,0 +1,36 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Chatbox radio link - indie-kit</title>
+<link rel="stylesheet" href="style.css">
+</head>
+<body class="ik-demo">
+<main class="ik-demo__stage">
+<!-- ik:start -->
+<section class="ik-chatbox-outbound-radio-link" aria-labelledby="ik-radio-title">
+  <header class="ik-chatbox-outbound-radio-link__top">
+    <h2 class="ik-chatbox-outbound-radio-link__title" id="ik-radio-title">CHATBOX RADIO</h2>
+    <span class="ik-chatbox-outbound-radio-link__led" aria-hidden="true"></span>
+    <button type="button" class="ik-chatbox-outbound-radio-link__sound" aria-pressed="false">sound: off</button>
+  </header>
+  <div class="ik-chatbox-outbound-radio-link__panel">
+    <div class="ik-chatbox-outbound-radio-link__display" aria-live="polite">
+      <span class="ik-chatbox-outbound-radio-link__chan">CH 07</span>
+      <span class="ik-chatbox-outbound-radio-link__who">3 on air</span>
+    </div>
+    <div class="ik-chatbox-outbound-radio-link__meter" aria-hidden="true"><i class="ik-chatbox-outbound-radio-link__needle"></i></div>
+    <div class="ik-chatbox-outbound-radio-link__controls">
+      <button type="button" class="ik-chatbox-outbound-radio-link__knob" aria-label="Change channel, now 7"><span></span></button>
+      <button type="button" class="ik-chatbox-outbound-radio-link__ptt">hold to ping</button>
+    </div>
+  </div>
+  <p class="ik-chatbox-outbound-radio-link__line">The chatbox itself lives on another site, so I don't embed it. <a class="ik-chatbox-outbound-radio-link__link" href="#">Tune in to the chatbox &#8599;</a></p>
+  <p class="ik-chatbox-outbound-radio-link__fine">opens in a new window. be nice on the air.</p>
+</section>
+<!-- ik:end -->
+</main>
+<script src="script.js"></script>
+</body>
+</html>

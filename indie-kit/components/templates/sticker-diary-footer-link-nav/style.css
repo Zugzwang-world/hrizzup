@@ -1,0 +1,153 @@
+.ik-demo { margin: 0; }
+.ik-demo__stage {
+  min-height: 100vh;
+  box-sizing: border-box;
+  background-color: #efe9ff;
+  background-image:
+    linear-gradient(#d9d0f5 1px, transparent 1px),
+    linear-gradient(90deg, #d9d0f5 1px, transparent 1px);
+  background-size: 24px 24px;
+}
+
+.ik-sticker-diary-footer-link-nav {
+  --ik-page: #fffdf8;
+  --ik-surface: #ffffff;
+  --ik-text: #3d3158;
+  --ik-accent: #f7a8c8;
+  --ik-accent-2: #b9a6f0;
+  --ik-highlight: #ffe28a;
+  --ik-link: #6a3fb0;
+  --ik-border: #5a4a78;
+  --ik-heading-font: "Comic Sans MS", "Comic Neue", "Chalkboard SE", cursive;
+  --ik-font: "Trebuchet MS", Tahoma, sans-serif;
+  --ik-wiggle: 0.5s;
+  font-family: var(--ik-font);
+  color: var(--ik-text);
+  background: var(--ik-page);
+  max-width: 720px;
+  margin: 0 auto;
+  padding: 14px 18px 20px;
+  box-sizing: border-box;
+  border-inline: 3px solid var(--ik-border);
+  min-height: 100vh;
+  line-height: 1.55;
+}
+.ik-sticker-diary-footer-link-nav *, .ik-sticker-diary-footer-link-nav *::before, .ik-sticker-diary-footer-link-nav *::after { box-sizing: border-box; }
+.ik-sticker-diary-footer-link-nav a { color: var(--ik-link); }
+.ik-sticker-diary-footer-link-nav a:focus-visible,
+.ik-sticker-diary-footer-link-nav button:focus-visible { outline: 3px solid var(--ik-link); outline-offset: 3px; }
+
+/* header cluster */
+.ik-sticker-diary-footer-link-nav__header {
+  position: relative; text-align: center; min-height: 190px; padding-top: 14px;
+  display: grid; grid-template-columns: 1fr auto 1fr; align-items: center; gap: 6px 8px;
+}
+.ik-sticker-diary-footer-link-nav__butterfly { width: clamp(56px, 16vw, 96px); justify-self: end; animation: ik-sticker-diary-footer-link-nav-flutter 3s ease-in-out infinite; transform-origin: 50% 80%; }
+.ik-sticker-diary-footer-link-nav__flower { width: clamp(46px, 13vw, 80px); justify-self: start; transform-origin: 50% 100%; animation: ik-sticker-diary-footer-link-nav-sway 4s ease-in-out infinite; }
+.ik-sticker-diary-footer-link-nav__title {
+  margin: 0; font: 700 clamp(30px, 9vw, 56px)/1.1 var(--ik-heading-font); color: var(--ik-link);
+  text-shadow: 3px 3px 0 var(--ik-accent);
+}
+.ik-sticker-diary-footer-link-nav__title i { display: inline-block; font-style: normal; animation: ik-sticker-diary-footer-link-nav-hop 2.4s ease-in-out infinite; }
+.ik-sticker-diary-footer-link-nav__title i:nth-child(2) { animation-delay: 0.1s; }
+.ik-sticker-diary-footer-link-nav__title i:nth-child(3) { animation-delay: 0.2s; }
+.ik-sticker-diary-footer-link-nav__title i:nth-child(4) { animation-delay: 0.3s; }
+.ik-sticker-diary-footer-link-nav__title i:nth-child(6) { animation-delay: 0.5s; }
+.ik-sticker-diary-footer-link-nav__title i:nth-child(7) { animation-delay: 0.6s; }
+.ik-sticker-diary-footer-link-nav__title i:nth-child(8) { animation-delay: 0.7s; }
+.ik-sticker-diary-footer-link-nav__title i:nth-child(9) { animation-delay: 0.8s; }
+.ik-sticker-diary-footer-link-nav__title i:nth-child(10) { animation-delay: 0.9s; }
+.ik-sticker-diary-footer-link-nav__tagline { grid-column: 1 / -1; margin: 0; font-size: 15px; }
+.ik-sticker-diary-footer-link-nav__star { position: absolute; color: var(--ik-accent-2); font-size: 26px; animation: ik-sticker-diary-footer-link-nav-twinkle 3.2s ease-in-out infinite; }
+.ik-sticker-diary-footer-link-nav__star--a { left: 6%; top: 8px; }
+.ik-sticker-diary-footer-link-nav__star--b { right: 8%; top: 4px; color: #e0a800; animation-delay: 0.8s; }
+.ik-sticker-diary-footer-link-nav__star--c { left: 44%; top: -2px; font-size: 16px; color: var(--ik-accent); animation-delay: 1.6s; }
+
+/* framed headings */
+.ik-sticker-diary-footer-link-nav__frame {
+  display: table; margin: 18px auto 12px; padding: 4px 22px;
+  font: 700 22px var(--ik-heading-font); color: var(--ik-text);
+  background: var(--ik-highlight); border: 3px solid var(--ik-border); border-radius: 99px;
+  box-shadow: 4px 4px 0 var(--ik-accent-2);
+}
+.ik-sticker-diary-footer-link-nav__frame span { color: var(--ik-link); }
+
+/* thoughts */
+.ik-sticker-diary-footer-link-nav__entry {
+  background: var(--ik-surface); border: 2px dashed var(--ik-border); padding: 4px 18px 8px; position: relative;
+}
+.ik-sticker-diary-footer-link-nav__entry::before {
+  content: ""; position: absolute; top: -12px; left: 50%; width: 90px; height: 22px; margin-left: -45px; transform: rotate(-2deg);
+  background: repeating-linear-gradient(135deg, #f7a8c8cc 0 8px, #ffffffcc 8px 16px);
+}
+.ik-sticker-diary-footer-link-nav__entry h3 { margin: 14px 0 6px; font: 700 18px var(--ik-heading-font); }
+.ik-sticker-diary-footer-link-nav__entry p { margin: 8px 0; }
+.ik-sticker-diary-footer-link-nav__sig { text-align: right; font-family: var(--ik-heading-font); }
+.ik-sticker-diary-footer-link-nav__stickers { list-style: none; display: flex; gap: 14px; justify-content: center; flex-wrap: wrap; margin: 14px 0 0; padding: 0; }
+.ik-sticker-diary-footer-link-nav__stickers button { width: 66px; height: 66px; padding: 2px; background: none; border: 0; cursor: pointer; filter: drop-shadow(2px 3px 0 rgba(90, 74, 120, 0.35)); }
+.ik-sticker-diary-footer-link-nav__stickers li:nth-child(odd) button { transform: rotate(-6deg); }
+.ik-sticker-diary-footer-link-nav__stickers li:nth-child(even) button { transform: rotate(5deg); }
+.ik-sticker-diary-footer-link-nav__stickers button svg { width: 100%; height: 100%; display: block; }
+.ik-sticker-diary-footer-link-nav__stickers button.is-wiggling { animation: ik-sticker-diary-footer-link-nav-wiggle var(--ik-wiggle) ease-in-out; }
+
+/* pet */
+.ik-sticker-diary-footer-link-nav__pet { margin: 20px 0 0; }
+.ik-sticker-diary-footer-link-nav__pet-banner {
+  display: flex; align-items: center; gap: 12px; padding: 6px 14px; text-decoration: none; color: var(--ik-text);
+  background: #ffe9d2; border: 3px solid var(--ik-border); border-radius: 12px; box-shadow: 4px 4px 0 var(--ik-accent);
+}
+.ik-sticker-diary-footer-link-nav__pet-banner svg { width: 54px; flex: none; }
+.ik-sticker-diary-footer-link-nav__pet-banner.is-munching svg { animation: ik-sticker-diary-footer-link-nav-wiggle 0.5s ease-in-out; }
+.ik-sticker-diary-footer-link-nav__pet-banner:hover { background: #ffdcbb; }
+
+/* updates */
+.ik-sticker-diary-footer-link-nav__updates-body { display: grid; grid-template-columns: minmax(130px, 200px) 1fr; gap: 16px; align-items: start; }
+.ik-sticker-diary-footer-link-nav__illustration { width: 100%; height: auto; transform: rotate(-3deg); filter: drop-shadow(3px 3px 0 rgba(90, 74, 120, 0.3)); }
+.ik-sticker-diary-footer-link-nav__log { list-style: none; margin: 0; padding: 0; display: grid; gap: 8px; font-size: 15px; }
+.ik-sticker-diary-footer-link-nav__log li { padding-left: 18px; position: relative; }
+.ik-sticker-diary-footer-link-nav__log li::before { content: "\2726"; position: absolute; left: 0; color: var(--ik-link); }
+.ik-sticker-diary-footer-link-nav__log time { font-weight: 700; background: var(--ik-highlight); padding: 0 5px; border-radius: 4px; }
+
+/* media log */
+.ik-sticker-diary-footer-link-nav__filters { display: flex; gap: 8px; justify-content: center; flex-wrap: wrap; margin-bottom: 10px; }
+.ik-sticker-diary-footer-link-nav__filters button {
+  padding: 3px 14px; font: 700 14px var(--ik-font); color: var(--ik-text); cursor: pointer;
+  background: var(--ik-surface); border: 2px solid var(--ik-border); border-radius: 99px;
+}
+.ik-sticker-diary-footer-link-nav__filters button[aria-pressed="true"] { background: var(--ik-accent-2); box-shadow: 2px 2px 0 var(--ik-border); }
+.ik-sticker-diary-footer-link-nav__medialog { overflow-x: auto; }
+.ik-sticker-diary-footer-link-nav__medialog table { width: 100%; border-collapse: collapse; font-size: 14px; background: var(--ik-surface); }
+.ik-sticker-diary-footer-link-nav__medialog caption { font-style: italic; padding-bottom: 4px; }
+.ik-sticker-diary-footer-link-nav__medialog th, .ik-sticker-diary-footer-link-nav__medialog td { padding: 5px 8px; text-align: left; border: 2px solid var(--ik-border); }
+.ik-sticker-diary-footer-link-nav__medialog thead th { background: var(--ik-accent); }
+.ik-sticker-diary-footer-link-nav__medialog tbody th { font-weight: 700; }
+.ik-sticker-diary-footer-link-nav__medialog tr[hidden] { display: none; }
+
+/* footer links */
+.ik-sticker-diary-footer-link-nav__footer { margin-top: 24px; padding-top: 12px; border-top: 3px dotted var(--ik-border); text-align: center; font-size: 14px; }
+.ik-sticker-diary-footer-link-nav__footer ul { list-style: none; margin: 0 0 8px; padding: 0; display: flex; flex-wrap: wrap; justify-content: center; gap: 4px 0; }
+.ik-sticker-diary-footer-link-nav__footer li + li::before { content: "\00b7"; margin: 0 9px; color: var(--ik-border); }
+.ik-sticker-diary-footer-link-nav__footer a[aria-current] { font-weight: 700; color: var(--ik-text); text-decoration: underline wavy var(--ik-accent); }
+.ik-sticker-diary-footer-link-nav__footer p { margin: 4px 0; }
+
+@keyframes ik-sticker-diary-footer-link-nav-flutter { 0%, 100% { transform: rotate(-6deg) translateY(0); } 50% { transform: rotate(6deg) translateY(-8px); } }
+@keyframes ik-sticker-diary-footer-link-nav-sway { 0%, 100% { transform: rotate(-4deg); } 50% { transform: rotate(4deg); } }
+@keyframes ik-sticker-diary-footer-link-nav-hop { 0%, 60%, 100% { transform: translateY(0); } 30% { transform: translateY(-7px); } }
+@keyframes ik-sticker-diary-footer-link-nav-twinkle { 0%, 100% { opacity: 1; transform: scale(1); } 50% { opacity: 0.5; transform: scale(0.8) rotate(20deg); } }
+@keyframes ik-sticker-diary-footer-link-nav-wiggle { 0%, 100% { rotate: 0deg; } 20% { rotate: -14deg; } 50% { rotate: 12deg; } 80% { rotate: -6deg; } }
+
+@media (max-width: 520px) {
+  .ik-sticker-diary-footer-link-nav { padding: 10px 10px 16px; }
+  .ik-sticker-diary-footer-link-nav__updates-body { grid-template-columns: 1fr; }
+  .ik-sticker-diary-footer-link-nav__illustration { max-width: 220px; margin: 0 auto; }
+  .ik-sticker-diary-footer-link-nav__header { grid-template-columns: 1fr; justify-items: center; }
+  .ik-sticker-diary-footer-link-nav__butterfly, .ik-sticker-diary-footer-link-nav__flower { justify-self: center; }
+}
+@media (prefers-reduced-motion: reduce) {
+  .ik-sticker-diary-footer-link-nav__butterfly,
+  .ik-sticker-diary-footer-link-nav__flower,
+  .ik-sticker-diary-footer-link-nav__title i,
+  .ik-sticker-diary-footer-link-nav__star,
+  .ik-sticker-diary-footer-link-nav__stickers button.is-wiggling,
+  .ik-sticker-diary-footer-link-nav__pet-banner.is-munching svg { animation: none; }
+}

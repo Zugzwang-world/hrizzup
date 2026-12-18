@@ -173,8 +173,10 @@
   --ik-b1: #ffc2dd;
   --ik-b2: #ff8fbf;
   position: relative;
-  display: grid;
-  place-items: center;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  white-space: nowrap;
   width: 150px;
   height: 20px;
   overflow: hidden;

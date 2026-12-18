@@ -2,7 +2,7 @@
   'use strict';
   const KEY = 'ik:planner-weekly';
 
-  document.querySelectorAll('.ik-planner-weekly').forEach((root) => {
+  document.querySelectorAll('.ik-planner-weekly').forEach((root, inst) => {
     const days = [...root.querySelectorAll('.ik-planner-weekly__day')];
     const count = root.querySelector('.ik-planner-weekly__count');
     const form = root.querySelector('.ik-planner-weekly__add');
@@ -42,7 +42,7 @@
           li.className = 'ik-planner-weekly__item';
           const box = document.createElement('input');
           box.type = 'checkbox';
-          box.id = `ik-pw-task-${uid}`;
+          box.id = `ik-pw-task-${inst}-${uid}`;
           box.checked = !!task.d;
           const label = document.createElement('label');
           label.htmlFor = box.id;

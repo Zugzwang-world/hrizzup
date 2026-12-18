@@ -1,0 +1,27 @@
+{
+  "id": "content/four-pillars-star-cards",
+  "name": "Four pillars star cards",
+  "category": "content",
+  "pattern": "review-card-stars",
+  "summary": "Four glossy feature cards with icons, short pitches and clickable five-star ratings.",
+  "tags": ["features", "reviews", "stars", "cards", "rating", "selling points"],
+  "aesthetics": ["glossy", "2000s", "minimal"],
+  "provenance": "observed",
+  "sources": [
+    { "site": "tatsumoto.neocities.org", "url": "https://tatsumoto.neocities.org/", "note": "The page there is organised into short feature sections such as free forever, mass immersion, Anki decks and community." }
+  ],
+  "tokens": {
+    "--ik-bg": "panel background",
+    "--ik-ink": "text colour",
+    "--ik-accent": "icon bubble colour",
+    "--ik-accent-deep": "headings and bubble shadow",
+    "--ik-star": "lit star colour",
+    "--ik-star-off": "unlit star colour",
+    "--ik-card-tint": "card gradient end",
+    "--ik-font": "font"
+  },
+  "slots": ["headline", "subline", "cards (icon, name, text, base rating)"],
+  "js": true,
+  "motion": "css",
+  "a11y": "Ratings are radio groups with labelled stars, arrow-key support and a polite verdict line; hover growth is removed under reduced motion."
+}

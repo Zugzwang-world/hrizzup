@@ -5,11 +5,7 @@ A brass-rimmed kitchen wall clock in inline SVG with hour, minute and ticking se
 A round clock drawn entirely in SVG, driven by the visitor's own clock. The caption below translates the hour into a gentle joke ("cat dinner time").
 
 ## Seen on
-Common indie-web pattern.
-
-Our survey of popular Neocities sites saw versions of it on:
-
-- [displayman.neocities.org](https://displayman.neocities.org/) - Live clocks, countdown to the year 2000 and time-left-today widgets.
+Common indie-web pattern; no single source.
 
 ## Anatomy
 - `.ik-clock-analog` - root figure, holds tokens

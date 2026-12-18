@@ -35,5 +35,5 @@ Triggers are real buttons with `aria-haspopup` and a live `aria-expanded`; menus
 
 ## Remix ideas
 - Pastel pill menu for a kawaii shrine with sparkle bullets.
-- Win-style grey menu bar with underlined hotkey letters.
+- Win9x-look grey menu bar with underlined hotkey letters.
 - A vertical flyout version for a sidebar.

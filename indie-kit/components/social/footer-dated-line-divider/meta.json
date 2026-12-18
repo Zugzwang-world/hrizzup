@@ -1,0 +1,26 @@
+{
+  "id": "social/footer-dated-line-divider",
+  "name": "Footer dated line with divider",
+  "category": "social",
+  "pattern": "last-updated-stamp",
+  "summary": "A footer with a CSS vine divider that crawls, a tiny heart icon, the update date with 'N days ago', and a pause button.",
+  "tags": ["footer", "last updated", "date", "divider", "icon", "diary"],
+  "aesthetics": ["cottagecore", "handmade", "nature"],
+  "provenance": "observed",
+  "sources": [{"site": "incessantpain.neocities.org", "url": "https://incessantpain.neocities.org/", "note": "A dated footer line with a tiny icon and an animated divider image above it."}],
+  "tokens": {
+    "--ik-font": "all text",
+    "--ik-ink": "text colour",
+    "--ik-bg": "footer background",
+    "--ik-vine": "vine line colour",
+    "--ik-leaf": "leaf colour",
+    "--ik-flower": "flower colour",
+    "--ik-icon": "heart colour",
+    "--ik-scroll-time": "divider crawl time"
+  },
+  "slots": ["date text and data-ik-date", "wording", "icon"],
+  "js": true,
+  "motion": "css",
+  "a11y": "The date is a time element; decoration is aria-hidden; a pause button with aria-pressed stills the divider; reduced motion starts it paused.",
+  "seen_on": []
+}

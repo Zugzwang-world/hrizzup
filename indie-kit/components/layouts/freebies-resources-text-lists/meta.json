@@ -1,0 +1,29 @@
+{
+  "id": "layouts/freebies-resources-text-lists",
+  "name": "Freebies and resources text lists",
+  "category": "layouts",
+  "pattern": "sitemap-page",
+  "summary": "A plain-text link-hub page of four bullet lists (freebies, resources, favourites, sitemap) with a jump bar and a live find box.",
+  "tags": ["sitemap", "links", "freebies", "resources", "lists", "text", "directory"],
+  "aesthetics": ["web1", "handmade", "nature"],
+  "provenance": "observed",
+  "sources": [
+    { "site": "pixelglade.neocities.org", "url": "https://pixelglade.neocities.org/", "note": "The page is mostly plain text lists of sections such as freebies, resources, favourites and a sitemap." }
+  ],
+  "tokens": {
+    "--ik-page": "page paper",
+    "--ik-ink": "text colour",
+    "--ik-link": "link colour and heading bars",
+    "--ik-visited": "visited link colour",
+    "--ik-hover": "hover and focus colour",
+    "--ik-rule": "borders and rules",
+    "--ik-band": "header and footer band",
+    "--ik-heading-font": "heading font",
+    "--ik-body-font": "body font"
+  },
+  "slots": ["site name and tagline", "four lists with their links and notes", "footer line"],
+  "js": true,
+  "motion": "css",
+  "a11y": "Plain links and lists with underlined visited states; the find box has a label and a status count; the section flash is removed under reduced motion.",
+  "seen_on": []
+}

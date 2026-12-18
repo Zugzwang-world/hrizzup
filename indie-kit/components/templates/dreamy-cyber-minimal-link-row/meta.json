@@ -1,0 +1,33 @@
+{
+  "id": "templates/dreamy-cyber-minimal-link-row",
+  "name": "Dreamy cyber minimal link row",
+  "category": "templates",
+  "pattern": "home-page-template",
+  "summary": "A hushed, introspective zine landing page: a poetic heading, a bullet-separated link row, an ambient sound link, a mixtape with tracklist, neighbours and a closing question.",
+  "tags": ["template", "zine", "cyber", "dreamy", "mixtape", "minimal", "home-page"],
+  "aesthetics": ["cyber", "dreamcore", "minimal", "terminal"],
+  "provenance": "observed",
+  "sources": [
+    {
+      "site": "lainzine.org",
+      "url": "https://lainzine.org",
+      "note": "Borrows the structure and mood: a minimal landing page with a poetic heading, a bullet-separated link row, a bare sound link, a mixtape image beside track links, a short friends list and a closing existential line."
+    }
+  ],
+  "tokens": {
+    "--ik-bg": "page background",
+    "--ik-surface": "panel surface",
+    "--ik-ink": "text colour",
+    "--ik-accent": "link cyan",
+    "--ik-border": "panel border",
+    "--ik-glow": "lavender glow and headings",
+    "--ik-heading-font": "heading font stack",
+    "--ik-font": "body font stack",
+    "--ik-drift": "moon breathing duration"
+  },
+  "slots": ["header", "nav", "ambient sound link", "mixtape", "neighbours", "sign-off"],
+  "js": true,
+  "motion": "css",
+  "a11y": "The sound link is a role=button with aria-pressed and starts nothing until pressed; the nav marks the current page; reduced motion stops the moon, the fade and the spinning reels.",
+  "seen_on": []
+}

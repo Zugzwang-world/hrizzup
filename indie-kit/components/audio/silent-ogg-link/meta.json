@@ -1,0 +1,26 @@
+{
+  "id": "audio/silent-ogg-link",
+  "name": "Silent ogg link",
+  "category": "audio",
+  "pattern": "bare-audio-ambient-link",
+  "summary": "A single footer link that starts an ambient rain loop with no visible player at all.",
+  "tags": ["ambient", "ogg", "link", "zine", "footer", "background sound"],
+  "aesthetics": ["dreamcore", "terminal", "minimal"],
+  "provenance": "observed",
+  "sources": [
+    { "site": "lainzine.org", "url": "https://lainzine.org/", "note": "The page links directly to an ogg audio file with no player markup visible." }
+  ],
+  "tokens": {
+    "--ik-font": "page font",
+    "--ik-bg": "page background",
+    "--ik-text": "main text",
+    "--ik-dim": "quiet text",
+    "--ik-accent": "title and playing link colour",
+    "--ik-line": "borders",
+    "--ik-pulse-time": "breathing speed of the playing link"
+  },
+  "slots": ["link filename text", "page content"],
+  "js": true,
+  "motion": "css",
+  "a11y": "A real link with aria-pressed and the state in its text; sound only after a click; reduced motion stops the breathing and shortens the fade."
+}

@@ -34,5 +34,5 @@ Toggles are buttons with `aria-expanded` and `aria-controls`; the unit switch us
 
 ## Remix ideas
 - A dark-mode "fandom wiki" skin with neon-purple header bars.
-- A Pokedex-style stat card with chunky borders and type badges.
+- A field-guide creature stat card with chunky borders and type badges.
 - A parchment "field notes" box with torn edges and handwritten values.

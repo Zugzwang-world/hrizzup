@@ -17,6 +17,7 @@
       const pick = q('[data-ik-pick]');
       const skip = q('[data-ik-skip]');
       const count = q('[data-ik-count]');
+      const log = q('[data-ik-log]');
       const verb = deck.dataset.ikVerb || 'Open it';
       const excludes = [...deck.querySelectorAll('[data-ik-exclude]')];
       const pool = [...deck.querySelectorAll('[data-ik-pool] li')].map((li) => ({
@@ -49,6 +50,14 @@
         result.textContent = 'Picked: ' + item.name + '.';
         go.textContent = verb + ': ' + item.name + ' \u2192';
         go.hidden = false;
+        if (log) {
+          const empty = log.querySelector('.ik-dual-random-pickers__log-empty');
+          if (empty) empty.remove();
+          const li = document.createElement('li');
+          li.textContent = item.name;
+          log.prepend(li);
+          while (log.children.length > 3) log.lastElementChild.remove();
+        }
         deck.removeAttribute('data-ik-state');
         timer = 0;
         refresh();

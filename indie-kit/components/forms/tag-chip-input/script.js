@@ -4,7 +4,7 @@
   const SUGGESTIONS = ['night bus', 'rain', 'chips', 'mixtapes', 'window seat', 'sleepy', 'bus driver bob', 'top deck', 'neon', 'late reply', 'rainy day', 'snacks', 'sunrise'];
   const START = ['night bus', 'sleepy', 'window seat', 'top deck', 'sunrise'];
 
-  document.querySelectorAll('.ik-tag-chip-input').forEach((root) => {
+  document.querySelectorAll('.ik-tag-chip-input').forEach((root, inst) => {
     const box = root.querySelector('.ik-tag-chip-input__box');
     const chips = root.querySelector('.ik-tag-chip-input__chips');
     const field = root.querySelector('.ik-tag-chip-input__field');
@@ -12,7 +12,7 @@
     const help = root.querySelector('.ik-tag-chip-input__help');
     const max = parseInt(root.dataset.ikMax, 10) || 8;
     const HELP = help ? help.textContent : '';
-    const sid = `${field.id || 'tci'}-list`;
+    const sid = `${field.id || 'tci'}-${inst}-list`;
     suggest.id = sid;
     field.setAttribute('aria-controls', sid);
     field.setAttribute('aria-autocomplete', 'list');

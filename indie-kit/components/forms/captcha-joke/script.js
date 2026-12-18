@@ -27,7 +27,7 @@
     }
   ];
 
-  document.querySelectorAll('.ik-captcha-joke').forEach((root) => {
+  document.querySelectorAll('.ik-captcha-joke').forEach((root, inst) => {
     const box = root.querySelector('.ik-captcha-joke__box');
     const panel = root.querySelector('.ik-captcha-joke__panel');
     const prompt = root.querySelector('.ik-captcha-joke__prompt');
@@ -66,9 +66,9 @@
           l.className = 'ik-captcha-joke__choice';
           const r = document.createElement('input');
           r.type = 'radio';
-          r.name = 'cj-choice';
+          r.name = `cj-choice-${inst}`;
           r.value = val;
-          r.id = `cj-choice-${i}`;
+          r.id = `cj-choice-${inst}-${i}`;
           l.append(r, document.createTextNode(label));
           choices.appendChild(l);
         });

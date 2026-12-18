@@ -1,0 +1,33 @@
+{
+  "id": "templates/pastel-bracket-feed-record-player",
+  "name": "Pastel bracket diary feed with record player",
+  "category": "templates",
+  "pattern": "home-page-template",
+  "summary": "A soft pastel diary home: bracketed titles, a feed with cycling pixel icons, tooltip icon nav, a souvenir click widget, LED counter and a working record player.",
+  "tags": ["diary", "pastel", "update feed", "icon nav", "record player", "souvenir", "counter"],
+  "aesthetics": ["kawaii", "stationery", "handmade"],
+  "provenance": "observed",
+  "sources": [
+    {
+      "site": "cloverbell.neocities.org",
+      "url": "https://cloverbell.neocities.org",
+      "note": "Borrows the structure of a long dated update feed with cycling icons, a tooltip icon nav row, a click-for-souvenir widget, a counter and a record player at the foot."
+    }
+  ],
+  "tokens": {
+    "--ik-bg": "page background",
+    "--ik-surface": "box background",
+    "--ik-text": "body text colour",
+    "--ik-accent": "titles, dates and buttons",
+    "--ik-border": "box edge colour",
+    "--ik-mint": "hover and highlight tint",
+    "--ik-lilac": "souvenir and current-page tint",
+    "--ik-font-head": "heading font",
+    "--ik-font-body": "body font"
+  },
+  "slots": ["header", "nav", "updates", "souvenir", "decor", "counter", "player", "footer"],
+  "js": true,
+  "motion": "css",
+  "a11y": "Icon links carry aria-labels and tooltips on hover and focus; the player is two real buttons and a range; sound starts only on play; reduced motion stops the spin, bob and tooltip transitions.",
+  "seen_on": []
+}

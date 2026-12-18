@@ -3,7 +3,7 @@
   "name": "Guestbook (sticky notes)",
   "category": "social",
   "pattern": "guestbook-sticky-notes",
-  "summary": "A cork board where visitors pin tilted, coloured post-it notes that stay in their browser.",
+  "summary": "A cork board where visitors pin tilted, coloured sticky notes that stay in their browser.",
   "tags": ["guestbook", "sticky", "notes", "cork", "board", "visitors"],
   "aesthetics": ["handmade", "stationery", "zine"],
   "provenance": "common-pattern",

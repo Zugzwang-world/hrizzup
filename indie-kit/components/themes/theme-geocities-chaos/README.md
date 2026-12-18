@@ -40,6 +40,6 @@ No script. Two decorative stars spin in eight steps every 3 seconds, far under t
 Navy on cream and black on bright buttons all exceed 4.5:1. The rainbow title sits on black. Links are `href="#"` in the demo, the current page is marked with `aria-current`, and every link shows a visible focus ring.
 
 ## Remix ideas
-- Swap the tiles for a starfield GIF-style pattern and call it "space geocities".
+- Swap the tiles for a starfield GIF-style pattern and call it "space free-host".
 - Calm the palette to two colours for a "polite chaos" version.
 - Add a scrolling marquee strip in the footer with a JS-free CSS animation.

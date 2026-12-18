@@ -1,0 +1,34 @@
+{
+  "id": "windows/boot-code-loading-text",
+  "name": "Boot code loading text",
+  "category": "windows",
+  "pattern": "boot-screen-intro",
+  "summary": "A full-screen start-up sequence: a BIOS banner, a 'Starting Pebble_' heading, typed system-check lines, a block progress bar and an enter link.",
+  "tags": ["boot", "loading", "intro", "terminal", "splash", "typewriter"],
+  "aesthetics": ["terminal", "os-retro", "90s"],
+  "provenance": "observed",
+  "sources": [
+    {
+      "site": "win99.dev",
+      "url": "https://win99.dev/",
+      "note": "The page opens with a start-up message in monospaced code-style lettering, like an old computer announcing that it is starting."
+    }
+  ],
+  "tokens": {
+    "--ik-font": "monospace font",
+    "--ik-bg": "screen colour",
+    "--ik-text": "log text colour",
+    "--ik-dim": "banner and status colour",
+    "--ik-accent": "heading and cursor colour",
+    "--ik-ok": "result value colour",
+    "--ik-bar": "progress block colour",
+    "--ik-bar-bg": "progress trough colour",
+    "--ik-size": "base text size",
+    "--ik-cursor-speed": "cursor blink period"
+  },
+  "slots": ["heading", "BIOS banner", "log lines (data-ik-lines)", "typing speed (data-ik-speed)", "enter link"],
+  "js": true,
+  "motion": "js",
+  "a11y": "The log is not announced line by line; the progress bar has aria-valuenow; Skip works by button or Escape; with reduced motion the finished screen appears at once.",
+  "seen_on": []
+}

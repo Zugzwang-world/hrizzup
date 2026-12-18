@@ -78,8 +78,8 @@
 .ik-haunted-desktop-exe-home__enterbody { text-align: center; }
 .ik-haunted-desktop-exe-home__eye { position: relative; width: 120px; height: 56px; margin: 0 auto 6px; background: #e8e0cc; border: 2px solid #fff; border-radius: 50%/100%; overflow: hidden; }
 .ik-haunted-desktop-exe-home__eye i { position: absolute; left: 50%; top: 50%; width: 36px; height: 36px; margin: -18px; background: radial-gradient(circle, #000 0 8px, #b0152a 9px 100%); border-radius: 50%; }
-.ik-haunted-desktop-exe-home__eye::before, .ik-haunted-desktop-exe-home__eye::after { content: ""; position: absolute; left: -2px; right: -2px; height: 50%; background: #0a0a0a; transition: transform 0.4s; z-index: 1; }
-.ik-haunted-desktop-exe-home__eye::before { top: 0; transform-origin: top; } .ik-haunted-desktop-exe-home__eye::after { bottom: 0; transform-origin: bottom; }
+.ik-haunted-desktop-exe-home__eye::before, .ik-haunted-desktop-exe-home__eye::after { content: ""; position: absolute; left: -2px; right: -2px; height: 50%; background: #241414; transition: transform 0.4s; z-index: 1; }
+.ik-haunted-desktop-exe-home__eye::before { top: 0; transform-origin: top; } .ik-haunted-desktop-exe-home__eye::after { bottom: 0; transform-origin: bottom; border-top: 2px solid #b0152a; background-image: repeating-linear-gradient(90deg, transparent 0 9px, #b0152a 9px 11px, transparent 11px 20px); background-size: 100% 8px; background-repeat: no-repeat; }
 .ik-haunted-desktop-exe-home__eye[data-frame="1"]::before, .ik-haunted-desktop-exe-home__eye[data-frame="1"]::after { transform: scaleY(1); }
 .ik-haunted-desktop-exe-home__eye[data-frame="2"]::before, .ik-haunted-desktop-exe-home__eye[data-frame="2"]::after { transform: scaleY(0.7); }
 .ik-haunted-desktop-exe-home__eye[data-frame="3"]::before, .ik-haunted-desktop-exe-home__eye[data-frame="3"]::after { transform: scaleY(0.3); }

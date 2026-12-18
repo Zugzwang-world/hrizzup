@@ -1,0 +1,100 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Haunted house host and guestbook home - indie-kit</title>
+<link rel="stylesheet" href="style.css">
+</head>
+<body class="ik-demo">
+<main class="ik-demo__stage">
+<!-- ik:start -->
+<div class="ik-haunted-house-host-guest-home">
+  <header class="ik-haunted-house-host-guest-home__heading">
+    <svg class="ik-haunted-house-host-guest-home__house" viewBox="0 0 220 120" role="img" aria-label="A tall crooked house on a hill with three lit windows">
+      <rect width="220" height="120" fill="#241a33"/>
+      <circle cx="176" cy="26" r="14" fill="#efe6c8"/><circle cx="182" cy="22" r="12" fill="#241a33"/>
+      <path d="M0 108q40-30 90-14t130-10v36H0z" fill="#120d1b"/>
+      <path d="M66 98V52l20-22 8-14h8l4 14 22 18v50z" fill="#0b0810"/>
+      <path d="M62 54l34-30 34 30z" fill="#0b0810"/>
+      <rect x="92" y="14" width="6" height="14" fill="#0b0810"/>
+      <rect class="ik-haunted-house-host-guest-home__win" x="78" y="62" width="10" height="14" fill="#f2c14e"/>
+      <rect class="ik-haunted-house-host-guest-home__win ik-haunted-house-host-guest-home__win--b" x="104" y="62" width="10" height="14" fill="#f2c14e"/>
+      <rect class="ik-haunted-house-host-guest-home__win" x="92" y="40" width="8" height="10" fill="#f2c14e"/>
+      <rect x="95" y="82" width="12" height="16" rx="6" fill="#3a2650"/>
+      <path d="M20 100l6-26M30 100l-3-20M196 100l-5-24M204 100l4-22" stroke="#0b0810" stroke-width="3"/>
+    </svg>
+    <h1 class="ik-haunted-house-host-guest-home__title">Thornwick Lodge</h1>
+    <p class="ik-haunted-house-host-guest-home__sub">a quiet corner for lovers of old books &amp; older houses</p>
+  </header>
+
+  <section class="ik-haunted-house-host-guest-home__host" aria-labelledby="ik-hh-host">
+    <svg class="ik-haunted-house-host-guest-home__ghost" viewBox="0 0 60 70" aria-hidden="true"><path d="M8 66V28Q8 6 30 6t22 22v38l-8-8-7 8-7-8-7 8-7-8z" fill="#efe6f5"/><circle cx="22" cy="28" r="4" fill="#241a33"/><circle cx="38" cy="28" r="4" fill="#241a33"/><path d="M24 40q6 6 12 0" fill="none" stroke="#241a33" stroke-width="2.4" stroke-linecap="round"/></svg>
+    <div>
+      <h2 id="ik-hh-host">Welcome, dear guest</h2>
+      <p>Do come in and wipe your feet. I am Mrs. Ambrose Thornwick, keeper of the lodge, and I must tell you the ghosts are <em>mostly</em> friendly. The one in the pantry is shy. The one on the stairs only wants to be asked about her day.</p>
+    </div>
+  </section>
+
+  <aside class="ik-haunted-house-host-guest-home__notice" aria-labelledby="ik-hh-note">
+    <h2 id="ik-hh-note">Before you wander</h2>
+    <ul>
+      <li>This house is image-heavy; the stairs may take a moment.</li>
+      <li>The lamps need JavaScript to light themselves.</li>
+      <li>Best visited on a computer, on a rainy evening.</li>
+    </ul>
+  </aside>
+
+  <blockquote class="ik-haunted-house-host-guest-home__passage">
+    <p>"The house stood against its hills the way a stubborn aunt stands against a change of weather: not quite angry, never once moved. Every window held a small gold patience, and every patience was waiting for someone to come home."</p>
+    <footer>- from <cite>The Long Keeping of Hollowmere</cite>, chapter two</footer>
+  </blockquote>
+
+  <div class="ik-haunted-house-host-guest-home__cols">
+    <section class="ik-haunted-house-host-guest-home__guestbook" aria-labelledby="ik-hh-gb">
+      <h2 id="ik-hh-gb">The Guestbook</h2>
+      <p>Sign my guestbook, won't you? Ink is provided.</p>
+      <form class="ik-haunted-house-host-guest-home__form" data-form>
+        <label for="ik-hh-name">Your name</label>
+        <input id="ik-hh-name" type="text" maxlength="24" placeholder="A. Visitor" autocomplete="off">
+        <label for="ik-hh-msg">A few words</label>
+        <textarea id="ik-hh-msg" rows="2" maxlength="120" placeholder="Lovely cobwebs."></textarea>
+        <button type="submit">Sign the book</button>
+      </form>
+      <ul class="ik-haunted-house-host-guest-home__entries" data-entries aria-live="polite">
+        <li><b>Odalys R.</b> Came for the book quotes, stayed for the stair ghost. 10/10.</li>
+        <li><b>Bram</b> Please never tidy the library.</li>
+      </ul>
+    </section>
+
+    <div class="ik-haunted-house-host-guest-home__col">
+      <section class="ik-haunted-house-host-guest-home__currently" aria-labelledby="ik-hh-cur">
+        <h2 id="ik-hh-cur">Currently</h2>
+        <p><b>Reading:</b> a very damp novel about a lighthouse keeper's cousin<br><b>Listening:</b> rain on slate<br><b>Drinking:</b> tea, far too strong</p>
+        <h3>Last played</h3>
+        <p>The Clockwork Orchard, Crypt Gardener, Moonlit Tidy-Up, <a href="#">and more...</a></p>
+      </section>
+
+      <nav class="ik-haunted-house-host-guest-home__pages" aria-labelledby="ik-hh-pages">
+        <h2 id="ik-hh-pages">Rooms still being built</h2>
+        <ul>
+          <li>Gown &amp; gloves inspiration <small>(draughty)</small></li>
+          <li>The Pixel Club <small>(sweeping)</small></li>
+          <li>The Gallery <small>(hanging frames)</small></li>
+          <li>Mixtapes for cold rooms</li>
+          <li>Cover versions of old songs</li>
+          <li>Poems found in drawers</li>
+        </ul>
+      </nav>
+    </div>
+  </div>
+
+  <footer class="ik-haunted-house-host-guest-home__footer">
+    <p>&#10022; Thornwick Lodge keeps no cookies and one very old cat. &#10022;</p>
+  </footer>
+</div>
+<!-- ik:end -->
+</main>
+<script src="script.js"></script>
+</body>
+</html>

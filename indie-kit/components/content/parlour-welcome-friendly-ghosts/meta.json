@@ -1,0 +1,27 @@
+{
+  "id": "content/parlour-welcome-friendly-ghosts",
+  "name": "Parlour welcome (friendly ghosts)",
+  "category": "content",
+  "pattern": "haunted-host-welcome",
+  "summary": "A gilt-framed welcome from a haunted-house keeper who swears the ghosts are friendly, with room-by-room reports.",
+  "tags": ["welcome", "haunted", "ghost", "host", "intro", "spooky"],
+  "aesthetics": ["gothic", "spooky", "handmade"],
+  "provenance": "observed",
+  "sources": [
+    { "site": "hillhouse.neocities.org", "url": "https://hillhouse.neocities.org/", "note": "The house owner's welcome there reassures visitors that the resident ghosts are mostly friendly." }
+  ],
+  "tokens": {
+    "--ik-bg": "dark panel behind the card",
+    "--ik-surface": "paper of the welcome box",
+    "--ik-text": "main text colour",
+    "--ik-gold": "frame and button trim",
+    "--ik-accent": "outer frame and kicker colour",
+    "--ik-glow": "ghost glow and meter tip",
+    "--ik-font": "body font",
+    "--ik-display": "heading font"
+  },
+  "slots": ["kicker", "headline", "welcome text", "room buttons with notes and friendliness"],
+  "js": true,
+  "motion": "css",
+  "a11y": "Room buttons use aria-pressed, the report is a polite live region, the meter is decorative with its value in text, and bobbing and fill motion stop under reduced motion."
+}

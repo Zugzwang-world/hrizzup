@@ -1,0 +1,30 @@
+{
+  "id": "social/guestbook-outbound-ferry-link",
+  "name": "Guestbook ferry link",
+  "category": "social",
+  "pattern": "guestbook-classic",
+  "summary": "A guestbook that is a single text link out to a hosted service, on a harbour sign with a ferry-ticket leaving warning.",
+  "tags": ["guestbook", "link", "outbound", "hosted", "notice", "sign"],
+  "aesthetics": ["handmade", "nature", "web1"],
+  "provenance": "observed",
+  "sources": [{"site": "seafare.neocities.org", "url": "https://seafare.neocities.org/", "note": "The guestbook is offered only as a single text link out to a hosted guestbook service."}],
+  "tokens": {
+    "--ik-font": "all text",
+    "--ik-sky": "sky colour",
+    "--ik-sea": "sea colour",
+    "--ik-sea-dark": "deep water colour",
+    "--ik-wood": "sign plank colour",
+    "--ik-wood-dark": "plank gaps and border",
+    "--ik-sign-ink": "sign text",
+    "--ik-link": "link colour",
+    "--ik-ticket": "ticket paper",
+    "--ik-ticket-ink": "ticket text",
+    "--ik-stamp": "stamp colour",
+    "--ik-bob": "boat bobbing speed"
+  },
+  "slots": ["heading", "sentence and link", "visitor tally", "ticket warning text"],
+  "js": true,
+  "motion": "css",
+  "a11y": "The link has aria-expanded and aria-controls; focus moves into the ticket and back; Escape closes; reduced motion stills the boat, waves and stamp.",
+  "seen_on": []
+}

@@ -1,0 +1,28 @@
+{
+  "id": "content/site-history-footnote",
+  "name": "Site history footnote",
+  "category": "content",
+  "pattern": "site-history-footnote",
+  "summary": "A footer colophon drawn as digging layers: pick an era to read how the site went from a 1998 first page to its current layout.",
+  "tags": ["footer", "history", "colophon", "timeline", "about-site", "layers"],
+  "aesthetics": ["handmade", "stationery", "web1"],
+  "provenance": "observed",
+  "sources": [{"site": "sygnus.org", "url": "https://sygnus.org/", "note": "A footer note traces the site from a 1998 free-host page through to the layout it has had since 2004."}],
+  "tokens": {
+    "--ik-font": "label font",
+    "--ik-serif": "note font",
+    "--ik-ink": "text and outline colour",
+    "--ik-kraft": "footer paper",
+    "--ik-kraft-dark": "paper shade",
+    "--ik-layer-a": "current layout layer",
+    "--ik-layer-b": "middle layer",
+    "--ik-layer-c": "oldest layer",
+    "--ik-rock": "bedrock",
+    "--ik-flag": "selected marker and tape"
+  },
+  "slots": ["kicker line", "layer labels", "era texts (script)", "first year (data-ik-since)", "copyright line"],
+  "js": true,
+  "motion": "css",
+  "a11y": "Layers are real buttons with aria-pressed, the note is a polite live region and the fade is removed under reduced motion.",
+  "seen_on": []
+}

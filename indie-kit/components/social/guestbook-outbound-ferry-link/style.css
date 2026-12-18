@@ -1,0 +1,128 @@
+/* Demo backdrop: sandy beach. */
+.ik-demo { margin: 0; }
+.ik-demo__stage {
+  min-height: 100vh;
+  display: grid;
+  place-items: center;
+  padding: 20px;
+  box-sizing: border-box;
+  background-color: #efdca7;
+  background-image: radial-gradient(#d9c283 1px, transparent 1.5px);
+  background-size: 9px 9px;
+}
+
+.ik-guestbook-outbound-ferry-link {
+  --ik-font: Georgia, serif;
+  --ik-sky: #bfe6ef;
+  --ik-sea: #2f7ea8;
+  --ik-sea-dark: #1d5578;
+  --ik-wood: #8a5a35;
+  --ik-wood-dark: #5a3920;
+  --ik-sign-ink: #fbf0d0;
+  --ik-link: #ffe27a;
+  --ik-ticket: #fff3cf;
+  --ik-ticket-ink: #3a2412;
+  --ik-stamp: #b3261e;
+  --ik-bob: 3.2s;
+  position: relative;
+  font-family: var(--ik-font);
+  width: min(760px, 100%);
+  min-height: min(440px, 80vh);
+  box-sizing: border-box;
+  display: flex;
+  flex-direction: column;
+  justify-content: flex-end;
+  gap: 14px;
+  padding: 14px;
+  overflow: hidden;
+  background: linear-gradient(var(--ik-sky) 0 45%, var(--ik-sea) 45%);
+  border: 5px solid var(--ik-wood-dark);
+  box-shadow: 8px 8px 0 rgba(58, 36, 18, 0.4);
+}
+.ik-guestbook-outbound-ferry-link__sea { position: absolute; inset: 0; pointer-events: none; }
+.ik-guestbook-outbound-ferry-link__sun { position: absolute; right: 12%; top: 8%; width: clamp(40px, 8vw, 70px); aspect-ratio: 1; border-radius: 50%; background: #fff2a8; box-shadow: 0 0 0 8px rgba(255, 242, 168, 0.4); }
+.ik-guestbook-outbound-ferry-link__boat {
+  position: absolute;
+  left: 8%;
+  top: 28%;
+  width: clamp(80px, 16vw, 140px);
+  height: clamp(36px, 7vw, 60px);
+  background: #b3261e;
+  clip-path: polygon(0 40%, 100% 40%, 88% 100%, 12% 100%);
+  animation: ik-guestbook-outbound-ferry-link-bob var(--ik-bob) ease-in-out infinite;
+}
+.ik-guestbook-outbound-ferry-link__boat i { position: absolute; display: block; }
+.ik-guestbook-outbound-ferry-link__boat i:nth-child(1) { left: 20%; top: -30%; width: 50%; height: 30%; background: #fff; }
+.ik-guestbook-outbound-ferry-link__boat i:nth-child(2) { left: 50%; top: -75%; width: 10%; height: 45%; background: #444; }
+.ik-guestbook-outbound-ferry-link__boat i:nth-child(3) { left: 8%; top: 52%; width: 84%; height: 8%; background: #fff; }
+.ik-guestbook-outbound-ferry-link__waves {
+  position: absolute;
+  left: 0;
+  right: 0;
+  top: 45%;
+  height: 22px;
+  margin-top: -11px;
+  background: radial-gradient(circle at 50% 100%, var(--ik-sea) 8px, transparent 9px) 0 0 / 24px 22px repeat-x;
+  animation: ik-guestbook-outbound-ferry-link-drift 6s linear infinite;
+}
+.ik-guestbook-outbound-ferry-link__sign {
+  position: relative;
+  padding: 16px 20px 18px;
+  color: var(--ik-sign-ink);
+  background: repeating-linear-gradient(0deg, var(--ik-wood) 0 18px, var(--ik-wood-dark) 18px 20px);
+  border: 4px solid var(--ik-wood-dark);
+  box-shadow: inset 0 0 0 3px rgba(255, 255, 255, 0.12), 5px 5px 0 rgba(0, 0, 0, 0.3);
+}
+.ik-guestbook-outbound-ferry-link__title { margin: 0 0 6px; font: bold clamp(26px, 5.4vw, 44px) var(--ik-font); letter-spacing: 0.06em; text-transform: uppercase; text-shadow: 2px 2px 0 var(--ik-wood-dark); }
+.ik-guestbook-outbound-ferry-link__text { margin: 0; font-size: clamp(16px, 2.8vw, 22px); line-height: 1.45; }
+.ik-guestbook-outbound-ferry-link__link { color: var(--ik-link); text-decoration-thickness: 2px; text-underline-offset: 3px; font-weight: bold; }
+.ik-guestbook-outbound-ferry-link__link:hover { background: var(--ik-wood-dark); }
+.ik-guestbook-outbound-ferry-link__link:focus-visible { outline: 3px solid #fff; outline-offset: 2px; }
+.ik-guestbook-outbound-ferry-link__small { margin: 8px 0 0; font-size: 14px; font-style: italic; opacity: 0.92; }
+.ik-guestbook-outbound-ferry-link__ticket {
+  position: relative;
+  align-self: center;
+  width: min(480px, 100%);
+  box-sizing: border-box;
+  padding: 14px 18px;
+  color: var(--ik-ticket-ink);
+  background: var(--ik-ticket);
+  border: 2px dashed var(--ik-ticket-ink);
+  box-shadow: 0 0 0 4px var(--ik-ticket), 5px 5px 0 4px rgba(0, 0, 0, 0.3);
+}
+.ik-guestbook-outbound-ferry-link__ticket[hidden] { display: none; }
+.ik-guestbook-outbound-ferry-link__ticket-head { margin: 0 0 6px; font: bold 13px "Courier New", Courier, monospace; letter-spacing: 0.12em; }
+.ik-guestbook-outbound-ferry-link__ticket-body { margin: 0 0 12px; font-size: 15px; line-height: 1.4; }
+.ik-guestbook-outbound-ferry-link__ticket-actions { display: flex; flex-wrap: wrap; gap: 10px; }
+.ik-guestbook-outbound-ferry-link__ticket button {
+  font: bold 15px var(--ik-font);
+  min-height: 40px;
+  padding: 0 14px;
+  color: var(--ik-ticket-ink);
+  background: #f4d98c;
+  border: 3px solid;
+  border-color: #fff3cf var(--ik-wood-dark) var(--ik-wood-dark) #fff3cf;
+  cursor: pointer;
+}
+.ik-guestbook-outbound-ferry-link__ticket button:active { border-color: var(--ik-wood-dark) #fff3cf #fff3cf var(--ik-wood-dark); }
+.ik-guestbook-outbound-ferry-link__stamp {
+  position: absolute;
+  right: 14px;
+  bottom: 8px;
+  margin: 0;
+  font: bold 20px "Courier New", Courier, monospace;
+  color: var(--ik-stamp);
+  border: 3px solid var(--ik-stamp);
+  padding: 0 8px;
+  transform: rotate(-10deg);
+}
+.ik-guestbook-outbound-ferry-link__stamp:empty { display: none; }
+.ik-guestbook-outbound-ferry-link__stamp.is-stamped { animation: ik-guestbook-outbound-ferry-link-thump 0.3s ease-out; }
+@keyframes ik-guestbook-outbound-ferry-link-bob { 0%, 100% { transform: translateY(0) rotate(-1.5deg); } 50% { transform: translateY(6px) rotate(1.5deg); } }
+@keyframes ik-guestbook-outbound-ferry-link-drift { to { background-position: 24px 0; } }
+@keyframes ik-guestbook-outbound-ferry-link-thump { from { transform: rotate(-10deg) scale(2); opacity: 0; } to { transform: rotate(-10deg) scale(1); opacity: 1; } }
+@media (prefers-reduced-motion: reduce) {
+  .ik-guestbook-outbound-ferry-link__boat,
+  .ik-guestbook-outbound-ferry-link__waves,
+  .ik-guestbook-outbound-ferry-link__stamp.is-stamped { animation: none; }
+}

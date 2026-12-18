@@ -33,7 +33,7 @@ Slots: sitemap entries, graphic labels and counts (the wall markup), badge texts
 The cursor link switches a data-URI pencil cursor and remembers it in `localStorage` under `ik:unstyled-sitemap-stamp-archive`. Filter buttons hide groups. Clicking or pressing Enter on a picture marks it taken. Reduced motion stops the blink and the hammer.
 
 ## Accessibility
-Real links and buttons; pictures have labels and are focusable. Badge text is high contrast.
+Real links and buttons. Each picture is labelled by its words ("stamp: moon", "blinkie: snack time"); the script turns it into a focusable toggle button with `aria-pressed`, so Enter or Space takes it. Picture text carries a full black outline so it stays readable on every stripe and dot pattern. Stamps are cut with a CSS mask (perforated paper edge, glyph from `data-ik-glyph`, value from `data-ik-value`), and their focus ring is drawn inside the paper so the mask cannot hide it.
 
 ## Remix ideas
 - A paper-ledger skin with ruled lines and rubber-stamp sizes.

@@ -33,4 +33,4 @@ Chips are real buttons with `aria-pressed`; links are real anchors; thumbnails a
 ## Remix ideas
 - Trading-card stickers with holographic premium tags.
 - Dark editor look with code snippet previews.
-- A clothes-line of polaroid thumbnails pinned with clips.
+- A clothes-line of snapshot thumbnails pinned with clips.

@@ -5,15 +5,7 @@ A red seven-segment visitor counter on a steel panel that lights all segments, t
 A little electronics-panel counter. Each digit is seven SVG segments that glow red when on and sit dark when off, like a pocket calculator or a gas pump.
 
 ## Seen on
-Common indie-web pattern.
-
-Our survey of popular Neocities sites saw versions of it on:
-
-- [bmh.neocities.org](https://bmh.neocities.org/) - Digits hit counter labelled since June 2020.
-- [displayman.neocities.org](https://displayman.neocities.org/) - Flag counter and animated counter images.
-- [keysklubhouse.com](https://keysklubhouse.com/) - 'You are view #' line with a third-party counter badge.
-- [lydels.neocities.org](https://lydels.neocities.org/) - Visitor counter shown with a train emoji and a count.
-- [sakuradreams.neocities.org](https://sakuradreams.neocities.org/) - Total-visits image counter.
+Common indie-web pattern; no single source.
 
 ## Anatomy
 - `.ik-hit-counter-led` - root panel holding tokens and `data-ik-*` settings

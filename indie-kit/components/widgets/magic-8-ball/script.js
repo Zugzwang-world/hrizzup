@@ -2,20 +2,20 @@
   'use strict';
   const ANSWERS = [
     ['Yes, obviously', 'The orb nods with great confidence.'],
-    ['Signs point to yes', 'Even the candle flame agrees.'],
+    ['The stars lean yes', 'Even the candle flame agrees.'],
     ['Count on it', 'Put it in writing, in glitter pen.'],
     ['Looks good', 'The tea leaves are doing a thumbs up.'],
     ['Absolutely', 'Do not even look back.'],
     ['Probably', 'The orb has seen worse odds.'],
-    ['Ask later', 'The orb is on a snack break.'],
-    ['Hazy, try again', 'Fog inside the orb. Rude.'],
-    ['Cannot say now', 'The orb is not allowed to comment.'],
-    ['Concentrate and ask again', 'The orb likes a clearer question.'],
-    ['Better not tell you', 'Some answers wear a sad hat.'],
-    ['Do not count on it', 'The orb winces politely.'],
-    ['My reply is no', 'Firm, but fair.'],
-    ['Very doubtful', 'The orb has a feeling.'],
-    ['Outlook not so good', 'Maybe take an umbrella anyway.']
+    ['Try again after tea', 'The orb is on a snack break.'],
+    ['Foggy in here, try again', 'Fog inside the orb. Rude.'],
+    ['Not telling yet', 'The orb is not allowed to comment.'],
+    ['Ask it more nicely', 'The orb likes a clearer question.'],
+    ['Sworn to secrecy', 'Some answers wear a sad hat.'],
+    ['I would not bet the biscuits', 'The orb winces politely.'],
+    ['The orb says no', 'Firm, but fair.'],
+    ['Doubtful, frankly', 'The orb has a feeling.'],
+    ['Forecast: drizzle', 'Maybe take an umbrella anyway.']
   ];
   const reduce = window.matchMedia('(prefers-reduced-motion: reduce)');
   const DELAY = 900;

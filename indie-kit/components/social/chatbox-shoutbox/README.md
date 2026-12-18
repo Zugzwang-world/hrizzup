@@ -5,16 +5,7 @@ A green-screen chat log with a who's-here list, smiley buttons, a nickname field
 The little "leave a shout" box found in sidebars: a scrolling log of short messages, a nickname and a message field. This one looks like a late-night chat terminal: a who's-here list beside the log, a row of text-smiley buttons, and a gull-shaped bot that sometimes answers.
 
 ## Seen on
-Common indie-web pattern.
-
-Our survey of popular Neocities sites saw versions of it on:
-
-- [14-4ml.net](https://14-4ml.net/home.html) - Chatbox section with an apologetic note that it may not show in browsers with tracking disabled.
-- [avenue.neocities.org](https://avenue.neocities.org/) - Comment? section with an external chatbox.
-- [kelprot.neocities.org](https://kelprot.neocities.org/home.html) - Chatbox panel next to a visitors counter label.
-- [monsieurdoll.neocities.org](https://monsieurdoll.neocities.org/) - External chat box embedded in a chat section.
-- [nyaa.neocities.org](https://nyaa.neocities.org/) - Comment box embedded from a chatbox service at page bottom.
-- [stupied.neocities.org](https://stupied.neocities.org/) - Chatbox section.
+Common indie-web pattern; no single source.
 
 ## Anatomy
 - `.ik-chatbox-shoutbox` - root

@@ -1,0 +1,159 @@
+/* Demo backdrop: kraft paper with a cutting-mat grid. */
+.ik-demo { margin: 0; }
+.ik-demo__stage {
+  min-height: 100vh;
+  display: grid;
+  place-items: center;
+  padding: clamp(8px, 2vw, 24px);
+  box-sizing: border-box;
+  background-color: #b98f58;
+  background-image:
+    linear-gradient(rgba(60, 35, 10, 0.12) 1px, transparent 1px),
+    linear-gradient(90deg, rgba(60, 35, 10, 0.12) 1px, transparent 1px);
+  background-size: 32px 32px;
+}
+
+/* Component */
+.ik-mixtape-zine-card {
+  --ik-font: "Courier New", Courier, monospace;
+  --ik-head-font: Impact, "Arial Narrow Bold", sans-serif;
+  --ik-hand-font: "Comic Sans MS", "Chalkboard SE", cursive;
+  --ik-paper: #fbf3e0;
+  --ik-ink: #1c1712;
+  --ik-hot: #ff5a1f;
+  --ik-tape: #2b2b2e;
+  --ik-label: #f4e9b8;
+  --ik-reel: #e8e3d4;
+  font-family: var(--ik-font);
+  color: var(--ik-ink);
+  width: min(860px, 100%);
+  box-sizing: border-box;
+  padding: clamp(12px, 2.6vw, 26px);
+  background: var(--ik-paper);
+  box-shadow: 6px 7px 0 rgba(30, 15, 0, 0.45);
+  position: relative;
+}
+.ik-mixtape-zine-card::before {
+  content: "";
+  position: absolute;
+  top: -12px;
+  left: 42%;
+  width: 110px;
+  height: 26px;
+  background: rgba(255, 90, 31, 0.6);
+  transform: rotate(-3deg);
+}
+.ik-mixtape-zine-card__title { margin: 0 0 14px; font-family: var(--ik-head-font); font-size: clamp(28px, 6vw, 54px); line-height: 1; letter-spacing: 0.02em; font-weight: 400; }
+.ik-mixtape-zine-card__title span { display: block; font-family: var(--ik-font); font-size: clamp(12px, 2vw, 16px); letter-spacing: 0.06em; color: var(--ik-hot); margin-top: 4px; }
+.ik-mixtape-zine-card__row { display: grid; grid-template-columns: minmax(0, 1.25fr) minmax(0, 1fr); gap: clamp(14px, 3vw, 30px); align-items: start; }
+.ik-mixtape-zine-card__tape {
+  position: relative;
+  aspect-ratio: 1.6;
+  background: var(--ik-tape);
+  border-radius: 10px;
+  border: 3px solid #000;
+  padding: 7% 6%;
+  box-sizing: border-box;
+  transform: rotate(-2deg);
+  box-shadow: 4px 5px 0 rgba(0, 0, 0, 0.35);
+}
+.ik-mixtape-zine-card__tape::before, .ik-mixtape-zine-card__tape::after { content: ""; position: absolute; width: 3.5%; aspect-ratio: 1; background: #888; border-radius: 50%; top: 5%; }
+.ik-mixtape-zine-card__tape::before { left: 3%; }
+.ik-mixtape-zine-card__tape::after { right: 3%; }
+.ik-mixtape-zine-card__label {
+  position: relative;
+  height: 52%;
+  background: var(--ik-label);
+  border-radius: 4px;
+  padding: 3% 4%;
+  box-sizing: border-box;
+  background-image: repeating-linear-gradient(0deg, transparent 0 17px, rgba(60, 90, 160, 0.35) 17px 18px);
+  color: #1b2a5a;
+}
+.ik-mixtape-zine-card__side-mark { position: absolute; right: 4%; top: 4%; width: 1.6em; height: 1.6em; display: grid; place-items: center; background: var(--ik-hot); color: #fff; font-family: var(--ik-head-font); font-size: clamp(14px, 3vw, 22px); border-radius: 50%; }
+.ik-mixtape-zine-card__scrawl { font-family: var(--ik-hand-font); font-size: clamp(14px, 3.2vw, 26px); transform: rotate(-2deg); display: inline-block; }
+.ik-mixtape-zine-card__label i { position: absolute; left: 4%; right: 4%; bottom: 14%; height: 3px; background: var(--ik-hot); }
+.ik-mixtape-zine-card__label i + i { bottom: 26%; height: 2px; background: #1b2a5a; }
+.ik-mixtape-zine-card__window { margin: 4% 14% 0; height: 22%; background: #111; border-radius: 40px; display: flex; justify-content: space-between; align-items: center; padding: 0 6%; border: 2px solid #555; }
+.ik-mixtape-zine-card__reel {
+  width: 26px;
+  height: 26px;
+  border-radius: 50%;
+  border: 4px dotted var(--ik-reel);
+  box-sizing: border-box;
+  background: radial-gradient(circle, #111 0 30%, transparent 32%);
+}
+.ik-mixtape-zine-card.is-playing .ik-mixtape-zine-card__reel { animation: ik-mixtape-zine-card-spin 1.6s linear infinite; }
+.ik-mixtape-zine-card__foot { position: absolute; left: 22%; right: 22%; bottom: 0; height: 12%; background: #17171a; border: 2px solid #000; border-bottom: 0; clip-path: polygon(8% 0, 92% 0, 100% 100%, 0 100%); }
+.ik-mixtape-zine-card__sides { display: flex; gap: 8px; margin: 14px 0 8px; }
+.ik-mixtape-zine-card__side {
+  font: inherit;
+  font-weight: 700;
+  padding: 4px 12px;
+  color: var(--ik-ink);
+  background: var(--ik-label);
+  border: 2px solid var(--ik-ink);
+  cursor: pointer;
+}
+.ik-mixtape-zine-card__side[aria-pressed="true"] { color: #fff; background: var(--ik-ink); }
+.ik-mixtape-zine-card__tracks { margin: 0; padding: 0; list-style: none; counter-reset: ik-mzc; display: grid; gap: 2px; }
+.ik-mixtape-zine-card__tracks li { counter-increment: ik-mzc; }
+.ik-mixtape-zine-card__trk {
+  font: inherit;
+  font-size: 14px;
+  width: 100%;
+  text-align: left;
+  padding: 4px 6px;
+  color: var(--ik-ink);
+  background: transparent;
+  border: 0;
+  border-bottom: 1px dotted var(--ik-ink);
+  cursor: pointer;
+  display: flex;
+  gap: 8px;
+}
+.ik-mixtape-zine-card__trk::before { content: counter(ik-mzc) "."; flex: none; width: 1.6em; color: var(--ik-hot); font-weight: 700; }
+.ik-mixtape-zine-card__trk[aria-pressed="true"] { background: var(--ik-ink); color: var(--ik-paper); }
+.ik-mixtape-zine-card__trk[aria-pressed="true"]::after { content: "\266A"; margin-left: auto; }
+.ik-mixtape-zine-card__out { display: inline-block; margin-top: 10px; font-size: 13px; color: var(--ik-hot); font-weight: 700; }
+.ik-mixtape-zine-card__zine { margin: 0; text-align: center; transform: rotate(2deg); }
+.ik-mixtape-zine-card__thumb {
+  position: relative;
+  display: block;
+  width: min(100%, 260px);
+  aspect-ratio: 0.707;
+  margin: 0 auto;
+  padding: 0;
+  background: #fff;
+  border: 2px solid var(--ik-ink);
+  box-shadow: 5px 5px 0 var(--ik-ink);
+  cursor: pointer;
+  overflow: hidden;
+  font-family: inherit;
+}
+.ik-mixtape-zine-card__page { position: absolute; inset: 0; display: none; padding: 10%; box-sizing: border-box; color: var(--ik-ink); }
+.ik-mixtape-zine-card__page.is-on { display: block; }
+.ik-mixtape-zine-card__page--cover { background: var(--ik-hot); text-align: left; }
+.ik-mixtape-zine-card__page--cover b { display: block; font-family: var(--ik-head-font); font-weight: 400; font-size: clamp(34px, 8vw, 52px); line-height: 0.95; color: var(--ik-paper); text-shadow: 3px 3px 0 var(--ik-ink); }
+.ik-mixtape-zine-card__page--cover em { display: inline-block; margin-top: 10px; padding: 2px 6px; background: var(--ik-ink); color: var(--ik-paper); font-size: 12px; font-style: normal; }
+.ik-mixtape-zine-card__page--cover i { position: absolute; left: 14%; bottom: 10%; width: 46%; aspect-ratio: 1; background: var(--ik-label); border: 3px solid var(--ik-ink); border-radius: 50%; box-shadow: inset -10px -6px 0 rgba(0, 0, 0, 0.15); }
+.ik-mixtape-zine-card__page--text { background: #fffdf5; }
+.ik-mixtape-zine-card__page--text u { display: block; height: 4px; margin: 0 0 9px; background: var(--ik-ink); opacity: 0.8; text-decoration: none; }
+.ik-mixtape-zine-card__page--text u:nth-child(3n) { width: 70%; }
+.ik-mixtape-zine-card__page--text s { display: block; height: 60px; margin: 8px 0 12px; background: repeating-linear-gradient(45deg, var(--ik-hot) 0 6px, var(--ik-label) 6px 12px); border: 2px solid var(--ik-ink); }
+.ik-mixtape-zine-card__page--back { background: var(--ik-ink); display: none; }
+.ik-mixtape-zine-card__page--back.is-on { display: grid; place-items: center; }
+.ik-mixtape-zine-card__page--back em { font-style: normal; color: var(--ik-label); font-size: 13px; line-height: 1.5; }
+.ik-mixtape-zine-card__cap { margin-top: 14px; display: grid; gap: 3px; font-size: 13px; }
+.ik-mixtape-zine-card__cap a { color: var(--ik-hot); font-weight: 700; }
+.ik-mixtape-zine-card__size { color: #5a4d3b; }
+.ik-mixtape-zine-card__note { margin: 12px 0 0; min-height: 1.3em; font-size: 13px; font-family: var(--ik-hand-font); }
+.ik-mixtape-zine-card a:focus-visible,
+.ik-mixtape-zine-card button:focus-visible { outline: 3px solid var(--ik-hot); outline-offset: 2px; }
+@keyframes ik-mixtape-zine-card-spin { to { transform: rotate(360deg); } }
+@media (max-width: 600px) {
+  .ik-mixtape-zine-card__row { grid-template-columns: 1fr; }
+}
+@media (prefers-reduced-motion: reduce) {
+  .ik-mixtape-zine-card.is-playing .ik-mixtape-zine-card__reel { animation: none; }
+}

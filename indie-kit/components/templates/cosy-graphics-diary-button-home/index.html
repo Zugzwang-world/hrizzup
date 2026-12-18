@@ -1,0 +1,113 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Cosy graphics diary and button home - indie-kit</title>
+<link rel="stylesheet" href="style.css">
+</head>
+<body class="ik-demo">
+<main class="ik-demo__stage">
+<!-- ik:start -->
+<div class="ik-cosy-graphics-diary-button-home">
+  <header class="ik-cosy-graphics-diary-button-home__greeting">
+    <p class="ik-cosy-graphics-diary-button-home__kicker">~ a small cosy graphics &amp; diary site ~</p>
+    <h1 class="ik-cosy-graphics-diary-button-home__title">Tuppence's Teapot Attic</h1>
+    <p>hello hello, come sit! i make little pictures, collect stickers and write about my days. there is always tea. read the updates, then wander through the directories below.</p>
+    <nav class="ik-cosy-graphics-diary-button-home__directory" aria-label="Directories">
+      <a href="#">Bad Art by Year</a><a href="#">Sticker Club</a><a href="#">Monthly Feature</a><a href="#">Cool Stuff</a><a href="#">Button Shelf</a>
+    </nav>
+  </header>
+
+  <section class="ik-cosy-graphics-diary-button-home__buttons" aria-label="Button shelf">
+    <div class="ik-cosy-graphics-diary-button-home__shelfhead">
+      <h2>Button scroller</h2>
+      <button type="button" data-pause aria-pressed="false">Pause</button>
+    </div>
+    <div class="ik-cosy-graphics-diary-button-home__window">
+      <ul class="ik-cosy-graphics-diary-button-home__track" aria-hidden="true">
+        <li class="b1">tea time</li><li class="b2">cat ok</li><li class="b3">no ai art</li><li class="b4">pixel party</li><li class="b5">made by hand</li><li class="b6">stay cosy</li><li class="b7">free hugs</li><li class="b8">neocitizen</li>
+        <li class="b1">tea time</li><li class="b2">cat ok</li><li class="b3">no ai art</li><li class="b4">pixel party</li><li class="b5">made by hand</li><li class="b6">stay cosy</li><li class="b7">free hugs</li><li class="b8">neocitizen</li>
+      </ul>
+    </div>
+  </section>
+
+  <div class="ik-cosy-graphics-diary-button-home__cols">
+    <section class="ik-cosy-graphics-diary-button-home__updates" aria-labelledby="ik-cg-up">
+      <h2 id="ik-cg-up">Changelog</h2>
+      <ul>
+        <li><time>16.12.26</time> added three new stickers to the club sheet</li>
+        <li><time>09.12.26</time> fixed my "Bad Art 2019" page (it was too good)</li>
+        <li><time>28.11.26</time> the button scroller is back, now with pause</li>
+        <li><time>14.11.26</time> new diary page buttons at the bottom</li>
+        <li><time>02.11.26</time> hello november! new colours</li>
+      </ul>
+    </section>
+
+    <section class="ik-cosy-graphics-diary-button-home__ring" aria-labelledby="ik-cg-ring">
+      <h2 id="ik-cg-ring">Webring: Cosy Corners</h2>
+      <div class="ik-cosy-graphics-diary-button-home__ringbox">
+        <button type="button" data-ring="-1" aria-label="Previous site">&#9664;</button>
+        <p class="ik-cosy-graphics-diary-button-home__ringsite" data-ringsite aria-live="polite"><b>Mossy Mugs</b><br><small>site 4 of 7</small></p>
+        <button type="button" data-ring="1" aria-label="Next site">&#9654;</button>
+      </div>
+      <button type="button" class="ik-cosy-graphics-diary-button-home__random" data-ring="0">Random cosy site</button>
+    </section>
+  </div>
+
+  <section class="ik-cosy-graphics-diary-button-home__diary" aria-labelledby="ik-cg-diary">
+    <h2 id="ik-cg-diary">Diary</h2>
+    <article class="ik-cosy-graphics-diary-button-home__entry" data-entry>
+      <h3>Wednesday, 16 December</h3>
+      <p>It snowed for exactly eleven minutes and I stood at the window in my socks the whole time. Afterwards I drew the snow as a pile of tiny white buttons. Not my best art, but filed under Bad Art 2026 with pride.</p>
+    </article>
+    <article class="ik-cosy-graphics-diary-button-home__entry" data-entry hidden>
+      <h3>Sunday, 13 December</h3>
+      <p>Baked a lopsided orange loaf. Cut the first slice for the cat; the cat declined. Spent the afternoon sorting my sticker drawer by colour, then by feelings, then back to colour.</p>
+    </article>
+    <article class="ik-cosy-graphics-diary-button-home__entry" data-entry hidden>
+      <h3>Thursday, 10 December</h3>
+      <p>Joined the Cosy Corners webring! Tidied my links page so nothing is broken. Found a button I made in 2016 that says "under construction" and I could not bring myself to retire it.</p>
+    </article>
+    <nav class="ik-cosy-graphics-diary-button-home__pager" aria-label="Diary pages">
+      <button type="button" data-page="0" aria-current="page">[1]</button>
+      <button type="button" data-page="1">2</button>
+      <button type="button" data-page="2">3</button>
+      <a href="#" class="ik-cosy-graphics-diary-button-home__back">Back to Directory</a>
+    </nav>
+
+    <div class="ik-cosy-graphics-diary-button-home__comments">
+      <h3>Comments on this entry <small data-ccount>(2)</small></h3>
+      <ul data-clist aria-live="polite"></ul>
+      <form data-cform class="ik-cosy-graphics-diary-button-home__cform">
+        <label for="ik-cg-cname">Name</label><input id="ik-cg-cname" type="text" maxlength="20" autocomplete="off">
+        <label for="ik-cg-ctext">Comment</label><input id="ik-cg-ctext" type="text" maxlength="100" autocomplete="off">
+        <button type="submit">Post</button>
+      </form>
+    </div>
+  </section>
+
+  <section class="ik-cosy-graphics-diary-button-home__stickers" aria-labelledby="ik-cg-stk">
+    <h2 id="ik-cg-stk">Sticker Sheet Club</h2>
+    <p>Tap a sticker to stick it on your page. <span data-stickcount>0 of 8 collected.</span> <button type="button" data-stickreset>Peel all</button></p>
+    <ul class="ik-cosy-graphics-diary-button-home__sheet">
+      <li><button type="button" data-stk aria-pressed="false" aria-label="Teapot sticker">&#9749;</button></li>
+      <li><button type="button" data-stk aria-pressed="false" aria-label="Star sticker">&#9733;</button></li>
+      <li><button type="button" data-stk aria-pressed="false" aria-label="Heart sticker">&#10084;</button></li>
+      <li><button type="button" data-stk aria-pressed="false" aria-label="Flower sticker">&#10048;</button></li>
+      <li><button type="button" data-stk aria-pressed="false" aria-label="Moon sticker">&#9790;</button></li>
+      <li><button type="button" data-stk aria-pressed="false" aria-label="Snowflake sticker">&#10052;</button></li>
+      <li><button type="button" data-stk aria-pressed="false" aria-label="Music note sticker">&#9835;</button></li>
+      <li><button type="button" data-stk aria-pressed="false" aria-label="Sun sticker">&#9728;</button></li>
+    </ul>
+  </section>
+
+  <footer class="ik-cosy-graphics-diary-button-home__footer">
+    <p>made with love, lots of tea and a text editor &middot; <a href="#">Back to top</a></p>
+  </footer>
+</div>
+<!-- ik:end -->
+</main>
+<script src="script.js"></script>
+</body>
+</html>

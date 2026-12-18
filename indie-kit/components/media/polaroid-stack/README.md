@@ -1,4 +1,4 @@
-# Polaroid stack
+# Snapshot stack
 A pile of tilted instant photos with handwritten captions: tuck the top one to the back, or fan them all out.
 
 ## What it is

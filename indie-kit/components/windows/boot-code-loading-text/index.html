@@ -1,0 +1,41 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Boot code loading text - indie-kit</title>
+<link rel="stylesheet" href="style.css">
+</head>
+<body class="ik-demo">
+<main class="ik-demo__stage">
+<!-- ik:start -->
+<section class="ik-boot-code-loading-text" data-ik-speed="28" aria-label="Site start-up screen">
+  <header class="ik-boot-code-loading-text__bios">
+    <span>PEBBLE-BIOS v4.07</span>
+    <span>(c) 1999 Gravel &amp; Daughters</span>
+  </header>
+  <h1 class="ik-boot-code-loading-text__head">Starting Pebble_</h1>
+  <pre class="ik-boot-code-loading-text__log" aria-live="off" data-ik-lines="mount /dev/garden ........... ok
+load cursor.sys ............. ok
+tune the wobbly modem ....... 28.8k
+warm up the little fonts .... 4 of 4
+feed the guestbook .......... fed
+sweep the hit counter ....... 0000041
+dust off the under-construction sign
+unpack the pixel cats ....... 12 cats
+checking vibes .............. acceptable"></pre>
+  <div class="ik-boot-code-loading-text__meter" role="progressbar" aria-label="Start-up progress" aria-valuemin="0" aria-valuemax="100" aria-valuenow="0">
+    <span class="ik-boot-code-loading-text__fill"></span>
+  </div>
+  <p class="ik-boot-code-loading-text__foot">
+    <span class="ik-boot-code-loading-text__status">booting...</span>
+    <button class="ik-boot-code-loading-text__skip" type="button">Skip [Esc]</button>
+    <a class="ik-boot-code-loading-text__enter" href="#" hidden>Enter the site &#9656;</a>
+    <button class="ik-boot-code-loading-text__again" type="button" hidden>Reboot</button>
+  </p>
+</section>
+<!-- ik:end -->
+</main>
+<script src="script.js"></script>
+</body>
+</html>

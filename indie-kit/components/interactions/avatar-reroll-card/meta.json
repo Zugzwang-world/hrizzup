@@ -1,0 +1,27 @@
+{
+  "id": "interactions/avatar-reroll-card",
+  "name": "Avatar reroll card",
+  "category": "interactions",
+  "pattern": "refresh-avatar-button",
+  "summary": "A profile card with a Refresh avatar button that redraws a random SVG face, plus a More avatars shelf to pick from.",
+  "tags": ["avatar", "refresh", "random", "profile", "svg", "illustration"],
+  "aesthetics": ["kawaii", "handmade", "stationery"],
+  "provenance": "observed",
+  "sources": [
+    { "site": "frills.dev", "url": "https://frills.dev/", "note": "A refresh-avatar button swaps the illustration, next to a link to more avatars." }
+  ],
+  "tokens": {
+    "--ik-font": "card font",
+    "--ik-card": "card background",
+    "--ik-ink": "text and borders",
+    "--ik-accent": "refresh button and shadow",
+    "--ik-accent-text": "text on the accent",
+    "--ik-frame": "avatar ring colour",
+    "--ik-link": "link and focus colour",
+    "--ik-pop-time": "pop animation duration"
+  },
+  "slots": ["name", "bio", "avatar part lists in script.js", "shelf size (data-ik-count)"],
+  "js": true,
+  "motion": "css",
+  "a11y": "Avatar has an img role and label; refresh and shelf faces are real labelled buttons with aria-pressed; the More link uses aria-expanded; reduced motion removes the pop."
+}

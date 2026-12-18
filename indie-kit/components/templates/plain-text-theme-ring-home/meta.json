@@ -1,0 +1,34 @@
+{
+  "id": "templates/plain-text-theme-ring-home",
+  "name": "Plain text home with webring and themes",
+  "category": "templates",
+  "pattern": "home-page-template",
+  "summary": "Deliberately plain self-deprecating home: text nav, one content block, webring bar, working theme switcher, email as a picture, badges and a view-source link.",
+  "tags": ["template", "homepage", "plain", "webring", "theme-switcher", "minimal", "text"],
+  "aesthetics": ["minimal", "web1", "handmade"],
+  "provenance": "observed",
+  "sources": [
+    {
+      "site": "zumi.neocities.org",
+      "url": "https://zumi.neocities.org",
+      "note": "Borrows the single plain column: a title, a row of text links, one block of chatty text, a webring bar, a theme name that switches themes, small badges and a visible view-source link."
+    }
+  ],
+  "tokens": {
+    "--ik-bg": "page background",
+    "--ik-surface": "ring bar and hover background",
+    "--ik-text": "text colour",
+    "--ik-accent": "link colour",
+    "--ik-border": "rules and borders",
+    "--ik-muted": "dates and small print",
+    "--ik-font-head": "heading font",
+    "--ik-font-body": "body font",
+    "--ik-font-mono": "nav and labels font",
+    "--ik-width": "text column width"
+  },
+  "slots": ["header", "nav", "content", "ring", "themes", "badges", "links"],
+  "js": true,
+  "motion": "none",
+  "a11y": "Plain semantic HTML; the theme button announces the current theme in its label; the ring site name is a polite live region; the email picture has a spoken alternative; all four themes keep 4.5:1 contrast.",
+  "seen_on": []
+}

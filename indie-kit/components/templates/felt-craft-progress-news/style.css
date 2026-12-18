@@ -1,0 +1,106 @@
+/* Demo backdrop: a quilted fabric swatch in muted teal. */
+.ik-demo { margin: 0; }
+.ik-demo__stage {
+  min-height: 100vh;
+  padding: 18px 10px;
+  box-sizing: border-box;
+  background-color: #6aa3a0;
+  background-image:
+    radial-gradient(circle at 50% 50%, #ffffff30 0 2px, transparent 3px),
+    linear-gradient(45deg, #5c9490 25%, transparent 25% 75%, #5c9490 75%),
+    linear-gradient(45deg, #5c9490 25%, transparent 25% 75%, #5c9490 75%);
+  background-size: 30px 30px, 30px 30px, 30px 30px;
+  background-position: 0 0, 0 0, 15px 15px;
+}
+
+.ik-felt-craft-progress-news {
+  --ik-page: #fbf1dc;
+  --ik-surface: #fff8e8;
+  --ik-ink: #3b2f28;
+  --ik-muted: #6e5f52;
+  --ik-accent: #c8523a;
+  --ik-accent-2: #2f7f86;
+  --ik-border: #d9a65a;
+  --ik-heading-font: "Trebuchet MS", "Segoe UI", sans-serif;
+  --ik-font: Georgia, "Times New Roman", serif;
+  --ik-fill: 1.2s;
+  box-sizing: border-box;
+  width: min(100%, 620px);
+  margin: 0 auto;
+  padding: 18px 20px 22px;
+  background: var(--ik-page);
+  color: var(--ik-ink);
+  font-family: var(--ik-font);
+  font-size: 16px;
+  line-height: 1.55;
+  border-radius: 6px;
+  outline: 3px dashed var(--ik-border);
+  outline-offset: -10px;
+  box-shadow: 0 0 0 5px var(--ik-page), 0 6px 0 5px #00000033;
+}
+.ik-felt-craft-progress-news *, .ik-felt-craft-progress-news *::before, .ik-felt-craft-progress-news *::after { box-sizing: border-box; }
+.ik-felt-craft-progress-news p { margin: 0 0 0.7em; }
+.ik-felt-craft-progress-news :where(a) { color: var(--ik-accent-2); }
+.ik-felt-craft-progress-news a:focus-visible, .ik-felt-craft-progress-news button:focus-visible { outline: 3px solid var(--ik-accent); outline-offset: 2px; }
+
+.ik-felt-craft-progress-news__banner {
+  display: flex; align-items: center; gap: 14px; padding: 12px 14px; margin: 6px 4px 8px;
+  background: var(--ik-accent-2); color: #fff8e8; border-radius: 4px;
+  background-image: repeating-linear-gradient(0deg, #ffffff10 0 2px, transparent 2px 5px);
+  border: 3px dashed #fff8e8aa; outline: 3px solid var(--ik-accent-2); outline-offset: 0;
+}
+.ik-felt-craft-progress-news__mascot { width: 72px; height: 72px; flex: none; }
+.ik-felt-craft-progress-news__title { margin: 0; font: 700 clamp(1.4rem, 5.5vw, 2rem)/1.1 var(--ik-heading-font); }
+.ik-felt-craft-progress-news__subtitle { margin: 4px 0 0; font-style: italic; }
+
+.ik-felt-craft-progress-news__h { margin: 0 0 0.4em; font: 700 1.35rem var(--ik-heading-font); color: var(--ik-accent); }
+.ik-felt-craft-progress-news__welcome { padding: 4px 10px; }
+.ik-felt-craft-progress-news__links { text-align: center; font-size: 15px; }
+
+.ik-felt-craft-progress-news__divider {
+  height: 8px; margin: 14px 10px; image-rendering: pixelated;
+  background:
+    linear-gradient(90deg, var(--ik-accent) 0 8px, transparent 8px 16px, var(--ik-border) 16px 24px, transparent 24px 32px,
+      var(--ik-accent-2) 32px 40px, transparent 40px 48px) 0 0 / 48px 8px repeat-x;
+}
+.ik-felt-craft-progress-news__divider--b { background-position: 24px 0; }
+
+.ik-felt-craft-progress-news__updates, .ik-felt-craft-progress-news__progress { padding: 4px 10px; }
+.ik-felt-craft-progress-news__posts { list-style: none; margin: 0; padding: 0; }
+.ik-felt-craft-progress-news__post { margin-bottom: 16px; padding-bottom: 14px; border-bottom: 2px dotted var(--ik-border); }
+.ik-felt-craft-progress-news__post[hidden] { display: none; }
+.ik-felt-craft-progress-news__posthead { margin: 0; font: 700 1.05rem var(--ik-heading-font); }
+.ik-felt-craft-progress-news__posthead time { color: var(--ik-accent); }
+.ik-felt-craft-progress-news__postsub { margin: 0 0 8px; color: var(--ik-muted); font-style: italic; font-size: 14px; }
+.ik-felt-craft-progress-news__pic { display: block; width: 100%; max-width: 360px; height: auto; margin: 6px auto 10px; border: 4px solid #fff8e8; outline: 2px dashed var(--ik-border); }
+.ik-felt-craft-progress-news__older { text-align: right; }
+.ik-felt-craft-progress-news__older-btn, .ik-felt-craft-progress-news__replay-btn {
+  font: 700 14px var(--ik-heading-font); padding: 5px 14px; cursor: pointer; border-radius: 4px;
+  background: var(--ik-surface); color: var(--ik-accent-2); border: 2px dashed var(--ik-accent-2);
+}
+.ik-felt-craft-progress-news__older-btn:hover, .ik-felt-craft-progress-news__replay-btn:hover { background: var(--ik-accent-2); color: #fff8e8; }
+
+.ik-felt-craft-progress-news__lead { color: var(--ik-muted); }
+.ik-felt-craft-progress-news__goals { list-style: none; margin: 0; padding: 0; }
+.ik-felt-craft-progress-news__goal { margin-bottom: 12px; }
+.ik-felt-craft-progress-news__goalrow { display: flex; justify-content: space-between; font-family: var(--ik-heading-font); }
+.ik-felt-craft-progress-news__bar { height: 16px; background: var(--ik-surface); border: 2px solid var(--ik-border); border-radius: 3px; padding: 2px; }
+.ik-felt-craft-progress-news__fill {
+  display: block; height: 100%; width: 0; border-radius: 1px;
+  background: repeating-linear-gradient(90deg, var(--ik-accent) 0 8px, #e57a5a 8px 10px);
+  transition: width var(--ik-fill) cubic-bezier(0.3, 0.9, 0.4, 1);
+}
+.ik-felt-craft-progress-news__goalnote { margin: 3px 0 0; font-size: 14px; color: var(--ik-muted); }
+.ik-felt-craft-progress-news__replay { text-align: center; margin-top: 6px; }
+
+.ik-felt-craft-progress-news__footer { margin-top: 10px; text-align: center; padding-top: 10px; border-top: 2px dotted var(--ik-border); }
+.ik-felt-craft-progress-news__top { display: inline-block; padding: 4px 14px; font-family: var(--ik-heading-font); font-weight: 700; }
+.ik-felt-craft-progress-news__legal { font-size: 13px; color: var(--ik-muted); }
+
+@media (max-width: 480px) {
+  .ik-felt-craft-progress-news { padding: 14px 12px; }
+  .ik-felt-craft-progress-news__banner { flex-direction: column; text-align: center; }
+}
+@media (prefers-reduced-motion: reduce) {
+  .ik-felt-craft-progress-news__fill { transition: none; }
+}

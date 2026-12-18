@@ -5,12 +5,7 @@ A mixtape-on-notebook-paper player with a selectable track list, transport butto
 A tracklist you can click: each line is a song, the current one is highlighted in yellow marker, and prev, play and next sit underneath with a volume slider. It is drawn as a page torn from a ruled school notebook with washi tape. Songs are short original loops synthesised in the browser.
 
 ## Seen on
-Common indie-web pattern.
-
-Our survey of popular Neocities sites saw versions of it on:
-
-- [pirahxcx.neocities.org](https://pirahxcx.neocities.org/) - Several self-built players and a mini widget plus a cooking playlist.
-- [nomnomnami.com](https://nomnomnami.com/) - Soundtrack player with dated entries.
+Common indie-web pattern; no single source.
 
 ## Anatomy
 - `.ik-player-playlist` - root; `data-ik-tracks` picks tunes (0 to 7)

@@ -1,0 +1,27 @@
+{
+  "id": "audio/pulled-now-playing-widget",
+  "name": "Pulled now-playing widget",
+  "category": "audio",
+  "pattern": "player-mini-bar",
+  "summary": "A 'pulled from my music service' card with album art, a ticking timer, a refresh icon and a short synth sketch of each track.",
+  "tags": ["now-playing", "widget", "refresh", "album-art", "timer", "music"],
+  "aesthetics": ["cyber", "terminal", "minimal"],
+  "provenance": "observed",
+  "sources": [{"site": "howsoonisnow.org", "url": "https://howsoonisnow.org/", "note": "A now-playing widget pulled from a streaming service, with a refresh icon, album art and an elapsed-time counter."}],
+  "tokens": {
+    "--ik-font": "all text",
+    "--ik-bg": "card background",
+    "--ik-ink": "main text",
+    "--ik-muted": "secondary text",
+    "--ik-accent": "header, progress and highlights",
+    "--ik-accent-ink": "text on accent",
+    "--ik-line": "borders and shadows",
+    "--ik-art-a": "album art first colour (set per track)",
+    "--ik-art-b": "album art second colour (set per track)"
+  },
+  "slots": ["service name", "track list in script.js (title, artist, album, length, art style, colours)", "earlier-today entries"],
+  "js": true,
+  "motion": "css",
+  "a11y": "Refresh and preview are real buttons with labels; the timer text updates quietly; the spinner stops under reduced motion; sound only starts on click and stops when the tab hides.",
+  "seen_on": []
+}

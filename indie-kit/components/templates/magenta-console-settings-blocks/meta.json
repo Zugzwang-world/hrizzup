@@ -1,0 +1,31 @@
+{
+  "id": "templates/magenta-console-settings-blocks",
+  "name": "Magenta console settings blocks",
+  "category": "templates",
+  "pattern": "home-page-template",
+  "summary": "A settings-page-as-console: command log, two-option toggles that really restyle the page, boxed notices, save-string import/export and an 88x31 footer.",
+  "tags": ["template", "home page", "console", "settings", "terminal", "import export", "toggles"],
+  "aesthetics": ["cyber", "terminal", "minimal"],
+  "provenance": "observed",
+  "sources": [
+    { "site": "neocities.corru.observer", "url": "https://neocities.corru.observer", "note": "Borrows the single column of titled console blocks: command-like lines, two-option preference toggles, boxed legal notices and an import/export panel in a magenta terminal mood." }
+  ],
+  "tokens": {
+    "--ik-bg": "page background",
+    "--ik-surface": "block background",
+    "--ik-text": "body text",
+    "--ik-accent": "magenta accent",
+    "--ik-border": "block borders",
+    "--ik-dim": "secondary text",
+    "--ik-scan": "scanline strength",
+    "--ik-font-head": "heading font",
+    "--ik-font-body": "body font",
+    "--ik-max": "column width",
+    "--ik-base": "base text size"
+  },
+  "slots": ["stack", "head", "settings", "notices", "data", "footer"],
+  "js": true,
+  "motion": "css",
+  "a11y": "Option groups are labelled button pairs with aria-pressed; results are announced through status lines; the cursor blink stops under reduced motion.",
+  "seen_on": []
+}

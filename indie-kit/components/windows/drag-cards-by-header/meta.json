@@ -1,0 +1,32 @@
+{
+  "id": "windows/drag-cards-by-header",
+  "name": "Draggable cards (grab by header)",
+  "category": "windows",
+  "pattern": "window-draggable",
+  "summary": "Pinned index cards on a cork board that you move by their coloured header with mouse, touch or arrow keys, with a Tidy up button.",
+  "tags": ["draggable", "cards", "pinboard", "header", "drag", "desktop"],
+  "aesthetics": ["handmade", "stationery", "zine"],
+  "provenance": "observed",
+  "sources": [
+    {
+      "site": "nenrikido.neocities.org",
+      "url": "https://nenrikido.neocities.org/",
+      "note": "Content boxes on the home page are movable: you take hold of a box's header and drag it somewhere else."
+    }
+  ],
+  "tokens": {
+    "--ik-font": "interface font",
+    "--ik-hand": "handwritten body font",
+    "--ik-board": "board colour",
+    "--ik-board-dot": "board speckle colour",
+    "--ik-paper": "card paper colour",
+    "--ik-rule": "ruled line colour",
+    "--ik-ink": "text and outline colour",
+    "--ik-card-width": "card width",
+    "--ik-lift": "lift transition time"
+  },
+  "slots": ["cards (header text and body)", "starting positions (data-ik-x, data-ik-y in percent)", "card header colour (modifier class)"],
+  "js": true,
+  "motion": "none",
+  "a11y": "Each header is a real button: drag with pointer or touch, or focus it and use the arrow keys (Shift for bigger steps); Tidy up restores the layout; nothing animates apart from a slowly spinning record that stops under reduced motion."
+}

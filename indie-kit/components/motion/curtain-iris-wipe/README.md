@@ -21,7 +21,7 @@ Common indie-web pattern; no single source.
 | `--ik-from` | starting clip-path shape | inset(), circle(), polygon() |
 | `--ik-to` | ending clip-path shape | normally inset(0) |
 
-Slots: the element you put the class on (anything: a heading, a drawn sticker, a button, a picture), and `--ik-i` where a sequence helps. All motion uses only transform, opacity, filter, clip-path or custom properties, so it never moves the layout around it.
+Slots: the element you put the class on (anything: a heading, a drawn sticker, a button, a picture), and `--ik-i` (set in the markup, e.g. `style="--ik-i: 2"`) where a sequence helps: each step adds 0.12s to the delay. All motion uses only transform, opacity, filter, clip-path or custom properties, so it never moves the layout around it.
 
 ## Behaviour
 The motion runs once when the element appears, in pure CSS, and the element ends in its natural resting state (exits end hidden). The demo's script only powers the Replay button: it swaps each animated element for a fresh copy so the animation restarts. It stores nothing. With reduced motion, movement is replaced by a short fade (an exit simply fades out).

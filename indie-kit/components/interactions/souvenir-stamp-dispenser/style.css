@@ -1,0 +1,152 @@
+/* Demo backdrop: kraft paper with faint stamp-perforation dots. */
+.ik-demo { margin: 0; }
+.ik-demo__stage {
+  min-height: 100vh;
+  box-sizing: border-box;
+  display: grid;
+  place-items: center;
+  padding: 24px;
+  background-color: #c9a574;
+  background-image:
+    radial-gradient(#b48d5b 1.5px, transparent 2px),
+    linear-gradient(135deg, rgba(255,255,255,.14), rgba(0,0,0,.08));
+  background-size: 22px 22px, 100% 100%;
+}
+
+/* Component */
+.ik-souvenir-stamp-dispenser {
+  --ik-body: #3f7f8c;
+  --ik-body-dark: #2a5560;
+  --ik-button: #e0364f;
+  --ik-button-dark: #9c1d31;
+  --ik-paper: #fff8e6;
+  --ik-ink: #3a2a4a;
+  --ik-postmark: #b3382c;
+  --ik-font: "Courier New", Courier, monospace;
+  --ik-hand: "Comic Sans MS", "Comic Neue", "Chalkboard SE", cursive;
+  --ik-print-time: 0.7s;
+  display: grid;
+  grid-template-columns: minmax(0, 0.8fr) minmax(0, 1.2fr);
+  gap: clamp(14px, 3vw, 34px);
+  align-items: start;
+  width: min(100%, 860px);
+  font-family: var(--ik-font);
+  color: var(--ik-ink);
+}
+.ik-souvenir-stamp-dispenser__defs { position: absolute; width: 0; height: 0; }
+.ik-souvenir-stamp-dispenser__machine {
+  position: relative;
+  padding: 18px 16px 26px;
+  text-align: center;
+  background: var(--ik-body);
+  border: 5px solid var(--ik-body-dark);
+  border-radius: 14px 14px 6px 6px;
+  box-shadow: inset 0 0 0 3px #62a1ad, 8px 8px 0 rgba(58,42,74,.35);
+  color: #fffbe9;
+}
+.ik-souvenir-stamp-dispenser__sign {
+  margin: 0 0 6px;
+  padding: 6px 8px;
+  font-size: clamp(18px, 3.4vw, 30px);
+  font-weight: bold;
+  letter-spacing: 0.1em;
+  text-transform: uppercase;
+  background: var(--ik-body-dark);
+  border: 2px dashed #fffbe9;
+}
+.ik-souvenir-stamp-dispenser__hint { margin: 6px 0 16px; font-size: 14px; line-height: 1.4; }
+.ik-souvenir-stamp-dispenser__button {
+  display: block;
+  margin: 0 auto;
+  padding: 0 0 8px;
+  width: clamp(130px, 26vw, 200px);
+  aspect-ratio: 1;
+  background: var(--ik-button-dark);
+  border: 0;
+  border-radius: 50%;
+  cursor: pointer;
+}
+.ik-souvenir-stamp-dispenser__button-top {
+  display: grid;
+  place-items: center;
+  height: 100%;
+  font: bold clamp(17px, 3vw, 24px) var(--ik-hand);
+  color: #fff;
+  background: radial-gradient(circle at 35% 30%, #ff8a9b, var(--ik-button) 55%);
+  border-radius: 50%;
+  transition: transform 0.08s;
+}
+.ik-souvenir-stamp-dispenser__button:active .ik-souvenir-stamp-dispenser__button-top { transform: translateY(6px); }
+.ik-souvenir-stamp-dispenser__button:focus-visible { outline: 4px solid #ffe14d; outline-offset: 4px; }
+.ik-souvenir-stamp-dispenser__slot {
+  position: relative;
+  margin: 22px auto 0;
+  width: 78%;
+  height: 16px;
+  background: #1b2f35;
+  border-radius: 3px;
+  box-shadow: inset 0 4px 0 #0e1b1f;
+}
+.ik-souvenir-stamp-dispenser__tray { min-width: 0; }
+.ik-souvenir-stamp-dispenser__title { margin: 0 0 12px; font-size: clamp(18px, 3vw, 24px); }
+.ik-souvenir-stamp-dispenser__count {
+  display: inline-block;
+  min-width: 1.6em;
+  padding: 0 6px;
+  font-size: 0.8em;
+  text-align: center;
+  color: #fff;
+  background: var(--ik-postmark);
+  border-radius: 1em;
+}
+.ik-souvenir-stamp-dispenser__cards {
+  list-style: none;
+  margin: 0;
+  padding: 0;
+  display: grid;
+  grid-template-columns: repeat(auto-fill, minmax(min(100%, 150px), 1fr));
+  gap: 16px 12px;
+}
+.ik-souvenir-stamp-dispenser__card {
+  position: relative;
+  padding: 10px 10px 12px;
+  text-align: center;
+  background: var(--ik-paper);
+  border: 2px solid var(--ik-ink);
+  outline: 3px dotted var(--ik-paper);
+  outline-offset: -8px;
+  box-shadow: 4px 4px 0 rgba(58,42,74,.4);
+  transform: rotate(var(--ik-tilt, 0deg));
+  animation: ik-souvenir-stamp-dispenser-print var(--ik-print-time) cubic-bezier(.2,1.4,.4,1);
+}
+.ik-souvenir-stamp-dispenser__card svg { display: block; margin: 4px auto 6px; width: 62px; height: 62px; }
+.ik-souvenir-stamp-dispenser__card-name { margin: 0; font: bold 15px var(--ik-hand); line-height: 1.2; }
+.ik-souvenir-stamp-dispenser__card-no { margin: 4px 0 0; font-size: 12px; color: var(--ik-postmark); letter-spacing: .08em; }
+.ik-souvenir-stamp-dispenser__card--fresh svg { animation: ik-souvenir-stamp-dispenser-twirl 1.4s ease-out; }
+.ik-souvenir-stamp-dispenser__empty { margin: 0; padding: 22px 12px; text-align: center; font-size: 15px; background: rgba(255,248,230,.55); border: 2px dashed var(--ik-ink); }
+.ik-souvenir-stamp-dispenser__cards:not(:empty) + .ik-souvenir-stamp-dispenser__empty { display: none; }
+.ik-souvenir-stamp-dispenser__reset {
+  margin-top: 14px;
+  padding: 5px 14px;
+  font: inherit;
+  font-size: 14px;
+  color: var(--ik-ink);
+  background: var(--ik-paper);
+  border: 2px solid var(--ik-ink);
+  box-shadow: 3px 3px 0 var(--ik-ink);
+  cursor: pointer;
+}
+.ik-souvenir-stamp-dispenser__reset:focus-visible { outline: 3px solid var(--ik-button); outline-offset: 2px; }
+.ik-souvenir-stamp-dispenser__reset:active { transform: translate(2px, 2px); box-shadow: 1px 1px 0 var(--ik-ink); }
+
+@keyframes ik-souvenir-stamp-dispenser-print {
+  from { opacity: 0; transform: translateY(-40px) rotate(var(--ik-tilt, 0deg)) scale(.8); }
+  to { opacity: 1; transform: rotate(var(--ik-tilt, 0deg)); }
+}
+@keyframes ik-souvenir-stamp-dispenser-twirl { from { transform: rotate(0) scale(.6); } to { transform: rotate(720deg) scale(1); } }
+@media (max-width: 560px) { .ik-souvenir-stamp-dispenser { grid-template-columns: 1fr; } }
+@media (prefers-reduced-motion: reduce) {
+  .ik-souvenir-stamp-dispenser__card,
+  .ik-souvenir-stamp-dispenser__card--fresh svg { animation: none; }
+  .ik-souvenir-stamp-dispenser__button-top { transition: none; }
+}

@@ -1,0 +1,29 @@
+{
+  "id": "social/status-systems-ok-table",
+  "name": "Systems status table",
+  "category": "social",
+  "pattern": "status-mood-widget",
+  "summary": "A green-phosphor status board listing the services of your life, each with an OK mark you can flip to slow or down, plus a self-check sweep.",
+  "tags": ["status", "systems", "table", "uptime", "terminal", "humour"],
+  "aesthetics": ["terminal", "web1", "handmade"],
+  "provenance": "observed",
+  "sources": [
+    { "site": "dimden.neocities.org", "url": "https://dimden.neocities.org/", "note": "A tongue-in-cheek systems status table lists each service with a row of OK marks." }
+  ],
+  "tokens": {
+    "--ik-font": "monospace font stack",
+    "--ik-bg": "board background",
+    "--ik-fg": "main text colour",
+    "--ik-dim": "secondary text colour",
+    "--ik-ok": "OK colour",
+    "--ik-warn": "slow colour",
+    "--ik-down": "down colour",
+    "--ik-line": "rules and frame colour",
+    "--ik-size": "base text size"
+  },
+  "slots": ["service names", "operator notes per row", "initial state per row (data-ik-state)", "title"],
+  "js": true,
+  "motion": "css",
+  "a11y": "Real table with headers; each mark is a button whose label names the service and state; the verdict is a polite live region; animation stops under reduced motion.",
+  "seen_on": []
+}

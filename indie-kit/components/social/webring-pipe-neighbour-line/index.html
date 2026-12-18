@@ -1,0 +1,27 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Webring neighbour line - indie-kit</title>
+<link rel="stylesheet" href="style.css">
+</head>
+<body class="ik-demo">
+<main class="ik-demo__stage">
+<p class="ik-demo__note">the very bottom of my page, just above the counter</p>
+<!-- ik:start -->
+<nav class="ik-webring-pipe-neighbour-line" aria-label="Lantern Loop webring" data-ik-members="rainbarrel|stitchwitch|quietbyte|marmalade-moon|tinydrum|paperkite|nightbus|you-are-here|cloudledger|pinecone-post|glasshouse|softserve">
+  <p class="ik-webring-pipe-neighbour-line__name">&#9670; The Lantern Loop</p>
+  <ul class="ik-webring-pipe-neighbour-line__list"></ul>
+  <p class="ik-webring-pipe-neighbour-line__controls">
+    <button class="ik-webring-pipe-neighbour-line__step" type="button" data-ik-step="-1" aria-label="Shift neighbours back">&lt;</button>
+    <button class="ik-webring-pipe-neighbour-line__step" type="button" data-ik-step="1" aria-label="Shift neighbours forward">&gt;</button>
+    <a class="ik-webring-pipe-neighbour-line__make" href="#">make your own ring</a>
+  </p>
+  <p class="ik-webring-pipe-neighbour-line__status" role="status" aria-live="polite">centre of the loop: <b class="ik-webring-pipe-neighbour-line__here"></b></p>
+</nav>
+<!-- ik:end -->
+</main>
+<script src="script.js"></script>
+</body>
+</html>

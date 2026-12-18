@@ -1,0 +1,33 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Terminal control lines with epoch - indie-kit</title>
+<link rel="stylesheet" href="style.css">
+</head>
+<body class="ik-demo">
+<main class="ik-demo__stage">
+<!-- ik:start -->
+<section class="ik-terminal-control-lines-epoch" aria-labelledby="ik-tcle-h" data-ik-tint="amber">
+  <header class="ik-terminal-control-lines-epoch__bar">
+    <span class="ik-terminal-control-lines-epoch__lamp" aria-hidden="true"></span>
+    <h2 class="ik-terminal-control-lines-epoch__title" id="ik-tcle-h">DEEPWELL//CTRL</h2>
+    <span class="ik-terminal-control-lines-epoch__rev">rev 7.3</span>
+  </header>
+  <p class="ik-terminal-control-lines-epoch__epoch-label">EPOCH</p>
+  <p class="ik-terminal-control-lines-epoch__epoch" aria-live="off">0000000000</p>
+  <ul class="ik-terminal-control-lines-epoch__lines">
+    <li><button type="button" class="ik-terminal-control-lines-epoch__line" data-key="LINK" data-on="ESTABLISHED" data-off="DROPPED" aria-pressed="true"><span class="ik-terminal-control-lines-epoch__k">&gt; LINK</span><span class="ik-terminal-control-lines-epoch__v">ESTABLISHED</span></button></li>
+    <li><button type="button" class="ik-terminal-control-lines-epoch__line" data-key="SOUND" data-on="ARMED" data-off="MUTED" aria-pressed="false"><span class="ik-terminal-control-lines-epoch__k">&gt; SOUND</span><span class="ik-terminal-control-lines-epoch__v">MUTED</span></button></li>
+    <li><button type="button" class="ik-terminal-control-lines-epoch__line" data-key="SCAN" data-on="SWEEPING" data-off="IDLE" aria-pressed="true"><span class="ik-terminal-control-lines-epoch__k">&gt; SCAN</span><span class="ik-terminal-control-lines-epoch__v">SWEEPING</span></button></li>
+    <li><button type="button" class="ik-terminal-control-lines-epoch__line" data-key="LOCAL" data-on="HOURS PASSED" data-off="UNKNOWN" aria-pressed="true"><span class="ik-terminal-control-lines-epoch__k">&gt; ARCHIVE</span><span class="ik-terminal-control-lines-epoch__v">HOURS PASSED</span></button></li>
+    <li><button type="button" class="ik-terminal-control-lines-epoch__line ik-terminal-control-lines-epoch__line--tint" data-key="TINT" aria-pressed="false"><span class="ik-terminal-control-lines-epoch__k">&gt; PHOSPHOR</span><span class="ik-terminal-control-lines-epoch__v">AMBER</span></button></li>
+  </ul>
+  <p class="ik-terminal-control-lines-epoch__ready">READY_<span class="ik-terminal-control-lines-epoch__cursor" aria-hidden="true">&#9608;</span></p>
+</section>
+<!-- ik:end -->
+</main>
+<script src="script.js"></script>
+</body>
+</html>

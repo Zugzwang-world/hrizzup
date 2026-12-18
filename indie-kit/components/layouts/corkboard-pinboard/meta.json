@@ -4,7 +4,7 @@
   "category": "layouts",
   "pattern": "corkboard-pinboard",
   "summary": "A cork notice board page with pinned sticky notes, polaroids, a ticket and a postcard that can be dragged around.",
-  "tags": ["corkboard", "pinboard", "notes", "polaroid", "scrapbook", "draggable"],
+  "tags": ["corkboard", "pinboard", "notes", "snapshot", "scrapbook", "draggable"],
   "aesthetics": ["handmade", "stationery", "zine"],
   "provenance": "common-pattern",
   "sources": [],

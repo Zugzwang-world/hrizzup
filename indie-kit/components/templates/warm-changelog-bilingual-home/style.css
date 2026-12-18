@@ -1,0 +1,110 @@
+.ik-demo { margin: 0; }
+.ik-demo__stage {
+  min-height: 100vh; box-sizing: border-box; padding: 0;
+  background-color: #d8905a;
+  background-image: linear-gradient(90deg, rgba(255,255,255,.22) 50%, transparent 50%), linear-gradient(rgba(255,255,255,.22) 50%, transparent 50%);
+  background-size: 28px 28px;
+}
+
+.ik-warm-changelog-bilingual-home {
+  --ik-bg: #fbf3de;
+  --ik-surface: #fff9ea;
+  --ik-text: #3e2310;
+  --ik-accent: #a63a1a;
+  --ik-accent-2: #d9822b;
+  --ik-border: #6b3d1a;
+  --ik-rule: #c9a665;
+  --ik-font-head: Georgia, "Times New Roman", serif;
+  --ik-font-body: "Trebuchet MS", Verdana, sans-serif;
+  --ik-width: 700px;
+  max-width: var(--ik-width);
+  margin: 0 auto;
+  background: var(--ik-bg);
+  color: var(--ik-text);
+  font-family: var(--ik-font-body);
+  font-size: 16px;
+  line-height: 1.5;
+  padding: 16px clamp(12px, 3vw, 24px) 22px;
+  border-left: 4px solid var(--ik-border);
+  border-right: 4px solid var(--ik-border);
+  box-sizing: border-box;
+  min-height: 100vh;
+}
+.ik-warm-changelog-bilingual-home *, .ik-warm-changelog-bilingual-home *::before, .ik-warm-changelog-bilingual-home *::after { box-sizing: border-box; }
+.ik-warm-changelog-bilingual-home ul { list-style: none; margin: 0; padding: 0; }
+.ik-warm-changelog-bilingual-home a { color: var(--ik-accent); }
+.ik-warm-changelog-bilingual-home a:focus-visible, .ik-warm-changelog-bilingual-home button:focus-visible, .ik-warm-changelog-bilingual-home input:focus-visible, .ik-warm-changelog-bilingual-home summary:focus-visible { outline: 3px solid var(--ik-accent-2); outline-offset: 2px; }
+
+.ik-warm-changelog-bilingual-home__banner { display: flex; justify-content: space-between; align-items: flex-start; gap: 12px; }
+.ik-warm-changelog-bilingual-home__logo { display: flex; align-items: center; gap: 12px; }
+.ik-warm-changelog-bilingual-home__sun { width: clamp(52px, 12vw, 72px); flex: none; animation: ik-warm-changelog-bilingual-home-slow 16s linear infinite; }
+.ik-warm-changelog-bilingual-home__name { font-family: var(--ik-font-head); font-size: clamp(30px, 8vw, 52px); line-height: 1; margin: 0; color: var(--ik-accent); text-shadow: 2px 2px 0 var(--ik-rule); }
+.ik-warm-changelog-bilingual-home__tag { margin: 4px 0 0; font-style: italic; font-size: 15px; }
+.ik-warm-changelog-bilingual-home__lang { display: flex; flex: none; }
+.ik-warm-changelog-bilingual-home__lang-btn { font: bold 13px var(--ik-font-body); padding: 4px 10px; background: var(--ik-surface); color: var(--ik-text); border: 2px solid var(--ik-border); cursor: pointer; }
+.ik-warm-changelog-bilingual-home__lang-btn + .ik-warm-changelog-bilingual-home__lang-btn { margin-left: -2px; }
+.ik-warm-changelog-bilingual-home__lang-btn[aria-pressed="true"] { background: var(--ik-accent); color: #fff; }
+
+.ik-warm-changelog-bilingual-home__map { margin: 12px 0 8px; border: 3px solid var(--ik-border); background: #e9dcae; }
+.ik-warm-changelog-bilingual-home__map svg { display: block; width: 100%; height: auto; }
+.ik-warm-changelog-bilingual-home__map figcaption { padding: 2px 8px; font-size: 13px; font-style: italic; background: var(--ik-surface); border-top: 2px solid var(--ik-border); }
+.ik-warm-changelog-bilingual-home__trail { animation: ik-warm-changelog-bilingual-home-march 3s linear infinite; }
+
+.ik-warm-changelog-bilingual-home__notice { margin: 8px 0; padding: 8px 12px; background: #fde8a8; border: 2px dashed var(--ik-accent-2); font-size: 15px; }
+
+.ik-warm-changelog-bilingual-home__nav ul { display: flex; flex-wrap: wrap; gap: 6px; margin: 10px 0; }
+.ik-warm-changelog-bilingual-home__nav a {
+  display: block; padding: 4px 14px; text-decoration: none; font-weight: bold;
+  color: var(--ik-text); background: var(--ik-surface);
+  border: 2px solid var(--ik-border); border-radius: 3px; box-shadow: 3px 3px 0 var(--ik-rule);
+}
+.ik-warm-changelog-bilingual-home__nav a:hover { background: var(--ik-accent-2); }
+.ik-warm-changelog-bilingual-home__nav a[aria-current="page"] { background: var(--ik-accent); color: #fff; }
+
+.ik-warm-changelog-bilingual-home__pair { display: grid; grid-template-columns: 1fr 1.3fr; gap: 12px; }
+.ik-warm-changelog-bilingual-home__h { font-family: var(--ik-font-head); font-size: 19px; margin: 0 0 6px; color: var(--ik-accent); border-bottom: 2px dotted var(--ik-rule); }
+.ik-warm-changelog-bilingual-home__currently, .ik-warm-changelog-bilingual-home__audio { background: var(--ik-surface); border: 2px solid var(--ik-border); padding: 8px 12px 10px; }
+.ik-warm-changelog-bilingual-home__currently dl { margin: 0; display: grid; grid-template-columns: auto 1fr; gap: 2px 10px; font-size: 14.5px; }
+.ik-warm-changelog-bilingual-home__currently dt { font-weight: bold; }
+.ik-warm-changelog-bilingual-home__currently dd { margin: 0; }
+
+.ik-warm-changelog-bilingual-home__player { display: flex; align-items: center; gap: 10px; flex-wrap: wrap; }
+.ik-warm-changelog-bilingual-home__play { width: 40px; height: 40px; border-radius: 50%; border: 3px solid var(--ik-border); background: var(--ik-accent-2); color: var(--ik-text); font-size: 16px; cursor: pointer; }
+.ik-warm-changelog-bilingual-home__play:hover { background: #f2b632; }
+.ik-warm-changelog-bilingual-home__meter { flex: 1 1 120px; min-width: 0; }
+.ik-warm-changelog-bilingual-home__track { margin: 0 0 4px; font-size: 14px; font-weight: bold; }
+.ik-warm-changelog-bilingual-home__track span { font-weight: normal; font-size: 12px; color: #6a4a30; }
+.ik-warm-changelog-bilingual-home__bar { height: 10px; border: 2px solid var(--ik-border); background: var(--ik-bg); }
+.ik-warm-changelog-bilingual-home__fill { display: block; height: 100%; width: 0; background: var(--ik-accent); }
+.ik-warm-changelog-bilingual-home__vol input { width: 80px; accent-color: var(--ik-accent); }
+.ik-warm-changelog-bilingual-home__sr { position: absolute; width: 1px; height: 1px; overflow: hidden; clip-path: inset(50%); }
+.ik-warm-changelog-bilingual-home__fallback { margin: 6px 0 0; font-size: 13px; font-style: italic; }
+
+.ik-warm-changelog-bilingual-home__quote { margin: 14px 0; padding: 10px 6px; border-top: 3px double var(--ik-border); border-bottom: 3px double var(--ik-border); text-align: center; }
+.ik-warm-changelog-bilingual-home__quote p { margin: 0; font-family: var(--ik-font-head); font-style: italic; font-size: clamp(17px, 3.4vw, 22px); }
+
+.ik-warm-changelog-bilingual-home__mail { display: flex; align-items: center; gap: 10px; margin-bottom: 14px; }
+.ik-warm-changelog-bilingual-home__mail svg { width: 36px; flex: none; }
+.ik-warm-changelog-bilingual-home__mail p { margin: 0; font-size: 15px; }
+
+.ik-warm-changelog-bilingual-home__log li { padding: 3px 0 3px 18px; position: relative; border-bottom: 1px dotted var(--ik-rule); }
+.ik-warm-changelog-bilingual-home__log li::before { content: "\2740"; position: absolute; left: 0; color: var(--ik-accent-2); }
+.ik-warm-changelog-bilingual-home__log b { color: var(--ik-border); font-family: "Courier New", Courier, monospace; }
+.ik-warm-changelog-bilingual-home__older { margin-top: 8px; }
+.ik-warm-changelog-bilingual-home__older summary { cursor: pointer; font-weight: bold; color: var(--ik-accent); padding: 4px 0; }
+
+.ik-warm-changelog-bilingual-home__badges { display: flex; justify-content: center; gap: 12px; margin-top: 18px; padding-top: 12px; border-top: 3px double var(--ik-border); }
+.ik-warm-changelog-bilingual-home__badge { display: grid; place-items: center; width: 88px; height: 31px; font: bold 10px/1.1 "Courier New", Courier, monospace; text-align: center; text-decoration: none; text-transform: uppercase; border: 2px outset #fff; }
+.ik-warm-changelog-bilingual-home__badge--home { background: linear-gradient(#f2b632, #d9822b); color: #3e2310; }
+.ik-warm-changelog-bilingual-home__badge--host { background: linear-gradient(#8fc0c4, #4f8d95); color: #07262a; }
+.ik-warm-changelog-bilingual-home__badge:hover { filter: brightness(1.1); }
+
+@keyframes ik-warm-changelog-bilingual-home-slow { to { transform: rotate(360deg); } }
+@keyframes ik-warm-changelog-bilingual-home-march { to { stroke-dashoffset: -20; } }
+@media (prefers-reduced-motion: reduce) {
+  .ik-warm-changelog-bilingual-home__sun, .ik-warm-changelog-bilingual-home__trail { animation: none; }
+}
+@media (max-width: 560px) {
+  .ik-warm-changelog-bilingual-home__pair { grid-template-columns: 1fr; }
+  .ik-warm-changelog-bilingual-home__banner { flex-direction: column; }
+}

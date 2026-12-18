@@ -1,0 +1,28 @@
+{
+  "id": "content/take-my-old-code-footer",
+  "name": "Take my old code footer",
+  "category": "content",
+  "pattern": "free-code-snippets-note",
+  "summary": "A kraft-paper footer inviting visitors to reuse old code, with copyable snippet cards and a taken tally.",
+  "tags": ["footer", "code", "snippets", "copy", "sharing", "credits"],
+  "aesthetics": ["handmade", "stationery", "zine"],
+  "provenance": "observed",
+  "sources": [
+    { "site": "goooby.neocities.org", "url": "https://goooby.neocities.org/", "note": "A footer there invites visitors to take inspiration from the site and reuse its old code." }
+  ],
+  "tokens": {
+    "--ik-paper": "footer paper colour",
+    "--ik-ink": "text and outline colour",
+    "--ik-accent": "stamp and button colour",
+    "--ik-card": "snippet card paper",
+    "--ik-tape": "masking tape colour",
+    "--ik-code-bg": "code box background",
+    "--ik-code-ink": "code box text",
+    "--ik-font": "body font",
+    "--ik-hand": "heading and name font"
+  },
+  "slots": ["welcome title", "welcome text", "snippet names and code", "small print", "starting tally (data-ik-tally)"],
+  "js": true,
+  "motion": "css",
+  "a11y": "Real buttons with focus rings, a polite status message after each copy, and the tally bounce is removed under reduced motion."
+}

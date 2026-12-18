@@ -1,0 +1,28 @@
+{
+  "id": "navigation/normal-or-beta-chooser",
+  "name": "Normal or beta chooser",
+  "category": "navigation",
+  "pattern": "version-chooser-normal-beta",
+  "summary": "Two bold cards, Normal and Beta, each with a stability gauge, honest description and one Use link, remembering the last pick.",
+  "tags": ["version", "chooser", "beta", "stable", "choice", "links", "release"],
+  "aesthetics": ["zine", "handmade", "minimal"],
+  "provenance": "observed",
+  "sources": [
+    { "site": "use.iframe.chat", "url": "https://use.iframe.chat/", "note": "The page offers two options, Normal and Beta, each with a stability description and a Use link." }
+  ],
+  "tokens": {
+    "--ik-paper": "panel paper",
+    "--ik-ink": "text and outline colour",
+    "--ik-normal": "Normal card accent",
+    "--ik-beta": "Beta card accent",
+    "--ik-normal-soft": "Normal card fill",
+    "--ik-beta-soft": "Beta card fill",
+    "--ik-pip-off": "unlit gauge pip",
+    "--ik-font": "body font",
+    "--ik-display": "heading font"
+  },
+  "slots": ["title", "intro line", "card names, descriptions and gauge levels", "link addresses"],
+  "js": true,
+  "motion": "css",
+  "a11y": "A nav of real links, gauges labelled in words, a polite status message, strong focus outlines, and lift and wobble effects removed under reduced motion."
+}

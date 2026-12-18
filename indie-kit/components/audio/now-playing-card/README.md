@@ -5,15 +5,7 @@ A "what I'm listening to" card with sunset album art, a live equaliser, like and
 The little sidebar widget that tells visitors what is on your speakers. Click the album art to play: a pink-and-cyan equaliser dances to the real signal, the status flips to "now playing", and you can like or skip the song. The look is dreamy vaporwave: a tiny window with a gradient title bar, an italic serif title and a sunset-over-a-grid cover drawn in CSS. Songs are short synthesised loops.
 
 ## Seen on
-Common indie-web pattern.
-
-Our survey of popular Neocities sites saw versions of it on:
-
-- [14-4ml.net](https://14-4ml.net/home.html) - 'latest release. . .' block with album cover, linked title and a 'listen on Bandcamp' link.
-- [fairygore.neocities.org](https://fairygore.neocities.org/) - A box showing a favourite track, artist and year.
-- [foggybear42.site](https://foggybear42.site/home) - Small now-playing widget with cover thumbnail, linked track title and a pause icon; background MP3 linked at the top.
-- [kiwimeowo.neocities.org](https://kiwimeowo.neocities.org/) - Listening block with Last.fm placeholder.
-- [ne0nbandit.art](https://ne0nbandit.art/) - Now Playing line linking to the track source.
+Common indie-web pattern; no single source.
 
 ## Anatomy
 - `.ik-now-playing-card` - root; `data-ik-tracks` picks tunes (0 to 7), `data-ik-bars` sets the bar count (default 14)

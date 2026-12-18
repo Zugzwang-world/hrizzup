@@ -7,10 +7,6 @@ A headline that is split into letters by a tiny script. Each letter runs the sam
 ## Seen on
 Common indie-web pattern; no single source.
 
-Our survey of popular Neocities sites saw versions of it on:
-
-- [frammyjammy.com](https://frammyjammy.com/settings) - Rainbow animated text that the settings page can disable.
-
 ## Anatomy
 - `.ik-rainbow-cycle-text` - root, tokens, `data-ik-step`
 - `__small`, `__line` - plain supporting text

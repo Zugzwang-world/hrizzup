@@ -1,0 +1,67 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Guestbook link to an outside host - indie-kit</title>
+<link rel="stylesheet" href="style.css">
+</head>
+<body class="ik-demo">
+<main class="ik-demo__stage">
+<!-- ik:start -->
+<div class="ik-guestbook-nav-outside-host">
+  <header class="ik-guestbook-nav-outside-host__site">
+    <p class="ik-guestbook-nav-outside-host__logo">Plum &amp; Pixel</p>
+    <nav class="ik-guestbook-nav-outside-host__nav" aria-label="Main">
+      <ul>
+        <li><a href="#" aria-current="page">Home</a></li>
+        <li><a href="#">About</a></li>
+        <li><a href="#">Journal</a></li>
+        <li><a href="#">Shrine</a></li>
+        <li><a class="ik-guestbook-nav-outside-host__guest" href="#" aria-haspopup="dialog">Guestbook <span class="ik-guestbook-nav-outside-host__ext" aria-hidden="true">&#8599;</span><span class="ik-guestbook-nav-outside-host__sr">(opens on another site)</span></a></li>
+      </ul>
+    </nav>
+  </header>
+
+  <section class="ik-guestbook-nav-outside-host__page" data-ik-view="home">
+    <h2 class="ik-guestbook-nav-outside-host__h">Welcome to my little corner</h2>
+    <p>I knit tiny hats for houseplants and write about it. The <b>Guestbook</b> link up there lives on a free guestbook service, so clicking it takes you off my page. I'll ask first.</p>
+    <p class="ik-guestbook-nav-outside-host__fine">Why outside? A guestbook needs a server, and mine is just static pages.</p>
+    <ul class="ik-guestbook-nav-outside-host__hats">
+      <li><b>Cactus beanie</b><span>finished friday, slightly prickly</span></li>
+      <li><b>Fern earmuffs</b><span>for the draughty windowsill</span></li>
+      <li><b>Succulent bobble</b><span>pattern coming soon</span></li>
+    </ul>
+  </section>
+
+  <section class="ik-guestbook-nav-outside-host__away" hidden>
+    <div class="ik-guestbook-nav-outside-host__bar">
+      <button class="ik-guestbook-nav-outside-host__back" type="button">&larr; back to Plum &amp; Pixel</button>
+      <span class="ik-guestbook-nav-outside-host__addr">books.guestly.example/plum-pixel</span>
+    </div>
+    <div class="ik-guestbook-nav-outside-host__other">
+      <h2>GuestLY Guestbook</h2>
+      <p>Guestbook of <b>plum-pixel</b> &mdash; 3 entries</p>
+      <div class="ik-guestbook-nav-outside-host__entry"><b>mothman_22</b> says: love the plant hats!! the cactus one is a hero.<small>12 Nov</small></div>
+      <div class="ik-guestbook-nav-outside-host__entry"><b>~ ferna ~</b> says: found you through the shrine page. hi!<small>3 Nov</small></div>
+      <div class="ik-guestbook-nav-outside-host__entry"><b>anon</b> says: please knit one for my fern.<small>29 Oct</small></div>
+      <p class="ik-guestbook-nav-outside-host__plug">powered by GuestLY &middot; free guestbooks since forever</p>
+    </div>
+  </section>
+
+  <div class="ik-guestbook-nav-outside-host__dialog" role="dialog" aria-modal="true" aria-labelledby="ik-gno-dlg" hidden>
+    <div class="ik-guestbook-nav-outside-host__card">
+      <h3 id="ik-gno-dlg">Stepping outside!</h3>
+      <p>My guestbook is hosted by GuestLY, another website. It will open there, and you can come back with the arrow at the top.</p>
+      <p class="ik-guestbook-nav-outside-host__btns">
+        <button class="ik-guestbook-nav-outside-host__go" type="button">Take me there</button>
+        <button class="ik-guestbook-nav-outside-host__stay" type="button">Stay here</button>
+      </p>
+    </div>
+  </div>
+</div>
+<!-- ik:end -->
+</main>
+<script src="script.js"></script>
+</body>
+</html>

@@ -1,0 +1,28 @@
+{
+  "id": "social/hotel-lobby-chatbox",
+  "name": "Hotel lobby chatbox",
+  "category": "social",
+  "pattern": "chatbox-shoutbox",
+  "summary": "A chat widget dressed as a hotel lobby sign: rooms talk in the log, guests ring the bell to send, history is kept locally.",
+  "tags": ["chat", "shoutbox", "hotel", "guestbook", "messages", "widget"],
+  "aesthetics": ["handmade", "maximalist", "os-retro"],
+  "provenance": "observed",
+  "sources": [{"site": "dimden.neocities.org", "url": "https://dimden.neocities.org/", "note": "A script-driven chat widget titled with Japanese hotel-style wording and a Send button."}],
+  "tokens": {
+    "--ik-navy": "lobby sign colour",
+    "--ik-navy-light": "sign highlight",
+    "--ik-gold": "gold trim and text",
+    "--ik-gold-dark": "shadowed gold",
+    "--ik-cream": "log paper",
+    "--ik-ink": "log text",
+    "--ik-room": "other guests' marker colour",
+    "--ik-font": "body font",
+    "--ik-serif": "title font",
+    "--ik-log-height": "height of the message log"
+  },
+  "slots": ["hotel name and kana line", "welcome text", "GUESTS lines in script.js", "default room name", "data-ik-delay between guests"],
+  "js": true,
+  "motion": "js",
+  "a11y": "The log is a polite live region; fields are labelled; messages are plain text; bot chatter pauses when the tab is hidden; reduced motion removes the slide-in.",
+  "seen_on": []
+}

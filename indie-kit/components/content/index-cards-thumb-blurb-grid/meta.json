@@ -1,0 +1,29 @@
+{
+  "id": "content/index-cards-thumb-blurb-grid",
+  "name": "Article cards (thumbnail, title, blurb)",
+  "category": "content",
+  "pattern": "index-cards",
+  "summary": "A loud grid of article cards, each with a drawn thumbnail, a bold title and a one-line blurb, plus topic filter chips.",
+  "tags": ["cards", "articles", "thumbnails", "index", "grid", "filter"],
+  "aesthetics": ["maximalist", "y2k", "zine"],
+  "provenance": "observed",
+  "sources": [
+    { "site": "bogleech.com", "url": "https://bogleech.com/", "note": "Lists articles as cards with a thumbnail, a bold title and a single line describing each one." }
+  ],
+  "tokens": {
+    "--ik-font": "body font",
+    "--ik-title-font": "heading font",
+    "--ik-bg": "panel colour",
+    "--ik-ink": "text colour",
+    "--ik-card": "card background",
+    "--ik-border": "outline and shadow colour",
+    "--ik-accent": "heading and hover colour",
+    "--ik-accent-2": "selected chip colour",
+    "--ik-cols": "number of columns"
+  },
+  "slots": ["site title and tagline", "filter chips", "cards (thumbnail SVG, title, blurb, data-cat)"],
+  "js": true,
+  "motion": "css",
+  "a11y": "Whole cards are links with visible focus; filter chips are toggle buttons with aria-pressed; thumbnails are decorative; reduced motion removes the lift and tilt change.",
+  "seen_on": []
+}

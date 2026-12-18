@@ -5,16 +5,7 @@ An 88x31 site button made in pure CSS, with a colour picker and a copy-able HTML
 The "link to me" box: a tiny banner for your site and the HTML a visitor pastes to display it. Because the button is only inline CSS and text, there is no image file to host or lose.
 
 ## Seen on
-Common indie-web pattern.
-
-Our survey of popular Neocities sites saw versions of it on:
-
-- [avenue.neocities.org](https://avenue.neocities.org/) - 'Link to Me?' strip of four buttons.
-- [lydels.neocities.org](https://lydels.neocities.org/) - Link-back box with copy-paste code.
-- [monsieurdoll.neocities.org](https://monsieurdoll.neocities.org/) - 'Link me' area with 88x31 and 32x32 buttons and copyable code.
-- [nyaa.neocities.org](https://nyaa.neocities.org/) - Own banner with copyable HTML snippet.
-- [sakuradreams.neocities.org](https://sakuradreams.neocities.org/) - One 88x31-style site button.
-- [seafare.neocities.org](https://seafare.neocities.org/) - Two link-back banner images with a polite do-not-hotlink note.
+Common indie-web pattern; no single source.
 
 ## Anatomy
 - `.ik-link-back-button-code` - root card with `data-ik-name`, `data-ik-tag`, `data-ik-url`

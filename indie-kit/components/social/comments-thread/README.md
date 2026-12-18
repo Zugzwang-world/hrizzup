@@ -5,11 +5,7 @@ A nested comment thread with inline reply forms, dashed thread lines and a zine-
 Blog-style comments where each comment can be answered, and answers nest under it with a dashed guide line. The author gets a little red badge.
 
 ## Seen on
-Common indie-web pattern.
-
-Our survey of popular Neocities sites saw versions of it on:
-
-- [humanfinny.neocities.org](https://humanfinny.neocities.org/) - Per-entry comments on the Cool Stuff pages through an outside comment service.
+Common indie-web pattern; no single source.
 
 ## Anatomy
 - `.ik-comments-thread` - root and token holder

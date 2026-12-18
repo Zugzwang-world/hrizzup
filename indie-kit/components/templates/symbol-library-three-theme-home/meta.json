@@ -1,0 +1,34 @@
+{
+  "id": "templates/symbol-library-three-theme-home",
+  "name": "Symbol library home with three themes",
+  "category": "templates",
+  "pattern": "home-page-template",
+  "summary": "An accessible community library home: picture header, button nav, live topic search, content-note gate, count table, Light/Cream/Dark themes and an artist credit footer.",
+  "tags": ["accessible", "library", "topics", "theme switcher", "content note", "credits", "stats"],
+  "aesthetics": ["minimal", "handmade"],
+  "provenance": "observed",
+  "sources": [
+    {
+      "site": "aacil.neocities.org",
+      "url": "https://aacil.neocities.org",
+      "note": "Borrows the structure of an illustrated header with tagline, a nav row, a counts table, a long topic cloud with warning pages first, a three-theme switch and a licence footer crediting artists."
+    }
+  ],
+  "tokens": {
+    "--ik-bg": "page background",
+    "--ik-surface": "box background",
+    "--ik-text": "text colour",
+    "--ik-accent": "links and headings",
+    "--ik-border": "outline colour",
+    "--ik-soft": "button and rule tint",
+    "--ik-warn": "content-note background",
+    "--ik-warn-text": "content-note text",
+    "--ik-font-head": "heading font",
+    "--ik-font-body": "body font"
+  },
+  "slots": ["header", "nav", "search", "gate", "topics", "stats", "themes", "notice", "footer", "credits"],
+  "js": true,
+  "motion": "none",
+  "a11y": "Large type and 44px targets, a skip link, labelled search, a content-note alertdialog that takes focus and returns it, three themes that all keep 4.5:1 contrast, no animation.",
+  "seen_on": []
+}

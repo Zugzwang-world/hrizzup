@@ -14,7 +14,7 @@
   transform-origin: top center;
   animation-name: ik-swing-door-hinge-flap;
 }
-.ik-swing-door-hinge[data-ik-paused] { animation-play-state: paused; }
+.ik-swing-door-hinge[data-ik-paused] { animation: none; }
 @keyframes ik-swing-door-hinge-door {
   0%, 12% { transform: perspective(var(--ik-distance)) rotateY(0deg); }
   38%, 62% { transform: perspective(var(--ik-distance)) rotateY(var(--ik-angle)); }
@@ -26,12 +26,9 @@
   88%, 100% { transform: perspective(var(--ik-distance)) rotateX(0deg); }
 }
 @media (prefers-reduced-motion: reduce) {
+  /* Nothing swings: every door stays shut, readable and still. */
   .ik-swing-door-hinge,
-  .ik-swing-door-hinge--flap { animation: ik-swing-door-hinge-soft var(--ik-duration) ease-in-out infinite; }
-  @keyframes ik-swing-door-hinge-soft {
-    0%, 100% { opacity: 1; }
-    50% { opacity: 0.1; }
-  }
+  .ik-swing-door-hinge--flap { animation: none; transform: none; }
 }
 
 /* Demo backdrop: sage wallpaper sprigged with tiny flowers. */

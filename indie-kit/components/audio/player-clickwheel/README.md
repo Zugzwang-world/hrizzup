@@ -5,11 +5,7 @@ A glossy pocket music player with a tiny menu screen and a scroll wheel you can 
 A white pocket player from the early 2000s, drawn in our own design ("Pebble"): a small LCD with a main menu, a songs list and a Now Playing page, and a circular wheel with MENU, previous, next and play/pause spots around a centre select button. Dragging a finger or mouse round the ring scrolls the list, or turns the volume on the Now Playing page. Songs are short synthesised loops.
 
 ## Seen on
-Common indie-web pattern.
-
-Our survey of popular Neocities sites saw versions of it on:
-
-- [combatbaby.neocities.org](https://combatbaby.neocities.org/) - iPod-styled playlist box with about twenty tracks, thumbnails and listen buttons that link to video.
+Common indie-web pattern; no single source.
 
 ## Anatomy
 - `.ik-player-clickwheel` - root; `data-ik-tracks` picks tunes (0 to 7)

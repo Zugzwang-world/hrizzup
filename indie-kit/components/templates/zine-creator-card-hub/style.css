@@ -147,7 +147,7 @@
 .ik-zine-creator-card-hub__formnote { flex-basis: 100%; margin: 4px 0 0; font-size: 0.85rem; }
 .ik-zine-creator-card-hub__formnote.is-error { color: var(--ik-accent); font-weight: bold; }
 
-.ik-zine-creator-card-hub__grid { display: grid; grid-template-columns: repeat(auto-fit, minmax(200px, 1fr)); gap: 16px; }
+.ik-zine-creator-card-hub__grid { display: grid; grid-template-columns: repeat(4, minmax(0, 1fr)); gap: 16px; }
 .ik-zine-creator-card-hub__card {
   display: flex;
   flex-direction: column;
@@ -199,11 +199,13 @@
 .ik-zine-creator-card-hub__footer p { margin: 0; }
 
 @media (max-width: 760px) {
+  .ik-zine-creator-card-hub__grid { grid-template-columns: repeat(2, minmax(0, 1fr)); }
   .ik-zine-creator-card-hub__hero { grid-template-columns: 110px 1fr; }
   .ik-zine-creator-card-hub__fund { grid-column: 1 / -1; transform: none; }
   .ik-zine-creator-card-hub__builder { grid-template-columns: 1fr; }
 }
 @media (max-width: 420px) {
+  .ik-zine-creator-card-hub__grid { grid-template-columns: 1fr; }
   .ik-zine-creator-card-hub__hero { grid-template-columns: 1fr; }
   .ik-zine-creator-card-hub__portrait { max-width: 150px; }
 }

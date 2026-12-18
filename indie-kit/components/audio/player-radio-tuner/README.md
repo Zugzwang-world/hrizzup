@@ -5,7 +5,7 @@ A tabletop tube radio with a sliding needle dial, hissing static between station
 A 1950s bakelite radio: drag the red needle across the dial and music fades up out of static as you near a station, with a green magic-eye lamp that glows when you are tuned in. Each station plays its own short synthesised loop. Preset buttons jump to a station; the power knob starts the sound.
 
 ## Seen on
-Common indie-web pattern.
+Common indie-web pattern; no single source.
 
 ## Anatomy
 - `.ik-player-radio-tuner` - root; `data-ik-stations` is `tenths-of-MHz:tune-number:name`, comma separated

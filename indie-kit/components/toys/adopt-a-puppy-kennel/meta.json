@@ -1,0 +1,28 @@
+{
+  "id": "toys/adopt-a-puppy-kennel",
+  "name": "Adopt a puppy kennel",
+  "category": "toys",
+  "pattern": "virtual-pet",
+  "summary": "A little kennel where you pick one of four drawn puppies, name it, then feed, pet and walk it.",
+  "tags": ["pet", "dog", "adopt", "virtual-pet", "toy", "game"],
+  "aesthetics": ["handmade", "web1", "nature"],
+  "provenance": "observed",
+  "sources": [{"site": "ginacities.com", "url": "https://ginacities.com/", "note": "A 'my pet doggy' section where a small game lets visitors adopt a dog."}],
+  "tokens": {
+    "--ik-font": "font of all text",
+    "--ik-wood": "kennel wood colour",
+    "--ik-wood-dark": "wood outlines and shadows",
+    "--ik-paper": "panel background",
+    "--ik-ink": "text colour",
+    "--ik-accent": "button colour",
+    "--ik-accent-ink": "button text colour",
+    "--ik-bar-bg": "meter track and message strip",
+    "--ik-bar-fill": "meter fill",
+    "--ik-pen-bg": "puppy pen background"
+  },
+  "slots": ["kennel name and tagline", "puppies (data-name, data-coat, data-patch, data-trait)", "tick speed (data-ik-tick)", "messages in script.js"],
+  "js": true,
+  "motion": "css",
+  "a11y": "Real buttons and a labelled form; messages go to a polite live region; meters are labelled; reduced motion stops the bobbing and tail wag.",
+  "seen_on": []
+}

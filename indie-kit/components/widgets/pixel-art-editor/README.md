@@ -33,6 +33,6 @@ Click or drag to paint; the bucket fills a connected area; the dropper picks a c
 Tools are toggle buttons with `aria-pressed`. The canvas is focusable: arrow keys move a white-and-black cursor and Enter or Space paints with the current tool. Status text is polite. Palette swatches are named buttons.
 
 ## Remix ideas
-- A Game-Boy-green four-colour editor with a fixed palette.
+- A pea-green handheld-LCD four-colour editor with a fixed palette.
 - A 32 by 32 pixel-badge maker for webring buttons.
 - A bead-pattern editor with round dots and a printed grid.

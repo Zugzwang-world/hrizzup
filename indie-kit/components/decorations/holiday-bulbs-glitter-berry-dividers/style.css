@@ -1,0 +1,204 @@
+/* Demo backdrop: a knitted pattern in holly green and red. */
+.ik-demo { margin: 0; }
+.ik-demo__stage {
+  min-height: 100vh;
+  display: grid;
+  place-items: center;
+  padding: 20px;
+  box-sizing: border-box;
+  background-color: #14452f;
+  background-image:
+    linear-gradient(135deg, #b3202f 25%, transparent 25%),
+    linear-gradient(225deg, #b3202f 25%, transparent 25%);
+  background-size: 28px 28px;
+}
+.ik-demo__card {
+  width: min(100%, 720px);
+  box-sizing: border-box;
+  padding: 22px clamp(14px, 4vw, 40px) 26px;
+  background: #fbf3df;
+  color: #2d1d14;
+  font-family: Georgia, serif;
+  border: 4px solid #7a1621;
+  outline: 3px solid #fbf3df;
+  outline-offset: 4px;
+  box-shadow: 0 0 0 9px #14452f, 8px 12px 0 8px rgba(0, 0, 0, 0.35);
+}
+.ik-demo__title { margin: 0; text-align: center; font-size: clamp(24px, 5vw, 36px); color: #7a1621; }
+.ik-demo__sub { margin: 2px 0 14px; text-align: center; font-style: italic; font-size: 15px; }
+.ik-demo__entry { margin: 0; font-size: clamp(14px, 2.2vw, 17px); line-height: 1.5; }
+
+/* Component: three animated dividers */
+.ik-holiday-bulbs-glitter-berry-dividers {
+  --ik-bulb-1: #ff3b3b;
+  --ik-bulb-2: #ffd23f;
+  --ik-bulb-3: #3ddc84;
+  --ik-bulb-4: #4aa3ff;
+  --ik-wire: #1f3a2a;
+  --ik-glitter-1: #ffd700;
+  --ik-glitter-2: #ff7ac8;
+  --ik-glitter-3: #7ae7ff;
+  --ik-berry: #e8344e;
+  --ik-leaf: #2a9d4a;
+  --ik-seed: #ffe97a;
+  --ik-speed: 1.6s;
+  --ik-height: 52px;
+  position: relative;
+  display: flex;
+  align-items: flex-start;
+  height: var(--ik-height);
+  margin: 12px 0;
+  box-sizing: border-box;
+}
+
+/* bulbs: a swagged wire with glass bulbs that take turns glowing */
+.ik-holiday-bulbs-glitter-berry-dividers--bulbs { padding: 0 6px; }
+.ik-holiday-bulbs-glitter-berry-dividers__bulb {
+  position: relative;
+  flex: 1 1 0;
+  height: 100%;
+  min-width: 0;
+  color: var(--ik-bulb-1);
+}
+.ik-holiday-bulbs-glitter-berry-dividers__bulb::before {
+  content: "";
+  position: absolute;
+  left: 0;
+  top: 0;
+  width: 100%;
+  height: 14px;
+  border-bottom: 3px solid var(--ik-wire);
+  border-radius: 0 0 50% 50% / 0 0 100% 100%;
+}
+.ik-holiday-bulbs-glitter-berry-dividers__bulb::after {
+  content: "";
+  position: absolute;
+  left: -5px;
+  top: 12px;
+  width: 11px;
+  height: 17px;
+  background: radial-gradient(circle at 35% 30%, #fff 0 12%, currentColor 40%);
+  border-radius: 50% 50% 50% 50% / 62% 62% 38% 38%;
+  border-top: 5px solid var(--ik-wire);
+  box-shadow: 0 0 10px 2px currentColor;
+  animation: ik-holiday-bulbs-glitter-berry-dividers-glow calc(var(--ik-speed) * 2) ease-in-out infinite;
+}
+.ik-holiday-bulbs-glitter-berry-dividers__bulb:nth-child(4n+2) { color: var(--ik-bulb-2); }
+.ik-holiday-bulbs-glitter-berry-dividers__bulb:nth-child(4n+3) { color: var(--ik-bulb-3); }
+.ik-holiday-bulbs-glitter-berry-dividers__bulb:nth-child(4n+4) { color: var(--ik-bulb-4); }
+.ik-holiday-bulbs-glitter-berry-dividers__bulb:nth-child(4n+1)::after { animation-delay: 0s; }
+.ik-holiday-bulbs-glitter-berry-dividers__bulb:nth-child(4n+2)::after { animation-delay: calc(var(--ik-speed) * -0.5); }
+.ik-holiday-bulbs-glitter-berry-dividers__bulb:nth-child(4n+3)::after { animation-delay: calc(var(--ik-speed) * -1); }
+.ik-holiday-bulbs-glitter-berry-dividers__bulb:nth-child(4n+4)::after { animation-delay: calc(var(--ik-speed) * -1.5); }
+@keyframes ik-holiday-bulbs-glitter-berry-dividers-glow {
+  0%, 100% { opacity: 1; filter: brightness(1.15); }
+  50% { opacity: 0.45; filter: brightness(0.7); }
+}
+
+/* glitter: a dusty gold ribbon with twinkling four-point stars */
+.ik-holiday-bulbs-glitter-berry-dividers--glitter {
+  --ik-height: 34px;
+  align-items: stretch;
+  justify-content: space-around;
+  overflow: hidden;
+  background-image:
+    radial-gradient(var(--ik-glitter-1) 1.6px, transparent 2.2px),
+    radial-gradient(var(--ik-glitter-2) 1.6px, transparent 2.2px),
+    radial-gradient(var(--ik-glitter-3) 1.4px, transparent 2px),
+    linear-gradient(transparent 20%, rgba(255, 190, 0, 0.45) 50%, transparent 80%);
+  background-size: 11px 9px, 17px 13px, 23px 11px, 100% 100%;
+  background-position: 0 0, 5px 3px, 9px 6px, 0 0;
+  -webkit-mask-image: linear-gradient(90deg, transparent, #000 10%, #000 90%, transparent);
+  mask-image: linear-gradient(90deg, transparent, #000 10%, #000 90%, transparent);
+  animation: ik-holiday-bulbs-glitter-berry-dividers-drift calc(var(--ik-speed) * 5) linear infinite;
+}
+.ik-holiday-bulbs-glitter-berry-dividers__spark {
+  align-self: center;
+  width: 20px;
+  height: 20px;
+  background: #fff7c2;
+  clip-path: polygon(50% 0, 60% 40%, 100% 50%, 60% 60%, 50% 100%, 40% 60%, 0 50%, 40% 40%);
+  filter: drop-shadow(0 0 2px #ffb300);
+  animation: ik-holiday-bulbs-glitter-berry-dividers-twinkle var(--ik-speed) ease-in-out infinite;
+}
+.ik-holiday-bulbs-glitter-berry-dividers__spark:nth-of-type(3n+1) { animation-delay: calc(var(--ik-speed) * -0.3); background: #ffe0f3; }
+.ik-holiday-bulbs-glitter-berry-dividers__spark:nth-of-type(3n+2) { animation-delay: calc(var(--ik-speed) * -0.6); width: 14px; height: 14px; }
+.ik-holiday-bulbs-glitter-berry-dividers__spark:nth-of-type(3n+3) { animation-delay: calc(var(--ik-speed) * -0.9); background: #d6f7ff; }
+@keyframes ik-holiday-bulbs-glitter-berry-dividers-twinkle {
+  0%, 100% { transform: scale(0.35) rotate(0deg); opacity: 0.5; }
+  50% { transform: scale(1) rotate(45deg); opacity: 1; }
+}
+@keyframes ik-holiday-bulbs-glitter-berry-dividers-drift {
+  from { background-position: 0 0, 5px 3px, 9px 6px, 0 0; }
+  to { background-position: 11px 9px, 22px 16px, -14px 17px, 0 0; }
+}
+
+/* berries: a row of strawberries whose colour wanders round the rainbow */
+.ik-holiday-bulbs-glitter-berry-dividers--berries {
+  --ik-height: 44px;
+  align-items: center;
+  justify-content: space-around;
+}
+.ik-holiday-bulbs-glitter-berry-dividers__berry {
+  position: relative;
+  display: block;
+  width: 28px;
+  height: 34px;
+  animation: ik-holiday-bulbs-glitter-berry-dividers-bob var(--ik-speed) ease-in-out infinite;
+}
+.ik-holiday-bulbs-glitter-berry-dividers__berry::after {
+  content: "";
+  position: absolute;
+  left: 4px;
+  top: 0;
+  width: 20px;
+  height: 9px;
+  background: var(--ik-leaf);
+  clip-path: polygon(0 40%, 25% 20%, 38% 55%, 50% 0, 62% 55%, 75% 20%, 100% 40%, 62% 100%, 38% 100%);
+}
+.ik-holiday-bulbs-glitter-berry-dividers__fruit {
+  position: absolute;
+  inset: 4px 0 0;
+  background:
+    radial-gradient(circle at 28% 24%, rgba(255, 255, 255, 0.55) 0 7%, transparent 8%),
+    radial-gradient(var(--ik-seed) 1.2px, transparent 1.7px) 2px 2px / 7px 8px,
+    radial-gradient(var(--ik-seed) 1.2px, transparent 1.7px) 6px 6px / 7px 8px,
+    var(--ik-berry);
+  clip-path: polygon(50% 100%, 14% 66%, 0 32%, 14% 8%, 50% 16%, 86% 8%, 100% 32%, 86% 66%);
+  animation: ik-holiday-bulbs-glitter-berry-dividers-hue calc(var(--ik-speed) * 5) linear infinite;
+}
+.ik-holiday-bulbs-glitter-berry-dividers__berry:nth-child(3n+1) { animation-delay: calc(var(--ik-speed) * -0.2); }
+.ik-holiday-bulbs-glitter-berry-dividers__berry:nth-child(3n+2) { animation-delay: calc(var(--ik-speed) * -0.5); }
+.ik-holiday-bulbs-glitter-berry-dividers__berry:nth-child(3n+3) { animation-delay: calc(var(--ik-speed) * -0.8); }
+.ik-holiday-bulbs-glitter-berry-dividers__berry:nth-child(11n+1) .ik-holiday-bulbs-glitter-berry-dividers__fruit { animation-delay: 0s; }
+.ik-holiday-bulbs-glitter-berry-dividers__berry:nth-child(2) .ik-holiday-bulbs-glitter-berry-dividers__fruit { animation-delay: calc(var(--ik-speed) * -0.7); }
+.ik-holiday-bulbs-glitter-berry-dividers__berry:nth-child(3) .ik-holiday-bulbs-glitter-berry-dividers__fruit { animation-delay: calc(var(--ik-speed) * -1.4); }
+.ik-holiday-bulbs-glitter-berry-dividers__berry:nth-child(4) .ik-holiday-bulbs-glitter-berry-dividers__fruit { animation-delay: calc(var(--ik-speed) * -2.1); }
+.ik-holiday-bulbs-glitter-berry-dividers__berry:nth-child(5) .ik-holiday-bulbs-glitter-berry-dividers__fruit { animation-delay: calc(var(--ik-speed) * -2.8); }
+.ik-holiday-bulbs-glitter-berry-dividers__berry:nth-child(6) .ik-holiday-bulbs-glitter-berry-dividers__fruit { animation-delay: calc(var(--ik-speed) * -3.5); }
+.ik-holiday-bulbs-glitter-berry-dividers__berry:nth-child(7) .ik-holiday-bulbs-glitter-berry-dividers__fruit { animation-delay: calc(var(--ik-speed) * -4.2); }
+.ik-holiday-bulbs-glitter-berry-dividers__berry:nth-child(8) .ik-holiday-bulbs-glitter-berry-dividers__fruit { animation-delay: calc(var(--ik-speed) * -0.35); }
+.ik-holiday-bulbs-glitter-berry-dividers__berry:nth-child(9) .ik-holiday-bulbs-glitter-berry-dividers__fruit { animation-delay: calc(var(--ik-speed) * -1.05); }
+.ik-holiday-bulbs-glitter-berry-dividers__berry:nth-child(10) .ik-holiday-bulbs-glitter-berry-dividers__fruit { animation-delay: calc(var(--ik-speed) * -1.75); }
+.ik-holiday-bulbs-glitter-berry-dividers__berry:nth-child(11) .ik-holiday-bulbs-glitter-berry-dividers__fruit { animation-delay: calc(var(--ik-speed) * -2.45); }
+@keyframes ik-holiday-bulbs-glitter-berry-dividers-bob {
+  0%, 100% { transform: translateY(2px) rotate(-4deg); }
+  50% { transform: translateY(-3px) rotate(4deg); }
+}
+@keyframes ik-holiday-bulbs-glitter-berry-dividers-hue {
+  from { filter: hue-rotate(0deg); }
+  to { filter: hue-rotate(360deg); }
+}
+
+@media (max-width: 420px) {
+  .ik-holiday-bulbs-glitter-berry-dividers__berry:nth-child(n+8) { display: none; }
+  .ik-holiday-bulbs-glitter-berry-dividers__bulb:nth-child(n+13) { display: none; }
+  .ik-holiday-bulbs-glitter-berry-dividers__spark:nth-of-type(n+7) { display: none; }
+}
+@media (prefers-reduced-motion: reduce) {
+  .ik-holiday-bulbs-glitter-berry-dividers,
+  .ik-holiday-bulbs-glitter-berry-dividers__bulb::after,
+  .ik-holiday-bulbs-glitter-berry-dividers__spark,
+  .ik-holiday-bulbs-glitter-berry-dividers__berry,
+  .ik-holiday-bulbs-glitter-berry-dividers__fruit { animation: none; }
+}

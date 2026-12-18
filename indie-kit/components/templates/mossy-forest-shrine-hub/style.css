@@ -118,7 +118,7 @@
 .ik-mossy-forest-shrine-hub__btn:hover { filter: brightness(1.15); }
 .ik-mossy-forest-shrine-hub__btn--fern { background: repeating-linear-gradient(45deg, #2f6b2a 0 4px, #3d8a35 4px 8px); }
 .ik-mossy-forest-shrine-hub__btn--owl { background: linear-gradient(#6b4a2a, #3b2713); }
-.ik-mossy-forest-shrine-hub__btn--moth { background: radial-gradient(circle at 30% 50%, #e9e0ff 0 3px, transparent 4px), radial-gradient(circle at 70% 50%, #e9e0ff 0 3px, transparent 4px), #3a2d6b; }
+.ik-mossy-forest-shrine-hub__btn--moth { background: radial-gradient(circle at 8px 50%, #e9e0ff 0 3px, transparent 4px), radial-gradient(circle at calc(100% - 8px) 50%, #e9e0ff 0 3px, transparent 4px), #3a2d6b; }
 .ik-mossy-forest-shrine-hub__btn--rated { background: #8a5a12; }
 .ik-mossy-forest-shrine-hub__btn--ring { background: #1f4a6a; font-size: 10px; }
 .ik-mossy-forest-shrine-hub__btn--mine { background: linear-gradient(#a9d46c, #3d6b22); color: #10200a !important; text-shadow: none; margin: 2px auto 8px; display: flex; }

@@ -36,5 +36,5 @@ Frames are buttons, each SVG has a text description, the lightbox is a modal dia
 
 ## Remix ideas
 - A dark gallery with gold frames and a single moving spotlight.
-- A polaroid scatter with captions handwritten on the borders.
+- A snapshot scatter with captions handwritten on the borders.
 - A comic-page archive with year dividers and chapter headings.

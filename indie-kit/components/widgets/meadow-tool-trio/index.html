@@ -1,0 +1,82 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Meadow tool trio - indie-kit</title>
+<link rel="stylesheet" href="style.css">
+</head>
+<body class="ik-demo">
+<main class="ik-demo__stage">
+<!-- ik:start -->
+<section class="ik-meadow-tool-trio" aria-label="Burrow Buddies fan tools" data-ik-today="2026-12-18">
+  <header class="ik-meadow-tool-trio__head">
+    <h1 class="ik-meadow-tool-trio__title">Burrow Buddies Handy Tools</h1>
+    <p class="ik-meadow-tool-trio__note">fan-made by Odette &middot; not official, just useful &middot; v2.3</p>
+  </header>
+  <div class="ik-meadow-tool-trio__tabs" role="tablist" aria-label="Choose a tool">
+    <button class="ik-meadow-tool-trio__tab" type="button" role="tab" id="ik-mtt-t1" aria-controls="ik-mtt-p1" aria-selected="true">Move Reminder</button>
+    <button class="ik-meadow-tool-trio__tab" type="button" role="tab" id="ik-mtt-t2" aria-controls="ik-mtt-p2" aria-selected="false" tabindex="-1">Gift Station</button>
+    <button class="ik-meadow-tool-trio__tab" type="button" role="tab" id="ik-mtt-t3" aria-controls="ik-mtt-p3" aria-selected="false" tabindex="-1">Egg Peeker</button>
+  </div>
+
+  <div class="ik-meadow-tool-trio__screen">
+    <div class="ik-meadow-tool-trio__panel" role="tabpanel" id="ik-mtt-p1" aria-labelledby="ik-mtt-t1" data-ik-panel="moves">
+      <p class="ik-meadow-tool-trio__hint">Pick a buddy, slide to their level, then tap up to four moves to build a set.</p>
+      <div class="ik-meadow-tool-trio__row" role="group" aria-label="Buddy">
+        <button class="ik-meadow-tool-trio__chip" type="button" data-ik-buddy="0" aria-pressed="true">Puffmoth</button>
+        <button class="ik-meadow-tool-trio__chip" type="button" data-ik-buddy="1" aria-pressed="false">Gloamfox</button>
+        <button class="ik-meadow-tool-trio__chip" type="button" data-ik-buddy="2" aria-pressed="false">Thistlepig</button>
+      </div>
+      <label class="ik-meadow-tool-trio__slider">Level <output data-ik-levelout>12</output>
+        <input type="range" min="1" max="40" value="12" data-ik-level>
+      </label>
+      <ul class="ik-meadow-tool-trio__moves" data-ik-movelist></ul>
+      <p class="ik-meadow-tool-trio__readout" data-ik-setout aria-live="polite"></p>
+    </div>
+
+    <div class="ik-meadow-tool-trio__panel" role="tabpanel" id="ik-mtt-p2" aria-labelledby="ik-mtt-t2" data-ik-panel="gifts" hidden>
+      <p class="ik-meadow-tool-trio__hint">Today is <strong data-ik-todaytext></strong>. Claim a live gift to get its ticket code for the in-game mailbox.</p>
+      <ul class="ik-meadow-tool-trio__gifts" data-ik-giftlist></ul>
+      <p class="ik-meadow-tool-trio__readout" data-ik-ticket aria-live="polite">No ticket yet. Claim something shiny!</p>
+    </div>
+
+    <div class="ik-meadow-tool-trio__panel" role="tabpanel" id="ik-mtt-p3" aria-labelledby="ik-mtt-t3" data-ik-panel="eggs" hidden>
+      <div class="ik-meadow-tool-trio__eggpick" role="group" aria-label="Egg kind">
+        <button class="ik-meadow-tool-trio__chip" type="button" data-ik-egg="0" aria-pressed="true">Speckled</button>
+        <button class="ik-meadow-tool-trio__chip" type="button" data-ik-egg="1" aria-pressed="false">Striped</button>
+        <button class="ik-meadow-tool-trio__chip" type="button" data-ik-egg="2" aria-pressed="false">Cloudy</button>
+      </div>
+      <div class="ik-meadow-tool-trio__eggbox">
+        <svg class="ik-meadow-tool-trio__egg" viewBox="0 0 120 150" data-ik-eggsvg data-ik-kind="0" role="img" aria-label="Your egg">
+          <ellipse class="ik-meadow-tool-trio__shell" cx="60" cy="82" rx="46" ry="60"/>
+          <g class="ik-meadow-tool-trio__deco ik-meadow-tool-trio__deco--0">
+            <circle cx="40" cy="60" r="5"/><circle cx="72" cy="48" r="4"/><circle cx="82" cy="86" r="6"/><circle cx="48" cy="104" r="5"/><circle cx="66" cy="124" r="4"/><circle cx="30" cy="88" r="3"/>
+          </g>
+          <g class="ik-meadow-tool-trio__deco ik-meadow-tool-trio__deco--1">
+            <path d="M20 66 Q60 80 100 62 M16 90 Q60 106 104 86 M22 114 Q60 128 98 112"/>
+          </g>
+          <g class="ik-meadow-tool-trio__deco ik-meadow-tool-trio__deco--2">
+            <ellipse cx="44" cy="62" rx="16" ry="8"/><ellipse cx="78" cy="92" rx="18" ry="9"/><ellipse cx="46" cy="116" rx="14" ry="7"/>
+          </g>
+          <path class="ik-meadow-tool-trio__crack" d="M36 54 L52 66 L46 78 L64 88 L56 100 L74 112"/>
+        </svg>
+        <div class="ik-meadow-tool-trio__eggside">
+          <label class="ik-meadow-tool-trio__slider">Steps walked <output data-ik-stepsout>1200</output> / <span data-ik-need>3000</span>
+            <input type="range" min="0" max="5000" step="100" value="1200" data-ik-steps>
+          </label>
+          <div class="ik-meadow-tool-trio__meter" role="progressbar" aria-label="Hatch progress" aria-valuemin="0" aria-valuemax="100" aria-valuenow="40" data-ik-meter><i data-ik-meterfill></i></div>
+          <ul class="ik-meadow-tool-trio__odds" data-ik-odds></ul>
+          <button class="ik-meadow-tool-trio__go" type="button" data-ik-peek>Peek inside</button>
+          <p class="ik-meadow-tool-trio__readout" data-ik-eggout aria-live="polite"></p>
+        </div>
+      </div>
+    </div>
+  </div>
+  <footer class="ik-meadow-tool-trio__foot">&#9829; made with clover and spreadsheets &middot; send me typos via the guestbook</footer>
+</section>
+<!-- ik:end -->
+</main>
+<script src="script.js"></script>
+</body>
+</html>

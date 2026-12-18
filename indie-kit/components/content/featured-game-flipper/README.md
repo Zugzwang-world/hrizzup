@@ -33,6 +33,6 @@ The script shows one slide at a time (`hidden` on the others), wraps around at b
 Buttons are labelled, arrow keys work, slides are announced politely, scenes have text alternatives.
 
 ## Remix ideas
-- Game Boy green screen with a plastic bezel.
+- Pea-green handheld LCD screen with a plastic bezel.
 - Trading-card style with a holo foil title.
 - Book cover shelf with page-turn flips.

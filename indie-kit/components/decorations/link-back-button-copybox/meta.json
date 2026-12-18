@@ -1,0 +1,29 @@
+{
+  "id": "decorations/link-back-button-copybox",
+  "name": "Link-back 88x31 button with copy box",
+  "category": "decorations",
+  "pattern": "buttons-88x31-set",
+  "summary": "One big drawn 88x31 site button with a colour picker and a copy-the-code box so visitors can link back.",
+  "tags": ["88x31", "button", "link-back", "badge", "copy", "sidebar"],
+  "aesthetics": ["web1", "90s", "pixel"],
+  "provenance": "observed",
+  "sources": [{"site": "14-4ml.net", "url": "https://14-4ml.net/home.html", "note": "A single 88x31 site button sat in the main column so visitors can link back to the site."}],
+  "tokens": {
+    "--ik-font": "font of everything",
+    "--ik-unit": "size of one button pixel",
+    "--ik-btn-bg": "button gradient bottom",
+    "--ik-btn-bg2": "button gradient top",
+    "--ik-btn-ink": "button text and wing colour",
+    "--ik-btn-accent": "button name and body colour",
+    "--ik-btn-spot": "wing spot colour",
+    "--ik-panel": "copy box background",
+    "--ik-panel-ink": "copy box text",
+    "--ik-light": "bevel highlight",
+    "--ik-dark": "bevel shadow",
+    "--ik-wall": "display area colour"
+  },
+  "slots": ["site name", "site url", "button file name", "button name and tagline", "lead text"],
+  "js": true,
+  "motion": "none",
+  "a11y": "Labelled button and code box, radio group for colour, polite status after copying, visible focus; nothing animates."
+}

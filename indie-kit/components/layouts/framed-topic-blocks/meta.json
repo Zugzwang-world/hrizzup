@@ -1,0 +1,28 @@
+{
+  "id": "layouts/framed-topic-blocks",
+  "name": "Framed topic blocks",
+  "category": "layouts",
+  "pattern": "index-card-grid",
+  "summary": "A dark cabinet of twelve gilt-framed square pictures, each linking to a topic, with a lowercase label and a one-line tagline.",
+  "tags": ["index", "grid", "topics", "frames", "thumbnails", "lowercase", "gallery"],
+  "aesthetics": ["gothic", "handmade", "minimal"],
+  "provenance": "observed",
+  "sources": [
+    { "site": "incessantpain.neocities.org", "url": "https://incessantpain.neocities.org/", "note": "The home page is about a dozen topic blocks, each a framed square thumbnail with a name and a short lowercase tagline." }
+  ],
+  "tokens": {
+    "--ik-bg": "page colour",
+    "--ik-ink": "text colour",
+    "--ik-muted": "tagline colour",
+    "--ik-frame": "frame gilt",
+    "--ik-frame-dark": "frame shadow edge",
+    "--ik-accent": "hover and pick colour",
+    "--ik-heading-font": "heading font",
+    "--ik-body-font": "body font"
+  },
+  "slots": ["title and sub line", "twelve topics: picture, label, tagline, link"],
+  "js": true,
+  "motion": "css",
+  "a11y": "Each frame is one link with a text label and tagline, pictures are decorative; the surprise button moves focus to the chosen link; hover lift is removed under reduced motion.",
+  "seen_on": []
+}

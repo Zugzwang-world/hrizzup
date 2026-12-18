@@ -48,8 +48,8 @@
       REVIEWS[y].forEach((r) => {
         const t = document.createElement('table');
         t.className = P + '__entry';
-        t.innerHTML = '<caption>' + r[0] + '</caption><tbody><tr><td class="' + P + '__cover" rowspan="3">' + r[0].split(' ')[0].toUpperCase() +
-          '</td><th>Developer</th><th>Year</th><th>Platform</th></tr><tr><td>' + r[1] + '</td><td>' + r[2] + '</td><td>' + r[3] +
+        t.innerHTML = '<caption>' + r[0] + '</caption><tbody><tr><td class="' + P + '__cover ' + P + '__cover--' + r[0].split(' ')[0].toLowerCase() + '" rowspan="3"><span>' + r[0].split(' ')[0].toUpperCase() +
+          '</span></td><th>Developer</th><th>Year</th><th>Platform</th></tr><tr><td>' + r[1] + '</td><td>' + r[2] + '</td><td>' + r[3] +
           '</td></tr><tr><td colspan="3">' + r[4] + '</td></tr></tbody>';
         box.appendChild(t);
       });

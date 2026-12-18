@@ -38,4 +38,4 @@ Film layers are `aria-hidden` and ignore the pointer. The card is cream on near-
 ## Remix ideas
 - Black-and-white silent-film version with a heavier vignette and title cards.
 - Faded VHS holiday tape: warm colours, a date stamp in the corner, tracking lines.
-- Polaroid-wash version where the grain is coloured and the vignette is cream.
+- Snapshot-wash version where the grain is coloured and the vignette is cream.

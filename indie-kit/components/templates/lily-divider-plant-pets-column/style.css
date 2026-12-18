@@ -1,0 +1,121 @@
+/* Demo backdrop: a faint gingham of sage and cream. */
+.ik-demo { margin: 0; }
+.ik-demo__stage {
+  min-height: 100vh;
+  padding: 18px 10px;
+  box-sizing: border-box;
+  background-color: #e6edd9;
+  background-image:
+    linear-gradient(90deg, #d7e2c6 50%, transparent 50%),
+    linear-gradient(#d7e2c6 50%, transparent 50%);
+  background-size: 28px 28px;
+}
+
+.ik-lily-divider-plant-pets-column {
+  --ik-page: #fbf7ea;
+  --ik-surface: #fffdf4;
+  --ik-ink: #3f4a34;
+  --ik-muted: #667057;
+  --ik-accent: #5f8a4e;
+  --ik-accent-2: #d9a441;
+  --ik-border: #b7c9a8;
+  --ik-heading-font: Georgia, "Times New Roman", serif;
+  --ik-font: "Trebuchet MS", "Segoe UI", sans-serif;
+  --ik-sway: 4s;
+  box-sizing: border-box;
+  width: min(100%, 640px);
+  margin: 0 auto;
+  padding: 16px 18px 22px;
+  background: var(--ik-page);
+  color: var(--ik-ink);
+  font-family: var(--ik-font);
+  font-size: 15px;
+  line-height: 1.55;
+  border: 2px dashed var(--ik-border);
+  outline: 6px solid var(--ik-page);
+  box-shadow: 0 0 0 8px var(--ik-border);
+  text-align: center;
+}
+.ik-lily-divider-plant-pets-column *, .ik-lily-divider-plant-pets-column *::before, .ik-lily-divider-plant-pets-column *::after { box-sizing: border-box; }
+.ik-lily-divider-plant-pets-column p { margin: 0 0 0.6em; }
+.ik-lily-divider-plant-pets-column :where(a) { color: var(--ik-accent); }
+.ik-lily-divider-plant-pets-column a:focus-visible, .ik-lily-divider-plant-pets-column button:focus-visible {
+  outline: 3px solid var(--ik-accent-2); outline-offset: 2px;
+}
+
+.ik-lily-divider-plant-pets-column__header { display: grid; grid-template-columns: auto 1fr; gap: 6px 12px; align-items: center; text-align: left; }
+.ik-lily-divider-plant-pets-column__home { width: 52px; height: 58px; display: block; padding: 4px; border: 2px solid var(--ik-border); border-radius: 12px; background: var(--ik-surface); transition: transform 0.25s; }
+.ik-lily-divider-plant-pets-column__home:hover { transform: rotate(-6deg) scale(1.06); }
+.ik-lily-divider-plant-pets-column__home svg { width: 100%; height: 100%; display: block; }
+.ik-lily-divider-plant-pets-column__title { margin: 0; font: italic 700 clamp(1.7rem, 6vw, 2.5rem)/1.05 var(--ik-heading-font); color: var(--ik-accent); }
+.ik-lily-divider-plant-pets-column__tagline { margin: 2px 0 0; color: var(--ik-muted); }
+.ik-lily-divider-plant-pets-column__nav { grid-column: 1 / -1; display: flex; flex-wrap: wrap; justify-content: center; gap: 4px 6px; margin-top: 8px; padding: 6px; border-block: 2px dotted var(--ik-border); }
+.ik-lily-divider-plant-pets-column__navlink {
+  padding: 2px 12px; border-radius: 99px; text-decoration: none; background: var(--ik-surface); border: 1.5px solid var(--ik-border); font-size: 14px;
+}
+.ik-lily-divider-plant-pets-column__navlink:hover { background: #eef4e2; }
+.ik-lily-divider-plant-pets-column__navlink[aria-current="page"] { background: var(--ik-accent); color: #fff; border-color: var(--ik-accent); }
+.ik-lily-divider-plant-pets-column__wip { padding: 2px 10px; font-size: 12px; font-style: italic; color: #7a5a14; background: #fbe9b6; border-radius: 4px; }
+
+.ik-lily-divider-plant-pets-column__divider { display: block; width: min(220px, 70%); height: auto; margin: 10px auto; }
+
+.ik-lily-divider-plant-pets-column__heading { margin: 4px 0 10px; font: italic 400 1.3rem var(--ik-heading-font); color: var(--ik-accent); }
+.ik-lily-divider-plant-pets-column__card {
+  display: grid; grid-template-columns: 96px 1fr; gap: 8px 14px; text-align: left; padding: 14px;
+  background: var(--ik-surface); border: 2px solid var(--ik-border); border-radius: 10px;
+}
+.ik-lily-divider-plant-pets-column__portrait { width: 96px; height: 96px; border: 3px double var(--ik-border); border-radius: 50%; overflow: hidden; align-self: start; }
+.ik-lily-divider-plant-pets-column__portrait svg { width: 100%; height: 100%; display: block; }
+.ik-lily-divider-plant-pets-column__facts { margin: 0; display: grid; grid-template-columns: auto 1fr; gap: 2px 10px; font-size: 14px; }
+.ik-lily-divider-plant-pets-column__facts dt { color: var(--ik-accent); font-weight: 700; }
+.ik-lily-divider-plant-pets-column__facts dd { margin: 0; }
+.ik-lily-divider-plant-pets-column__bio { grid-column: 1 / -1; margin: 6px 0 0; }
+
+.ik-lily-divider-plant-pets-column__note { color: var(--ik-muted); font-size: 14px; }
+.ik-lily-divider-plant-pets-column__petlist { list-style: none; margin: 0; padding: 0; display: grid; grid-template-columns: repeat(3, 1fr); gap: 10px; }
+.ik-lily-divider-plant-pets-column__pet {
+  padding: 10px 8px; background: var(--ik-surface); border: 2px solid var(--ik-border); border-radius: 10px;
+  display: flex; flex-direction: column; align-items: center;
+}
+.ik-lily-divider-plant-pets-column__potsvg { width: 84px; height: auto; overflow: visible; }
+.ik-lily-divider-plant-pets-column__plant { transform-box: fill-box; transform-origin: 50% 100%; animation: ik-lily-divider-plant-pets-column-sway var(--ik-sway) ease-in-out infinite; transition: transform 0.6s; }
+.ik-lily-divider-plant-pets-column__pet[data-stage="0"] .ik-lily-divider-plant-pets-column__plant { transform: scale(0.8); }
+.ik-lily-divider-plant-pets-column__pet[data-stage="1"] .ik-lily-divider-plant-pets-column__plant { transform: scale(1); }
+.ik-lily-divider-plant-pets-column__pet[data-stage="2"] .ik-lily-divider-plant-pets-column__plant { transform: scale(1.15); }
+.ik-lily-divider-plant-pets-column__pet[data-stage="3"] .ik-lily-divider-plant-pets-column__plant { transform: scale(1.3); }
+.ik-lily-divider-plant-pets-column__pet[data-stage="0"] .ik-lily-divider-plant-pets-column__plant { filter: saturate(0.5); }
+.ik-lily-divider-plant-pets-column__petname { margin: 4px 0 2px; font: 700 1rem var(--ik-heading-font); }
+.ik-lily-divider-plant-pets-column__petname small { display: block; font: 400 12px var(--ik-font); color: var(--ik-muted); }
+.ik-lily-divider-plant-pets-column__petmood { font-size: 13px; margin: 0 0 6px; }
+.ik-lily-divider-plant-pets-column__petmood output { display: block; }
+.ik-lily-divider-plant-pets-column__water, .ik-lily-divider-plant-pets-column__reset {
+  font: 700 13px var(--ik-font); padding: 4px 14px; cursor: pointer; border-radius: 99px;
+  border: 2px solid var(--ik-accent); background: var(--ik-accent); color: #fff;
+}
+.ik-lily-divider-plant-pets-column__water:hover { background: #4d7640; }
+.ik-lily-divider-plant-pets-column__reset { background: transparent; color: var(--ik-accent); margin-top: 10px; }
+.ik-lily-divider-plant-pets-column__reset:hover { background: #eef4e2; }
+
+.ik-lily-divider-plant-pets-column__stampgrid { list-style: none; margin: 0; padding: 0; display: flex; flex-wrap: wrap; justify-content: center; gap: 10px; }
+.ik-lily-divider-plant-pets-column__stamp { width: 99px; height: 56px; }
+.ik-lily-divider-plant-pets-column__stamp a { display: block; width: 99px; height: 56px; padding: 0; transition: transform 0.2s; filter: drop-shadow(1px 2px 0 #00000022); }
+.ik-lily-divider-plant-pets-column__stamp a:hover, .ik-lily-divider-plant-pets-column__stamp a:focus-visible { transform: translateY(-3px) rotate(-2deg); }
+.ik-lily-divider-plant-pets-column__stamp svg { display: block; width: 99px; height: 56px; border: 3px solid #fffdf4; outline: 1px dashed var(--ik-border); }
+
+.ik-lily-divider-plant-pets-column__footer { color: var(--ik-muted); }
+.ik-lily-divider-plant-pets-column__small { font-size: 12px; }
+
+@keyframes ik-lily-divider-plant-pets-column-sway {
+  0%, 100% { rotate: -2deg; }
+  50% { rotate: 2deg; }
+}
+@media (max-width: 520px) {
+  .ik-lily-divider-plant-pets-column__petlist { grid-template-columns: 1fr; }
+  .ik-lily-divider-plant-pets-column__card { grid-template-columns: 1fr; justify-items: center; }
+  .ik-lily-divider-plant-pets-column__facts { justify-self: stretch; }
+}
+@media (prefers-reduced-motion: reduce) {
+  .ik-lily-divider-plant-pets-column__plant { animation: none; transition: none; }
+  .ik-lily-divider-plant-pets-column__home, .ik-lily-divider-plant-pets-column__stamp a { transition: none; }
+}
+.ik-lily-divider-plant-pets-column__defs { position: absolute; width: 0; height: 0; }

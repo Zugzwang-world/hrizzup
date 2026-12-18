@@ -22,12 +22,11 @@
       const wide = w >= min;
       widthOut.textContent = min + ' px (you: ' + w + ')';
       mark(widthRow, wide);
-      const ua = navigator.userAgent || '';
-      const fox = /firefox/i.test(ua);
-      browserOut.textContent = fox ? 'Firefox (you: yes!)' : 'Firefox (you: other)';
-      mark(browserRow, fox);
+      const modern = !!(window.CSS && CSS.supports && CSS.supports('display', 'grid') && CSS.supports('aspect-ratio', '1'));
+      browserOut.textContent = modern ? 'any fresh one (you: yes!)' : 'any fresh one (you: vintage)';
+      mark(browserRow, modern);
       live.textContent = (wide ? 'Your window is roomy enough. ' : 'Squeezy! This site wants ' + min + ' px. ') +
-        (fox ? 'Nice browser.' : 'Any browser works, honest, but the fox is happiest.');
+        (modern ? 'Your browser is fresh and crunchy.' : 'Older browser? It mostly works, honest, the sidebars just sulk.');
     };
 
     measure();

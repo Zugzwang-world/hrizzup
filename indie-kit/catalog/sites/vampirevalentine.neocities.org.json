@@ -1,0 +1,44 @@
+{
+  "title": "vampire valentine",
+  "fetched": [
+    "https://vampirevalentine.neocities.org/"
+  ],
+  "summary": "An artist's link hub with a deliberately lowercase informal tone. Minimal menu grouped by me, you and links out.",
+  "aesthetics": [
+    "lowercase",
+    "minimal",
+    "artist"
+  ],
+  "palette": [],
+  "fonts": [],
+  "layout": "Three titled link groups then footer.",
+  "elements": [
+    {
+      "pattern": "sidebar-link-boxes",
+      "category": "navigation",
+      "where": "https://vampirevalentine.neocities.org/",
+      "desc": "Three groups labelled me, you, links out; site pages split into about-me versus for-visitor pages.",
+      "standout": true
+    },
+    {
+      "pattern": "badge-best-viewed",
+      "category": "decorations",
+      "where": "https://vampirevalentine.neocities.org/",
+      "desc": "Footer: hosted by Neocities, best viewed at 2560x1440 in Chrome.",
+      "standout": false
+    },
+    {
+      "pattern": "footer-link-bar",
+      "category": "navigation",
+      "where": "https://vampirevalentine.neocities.org/",
+      "desc": "Small-print footer with years and host.",
+      "standout": false
+    }
+  ],
+  "third_party": [
+    "Neocities"
+  ],
+  "notable": "Menu grouped as me / you / links out.",
+  "site": "vampirevalentine.neocities.org",
+  "url": "https://vampirevalentine.neocities.org"
+}

@@ -1,0 +1,27 @@
+{
+  "id": "templates/pixel-animator-player-blog-home",
+  "name": "Pixel animator player and blog home",
+  "category": "templates",
+  "pattern": "home-page-template",
+  "summary": "A cheerful pixel-art animator's homepage: starry welcome banner, working chiptune player with three skins, now-playing line, newsletter, blog post, changelog and banner-ad invite.",
+  "tags": ["animator", "music player", "blog", "newsletter", "pixel", "changelog", "banner ad"],
+  "aesthetics": ["pixel", "arcade", "handmade"],
+  "provenance": "observed",
+  "sources": [{"site": "tofokyo.com", "url": "https://tofokyo.com", "note": "Borrows the order of a welcome banner with stars, an announcement line, an embedded music player, a newsletter prompt, a blog post, a short update list and an invitation to place banner ads."}],
+  "tokens": {
+    "--ik-bg": "page panel colour",
+    "--ik-surface": "boxes and cards",
+    "--ik-text": "text and dark outlines of text",
+    "--ik-accent": "highlights and active nav",
+    "--ik-border": "chunky outlines and shadows",
+    "--ik-sun": "banner and button yellow",
+    "--ik-sky": "welcome banner and ad box blue",
+    "--ik-font-head": "heading font",
+    "--ik-font-body": "body font"
+  },
+  "slots": ["welcome banner", "navigation", "announcement", "music player", "now playing", "newsletter", "blog post", "site updates", "banner ad invitation", "footer"],
+  "js": true,
+  "motion": "css",
+  "a11y": "Player controls are real buttons with labels, the volume is a range input, the track list shows aria-current; sound starts only after pressing play; the star twinkle and level bars are static under reduced motion.",
+  "seen_on": []
+}

@@ -1,0 +1,49 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Underscore and bang headings - indie-kit</title>
+<link rel="stylesheet" href="style.css">
+</head>
+<body class="ik-demo">
+<main class="ik-demo__stage">
+<!-- ik:start -->
+<div class="ik-underscore-bang-headings">
+  <section class="ik-underscore-bang-headings__block">
+    <h2 class="ik-underscore-bang-headings__h" data-frame="bang" aria-label="Mothlight news"><span class="ik-underscore-bang-headings__deco" aria-hidden="true">!!_</span><span class="ik-underscore-bang-headings__w">MOTHLIGHT</span><span class="ik-underscore-bang-headings__deco" aria-hidden="true">__</span><span class="ik-underscore-bang-headings__w">NEWS</span><span class="ik-underscore-bang-headings__deco" aria-hidden="true">_!!</span></h2>
+    <p class="ik-underscore-bang-headings__p">Tape 9 is finally mastered. The b-side hiss stays. We checked.</p>
+  </section>
+  <section class="ik-underscore-bang-headings__block">
+    <h2 class="ik-underscore-bang-headings__h" data-frame="dots" aria-label="Mothlight works"><span class="ik-underscore-bang-headings__deco" aria-hidden="true">.._</span><span class="ik-underscore-bang-headings__w">MOTHLIGHT</span><span class="ik-underscore-bang-headings__deco" aria-hidden="true">__</span><span class="ik-underscore-bang-headings__w">WORKS</span><span class="ik-underscore-bang-headings__deco" aria-hidden="true">_...</span></h2>
+    <p class="ik-underscore-bang-headings__p">Zines, stickers, one (1) haunted stapler. All hand-assembled in a shed.</p>
+  </section>
+  <section class="ik-underscore-bang-headings__block">
+    <h2 class="ik-underscore-bang-headings__h" data-frame="arrows" aria-label="Mothlight transmissions"><span class="ik-underscore-bang-headings__deco" aria-hidden="true">&gt;&gt;_</span><span class="ik-underscore-bang-headings__w">MOTHLIGHT</span><span class="ik-underscore-bang-headings__deco" aria-hidden="true">__</span><span class="ik-underscore-bang-headings__w">TRANSMISSIONS</span><span class="ik-underscore-bang-headings__deco" aria-hidden="true">_&lt;&lt;</span></h2>
+    <p class="ik-underscore-bang-headings__p">Late-night notes from the radio room. Reply by postcard only.</p>
+  </section>
+  <form class="ik-underscore-bang-headings__lab" aria-label="Make your own heading">
+    <p class="ik-underscore-bang-headings__lab-title">:: heading press ::</p>
+    <label class="ik-underscore-bang-headings__field">first word <input type="text" name="a" value="YOUR" maxlength="14" autocomplete="off"></label>
+    <label class="ik-underscore-bang-headings__field">second word <input type="text" name="b" value="PAGE" maxlength="14" autocomplete="off"></label>
+    <label class="ik-underscore-bang-headings__field">frame
+      <select name="frame">
+        <option value="bang">!! bang</option>
+        <option value="dots">.. dots</option>
+        <option value="arrows">&gt;&gt; arrows</option>
+        <option value="tilde">~~ tilde</option>
+        <option value="plus">+* plus</option>
+      </select>
+    </label>
+    <div class="ik-underscore-bang-headings__out" role="group" aria-label="Preview">
+      <h2 class="ik-underscore-bang-headings__h ik-underscore-bang-headings__h--live" data-frame="bang"></h2>
+    </div>
+    <button type="button" class="ik-underscore-bang-headings__copy">copy as text</button>
+    <span class="ik-underscore-bang-headings__note" role="status"></span>
+  </form>
+</div>
+<!-- ik:end -->
+</main>
+<script src="script.js"></script>
+</body>
+</html>

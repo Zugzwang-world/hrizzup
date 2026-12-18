@@ -5,16 +5,7 @@ A webring bar with the ring's name, your position in it, and previous, random an
 The strip every webring member pastes into their footer so visitors can wander to the neighbouring site. This demo is a sunset-grid vaporwave version that hops between seven invented sites.
 
 ## Seen on
-Common indie-web pattern.
-
-Our survey of popular Neocities sites saw versions of it on:
-
-- [avenue.neocities.org](https://avenue.neocities.org/) - Previous/random/next link sets for several rings and arrow-style prev/next for another.
-- [caitsith.neocities.org](https://caitsith.neocities.org/) - Ghostring bar with previous, home and next links plus a second prev, rand, next text row.
-- [foggybear42.site](https://foggybear42.site/) - Sanrio webring block with previous and next arrow images around a central character image and a what's-this link.
-- [frammyjammy.com](https://frammyjammy.com/) - Footer link to a web-ring membership and a random-site link.
-- [kelprot.neocities.org](https://kelprot.neocities.org/home.html) - Prev, random, next ring row.
-- [neonaut.neocities.org](https://neonaut.neocities.org/) - Four small image buttons: previous, main, random, next.
+Common indie-web pattern; no single source.
 
 ## Anatomy
 - `.ik-webring-nav-bar` - root `<nav>` holding the ring settings

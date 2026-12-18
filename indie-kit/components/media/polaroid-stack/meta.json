@@ -1,10 +1,10 @@
 {
   "id": "media/polaroid-stack",
-  "name": "Polaroid stack",
+  "name": "Snapshot stack",
   "category": "media",
   "pattern": "polaroid-stack",
   "summary": "A pile of tilted instant photos with handwritten captions; tuck the top card to the back or fan the pile out.",
-  "tags": ["polaroid", "photos", "stack", "captions", "scrapbook", "gallery"],
+  "tags": ["snapshot", "photos", "stack", "captions", "scrapbook", "gallery"],
   "aesthetics": ["handmade", "stationery", "zine"],
   "provenance": "common-pattern",
   "sources": [],

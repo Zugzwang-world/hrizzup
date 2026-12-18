@@ -1,0 +1,120 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Dandelion Postbox - cheerful butterfly spotlight home - indie-kit</title>
+<link rel="stylesheet" href="style.css">
+</head>
+<body class="ik-demo">
+<main class="ik-demo__stage">
+<!-- ik:start -->
+<div class="ik-butterfly-spotlight-stack-home">
+  <header class="ik-butterfly-spotlight-stack-home__banner">
+    <svg class="ik-butterfly-spotlight-stack-home__meadow" viewBox="0 0 600 70" preserveAspectRatio="none" aria-hidden="true">
+      <path d="M0 70V42q30-22 60-6t60-4 60 8 60-10 60 6 60-8 60 10 60-6 60 4 60-8v42z" fill="#7dc462"/>
+      <path d="M0 70V54q40-14 80 0t80-2 80 4 80-6 80 4 100-2v20z" fill="#5aa84a"/>
+      <g stroke="#3e8a34" stroke-width="2"><path d="M70 66V48M150 66V44M260 66V50M380 66V46M470 66V50M540 66V44"/></g>
+      <g fill="#fff6a8"><circle cx="70" cy="46" r="5"/><circle cx="150" cy="42" r="5"/><circle cx="260" cy="48" r="5"/><circle cx="380" cy="44" r="5"/><circle cx="470" cy="48" r="5"/><circle cx="540" cy="42" r="5"/></g>
+    </svg>
+    <h1 class="ik-butterfly-spotlight-stack-home__title">Dandelion Postbox</h1>
+    <p class="ik-butterfly-spotlight-stack-home__subtitle">bea's cheerful corner of the internet</p>
+  </header>
+
+  <section class="ik-butterfly-spotlight-stack-home__intro" aria-labelledby="ik-butterfly-spotlight-stack-home-intro">
+    <h2 class="ik-butterfly-spotlight-stack-home__h" id="ik-butterfly-spotlight-stack-home-intro">hi hi, welcome in!</h2>
+    <p>this is where i keep things: my updates, a clap button for good days, the butterfly of the week and a to-do list that's honestly doing its best. sit anywhere, the kettle's on, the cat is a bit sticky.</p>
+    <div class="ik-butterfly-spotlight-stack-home__counter" aria-label="Visitor counter">
+      <span class="ik-butterfly-spotlight-stack-home__counter-label">you are visitor</span>
+      <output class="ik-butterfly-spotlight-stack-home__led" aria-live="off"></output>
+    </div>
+  </section>
+
+  <div class="ik-butterfly-spotlight-stack-home__row">
+    <section class="ik-butterfly-spotlight-stack-home__claps" aria-labelledby="ik-butterfly-spotlight-stack-home-claps">
+      <h2 class="ik-butterfly-spotlight-stack-home__h" id="ik-butterfly-spotlight-stack-home-claps">send a clap</h2>
+      <p class="ik-butterfly-spotlight-stack-home__small">had a nice time? tap to cheer!</p>
+      <div class="ik-butterfly-spotlight-stack-home__clap-wrap">
+        <button class="ik-butterfly-spotlight-stack-home__clap" type="button" aria-label="Send a clap"><span class="ik-butterfly-spotlight-stack-home__clap-icon" aria-hidden="true">&#10026;</span> clap</button>
+        <span class="ik-butterfly-spotlight-stack-home__clap-total"><b class="ik-butterfly-spotlight-stack-home__clap-count">0</b> claps</span>
+        <span class="ik-butterfly-spotlight-stack-home__burst" aria-hidden="true"></span>
+      </div>
+    </section>
+
+    <section class="ik-butterfly-spotlight-stack-home__status" aria-labelledby="ik-butterfly-spotlight-stack-home-status">
+      <h2 class="ik-butterfly-spotlight-stack-home__h" id="ik-butterfly-spotlight-stack-home-status">status &amp; mood</h2>
+      <p class="ik-butterfly-spotlight-stack-home__status-line"><b>bea is:</b> <span class="ik-butterfly-spotlight-stack-home__status-text">repotting a very dramatic fern</span></p>
+      <form class="ik-butterfly-spotlight-stack-home__status-form">
+        <label class="ik-butterfly-spotlight-stack-home__sr" for="ik-butterfly-spotlight-stack-home-status-in">New status</label>
+        <input id="ik-butterfly-spotlight-stack-home-status-in" type="text" maxlength="60" placeholder="change my status...">
+        <button type="submit">set</button>
+      </form>
+      <div class="ik-butterfly-spotlight-stack-home__moods" role="group" aria-label="Mood">
+        <button type="button" data-mood="happy" aria-pressed="true">:D</button>
+        <button type="button" data-mood="calm" aria-pressed="false">:)</button>
+        <button type="button" data-mood="meh" aria-pressed="false">:|</button>
+        <button type="button" data-mood="tired" aria-pressed="false">-_-</button>
+        <button type="button" data-mood="sad" aria-pressed="false">:(</button>
+      </div>
+      <p class="ik-butterfly-spotlight-stack-home__mood-text">mood: <b class="ik-butterfly-spotlight-stack-home__mood-name">sunny and a bit silly</b></p>
+    </section>
+  </div>
+
+  <section class="ik-butterfly-spotlight-stack-home__spotlight" aria-labelledby="ik-butterfly-spotlight-stack-home-spot">
+    <h2 class="ik-butterfly-spotlight-stack-home__h" id="ik-butterfly-spotlight-stack-home-spot">butterfly of the week</h2>
+    <div class="ik-butterfly-spotlight-stack-home__spot-box">
+      <div class="ik-butterfly-spotlight-stack-home__fly" aria-hidden="true">
+        <svg viewBox="0 0 120 100">
+          <g class="ik-butterfly-spotlight-stack-home__wing ik-butterfly-spotlight-stack-home__wing--l">
+            <path d="M60 46 C40 8 8 4 6 30 C4 48 30 52 58 52z" class="ik-butterfly-spotlight-stack-home__fore"/>
+            <path d="M58 52 C30 54 14 70 24 88 C36 98 54 80 60 58z" class="ik-butterfly-spotlight-stack-home__hind"/>
+            <circle cx="26" cy="28" r="6" class="ik-butterfly-spotlight-stack-home__dot"/><circle cx="30" cy="76" r="4" class="ik-butterfly-spotlight-stack-home__dot"/>
+          </g>
+          <g class="ik-butterfly-spotlight-stack-home__wing ik-butterfly-spotlight-stack-home__wing--r">
+            <path d="M60 46 C80 8 112 4 114 30 C116 48 90 52 62 52z" class="ik-butterfly-spotlight-stack-home__fore"/>
+            <path d="M62 52 C90 54 106 70 96 88 C84 98 66 80 60 58z" class="ik-butterfly-spotlight-stack-home__hind"/>
+            <circle cx="94" cy="28" r="6" class="ik-butterfly-spotlight-stack-home__dot"/><circle cx="90" cy="76" r="4" class="ik-butterfly-spotlight-stack-home__dot"/>
+          </g>
+          <rect x="57" y="34" width="6" height="42" rx="3" class="ik-butterfly-spotlight-stack-home__body"/>
+          <path d="M58 34 C54 20 46 14 42 14 M62 34 C66 20 74 14 78 14" fill="none" class="ik-butterfly-spotlight-stack-home__feeler"/>
+        </svg>
+      </div>
+      <dl class="ik-butterfly-spotlight-stack-home__facts">
+        <dt>species</dt><dd class="ik-butterfly-spotlight-stack-home__sp-name">Lemon Quilted Skipper</dd>
+        <dt>wingspan</dt><dd class="ik-butterfly-spotlight-stack-home__sp-span">3.4 cm</dd>
+        <dt>lives</dt><dd class="ik-butterfly-spotlight-stack-home__sp-home">sunny verges and the edges of allotments</dd>
+        <dt>fun fact</dt><dd class="ik-butterfly-spotlight-stack-home__sp-note">the pattern on its wings looks like a patchwork blanket, and it sleeps with them folded.</dd>
+      </dl>
+    </div>
+    <button class="ik-butterfly-spotlight-stack-home__next" type="button">next butterfly</button>
+  </section>
+
+  <section class="ik-butterfly-spotlight-stack-home__updates" aria-labelledby="ik-butterfly-spotlight-stack-home-upd">
+    <h2 class="ik-butterfly-spotlight-stack-home__h" id="ik-butterfly-spotlight-stack-home-upd">what's new</h2>
+    <ul class="ik-butterfly-spotlight-stack-home__log">
+      <li><b>dec 16</b> added the butterfly of the week box, finally!</li>
+      <li><b>dec 08</b> clap button now remembers your claps (just on your own computer)</li>
+      <li><b>nov 27</b> new banner. the meadow has more daisies.</li>
+      <li><b>nov 11</b> fixed a typo in my own name. twice.</li>
+    </ul>
+  </section>
+
+  <section class="ik-butterfly-spotlight-stack-home__todo" aria-labelledby="ik-butterfly-spotlight-stack-home-todo">
+    <h2 class="ik-butterfly-spotlight-stack-home__h" id="ik-butterfly-spotlight-stack-home-todo">to do</h2>
+    <form class="ik-butterfly-spotlight-stack-home__todo-form">
+      <label class="ik-butterfly-spotlight-stack-home__sr" for="ik-butterfly-spotlight-stack-home-todo-in">New to-do</label>
+      <input id="ik-butterfly-spotlight-stack-home-todo-in" type="text" maxlength="60" placeholder="something small and nice...">
+      <button type="submit">add</button>
+    </form>
+    <ul class="ik-butterfly-spotlight-stack-home__todo-list"></ul>
+    <p class="ik-butterfly-spotlight-stack-home__empty">nothing here right now. go and look at a butterfly.</p>
+    <button class="ik-butterfly-spotlight-stack-home__clear" type="button" hidden>clear done</button>
+  </section>
+
+  <footer class="ik-butterfly-spotlight-stack-home__footer">made with a lot of tea &bull; <a href="#">sign my guestbook</a> &bull; <a href="#">back to top</a></footer>
+</div>
+<!-- ik:end -->
+</main>
+<script src="script.js"></script>
+</body>
+</html>

@@ -172,8 +172,9 @@
 .ik-pixel-icon-list-hub__next:active,
 .ik-pixel-icon-list-hub__wake:active { transform: translate(3px, 3px); box-shadow: none; }
 .ik-pixel-icon-list-hub__close {
-  display: block;
-  margin: 8px auto 0;
+  position: absolute;
+  top: 8px;
+  right: max(8px, calc(50% - 182px));
   width: 26px;
   height: 26px;
   font: bold 0.95rem var(--ik-heading-font);

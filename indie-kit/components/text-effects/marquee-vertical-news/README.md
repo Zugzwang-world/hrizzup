@@ -5,11 +5,7 @@ A newspaper-styled box of headlines that scrolls upward forever and stops when y
 The "what's new" scroller from a thousand home pages, done in CSS. Two copies of the list sit in a track that slides up by half its height, so the loop is seamless.
 
 ## Seen on
-Common indie-web pattern.
-
-Our survey of popular Neocities sites saw versions of it on:
-
-- [displayman.neocities.org](https://displayman.neocities.org/) - Fresh-news headline list in a scrolling-style block.
+Common indie-web pattern; no single source.
 
 ## Anatomy
 - `.ik-marquee-vertical-news` - root, tokens, paper frame

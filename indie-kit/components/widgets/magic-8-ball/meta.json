@@ -1,6 +1,6 @@
 {
   "id": "widgets/magic-8-ball",
-  "name": "Magic 8-ball",
+  "name": "Fortune eight-orb",
   "category": "widgets",
   "pattern": "magic-8-ball",
   "summary": "A glossy black fortune orb: type a question, shake it, and an answer floats up in the blue window with a small aside.",

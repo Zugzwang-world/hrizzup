@@ -1,0 +1,34 @@
+{
+  "id": "templates/welcome-note-latest-teasers",
+  "name": "Welcome note with latest teasers",
+  "category": "templates",
+  "pattern": "home-page-template",
+  "summary": "A notebook-ruled personal homepage: welcome note, flashing-pictures warning, editable current status, and teaser cards for the latest post and art.",
+  "tags": ["template", "personal", "welcome", "blog", "gallery", "status", "warning", "home-page"],
+  "aesthetics": ["handmade", "stationery", "minimal"],
+  "provenance": "observed",
+  "sources": [
+    {
+      "site": "linwood.neocities.org",
+      "url": "https://linwood.neocities.org",
+      "note": "Borrows the plain welcome heading with a what's-going-on-here subheading, a content warning about flashing pages, a current-status slot and teaser cards for the latest post and latest art."
+    }
+  ],
+  "tokens": {
+    "--ik-page": "notebook paper background",
+    "--ik-surface": "card background",
+    "--ik-text": "ink and outlines",
+    "--ik-accent": "terracotta accent",
+    "--ik-accent-2": "teal accent",
+    "--ik-highlight": "yellow highlight",
+    "--ik-link": "link colour",
+    "--ik-border": "outlines and shadows",
+    "--ik-heading-font": "heading font stack",
+    "--ik-font": "body font stack"
+  },
+  "slots": ["welcome", "warning", "now", "post", "art", "footer"],
+  "js": true,
+  "motion": "css",
+  "a11y": "Toggles use aria-pressed and aria-expanded; caption is a polite live region; labelled input; thumbnail lift is removed under reduced motion.",
+  "seen_on": []
+}

@@ -5,7 +5,7 @@ Rolling-digit visitor counter in a bevelled frame, with a label and a since-date
 The classic footer brag: a little mechanical counter that rolls up to your visitor number when the page loads. The units drum is a different colour, like a car odometer.
 
 ## Seen on
-Common indie-web pattern.
+Common indie-web pattern; no single source.
 
 ## Anatomy
 - `.ik-hit-counter-odometer` - root, holds the tokens and the `data-ik-*` settings

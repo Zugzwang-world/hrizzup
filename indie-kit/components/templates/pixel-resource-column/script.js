@@ -51,9 +51,13 @@
       copy.addEventListener('click', () => {
         box.focus();
         box.select();
-        let done = false;
-        try { done = navigator.clipboard ? (navigator.clipboard.writeText(box.value), true) : document.execCommand('copy'); } catch (err) { done = false; }
-        copy.textContent = done ? 'copied!' : 'press ctrl+c';
+        const say = (ok) => { copy.textContent = ok ? 'copied!' : 'press ctrl+c'; };
+        const fallback = () => { let ok = false; try { ok = document.execCommand('copy'); } catch (err) { ok = false; } say(ok); };
+        if (navigator.clipboard && navigator.clipboard.writeText) {
+          navigator.clipboard.writeText(box.value).then(() => say(true), fallback);
+        } else {
+          fallback();
+        }
       });
     }
 

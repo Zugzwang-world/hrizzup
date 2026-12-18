@@ -4,7 +4,7 @@
   "category": "toys",
   "pattern": "virtual-pet",
   "summary": "A handheld LCD pet you can feed, play with and put to sleep; it gets hungry, bored and tired over time.",
-  "tags": ["pet", "tamagotchi", "game", "feed", "sleep", "handheld"],
+  "tags": ["pet", "pocket-pet", "game", "feed", "sleep", "handheld"],
   "aesthetics": ["90s", "kawaii", "pixel"],
   "provenance": "common-pattern",
   "sources": [],

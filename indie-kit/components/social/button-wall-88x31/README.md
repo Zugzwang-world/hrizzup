@@ -5,16 +5,7 @@ A board of twelve neighbour buttons at the classic 88x31 size, each drawn in CSS
 The friends-and-neighbours page staple: a cluster of tiny banner buttons. Here there are no image files; each button is a coloured box with a CSS pattern (stripes, checks, dots, rays, bricks, stars...) and a text plate, all invented.
 
 ## Seen on
-Common indie-web pattern.
-
-Our survey of popular Neocities sites saw versions of it on:
-
-- [monsieurdoll.neocities.org](https://monsieurdoll.neocities.org/) - Wall of about 30 small buttons to neighbour sites.
-- [sweetheartmemory.neocities.org](https://sweetheartmemory.neocities.org/home) - Densest part of the page: a wrapping field of small badge buttons in varied sizes and styles.
-- [thenitpickycat.neocities.org](https://thenitpickycat.neocities.org/) - Grid of roughly a hundred 88x31 neighbour buttons in an 'Other Websites' box.
-- [xiokka.neocities.org](https://xiokka.neocities.org/) - Large grids of 88x31 and 100px button images from other sites, some animated, plus the author's own buttons.
-- [altalenae.neocities.org](https://altalenae.neocities.org/) - Row of 88x31 style badges for web history and community sites.
-- [badgraph1csghost.neocities.org](https://badgraph1csghost.neocities.org/) - Site Buttons section near the footer.
+Common indie-web pattern; no single source.
 
 ## Anatomy
 - `.ik-button-wall-88x31` - root board and token holder

@@ -1,0 +1,30 @@
+{
+  "id": "decorations/linkback-button-box",
+  "name": "Link-back button box",
+  "category": "decorations",
+  "pattern": "buttons-88x31-set",
+  "summary": "A single blinking 88x31 site button on a 'link to me' card, with zoom, freeze and a copy-the-code box.",
+  "tags": ["button", "88x31", "link-back", "badge", "copy", "neon"],
+  "aesthetics": ["web1", "90s", "cyber", "handmade"],
+  "provenance": "observed",
+  "sources": [{"site": "bisha.neocities.org", "url": "https://bisha.neocities.org/", "note": "One labelled site button with an animated image that visitors can use to link back."}],
+  "tokens": {
+    "--ik-font": "body font",
+    "--ik-head-font": "title font",
+    "--ik-paper": "card colour",
+    "--ik-ink": "text colour",
+    "--ik-accent": "title and copy button colour",
+    "--ik-line": "inset borders",
+    "--ik-btn-top": "button gradient top",
+    "--ik-btn-bot": "button gradient bottom",
+    "--ik-neon-a": "button word one",
+    "--ik-neon-b": "button word two and border",
+    "--ik-lamp": "button lamp glow",
+    "--ik-zoom": "display zoom (set by the script)"
+  },
+  "slots": ["site name on the button", "lead text", "code snippet (textarea)", "default zoom (data-ik-zoom)"],
+  "js": true,
+  "motion": "css",
+  "a11y": "The button is a real link with an accessible name; zoom and freeze are toggle buttons; the copy result is a live message; animations stop when frozen or under reduced motion.",
+  "seen_on": []
+}

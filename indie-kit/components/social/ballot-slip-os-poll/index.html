@@ -1,0 +1,36 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Ballot slip OS poll - indie-kit</title>
+<link rel="stylesheet" href="style.css">
+</head>
+<body class="ik-demo">
+<main class="ik-demo__stage">
+<!-- ik:start -->
+<form class="ik-ballot-slip-os-poll" data-ik-seed="31,24,18,9,6" aria-labelledby="ik-ballot-q">
+  <p class="ik-ballot-slip-os-poll__strip" aria-hidden="true">PUNCH CARD BALLOT &middot; DO NOT FOLD, SPINDLE OR MUTILATE &middot; CARD 0001</p>
+  <fieldset class="ik-ballot-slip-os-poll__fieldset">
+    <legend class="ik-ballot-slip-os-poll__question" id="ik-ballot-q">Which operating system do you use?</legend>
+    <div class="ik-ballot-slip-os-poll__choices">
+      <label class="ik-ballot-slip-os-poll__choice"><input type="radio" name="ik-ballot-os" value="0"><span class="ik-ballot-slip-os-poll__hole"></span><span class="ik-ballot-slip-os-poll__name">Casement 2000</span></label>
+      <label class="ik-ballot-slip-os-poll__choice"><input type="radio" name="ik-ballot-os" value="1"><span class="ik-ballot-slip-os-poll__hole"></span><span class="ik-ballot-slip-os-poll__name">Orchard Desktop</span></label>
+      <label class="ik-ballot-slip-os-poll__choice"><input type="radio" name="ik-ballot-os" value="2"><span class="ik-ballot-slip-os-poll__hole"></span><span class="ik-ballot-slip-os-poll__name">Lantern (the free one)</span></label>
+      <label class="ik-ballot-slip-os-poll__choice"><input type="radio" name="ik-ballot-os" value="3"><span class="ik-ballot-slip-os-poll__hole"></span><span class="ik-ballot-slip-os-poll__name">BeanBox Mini</span></label>
+      <label class="ik-ballot-slip-os-poll__choice"><input type="radio" name="ik-ballot-os" value="4"><span class="ik-ballot-slip-os-poll__hole"></span><span class="ik-ballot-slip-os-poll__name">Something older than me</span></label>
+    </div>
+  </fieldset>
+  <div class="ik-ballot-slip-os-poll__buttons">
+    <button type="submit" class="ik-ballot-slip-os-poll__vote">Vote</button>
+    <button type="button" class="ik-ballot-slip-os-poll__results">Results</button>
+    <button type="button" class="ik-ballot-slip-os-poll__reset">Clear my vote</button>
+  </div>
+  <p class="ik-ballot-slip-os-poll__msg" role="status"></p>
+  <ol class="ik-ballot-slip-os-poll__tally" hidden></ol>
+</form>
+<!-- ik:end -->
+</main>
+<script src="script.js"></script>
+</body>
+</html>

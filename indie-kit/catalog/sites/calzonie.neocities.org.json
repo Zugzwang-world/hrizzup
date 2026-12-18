@@ -1,0 +1,48 @@
+{
+  "title": "calzonie",
+  "fetched": [
+    "https://calzonie.neocities.org/"
+  ],
+  "summary": "A beginner HTML practice page that proudly shows every basic tag. Earnest and playful.",
+  "aesthetics": [
+    "beginner",
+    "plain-html"
+  ],
+  "palette": [],
+  "fonts": [],
+  "layout": "Single stacked column of text demos separated by informal lead-in lines.",
+  "elements": [
+    {
+      "pattern": "new:html-tag-showcase",
+      "category": "content",
+      "where": "https://calzonie.neocities.org/",
+      "desc": "Page displays bold, italic, sub, sup, ins, del and mark text, lists and a table as a learning diary.",
+      "standout": true
+    },
+    {
+      "pattern": "badge-best-viewed",
+      "category": "decorations",
+      "where": "https://calzonie.neocities.org/",
+      "desc": "Joke button reading 'best viewed with eyes'.",
+      "standout": false
+    },
+    {
+      "pattern": "site-badges-made-with",
+      "category": "social",
+      "where": "https://calzonie.neocities.org/",
+      "desc": "Neocities badge button.",
+      "standout": false
+    },
+    {
+      "pattern": "decorated-unicode-headings",
+      "category": "text-effects",
+      "where": "https://calzonie.neocities.org/",
+      "desc": "Greetings in several languages with stretched letters as heading lines.",
+      "standout": false
+    }
+  ],
+  "third_party": [],
+  "notable": "The learning process itself as the page content.",
+  "site": "calzonie.neocities.org",
+  "url": "https://calzonie.neocities.org"
+}

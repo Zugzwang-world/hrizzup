@@ -1,0 +1,28 @@
+{
+  "id": "content/about-me-lowercase-greeting",
+  "name": "About me (lowercase greeting)",
+  "category": "content",
+  "pattern": "about-me-card",
+  "summary": "A casual lowercase 'you have ended up in the realm of' greeting beside a drawn pond creature, short facts and a poke button.",
+  "tags": ["about", "profile", "greeting", "lowercase", "mascot", "intro"],
+  "aesthetics": ["handmade", "nature", "cottagecore"],
+  "provenance": "observed",
+  "sources": [
+    { "site": "sneekrealm.neocities.org", "url": "https://sneekrealm.neocities.org/", "note": "Opens with an informal all-lowercase greeting telling visitors they have ended up in the owner's own little realm." }
+  ],
+  "tokens": {
+    "--ik-font": "font for everything",
+    "--ik-bg": "card paper colour",
+    "--ik-ink": "body text colour",
+    "--ik-accent": "poke button and fact label colour",
+    "--ik-pond": "pond circle behind the creature",
+    "--ik-border": "outline and greeting colour",
+    "--ik-chip": "fact row and link background",
+    "--ik-greet-size": "greeting size"
+  },
+  "slots": ["greeting lines (data-ik-lines on the button, separated by |)", "intro sentence", "four fact rows", "links"],
+  "js": true,
+  "motion": "css",
+  "a11y": "The greeting is a polite live region that changes on the real poke button; eye-following is decorative and the hop is skipped for reduced motion.",
+  "seen_on": []
+}

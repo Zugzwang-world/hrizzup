@@ -1,0 +1,110 @@
+{
+  "title": "Shen's World",
+  "fetched": [
+    "https://shens.world/"
+  ],
+  "summary": "A huge hand-built personal homepage in the classic style with nav, button walls, webrings and virtual pets. Dense, warm and playful.",
+  "aesthetics": [
+    "web1.0",
+    "maximalist",
+    "handmade"
+  ],
+  "palette": [],
+  "fonts": [],
+  "layout": "One long scrolling page: header with theme symbol, nav repeated top and bottom, stacked headed sections.",
+  "elements": [
+    {
+      "pattern": "theme-switcher",
+      "category": "widgets",
+      "where": "https://shens.world/",
+      "desc": "Sun/moon symbol in the header, probably a light/dark toggle.",
+      "standout": false
+    },
+    {
+      "pattern": "navbar-button-row",
+      "category": "navigation",
+      "where": "https://shens.world/",
+      "desc": "Long text nav (about, updates, notes, hot, bookmarks, shrines, jokes, buttons, guestbook, sitemap) repeated top and bottom.",
+      "standout": false
+    },
+    {
+      "pattern": "hit-counter-led",
+      "category": "social",
+      "where": "https://shens.world/",
+      "desc": "Hit counters from two services.",
+      "standout": false
+    },
+    {
+      "pattern": "status-mood-widget",
+      "category": "social",
+      "where": "https://shens.world/",
+      "desc": "Mood status image.",
+      "standout": false
+    },
+    {
+      "pattern": "virtual-pet",
+      "category": "toys",
+      "where": "https://shens.world/",
+      "desc": "Click-to-feed 'tamaNOTchi' images.",
+      "standout": true
+    },
+    {
+      "pattern": "button-wall-88x31",
+      "category": "social",
+      "where": "https://shens.world/",
+      "desc": "Large wall of badges including human-made and back-up-your-files pledges.",
+      "standout": false
+    },
+    {
+      "pattern": "webring-nav-bar",
+      "category": "social",
+      "where": "https://shens.world/",
+      "desc": "Six webrings each with previous, random, next, under a neighbourhood heading.",
+      "standout": false
+    },
+    {
+      "pattern": "follow-feed-buttons",
+      "category": "social",
+      "where": "https://shens.world/",
+      "desc": "RSS icon for the updates feed.",
+      "standout": false
+    },
+    {
+      "pattern": "guestbook-classic",
+      "category": "social",
+      "where": "https://shens.world/",
+      "desc": "Hosted guestbook link.",
+      "standout": false
+    },
+    {
+      "pattern": "new:geekcode-block",
+      "category": "content",
+      "where": "https://shens.world/",
+      "desc": "Geek code self-description block as a section.",
+      "standout": true
+    },
+    {
+      "pattern": "sitemap-page",
+      "category": "layouts",
+      "where": "https://shens.world/",
+      "desc": "Separate sitemap page linked from nav.",
+      "standout": false
+    },
+    {
+      "pattern": "badge-best-viewed",
+      "category": "decorations",
+      "where": "https://shens.world/",
+      "desc": "Footer 'built by hand' note with 80x15 site badge.",
+      "standout": false
+    }
+  ],
+  "third_party": [
+    "hit-counter.net",
+    "LibreCounter",
+    "imood",
+    "atabook"
+  ],
+  "notable": "Geekcode section; click-to-feed pets; webmentions widget.",
+  "site": "shens.world",
+  "url": "https://shens.world"
+}

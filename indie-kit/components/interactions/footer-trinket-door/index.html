@@ -1,0 +1,54 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Footer trinket door - indie-kit</title>
+<link rel="stylesheet" href="style.css">
+</head>
+<body class="ik-demo">
+<main class="ik-demo__stage">
+<div class="ik-demo__page">
+  <h1 class="ik-demo__title">Marrow &amp; Moth: a small garden journal</h1>
+  <p class="ik-demo__lede">Week 31. The beans finally climbed the string, the snail committee has been dissolved, and I found a tiny brass key under the compost bin. No lock yet.</p>
+  <p class="ik-demo__lede">Scroll all the way down. There is a footer, and the footer has a secret drawer.</p>
+</div>
+<!-- ik:start -->
+<footer class="ik-footer-trinket-door" data-ik-open="false">
+  <svg class="ik-footer-trinket-door__defs" width="0" height="0" aria-hidden="true" focusable="false" xmlns="http://www.w3.org/2000/svg">
+    <defs>
+      <symbol id="ik-ftd-key" viewBox="0 0 32 32"><circle cx="10" cy="10" r="6" fill="none" stroke="currentColor" stroke-width="3"/><path d="M14 14 L27 27 M22 22 L26 18 M25 25 L29 21" stroke="currentColor" stroke-width="3" fill="none" stroke-linecap="round"/></symbol>
+      <symbol id="ik-ftd-acorn" viewBox="0 0 32 32"><path d="M8 13 Q16 5 24 13 Z" fill="currentColor"/><path d="M9 14 H23 Q23 27 16 29 Q9 27 9 14 Z" fill="none" stroke="currentColor" stroke-width="2.5"/><path d="M16 5 V2" stroke="currentColor" stroke-width="2.5"/></symbol>
+      <symbol id="ik-ftd-cup" viewBox="0 0 32 32"><path d="M5 12 H24 V20 Q24 27 15 27 Q5 27 5 20 Z" fill="none" stroke="currentColor" stroke-width="2.5"/><path d="M24 14 H27 Q30 14 30 18 Q30 22 25 22" fill="none" stroke="currentColor" stroke-width="2.5"/><path d="M10 8 Q12 5 10 2 M16 8 Q18 5 16 2" stroke="currentColor" stroke-width="2" fill="none" stroke-linecap="round"/></symbol>
+      <symbol id="ik-ftd-die" viewBox="0 0 32 32"><rect x="4" y="4" width="24" height="24" rx="4" fill="none" stroke="currentColor" stroke-width="2.5"/><circle cx="11" cy="11" r="2.2" fill="currentColor"/><circle cx="21" cy="11" r="2.2" fill="currentColor"/><circle cx="16" cy="16" r="2.2" fill="currentColor"/><circle cx="11" cy="21" r="2.2" fill="currentColor"/><circle cx="21" cy="21" r="2.2" fill="currentColor"/></symbol>
+      <symbol id="ik-ftd-moth" viewBox="0 0 32 32"><path d="M16 9 V25 M16 12 Q6 3 3 12 Q3 20 14 18 M16 12 Q26 3 29 12 Q29 20 18 18 M14 8 Q12 4 10 4 M18 8 Q20 4 22 4" stroke="currentColor" stroke-width="2.2" fill="none" stroke-linecap="round"/></symbol>
+      <symbol id="ik-ftd-button" viewBox="0 0 32 32"><circle cx="16" cy="16" r="12" fill="none" stroke="currentColor" stroke-width="2.5"/><circle cx="16" cy="16" r="7" fill="none" stroke="currentColor" stroke-width="1.5"/><circle cx="13" cy="14" r="1.5" fill="currentColor"/><circle cx="19" cy="14" r="1.5" fill="currentColor"/><circle cx="13" cy="19" r="1.5" fill="currentColor"/><circle cx="19" cy="19" r="1.5" fill="currentColor"/></symbol>
+    </defs>
+  </svg>
+  <nav class="ik-footer-trinket-door__links" aria-label="Footer">
+    <a href="#">home</a><a href="#">beans</a><a href="#">snail files</a><a href="#">guestbook</a><a href="#">about</a>
+  </nav>
+  <p class="ik-footer-trinket-door__fine">&copy; 2026 marrow &amp; moth. every weed lovingly tolerated.</p>
+  <a class="ik-footer-trinket-door__trinket" href="#knickknacks" aria-expanded="false" aria-controls="ik-ftd-shelf" aria-label="A tiny brass key. Opens the knickknacks shelf.">
+    <svg viewBox="0 0 32 32" width="28" height="28" aria-hidden="true"><use href="#ik-ftd-key"/></svg>
+  </a>
+  <section class="ik-footer-trinket-door__shelf" id="ik-ftd-shelf" aria-label="Knickknacks" hidden>
+    <h2 class="ik-footer-trinket-door__shelf-title">The knickknacks drawer</h2>
+    <p class="ik-footer-trinket-door__shelf-note">Things I pick up and can't throw away. Hover or focus one to read its tag.</p>
+    <ul class="ik-footer-trinket-door__things">
+      <li><button type="button" class="ik-footer-trinket-door__thing" data-tag="Brass key. Fits nothing. Tried everything."><svg viewBox="0 0 32 32" width="40" height="40" aria-hidden="true"><use href="#ik-ftd-key"/></svg></button></li>
+      <li><button type="button" class="ik-footer-trinket-door__thing" data-tag="Acorn cap, left by a squirrel who owes me rent."><svg viewBox="0 0 32 32" width="40" height="40" aria-hidden="true"><use href="#ik-ftd-acorn"/></svg></button></li>
+      <li><button type="button" class="ik-footer-trinket-door__thing" data-tag="Chipped teacup. Still holds tea, mostly."><svg viewBox="0 0 32 32" width="40" height="40" aria-hidden="true"><use href="#ik-ftd-cup"/></svg></button></li>
+      <li><button type="button" class="ik-footer-trinket-door__thing" data-tag="A die with no six. Honest luck only."><svg viewBox="0 0 32 32" width="40" height="40" aria-hidden="true"><use href="#ik-ftd-die"/></svg></button></li>
+      <li><button type="button" class="ik-footer-trinket-door__thing" data-tag="Moth brooch, found on a coat in a charity shop."><svg viewBox="0 0 32 32" width="40" height="40" aria-hidden="true"><use href="#ik-ftd-moth"/></svg></button></li>
+      <li><button type="button" class="ik-footer-trinket-door__thing" data-tag="Four-hole button from my gran's cardigan."><svg viewBox="0 0 32 32" width="40" height="40" aria-hidden="true"><use href="#ik-ftd-button"/></svg></button></li>
+    </ul>
+    <p class="ik-footer-trinket-door__tag" role="status" aria-live="polite">Pick something up.</p>
+    <button type="button" class="ik-footer-trinket-door__close">close the drawer</button>
+  </section>
+</footer>
+<!-- ik:end -->
+</main>
+<script src="script.js"></script>
+</body>
+</html>

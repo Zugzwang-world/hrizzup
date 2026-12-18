@@ -34,6 +34,6 @@ The script copies the chosen sheet into the preview and the strip, then CSS slid
 All controls are native radios, a range, and buttons with labels; the readout is polite; the sprite window has a description and the duplicate sheets are hidden from assistive tech.
 
 ## Remix ideas
-- A Game-Boy-style green LCD with a four-colour palette and chunky scanlines.
-- A lo-fi tamagotchi shell around the preview with three hardware buttons.
+- A pea-green handheld-style LCD with a four-colour palette and chunky scanlines.
+- A lo-fi pocket-pet egg shell around the preview with three hardware buttons.
 - A sticker-sheet look with each frame printed in its own white-bordered square.

@@ -1,0 +1,64 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Project cards and mini links - indie-kit</title>
+<link rel="stylesheet" href="style.css">
+</head>
+<body class="ik-demo">
+<main class="ik-demo__stage">
+<!-- ik:start -->
+<section class="ik-project-cards-and-mini-links" aria-labelledby="ik-projects-title">
+  <header class="ik-project-cards-and-mini-links__head">
+    <h2 class="ik-project-cards-and-mini-links__title" id="ik-projects-title">THINGS I MADE ON THE KITCHEN TABLE</h2>
+    <div class="ik-project-cards-and-mini-links__filters" role="group" aria-label="Show projects">
+      <button type="button" class="ik-project-cards-and-mini-links__filter" data-ik-filter="all" aria-pressed="true">all</button>
+      <button type="button" class="ik-project-cards-and-mini-links__filter" data-ik-filter="done" aria-pressed="false">finished</button>
+      <button type="button" class="ik-project-cards-and-mini-links__filter" data-ik-filter="wip" aria-pressed="false">tinkering</button>
+      <button type="button" class="ik-project-cards-and-mini-links__filter" data-ik-filter="shelved" aria-pressed="false">shelved</button>
+    </div>
+  </header>
+  <ol class="ik-project-cards-and-mini-links__list">
+    <li class="ik-project-cards-and-mini-links__project" data-ik-status="done">
+      <span class="ik-project-cards-and-mini-links__num" aria-hidden="true">01</span>
+      <div class="ik-project-cards-and-mini-links__body">
+        <h3 class="ik-project-cards-and-mini-links__name"><a href="#">Pebble Post</a> <span class="ik-project-cards-and-mini-links__badge">finished</span></h3>
+        <p class="ik-project-cards-and-mini-links__desc">A tiny weekly newsletter for people who collect smooth stones. Fourteen issues, one reader who writes back every time, which is plenty.</p>
+        <p class="ik-project-cards-and-mini-links__tags">writing / zine / 2024</p>
+      </div>
+    </li>
+    <li class="ik-project-cards-and-mini-links__project" data-ik-status="wip">
+      <span class="ik-project-cards-and-mini-links__num" aria-hidden="true">02</span>
+      <div class="ik-project-cards-and-mini-links__body">
+        <h3 class="ik-project-cards-and-mini-links__name"><a href="#">Bus Stop Bingo</a> <span class="ik-project-cards-and-mini-links__badge">tinkering</span></h3>
+        <p class="ik-project-cards-and-mini-links__desc">A browser game where you spot things from the number 9 bus window. Cards are drawn at random; the cat in the bakery counts as a free square.</p>
+        <p class="ik-project-cards-and-mini-links__tags">game / javascript / ongoing</p>
+      </div>
+    </li>
+    <li class="ik-project-cards-and-mini-links__project" data-ik-status="done">
+      <span class="ik-project-cards-and-mini-links__num" aria-hidden="true">03</span>
+      <div class="ik-project-cards-and-mini-links__body">
+        <h3 class="ik-project-cards-and-mini-links__name"><a href="#">Tea Leaf Atlas</a> <span class="ik-project-cards-and-mini-links__badge">finished</span></h3>
+        <p class="ik-project-cards-and-mini-links__desc">A hand-drawn map of every tea I have ever burned, with brewing notes and apologies. Prints nicely on A3.</p>
+        <p class="ik-project-cards-and-mini-links__tags">illustration / map / 2023</p>
+      </div>
+    </li>
+  </ol>
+  <h3 class="ik-project-cards-and-mini-links__more">Also on the bench:</h3>
+  <ul class="ik-project-cards-and-mini-links__mini">
+    <li data-ik-status="done"><a href="#" class="ik-project-cards-and-mini-links__chip">Moth Counter</a></li>
+    <li data-ik-status="wip"><a href="#" class="ik-project-cards-and-mini-links__chip">Sock Sorter</a></li>
+    <li data-ik-status="shelved"><a href="#" class="ik-project-cards-and-mini-links__chip">Robot Gardener</a></li>
+    <li data-ik-status="done"><a href="#" class="ik-project-cards-and-mini-links__chip">Rain Poems</a></li>
+    <li data-ik-status="wip"><a href="#" class="ik-project-cards-and-mini-links__chip">Kettle Timer</a></li>
+    <li data-ik-status="shelved"><a href="#" class="ik-project-cards-and-mini-links__chip">Pigeon Radio</a></li>
+    <li data-ik-status="done"><a href="#" class="ik-project-cards-and-mini-links__chip">Button Tin Index</a></li>
+  </ul>
+  <p class="ik-project-cards-and-mini-links__empty" role="status" hidden>Nothing on the bench in that pile. Try another.</p>
+</section>
+<!-- ik:end -->
+</main>
+<script src="script.js"></script>
+</body>
+</html>

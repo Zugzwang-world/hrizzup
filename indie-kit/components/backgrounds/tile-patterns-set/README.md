@@ -31,5 +31,5 @@ Decorative only. Put text on a solid panel (as the label does) or keep `--ik-bg`
 
 ## Remix ideas
 - Soft pastel tartan: stack three translucent stripe layers at different angles.
-- Pixel hearts and stars made from `box-shadow` squares for a Game Boy wallpaper.
+- Pixel hearts and stars made from `box-shadow` squares for a pea-green handheld-LCD wallpaper.
 - Seasonal swap: holly and snowflakes in the same masks, switched by a class on `<body>`.

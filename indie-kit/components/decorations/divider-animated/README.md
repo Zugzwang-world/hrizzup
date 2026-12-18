@@ -7,10 +7,6 @@ The animated line that sat between sections on 90s pages, rebuilt in pure CSS. E
 ## Seen on
 Common indie-web pattern; no single source.
 
-Our survey of popular Neocities sites saw versions of it on:
-
-- [keysklubhouse.com](https://keysklubhouse.com/index2.html) - Rainbow-heart GIF dividers between nav blocks.
-
 ## Anatomy
 - `.ik-divider-animated` - the `<hr>` (rainbow by default); holds the tokens
 - `--barber` - diagonal stripes sliding sideways

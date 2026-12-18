@@ -1,0 +1,38 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Egg keychain pet - indie-kit</title>
+<link rel="stylesheet" href="style.css">
+</head>
+<body class="ik-demo">
+<main class="ik-demo__stage">
+<!-- ik:start -->
+<div class="ik-egg-keychain-pet" data-ik-tick="5000">
+  <div class="ik-egg-keychain-pet__chain" aria-hidden="true"><span class="ik-egg-keychain-pet__ring"></span></div>
+  <div class="ik-egg-keychain-pet__shell">
+    <p class="ik-egg-keychain-pet__brand">pocket-pal &middot; model 7</p>
+    <div class="ik-egg-keychain-pet__bezel">
+      <div class="ik-egg-keychain-pet__lcd">
+        <ul class="ik-egg-keychain-pet__menu" aria-hidden="true">
+          <li data-i="0">FEED</li><li data-i="1">PLAY</li><li data-i="2">LAMP</li><li data-i="3">CLEAN</li>
+        </ul>
+        <svg class="ik-egg-keychain-pet__view" viewBox="0 0 20 13" aria-hidden="true" shape-rendering="crispEdges"></svg>
+        <p class="ik-egg-keychain-pet__text" role="status" aria-live="polite">PRESS B TO WARM</p>
+      </div>
+    </div>
+    <div class="ik-egg-keychain-pet__keys">
+      <button type="button" class="ik-egg-keychain-pet__key" data-key="a" aria-label="A: next menu icon">A</button>
+      <button type="button" class="ik-egg-keychain-pet__key" data-key="b" aria-label="B: do the selected thing">B</button>
+      <button type="button" class="ik-egg-keychain-pet__key" data-key="c" aria-label="C: show age and mood">C</button>
+    </div>
+    <p class="ik-egg-keychain-pet__hint">A picks &middot; B does &middot; C peeks</p>
+  </div>
+  <button type="button" class="ik-egg-keychain-pet__new">start a new egg</button>
+</div>
+<!-- ik:end -->
+</main>
+<script src="script.js"></script>
+</body>
+</html>

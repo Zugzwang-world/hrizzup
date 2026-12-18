@@ -36,6 +36,6 @@ CSS only. The arrow hops 3px once a second. Reduced motion keeps it still.
 Ordinary text in a `section`; the arrow is `aria-hidden`. Text contrast is high in all three themes.
 
 ## Remix ideas
-- A two-tone Game Boy green box with a chunkier 6px border.
+- A two-tone handheld-LCD green box with a chunkier 6px border.
 - A pink "magical girl" dialogue box with a star on the corner.
 - A stone-grey dungeon sign with a rusty name plate.

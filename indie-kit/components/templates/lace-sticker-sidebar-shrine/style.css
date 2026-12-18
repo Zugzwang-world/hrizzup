@@ -60,10 +60,19 @@
 .ik-lace-sticker-sidebar-shrine__card p { margin: 6px 0 0; }
 .ik-lace-sticker-sidebar-shrine__ch { margin: 0 0 6px; font: italic 700 13px var(--ik-font-head); color: var(--ik-accent-2); text-transform: lowercase; }
 .ik-lace-sticker-sidebar-shrine__pic { height: 70px; border: 2px solid #fff; outline: 1px solid var(--ik-border); border-radius: 6px; }
-.ik-lace-sticker-sidebar-shrine__pic--teapot { background: radial-gradient(ellipse 22px 16px at 50% 58%, #b0405c 0 98%, transparent), radial-gradient(circle at 50% 28%, #b0405c 0 5px, transparent 6px), radial-gradient(circle at 76% 56%, #e6a2b2 0 5px, transparent 6px), #fde9ee; }
+.ik-lace-sticker-sidebar-shrine__pic--teapot { background: radial-gradient(circle, var(--ik-lace) 1.5px, transparent 2px) 0 0 / 12px 12px, #fde9ee; }
 .ik-lace-sticker-sidebar-shrine__pic--ribbon { background: conic-gradient(from 45deg at 50% 50%, #7b5a96 0 25%, #e2c9f2 0 50%, #7b5a96 0 75%, #e2c9f2 0) center / 22px 22px; }
-.ik-lace-sticker-sidebar-shrine__pic--photo { background: radial-gradient(ellipse 18px 12px at 50% 60%, #d9a55a 0 98%, transparent), linear-gradient(#fff 0 55%, #f6d9de 55%); }
-.ik-lace-sticker-sidebar-shrine__pic--wide { height: 54px; margin: 6px 0; background: repeating-linear-gradient(90deg, #fff 0 14px, #f4cdd6 14px 28px); }
+.ik-lace-sticker-sidebar-shrine__pic--photo { background: repeating-linear-gradient(90deg, rgba(176,64,92,.13) 0 8px, transparent 8px 16px), repeating-linear-gradient(0deg, rgba(176,64,92,.13) 0 8px, transparent 8px 16px), #fff; }
+.ik-lace-sticker-sidebar-shrine__pic--wide { height: 54px; margin: 6px 0; background: repeating-linear-gradient(90deg, #fff 0 14px, #fbe3e9 14px 28px); }
+.ik-lace-sticker-sidebar-shrine__art { display: block; width: 100%; height: 100%; }
+.ik-lace-sticker-sidebar-shrine__a-ink { fill: var(--ik-accent); }
+.ik-lace-sticker-sidebar-shrine__a-soft { fill: var(--ik-border); }
+.ik-lace-sticker-sidebar-shrine__a-line { stroke: var(--ik-accent); stroke-linecap: round; }
+.ik-lace-sticker-sidebar-shrine__a-lace { stroke: var(--ik-surface); fill: none; }
+.ik-lace-sticker-sidebar-shrine__a-plate { fill: var(--ik-surface); stroke: var(--ik-border); stroke-width: 1.5; }
+.ik-lace-sticker-sidebar-shrine__a-scone { fill: #d9a55a; }
+.ik-lace-sticker-sidebar-shrine__a-crumb { fill: #b9833a; stroke: #b9833a; }
+.ik-lace-sticker-sidebar-shrine__a-steam { stroke: var(--ik-accent-2); stroke-linecap: round; opacity: .55; }
 
 .ik-lace-sticker-sidebar-shrine__log li, .ik-lace-sticker-sidebar-shrine__todo li { padding: 1px 0; }
 .ik-lace-sticker-sidebar-shrine__log b { color: var(--ik-accent-2); font-family: var(--ik-font-head); margin-right: 4px; }

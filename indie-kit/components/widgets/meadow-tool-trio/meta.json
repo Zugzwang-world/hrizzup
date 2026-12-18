@@ -1,0 +1,29 @@
+{
+  "id": "widgets/meadow-tool-trio",
+  "name": "Meadow tool trio",
+  "category": "widgets",
+  "pattern": "fan-tool-pages",
+  "summary": "A handheld-style fan tool hub with a move reminder, a gift distribution station and an egg hatch previewer.",
+  "tags": ["tools", "game", "fan-site", "tabs", "calculator", "egg"],
+  "aesthetics": ["handmade", "pixel", "arcade"],
+  "provenance": "observed",
+  "sources": [{"site": "bluemoonfalls.com", "url": "https://bluemoonfalls.com/", "note": "The site's main pages are small interactive game helpers such as a move reminder, a gift station and an egg previewer."}],
+  "tokens": {
+    "--ik-font": "all text",
+    "--ik-shell": "handheld body colour",
+    "--ik-shell-light": "bevel highlight",
+    "--ik-shell-dark": "bevel shadow",
+    "--ik-lcd": "screen colour",
+    "--ik-lcd-dark": "button face",
+    "--ik-ink": "text and outlines",
+    "--ik-accent": "action button colour",
+    "--ik-accent-text": "text on accent",
+    "--ik-gold": "soon tag colour",
+    "--ik-step": "progress bar speed"
+  },
+  "slots": ["title and note", "buddy and move lists", "gift list", "egg kinds and odds", "footer line"],
+  "js": true,
+  "motion": "css",
+  "a11y": "Tablist with arrow-key navigation, real buttons, live regions for results; the egg wobble stops under reduced motion.",
+  "seen_on": []
+}

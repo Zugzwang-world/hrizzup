@@ -5,7 +5,7 @@ A felt dice tray with one to six bone-white dice drawn with real pips, a tumblin
 Pick how many dice, press ROLL, watch them tumble, read the total. Every face is a 3 by 3 grid of pips, so no images are needed.
 
 ## Seen on
-Common indie-web pattern.
+Common indie-web pattern; no single source.
 
 ## Anatomy
 - `.ik-dice-roller` - root tray frame, tokens, `data-ik-*` config

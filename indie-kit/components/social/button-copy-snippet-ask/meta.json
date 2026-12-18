@@ -1,0 +1,30 @@
+{
+  "id": "social/button-copy-snippet-ask",
+  "name": "Button copy snippet ask",
+  "category": "social",
+  "pattern": "link-back-button-code",
+  "summary": "An animated 88x31 site button with a copy-ready HTML snippet and a small form asking visitors who use it to say hello.",
+  "tags": ["button", "88x31", "snippet", "linkback", "copy", "form"],
+  "aesthetics": ["web1", "stationery", "handmade", "90s"],
+  "provenance": "observed",
+  "sources": [{"site": "nukochannel.neocities.org", "url": "https://nukochannel.neocities.org/", "note": "A site button with an HTML snippet to paste, and a request to send a message if you use it."}],
+  "tokens": {
+    "--ik-card": "index card paper",
+    "--ik-rule": "ruled line colour",
+    "--ik-margin": "margin line colour",
+    "--ik-ink": "text and outline colour",
+    "--ik-accent": "tab, title and button colour",
+    "--ik-button-a": "site button gradient start",
+    "--ik-button-b": "site button gradient end",
+    "--ik-code-bg": "snippet background",
+    "--ik-code-ink": "snippet text",
+    "--ik-font": "body font",
+    "--ik-hand": "title font",
+    "--ik-shimmer": "button sparkle speed"
+  },
+  "slots": ["tab label", "title", "button text", "instructions", "snippet", "form label"],
+  "js": true,
+  "motion": "css",
+  "a11y": "The snippet is focusable; copy and form controls are native with a status message; the button is an image-role element with a text label; sparkles stop under reduced motion.",
+  "seen_on": []
+}

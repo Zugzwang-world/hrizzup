@@ -1,0 +1,98 @@
+{
+  "title": "garfield! lasagna's ready!",
+  "fetched": [
+    "https://funnyorangecat.neocities.org/"
+  ],
+  "summary": "A Garfield-themed personal site with shrines, button wall and many classic social widgets. Cosy and fan-heavy.",
+  "aesthetics": [
+    "fandom",
+    "web1.0",
+    "shrine"
+  ],
+  "palette": [],
+  "fonts": [
+    "DaFont fonts (unnamed)"
+  ],
+  "layout": "Single column: title, main nav, shrines list, then FAQ, credits, buttons, status, updates, webrings, cliques.",
+  "elements": [
+    {
+      "pattern": "guestbook-classic",
+      "category": "social",
+      "where": "https://funnyorangecat.neocities.org/",
+      "desc": "Hosted guestbook linked from the main links.",
+      "standout": false
+    },
+    {
+      "pattern": "chatbox-shoutbox",
+      "category": "social",
+      "where": "https://funnyorangecat.neocities.org/",
+      "desc": "Embedded chat iframe.",
+      "standout": false
+    },
+    {
+      "pattern": "status-mood-widget",
+      "category": "social",
+      "where": "https://funnyorangecat.neocities.org/",
+      "desc": "Mood widget in a Status section.",
+      "standout": false
+    },
+    {
+      "pattern": "button-wall-88x31",
+      "category": "social",
+      "where": "https://funnyorangecat.neocities.org/",
+      "desc": "Large wall of 88x31 buttons plus a row of bigger buttons.",
+      "standout": false
+    },
+    {
+      "pattern": "webring-nav-bar",
+      "category": "social",
+      "where": "https://funnyorangecat.neocities.org/",
+      "desc": "Several fan webrings with prev/next.",
+      "standout": false
+    },
+    {
+      "pattern": "cliques-fanlistings",
+      "category": "social",
+      "where": "https://funnyorangecat.neocities.org/",
+      "desc": "Cliques and fun section with badges.",
+      "standout": false
+    },
+    {
+      "pattern": "clap-highfive-counter",
+      "category": "social",
+      "where": "https://funnyorangecat.neocities.org/",
+      "desc": "Clap button.",
+      "standout": false
+    },
+    {
+      "pattern": "faq-block",
+      "category": "content",
+      "where": "https://funnyorangecat.neocities.org/",
+      "desc": "FAQ noting mobile support in progress and how to view source.",
+      "standout": false
+    },
+    {
+      "pattern": "shrine-page",
+      "category": "layouts",
+      "where": "https://funnyorangecat.neocities.org/",
+      "desc": "List of shrines to fandoms and characters.",
+      "standout": true
+    },
+    {
+      "pattern": "toys",
+      "category": "toys",
+      "where": "https://funnyorangecat.neocities.org/",
+      "desc": "Links to dress-up and Garfield mini games.",
+      "standout": false
+    }
+  ],
+  "third_party": [
+    "atabook",
+    "iframe.chat",
+    "imood",
+    "fc2 clap"
+  ],
+  "notable": "Full classic widget stack under a single-joke title.",
+  "site": "funnyorangecat.neocities.org",
+  "url": "https://funnyorangecat.neocities.org"
+}

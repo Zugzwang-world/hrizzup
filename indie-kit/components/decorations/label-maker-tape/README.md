@@ -31,6 +31,6 @@ Submitting the form adds a label to the top of the list (text is upper-cased and
 Labelled controls, full keyboard use, a polite live list and per-label peel buttons that name their label. Tape text is at least 4.5 to 1 on every colour.
 
 ## Remix ideas
-- Dymo-style black tape with white dots-and-dashes lettering for a mechanic's garage page.
+- Embosser-style black tape with white dots-and-dashes lettering for a mechanic's garage page.
 - Pastel stickers for a bullet-journal tag set.
 - Glossy 2000s rounded label plates with a cut-corner.

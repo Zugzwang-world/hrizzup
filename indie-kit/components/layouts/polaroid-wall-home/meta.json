@@ -1,11 +1,11 @@
 {
   "id": "layouts/polaroid-wall-home",
-  "name": "Polaroid wall home",
+  "name": "Snapshot wall home",
   "category": "layouts",
   "pattern": "polaroid-wall-home",
   "summary": "A corkboard homepage of pinned polaroids; each CSS-drawn photo is a link that straightens and lifts on hover.",
   "tags": [
-    "polaroid",
+    "snapshot",
     "photos",
     "corkboard",
     "gallery",
@@ -22,13 +22,13 @@
   "tokens": {
     "--ik-cork": "cork colour",
     "--ik-cork-dark": "cork shade",
-    "--ik-card": "polaroid card colour",
+    "--ik-card": "snapshot card colour",
     "--ik-ink": "main text colour",
     "--ik-pin": "pin colour",
     "--ik-tape": "tape colour",
     "--ik-title-bg": "title strip colour",
     "--ik-font-hand": "handwriting font stack",
-    "--ik-card-width": "polaroid width"
+    "--ik-card-width": "snapshot width"
   },
   "slots": [
     "wall title and subtitle",
@@ -37,6 +37,6 @@
   ],
   "js": false,
   "motion": "css",
-  "a11y": "Each polaroid is one link whose text is its caption; the pictures are aria-hidden decoration; hover and focus both lift the card; reduced motion removes the transition.",
+  "a11y": "Each snapshot is one link whose text is its caption; the pictures are aria-hidden decoration; hover and focus both lift the card; reduced motion removes the transition.",
   "seen_on": []
 }

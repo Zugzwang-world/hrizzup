@@ -1,0 +1,10 @@
+widgets/draw-for-me-canvas
+widgets/emoji-theme-buttons-poll
+widgets/footer-dropdown-skin-header
+widgets/heart-digit-emotes
+widgets/meadow-tool-trio
+widgets/millennium-clocks-countdown
+widgets/moving-van-site-age
+widgets/pixel-icon-toggle-strip
+widgets/settings-toggle-console
+widgets/stopped-by-greeting

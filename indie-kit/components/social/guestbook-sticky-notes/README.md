@@ -1,11 +1,11 @@
 # Guestbook (sticky notes)
-A cork board where visitors pin tilted, coloured post-it notes that stay in their browser.
+A cork board where visitors pin tilted, coloured sticky notes that stay in their browser.
 
 ## What it is
 A guestbook where each entry is a little paper note with a push-pin, a random tilt and a colour the visitor picks. Newest notes land top-left.
 
 ## Seen on
-Common indie-web pattern.
+Common indie-web pattern; no single source.
 
 ## Anatomy
 - `.ik-guestbook-sticky-notes` - root (the cork board and token holder)

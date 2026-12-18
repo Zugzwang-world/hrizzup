@@ -1,0 +1,34 @@
+{
+  "id": "templates/deadpan-quote-anthology",
+  "name": "Deadpan quote anthology",
+  "category": "templates",
+  "pattern": "home-page-template",
+  "summary": "Sparse monochrome one-joke quote collection: sliced banner, text nav, quote list, stamp buttons and an update button.",
+  "tags": ["template", "homepage", "quotes", "minimal", "stamps", "anthology", "deadpan"],
+  "aesthetics": ["minimal", "handmade", "web1"],
+  "provenance": "observed",
+  "sources": [
+    {
+      "site": "twelvemen.neocities.org",
+      "url": "https://twelvemen.neocities.org",
+      "note": "Borrows the sparse single-topic quote anthology: sliced banner, a few plain text links, a list of short attributed quotes with jokes mixed in, stamp buttons and an update button at the foot."
+    }
+  ],
+  "tokens": {
+    "--ik-bg": "page paper colour",
+    "--ik-surface": "button and stamp background",
+    "--ik-text": "ink colour",
+    "--ik-accent": "single red accent",
+    "--ik-border": "borders and shadows",
+    "--ik-muted": "attributions and captions",
+    "--ik-font-head": "headline and quote font",
+    "--ik-font-body": "body font",
+    "--ik-font-mono": "labels and nav font",
+    "--ik-measure": "maximum page width"
+  },
+  "slots": ["banner", "nav", "rule", "feature", "quotes", "stamps", "footer"],
+  "js": true,
+  "motion": "css",
+  "a11y": "Real links and buttons, the quote of the moment is a polite live region, the update log uses aria-expanded; the steam line stops under reduced motion.",
+  "seen_on": []
+}

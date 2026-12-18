@@ -1,0 +1,28 @@
+{
+  "id": "audio/sound-blocked-fireside-bgm",
+  "name": "Sound-blocked fireside BGM",
+  "category": "audio",
+  "pattern": "bgm-toggle-corner",
+  "summary": "A cosy cabin scene with a 'sound is blocked' notice, a labelled background-music strip and a crackling CSS fire.",
+  "tags": ["bgm", "background", "music", "fireplace", "autoplay", "notice"],
+  "aesthetics": ["cottagecore", "handmade", "pixel"],
+  "provenance": "observed",
+  "sources": [{"site": "underwhite.neocities.org", "url": "https://underwhite.neocities.org/home", "note": "A notice that the browser blocked sound, a background music label, and a small animated fireplace picture."}],
+  "tokens": {
+    "--ik-font": "all text",
+    "--ik-wall": "wall colour",
+    "--ik-wall-dark": "wall shading",
+    "--ik-brick": "fireplace brick",
+    "--ik-brick-line": "brick mortar",
+    "--ik-flame": "flame body",
+    "--ik-flame-hot": "flame core",
+    "--ik-plate": "label plate colour",
+    "--ik-plate-ink": "label text colour",
+    "--ik-notice": "blocked-sound notice colour"
+  },
+  "slots": ["notice text", "scene text", "track name", "chord and melody strings in script.js"],
+  "js": true,
+  "motion": "css",
+  "a11y": "Notice is a status region with a real button; toggle uses aria-pressed; volume is a labelled range; sound only starts on click and stops when the tab hides; reduced motion freezes the flames.",
+  "seen_on": []
+}

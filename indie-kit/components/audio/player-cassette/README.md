@@ -5,7 +5,7 @@ A cassette in a little deck with spinning reels, a tape counter and piano-key bu
 A smoke-grey tape shell with a handwritten label, a window where two reels turn and the tape slowly moves from one reel to the other as the song plays. Below it sits a deck with a mechanical counter, four chunky keys and a volume slider. Sound is a short synthesised loop, so there are no audio files.
 
 ## Seen on
-Common indie-web pattern.
+Common indie-web pattern; no single source.
 
 ## Anatomy
 - `.ik-player-cassette` - root; `data-ik-tracks` picks tunes (0 to 7)

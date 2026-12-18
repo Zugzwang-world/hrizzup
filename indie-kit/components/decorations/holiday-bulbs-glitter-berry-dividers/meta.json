@@ -1,0 +1,30 @@
+{
+  "id": "decorations/holiday-bulbs-glitter-berry-dividers",
+  "name": "Holiday bulb, glitter and berry dividers",
+  "category": "decorations",
+  "pattern": "divider-animated",
+  "summary": "Three animated CSS dividers: a string of glowing bulbs, drifting glitter and bobbing rainbow strawberries.",
+  "tags": ["divider", "christmas", "lights", "glitter", "strawberry", "animated"],
+  "aesthetics": ["kawaii", "handmade", "glossy"],
+  "provenance": "observed",
+  "sources": [{"site": "artwork.neocities.org", "url": "https://artwork.neocities.org/", "note": "Christmas lights, glitter and rainbow strawberry animated dividers were used to separate sections."}],
+  "tokens": {
+    "--ik-bulb-1": "first bulb colour",
+    "--ik-bulb-2": "second bulb colour",
+    "--ik-bulb-3": "third bulb colour",
+    "--ik-bulb-4": "fourth bulb colour",
+    "--ik-wire": "wire and socket colour",
+    "--ik-glitter-1": "first glitter colour",
+    "--ik-glitter-2": "second glitter colour",
+    "--ik-glitter-3": "third glitter colour",
+    "--ik-berry": "strawberry colour",
+    "--ik-leaf": "leaf colour",
+    "--ik-seed": "seed colour",
+    "--ik-speed": "base animation time",
+    "--ik-height": "divider height"
+  },
+  "slots": ["number of bulbs", "number of sparks", "number of berries"],
+  "js": false,
+  "motion": "css",
+  "a11y": "Decorative separators hidden from screen readers; slow fades only; all animation stops under reduced motion."
+}

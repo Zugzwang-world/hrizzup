@@ -5,7 +5,7 @@ Headlines filled with a gradient: a sliding sunset, a banded chrome and a cool m
 Text whose fill is a CSS gradient clipped to the letters. The sunset line slowly slides its colours; chrome and mint are static. No script.
 
 ## Seen on
-Common indie-web pattern.
+Common indie-web pattern; no single source.
 
 ## Anatomy
 - `.ik-gradient-text` - root, tokens, panel

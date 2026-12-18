@@ -1,0 +1,28 @@
+{
+  "id": "social/cliques-struck-defunct",
+  "name": "Cliques and fanlistings ledger",
+  "category": "social",
+  "pattern": "cliques-fanlistings",
+  "summary": "Two ruled-paper lists of cliques and fanlistings with pixel icons, where closed ones are struck through and can be hidden.",
+  "tags": ["cliques", "fanlistings", "clubs", "defunct", "lists", "membership"],
+  "aesthetics": ["y2k", "kawaii", "handmade", "stationery"],
+  "provenance": "observed",
+  "sources": [
+    { "site": "keysklubhouse.com", "url": "https://keysklubhouse.com/index2.html", "note": "Lists of pixel cliques and fanlistings, where clubs that have closed are crossed out rather than removed." }
+  ],
+  "tokens": {
+    "--ik-font": "handwriting font stack",
+    "--ik-card": "paper colour",
+    "--ik-ink": "text colour",
+    "--ik-line": "frame and rule colour",
+    "--ik-dim": "secondary and closed text",
+    "--ik-hot": "title and hover accent",
+    "--ik-strike": "strike-through colour",
+    "--ik-size": "base text size"
+  },
+  "slots": ["list titles", "each club's name, link, note and icon colour (data-ik-icon)", "closed flag (data-ik-gone)", "closing note"],
+  "js": true,
+  "motion": "css",
+  "a11y": "Real lists and links; strike-through is paired with a 'closed' note in the text and a live tally; the show-closed checkbox is native; the shake on closed links stops under reduced motion.",
+  "seen_on": []
+}

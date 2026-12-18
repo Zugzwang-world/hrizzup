@@ -1,0 +1,145 @@
+/* Demo backdrop: a 1970s den, brown paisley dots on orange shag. */
+.ik-demo { margin: 0; }
+.ik-demo__stage {
+  min-height: 100vh;
+  display: grid;
+  place-items: center;
+  padding: 20px;
+  box-sizing: border-box;
+  background-color: #3b1d12;
+  background-image:
+    radial-gradient(circle at 20px 20px, #7a3a14 8px, transparent 9px),
+    radial-gradient(circle at 20px 20px, #c2631a 3px, transparent 4px);
+  background-size: 40px 40px;
+}
+
+.ik-site-badges-lava-lamps {
+  --ik-font: "Trebuchet MS", Verdana, sans-serif;
+  --ik-panel: #1a0b22;
+  --ik-edge: #ff9a2e;
+  --ik-text: #fff1d6;
+  --ik-pink: #ff3d8b;
+  --ik-lime: #a8ff3a;
+  --ik-blue: #35c8ff;
+  --ik-amber: #ffb12e;
+  --ik-glow-speed: 9s;
+  font-family: var(--ik-font);
+  color: var(--ik-text);
+  background: var(--ik-panel);
+  width: min(100%, 800px);
+  box-sizing: border-box;
+  padding: clamp(14px, 3vw, 28px);
+  border: 5px ridge var(--ik-edge);
+  border-radius: 6px;
+  box-shadow: 0 0 0 4px #000, 0 12px 40px rgba(0, 0, 0, 0.6);
+  text-align: center;
+}
+.ik-site-badges-lava-lamps__title {
+  margin: 0 0 0.6em;
+  font: italic bold clamp(22px, 4.6vw, 38px) Georgia, serif;
+  color: var(--ik-edge);
+  text-shadow: 3px 3px 0 #5b1f6d;
+}
+.ik-site-badges-lava-lamps__shelf {
+  list-style: none;
+  margin: 0;
+  padding: 0 0 14px;
+  display: flex;
+  justify-content: space-evenly;
+  align-items: flex-end;
+  gap: 8px;
+  border-bottom: 10px solid #5b3a1e;
+  box-shadow: 0 6px 0 #331f0f;
+}
+.ik-site-badges-lava-lamps__item { flex: 0 1 18%; min-width: 0; }
+.ik-site-badges-lava-lamps__lamp {
+  --ik-hue: var(--ik-pink);
+  display: block;
+  width: 100%;
+  padding: 0;
+  cursor: pointer;
+  background: none;
+  border: 0;
+  color: inherit;
+}
+.ik-site-badges-lava-lamps__lamp--lime { --ik-hue: var(--ik-lime); }
+.ik-site-badges-lava-lamps__lamp--blue { --ik-hue: var(--ik-blue); }
+.ik-site-badges-lava-lamps__lamp--amber { --ik-hue: var(--ik-amber); }
+.ik-site-badges-lava-lamps__glass {
+  position: relative;
+  display: block;
+  width: 62%;
+  aspect-ratio: 1 / 2.6;
+  margin: 0 auto;
+  overflow: hidden;
+  clip-path: polygon(24% 0, 76% 0, 100% 100%, 0 100%);
+  background: linear-gradient(90deg, rgba(255, 255, 255, 0.28), rgba(255, 255, 255, 0.04) 40%, rgba(0, 0, 0, 0.3)), color-mix(in srgb, var(--ik-hue) 30%, #14061c);
+  transition: filter 0.4s;
+}
+.ik-site-badges-lava-lamps__blob {
+  position: absolute;
+  left: 22%;
+  bottom: 2%;
+  width: 56%;
+  aspect-ratio: 1;
+  border-radius: 50%;
+  background: radial-gradient(circle at 35% 30%, #fff8, transparent 45%), var(--ik-hue);
+  box-shadow: 0 0 14px var(--ik-hue);
+  animation: ik-site-badges-lava-lamps-rise var(--ik-glow-speed) ease-in-out infinite;
+}
+.ik-site-badges-lava-lamps__blob:nth-child(2) { width: 36%; left: 46%; bottom: 20%; animation-duration: calc(var(--ik-glow-speed) * 0.72); animation-delay: -3s; }
+.ik-site-badges-lava-lamps__blob:nth-child(3) { width: 28%; left: 14%; bottom: 40%; animation-duration: calc(var(--ik-glow-speed) * 1.25); animation-delay: -6s; }
+.ik-site-badges-lava-lamps__base {
+  display: block;
+  width: 80%;
+  height: clamp(26px, 6vw, 50px);
+  margin: 0 auto;
+  clip-path: polygon(0 0, 100% 0, 88% 100%, 12% 100%);
+  background: linear-gradient(90deg, #6b6b78, #d9d9e6 40%, #3d3d4a);
+}
+.ik-site-badges-lava-lamps__lamp[aria-pressed="false"] .ik-site-badges-lava-lamps__glass { filter: brightness(0.35) saturate(0.4); }
+.ik-site-badges-lava-lamps__lamp[aria-pressed="false"] .ik-site-badges-lava-lamps__blob { animation-play-state: paused; box-shadow: none; }
+.ik-site-badges-lava-lamps__lamp:focus-visible { outline: 3px solid #fff; outline-offset: 4px; }
+.ik-site-badges-lava-lamps__buttons {
+  list-style: none;
+  margin: 1.4em 0 0;
+  padding: 0;
+  display: flex;
+  flex-wrap: wrap;
+  justify-content: center;
+  gap: 14px;
+}
+.ik-site-badges-lava-lamps__btn {
+  font: inherit;
+  display: grid;
+  align-content: center;
+  width: clamp(130px, 28vw, 190px);
+  height: clamp(46px, 8vw, 64px);
+  padding: 0 10px;
+  box-sizing: border-box;
+  text-align: center;
+  text-decoration: none;
+  cursor: pointer;
+  color: #fff;
+  border: 3px solid;
+  border-color: rgba(255, 255, 255, 0.7) rgba(0, 0, 0, 0.6) rgba(0, 0, 0, 0.6) rgba(255, 255, 255, 0.7);
+  background: linear-gradient(180deg, #7a3fc0, #3e1a7a);
+}
+.ik-site-badges-lava-lamps__btn--host { background: linear-gradient(180deg, #2f9a5a, #145a30); }
+.ik-site-badges-lava-lamps__btn--all { background: linear-gradient(180deg, #d9602e, #8a2a0d); }
+.ik-site-badges-lava-lamps__btn span { font-size: clamp(10px, 1.6vw, 12px); letter-spacing: 0.2em; text-transform: uppercase; }
+.ik-site-badges-lava-lamps__btn b { font-size: clamp(15px, 2.6vw, 20px); }
+.ik-site-badges-lava-lamps__btn:hover { filter: brightness(1.15); }
+.ik-site-badges-lava-lamps__btn:focus-visible { outline: 3px solid #fff; outline-offset: 3px; }
+@keyframes ik-site-badges-lava-lamps-rise {
+  0%, 100% { transform: translateY(0) scale(1, 1); }
+  35% { transform: translateY(-190%) scale(0.9, 1.15); }
+  60% { transform: translateY(-120%) scale(1.1, 0.95); }
+  80% { transform: translateY(-40%) scale(1, 1.1); }
+}
+@media (prefers-reduced-motion: reduce) {
+  .ik-site-badges-lava-lamps__blob { animation: none; }
+  .ik-site-badges-lava-lamps__blob:nth-child(2) { bottom: 45%; }
+  .ik-site-badges-lava-lamps__blob:nth-child(3) { bottom: 68%; }
+  .ik-site-badges-lava-lamps__glass { transition: none; }
+}

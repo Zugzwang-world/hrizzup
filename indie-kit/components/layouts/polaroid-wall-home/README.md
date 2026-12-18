@@ -1,4 +1,4 @@
-# Polaroid wall home
+# Snapshot wall home
 A corkboard homepage of pinned polaroids; each CSS-drawn photo is a link that straightens and lifts on hover.
 
 ## What it is
@@ -21,13 +21,13 @@ Common indie-web pattern; no single source.
 |---|---|
 | `--ik-cork` | cork colour |
 | `--ik-cork-dark` | cork shade |
-| `--ik-card` | polaroid card colour |
+| `--ik-card` | snapshot card colour |
 | `--ik-ink` | main text colour |
 | `--ik-pin` | pin colour |
 | `--ik-tape` | tape colour |
 | `--ik-title-bg` | title strip colour |
 | `--ik-font-hand` | handwriting font stack |
-| `--ik-card-width` | polaroid width |
+| `--ik-card-width` | snapshot width |
 
 Slots: wall title and subtitle; six captions and hints; footer line.
 
@@ -35,7 +35,7 @@ Slots: wall title and subtitle; six captions and hints; footer line.
 No script. Cards tilt at fixed angles and straighten, grow and lift on hover or keyboard focus. At 420px wide the cards fill two per row.
 
 ## Accessibility
-Each polaroid is one link whose text is its caption; the pictures are aria-hidden decoration; hover and focus both lift the card; reduced motion removes the transition.
+Each snapshot is one link whose text is its caption; the pictures are aria-hidden decoration; hover and focus both lift the card; reduced motion removes the transition.
 
 ## Remix ideas
 - Chalkboard wall with chalk-drawn photos.

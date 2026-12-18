@@ -1,0 +1,34 @@
+{
+  "id": "templates/warm-changelog-bilingual-home",
+  "name": "Warm bilingual home with changelog",
+  "category": "templates",
+  "pattern": "home-page-template",
+  "summary": "Single-column warm home: logo, hand-drawn island map, notice, nav, currently box, house radio, pull quote, newsletter line and a long dated changelog.",
+  "tags": ["template", "homepage", "changelog", "bilingual", "radio", "map", "currently"],
+  "aesthetics": ["web1", "handmade", "nature"],
+  "provenance": "observed",
+  "sources": [
+    {
+      "site": "vinizinho.net",
+      "url": "https://vinizinho.net",
+      "note": "Borrows the single warm column: logo, a map picture above the links, a currently box, an audio track with a pull quote, a mail signup line and a very long dated changelog, with two badges at the foot."
+    }
+  ],
+  "tokens": {
+    "--ik-bg": "page paper colour",
+    "--ik-surface": "box background",
+    "--ik-text": "text colour",
+    "--ik-accent": "terracotta accent",
+    "--ik-accent-2": "marigold accent",
+    "--ik-border": "borders and shadows",
+    "--ik-rule": "dotted rules and soft borders",
+    "--ik-font-head": "heading font",
+    "--ik-font-body": "body font",
+    "--ik-width": "column width"
+  },
+  "slots": ["banner", "map", "notice", "nav", "currently", "audio", "quote", "mail", "changelog", "badges"],
+  "js": true,
+  "motion": "css",
+  "a11y": "Language buttons use aria-pressed and set the document language, the radio is a real button with a labelled volume slider and pauses when the tab hides; spinning sun and dotted path stop under reduced motion.",
+  "seen_on": []
+}

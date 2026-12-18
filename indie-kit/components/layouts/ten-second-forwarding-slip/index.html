@@ -1,0 +1,45 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Ten-second forwarding slip - indie-kit</title>
+<link rel="stylesheet" href="style.css">
+</head>
+<body class="ik-demo">
+<main class="ik-demo__stage">
+<!-- ik:start -->
+<div class="ik-ten-second-forwarding-slip" data-ik-seconds="10" data-ik-href="#">
+  <header class="ik-ten-second-forwarding-slip__bar">
+    <span class="ik-ten-second-forwarding-slip__logo">POST-IT-ON-THE-WEB</span>
+    <span class="ik-ten-second-forwarding-slip__bar-note">Forwarding Dept. &middot; Counter 3</span>
+  </header>
+  <section class="ik-ten-second-forwarding-slip__slip" aria-labelledby="ik-tsfs-h">
+    <div class="ik-ten-second-forwarding-slip__text">
+      <p class="ik-ten-second-forwarding-slip__kicker">CHANGE OF ADDRESS</p>
+      <h1 class="ik-ten-second-forwarding-slip__title" id="ik-tsfs-h">We've moved house!</h1>
+      <p class="ik-ten-second-forwarding-slip__old"><span>Old address</span> <s>pineapple-mail.example.org/~wren</s></p>
+      <p class="ik-ten-second-forwarding-slip__new"><span>New address</span> <a class="ik-ten-second-forwarding-slip__link" href="#" data-ik-link>wren-and-co.example.net</a></p>
+      <p class="ik-ten-second-forwarding-slip__body">The old host got bought by a company that sells sofas, so everything (all 212 pages and the dog photos) has packed up and moved. Update your bookmarks, and thank you for visiting the old place all these years.</p>
+      <div class="ik-ten-second-forwarding-slip__buttons">
+        <a class="ik-ten-second-forwarding-slip__go" href="#" data-ik-go>Take me there now</a>
+        <button class="ik-ten-second-forwarding-slip__stay" type="button" data-ik-toggle>Pause</button>
+      </div>
+    </div>
+    <div class="ik-ten-second-forwarding-slip__clock" role="timer" aria-live="off">
+      <p class="ik-ten-second-forwarding-slip__clock-label" data-ik-label>moving you in</p>
+      <p class="ik-ten-second-forwarding-slip__count" data-ik-count>10</p>
+      <p class="ik-ten-second-forwarding-slip__clock-unit" data-ik-unit>seconds</p>
+      <div class="ik-ten-second-forwarding-slip__dots" data-ik-dots aria-hidden="true"></div>
+      <p class="ik-ten-second-forwarding-slip__status" data-ik-status aria-live="polite">Counting down...</p>
+    </div>
+  </section>
+  <footer class="ik-ten-second-forwarding-slip__foot">
+    <p>No redirect? Your browser may be stubborn: use the link above. This notice will be taken down at the end of the year.</p>
+  </footer>
+</div>
+<!-- ik:end -->
+</main>
+<script src="script.js"></script>
+</body>
+</html>

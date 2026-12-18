@@ -1,0 +1,45 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Systems status table - indie-kit</title>
+<link rel="stylesheet" href="style.css">
+</head>
+<body class="ik-demo">
+<main class="ik-demo__stage">
+<!-- ik:start -->
+<section class="ik-status-systems-ok-table" aria-labelledby="ik-sys-title">
+  <header class="ik-status-systems-ok-table__head">
+    <h2 class="ik-status-systems-ok-table__title" id="ik-sys-title">SYSTEMS STATUS</h2>
+    <p class="ik-status-systems-ok-table__verdict" role="status" aria-live="polite">
+      <span class="ik-status-systems-ok-table__lamp" aria-hidden="true"></span>
+      <span class="ik-status-systems-ok-table__verdict-text">ALL SYSTEMS OK</span>
+    </p>
+  </header>
+  <table class="ik-status-systems-ok-table__table">
+    <caption class="ik-status-systems-ok-table__caption">Tap a mark to report a fault. Tap again to cycle.</caption>
+    <thead>
+      <tr><th scope="col">Service</th><th scope="col">Notes from the operator</th><th scope="col">Status</th></tr>
+    </thead>
+    <tbody>
+      <tr data-ik-state="ok"><th scope="row">Kettle</th><td>boils in 2 min, whistles at 98 degrees</td><td><button class="ik-status-systems-ok-table__mark" type="button"></button></td></tr>
+      <tr data-ik-state="ok"><th scope="row">Hallway wifi</th><td>router lives on top of the fridge</td><td><button class="ik-status-systems-ok-table__mark" type="button"></button></td></tr>
+      <tr data-ik-state="ok"><th scope="row">Guestbook</th><td>3 new signatures, 0 spam</td><td><button class="ik-status-systems-ok-table__mark" type="button"></button></td></tr>
+      <tr data-ik-state="warn"><th scope="row">Sleep schedule</th><td>drifting towards 3am again</td><td><button class="ik-status-systems-ok-table__mark" type="button"></button></td></tr>
+      <tr data-ik-state="ok"><th scope="row">Houseplant #2</th><td>new leaf unfurling, very smug</td><td><button class="ik-status-systems-ok-table__mark" type="button"></button></td></tr>
+      <tr data-ik-state="ok"><th scope="row">Mixtape archive</th><td>41 tapes, all rewound</td><td><button class="ik-status-systems-ok-table__mark" type="button"></button></td></tr>
+      <tr data-ik-state="ok"><th scope="row">Cat supervision</th><td>Biscuit is on shift, asleep on keyboard</td><td><button class="ik-status-systems-ok-table__mark" type="button"></button></td></tr>
+    </tbody>
+  </table>
+  <footer class="ik-status-systems-ok-table__foot">
+    <button class="ik-status-systems-ok-table__scan" type="button">Run self-check</button>
+    <button class="ik-status-systems-ok-table__reset" type="button">Reset</button>
+    <p class="ik-status-systems-ok-table__stamp">last checked: <span class="ik-status-systems-ok-table__time">just now</span></p>
+  </footer>
+</section>
+<!-- ik:end -->
+</main>
+<script src="script.js"></script>
+</body>
+</html>

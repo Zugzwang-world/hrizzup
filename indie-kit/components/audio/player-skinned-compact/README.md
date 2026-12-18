@@ -5,11 +5,7 @@ A tiny desktop-style player in gunmetal and copper with an amber LCD, live equal
 The classic little window you would find on a 1999 desktop, in our own skin: a copper title bar, an amber LCD clock, 20 LED equaliser bars driven by the real audio analyser, a scrolling title, a seek slider and a row of bevelled buttons (prev, play, pause, stop, next, shuffle) with volume. The roll-up button hides everything but the title bar. Songs are short synthesised loops.
 
 ## Seen on
-Common indie-web pattern.
-
-Our survey of popular Neocities sites saw versions of it on:
-
-- [midifreak.online](https://midifreak.online/) - A Webamp player started inline with about thirteen tracks and a custom skin file, sitting near the bottom of the page.
+Common indie-web pattern; no single source.
 
 ## Anatomy
 - `.ik-player-skinned-compact` - root; `data-ik-tracks` picks tunes (0 to 7)

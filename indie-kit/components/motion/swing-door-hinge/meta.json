@@ -18,6 +18,6 @@
   "slots": ["the door or flap content", "what sits behind it", "--ik-i set in markup staggers several doors"],
   "js": true,
   "motion": "css",
-  "a11y": "A swinging link is a moving target, so the demo offers a switch to keep the door shut; with reduced motion nothing swings and the element only fades gently.",
+  "a11y": "A swinging link is a moving target, so the demo offers a switch to keep the door shut; with reduced motion nothing moves and every door stays shut.",
   "seen_on": []
 }

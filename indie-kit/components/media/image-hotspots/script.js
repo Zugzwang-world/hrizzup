@@ -19,7 +19,7 @@
       close();
       current = dot;
       dot.setAttribute('aria-expanded', 'true');
-      const note = document.getElementById(dot.getAttribute('aria-controls'));
+      const note = root.querySelector('#' + CSS.escape(dot.getAttribute('aria-controls')));
       if (!note) return;
       note.classList.add('is-active');
       const clone = note.cloneNode(true);

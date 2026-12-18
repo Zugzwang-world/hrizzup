@@ -1,0 +1,89 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Click-a-square region map - indie-kit</title>
+<link rel="stylesheet" href="style.css">
+</head>
+<body class="ik-demo">
+<main class="ik-demo__stage">
+<!-- ik:start -->
+<section class="ik-click-grid-region-map" aria-labelledby="ik-cgrm-title">
+  <svg class="ik-click-grid-region-map__defs" width="0" height="0" xmlns="http://www.w3.org/2000/svg" aria-hidden="true" focusable="false">
+    <defs>
+      <pattern id="ik-cgrm-waves" width="24" height="12" patternUnits="userSpaceOnUse"><path d="M0 8q6-6 12 0t12 0" fill="none" stroke="#9fd6e3" stroke-width="1.5"/></pattern>
+      <g id="ik-cgrm-art">
+        <rect width="600" height="400" fill="#6fb9cf"/>
+        <rect width="600" height="400" fill="url(#ik-cgrm-waves)"/>
+        <path d="M130 90C160 38 260 28 320 46C400 36 472 80 484 150C504 204 452 252 424 282C384 344 300 352 250 330C190 346 138 304 140 252C98 206 112 134 130 90Z" fill="#f1e3a4" stroke="#b79a45" stroke-width="5"/>
+        <path d="M150 100C180 58 260 50 316 64C390 56 450 94 458 150C474 196 430 236 406 262C374 312 300 318 252 300C200 316 160 284 162 248C124 208 134 150 150 100Z" fill="#8fc46a"/>
+        <g fill="#3f8a45"><circle cx="345" cy="62" r="9"/><circle cx="362" cy="78" r="8"/><circle cx="330" cy="82" r="8"/><circle cx="375" cy="58" r="7"/><circle cx="350" cy="236" r="8"/><circle cx="372" cy="252" r="8"/><circle cx="332" cy="256" r="7"/><circle cx="380" cy="228" r="7"/></g>
+        <g fill="#8b7355" stroke="#5a4730" stroke-width="3" stroke-linejoin="round"><path d="M205 175l32-62 28 40 18-22 26 44z"/></g>
+        <path d="M237 113l-10 18 10-4 8 8z" fill="#fff"/>
+        <ellipse cx="352" cy="152" rx="36" ry="28" fill="#6fb9cf" stroke="#3a7d96" stroke-width="3"/>
+        <path d="M388 150l18 4 10-4" fill="none" stroke="#6fb9cf" stroke-width="5"/>
+        <path d="M278 176q4 40-6 68" fill="none" stroke="#6fb9cf" stroke-width="4"/>
+        <g stroke="#5a4730" stroke-width="2"><rect x="232" y="246" width="16" height="14" fill="#e86a4f"/><rect x="254" y="242" width="16" height="16" fill="#f4b942"/><rect x="276" y="248" width="16" height="12" fill="#e86a4f"/><rect x="240" y="268" width="18" height="14" fill="#f4b942"/><rect x="264" y="266" width="16" height="14" fill="#c9533c"/></g>
+        <rect x="150" y="238" width="12" height="28" fill="#fff" stroke="#555" stroke-width="2"/><rect x="148" y="232" width="16" height="8" fill="#d33"/>
+        <g><rect x="428" y="222" width="46" height="14" fill="#c9d870"/><rect x="428" y="242" width="46" height="14" fill="#e0c86a"/><rect x="428" y="262" width="46" height="12" fill="#c9d870"/></g>
+        <rect x="428" y="132" width="42" height="7" fill="#9b6a3a" stroke="#5a4730" stroke-width="1.5"/><rect x="452" y="116" width="14" height="14" fill="#2f8f5a"/>
+        <ellipse cx="148" cy="60" rx="14" ry="10" fill="#9a9a9a" stroke="#555" stroke-width="3"/>
+        <path d="M40 232q40-12 62 0q-30 30-62 6z" fill="#f1e3a4" stroke="#b79a45" stroke-width="3"/>
+        <path d="M30 160l26-4 8 14-34 4z" fill="#7a4a2a"/><path d="M36 156v-26l22 20" fill="#fff" stroke="#555" stroke-width="2"/>
+        <g fill="#8d98a0" stroke="#555" stroke-width="2"><ellipse cx="545" cy="156" rx="18" ry="8"/><ellipse cx="572" cy="170" rx="12" ry="6"/></g>
+        <g fill="#55606a"><circle cx="542" cy="154" r="4"/><circle cx="570" cy="168" r="3"/></g>
+        <g fill="none" stroke="#4a5360" stroke-width="3" stroke-dasharray="6 8"><circle cx="550" cy="250" r="32"/></g>
+        <path d="M452 322q-6-24 12-30q14 4 10 28q-10 10-22 2z" fill="#f1e3a4" stroke="#b79a45" stroke-width="3"/><circle cx="462" cy="304" r="6" fill="#3f8a45"/>
+        <path d="M210 360h60" stroke="#f1e3a4" stroke-width="5" stroke-dasharray="14 8"/>
+        <g fill="#2a6a85" font-family="Georgia, serif" font-style="italic" font-size="15"><text x="14" y="30">Whale Road</text><text x="470" y="384">Sea Edge</text></g>
+        <g fill="#2a2216" font-family="Georgia, serif" font-weight="700" font-size="17"><text x="260" y="226">Harbour</text></g>
+      </g>
+    </defs>
+  </svg>
+  <div class="ik-click-grid-region-map__mapcol">
+    <h2 class="ik-click-grid-region-map__title" id="ik-cgrm-title">The Pennywhistle Isles</h2>
+    <p class="ik-click-grid-region-map__tip">Click a square on the chart to unroll its page of the island book.</p>
+    <div class="ik-click-grid-region-map__map">
+      <svg class="ik-click-grid-region-map__chart" viewBox="0 0 600 400" xmlns="http://www.w3.org/2000/svg" role="img" aria-label="Hand-drawn chart of an island with a hill, a lake, a harbour town and a lighthouse"><use href="#ik-cgrm-art"/></svg>
+      <div class="ik-click-grid-region-map__grid">
+      <button class="ik-click-grid-region-map__cell" type="button" data-ik-col="0" data-ik-row="0" data-ik-title="Whale Road" data-ik-note="Open water, deep and slow. Seen from the ferry: one very polite whale on a good day." aria-label="A1, Whale Road" aria-pressed="false"></button>
+      <button class="ik-click-grid-region-map__cell" type="button" data-ik-col="1" data-ik-row="0" data-ik-title="Gull Rock" data-ik-note="A bald grey stone with a loud opinion. Nobody lives here; many gulls hold tenancy." aria-label="B1, Gull Rock" aria-pressed="false"></button>
+      <button class="ik-click-grid-region-map__cell" type="button" data-ik-col="2" data-ik-row="0" data-ik-title="North Cape" data-ik-note="The windy top of the island. The path ends at a bench someone bolted down in 1974." aria-label="C1, North Cape" aria-pressed="false"></button>
+      <button class="ik-click-grid-region-map__cell" type="button" data-ik-col="3" data-ik-row="0" data-ik-title="Birch Hollow" data-ik-note="A hush of pale trees. Best for picking mushrooms (do not pick mushrooms; ask Aunt Wren)." aria-label="D1, Birch Hollow" aria-pressed="false"></button>
+      <button class="ik-click-grid-region-map__cell" type="button" data-ik-col="4" data-ik-row="0" data-ik-title="Frost Spit" data-ik-note="A thin finger of shingle that freezes first. Skating possible if you bring a flask." aria-label="E1, Frost Spit" aria-pressed="false"></button>
+      <button class="ik-click-grid-region-map__cell" type="button" data-ik-col="5" data-ik-row="0" data-ik-title="Fog Bank" data-ik-note="The sea edge where the weather lives. Ships go in; stories come out." aria-label="F1, Fog Bank" aria-pressed="false"></button>
+      <button class="ik-click-grid-region-map__cell" type="button" data-ik-col="0" data-ik-row="1" data-ik-title="Wreck Bay" data-ik-note="The old hull of the Marigold, half sand. Children are told she is asleep." aria-label="A2, Wreck Bay" aria-pressed="false"></button>
+      <button class="ik-click-grid-region-map__cell" type="button" data-ik-col="1" data-ik-row="1" data-ik-title="Mill Pond" data-ik-note="A small round pond and the stub of a windmill. Frogs hold a choir on Thursdays." aria-label="B2, Mill Pond" aria-pressed="false"></button>
+      <button class="ik-click-grid-region-map__cell" type="button" data-ik-col="2" data-ik-row="1" data-ik-title="Mount Pennywhistle" data-ik-note="The island's one proper hill, 212 m. The top is named for the sound the wind makes." aria-label="C2, Mount Pennywhistle" aria-pressed="false"></button>
+      <button class="ik-click-grid-region-map__cell" type="button" data-ik-col="3" data-ik-row="1" data-ik-title="Kettle Lake" data-ik-note="A teapot-shaped lake, warm in August. There is a rowing boat; there is no oar." aria-label="D2, Kettle Lake" aria-pressed="false"></button>
+      <button class="ik-click-grid-region-map__cell" type="button" data-ik-col="4" data-ik-row="1" data-ik-title="Ferry Landing" data-ik-note="The jetty with the green hut. Two sailings a day, three if the captain is cheerful." aria-label="E2, Ferry Landing" aria-pressed="false"></button>
+      <button class="ik-click-grid-region-map__cell" type="button" data-ik-col="5" data-ik-row="1" data-ik-title="Seal Shoal" data-ik-note="Flat grey rocks at low tide, covered in sunbathing seals who ignore everyone." aria-label="F2, Seal Shoal" aria-pressed="false"></button>
+      <button class="ik-click-grid-region-map__cell" type="button" data-ik-col="0" data-ik-row="2" data-ik-title="Sandbar" data-ik-note="Appears at low tide and vanishes at high. Treat it like a rumour." aria-label="A3, Sandbar" aria-pressed="false"></button>
+      <button class="ik-click-grid-region-map__cell" type="button" data-ik-col="1" data-ik-row="2" data-ik-title="Lighthouse Point" data-ik-note="A white tower with a red lid. The keeper's cat is a better guide than the map." aria-label="B3, Lighthouse Point" aria-pressed="false"></button>
+      <button class="ik-click-grid-region-map__cell" type="button" data-ik-col="2" data-ik-row="2" data-ik-title="Harbour Town" data-ik-note="Nine houses, a bakery, a post box and the island's only traffic light (decorative)." aria-label="C3, Harbour Town" aria-pressed="false"></button>
+      <button class="ik-click-grid-region-map__cell" type="button" data-ik-col="3" data-ik-row="2" data-ik-title="Fern Valley" data-ik-note="Green, damp and quiet. A stream runs through that is mostly puddle." aria-label="D3, Fern Valley" aria-pressed="false"></button>
+      <button class="ik-click-grid-region-map__cell" type="button" data-ik-col="4" data-ik-row="2" data-ik-title="Cow Meadows" data-ik-note="Stripy fields of sheep-coloured cows. The gate sticks; lift it, don't shove." aria-label="E3, Cow Meadows" aria-pressed="false"></button>
+      <button class="ik-click-grid-region-map__cell" type="button" data-ik-col="5" data-ik-row="2" data-ik-title="The Reef" data-ik-note="A ring of sharp rocks. Pretty from above, impolite from a kayak." aria-label="F3, The Reef" aria-pressed="false"></button>
+      <button class="ik-click-grid-region-map__cell" type="button" data-ik-col="0" data-ik-row="3" data-ik-title="Open Water" data-ik-note="Plain blue. Good for thinking about nothing in particular." aria-label="A4, Open Water" aria-pressed="false"></button>
+      <button class="ik-click-grid-region-map__cell" type="button" data-ik-col="1" data-ik-row="3" data-ik-title="Sunken Lane" data-ik-note="A road that goes into the sea at high tide and out again at low." aria-label="B4, Sunken Lane" aria-pressed="false"></button>
+      <button class="ik-click-grid-region-map__cell" type="button" data-ik-col="2" data-ik-row="3" data-ik-title="South Beach" data-ik-note="Pale sand and a driftwood fort that gets rebuilt every June." aria-label="C4, South Beach" aria-pressed="false"></button>
+      <button class="ik-click-grid-region-map__cell" type="button" data-ik-col="3" data-ik-row="3" data-ik-title="Tidepools" data-ik-note="Little mirrors in the rock, each with a crab who runs the place." aria-label="D4, Tidepools" aria-pressed="false"></button>
+      <button class="ik-click-grid-region-map__cell" type="button" data-ik-col="4" data-ik-row="3" data-ik-title="Little Islet" data-ik-note="One tree, one bench, one very small picnic. Reached by rowing or ambition." aria-label="E4, Little Islet" aria-pressed="false"></button>
+      <button class="ik-click-grid-region-map__cell" type="button" data-ik-col="5" data-ik-row="3" data-ik-title="Sea Edge" data-ik-note="The map ends here. Beyond are dragons, or a nice ferry to somewhere else." aria-label="F4, Sea Edge" aria-pressed="false"></button>
+      </div>
+    </div>
+  </div>
+  <aside class="ik-click-grid-region-map__page" aria-live="polite">
+    <p class="ik-click-grid-region-map__ref">Square <span data-ik-ref>C2</span></p>
+    <svg class="ik-click-grid-region-map__zoom" viewBox="200 100 100 100" xmlns="http://www.w3.org/2000/svg" aria-hidden="true"><use href="#ik-cgrm-art"/></svg>
+    <h3 class="ik-click-grid-region-map__name" data-ik-name>Mount Pennywhistle</h3>
+    <p class="ik-click-grid-region-map__note" data-ik-note></p>
+    <p class="ik-click-grid-region-map__nav"><button class="ik-click-grid-region-map__prev" type="button">&#9664; prev</button><button class="ik-click-grid-region-map__next" type="button">next &#9654;</button></p>
+  </aside>
+</section>
+<!-- ik:end -->
+</main>
+<script src="script.js"></script>
+</body>
+</html>

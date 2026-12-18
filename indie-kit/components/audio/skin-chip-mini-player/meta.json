@@ -1,0 +1,31 @@
+{
+  "id": "audio/skin-chip-mini-player",
+  "name": "Skin chip mini player",
+  "category": "audio",
+  "pattern": "player-skinned-compact",
+  "summary": "Compact desk-style music player with LCD ticker, bouncing bars, playlist and chips that swap four colour skins.",
+  "tags": ["player", "skins", "playlist", "lcd", "equalizer", "music", "compact"],
+  "aesthetics": ["os-retro", "90s", "handmade"],
+  "provenance": "observed",
+  "sources": [
+    { "site": "tofokyo.com", "url": "https://tofokyo.com/", "note": "A skinnable desktop-style player with songs that works on desktop and mobile, with a warning that songs can take minutes to load." }
+  ],
+  "tokens": {
+    "--ik-font": "interface font",
+    "--ik-lcd-font": "display font",
+    "--ik-body": "case colour",
+    "--ik-body-light": "bevel highlight",
+    "--ik-body-dark": "bevel shadow",
+    "--ik-lcd-bg": "display background",
+    "--ik-lcd-text": "display text",
+    "--ik-lcd-dim": "display secondary text",
+    "--ik-btn": "button face",
+    "--ik-btn-text": "button symbol",
+    "--ik-title-text": "title and label text",
+    "--ik-accent": "progress, focus and chosen chip"
+  },
+  "slots": ["track list (TRACKS in script.js)", "skin definitions", "load note"],
+  "js": true,
+  "motion": "js",
+  "a11y": "Real labelled buttons, a progressbar, a volume range and pressed-state chips; sound only after a press; reduced motion stops the ticker, loading stripes and bar bouncing."
+}

@@ -5,7 +5,7 @@ An SVG moon whose lit shape is computed locally from the date, with phase name, 
 A sidebar moon that works offline. It counts days from a known new moon in the year 2000 and draws the lit part with two arcs. Pick any date to see that night.
 
 ## Seen on
-Common indie-web pattern.
+Common indie-web pattern; no single source.
 
 ## Anatomy
 - `.ik-moon-phase` - root panel, tokens and config

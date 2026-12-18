@@ -32,5 +32,5 @@ All controls are native buttons with `aria-pressed` and visible focus. The inact
 
 ## Remix ideas
 - A minimal Swiss-style card in black and one neon ink.
-- A gothic death-metal demo tape with xeroxed collage art.
+- A gothic death-metal demo tape with photocopied collage art.
 - A kawaii pastel mix with sticker spine and heart-shaped reels.

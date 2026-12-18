@@ -95,7 +95,7 @@
         const r = ripples[i];
         ctx.globalAlpha = r.a * (1 - r.r / r.max);
         ctx.beginPath();
-        ctx.ellipse(r.x, r.y, r.r, r.r * 0.32, 0, 0, Math.PI * 2);
+        ctx.ellipse(r.x, r.y, Math.max(0, r.r), Math.max(0, r.r) * 0.32, 0, 0, Math.PI * 2);
         ctx.stroke();
       }
       ctx.globalAlpha = 1;

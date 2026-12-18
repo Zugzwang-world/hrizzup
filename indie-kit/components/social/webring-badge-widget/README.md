@@ -5,13 +5,7 @@ A compact square webring badge: a slowly turning ring of member dots, the curren
 The small, sidebar-sized cousin of the webring bar. Every dot on the orbit is a member of the ring; the pink one is the site you are on. A little star counter-rotates in the middle so it stays upright.
 
 ## Seen on
-Common indie-web pattern.
-
-Our survey of popular Neocities sites saw versions of it on:
-
-- [altalenae.neocities.org](https://altalenae.neocities.org/) - One badge image linking to a clique ring.
-- [humanfinny.neocities.org](https://humanfinny.neocities.org/) - A self-insert webring widget embedded on the page.
-- [sakuradreams.neocities.org](https://sakuradreams.neocities.org/) - Webring reference and linked pixel clubs.
+Common indie-web pattern; no single source.
 
 ## Anatomy
 - `.ik-webring-badge-widget` - root `<aside>` with the pixel-cut corners

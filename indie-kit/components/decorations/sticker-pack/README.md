@@ -5,12 +5,7 @@ Six die-cut stickers with a white edge that you can drag around a laptop lid and
 A board of original vinyl-style stickers (toast, cool star, mushroom, cassette, rain cloud, sleepy moon), each drawn as inline SVG. A stack of white drop-shadows makes the die-cut border follow each shape. Drag to reposition, click or press Enter to peel a sticker up into a lifted, tilted state, and click again to stick it down.
 
 ## Seen on
-Common indie-web pattern.
-
-Our survey of popular Neocities sites saw versions of it on:
-
-- [frammyjammy.com](https://frammyjammy.com/) - Rows of sticker images used as section decoration.
-- [fuchi.neocities.org](https://fuchi.neocities.org/) - Sticker graphic linking out to a sticker-book site.
+Common indie-web pattern; no single source.
 
 ## Anatomy
 - `.ik-sticker-pack` - the root; `data-ik-step` sets the arrow-key step in percent
@@ -41,5 +36,5 @@ Every sticker is a labelled button with a visible focus outline and keyboard mov
 
 ## Remix ideas
 - Holographic foil stickers whose sheen shifts as you drag.
-- A scrapbook with washi tape and polaroid photos instead of vinyl.
+- A scrapbook with washi tape and snapshot photos instead of vinyl.
 - A skateboard deck as the board, with grungy stickers.

@@ -83,6 +83,7 @@
 .ik-cream-cat-button-widget-column__stamp.s3 { background: #3a9a8a; }
 .ik-cream-cat-button-widget-column__stamp.s4 { background: #8a58d8; }
 .ik-cream-cat-button-widget-column__stamp.s5 { background: #c07a30; }
+.ik-cream-cat-button-widget-column__stamp.s6 { background: #3f7a3a; }
 .ik-cream-cat-button-widget-column__footer { text-align: center; font-size: 11px; display: grid; gap: 6px; }
 .ik-cream-cat-button-widget-column__bgm { position: fixed; right: 10px; bottom: 10px; z-index: 5; box-shadow: 0 2px 0 var(--ik-accent); }
 

@@ -1,0 +1,45 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Moo name generator with cowsay - indie-kit</title>
+<link rel="stylesheet" href="style.css">
+</head>
+<body class="ik-demo">
+<main class="ik-demo__stage">
+<!-- ik:start -->
+<section class="ik-moo-name-generator-cowsay" aria-labelledby="ik-moo-title">
+  <div class="ik-moo-name-generator-cowsay__hill" aria-hidden="true"></div>
+  <div class="ik-moo-name-generator-cowsay__fence" aria-hidden="true"></div>
+  <div class="ik-moo-name-generator-cowsay__panel">
+    <h2 class="ik-moo-name-generator-cowsay__title" id="ik-moo-title">Name-a-Cow Meadow</h2>
+    <p class="ik-moo-name-generator-cowsay__name" aria-live="polite">Press the button, farmer.</p>
+    <div class="ik-moo-name-generator-cowsay__controls">
+      <button type="button" class="ik-moo-name-generator-cowsay__moo">MOO!</button>
+      <fieldset class="ik-moo-name-generator-cowsay__breeds">
+        <legend>Mood</legend>
+        <label><input type="radio" name="ik-moo-mood" value="oo" checked> plain</label>
+        <label><input type="radio" name="ik-moo-mood" value="--"> sleepy</label>
+        <label><input type="radio" name="ik-moo-mood" value="@@"> wired</label>
+        <label><input type="radio" name="ik-moo-mood" value="^^"> smug</label>
+      </fieldset>
+    </div>
+    <div class="ik-moo-name-generator-cowsay__say">
+      <label for="ik-moo-say">Make the cow say:</label>
+      <input id="ik-moo-say" class="ik-moo-name-generator-cowsay__input" type="text" maxlength="60" placeholder="(or leave empty for a surprise)">
+    </div>
+    <pre class="ik-moo-name-generator-cowsay__speech" aria-label="A cow saying something"></pre>
+    <div class="ik-moo-name-generator-cowsay__foot">
+      <p class="ik-moo-name-generator-cowsay__herd-label">The herd so far:</p>
+      <ul class="ik-moo-name-generator-cowsay__herd"></ul>
+      <button type="button" class="ik-moo-name-generator-cowsay__clear">Send them home</button>
+      <label class="ik-moo-name-generator-cowsay__sound"><input type="checkbox" class="ik-moo-name-generator-cowsay__soundbox"> moo out loud</label>
+    </div>
+  </div>
+</section>
+<!-- ik:end -->
+</main>
+<script src="script.js"></script>
+</body>
+</html>

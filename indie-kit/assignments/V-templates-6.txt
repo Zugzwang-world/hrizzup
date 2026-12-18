@@ -1,0 +1,10 @@
+templates/black-transmission-hub
+templates/butterfly-spotlight-stack-home
+templates/classic-fan-archive-portal
+templates/cosy-graphics-diary-button-home
+templates/cosy-tea-break-accessible-column
+templates/cozy-splash-gate-stacked-sections
+templates/creature-bestiary-feed-home
+templates/cute-left-menu-microblog-home
+templates/deadpan-quote-anthology
+templates/docs-hero-guide-lang-switch

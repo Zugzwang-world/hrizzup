@@ -1,0 +1,28 @@
+{
+  "id": "content/free-gif-and-sound-vault",
+  "name": "Free GIF and sound vault",
+  "category": "content",
+  "pattern": "free-asset-vault",
+  "summary": "A neon freebie-hoard page: huge file count, filter chips, synthesised sound previews and a take-away bag.",
+  "tags": ["downloads", "freebies", "gifs", "sounds", "assets", "grid", "filter"],
+  "aesthetics": ["maximalist", "90s", "spooky"],
+  "provenance": "observed",
+  "sources": [
+    { "site": "horrorgifs.neocities.org", "url": "https://horrorgifs.neocities.org/", "note": "The page there announces thousands of free downloadable gifs and sounds." }
+  ],
+  "tokens": {
+    "--ik-bg": "panel background",
+    "--ik-ink": "text colour",
+    "--ik-neon": "title and in-bag colour",
+    "--ik-hot": "title shadow and active chip",
+    "--ik-warn": "ticker strip and highlights",
+    "--ik-tile": "tile background",
+    "--ik-line": "borders and bevels",
+    "--ik-font": "body font",
+    "--ik-display": "title font"
+  },
+  "slots": ["title", "file count line", "tiles with picture, name, kind and sound"],
+  "js": true,
+  "motion": "css",
+  "a11y": "Filter and grab buttons expose aria-pressed, the bag count is a polite live region, sound plays only on request, and pulsing and wiggling stop under reduced motion."
+}

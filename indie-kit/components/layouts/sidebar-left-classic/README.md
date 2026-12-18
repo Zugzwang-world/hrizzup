@@ -5,7 +5,7 @@ Page shell with a banner header, fixed-width left navigation column, bordered co
 The default personal-site layout of the late 90s: a banner on top, a button-style menu down the left, and the real content in boxes to its right. Under 600px the menu folds into a wrapped row above the content.
 
 ## Seen on
-Common indie-web pattern.
+Common indie-web pattern; no single source.
 
 ## Anatomy
 - `.ik-sidebar-left-classic` - root, the whole page shell and token holder

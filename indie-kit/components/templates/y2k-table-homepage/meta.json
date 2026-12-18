@@ -4,14 +4,14 @@
   "category": "templates",
   "pattern": "home-page-template",
   "summary": "A tribute to table-built Y2K homepages: seasonal banner, stacked image buttons, LED hit counter, tool badges, guestbook and old-host gallery.",
-  "tags": ["template", "y2k", "table", "frontpage", "badges", "hit-counter", "guestbook", "home-page"],
+  "tags": ["template", "y2k", "table", "bevel-buttons", "badges", "hit-counter", "guestbook", "home-page"],
   "aesthetics": ["y2k", "web1", "os-retro", "handmade"],
   "provenance": "observed",
   "sources": [
     {
       "site": "bmh.neocities.org",
       "url": "https://bmh.neocities.org",
-      "note": "Borrows the FrontPage-era table layout with a header banner, a left column of stacked image buttons, a hit counter, badges for the old tools used and a gallery of old hosting homes."
+      "note": "Borrows the old one-big-table layout with a header banner, a left column of stacked image buttons, a hit counter, badges for the old tools used and a gallery of old hosting homes."
     }
   ],
   "tokens": {

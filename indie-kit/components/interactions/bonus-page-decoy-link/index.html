@@ -1,0 +1,53 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Bonus page decoy link - indie-kit</title>
+<link rel="stylesheet" href="style.css">
+</head>
+<body class="ik-demo">
+<main class="ik-demo__stage">
+<!-- ik:start -->
+<div class="ik-bonus-page-decoy-link" data-ik-view="home">
+  <div class="ik-bonus-page-decoy-link__home">
+    <h1 class="ik-bonus-page-decoy-link__title">Welcome to Pete's Pretty Good Page!!</h1>
+    <p class="ik-bonus-page-decoy-link__text">You are probably wondering what is on this website. Honestly? A list of my 14 favourite sandwiches, three photos of a pigeon called Dennis, and a very small amount of HTML.</p>
+    <ul class="ik-bonus-page-decoy-link__menu">
+      <li><a href="#">Sandwiches</a></li>
+      <li><a href="#">Dennis the pigeon</a></li>
+      <li><a href="#">Guestbook (empty)</a></li>
+      <li><a href="#">Links</a></li>
+    </ul>
+    <a class="ik-bonus-page-decoy-link__bonus" href="#bonus">
+      <span class="ik-bonus-page-decoy-link__star" aria-hidden="true">&#9733;</span>
+      <span class="ik-bonus-page-decoy-link__bonus-text">IMPORTANT SPECIAL BONUS</span>
+      <span class="ik-bonus-page-decoy-link__star" aria-hidden="true">&#9733;</span>
+    </a>
+    <p class="ik-bonus-page-decoy-link__small">(click it. it is important. it is special. it is a bonus.)</p>
+  </div>
+  <div class="ik-bonus-page-decoy-link__window" hidden>
+    <div class="ik-bonus-page-decoy-link__bar">
+      <span class="ik-bonus-page-decoy-link__bar-title">bonus - plain text viewer</span>
+      <button type="button" class="ik-bonus-page-decoy-link__back">&#9664; back</button>
+    </div>
+    <div class="ik-bonus-page-decoy-link__address">Address: <span>/bonus/robots.txt</span></div>
+<pre class="ik-bonus-page-decoy-link__file">User-agent: *
+Disallow: /my-secret-snack-drawer
+Disallow: /dennis-private-photos
+Allow: /sandwiches
+
+# CONGRATULATIONS
+# You have found the IMPORTANT SPECIAL BONUS.
+# The bonus is this file. You are now a web crawler.
+# Please crawl responsibly and say hi to Dennis.
+
+Crawl-delay: 1 sandwich
+Sitemap: nowhere, it is a small site</pre>
+  </div>
+</div>
+<!-- ik:end -->
+</main>
+<script src="script.js"></script>
+</body>
+</html>

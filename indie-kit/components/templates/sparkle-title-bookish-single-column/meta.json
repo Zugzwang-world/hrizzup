@@ -1,0 +1,34 @@
+{
+  "id": "templates/sparkle-title-bookish-single-column",
+  "name": "Sparkle title, bookish single column",
+  "category": "templates",
+  "pattern": "home-page-template",
+  "summary": "A hushed one-column bookish home page: sparkle-framed title, seven-link nav, music strip, breadcrumb, large picture and layout credit.",
+  "tags": ["template", "minimal", "bookish", "diary", "music", "breadcrumb", "credits", "home-page"],
+  "aesthetics": ["minimal", "cottagecore", "stationery"],
+  "provenance": "observed",
+  "sources": [
+    {
+      "site": "fig-leaf.neocities.org",
+      "url": "https://fig-leaf.neocities.org",
+      "note": "Borrows the restrained single column with a sparkle-framed title, a row of seven links, a play button for music, a slash breadcrumb and a layout-credit footer."
+    }
+  ],
+  "tokens": {
+    "--ik-page": "column background",
+    "--ik-surface": "player and picture mat",
+    "--ik-text": "main text",
+    "--ik-accent": "play button colour",
+    "--ik-accent-2": "sparkles and current underline",
+    "--ik-link": "link colour",
+    "--ik-border": "hairlines",
+    "--ik-heading-font": "heading font stack",
+    "--ik-font": "body font stack",
+    "--ik-twinkle": "sparkle fade speed"
+  },
+  "slots": ["title", "nav", "player", "breadcrumb", "image", "credits"],
+  "js": true,
+  "motion": "css",
+  "a11y": "Play button toggles aria-pressed with a live status line; labelled volume slider; nav marks the current page; sound is opt-in and pauses when the tab is hidden.",
+  "seen_on": []
+}

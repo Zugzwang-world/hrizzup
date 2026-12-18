@@ -2,7 +2,7 @@
 A tribute to table-built Y2K homepages: seasonal banner, stacked image buttons, LED hit counter, tool badges, guestbook and old-host gallery.
 
 ## What it is
-A home page laid out the way personal pages were in the FrontPage era: one centred table, a banner across the top, a column of chunky bevelled buttons down the left and boxes in the middle, with badges and a guestbook at the bottom. The demo is the invented Gus's Gadget Garage.
+A home page laid out the way personal pages were in the hand-coded table era: one centred table, a banner across the top, a column of chunky bevelled buttons down the left and boxes in the middle, with badges and a guestbook at the bottom. The demo is the invented Gus's Gadget Garage.
 
 ## Seen on
 - [bmh.neocities.org](https://bmh.neocities.org): borrows the structure of a deliberately Y2K table homepage: seasonal banner, image-button column, hit counter and badges for the tools and hosts used. This is an original rebuild; the text, art and names are new.

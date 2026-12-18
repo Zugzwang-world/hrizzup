@@ -5,7 +5,7 @@ A silver pocket CD player: spinning rainbow disc under a glass lid, LCD, round k
 A top-down portable disc player with a periwinkle-and-silver body, a lid where a holographic disc spins while music plays, a green-grey LCD showing track number and time, and three rubber-ish keys. HOLD locks the keys exactly like the slider on the real thing. The music is a short synthesised loop.
 
 ## Seen on
-Common indie-web pattern.
+Common indie-web pattern; no single source.
 
 ## Anatomy
 - `.ik-player-cd-discman` - root; `data-ik-tracks` picks tunes (0 to 7)

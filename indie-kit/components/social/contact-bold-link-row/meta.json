@@ -1,0 +1,31 @@
+{
+  "id": "social/contact-bold-link-row",
+  "name": "Bold contact link row",
+  "category": "social",
+  "pattern": "contact-links-card",
+  "summary": "A brutalist row of big colour-block buttons for blog and feed, games, fediverse, newsletter, skyline and a click-to-copy email.",
+  "tags": ["contact", "links", "social", "email", "brutalist", "buttons"],
+  "aesthetics": ["maximalist", "zine", "handmade"],
+  "provenance": "observed",
+  "sources": [
+    { "site": "emreed.net", "url": "https://emreed.net/", "note": "A bold row of contact links covers blog and feed, a games page, the fediverse, a newsletter, email and a microblog." }
+  ],
+  "tokens": {
+    "--ik-font": "display font for headings and labels",
+    "--ik-body-font": "small text font",
+    "--ik-ink": "text and outline colour",
+    "--ik-paper": "card background",
+    "--ik-t1": "first button colour",
+    "--ik-t2": "second button colour",
+    "--ik-t3": "third button colour",
+    "--ik-t4": "fourth button colour",
+    "--ik-t5": "fifth button colour",
+    "--ik-t6": "sixth button colour",
+    "--ik-shadow": "card shadow offset"
+  },
+  "slots": ["kicker and title", "link labels and handles", "href of each link", "email address (data-ik-address)", "closing note"],
+  "js": true,
+  "motion": "css",
+  "a11y": "Links are native anchors and the email control is a button that confirms through a polite live region; focus rings are heavy dashes; hover movement is removed under reduced motion.",
+  "seen_on": []
+}

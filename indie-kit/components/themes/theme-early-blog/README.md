@@ -52,6 +52,6 @@ Pure HTML and CSS; there is no script and nothing is stored. Nothing moves.
 Headings, lists, a labelled `nav` and a labelled `aside`; the current page is marked with `aria-current`. All links take a visible focus ring, and text keeps at least 4.5:1 contrast. The layout becomes one column at narrow widths.
 
 ## Remix ideas
-- A pink-and-brown scrapbook blog with polaroid-style post photos.
-- Dark "Matrix green" developer-blog version.
+- A pink-and-brown scrapbook blog with snapshot-style post photos.
+- Dark "terminal green" developer-blog version.
 - A newspaper-column version with serif headings and rule lines.

@@ -5,16 +5,7 @@ A parchment guestbook with a sign-in form and a scrolling list of entries that r
 The staple of every early personal site: a form, a "sign the book" button and a list of well-wishers, newest first. This one is dressed as a lighthouse keeper's ledger.
 
 ## Seen on
-Common indie-web pattern.
-
-Our survey of popular Neocities sites saw versions of it on:
-
-- [14-4ml.net](https://14-4ml.net/home.html) - Guestbook entry in the nav, hosted on an outside guestbook service.
-- [bmh.neocities.org](https://bmh.neocities.org/) - Guestbook link to an external guestbook service.
-- [caramelfevers.neocities.org](https://caramelfevers.neocities.org/home) - Link to an external guestbook.
-- [displayman.neocities.org](https://displayman.neocities.org/) - Guestbook with sign and view buttons and a comment box.
-- [freckleskies.neocities.org](https://freckleskies.neocities.org/home) - 'sign my' guestbook link to an outside service.
-- [incessantpain.neocities.org](https://incessantpain.neocities.org/) - Text link to an external guestbook.
+Common indie-web pattern; no single source.
 
 ## Anatomy
 - `.ik-guestbook-classic` - root section and token holder
@@ -44,4 +35,4 @@ Every field has a label, buttons are real buttons with a visible focus outline, 
 ## Remix ideas
 - A graveyard ledger in black and bone for a spooky fan page.
 - Pastel notebook-paper version with heart bullets for a kawaii site.
-- Retro Win95 grey dialog with a title bar and a "Close" button.
+- Retro win9x-look grey dialog with a title bar and a "Close" button.

@@ -7,12 +7,6 @@ A family of section dividers. Each is a single `<hr>` whose shape is a tiny pixe
 ## Seen on
 Common indie-web pattern; no single source.
 
-Our survey of popular Neocities sites saw versions of it on:
-
-- [neonaut.neocities.org](https://neonaut.neocities.org/) - Succulent divider image.
-- [seafare.neocities.org](https://seafare.neocities.org/) - Decorative GIF/image dividers with sea motifs (shells, sun).
-- [vanillamilkshake.neocities.org](https://vanillamilkshake.neocities.org/) - Repeated strips of petals, snowflakes and tiny pixel images used as dividers.
-
 ## Anatomy
 - `.ik-divider-pixel-set` - the `<hr>`; holds the tokens
 - `--hearts`, `--checker`, `--zigzag`, `--stars`, `--vine`, `--gems` - variants that swap the tile and colours

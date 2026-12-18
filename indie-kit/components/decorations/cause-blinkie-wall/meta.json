@@ -1,0 +1,26 @@
+{
+  "id": "decorations/cause-blinkie-wall",
+  "name": "Cause blinkie wall",
+  "category": "decorations",
+  "pattern": "blinkies-150x20-set",
+  "summary": "A dozen animated 150x20 blinkies about everyday causes in tidy rows, each clickable for a note, with size and freeze controls.",
+  "tags": ["blinkies", "150x20", "causes", "badges", "wall", "animated"],
+  "aesthetics": ["web1", "y2k", "handmade", "maximalist"],
+  "provenance": "observed",
+  "sources": [{"site": "keysklubhouse.com", "url": "https://keysklubhouse.com/", "note": "About a dozen blinkies arranged in rows, mostly standing for social and political causes."}],
+  "tokens": {
+    "--ik-font": "card text font",
+    "--ik-px-font": "blinkie lettering font",
+    "--ik-paper": "card colour",
+    "--ik-ink": "text colour",
+    "--ik-accent": "title and shadow colour",
+    "--ik-line": "borders",
+    "--ik-scale": "blinkie zoom (script and media queries set it)",
+    "--ik-speed": "blink rate multiplier"
+  },
+  "slots": ["title and lead text", "each blinkie's words, style class and data-note", "default size (data-ik-scale)"],
+  "js": true,
+  "motion": "css",
+  "a11y": "Each blinkie is a button with a plain-words label; clicking updates a status line with its note; a freeze button stops all animation and reduced motion starts frozen; nothing blinks faster than about twice a second.",
+  "seen_on": []
+}

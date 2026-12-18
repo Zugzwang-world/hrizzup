@@ -1,0 +1,27 @@
+{
+  "id": "media/hover-hint-scene-hotspots",
+  "name": "Hover-hint scene with hotspots",
+  "category": "media",
+  "pattern": "image-hotspots",
+  "summary": "A drawn attic scene with a hint line: hover, focus or tap objects, or words in the caption, to reveal stories in a side card.",
+  "tags": ["hotspots", "illustration", "hover", "tooltip", "interactive", "diagram"],
+  "aesthetics": ["handmade", "cottagecore", "stationery"],
+  "provenance": "observed",
+  "sources": [{"site": "blamensir.neocities.org", "url": "https://blamensir.neocities.org/", "note": "A hover tip told visitors that hovering over objects or text reveals more information."}],
+  "tokens": {
+    "--ik-font": "body font",
+    "--ik-hand": "tip font",
+    "--ik-paper": "page paper colour",
+    "--ik-ink": "text colour",
+    "--ik-wall": "room wall colour",
+    "--ik-wall-stripe": "wall stripe colour",
+    "--ik-floor": "floor colour",
+    "--ik-accent": "marker and title colour",
+    "--ik-glow": "highlight glow colour",
+    "--ik-wood": "furniture wood colour"
+  },
+  "slots": ["tip line", "hotspot titles and texts", "caption words"],
+  "js": true,
+  "motion": "css",
+  "a11y": "Objects are focusable labelled buttons, words are buttons, the card is a polite live region, Escape unpins; pulsing stops under reduced motion."
+}

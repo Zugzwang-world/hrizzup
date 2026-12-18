@@ -1,0 +1,45 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Sound-blocked fireside BGM - indie-kit</title>
+<link rel="stylesheet" href="style.css">
+</head>
+<body class="ik-demo">
+<main class="ik-demo__stage">
+<!-- ik:start -->
+<section class="ik-sound-blocked-fireside-bgm" data-ik-beat="1.2" aria-label="Cabin with background music">
+  <div class="ik-sound-blocked-fireside-bgm__notice" role="status">
+    <span class="ik-sound-blocked-fireside-bgm__notice-text">&#128263; Sound is blocked. Browsers keep pages quiet until you say so.</span>
+    <button type="button" class="ik-sound-blocked-fireside-bgm__allow">allow sound</button>
+  </div>
+
+  <div class="ik-sound-blocked-fireside-bgm__room">
+    <div class="ik-sound-blocked-fireside-bgm__window" aria-hidden="true"><i></i><i></i><i></i></div>
+    <h2 class="ik-sound-blocked-fireside-bgm__sign">the cabin</h2>
+    <div class="ik-sound-blocked-fireside-bgm__fireplace" aria-hidden="true">
+      <div class="ik-sound-blocked-fireside-bgm__mantel"></div>
+      <div class="ik-sound-blocked-fireside-bgm__hearth">
+        <span class="ik-sound-blocked-fireside-bgm__flame ik-sound-blocked-fireside-bgm__flame--a"></span>
+        <span class="ik-sound-blocked-fireside-bgm__flame ik-sound-blocked-fireside-bgm__flame--b"></span>
+        <span class="ik-sound-blocked-fireside-bgm__flame ik-sound-blocked-fireside-bgm__flame--c"></span>
+        <span class="ik-sound-blocked-fireside-bgm__log ik-sound-blocked-fireside-bgm__log--l"></span>
+        <span class="ik-sound-blocked-fireside-bgm__log ik-sound-blocked-fireside-bgm__log--r"></span>
+      </div>
+    </div>
+    <p class="ik-sound-blocked-fireside-bgm__lines">Pull up a chair. Tea is on the left, the cat is on the right, and the page is quietly yours.</p>
+  </div>
+
+  <div class="ik-sound-blocked-fireside-bgm__label">
+    <span class="ik-sound-blocked-fireside-bgm__tag">&#9834; bgm</span>
+    <span class="ik-sound-blocked-fireside-bgm__name">Embers, Slow</span>
+    <button type="button" class="ik-sound-blocked-fireside-bgm__toggle" aria-pressed="false" disabled>play</button>
+    <label class="ik-sound-blocked-fireside-bgm__vol">vol <input type="range" min="0" max="100" value="45" aria-label="Music volume"></label>
+  </div>
+</section>
+<!-- ik:end -->
+</main>
+<script src="script.js"></script>
+</body>
+</html>

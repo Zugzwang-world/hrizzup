@@ -1,0 +1,49 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Link-back 88x31 button with copy box - indie-kit</title>
+<link rel="stylesheet" href="style.css">
+</head>
+<body class="ik-demo">
+<main class="ik-demo__stage">
+<!-- ik:start -->
+<section class="ik-link-back-button-copybox" data-ik-site="Moth Lamp Notes" data-ik-url="//mothlamp.example/" data-ik-file="mothlamp-88x31.gif">
+  <div class="ik-link-back-button-copybox__wall">
+    <p class="ik-link-back-button-copybox__eyebrow">~ like it here? link back! ~</p>
+    <a class="ik-link-back-button-copybox__button ik-link-back-button-copybox__button--night" href="#" aria-label="Moth Lamp Notes, 88 by 31 button">
+      <svg class="ik-link-back-button-copybox__moth" viewBox="0 0 11 9" aria-hidden="true" focusable="false" xmlns="http://www.w3.org/2000/svg" shape-rendering="crispEdges">
+        <path class="ik-link-back-button-copybox__wing" d="M3 0h1v2h-1zM7 0h1v2h-1zM1 2h4v3h-4zM6 2h4v3h-4zM0 3h1v2h-1zM10 3h1v2h-1zM2 5h3v3h-3zM6 5h3v3h-3z"/>
+        <path class="ik-link-back-button-copybox__spot" d="M2 3h1v1h-1zM8 3h1v1h-1zM3 6h1v1h-1zM7 6h1v1h-1z"/>
+        <path class="ik-link-back-button-copybox__body" d="M5 1h1v8h-1z"/>
+      </svg>
+      <span class="ik-link-back-button-copybox__text">
+        <span class="ik-link-back-button-copybox__name">MOTHLAMP</span>
+        <span class="ik-link-back-button-copybox__tag">notes &amp; moths</span>
+      </span>
+    </a>
+    <p class="ik-link-back-button-copybox__size">shown at 4x. the real one is a tiny 88 x 31.</p>
+  </div>
+  <div class="ik-link-back-button-copybox__panel">
+    <h2 class="ik-link-back-button-copybox__title">Take the button!</h2>
+    <p class="ik-link-back-button-copybox__lead">Pop it in your sidebar, your footer, or your links page. Pick the colour that suits your wall.</p>
+    <fieldset class="ik-link-back-button-copybox__picker">
+      <legend>colour</legend>
+      <label><input type="radio" name="mothlamp-colour" value="night" checked> night</label>
+      <label><input type="radio" name="mothlamp-colour" value="day"> day</label>
+      <label><input type="radio" name="mothlamp-colour" value="ember"> ember</label>
+    </fieldset>
+    <label class="ik-link-back-button-copybox__codelabel" for="mothlamp-code">paste this into your page</label>
+    <textarea class="ik-link-back-button-copybox__code" id="mothlamp-code" rows="4" readonly></textarea>
+    <div class="ik-link-back-button-copybox__row">
+      <button class="ik-link-back-button-copybox__copy" type="button">Copy the code</button>
+      <span class="ik-link-back-button-copybox__status" role="status"></span>
+    </div>
+  </div>
+</section>
+<!-- ik:end -->
+</main>
+<script src="script.js"></script>
+</body>
+</html>

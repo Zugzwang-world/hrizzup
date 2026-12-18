@@ -1,0 +1,27 @@
+{
+  "id": "content/transmission-news-block",
+  "name": "Transmission news block",
+  "category": "content",
+  "pattern": "transmission-news-entry",
+  "summary": "News entries framed as intercepted ::TRANSMISSION:: blocks with a drawn picture, cycle date, signal bars and a text that decodes from static.",
+  "tags": ["news", "feed", "terminal", "sci-fi", "updates", "transmission", "svg"],
+  "aesthetics": ["terminal", "cyber", "space", "arcade"],
+  "provenance": "observed",
+  "sources": [{"site": "corru.works", "url": "https://corru.works/", "note": "News entries are presented as transmission-style blocks that pair an image with a date."}],
+  "tokens": {
+    "--ik-font": "all text",
+    "--ik-bg": "page background",
+    "--ik-panel": "entry background",
+    "--ik-ink": "main text colour",
+    "--ik-dim": "quiet text colour",
+    "--ik-amber": "tag, signal and scramble colour",
+    "--ik-line": "borders",
+    "--ik-pic-w": "picture width",
+    "--ik-scan": "scanline colour"
+  },
+  "slots": ["feed title", "entry number", "picture", "headline", "date and priority", "body text"],
+  "js": true,
+  "motion": "js",
+  "a11y": "Real text stays in the page; the scramble is an aria-hidden overlay; pictures have descriptions; scramble and pulse are off under reduced motion.",
+  "seen_on": []
+}

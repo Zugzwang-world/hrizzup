@@ -1,0 +1,28 @@
+{
+  "id": "social/webring-pipe-neighbour-line",
+  "name": "Webring neighbour line",
+  "category": "social",
+  "pattern": "webring-nav-bar",
+  "summary": "A one-line webring: ring name, seven neighbours separated by pipes, a make-your-own link, and arrows that slide the ring along.",
+  "tags": ["webring", "footer", "neighbours", "pipes", "navigation"],
+  "aesthetics": ["web1", "minimal", "handmade"],
+  "provenance": "observed",
+  "sources": [
+    { "site": "hello-room.neocities.org", "url": "https://hello-room.neocities.org/", "note": "A horizontal ring shows its name, about seven neighbouring sites split by bars, and a link to make your own." }
+  ],
+  "tokens": {
+    "--ik-font": "font stack",
+    "--ik-bar-bg": "bar background",
+    "--ik-text": "plain text colour",
+    "--ik-link": "link colour",
+    "--ik-pipe": "separator colour",
+    "--ik-here": "current site highlight",
+    "--ik-edge": "top and bottom rule",
+    "--ik-size": "base text size"
+  },
+  "slots": ["ring name", "member list (data-ik-members)", "how many to show (data-ik-show)", "make-your-own link text"],
+  "js": true,
+  "motion": "css",
+  "a11y": "A labelled nav landmark of plain links; the current site has aria-current; arrow buttons are labelled; the centre site is announced politely; the glow stops under reduced motion.",
+  "seen_on": []
+}

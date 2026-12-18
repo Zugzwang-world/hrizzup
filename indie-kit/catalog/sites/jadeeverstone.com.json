@@ -1,0 +1,50 @@
+{
+  "title": "Jade Everstone",
+  "fetched": [
+    "https://jadeeverstone.com/"
+  ],
+  "summary": "An illustrator's portfolio home with featured art, a featured zine and site updates. Tidy and informational.",
+  "aesthetics": [
+    "portfolio",
+    "zine"
+  ],
+  "palette": [],
+  "fonts": [],
+  "layout": "Greeting intro followed by Featured Art, Featured Page, Site info and Site Updates.",
+  "elements": [
+    {
+      "pattern": "about-me-card",
+      "category": "content",
+      "where": "https://jadeeverstone.com/",
+      "desc": "Greeting from the artist introducing themselves as illustrator and comic maker.",
+      "standout": false
+    },
+    {
+      "pattern": "collection-shelf",
+      "category": "content",
+      "where": "https://jadeeverstone.com/",
+      "desc": "Featured zine with thumbnail, blurb and store link.",
+      "standout": false
+    },
+    {
+      "pattern": "notice-warning-boxes",
+      "category": "content",
+      "where": "https://jadeeverstone.com/",
+      "desc": "Site info list with a JavaScript-required note, content rating and desktop-first note.",
+      "standout": false
+    },
+    {
+      "pattern": "changelog-update-log",
+      "category": "content",
+      "where": "https://jadeeverstone.com/",
+      "desc": "Site Updates section at the bottom.",
+      "standout": false
+    }
+  ],
+  "third_party": [
+    "itch.io"
+  ],
+  "notable": "Featured-page slot that rotates the highlight.",
+  "site": "jadeeverstone.com",
+  "url": "https://jadeeverstone.com"
+}

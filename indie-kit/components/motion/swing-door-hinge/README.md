@@ -11,7 +11,7 @@ Common indie-web pattern; no single source.
 - `.ik-swing-door-hinge` - the swinging element; `transform` only, with its own `perspective()` so no wrapper is needed
 - `.ik-swing-door-hinge--flap` - hinges on the top edge and tips up with `rotateX`
 - `--ik-i` - number in the markup that offsets one door's loop from the next
-- `[data-ik-paused]` - set by the demo's switch
+- `[data-ik-paused]` - set by the demo's switch; the door goes back to shut and stays there
 
 Put the thing that is revealed in a sibling behind the door, and let the door sit over it with `position: absolute`. The back face is hidden, so a door vanishes if it passes 90 degrees: keep `--ik-angle` under that.
 
@@ -27,7 +27,7 @@ Put the thing that is revealed in a sibling behind the door, and let the door si
 Slots: door contents, the thing behind, and the hinge variant.
 
 ## Behaviour
-CSS keyframes: closed, open, hold, closed. The demo script only wires the switch to `data-ik-paused`. Nothing is stored. With reduced motion nothing swings; the element eases between full and partial opacity instead (slowly, well under three times a second).
+CSS keyframes: closed, open, hold, closed. The demo script only wires the switch to `data-ik-paused`. Nothing is stored. With reduced motion nothing swings or fades: every door simply stays shut, at rest and fully readable.
 
 ## Accessibility
 Content behind a door is always in the page, so screen readers can read it. A link on a swinging door is hard to hit, so offer the pause switch or only swing decorative panels. Nothing flashes.

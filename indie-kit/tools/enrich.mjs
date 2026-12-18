@@ -7,7 +7,7 @@
 // For every component whose meta.provenance is "common-pattern":
 //   - meta.json gets "seen_on": up to 6 research observations of its pattern (replaced if present;
 //     everything else kept, 2-space JSON, short lists kept on one line);
-//   - the body of README.md's "## Seen on" section becomes "Common indie-web pattern." plus, when
+//   - the body of README.md's "## Seen on" section becomes "Common indie-web pattern; no single source." plus, when
 //     anything was seen, a bulleted list of [site](url) - note.
 // Components with provenance "observed" are never touched. Running it twice changes nothing.
 
@@ -40,7 +40,7 @@ const mdText = (s) => String(s).replace(/\s+/g, ' ').trim().replace(/([[\]])/g, 
 const mdUrl = (u) => String(u).trim().replace(/ /g, '%20').replace(/\(/g, '%28').replace(/\)/g, '%29');
 
 function seenOnBody(seenOn) {
-  let body = 'Common indie-web pattern.\n';
+  let body = 'Common indie-web pattern; no single source.\n';
   if (seenOn.length) {
     body += '\nOur survey of popular Neocities sites saw versions of it on:\n\n';
     for (const s of seenOn) body += `- [${mdText(s.site)}](${mdUrl(s.url)}) - ${String(s.note).replace(/\s+/g, ' ').trim()}\n`;

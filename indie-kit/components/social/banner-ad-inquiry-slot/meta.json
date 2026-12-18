@@ -1,0 +1,26 @@
+{
+  "id": "social/banner-ad-inquiry-slot",
+  "name": "Banner ad inquiry slot",
+  "category": "social",
+  "pattern": "banner-ad-slot",
+  "summary": "A classifieds-style empty banner slot that invites visitors to advertise, with size previews and a ready-to-send message.",
+  "tags": ["banner", "advert", "slot", "contact", "invitation", "classifieds"],
+  "aesthetics": ["zine", "stationery", "handmade"],
+  "provenance": "observed",
+  "sources": [{"site": "tofokyo.com", "url": "https://tofokyo.com/", "note": "A line of text invites visitors to contact the owner about placing banner ads."}],
+  "tokens": {
+    "--ik-paper": "page paper",
+    "--ik-ink": "text colour",
+    "--ik-accent": "dashed slot and button colour",
+    "--ik-slot-bg": "empty slot fill",
+    "--ik-border": "rule and box outlines",
+    "--ik-font": "body serif",
+    "--ik-sans": "label and button font",
+    "--ik-mono": "input and draft font"
+  },
+  "slots": ["label", "headline", "invitation text", "sizes", "message template in script.js"],
+  "js": true,
+  "motion": "css",
+  "a11y": "Size buttons use aria-pressed, the form has labelled fields, copy status is announced; the slot's gentle colour pulse stops under reduced motion.",
+  "seen_on": []
+}

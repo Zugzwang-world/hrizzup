@@ -34,5 +34,5 @@ Real textarea with a visible label, swatches are buttons with names and `aria-pr
 
 ## Remix ideas
 - A pastel kawaii note with a washi tape strip instead of a pin.
-- A hacker "post-it" in neon green on a dark monitor bezel.
+- A hacker "sticky note" in neon green on a dark monitor bezel.
 - A stack of three notes you can flick between.

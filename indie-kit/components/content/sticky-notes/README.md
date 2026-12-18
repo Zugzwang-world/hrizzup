@@ -35,5 +35,5 @@ Text areas and buttons are native and labelled. Arrow keys move notes, so draggi
 
 ## Remix ideas
 - A whiteboard with neon dry-erase marker notes.
-- Dark-mode "terminal post-its" in green on black.
+- Dark-mode "terminal sticky notes" in green on black.
 - Cherry-blossom pastel notes with washi-tape corners.

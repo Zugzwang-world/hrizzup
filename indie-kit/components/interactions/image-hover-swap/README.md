@@ -1,5 +1,5 @@
 # Image hover swap
-Polaroid photos that cross-fade to a second picture and caption when pointed at, focused or tapped.
+Snapshot photos that cross-fade to a second picture and caption when pointed at, focused or tapped.
 
 ## What it is
 The classic "hover to see the other picture" trick: a before/after, day/night or summer/winter pair stacked in one frame. The second picture fades in over the first on hover, and the handwritten caption swaps with it. The three demo photos are drawn as inline SVG scenes (a lighthouse, an oak by a bus stop, a cat), so there are no image files.
@@ -8,7 +8,7 @@ The classic "hover to see the other picture" trick: a before/after, day/night or
 Common indie-web pattern; no single source.
 
 ## Anatomy
-- `.ik-image-hover-swap` - one polaroid (root class on each item); modifiers `--lighthouse`, `--oak`, `--cat` only change the tilt
+- `.ik-image-hover-swap` - one snapshot (root class on each item); modifiers `--lighthouse`, `--oak`, `--cat` only change the tilt
 - `__photo` - the `<button>` holding everything; carries `aria-pressed`
 - `__frame` - the picture window (set by `--ik-ratio`)
 - `__img--a`, `__img--b` - the two stacked pictures; swap in any `<svg>` or `<img>`
@@ -19,7 +19,7 @@ Common indie-web pattern; no single source.
 | Token | Controls |
 |---|---|
 | `--ik-font` | caption font |
-| `--ik-card` | polaroid card colour |
+| `--ik-card` | snapshot card colour |
 | `--ik-ink` | caption colour |
 | `--ik-ratio` | picture shape (`4 / 3`, `1 / 1`, ...) |
 | `--ik-time` | fade length |

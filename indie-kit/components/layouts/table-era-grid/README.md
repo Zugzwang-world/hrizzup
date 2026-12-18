@@ -5,12 +5,7 @@ A bordered-cell page grid imitating 90s table layouts with CSS grid.
 Before CSS layout, whole pages were nested HTML tables with `cellspacing`, bevelled cells and web-safe colours. This rebuilds the look with named grid areas (a logo spanning two columns, a nav that spans two rows) and none of the table markup. At 640px and below the cells stack.
 
 ## Seen on
-Common indie-web pattern.
-
-Our survey of popular Neocities sites saw versions of it on:
-
-- [bmh.neocities.org](https://bmh.neocities.org/) - Centred table page with seasonal header image linking home and a left column of image buttons with spacer GIFs.
-- [combatbaby.neocities.org](https://combatbaby.neocities.org/) - Centred table layout with partner sites in a small table.
+Common indie-web pattern; no single source.
 
 ## Anatomy
 - `.ik-table-era-grid` - root and token holder

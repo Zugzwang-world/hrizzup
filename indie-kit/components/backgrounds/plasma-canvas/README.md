@@ -31,5 +31,5 @@ Canvas and scroller are decorative. The scroller repeats nothing the card does n
 
 ## Remix ideas
 - Fire palette (black, red, orange, yellow) on a lower-resolution grid for an ember wall.
-- Monochrome Game-Boy greens with a 4-colour table and dithered edges.
+- Monochrome pea-soup handheld greens with a 4-colour table and dithered edges.
 - Oil-slick: smooth pearly pastels with a much larger grid and slower speed.

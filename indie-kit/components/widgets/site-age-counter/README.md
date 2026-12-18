@@ -35,6 +35,6 @@ Computes the difference from the birth date. Only "seconds" mode ticks live (onc
 Native buttons with `aria-pressed`; the number is in plain text; no flashing (pulse is under 0.5 Hz).
 
 ## Remix ideas
-- A pixel-art tamagotchi "age" egg that grows with the years.
+- A pixel-art pocket-pet "age" egg that grows with the years.
 - Chalkboard tally-mark version counting weeks.
 - A gothic tombstone reading "born 2019, still haunting".

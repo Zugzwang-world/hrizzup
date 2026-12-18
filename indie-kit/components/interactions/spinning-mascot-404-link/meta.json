@@ -1,0 +1,28 @@
+{
+  "id": "interactions/spinning-mascot-404-link",
+  "name": "Spinning mascot 404 link",
+  "category": "interactions",
+  "pattern": "hidden-secret-link",
+  "summary": "A slowly turning two-faced moon mascot on a vaporwave page links to a deliberately missing page with a joke 404.",
+  "tags": ["secret", "link", "mascot", "404", "spinning", "vaporwave"],
+  "aesthetics": ["vaporwave", "y2k", "dreamcore"],
+  "provenance": "observed",
+  "sources": [{"site": "kopawz.neocities.org", "url": "https://kopawz.neocities.org/", "note": "A rotating character image acts as a link that ends at a not-found page."}],
+  "tokens": {
+    "--ik-bg": "upper sky colour",
+    "--ik-surface": "floor and panel colour",
+    "--ik-text": "text colour",
+    "--ik-accent": "cyan accent",
+    "--ik-hot": "pink accent",
+    "--ik-sun": "title yellow",
+    "--ik-border": "frame colour",
+    "--ik-font": "body font",
+    "--ik-display": "title font",
+    "--ik-spin-time": "time for one full turn"
+  },
+  "slots": ["eyebrow", "title", "intro", "nav links", "404 text", "the two mascot faces"],
+  "js": true,
+  "motion": "css",
+  "a11y": "The mascot is a labelled link; Escape or the back link returns; the spin stops under reduced motion leaving a still tilted face.",
+  "seen_on": []
+}

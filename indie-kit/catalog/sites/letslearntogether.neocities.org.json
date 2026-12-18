@@ -1,0 +1,57 @@
+{
+  "title": "Let's Learn Together!",
+  "fetched": [
+    "https://letslearntogether.neocities.org/"
+  ],
+  "summary": "A long-running personal learning hub with a simple vertical menu. Calm and old-school.",
+  "aesthetics": [
+    "plain-html",
+    "educational"
+  ],
+  "palette": [],
+  "fonts": [],
+  "layout": "Single column: header image and title, vertical nav list, rule, footer.",
+  "elements": [
+    {
+      "pattern": "decorated-unicode-headings",
+      "category": "text-effects",
+      "where": "https://letslearntogether.neocities.org/",
+      "desc": "Each of 14 nav links is prefixed with a different symbol (check, star, note, sigma, peace sign, infinity, heart) and some carry parenthetical descriptions.",
+      "standout": true
+    },
+    {
+      "pattern": "sidebar-link-boxes",
+      "category": "navigation",
+      "where": "https://letslearntogether.neocities.org/",
+      "desc": "Vertical list of links to updates, art, music, compute, blogs, story, books, about, backup.",
+      "standout": false
+    },
+    {
+      "pattern": "webring-badge-widget",
+      "category": "social",
+      "where": "https://letslearntogether.neocities.org/",
+      "desc": "One mental-health webring badge image.",
+      "standout": false
+    },
+    {
+      "pattern": "site-badges-made-with",
+      "category": "social",
+      "where": "https://letslearntogether.neocities.org/",
+      "desc": "Neocities badge in footer with copyright range.",
+      "standout": false
+    },
+    {
+      "pattern": "new:struck-through-nav-label",
+      "category": "text-effects",
+      "where": "https://letslearntogether.neocities.org/",
+      "desc": "A menu label 'Daily' is struck through to read 'Blog', showing the site's rename history.",
+      "standout": false
+    }
+  ],
+  "third_party": [
+    "Neocities"
+  ],
+  "notable": "Symbol-per-link menu; struck-through renamed label.",
+  "site": "letslearntogether.neocities.org",
+  "url": "https://letslearntogether.neocities.org"
+}

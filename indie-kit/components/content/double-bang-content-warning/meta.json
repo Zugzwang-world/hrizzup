@@ -1,0 +1,34 @@
+{
+  "id": "content/double-bang-content-warning",
+  "name": "Double-bang content warning",
+  "category": "content",
+  "pattern": "notice-warning-boxes",
+  "summary": "A WARNING!! gate listing content notes (flashing colours, autoplay, mature art), each with a working switch, before you enter the site.",
+  "tags": ["warning", "content-notes", "notice", "accessibility", "gate", "switches"],
+  "aesthetics": ["web1", "maximalist", "handmade"],
+  "provenance": "observed",
+  "sources": [
+    {
+      "site": "mimikitty49.neocities.org",
+      "url": "https://mimikitty49.neocities.org/",
+      "note": "A double-exclamation WARNING heading above a short list of content notes such as flashing colours, autoplay and mature art."
+    }
+  ],
+  "tokens": {
+    "--ik-font": "body font",
+    "--ik-bg": "panel background",
+    "--ik-ink": "text and outline colour",
+    "--ik-warn-a": "heading colour one",
+    "--ik-warn-b": "heading colour two (the slow flash)",
+    "--ik-tag-bg": "note tag background",
+    "--ik-tag-color": "note tag text",
+    "--ik-btn-bg": "enter button background",
+    "--ik-btn-color": "enter button text",
+    "--ik-flash-time": "full cycle of the heading colour change"
+  },
+  "slots": ["lead text", "content notes and their switches", "enter and leave links"],
+  "js": true,
+  "motion": "css",
+  "a11y": "Switches are real checkboxes; calm mode and the system reduced-motion setting both stop the heading colour change, which otherwise changes once a second; a status line confirms choices; choices are remembered locally.",
+  "seen_on": []
+}

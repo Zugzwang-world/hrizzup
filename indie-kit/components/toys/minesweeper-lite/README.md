@@ -1,5 +1,5 @@
-# Minesweeper lite
-A small grey-bevel desktop minesweeper: 9 by 9 cells, 10 mines, a red LCD counter, a timer and a face button.
+# Mine Patrol lite
+A small grey-bevel desktop mine-clearing puzzle: 9 by 9 cells, 10 mines, a red LCD counter, a timer and a face button.
 
 ## What it is
 Dig squares to reveal how many mines touch them, flag the ones you suspect and clear the board. The first click is always safe, empty areas open up on their own, and clicking a satisfied number opens its neighbours. A flag-mode button makes it playable on touch screens.

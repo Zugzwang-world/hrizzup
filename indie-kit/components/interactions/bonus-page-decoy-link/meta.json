@@ -1,0 +1,29 @@
+{
+  "id": "interactions/bonus-page-decoy-link",
+  "name": "Bonus page decoy link",
+  "category": "interactions",
+  "pattern": "hidden-secret-link",
+  "summary": "A hazard-striped IMPORTANT SPECIAL BONUS link on a cheerful 90s page that, with a straight face, opens a plain text robots file.",
+  "tags": ["secret", "link", "bonus", "joke", "robots", "easter-egg"],
+  "aesthetics": ["web1", "90s", "os-retro"],
+  "provenance": "observed",
+  "sources": [{"site": "eggramen.neocities.org", "url": "https://eggramen.neocities.org/", "note": "A link billed as an important special bonus page turns out to lead to a robots.txt file."}],
+  "tokens": {
+    "--ik-paper": "window grey",
+    "--ik-paper-light": "bevel highlight",
+    "--ik-paper-dark": "bevel shadow",
+    "--ik-ink": "text and outline colour",
+    "--ik-title": "page heading colour",
+    "--ik-bonus-a": "bonus link yellow",
+    "--ik-bonus-b": "bonus star red",
+    "--ik-term-bg": "plain text file background",
+    "--ik-term-ink": "plain text file colour",
+    "--ik-font": "page font",
+    "--ik-mono": "file and bar font"
+  },
+  "slots": ["page title", "intro text", "menu links", "bonus label", "file contents"],
+  "js": true,
+  "motion": "css",
+  "a11y": "The bonus is a real link, Escape or the back button returns, focus moves between views; the stars blink slowly and stop under reduced motion.",
+  "seen_on": []
+}

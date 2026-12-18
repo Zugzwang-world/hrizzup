@@ -35,5 +35,5 @@ Real buttons with visible focus; Sleep exposes `aria-pressed`; the caption is a 
 
 ## Remix ideas
 - A graveyard-pink gothic pet with bat ears and a coffin-shaped shell.
-- A sleek monochrome space-station tamagotchi with a green terminal font.
+- A sleek monochrome space-station pocket pet with a green terminal font.
 - A tiny garden creature that sits in a flowerpot instead of an egg.

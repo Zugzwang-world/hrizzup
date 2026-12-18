@@ -40,4 +40,4 @@ Pictures are buttons with name and plate number and `aria-pressed`, the style ch
 ## Remix ideas
 - A pastel scalloped lace overlay for the base and ribbon for the alternate.
 - A pixel-art frame set with chunky corners in a dark UI.
-- Polaroid, slide mount and contact-sheet overlays for a photography blog.
+- Snapshot, slide mount and contact-sheet overlays for a photography blog.

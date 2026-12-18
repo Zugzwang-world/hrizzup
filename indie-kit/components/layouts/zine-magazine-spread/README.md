@@ -5,7 +5,7 @@ A multi-column editorial spread with a cut-and-paste masthead, drop cap, pull qu
 A page laid out like a photocopied zine: ransom-note masthead, big uppercase headlines, article text in two justified columns with a drop cap, a tilted pull quote and a dashed side box. Two spreads can be paged through. Under 640px the left and right pages stack and the text runs in one column.
 
 ## Seen on
-Common indie-web pattern.
+Common indie-web pattern; no single source.
 
 ## Anatomy
 - `.ik-zine-magazine-spread` - root and tokens

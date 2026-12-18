@@ -1,0 +1,28 @@
+{
+  "id": "social/ballot-slip-os-poll",
+  "name": "Ballot slip OS poll",
+  "category": "social",
+  "pattern": "poll-vote-widget",
+  "summary": "A one-question punch-card poll with radio holes, Vote and Results buttons, a remembered vote and stepped result bars.",
+  "tags": ["poll", "vote", "results", "survey", "punch card", "ballot"],
+  "aesthetics": ["handmade", "stationery", "os-retro"],
+  "provenance": "observed",
+  "sources": [{"site": "howsoonisnow.org", "url": "https://howsoonisnow.org/", "note": "A which-operating-system-do-you-use question with Vote and Results buttons."}],
+  "tokens": {
+    "--ik-font": "all text",
+    "--ik-card": "card paper",
+    "--ik-card-edge": "card edge",
+    "--ik-ink": "text colour",
+    "--ik-print": "orange print colour",
+    "--ik-hole": "punched hole fill",
+    "--ik-bar": "result bar colour",
+    "--ik-bar-bg": "result bar track",
+    "--ik-stamp": "status and focus colour",
+    "--ik-fill-time": "bar fill speed"
+  },
+  "slots": ["question", "choices", "starting counts (data-ik-seed)"],
+  "js": true,
+  "motion": "css",
+  "a11y": "Real radio buttons in a fieldset with a legend; status in a live region; reduced motion draws the bars instantly.",
+  "seen_on": []
+}

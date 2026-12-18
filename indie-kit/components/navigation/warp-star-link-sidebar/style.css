@@ -1,0 +1,143 @@
+/* Demo backdrop: deep violet night with a dotted starfield. */
+.ik-demo { margin: 0; }
+.ik-demo__stage {
+  min-height: 100vh;
+  box-sizing: border-box;
+  display: flex;
+  flex-wrap: wrap;
+  align-items: flex-start;
+  justify-content: center;
+  gap: 28px;
+  padding: 28px;
+  flex-direction: row-reverse;
+  background-color: #120a2a;
+  background-image:
+    radial-gradient(#fff 1px, transparent 1.6px),
+    radial-gradient(#b7a4ff 1px, transparent 1.4px),
+    radial-gradient(#ffe9a8 1.5px, transparent 2px);
+  background-size: 53px 53px, 79px 79px, 131px 131px;
+  background-position: 0 0, 17px 31px, 60px 9px;
+}
+.ik-demo__page {
+  flex: 1 1 260px;
+  max-width: 440px;
+  color: #e6defc;
+  font-family: Georgia, serif;
+  line-height: 1.6;
+}
+.ik-demo__title {
+  margin: 0 0 12px;
+  font-size: clamp(28px, 5vw, 44px);
+  color: #ffe9a8;
+  font-style: italic;
+  font-weight: normal;
+}
+.ik-demo__text { margin: 0 0 14px; font-size: 17px; }
+
+/* Component */
+.ik-warp-star-link-sidebar {
+  --ik-font: "Trebuchet MS", sans-serif;
+  --ik-panel: #1d1244;
+  --ik-panel-edge: #7d63e8;
+  --ik-title-bg: #4a2fb8;
+  --ik-title-color: #fff4c7;
+  --ik-link: #d9ceff;
+  --ik-link-hover: #ffe46b;
+  --ik-star: #ffd84a;
+  --ik-star-core: #fff6c9;
+  --ik-warp-speed: 6s;
+  flex: 0 1 330px;
+  width: min(100%, 330px);
+  box-sizing: border-box;
+  font-family: var(--ik-font);
+  background: var(--ik-panel);
+  border: 3px solid var(--ik-panel-edge);
+  box-shadow: 0 0 0 3px #0a0520, 6px 6px 0 #0a0520;
+  color: var(--ik-link);
+}
+.ik-warp-star-link-sidebar__title {
+  margin: 0;
+  padding: 8px 12px;
+  background: var(--ik-title-bg);
+  color: var(--ik-title-color);
+  font-size: 22px;
+  letter-spacing: 0.3em;
+  text-transform: uppercase;
+  text-align: center;
+  border-bottom: 3px solid var(--ik-panel-edge);
+}
+.ik-warp-star-link-sidebar__art {
+  display: grid;
+  place-items: center;
+  padding: 14px 0 4px;
+  background: radial-gradient(circle at 50% 55%, #3a2491 0%, transparent 68%);
+}
+.ik-warp-star-link-sidebar__star { width: 150px; height: 150px; overflow: visible; }
+.ik-warp-star-link-sidebar__streaks {
+  stroke: var(--ik-link);
+  stroke-width: 2;
+  stroke-linecap: round;
+  stroke-dasharray: 5 9;
+  opacity: 0.7;
+  transform-origin: 60px 60px;
+  animation: ik-warp-star-link-sidebar-warp 1.4s linear infinite;
+}
+.ik-warp-star-link-sidebar__body {
+  fill: var(--ik-star);
+  stroke: #8a5a00;
+  stroke-width: 2;
+  stroke-linejoin: round;
+  transform-origin: 60px 60px;
+  animation: ik-warp-star-link-sidebar-spin var(--ik-warp-speed) linear infinite;
+}
+.ik-warp-star-link-sidebar__core { fill: var(--ik-star-core); stroke: none; }
+.ik-warp-star-link-sidebar__list { list-style: none; margin: 0; padding: 8px 10px 14px; }
+.ik-warp-star-link-sidebar__link {
+  display: block;
+  padding: 7px 8px 7px 34px;
+  position: relative;
+  color: var(--ik-link);
+  font-size: 18px;
+  text-decoration: none;
+  border: 1px dashed transparent;
+}
+.ik-warp-star-link-sidebar__link::before {
+  content: "\2605";
+  position: absolute;
+  left: 9px;
+  top: 6px;
+  color: var(--ik-panel-edge);
+  transition: transform 0.4s, color 0.2s;
+}
+.ik-warp-star-link-sidebar__link:hover,
+.ik-warp-star-link-sidebar__link:focus-visible {
+  color: var(--ik-link-hover);
+  border-color: var(--ik-panel-edge);
+  background: #2a1a66;
+  outline: none;
+}
+.ik-warp-star-link-sidebar__link:hover::before,
+.ik-warp-star-link-sidebar__link:focus-visible::before {
+  color: var(--ik-link-hover);
+  transform: rotate(144deg) scale(1.25);
+}
+.ik-warp-star-link-sidebar__link:focus-visible { outline: 2px solid var(--ik-link-hover); outline-offset: 1px; }
+.ik-warp-star-link-sidebar__link[aria-current="page"] {
+  color: var(--ik-star-core);
+  background: #351f85;
+  border-color: var(--ik-star);
+  font-weight: bold;
+}
+.ik-warp-star-link-sidebar__link[aria-current="page"]::before { content: "\2726"; color: var(--ik-star); }
+
+@keyframes ik-warp-star-link-sidebar-spin { to { transform: rotate(360deg); } }
+@keyframes ik-warp-star-link-sidebar-warp { to { stroke-dashoffset: -28; } }
+
+@media (prefers-reduced-motion: reduce) {
+  .ik-warp-star-link-sidebar__streaks,
+  .ik-warp-star-link-sidebar__body { animation: none; }
+  .ik-warp-star-link-sidebar__link::before { transition: none; }
+}
+@media (max-width: 480px) {
+  .ik-demo__stage { padding: 16px; }
+}

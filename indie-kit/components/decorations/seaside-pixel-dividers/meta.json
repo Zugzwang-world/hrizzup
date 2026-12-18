@@ -1,0 +1,29 @@
+{
+  "id": "decorations/seaside-pixel-dividers",
+  "name": "Seaside pixel dividers",
+  "category": "decorations",
+  "pattern": "divider-pixel-set",
+  "summary": "Four pixel-art sea dividers in inline SVG: sliding waves, a shell row, a setting sun and a scuttling crab.",
+  "tags": ["divider", "pixel", "sea", "shells", "sun", "crab", "waves"],
+  "aesthetics": ["pixel", "nature", "handmade"],
+  "provenance": "observed",
+  "sources": [{"site": "seafare.neocities.org", "url": "https://seafare.neocities.org/", "note": "A home page used decorative image dividers with sea motifs such as shells and a sun."}],
+  "tokens": {
+    "--ik-sea-dark": "deep wave colour",
+    "--ik-sea": "wave and rule colour",
+    "--ik-foam": "foam and highlights",
+    "--ik-outline": "pixel outline colour",
+    "--ik-shell": "shell fill",
+    "--ik-shell-light": "shell highlight",
+    "--ik-coral": "starfish and crab colour",
+    "--ik-sun": "sun top band",
+    "--ik-sun-mid": "sun middle band",
+    "--ik-sun-low": "sun lower band",
+    "--ik-sand": "spare sand colour",
+    "--ik-speed": "wave and crab pace"
+  },
+  "slots": ["which pictures appear in each divider"],
+  "js": false,
+  "motion": "css",
+  "a11y": "Decorative separators hidden from screen readers; slow small motion; everything stops under reduced motion."
+}
