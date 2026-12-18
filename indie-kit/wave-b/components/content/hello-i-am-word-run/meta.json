@@ -1,0 +1,37 @@
+{
+  "id": "content/hello-i-am-word-run",
+  "name": "Hello, I am (word run)",
+  "category": "content",
+  "pattern": "identity-word-list",
+  "summary": "A tilted 'hello my name is' sticker over a long run of self-describing words in a cyber palette, with a button that shuffles them.",
+  "tags": ["about", "identity", "name-tag", "words", "intro", "self-description"],
+  "aesthetics": ["cyber", "y2k", "handmade"],
+  "provenance": "observed",
+  "sources": [
+    {
+      "site": "controlcoreangel.neocities.org",
+      "url": "https://controlcoreangel.neocities.org",
+      "note": "In the middle of the home page, a 'hi, my name is / I am' block led into a long run of words the owner uses to describe themself."
+    }
+  ],
+  "tokens": {
+    "--ik-font": "body font of the words",
+    "--ik-mono": "font of the lead line, button and note",
+    "--ik-display-font": "font of the HELLO on the sticker",
+    "--ik-bg": "panel background",
+    "--ik-frame": "double border, separators and button face",
+    "--ik-text": "main word colour",
+    "--ik-accent": "pink words, outline and shadows",
+    "--ik-accent-2": "green words, lead line and focus ring",
+    "--ik-tag-bg": "name sticker colour",
+    "--ik-tag-text": "HELLO text on the sticker",
+    "--ik-name-bg": "write-in strip of the sticker",
+    "--ik-name-color": "the handwritten name",
+    "--ik-sep": "separator character between words",
+    "--ik-word-size": "size of the word run"
+  },
+  "slots": ["name on the sticker", "lead line", "the list of words", "note line"],
+  "js": true,
+  "motion": "css",
+  "a11y": "The words are a real list read in order; the shuffle is a real button whose result is announced politely; reduced motion drops the button's nudge."
+}

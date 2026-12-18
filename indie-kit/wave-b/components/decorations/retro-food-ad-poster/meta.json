@@ -1,0 +1,31 @@
+{
+  "id": "decorations/retro-food-ad-poster",
+  "name": "Retro food ad poster box",
+  "category": "decorations",
+  "pattern": "retro-ad-poster",
+  "summary": "A pink 'poster' box with a steaming cup icon framing an invented vintage-style dessert advert: halftone paper, starburst, wobbling jelly and a clip coupon.",
+  "tags": ["poster", "advert", "vintage", "food", "sidebar", "decoration"],
+  "aesthetics": ["kawaii", "handmade", "y2k"],
+  "provenance": "observed",
+  "sources": [
+    {"site": "shoujolove.neocities.org", "url": "https://shoujolove.neocities.org", "note": "In the middle of the home page, a small 'poster' box, headed by a coffee-cup icon, displaying an old-fashioned food advert purely as decoration."}
+  ],
+  "tokens": {
+    "--ik-box-bg": "box face and coupon background",
+    "--ik-box-border": "box border and drop shadow",
+    "--ik-bar-bg": "title bar background",
+    "--ik-bar-text": "title bar text colour",
+    "--ik-paper": "advert paper colour",
+    "--ik-ink": "ink for text and outlines",
+    "--ik-accent": "headline, jelly and link red",
+    "--ik-dot": "halftone dot colour",
+    "--ik-burst-bg": "starburst and sparkle yellow",
+    "--ik-font-display": "serif for title and headline",
+    "--ik-font-body": "font for body copy",
+    "--ik-wobble-time": "length of the jelly wobble and steam loop"
+  },
+  "slots": ["box title", "starburst text", "kicker line", "brand name", "product line", "pitch", "coupon text", "owner caption and link"],
+  "js": false,
+  "motion": "css",
+  "a11y": "All advert copy is real text in reading order, the drawings are hidden from screen readers, the link has a visible focus ring, and reduced motion stops the wobble and steam."
+}

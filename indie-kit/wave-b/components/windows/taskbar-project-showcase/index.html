@@ -1,0 +1,47 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Taskbar project showcase window</title>
+<link rel="stylesheet" href="style.css">
+</head>
+<body class="ik-demo">
+<main class="ik-demo__stage">
+<!-- ik:start -->
+<section class="ik-taskbar-project-showcase" aria-labelledby="ik-tps-title">
+  <div class="ik-taskbar-project-showcase__titlebar">
+    <span id="ik-tps-title" class="ik-taskbar-project-showcase__title">ShelfBar.exe - my taskbar mod</span>
+    <span class="ik-taskbar-project-showcase__controls" aria-hidden="true"><span>_</span><span>&#9633;</span><span>&times;</span></span>
+  </div>
+  <div class="ik-taskbar-project-showcase__body">
+    <p class="ik-taskbar-project-showcase__intro">I got tired of the stock taskbar on my old beige tower, so I wrote my own over two winters. It groups windows, shows a tiny clock and has a switcher you can drive with the keyboard. Here is a little working mock of it:</p>
+    <div class="ik-taskbar-project-showcase__desk">
+      <div class="ik-taskbar-project-showcase__window" aria-live="polite"><strong class="ik-taskbar-project-showcase__wintitle">Notepad</strong><span class="ik-taskbar-project-showcase__wintext">grocery list: rice, tea, batteries</span></div>
+      <div class="ik-taskbar-project-showcase__bar">
+        <span class="ik-taskbar-project-showcase__start">Begin</span>
+        <span class="ik-taskbar-project-showcase__task is-active" data-ik-text="grocery list: rice, tea, batteries">Notepad</span>
+        <span class="ik-taskbar-project-showcase__task" data-ik-text="tracks 1-12, shuffle off">Tunes</span>
+        <span class="ik-taskbar-project-showcase__task" data-ik-text="C:\PROJECTS\SHELFBAR">Files</span>
+        <span class="ik-taskbar-project-showcase__clock">9:41</span>
+      </div>
+    </div>
+    <div class="ik-taskbar-project-showcase__switcher" role="group" aria-label="App switcher">
+      <button type="button" class="ik-taskbar-project-showcase__app" aria-pressed="true">Notepad</button>
+      <button type="button" class="ik-taskbar-project-showcase__app" aria-pressed="false">Tunes</button>
+      <button type="button" class="ik-taskbar-project-showcase__app" aria-pressed="false">Files</button>
+      <button type="button" class="ik-taskbar-project-showcase__next">Next app &#8594;</button>
+    </div>
+    <ul class="ik-taskbar-project-showcase__features">
+      <li>Groups windows from the same program into one button</li>
+      <li>Clock that shows the date when you hover it</li>
+      <li>Switcher that remembers your last two apps</li>
+      <li>Runs in under 200 KB of memory</li>
+    </ul>
+  </div>
+</section>
+<!-- ik:end -->
+</main>
+<script src="script.js"></script>
+</body>
+</html>

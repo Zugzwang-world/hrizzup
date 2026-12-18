@@ -1,0 +1,31 @@
+{
+  "id": "social/badge-adoption-slip",
+  "name": "Badge adoption slip",
+  "category": "social",
+  "pattern": "link-back-button-code",
+  "summary": "A tear-off paper slip offering an 88x31 site button with its link code, a copy button and a red ADOPTED stamp that thunks on.",
+  "tags": ["badge", "button", "88x31", "link-back", "copy-code", "linkware"],
+  "aesthetics": ["web1", "handmade", "2000s"],
+  "provenance": "observed",
+  "sources": [
+    {"site": "spiritcellar.neocities.org", "url": "https://spiritcellar.neocities.org", "note": "In the middle of the page, a heading for the site's own badge with a note inviting visitors to take it and link back."}
+  ],
+  "tokens": {
+    "--ik-paper": "slip paper colour",
+    "--ik-paper-edge": "dashed edges and rules",
+    "--ik-ink": "main text colour",
+    "--ik-accent": "copy button face",
+    "--ik-accent-ink": "copy button text and code box background",
+    "--ik-badge-bg": "button art background",
+    "--ik-badge-ink": "button art lettering and lamp frame",
+    "--ik-stamp": "ADOPTED stamp and focus ring colour",
+    "--ik-shadow": "hard drop shadow and bevel dark edge",
+    "--ik-font": "body font",
+    "--ik-mono": "code, kicker and stub font",
+    "--ik-speed": "stamp and button press speed"
+  },
+  "slots": ["kicker line", "heading", "button art text", "caption", "terms list", "code snippet", "stub line", "copied label (data-ik-done-label)"],
+  "js": true,
+  "motion": "css",
+  "a11y": "Real button and textarea with a label; the result is announced through a status line; the stamp is hidden from screen readers; reduced motion stops the lamp glow and shows the stamp without the thunk."
+}

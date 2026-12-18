@@ -1,0 +1,37 @@
+{
+  "id": "layouts/sparkle-enter-splash",
+  "name": "Sparkle enter splash",
+  "category": "layouts",
+  "pattern": "splash-enter-page",
+  "summary": "Pastel doorway card with a beating pixel heart, a sparkle-framed title and a shimmering enter button that swaps to the rooms inside.",
+  "tags": ["splash", "enter", "doorway", "portal", "intro", "front-page"],
+  "aesthetics": ["kawaii", "y2k", "handmade"],
+  "provenance": "observed",
+  "sources": [
+    {
+      "site": "fairytrash.neocities.org",
+      "url": "https://fairytrash.neocities.org",
+      "note": "The front page opens on a lone heart and an animated enter button at the top centre that leads into the main portal page."
+    }
+  ],
+  "tokens": {
+    "--ik-font": "body and button font",
+    "--ik-title-font": "title font",
+    "--ik-ink": "main text colour",
+    "--ik-card-bg": "card face colour",
+    "--ik-card-edge": "dotted border and hard drop shadow colour",
+    "--ik-heart": "pixel heart colour",
+    "--ik-button-top": "enter button gradient top, and room link fill",
+    "--ik-button-bottom": "enter button gradient bottom, and room link hover fill",
+    "--ik-button-ink": "enter button text, outline and ledge",
+    "--ik-shine": "shimmer streak that sweeps across the button",
+    "--ik-sparkle": "sparkle symbols around the title and the button",
+    "--ik-link": "room links, back link and focus ring",
+    "--ik-pulse-time": "heartbeat and twinkle speed",
+    "--ik-swap-time": "how long the door takes to open"
+  },
+  "slots": ["site title", "tagline", "enter button label", "small note under the button", "welcome line inside", "room links", "back link label"],
+  "js": true,
+  "motion": "css",
+  "a11y": "The enter control is a real button; after the swap, focus moves to the inside panel (and back to the button when returning); decorative heart and sparkles are hidden from screen readers; with reduced motion nothing pulses and the swap is instant."
+}

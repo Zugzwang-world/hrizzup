@@ -1,0 +1,141 @@
+/* Demo backdrop: a checkered arcade carpet, where a 'currently' box feels at home. */
+.ik-demo { margin: 0; }
+.ik-demo__stage {
+  min-height: 100vh;
+  display: grid;
+  place-items: center;
+  padding: 24px;
+  box-sizing: border-box;
+  background-color: #1b1236;
+  background-image:
+    linear-gradient(45deg, #261a4a 25%, transparent 25%, transparent 75%, #261a4a 75%),
+    linear-gradient(45deg, #261a4a 25%, transparent 25%, transparent 75%, #261a4a 75%);
+  background-size: 32px 32px;
+  background-position: 0 0, 16px 16px;
+}
+
+/* Component */
+.ik-currently-playing-cartridge-card {
+  --ik-font: "Trebuchet MS", Verdana, sans-serif;
+  --ik-card-bg: #fffbe8;
+  --ik-card-border: #3b2a7a;
+  --ik-heading-color: #ffffff;
+  --ik-text: #1c1630;
+  --ik-muted: #4a4560;
+  --ik-cart-body: #8d8a99;
+  --ik-cart-label: #ff7a3d;
+  --ik-sticker-bg: #ffe14d;
+  --ik-sticker-color: #3a1f00;
+  --ik-led: #ff3b3b;
+  box-sizing: border-box;
+  width: min(100%, 24rem);
+  font-family: var(--ik-font);
+  color: var(--ik-text);
+  background: var(--ik-card-bg);
+  border: 3px solid var(--ik-card-border);
+  box-shadow: 6px 6px 0 rgba(0, 0, 0, 0.45);
+}
+.ik-currently-playing-cartridge-card *,
+.ik-currently-playing-cartridge-card *::before,
+.ik-currently-playing-cartridge-card *::after { box-sizing: border-box; }
+
+.ik-currently-playing-cartridge-card__heading {
+  display: flex;
+  align-items: center;
+  gap: 0.5em;
+  margin: 0;
+  padding: 0.4em 0.75em;
+  font-size: 1rem;
+  letter-spacing: 0.08em;
+  text-transform: uppercase;
+  color: var(--ik-heading-color);
+  background: var(--ik-card-border);
+}
+.ik-currently-playing-cartridge-card__led {
+  flex: none;
+  width: 0.6em;
+  height: 0.6em;
+  border-radius: 50%;
+  background: var(--ik-led);
+  box-shadow: 0 0 6px var(--ik-led);
+  animation: ik-currently-playing-cartridge-card-pulse 1.8s ease-in-out infinite;
+}
+@keyframes ik-currently-playing-cartridge-card-pulse {
+  0%, 100% { opacity: 1; }
+  50% { opacity: 0.35; }
+}
+
+.ik-currently-playing-cartridge-card__body {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: flex-start;
+  gap: 1rem;
+  padding: 1rem;
+}
+
+/* The cartridge: a chunky shell with a notch, a big label and grip ridges. */
+.ik-currently-playing-cartridge-card__cart {
+  position: relative;
+  flex: none;
+  width: 5.5rem;
+  aspect-ratio: 11 / 12;
+  background: var(--ik-cart-body);
+  border: 3px solid #2b2838;
+  border-radius: 6px 6px 2px 2px;
+  clip-path: polygon(0 0, 100% 0, 100% 100%, 88% 100%, 88% 92%, 12% 92%, 12% 100%, 0 100%);
+  image-rendering: pixelated;
+}
+.ik-currently-playing-cartridge-card__label {
+  position: absolute;
+  left: 14%;
+  right: 14%;
+  top: 12%;
+  height: 52%;
+  border: 2px solid #2b2838;
+  background:
+    radial-gradient(circle at 50% 70%, #ffe14d 0 18%, transparent 19%),
+    linear-gradient(180deg, #2b1f63 0 45%, var(--ik-cart-label) 45% 100%);
+}
+.ik-currently-playing-cartridge-card__grip {
+  position: absolute;
+  left: 22%;
+  right: 22%;
+  bottom: 14%;
+  height: 10%;
+  background: repeating-linear-gradient(90deg, #2b2838 0 3px, transparent 3px 7px);
+}
+
+.ik-currently-playing-cartridge-card__info {
+  flex: 1 1 10rem;
+  min-width: 0;
+}
+.ik-currently-playing-cartridge-card__info p {
+  margin: 0 0 0.45em;
+  overflow-wrap: anywhere;
+}
+.ik-currently-playing-cartridge-card__title {
+  font-size: 1.15rem;
+  font-weight: bold;
+}
+.ik-currently-playing-cartridge-card__platform { font-size: 0.9rem; }
+.ik-currently-playing-cartridge-card__sticker {
+  display: inline-block;
+  padding: 0.15em 0.6em;
+  font-size: 0.8rem;
+  font-weight: bold;
+  text-transform: uppercase;
+  color: var(--ik-sticker-color);
+  background: var(--ik-sticker-bg);
+  border: 2px dashed var(--ik-sticker-color);
+  transform: rotate(-3deg);
+}
+.ik-currently-playing-cartridge-card__notes { font-size: 0.9rem; }
+.ik-currently-playing-cartridge-card__blank {
+  font-size: 0.85rem;
+  color: var(--ik-muted);
+}
+.ik-currently-playing-cartridge-card__line { letter-spacing: 0.05em; }
+
+@media (prefers-reduced-motion: reduce) {
+  .ik-currently-playing-cartridge-card__led { animation: none; }
+}

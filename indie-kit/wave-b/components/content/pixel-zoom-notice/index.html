@@ -1,0 +1,44 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Pixel zoom notice - indie-kit</title>
+<link rel="stylesheet" href="style.css">
+</head>
+<body class="ik-demo">
+<main class="ik-demo__stage">
+<!-- ik:start -->
+<section class="ik-pixel-zoom-notice" aria-labelledby="ik-pzn-title">
+  <h2 class="ik-pixel-zoom-notice__bar" id="ik-pzn-title">
+    <svg class="ik-pixel-zoom-notice__icon" viewBox="0 0 8 8" aria-hidden="true" shape-rendering="crispEdges">
+      <rect x="3" y="0" width="2" height="1" fill="currentColor"/>
+      <rect x="2" y="1" width="4" height="1" fill="currentColor"/>
+      <rect x="2" y="2" width="1" height="3" fill="currentColor"/><rect x="5" y="2" width="1" height="3" fill="currentColor"/>
+      <rect x="1" y="5" width="6" height="1" fill="currentColor"/>
+      <rect x="0" y="6" width="8" height="1" fill="currentColor"/>
+      <rect x="3" y="3" width="2" height="1" fill="currentColor"/>
+    </svg>
+    updates <span class="ik-pixel-zoom-notice__new">new</span>
+  </h2>
+  <div class="ik-pixel-zoom-notice__body">
+    <p class="ik-pixel-zoom-notice__note">hello &amp; welcome in! the moth puppets got new wings this week and the button garden finally has a gate. mind the glitter.</p>
+    <div class="ik-pixel-zoom-notice__tip">
+      <p class="ik-pixel-zoom-notice__tip-text"><strong>pixel tip:</strong> if my little sprites look soft or smeary, your browser zoom is probably not at 100%. pixels only stay sharp at whole-number zoom.</p>
+      <p class="ik-pixel-zoom-notice__zoom" aria-live="polite">checking your zoom...</p>
+    </div>
+    <div class="ik-pixel-zoom-notice__ask">
+      <p class="ik-pixel-zoom-notice__ask-text">i rebuilt the layout for phones! does it hold together on yours?</p>
+      <div class="ik-pixel-zoom-notice__votes">
+        <button type="button" class="ik-pixel-zoom-notice__vote" data-ik-vote="good">looks lovely</button>
+        <button type="button" class="ik-pixel-zoom-notice__vote" data-ik-vote="broken">something broke</button>
+      </div>
+      <p class="ik-pixel-zoom-notice__thanks" aria-live="polite"></p>
+    </div>
+  </div>
+</section>
+<!-- ik:end -->
+</main>
+<script src="script.js"></script>
+</body>
+</html>

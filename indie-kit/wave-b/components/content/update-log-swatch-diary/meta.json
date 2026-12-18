@@ -1,0 +1,30 @@
+{
+  "id": "content/update-log-swatch-diary",
+  "name": "Update log with theme try-ons",
+  "category": "content",
+  "pattern": "changelog-update-log",
+  "summary": "Dated site update log with stamped change types; old theme entries have a button that re-skins the box in that past look.",
+  "tags": ["changelog", "updates", "log", "themes", "diary", "swatches"],
+  "aesthetics": ["2000s", "handmade", "stationery"],
+  "provenance": "observed",
+  "sources": [
+    {"site": "00s.neocities.org", "url": "https://00s.neocities.org", "note": "The home page keeps a long dated log of site changes, many of them theme, font and border-colour swaps."}
+  ],
+  "tokens": {
+    "--ik-font": "body and heading font",
+    "--ik-mono": "font of dates, stamps and the entry count",
+    "--ik-bg": "box and button background",
+    "--ik-text": "all text colour",
+    "--ik-border": "double border, header bar, dividers and button edges",
+    "--ik-accent": "drop shadow and stamp outlines",
+    "--ik-head-text": "header bar text colour",
+    "--ik-border-width": "thickness of the double border",
+    "--ik-list-height": "height of the scrolling log before it scrolls",
+    "--ik-swap-time": "how long a look change fades"
+  },
+  "slots": ["title", "entry count line", "today's-look status line", "entries (date, stamps, text)", "past looks (data-ik-look, data-ik-label and a matching --<look> modifier)"],
+  "js": true,
+  "motion": "css",
+  "a11y": "Real buttons with aria-pressed; the status line announces the look being tried on; the scrolling list is keyboard focusable; reduced motion drops the colour fade.",
+  "seen_on": []
+}

@@ -1,0 +1,32 @@
+{
+  "id": "navigation/skip-link-sprout",
+  "name": "Skip link (sprout tag)",
+  "category": "navigation",
+  "pattern": "skip-link",
+  "summary": "Skip-to-content tag that hides above the page and slides down, sprouting a leaf, when a keyboard visitor presses Tab.",
+  "tags": ["skip-link", "accessibility", "keyboard", "header", "menu"],
+  "aesthetics": ["handmade", "nature"],
+  "provenance": "observed",
+  "sources": [
+    {"site": "kalechips.neocities.org", "url": "https://kalechips.neocities.org", "note": "A skip-to-content link sat at the very top of a phone-friendly home page and stayed hidden until it got keyboard focus."}
+  ],
+  "tokens": {
+    "--ik-font": "font of the whole block",
+    "--ik-ink": "body text and key-cap text colour",
+    "--ik-paper": "page panel colour",
+    "--ik-line": "borders, stitching, drop shadow and headings",
+    "--ik-link": "menu link colour",
+    "--ik-tag-bg": "skip tag colour",
+    "--ik-tag-ink": "skip tag text colour",
+    "--ik-leaf": "sprout leaf colour",
+    "--ik-focus": "focus outline and hover colour",
+    "--ik-key-bg": "key-cap colour",
+    "--ik-slide-time": "how fast the tag slides down",
+    "--ik-inset": "distance of the tag from the left edge"
+  },
+  "slots": ["skip tag text", "skip target id (href and the main block's id)", "site name", "two groups of menu links", "main content"],
+  "js": false,
+  "motion": "css",
+  "a11y": "The first Tab stop is a real link to the main content, which takes focus (tabindex -1) so the next Tab continues from there; the tag is only moved off-edge, never hidden from screen readers; with reduced motion it appears without sliding or growing.",
+  "seen_on": []
+}

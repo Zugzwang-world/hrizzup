@@ -1,0 +1,247 @@
+.ik-demo {
+  margin: 0;
+  background-color: #2a2333;
+  background-image: radial-gradient(#3d3249 22%, transparent 23%), radial-gradient(#3d3249 22%, transparent 23%);
+  background-size: 26px 26px;
+  background-position: 0 0, 13px 13px;
+}
+
+.ik-demo__stage {
+  box-sizing: border-box;
+  min-height: 100vh;
+  display: grid;
+  place-items: center;
+  padding: clamp(12px, 3vw, 32px);
+}
+
+.ik-badge-adoption-slip {
+  --ik-paper: #f4e8cc;
+  --ik-paper-edge: #b89a62;
+  --ik-ink: #2b1d12;
+  --ik-accent: #2f5d50;
+  --ik-accent-ink: #fff8e6;
+  --ik-badge-bg: #3a2a4a;
+  --ik-badge-ink: #ffe9a8;
+  --ik-stamp: #a3241c;
+  --ik-shadow: #120d18;
+  --ik-font: "Trebuchet MS", sans-serif;
+  --ik-mono: "Courier New", Courier, monospace;
+  --ik-speed: 420ms;
+  position: relative;
+  box-sizing: border-box;
+  width: min(100%, 680px);
+  padding: clamp(14px, 3vw, 30px);
+  background: var(--ik-paper);
+  color: var(--ik-ink);
+  font-family: var(--ik-font);
+  border: 2px dashed var(--ik-paper-edge);
+  box-shadow: 7px 7px 0 var(--ik-shadow);
+  transform: rotate(-0.6deg);
+  overflow: hidden;
+}
+
+.ik-badge-adoption-slip__kicker {
+  margin: 0;
+  font-family: var(--ik-mono);
+  font-size: 0.8rem;
+  letter-spacing: 0.12em;
+  text-transform: uppercase;
+}
+
+.ik-badge-adoption-slip__title {
+  margin: 0.2em 0 0.7em;
+  font-size: clamp(1.3rem, 4vw, 1.9rem);
+  border-bottom: 3px double var(--ik-paper-edge);
+  padding-bottom: 0.25em;
+}
+
+.ik-badge-adoption-slip__body {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 1rem 1.5rem;
+  align-items: center;
+}
+
+.ik-badge-adoption-slip__figure {
+  margin: 0;
+  flex: 0 1 auto;
+  display: grid;
+  justify-items: center;
+  gap: 0.4rem;
+}
+
+.ik-badge-adoption-slip__badge {
+  display: flex;
+  align-items: center;
+  gap: 10px;
+  box-sizing: border-box;
+  width: 176px;
+  height: 62px;
+  padding: 0 12px;
+  background: var(--ik-badge-bg);
+  color: var(--ik-badge-ink);
+  border: 4px solid;
+  border-color: var(--ik-badge-ink) var(--ik-shadow) var(--ik-shadow) var(--ik-badge-ink);
+  font-family: var(--ik-mono);
+  font-weight: bold;
+  font-size: 0.95rem;
+  line-height: 1.05;
+  letter-spacing: 0.08em;
+  text-decoration: none;
+  image-rendering: pixelated;
+}
+
+.ik-badge-adoption-slip__badge:focus-visible {
+  outline: 3px solid var(--ik-stamp);
+  outline-offset: 3px;
+}
+
+.ik-badge-adoption-slip__lamp {
+  position: relative;
+  flex: none;
+  width: 14px;
+  height: 20px;
+  margin-top: 6px;
+  background: var(--ik-stamp);
+  border: 3px solid var(--ik-badge-ink);
+  box-shadow: 0 0 0 2px var(--ik-badge-bg), 0 0 10px 2px var(--ik-badge-ink);
+  animation: ik-badge-adoption-slip-glow 2.4s ease-in-out infinite alternate;
+}
+
+.ik-badge-adoption-slip__lamp::before {
+  content: "";
+  position: absolute;
+  left: 50%;
+  top: -10px;
+  width: 8px;
+  height: 5px;
+  margin-left: -4px;
+  border: 2px solid var(--ik-badge-ink);
+  border-bottom: 0;
+}
+
+.ik-badge-adoption-slip__caption {
+  font-size: 0.8rem;
+  font-style: italic;
+  text-align: center;
+  max-width: 22ch;
+}
+
+.ik-badge-adoption-slip__terms {
+  flex: 1 1 260px;
+  margin: 0;
+  padding-left: 1.4em;
+  font-size: 0.95rem;
+  line-height: 1.45;
+}
+
+.ik-badge-adoption-slip__label {
+  display: block;
+  margin: 1rem 0 0.3rem;
+  font-weight: bold;
+  font-size: 0.9rem;
+}
+
+.ik-badge-adoption-slip__code {
+  box-sizing: border-box;
+  display: block;
+  width: 100%;
+  resize: vertical;
+  padding: 0.6em;
+  font-family: var(--ik-mono);
+  font-size: 0.9rem;
+  color: var(--ik-ink);
+  background: var(--ik-accent-ink);
+  border: 2px inset var(--ik-paper-edge);
+}
+
+.ik-badge-adoption-slip__code:focus-visible {
+  outline: 3px solid var(--ik-accent);
+  outline-offset: 2px;
+}
+
+.ik-badge-adoption-slip__actions {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: 0.5rem 1rem;
+  margin-top: 0.7rem;
+}
+
+.ik-badge-adoption-slip__copy {
+  padding: 0.5em 1.1em;
+  font-family: var(--ik-font);
+  font-size: 1rem;
+  font-weight: bold;
+  color: var(--ik-accent-ink);
+  background: var(--ik-accent);
+  border: 3px solid;
+  border-color: var(--ik-accent-ink) var(--ik-shadow) var(--ik-shadow) var(--ik-accent-ink);
+  cursor: pointer;
+  transition: transform var(--ik-speed) ease;
+}
+
+.ik-badge-adoption-slip__copy:active {
+  border-color: var(--ik-shadow) var(--ik-accent-ink) var(--ik-accent-ink) var(--ik-shadow);
+  transform: translateY(1px);
+}
+
+.ik-badge-adoption-slip__copy:focus-visible {
+  outline: 3px solid var(--ik-stamp);
+  outline-offset: 2px;
+}
+
+.ik-badge-adoption-slip__status {
+  margin: 0;
+  font-size: 0.9rem;
+}
+
+.ik-badge-adoption-slip__stamp {
+  position: absolute;
+  top: 18%;
+  right: 6%;
+  margin: 0;
+  padding: 0.15em 0.5em;
+  font-family: Impact, "Arial Narrow Bold", sans-serif;
+  font-size: clamp(1.4rem, 5vw, 2.2rem);
+  letter-spacing: 0.1em;
+  text-transform: uppercase;
+  color: var(--ik-stamp);
+  border: 4px double var(--ik-stamp);
+  opacity: 0;
+  transform: rotate(-14deg);
+  pointer-events: none;
+}
+
+.ik-badge-adoption-slip--taken .ik-badge-adoption-slip__stamp {
+  animation: ik-badge-adoption-slip-thunk var(--ik-speed) cubic-bezier(0.3, 1.4, 0.6, 1) forwards;
+}
+
+.ik-badge-adoption-slip__stub {
+  margin: 1rem -0.5rem 0;
+  padding-top: 0.6rem;
+  border-top: 2px dashed var(--ik-paper-edge);
+  font-family: var(--ik-mono);
+  font-size: 0.8rem;
+  text-align: center;
+}
+
+@keyframes ik-badge-adoption-slip-thunk {
+  from { opacity: 0; transform: rotate(-14deg) scale(1.8); }
+  to { opacity: 0.9; transform: rotate(-14deg) scale(1); }
+}
+
+@keyframes ik-badge-adoption-slip-glow {
+  from { box-shadow: 0 0 0 2px var(--ik-badge-bg), 0 0 4px 1px var(--ik-badge-ink); }
+  to { box-shadow: 0 0 0 2px var(--ik-badge-bg), 0 0 12px 3px var(--ik-badge-ink); }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .ik-badge-adoption-slip__lamp { animation: none; }
+  .ik-badge-adoption-slip__copy { transition: none; }
+  .ik-badge-adoption-slip--taken .ik-badge-adoption-slip__stamp {
+    animation: none;
+    opacity: 0.9;
+    transform: rotate(-14deg);
+  }
+}

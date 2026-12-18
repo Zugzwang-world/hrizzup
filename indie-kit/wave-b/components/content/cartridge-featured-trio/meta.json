@@ -1,0 +1,53 @@
+{
+  "id": "content/cartridge-featured-trio",
+  "name": "Cartridge featured trio",
+  "category": "content",
+  "pattern": "featured-post-links",
+  "summary": "Three highlighted post links drawn as chunky game cartridges with label stickers that lift out of the slot on hover.",
+  "tags": [
+    "featured",
+    "highlights",
+    "posts",
+    "links",
+    "reviews",
+    "cartridge"
+  ],
+  "aesthetics": [
+    "handmade",
+    "pixel",
+    "2000s"
+  ],
+  "provenance": "observed",
+  "sources": [
+    {
+      "site": "thegameboyabyss.neocities.org",
+      "url": "https://thegameboyabyss.neocities.org",
+      "note": "Below its intro, a review archive picks out three posts: the newest review, a year-in-review and a fan-made hack; this rebuilds that idea as three cartridges."
+    }
+  ],
+  "tokens": {
+    "--ik-font": "font of names and blurbs",
+    "--ik-title-font": "font of the heading and tags",
+    "--ik-title-color": "heading colour and focus outline",
+    "--ik-shell": "cartridge plastic face",
+    "--ik-shell-light": "bevel highlight edge",
+    "--ik-shell-dark": "bevel shadow edge and pin strip",
+    "--ik-sticker-bg": "label sticker paper",
+    "--ik-sticker-ink": "sticker text colour",
+    "--ik-tag-bg": "tag background",
+    "--ik-tag-new-bg": "the blinking newest tag",
+    "--ik-tag-ink": "tag text colour",
+    "--ik-pin": "contact pin colour",
+    "--ik-lift-time": "how fast a cartridge lifts on hover"
+  },
+  "slots": [
+    "heading",
+    "three cartridges, each with a tag, a name, a blurb and a link"
+  ],
+  "js": false,
+  "motion": "css",
+  "a11y": "Each cartridge is one plain link whose text reads tag, name, blurb; decorations are hidden; the blink and lift stop under reduced motion.",
+  "seen_on": [
+    "https://thegameboyabyss.neocities.org"
+  ]
+}

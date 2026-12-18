@@ -1,0 +1,30 @@
+{
+  "id": "interactions/mystery-doors-404",
+  "name": "Mystery doors to a 404",
+  "category": "interactions",
+  "pattern": "hidden-secret-link",
+  "summary": "A small site menu with three '???' links that all open the same empty 404 room, counting which doors you have tried.",
+  "tags": ["secret", "links", "404", "menu", "easter-egg", "nav"],
+  "aesthetics": ["2000s", "handmade", "dreamcore"],
+  "provenance": "observed",
+  "sources": [
+    {"site": "rottenware.neocities.org", "url": "https://rottenware.neocities.org", "note": "Below the banner, a short nav list sat next to three mystery '???' links that all led to the 404 page as a joke."}
+  ],
+  "tokens": {
+    "--ik-font": "font of the whole menu",
+    "--ik-bg": "menu background",
+    "--ik-ink": "menu text colour",
+    "--ik-border": "double border, dotted rules and bullets",
+    "--ik-link": "ordinary link colour",
+    "--ik-mystery": "'???' link colour and focus ring",
+    "--ik-panel-bg": "404 room background",
+    "--ik-panel-ink": "404 room text colour",
+    "--ik-code": "the big 404 number",
+    "--ik-size": "base text size",
+    "--ik-wobble-time": "speed of the '???' wobble on hover"
+  },
+  "slots": ["menu sign text", "ordinary links", "mystery links (data-ik-door)", "door messages in script.js", "back button text"],
+  "js": true,
+  "motion": "css",
+  "a11y": "Real links and a real button; the 404 room is announced politely and takes focus, the back button returns focus to the door you used; reduced motion stops the wobble and the fade."
+}

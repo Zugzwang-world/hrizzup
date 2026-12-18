@@ -1,0 +1,35 @@
+{
+  "id": "social/currently-playing-cartridge-card",
+  "name": "Currently playing (cartridge card)",
+  "category": "social",
+  "pattern": "currently-widget",
+  "summary": "A 'playing right now' card with a pixel game cartridge, a first-time sticker, a blinking power light and a blank line still to fill in.",
+  "tags": ["currently", "now-playing", "games", "status", "cartridge", "sidebar"],
+  "aesthetics": ["web1", "pixel", "arcade"],
+  "provenance": "observed",
+  "sources": [
+    {
+      "site": "wackyworkbench.neocities.org",
+      "url": "https://wackyworkbench.neocities.org",
+      "note": "In the 'currently' section of the home page, a 'playing right now' entry names a console game, marks it as a first play, shows a picture and leaves one line as an unfilled placeholder."
+    }
+  ],
+  "tokens": {
+    "--ik-font": "font of the whole card",
+    "--ik-card-bg": "card background",
+    "--ik-card-border": "card border and heading bar",
+    "--ik-heading-color": "heading bar text colour",
+    "--ik-text": "body text colour",
+    "--ik-muted": "placeholder line colour",
+    "--ik-cart-body": "cartridge shell colour",
+    "--ik-cart-label": "cartridge label colour",
+    "--ik-sticker-bg": "first-time sticker background",
+    "--ik-sticker-color": "first-time sticker text",
+    "--ik-led": "power light colour"
+  },
+  "slots": ["heading text", "game title", "platform line", "sticker text", "notes line", "placeholder line"],
+  "js": false,
+  "motion": "css",
+  "a11y": "The cartridge picture is decorative and hidden from screen readers; the power light pulses slowly and stops with reduced motion; all text is real text at high contrast.",
+  "seen_on": ["wackyworkbench.neocities.org"]
+}

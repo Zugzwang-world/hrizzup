@@ -1,0 +1,144 @@
+.ik-demo {
+  margin: 0;
+  background: #2b5f75;
+  background-image: radial-gradient(#3a7690 1px, transparent 1px);
+  background-size: 12px 12px;
+}
+.ik-demo__stage {
+  min-height: 100vh;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  padding: 16px;
+  box-sizing: border-box;
+}
+.ik-taskbar-project-showcase {
+  --ik-font: "MS Sans Serif", Tahoma, Geneva, Verdana, sans-serif;
+  --ik-face: #c0c0c0;
+  --ik-light: #ffffff;
+  --ik-dark: #404040;
+  --ik-text: #000000;
+  --ik-title-bg: #000080;
+  --ik-title-color: #ffffff;
+  --ik-desk-bg: #006666;
+  --ik-accent: #000080;
+  --ik-pop-time: 0.5s;
+  width: min(100%, 34rem);
+  box-sizing: border-box;
+  font-family: var(--ik-font);
+  font-size: 0.9rem;
+  color: var(--ik-text);
+  background: var(--ik-face);
+  border: 2px solid;
+  border-color: var(--ik-light) var(--ik-dark) var(--ik-dark) var(--ik-light);
+  padding: 3px;
+}
+.ik-taskbar-project-showcase__titlebar {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  gap: 8px;
+  background: var(--ik-title-bg);
+  color: var(--ik-title-color);
+  padding: 3px 4px;
+  font-weight: bold;
+}
+.ik-taskbar-project-showcase__controls { display: flex; gap: 2px; }
+.ik-taskbar-project-showcase__controls span {
+  width: 1.1em;
+  text-align: center;
+  background: var(--ik-face);
+  color: var(--ik-text);
+  border: 1px solid;
+  border-color: var(--ik-light) var(--ik-dark) var(--ik-dark) var(--ik-light);
+}
+.ik-taskbar-project-showcase__body { padding: 10px; }
+.ik-taskbar-project-showcase__intro { margin: 0 0 10px; line-height: 1.4; }
+.ik-taskbar-project-showcase__desk {
+  background: var(--ik-desk-bg);
+  border: 2px solid;
+  border-color: var(--ik-dark) var(--ik-light) var(--ik-light) var(--ik-dark);
+  padding: 12px 8px 0;
+  display: flex;
+  flex-direction: column;
+  gap: 12px;
+}
+.ik-taskbar-project-showcase__window {
+  align-self: center;
+  width: min(100%, 15rem);
+  background: var(--ik-light);
+  border: 2px solid var(--ik-title-bg);
+  display: flex;
+  flex-direction: column;
+  animation: ik-taskbar-project-showcase-pop var(--ik-pop-time) ease-out;
+}
+.ik-taskbar-project-showcase__wintitle {
+  background: var(--ik-title-bg);
+  color: var(--ik-title-color);
+  padding: 2px 4px;
+}
+.ik-taskbar-project-showcase__wintext {
+  padding: 8px 6px;
+  font-family: "Courier New", Courier, monospace;
+  overflow-wrap: anywhere;
+}
+.ik-taskbar-project-showcase__bar {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: 4px;
+  margin: 0 -8px;
+  padding: 3px;
+  background: var(--ik-face);
+  border-top: 2px solid var(--ik-light);
+}
+.ik-taskbar-project-showcase__start,
+.ik-taskbar-project-showcase__task,
+.ik-taskbar-project-showcase__clock {
+  padding: 2px 8px;
+  border: 2px solid;
+  border-color: var(--ik-light) var(--ik-dark) var(--ik-dark) var(--ik-light);
+}
+.ik-taskbar-project-showcase__start { font-weight: bold; }
+.ik-taskbar-project-showcase__task.is-active {
+  border-color: var(--ik-dark) var(--ik-light) var(--ik-light) var(--ik-dark);
+  font-weight: bold;
+}
+.ik-taskbar-project-showcase__clock {
+  margin-left: auto;
+  border-color: var(--ik-dark) var(--ik-light) var(--ik-light) var(--ik-dark);
+}
+.ik-taskbar-project-showcase__switcher {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 6px;
+  margin: 12px 0 8px;
+}
+.ik-taskbar-project-showcase__app,
+.ik-taskbar-project-showcase__next {
+  font: inherit;
+  color: var(--ik-text);
+  background: var(--ik-face);
+  padding: 4px 10px;
+  border: 2px solid;
+  border-color: var(--ik-light) var(--ik-dark) var(--ik-dark) var(--ik-light);
+  cursor: pointer;
+}
+.ik-taskbar-project-showcase__app[aria-pressed="true"] {
+  background: var(--ik-accent);
+  color: var(--ik-title-color);
+  border-color: var(--ik-dark) var(--ik-light) var(--ik-light) var(--ik-dark);
+}
+.ik-taskbar-project-showcase__app:focus-visible,
+.ik-taskbar-project-showcase__next:focus-visible {
+  outline: 2px dotted var(--ik-text);
+  outline-offset: 2px;
+}
+.ik-taskbar-project-showcase__features { margin: 0; padding-left: 1.3em; line-height: 1.5; }
+@keyframes ik-taskbar-project-showcase-pop {
+  from { transform: scale(0.85); opacity: 0.4; }
+  to { transform: scale(1); opacity: 1; }
+}
+@media (prefers-reduced-motion: reduce) {
+  .ik-taskbar-project-showcase__window { animation: none; }
+}

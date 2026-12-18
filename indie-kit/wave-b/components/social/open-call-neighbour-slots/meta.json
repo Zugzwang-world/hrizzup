@@ -1,0 +1,33 @@
+{
+  "id": "social/open-call-neighbour-slots",
+  "name": "Open call neighbour slots",
+  "category": "social",
+  "pattern": "neighbours-affiliates-list",
+  "summary": "A links box with a few neighbour buttons and empty dashed lots that visitors can claim with their own site's name.",
+  "tags": ["neighbours", "affiliates", "links", "buttons", "88x31", "sidebar"],
+  "aesthetics": ["handmade", "web1"],
+  "provenance": "observed",
+  "sources": [
+    {"site": "sunfishdreamworld.neocities.org", "url": "https://sunfishdreamworld.neocities.org", "note": "Top of the main text: a short welcome note saying the owner wants more sites in their links and inviting like-minded visitors to get in touch."}
+  ],
+  "tokens": {
+    "--ik-font": "font of every part",
+    "--ik-box-bg": "box paper colour",
+    "--ik-box-edge": "box border and drop shadow",
+    "--ik-ink": "main text colour",
+    "--ik-accent": "title and focus outline",
+    "--ik-slot-edge": "dashed border of empty lots and form edges",
+    "--ik-slot-ink": "text in empty lots",
+    "--ik-btn-a": "first neighbour button colour",
+    "--ik-btn-b": "second neighbour button colour",
+    "--ik-btn-c": "third neighbour button colour",
+    "--ik-btn-new": "buttons pinned by visitors, and the send button",
+    "--ik-btn-size": "button width (height keeps the 88 by 31 shape)",
+    "--ik-speed": "hover nudge speed"
+  },
+  "slots": ["title", "open-call note", "neighbour buttons (name and link)", "number of empty lots", "form label"],
+  "js": true,
+  "motion": "css",
+  "a11y": "Empty lots are real buttons; the form has a label, focus moves into it and back; the tally is announced politely; the hover nudge stops with reduced motion.",
+  "seen_on": []
+}

@@ -1,0 +1,39 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Open call neighbour slots - indie-kit</title>
+<link rel="stylesheet" href="style.css">
+</head>
+<body class="ik-demo">
+<main class="ik-demo__stage">
+<!-- ik:start -->
+<section class="ik-open-call-neighbour-slots" aria-labelledby="ik-ocns-title">
+  <h2 class="ik-open-call-neighbour-slots__title" id="ik-ocns-title">~ the neighbourhood ~</h2>
+  <p class="ik-open-call-neighbour-slots__note">my links page is looking a bit lonely! if you like rockpools, sleepy music or doodling in the margins, pin your button in an empty lot and i'll link you properly next update. (no sign-up, no catch, i just like company.)</p>
+  <ul class="ik-open-call-neighbour-slots__grid">
+    <li class="ik-open-call-neighbour-slots__lot"><a class="ik-open-call-neighbour-slots__button ik-open-call-neighbour-slots__button--a" href="#">kelp.fm</a></li>
+    <li class="ik-open-call-neighbour-slots__lot"><a class="ik-open-call-neighbour-slots__button ik-open-call-neighbour-slots__button--b" href="#">mothlamp</a></li>
+    <li class="ik-open-call-neighbour-slots__lot"><a class="ik-open-call-neighbour-slots__button ik-open-call-neighbour-slots__button--c" href="#">tide clock</a></li>
+    <li class="ik-open-call-neighbour-slots__lot"><button class="ik-open-call-neighbour-slots__slot" type="button">+ your button?</button></li>
+    <li class="ik-open-call-neighbour-slots__lot"><button class="ik-open-call-neighbour-slots__slot" type="button">+ your button?</button></li>
+    <li class="ik-open-call-neighbour-slots__lot"><button class="ik-open-call-neighbour-slots__slot" type="button">+ your button?</button></li>
+    <li class="ik-open-call-neighbour-slots__lot"><button class="ik-open-call-neighbour-slots__slot" type="button">+ your button?</button></li>
+    <li class="ik-open-call-neighbour-slots__lot"><button class="ik-open-call-neighbour-slots__slot" type="button">+ your button?</button></li>
+  </ul>
+  <form class="ik-open-call-neighbour-slots__form" hidden>
+    <label class="ik-open-call-neighbour-slots__label" for="ik-ocns-name">your site's name (14 letters max)</label>
+    <input class="ik-open-call-neighbour-slots__input" id="ik-ocns-name" maxlength="14" autocomplete="off" required>
+    <span class="ik-open-call-neighbour-slots__actions">
+      <button class="ik-open-call-neighbour-slots__send" type="submit">pin it up</button>
+      <button class="ik-open-call-neighbour-slots__cancel" type="button">never mind</button>
+    </span>
+  </form>
+  <p class="ik-open-call-neighbour-slots__count" aria-live="polite">3 neighbours, 5 empty lots</p>
+</section>
+<!-- ik:end -->
+</main>
+<script src="script.js"></script>
+</body>
+</html>

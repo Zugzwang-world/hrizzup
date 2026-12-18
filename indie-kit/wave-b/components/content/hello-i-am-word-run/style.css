@@ -1,0 +1,191 @@
+.ik-demo {
+  margin: 0;
+  min-height: 100vh;
+  background-color: #05070f;
+  background-image:
+    linear-gradient(rgba(94, 242, 255, 0.08) 1px, transparent 1px),
+    linear-gradient(90deg, rgba(94, 242, 255, 0.08) 1px, transparent 1px);
+  background-size: 24px 24px;
+}
+
+.ik-demo__stage {
+  box-sizing: border-box;
+  max-width: 900px;
+  margin: 0 auto;
+  padding: clamp(12px, 4vw, 40px);
+}
+
+.ik-hello-i-am-word-run {
+  --ik-font: "Trebuchet MS", sans-serif;
+  --ik-mono: "Courier New", Courier, monospace;
+  --ik-display-font: Impact, "Arial Narrow Bold", sans-serif;
+  --ik-bg: #0b1026;
+  --ik-frame: #5ef2ff;
+  --ik-text: #e8f6ff;
+  --ik-accent: #ff5fd2;
+  --ik-accent-2: #b8ff4f;
+  --ik-tag-bg: #c41e35;
+  --ik-tag-text: #ffffff;
+  --ik-name-bg: #ffffff;
+  --ik-name-color: #111111;
+  --ik-sep: "\2726";
+  --ik-word-size: clamp(1rem, 2.6vw, 1.25rem);
+  box-sizing: border-box;
+  max-width: 100%;
+  font-family: var(--ik-font);
+  color: var(--ik-text);
+  background: var(--ik-bg);
+  border: 4px double var(--ik-frame);
+  outline: 1px dashed var(--ik-accent);
+  outline-offset: 4px;
+  padding: clamp(14px, 3vw, 28px);
+}
+
+.ik-hello-i-am-word-run *,
+.ik-hello-i-am-word-run *::before,
+.ik-hello-i-am-word-run *::after {
+  box-sizing: border-box;
+}
+
+.ik-hello-i-am-word-run__tag {
+  display: inline-block;
+  max-width: 100%;
+  background: var(--ik-tag-bg);
+  border-radius: 10px;
+  padding: 8px 8px 10px;
+  transform: rotate(-2deg);
+  box-shadow: 4px 4px 0 var(--ik-accent);
+}
+
+.ik-hello-i-am-word-run__hello {
+  margin: 0;
+  color: var(--ik-tag-text);
+  font-family: var(--ik-display-font);
+  font-size: clamp(1.6rem, 5vw, 2.4rem);
+  letter-spacing: 0.08em;
+  text-align: center;
+  line-height: 1;
+}
+
+.ik-hello-i-am-word-run__hello span {
+  display: block;
+  font-family: var(--ik-font);
+  font-size: 0.9rem;
+  font-weight: bold;
+  letter-spacing: 0.02em;
+}
+
+.ik-hello-i-am-word-run__name {
+  margin: 6px 0 0;
+  padding: 6px 18px;
+  background: var(--ik-name-bg);
+  color: var(--ik-name-color);
+  font-family: "Comic Sans MS", "Comic Neue", "Chalkboard SE", cursive;
+  font-size: clamp(1.6rem, 6vw, 2.6rem);
+  text-align: center;
+  border-radius: 4px;
+  overflow-wrap: anywhere;
+}
+
+.ik-hello-i-am-word-run__lead {
+  margin: 20px 0 10px;
+  font-family: var(--ik-mono);
+  font-size: 1.1rem;
+  color: var(--ik-accent-2);
+}
+
+.ik-hello-i-am-word-run__words {
+  list-style: none;
+  margin: 0;
+  padding: 0;
+  display: flex;
+  flex-wrap: wrap;
+  align-items: baseline;
+  gap: 6px 4px;
+  font-size: var(--ik-word-size);
+  line-height: 1.5;
+}
+
+.ik-hello-i-am-word-run__words li::after {
+  content: var(--ik-sep);
+  margin-left: 6px;
+  font-size: 0.75em;
+  color: var(--ik-frame);
+}
+
+.ik-hello-i-am-word-run__words li:last-child::after {
+  content: "";
+}
+
+.ik-hello-i-am-word-run__words li:nth-child(3n + 1) {
+  color: var(--ik-accent);
+}
+
+.ik-hello-i-am-word-run__words li:nth-child(4n + 2) {
+  font-weight: bold;
+  text-transform: uppercase;
+  letter-spacing: 0.06em;
+  font-size: 0.85em;
+}
+
+.ik-hello-i-am-word-run__words li:nth-child(5n + 3) {
+  font-family: var(--ik-mono);
+  color: var(--ik-accent-2);
+}
+
+.ik-hello-i-am-word-run__words li:nth-child(7n) {
+  font-style: italic;
+  font-size: 1.2em;
+}
+
+.ik-hello-i-am-word-run__bar {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: 10px 14px;
+  margin-top: 18px;
+}
+
+.ik-hello-i-am-word-run__shuffle {
+  font-family: var(--ik-mono);
+  font-size: 0.95rem;
+  font-weight: bold;
+  color: var(--ik-bg);
+  background: var(--ik-frame);
+  border: 2px solid var(--ik-text);
+  box-shadow: 3px 3px 0 var(--ik-accent);
+  padding: 6px 12px;
+  cursor: pointer;
+  transition: transform 0.12s, box-shadow 0.12s;
+}
+
+.ik-hello-i-am-word-run__shuffle:hover {
+  transform: translate(-1px, -1px);
+}
+
+.ik-hello-i-am-word-run__shuffle:active {
+  transform: translate(2px, 2px);
+  box-shadow: 1px 1px 0 var(--ik-accent);
+}
+
+.ik-hello-i-am-word-run__shuffle:focus-visible {
+  outline: 3px solid var(--ik-accent-2);
+  outline-offset: 3px;
+}
+
+.ik-hello-i-am-word-run__note {
+  margin: 0;
+  font-family: var(--ik-mono);
+  font-size: 0.9rem;
+  color: var(--ik-text);
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .ik-hello-i-am-word-run__shuffle {
+    transition: none;
+  }
+
+  .ik-hello-i-am-word-run__shuffle:hover {
+    transform: none;
+  }
+}

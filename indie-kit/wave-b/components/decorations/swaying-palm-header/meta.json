@@ -1,0 +1,37 @@
+{
+  "id": "decorations/swaying-palm-header",
+  "name": "Swaying palm header",
+  "category": "decorations",
+  "pattern": "animated-header-picture",
+  "summary": "Small glossy beach scene for the top of a page: a palm tree sways, the sun glows, a cloud drifts and waves roll, all in CSS and inline SVG.",
+  "tags": ["header", "palm", "beach", "animated", "banner", "island"],
+  "aesthetics": ["y2k", "glossy", "2000s"],
+  "provenance": "observed",
+  "sources": [
+    {
+      "site": "knoxstation.neocities.org",
+      "url": "https://knoxstation.neocities.org",
+      "note": "At the very top of the home page a small animated palm-tree picture opens the page with a beachy mood; this is our own CSS and SVG take on that idea."
+    }
+  ],
+  "tokens": {
+    "--ik-font": "caption font",
+    "--ik-sky-top": "top of the sky gradient",
+    "--ik-sky-bottom": "bottom of the sky gradient",
+    "--ik-sun": "sun colour and glow",
+    "--ik-sea": "sea colour and outer ring",
+    "--ik-sea-foam": "wave crest colour",
+    "--ik-sand": "island colour",
+    "--ik-trunk": "trunk and coconut colour",
+    "--ik-frond": "leaf colour",
+    "--ik-frame": "white frame colour",
+    "--ik-caption-color": "caption text colour",
+    "--ik-size": "width of the whole picture",
+    "--ik-sway-time": "how long one sway takes"
+  },
+  "slots": ["caption text", "scene description (aria-label)"],
+  "js": false,
+  "motion": "css",
+  "a11y": "The scene is one image with a spoken description; the SVG is hidden from screen readers; with reduced motion everything stands still.",
+  "seen_on": ["knoxstation.neocities.org"]
+}

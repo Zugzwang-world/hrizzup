@@ -1,0 +1,48 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Skip link (sprout tag)</title>
+<link rel="stylesheet" href="style.css">
+</head>
+<body class="ik-demo">
+<main class="ik-demo__stage">
+<!-- ik:start -->
+<div class="ik-skip-link-sprout">
+  <a class="ik-skip-link-sprout__link" href="#ik-skip-link-sprout-main">
+    <svg class="ik-skip-link-sprout__leaf" viewBox="0 0 24 24" aria-hidden="true" focusable="false">
+      <path class="ik-skip-link-sprout__stem" d="M12 23V11"/>
+      <path d="M12 14C11 8 7 5.5 2.5 6c0 4.5 3.5 8 9.5 8z"/>
+      <path d="M12 11.5c.5-5 4-8.5 9.5-8.5 0 5-3.5 8.5-9.5 8.5z"/>
+    </svg>
+    <span class="ik-skip-link-sprout__text">Skip the menu, straight to the jars</span>
+    <kbd class="ik-skip-link-sprout__key" aria-hidden="true">Enter</kbd>
+  </a>
+  <header class="ik-skip-link-sprout__header">
+    <p class="ik-skip-link-sprout__site">bramble &amp; brine</p>
+    <nav class="ik-skip-link-sprout__nav" aria-label="Site menu">
+      <ul class="ik-skip-link-sprout__group">
+        <li><a href="#">pickles</a></li>
+        <li><a href="#">ferments</a></li>
+        <li><a href="#">jam log</a></li>
+        <li><a href="#">failures</a></li>
+      </ul>
+      <ul class="ik-skip-link-sprout__group ik-skip-link-sprout__group--me">
+        <li><a href="#">about Wren</a></li>
+        <li><a href="#">guestbook</a></li>
+        <li><a href="#">letters</a></li>
+        <li><a href="#">links out</a></li>
+      </ul>
+    </nav>
+  </header>
+  <div class="ik-skip-link-sprout__main" id="ik-skip-link-sprout-main" tabindex="-1">
+    <h1 class="ik-skip-link-sprout__title">hello, you found the jar shelf</h1>
+    <p>I'm Wren, and this is where I write down every pickle, kraut and slightly alarming fizz that comes out of my tiny kitchen. Eight menu links is a lot of tabbing, so there's a little tag hiding up top just for keyboard folks.</p>
+    <p class="ik-skip-link-sprout__tip">Psst: reload, press <kbd class="ik-skip-link-sprout__key">Tab</kbd> once and watch the sprout pop up.</p>
+  </div>
+</div>
+<!-- ik:end -->
+</main>
+</body>
+</html>

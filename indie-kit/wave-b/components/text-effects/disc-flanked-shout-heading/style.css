@@ -1,0 +1,110 @@
+/* Demo backdrop: a dark page with faint dotted rows, like a late-night fan site. */
+.ik-demo {
+  margin: 0;
+  min-height: 100vh;
+  background-color: #1a1230;
+  background-image: radial-gradient(#3b2a66 1px, transparent 1.5px);
+  background-size: 14px 14px;
+}
+
+.ik-demo__stage {
+  box-sizing: border-box;
+  max-width: 44rem;
+  margin: 0 auto;
+  padding: 3rem 1rem;
+}
+
+/* The component */
+.ik-disc-flanked-shout-heading {
+  --ik-font: Impact, "Arial Narrow Bold", sans-serif;
+  --ik-text-color: #ffe14d;
+  --ik-shadow-color: #c2185b;
+  --ik-size: clamp(1.35rem, 4vw + 0.5rem, 2.4rem);
+  --ik-gap: 0.5em;
+  --ik-disc-size: 1.4em;
+  --ik-disc-color: #111111;
+  --ik-groove-color: #3d3d3d;
+  --ik-label-color: #ff5fa2;
+  --ik-shine-color: #9fe7ff;
+  --ik-spin-time: 2.4s;
+  --ik-bounce-time: 0.9s;
+
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  gap: var(--ik-gap);
+  margin: 0;
+  font-family: var(--ik-font);
+  font-size: var(--ik-size);
+  font-weight: normal;
+  line-height: 1.1;
+  letter-spacing: 0.04em;
+  text-align: center;
+  text-transform: uppercase;
+  color: var(--ik-text-color);
+  text-shadow: 0.08em 0.08em 0 var(--ik-shadow-color);
+}
+
+.ik-disc-flanked-shout-heading__text {
+  min-width: 0;
+  overflow-wrap: anywhere;
+}
+
+.ik-disc-flanked-shout-heading__bang {
+  position: relative;
+  margin-left: 0.05em;
+  white-space: nowrap;
+  animation: ik-disc-flanked-shout-heading-bounce var(--ik-bounce-time) ease-in-out infinite alternate;
+}
+
+.ik-disc-flanked-shout-heading__disc {
+  flex: 0 0 auto;
+  width: var(--ik-disc-size);
+  height: var(--ik-disc-size);
+  animation: ik-disc-flanked-shout-heading-spin var(--ik-spin-time) linear infinite;
+}
+
+.ik-disc-flanked-shout-heading__disc--right {
+  animation-direction: reverse;
+}
+
+.ik-disc-flanked-shout-heading__vinyl {
+  fill: var(--ik-disc-color);
+}
+
+.ik-disc-flanked-shout-heading__groove {
+  fill: none;
+  stroke: var(--ik-groove-color);
+  stroke-width: 0.8;
+}
+
+.ik-disc-flanked-shout-heading__shine {
+  fill: none;
+  stroke: var(--ik-shine-color);
+  stroke-width: 1.6;
+  stroke-linecap: round;
+}
+
+.ik-disc-flanked-shout-heading__label {
+  fill: var(--ik-label-color);
+}
+
+.ik-disc-flanked-shout-heading__hole {
+  fill: var(--ik-disc-color);
+}
+
+@keyframes ik-disc-flanked-shout-heading-spin {
+  to { transform: rotate(360deg); }
+}
+
+@keyframes ik-disc-flanked-shout-heading-bounce {
+  from { top: 0; }
+  to { top: -0.12em; }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .ik-disc-flanked-shout-heading__disc,
+  .ik-disc-flanked-shout-heading__bang {
+    animation: none;
+  }
+}

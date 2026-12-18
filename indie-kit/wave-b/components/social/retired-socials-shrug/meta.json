@@ -1,0 +1,30 @@
+{
+  "id": "social/retired-socials-shrug",
+  "name": "Retired socials list (shrug)",
+  "category": "social",
+  "pattern": "abandoned-socials-list",
+  "summary": "A file-titled box listing social accounts you no longer use, each name struck out and replaced by a shrugging placeholder word.",
+  "tags": ["socials", "links", "about", "list", "humour", "archive"],
+  "aesthetics": ["kawaii", "os-retro"],
+  "provenance": "observed",
+  "sources": [{"site": "uraincandy.neocities.org", "url": "https://uraincandy.neocities.org", "note": "Below the about box, a short list of former social accounts where every entry had been swapped for a shrugging stand-in word."}],
+  "tokens": {
+    "--ik-font": "font of the whole box",
+    "--ik-bg": "box background",
+    "--ik-ink": "main text colour",
+    "--ik-border": "border and drop-shadow colour",
+    "--ik-title-bg": "title bar and icon background",
+    "--ik-title-ink": "title bar and icon text",
+    "--ik-dead-ink": "struck-out account names and footer text",
+    "--ik-leader": "dotted leaders and row dividers",
+    "--ik-pill-bg": "placeholder word pill background",
+    "--ik-pill-ink": "placeholder word colour",
+    "--ik-radius": "box corner rounding",
+    "--ik-wiggle-time": "length of one hover wiggle"
+  },
+  "slots": ["title text", "intro line", "rows: icon glyph, old account name, placeholder word", "footer line"],
+  "js": false,
+  "motion": "css",
+  "a11y": "Each struck name also says (closed) for screen readers; icons and leaders are hidden from them; the hover wiggle is off with reduced motion.",
+  "seen_on": ["uraincandy.neocities.org"]
+}

@@ -1,0 +1,216 @@
+.ik-demo {
+  margin: 0;
+}
+
+.ik-demo__stage {
+  box-sizing: border-box;
+  min-height: 100vh;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  padding: clamp(0.75rem, 3vw, 2rem);
+  background-color: #2a2340;
+  background-image:
+    repeating-linear-gradient(45deg, rgba(255, 255, 255, 0.06) 0 10px, transparent 10px 20px),
+    repeating-linear-gradient(-45deg, rgba(255, 255, 255, 0.06) 0 10px, transparent 10px 20px);
+}
+
+.ik-update-log-swatch-diary {
+  --ik-font: "Trebuchet MS", sans-serif;
+  --ik-mono: "Courier New", Courier, monospace;
+  --ik-bg: #fffaf0;
+  --ik-text: #1d1d2b;
+  --ik-border: #2b4a8b;
+  --ik-accent: #d6457f;
+  --ik-head-text: #fffaf0;
+  --ik-border-width: 6px;
+  --ik-list-height: 21rem;
+  --ik-swap-time: 400ms;
+  box-sizing: border-box;
+  width: min(100%, 46rem);
+  font-family: var(--ik-font);
+  color: var(--ik-text);
+  background-color: var(--ik-bg);
+  border: var(--ik-border-width) double var(--ik-border);
+  box-shadow: 7px 7px 0 var(--ik-accent);
+  transition: background-color var(--ik-swap-time), color var(--ik-swap-time), border-color var(--ik-swap-time), box-shadow var(--ik-swap-time);
+}
+
+.ik-update-log-swatch-diary--mint {
+  --ik-font: "Comic Sans MS", "Comic Neue", "Chalkboard SE", cursive;
+  --ik-bg: #eafff4;
+  --ik-text: #10301f;
+  --ik-border: #1f7a55;
+  --ik-accent: #f08a9b;
+  --ik-head-text: #eafff4;
+}
+
+.ik-update-log-swatch-diary--grape {
+  --ik-font: Georgia, serif;
+  --ik-bg: #f6efff;
+  --ik-text: #241034;
+  --ik-border: #5b2a86;
+  --ik-accent: #e0b84f;
+  --ik-head-text: #f6efff;
+}
+
+.ik-update-log-swatch-diary--night {
+  --ik-font: "Courier New", Courier, monospace;
+  --ik-bg: #15162a;
+  --ik-text: #f4f1e8;
+  --ik-border: #f2c14e;
+  --ik-accent: #7a3fd1;
+  --ik-head-text: #15162a;
+}
+
+.ik-update-log-swatch-diary__head {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: baseline;
+  justify-content: space-between;
+  gap: 0.25rem 1rem;
+  padding: 0.5rem 0.85rem;
+  color: var(--ik-head-text);
+  background-color: var(--ik-border);
+  transition: background-color var(--ik-swap-time), color var(--ik-swap-time);
+}
+
+.ik-update-log-swatch-diary__title {
+  margin: 0;
+  font-size: 1.3rem;
+  letter-spacing: 0.04em;
+}
+
+.ik-update-log-swatch-diary__count {
+  font-family: var(--ik-mono);
+  font-size: 0.85rem;
+}
+
+.ik-update-log-swatch-diary__bar {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: 0.5rem;
+  padding: 0.5rem 0.85rem;
+  border-bottom: 2px dashed var(--ik-border);
+  font-size: 0.9rem;
+}
+
+.ik-update-log-swatch-diary__status {
+  flex: 1 1 12rem;
+  margin: 0;
+}
+
+.ik-update-log-swatch-diary__list {
+  max-height: var(--ik-list-height);
+  margin: 0;
+  padding: 0.25rem 0.85rem 0.85rem;
+  overflow-y: auto;
+  list-style: none;
+}
+
+.ik-update-log-swatch-diary__entry {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 0.25rem 0.75rem;
+  padding: 0.6rem 0;
+  border-bottom: 1px dotted var(--ik-border);
+}
+
+.ik-update-log-swatch-diary__entry:last-child {
+  border-bottom: 0;
+}
+
+.ik-update-log-swatch-diary__date {
+  flex: 0 0 7rem;
+  padding-top: 0.1rem;
+  font-family: var(--ik-mono);
+  font-size: 0.85rem;
+  font-weight: bold;
+}
+
+.ik-update-log-swatch-diary__body {
+  flex: 1 1 14rem;
+  min-width: 0;
+}
+
+.ik-update-log-swatch-diary__stamps {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 0.35rem;
+  margin-bottom: 0.3rem;
+}
+
+.ik-update-log-swatch-diary__stamp {
+  padding: 0.05rem 0.4rem;
+  font-family: var(--ik-mono);
+  font-size: 0.72rem;
+  font-weight: bold;
+  letter-spacing: 0.08em;
+  text-transform: uppercase;
+  color: var(--ik-text);
+  border: 2px solid var(--ik-accent);
+  transform: rotate(-2deg);
+}
+
+.ik-update-log-swatch-diary__text {
+  margin: 0;
+  line-height: 1.45;
+  overflow-wrap: anywhere;
+}
+
+.ik-update-log-swatch-diary__try,
+.ik-update-log-swatch-diary__reset {
+  display: inline-flex;
+  align-items: center;
+  gap: 0.4rem;
+  margin-top: 0.4rem;
+  padding: 0.2rem 0.55rem;
+  font: inherit;
+  font-size: 0.82rem;
+  color: var(--ik-text);
+  background-color: var(--ik-bg);
+  border: 2px solid var(--ik-border);
+  box-shadow: 2px 2px 0 var(--ik-border);
+  cursor: pointer;
+}
+
+.ik-update-log-swatch-diary__reset {
+  margin-top: 0;
+}
+
+.ik-update-log-swatch-diary__reset[hidden] {
+  display: none;
+}
+
+.ik-update-log-swatch-diary__try[aria-pressed="true"] {
+  box-shadow: inset 2px 2px 0 var(--ik-border);
+  transform: translate(2px, 2px);
+}
+
+.ik-update-log-swatch-diary__try:focus-visible,
+.ik-update-log-swatch-diary__reset:focus-visible,
+.ik-update-log-swatch-diary__list:focus-visible {
+  outline: 3px dashed var(--ik-text);
+  outline-offset: 2px;
+}
+
+.ik-update-log-swatch-diary__chip {
+  display: inline-block;
+  width: 0.9em;
+  height: 0.9em;
+  background-color: var(--ik-bg);
+  border: 3px solid var(--ik-border);
+  box-shadow: 2px 2px 0 var(--ik-accent);
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .ik-update-log-swatch-diary,
+  .ik-update-log-swatch-diary__head {
+    transition: none;
+  }
+
+  .ik-update-log-swatch-diary__try[aria-pressed="true"] {
+    transform: none;
+  }
+}

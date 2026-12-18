@@ -1,0 +1,30 @@
+{
+  "id": "content/pixel-zoom-notice",
+  "name": "Pixel zoom notice",
+  "category": "content",
+  "pattern": "notice-warning-boxes",
+  "summary": "An updates notice box with a pixel warning icon that live-checks browser zoom so pixel art stays crisp, plus a phone-layout feedback poll.",
+  "tags": ["notice", "updates", "zoom", "pixel-art", "feedback", "announcement"],
+  "aesthetics": ["pixel", "handmade", "gothic"],
+  "provenance": "observed",
+  "sources": [{"site": "dollarchive.neocities.org", "url": "https://dollarchive.neocities.org", "note": "Under an Updates heading at the top of the main column, a welcome note warned that blurry pixel art means the browser zoom is off and asked for feedback on a new phone layout."}],
+  "tokens": {
+    "--ik-bg": "box background",
+    "--ik-ink": "body text colour",
+    "--ik-border": "frame, title bar and button colour",
+    "--ik-bar-ink": "title bar text colour",
+    "--ik-accent": "offset shadow, NEW badge and focus ring",
+    "--ik-warn-bg": "tip box background",
+    "--ik-warn-ink": "tip box text and dashed border",
+    "--ik-ok-bg": "zoom chip background when crisp",
+    "--ik-ok-ink": "zoom chip text when crisp",
+    "--ik-font": "body font stack",
+    "--ik-mono": "title, chip and button font stack",
+    "--ik-pixel": "pixel size for borders, icon and shadow",
+    "--ik-speed": "NEW badge blink period"
+  },
+  "slots": ["heading text", "welcome note", "pixel tip text", "feedback question", "vote button labels", "thank-you replies"],
+  "js": true,
+  "motion": "css",
+  "a11y": "Real buttons with aria-pressed and a visible focus ring, zoom and thank-you lines announced politely, and reduced motion stops the badge blink and chip bump."
+}

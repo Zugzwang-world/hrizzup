@@ -1,0 +1,90 @@
+.ik-demo { margin: 0; min-height: 100vh; display: grid; place-items: center; background: #dff4ff; }
+.ik-demo__stage { padding: 24px; }
+
+.ik-swaying-palm-header {
+  --ik-font: "Trebuchet MS", Verdana, sans-serif;
+  --ik-sky-top: #5ec8ff;
+  --ik-sky-bottom: #d8f6ff;
+  --ik-sun: #ffe36b;
+  --ik-sea: #1aa3d9;
+  --ik-sea-foam: #ffffff;
+  --ik-sand: #ffd99a;
+  --ik-trunk: #9a5b2e;
+  --ik-frond: #2fbf5a;
+  --ik-frame: #ffffff;
+  --ik-caption-color: #0b5f8a;
+  --ik-size: 300px;
+  --ik-sway-time: 3.2s;
+  margin: 0;
+  width: var(--ik-size);
+  font-family: var(--ik-font);
+  text-align: center;
+}
+.ik-swaying-palm-header__scene {
+  position: relative;
+  height: calc(var(--ik-size) * 0.62);
+  overflow: hidden;
+  border: 3px solid var(--ik-frame);
+  border-radius: 14px;
+  background: linear-gradient(var(--ik-sky-top), var(--ik-sky-bottom) 70%);
+  box-shadow: 0 0 0 2px var(--ik-sea), inset 0 10px 14px rgba(255, 255, 255, 0.55);
+}
+.ik-swaying-palm-header__scene::after {
+  content: "";
+  position: absolute; left: 6%; right: 6%; top: 4px; height: 38%;
+  border-radius: 10px 10px 40% 40%;
+  background: linear-gradient(rgba(255, 255, 255, 0.7), rgba(255, 255, 255, 0));
+  pointer-events: none;
+}
+.ik-swaying-palm-header__sun {
+  position: absolute; right: 14%; top: 14%;
+  width: 18%; aspect-ratio: 1; border-radius: 50%;
+  background: var(--ik-sun);
+  box-shadow: 0 0 0 5px rgba(255, 227, 107, 0.35), 0 0 18px var(--ik-sun);
+  animation: ik-swaying-palm-header-glow 2.4s ease-in-out infinite alternate;
+}
+.ik-swaying-palm-header__cloud {
+  position: absolute; left: 8%; top: 18%;
+  width: 22%; height: 9%; border-radius: 20px;
+  background: #fff;
+  box-shadow: 10px -6px 0 2px #fff, 22px 0 0 #fff;
+  animation: ik-swaying-palm-header-drift 9s linear infinite;
+}
+.ik-swaying-palm-header__palm {
+  position: absolute; left: 25%; bottom: 14%;
+  width: 50%; height: auto; z-index: 2;
+}
+.ik-swaying-palm-header__trunk { fill: none; stroke: var(--ik-trunk); stroke-width: 7; stroke-linecap: round; stroke-dasharray: 6 2; }
+.ik-swaying-palm-header__fronds { fill: var(--ik-frond); transform-origin: 56px 58px; animation: ik-swaying-palm-header-sway var(--ik-sway-time) ease-in-out infinite alternate; }
+.ik-swaying-palm-header__fronds circle { fill: var(--ik-trunk); }
+.ik-swaying-palm-header__island {
+  position: absolute; left: 22%; bottom: 10%; z-index: 1;
+  width: 56%; height: 16%; border-radius: 50% 50% 0 0;
+  background: var(--ik-sand);
+}
+.ik-swaying-palm-header__waves {
+  position: absolute; left: 0; right: 0; bottom: 0; height: 16%; z-index: 3;
+  background:
+    radial-gradient(circle at 10px 0, var(--ik-sea-foam) 5px, transparent 6px) 0 0 / 20px 100% repeat-x,
+    var(--ik-sea);
+  animation: ik-swaying-palm-header-roll 2s linear infinite;
+}
+.ik-swaying-palm-header__caption {
+  margin-top: 8px;
+  font-size: 13px;
+  font-weight: bold;
+  color: var(--ik-caption-color);
+  letter-spacing: 0.04em;
+}
+
+@keyframes ik-swaying-palm-header-sway { from { transform: rotate(-6deg); } to { transform: rotate(6deg); } }
+@keyframes ik-swaying-palm-header-glow { to { box-shadow: 0 0 0 8px rgba(255, 227, 107, 0.25), 0 0 26px var(--ik-sun); } }
+@keyframes ik-swaying-palm-header-drift { from { transform: translateX(-30px); } to { transform: translateX(240px); } }
+@keyframes ik-swaying-palm-header-roll { to { background-position: 20px 0, 0 0; } }
+
+@media (prefers-reduced-motion: reduce) {
+  .ik-swaying-palm-header__fronds,
+  .ik-swaying-palm-header__sun,
+  .ik-swaying-palm-header__cloud,
+  .ik-swaying-palm-header__waves { animation: none; }
+}

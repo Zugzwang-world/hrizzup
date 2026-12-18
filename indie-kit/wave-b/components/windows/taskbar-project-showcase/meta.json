@@ -1,0 +1,50 @@
+{
+  "id": "windows/taskbar-project-showcase",
+  "name": "Taskbar project showcase window",
+  "category": "windows",
+  "pattern": "project-showcase-window",
+  "summary": "Retro program window spotlighting a home-made taskbar mod, with a mini desktop demo, a working app switcher and a feature list.",
+  "tags": [
+    "window",
+    "project",
+    "showcase",
+    "taskbar",
+    "app-switcher",
+    "portfolio"
+  ],
+  "aesthetics": [
+    "os-retro",
+    "90s",
+    "y2k"
+  ],
+  "provenance": "observed",
+  "sources": [
+    {
+      "site": "crystalsweb.neocities.org",
+      "url": "https://crystalsweb.neocities.org",
+      "note": "After the bio, a window section showed off a self-made taskbar for an old operating system with an animated demo, a feature list and a pretend app switcher."
+    }
+  ],
+  "tokens": {
+    "--ik-font": "font for the whole window",
+    "--ik-face": "window and button face colour",
+    "--ik-light": "bevel highlight edge and demo window paper",
+    "--ik-dark": "bevel shadow edge",
+    "--ik-text": "body text colour",
+    "--ik-title-bg": "title bar colour",
+    "--ik-title-color": "title bar text colour",
+    "--ik-desk-bg": "mini desktop colour",
+    "--ik-accent": "selected app button colour",
+    "--ik-pop-time": "how long the demo window pop takes"
+  },
+  "slots": [
+    "window title",
+    "intro paragraph",
+    "app names and their window text (data-ik-text)",
+    "feature list"
+  ],
+  "js": true,
+  "motion": "css",
+  "a11y": "Real buttons with aria-pressed drive the switcher; the demo window announces changes politely; reduced motion removes the pop animation.",
+  "seen_on": []
+}

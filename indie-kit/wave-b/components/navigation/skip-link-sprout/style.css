@@ -1,0 +1,190 @@
+/* Demo backdrop: a seed-packet paper with a dotted grid */
+.ik-demo {
+  margin: 0;
+  min-height: 100vh;
+  background-color: #e6e0c6;
+  background-image: radial-gradient(#cfc6a2 1.2px, transparent 1.6px);
+  background-size: 16px 16px;
+}
+
+.ik-demo__stage {
+  box-sizing: border-box;
+  max-width: 760px;
+  margin: 0 auto;
+  padding: 28px 14px;
+}
+
+/* Component */
+.ik-skip-link-sprout {
+  --ik-font: Georgia, "Times New Roman", Times, serif;
+  --ik-ink: #24311d;
+  --ik-paper: #fbf7e4;
+  --ik-line: #2c5418;
+  --ik-link: #3c6e22;
+  --ik-tag-bg: #c6e29a;
+  --ik-tag-ink: #1b330e;
+  --ik-leaf: #5c9a33;
+  --ik-focus: #b8400c;
+  --ik-key-bg: #fffdf2;
+  --ik-slide-time: 260ms;
+  --ik-inset: 14px;
+
+  position: relative;
+  box-sizing: border-box;
+  overflow: hidden;
+  padding: 22px 20px 20px;
+  font-family: var(--ik-font);
+  color: var(--ik-ink);
+  background: var(--ik-paper);
+  border: 2px solid var(--ik-line);
+  box-shadow: 6px 6px 0 var(--ik-line);
+}
+
+/* The tag: parked above the top edge until it gets keyboard focus */
+.ik-skip-link-sprout__link {
+  position: absolute;
+  top: 0;
+  left: var(--ik-inset);
+  z-index: 5;
+  box-sizing: border-box;
+  display: inline-flex;
+  align-items: center;
+  gap: 8px;
+  max-width: calc(100% - 2 * var(--ik-inset));
+  padding: 8px 12px 10px;
+  font-weight: bold;
+  font-size: 15px;
+  line-height: 1.3;
+  color: var(--ik-tag-ink);
+  background: var(--ik-tag-bg);
+  border: 2px solid var(--ik-line);
+  border-top: 0;
+  border-radius: 0 0 4px 4px;
+  outline: 2px dashed var(--ik-line);
+  outline-offset: -6px;
+  text-decoration: none;
+  transform: translateY(-115%);
+  transition: transform var(--ik-slide-time) ease-out;
+}
+
+.ik-skip-link-sprout__link:focus {
+  transform: translateY(0);
+  outline-color: var(--ik-focus);
+}
+
+.ik-skip-link-sprout__leaf {
+  flex: none;
+  width: 24px;
+  height: 24px;
+  fill: var(--ik-leaf);
+  stroke: var(--ik-line);
+  stroke-width: 1.4;
+  stroke-linejoin: round;
+  transform-origin: 50% 100%;
+}
+
+.ik-skip-link-sprout__stem {
+  fill: none;
+  stroke-width: 2;
+  stroke-linecap: round;
+}
+
+.ik-skip-link-sprout__link:focus .ik-skip-link-sprout__leaf {
+  animation: ik-skip-link-sprout-grow calc(var(--ik-slide-time) * 2) ease-out both;
+}
+
+@keyframes ik-skip-link-sprout-grow {
+  0% { transform: scale(0.2) rotate(-12deg); }
+  70% { transform: scale(1.12) rotate(4deg); }
+  100% { transform: scale(1) rotate(0); }
+}
+
+.ik-skip-link-sprout__key {
+  display: inline-block;
+  padding: 1px 5px;
+  font-family: "Courier New", Courier, monospace;
+  font-size: 12px;
+  font-weight: bold;
+  color: var(--ik-ink);
+  background: var(--ik-key-bg);
+  border: 1px solid var(--ik-line);
+  border-bottom-width: 3px;
+  border-radius: 3px;
+}
+
+/* Header and menu */
+.ik-skip-link-sprout__header {
+  border-bottom: 2px dashed var(--ik-line);
+  padding-bottom: 12px;
+}
+
+.ik-skip-link-sprout__site {
+  margin: 0 0 8px;
+  font-size: 26px;
+  font-style: italic;
+  font-weight: bold;
+  color: var(--ik-line);
+}
+
+.ik-skip-link-sprout__nav {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 6px 18px;
+}
+
+.ik-skip-link-sprout__group {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 4px 12px;
+  margin: 0;
+  padding: 0;
+  list-style: none;
+}
+
+.ik-skip-link-sprout__group--me::before {
+  content: "\2766";
+  color: var(--ik-leaf);
+}
+
+.ik-skip-link-sprout__nav a {
+  color: var(--ik-link);
+  font-weight: bold;
+  text-underline-offset: 3px;
+}
+
+.ik-skip-link-sprout__nav a:hover,
+.ik-skip-link-sprout__nav a:focus {
+  color: var(--ik-focus);
+}
+
+/* The skip target */
+.ik-skip-link-sprout__main {
+  padding-top: 6px;
+  line-height: 1.55;
+}
+
+.ik-skip-link-sprout__main:focus {
+  outline: 3px dashed var(--ik-focus);
+  outline-offset: 4px;
+}
+
+.ik-skip-link-sprout__title {
+  margin: 10px 0 6px;
+  font-size: 22px;
+  color: var(--ik-line);
+}
+
+.ik-skip-link-sprout__tip {
+  font-style: italic;
+  font-size: 14px;
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .ik-skip-link-sprout__link {
+    transition: none;
+  }
+
+  .ik-skip-link-sprout__link:focus .ik-skip-link-sprout__leaf {
+    animation: none;
+  }
+}

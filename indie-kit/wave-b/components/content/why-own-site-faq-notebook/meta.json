@@ -1,0 +1,31 @@
+{
+  "id": "content/why-own-site-faq-notebook",
+  "name": "Why-a-website FAQ (notebook page)",
+  "category": "content",
+  "pattern": "faq-block",
+  "summary": "A taped-in ruled notebook page of pastel Q-and-A folds explaining why someone keeps their own website, with a tutorials link at the foot.",
+  "tags": ["faq", "questions", "accordion", "about", "manifesto", "notebook"],
+  "aesthetics": ["kawaii", "handmade", "stationery"],
+  "provenance": "observed",
+  "sources": [
+    {"site": "slushiecafe.neocities.org", "url": "https://slushiecafe.neocities.org", "note": "Mid-page, a question-headed section argued for keeping a personal site as an art hub and a backup for social media, and nudged visitors to make their own."}
+  ],
+  "tokens": {
+    "--ik-font": "body and question font",
+    "--ik-title-font": "heading, badge and sign-off font",
+    "--ik-text-size": "base text size",
+    "--ik-paper": "page and answer background",
+    "--ik-rule": "ruled line colour",
+    "--ik-margin-line": "red margin line colour",
+    "--ik-ink": "text, borders and hard shadows",
+    "--ik-accent": "kicker, Q badge, link and focus colour",
+    "--ik-q1": "first question strip",
+    "--ik-q2": "second question strip",
+    "--ik-q3": "third question strip, A badge and link hover",
+    "--ik-q4": "fourth question strip and tape"
+  },
+  "slots": ["kicker line", "title question", "question and answer pairs", "tutorials link text", "sign-off"],
+  "js": false,
+  "motion": "none",
+  "a11y": "Built on native details and summary, so each question is a keyboard toggle that screen readers announce as expanded or collapsed; decorative badges are hidden and nothing animates."
+}

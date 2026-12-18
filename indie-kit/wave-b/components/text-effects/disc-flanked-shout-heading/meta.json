@@ -1,0 +1,30 @@
+{
+  "id": "text-effects/disc-flanked-shout-heading",
+  "name": "Disc-flanked shout heading",
+  "category": "text-effects",
+  "pattern": "flanked-shout-heading",
+  "summary": "All-caps call-to-action heading with bobbing double exclamation marks, flanked by two inline SVG records spinning in opposite directions.",
+  "tags": ["heading", "shout", "call-to-action", "spinning", "records", "webring", "music"],
+  "aesthetics": ["web1", "90s", "handmade"],
+  "provenance": "observed",
+  "sources": [{"site": "cdring.neocities.org", "url": "https://cdring.neocities.org", "note": "Top of the content: an all-caps join heading with double exclamation marks and a small animated graphic on each side."}],
+  "tokens": {
+    "--ik-font": "heading font",
+    "--ik-text-color": "text colour",
+    "--ik-shadow-color": "hard drop-shadow colour",
+    "--ik-size": "heading size",
+    "--ik-gap": "space between discs and words",
+    "--ik-disc-size": "size of each disc",
+    "--ik-disc-color": "record body colour",
+    "--ik-groove-color": "groove ring colour",
+    "--ik-label-color": "centre label colour",
+    "--ik-shine-color": "moving highlight colour",
+    "--ik-spin-time": "time for one full spin",
+    "--ik-bounce-time": "exclamation-mark bob speed"
+  },
+  "slots": ["heading words", "left graphic (inline SVG)", "right graphic (inline SVG)"],
+  "js": false,
+  "motion": "css",
+  "a11y": "Real h2; discs are aria-hidden; capitals come from CSS so words are read normally; no flashing; motion stops with reduced motion.",
+  "seen_on": ["cdring.neocities.org"]
+}

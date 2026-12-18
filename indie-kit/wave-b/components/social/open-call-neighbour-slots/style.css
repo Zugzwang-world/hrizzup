@@ -1,0 +1,171 @@
+.ik-demo {
+  margin: 0;
+  min-height: 100vh;
+  background-color: #9fd3cf;
+  background-image:
+    repeating-linear-gradient(135deg, rgba(255, 255, 255, 0.18) 0 6px, transparent 6px 18px),
+    repeating-linear-gradient(45deg, rgba(23, 63, 69, 0.08) 0 2px, transparent 2px 14px);
+}
+
+.ik-demo__stage {
+  box-sizing: border-box;
+  min-height: 100vh;
+  display: grid;
+  place-items: center;
+  padding: 24px 12px;
+}
+
+.ik-open-call-neighbour-slots {
+  --ik-font: "Trebuchet MS", Verdana, sans-serif;
+  --ik-box-bg: #fdf6e3;
+  --ik-box-edge: #1d5c63;
+  --ik-ink: #173f45;
+  --ik-accent: #b8432c;
+  --ik-slot-edge: #5f8f93;
+  --ik-slot-ink: #2f5f63;
+  --ik-btn-a: #2f6b3a;
+  --ik-btn-b: #e8d49a;
+  --ik-btn-c: #22507d;
+  --ik-btn-new: #f2a08f;
+  --ik-btn-size: 132px;
+  --ik-speed: 160ms;
+  box-sizing: border-box;
+  width: min(640px, 100%);
+  padding: 18px 22px 16px;
+  font-family: var(--ik-font);
+  color: var(--ik-ink);
+  background: var(--ik-box-bg);
+  border: 3px solid var(--ik-box-edge);
+  box-shadow: 6px 6px 0 var(--ik-box-edge);
+}
+
+.ik-open-call-neighbour-slots__title {
+  margin: 0 0 8px;
+  font-size: 1.4rem;
+  text-align: center;
+  color: var(--ik-accent);
+  letter-spacing: 0.05em;
+}
+
+.ik-open-call-neighbour-slots__note {
+  margin: 0 0 14px;
+  font-size: 0.95rem;
+  line-height: 1.45;
+}
+
+.ik-open-call-neighbour-slots__grid {
+  list-style: none;
+  margin: 0;
+  padding: 0;
+  display: grid;
+  grid-template-columns: repeat(auto-fill, minmax(var(--ik-btn-size), 1fr));
+  gap: 10px;
+}
+
+.ik-open-call-neighbour-slots__lot {
+  display: flex;
+  justify-content: center;
+}
+
+.ik-open-call-neighbour-slots__button,
+.ik-open-call-neighbour-slots__slot {
+  box-sizing: border-box;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  width: var(--ik-btn-size);
+  aspect-ratio: 88 / 31;
+  font-family: var(--ik-font);
+  font-size: 0.9rem;
+  font-weight: bold;
+  text-decoration: none;
+  transition: transform var(--ik-speed) steps(2);
+}
+
+.ik-open-call-neighbour-slots__button {
+  border: 2px solid;
+  border-color: rgba(255, 255, 255, 0.7) rgba(0, 0, 0, 0.55) rgba(0, 0, 0, 0.55) rgba(255, 255, 255, 0.7);
+  box-shadow: inset 0 0 0 2px rgba(0, 0, 0, 0.18);
+}
+
+.ik-open-call-neighbour-slots__button--a { background: var(--ik-btn-a); color: var(--ik-box-bg); }
+.ik-open-call-neighbour-slots__button--b { background: var(--ik-btn-b); color: var(--ik-ink); }
+.ik-open-call-neighbour-slots__button--c { background: var(--ik-btn-c); color: var(--ik-box-bg); }
+.ik-open-call-neighbour-slots__button--new { background: var(--ik-btn-new); color: var(--ik-ink); }
+
+.ik-open-call-neighbour-slots__slot {
+  cursor: pointer;
+  color: var(--ik-slot-ink);
+  background: transparent;
+  border: 2px dashed var(--ik-slot-edge);
+}
+
+.ik-open-call-neighbour-slots__button:hover,
+.ik-open-call-neighbour-slots__button:focus-visible,
+.ik-open-call-neighbour-slots__slot:hover,
+.ik-open-call-neighbour-slots__slot:focus-visible {
+  transform: translate(-2px, -2px);
+  outline: 2px solid var(--ik-accent);
+  outline-offset: 2px;
+}
+
+.ik-open-call-neighbour-slots__form {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: 8px;
+  margin-top: 14px;
+  padding: 10px;
+  border: 2px dotted var(--ik-box-edge);
+}
+
+.ik-open-call-neighbour-slots__form[hidden] {
+  display: none;
+}
+
+.ik-open-call-neighbour-slots__label {
+  flex-basis: 100%;
+  font-size: 0.9rem;
+}
+
+.ik-open-call-neighbour-slots__input {
+  flex: 1 1 10em;
+  min-width: 0;
+  padding: 4px 6px;
+  font-family: var(--ik-font);
+  font-size: 1rem;
+  color: var(--ik-ink);
+  background: var(--ik-box-bg);
+  border: 2px inset var(--ik-slot-edge);
+}
+
+.ik-open-call-neighbour-slots__actions {
+  display: flex;
+  gap: 6px;
+}
+
+.ik-open-call-neighbour-slots__send,
+.ik-open-call-neighbour-slots__cancel {
+  padding: 4px 10px;
+  font-family: var(--ik-font);
+  font-size: 0.9rem;
+  cursor: pointer;
+  border: 2px outset var(--ik-slot-edge);
+}
+
+.ik-open-call-neighbour-slots__send { background: var(--ik-btn-new); color: var(--ik-ink); }
+.ik-open-call-neighbour-slots__cancel { background: var(--ik-box-bg); color: var(--ik-ink); }
+
+.ik-open-call-neighbour-slots__count {
+  margin: 12px 0 0;
+  font-size: 0.85rem;
+  text-align: right;
+  font-style: italic;
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .ik-open-call-neighbour-slots__button,
+  .ik-open-call-neighbour-slots__slot {
+    transition: none;
+  }
+}

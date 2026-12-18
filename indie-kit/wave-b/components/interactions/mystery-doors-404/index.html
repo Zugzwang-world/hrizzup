@@ -1,0 +1,32 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Mystery doors to a 404 - indie-kit</title>
+<link rel="stylesheet" href="style.css">
+</head>
+<body class="ik-demo">
+<main class="ik-demo__stage">
+<!-- ik:start -->
+<nav class="ik-mystery-doors-404" aria-label="Site menu">
+  <p class="ik-mystery-doors-404__sign">the lantern shop &middot; menu</p>
+  <ul class="ik-mystery-doors-404__list">
+    <li><a class="ik-mystery-doors-404__link" href="#">sketchbook gallery</a></li>
+    <li><a class="ik-mystery-doors-404__link" href="#">about the keeper</a></li>
+    <li><a class="ik-mystery-doors-404__link ik-mystery-doors-404__link--mystery" href="#" data-ik-door="1">???</a></li>
+    <li><a class="ik-mystery-doors-404__link ik-mystery-doors-404__link--mystery" href="#" data-ik-door="2">???</a></li>
+    <li><a class="ik-mystery-doors-404__link ik-mystery-doors-404__link--mystery" href="#" data-ik-door="3">???</a></li>
+  </ul>
+  <section class="ik-mystery-doors-404__lost" hidden tabindex="-1" aria-live="polite">
+    <p class="ik-mystery-doors-404__code" aria-hidden="true">404</p>
+    <p class="ik-mystery-doors-404__msg">Nothing behind this door.</p>
+    <p class="ik-mystery-doors-404__tally"></p>
+    <button type="button" class="ik-mystery-doors-404__back">&larr; back to the menu</button>
+  </section>
+</nav>
+<!-- ik:end -->
+</main>
+<script src="script.js"></script>
+</body>
+</html>
