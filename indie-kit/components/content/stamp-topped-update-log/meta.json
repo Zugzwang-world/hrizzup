@@ -1,0 +1,35 @@
+{
+  "id": "content/stamp-topped-update-log",
+  "name": "Stamp-topped update log",
+  "category": "content",
+  "pattern": "changelog-update-log",
+  "summary": "A site update log on cream paper, headed by a row of ten perforated postage stamps, with postmark-style dates.",
+  "tags": ["updates", "changelog", "stamps", "news", "postmark", "log"],
+  "aesthetics": ["web1", "stationery", "handmade"],
+  "provenance": "observed",
+  "sources": [
+    {
+      "site": "scenemime.neocities.org",
+      "url": "https://scenemime.neocities.org/",
+      "note": "The updates section lists dated entries under a row of ten small stamp images."
+    }
+  ],
+  "tokens": {
+    "--ik-font": "body font",
+    "--ik-title-font": "heading font",
+    "--ik-paper": "paper colour, also the stamp perforations",
+    "--ik-ink": "text and outline colour",
+    "--ik-rule": "line between entries",
+    "--ik-postmark": "postmark red for dates, the new tag, the link and the inner frame",
+    "--ik-stamp-a": "first stamp colour",
+    "--ik-stamp-b": "second stamp colour",
+    "--ik-stamp-c": "third stamp colour",
+    "--ik-stamp-d": "fourth stamp colour",
+    "--ik-stamp-size": "stamp width",
+    "--ik-lift-time": "speed of the stamp hover lift"
+  },
+  "slots": ["heading", "subtitle", "stamp pictures and values", "dated entries", "new tag", "older-news link"],
+  "js": false,
+  "motion": "css",
+  "a11y": "A labelled section with an ordered list of entries and real time elements; the stamp row is decorative and hidden from screen readers; the hover lift is instant under reduced motion."
+}

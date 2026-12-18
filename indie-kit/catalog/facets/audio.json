@@ -1,0 +1,1046 @@
+{
+  "category": "audio",
+  "subcategories": {
+    "device-players": "Players drawn as a physical music machine: boombox, tape deck, disc player, pocket player, turntable, radio, jukebox.",
+    "desktop-skin-players": "Players that look like old desktop media software: small windows, LCD read-outs, equalisers, swappable skins.",
+    "mini-and-inline-players": "Slim bars and pill players that fit in a header, above an essay or under a single entry.",
+    "playlists-and-tracklists": "Lists of songs to click through: notebook playlists, mixtape inserts, plain text track lists.",
+    "now-playing-and-listening-logs": "What the site owner is listening to: now-playing cards, recent tracks, listening diaries, a song of the week.",
+    "releases-and-downloads": "Showing music you made or recorded: album shelves, release archives, release teasers, plain file links.",
+    "background-music-controls": "Site-wide background sound done politely: corner toggles, music gates, blocked-sound notices, ambient links.",
+    "instruments-and-sound-toys": "Things visitors play themselves: keys, a music box, a sequencer, a soundboard, a knob to turn.",
+    "visualizers-and-lyrics": "Sound made visible: spectrum bars, an oscilloscope trace, lyrics that follow the tune."
+  },
+  "items": {
+    "audio/album-shelf-flip": {
+      "subcategory": "releases-and-downloads",
+      "role": "section",
+      "era": "modern-indie",
+      "mood": [
+        "cozy",
+        "nostalgic"
+      ],
+      "palette": "dark",
+      "size": "medium",
+      "interactivity": "click",
+      "motion": "subtle",
+      "sound": true,
+      "use_when": "Pick it when a musician or collector has a handful of albums to show as sleeves that visitors turn over and sample.",
+      "pairs_with": [
+        "content/cd-jewel-case",
+        "widgets/shelf-of-spines",
+        "content/now-playing-two-shelves"
+      ]
+    },
+    "audio/bgm-toggle-corner": {
+      "subcategory": "background-music-controls",
+      "role": "overlay",
+      "era": "modern-indie",
+      "mood": [
+        "cozy",
+        "calm"
+      ],
+      "palette": "pastel",
+      "size": "tiny",
+      "interactivity": "click",
+      "motion": "none",
+      "sound": true,
+      "use_when": "Pick it when a quiet personal page wants optional background music that stays off until the visitor taps a corner button.",
+      "pairs_with": [
+        "themes/theme-cottagecore",
+        "backgrounds/fireflies",
+        "decorations/window-sill-plants"
+      ]
+    },
+    "audio/bold-label-music-block": {
+      "subcategory": "playlists-and-tracklists",
+      "role": "section",
+      "era": "web-90s",
+      "mood": [
+        "nostalgic",
+        "calm"
+      ],
+      "palette": "muted",
+      "size": "medium",
+      "interactivity": "click",
+      "motion": "none",
+      "sound": true,
+      "use_when": "Pick it for an old-style home page where a hobby musician lists a few albums as plain links and no player shows until a track is clicked.",
+      "pairs_with": [
+        "layouts/table-era-grid",
+        "themes/theme-web1-academic",
+        "navigation/pipe-separated-footer"
+      ]
+    },
+    "audio/bottom-bar-mute-nowplaying": {
+      "subcategory": "background-music-controls",
+      "role": "footer",
+      "era": "modern-indie",
+      "mood": [
+        "playful",
+        "nerdy"
+      ],
+      "palette": "muted",
+      "size": "small",
+      "interactivity": "click",
+      "motion": "none",
+      "sound": true,
+      "use_when": "Pick it for a small game or pixel-art site that wants a mute switch and the current tune's name fixed along the bottom edge.",
+      "pairs_with": [
+        "navigation/footer-taskbar-start",
+        "themes/theme-lcd-handheld",
+        "layouts/game-menu-home"
+      ]
+    },
+    "audio/cd-corner-bgm-link": {
+      "subcategory": "background-music-controls",
+      "role": "overlay",
+      "era": "y2k",
+      "mood": [
+        "dreamy",
+        "cute"
+      ],
+      "palette": "muted",
+      "size": "tiny",
+      "interactivity": "click",
+      "motion": "subtle",
+      "sound": true,
+      "use_when": "Pick it for a dreamy page whose background music should hide behind one small corner ornament and say honestly that it starts silent.",
+      "pairs_with": [
+        "content/cd-jewel-case",
+        "themes/theme-dreamcore",
+        "backgrounds/starfield-twinkle-css"
+      ]
+    },
+    "audio/cooking-playlist-trio": {
+      "subcategory": "playlists-and-tracklists",
+      "role": "section",
+      "era": "modern-indie",
+      "mood": [
+        "cozy",
+        "playful",
+        "whimsical"
+      ],
+      "palette": "brights",
+      "size": "large",
+      "interactivity": "click",
+      "motion": "subtle",
+      "sound": true,
+      "use_when": "Pick it for a food or recipe site that wants its music dressed as kitchen things instead of a standard player.",
+      "pairs_with": [
+        "themes/theme-diner-retro",
+        "widgets/sticky-notepad",
+        "themes/theme-cottagecore"
+      ]
+    },
+    "audio/inline-release-players": {
+      "subcategory": "mini-and-inline-players",
+      "role": "section",
+      "era": "modern-indie",
+      "mood": [
+        "calm",
+        "nerdy"
+      ],
+      "palette": "dark",
+      "size": "medium",
+      "interactivity": "click",
+      "motion": "none",
+      "sound": true,
+      "use_when": "Pick it for a field-recording or sound-diary page where every entry needs its own small player under its text and no site-wide one.",
+      "pairs_with": [
+        "content/terminal-output-block",
+        "themes/theme-terminal-green",
+        "content/weekday-dated-diary-feed"
+      ]
+    },
+    "audio/jukebox-selector": {
+      "subcategory": "device-players",
+      "role": "section",
+      "era": "pre-web",
+      "mood": [
+        "loud",
+        "playful",
+        "nostalgic"
+      ],
+      "palette": "neon",
+      "size": "large",
+      "interactivity": "click",
+      "motion": "subtle",
+      "sound": true,
+      "use_when": "Pick it when music is the main attraction of a page and choosing a song should feel like a game, by code and coin, not a list.",
+      "pairs_with": [
+        "themes/theme-diner-retro",
+        "motion/flicker-neon",
+        "widgets/gacha-capsule-machine"
+      ]
+    },
+    "audio/latest-release-teaser": {
+      "subcategory": "releases-and-downloads",
+      "role": "section",
+      "era": "modern-indie",
+      "mood": [
+        "cozy",
+        "calm"
+      ],
+      "palette": "earthy",
+      "size": "medium",
+      "interactivity": "click",
+      "motion": "subtle",
+      "sound": true,
+      "use_when": "Pick it for a musician's home page that needs one announcement box for the newest release, with a short taste and a link to hear it elsewhere.",
+      "pairs_with": [
+        "decorations/washi-tape-strips",
+        "decorations/torn-paper-edge",
+        "themes/theme-stationery"
+      ]
+    },
+    "audio/listening-diary-log": {
+      "subcategory": "now-playing-and-listening-logs",
+      "role": "section",
+      "era": "web-90s",
+      "mood": [
+        "calm",
+        "nerdy"
+      ],
+      "palette": "themeable",
+      "size": "large",
+      "interactivity": "input",
+      "motion": "none",
+      "sound": false,
+      "use_when": "Pick it to keep a long, searchable day-by-day record of what you listened to, in plain text with no players or cover art.",
+      "pairs_with": [
+        "widgets/media-log-table",
+        "widgets/search-filter-list",
+        "themes/theme-web1-academic"
+      ]
+    },
+    "audio/listening-now-sleeve": {
+      "subcategory": "now-playing-and-listening-logs",
+      "role": "section",
+      "era": "modern-indie",
+      "mood": [
+        "cozy",
+        "nostalgic"
+      ],
+      "palette": "earthy",
+      "size": "small",
+      "interactivity": "click",
+      "motion": "subtle",
+      "sound": false,
+      "use_when": "Pick it to show the one album you are into right now as an object, with a link to its label, on a page that should stay silent.",
+      "pairs_with": [
+        "content/cd-jewel-case",
+        "content/now-playing-two-shelves",
+        "media/polaroid-stack"
+      ]
+    },
+    "audio/live-radio-header-bar": {
+      "subcategory": "mini-and-inline-players",
+      "role": "header",
+      "era": "modern-indie",
+      "mood": [
+        "cozy",
+        "nostalgic"
+      ],
+      "palette": "earthy",
+      "size": "medium",
+      "interactivity": "click",
+      "motion": "subtle",
+      "sound": true,
+      "use_when": "Pick it for a hobby radio or stream site that needs an on-air lamp and a choice of stations across the top of every page.",
+      "pairs_with": [
+        "social/chatbox-outbound-radio-link",
+        "templates/game-diary-radio-tables",
+        "widgets/masthead-date-clock"
+      ]
+    },
+    "audio/loading-clock-text-playlist": {
+      "subcategory": "playlists-and-tracklists",
+      "role": "section",
+      "era": "web-90s",
+      "mood": [
+        "nerdy",
+        "calm"
+      ],
+      "palette": "muted",
+      "size": "medium",
+      "interactivity": "click",
+      "motion": "none",
+      "sound": true,
+      "use_when": "Pick it when a plain, text-first site needs a working player that looks deliberately bare and takes almost no styling.",
+      "pairs_with": [
+        "content/terminal-output-block",
+        "themes/theme-brutalist-plain",
+        "windows/boot-code-loading-text"
+      ]
+    },
+    "audio/lyrics-karaoke-scroller": {
+      "subcategory": "visualizers-and-lyrics",
+      "role": "section",
+      "era": "pre-web",
+      "mood": [
+        "playful",
+        "loud"
+      ],
+      "palette": "dark",
+      "size": "medium",
+      "interactivity": "click",
+      "motion": "lively",
+      "sound": true,
+      "use_when": "Pick it when a song's words matter as much as its tune: a band page, a fan page for one song, or a sing-along night.",
+      "pairs_with": [
+        "media/tv-crt-video-frame",
+        "motion/flicker-neon",
+        "themes/theme-scene-emo"
+      ]
+    },
+    "audio/midi-box-controls": {
+      "subcategory": "desktop-skin-players",
+      "role": "section",
+      "era": "web-90s",
+      "mood": [
+        "nostalgic",
+        "nerdy"
+      ],
+      "palette": "dark",
+      "size": "medium",
+      "interactivity": "click",
+      "motion": "none",
+      "sound": true,
+      "use_when": "Pick it for a 90s-style page that offers several short tunes side by side, each with its own controls and a download link.",
+      "pairs_with": [
+        "backgrounds/starfield-twinkle-css",
+        "themes/theme-geocities-chaos",
+        "text-effects/marquee-horizontal"
+      ]
+    },
+    "audio/midi-control-strip": {
+      "subcategory": "desktop-skin-players",
+      "role": "section",
+      "era": "os-nostalgia",
+      "mood": [
+        "nostalgic",
+        "nerdy"
+      ],
+      "palette": "muted",
+      "size": "small",
+      "interactivity": "click",
+      "motion": "subtle",
+      "sound": true,
+      "use_when": "Pick it for a desktop-themed site whose music should sit in a small system-style window among the other windows.",
+      "pairs_with": [
+        "windows/window-win9x",
+        "navigation/taskbar-start-nav",
+        "windows/desktop-icons-grid",
+        "themes/theme-win9x"
+      ]
+    },
+    "audio/mixtape-tracklist": {
+      "subcategory": "playlists-and-tracklists",
+      "role": "section",
+      "era": "pre-web",
+      "mood": [
+        "nostalgic",
+        "cozy"
+      ],
+      "palette": "earthy",
+      "size": "medium",
+      "interactivity": "click",
+      "motion": "subtle",
+      "sound": true,
+      "use_when": "Pick it for a mixtape made for someone: a personal two-sided list where clicking a title plays it and the tape visibly runs.",
+      "pairs_with": [
+        "content/cassette-j-card",
+        "decorations/washi-tape-strips",
+        "themes/theme-stationery"
+      ]
+    },
+    "audio/mixtape-zine-card": {
+      "subcategory": "playlists-and-tracklists",
+      "role": "section",
+      "era": "pre-web",
+      "mood": [
+        "nostalgic",
+        "playful"
+      ],
+      "palette": "earthy",
+      "size": "medium",
+      "interactivity": "click",
+      "motion": "subtle",
+      "sound": true,
+      "use_when": "Pick it when a mixtape ships together with a printable zine and one card must hold the track list, the listen link and the download.",
+      "pairs_with": [
+        "content/zine-cutout-page",
+        "layouts/zine-magazine-spread",
+        "themes/theme-punk-zine"
+      ]
+    },
+    "audio/music-box-crank": {
+      "subcategory": "instruments-and-sound-toys",
+      "role": "section",
+      "era": "pre-web",
+      "mood": [
+        "whimsical",
+        "cozy",
+        "dreamy"
+      ],
+      "palette": "earthy",
+      "size": "medium",
+      "interactivity": "drag",
+      "motion": "lively",
+      "sound": true,
+      "use_when": "Pick it as a quiet toy for a cosy or storybook page, where visitors make the tune themselves, slowly, by hand.",
+      "pairs_with": [
+        "toys/snow-globe",
+        "backgrounds/fireflies",
+        "themes/theme-cottagecore"
+      ]
+    },
+    "audio/music-gate-enter-splash": {
+      "subcategory": "background-music-controls",
+      "role": "overlay",
+      "era": "web-90s",
+      "mood": [
+        "spooky",
+        "elegant"
+      ],
+      "palette": "dark",
+      "size": "full-page",
+      "interactivity": "click",
+      "motion": "none",
+      "sound": true,
+      "use_when": "Pick it when background music is part of a site's mood and visitors should choose, before they enter, whether to hear it.",
+      "pairs_with": [
+        "layouts/splash-enter-page",
+        "themes/theme-gothic-vampire",
+        "decorations/divider-gothic-set"
+      ]
+    },
+    "audio/now-playing-card": {
+      "subcategory": "now-playing-and-listening-logs",
+      "role": "sidebar",
+      "era": "microblog-2010s",
+      "mood": [
+        "dreamy",
+        "nostalgic"
+      ],
+      "palette": "neon",
+      "size": "small",
+      "interactivity": "click",
+      "motion": "subtle",
+      "sound": true,
+      "use_when": "Pick it for a sidebar note about the one song stuck in your head, playable, on a vaporwave or dreamy page.",
+      "pairs_with": [
+        "themes/theme-vaporwave",
+        "backgrounds/retro-grid-floor",
+        "social/status-mood-widget"
+      ]
+    },
+    "audio/pause-icon-now-playing": {
+      "subcategory": "now-playing-and-listening-logs",
+      "role": "sidebar",
+      "era": "blog-2000s",
+      "mood": [
+        "cute",
+        "cozy"
+      ],
+      "palette": "pastel",
+      "size": "small",
+      "interactivity": "click",
+      "motion": "none",
+      "sound": true,
+      "use_when": "Pick it for a diary sidebar that needs a tiny current-song card with one button, plus a way to save the page's background tune.",
+      "pairs_with": [
+        "content/diary-entry",
+        "social/status-mood-widget",
+        "themes/theme-kawaii-pastel"
+      ]
+    },
+    "audio/piano-keys-playable": {
+      "subcategory": "instruments-and-sound-toys",
+      "role": "section",
+      "era": "timeless",
+      "mood": [
+        "playful",
+        "cozy"
+      ],
+      "palette": "earthy",
+      "size": "large",
+      "interactivity": "click",
+      "motion": "subtle",
+      "sound": true,
+      "use_when": "Pick it when visitors should be able to play real notes themselves: a music teacher's page, a band page or a toy corner.",
+      "pairs_with": [
+        "audio/music-box-crank",
+        "toys/simon-says",
+        "themes/theme-cottagecore"
+      ]
+    },
+    "audio/plain-link-theme-cover": {
+      "subcategory": "releases-and-downloads",
+      "role": "inline",
+      "era": "web-90s",
+      "mood": [
+        "nostalgic",
+        "calm"
+      ],
+      "palette": "themeable",
+      "size": "tiny",
+      "interactivity": "click",
+      "motion": "none",
+      "sound": true,
+      "use_when": "Pick it for a plain fan page that shares one recording as an honest text link with its size and credit, and wants no visible player at all.",
+      "pairs_with": [
+        "themes/theme-web1-academic",
+        "content/footer-credits-disclaimer",
+        "templates/plain-text-theme-ring-home"
+      ]
+    },
+    "audio/player-boombox": {
+      "subcategory": "device-players",
+      "role": "section",
+      "era": "pre-web",
+      "mood": [
+        "loud",
+        "playful",
+        "nostalgic"
+      ],
+      "palette": "dark",
+      "size": "medium",
+      "interactivity": "click",
+      "motion": "lively",
+      "sound": true,
+      "use_when": "Pick it when the player should be a loud centrepiece that visibly thumps with the bass, on a street-style or party page.",
+      "pairs_with": [
+        "audio/visualizer-bars-canvas",
+        "decorations/sticker-pack",
+        "themes/theme-punk-zine"
+      ]
+    },
+    "audio/player-cassette": {
+      "subcategory": "device-players",
+      "role": "section",
+      "era": "pre-web",
+      "mood": [
+        "nostalgic",
+        "playful"
+      ],
+      "palette": "brights",
+      "size": "medium",
+      "interactivity": "click",
+      "motion": "subtle",
+      "sound": true,
+      "use_when": "Pick it for a single looping tune on a 90s-nostalgia page, where turning reels and a counter suit the mood better than a track list.",
+      "pairs_with": [
+        "content/cassette-j-card",
+        "audio/mixtape-tracklist",
+        "themes/theme-cassette-futurism"
+      ]
+    },
+    "audio/player-cd-discman": {
+      "subcategory": "device-players",
+      "role": "section",
+      "era": "y2k",
+      "mood": [
+        "nostalgic",
+        "playful"
+      ],
+      "palette": "pastel",
+      "size": "medium",
+      "interactivity": "click",
+      "motion": "subtle",
+      "sound": true,
+      "use_when": "Pick it when a Y2K page needs one self-contained player with track skipping and volume, shown as a silver gadget rather than a window.",
+      "pairs_with": [
+        "content/cd-jewel-case",
+        "themes/theme-y2k-cyber",
+        "windows/flip-phone-frame"
+      ]
+    },
+    "audio/player-clickwheel": {
+      "subcategory": "device-players",
+      "role": "section",
+      "era": "y2k",
+      "mood": [
+        "playful",
+        "nostalgic"
+      ],
+      "palette": "brights",
+      "size": "medium",
+      "interactivity": "drag",
+      "motion": "subtle",
+      "sound": true,
+      "use_when": "Pick it when browsing the songs should itself be the fun: a menu-driven pocket gadget for a glossy 2000s page.",
+      "pairs_with": [
+        "windows/flip-phone-frame",
+        "windows/window-aqua-glossy",
+        "themes/theme-glossy-aero"
+      ]
+    },
+    "audio/player-mini-bar": {
+      "subcategory": "mini-and-inline-players",
+      "role": "inline",
+      "era": "modern-indie",
+      "mood": [
+        "playful",
+        "calm"
+      ],
+      "palette": "muted",
+      "size": "small",
+      "interactivity": "click",
+      "motion": "subtle",
+      "sound": true,
+      "use_when": "Pick it when a page needs one song with seek and skip in a single row that tucks into a post, a card or a sidebar.",
+      "pairs_with": [
+        "content/zine-cutout-page",
+        "themes/theme-punk-zine",
+        "decorations/label-maker-tape"
+      ]
+    },
+    "audio/player-playlist": {
+      "subcategory": "playlists-and-tracklists",
+      "role": "section",
+      "era": "modern-indie",
+      "mood": [
+        "cozy",
+        "cute"
+      ],
+      "palette": "pastel",
+      "size": "medium",
+      "interactivity": "click",
+      "motion": "none",
+      "sound": true,
+      "use_when": "Pick it as the everyday list player for a soft, handwritten-looking page: several songs, the usual buttons and volume.",
+      "pairs_with": [
+        "layouts/notebook-paper-page",
+        "forms/textarea-lined-paper",
+        "decorations/washi-tape-strips"
+      ]
+    },
+    "audio/player-radio-tuner": {
+      "subcategory": "device-players",
+      "role": "section",
+      "era": "pre-web",
+      "mood": [
+        "cozy",
+        "nostalgic",
+        "whimsical"
+      ],
+      "palette": "earthy",
+      "size": "medium",
+      "interactivity": "drag",
+      "motion": "subtle",
+      "sound": true,
+      "use_when": "Pick it when visitors should hunt for stations through static, on a cosy vintage page where tuning in is half the fun.",
+      "pairs_with": [
+        "decorations/window-sill-plants",
+        "audio/volume-knob-rotary",
+        "themes/theme-cottagecore"
+      ]
+    },
+    "audio/player-skinned-compact": {
+      "subcategory": "desktop-skin-players",
+      "role": "section",
+      "era": "os-nostalgia",
+      "mood": [
+        "nerdy",
+        "nostalgic"
+      ],
+      "palette": "dark",
+      "size": "small",
+      "interactivity": "click",
+      "motion": "subtle",
+      "sound": true,
+      "use_when": "Pick it as the standard retro desktop player for a dark, techy page: one compact window that can shuffle and roll up out of the way.",
+      "pairs_with": [
+        "windows/window-draggable",
+        "themes/theme-y2k-cyber",
+        "backgrounds/scanlines-crt-overlay"
+      ]
+    },
+    "audio/player-vinyl-turntable": {
+      "subcategory": "device-players",
+      "role": "section",
+      "era": "pre-web",
+      "mood": [
+        "cozy",
+        "nostalgic",
+        "elegant"
+      ],
+      "palette": "earthy",
+      "size": "medium",
+      "interactivity": "click",
+      "motion": "subtle",
+      "sound": true,
+      "use_when": "Pick it for a warm record-collector page where one tune plays slowly and the turning disc is the decoration.",
+      "pairs_with": [
+        "audio/listening-now-sleeve",
+        "audio/album-shelf-flip",
+        "backgrounds/damask-floral-wallpaper"
+      ]
+    },
+    "audio/pod-playlist-thumbs": {
+      "subcategory": "device-players",
+      "role": "section",
+      "era": "profile-2000s",
+      "mood": [
+        "nostalgic",
+        "playful"
+      ],
+      "palette": "muted",
+      "size": "large",
+      "interactivity": "click",
+      "motion": "none",
+      "sound": true,
+      "use_when": "Pick it for a long favourites list, twenty songs or so, where each row needs its own listen button and an outside link.",
+      "pairs_with": [
+        "social/top-friends-grid",
+        "windows/window-aqua-glossy",
+        "themes/theme-glossy-aero"
+      ]
+    },
+    "audio/pulled-now-playing-widget": {
+      "subcategory": "now-playing-and-listening-logs",
+      "role": "sidebar",
+      "era": "modern-indie",
+      "mood": [
+        "nerdy",
+        "calm"
+      ],
+      "palette": "dark",
+      "size": "small",
+      "interactivity": "click",
+      "motion": "subtle",
+      "sound": true,
+      "use_when": "Pick it when the now-playing box should look fetched from a listening service, with a refresh control and today's earlier tracks.",
+      "pairs_with": [
+        "widgets/live-data-dashboard",
+        "social/status-systems-ok-table",
+        "themes/theme-terminal-green"
+      ]
+    },
+    "audio/pullquote-audio-bar": {
+      "subcategory": "mini-and-inline-players",
+      "role": "section",
+      "era": "modern-indie",
+      "mood": [
+        "elegant",
+        "calm"
+      ],
+      "palette": "earthy",
+      "size": "small",
+      "interactivity": "click",
+      "motion": "none",
+      "sound": true,
+      "use_when": "Pick it for a long essay or newsletter issue that comes with one recording to play before reading, kept as quiet as the type.",
+      "pairs_with": [
+        "layouts/zine-magazine-spread",
+        "layouts/newspaper-front-page",
+        "themes/theme-library-archive"
+      ]
+    },
+    "audio/rack-deck-player": {
+      "subcategory": "desktop-skin-players",
+      "role": "page",
+      "era": "os-nostalgia",
+      "mood": [
+        "nerdy",
+        "nostalgic"
+      ],
+      "palette": "dark",
+      "size": "large",
+      "interactivity": "click",
+      "motion": "subtle",
+      "sound": true,
+      "use_when": "Pick it when the music deserves its own pop-out window that keeps playing while visitors browse, with tone controls and a playlist.",
+      "pairs_with": [
+        "windows/popup-cascade",
+        "windows/window-win9x",
+        "themes/theme-win9x"
+      ]
+    },
+    "audio/recent-tracks-list": {
+      "subcategory": "now-playing-and-listening-logs",
+      "role": "sidebar",
+      "era": "profile-2000s",
+      "mood": [
+        "edgy",
+        "loud"
+      ],
+      "palette": "neon",
+      "size": "small",
+      "interactivity": "click",
+      "motion": "none",
+      "sound": true,
+      "use_when": "Pick it for a scene-style profile that wants a running list of the last few songs played, each with how long ago.",
+      "pairs_with": [
+        "themes/theme-scene-emo",
+        "social/top-friends-grid",
+        "decorations/blinkie-rows-150x20"
+      ]
+    },
+    "audio/silent-ogg-link": {
+      "subcategory": "background-music-controls",
+      "role": "footer",
+      "era": "modern-indie",
+      "mood": [
+        "calm",
+        "melancholy",
+        "dreamy"
+      ],
+      "palette": "dark",
+      "size": "tiny",
+      "interactivity": "click",
+      "motion": "none",
+      "sound": true,
+      "use_when": "Pick it when a quiet text site wants optional ambience with nothing on screen for it but one link at the bottom.",
+      "pairs_with": [
+        "navigation/plain-footer-link-row",
+        "themes/theme-terminal-green",
+        "backgrounds/scanlines-crt-overlay"
+      ]
+    },
+    "audio/skin-chip-mini-player": {
+      "subcategory": "desktop-skin-players",
+      "role": "section",
+      "era": "os-nostalgia",
+      "mood": [
+        "nerdy",
+        "playful"
+      ],
+      "palette": "dark",
+      "size": "medium",
+      "interactivity": "click",
+      "motion": "subtle",
+      "sound": true,
+      "use_when": "Pick it when visitors should recolour the player themselves from a few ready skins, on a desk-style page.",
+      "pairs_with": [
+        "widgets/theme-switcher",
+        "widgets/seven-skin-icon-switcher",
+        "windows/window-draggable"
+      ]
+    },
+    "audio/skin-swap-deck": {
+      "subcategory": "desktop-skin-players",
+      "role": "section",
+      "era": "os-nostalgia",
+      "mood": [
+        "nerdy",
+        "nostalgic"
+      ],
+      "palette": "muted",
+      "size": "medium",
+      "interactivity": "click",
+      "motion": "subtle",
+      "sound": true,
+      "use_when": "Pick it for a chiptune maker's diary that needs a full deck with a long playlist under the writing and whole looks to switch between.",
+      "pairs_with": [
+        "content/html-tag-study-diary",
+        "themes/theme-lcd-handheld",
+        "widgets/theme-switcher"
+      ]
+    },
+    "audio/song-of-the-week-update": {
+      "subcategory": "now-playing-and-listening-logs",
+      "role": "section",
+      "era": "modern-indie",
+      "mood": [
+        "cute",
+        "cozy"
+      ],
+      "palette": "pastel",
+      "size": "medium",
+      "interactivity": "click",
+      "motion": "subtle",
+      "sound": true,
+      "use_when": "Pick it when a weekly song pick should live inside the site's updates list instead of in a separate music section.",
+      "pairs_with": [
+        "content/updates-scroll-box",
+        "content/changelog-update-log",
+        "themes/theme-kawaii-pastel"
+      ]
+    },
+    "audio/sound-blocked-fireside-bgm": {
+      "subcategory": "background-music-controls",
+      "role": "section",
+      "era": "modern-indie",
+      "mood": [
+        "cozy",
+        "calm"
+      ],
+      "palette": "earthy",
+      "size": "large",
+      "interactivity": "click",
+      "motion": "subtle",
+      "sound": true,
+      "use_when": "Pick it when a page is built around ambience and must tell visitors plainly that the browser holds sound back until they allow it.",
+      "pairs_with": [
+        "backgrounds/fireflies",
+        "widgets/animation-warning-gate",
+        "themes/theme-cottagecore"
+      ]
+    },
+    "audio/soundboard-buttons": {
+      "subcategory": "instruments-and-sound-toys",
+      "role": "section",
+      "era": "modern-indie",
+      "mood": [
+        "playful",
+        "loud",
+        "chaotic"
+      ],
+      "palette": "brights",
+      "size": "medium",
+      "interactivity": "click",
+      "motion": "subtle",
+      "sound": true,
+      "use_when": "Pick it when visitors should get instant silly noises from a grid of pads: a toy corner, a stream page or a game site.",
+      "pairs_with": [
+        "forms/buttons-pixel-set",
+        "themes/theme-arcade-neon",
+        "text-effects/arcade-shadow-text"
+      ]
+    },
+    "audio/step-sequencer-toy": {
+      "subcategory": "instruments-and-sound-toys",
+      "role": "section",
+      "era": "modern-indie",
+      "mood": [
+        "playful",
+        "nerdy"
+      ],
+      "palette": "brights",
+      "size": "medium",
+      "interactivity": "click",
+      "motion": "subtle",
+      "sound": true,
+      "use_when": "Pick it when visitors should build their own drum loop and leave it running, on a music-maker's page or a toy shelf.",
+      "pairs_with": [
+        "audio/soundboard-buttons",
+        "toys/simon-says",
+        "widgets/pixel-art-editor"
+      ]
+    },
+    "audio/themed-section-tracklist": {
+      "subcategory": "playlists-and-tracklists",
+      "role": "section",
+      "era": "modern-indie",
+      "mood": [
+        "cozy",
+        "nostalgic"
+      ],
+      "palette": "earthy",
+      "size": "medium",
+      "interactivity": "click",
+      "motion": "none",
+      "sound": true,
+      "use_when": "Pick it for recommendations sorted by mood, where songs link out to their artists and visitors tick off the ones they have heard.",
+      "pairs_with": [
+        "widgets/todo-list",
+        "layouts/notebook-paper-page",
+        "decorations/washi-tape-strips"
+      ]
+    },
+    "audio/tiny-transport-strip": {
+      "subcategory": "mini-and-inline-players",
+      "role": "header",
+      "era": "modern-indie",
+      "mood": [
+        "whimsical",
+        "cozy"
+      ],
+      "palette": "muted",
+      "size": "small",
+      "interactivity": "click",
+      "motion": "none",
+      "sound": true,
+      "use_when": "Pick it when a personal home page wants its music controls in one thin strip above the content, out of the way of everything else.",
+      "pairs_with": [
+        "widgets/masthead-date-clock",
+        "text-effects/marquee-horizontal",
+        "widgets/clock-digital-lcd"
+      ]
+    },
+    "audio/visualizer-bars-canvas": {
+      "subcategory": "visualizers-and-lyrics",
+      "role": "section",
+      "era": "pre-web",
+      "mood": [
+        "loud",
+        "nerdy",
+        "playful"
+      ],
+      "palette": "neon",
+      "size": "medium",
+      "interactivity": "click",
+      "motion": "lively",
+      "sound": true,
+      "use_when": "Pick it when the page should show the music moving, as the showpiece of an arcade or cyber-styled music page.",
+      "pairs_with": [
+        "themes/theme-arcade-neon",
+        "text-effects/arcade-shadow-text",
+        "audio/player-boombox"
+      ]
+    },
+    "audio/visualizer-oscilloscope": {
+      "subcategory": "visualizers-and-lyrics",
+      "role": "section",
+      "era": "pre-web",
+      "mood": [
+        "nerdy",
+        "calm"
+      ],
+      "palette": "muted",
+      "size": "medium",
+      "interactivity": "click",
+      "motion": "lively",
+      "sound": true,
+      "use_when": "Pick it for an electronics, synth or workbench page where seeing the shape of a sound matters more than choosing songs.",
+      "pairs_with": [
+        "windows/crt-monitor-frame",
+        "themes/theme-blueprint",
+        "audio/volume-knob-rotary"
+      ]
+    },
+    "audio/volume-knob-rotary": {
+      "subcategory": "instruments-and-sound-toys",
+      "role": "section",
+      "era": "pre-web",
+      "mood": [
+        "elegant",
+        "nostalgic"
+      ],
+      "palette": "dark",
+      "size": "medium",
+      "interactivity": "drag",
+      "motion": "subtle",
+      "sound": true,
+      "use_when": "Pick it when a page needs a satisfying dial to turn: a hi-fi fan page, or volume and tone controls beside other sound parts.",
+      "pairs_with": [
+        "audio/player-vinyl-turntable",
+        "audio/player-radio-tuner",
+        "toys/fidget-switches"
+      ]
+    },
+    "audio/year-archive-release-list": {
+      "subcategory": "releases-and-downloads",
+      "role": "section",
+      "era": "modern-indie",
+      "mood": [
+        "calm",
+        "nerdy"
+      ],
+      "palette": "monochrome",
+      "size": "large",
+      "interactivity": "click",
+      "motion": "subtle",
+      "sound": true,
+      "use_when": "Pick it for a label or musician with years of releases to list in order, each with a short player and its listen and download links.",
+      "pairs_with": [
+        "content/changelog-year-scroll-ledger",
+        "widgets/review-log-year-pager",
+        "themes/theme-brutalist-plain"
+      ]
+    }
+  }
+}

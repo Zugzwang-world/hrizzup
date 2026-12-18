@@ -13,7 +13,7 @@ const rel = (f) => path.relative(root, f);
 
 export const VOCAB = {
   role: ['page', 'section', 'header', 'sidebar', 'footer', 'inline', 'overlay', 'backdrop', 'utility'],
-  era: ['web-90s', 'y2k', 'blog-2000s', 'profile-2000s', 'microblog-2010s', 'os-nostalgia', 'modern-indie', 'timeless'],
+  era: ['pre-web', 'web-90s', 'y2k', 'blog-2000s', 'profile-2000s', 'microblog-2010s', 'os-nostalgia', 'modern-indie', 'timeless'],
   mood: ['cozy', 'cute', 'spooky', 'dreamy', 'nerdy', 'chaotic', 'elegant', 'nostalgic', 'playful', 'edgy', 'calm', 'loud', 'whimsical', 'melancholy'],
   palette: ['pastel', 'neon', 'dark', 'earthy', 'monochrome', 'rainbow', 'brights', 'muted', 'themeable'],
   size: ['tiny', 'small', 'medium', 'large', 'full-page'],
@@ -146,6 +146,14 @@ export function checkFacets(argFiles = []) {
 }
 
 if (process.argv[1] && path.resolve(process.argv[1]) === fileURLToPath(import.meta.url)) {
+  // --missing <category|all>: print the ids that have no record yet, one per line.
+  const mi = process.argv.indexOf('--missing');
+  if (mi > -1) {
+    const cat = process.argv[mi + 1];
+    const all = checkFacets([]);
+    for (const i of all.missing) if (!cat || cat === 'all' || i.startsWith(`${cat}/`)) console.log(i);
+    process.exit(0);
+  }
   const args = process.argv.slice(2).filter((a) => !a.startsWith('--'));
   const r = checkFacets(args);
   for (const e of r.errors.slice(0, 80)) console.log(`ERROR ${e}`);

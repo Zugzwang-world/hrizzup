@@ -3,6 +3,10 @@
 // Usage (from /home/user/indie-kit, after node tools/build-index.mjs):
 //   node tools/build-artifact.mjs            builds everything, sprite sheets included
 //   node tools/build-artifact.mjs --no-thumbs   keeps the existing sheets (quick rebuild of page and data)
+//   --index <path>   reads that index file instead of index.json
+//   --out <dir>      writes to that folder instead of dist/artifact/ (it is deleted and rebuilt, like dist/artifact/)
+// When index.json has facets (FACETS.md), each record also carries `f`, the facets under short keys, and
+// data/index.json becomes { "taxonomy": {...}, "components": [...] }; without them it is the plain array below.
 //
 // Writes dist/artifact/ (deleted and rebuilt each run; nothing else is touched):
 //   index.html, app.css, app.js   the page; its CSS and script come from tools/artifact-src/
@@ -22,13 +26,26 @@ import os from 'node:os';
 import { spawnSync } from 'node:child_process';
 import { ROOT, COMPONENTS, readText, readJSON } from './lib.mjs';
 
-const OUT = path.join(ROOT, 'dist', 'artifact');
+// --index <path> reads another index file, --out <dir> writes to another folder (defaults: index.json, dist/artifact).
+const argPath = (name) => {
+  const i = process.argv.indexOf(name);
+  const v = i > 1 ? process.argv[i + 1] : null;
+  return v && !v.startsWith('--') ? path.resolve(v) : null;
+};
+const OUT = argPath('--out') || path.join(ROOT, 'dist', 'artifact');
+const INDEX = argPath('--index') || path.join(ROOT, 'index.json');
 const SRC = path.join(ROOT, 'tools', 'artifact-src');
 const PER_SHEET = 48;
 const CHUNK_BYTES = 3.5 * 1024 * 1024;
 const noThumbs = process.argv.includes('--no-thumbs');
+// The output folder is deleted first, so it may never be the project folder or a folder that holds it.
+if (!path.relative(OUT, ROOT).startsWith('..')) {
+  console.error(`--out ${OUT} holds the project itself; choose another folder.`);
+  process.exit(1);
+}
+const OUT_LABEL = OUT.startsWith(ROOT + path.sep) ? path.relative(ROOT, OUT) : OUT;
 
-const idx = readJSON(path.join(ROOT, 'index.json'));
+const idx = readJSON(INDEX);
 if (!idx.ok) {
   console.error(`index.json: ${idx.error}. Run "node tools/build-index.mjs" first.`);
   process.exit(1);
@@ -47,6 +64,39 @@ fs.mkdirSync(path.join(OUT, 'thumbs'), { recursive: true });
 
 const str = (v) => (typeof v === 'string' ? v : '');
 const strList = (v) => (Array.isArray(v) ? v.filter((x) => typeof x === 'string') : []);
+
+// Facets (FACETS.md) travel as `f`, under short keys and only the fields that are set: s sub-category, r role,
+// e era, m moods, p palette, z size, i interactivity, o motion, a sound (1 when true), u "use when", w pairs with.
+// A component without a `facets` object gets no `f` at all.
+const facetRecord = (f) => {
+  if (!f || typeof f !== 'object' || Array.isArray(f)) return null;
+  const o = {};
+  const put = (k, v) => { if (v.length) o[k] = v; };
+  put('s', str(f.subcategory));
+  put('r', str(f.role));
+  put('e', str(f.era));
+  put('m', strList(f.mood));
+  put('p', str(f.palette));
+  put('z', str(f.size));
+  put('i', str(f.interactivity));
+  put('o', str(f.motion));
+  if (f.sound === true) o.a = 1;
+  put('u', str(f.use_when));
+  put('w', strList(f.pairs_with));
+  return Object.keys(o).length ? o : null;
+};
+// The taxonomy ({ category: { slug: description } }) is passed through as it is, strings only.
+const cleanTaxonomy = (t) => {
+  if (!t || typeof t !== 'object' || Array.isArray(t)) return null;
+  const out = {};
+  for (const [cat, subs] of Object.entries(t)) {
+    if (!subs || typeof subs !== 'object' || Array.isArray(subs)) continue;
+    const kept = {};
+    for (const [slug, desc] of Object.entries(subs)) kept[slug] = str(desc);
+    if (Object.keys(kept).length) out[cat] = kept;
+  }
+  return Object.keys(out).length ? out : null;
+};
 
 // ---------- records and code chunks ----------
 const records = [];
@@ -76,7 +126,7 @@ components.forEach((c, i) => {
   const sources = (Array.isArray(c.sources) ? c.sources : [])
     .filter((s) => s && typeof s.url === 'string' && /^https:\/\//.test(s.url))
     .map((s) => ({ site: str(s.site) || new URL(s.url).hostname, url: s.url }));
-  records.push({
+  const rec = {
     id: c.id,
     name: str(c.name) || c.id.split('/')[1],
     category: str(c.category) || c.id.split('/')[0],
@@ -92,11 +142,19 @@ components.forEach((c, i) => {
     pos,
     thumb: fs.existsSync(preview),
     code: chunks.length - 1,
-  });
+  };
+  const f = facetRecord(c.facets);
+  if (f) rec.f = f;
+  records.push(rec);
 });
 
 const arrayPerLine = (lines) => `[\n${lines.join(',\n')}\n]\n`;
-fs.writeFileSync(path.join(OUT, 'data', 'index.json'), arrayPerLine(records.map((r) => JSON.stringify(r))));
+// Without a taxonomy the file is the plain array it always was; with one it is { taxonomy, components }.
+const taxonomy = cleanTaxonomy(idx.value.taxonomy);
+const recordLines = arrayPerLine(records.map((r) => JSON.stringify(r)));
+fs.writeFileSync(path.join(OUT, 'data', 'index.json'), taxonomy
+  ? `{"taxonomy":${JSON.stringify(taxonomy)},\n"components":${recordLines.trimEnd()}}\n`
+  : recordLines);
 chunks.forEach((lines, n) => fs.writeFileSync(path.join(OUT, 'data', `code-${n}.json`), arrayPerLine(lines)));
 
 // ---------- sprite sheets ----------
@@ -132,8 +190,8 @@ const files = [];
 const mb = (n) => `${(n / 1024 / 1024).toFixed(2)} MB`;
 const total = files.reduce((a, f) => a + f.size, 0);
 for (const f of files) console.log(`  ${f.rel.padEnd(24)} ${mb(f.size).padStart(10)}`);
-console.log(`dist/artifact/: ${records.length} components, ${chunks.length} code files, ${sheetJobs.length} sheets`);
-console.log(`dist/artifact/: ${files.length} files, ${mb(total)} in total, largest ${mb(Math.max(...files.map((f) => f.size)))}`);
+console.log(`${OUT_LABEL}/: ${records.length} components (${records.filter((r) => r.f).length} with facets), ${chunks.length} code files, ${sheetJobs.length} sheets`);
+console.log(`${OUT_LABEL}/: ${files.length} files, ${mb(total)} in total, largest ${mb(Math.max(...files.map((f) => f.size)))}`);
 const problems = [];
 if (files.length > 250) problems.push(`too many files (${files.length} > 250)`);
 for (const f of files) if (f.size >= 30 * 1024 * 1024) problems.push(`${f.rel} is ${mb(f.size)} (limit 30 MB)`);

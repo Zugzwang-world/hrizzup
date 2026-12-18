@@ -1,0 +1,308 @@
+/* Demo backdrop: the dark outside the room. */
+.ik-demo { margin: 0; }
+.ik-demo__stage { min-height: 100vh; background: #050507; }
+
+/* The whole page shell */
+.ik-minimal-void-draggable-shapes {
+  --ik-bg: #0c0c11;
+  --ik-surface: #15151d;
+  --ik-ink: #ece8dc;
+  --ik-dim: #a9a597;
+  --ik-accent: #9be7ff;
+  --ik-border: #3b3b4a;
+  --ik-shape-a: #ff6b5e;
+  --ik-shape-b: #ffd166;
+  --ik-shape-c: #5fd3bc;
+  --ik-shape-d: #b79cff;
+  --ik-heading-font: Georgia, "Times New Roman", Times, serif;
+  --ik-font: "Courier New", Courier, monospace;
+  --ik-shape-size: clamp(60px, 12vw, 104px);
+  --ik-drift: 6s;
+  box-sizing: border-box;
+  min-height: 100vh;
+  max-width: 1040px;
+  margin: 0 auto;
+  padding: clamp(16px, 3vw, 28px) clamp(14px, 4vw, 44px) 24px;
+  color: var(--ik-ink);
+  font-family: var(--ik-font);
+  font-size: 15px;
+  line-height: 1.5;
+  background-color: var(--ik-bg);
+  background-image: radial-gradient(var(--ik-border) 1px, transparent 1.4px);
+  background-size: 26px 26px;
+}
+.ik-minimal-void-draggable-shapes a { color: var(--ik-accent); }
+.ik-minimal-void-draggable-shapes a:focus-visible,
+.ik-minimal-void-draggable-shapes button:focus-visible,
+.ik-minimal-void-draggable-shapes textarea:focus-visible {
+  outline: 2px dashed var(--ik-accent);
+  outline-offset: 3px;
+}
+
+/* Title */
+.ik-minimal-void-draggable-shapes__title { margin: 0; }
+.ik-minimal-void-draggable-shapes__name {
+  margin: 0;
+  font-family: var(--ik-heading-font);
+  font-weight: normal;
+  font-style: italic;
+  font-size: clamp(30px, 6.4vw, 54px);
+  line-height: 1.1;
+  letter-spacing: 0.04em;
+}
+.ik-minimal-void-draggable-shapes__name::after {
+  content: "";
+  display: inline-block;
+  width: 0.36em;
+  height: 0.36em;
+  margin-left: 0.3em;
+  border-radius: 50%;
+  background: var(--ik-shape-a);
+}
+.ik-minimal-void-draggable-shapes__sub {
+  margin: 4px 0 0;
+  color: var(--ik-dim);
+  font-size: 13px;
+  letter-spacing: 0.06em;
+}
+
+/* Instruction line */
+.ik-minimal-void-draggable-shapes__hint {
+  margin: 12px 0 10px;
+  padding-left: 12px;
+  border-left: 3px solid var(--ik-shape-b);
+}
+.ik-minimal-void-draggable-shapes__aside { color: var(--ik-dim); }
+
+/* The field of shapes: a plain wrapping row until the script wakes it up */
+.ik-minimal-void-draggable-shapes__shapes {
+  position: relative;
+  display: flex;
+  flex-wrap: wrap;
+  gap: 18px 26px;
+  justify-content: center;
+  align-items: center;
+  box-sizing: border-box;
+  padding: 18px;
+  border: 1px dashed var(--ik-border);
+  background:
+    linear-gradient(var(--ik-border), var(--ik-border)) left 5px top 5px / 12px 1px no-repeat,
+    linear-gradient(var(--ik-border), var(--ik-border)) left 5px top 5px / 1px 12px no-repeat,
+    linear-gradient(var(--ik-border), var(--ik-border)) right 5px bottom 5px / 12px 1px no-repeat,
+    linear-gradient(var(--ik-border), var(--ik-border)) right 5px bottom 5px / 1px 12px no-repeat,
+    var(--ik-surface);
+}
+.ik-minimal-void-draggable-shapes--live .ik-minimal-void-draggable-shapes__shapes {
+  display: block;
+  padding: 0;
+  height: clamp(290px, 38vw, 320px);
+  overflow: hidden;
+}
+.ik-minimal-void-draggable-shapes__shape {
+  display: inline-flex;
+  flex-direction: column;
+  align-items: center;
+  gap: 4px;
+  width: var(--ik-shape-size);
+  color: var(--ik-ink);
+  text-decoration: none;
+  cursor: grab;
+  user-select: none;
+  -webkit-user-select: none;
+  touch-action: none;
+}
+.ik-minimal-void-draggable-shapes .ik-minimal-void-draggable-shapes__shape { color: var(--ik-ink); }
+.ik-minimal-void-draggable-shapes--live .ik-minimal-void-draggable-shapes__shape {
+  position: absolute;
+  left: calc((100% - var(--ik-shape-size)) * var(--ik-x, 0) / 100);
+  top: calc((100% - var(--ik-shape-size) - 22px) * var(--ik-y, 0) / 100);
+}
+.ik-minimal-void-draggable-shapes__glyph {
+  display: block;
+  box-sizing: border-box;
+  width: var(--ik-shape-size);
+  height: var(--ik-shape-size);
+  transition: transform 0.15s ease-out;
+  animation: ik-minimal-void-draggable-shapes-bob var(--ik-drift) ease-in-out infinite;
+}
+.ik-minimal-void-draggable-shapes__shape:nth-child(2) .ik-minimal-void-draggable-shapes__glyph { animation-delay: -1s; }
+.ik-minimal-void-draggable-shapes__shape:nth-child(3) .ik-minimal-void-draggable-shapes__glyph { animation-delay: -2.2s; }
+.ik-minimal-void-draggable-shapes__shape:nth-child(4) .ik-minimal-void-draggable-shapes__glyph { animation-delay: -3.1s; }
+.ik-minimal-void-draggable-shapes__shape:nth-child(5) .ik-minimal-void-draggable-shapes__glyph { animation-delay: -4s; }
+.ik-minimal-void-draggable-shapes__shape:nth-child(6) .ik-minimal-void-draggable-shapes__glyph { animation-delay: -5.3s; }
+.ik-minimal-void-draggable-shapes__shape--circle .ik-minimal-void-draggable-shapes__glyph { border-radius: 50%; background: var(--ik-shape-a); }
+.ik-minimal-void-draggable-shapes__shape--triangle .ik-minimal-void-draggable-shapes__glyph { clip-path: polygon(50% 5%, 100% 95%, 0 95%); background: var(--ik-shape-b); }
+.ik-minimal-void-draggable-shapes__shape--square .ik-minimal-void-draggable-shapes__glyph { border: clamp(8px, 1.6vw, 13px) solid var(--ik-shape-c); }
+.ik-minimal-void-draggable-shapes__shape--diamond .ik-minimal-void-draggable-shapes__glyph { clip-path: polygon(50% 0, 100% 50%, 50% 100%, 0 50%); background: var(--ik-shape-d); }
+.ik-minimal-void-draggable-shapes__shape--half .ik-minimal-void-draggable-shapes__glyph { border-radius: 50%; clip-path: inset(22% 0 28% 0 round 0); background: linear-gradient(var(--ik-ink) 50%, var(--ik-shape-a) 50%); }
+.ik-minimal-void-draggable-shapes__shape--plus .ik-minimal-void-draggable-shapes__glyph { clip-path: polygon(35% 0, 65% 0, 65% 35%, 100% 35%, 100% 65%, 65% 65%, 65% 100%, 35% 100%, 35% 65%, 0 65%, 0 35%, 35% 35%); background: var(--ik-accent); }
+.ik-minimal-void-draggable-shapes__label {
+  font-size: 12px;
+  line-height: 18px;
+  letter-spacing: 0.08em;
+  white-space: nowrap;
+}
+.ik-minimal-void-draggable-shapes__shape:hover .ik-minimal-void-draggable-shapes__label { text-decoration: underline; }
+.ik-minimal-void-draggable-shapes__shape[aria-current="page"] .ik-minimal-void-draggable-shapes__label { color: var(--ik-shape-b); }
+.ik-minimal-void-draggable-shapes__shape[aria-current="page"] .ik-minimal-void-draggable-shapes__label::before { content: "> "; }
+.ik-minimal-void-draggable-shapes__shape--held { cursor: grabbing; z-index: 2; }
+.ik-minimal-void-draggable-shapes__shape--held .ik-minimal-void-draggable-shapes__glyph {
+  transform: scale(1.08) rotate(-4deg);
+  animation-play-state: paused;
+}
+@keyframes ik-minimal-void-draggable-shapes-bob {
+  0%, 100% { translate: 0 0; }
+  50% { translate: 0 -5px; }
+}
+
+/* Status strip */
+.ik-minimal-void-draggable-shapes__status {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 2px 18px;
+  margin: 8px 0 0;
+  padding: 0;
+  list-style: none;
+  color: var(--ik-ink);
+  font-size: 12px;
+}
+.ik-minimal-void-draggable-shapes__status strong { color: var(--ik-dim); font-weight: normal; }
+.ik-minimal-void-draggable-shapes__status li::before { content: "+ "; color: var(--ik-shape-c); }
+
+/* Lower sections */
+.ik-minimal-void-draggable-shapes__lower {
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(min(100%, 172px), 1fr));
+  gap: 14px 20px;
+  margin-top: 14px;
+}
+.ik-minimal-void-draggable-shapes__arrival,
+.ik-minimal-void-draggable-shapes__log,
+.ik-minimal-void-draggable-shapes__profile,
+.ik-minimal-void-draggable-shapes__button {
+  min-width: 0;
+  padding-top: 8px;
+  border-top: 1px solid var(--ik-border);
+}
+.ik-minimal-void-draggable-shapes__h {
+  margin: 0 0 6px;
+  color: var(--ik-dim);
+  font-family: var(--ik-font);
+  font-size: 12px;
+  font-weight: normal;
+  letter-spacing: 0.18em;
+  text-transform: uppercase;
+}
+.ik-minimal-void-draggable-shapes__h::before {
+  content: "";
+  display: inline-block;
+  width: 8px;
+  height: 8px;
+  margin-right: 8px;
+  background: var(--ik-shape-c);
+}
+.ik-minimal-void-draggable-shapes__log .ik-minimal-void-draggable-shapes__h::before { background: var(--ik-shape-b); clip-path: polygon(50% 0, 100% 100%, 0 100%); }
+.ik-minimal-void-draggable-shapes__profile .ik-minimal-void-draggable-shapes__h::before { background: var(--ik-shape-d); clip-path: polygon(50% 0, 100% 50%, 50% 100%, 0 50%); }
+.ik-minimal-void-draggable-shapes__arrival .ik-minimal-void-draggable-shapes__h::before { background: var(--ik-shape-a); border-radius: 50%; }
+.ik-minimal-void-draggable-shapes__where {
+  margin: 0 0 10px;
+  min-height: 3em;
+  font-family: var(--ik-heading-font);
+  font-style: italic;
+  font-size: 16px;
+}
+.ik-minimal-void-draggable-shapes__tidy,
+.ik-minimal-void-draggable-shapes__copy {
+  padding: 3px 10px;
+  border: 1px solid var(--ik-ink);
+  background: transparent;
+  color: var(--ik-ink);
+  font: inherit;
+  font-size: 13px;
+  cursor: pointer;
+}
+.ik-minimal-void-draggable-shapes__tidy:hover,
+.ik-minimal-void-draggable-shapes__copy:hover { background: var(--ik-ink); color: var(--ik-bg); }
+.ik-minimal-void-draggable-shapes__entries,
+.ik-minimal-void-draggable-shapes__doors {
+  margin: 0;
+  padding: 0;
+  list-style: none;
+  font-size: 13px;
+}
+.ik-minimal-void-draggable-shapes__entries li { margin-bottom: 6px; }
+.ik-minimal-void-draggable-shapes__entries time { color: var(--ik-shape-b); margin-right: 6px; }
+.ik-minimal-void-draggable-shapes__doors li { margin-bottom: 4px; }
+.ik-minimal-void-draggable-shapes__badge {
+  position: relative;
+  display: block;
+  box-sizing: border-box;
+  width: 88px;
+  height: 31px;
+  overflow: hidden;
+  border: 1px solid var(--ik-ink);
+  background: var(--ik-bg);
+  text-decoration: none;
+}
+.ik-minimal-void-draggable-shapes__orb {
+  position: absolute;
+  left: 4px;
+  bottom: 3px;
+  width: 7px;
+  height: 7px;
+  border-radius: 50%;
+  background: var(--ik-shape-a);
+  animation: ik-minimal-void-draggable-shapes-roll calc(var(--ik-drift) / 2) ease-in-out infinite alternate;
+}
+.ik-minimal-void-draggable-shapes__badge-text {
+  position: absolute;
+  inset: 2px 0 auto 0;
+  color: var(--ik-ink);
+  font-size: 11px;
+  line-height: 16px;
+  letter-spacing: 0.1em;
+  text-align: center;
+}
+@keyframes ik-minimal-void-draggable-shapes-roll {
+  from { translate: 0 0; }
+  to { translate: 71px 0; }
+}
+.ik-minimal-void-draggable-shapes__code {
+  display: block;
+  box-sizing: border-box;
+  width: 100%;
+  margin: 8px 0;
+  padding: 6px;
+  border: 1px solid var(--ik-border);
+  background: var(--ik-surface);
+  color: var(--ik-ink);
+  font-family: var(--ik-font);
+  font-size: 11px;
+  line-height: 1.4;
+  /* Fixed height that fits the snippet in every engine; scrolls if a narrow column needs more. */
+  height: calc(7 * 1.4em + 14px);
+  overflow-y: auto;
+  overflow-wrap: anywhere;
+  resize: none;
+}
+
+/* Tiny note and footer */
+.ik-minimal-void-draggable-shapes__notice {
+  margin: 18px 0 0;
+  padding: 6px 10px;
+  border: 1px dotted var(--ik-shape-b);
+  color: var(--ik-ink);
+  font-size: 12px;
+}
+.ik-minimal-void-draggable-shapes__notice strong { color: var(--ik-shape-b); font-weight: normal; }
+.ik-minimal-void-draggable-shapes__footer {
+  margin-top: 14px;
+  color: var(--ik-dim);
+  font-size: 12px;
+  text-align: center;
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .ik-minimal-void-draggable-shapes__glyph,
+  .ik-minimal-void-draggable-shapes__orb { animation: none; transition: none; }
+}

@@ -1,0 +1,26 @@
+{
+  "id": "templates/witchy-herald-greeting-affiliates",
+  "name": "Witchy herald greeting home",
+  "category": "templates",
+  "pattern": "home-page-template",
+  "summary": "Parchment personal home with an old-fashioned greeting, topics list with a drawn herb sprig, a weekly almanac, guestbook call, affiliates and a link-back button code.",
+  "tags": ["homepage", "witchy", "guestbook", "affiliates", "linkback", "template"],
+  "aesthetics": ["cottagecore", "handmade", "spooky"],
+  "provenance": "observed",
+  "sources": [{"site": "prophetesque.gay", "url": "https://prophetesque.gay", "note": "Borrows the text-led personal page with an archaic greeting, a topics intro, a guestbook invitation, affiliates and a link-back item."}],
+  "tokens": {
+    "--ik-bg": "parchment background",
+    "--ik-surface": "lighter card background",
+    "--ik-text": "body text",
+    "--ik-accent": "headings and links",
+    "--ik-accent-2": "flourishes and notes",
+    "--ik-border": "rules and borders",
+    "--ik-banner": "banner and footer",
+    "--ik-heading-font": "heading font",
+    "--ik-body-font": "body font"
+  },
+  "slots": ["banner and nav", "greeting", "topics", "almanac", "guestbook call", "affiliates", "link back", "footer"],
+  "js": false,
+  "motion": "none",
+  "a11y": "Plain links and a labelled read-only code box; decorative glyphs are hidden from screen readers; nothing moves."
+}

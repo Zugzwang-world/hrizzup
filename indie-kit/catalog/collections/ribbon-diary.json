@@ -1,0 +1,12 @@
+{ "slug": "ribbon-diary", "name": "Ribbon Diary", "pitch": "A frilly pastel diary with dated entries, mood notes and a year of days in coloured squares.", "for": "Daily journal keepers", "era": "blog-2000s", "mood": ["cozy", "cute", "nostalgic"], "palette": "pastel", "template": "templates/cosy-graphics-diary-button-home", "theme": "themes/theme-stationery", "background": "backgrounds/paper-patterns-set", "parts": [
+ { "id": "decorations/bows-and-lace-header", "slot": "header", "why": "Bows-and-lace masthead for the diary's name." },
+ { "id": "content/diary-entry", "slot": "main", "why": "The dated entry itself." },
+ { "id": "social/microblog-mood-log", "slot": "main", "why": "Short mood notes between long entries." },
+ { "id": "widgets/year-in-pixels", "slot": "main", "why": "The year's moods, one square a day." },
+ { "id": "decorations/divider-lace-ribbon", "slot": "main", "why": "Ribbon rule between entries." },
+ { "id": "forms/textarea-lined-paper", "slot": "main", "why": "Lined-paper box for a reader's note." },
+ { "id": "social/kudos-heart-button", "slot": "main", "why": "A heart to tap under each entry." },
+ { "id": "navigation/sidebar-link-boxes", "slot": "sidebar", "why": "Boxed links to the archive and about pages." },
+ { "id": "social/currently-mood-lines-panel", "slot": "sidebar", "why": "What the writer is reading and feeling now." },
+ { "id": "audio/pause-icon-now-playing", "slot": "sidebar", "why": "The song playing while writing." },
+ { "id": "navigation/bracketed-page-numbers", "slot": "footer", "why": "Page numbers to older entries." } ] }

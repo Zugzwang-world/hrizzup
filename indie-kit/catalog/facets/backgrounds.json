@@ -1,0 +1,605 @@
+{
+  "category": "backgrounds",
+  "subcategories": {
+    "night-sky-and-space": "Stars, auroras and nebulae: dark skies for stargazing, sci-fi and bedtime pages.",
+    "weather-and-seasons": "Outdoor scenes set by the weather or the time of year: clouds, rain, autumn leaves, summer fireflies.",
+    "water-and-underwater": "Aquarium and pool scenes for pages that want to feel wet, sunny or seaside.",
+    "places-and-horizons": "Drawn scenes with a horizon for behind a hero: a city at night, a sea film loop, a neon grid road.",
+    "tiles-and-paper": "Repeating patterns for the page body: wallpaper tiles, paper rulings and print dots.",
+    "abstract-colour-fields": "Moving colour with no scene in it: gradients, blobs, plasma and dithered glows.",
+    "terminal-and-tech": "Backdrops that say computer: falling glyphs and circuit traces for hacker and maker pages.",
+    "old-screen-and-film": "The look of an old tube screen or old film, laid over a page or filling it: scanlines, static, grain.",
+    "party-and-play": "Backdrops built for fun that the visitor sets off: confetti bursts, a lantern to search the dark."
+  },
+  "items": {
+    "backgrounds/aurora-waves": {
+      "subcategory": "night-sky-and-space",
+      "role": "backdrop",
+      "era": "timeless",
+      "mood": [
+        "dreamy",
+        "calm"
+      ],
+      "palette": "dark",
+      "size": "full-page",
+      "interactivity": "none",
+      "motion": "subtle",
+      "sound": false,
+      "use_when": "Pick it for a quiet night-time home page, such as a winter diary or a sky-watching log, that wants slow colour overhead rather than plain stars.",
+      "pairs_with": [
+        "widgets/moon-phase",
+        "decorations/constellation-lines",
+        "themes/theme-starry-space"
+      ]
+    },
+    "backgrounds/bubbles-underwater": {
+      "subcategory": "water-and-underwater",
+      "role": "backdrop",
+      "era": "timeless",
+      "mood": [
+        "cute",
+        "playful"
+      ],
+      "palette": "brights",
+      "size": "full-page",
+      "interactivity": "click",
+      "motion": "lively",
+      "sound": false,
+      "use_when": "Pick it for a pet, fish-tank or children's page where visitors should have something harmless to poke while they read.",
+      "pairs_with": [
+        "decorations/floating-bubbles",
+        "themes/theme-deep-ocean"
+      ]
+    },
+    "backgrounds/circuit-lines": {
+      "subcategory": "terminal-and-tech",
+      "role": "backdrop",
+      "era": "os-nostalgia",
+      "mood": [
+        "nerdy"
+      ],
+      "palette": "dark",
+      "size": "full-page",
+      "interactivity": "none",
+      "motion": "subtle",
+      "sound": false,
+      "use_when": "Pick it for an electronics, repair or maker blog that wants a quiet tech feel without a wall of scrolling text.",
+      "pairs_with": [
+        "themes/theme-terminal-green",
+        "windows/boot-code-loading-text"
+      ]
+    },
+    "backgrounds/city-skyline-night": {
+      "subcategory": "places-and-horizons",
+      "role": "backdrop",
+      "era": "modern-indie",
+      "mood": [
+        "calm",
+        "dreamy"
+      ],
+      "palette": "dark",
+      "size": "full-page",
+      "interactivity": "hover",
+      "motion": "subtle",
+      "sound": false,
+      "use_when": "Pick it for a late-night journal, a music page or a city diary that needs an urban mood behind one small text card.",
+      "pairs_with": [
+        "widgets/my-local-time",
+        "motion/flicker-neon"
+      ]
+    },
+    "backgrounds/clouds-drifting": {
+      "subcategory": "weather-and-seasons",
+      "role": "backdrop",
+      "era": "y2k",
+      "mood": [
+        "calm",
+        "whimsical"
+      ],
+      "palette": "brights",
+      "size": "full-page",
+      "interactivity": "none",
+      "motion": "subtle",
+      "sound": false,
+      "use_when": "Pick it for a sunny, light-hearted diary or children's page when night skies and dark themes are the wrong mood.",
+      "pairs_with": [
+        "motion/float-bob",
+        "motion/drift-parallax-auto"
+      ]
+    },
+    "backgrounds/confetti-drift": {
+      "subcategory": "party-and-play",
+      "role": "backdrop",
+      "era": "timeless",
+      "mood": [
+        "playful",
+        "loud"
+      ],
+      "palette": "rainbow",
+      "size": "full-page",
+      "interactivity": "click",
+      "motion": "lively",
+      "sound": false,
+      "use_when": "Pick it for a birthday, invitation, milestone or thank-you page that should feel like a celebration the moment it opens.",
+      "pairs_with": [
+        "decorations/peel-sticker-pack",
+        "motion/hover-jiggle"
+      ]
+    },
+    "backgrounds/crt-settings-overlay": {
+      "subcategory": "old-screen-and-film",
+      "role": "overlay",
+      "era": "os-nostalgia",
+      "mood": [
+        "nerdy",
+        "nostalgic"
+      ],
+      "palette": "dark",
+      "size": "full-page",
+      "interactivity": "input",
+      "motion": "subtle",
+      "sound": false,
+      "use_when": "Pick it over a plain scanline layer when visitors must be able to weaken or switch off the screen effect themselves, for comfort.",
+      "pairs_with": [
+        "widgets/pause-and-crt-toggles",
+        "windows/crt-monitor-frame",
+        "themes/theme-terminal-green"
+      ]
+    },
+    "backgrounds/damask-floral-wallpaper": {
+      "subcategory": "tiles-and-paper",
+      "role": "backdrop",
+      "era": "timeless",
+      "mood": [
+        "elegant",
+        "cozy"
+      ],
+      "palette": "earthy",
+      "size": "full-page",
+      "interactivity": "click",
+      "motion": "none",
+      "sound": false,
+      "use_when": "Pick it for a formal, antique or gothic-parlour site, such as a book room or a family history, that wants a papered wall instead of a flat colour.",
+      "pairs_with": [
+        "decorations/lily-valley-lace-dividers",
+        "decorations/lace-butterfly-dividers"
+      ]
+    },
+    "backgrounds/dither-gradient": {
+      "subcategory": "abstract-colour-fields",
+      "role": "backdrop",
+      "era": "os-nostalgia",
+      "mood": [
+        "nerdy",
+        "nostalgic"
+      ],
+      "palette": "monochrome",
+      "size": "full-page",
+      "interactivity": "click",
+      "motion": "subtle",
+      "sound": false,
+      "use_when": "Pick it for a pixel-art, handheld-game or old-computer page that wants a soft glow built from only a few flat colours.",
+      "pairs_with": [
+        "themes/theme-lcd-handheld",
+        "media/sprite-animation-viewer"
+      ]
+    },
+    "backgrounds/falling-leaves-autumn": {
+      "subcategory": "weather-and-seasons",
+      "role": "backdrop",
+      "era": "timeless",
+      "mood": [
+        "cozy",
+        "calm"
+      ],
+      "palette": "earthy",
+      "size": "full-page",
+      "interactivity": "hover",
+      "motion": "lively",
+      "sound": false,
+      "use_when": "Pick it as seasonal dress for the autumn months, or for a garden, walking or cosy journal page all year round.",
+      "pairs_with": [
+        "decorations/border-stitched",
+        "decorations/window-sill-plants"
+      ]
+    },
+    "backgrounds/fireflies": {
+      "subcategory": "weather-and-seasons",
+      "role": "backdrop",
+      "era": "timeless",
+      "mood": [
+        "dreamy",
+        "calm"
+      ],
+      "palette": "dark",
+      "size": "full-page",
+      "interactivity": "hover",
+      "motion": "subtle",
+      "sound": false,
+      "use_when": "Pick it for a gentle evening page (poetry, a garden diary, bedtime stories) that should quietly reward a visitor who moves the pointer.",
+      "pairs_with": [
+        "widgets/moon-phase",
+        "decorations/sparkle-overlay"
+      ]
+    },
+    "backgrounds/gradient-shift": {
+      "subcategory": "abstract-colour-fields",
+      "role": "backdrop",
+      "era": "microblog-2010s",
+      "mood": [
+        "dreamy",
+        "calm"
+      ],
+      "palette": "pastel",
+      "size": "full-page",
+      "interactivity": "click",
+      "motion": "subtle",
+      "sound": false,
+      "use_when": "Pick it when the page needs soft moving colour and no picture at all: a mood board, a landing card or a list of links.",
+      "pairs_with": [
+        "social/mood-pastel-game-status",
+        "motion/hue-cycle",
+        "decorations/sparkle-overlay"
+      ]
+    },
+    "backgrounds/halftone-dots": {
+      "subcategory": "tiles-and-paper",
+      "role": "backdrop",
+      "era": "pre-web",
+      "mood": [
+        "loud",
+        "playful"
+      ],
+      "palette": "brights",
+      "size": "full-page",
+      "interactivity": "none",
+      "motion": "subtle",
+      "sound": false,
+      "use_when": "Pick it for a comic, zine or pop-art page with bold black type that wants a printed, shouty backdrop.",
+      "pairs_with": [
+        "decorations/rubber-stamp-marks",
+        "motion/hover-lift-shadow"
+      ]
+    },
+    "backgrounds/lava-lamp-blobs": {
+      "subcategory": "abstract-colour-fields",
+      "role": "backdrop",
+      "era": "timeless",
+      "mood": [
+        "dreamy",
+        "playful"
+      ],
+      "palette": "neon",
+      "size": "full-page",
+      "interactivity": "input",
+      "motion": "subtle",
+      "sound": false,
+      "use_when": "Pick it for a groovy music, club or hang-out page that wants a few big slow shapes instead of a fine texture.",
+      "pairs_with": [
+        "social/site-badges-lava-lamps",
+        "motion/morph-blob"
+      ]
+    },
+    "backgrounds/looping-film-backdrop": {
+      "subcategory": "places-and-horizons",
+      "role": "backdrop",
+      "era": "modern-indie",
+      "mood": [
+        "calm",
+        "melancholy"
+      ],
+      "palette": "dark",
+      "size": "full-page",
+      "interactivity": "click",
+      "motion": "subtle",
+      "sound": false,
+      "use_when": "Pick it for a hero that would normally play a looping video, when you want no video file, a pause control and fallback text.",
+      "pairs_with": [
+        "themes/theme-deep-ocean",
+        "motion/drift-parallax-auto"
+      ]
+    },
+    "backgrounds/matrix-rain-canvas": {
+      "subcategory": "terminal-and-tech",
+      "role": "backdrop",
+      "era": "os-nostalgia",
+      "mood": [
+        "nerdy",
+        "edgy"
+      ],
+      "palette": "neon",
+      "size": "full-page",
+      "interactivity": "none",
+      "motion": "lively",
+      "sound": false,
+      "use_when": "Pick it for a hacker, terminal or sci-fi fan page where the backdrop should shout computer and a little distraction is welcome.",
+      "pairs_with": [
+        "themes/theme-terminal-green",
+        "windows/boot-code-loading-text",
+        "forms/login-box-mock",
+        "text-effects/glitch-text"
+      ]
+    },
+    "backgrounds/nebula-gradient": {
+      "subcategory": "night-sky-and-space",
+      "role": "backdrop",
+      "era": "modern-indie",
+      "mood": [
+        "dreamy",
+        "elegant"
+      ],
+      "palette": "dark",
+      "size": "full-page",
+      "interactivity": "hover",
+      "motion": "subtle",
+      "sound": false,
+      "use_when": "Pick it for an astronomy club, a sci-fi story or a dreamy portfolio that wants rich colour in space rather than a plain black sky.",
+      "pairs_with": [
+        "decorations/constellation-lines",
+        "themes/theme-starry-space",
+        "motion/orbit-around"
+      ]
+    },
+    "backgrounds/paper-patterns-set": {
+      "subcategory": "tiles-and-paper",
+      "role": "backdrop",
+      "era": "pre-web",
+      "mood": [
+        "cozy",
+        "nerdy"
+      ],
+      "palette": "muted",
+      "size": "full-page",
+      "interactivity": "none",
+      "motion": "none",
+      "sound": false,
+      "use_when": "Pick it when the page should read as a notebook, lab book or drawing board, with notes and diagrams laid on top.",
+      "pairs_with": [
+        "content/index-cards",
+        "social/guestbook-sticky-notes",
+        "decorations/washi-pocket-collage"
+      ]
+    },
+    "backgrounds/plasma-canvas": {
+      "subcategory": "abstract-colour-fields",
+      "role": "backdrop",
+      "era": "web-90s",
+      "mood": [
+        "loud",
+        "nerdy",
+        "nostalgic"
+      ],
+      "palette": "rainbow",
+      "size": "full-page",
+      "interactivity": "click",
+      "motion": "lively",
+      "sound": false,
+      "use_when": "Pick it for a demo-party, chiptune or retro-coding page that wants the whole screen churning with colour.",
+      "pairs_with": [
+        "themes/theme-arcade-neon",
+        "text-effects/ascii-art-banner",
+        "motion/hue-cycle"
+      ]
+    },
+    "backgrounds/rain-canvas": {
+      "subcategory": "weather-and-seasons",
+      "role": "backdrop",
+      "era": "timeless",
+      "mood": [
+        "calm",
+        "melancholy",
+        "cozy"
+      ],
+      "palette": "dark",
+      "size": "full-page",
+      "interactivity": "input",
+      "motion": "lively",
+      "sound": false,
+      "use_when": "Pick it for a reading list, poetry or late-night diary page that should feel like staying indoors on a wet evening.",
+      "pairs_with": [
+        "content/poem-novel-passage-lamp",
+        "decorations/window-sill-plants"
+      ]
+    },
+    "backgrounds/retro-grid-floor": {
+      "subcategory": "places-and-horizons",
+      "role": "backdrop",
+      "era": "microblog-2010s",
+      "mood": [
+        "nostalgic",
+        "loud"
+      ],
+      "palette": "neon",
+      "size": "full-page",
+      "interactivity": "none",
+      "motion": "lively",
+      "sound": false,
+      "use_when": "Pick it for a synth-music, arcade or eighties-future page that needs one bold horizon behind a title.",
+      "pairs_with": [
+        "themes/theme-arcade-neon",
+        "text-effects/fullwidth-wave-title",
+        "motion/flicker-neon"
+      ]
+    },
+    "backgrounds/scanlines-crt-overlay": {
+      "subcategory": "old-screen-and-film",
+      "role": "overlay",
+      "era": "os-nostalgia",
+      "mood": [
+        "nerdy",
+        "nostalgic"
+      ],
+      "palette": "dark",
+      "size": "full-page",
+      "interactivity": "click",
+      "motion": "subtle",
+      "sound": false,
+      "use_when": "Pick it to make an existing terminal or bulletin-board page look as if it runs on an old tube monitor, with one off switch.",
+      "pairs_with": [
+        "windows/crt-monitor-frame",
+        "themes/theme-terminal-green",
+        "windows/boot-code-loading-text"
+      ]
+    },
+    "backgrounds/scrolling-tile-diagonal": {
+      "subcategory": "tiles-and-paper",
+      "role": "backdrop",
+      "era": "y2k",
+      "mood": [
+        "cute",
+        "playful"
+      ],
+      "palette": "pastel",
+      "size": "full-page",
+      "interactivity": "click",
+      "motion": "lively",
+      "sound": false,
+      "use_when": "Pick it for a cute, pixel-heavy personal page that wants the old tiled-wallpaper feel with movement a visitor can pause.",
+      "pairs_with": [
+        "decorations/divider-pixel-set",
+        "social/adoptables-grid",
+        "motion/hover-jiggle"
+      ]
+    },
+    "backgrounds/spotlight-follow": {
+      "subcategory": "party-and-play",
+      "role": "backdrop",
+      "era": "modern-indie",
+      "mood": [
+        "spooky",
+        "playful"
+      ],
+      "palette": "dark",
+      "size": "full-page",
+      "interactivity": "hover",
+      "motion": "subtle",
+      "sound": false,
+      "use_when": "Pick it for a secret page, a spooky story or a scavenger hunt where visitors should search the dark for hidden notes.",
+      "pairs_with": [
+        "widgets/password-door",
+        "templates/dark-maze-theme-link-groups"
+      ]
+    },
+    "backgrounds/starfield-twinkle-css": {
+      "subcategory": "night-sky-and-space",
+      "role": "backdrop",
+      "era": "web-90s",
+      "mood": [
+        "dreamy",
+        "calm",
+        "nostalgic"
+      ],
+      "palette": "dark",
+      "size": "full-page",
+      "interactivity": "none",
+      "motion": "subtle",
+      "sound": false,
+      "use_when": "Pick it when you want a classic night sky with no script at all: a sky-watching log, a bedtime page or a cosy personal home page.",
+      "pairs_with": [
+        "widgets/moon-phase",
+        "decorations/divider-stars-sparkle",
+        "themes/theme-starry-space"
+      ]
+    },
+    "backgrounds/starfield-warp-canvas": {
+      "subcategory": "night-sky-and-space",
+      "role": "backdrop",
+      "era": "os-nostalgia",
+      "mood": [
+        "nerdy",
+        "playful"
+      ],
+      "palette": "dark",
+      "size": "full-page",
+      "interactivity": "click",
+      "motion": "lively",
+      "sound": false,
+      "use_when": "Pick it for a space-opera, game or fan page that wants speed and a button to press rather than a calm sky.",
+      "pairs_with": [
+        "navigation/warp-star-link-sidebar",
+        "themes/theme-cassette-futurism",
+        "motion/orbit-around"
+      ]
+    },
+    "backgrounds/tile-patterns-set": {
+      "subcategory": "tiles-and-paper",
+      "role": "backdrop",
+      "era": "web-90s",
+      "mood": [
+        "cute",
+        "nostalgic",
+        "playful"
+      ],
+      "palette": "brights",
+      "size": "full-page",
+      "interactivity": "none",
+      "motion": "none",
+      "sound": false,
+      "use_when": "Pick it when you just need a seamless patterned page background in your own colours: picnic, kitchen, nursery or guestbook pages.",
+      "pairs_with": [
+        "templates/gingham-sticker-stack-link-row",
+        "decorations/border-stitched",
+        "decorations/peel-sticker-pack"
+      ]
+    },
+    "backgrounds/tv-static-noise": {
+      "subcategory": "old-screen-and-film",
+      "role": "backdrop",
+      "era": "pre-web",
+      "mood": [
+        "spooky",
+        "nostalgic",
+        "edgy"
+      ],
+      "palette": "monochrome",
+      "size": "full-page",
+      "interactivity": "click",
+      "motion": "lively",
+      "sound": false,
+      "use_when": "Pick it for an off-air, coming-soon, error or eerie late-night page where the missing picture is the point.",
+      "pairs_with": [
+        "motion/glitch-jump-cuts",
+        "text-effects/glitch-text",
+        "windows/crt-monitor-frame"
+      ]
+    },
+    "backgrounds/vignette-grain": {
+      "subcategory": "old-screen-and-film",
+      "role": "overlay",
+      "era": "timeless",
+      "mood": [
+        "nostalgic",
+        "melancholy"
+      ],
+      "palette": "earthy",
+      "size": "full-page",
+      "interactivity": "input",
+      "motion": "subtle",
+      "sound": false,
+      "use_when": "Pick it to age a photo, an illustration or a whole memory page so that it looks like old home-movie film.",
+      "pairs_with": [
+        "media/viewfinder-camera-frame",
+        "audio/player-cassette"
+      ]
+    },
+    "backgrounds/water-caustics": {
+      "subcategory": "water-and-underwater",
+      "role": "backdrop",
+      "era": "timeless",
+      "mood": [
+        "calm",
+        "dreamy"
+      ],
+      "palette": "brights",
+      "size": "full-page",
+      "interactivity": "none",
+      "motion": "subtle",
+      "sound": false,
+      "use_when": "Pick it for a swimming, summer-holiday or seaside page that wants bright sunny water rather than a deep-sea scene.",
+      "pairs_with": [
+        "decorations/floating-bubbles",
+        "themes/theme-deep-ocean"
+      ]
+    }
+  }
+}

@@ -1,0 +1,1458 @@
+{
+  "category": "templates",
+  "subcategories": {
+    "splash-and-gate": "Entrance pages, alone or with the home behind them: a notice, a warning or a joke, then one way in.",
+    "personal-hub": "All-round personal home pages: welcome, updates, status, links and a few small widgets, in one column or with sidebars; profile-style pages too.",
+    "widget-stack-home": "Busy more-is-more homes: a long stack or sprawl of widgets, toys, button walls, blinkies and stamps.",
+    "quiet-text-home": "Plain, text-first homes with little styling: link rows, short notes and small-web manners.",
+    "diary-and-blog-home": "Home pages led by dated writing: diaries, blog feeds, microblogs and review logs.",
+    "fan-site-and-shrine": "Home pages devoted to a subject the owner loves: fan sites, shrines, hobby sites and fan-resource hubs.",
+    "link-directory-and-portal": "Pages whose main job is sending visitors onward: link directories, portals, sitemaps and room indexes.",
+    "creator-and-shop-home": "Homes for someone with work to show, sell or give away: artists, musicians, game makers, writers, streamers and shops.",
+    "archive-and-library-home": "Front pages for a collection or a reference: archives, wikis, museums, guides, digital gardens and libraries.",
+    "desktop-and-window-page": "Pages dressed as an old computer desktop: windows, taskbars, folders, dialogs and loading screens.",
+    "terminal-and-console-page": "Pages dressed as a terminal or text console: monospace type, ASCII art, prompts and logs.",
+    "scene-and-map-page": "Pages where the navigation is a place or an object: a drawn room, a map, a building, a device."
+  },
+  "items": {
+    "templates/aero-kawaii-age-gate-splash-stack": {
+      "subcategory": "splash-and-gate",
+      "role": "page",
+      "era": "y2k",
+      "mood": [
+        "cute",
+        "playful"
+      ],
+      "palette": "pastel",
+      "size": "full-page",
+      "interactivity": "click",
+      "motion": "subtle",
+      "sound": false,
+      "use_when": "Pick it as the front door of a cute glossy site that needs a frank content notice before visitors go in.",
+      "pairs_with": [
+        "windows/window-aqua-glossy",
+        "social/cliques-fanlistings",
+        "decorations/blinkie-wall-dense"
+      ]
+    },
+    "templates/amber-terminal-timeline": {
+      "subcategory": "terminal-and-console-page",
+      "role": "page",
+      "era": "os-nostalgia",
+      "mood": [
+        "nerdy",
+        "nostalgic"
+      ],
+      "palette": "dark",
+      "size": "full-page",
+      "interactivity": "click",
+      "motion": "none",
+      "sound": false,
+      "use_when": "Pick it for a writer of long dated prose who wants the whole home to read like an amber-screen terminal.",
+      "pairs_with": [
+        "themes/theme-terminal-green",
+        "content/terminal-output-block",
+        "content/terminal-control-lines-epoch"
+      ]
+    },
+    "templates/anime-stamp-quiz-poll-column": {
+      "subcategory": "fan-site-and-shrine",
+      "role": "page",
+      "era": "y2k",
+      "mood": [
+        "cute",
+        "playful"
+      ],
+      "palette": "pastel",
+      "size": "full-page",
+      "interactivity": "click",
+      "motion": "subtle",
+      "sound": false,
+      "use_when": "Pick it for a fan page about a show where visitors should join in: take a quiz, vote and browse stamps.",
+      "pairs_with": [
+        "social/cliques-fanlistings",
+        "layouts/stamp-strip-shrine",
+        "decorations/blinkie-wall-dense"
+      ]
+    },
+    "templates/anniversary-gif-hr-home": {
+      "subcategory": "personal-hub",
+      "role": "page",
+      "era": "web-90s",
+      "mood": [
+        "nostalgic",
+        "cozy",
+        "playful"
+      ],
+      "palette": "neon",
+      "size": "full-page",
+      "interactivity": "click",
+      "motion": "lively",
+      "sound": false,
+      "use_when": "Pick it for a long-running personal site that wants the full 90s welcome and has a birthday to celebrate.",
+      "pairs_with": [
+        "decorations/construction-sign-wip",
+        "audio/midi-box-controls",
+        "decorations/icon-tile-ticker-band"
+      ]
+    },
+    "templates/arcade-icon-row-update-log": {
+      "subcategory": "personal-hub",
+      "role": "page",
+      "era": "y2k",
+      "mood": [
+        "nerdy",
+        "playful",
+        "nostalgic"
+      ],
+      "palette": "dark",
+      "size": "full-page",
+      "interactivity": "click",
+      "motion": "subtle",
+      "sound": false,
+      "use_when": "Pick it for a retro-gaming hobbyist who wants a compact home with a visible update log and site goals.",
+      "pairs_with": [
+        "themes/theme-arcade-neon",
+        "content/featured-game-flipper",
+        "layouts/game-log-diary"
+      ]
+    },
+    "templates/archival-text-index": {
+      "subcategory": "archive-and-library-home",
+      "role": "page",
+      "era": "timeless",
+      "mood": [
+        "calm",
+        "elegant"
+      ],
+      "palette": "muted",
+      "size": "full-page",
+      "interactivity": "click",
+      "motion": "none",
+      "sound": false,
+      "use_when": "Pick it when years of art, essays and games need one austere index and the lists should do all the talking.",
+      "pairs_with": [
+        "media/dense-thumb-grid",
+        "content/site-history-footnote",
+        "layouts/long-scroll-sections"
+      ]
+    },
+    "templates/artist-commission-adoptables-text-nav": {
+      "subcategory": "creator-and-shop-home",
+      "role": "page",
+      "era": "modern-indie",
+      "mood": [
+        "cute",
+        "cozy"
+      ],
+      "palette": "pastel",
+      "size": "full-page",
+      "interactivity": "click",
+      "motion": "subtle",
+      "sound": false,
+      "use_when": "Pick it for an artist who takes commissions and offers adoptables, and wants both on the front page.",
+      "pairs_with": [
+        "content/commission-price-sheet",
+        "decorations/divider-lace-ribbon",
+        "social/profile-card-icon-details"
+      ]
+    },
+    "templates/artist-daytime-stickers": {
+      "subcategory": "creator-and-shop-home",
+      "role": "page",
+      "era": "modern-indie",
+      "mood": [
+        "cute",
+        "playful",
+        "whimsical"
+      ],
+      "palette": "pastel",
+      "size": "full-page",
+      "interactivity": "drag",
+      "motion": "lively",
+      "sound": false,
+      "use_when": "Pick it for an illustrator whose characters should greet visitors and whose page should change with the hour.",
+      "pairs_with": [
+        "interactions/cursor-trail-shapes",
+        "toys/snow-globe",
+        "content/commission-price-sheet"
+      ]
+    },
+    "templates/ascii-neofetch-dated-tables-index": {
+      "subcategory": "terminal-and-console-page",
+      "role": "page",
+      "era": "os-nostalgia",
+      "mood": [
+        "nerdy",
+        "calm"
+      ],
+      "palette": "dark",
+      "size": "full-page",
+      "interactivity": "input",
+      "motion": "none",
+      "sound": false,
+      "use_when": "Pick it for a programmer whose notes and projects sit in dated tables and should look like a system readout.",
+      "pairs_with": [
+        "content/terminal-output-block",
+        "content/geek-code-sheet",
+        "themes/theme-terminal-green"
+      ]
+    },
+    "templates/bilingual-notebook-milestone-log-column": {
+      "subcategory": "fan-site-and-shrine",
+      "role": "page",
+      "era": "web-90s",
+      "mood": [
+        "calm",
+        "nostalgic",
+        "nerdy"
+      ],
+      "palette": "muted",
+      "size": "full-page",
+      "interactivity": "click",
+      "motion": "none",
+      "sound": false,
+      "use_when": "Pick it for a fan guide written in two languages that marks visitor milestones and keeps a tidy log.",
+      "pairs_with": [
+        "content/library-due-card",
+        "decorations/border-stitched",
+        "content/site-history-footnote"
+      ]
+    },
+    "templates/black-transmission-hub": {
+      "subcategory": "terminal-and-console-page",
+      "role": "page",
+      "era": "os-nostalgia",
+      "mood": [
+        "spooky",
+        "edgy",
+        "nerdy"
+      ],
+      "palette": "dark",
+      "size": "full-page",
+      "interactivity": "click",
+      "motion": "subtle",
+      "sound": false,
+      "use_when": "Pick it to announce a game or an album in an eerie, cryptic voice: news as transmissions and one hidden secret.",
+      "pairs_with": [
+        "text-effects/corrupted-text-hover",
+        "text-effects/scramble-decode-text",
+        "motion/glitch-jump-cuts"
+      ]
+    },
+    "templates/blue-floral-gate-blinkie-wall": {
+      "subcategory": "splash-and-gate",
+      "role": "page",
+      "era": "y2k",
+      "mood": [
+        "dreamy",
+        "cute",
+        "whimsical"
+      ],
+      "palette": "pastel",
+      "size": "full-page",
+      "interactivity": "click",
+      "motion": "subtle",
+      "sound": false,
+      "use_when": "Pick it as a gentle front gate for a fantasy-themed site that lists its notices before the one door in.",
+      "pairs_with": [
+        "decorations/blinkie-wall-dense",
+        "decorations/divider-lace-ribbon",
+        "layouts/splash-warning-switches"
+      ]
+    },
+    "templates/blue-musician-splash-left-nav": {
+      "subcategory": "creator-and-shop-home",
+      "role": "page",
+      "era": "web-90s",
+      "mood": [
+        "calm",
+        "melancholy"
+      ],
+      "palette": "muted",
+      "size": "full-page",
+      "interactivity": "click",
+      "motion": "none",
+      "sound": true,
+      "use_when": "Pick it for a musician with releases to list who wants a calm sidebar site behind a short warning page.",
+      "pairs_with": [
+        "audio/year-archive-release-list",
+        "layouts/sidebar-left-classic",
+        "social/chatbox-outbound-radio-link"
+      ]
+    },
+    "templates/butterfly-spotlight-stack-home": {
+      "subcategory": "personal-hub",
+      "role": "page",
+      "era": "modern-indie",
+      "mood": [
+        "cozy",
+        "playful"
+      ],
+      "palette": "brights",
+      "size": "full-page",
+      "interactivity": "click",
+      "motion": "subtle",
+      "sound": false,
+      "use_when": "Pick it for a cheerful nature lover's home that keeps a changing spotlight on one favourite thing.",
+      "pairs_with": [
+        "social/clap-highfive-counter",
+        "content/welcome-whats-going-on",
+        "backgrounds/fireflies"
+      ]
+    },
+    "templates/captains-log-single-column": {
+      "subcategory": "fan-site-and-shrine",
+      "role": "page",
+      "era": "modern-indie",
+      "mood": [
+        "cozy",
+        "whimsical",
+        "nostalgic"
+      ],
+      "palette": "earthy",
+      "size": "full-page",
+      "interactivity": "click",
+      "motion": "none",
+      "sound": true,
+      "use_when": "Pick it for a fan site with several shrines that wants its updates told in a ship's-log voice.",
+      "pairs_with": [
+        "layouts/stamp-strip-shrine",
+        "decorations/fan-site-badge-trio",
+        "content/field-notes-page"
+      ]
+    },
+    "templates/caution-tape-joke-portal": {
+      "subcategory": "splash-and-gate",
+      "role": "page",
+      "era": "y2k",
+      "mood": [
+        "loud",
+        "playful",
+        "chaotic"
+      ],
+      "palette": "dark",
+      "size": "full-page",
+      "interactivity": "click",
+      "motion": "subtle",
+      "sound": true,
+      "use_when": "Pick it when the site's humour is the point and the entrance should send up warning pages before the menu.",
+      "pairs_with": [
+        "content/feature-warning-panel",
+        "decorations/construction-sign-wip",
+        "layouts/warning-checklist-gate"
+      ]
+    },
+    "templates/classic-fan-archive-portal": {
+      "subcategory": "fan-site-and-shrine",
+      "role": "page",
+      "era": "web-90s",
+      "mood": [
+        "nostalgic",
+        "elegant"
+      ],
+      "palette": "dark",
+      "size": "full-page",
+      "interactivity": "input",
+      "motion": "subtle",
+      "sound": false,
+      "use_when": "Pick it for a large fan archive with years of history: many categories, sister sites and a guestbook up front.",
+      "pairs_with": [
+        "content/updates-scroll-box",
+        "content/site-history-footnote",
+        "social/cliques-fanlistings"
+      ]
+    },
+    "templates/cocoa-brown-blinkie-stamp-hub": {
+      "subcategory": "widget-stack-home",
+      "role": "page",
+      "era": "y2k",
+      "mood": [
+        "cozy",
+        "nostalgic"
+      ],
+      "palette": "earthy",
+      "size": "full-page",
+      "interactivity": "click",
+      "motion": "subtle",
+      "sound": false,
+      "use_when": "Pick it for a collector of blinkies, stamps and fanlistings who wants them framed in warm brown, not pink.",
+      "pairs_with": [
+        "decorations/blinkie-wall-dense",
+        "social/cliques-fanlistings",
+        "decorations/button-cluster-88x31"
+      ]
+    },
+    "templates/cosmic-pet-player-column": {
+      "subcategory": "creator-and-shop-home",
+      "role": "page",
+      "era": "modern-indie",
+      "mood": [
+        "cute",
+        "dreamy",
+        "playful"
+      ],
+      "palette": "dark",
+      "size": "full-page",
+      "interactivity": "click",
+      "motion": "subtle",
+      "sound": true,
+      "use_when": "Pick it for a small game maker who wants a friendly starry front page with music and a pet to keep visitors.",
+      "pairs_with": [
+        "themes/theme-starry-space",
+        "widgets/moon-phase",
+        "decorations/divider-stars-sparkle"
+      ]
+    },
+    "templates/cosy-graphics-diary-button-home": {
+      "subcategory": "diary-and-blog-home",
+      "role": "page",
+      "era": "blog-2000s",
+      "mood": [
+        "cozy",
+        "nostalgic"
+      ],
+      "palette": "pastel",
+      "size": "full-page",
+      "interactivity": "input",
+      "motion": "subtle",
+      "sound": false,
+      "use_when": "Pick it for a hobbyist who keeps a paged diary with comments and still wants buttons and a webring up front.",
+      "pairs_with": [
+        "decorations/button-cluster-88x31",
+        "content/changelog-update-log",
+        "decorations/border-stitched"
+      ]
+    },
+    "templates/cosy-tea-break-accessible-column": {
+      "subcategory": "quiet-text-home",
+      "role": "page",
+      "era": "modern-indie",
+      "mood": [
+        "cozy",
+        "calm"
+      ],
+      "palette": "earthy",
+      "size": "full-page",
+      "interactivity": "click",
+      "motion": "none",
+      "sound": false,
+      "use_when": "Pick it when accessibility comes first: a warm text-first hub with a skip link, dark mode and no clutter.",
+      "pairs_with": [
+        "widgets/theme-switcher",
+        "content/about-me-lowercase-greeting",
+        "social/clap-highfive-counter"
+      ]
+    },
+    "templates/cozy-splash-gate-stacked-sections": {
+      "subcategory": "splash-and-gate",
+      "role": "page",
+      "era": "modern-indie",
+      "mood": [
+        "cozy",
+        "cute"
+      ],
+      "palette": "pastel",
+      "size": "full-page",
+      "interactivity": "click",
+      "motion": "subtle",
+      "sound": false,
+      "use_when": "Pick it when you want both steps in one template: a gentle notice page, then a home of small boxed widgets.",
+      "pairs_with": [
+        "layouts/splash-warning-switches",
+        "social/currently-mood-lines-panel",
+        "decorations/tape-corner-photo"
+      ]
+    },
+    "templates/cream-cat-button-widget-column": {
+      "subcategory": "widget-stack-home",
+      "role": "page",
+      "era": "y2k",
+      "mood": [
+        "cute",
+        "cozy"
+      ],
+      "palette": "pastel",
+      "size": "full-page",
+      "interactivity": "input",
+      "motion": "subtle",
+      "sound": true,
+      "use_when": "Pick it for a narrow, tidy column of many tiny widgets when you want cute without the clutter.",
+      "pairs_with": [
+        "widgets/heart-digit-emotes",
+        "social/profile-card-icon-details",
+        "decorations/pixel-icons-set"
+      ]
+    },
+    "templates/creature-bestiary-feed-home": {
+      "subcategory": "archive-and-library-home",
+      "role": "page",
+      "era": "modern-indie",
+      "mood": [
+        "nerdy",
+        "whimsical",
+        "chaotic"
+      ],
+      "palette": "dark",
+      "size": "full-page",
+      "interactivity": "click",
+      "motion": "none",
+      "sound": false,
+      "use_when": "Pick it for a site cataloguing many invented creatures or articles that needs thumbnails and a jump bar.",
+      "pairs_with": [
+        "content/bestiary-entry",
+        "media/dense-thumb-grid",
+        "content/index-cards-thumb-blurb-grid"
+      ]
+    },
+    "templates/crimson-goth-three-column-adspace": {
+      "subcategory": "personal-hub",
+      "role": "page",
+      "era": "blog-2000s",
+      "mood": [
+        "edgy",
+        "spooky",
+        "loud"
+      ],
+      "palette": "dark",
+      "size": "full-page",
+      "interactivity": "click",
+      "motion": "subtle",
+      "sound": false,
+      "use_when": "Pick it for a goth personal hub with a manifesto to state and enough to say to fill three columns.",
+      "pairs_with": [
+        "decorations/divider-gothic-set",
+        "decorations/spider-web-corners",
+        "social/ghostring-two-row-bar"
+      ]
+    },
+    "templates/cursor-cat-splash-joke-buttons": {
+      "subcategory": "splash-and-gate",
+      "role": "page",
+      "era": "web-90s",
+      "mood": [
+        "playful",
+        "cute",
+        "nostalgic"
+      ],
+      "palette": "dark",
+      "size": "full-page",
+      "interactivity": "click",
+      "motion": "lively",
+      "sound": false,
+      "use_when": "Pick it for a light-hearted entrance where something chases the pointer while visitors decide to click in.",
+      "pairs_with": [
+        "interactions/cursor-trail-text",
+        "interactions/cursor-custom-set",
+        "decorations/button-cluster-88x31"
+      ]
+    },
+    "templates/cute-left-menu-microblog-home": {
+      "subcategory": "diary-and-blog-home",
+      "role": "page",
+      "era": "y2k",
+      "mood": [
+        "cute",
+        "playful"
+      ],
+      "palette": "pastel",
+      "size": "full-page",
+      "interactivity": "game",
+      "motion": "subtle",
+      "sound": false,
+      "use_when": "Pick it for short, frequent posts with moods on a cheerful music-and-games site that wants a side menu.",
+      "pairs_with": [
+        "layouts/sidebar-left-classic",
+        "social/currently-games-finished-tally",
+        "toys/memory-match"
+      ]
+    },
+    "templates/dark-maze-theme-link-groups": {
+      "subcategory": "personal-hub",
+      "role": "page",
+      "era": "modern-indie",
+      "mood": [
+        "spooky",
+        "nerdy"
+      ],
+      "palette": "dark",
+      "size": "full-page",
+      "interactivity": "click",
+      "motion": "subtle",
+      "sound": false,
+      "use_when": "Pick it for a dark personal hub that lets visitors change the theme and keeps everything in grouped links.",
+      "pairs_with": [
+        "widgets/theme-switcher",
+        "content/realm-index-scroll",
+        "layouts/warning-checklist-gate"
+      ]
+    },
+    "templates/deadpan-quote-anthology": {
+      "subcategory": "archive-and-library-home",
+      "role": "page",
+      "era": "web-90s",
+      "mood": [
+        "playful",
+        "calm"
+      ],
+      "palette": "monochrome",
+      "size": "full-page",
+      "interactivity": "click",
+      "motion": "none",
+      "sound": false,
+      "use_when": "Pick it for a single-joke site: one long list of quotes, delivered straight-faced with almost no styling.",
+      "pairs_with": [
+        "content/dictionary-definition",
+        "layouts/long-scroll-sections"
+      ]
+    },
+    "templates/digital-garden-card-index": {
+      "subcategory": "archive-and-library-home",
+      "role": "page",
+      "era": "modern-indie",
+      "mood": [
+        "calm",
+        "cozy",
+        "elegant"
+      ],
+      "palette": "muted",
+      "size": "full-page",
+      "interactivity": "click",
+      "motion": "none",
+      "sound": false,
+      "use_when": "Pick it for a digital garden or reading site that wants a quiet front page sorting its rooms into cards.",
+      "pairs_with": [
+        "content/topic-room-shelves",
+        "content/library-due-card",
+        "content/field-notes-page"
+      ]
+    },
+    "templates/docs-hero-guide-lang-switch": {
+      "subcategory": "archive-and-library-home",
+      "role": "page",
+      "era": "modern-indie",
+      "mood": [
+        "calm",
+        "nerdy"
+      ],
+      "palette": "muted",
+      "size": "full-page",
+      "interactivity": "click",
+      "motion": "none",
+      "sound": true,
+      "use_when": "Pick it for a how-to or learning site in more than one language that wants a clean guide-style front page.",
+      "pairs_with": [
+        "widgets/theme-switcher",
+        "content/faq-block",
+        "content/wiki-infobox"
+      ]
+    },
+    "templates/doorstep-adventure-win9x-sign": {
+      "subcategory": "splash-and-gate",
+      "role": "page",
+      "era": "os-nostalgia",
+      "mood": [
+        "playful",
+        "nostalgic",
+        "whimsical"
+      ],
+      "palette": "muted",
+      "size": "full-page",
+      "interactivity": "click",
+      "motion": "none",
+      "sound": false,
+      "use_when": "Pick it as an entry page that plays like a tiny text adventure: look around, then find the way in.",
+      "pairs_with": [
+        "windows/dialog-error-popup",
+        "decorations/construction-sign-wip",
+        "windows/system-notice-warning-trio"
+      ]
+    },
+    "templates/dreamy-cyber-minimal-link-row": {
+      "subcategory": "quiet-text-home",
+      "role": "page",
+      "era": "modern-indie",
+      "mood": [
+        "dreamy",
+        "melancholy",
+        "calm"
+      ],
+      "palette": "dark",
+      "size": "full-page",
+      "interactivity": "click",
+      "motion": "subtle",
+      "sound": true,
+      "use_when": "Pick it for an introspective zine or music project that wants a hushed landing page of a few words and links.",
+      "pairs_with": [
+        "audio/mixtape-tracklist",
+        "text-effects/scramble-decode-text",
+        "audio/mixtape-zine-card"
+      ]
+    },
+    "templates/dusk-handheld-fan-column": {
+      "subcategory": "fan-site-and-shrine",
+      "role": "page",
+      "era": "modern-indie",
+      "mood": [
+        "melancholy",
+        "dreamy",
+        "nostalgic"
+      ],
+      "palette": "dark",
+      "size": "full-page",
+      "interactivity": "input",
+      "motion": "subtle",
+      "sound": true,
+      "use_when": "Pick it for a wistful fan page about a handheld-era favourite, with music and a shoutbox for fellow fans.",
+      "pairs_with": [
+        "social/hotel-lobby-chatbox",
+        "decorations/button-cluster-88x31",
+        "audio/pod-playlist-thumbs"
+      ]
+    },
+    "templates/emoji-nav-wyrm-lost-and-found-column": {
+      "subcategory": "personal-hub",
+      "role": "page",
+      "era": "modern-indie",
+      "mood": [
+        "whimsical",
+        "cute",
+        "playful"
+      ],
+      "palette": "muted",
+      "size": "full-page",
+      "interactivity": "click",
+      "motion": "none",
+      "sound": false,
+      "use_when": "Pick it for a small quirky personal hub where emoji do the navigating and the tone stays silly and warm.",
+      "pairs_with": [
+        "content/about-me-lowercase-greeting",
+        "content/changelog-update-log",
+        "social/currently-mood-lines-panel"
+      ]
+    },
+    "templates/emote-archive-heart-digit-hub": {
+      "subcategory": "archive-and-library-home",
+      "role": "page",
+      "era": "y2k",
+      "mood": [
+        "cute",
+        "nostalgic",
+        "playful"
+      ],
+      "palette": "pastel",
+      "size": "full-page",
+      "interactivity": "click",
+      "motion": "subtle",
+      "sound": false,
+      "use_when": "Pick it for a collector giving away emotes, stickers or dolls who wants the count and the goods up front.",
+      "pairs_with": [
+        "widgets/heart-digit-emotes",
+        "decorations/blinkie-wall-dense",
+        "content/free-gif-and-sound-vault"
+      ]
+    },
+    "templates/explorer-folders-log-profile-home": {
+      "subcategory": "desktop-and-window-page",
+      "role": "page",
+      "era": "os-nostalgia",
+      "mood": [
+        "nerdy",
+        "nostalgic"
+      ],
+      "palette": "muted",
+      "size": "full-page",
+      "interactivity": "click",
+      "motion": "none",
+      "sound": false,
+      "use_when": "Pick it when the home page should be browsed like a file manager, each section a folder or file to open.",
+      "pairs_with": [
+        "content/terminal-output-block",
+        "windows/dialog-error-popup",
+        "content/changelog-update-log"
+      ]
+    },
+    "templates/fan-tool-hub-theme-skins": {
+      "subcategory": "fan-site-and-shrine",
+      "role": "page",
+      "era": "blog-2000s",
+      "mood": [
+        "nerdy",
+        "calm"
+      ],
+      "palette": "muted",
+      "size": "full-page",
+      "interactivity": "input",
+      "motion": "none",
+      "sound": false,
+      "use_when": "Pick it for a fan site that exists to offer tools and resources, with plain notices and switchable skins.",
+      "pairs_with": [
+        "themes/theme-old-forum",
+        "widgets/theme-switcher",
+        "content/changelog-update-log"
+      ]
+    },
+    "templates/fansite-pink-badge-wall": {
+      "subcategory": "fan-site-and-shrine",
+      "role": "page",
+      "era": "y2k",
+      "mood": [
+        "cute",
+        "cozy"
+      ],
+      "palette": "pastel",
+      "size": "full-page",
+      "interactivity": "input",
+      "motion": "subtle",
+      "sound": false,
+      "use_when": "Pick it for a sparkly fan site that belongs to many fanlistings and rings and wants every badge on show.",
+      "pairs_with": [
+        "social/cliques-fanlistings",
+        "decorations/blinkie-wall-dense",
+        "widgets/heart-digit-emotes"
+      ]
+    },
+    "templates/felt-craft-progress-news": {
+      "subcategory": "fan-site-and-shrine",
+      "role": "page",
+      "era": "modern-indie",
+      "mood": [
+        "cozy",
+        "cute"
+      ],
+      "palette": "earthy",
+      "size": "full-page",
+      "interactivity": "click",
+      "motion": "none",
+      "sound": false,
+      "use_when": "Pick it for a craft or hobby fan site still being built, to show news with pictures and how far each page is.",
+      "pairs_with": [
+        "decorations/border-stitched",
+        "content/construction-sign-marker-note",
+        "decorations/tape-corner-photo"
+      ]
+    },
+    "templates/frog-geocities-pet-page": {
+      "subcategory": "creator-and-shop-home",
+      "role": "page",
+      "era": "web-90s",
+      "mood": [
+        "playful",
+        "loud",
+        "nostalgic"
+      ],
+      "palette": "brights",
+      "size": "full-page",
+      "interactivity": "input",
+      "motion": "lively",
+      "sound": true,
+      "use_when": "Pick it for a site that hands out virtual pets, where visitors build one and copy its code to take home.",
+      "pairs_with": [
+        "decorations/construction-sign-wip",
+        "decorations/icon-tile-ticker-band",
+        "interactions/cursor-trail-text"
+      ]
+    },
+    "templates/frosty-hideout-stamps-flakes-column": {
+      "subcategory": "personal-hub",
+      "role": "page",
+      "era": "modern-indie",
+      "mood": [
+        "calm",
+        "cozy",
+        "dreamy"
+      ],
+      "palette": "dark",
+      "size": "full-page",
+      "interactivity": "click",
+      "motion": "lively",
+      "sound": false,
+      "use_when": "Pick it for a small wintry personal page that wants gentle motion: snow, a sparkle trail and a few stamps.",
+      "pairs_with": [
+        "toys/snow-globe",
+        "interactions/cursor-trail-shapes",
+        "content/credits-list"
+      ]
+    },
+    "templates/fullwidth-vaporwave-post-stack": {
+      "subcategory": "diary-and-blog-home",
+      "role": "page",
+      "era": "microblog-2010s",
+      "mood": [
+        "dreamy",
+        "nostalgic",
+        "edgy"
+      ],
+      "palette": "neon",
+      "size": "full-page",
+      "interactivity": "click",
+      "motion": "subtle",
+      "sound": true,
+      "use_when": "Pick it for a blog with a vaporwave voice: dated posts first, with a poll and a mixtape as extras.",
+      "pairs_with": [
+        "themes/theme-vaporwave",
+        "backgrounds/retro-grid-floor",
+        "audio/mixtape-tracklist"
+      ]
+    },
+    "templates/game-dev-thumbnail-picker-hub": {
+      "subcategory": "creator-and-shop-home",
+      "role": "page",
+      "era": "modern-indie",
+      "mood": [
+        "playful",
+        "cute"
+      ],
+      "palette": "brights",
+      "size": "full-page",
+      "interactivity": "input",
+      "motion": "subtle",
+      "sound": true,
+      "use_when": "Pick it for a small game studio with several titles: visitors choose a game, then find news, FAQ and contact.",
+      "pairs_with": [
+        "content/featured-game-flipper",
+        "layouts/game-menu-home",
+        "content/faq-block"
+      ]
+    },
+    "templates/game-diary-radio-tables": {
+      "subcategory": "diary-and-blog-home",
+      "role": "page",
+      "era": "web-90s",
+      "mood": [
+        "cozy",
+        "nostalgic",
+        "nerdy"
+      ],
+      "palette": "muted",
+      "size": "full-page",
+      "interactivity": "click",
+      "motion": "subtle",
+      "sound": true,
+      "use_when": "Pick it for someone who reviews every game they finish, year by year, and likes a late-90s table layout.",
+      "pairs_with": [
+        "layouts/game-log-diary",
+        "social/currently-games-finished-tally",
+        "content/stats-table-retro"
+      ]
+    },
+    "templates/gothic-den-notice-list-home": {
+      "subcategory": "personal-hub",
+      "role": "page",
+      "era": "modern-indie",
+      "mood": [
+        "spooky",
+        "cozy",
+        "elegant"
+      ],
+      "palette": "dark",
+      "size": "full-page",
+      "interactivity": "click",
+      "motion": "subtle",
+      "sound": false,
+      "use_when": "Pick it for a gothic personal site that puts comfort notices up front and keeps the rest short.",
+      "pairs_with": [
+        "decorations/divider-gothic-set",
+        "social/ghostring-two-row-bar",
+        "content/starry-thoughts-page"
+      ]
+    },
+    "templates/gothic-village-button-grid-hub": {
+      "subcategory": "widget-stack-home",
+      "role": "page",
+      "era": "modern-indie",
+      "mood": [
+        "spooky",
+        "cozy",
+        "playful"
+      ],
+      "palette": "dark",
+      "size": "full-page",
+      "interactivity": "input",
+      "motion": "subtle",
+      "sound": false,
+      "use_when": "Pick it for a gothic hub that still wants to be cosy and busy: pets to feed, a moon phase and a shoutbox.",
+      "pairs_with": [
+        "widgets/moon-phase",
+        "decorations/spider-web-corners",
+        "widgets/tarot-daily-draw"
+      ]
+    },
+    "templates/haunted-desktop-exe-home": {
+      "subcategory": "desktop-and-window-page",
+      "role": "page",
+      "era": "os-nostalgia",
+      "mood": [
+        "spooky",
+        "edgy",
+        "chaotic"
+      ],
+      "palette": "dark",
+      "size": "full-page",
+      "interactivity": "click",
+      "motion": "lively",
+      "sound": false,
+      "use_when": "Pick it for a horror-leaning artist who wants the home page to feel like a cursed old computer.",
+      "pairs_with": [
+        "windows/dialog-error-popup",
+        "text-effects/corrupted-text-hover",
+        "motion/glitch-jump-cuts"
+      ]
+    },
+    "templates/haunted-house-host-guest-home": {
+      "subcategory": "fan-site-and-shrine",
+      "role": "page",
+      "era": "modern-indie",
+      "mood": [
+        "spooky",
+        "cozy",
+        "elegant"
+      ],
+      "palette": "dark",
+      "size": "full-page",
+      "interactivity": "input",
+      "motion": "none",
+      "sound": false,
+      "use_when": "Pick it for a literary or gothic-fiction fan site that greets visitors as house guests and wants a guestbook.",
+      "pairs_with": [
+        "decorations/divider-gothic-set",
+        "windows/bracket-yes-no-gate",
+        "content/realm-index-scroll"
+      ]
+    },
+    "templates/illustrated-room-hotspots": {
+      "subcategory": "scene-and-map-page",
+      "role": "page",
+      "era": "modern-indie",
+      "mood": [
+        "cozy",
+        "cute",
+        "whimsical"
+      ],
+      "palette": "pastel",
+      "size": "full-page",
+      "interactivity": "click",
+      "motion": "subtle",
+      "sound": true,
+      "use_when": "Pick it when you can draw: the whole site is entered through one picture of a room, each object a link.",
+      "pairs_with": [
+        "layouts/room-map-navigation",
+        "interactions/hover-sound-blip",
+        "navigation/named-rooms-link-hub"
+      ]
+    },
+    "templates/kawaii-desktop-card-hub": {
+      "subcategory": "desktop-and-window-page",
+      "role": "page",
+      "era": "os-nostalgia",
+      "mood": [
+        "cute",
+        "playful"
+      ],
+      "palette": "pastel",
+      "size": "full-page",
+      "interactivity": "drag",
+      "motion": "subtle",
+      "sound": true,
+      "use_when": "Pick it for a pastel home where visitors rearrange the cards themselves and switch between cute themes.",
+      "pairs_with": [
+        "windows/window-aqua-glossy",
+        "widgets/theme-switcher",
+        "widgets/moon-phase"
+      ]
+    },
+    "templates/kawaii-gate-link-directory": {
+      "subcategory": "link-directory-and-portal",
+      "role": "page",
+      "era": "y2k",
+      "mood": [
+        "cute",
+        "nostalgic"
+      ],
+      "palette": "pastel",
+      "size": "full-page",
+      "interactivity": "click",
+      "motion": "subtle",
+      "sound": true,
+      "use_when": "Pick it for a cute site with a great many pages: a content note first, then every link in one long directory.",
+      "pairs_with": [
+        "navigation/named-rooms-link-hub",
+        "social/cliques-fanlistings",
+        "layouts/splash-warning-switches"
+      ]
+    },
+    "templates/kawaii-hub-cards": {
+      "subcategory": "personal-hub",
+      "role": "page",
+      "era": "modern-indie",
+      "mood": [
+        "cute",
+        "playful"
+      ],
+      "palette": "pastel",
+      "size": "full-page",
+      "interactivity": "click",
+      "motion": "subtle",
+      "sound": false,
+      "use_when": "Pick it for a web hobbyist with pages, toys and skins to show who wants a tidy pastel map of it all.",
+      "pairs_with": [
+        "widgets/theme-switcher",
+        "layouts/index-tile-grid",
+        "decorations/pixel-icons-set"
+      ]
+    },
+    "templates/kawaii-quilt-button-hub": {
+      "subcategory": "creator-and-shop-home",
+      "role": "page",
+      "era": "y2k",
+      "mood": [
+        "cute",
+        "playful",
+        "whimsical"
+      ],
+      "palette": "pastel",
+      "size": "full-page",
+      "interactivity": "click",
+      "motion": "lively",
+      "sound": false,
+      "use_when": "Pick it for a pixel artist who wants navigation as a patchwork of square buttons rather than a text menu.",
+      "pairs_with": [
+        "decorations/pixel-icons-set",
+        "decorations/blinkie-wall-dense",
+        "layouts/index-tile-grid"
+      ]
+    },
+    "templates/keypad-device-museum": {
+      "subcategory": "archive-and-library-home",
+      "role": "page",
+      "era": "y2k",
+      "mood": [
+        "nerdy",
+        "nostalgic",
+        "playful"
+      ],
+      "palette": "muted",
+      "size": "full-page",
+      "interactivity": "click",
+      "motion": "subtle",
+      "sound": true,
+      "use_when": "Pick it for a gadget collector's site: old devices on show, each one clickable, reached by number-pad menu.",
+      "pairs_with": [
+        "interactions/hover-sound-blip",
+        "audio/soundboard-buttons",
+        "navigation/elevator-floor-nav"
+      ]
+    },
+    "templates/lace-butterfly-portal": {
+      "subcategory": "creator-and-shop-home",
+      "role": "page",
+      "era": "modern-indie",
+      "mood": [
+        "cute",
+        "elegant",
+        "dreamy"
+      ],
+      "palette": "pastel",
+      "size": "full-page",
+      "interactivity": "click",
+      "motion": "subtle",
+      "sound": false,
+      "use_when": "Pick it for an artist with several side projects who wants one frilly portal linking them, plus a tip jar.",
+      "pairs_with": [
+        "decorations/divider-lace-ribbon",
+        "content/commission-price-sheet",
+        "decorations/border-stitched"
+      ]
+    },
+    "templates/lace-sticker-sidebar-shrine": {
+      "subcategory": "personal-hub",
+      "role": "page",
+      "era": "modern-indie",
+      "mood": [
+        "cute",
+        "cozy"
+      ],
+      "palette": "pastel",
+      "size": "full-page",
+      "interactivity": "click",
+      "motion": "none",
+      "sound": false,
+      "use_when": "Pick it for a frilly hobby site that needs a real sidebar: a directory and outgoing links beside the features.",
+      "pairs_with": [
+        "decorations/divider-lace-ribbon",
+        "layouts/sidebar-left-classic",
+        "decorations/tape-corner-photo"
+      ]
+    },
+    "templates/lavender-webmistress-stacked-home": {
+      "subcategory": "personal-hub",
+      "role": "page",
+      "era": "blog-2000s",
+      "mood": [
+        "nostalgic",
+        "cute",
+        "cozy"
+      ],
+      "palette": "pastel",
+      "size": "full-page",
+      "interactivity": "input",
+      "motion": "none",
+      "sound": false,
+      "use_when": "Pick it to revive the early-2000s personal site in full: calendar, rings, cliques and an archive of old layouts.",
+      "pairs_with": [
+        "social/cliques-fanlistings",
+        "content/site-history-footnote",
+        "content/planner-weekly"
+      ]
+    },
+    "templates/lily-divider-plant-pets-column": {
+      "subcategory": "personal-hub",
+      "role": "page",
+      "era": "modern-indie",
+      "mood": [
+        "cozy",
+        "calm",
+        "cute"
+      ],
+      "palette": "pastel",
+      "size": "full-page",
+      "interactivity": "click",
+      "motion": "subtle",
+      "sound": false,
+      "use_when": "Pick it for a gentle plant-loving personal page where visitors can water something and nothing shouts.",
+      "pairs_with": [
+        "themes/theme-forest-moss",
+        "decorations/flower-garden-footer",
+        "backgrounds/fireflies"
+      ]
+    },
+    "templates/loader-dialog-panel-stack": {
+      "subcategory": "desktop-and-window-page",
+      "role": "page",
+      "era": "y2k",
+      "mood": [
+        "nerdy",
+        "edgy",
+        "playful"
+      ],
+      "palette": "dark",
+      "size": "full-page",
+      "interactivity": "click",
+      "motion": "subtle",
+      "sound": false,
+      "use_when": "Pick it for a Y2K-tech home that boots up first: a loading screen, then panels visitors can close one by one.",
+      "pairs_with": [
+        "windows/system-notice-warning-trio",
+        "content/stats-table-retro",
+        "windows/dialog-error-popup"
+      ]
+    },
+    "templates/lowercase-blog-feed-skinned-player": {
+      "subcategory": "diary-and-blog-home",
+      "role": "page",
+      "era": "blog-2000s",
+      "mood": [
+        "calm",
+        "nostalgic"
+      ],
+      "palette": "dark",
+      "size": "full-page",
+      "interactivity": "click",
+      "motion": "none",
+      "sound": true,
+      "use_when": "Pick it for a casual personal blog where the long feed of dated posts is the page and music plays alongside.",
+      "pairs_with": [
+        "audio/rack-deck-player",
+        "content/about-me-lowercase-greeting",
+        "content/changelog-update-log"
+      ]
+    },
+    "templates/magenta-console-settings-blocks": {
+      "subcategory": "terminal-and-console-page",
+      "role": "page",
+      "era": "os-nostalgia",
+      "mood": [
+        "nerdy",
+        "edgy"
+      ],
+      "palette": "neon",
+      "size": "full-page",
+      "interactivity": "input",
+      "motion": "subtle",
+      "sound": false,
+      "use_when": "Pick it when visitors should restyle the site themselves, with choices they can save and share as a string.",
+      "pairs_with": [
+        "widgets/pause-and-crt-toggles",
+        "widgets/theme-switcher",
+        "content/terminal-control-lines-epoch"
+      ]
+    },
+    "templates/map-grid-hotspot-archive": {
+      "subcategory": "scene-and-map-page",
+      "role": "page",
+      "era": "modern-indie",
+      "mood": [
+        "nerdy",
+        "calm",
+        "whimsical"
+      ],
+      "palette": "muted",
+      "size": "full-page",
+      "interactivity": "input",
+      "motion": "none",
+      "sound": false,
+      "use_when": "Pick it for a large reference site whose pages map onto places: visitors pick a square of the map to start.",
+      "pairs_with": [
+        "layouts/room-map-navigation",
+        "content/topic-room-shelves",
+        "content/library-due-card"
+      ]
+    },
+    "templates/maximalist-fandom-games-diary-log": {
+      "subcategory": "diary-and-blog-home",
+      "role": "page",
+      "era": "modern-indie",
+      "mood": [
+        "chaotic",
+        "playful",
+        "nerdy"
+      ],
+      "palette": "neon",
+      "size": "full-page",
+      "interactivity": "click",
+      "motion": "subtle",
+      "sound": false,
+      "use_when": "Pick it for a fan who logs games by the quarter and likes every corner of the page filled.",
+      "pairs_with": [
+        "layouts/game-log-diary",
+        "social/currently-games-finished-tally",
+        "decorations/button-cluster-88x31"
+      ]
+    },
+    "templates/maximalist-fog-door-widget-stack": {
+      "subcategory": "widget-stack-home",
+      "role": "page",
+      "era": "web-90s",
+      "mood": [
+        "chaotic",
+        "loud",
+        "nostalgic"
+      ],
+      "palette": "dark",
+      "size": "full-page",
+      "interactivity": "input",
+      "motion": "lively",
+      "sound": true,
+      "use_when": "Pick it for a more-is-more home behind a moody entrance: dozens of buttons, stamps and playable toys.",
+      "pairs_with": [
+        "decorations/button-cluster-88x31",
+        "social/hotel-lobby-chatbox",
+        "decorations/border-gradient-frame"
+      ]
+    },
+    "templates/miami-neon-palm-banner-column": {
+      "subcategory": "personal-hub",
+      "role": "page",
+      "era": "microblog-2010s",
+      "mood": [
+        "nostalgic",
+        "dreamy"
+      ],
+      "palette": "neon",
+      "size": "full-page",
+      "interactivity": "click",
+      "motion": "subtle",
+      "sound": false,
+      "use_when": "Pick it for a short nostalgic home page that wants one glowing sign as its centrepiece and little else.",
+      "pairs_with": [
+        "text-effects/neon-oval-palm-sign",
+        "motion/flicker-neon",
+        "themes/theme-vaporwave"
+      ]
+    },
+    "templates/microblog-scrapbook-gif-wall": {
+      "subcategory": "widget-stack-home",
+      "role": "page",
+      "era": "microblog-2010s",
+      "mood": [
+        "chaotic",
+        "nostalgic",
+        "playful"
+      ],
+      "palette": "pastel",
+      "size": "full-page",
+      "interactivity": "click",
+      "motion": "lively",
+      "sound": true,
+      "use_when": "Pick it for a collage-minded page whose heart is a huge wall of tiny animations beside lists and a tracklist.",
+      "pairs_with": [
+        "media/polaroid-stack",
+        "audio/mixtape-zine-card",
+        "backgrounds/halftone-dots"
+      ]
+    },
+    "templates/midnight-indigo-toy-hub": {
+      "subcategory": "personal-hub",
+      "role": "page",
+      "era": "modern-indie",
+      "mood": [
+        "playful",
+        "dreamy",
+        "whimsical"
+      ],
+      "palette": "dark",
+      "size": "full-page",
+      "interactivity": "click",
+      "motion": "lively",
+      "sound": true,
+      "use_when": "Pick it for a playful night-themed hub where each section is an animated door and visitors can calm it down.",
+      "pairs_with": [
+        "themes/theme-starry-space",
+        "backgrounds/starfield-warp-canvas",
+        "widgets/pause-and-crt-toggles"
+      ]
+    },
+    "templates/minimal-fan-text-nav-cd-button-row": {
+      "subcategory": "fan-site-and-shrine",
+      "role": "page",
+      "era": "modern-indie",
+      "mood": [
+        "calm",
+        "cute",
+        "dreamy"
+      ],
+      "palette": "dark",
+      "size": "full-page",
+      "interactivity": "click",
+      "motion": "subtle",
+      "sound": true,
+      "use_when": "Pick it for a small, soft fan page that needs only a few links, one song and a picture.",
+      "pairs_with": [
+        "audio/plain-link-theme-cover",
+        "decorations/divider-stars-sparkle",
+        "decorations/button-cluster-88x31"
+      ]
+    },
+    "templates/moonlit-gif-divider-centered-column": {
+      "subcategory": "personal-hub",
+      "role": "page",
+      "era": "modern-indie",
+      "mood": [
+        "calm",
+        "dreamy",
+        "melancholy"
+      ],
+      "palette": "dark",
+      "size": "full-page",
+      "interactivity": "click",
+      "motion": "subtle",
+      "sound": false,
+      "use_when": "Pick it for a quiet night-themed personal page with room to breathe: a welcome, an update log and one video.",
+      "pairs_with": [
+        "widgets/moon-phase",
+        "decorations/divider-stars-sparkle",
+        "themes/theme-starry-space"
+      ]
+    }
+  }
+}

@@ -1,0 +1,26 @@
+{
+  "id": "social/last-updated-format-key-stamp",
+  "name": "Last updated stamp with format key",
+  "category": "social",
+  "pattern": "last-updated-stamp",
+  "summary": "A rubber-stamped 'Last Updated' date with its date format spelled out in brackets, a format switcher and a tiny change log.",
+  "tags": ["last-updated", "date", "stamp", "status", "changelog"],
+  "aesthetics": ["web1", "90s", "handmade"],
+  "provenance": "observed",
+  "sources": [{"site": "tapeykatt.neocities.org", "url": "https://tapeykatt.neocities.org/", "note": "A 'Last Updated' line on a splash page with the date's format written out in brackets beside it."}],
+  "tokens": {
+    "--ik-paper": "card background",
+    "--ik-ink": "main text colour",
+    "--ik-stamp": "stamped date colour",
+    "--ik-accent": "heading, button and shadow colour",
+    "--ik-border": "border and divider colour",
+    "--ik-muted": "small print colour",
+    "--ik-font-head": "heading and date font",
+    "--ik-font-body": "body font",
+    "--ik-date-size": "size of the stamped date"
+  },
+  "slots": ["kicker line", "title", "date (data-ik-date, YYYY-MM-DD)", "aside note", "change log entries"],
+  "js": true,
+  "motion": "none",
+  "a11y": "The format switcher is a real button with a visible focus ring; the date is plain text so screen readers read it; nothing animates beyond a press nudge."
+}

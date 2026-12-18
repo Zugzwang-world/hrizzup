@@ -1,0 +1,802 @@
+{
+  "category": "media",
+  "subcategories": {
+    "thumbnail-galleries": "Grids and walls of small pictures that open larger or lead somewhere: the everyday way to show a set of images.",
+    "slideshows-and-carousels": "One picture at a time, stepped through or advancing by itself: strips, shelves, cubes and projectors.",
+    "albums-and-snapshots": "Photos presented as keepsakes you handle: bound albums, piles of instant prints, booth strips.",
+    "featured-picture": "A single picture given pride of place and swapped on a schedule, with a way back to earlier picks.",
+    "hotspots-and-maps": "One picture with parts you can point at or click to read more: annotated scenes, tours and charts.",
+    "compare-and-zoom": "Tools for looking closely at a single image: sliding between two versions, zooming, panning, focusing.",
+    "video-players": "Frames and shelves for video clips, from a plain click-to-load poster to televisions and tape decks.",
+    "live-cams": "Boxes that look like a live camera feed, with status lights, timestamps and viewer counts.",
+    "animation-walls": "Walls and strips of many tiny looping animations, shown together as a collection.",
+    "pixel-art-and-sprites": "Viewers and shelves made for pixel art: crisp scaling, palettes, sprite sheets and icon hoards.",
+    "drawing-and-stickers": "Pictures the visitor adds to: canvases to scribble on and stickers to peel and place."
+  },
+  "items": {
+    "media/animated-tile-wall": {
+      "subcategory": "animation-walls",
+      "role": "section",
+      "era": "web-90s",
+      "mood": [
+        "nostalgic",
+        "playful",
+        "loud"
+      ],
+      "palette": "brights",
+      "size": "medium",
+      "interactivity": "click",
+      "motion": "lively",
+      "sound": false,
+      "use_when": "Pick it for a freebies or graphics page that hands out a small labelled set of loops and must let visitors stop each one.",
+      "pairs_with": [
+        "content/free-gif-and-sound-vault",
+        "interactions/animation-freeze-switch",
+        "decorations/construction-sign-wip"
+      ]
+    },
+    "media/art-gallery-wall": {
+      "subcategory": "thumbnail-galleries",
+      "role": "section",
+      "era": "modern-indie",
+      "mood": [
+        "elegant",
+        "calm"
+      ],
+      "palette": "dark",
+      "size": "large",
+      "interactivity": "click",
+      "motion": "subtle",
+      "sound": false,
+      "use_when": "Pick it for a handful of finished artworks that deserve a hushed museum setting, each with its own placard and artist's note.",
+      "pairs_with": [
+        "backgrounds/spotlight-follow",
+        "decorations/photo-frames-set",
+        "content/credits-art-source-lines"
+      ]
+    },
+    "media/before-after-slider": {
+      "subcategory": "compare-and-zoom",
+      "role": "section",
+      "era": "modern-indie",
+      "mood": [
+        "cozy",
+        "playful"
+      ],
+      "palette": "earthy",
+      "size": "medium",
+      "interactivity": "drag",
+      "motion": "none",
+      "sound": false,
+      "use_when": "Pick it for a makeover, restoration or redraw post where the whole point is how far one thing has come.",
+      "pairs_with": [
+        "content/sticky-notes",
+        "decorations/tape-corner-photo",
+        "content/index-cards"
+      ]
+    },
+    "media/carousel-coverflow": {
+      "subcategory": "slideshows-and-carousels",
+      "role": "section",
+      "era": "os-nostalgia",
+      "mood": [
+        "nostalgic",
+        "elegant"
+      ],
+      "palette": "dark",
+      "size": "large",
+      "interactivity": "click",
+      "motion": "subtle",
+      "sound": false,
+      "use_when": "Pick it for a music or collection page where a few covers deserve a showy shelf to flick through instead of a flat grid.",
+      "pairs_with": [
+        "audio/player-clickwheel",
+        "windows/window-aqua-glossy",
+        "navigation/icon-dock"
+      ]
+    },
+    "media/click-grid-region-map": {
+      "subcategory": "hotspots-and-maps",
+      "role": "section",
+      "era": "modern-indie",
+      "mood": [
+        "whimsical",
+        "cozy"
+      ],
+      "palette": "muted",
+      "size": "large",
+      "interactivity": "click",
+      "motion": "subtle",
+      "sound": false,
+      "use_when": "Pick it when one big map or picture should act as the menu, every square opening its own close-up and note.",
+      "pairs_with": [
+        "media/zoom-pan-viewer",
+        "content/travel-log",
+        "layouts/open-book-spread"
+      ]
+    },
+    "media/cube-gallery-3d": {
+      "subcategory": "slideshows-and-carousels",
+      "role": "section",
+      "era": "y2k",
+      "mood": [
+        "dreamy",
+        "playful"
+      ],
+      "palette": "neon",
+      "size": "medium",
+      "interactivity": "drag",
+      "motion": "lively",
+      "sound": false,
+      "use_when": "Pick it when six pictures are all you have and the page wants a spinning showpiece more than an easy-to-scan gallery.",
+      "pairs_with": [
+        "themes/theme-vaporwave",
+        "text-effects/chrome-metal-text",
+        "motion/hover-tilt-3d"
+      ]
+    },
+    "media/dense-thumb-grid": {
+      "subcategory": "thumbnail-galleries",
+      "role": "section",
+      "era": "modern-indie",
+      "mood": [
+        "nerdy",
+        "chaotic"
+      ],
+      "palette": "dark",
+      "size": "large",
+      "interactivity": "click",
+      "motion": "none",
+      "sound": false,
+      "use_when": "Pick it for a portfolio index with dozens of projects, where sheer quantity is the charm and captions would slow people down.",
+      "pairs_with": [
+        "themes/theme-terminal-green",
+        "templates/pixel-hub-sitemap",
+        "content/version-status-line"
+      ]
+    },
+    "media/film-strip-gallery": {
+      "subcategory": "slideshows-and-carousels",
+      "role": "section",
+      "era": "pre-web",
+      "mood": [
+        "nostalgic",
+        "cozy"
+      ],
+      "palette": "muted",
+      "size": "medium",
+      "interactivity": "click",
+      "motion": "subtle",
+      "sound": false,
+      "use_when": "Pick it for one trip or one day told in order, where the pictures belong together as a single roll and not a mixed gallery.",
+      "pairs_with": [
+        "content/travel-log",
+        "content/postcard",
+        "media/photo-album-flip"
+      ]
+    },
+    "media/gif-tile-flow": {
+      "subcategory": "animation-walls",
+      "role": "page",
+      "era": "web-90s",
+      "mood": [
+        "chaotic",
+        "loud"
+      ],
+      "palette": "neon",
+      "size": "full-page",
+      "interactivity": "click",
+      "motion": "lively",
+      "sound": false,
+      "use_when": "Pick it for a page that is nothing but eye candy: a collector's wall of loops with no text to read and no order to follow.",
+      "pairs_with": [
+        "interactions/animation-freeze-switch",
+        "decorations/animated-sprite-pile",
+        "backgrounds/scrolling-tile-diagonal"
+      ]
+    },
+    "media/handheld-clip-carousel": {
+      "subcategory": "video-players",
+      "role": "section",
+      "era": "pre-web",
+      "mood": [
+        "nostalgic",
+        "nerdy"
+      ],
+      "palette": "dark",
+      "size": "medium",
+      "interactivity": "click",
+      "motion": "subtle",
+      "sound": false,
+      "use_when": "Pick it for a small set of clips on a gaming-flavoured site, where browsing should feel like thumbing through a console menu.",
+      "pairs_with": [
+        "content/featured-game-flipper",
+        "layouts/game-notes-shelf",
+        "forms/buttons-glossy-set"
+      ]
+    },
+    "media/hover-hint-scene-hotspots": {
+      "subcategory": "hotspots-and-maps",
+      "role": "section",
+      "era": "modern-indie",
+      "mood": [
+        "cozy",
+        "whimsical"
+      ],
+      "palette": "muted",
+      "size": "large",
+      "interactivity": "hover",
+      "motion": "subtle",
+      "sound": false,
+      "use_when": "Pick it when an illustrated room should tell its stories gently and first-time visitors need a nudge to start pointing at things.",
+      "pairs_with": [
+        "templates/illustrated-room-hotspots",
+        "layouts/room-map-navigation",
+        "interactions/hidden-secret-link"
+      ]
+    },
+    "media/image-hotspots": {
+      "subcategory": "hotspots-and-maps",
+      "role": "section",
+      "era": "modern-indie",
+      "mood": [
+        "playful",
+        "cozy"
+      ],
+      "palette": "muted",
+      "size": "medium",
+      "interactivity": "click",
+      "motion": "subtle",
+      "sound": false,
+      "use_when": "Pick it to annotate a single photo or drawing, such as a desk or room tour, with numbered notes that also read as a plain list.",
+      "pairs_with": [
+        "content/sticky-notes",
+        "decorations/tape-corner-photo",
+        "media/hover-hint-scene-hotspots"
+      ]
+    },
+    "media/lost-and-found-box-grid": {
+      "subcategory": "thumbnail-galleries",
+      "role": "section",
+      "era": "modern-indie",
+      "mood": [
+        "whimsical",
+        "cozy",
+        "playful"
+      ],
+      "palette": "earthy",
+      "size": "medium",
+      "interactivity": "click",
+      "motion": "none",
+      "sound": false,
+      "use_when": "Pick it for a small set of odd finds or giveaways where each item needs a tag and a story but no full-size view.",
+      "pairs_with": [
+        "content/index-cards",
+        "interactions/footer-trinket-door",
+        "content/creature-thumbnail-grid"
+      ]
+    },
+    "media/masonry-gallery": {
+      "subcategory": "thumbnail-galleries",
+      "role": "section",
+      "era": "modern-indie",
+      "mood": [
+        "cozy",
+        "nostalgic"
+      ],
+      "palette": "earthy",
+      "size": "large",
+      "interactivity": "click",
+      "motion": "none",
+      "sound": false,
+      "use_when": "Pick it for a mixed bag of photos in different shapes that visitors will want to filter by tag and then step through.",
+      "pairs_with": [
+        "decorations/tape-corner-photo",
+        "content/sticky-notes",
+        "media/polaroid-stack"
+      ]
+    },
+    "media/month-banner-photo-card": {
+      "subcategory": "featured-picture",
+      "role": "section",
+      "era": "modern-indie",
+      "mood": [
+        "cute",
+        "cozy"
+      ],
+      "palette": "pastel",
+      "size": "medium",
+      "interactivity": "click",
+      "motion": "subtle",
+      "sound": false,
+      "use_when": "Pick it for a home page that wants one fresh photo each month up top, with a nudge onwards to the full album.",
+      "pairs_with": [
+        "content/weekly-spotlight-box",
+        "media/photo-album-flip",
+        "social/last-updated-stamp"
+      ]
+    },
+    "media/muted-livestream-box": {
+      "subcategory": "live-cams",
+      "role": "section",
+      "era": "modern-indie",
+      "mood": [
+        "cozy",
+        "calm"
+      ],
+      "palette": "dark",
+      "size": "medium",
+      "interactivity": "click",
+      "motion": "subtle",
+      "sound": true,
+      "use_when": "Pick it for a streamer or pet-cam home page where the live picture sits quietly among other boxes until someone unmutes it.",
+      "pairs_with": [
+        "templates/streamer-status-chat-wip-blocks",
+        "social/chatbox-shoutbox",
+        "media/webcam-frame"
+      ]
+    },
+    "media/paint-forest-doodle": {
+      "subcategory": "drawing-and-stickers",
+      "role": "section",
+      "era": "os-nostalgia",
+      "mood": [
+        "nostalgic",
+        "playful"
+      ],
+      "palette": "brights",
+      "size": "medium",
+      "interactivity": "drag",
+      "motion": "none",
+      "sound": false,
+      "use_when": "Pick it for an about or art page that jokes about its own drawing skills and invites visitors to scribble on top.",
+      "pairs_with": [
+        "windows/window-win9x",
+        "navigation/taskbar-start-nav",
+        "content/credits-art-source-lines"
+      ]
+    },
+    "media/photo-album-flip": {
+      "subcategory": "albums-and-snapshots",
+      "role": "section",
+      "era": "pre-web",
+      "mood": [
+        "cozy",
+        "nostalgic"
+      ],
+      "palette": "muted",
+      "size": "large",
+      "interactivity": "click",
+      "motion": "subtle",
+      "sound": false,
+      "use_when": "Pick it for family or holiday photos meant to be turned through slowly in order, a few captioned prints to a page.",
+      "pairs_with": [
+        "layouts/open-book-spread",
+        "decorations/tape-corner-photo",
+        "content/travel-log"
+      ]
+    },
+    "media/photo-lightbox": {
+      "subcategory": "thumbnail-galleries",
+      "role": "section",
+      "era": "modern-indie",
+      "mood": [
+        "calm",
+        "cute"
+      ],
+      "palette": "muted",
+      "size": "medium",
+      "interactivity": "click",
+      "motion": "subtle",
+      "sound": false,
+      "use_when": "Pick it as the dependable default gallery: a few rows of thumbnails that open big, with arrow keys and nothing to learn.",
+      "pairs_with": [
+        "decorations/photo-frames-set",
+        "layouts/diary-journal-page",
+        "content/credits-art-source-lines"
+      ]
+    },
+    "media/photobooth-strip": {
+      "subcategory": "albums-and-snapshots",
+      "role": "section",
+      "era": "pre-web",
+      "mood": [
+        "playful",
+        "nostalgic"
+      ],
+      "palette": "brights",
+      "size": "medium",
+      "interactivity": "click",
+      "motion": "subtle",
+      "sound": false,
+      "use_when": "Pick it for a friends or about page that wants some ceremony: visitors press start and watch four silly frames develop.",
+      "pairs_with": [
+        "media/polaroid-stack",
+        "social/four-avatar-about-strip",
+        "decorations/tape-corner-photo"
+      ]
+    },
+    "media/pixel-art-showcase": {
+      "subcategory": "pixel-art-and-sprites",
+      "role": "section",
+      "era": "os-nostalgia",
+      "mood": [
+        "nerdy",
+        "playful"
+      ],
+      "palette": "dark",
+      "size": "medium",
+      "interactivity": "click",
+      "motion": "none",
+      "sound": false,
+      "use_when": "Pick it to show a few small sprites at crisp scale when the palette and the pixel grid are part of what people should see.",
+      "pairs_with": [
+        "media/sprite-animation-viewer",
+        "decorations/divider-pixel-set",
+        "layouts/game-log-diary"
+      ]
+    },
+    "media/pixel-thumb-toybox": {
+      "subcategory": "pixel-art-and-sprites",
+      "role": "section",
+      "era": "y2k",
+      "mood": [
+        "cute",
+        "playful"
+      ],
+      "palette": "brights",
+      "size": "large",
+      "interactivity": "click",
+      "motion": "none",
+      "sound": false,
+      "use_when": "Pick it for a big hoard of tiny pixel icons that each link somewhere, when collecting them should feel like a small game.",
+      "pairs_with": [
+        "decorations/divider-pixel-set",
+        "widgets/inventory-tabbed-pages",
+        "toys/virtual-pet"
+      ]
+    },
+    "media/polaroid-stack": {
+      "subcategory": "albums-and-snapshots",
+      "role": "section",
+      "era": "pre-web",
+      "mood": [
+        "cozy",
+        "nostalgic"
+      ],
+      "palette": "earthy",
+      "size": "medium",
+      "interactivity": "click",
+      "motion": "subtle",
+      "sound": false,
+      "use_when": "Pick it when space is tight and a handful of captioned snapshots should share one spot, leafed through like a pile on a desk.",
+      "pairs_with": [
+        "decorations/tape-corner-photo",
+        "content/postcard",
+        "media/masonry-gallery"
+      ]
+    },
+    "media/screenshot-gallery-retro": {
+      "subcategory": "thumbnail-galleries",
+      "role": "section",
+      "era": "os-nostalgia",
+      "mood": [
+        "nostalgic",
+        "nerdy"
+      ],
+      "palette": "brights",
+      "size": "large",
+      "interactivity": "click",
+      "motion": "subtle",
+      "sound": false,
+      "use_when": "Pick it for a game fan page or dev log where screenshots need captions, view counts and the feel of an old desktop program.",
+      "pairs_with": [
+        "windows/window-win9x",
+        "layouts/game-log-diary",
+        "social/hit-counter-odometer"
+      ]
+    },
+    "media/sketchbook-pages": {
+      "subcategory": "drawing-and-stickers",
+      "role": "section",
+      "era": "pre-web",
+      "mood": [
+        "cozy",
+        "whimsical"
+      ],
+      "palette": "muted",
+      "size": "large",
+      "interactivity": "drag",
+      "motion": "none",
+      "sound": false,
+      "use_when": "Pick it for an artist's page that shows rough pencil work and wants visitors to leave a doodle of their own beside it.",
+      "pairs_with": [
+        "layouts/open-book-spread",
+        "decorations/signature-squiggle",
+        "text-effects/handwriting-draw"
+      ]
+    },
+    "media/slide-projector": {
+      "subcategory": "slideshows-and-carousels",
+      "role": "section",
+      "era": "pre-web",
+      "mood": [
+        "nostalgic",
+        "cozy",
+        "dreamy"
+      ],
+      "palette": "dark",
+      "size": "large",
+      "interactivity": "click",
+      "motion": "subtle",
+      "sound": true,
+      "use_when": "Pick it for old family or travel pictures that suit a darkened room and a slow, one-at-a-time evening showing.",
+      "pairs_with": [
+        "media/photo-album-flip",
+        "content/travel-log",
+        "audio/player-vinyl-turntable"
+      ]
+    },
+    "media/slideshow-fade": {
+      "subcategory": "slideshows-and-carousels",
+      "role": "section",
+      "era": "y2k",
+      "mood": [
+        "dreamy",
+        "calm"
+      ],
+      "palette": "pastel",
+      "size": "medium",
+      "interactivity": "click",
+      "motion": "subtle",
+      "sound": false,
+      "use_when": "Pick it when pictures should change by themselves beside the text while visitors read, with pause and dots for the curious.",
+      "pairs_with": [
+        "themes/theme-vaporwave",
+        "audio/now-playing-card",
+        "decorations/titlebar-rainbow-sparkle"
+      ]
+    },
+    "media/sprite-animation-viewer": {
+      "subcategory": "pixel-art-and-sprites",
+      "role": "section",
+      "era": "modern-indie",
+      "mood": [
+        "nerdy",
+        "playful"
+      ],
+      "palette": "dark",
+      "size": "medium",
+      "interactivity": "click",
+      "motion": "lively",
+      "sound": false,
+      "use_when": "Pick it for a game dev log that needs to show a character's walk, hop and idle cycles frame by frame, at any speed.",
+      "pairs_with": [
+        "media/pixel-art-showcase",
+        "layouts/game-log-diary",
+        "motion/conveyor-steps"
+      ]
+    },
+    "media/sticker-sheet": {
+      "subcategory": "drawing-and-stickers",
+      "role": "section",
+      "era": "modern-indie",
+      "mood": [
+        "cute",
+        "playful"
+      ],
+      "palette": "brights",
+      "size": "medium",
+      "interactivity": "drag",
+      "motion": "subtle",
+      "sound": false,
+      "use_when": "Pick it as a play corner where visitors decorate something with your stickers and find their arrangement kept for next time.",
+      "pairs_with": [
+        "interactions/critter-row-drag",
+        "text-effects/sticker-outline-text",
+        "content/fave-list-icons"
+      ]
+    },
+    "media/tv-crt-video-frame": {
+      "subcategory": "video-players",
+      "role": "section",
+      "era": "pre-web",
+      "mood": [
+        "nostalgic",
+        "cozy"
+      ],
+      "palette": "earthy",
+      "size": "large",
+      "interactivity": "click",
+      "motion": "subtle",
+      "sound": false,
+      "use_when": "Pick it when a few short clips or loops should feel like channel-hopping on the family set, not pressing play on a player.",
+      "pairs_with": [
+        "media/vhs-osd-overlay",
+        "windows/crt-monitor-frame",
+        "widgets/pause-and-crt-toggles"
+      ]
+    },
+    "media/twenty-one-thumb-art-index": {
+      "subcategory": "thumbnail-galleries",
+      "role": "section",
+      "era": "modern-indie",
+      "mood": [
+        "cute",
+        "cozy"
+      ],
+      "palette": "brights",
+      "size": "large",
+      "interactivity": "click",
+      "motion": "none",
+      "sound": false,
+      "use_when": "Pick it for an art portfolio of a couple of dozen titled pieces where each needs its medium and year shown in the viewer.",
+      "pairs_with": [
+        "content/index-cards-thumb-blurb-grid",
+        "decorations/tape-corner-photo",
+        "content/commission-price-sheet"
+      ]
+    },
+    "media/unlabelled-sprite-tile-strip": {
+      "subcategory": "animation-walls",
+      "role": "section",
+      "era": "y2k",
+      "mood": [
+        "playful",
+        "whimsical",
+        "nerdy"
+      ],
+      "palette": "brights",
+      "size": "medium",
+      "interactivity": "input",
+      "motion": "lively",
+      "sound": false,
+      "use_when": "Pick it for a pile of little animated characters with no names or credits, when letting visitors christen them is half the fun.",
+      "pairs_with": [
+        "decorations/animated-sprite-pile",
+        "toys/sprite-pet-from-address",
+        "decorations/divider-pixel-set"
+      ]
+    },
+    "media/vhs-osd-overlay": {
+      "subcategory": "video-players",
+      "role": "section",
+      "era": "pre-web",
+      "mood": [
+        "nostalgic",
+        "dreamy"
+      ],
+      "palette": "brights",
+      "size": "large",
+      "interactivity": "click",
+      "motion": "subtle",
+      "sound": false,
+      "use_when": "Pick it to dress home-movie footage or a looping scene as an old tape recording, with deck buttons that change the picture.",
+      "pairs_with": [
+        "media/tv-crt-video-frame",
+        "widgets/pause-and-crt-toggles",
+        "windows/crt-monitor-frame"
+      ]
+    },
+    "media/video-embed-facade": {
+      "subcategory": "video-players",
+      "role": "section",
+      "era": "modern-indie",
+      "mood": [
+        "calm",
+        "cozy"
+      ],
+      "palette": "dark",
+      "size": "medium",
+      "interactivity": "click",
+      "motion": "subtle",
+      "sound": false,
+      "use_when": "Pick it inside a blog post or log entry on a lightweight site, so the player costs nothing until a reader asks for it.",
+      "pairs_with": [
+        "content/blog-dated-posts-search",
+        "layouts/diary-journal-page",
+        "media/video-highlights-shelf"
+      ]
+    },
+    "media/video-highlights-shelf": {
+      "subcategory": "video-players",
+      "role": "section",
+      "era": "modern-indie",
+      "mood": [
+        "cozy",
+        "playful"
+      ],
+      "palette": "earthy",
+      "size": "medium",
+      "interactivity": "click",
+      "motion": "subtle",
+      "sound": false,
+      "use_when": "Pick it for a creator's home page that shows off three or four best clips and points to wherever the full videos live.",
+      "pairs_with": [
+        "social/contact-links-card",
+        "content/weekly-spotlight-box",
+        "media/video-embed-facade"
+      ]
+    },
+    "media/viewfinder-camera-frame": {
+      "subcategory": "compare-and-zoom",
+      "role": "section",
+      "era": "modern-indie",
+      "mood": [
+        "nerdy",
+        "calm"
+      ],
+      "palette": "dark",
+      "size": "large",
+      "interactivity": "click",
+      "motion": "subtle",
+      "sound": false,
+      "use_when": "Pick it for a photography page where one hero picture should be explored like a camera, with focus, zoom and a shutter.",
+      "pairs_with": [
+        "media/film-strip-gallery",
+        "themes/theme-terminal-green",
+        "widgets/site-settings-panel"
+      ]
+    },
+    "media/webcam-frame": {
+      "subcategory": "live-cams",
+      "role": "section",
+      "era": "web-90s",
+      "mood": [
+        "nostalgic",
+        "nerdy"
+      ],
+      "palette": "muted",
+      "size": "small",
+      "interactivity": "click",
+      "motion": "subtle",
+      "sound": false,
+      "use_when": "Pick it for a nostalgic personal page that wants the old refresh-every-few-seconds cam window with no real camera behind it.",
+      "pairs_with": [
+        "windows/window-win9x",
+        "social/visitor-stats-box",
+        "media/muted-livestream-box"
+      ]
+    },
+    "media/weekly-pick-frame": {
+      "subcategory": "featured-picture",
+      "role": "section",
+      "era": "modern-indie",
+      "mood": [
+        "cozy",
+        "elegant"
+      ],
+      "palette": "earthy",
+      "size": "medium",
+      "interactivity": "click",
+      "motion": "subtle",
+      "sound": false,
+      "use_when": "Pick it when one picture a week gets pride of place and visitors should be able to walk back through earlier weeks' picks.",
+      "pairs_with": [
+        "content/weekly-spotlight-box",
+        "audio/song-of-the-week-update",
+        "decorations/photo-frames-set"
+      ]
+    },
+    "media/zoom-pan-viewer": {
+      "subcategory": "compare-and-zoom",
+      "role": "section",
+      "era": "timeless",
+      "mood": [
+        "elegant",
+        "whimsical"
+      ],
+      "palette": "earthy",
+      "size": "large",
+      "interactivity": "drag",
+      "motion": "none",
+      "sound": false,
+      "use_when": "Pick it for one large, detailed image such as a map, chart or scan that visitors need to zoom into and drag around.",
+      "pairs_with": [
+        "media/click-grid-region-map",
+        "content/travel-log",
+        "themes/theme-library-archive"
+      ]
+    }
+  }
+}

@@ -1,0 +1,520 @@
+{
+  "category": "forms",
+  "subcategories": {
+    "buttons": "Push-button families for calls to action, menus and dressed-up links.",
+    "text-fields": "Boxes a visitor types into: single lines, long messages, tags and search.",
+    "choices-and-toggles": "Controls for picking from options or switching something on and off.",
+    "sliders-steppers-ratings": "Controls that set an amount: a level, a count or a score.",
+    "ready-made-forms": "Whole forms and form steps with one job: write in, sign in, prove you are human, hand over a file.",
+    "loading-and-notices": "Feedback while or after something happens: progress, waiting animations and pop-up notices.",
+    "hints-and-scrollbars": "Small interface furniture around controls: hover hints and styled scroll panes."
+  },
+  "items": {
+    "forms/buttons-bevel-set": {
+      "subcategory": "buttons",
+      "role": "utility",
+      "era": "os-nostalgia",
+      "mood": [
+        "nostalgic",
+        "nerdy"
+      ],
+      "palette": "muted",
+      "size": "tiny",
+      "interactivity": "click",
+      "motion": "none",
+      "sound": false,
+      "use_when": "Pick it when a page should behave like an old desktop dialog: Save and Cancel buttons and toolbar squares that stay pushed in.",
+      "pairs_with": [
+        "windows/dialog-confirm-yes-no",
+        "forms/toast-alerts-retro",
+        "forms/inputs-inset-set",
+        "windows/notepad-app"
+      ]
+    },
+    "forms/buttons-glossy-set": {
+      "subcategory": "buttons",
+      "role": "utility",
+      "era": "y2k",
+      "mood": [
+        "playful",
+        "cute",
+        "loud"
+      ],
+      "palette": "brights",
+      "size": "tiny",
+      "interactivity": "click",
+      "motion": "subtle",
+      "sound": false,
+      "use_when": "Pick it for shiny candy-coloured calls to action on a glossy 2000s fan site, download page or splash screen.",
+      "pairs_with": [
+        "decorations/glitter-shimmer-box",
+        "decorations/border-gradient-frame",
+        "audio/player-clickwheel",
+        "content/trading-card-holo"
+      ]
+    },
+    "forms/buttons-pixel-set": {
+      "subcategory": "buttons",
+      "role": "utility",
+      "era": "pre-web",
+      "mood": [
+        "playful",
+        "nerdy",
+        "nostalgic"
+      ],
+      "palette": "brights",
+      "size": "tiny",
+      "interactivity": "click",
+      "motion": "none",
+      "sound": false,
+      "use_when": "Pick it for the start menu of a game page or a pixel-art site where every link should clunk like an arcade button.",
+      "pairs_with": [
+        "content/faq-pixel-quest-menu",
+        "content/featured-game-flipper",
+        "backgrounds/starfield-warp-canvas",
+        "audio/soundboard-buttons"
+      ]
+    },
+    "forms/buttons-sticker-pill-set": {
+      "subcategory": "buttons",
+      "role": "utility",
+      "era": "modern-indie",
+      "mood": [
+        "playful",
+        "cute",
+        "whimsical"
+      ],
+      "palette": "pastel",
+      "size": "tiny",
+      "interactivity": "click",
+      "motion": "subtle",
+      "sound": false,
+      "use_when": "Pick it for tag links, issue links and small calls to action on a zine, shop or collage-style personal site.",
+      "pairs_with": [
+        "backgrounds/paper-patterns-set",
+        "backgrounds/halftone-dots",
+        "audio/mixtape-zine-card",
+        "forms/textarea-lined-paper"
+      ]
+    },
+    "forms/captcha-joke": {
+      "subcategory": "ready-made-forms",
+      "role": "section",
+      "era": "blog-2000s",
+      "mood": [
+        "playful",
+        "whimsical",
+        "cozy"
+      ],
+      "palette": "earthy",
+      "size": "small",
+      "interactivity": "click",
+      "motion": "subtle",
+      "sound": false,
+      "use_when": "Pick it to put a joke human check in front of a guestbook or comment box when the site wants a laugh, not real spam protection.",
+      "pairs_with": [
+        "social/guestbook-classic",
+        "forms/textarea-lined-paper",
+        "forms/contact-form"
+      ]
+    },
+    "forms/checkbox-radio-custom": {
+      "subcategory": "choices-and-toggles",
+      "role": "utility",
+      "era": "y2k",
+      "mood": [
+        "cute",
+        "playful"
+      ],
+      "palette": "pastel",
+      "size": "tiny",
+      "interactivity": "click",
+      "motion": "subtle",
+      "sound": false,
+      "use_when": "Pick it for surveys, quizzes and checklists on a cute site where plain ticks and dots would break the look; it needs no script.",
+      "pairs_with": [
+        "forms/rating-input-hearts",
+        "widgets/quiz-personality",
+        "content/fave-list-icons",
+        "backgrounds/tile-patterns-set"
+      ]
+    },
+    "forms/colour-swatch-picker": {
+      "subcategory": "choices-and-toggles",
+      "role": "section",
+      "era": "os-nostalgia",
+      "mood": [
+        "nostalgic",
+        "playful",
+        "nerdy"
+      ],
+      "palette": "rainbow",
+      "size": "small",
+      "interactivity": "click",
+      "motion": "none",
+      "sound": false,
+      "use_when": "Pick it to let visitors repaint a page or choose a theme colour from a fixed palette, in the manner of an old paint program.",
+      "pairs_with": [
+        "windows/paint-app-window",
+        "widgets/theme-switcher",
+        "forms/buttons-bevel-set"
+      ]
+    },
+    "forms/contact-form": {
+      "subcategory": "ready-made-forms",
+      "role": "section",
+      "era": "modern-indie",
+      "mood": [
+        "cozy",
+        "whimsical",
+        "calm"
+      ],
+      "palette": "muted",
+      "size": "medium",
+      "interactivity": "input",
+      "motion": "subtle",
+      "sound": false,
+      "use_when": "Pick it as the write-to-me page of a personal site that wants sending a message to feel like posting a letter.",
+      "pairs_with": [
+        "forms/textarea-lined-paper",
+        "forms/file-drop-zone",
+        "backgrounds/paper-patterns-set"
+      ]
+    },
+    "forms/file-drop-zone": {
+      "subcategory": "ready-made-forms",
+      "role": "section",
+      "era": "modern-indie",
+      "mood": [
+        "playful",
+        "whimsical",
+        "cozy"
+      ],
+      "palette": "earthy",
+      "size": "medium",
+      "interactivity": "drag",
+      "motion": "subtle",
+      "sound": false,
+      "use_when": "Pick it where visitors hand over files, such as fan art for a submissions page, and should watch each one queue up.",
+      "pairs_with": [
+        "forms/contact-form",
+        "forms/progress-bars-set",
+        "backgrounds/paper-patterns-set"
+      ]
+    },
+    "forms/inputs-inset-set": {
+      "subcategory": "text-fields",
+      "role": "utility",
+      "era": "web-90s",
+      "mood": [
+        "nostalgic",
+        "cozy"
+      ],
+      "palette": "pastel",
+      "size": "small",
+      "interactivity": "input",
+      "motion": "none",
+      "sound": false,
+      "use_when": "Pick it to give the plain text boxes of a sign-up or guestbook form a sunken old-web look, with error and disabled states ready.",
+      "pairs_with": [
+        "forms/buttons-bevel-set",
+        "forms/checkbox-radio-custom",
+        "forms/stepper-number-input"
+      ]
+    },
+    "forms/login-box-mock": {
+      "subcategory": "ready-made-forms",
+      "role": "section",
+      "era": "web-90s",
+      "mood": [
+        "spooky",
+        "elegant"
+      ],
+      "palette": "dark",
+      "size": "small",
+      "interactivity": "input",
+      "motion": "subtle",
+      "sound": false,
+      "use_when": "Pick it for the members-only door of a fan club, secret society or story site that wants a moody sign-in without a real back end.",
+      "pairs_with": [
+        "decorations/divider-gothic-set",
+        "decorations/spider-web-corners",
+        "interactions/consent-gate-yes-button",
+        "audio/music-gate-enter-splash"
+      ]
+    },
+    "forms/progress-bars-set": {
+      "subcategory": "loading-and-notices",
+      "role": "inline",
+      "era": "os-nostalgia",
+      "mood": [
+        "nostalgic",
+        "playful",
+        "nerdy"
+      ],
+      "palette": "muted",
+      "size": "small",
+      "interactivity": "click",
+      "motion": "lively",
+      "sound": false,
+      "use_when": "Pick it to show how far along something is: a pretend installer, a download, a boss health bar or the steps of a sign-up.",
+      "pairs_with": [
+        "windows/loading-install-dialog",
+        "forms/spinners-loaders-set",
+        "forms/toast-alerts-retro",
+        "forms/file-drop-zone"
+      ]
+    },
+    "forms/range-slider-retro": {
+      "subcategory": "sliders-steppers-ratings",
+      "role": "section",
+      "era": "os-nostalgia",
+      "mood": [
+        "nerdy",
+        "nostalgic"
+      ],
+      "palette": "dark",
+      "size": "small",
+      "interactivity": "drag",
+      "motion": "none",
+      "sound": false,
+      "use_when": "Pick it for volume, glow or effect-strength settings on a music or gadget-themed page where a plain slider would look out of place.",
+      "pairs_with": [
+        "audio/rack-deck-player",
+        "audio/volume-knob-rotary",
+        "audio/visualizer-oscilloscope",
+        "forms/toggle-switch-set"
+      ]
+    },
+    "forms/rating-input-hearts": {
+      "subcategory": "sliders-steppers-ratings",
+      "role": "inline",
+      "era": "modern-indie",
+      "mood": [
+        "cute",
+        "cozy",
+        "playful"
+      ],
+      "palette": "pastel",
+      "size": "small",
+      "interactivity": "click",
+      "motion": "subtle",
+      "sound": false,
+      "use_when": "Pick it under a recipe, review or fan work to collect a quick one-to-five score without asking for a written comment.",
+      "pairs_with": [
+        "forms/checkbox-radio-custom",
+        "content/cafe-menu-icon-bullets",
+        "content/about-me-card"
+      ]
+    },
+    "forms/scrollbar-styles-set": {
+      "subcategory": "hints-and-scrollbars",
+      "role": "utility",
+      "era": "timeless",
+      "mood": [
+        "nerdy",
+        "playful"
+      ],
+      "palette": "rainbow",
+      "size": "small",
+      "interactivity": "drag",
+      "motion": "none",
+      "sound": false,
+      "use_when": "Pick it when a scrolling box, such as an update log or chat pane, needs a scrollbar that matches the page instead of the browser default.",
+      "pairs_with": [
+        "content/changelog-update-log",
+        "content/updates-scroll-box",
+        "content/code-block-retro"
+      ]
+    },
+    "forms/search-bar-retro": {
+      "subcategory": "text-fields",
+      "role": "section",
+      "era": "web-90s",
+      "mood": [
+        "nostalgic",
+        "playful",
+        "nerdy"
+      ],
+      "palette": "earthy",
+      "size": "medium",
+      "interactivity": "input",
+      "motion": "none",
+      "sound": false,
+      "use_when": "Pick it as the front door of a links directory, webring hub or large personal site that wants an early search-portal feel.",
+      "pairs_with": [
+        "navigation/sitemap-tree-collapsible",
+        "widgets/search-filter-list",
+        "content/mascot-greeting-banner",
+        "forms/buttons-bevel-set"
+      ]
+    },
+    "forms/select-custom-dropdown": {
+      "subcategory": "choices-and-toggles",
+      "role": "inline",
+      "era": "y2k",
+      "mood": [
+        "dreamy",
+        "nostalgic"
+      ],
+      "palette": "neon",
+      "size": "small",
+      "interactivity": "click",
+      "motion": "subtle",
+      "sound": false,
+      "use_when": "Pick it when a form on a dark neon page needs a dropdown that matches the theme, which the browser default never will.",
+      "pairs_with": [
+        "backgrounds/retro-grid-floor",
+        "backgrounds/city-skyline-night",
+        "audio/now-playing-card"
+      ]
+    },
+    "forms/spinners-loaders-set": {
+      "subcategory": "loading-and-notices",
+      "role": "inline",
+      "era": "web-90s",
+      "mood": [
+        "playful",
+        "nostalgic"
+      ],
+      "palette": "muted",
+      "size": "small",
+      "interactivity": "click",
+      "motion": "lively",
+      "sound": false,
+      "use_when": "Pick it to fill the wait while a page, gallery or pretend upload loads, when a hand-made animation suits the site better than a stock one.",
+      "pairs_with": [
+        "forms/progress-bars-set",
+        "windows/boot-code-loading-text",
+        "windows/loading-install-dialog"
+      ]
+    },
+    "forms/stepper-number-input": {
+      "subcategory": "sliders-steppers-ratings",
+      "role": "inline",
+      "era": "modern-indie",
+      "mood": [
+        "playful",
+        "cozy"
+      ],
+      "palette": "brights",
+      "size": "small",
+      "interactivity": "input",
+      "motion": "subtle",
+      "sound": false,
+      "use_when": "Pick it for quantities on an order form, shop basket or commission sheet where big plus and minus buttons beat typing a number.",
+      "pairs_with": [
+        "content/commission-price-sheet",
+        "content/cafe-menu-icon-bullets",
+        "forms/inputs-inset-set"
+      ]
+    },
+    "forms/tag-chip-input": {
+      "subcategory": "text-fields",
+      "role": "section",
+      "era": "blog-2000s",
+      "mood": [
+        "nostalgic",
+        "cozy",
+        "whimsical"
+      ],
+      "palette": "pastel",
+      "size": "small",
+      "interactivity": "input",
+      "motion": "subtle",
+      "sound": false,
+      "use_when": "Pick it on a journal or blog post editor where the writer adds a handful of topic tags and wants them kept between visits.",
+      "pairs_with": [
+        "forms/textarea-lined-paper",
+        "content/blog-dated-posts-search",
+        "content/dream-journal-entry"
+      ]
+    },
+    "forms/textarea-lined-paper": {
+      "subcategory": "text-fields",
+      "role": "section",
+      "era": "blog-2000s",
+      "mood": [
+        "cozy",
+        "calm",
+        "whimsical"
+      ],
+      "palette": "muted",
+      "size": "medium",
+      "interactivity": "input",
+      "motion": "subtle",
+      "sound": false,
+      "use_when": "Pick it for the message box of a guestbook, diary or letter page when long writing should feel like filling a notebook page.",
+      "pairs_with": [
+        "social/guestbook-sticky-notes",
+        "forms/contact-form",
+        "forms/tag-chip-input",
+        "backgrounds/paper-patterns-set"
+      ]
+    },
+    "forms/toast-alerts-retro": {
+      "subcategory": "loading-and-notices",
+      "role": "overlay",
+      "era": "os-nostalgia",
+      "mood": [
+        "nostalgic",
+        "playful",
+        "nerdy"
+      ],
+      "palette": "muted",
+      "size": "small",
+      "interactivity": "click",
+      "motion": "subtle",
+      "sound": false,
+      "use_when": "Pick it to confirm an action or raise a joke error on a desktop-themed site: a corner notice that times out, or a dialog that needs an answer.",
+      "pairs_with": [
+        "windows/dialog-error-popup",
+        "windows/desktop-icons-grid",
+        "forms/buttons-bevel-set",
+        "forms/progress-bars-set"
+      ]
+    },
+    "forms/toggle-switch-set": {
+      "subcategory": "choices-and-toggles",
+      "role": "utility",
+      "era": "os-nostalgia",
+      "mood": [
+        "nerdy",
+        "playful",
+        "nostalgic"
+      ],
+      "palette": "muted",
+      "size": "tiny",
+      "interactivity": "click",
+      "motion": "subtle",
+      "sound": false,
+      "use_when": "Pick it for on/off site settings such as music, sparkles or dark mode, when a physical-looking switch says more than a tick box.",
+      "pairs_with": [
+        "widgets/site-settings-panel",
+        "forms/range-slider-retro",
+        "backgrounds/crt-settings-overlay",
+        "widgets/settings-toggle-console"
+      ]
+    },
+    "forms/tooltip-set": {
+      "subcategory": "hints-and-scrollbars",
+      "role": "overlay",
+      "era": "timeless",
+      "mood": [
+        "playful",
+        "whimsical"
+      ],
+      "palette": "muted",
+      "size": "tiny",
+      "interactivity": "hover",
+      "motion": "subtle",
+      "sound": false,
+      "use_when": "Pick it to explain icon buttons or cryptic links on hover and keyboard focus, in whichever hint style matches the page.",
+      "pairs_with": [
+        "windows/desktop-icon-path-tooltip",
+        "forms/buttons-bevel-set",
+        "forms/buttons-sticker-pill-set"
+      ]
+    }
+  }
+}

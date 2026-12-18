@@ -274,6 +274,33 @@ a:hover { text-decoration-thickness: 2px; }
   .masthead { padding-top: 20px; }
 }
 
+/* ---------- facets: sub-category chips, the facet selects, the detail panel's extra rows ---------- */
+.subcats { padding: 8px 0 0; }
+.subcats[hidden], .facetbar[hidden], .facts__use[hidden], .facts__list > div[hidden] { display: none; }
+.subcats__list { display: flex; padding-left: 10px; border-left: 3px solid var(--line-strong); }
+.chip--sub { font-size: 13px; padding: 3px 9px; min-height: 30px; }
+.facetbar { display: flex; flex-wrap: wrap; gap: 8px 12px; padding: 10px 0 0; }
+.facetbar__pick { display: flex; flex-direction: column; gap: 3px; flex: 0 1 190px; min-width: 0; font-size: 13px; color: var(--muted); }
+.facetbar__pick select { width: 100%; min-width: 0; }
+.facts__use {
+  margin: 0 0 14px; padding: 10px 12px; font-size: 16px; line-height: 1.45; overflow-wrap: anywhere;
+  background: var(--accent-soft); border-left: 3px solid var(--accent); border-radius: 2px;
+}
+.facts__use-label {
+  display: block; margin-bottom: 2px; font-size: 12px; letter-spacing: 0.08em; text-transform: uppercase; color: var(--muted);
+  font-family: ui-monospace, "SF Mono", Menlo, Consolas, "Liberation Mono", monospace;
+}
+.facets__k { margin-right: 5px; font-size: 12px; color: var(--muted); }
+.pairlink {
+  font: inherit; color: var(--accent); background: none; border: 0; padding: 0; margin: 0;
+  text-align: left; text-decoration: underline; cursor: pointer; overflow-wrap: anywhere;
+}
+.pairlink:hover { text-decoration-thickness: 2px; }
+.pairs__cat { margin-left: 8px; font-size: 12px; color: var(--muted); }
+@media (max-width: 640px) {
+  .facetbar__pick { flex: 1 1 calc(50% - 6px); }
+}
+
 @media (prefers-reduced-motion: reduce) {
   *, *::before, *::after { transition: none !important; animation: none !important; scroll-behavior: auto !important; }
   .card:hover .card__thumb { transform: none; }

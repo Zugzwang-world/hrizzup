@@ -1,0 +1,28 @@
+{
+  "id": "templates/lowercase-notice-two-door-intro",
+  "name": "Lowercase intro with notices and two doors",
+  "category": "templates",
+  "pattern": "home-page-template",
+  "summary": "A warm, lowercase single-column intro page: cause buttons, banner, notices, a no-repost note, two entry doors and a shelf of drawn zine covers.",
+  "tags": ["intro", "splash", "notice", "accessibility", "enter", "single-column"],
+  "aesthetics": ["minimal", "handmade"],
+  "provenance": "observed",
+  "sources": [{"site": "bondiaries.neocities.org", "url": "https://bondiaries.neocities.org", "note": "Borrows the top-down single column of cause buttons, banner, casual intro, content notes and a choice between a full tour and a shortcut."}],
+  "tokens": {
+    "--ik-page": "page paper colour",
+    "--ik-ink": "body text",
+    "--ik-muted": "secondary text",
+    "--ik-accent": "headline and big door colour",
+    "--ik-accent-2": "notice and link colour",
+    "--ik-border": "frame and rule colour",
+    "--ik-soft": "notice box fill",
+    "--ik-sun": "door knob and sunny accents",
+    "--ik-font": "body font",
+    "--ik-font-hand": "handwritten heading font",
+    "--ik-size": "base text size"
+  },
+  "slots": ["cause buttons", "banner", "title", "intro", "notice list", "no-repost note and why", "two doors", "zine shelf", "recent updates", "footer and counter"],
+  "js": true,
+  "motion": "css",
+  "a11y": "Real links and a disclosure button with aria-expanded; visible dashed focus; the door lift is removed under reduced motion."
+}

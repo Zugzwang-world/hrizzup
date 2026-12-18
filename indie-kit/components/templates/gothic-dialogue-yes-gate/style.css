@@ -1,0 +1,108 @@
+.ik-demo {
+  margin: 0;
+  background: #0b0710;
+}
+
+.ik-demo__stage {
+  min-height: 100vh;
+  padding: 24px 12px;
+  box-sizing: border-box;
+  background: radial-gradient(ellipse at 50% 30%, #2a1a33 0%, #0b0710 70%);
+}
+
+.ik-gothic-dialogue-yes-gate {
+  --ik-bg: transparent;
+  --ik-ink: #ddd2e8;
+  --ik-dim: #a593b5;
+  --ik-accent: #c9374f;
+  --ik-glow: #f2e6a8;
+  --ik-heading-font: Georgia, serif;
+  --ik-body-font: "Times New Roman", Times, serif;
+  --ik-blink-speed: 5s;
+  max-width: 560px;
+  margin: 0 auto;
+  background: var(--ik-bg);
+  color: var(--ik-ink);
+  font-family: var(--ik-body-font);
+  text-align: center;
+}
+
+.ik-gothic-dialogue-yes-gate__figure { margin: 0 auto; width: min(130px, 40vw); }
+.ik-gothic-dialogue-yes-gate__figure svg {
+  display: block;
+  width: 100%;
+  height: auto;
+  animation: ik-gothic-dialogue-yes-gate-sway 6s ease-in-out infinite;
+  transform-origin: 50% 100%;
+}
+
+.ik-gothic-dialogue-yes-gate__eye {
+  transform-box: fill-box;
+  transform-origin: center;
+  animation: ik-gothic-dialogue-yes-gate-blink var(--ik-blink-speed) infinite;
+}
+
+.ik-gothic-dialogue-yes-gate__title {
+  margin: 10px 0 6px;
+  font-family: var(--ik-heading-font);
+  font-weight: normal;
+  font-style: italic;
+  font-size: clamp(1.5rem, 6vw, 2.4rem);
+  letter-spacing: 0.04em;
+  text-shadow: 0 0 12px #6b3a7a;
+}
+
+.ik-gothic-dialogue-yes-gate__dialogue p {
+  margin: 6px 0;
+  font-size: 1.1rem;
+  line-height: 1.4;
+}
+
+.ik-gothic-dialogue-yes-gate__dialogue .ik-gothic-dialogue-yes-gate__divider {
+  color: var(--ik-dim);
+  letter-spacing: 0.3em;
+  font-size: 0.9rem;
+}
+
+.ik-gothic-dialogue-yes-gate__ask { color: var(--ik-glow); font-style: italic; }
+
+.ik-gothic-dialogue-yes-gate__gate { margin: 18px 0 8px; }
+
+.ik-gothic-dialogue-yes-gate__yes {
+  display: inline-block;
+  padding: 8px 34px;
+  font-family: var(--ik-heading-font);
+  font-size: 1.4rem;
+  letter-spacing: 0.3em;
+  color: var(--ik-ink);
+  text-decoration: none;
+  border: 1px solid var(--ik-accent);
+  background: #2a0f18;
+  box-shadow: 0 0 14px #5a1f2e;
+  transition: background 0.3s, color 0.3s;
+}
+
+.ik-gothic-dialogue-yes-gate__yes:hover,
+.ik-gothic-dialogue-yes-gate__yes:focus-visible {
+  background: var(--ik-accent);
+  color: #fff;
+  outline: 1px dashed var(--ik-glow);
+  outline-offset: 5px;
+}
+
+.ik-gothic-dialogue-yes-gate__whisper { margin: 6px 0 0; color: var(--ik-dim); font-size: 0.85rem; }
+
+@keyframes ik-gothic-dialogue-yes-gate-sway {
+  50% { transform: rotate(1.5deg); }
+}
+
+@keyframes ik-gothic-dialogue-yes-gate-blink {
+  0%, 94%, 100% { transform: scaleY(1); }
+  97% { transform: scaleY(0.1); }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .ik-gothic-dialogue-yes-gate__figure svg,
+  .ik-gothic-dialogue-yes-gate__eye { animation: none; }
+  .ik-gothic-dialogue-yes-gate__yes { transition: none; }
+}

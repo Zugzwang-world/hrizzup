@@ -1,0 +1,755 @@
+{
+  "items": {
+    "content/changelog-year-scroll-ledger": {
+      "subcategory": "updates-and-status",
+      "role": "section",
+      "era": "pre-web",
+      "mood": [
+        "nostalgic",
+        "whimsical"
+      ],
+      "palette": "earthy",
+      "size": "medium",
+      "interactivity": "click",
+      "motion": "none",
+      "sound": false,
+      "use_when": "Choose it for a long-running hand-drawn site whose update history spans years and should be browsed one year at a time.",
+      "pairs_with": [
+        "content/captains-log-updates",
+        "themes/theme-stationery",
+        "widgets/site-age-counter"
+      ]
+    },
+    "content/mobile-friendly-bracket-note": {
+      "subcategory": "notices-and-rules",
+      "role": "header",
+      "era": "web-90s",
+      "mood": [
+        "calm",
+        "playful"
+      ],
+      "palette": "pastel",
+      "size": "tiny",
+      "interactivity": "none",
+      "motion": "none",
+      "sound": false,
+      "use_when": "Add it under the header of a desktop-first site to reassure phone visitors without building a full notice.",
+      "pairs_with": [
+        "content/rabbit-hole-beware-signs",
+        "content/version-status-line"
+      ]
+    },
+    "content/mossy-monitor-mascot": {
+      "subcategory": "welcome-and-mascot",
+      "role": "section",
+      "era": "modern-indie",
+      "mood": [
+        "cozy",
+        "whimsical"
+      ],
+      "palette": "earthy",
+      "size": "medium",
+      "interactivity": "click",
+      "motion": "subtle",
+      "sound": false,
+      "use_when": "Pick it when a nature-themed site wants a small host character to deliver the webmaster's rotating notes.",
+      "pairs_with": [
+        "content/about-me-lowercase-greeting",
+        "themes/theme-forest-moss",
+        "decorations/window-sill-plants"
+      ]
+    },
+    "content/museum-placard": {
+      "subcategory": "collections-and-spotlights",
+      "role": "section",
+      "era": "pre-web",
+      "mood": [
+        "elegant",
+        "calm"
+      ],
+      "palette": "dark",
+      "size": "medium",
+      "interactivity": "click",
+      "motion": "none",
+      "sound": false,
+      "use_when": "Use it to caption one prized object on a collection page with the gravity of a gallery label.",
+      "pairs_with": [
+        "content/bestiary-entry",
+        "themes/theme-library-archive",
+        "content/species-spotlight-box"
+      ]
+    },
+    "content/news-post-dated-bars": {
+      "subcategory": "blog-and-diary",
+      "role": "section",
+      "era": "blog-2000s",
+      "mood": [
+        "cute",
+        "cozy"
+      ],
+      "palette": "pastel",
+      "size": "medium",
+      "interactivity": "click",
+      "motion": "none",
+      "sound": false,
+      "use_when": "Good for a small shop or project site that posts illustrated news items and wants each date to stand out.",
+      "pairs_with": [
+        "content/blog-latest-post-card",
+        "content/blog-dated-posts-search"
+      ]
+    },
+    "content/newspaper-clipping": {
+      "subcategory": "keepsake-objects",
+      "role": "section",
+      "era": "pre-web",
+      "mood": [
+        "nostalgic",
+        "playful"
+      ],
+      "palette": "muted",
+      "size": "medium",
+      "interactivity": "drag",
+      "motion": "none",
+      "sound": false,
+      "use_when": "Pick it to present an announcement or story as a scrapbook cutting on a zine or detective-board page.",
+      "pairs_with": [
+        "content/ransom-note-letters",
+        "backgrounds/paper-patterns-set",
+        "content/letter-and-envelope"
+      ]
+    },
+    "content/no-copying-notice-box": {
+      "subcategory": "notices-and-rules",
+      "role": "section",
+      "era": "web-90s",
+      "mood": [
+        "loud",
+        "playful"
+      ],
+      "palette": "brights",
+      "size": "small",
+      "interactivity": "none",
+      "motion": "none",
+      "sound": false,
+      "use_when": "Use on an art or layout site whose owner wants a blunt do-not-repost statement that still sounds friendly.",
+      "pairs_with": [
+        "content/feature-warning-panel",
+        "content/rules-terms-box",
+        "content/before-you-follow-block"
+      ]
+    },
+    "content/notice-warning-boxes": {
+      "subcategory": "notices-and-rules",
+      "role": "section",
+      "era": "os-nostalgia",
+      "mood": [
+        "nerdy",
+        "nostalgic"
+      ],
+      "palette": "pastel",
+      "size": "medium",
+      "interactivity": "click",
+      "motion": "none",
+      "sound": false,
+      "use_when": "Choose it when a site needs several kinds of callout, from gentle info to a hard stop, in one desktop-dialog style.",
+      "pairs_with": [
+        "windows/window-win9x",
+        "themes/theme-win9x",
+        "content/feature-warning-panel"
+      ]
+    },
+    "content/now-page-block": {
+      "subcategory": "updates-and-status",
+      "role": "section",
+      "era": "modern-indie",
+      "mood": [
+        "cozy",
+        "playful"
+      ],
+      "palette": "pastel",
+      "size": "medium",
+      "interactivity": "click",
+      "motion": "subtle",
+      "sound": false,
+      "use_when": "Put it on a personal site to show what the owner is reading, making and learning this month at a glance.",
+      "pairs_with": [
+        "content/blog-latest-post-card",
+        "social/status-mood-widget",
+        "themes/theme-stationery"
+      ]
+    },
+    "content/now-playing-two-shelves": {
+      "subcategory": "updates-and-status",
+      "role": "section",
+      "era": "pre-web",
+      "mood": [
+        "nerdy",
+        "playful",
+        "cozy"
+      ],
+      "palette": "earthy",
+      "size": "medium",
+      "interactivity": "click",
+      "motion": "subtle",
+      "sound": false,
+      "use_when": "Choose it for a gamer's now page that separates solo games from ones played with friends and tracks hours.",
+      "pairs_with": [
+        "content/now-page-block",
+        "content/pixel-club-grid"
+      ]
+    },
+    "content/now-status-note-archive": {
+      "subcategory": "updates-and-status",
+      "role": "section",
+      "era": "modern-indie",
+      "mood": [
+        "nerdy",
+        "calm"
+      ],
+      "palette": "muted",
+      "size": "small",
+      "interactivity": "click",
+      "motion": "subtle",
+      "sound": false,
+      "use_when": "Use during a rebuild or long project when one current status line matters and past ones should stay reachable.",
+      "pairs_with": [
+        "content/version-status-line",
+        "content/changelog-update-log",
+        "content/site-goals-checklist"
+      ]
+    },
+    "content/outfit-coord-wardrobe": {
+      "subcategory": "collections-and-spotlights",
+      "role": "section",
+      "era": "modern-indie",
+      "mood": [
+        "cute",
+        "cozy"
+      ],
+      "palette": "earthy",
+      "size": "medium",
+      "interactivity": "click",
+      "motion": "subtle",
+      "sound": false,
+      "use_when": "Pick it for a fashion or doll-dressing hobby site that sorts outfits by style and previews each on a figure.",
+      "pairs_with": [
+        "content/fave-list-icons",
+        "themes/theme-stationery"
+      ]
+    },
+    "content/parlour-welcome-friendly-ghosts": {
+      "subcategory": "welcome-and-mascot",
+      "role": "section",
+      "era": "timeless",
+      "mood": [
+        "spooky",
+        "whimsical"
+      ],
+      "palette": "dark",
+      "size": "medium",
+      "interactivity": "click",
+      "motion": "subtle",
+      "sound": false,
+      "use_when": "Use as the greeting on a haunted-house or gothic site where each section is a room with its own report.",
+      "pairs_with": [
+        "themes/theme-halloween",
+        "content/poem-novel-passage-lamp",
+        "content/realm-index-scroll"
+      ]
+    },
+    "content/pet-profile": {
+      "subcategory": "about-and-profile",
+      "role": "section",
+      "era": "y2k",
+      "mood": [
+        "cute",
+        "playful"
+      ],
+      "palette": "brights",
+      "size": "medium",
+      "interactivity": "click",
+      "motion": "subtle",
+      "sound": false,
+      "use_when": "Choose it to introduce a real or virtual pet with facts and moods, on a cute site where visitors can fuss over it.",
+      "pairs_with": [
+        "content/about-me-card",
+        "content/profile-card-icon-fields",
+        "social/status-mood-widget"
+      ]
+    },
+    "content/pinned-link-list": {
+      "subcategory": "links-and-indexes",
+      "role": "section",
+      "era": "profile-2000s",
+      "mood": [
+        "loud",
+        "playful"
+      ],
+      "palette": "neon",
+      "size": "small",
+      "interactivity": "click",
+      "motion": "subtle",
+      "sound": false,
+      "use_when": "Good for a link-in-bio page where one link, such as a new release or a shop, must outrank the rest for a while.",
+      "pairs_with": [
+        "social/contact-links-card",
+        "content/about-me-card"
+      ]
+    },
+    "content/pipe-ruled-writing-index": {
+      "subcategory": "blog-and-diary",
+      "role": "section",
+      "era": "os-nostalgia",
+      "mood": [
+        "nerdy",
+        "calm"
+      ],
+      "palette": "muted",
+      "size": "medium",
+      "interactivity": "input",
+      "motion": "none",
+      "sound": false,
+      "use_when": "Use on a text-first site with many essays grouped by topic, where readers scan dates and filter by title.",
+      "pairs_with": [
+        "content/blog-post-list",
+        "content/blog-dated-posts-search",
+        "content/terminal-output-block"
+      ]
+    },
+    "content/pixel-club-grid": {
+      "subcategory": "collections-and-spotlights",
+      "role": "section",
+      "era": "pre-web",
+      "mood": [
+        "nerdy",
+        "playful"
+      ],
+      "palette": "neon",
+      "size": "medium",
+      "interactivity": "input",
+      "motion": "subtle",
+      "sound": false,
+      "use_when": "Pick it for a fan club or small community that wants a member roster visitors can join on the spot.",
+      "pairs_with": [
+        "content/profile-card-icon-fields",
+        "content/now-playing-two-shelves"
+      ]
+    },
+    "content/planner-weekly": {
+      "subcategory": "updates-and-status",
+      "role": "section",
+      "era": "pre-web",
+      "mood": [
+        "cute",
+        "cozy"
+      ],
+      "palette": "pastel",
+      "size": "medium",
+      "interactivity": "click",
+      "motion": "none",
+      "sound": false,
+      "use_when": "Use it to share a week's plans or a posting schedule as tick-off lists that remember what is done.",
+      "pairs_with": [
+        "content/now-page-block",
+        "content/site-goals-checklist",
+        "themes/theme-stationery"
+      ]
+    },
+    "content/poem-lyrics-block": {
+      "subcategory": "faq-quotes-and-verse",
+      "role": "section",
+      "era": "pre-web",
+      "mood": [
+        "elegant",
+        "dreamy"
+      ],
+      "palette": "muted",
+      "size": "medium",
+      "interactivity": "click",
+      "motion": "subtle",
+      "sound": false,
+      "use_when": "Choose it to set a poem or song lyric with proper stanzas and a chorus, where readers may follow line by line.",
+      "pairs_with": [
+        "content/quote-block-set",
+        "themes/theme-stationery",
+        "content/poem-novel-passage-lamp"
+      ]
+    },
+    "content/poem-novel-passage-lamp": {
+      "subcategory": "faq-quotes-and-verse",
+      "role": "section",
+      "era": "timeless",
+      "mood": [
+        "spooky",
+        "melancholy",
+        "dreamy"
+      ],
+      "palette": "dark",
+      "size": "medium",
+      "interactivity": "click",
+      "motion": "subtle",
+      "sound": false,
+      "use_when": "Pick it to quote a moody excerpt from a story in progress on a gothic or dark-academia writing site.",
+      "pairs_with": [
+        "content/parlour-welcome-friendly-ghosts",
+        "themes/theme-halloween",
+        "content/poem-lyrics-block"
+      ]
+    },
+    "content/postcard": {
+      "subcategory": "keepsake-objects",
+      "role": "section",
+      "era": "pre-web",
+      "mood": [
+        "nostalgic",
+        "cozy"
+      ],
+      "palette": "brights",
+      "size": "medium",
+      "interactivity": "click",
+      "motion": "subtle",
+      "sound": false,
+      "use_when": "Use for a short travel note or greeting that deserves a picture side and a handwritten back.",
+      "pairs_with": [
+        "content/travel-log",
+        "content/letter-and-envelope",
+        "content/captains-log-updates"
+      ]
+    },
+    "content/product-gallery-tags": {
+      "subcategory": "shop-and-events",
+      "role": "section",
+      "era": "modern-indie",
+      "mood": [
+        "playful",
+        "calm"
+      ],
+      "palette": "muted",
+      "size": "medium",
+      "interactivity": "click",
+      "motion": "none",
+      "sound": false,
+      "use_when": "Good for a page that hands out layouts or templates, some free and some paid, with a demo link for each.",
+      "pairs_with": [
+        "content/project-cards-and-mini-links",
+        "content/receipt"
+      ]
+    },
+    "content/profile-card-icon-fields": {
+      "subcategory": "about-and-profile",
+      "role": "section",
+      "era": "y2k",
+      "mood": [
+        "cute",
+        "playful"
+      ],
+      "palette": "pastel",
+      "size": "small",
+      "interactivity": "none",
+      "motion": "none",
+      "sound": false,
+      "use_when": "Pick it when a few icon-labelled facts and a two-line bio are all the introduction a pixel-themed page needs.",
+      "pairs_with": [
+        "content/about-me-card",
+        "content/pet-profile",
+        "social/status-mood-widget"
+      ]
+    },
+    "content/project-cards-and-mini-links": {
+      "subcategory": "links-and-indexes",
+      "role": "section",
+      "era": "modern-indie",
+      "mood": [
+        "nerdy",
+        "calm"
+      ],
+      "palette": "muted",
+      "size": "medium",
+      "interactivity": "click",
+      "motion": "none",
+      "sound": false,
+      "use_when": "Use on a maker's home page to give a few main projects room and still list the small ones, filtered by status.",
+      "pairs_with": [
+        "content/blog-post-list",
+        "content/now-status-note-archive",
+        "content/product-gallery-tags"
+      ]
+    },
+    "content/quote-block-set": {
+      "subcategory": "faq-quotes-and-verse",
+      "role": "section",
+      "era": "modern-indie",
+      "mood": [
+        "playful",
+        "cozy"
+      ],
+      "palette": "brights",
+      "size": "small",
+      "interactivity": "none",
+      "motion": "none",
+      "sound": false,
+      "use_when": "Reach for it when a page needs pull quotes in several moods and you want to pick one style per section.",
+      "pairs_with": [
+        "content/poem-lyrics-block",
+        "content/terminal-output-block"
+      ]
+    },
+    "content/rabbit-hole-beware-signs": {
+      "subcategory": "notices-and-rules",
+      "role": "section",
+      "era": "modern-indie",
+      "mood": [
+        "whimsical",
+        "playful"
+      ],
+      "palette": "earthy",
+      "size": "medium",
+      "interactivity": "click",
+      "motion": "subtle",
+      "sound": false,
+      "use_when": "Use at the top of a sprawling, link-heavy site to warn phone visitors and anyone short on time, with a wink.",
+      "pairs_with": [
+        "content/be-warned-checklist",
+        "content/mobile-friendly-bracket-note",
+        "themes/theme-forest-moss"
+      ]
+    },
+    "content/ransom-note-letters": {
+      "subcategory": "faq-quotes-and-verse",
+      "role": "inline",
+      "era": "microblog-2010s",
+      "mood": [
+        "chaotic",
+        "edgy",
+        "playful"
+      ],
+      "palette": "rainbow",
+      "size": "small",
+      "interactivity": "click",
+      "motion": "subtle",
+      "sound": false,
+      "use_when": "Use for section titles on a zine, punk or collage page that should look cut from magazines.",
+      "pairs_with": [
+        "content/newspaper-clipping",
+        "backgrounds/paper-patterns-set"
+      ]
+    },
+    "content/realm-index-scroll": {
+      "subcategory": "links-and-indexes",
+      "role": "section",
+      "era": "timeless",
+      "mood": [
+        "spooky",
+        "whimsical"
+      ],
+      "palette": "dark",
+      "size": "large",
+      "interactivity": "click",
+      "motion": "none",
+      "sound": false,
+      "use_when": "Choose it as the master index of a worldbuilding or fantasy site with many sub-pages, files and pictures.",
+      "pairs_with": [
+        "content/bestiary-entry",
+        "content/parlour-welcome-friendly-ghosts",
+        "themes/theme-library-archive"
+      ]
+    },
+    "content/receipt": {
+      "subcategory": "keepsake-objects",
+      "role": "section",
+      "era": "pre-web",
+      "mood": [
+        "playful",
+        "nostalgic"
+      ],
+      "palette": "pastel",
+      "size": "small",
+      "interactivity": "click",
+      "motion": "subtle",
+      "sound": false,
+      "use_when": "Pick it to show an order, a price breakdown or a list of favourites as a till slip on a shop or cafe-themed page.",
+      "pairs_with": [
+        "content/menu-board",
+        "content/cafe-menu-icon-bullets",
+        "content/recipe-card"
+      ]
+    },
+    "content/recipe-card": {
+      "subcategory": "keepsake-objects",
+      "role": "section",
+      "era": "pre-web",
+      "mood": [
+        "cozy",
+        "nostalgic"
+      ],
+      "palette": "earthy",
+      "size": "medium",
+      "interactivity": "click",
+      "motion": "none",
+      "sound": false,
+      "use_when": "Use on a food or cottage-style blog for one recipe that readers will cook from and scale to their table.",
+      "pairs_with": [
+        "content/cafe-menu-icon-bullets",
+        "content/menu-board",
+        "content/receipt"
+      ]
+    },
+    "content/resume-retro": {
+      "subcategory": "about-and-profile",
+      "role": "section",
+      "era": "pre-web",
+      "mood": [
+        "nerdy",
+        "nostalgic"
+      ],
+      "palette": "muted",
+      "size": "large",
+      "interactivity": "click",
+      "motion": "lively",
+      "sound": false,
+      "use_when": "Choose it for a developer or sysadmin CV page that should feel printed in a machine room, not designed.",
+      "pairs_with": [
+        "content/terminal-output-block",
+        "content/code-block-retro",
+        "windows/window-terminal"
+      ]
+    },
+    "content/review-card-stars": {
+      "subcategory": "tables-reviews-and-code",
+      "role": "section",
+      "era": "pre-web",
+      "mood": [
+        "playful",
+        "nerdy"
+      ],
+      "palette": "muted",
+      "size": "medium",
+      "interactivity": "click",
+      "motion": "none",
+      "sound": false,
+      "use_when": "Use for film, book or game verdicts where a score and three lines matter more than a long essay.",
+      "pairs_with": [
+        "content/newspaper-clipping",
+        "content/museum-placard"
+      ]
+    },
+    "content/robot-mascot-pledge-blurb": {
+      "subcategory": "welcome-and-mascot",
+      "role": "section",
+      "era": "web-90s",
+      "mood": [
+        "playful",
+        "cute"
+      ],
+      "palette": "brights",
+      "size": "small",
+      "interactivity": "click",
+      "motion": "subtle",
+      "sound": false,
+      "use_when": "Pick it when a friendly spokes-character should deliver rotating tips or reminders, such as taking screen breaks.",
+      "pairs_with": [
+        "content/mossy-monitor-mascot",
+        "content/notice-warning-boxes"
+      ]
+    },
+    "content/rules-terms-box": {
+      "subcategory": "notices-and-rules",
+      "role": "section",
+      "era": "pre-web",
+      "mood": [
+        "whimsical",
+        "cozy"
+      ],
+      "palette": "earthy",
+      "size": "medium",
+      "interactivity": "click",
+      "motion": "none",
+      "sound": false,
+      "use_when": "Use as a gate for a community, guestbook or roleplay site where visitors must read and accept house rules first.",
+      "pairs_with": [
+        "layouts/splash-notice-two-doors",
+        "content/be-warned-checklist",
+        "content/no-copying-notice-box"
+      ]
+    },
+    "content/site-goals-checklist": {
+      "subcategory": "updates-and-status",
+      "role": "section",
+      "era": "modern-indie",
+      "mood": [
+        "playful",
+        "cozy"
+      ],
+      "palette": "dark",
+      "size": "medium",
+      "interactivity": "click",
+      "motion": "subtle",
+      "sound": false,
+      "use_when": "Good for a young or rebuilding site that wants to show its to-do list openly and tick goals off in public.",
+      "pairs_with": [
+        "content/now-status-note-archive",
+        "content/planner-weekly",
+        "content/changelog-year-scroll-ledger"
+      ]
+    },
+    "content/site-history-footnote": {
+      "subcategory": "credits-and-site-info",
+      "role": "footer",
+      "era": "modern-indie",
+      "mood": [
+        "nostalgic",
+        "nerdy"
+      ],
+      "palette": "earthy",
+      "size": "medium",
+      "interactivity": "click",
+      "motion": "none",
+      "sound": false,
+      "use_when": "Put it at the foot of a long-lived site to tell how its design changed across the years, layer by layer.",
+      "pairs_with": [
+        "widgets/site-age-counter",
+        "content/changelog-year-scroll-ledger",
+        "content/captains-log-updates"
+      ]
+    },
+    "content/site-of-the-month-callout": {
+      "subcategory": "collections-and-spotlights",
+      "role": "section",
+      "era": "web-90s",
+      "mood": [
+        "playful",
+        "nostalgic"
+      ],
+      "palette": "muted",
+      "size": "small",
+      "interactivity": "click",
+      "motion": "subtle",
+      "sound": false,
+      "use_when": "Use on a links or webring page to recommend one other site each month and keep past picks browsable.",
+      "pairs_with": [
+        "content/pinned-link-list",
+        "content/species-spotlight-box"
+      ]
+    },
+    "content/species-spotlight-box": {
+      "subcategory": "collections-and-spotlights",
+      "role": "section",
+      "era": "timeless",
+      "mood": [
+        "calm",
+        "whimsical"
+      ],
+      "palette": "earthy",
+      "size": "small",
+      "interactivity": "click",
+      "motion": "subtle",
+      "sound": false,
+      "use_when": "Pick it for a nature or hobby site that features one species at a time with a few field-guide facts.",
+      "pairs_with": [
+        "content/bestiary-entry",
+        "content/field-notes-page",
+        "content/creature-thumbnail-grid"
+      ]
+    }
+  }
+}

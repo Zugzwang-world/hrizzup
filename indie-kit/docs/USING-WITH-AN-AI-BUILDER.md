@@ -14,6 +14,28 @@ Start from `index.json`. It holds one entry per component with these fields:
 
 For "make me a page like site X", read `catalog/recipes.json`. Each recipe describes a real indie site (summary, aesthetics, layout) and lists, for each element of that site, the library components that rebuild it, plus a `template` to start from. Templates (the `templates` category) are whole pages and are the quickest starting point: begin with a template and swap or add parts.
 
+## Choosing parts by facets
+
+Entries in `index.json` also carry a `facets` object (`FACETS.md` has every field and value). An entry without one has not been classified yet, so treat it as a fallback. Facets narrow a category down to the few parts that fit one page:
+
+- `facets.subcategory` splits a category by purpose. The top-level `taxonomy` object in `index.json` lists each category's sub-categories with a one-line description, and `catalog/TAXONOMY.md` shows them with counts. Pick the sub-category first.
+- `facets.role` says where the part sits: `page`, `section`, `header`, `sidebar`, `footer`, `inline`, `overlay`, `backdrop` or `utility`. Filter on it when filling one slot of a layout.
+- `facets.era`, `facets.mood` (a list of one to three) and `facets.palette` keep a page coherent. Choose one era and one or two moods for the whole page, and prefer parts with the same palette or `themeable`, which take their colours from the page.
+- `facets.use_when` is one sentence on when to pick this part over its neighbours. Read it for the last few candidates and choose the one whose sentence matches the person's site.
+- `facets.pairs_with` lists up to four other ids that suit the part in look and purpose. Use them to fill the next slot, after checking that each still fits the page's era and mood.
+
+```js
+const { components, taxonomy } = JSON.parse(fs.readFileSync('index.json', 'utf8'));
+console.log(taxonomy.widgets); // one category's sub-categories, each with its description
+const picks = components.filter((c) => c.facets
+  && c.category === 'widgets' && c.facets.role === 'sidebar'
+  && ['y2k', 'blog-2000s'].includes(c.facets.era)
+  && c.facets.mood.includes('cozy')
+  && ['pastel', 'themeable'].includes(c.facets.palette));
+for (const c of picks) console.log(c.id, '|', c.facets.subcategory, '|', c.facets.use_when);
+const next = picks.flatMap((c) => c.facets.pairs_with || []); // ids to consider for the next slot
+```
+
 ## Lifting a part
 
 Each component folder has `index.html`, `style.css`, often `script.js`, and `meta.json`. In `index.html` the part itself sits between `<!-- ik:start -->` and `<!-- ik:end -->`; everything outside the markers is demo scaffolding. The first element inside the markers carries the root class, `ik-<pattern>`, and every rule in `style.css` is scoped under it. Rules whose selectors start with `.ik-demo` style the demo backdrop only and should be dropped. `script.js` finds its root element(s) by class, so it works wherever the markup is placed.

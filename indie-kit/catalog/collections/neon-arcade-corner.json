@@ -1,0 +1,26 @@
+{
+  "slug": "neon-arcade-corner",
+  "name": "Neon Arcade Corner",
+  "pitch": "A dark games room in neon: two playable cabinets, a prize machine, cheat codes and a high-five counter.",
+  "for": "Game fans who want visitors to play, not just read.",
+  "era": "y2k",
+  "mood": ["playful", "loud", "nerdy"],
+  "palette": "neon",
+  "template": "templates/arcade-icon-row-update-log",
+  "theme": "themes/theme-arcade-neon",
+  "background": "backgrounds/retro-grid-floor",
+  "parts": [
+    { "id": "text-effects/arcade-shadow-text", "slot": "header", "why": "The marquee title in arcade lettering." },
+    { "id": "navigation/icon-button-nav", "slot": "main", "why": "Big icon buttons to each room." },
+    { "id": "content/featured-game-flipper", "slot": "main", "why": "Shows the game of the week." },
+    { "id": "toys/snake-game", "slot": "main", "why": "First cabinet: snake." },
+    { "id": "toys/breakout-paddle", "slot": "main", "why": "Second cabinet: bricks and a paddle." },
+    { "id": "widgets/arcade-capsule-prize-dispenser", "slot": "main", "why": "A prize capsule on every visit." },
+    { "id": "interactions/cheat-code-typing", "slot": "main", "why": "Typed cheat codes unlock secrets." },
+    { "id": "audio/visualizer-bars-canvas", "slot": "main", "why": "Bars that jump to the music." },
+    { "id": "social/clap-highfive-counter", "slot": "main", "why": "Visitors slap a high five." },
+    { "id": "social/currently-games-finished-tally", "slot": "sidebar", "why": "The tally of games finished." },
+    { "id": "widgets/site-settings-panel", "slot": "sidebar", "why": "An options menu, like a game's." },
+    { "id": "interactions/click-burst-particles", "slot": "overlay", "why": "Sparks fly on every click." }
+  ]
+}

@@ -1,0 +1,1049 @@
+{
+  "collections": [
+    {
+      "slug": "butterfly-link-garden",
+      "name": "Butterfly Link Garden",
+      "pitch": "A dreamy lace-trimmed link garden where favourite sites are planted as stamps with a note on why to visit.",
+      "for": "Link collectors and web wanderers",
+      "era": "modern-indie",
+      "mood": [
+        "dreamy",
+        "cute",
+        "elegant"
+      ],
+      "palette": "pastel",
+      "template": "templates/lace-butterfly-portal",
+      "theme": "themes/theme-angelcore",
+      "background": "backgrounds/gradient-shift",
+      "parts": [
+        {
+          "id": "text-effects/decorated-unicode-headings",
+          "slot": "header",
+          "why": "Ornamented headings for each link bed."
+        },
+        {
+          "id": "decorations/lace-butterfly-dividers",
+          "slot": "main",
+          "why": "Butterfly lace between link groups."
+        },
+        {
+          "id": "decorations/stamp-links-visit-note",
+          "slot": "main",
+          "why": "Stamp links, each with a reason to visit."
+        },
+        {
+          "id": "decorations/stamps-pond-shelf",
+          "slot": "main",
+          "why": "Shelf of collected stamps."
+        },
+        {
+          "id": "navigation/random-page-button",
+          "slot": "main",
+          "why": "Sends the visitor somewhere at random."
+        },
+        {
+          "id": "media/slideshow-fade",
+          "slot": "main",
+          "why": "Fading pictures of featured sites."
+        },
+        {
+          "id": "social/mailbox-leave-letter",
+          "slot": "main",
+          "why": "Suggest a link by letter."
+        },
+        {
+          "id": "motion/float-bob",
+          "slot": "main",
+          "why": "Stamps drift gently."
+        },
+        {
+          "id": "decorations/falling-shapes",
+          "slot": "overlay",
+          "why": "Slow drifting petals."
+        },
+        {
+          "id": "interactions/custom-context-menu",
+          "slot": "overlay",
+          "why": "Right-click menu of garden shortcuts."
+        },
+        {
+          "id": "widgets/animation-warning-gate",
+          "slot": "overlay",
+          "why": "Asks before turning motion on."
+        },
+        {
+          "id": "decorations/lily-valley-lace-dividers",
+          "slot": "footer",
+          "why": "Closing lace rule."
+        }
+      ]
+    },
+    {
+      "slug": "candlelit-occult-shrine",
+      "name": "Candlelit occult shrine",
+      "pitch": "A dark shrine to monsters, omens and old stories, entered through a gate and watched by eyes in the header.",
+      "for": "Horror fans and hobby witches",
+      "era": "modern-indie",
+      "mood": [
+        "spooky",
+        "elegant"
+      ],
+      "palette": "dark",
+      "template": "templates/gothic-den-notice-list-home",
+      "theme": "themes/theme-witchy-occult",
+      "background": "backgrounds/rain-canvas",
+      "parts": [
+        {
+          "id": "audio/music-gate-enter-splash",
+          "slot": "overlay",
+          "why": "Enter gate that asks before the music starts."
+        },
+        {
+          "id": "decorations/watching-eyes-title-flank",
+          "slot": "header",
+          "why": "Pairs of eyes either side of the site title."
+        },
+        {
+          "id": "navigation/eye-separated-link-row",
+          "slot": "header",
+          "why": "Main links with small eyes between them."
+        },
+        {
+          "id": "decorations/divider-gothic-set",
+          "slot": "main",
+          "why": "Ornate rules between the shrine's sections."
+        },
+        {
+          "id": "content/creature-thumbnail-grid",
+          "slot": "main",
+          "why": "Grid of the creatures the shrine is about."
+        },
+        {
+          "id": "widgets/accordion-details",
+          "slot": "main",
+          "why": "Fold-out lore entries, one per legend."
+        },
+        {
+          "id": "content/faq-block",
+          "slot": "main",
+          "why": "Questions and answers about the shrine and its keeper."
+        },
+        {
+          "id": "interactions/flashlight-dark-reveal",
+          "slot": "main",
+          "why": "A dark panel visitors search with a torch beam."
+        },
+        {
+          "id": "interactions/hidden-secret-link",
+          "slot": "main",
+          "why": "A concealed link to a secret page."
+        },
+        {
+          "id": "widgets/tarot-daily-draw",
+          "slot": "sidebar",
+          "why": "One card drawn for each day's visit."
+        },
+        {
+          "id": "widgets/magic-8-ball",
+          "slot": "sidebar",
+          "why": "An oracle that answers visitors' questions."
+        },
+        {
+          "id": "decorations/spider-web-corners",
+          "slot": "overlay",
+          "why": "Cobwebs tucked into the corners of the boxes."
+        },
+        {
+          "id": "navigation/dagger-footer-strip",
+          "slot": "footer",
+          "why": "Closing row of links marked with daggers."
+        },
+        {
+          "id": "social/ghostring-two-row-bar",
+          "slot": "footer",
+          "why": "Webring bar linking to fellow haunted sites."
+        }
+      ]
+    },
+    {
+      "slug": "candy-glitter-profile",
+      "name": "Candy Glitter Profile",
+      "pitch": "A sugar-pink y2k profile page with sparkle trails, a stamp wall, a pet to feed and a doll to dress.",
+      "for": "Collectors of cute things who want a page that sparkles.",
+      "era": "y2k",
+      "mood": [
+        "cute",
+        "playful",
+        "loud"
+      ],
+      "palette": "pastel",
+      "template": "templates/cute-left-menu-microblog-home",
+      "theme": "themes/theme-candy-pop",
+      "background": "backgrounds/scrolling-tile-diagonal",
+      "parts": [
+        {
+          "id": "navigation/pixel-icon-page-list",
+          "slot": "sidebar",
+          "why": "The page menu, with pixel icons."
+        },
+        {
+          "id": "social/mood-pixel-sprite-indicator",
+          "slot": "sidebar",
+          "why": "Today's mood as a pixel face."
+        },
+        {
+          "id": "toys/virtual-pet",
+          "slot": "sidebar",
+          "why": "A pet for visitors to feed."
+        },
+        {
+          "id": "widgets/heart-digit-emotes",
+          "slot": "sidebar",
+          "why": "Heart counters and tiny emotes."
+        },
+        {
+          "id": "decorations/anniversary-star-banner",
+          "slot": "main",
+          "why": "A starry banner over the column."
+        },
+        {
+          "id": "content/about-me-card",
+          "slot": "main",
+          "why": "Who I am, in a few cute lines."
+        },
+        {
+          "id": "content/fave-list-icons",
+          "slot": "main",
+          "why": "Favourite things, each with an icon."
+        },
+        {
+          "id": "windows/bubble-title-window",
+          "slot": "main",
+          "why": "Rounded frames for each box."
+        },
+        {
+          "id": "toys/dress-up-doll",
+          "slot": "main",
+          "why": "The page's toy: a doll to dress."
+        },
+        {
+          "id": "decorations/stamp-wall-99x56",
+          "slot": "main",
+          "why": "The collected stamps, all at once."
+        },
+        {
+          "id": "social/kudos-heart-button",
+          "slot": "main",
+          "why": "Lets a visitor leave a heart."
+        },
+        {
+          "id": "interactions/cursor-trail-shapes",
+          "slot": "overlay",
+          "why": "Hearts and stars follow the pointer."
+        }
+      ]
+    },
+    {
+      "slug": "haunted-desktop-home",
+      "name": "Haunted desktop home",
+      "pitch": "A home page staged as an old computer desktop after dark, with windows to open, a taskbar and warnings that should not be there.",
+      "for": "Old-system fans who like a little dread",
+      "era": "os-nostalgia",
+      "mood": [
+        "nerdy",
+        "edgy",
+        "spooky"
+      ],
+      "palette": "dark",
+      "template": "templates/haunted-desktop-exe-home",
+      "theme": "themes/theme-bbs-ansi",
+      "background": "backgrounds/tv-static-noise",
+      "parts": [
+        {
+          "id": "windows/boot-screen-intro",
+          "slot": "overlay",
+          "why": "Start-up screen shown before the desktop appears."
+        },
+        {
+          "id": "navigation/dropdown-menu-css",
+          "slot": "header",
+          "why": "Menu bar across the top of the desktop."
+        },
+        {
+          "id": "windows/exe-profile-window",
+          "slot": "main",
+          "why": "About-me window dressed as a running program."
+        },
+        {
+          "id": "windows/crt-monitor-frame",
+          "slot": "main",
+          "why": "Old monitor frame around the featured picture or note."
+        },
+        {
+          "id": "widgets/settings-toggle-console",
+          "slot": "main",
+          "why": "Control panel for sound, effects and motion."
+        },
+        {
+          "id": "text-effects/corrupted-text-hover",
+          "slot": "main",
+          "why": "Headings that break up when a visitor points at them."
+        },
+        {
+          "id": "audio/player-skinned-compact",
+          "slot": "sidebar",
+          "why": "Small skinned music player docked at the side."
+        },
+        {
+          "id": "widgets/clock-digital-lcd",
+          "slot": "sidebar",
+          "why": "Glowing clock in the corner of the desktop."
+        },
+        {
+          "id": "social/chatbox-shoutbox",
+          "slot": "sidebar",
+          "why": "Chat window where visitors leave a line."
+        },
+        {
+          "id": "windows/system-notice-warning-trio",
+          "slot": "overlay",
+          "why": "Stacked warning dialogs for notices and jokes."
+        },
+        {
+          "id": "windows/screensaver-idle",
+          "slot": "overlay",
+          "why": "Screensaver that takes over when nobody moves."
+        },
+        {
+          "id": "windows/window-minimise-taskbar",
+          "slot": "footer",
+          "why": "Taskbar that windows shrink down into."
+        }
+      ]
+    },
+    {
+      "slug": "little-room-home",
+      "name": "Little Room Home",
+      "pitch": "A cozy pastel personal home where each section is a small room, with plants, a sleepy mascot and sticky-note guests.",
+      "for": "First personal home pages",
+      "era": "modern-indie",
+      "mood": [
+        "cozy",
+        "cute",
+        "playful"
+      ],
+      "palette": "pastel",
+      "template": "templates/cozy-splash-gate-stacked-sections",
+      "theme": "themes/theme-kawaii-pastel",
+      "parts": [
+        {
+          "id": "text-effects/wave-bounce-letters",
+          "slot": "header",
+          "why": "Bouncing letters for the site name."
+        },
+        {
+          "id": "navigation/pixel-icon-nav-groups",
+          "slot": "sidebar",
+          "why": "Grouped pixel-icon menu."
+        },
+        {
+          "id": "interactions/idle-sleepy-mascot",
+          "slot": "sidebar",
+          "why": "Mascot that dozes when left alone."
+        },
+        {
+          "id": "widgets/emoji-theme-buttons-poll",
+          "slot": "sidebar",
+          "why": "Quick emoji poll for visitors."
+        },
+        {
+          "id": "navigation/named-rooms-link-hub",
+          "slot": "main",
+          "why": "Each section as a named room."
+        },
+        {
+          "id": "content/houseplant-pet-roster",
+          "slot": "main",
+          "why": "Meet the plants and pets."
+        },
+        {
+          "id": "audio/song-of-the-week-update",
+          "slot": "main",
+          "why": "This week's song."
+        },
+        {
+          "id": "social/guestbook-sticky-notes",
+          "slot": "main",
+          "why": "Visitors leave sticky notes."
+        },
+        {
+          "id": "decorations/border-scalloped-lace",
+          "slot": "main",
+          "why": "Scalloped edge on section boxes."
+        },
+        {
+          "id": "motion/hover-jiggle",
+          "slot": "main",
+          "why": "Icons wiggle on hover."
+        },
+        {
+          "id": "audio/bgm-toggle-corner",
+          "slot": "overlay",
+          "why": "Quiet music switch in the corner."
+        },
+        {
+          "id": "decorations/flower-garden-footer",
+          "slot": "footer",
+          "why": "Row of flowers to end the page."
+        }
+      ]
+    },
+    {
+      "slug": "midnight-writing-archive",
+      "name": "Midnight writing archive",
+      "pitch": "A quiet, dark archive of essays, dreams and night notes, entered through a single word and signed off in a whisper.",
+      "for": "Night-owl writers and diarists",
+      "era": "modern-indie",
+      "mood": [
+        "melancholy",
+        "calm",
+        "dreamy"
+      ],
+      "palette": "dark",
+      "template": "templates/dreamy-cyber-minimal-link-row",
+      "theme": "themes/theme-gothic-vampire",
+      "background": "backgrounds/looping-film-backdrop",
+      "parts": [
+        {
+          "id": "navigation/split-word-link-row",
+          "slot": "header",
+          "why": "Sparse row of one-word links to each shelf."
+        },
+        {
+          "id": "navigation/breadcrumb-trail",
+          "slot": "header",
+          "why": "Shows which shelf of the archive a page sits on."
+        },
+        {
+          "id": "layouts/splash-home-directory",
+          "slot": "main",
+          "why": "Front door listing every section of the archive."
+        },
+        {
+          "id": "layouts/floating-boxes-void",
+          "slot": "main",
+          "why": "Drifting boxes that hold short fragments and notes."
+        },
+        {
+          "id": "content/dream-journal-entry",
+          "slot": "main",
+          "why": "Layout for a single dated dream or diary piece."
+        },
+        {
+          "id": "text-effects/lone-word-doorway",
+          "slot": "main",
+          "why": "One linked word that leads to a hidden piece."
+        },
+        {
+          "id": "text-effects/are-you-real-sign-off",
+          "slot": "footer",
+          "why": "Soft closing line at the foot of the archive."
+        },
+        {
+          "id": "audio/silent-ogg-link",
+          "slot": "footer",
+          "why": "A quiet link to one track for reading by."
+        }
+      ]
+    },
+    {
+      "slug": "muffin-tin-kitchen",
+      "name": "Muffin Tin Kitchen",
+      "pitch": "A warm recipe corner with card recipes, a bake of the week and a shopping list to tick off.",
+      "for": "Home bakers and recipe sharers",
+      "era": "modern-indie",
+      "mood": [
+        "cozy",
+        "cute"
+      ],
+      "palette": "earthy",
+      "template": "templates/cosy-tea-break-accessible-column",
+      "theme": "themes/theme-cottagecore",
+      "parts": [
+        {
+          "id": "decorations/hanging-sign",
+          "slot": "header",
+          "why": "Shop sign with the kitchen's name."
+        },
+        {
+          "id": "motion/sway-pendulum",
+          "slot": "header",
+          "why": "Makes the sign sway."
+        },
+        {
+          "id": "navigation/muffin-anchor-tabs",
+          "slot": "header",
+          "why": "Jump tabs to each recipe section."
+        },
+        {
+          "id": "content/cafe-menu-icon-bullets",
+          "slot": "main",
+          "why": "This month's bakes as a menu."
+        },
+        {
+          "id": "content/index-cards",
+          "slot": "main",
+          "why": "Recipes on index cards."
+        },
+        {
+          "id": "widgets/fold-away-text-sections",
+          "slot": "main",
+          "why": "Method steps that fold away."
+        },
+        {
+          "id": "media/weekly-pick-frame",
+          "slot": "main",
+          "why": "Bake of the week photo."
+        },
+        {
+          "id": "media/polaroid-stack",
+          "slot": "main",
+          "why": "Snapshots of finished bakes."
+        },
+        {
+          "id": "forms/rating-input-hearts",
+          "slot": "main",
+          "why": "Heart rating under each recipe."
+        },
+        {
+          "id": "decorations/border-stitched",
+          "slot": "main",
+          "why": "Stitched edge around recipe boxes."
+        },
+        {
+          "id": "widgets/todo-list",
+          "slot": "sidebar",
+          "why": "Shopping list to tick off."
+        },
+        {
+          "id": "social/footer-dated-line-divider",
+          "slot": "footer",
+          "why": "Dated closing line."
+        }
+      ]
+    },
+    {
+      "slug": "neon-arcade-corner",
+      "name": "Neon Arcade Corner",
+      "pitch": "A dark games room in neon: two playable cabinets, a prize machine, cheat codes and a high-five counter.",
+      "for": "Game fans who want visitors to play, not just read.",
+      "era": "y2k",
+      "mood": [
+        "playful",
+        "loud",
+        "nerdy"
+      ],
+      "palette": "neon",
+      "template": "templates/arcade-icon-row-update-log",
+      "theme": "themes/theme-arcade-neon",
+      "background": "backgrounds/retro-grid-floor",
+      "parts": [
+        {
+          "id": "text-effects/arcade-shadow-text",
+          "slot": "header",
+          "why": "The marquee title in arcade lettering."
+        },
+        {
+          "id": "navigation/icon-button-nav",
+          "slot": "main",
+          "why": "Big icon buttons to each room."
+        },
+        {
+          "id": "content/featured-game-flipper",
+          "slot": "main",
+          "why": "Shows the game of the week."
+        },
+        {
+          "id": "toys/snake-game",
+          "slot": "main",
+          "why": "First cabinet: snake."
+        },
+        {
+          "id": "toys/breakout-paddle",
+          "slot": "main",
+          "why": "Second cabinet: bricks and a paddle."
+        },
+        {
+          "id": "widgets/arcade-capsule-prize-dispenser",
+          "slot": "main",
+          "why": "A prize capsule on every visit."
+        },
+        {
+          "id": "interactions/cheat-code-typing",
+          "slot": "main",
+          "why": "Typed cheat codes unlock secrets."
+        },
+        {
+          "id": "audio/visualizer-bars-canvas",
+          "slot": "main",
+          "why": "Bars that jump to the music."
+        },
+        {
+          "id": "social/clap-highfive-counter",
+          "slot": "main",
+          "why": "Visitors slap a high five."
+        },
+        {
+          "id": "social/currently-games-finished-tally",
+          "slot": "sidebar",
+          "why": "The tally of games finished."
+        },
+        {
+          "id": "widgets/site-settings-panel",
+          "slot": "sidebar",
+          "why": "An options menu, like a game's."
+        },
+        {
+          "id": "interactions/click-burst-particles",
+          "slot": "overlay",
+          "why": "Sparks fly on every click."
+        }
+      ]
+    },
+    {
+      "slug": "phosphor-terminal-home",
+      "name": "Phosphor terminal home",
+      "pitch": "A personal home page that reads like a green-on-black shell session, from the boot text to the ASCII sign-off.",
+      "for": "Tinkerers who live in a command line",
+      "era": "os-nostalgia",
+      "mood": [
+        "nerdy",
+        "nostalgic"
+      ],
+      "palette": "dark",
+      "template": "templates/ascii-neofetch-dated-tables-index",
+      "theme": "themes/theme-terminal-green",
+      "background": "backgrounds/scanlines-crt-overlay",
+      "parts": [
+        {
+          "id": "windows/boot-code-loading-text",
+          "slot": "overlay",
+          "why": "Boot text that plays once before the page opens."
+        },
+        {
+          "id": "text-effects/banner-with-sysinfo-panel",
+          "slot": "header",
+          "why": "ASCII site name beside a system readout about the owner."
+        },
+        {
+          "id": "navigation/directory-listing-sidebar",
+          "slot": "sidebar",
+          "why": "Site menu drawn as a folder listing."
+        },
+        {
+          "id": "widgets/progress-goal-bars",
+          "slot": "sidebar",
+          "why": "Text progress bars for current projects."
+        },
+        {
+          "id": "text-effects/terminal-caret-prompt",
+          "slot": "main",
+          "why": "Typed welcome line with a blinking caret."
+        },
+        {
+          "id": "content/fetch-card-spec-readout",
+          "slot": "main",
+          "why": "About-me facts laid out as a spec sheet."
+        },
+        {
+          "id": "content/blog-post-list",
+          "slot": "main",
+          "why": "Dated posts listed like files in a directory."
+        },
+        {
+          "id": "windows/window-terminal",
+          "slot": "main",
+          "why": "Framed shell window for the latest note or log."
+        },
+        {
+          "id": "widgets/live-data-dashboard",
+          "slot": "main",
+          "why": "Small status board of site and machine numbers."
+        },
+        {
+          "id": "toys/text-adventure",
+          "slot": "main",
+          "why": "A typed mini game for visitors who explore."
+        },
+        {
+          "id": "text-effects/ascii-block-footer-logo",
+          "slot": "footer",
+          "why": "ASCII logo and sign-off closing the page."
+        }
+      ]
+    },
+    {
+      "slug": "pocket-pet-shrine",
+      "name": "Pocket Pet Shrine",
+      "pitch": "A candy-coloured shrine to a beloved pet or character, full of pixel pets to feed and favourites to list.",
+      "for": "Pet and character fans",
+      "era": "y2k",
+      "mood": [
+        "cute",
+        "playful",
+        "nostalgic"
+      ],
+      "palette": "pastel",
+      "template": "templates/cream-cat-button-widget-column",
+      "theme": "themes/theme-candy-pop",
+      "background": "backgrounds/scrolling-tile-diagonal",
+      "parts": [
+        {
+          "id": "toys/click-to-feed-banner-pet",
+          "slot": "header",
+          "why": "The pet in the banner, fed with a click."
+        },
+        {
+          "id": "navigation/pixel-icon-page-list",
+          "slot": "sidebar",
+          "why": "Pixel-icon list of the shrine's pages."
+        },
+        {
+          "id": "toys/virtual-pet",
+          "slot": "sidebar",
+          "why": "A pet to look after on each visit."
+        },
+        {
+          "id": "social/mood-pixel-sprite-indicator",
+          "slot": "sidebar",
+          "why": "Today's mood as a pixel sprite."
+        },
+        {
+          "id": "toys/egg-keychain-pet",
+          "slot": "sidebar",
+          "why": "A keychain egg pet as a keepsake."
+        },
+        {
+          "id": "windows/bubble-title-window",
+          "slot": "main",
+          "why": "Bubbly box for the profile."
+        },
+        {
+          "id": "content/fave-list-icons",
+          "slot": "main",
+          "why": "Favourite foods, toys and naps."
+        },
+        {
+          "id": "toys/pet-shelf-quartet",
+          "slot": "main",
+          "why": "Shelf of companion pets."
+        },
+        {
+          "id": "social/cliques-fanlistings",
+          "slot": "main",
+          "why": "Clubs and fanlistings joined."
+        },
+        {
+          "id": "decorations/hanging-flower-pixel-dividers",
+          "slot": "main",
+          "why": "Pixel flower rules between sections."
+        },
+        {
+          "id": "interactions/cursor-trail-shapes",
+          "slot": "overlay",
+          "why": "Pastel shapes trailing the cursor."
+        },
+        {
+          "id": "decorations/stamp-wall-99x56",
+          "slot": "footer",
+          "why": "Wall of collected stamps."
+        }
+      ]
+    },
+    {
+      "slug": "ribbon-diary",
+      "name": "Ribbon Diary",
+      "pitch": "A frilly pastel diary with dated entries, mood notes and a year of days in coloured squares.",
+      "for": "Daily journal keepers",
+      "era": "blog-2000s",
+      "mood": [
+        "cozy",
+        "cute",
+        "nostalgic"
+      ],
+      "palette": "pastel",
+      "template": "templates/cosy-graphics-diary-button-home",
+      "theme": "themes/theme-stationery",
+      "background": "backgrounds/paper-patterns-set",
+      "parts": [
+        {
+          "id": "decorations/bows-and-lace-header",
+          "slot": "header",
+          "why": "Bows-and-lace masthead for the diary's name."
+        },
+        {
+          "id": "content/diary-entry",
+          "slot": "main",
+          "why": "The dated entry itself."
+        },
+        {
+          "id": "social/microblog-mood-log",
+          "slot": "main",
+          "why": "Short mood notes between long entries."
+        },
+        {
+          "id": "widgets/year-in-pixels",
+          "slot": "main",
+          "why": "The year's moods, one square a day."
+        },
+        {
+          "id": "decorations/divider-lace-ribbon",
+          "slot": "main",
+          "why": "Ribbon rule between entries."
+        },
+        {
+          "id": "forms/textarea-lined-paper",
+          "slot": "main",
+          "why": "Lined-paper box for a reader's note."
+        },
+        {
+          "id": "social/kudos-heart-button",
+          "slot": "main",
+          "why": "A heart to tap under each entry."
+        },
+        {
+          "id": "navigation/sidebar-link-boxes",
+          "slot": "sidebar",
+          "why": "Boxed links to the archive and about pages."
+        },
+        {
+          "id": "social/currently-mood-lines-panel",
+          "slot": "sidebar",
+          "why": "What the writer is reading and feeling now."
+        },
+        {
+          "id": "audio/pause-icon-now-playing",
+          "slot": "sidebar",
+          "why": "The song playing while writing."
+        },
+        {
+          "id": "navigation/bracketed-page-numbers",
+          "slot": "footer",
+          "why": "Page numbers to older entries."
+        }
+      ]
+    },
+    {
+      "slug": "sticker-sheet-studio",
+      "name": "Sticker Sheet Studio",
+      "pitch": "A bright pastel art portfolio with a gallery, a sketchbook, commission prices and a doodle box for visitors.",
+      "for": "Illustrators taking commissions",
+      "era": "modern-indie",
+      "mood": [
+        "cute",
+        "playful"
+      ],
+      "palette": "pastel",
+      "template": "templates/artist-daytime-stickers",
+      "theme": "themes/theme-kawaii-pastel",
+      "parts": [
+        {
+          "id": "text-effects/unicode-fancy-site-title",
+          "slot": "header",
+          "why": "Decorated studio name."
+        },
+        {
+          "id": "interactions/critter-row-drag",
+          "slot": "header",
+          "why": "Row of doodle critters to drag about."
+        },
+        {
+          "id": "navigation/animated-heading-link-boxes",
+          "slot": "sidebar",
+          "why": "Links to gallery, prices and contact."
+        },
+        {
+          "id": "media/photo-lightbox",
+          "slot": "main",
+          "why": "Finished pieces, opened large on click."
+        },
+        {
+          "id": "media/sketchbook-pages",
+          "slot": "main",
+          "why": "Rough sketches and works in progress."
+        },
+        {
+          "id": "content/commission-price-sheet",
+          "slot": "main",
+          "why": "Commission types and prices."
+        },
+        {
+          "id": "social/adoptables-grid",
+          "slot": "main",
+          "why": "Characters open for adoption."
+        },
+        {
+          "id": "widgets/draw-for-me-canvas",
+          "slot": "main",
+          "why": "Visitors leave a doodle."
+        },
+        {
+          "id": "forms/buttons-sticker-pill-set",
+          "slot": "main",
+          "why": "Sticker-style buttons for orders and asks."
+        },
+        {
+          "id": "decorations/washi-tape-strips",
+          "slot": "main",
+          "why": "Tape strips holding pieces in place."
+        },
+        {
+          "id": "motion/pop-spring-in",
+          "slot": "main",
+          "why": "Pieces pop in as the page loads."
+        },
+        {
+          "id": "social/contact-bullet-row-envelope",
+          "slot": "footer",
+          "why": "Contact links in one row."
+        }
+      ]
+    },
+    {
+      "slug": "tiled-home-page",
+      "name": "Tiled Home Page",
+      "pitch": "A loud first home page from the late 90s: tiled wallpaper, a stretchy title, button rows, construction signs and a pile of pop-ups.",
+      "for": "Anyone who wants their first website back.",
+      "era": "web-90s",
+      "mood": [
+        "nostalgic",
+        "loud",
+        "playful"
+      ],
+      "palette": "brights",
+      "template": "templates/frog-geocities-pet-page",
+      "theme": "themes/theme-geocities-chaos",
+      "background": "backgrounds/tile-patterns-set",
+      "parts": [
+        {
+          "id": "text-effects/stretch-squash-title",
+          "slot": "header",
+          "why": "The bouncing site title at the top."
+        },
+        {
+          "id": "navigation/navbar-button-row",
+          "slot": "header",
+          "why": "Bevelled buttons to every page."
+        },
+        {
+          "id": "content/first-site-welcome",
+          "slot": "main",
+          "why": "The welcome-to-my-page greeting."
+        },
+        {
+          "id": "decorations/under-construction-banner",
+          "slot": "main",
+          "why": "Says the site is never finished."
+        },
+        {
+          "id": "decorations/divider-animated",
+          "slot": "main",
+          "why": "Rainbow rules between sections."
+        },
+        {
+          "id": "decorations/badge-new-hot",
+          "slot": "main",
+          "why": "Flags what was just added."
+        },
+        {
+          "id": "media/animated-tile-wall",
+          "slot": "main",
+          "why": "A wall of moving pictures to show off."
+        },
+        {
+          "id": "widgets/construction-site-progress-ledger",
+          "slot": "main",
+          "why": "Lists which pages are done."
+        },
+        {
+          "id": "social/neighbours-affiliates-list",
+          "slot": "sidebar",
+          "why": "Links to friends' pages."
+        },
+        {
+          "id": "social/button-wall-swap-meet",
+          "slot": "sidebar",
+          "why": "Trades link buttons with visitors."
+        },
+        {
+          "id": "navigation/footer-link-bar",
+          "slot": "footer",
+          "why": "The same links again at the bottom."
+        },
+        {
+          "id": "windows/popup-cascade",
+          "slot": "overlay",
+          "why": "A burst of joke pop-ups on arrival."
+        }
+      ]
+    },
+    {
+      "slug": "vapor-lounge",
+      "name": "Vapor Lounge",
+      "pitch": "A slow neon lounge in pink and cyan: a wide-letter title over a grid floor, a spinning picture cube and a song always playing.",
+      "for": "Daydreamers with a playlist and a folder of pictures.",
+      "era": "microblog-2010s",
+      "mood": [
+        "dreamy",
+        "nostalgic",
+        "loud"
+      ],
+      "palette": "neon",
+      "template": "templates/fullwidth-vaporwave-post-stack",
+      "theme": "themes/theme-vaporwave",
+      "background": "backgrounds/retro-grid-floor",
+      "parts": [
+        {
+          "id": "text-effects/fullwidth-wave-title",
+          "slot": "header",
+          "why": "The wide-letter title that sways."
+        },
+        {
+          "id": "interactions/parallax-mouse-layers",
+          "slot": "header",
+          "why": "A sunset banner that shifts with the pointer."
+        },
+        {
+          "id": "navigation/breadcrumb-trail",
+          "slot": "header",
+          "why": "Shows which room you are in."
+        },
+        {
+          "id": "audio/now-playing-card",
+          "slot": "sidebar",
+          "why": "The song playing in the lounge."
+        },
+        {
+          "id": "widgets/moon-phase",
+          "slot": "sidebar",
+          "why": "Tonight's moon, for the mood."
+        },
+        {
+          "id": "media/cube-gallery-3d",
+          "slot": "main",
+          "why": "Pictures on a slowly turning cube."
+        },
+        {
+          "id": "social/contact-links-card",
+          "slot": "main",
+          "why": "Where else to find the owner."
+        },
+        {
+          "id": "forms/select-custom-dropdown",
+          "slot": "main",
+          "why": "A glowing menu to switch rooms."
+        }
+      ]
+    }
+  ]
+}

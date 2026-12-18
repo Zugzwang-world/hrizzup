@@ -63,6 +63,7 @@
           "social/ballot-slip-os-poll"
         ],
         "components": [
+          "social/lace-heart-monthly-poll",
           "social/poll-vote-widget"
         ]
       },
@@ -206,8 +207,8 @@
         ],
         "components": [
           "decorations/best-viewed-badge-stack",
-          "decorations/ingredients-label-notice",
-          "decorations/old-tool-badges"
+          "decorations/hand-built-footer-80x15",
+          "decorations/ingredients-label-notice"
         ]
       },
       {
@@ -261,6 +262,7 @@
         "desc": "Flag counter and animated counter images.",
         "rebuilt_here": [],
         "components": [
+          "social/hit-counter-dotmatrix-button-trio",
           "social/hit-counter-led"
         ]
       },
@@ -405,14 +407,16 @@
         "rebuilt_here": [],
         "components": [
           "content/captains-log-updates",
-          "content/key-rabbit-latte-update-feed",
-          "content/update-label-stack"
+          "content/changelog-year-scroll-ledger",
+          "content/key-rabbit-latte-update-feed"
         ]
       },
       {
         "pattern": "hit-counter-led",
         "desc": "Visitor counter image buttons.",
-        "rebuilt_here": [],
+        "rebuilt_here": [
+          "social/hit-counter-dotmatrix-button-trio"
+        ],
         "components": [
           "social/hit-counter-led"
         ]
@@ -510,6 +514,7 @@
         "desc": "Hit counter image.",
         "rebuilt_here": [],
         "components": [
+          "social/hit-counter-dotmatrix-button-trio",
           "social/hit-counter-led"
         ]
       },
@@ -608,6 +613,7 @@
         "desc": "Hit counters from two services.",
         "rebuilt_here": [],
         "components": [
+          "social/hit-counter-dotmatrix-button-trio",
           "social/hit-counter-led"
         ]
       },
@@ -634,7 +640,9 @@
       {
         "pattern": "button-wall-88x31",
         "desc": "Large wall of badges including human-made and back-up-your-files pledges.",
-        "rebuilt_here": [],
+        "rebuilt_here": [
+          "social/pledge-badge-wall"
+        ],
         "components": [
           "social/button-wall-hundred-box",
           "social/button-wall-neighbour-cabinet",
@@ -692,7 +700,9 @@
       {
         "pattern": "badge-best-viewed",
         "desc": "Footer 'built by hand' note with 80x15 site badge.",
-        "rebuilt_here": [],
+        "rebuilt_here": [
+          "decorations/hand-built-footer-80x15"
+        ],
         "components": [
           "decorations/best-viewed-badge-stack",
           "decorations/ingredients-label-notice",
@@ -729,7 +739,9 @@
       {
         "pattern": "notice-warning-boxes",
         "desc": "MOBILE USERS BEWARE warning and a rabbit-hole warning box.",
-        "rebuilt_here": [],
+        "rebuilt_here": [
+          "content/rabbit-hole-beware-signs"
+        ],
         "components": [
           "content/be-warned-checklist",
           "content/construction-sign-marker-note",
@@ -763,7 +775,7 @@
         "components": [
           "social/webring-explore-label-widget",
           "social/webring-line-plus-arrow-row",
-          "social/webring-badge-widget"
+          "social/webring-stack-null-glitch"
         ]
       },
       {
@@ -788,6 +800,7 @@
         "rebuilt_here": [],
         "components": [
           "social/ballot-slip-os-poll",
+          "social/lace-heart-monthly-poll",
           "social/poll-vote-widget"
         ]
       },
@@ -814,6 +827,7 @@
         "desc": "Visitor counter.",
         "rebuilt_here": [],
         "components": [
+          "social/hit-counter-dotmatrix-button-trio",
           "social/hit-counter-led"
         ]
       },
@@ -823,8 +837,8 @@
         "rebuilt_here": [],
         "components": [
           "content/captains-log-updates",
-          "content/key-rabbit-latte-update-feed",
-          "content/update-label-stack"
+          "content/changelog-year-scroll-ledger",
+          "content/key-rabbit-latte-update-feed"
         ]
       }
     ]
@@ -901,8 +915,8 @@
         "rebuilt_here": [],
         "components": [
           "social/footer-dated-line-divider",
-          "social/ledger-last-updated-stamp",
-          "social/last-updated-stamp"
+          "social/last-updated-format-key-stamp",
+          "social/ledger-last-updated-stamp"
         ]
       },
       {
@@ -1155,8 +1169,8 @@
         "rebuilt_here": [],
         "components": [
           "content/captains-log-updates",
-          "content/key-rabbit-latte-update-feed",
-          "content/update-label-stack"
+          "content/changelog-year-scroll-ledger",
+          "content/key-rabbit-latte-update-feed"
         ]
       },
       {
@@ -1281,8 +1295,8 @@
         "rebuilt_here": [],
         "components": [
           "content/captains-log-updates",
-          "content/key-rabbit-latte-update-feed",
-          "content/update-label-stack"
+          "content/changelog-year-scroll-ledger",
+          "content/key-rabbit-latte-update-feed"
         ]
       },
       {
@@ -1319,6 +1333,7 @@
         "rebuilt_here": [],
         "components": [
           "social/ballot-slip-os-poll",
+          "social/lace-heart-monthly-poll",
           "social/poll-vote-widget"
         ]
       }
@@ -1650,8 +1665,8 @@
         "rebuilt_here": [],
         "components": [
           "content/captains-log-updates",
-          "content/key-rabbit-latte-update-feed",
-          "content/update-label-stack"
+          "content/changelog-year-scroll-ledger",
+          "content/key-rabbit-latte-update-feed"
         ]
       },
       {
@@ -1678,6 +1693,7 @@
         "rebuilt_here": [],
         "components": [
           "social/ballot-slip-os-poll",
+          "social/lace-heart-monthly-poll",
           "social/poll-vote-widget"
         ]
       }
@@ -1730,8 +1746,8 @@
         "rebuilt_here": [],
         "components": [
           "content/captains-log-updates",
-          "content/key-rabbit-latte-update-feed",
-          "content/update-label-stack"
+          "content/changelog-year-scroll-ledger",
+          "content/key-rabbit-latte-update-feed"
         ]
       },
       {
@@ -1892,11 +1908,13 @@
       {
         "pattern": "changelog-update-log",
         "desc": "Dated entries headed by a row of ten stamps.",
-        "rebuilt_here": [],
+        "rebuilt_here": [
+          "content/stamp-topped-update-log"
+        ],
         "components": [
           "content/captains-log-updates",
-          "content/key-rabbit-latte-update-feed",
-          "content/update-label-stack"
+          "content/changelog-year-scroll-ledger",
+          "content/key-rabbit-latte-update-feed"
         ]
       },
       {
@@ -2010,6 +2028,7 @@
         "rebuilt_here": [],
         "components": [
           "social/ballot-slip-os-poll",
+          "social/lace-heart-monthly-poll",
           "social/poll-vote-widget"
         ]
       },
@@ -2079,8 +2098,8 @@
         "rebuilt_here": [],
         "components": [
           "content/captains-log-updates",
-          "content/key-rabbit-latte-update-feed",
-          "content/update-label-stack"
+          "content/changelog-year-scroll-ledger",
+          "content/key-rabbit-latte-update-feed"
         ]
       },
       {
@@ -2112,7 +2131,7 @@
         "components": [
           "social/webring-explore-label-widget",
           "social/webring-line-plus-arrow-row",
-          "social/webring-badge-widget"
+          "social/webring-stack-null-glitch"
         ]
       },
       {
@@ -2579,8 +2598,8 @@
         "rebuilt_here": [],
         "components": [
           "content/captains-log-updates",
-          "content/key-rabbit-latte-update-feed",
-          "content/update-label-stack"
+          "content/changelog-year-scroll-ledger",
+          "content/key-rabbit-latte-update-feed"
         ]
       }
     ]
@@ -2618,6 +2637,7 @@
         "rebuilt_here": [],
         "components": [
           "social/ballot-slip-os-poll",
+          "social/lace-heart-monthly-poll",
           "social/poll-vote-widget"
         ]
       },
@@ -2638,7 +2658,7 @@
         "components": [
           "social/webring-explore-label-widget",
           "social/webring-line-plus-arrow-row",
-          "social/webring-badge-widget"
+          "social/webring-stack-null-glitch"
         ]
       },
       {
@@ -2714,8 +2734,8 @@
         "rebuilt_here": [],
         "components": [
           "content/captains-log-updates",
-          "content/key-rabbit-latte-update-feed",
-          "content/update-label-stack"
+          "content/changelog-year-scroll-ledger",
+          "content/key-rabbit-latte-update-feed"
         ]
       },
       {
@@ -2736,6 +2756,7 @@
         "rebuilt_here": [],
         "components": [
           "social/ballot-slip-os-poll",
+          "social/lace-heart-monthly-poll",
           "social/poll-vote-widget"
         ]
       },
@@ -2903,8 +2924,8 @@
         "rebuilt_here": [],
         "components": [
           "content/captains-log-updates",
-          "content/key-rabbit-latte-update-feed",
-          "content/update-label-stack"
+          "content/changelog-year-scroll-ledger",
+          "content/key-rabbit-latte-update-feed"
         ]
       }
     ]
@@ -2949,6 +2970,7 @@
         "desc": "Counter image from external counter service.",
         "rebuilt_here": [],
         "components": [
+          "social/hit-counter-dotmatrix-button-trio",
           "social/hit-counter-led"
         ]
       },
@@ -3067,7 +3089,9 @@
       {
         "pattern": "poll-vote-widget",
         "desc": "Monthly poll embedded from a free poll service.",
-        "rebuilt_here": [],
+        "rebuilt_here": [
+          "social/lace-heart-monthly-poll"
+        ],
         "components": [
           "social/ballot-slip-os-poll",
           "social/poll-vote-widget"
@@ -3107,8 +3131,8 @@
         "rebuilt_here": [],
         "components": [
           "content/captains-log-updates",
-          "content/key-rabbit-latte-update-feed",
-          "content/update-label-stack"
+          "content/changelog-year-scroll-ledger",
+          "content/key-rabbit-latte-update-feed"
         ]
       }
     ]
@@ -3173,7 +3197,7 @@
         "components": [
           "social/webring-explore-label-widget",
           "social/webring-line-plus-arrow-row",
-          "social/webring-badge-widget"
+          "social/webring-stack-null-glitch"
         ]
       },
       {
@@ -3203,8 +3227,8 @@
         "rebuilt_here": [],
         "components": [
           "decorations/best-viewed-badge-stack",
-          "decorations/ingredients-label-notice",
-          "decorations/old-browser-banners"
+          "decorations/hand-built-footer-80x15",
+          "decorations/ingredients-label-notice"
         ]
       },
       {
@@ -3391,6 +3415,7 @@
         "desc": "STATS panel with counter and 'digital ID number' label.",
         "rebuilt_here": [],
         "components": [
+          "social/hit-counter-dotmatrix-button-trio",
           "social/hit-counter-led"
         ]
       },
@@ -3754,8 +3779,8 @@
         "rebuilt_here": [],
         "components": [
           "content/captains-log-updates",
-          "content/key-rabbit-latte-update-feed",
-          "content/update-label-stack"
+          "content/changelog-year-scroll-ledger",
+          "content/key-rabbit-latte-update-feed"
         ]
       },
       {
@@ -4056,6 +4081,7 @@
         "rebuilt_here": [],
         "components": [
           "social/ballot-slip-os-poll",
+          "social/lace-heart-monthly-poll",
           "social/poll-vote-widget"
         ]
       },
@@ -4267,8 +4293,8 @@
         "rebuilt_here": [],
         "components": [
           "content/captains-log-updates",
-          "content/key-rabbit-latte-update-feed",
-          "content/update-label-stack"
+          "content/changelog-year-scroll-ledger",
+          "content/key-rabbit-latte-update-feed"
         ]
       },
       {
@@ -4340,8 +4366,8 @@
         "rebuilt_here": [],
         "components": [
           "content/captains-log-updates",
-          "content/key-rabbit-latte-update-feed",
-          "content/update-label-stack"
+          "content/changelog-year-scroll-ledger",
+          "content/key-rabbit-latte-update-feed"
         ]
       },
       {
@@ -4379,7 +4405,7 @@
         "components": [
           "social/webring-explore-label-widget",
           "social/webring-line-plus-arrow-row",
-          "social/webring-badge-widget"
+          "social/webring-stack-null-glitch"
         ]
       },
       {
@@ -4411,8 +4437,8 @@
         "rebuilt_here": [],
         "components": [
           "content/captains-log-updates",
-          "content/key-rabbit-latte-update-feed",
-          "content/update-label-stack"
+          "content/changelog-year-scroll-ledger",
+          "content/key-rabbit-latte-update-feed"
         ]
       },
       {
@@ -4438,6 +4464,7 @@
         "desc": "Total and current visitor counters as images.",
         "rebuilt_here": [],
         "components": [
+          "social/hit-counter-dotmatrix-button-trio",
           "social/hit-counter-led"
         ]
       },
@@ -4539,6 +4566,7 @@
         "desc": "Visitor counter image and an outside counter image.",
         "rebuilt_here": [],
         "components": [
+          "social/hit-counter-dotmatrix-button-trio",
           "social/hit-counter-led"
         ]
       },
@@ -4548,8 +4576,8 @@
         "rebuilt_here": [],
         "components": [
           "content/captains-log-updates",
-          "content/key-rabbit-latte-update-feed",
-          "content/update-label-stack"
+          "content/changelog-year-scroll-ledger",
+          "content/key-rabbit-latte-update-feed"
         ]
       },
       {
@@ -4602,6 +4630,7 @@
         "desc": "'You are view #' line with a third-party counter badge.",
         "rebuilt_here": [],
         "components": [
+          "social/hit-counter-dotmatrix-button-trio",
           "social/hit-counter-led"
         ]
       },
@@ -4712,6 +4741,7 @@
         "rebuilt_here": [],
         "components": [
           "social/ballot-slip-os-poll",
+          "social/lace-heart-monthly-poll",
           "social/poll-vote-widget"
         ]
       },
@@ -4823,8 +4853,8 @@
         "rebuilt_here": [],
         "components": [
           "content/captains-log-updates",
-          "content/key-rabbit-latte-update-feed",
-          "content/update-label-stack"
+          "content/changelog-year-scroll-ledger",
+          "content/key-rabbit-latte-update-feed"
         ]
       },
       {
@@ -4935,8 +4965,8 @@
         "rebuilt_here": [],
         "components": [
           "content/captains-log-updates",
-          "content/key-rabbit-latte-update-feed",
-          "content/update-label-stack"
+          "content/changelog-year-scroll-ledger",
+          "content/key-rabbit-latte-update-feed"
         ]
       },
       {
@@ -5098,8 +5128,8 @@
         "rebuilt_here": [],
         "components": [
           "content/captains-log-updates",
-          "content/key-rabbit-latte-update-feed",
-          "content/update-label-stack"
+          "content/changelog-year-scroll-ledger",
+          "content/key-rabbit-latte-update-feed"
         ]
       },
       {
@@ -5135,6 +5165,7 @@
         "desc": "Hit counter image in footer.",
         "rebuilt_here": [],
         "components": [
+          "social/hit-counter-dotmatrix-button-trio",
           "social/hit-counter-led"
         ]
       },
@@ -5312,8 +5343,8 @@
         "rebuilt_here": [],
         "components": [
           "content/captains-log-updates",
-          "content/key-rabbit-latte-update-feed",
-          "content/update-label-stack"
+          "content/changelog-year-scroll-ledger",
+          "content/key-rabbit-latte-update-feed"
         ]
       },
       {
@@ -5465,8 +5496,8 @@
         "rebuilt_here": [],
         "components": [
           "content/captains-log-updates",
-          "content/key-rabbit-latte-update-feed",
-          "content/update-label-stack"
+          "content/changelog-year-scroll-ledger",
+          "content/key-rabbit-latte-update-feed"
         ]
       },
       {
@@ -5598,8 +5629,8 @@
         "rebuilt_here": [],
         "components": [
           "social/footer-dated-line-divider",
-          "social/ledger-last-updated-stamp",
-          "social/last-updated-stamp"
+          "social/last-updated-format-key-stamp",
+          "social/ledger-last-updated-stamp"
         ]
       },
       {
@@ -5766,8 +5797,8 @@
         "rebuilt_here": [],
         "components": [
           "social/footer-dated-line-divider",
-          "social/ledger-last-updated-stamp",
-          "social/last-updated-stamp"
+          "social/last-updated-format-key-stamp",
+          "social/ledger-last-updated-stamp"
         ]
       },
       {
@@ -5840,8 +5871,8 @@
         "rebuilt_here": [],
         "components": [
           "content/captains-log-updates",
-          "content/key-rabbit-latte-update-feed",
-          "content/update-label-stack"
+          "content/changelog-year-scroll-ledger",
+          "content/key-rabbit-latte-update-feed"
         ]
       },
       {
@@ -5903,8 +5934,8 @@
         "rebuilt_here": [],
         "components": [
           "content/captains-log-updates",
-          "content/key-rabbit-latte-update-feed",
-          "content/update-label-stack"
+          "content/changelog-year-scroll-ledger",
+          "content/key-rabbit-latte-update-feed"
         ]
       },
       {
@@ -6147,8 +6178,8 @@
         ],
         "components": [
           "content/captains-log-updates",
-          "content/update-label-stack",
-          "content/update-log-ddmmyy"
+          "content/changelog-year-scroll-ledger",
+          "content/stamp-topped-update-log"
         ]
       },
       {
@@ -6182,6 +6213,7 @@
         "desc": "FC2 visitor counter.",
         "rebuilt_here": [],
         "components": [
+          "social/hit-counter-dotmatrix-button-trio",
           "social/hit-counter-led"
         ]
       },
@@ -6309,8 +6341,8 @@
         ],
         "components": [
           "content/captains-log-updates",
-          "content/key-rabbit-latte-update-feed",
-          "content/update-label-stack"
+          "content/changelog-year-scroll-ledger",
+          "content/key-rabbit-latte-update-feed"
         ]
       },
       {
@@ -6419,11 +6451,13 @@
       {
         "pattern": "changelog-update-log",
         "desc": "Dated update list from 2022 to 2026.",
-        "rebuilt_here": [],
+        "rebuilt_here": [
+          "content/changelog-year-scroll-ledger"
+        ],
         "components": [
           "content/captains-log-updates",
           "content/key-rabbit-latte-update-feed",
-          "content/update-label-stack"
+          "content/stamp-topped-update-log"
         ]
       },
       {
@@ -6733,8 +6767,8 @@
         "rebuilt_here": [],
         "components": [
           "content/captains-log-updates",
-          "content/key-rabbit-latte-update-feed",
-          "content/update-label-stack"
+          "content/changelog-year-scroll-ledger",
+          "content/key-rabbit-latte-update-feed"
         ]
       },
       {
@@ -6755,7 +6789,7 @@
         "components": [
           "social/webring-explore-label-widget",
           "social/webring-line-plus-arrow-row",
-          "social/webring-badge-widget"
+          "social/webring-stack-null-glitch"
         ]
       },
       {
@@ -6849,6 +6883,7 @@
         "rebuilt_here": [],
         "components": [
           "social/ballot-slip-os-poll",
+          "social/lace-heart-monthly-poll",
           "social/poll-vote-widget"
         ]
       },
@@ -6866,8 +6901,8 @@
         "rebuilt_here": [],
         "components": [
           "content/captains-log-updates",
-          "content/key-rabbit-latte-update-feed",
-          "content/update-label-stack"
+          "content/changelog-year-scroll-ledger",
+          "content/key-rabbit-latte-update-feed"
         ]
       },
       {
@@ -6926,9 +6961,9 @@
           "decorations/best-viewed-badge-stack"
         ],
         "components": [
+          "decorations/hand-built-footer-80x15",
           "decorations/ingredients-label-notice",
-          "decorations/old-browser-banners",
-          "decorations/old-tool-badges"
+          "decorations/old-browser-banners"
         ]
       },
       {
@@ -7112,8 +7147,8 @@
         "rebuilt_here": [],
         "components": [
           "content/captains-log-updates",
-          "content/key-rabbit-latte-update-feed",
-          "content/update-label-stack"
+          "content/changelog-year-scroll-ledger",
+          "content/key-rabbit-latte-update-feed"
         ]
       },
       {
@@ -7162,6 +7197,7 @@
         "desc": "Total-visits image counter.",
         "rebuilt_here": [],
         "components": [
+          "social/hit-counter-dotmatrix-button-trio",
           "social/hit-counter-led"
         ]
       },
@@ -7183,8 +7219,8 @@
         ],
         "components": [
           "content/captains-log-updates",
-          "content/key-rabbit-latte-update-feed",
-          "content/update-label-stack"
+          "content/changelog-year-scroll-ledger",
+          "content/key-rabbit-latte-update-feed"
         ]
       },
       {
@@ -7204,7 +7240,7 @@
         "components": [
           "social/webring-explore-label-widget",
           "social/webring-line-plus-arrow-row",
-          "social/webring-badge-widget"
+          "social/webring-stack-null-glitch"
         ]
       },
       {
@@ -7262,9 +7298,9 @@
           "content/captains-log-updates"
         ],
         "components": [
+          "content/changelog-year-scroll-ledger",
           "content/key-rabbit-latte-update-feed",
-          "content/update-label-stack",
-          "content/update-log-ddmmyy"
+          "content/stamp-topped-update-log"
         ]
       },
       {
@@ -7356,8 +7392,8 @@
         "rebuilt_here": [],
         "components": [
           "content/captains-log-updates",
-          "content/key-rabbit-latte-update-feed",
-          "content/update-label-stack"
+          "content/changelog-year-scroll-ledger",
+          "content/key-rabbit-latte-update-feed"
         ]
       },
       {
@@ -7539,8 +7575,8 @@
         "rebuilt_here": [],
         "components": [
           "content/captains-log-updates",
-          "content/key-rabbit-latte-update-feed",
-          "content/update-label-stack"
+          "content/changelog-year-scroll-ledger",
+          "content/key-rabbit-latte-update-feed"
         ]
       },
       {
@@ -7667,8 +7703,8 @@
         "rebuilt_here": [],
         "components": [
           "content/captains-log-updates",
-          "content/key-rabbit-latte-update-feed",
-          "content/update-label-stack"
+          "content/changelog-year-scroll-ledger",
+          "content/key-rabbit-latte-update-feed"
         ]
       },
       {
@@ -7748,6 +7784,7 @@
         "desc": "Digits hit counter labelled since June 2020.",
         "rebuilt_here": [],
         "components": [
+          "social/hit-counter-dotmatrix-button-trio",
           "social/hit-counter-led"
         ]
       },
@@ -7759,8 +7796,8 @@
         ],
         "components": [
           "decorations/best-viewed-badge-stack",
-          "decorations/ingredients-label-notice",
-          "decorations/old-browser-banners"
+          "decorations/hand-built-footer-80x15",
+          "decorations/ingredients-label-notice"
         ]
       },
       {
@@ -7812,8 +7849,8 @@
         "rebuilt_here": [],
         "components": [
           "content/captains-log-updates",
-          "content/key-rabbit-latte-update-feed",
-          "content/update-label-stack"
+          "content/changelog-year-scroll-ledger",
+          "content/key-rabbit-latte-update-feed"
         ]
       },
       {
@@ -7895,8 +7932,8 @@
         "rebuilt_here": [],
         "components": [
           "content/captains-log-updates",
-          "content/key-rabbit-latte-update-feed",
-          "content/update-label-stack"
+          "content/changelog-year-scroll-ledger",
+          "content/key-rabbit-latte-update-feed"
         ]
       },
       {
@@ -7986,8 +8023,8 @@
         "rebuilt_here": [],
         "components": [
           "content/captains-log-updates",
-          "content/key-rabbit-latte-update-feed",
-          "content/update-label-stack"
+          "content/changelog-year-scroll-ledger",
+          "content/key-rabbit-latte-update-feed"
         ]
       },
       {
@@ -8020,6 +8057,7 @@
         "desc": "Visitor counter under the intro.",
         "rebuilt_here": [],
         "components": [
+          "social/hit-counter-dotmatrix-button-trio",
           "social/hit-counter-led"
         ]
       },
@@ -8037,8 +8075,8 @@
         "rebuilt_here": [],
         "components": [
           "content/captains-log-updates",
-          "content/key-rabbit-latte-update-feed",
-          "content/update-label-stack"
+          "content/changelog-year-scroll-ledger",
+          "content/key-rabbit-latte-update-feed"
         ]
       },
       {
@@ -8118,8 +8156,8 @@
         "rebuilt_here": [],
         "components": [
           "content/captains-log-updates",
-          "content/key-rabbit-latte-update-feed",
-          "content/update-label-stack"
+          "content/changelog-year-scroll-ledger",
+          "content/key-rabbit-latte-update-feed"
         ]
       },
       {
@@ -8436,8 +8474,8 @@
         "rebuilt_here": [],
         "components": [
           "decorations/best-viewed-badge-stack",
-          "decorations/ingredients-label-notice",
-          "decorations/old-browser-banners"
+          "decorations/hand-built-footer-80x15",
+          "decorations/ingredients-label-notice"
         ]
       }
     ]
@@ -8557,8 +8595,8 @@
         "rebuilt_here": [],
         "components": [
           "content/captains-log-updates",
-          "content/key-rabbit-latte-update-feed",
-          "content/update-label-stack"
+          "content/changelog-year-scroll-ledger",
+          "content/key-rabbit-latte-update-feed"
         ]
       },
       {
@@ -8576,6 +8614,7 @@
         "desc": "Counter image in footer.",
         "rebuilt_here": [],
         "components": [
+          "social/hit-counter-dotmatrix-button-trio",
           "social/hit-counter-led"
         ]
       },
@@ -8798,6 +8837,7 @@
           "social/footer-dated-line-divider"
         ],
         "components": [
+          "social/last-updated-format-key-stamp",
           "social/ledger-last-updated-stamp",
           "social/last-updated-stamp"
         ]
@@ -8832,6 +8872,7 @@
         "desc": "Visitor counter shown with a train emoji and a count.",
         "rebuilt_here": [],
         "components": [
+          "social/hit-counter-dotmatrix-button-trio",
           "social/hit-counter-led"
         ]
       },
@@ -8883,8 +8924,8 @@
         "rebuilt_here": [],
         "components": [
           "content/captains-log-updates",
-          "content/key-rabbit-latte-update-feed",
-          "content/update-label-stack"
+          "content/changelog-year-scroll-ledger",
+          "content/key-rabbit-latte-update-feed"
         ]
       }
     ]
@@ -9098,8 +9139,8 @@
         "rebuilt_here": [],
         "components": [
           "content/captains-log-updates",
-          "content/key-rabbit-latte-update-feed",
-          "content/update-label-stack"
+          "content/changelog-year-scroll-ledger",
+          "content/key-rabbit-latte-update-feed"
         ]
       },
       {
@@ -9198,8 +9239,8 @@
         "rebuilt_here": [],
         "components": [
           "content/captains-log-updates",
-          "content/key-rabbit-latte-update-feed",
-          "content/update-label-stack"
+          "content/changelog-year-scroll-ledger",
+          "content/key-rabbit-latte-update-feed"
         ]
       }
     ]
@@ -9388,13 +9429,16 @@
         "desc": "Free hosted hit counter widget.",
         "rebuilt_here": [],
         "components": [
+          "social/hit-counter-dotmatrix-button-trio",
           "social/hit-counter-led"
         ]
       },
       {
         "pattern": "last-updated-stamp",
         "desc": "'Last Updated' line with the date format spelled out in brackets.",
-        "rebuilt_here": [],
+        "rebuilt_here": [
+          "social/last-updated-format-key-stamp"
+        ],
         "components": [
           "social/footer-dated-line-divider",
           "social/ledger-last-updated-stamp",
@@ -9407,8 +9451,8 @@
         "rebuilt_here": [],
         "components": [
           "content/captains-log-updates",
-          "content/key-rabbit-latte-update-feed",
-          "content/update-label-stack"
+          "content/changelog-year-scroll-ledger",
+          "content/key-rabbit-latte-update-feed"
         ]
       },
       {
@@ -9427,8 +9471,8 @@
         "rebuilt_here": [],
         "components": [
           "decorations/best-viewed-badge-stack",
-          "decorations/ingredients-label-notice",
-          "decorations/old-browser-banners"
+          "decorations/hand-built-footer-80x15",
+          "decorations/ingredients-label-notice"
         ]
       }
     ]
@@ -9560,8 +9604,8 @@
         "rebuilt_here": [],
         "components": [
           "social/footer-dated-line-divider",
-          "social/ledger-last-updated-stamp",
-          "social/last-updated-stamp"
+          "social/last-updated-format-key-stamp",
+          "social/ledger-last-updated-stamp"
         ]
       },
       {
@@ -9626,8 +9670,8 @@
         "rebuilt_here": [],
         "components": [
           "content/captains-log-updates",
-          "content/key-rabbit-latte-update-feed",
-          "content/update-label-stack"
+          "content/changelog-year-scroll-ledger",
+          "content/key-rabbit-latte-update-feed"
         ]
       },
       {
@@ -9636,8 +9680,8 @@
         "rebuilt_here": [],
         "components": [
           "social/footer-dated-line-divider",
-          "social/ledger-last-updated-stamp",
-          "social/last-updated-stamp"
+          "social/last-updated-format-key-stamp",
+          "social/ledger-last-updated-stamp"
         ]
       },
       {
@@ -9710,8 +9754,8 @@
         "rebuilt_here": [],
         "components": [
           "content/captains-log-updates",
-          "content/key-rabbit-latte-update-feed",
-          "content/update-label-stack"
+          "content/changelog-year-scroll-ledger",
+          "content/key-rabbit-latte-update-feed"
         ]
       },
       {
@@ -9988,8 +10032,8 @@
         "rebuilt_here": [],
         "components": [
           "content/captains-log-updates",
-          "content/key-rabbit-latte-update-feed",
-          "content/update-label-stack"
+          "content/changelog-year-scroll-ledger",
+          "content/key-rabbit-latte-update-feed"
         ]
       },
       {
@@ -10355,8 +10399,8 @@
         "rebuilt_here": [],
         "components": [
           "content/captains-log-updates",
-          "content/key-rabbit-latte-update-feed",
-          "content/update-label-stack"
+          "content/changelog-year-scroll-ledger",
+          "content/key-rabbit-latte-update-feed"
         ]
       },
       {
@@ -10695,8 +10739,8 @@
         "rebuilt_here": [],
         "components": [
           "content/captains-log-updates",
-          "content/key-rabbit-latte-update-feed",
-          "content/update-label-stack"
+          "content/changelog-year-scroll-ledger",
+          "content/key-rabbit-latte-update-feed"
         ]
       },
       {
@@ -10839,8 +10883,8 @@
         "rebuilt_here": [],
         "components": [
           "decorations/best-viewed-badge-stack",
-          "decorations/ingredients-label-notice",
-          "decorations/old-browser-banners"
+          "decorations/hand-built-footer-80x15",
+          "decorations/ingredients-label-notice"
         ]
       }
     ]
@@ -10874,8 +10918,8 @@
         "rebuilt_here": [],
         "components": [
           "content/captains-log-updates",
-          "content/key-rabbit-latte-update-feed",
-          "content/update-label-stack"
+          "content/changelog-year-scroll-ledger",
+          "content/key-rabbit-latte-update-feed"
         ]
       },
       {
@@ -11010,7 +11054,7 @@
         "components": [
           "social/webring-explore-label-widget",
           "social/webring-line-plus-arrow-row",
-          "social/webring-badge-widget"
+          "social/webring-stack-null-glitch"
         ]
       },
       {
@@ -11290,8 +11334,8 @@
         "rebuilt_here": [],
         "components": [
           "content/captains-log-updates",
-          "content/key-rabbit-latte-update-feed",
-          "content/update-label-stack"
+          "content/changelog-year-scroll-ledger",
+          "content/key-rabbit-latte-update-feed"
         ]
       }
     ]
@@ -11324,6 +11368,7 @@
         "desc": "Visitor counter.",
         "rebuilt_here": [],
         "components": [
+          "social/hit-counter-dotmatrix-button-trio",
           "social/hit-counter-led"
         ]
       },
@@ -11514,8 +11559,8 @@
         "rebuilt_here": [],
         "components": [
           "social/footer-dated-line-divider",
-          "social/ledger-last-updated-stamp",
-          "social/last-updated-stamp"
+          "social/last-updated-format-key-stamp",
+          "social/ledger-last-updated-stamp"
         ]
       },
       {
@@ -11712,7 +11757,9 @@
       {
         "pattern": "webring-badge-widget",
         "desc": "Named webring entries, one rendering as null.",
-        "rebuilt_here": [],
+        "rebuilt_here": [
+          "social/webring-stack-null-glitch"
+        ],
         "components": [
           "social/webring-explore-label-widget",
           "social/webring-line-plus-arrow-row",
@@ -11941,7 +11988,7 @@
     "palette": [],
     "fonts": [],
     "layout": "Single centred column of text blocks, with three framed image buttons as navigation near the bottom.",
-    "template": null,
+    "template": "templates/foldaway-notices-picture-doors",
     "elements": [
       {
         "pattern": "splash-enter-page",
@@ -12000,7 +12047,7 @@
     "palette": [],
     "fonts": [],
     "layout": "Centred single column of paragraphs, images and badges.",
-    "template": null,
+    "template": "templates/dusk-woods-direction-story-column",
     "elements": [
       {
         "pattern": "text-adventure",
@@ -12058,7 +12105,7 @@
     "palette": [],
     "fonts": [],
     "layout": "Top nav, title, update metadata, short body.",
-    "template": null,
+    "template": "templates/deadpan-lab-path-bulletin",
     "elements": [
       {
         "pattern": "navbar-button-row",
@@ -12078,6 +12125,7 @@
         ],
         "components": [
           "social/footer-dated-line-divider",
+          "social/last-updated-format-key-stamp",
           "social/last-updated-stamp"
         ]
       },
@@ -12087,8 +12135,8 @@
         "rebuilt_here": [],
         "components": [
           "content/captains-log-updates",
-          "content/key-rabbit-latte-update-feed",
-          "content/update-label-stack"
+          "content/changelog-year-scroll-ledger",
+          "content/key-rabbit-latte-update-feed"
         ]
       },
       {
@@ -12112,7 +12160,7 @@
     "palette": [],
     "fonts": [],
     "layout": "Single stacked column sized for desktop, with headed link lists.",
-    "template": null,
+    "template": "templates/paper-link-hub-column",
     "elements": [
       {
         "pattern": "link-directory-categorized",
@@ -12166,7 +12214,7 @@
     "palette": [],
     "fonts": [],
     "layout": "Title at top, an instruction line, shapes acting as nav, and a profile link and button at the bottom.",
-    "template": null,
+    "template": "templates/minimal-void-draggable-shapes",
     "elements": [
       {
         "pattern": "draggable-shape-nav",
@@ -12221,7 +12269,7 @@
     "palette": [],
     "fonts": [],
     "layout": "Single top-down column: header buttons, banner, h1, intro, notice, rule, two links.",
-    "template": null,
+    "template": "templates/lowercase-notice-two-door-intro",
     "elements": [
       {
         "pattern": "badge-best-viewed",
@@ -12229,8 +12277,8 @@
         "rebuilt_here": [],
         "components": [
           "decorations/best-viewed-badge-stack",
-          "decorations/ingredients-label-notice",
-          "decorations/old-browser-banners"
+          "decorations/hand-built-footer-80x15",
+          "decorations/ingredients-label-notice"
         ]
       },
       {
@@ -12272,7 +12320,7 @@
     "palette": [],
     "fonts": [],
     "layout": "Single stacked column of images: header, about twenty small buttons, three large link images, a pet row, and a footer band with arrows.",
-    "template": null,
+    "template": "templates/image-link-button-stack-pets",
     "elements": [
       {
         "pattern": "button-wall-88x31",
@@ -12333,7 +12381,7 @@
     "palette": [],
     "fonts": [],
     "layout": "Single stacked column of text demos separated by informal lead-in lines.",
-    "template": null,
+    "template": "templates/plain-html-learning-diary",
     "elements": [
       {
         "pattern": "html-tag-showcase",
@@ -12349,8 +12397,8 @@
         "rebuilt_here": [],
         "components": [
           "decorations/best-viewed-badge-stack",
-          "decorations/ingredients-label-notice",
-          "decorations/old-browser-banners"
+          "decorations/hand-built-footer-80x15",
+          "decorations/ingredients-label-notice"
         ]
       },
       {
@@ -12386,7 +12434,7 @@
     "palette": [],
     "fonts": [],
     "layout": "Single column: title, welcome heading, notes, warnings, one animated enter button.",
-    "template": null,
+    "template": "templates/bright-rain-splash-warnings",
     "elements": [
       {
         "pattern": "splash-enter-page",
@@ -12414,8 +12462,8 @@
         "rebuilt_here": [],
         "components": [
           "decorations/best-viewed-badge-stack",
-          "decorations/ingredients-label-notice",
-          "decorations/old-browser-banners"
+          "decorations/hand-built-footer-80x15",
+          "decorations/ingredients-label-notice"
         ]
       },
       {
@@ -12446,8 +12494,8 @@
         "rebuilt_here": [],
         "components": [
           "social/footer-dated-line-divider",
-          "social/ledger-last-updated-stamp",
-          "social/last-updated-stamp"
+          "social/last-updated-format-key-stamp",
+          "social/ledger-last-updated-stamp"
         ]
       },
       {
@@ -12456,8 +12504,8 @@
         "rebuilt_here": [],
         "components": [
           "content/captains-log-updates",
-          "content/key-rabbit-latte-update-feed",
-          "content/update-label-stack"
+          "content/changelog-year-scroll-ledger",
+          "content/key-rabbit-latte-update-feed"
         ]
       },
       {
@@ -12714,7 +12762,7 @@
     "palette": [],
     "fonts": [],
     "layout": "Single column of about 14 stacked images and a text link row.",
-    "template": null,
+    "template": "templates/gingham-sticker-stack-link-row",
     "elements": [
       {
         "pattern": "tile-patterns-set",
@@ -12729,6 +12777,7 @@
         "desc": "Image-based hit counter from an outside counter host.",
         "rebuilt_here": [],
         "components": [
+          "social/hit-counter-dotmatrix-button-trio",
           "social/hit-counter-led"
         ]
       },
@@ -12769,7 +12818,7 @@
     "palette": [],
     "fonts": [],
     "layout": "Greeting intro followed by Featured Art, Featured Page, Site info and Site Updates.",
-    "template": null,
+    "template": "templates/illustrator-zine-feature-updates",
     "elements": [
       {
         "pattern": "about-me-card",
@@ -12807,8 +12856,8 @@
         "rebuilt_here": [],
         "components": [
           "content/captains-log-updates",
-          "content/key-rabbit-latte-update-feed",
-          "content/update-label-stack"
+          "content/changelog-year-scroll-ledger",
+          "content/key-rabbit-latte-update-feed"
         ]
       }
     ]
@@ -12825,7 +12874,7 @@
     "palette": [],
     "fonts": [],
     "layout": "Centred title, two rows of one-word nav links, a single image, tagline, then a short 'Notes' list.",
-    "template": null,
+    "template": "templates/dark-minimal-archive-centred",
     "elements": [
       {
         "pattern": "decorated-unicode-headings",
@@ -12879,7 +12928,7 @@
     "palette": [],
     "fonts": [],
     "layout": "Bio, project entries, then gallery sections.",
-    "template": null,
+    "template": "templates/illustrator-portfolio-commission-board",
     "elements": [
       {
         "pattern": "about-me-card",
@@ -12951,8 +13000,8 @@
         "rebuilt_here": [],
         "components": [
           "social/footer-dated-line-divider",
-          "social/ledger-last-updated-stamp",
-          "social/last-updated-stamp"
+          "social/last-updated-format-key-stamp",
+          "social/ledger-last-updated-stamp"
         ]
       },
       {
@@ -13017,6 +13066,7 @@
         "desc": "Two free hosted counter widgets near the foot.",
         "rebuilt_here": [],
         "components": [
+          "social/hit-counter-dotmatrix-button-trio",
           "social/hit-counter-led"
         ]
       },
@@ -13127,8 +13177,8 @@
         "rebuilt_here": [],
         "components": [
           "social/footer-dated-line-divider",
-          "social/ledger-last-updated-stamp",
-          "social/last-updated-stamp"
+          "social/last-updated-format-key-stamp",
+          "social/ledger-last-updated-stamp"
         ]
       },
       {
@@ -13208,7 +13258,7 @@
     "palette": [],
     "fonts": [],
     "layout": "Small badge image on top, giant ENTER link, a desktop-viewing note.",
-    "template": null,
+    "template": "templates/misty-lone-enter-splash",
     "elements": [
       {
         "pattern": "splash-enter-page",
@@ -13226,8 +13276,8 @@
         "rebuilt_here": [],
         "components": [
           "decorations/best-viewed-badge-stack",
-          "decorations/ingredients-label-notice",
-          "decorations/old-browser-banners"
+          "decorations/hand-built-footer-80x15",
+          "decorations/ingredients-label-notice"
         ]
       },
       {
@@ -13261,7 +13311,7 @@
     "palette": [],
     "fonts": [],
     "layout": "Text intro, then guestbook and affiliates calls to action.",
-    "template": null,
+    "template": "templates/witchy-herald-greeting-affiliates",
     "elements": [
       {
         "pattern": "about-me-card",
@@ -13316,7 +13366,7 @@
     "palette": [],
     "fonts": [],
     "layout": "Single column with top nav bar, logo, hamburger icon and one article with a decorative image.",
-    "template": null,
+    "template": "templates/essay-first-personal-column",
     "elements": [
       {
         "pattern": "navbar-button-row",
@@ -13370,7 +13420,7 @@
     "palette": [],
     "fonts": [],
     "layout": "Centred single column: looping GIF, H1, dashed-divided dialogue lines, one button.",
-    "template": null,
+    "template": "templates/gothic-dialogue-yes-gate",
     "elements": [
       {
         "pattern": "splash-enter-page",
@@ -13549,8 +13599,8 @@
         "rebuilt_here": [],
         "components": [
           "decorations/best-viewed-badge-stack",
-          "decorations/ingredients-label-notice",
-          "decorations/old-browser-banners"
+          "decorations/hand-built-footer-80x15",
+          "decorations/ingredients-label-notice"
         ]
       },
       {
@@ -13593,8 +13643,8 @@
         "rebuilt_here": [],
         "components": [
           "content/captains-log-updates",
-          "content/key-rabbit-latte-update-feed",
-          "content/update-label-stack"
+          "content/changelog-year-scroll-ledger",
+          "content/key-rabbit-latte-update-feed"
         ]
       },
       {
@@ -13781,8 +13831,8 @@
         "rebuilt_here": [],
         "components": [
           "decorations/best-viewed-badge-stack",
-          "decorations/ingredients-label-notice",
-          "decorations/old-browser-banners"
+          "decorations/hand-built-footer-80x15",
+          "decorations/ingredients-label-notice"
         ]
       }
     ]
@@ -13969,8 +14019,8 @@
         "rebuilt_here": [],
         "components": [
           "decorations/best-viewed-badge-stack",
-          "decorations/ingredients-label-notice",
-          "decorations/old-browser-banners"
+          "decorations/hand-built-footer-80x15",
+          "decorations/ingredients-label-notice"
         ]
       }
     ]
@@ -14035,8 +14085,8 @@
         "rebuilt_here": [],
         "components": [
           "content/captains-log-updates",
-          "content/key-rabbit-latte-update-feed",
-          "content/update-label-stack"
+          "content/changelog-year-scroll-ledger",
+          "content/key-rabbit-latte-update-feed"
         ]
       },
       {
@@ -14100,8 +14150,8 @@
         "rebuilt_here": [],
         "components": [
           "content/captains-log-updates",
-          "content/key-rabbit-latte-update-feed",
-          "content/update-label-stack"
+          "content/changelog-year-scroll-ledger",
+          "content/key-rabbit-latte-update-feed"
         ]
       }
     ]
@@ -14133,8 +14183,8 @@
         "rebuilt_here": [],
         "components": [
           "content/captains-log-updates",
-          "content/key-rabbit-latte-update-feed",
-          "content/update-label-stack"
+          "content/changelog-year-scroll-ledger",
+          "content/key-rabbit-latte-update-feed"
         ]
       },
       {
@@ -14347,8 +14397,8 @@
         ],
         "components": [
           "content/captains-log-updates",
-          "content/key-rabbit-latte-update-feed",
-          "content/update-log-ddmmyy"
+          "content/changelog-year-scroll-ledger",
+          "content/key-rabbit-latte-update-feed"
         ]
       },
       {
@@ -14392,8 +14442,8 @@
         "rebuilt_here": [],
         "components": [
           "decorations/best-viewed-badge-stack",
-          "decorations/ingredients-label-notice",
-          "decorations/old-browser-banners"
+          "decorations/hand-built-footer-80x15",
+          "decorations/ingredients-label-notice"
         ]
       },
       {
@@ -14491,8 +14541,8 @@
         "rebuilt_here": [],
         "components": [
           "content/captains-log-updates",
-          "content/key-rabbit-latte-update-feed",
-          "content/update-label-stack"
+          "content/changelog-year-scroll-ledger",
+          "content/key-rabbit-latte-update-feed"
         ]
       },
       {
@@ -14588,6 +14638,7 @@
         ],
         "components": [
           "social/webring-explore-label-widget",
+          "social/webring-stack-null-glitch",
           "social/webring-badge-widget"
         ]
       },
@@ -14755,8 +14806,8 @@
         "rebuilt_here": [],
         "components": [
           "content/captains-log-updates",
-          "content/key-rabbit-latte-update-feed",
-          "content/update-label-stack"
+          "content/changelog-year-scroll-ledger",
+          "content/key-rabbit-latte-update-feed"
         ]
       },
       {
@@ -14860,6 +14911,7 @@
         ],
         "components": [
           "social/webring-line-plus-arrow-row",
+          "social/webring-stack-null-glitch",
           "social/webring-badge-widget"
         ]
       },
@@ -14903,8 +14955,8 @@
         "rebuilt_here": [],
         "components": [
           "social/footer-dated-line-divider",
-          "social/ledger-last-updated-stamp",
-          "social/last-updated-stamp"
+          "social/last-updated-format-key-stamp",
+          "social/ledger-last-updated-stamp"
         ]
       },
       {
@@ -14949,8 +15001,8 @@
         "rebuilt_here": [],
         "components": [
           "decorations/best-viewed-badge-stack",
-          "decorations/ingredients-label-notice",
-          "decorations/old-browser-banners"
+          "decorations/hand-built-footer-80x15",
+          "decorations/ingredients-label-notice"
         ]
       },
       {
@@ -15142,8 +15194,8 @@
         ],
         "components": [
           "decorations/best-viewed-badge-stack",
-          "decorations/old-browser-banners",
-          "decorations/old-tool-badges"
+          "decorations/hand-built-footer-80x15",
+          "decorations/old-browser-banners"
         ]
       },
       {
@@ -15528,8 +15580,8 @@
         "rebuilt_here": [],
         "components": [
           "social/footer-dated-line-divider",
-          "social/ledger-last-updated-stamp",
-          "social/last-updated-stamp"
+          "social/last-updated-format-key-stamp",
+          "social/ledger-last-updated-stamp"
         ]
       }
     ]
@@ -15591,8 +15643,8 @@
         "rebuilt_here": [],
         "components": [
           "content/captains-log-updates",
-          "content/key-rabbit-latte-update-feed",
-          "content/update-label-stack"
+          "content/changelog-year-scroll-ledger",
+          "content/key-rabbit-latte-update-feed"
         ]
       }
     ]

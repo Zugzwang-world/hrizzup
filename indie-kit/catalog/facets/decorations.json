@@ -1,0 +1,1773 @@
+{
+  "category": "decorations",
+  "subcategories": {
+    "dividers": "Horizontal rules and edges that separate one section from the next, still or moving.",
+    "borders-and-frames": "Boxes, frames, corners and bubbles that wrap a piece of content or a picture.",
+    "link-buttons-and-stamps": "88x31 buttons, 99x56 stamps and banner strips for linking out, linking back and showing fandoms.",
+    "blinkies": "Small 150x20 blinking banners, alone, in rows or as a wall.",
+    "site-notices": "Signs about the site itself: best viewed in, under construction, made with, open or closed, site anniversaries.",
+    "tags-and-awards": "Small labels and prizes that flag what is new, hot, unfinished or award-winning.",
+    "headers-and-footers": "Decorated page tops, title trims, heading dressings and footer scenes.",
+    "falling-and-sparkle-effects": "Particles and twinkles laid over or behind content: snow, petals, bubbles, sparkles, stars.",
+    "paper-and-scrapbook": "Stationery details: tape, pins, stickers, ink stamps, page curls and sign-offs.",
+    "sprites-icons-and-trinkets": "Little drawn objects to place on a page: pixel icons, smileys, coins, desk toys and plants."
+  },
+  "items": {
+    "decorations/adspace-parody-strip": {
+      "subcategory": "link-buttons-and-stamps",
+      "role": "section",
+      "era": "web-90s",
+      "mood": [
+        "playful",
+        "nostalgic",
+        "loud"
+      ],
+      "palette": "brights",
+      "size": "medium",
+      "interactivity": "click",
+      "motion": "lively",
+      "sound": false,
+      "use_when": "Pick it to plug friends' sites with a wink on a loud retro home page, where a plain link list would feel too tidy.",
+      "pairs_with": [
+        "decorations/buttons-88x31-set",
+        "social/banner-ad-inquiry-slot"
+      ]
+    },
+    "decorations/animated-sprite-pile": {
+      "subcategory": "sprites-icons-and-trinkets",
+      "role": "section",
+      "era": "web-90s",
+      "mood": [
+        "cute",
+        "nostalgic",
+        "whimsical"
+      ],
+      "palette": "pastel",
+      "size": "medium",
+      "interactivity": "none",
+      "motion": "lively",
+      "sound": false,
+      "use_when": "Pick it for a fan page or shrine that should feel alive through many small loops instead of one big effect.",
+      "pairs_with": [
+        "decorations/pixel-icons-set",
+        "decorations/divider-pixel-set"
+      ]
+    },
+    "decorations/anniversary-star-banner": {
+      "subcategory": "site-notices",
+      "role": "section",
+      "era": "y2k",
+      "mood": [
+        "cute",
+        "playful",
+        "loud"
+      ],
+      "palette": "pastel",
+      "size": "medium",
+      "interactivity": "click",
+      "motion": "lively",
+      "sound": false,
+      "use_when": "Pick it to mark a site birthday or milestone on a pink, sparkly home page.",
+      "pairs_with": [
+        "decorations/sparkle-overlay",
+        "motion/sparkle-burst-trigger"
+      ]
+    },
+    "decorations/award-ribbons": {
+      "subcategory": "tags-and-awards",
+      "role": "inline",
+      "era": "timeless",
+      "mood": [
+        "cozy",
+        "playful"
+      ],
+      "palette": "brights",
+      "size": "small",
+      "interactivity": "click",
+      "motion": "none",
+      "sound": false,
+      "use_when": "Pick it to hand out or show off site awards and contest prizes with a village-fair feel.",
+      "pairs_with": [
+        "decorations/ribbon-banner-heading",
+        "social/awards-shelf"
+      ]
+    },
+    "decorations/badge-best-viewed": {
+      "subcategory": "site-notices",
+      "role": "inline",
+      "era": "web-90s",
+      "mood": [
+        "nostalgic",
+        "playful",
+        "nerdy"
+      ],
+      "palette": "brights",
+      "size": "tiny",
+      "interactivity": "none",
+      "motion": "none",
+      "sound": false,
+      "use_when": "Pick it for a footer joke about browsers and screen sizes on a site that plays the 1990s straight.",
+      "pairs_with": [
+        "decorations/buttons-88x31-set",
+        "social/hit-counter-odometer"
+      ]
+    },
+    "decorations/badge-new-hot": {
+      "subcategory": "tags-and-awards",
+      "role": "inline",
+      "era": "web-90s",
+      "mood": [
+        "loud",
+        "playful",
+        "nostalgic"
+      ],
+      "palette": "brights",
+      "size": "tiny",
+      "interactivity": "none",
+      "motion": "subtle",
+      "sound": false,
+      "use_when": "Pick it to flag fresh or changed links in a long link list, so returning visitors see what changed at a glance.",
+      "pairs_with": [
+        "decorations/divider-animated",
+        "layouts/new-badge-sitemap"
+      ]
+    },
+    "decorations/best-viewed-badge-stack": {
+      "subcategory": "site-notices",
+      "role": "sidebar",
+      "era": "web-90s",
+      "mood": [
+        "nostalgic",
+        "nerdy"
+      ],
+      "palette": "muted",
+      "size": "small",
+      "interactivity": "click",
+      "motion": "none",
+      "sound": false,
+      "use_when": "Pick it for a narrow sidebar that needs viewing notes and tiny buttons in one tidy column.",
+      "pairs_with": [
+        "decorations/buttons-88x31-set",
+        "social/hit-counter-led"
+      ]
+    },
+    "decorations/blinkie-rows-150x20": {
+      "subcategory": "blinkies",
+      "role": "section",
+      "era": "y2k",
+      "mood": [
+        "chaotic",
+        "loud",
+        "playful"
+      ],
+      "palette": "rainbow",
+      "size": "medium",
+      "interactivity": "none",
+      "motion": "lively",
+      "sound": false,
+      "use_when": "Pick it when a profile needs a long shelf of flashing mottos and moods with no links to manage.",
+      "pairs_with": [
+        "decorations/blinkies-150x20-set",
+        "decorations/stamp-wall-99x56"
+      ]
+    },
+    "decorations/blinkie-wall-dense": {
+      "subcategory": "blinkies",
+      "role": "section",
+      "era": "y2k",
+      "mood": [
+        "chaotic",
+        "loud",
+        "nostalgic"
+      ],
+      "palette": "neon",
+      "size": "medium",
+      "interactivity": "click",
+      "motion": "lively",
+      "sound": false,
+      "use_when": "Pick it to turn a list of interests into a flashing wall of links on a maximal page, with a calm mode for visitors.",
+      "pairs_with": [
+        "decorations/glitter-shimmer-box",
+        "social/button-wall-varied-badge-field"
+      ]
+    },
+    "decorations/blinkies-150x20-set": {
+      "subcategory": "blinkies",
+      "role": "inline",
+      "era": "y2k",
+      "mood": [
+        "playful",
+        "nostalgic",
+        "cute"
+      ],
+      "palette": "dark",
+      "size": "tiny",
+      "interactivity": "none",
+      "motion": "lively",
+      "sound": false,
+      "use_when": "Pick it when you want a handful to scatter through a sidebar or signature, not a whole wall.",
+      "pairs_with": [
+        "decorations/buttons-88x31-set",
+        "social/cliques-fanlistings"
+      ]
+    },
+    "decorations/border-bevel-set": {
+      "subcategory": "borders-and-frames",
+      "role": "utility",
+      "era": "os-nostalgia",
+      "mood": [
+        "nostalgic",
+        "nerdy"
+      ],
+      "palette": "muted",
+      "size": "small",
+      "interactivity": "click",
+      "motion": "none",
+      "sound": false,
+      "use_when": "Pick it to give panels and buttons the raised grey look of old desktop software on a retro-computing site.",
+      "pairs_with": [
+        "decorations/buttons-88x31-set",
+        "forms/buttons-bevel-set"
+      ]
+    },
+    "decorations/border-gradient-frame": {
+      "subcategory": "borders-and-frames",
+      "role": "utility",
+      "era": "y2k",
+      "mood": [
+        "loud",
+        "dreamy"
+      ],
+      "palette": "brights",
+      "size": "small",
+      "interactivity": "none",
+      "motion": "subtle",
+      "sound": false,
+      "use_when": "Pick it to make one box or picture the shiny centrepiece of a glossy turn-of-the-millennium layout.",
+      "pairs_with": [
+        "decorations/glitter-shimmer-box",
+        "forms/buttons-glossy-set"
+      ]
+    },
+    "decorations/border-pixel-box": {
+      "subcategory": "borders-and-frames",
+      "role": "utility",
+      "era": "pre-web",
+      "mood": [
+        "nerdy",
+        "playful",
+        "nostalgic"
+      ],
+      "palette": "brights",
+      "size": "small",
+      "interactivity": "none",
+      "motion": "subtle",
+      "sound": false,
+      "use_when": "Pick it for quotes, intros or character lines on a gaming site that should read like in-game dialogue.",
+      "pairs_with": [
+        "decorations/pixel-icons-set",
+        "content/faq-pixel-quest-menu"
+      ]
+    },
+    "decorations/border-scalloped-lace": {
+      "subcategory": "borders-and-frames",
+      "role": "utility",
+      "era": "modern-indie",
+      "mood": [
+        "cozy",
+        "cute",
+        "elegant"
+      ],
+      "palette": "pastel",
+      "size": "small",
+      "interactivity": "none",
+      "motion": "none",
+      "sound": false,
+      "use_when": "Pick it to wrap recipes, notes or poems in soft doily-edged paper on a gentle cottage-style site.",
+      "pairs_with": [
+        "decorations/divider-lace-ribbon",
+        "decorations/bows-and-lace-header"
+      ]
+    },
+    "decorations/border-stitched": {
+      "subcategory": "borders-and-frames",
+      "role": "utility",
+      "era": "modern-indie",
+      "mood": [
+        "cozy",
+        "playful"
+      ],
+      "palette": "muted",
+      "size": "small",
+      "interactivity": "none",
+      "motion": "none",
+      "sound": false,
+      "use_when": "Pick it for craft, sewing or knitting pages where content boxes should look like sewn fabric patches.",
+      "pairs_with": [
+        "decorations/border-scalloped-lace",
+        "layouts/craft-room-footer-text-nav"
+      ]
+    },
+    "decorations/bows-and-lace-header": {
+      "subcategory": "headers-and-footers",
+      "role": "header",
+      "era": "blog-2000s",
+      "mood": [
+        "cute",
+        "elegant",
+        "cozy"
+      ],
+      "palette": "pastel",
+      "size": "medium",
+      "interactivity": "none",
+      "motion": "none",
+      "sound": false,
+      "use_when": "Pick it to top a diary or letter-style page with a dressy trim instead of a picture banner.",
+      "pairs_with": [
+        "decorations/divider-lace-ribbon",
+        "layouts/diary-journal-page"
+      ]
+    },
+    "decorations/button-cluster-88x31": {
+      "subcategory": "link-buttons-and-stamps",
+      "role": "section",
+      "era": "web-90s",
+      "mood": [
+        "nostalgic",
+        "chaotic",
+        "playful"
+      ],
+      "palette": "brights",
+      "size": "medium",
+      "interactivity": "click",
+      "motion": "subtle",
+      "sound": false,
+      "use_when": "Pick it for a full links page where dozens of neighbour sites need sorting into labelled groups.",
+      "pairs_with": [
+        "decorations/buttons-88x31-set",
+        "layouts/links-directory-page"
+      ]
+    },
+    "decorations/buttons-88x31-set": {
+      "subcategory": "link-buttons-and-stamps",
+      "role": "inline",
+      "era": "web-90s",
+      "mood": [
+        "nostalgic",
+        "nerdy",
+        "playful"
+      ],
+      "palette": "brights",
+      "size": "tiny",
+      "interactivity": "click",
+      "motion": "subtle",
+      "sound": false,
+      "use_when": "Pick it as the starter row for a footer or sidebar when you need a few, not a sorted collection.",
+      "pairs_with": [
+        "decorations/blinkies-150x20-set",
+        "social/button-wall-88x31"
+      ]
+    },
+    "decorations/cause-blinkie-wall": {
+      "subcategory": "blinkies",
+      "role": "section",
+      "era": "y2k",
+      "mood": [
+        "playful",
+        "cozy",
+        "nostalgic"
+      ],
+      "palette": "brights",
+      "size": "medium",
+      "interactivity": "click",
+      "motion": "lively",
+      "sound": false,
+      "use_when": "Pick it to show the small causes and stances a site owner stands for, each with a note behind it.",
+      "pairs_with": [
+        "decorations/blinkies-150x20-set",
+        "social/cause-badge-rows"
+      ]
+    },
+    "decorations/circuit-board-ring-badge": {
+      "subcategory": "link-buttons-and-stamps",
+      "role": "sidebar",
+      "era": "web-90s",
+      "mood": [
+        "nerdy",
+        "edgy"
+      ],
+      "palette": "dark",
+      "size": "small",
+      "interactivity": "click",
+      "motion": "none",
+      "sound": false,
+      "use_when": "Pick it as the previous-and-next widget for a webring about electronics, hardware or hacking.",
+      "pairs_with": [
+        "decorations/border-pixel-box",
+        "decorations/linkback-button-box"
+      ]
+    },
+    "decorations/cloud-header": {
+      "subcategory": "headers-and-footers",
+      "role": "header",
+      "era": "timeless",
+      "mood": [
+        "dreamy",
+        "calm",
+        "cute"
+      ],
+      "palette": "brights",
+      "size": "medium",
+      "interactivity": "none",
+      "motion": "subtle",
+      "sound": false,
+      "use_when": "Pick it to open a light, airy personal site with a moving sky rather than a static banner image.",
+      "pairs_with": [
+        "decorations/grass-critters-footer",
+        "backgrounds/clouds-drifting"
+      ]
+    },
+    "decorations/constellation-lines": {
+      "subcategory": "falling-and-sparkle-effects",
+      "role": "section",
+      "era": "timeless",
+      "mood": [
+        "dreamy",
+        "calm",
+        "whimsical"
+      ],
+      "palette": "dark",
+      "size": "medium",
+      "interactivity": "click",
+      "motion": "subtle",
+      "sound": false,
+      "use_when": "Pick it as a quiet interactive centrepiece for a stargazing, astrology or night-themed page.",
+      "pairs_with": [
+        "decorations/divider-stars-sparkle",
+        "backgrounds/starfield-twinkle-css"
+      ]
+    },
+    "decorations/construction-sign-wip": {
+      "subcategory": "site-notices",
+      "role": "section",
+      "era": "web-90s",
+      "mood": [
+        "playful",
+        "nostalgic"
+      ],
+      "palette": "earthy",
+      "size": "medium",
+      "interactivity": "click",
+      "motion": "lively",
+      "sound": false,
+      "use_when": "Pick it when unfinished pages should stay listed in the menu, crossed out, with a joke about the build.",
+      "pairs_with": [
+        "decorations/under-construction-banner",
+        "navigation/roadmap-struck-links"
+      ]
+    },
+    "decorations/corner-ornaments": {
+      "subcategory": "borders-and-frames",
+      "role": "utility",
+      "era": "timeless",
+      "mood": [
+        "elegant",
+        "edgy"
+      ],
+      "palette": "themeable",
+      "size": "small",
+      "interactivity": "none",
+      "motion": "none",
+      "sound": false,
+      "use_when": "Pick it to dress a plain box lightly, when a full border would be too heavy.",
+      "pairs_with": [
+        "decorations/divider-gothic-set",
+        "decorations/parchment-scroll-box"
+      ]
+    },
+    "decorations/desk-toys-css": {
+      "subcategory": "sprites-icons-and-trinkets",
+      "role": "section",
+      "era": "y2k",
+      "mood": [
+        "cozy",
+        "nostalgic",
+        "playful"
+      ],
+      "palette": "dark",
+      "size": "medium",
+      "interactivity": "click",
+      "motion": "lively",
+      "sound": false,
+      "use_when": "Pick it to set a late-night bedroom mood in a corner of a personal page, with things visitors can switch on.",
+      "pairs_with": [
+        "decorations/fairy-lights-string",
+        "decorations/window-sill-plants"
+      ]
+    },
+    "decorations/divider-animated": {
+      "subcategory": "dividers",
+      "role": "section",
+      "era": "web-90s",
+      "mood": [
+        "loud",
+        "playful",
+        "nostalgic"
+      ],
+      "palette": "rainbow",
+      "size": "small",
+      "interactivity": "none",
+      "motion": "lively",
+      "sound": false,
+      "use_when": "Pick it to break up a loud retro page where a still line would look dull next to everything else moving.",
+      "pairs_with": [
+        "decorations/badge-new-hot",
+        "navigation/jiggle-badge-button-row"
+      ]
+    },
+    "decorations/divider-gothic-set": {
+      "subcategory": "dividers",
+      "role": "section",
+      "era": "profile-2000s",
+      "mood": [
+        "spooky",
+        "edgy",
+        "elegant"
+      ],
+      "palette": "dark",
+      "size": "small",
+      "interactivity": "none",
+      "motion": "none",
+      "sound": false,
+      "use_when": "Pick it to separate sections on a vampire, horror or dark-poetry page without breaking the mood.",
+      "pairs_with": [
+        "decorations/spider-web-corners",
+        "layouts/framed-topic-blocks"
+      ]
+    },
+    "decorations/divider-lace-ribbon": {
+      "subcategory": "dividers",
+      "role": "section",
+      "era": "modern-indie",
+      "mood": [
+        "cute",
+        "elegant",
+        "cozy"
+      ],
+      "palette": "pastel",
+      "size": "small",
+      "interactivity": "none",
+      "motion": "none",
+      "sound": false,
+      "use_when": "Pick it for soft breaks between entries on a stationery, wedding or cottage-style page.",
+      "pairs_with": [
+        "decorations/border-scalloped-lace",
+        "content/letter-and-envelope"
+      ]
+    },
+    "decorations/divider-pixel-set": {
+      "subcategory": "dividers",
+      "role": "section",
+      "era": "y2k",
+      "mood": [
+        "cute",
+        "playful",
+        "nostalgic"
+      ],
+      "palette": "dark",
+      "size": "small",
+      "interactivity": "none",
+      "motion": "none",
+      "sound": false,
+      "use_when": "Pick it as the all-purpose separator for a pixel-art site, with several motifs that recolour to match.",
+      "pairs_with": [
+        "decorations/pixel-icons-set",
+        "navigation/pixel-icon-page-list"
+      ]
+    },
+    "decorations/divider-stars-sparkle": {
+      "subcategory": "dividers",
+      "role": "section",
+      "era": "y2k",
+      "mood": [
+        "dreamy",
+        "elegant"
+      ],
+      "palette": "dark",
+      "size": "small",
+      "interactivity": "none",
+      "motion": "subtle",
+      "sound": false,
+      "use_when": "Pick it for a night-sky, witchy or glittery page that wants a slow twinkle between sections, not a flash.",
+      "pairs_with": [
+        "decorations/constellation-lines",
+        "navigation/warp-star-link-sidebar"
+      ]
+    },
+    "decorations/fairy-lights-string": {
+      "subcategory": "headers-and-footers",
+      "role": "header",
+      "era": "modern-indie",
+      "mood": [
+        "cozy",
+        "dreamy"
+      ],
+      "palette": "dark",
+      "size": "medium",
+      "interactivity": "click",
+      "motion": "subtle",
+      "sound": false,
+      "use_when": "Pick it to hang a warm glow across the top of a winter, party or bedroom-themed page.",
+      "pairs_with": [
+        "decorations/desk-toys-css",
+        "decorations/falling-snow"
+      ]
+    },
+    "decorations/falling-shapes": {
+      "subcategory": "falling-and-sparkle-effects",
+      "role": "overlay",
+      "era": "timeless",
+      "mood": [
+        "dreamy",
+        "cute",
+        "whimsical"
+      ],
+      "palette": "pastel",
+      "size": "full-page",
+      "interactivity": "click",
+      "motion": "lively",
+      "sound": false,
+      "use_when": "Pick it to set a season over the whole page: blossom for spring, hearts for a love note, leaves for autumn.",
+      "pairs_with": [
+        "decorations/falling-snow",
+        "decorations/sparkle-overlay"
+      ]
+    },
+    "decorations/falling-snow": {
+      "subcategory": "falling-and-sparkle-effects",
+      "role": "overlay",
+      "era": "timeless",
+      "mood": [
+        "calm",
+        "cozy",
+        "dreamy"
+      ],
+      "palette": "dark",
+      "size": "full-page",
+      "interactivity": "click",
+      "motion": "subtle",
+      "sound": false,
+      "use_when": "Pick it for a winter or holiday makeover of any page; it lays over existing content without touching the layout.",
+      "pairs_with": [
+        "decorations/fairy-lights-string",
+        "layouts/seasonal-banner-button-table"
+      ]
+    },
+    "decorations/fan-site-badge-trio": {
+      "subcategory": "link-buttons-and-stamps",
+      "role": "sidebar",
+      "era": "web-90s",
+      "mood": [
+        "nostalgic",
+        "cute"
+      ],
+      "palette": "earthy",
+      "size": "small",
+      "interactivity": "click",
+      "motion": "none",
+      "sound": false,
+      "use_when": "Pick it for a fan site sidebar that must show club membership, a webring and a content rating in one shelf.",
+      "pairs_with": [
+        "decorations/buttons-88x31-set",
+        "decorations/link-back-button-copybox"
+      ]
+    },
+    "decorations/five-scene-heading-flank": {
+      "subcategory": "headers-and-footers",
+      "role": "header",
+      "era": "y2k",
+      "mood": [
+        "loud",
+        "playful",
+        "chaotic"
+      ],
+      "palette": "neon",
+      "size": "medium",
+      "interactivity": "click",
+      "motion": "lively",
+      "sound": false,
+      "use_when": "Pick it for a party-mood welcome line on a maximal home page that wants moving clip-art either side.",
+      "pairs_with": [
+        "decorations/flanking-wow-announcement",
+        "decorations/divider-animated"
+      ]
+    },
+    "decorations/flanking-wow-announcement": {
+      "subcategory": "tags-and-awards",
+      "role": "section",
+      "era": "web-90s",
+      "mood": [
+        "loud",
+        "playful",
+        "chaotic"
+      ],
+      "palette": "brights",
+      "size": "medium",
+      "interactivity": "click",
+      "motion": "lively",
+      "sound": false,
+      "use_when": "Pick it to shout one piece of news at the top of a retro home page: a relaunch, a new section, a milestone.",
+      "pairs_with": [
+        "decorations/badge-new-hot",
+        "decorations/divider-animated"
+      ]
+    },
+    "decorations/floating-bubbles": {
+      "subcategory": "falling-and-sparkle-effects",
+      "role": "backdrop",
+      "era": "y2k",
+      "mood": [
+        "calm",
+        "dreamy",
+        "playful"
+      ],
+      "palette": "brights",
+      "size": "medium",
+      "interactivity": "click",
+      "motion": "lively",
+      "sound": false,
+      "use_when": "Pick it behind a short text block on an ocean, aquarium or bath-themed page that visitors can fidget with.",
+      "pairs_with": [
+        "decorations/seaside-pixel-dividers",
+        "decorations/stamps-pond-shelf"
+      ]
+    },
+    "decorations/flower-garden-footer": {
+      "subcategory": "headers-and-footers",
+      "role": "footer",
+      "era": "modern-indie",
+      "mood": [
+        "cozy",
+        "cute",
+        "whimsical"
+      ],
+      "palette": "pastel",
+      "size": "medium",
+      "interactivity": "click",
+      "motion": "subtle",
+      "sound": false,
+      "use_when": "Pick it to end a garden, cottage or nature diary page with a planted scene that also holds the last links.",
+      "pairs_with": [
+        "decorations/swaying-vine-dividers",
+        "decorations/window-sill-plants"
+      ]
+    },
+    "decorations/forum-smilies-set": {
+      "subcategory": "sprites-icons-and-trinkets",
+      "role": "inline",
+      "era": "y2k",
+      "mood": [
+        "playful",
+        "nostalgic",
+        "cute"
+      ],
+      "palette": "brights",
+      "size": "small",
+      "interactivity": "input",
+      "motion": "none",
+      "sound": false,
+      "use_when": "Pick it for a guestbook, comment form or message board that needs clickable emoticons above the reply box.",
+      "pairs_with": [
+        "decorations/speech-bubbles-set",
+        "layouts/old-forum-board"
+      ]
+    },
+    "decorations/freight-train-dividers": {
+      "subcategory": "dividers",
+      "role": "section",
+      "era": "modern-indie",
+      "mood": [
+        "whimsical",
+        "playful",
+        "cozy"
+      ],
+      "palette": "brights",
+      "size": "small",
+      "interactivity": "none",
+      "motion": "lively",
+      "sound": false,
+      "use_when": "Pick it to break up a long travel, railway or hobby page with something that moves and tells a little story.",
+      "pairs_with": [
+        "decorations/swaying-vine-dividers",
+        "decorations/hanging-sign"
+      ]
+    },
+    "decorations/glitter-shimmer-box": {
+      "subcategory": "borders-and-frames",
+      "role": "section",
+      "era": "y2k",
+      "mood": [
+        "loud",
+        "dreamy",
+        "cute"
+      ],
+      "palette": "dark",
+      "size": "medium",
+      "interactivity": "click",
+      "motion": "lively",
+      "sound": false,
+      "use_when": "Pick it for the one box that must out-sparkle everything else: a shout-out, a featured post, a dedication.",
+      "pairs_with": [
+        "decorations/sparkle-overlay",
+        "decorations/border-gradient-frame"
+      ]
+    },
+    "decorations/grass-critters-footer": {
+      "subcategory": "headers-and-footers",
+      "role": "footer",
+      "era": "blog-2000s",
+      "mood": [
+        "cute",
+        "playful",
+        "whimsical"
+      ],
+      "palette": "brights",
+      "size": "medium",
+      "interactivity": "click",
+      "motion": "lively",
+      "sound": false,
+      "use_when": "Pick it to ground a playful page with a strip of meadow and small creatures to poke, when no footer links are needed.",
+      "pairs_with": [
+        "decorations/cloud-header",
+        "decorations/swaying-vine-dividers"
+      ]
+    },
+    "decorations/hanging-flower-pixel-dividers": {
+      "subcategory": "dividers",
+      "role": "section",
+      "era": "y2k",
+      "mood": [
+        "cute",
+        "cozy",
+        "whimsical"
+      ],
+      "palette": "pastel",
+      "size": "small",
+      "interactivity": "none",
+      "motion": "none",
+      "sound": false,
+      "use_when": "Pick it for a pixel garden or plant diary where section breaks should droop with blooms.",
+      "pairs_with": [
+        "decorations/petal-snow-strip-dividers",
+        "decorations/flower-garden-footer"
+      ]
+    },
+    "decorations/hanging-sign": {
+      "subcategory": "site-notices",
+      "role": "section",
+      "era": "timeless",
+      "mood": [
+        "cozy",
+        "whimsical",
+        "playful"
+      ],
+      "palette": "earthy",
+      "size": "small",
+      "interactivity": "click",
+      "motion": "subtle",
+      "sound": false,
+      "use_when": "Pick it to tell visitors a shop, commissions or a guestbook is open or closed, in a storefront style.",
+      "pairs_with": [
+        "decorations/parchment-scroll-box",
+        "navigation/section-signposts"
+      ]
+    },
+    "decorations/hazard-tape-lines": {
+      "subcategory": "site-notices",
+      "role": "section",
+      "era": "web-90s",
+      "mood": [
+        "loud",
+        "edgy",
+        "playful"
+      ],
+      "palette": "brights",
+      "size": "medium",
+      "interactivity": "none",
+      "motion": "lively",
+      "sound": false,
+      "use_when": "Pick it when a blocked-off page should feel like a sealed scene, not a polite notice.",
+      "pairs_with": [
+        "decorations/under-construction-banner",
+        "decorations/construction-sign-wip"
+      ]
+    },
+    "decorations/holiday-bulbs-glitter-berry-dividers": {
+      "subcategory": "dividers",
+      "role": "section",
+      "era": "y2k",
+      "mood": [
+        "cute",
+        "playful",
+        "cozy"
+      ],
+      "palette": "rainbow",
+      "size": "small",
+      "interactivity": "none",
+      "motion": "lively",
+      "sound": false,
+      "use_when": "Pick it for festive or sweet-shop pages that want a twinkling, bouncy break between sections.",
+      "pairs_with": [
+        "decorations/fairy-lights-string",
+        "decorations/falling-snow"
+      ]
+    },
+    "decorations/icon-tile-ticker-band": {
+      "subcategory": "headers-and-footers",
+      "role": "header",
+      "era": "web-90s",
+      "mood": [
+        "nostalgic",
+        "playful"
+      ],
+      "palette": "muted",
+      "size": "small",
+      "interactivity": "none",
+      "motion": "subtle",
+      "sound": false,
+      "use_when": "Pick it as a thin labelled band above a news or updates block on a table-built retro page.",
+      "pairs_with": [
+        "decorations/divider-pixel-set",
+        "decorations/badge-new-hot"
+      ]
+    },
+    "decorations/ingredients-label-notice": {
+      "subcategory": "site-notices",
+      "role": "section",
+      "era": "pre-web",
+      "mood": [
+        "nerdy",
+        "playful"
+      ],
+      "palette": "monochrome",
+      "size": "medium",
+      "interactivity": "click",
+      "motion": "none",
+      "sound": false,
+      "use_when": "Pick it as a dry-humoured entry notice that warns visitors what a site contains before they go in.",
+      "pairs_with": [
+        "decorations/rubber-stamp-marks",
+        "decorations/label-maker-tape"
+      ]
+    },
+    "decorations/label-maker-tape": {
+      "subcategory": "paper-and-scrapbook",
+      "role": "section",
+      "era": "pre-web",
+      "mood": [
+        "playful",
+        "nostalgic",
+        "nerdy"
+      ],
+      "palette": "brights",
+      "size": "small",
+      "interactivity": "input",
+      "motion": "subtle",
+      "sound": false,
+      "use_when": "Pick it when headings or tags should look like punched plastic strips, or to let visitors print their own.",
+      "pairs_with": [
+        "decorations/pins-and-clips",
+        "decorations/washi-tape-strips"
+      ]
+    },
+    "decorations/lace-butterfly-dividers": {
+      "subcategory": "dividers",
+      "role": "section",
+      "era": "modern-indie",
+      "mood": [
+        "cute",
+        "elegant",
+        "dreamy"
+      ],
+      "palette": "pastel",
+      "size": "medium",
+      "interactivity": "none",
+      "motion": "none",
+      "sound": false,
+      "use_when": "Pick it when a whole page needs one matching family of edges, bands and cards, not a single rule.",
+      "pairs_with": [
+        "decorations/border-scalloped-lace",
+        "decorations/bows-and-lace-header"
+      ]
+    },
+    "decorations/lily-valley-lace-dividers": {
+      "subcategory": "dividers",
+      "role": "section",
+      "era": "timeless",
+      "mood": [
+        "elegant",
+        "calm",
+        "cozy"
+      ],
+      "palette": "pastel",
+      "size": "small",
+      "interactivity": "none",
+      "motion": "none",
+      "sound": false,
+      "use_when": "Pick it for quiet, botanical breaks on a poetry, memorial or spring letter page where pixel art would jar.",
+      "pairs_with": [
+        "decorations/signature-squiggle",
+        "decorations/border-scalloped-lace"
+      ]
+    },
+    "decorations/link-back-button-copybox": {
+      "subcategory": "link-buttons-and-stamps",
+      "role": "section",
+      "era": "web-90s",
+      "mood": [
+        "nostalgic",
+        "nerdy"
+      ],
+      "palette": "dark",
+      "size": "small",
+      "interactivity": "click",
+      "motion": "none",
+      "sound": false,
+      "use_when": "Pick it for a 'link to me' corner where visitors choose a colour and copy ready-made code.",
+      "pairs_with": [
+        "decorations/buttons-88x31-set",
+        "decorations/button-cluster-88x31"
+      ]
+    },
+    "decorations/linkback-button-box": {
+      "subcategory": "link-buttons-and-stamps",
+      "role": "sidebar",
+      "era": "web-90s",
+      "mood": [
+        "nostalgic",
+        "edgy",
+        "nerdy"
+      ],
+      "palette": "neon",
+      "size": "small",
+      "interactivity": "click",
+      "motion": "subtle",
+      "sound": false,
+      "use_when": "Pick it when a dark, techy site wants a single glowing button for others to copy, with no colour choices.",
+      "pairs_with": [
+        "decorations/circuit-board-ring-badge",
+        "decorations/buttons-88x31-set"
+      ]
+    },
+    "decorations/old-browser-banners": {
+      "subcategory": "site-notices",
+      "role": "footer",
+      "era": "web-90s",
+      "mood": [
+        "nostalgic",
+        "nerdy"
+      ],
+      "palette": "muted",
+      "size": "small",
+      "interactivity": "none",
+      "motion": "none",
+      "sound": false,
+      "use_when": "Pick it for wide banner-shaped viewing notes in a footer, with a line that reports the visitor's window size.",
+      "pairs_with": [
+        "decorations/badge-best-viewed",
+        "decorations/border-bevel-set"
+      ]
+    },
+    "decorations/old-tool-badges": {
+      "subcategory": "site-notices",
+      "role": "footer",
+      "era": "web-90s",
+      "mood": [
+        "nostalgic",
+        "nerdy",
+        "playful"
+      ],
+      "palette": "muted",
+      "size": "small",
+      "interactivity": "click",
+      "motion": "none",
+      "sound": false,
+      "use_when": "Pick it for a colophon or credits corner that names the old-school software a site was made with.",
+      "pairs_with": [
+        "decorations/badge-best-viewed",
+        "decorations/buttons-88x31-set"
+      ]
+    },
+    "decorations/page-curl-corner": {
+      "subcategory": "paper-and-scrapbook",
+      "role": "section",
+      "era": "blog-2000s",
+      "mood": [
+        "cozy",
+        "nostalgic"
+      ],
+      "palette": "muted",
+      "size": "medium",
+      "interactivity": "click",
+      "motion": "subtle",
+      "sound": false,
+      "use_when": "Pick it for a diary or storybook read one sheet at a time, where a plain next link would break the paper feel.",
+      "pairs_with": [
+        "decorations/signature-squiggle",
+        "decorations/washi-tape-strips"
+      ]
+    },
+    "decorations/parchment-scroll-box": {
+      "subcategory": "borders-and-frames",
+      "role": "section",
+      "era": "pre-web",
+      "mood": [
+        "whimsical",
+        "nostalgic",
+        "elegant"
+      ],
+      "palette": "earthy",
+      "size": "medium",
+      "interactivity": "click",
+      "motion": "subtle",
+      "sound": false,
+      "use_when": "Pick it for rules, lore or proclamations on a fantasy, role-play or medieval-themed site.",
+      "pairs_with": [
+        "decorations/corner-ornaments",
+        "decorations/hanging-sign"
+      ]
+    },
+    "decorations/peel-sticker-pack": {
+      "subcategory": "paper-and-scrapbook",
+      "role": "section",
+      "era": "blog-2000s",
+      "mood": [
+        "cute",
+        "playful",
+        "cozy"
+      ],
+      "palette": "brights",
+      "size": "medium",
+      "interactivity": "drag",
+      "motion": "subtle",
+      "sound": false,
+      "use_when": "Pick it to open a kawaii journal page with a decorated title and a few things visitors may rearrange.",
+      "pairs_with": [
+        "decorations/sticker-pack",
+        "media/sticker-sheet"
+      ]
+    },
+    "decorations/petal-snow-strip-dividers": {
+      "subcategory": "dividers",
+      "role": "section",
+      "era": "y2k",
+      "mood": [
+        "cute",
+        "calm",
+        "dreamy"
+      ],
+      "palette": "pastel",
+      "size": "small",
+      "interactivity": "none",
+      "motion": "none",
+      "sound": false,
+      "use_when": "Pick it where two differently coloured sections meet and the seam should follow the season.",
+      "pairs_with": [
+        "decorations/falling-shapes",
+        "decorations/divider-pixel-set"
+      ]
+    },
+    "decorations/photo-frames-set": {
+      "subcategory": "borders-and-frames",
+      "role": "utility",
+      "era": "timeless",
+      "mood": [
+        "nostalgic",
+        "elegant",
+        "cozy"
+      ],
+      "palette": "muted",
+      "size": "small",
+      "interactivity": "none",
+      "motion": "none",
+      "sound": false,
+      "use_when": "Pick it to present single pictures in a gallery or about page when each needs a different kind of surround.",
+      "pairs_with": [
+        "decorations/tape-corner-photo",
+        "decorations/shared-overlay-thumb-frames"
+      ]
+    },
+    "decorations/pins-and-clips": {
+      "subcategory": "paper-and-scrapbook",
+      "role": "section",
+      "era": "blog-2000s",
+      "mood": [
+        "cozy",
+        "playful"
+      ],
+      "palette": "earthy",
+      "size": "medium",
+      "interactivity": "click",
+      "motion": "subtle",
+      "sound": false,
+      "use_when": "Pick it for a noticeboard of reminders, to-dos or shout-outs that should look put up by hand.",
+      "pairs_with": [
+        "decorations/washi-tape-strips",
+        "layouts/corkboard-pinboard"
+      ]
+    },
+    "decorations/pixel-cloud-tile-strip": {
+      "subcategory": "headers-and-footers",
+      "role": "header",
+      "era": "web-90s",
+      "mood": [
+        "nostalgic",
+        "cute",
+        "calm"
+      ],
+      "palette": "pastel",
+      "size": "small",
+      "interactivity": "click",
+      "motion": "none",
+      "sound": false,
+      "use_when": "Pick it when the page top should look like tiled sky wallpaper from an early home page, seams and all.",
+      "pairs_with": [
+        "decorations/divider-pixel-set",
+        "decorations/grass-critters-footer"
+      ]
+    },
+    "decorations/pixel-hearts-lifebar": {
+      "subcategory": "sprites-icons-and-trinkets",
+      "role": "inline",
+      "era": "pre-web",
+      "mood": [
+        "playful",
+        "nerdy",
+        "cute"
+      ],
+      "palette": "dark",
+      "size": "small",
+      "interactivity": "click",
+      "motion": "subtle",
+      "sound": false,
+      "use_when": "Pick it to show energy, mood or remaining tries as a game meter in a profile, status box or game page.",
+      "pairs_with": [
+        "decorations/pixel-icons-set",
+        "decorations/border-pixel-box"
+      ]
+    },
+    "decorations/pixel-icons-set": {
+      "subcategory": "sprites-icons-and-trinkets",
+      "role": "inline",
+      "era": "pre-web",
+      "mood": [
+        "nerdy",
+        "playful",
+        "cute"
+      ],
+      "palette": "dark",
+      "size": "tiny",
+      "interactivity": "none",
+      "motion": "none",
+      "sound": false,
+      "use_when": "Pick it when lists, menus or stat boxes need small game-inventory pictures drawn without image files.",
+      "pairs_with": [
+        "decorations/pixel-hearts-lifebar",
+        "decorations/border-pixel-box"
+      ]
+    },
+    "decorations/ribbon-banner-heading": {
+      "subcategory": "headers-and-footers",
+      "role": "utility",
+      "era": "modern-indie",
+      "mood": [
+        "cozy",
+        "elegant",
+        "playful"
+      ],
+      "palette": "brights",
+      "size": "small",
+      "interactivity": "none",
+      "motion": "none",
+      "sound": false,
+      "use_when": "Pick it to make section titles or card labels stand out on a crafty or shop-style page.",
+      "pairs_with": [
+        "decorations/award-ribbons",
+        "decorations/border-stitched"
+      ]
+    },
+    "decorations/rubber-stamp-marks": {
+      "subcategory": "paper-and-scrapbook",
+      "role": "section",
+      "era": "pre-web",
+      "mood": [
+        "playful",
+        "nerdy"
+      ],
+      "palette": "muted",
+      "size": "medium",
+      "interactivity": "click",
+      "motion": "subtle",
+      "sound": false,
+      "use_when": "Pick it to mark forms, reviews or applications as approved, rejected or filed, with an office-desk joke.",
+      "pairs_with": [
+        "decorations/stamps-99x56-set",
+        "decorations/label-maker-tape"
+      ]
+    },
+    "decorations/seaside-pixel-dividers": {
+      "subcategory": "dividers",
+      "role": "section",
+      "era": "y2k",
+      "mood": [
+        "cute",
+        "calm",
+        "playful"
+      ],
+      "palette": "brights",
+      "size": "small",
+      "interactivity": "none",
+      "motion": "subtle",
+      "sound": false,
+      "use_when": "Pick it to separate sections on a beach, holiday or sea-life page with small moving shoreline scenes.",
+      "pairs_with": [
+        "decorations/floating-bubbles",
+        "decorations/stamps-pond-shelf"
+      ]
+    },
+    "decorations/shared-overlay-thumb-frames": {
+      "subcategory": "borders-and-frames",
+      "role": "section",
+      "era": "timeless",
+      "mood": [
+        "nostalgic",
+        "playful"
+      ],
+      "palette": "dark",
+      "size": "medium",
+      "interactivity": "click",
+      "motion": "none",
+      "sound": false,
+      "use_when": "Pick it for a thumbnail gallery where every picture in a row should wear the same surround, switchable at once.",
+      "pairs_with": [
+        "decorations/photo-frames-set",
+        "decorations/tape-corner-photo"
+      ]
+    },
+    "decorations/signature-squiggle": {
+      "subcategory": "paper-and-scrapbook",
+      "role": "inline",
+      "era": "timeless",
+      "mood": [
+        "elegant",
+        "cozy",
+        "calm"
+      ],
+      "palette": "muted",
+      "size": "small",
+      "interactivity": "click",
+      "motion": "subtle",
+      "sound": false,
+      "use_when": "Pick it to close a letter, diary entry or about page with a personal, handwritten ending.",
+      "pairs_with": [
+        "decorations/page-curl-corner",
+        "decorations/lily-valley-lace-dividers"
+      ]
+    },
+    "decorations/sparkle-overlay": {
+      "subcategory": "falling-and-sparkle-effects",
+      "role": "utility",
+      "era": "y2k",
+      "mood": [
+        "dreamy",
+        "cute",
+        "playful"
+      ],
+      "palette": "dark",
+      "size": "small",
+      "interactivity": "hover",
+      "motion": "subtle",
+      "sound": false,
+      "use_when": "Pick it to add a twinkle to any heading, picture or button you want eyes on, without changing its layout.",
+      "pairs_with": [
+        "decorations/glitter-shimmer-box",
+        "decorations/divider-stars-sparkle"
+      ]
+    },
+    "decorations/speech-bubbles-set": {
+      "subcategory": "borders-and-frames",
+      "role": "utility",
+      "era": "timeless",
+      "mood": [
+        "playful",
+        "whimsical"
+      ],
+      "palette": "brights",
+      "size": "small",
+      "interactivity": "none",
+      "motion": "none",
+      "sound": false,
+      "use_when": "Pick it for comics, character chats or mascot asides, where text should read as someone talking or thinking.",
+      "pairs_with": [
+        "decorations/forum-smilies-set",
+        "decorations/border-pixel-box"
+      ]
+    },
+    "decorations/spider-web-corners": {
+      "subcategory": "borders-and-frames",
+      "role": "utility",
+      "era": "timeless",
+      "mood": [
+        "spooky",
+        "playful"
+      ],
+      "palette": "dark",
+      "size": "medium",
+      "interactivity": "click",
+      "motion": "subtle",
+      "sound": false,
+      "use_when": "Pick it to make a panel look long abandoned on a haunted, autumn or graveyard-themed page.",
+      "pairs_with": [
+        "decorations/divider-gothic-set",
+        "decorations/corner-ornaments"
+      ]
+    },
+    "decorations/spinning-logo-coin": {
+      "subcategory": "sprites-icons-and-trinkets",
+      "role": "inline",
+      "era": "web-90s",
+      "mood": [
+        "nostalgic",
+        "loud",
+        "playful"
+      ],
+      "palette": "dark",
+      "size": "small",
+      "interactivity": "click",
+      "motion": "lively",
+      "sound": false,
+      "use_when": "Pick it as a turning emblem beside a site title, or as medals for rankings and high scores.",
+      "pairs_with": [
+        "decorations/award-ribbons",
+        "decorations/flanking-wow-announcement"
+      ]
+    },
+    "decorations/stamp-links-visit-note": {
+      "subcategory": "link-buttons-and-stamps",
+      "role": "section",
+      "era": "modern-indie",
+      "mood": [
+        "cozy",
+        "whimsical"
+      ],
+      "palette": "pastel",
+      "size": "medium",
+      "interactivity": "click",
+      "motion": "subtle",
+      "sound": false,
+      "use_when": "Pick it to send visitors to your other accounts in a slower, letter-writing style, with a word before they leave.",
+      "pairs_with": [
+        "decorations/stamps-99x56-set",
+        "decorations/signature-squiggle"
+      ]
+    },
+    "decorations/stamp-wall-99x56": {
+      "subcategory": "link-buttons-and-stamps",
+      "role": "section",
+      "era": "y2k",
+      "mood": [
+        "cute",
+        "chaotic",
+        "nostalgic"
+      ],
+      "palette": "pastel",
+      "size": "large",
+      "interactivity": "none",
+      "motion": "none",
+      "sound": false,
+      "use_when": "Pick it to fill a collection page with a big grid showing likes, fandoms and moods.",
+      "pairs_with": [
+        "decorations/blinkie-rows-150x20",
+        "decorations/stamps-99x56-set"
+      ]
+    },
+    "decorations/stamps-99x56-set": {
+      "subcategory": "link-buttons-and-stamps",
+      "role": "inline",
+      "era": "modern-indie",
+      "mood": [
+        "cozy",
+        "nostalgic",
+        "whimsical"
+      ],
+      "palette": "muted",
+      "size": "small",
+      "interactivity": "click",
+      "motion": "none",
+      "sound": false,
+      "use_when": "Pick it for a small mail-themed row on a letter, pen-pal or collection page.",
+      "pairs_with": [
+        "decorations/stamp-links-visit-note",
+        "decorations/rubber-stamp-marks"
+      ]
+    },
+    "decorations/stamps-pond-shelf": {
+      "subcategory": "link-buttons-and-stamps",
+      "role": "inline",
+      "era": "modern-indie",
+      "mood": [
+        "cute",
+        "whimsical",
+        "cozy"
+      ],
+      "palette": "pastel",
+      "size": "small",
+      "interactivity": "hover",
+      "motion": "subtle",
+      "sound": false,
+      "use_when": "Pick it to show a love of frogs and pond life in a sidebar or likes list.",
+      "pairs_with": [
+        "decorations/grass-critters-footer",
+        "decorations/floating-bubbles"
+      ]
+    },
+    "decorations/sticker-pack": {
+      "subcategory": "paper-and-scrapbook",
+      "role": "section",
+      "era": "modern-indie",
+      "mood": [
+        "cute",
+        "playful",
+        "chaotic"
+      ],
+      "palette": "brights",
+      "size": "medium",
+      "interactivity": "drag",
+      "motion": "subtle",
+      "sound": false,
+      "use_when": "Pick it when visitors should be able to slap things down and move them around, as a toy more than a layout piece.",
+      "pairs_with": [
+        "decorations/peel-sticker-pack",
+        "interactions/draggable-stickers"
+      ]
+    },
+    "decorations/swaying-vine-dividers": {
+      "subcategory": "dividers",
+      "role": "section",
+      "era": "modern-indie",
+      "mood": [
+        "calm",
+        "whimsical",
+        "cozy"
+      ],
+      "palette": "earthy",
+      "size": "small",
+      "interactivity": "none",
+      "motion": "subtle",
+      "sound": false,
+      "use_when": "Pick it for slow, living breaks between sections on a garden, forest or herbal page.",
+      "pairs_with": [
+        "decorations/flower-garden-footer",
+        "decorations/window-sill-plants"
+      ]
+    },
+    "decorations/tape-corner-photo": {
+      "subcategory": "paper-and-scrapbook",
+      "role": "section",
+      "era": "modern-indie",
+      "mood": [
+        "cozy",
+        "nostalgic"
+      ],
+      "palette": "muted",
+      "size": "small",
+      "interactivity": "hover",
+      "motion": "subtle",
+      "sound": false,
+      "use_when": "Pick it to show one snapshot with a caption in a scrapbook or travel journal, stuck down rather than framed.",
+      "pairs_with": [
+        "decorations/washi-tape-strips",
+        "media/polaroid-stack"
+      ]
+    },
+    "decorations/titlebar-rainbow-sparkle": {
+      "subcategory": "headers-and-footers",
+      "role": "section",
+      "era": "os-nostalgia",
+      "mood": [
+        "cute",
+        "nostalgic",
+        "playful"
+      ],
+      "palette": "pastel",
+      "size": "medium",
+      "interactivity": "click",
+      "motion": "subtle",
+      "sound": false,
+      "use_when": "Pick it to present a diary entry as an old desktop window that visitors can close down to an icon.",
+      "pairs_with": [
+        "decorations/border-bevel-set",
+        "decorations/sparkle-overlay"
+      ]
+    },
+    "decorations/torn-paper-edge": {
+      "subcategory": "dividers",
+      "role": "section",
+      "era": "modern-indie",
+      "mood": [
+        "edgy",
+        "nostalgic"
+      ],
+      "palette": "muted",
+      "size": "medium",
+      "interactivity": "none",
+      "motion": "none",
+      "sound": false,
+      "use_when": "Pick it to stack sections like ripped sheets on a zine or collage page, in place of straight-edged rules.",
+      "pairs_with": [
+        "decorations/washi-tape-strips",
+        "layouts/zine-magazine-spread"
+      ]
+    },
+    "decorations/toybox-new-wip-tags": {
+      "subcategory": "tags-and-awards",
+      "role": "section",
+      "era": "modern-indie",
+      "mood": [
+        "playful",
+        "cozy"
+      ],
+      "palette": "earthy",
+      "size": "medium",
+      "interactivity": "click",
+      "motion": "none",
+      "sound": false,
+      "use_when": "Pick it for a site index where each area needs a status marker and visitors can filter to what is fresh.",
+      "pairs_with": [
+        "decorations/badge-new-hot",
+        "decorations/label-maker-tape"
+      ]
+    },
+    "decorations/under-construction-banner": {
+      "subcategory": "site-notices",
+      "role": "section",
+      "era": "web-90s",
+      "mood": [
+        "nostalgic",
+        "playful",
+        "loud"
+      ],
+      "palette": "brights",
+      "size": "medium",
+      "interactivity": "click",
+      "motion": "lively",
+      "sound": false,
+      "use_when": "Pick it as the standard notice for an unfinished page when one bold strip is enough.",
+      "pairs_with": [
+        "decorations/divider-animated",
+        "decorations/badge-new-hot"
+      ]
+    },
+    "decorations/washi-pocket-collage": {
+      "subcategory": "paper-and-scrapbook",
+      "role": "section",
+      "era": "microblog-2010s",
+      "mood": [
+        "cozy",
+        "cute",
+        "whimsical"
+      ],
+      "palette": "pastel",
+      "size": "large",
+      "interactivity": "click",
+      "motion": "subtle",
+      "sound": false,
+      "use_when": "Pick it as a complete scrapbook spread for a journal page, when single strips are not enough.",
+      "pairs_with": [
+        "decorations/washi-tape-strips",
+        "decorations/peel-sticker-pack"
+      ]
+    },
+    "decorations/washi-tape-strips": {
+      "subcategory": "paper-and-scrapbook",
+      "role": "utility",
+      "era": "modern-indie",
+      "mood": [
+        "cozy",
+        "cute",
+        "playful"
+      ],
+      "palette": "pastel",
+      "size": "small",
+      "interactivity": "click",
+      "motion": "subtle",
+      "sound": false,
+      "use_when": "Pick it to fix notes, photos or cards to the page in a journal layout, one piece at a time.",
+      "pairs_with": [
+        "decorations/tape-corner-photo",
+        "decorations/pins-and-clips"
+      ]
+    },
+    "decorations/watching-eyes-title-flank": {
+      "subcategory": "headers-and-footers",
+      "role": "header",
+      "era": "modern-indie",
+      "mood": [
+        "playful",
+        "spooky",
+        "whimsical"
+      ],
+      "palette": "dark",
+      "size": "medium",
+      "interactivity": "click",
+      "motion": "subtle",
+      "sound": false,
+      "use_when": "Pick it when the site name should feel alive and a little uncanny, noticing whoever arrives.",
+      "pairs_with": [
+        "decorations/spider-web-corners",
+        "interactions/eyes-follow-cursor"
+      ]
+    },
+    "decorations/window-sill-plants": {
+      "subcategory": "sprites-icons-and-trinkets",
+      "role": "section",
+      "era": "modern-indie",
+      "mood": [
+        "cozy",
+        "calm",
+        "cute"
+      ],
+      "palette": "brights",
+      "size": "medium",
+      "interactivity": "click",
+      "motion": "subtle",
+      "sound": false,
+      "use_when": "Pick it as a small tended corner for a cosy personal page, where visitors can do a little gardening.",
+      "pairs_with": [
+        "decorations/swaying-vine-dividers",
+        "content/houseplant-pet-roster"
+      ]
+    },
+    "decorations/hand-built-footer-80x15": {
+      "subcategory": "headers-and-footers",
+      "role": "footer",
+      "era": "blog-2000s",
+      "mood": [
+        "nostalgic",
+        "cozy",
+        "nerdy"
+      ],
+      "palette": "muted",
+      "size": "small",
+      "interactivity": "click",
+      "motion": "none",
+      "sound": false,
+      "use_when": "Pick it to end a hand-coded personal site with a made-by-hand note and a few tiny badges, where 88x31 buttons would crowd the footer.",
+      "pairs_with": [
+        "decorations/old-tool-badges",
+        "social/last-updated-stamp",
+        "navigation/prev-next-post-links"
+      ]
+    }
+  }
+}

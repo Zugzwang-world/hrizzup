@@ -13,10 +13,14 @@ node tools/shots.cjs --all             # 2. screenshots + browser checks (previe
 node tools/build-index.mjs             # 3. index.json, INDEX.md and the research catalogue files
 node tools/enrich.mjs                  # 4. write "seen on" into common-pattern components
 node tools/build-index.mjs             # 5. again, so index.json carries the enriched data
-node tools/build-sites.mjs             # 6. catalog/SITES.md and catalog/recipes.json
-node tools/build-gallery.mjs           # 7. gallery/ and dist/indie-kit-gallery.html
-node tools/build-artifact.mjs          # 8. the hosted gallery in dist/artifact/
+node tools/build-facets.mjs            # 6. after build-index, always: facets and taxonomy into index.json, catalog/facets.json, catalog/TAXONOMY.md
+node tools/build-sites.mjs             # 7. catalog/SITES.md and catalog/recipes.json
+node tools/build-gallery.mjs           # 8. gallery/ and dist/indie-kit-gallery.html
+node tools/build-artifact.mjs          # 9. the hosted gallery in dist/artifact/
 ```
+
+build-index.mjs writes index.json afresh, without facets, so build-facets.mjs runs after every
+build-index run.
 
 ## Checking components
 
@@ -67,6 +71,30 @@ JSON is skipped and reported) and writes `index.json`, `INDEX.md`, `catalog/patt
 `catalog/by-category/<category>.json` (observations grouped by pattern, for builders).
 Each component in index.json carries `seen_on`: up to 6 research observations of its pattern,
 standout ones first, one per site.
+
+**check-facets.mjs** - checks the facet files (`catalog/facets/*.json`) against the vocabulary
+in `FACETS.md` and the component folders on disk: a `subcategory` from the category's own list,
+known values for role, era, palette, size, interactivity and motion, 1 to 3 moods, `sound` true
+or false, a `use_when` of 20 to 180 characters, at most 4 `pairs_with` ids that exist, no unknown
+keys and no id in two files. With no arguments it checks every file and reports coverage; with
+file arguments only those files; `--missing <category|all>` prints the ids that have no record.
+Exit code 1 on any error. It exports `VOCAB`, `idsOnDisk` and `checkFacets` for other tools.
+
+**build-facets.mjs** - merges the facet records into the library; run it after build-index.mjs.
+It runs the same check, prints the errors and leaves out every record that has one; a missing
+category, a missing record or a file that is not valid JSON never stops it. It writes
+`catalog/facets.json` (`{generated, vocabulary, taxonomy, items}`, ids sorted), adds a `facets`
+object to each index.json entry that has a valid record, removes a stale one, sets the top-level
+`taxonomy` (`{category: {slug: description}}`) and writes `catalog/TAXONOMY.md` (the
+sub-category tree, a table per facet, the components with no record). Nothing else in index.json
+changes, and a second run gives the same file. `--index <path>` merges into another copy of the
+index. It ends with one line: `facets: N of M components merged, E records left out, K
+categories with a sub-category list`.
+
+**list-category.cjs** - prints one line per component of a category, sorted by id, read from
+each meta.json: `id | name | pattern | provenance | aesthetics | tags | summary`. Usage:
+`node tools/list-category.cjs <category> [--ids]`; `--ids` prints the ids only. Node built-ins
+only, no browser.
 
 **enrich.mjs** - for components with `"provenance": "common-pattern"` only: writes `seen_on` into
 meta.json and rewrites the body of the README's "## Seen on" section. Idempotent; `--dry-run`

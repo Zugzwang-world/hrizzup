@@ -1,0 +1,180 @@
+.ik-demo {
+  margin: 0;
+  background: #f3ead8;
+}
+
+.ik-demo__stage {
+  min-height: 100vh;
+  padding: 16px 10px;
+  box-sizing: border-box;
+  background: radial-gradient(#e2d4b8 1.5px, transparent 1.5px) 0 0 / 14px 14px, #f3ead8;
+}
+
+.ik-illustrator-portfolio-commission-board {
+  --ik-bg: #fffaf0;
+  --ik-ink: #2a1d3a;
+  --ik-accent: #ff7a59;
+  --ik-accent-2: #1f6b66;
+  --ik-open: #2e9e4f;
+  --ik-border: #2a1d3a;
+  --ik-heading-font: Georgia, serif;
+  --ik-body-font: "Trebuchet MS", sans-serif;
+  max-width: 860px;
+  margin: 0 auto;
+  background: var(--ik-bg);
+  color: var(--ik-ink);
+  font-family: var(--ik-body-font);
+  border: 3px solid var(--ik-border);
+  border-radius: 4px;
+  box-sizing: border-box;
+  display: grid;
+  grid-template-columns: 1fr 1fr;
+}
+
+.ik-illustrator-portfolio-commission-board h2 {
+  font-family: var(--ik-heading-font);
+  font-style: italic;
+  margin: 0 0 8px;
+  font-size: 1.2rem;
+  color: var(--ik-accent-2);
+}
+
+.ik-illustrator-portfolio-commission-board > section { padding: 12px 16px; }
+
+.ik-illustrator-portfolio-commission-board__banner {
+  grid-column: 1 / -1;
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: 12px;
+  padding: 14px 16px;
+  background: repeating-linear-gradient(-45deg, #ffe3d6 0 10px, #fff0e8 10px 20px);
+  border-bottom: 3px solid var(--ik-border);
+}
+
+.ik-illustrator-portfolio-commission-board__mark { width: 56px; height: 56px; }
+
+.ik-illustrator-portfolio-commission-board__name {
+  margin: 0;
+  font-family: var(--ik-heading-font);
+  font-size: clamp(1.5rem, 5vw, 2.2rem);
+}
+
+.ik-illustrator-portfolio-commission-board__tag { margin: 0; font-size: 0.9rem; }
+
+.ik-illustrator-portfolio-commission-board__nav {
+  margin-left: auto;
+  display: flex;
+  flex-wrap: wrap;
+  gap: 6px;
+}
+
+.ik-illustrator-portfolio-commission-board__nav a {
+  color: var(--ik-ink);
+  background: var(--ik-bg);
+  border: 2px solid var(--ik-border);
+  padding: 2px 8px;
+  text-decoration: none;
+  font-weight: bold;
+}
+
+.ik-illustrator-portfolio-commission-board__nav a[aria-current="page"] { background: var(--ik-accent); }
+
+.ik-illustrator-portfolio-commission-board__nav a:hover,
+.ik-illustrator-portfolio-commission-board__nav a:focus-visible { outline: 2px dashed var(--ik-accent-2); outline-offset: 2px; }
+
+.ik-illustrator-portfolio-commission-board p { margin: 0; line-height: 1.45; }
+
+.ik-illustrator-portfolio-commission-board__status {
+  display: flex;
+  align-items: center;
+  gap: 10px;
+  margin: 12px 16px;
+  border: 2px dashed var(--ik-open);
+  background: #eaf7ee;
+}
+
+.ik-illustrator-portfolio-commission-board__light {
+  flex: none;
+  width: 14px;
+  height: 14px;
+  border-radius: 50%;
+  background: var(--ik-open);
+  box-shadow: 0 0 0 3px #bfe6cb;
+  animation: ik-illustrator-portfolio-commission-board-pulse 2s ease-in-out infinite;
+}
+
+.ik-illustrator-portfolio-commission-board__projects ul { margin: 0; padding-left: 18px; }
+.ik-illustrator-portfolio-commission-board__projects li { margin: 4px 0; }
+
+.ik-illustrator-portfolio-commission-board__gallery {
+  grid-column: 1 / -1;
+  border-top: 3px solid var(--ik-border);
+}
+
+.ik-illustrator-portfolio-commission-board__grid {
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(150px, 1fr));
+  gap: 12px;
+}
+
+.ik-illustrator-portfolio-commission-board figure {
+  margin: 0;
+  border: 2px solid var(--ik-border);
+  background: #fff;
+  padding: 4px;
+  box-shadow: 3px 3px 0 var(--ik-accent);
+}
+
+.ik-illustrator-portfolio-commission-board figure svg { display: block; width: 100%; height: auto; }
+
+.ik-illustrator-portfolio-commission-board figcaption { font-size: 0.8rem; text-align: center; padding-top: 3px; }
+
+.ik-illustrator-portfolio-commission-board__prices table { border-collapse: collapse; width: 100%; }
+
+.ik-illustrator-portfolio-commission-board__prices th,
+.ik-illustrator-portfolio-commission-board__prices td {
+  text-align: left;
+  padding: 4px 6px;
+  border-bottom: 1px dotted var(--ik-border);
+}
+
+.ik-illustrator-portfolio-commission-board__credits {
+  grid-column: 1 / -1;
+  padding: 8px 16px;
+  background: var(--ik-ink);
+  color: var(--ik-bg);
+  font-size: 0.8rem;
+  text-align: center;
+}
+
+@keyframes ik-illustrator-portfolio-commission-board-pulse {
+  50% { transform: scale(0.8); }
+}
+
+@media (max-width: 600px) {
+  .ik-illustrator-portfolio-commission-board { grid-template-columns: 1fr; }
+  .ik-illustrator-portfolio-commission-board__nav { margin-left: 0; }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .ik-illustrator-portfolio-commission-board__light { animation: none; }
+}
+
+.ik-illustrator-portfolio-commission-board__about { grid-row: span 2; }
+.ik-illustrator-portfolio-commission-board__portrait { float: right; width: 84px; height: 84px; margin: 0 0 6px 10px; }
+.ik-illustrator-portfolio-commission-board p.ik-illustrator-portfolio-commission-board__facts { margin-top: 8px; padding-top: 6px; font-size: 0.85rem; border-top: 1px dotted var(--ik-border); }
+.ik-illustrator-portfolio-commission-board__status { flex-wrap: wrap; }
+.ik-illustrator-portfolio-commission-board__slots { margin-left: auto; display: flex; gap: 4px; }
+.ik-illustrator-portfolio-commission-board__slot { width: 12px; height: 12px; box-sizing: border-box; border: 2px solid var(--ik-border); background: var(--ik-border); border-radius: 2px; }
+.ik-illustrator-portfolio-commission-board__slot--free { background: #fff; }
+.ik-illustrator-portfolio-commission-board__illustrations { grid-column: 1 / -1; border-top: 3px solid var(--ik-border); background: #fdf1dc; }
+.ik-illustrator-portfolio-commission-board__wall { display: grid; grid-template-columns: repeat(3, 1fr); gap: 12px; }
+.ik-illustrator-portfolio-commission-board__prices, .ik-illustrator-portfolio-commission-board__process { border-top: 3px solid var(--ik-border); }
+.ik-illustrator-portfolio-commission-board__process ol { margin: 0; padding-left: 20px; line-height: 1.4; }
+.ik-illustrator-portfolio-commission-board__process li { margin: 3px 0; }
+
+@media (max-width: 600px) {
+  .ik-illustrator-portfolio-commission-board__about { grid-row: auto; }
+  .ik-illustrator-portfolio-commission-board__wall { grid-template-columns: 1fr 1fr; }
+}

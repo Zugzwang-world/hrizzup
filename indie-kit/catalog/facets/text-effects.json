@@ -1,0 +1,1123 @@
+{
+  "category": "text-effects",
+  "subcategories": {
+    "display-lettering": "Big title lettering made from fills, shadows and outlines: chrome, gradient, 3D, arcade, pixel, sticker and word-art looks.",
+    "glow-and-sparkle": "Titles and signs that give off light: neon tubes, fire, glitter and cycling rainbow colour.",
+    "kinetic-letters": "Letters that move on their own: bouncing, trembling, stretching or spinning round a circle.",
+    "glitch-and-scramble": "Text that breaks, corrupts or decodes: colour splits, noise characters, rot and scrambles.",
+    "typing-and-write-on": "Text that arrives over time: typed, handwritten, counted up, faded in or entered at a prompt.",
+    "tickers-and-marquees": "Lines that scroll or rotate to fit many messages in one strip, box or browser tab.",
+    "ascii-banners": "Site names and logos drawn from plain characters, for mastheads and footers.",
+    "decorated-headings": "Section and site titles dressed with symbols, fancy alphabets, punctuation or filenames instead of images.",
+    "prose-typography": "Typesetting for long reading: drop caps, vertical columns and ornamented words in running text.",
+    "annotations-and-secrets": "Marks on running text: highlights, glossary tooltips, spoilers and censor bars.",
+    "badges-and-notices": "Small attention flags and joke warnings: NEW! tags, blinking notices, update markers.",
+    "link-styling": "Ways to dress links and menu labels: hover styles, single-word doorways, block links, crossed-out names."
+  },
+  "items": {
+    "text-effects/arcade-shadow-text": {
+      "subcategory": "display-lettering",
+      "role": "header",
+      "era": "pre-web",
+      "mood": [
+        "playful",
+        "loud",
+        "nostalgic"
+      ],
+      "palette": "neon",
+      "size": "medium",
+      "interactivity": "click",
+      "motion": "subtle",
+      "sound": false,
+      "use_when": "Pick it for the title of a games page or high-score board that should feel like a cabinet marquee.",
+      "pairs_with": [
+        "themes/theme-arcade-neon",
+        "text-effects/pixel-bitmap-heading",
+        "layouts/game-menu-home",
+        "backgrounds/retro-grid-floor"
+      ]
+    },
+    "text-effects/are-you-real-sign-off": {
+      "subcategory": "typing-and-write-on",
+      "role": "footer",
+      "era": "modern-indie",
+      "mood": [
+        "dreamy",
+        "melancholy",
+        "spooky"
+      ],
+      "palette": "dark",
+      "size": "medium",
+      "interactivity": "click",
+      "motion": "subtle",
+      "sound": false,
+      "use_when": "Pick it to end a late-night essay or dream diary on a quiet, uneasy question instead of a plain footer.",
+      "pairs_with": [
+        "content/starry-thoughts-page",
+        "themes/theme-starry-space",
+        "text-effects/lone-word-doorway",
+        "motion/zoom-blur-in"
+      ]
+    },
+    "text-effects/ascii-art-banner": {
+      "subcategory": "ascii-banners",
+      "role": "header",
+      "era": "os-nostalgia",
+      "mood": [
+        "nerdy",
+        "nostalgic"
+      ],
+      "palette": "muted",
+      "size": "medium",
+      "interactivity": "input",
+      "motion": "subtle",
+      "sound": false,
+      "use_when": "Pick it when the site name must be real text that fills any width, on a printout or terminal-flavoured page.",
+      "pairs_with": [
+        "windows/window-terminal",
+        "content/terminal-output-block",
+        "text-effects/banner-with-sysinfo-panel",
+        "themes/theme-bbs-ansi"
+      ]
+    },
+    "text-effects/ascii-block-footer-logo": {
+      "subcategory": "ascii-banners",
+      "role": "footer",
+      "era": "os-nostalgia",
+      "mood": [
+        "nerdy",
+        "nostalgic",
+        "cozy"
+      ],
+      "palette": "dark",
+      "size": "medium",
+      "interactivity": "click",
+      "motion": "subtle",
+      "sound": false,
+      "use_when": "Pick it to close a dark, text-first site with its name written large rather than a small copyright line.",
+      "pairs_with": [
+        "text-effects/banner-with-sysinfo-panel",
+        "content/take-my-old-code-footer",
+        "themes/theme-bbs-ansi",
+        "content/terminal-output-block"
+      ]
+    },
+    "text-effects/banner-with-sysinfo-panel": {
+      "subcategory": "ascii-banners",
+      "role": "header",
+      "era": "os-nostalgia",
+      "mood": [
+        "nerdy",
+        "nostalgic"
+      ],
+      "palette": "dark",
+      "size": "medium",
+      "interactivity": "none",
+      "motion": "subtle",
+      "sound": false,
+      "use_when": "Pick it as the masthead of a hacker-style home page that greets visitors with live machine facts beside the name.",
+      "pairs_with": [
+        "windows/window-terminal",
+        "text-effects/terminal-caret-prompt",
+        "widgets/live-data-dashboard",
+        "content/terminal-output-block"
+      ]
+    },
+    "text-effects/blink-text": {
+      "subcategory": "badges-and-notices",
+      "role": "utility",
+      "era": "web-90s",
+      "mood": [
+        "nostalgic",
+        "playful"
+      ],
+      "palette": "brights",
+      "size": "small",
+      "interactivity": "click",
+      "motion": "subtle",
+      "sound": false,
+      "use_when": "Pick it when a page under construction needs an old-style flashing notice that visitors can switch off.",
+      "pairs_with": [
+        "content/construction-sign-marker-note",
+        "text-effects/new-updated-badge-inline",
+        "decorations/old-browser-banners",
+        "text-effects/marquee-horizontal"
+      ]
+    },
+    "text-effects/chrome-metal-text": {
+      "subcategory": "display-lettering",
+      "role": "utility",
+      "era": "y2k",
+      "mood": [
+        "nostalgic",
+        "loud"
+      ],
+      "palette": "dark",
+      "size": "medium",
+      "interactivity": "click",
+      "motion": "subtle",
+      "sound": false,
+      "use_when": "Pick it for a glossy millennium-era fan site or music page that wants a polished metal logo without an image.",
+      "pairs_with": [
+        "themes/theme-y2k-cyber",
+        "text-effects/gradient-text",
+        "decorations/titlebar-rainbow-sparkle",
+        "audio/player-cd-discman"
+      ]
+    },
+    "text-effects/circular-text-rotating": {
+      "subcategory": "kinetic-letters",
+      "role": "inline",
+      "era": "y2k",
+      "mood": [
+        "playful",
+        "cute"
+      ],
+      "palette": "brights",
+      "size": "small",
+      "interactivity": "click",
+      "motion": "subtle",
+      "sound": false,
+      "use_when": "Pick it for a round club badge or seal that should catch the eye in a corner without shouting.",
+      "pairs_with": [
+        "decorations/sticker-pack",
+        "text-effects/sticker-outline-text",
+        "content/pixel-club-grid",
+        "decorations/blinkie-wall-dense"
+      ]
+    },
+    "text-effects/corrupted-text-hover": {
+      "subcategory": "glitch-and-scramble",
+      "role": "utility",
+      "era": "os-nostalgia",
+      "mood": [
+        "spooky",
+        "edgy"
+      ],
+      "palette": "dark",
+      "size": "medium",
+      "interactivity": "hover",
+      "motion": "subtle",
+      "sound": false,
+      "use_when": "Pick it for horror fiction or a found-tape page where lines should fall apart only when a visitor touches them.",
+      "pairs_with": [
+        "text-effects/stacked-diacritics-decay",
+        "interactions/flashlight-dark-reveal",
+        "media/vhs-osd-overlay",
+        "layouts/warning-checklist-gate"
+      ]
+    },
+    "text-effects/count-up-number": {
+      "subcategory": "typing-and-write-on",
+      "role": "section",
+      "era": "modern-indie",
+      "mood": [
+        "playful"
+      ],
+      "palette": "brights",
+      "size": "medium",
+      "interactivity": "click",
+      "motion": "subtle",
+      "sound": false,
+      "use_when": "Pick it to make a row of site statistics or fundraiser totals feel earned as the visitor scrolls to them.",
+      "pairs_with": [
+        "widgets/days-without-incident-board",
+        "content/stats-table-retro",
+        "widgets/live-data-dashboard"
+      ]
+    },
+    "text-effects/decorated-unicode-headings": {
+      "subcategory": "decorated-headings",
+      "role": "utility",
+      "era": "profile-2000s",
+      "mood": [
+        "cute",
+        "cozy"
+      ],
+      "palette": "pastel",
+      "size": "small",
+      "interactivity": "none",
+      "motion": "subtle",
+      "sound": false,
+      "use_when": "Pick it when section titles on a cute personal page need frames of hearts, stars or faces that stay plain text.",
+      "pairs_with": [
+        "templates/pastel-sparkle-faq-column",
+        "text-effects/unicode-fancy-site-title",
+        "decorations/anniversary-star-banner",
+        "navigation/named-rooms-link-hub"
+      ]
+    },
+    "text-effects/definition-tooltip": {
+      "subcategory": "annotations-and-secrets",
+      "role": "inline",
+      "era": "modern-indie",
+      "mood": [
+        "cozy",
+        "calm"
+      ],
+      "palette": "muted",
+      "size": "tiny",
+      "interactivity": "hover",
+      "motion": "none",
+      "sound": false,
+      "use_when": "Pick it for recipes, lore or tutorials where a few unusual words need a short explanation without leaving the paragraph.",
+      "pairs_with": [
+        "content/field-notes-page",
+        "content/bestiary-entry",
+        "text-effects/highlighter-marker",
+        "content/cafe-menu-icon-bullets"
+      ]
+    },
+    "text-effects/drop-cap-illuminated": {
+      "subcategory": "prose-typography",
+      "role": "inline",
+      "era": "timeless",
+      "mood": [
+        "elegant",
+        "whimsical"
+      ],
+      "palette": "earthy",
+      "size": "small",
+      "interactivity": "none",
+      "motion": "subtle",
+      "sound": false,
+      "use_when": "Pick it to open chapters of a story, chronicle or fantasy lore page with the weight of an old manuscript.",
+      "pairs_with": [
+        "content/bestiary-entry",
+        "content/realm-index-scroll",
+        "text-effects/strikethrough-ornament-prose",
+        "backgrounds/damask-floral-wallpaper"
+      ]
+    },
+    "text-effects/exe-program-headings": {
+      "subcategory": "decorated-headings",
+      "role": "section",
+      "era": "os-nostalgia",
+      "mood": [
+        "nerdy",
+        "playful",
+        "nostalgic"
+      ],
+      "palette": "pastel",
+      "size": "medium",
+      "interactivity": "click",
+      "motion": "subtle",
+      "sound": false,
+      "use_when": "Pick it to turn a page of sections into a folder of programs that visitors run to open, on a desktop-themed site.",
+      "pairs_with": [
+        "content/filename-section-explorer",
+        "windows/exe-profile-window",
+        "templates/y2k-desktop-hub",
+        "windows/window-mac-classic"
+      ]
+    },
+    "text-effects/extruded-3d-text": {
+      "subcategory": "display-lettering",
+      "role": "utility",
+      "era": "web-90s",
+      "mood": [
+        "loud",
+        "playful",
+        "nostalgic"
+      ],
+      "palette": "brights",
+      "size": "medium",
+      "interactivity": "input",
+      "motion": "none",
+      "sound": false,
+      "use_when": "Pick it for a party flyer, sale banner or event headline that should look like chunky block letters cut from card.",
+      "pairs_with": [
+        "text-effects/wordart-styles",
+        "text-effects/stretch-squash-title",
+        "motion/bounce-squash-loop",
+        "decorations/old-browser-banners"
+      ]
+    },
+    "text-effects/flame-text": {
+      "subcategory": "glow-and-sparkle",
+      "role": "utility",
+      "era": "web-90s",
+      "mood": [
+        "loud",
+        "edgy"
+      ],
+      "palette": "dark",
+      "size": "medium",
+      "interactivity": "none",
+      "motion": "lively",
+      "sound": false,
+      "use_when": "Pick it for a band, metal or bonfire-night page whose name has to burn at the top of a dark layout.",
+      "pairs_with": [
+        "motion/flicker-neon",
+        "templates/crimson-goth-three-column-adspace",
+        "themes/theme-gothic-vampire",
+        "text-effects/neon-glow-sign"
+      ]
+    },
+    "text-effects/fullwidth-wave-title": {
+      "subcategory": "decorated-headings",
+      "role": "header",
+      "era": "microblog-2010s",
+      "mood": [
+        "dreamy",
+        "nostalgic"
+      ],
+      "palette": "neon",
+      "size": "medium",
+      "interactivity": "input",
+      "motion": "subtle",
+      "sound": false,
+      "use_when": "Pick it for the title of a mall-radio or late-night music page that wants the spaced-out wide-letter look in plain text.",
+      "pairs_with": [
+        "backgrounds/retro-grid-floor",
+        "text-effects/gradient-text",
+        "backgrounds/gradient-shift",
+        "motion/hue-cycle"
+      ]
+    },
+    "text-effects/glitch-text": {
+      "subcategory": "glitch-and-scramble",
+      "role": "utility",
+      "era": "modern-indie",
+      "mood": [
+        "edgy",
+        "nerdy"
+      ],
+      "palette": "dark",
+      "size": "medium",
+      "interactivity": "hover",
+      "motion": "subtle",
+      "sound": false,
+      "use_when": "Pick it for a cyberpunk, mixtape or error-themed page whose main title should stutter like a bad signal.",
+      "pairs_with": [
+        "themes/theme-y2k-cyber",
+        "motion/afterimage-trail",
+        "media/vhs-osd-overlay",
+        "text-effects/scramble-decode-text"
+      ]
+    },
+    "text-effects/gradient-text": {
+      "subcategory": "display-lettering",
+      "role": "utility",
+      "era": "microblog-2010s",
+      "mood": [
+        "dreamy",
+        "nostalgic"
+      ],
+      "palette": "neon",
+      "size": "medium",
+      "interactivity": "none",
+      "motion": "subtle",
+      "sound": false,
+      "use_when": "Pick it when plain headlines need colour that fades across the letters, for posters, mixtape covers or section titles.",
+      "pairs_with": [
+        "backgrounds/retro-grid-floor",
+        "backgrounds/gradient-shift",
+        "text-effects/fullwidth-wave-title",
+        "themes/theme-arcade-neon"
+      ]
+    },
+    "text-effects/handwriting-draw": {
+      "subcategory": "typing-and-write-on",
+      "role": "section",
+      "era": "modern-indie",
+      "mood": [
+        "cozy",
+        "whimsical"
+      ],
+      "palette": "muted",
+      "size": "medium",
+      "interactivity": "click",
+      "motion": "subtle",
+      "sound": false,
+      "use_when": "Pick it for a greeting or signature that should feel personally penned, on a notebook or letter-style page.",
+      "pairs_with": [
+        "layouts/diary-journal-page",
+        "widgets/draw-for-me-canvas",
+        "text-effects/highlighter-marker",
+        "decorations/tape-corner-photo"
+      ]
+    },
+    "text-effects/highlighter-marker": {
+      "subcategory": "annotations-and-secrets",
+      "role": "inline",
+      "era": "modern-indie",
+      "mood": [
+        "cozy",
+        "nerdy"
+      ],
+      "palette": "brights",
+      "size": "tiny",
+      "interactivity": "click",
+      "motion": "subtle",
+      "sound": false,
+      "use_when": "Pick it for study notes, essays or reviews where key phrases should look marked by hand, and readers may mark their own.",
+      "pairs_with": [
+        "content/field-notes-page",
+        "text-effects/definition-tooltip",
+        "decorations/label-maker-tape",
+        "layouts/diary-journal-page"
+      ]
+    },
+    "text-effects/link-hover-effects": {
+      "subcategory": "link-styling",
+      "role": "utility",
+      "era": "modern-indie",
+      "mood": [
+        "playful",
+        "cozy"
+      ],
+      "palette": "muted",
+      "size": "small",
+      "interactivity": "hover",
+      "motion": "subtle",
+      "sound": false,
+      "use_when": "Pick it when you need a menu of ready hover styles to give the links on a text-heavy page some character.",
+      "pairs_with": [
+        "content/blog-latest-post-card",
+        "navigation/pagination-comic-style",
+        "motion/hover-border-draw",
+        "text-effects/highlighter-marker"
+      ]
+    },
+    "text-effects/lone-word-doorway": {
+      "subcategory": "link-styling",
+      "role": "inline",
+      "era": "modern-indie",
+      "mood": [
+        "dreamy",
+        "melancholy",
+        "calm"
+      ],
+      "palette": "dark",
+      "size": "small",
+      "interactivity": "hover",
+      "motion": "subtle",
+      "sound": false,
+      "use_when": "Pick it for interactive fiction or a quiet one-page story where a single glowing word is the only way onward.",
+      "pairs_with": [
+        "text-effects/are-you-real-sign-off",
+        "content/starry-thoughts-page",
+        "interactions/hidden-secret-link",
+        "layouts/fog-door-entrance"
+      ]
+    },
+    "text-effects/marquee-horizontal": {
+      "subcategory": "tickers-and-marquees",
+      "role": "header",
+      "era": "web-90s",
+      "mood": [
+        "nostalgic",
+        "playful"
+      ],
+      "palette": "muted",
+      "size": "small",
+      "interactivity": "hover",
+      "motion": "lively",
+      "sound": false,
+      "use_when": "Pick it for a strip of station news, shout-outs or now-playing lines that scrolls across the top of a retro home page.",
+      "pairs_with": [
+        "audio/live-radio-header-bar",
+        "text-effects/marquee-vertical-news",
+        "decorations/old-browser-banners",
+        "navigation/navbar-button-row"
+      ]
+    },
+    "text-effects/marquee-vertical-news": {
+      "subcategory": "tickers-and-marquees",
+      "role": "sidebar",
+      "era": "web-90s",
+      "mood": [
+        "nostalgic",
+        "cozy"
+      ],
+      "palette": "earthy",
+      "size": "small",
+      "interactivity": "hover",
+      "motion": "subtle",
+      "sound": false,
+      "use_when": "Pick it for a sidebar box of site news or village notices where many short headlines must fit a small space.",
+      "pairs_with": [
+        "text-effects/marquee-horizontal",
+        "content/site-history-footnote",
+        "layouts/three-column-resource-sidebars",
+        "text-effects/new-updated-badge-inline"
+      ]
+    },
+    "text-effects/neon-glow-sign": {
+      "subcategory": "glow-and-sparkle",
+      "role": "header",
+      "era": "pre-web",
+      "mood": [
+        "playful",
+        "nostalgic"
+      ],
+      "palette": "neon",
+      "size": "medium",
+      "interactivity": "click",
+      "motion": "subtle",
+      "sound": false,
+      "use_when": "Pick it as an open sign for a shop, cafe or night-themed page, where visitors can flip the lights off themselves.",
+      "pairs_with": [
+        "motion/flicker-neon",
+        "text-effects/neon-oval-palm-sign",
+        "motion/hover-glow-bloom",
+        "themes/theme-arcade-neon"
+      ]
+    },
+    "text-effects/neon-oval-palm-sign": {
+      "subcategory": "glow-and-sparkle",
+      "role": "header",
+      "era": "pre-web",
+      "mood": [
+        "nostalgic",
+        "dreamy"
+      ],
+      "palette": "neon",
+      "size": "medium",
+      "interactivity": "click",
+      "motion": "subtle",
+      "sound": false,
+      "use_when": "Pick it as the welcome banner of a motel, beach or lounge-themed splash page that should glow rather than shout.",
+      "pairs_with": [
+        "text-effects/neon-glow-sign",
+        "motion/flicker-neon",
+        "backgrounds/retro-grid-floor",
+        "motion/hue-cycle"
+      ]
+    },
+    "text-effects/new-updated-badge-inline": {
+      "subcategory": "badges-and-notices",
+      "role": "inline",
+      "era": "web-90s",
+      "mood": [
+        "nostalgic",
+        "playful"
+      ],
+      "palette": "brights",
+      "size": "tiny",
+      "interactivity": "none",
+      "motion": "subtle",
+      "sound": false,
+      "use_when": "Pick it to flag fresh or changed links inside a site map, link list or sentence without breaking the line.",
+      "pairs_with": [
+        "layouts/sitemap-page",
+        "content/link-directory-categorized",
+        "text-effects/red-new-tag-update-rows",
+        "text-effects/blink-text"
+      ]
+    },
+    "text-effects/pixel-bitmap-heading": {
+      "subcategory": "display-lettering",
+      "role": "utility",
+      "era": "pre-web",
+      "mood": [
+        "playful",
+        "nostalgic",
+        "nerdy"
+      ],
+      "palette": "neon",
+      "size": "medium",
+      "interactivity": "input",
+      "motion": "subtle",
+      "sound": false,
+      "use_when": "Pick it when a games or sprite-art site needs chunky pixel titles without loading a web font or an image.",
+      "pairs_with": [
+        "text-effects/arcade-shadow-text",
+        "decorations/pixel-icons-set",
+        "themes/theme-arcade-neon",
+        "content/stats-table-retro"
+      ]
+    },
+    "text-effects/rainbow-cycle-text": {
+      "subcategory": "glow-and-sparkle",
+      "role": "utility",
+      "era": "y2k",
+      "mood": [
+        "playful",
+        "loud"
+      ],
+      "palette": "rainbow",
+      "size": "medium",
+      "interactivity": "click",
+      "motion": "lively",
+      "sound": false,
+      "use_when": "Pick it for a party invite, roller-rink night or kids' club headline where every letter should take its turn in colour.",
+      "pairs_with": [
+        "decorations/titlebar-rainbow-sparkle",
+        "motion/hue-cycle",
+        "text-effects/wave-bounce-letters",
+        "decorations/blinkie-wall-dense"
+      ]
+    },
+    "text-effects/red-new-tag-update-rows": {
+      "subcategory": "badges-and-notices",
+      "role": "section",
+      "era": "web-90s",
+      "mood": [
+        "nostalgic",
+        "cozy"
+      ],
+      "palette": "muted",
+      "size": "small",
+      "interactivity": "none",
+      "motion": "subtle",
+      "sound": false,
+      "use_when": "Pick it for a dated what's-new table on a home page, where only the latest entries should stand out.",
+      "pairs_with": [
+        "content/site-history-footnote",
+        "text-effects/new-updated-badge-inline",
+        "layouts/splash-notice-list",
+        "widgets/review-log-year-pager"
+      ]
+    },
+    "text-effects/redacted-bars": {
+      "subcategory": "annotations-and-secrets",
+      "role": "inline",
+      "era": "timeless",
+      "mood": [
+        "playful",
+        "nerdy"
+      ],
+      "palette": "muted",
+      "size": "tiny",
+      "interactivity": "click",
+      "motion": "subtle",
+      "sound": false,
+      "use_when": "Pick it for case files, mock secret documents or puzzle pages where readers earn the hidden words by clicking or by clearance.",
+      "pairs_with": [
+        "text-effects/spoiler-reveal-text",
+        "widgets/password-door",
+        "decorations/label-maker-tape",
+        "content/library-due-card"
+      ]
+    },
+    "text-effects/rotating-header-lines": {
+      "subcategory": "tickers-and-marquees",
+      "role": "header",
+      "era": "modern-indie",
+      "mood": [
+        "playful",
+        "cozy"
+      ],
+      "palette": "earthy",
+      "size": "medium",
+      "interactivity": "click",
+      "motion": "subtle",
+      "sound": false,
+      "use_when": "Pick it when a masthead has several taglines worth showing and one fixed slogan would be a waste.",
+      "pairs_with": [
+        "content/blog-latest-post-card",
+        "social/mailing-list-signup",
+        "text-effects/link-hover-effects",
+        "navigation/past-layouts-archive"
+      ]
+    },
+    "text-effects/scramble-decode-text": {
+      "subcategory": "glitch-and-scramble",
+      "role": "utility",
+      "era": "os-nostalgia",
+      "mood": [
+        "nerdy",
+        "edgy"
+      ],
+      "palette": "dark",
+      "size": "medium",
+      "interactivity": "click",
+      "motion": "lively",
+      "sound": false,
+      "use_when": "Pick it to reveal a title or secret message as if it were being decrypted, on a hacker, spy or radio-signal page.",
+      "pairs_with": [
+        "windows/window-terminal",
+        "text-effects/terminal-caret-prompt",
+        "text-effects/glitch-text",
+        "content/terminal-output-block"
+      ]
+    },
+    "text-effects/scrolling-tab-title": {
+      "subcategory": "tickers-and-marquees",
+      "role": "utility",
+      "era": "web-90s",
+      "mood": [
+        "nostalgic",
+        "playful"
+      ],
+      "palette": "themeable",
+      "size": "tiny",
+      "interactivity": "click",
+      "motion": "subtle",
+      "sound": false,
+      "use_when": "Pick it when the browser tab itself should carry a crawling greeting, for a site that leans all the way into old-web tricks.",
+      "pairs_with": [
+        "text-effects/marquee-horizontal",
+        "decorations/old-browser-banners",
+        "text-effects/blink-text",
+        "interactions/cursor-trail-text"
+      ]
+    },
+    "text-effects/shake-jitter-text": {
+      "subcategory": "kinetic-letters",
+      "role": "utility",
+      "era": "modern-indie",
+      "mood": [
+        "whimsical",
+        "chaotic"
+      ],
+      "palette": "earthy",
+      "size": "medium",
+      "interactivity": "input",
+      "motion": "lively",
+      "sound": false,
+      "use_when": "Pick it to make anxious, cold or over-caffeinated words visibly tremble in a diary entry or comic caption.",
+      "pairs_with": [
+        "layouts/diary-journal-page",
+        "text-effects/wave-bounce-letters",
+        "text-effects/handwriting-draw",
+        "motion/bounce-squash-loop"
+      ]
+    },
+    "text-effects/shouting-dialogue-block-link": {
+      "subcategory": "link-styling",
+      "role": "section",
+      "era": "modern-indie",
+      "mood": [
+        "loud",
+        "playful"
+      ],
+      "palette": "muted",
+      "size": "medium",
+      "interactivity": "click",
+      "motion": "subtle",
+      "sound": false,
+      "use_when": "Pick it to tease the next page of a webcomic or serial with a slab of dialogue that is itself the way in.",
+      "pairs_with": [
+        "navigation/pagination-comic-style",
+        "content/blog-latest-post-card",
+        "text-effects/lone-word-doorway"
+      ]
+    },
+    "text-effects/sparkle-glitter-text": {
+      "subcategory": "glow-and-sparkle",
+      "role": "utility",
+      "era": "y2k",
+      "mood": [
+        "dreamy",
+        "cute",
+        "whimsical"
+      ],
+      "palette": "dark",
+      "size": "medium",
+      "interactivity": "click",
+      "motion": "subtle",
+      "sound": false,
+      "use_when": "Pick it for a dance invite, magical shrine or birthday page whose title should twinkle like a glitter graphic.",
+      "pairs_with": [
+        "decorations/titlebar-rainbow-sparkle",
+        "themes/theme-angelcore",
+        "decorations/anniversary-star-banner",
+        "interactions/click-burst-particles"
+      ]
+    },
+    "text-effects/spoiler-reveal-text": {
+      "subcategory": "annotations-and-secrets",
+      "role": "inline",
+      "era": "modern-indie",
+      "mood": [
+        "playful",
+        "cute"
+      ],
+      "palette": "pastel",
+      "size": "tiny",
+      "interactivity": "click",
+      "motion": "subtle",
+      "sound": false,
+      "use_when": "Pick it for episode recaps, reviews or fan pages where plot twists must stay hidden until the reader chooses to look.",
+      "pairs_with": [
+        "text-effects/redacted-bars",
+        "widgets/media-log-table",
+        "content/faq-bold-questions-open",
+        "text-effects/highlighter-marker"
+      ]
+    },
+    "text-effects/stacked-diacritics-decay": {
+      "subcategory": "glitch-and-scramble",
+      "role": "section",
+      "era": "modern-indie",
+      "mood": [
+        "spooky",
+        "edgy",
+        "chaotic"
+      ],
+      "palette": "dark",
+      "size": "medium",
+      "interactivity": "input",
+      "motion": "subtle",
+      "sound": false,
+      "use_when": "Pick it for a cursed passage in horror fiction whose decay the reader can dial up, yet still read word by word.",
+      "pairs_with": [
+        "text-effects/corrupted-text-hover",
+        "themes/theme-halloween",
+        "interactions/flashlight-dark-reveal",
+        "content/teaser-shards-fragments"
+      ]
+    },
+    "text-effects/sticker-outline-text": {
+      "subcategory": "display-lettering",
+      "role": "utility",
+      "era": "modern-indie",
+      "mood": [
+        "playful",
+        "loud"
+      ],
+      "palette": "brights",
+      "size": "medium",
+      "interactivity": "click",
+      "motion": "subtle",
+      "sound": false,
+      "use_when": "Pick it for slogans and labels that should look like die-cut stickers slapped on a laptop, locker or scrapbook page.",
+      "pairs_with": [
+        "decorations/sticker-pack",
+        "interactions/draggable-stickers",
+        "text-effects/circular-text-rotating",
+        "templates/paper-scrapbook-button-wall-shoutouts"
+      ]
+    },
+    "text-effects/stretch-squash-title": {
+      "subcategory": "kinetic-letters",
+      "role": "header",
+      "era": "web-90s",
+      "mood": [
+        "loud",
+        "playful"
+      ],
+      "palette": "brights",
+      "size": "medium",
+      "interactivity": "input",
+      "motion": "lively",
+      "sound": false,
+      "use_when": "Pick it for a sale, circus or grand-opening banner that has to wobble for attention like a cartoon sign.",
+      "pairs_with": [
+        "motion/bounce-squash-loop",
+        "text-effects/extruded-3d-text",
+        "text-effects/wave-bounce-letters",
+        "interactions/dont-click-button"
+      ]
+    },
+    "text-effects/strikethrough-ornament-prose": {
+      "subcategory": "prose-typography",
+      "role": "utility",
+      "era": "timeless",
+      "mood": [
+        "elegant",
+        "whimsical"
+      ],
+      "palette": "earthy",
+      "size": "medium",
+      "interactivity": "click",
+      "motion": "none",
+      "sound": false,
+      "use_when": "Pick it for field notes, old-map lore or poetry where headings and key words should look inked over by hand.",
+      "pairs_with": [
+        "text-effects/drop-cap-illuminated",
+        "content/field-notes-page",
+        "text-effects/struck-nav-rename",
+        "content/bestiary-entry"
+      ]
+    },
+    "text-effects/struck-nav-rename": {
+      "subcategory": "link-styling",
+      "role": "header",
+      "era": "modern-indie",
+      "mood": [
+        "cozy",
+        "whimsical"
+      ],
+      "palette": "muted",
+      "size": "small",
+      "interactivity": "click",
+      "motion": "none",
+      "sound": false,
+      "use_when": "Pick it when a site has renamed its pages over the years and wants the menu to wear that history openly.",
+      "pairs_with": [
+        "navigation/past-layouts-archive",
+        "content/site-history-footnote",
+        "text-effects/strikethrough-ornament-prose",
+        "layouts/diary-journal-page"
+      ]
+    },
+    "text-effects/terminal-caret-prompt": {
+      "subcategory": "typing-and-write-on",
+      "role": "section",
+      "era": "os-nostalgia",
+      "mood": [
+        "nerdy",
+        "nostalgic",
+        "playful"
+      ],
+      "palette": "dark",
+      "size": "medium",
+      "interactivity": "input",
+      "motion": "subtle",
+      "sound": false,
+      "use_when": "Pick it when visitors should type commands to explore, as a playful front door to a terminal-themed site.",
+      "pairs_with": [
+        "windows/window-terminal",
+        "text-effects/banner-with-sysinfo-panel",
+        "content/terminal-output-block",
+        "text-effects/scramble-decode-text"
+      ]
+    },
+    "text-effects/typewriter-typing": {
+      "subcategory": "typing-and-write-on",
+      "role": "section",
+      "era": "timeless",
+      "mood": [
+        "cozy",
+        "nostalgic",
+        "calm"
+      ],
+      "palette": "earthy",
+      "size": "medium",
+      "interactivity": "click",
+      "motion": "subtle",
+      "sound": false,
+      "use_when": "Pick it to deliver a letter, welcome note or story opening one keystroke at a time, with the machine shown at work.",
+      "pairs_with": [
+        "text-effects/handwriting-draw",
+        "social/mailbox-leave-letter",
+        "layouts/diary-journal-page",
+        "decorations/torn-paper-edge"
+      ]
+    },
+    "text-effects/underscore-bang-headings": {
+      "subcategory": "decorated-headings",
+      "role": "utility",
+      "era": "os-nostalgia",
+      "mood": [
+        "nerdy",
+        "edgy"
+      ],
+      "palette": "dark",
+      "size": "small",
+      "interactivity": "input",
+      "motion": "subtle",
+      "sound": false,
+      "use_when": "Pick it when section titles on a terminal or text-file style site should be pure typed punctuation, copyable anywhere.",
+      "pairs_with": [
+        "text-effects/ascii-art-banner",
+        "content/pipe-ruled-writing-index",
+        "content/terminal-output-block",
+        "themes/theme-bbs-ansi"
+      ]
+    },
+    "text-effects/unicode-fancy-site-title": {
+      "subcategory": "decorated-headings",
+      "role": "header",
+      "era": "modern-indie",
+      "mood": [
+        "cute",
+        "cozy",
+        "whimsical"
+      ],
+      "palette": "pastel",
+      "size": "small",
+      "interactivity": "click",
+      "motion": "none",
+      "sound": false,
+      "use_when": "Pick it when a small personal site wants a script or blackletter name with no font files, still selectable and searchable.",
+      "pairs_with": [
+        "text-effects/decorated-unicode-headings",
+        "templates/digital-garden-card-index",
+        "decorations/flower-garden-footer",
+        "content/field-notes-page"
+      ]
+    },
+    "text-effects/vertical-text-columns": {
+      "subcategory": "prose-typography",
+      "role": "section",
+      "era": "timeless",
+      "mood": [
+        "calm",
+        "elegant"
+      ],
+      "palette": "earthy",
+      "size": "medium",
+      "interactivity": "click",
+      "motion": "none",
+      "sound": false,
+      "use_when": "Pick it to set poems or short verse in top-to-bottom columns read right to left, as on a hanging scroll.",
+      "pairs_with": [
+        "text-effects/drop-cap-illuminated",
+        "content/field-notes-page",
+        "decorations/torn-paper-edge",
+        "text-effects/strikethrough-ornament-prose"
+      ]
+    },
+    "text-effects/wave-bounce-letters": {
+      "subcategory": "kinetic-letters",
+      "role": "utility",
+      "era": "modern-indie",
+      "mood": [
+        "cute",
+        "playful",
+        "cozy"
+      ],
+      "palette": "pastel",
+      "size": "medium",
+      "interactivity": "input",
+      "motion": "lively",
+      "sound": false,
+      "use_when": "Pick it for a cheerful shop, bakery or kids' page headline whose letters should hop in turn rather than sit still.",
+      "pairs_with": [
+        "text-effects/rainbow-cycle-text",
+        "content/cafe-menu-icon-bullets",
+        "motion/bounce-squash-loop",
+        "decorations/flower-garden-footer"
+      ]
+    },
+    "text-effects/wordart-styles": {
+      "subcategory": "display-lettering",
+      "role": "utility",
+      "era": "os-nostalgia",
+      "mood": [
+        "nostalgic",
+        "playful",
+        "loud"
+      ],
+      "palette": "brights",
+      "size": "medium",
+      "interactivity": "input",
+      "motion": "none",
+      "sound": false,
+      "use_when": "Pick it for a school-newsletter or office-party headline, when the joke is that it looks made in a 90s word processor.",
+      "pairs_with": [
+        "text-effects/extruded-3d-text",
+        "templates/win98-scrapbook-widget-page",
+        "windows/dialog-error-popup",
+        "templates/y2k-desktop-hub"
+      ]
+    },
+    "text-effects/y2k-turn-off-notice": {
+      "subcategory": "badges-and-notices",
+      "role": "section",
+      "era": "os-nostalgia",
+      "mood": [
+        "nostalgic",
+        "playful",
+        "nerdy"
+      ],
+      "palette": "muted",
+      "size": "medium",
+      "interactivity": "click",
+      "motion": "subtle",
+      "sound": false,
+      "use_when": "Pick it as a tongue-in-cheek millennium-bug warning on a retro splash page, when the site wants one big dated joke.",
+      "pairs_with": [
+        "windows/system-notice-warning-trio",
+        "windows/blue-screen-error",
+        "windows/dialog-error-popup",
+        "interactions/dont-click-button"
+      ]
+    }
+  }
+}

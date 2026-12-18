@@ -1,0 +1,28 @@
+{
+  "slug": "candlelit-occult-shrine",
+  "name": "Candlelit occult shrine",
+  "pitch": "A dark shrine to monsters, omens and old stories, entered through a gate and watched by eyes in the header.",
+  "for": "Horror fans and hobby witches",
+  "era": "modern-indie",
+  "mood": ["spooky", "elegant"],
+  "palette": "dark",
+  "template": "templates/gothic-den-notice-list-home",
+  "theme": "themes/theme-witchy-occult",
+  "background": "backgrounds/rain-canvas",
+  "parts": [
+    { "id": "audio/music-gate-enter-splash", "slot": "overlay", "why": "Enter gate that asks before the music starts." },
+    { "id": "decorations/watching-eyes-title-flank", "slot": "header", "why": "Pairs of eyes either side of the site title." },
+    { "id": "navigation/eye-separated-link-row", "slot": "header", "why": "Main links with small eyes between them." },
+    { "id": "decorations/divider-gothic-set", "slot": "main", "why": "Ornate rules between the shrine's sections." },
+    { "id": "content/creature-thumbnail-grid", "slot": "main", "why": "Grid of the creatures the shrine is about." },
+    { "id": "widgets/accordion-details", "slot": "main", "why": "Fold-out lore entries, one per legend." },
+    { "id": "content/faq-block", "slot": "main", "why": "Questions and answers about the shrine and its keeper." },
+    { "id": "interactions/flashlight-dark-reveal", "slot": "main", "why": "A dark panel visitors search with a torch beam." },
+    { "id": "interactions/hidden-secret-link", "slot": "main", "why": "A concealed link to a secret page." },
+    { "id": "widgets/tarot-daily-draw", "slot": "sidebar", "why": "One card drawn for each day's visit." },
+    { "id": "widgets/magic-8-ball", "slot": "sidebar", "why": "An oracle that answers visitors' questions." },
+    { "id": "decorations/spider-web-corners", "slot": "overlay", "why": "Cobwebs tucked into the corners of the boxes." },
+    { "id": "navigation/dagger-footer-strip", "slot": "footer", "why": "Closing row of links marked with daggers." },
+    { "id": "social/ghostring-two-row-bar", "slot": "footer", "why": "Webring bar linking to fellow haunted sites." }
+  ]
+}

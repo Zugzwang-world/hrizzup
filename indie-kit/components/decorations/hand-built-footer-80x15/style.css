@@ -1,0 +1,127 @@
+/* Demo backdrop: blue gingham, like the cloth under a workbench. */
+.ik-demo { margin: 0; }
+.ik-demo__stage {
+  min-height: 100vh;
+  display: grid;
+  place-items: center;
+  padding: clamp(10px, 3vw, 24px);
+  box-sizing: border-box;
+  background-color: #dbe9f6;
+  background-image:
+    linear-gradient(90deg, rgba(46, 96, 160, 0.28) 50%, transparent 50%),
+    linear-gradient(rgba(46, 96, 160, 0.28) 50%, transparent 50%);
+  background-size: 32px 32px;
+}
+
+/* Component: a page footer with a hand-built note and a row of tiny two-tone badges. */
+.ik-hand-built-footer-80x15 {
+  --ik-u: 3px;
+  --ik-font: "Comic Sans MS", "Comic Neue", "Chalkboard SE", cursive;
+  --ik-badge-font: Tahoma, Verdana, Geneva, sans-serif;
+  --ik-paper: #fdf6e3;
+  --ik-ink: #2c2416;
+  --ik-ink-soft: #5a4a33;
+  --ik-edge: #2c2416;
+  --ik-link: #8a1c14;
+  --ik-badge-left: #b3261e;
+  --ik-badge-left-ink: #ffffff;
+  --ik-badge-right: #f6f1e4;
+  --ik-badge-right-ink: #1c1c1c;
+  box-sizing: border-box;
+  width: min(100%, 840px);
+  padding: clamp(18px, 3.4vw, 34px) clamp(14px, 3.4vw, 34px);
+  text-align: center;
+  color: var(--ik-ink);
+  font-family: var(--ik-font);
+  background: var(--ik-paper);
+  border: 3px solid var(--ik-edge);
+  border-top: 10px double var(--ik-edge);
+  box-shadow: 6px 6px 0 var(--ik-edge);
+}
+.ik-hand-built-footer-80x15__title {
+  margin: 0;
+  font-size: clamp(24px, 5vw, 40px);
+  font-weight: bold;
+  line-height: 1.1;
+}
+.ik-hand-built-footer-80x15__note {
+  margin: 12px auto 0;
+  max-width: 62ch;
+  font-size: clamp(14px, 2vw, 17px);
+  line-height: 1.5;
+}
+.ik-hand-built-footer-80x15__badges {
+  display: flex;
+  flex-wrap: wrap;
+  justify-content: center;
+  gap: calc(var(--ik-u) * 4);
+  margin: clamp(16px, 3vw, 24px) 0 10px;
+  padding: 0;
+  list-style: none;
+}
+/* one 80x15 badge: dark outline, a paper-white inner line, a colour cell and a word cell */
+.ik-hand-built-footer-80x15__badge {
+  display: flex;
+  box-sizing: border-box;
+  width: calc(var(--ik-u) * 80);
+  height: calc(var(--ik-u) * 15);
+  overflow: hidden;
+  white-space: nowrap;
+  font-family: var(--ik-badge-font);
+  font-size: calc(var(--ik-u) * 6);
+  font-weight: bold;
+  line-height: calc(var(--ik-u) * 11);
+  letter-spacing: 0.03em;
+  background: var(--ik-badge-right);
+  border: var(--ik-u) solid var(--ik-edge);
+  box-shadow: inset 0 0 0 var(--ik-u) #ffffff;
+  padding: var(--ik-u);
+}
+.ik-hand-built-footer-80x15__left {
+  flex: none;
+  padding: 0 calc(var(--ik-u) * 2);
+  color: var(--ik-badge-left-ink);
+  background: var(--ik-badge-left);
+}
+.ik-hand-built-footer-80x15__right {
+  flex: 1;
+  min-width: 0;
+  overflow: hidden;
+  color: var(--ik-badge-right-ink);
+}
+.ik-hand-built-footer-80x15__badge--moss { --ik-badge-left: #2f6b2a; }
+.ik-hand-built-footer-80x15__badge--ink { --ik-badge-left: #1d3557; --ik-badge-right: #e4eefb; }
+.ik-hand-built-footer-80x15__badge--plum { --ik-badge-left: #6a2a7a; --ik-badge-right: #f6e6fa; }
+.ik-hand-built-footer-80x15__badge--rust { --ik-badge-left: #8f4a12; --ik-badge-right: #ffe9c9; }
+.ik-hand-built-footer-80x15__badge--site { --ik-badge-left: #111111; --ik-badge-left-ink: #ff9db8; --ik-badge-right: #ffd3e0; --ik-badge-right-ink: #5c0b2c; }
+.ik-hand-built-footer-80x15__caption {
+  margin: 0;
+  font-size: clamp(13px, 1.8vw, 15px);
+  color: var(--ik-ink-soft);
+}
+.ik-hand-built-footer-80x15__links {
+  margin: 16px 0 0;
+  padding-top: 12px;
+  font-size: clamp(15px, 2.2vw, 19px);
+  font-weight: bold;
+  border-top: 2px dashed var(--ik-edge);
+}
+.ik-hand-built-footer-80x15__link { color: var(--ik-link); }
+.ik-hand-built-footer-80x15__link:hover { text-decoration-style: wavy; }
+.ik-hand-built-footer-80x15__link:focus-visible {
+  outline: 3px dashed var(--ik-ink);
+  outline-offset: 2px;
+}
+.ik-hand-built-footer-80x15__small {
+  margin: 8px 0 0;
+  font-size: 13px;
+  color: var(--ik-ink-soft);
+}
+@media (max-width: 560px) {
+  .ik-hand-built-footer-80x15 { --ik-u: 2.1px; }
+}
+
+/* hand-hung look: each badge sits a little crooked, as if pinned up by hand */
+.ik-hand-built-footer-80x15__badge:nth-child(odd) { transform: rotate(-1.2deg); }
+.ik-hand-built-footer-80x15__badge:nth-child(3n) { transform: rotate(1.4deg) translateY(1px); }
+@media (prefers-reduced-motion: reduce) { .ik-hand-built-footer-80x15__badge { transition: none; } }

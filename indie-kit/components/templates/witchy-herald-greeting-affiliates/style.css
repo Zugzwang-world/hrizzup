@@ -1,0 +1,93 @@
+.ik-demo { margin: 0; }
+.ik-demo__stage {
+  min-height: 100vh; padding: 16px 8px; box-sizing: border-box;
+  background-color: #1b1420;
+  background-image: radial-gradient(circle at 25% 25%, #2c2033 2px, transparent 3px), radial-gradient(circle at 75% 75%, #2c2033 2px, transparent 3px);
+  background-size: 28px 28px;
+}
+
+.ik-witchy-herald-greeting-affiliates {
+  --ik-bg: #efe4cc;
+  --ik-surface: #f8f1e0;
+  --ik-text: #2a1d24;
+  --ik-accent: #6b2140;
+  --ik-accent-2: #3e5a33;
+  --ik-border: #5a3a2c;
+  --ik-banner: #2a1d24;
+  --ik-heading-font: "Times New Roman", Times, serif;
+  --ik-body-font: Georgia, serif;
+  max-width: 720px; margin: 0 auto; box-sizing: border-box;
+  background: var(--ik-bg); color: var(--ik-text);
+  border: 6px double var(--ik-border);
+  font: 16px/1.55 var(--ik-body-font);
+}
+.ik-witchy-herald-greeting-affiliates a { color: var(--ik-accent); }
+.ik-witchy-herald-greeting-affiliates a:focus-visible,
+.ik-witchy-herald-greeting-affiliates textarea:focus-visible { outline: 3px dotted var(--ik-accent-2); outline-offset: 2px; }
+.ik-witchy-herald-greeting-affiliates h1,
+.ik-witchy-herald-greeting-affiliates h2 { font-family: var(--ik-heading-font); color: var(--ik-accent); margin: 0 0 8px; }
+.ik-witchy-herald-greeting-affiliates h2 { font-size: 21px; font-style: italic; border-bottom: 1px solid var(--ik-border); }
+.ik-witchy-herald-greeting-affiliates h2::before { content: "\2766  "; color: var(--ik-accent-2); font-style: normal; }
+.ik-witchy-herald-greeting-affiliates section { padding: 14px 18px; }
+
+.ik-witchy-herald-greeting-affiliates__banner { background: var(--ik-banner); color: var(--ik-bg); text-align: center; padding: 12px; }
+.ik-witchy-herald-greeting-affiliates__sigil { margin: 0; letter-spacing: 6px; color: #d8b45a; }
+.ik-witchy-herald-greeting-affiliates__title { margin: 0; font: small-caps bold clamp(28px, 7vw, 42px) var(--ik-heading-font); letter-spacing: 2px; }
+.ik-witchy-herald-greeting-affiliates__nav { display: flex; flex-wrap: wrap; justify-content: center; gap: 2px 14px; margin-top: 4px; }
+.ik-witchy-herald-greeting-affiliates__nav a { color: #e9d7a8; font-style: italic; }
+.ik-witchy-herald-greeting-affiliates__nav a[aria-current="page"] { color: #ffffff; text-decoration-style: double; }
+
+.ik-witchy-herald-greeting-affiliates__greeting h1 { font-size: clamp(24px, 5vw, 32px); }
+.ik-witchy-herald-greeting-affiliates__greeting p::first-letter {
+  float: left; font: bold 46px/0.9 var(--ik-heading-font); color: var(--ik-accent); padding: 4px 6px 0 0;
+}
+.ik-witchy-herald-greeting-affiliates__greeting p { margin: 0; }
+
+.ik-witchy-herald-greeting-affiliates__topics ul,
+.ik-witchy-herald-greeting-affiliates__affiliates ul { list-style: none; margin: 0; padding: 0; }
+.ik-witchy-herald-greeting-affiliates__topics li { padding: 2px 0; }
+.ik-witchy-herald-greeting-affiliates__topics li span { color: var(--ik-accent-2); display: inline-block; width: 1.4em; }
+
+.ik-witchy-herald-greeting-affiliates__guestbook { background: var(--ik-surface); border-block: 1px dashed var(--ik-border); text-align: center; }
+.ik-witchy-herald-greeting-affiliates__guestbook p { margin: 0 0 10px; }
+.ik-witchy-herald-greeting-affiliates__cta {
+  display: inline-block; padding: 6px 16px; text-decoration: none; font: bold 17px var(--ik-heading-font);
+  border: 3px double var(--ik-accent); background: var(--ik-bg);
+}
+.ik-witchy-herald-greeting-affiliates__cta:hover { background: var(--ik-accent); color: var(--ik-bg); }
+
+.ik-witchy-herald-greeting-affiliates__affiliates ul { display: grid; grid-template-columns: repeat(auto-fit, minmax(min(100%, 200px), 1fr)); gap: 8px; }
+.ik-witchy-herald-greeting-affiliates__affiliates li { border: 1px solid var(--ik-border); padding: 6px 8px; background: var(--ik-surface); }
+.ik-witchy-herald-greeting-affiliates__affiliates li span { display: block; font-size: 13px; color: var(--ik-accent-2); font-style: italic; }
+
+.ik-witchy-herald-greeting-affiliates__linkback label { display: block; font-size: 14px; margin: 8px 0 4px; }
+.ik-witchy-herald-greeting-affiliates__mybutton {
+  width: 88px; height: 31px; box-sizing: border-box; display: flex; align-items: center; justify-content: center;
+  background: linear-gradient(var(--ik-banner), var(--ik-accent)); color: #f3e3b5; font: bold 10px var(--ik-heading-font);
+  border: 1px solid #d8b45a;
+}
+.ik-witchy-herald-greeting-affiliates__linkback textarea {
+  width: 100%; box-sizing: border-box; resize: vertical; font: 12px "Courier New", Courier, monospace;
+  background: var(--ik-surface); color: var(--ik-text); border: 1px solid var(--ik-border);
+}
+
+.ik-witchy-herald-greeting-affiliates__footer { background: var(--ik-banner); color: #e9d7a8; text-align: center; font-size: 13px; padding: 8px; }
+
+/* drawn ornaments */
+.ik-witchy-herald-greeting-affiliates__sigil { display: block; width: 160px; max-width: 70%; height: auto; margin: 0 auto 2px; }
+.ik-witchy-herald-greeting-affiliates__moons { display: block; width: 200px; max-width: 80%; height: auto; margin: 14px auto 0; }
+.ik-witchy-herald-greeting-affiliates__topics { display: flow-root; }
+.ik-witchy-herald-greeting-affiliates__sprig { float: right; width: 62px; height: auto; margin: 0 4px 0 12px; }
+.ik-witchy-herald-greeting-affiliates__almanac-row { display: flex; gap: 14px; align-items: flex-start; }
+.ik-witchy-herald-greeting-affiliates__almanac-row dl { margin: 0; min-width: 0; }
+.ik-witchy-herald-greeting-affiliates__almanac-row dt { font: bold small-caps 16px var(--ik-heading-font); color: var(--ik-accent-2); }
+.ik-witchy-herald-greeting-affiliates__almanac-row dd { margin: 0 0 4px; }
+.ik-witchy-herald-greeting-affiliates__candle {
+  position: relative; flex: 0 0 auto; width: 18px; height: 46px; margin: 24px 6px 0; box-sizing: border-box;
+  background: linear-gradient(90deg, #f8f1e0, #d9c79c); border: 2px solid var(--ik-border); border-radius: 3px 3px 1px 1px;
+}
+.ik-witchy-herald-greeting-affiliates__candle::before {
+  content: ""; position: absolute; left: 50%; top: -24px; width: 10px; height: 16px; margin-left: -5px;
+  background: radial-gradient(circle at 50% 70%, #fff3b0 25%, #e08a2c 70%); border-radius: 50% 50% 50% 50% / 65% 65% 35% 35%;
+}
+.ik-witchy-herald-greeting-affiliates__candle::after { content: ""; position: absolute; left: 50%; top: -8px; width: 2px; height: 6px; margin-left: -1px; background: var(--ik-text); }

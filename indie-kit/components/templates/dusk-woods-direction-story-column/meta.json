@@ -1,0 +1,44 @@
+{
+  "id": "templates/dusk-woods-direction-story-column",
+  "name": "Dusk woods direction story (home page)",
+  "category": "templates",
+  "pattern": "home-page-template",
+  "summary": "A quiet one-column home page that is a walk: drawn dusk scenes, exits as inline word links, a compass, a trail, keeper's notes and cause badges.",
+  "tags": ["template", "home-page", "text-adventure", "interactive-fiction", "single-column", "badges", "compass"],
+  "aesthetics": ["nature", "minimal", "handmade"],
+  "provenance": "observed",
+  "sources": [
+    {
+      "site": "arkmsworld.neocities.org",
+      "url": "https://arkmsworld.neocities.org",
+      "note": "Borrows the structure and mood only: a hushed centred column where the story's inline word links are the directions you can walk, with rows of small cause badges at the foot."
+    }
+  ],
+  "tokens": {
+    "--ik-sky": "page and picture sky colour",
+    "--ik-mist": "upper sky, pond water and moss badge colour",
+    "--ik-ink": "silhouettes, frame and darkest shade",
+    "--ik-moon": "title, moon, birches and pale shapes",
+    "--ik-paper": "body text colour",
+    "--ik-dim": "labels and quiet text",
+    "--ik-lamp": "lantern accent: links, glows and live compass buttons",
+    "--ik-rule": "dashed rules, borders and far hills",
+    "--ik-font-story": "serif used for the telling",
+    "--ik-font-label": "typewriter face for labels, dates and badges",
+    "--ik-measure": "width of the centred column",
+    "--ik-arrive-time": "how long a new scene takes to fade in"
+  },
+  "slots": [
+    "masthead: site title and tagline",
+    "threshold: italic welcome with the one word link that starts the walk",
+    "scene: one room per article (picture, place name, telling with inline exit links)",
+    "compass: direction buttons that mirror the current room's exits",
+    "trail: places walked, step count and the start-again button",
+    "notes: dated notes from the keeper",
+    "badges: two rows of small cause badges",
+    "footer: sign-off and small links"
+  ],
+  "js": true,
+  "motion": "css",
+  "a11y": "Exits are real links and the compass real buttons; after a move focus lands on the new place name; with reduced motion scenes swap without fading and the lamp stops flickering."
+}

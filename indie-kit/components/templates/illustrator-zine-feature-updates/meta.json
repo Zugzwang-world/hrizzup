@@ -1,0 +1,27 @@
+{
+  "id": "templates/illustrator-zine-feature-updates",
+  "name": "Illustrator zine portfolio home",
+  "category": "templates",
+  "pattern": "home-page-template",
+  "summary": "Tidy illustrator home: greeting, featured art, a rotating featured zine with store link, site info notes, a dated update log, a drawn sketchbook strip and zine-pal buttons.",
+  "tags": ["homepage", "portfolio", "zine", "illustration", "updates", "template"],
+  "aesthetics": ["zine", "handmade", "stationery"],
+  "provenance": "observed",
+  "sources": [{"site": "jadeeverstone.com", "url": "https://jadeeverstone.com", "note": "Borrows the tidy portfolio order: a greeting, featured art, a rotating featured page with a store link, a site info list and site updates."}],
+  "tokens": {
+    "--ik-bg": "page background",
+    "--ik-surface": "section cards",
+    "--ik-text": "body text",
+    "--ik-accent": "links, masthead and log rule",
+    "--ik-accent-2": "greeting and dates",
+    "--ik-border": "ink borders and offset shadows",
+    "--ik-highlight": "heading tape, buttons, footer",
+    "--ik-heading-font": "heading font",
+    "--ik-body-font": "body font",
+    "--ik-speed": "feature slide-in speed"
+  },
+  "slots": ["masthead and nav", "greeting", "featured art", "featured page", "site info", "site updates", "sketchbook strip", "zine pals", "footer"],
+  "js": true,
+  "motion": "css",
+  "a11y": "Real buttons change the featured page and the count is announced politely; art has text labels; the slide-in is removed under reduced motion."
+}

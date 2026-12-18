@@ -27,6 +27,10 @@
     </label>
   </nav>
 
+  <nav class="subcats" id="subcats-wrap" aria-label="Sub-categories" hidden>
+    <ul class="cats__list subcats__list" id="subcats"></ul>
+  </nav>
+
   <div class="toolbar" role="search">
     <label class="visually-hidden" for="q">Search components</label>
     <input class="toolbar__search" id="q" type="search" placeholder="Search names, tags, patterns or sites" autocomplete="off" spellcheck="false">
@@ -37,6 +41,20 @@
       <option value="common-pattern">Common pattern</option>
     </select>
     <label class="check" for="has-js"><input type="checkbox" id="has-js"> Has script</label>
+  </div>
+  <div class="facetbar" id="facetbar" role="group" aria-label="Facet filters" hidden>
+    <label class="facetbar__pick" for="f-era">Era
+      <select class="toolbar__select" id="f-era"><option value="">Any</option></select>
+    </label>
+    <label class="facetbar__pick" for="f-mood">Mood
+      <select class="toolbar__select" id="f-mood"><option value="">Any</option></select>
+    </label>
+    <label class="facetbar__pick" for="f-role">Role
+      <select class="toolbar__select" id="f-role"><option value="">Any</option></select>
+    </label>
+    <label class="facetbar__pick" for="f-palette">Palette
+      <select class="toolbar__select" id="f-palette"><option value="">Any</option></select>
+    </label>
   </div>
   <p class="status" id="status" role="status" aria-live="polite">Loading the library</p>
 
@@ -72,8 +90,11 @@
         <p class="preview__note" id="d-note" role="status"></p>
       </div>
       <div class="facts">
+        <p class="facts__use" id="d-use" hidden><span class="facts__use-label">Use when</span> <span id="d-use-text"></span></p>
         <p class="facts__summary" id="d-summary"></p>
         <dl class="facts__list">
+          <div id="d-facets-row" hidden><dt>Facets</dt><dd><ul class="tags facets" id="d-facets"></ul></dd></div>
+          <div id="d-pairs-row" hidden><dt>Pairs with</dt><dd><ul class="seen pairs" id="d-pairs"></ul></dd></div>
           <div><dt>Pattern</dt><dd id="d-pattern"></dd></div>
           <div><dt>Origin</dt><dd id="d-origin"></dd></div>
           <div><dt>Tags</dt><dd><ul class="tags" id="d-tags"></ul></dd></div>

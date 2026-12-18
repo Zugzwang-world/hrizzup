@@ -19,14 +19,24 @@
     page: $('page'), detail: $('detail'), panel: $('detail-panel'), scrim: $('detail-scrim'), close: $('d-close'),
     dCat: $('d-cat'), dTitle: $('d-title'), dSummary: $('d-summary'), dPattern: $('d-pattern'), dOrigin: $('d-origin'),
     dTags: $('d-tags'), dLook: $('d-look'), dSeen: $('d-seen'), stage: $('d-stage'), thumb: $('d-thumb'),
-    frame: $('d-frame'), note: $('d-note'), wDesktop: $('w-desktop'), wPhone: $('w-phone'), reload: $('d-reload')
+    frame: $('d-frame'), note: $('d-note'), wDesktop: $('w-desktop'), wPhone: $('w-phone'), reload: $('d-reload'),
+    subWrap: $('subcats-wrap'), subs: $('subcats'), facetBar: $('facetbar'),
+    fEra: $('f-era'), fMood: $('f-mood'), fRole: $('f-role'), fPalette: $('f-palette'),
+    dUse: $('d-use'), dUseText: $('d-use-text'), dFacetsRow: $('d-facets-row'), dFacets: $('d-facets'),
+    dPairsRow: $('d-pairs-row'), dPairs: $('d-pairs')
   };
 
   var all = [];
   var shown = [];
   var category = '';
   var categories = [];
-  var codeCache = {};       // chunk number -> Promise of {id: code}
+  // Facets (optional): each record may carry `f` (s sub-category, r role, e era, m moods, p palette, z size,
+  // i interactivity, o motion, a sound, u "use when", w pairs with); the data may carry a taxonomy.
+  var taxonomy = {};        // category -> { sub-category slug: description }
+  var byId = {};            // component id -> record
+  var subcat = '';          // the selected sub-category of `category`
+  var hasFacets = false;
+  var codeCache = {};      // chunk number -> Promise of {id: code}
   var current = null;       // the open component
   var lastCard = null;      // element to return focus to
   var previewMode = 'desktop';
@@ -73,9 +83,17 @@
   fetch('data/index.json')
     .then(function (res) { if (!res.ok) throw new Error('HTTP ' + res.status); return res.json(); })
     .then(function (data) {
-      all = data.map(function (r) {
+      // The data is a plain array, or { taxonomy, components } once the library has facets.
+      var list = Array.isArray(data) ? data : (data && Array.isArray(data.components) ? data.components : []);
+      if (data && !Array.isArray(data) && data.taxonomy && typeof data.taxonomy === 'object') taxonomy = data.taxonomy;
+      all = list.map(function (r) {
+        var f = r.f && typeof r.f === 'object' ? r.f : null;
+        r.f = f;
         r.hay = [r.name, r.summary, r.pattern, r.category, (r.tags || []).join(' '), (r.aesthetics || []).join(' '),
-          (r.sources || []).map(function (s) { return s.site; }).join(' ')].join(' ').toLowerCase();
+          (r.sources || []).map(function (s) { return s.site; }).join(' '),
+          f ? [f.s, f.r, f.e, (f.m || []).join(' '), f.p, f.u].join(' ') : ''].join(' ').toLowerCase();
+        byId[r.id] = r;
+        if (f) hasFacets = true;
         return r;
       });
       var counts = {};
@@ -88,6 +106,7 @@
       els.counts.textContent = plural(all.length, 'component') + ', ' + categories.length + (categories.length === 1 ? ' category' : ' categories')
         + ', ' + plural(Object.keys(sites).length, 'source site');
       buildCategories(counts);
+      buildFacetSelects();
       readHash();
       apply();
     })
@@ -117,6 +136,91 @@
     els.catPick.addEventListener('change', function () { setCategory(els.catPick.value); });
   }
 
+  // ---------- facets: the Era, Mood, Role and Palette selects ----------
+  var FACET_SELECTS = [['fEra', 'e'], ['fMood', 'm'], ['fRole', 'r'], ['fPalette', 'p']];
+  function buildFacetSelects() {
+    if (!hasFacets) return; // a library without facets keeps the page as it was
+    FACET_SELECTS.forEach(function (pair) {
+      var select = els[pair[0]];
+      var counts = {};
+      all.forEach(function (r) {
+        var v = r.f ? r.f[pair[1]] : null;
+        (Array.isArray(v) ? v : [v]).forEach(function (x) {
+          if (typeof x === 'string' && x) counts[x] = (counts[x] || 0) + 1;
+        });
+      });
+      var frag = document.createDocumentFragment();
+      Object.keys(counts).sort().forEach(function (v) {
+        var o = el('option', null, label(v) + ' (' + counts[v] + ')');
+        o.value = v;
+        frag.appendChild(o);
+      });
+      select.appendChild(frag);
+      select.addEventListener('change', apply);
+    });
+    els.facetBar.hidden = false;
+  }
+  function facetIs(r, key, want) {
+    if (!want) return true;
+    if (!r.f) return false; // no facets: drops out only while a facet filter is on
+    var v = r.f[key];
+    return Array.isArray(v) ? v.indexOf(want) >= 0 : v === want;
+  }
+
+  // ---------- sub-categories: chips under the category bar, for the selected category ----------
+  var subsOfCat = {};
+  function subsFor(cat) {
+    if (!subsOfCat[cat]) {
+      var list = taxonomy[cat] && typeof taxonomy[cat] === 'object' ? Object.keys(taxonomy[cat]) : [];
+      all.forEach(function (r) {
+        if (r.category === cat && r.f && typeof r.f.s === 'string' && r.f.s && list.indexOf(r.f.s) < 0) list.push(r.f.s);
+      });
+      subsOfCat[cat] = list;
+    }
+    return subsOfCat[cat];
+  }
+  function setSubcat(slug) {
+    if (slug === subcat) return;
+    subcat = slug;
+    apply();
+  }
+  function drawSubcats(total, counts) {
+    var slugs = category ? subsFor(category).filter(function (s) { return counts[s] || s === subcat; }) : [];
+    var active = document.activeElement;
+    var focused = active && els.subs.contains(active) ? active.dataset.sub : null;
+    els.subs.textContent = '';
+    els.subWrap.hidden = !slugs.length;
+    if (!slugs.length) return;
+    [''].concat(slugs).forEach(function (slug) {
+      var li = el('li');
+      var b = el('button', 'chip chip--sub');
+      b.type = 'button';
+      b.dataset.sub = slug;
+      b.setAttribute('aria-pressed', slug === subcat ? 'true' : 'false');
+      b.appendChild(document.createTextNode(slug ? label(slug) : 'All'));
+      b.appendChild(el('span', 'cats__count', String(slug ? (counts[slug] || 0) : total)));
+      var desc = slug && taxonomy[category] ? taxonomy[category][slug] : '';
+      if (typeof desc === 'string' && desc) b.title = desc;
+      b.addEventListener('click', function () { setSubcat(slug); });
+      li.appendChild(b);
+      els.subs.appendChild(li);
+      if (focused !== null && focused === slug) b.focus();
+    });
+  }
+  var FACET_CHIPS = [['Group', 's'], ['Role', 'r'], ['Era', 'e'], ['Mood', 'm'], ['Palette', 'p'], ['Size', 'z'],
+    ['Interaction', 'i'], ['Motion', 'o']];
+  function facetChips(f) {
+    var out = [];
+    FACET_CHIPS.forEach(function (pair) {
+      var v = f[pair[1]];
+      var text = (Array.isArray(v) ? v : [v]).filter(function (x) { return typeof x === 'string' && x; })
+        .map(function (x) { return label(x).toLowerCase(); }).join(', ');
+      if (text) out.push([pair[0], text]);
+    });
+    if (f.a) out.push(['Sound', 'yes']);
+    return out;
+  }
+
   // ---------- category in the address: a plain #audio hash ----------
   function readHash() {
     var h = decodeURIComponent(location.hash.replace(/^#/, ''));
@@ -125,6 +229,7 @@
   function setCategory(cat) {
     if (cat === category) return;
     category = cat;
+    subcat = '';
     if (cat) location.hash = cat;
     else {
       // Clear the hash without adding a history entry; fall back to an empty hash where the frame refuses.
@@ -134,7 +239,12 @@
     var y = els.grid.getBoundingClientRect().top + window.scrollY - 160;
     if (window.scrollY > y) window.scrollTo(0, Math.max(0, y));
   }
-  window.addEventListener('hashchange', function () { readHash(); apply(); });
+  window.addEventListener('hashchange', function () {
+    var before = category;
+    readHash();
+    if (category !== before) subcat = '';
+    apply();
+  });
 
   // ---------- filtering ----------
   var searchTimer = 0;
@@ -146,18 +256,29 @@
     var words = els.q.value.toLowerCase().split(/\s+/).filter(Boolean);
     var origin = els.origin.value;
     var needJs = els.hasJs.checked;
-    shown = all.filter(function (r) {
+    var era = els.fEra.value;
+    var mood = els.fMood.value;
+    var role = els.fRole.value;
+    var palette = els.fPalette.value;
+    if (!category) subcat = '';
+    var base = all.filter(function (r) {
       if (category && r.category !== category) return false;
       if (origin && r.provenance !== origin) return false;
       if (needJs && !r.js) return false;
+      if (!facetIs(r, 'e', era) || !facetIs(r, 'm', mood) || !facetIs(r, 'r', role) || !facetIs(r, 'p', palette)) return false;
       for (var i = 0; i < words.length; i++) if (r.hay.indexOf(words[i]) < 0) return false;
       return true;
     });
+    // The chips count what the other filters leave in the category; the chosen one then narrows the grid.
+    var subCounts = {};
+    if (category) base.forEach(function (r) { if (r.f && r.f.s) subCounts[r.f.s] = (subCounts[r.f.s] || 0) + 1; });
+    shown = subcat ? base.filter(function (r) { return r.f && r.f.s === subcat; }) : base;
+    drawSubcats(base.length, subCounts);
     els.cats.querySelectorAll('.chip').forEach(function (b) {
       b.setAttribute('aria-pressed', b.dataset.cat === category ? 'true' : 'false');
     });
     els.catPick.value = category;
-    var where = category ? ' in ' + label(category) : '';
+    var where = category ? ' in ' + label(category) + (subcat ? ', ' + label(subcat) : '') : '';
     els.status.textContent = shown.length === all.length
       ? 'Showing all ' + plural(all.length, 'component')
       : 'Showing ' + shown.length.toLocaleString('en') + ' of ' + plural(all.length, 'component') + where;
@@ -291,6 +412,34 @@
     els.dPattern.textContent = r.pattern || 'none';
     els.dOrigin.textContent = r.provenance === 'observed' ? 'Rebuilt from a real site' : 'Common indie-web pattern';
     els.dLook.textContent = (r.aesthetics || []).join(', ') || 'none';
+    // Facets: the "Use when" sentence, labelled chips and "Pairs with"; nothing at all without them.
+    var f = r.f || null;
+    var use = f && typeof f.u === 'string' ? f.u : '';
+    els.dUseText.textContent = use;
+    els.dUse.hidden = !use;
+    els.dFacets.textContent = '';
+    var chips = f ? facetChips(f) : [];
+    chips.forEach(function (c) {
+      var chip = el('li');
+      chip.appendChild(el('span', 'facets__k', c[0]));
+      chip.appendChild(document.createTextNode(c[1]));
+      els.dFacets.appendChild(chip);
+    });
+    els.dFacetsRow.hidden = !chips.length;
+    els.dPairs.textContent = '';
+    var keepCard = lastCard;
+    var pairs = (f && Array.isArray(f.w) ? f.w : []).map(function (id) { return byId[id]; })
+      .filter(function (p) { return p && p !== r; });
+    pairs.forEach(function (p) {
+      var item = el('li');
+      var link = el('button', 'pairlink', p.name);
+      link.type = 'button';
+      link.addEventListener('click', function () { open(p, keepCard); });
+      item.appendChild(link);
+      item.appendChild(el('span', 'pairs__cat', p.category));
+      els.dPairs.appendChild(item);
+    });
+    els.dPairsRow.hidden = !pairs.length;
     els.dTags.textContent = '';
     (r.tags || []).forEach(function (t) { els.dTags.appendChild(el('li', null, t)); });
     els.dSeen.textContent = '';

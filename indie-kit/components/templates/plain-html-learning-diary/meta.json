@@ -1,0 +1,56 @@
+{
+  "id": "templates/plain-html-learning-diary",
+  "name": "Plain HTML learning diary",
+  "category": "templates",
+  "pattern": "home-page-template",
+  "summary": "A beginner's home page that shows off every basic HTML tag as a chatty learning diary: text tags, lists, a log table, a punctuation frog, a glossary and fold-out secrets, then joke badges.",
+  "tags": [
+    "beginner",
+    "html",
+    "diary",
+    "learning",
+    "plain",
+    "homepage"
+  ],
+  "aesthetics": [
+    "web1",
+    "minimal",
+    "handmade"
+  ],
+  "provenance": "observed",
+  "sources": [
+    {
+      "site": "calzonie.neocities.org",
+      "url": "https://calzonie.neocities.org",
+      "note": "Borrows the single plain column of tag demos with informal lead-in lines and the earnest, playful beginner mood."
+    }
+  ],
+  "tokens": {
+    "--ik-page-bg": "page background",
+    "--ik-text": "body text colour",
+    "--ik-link": "link colour",
+    "--ik-accent": "title and lead-in line colour",
+    "--ik-mark": "highlight and badge colour",
+    "--ik-border": "table and badge bevel colour",
+    "--ik-heading-font": "heading font",
+    "--ik-body-font": "body font",
+    "--ik-mono-font": "code and badge font",
+    "--ik-size": "base text size"
+  },
+  "slots": [
+    "greetings",
+    "lesson",
+    "lists",
+    "table",
+    "ascii",
+    "quote",
+    "glossary",
+    "secrets",
+    "links",
+    "todo",
+    "buttons"
+  ],
+  "js": false,
+  "motion": "none",
+  "a11y": "Plain semantic HTML with a captioned table, native details/summary fold-outs that work from the keyboard, a text label on the punctuation drawing, and real links with visible focus; nothing moves."
+}

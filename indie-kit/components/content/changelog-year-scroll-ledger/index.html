@@ -1,0 +1,51 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Changelog year-scroll ledger</title>
+<link rel="stylesheet" href="style.css">
+</head>
+<body class="ik-demo">
+<main class="ik-demo__stage">
+<!-- ik:start -->
+<section class="ik-changelog-year-scroll-ledger" aria-labelledby="ik-cysl-title" data-ik-year="all">
+  <header class="ik-changelog-year-scroll-ledger__head">
+    <svg class="ik-changelog-year-scroll-ledger__cap" viewBox="0 0 64 48" aria-hidden="true">
+      <path d="M6 40 L20 8 L32 26 L44 6 L58 40 Z" fill="#d9a441" stroke="#3b2414" stroke-width="2.5" stroke-linejoin="round"/>
+      <path d="M6 40 Q32 48 58 40" fill="none" stroke="#3b2414" stroke-width="2.5"/>
+      <circle cx="20" cy="7" r="4" fill="#b5413a" stroke="#3b2414" stroke-width="2"/>
+      <circle cx="44" cy="5" r="4" fill="#3f6e8c" stroke="#3b2414" stroke-width="2"/>
+      <circle cx="32" cy="34" r="3" fill="#3b2414"/>
+    </svg>
+    <div>
+      <h2 class="ik-changelog-year-scroll-ledger__title" id="ik-cysl-title">the fool's ledger</h2>
+      <p class="ik-changelog-year-scroll-ledger__sub">every time i poked this website, written down in ink so i can't pretend otherwise</p>
+    </div>
+  </header>
+  <div class="ik-changelog-year-scroll-ledger__years" role="group" aria-label="Show updates from year">
+    <button type="button" class="ik-changelog-year-scroll-ledger__year" data-ik-year="2026" aria-pressed="true">2026</button>
+    <button type="button" class="ik-changelog-year-scroll-ledger__year" data-ik-year="2025" aria-pressed="false">2025</button>
+    <button type="button" class="ik-changelog-year-scroll-ledger__year" data-ik-year="2024" aria-pressed="false">2024</button>
+    <button type="button" class="ik-changelog-year-scroll-ledger__year" data-ik-year="2023" aria-pressed="false">2023</button>
+    <button type="button" class="ik-changelog-year-scroll-ledger__year" data-ik-year="2022" aria-pressed="false">2022</button>
+    <button type="button" class="ik-changelog-year-scroll-ledger__year" data-ik-year="all" aria-pressed="false">all</button>
+  </div>
+  <ol class="ik-changelog-year-scroll-ledger__list" aria-live="polite">
+    <li class="ik-changelog-year-scroll-ledger__entry" data-ik-year="2026"><time datetime="2026-03-02">02 mar<span class="ik-changelog-year-scroll-ledger__yr"> 2026</span></time><span class="ik-changelog-year-scroll-ledger__stamp">new</span><p>painted a little rowboat for the music page. it leaks. it's art.</p></li>
+    <li class="ik-changelog-year-scroll-ledger__entry" data-ik-year="2026"><time datetime="2026-01-14">14 jan<span class="ik-changelog-year-scroll-ledger__yr"> 2026</span></time><span class="ik-changelog-year-scroll-ledger__stamp ik-changelog-year-scroll-ledger__stamp--fix">fix</span><p>the marquee page no longer scrolls into next week. sorry, next week.</p></li>
+    <li class="ik-changelog-year-scroll-ledger__entry" data-ik-year="2026"><time datetime="2026-01-01">01 jan<span class="ik-changelog-year-scroll-ledger__yr"> 2026</span></time><span class="ik-changelog-year-scroll-ledger__stamp ik-changelog-year-scroll-ledger__stamp--silly">silly</span><p>new year, same jester hat. added a tiny bell that rings only in my heart.</p></li>
+    <li class="ik-changelog-year-scroll-ledger__entry" data-ik-year="2025"><time datetime="2025-10-31">31 oct<span class="ik-changelog-year-scroll-ledger__yr"> 2025</span></time><span class="ik-changelog-year-scroll-ledger__stamp">new</span><p>moth shrine opened! three moths so far. they asked for a lamp.</p></li>
+    <li class="ik-changelog-year-scroll-ledger__entry" data-ik-year="2025"><time datetime="2025-06-09">09 jun<span class="ik-changelog-year-scroll-ledger__yr"> 2025</span></time><span class="ik-changelog-year-scroll-ledger__stamp ik-changelog-year-scroll-ledger__stamp--fix">fix</span><p>neighbour buttons now line up in threes like they promised.</p></li>
+    <li class="ik-changelog-year-scroll-ledger__entry" data-ik-year="2024"><time datetime="2024-08-20">20 aug<span class="ik-changelog-year-scroll-ledger__yr"> 2024</span></time><span class="ik-changelog-year-scroll-ledger__stamp">new</span><p>musings page! mostly about soup. some about the sea.</p></li>
+    <li class="ik-changelog-year-scroll-ledger__entry" data-ik-year="2024"><time datetime="2024-02-29">29 feb<span class="ik-changelog-year-scroll-ledger__yr"> 2024</span></time><span class="ik-changelog-year-scroll-ledger__stamp ik-changelog-year-scroll-ledger__stamp--silly">silly</span><p>a leap day update, which means it doesn't count. carry on.</p></li>
+    <li class="ik-changelog-year-scroll-ledger__entry" data-ik-year="2023"><time datetime="2023-05-05">05 may<span class="ik-changelog-year-scroll-ledger__yr"> 2023</span></time><span class="ik-changelog-year-scroll-ledger__stamp">new</span><p>guestbook hung on the wall. please wipe your feet.</p></li>
+    <li class="ik-changelog-year-scroll-ledger__entry" data-ik-year="2022"><time datetime="2022-11-11">11 nov<span class="ik-changelog-year-scroll-ledger__yr"> 2022</span></time><span class="ik-changelog-year-scroll-ledger__stamp">new</span><p>the paradise opens! one page, one song, one very proud fool.</p></li>
+  </ol>
+  <p class="ik-changelog-year-scroll-ledger__count"><span class="ik-changelog-year-scroll-ledger__num">9</span> scribbles shown &middot; ink running low</p>
+</section>
+<!-- ik:end -->
+</main>
+<script src="script.js"></script>
+</body>
+</html>

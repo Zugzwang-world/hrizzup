@@ -1,0 +1,38 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Hit counter: dot-matrix button trio</title>
+<link rel="stylesheet" href="style.css">
+</head>
+<body class="ik-demo">
+<main class="ik-demo__stage">
+<!-- ik:start -->
+<section class="ik-hit-counter-dotmatrix-button-trio" aria-label="Site counters" data-ik-start="40217">
+  <p class="ik-hit-counter-dotmatrix-button-trio__caption">&#9733; you are being counted, gently &#9733;</p>
+  <div class="ik-hit-counter-dotmatrix-button-trio__row">
+    <div class="ik-hit-counter-dotmatrix-button-trio__badge">
+      <span class="ik-hit-counter-dotmatrix-button-trio__tag">hits</span>
+      <span class="ik-hit-counter-dotmatrix-button-trio__screen" data-ik-key="hits" data-ik-digits="6"></span>
+    </div>
+    <div class="ik-hit-counter-dotmatrix-button-trio__badge ik-hit-counter-dotmatrix-button-trio__badge--mint">
+      <span class="ik-hit-counter-dotmatrix-button-trio__tag">today</span>
+      <span class="ik-hit-counter-dotmatrix-button-trio__screen" data-ik-key="today" data-ik-digits="3"></span>
+    </div>
+    <div class="ik-hit-counter-dotmatrix-button-trio__badge ik-hit-counter-dotmatrix-button-trio__badge--plum">
+      <span class="ik-hit-counter-dotmatrix-button-trio__tag">you</span>
+      <span class="ik-hit-counter-dotmatrix-button-trio__screen" data-ik-key="you" data-ik-digits="3"></span>
+    </div>
+  </div>
+  <p class="ik-hit-counter-dotmatrix-button-trio__note" aria-live="polite"></p>
+  <div class="ik-hit-counter-dotmatrix-button-trio__controls">
+    <button type="button" class="ik-hit-counter-dotmatrix-button-trio__btn" data-ik-act="visit">pretend i visited again</button>
+    <button type="button" class="ik-hit-counter-dotmatrix-button-trio__btn" data-ik-act="reset">reset my visits</button>
+  </div>
+</section>
+<!-- ik:end -->
+</main>
+<script src="script.js"></script>
+</body>
+</html>

@@ -1,0 +1,26 @@
+{
+  "slug": "candy-glitter-profile",
+  "name": "Candy Glitter Profile",
+  "pitch": "A sugar-pink y2k profile page with sparkle trails, a stamp wall, a pet to feed and a doll to dress.",
+  "for": "Collectors of cute things who want a page that sparkles.",
+  "era": "y2k",
+  "mood": ["cute", "playful", "loud"],
+  "palette": "pastel",
+  "template": "templates/cute-left-menu-microblog-home",
+  "theme": "themes/theme-candy-pop",
+  "background": "backgrounds/scrolling-tile-diagonal",
+  "parts": [
+    { "id": "navigation/pixel-icon-page-list", "slot": "sidebar", "why": "The page menu, with pixel icons." },
+    { "id": "social/mood-pixel-sprite-indicator", "slot": "sidebar", "why": "Today's mood as a pixel face." },
+    { "id": "toys/virtual-pet", "slot": "sidebar", "why": "A pet for visitors to feed." },
+    { "id": "widgets/heart-digit-emotes", "slot": "sidebar", "why": "Heart counters and tiny emotes." },
+    { "id": "decorations/anniversary-star-banner", "slot": "main", "why": "A starry banner over the column." },
+    { "id": "content/about-me-card", "slot": "main", "why": "Who I am, in a few cute lines." },
+    { "id": "content/fave-list-icons", "slot": "main", "why": "Favourite things, each with an icon." },
+    { "id": "windows/bubble-title-window", "slot": "main", "why": "Rounded frames for each box." },
+    { "id": "toys/dress-up-doll", "slot": "main", "why": "The page's toy: a doll to dress." },
+    { "id": "decorations/stamp-wall-99x56", "slot": "main", "why": "The collected stamps, all at once." },
+    { "id": "social/kudos-heart-button", "slot": "main", "why": "Lets a visitor leave a heart." },
+    { "id": "interactions/cursor-trail-shapes", "slot": "overlay", "why": "Hearts and stars follow the pointer." }
+  ]
+}

@@ -1,0 +1,25 @@
+{
+  "id": "templates/gothic-dialogue-yes-gate",
+  "name": "Gothic dialogue gate with a single YES",
+  "category": "templates",
+  "pattern": "home-page-template",
+  "summary": "Eerie centred entrance: a swaying cloaked figure, a title, dash-divided lines spoken by the place, and one YES link to enter.",
+  "tags": ["splash", "entrance", "dialogue", "gate", "consent", "eerie"],
+  "aesthetics": ["gothic", "spooky", "dreamcore"],
+  "provenance": "observed",
+  "sources": [{"site": "sicksadlibrary.neocities.org", "url": "https://sicksadlibrary.neocities.org", "note": "Borrows the centred theatrical gate: a looping figure, a heading, dashed-divided dialogue lines and a lone YES as the only way in."}],
+  "tokens": {
+    "--ik-bg": "page background behind the gate",
+    "--ik-ink": "main text colour",
+    "--ik-dim": "dividers and whisper text",
+    "--ik-accent": "YES button border and hover",
+    "--ik-glow": "the final question and eyes",
+    "--ik-heading-font": "title and button font",
+    "--ik-body-font": "dialogue font",
+    "--ik-blink-speed": "how often the figure blinks"
+  },
+  "slots": ["figure drawing", "title", "dialogue lines", "YES link", "whisper line"],
+  "js": false,
+  "motion": "css",
+  "a11y": "Dialogue is plain paragraphs with decorative dividers hidden; the YES is a real link with a visible focus ring; reduced motion stops the sway and blink."
+}

@@ -1,0 +1,26 @@
+{
+  "slug": "haunted-desktop-home",
+  "name": "Haunted desktop home",
+  "pitch": "A home page staged as an old computer desktop after dark, with windows to open, a taskbar and warnings that should not be there.",
+  "for": "Old-system fans who like a little dread",
+  "era": "os-nostalgia",
+  "mood": ["nerdy", "edgy", "spooky"],
+  "palette": "dark",
+  "template": "templates/haunted-desktop-exe-home",
+  "theme": "themes/theme-bbs-ansi",
+  "background": "backgrounds/tv-static-noise",
+  "parts": [
+    { "id": "windows/boot-screen-intro", "slot": "overlay", "why": "Start-up screen shown before the desktop appears." },
+    { "id": "navigation/dropdown-menu-css", "slot": "header", "why": "Menu bar across the top of the desktop." },
+    { "id": "windows/exe-profile-window", "slot": "main", "why": "About-me window dressed as a running program." },
+    { "id": "windows/crt-monitor-frame", "slot": "main", "why": "Old monitor frame around the featured picture or note." },
+    { "id": "widgets/settings-toggle-console", "slot": "main", "why": "Control panel for sound, effects and motion." },
+    { "id": "text-effects/corrupted-text-hover", "slot": "main", "why": "Headings that break up when a visitor points at them." },
+    { "id": "audio/player-skinned-compact", "slot": "sidebar", "why": "Small skinned music player docked at the side." },
+    { "id": "widgets/clock-digital-lcd", "slot": "sidebar", "why": "Glowing clock in the corner of the desktop." },
+    { "id": "social/chatbox-shoutbox", "slot": "sidebar", "why": "Chat window where visitors leave a line." },
+    { "id": "windows/system-notice-warning-trio", "slot": "overlay", "why": "Stacked warning dialogs for notices and jokes." },
+    { "id": "windows/screensaver-idle", "slot": "overlay", "why": "Screensaver that takes over when nobody moves." },
+    { "id": "windows/window-minimise-taskbar", "slot": "footer", "why": "Taskbar that windows shrink down into." }
+  ]
+}

@@ -1,0 +1,51 @@
+{
+  "id": "templates/illustrator-portfolio-commission-board",
+  "name": "Illustrator portfolio with commission board",
+  "category": "templates",
+  "pattern": "home-page-template",
+  "summary": "Illustrator home page: banner and nav, bio with portrait, commission status light with slot meter, project list, banner gallery, illustration wall, price menu, process steps and credits.",
+  "tags": [
+    "portfolio",
+    "illustration",
+    "commissions",
+    "gallery",
+    "artist",
+    "bio"
+  ],
+  "aesthetics": [
+    "handmade",
+    "minimal"
+  ],
+  "provenance": "observed",
+  "sources": [
+    {
+      "site": "koy.fish",
+      "url": "https://koy.fish",
+      "note": "Borrows the illustrator-portfolio order of a short bio, a commission status line, project blurbs and gallery sections for banners and illustrations."
+    }
+  ],
+  "tokens": {
+    "--ik-bg": "page card background",
+    "--ik-ink": "text colour",
+    "--ik-accent": "current nav link and frame shadows",
+    "--ik-accent-2": "heading colour",
+    "--ik-open": "commission open light and border",
+    "--ik-border": "border colour",
+    "--ik-heading-font": "heading font",
+    "--ik-body-font": "body font"
+  },
+  "slots": [
+    "banner (mark, name, tagline, nav)",
+    "about bio (portrait, facts)",
+    "commission status (light, slots)",
+    "projects list",
+    "banners gallery",
+    "illustrations wall",
+    "commission price menu",
+    "process steps",
+    "credits footer"
+  ],
+  "js": false,
+  "motion": "css",
+  "a11y": "Nav links jump to the sections; list, table and steps read in order, current page marked with aria-current, art is decorative with text captions; reduced motion stops the status pulse."
+}

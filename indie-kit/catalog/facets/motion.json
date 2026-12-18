@@ -1,0 +1,980 @@
+{
+  "category": "motion",
+  "subcategories": {
+    "entrances": "One-shot ways for an element to arrive on the page: fade, slide, pop, drop, flip, zoom, stamp.",
+    "reveals-and-exits": "Wipes, dissolves, doors and draw-ons that uncover content, swap pages or send things away.",
+    "hover-effects": "Feedback when the pointer or keyboard focus lands on a link, card, sticker or button: lifts, glows, tilts, jiggles, snaps.",
+    "press-and-feedback": "Reactions fired by a press or by a script on the page: squish, shake and sparkle bursts.",
+    "attention-and-status": "Loops and one-shots that flag something as new, live, unread, selected or waiting for a click.",
+    "idle-loops": "Endless small movements that keep a sticker, mascot, sign or shape alive while it stays put.",
+    "glow-colour-and-glitch": "Surface effects that change how a thing looks, not where it is: flicker, shine, hue, trails, glitches.",
+    "travel-and-scenery": "Things that move through space on their own: routes, orbits, belts, drifting layers, slow camera moves.",
+    "timing-and-sequencing": "Easing curves and delay patterns that shape how the other presets speed up, slow down and take turns."
+  },
+  "items": {
+    "motion/afterimage-trail": {
+      "subcategory": "glow-colour-and-glitch",
+      "role": "utility",
+      "era": "microblog-2010s",
+      "mood": [
+        "loud",
+        "playful"
+      ],
+      "palette": "neon",
+      "size": "small",
+      "interactivity": "none",
+      "motion": "lively",
+      "sound": false,
+      "use_when": "Pick it when a logo, sticker or call-to-action on a neon arcade page should look as if it is moving too fast to keep up with.",
+      "pairs_with": [
+        "backgrounds/retro-grid-floor",
+        "text-effects/fullwidth-wave-title",
+        "layouts/game-menu-home"
+      ]
+    },
+    "motion/attention-seekers-set": {
+      "subcategory": "attention-and-status",
+      "role": "utility",
+      "era": "modern-indie",
+      "mood": [
+        "playful",
+        "loud"
+      ],
+      "palette": "brights",
+      "size": "small",
+      "interactivity": "none",
+      "motion": "lively",
+      "sound": false,
+      "use_when": "Pick it when one thing on a busy page must be noticed right now: a wrong form field, a new badge, a button you want clicked.",
+      "pairs_with": [
+        "interactions/dont-click-button",
+        "decorations/button-cluster-88x31",
+        "windows/popup-cascade"
+      ]
+    },
+    "motion/bell-ring-notify": {
+      "subcategory": "attention-and-status",
+      "role": "utility",
+      "era": "modern-indie",
+      "mood": [
+        "cozy",
+        "whimsical"
+      ],
+      "palette": "muted",
+      "size": "small",
+      "interactivity": "none",
+      "motion": "lively",
+      "sound": false,
+      "use_when": "Pick it to tell visitors there is something unread, such as new guestbook entries or mail, on a gentle paper-styled site.",
+      "pairs_with": [
+        "social/mailbox-leave-letter",
+        "content/field-notes-page",
+        "decorations/divider-lace-ribbon"
+      ]
+    },
+    "motion/blink-steps-set": {
+      "subcategory": "attention-and-status",
+      "role": "utility",
+      "era": "web-90s",
+      "mood": [
+        "nostalgic",
+        "loud"
+      ],
+      "palette": "neon",
+      "size": "tiny",
+      "interactivity": "none",
+      "motion": "lively",
+      "sound": false,
+      "use_when": "Pick it for a proper old-web NEW! marker, a recording light or a typing caret, where a smooth fade would look too modern.",
+      "pairs_with": [
+        "content/construction-sign-marker-note",
+        "text-effects/terminal-caret-prompt",
+        "decorations/old-browser-banners"
+      ]
+    },
+    "motion/bounce-squash-loop": {
+      "subcategory": "idle-loops",
+      "role": "utility",
+      "era": "modern-indie",
+      "mood": [
+        "playful",
+        "whimsical"
+      ],
+      "palette": "brights",
+      "size": "small",
+      "interactivity": "none",
+      "motion": "lively",
+      "sound": false,
+      "use_when": "Pick it when a logo, dot or sticker should hop on the spot with cartoon weight, as on a comic or zine masthead.",
+      "pairs_with": [
+        "templates/zine-creator-card-hub",
+        "navigation/arrow-pager-comic-counter",
+        "themes/theme-punk-zine"
+      ]
+    },
+    "motion/clip-steps-reveal": {
+      "subcategory": "reveals-and-exits",
+      "role": "utility",
+      "era": "modern-indie",
+      "mood": [
+        "edgy",
+        "playful"
+      ],
+      "palette": "monochrome",
+      "size": "medium",
+      "interactivity": "none",
+      "motion": "lively",
+      "sound": false,
+      "use_when": "Pick it when text or a picture should print onto the page in jumps, for photocopied zines, receipts and loading-bar jokes.",
+      "pairs_with": [
+        "themes/theme-punk-zine",
+        "content/faq-bold-questions-open",
+        "decorations/ingredients-label-notice"
+      ]
+    },
+    "motion/conveyor-steps": {
+      "subcategory": "travel-and-scenery",
+      "role": "section",
+      "era": "web-90s",
+      "mood": [
+        "playful",
+        "nerdy"
+      ],
+      "palette": "dark",
+      "size": "medium",
+      "interactivity": "none",
+      "motion": "lively",
+      "sound": false,
+      "use_when": "Pick it instead of a smooth marquee when a row of badges or ticker words should click along one slot at a time, like a machine.",
+      "pairs_with": [
+        "decorations/button-cluster-88x31",
+        "social/site-badges-three-buttons",
+        "decorations/pixel-icons-set"
+      ]
+    },
+    "motion/curtain-iris-wipe": {
+      "subcategory": "reveals-and-exits",
+      "role": "utility",
+      "era": "timeless",
+      "mood": [
+        "elegant",
+        "whimsical"
+      ],
+      "palette": "dark",
+      "size": "medium",
+      "interactivity": "none",
+      "motion": "lively",
+      "sound": false,
+      "use_when": "Pick it to unveil a headline, a picture or a secret with some ceremony, on theatre, cinema and showcase pages.",
+      "pairs_with": [
+        "media/slide-projector",
+        "media/photo-album-flip"
+      ]
+    },
+    "motion/drift-parallax-auto": {
+      "subcategory": "travel-and-scenery",
+      "role": "utility",
+      "era": "modern-indie",
+      "mood": [
+        "dreamy",
+        "calm"
+      ],
+      "palette": "dark",
+      "size": "medium",
+      "interactivity": "none",
+      "motion": "subtle",
+      "sound": false,
+      "use_when": "Pick it to make a banner scene or header feel alive on its own, with no scrolling or pointer needed, on calm atmospheric sites.",
+      "pairs_with": [
+        "decorations/cloud-header",
+        "backgrounds/fireflies",
+        "themes/theme-dreamcore"
+      ]
+    },
+    "motion/drop-and-settle": {
+      "subcategory": "entrances",
+      "role": "utility",
+      "era": "pre-web",
+      "mood": [
+        "playful",
+        "nostalgic"
+      ],
+      "palette": "neon",
+      "size": "small",
+      "interactivity": "none",
+      "motion": "lively",
+      "sound": false,
+      "use_when": "Pick it when things should fall into place with weight, such as game tiles, score headings or crates on a pixel arcade page.",
+      "pairs_with": [
+        "toys/catch-falling-items",
+        "text-effects/pixel-bitmap-heading",
+        "layouts/game-menu-home"
+      ]
+    },
+    "motion/easing-tokens-showcase": {
+      "subcategory": "timing-and-sequencing",
+      "role": "utility",
+      "era": "modern-indie",
+      "mood": [
+        "nerdy",
+        "playful"
+      ],
+      "palette": "earthy",
+      "size": "medium",
+      "interactivity": "click",
+      "motion": "lively",
+      "sound": false,
+      "use_when": "Pick it first, before any other preset, to choose how movement on your site speeds up and slows down by comparing curves side by side.",
+      "pairs_with": [
+        "motion/stagger-cascade",
+        "motion/pop-spring-in",
+        "motion/fade-rise-in"
+      ]
+    },
+    "motion/exit-poof-set": {
+      "subcategory": "reveals-and-exits",
+      "role": "utility",
+      "era": "modern-indie",
+      "mood": [
+        "cute",
+        "playful"
+      ],
+      "palette": "pastel",
+      "size": "small",
+      "interactivity": "none",
+      "motion": "lively",
+      "sound": false,
+      "use_when": "Pick it when a notice, sticker or toast is dismissed and should leave with a little charm instead of just disappearing.",
+      "pairs_with": [
+        "motion/pop-spring-in",
+        "social/kudos-heart-button",
+        "templates/kawaii-desktop-card-hub"
+      ]
+    },
+    "motion/fade-rise-in": {
+      "subcategory": "entrances",
+      "role": "utility",
+      "era": "timeless",
+      "mood": [
+        "calm",
+        "cozy"
+      ],
+      "palette": "muted",
+      "size": "small",
+      "interactivity": "none",
+      "motion": "subtle",
+      "sound": false,
+      "use_when": "Pick it as the default entrance for text and cards on a quiet site, when content should arrive without drawing attention to itself.",
+      "pairs_with": [
+        "motion/stagger-cascade",
+        "content/field-notes-page",
+        "layouts/long-scroll-sections"
+      ]
+    },
+    "motion/flicker-neon": {
+      "subcategory": "glow-colour-and-glitch",
+      "role": "utility",
+      "era": "timeless",
+      "mood": [
+        "spooky",
+        "edgy"
+      ],
+      "palette": "neon",
+      "size": "small",
+      "interactivity": "none",
+      "motion": "lively",
+      "sound": false,
+      "use_when": "Pick it to make a glowing sign, outline or candle behave like real unreliable light, on night-time, bar-sign or haunted pages.",
+      "pairs_with": [
+        "text-effects/neon-glow-sign",
+        "themes/theme-gothic-vampire",
+        "themes/theme-cyber-vector"
+      ]
+    },
+    "motion/flip-unfold-in": {
+      "subcategory": "entrances",
+      "role": "utility",
+      "era": "y2k",
+      "mood": [
+        "playful",
+        "nostalgic"
+      ],
+      "palette": "brights",
+      "size": "small",
+      "interactivity": "none",
+      "motion": "lively",
+      "sound": false,
+      "use_when": "Pick it when cards or panels should arrive with a showy turn in depth, on glossy pages that like to show off.",
+      "pairs_with": [
+        "windows/webring-glass-dialog",
+        "content/four-pillars-star-cards",
+        "media/carousel-coverflow"
+      ]
+    },
+    "motion/float-bob": {
+      "subcategory": "idle-loops",
+      "role": "utility",
+      "era": "modern-indie",
+      "mood": [
+        "cute",
+        "dreamy",
+        "calm"
+      ],
+      "palette": "pastel",
+      "size": "small",
+      "interactivity": "none",
+      "motion": "subtle",
+      "sound": false,
+      "use_when": "Pick it to keep a mascot, sticker or heading gently alive while the visitor reads, on soft, cute pages.",
+      "pairs_with": [
+        "decorations/cloud-header",
+        "layouts/splash-single-creature",
+        "social/kudos-heart-button"
+      ]
+    },
+    "motion/glitch-jump-cuts": {
+      "subcategory": "glow-colour-and-glitch",
+      "role": "utility",
+      "era": "pre-web",
+      "mood": [
+        "spooky",
+        "edgy"
+      ],
+      "palette": "dark",
+      "size": "medium",
+      "interactivity": "none",
+      "motion": "lively",
+      "sound": false,
+      "use_when": "Pick it when a picture or heading should look like a damaged tape now and then, for horror, found-footage or cyber pages.",
+      "pairs_with": [
+        "text-effects/glitch-text",
+        "media/vhs-osd-overlay",
+        "windows/crt-monitor-frame"
+      ]
+    },
+    "motion/hover-border-draw": {
+      "subcategory": "hover-effects",
+      "role": "utility",
+      "era": "modern-indie",
+      "mood": [
+        "nerdy",
+        "calm"
+      ],
+      "palette": "dark",
+      "size": "small",
+      "interactivity": "hover",
+      "motion": "subtle",
+      "sound": false,
+      "use_when": "Pick it for links, cards and buttons on a tidy site where hover feedback should be precise and quiet, not bouncy.",
+      "pairs_with": [
+        "content/project-cards-and-mini-links",
+        "content/blog-post-list",
+        "content/terminal-output-block"
+      ]
+    },
+    "motion/hover-glow-bloom": {
+      "subcategory": "hover-effects",
+      "role": "utility",
+      "era": "y2k",
+      "mood": [
+        "edgy",
+        "nerdy"
+      ],
+      "palette": "neon",
+      "size": "small",
+      "interactivity": "hover",
+      "motion": "subtle",
+      "sound": false,
+      "use_when": "Pick it on a dark page when pointing at a thing should light it up like a sign being switched on.",
+      "pairs_with": [
+        "text-effects/neon-glow-sign",
+        "themes/theme-y2k-cyber",
+        "widgets/inventory-grid"
+      ]
+    },
+    "motion/hover-jiggle": {
+      "subcategory": "hover-effects",
+      "role": "utility",
+      "era": "modern-indie",
+      "mood": [
+        "cute",
+        "playful"
+      ],
+      "palette": "pastel",
+      "size": "tiny",
+      "interactivity": "hover",
+      "motion": "lively",
+      "sound": false,
+      "use_when": "Pick it for a sheet of stickers, icons or buttons that should giggle when poked, on cute and silly pages.",
+      "pairs_with": [
+        "interactions/draggable-stickers",
+        "navigation/jiggle-badge-button-row",
+        "social/fanlisting-badge-grid"
+      ]
+    },
+    "motion/hover-lift-shadow": {
+      "subcategory": "hover-effects",
+      "role": "utility",
+      "era": "modern-indie",
+      "mood": [
+        "edgy",
+        "playful"
+      ],
+      "palette": "brights",
+      "size": "small",
+      "interactivity": "hover",
+      "motion": "subtle",
+      "sound": false,
+      "use_when": "Pick it for buttons and cards on a flat, bold, cut-and-paste page where hover should feel like lifting a paper cut-out.",
+      "pairs_with": [
+        "themes/theme-punk-zine",
+        "content/blog-latest-post-card",
+        "navigation/tag-cloud-nav"
+      ]
+    },
+    "motion/hover-pop-out-layers": {
+      "subcategory": "hover-effects",
+      "role": "utility",
+      "era": "modern-indie",
+      "mood": [
+        "cozy",
+        "whimsical"
+      ],
+      "palette": "earthy",
+      "size": "small",
+      "interactivity": "hover",
+      "motion": "subtle",
+      "sound": false,
+      "use_when": "Pick it for a few showpiece cards (characters, places, collectables) that deserve a little diorama depth when pointed at.",
+      "pairs_with": [
+        "widgets/bookshelf-reading-list",
+        "layouts/polaroid-wall-home",
+        "content/trading-card-holo"
+      ]
+    },
+    "motion/hover-tilt-3d": {
+      "subcategory": "hover-effects",
+      "role": "utility",
+      "era": "microblog-2010s",
+      "mood": [
+        "nostalgic",
+        "playful"
+      ],
+      "palette": "neon",
+      "size": "small",
+      "interactivity": "hover",
+      "motion": "subtle",
+      "sound": false,
+      "use_when": "Pick it when covers, cards or cassettes should lean towards the pointer, on retro-futuristic gallery and music pages.",
+      "pairs_with": [
+        "media/cube-gallery-3d",
+        "backgrounds/retro-grid-floor",
+        "audio/player-cassette"
+      ]
+    },
+    "motion/hue-cycle": {
+      "subcategory": "glow-colour-and-glitch",
+      "role": "utility",
+      "era": "microblog-2010s",
+      "mood": [
+        "dreamy",
+        "nostalgic",
+        "loud"
+      ],
+      "palette": "rainbow",
+      "size": "small",
+      "interactivity": "none",
+      "motion": "subtle",
+      "sound": false,
+      "use_when": "Pick it when a border, logo or picture should slowly travel through every colour, on loud rainbow or mall-dream pages.",
+      "pairs_with": [
+        "backgrounds/gradient-shift",
+        "text-effects/rainbow-cycle-text",
+        "templates/miami-neon-palm-banner-column"
+      ]
+    },
+    "motion/impact-shake": {
+      "subcategory": "press-and-feedback",
+      "role": "utility",
+      "era": "pre-web",
+      "mood": [
+        "playful",
+        "loud",
+        "chaotic"
+      ],
+      "palette": "brights",
+      "size": "small",
+      "interactivity": "click",
+      "motion": "lively",
+      "sound": false,
+      "use_when": "Pick it to give a hit, a wrong answer or a big button press a physical thump in a game or toy.",
+      "pairs_with": [
+        "toys/whack-a-mole",
+        "toys/clicker-idle",
+        "audio/soundboard-buttons"
+      ]
+    },
+    "motion/kenburns-zoom-pan": {
+      "subcategory": "travel-and-scenery",
+      "role": "utility",
+      "era": "timeless",
+      "mood": [
+        "calm",
+        "elegant"
+      ],
+      "palette": "dark",
+      "size": "medium",
+      "interactivity": "none",
+      "motion": "subtle",
+      "sound": false,
+      "use_when": "Pick it to give still photos slow life in a gallery, a hero picture or a memorial page without building a slideshow.",
+      "pairs_with": [
+        "media/slide-projector",
+        "media/photo-album-flip",
+        "layouts/polaroid-wall-home"
+      ]
+    },
+    "motion/line-art-draw-on": {
+      "subcategory": "reveals-and-exits",
+      "role": "utility",
+      "era": "modern-indie",
+      "mood": [
+        "whimsical",
+        "calm"
+      ],
+      "palette": "monochrome",
+      "size": "medium",
+      "interactivity": "none",
+      "motion": "subtle",
+      "sound": false,
+      "use_when": "Pick it when a sketch, underline or hand-drawn frame should appear as if someone is drawing it while you watch.",
+      "pairs_with": [
+        "content/field-notes-page",
+        "decorations/tape-corner-photo",
+        "layouts/diary-journal-page"
+      ]
+    },
+    "motion/marching-ants-selection": {
+      "subcategory": "attention-and-status",
+      "role": "utility",
+      "era": "os-nostalgia",
+      "mood": [
+        "nostalgic",
+        "nerdy"
+      ],
+      "palette": "muted",
+      "size": "small",
+      "interactivity": "none",
+      "motion": "subtle",
+      "sound": false,
+      "use_when": "Pick it to mark a picture or heading as the thing currently selected, in paint-program jokes, editors and old desktop themes.",
+      "pairs_with": [
+        "windows/window-win9x",
+        "widgets/pixel-art-editor",
+        "themes/theme-win9x"
+      ]
+    },
+    "motion/morph-blob": {
+      "subcategory": "idle-loops",
+      "role": "utility",
+      "era": "modern-indie",
+      "mood": [
+        "playful",
+        "whimsical"
+      ],
+      "palette": "brights",
+      "size": "medium",
+      "interactivity": "none",
+      "motion": "subtle",
+      "sound": false,
+      "use_when": "Pick it to crop a photo or colour block into a soft living shape, where rectangles would look too stiff.",
+      "pairs_with": [
+        "templates/zine-creator-card-hub",
+        "navigation/tag-cloud-nav",
+        "backgrounds/gradient-shift"
+      ]
+    },
+    "motion/orbit-around": {
+      "subcategory": "travel-and-scenery",
+      "role": "utility",
+      "era": "timeless",
+      "mood": [
+        "dreamy",
+        "whimsical"
+      ],
+      "palette": "dark",
+      "size": "small",
+      "interactivity": "none",
+      "motion": "lively",
+      "sound": false,
+      "use_when": "Pick it to decorate one hero item, such as an avatar, logo or button, with little things circling it.",
+      "pairs_with": [
+        "backgrounds/starfield-twinkle-css",
+        "widgets/moon-phase",
+        "decorations/divider-stars-sparkle"
+      ]
+    },
+    "motion/page-transition-set": {
+      "subcategory": "reveals-and-exits",
+      "role": "overlay",
+      "era": "os-nostalgia",
+      "mood": [
+        "nostalgic",
+        "nerdy"
+      ],
+      "palette": "muted",
+      "size": "full-page",
+      "interactivity": "click",
+      "motion": "lively",
+      "sound": false,
+      "use_when": "Pick it when moving between pages of a multi-page site should feel like one program changing screens, not a hard reload.",
+      "pairs_with": [
+        "windows/window-win9x",
+        "themes/theme-win9x",
+        "windows/boot-code-loading-text"
+      ]
+    },
+    "motion/path-follow": {
+      "subcategory": "travel-and-scenery",
+      "role": "utility",
+      "era": "modern-indie",
+      "mood": [
+        "cute",
+        "whimsical",
+        "playful"
+      ],
+      "palette": "pastel",
+      "size": "small",
+      "interactivity": "none",
+      "motion": "lively",
+      "sound": false,
+      "use_when": "Pick it when a small character should wander a looping route around a card or heading: a bee, a paper plane, a star.",
+      "pairs_with": [
+        "interactions/cursor-pet-follower",
+        "decorations/flower-garden-footer",
+        "content/planner-weekly"
+      ]
+    },
+    "motion/pixel-dissolve": {
+      "subcategory": "reveals-and-exits",
+      "role": "utility",
+      "era": "pre-web",
+      "mood": [
+        "nerdy",
+        "nostalgic"
+      ],
+      "palette": "dark",
+      "size": "small",
+      "interactivity": "none",
+      "motion": "lively",
+      "sound": false,
+      "use_when": "Pick it when things should materialise or break apart in blocks, as in old games and boot screens.",
+      "pairs_with": [
+        "windows/boot-code-loading-text",
+        "windows/crt-monitor-frame",
+        "text-effects/pixel-bitmap-heading"
+      ]
+    },
+    "motion/pop-spring-in": {
+      "subcategory": "entrances",
+      "role": "utility",
+      "era": "modern-indie",
+      "mood": [
+        "cute",
+        "playful"
+      ],
+      "palette": "pastel",
+      "size": "small",
+      "interactivity": "none",
+      "motion": "lively",
+      "sound": false,
+      "use_when": "Pick it when stickers, badges and buttons should arrive with a happy bounce, on cute pages where a fade would feel flat.",
+      "pairs_with": [
+        "social/kudos-heart-button",
+        "decorations/anniversary-star-banner",
+        "templates/kawaii-desktop-card-hub"
+      ]
+    },
+    "motion/press-squish": {
+      "subcategory": "press-and-feedback",
+      "role": "utility",
+      "era": "y2k",
+      "mood": [
+        "playful",
+        "nostalgic"
+      ],
+      "palette": "brights",
+      "size": "tiny",
+      "interactivity": "click",
+      "motion": "lively",
+      "sound": false,
+      "use_when": "Pick it for buttons that should feel soft and squeezable under the finger, on glossy, bubbly interfaces.",
+      "pairs_with": [
+        "windows/webring-glass-dialog",
+        "widgets/rating-stars",
+        "decorations/glitter-shimmer-box"
+      ]
+    },
+    "motion/pulse-set": {
+      "subcategory": "attention-and-status",
+      "role": "utility",
+      "era": "os-nostalgia",
+      "mood": [
+        "nerdy",
+        "calm"
+      ],
+      "palette": "dark",
+      "size": "tiny",
+      "interactivity": "none",
+      "motion": "subtle",
+      "sound": false,
+      "use_when": "Pick it to show that something is live, online or waiting, such as a status dot, a record light or an avatar ring.",
+      "pairs_with": [
+        "widgets/live-data-dashboard",
+        "widgets/clock-digital-lcd",
+        "audio/live-radio-header-bar"
+      ]
+    },
+    "motion/rubber-band": {
+      "subcategory": "hover-effects",
+      "role": "utility",
+      "era": "modern-indie",
+      "mood": [
+        "playful",
+        "whimsical"
+      ],
+      "palette": "muted",
+      "size": "small",
+      "interactivity": "hover",
+      "motion": "lively",
+      "sound": false,
+      "use_when": "Pick it when a heading or sticker should twang when poked, for a jokey reaction that is bigger than a jiggle.",
+      "pairs_with": [
+        "interactions/draggable-stickers",
+        "layouts/diary-journal-page",
+        "decorations/label-maker-tape"
+      ]
+    },
+    "motion/shimmer-sweep": {
+      "subcategory": "glow-colour-and-glitch",
+      "role": "utility",
+      "era": "timeless",
+      "mood": [
+        "elegant",
+        "nostalgic"
+      ],
+      "palette": "dark",
+      "size": "small",
+      "interactivity": "none",
+      "motion": "subtle",
+      "sound": false,
+      "use_when": "Pick it to make a badge, award or premium button catch the light now and then, without constant movement.",
+      "pairs_with": [
+        "widgets/achievement-badges",
+        "content/trading-card-holo",
+        "decorations/glitter-shimmer-box"
+      ]
+    },
+    "motion/slide-in-directions": {
+      "subcategory": "entrances",
+      "role": "utility",
+      "era": "web-90s",
+      "mood": [
+        "nostalgic",
+        "calm"
+      ],
+      "palette": "muted",
+      "size": "medium",
+      "interactivity": "none",
+      "motion": "subtle",
+      "sound": false,
+      "use_when": "Pick it for panels, sidebars and banners that should enter from the edge they live on, with no bounce.",
+      "pairs_with": [
+        "windows/window-win9x",
+        "layouts/three-column-resource-sidebars",
+        "content/link-directory-categorized"
+      ]
+    },
+    "motion/sparkle-burst-trigger": {
+      "subcategory": "press-and-feedback",
+      "role": "utility",
+      "era": "y2k",
+      "mood": [
+        "cute",
+        "dreamy",
+        "playful"
+      ],
+      "palette": "pastel",
+      "size": "small",
+      "interactivity": "click",
+      "motion": "lively",
+      "sound": false,
+      "use_when": "Pick it to reward a click, a like or a finished task with a puff of glitter, on sparkly or celebratory pages.",
+      "pairs_with": [
+        "decorations/glitter-shimmer-box",
+        "social/kudos-heart-button",
+        "interactions/click-burst-particles"
+      ]
+    },
+    "motion/spin-set": {
+      "subcategory": "idle-loops",
+      "role": "utility",
+      "era": "modern-indie",
+      "mood": [
+        "nerdy",
+        "playful"
+      ],
+      "palette": "dark",
+      "size": "small",
+      "interactivity": "none",
+      "motion": "lively",
+      "sound": false,
+      "use_when": "Pick it for anything round that should keep turning: gears, loading icons, pinwheels, seals and record labels.",
+      "pairs_with": [
+        "windows/spinner-dotted-loader-dialog",
+        "decorations/old-tool-badges"
+      ]
+    },
+    "motion/sprite-steps-walk": {
+      "subcategory": "idle-loops",
+      "role": "inline",
+      "era": "pre-web",
+      "mood": [
+        "nostalgic",
+        "playful",
+        "cute"
+      ],
+      "palette": "earthy",
+      "size": "tiny",
+      "interactivity": "none",
+      "motion": "lively",
+      "sound": false,
+      "use_when": "Pick it when you want a tiny pixel character walking on the page and have no sprite sheet image to load.",
+      "pairs_with": [
+        "toys/virtual-pet",
+        "decorations/pixel-icons-set",
+        "interactions/cursor-pet-follower"
+      ]
+    },
+    "motion/stagger-cascade": {
+      "subcategory": "timing-and-sequencing",
+      "role": "utility",
+      "era": "modern-indie",
+      "mood": [
+        "calm",
+        "cozy"
+      ],
+      "palette": "muted",
+      "size": "medium",
+      "interactivity": "none",
+      "motion": "subtle",
+      "sound": false,
+      "use_when": "Pick it for lists, tag rows and galleries whose items should arrive in order rather than all at once.",
+      "pairs_with": [
+        "motion/fade-rise-in",
+        "content/blog-post-list",
+        "navigation/tag-cloud-nav"
+      ]
+    },
+    "motion/stamp-slam-in": {
+      "subcategory": "entrances",
+      "role": "utility",
+      "era": "modern-indie",
+      "mood": [
+        "playful",
+        "cozy"
+      ],
+      "palette": "earthy",
+      "size": "small",
+      "interactivity": "none",
+      "motion": "lively",
+      "sound": false,
+      "use_when": "Pick it for a verdict or seal that should land with a thump: approved marks, postmarks, sale stickers.",
+      "pairs_with": [
+        "content/library-due-card",
+        "decorations/label-maker-tape",
+        "social/mailbox-leave-letter"
+      ]
+    },
+    "motion/sway-pendulum": {
+      "subcategory": "idle-loops",
+      "role": "utility",
+      "era": "timeless",
+      "mood": [
+        "cozy",
+        "whimsical"
+      ],
+      "palette": "earthy",
+      "size": "small",
+      "interactivity": "none",
+      "motion": "subtle",
+      "sound": false,
+      "use_when": "Pick it for anything that hangs: shop signs, tags, lanterns and ornaments at the top of a cosy page.",
+      "pairs_with": [
+        "content/cafe-menu-icon-bullets",
+        "themes/theme-cottagecore",
+        "decorations/divider-lace-ribbon"
+      ]
+    },
+    "motion/swing-door-hinge": {
+      "subcategory": "reveals-and-exits",
+      "role": "utility",
+      "era": "modern-indie",
+      "mood": [
+        "cozy",
+        "whimsical"
+      ],
+      "palette": "earthy",
+      "size": "small",
+      "interactivity": "none",
+      "motion": "lively",
+      "sound": false,
+      "use_when": "Pick it to hide a small surprise behind something that opens, as in advent calendars, cupboards and lift-the-flap pages.",
+      "pairs_with": [
+        "interactions/hidden-secret-link",
+        "layouts/room-hotspot-scene",
+        "themes/theme-cottagecore"
+      ]
+    },
+    "motion/wobble-jelly": {
+      "subcategory": "idle-loops",
+      "role": "utility",
+      "era": "y2k",
+      "mood": [
+        "cute",
+        "playful"
+      ],
+      "palette": "neon",
+      "size": "small",
+      "interactivity": "none",
+      "motion": "lively",
+      "sound": false,
+      "use_when": "Pick it for a blob mascot, pudding or button that should never sit quite still, on bright, silly pages.",
+      "pairs_with": [
+        "motion/press-squish",
+        "toys/virtual-pet",
+        "social/kudos-heart-button"
+      ]
+    },
+    "motion/zoom-blur-in": {
+      "subcategory": "entrances",
+      "role": "utility",
+      "era": "timeless",
+      "mood": [
+        "dreamy",
+        "playful"
+      ],
+      "palette": "dark",
+      "size": "medium",
+      "interactivity": "none",
+      "motion": "lively",
+      "sound": false,
+      "use_when": "Pick it for a dramatic arrival of a title or hero picture, as if it came out of hyperspace or a dream.",
+      "pairs_with": [
+        "backgrounds/starfield-warp-canvas",
+        "themes/theme-dreamcore",
+        "content/starry-thoughts-page"
+      ]
+    }
+  }
+}

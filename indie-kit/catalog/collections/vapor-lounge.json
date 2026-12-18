@@ -1,0 +1,22 @@
+{
+  "slug": "vapor-lounge",
+  "name": "Vapor Lounge",
+  "pitch": "A slow neon lounge in pink and cyan: a wide-letter title over a grid floor, a spinning picture cube and a song always playing.",
+  "for": "Daydreamers with a playlist and a folder of pictures.",
+  "era": "microblog-2010s",
+  "mood": ["dreamy", "nostalgic", "loud"],
+  "palette": "neon",
+  "template": "templates/fullwidth-vaporwave-post-stack",
+  "theme": "themes/theme-vaporwave",
+  "background": "backgrounds/retro-grid-floor",
+  "parts": [
+    { "id": "text-effects/fullwidth-wave-title", "slot": "header", "why": "The wide-letter title that sways." },
+    { "id": "interactions/parallax-mouse-layers", "slot": "header", "why": "A sunset banner that shifts with the pointer." },
+    { "id": "navigation/breadcrumb-trail", "slot": "header", "why": "Shows which room you are in." },
+    { "id": "audio/now-playing-card", "slot": "sidebar", "why": "The song playing in the lounge." },
+    { "id": "widgets/moon-phase", "slot": "sidebar", "why": "Tonight's moon, for the mood." },
+    { "id": "media/cube-gallery-3d", "slot": "main", "why": "Pictures on a slowly turning cube." },
+    { "id": "social/contact-links-card", "slot": "main", "why": "Where else to find the owner." },
+    { "id": "forms/select-custom-dropdown", "slot": "main", "why": "A glowing menu to switch rooms." }
+  ]
+}

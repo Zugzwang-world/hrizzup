@@ -1,0 +1,37 @@
+{
+  "id": "templates/minimal-void-draggable-shapes",
+  "name": "Minimal void with draggable shapes",
+  "category": "templates",
+  "pattern": "home-page-template",
+  "summary": "A dark, quiet home page whose menu is six shapes you can drag about and press, with field notes, door links, a link-back button and a tiny note.",
+  "tags": ["template", "home-page", "draggable", "shapes", "navigation", "minimal", "experimental"],
+  "aesthetics": ["minimal", "dreamcore", "handmade"],
+  "provenance": "observed",
+  "sources": [
+    {
+      "site": "bisha.neocities.org",
+      "url": "https://bisha.neocities.org",
+      "note": "Borrows the structure and mood: a title, one instruction line, movable shapes standing in for the menu, then a profile link, a single link-back button and a tiny browser note."
+    }
+  ],
+  "tokens": {
+    "--ik-bg": "page background",
+    "--ik-surface": "shape field and code box surface",
+    "--ik-ink": "text colour and the half-moon shape",
+    "--ik-dim": "quiet secondary text",
+    "--ik-accent": "links, focus ring and the plus shape",
+    "--ik-border": "dashed frames, rules and the dot grid",
+    "--ik-shape-a": "circle colour (coral)",
+    "--ik-shape-b": "triangle colour and dates (mustard)",
+    "--ik-shape-c": "hollow square colour (teal)",
+    "--ik-shape-d": "diamond colour (lilac)",
+    "--ik-heading-font": "title and arrival line font",
+    "--ik-font": "body font",
+    "--ik-shape-size": "size of each shape",
+    "--ik-drift": "how slowly the shapes bob"
+  },
+  "slots": ["title", "hint (instruction line)", "shapes (draggable navigation)", "status (one-line readouts)","arrival (where you are, tidy button)", "log (field notes)", "profile (door links)", "button (link-back badge and code)", "notice (browser note)", "footer"],
+  "js": true,
+  "motion": "css",
+  "a11y": "Each shape is a real link: Enter travels, arrow keys nudge it, the arrival line is announced politely, and reduced motion stops the bobbing and the badge orb."
+}

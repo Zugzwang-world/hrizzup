@@ -1,0 +1,27 @@
+{
+  "id": "templates/image-link-button-stack-pets",
+  "name": "Image-link button stack with pets",
+  "category": "templates",
+  "pattern": "home-page-template",
+  "summary": "A headingless home page of image links: banner, a wall of 88x31 buttons, webring bar, big link images, a pet row and an arrow footer.",
+  "tags": ["homepage", "buttons", "webring", "pets", "88x31", "template"],
+  "aesthetics": ["web1", "pixel", "handmade"],
+  "provenance": "observed",
+  "sources": [{"site": "caitsith.neocities.org", "url": "https://caitsith.neocities.org", "note": "Borrows the single stacked column made almost entirely of image links: banner, button run, webring bars, big link images and a row of pets."}],
+  "tokens": {
+    "--ik-bg": "page column background",
+    "--ik-surface": "webring, pet and footer panels",
+    "--ik-text": "body text",
+    "--ik-accent": "link colour and focus ring",
+    "--ik-accent-2": "webring name colour",
+    "--ik-soft": "small notes and big-link bevel",
+    "--ik-border": "borders",
+    "--ik-font": "body font",
+    "--ik-heading-font": "big link and webring font",
+    "--ik-btn-font": "88x31 button font"
+  },
+  "slots": ["banner", "buttons", "webring", "big link images", "pets", "footer"],
+  "js": false,
+  "motion": "css",
+  "a11y": "Every image link is a real link with readable text or a label; focus shows a dashed ring; the hover lift is removed under reduced motion."
+}

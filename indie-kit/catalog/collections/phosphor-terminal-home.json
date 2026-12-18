@@ -1,0 +1,25 @@
+{
+  "slug": "phosphor-terminal-home",
+  "name": "Phosphor terminal home",
+  "pitch": "A personal home page that reads like a green-on-black shell session, from the boot text to the ASCII sign-off.",
+  "for": "Tinkerers who live in a command line",
+  "era": "os-nostalgia",
+  "mood": ["nerdy", "nostalgic"],
+  "palette": "dark",
+  "template": "templates/ascii-neofetch-dated-tables-index",
+  "theme": "themes/theme-terminal-green",
+  "background": "backgrounds/scanlines-crt-overlay",
+  "parts": [
+    { "id": "windows/boot-code-loading-text", "slot": "overlay", "why": "Boot text that plays once before the page opens." },
+    { "id": "text-effects/banner-with-sysinfo-panel", "slot": "header", "why": "ASCII site name beside a system readout about the owner." },
+    { "id": "navigation/directory-listing-sidebar", "slot": "sidebar", "why": "Site menu drawn as a folder listing." },
+    { "id": "widgets/progress-goal-bars", "slot": "sidebar", "why": "Text progress bars for current projects." },
+    { "id": "text-effects/terminal-caret-prompt", "slot": "main", "why": "Typed welcome line with a blinking caret." },
+    { "id": "content/fetch-card-spec-readout", "slot": "main", "why": "About-me facts laid out as a spec sheet." },
+    { "id": "content/blog-post-list", "slot": "main", "why": "Dated posts listed like files in a directory." },
+    { "id": "windows/window-terminal", "slot": "main", "why": "Framed shell window for the latest note or log." },
+    { "id": "widgets/live-data-dashboard", "slot": "main", "why": "Small status board of site and machine numbers." },
+    { "id": "toys/text-adventure", "slot": "main", "why": "A typed mini game for visitors who explore." },
+    { "id": "text-effects/ascii-block-footer-logo", "slot": "footer", "why": "ASCII logo and sign-off closing the page." }
+  ]
+}

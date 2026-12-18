@@ -28,6 +28,11 @@ catalog/patterns.json           every pattern seen in research, with its sites (
 catalog/new-patterns.json       patterns found in research that are not in the taxonomy (generated)
 catalog/by-category/*.json      research observations grouped by pattern, per category (generated)
 catalog/site-lists.txt          the site addresses that were surveyed
+FACETS.md                       the second layer of categorisation: the facet record format and its vocabulary
+catalog/facets/*.json           facet records, one main file per category: sub-category, role, era, mood, palette and more
+catalog/facets.json             every valid facet record in one file, with the sub-category tree and counts (generated)
+catalog/TAXONOMY.md             the sub-category tree and one table per facet, with counts (generated)
+briefs/                         briefs for later waves of agents: facet-agent.md, for the agents that write the facet records
 taxonomy.tsv                    categories and pattern keys: category|pattern-key|hint
 SPEC.md                         the contract every component follows
 RESEARCH.md                     how a site was surveyed and the shape of a research file
@@ -128,6 +133,17 @@ description of a pattern.
 - `INDEX.md`: every component as a table per category.
 - `catalog/SITES.md`: every catalogued site with the components that rebuild its parts.
 
+## Facets: the second layer
+
+The 17 categories say what a component is. Facets say where it goes, what it feels like and
+when to pick it. Every component gets one record: a `subcategory` from its category's own
+list, a `role` on the page, an `era`, one to three `mood` words, a `palette`, a `size`, its
+`interactivity`, `motion` and `sound`, a `use_when` sentence and up to four `pairs_with` ids.
+`FACETS.md` has the format and the vocabulary; the records live in `catalog/facets/*.json`.
+`node tools/build-facets.mjs` checks them, copies each valid record into its `index.json`
+entry as `facets`, sets the top-level `taxonomy` (every sub-category with its description),
+and writes `catalog/facets.json` and `catalog/TAXONOMY.md`, the whole tree with counts.
+
 ## Using it with an AI builder
 
 - `docs/USING-WITH-AN-AI-BUILDER.md` is the short guide: how to find parts in `index.json`,
@@ -149,6 +165,7 @@ node tools/shots.cjs --all
 node tools/build-index.mjs
 node tools/enrich.mjs
 node tools/build-index.mjs
+node tools/build-facets.mjs
 node tools/build-sites.mjs
 node tools/build-gallery.mjs
 node tools/build-artifact.mjs
@@ -179,3 +196,6 @@ node tools/build-artifact.mjs
   look again before using any of them commercially.
 - The last 60 components and templates built (the final two rounds) had one review pass and a
   phone look; only the weakest ten of them also got a polish pass.
+- The last 26 builds (17 whole pages and 9 elements) were made by the top models in a short window. A second agent reviewed all of them except four whole pages, which passed the automatic checks only: `templates/gingham-sticker-stack-link-row`, `templates/image-link-button-stack-pets`, `templates/bright-rain-splash-warnings` and `templates/gothic-dialogue-yes-gate` (the last has five sections, one under the kit's minimum of six).
+- Facets were written in one pass per category and audited once, mostly for the era field. About 200 records (the second halves of content, templates and social) were judged mainly from summaries and tags, so palettes, moods and `pairs_with` deserve a second look before anything depends on them.
+- The 14 starter collections pass their check (every id exists), but six of them were matched on facets alone and never looked at as a set.
