@@ -41,3 +41,14 @@
   .ik-review-type-icon-filter-bar__item { animation: none; }
   .ik-review-type-icon-filter-bar__btn { transition: none; }
 }
+/* Compact layout so all six cards fit a 600px-tall window */
+@media (min-width: 640px) {
+  .ik-review-type-icon-filter-bar { padding: 16px 22px 18px; }
+  .ik-review-type-icon-filter-bar__title { font-size: 30px; margin-bottom: 10px; }
+  .ik-review-type-icon-filter-bar__bar { padding: 6px 10px; }
+  .ik-review-type-icon-filter-bar__btn { height: 38px; }
+  .ik-review-type-icon-filter-bar__list { margin-top: 12px; gap: 10px; }
+  .ik-review-type-icon-filter-bar__item { padding: 8px 12px; }
+  .ik-review-type-icon-filter-bar__item h3 { font-size: 16px; margin-top: 4px; }
+  .ik-review-type-icon-filter-bar__item p { font-size: 14px; line-height: 1.3; margin: 2px 0; }
+}

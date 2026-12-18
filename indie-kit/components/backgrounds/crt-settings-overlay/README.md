@@ -2,7 +2,7 @@
 A pure-CSS tube-monitor scanline and round-glass shadow layer, with a settings panel that turns it off or dials it down.
 
 ## What it is
-A full-bleed amber terminal page wearing a CRT overlay: fine horizontal scanlines plus a dark vignette at the edges, laid over everything but never intercepting clicks. The sample card is a settings screen where visitors can switch the effect off, change line strength, drop the shadow or add a slow brightness drift.
+A full-bleed amber terminal page wearing a CRT overlay: fine horizontal scanlines plus a dark vignette at the edges, laid over everything but never intercepting clicks. The page sits inside a dark plastic bezel (`--ik-bezel`, `--ik-radius`) with a rounded tube, a warm phosphor bloom, a soft glare spot and a faint brighter raster band, all still CSS gradients. The sample card is a settings screen where visitors can switch the effect off, change line strength, drop the shadow or add a slow brightness drift.
 
 ## Seen on
 [frammyjammy.com](https://frammyjammy.com/settings): a settings page offering a pure-CSS CRT scanline and radial shadow overlay that can be switched off. Ours is an original rebuild of the idea.

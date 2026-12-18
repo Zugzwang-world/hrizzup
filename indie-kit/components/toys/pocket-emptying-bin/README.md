@@ -20,7 +20,7 @@ Observed on [howsoonisnow.org](https://howsoonisnow.org/), which has an "Empty Y
 ## Customise
 | Token | Controls |
 |---|---|
-| `--ik-wall` | panel background |
+| `--ik-wall` | panel background, under a CSS brick pattern and a lamp's pool of light |
 | `--ik-ink`, `--ik-muted` | text colours |
 | `--ik-metal`, `--ik-metal-dark` | bin metal |
 | `--ik-lamp` | title glow and focus ring |

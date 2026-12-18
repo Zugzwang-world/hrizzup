@@ -82,3 +82,6 @@
 @media (prefers-reduced-motion: reduce) {
   .ik-screensaver-idle__wake { transition: none; }
 }
+/* Phosphor ghosting: the sleeping desktop stays faintly visible through the saver, like a CRT with a burned-in afterimage */
+.ik-screensaver-idle--asleep .ik-screensaver-idle__canvas { opacity: 0.8; }
+.ik-screensaver-idle--asleep .ik-screensaver-idle__desktop { filter: saturate(0.6) brightness(0.9); }

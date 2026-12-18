@@ -51,9 +51,13 @@
   place-items: center;
   padding: 10px;
   overflow: hidden;
+  position: relative;
   border-radius: 12px;
   background: repeating-linear-gradient(135deg, #f7f0ff 0 12px, #efe4ff 12px 24px);
 }
+/* demo only: a dashed "was here" outline sits under each specimen, so the sheet still reads once everything has left */
+.ik-demo__plate > * { grid-area: 1 / 1; position: relative; z-index: 1; }
+.ik-demo__plate > .ik-demo__gone { z-index: 0; align-self: stretch; justify-self: stretch; display: grid; place-items: end center; padding: 8px; border: 2px dashed #b79aff; border-radius: 10px; font-size: 14px; color: #5a35b8; transform: rotate(-1deg); }
 /* demo only: the exits wait a couple of seconds so the sheet can be seen first */
 .ik-demo__plate .ik-exit-poof-set--shrink { --ik-delay: 2s; }
 .ik-demo__plate .ik-exit-poof-set--poof { --ik-delay: 2.5s; }

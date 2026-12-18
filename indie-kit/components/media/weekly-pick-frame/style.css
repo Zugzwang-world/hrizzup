@@ -44,3 +44,9 @@
 @media (prefers-reduced-motion: reduce) {
   .ik-weekly-pick-frame__slide { animation: none; }
 }
+
+/* fridge magnets holding the frame to the door */
+.ik-weekly-pick-frame__frame { position: relative; }
+.ik-weekly-pick-frame__frame::before, .ik-weekly-pick-frame__frame::after { content: ""; position: absolute; top: -10px; width: 26px; height: 26px; border-radius: 50%; box-shadow: inset -3px -4px 0 rgba(0, 0, 0, 0.25), 1px 3px 0 rgba(0, 0, 0, 0.3); pointer-events: none; }
+.ik-weekly-pick-frame__frame::before { left: -8px; background: #e63946; }
+.ik-weekly-pick-frame__frame::after { right: -8px; background: #2a9d8f; transform: rotate(12deg); border-radius: 40% 60% 55% 45%; }

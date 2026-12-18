@@ -8,7 +8,7 @@ A starter home page for the kind of informal fan site that has almost nothing on
 [fuchi.neocities.org](https://fuchi.neocities.org) - borrows the extremely economical single column: a stack of plain text links, a sparkle divider, an intro, a CD icon for music with a no-autoplay promise, a sticker link and a row of small buttons. Original text and art.
 
 ## Anatomy
-1. `__nav` - seven stacked text links (pattern `sidebar-link-boxes`)
+1. `__nav` - seven stacked text links in a dashed box, with a moonlit orchard drawn beside them as an inline SVG background (pattern `sidebar-link-boxes`)
 2. `__divider` - twinkling stars with a text emoticon (pattern `divider-stars-sparkle`)
 3. `__intro` - heading and two short paragraphs (pattern `about-me-card`)
 4. `__music` with `__cd` - CD toggle and notice (pattern `bgm-toggle-corner`)

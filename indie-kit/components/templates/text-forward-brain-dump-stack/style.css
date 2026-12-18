@@ -78,6 +78,7 @@
 .ik-text-forward-brain-dump-stack__footer { margin-top: 24px; text-align: center; border-top: 3px double var(--ik-text); padding-top: 10px; font-size: 14px; color: var(--ik-muted); }
 .ik-text-forward-brain-dump-stack__name--foot { font-size: 22px; color: var(--ik-muted); }
 
+.ik-text-forward-brain-dump-stack__doodle { display: block; width: min(160px, 60%); height: auto; margin: 0.6rem auto 0; opacity: 0.75; }
 @media (prefers-reduced-motion: reduce) {
   .ik-text-forward-brain-dump-stack * { transition: none !important; animation: none !important; }
 }

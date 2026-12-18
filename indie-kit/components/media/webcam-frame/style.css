@@ -136,3 +136,8 @@
   .ik-webcam-frame__fish--a { left: 30%; }
   .ik-webcam-frame__fish--b { left: 60%; }
 }
+
+/* a snail on the glass and a hand-made pebble, small finds for patient viewers */
+.ik-webcam-frame__snail { position: absolute; left: 82%; top: 22%; width: 6%; aspect-ratio: 1; border-radius: 50%; background: radial-gradient(circle at 50% 50%, #c98a4b 0 22%, #8a5a2b 23% 38%, #c98a4b 39% 56%, #8a5a2b 57%); box-shadow: 1px 2px 0 rgba(0, 0, 0, 0.3); }
+.ik-webcam-frame__snail::after { content: ""; position: absolute; left: 30%; bottom: -18%; width: 110%; height: 30%; border-radius: 40% 60% 30% 30%; background: #d9c7a0; z-index: -1; }
+.ik-webcam-frame__pebble { position: absolute; left: 44%; bottom: 11%; z-index: 1; width: 9%; height: 6%; border-radius: 50% 50% 40% 40%; background: #e9e1d2; box-shadow: inset -3px -3px 0 #b8aa9a; }

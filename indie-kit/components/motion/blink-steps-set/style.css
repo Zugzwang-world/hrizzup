@@ -10,9 +10,10 @@
   font-family: "Times New Roman", Times, serif;
   color: #f2f2f2;
   background-color: #000;
-  background-image: repeating-linear-gradient(135deg, #ffd800 0 14px, #000 14px 28px);
-  background-size: 100% 12px;
-  background-repeat: no-repeat;
+  background-image: repeating-linear-gradient(135deg, #ffd800 0 14px, #000 14px 28px), radial-gradient(#ffffff99 1px, transparent 1.5px), radial-gradient(#8888ff88 1px, transparent 1.5px);
+  background-size: 100% 12px, 53px 47px, 31px 37px;
+  background-position: 0 0, 0 0, 13px 19px;
+  background-repeat: no-repeat, repeat, repeat;
 }
 .ik-demo__head { display: flex; align-items: center; justify-content: space-between; gap: 12px; flex-wrap: wrap; padding-top: 8px; }
 .ik-demo__title { margin: 0; font-size: clamp(20px, 4vw, 34px); color: #39ff14; font-family: Impact, "Arial Narrow Bold", sans-serif; letter-spacing: 0.08em; font-weight: normal; }
@@ -32,6 +33,13 @@
 .ik-demo__warn { display: inline-block; font: bold clamp(18px, 3.6vw, 26px) Impact, "Arial Narrow Bold", sans-serif; letter-spacing: 0.06em; }
 .ik-demo__prompt { margin: 0; font: clamp(15px, 3vw, 22px) "Courier New", Courier, monospace; color: #39ff14; }
 .ik-demo__caret { display: inline-block; width: 0.6em; height: 1.1em; margin-left: 2px; vertical-align: text-bottom; background: #39ff14; }
+
+.ik-demo__mail { display: block; width: clamp(110px, 24vw, 150px); height: auto; }
+.ik-demo__counter { margin: 0; text-align: center; font: 20px "Courier New", Courier, monospace; color: #fff; }
+.ik-demo__digits { display: inline-block; padding: 2px 6px; background: #000; color: #39ff14; border: 2px inset #8888ff; letter-spacing: 0.15em; }
+.ik-demo__hit { display: block; margin-top: 8px; color: #ff66ff; font: bold 18px "Comic Sans MS", "Comic Neue", cursive; }
+.ik-demo__foot { margin: 0; text-align: center; font: 13px "Courier New", Courier, monospace; color: #c8c8ff; }
+.ik-demo__foot code { color: #ffff99; }
 
 /* Component */
 .ik-blink-steps-set {

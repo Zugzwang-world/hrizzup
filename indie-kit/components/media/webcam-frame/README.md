@@ -14,7 +14,7 @@ Our survey of popular Neocities sites saw versions of it on:
 ## Anatomy
 - `.ik-webcam-frame` - root, tokens and `data-ik-refresh` (seconds)
 - `__head` with `__title` and `__status` (`__dot`, `__state`)
-- `__view` - the picture box holding the scenes (`__scene--tank`, `__scene--porch`) and overlays: `__noise` (scanlines), `__sweep` (refresh line), `__stamp`, `__badge`, `__corner`
+- `__view` - the picture box holding the scenes (`__scene--tank`, `__scene--porch`) with a resting `__snail` and a `__pebble` in the tank, and overlays: `__noise` (scanlines), `__sweep` (refresh line), `__stamp`, `__badge`, `__corner`
 - `__foot` - buttons and the `__next` countdown
 - `__note` - small print
 

@@ -1,8 +1,8 @@
 # Quote block set
-Four pull-quote styles in one family: dotted lace, green terminal, taped typewriter slip and chalkboard.
+Six pull-quote styles in one family: dotted lace, green terminal, taped typewriter slip, chalkboard, pixel speech bubble and cross-stitch sampler.
 
 ## What it is
-A quote with attribution, in four skins. The base class holds the layout; each modifier only swaps tokens and a few decorations.
+A quote with attribution, in six skins. The base class holds the layout; each modifier only swaps tokens and a few decorations.
 
 ## Seen on
 Common indie-web pattern; no single source.
@@ -14,7 +14,7 @@ Our survey of popular Neocities sites saw versions of it on:
 
 ## Anatomy
 - `.ik-quote-block-set` - the figure and token holder
-- `--lace`, `--terminal`, `--slip`, `--chalk` - variants
+- `--lace`, `--terminal`, `--slip`, `--chalk`, `--bubble`, `--stitch` - variants
 - `__text` - the blockquote with its paragraph
 - `__cite` - the figcaption
 
@@ -34,9 +34,9 @@ Slots: quote text, attribution, and which variant class you use.
 Static. The terminal variant has a blinking cursor in CSS, stopped under reduced motion.
 
 ## Accessibility
-Semantic figure / blockquote / figcaption. All four skins keep at least 4.5:1 contrast.
+Semantic figure / blockquote / figcaption. All six skins keep at least 4.5:1 contrast.
 
 ## Remix ideas
-- A pixel-art speech bubble variant for game fans.
+- A torn-envelope variant with a postmark.
 - A cinema subtitle bar variant, white on black.
 - A rotating carousel that swaps one quote every 8 seconds.

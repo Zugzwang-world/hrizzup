@@ -101,3 +101,28 @@
   .ik-pocket-emptying-bin__lid { transition: none; }
   .ik-pocket-emptying-bin__item:hover { transform: none; }
 }
+
+/* Polish: brick alley wall, a lamp's pool of light and a wet kerb under the bin. */
+.ik-pocket-emptying-bin {
+  background:
+    radial-gradient(ellipse 45% 60% at 78% 18%, rgba(255, 207, 92, 0.16), transparent 70%),
+    repeating-linear-gradient(0deg, rgba(10, 12, 28, 0.55) 0 2px, transparent 2px 26px),
+    repeating-linear-gradient(90deg, rgba(10, 12, 28, 0.4) 0 2px, transparent 2px 52px),
+    var(--ik-wall);
+  border-radius: 4px 4px 0 0;
+}
+.ik-pocket-emptying-bin__pockets { position: relative; z-index: 1; padding: 10px; background: rgba(13, 16, 36, 0.82); border: 2px solid #3b4375; box-shadow: 4px 4px 0 #0a0c1c; }
+.ik-pocket-emptying-bin__bin-wrap { position: relative; padding: 34px 8px 0; }
+.ik-pocket-emptying-bin__bin-wrap::before {
+  content: ""; position: absolute; top: 0; left: 50%; width: 46px; height: 18px; transform: translateX(-50%);
+  background: #2c3150; border: 3px solid #0a0c1c; border-radius: 4px 4px 14px 14px;
+  box-shadow: 0 14px 30px 10px rgba(255, 207, 92, 0.32), inset 0 -6px 0 var(--ik-lamp);
+}
+.ik-pocket-emptying-bin__bin { width: clamp(120px, 26vw, 190px); }
+.ik-pocket-emptying-bin__bin::after {
+  content: ""; display: block; height: 16px; margin: 0 -26%;
+  background: linear-gradient(180deg, #4a5068 0 5px, #2a2e44 5px);
+  border: 3px solid #0a0c1c; border-radius: 2px;
+  box-shadow: 0 10px 0 -3px rgba(150, 180, 255, 0.18);
+}
+.ik-pocket-emptying-bin__count { position: relative; z-index: 1; color: #d4dafa; }

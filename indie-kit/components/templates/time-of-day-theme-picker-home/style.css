@@ -51,7 +51,7 @@
 }
 .ik-time-of-day-theme-picker-home p { margin: 0; }
 .ik-time-of-day-theme-picker-home__header { text-align: center; border: 2px solid var(--ik-border); border-radius: var(--ik-radius); overflow: hidden; background: var(--ik-surface); }
-.ik-time-of-day-theme-picker-home__sky { position: relative; height: 96px; background: var(--ik-sky); overflow: hidden; transition: background 0.6s; }
+.ik-time-of-day-theme-picker-home__sky { position: relative; height: 120px; background: var(--ik-sky); overflow: hidden; transition: background 0.6s; }
 .ik-time-of-day-theme-picker-home__orb { position: absolute; left: var(--ik-orb-x); top: var(--ik-orb-y); width: 34px; height: 34px; margin: -17px 0 0 -17px; border-radius: 50%; background: var(--ik-orb); box-shadow: 0 0 22px 6px var(--ik-orb); transition: left 0.8s, top 0.8s, background 0.6s; }
 .ik-time-of-day-theme-picker-home__stars { position: absolute; inset: 0; opacity: var(--ik-stars); transition: opacity 0.8s; background: radial-gradient(#fff 1px, transparent 1.5px) 7px 9px / 37px 29px, radial-gradient(#cfd8ff 1px, transparent 1.5px) 21px 3px / 53px 41px; }
 .ik-time-of-day-theme-picker-home__skyline { position: absolute; left: 0; right: 0; bottom: 0; height: 26px; background: repeating-linear-gradient(90deg, #3a4a2c 0 22px, #2c3a22 22px 40px); clip-path: polygon(0 40%, 8% 40%, 8% 10%, 16% 10%, 16% 55%, 26% 55%, 26% 25%, 36% 25%, 36% 60%, 48% 60%, 48% 5%, 56% 5%, 56% 45%, 68% 45%, 68% 20%, 78% 20%, 78% 55%, 90% 55%, 90% 30%, 100% 30%, 100% 100%, 0 100%); opacity: 0.85; }
@@ -92,6 +92,11 @@
 @media (max-width: 420px) {
   .ik-time-of-day-theme-picker-home__nav ul { gap: 4px 18px; }
 }
+.ik-time-of-day-theme-picker-home__cottage { position: absolute; bottom: 0; left: 50%; transform: translateX(-50%); width: min(220px, 70%); height: auto; display: block; }
+.ik-time-of-day-theme-picker-home__steam { animation: ik-time-of-day-theme-picker-home-steam 2.4s ease-in-out infinite; }
+@keyframes ik-time-of-day-theme-picker-home-steam { 50% { transform: translateY(-2px); opacity: 0.4; } }
+.ik-time-of-day-theme-picker-home[data-ik-theme="minimal"] .ik-time-of-day-theme-picker-home__cottage { display: none; }
 @media (prefers-reduced-motion: reduce) {
+  .ik-time-of-day-theme-picker-home__steam { animation: none; }
   .ik-time-of-day-theme-picker-home, .ik-time-of-day-theme-picker-home * { transition: none !important; }
 }

@@ -8,7 +8,7 @@ One centred column with two pickers on top: seven complete themes (lofi city, ga
 [localghost.dev](https://localghost.dev): borrows the theme and time-of-day pickers that reskin the whole page, and the short column of nav list, recent posts, rings, badges and contact links. All text, names and art are invented.
 
 ## Anatomy
-- `__header`: `__sky` (`__orb`, `__stars`, `__skyline`), `__title`, `__tag`
+- `__header`: `__sky` (`__orb`, `__stars`, `__skyline`, `__cottage`: an inline-SVG workshop with a lit window and kettle steam that stops under reduced motion), `__title`, `__tag`
 - `__themes` (theme-switcher)
 - `__time` (new:time-of-day-picker)
 - `__nav` (navbar-button-row)

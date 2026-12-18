@@ -18,7 +18,9 @@
     "--ik-lines": "scanline opacity",
     "--ik-shadow": "edge shadow darkness",
     "--ik-pitch": "scanline spacing",
-    "--ik-font": "text font"
+    "--ik-font": "text font",
+    "--ik-bezel": "width of the plastic bezel",
+    "--ik-radius": "corner rounding of the tube"
   },
   "slots": ["card heading and text", "default strength (data-ik-strength)", "settings labels"],
   "js": true,

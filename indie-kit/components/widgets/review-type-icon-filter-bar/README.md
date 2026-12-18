@@ -33,3 +33,5 @@ Real buttons, `aria-pressed` for state, icon-only buttons carry labels, the coun
 - Recipe filter by meal with food icons.
 - Sticker-sheet filter in pastel kawaii.
 - Terminal-style `grep` prompt with green text buttons.
+
+From 640px wide the cards tighten (smaller padding and type) so all six fit a 600px-tall window.

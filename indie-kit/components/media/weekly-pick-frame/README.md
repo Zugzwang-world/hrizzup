@@ -15,6 +15,7 @@ Ours is an original rebuild of the idea, in our own code and art.
 - `__wall` - grid of `__prev`, `__frame` and `__next`
 - `__frame` holds `__mat` with one `__slide` per week (`data-ik-week`, `data-ik-title`, `data-ik-note`) and a brass `__plate` (`__week`, `__name`)
 - `__note` - caption line, `__dots` - position marker
+- two decorative fridge magnets drawn with `__frame::before` and `::after` (no markup, no motion)
 
 ## Customise
 | Token | Controls |

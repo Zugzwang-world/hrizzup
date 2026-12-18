@@ -40,3 +40,5 @@ Segments are `aria-hidden`; a visually hidden string holds the time. Buttons sho
 - Amber-on-black VCR display with a tiny "REC" dot.
 - Pink translucent jelly watch with a matching strap.
 - A kitchen-oven clock with a cooking timer button.
+
+The demo page sets the watch on a bedside shelf at night (lamp, wallpaper, water glass), drawn in CSS gradients on the stage only.

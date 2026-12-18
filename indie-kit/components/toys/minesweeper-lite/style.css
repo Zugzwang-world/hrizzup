@@ -144,3 +144,21 @@
 }
 .ik-minesweeper-lite__flagmode[aria-pressed="true"] { border-color: var(--ik-darkest) var(--ik-light) var(--ik-light) var(--ik-darkest); background: #e6e6a8; }
 .ik-minesweeper-lite__msg { margin: 0; flex: 1 1 90px; font-size: 13px; }
+
+/* Polish (demo only): a desk-scene around the window, a taskbar strip and two drawn icons. */
+.ik-demo__stage { position: relative; padding-bottom: 40px; }
+.ik-demo__stage::after {
+  content: "\25A0  Begin     |     Mine Patrol 3.1                         4:07 PM";
+  position: absolute; left: 0; right: 0; bottom: 0; height: 28px; overflow: hidden; white-space: pre;
+  box-sizing: border-box; padding: 6px 10px; font: bold 12px Tahoma, Verdana, sans-serif; color: #000;
+  background: #c6c6c6; border-top: 2px solid #fff; box-shadow: inset 0 -2px 0 #808080;
+}
+.ik-demo__stage::before {
+  content: ""; position: absolute; top: 18px; left: 18px; width: 34px; height: 30px;
+  background:
+    linear-gradient(#ffe07a, #f0b93a) 0 8px / 34px 22px no-repeat,
+    linear-gradient(#f0b93a, #f0b93a) 0 2px / 14px 8px no-repeat;
+  filter: drop-shadow(2px 2px 0 rgba(0, 0, 0, 0.35));
+  box-shadow: 0 64px 0 -2px #fff, 0 66px 0 0 #3a3a3a;
+}
+@media (max-width: 560px) { .ik-demo__stage::before { display: none; } }

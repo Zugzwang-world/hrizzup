@@ -90,3 +90,25 @@
 @media (prefers-reduced-motion: reduce) {
   .ik-clock-digital-lcd__screen { transition: none; }
 }
+/* Demo scene: a bedside shelf at night, wallpaper behind, the watch propped on a felt stand */
+.ik-demo__stage {
+  background:
+    linear-gradient(180deg, transparent 0 74%, #5a3a22 74% 76%, #7a4f2e 76% 100%),
+    radial-gradient(circle at 18% 22%, rgba(255, 214, 140, .35) 0 14%, transparent 34%),
+    repeating-linear-gradient(90deg, #2f3a4a 0 28px, #34415a 28px 56px);
+  position: relative;
+}
+.ik-demo__stage::before {
+  content: ""; position: absolute; left: 6%; top: 8%; width: 70px; height: 92px;
+  border-radius: 50% 50% 8px 8px / 60% 60% 8px 8px;
+  background: radial-gradient(circle at 50% 70%, #ffe7a8, #e8a94a 70%);
+  box-shadow: 0 0 60px 20px rgba(255, 200, 110, .35);
+}
+.ik-demo__stage::after {
+  content: ""; position: absolute; right: 8%; bottom: 25%; width: 54px; height: 64px;
+  background: linear-gradient(#cfd8c4, #9fae92); border: 3px solid #1d2026; border-radius: 4px 4px 12px 12px;
+}
+.ik-demo__stage > * { position: relative; z-index: 1; }
+@media (min-width: 700px) and (min-height: 520px) {
+  .ik-demo__stage .ik-clock-digital-lcd { zoom: 1.12; }
+}

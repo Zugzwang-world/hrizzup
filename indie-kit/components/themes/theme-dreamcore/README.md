@@ -14,6 +14,9 @@ Common indie-web pattern; no single source.
 - `__body` - the two columns: `__main` (`__about`, `__updates`) and `__side` (`__status`, `__badges`, `__counter`)
 - `__box` - the shared panel class; `__heading`, `__link`, `__badge`, `__count`, `__footer`
 
+- `.ik-theme-dreamcore__photo`: a tilted snapshot card with a CSS-drawn tiled indoor pool and an italic caption.
+- `.ik-theme-dreamcore__button`: a pale pill button with a warm halo that brightens on hover (no transition under reduced motion).
+
 ## Customise
 | Token | Controls |
 |---|---|

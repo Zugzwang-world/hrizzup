@@ -124,3 +124,16 @@
   .ik-welcome-whats-going-on__flower,
   .ik-welcome-whats-going-on__intro--swap { animation: none; }
 }
+
+/* Pressed sprigs taped into two corners, and a strip of masking tape on top. */
+.ik-welcome-whats-going-on::before,
+.ik-welcome-whats-going-on::after {
+  content: "";
+  position: absolute;
+  width: clamp(54px, 14vw, 96px);
+  aspect-ratio: 1;
+  pointer-events: none;
+  background: no-repeat center / contain url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 60 60'%3E%3Cpath d='M6 54 C20 40 34 26 54 6' stroke='%234e7a3c' stroke-width='2' fill='none'/%3E%3Cg fill='%238eaa78' stroke='%234e7a3c' stroke-width='1'%3E%3Cellipse cx='16' cy='38' rx='7' ry='3.5' transform='rotate(-70 16 38)'/%3E%3Cellipse cx='24' cy='42' rx='7' ry='3.5' transform='rotate(10 24 42)'/%3E%3Cellipse cx='28' cy='24' rx='7' ry='3.5' transform='rotate(-70 28 24)'/%3E%3Cellipse cx='36' cy='30' rx='7' ry='3.5' transform='rotate(10 36 30)'/%3E%3C/g%3E%3Ccircle cx='50' cy='10' r='5' fill='%23f2a7b8' stroke='%23c76f86'/%3E%3Ccircle cx='50' cy='10' r='2' fill='%23f6d56a'/%3E%3C/svg%3E");
+}
+.ik-welcome-whats-going-on::before { left: 18px; bottom: 18px; }
+.ik-welcome-whats-going-on::after { right: 18px; top: 18px; transform: rotate(180deg); }

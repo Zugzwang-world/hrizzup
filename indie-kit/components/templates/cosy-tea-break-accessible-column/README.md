@@ -9,7 +9,7 @@ A starter page for a writer or hobbyist who wants a quiet front door that anyone
 
 ## Anatomy
 1. `__skip` - visible "jump to navigation" link (`skip-to-nav-link`, a new kit pattern)
-2. `__header` - cup drawing, title and tagline
+2. `__header` - cup drawing, title and tagline on a little tea tray card with a scalloped gingham cloth edge
 3. `__nav` - four link clusters (`navbar-button-row`)
 4. `__updates` - recent updates with an RSS link (`changelog-update-log`)
 5. `__listening` - album art and credits, no player (`now-playing-card`), then `__tracks`, three earlier plays with weekdays (`recent-tracks-list`)

@@ -177,5 +177,5 @@ node tools/build-artifact.mjs
 - Some CSS drawings follow the general look of an era's hardware and software (handheld consoles,
   pocket players, 1990s desktops). Reviewers redrew the ones that read as one specific product;
   look again before using any of them commercially.
-- The last 36 components and 15 templates had one review pass and a phone look; only the ten
-  weakest of them got a polish pass.
+- The last 60 components and templates built (the final two rounds) had one review pass and a
+  phone look; only the weakest ten of them also got a polish pass.

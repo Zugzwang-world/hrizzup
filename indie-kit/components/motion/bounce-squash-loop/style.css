@@ -18,11 +18,15 @@
 .ik-demo__btn { font: bold 15px "Courier New", Courier, monospace; color: #111; background: #ffdf3d; border: 3px solid #111; padding: 6px 14px; cursor: pointer; box-shadow: 3px 3px 0 #111; }
 .ik-demo__btn:focus-visible, .ik-demo__cta:focus-visible { outline: 3px solid #e63946; outline-offset: 3px; }
 .ik-demo__grid { flex: 1; display: grid; grid-template-columns: repeat(auto-fit, minmax(min(100%, 300px), 1fr)); gap: 18px; }
-.ik-demo__card { margin: 0; display: flex; flex-direction: column; min-height: 260px; background: #fffdf5; border: 3px solid #111; box-shadow: 5px 5px 0 #111; }
+.ik-demo__card { margin: 0; display: flex; flex-direction: column; min-height: 300px; background: #fffdf5; border: 3px solid #111; box-shadow: 5px 5px 0 #111; }
 .ik-demo__card:nth-child(odd) { transform: rotate(-0.6deg); }
 .ik-demo__card:nth-child(even) { transform: rotate(0.6deg); }
 .ik-demo__court { position: relative; flex: 1; display: flex; flex-direction: column; justify-content: flex-end; align-items: center; padding: 20px 12px 26px; }
 .ik-demo__court::after { content: ""; position: absolute; left: 12px; right: 12px; bottom: 26px; height: 0; border-top: 4px solid #111; }
+.ik-demo__court::before { content: ""; position: absolute; left: 50%; bottom: 22px; width: 70px; height: 10px; margin-left: -35px; border-radius: 50%; background: #11111133; }
+.ik-demo__note { position: absolute; top: 10px; left: 12px; right: 12px; margin: 0; font: italic 14px Georgia, "Times New Roman", serif; color: #333; text-align: left; }
+.ik-demo__note b { font-style: normal; background: #ffdf3d; padding: 0 3px; }
+.ik-demo__foot { margin: 0; font-size: 13px; color: #333; background: #fffdf5; border: 2px dashed #111; padding: 6px 10px; }
 .ik-demo__label { padding: 5px 10px; font-size: 13px; text-transform: uppercase; letter-spacing: 0.12em; border-top: 3px solid #111; background: #e63946; color: #fff; }
 .ik-demo__ball { display: block; width: clamp(54px, 11vw, 72px); aspect-ratio: 1; border-radius: 50%; background: radial-gradient(circle at 32% 30%, #ff9aa2 0 12%, #e63946 14%); border: 4px solid #111; }
 .ik-demo__logo { margin: 0 0 4px; font: bold clamp(44px, 9vw, 70px) Impact, "Arial Narrow Bold", sans-serif; letter-spacing: 0.05em; color: #ffdf3d; -webkit-text-stroke: 3px #111; paint-order: stroke fill; text-shadow: 4px 4px 0 #111; }

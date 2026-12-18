@@ -2,7 +2,7 @@
 Dozens of glowing dots that wander over a dusk meadow, pulsing slowly and scattering when the pointer comes near.
 
 ## What it is
-A summer-evening background. A single soft sprite is drawn once and stamped for each firefly with additive blending. Each bug steers lazily on two slow waves and has its own pulse: mostly dim, brightening to a glow at the peak, never faster than one beat every couple of seconds. Tree and grass silhouettes sit behind and in front of the canvas for depth.
+A summer-evening background. A single soft sprite is drawn once and stamped for each firefly with additive blending. Each bug steers lazily on two slow waves and has its own pulse: mostly dim, brightening to a glow at the peak, never faster than one beat every couple of seconds. Tree and grass silhouettes sit behind and in front of the canvas for depth, under a still, CSS-only sky: a haloed moon, a few fixed stars (`::before`) and a faint green glow over the meadow.
 
 ## Seen on
 Common indie-web pattern; no single source.

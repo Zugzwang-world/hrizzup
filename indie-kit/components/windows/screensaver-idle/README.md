@@ -36,3 +36,5 @@ The screen is focusable and any key wakes it; settings are real radios and a sel
 - A flying-toasters-style parade of your own tiny pixel sprites.
 - A "pipes" line-drawing saver in neon on black.
 - A site-wide idle mode that fades the page into a slow clock after one minute.
+
+While asleep the saver canvas runs at 80% opacity, so the desktop shows through faintly like a phosphor afterimage.

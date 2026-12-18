@@ -6,7 +6,7 @@
   padding: clamp(12px, 3vw, 32px) max(12px, calc((100% - 880px) / 2));
   display: grid;
   align-content: center;
-  grid-template-columns: repeat(auto-fit, minmax(min(100%, 380px), 1fr));
+  grid-template-columns: repeat(auto-fit, minmax(min(100%, 250px), 1fr));
   gap: clamp(14px, 3vw, 28px);
   background-color: #b07d4f;
   background-image:
@@ -130,6 +130,56 @@
 }
 .ik-quote-block-set--chalk::before { font-size: 34px; top: 10px; }
 .ik-quote-block-set--chalk .ik-quote-block-set__text p { font-style: normal; }
+
+/* Pixel bubble: chunky speech balloon with a stepped tail */
+.ik-quote-block-set--bubble {
+  --ik-font: "Trebuchet MS", Verdana, sans-serif;
+  --ik-bg: #fffdf2;
+  --ik-text: #1d2a5c;
+  --ik-cite: #8a2a12;
+  --ik-border: #1d2a5c;
+  --ik-accent: #f0703a;
+  --ik-mark: "\2665";
+  --ik-size: clamp(16px, 3vw, 19px);
+  margin-bottom: 18px;
+  border-width: 4px;
+  box-shadow: 0 0 0 4px var(--ik-bg), 0 0 0 8px var(--ik-border), 6px 8px 0 4px rgba(29, 42, 92, 0.45);
+}
+.ik-quote-block-set--bubble::before { font-size: 30px; top: 8px; }
+.ik-quote-block-set--bubble::after {
+  content: "";
+  position: absolute;
+  bottom: -26px;
+  left: 30px;
+  width: 8px;
+  height: 8px;
+  background: var(--ik-border);
+  box-shadow: 8px 0 var(--ik-border), 16px 0 var(--ik-border), 0 8px var(--ik-border), 8px 8px var(--ik-border), 0 16px var(--ik-border);
+}
+.ik-quote-block-set--bubble .ik-quote-block-set__text p { font-style: normal; font-weight: bold; }
+
+/* Cross-stitch sampler: aida cloth with a stitched hem */
+.ik-quote-block-set--stitch {
+  --ik-font: Georgia, "Times New Roman", serif;
+  --ik-bg: #f6f1e3;
+  --ik-text: #3d2a52;
+  --ik-cite: #8b1f3b;
+  --ik-border: #a7465f;
+  --ik-accent: #2f6b45;
+  --ik-mark: "\2740";
+  border: 10px solid #d9b98a;
+  outline: 2px dashed var(--ik-border);
+  outline-offset: -8px;
+  box-shadow: 4px 5px 0 rgba(60, 30, 10, 0.45);
+  background-image:
+    linear-gradient(90deg, rgba(120, 100, 70, 0.12) 1px, transparent 1px),
+    linear-gradient(rgba(120, 100, 70, 0.12) 1px, transparent 1px);
+  background-size: 6px 6px;
+  transform: rotate(0.8deg);
+}
+.ik-quote-block-set--stitch::before { font-size: 30px; top: 10px; left: 16px; }
+.ik-quote-block-set--stitch .ik-quote-block-set__text p { text-align: center; }
+.ik-quote-block-set--stitch .ik-quote-block-set__cite { text-align: center; }
 
 @keyframes ik-quote-block-set-blink {
   0%, 60% { opacity: 1; }

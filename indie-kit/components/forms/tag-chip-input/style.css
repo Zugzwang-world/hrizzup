@@ -23,6 +23,10 @@
   font-size: 16px;
 }
 .ik-demo__bar { margin: 0 0 12px; padding: 5px 10px; font-weight: bold; color: #fff; background: linear-gradient(#6a5acd, #3a2f66); }
+.ik-demo__scene { display: block; width: calc(100% - 28px); height: auto; max-height: 120px; margin: 0 14px 14px; border: 2px solid #3a2f66; box-sizing: border-box; }
+.ik-demo__bus { animation: ik-tag-chip-input-idle 1.4s ease-in-out infinite; }
+@keyframes ik-tag-chip-input-idle { 0%, 100% { transform: translateY(0); } 50% { transform: translateY(1px); } }
+@media (prefers-reduced-motion: reduce) { .ik-demo__bus { animation: none; } }
 .ik-demo__subject { margin: 0 14px 14px; padding: 6px 8px; background: #fff; border: 2px inset #b8aee0; }
 .ik-demo__mood { margin: 16px 14px 0; font-size: 14px; }
 .ik-demo .ik-tag-chip-input { margin: 0 14px; }

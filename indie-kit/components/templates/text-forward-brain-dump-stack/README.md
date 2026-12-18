@@ -8,7 +8,7 @@ A starter page for someone who wants a quiet, text-first home away from social f
 - [pirahxcx.neocities.org](https://pirahxcx.neocities.org) - borrows its structure and mood: one stack of sections between a stylised name at the top and bottom, with avatars, badge links, a brain-dump post list, an updates feed and self-built players. Ours is an original rebuild.
 
 ## Anatomy
-1. `__masthead` - spaced-letter name and motto
+1. `__masthead` - spaced-letter name, motto and a line-drawn bicycle doodle (`__doodle`)
 2. `__about` - text and four captioned avatars (`profile-card-oldsocial`)
 3. `__contact` - row of badge links (`contact-links-card`)
 4. `__braindump` - dated posts (`blog-post-list`)

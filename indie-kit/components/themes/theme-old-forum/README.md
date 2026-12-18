@@ -26,6 +26,10 @@ Common indie-web pattern; no single source.
 - `__digits`
 - `__footer`
 
+- `.ik-theme-old-forum__post`: a pinned post card, poster column (CSS-drawn avatar, rank, post count) beside the message and a dotted signature line.
+- `.ik-theme-old-forum__button`: the bevelled orange "Post new topic" button.
+- Topic rows carry a small CSS folder icon.
+
 ## Customise
 | Token | Controls |
 |---|---|

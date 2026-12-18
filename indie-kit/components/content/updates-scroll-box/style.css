@@ -1,6 +1,8 @@
 /* Demo backdrop: a vaporwave sunset with a perspective grid. */
 .ik-demo { margin: 0; }
 .ik-demo__stage {
+  position: relative;
+  overflow: hidden;
   min-height: 100vh;
   display: grid;
   place-items: center;
@@ -11,6 +13,32 @@
     repeating-linear-gradient(rgba(255, 255, 255, 0.12) 0 2px, transparent 2px 30px) 0 100% / 100% 38% no-repeat,
     linear-gradient(#2a1458 0%, #7a2a8f 45%, #ff6fa8 70%, #ffc27a 100%);
 }
+/* A striped setting sun and a scatter of pixel stars behind the box. */
+.ik-demo__stage::before {
+  content: "";
+  position: absolute;
+  left: 50%;
+  top: 50%;
+  width: min(520px, 90vw);
+  aspect-ratio: 1;
+  transform: translate(-50%, -46%);
+  border-radius: 50%;
+  background:
+    repeating-linear-gradient(transparent 0 58%, #7a2a8f 58% 61%, transparent 61% 66%, #7a2a8f 66% 70%, transparent 70% 76%, #7a2a8f 76% 81%, transparent 81% 100%),
+    linear-gradient(#ffe36e, #ff8a5c 70%, #ff5fa0);
+  box-shadow: 0 0 60px rgba(255, 200, 120, 0.55);
+}
+.ik-demo__stage::after {
+  content: "";
+  position: absolute;
+  inset: 0 0 50% 0;
+  pointer-events: none;
+  background:
+    radial-gradient(circle, #fff 0 1.5px, transparent 2px) 0 0 / 97px 71px,
+    radial-gradient(circle, #ffd6f0 0 1px, transparent 1.5px) 40px 30px / 61px 53px;
+  opacity: 0.7;
+}
+.ik-demo__stage > * { position: relative; z-index: 1; }
 
 /* Component */
 .ik-updates-scroll-box {
@@ -25,7 +53,7 @@
   --ik-window-height: clamp(280px, 52vh, 400px);
   --ik-speed: 26s;
   box-sizing: border-box;
-  width: min(580px, 100%);
+  width: min(640px, 100%);
   font-family: var(--ik-font);
   color: var(--ik-text);
   background: var(--ik-bg);
@@ -40,6 +68,7 @@
   padding: 6px 10px;
   color: var(--ik-head-text);
   background: var(--ik-head-bg);
+  background-image: repeating-linear-gradient(90deg, transparent 0 6px, rgba(42, 20, 88, 0.12) 6px 8px);
 }
 .ik-updates-scroll-box__head h2 { margin: 0; font-size: 15px; letter-spacing: 0.12em; }
 .ik-updates-scroll-box__toggle {
