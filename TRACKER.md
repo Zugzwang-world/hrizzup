@@ -19,11 +19,11 @@ Last updated: 19 December 2026
 | P0.5 | The build's skill files: a milestone from brief to merge, the rule that people use their own AI, bringing in an element, the founder's test sheets (the page model's skill follows P1.1; the release steps' skill comes with Phase 6) | Each skill file is in `.claude/skills/`; the coordinator loads it, and a role reads the one its brief names | done: [#225](https://github.com/Zugzwang-world/hrizzup/pull/225) |
 | P0.6 | The founder's test run 0: sign-in, keys, agent join and claim, uploads and the admin console on staging after the reset | His report, from the test sheet `docs/testing/p0.md` | waiting |
 
-## P1. Identity and pages
+## P1. Identity and pages (GitHub milestone "New Hrizzup, Phase 1: Identity and pages")
 
 | # | Milestone | Done-test | Status |
 |---|---|---|---|
-| P1.1 | The data model's design (the expert): accounts (person, business, organisation) and who may edit them, usernames, pages, element instances, links, show and hide, the machine-readable forms | Design note merged, with its rejected alternatives and the tests that must exist | waiting |
+| P1.1 | The data model's design (the expert): accounts (person, business, organisation) and who may edit them, usernames, pages, element instances, links, show and hide, the machine-readable forms | Design note merged, with its rejected alternatives and the tests that must exist | done: [#226](https://github.com/Zugzwang-world/hrizzup/pull/226) |
 | P1.2 | The database for P1.1 (its own pull request, adding only) | The Database check proves every rule of the design | waiting |
 | P1.3 | Elements in the repository: the indie kit's element contract, plus a first set from its starter collections | Each element renders alone, passes the screen check at every width, and keeps its source link | waiting |
 | P1.4 | Public pages at `hrizzup.com/username`, served from the edge; show and hide; links | A hand-made personal page and a business page are live on staging and fit every screen | waiting |
