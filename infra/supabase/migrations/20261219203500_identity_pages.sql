@@ -1739,7 +1739,11 @@ declare
   name_row identity.usernames;
   acct identity.accounts;
   pg identity.pages;
-  ver identity.page_versions;
+  ver_number integer;
+  ver_at timestamptz;
+  links_doc jsonb;
+  page_doc jsonb;
+  els jsonb;
   cur text;
   lnk jsonb;
   withheld uuid[];
@@ -1768,30 +1772,35 @@ begin
   if pg.live_version_id is null then
     return jsonb_build_object('found', false, 'reason', 'unpublished');
   end if;
-  select v.* into ver from identity.page_versions v where v.id = pg.live_version_id;
-  select x into lnk from jsonb_array_elements(ver.snapshot -> 'links') x where (x ->> 'slug') is not distinct from l limit 1;
+  -- Each part of the stored snapshot is read once, into its own variable, and never again (design 5.1): with a cached
+  -- generic plan, a read of the stored snapshot inside the elements' query would unpack all of it again for every element.
+  select v.number, v.published_at, v.snapshot -> 'links' into ver_number, ver_at, links_doc
+  from identity.page_versions v where v.id = pg.live_version_id;
+  select x into lnk from jsonb_array_elements(links_doc) x where (x ->> 'slug') is not distinct from l limit 1;
   if lnk is null then
     return jsonb_build_object('found', false, 'reason', 'no_link');
   end if;
+  select v.snapshot -> 'page', v.snapshot -> 'elements' into page_doc, els
+  from identity.page_versions v where v.id = pg.live_version_id;
   withheld := array(select e.id from identity.page_elements e where e.page_id = pg.id and (not e.shown or e.kind = 'for_you'));
   select a.* into acct from identity.accounts a where a.id = name_row.account_id;
 
   return jsonb_build_object(
     'found', true,
     'account', identity._account_view(acct),
-    'page', ver.snapshot -> 'page',
+    'page', page_doc,
     'link', jsonb_build_object('slug', lnk -> 'slug', 'title', lnk -> 'title', 'listed', lnk -> 'listed'),
     'links', coalesce((select jsonb_agg(jsonb_build_object('slug', x.value -> 'slug', 'title', x.value -> 'title') order by x.ord)
-                       from jsonb_array_elements(ver.snapshot -> 'links') with ordinality as x(value, ord)
+                       from jsonb_array_elements(links_doc) with ordinality as x(value, ord)
                        where (x.value ->> 'listed')::boolean), '[]'::jsonb),
     'elements', coalesce((
       select jsonb_agg(jsonb_build_object('id', x.value -> 'element', 'element', s.el -> 'element', 'version', s.el -> 'version',
                                           'kind', s.el -> 'kind', 'settings', s.el -> 'settings', 'layout', x.value -> 'layout')
                        order by x.ord)
       from jsonb_array_elements(lnk -> 'placements') with ordinality as x(value, ord)
-      cross join lateral (select (ver.snapshot -> 'elements') -> (x.value ->> 'element') as el) s
+      cross join lateral (select els -> (x.value ->> 'element') as el) s
       where s.el is not null and not ((x.value ->> 'element')::uuid = any (withheld))), '[]'::jsonb),
-    'version', jsonb_build_object('number', ver.number, 'published_at', private.utc(ver.published_at)));
+    'version', jsonb_build_object('number', ver_number, 'published_at', private.utc(ver_at)));
 end;
 $$;
 comment on function identity.public_page(text, text) is

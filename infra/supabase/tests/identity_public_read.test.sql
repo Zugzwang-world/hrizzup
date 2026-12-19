@@ -1,13 +1,15 @@
 -- Tests for migrations/*_identity_pages.sql, what visitors read (docs/design/data-model.md, sections 4.8, 4.11, 6.6 and 6.7): the answer
 -- to public_page (its shape, its elements in order, hidden and for-you elements withheld at once, draft changes waiting for a publish),
 -- every reason a page isn't found, a renamed account's redirect, held and deleted names, junk input, who may call it and the members-only
--- draft, and the directory (listed, claimed and live accounts only, newest first, a cursor, a capped size). Run by the Database check on
--- every pull request against a fresh database; everything runs in a transaction that is rolled back.
+-- draft, and the directory (listed, claimed and live accounts only, newest first, a cursor, a capped size), and last that a visit
+-- reads the stored snapshot a fixed number of times, whatever the page's size, under the generic plan a pooled connection keeps
+-- (design facts 24 and 25, edge case 59). Run by the Database check on every pull request against a fresh database; everything
+-- runs in a transaction that is rolled back.
 begin;
 create extension if not exists pgtap with schema extensions;
 set local search_path = extensions, public;
 
-select plan(83);
+select plan(86);
 
 -- Runs one query as the app's own role, signed in as `account` (null: nobody), with `api_key` as the key that signed the
 -- request (null: none), and gives back its one value as text.
@@ -538,6 +540,61 @@ select is(
   'and once unlisted it is no longer in the directory, though its page still answers'
 );
 select is(pg_temp.why('read_shop'), 'found', '(its page still answers)');
+
+-- Reads that don't grow with the page -----------------------------------------------------------------------------------------------
+-- A pooled connection keeps one generic plan for each statement of a function, and in it an expression runs once for every row. A
+-- stored jsonb column read there (the page's snapshot, unpacked whole each time) cost a visit 1,421 block fetches against 56 for a
+-- page of one element, so a visit is counted in blocks fetched from the snapshots' TOAST table, which can't flake as a timing can.
+set local plan_cache_mode = force_generic_plan;
+
+-- The blocks a statement fetches from identity.page_versions' TOAST table, where a snapshot is stored.
+create function pg_temp.snapshot_reads(query text)
+returns bigint
+language plpgsql
+as $$
+declare
+  toast oid := (select c.reltoastrelid from pg_catalog.pg_class c where c.oid = 'identity.page_versions'::regclass);
+  before bigint := pg_catalog.pg_stat_get_xact_blocks_fetched(toast);
+begin
+  execute query;
+  return pg_catalog.pg_stat_get_xact_blocks_fetched(toast) - before;
+end $$;
+
+-- Sign-in 4 owns the business "read_wide": 40 elements on its root link, each with 960 characters of hex (which barely compresses,
+-- so the snapshot is stored out of line), and a link "one" holding only the first.
+create temporary table wide on commit drop as
+  select pg_temp.q(4, format('identity.create_account(%L, %L, %L, %L)', pg_temp.req(5), 'business', 'read_wide', 'Wide Page')) as a;
+insert into fx
+select 'wide_page', (a #>> '{page,id}')::uuid from wide;
+select pg_temp.add(
+  'wide' || i, 'for_visitors', null,
+  (select jsonb_build_object('tokens', '{}'::jsonb, 'slots', jsonb_build_object('s', string_agg(md5(i || '/' || g), '' order by g)))::text
+   from generate_series(1, 30) g),
+  4, pg_temp.f('wide_page'))
+from generate_series(1, 40) i;
+select pg_temp.q(4, format('identity.add_link(%s, %L, %L, %L, true)', pg_temp.rid(), pg_temp.f('wide_page'), 'one', 'One'));
+select pg_temp.q(4, format('identity.place_element(%s, %L, %L, null)', pg_temp.rid(),
+  (select l.id from identity.links l where l.page_id = pg_temp.f('wide_page')::uuid and l.slug = 'one'), pg_temp.id('wide1')));
+select pg_temp.pub(4, pg_temp.f('wide_page'));
+
+select cmp_ok(
+  pg_temp.snapshot_reads(format($q$select v.snapshot -> 'format' from identity.page_versions v
+                                   where v.id = (select p.live_version_id from identity.pages p where p.id = %L)$q$, pg_temp.f('wide_page'))),
+  '>', 0::bigint,
+  'one read of the live snapshot fetches blocks, so the snapshot is stored out of line and the count can see reads'
+);
+select is(
+  pg_temp.snapshot_reads($q$select identity.public_page('read_wide', null)$q$),
+  pg_temp.snapshot_reads($q$select identity.public_page('read_wide', 'one')$q$),
+  'a visit to the link with 40 elements fetches exactly as many blocks as a visit to the link with 1'
+);
+select cmp_ok(
+  pg_temp.snapshot_reads($q$select identity.public_page('read_wide', null)$q$),
+  '<=',
+  3 * pg_temp.snapshot_reads(format($q$select v.snapshot -> 'format' from identity.page_versions v
+                                       where v.id = (select p.live_version_id from identity.pages p where p.id = %L)$q$, pg_temp.f('wide_page'))),
+  'and a visit reads the stored snapshot at most three times: its links, its page and its elements, one read each'
+);
 
 select * from finish();
 rollback;
