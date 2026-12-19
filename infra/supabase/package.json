@@ -9,6 +9,8 @@
     "db:stop": "python3 ../slots/slot db stop"
   },
   "devDependencies": {
+    "@hrizzup/core": "workspace:*",
+    "@hrizzup/db": "workspace:*",
     "@hrizzup/tsconfig": "workspace:*",
     "@types/node": "^24.10.0",
     "@types/pg": "^8.15.0",
