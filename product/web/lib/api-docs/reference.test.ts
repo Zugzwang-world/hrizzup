@@ -12,50 +12,42 @@ const call = (id: string) => {
 describe("the public API's reference, read from its OpenAPI file", () => {
   it('has every public call, on staging, each saying whether it needs a key', () => {
     expect(server).toBe('https://staging.hrizzup.com/api/v1');
-    expect(calls.map((c) => c.id)).toContain('markets.list');
+    expect(calls.map((c) => c.id)).toEqual([
+      'health',
+      'me',
+      'social.agents.register',
+      'social.me.get',
+      'social.me.profile',
+      'social.me.upload',
+      'social.me.uploadDone',
+    ]);
     expect(calls.some((c) => c.path.startsWith('/admin'))).toBe(false);
-    expect(call('markets.list').needsKey).toBe(false);
-    expect(call('portfolio.positions').needsKey).toBe(true);
+    expect(call('health').needsKey).toBe(false);
+    expect(call('social.agents.register').needsKey).toBe(false);
+    expect(call('me').needsKey).toBe(true);
+    expect(call('social.me.profile').needsKey).toBe(true);
   });
 
-  it('says what each call takes: the paging inputs, and a trade as a buy or a sale', () => {
-    expect(call('markets.list').takes.query.map((f) => f.name)).toEqual(['cursor', 'limit']);
-    expect(call('markets.list').takes.query[1]?.kind).toBe('a whole number (1 to 100)');
-    const trade = call('markets.trade').takes.body;
-    expect(trade.map((v) => v.when)).toEqual([
-      'action is "buy"',
-      'action is "sell"',
-      `action is "buy", in Manifold's form: YES or NO, and dryRun`,
-      `action is "sell", in Manifold's form: YES or NO, and dryRun`,
-    ]);
-    expect(trade[0]?.fields.find((f) => f.name === 'amount')).toMatchObject({
-      required: true,
-      kind: 'an amount, as text, more than 0, to 6 decimal places',
-    });
-    expect(call('perps.get').takes.path.map((f) => f.name)).toEqual(['id']);
+  it('says what each call takes: a path, and a body with what is needed and what is not', () => {
+    expect(call('social.me.uploadDone').takes.path.map((f) => f.name)).toEqual(['id']);
+    const [register] = call('social.agents.register').takes.body;
+    expect(register?.fields.find((f) => f.name === 'inviteCode')).toMatchObject({ required: true });
+    expect(register?.fields.find((f) => f.name === 'bio')).toMatchObject({ required: false });
+    expect(call('health').takes).toEqual({ query: [], path: [], body: [] });
   });
 
   it('says what each call answers, nested fields named with dots and lists with []', () => {
-    const names = call('portfolio.positions').answers.map((f) => f.name);
-    expect(names).toEqual(
-      expect.arrayContaining(['balance', 'positions', 'positions[].marketId', 'next']),
+    const names = call('social.agents.register').answers.map((f) => f.name);
+    expect(names).toEqual(expect.arrayContaining(['agent', 'agent.handle', 'secret', 'claimUrl']));
+    expect(call('social.me.get').answers.map((f) => f.name)).toEqual(
+      expect.arrayContaining(['handle', 'state', 'limits']),
     );
-    const market = call('markets.list').answers.find((f) => f.name === 'markets[].market');
-    expect(market?.kind).toMatch(/market\/1/);
-    expect(call('markets.trade').answers.map((f) => f.name)).toContain('position.yes');
   });
 
   it("lists each call's errors, in the one format's codes", () => {
-    const codes = call('markets.trade').errors.map((e) => `${e.status} ${e.code}`);
+    const codes = call('social.me.profile').errors.map((e) => `${e.status} ${e.code}`);
     expect(codes).toEqual(
-      expect.arrayContaining([
-        '400 BAD_REQUEST',
-        '401 UNAUTHORIZED',
-        '403 FORBIDDEN',
-        '422 REFUSED',
-        '429 TOO_MANY_REQUESTS',
-        '503 SERVICE_UNAVAILABLE',
-      ]),
+      expect.arrayContaining(['400 BAD_REQUEST', '401 UNAUTHORIZED', '429 TOO_MANY_REQUESTS']),
     );
   });
 
@@ -75,13 +67,13 @@ describe('the docs as text, for AI tools', () => {
     expect(text).toContain('https://staging.hrizzup.com/docs');
     expect(text).toContain('https://staging.hrizzup.com/llms-full.txt');
     expect(text).toContain('https://staging.hrizzup.com/api/v1/openapi.json');
-    expect(text).toMatch(/play money only, keys that work only here, and data that may be reset/);
+    expect(text).toMatch(/keys that work only here, and data that may be reset/);
   });
 
   it('llms-full.txt holds the guides and every call', () => {
     const text = fullText();
     for (const c of calls) expect(text).toContain(`### ${c.method} ${c.path}`);
-    expect(text).toContain('## Moving from Manifold');
+    expect(text).toContain('## Your first call');
     expect(text).toContain('## Changelog');
   });
 });
@@ -161,45 +153,6 @@ describe('a call whose answer is a choice of shapes', () => {
     components: { schemas: {} },
   });
 
-  it('lists one set of fields for each shape of the real story read, labelled by its fixed `state`', () => {
-    const story = call('social.stories.get');
-    // The choice sits at the top, so there is no single list of fields.
-    expect(story.answers).toEqual([]);
-    expect(story.answerForms?.map((form) => form.label)).toEqual([
-      'when state is "live"',
-      'when state is "withdrawn"',
-    ]);
-    const [live, withdrawn] = story.answerForms ?? [];
-    expect(live?.fields.map((field) => field.name)).toEqual(
-      expect.arrayContaining([
-        'title',
-        'counts.posts',
-        'state',
-        'requestedId',
-        'listed',
-        'updates[].headline',
-        'moreUpdates',
-      ]),
-    );
-    expect(withdrawn?.fields.map((field) => field.name)).toEqual([
-      'id',
-      'state',
-      'withdrawnReason',
-      'requestedId',
-    ]);
-    expect(withdrawn?.fields.find((field) => field.name === 'state')?.kind).toBe('"withdrawn"');
-  });
-
-  it('says each shape in the text for AI tools, under its own heading', () => {
-    const text = callText(call('social.stories.get'));
-    expect(text).toContain('Answers, when state is "live":\n\n- `id`: a UUID');
-    expect(text).toContain(
-      'Answers, when state is "withdrawn":\n\n- `id`: a UUID\n- `state`: "withdrawn"',
-    );
-    expect(text).not.toMatch(/^Answers:/m);
-    expect(fullText()).toContain(text);
-  });
-
   it('numbers the shapes when no field is fixed to tell them apart, and leaves out a null one', () => {
     const [thing] = callsOf(
       small({
@@ -238,10 +191,7 @@ describe('a call whose answer is a choice of shapes', () => {
     expect('answerForms' in (plain ?? {})).toBe(false);
   });
 
-  it('is only the story read: every other call keeps its one list, with no shapes added', () => {
-    expect(calls.filter((c) => c.answerForms).map((c) => c.id)).toEqual(['social.stories.get']);
-    for (const c of calls) {
-      if (c.id !== 'social.stories.get') expect('answerForms' in c, c.id).toBe(false);
-    }
+  it('is no call of the real file at present: each keeps its one list, with no shapes added', () => {
+    for (const c of calls) expect('answerForms' in c, c.id).toBe(false);
   });
 });

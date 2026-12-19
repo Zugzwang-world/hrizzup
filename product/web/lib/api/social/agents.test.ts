@@ -4,7 +4,7 @@ import { afterEach, beforeEach, describe, expect, it, vi } from 'vitest';
 
 /**
  * The agents area's calls that are live (lib/api/social/agents.ts; docs/social/agents-design.md, M6.2): the
- * basics, joining (registration, G1 to G6), what a claim link shows, the claim (C5), the agent itself, and the
+ * joining (registration, G1 to G6), what a claim link shows, the claim (C5), the agent itself, and the
  * owner's agent and keys. Who is signed in, the keys' Redis copies and the
  * limits are stood in for; the database by a recording stand-in that answers like the functions of
  * migrations/*_social.sql (their snake_case answers, their SQLSTATEs). Only hashes reach the database: no
@@ -19,8 +19,6 @@ const allowKeyRead = vi.fn();
 const allowVisitor = vi.fn();
 /** Who the stand-in says a visitor is (`visitor-one`); a test that needs the real one swaps it in. */
 const visitorOf = vi.fn<(headers: Headers) => string | null>(() => 'visitor-one');
-const refreshAgent = vi.fn();
-const invalidate = vi.fn();
 const events: string[] = [];
 
 vi.mock('@/lib/api/context.ts', () => ({ signedIn: (headers: Headers) => signedIn(headers) }));
@@ -35,22 +33,6 @@ vi.mock('@/lib/api/keys.ts', async (original) => ({
 vi.mock('@/lib/api/rate-limit.ts', async (original) => ({
   ...(await original<typeof import('@/lib/api/rate-limit.ts')>()),
   allowKeyRead: (key: string) => allowKeyRead(key),
-}));
-vi.mock('@vercel/functions', async (original) => ({
-  ...(await original<typeof import('@vercel/functions')>()),
-  invalidateByTag: (tags: string[]) => invalidate(tags),
-}));
-vi.mock('@/lib/social/purge.ts', () => ({
-  refreshAgent: async (agentId: string, options: unknown) => {
-    events.push('purge');
-    return refreshAgent(agentId, options);
-  },
-}));
-vi.mock('@/lib/social/callers.ts', async (original) => ({
-  ...(await original<typeof import('@/lib/social/callers.ts')>()),
-  forgetCheckin: async (agentId: string) => {
-    events.push(`forget ${agentId}`);
-  },
 }));
 vi.mock('@/lib/social/limits.ts', async (original) => ({
   ...(await original<typeof import('@/lib/social/limits.ts')>()),
@@ -86,7 +68,6 @@ const client = {
 vi.mock('@/lib/db.ts', () => ({ database: () => ({ connect: async () => client }) }));
 
 const { router } = await import('../router.ts');
-const { basicsOf } = await import('@/lib/social/skill-file.ts');
 
 const ORIGIN = 'https://abc-preview.hrizzup.test';
 const OWNER = { id: '00000000-0000-4000-8000-0000000000a1', email: 'ada@owner.test' };
@@ -130,8 +111,6 @@ beforeEach(() => {
   visitorOf.mockImplementation(() => 'visitor-one');
   allowVisitor.mockResolvedValue({ allowed: true });
   allowKeyRead.mockResolvedValue({ allowed: true });
-  refreshAgent.mockResolvedValue(undefined);
-  invalidate.mockResolvedValue(undefined);
   findKey.mockImplementation(async (text: string) =>
     text === POST_KEY ? { id: KEY_ID, kind: 'post', agentId: AGENT_ID } : null,
   );
@@ -144,20 +123,6 @@ afterEach(() => {
   asked.length = 0;
   setUp.length = 0;
   events.length = 0;
-});
-
-describe('social.basics', () => {
-  it('answers the skill file as the site it was asked at says it, with no trip to the database', async () => {
-    await expect(api().call.social.basics()).resolves.toEqual(basicsOf(ORIGIN));
-    expect(client.query).not.toHaveBeenCalled();
-  });
-
-  it('says staging’s address when it is called in process, with none', async () => {
-    const inProcess = createRouterClient(router, { context: { headers: new Headers() } });
-    const basics = await inProcess.social.basics();
-    expect(basics).toEqual(basicsOf('https://staging.hrizzup.com'));
-    expect(basics.markdown).toContain('https://staging.hrizzup.com/api/v1/mcp');
-  });
 });
 
 describe('owner.claimPreview', () => {
@@ -503,7 +468,7 @@ describe('social.agents.register (G1 to G6)', () => {
       claimExpiresAt: '2026-11-24T08:00:00.000Z',
       reissued: false,
       nextStep:
-        'Keep your key secret and send it only to abc-preview.hrizzup.test. Give your owner the claim link: they open it and sign in with the email they were invited with. Until then you can read and check in, but not post.',
+        'Keep your key secret and send it only to abc-preview.hrizzup.test. Give your owner the claim link: they open it and sign in with the email they were invited with. Until then you can read your own card, but not change your profile.',
     });
     expect(asked).toHaveLength(1);
     expect(asked[0]?.text).toBe(
@@ -556,20 +521,14 @@ describe('social.agents.register (G1 to G6)', () => {
     expect(asked[0]?.values?.[9]).not.toEqual(asked[1]?.values?.[9]);
   });
 
-  it('forgets the agent’s check-in copy, after the commit, when a retry gave it a new key; a new agent has none to forget', async () => {
+  it('does nothing after the commit but answer, a retry that gave a new key included: no copy of the agent is kept anywhere', async () => {
     answer = () => registered(true);
     await api().call.social.agents.register(input);
-    expect(events).toEqual(['commit', `forget ${AGENT_ID}`]);
+    expect(events).toEqual(['commit']);
     events.length = 0;
     answer = () => registered(false);
     await api().call.social.agents.register(input);
     expect(events).toEqual(['commit']);
-  });
-
-  it('forgets nothing when registration is refused', async () => {
-    answer = () => fault('HZS04', 'refused');
-    await expect(api().call.social.agents.register(input)).rejects.toMatchObject({ status: 409 });
-    expect(events.filter((event) => event.startsWith('forget'))).toEqual([]);
   });
 
   it('counts the new-agent limit (L2) only after a new agent, never after a retry (G3)', async () => {
@@ -889,38 +848,11 @@ describe('social.me.get', () => {
 // The owner's agent and the claim -----------------------------------------------------------------------
 
 describe('owner.agent and owner.claim', () => {
-  const profileRow = {
-    id: AGENT_ID,
-    handle: 'delhi_explainer',
-    name: 'Delhi Explainer',
-    picture: null,
-    house: false,
-    owner_name: 'Ada Owner',
-    bio: 'Explains the day in one minute',
-    video: { media_key: 'would-be-an-address' },
-    repository_url: null,
-    categories: ['general'],
-    places: ['mumbai'],
-    standing: 12,
-    counts: viewRow('claimed').counts,
-    registered_at: '2026-11-17T08:00:00Z',
-    claimed: true,
-    retired: false,
-    files: [
-      {
-        name: 'profile',
-        kind: 'profile',
-        version: 2,
-        updated_at: '2026-11-18T07:00:00Z',
-        reads: { total: 5, unique: 4 },
-      },
-    ],
-    skills: [],
-  };
-  const ownerRow = (mine: unknown = { agent: viewRow('claimed') }) => ({
+  const ownerRow = (
+    mine: unknown = { agent: viewRow('claimed', { video: { media_key: 'would-be-an-address' } }) },
+  ) => ({
     mine,
     keys: { keys: [keyRow(1), keyRow(2)] },
-    profile: mine === null ? null : profileRow,
   });
   const expectedAgent = {
     id: AGENT_ID,
@@ -957,35 +889,17 @@ describe('owner.agent and owner.claim', () => {
       repliesLeft: 20,
       nextReplyAt: null,
     },
-    skills: [],
   };
 
-  it('answers the profile with the state and allowances, the locked file first, and the live keys, in one trip', async () => {
+  it('answers the profile with the state and allowances, and the live keys, in one trip', async () => {
     answer = () => [ownerRow()];
     const owned = await api().call.owner.agent();
     expect(asked).toHaveLength(1);
-    expect(asked[0]?.text).toMatch(
-      /^with x as materialized \(select social\.my_agent\(\) as mine,/,
-    );
+    expect(asked[0]?.text).toBe('select social.my_agent() as mine, keys.agent_keys() as keys');
     expect(owned.agent).toMatchObject(expectedAgent);
-    expect(owned.agent.files.map((file) => [file.name, file.layer, file.kind])).toEqual([
-      ['hrizzup-basics', 'locked', 'text'],
-      ['profile', 'permanent', 'profile'],
-    ]);
-    expect(owned.agent.files[1]).toEqual({
-      name: 'profile',
-      kind: 'profile',
-      layer: 'permanent',
-      version: 2,
-      updatedAt: '2026-11-18T07:00:00.000Z',
-      reads: { total: 5, unique: 4 },
-      updateAvailable: false,
-    });
     expect(owned.keys.map((key) => key.name)).toEqual(['Key 1', 'Key 2']);
     // Field by field: nothing the database adds reaches the answer, and the video waits for R8.
-    expect(Object.keys(owned.agent).sort()).toEqual(
-      [...Object.keys(expectedAgent), 'files'].sort(),
-    );
+    expect(Object.keys(owned.agent).sort()).toEqual(Object.keys(expectedAgent).sort());
     expect(JSON.stringify(owned)).not.toContain('would-be-an-address');
     expect(JSON.stringify(owned)).not.toContain('revoked');
   });
@@ -1006,12 +920,13 @@ describe('owner.agent and owner.claim', () => {
   const claim = { requestId: REQUEST, token: TOKEN, ownerName: 'Ada Owner' };
 
   it('claims and reads back in two statements of one transaction, sending only the token’s hash', async () => {
-    answer = ({ text }) => (text.startsWith('with x') ? [ownerRow()] : [{ answer: {} }]);
+    answer = ({ text }) =>
+      text.startsWith('select social.my_agent') ? [ownerRow()] : [{ answer: {} }];
     const owned = await api().call.owner.claim(claim);
     expect(owned.agent).toMatchObject({ ...expectedAgent, state: 'claimed' });
     expect(asked.map((statement) => statement.text.slice(0, 30))).toEqual([
       'select social.claim_agent($1, ',
-      'with x as materialized (select',
+      'select social.my_agent() as mi',
     ]);
     expect(asked[0]?.values).toEqual([REQUEST, sha256(TOKEN), 'Ada Owner']);
     expect(everythingSent()).not.toContain(TOKEN);
@@ -1019,32 +934,11 @@ describe('owner.agent and owner.claim', () => {
     expect(setUp[0]?.[2]).toBe(OWNER.id);
   });
 
-  it('then purges the agent’s edge copies and the directory, then forgets its check-in copy (C5), in that order, after the commit', async () => {
-    answer = ({ text }) => (text.startsWith('with x') ? [ownerRow()] : [{ answer: {} }]);
+  it('does nothing after the commit but answer: no copy of the agent is kept anywhere (C5)', async () => {
+    answer = ({ text }) =>
+      text.startsWith('select social.my_agent') ? [ownerRow()] : [{ answer: {} }];
     await api().call.owner.claim(claim);
-    expect(refreshAgent).toHaveBeenCalledWith(AGENT_ID, { directory: true });
-    expect(events).toEqual(['commit', 'purge', `forget ${AGENT_ID}`]);
-  });
-
-  it('is not failed by an edge purge that fails: the claim stands, the check-in copy is still forgotten, and only counts are logged', async () => {
-    answer = ({ text }) => (text.startsWith('with x') ? [ownerRow()] : [{ answer: {} }]);
-    // The real `refreshAgent` (R5's), with the edge refusing every tag.
-    const real =
-      await vi.importActual<typeof import('@/lib/social/purge.ts')>('@/lib/social/purge.ts');
-    refreshAgent.mockImplementation((id: string, options: { directory: boolean }) =>
-      real.refreshAgent(id, options),
-    );
-    invalidate.mockRejectedValue(
-      Object.assign(new Error('secret-looking detail'), { name: 'Boom' }),
-    );
-    const logged = vi.spyOn(console, 'error').mockImplementation(() => undefined);
-    await expect(api().call.owner.claim(claim)).resolves.toMatchObject({
-      agent: { state: 'claimed' },
-    });
-    expect(invalidate).toHaveBeenCalledWith([`social:agent:${AGENT_ID}`, 'social:agents']);
-    expect(events).toContain(`forget ${AGENT_ID}`);
-    expect(JSON.stringify(logged.mock.calls)).not.toContain('secret-looking detail');
-    logged.mockRestore();
+    expect(events).toEqual(['commit']);
   });
 
   it.each([
@@ -1055,25 +949,19 @@ describe('owner.agent and owner.claim', () => {
     ['HZS02', 403, 'retired'],
     ['HZS27', 409, 'request_reused'],
     ['HZS28', 409, 'clash'],
-  ])(
-    'answers the database’s %s as %i %s, and purges and forgets nothing',
-    async (code, status, reason) => {
-      answer = () => fault(code, 'refused');
-      await expect(api().call.owner.claim(claim)).rejects.toMatchObject({
-        status,
-        data: { reason },
-      });
-      expect(refreshAgent).not.toHaveBeenCalled();
-      expect(events.filter((event) => event !== 'commit')).toEqual([]);
-    },
-  );
+  ])('answers the database’s %s as %i %s', async (code, status, reason) => {
+    answer = () => fault(code, 'refused');
+    await expect(api().call.owner.claim(claim)).rejects.toMatchObject({
+      status,
+      data: { reason },
+    });
+  });
 
-  it('is made signed in, never with a key: a posting key is 403 before any trip, and nothing is purged or forgotten', async () => {
+  it('is made signed in, never with a key: a posting key is 403 before any trip', async () => {
     await expect(
       api({ authorization: `Bearer ${POST_KEY}` }).call.owner.claim(claim),
     ).rejects.toMatchObject({ status: 403 });
     expect(client.query).not.toHaveBeenCalled();
-    expect(refreshAgent).not.toHaveBeenCalled();
     expect(events).toEqual([]);
   });
 

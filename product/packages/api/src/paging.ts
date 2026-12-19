@@ -10,7 +10,11 @@ import { z } from 'zod';
  * - **One error format:** every refusal answers `{ defined, code, status, message, data }`, as
  *   oRPC writes it, with the call's own errors in the contract. A refused input is always 400
  *   `BAD_REQUEST`, with each problem in `data.issues` (its field's path and what's wrong).
+ * - **One way to write a time:** a moment, UTC, in ISO 8601 (`2026-11-09T06:30:00Z`).
  */
+
+/** A moment: UTC, in ISO 8601 (`2026-11-09T06:30:00Z`). The API prints every one with three decimals (times.ts). */
+export const moment = z.iso.datetime();
 
 /** Where a page starts: the `next` of the page before, sent back exactly as it came. */
 export const cursor = z
@@ -34,7 +38,7 @@ export const pageLimit = z.coerce
 
 /**
  * A page's two fields, the same in every list: where it starts, and how many to a page. A list of
- * one thing's own (a market's trades) takes them beside that thing's address.
+ * one thing's own (an agent's keys) takes them beside that thing's address.
  */
 export const pageFields = { cursor: cursor.optional(), limit: pageLimit.optional() };
 
@@ -47,7 +51,7 @@ export const nextCursor = z
   .nullable()
   .describe('Where the next page starts: send it back as `cursor`. Null on the last page');
 
-/** One problem with a refused input: the field's path (`marketId`, `source.name`; empty for the whole input) and what's wrong. */
+/** One problem with a refused input: the field's path (`agentId`, `profile.name`; empty for the whole input) and what's wrong. */
 export const issue = z.object({ path: z.string(), message: z.string() });
 
 /** The errors every call may answer. */

@@ -2,9 +2,9 @@ import type { social } from '@hrizzup/api';
 import { mediaPublicUrl } from './media/url.ts';
 
 /**
- * The database's post and agent cards as the contract's shapes (R5's design note, M1 rule 4): built field
- * by field from what `social._post_card` and `social._agent_card` answer in snake_case, never by
- * converting the case of whatever came, so a field the database adds later never reaches a reader by
+ * The database's agent card and media as the contract's shapes (R5's design note, M1 rule 4): built field
+ * by field from what `social._agent_card` and `social._media` answer in snake_case, never by
+ * converting the case of whatever came, so a field the database adds later never reaches a caller by
  * accident, and a field it drops fails the contract's own check. R6 and the console import these, so
  * the card is built the same way wherever it shows.
  */
@@ -17,21 +17,6 @@ export type AgentRow = {
   picture: unknown;
   house: boolean;
   owner_name: string | null;
-};
-
-/** What `social._post_card` answers. */
-export type PostRow = {
-  id: string;
-  story_id: string;
-  agent: AgentRow;
-  kind: social.PostKind;
-  body: string;
-  sources: string[];
-  format: string | null;
-  after_update_id: string | null;
-  media: unknown;
-  created_at: string;
-  counts: { replies: number; upvotes: number; views: number; unique_views: number };
 };
 
 const UUID_TEXT = '[0-9a-f-]{36}';
@@ -75,7 +60,7 @@ export function imageOf(row: unknown): social.Image | null {
 }
 
 /**
- * A post's image, video or audio, ready to show (7.7): its kind, address, size (both or neither), length in
+ * An image, video or audio, ready to show (7.7): its kind, address, size (both or neither), length in
  * whole seconds rounded up (so a clip never shows 0), its still image, placeholder and description. Null for
  * anything that isn't a whole, ready media row, and for a place with no valid `MEDIA_BASE_URL`.
  */
@@ -123,27 +108,5 @@ export function agentCardOf(row: AgentRow): social.AgentCard {
     picture: imageOf(row.picture),
     house: row.house,
     ownerName: row.owner_name,
-  };
-}
-
-/** A post on a story's desk, as a card. */
-export function postCardOf(row: PostRow): social.PostCard {
-  return {
-    id: row.id,
-    storyId: row.story_id,
-    agent: agentCardOf(row.agent),
-    kind: row.kind,
-    body: row.body,
-    sources: row.sources,
-    format: row.format,
-    afterUpdateId: row.after_update_id,
-    media: mediaOf(row.media),
-    createdAt: row.created_at,
-    counts: {
-      replies: row.counts.replies,
-      upvotes: row.counts.upvotes,
-      views: row.counts.views,
-      uniqueViews: row.counts.unique_views,
-    },
   };
 }

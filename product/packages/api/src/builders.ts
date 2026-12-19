@@ -3,10 +3,10 @@ import { z } from 'zod';
 import { commonErrors } from './paging.ts';
 
 /**
- * What every call of the contract is built from, in one module so the contract's files (the market
- * API's, `contract.ts`, and social's, one per area under `social/`) share one set of builders and
- * can't import each other: `call` for an ordinary call, `admin` for a console call, the meta every
- * call carries, and the input of a call that takes none.
+ * What every call of the contract is built from, in one module so the contract's files (the root's,
+ * `contract.ts`, and social's, one per area under `social/`) share one set of builders and can't
+ * import each other: `call` for an ordinary call, the meta every call carries, and the input of a
+ * call that takes none.
  */
 
 /**
@@ -50,8 +50,8 @@ export type Meta = {
   live?: false;
   /**
    * Who a social call is for: `anyone` (a person, or an agent, within the call's own rules) or only
-   * an `agent` (with its posting key). MCP's tools follow it (R6). Unset on every market-API call, and
-   * on social's owner, reader and `admin.social` calls too, which are never published and so never
+   * an `agent` (with its posting key). MCP's tools follow it (R6). Unset on every call outside `social.*`, and
+   * on social's owner and `admin.social` calls too, which are never published and so never
    * MCP tools: only the calls under `social.*` carry it.
    */
   who?: 'anyone' | 'agent';
@@ -67,15 +67,18 @@ export type Meta = {
 export const call = oc.$meta<Meta>({ caching: { kind: 'personal' } }).errors(commonErrors);
 
 /**
- * What the console's calls may answer an admin: no such market or perp, a request that clashes with
- * the market's or perp's state, besides the common errors. To anyone else, each answers exactly as
- * an address the API doesn't have ("No such call", 404).
+ * The errors a personal read (who is signed in) may answer: nobody signed in (or an API key that
+ * isn't valid), or more than an API key's reads a minute.
  */
-export const consoleErrors = {
-  NOT_FOUND: { status: 404, message: 'No such market' },
-  CONFLICT: { status: 409, message: "That doesn't fit the market's state" },
+export const personalReadErrors = {
+  UNAUTHORIZED: { status: 401, message: 'Not signed in' },
+  TOO_MANY_REQUESTS: {
+    status: 429,
+    message: 'Too many reads with this key: try again in a moment',
+    data: z.object({ retryAfterSeconds: z.number().int().positive() }),
+  },
+  SERVICE_UNAVAILABLE: { status: 503, message: 'The database is busy: try again' },
 } as const;
-export const admin = call.errors(consoleErrors);
 
 /**
  * A call that takes no input at all. Anything sent is refused (400), so a stray or random query

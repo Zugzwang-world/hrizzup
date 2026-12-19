@@ -20,9 +20,11 @@ The method is written into the output's `method` and is the whole of it:
   - a job GitHub lists again under a later attempt (a new job ID, the same start and the same numbers)
     is one check: the repeats are dropped, because a pair of one check with itself is clean by
     construction;
-  - checks are grouped by their website inputs, the git trees of product/web, product/packages,
-    agreement and pnpm-lock.yaml: two checks of one group measured the same code, so any difference
-    between them is noise; a pair of checks of one group is a noise pair;
+  - checks are grouped by their website inputs, the git trees of product/web, product/packages and
+    pnpm-lock.yaml (and, for a commit from before the reset removed it on 19 December 2026, the hand-over
+    agreement's folder, `agreement`, so earlier checks group exactly as they did): two checks of one
+    group measured the same code, so any difference between them is noise; a pair of checks of one
+    group is a noise pair;
   - a page's allowance for a number is max(floor, 2 x the largest difference of the two checks'
     medians over the noise pairs); a page with fewer than 10 noise pairs takes the pooled value (the
     same statistic over every page), as does a page the file doesn't list;
@@ -54,7 +56,8 @@ NEEDED = 0.95  # the share of noise pairs that must be clean (leaving both check
 SAMPLES = 20000
 WIDTH = 100  # Biome's line width, for filling a list of numbers
 SEED = 7
-INPUTS = ("product/web", "product/packages", "agreement", "pnpm-lock.yaml")
+INPUTS = ("product/web", "product/packages", "pnpm-lock.yaml")
+RETIRED_INPUT = "agreement"  # a website input until the reset removed it: a commit that still has it is grouped by its tree too
 NUMS = ("busy", "load", "shift")
 SIZES = (("code", "code_kb"), ("total", "total_kb"))
 KEYS = NUMS + ("code", "total")
@@ -123,11 +126,16 @@ def read_checks(logs, jobs):
 # --- the groups and the noise pairs ------------------------------------------------------------
 
 def fingerprint(repository, sha, run=subprocess.run):
-    """The git trees of the website's inputs at a commit, or None when the commit isn't there."""
+    """The git trees of the website's inputs at a commit, or None when the commit isn't there. A commit
+    from before the reset also has the agreement's tree, which keeps the groups the same as they were."""
     done = run(["git", "-C", repository, "rev-parse", *(f"{sha}:{path}" for path in INPUTS)],
                capture_output=True, text=True)
     found = done.stdout.split() if done.returncode == 0 else []
-    return tuple(found) if len(found) == len(INPUTS) else None
+    if len(found) != len(INPUTS):
+        return None
+    retired = run(["git", "-C", repository, "rev-parse", "--verify", "--quiet", f"{sha}:{RETIRED_INPUT}"],
+                  capture_output=True, text=True)
+    return tuple(found) + (tuple(retired.stdout.split()) if retired.returncode == 0 else ())
 
 
 def groups_of(checks, repository, run=subprocess.run):
@@ -348,7 +356,7 @@ def build(checks, groups, needed=NEEDED, today=None, dropped=0):
                       "contentful paint in ms as logged to 10 ms, shift), and the code and total download from "
                       "the check's own table (0.1 KB; 1 KB = 1024 bytes)",
             "noisePairs": "every pair of checks within a group of the same website inputs: the same git trees "
-                          "for product/web, product/packages, agreement and pnpm-lock.yaml; a job GitHub lists "
+                          "for product/web, product/packages and pnpm-lock.yaml (and, before the reset removed it, agreement); a job GitHub lists "
                           "again under a later attempt (same start, same numbers) counts once",
             "allowance": "per page and number: max(floor, margin x the largest |difference of the two checks' "
                          "medians| over the noise pairs); a page with fewer than 10 noise pairs, or not listed, "

@@ -22,7 +22,7 @@ const pool = { connect: async () => client } as unknown as Pick<Pool, 'connect'>
 let available: typeof pool | null = pool;
 vi.mock('@/lib/db.ts', () => ({ database: () => available }));
 
-const { asAdmin, asAgent, asApp, asJob, asSession, mapped, runner } = await import('./access.ts');
+const { asAdmin, asAgent, asApp, asSession, mapped, runner } = await import('./access.ts');
 
 /** The settings the transaction began with: role, claims, account, lock and statement limits, acting key. */
 const settings = () =>
@@ -67,14 +67,6 @@ describe('the callers', () => {
     await asAdmin({ account: ADMIN, pool: own }, async (tx) => tx.query('select 1'));
     expect(own.connect).toHaveBeenCalled();
     expect(settings()[2]).toBe(ADMIN);
-  });
-
-  it('asJob: nobody signed in, 30 seconds a statement unless the step says otherwise', async () => {
-    await asJob(async (tx) => tx.query('select 1'));
-    expect(settings()[4]).toBe('30000ms');
-    queries.length = 0;
-    await asJob(async (tx) => tx.query('select 1'), { statementTimeoutMs: 5_000 });
-    expect(settings()[4]).toBe('5000ms');
   });
 
   it('a transaction is only ever one, and it is committed', async () => {

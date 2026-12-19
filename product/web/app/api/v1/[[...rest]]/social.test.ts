@@ -5,9 +5,8 @@ import { afterEach, beforeEach, describe, expect, it, vi } from 'vitest';
  * The typed API's route (route.ts), for social's calls (docs/social/build.md, D9 and D14). A call
  * not live yet answers exactly as an address the API doesn't have: the same status, headers and
  * body bytes, whoever asks and whatever is sent, before the request is read. The calls that are
- * live (M3's three console calls, then each relay's own as it builds them) are read from their own
- * mark, so this holds for any number of them: to anyone but an admin, a console call is the same
- * answer too. On production, where social is off until launch, every social call is, live or not.
+ * live (every call there is today) are read from their own mark, so this holds for any number of
+ * them: to anyone but an admin, a console call is the same answer too. On production, where social is off until launch, every social call is, live or not.
  * Who is signed in and whether they're an admin are stood in for.
  */
 
@@ -16,8 +15,7 @@ const isAdmin = vi.fn();
 
 vi.mock('@/lib/api/context.ts', () => ({ signedIn: (headers: Headers) => signedIn(headers) }));
 vi.mock('@/lib/db.ts', () => ({ database: () => ({ connect: vi.fn() }) }));
-vi.mock('@hrizzup/markets', async (original) => ({
-  ...(await original<typeof import('@hrizzup/markets')>()),
+vi.mock('@/lib/api/is-admin.ts', () => ({
   isAdmin: (...args: unknown[]) => isAdmin(...args),
 }));
 
@@ -107,15 +105,15 @@ describe("social's calls, the ones not live yet", () => {
     ],
   ] as const;
 
-  it('are all 77 of them in the contract, each is tried here at its own address, and M3 made the console’s three live', () => {
-    expect(socialCalls.length).toBe(77);
+  it('are all 21 of them in the contract (five the agent’s, six the owner’s, ten the console’s), each is tried here at its own address', () => {
+    expect(socialCalls.length).toBe(21);
     expect(attempts.length).toBeGreaterThan(socialCalls.length * 3);
-    expect(liveCalls.length + notLiveCalls.length).toBe(77);
+    expect(liveCalls.length + notLiveCalls.length).toBe(21);
     expect(liveCalls.map(([name]) => name)).toEqual(
       expect.arrayContaining([
         'admin.social.invites.create',
-        'admin.social.stories.save',
-        'admin.social.updates.save',
+        'admin.social.agents.set',
+        'admin.social.uploads.create',
       ]),
     );
   });
@@ -148,7 +146,7 @@ describe("social's calls, the ones not live yet", () => {
     }
     // An admin gets past the gate: what they send is read, so an empty save is a refused input.
     admin[1]();
-    for (const path of ['/api/v1/admin/social/stories', '/api/v1/admin/social/updates']) {
+    for (const path of ['/api/v1/admin/social/invites', '/api/v1/admin/social/uploads']) {
       const refused = await answer('POST', path, {
         body: '{}',
         headers: { 'content-type': 'application/json' },

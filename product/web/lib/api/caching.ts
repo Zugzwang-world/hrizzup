@@ -4,10 +4,9 @@ import { checkedTags, isValidTag } from '@hrizzup/social/tags';
 /**
  * The moment (milliseconds since 1970) after which an answer must no longer be served from a kept
  * copy, as the call reported it while it was answering: the soonest of the moments it was told of. A
- * read that shows a market as open tells it when the market closes (`ClosingWatch` in
- * `@hrizzup/markets`), because a copy kept past that moment would show the market open after it
- * closed. The API's handler gives each call one (`router.ts`) and reads it back when it sets the
- * caching headers.
+ * read that shows something until a known moment tells the moment, because a copy kept past it would
+ * show what is no longer true. The API's handler gives each call one (`base.ts`) and reads it back when
+ * it sets the caching headers.
  */
 export class EdgeExpiry {
   #at: number | null = null;

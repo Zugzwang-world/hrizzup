@@ -1,15 +1,14 @@
 import type { Caching } from '@hrizzup/api';
-import { agentTag, deskTag, postTag, storyTag } from '@hrizzup/social/tags';
 import { describe, expect, it } from 'vitest';
 import { cacheHeaders, EdgeExpiry, EdgeTags, edgeTags, MAX_TAGS_IN_ALL } from './caching.ts';
 
 /**
- * Quick checks: the headers a call's caching rule gives, and how a read that shows a market as open
- * shortens them so no kept copy outlives the market's closing time (the Product chat, 11 November
- * 2026). The same rule at the API's addresses is in app/api/v1/[[...rest]]/market-data.test.ts.
+ * Quick checks: the headers a call's caching rule gives, and how a read whose answer stops being true at a
+ * known moment shortens them so no kept copy outlives that moment (the Product chat, 11 November 2026).
+ * The same rule at the API's addresses is in app/api/v1/[[...rest]]/route.test.ts.
  */
 
-const rule: Caching = { kind: 'public', edgeSeconds: 60, staleSeconds: 300, tags: ['markets'] };
+const rule: Caching = { kind: 'public', edgeSeconds: 60, staleSeconds: 300, tags: ['health'] };
 const NOW = Date.parse('2026-11-11T10:00:00Z');
 const later = (seconds: number) => NOW + seconds * 1000;
 const edge = (headers: Record<string, string>) => headers['Vercel-CDN-Cache-Control'];
@@ -19,7 +18,7 @@ describe("a call's caching headers", () => {
     expect(cacheHeaders(rule, null, NOW)).toEqual({
       'Cache-Control': 'public, max-age=0, must-revalidate',
       'Vercel-CDN-Cache-Control': 'max-age=60, stale-while-revalidate=300',
-      'Vercel-Cache-Tag': 'markets',
+      'Vercel-Cache-Tag': 'health',
     });
   });
 
@@ -58,8 +57,8 @@ describe("a call's caching headers", () => {
   it('never keep a copy past the moment, for any rule and any time left', () => {
     const rules: Caching[] = [
       rule,
-      { kind: 'public', edgeSeconds: 10, staleSeconds: 60, tags: ['market-activity'] },
-      { kind: 'public', edgeSeconds: 5, staleSeconds: 10, tags: ['perps'] },
+      { kind: 'public', edgeSeconds: 10, staleSeconds: 60, tags: ['auth-settings'] },
+      { kind: 'public', edgeSeconds: 5, staleSeconds: 10, tags: ['social:agents'] },
     ];
     for (const each of rules) {
       for (let left = -5; left <= 400; left += 0.5) {
@@ -99,6 +98,11 @@ describe('the tags of what an answer shows', () => {
   const STORY = '01a199e9-d180-75ec-8a81-134dd403419a';
   const POST = '01a1e8e0-a980-7b94-99cf-b43959d7d740';
   const AGENT = '01a1e3a0-ab00-7ef9-810c-37c5772f543f';
+  // Tags of the shapes social's own use (`social:<kind>:<id>`), written out: no call tells one today.
+  const storyTag = (id: string) => `social:story:${id}`;
+  const deskTag = (id: string) => `social:desk:${id}`;
+  const postTag = (id: string) => `social:post:${id}`;
+  const agentTag = (id: string) => `social:agent:${id}`;
   const social: Caching = {
     kind: 'public',
     edgeSeconds: 60,
@@ -116,7 +120,7 @@ describe('the tags of what an answer shows', () => {
     expect(headers['Vercel-CDN-Cache-Control']).toBe('max-age=60, stale-while-revalidate=300');
     // Told nothing: the contract's tags, as every call in v1 has them.
     expect(tagHeader(cacheHeaders(social, null, NOW))).toBe('social:stories');
-    expect(tagHeader(cacheHeaders(rule, null, NOW, []))).toBe('markets');
+    expect(tagHeader(cacheHeaders(rule, null, NOW, []))).toBe('health');
   });
 
   it('never repeat: a tag the contract has, or one told twice, is there once', () => {
@@ -165,7 +169,7 @@ describe('the tags of what an answer shows', () => {
     expect(() => edgeTags(['social:board'], posts.slice(0, 8))).toThrow(RangeError);
     expect(() => cacheHeaders(social, null, NOW, posts.slice(0, 8))).toThrow(RangeError);
     // A tag that isn't social's is none of the eight.
-    expect(edgeTags(['markets', 'social:board'], posts.slice(0, 7))).toHaveLength(9);
+    expect(edgeTags(['health', 'social:board'], posts.slice(0, 7))).toHaveLength(9);
     expect(edgeTags(['social:board'], [])).toEqual(['social:board']);
   });
 

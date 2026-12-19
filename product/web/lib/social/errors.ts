@@ -258,8 +258,7 @@ const SHARED: Record<
 /**
  * A rule of a table (a CHECK, a reference) refused what a call sent: one 400 issue for the whole input, in
  * the database's own words with its hint. The call that knows which field it was maps it itself (its own
- * map, which is asked first); the saves of the content store's records never come here, they have
- * `recordRefusal`, which says where in the record.
+ * map, which is asked first).
  */
 function ruleRefusal(fault: DatabaseFault): ORPCError<'BAD_REQUEST', { issues: Issue[] }> {
   const message = `${fault.message}${fault.hint ? `: ${fault.hint}` : ''}`;
@@ -273,7 +272,7 @@ function unreadable(): ORPCError<'BAD_REQUEST', { issues: Issue[] }> {
 
 /**
  * The API's answer for one of the shared codes, for code that learns of a refusal some way other than
- * an error (`@hrizzup/content`'s saves answer a stale record as a result, not a throw): the same answer
+ * an error (a claim link that isn't valid, a registration refused before the database): the same answer
  * the database's own error of that code would get. `undefined` for a code this map doesn't hold.
  */
 export function refusalOf(
@@ -303,108 +302,4 @@ export function socialError(error: unknown, caller: Caller = 'none', own?: OwnMa
   // Any other rule of a table (23…) that a call hasn't mapped: one issue for the whole input.
   if (fault.code.startsWith('23')) return ruleRefusal(fault);
   return error;
-}
-
-// ---------------------------------------------------------------------------------------------
-// The content store's own rules (infra/supabase/content-store.md), by the name its refusals carry
-// ---------------------------------------------------------------------------------------------
-
-/**
- * Where a rule of the content store's applies in the record a console form sent, and what to say.
- * The store checks each rule across records when the transaction commits, so these come out of the
- * commit, not out of the save call: the same refusal either way, named by its constraint.
- */
-const RECORD_RULES: Record<string, { path: string; message: string }> = {
-  updates_story_id_story: {
-    path: 'record.story_id',
-    message: 'No story has this ID: save the story first',
-  },
-  updates_story_is_not_merged: {
-    path: 'record.story_id',
-    message: 'This story was merged into another: save the update on the story it went into',
-  },
-  stories_merged_into_story: {
-    path: 'record.merged_into',
-    message: "The story it was merged into doesn't exist",
-  },
-  stories_merges_never_chain: {
-    path: 'record.merged_into',
-    message: "A story is merged only into a story that isn't merged itself",
-  },
-  stories_merge_moves_its_updates: {
-    path: 'record',
-    message: 'A merged story keeps no updates: move them to the story that stays',
-  },
-  stories_merge_moves_its_sourced_items: {
-    path: 'record',
-    message: 'A merged story keeps no sourced items: move them to the story that stays',
-  },
-  updates_based_on_sourced_items: {
-    path: 'record.based_on',
-    message: "A sourced item it is based on doesn't exist",
-  },
-  updates_corrects_update: {
-    path: 'record.corrects',
-    message: "The update it corrects doesn't exist",
-  },
-  updates_correction_stays_in_its_story: {
-    path: 'record.corrects',
-    message: 'A correction names an update of the same story',
-  },
-  updates_correction_comes_later: {
-    path: 'record.corrects',
-    message: 'A correction comes after the update it corrects',
-  },
-  updates_correction_names_a_live_update: {
-    path: 'record.corrects',
-    message: 'A correction names an update that is live',
-  },
-  updates_merged_into_update: {
-    path: 'record.merged_into',
-    message: "The update it repeats doesn't exist",
-  },
-  updates_repeat_stays_in_its_story: {
-    path: 'record.merged_into',
-    message: 'A repeat names an update of the same story',
-  },
-  updates_merges_never_chain: {
-    path: 'record.merged_into',
-    message: "A repeat names an update that isn't a repeat itself",
-  },
-  updates_repeat_names_a_live_update: {
-    path: 'record.merged_into',
-    message: 'A repeat names an update that is live',
-  },
-};
-
-/** A refusal of a record by a rule of the store: its fields as `@hrizzup/content`'s `refused` result gives them. */
-export type RecordRefusal = {
-  constraint?: string | null | undefined;
-  message: string;
-  hint?: string | null | undefined;
-};
-
-/**
- * A record the content store refused, as one 400 issue: the rule's own sentence when it has one here,
- * else the database's, with its hint when it gives one.
- */
-export function recordRefusal(
-  refusal: RecordRefusal,
-): ORPCError<'BAD_REQUEST', { issues: Issue[] }> {
-  const known = refusal.constraint ? RECORD_RULES[refusal.constraint] : undefined;
-  const message = known?.message ?? `${refusal.message}${refusal.hint ? `: ${refusal.hint}` : ''}`;
-  const path = known?.path ?? 'record';
-  return badRequest(`${path}: ${message}`, [{ path, message }]);
-}
-
-/** Each of the agreement's problems with a record (`validate()`), as the 400 issues the contract's own input check makes: under `record`. */
-export function recordProblems(
-  problems: readonly { path: string; message: string }[],
-): ORPCError<'BAD_REQUEST', { issues: Issue[] }> {
-  const issues = problems.map((problem) => ({
-    path: ['record', ...problem.path.split('/').filter(Boolean)].join('.'),
-    message: problem.message,
-  }));
-  const first = issues[0];
-  return badRequest(first ? `${first.path}: ${first.message}` : 'The record was refused', issues);
 }

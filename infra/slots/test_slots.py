@@ -316,7 +316,7 @@ class Docker(unittest.TestCase):
 
 
 class DatabaseTests(unittest.TestCase):
-    """`slot db test`: a fresh database, then pgTAP's tests, then the agreement's, all on it."""
+    """`slot db test`: a fresh database, then pgTAP's tests, then Vitest's, all on it."""
 
     def run_test(self, slot):
         calls = []
@@ -335,7 +335,7 @@ class DatabaseTests(unittest.TestCase):
             self.assertEqual(slots.database(register, "test"), 0)
         return calls
 
-    def test_the_agreement_tests_run_after_pgtap_on_the_slots_own_database(self):
+    def test_the_vitest_tests_run_after_pgtap_on_the_slots_own_database(self):
         calls = self.run_test(slots.Slot(2))
         self.assertEqual([c[0][1:] for c in calls[:2]], [["db", "start"], ["test", "db"]])
         vitest, options = calls[2]
@@ -362,7 +362,7 @@ class DatabaseTests(unittest.TestCase):
         with mock.patch.object(slots.subprocess, "run", return_value=mock.Mock(returncode=1)), \
                 mock.patch.object(slots.os, "access", return_value=True):
             with self.assertRaises(slots.Failed):
-                slots.agreement_tests(slots.Slot(2), {})
+                slots.vitest_tests(slots.Slot(2), {})
 
 
 class CommandLine(unittest.TestCase):

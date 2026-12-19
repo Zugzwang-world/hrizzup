@@ -5,8 +5,9 @@
 A change to the checks themselves (.github/workflows or .github/scripts) runs every part's
 checks, so a pull request that changes how a check runs is checked by it. A part counts as
 touched through what it ships (`dependencies`) and its own tests and tools (its own
-`devDependencies`), so a change that only the database package holds, which markets, perps and
-ledger list in `devDependencies` for their own database tests, doesn't touch the website.
+`devDependencies`), so a change that only the database package holds doesn't touch the website:
+no package lists it in `devDependencies` for its own database tests today, and one that did would
+be a user of it for the wide answer only, never for the narrow one.
 """
 import contextlib
 import io
@@ -126,26 +127,29 @@ class Repo:
 
 WEBSITE, APP = "@hrizzup/web", "@hrizzup/app"
 
-# Turborepo's own answers, as measured locally on 18 November 2026 for #124, #134 and #126: its filter
-# (`turbo ls --filter=[base...head]`) lists only what changed; its `--affected` adds every user.
-FILES_124 = [
+# Turborepo's answers, as they were measured on real changes (18 November 2026) and made up here with files
+# that exist today: its filter (`turbo ls --filter=[base...head]`) lists only what changed; its
+# `--affected` adds every user.
+A_MIGRATION = [
     "TRACKER.md", "docs/brief/product.md", "docs/status/product.md",
-    "infra/supabase/migrations/20261110191500_bitcoin_price.sql", "infra/supabase/newest-migration.txt",
-    "infra/supabase/tests/bitcoin_price.test.sql",
+    "infra/supabase/migrations/20261110190500_api_keys.sql", "infra/supabase/newest-migration.txt",
+    "infra/supabase/tests/api_keys.test.sql",
 ]
-FILES_134 = [
+TWO_TESTS_AND_A_MIGRATION = [
     "TRACKER.md", "docs/brief/product.md", "docs/setup/RUNBOOK.md", "docs/status/product.md",
-    "infra/supabase/migrations/20261111090000_market_data.sql", "infra/supabase/newest-migration.txt",
-    "infra/supabase/tests/market_data.test.sql", "infra/supabase/tests/trading_reads.test.sql",
+    "infra/supabase/migrations/20261118161500_staging_founder_admin.sql", "infra/supabase/newest-migration.txt",
+    "infra/supabase/tests/staging_admins.test.sql", "infra/supabase/tests/staging_founder_admin.test.sql",
 ]
-FILES_126 = [
+A_PACKAGE_AND_THE_WEBSITE = [
     "TRACKER.md", "docs/brief/product.md", "docs/status/product.md",
-    "product/packages/perps/src/index.ts", "product/packages/perps/src/own-price.test.ts",
-    "product/packages/perps/src/plan.ts", "product/packages/perps/src/step.ts",
-    "product/packages/perps/src/trading.ts", "product/web/app/console/perps/[id]/page.tsx",
-    "product/web/app/sandbox/perps/page.tsx", "product/web/e2e/journeys/perp-api.spec.ts",
+    "product/packages/social/src/codes.ts", "product/packages/social/src/codes.test.ts",
+    "product/packages/social/src/tags.ts", "product/web/app/console/social/actions.ts",
+    "product/web/e2e/journeys/api-keys.spec.ts",
 ]
-EVERY_USER_OF_DATABASE = ["@hrizzup/database", "@hrizzup/ledger", "@hrizzup/markets", "@hrizzup/perps", WEBSITE]
+# What `turbo ls --affected` says of a database change when a package that reaches the website lists the
+# database package in `devDependencies` for its own database tests: made up, since none does today. The
+# narrow answer, which ignores such a link, is the one that must win.
+EVERY_USER_OF_DATABASE = ["@hrizzup/database", WEBSITE]
 
 
 def decide(repo, base="base", head="head"):
@@ -153,21 +157,21 @@ def decide(repo, base="base", head="head"):
 
 
 class ADatabaseOnlyChangeTouchesNeitherPart(unittest.TestCase):
-    def test_124s_files_the_bitcoin_prices_migration(self):
-        touched, notes = decide(Repo(FILES_124, changed=["@hrizzup/database"], wide=EVERY_USER_OF_DATABASE))
+    def test_a_migration_and_its_test(self):
+        touched, notes = decide(Repo(A_MIGRATION, changed=["@hrizzup/database"], wide=EVERY_USER_OF_DATABASE))
         self.assertEqual(touched, {"website": False, "app": False})
         self.assertEqual(notes, ["Changed packages: @hrizzup/database."])
 
-    def test_134s_files_the_market_data_migration(self):
-        touched, _ = decide(Repo(FILES_134, changed=["@hrizzup/database"], wide=EVERY_USER_OF_DATABASE))
+    def test_a_migration_and_two_database_tests(self):
+        touched, _ = decide(Repo(TWO_TESTS_AND_A_MIGRATION, changed=["@hrizzup/database"], wide=EVERY_USER_OF_DATABASE))
         self.assertEqual(touched, {"website": False, "app": False})
 
-    def test_126s_files_perps_and_the_website_touch_the_website_only(self):
-        touched, _ = decide(Repo(FILES_126, changed=["@hrizzup/perps", WEBSITE], wide=["@hrizzup/perps", WEBSITE]))
+    def test_a_package_only_the_website_reaches_and_the_website_touch_the_website_only(self):
+        touched, _ = decide(Repo(A_PACKAGE_AND_THE_WEBSITE, changed=["@hrizzup/social", WEBSITE], wide=["@hrizzup/social", WEBSITE]))
         self.assertEqual(touched, {"website": True, "app": False})
 
     def test_the_narrow_answer_asks_turborepo_only_for_the_changed_packages_and_the_workspaces(self):
-        repo = Repo(FILES_124, changed=["@hrizzup/database"], wide=EVERY_USER_OF_DATABASE)
+        repo = Repo(A_MIGRATION, changed=["@hrizzup/database"], wide=EVERY_USER_OF_DATABASE)
         decide(repo, "aaa", "bbb")
         self.assertEqual(
             [c[4:] for c in repo.asked_turbo()],
@@ -175,12 +179,12 @@ class ADatabaseOnlyChangeTouchesNeitherPart(unittest.TestCase):
         )
 
     def test_a_package_that_lists_the_database_in_dependencies_does_touch_the_website(self):
-        # Made up: markets *ships* the database package, so a change to it reaches the website.
-        found = {"@hrizzup/web": "web", "@hrizzup/app": "app", "@hrizzup/markets": "markets", "@hrizzup/database": "db"}
+        # Made up: social *ships* the database package, so a change to it reaches the website.
+        found = {"@hrizzup/web": "web", "@hrizzup/app": "app", "@hrizzup/social": "social", "@hrizzup/database": "db"}
         manifests = {
-            "web": {"dependencies": {"@hrizzup/markets": "workspace:*"}},
+            "web": {"dependencies": {"@hrizzup/social": "workspace:*"}},
             "app": {"dependencies": {}},
-            "markets": {"dependencies": {"@hrizzup/database": "workspace:*"}},
+            "social": {"dependencies": {"@hrizzup/database": "workspace:*"}},
             "db": {},
         }
         repo = Repo(["db/x.sql"], changed=["@hrizzup/database"], wide=list(found), workspaces=found)
@@ -188,40 +192,30 @@ class ADatabaseOnlyChangeTouchesNeitherPart(unittest.TestCase):
         self.assertEqual(touched, {"website": True, "app": False})
 
     def test_the_same_package_in_devdependencies_only_does_not(self):
-        found = {"@hrizzup/web": "web", "@hrizzup/app": "app", "@hrizzup/markets": "markets", "@hrizzup/database": "db"}
+        found = {"@hrizzup/web": "web", "@hrizzup/app": "app", "@hrizzup/social": "social", "@hrizzup/database": "db"}
         manifests = {
-            "web": {"dependencies": {"@hrizzup/markets": "workspace:*"}},
+            "web": {"dependencies": {"@hrizzup/social": "workspace:*"}},
             "app": {},
-            "markets": {"devDependencies": {"@hrizzup/database": "workspace:*"}},
+            "social": {"devDependencies": {"@hrizzup/database": "workspace:*"}},
             "db": {},
         }
         repo = Repo(["db/x.sql"], changed=["@hrizzup/database"], wide=list(found), workspaces=found)
         touched, _ = affected.decide("base", "head", run=repo, read=manifests.__getitem__, read_turbo=no_tasks)
         self.assertEqual(touched, {"website": False, "app": False})
 
-    def test_a_change_to_ledger_a_website_devdependency_touches_the_website(self):
-        touched, _ = decide(Repo(["product/packages/ledger/src/x.ts"], changed=["@hrizzup/ledger"]))
-        self.assertEqual(touched, {"website": True, "app": False})
+    def test_a_change_to_a_package_both_parts_list_in_devdependencies_touches_both(self):
+        # The shared TypeScript settings are a devDependency of the website and of the app.
+        touched, _ = decide(Repo(["product/packages/tsconfig/base.json"], changed=["@hrizzup/tsconfig"]))
+        self.assertEqual(touched, {"website": True, "app": True})
 
-    def test_the_website_s_own_tools_and_what_they_ship_count_but_not_other_packages_tools(self):
-        # web has ledger in devDependencies; ledger ships market-engine; the database package is only
-        # in ledger's devDependencies.
+    def test_the_website_s_own_tools_and_what_they_ship_count_and_the_database_package_is_outside(self):
         links = affected.graph(real_workspaces(), real_read)
         website = affected.reach(WEBSITE, links)
-        self.assertIn("@hrizzup/ledger", website)
-        self.assertIn("@hrizzup/market-engine", website)
+        self.assertIn("@hrizzup/tsconfig", website)  # its own devDependency
+        self.assertIn("@hrizzup/social", website)  # what it ships
+        self.assertIn("@hrizzup/core", website)  # and what that ships
         self.assertNotIn("@hrizzup/database", website)
-        self.assertIn("@hrizzup/example-bot", website)  # the website's journeys run it (e2e/journeys/example-bot.spec.ts)
-
-    def test_a_change_only_under_the_example_bot_touches_the_website(self):
-        # The website's journeys and unit tests import examples/bot/bot.ts, so the bot is one of its tools.
-        touched, notes = decide(Repo(["examples/bot/bot.ts", "examples/bot/README.md"], changed=["@hrizzup/example-bot"]))
-        self.assertEqual(touched, {"website": True, "app": False})
-        self.assertEqual(notes, ["Changed packages: @hrizzup/example-bot."])
-
-    def test_the_example_bot_is_one_of_the_websites_own_tools(self):
-        links = affected.graph(real_workspaces(), real_read)
-        self.assertIn("@hrizzup/example-bot", links[WEBSITE]["tools"])
+        self.assertIn("@hrizzup/tsconfig", links[WEBSITE]["tools"])
 
     def test_a_change_to_one_part_s_package_touches_that_part_only(self):
         touched, _ = decide(Repo(["product/app/app/index.tsx"], changed=[APP]))
@@ -279,17 +273,17 @@ class AFileOutsideAPartThatItsTurboJsonNamesTouchesIt(unittest.TestCase):
         self.assertTrue(affected.matches("a/b.json", "a/b.json"))
         self.assertFalse(affected.matches("a/b.json", "a/b.json.bak"))
         self.assertFalse(affected.matches("a/b.json", "x/a/b.json"))
-        self.assertTrue(affected.matches("agreement/src/**", "agreement/src/deep/x.ts"))
-        self.assertFalse(affected.matches("agreement/src/**", "agreement/srcs/x.ts"))
+        self.assertTrue(affected.matches("infra/supabase/tests/**", "infra/supabase/tests/deep/x.sql"))
+        self.assertFalse(affected.matches("infra/supabase/tests/**", "infra/supabase/testsx/x.sql"))
         self.assertTrue(affected.matches("a/*.json", "a/x.json"))
         self.assertFalse(affected.matches("a/*.json", "b/x.json"))
 
     def test_a_wildcard_counts_every_file_under_the_patterns_literal_beginning(self):
-        # `**` in the middle matches no folder in a glob, so a glob would miss `agreement/x.json`.
-        self.assertTrue(affected.matches("agreement/**/*.json", "agreement/x.json"))
-        self.assertTrue(affected.matches("agreement/**/*.json", "agreement/a/b/x.json"))
-        self.assertTrue(affected.matches("agreement/**/*.json", "agreement/notes.md"))  # more, never fewer
-        self.assertFalse(affected.matches("agreement/**/*.json", "agreements/x.json"))
+        # `**` in the middle matches no folder in a glob, so a glob would miss `infra/supabase/x.json`.
+        self.assertTrue(affected.matches("infra/supabase/**/*.json", "infra/supabase/x.json"))
+        self.assertTrue(affected.matches("infra/supabase/**/*.json", "infra/supabase/a/b/x.json"))
+        self.assertTrue(affected.matches("infra/supabase/**/*.json", "infra/supabase/notes.md"))  # more, never fewer
+        self.assertFalse(affected.matches("infra/supabase/**/*.json", "infra/supabases/x.json"))
         self.assertTrue(affected.matches("a/{b,c}.json", "a/c.json"))
         self.assertTrue(affected.matches("a/b?.json", "a/b1.json"))
         self.assertTrue(affected.matches("a/[bc].json", "a/b.json"))
@@ -300,10 +294,10 @@ class AFileOutsideAPartThatItsTurboJsonNamesTouchesIt(unittest.TestCase):
         self.assertTrue(affected.matches("**/package.json", "package.json"))
         self.assertFalse(affected.matches("**/package.json", "infra/supabase/migrations/1_x.sql"))
         self.assertFalse(affected.matches("**/package.json", "infra/supabase/package.json.bak"))
-        self.assertTrue(affected.matches("**/vitest.config.{ts,mts,js,mjs}", "product/packages/ledger/vitest.config.ts"))
+        self.assertTrue(affected.matches("**/vitest.config.{ts,mts,js,mjs}", "product/packages/core/vitest.config.ts"))
         self.assertTrue(affected.matches("**/vitest.config.{ts,mts,js,mjs}", "vitest.config.mjs"))
         self.assertFalse(affected.matches("**/vitest.config.{ts,mts,js,mjs}", "product/web/vitest.config.json"))
-        self.assertTrue(affected.matches("**/vitest.*.config.{ts,mts,js,mjs}", "product/packages/perps/vitest.db.config.ts"))
+        self.assertTrue(affected.matches("**/vitest.*.config.{ts,mts,js,mjs}", "product/packages/core/vitest.db.config.ts"))
         self.assertTrue(affected.matches("*.md", "docs/anything.md"))
         self.assertFalse(affected.matches("*.md", "docs/anything.txt"))
         self.assertTrue(affected.matches("**/dist/**", "any/thing/at/all.txt"))  # its last part is `**`: every file
@@ -345,7 +339,7 @@ class AFileOutsideAPartThatItsTurboJsonNamesTouchesIt(unittest.TestCase):
         def broken(path):
             raise ValueError("not plain JSON")
 
-        repo = Repo(FILES_124, changed=["@hrizzup/database"], wide=EVERY_USER_OF_DATABASE)
+        repo = Repo(A_MIGRATION, changed=["@hrizzup/database"], wide=EVERY_USER_OF_DATABASE)
         touched, notes = affected.decide("base", "head", run=repo, read=real_read, read_turbo=broken)
         self.assertEqual(touched, {"website": True, "app": True})
         self.assertEqual(len([n for n in notes if "reads from outside its folder couldn't be read" in n]), 2)
@@ -365,7 +359,7 @@ class WhatAPartReadsFromOutsideItsFolder(unittest.TestCase):
 
     # Root tasks whose outside inputs a package in a part's reach runs, but not the part's own checks.
     NOT_THE_PARTS = {
-        "test:db": "the database tests of markets, perps and ledger: the Database check runs them on every pull request, and the Screen and Speed checks run none",
+        "test:db": "the database package's own tests: the Database check runs them on every pull request, and the Screen and Speed checks run none",
     }
 
     def setUp(self):
@@ -379,7 +373,7 @@ class WhatAPartReadsFromOutsideItsFolder(unittest.TestCase):
         patterns = self.inputs(WEBSITE)
         for file in AFileOutsideAPartThatItsTurboJsonNamesTouchesIt.READ_BY_THE_WEBSITE:
             self.assertIn(file, patterns)
-        self.assertIn("agreement/definitions/**", patterns)  # product/packages/api/turbo.json
+        self.assertIn("product/packages/api/src/social/examples/**", patterns)  # product/packages/social/turbo.json
 
     def test_a_task_the_part_has_no_script_for_doesnt_count(self):
         # The root turbo.json's `test:db` names infra/slots/slots.py; neither part has that script.
@@ -508,9 +502,6 @@ class WhatTheWebsiteAndTheAppReachOutsideTheirFoldersIsCounted(unittest.TestCase
             ("product/web/e2e/support/test-accounts.ts", "infra/supabase/project/settings.json"),
             ("product/web/lib/email-code.test.ts", "infra/supabase/auth/settings.json"),
             ("product/web/lib/supabase-ca.test.ts", "infra/supabase/supabase-root-2021-ca.crt"),
-            ("product/web/e2e/journeys/example-bot.spec.ts", "examples/bot/bot.ts"),
-            ("product/web/e2e/example-bot.test.ts", "examples/bot/bot.ts"),
-            ("product/web/e2e/done/api-3.5cdf.spec.ts", "examples/bot/bot.ts"),
         ):
             self.assertIn(read, everything)
 
@@ -673,7 +664,7 @@ class TheRetryTestsReadsAreInputsOfTheWebsitesTestTask(unittest.TestCase):
         self.assertGreaterEqual(walks, 3)
         for expected in (
             ".github/workflows/checks.yml", "product/app/journeys/run.sh", "package.json", "infra/supabase/package.json",
-            "product/app/scripts/package.json", "infra/supabase/vitest.config.ts", "product/packages/ledger/vitest.db.config.ts",
+            "product/app/scripts/package.json", "infra/supabase/vitest.config.ts", "product/app/vitest.config.ts",
         ):
             self.assertIn(expected, reads)
         named, carved = self.inputs()
@@ -709,7 +700,7 @@ class TheRetryTestsReadsAreInputsOfTheWebsitesTestTask(unittest.TestCase):
 class SomeChangesTouchEveryPartWithoutAskingTurborepo(unittest.TestCase):
     def test_the_checks_themselves(self):
         for file in (".github/workflows/checks.yml", ".github/scripts/affected.py"):
-            repo = Repo(FILES_124 + [file], changed=["@hrizzup/database"])
+            repo = Repo(A_MIGRATION + [file], changed=["@hrizzup/database"])
             touched, notes = decide(repo)
             self.assertEqual(touched, {"website": True, "app": True}, file)
             self.assertIn(file, notes[0])
@@ -717,7 +708,7 @@ class SomeChangesTouchEveryPartWithoutAskingTurborepo(unittest.TestCase):
 
     def test_each_file_every_package_depends_on(self):
         for file in affected.GLOBAL_FILES:
-            repo = Repo(FILES_124 + [file], changed=["@hrizzup/database"])
+            repo = Repo(A_MIGRATION + [file], changed=["@hrizzup/database"])
             touched, notes = decide(repo)
             self.assertEqual(touched, {"website": True, "app": True}, file)
             self.assertIn(file, notes[0])
@@ -748,22 +739,22 @@ class WhenTurborepoCantBeTrusted(unittest.TestCase):
         self.assertIn(message, notes[0])
 
     def test_the_filter_fails(self):
-        self.check(Repo(FILES_124, changed=Fails, wide=EVERY_USER_OF_DATABASE), "couldn't say which packages changed")
+        self.check(Repo(A_MIGRATION, changed=Fails, wide=EVERY_USER_OF_DATABASE), "couldn't say which packages changed")
 
     def test_the_filter_prints_something_else(self):
         for text in ("", "not json", "{}", '{"packages": []}', '{"packages": {"items": [1]}}', "null"):
-            self.check(Repo(FILES_124, changed=text, wide=EVERY_USER_OF_DATABASE), "couldn't say which packages changed")
+            self.check(Repo(A_MIGRATION, changed=text, wide=EVERY_USER_OF_DATABASE), "couldn't say which packages changed")
 
     def test_the_filter_names_the_root(self):
-        self.check(Repo(FILES_124, changed=["//", "@hrizzup/database"], wide=EVERY_USER_OF_DATABASE), "root")
+        self.check(Repo(A_MIGRATION, changed=["//", "@hrizzup/database"], wide=EVERY_USER_OF_DATABASE), "root")
 
     def test_the_filter_is_empty_while_the_wide_answer_is_not(self):
-        self.check(Repo(FILES_124, changed=[], wide=EVERY_USER_OF_DATABASE), "found no changed package")
+        self.check(Repo(A_MIGRATION, changed=[], wide=EVERY_USER_OF_DATABASE), "found no changed package")
 
     def test_the_workspace_list_cant_be_read(self):
         # Today's answer stands, and the app, which it leaves untouched, counts too: what it reads
         # from outside its folder can't be checked either.
-        found = Repo(FILES_124, changed=["@hrizzup/database"], wide=EVERY_USER_OF_DATABASE)
+        found = Repo(A_MIGRATION, changed=["@hrizzup/database"], wide=EVERY_USER_OF_DATABASE)
         found.workspaces = Fails
         touched, notes = decide(found)
         self.assertEqual(touched, {"website": True, "app": True})
@@ -771,7 +762,7 @@ class WhenTurborepoCantBeTrusted(unittest.TestCase):
         self.assertIn("so the app counts as affected", notes[1])
 
     def test_a_package_json_that_cant_be_read(self):
-        repo = Repo(FILES_124, changed=["@hrizzup/database"], wide=EVERY_USER_OF_DATABASE)
+        repo = Repo(A_MIGRATION, changed=["@hrizzup/database"], wide=EVERY_USER_OF_DATABASE)
 
         def broken(path):
             raise FileNotFoundError(path)
@@ -782,7 +773,7 @@ class WhenTurborepoCantBeTrusted(unittest.TestCase):
 
     def test_without_a_base_there_is_nothing_to_filter_by(self):
         for base, head in ((None, None), ("", ""), ("base", None)):
-            repo = Repo(FILES_124, changed=["@hrizzup/database"], wide=EVERY_USER_OF_DATABASE)
+            repo = Repo(A_MIGRATION, changed=["@hrizzup/database"], wide=EVERY_USER_OF_DATABASE)
             touched, notes = affected.decide(base, head, run=repo, read=real_read, read_turbo=real_read_tasks)
             self.assertEqual(touched, {"website": True, "app": False})
             self.assertIn("no base", notes[0])
@@ -793,9 +784,21 @@ class WhenTurborepoCantBeTrusted(unittest.TestCase):
         self.assertEqual(touched, {"website": False, "app": False})
 
     def test_if_the_wide_answer_fails_too_the_changed_files_are_mapped_to_packages(self):
-        # Last resort: the files' packages and every user of them, so the database package's
-        # files touch the website here (the wide answer), where the narrow rule wouldn't.
-        touched, notes = decide(Repo(FILES_124, changed=Fails, wide=Fails))
+        # Last resort: the files' packages and every user of them. With the real graph nothing uses
+        # the database package, so its files touch neither part; the same files do touch the website
+        # when a package it ships lists the database package in `dependencies` (made up below).
+        touched, notes = decide(Repo(A_MIGRATION, changed=Fails, wide=Fails))
+        self.assertEqual(touched, {"website": False, "app": False})
+        self.assertIn("changed files' packages", notes[0])
+        found = {"@hrizzup/web": "web", "@hrizzup/app": "app", "@hrizzup/social": "social", "@hrizzup/database": "db"}
+        manifests = {
+            "web": {"dependencies": {"@hrizzup/social": "workspace:*"}},
+            "app": {},
+            "social": {"dependencies": {"@hrizzup/database": "workspace:*"}},
+            "db": {},
+        }
+        repo = Repo(["db/x.sql"], changed=Fails, wide=Fails, workspaces=found)
+        touched, notes = affected.decide("base", "head", run=repo, read=manifests.__getitem__, read_turbo=no_tasks)
         self.assertEqual(touched, {"website": True, "app": False})
         self.assertIn("changed files' packages", notes[0])
         touched, _ = decide(Repo(["TRACKER.md", "docs/brief/product.md", "infra/vercel/firewall.json"], changed=Fails, wide=Fails))
@@ -810,7 +813,7 @@ class WhenTurborepoCantBeTrusted(unittest.TestCase):
         self.assertEqual(affected.workspaces(repo), {WEBSITE: "product/web"})
 
     def test_if_nothing_can_say_what_changed_every_part_counts(self):
-        touched, notes = decide(Repo(FILES_124, changed=Fails, wide=Fails, workspaces=Fails))
+        touched, notes = decide(Repo(A_MIGRATION, changed=Fails, wide=Fails, workspaces=Fails))
         self.assertEqual(touched, {"website": True, "app": True})
         self.assertIn("every part counts as affected", notes[0])
 
@@ -821,27 +824,28 @@ class TheRealRepositorysGraph(unittest.TestCase):
         self.links = affected.graph(self.found, real_read)
 
     def test_every_workspace_package_is_listed(self):
-        for name in (WEBSITE, APP, "@hrizzup/database", "@hrizzup/ledger", "@hrizzup/example-bot", "@hrizzup/agreement"):
+        for name in (WEBSITE, APP, "@hrizzup/database", "@hrizzup/api", "@hrizzup/core", "@hrizzup/db", "@hrizzup/social", "@hrizzup/tsconfig"):
             self.assertIn(name, self.found)
 
     def test_the_database_package_is_outside_both_parts_reach(self):
         for part in (WEBSITE, APP):
             self.assertNotIn("@hrizzup/database", affected.reach(part, self.links), part)
 
-    def test_the_wide_answer_does_count_the_database_package_s_users(self):
-        # Why the website counted as touched: markets, perps and ledger list it in devDependencies.
+    def test_nothing_uses_the_database_package_so_the_wide_answer_adds_no_one(self):
+        # A package that listed it in `devDependencies` (for its own database tests) would be a user here,
+        # and so would the website through it, though the narrow rule leaves it out.
         users = affected.users_of({"@hrizzup/database"}, self.links)
-        self.assertEqual(users, set(EVERY_USER_OF_DATABASE))
+        self.assertEqual(users, {"@hrizzup/database"})
 
     def test_the_apps_reach_is_what_it_ships_and_its_tools(self):
         self.assertEqual(
             affected.reach(APP, self.links),
-            {APP, "@hrizzup/api", "@hrizzup/core", "@hrizzup/agreement", "@hrizzup/tsconfig"},
+            {APP, "@hrizzup/api", "@hrizzup/core", "@hrizzup/tsconfig"},
         )
 
     def test_files_map_to_their_innermost_package(self):
-        files = ["infra/supabase/migrations/x.sql", "product/packages/perps/src/a.ts", "TRACKER.md", "infra/vercel/firewall.json", "product/web/a/b.ts"]
-        self.assertEqual(affected.packages_of(files, self.found), {"@hrizzup/database", "@hrizzup/perps", WEBSITE})
+        files = ["infra/supabase/migrations/x.sql", "product/packages/social/src/a.ts", "TRACKER.md", "infra/vercel/firewall.json", "product/web/a/b.ts"]
+        self.assertEqual(affected.packages_of(files, self.found), {"@hrizzup/database", "@hrizzup/social", WEBSITE})
         self.assertEqual(affected.packages_of(["product/webby/x.ts"], self.found), set())
 
     def test_a_dependency_named_like_a_workspace_package_is_a_link_whatever_version_it_asks_for(self):

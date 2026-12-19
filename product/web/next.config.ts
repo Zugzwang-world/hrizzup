@@ -21,17 +21,7 @@ const searchEnginesStayOut = currentEnvironment() !== 'production';
 
 const config: NextConfig = {
   // The shared packages are TypeScript source, compiled as part of the website.
-  transpilePackages: [
-    '@hrizzup/core',
-    '@hrizzup/api',
-    '@hrizzup/agreement',
-    '@hrizzup/content',
-    '@hrizzup/db',
-    '@hrizzup/ledger',
-    '@hrizzup/market-engine',
-    '@hrizzup/markets',
-    '@hrizzup/social',
-  ],
+  transpilePackages: ['@hrizzup/core', '@hrizzup/api', '@hrizzup/db', '@hrizzup/social'],
   poweredByHeader: false,
   reactStrictMode: true,
   typedRoutes: true,

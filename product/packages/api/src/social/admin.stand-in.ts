@@ -21,32 +21,6 @@ export function adminStandIn(access: StandInAccess) {
             return examples.revokedInvite;
           }),
         },
-        stories: {
-          list: api.admin.social.stories.list.handler(() => {
-            access.admin();
-            return examples.consoleStoryPage;
-          }),
-          save: api.admin.social.stories.save.handler(() => {
-            access.admin();
-            return examples.savedStory;
-          }),
-        },
-        updates: {
-          save: api.admin.social.updates.save.handler(() => {
-            access.admin();
-            return examples.savedUpdate;
-          }),
-        },
-        settings: {
-          get: api.admin.social.settings.get.handler(() => {
-            access.admin();
-            return examples.settings;
-          }),
-          set: api.admin.social.settings.set.handler(() => {
-            access.admin();
-            return examples.settings;
-          }),
-        },
         agents: {
           list: api.admin.social.agents.list.handler(() => {
             access.admin();

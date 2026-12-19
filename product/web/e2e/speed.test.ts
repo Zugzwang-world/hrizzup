@@ -273,13 +273,13 @@ describe('single runs over a budget', () => {
     expect(markdownWarnings([quiet])).toBe('');
     const drifting = {
       ...quiet,
-      path: '/console/markets/new',
+      path: '/console/social/invites',
       warnings: overBudgetRuns([run(), run({ blockingMs: 285 })], standard),
     };
     const markdown = markdownWarnings([quiet, drifting]);
     expect(markdown).toContain('**Single runs over a budget**');
     expect(markdown).toContain(
-      '- `/console/markets/new: Busy time (blocking) 285 ms in run 2 of 2 (budget 200 ms)`',
+      '- `/console/social/invites: Busy time (blocking) 285 ms in run 2 of 2 (budget 200 ms)`',
     );
     expect(markdown).not.toContain('/privacy');
   });

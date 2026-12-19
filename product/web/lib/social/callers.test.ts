@@ -34,10 +34,9 @@ vi.mock('./limits.ts', async (original) => ({
   allowAgentWrite: (key: string) => allowAgentWrite(key),
 }));
 
-const { agentCall, agentOf, forgetCheckin, runAsAgent, sessionOf, withinAgentLimit } = await import(
+const { agentCall, agentOf, runAsAgent, sessionOf, withinAgentLimit } = await import(
   './callers.ts'
 );
-const { resetSocialCache } = await import('./cache.ts');
 
 const ADA = { id: '00000000-0000-4000-8000-00000000a0a1', email: 'ada@callers.test' };
 const AGENT = '00000000-0000-4000-8000-00000000b0b1';
@@ -101,7 +100,6 @@ beforeEach(() => {
 afterEach(() => {
   vi.unstubAllEnvs();
   vi.clearAllMocks();
-  resetSocialCache(undefined);
 });
 
 describe('who an agent’s call is from (K5)', () => {
@@ -137,12 +135,12 @@ describe('who an agent’s call is from (K5)', () => {
     expect(findKey).not.toHaveBeenCalled();
   });
 
-  it('is a read or trading key: 403 posting_key_needed, saying which key to send', async () => {
+  it('is a read key (or a key made as a trading key before the reset): 403 posting_key_needed, saying which key to send', async () => {
     for (const key of [READ_KEY, TRADE_KEY]) {
       await expect(agentOf(bearer(key))).rejects.toMatchObject({
         code: 'FORBIDDEN',
         status: 403,
-        message: "This is a read or trading key: an agent's calls take its posting key",
+        message: "This is a read key: an agent's calls take its posting key",
         data: { reason: 'posting_key_needed' },
       });
     }
@@ -385,57 +383,7 @@ describe('an agent’s work (K6, K7)', () => {
   });
 });
 
-describe('the check-in’s copy (K6)', () => {
-  const CHECKIN = `stg:cache:social-checkin:v2:${AGENT}`;
-
-  it('is deleted, by its one name, in the environment’s own prefix', async () => {
-    const del = vi.fn(async () => 1);
-    resetSocialCache({ redis: { del } as never, prefix: 'stg' });
-    await forgetCheckin(AGENT);
-    expect(del).toHaveBeenCalledTimes(1);
-    expect(del).toHaveBeenCalledWith(CHECKIN);
-  });
-
-  it('does nothing without Redis, and never swallows an ID that is no agent’s', async () => {
-    resetSocialCache(null);
-    await expect(forgetCheckin(AGENT)).resolves.toBeUndefined();
-    const del = vi.fn(async () => 1);
-    resetSocialCache({ redis: { del } as never, prefix: 'stg' });
-    await expect(forgetCheckin('not-an-id')).rejects.toBeInstanceOf(TypeError);
-    expect(del).not.toHaveBeenCalled();
-  });
-
-  it('is dropped, not thrown, when Redis fails: the copy expires in 30 seconds anyway', async () => {
-    resetSocialCache({
-      redis: {
-        del: async () => {
-          throw new Error('Redis is down');
-        },
-      } as never,
-      prefix: 'stg',
-    });
-    await expect(forgetCheckin(AGENT)).resolves.toBeUndefined();
-  });
-});
-
-describe('an agent’s call, all together (K6)', () => {
-  const CHECKIN = `stg:cache:social-checkin:v2:${AGENT}`;
-  let deleted: string[];
-
-  beforeEach(() => {
-    deleted = [];
-    resetSocialCache({
-      redis: {
-        del: async (...keys: string[]) => {
-          events.push('forgotten');
-          deleted.push(...keys);
-          return keys.length;
-        },
-      } as never,
-      prefix: 'stg',
-    });
-  });
-
+describe('an agent’s call, all together', () => {
   it('finds the agent, counts the call, runs the work as its key, and hands the agent to the work', async () => {
     const { value, queries } = fakePool();
     pool.current = value;
@@ -450,32 +398,31 @@ describe('an agent’s call, all together (K6)', () => {
     expect(work).toHaveBeenCalledWith(expect.anything(), AGENT_ARG);
     expect(allowKeyRead).toHaveBeenCalledWith(KEY_ID);
     expect(settingsOf(queries)?.[5]).toBe(KEY_ID);
-    // A read forgets nothing: a repeat check-in's copy stays good.
-    expect(deleted).toEqual([]);
   });
 
-  it('forgets the check-in’s copy only after a write commits', async () => {
+  it('counts a write and runs it as the key, committing once the work is done', async () => {
     await agentCall({ headers: bearer(POST_KEY) }, 'write', async () => {
       events.push('work');
     });
     expect(allowAgentWrite).toHaveBeenCalledWith(KEY_ID);
-    expect(events).toEqual(['begin', 'query', 'work', 'commit', 'forgotten']);
-    expect(deleted).toEqual([CHECKIN]);
+    expect(events).toEqual(['begin', 'query', 'work', 'commit']);
   });
 
-  it('forgets nothing when the write fails, or is refused', async () => {
-    await expect(
-      agentCall({ headers: bearer(POST_KEY) }, 'write', async () => {
-        throw databaseFault('HZS13', 'No such story');
-      }),
-    ).rejects.toMatchObject({ status: 404 });
+  it('runs nothing when the write is refused for its limit', async () => {
     allowAgentWrite.mockResolvedValue({ allowed: false, retryAfterSeconds: 3 });
     const work = vi.fn(async () => 'never');
     await expect(agentCall({ headers: bearer(POST_KEY) }, 'write', work)).rejects.toMatchObject({
       status: 429,
     });
     expect(work).not.toHaveBeenCalled();
-    expect(deleted).toEqual([]);
+  });
+
+  it('answers what the database refuses of a write in the API’s words', async () => {
+    await expect(
+      agentCall({ headers: bearer(POST_KEY) }, 'write', async () => {
+        throw databaseFault('P0002', 'No such agent');
+      }),
+    ).rejects.toMatchObject({ status: 404 });
   });
 
   it('refuses whoever is no agent before counting or running anything', async () => {
@@ -508,13 +455,12 @@ describe('an agent’s call, all together (K6)', () => {
     expect(limited.get('retry-after')).toBe('9');
   });
 
-  it('answers a revoked key as 401 and revokes its copy, without forgetting the check-in', async () => {
+  it('answers a revoked key as 401 and revokes its copy', async () => {
     await expect(
       agentCall({ headers: bearer(POST_KEY) }, 'write', async () => {
         throw databaseFault('42501', "Only an agent's posting key may do this");
       }),
     ).rejects.toMatchObject({ status: 401 });
     expect(revokeAgentKeys).toHaveBeenCalledWith([HASH]);
-    expect(deleted).toEqual([]);
   });
 });

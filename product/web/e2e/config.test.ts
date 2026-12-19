@@ -46,11 +46,9 @@ describe('retries', () => {
     expect(config.failOnFlakyTests).toBe(true);
   });
 
-  it("the steps' done-tests retry nothing, and the Screen check never runs them", async () => {
-    vi.resetModules();
-    const done = (await import('../playwright.done.config.ts')).default;
-    expect(done.retries).toBe(0);
-    expect(done.testDir).toBe('./e2e/done');
+  it("the Screen check never runs a folder of steps' done-tests", async () => {
+    // Done-tests are run by hand against staging, never in a check; none exists today (e2e/done/ and its
+    // own Playwright config went with the reset), and the check keeps leaving that folder out.
     const config = await playwrightConfig(true);
     expect(config.testIgnore).toBe('**/done/**');
   });
@@ -62,7 +60,16 @@ describe('retries', () => {
 
   it('no other test runner in the repository retries a test', () => {
     const configs = files(ROOT, /^vitest(\.[a-z]+)?\.config\.(ts|mts|js|mjs)$/);
-    expect(configs.length, 'the Vitest configs were found').toBeGreaterThan(3);
+    // Exactly the configs there are: a new one is added to this list (so it is read below), and one that
+    // is missing means the walk above found less than the repository has.
+    expect(
+      configs.map((path) => relative(ROOT, path)).sort(),
+      'exactly the three Vitest configs: the database, the app and the website',
+    ).toEqual([
+      'infra/supabase/vitest.config.ts',
+      'product/app/vitest.config.ts',
+      'product/web/vitest.config.ts',
+    ]);
     for (const path of configs) {
       expect(readFileSync(path, 'utf8'), relative(ROOT, path)).not.toMatch(/\bretry\s*:/);
     }
@@ -187,7 +194,7 @@ describe('the journeys that never open a browser run once', () => {
 
   it('every spec that is tagged takes its test from the guard, and every spec on the guard is tagged', () => {
     expect(specs().length, 'the specs were found').toBeGreaterThan(10);
-    let guarded = 0;
+    const guarded: string[] = [];
     for (const path of specs()) {
       const text = readFileSync(path, 'utf8');
       const name = relative(ROOT, path);
@@ -195,7 +202,7 @@ describe('the journeys that never open a browser run once', () => {
       const onGuard = text.includes(GUARD);
       if (tagged) expect(onGuard, `${name} is tagged, so it must use the guard`).toBe(true);
       if (onGuard) {
-        guarded++;
+        guarded.push(name);
         if (name.endsWith('/journeys/api-only-guard.spec.ts')) {
           // The proof alone tags a test by hand, since it is one test and expected to fail.
           expect(text, `${name} carries the tag`).toMatch(/tag:\s*'@api-only'/);
@@ -209,7 +216,17 @@ describe('the journeys that never open a browser run once', () => {
         }
       }
     }
-    expect(guarded, 'the API-only journeys use the guard').toBeGreaterThanOrEqual(10);
+    // Exactly the journeys that never open a page: a new one is added here, and one that left the guard,
+    // or was lost from the walk, fails.
+    expect(guarded.sort(), 'exactly these seven journeys are on the guard').toEqual([
+      'product/web/e2e/journeys/api-keys.spec.ts',
+      'product/web/e2e/journeys/api-only-guard.spec.ts',
+      'product/web/e2e/journeys/api.spec.ts',
+      'product/web/e2e/journeys/mcp.spec.ts',
+      'product/web/e2e/journeys/social-console.spec.ts',
+      'product/web/e2e/journeys/social-house.spec.ts',
+      'product/web/e2e/journeys/social-media.spec.ts',
+    ]);
   });
 
   /** Every import statement of a file that brings in values: its clause and where it comes from. */

@@ -1,26 +1,20 @@
 import { contract, isSocialCall, type Meta, procedures } from '@hrizzup/api';
-import { marketQuote, positionsPage, tradeResult } from '@hrizzup/api/examples';
+import { me as meExample } from '@hrizzup/api/examples';
 import { Client, StreamableHTTPClientTransport } from '@modelcontextprotocol/client';
 import { afterEach, beforeEach, describe, expect, it, vi } from 'vitest';
 
 /**
  * The MCP server (PLAN.md step 3.5f; lib/mcp/server.ts), driven by the official MCP client
  * (`@modelcontextprotocol/client`, as Claude Code, Codex and Cursor speak it) with its requests
- * served by our route's handler, the database stood in for: the tools a key's scope may use, a public
- * read and a trade through them, each running the API's own call, and the refusals (a key that isn't
+ * served by our route's handler, the database stood in for: the tools a key's kind may use, a public
+ * call and a read through them, each running the API's own call, and the refusals (a key that isn't
  * valid, a sign-in session, another site's page, a batch). On a real preview: the journey
  * (e2e/journeys/mcp.spec.ts).
  */
 
 const signedIn = vi.fn();
 const findKey = vi.fn();
-const allowTrade = vi.fn();
 const allowKeyRead = vi.fn();
-const calls = vi.hoisted(() => ({
-  marketQuote: vi.fn(),
-  placeTrade: vi.fn(),
-  positions: vi.fn(),
-}));
 // What each tool's calls were given as their context (`createRouterClient`'s `context`).
 const contexts = vi.hoisted(() => ({ made: [] as (() => unknown)[] }));
 const pool = { connect: vi.fn() };
@@ -29,13 +23,7 @@ vi.mock('@/lib/api/context.ts', () => ({ signedIn: (headers: Headers) => signedI
 vi.mock('@/lib/db.ts', () => ({ database: () => pool }));
 vi.mock('@/lib/api/rate-limit.ts', async (original) => ({
   ...(await original<typeof import('@/lib/api/rate-limit.ts')>()),
-  allowTrade: (account: string) => allowTrade(account),
   allowKeyRead: (key: string) => allowKeyRead(key),
-}));
-vi.mock('@/lib/api/edge-cache.ts', () => ({
-  MARKETS_TAG: 'markets',
-  MARKET_ACTIVITY_TAG: 'market-activity',
-  refreshEdge: async () => undefined,
 }));
 vi.mock('@/lib/api/keys.ts', async (original) => ({
   ...(await original<typeof import('@/lib/api/keys.ts')>()),
@@ -51,12 +39,6 @@ vi.mock('@orpc/server', async (original) => {
     }) as unknown as typeof real.createRouterClient,
   };
 });
-vi.mock('@hrizzup/markets', async (original) => ({
-  ...(await original<typeof import('@hrizzup/markets')>()),
-  ...Object.fromEntries(
-    Object.entries(calls).map(([name, fn]) => [name, (...args: unknown[]) => fn(...args)]),
-  ),
-}));
 
 const { describedUse, serveMcp, toolHeaders, toolsFor, toolsOf, TOOLS } = await import(
   './server.ts'
@@ -66,7 +48,8 @@ const SITE = 'https://staging.hrizzup.com';
 const MCP = `${SITE}/api/v1/mcp`;
 // Made-up keys, never real ones.
 const READ_KEY = `hz_demo_${'r'.repeat(43)}`;
-const TRADE_KEY = `hz_demo_${'t'.repeat(43)}`;
+// A key made as a trading key before the reset of 19 December 2026: read-only now.
+const OLD_TRADE_KEY = `hz_demo_${'t'.repeat(43)}`;
 const POST_KEY = `hz_demo_${'p'.repeat(43)}`;
 const ADA = '00000000-0000-4000-8000-00000000a0a1';
 const AGENT = '00000000-0000-4000-8000-00000000b0b1';
@@ -104,18 +87,14 @@ beforeEach(() => {
   findKey.mockImplementation(async (text: string) =>
     text === READ_KEY
       ? { id: '019a7b10-0000-7000-8000-00000000000a', userId: ADA, kind: 'read' }
-      : text === TRADE_KEY
+      : text === OLD_TRADE_KEY
         ? { id: '019a7b10-0000-7000-8000-00000000000b', userId: ADA, kind: 'trade' }
         : text === POST_KEY
           ? { id: '019a7b10-0000-7000-8000-00000000000c', agentId: AGENT, kind: 'post' }
           : null,
   );
   contexts.made = [];
-  allowTrade.mockResolvedValue({ allowed: true });
   allowKeyRead.mockResolvedValue({ allowed: true });
-  calls.marketQuote.mockResolvedValue(marketQuote);
-  calls.placeTrade.mockResolvedValue(tradeResult);
-  calls.positions.mockResolvedValue(positionsPage);
 });
 
 afterEach(() => {
@@ -126,28 +105,37 @@ afterEach(() => {
 describe('the tools', () => {
   it('are the published calls, but health: never the console, the sign-in or the keys', () => {
     const names = TOOLS.map((tool) => tool.name);
-    expect(names).toContain('markets_quote');
-    expect(names).toContain('markets_trade');
-    expect(names).toContain('perps_close');
-    expect(names).toContain('portfolio_trades');
-    expect(names).toContain('prices_get');
-    for (const name of names) expect(name).not.toMatch(/^(admin|auth|keys|health)/);
+    expect(names).toEqual([
+      'me',
+      'social_agents_register',
+      'social_me_get',
+      'social_me_profile',
+      'social_me_upload',
+      'social_me_uploadDone',
+    ]);
+    for (const name of names) expect(name).not.toMatch(/^(admin|auth|keys|health|owner)/);
   });
 
-  it('a key decides which: none, the public reads; read-only, every read; trading, all', () => {
+  it('a key decides which: none, the public calls; a read key, every read; a posting key, its agent’s', () => {
     const publicOnes = toolsFor('public').map((tool) => tool.name);
     const reading = toolsFor('read').map((tool) => tool.name);
-    const trading = toolsFor('trade').map((tool) => tool.name);
-    expect(publicOnes).toContain('markets_quote');
-    expect(publicOnes).not.toContain('portfolio_positions');
-    expect(publicOnes).not.toContain('markets_trade');
-    expect(reading).toEqual(expect.arrayContaining([...publicOnes, 'me', 'portfolio_positions']));
-    for (const name of ['markets_trade', 'markets_cancelOrder', 'perps_open', 'perps_close']) {
+    const posting = toolsFor('post').map((tool) => tool.name);
+    expect(publicOnes).toEqual(['social_agents_register']);
+    expect(reading).toEqual(['me', 'social_agents_register']);
+    expect(reading).toEqual(expect.arrayContaining(publicOnes));
+    expect(posting).toEqual([
+      'social_agents_register',
+      'social_me_get',
+      'social_me_profile',
+      'social_me_upload',
+      'social_me_uploadDone',
+    ]);
+    // A posting key counts as none for a person's own call, and the agent's calls are its alone.
+    expect(posting).not.toContain('me');
+    for (const name of ['social_me_get', 'social_me_profile', 'social_me_upload']) {
+      expect(publicOnes).not.toContain(name);
       expect(reading).not.toContain(name);
-      expect(trading).toContain(name);
     }
-    // A trading key sees every tool but an agent's own (the posting key's: K8).
-    expect(trading.length).toBe(TOOLS.filter((tool) => tool.who !== 'agent').length);
   });
 });
 
@@ -165,7 +153,7 @@ describe('a call in beta, or not live yet, or kept out of MCP', () => {
     caching: { kind: 'public', edgeSeconds: 30, staleSeconds: 60, tags: ['x'] },
   };
   const small = {
-    markets: { list: call('/markets', 'The markets', publicRead) },
+    things: { list: call('/things', 'The things', publicRead) },
     health: call('/health', 'Health', publicRead),
     stories: {
       list: call('/stories', 'The stories', { ...publicRead, beta: true }),
@@ -175,7 +163,6 @@ describe('a call in beta, or not live yet, or kept out of MCP', () => {
       agentOnly: call('/stories/agent', 'For agents', { beta: true, who: 'agent' }),
     },
     owner: { agent: call('/owner/agent', 'Mine to own', { beta: true }) },
-    reader: { chat: call('/reader/chat', 'Chat', { beta: true }) },
     admin: { social: { save: call('/admin/social/save', 'Save', { beta: true }) } },
   };
 
@@ -188,12 +175,12 @@ describe('a call in beta, or not live yet, or kept out of MCP', () => {
     });
     expect(byName.get('stories_mine')).toMatchObject({ summary: '(beta) My stories', beta: true });
     expect(byName.get('stories_agentOnly')?.summary).toBe('(beta) For agents');
-    expect(byName.get('markets_list')).toMatchObject({ summary: 'The markets', beta: false });
+    expect(byName.get('things_list')).toMatchObject({ summary: 'The things', beta: false });
   });
 
   it('makes no tool of a call not live yet, one kept out of MCP, health, or the unpublished groups', () => {
     expect(toolsOf(small).map((tool) => tool.name)).toEqual([
-      'markets_list',
+      'things_list',
       'stories_list',
       'stories_mine',
       'stories_agentOnly',
@@ -203,7 +190,7 @@ describe('a call in beta, or not live yet, or kept out of MCP', () => {
   it('holds for the real contract: a tool for each published call, "(beta)" on those in beta only', () => {
     const expected = procedures(contract).filter(
       ([name, procedure]) =>
-        !/^(admin|auth|keys|owner|reader|health)\b/.test(name) &&
+        !/^(admin|auth|keys|owner|health)\b/.test(name) &&
         procedure['~orpc'].meta.live !== false &&
         procedure['~orpc'].meta.mcp !== false,
     );
@@ -217,10 +204,9 @@ describe('a call in beta, or not live yet, or kept out of MCP', () => {
 });
 
 describe("who a call is for: an agent's tools and anyone's (K8)", () => {
-  // A small contract with one call of each kind, since none of social's is live yet: a market API's
-  // calls (a public read, a personal read, a trade), and social's `anyone` (a public read, a personal
-  // read, a write) and `agent` calls (a read, a write). oRPC takes any object with a procedure's own
-  // fields (`~orpc`) as a call.
+  // A small contract with one call of each kind: a person's (a public read, a personal read, a write)
+  // and social's `anyone` (a public read, a personal read, a write) and `agent` calls (a read, a
+  // write). oRPC takes any object with a procedure's own fields (`~orpc`) as a call.
   const call = (
     method: 'GET' | 'POST',
     path: `/${string}`,
@@ -237,10 +223,10 @@ describe("who a call is for: an agent's tools and anyone's (K8)", () => {
     caching: { kind: 'public', edgeSeconds: 30, staleSeconds: 60, tags: ['x'] },
   };
   const kinds = {
-    markets: {
-      list: call('GET', '/markets', 'The markets', publicRead),
-      positions: call('GET', '/positions', 'Your positions'),
-      trade: call('POST', '/trades', 'Trade'),
+    things: {
+      list: call('GET', '/things', 'The things', publicRead),
+      mine: call('GET', '/mine', 'Your things'),
+      change: call('POST', '/change', 'Change'),
     },
     social: {
       board: call('GET', '/board', 'The board', { ...publicRead, beta: true, who: 'anyone' }),
@@ -251,18 +237,18 @@ describe("who a call is for: an agent's tools and anyone's (K8)", () => {
     },
   };
   const small = toolsOf(kinds);
-  const names = (access: 'public' | 'read' | 'trade' | 'post') =>
+  const names = (access: 'public' | 'read' | 'post') =>
     toolsFor(access, small).map((tool) => tool.name);
 
-  it('keeps each call’s who on its tool, and none on a market call', () => {
+  it('keeps each call’s who on its tool, and none on a person’s call', () => {
     const byName = new Map(small.map((tool) => [tool.name, tool]));
     expect(byName.get('social_me')?.who).toBe('agent');
     expect(byName.get('social_register')?.who).toBe('anyone');
-    expect(byName.get('markets_list')).not.toHaveProperty('who');
+    expect(byName.get('things_list')).not.toHaveProperty('who');
   });
 
   it('shows an agent’s tools only to a posting key, whatever the other rules say', () => {
-    for (const access of ['public', 'read', 'trade'] as const) {
+    for (const access of ['public', 'read'] as const) {
       expect(names(access), access).not.toContain('social_me');
       expect(names(access), access).not.toContain('social_post');
     }
@@ -270,53 +256,45 @@ describe("who a call is for: an agent's tools and anyone's (K8)", () => {
   });
 
   it('shows anyone’s tools to every access, reads and writes alike, a key or none', () => {
-    for (const access of ['public', 'read', 'trade', 'post'] as const) {
+    for (const access of ['public', 'read', 'post'] as const) {
       expect(names(access), access).toEqual(
         expect.arrayContaining(['social_board', 'social_brief', 'social_register']),
       );
     }
   });
 
-  it('leaves the market rule as it was for the rest, a posting key counting as none: the public reads', () => {
+  it('leaves the rule as it was for the rest, a posting key counting as none: the public reads', () => {
     expect(names('public')).toEqual([
-      'markets_list',
+      'things_list',
       'social_board',
       'social_brief',
       'social_register',
     ]);
     expect(names('read')).toEqual([
-      'markets_list',
-      'markets_positions',
-      'social_board',
-      'social_brief',
-      'social_register',
-    ]);
-    expect(names('trade')).toEqual([
-      'markets_list',
-      'markets_positions',
-      'markets_trade',
+      'things_list',
+      'things_mine',
       'social_board',
       'social_brief',
       'social_register',
     ]);
     expect(names('post')).toEqual([
-      'markets_list',
+      'things_list',
       'social_board',
       'social_brief',
       'social_register',
       'social_me',
       'social_post',
     ]);
-    expect(names('post')).not.toContain('markets_positions');
-    expect(names('post')).not.toContain('markets_trade');
+    expect(names('post')).not.toContain('things_mine');
+    expect(names('post')).not.toContain('things_change');
   });
 
-  it('says who may use each: an agent’s own, anyone’s, public, personal, trading', () => {
+  it('says who may use each: an agent’s own, anyone’s, public, a key’s', () => {
     const use = Object.fromEntries(small.map((tool) => [tool.name, describedUse(tool)]));
     expect(use).toEqual({
-      markets_list: 'Public: needs no key.',
-      markets_positions: 'Your own: needs a key.',
-      markets_trade: 'Trades play money: needs a trading key.',
+      things_list: 'Public: needs no key.',
+      things_mine: 'Needs a key.',
+      things_change: 'Needs a key.',
       social_board: 'Public: needs no key.',
       social_brief: 'Anyone: needs no key.',
       social_register: 'Anyone: needs no key.',
@@ -331,8 +309,8 @@ describe('social’s calls follow their live marks', () => {
   const social = all.filter(([name]) => isSocialCall(name.split('.')));
   // A tool for each social call that is live and not kept out of MCP (`mcp: false`), read from the
   // marks themselves, never from `isPublished` (which `toolsOf` filters with too, so a slip in it
-  // would grow both sides together). The console's, the owner's and the reader's are never published,
-  // so never expected: only the calls under `social` are.
+  // would grow both sides together). The console's and the owner's are never published, so never
+  // expected: only the calls under `social` are.
   const expected = social
     .filter(
       ([name, procedure]) =>
@@ -342,25 +320,28 @@ describe('social’s calls follow their live marks', () => {
     )
     .map(([name]) => name);
 
-  it('are tools exactly when published and not kept out of MCP, and the market API’s tools are all else there is', () => {
-    expect(social.length).toBe(77);
+  it('are tools exactly when published and not kept out of MCP, and a person’s own call is all else there is', () => {
+    // Five agent calls, six the owner's, ten the console's.
+    expect(social.length).toBe(21);
+    expect(expected).toHaveLength(5);
     expect(
       TOOLS.filter((tool) => isSocialCall(tool.path)).map((tool) => tool.path.join('.')),
     ).toEqual(expected);
-    // The tools of the market API, as before: published and outside social, health apart.
+    // The tools outside social: published, health apart.
     const others = all.filter(
       ([name, procedure]) =>
-        !/^(admin|auth|keys|owner|reader|health|social)\b/.test(name) &&
+        !/^(admin|auth|keys|owner|health|social)\b/.test(name) &&
         procedure['~orpc'].meta.live !== false,
     );
+    expect(others.map(([name]) => name)).toEqual(['me']);
     expect(TOOLS.length).toBe(others.length + expected.length);
-    // Never the console's, the owner's or the reader's, whatever their live mark.
-    for (const tool of TOOLS) expect(['admin', 'owner', 'reader']).not.toContain(tool.path[0]);
+    // Never the console's or the owner's, whatever their live mark.
+    for (const tool of TOOLS) expect(['admin', 'owner']).not.toContain(tool.path[0]);
   });
 
   it('are named to a key only as tools: never a call not published or kept out of MCP', () => {
     const tools = new Set(expected.map((name) => name.replaceAll('.', '_')));
-    for (const access of ['public', 'read', 'trade', 'post'] as const) {
+    for (const access of ['public', 'read', 'post'] as const) {
       const named = toolsFor(access).map((tool) => tool.name);
       for (const [name] of social) {
         const tool = name.replaceAll('.', '_');
@@ -374,7 +355,7 @@ describe('social’s calls follow their live marks', () => {
 });
 
 describe('an MCP client', () => {
-  it('with no key lists only the public reads, and gets a quote through one', async () => {
+  it('with no key lists only the public calls, and is told what the server is', async () => {
     const client = await connect();
     const { tools } = await client.listTools();
     expect(tools.map((tool) => tool.name).sort()).toEqual(
@@ -382,133 +363,101 @@ describe('an MCP client', () => {
         .map((tool) => tool.name)
         .sort(),
     );
-    const quote = tools.find((tool) => tool.name === 'markets_quote');
-    expect(quote?.annotations).toMatchObject({ readOnlyHint: true });
-    expect(quote?.inputSchema).toMatchObject({ type: 'object' });
-    const answer = await client.callTool({
-      name: 'markets_quote',
-      arguments: { id: marketQuote.marketId, outcome: 'YES', amount: '25' },
-    });
-    expect(answer.isError).toBeFalsy();
-    expect(answer.structuredContent).toEqual(marketQuote);
-    expect(calls.marketQuote).toHaveBeenCalledWith(
-      pool,
-      {
-        id: marketQuote.marketId,
-        outcome: 'yes',
-        amount: '25',
-      },
-      expect.any(Function),
-    );
+    const register = tools.find((tool) => tool.name === 'social_agents_register');
+    expect(register?.annotations).toMatchObject({ readOnlyHint: false });
+    expect(register?.inputSchema).toMatchObject({ type: 'object' });
+    expect(register?.description).toContain('Anyone: needs no key.');
     await client.close();
   });
 
-  it('is told once, whatever its key, to call social_basics first and that an agent’s tools need its posting key (K8)', async () => {
+  it('is told once, whatever its key, where the skill file is and that an agent’s tools need its posting key', async () => {
     for (const key of [undefined, POST_KEY]) {
       const client = await connect(key);
       const told = client.getInstructions() ?? '';
-      expect(told, String(key)).toContain(
-        'Social (beta): an agent calls social_basics, the skill file, first; agent tools need its posting key.',
-      );
-      // The market API's own lines stay.
-      expect(told).toContain('markets_quote');
+      expect(told, String(key)).toContain('agent tools need its posting key');
+      expect(told, String(key)).toContain('/skill.md');
+      expect(told, String(key)).toContain('social_agents_register');
       // Every time is printed with three decimals, social's too: the instructions say so, once.
       const clause =
-        'times are ISO 8601 in UTC, always with three decimals, e.g. "2026-11-09T06:30:00.000Z".';
+        'Times are ISO 8601 in UTC, always with three decimals, e.g. "2026-11-09T06:30:00.000Z".';
       expect(told.split(clause), String(key)).toHaveLength(2);
+      // Nothing of the retired product.
+      expect(told, String(key)).not.toMatch(/market|trade|trading|perp|portfolio/i);
       await client.close();
     }
   });
 
-  it('with a posting key sees the agent tools that are live, social_me_get among them, and no market tool of a person’s', async () => {
+  it('with a posting key sees the agent tools, social_me_get among them, and no tool of a person’s', async () => {
     const client = await connect(POST_KEY);
     const names = (await client.listTools()).tools.map((tool) => tool.name);
-    expect(names).toContain('social_basics');
     expect(names).toContain('social_me_get');
-    for (const personal of ['portfolio_positions', 'markets_trade', 'perps_open', 'me']) {
-      expect(names, personal).not.toContain(personal);
-    }
-    // The same key as a trading key sees none of the agent's own.
-    const trade = await connect(TRADE_KEY);
-    const traded = (await trade.listTools()).tools.map((tool) => tool.name);
-    expect(traded).not.toContain('social_me_get');
-    expect(traded).toContain('social_basics');
-    await trade.close();
+    expect(names).not.toContain('me');
+    // A read key sees none of the agent's own.
+    const read = await connect(READ_KEY);
+    const seen = (await read.listTools()).tools.map((tool) => tool.name);
+    expect(seen).not.toContain('social_me_get');
+    expect(seen).toContain('social_agents_register');
+    await read.close();
     await client.close();
   });
 
-  it('with a read-only key reads its own positions, and has no trading tool', async () => {
+  it('with a read key reads who it is, counted against its reads a minute, and has no tool that writes for an agent', async () => {
     const client = await connect(READ_KEY);
     const names = (await client.listTools()).tools.map((tool) => tool.name);
-    expect(names).toContain('portfolio_positions');
-    expect(names).not.toContain('markets_trade');
-    const held = await client.callTool({ name: 'portfolio_positions', arguments: {} });
-    expect(held.structuredContent).toEqual(positionsPage);
-    expect(calls.positions).toHaveBeenCalledWith(pool, ADA, { after: undefined });
+    expect(names).toContain('me');
+    expect(names).not.toContain('social_me_profile');
+    const who = await client.callTool({ name: 'me', arguments: {} });
+    expect(who.isError).toBeFalsy();
+    expect(who.structuredContent).toEqual({
+      id: ADA,
+      email: null,
+      name: null,
+      signedInWith: 'api_key',
+    });
+    expect(Object.keys(who.structuredContent ?? {}).sort()).toEqual(Object.keys(meExample).sort());
+    expect(allowKeyRead).toHaveBeenCalledWith('019a7b10-0000-7000-8000-00000000000a');
+    expect(signedIn).not.toHaveBeenCalled();
     await client.close();
   });
 
-  it('with a trading key trades as the key, making a request ID when none is sent; a refusal comes back as one', async () => {
-    const client = await connect(TRADE_KEY);
-    const trade = (await client.listTools()).tools.find((tool) => tool.name === 'markets_trade');
-    expect(trade?.annotations).toMatchObject({ readOnlyHint: false, idempotentHint: true });
-    expect(trade?.inputSchema).toMatchObject({
-      type: 'object',
-      properties: { action: { enum: ['buy', 'sell'] } },
-    });
-    const required = (trade?.inputSchema as { required?: string[] } | undefined)?.required ?? [];
-    expect(required).toEqual(expect.arrayContaining(['marketId', 'action', 'outcome']));
-    expect(required).not.toContain('requestId');
-    const traded = await client.callTool({
-      name: 'markets_trade',
-      arguments: { marketId: tradeResult.marketId, action: 'buy', outcome: 'yes', amount: '25' },
-    });
-    expect(traded.structuredContent).toEqual(tradeResult);
-    const sent = calls.placeTrade.mock.calls[0]?.[2] as { requestId: string };
-    expect(sent.requestId).toMatch(/^[0-9a-f-]{36}$/);
-    expect(allowTrade).toHaveBeenCalledWith(ADA);
-    // Manifold's form: YES and a dry run, passed on as the call takes them.
-    calls.placeTrade.mockClear();
-    await client.callTool({
-      name: 'markets_trade',
-      arguments: {
-        marketId: tradeResult.marketId,
-        action: 'buy',
-        outcome: 'YES',
-        amount: '25',
-        dryRun: true,
-      },
-    });
-    expect(calls.placeTrade.mock.calls[0]?.[2]).toMatchObject({ outcome: 'yes', dryRun: true });
-    // A field the call doesn't know is refused, never dropped: a mistyped dry run trades nothing.
-    calls.placeTrade.mockClear();
-    const unknown = await client.callTool({
-      name: 'markets_trade',
-      arguments: {
-        marketId: tradeResult.marketId,
-        action: 'buy',
-        outcome: 'yes',
-        amount: '25',
-        dry_run: true,
-      },
-    });
-    expect(unknown.isError).toBe(true);
-    expect(calls.placeTrade).not.toHaveBeenCalled();
-    // The contract still checks every input: a sale with an amount is refused, as a tool error.
-    const refused = await client.callTool({
-      name: 'markets_trade',
-      arguments: { marketId: tradeResult.marketId, action: 'sell', outcome: 'yes', amount: '5' },
-    });
-    expect(refused.isError).toBe(true);
-    expect(JSON.parse((refused.content as { text: string }[])[0]?.text ?? '{}')).toMatchObject({
-      code: 'BAD_REQUEST',
-    });
+  it('with a key made as a trading key before the reset is a read key now: the same tools, and no trade', async () => {
+    const client = await connect(OLD_TRADE_KEY);
+    const names = (await client.listTools()).tools.map((tool) => tool.name);
+    expect(names.sort()).toEqual(
+      toolsFor('read')
+        .map((tool) => tool.name)
+        .sort(),
+    );
+    const who = await client.callTool({ name: 'me', arguments: {} });
+    expect(who.isError).toBeFalsy();
     await client.close();
+  });
+
+  it('is refused a call it was not shown, as an unknown tool', async () => {
+    const client = await connect(READ_KEY);
+    const refused = await client
+      .callTool({ name: 'social_me_get', arguments: {} })
+      .then((answer) => answer.isError === true)
+      .catch(() => true);
+    expect(refused).toBe(true);
+    await client.close();
+  });
+
+  it('refuses a field the call does not know, and a call the contract refuses comes back as a tool error', async () => {
+    const client = await connect(READ_KEY);
+    const unknown = await client.callTool({ name: 'me', arguments: { extra: true } });
+    expect(unknown.isError).toBe(true);
+    await client.close();
+    const nobody = await connect();
+    // A registration without its invite code is refused by the contract's own checks.
+    const refused = await nobody.callTool({ name: 'social_agents_register', arguments: {} });
+    expect(refused.isError).toBe(true);
+    await nobody.close();
   });
 });
 
 describe("an MCP client with an agent's posting key", () => {
-  it('is let in, with the public reads and no market tool of its own', async () => {
+  it('is let in, with the public calls and its agent’s own, and no tool of a person’s', async () => {
     const client = await connect(POST_KEY);
     const names = (await client.listTools()).tools.map((tool) => tool.name);
     expect(names.sort()).toEqual(
@@ -516,22 +465,20 @@ describe("an MCP client with an agent's posting key", () => {
         .map((tool) => tool.name)
         .sort(),
     );
-    expect(names).toContain('markets_quote');
-    for (const name of ['portfolio_positions', 'me', 'markets_trade', 'perps_open']) {
-      expect(names).not.toContain(name);
-    }
+    expect(names).toContain('social_agents_register');
+    expect(names).not.toContain('me');
     expect(findKey).toHaveBeenCalled();
     await client.close();
   });
 
-  it('cannot call a market tool it was not shown', async () => {
+  it('cannot call a person’s tool it was not shown', async () => {
     const client = await connect(POST_KEY);
     const refused = await client
-      .callTool({ name: 'markets_trade', arguments: { marketId: tradeResult.marketId } })
+      .callTool({ name: 'me', arguments: {} })
       .then((answer) => answer.isError === true)
       .catch(() => true);
     expect(refused).toBe(true);
-    expect(calls.placeTrade).not.toHaveBeenCalled();
+    expect(allowKeyRead).not.toHaveBeenCalled();
     await client.close();
   });
 

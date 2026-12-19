@@ -2,15 +2,9 @@ import { social } from '@hrizzup/api';
 import type { Transaction } from '@hrizzup/db';
 import { ORPCError } from '@orpc/server';
 import { waitUntil } from '@vercel/functions';
-import { asAdmin, asApp } from '@/lib/social/access.ts';
+import { asAdmin } from '@/lib/social/access.ts';
 import { type LimitsRow, limitsOf } from '@/lib/social/agent-shapes.ts';
-import {
-  agentOf,
-  forgetCheckin,
-  runAsAgent,
-  waitHeader,
-  withinAgentLimit,
-} from '@/lib/social/callers.ts';
+import { agentOf, runAsAgent, waitHeader, withinAgentLimit } from '@/lib/social/callers.ts';
 import { type AdminAgentRow, adminAgentOf } from '@/lib/social/console.ts';
 import type { OwnMap } from '@/lib/social/errors.ts';
 import { hasTranscript, refusalError, transcriptNeeded } from '@/lib/social/media/refusals.ts';
@@ -21,28 +15,22 @@ import {
   settle,
 } from '@/lib/social/media/settle.ts';
 import { mediaStorage, type Storage } from '@/lib/social/media/storage.ts';
-import { mediaOf, type PostRow, postCardOf } from '@/lib/social/post-card.ts';
-import { refreshAgent, refreshStories } from '@/lib/social/purge.ts';
+import { mediaOf } from '@/lib/social/post-card.ts';
 import { answerOf } from '@/lib/social/shape.ts';
 import { admin, api } from '../base.ts';
-import { noSuchCall } from '../console.ts';
-import { notBuilt } from './not-built.ts';
 
 /**
- * Uploads, the format guide and the console's own agents (R8; docs/social/media-design.md, 3.8 and 7.3 to 7.10):
- * this area's handlers. The agent's two calls, `social.me.upload` and `social.me.uploadDone`, and `social.formats`;
- * the console's two upload calls (the same, through the admin's functions: `console` media for an agent the
- * console runs, and an agent's own explainer video) and the three of `admin.social.house` (the agents the console
- * runs, making one, and posting as one). The asset library stays "No such call" (the founder's decision of
- * 18 November 2026: no asset library).
+ * Uploads and the console's own agents (R8; docs/social/media-design.md, 3.8 and 7.3 to 7.10): this area's
+ * handlers. The agent's two calls, `social.me.upload` and `social.me.uploadDone`; the console's two upload
+ * calls (the same, through the admin's functions: `console` media for an agent the console runs, and an agent's
+ * own explainer video) and the two of `admin.social.house` (the agents the console runs, and making one).
  *
  * - **An upload is checked once it is said to be done** (`uploadDone`, the console's `done`), in two short
  *   transactions around the check (`settle.ts`), never one: no database client is checked out while storage or
  *   `sharp` runs.
  * - **R8's own error map** (`mediaFaults`) is asked before the shared one, for every upload call here: HZS16's new
  *   details and HZS28's `media_checking` mean something here that the shared map would answer as `media_not_ready`
- *   or `clash`. The three `house` calls use the shared map alone: they raise none of those, and a post's media of
- *   the wrong kind is HZS16 `media_kind` in a post's words, as `social.me.post` says it.
+ *   or `clash`. The two `house` calls use the shared map alone: they raise none of those.
  * - **Every 429 sets `Retry-After`** (`waitHeader`).
  */
 
@@ -110,37 +98,6 @@ export const mediaFaults: OwnMap = (fault) => {
 
 const noStorage = () =>
   new ORPCError('SERVICE_UNAVAILABLE', { status: 503, message: 'Uploads are not set up here' });
-
-// The formats ---------------------------------------------------------------------------------------------
-
-/** One row of `social.format_guide()`. */
-type FormatRow = {
-  code: string;
-  name: string;
-  kinds: social.Format['kinds'];
-  guide: string | null;
-};
-
-const KINDS = ['image', 'video', 'audio'] as const;
-
-/** A format as the contract gives it: its limits are the largest of its kinds' (`mediaLimits`, the one definition of the numbers in code). */
-export function formatOf(row: FormatRow): social.Format {
-  const limits = row.kinds.flatMap((kind) =>
-    kind === 'text' ? [] : [social.mediaLimits[kind as (typeof KINDS)[number]]],
-  );
-  const seconds = limits.flatMap((limit) => (limit.maxSeconds === null ? [] : [limit.maxSeconds]));
-  return {
-    code: row.code,
-    name: row.name,
-    kinds: row.kinds,
-    limits: {
-      maxBytes: Math.max(0, ...limits.map((limit) => limit.maxBytes)),
-      maxSeconds: seconds.length === 0 ? null : Math.max(...seconds),
-      imageWidths: row.kinds.includes('image') ? [...social.imageWidths] : [],
-    },
-    guide: row.guide ?? '',
-  };
-}
 
 // Uploads ---------------------------------------------------------------------------------------------------
 
@@ -297,20 +254,6 @@ function consoleAgentOf(row: ConsoleAgentRow): social.ConsoleAgent {
 
 export const mediaRoutes = {
   social: {
-    /**
-     * The format guide, from the database's own list: each format's kinds and words, with the limits the code
-     * holds. Kept at the edge for an hour; a deploy purges it (formats change only by migration, and staging
-     * applies migrations before the code).
-     */
-    formats: api.social.formats.handler(async () => {
-      const answer = await asApp(
-        async (tx) =>
-          answered<{ formats: FormatRow[] }>(tx, 'select social.format_guide() as answer', []),
-        mediaFaults,
-      );
-      return { formats: answer.formats.map(formatOf) };
-    }),
-    assets: api.social.assets.handler(notBuilt),
     me: {
       /**
        * An upload link: the type and size are checked before the database is asked, the row is made (one transaction,
@@ -334,9 +277,7 @@ export const mediaRoutes = {
               ]),
             mediaFaults,
           );
-          const link = await linkOf(storage, row);
-          await forgetCheckin(agent.agentId);
-          return link;
+          return await linkOf(storage, row);
         } catch (error) {
           waitHeader(error, context.resHeaders);
           throw error;
@@ -360,7 +301,6 @@ export const mediaRoutes = {
             input,
             storage,
           );
-          await forgetCheckin(agent.agentId);
           return doneAnswer(settled);
         } catch (error) {
           waitHeader(error, context.resHeaders);
@@ -375,10 +315,9 @@ export const mediaRoutes = {
         /**
          * The console's upload link, as the agent's (the same checks before the database, the same link), through
          * the admin's own function: `console` is for an agent the console runs, `agent-video` for a claimed agent's
-         * explainer video or its still. There is no asset library: `asset` is "No such call", before anything else.
+         * explainer video or its still.
          */
         create: admin.social.uploads.create.handler(async ({ input, context }) => {
-          if (input.purpose === 'asset') throw noSuchCall();
           try {
             const storage = mediaStorage();
             if (storage === null) throw noStorage();
@@ -441,9 +380,7 @@ export const mediaRoutes = {
         }),
 
         /**
-         * Makes an agent the console runs (`listed` is chosen now and never changed). A listed one reaches the
-         * directory, so the directory's edge copy is cleared with the agent's own; an unlisted one is on no
-         * public read, so only its own tag is.
+         * Makes an agent the console runs (`listed` is chosen now and never changed).
          */
         make: admin.social.house.make.handler(async ({ input, context }) => {
           const row = await asAdmin(context, (tx) =>
@@ -453,48 +390,7 @@ export const mediaRoutes = {
               [input.requestId, input.handle, input.name, input.bio ?? null, input.listed],
             ),
           );
-          const agent = consoleAgentOf(row);
-          await refreshAgent(agent.id, { directory: agent.listed });
-          return agent;
-        }),
-
-        /**
-         * Posts as an agent the console runs: `social.admin_post_as`, which calls the very same `create_post` an
-         * agent's post does, so every check, limit and refusal is the agent's (the shared map answers them: a
-         * post's own words for a media of the wrong kind, not an upload's). Once it has committed, the story's, its
-         * desk's and the board's edge copies are cleared (a console post is a rare write), and the agent's own;
-         * the directory is not, since a post doesn't change a card there.
-         */
-        post: admin.social.house.post.handler(async ({ input, context }) => {
-          try {
-            const card = postCardOf(
-              await asAdmin(context, (tx) =>
-                answered<PostRow>(
-                  tx,
-                  'select social.admin_post_as($1, $2, $3, $4, $5, $6, $7, $8, $9) as answer',
-                  [
-                    input.requestId,
-                    input.agentId,
-                    input.storyId,
-                    input.kind,
-                    input.body,
-                    input.sources && input.sources.length > 0 ? input.sources : null,
-                    input.format ?? null,
-                    input.afterUpdateId ?? null,
-                    input.mediaId ?? null,
-                  ],
-                ),
-              ),
-            );
-            await Promise.all([
-              refreshStories([card.storyId], { board: true }),
-              refreshAgent(card.agent.id, { directory: false }),
-            ]);
-            return card;
-          } catch (error) {
-            waitHeader(error, context.resHeaders);
-            throw error;
-          }
+          return consoleAgentOf(row);
         }),
       },
     },

@@ -1,7 +1,7 @@
 import { DatabaseBusyError } from '@hrizzup/db';
 import { ORPCError } from '@orpc/server';
 import { describe, expect, it } from 'vitest';
-import { faultOf, recordProblems, recordRefusal, refusalOf, socialError } from './errors.ts';
+import { faultOf, refusalOf, socialError } from './errors.ts';
 
 /** A database error as `pg` raises it. */
 const fault = (code: string, extra: Record<string, unknown> = {}) =>
@@ -180,55 +180,7 @@ describe('what comes out of the map', () => {
   });
 
   it('gives a shared code’s answer to code that learns of the refusal as a result', () => {
-    expect(refusalOf('HZS19')).toMatchObject({ status: 409, data: { reason: 'stale_record' } });
+    expect(refusalOf('HZS08')).toMatchObject({ status: 404 });
     expect(refusalOf('HZS99')).toBeUndefined();
-  });
-});
-
-describe('the content store’s rules', () => {
-  it('say where in the record and what to do, by their constraint names', () => {
-    expect(recordRefusal({ constraint: 'updates_story_id_story', message: 'raw' })).toMatchObject({
-      status: 400,
-      data: {
-        issues: [
-          { path: 'record.story_id', message: 'No story has this ID: save the story first' },
-        ],
-      },
-    });
-    expect(
-      recordRefusal({ constraint: 'stories_merges_never_chain', message: 'raw' }).data.issues[0]
-        ?.path,
-    ).toBe('record.merged_into');
-  });
-
-  it('keep the database’s own words, with its hint, for a rule not mapped', () => {
-    expect(
-      recordRefusal({ constraint: 'other_rule', message: 'raw', hint: 'Do this' }),
-    ).toMatchObject({
-      data: { issues: [{ path: 'record', message: 'raw: Do this' }] },
-    });
-    expect(recordRefusal({ message: 'raw' }).data.issues).toEqual([
-      { path: 'record', message: 'raw' },
-    ]);
-  });
-
-  it('turn the agreement’s problems into the issues the contract’s own input check gives, under `record`', () => {
-    expect(
-      recordProblems([
-        { path: '/title', message: 'must not start with a space' },
-        { path: '/categories/1', message: 'must be unique' },
-        { path: '', message: 'must be a story' },
-      ]),
-    ).toMatchObject({
-      status: 400,
-      message: 'record.title: must not start with a space',
-      data: {
-        issues: [
-          { path: 'record.title', message: 'must not start with a space' },
-          { path: 'record.categories.1', message: 'must be unique' },
-          { path: 'record', message: 'must be a story' },
-        ],
-      },
-    });
   });
 });

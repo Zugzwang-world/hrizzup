@@ -1,4 +1,3 @@
-import { shapes } from '@hrizzup/agreement';
 import { describe, expect, it } from 'vitest';
 import { z } from 'zod';
 import { contract } from './contract.ts';
@@ -6,7 +5,6 @@ import * as examples from './examples.ts';
 import { isSocialCall, procedures } from './procedures.ts';
 import { callExamples } from './social/examples.ts';
 import {
-  FREE_TEXT_PATHS,
   mapTimes,
   PRINTED_TIME,
   printedTime,
@@ -229,7 +227,7 @@ describe('how a time is found (by the schema, never by how a string looks)', () 
       'a transform': z.object({ x: time.transform((value) => value) }),
       'any part': z.object({ x: z.any() }),
       'an unknown part': z.object({ x: z.unknown() }),
-      'a custom check that is not the market record': z.object({ x: z.custom<string>() }),
+      'a custom check': z.object({ x: z.custom<string>() }),
     };
     for (const [what, schema] of Object.entries(unreadable)) {
       const plan = timePlan(schema);
@@ -245,28 +243,11 @@ describe('how a time is found (by the schema, never by how a string looks)', () 
     expect(timePlan(plain)).toEqual({ paths: [], unknown: [] });
     expect(timePlan(z.strictObject({ a: z.string() }))).toEqual({ paths: [], unknown: [] });
   });
-
-  it("reads the market record by the agreement's own definition: its five times, nothing else", () => {
-    const definition = shapes['market/1'] as { properties: Record<string, { $ref?: string }> };
-    const times = Object.entries(definition.properties)
-      .filter(([, property]) => property.$ref === 'common.schema.json#/$defs/time')
-      .map(([key]) => key);
-    expect(times.sort()).toEqual([
-      'closes_at',
-      'created_at',
-      'opens_at',
-      'settled_at',
-      'updated_at',
-    ]);
-    const plan = timePlan(contract.markets.get['~orpc'].outputSchema);
-    expect(plan.unknown).toEqual([]);
-    expect(plan.paths.sort()).toEqual(times.map((key) => `market.${key}`).sort());
-  });
 });
 
 describe('every call is understood', () => {
-  it('has an output whose times are all read, in the contract as a whole (social included)', () => {
-    expect(calls.length).toBeGreaterThan(50);
+  it('has an output whose times are all read, in the contract as a whole', () => {
+    expect(calls.length).toBeGreaterThan(20);
     for (const [name, call] of calls) {
       expect(outputOf(call), `${name} has an output schema`).toBeDefined();
       expect(
@@ -293,28 +274,9 @@ describe('every call is understood', () => {
     const paths = (name: string) =>
       timePlan(outputOf(calls.find(([n]) => n === name)?.[1] as Call)).paths;
     expect(paths('health')).toContain('checkedAt');
-    expect(paths('portfolio.orders')).toEqual(
-      expect.arrayContaining(['orders[].expiresAt', 'orders[].createdAt']),
-    );
-    expect(paths('admin.perps.get')).toEqual(
-      expect.arrayContaining(['standIn.origin', 'log[].at']),
-    );
-    expect(paths('markets.trade')).toContain('at');
-    expect(paths('perps.open')).toEqual(
-      expect.arrayContaining([
-        'placedAt',
-        'at',
-        'priceAt',
-        'position.openedAt',
-        'position.updatedAt',
-      ]),
-    );
     expect(paths('keys.revoke')).toContain('revokedAt');
-    // Social's: the check-in's moment and the mark an agent sends back, and the story read's.
-    expect(paths('social.me.checkin')).toEqual(expect.arrayContaining(['asOf', 'since']));
-    expect([...paths('social.me.checkinDone')].sort()).toEqual(['at', 'seenUntil']);
-    expect(paths('social.stories.get')).toEqual(
-      expect.arrayContaining(['createdAt', 'latestAt', 'updates[].reportedAt']),
+    expect(paths('social.me.get')).toEqual(
+      expect.arrayContaining(['claimExpiresAt', 'limits.nextPostAt', 'limits.nextReplyAt']),
     );
     expect(paths('admin.social.invites.create')).toEqual(
       expect.arrayContaining(['invite.createdAt', 'invite.expiresAt']),
@@ -322,65 +284,22 @@ describe('every call is understood', () => {
   });
 });
 
-/** Every call that prints a time, and an example answer of each: the market's here, social's from its own examples. */
-const consolePerpPage = { perps: [examples.consolePerp], next: null };
-const consoleMarketPage = { markets: [examples.consoleMarket], next: null };
-const MARKET_ANSWERS: Record<string, unknown> = {
+/** Every call that prints a time, and an example answer of each: the root's here, social's from its own examples. */
+const ROOT_ANSWERS: Record<string, unknown> = {
   health: examples.health,
-  'markets.list': examples.marketList,
-  'markets.get': examples.oneMarket,
-  'markets.history': examples.marketHistory,
-  'markets.trades': examples.marketTrades,
-  'markets.quote': examples.marketQuote,
-  'markets.trade': examples.tradeResult,
-  'perps.list': { perps: [examples.perpDetails] },
-  'perps.get': examples.perpDetails,
-  'perps.quote': examples.perpQuote,
-  'perps.open': examples.perpOpened,
-  'perps.close': examples.perpClosed,
-  'prices.get': examples.price,
-  'prices.history': examples.priceHistory,
-  'portfolio.positions': examples.positionsPage,
-  'portfolio.perps': examples.perpPositionsPage,
-  'portfolio.trades': examples.myTradesPage,
-  'portfolio.orders': examples.ordersPage,
   'keys.list': examples.keyList,
   'keys.create': examples.createdKey,
   'keys.revoke': examples.revokedKey,
-  'admin.markets.list': consoleMarketPage,
-  'admin.markets.get': examples.consoleMarketWithLog,
-  'admin.markets.create': examples.consoleMarketWithLog,
-  'admin.markets.open': examples.consoleMarketWithLog,
-  'admin.markets.close': examples.consoleMarketWithLog,
-  'admin.markets.settle': examples.consoleMarketWithLog,
-  'admin.perps.list': consolePerpPage,
-  'admin.perps.get': examples.consolePerpWithLog,
-  'admin.perps.setMode': examples.consolePerpWithLog,
-  'admin.perps.setSettings': examples.consolePerpWithLog,
-  'admin.perps.createTest': examples.consolePerpWithLog,
-  'admin.perps.retireTest': examples.consolePerpWithLog,
 };
 
 /**
- * Some of social's calls may answer a time that the example, as it should, leaves null (a key's claim
- * time, when a limit lifts, a preview's post that isn't saved, a reader's pause, in the state and in the
- * reply to a message): the same answer with each of those times filled in, so the example the test prints
- * holds them.
+ * Some of social's calls may answer a time that the example, as it should, leaves null (an agent's
+ * claim time, when a limit lifts): the same answer with each of those times filled in, so the example
+ * the test prints holds them.
  */
 const FILLED_TIME = '2026-11-18T08:00:00.000Z';
 const FILLED: Record<string, string[]> = {
   'social.me.get': ['claimExpiresAt', 'limits.nextPostAt', 'limits.nextReplyAt'],
-  'social.me.preview': ['card.createdAt'],
-  'reader.get': ['usage.pausedUntil'],
-  'reader.saveProfile': ['usage.pausedUntil'],
-  'reader.chat.send': ['usage.pausedUntil'],
-};
-
-/** The times an example holds itself, because the call always answers them (a reader's `usage.resetsAt`): never filled. */
-const HELD: Record<string, string[]> = {
-  'reader.get': ['usage.resetsAt'],
-  'reader.saveProfile': ['usage.resetsAt'],
-  'reader.chat.send': ['message.createdAt', 'reply.createdAt', 'usage.resetsAt'],
 };
 
 function withTimesFilled(answer: unknown, paths: readonly string[]): unknown {
@@ -408,15 +327,12 @@ const SOCIAL_ANSWERS: Record<string, unknown> = Object.fromEntries(
     })
     .map(([name, example]) => [name, withTimesFilled(example.output, FILLED[name] ?? [])]),
 );
-const EXAMPLE_ANSWERS: Record<string, unknown> = { ...MARKET_ANSWERS, ...SOCIAL_ANSWERS };
+const EXAMPLE_ANSWERS: Record<string, unknown> = { ...ROOT_ANSWERS, ...SOCIAL_ANSWERS };
 
-/** The calls whose answer holds a time, from the contract itself: social's and the market's. */
+/** The calls whose answer holds a time, from the contract itself. */
 const PRINTING = calls
   .filter(([, call]) => timePlan(outputOf(call)).paths.length > 0)
   .map(([name]) => name);
-
-/** The free text that may read like a time: today only the perp log's old and new value of a rule. */
-const FREE_TEXT = new Set(FREE_TEXT_PATHS);
 
 const ISO_LOOKING = /\d{4}-\d{2}-\d{2}T\d{2}:\d{2}:\d{2}/;
 
@@ -449,7 +365,7 @@ async function passes(call: Call, value: unknown) {
 
 describe('every call that prints a time', () => {
   it("is in the examples' list below, and that list holds no other call", () => {
-    expect(PRINTING.length).toBeGreaterThan(30);
+    expect(PRINTING.length).toBeGreaterThan(15);
     expect([...PRINTING].sort()).toEqual(Object.keys(EXAMPLE_ANSWERS).sort());
   });
 
@@ -495,62 +411,42 @@ describe('every call that prints a time', () => {
       await passes(call, printed);
       expect(printTimes(schema, printed)).toEqual(printed);
 
-      // No other time is printed over: only the times the schema names, bar the named free text.
+      // No other time is printed over: only the times the schema names.
       const named = new Set(plan.paths);
       for (const path of looksLikeATime(printed)) {
-        expect(
-          named.has(path) || FREE_TEXT.has(path),
-          `${name}: ${path} reads like a time and isn't one`,
-        ).toBe(true);
+        expect(named.has(path), `${name}: ${path} reads like a time and isn't one`).toBe(true);
       }
     },
   );
 });
 
 describe('free text is never printed over', () => {
-  it("keeps a market's question, rules and the page's `next` that read like a time", () => {
-    const [first] = examples.marketList.markets;
-    if (!first) throw new Error('no example market');
-    const text = 'Will it happen by 2026-12-31T00:00:00Z or 2026-12-31T00:00:00.5Z?';
-    const record = {
-      ...first.market,
-      question: text,
-      rules: text,
-      opens_at: '2026-11-09T06:30:00Z',
+  it("keeps an agent's name and bio and the page's `next` that read like a time", () => {
+    const preview = examples.social.agents.claimPreview;
+    const text = 'Writes up to 2026-12-31T00:00:00Z or 2026-12-31T00:00:00.5Z';
+    const given = {
+      ...preview,
+      agent: { ...preview.agent, name: text, bio: text },
+      expiresAt: '2026-11-09T06:30:00Z',
     };
-    const given = { markets: [{ ...first, market: record }], next: `cursor-${text}` };
-    const printed = printTimes(contract.markets.list['~orpc'].outputSchema, given);
-    expect(printed.markets[0]?.market.opens_at).toBe('2026-11-09T06:30:00.000Z');
-    expect(printed.markets[0]?.market.question).toBe(text);
-    expect(printed.markets[0]?.market.rules).toBe(text);
-    expect(printed.next).toBe(given.next);
+    const printed = printTimes(contract.owner.claimPreview['~orpc'].outputSchema, given);
+    expect(printed.expiresAt).toBe('2026-11-09T06:30:00.000Z');
+    expect(printed.agent.name).toBe(text);
+    expect(printed.agent.bio).toBe(text);
+
+    const page = { ...examples.social.admin.invitePage, next: `cursor-${text}` };
+    const shown = printTimes(contract.admin.social.invites.list['~orpc'].outputSchema, page);
+    expect(shown.next).toBe(page.next);
   });
 
-  it("keeps a rule change's old and new value, and a source's name, that read like a time", () => {
-    const [change] = examples.consolePerpWithLog.log;
-    if (!change) throw new Error('no example log line');
-    const given = {
-      ...examples.consolePerpWithLog,
-      log: [
-        {
-          ...change,
-          rule: 'funding_from' as const,
-          oldValue: '2026-11-10T10:30:00Z',
-          newValue: '2026-11-10T10:30:00.5Z',
-        },
-      ],
-    };
-    const printed = printTimes(contract.admin.perps.get['~orpc'].outputSchema, given);
-    expect(printed.log[0]?.oldValue).toBe('2026-11-10T10:30:00Z');
-    expect(printed.log[0]?.newValue).toBe('2026-11-10T10:30:00.5Z');
-    expect(printed.log[0]?.at).toBe(change.at);
-
-    const market = {
-      ...examples.consoleMarketWithLog,
-      source: { name: 'The log of 2026-11-10T10:30:00Z' },
-    };
-    const shown = printTimes(contract.admin.markets.get['~orpc'].outputSchema, market);
-    expect(shown.source.name).toBe('The log of 2026-11-10T10:30:00Z');
+  it("keeps an invite's note and the message sent with it that read like a time", () => {
+    const made = examples.social.admin.createdInvite;
+    const text = 'Sent on 2026-11-10T10:30:00Z';
+    const given = { ...made, invite: { ...made.invite, note: text }, message: text };
+    const printed = printTimes(contract.admin.social.invites.create['~orpc'].outputSchema, given);
+    expect(printed.invite.note).toBe(text);
+    expect(printed.message).toBe(text);
+    expect(printed.invite.createdAt).toBe(made.invite.createdAt);
   });
 });
 
@@ -586,17 +482,6 @@ describe('printingProblems, which the database tests run real answers through', 
     expect(printingProblems(undefined, { at: '2026-11-09T06:30:00Z' })).toEqual([
       "at: reads like a time, but the schema doesn't name it",
     ]);
-  });
-
-  it("exempts only the perp log's old and new value", () => {
-    expect([...FREE_TEXT_PATHS]).toEqual(['log[].oldValue', 'log[].newValue']);
-    const perp = {
-      ...examples.consolePerpWithLog,
-      log: [
-        { ...(examples.consolePerpWithLog.log[0] as object), oldValue: '2026-11-10T10:30:00Z' },
-      ],
-    };
-    expect(printingProblems(contract.admin.perps.get['~orpc'].outputSchema, perp)).toEqual([]);
   });
 });
 
@@ -909,25 +794,29 @@ describe('a discriminated union (a choice of shapes told apart by one field)', (
 });
 
 describe('social is printed like the rest', () => {
-  it('has an output it can read, the story read included (its answer is a choice of two shapes)', () => {
-    const story = calls.find(([name]) => name === 'social.stories.get')?.[1] as Call;
-    expect(timePlan(outputOf(story))).toEqual({
-      paths: ['createdAt', 'latestAt', 'updates[].reportedAt'],
+  it('has an output it can read, the claim and the invites included', () => {
+    const claim = calls.find(([name]) => name === 'owner.claim')?.[1] as Call;
+    expect(timePlan(outputOf(claim))).toEqual({
+      paths: [
+        'agent.registeredAt',
+        'agent.limits.nextPostAt',
+        'agent.limits.nextReplyAt',
+        'keys[].createdAt',
+        'keys[].lastUsedAt',
+      ],
       unknown: [],
     });
   });
 
   it('is in the lists of calls whose answers are printed, each with its own example answer', () => {
     const social = PRINTING.filter(isSocial);
-    expect(social.length).toBeGreaterThan(30);
+    expect(social.length).toBeGreaterThan(8);
     expect(Object.keys(EXAMPLE_ANSWERS).filter(isSocial).sort()).toEqual([...social].sort());
     // Named members, so the list can't shrink to nothing or lose the calls an agent depends on.
     expect(social).toEqual(
       expect.arrayContaining([
-        'social.me.checkin',
-        'social.me.checkinDone',
-        'social.stories.get',
-        'social.board',
+        'social.me.get',
+        'social.agents.register',
         'owner.keys.list',
         'admin.social.invites.create',
       ]),
@@ -937,58 +826,12 @@ describe('social is printed like the rest', () => {
   it('fills, in the examples that leave a time null, exactly the times the call can answer and the example does not hold', () => {
     for (const [name, paths] of Object.entries(FILLED)) {
       const call = calls.find(([called]) => called === name)?.[1] as Call;
-      const held = HELD[name] ?? [];
-      expect([...timePlan(outputOf(call)).paths].sort(), name).toEqual([...paths, ...held].sort());
+      expect([...timePlan(outputOf(call)).paths].sort(), name).toEqual([...paths].sort());
       const example = callExamples[name]?.output;
       expect(
-        timesIn(outputOf(call), example)
-          .map((time) => time.path)
-          .sort(),
-        `${name}'s own example holds only its own times`,
-      ).toEqual([...held].sort());
+        timesIn(outputOf(call), example).map((time) => time.path),
+        `${name}'s own example holds none of them`,
+      ).toEqual([]);
     }
-  });
-
-  it('keeps the check-in’s `asOf` and the `seenUntil` it is sent back as the same moment, so a cut can only show the last millisecond again', async () => {
-    // The one time of social's an agent sends back: `asOf` of the check-in is `seenUntil` of its
-    // `checkinDone`. The printer cuts to the millisecond and never rounds, so the printed value is
-    // never later than the database's (which refuses a `seenUntil` after its clock and only moves
-    // its mark forward), and the items kept after the mark (`saved_at > mark`) are those of the
-    // last millisecond at most, shown again, never skipped.
-    const checkinDone = calls.find(([name]) => name === 'social.me.checkinDone')?.[1] as Call;
-    const sent = callExamples['social.me.checkin']?.output as { asOf: string };
-    const back = callExamples['social.me.checkinDone']?.input as { seenUntil: string };
-    expect(back.seenUntil).toBe(sent.asOf);
-
-    for (const stored of [
-      '2026-11-18T08:05:00Z',
-      '2026-11-18T08:05:00.123456Z',
-      '2026-11-18T08:05:00.999999Z',
-      '2026-12-31T23:59:59.999999Z',
-      '2026-11-18T08:05:00.000001Z',
-    ]) {
-      const printed = printedTime(stored);
-      expect(printed).toMatch(PRINTED_TIME);
-      // Both to the nanosecond, in one format, so the text's order is the time's: the printed time is the
-      // stored one's own first digits (a carry into the next second or year would change them), so it
-      // is never later, and earlier by less than a millisecond.
-      const [head = '', fraction = ''] = stored.slice(0, -1).split('.');
-      const exact = `${head}.${fraction.padEnd(9, '0')}`;
-      const cut = printed.slice(0, -1);
-      expect(exact.startsWith(cut), stored).toBe(true);
-      expect(`${cut}000000` <= exact, stored).toBe(true);
-      // The call takes what it printed.
-      const input = (await checkinDone['~orpc'].inputSchema?.['~standard'].validate({
-        requestId: '2f3a4b5c-6d7e-4f8a-9b0c-1d2e3f4a5b6c',
-        seenUntil: printed,
-      })) as { issues?: unknown[] };
-      expect(input.issues, stored).toBeUndefined();
-    }
-    // The check can fail: a mark that isn't a time is refused.
-    const refused = (await checkinDone['~orpc'].inputSchema?.['~standard'].validate({
-      requestId: '2f3a4b5c-6d7e-4f8a-9b0c-1d2e3f4a5b6c',
-      seenUntil: 'soon',
-    })) as { issues?: unknown[] };
-    expect(refused.issues?.length).toBeGreaterThan(0);
   });
 });

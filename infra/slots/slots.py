@@ -463,16 +463,16 @@ def database_url_for_tests(slot) -> str:
     return f"postgresql://postgres:postgres@127.0.0.1:{port}/postgres"
 
 
-def agreement_tests(slot, env: dict) -> None:
-    """The tests that hold the database to the hand-over agreement (PLAN.md step 1.9;
-    infra/supabase/tests/agreement/), with Vitest, on the database the pgTAP tests just used."""
+def vitest_tests(slot, env: dict) -> None:
+    """The database's Vitest tests (infra/supabase/tests/**/*.test.ts: today the one that proves the
+    scheduled jobs' reload after a push), run after the pgTAP tests on the database they just used."""
     folder = os.path.join(ROOT, "infra", "supabase")
     vitest = os.path.join(folder, "node_modules", ".bin", "vitest")
     if not os.access(vitest, os.X_OK):
         raise Failed("Vitest isn't installed in this worktree: run `pnpm install --frozen-lockfile` first")
     run_env = dict(env, TEST_DATABASE_URL=database_url_for_tests(slot))
     if subprocess.run([vitest, "run"], cwd=folder, env=run_env).returncode != 0:
-        raise Failed("the database's agreement tests failed")
+        raise Failed("the database's Vitest tests failed")
 
 
 def stop_db(slot: Slot, env=None) -> None:
@@ -716,13 +716,13 @@ def database(register, action: str) -> int:
         step("db", "start")
     elif action == "test":
         # As in the Database check: a fresh database from the migrations, then the tests
-        # (pgTAP's, then the agreement's).
+        # (pgTAP's, then Vitest's).
         if slot is not None and db_running(slot, env):
             step("db", "reset")
         else:
             step("db", "start")
         step("test", "db")
-        agreement_tests(slot, env)
+        vitest_tests(slot, env)
     else:
         raise Failed("infra/slots/slot db start|test|stop")
     return 0

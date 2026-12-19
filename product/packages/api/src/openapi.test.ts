@@ -25,7 +25,6 @@ const file = () =>
     openapi: string;
     servers: { url: string }[];
     paths: Record<string, Record<string, Operation>>;
-    components: { schemas: Record<string, unknown> };
   };
 
 const operations = () =>
@@ -41,7 +40,15 @@ describe('the OpenAPI file', () => {
       .filter(([name, procedure]) => isPublished(name.split('.'), procedure))
       .map(([name]) => name)
       .sort();
-    expect(published.length).toBeGreaterThanOrEqual(12);
+    expect(published).toEqual([
+      'health',
+      'me',
+      'social.agents.register',
+      'social.me.get',
+      'social.me.profile',
+      'social.me.upload',
+      'social.me.uploadDone',
+    ]);
     expect(
       operations()
         .map((operation) => operation.operationId)
@@ -68,7 +75,7 @@ describe('the OpenAPI file', () => {
     }
   });
 
-  it("lists each call's success and errors, and describes a market as the agreement does", () => {
+  it("lists each call's success and errors", () => {
     // Every call answers 200 unless its route says another success status (a registration answers 201).
     const success = new Map(
       procedures(contract).map(([name, procedure]) => [
@@ -81,8 +88,6 @@ describe('the OpenAPI file', () => {
         expect.arrayContaining([success.get(operation.operationId) ?? '200', '400', '503']),
       );
     }
-    const market = file().components.schemas.Market as { required: string[] };
-    expect(market.required).toContain('question');
     expect(JSON.stringify(file())).not.toContain('"not":{}');
   });
 });
@@ -95,7 +100,7 @@ describe('beta calls and calls not live yet', () => {
       .map((operation) => operation.operationId)
       .sort();
 
-  it('marks `x-stability-level: beta` on exactly the published calls in beta (none yet, then the social calls)', () => {
+  it('marks `x-stability-level: beta` on exactly the published calls in beta (the social calls)', () => {
     const expected = procedures(contract)
       .filter(([name, procedure]) => isPublished(name.split('.'), procedure))
       .filter(([, procedure]) => procedure['~orpc'].meta.beta === true)
@@ -126,15 +131,15 @@ describe('beta calls and calls not live yet', () => {
       .route({ method: 'GET', path, summary: `A call at ${path}` })
       .output(answer);
   const fixture = {
-    markets: { list: make('/markets') },
-    stories: {
-      list: make('/stories', { beta: true }),
-      later: make('/stories/later', { beta: true, live: false }),
-      toolless: make('/stories/toolless', { beta: true, mcp: false }),
-      agentOnly: make('/stories/agent', { beta: true, who: 'agent' }),
+    plain: { list: make('/plain') },
+    beta: {
+      list: make('/beta', { beta: true }),
+      later: make('/beta/later', { beta: true, live: false }),
+      toolless: make('/beta/toolless', { beta: true, mcp: false }),
+      agentOnly: make('/beta/agent', { beta: true, who: 'agent' }),
     },
     owner: { agent: make('/owner/agent', { beta: true }) },
-    reader: { chat: make('/reader/chat', { beta: true }) },
+    auth: { chat: make('/auth/chat', { beta: true }) },
     admin: { social: { save: make('/admin/social/save', { beta: true }) } },
     unfinished: { call: make('/unfinished', { live: false }) },
   };
@@ -145,19 +150,19 @@ describe('beta calls and calls not live yet', () => {
     };
     const found = Object.values(built.paths).flatMap((item) => Object.values(item));
     expect(found.map((operation) => operation.operationId).sort()).toEqual([
-      'markets.list',
-      'stories.agentOnly',
-      'stories.list',
-      'stories.toolless',
+      'beta.agentOnly',
+      'beta.list',
+      'beta.toolless',
+      'plain.list',
     ]);
     // A call kept out of MCP stays in the file; the mark is on every beta call, never on v1's.
-    expect(marked(found)).toEqual(['stories.agentOnly', 'stories.list', 'stories.toolless']);
-    expect(built.paths['/markets']?.get?.['x-stability-level']).toBeUndefined();
-    expect(built.paths['/stories']?.get?.['x-stability-level']).toBe('beta');
+    expect(marked(found)).toEqual(['beta.agentOnly', 'beta.list', 'beta.toolless']);
+    expect(built.paths['/plain']?.get?.['x-stability-level']).toBeUndefined();
+    expect(built.paths['/beta']?.get?.['x-stability-level']).toBe('beta');
     for (const path of [
-      '/stories/later',
+      '/beta/later',
       '/owner/agent',
-      '/reader/chat',
+      '/auth/chat',
       '/admin/social/save',
       '/unfinished',
     ]) {

@@ -10,14 +10,14 @@ import type { Pool, PoolClient, QueryResult, QueryResultRow } from 'pg';
  * which lasts only until the transaction ends, so it works through Supabase's pooler in
  * transaction mode) and sets the signed-in account the way Supabase's own Data API does
  * (`request.jwt.claims`, which `auth.uid()` reads). It also gives every statement time limits,
- * so a busy market answers "try again" instead of hanging, and tries the whole transaction
+ * so a busy database answers "try again" instead of hanging, and tries the whole transaction
  * again when the database asks it to (a lock wait that ran out, a deadlock it broke, or a
- * serialization failure), so the work it runs must be safe to repeat: a trade is, because each
- * trade request carries its own ID.
+ * serialization failure), so the work it runs must be safe to repeat: a write is, because each
+ * write that makes something carries its own request ID.
  *
  * For a request an API key signed (PLAN.md step 3.5a), it also sets that key's ID
- * (`hrizzup.api_key`), so the database stamps every trade request with the key that placed it and
- * refuses one the key may not place (infra/supabase/migrations/*_api_keys.sql).
+ * (`hrizzup.api_key`), so the database knows which key is acting and refuses what the key may not
+ * do (infra/supabase/migrations/*_api_keys.sql).
  */
 
 /** The app's own role: it owns nothing and may only call the functions granted to it. */

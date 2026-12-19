@@ -49,39 +49,6 @@ export type Page = {
   absentOn?: readonly Environment[];
 };
 
-/**
- * A test market the screen check keeps on staging for the console's market page: made, opened,
- * closed and settled once by the console's admin test account (global-setup.ts), and found
- * again by its ID on every run after.
- */
-export const CONSOLE_FIXTURE_MARKET = '019a6c00-0000-7000-8000-000000000001';
-
-/**
- * The Bitcoin perp (PLAN.md step 3.4a), which the migration that made the perp's books made on every
- * environment. Nothing in the checks changes it (the journeys change only each run's own test perps).
- */
-export const BITCOIN_PERP = '01a1c501-ec40-78f6-87b6-3fb041143421';
-
-/**
- * A test perp the screen check keeps on staging for the console's perp page: made once by the
- * console's admin test account (global-setup.ts), switched off, never traded, and changed by nobody
- * else, so its rule-change log only ever names that test account. (The Bitcoin perp's log names
- * whoever switches it, a real admin's own address, which must never reach a public screenshot.)
- */
-export const CONSOLE_FIXTURE_PERP = '019a6c00-0000-7000-8000-000000000002';
-
-/**
- * A test market the screen check keeps on staging for the markets sandbox's market page (R1 of
- * Round 5): made and opened once by the console's admin test account (global-setup.ts) and only ever
- * read after. It is listed, unlike the checks' own markets: the sandbox finds a market through the
- * public list, so an unlisted one has no page there. Nothing ever trades it.
- */
-export const SANDBOX_FIXTURE_MARKET = '019a6c00-0000-7000-8000-000000000003';
-export const SANDBOX_FIXTURE_QUESTION =
-  'Sandbox: a test market kept on staging for the sandbox page checks';
-export const FIXTURE_PERP_NAME =
-  "Screen check: a test perp kept on staging for the console's screen check";
-
 const sitePages: readonly Page[] = [
   { route: '/', name: 'home', path: '/', budget: 'standard' },
   { route: '/privacy', name: 'privacy', path: '/privacy', budget: 'standard' },
@@ -109,65 +76,13 @@ const sitePages: readonly Page[] = [
     status: 404,
     budget: 'standard',
   },
-  // The market console: admins only, so "not found" to every visitor, as everywhere on production
-  // until launch. The screen check also opens it as the console's admin test account
-  // (screens.spec.ts), and its journeys run it end to end (journeys/console.spec.ts).
+  // The console, the admin shell for the agent beta's invites and agents: admins only, so "not found"
+  // to every visitor, as everywhere on production until launch. The screen check also opens it as the
+  // console's admin test account (screens.spec.ts), and its journeys run it end to end
+  // (journeys/social-console-pages.spec.ts).
   { route: '/console', name: 'console', path: '/console', status: 404, budget: 'standard' },
-  {
-    route: '/console/markets/new',
-    name: 'console-new-market',
-    path: '/console/markets/new',
-    status: 404,
-    budget: 'standard',
-  },
-  {
-    route: '/console/markets/[id]',
-    name: 'console-market',
-    path: `/console/markets/${CONSOLE_FIXTURE_MARKET}`,
-    status: 404,
-    budget: 'standard',
-  },
-  // The perp's console page (PLAN.md step 3.4a): admins only, like every console page.
-  {
-    route: '/console/perps/[id]',
-    name: 'console-perp',
-    path: `/console/perps/${BITCOIN_PERP}`,
-    status: 404,
-    budget: 'standard',
-  },
-  // R5's console pages for social go in pages/social/console.ts (none yet), joined in here.
+  // The console's two pages for the beta, in pages/social/console.ts, joined in here.
   ...consoleSocialPages,
-  // The markets sandbox (R1 of Round 5): a plain working copy of Kalshi's layout to try the markets and
-  // the Bitcoin perp by hand. Like the sign-in test page it exists on staging, previews and this Mac
-  // only. The screen check also opens the market and perp pages signed in (screens.spec.ts).
-  {
-    route: '/sandbox',
-    name: 'sandbox',
-    path: '/sandbox',
-    budget: 'standard',
-    absentOn: ['production'],
-  },
-  {
-    route: '/sandbox/markets/[id]',
-    name: 'sandbox-market',
-    path: `/sandbox/markets/${SANDBOX_FIXTURE_MARKET}`,
-    budget: 'standard',
-    absentOn: ['production'],
-  },
-  {
-    route: '/sandbox/perps',
-    name: 'sandbox-perps',
-    path: '/sandbox/perps',
-    budget: 'standard',
-    absentOn: ['production'],
-  },
-  {
-    route: '/sandbox/perps/[id]',
-    name: 'sandbox-perp',
-    path: `/sandbox/perps/${BITCOIN_PERP}`,
-    budget: 'standard',
-    absentOn: ['production'],
-  },
   // The public API's docs (PLAN.md step 3.5a): they describe staging, the demo, so production has
   // none until its API opens at launch.
   {
@@ -185,15 +100,16 @@ const sitePages: readonly Page[] = [
     budget: 'standard',
     absentOn: ['production'],
   },
-  // Each call's own page; the trade's is the one the checks open.
+  // Each call's own page; an agent's registration is the one the checks open.
   {
     route: '/docs/calls/[id]',
     name: 'api-docs-call',
-    path: '/docs/calls/markets.trade',
+    path: '/docs/calls/social.agents.register',
     budget: 'standard',
     absentOn: ['production'],
   },
-  // API keys for bots (PLAN.md step 3.5a), in the sandbox; the screen check opens it signed in too.
+  // API keys for bots (PLAN.md step 3.5a), in the sandbox, read-only since the reset of 19 December 2026; the
+  // screen check opens it signed in too.
   {
     route: '/sandbox/keys',
     name: 'sandbox-keys',
@@ -205,8 +121,7 @@ const sitePages: readonly Page[] = [
 
 /**
  * Every page: the site's own, then the social sandbox's, joined from each area's own file under
- * `pages/social/` (docs/social/build.md, section 8.3), so a relay that builds a social page adds its
- * entry in its own file and none edits this one.
+ * `pages/social/` (docs/social/build.md, section 8.3).
  */
 export const pages: readonly Page[] = [...sitePages, ...socialPages];
 

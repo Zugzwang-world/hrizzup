@@ -53,7 +53,7 @@ afterEach(() => {
 });
 
 describe("the market console's pages, to anyone but an admin", () => {
-  const pages = ['/console', '/console/markets/new', '/console/markets/019a6c00-0000-7000-8000-0'];
+  const pages = ['/console', '/console/social/invites', '/console/social/agents'];
 
   it('give the site\'s own "not found" page, signed in or not', async () => {
     consoleAdmin.mockResolvedValue(null);
@@ -116,7 +116,7 @@ describe('the sign-in test page', () => {
 
 describe("the console's addresses", () => {
   it('are /console and everything below it, nothing else', () => {
-    for (const path of ['/console', '/console/', '/console/markets/new', '/console/markets/x']) {
+    for (const path of ['/console', '/console/', '/console/social/invites', '/console/social/x']) {
       expect(isConsolePage(path), path).toBe(true);
     }
     for (const path of ['/', '/consoles', '/console-new', '/sign-in-test', '/api/v1/admin']) {
@@ -124,7 +124,7 @@ describe("the console's addresses", () => {
     }
   });
 
-  it('are all the proxy runs on, with the sign-in test page and the markets sandbox', () => {
+  it('are all the proxy runs on, with the sign-in test page and the sandbox', () => {
     expect(config.matcher).toEqual([
       '/sign-in-test',
       '/console',

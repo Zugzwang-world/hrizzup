@@ -184,8 +184,8 @@ class BetaPure(unittest.TestCase):
         self.assertNotIn("x-stability-level", json.dumps(stripped))
 
     def test_strip_beta_keeps_components_whatever_they_hold(self):
-        schemas = {"Story": {"type": "object", "properties": {"id": {"type": "string"}}},
-                   "Only": {"$ref": "#/components/schemas/Story"}}
+        schemas = {"Thing": {"type": "object", "properties": {"id": {"type": "string"}}},
+                   "Only": {"$ref": "#/components/schemas/Thing"}}
         doc = small({"/s": {"get": operation("s", beta=True)}}, schemas)
         stripped = api_breaking.strip_beta(doc)
         self.assertEqual(stripped["paths"], {})
@@ -249,8 +249,13 @@ TOOL = api_breaking.oasdiff()
 
 @unittest.skipUnless(TOOL, "oasdiff isn't here (Quick checks install it)")
 class WithOasdiff(unittest.TestCase):
-    def verdict(self, change):
+    """The v1 rules with the real oasdiff, on the file's own non-beta calls (`GET /health` and
+    `GET /me`)."""
+
+    def verdict(self, change, base_change=None):
         base = published()
+        if base_change:
+            base_change(base)
         head = copy.deepcopy(base)
         change(head)
         with tempfile.TemporaryDirectory() as folder:
@@ -259,35 +264,39 @@ class WithOasdiff(unittest.TestCase):
                 json.dump(head, f)
             return api_breaking.breaking(TOOL, json.dumps(base), path)
 
-    def market_list(self, doc):
-        return doc["paths"]["/markets"]["get"]["responses"]["200"]["content"]["application/json"]["schema"]
+    def me_answer(self, doc):
+        return doc["paths"]["/me"]["get"]["responses"]["200"]["content"]["application/json"]["schema"]
 
     def test_the_file_unchanged_passes(self):
         self.assertEqual(self.verdict(lambda doc: None)[0], 0)
 
     def test_renaming_an_answers_field_fails(self):
         def rename(doc):
-            schema = self.market_list(doc)
-            schema["properties"]["nextCursor"] = schema["properties"].pop("next")
-            schema["required"] = ["nextCursor" if r == "next" else r for r in schema["required"]]
+            schema = self.me_answer(doc)
+            schema["properties"]["displayName"] = schema["properties"].pop("name")
+            schema["required"] = ["displayName" if r == "name" else r for r in schema["required"]]
         code, said = self.verdict(rename)
         self.assertNotEqual(code, 0, said)
 
     def test_removing_an_input_fails(self):
+        def add_input(doc):
+            doc["paths"]["/health"]["get"]["parameters"] = [
+                {"name": "verbose", "in": "query", "required": False, "schema": {"type": "string"}}]
+
         def remove(doc):
-            doc["paths"]["/markets"]["get"]["parameters"] = [
-                p for p in doc["paths"]["/markets"]["get"]["parameters"] if p["name"] != "cursor"]
-        self.assertNotEqual(self.verdict(remove)[0], 0)
+            doc["paths"]["/health"]["get"]["parameters"] = []
+        self.assertNotEqual(self.verdict(remove, add_input)[0], 0)
 
     def test_removing_a_call_fails(self):
-        self.assertNotEqual(self.verdict(lambda doc: doc["paths"].pop("/perps"))[0], 0)
+        self.assertNotEqual(self.verdict(lambda doc: doc["paths"].pop("/me"))[0], 0)
+        self.assertNotEqual(self.verdict(lambda doc: doc["paths"].pop("/health"))[0], 0)
 
     def test_adding_a_call_or_an_answers_field_passes(self):
         def add(doc):
-            # A call v1 doesn't have (a market's comments): an addition, never a change.
-            self.assertNotIn("/markets/{id}/comments", doc["paths"])
-            doc["paths"]["/markets/{id}/comments"] = copy.deepcopy(doc["paths"]["/perps/{id}"])
-            self.market_list(doc)["properties"]["total"] = {"type": "integer"}
+            # A call v1 doesn't have: an addition, never a change.
+            self.assertNotIn("/me/details", doc["paths"])
+            doc["paths"]["/me/details"] = copy.deepcopy(doc["paths"]["/me"])
+            self.me_answer(doc)["properties"]["total"] = {"type": "integer"}
         code, said = self.verdict(add)
         self.assertEqual(code, 0, said)
 
@@ -297,11 +306,11 @@ class BetaWithOasdiff(unittest.TestCase):
     """The beta rule through the whole check, with the real oasdiff: the file as it is, plus a call
     in beta made from a real operation of it."""
 
-    STORY = "/social/stories/{id}"
+    STORY = "/social/beta-example"
 
     def story(self, mark=True):
-        one = copy.deepcopy(published()["paths"]["/perps/{id}"]["get"])
-        one["operationId"] = "social.stories.get"
+        one = copy.deepcopy(published()["paths"]["/me"]["get"])
+        one["operationId"] = "social.example.get"
         if mark:
             one["x-stability-level"] = "beta"
         return one
@@ -341,33 +350,33 @@ class BetaWithOasdiff(unittest.TestCase):
 
     def test_a_v1_call_newly_marked_fails_and_names_it(self):
         head = published()
-        head["paths"]["/perps"]["get"]["x-stability-level"] = "beta"
+        head["paths"]["/me"]["get"]["x-stability-level"] = "beta"
         code, said = self.verdict(published(), head)
         self.assertEqual(code, 1)
-        self.assertIn("GET /perps", said)
+        self.assertIn("GET /me", said)
 
     def test_a_v1_change_still_fails_with_a_beta_call_in_both_files(self):
         def rename(doc):
-            schema = doc["paths"]["/markets"]["get"]["responses"]["200"]["content"]["application/json"]["schema"]
-            schema["properties"]["nextCursor"] = schema["properties"].pop("next")
-            schema["required"] = ["nextCursor" if r == "next" else r for r in schema["required"]]
+            schema = doc["paths"]["/me"]["get"]["responses"]["200"]["content"]["application/json"]["schema"]
+            schema["properties"]["displayName"] = schema["properties"].pop("name")
+            schema["required"] = ["displayName" if r == "name" else r for r in schema["required"]]
         code, said = self.verdict(self.with_story(), self.with_story(change=rename))
         self.assertNotEqual(code, 0, said)
         self.assertIn("v1", said)
-        self.assertNotIn("social/stories", said)
+        self.assertNotIn("social/beta-example", said)
 
     def test_a_v1_call_removed_still_fails_with_a_beta_call_in_both_files(self):
-        code, said = self.verdict(self.with_story(), self.with_story(change=lambda doc: doc["paths"].pop("/perps")))
+        code, said = self.verdict(self.with_story(), self.with_story(change=lambda doc: doc["paths"].pop("/me")))
         self.assertNotEqual(code, 0, said)
 
     def test_a_v1_call_cannot_hide_behind_the_mark_by_being_marked_and_changed(self):
         def mark_and_change(doc):
-            one = doc["paths"]["/perps"]["get"]
+            one = doc["paths"]["/me"]["get"]
             one["x-stability-level"] = "beta"
             one["parameters"] = []
         code, said = self.verdict(published(), self.with_story(change=mark_and_change))
         self.assertEqual(code, 1)
-        self.assertIn("GET /perps", said)
+        self.assertIn("GET /me", said)
 
     # Components: a schema both a v1 call and a beta call use is v1's; one only a beta call uses is
     # the beta call's own. oasdiff 1.35.0 reports a change to a component only through a call that
@@ -383,16 +392,16 @@ class BetaWithOasdiff(unittest.TestCase):
         return less
 
     def with_component(self, v1=False, beta=False, story=None):
-        """The published file with a `Story` component, answered by a v1 call and/or a beta one."""
+        """The published file with a `Thing` component, answered by a v1 call and/or a beta one."""
         doc = published()
-        doc["components"]["schemas"]["Story"] = copy.deepcopy(story or self.SCHEMA)
-        for used, path, name, mark in ((v1, "/stories/{id}", "stories.get", False),
-                                       (beta, self.STORY, "social.stories.get", True)):
+        doc["components"].setdefault("schemas", {})["Thing"] = copy.deepcopy(story or self.SCHEMA)
+        for used, path, name, mark in ((v1, "/v1-example", "example.get", False),
+                                       (beta, self.STORY, "social.example.get", True)):
             if used:
-                one = copy.deepcopy(published()["paths"]["/perps/{id}"]["get"])
+                one = copy.deepcopy(published()["paths"]["/me"]["get"])
                 one["operationId"] = name
                 one["responses"]["200"]["content"]["application/json"]["schema"] = {
-                    "$ref": "#/components/schemas/Story"}
+                    "$ref": "#/components/schemas/Thing"}
                 if mark:
                     one["x-stability-level"] = "beta"
                 doc["paths"][path] = {"get": one}
@@ -403,7 +412,7 @@ class BetaWithOasdiff(unittest.TestCase):
         head = self.with_component(v1=True, beta=True, story=self.without_note())
         code, said = self.verdict(base, head)
         self.assertEqual(code, 1, said)
-        self.assertIn("/stories/{id}", said)
+        self.assertIn("/v1-example", said)
         self.assertNotIn(self.STORY, said)
 
     def test_a_component_only_a_beta_call_uses_may_change(self):
@@ -419,7 +428,7 @@ class BetaWithOasdiff(unittest.TestCase):
 
     def test_a_component_only_a_beta_call_uses_may_go_with_it(self):
         head = published()
-        self.assertNotIn("Story", head["components"]["schemas"])
+        self.assertNotIn("Thing", head["components"].get("schemas", {}))
         code, said = self.verdict(self.with_component(beta=True), head)
         self.assertEqual(code, 0, said)
         # And the beta call going while its component stays.
@@ -432,11 +441,11 @@ class BetaWithOasdiff(unittest.TestCase):
         for level in ("draft", "alpha"):
             with self.subTest(level=level):
                 head = published()
-                head["paths"]["/perps"]["get"]["x-stability-level"] = level
-                head["paths"]["/perps"]["get"]["parameters"] = []
+                head["paths"]["/me"]["get"]["x-stability-level"] = level
+                head["paths"]["/me"]["get"]["parameters"] = []
                 code, said = self.verdict(published(), head)
                 self.assertEqual(code, 1, said)
-                self.assertIn(f"GET /perps: {json.dumps(level)}", said)
+                self.assertIn(f"GET /me: {json.dumps(level)}", said)
 
     def test_the_whole_run_over_a_repository_with_a_real_oasdiff(self):
         with tempfile.TemporaryDirectory() as root:
@@ -451,14 +460,285 @@ class BetaWithOasdiff(unittest.TestCase):
             subprocess.run(git + ["commit", "-q", "-m", "base"], cwd=root, check=True)
             env = {"OASDIFF": TOOL}
             removed = self.with_story()
-            del removed["paths"]["/perps"]
+            del removed["paths"]["/me"]
             marked = self.with_story()
-            marked["paths"]["/perps"]["get"]["x-stability-level"] = "beta"
+            marked["paths"]["/me"]["get"]["x-stability-level"] = "beta"
             for head, want in ((published(), 0), (self.with_story(mark=False), 0), (self.with_story(), 0),
                                (removed, 1), (marked, 1)):
                 with open(target, "w", encoding="utf-8") as f:
                     json.dump(head, f)
                 self.assertEqual(api_breaking.main(["--main", "HEAD"], environ=env, root=root), want)
+
+
+# The 19 operations the one-time allowance names, written out again here, so a call added to or
+# dropped from the constant by mistake fails this test, never silently.
+THE_NINETEEN = [
+    ("get", "/markets"), ("get", "/markets/{id}"), ("get", "/markets/{id}/history"),
+    ("get", "/markets/{id}/book"), ("get", "/markets/{id}/trades"), ("get", "/markets/{id}/quote"),
+    ("post", "/trades"), ("post", "/orders/cancel"),
+    ("get", "/perps"), ("get", "/perps/{id}"), ("get", "/perps/{id}/quote"),
+    ("post", "/perps/open"), ("post", "/perps/close"),
+    ("get", "/prices/{feed}"), ("get", "/prices/{feed}/history"),
+    ("get", "/me/positions"), ("get", "/me/perps"), ("get", "/me/trades"), ("get", "/me/orders"),
+]
+
+
+def retired(method, path):
+    """A retired call as a v1 file had it: a path parameter for each {part}, and an optional input
+    on a read, so the change tests have an input to remove."""
+    one = operation(f"{method}{path}".replace("/", "_").replace("{", "").replace("}", ""))
+    parameters = [{"name": part, "in": "path", "required": True, "schema": {"type": "string"}}
+                  for part in path.split("/") if part.startswith("{")]
+    parameters = [{**p, "name": p["name"].strip("{}")} for p in parameters]
+    if method == "get":
+        parameters.append({"name": "cursor", "in": "query", "required": False,
+                           "schema": {"type": "string"}})
+    one["parameters"] = parameters
+    return one
+
+
+def before_the_reset(extra=None):
+    """The file as it was before the reset: `GET /health`, `GET /me`, the 19 retired calls, a beta
+    call, and `extra` (more paths, by path) if given."""
+    paths = {"/health": {"get": operation("health")}, "/me": {"get": operation("me")},
+             "/social/beta-example": {"get": operation("beta-example", beta=True)}}
+    for method, path in THE_NINETEEN:
+        paths.setdefault(path, {})[method] = retired(method, path)
+    paths.update(extra or {})
+    return small(paths)
+
+
+def after_the_reset(keep=(), extra=None):
+    """The same file with the 19 gone, except those named in `keep` (as (method, path)), and `extra`."""
+    doc = before_the_reset(extra)
+    for method, path in THE_NINETEEN:
+        if (method, path) in keep:
+            continue
+        del doc["paths"][path][method]
+        if not any(m in doc["paths"][path] for m in api_breaking.METHODS):
+            del doc["paths"][path]
+    return doc
+
+
+class RetiredPure(unittest.TestCase):
+    """The one-time allowance's pure parts: no oasdiff needed."""
+
+    def test_it_names_exactly_the_nineteen_and_nothing_else(self):
+        self.assertEqual(len(THE_NINETEEN), 19)
+        self.assertEqual(api_breaking.RETIRED_V1_CALLS, frozenset(THE_NINETEEN))
+        # Never the calls that stay v1.
+        self.assertNotIn(("get", "/health"), api_breaking.RETIRED_V1_CALLS)
+        self.assertNotIn(("get", "/me"), api_breaking.RETIRED_V1_CALLS)
+
+    def test_the_documents_given_are_left_as_they_were(self):
+        base, head = before_the_reset(), after_the_reset()
+        before = (copy.deepcopy(base), copy.deepcopy(head))
+        api_breaking.without_retired(base, head)
+        self.assertEqual((base, head), before)
+
+    def test_what_main_loses_is_only_the_retired_calls_the_pull_request_lacks(self):
+        base = before_the_reset()
+        out, left = api_breaking.without_retired(base, after_the_reset())
+        self.assertEqual(left, sorted(THE_NINETEEN))
+        self.assertEqual(sorted(out["paths"]), ["/health", "/me", "/social/beta-example"])
+        self.assertEqual(out["components"], base["components"])
+        # One the pull request keeps stays in main's file, to be compared as any v1 call is.
+        keep = {("get", "/markets"), ("post", "/perps/open")}
+        out, left = api_breaking.without_retired(base, after_the_reset(keep=keep))
+        self.assertEqual(left, sorted(set(THE_NINETEEN) - keep))
+        self.assertEqual(sorted(out["paths"]), ["/health", "/markets", "/me", "/perps/open",
+                                                "/social/beta-example"])
+        self.assertEqual(out["paths"]["/markets"], {"get": base["paths"]["/markets"]["get"]})
+
+    def test_a_path_keeps_its_other_operations(self):
+        # Main still holds all 19 (the allowance is one-time), and /markets also has a `put`.
+        base = before_the_reset()
+        base["paths"]["/markets"]["put"] = operation("other")
+        out, left = api_breaking.without_retired(base, after_the_reset())
+        self.assertEqual(left, sorted(THE_NINETEEN))
+        self.assertEqual(list(out["paths"]["/markets"]), ["put"])
+
+    def test_the_allowance_applies_only_while_main_holds_all_nineteen(self):
+        # Main already lost one (or any) of them: the reset has happened, so nothing is left out,
+        # whatever the pull request's file holds.
+        for gone in THE_NINETEEN:
+            with self.subTest(gone=gone):
+                base = before_the_reset()
+                method, path = gone
+                del base["paths"][path][method]
+                if not any(m in base["paths"][path] for m in api_breaking.METHODS):
+                    del base["paths"][path]
+                out, left = api_breaking.without_retired(base, after_the_reset())
+                self.assertEqual(left, [])
+                self.assertEqual(out, base)
+        # And main without all of them, with one back as v1 (the later pull request's case).
+        base = after_the_reset(keep={("get", "/markets")})
+        out, left = api_breaking.without_retired(base, after_the_reset())
+        self.assertEqual(left, [])
+        self.assertEqual(out, base)
+        self.assertIsNot(out, base)
+
+    def test_a_call_that_is_not_named_is_never_left_out(self):
+        for method, path in (("get", "/health"), ("get", "/me"), ("post", "/markets"),
+                             ("get", "/markets/{id}/comments"), ("get", "/perps/{id}/history"),
+                             ("delete", "/trades"), ("get", "/me/keys")):
+            with self.subTest(method=method, path=path):
+                base = small({path: {method: operation("x")}})
+                out, left = api_breaking.without_retired(base, small({}))
+                self.assertEqual(left, [])
+                self.assertEqual(out, base)
+
+    def test_the_check_gives_oasdiff_main_without_the_retired_calls_and_says_so(self):
+        base = before_the_reset()
+        head = after_the_reset()
+        with tempfile.TemporaryDirectory() as folder:
+            tool = os.path.join(folder, "stand-in-oasdiff")
+            with open(tool, "w", encoding="utf-8") as f:
+                f.write(f"#!{sys.executable}\n"
+                        "import json, sys\n"
+                        "files = [json.load(open(path)) for path in sys.argv[2:4]]\n"
+                        "print(json.dumps([sorted(f['paths']) for f in files]))\n")
+            os.chmod(tool, os.stat(tool).st_mode | stat.S_IXUSR)
+            code, said = api_breaking.verdict(tool, json.dumps(base), json.dumps(head))
+        self.assertEqual(code, 0, said)
+        self.assertIn("one-time allowance", said)
+        self.assertIn("19 retired v1 calls", said)
+        self.assertIn("19 December 2026", said)
+        self.assertIn("GET /markets", said)
+        self.assertTrue(said.rstrip().endswith('[["/health", "/me"], ["/health", "/me"]]'), said)
+
+    def test_it_says_nothing_of_the_allowance_when_it_was_not_used(self):
+        base = small({"/a": {"get": operation("a")}})
+        self.assertEqual(api_breaking.verdict(SAYS_FINE, json.dumps(base), json.dumps(base)), (0, ""))
+
+    def test_a_retired_call_newly_marked_beta_is_still_refused(self):
+        # Not removed, so not allowed: a v1 call that stays v1 can't become beta (and `true` would
+        # say "fine" if the refusal didn't come first).
+        head = after_the_reset(keep={("get", "/markets")})
+        head["paths"]["/markets"]["get"]["x-stability-level"] = "beta"
+        code, said = api_breaking.verdict(SAYS_FINE, json.dumps(before_the_reset()), json.dumps(head))
+        self.assertEqual(code, 1)
+        self.assertIn("GET /markets", said)
+
+
+@unittest.skipUnless(TOOL, "oasdiff isn't here (Quick checks install it)")
+class RetiredWithOasdiff(unittest.TestCase):
+    """The one-time allowance through the whole check, with the real oasdiff."""
+
+    def verdict(self, base, head):
+        return api_breaking.verdict(TOOL, json.dumps(base), json.dumps(head))
+
+    def test_without_the_allowance_removing_them_would_fail(self):
+        # The control: what oasdiff alone says of the same two files, so the tests below prove the
+        # allowance and not a file oasdiff happens to like.
+        with tempfile.TemporaryDirectory() as folder:
+            path = os.path.join(folder, "head.json")
+            with open(path, "w", encoding="utf-8") as f:
+                json.dump(api_breaking.strip_beta(after_the_reset()), f)
+            code, said = api_breaking.breaking(
+                TOOL, json.dumps(api_breaking.strip_beta(before_the_reset())), path)
+        self.assertNotEqual(code, 0, said)
+
+    def test_removing_exactly_those_nineteen_passes(self):
+        code, said = self.verdict(before_the_reset(), after_the_reset())
+        self.assertEqual(code, 0, said)
+
+    def test_removing_only_some_of_them_passes_and_the_others_staying_is_compared_as_before(self):
+        keep = {("get", "/markets"), ("post", "/trades"), ("get", "/perps/{id}")}
+        self.assertEqual(self.verdict(before_the_reset(), after_the_reset(keep=keep))[0], 0)
+
+    def test_removing_any_other_non_beta_call_still_fails(self):
+        for path in ("/health", "/me"):
+            with self.subTest(path=path):
+                head = after_the_reset()
+                del head["paths"][path]
+                code, said = self.verdict(before_the_reset(), head)
+                self.assertNotEqual(code, 0, said)
+                self.assertIn(path, said)
+
+    def test_a_call_that_looks_like_one_of_them_but_is_not_named_still_fails(self):
+        # Not one of the nineteen: another method on a named path, and a new path of the same family.
+        extra = {"/markets/{id}/comments": {"get": retired("get", "/markets/{id}/comments")},
+                 "/perps/{id}/history": {"get": retired("get", "/perps/{id}/history")}}
+        base = before_the_reset(extra)
+        base["paths"]["/markets"]["put"] = retired("put", "/markets")
+        for gone in (("get", "/markets/{id}/comments"), ("get", "/perps/{id}/history"), ("put", "/markets")):
+            with self.subTest(gone=gone):
+                head = after_the_reset(extra=extra)
+                head["paths"]["/markets"] = {"put": base["paths"]["/markets"]["put"]}
+                method, path = gone
+                if method == "put":
+                    del head["paths"]["/markets"]
+                else:
+                    del head["paths"][path]
+                code, said = self.verdict(base, head)
+                self.assertNotEqual(code, 0, said)
+                self.assertIn(path, said)
+
+    def test_changing_one_of_the_nineteen_that_stays_still_fails(self):
+        def rename(doc):
+            schema = doc["paths"]["/markets"]["get"]["responses"]["200"]["content"]["application/json"]["schema"]
+            schema["properties"]["renamed"] = schema["properties"].pop("get_markets")
+            schema["required"] = ["renamed"]
+
+        def remove_an_input(doc):
+            doc["paths"]["/perps"]["get"]["parameters"] = []
+
+        def new_required_input(doc):
+            doc["paths"]["/trades"]["post"]["parameters"] = [
+                {"name": "must", "in": "query", "required": True, "schema": {"type": "string"}}]
+
+        for name, path, method, change in (("a renamed answer field", "/markets", "get", rename),
+                                           ("a removed input", "/perps", "get", remove_an_input),
+                                           ("a new required input", "/trades", "post", new_required_input)):
+            with self.subTest(name):
+                head = after_the_reset(keep={(method, path)})
+                change(head)
+                code, said = self.verdict(before_the_reset(), head)
+                self.assertNotEqual(code, 0, said)
+                self.assertIn(path, said)
+
+    def test_a_retired_call_that_stays_unchanged_passes_beside_the_ones_that_left(self):
+        self.assertEqual(self.verdict(before_the_reset(), after_the_reset(keep={("get", "/markets")}))[0], 0)
+
+    def test_removing_them_and_breaking_a_kept_call_in_the_same_change_fails(self):
+        head = after_the_reset()
+        schema = head["paths"]["/me"]["get"]["responses"]["200"]["content"]["application/json"]["schema"]
+        schema["properties"]["renamed"] = schema["properties"].pop("me")
+        schema["required"] = ["renamed"]
+        code, said = self.verdict(before_the_reset(), head)
+        self.assertNotEqual(code, 0, said)
+        self.assertIn("/me", said)
+
+    def test_the_allowance_does_nothing_once_main_no_longer_has_them(self):
+        # Main already without them: a pull request that brings one back is an addition; and the
+        # next removal of another call still fails.
+        base = after_the_reset()
+        self.assertEqual(self.verdict(base, base)[0], 0)
+        self.assertEqual(self.verdict(base, before_the_reset())[0], 0)
+        head = copy.deepcopy(base)
+        del head["paths"]["/me"]
+        self.assertNotEqual(self.verdict(base, head)[0], 0)
+
+
+    def test_a_retired_call_brought_back_as_v1_on_main_cannot_be_removed_by_a_later_pull_request(self):
+        # The allowance is one-time. The reset removed the 19; a later pull request brought one of
+        # them back as v1 (an addition, so it passed); main now holds that one, not all 19; and the
+        # pull request that removes it again must fail, as the removal of any v1 call does.
+        after = after_the_reset()
+        main_now = after_the_reset(keep={("get", "/markets")})
+        self.assertEqual(self.verdict(after, main_now)[0], 0)
+        code, said = self.verdict(main_now, after)
+        self.assertNotEqual(code, 0, said)
+        self.assertIn("/markets", said)
+        # Whichever of the 19 it was, and several of them back at once.
+        for pair in THE_NINETEEN:
+            with self.subTest(pair=pair):
+                code, said = self.verdict(after_the_reset(keep={pair}), after)
+                self.assertNotEqual(code, 0, said)
+                self.assertIn(pair[1], said)
+        some = {("get", "/markets"), ("post", "/trades"), ("get", "/perps/{id}")}
+        self.assertNotEqual(self.verdict(after_the_reset(keep=some), after)[0], 0)
 
 
 class TheFileItself(unittest.TestCase):

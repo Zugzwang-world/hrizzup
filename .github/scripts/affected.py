@@ -9,10 +9,10 @@ skip their work when it isn't touched. Prints no secrets.
 A part (the website, the app) counts as touched when a package it reaches changed. It reaches:
 itself, everything it ships (its `dependencies`, and theirs, all the way down), and its own
 `devDependencies` (its own tests and tools) with what they ship. Another package's
-`devDependencies` are never followed: markets, perps and ledger list the database package there
-for their own database tests, which says nothing about what the website shows, and a preview can't
-see a database change that hasn't merged. A package that uses database code at run time lists it
-under `dependencies`, and a test pins that.
+`devDependencies` are never followed: a package that lists the database package there for its own
+database tests says nothing about what the website shows, and a preview can't see a database change
+that hasn't merged. A package that uses database code at run time lists it under `dependencies`,
+and a test pins that.
 
 The packages that changed come from Turborepo's own filter (`turbo ls --filter=[base...head]`: the
 packages with a changed file, no dependents added); the links between packages are read from each
@@ -158,8 +158,8 @@ def expand_braces(text):
 def matches(pattern, file):
     """Whether a file is one a turbo.json pattern names, counting more than the pattern does, never
     fewer: the file itself when the pattern has no wildcard (`*`, `?`, `[`, `{`); every file under
-    the pattern's literal beginning when it has one (`agreement/**/*.json` also counts
-    `agreement/x.json`); and, when the pattern begins with a wildcard (`**/package.json`: anywhere
+    the pattern's literal beginning when it has one (`infra/supabase/**/*.json` also counts
+    `infra/supabase/x.json`); and, when the pattern begins with a wildcard (`**/package.json`: anywhere
     in the repository), every file with a name like the pattern's last part (any `package.json`)."""
     wildcards = [pattern.index(mark) for mark in "*?[{" if mark in pattern]
     if not wildcards:

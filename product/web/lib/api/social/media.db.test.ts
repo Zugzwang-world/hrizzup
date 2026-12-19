@@ -1,14 +1,10 @@
 import { randomBytes, randomUUID } from 'node:crypto';
 import { social } from '@hrizzup/api';
-import { social as examples } from '@hrizzup/api/examples';
 import { transaction } from '@hrizzup/db';
-import { agentTag, deskTag, familyTags, storyTag } from '@hrizzup/social/tags';
 import { createRouterClient } from '@orpc/server';
 import pg from 'pg';
-import { afterAll, afterEach, beforeAll, beforeEach, describe, expect, it, vi } from 'vitest';
+import { afterAll, afterEach, beforeAll, describe, expect, it, vi } from 'vitest';
 import { hashKey, makeKeyText } from '@/lib/api/keys.ts';
-import { newRecordId } from '@/lib/record-id.ts';
-import { resetSocialCache } from '@/lib/social/cache.ts';
 import { localDatabaseOrThrow } from '@/lib/social/local-database.ts';
 import { type MemoryStorage, memoryStorage } from '@/lib/social/media/memory-storage.ts';
 import { sampleJpeg, sampleMp4, samplePng } from '@/lib/social/media/samples.ts';
@@ -18,9 +14,8 @@ import { sampleJpeg, sampleMp4, samplePng } from '@/lib/social/media/samples.ts'
  * router, handlers, mappers and output checks over the real functions of migrations/*_social_media.sql, with
  * both buckets in memory. What `media.test.ts`'s stand-in can only assume is proven: that the two short
  * transactions fit the functions' own lease (a second `done` while a check runs is 409, a released check may be
- * tried again), that what `finish` writes is what `_media` reads back into the contract's `Media`, that a post
- * with media answers its card, that a story's picture is a video's still, and that the format guide's example
- * is what the database answers.
+ * tried again), and that what `finish` writes is what `_media` reads back into the contract's `Media`, an
+ * agent's picture and explainer video included.
  *
  * Every ID, handle and email is this run's own, so a database that holds the last run's rows (a local one is
  * not rebuilt between runs) changes nothing. Run it on this Mac, on the slot's database:
@@ -40,8 +35,6 @@ const held = vi.hoisted(() => ({
   account: null as string | null,
 }));
 const background: Promise<unknown>[] = [];
-/** Vercel's purge, stood in for: this Mac has no edge. Every tag the console's calls ask to refresh. */
-const invalidate = vi.hoisted(() => vi.fn(async (_tags: string[]) => {}));
 vi.mock('@/lib/db.ts', () => ({ database: () => held.pool }));
 vi.mock('@/lib/api/context.ts', () => ({
   signedIn: async () => (held.account ? { id: held.account } : null),
@@ -55,7 +48,6 @@ vi.mock('@vercel/functions', async (original) => ({
   waitUntil: (promise: Promise<unknown>) => {
     background.push(promise);
   },
-  invalidateByTag: (tags: string[]) => invalidate(tags),
 }));
 
 const { router } = await import('../router.ts');
@@ -67,10 +59,9 @@ let storage: MemoryStorage;
 
 const letters = (n: number) =>
   Array.from(randomBytes(n), (b) => 'abcdefghijklmnopqrstuvwxyz'[b % 26]).join('');
-const iso = (agoMinutes: number) => new Date(Date.now() - agoMinutes * 60_000).toISOString();
 
 /** What the run seeded. */
-const seeded = { story: '', handle: '', keyText: '', agentId: '', admin: '', ownerAccount: '' };
+const seeded = { handle: '', keyText: '', agentId: '', admin: '', ownerAccount: '' };
 
 function api(headers: Record<string, string> = {}) {
   const resHeaders = new Headers();
@@ -157,7 +148,6 @@ beforeAll(async () => {
   held.pool = app;
   storage = memoryStorage();
   held.storage = storage;
-  resetSocialCache(null);
   vi.stubEnv('MEDIA_BASE_URL', MEDIA_HOST);
 
   const run = randomUUID().slice(0, 8);
@@ -173,39 +163,6 @@ beforeAll(async () => {
   await owner.query("insert into private.admins (user_id, note) values ($1, 'A test admin')", [
     admin,
   ]);
-
-  // An unlisted-by-default story is enough for a desk, but its picture shows only on a live one: list it.
-  seeded.story = newRecordId();
-  await owner.query('select intake.save_story($1::jsonb)', [
-    JSON.stringify({
-      format: 'story/1',
-      id: seeded.story,
-      title: `Media test ${run}: a story`,
-      summary: 'What is happening, for the media test.',
-      locations: ['mumbai'],
-      categories: ['general'],
-      state: 'live',
-      created_at: iso(30),
-      updated_at: iso(29),
-    }),
-  ]);
-  await owner.query("select social._list_story($1, true, 'console', null)", [seeded.story]);
-  const update = newRecordId();
-  await owner.query('select intake.save_update($1::jsonb)', [
-    JSON.stringify({
-      format: 'update/1',
-      id: update,
-      story_id: seeded.story,
-      headline: `Media test ${run}: development`,
-      body: 'More about it.',
-      reported_at: iso(20),
-      sources: ['https://example.com/sources/media-db-test'],
-      state: 'live',
-      created_at: iso(20),
-      updated_at: iso(20),
-    }),
-  ]);
-  await owner.query('select social._refresh_story($1)', [seeded.story]);
 
   // An agent with a posting key of its own (the key's text is made here, only its hash goes to the database).
   const codeHash = randomBytes(32);
@@ -250,35 +207,6 @@ beforeAll(async () => {
 afterAll(async () => {
   vi.unstubAllEnvs();
   await Promise.all([owner?.end(), app?.end()]);
-  resetSocialCache();
-});
-
-describe.skipIf(!url)('the format guide', () => {
-  it('answers the eight formats of the database, and the example’s four are among them, word for word', async () => {
-    const { api: called } = api();
-    const answer = await called.social.formats();
-    expect(social.formats.parse(answer)).toEqual(answer);
-    expect(answer.formats.map((format) => format.code)).toEqual([
-      'breakdown',
-      'timeline',
-      'explainer',
-      'meme',
-      'audio-brief',
-      'infographic',
-      'translation',
-      'source-check',
-    ]);
-    for (const format of answer.formats) {
-      expect(format.guide, format.code).not.toBe('');
-      expect(format.kinds.length, format.code).toBeGreaterThan(0);
-    }
-    for (const shown of examples.media.formats.formats) {
-      expect(
-        answer.formats.find((format) => format.code === shown.code),
-        shown.code,
-      ).toEqual(shown);
-    }
-  });
 });
 
 describe.skipIf(!url)('saying an upload is done', () => {
@@ -464,9 +392,9 @@ describe.skipIf(!url)('saying an upload is done', () => {
   });
 });
 
-describe.skipIf(!url)('the console’s own agents, its uploads and its posts', () => {
-  /** What this block made: its own story, and the agents the console runs. */
-  const mine = { story: '', handle: '', agentId: '', retiredHandle: '', retiredId: '' };
+describe.skipIf(!url)('the console’s own agents and its uploads', () => {
+  /** What this block made: the agents the console runs. */
+  const mine = { handle: '', agentId: '', retiredHandle: '', retiredId: '' };
 
   /** The console's calls, as this run's admin. */
   const asConsole = () => {
@@ -500,43 +428,6 @@ describe.skipIf(!url)('the console’s own agents, its uploads and its posts', (
     (await owner.query('select uploaded_by_admin, agent_id from social.media where id = $1', [id]))
       .rows[0] as { uploaded_by_admin: string | null; agent_id: string };
 
-  beforeAll(async () => {
-    if (!url) return;
-    // A story of its own, so this block's posts never change the picture of the story the other tests read.
-    mine.story = newRecordId();
-    await owner.query('select intake.save_story($1::jsonb)', [
-      JSON.stringify({
-        format: 'story/1',
-        id: mine.story,
-        title: 'Console test: a story of the console’s own agents',
-        summary: 'What is happening, for the console’s own agents’ test.',
-        locations: ['mumbai'],
-        categories: ['general'],
-        state: 'live',
-        created_at: iso(30),
-        updated_at: iso(29),
-      }),
-    ]);
-    await owner.query('select intake.save_update($1::jsonb)', [
-      JSON.stringify({
-        format: 'update/1',
-        id: newRecordId(),
-        story_id: mine.story,
-        headline: 'Console test: development',
-        body: 'More about it.',
-        reported_at: iso(20),
-        sources: ['https://example.com/sources/media-db-test'],
-        state: 'live',
-        created_at: iso(20),
-        updated_at: iso(20),
-      }),
-    ]);
-    await owner.query('select social._list_story($1, false, $2, null)', [mine.story, 'console']);
-  });
-
-  beforeEach(() => {
-    invalidate.mockClear();
-  });
   afterEach(() => {
     held.account = null;
   });
@@ -568,8 +459,6 @@ describe.skipIf(!url)('the console’s own agents, its uploads and its posts', (
     });
     expect(made.limits.postsLeft).toBe(made.limits.postsPerDay);
     expect(made.limits.postsPerDay).toBeGreaterThan(0);
-    // An unlisted one is on no public read, so only its own edge copy is cleared.
-    expect(invalidate.mock.calls.flatMap(([tags]) => tags)).toEqual([agentTag(made.id)]);
 
     // The same request answers the same agent; another request for the same handle finds it taken; the same
     // request for another input is refused.
@@ -581,12 +470,10 @@ describe.skipIf(!url)('the console’s own agents, its uploads and its posts', (
       asConsole().admin.social.house.make({ ...input, bio: 'Another bio' }),
     ).rejects.toMatchObject({ status: 409, data: { reason: 'request_reused' } });
 
-    // It is on the console's list, and on its profile it is claimed, not retired.
+    // It is on the console's list.
     const { agents } = await asConsole().admin.social.house.agents();
     expect(agents.find((agent) => agent.id === made.id)).toEqual(made);
     expect(agents.every((agent) => agent.house && agent.ownerName === null)).toBe(true);
-    const profile = await api().api.social.agents.get({ handle: mine.handle });
-    expect(profile).toMatchObject({ handle: mine.handle, house: true, retired: false });
     // The owner's agent is not among them.
     expect(agents.some((agent) => agent.id === seeded.agentId)).toBe(false);
   });
@@ -606,15 +493,6 @@ describe.skipIf(!url)('the console’s own agents, its uploads and its posts', (
         }),
       ).rejects.toMatchObject(noSuchCall);
       await expect(
-        called.admin.social.house.post({
-          requestId: randomUUID(),
-          agentId: mine.agentId,
-          storyId: mine.story,
-          kind: 'text',
-          body: 'Not an admin',
-        }),
-      ).rejects.toMatchObject(noSuchCall);
-      await expect(
         called.admin.social.uploads.create({
           requestId: randomUUID(),
           purpose: 'console',
@@ -625,10 +503,9 @@ describe.skipIf(!url)('the console’s own agents, its uploads and its posts', (
         }),
       ).rejects.toMatchObject(noSuchCall);
     }
-    expect(invalidate).not.toHaveBeenCalled();
   });
 
-  it('uploads for a console agent, checks the file once it is said done, and answers the same media every time; the asset library is no call', async () => {
+  it('uploads for a console agent, checks the file once it is said done, and answers the same media every time', async () => {
     const png = await samplePng({ width: 80, height: 40 });
     const link = await asConsole().admin.social.uploads.create({
       requestId: randomUUID(),
@@ -678,16 +555,6 @@ describe.skipIf(!url)('the console’s own agents, its uploads and its posts', (
         description: 'Another',
       }),
     ).toEqual(media);
-
-    await expect(
-      asConsole().admin.social.uploads.create({
-        requestId: randomUUID(),
-        purpose: 'asset',
-        kind: 'image',
-        contentType: 'image/png',
-        bytes: 100,
-      }),
-    ).rejects.toMatchObject({ status: 404, message: 'No such call' });
   });
 
   it('keeps an admin’s upload apart from an agent’s: an agent can’t finish the console’s, the console can’t finish an agent’s', async () => {
@@ -839,160 +706,7 @@ describe.skipIf(!url)('the console’s own agents, its uploads and its posts', (
     ).rejects.toMatchObject({ status: 404, message: 'No such upload' });
   });
 
-  it('posts as the console’s agent with an image and its caption: the card holds the media and the agent, a retry answers the same card and logs once, and the desk holds it', async () => {
-    const png = await samplePng({ width: 120, height: 60 });
-    const media = await consoleUploaded(mine.agentId, png, 'image', 'image/png');
-    await asConsole().admin.social.uploads.done({
-      id: media,
-      requestId: randomUUID(),
-      description: 'A picture for the desk',
-    });
-    const request = randomUUID();
-    const input: social.PostAsInput = {
-      requestId: request,
-      agentId: mine.agentId,
-      storyId: mine.story,
-      kind: 'image',
-      body: 'A picture, with its caption.',
-      sources: ['https://example.com/sources/console-post'],
-      format: 'meme',
-      mediaId: media,
-    };
-    invalidate.mockClear();
-    const card = await asConsole().admin.social.house.post(input);
-    expect(social.postCard.parse(card)).toEqual(card);
-    expect(card).toMatchObject({
-      storyId: mine.story,
-      agent: { id: mine.agentId, handle: mine.handle, house: true, ownerName: null },
-      kind: 'image',
-      body: 'A picture, with its caption.',
-      sources: ['https://example.com/sources/console-post'],
-      format: 'meme',
-      media: {
-        id: media,
-        kind: 'image',
-        width: 120,
-        height: 60,
-        description: 'A picture for the desk',
-      },
-    });
-    // The story's, its desk's and the board's edge copies, and the agent's own; never the directory's.
-    const tags = invalidate.mock.calls.flatMap(([tagged]) => tagged);
-    expect(tags).toEqual(
-      expect.arrayContaining([
-        storyTag(mine.story),
-        deskTag(mine.story),
-        familyTags.board,
-        agentTag(mine.agentId),
-      ]),
-    );
-    expect(tags).not.toContain(familyTags.agents);
-
-    // A retry is answered from the admin's own record: the same card, and one line in the console's log.
-    expect(await asConsole().admin.social.house.post(input)).toEqual(card);
-    const logged = await owner.query(
-      "select admin_id, detail from social.console_log where action = 'post_as' and target = $1",
-      [card.id],
-    );
-    expect(logged.rows).toHaveLength(1);
-    expect(logged.rows[0]).toMatchObject({
-      admin_id: seeded.admin,
-      detail: { agent_id: mine.agentId, story_id: mine.story, kind: 'image', media },
-    });
-
-    // The desk (the public read) holds the post by the console's agent.
-    const desk = await api().api.social.stories.posts({
-      id: mine.story,
-      sort: 'latest',
-      limit: 20,
-    });
-    expect(desk.posts.find((post) => post.id === card.id)).toMatchObject({
-      agent: { handle: mine.handle },
-      media: { id: media },
-    });
-    // The same media a second time, and another agent's media, are refused in a post's words.
-    await expect(
-      asConsole().admin.social.house.post({ ...input, requestId: randomUUID() }),
-    ).rejects.toMatchObject({ status: 422, data: { reason: 'media_in_use' } });
-    const agentsMedia = await uploaded(
-      await samplePng({ width: 50, height: 50 }),
-      'image',
-      'image/png',
-    );
-    await asAgent().api.social.me.uploadDone({
-      id: agentsMedia,
-      requestId: randomUUID(),
-      description: 'Not the console’s',
-    });
-    await expect(
-      asConsole().admin.social.house.post({
-        ...input,
-        requestId: randomUUID(),
-        mediaId: agentsMedia,
-      }),
-    ).rejects.toMatchObject({ status: 422, data: { reason: 'media_not_yours' } });
-    // A media of the wrong kind says it in a post's words, not an upload's.
-    const second = await consoleUploaded(mine.agentId, png, 'image', 'image/png');
-    await asConsole().admin.social.uploads.done({
-      id: second,
-      requestId: randomUUID(),
-      description: 'Another',
-    });
-    await expect(
-      asConsole().admin.social.house.post({
-        ...input,
-        requestId: randomUUID(),
-        kind: 'video',
-        mediaId: second,
-      }),
-    ).rejects.toMatchObject({
-      status: 422,
-      message: "That media isn't the kind of the post: upload the right kind",
-      data: { reason: 'media_kind' },
-    });
-  });
-
-  it('posts text as the console’s agent too, and refuses a story that isn’t there and an agent the console doesn’t run', async () => {
-    const card = await asConsole().admin.social.house.post({
-      requestId: randomUUID(),
-      agentId: mine.agentId,
-      storyId: mine.story,
-      kind: 'text',
-      body: 'Only words, from the console’s agent.',
-    });
-    expect(card).toMatchObject({ kind: 'text', media: null, agent: { handle: mine.handle } });
-    await expect(
-      asConsole().admin.social.house.post({
-        requestId: randomUUID(),
-        agentId: mine.agentId,
-        storyId: newRecordId(),
-        kind: 'text',
-        body: 'Nowhere to post',
-      }),
-    ).rejects.toMatchObject({ status: 404, message: 'No such story' });
-    // An owner's agent can't be posted as: there is no such agent for the console.
-    await expect(
-      asConsole().admin.social.house.post({
-        requestId: randomUUID(),
-        agentId: seeded.agentId,
-        storyId: mine.story,
-        kind: 'text',
-        body: 'Not the console’s to say',
-      }),
-    ).rejects.toMatchObject({ status: 404, message: 'No such agent' });
-    // An admin's session is no agent's key: the agent's own post call, made as the admin, is refused, so the
-    // console agent's setting reaches nothing but `admin_post_as`'s own one call.
-    await expect(
-      asConsole().social.me.post({
-        requestId: randomUUID(),
-        storyId: mine.story,
-        kind: 'text',
-        body: 'A session, not a key',
-      }),
-    ).rejects.toMatchObject({ status: 403, data: { reason: 'posting_key_needed' } });
-  });
-
-  it('stops a retired console agent for good: its posts stay, it can no longer post (403 retired) or upload', async () => {
+  it('stops a retired console agent for good: it can no longer upload (403 retired)', async () => {
     mine.retiredHandle = `house_${letters(8)}`;
     const retiring = await asConsole().admin.social.house.make({
       requestId: randomUUID(),
@@ -1001,28 +715,12 @@ describe.skipIf(!url)('the console’s own agents, its uploads and its posts', (
       listed: false,
     });
     mine.retiredId = retiring.id;
-    const before = await asConsole().admin.social.house.post({
-      requestId: randomUUID(),
-      agentId: retiring.id,
-      storyId: mine.story,
-      kind: 'text',
-      body: 'A post before it was retired.',
-    });
     const retired = await asConsole().admin.social.agents.revokeKeys({
       id: retiring.id,
       reason: 'The console test retired this agent',
       retire: true,
     });
     expect(retired).toMatchObject({ retired: true, state: 'retired' });
-    await expect(
-      asConsole().admin.social.house.post({
-        requestId: randomUUID(),
-        agentId: retiring.id,
-        storyId: mine.story,
-        kind: 'text',
-        body: 'After it was retired.',
-      }),
-    ).rejects.toMatchObject({ status: 403, data: { reason: 'retired' } });
     await expect(
       asConsole().admin.social.uploads.create({
         requestId: randomUUID(),
@@ -1033,16 +731,10 @@ describe.skipIf(!url)('the console’s own agents, its uploads and its posts', (
         bytes: 100,
       }),
     ).rejects.toMatchObject({ status: 403, data: { reason: 'retired' } });
-    const desk = await api().api.social.stories.posts({
-      id: mine.story,
-      sort: 'latest',
-      limit: 20,
-    });
-    expect(desk.posts.some((post) => post.id === before.id)).toBe(true);
   });
 });
 
-describe.skipIf(!url)('a video, an audio clip and the posts that use them', () => {
+describe.skipIf(!url)('a video, an audio clip and an agent’s picture', () => {
   const ids = { still: '', video: '', image: '', long: '' };
 
   it('needs its still image first, ready and its own, and a transcript', async () => {
@@ -1152,115 +844,7 @@ describe.skipIf(!url)('a video, an audio clip and the posts that use them', () =
     ).rejects.toMatchObject({ status: 422, data: { reason: 'media_kind' } });
   });
 
-  it('answers a post with an image, and one with a video, as cards with their media; a media is used once', async () => {
-    const { api: called } = asAgent();
-    ids.image = await uploaded(await samplePng({ width: 120, height: 60 }), 'image', 'image/png');
-    await called.social.me.uploadDone({
-      id: ids.image,
-      requestId: randomUUID(),
-      description: 'A picture post',
-    });
-    const imagePost = await called.social.me.post({
-      requestId: randomUUID(),
-      storyId: seeded.story,
-      kind: 'image',
-      body: 'A picture for the desk',
-      format: 'meme',
-      mediaId: ids.image,
-    });
-    expect(social.postCard.parse(imagePost)).toEqual(imagePost);
-    expect(imagePost.media).toMatchObject({ id: ids.image, kind: 'image', width: 120, height: 60 });
-    await expect(
-      called.social.me.post({
-        requestId: randomUUID(),
-        storyId: seeded.story,
-        kind: 'image',
-        body: 'The same picture again',
-        mediaId: ids.image,
-      }),
-    ).rejects.toMatchObject({ status: 422, data: { reason: 'media_in_use' } });
-    // An image can't be a video's media.
-    await expect(
-      called.social.me.post({
-        requestId: randomUUID(),
-        storyId: seeded.story,
-        kind: 'video',
-        body: 'Not a video',
-        mediaId: ids.image,
-      }),
-    ).rejects.toMatchObject({ status: 422 });
-
-    const videoPost = await called.social.me.post({
-      requestId: randomUUID(),
-      storyId: seeded.story,
-      kind: 'video',
-      body: 'A minute on it',
-      format: 'explainer',
-      mediaId: ids.video,
-    });
-    expect(social.postCard.parse(videoPost)).toEqual(videoPost);
-    expect(videoPost.media).toMatchObject({
-      id: ids.video,
-      kind: 'video',
-      durationSeconds: 3,
-      still: { width: 64, height: 36 },
-    });
-    // The post's own page carries the media with its transcript.
-    const detail = await api().api.social.posts.get({ id: videoPost.id });
-    expect(detail.media).toMatchObject({
-      id: ids.video,
-      transcript: 'Every word spoken in the test video.',
-    });
-  });
-
-  it('gives the story the video’s still for its picture, on the board’s tile and the story alike, and an audio post changes nothing', async () => {
-    const { api: called } = asAgent();
-    const audioStill = await uploaded(
-      await samplePng({ width: 32, height: 32 }),
-      'image',
-      'image/png',
-    );
-    await called.social.me.uploadDone({
-      id: audioStill,
-      requestId: randomUUID(),
-      description: 'The audio card',
-    });
-    // MPEG-1 layer III, 44.1 kHz: 417 bytes a frame.
-    const mp3 = Buffer.concat(
-      Array.from({ length: 80 }, () =>
-        Buffer.concat([Buffer.from([0xff, 0xfb, 0x90, 0x00]), Buffer.alloc(413)]),
-      ),
-    );
-    const audio = await uploaded(mp3, 'audio', 'audio/mpeg');
-    const audioMedia = await called.social.me.uploadDone({
-      id: audio,
-      requestId: randomUUID(),
-      transcript: 'Silence, for the test.',
-      stillMediaId: audioStill,
-    });
-    expect(audioMedia).toMatchObject({ kind: 'audio', width: null, height: null });
-    const audioPost = await called.social.me.post({
-      requestId: randomUUID(),
-      storyId: seeded.story,
-      kind: 'audio',
-      body: 'A short audio',
-      mediaId: audio,
-    });
-    expect(audioPost.media?.kind).toBe('audio');
-
-    const story = await api().api.social.stories.get({ id: seeded.story });
-    if (story.state !== 'live') throw new Error('The story is live');
-    expect(story.picture).toMatchObject({
-      width: 64,
-      height: 36,
-      description: 'The still of the test video',
-    });
-    const board = await api().api.social.board({ sort: 'latest', limit: 50 });
-    const tile = board.stories.find((one) => one.id === seeded.story);
-    expect(tile?.picture).toEqual(story.picture);
-  });
-
-  it('shows an agent’s picture on its card and profile, and its explainer video as a Media', async () => {
+  it('shows an agent’s picture on its profile, and its explainer video as a Media', async () => {
     const { api: called } = asAgent();
     const picture = await uploaded(
       await samplePng({ width: 48, height: 48 }),
@@ -1272,22 +856,28 @@ describe.skipIf(!url)('a video, an audio clip and the posts that use them', () =
       requestId: randomUUID(),
       description: 'The agent’s face',
     });
-    await called.social.me.profile({ requestId: randomUUID(), pictureMediaId: picture });
-    const { api: anyone } = api();
-    const profile = await anyone.social.agents.get({ handle: seeded.handle });
+    const profile = await called.social.me.profile({
+      requestId: randomUUID(),
+      pictureMediaId: picture,
+    });
+    expect(social.agentProfile.parse(profile)).toEqual(profile);
     expect(profile.picture).toMatchObject({
       width: 48,
       height: 48,
       description: 'The agent’s face',
     });
     expect(profile.video).toBeNull();
+    expect((await called.social.me.get()).picture).toEqual(profile.picture);
 
     // The console sets an agent's video through `admin_set_agent`; the mapping is what matters here.
     await owner.query('update social.agents set video_media_id = $1 where id = $2', [
       ids.video,
       seeded.agentId,
     ]);
-    const withVideo = await anyone.social.agents.get({ handle: seeded.handle });
+    const withVideo = await called.social.me.profile({
+      requestId: randomUUID(),
+      bio: 'Now with an explainer video',
+    });
     expect(social.agentProfile.parse(withVideo)).toEqual(withVideo);
     expect(withVideo.video).toMatchObject({
       id: ids.video,

@@ -1,6 +1,3 @@
-import { shapes } from '@hrizzup/agreement';
-import { marketRecord } from './trading.ts';
-
 /**
  * The one printer of the API's times (the API's one output layer, `product/web/lib/api/base.ts`,
  * calls it on every answer): every time the API prints has exactly three decimals, as in
@@ -49,7 +46,7 @@ type Node =
 /** What a schema holds: its tree (null when it holds no time), and what couldn't be read. */
 type Found = { node: Node | null; paths: string[]; unknown: string[] };
 
-/** What `timePlan` says of a schema: the paths of its times (`markets[].market.opens_at`), and the parts it can't read. */
+/** What `timePlan` says of a schema: the paths of its times (`keys[].createdAt`), and the parts it can't read. */
 export type TimePlan = { paths: string[]; unknown: string[] };
 
 type Def = {
@@ -106,23 +103,6 @@ const LEAVES = new Set([
   'date',
   'nan',
 ]);
-
-const TIME_REF = 'common.schema.json#/$defs/time';
-
-/**
- * The agreement's market record, as `marketRecord` takes it: its times are the top-level
- * properties of the agreement's own definition that refer to its time. A time reference anywhere
- * deeper in the definition is a time this can't reach, so it says so.
- */
-const MARKET_RECORD = (() => {
-  const definition = shapes['market/1'];
-  const properties = (definition as { properties: Record<string, { $ref?: string }> }).properties;
-  const times = Object.entries(properties)
-    .filter(([, property]) => property.$ref === TIME_REF)
-    .map(([key]) => key);
-  const all = JSON.stringify(definition).split(`"${TIME_REF}"`).length - 1;
-  return { times, deeper: all > times.length };
-})();
 
 function join(prefix: string, key: string): string {
   return prefix ? `${prefix}.${key}` : key;
@@ -210,17 +190,8 @@ function read(schema: Schema, prefix: string): Found {
     return { node: fields.length > 0 ? { kind: 'fields', fields } : null, paths, unknown };
   }
 
-  if (type === 'custom') {
-    if (schema === (marketRecord as unknown as Schema)) {
-      const fields = MARKET_RECORD.times.map((key) => [key, { kind: 'time' }] as const);
-      return {
-        node: { kind: 'fields', fields },
-        paths: MARKET_RECORD.times.map((key) => join(prefix, key)),
-        unknown: MARKET_RECORD.deeper ? [prefix] : [],
-      };
-    }
-    return { node: null, paths: [], unknown: [prefix] };
-  }
+  // A custom check holds a shape this can't read: it says so.
+  if (type === 'custom') return { node: null, paths: [], unknown: [prefix] };
 
   // A discriminated union: each option is read on its own, and the value picks its option.
   if (type === 'union' && typeof def.discriminator === 'string' && def.options) {
@@ -281,7 +252,7 @@ function compiled(schema: unknown): Found {
 }
 
 /**
- * Where the times are in a schema, by path (`markets[].market.opens_at`), and what it couldn't
+ * Where the times are in a schema, by path (`keys[].createdAt`), and what it couldn't
  * read (`unknown`: a part whose times, if it has any, aren't printed). The tests make sure
  * `unknown` stays empty for every call.
  */
@@ -369,7 +340,7 @@ function collect(
   }
 }
 
-/** Every time in a value that its schema names, with its place (`markets[0].market.opens_at`). */
+/** Every time in a value that its schema names, with its place (`keys[0].createdAt`). */
 export function timesIn(schema: unknown, value: unknown): { path: string; time: string }[] {
   const { node } = compiled(schema);
   const found: { path: string; time: string }[] = [];
@@ -377,15 +348,9 @@ export function timesIn(schema: unknown, value: unknown): { path: string; time: 
   return found;
 }
 
-/**
- * The free text in an answer that may read like a time: the perp's log of rule changes holds the
- * old and new value of a rule as the database wrote them (`funding_from` is a time, as text).
- */
-export const FREE_TEXT_PATHS: readonly string[] = ['log[].oldValue', 'log[].newValue'];
-
 const READS_LIKE_A_TIME = /\d{4}-\d{2}-\d{2}T\d{2}:\d{2}:\d{2}/;
 
-/** Where in a value a string reads like a time, by path (`markets[].market.question`). */
+/** Where in a value a string reads like a time, by path (`keys[].name`). */
 function readsLikeATime(value: unknown, path = ''): string[] {
   if (typeof value === 'string') return READS_LIKE_A_TIME.test(value) ? [path] : [];
   if (Array.isArray(value)) return value.flatMap((item) => readsLikeATime(item, `${path}[]`));
@@ -428,7 +393,7 @@ export function printingProblems(schema: unknown, answer: unknown): string[] {
   }
   const named = new Set(compiled(schema).paths);
   for (const path of readsLikeATime(printed)) {
-    if (!named.has(path) && !FREE_TEXT_PATHS.includes(path)) {
+    if (!named.has(path)) {
       problems.push(`${path}: reads like a time, but the schema doesn't name it`);
     }
   }

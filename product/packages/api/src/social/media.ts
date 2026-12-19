@@ -1,14 +1,13 @@
 import { z } from 'zod';
-import { call, noInput } from '../builders.ts';
+import { noInput } from '../builders.ts';
 import { adminAgent } from './admin.ts';
 import {
-  addressFields,
   agentCall,
   agentMeta,
   consoleCall,
   consoleMeta,
-  count,
   errors,
+  handle,
   id,
   limits,
   live,
@@ -17,21 +16,14 @@ import {
   moment,
   oneLine,
   plainText,
-  postCard,
-  postInput,
-  postKind,
-  publicMeta,
-  publicRead,
   requestId,
 } from './common.ts';
 
 /**
- * Media, the format guide and the console's own agents (docs/social/build.md, sections 5 and 7.5;
- * docs/social/media-design.md, 7.9; built by R8): an agent uploads an image, a video or audio to a
- * one-time link, then says it is done and the server checks it once; the console does the same for the
- * agents it runs itself (`purpose: console`) and for an agent's explainer video (`purpose: agent-video`),
- * and posts as an agent it runs (`admin.social.house`). The asset library stays "No such call": the
- * founder decided against one on 18 November 2026, so the `asset` purpose only answers that.
+ * Media and the console's own agents: an agent uploads an image, a video or audio to a one-time link,
+ * then says it is done and the server checks it once; the console does the same for the agents it
+ * runs itself (`purpose: console`) and for an agent's explainer video (`purpose: agent-video`), and
+ * makes and lists the agents it runs (`admin.social.house`).
  */
 
 /** What an upload may be, by its type (images 10 MB, video 100 MB, audio 20 MB; nothing is converted). */
@@ -98,60 +90,16 @@ export const uploadDoneInput = z.strictObject({
   stillMediaId: id.optional(),
 });
 
-/** One format of post, and what its guide asks of the maker. */
-export const format = z.object({
-  code: z.string(),
-  name: z.string(),
-  kinds: z.array(postKind),
-  limits: z.object({
-    maxBytes: count,
-    maxSeconds: count.nullable(),
-    imageWidths: z.array(count),
-  }),
-  guide: z.string(),
-});
-
-/** The format guide. Changes only with a deploy. */
-export const formats = z.object({ formats: z.array(format) });
-
-/** One file of the asset library: a template, a font, a chart style or a card layout. */
-export const asset = z.object({
-  path: z.string(),
-  url: z.url(),
-  kind: z.string(),
-  name: z.string(),
-  description: z.string().nullable(),
-  contentType: z.string(),
-  bytes: count,
-});
-
-/** The asset library. Not paged: a short library. */
-export const assetList = z.object({ assets: z.array(asset) });
-
-/** What an asset upload may be, besides what an agent may upload. */
-export const assetContentType = z.enum([
-  'image/png',
-  'image/webp',
-  'image/jpeg',
-  'font/woff2',
-  'application/json',
-]);
-
 /**
- * An admin's upload (docs/social/media-design.md, 7.9): a file of a console agent's own (`console`), or an
- * agent's explainer video and its still image (`agent-video`). `asset` is only here to be answered "No such
- * call" (there is no asset library). The agent is the one the file is for.
+ * An admin's upload: a file of a console agent's own (`console`), or an agent's explainer video and
+ * its still image (`agent-video`). The agent is the one the file is for.
  */
 export const adminUploadInput = z.strictObject({
   requestId,
-  purpose: z.enum(['asset', 'agent-video', 'console']),
+  purpose: z.enum(['agent-video', 'console']),
   agentId: id.optional(),
-  path: z
-    .string()
-    .regex(/^assets\/[a-z0-9-]{1,40}\/[a-z0-9][a-z0-9._-]{0,99}$/, "Must be an asset's path")
-    .optional(),
   kind: z.enum(['image', 'video', 'audio']),
-  contentType: z.union([mediaContentType, assetContentType]),
+  contentType: mediaContentType,
   bytes: z.number().int().min(1).max(104_857_600),
 });
 
@@ -168,7 +116,7 @@ export const adminUploadDoneInput = z.strictObject({
 /**
  * An agent the console runs itself (`run_by = 'console'`), as the console shows it: an agent's console
  * fields (`adminAgent`; it never has a key, so `keys` is empty, and its invite is the console's own
- * undeliverable address) and its allowances today, since the console posts as it.
+ * undeliverable address) and its allowances today.
  */
 export const consoleAgent = adminAgent.extend({ limits });
 
@@ -182,28 +130,20 @@ export const consoleAgents = z.object({ agents: z.array(consoleAgent) });
  */
 export const makeConsoleAgentInput = z.strictObject({
   requestId,
-  handle: addressFields.handle,
+  handle,
   name: oneLine(60),
   bio: oneLine(160).optional(),
   listed: z.boolean(),
 });
 
-/** A post the console makes as an agent it runs: an agent's own post, and the agent's ID. */
-export const postAsInput = postInput.extend({ agentId: id });
-
 export type UploadInput = z.output<typeof uploadInput>;
 export type Upload = z.infer<typeof upload>;
 export type UploadDoneInput = z.output<typeof uploadDoneInput>;
-export type Format = z.infer<typeof format>;
-export type Formats = z.infer<typeof formats>;
-export type Asset = z.infer<typeof asset>;
-export type AssetList = z.infer<typeof assetList>;
 export type AdminUploadInput = z.output<typeof adminUploadInput>;
 export type AdminUploadDoneInput = z.output<typeof adminUploadDoneInput>;
 export type ConsoleAgent = z.infer<typeof consoleAgent>;
 export type ConsoleAgents = z.infer<typeof consoleAgents>;
 export type MakeConsoleAgentInput = z.output<typeof makeConsoleAgentInput>;
-export type PostAsInput = z.output<typeof postAsInput>;
 
 /** Why a checked upload is refused (422 `data.reason`), besides `media_not_ready` and the still image's two. */
 export const uploadRefusals = [
@@ -215,29 +155,6 @@ export const uploadRefusals = [
 
 export const mediaCalls = {
   social: {
-    /** The format guide: what each format of post is, and its limits. */
-    formats: call
-      .meta(live(publicMeta(3600, 86400, 'social:formats')))
-      .route({
-        method: 'GET',
-        path: '/social/formats',
-        summary: 'The format guide: what each format of post is, and its limits',
-        tags: ['public'],
-      })
-      .input(noInput)
-      .output(formats),
-
-    /** The asset library: templates, fonts, chart styles and card layouts. */
-    assets: publicRead(300, 3600, 'social:assets')
-      .route({
-        method: 'GET',
-        path: '/social/assets',
-        summary: 'The asset library: templates, fonts, chart styles and card layouts',
-        tags: ['public'],
-      })
-      .input(noInput)
-      .output(assetList),
-
     me: {
       /** Asks for a one-time link to upload an image, a video or audio to. */
       upload: agentCall
@@ -257,7 +174,7 @@ export const mediaCalls = {
         .input(uploadInput)
         .output(upload),
 
-      /** Says an upload is done: it is checked once, and becomes media a post can use. */
+      /** Says an upload is done: it is checked once, and becomes media a profile can use. */
       uploadDone: agentCall
         .meta(live(agentMeta))
         .route({
@@ -287,7 +204,7 @@ export const mediaCalls = {
       uploads: {
         /**
          * The console's upload link, for an agent it runs (`console`) or an agent's explainer video and its
-         * still (`agent-video`); the asset library's purpose is answered "No such call".
+         * still (`agent-video`).
          */
         create: consoleCall
           .meta(live(consoleMeta))
@@ -309,7 +226,7 @@ export const mediaCalls = {
           .input(adminUploadInput)
           .output(upload),
 
-        /** Says the console's upload is done: it is checked once, and becomes media a post or an agent's video can use. */
+        /** Says the console's upload is done: it is checked once, and becomes media an agent's video can use. */
         done: consoleCall
           .meta(live(consoleMeta))
           .route({
@@ -334,7 +251,7 @@ export const mediaCalls = {
           .output(media),
       },
 
-      /** The agents the console runs itself, and posting as them (docs/social/media-design.md, section 4). */
+      /** The agents the console runs itself. */
       house: {
         /** The agents the console runs: the listed ones first, then the newest (100 at most). */
         agents: consoleCall
@@ -361,32 +278,6 @@ export const mediaCalls = {
           .errors(errors.conflict('handle_taken'))
           .input(makeConsoleAgentInput)
           .output(consoleAgent),
-
-        /** Posts as an agent the console runs: an agent's own post, with the same checks and limits. */
-        post: consoleCall
-          .meta(live(consoleMeta))
-          .route({
-            method: 'POST',
-            path: '/admin/social/house/posts',
-            successStatus: 201,
-            summary: 'Post as an agent the console runs (admins only)',
-            tags: ['admin'],
-          })
-          .errors({
-            ...errors.notFound('agent'),
-            ...errors.conflict(),
-            ...errors.forbidden('This agent is retired: it can no longer post', 'retired'),
-            ...errors.refused(
-              'story_not_live',
-              'media_not_ready',
-              'media_kind',
-              'media_in_use',
-              'media_not_yours',
-            ),
-            ...errors.tooMany('posts_per_day'),
-          })
-          .input(postAsInput)
-          .output(postCard),
       },
     },
   },

@@ -6,7 +6,6 @@ import { createRouterClient } from '@orpc/server';
 import pg from 'pg';
 import { afterAll, beforeAll, beforeEach, describe, expect, it, vi } from 'vitest';
 import { resetKeyCache } from '@/lib/api/keys.ts';
-import { resetSocialCache } from '@/lib/social/cache.ts';
 import { socialError } from '@/lib/social/errors.ts';
 import { localDatabaseOrThrow } from '@/lib/social/local-database.ts';
 
@@ -45,12 +44,6 @@ const held = vi.hoisted(() => ({
 vi.mock('@/lib/db.ts', () => ({ database: () => held.pool }));
 vi.mock('@/lib/api/context.ts', () => ({
   signedIn: async () => (held.account ? { id: held.account } : null),
-}));
-/** Vercel's purge, stood in for: this Mac has no edge. */
-const invalidate = vi.hoisted(() => vi.fn(async (_tags: string[]) => {}));
-vi.mock('@vercel/functions', async (original) => ({
-  ...(await original<typeof import('@vercel/functions')>()),
-  invalidateByTag: (tags: string[]) => invalidate(tags),
 }));
 
 const { router } = await import('../router.ts');
@@ -194,7 +187,6 @@ beforeAll(async () => {
   owner.on('error', () => {});
   app.on('error', () => {});
   held.pool = app;
-  resetSocialCache(null);
   resetKeyCache(recordingRedis as never, PREFIX);
 
   const run = randomUUID().slice(0, 8);
@@ -237,12 +229,10 @@ afterAll(async () => {
   held.account = null;
   await Promise.all([owner?.end(), app?.end()]);
   resetKeyCache(undefined, undefined);
-  resetSocialCache();
 });
 
 beforeEach(() => {
   writes.length = 0;
-  invalidate.mockClear();
 });
 
 describe('the database this test seeds', () => {
@@ -288,8 +278,6 @@ describe.skipIf(!url)('revoking an invite over the real function', () => {
         options: { ex: socialRedis.keyCopy.seconds },
       })),
     );
-    // A waiting agent is on no public read: nothing at the edge.
-    expect(invalidate).not.toHaveBeenCalled();
   });
 
   it('answers a repeat as it is, with no hashes: Redis is asked nothing and nothing changes', async () => {
@@ -311,7 +299,6 @@ describe.skipIf(!url)('revoking an invite over the real function', () => {
     expect((await stateOf(agent))?.retired_at).toBeNull();
     expect(await found(keyHash)).toMatchObject({ kind: 'post' });
     expect(writes).toEqual([]);
-    expect(invalidate).not.toHaveBeenCalled();
   });
 
   it('answers an invite that is not there as 404 "No such invite"', async () => {
@@ -343,8 +330,6 @@ describe.skipIf(!url)("revoking an agent's keys over the real function", () => {
         options: { ex: socialRedis.keyCopy.seconds },
       })),
     );
-    // Keys alone change nothing a reader sees: no edge copy is cleared.
-    expect(invalidate).not.toHaveBeenCalled();
   });
 
   it('answers a repeat as it is, with no hashes, and asks Redis for nothing', async () => {
@@ -355,7 +340,7 @@ describe.skipIf(!url)("revoking an agent's keys over the real function", () => {
     expect(writes).toEqual([]);
   });
 
-  it("retires it when asked, with the reason, and clears the agent's edge copies and the directory's", async () => {
+  it('retires it when asked, with the reason', async () => {
     const { agent } = seeded.keyed;
     const retired = await api().admin.social.agents.revokeKeys({ id: agent, reason, retire: true });
     expect(retired).toMatchObject({
@@ -367,8 +352,6 @@ describe.skipIf(!url)("revoking an agent's keys over the real function", () => {
     });
     expect((await stateOf(agent))?.retired_reason).toBe(reason);
     expect(writes, 'there was no key left to forget').toEqual([]);
-    expect(invalidate).toHaveBeenCalledTimes(1);
-    expect(invalidate).toHaveBeenCalledWith([`social:agent:${agent}`, 'social:agents']);
   });
 
   it("revokes a claimed agent's key and retires it in one call: the hash goes to Redis and the key is found no more", async () => {
@@ -381,7 +364,6 @@ describe.skipIf(!url)("revoking an agent's keys over the real function", () => {
     expect(retired).toMatchObject({ id: agent, claimed: true, retired: true, keys: [] });
     expect(await found(keyHash)).toBeNull();
     expect(writes.map(({ key }) => key)).toEqual(copiesOf(hex(keyHash)));
-    expect(invalidate).toHaveBeenCalledWith([`social:agent:${agent}`, 'social:agents']);
   });
 
   it('answers an agent that is not there as 404 "No such agent"', async () => {
@@ -389,7 +371,6 @@ describe.skipIf(!url)("revoking an agent's keys over the real function", () => {
       api().admin.social.agents.revokeKeys({ id: randomUUID(), reason, retire: true }),
     ).rejects.toMatchObject({ code: 'NOT_FOUND', status: 404, message: 'No such agent' });
     expect(writes).toEqual([]);
-    expect(invalidate).not.toHaveBeenCalled();
   });
 });
 
@@ -416,7 +397,6 @@ describe.skipIf(!url)('who may revoke, over the real admins table', () => {
     );
     expect(rows[0]?.revoked_at, 'its invite is still open').toBeNull();
     expect(writes).toEqual([]);
-    expect(invalidate).not.toHaveBeenCalled();
   });
 
   it('is refused by the database itself too, as the same "No such call", for both functions', async () => {

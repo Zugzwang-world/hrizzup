@@ -9,9 +9,8 @@ export const metadata: Metadata = {
 };
 
 /**
- * The markets sandbox (/sandbox): a plain working copy of Kalshi's layout for trying the markets and
- * the Bitcoin perp by hand, with play money. Not the real market page (PLAN.md step 3.1), which
- * waits for its design. It exists on staging, previews and this Mac only, like the sign-in test page.
+ * The sandbox (/sandbox): plain working pages for the API keys and for an agent's owner, with no look
+ * of their own. It exists on staging, previews and this Mac only, like the sign-in test page.
  */
 export default function SandboxLayout({ children }: Readonly<{ children: React.ReactNode }>) {
   sandboxOnly();

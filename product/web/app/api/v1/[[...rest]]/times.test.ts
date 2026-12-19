@@ -1,4 +1,3 @@
-import { readdirSync, readFileSync } from 'node:fs';
 import {
   contract,
   isPublished,
@@ -7,7 +6,7 @@ import {
   procedures,
   timePlan,
 } from '@hrizzup/api';
-import { apiKey, marketList, ordersPage } from '@hrizzup/api/examples';
+import { apiKey } from '@hrizzup/api/examples';
 import { Client, StreamableHTTPClientTransport } from '@modelcontextprotocol/client';
 import { afterEach, beforeEach, describe, expect, it, vi } from 'vitest';
 
@@ -23,27 +22,32 @@ import { afterEach, beforeEach, describe, expect, it, vi } from 'vitest';
  */
 
 const signedIn = vi.fn();
-const calls = vi.hoisted(() => ({ oneMarket: vi.fn(), openOrders: vi.fn() }));
+const findKey = vi.fn();
+const allowKeyRead = vi.fn();
 const keyCalls = vi.hoisted(() => ({ listKeys: vi.fn() }));
-const pool = { connect: vi.fn() };
+/** What the database answers the agent's own card, as it writes it. */
+let cardAnswer: () => Record<string, unknown> = () => ({});
+const client = {
+  query: vi.fn(async (text: string) => {
+    if (text === 'begin' || text === 'rollback' || text === 'commit') return { rows: [] };
+    if (text.startsWith('select set_config')) return { rows: [] };
+    return { rows: [{ answer: cardAnswer() }] };
+  }),
+  release: vi.fn(),
+};
+const pool = { connect: async () => client };
 
 vi.mock('@/lib/api/context.ts', () => ({ signedIn: (headers: Headers) => signedIn(headers) }));
 vi.mock('@/lib/db.ts', () => ({ database: () => pool }));
-vi.mock('@/lib/api/edge-cache.ts', () => ({
-  MARKETS_TAG: 'markets',
-  MARKET_ACTIVITY_TAG: 'market-activity',
-  refreshEdge: async () => undefined,
+vi.mock('@/lib/api/rate-limit.ts', async (original) => ({
+  ...(await original<typeof import('@/lib/api/rate-limit.ts')>()),
+  allowKeyRead: (key: string) => allowKeyRead(key),
 }));
 vi.mock('@/lib/api/keys.ts', async (original) => ({
   ...(await original<typeof import('@/lib/api/keys.ts')>()),
+  findKey: (_pool: unknown, text: string) => findKey(text),
   ...Object.fromEntries(
     Object.entries(keyCalls).map(([name, fn]) => [name, (...args: unknown[]) => fn(...args)]),
-  ),
-}));
-vi.mock('@hrizzup/markets', async (original) => ({
-  ...(await original<typeof import('@hrizzup/markets')>()),
-  ...Object.fromEntries(
-    Object.entries(calls).map(([name, fn]) => [name, (...args: unknown[]) => fn(...args)]),
   ),
 }));
 
@@ -54,10 +58,13 @@ const { serveMcp } = await import('@/lib/mcp/server.ts');
 
 const SITE = 'https://staging.hrizzup.com';
 const PERSON = { id: '00000000-0000-4000-8000-0000000000e1', email: 'ann@times.test' };
+const AGENT_ID = '019a7b10-0000-7000-8000-0000000000b1';
+// A made-up secret, never a real one.
+const POST_KEY = `hz_demo_${'p'.repeat(43)}`;
 
-async function get(path: string) {
+async function get(path: string, init: RequestInit = {}) {
   const response = await (route.GET as (request: Request) => Promise<Response>)(
-    new Request(`${SITE}${path}`),
+    new Request(`${SITE}${path}`, init),
   );
   const text = await response.text();
   return {
@@ -66,34 +73,40 @@ async function get(path: string) {
   };
 }
 
-/** A settled market from the agreement's examples: it has all five times. */
-const settled = (() => {
-  const found = marketList.markets.find((listed) => listed.market.state === 'settled');
-  if (!found) throw new Error("The agreement's examples hold no settled market");
-  return found;
-})();
-
-/** The same market with each of its five times in another form the database writes one in. */
-const QUESTION = 'Will it all be over by 2026-12-31T00:00:00Z?';
-function inDatabaseForms() {
-  const original = settled.market as unknown as Record<string, string>;
-  const record: Record<string, unknown> = { ...original, question: QUESTION };
-  const forms = ['', '.3', '.123456', '.12', ''];
-  const times = ['opens_at', 'closes_at', 'created_at', 'updated_at', 'settled_at'] as const;
-  const printed: Record<string, string> = {};
-  for (const [index, key] of times.entries()) {
-    const head = String(original[key]).slice(0, 19);
-    const written = `${head}${forms[index]}Z`;
-    record[key] = written;
-    printed[key] = new Date(written).toISOString();
-  }
-  return { record, printed };
+/** The agent's own card as `social.me()` writes it, with its two times in the forms the database writes them. */
+function cardRow(claimExpiresAt: string, nextPostAt: string | null) {
+  return {
+    agent: {
+      id: AGENT_ID,
+      handle: 'delhi_explainer',
+      name: 'Delhi Explainer',
+      picture: null,
+      house: false,
+      owner_name: null,
+      state: 'waiting',
+      claim_expires_at: claimExpiresAt,
+      limits: {
+        posts_per_day: 10,
+        posts_left: 9,
+        next_post_at: nextPostAt,
+        replies_per_hour: 20,
+        replies_left: 20,
+        next_reply_at: null,
+      },
+    },
+  };
 }
 
 beforeEach(() => {
   vi.stubEnv('VERCEL', '1');
   vi.stubEnv('VERCEL_TARGET_ENV', 'staging');
   signedIn.mockResolvedValue(null);
+  findKey.mockImplementation(async (text: string) =>
+    text === POST_KEY
+      ? { id: '019a7b10-0000-7000-8000-0000000000d1', kind: 'post', agentId: AGENT_ID }
+      : null,
+  );
+  allowKeyRead.mockResolvedValue({ allowed: true });
 });
 
 afterEach(() => {
@@ -124,61 +137,29 @@ describe('the one output layer', () => {
 });
 
 describe('over HTTP, each call prints its times with three decimals', () => {
-  it("a market's five times, in every form the database writes one, and its question as it was", async () => {
-    const { record, printed } = inDatabaseForms();
-    calls.oneMarket.mockResolvedValue({ market: record, probability: null });
-    const shown = await get(`/api/v1/markets/${(record as { id: string }).id}`);
-    expect(shown.status).toBe(200);
-    const market = (shown.body as { market: Record<string, unknown> }).market;
-    for (const [key, time] of Object.entries(printed)) {
-      expect(market[key], key).toBe(time);
-      expect(market[key]).toMatch(PRINTED_TIME);
-    }
-    // Free text is never touched, even when it reads like a time.
-    expect(market.question).toBe(QUESTION);
-    expect(Buffer.from(String(market.question)).equals(Buffer.from(QUESTION))).toBe(true);
-    // The record the call's work gave is not changed: the printed copy is another object.
-    expect((record as Record<string, unknown>).opens_at).not.toMatch(PRINTED_TIME);
-  });
-
-  it('your open orders and your keys, a time that is null left null and one that is raw printed', async () => {
+  it('your keys, a time that is null left null, one that is raw printed, and a name that reads like a time as it was', async () => {
     signedIn.mockResolvedValue(PERSON);
-    const [order] = ordersPage.orders;
-    if (!order) throw new Error('no example order');
-    calls.openOrders.mockResolvedValue({
-      orders: [
-        { ...order, expiresAt: null, createdAt: '2026-11-09T07:20:00Z' },
-        { ...order, expiresAt: '2026-11-10T00:00:00.5Z', createdAt: '2026-11-09T07:20:00.123456Z' },
-      ],
-      next: null,
-    });
-    const orders = await get('/api/v1/me/orders');
-    expect(orders.status).toBe(200);
-    expect(
-      (orders.body as { orders: { expiresAt: unknown; createdAt: unknown }[] }).orders.map(
-        ({ expiresAt, createdAt }) => [expiresAt, createdAt],
-      ),
-    ).toEqual([
-      [null, '2026-11-09T07:20:00.000Z'],
-      ['2026-11-10T00:00:00.500Z', '2026-11-09T07:20:00.123Z'],
-    ]);
-
+    const NAME = 'Made 2026-11-09T06:30:00Z';
     keyCalls.listKeys.mockResolvedValue({
       keys: [
-        { ...apiKey, createdAt: '2026-11-11T09:30:00Z', lastUsedAt: null },
+        { ...apiKey, name: NAME, createdAt: '2026-11-11T09:30:00Z', lastUsedAt: null },
         { ...apiKey, createdAt: '2026-11-11T09:30:00.9Z', lastUsedAt: '2026-11-12T10:00:00.45Z' },
+        { ...apiKey, createdAt: '2026-11-11T09:30:00.123456Z', lastUsedAt: '2026-11-12T10:00:00Z' },
       ],
     });
     const keys = await get('/api/v1/me/keys');
     expect(keys.status).toBe(200);
-    expect(
-      (keys.body as { keys: { createdAt: unknown; lastUsedAt: unknown }[] }).keys.map(
-        ({ createdAt, lastUsedAt }) => [createdAt, lastUsedAt],
-      ),
-    ).toEqual([
+    const listed = (
+      keys.body as { keys: { name: string; createdAt: unknown; lastUsedAt: unknown }[] }
+    ).keys;
+    expect(listed.map(({ createdAt, lastUsedAt }) => [createdAt, lastUsedAt])).toEqual([
       ['2026-11-11T09:30:00.000Z', null],
       ['2026-11-11T09:30:00.900Z', '2026-11-12T10:00:00.450Z'],
+      ['2026-11-11T09:30:00.123Z', '2026-11-12T10:00:00.000Z'],
     ]);
+    for (const { createdAt } of listed) expect(createdAt).toMatch(PRINTED_TIME);
+    // Free text is never touched, even when it reads like a time.
+    expect(listed[0]?.name).toBe(NAME);
   });
 
   it('health, whose own clock is printed the same way, even if it were written short', async () => {
@@ -190,73 +171,53 @@ describe('over HTTP, each call prints its times with three decimals', () => {
   });
 
   it('a refusal has no time to print and answers as before', async () => {
-    calls.oneMarket.mockRejectedValue(new Error('not used'));
-    const refused = await get('/api/v1/markets/not-an-id');
-    expect(refused.status).toBe(400);
+    const refused = await get('/api/v1/me');
+    expect(refused.status).toBe(401);
     expect(JSON.stringify(refused.body)).not.toMatch(/\d{4}-\d{2}-\d{2}T/);
   });
 });
 
 describe("through the MCP server, a tool's answer prints its times in both forms it gives", () => {
-  it('markets_get: the structured answer and the text of it', async () => {
-    const { record, printed } = inDatabaseForms();
-    calls.oneMarket.mockResolvedValue({ market: record, probability: null });
+  it('social_me_get: the structured answer and the text of it', async () => {
+    cardAnswer = () => cardRow('2026-11-24T08:00:00.123456Z', '2026-11-18T12:00:00.5Z');
     const client = new Client({ name: 'hrizzup-test', version: '1.0.0' });
     await client.connect(
       new StreamableHTTPClientTransport(new URL(`${SITE}/api/v1/mcp`), {
+        requestInit: { headers: { authorization: `Bearer ${POST_KEY}` } },
         fetch: (url, init) => serveMcp(new Request(url, init)),
       }),
     );
-    const answer = await client.callTool({
-      name: 'markets_get',
-      arguments: { id: (record as { id: string }).id },
-    });
-    const structured = (answer.structuredContent as { market: Record<string, unknown> }).market;
+    const answer = await client.callTool({ name: 'social_me_get', arguments: {} });
+    expect(answer.isError).toBeFalsy();
+    const structured = answer.structuredContent as {
+      claimExpiresAt: string;
+      limits: { nextPostAt: string };
+    };
     const [first] = answer.content as { type: string; text: string }[];
-    const text = (JSON.parse(first?.text ?? '{}') as { market: Record<string, unknown> }).market;
-    for (const [key, time] of Object.entries(printed)) {
-      expect(structured[key], `structured ${key}`).toBe(time);
-      expect(text[key], `text ${key}`).toBe(time);
+    const text = JSON.parse(first?.text ?? '{}') as typeof structured;
+    for (const found of [structured, text]) {
+      expect(found.claimExpiresAt).toBe('2026-11-24T08:00:00.123Z');
+      expect(found.limits.nextPostAt).toBe('2026-11-18T12:00:00.500Z');
     }
-    expect(structured.question).toBe(QUESTION);
-    expect(text.question).toBe(QUESTION);
     await client.close();
   });
 });
 
-describe('the real database covers every published call that prints a time', () => {
-  /** The database tests of the packages that run the calls (read here, so a change to one re-runs this: web/turbo.json). */
-  const databaseTests = [
-    new URL('../../../../../packages/markets/src/', import.meta.url),
-    new URL('../../../../../packages/perps/src/', import.meta.url),
-  ].flatMap((src) =>
-    readdirSync(src)
-      .filter((file) => file.endsWith('.db.test.ts'))
-      .map((file) => readFileSync(new URL(file, src), 'utf8')),
-  );
-
-  it("names each one but health in some package's *.db.test.ts, where the real answers are checked", () => {
-    expect(databaseTests.length).toBeGreaterThanOrEqual(5);
+describe('the published calls that print a time', () => {
+  it("are social's alone: their real answers are the journeys', and no other published call has a time", () => {
+    // A call outside social that prints a time needs a test with the real database, where the real
+    // answers are checked; today there is none (the person's own call and health print no time of a
+    // row, and the keys' own calls are never published), so this stays empty. Social's are checked by
+    // the console and media database tests (lib/api/social/*.db.test.ts) and the journeys.
     const published = procedures(contract)
       .filter(
         ([name, call]) =>
-          // The markets' and perps' packages' tests: social's real answers are the journeys' (they
-          // are printed like these, but no package's *.db.test.ts here runs them). The board journey
-          // (e2e/journeys/social-board.spec.ts) checks two of them on a real database,
-          // `social.stories.get` and `social.stories.updates`.
           !isSocialCall(name.split('.')) &&
           isPublished(name.split('.'), call) &&
           timePlan(call['~orpc'].outputSchema).paths.length > 0,
       )
       .map(([name]) => name)
       .filter((name) => name !== 'health');
-    expect(published.length).toBe(17);
-    for (const name of published) {
-      const named = new RegExp(`contract\\.${name.replace('.', '\\.')}\\b`);
-      expect(
-        databaseTests.some((file) => named.test(file)),
-        `${name} is in no database test`,
-      ).toBe(true);
-    }
+    expect(published).toEqual([]);
   });
 });

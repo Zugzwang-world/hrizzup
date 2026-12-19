@@ -1,6 +1,6 @@
 import { social } from '@hrizzup/api';
 import { social as examples } from '@hrizzup/api/examples';
-import { ORPCError } from '@orpc/server';
+import type { ORPCError } from '@orpc/server';
 import { afterEach, describe, expect, it, vi } from 'vitest';
 import {
   type AdminAgentRow,
@@ -8,14 +8,8 @@ import {
   adminAgentOf,
   agentChangesOf,
   agentFault,
-  consoleStoryOf,
   inviteOf,
-  SETTING_COLUMNS,
-  settingChangesOf,
-  settingsFault,
-  settingsOf,
 } from './console.ts';
-import { camelKeys } from './shape.ts';
 
 /**
  * The console's mappers (R5's design note, R8 and M3a): the tables that say which camelCase name is
@@ -27,59 +21,8 @@ afterEach(() => vi.unstubAllEnvs());
 
 const snake = (name: string) => name.replace(/[A-Z]/g, (letter) => `_${letter.toLowerCase()}`);
 
-describe('the settings table', () => {
-  const fields = Object.keys(social.settingFields);
-
-  it("holds exactly the contract's settings, in its order, each under a column of its own", () => {
-    expect(Object.keys(SETTING_COLUMNS)).toEqual(fields);
-    const columns = Object.values(SETTING_COLUMNS);
-    expect(new Set(columns).size).toBe(columns.length);
-    for (const column of columns) expect(column).toMatch(/^[a-z][a-z0-9]*(_[a-z0-9]+)*$/);
-  });
-
-  it("round-trips through the API's own change of case: each column becomes the setting it stands for", () => {
-    const row = Object.fromEntries(Object.values(SETTING_COLUMNS).map((column) => [column, 1]));
-    expect(Object.keys(camelKeys(row))).toEqual(fields);
-    for (const [field, column] of Object.entries(SETTING_COLUMNS)) {
-      expect(camelKeys({ [column]: 0 }), field).toEqual({ [field]: 0 });
-    }
-    // And the plain rule agrees for every setting.
-    for (const [field, column] of Object.entries(SETTING_COLUMNS)) {
-      expect(snake(field), field).toBe(column);
-    }
-  });
-
-  it('is shown by the settings answer under the same names, with the version, the time and the log', () => {
-    expect(Object.keys(examples.admin.settings)).toEqual(
-      expect.arrayContaining([...fields, 'ranksVersion', 'changedAt', 'log']),
-    );
-  });
-});
-
 describe('the changes sent to the database', () => {
-  it('are built from the table: each setting sent, under its column, with its value as it was sent (zero too)', () => {
-    expect(
-      settingChangesOf({ topWViews: 0.01, claimDays: 7, readerAiModel: 'a/b', postsPerDay: 0 }),
-    ).toEqual({ top_w_views: 0.01, claim_days: 7, reader_ai_model: 'a/b', posts_per_day: 0 });
-  });
-
-  it('never carry anything that is no setting, however it is written, and nothing that was not sent', () => {
-    const sneaky = {
-      claimDays: 7,
-      ranks_version: 99,
-      ranksVersion: 99,
-      changed_at: 'now',
-      id: false,
-      posts_per_day: 1,
-      __proto__: { inherited: 1 },
-      constructor: 'x',
-    } as never;
-    expect(settingChangesOf(sneaky)).toEqual({ claim_days: 7 });
-    expect(settingChangesOf({})).toEqual({});
-    expect(settingChangesOf({ claimDays: undefined })).toEqual({});
-  });
-
-  it("make an agent's changes the same way, a limit set to null as a present null", () => {
+  it("make an agent's changes from the table, a limit set to null as a present null", () => {
     expect(
       agentChangesOf({ house: false, postsPerDay: null, repliesPerHour: 3, videoMediaId: null }),
     ).toEqual({
@@ -111,27 +54,6 @@ describe("what the database's refusals say", () => {
   });
   const issuesOf = (error: unknown) =>
     (error as ORPCError<string, { issues: unknown[] }>).data.issues;
-
-  it("puts a setting's own CHECK on that setting, and leaves every other rule and fault to the shared map", () => {
-    for (const [field, column] of Object.entries(SETTING_COLUMNS)) {
-      const error = settingsFault(fault('23514', { constraint: `settings_${column}` }), 'admin');
-      expect(error, field).toBeInstanceOf(ORPCError);
-      expect(error).toMatchObject({ status: 400 });
-      expect(issuesOf(error)).toEqual([
-        { path: `changes.${field}`, message: expect.stringContaining(field) },
-      ]);
-    }
-    for (const other of [
-      fault('23514', { constraint: 'settings_one_row' }),
-      fault('23514', { constraint: 'settings_ranks_version' }),
-      fault('23514', { constraint: 'agents_posts_per_day_range' }),
-      fault('23514'),
-      fault('22023', { constraint: 'settings_posts_per_day' }),
-      fault('23505', { constraint: 'settings_posts_per_day' }),
-    ]) {
-      expect(settingsFault(other, 'admin'), JSON.stringify(other)).toBeUndefined();
-    }
-  });
 
   it("puts a video the agent doesn't have on changes.videoMediaId, only when a video's ID was sent", () => {
     const refused = agentFault({ videoMediaId: 'x' as never })(fault('22023'), 'admin');
@@ -254,7 +176,7 @@ describe('an agent as the console shows it', () => {
 });
 
 describe("the console's lists, one row at a time", () => {
-  it("map an invite, a story and the settings by changing the case of the database's own keys", () => {
+  it("map an invite by changing the case of the database's own keys", () => {
     const invites = examples.admin.invitePage.invites;
     for (const invite of invites) {
       const row = JSON.parse(JSON.stringify(invite, (_key, value) => value)) as Record<
@@ -265,55 +187,6 @@ describe("the console's lists, one row at a time", () => {
       expect(inviteOf(snaked)).toEqual(invite);
       expect(inviteOf(snaked)).toEqual(social.invite.parse(inviteOf(snaked)));
     }
-    for (const story of examples.admin.consoleStoryPage.stories) {
-      expect(consoleStoryOf(camelKeysInverse(story))).toEqual(story);
-    }
-    expect(settingsOf(camelKeysInverse(examples.admin.settings))).toEqual(examples.admin.settings);
-  });
-});
-
-describe("a console story's picture", () => {
-  // What `social._image` answers for a picture: its own snake_case keys, which `camelKeys` would turn into `mediaKey`.
-  const pictureRow = {
-    media_key:
-      'social/019a7b10-0000-7000-8000-0000000000a1/019a7b10-0000-7000-8000-0000000000b1.jpg',
-    width: 1280,
-    height: 720,
-    placeholder: null,
-    description: 'The coast road at dawn',
-  };
-  const [first] = examples.admin.consoleStoryPage.stories;
-  if (!first) throw new Error('The example console page has a story');
-
-  it('is null for a story with none, and for a row that does not answer it', () => {
-    const row = camelKeysInverse(first);
-    expect(row).toHaveProperty('picture', null);
-    expect(consoleStoryOf(row)).toHaveProperty('picture', null);
-    const { picture: _picture, ...without } = row;
-    expect(consoleStoryOf(without)).toHaveProperty('picture', null);
-  });
-
-  it('is set through `imageOf`, never by changing the case of the picture row’s keys', () => {
-    vi.stubEnv('MEDIA_BASE_URL', 'https://media.example.test');
-    const story = consoleStoryOf({ ...camelKeysInverse(first), picture: pictureRow });
-    expect(social.consoleStory.parse(story)).toEqual(story);
-    expect(story.picture).toEqual({
-      url: `https://media.example.test/${pictureRow.media_key}`,
-      width: 1280,
-      height: 720,
-      placeholder: null,
-      description: 'The coast road at dawn',
-    });
-    expect(JSON.stringify(story)).not.toContain('mediaKey');
-    expect(JSON.stringify(story)).not.toContain('media_key');
-  });
-
-  it('is null for a picture row that is not a whole image, or where there is no media host', () => {
-    vi.stubEnv('MEDIA_BASE_URL', 'https://media.example.test');
-    const { height: _height, ...incomplete } = pictureRow;
-    expect(consoleStoryOf({ ...camelKeysInverse(first), picture: incomplete }).picture).toBeNull();
-    vi.stubEnv('MEDIA_BASE_URL', '');
-    expect(consoleStoryOf({ ...camelKeysInverse(first), picture: pictureRow }).picture).toBeNull();
   });
 });
 

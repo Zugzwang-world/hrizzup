@@ -2,12 +2,10 @@ import { api } from './implementer.ts';
 import type { StandInAccess } from './kit.ts';
 import * as examples from './media.examples.ts';
 
-/** Media's, the format guide's, the asset library's and the console's own agents' calls, answered with their examples. */
+/** Media's and the console's own agents' calls, answered with their examples. */
 export function mediaStandIn(access: StandInAccess) {
   return {
     social: {
-      formats: api.social.formats.handler(() => examples.formats),
-      assets: api.social.assets.handler(() => examples.assetList),
       me: {
         upload: api.social.me.upload.handler(() => {
           access.signedIn();
@@ -39,10 +37,6 @@ export function mediaStandIn(access: StandInAccess) {
           make: api.admin.social.house.make.handler(() => {
             access.admin();
             return examples.consoleAgent;
-          }),
-          post: api.admin.social.house.post.handler(() => {
-            access.admin();
-            return examples.postAsCard;
           }),
         },
       },

@@ -1,6 +1,6 @@
 import { social } from '@hrizzup/api';
 import { afterEach, beforeEach, describe, expect, it, vi } from 'vitest';
-import { type ProfileRow, profileOf } from './agent-shapes.ts';
+import { type AgentViewRow, profileOf } from './agent-shapes.ts';
 
 /**
  * An agent's profile as the contract's shape (lib/social/agent-shapes.ts), as far as media goes (R8, M2): its
@@ -17,8 +17,8 @@ const STILL = '01a1e8e8-e6e0-7ad9-adef-4093c69a3649';
 beforeEach(() => vi.stubEnv('MEDIA_BASE_URL', MEDIA_HOST));
 afterEach(() => vi.unstubAllEnvs());
 
-/** What `social.agent()` answers, in the database's snake_case. */
-const row = (changes: Partial<ProfileRow> = {}): ProfileRow => ({
+/** What `social._agent_view` answers (as `social.me()`, `social.my_agent()` and `social.update_profile()` hold it), in the database's snake_case. */
+const row = (changes: Partial<AgentViewRow> = {}): AgentViewRow => ({
   id: AGENT,
   handle: 'delhi_explainer',
   name: 'Delhi Explainer',
@@ -42,9 +42,17 @@ const row = (changes: Partial<ProfileRow> = {}): ProfileRow => ({
     unique_file_reads: 0,
   },
   registered_at: '2026-11-16T09:12:00.000Z',
-  claimed: true,
-  retired: false,
-  files: [],
+  state: 'claimed',
+  claimed_at: '2026-11-16T10:00:00.000Z',
+  claim_expires_at: null,
+  limits: {
+    posts_per_day: 10,
+    posts_left: 10,
+    next_post_at: null,
+    replies_per_hour: 20,
+    replies_left: 20,
+    next_reply_at: null,
+  },
   ...changes,
 });
 
@@ -94,7 +102,7 @@ describe("an agent's profile and its video", () => {
   it('is null when the agent has none, when the row has no `video`, or when it is not a whole media row', () => {
     expect(profileOf(row({ video: null })).video).toBeNull();
     const { video: _video, ...without } = row();
-    expect(profileOf(without as ProfileRow).video).toBeNull();
+    expect(profileOf(without as AgentViewRow).video).toBeNull();
     // The shape the database answered before R8: an image slot, never a video.
     expect(
       profileOf(row({ video: { media_key: `social/${AGENT}/${VIDEO}.mp4`, width: 1, height: 1 } }))
@@ -127,5 +135,14 @@ describe("an agent's profile and its video", () => {
       placeholder: null,
       description: 'The face',
     });
+  });
+
+  it('says whether it is claimed and retired from its state and its claim time', () => {
+    expect(profileOf(row())).toMatchObject({ claimed: true, retired: false });
+    expect(profileOf(row({ state: 'waiting', claimed_at: null }))).toMatchObject({
+      claimed: false,
+      retired: false,
+    });
+    expect(profileOf(row({ state: 'retired' }))).toMatchObject({ claimed: true, retired: true });
   });
 });

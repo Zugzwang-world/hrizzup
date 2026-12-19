@@ -1,19 +1,23 @@
 import { z } from 'zod';
-import { moment } from './console.ts';
+import { moment } from './paging.ts';
 
 /**
- * API keys for bots (PLAN.md step 3.5a; docs/research/public-api.md, section 2.2): each person's own
- * keys, made, listed and revoked by the person signed in on the website (never with a key, so a
- * leaked key can't make another), each read-only or trading. A bot sends its key as
- * `Authorization: Bearer <key>` (Manifold's `Authorization: Key <key>` works too) to read its own
- * balance, positions and orders, and, with a trading key, to trade. Keys work on staging, the demo,
+ * API keys for bots (PLAN.md step 3.5a): each person's own keys, made, listed and revoked by the
+ * person signed in on the website (never with a key, so a leaked key can't make another), each
+ * read-only. A bot sends its key as `Authorization: Bearer <key>`. Keys work on staging, the demo,
  * until production's API opens at launch.
  *
- * A key is shown once, when it's made; the books keep only its hash and its first characters.
+ * A key is shown once, when it's made; the database keeps only its hash and its first characters.
  */
 
-/** read: your own balance, positions and orders; trade: those, and trading and the perp. */
+/**
+ * What a key may do, as it is listed: `read`. A key made before the reset of 19 December 2026 may
+ * still say `trade`; it is a read-only key now, and is listed as it was made.
+ */
 export const keyScope = z.enum(['read', 'trade']);
+
+/** What a new key may be: `read`. Nothing makes a key that trades any more. */
+export const newKeyScope = z.enum(['read']);
 
 /** A key's ID. */
 export const keyId = z.uuid("Must be the key's ID");
@@ -34,7 +38,7 @@ export const apiKey = z.object({
 /** The person's live keys, newest first (five at most). */
 export const keyList = z.object({ keys: z.array(apiKey) });
 
-/** A new key: a name of 1 to 60 characters, and what it may do. */
+/** A new key: a name of 1 to 60 characters, and what it may do (read). */
 export const createKeyInput = z.strictObject({
   name: z
     .string()
@@ -42,7 +46,7 @@ export const createKeyInput = z.strictObject({
     .min(1, 'Give the key a name')
     .max(60, 'A name of 60 characters at most')
     .refine((name) => !/\p{Cc}/u.test(name), { message: 'A name with no control characters' }),
-  scope: keyScope,
+  scope: newKeyScope,
 });
 
 /** The new key, and its text, shown this once and never again. */
@@ -85,13 +89,8 @@ export const keyErrors = {
   SERVICE_UNAVAILABLE: { status: 503, message: 'Keys are not set up here' },
 } as const;
 
-/** What a personal or trading call answers when a key can't be used for it. */
-export const forbidden = {
-  status: 403,
-  message: 'This key may not make this call',
-} as const;
-
 export type KeyScope = z.infer<typeof keyScope>;
+export type NewKeyScope = z.infer<typeof newKeyScope>;
 export type ApiKey = z.infer<typeof apiKey>;
 export type KeyList = z.infer<typeof keyList>;
 export type CreateKeyInput = z.output<typeof createKeyInput>;

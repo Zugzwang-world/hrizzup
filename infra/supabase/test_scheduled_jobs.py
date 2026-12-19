@@ -461,7 +461,7 @@ class Workflows(unittest.TestCase):
         header = text.split("name: Release")[0]
         self.assertIn("4d.", header)
 
-    def test_the_two_scripts_are_taken_from_the_workflows_own_commit_before_the_released_ones_are_used(self):
+    def test_the_script_is_taken_from_the_workflows_own_commit_before_the_released_one_is_used(self):
         found, text = steps_of("release.yml")
         names = [name for name, _ in found]
         extract = [i for i, (name, step) in enumerate(found) if "git archive" in step and "job-checks" in step]
@@ -469,7 +469,8 @@ class Workflows(unittest.TestCase):
         step = found[extract[0]][1]
         self.assertIn("WORKFLOW_COMMIT: ${{ github.sha }}", step)
         self.assertIn("set -euo pipefail", step)
-        self.assertIn('git archive "$WORKFLOW_COMMIT" infra/supabase/scheduled_jobs.py infra/supabase/perps_jobs.py '
+        # One file is enough: the script holds everything it runs (its psql call included).
+        self.assertIn('git archive "$WORKFLOW_COMMIT" infra/supabase/scheduled_jobs.py '
                       '| tar -x -C "$RUNNER_TEMP/job-checks"', step)
         self.assertIn('mkdir -p "$RUNNER_TEMP/job-checks"', step)
         self.assertNotIn("persist-credentials", step)

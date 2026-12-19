@@ -53,7 +53,7 @@ The approach, in five points:
     - `infra/supabase/test_scheduled_jobs.py` pins `release.yml`'s archive line, which names `perps_jobs.py` (line 472);
     - it also anchors on the step names "2b." in staging and "4c." in the release (lines 436 and 451);
     - `infra/slots/test_slots.py:338-365` pins the name `agreement_tests`.
-13. **Two job keys can't leave the key list before production's Doppler drops them.** The release pipeline refuses any `prd_release` name that isn't in `app-keys.txt` or `release-keys.txt`. So `PERP_JOBS_SECRET` and `SOCIAL_JOBS_SECRET` must go from production's Doppler before they go from `app-keys.txt` (section 10).
+13. **Two job keys can't leave the key list before production's Doppler drops them.** The release pipeline refuses any `prd_release` name that isn't in `app-keys.txt` or `release-keys.txt`. So `PERP_JOBS_SECRET` (and the Workers AI keys, `WORKERS_AI_ACCOUNT_ID` and `WORKERS_AI_TOKEN`) must go from production's Doppler before they go from `app-keys.txt` (section 10).
 
 ## 3. Pull request 1: M1, stop the retired scheduled jobs
 
@@ -607,9 +607,9 @@ $$, 'every schema-qualified name in our functions'' bodies is an existing table,
 ## 10. For the coordinator, the founder and the open questions
 
 - **Doppler, in this order:**
-  1. After the code removal merges, Claude Code deletes `PERP_JOBS_SECRET` and `SOCIAL_JOBS_SECRET` from `stg` and runs `dev_follows_staging.py apply`.
-  2. **For the founder:** delete both from Doppler `prd`.
-  3. Only after that, a pull request removes their two lines from `infra/doppler/app-keys.txt`. Removing them earlier blocks every release (fact 13).
+  1. After the code removal merges, Claude Code deletes `PERP_JOBS_SECRET`, `WORKERS_AI_ACCOUNT_ID` and `WORKERS_AI_TOKEN` from `stg` and runs `dev_follows_staging.py apply`. `SOCIAL_JOBS_SECRET` stays: the kept visitor limits key their counters with it (`product/web/lib/social/limits.ts`; found by the code removal's review).
+  2. **For the founder:** delete those three from Doppler `prd`.
+  3. Only after that, a pull request removes their lines from `infra/doppler/app-keys.txt`. Removing them earlier blocks every release (fact 13).
 - **For the founder:** after the reset's release, never roll production back to a build from before it (edge case 11).
 - **Records:**
   - RUNBOOK's P.18 ("The perp on production") becomes obsolete;

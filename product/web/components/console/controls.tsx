@@ -1,5 +1,5 @@
 /**
- * The market console's controls: the browser's own fields and buttons, styled only with the site's
+ * The console's controls: the browser's own fields and buttons, styled only with the site's
  * existing values (lines, muted text, the note colour), so the console has no colours, type or
  * layout of its own and picks up the design values once they exist (PLAN.md section 3, "Design":
  * internal tools only admins see).

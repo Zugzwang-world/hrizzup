@@ -5,14 +5,9 @@ import { useState } from 'react';
 import { createKeyAction, type KeyAnswer, revokeKeyAction } from '@/app/sandbox/actions.ts';
 import { BUTTON, FIELD } from '@/components/console/controls.tsx';
 import { PRIMARY } from './classes.ts';
-import { Choice } from './ui.tsx';
 
-const SCOPES = [
-  { value: 'read', text: 'Read only' },
-  { value: 'trade', text: 'Trading' },
-] as const satisfies readonly { value: KeyScope; text: string }[];
-
-const SCOPE_NAMES: Record<KeyScope, string> = { read: 'Read only', trade: 'Trading' };
+/** What a key may do: new keys are read-only, and a key made as a trading key before the reset is read-only now. */
+const SCOPE_NAMES: Record<KeyScope, string> = { read: 'Read only', trade: 'Read only' };
 
 const when = (moment: string) =>
   new Date(moment).toLocaleString('en-GB', {
@@ -25,13 +20,12 @@ const when = (moment: string) =>
   });
 
 /**
- * Making and revoking API keys for bots, from the browser's own fields and buttons: a name and
- * read-only or trading; the new key shown once; each live key with its first characters, when it
- * was made and last used, and Revoke.
+ * Making and revoking API keys for bots, from the browser's own fields and buttons: a name; the new
+ * read-only key shown once; each live key with its first characters, when it was made and last used,
+ * and Revoke.
  */
 export function KeysPanel({ keys }: { keys: readonly ApiKey[] }) {
   const [name, setName] = useState('');
-  const [scope, setScope] = useState<KeyScope>('read');
   const [pending, setPending] = useState(false);
   const [answer, setAnswer] = useState<KeyAnswer | null>(null);
 
@@ -39,7 +33,7 @@ export function KeysPanel({ keys }: { keys: readonly ApiKey[] }) {
     event.preventDefault();
     setPending(true);
     setAnswer(null);
-    const result = await createKeyAction(name, scope);
+    const result = await createKeyAction(name);
     setAnswer(result);
     if (result.ok) setName('');
     setPending(false);
@@ -73,15 +67,9 @@ export function KeysPanel({ keys }: { keys: readonly ApiKey[] }) {
             className={FIELD}
           />
         </div>
-        <div className="min-w-0">
-          <p className="font-medium">What it may do</p>
-          <p className="text-sm text-muted">
-            Read only: your balance, positions and orders. Trading: those, and trading and the perp.
-          </p>
-          <div className="mt-2">
-            <Choice label="What it may do" value={scope} options={SCOPES} onChange={setScope} />
-          </div>
-        </div>
+        <p className="text-sm text-muted">
+          A key is read-only: it can read what your account can read.
+        </p>
         <button type="submit" disabled={pending} className={PRIMARY}>
           Make key
         </button>

@@ -1,8 +1,7 @@
 # Hrizzup: the checks on every pull request (PLAN.md section 3, "Checks sized to the change").
 #
 #   Quick checks    formatting and lint (Biome), type checks and unit tests (Turborepo),
-#                   including the hand-over agreement's check (agreement/src/agreement.test.ts)
-#                   and the public API's OpenAPI file kept current; the public API's
+#                   including the public API's OpenAPI file kept current; the public API's
 #                   breaking-change check (.github/scripts/api_breaking.py, with oasdiff:
 #                   within v1, only additions, against main's file);
 #                   the infrastructure tools' own tests (infra/vercel, infra/doppler,
@@ -350,11 +349,11 @@ jobs:
           VERCEL_AUTOMATION_BYPASS_SECRET: ${{ secrets.VERCEL_AUTOMATION_BYPASS_SECRET }}
           SCREENSHOTS_DIR: ${{ github.workspace }}/screenshots
           PARTS_OUT: ${{ runner.temp }}/screen-part # where this part's record goes (e2e/support/parts.ts)
-          DOPPLER_TOKEN: ${{ secrets.DOPPLER_TOKEN_PREVIEW }} # read-only, for the nine keys below
+          DOPPLER_TOKEN: ${{ secrets.DOPPLER_TOKEN_PREVIEW }} # read-only, for the eight keys below
         run: >-
           python3 ../../infra/doppler/named_keys.py
           SUPABASE_URL SUPABASE_PUBLISHABLE_KEY SUPABASE_SECRET_KEY TURNSTILE_SITE_KEY
-          R2_ENDPOINT R2_BUCKET_UPLOADS R2_ACCESS_KEY_ID R2_SECRET_ACCESS_KEY SOCIAL_JOBS_SECRET
+          R2_ENDPOINT R2_BUCKET_UPLOADS R2_ACCESS_KEY_ID R2_SECRET_ACCESS_KEY
           -- pnpm exec playwright test --shard=${{ matrix.part }}/4
 
       - name: This part has nothing to test (the change doesn't touch the website)

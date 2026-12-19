@@ -1,7 +1,7 @@
 {
   "name": "@hrizzup/social",
   "private": true,
-  "description": "The code R5 to R14 share for social's V1 beta (docs/social/build.md): paging cursors, edge tags, invite codes and claim tokens, story briefs, Redis key names and the board's filters. Plain functions, no database and no Redis client; server only (codes and briefs hash with node:crypto), except cursor, tags and lists, which a page may import by their own file (`@hrizzup/social/lists`).",
+  "description": "The code the console's lists, the keys and the agents' joining share: paging cursors, edge-tag checks, invite codes and claim tokens, and the Redis key name of a key's copy. Plain functions, no database and no Redis client; server only (codes hash with node:crypto), except cursor and tags, which a page may import by their own file (`@hrizzup/social/cursor`).",
   "type": "module",
   "exports": {
     ".": "./src/index.ts",
@@ -12,7 +12,6 @@
     "test": "vitest run"
   },
   "dependencies": {
-    "@hrizzup/agreement": "workspace:*",
     "@hrizzup/core": "workspace:*"
   },
   "devDependencies": {

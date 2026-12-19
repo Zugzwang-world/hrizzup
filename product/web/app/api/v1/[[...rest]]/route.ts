@@ -39,7 +39,7 @@ const handlers = {
 
 /**
  * What the API answers for an address it doesn't have (a call not live yet, or one of social's where
- * social is off, is one), and to anyone but an admin for every one of the market console's addresses:
+ * social is off, is one), and to anyone but an admin for every one of the console's addresses:
  * one answer, built in one place, so none can be told apart from another by its body or its headers.
  * Its fields are in oRPC's own order, as its errors write them.
  */
@@ -64,7 +64,7 @@ async function handle(request: Request): Promise<Response> {
   // so it is an address the API doesn't have.
   if (new URL(request.url).pathname.includes('//')) return noSuchCall();
   if (crossSiteWrite(request)) return crossSite();
-  // The market console's calls: anyone but an admin is turned away before the request is read
+  // The console's calls: anyone but an admin is turned away before the request is read
   // at all (oRPC decodes a body before any middleware runs, and a body that doesn't decode would
   // answer differently), with exactly the answer for an address the API doesn't have.
   const admin = isConsoleAddress(request.url) ? await consoleAdmin(request.headers) : undefined;

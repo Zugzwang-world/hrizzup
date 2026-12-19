@@ -122,62 +122,6 @@
       "totalBytes": 1024,
       "noisePairs": 54
     },
-    "/console/markets/new": {
-      "busyMs": 174,
-      "loadMs": 60,
-      "shift": 0.005,
-      "codeBytes": 819,
-      "totalBytes": 1024,
-      "noisePairs": 54
-    },
-    "/console/markets/019a6c00-0000-7000-8000-000000000001": {
-      "busyMs": 156,
-      "loadMs": 80,
-      "shift": 0.005,
-      "codeBytes": 614,
-      "totalBytes": 1024,
-      "noisePairs": 54
-    },
-    "/console/perps/01a1c501-ec40-78f6-87b6-3fb041143421": {
-      "busyMs": 146,
-      "loadMs": 60,
-      "shift": 0.005,
-      "codeBytes": 512,
-      "totalBytes": 1024,
-      "noisePairs": 28
-    },
-    "/sandbox": {
-      "busyMs": 154,
-      "loadMs": 160,
-      "shift": 0.005,
-      "codeBytes": 512,
-      "totalBytes": 2253,
-      "noisePairs": 26
-    },
-    "/sandbox/markets/019a6c00-0000-7000-8000-000000000003": {
-      "busyMs": 144,
-      "loadMs": 460,
-      "shift": 0.005,
-      "codeBytes": 512,
-      "totalBytes": 1434,
-      "noisePairs": 26
-    },
-    "/sandbox/perps": {
-      "busyMs": 168,
-      "loadMs": 100,
-      "shift": 0.005,
-      "codeBytes": 512,
-      "totalBytes": 1638,
-      "noisePairs": 26
-    },
-    "/sandbox/perps/01a1c501-ec40-78f6-87b6-3fb041143421": {
-      "busyMs": 180,
-      "loadMs": 360,
-      "shift": 0.005,
-      "codeBytes": 512,
-      "totalBytes": 1229,
-      "noisePairs": 26
-    },
     "/docs": {
       "busyMs": 86,
       "loadMs": 100,
@@ -191,14 +135,6 @@
       "loadMs": 60,
       "shift": 0.005,
       "codeBytes": 614,
-      "totalBytes": 1024,
-      "noisePairs": 18
-    },
-    "/docs/calls/markets.trade": {
-      "busyMs": 126,
-      "loadMs": 60,
-      "shift": 0.005,
-      "codeBytes": 512,
       "totalBytes": 1024,
       "noisePairs": 18
     },

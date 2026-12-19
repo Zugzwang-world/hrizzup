@@ -1,20 +1,17 @@
-import { randomUUID } from 'node:crypto';
 import { Client, StreamableHTTPClientTransport } from '@modelcontextprotocol/client';
-import { newRecordId } from '../../lib/record-id.ts';
 import { describeApiOnly, expect, test } from '../support/api-only.ts';
-import { call, micros, settleAndCheckBooks } from '../support/books.ts';
-import { fetchThrough } from '../support/quiet-request.ts';
+import { call, fetchThrough } from '../support/quiet-request.ts';
 import { newRunTrader, runKey } from '../support/run.ts';
-import { adminState, signedOutState } from '../support/states.ts';
+import { signedOutState } from '../support/states.ts';
 import { type Engine, stagingKeys } from '../support/test-accounts.ts';
 
 /**
- * Journey: the MCP server (PLAN.md step 3.5f's done-test in miniature), on every pull request's
- * preview, through the official MCP client as Claude Code, Codex and Cursor speak it. A fresh account
- * of the run's makes a read-only key and a trading key while signed in. With the read-only key, the
- * client lists only reading tools and reads its balance; with the trading key, it lists the trading
- * tools, gets a quote in the run's own unlisted market and places the trade, which fills exactly as
- * quoted; the trade is marked as the key's; and the market's books add up. Each run on its own.
+ * Journey: the MCP server (PLAN.md step 3.5f's done-test in miniature; read keys only since the reset of 19
+ * December 2026), on every pull request's preview, through the official MCP client as Claude Code, Codex and
+ * Cursor speak it. With no key the client lists only the public call (an agent's registration); a fresh account
+ * of the run's makes a read key while signed in, and with it the client lists those tools and `me`, never an
+ * agent's own, and reads who it is, as the key; a key that isn't valid is refused. The agent's own tools, with a
+ * posting key, are the join journey's (journeys/social-join.spec.ts). Each run on its own.
  *
  * It only calls the API and never opens a page, so it is tagged `@api-only` and runs once, in
  * Chromium; the journeys that open a page run in both browsers (support/api-only.ts).
@@ -26,10 +23,10 @@ describeApiOnly('the MCP server', () => {
   test.skip(() => environment() === 'production', "Production's API opens at launch");
   test.skip(
     () => environment() === 'staging',
-    "Staging's done-test connects from the Mac (e2e/done); the checks connect on previews",
+    'The checks connect on previews, which have their own address',
   );
 
-  test('a read-only key gets only reading tools; a trading key quotes and trades exactly as quoted; the books add up', async ({
+  test('no key lists only the public call; a read key lists `me` and reads who it is; a key that is not valid is refused', async ({
     playwright,
     baseURL,
     browserName,
@@ -38,10 +35,6 @@ describeApiOnly('the MCP server', () => {
     const keys = stagingKeys();
     if (!keys) throw new Error("Staging's Supabase keys are missing, so no account can sign in");
     const engine = browserName as Engine;
-    const admin = await playwright.request.newContext({
-      ...(baseURL ? { baseURL } : {}),
-      storageState: adminState(browserName),
-    });
     const anyone = await playwright.request.newContext({
       ...(baseURL ? { baseURL } : {}),
       storageState: signedOutState(engine),
@@ -49,12 +42,12 @@ describeApiOnly('the MCP server', () => {
     const { as: person } = await newRunTrader(keys, playwright, baseURL, engine, 'mcp');
     const made: string[] = [];
     const clients: Client[] = [];
-    /** An MCP client connected with this key, as an AI tool connects. */
-    const connect = async (key: string) => {
+    /** An MCP client connected with this key (or none), as an AI tool connects. */
+    const connect = async (key?: string) => {
       const client = new Client({ name: `hrizzup-journey-${engine}`, version: '1.0.0' });
       await client.connect(
         new StreamableHTTPClientTransport(new URL(`${baseURL ?? ''}/api/v1/mcp`), {
-          requestInit: { headers: { authorization: `Bearer ${key}` } },
+          ...(key ? { requestInit: { headers: { authorization: `Bearer ${key}` } } } : {}),
           fetch: fetchThrough(anyone),
         }),
       );
@@ -62,91 +55,40 @@ describeApiOnly('the MCP server', () => {
       return client;
     };
     try {
-      const newKey = async (scope: 'read' | 'trade') => {
-        const answer = await call(person, 'POST', '/api/v1/me/keys', {
-          name: `MCP journey, ${scope} (run ${runKey()})`.slice(0, 60),
-          scope,
-        });
-        expect(answer.status, `a ${scope} key is made`).toBe(201);
-        made.push((answer.body.key as { id: string }).id);
-        return String(answer.body.secret);
-      };
+      // No key: the public call, and the instructions that send an agent to its guide.
+      const nobody = await connect();
+      const publicTools = (await nobody.listTools()).tools.map((tool) => tool.name);
+      expect(publicTools).toEqual(['social_agents_register']);
+      expect(nobody.getInstructions() ?? '').toContain('/skill.md');
+      const refused = await nobody.callTool({ name: 'social_agents_register', arguments: {} });
+      expect(refused.isError, 'a registration without its invite code is refused').toBe(true);
 
-      // A read-only key: only reading tools.
-      const reader = await connect(await newKey('read'));
+      // A read key: `me`, never an agent's own tools.
+      const made1 = await call(person, 'POST', '/api/v1/me/keys', {
+        name: `MCP journey (run ${runKey()})`.slice(0, 60),
+        scope: 'read',
+      });
+      expect(made1.status, 'a read key is made').toBe(201);
+      made.push((made1.body.key as { id: string }).id);
+      const reader = await connect(String(made1.body.secret));
       const readTools = (await reader.listTools()).tools.map((tool) => tool.name);
-      expect(readTools).toEqual(expect.arrayContaining(['markets_quote', 'portfolio_positions']));
-      for (const name of ['markets_trade', 'markets_cancelOrder', 'perps_open', 'perps_close']) {
-        expect(readTools, `a read-only key has no ${name}`).not.toContain(name);
+      expect(readTools).toEqual(expect.arrayContaining(['me', 'social_agents_register']));
+      for (const name of ['social_me_get', 'social_me_profile', 'social_me_upload']) {
+        expect(readTools, `a read key has no ${name}`).not.toContain(name);
       }
-      const held = await reader.callTool({ name: 'portfolio_positions', arguments: {} });
-      expect(held.isError).toBeFalsy();
-      const start = micros(String((held.structuredContent as { balance: string }).balance));
+      const who = await reader.callTool({ name: 'me', arguments: {} });
+      expect(who.isError, JSON.stringify(who.content)).toBeFalsy();
+      expect(who.structuredContent).toMatchObject({ signedInWith: 'api_key', email: null });
 
-      // The run's own market, unlisted.
-      const marketId = newRecordId();
-      const market = await call(admin, 'POST', '/api/v1/admin/markets', {
-        id: marketId,
-        question:
-          `MCP journey (${engine}, run ${runKey()}): will the test desk record event M?`.slice(
-            0,
-            120,
-          ),
-        categories: ['general'],
-        rules: `A test market of check run ${runKey()}, the MCP journey's.\nIt settles as the journey decides.`,
-        source: { name: "Hrizzup's test desk (a placeholder source)" },
-        opensAt: new Date(Date.now() - 60_000).toISOString(),
-        closesAt: new Date(Date.now() + 86_400_000).toISOString(),
-        listed: false,
-      });
-      expect(market.status, 'the console makes the test market').toBe(201);
-      expect((await call(admin, 'POST', `/api/v1/admin/markets/${marketId}/open`)).status).toBe(
-        200,
-      );
-
-      // A trading key: the trading tools; a quote, then the trade, exactly as quoted.
-      const trader = await connect(await newKey('trade'));
-      const tradeTools = (await trader.listTools()).tools.map((tool) => tool.name);
-      expect(tradeTools).toEqual(expect.arrayContaining(['markets_trade', 'perps_open']));
-      const quoted = await trader.callTool({
-        name: 'markets_quote',
-        arguments: { id: marketId, outcome: 'yes', amount: '20' },
-      });
-      expect(quoted.isError, JSON.stringify(quoted.content)).toBeFalsy();
-      const quote = quoted.structuredContent as Record<string, string>;
-      const traded = await trader.callTool({
-        name: 'markets_trade',
-        arguments: {
-          marketId,
-          requestId: randomUUID(),
-          action: 'buy',
-          outcome: 'YES',
-          amount: '20',
-        },
-      });
-      expect(traded.isError, JSON.stringify(traded.content)).toBeFalsy();
-      const trade = traded.structuredContent as Record<string, string>;
-      for (const field of ['amount', 'shares', 'probBefore', 'probAfter']) {
-        expect(trade[field], `the trade's ${field}, as quoted`).toBe(quote[field]);
-      }
-      const mine = await trader.callTool({ name: 'portfolio_trades', arguments: { limit: 5 } });
-      const listed = (mine.structuredContent as { trades: { id: string; isApi: boolean }[] })
-        .trades;
-      expect(listed.find((one) => one.id === trade.tradeId)?.isApi, "marked as a key's").toBe(true);
-
-      await settleAndCheckBooks({
-        admin,
-        marketId,
-        traders: [{ name: 'the MCP client', as: person, start }],
-        settlement: { outcome: 'no' },
-        evidence: `Check run ${runKey()}: the MCP journey's market.`,
-      });
+      // A key that isn't valid is refused before anything runs.
+      const bad = `hz_demo_${'x'.repeat(43)}`;
+      await expect(connect(bad)).rejects.toThrow();
     } finally {
       await Promise.all(clients.map((client) => client.close().catch(() => undefined)));
       for (const id of made) {
         await call(person, 'POST', `/api/v1/me/keys/${id}/revoke`).catch(() => undefined);
       }
-      await Promise.all([admin.dispose(), anyone.dispose(), person.dispose()]);
+      await Promise.all([anyone.dispose(), person.dispose()]);
     }
   });
 });

@@ -8,18 +8,6 @@ export {
   emailCodeSent,
 } from './auth.ts';
 export {
-  type ConsoleLogLine,
-  type ConsoleMarket,
-  type ConsoleMarketWithLog,
-  type CreateMarketInput,
-  categories,
-  type MarketPage,
-  type MarketState,
-  type Outcome,
-  recordId,
-  type SettleMarketInput,
-} from './console.ts';
-export {
   type Api,
   type Caching,
   type Contract,
@@ -39,26 +27,11 @@ export {
   type KeyRefusal,
   type KeyScope,
   keyScope,
+  type NewKeyScope,
+  newKeyScope,
   type RevokedKey,
   type RevokeKeyInput,
 } from './keys.ts';
-export {
-  type HistoryRange,
-  historyRange,
-  type MarketBook,
-  type MarketHistory,
-  type MarketQuote,
-  type MarketQuoteInput,
-  type MarketTrades,
-  type PerpQuote,
-  type PerpQuoteInput,
-  type Price,
-  type PriceFeed,
-  type PriceHistory,
-  type PublicTrade,
-  type QuoteRefusal,
-  quoteRefusal,
-} from './market-data.ts';
 export {
   commonErrors,
   cursor,
@@ -72,40 +45,10 @@ export {
   pageInput,
   pageLimit,
 } from './paging.ts';
-export {
-  type ClosePerpInput,
-  type ConsolePerp,
-  type ConsolePerpWithLog,
-  type CreateTestPerpInput,
-  createTestPerpInput,
-  type HeldPerpPosition,
-  type OpenPerpInput,
-  type PerpDetails,
-  type PerpDirection,
-  type PerpList,
-  type PerpPage,
-  type PerpPosition,
-  type PerpPositionsPage,
-  type PerpRefusal,
-  type PerpSettings,
-  type PerpState,
-  type PerpTradeResult,
-  perpRefusal,
-  type RetireTestPerpInput,
-  type RuleChange,
-  type SetPerpModeInput,
-  type SetPerpSettingsInput,
-  type SettingName,
-  setPerpSettingsInput,
-  settingName,
-  type TradingMode,
-  tradingMode,
-} from './perps.ts';
 export { isPublished, isSocialCall, procedures } from './procedures.ts';
-// Social's shapes, types and areas (docs/social/build.md): `social.StoryTile`, `social.joinAreas`…
+// Social's shapes, types and areas: `social.Invite`, `social.registrationInput`…
 export * as social from './social/index.ts';
 export {
-  FREE_TEXT_PATHS,
   mapTimes,
   PRINTED_TIME,
   printedTime,
@@ -115,22 +58,3 @@ export {
   timePlan,
   timesIn,
 } from './times.ts';
-export {
-  type CancelOrderInput,
-  type CancelOrderResult,
-  DRY_RUN_TRADE_ID,
-  isDryRun,
-  type ListedMarket,
-  type MarketList,
-  type MyTrade,
-  type MyTradesPage,
-  type OpenOrder,
-  type OrdersPage,
-  type Position,
-  type PositionsPage,
-  type Refusal,
-  refusal,
-  type Side,
-  type TradeInput,
-  type TradeResult,
-} from './trading.ts';

@@ -58,7 +58,7 @@ class Corpus(unittest.TestCase):
     def setUp(self):
         self.folder = tempfile.mkdtemp()
         self.addCleanup(lambda: __import__("shutil").rmtree(self.folder, ignore_errors=True))
-        self.jobs, self.trees = [], {}
+        self.jobs, self.trees, self.without_agreement = [], {}, set()
 
     def add(self, group, pages, minutes=None):
         number = len(self.jobs) + 1
@@ -70,12 +70,17 @@ class Corpus(unittest.TestCase):
         return number - 1
 
     def git(self, command, **kw):
-        """A stand-in for `git rev-parse <sha>:<path> ...`: one tree per input, the website's by group."""
-        shas = {arg.split(":")[0] for arg in command[4:]}
-        sha = shas.pop()
+        """A stand-in for `git rev-parse <sha>:<path> ...`: one tree per input, the website's by group. The
+        agreement's folder is there (one tree for all) unless `self.without_agreement` holds the commit."""
+        arguments = [arg for arg in command[4:] if not arg.startswith("--")]
+        sha = arguments[0].split(":")[0]
         if sha not in self.trees:
             return types.SimpleNamespace(returncode=128, stdout="")
-        paths = [arg.split(":", 1)[1] for arg in command[4:]]
+        paths = [arg.split(":", 1)[1] for arg in arguments]
+        if paths == ["agreement"]:
+            if sha in self.without_agreement:
+                return types.SimpleNamespace(returncode=1, stdout="")
+            return types.SimpleNamespace(returncode=0, stdout="e" * 40 + "\n")
         trees = [self.trees[sha] if path == "product/web" else "f" * 40 for path in paths]
         return types.SimpleNamespace(returncode=0, stdout="\n".join(trees) + "\n")
 
@@ -183,12 +188,30 @@ class TheGroups(Corpus):
 
         def run(command, **kw):
             asked.append(command)
-            return types.SimpleNamespace(returncode=0, stdout="a\nb\nc\nd\n")
+            return types.SimpleNamespace(returncode=0, stdout="a\nb\nc\n" if len(asked) == 1 else "d\n")
 
         self.assertEqual(sa.fingerprint("repo", "abc", run), ("a", "b", "c", "d"))
         self.assertEqual(asked[0][:4], ["git", "-C", "repo", "rev-parse"])
         self.assertEqual([a.split(":", 1)[1] for a in asked[0][4:]],
-                         ["product/web", "product/packages", "agreement", "pnpm-lock.yaml"])
+                         ["product/web", "product/packages", "pnpm-lock.yaml"])
+        # A commit from before the reset also has the agreement's folder, which stays one of its inputs.
+        self.assertEqual(asked[1][:4], ["git", "-C", "repo", "rev-parse"])
+        self.assertEqual(asked[1][4:], ["--verify", "--quiet", "abc:agreement"])
+
+    def test_a_commit_without_the_agreements_folder_is_grouped_by_the_other_three(self):
+        # After the reset no commit has it: two checks of the same website code are still one group.
+        for group in (1, 1):
+            self.add(group, {p: page() for p in PAGES})
+        self.without_agreement = {job["sha"] for job in self.jobs}
+        self.assertEqual(sorted(len(found) for found in self.groups().values()), [2])
+
+    def test_before_the_reset_a_different_agreement_tree_kept_two_checks_in_different_groups(self):
+        # The git stand-in gives every commit the same agreement tree, so a commit that has none
+        # (the reset's) differs from one that has: they never share a group.
+        for group in (1, 1):
+            self.add(group, {p: page() for p in PAGES})
+        self.without_agreement = {self.jobs[1]["sha"]}
+        self.assertEqual(self.groups(), {})
 
 
 class TheStatistic(Corpus):
