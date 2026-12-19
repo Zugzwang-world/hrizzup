@@ -35,7 +35,7 @@ The approach, in five points:
 2. **Only those schedules call** `perps.call_job(text)`, the procedure `prices.fetch()`, `prices.tidy()`, `social._call_job(text)` and `social._tidy()`. The website mentions them only in comments.
 3. **`scheduled_jobs.py reload` needs a job to re-save.** It re-saves the jobs the connecting role owns. When that role owns none, it prints "no scheduled jobs" and passes without looking for stale runs (`scheduled_jobs.py:282-284`). So at least one job owned by `postgres` must stay. Otherwise the reload after each push (staging's step 2c, the release's step 4d) can no longer work around pg_cron 1.6.4's missed-change bug.
 4. **The reload test has a change budget.** `tests/scheduled_jobs/reload.test.ts` pauses and later resumes every active job the role owns (lines 154-158). It refuses to run if `cron.job` has had 25 changes or dead rows at its start (line 47), and auto-analyze at about 50 changes would spoil it. Today the migrations make 7 changes, and a whole run makes 37.
-5. **The sign-up trigger can only be removed through its function.** `hrizzup_starting_balance` on `auth.users` (`20261110065500_starting_balance.sql:136-138`) calls `ledger.on_new_sign_in_account()`. Supabase's auth admin owns `auth.users`, not `postgres`, so `drop trigger` is refused. Dropping the function (which `postgres` owns) with CASCADE is Supabase's documented route, and it removes the trigger too.
+5. **The sign-up trigger can only be removed through its function.** `hrizzup_starting_balance` on `auth.users` (`20261110065500_starting_balance.sql:136-138`) calls `ledger.on_new_sign_in_account()`. Supabase's auth admin owns `auth.users`, not `postgres`, and a role that doesn't own a table is refused `drop trigger` ("must be owner of relation"). Dropping the function (which `postgres` owns) with CASCADE is Supabase's documented route, and it removes the trigger too. **One exception, found while building (the review fix, 19 December 2026):** on the local Supabase image `auth.users` is owned by `supabase_auth_admin`, but the image's `supautils.drop_trigger_grants` setting lists `postgres` for `auth.users` (and a few other tables of Supabase's own), so there a direct `drop trigger` works for `postgres`. It doesn't change the route: the migration's guarded `drop function ... cascade` works either way. Proved with a role that doesn't own a table: it was refused `drop trigger` with "must be owner of relation", and the same role's `drop function ... cascade` removed the trigger.
 6. **Retired tables point at kept ones only through foreign keys:**
    - to `auth.users`: `ledger.accounts`, `content.creations` and `social.readers`;
    - to `social.agents`: `social.pins`, `posts`, `replies`, `upvotes`, `files`, `file_versions`, `chat_messages`, `tasks` and `checkins`;
@@ -61,7 +61,7 @@ The approach, in five points:
 
 - **The file:** `infra/supabase/migrations/<UTC now, YYYYMMDDHHMMSS>_stop_retired_jobs.sql`, with its name written into `infra/supabase/newest-migration.txt`.
 - **Its header comment** says, in plain words, what it does and why (the house style).
-- **One transaction:** the CLI runs a file as a single transaction.
+- **One transaction:** the CLI sends a file as one batch, which Postgres runs as one implicit transaction: all of it applies, or none. It isn't wrapped in a `begin ... commit` block, so a statement that needs a block (a top-level `lock table`) is refused outside a `do` block.
 - **What it does:** exactly these statements, in this order, and nothing else (no Vault, no table, no other drop).
 
 ```sql
@@ -198,7 +198,7 @@ Two conditions must both hold before M2 merges:
 ### 5.2 The migration, in this order
 
 - **The file:** `infra/supabase/migrations/<UTC now>_retire_old_database.sql`, later than M1, with its name in `newest-migration.txt`.
-- **One transaction:** the whole file runs as one.
+- **One transaction:** the whole file runs as one batch, so as one implicit transaction (not a `begin ... commit` block, which is why the lock in §1 is taken inside a `do` block).
 - **Statement order:**
 
 **§0. Settings and the opening guard**
@@ -221,10 +221,14 @@ $$;
 **§1. Locks, in the app's own order (the agent's row, then the media row)**
 
 ```sql
-lock table social.agents, social.media in access exclusive mode;
+do $$
+begin
+  lock table social.agents, social.media in access exclusive mode;
+end;
+$$;
 ```
 
-These two locks are taken before anything else, so no kept call can deadlock with the drops that follow. Dropping the posts and the other retired tables would otherwise lock these two in an order no one controls.
+The lock sits in a `do` block because the CLI runs the file as one implicit transaction, not a transaction block, and Postgres refuses a top-level `lock table` outside a block; inside a `do` block the lock is held until the whole file's transaction ends. These two locks are taken before anything else, so no kept call can deadlock with the drops that follow. Dropping the posts and the other retired tables would otherwise lock these two in an order no one controls.
 
 **§2. The sign-up trigger: the only CASCADE**
 
@@ -512,7 +516,7 @@ $$, 'every schema-qualified name in our functions'' bodies is an existing table,
 
 - `infra/slots/slot db test` passes, and so does `pnpm check`.
 - The kept website database tests (whichever `*.db.test.ts` the code removal kept, such as media, console and revocations) pass with `SOCIAL_DATABASE_URL` set to the slot's database. They never run in CI, so this run is their only proof.
-- **The ownership proof:** on the slot's database, inside `begin; ... rollback;`, `drop trigger hrizzup_starting_balance on auth.users` as `postgres` must be refused because `postgres` doesn't own the table. Record the result in the pull request; it is why §2 drops the function instead.
+- **The ownership proof (done; the result is recorded here):** the plan was to show, on the slot's database inside `begin; ... rollback;`, that `drop trigger hrizzup_starting_balance on auth.users` as `postgres` is refused because `postgres` doesn't own the table. It isn't refused locally. On the local Supabase image `auth.users` is owned by `supabase_auth_admin`, but `supautils.drop_trigger_grants` lists `postgres` for `auth.users`, so a direct `drop trigger` works there. What the proof showed instead: a role that doesn't own a table is refused `drop trigger` with "must be owner of relation", and the same role's `drop function ... cascade` removed the trigger. That is why §2 drops the function, with the guarded CASCADE: it works whoever owns the table and whatever the image's grants say, on the slot's database, staging and production alike.
 
 ## 6. What stays
 

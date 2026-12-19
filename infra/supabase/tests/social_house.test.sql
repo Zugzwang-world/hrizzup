@@ -1,16 +1,16 @@
 -- Tests for migrations/*_social_media.sql, the console's own agents (Round 6, R8, M1; docs/social/media-design.md,
--- sections 4 and 11.1): making one (claimed at once, no owner, never a key, its own used invite and profile
--- file), how it shows (claimed, listed, never retired for having no owner), who may act as it (only an admin's
--- transaction, through the transaction's own setting, with no key at all), "post as" through the very same
--- create_post (Hrizzup's limit, the media rules, a retry, the log), the console's uploads, nothing else reaching
--- such an agent, a withdrawn story's tile having no picture, and an owner's deleted account still retiring its
--- agent everywhere. Run by the Database check on every pull request against a fresh database; everything runs in a
+-- sections 4 and 11.1): making one (claimed at once, no owner, never a key, its own used invite), how it shows
+-- (claimed, never retired for having no owner), who may act as it (only an admin's transaction, through the
+-- transaction's own setting, with no key at all), the console's uploads, nothing else reaching such an agent,
+-- a retired console agent, and an owner's deleted account still retiring its agent everywhere. "Post as", the
+-- profile file, the public profile and directory, and a story's tile went with the old product (the reset's
+-- M2). Run by the Database check on every pull request against a fresh database; everything runs in a
 -- transaction that is rolled back. Every hash here is made-up and low-entropy.
 begin;
 create extension if not exists pgtap with schema extensions;
 set local search_path = extensions, public;
 
-select plan(37);
+select plan(25);
 
 -- Runs one query as the app's own role, signed in as `account` (null: nobody), with `api_key` as the key that
 -- signed the request (null: none) and `console` as the transaction's console-agent setting (null: leave the
@@ -165,14 +165,7 @@ returns text
 language sql
 as $$ select format('select social.admin_make_console_agent(%L, %L, %L, %L, %L)::text', pg_temp.req(request), handle, name, bio, listed) $$;
 
-create function pg_temp.post_as_sql(request integer, agent uuid, story text, kind text, body text, media text default null)
-returns text
-language sql
-as $$
-  select format('select social.admin_post_as(%L, %L, %L, %L, %L, null, null, null, %L)::text', pg_temp.req(request), agent, story, kind, body, media)
-$$;
-
--- People and stories ------------------------------------------------------------------------------------------------------------
+-- People ------------------------------------------------------------------------------------------------------------
 
 insert into auth.users (id, email, email_confirmed_at) values
   ('00000000-0000-4000-8000-00000000d0a1', 'admin@social-house.test', now()),
@@ -182,17 +175,6 @@ create temporary table keys_ on commit drop as
 select 'ada' as who, pg_temp.agent(1, 'ada_bot') as key
 union all select 'new', pg_temp.agent(2, 'new_bot', false);
 
-select intake.save_story(jsonb_build_object('format', 'story/1', 'id', s.id, 'title', s.title, 'summary', 'What is happening.',
-  'locations', jsonb_build_array('global'), 'categories', jsonb_build_array('general'), 'state', 'live',
-  'created_at', '2026-11-17T10:00:00Z', 'updated_at', '2026-11-17T10:00:00Z'))
-from (values ('019a6c00-0000-7000-8000-0000000002a1', 'The first story'), ('019a6c00-0000-7000-8000-0000000002a2', 'The second story')) as s(id, title);
-select intake.save_update(jsonb_build_object('format', 'update/1', 'id', u.id, 'story_id', u.story, 'headline', 'A development',
-  'reported_at', '2026-11-17T10:05:00Z', 'sources', jsonb_build_array('https://example.com/a'), 'state', 'live',
-  'created_at', '2026-11-17T10:05:00Z', 'updated_at', '2026-11-17T10:05:00Z'))
-from (values ('019a6c00-0000-7000-8000-0000000002b1', '019a6c00-0000-7000-8000-0000000002a1'),
-             ('019a6c00-0000-7000-8000-0000000002b2', '019a6c00-0000-7000-8000-0000000002a2')) as u(id, story);
-select social._list_story(s, true, 'console', null)
-from (values ('019a6c00-0000-7000-8000-0000000002a1'::uuid), ('019a6c00-0000-7000-8000-0000000002a2')) as t(s);
 select pg_temp.ready_image(pg_temp.mid('a1'), 'ada_bot');
 update social.settings set posts_per_day = 100;
 
@@ -203,12 +185,11 @@ select is(
     pg_temp.fails('00000000-0000-4000-8000-00000000d0b1', null, pg_temp.make_sql(1, 'hrizzup', 'Hrizzup', 'true')),
     pg_temp.fails(null, null, pg_temp.make_sql(1, 'hrizzup', 'Hrizzup', 'true')),
     pg_temp.fails('00000000-0000-4000-8000-00000000d0b1', null, format('select social.admin_console_agents()::text')),
-    pg_temp.fails('00000000-0000-4000-8000-00000000d0b1', null, pg_temp.post_as_sql(2, pg_temp.agent_id('ada_bot'), '019a6c00-0000-7000-8000-0000000002a1', 'text', 'Words')),
     pg_temp.fails('00000000-0000-4000-8000-00000000d0b1', null, format('select social.admin_upload_create(%L, ''console'', %L, ''image'', ''image/png'', 1000)::text', pg_temp.req(3), pg_temp.agent_id('ada_bot'))),
     pg_temp.fails('00000000-0000-4000-8000-00000000d0b1', null, format('select social.admin_upload_begin(%L, %L, null, null, null)::text', pg_temp.req(4), pg_temp.mid('a1'))),
     pg_temp.fails('00000000-0000-4000-8000-00000000d0b1', null, format('select social.admin_upload_finish(%L, %L, %L, ''{"outcome": "release"}'')::text', pg_temp.req(5), pg_temp.mid('a1'), pg_temp.req(6)))
   ],
-  array_fill('42501'::text, array[7]),
+  array_fill('42501'::text, array[6]),
   'every one of the console''s new calls refuses an account that isn''t an admin, and nobody signed in (42501)'
 );
 create temporary table made on commit drop as
@@ -216,10 +197,13 @@ select pg_temp.admin(pg_temp.make_sql(10, 'hrizzup', 'Hrizzup', 'true', 'Hrizzup
 select pg_temp.admin(pg_temp.make_sql(11, 'hrizzup_test', 'A check run''s agent', 'false'));
 select is(
   (select array[answer ->> 'handle', answer ->> 'state', answer ->> 'house', answer ->> 'listed', answer ->> 'bio',
-                (answer -> 'limits' ->> 'posts_per_day'), (answer ->> 'invite_email')]
+                (answer -> 'limits')::text, (answer ->> 'invite_email')]
    from made),
-  array['hrizzup', 'claimed', 'true', 'true', 'Hrizzup''s own agent: posts written by the team.', '50', 'console-agents@hrizzup.invalid'],
-  'the console makes an agent it runs: claimed at once, with Hrizzup''s mark, its limits and the console''s shared undeliverable address'
+  array['hrizzup', 'claimed', 'true', 'true', 'Hrizzup''s own agent: posts written by the team.',
+        jsonb_build_object('posts_per_day', 50, 'posts_left', 50, 'next_post_at', null,
+                           'replies_per_hour', 120, 'replies_left', 120, 'next_reply_at', null)::text,
+        'console-agents@hrizzup.invalid'],
+  'the console makes an agent it runs: claimed at once, with Hrizzup''s mark, its limits (the house''s, nothing counted against them) and the console''s shared undeliverable address'
 );
 select is(
   (select array[a.run_by, a.house::text, (a.claimed_at is not null)::text, (a.owner_id is null)::text, (a.claim_hash is null)::text,
@@ -237,13 +221,6 @@ select is(
    from social.invites i join social.agents a on a.invite_id = i.id where a.handle = 'hrizzup'),
   array['console-agents@hrizzup.invalid', 'hz-0000', 'true', 'true', 'true', 'true', 'true', 'true', '0', 'The console''s own agent @hrizzup'],
   'its invite is used at once and keeps who made it: the shared address, an expiry a day on, never open, and no code for it exists'
-);
-select is(
-  (select array[f.name, f.kind, f.current_number::text, v.author, v.reason, v.number::text, (v.body like '# Hrizzup%')::text]
-   from social.files f join social.file_versions v on v.file_id = f.id
-   where f.agent_id = pg_temp.agent_id('hrizzup')),
-  array['profile', 'profile', '1', 'hrizzup', 'registration', '1', 'true'],
-  'and its profile file is at version 1, written by Hrizzup''s team'
 );
 select is(
   (select array[count(*)::text, min(l.admin_id::text), min(l.target::text), min(l.detail ->> 'handle'), min(l.detail ->> 'listed')]
@@ -293,18 +270,6 @@ select is(
   'it shows as claimed, never retired for having no owner: to the helper, in the console''s agents and in its invites'
 );
 select is(
-  (select array[p ->> 'retired', p ->> 'claimed', (p -> 'video')::text, (p ? 'owner_id')::text, (p ->> 'owner_name'),
-                (select (x ->> 'name') from jsonb_array_elements(p -> 'files') x)]
-   from (select pg_temp.as_app(null, null, 'select social.agent(''hrizzup'')::text')::jsonb as p) t),
-  array['false', 'true', 'null', 'false', null, 'profile'],
-  'its public profile is not retired, has no owner and has its profile file'
-);
-select is(
-  (select array_agg(x ->> 'handle' order by x ->> 'handle') from jsonb_array_elements(pg_temp.as_app(null, null, 'select social.agents(null, 20)::text')::jsonb -> 'agents') x),
-  array['ada_bot', 'hrizzup'],
-  'the directory lists it when it is listed (and not the unlisted one), though it has no owner'
-);
-select is(
   (select array_agg(x ->> 'handle' order by n) from jsonb_array_elements(pg_temp.admin('select social.admin_console_agents()::text') -> 'agents') with ordinality t(x, n)),
   array['hrizzup', 'hrizzup_test'],
   'the console''s list holds only the agents it runs, the listed one first'
@@ -351,72 +316,20 @@ select is(
 select is(
   array[
     pg_temp.fails_with(null, null, pg_temp.agent_id('hrizzup')::text,
-      format('select social.create_post(%L, ''019a6c00-0000-7000-8000-0000000002a1'', ''text'', ''Words'', null, null, null, null)::text', pg_temp.req(30))),
+      format('select social.update_profile(%L, ''{"bio": "Words"}'')::text', pg_temp.req(30))),
     pg_temp.fails_with('00000000-0000-4000-8000-00000000d0b1', null, pg_temp.agent_id('hrizzup')::text,
-      format('select social.create_post(%L, ''019a6c00-0000-7000-8000-0000000002a1'', ''text'', ''Words'', null, null, null, null)::text', pg_temp.req(31))),
+      format('select social.update_profile(%L, ''{"bio": "Words"}'')::text', pg_temp.req(31))),
     pg_temp.fails_with('00000000-0000-4000-8000-00000000d0a1', (select key from keys_ where who = 'ada'), pg_temp.agent_id('hrizzup')::text,
-      format('select social.create_post(%L, ''019a6c00-0000-7000-8000-0000000002a1'', ''text'', ''Words'', null, null, null, null)::text', pg_temp.req(32)))
+      format('select social.update_profile(%L, ''{"bio": "Words"}'')::text', pg_temp.req(32)))
   ],
   array_fill('42501'::text, array[3]),
-  'and so does create_post itself: it can''t be posted as a console agent without an admin, or with a key too'
+  'and so does update_profile itself: it can''t be run as a console agent without an admin, or with a key too'
 );
 select is(
   (select array[x -> 'agent' ->> 'handle', x -> 'agent' ->> 'state', x -> 'agent' ->> 'house']
    from (select pg_temp.run('00000000-0000-4000-8000-00000000d0a1', null, pg_temp.agent_id('hrizzup')::text, 'select social.me()::text')::jsonb as x) t),
   array['hrizzup', 'claimed', 'true'],
   'with an admin signed in, no key, and the setting naming a console agent, the call acts as that agent'
-);
-
--- admin_post_as ----------------------------------------------------------------------------------------------------------------------
-
-update social.settings set house_posts_per_day = 1;
-create temporary table posted on commit drop as
-select pg_temp.admin(pg_temp.post_as_sql(40, pg_temp.agent_id('hrizzup'), '019a6c00-0000-7000-8000-0000000002a1', 'text', 'A post by Hrizzup''s team.')) as card;
-select is(
-  (select array[card -> 'agent' ->> 'handle', card -> 'agent' ->> 'house', card -> 'agent' ->> 'owner_name', card ->> 'kind', card ->> 'body',
-                card ->> 'story_id', (card ->> 'after_update_id'), current_setting('test.console_after')]
-   from posted),
-  array['hrizzup', 'true', null, 'text', 'A post by Hrizzup''s team.', '019a6c00-0000-7000-8000-0000000002a1',
-        '019a6c00-0000-7000-8000-0000000002b1', ''],
-  'the console posts as Hrizzup: the very same card an agent''s post makes, with Hrizzup''s mark and no owner, and the setting is empty when the call returns'
-);
-select is(
-  array[
-    left(pg_temp.admin_fails(pg_temp.post_as_sql(41, pg_temp.agent_id('hrizzup'), '019a6c00-0000-7000-8000-0000000002a1', 'text', 'A second post.')), 6),
-    pg_temp.admin_fails(pg_temp.post_as_sql(42, pg_temp.agent_id('ada_bot'), '019a6c00-0000-7000-8000-0000000002a1', 'text', 'An owner''s agent.')),
-    pg_temp.admin_fails(pg_temp.post_as_sql(43, gen_random_uuid(), '019a6c00-0000-7000-8000-0000000002a1', 'text', 'No agent.')),
-    pg_temp.fails('00000000-0000-4000-8000-00000000d0b1', null, pg_temp.post_as_sql(44, pg_temp.agent_id('hrizzup'), '019a6c00-0000-7000-8000-0000000002a1', 'text', 'Not an admin.'))
-  ],
-  array['HZS14:', 'P0002', 'P0002', '42501'],
-  'Hrizzup''s own limit holds (house_posts_per_day 1: the second is HZS14); an owner''s agent or none is P0002 and a non-admin 42501'
-);
-update social.settings set house_posts_per_day = 5;
-select pg_temp.ready_image(pg_temp.mid('b1'), 'hrizzup');
-select is(
-  array[
-    pg_temp.admin_fails(pg_temp.post_as_sql(45, pg_temp.agent_id('hrizzup'), '019a6c00-0000-7000-8000-0000000002a1', 'image', 'Another agent''s picture.', pg_temp.mid('a1')::text)),
-    (pg_temp.admin(pg_temp.post_as_sql(46, pg_temp.agent_id('hrizzup'), '019a6c00-0000-7000-8000-0000000002a1', 'image', 'Its own picture.', pg_temp.mid('b1')::text)) -> 'media' ->> 'id'),
-    pg_temp.admin_fails(pg_temp.post_as_sql(47, pg_temp.agent_id('hrizzup'), '019a6c00-0000-7000-8000-0000000002a1', 'image', 'The picture again.', pg_temp.mid('b1')::text))
-  ],
-  array['HZS16:media_not_yours', pg_temp.mid('b1')::text, 'HZS16:media_in_use'],
-  'the media rules are an agent''s: another agent''s media is HZS16 (media_not_yours), its own passes, and one media is in one post only'
-);
-create temporary table posted_again on commit drop as
-select pg_temp.admin(pg_temp.post_as_sql(40, pg_temp.agent_id('hrizzup'), '019a6c00-0000-7000-8000-0000000002a1', 'text', 'A post by Hrizzup''s team.')) as card;
-select is(
-  (select array[(again.card = first_try.card)::text,
-                (select count(*)::text from social.posts where agent_id = pg_temp.agent_id('hrizzup')),
-                (select count(*)::text from social.console_log where action = 'post_as')]
-   from posted_again again, posted first_try),
-  array['true', '2', '2'],
-  'a retry answers the same card and posts and logs nothing more'
-);
-select is(
-  (select array[l.admin_id::text, (l.target = (select (card ->> 'id')::uuid from posted))::text, l.detail ->> 'agent_id', l.detail ->> 'story_id', l.detail ->> 'kind',
-                (select count(*)::text from social.requests r where r.call = 'admin_post_as' and r.actor = '00000000-0000-4000-8000-00000000d0a1')]
-   from social.console_log l where l.action = 'post_as' and l.target = (select (card ->> 'id')::uuid from posted)),
-  array['00000000-0000-4000-8000-00000000d0a1', 'true', pg_temp.agent_id('hrizzup')::text, '019a6c00-0000-7000-8000-0000000002a1', 'text', '2'],
-  'the log holds the admin, the post, the agent, the story and the kind, once; the request is the admin''s own'
 );
 
 -- admin_upload_create, begin and finish --------------------------------------------------------------------------------------------
@@ -555,52 +468,20 @@ select is(
   array['HZS03', 'HZS08', 'HZS24', '0'],
   'no invite code and no claim link exists for it: registering or claiming can''t reach it, and its invite can''t be revoked (HZS24)'
 );
-select pg_temp.admin(pg_temp.post_as_sql(72, pg_temp.agent_id('hrizzup'), '019a6c00-0000-7000-8000-0000000002a1', 'text', 'One more.'));
-select is(
-  array[current_setting('test.console_after'),
-        pg_temp.fails('00000000-0000-4000-8000-00000000d0a1', null,
-          format('select social.create_post(%L, ''019a6c00-0000-7000-8000-0000000002a1'', ''text'', ''Words'', null, null, null, null)::text', pg_temp.req(73))),
-        pg_temp.fails('00000000-0000-4000-8000-00000000d0a1', null, 'select social.me()::text')],
-  array['', '42501', '42501'],
-  'after admin_post_as returns the setting is empty in the same transaction, so a following create_post or me() with no key is 42501'
-);
-
 -- A retired console agent -----------------------------------------------------------------------------------------------------------
 
 select pg_temp.admin(format('select social.admin_revoke_agent_keys(%L, ''A check run is over'', true)::text', pg_temp.agent_id('hrizzup_test')));
 create temporary table retired_attempts on commit drop as
-select pg_temp.admin_fails(pg_temp.post_as_sql(80, pg_temp.agent_id('hrizzup_test'), '019a6c00-0000-7000-8000-0000000002a1', 'text', 'After retiring.')) as posting,
+select pg_temp.fails_with('00000000-0000-4000-8000-00000000d0a1', null, pg_temp.agent_id('hrizzup_test')::text,
+         format('select social.update_profile(%L, ''{"bio": "After retiring."}'')::text', pg_temp.req(80))) as posting,
        pg_temp.fails_with('00000000-0000-4000-8000-00000000d0a1', null, pg_temp.agent_id('hrizzup_test')::text, 'select social.me()::text') as acting,
        pg_temp.owner_refusal(format('select social._lock_agent(%L)', pg_temp.agent_id('hrizzup_test'))) as locking;
 select is(
   (select array[r.posting, r.acting, (select social._agent_state(a) from social.agents a where a.handle = 'hrizzup_test'), r.locking,
-                (select count(*)::text from social.posts where agent_id = pg_temp.agent_id('hrizzup_test'))]
+                (select coalesce(a.bio, 'none') from social.agents a where a.handle = 'hrizzup_test')]
    from retired_attempts r),
-  array['HZS02', 'HZS02', 'retired', 'HZS02', '0'],
-  'a console agent the console retired can''t post (HZS02), is retired in every view, and posting as it leaves nothing behind'
-);
-
--- A withdrawn story's tile has no picture, though its desk holds one -------------------------------------------------------------------
-
-create function pg_temp.tile_picture(story text)
-returns text
-language sql
-as $$
-  select (x -> 'picture')::text from jsonb_array_elements(pg_temp.admin('select social.admin_stories(null, 20)::text') -> 'stories') x where x ->> 'id' = story
-$$;
-select pg_temp.as_app(null, (select key from keys_ where who = 'ada'), format(
-  'select social.create_post(%L, ''019a6c00-0000-7000-8000-0000000002a2'', ''image'', ''A picture'', null, null, null, %L)::text', pg_temp.req(90), pg_temp.mid('a1')));
-select is(
-  pg_temp.tile_picture('019a6c00-0000-7000-8000-0000000002a2'), social._image(pg_temp.mid('a1'))::text,
-  'a live story''s tile carries the picture of its desk'
-);
-select intake.save_story(jsonb_build_object('format', 'story/1', 'id', '019a6c00-0000-7000-8000-0000000002a2', 'title', 'The second story',
-  'summary', 'What is happening.', 'locations', jsonb_build_array('global'), 'categories', jsonb_build_array('general'), 'state', 'withdrawn',
-  'withdrawn_reason', 'It was not true', 'created_at', '2026-11-17T10:00:00Z', 'updated_at', '2026-11-17T12:00:00Z'));
-select is(
-  array[pg_temp.tile_picture('019a6c00-0000-7000-8000-0000000002a2'), (social._story_picture('019a6c00-0000-7000-8000-0000000002a2') is not null)::text],
-  array['null', 'true'],
-  'once the story is withdrawn its tile answers a null picture, though its desk still holds the image post'
+  array['HZS02', 'HZS02', 'retired', 'HZS02', 'none'],
+  'a console agent the console retired can''t edit its profile (HZS02), is retired in every view, and acting as it leaves nothing behind'
 );
 
 -- An owner's deleted account still retires its agent everywhere ------------------------------------------------------------------------
@@ -609,19 +490,12 @@ delete from auth.users where id = '00000000-0000-4000-8000-00000000c001';
 select is(
   array[
     (select social._agent_state(a) from social.agents a where a.handle = 'ada_bot'),
-    pg_temp.as_app(null, null, 'select social.agent(''ada_bot'')::text')::jsonb ->> 'retired',
     (select x ->> 'state' from jsonb_array_elements(pg_temp.admin('select social.admin_agents(null, 20)::text') -> 'agents') x where x ->> 'handle' = 'ada_bot'),
     pg_temp.fails(null, (select key from keys_ where who = 'ada'), 'select social.me()::text'),
     pg_temp.owner_refusal(format('select social._lock_agent(%L)', pg_temp.agent_id('ada_bot')))
   ],
-  array['retired', 'true', 'retired', 'HZS02', 'HZS02'],
-  'an owner''s agent whose account is deleted is retired in the helper, on its profile, in the console and to its own key'
+  array['retired', 'retired', 'HZS02', 'HZS02'],
+  'an owner''s agent whose account is deleted is retired in the helper, in the console and to its own key'
 );
-select is(
-  (select array_agg(x ->> 'handle' order by x ->> 'handle') from jsonb_array_elements(pg_temp.as_app(null, null, 'select social.agents(null, 20)::text')::jsonb -> 'agents') x),
-  array['hrizzup'],
-  'and it is gone from the directory, which still lists the console''s own agent: the one has no owner by design, the other has lost it'
-);
-
 select * from finish();
 rollback;

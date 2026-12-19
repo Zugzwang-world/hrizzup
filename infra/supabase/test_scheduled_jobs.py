@@ -430,13 +430,13 @@ def steps_of(workflow):
 
 
 class Workflows(unittest.TestCase):
-    def test_staging_reloads_after_the_books_check_and_before_staging_moves(self):
+    def test_staging_reloads_after_the_migration_checks_and_before_staging_moves(self):
         found, text = steps_of("staging.yml")
         names = [name for name, _ in found]
-        two_b = next(i for i, name in enumerate(names) if name.startswith("2b. "))
-        self.assertTrue(names[two_b + 1].startswith("2c. Reload the scheduled jobs"), names[two_b + 1])
-        self.assertTrue(names[two_b + 2].startswith("3. "))
-        step = found[two_b + 1][1]
+        two = next(i for i, name in enumerate(names) if name.startswith("2. "))
+        self.assertTrue(names[two + 1].startswith("2c. Reload the scheduled jobs"), names[two + 1])
+        self.assertTrue(names[two + 2].startswith("3. "))
+        step = found[two + 1][1]
         self.assertIn("PGSSLMODE: verify-full", step)
         self.assertIn("PGSSLROOTCERT: infra/supabase/supabase-root-2021-ca.crt", step)
         self.assertIn("run: python3 infra/supabase/database_url.py run session -- "
@@ -445,13 +445,13 @@ class Workflows(unittest.TestCase):
         self.assertNotIn("continue-on-error", step)
         self.assertIn("#   2c.", text.split("name: Staging")[0])
 
-    def test_the_release_pipeline_reloads_from_its_own_commits_copy_after_the_books_check(self):
+    def test_the_release_pipeline_reloads_from_its_own_commits_copy_after_the_migration_checks(self):
         found, text = steps_of("release.yml")
         names = [name for name, _ in found]
-        four_c = next(i for i, name in enumerate(names) if name.startswith("4c. "))
-        self.assertTrue(names[four_c + 1].startswith("4d. Reload the scheduled jobs"), names[four_c + 1])
-        self.assertTrue(names[four_c + 2].startswith("5. "))
-        step = found[four_c + 1][1]
+        four_b = next(i for i, name in enumerate(names) if name.startswith("4b. "))
+        self.assertTrue(names[four_b + 1].startswith("4d. Reload the scheduled jobs"), names[four_b + 1])
+        self.assertTrue(names[four_b + 2].startswith("5. "))
+        step = found[four_b + 1][1]
         self.assertIn("if: inputs.action == 'release'", step, "a rollback leaves the database as it was")
         self.assertIn("PGSSLMODE: verify-full", step)
         self.assertIn("PGSSLROOTCERT: infra/supabase/supabase-root-2021-ca.crt", step)

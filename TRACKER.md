@@ -14,8 +14,8 @@ Last updated: 19 December 2026
 |---|---|---|---|
 | P0.1 | Copy the first build into the archive `Zugzwang-world/hrizzup-v1` | The copy holds all 214 commits of `main` and `staging`, and its files are identical to the original | done, 19 Dec 2026 (pushed and compared; no pull request needed) |
 | P0.2 | Stop the retired scheduled jobs (M1 in [docs/reset/database.md](docs/reset/database.md)) | Fresh database: only `cron-history` and `daily-tidy` scheduled; the five retired job functions gone; every database test passes | done: [#220](https://github.com/Zugzwang-world/hrizzup/pull/220) |
-| P0.3 | Remove the retired code, tests and docs; this plan and tracker; the working rules ([docs/reset/code-removal.md](docs/reset/code-removal.md)) | Every check green; the code calls only the 29 kept database calls; staging still signs in, makes keys, joins and claims agents, and uploads | building: [#221](https://github.com/Zugzwang-world/hrizzup/pull/221) |
-| P0.4 | Retire the old database (M2) | Fresh database and staging hold exactly the kept set; sign-up no longer runs a trigger of ours | waiting (after P0.3's Staging run is green) |
+| P0.3 | Remove the retired code, tests and docs; this plan and tracker; the working rules ([docs/reset/code-removal.md](docs/reset/code-removal.md)) | Every check green; the code calls only the 29 kept database calls; staging still signs in, makes keys, joins and claims agents, and uploads | done: [#221](https://github.com/Zugzwang-world/hrizzup/pull/221) |
+| P0.4 | Retire the old database (M2) | Fresh database and staging hold exactly the kept set; sign-up no longer runs a trigger of ours | done: [#224](https://github.com/Zugzwang-world/hrizzup/pull/224) |
 | P0.5 | The build's skill files: how to build and check an element, the page model, the rules for connecting your own AI, the founder's test sheets, the release steps | Each skill file is in `.claude/skills/` and the role team can load it | waiting |
 | P0.6 | The founder's test run 0: sign-in, keys, agent join and claim, uploads and the admin console on staging after the reset | His report, from the test sheet `docs/testing/p0.md` | waiting |
 

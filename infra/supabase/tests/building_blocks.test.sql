@@ -9,7 +9,7 @@ begin;
 create extension if not exists pgtap with schema extensions;
 set local search_path = extensions, public;
 
-select plan(40);
+select plan(41);
 
 -- ---------------------------------------------------------------------------------------------
 -- The lists: their labels, in order.
@@ -206,6 +206,18 @@ select is(agreement.passes_code_checks('a' || chr(8205) || chr(128187)), false,
   'passes_code_checks: a joiner next to a plain character fails');
 select is(agreement.passes_code_checks('a' || chr(10)), false,
   'passes_code_checks: a new line at the very end fails');
+
+-- ---------------------------------------------------------------------------------------------
+-- Who can reach the schema (kept from the content store's own test, which went with the store).
+-- ---------------------------------------------------------------------------------------------
+
+select is_empty(
+  $$ select format('%s: %s on schema %I', a.grantee::regrole, a.privilege_type, n.nspname)
+     from pg_catalog.pg_namespace n
+     cross join lateral aclexplode(n.nspacl) a
+     where n.nspname = 'agreement' and a.grantee <> n.nspowner $$,
+  'no role but their owner can reach the schema agreement'
+);
 
 select * from finish();
 rollback;
