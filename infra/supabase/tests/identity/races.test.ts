@@ -42,13 +42,16 @@ function username(prefix: string): string {
 
 type Answer = { account: { id: string; username: string }; purge: { names: string[] } };
 
-/** One `create_account` call in its own transaction, which stays open for `holdMs` after the call (so another can race it). */
+/**
+ * One `create_account` call in its own transaction. `afterWrite` runs inside that transaction right after the call
+ * returns, before the commit: the transaction stays open until it finishes (so another call can race it).
+ */
 function createAccount(
   who: string,
   requestId: string,
   kind: string,
   name: string,
-  holdMs = 0,
+  afterWrite?: () => Promise<void>,
 ): Promise<Answer> {
   return transaction(
     pool,
@@ -57,11 +60,54 @@ function createAccount(
         'select identity.create_account($1, $2, $3, $4) as answer',
         [requestId, kind, name, 'A race'],
       );
-      if (holdMs > 0) await sleep(holdMs);
+      await afterWrite?.();
       return result.rows[0]?.answer as Answer;
     },
     { account: who, lockTimeoutMs: 10_000 },
   );
+}
+
+/**
+ * Sets up two calls where the second starts only after the first has written, and the first keeps its transaction open
+ * until the second is waiting on a lock the first holds. No sleep decides the order, so a slow runner can't change it.
+ * `holdOpen` goes inside the first call's transaction, straight after its write; `startSecond` starts the second once the
+ * first has written (or has failed, so a failure can't leave the second waiting for ever); `sawWait()` is whether the second
+ * was seen waiting.
+ */
+function raceTwo() {
+  let written!: () => void;
+  const hasWritten = new Promise<void>((resolve) => {
+    written = resolve;
+  });
+  let waited = false;
+  return {
+    async holdOpen() {
+      written();
+      waited = await untilAnotherWaits();
+    },
+    startSecond<T>(first: Promise<unknown>, second: () => Promise<T>): Promise<T> {
+      const failed = first.then(
+        () => undefined,
+        () => undefined,
+      );
+      return Promise.race([hasWritten, failed]).then(second);
+    },
+    sawWait: () => waited,
+  };
+}
+
+/** Resolves true once a connection of the test's pool is waiting on a lock, or false after `capMs`. */
+async function untilAnotherWaits(capMs = 5000): Promise<boolean> {
+  const deadline = Date.now() + capMs;
+  while (Date.now() < deadline) {
+    const { rows } = await admin.query<{ n: number }>(
+      `select count(*)::int as n from pg_stat_activity
+       where application_name = 'identity-races-test' and wait_event_type = 'Lock'`,
+    );
+    if ((rows[0]?.n ?? 0) > 0) return true;
+    await sleep(10);
+  }
+  return false;
 }
 
 /** What a rejected promise carried: the database's code, detail and hint. */
@@ -97,12 +143,20 @@ describe('creating accounts at the same moment', () => {
   it('two with one name: exactly one succeeds, the other gets HZI01 taken', async () => {
     const [first, second] = [await signIn('name-a'), await signIn('name-b')];
     const name = username('race');
-    // The first keeps its transaction open after its insert, so the second reaches the same name while it is not yet
-    // committed: it waits on the name's primary key, then meets the committed row.
+    // The first keeps its transaction open after its insert, until the second is seen waiting on it: the second starts
+    // only once the first has written, so it reaches the same name while it is not yet committed, waits on the name's
+    // primary key, then meets the committed row.
+    const race = raceTwo();
+    const firstCall = createAccount(first as string, randomUUID(), 'business', name, () =>
+      race.holdOpen(),
+    );
     const results = await Promise.allSettled([
-      createAccount(first as string, randomUUID(), 'business', name, 400),
-      sleep(150).then(() => createAccount(second as string, randomUUID(), 'business', name)),
+      firstCall,
+      race.startSecond(firstCall, () =>
+        createAccount(second as string, randomUUID(), 'business', name),
+      ),
     ]);
+    expect(race.sawWait()).toBe(true);
     const fulfilled = results.filter((r) => r.status === 'fulfilled');
     const refused = results.map(refusal).filter((r) => r !== null);
     expect(fulfilled).toHaveLength(1);
@@ -177,7 +231,7 @@ describe('deleting an account at the same moment', () => {
     const name = username('del');
     const made = await createAccount(who, randomUUID(), 'business', name);
     const requestId = randomUUID();
-    const remove = (holdMs: number) =>
+    const remove = (afterWrite?: () => Promise<void>) =>
       transaction(
         pool,
         async (tx) => {
@@ -185,14 +239,21 @@ describe('deleting an account at the same moment', () => {
             'select identity.delete_account($1, $2) as answer',
             [requestId, made.account.id],
           );
-          if (holdMs > 0) await sleep(holdMs);
+          await afterWrite?.();
           return result.rows[0]?.answer;
         },
         { account: who, lockTimeoutMs: 10_000 },
       );
-    // The first holds its transaction open after deleting, so the second reaches the account's lock while it is held:
-    // it waits, finds the account gone, replays, and answers the first's stored answer.
-    const [first, second] = await Promise.all([remove(400), sleep(150).then(() => remove(0))]);
+    // The first holds its transaction open after deleting, until the second is seen waiting on the account's lock, which
+    // the second can reach only once the first has written: it waits, finds the account gone, replays, and answers the
+    // first's stored answer.
+    const race = raceTwo();
+    const firstCall = remove(() => race.holdOpen());
+    const [first, second] = await Promise.all([
+      firstCall,
+      race.startSecond(firstCall, () => remove()),
+    ]);
+    expect(race.sawWait()).toBe(true);
     expect(second).toEqual(first);
     expect(first).toEqual({
       deleted: { account_id: made.account.id },

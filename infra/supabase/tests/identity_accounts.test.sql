@@ -203,14 +203,21 @@ select is(
 
 -- The limits ---------------------------------------------------------------------------------------------------------------
 
+-- The hint is read before the expected seconds are, so the two are two clock readings apart: the hint is the expected
+-- number or one more (the seconds are rounded up, and a second may turn between the readings).
+create temporary table ada_fourth on commit drop as
+  select pg_temp.make_refusal(1, 4, 'business', 'ada_fourth', 'Fourth') as refusal;
 select is(
-  pg_temp.make_refusal(1, 4, 'business', 'ada_fourth', 'Fourth'),
-  array['HZI03', 'per_day', (select ceil(extract(epoch from (min(c.created_at) + interval '24 hours' - clock_timestamp())))::integer::text
-                             from identity.account_creations c where c.user_id = pg_temp.uid(1)::uuid)],
-  'a fourth account in a day gives HZI03 per_day, with the seconds until the oldest is a day old as the hint'
+  (select array[f.refusal[1], f.refusal[2],
+                (f.refusal[3]::integer - (select ceil(extract(epoch from (min(c.created_at) + interval '24 hours' - clock_timestamp())))::integer
+                                          from identity.account_creations c where c.user_id = pg_temp.uid(1)::uuid)
+                 between 0 and 1)::text]
+   from ada_fourth f),
+  array['HZI03', 'per_day', 'true'],
+  'a fourth account in a day gives HZI03 per_day, with the seconds until the oldest is a day old as the hint (0 or 1 over the seconds counted just after)'
 );
 select cmp_ok(
-  (pg_temp.make_refusal(1, 4, 'business', 'ada_fourth', 'Fourth'))[3]::integer, '>', 0,
+  (select f.refusal[3]::integer from ada_fourth f), '>', 0,
   '... a hint over 0'
 );
 select is(
@@ -260,11 +267,16 @@ select is(
   0,
   'three businesses made and deleted ...'
 );
+create temporary table eve_fourth on commit drop as
+  select pg_temp.make_refusal(5, 30, 'business', 'eve_four', 'Eve Four') as refusal;
 select is(
-  pg_temp.make_refusal(5, 30, 'business', 'eve_four', 'Eve Four'),
-  array['HZI03', 'per_day', (select ceil(extract(epoch from (min(c.created_at) + interval '24 hours' - clock_timestamp())))::integer::text
-                             from identity.account_creations c where c.user_id = pg_temp.uid(5)::uuid)],
-  '... a fourth the same day still gives per_day: deleting doesn''t free the count'
+  (select array[f.refusal[1], f.refusal[2],
+                (f.refusal[3]::integer - (select ceil(extract(epoch from (min(c.created_at) + interval '24 hours' - clock_timestamp())))::integer
+                                          from identity.account_creations c where c.user_id = pg_temp.uid(5)::uuid)
+                 between 0 and 1)::text]
+   from eve_fourth f),
+  array['HZI03', 'per_day', 'true'],
+  '... a fourth the same day still gives per_day: deleting doesn''t free the count (the hint 0 or 1 over the seconds counted just after)'
 );
 select is(
   (select count(*)::integer from identity.account_creations where user_id = pg_temp.uid(5)::uuid),

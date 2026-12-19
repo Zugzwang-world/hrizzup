@@ -660,8 +660,9 @@ $$;
 comment on function identity._account_view(identity.accounts) is
   'An account''s public view: {id, kind, username, display_name, listed, claimed, tribute, made_by, created_at}.';
 
--- Deletes an account: every name it had, current or held, becomes held for deleted_name_hold_days from now with
--- no account and no forwarding (a rename's longer hold is shortened to the same days), then the account goes,
+-- Deletes an account: a name whose hold has already ended is free from that moment (its row goes, and it is not in
+-- the answer's names); every other name it had, current or held, becomes held for deleted_name_hold_days from now
+-- with no account and no forwarding (a rename's longer hold is shortened to the same days), then the account goes,
 -- and its page, links, members and everything on them by cascade. The only way an account is deleted.
 create function identity._delete_account(account uuid)
 returns jsonb
@@ -672,6 +673,8 @@ declare
   names text[];
   t timestamptz := pg_catalog.clock_timestamp();
 begin
+  delete from identity.usernames u
+  where u.account_id = _delete_account.account and u.state = 'held' and u.held_until <= t;
   select pg_catalog.array_agg(u.name order by u.name) into names
   from identity.usernames u where u.account_id = _delete_account.account;
   update identity.usernames u
@@ -683,8 +686,8 @@ begin
 end;
 $$;
 comment on function identity._delete_account(uuid) is
-  'Deletes an account: its names are held for deleted_name_hold_days from now, then the account and everything of it go. '
-  'Answers {account_id, names}.';
+  'Deletes an account: a name whose hold has ended is freed (its row deleted); its other names are held for deleted_name_hold_days from now, '
+  'then the account and everything of it go. Answers {account_id, names} (the names still held).';
 
 
 -- 6. Calls (granted to the app's role; security definer; every answer is jsonb) ----------------------------

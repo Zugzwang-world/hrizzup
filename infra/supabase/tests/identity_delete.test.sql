@@ -1,12 +1,13 @@
 -- Tests for migrations/*_identity_accounts.sql, deleting an account (docs/design/data-model.md, sections 4.4, 5.4 and 5.5): the owner deletes it, every
 -- name it had is held 30 days from the deletion with no account and no forwarding (a rename's longer hold is shortened to the
--- same 30 days), the purge list names every name, and a retry after the deletion answers the first answer. Run by the
+-- same 30 days), except a name whose hold has already ended, which is free from that moment; the purge list names every name
+-- held, and a retry after the deletion answers the first answer. Run by the
 -- Database check on every pull request against a fresh database; everything runs in a transaction that is rolled back.
 begin;
 create extension if not exists pgtap with schema extensions;
 set local search_path = extensions, public;
 
-select plan(23);
+select plan(27);
 
 create function pg_temp.as_app(account text, query text)
 returns text
@@ -197,6 +198,32 @@ select is(
 select is(
   (select count(*)::integer from common.requests where call = 'identity.delete_account' and actor = pg_temp.uid(2)::uuid), 1,
   'and the first answer is the one remembered, once'
+);
+
+-- A hold that has already ended is not held again: Ivy (6) renames her business, the old name's hold ended yesterday (the daily
+-- tidy hasn't deleted its row), and she deletes the account. The old name is free; only the current name is held, 30 days.
+create temporary table ivy on commit drop as select pg_temp.make(6, 20, 'business', 'ivy_old') as answer;
+select pg_temp.as_app(pg_temp.uid(6), format('select identity.rename_account(%L, %L, %L)::text', pg_temp.req(21), (select answer #>> '{account,id}' from ivy), 'ivy_new'));
+update identity.usernames set held_until = clock_timestamp() - interval '1 day' where name = 'ivy_old';
+create temporary table ivy_gone on commit drop as
+  select pg_temp.as_app(pg_temp.uid(6), pg_temp.delete_sql(22, (select answer #>> '{account,id}' from ivy)))::jsonb as answer;
+select is(
+  (select answer #> '{purge,names}' from ivy_gone), '["ivy_new"]'::jsonb,
+  'a name whose hold had already ended is left out of the purge list'
+);
+select is(
+  (select count(*)::integer from identity.usernames where name = 'ivy_old'), 0,
+  'and its row is gone: the name is free from the moment its hold ended, not held another 30 days'
+);
+select ok(
+  (select u.state = 'held' and u.account_id is null and u.held_until between clock_timestamp() + interval '29 days 23 hours' and clock_timestamp() + interval '30 days'
+   from identity.usernames u where u.name = 'ivy_new'),
+  'only the current name is held, for 30 days from the deletion'
+);
+select is(
+  (select array[(i ->> 'available'), (i ->> 'reason')] from (select pg_temp.as_app(null, $$select identity.username_available('ivy_old')::text$$)::jsonb i) s),
+  array['true', null],
+  'and the old name can be claimed at once'
 );
 
 select * from finish();
