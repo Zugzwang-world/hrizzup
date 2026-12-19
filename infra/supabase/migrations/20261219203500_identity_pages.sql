@@ -771,13 +771,14 @@ begin
   where p.id = pg.id
   returning p.settings_revision into rev;
   answer := jsonb_build_object('page', jsonb_build_object('id', pg.id, 'settings_revision', rev,
-                                                          'draft_revision', identity._bump_draft(pg.id, who)));
+                                                          'draft_revision', identity._bump_draft(pg.id, who)),
+                               'purge', identity._no_purge());
   perform common._remember(who, update_page.request_id, 'identity.update_page', params, answer);
   return answer;
 end;
 $$;
 comment on function identity.update_page(uuid, uuid, integer, jsonb) is
-  'Changes a page''s theme and/or layout (any role of its account). Answers {page: {id, settings_revision, draft_revision}}. '
+  'Changes a page''s theme and/or layout (any role of its account). Answers {page: {id, settings_revision, draft_revision}, purge}, a purge that clears nothing. '
   'Refused: no such page P0002, not one of its people 42501, bad changes 22023, a stale settings revision HZI05, custom element HZI10, settings over 32 KB HZI06.';
 
 -- Adds an element to the page, on a link (the root link when none is named), before another element on it or last.
@@ -856,13 +857,14 @@ begin
   answer := jsonb_build_object(
     'element', jsonb_build_object('id', new_id, 'revision', 1),
     'placement', jsonb_build_object('link_id', lnk.id, 'position', at_position),
-    'page', jsonb_build_object('draft_revision', identity._draft_revision(pg.id)));
+    'page', jsonb_build_object('draft_revision', identity._draft_revision(pg.id)),
+    'purge', identity._no_purge());
   perform common._remember(who, add_element.request_id, 'identity.add_element', params, answer);
   return answer;
 end;
 $$;
 comment on function identity.add_element(uuid, uuid, text, integer, text, jsonb, uuid, uuid) is
-  'Adds a library element to a page (any role of its account) on a link, before another element or last: {element: {id, revision}, placement: {link_id, position}, page: {draft_revision}}. '
+  'Adds a library element to a page (any role of its account) on a link, before another element or last: {element: {id, revision}, placement: {link_id, position}, page: {draft_revision}, purge}, a purge that clears nothing. '
   'Refused: 22023 bad input, HZI10 (custom, with_visitors), HZI06 (elements, element_too_big), P0002, 42501.';
 
 -- Changes an element's settings, version and/or kind (any role of its account). `revision` is the one the caller last saw:
@@ -1041,14 +1043,15 @@ begin
     end if;
   end if;
   answer := jsonb_build_object('element', jsonb_build_object('id', el.id), 'removed', outcome,
-                               'page', jsonb_build_object('draft_revision', identity._draft_revision(pg.id)));
+                               'page', jsonb_build_object('draft_revision', identity._draft_revision(pg.id)),
+                               'purge', identity._no_purge());
   perform common._remember(who, remove_element.request_id, 'identity.remove_element', params, answer);
   return answer;
 end;
 $$;
 comment on function identity.remove_element(uuid, uuid) is
   'Removes an element (any role of its account): deleted at once when the live version doesn''t show it, otherwise taken off every link and marked removed '
-  'until the next publish or unpublish. Answers {element: {id}, removed: deleted | at_publish, page: {draft_revision}}. Refused: P0002, 42501.';
+  'until the next publish or unpublish. Answers {element: {id}, removed: deleted | at_publish, page: {draft_revision}, purge}, a purge that clears nothing (a live element stays on the live page until Publish). Refused: P0002, 42501.';
 
 -- Shows or hides an element at once, on every link, without a publish (any role of its account; a removed element still
 -- on the live page too, so it can be hidden at once). A change to an element the live version shows purges the account.
@@ -1170,13 +1173,14 @@ begin
   perform identity._bump_draft(pg.id, who);
   answer := jsonb_build_object(
     'link', jsonb_build_object('id', lnk.id, 'slug', lnk.slug, 'listed', lnk.listed, 'position', lnk.position),
-    'page', jsonb_build_object('draft_revision', identity._draft_revision(pg.id)));
+    'page', jsonb_build_object('draft_revision', identity._draft_revision(pg.id)),
+    'purge', identity._no_purge());
   perform common._remember(who, add_link.request_id, 'identity.add_link', params, answer);
   return answer;
 end;
 $$;
 comment on function identity.add_link(uuid, uuid, text, text, boolean) is
-  'Adds a link (a view of the page) at the end (any role of its account): {link: {id, slug, listed, position}, page: {draft_revision}}. '
+  'Adds a link (a view of the page) at the end (any role of its account): {link: {id, slug, listed, position}, page: {draft_revision}, purge}, a purge that clears nothing. '
   'Refused: a bad slug or title 22023, a reserved or taken slug HZI08, too many links HZI06, P0002, 42501.';
 
 -- Changes a link's slug, title, listing and/or place (any role of the account); the root link can't be changed at all (HZI07).
@@ -1308,13 +1312,14 @@ begin
   select l.* into lnk from identity.links l where l.id = lnk.id;
   answer := jsonb_build_object(
     'link', jsonb_build_object('id', lnk.id, 'slug', lnk.slug, 'listed', lnk.listed, 'position', lnk.position),
-    'page', jsonb_build_object('draft_revision', identity._draft_revision(pg.id)));
+    'page', jsonb_build_object('draft_revision', identity._draft_revision(pg.id)),
+    'purge', identity._no_purge());
   perform common._remember(who, update_link.request_id, 'identity.update_link', params, answer);
   return answer;
 end;
 $$;
 comment on function identity.update_link(uuid, uuid, jsonb) is
-  'Changes a link''s slug, title, listing and/or place (any role of its account): {link: {id, slug, listed, position}, page: {draft_revision}}. '
+  'Changes a link''s slug, title, listing and/or place (any role of its account): {link: {id, slug, listed, position}, page: {draft_revision}, purge}, a purge that clears nothing. '
   'Refused: the root link HZI07, a reserved or taken slug HZI08, 22023, P0002, 42501.';
 
 -- Removes a link and its placements (any role of the account); the elements stay on the page. The root link can't go
@@ -1363,13 +1368,14 @@ begin
   perform identity._renumber_links(pg.id);
   perform identity._bump_draft(pg.id, who);
   answer := jsonb_build_object('link', jsonb_build_object('id', lnk.id), 'removed', true,
-                               'page', jsonb_build_object('draft_revision', identity._draft_revision(pg.id)));
+                               'page', jsonb_build_object('draft_revision', identity._draft_revision(pg.id)),
+                               'purge', identity._no_purge());
   perform common._remember(who, remove_link.request_id, 'identity.remove_link', params, answer);
   return answer;
 end;
 $$;
 comment on function identity.remove_link(uuid, uuid) is
-  'Removes a link and its placements (any role of its account); the root link can''t go. Answers {link: {id}, removed: true, page: {draft_revision}}. '
+  'Removes a link and its placements (any role of its account); the root link can''t go. Answers {link: {id}, removed: true, page: {draft_revision}, purge}, a purge that clears nothing. '
   'Refused: the root link HZI07, P0002, 42501 (a retry after it is gone gets the first answer).';
 
 -- Puts an element on a link (or moves it there) before another element on it, or last. The link and the element must be
@@ -1429,13 +1435,14 @@ begin
   answer := jsonb_build_object(
     'link_id', lnk.id,
     'placements', coalesce((select jsonb_agg(x.element_id order by x.position) from identity.placements x where x.link_id = lnk.id), '[]'::jsonb),
-    'page', jsonb_build_object('draft_revision', identity._draft_revision(pg.id)));
+    'page', jsonb_build_object('draft_revision', identity._draft_revision(pg.id)),
+    'purge', identity._no_purge());
   perform common._remember(who, place_element.request_id, 'identity.place_element', params, answer);
   return answer;
 end;
 $$;
 comment on function identity.place_element(uuid, uuid, uuid, uuid) is
-  'Puts an element on a link, or moves it there, before another element or last (any role of its account): {link_id, placements: [element IDs in order], page: {draft_revision}}. '
+  'Puts an element on a link, or moves it there, before another element or last (any role of its account): {link_id, placements: [element IDs in order], page: {draft_revision}, purge}, a purge that clears nothing. '
   'Refused: a removed element HZI10, an element not on the link P0002, 42501.';
 
 -- Takes an element off one link: it stays on the page and on its other links.
@@ -1492,13 +1499,14 @@ begin
   answer := jsonb_build_object(
     'link_id', lnk.id,
     'placements', coalesce((select jsonb_agg(x.element_id order by x.position) from identity.placements x where x.link_id = lnk.id), '[]'::jsonb),
-    'page', jsonb_build_object('draft_revision', identity._draft_revision(pg.id)));
+    'page', jsonb_build_object('draft_revision', identity._draft_revision(pg.id)),
+    'purge', identity._no_purge());
   perform common._remember(who, unplace_element.request_id, 'identity.unplace_element', params, answer);
   return answer;
 end;
 $$;
 comment on function identity.unplace_element(uuid, uuid, uuid) is
-  'Takes an element off one link (any role of its account); it stays on the page and on its other links: {link_id, placements, page: {draft_revision}}. Refused: P0002, 42501.';
+  'Takes an element off one link (any role of its account); it stays on the page and on its other links: {link_id, placements, page: {draft_revision}, purge}, a purge that clears nothing. Refused: P0002, 42501.';
 
 -- Changes the layout of an element on one link (an object of at most 2,048 bytes).
 create function identity.set_placement_layout(request_id uuid, link_id uuid, element_id uuid, layout jsonb)
@@ -1556,13 +1564,14 @@ begin
     perform identity._bump_draft(pg.id, who);
   end if;
   answer := jsonb_build_object('link_id', lnk.id, 'element_id', el.id,
-                               'page', jsonb_build_object('draft_revision', identity._draft_revision(pg.id)));
+                               'page', jsonb_build_object('draft_revision', identity._draft_revision(pg.id)),
+                               'purge', identity._no_purge());
   perform common._remember(who, set_placement_layout.request_id, 'identity.set_placement_layout', params, answer);
   return answer;
 end;
 $$;
 comment on function identity.set_placement_layout(uuid, uuid, uuid, jsonb) is
-  'Changes the layout of an element on one link (any role of its account): {link_id, element_id, page: {draft_revision}}. Refused: a layout over 2,048 bytes or not an object 22023, P0002, 42501.';
+  'Changes the layout of an element on one link (any role of its account): {link_id, element_id, page: {draft_revision}, purge}, a purge that clears nothing. Refused: a layout over 2,048 bytes or not an object 22023, P0002, 42501.';
 
 -- Publishes the page: freezes the public part of the draft into a new version and makes it live. Any role of the account
 -- may publish a page that is online; putting a page online (never published, or taken offline) is for owners and admins.

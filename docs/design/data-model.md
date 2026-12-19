@@ -1040,7 +1040,7 @@ Constraints:
 
 ### 6.5 Calls
 
-Each follows 5.5's order: who, replay, lock or resolve, replay again, `P0002` for a missing target, the role, validate, write, remember, answer. Every page write answers `"page": {"draft_revision"}` beside its own answer, and no answer carries settings, layouts or titles (5.5).
+Each follows 5.5's order: who, replay, lock or resolve, replay again, `P0002` for a missing target, the role, validate, write, remember, answer. Every page write answers `"page": {"draft_revision"}` beside its own answer, and no answer carries settings, layouts or titles (5.5). Every write also answers `"purge"` (4.12): written below without a value, it is `{"account": null, "names": [], "directory": false}` (`_no_purge()`), because any draft change leaves what visitors see alone; only `update_element` (a switch between for-you and public), `set_shown`, `publish` and `unpublish` can answer a real one.
 
 **Reads:**
 
@@ -1058,7 +1058,7 @@ Each follows 5.5's order: who, replay, lock or resolve, replay again, `P0002` fo
       - `layout`: an object passing `_layout_ok(_, 4096)`.
    2. A stale `settings_revision` gives `HZI05`.
    3. Update, `settings_revision + 1`, `_bump_draft`.
-   4. Answer `{"page": {"id", "settings_revision", "draft_revision"}}`.
+   4. Answer `{"page": {"id", "settings_revision", "draft_revision"}, "purge"}`.
 
 **Elements:**
 
@@ -1073,7 +1073,7 @@ Each follows 5.5's order: who, replay, lock or resolve, replay again, `P0002` fo
    2. Elements not removed on the page `>= elements_per_page_max` gives `HZI06` `elements`.
    3. `link_id` null means the root link. A link of another page gives `P0002`.
    4. Insert, then `_place(link, element, before_element_id, '{}')`. Bump unless `for_you`.
-   5. Answer `{"element": {"id", "revision"}, "placement": {"link_id", "position"}, "page": {"draft_revision"}}`.
+   5. Answer `{"element": {"id", "revision"}, "placement": {"link_id", "position"}, "page": {"draft_revision"}, "purge"}`.
 4. **`identity.update_element(request_id uuid, element_id uuid, revision integer, changes jsonb)`** (any role):
    1. Lock the page, then the element row (`for update`).
    2. A removed element gives `HZI10` `removed`.
@@ -1087,7 +1087,7 @@ Each follows 5.5's order: who, replay, lock or resolve, replay again, `P0002` fo
    2. Delete its placements, and `_renumber` each link they were on.
    3. If `_live_has`, set `removed_at`: it stays on the live page, can still be hidden at once, and goes at the next Publish or Unpublish. Otherwise delete the element (its entries go with it, P1.2c).
    4. Bump unless `for_you`.
-   5. Answer `{"element": {"id"}, "removed": "deleted" | "at_publish", "page": {"draft_revision"}}`. A retry after the element is gone gets this answer from the first replay.
+   5. Answer `{"element": {"id"}, "removed": "deleted" | "at_publish", "page": {"draft_revision"}, "purge"}`. The purge clears nothing even for a live element: it stays on the live page until the next Publish, and only a hide (`set_shown`) takes it off at once. A retry after the element is gone gets this answer from the first replay.
 6. **`identity.set_shown(request_id uuid, element_id uuid, shown boolean)`** (any role; removed elements too, so a removed element still live can be hidden at once):
    1. Update only when the value changes.
    2. When it changed and `_live_has`, the purge is `{"account": id, "names": [current name], "directory": false}`; otherwise it is empty.
@@ -1102,7 +1102,7 @@ Each follows 5.5's order: who, replay, lock or resolve, replay again, `P0002` fo
    3. The title is one line of at most 60 characters, or null. `listed` defaults to true.
    4. The position is the largest plus 1.
    5. `links_one_slug` gives `HZI08` `taken`. Bump.
-   6. Answer `{"link": {"id", "slug", "listed", "position"}, "page": {"draft_revision"}}`.
+   6. Answer `{"link": {"id", "slug", "listed", "position"}, "page": {"draft_revision"}, "purge"}`.
 8. **`identity.update_link(request_id uuid, link_id uuid, changes jsonb)`** (any role):
    1. `changes` holds one or more of:
       - `slug`, `title` and `listed`, checked as in 7;
@@ -1110,7 +1110,7 @@ Each follows 5.5's order: who, replay, lock or resolve, replay again, `P0002` fo
    2. On the root link, any of these gives `HZI07`.
    3. Renumber the links densely from 1, keeping the root at 0. Bump.
    4. Answer as `add_link`.
-9. **`identity.remove_link(request_id uuid, link_id uuid)`** (any role): the root gives `HZI07`. Delete (its placements go with it), renumber the links, bump. Answer `{"link": {"id"}, "removed": true, "page": {"draft_revision"}}`. A retry after the link is gone gets this answer from the first replay.
+9. **`identity.remove_link(request_id uuid, link_id uuid)`** (any role): the root gives `HZI07`. Delete (its placements go with it), renumber the links, bump. Answer `{"link": {"id"}, "removed": true, "page": {"draft_revision"}, "purge"}`. A retry after the link is gone gets this answer from the first replay.
 
 **Placements:**
 
@@ -1119,9 +1119,9 @@ Each follows 5.5's order: who, replay, lock or resolve, replay again, `P0002` fo
     - a removed element gives `HZI10` `removed`;
     - `before = element` answers as it is;
     - otherwise `_place`, and bump unless `for_you`;
-    - answer `{"link_id", "placements": [element ids in order], "page": {"draft_revision"}}`.
+    - answer `{"link_id", "placements": [element ids in order], "page": {"draft_revision"}, "purge"}`.
 11. **`identity.unplace_element(request_id uuid, link_id uuid, element_id uuid)`** (any role): delete, `_renumber`, bump unless `for_you`. Answer as `place_element`.
-12. **`identity.set_placement_layout(request_id uuid, link_id uuid, element_id uuid, layout jsonb)`** (any role): `_layout_ok(layout, 2048)` else 22023. Update, bump unless `for_you`. Answer `{"link_id", "element_id", "page": {"draft_revision"}}`.
+12. **`identity.set_placement_layout(request_id uuid, link_id uuid, element_id uuid, layout jsonb)`** (any role): `_layout_ok(layout, 2048)` else 22023. Update, bump unless `for_you`. Answer `{"link_id", "element_id", "page": {"draft_revision"}, "purge"}`.
 
 **Publishing:**
 

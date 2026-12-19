@@ -7,7 +7,7 @@ begin;
 create extension if not exists pgtap with schema extensions;
 set local search_path = extensions, public;
 
-select plan(110);
+select plan(111);
 
 -- Runs one query as the app's own role, signed in as `account` (null: nobody), with `api_key` as the key that signed the
 -- request (null: none), and gives back its one value as text.
@@ -260,8 +260,13 @@ select is(pg_temp.order_of(pg_temp.f('root')), 'a d b c', '... and the root link
 select pg_temp.add('f', 'for_you');
 select is(
   (select array_agg(k order by k) from els, jsonb_object_keys(els.ans) k where n = 'f'),
-  array['element', 'page', 'placement'],
-  'the answer holds the element, its placement and the page''s draft revision, and nothing else'
+  array['element', 'page', 'placement', 'purge'],
+  'the answer holds the element, its placement, the page''s draft revision and the purge list, and nothing else'
+);
+select is(
+  (select ans -> 'purge' from els where n = 'f'),
+  jsonb_build_object('account', null, 'names', '[]'::jsonb, 'directory', false),
+  '... the purge clearing nothing, as for any draft change'
 );
 select is(
   (select jsonb_build_object('element_keys', (select array_agg(k order by k) from jsonb_object_keys(ans -> 'element') k),
@@ -674,8 +679,9 @@ select is(pg_temp.order_of(pg_temp.f('work')), 'e g', '... and on the work link'
 select is(
   pg_temp.q(1, format('identity.remove_element(%L, %L)', pg_temp.req(400), pg_temp.id('g'))),
   jsonb_build_object('element', jsonb_build_object('id', pg_temp.id('g')), 'removed', 'deleted',
-                     'page', jsonb_build_object('draft_revision', pg_temp.draft_revision())),
-  'removing an element the live version doesn''t show answers deleted'
+                     'page', jsonb_build_object('draft_revision', pg_temp.draft_revision()),
+                     'purge', jsonb_build_object('account', null, 'names', '[]'::jsonb, 'directory', false)),
+  'removing an element the live version doesn''t show answers deleted, with a purge that clears nothing'
 );
 select is(
   (select count(*)::integer from identity.page_elements e where e.id = pg_temp.id('g')::uuid)
@@ -691,7 +697,8 @@ select is(
 select is(
   pg_temp.q(1, format('identity.remove_element(%L, %L)', pg_temp.req(400), pg_temp.id('g')))
   = jsonb_build_object('element', jsonb_build_object('id', pg_temp.id('g')), 'removed', 'deleted',
-                       'page', jsonb_build_object('draft_revision', pg_temp.draft_revision())),
+                       'page', jsonb_build_object('draft_revision', pg_temp.draft_revision()),
+                       'purge', jsonb_build_object('account', null, 'names', '[]'::jsonb, 'directory', false)),
   true,
   'a retry with the same request ID after the element is gone answers the stored answer'
 );
@@ -703,8 +710,11 @@ select is(
 
 -- Live: marked removed, off every link in the draft, still on the live page, hidden at once, gone at the next publish.
 select is(
-  (pg_temp.q(1, format('identity.remove_element(%s, %L)', pg_temp.rid(), pg_temp.id('e'))) ->> 'removed'), 'at_publish',
-  'removing an element the live version shows answers at_publish'
+  pg_temp.q(1, format('identity.remove_element(%s, %L)', pg_temp.rid(), pg_temp.id('e'))),
+  jsonb_build_object('element', jsonb_build_object('id', pg_temp.id('e')), 'removed', 'at_publish',
+                     'page', jsonb_build_object('draft_revision', pg_temp.draft_revision()),
+                     'purge', jsonb_build_object('account', null, 'names', '[]'::jsonb, 'directory', false)),
+  'removing an element the live version shows answers at_publish, and clears nothing: a visitor still sees it until Publish'
 );
 select is(
   (select e.removed_at is not null from identity.page_elements e where e.id = pg_temp.id('e')::uuid), true, '... the element is marked removed'

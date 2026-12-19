@@ -7,7 +7,7 @@ begin;
 create extension if not exists pgtap with schema extensions;
 set local search_path = extensions, public;
 
-select plan(75);
+select plan(77);
 
 -- Runs one query as the app's own role, signed in as `account` (null: nobody), with `api_key` as the key that signed the
 -- request (null: none), and gives back its one value as text.
@@ -223,8 +223,15 @@ select pg_temp.q(1, format('identity.place_element(%s, %L, %L, null)', pg_temp.r
 select pg_temp.q(1, format('identity.unplace_element(%s, %L, %L)', pg_temp.rid(), pg_temp.f('root'), pg_temp.id('d')));
 select pg_temp.q(1, format('identity.set_shown(%s, %L, false)', pg_temp.rid(), pg_temp.id('b')));
 select pg_temp.q(1, format('identity.set_placement_layout(%s, %L, %L, %L::jsonb)', pg_temp.rid(), pg_temp.f('root'), pg_temp.id('a'), '{"w": 2}'));
-select pg_temp.q(1, format('identity.update_page(%s, %L, 1, %L::jsonb)', pg_temp.rid(), pg_temp.f('page'),
-  '{"theme": {"element": "themes/theme-diner-retro", "version": 1, "settings": {"tokens": {"--ik-bg": "#111111"}, "slots": {}}}, "layout": {"regions": ["main", "side"]}}'));
+create temporary table page_update on commit drop as
+  select pg_temp.q(1, format('identity.update_page(%s, %L, 1, %L::jsonb)', pg_temp.rid(), pg_temp.f('page'),
+    '{"theme": {"element": "themes/theme-diner-retro", "version": 1, "settings": {"tokens": {"--ik-bg": "#111111"}, "slots": {}}}, "layout": {"regions": ["main", "side"]}}')) as a;
+select is(
+  (select a from page_update),
+  jsonb_build_object('page', jsonb_build_object('id', pg_temp.f('page'), 'settings_revision', 2, 'draft_revision', pg_temp.draft_revision()),
+                     'purge', jsonb_build_object('account', null, 'names', '[]'::jsonb, 'directory', false)),
+  'changing the page''s theme and layout answers its revisions and a purge that clears nothing, as any draft change does'
+);
 
 create temporary table first_publish on commit drop as select pg_temp.pub() as a;
 select is(first_publish.a #>> '{version,number}', '1', 'the first publish makes version 1') from first_publish;
@@ -520,6 +527,7 @@ as $$
 $$;
 select pg_temp.add('big1', 'for_visitors', null, pg_temp.sized(30000), 6, pg_temp.f('page3'));
 select pg_temp.add('big2', 'for_visitors', null, pg_temp.sized(30000), 6, pg_temp.f('page3'));
+select is((pg_temp.pub_err(3, pg_temp.f('page3')))[1], '42501', 'an editor can''t put a never-published page online');
 select is((pg_temp.pub_err(6, pg_temp.f('page3')))[1], 'ok', 'a page just under the limit publishes');
 select pg_temp.add('big3', 'for_visitors', null, pg_temp.sized(30000), 6, pg_temp.f('page3'));
 select is(

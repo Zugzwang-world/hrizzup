@@ -6,7 +6,7 @@ begin;
 create extension if not exists pgtap with schema extensions;
 set local search_path = extensions, public;
 
-select plan(62);
+select plan(64);
 
 -- Runs one query as the app's own role, signed in as `account` (null: nobody), with `api_key` as the key that signed the
 -- request (null: none), and gives back its one value as text.
@@ -193,6 +193,11 @@ select is(
   jsonb_build_object('link', jsonb_build_object('slug', 'work', 'listed', true, 'position', 1), 'page_keys', jsonb_build_array('draft_revision')),
   '... a listed link at the end, with the page''s draft revision beside it'
 );
+select is(
+  (select ans -> 'purge' from lk where slug = 'work'),
+  jsonb_build_object('account', null, 'names', '[]'::jsonb, 'directory', false),
+  '... and a purge that clears nothing'
+);
 select pg_temp.add_link('dating', null, 'false');
 select pg_temp.add_link('shop');
 select is(pg_temp.links_of(), '-:0 work:1 dating:2 shop:3', 'each new link goes at the end');
@@ -318,8 +323,13 @@ select is(pg_temp.links_of(), '-:0 work:1 dating:2 shop:3', 'and the root link i
 
 select is(
   (select array_agg(k order by k) from jsonb_object_keys(pg_temp.upd('work', '{"title": "My work"}')) k),
-  array['link', 'page'],
-  'an update answers the link and the page''s draft revision'
+  array['link', 'page', 'purge'],
+  'an update answers the link, the page''s draft revision and the purge list'
+);
+select is(
+  pg_temp.upd('work', '{"listed": true}') -> 'purge',
+  jsonb_build_object('account', null, 'names', '[]'::jsonb, 'directory', false),
+  '... which clears nothing, even for a listed link: visitors see the live version''s links until Publish'
 );
 select is((select l.title from identity.links l where l.id = pg_temp.lid('work')::uuid), 'My work', 'a title is changed ...');
 select pg_temp.upd('work', '{"title": null}');
@@ -392,8 +402,9 @@ select is(
 create temporary table removed on commit drop as
   select pg_temp.q(1, format('identity.remove_link(%L, %L)', pg_temp.req(500), pg_temp.lid('w4'))) as a;
 select is(
-  (select a - 'page' from removed), jsonb_build_object('link', jsonb_build_object('id', pg_temp.lid('w4')), 'removed', true),
-  'removing a link answers its ID and removed: true'
+  (select a - 'page' from removed),
+  jsonb_build_object('link', jsonb_build_object('id', pg_temp.lid('w4')), 'removed', true, 'purge', jsonb_build_object('account', null, 'names', '[]'::jsonb, 'directory', false)),
+  'removing a link answers its ID, removed: true and a purge that clears nothing'
 );
 select is(
   (select count(*)::integer from identity.placements p where p.link_id = pg_temp.lid('w4')::uuid), 0, 'its placements go with it'

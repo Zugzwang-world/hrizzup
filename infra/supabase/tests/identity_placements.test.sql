@@ -7,7 +7,7 @@ begin;
 create extension if not exists pgtap with schema extensions;
 set local search_path = extensions, public;
 
-select plan(60);
+select plan(61);
 
 -- Runs one query as the app's own role, signed in as `account` (null: nobody), with `api_key` as the key that signed the
 -- request (null: none), and gives back its one value as text.
@@ -218,10 +218,16 @@ select pg_temp.place('root', 'c', 'a');
 select is(pg_temp.order_of('root') || ' / ' || pg_temp.positions('root'), 'd e c a b / 0,1,2,3,4', 'an element that was taken off comes back where it is put');
 
 -- The answer
+create temporary table placed on commit drop as select pg_temp.place('root', 'c') as a;
 select is(
-  (select array_agg(k order by k) from jsonb_object_keys(pg_temp.place('root', 'c')) k),
-  array['link_id', 'page', 'placements'],
-  'the answer holds the link, the element IDs in order, and the page''s draft revision'
+  (select array_agg(k order by k) from placed, jsonb_object_keys(placed.a) k),
+  array['link_id', 'page', 'placements', 'purge'],
+  'the answer holds the link, the element IDs in order, the page''s draft revision and the purge list'
+);
+select is(
+  (select a -> 'purge' from placed),
+  jsonb_build_object('account', null, 'names', '[]'::jsonb, 'directory', false),
+  '... the purge clearing nothing, as for any draft change'
 );
 create temporary table moved on commit drop as select pg_temp.place('root', 'c', 'd') as a;
 select is(
@@ -283,8 +289,8 @@ select is(
 );
 select is(
   (select array_agg(k order by k) from jsonb_object_keys(pg_temp.q(1, format('identity.set_placement_layout(%s, %L, %L, %L::jsonb)', pg_temp.rid(), pg_temp.f('root'), pg_temp.id('a'), '{}'))) k),
-  array['element_id', 'link_id', 'page'],
-  'the layout call answers the link, the element and the draft revision, and not the layout'
+  array['element_id', 'link_id', 'page', 'purge'],
+  'the layout call answers the link, the element, the draft revision and the purge list, and not the layout'
 );
 select is(pg_temp.layout_of('root', 'a'), '{}'::jsonb, '(it set the layout to an empty object)');
 select pg_temp.unplace('second', 'a');
@@ -332,7 +338,7 @@ select is(
 -- Taking an element off a link
 select is(
   (select array_agg(k order by k) from jsonb_object_keys(pg_temp.unplace('root', 'e')) k),
-  array['link_id', 'page', 'placements'],
+  array['link_id', 'page', 'placements', 'purge'],
   'taking an element off a link answers as placing does'
 );
 select is(pg_temp.order_of('root') || ' / ' || pg_temp.positions('root'), 'a c d b / 0,1,2,3', '... and the link is dense');
