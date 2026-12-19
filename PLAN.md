@@ -1,6 +1,6 @@
 # Hrizzup: Plan and order of work
 
-**This is the single source of truth.** If anything disagrees with it, this file wins. The founder locked this plan on 19 December 2026. It replaced the first plan (news, prediction markets and a Bitcoin perp), which is kept as [docs/history/plan-v1.md](docs/history/plan-v1.md). The first build's code lives on in the private archive `Zugzwang-world/hrizzup-v1`. Code comments that cite "PLAN.md step N" from before the reset refer to that file; section 7 lists which of its steps still describe the kept base.
+**This is the single source of truth.** If anything disagrees with it, this file wins. The founder locked this plan on 19 December 2026. It replaced the first plan (news, prediction markets and a Bitcoin perp), which is kept as [docs/history/plan-v1.md](docs/history/plan-v1.md). The first build's code lives on in the archive `Zugzwang-world/hrizzup-v1`. Code comments that cite "PLAN.md step N" from before the reset refer to that file; section 7 lists which of its steps still describe the kept base.
 
 ## 1. What we're building
 

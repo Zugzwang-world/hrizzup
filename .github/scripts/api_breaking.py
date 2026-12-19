@@ -23,8 +23,10 @@ One allowance, once: the founder's decision of 19 December 2026 (the decision ca
 project thread) lets the v1 calls of the retired product leave the public API, since the API never
 had an outside user. RETIRED_V1_CALLS names them, exactly: main's file is read without them, and
 only when the pull request's file doesn't have them either, so removing them passes, while changing
-one that stays is checked as before, and removing any other call still fails. Once main's file no
-longer has them the allowance does nothing, and a later pull request may delete it.
+one that stays is checked as before, and removing any other call still fails. It applies only while
+main's file still holds all 19: once main lacks any one of them the allowance does nothing for good,
+so a later pull request that brings one of those calls back as v1 can't then remove it, and a later
+pull request may delete the allowance.
 
 On GitHub's Quick checks oasdiff must be there (the job installs it); on this Mac, without it,
 the check says so and skips. Before main has a file there's nothing to compare. Python's
@@ -151,7 +153,12 @@ def without_retired(base, head):
     """A copy of main's document without the RETIRED_V1_CALLS that the pull request's document
     doesn't have either, and without the paths they leave with no operation; and the pairs it left
     out, sorted. A retired call the pull request still has stays in, so a change to it is compared
-    as for any v1 call. The documents given are left as they were."""
+    as for any v1 call. The allowance is one-time: only while main's document still holds all 19 of
+    them (once any one is gone from main, the reset has happened, so a call brought back as v1 is
+    an ordinary v1 call), otherwise a copy of main's document as it is and nothing left out. The
+    documents given are left as they were."""
+    if not RETIRED_V1_CALLS <= set(operations(base)):
+        return copy.deepcopy(base), []
     out = copy.deepcopy(base)
     kept = operations(head)
     left = []

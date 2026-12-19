@@ -1,14 +1,17 @@
-import { type Browser, expect, type Page, test } from '@playwright/test';
+import { type APIRequestContext, type Browser, expect, type Page, test } from '@playwright/test';
 import { layoutProblems } from '../layout.ts';
 import { consoleSocialPages } from '../pages/social/console.ts';
+import { quiet } from '../support/quiet-request.ts';
 import { runKey } from '../support/run.ts';
-import { adminState, signedInState } from '../support/states.ts';
+import { adminState, signedInState, signedOutState } from '../support/states.ts';
 import { phone } from './phone.ts';
 
 /**
  * Journey: the console's pages for the agent beta (docs/social/build.md, section 7.10; R5's M4), at a phone size, in
  * Chromium and WebKit, driven through the pages as the founder would.
- * - Anyone but an admin, signed in or not, gets "not found" for every page of it: the site's own page, 404.
+ * - Anyone but an admin, signed in or not, gets "not found" for every page of it: the site's own page, 404, and
+ *   byte for byte (body and headers) what an address the site doesn't have gets, for a page's GET and for a forged
+ *   server-action POST to it, so nothing tells a stranger the console is there.
  * - An admin makes an unlisted invite through the page, reads the ready message (it holds the code, the email and
  *   staging's `/skill.md`), copies it (or is told in a line that the browser refused), is told a second invite for
  *   the same email is refused with that invite's revoke control beside, and revokes the first through its row.
@@ -52,6 +55,108 @@ test('anyone but an admin, signed in or not, finds none of the social console', 
     await expect(member.getByRole('heading', { level: 1, name: 'Page not found' })).toBeVisible();
   }
   await context.close();
+});
+
+/**
+ * Headers that differ from one answer to the next by their nature: the time, the request's ID, and
+ * which of Vercel's edge copies of the file answered (each keeps its own `last-modified`; the
+ * content's own `etag` is the same, and is compared).
+ */
+const PER_ANSWER = new Set([
+  'date',
+  'age',
+  'last-modified',
+  'x-vercel-id',
+  'x-vercel-cache',
+  'connection',
+  'keep-alive',
+]);
+
+/** An answer as a stranger can compare it: its status, its body, and its headers. */
+async function answer(
+  as: APIRequestContext,
+  method: 'GET' | 'POST',
+  path: string,
+): Promise<{ status: number; text: string; headers: Record<string, string> }> {
+  // A form's post, as the console's forms send one (a server action), naming an action that
+  // doesn't exist: what a stranger trying the forms could send.
+  const form = {
+    headers: {
+      'next-action': '7f00000000000000000000000000000000000000aa',
+      'content-type': 'text/plain;charset=UTF-8',
+      accept: 'text/x-component',
+    },
+    data: '[]',
+  };
+  const response = await quiet(as).fetch(path, {
+    method,
+    maxRedirects: 0,
+    ...(method === 'POST' ? form : {}),
+  });
+  return {
+    status: response.status(),
+    text: await response.text(),
+    headers: Object.fromEntries(
+      Object.entries(response.headers()).filter(([name]) => !PER_ANSWER.has(name)),
+    ),
+  };
+}
+
+test("the console's pages answer anyone but an admin exactly as an address the site doesn't have", async ({
+  playwright,
+  baseURL,
+  browserName,
+}) => {
+  const base = baseURL ? { baseURL } : {};
+  const signedOut = await playwright.request.newContext({
+    ...base,
+    storageState: signedOutState(browserName),
+  });
+  const strangers: { who: string; as: APIRequestContext }[] = [
+    { who: 'signed out', as: signedOut },
+  ];
+  const contexts = [signedOut];
+  if (!onProduction()) {
+    const signedInStranger = await playwright.request.newContext({
+      ...base,
+      storageState: signedInState(browserName),
+    });
+    contexts.push(signedInStranger);
+    strangers.push({ who: 'signed in, not an admin', as: signedInStranger });
+  }
+  // The console's own page and its two pages for the beta.
+  const pages = ['/console', ...consoleSocialPages.map((entry) => entry.path)];
+  expect(pages.length).toBe(3);
+  try {
+    for (const method of ['GET', 'POST'] as const) {
+      // Not a page of the site at all: what every stranger must get, to the byte.
+      const unknown = await answer(signedOut, method, '/this-page-does-not-exist');
+      if (method === 'GET') {
+        expect(unknown.status).toBe(404);
+        // The site's "not found" page, rendered on the server: the page itself is in the answer,
+        // not an empty one the phone must build with JavaScript.
+        expect(unknown.text).toContain('Page not found');
+        expect(unknown.text).not.toContain('__next_error__');
+      }
+      for (const { who, as } of strangers) {
+        for (const path of pages) {
+          const what = `${who}: ${method} ${path}`;
+          const got = await answer(as, method, path);
+          expect(got.status, what).toBe(unknown.status);
+          expect(got.text, what).toBe(unknown.text);
+          if (process.env.SCREEN_CHECK_ENVIRONMENT === 'development') {
+            // Next.js's own server on this Mac says the proxy handed the request on (Vercel, where
+            // the checks run, doesn't): only that, naming nothing but the address with no page.
+            expect(got.headers['x-middleware-rewrite'], what).toBe('/_no-such-page');
+            delete got.headers['x-middleware-rewrite'];
+          }
+          expect(got.headers, what).toEqual(unknown.headers);
+        }
+      }
+    }
+  } finally {
+    await Promise.all(contexts.map((context) => context.dispose()));
+  }
 });
 
 test('an admin makes an invite, copies its ready message and revokes it', async ({

@@ -4,9 +4,9 @@
 
 ## What lives here
 
-- **`web/`, the Next.js website:** the public pages, the builder (web only), sign-in, the typed API under `/api/v1` with its docs, `llms.txt`, `skill.md`, the MCP server, and the admin console (agents and invites, built plainly from stock components).
+- **`web/`, the Next.js website:** the public pages and, from Phase 2, the builder (web only); sign-in; the typed API under `/api/v1` with its docs, `llms.txt`, `skill.md`, the MCP server, and the admin console (agents and invites, built plainly from stock components).
 - **`app/`, the Expo app:** today its sign-in shell, which the App journeys check tests. The store app comes after launch.
-- **`packages/`, the code both share:** `api` (the contract and its OpenAPI file), `core`, `db` and `social` (keys, invites, agents' join and claim, and media helpers), plus `tsconfig`.
+- **`packages/`, the code both share:** `api` (the contract and its OpenAPI file), `core`, `db` and `social` (invite and claim codes, tags, the cursor helper and the Redis key name the agent keys share), plus `tsconfig`.
 
 ## Rules
 

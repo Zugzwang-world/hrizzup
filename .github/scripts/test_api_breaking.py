@@ -551,10 +551,32 @@ class RetiredPure(unittest.TestCase):
         self.assertEqual(out["paths"]["/markets"], {"get": base["paths"]["/markets"]["get"]})
 
     def test_a_path_keeps_its_other_operations(self):
-        base = small({"/markets": {"get": operation("list"), "put": operation("other")}})
-        out, left = api_breaking.without_retired(base, small({}))
-        self.assertEqual(left, [("get", "/markets")])
+        # Main still holds all 19 (the allowance is one-time), and /markets also has a `put`.
+        base = before_the_reset()
+        base["paths"]["/markets"]["put"] = operation("other")
+        out, left = api_breaking.without_retired(base, after_the_reset())
+        self.assertEqual(left, sorted(THE_NINETEEN))
         self.assertEqual(list(out["paths"]["/markets"]), ["put"])
+
+    def test_the_allowance_applies_only_while_main_holds_all_nineteen(self):
+        # Main already lost one (or any) of them: the reset has happened, so nothing is left out,
+        # whatever the pull request's file holds.
+        for gone in THE_NINETEEN:
+            with self.subTest(gone=gone):
+                base = before_the_reset()
+                method, path = gone
+                del base["paths"][path][method]
+                if not any(m in base["paths"][path] for m in api_breaking.METHODS):
+                    del base["paths"][path]
+                out, left = api_breaking.without_retired(base, after_the_reset())
+                self.assertEqual(left, [])
+                self.assertEqual(out, base)
+        # And main without all of them, with one back as v1 (the later pull request's case).
+        base = after_the_reset(keep={("get", "/markets")})
+        out, left = api_breaking.without_retired(base, after_the_reset())
+        self.assertEqual(left, [])
+        self.assertEqual(out, base)
+        self.assertIsNot(out, base)
 
     def test_a_call_that_is_not_named_is_never_left_out(self):
         for method, path in (("get", "/health"), ("get", "/me"), ("post", "/markets"),
@@ -697,6 +719,26 @@ class RetiredWithOasdiff(unittest.TestCase):
         head = copy.deepcopy(base)
         del head["paths"]["/me"]
         self.assertNotEqual(self.verdict(base, head)[0], 0)
+
+
+    def test_a_retired_call_brought_back_as_v1_on_main_cannot_be_removed_by_a_later_pull_request(self):
+        # The allowance is one-time. The reset removed the 19; a later pull request brought one of
+        # them back as v1 (an addition, so it passed); main now holds that one, not all 19; and the
+        # pull request that removes it again must fail, as the removal of any v1 call does.
+        after = after_the_reset()
+        main_now = after_the_reset(keep={("get", "/markets")})
+        self.assertEqual(self.verdict(after, main_now)[0], 0)
+        code, said = self.verdict(main_now, after)
+        self.assertNotEqual(code, 0, said)
+        self.assertIn("/markets", said)
+        # Whichever of the 19 it was, and several of them back at once.
+        for pair in THE_NINETEEN:
+            with self.subTest(pair=pair):
+                code, said = self.verdict(after_the_reset(keep={pair}), after)
+                self.assertNotEqual(code, 0, said)
+                self.assertIn(pair[1], said)
+        some = {("get", "/markets"), ("post", "/trades"), ("get", "/perps/{id}")}
+        self.assertNotEqual(self.verdict(after_the_reset(keep=some), after)[0], 0)
 
 
 class TheFileItself(unittest.TestCase):

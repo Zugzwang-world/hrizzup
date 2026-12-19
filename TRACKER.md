@@ -12,7 +12,7 @@ Last updated: 19 December 2026
 
 | # | Milestone | Done-test | Status |
 |---|---|---|---|
-| P0.1 | Copy the first build into the private archive `Zugzwang-world/hrizzup-v1` | The copy holds all 214 commits of `main` and `staging`, and its files are identical to the original | done, 19 Dec 2026 (pushed and compared; no pull request needed) |
+| P0.1 | Copy the first build into the archive `Zugzwang-world/hrizzup-v1` | The copy holds all 214 commits of `main` and `staging`, and its files are identical to the original | done, 19 Dec 2026 (pushed and compared; no pull request needed) |
 | P0.2 | Stop the retired scheduled jobs (M1 in [docs/reset/database.md](docs/reset/database.md)) | Fresh database: only `cron-history` and `daily-tidy` scheduled; the five retired job functions gone; every database test passes | building: [#220](https://github.com/Zugzwang-world/hrizzup/pull/220) |
 | P0.3 | Remove the retired code, tests and docs; this plan and tracker; the working rules ([docs/reset/code-removal.md](docs/reset/code-removal.md)) | Every check green; the code calls only the 29 kept database calls; staging still signs in, makes keys, joins and claims agents, and uploads | building |
 | P0.4 | Retire the old database (M2) | Fresh database and staging hold exactly the kept set; sign-up no longer runs a trigger of ours | waiting (after P0.3's Staging run is green) |
