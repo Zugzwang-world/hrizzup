@@ -5,8 +5,8 @@
 -- The console's calls run as the app's own role with an account signed in, the way the server's
 -- database helper (@hrizzup/db) runs them, through pg_temp.as_app() below; the rules that wait for
 -- the commit are run on the spot with `set constraints all immediate`. Markets with real trades
--- are settled in product/packages/markets (its *.db.test.ts files), and the records the markets
--- give are checked against the agreement in tests/agreement/markets.test.ts.
+-- were settled in product/packages/markets, and the records the markets give were checked against
+-- the agreement in tests/agreement/markets.test.ts (both removed in the reset).
 begin;
 create extension if not exists pgtap with schema extensions;
 set local search_path = extensions, public;

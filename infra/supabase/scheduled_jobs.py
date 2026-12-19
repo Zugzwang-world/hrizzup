@@ -31,9 +31,7 @@ import re
 import subprocess
 import sys
 import time
-
-sys.path.insert(0, os.path.dirname(os.path.abspath(__file__)))
-import perps_jobs  # noqa: E402  (the psql call, the failure and the variables: the same for every job's setup)
+import urllib.parse
 
 ENVIRONMENTS = ("staging", "production", "local")
 DEFAULT_WAIT = 180
@@ -46,8 +44,65 @@ NOTE = "docs/research/cron-missed-jobs.md"
 # second run likely to pass, and the note says what to read when it doesn't.
 RE_RUN = f" Re-run the workflow once; if the same job fails again, see 'If 2c or 4d fails' in {NOTE}."
 SEE_NOTE = f" See 'If 2c or 4d fails' in {NOTE}."
+ROOT_CERT = os.path.join(os.path.dirname(os.path.abspath(__file__)), "supabase-root-2021-ca.crt")
 
-# Every job the connecting role owns, saved again as it is (the shape social_setup.py ran on staging). It
+
+def fail(message):
+    sys.exit(f"FAILED: {message}")
+
+
+def connection(address):
+    """The address (from database_url.py) as libpq's own variables, so neither it nor its password
+    is ever on a command line."""
+    parts = urllib.parse.urlsplit(address)
+    if parts.scheme not in ("postgres", "postgresql") or not parts.hostname:
+        fail("DATABASE_ADDRESS is not a Postgres address")
+    env = {
+        "PGHOST": parts.hostname,
+        "PGPORT": str(parts.port or 5432),
+        "PGUSER": urllib.parse.unquote(parts.username or ""),
+        "PGPASSWORD": urllib.parse.unquote(parts.password or ""),
+        "PGDATABASE": urllib.parse.unquote(parts.path.lstrip("/")) or "postgres",
+    }
+    mode = urllib.parse.parse_qs(parts.query).get("sslmode")
+    if mode:
+        env["PGSSLMODE"] = mode[-1]
+    return env
+
+
+def psql_major(run=subprocess.run):
+    """psql's major version: `\\bind` needs 16 or later."""
+    found = re.search(r"(\d+)(?:\.\d+)?", run(["psql", "--version"], capture_output=True, text=True).stdout)
+    return int(found.group(1)) if found else 0
+
+
+def psql(sql, run=subprocess.run):
+    """Runs SQL on the database in DATABASE_ADDRESS (from database_url.py), given on psql's input.
+    Returns the output."""
+    address = os.environ.get("DATABASE_ADDRESS", "")
+    if not address:
+        fail("DATABASE_ADDRESS is not set: run this through infra/supabase/database_url.py run session")
+    if psql_major(run) < 16:
+        fail("psql 16 or later is needed (for \\bind)")
+    env = {k: v for k, v in os.environ.items() if k != "DATABASE_ADDRESS"}
+    env.update(connection(address))
+    env.setdefault("PGSSLMODE", "verify-full")
+    env.setdefault("PGSSLROOTCERT", ROOT_CERT)
+    result = run(["psql", "--no-psqlrc", "-q", "-A", "-t", "-v", "ON_ERROR_STOP=1"],
+                 input=sql, capture_output=True, text=True, env=env)
+    if result.returncode != 0:
+        # The server's message names the statement, whose text holds no value: they're bound.
+        fail(f"psql failed (exit {result.returncode}): {result.stderr.strip().splitlines()[-1:]}")
+    return result.stdout
+
+
+def variables(**named):
+    """psql variables, on psql's input only (never a command line), each used through `\\bind`,
+    unquoted: each is a plain word (the address, the secret's letters and digits, a hex digest)."""
+    return "".join(f"\\set {name} '{value}'\n" for name, value in named.items())
+
+
+# Every job the connecting role owns, saved again as it is (the shape the retired social setup ran on staging). It
 # answers how many rows it saved, not how many reloads happened: only the check proves the reload.
 RESAVE = """
 select count(*) from cron.job j, lateral (select cron.alter_job(j.jobid, active := j.active)) s
@@ -231,7 +286,7 @@ def poll_until_done(environment, command, since, wait, run, sleep, clock):
         if waited > 0:
             sleep(waited)
         elapsed = clock() - started
-        read = read_poll(perps_jobs.psql(perps_jobs.variables(since=since) + POLL_SQL, run))
+        read = read_poll(psql(variables(since=since) + POLL_SQL, run))
         if read is None:
             return unreadable(environment, "the look at cron.job_run_details")
         jobs, stale = read
@@ -266,7 +321,7 @@ def main(argv, run=subprocess.run, sleep=time.sleep, clock=time.monotonic):
     command, environment, wait = parsed
     if command == "reload":
         sleep(SETTLE)
-        opened = read_opening(perps_jobs.psql(RESAVE + ROLES + SINCE, run), 3)
+        opened = read_opening(psql(RESAVE + ROLES + SINCE, run), 3)
         if opened is None:
             return unreadable(environment, "the re-save")
         saved, role, others, since = opened
@@ -283,7 +338,7 @@ def main(argv, run=subprocess.run, sleep=time.sleep, clock=time.monotonic):
             print(f"{environment}: no scheduled jobs")
             return 0
     else:
-        opened = read_opening(perps_jobs.psql(ROLES + SINCE, run), 2)
+        opened = read_opening(psql(ROLES + SINCE, run), 2)
         if opened is None:
             return unreadable(environment, "the clock")
         since = opened[3]

@@ -1,7 +1,5 @@
-import { social as examples } from '@hrizzup/api/examples';
 import type { APIRequestContext } from '@playwright/test';
 import { describe, expect, it } from 'vitest';
-import { runAgent } from '../../../../examples/agent/agent.ts';
 import { type NotedAgent, noteRegistration, revokeAgentKeys } from './agent-clean-up.ts';
 import { call, callWith, fetchThrough, noAnswer, quietly } from './quiet-request.ts';
 
@@ -97,34 +95,28 @@ describe('a request that throws', () => {
     });
   });
 
-  it('reaches the example agent as a network failure: its write is sent again with the same request ID, and nothing prints a secret', async () => {
-    const stand = context([
-      callLogOf('POST', 'https://x.test/api/v1/social/agents'),
-      { status: 201, text: JSON.stringify(examples.agents.registration) },
-    ]);
-    const joined = await runAgent({
-      mode: 'join',
-      inviteCode: 'hz-test-test-test-test',
-      handle: 'test_agent',
-      name: 'Test Agent',
-      api: 'https://x.test/api/v1',
-      fetch: fetchThrough(stand.as),
-      log: () => {},
+  it('carries the standard `fetch` over a request context: it answers, and a failure to get an answer is a quiet TypeError, as `fetch` makes it', async () => {
+    const address = 'https://x.test/api/v1/social/agents';
+    const stand = context([{ status: 201, text: '{"ok":true}' }]);
+    const answer = await fetchThrough(stand.as)(address, {
+      method: 'POST',
+      headers: { authorization: `Bearer ${KEY}` },
+      body: '{"a":1}',
     });
-    expect(joined.handle).toBe('test_agent');
-    expect(stand.sent).toHaveLength(2);
-    expect(stand.sent[1]?.data).toEqual(stand.sent[0]?.data);
-    // Twice, and the agent that gave up would throw the quiet error, not Playwright's.
-    const lost = context([callLogOf('POST', 'https://x.test/api/v1/social/agents')]);
-    const failure = await runAgent({
-      mode: 'join',
-      inviteCode: 'hz-test-test-test-test',
-      handle: 'test_agent',
-      name: 'Test Agent',
-      api: 'https://x.test/api/v1',
-      fetch: fetchThrough(lost.as),
-      log: () => {},
-    }).catch((error: unknown) => error);
+    expect(answer.status).toBe(201);
+    expect(await answer.json()).toEqual({ ok: true });
+    expect(stand.sent).toHaveLength(1);
+    expect(stand.sent[0]).toMatchObject({
+      url: address,
+      method: 'POST',
+      data: '{"a":1}',
+      headers: { authorization: `Bearer ${KEY}` },
+    });
+    // A client that sees a TypeError sends its write again, as it would for the standard `fetch`.
+    const lost = context([callLogOf('POST', address)]);
+    const failure = await fetchThrough(lost.as)(address, { method: 'POST', body: '{}' }).catch(
+      (error: unknown) => error,
+    );
     expect(failure).toBeInstanceOf(TypeError);
     expect((failure as Error).message).toBe('POST /api/v1/social/agents got no answer');
     expect(tellsSecrets(failure)).toBe(false);

@@ -17,7 +17,7 @@ You are the **builder** in a Hrizzup relay's role team (CLAUDE.md, "How relays r
 ## Rules (CLAUDE.md applies in full; these come up most)
 
 - **Database changes land first,** in their own pull request, adding only; never rename, change or delete a migration already on `main`; every table has row-level security; name the newest migration in `infra/supabase/newest-migration.txt`.
-- **The agreement's definitions are the only definitions** of its shapes and lists; after changing one, run `pnpm --filter @hrizzup/agreement readme` and `pnpm --filter @hrizzup/agreement types`.
+- **The public API's contract is the only definition** of its calls' shapes (`product/packages/api`); after changing one, run `pnpm --filter @hrizzup/api routes` and `pnpm --filter @hrizzup/api openapi`.
 - **Never loosen a check, a budget or the ruleset, and never delete, skip or weaken a test,** to get a change through.
 - **The repository is public:** nothing secret or personal in any file, test data or commit message.
 - Follow the caching and speed rules, and make every screen fit every size (CLAUDE.md, "Performance and caching" and "Screens fit every device").

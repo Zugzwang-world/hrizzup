@@ -5,7 +5,7 @@
 #   SITE_URL   # local runs answer on http://localhost:3000, not staging's address
 
 REDIS_KEY_PREFIX   # local runs share staging's Redis database; "dev" keeps their keys apart from staging's "stg" (blueprint section 14, Redis)
-PERP_JOBS_SECRET   # local runs use the slot's own database, whose schedule never calls staging: their own secret, never staging's
-SOCIAL_JOBS_SECRET # local runs use the slot's own database, whose schedule never calls staging: their own secret, never staging's
-WORKERS_AI_TOKEN   # empty on purpose: with no token the reader agent's provider is the local stub, so this Mac never spends the shared free allowance (build.md 7.7)
-WORKERS_AI_ACCOUNT_ID # dev's token can't write a reference to a new staging key; local runs never call Workers AI (no token), so dev holds its own copy of the same account ID
+PERP_JOBS_SECRET   # (retired in the reset) local runs use the slot's own database, whose schedule never calls staging: their own secret, never staging's
+SOCIAL_JOBS_SECRET # the visitor limits' key (product/web/lib/social/limits.ts): local runs use their own value, never staging's
+WORKERS_AI_TOKEN   # (retired in the reset) empty on purpose, so this Mac never spends the shared free allowance
+WORKERS_AI_ACCOUNT_ID # (retired in the reset) dev's token can't write a reference to a new staging key, so dev holds its own copy of the same account ID

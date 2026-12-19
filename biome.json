@@ -8,9 +8,6 @@
   "files": {
     "includes": [
       "product/**",
-      "agreement/**",
-      "!agreement/README.md",
-      "!agreement/src/types.generated.ts",
       "!product/packages/api/src/contract.routes.json",
       "!product/packages/api/openapi.json",
       "infra/supabase/package.json",

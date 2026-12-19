@@ -2,7 +2,8 @@
 -- request against a fresh database built from the migrations: the content store's tables exist,
 -- each locked like every table, with no policy and no right for any role but their owner, so
 -- nothing but a migration can write to them, read them or fill them yet (PLAN.md step 1.9). The
--- agreement's records and rules are tested in tests/agreement/. Rolled back.
+-- agreement's records and rules were tested in tests/agreement/, which went with the agreement's
+-- package in the reset; tests/building_blocks.test.sql pins what kept columns use. Rolled back.
 begin;
 create extension if not exists pgtap with schema extensions;
 set local search_path = extensions, public;

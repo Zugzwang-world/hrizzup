@@ -18,7 +18,7 @@ You are the **reviewer** in a Hrizzup relay's role team (CLAUDE.md, "How relays 
   - nothing secret or personal in the public repository: files, test data, commit messages, check output;
   - caching and speed: the layers, every Redis key with the environment first and an expiry, no one user's private data in a shared cache, batched trips, no repeated small queries;
   - every screen size (320 to 2560 pixels wide, Chromium and WebKit, 200% text at phone widths);
-  - the agreement as the only definition of its shapes.
+  - the public API's contract (`product/packages/api`) as the only definition of its calls' shapes.
 - **Correctness:** bugs, security, races and retries, exact decimals in money and the books.
 
 ## Boundaries

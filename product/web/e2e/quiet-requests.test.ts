@@ -1,3 +1,4 @@
+import { execFileSync } from 'node:child_process';
 import { readdirSync, readFileSync, statSync } from 'node:fs';
 import { join, relative } from 'node:path';
 import ts from 'typescript';
@@ -44,6 +45,32 @@ function files(folder: string, name: RegExp): string[] {
 }
 
 const normal = (path: string) => path.replaceAll('\\', '/');
+
+/** Files the walk above must find, whatever else it does: the journeys' setup, three journeys and the page list. */
+const ANCHORS = [
+  'global-setup.ts',
+  'journeys/api.spec.ts',
+  'journeys/sign-in.spec.ts',
+  'journeys/mcp.spec.ts',
+  'pages.ts',
+];
+
+/**
+ * Every TypeScript file under e2e that git knows (tracked, or new and not ignored), by git's own listing,
+ * which shares nothing with the walk in `files`: the two must agree, so a walk that finds nothing, or
+ * misses a folder, fails here.
+ */
+function listedByGit(): string[] {
+  const names = execFileSync(
+    'git',
+    ['ls-files', '--cached', '--others', '--exclude-standard', '-z', '--', '*.ts'],
+    { cwd: E2E, encoding: 'utf8' },
+  );
+  return names
+    .split('\0')
+    .filter(Boolean)
+    .map((name) => normal(join(E2E, name)));
+}
 
 type Send = {
   file: string;
@@ -230,7 +257,14 @@ describe('a journey sends every request through the quiet wrapper', () => {
   });
 
   it('cannot pass by finding nothing: it scans the journeys and sees every send the wrapper itself makes', () => {
-    expect(everyFile.length, 'the e2e files were found').toBeGreaterThan(50);
+    const found = everyFile.map((path) => normal(relative(E2E, path)));
+    for (const anchor of ANCHORS) {
+      expect(found, `the walk found ${anchor}`).toContain(anchor);
+    }
+    expect(
+      everyFile.map(normal).sort(),
+      "the walk found exactly the e2e TypeScript files git lists: none missed, none extra (a new journey's file counts once git sees it)",
+    ).toEqual(listedByGit().sort());
     const scanned = everyFile.filter((path) => program.getSourceFile(path) !== undefined);
     expect(scanned.length, 'the e2e files are in the program').toBe(everyFile.length);
     const inTheWrapper = sends.filter((send) => send.file === normal(QUIET));

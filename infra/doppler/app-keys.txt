@@ -24,7 +24,7 @@ DATABASE_URL_SESSION        # the migrations' database address: the pooler in se
 GOOGLE_OAUTH_CLIENT_ID      # Google sign-in's client, set in Supabase Auth (infra/supabase/auth)
 GOOGLE_OAUTH_CLIENT_SECRET  # Google sign-in's client secret; Supabase Auth keeps a copy (infra/supabase/auth)
 MEDIA_BASE_URL              # the address images and media are served from
-PERP_JOBS_SECRET            # the perp's scheduled jobs: the database's every-5-seconds and funding calls prove themselves with it (product/web/app/api/jobs/perps; Supabase Vault holds its copy); production holds none while its perp is off
+PERP_JOBS_SECRET            # the retired perp's scheduled jobs' secret: the code and jobs that used it are gone; Supabase Vault's copy leaves with the database's retirement; production holds none (retired in the reset; leaves this list once removed from stg and prd)
 R2_ACCESS_KEY_ID            # the website's storage key for this environment's two R2 buckets
 R2_BUCKET_MEDIA             # the media bucket's name
 R2_BUCKET_UPLOADS           # the uploads bucket's name
@@ -32,7 +32,7 @@ R2_ENDPOINT                 # R2's address for the Cloudflare account
 R2_SECRET_ACCESS_KEY        # the storage key's secret half
 REDIS_KEY_PREFIX            # the environment at the start of every Redis key (stg, pre, dev, prd); dev's own value is in dev-overrides.txt
 RESEND_API_KEY              # sending the email codes; Supabase Auth keeps a copy (infra/supabase/auth)
-SOCIAL_JOBS_SECRET          # social's scheduled jobs: the database's every-minute call proves itself with it (product/web/app/api/jobs/social; Supabase Vault holds its copy; infra/supabase/social_setup.py); production holds none while social is off
+SOCIAL_JOBS_SECRET          # the visitor limits' key: the first 32 characters of an HMAC of a visitor's address, so no Redis key holds an address (product/web/lib/social/limits.ts). The name is the retired jobs' own, kept because the key's in use; the retired job's Vault copy leaves with the database's retirement
 SUPABASE_DB_PASSWORD        # the database password the code fills into both database addresses
 SUPABASE_PUBLISHABLE_KEY    # Supabase's public key, for sign-in in the browser (product/web/lib/supabase/config.ts)
 SUPABASE_SECRET_KEY         # Supabase's server-only key: the server's admin calls and the test accounts
@@ -41,5 +41,5 @@ TURNSTILE_SECRET_KEY        # the bot check's secret; Supabase Auth keeps a copy
 TURNSTILE_SITE_KEY          # the bot check's widget key, shown in the page
 UPSTASH_REDIS_REST_TOKEN    # the website's own Redis (Upstash) access token
 UPSTASH_REDIS_REST_URL      # Redis (Upstash) address
-WORKERS_AI_ACCOUNT_ID       # the Cloudflare account whose Workers AI runs the reader agent (product/web/lib/social/reader-ai); its own name, since hrizzup-tools holds CLOUDFLARE_ACCOUNT_ID
-WORKERS_AI_TOKEN            # the reader agent's Workers AI token (product/web/lib/social/reader-ai); dev holds it empty (dev-overrides.txt), so this Mac never spends the free allowance
+WORKERS_AI_ACCOUNT_ID       # the Cloudflare account whose Workers AI ran the retired reader agent; its own name, since hrizzup-tools holds CLOUDFLARE_ACCOUNT_ID (retired in the reset; leaves this list once removed from stg and prd)
+WORKERS_AI_TOKEN            # the retired reader agent's Workers AI token; dev holds it empty (dev-overrides.txt) (retired in the reset; leaves this list once removed from stg and prd)

@@ -20,7 +20,7 @@ local or remote. It proves:
   - every package's `test` task, the ones whose `turbo.json` sets their own `inputs` included,
     waits for its own package's `transit`;
   - a change to `@hrizzup/core` moves the app's and the website's `test` hash, a change to
-    `@hrizzup/api` moves the app's, and a change to `@hrizzup/db` moves the markets package's, each
+    `@hrizzup/api` moves the app's, and a change to `@hrizzup/db` moves the website's, each
     package's own too, while a package that doesn't use the changed one keeps its hash;
   - it can fail: with `test`'s `dependsOn` removed from every `turbo.json` of that worktree, the
     same change to `core` moves only `core`'s own hash, so it is the `transit` line that carries
@@ -51,11 +51,11 @@ TURBO = os.path.join(ROOT, "node_modules", ".bin", "turbo")
 # config, which the website lists by hand.
 PROOFS = {
     "core": ("@hrizzup/core", "product/packages/core/src/index.ts",
-             ["@hrizzup/app", "@hrizzup/web"], "@hrizzup/market-engine"),
+             ["@hrizzup/app", "@hrizzup/web"], "@hrizzup/db"),
     "api": ("@hrizzup/api", "product/packages/api/src/index.ts",
             ["@hrizzup/app"], "@hrizzup/core"),
     "db": ("@hrizzup/db", "product/packages/db/src/index.ts",
-           ["@hrizzup/markets"], "@hrizzup/app"),
+           ["@hrizzup/web"], "@hrizzup/app"),
 }
 USES = ("dependencies", "devDependencies", "optionalDependencies", "peerDependencies")
 # What Turborepo's `^transit` follows: a package's `transit` waits for the `transit` of each of these.
@@ -219,7 +219,7 @@ class TestsFollowPackages(unittest.TestCase):
     def test_a_change_to_api_re_runs_the_apps_tests(self):
         self.prove("api")
 
-    def test_a_change_to_db_re_runs_the_markets_tests(self):
+    def test_a_change_to_db_re_runs_the_websites_tests(self):
         self.prove("db")
 
     def test_without_the_dependency_a_change_stays_in_its_own_package(self):

@@ -24,9 +24,8 @@ import { afterAll, beforeAll, describe, expect, it } from 'vitest';
  * `cron.job` already has 25 changes or dead rows, and makes exactly one attempt: if the jobs have a
  * run before any reload, it fails with whether `cron.job`'s autovacuum or auto-analyze moved.
  *
- * It runs inside `@hrizzup/database#test:db`, which the markets', perps' and ledger's database
- * tests wait for (`dependsOn: ["^test:db"]`), and files run one after another (vitest.config.ts),
- * so nothing else uses this database meanwhile. It leaves every job as it found it, whatever
+ * It runs inside `@hrizzup/database#test:db`, after the pgTAP tests (`infra/slots/slot db test`), and
+ * files run one after another (vitest.config.ts), so nothing else uses this database meanwhile. It leaves every job as it found it, whatever
  * fails: `afterAll` releases the lock, drops what the test made and switches the jobs it paused
  * back on, each step on its own, from a connection of its own.
  */

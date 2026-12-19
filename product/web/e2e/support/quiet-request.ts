@@ -7,7 +7,7 @@ import type { APIRequestContext, APIResponse, Route } from '@playwright/test';
  * network fails, a timeout, a disposed context), and the reporters print that message into a check's public
  * log. So a request here that throws is caught and thrown again as a new `TypeError` that names only the
  * method and the path: no header, no address with a query, no cause. A caller that sees a failure to get any
- * answer (the example agent's `fetch`) treats a `TypeError` as a network failure, as the standard `fetch` makes
+ * answer (an agent's or a client's `fetch`) treats a `TypeError` as a network failure, as the standard `fetch` makes
  * it, so a write is sent again with the same request ID.
  *
  * Every journey's request goes through here (Round 6, R16, M5): `quiet(context)` and `quietRoute(route)` give a

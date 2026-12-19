@@ -1,7 +1,7 @@
 -- Tests for migrations/*_markets_books.sql (PLAN.md step 1.7b), run by the Database check on
 -- every pull request against a fresh database built from the migrations. Everything runs in a
 -- transaction that is rolled back, so nothing is left behind. The trades themselves, with
--- Manifold's maths, are tested in product/packages/ledger (its *.db.test.ts files).
+-- Manifold's maths, were tested in product/packages/ledger (removed in the reset).
 begin;
 create extension if not exists pgtap with schema extensions;
 set local search_path = extensions, public;

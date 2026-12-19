@@ -162,8 +162,8 @@ jobs:
       # The scheduled jobs' reload (step 4d) is this workflow's own commit's too: the commit being
       # released may predate it. Taken the way the key checks are (the checkout above fetched every
       # commit, so this workflow's own is there), into a folder of its own, never over the
-      # released commit's files. Its PGSSLROOTCERT, set in 4d, is what perps_jobs.py would
-      # otherwise look for beside itself, so these two files are enough.
+      # released commit's files. Its PGSSLROOTCERT, set in 4d, is what the script would otherwise
+      # look for beside itself, so this one file is enough.
       - name: The scheduled jobs' reload, from this workflow's own commit
         if: inputs.action == 'release'
         env:
@@ -171,7 +171,7 @@ jobs:
         run: |
           set -euo pipefail
           mkdir -p "$RUNNER_TEMP/job-checks"
-          git archive "$WORKFLOW_COMMIT" infra/supabase/scheduled_jobs.py infra/supabase/perps_jobs.py | tar -x -C "$RUNNER_TEMP/job-checks"
+          git archive "$WORKFLOW_COMMIT" infra/supabase/scheduled_jobs.py | tar -x -C "$RUNNER_TEMP/job-checks"
 
       - name: 1. The commit is on main and passed staging
         env:

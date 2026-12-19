@@ -19,7 +19,8 @@ runKey();
 export default defineConfig({
   testDir: './e2e',
   testMatch: '**/*.spec.ts',
-  // The steps' done-tests run by hand against staging, never in a check (playwright.done.config.ts).
+  // A step's done-test is run by hand against staging, never in a check: none lives under e2e/done/ today,
+  // and the check keeps leaving that folder out (e2e/config.test.ts pins it).
   testIgnore: '**/done/**',
   fullyParallel: true,
   forbidOnly: Boolean(process.env.CI),

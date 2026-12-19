@@ -37,9 +37,9 @@ export const count = z.number().int().min(0);
 /**
  * The control and invisible characters that no line or text of ours holds: the controls, and the
  * characters that draw nothing or turn the direction of text. Copied from the hand-over agreement's
- * building blocks (`agreement/definitions/common.schema.json`, `one_line` and `text`), which the
- * database's `agreement.passes_code_checks` keeps beside the code checks below. The agreement
- * package goes in the reset's part C, so these live here now.
+ * building blocks (`one_line` and `text`, whose package went in the reset), which the database's
+ * `agreement.passes_code_checks` keeps beside the code checks below: they live here now, and
+ * `infra/supabase/tests/building_blocks.test.sql` pins the database's side.
  */
 const CONTROLS = '\\u0000-\\u001f\\u007f-\\u009f';
 const INVISIBLE =
@@ -136,9 +136,9 @@ export const longText = (max: number, min = 1) =>
 // ---------------------------------------------------------------------------------------------
 
 /**
- * The categories, in the agreement's order (`agreement/definitions/lists.schema.json`, `category`).
- * Copied here because the agreement package goes in the reset's part C; the database's enum
- * `agreement.category` is what an agent's categories are checked against in the end.
+ * The categories, in the agreement's order (its `category` list, whose package went in the reset).
+ * Copied here; the database's enum `agreement.category` is what an agent's categories are checked
+ * against in the end.
  */
 export const categoryCodes = [
   'crypto',
@@ -153,7 +153,7 @@ export const categoryCodes = [
 
 /**
  * The places, across the tiers (`global`; `india`; `mumbai`, `delhi-ncr`, `bengaluru`), in the
- * agreement's order (`lists.schema.json`, `location`): the database's enum `agreement.location`.
+ * agreement's order (its `location` list): the database's enum `agreement.location`.
  */
 export const placeCodes = ['global', 'india', 'mumbai', 'delhi-ncr', 'bengaluru'] as const;
 

@@ -42,44 +42,44 @@ class TheRules(unittest.TestCase):
             self.assertEqual(order.lock_line(f.read()), order.newest(names))
 
     def test_a_migration_after_mains_newest_passes(self):
-        self.assertEqual(check(added=["20261109113000_ledger.sql"]), [])
+        self.assertEqual(check(added=["20261109113000_accounts.sql"]), [])
 
     def test_a_migration_not_after_mains_newest_is_told_to_rename(self):
         for ts in ("20261103120000", "20261102090000"):
-            found = check(main=[LOCK, "20261109110000_content.sql"], added=[f"{ts}_ledger.sql"])
+            found = check(main=[LOCK, "20261109110000_content.sql"], added=[f"{ts}_accounts.sql"])
             told = [p for p in found if "doesn't come after the newest migration on main" in p]
             self.assertEqual(len(told), 1, found)
             self.assertIn("20261109110000_content.sql", told[0])
             self.assertIn("rename it", told[0])
-            self.assertIn("20261109120000_ledger.sql", told[0])  # now, which is later
+            self.assertIn("20261109120000_accounts.sql", told[0])  # now, which is later
 
     def test_the_suggested_name_is_always_after_mains_newest(self):
         late = "20261109130000_content.sql"  # main's newest is an hour ahead of the clock
-        found = check(main=[LOCK, late], added=["20261109100000_ledger.sql"])
-        self.assertIn("20261109130100_ledger.sql", found[0])
+        found = check(main=[LOCK, late], added=["20261109100000_accounts.sql"])
+        self.assertIn("20261109130100_accounts.sql", found[0])
 
     def test_a_migration_already_on_main_is_never_renamed_changed_or_deleted(self):
         found = check(touched=[LOCK], added=["20261109113000_lock_every_table.sql"])
         self.assertTrue(any("already on main" in p and LOCK in p for p in found), found)
 
     def test_names_must_be_a_real_utc_timestamp_and_a_plain_name(self):
-        for bad in ("ledger.sql", "2026110911_ledger.sql", "20261309113000_ledger.sql",
-                    "20261109113000_Ledger.sql", "20261109113000-ledger.sql", "20261109113000_ledger.txt"):
+        for bad in ("accounts.sql", "2026110911_accounts.sql", "20261309113000_accounts.sql",
+                    "20261109113000_Accounts.sql", "20261109113000-accounts.sql", "20261109113000_accounts.txt"):
             found = check(added=[bad], lock=LOCK)
             self.assertTrue(any("a migration's name is its UTC timestamp" in p for p in found), bad)
 
     def test_two_migrations_never_share_a_timestamp(self):
         found = check(main=[LOCK, "20261109110000_content.sql"],
-                      added=["20261109113000_ledger.sql", "20261109113000_markets.sql"])
+                      added=["20261109113000_accounts.sql", "20261109113000_invites.sql"])
         self.assertTrue(any("share the timestamp 20261109113000" in p for p in found), found)
 
     def test_no_migration_may_claim_the_future(self):
-        self.assertEqual(check(added=["20261110110000_ledger.sql"]), [])  # 23 hours ahead
-        found = check(added=["20261111120000_ledger.sql"])
+        self.assertEqual(check(added=["20261110110000_accounts.sql"]), [])  # 23 hours ahead
+        found = check(added=["20261111120000_accounts.sql"])
         self.assertTrue(any("more than a day ahead" in p for p in found), found)
 
     def test_the_lock_names_the_newest_migration_when_one_is_added(self):
-        found = check(added=["20261109113000_ledger.sql"], lock=LOCK)
+        found = check(added=["20261109113000_accounts.sql"], lock=LOCK)
         self.assertTrue(any(order.NEWEST_FILE in p for p in found), found)
 
     def test_a_pull_request_without_migrations_isnt_held_to_the_lock(self):
@@ -141,13 +141,13 @@ class InARepository(unittest.TestCase):
         self.git("commit", "-q", "-m", f"{branch} (squashed)")
 
     def test_main_gaining_a_migration_stops_the_other_pull_request_until_it_is_renamed(self):
-        self.branch_with("ledger", "20261109100000_ledger.sql")
+        self.branch_with("accounts", "20261109100000_accounts.sql")
         self.branch_with("content", "20261109090000_content.sql")
         # Both pass while main's newest is the first migration.
-        self.assertEqual(self.run_check("ledger")[0], 0)
+        self.assertEqual(self.run_check("accounts")[0], 0)
         self.assertEqual(self.run_check("content")[0], 0)
 
-        self.squash_merge("ledger")
+        self.squash_merge("accounts")
         # The other pull request's checks passed, but it now conflicts with main on the lock's
         # line, so GitHub can't merge it as it is.
         merge = self.git("merge-tree", "--write-tree", "main", "content")
@@ -162,7 +162,7 @@ class InARepository(unittest.TestCase):
         self.git("commit", "-q", "-m", "content, rebased")
         code, text = self.run_check("content-rebased")
         self.assertEqual(code, 1)
-        self.assertIn("doesn't come after the newest migration on main, 20261109100000_ledger.sql", text)
+        self.assertIn("doesn't come after the newest migration on main, 20261109100000_accounts.sql", text)
         # Renamed after main's newest, with the lock updated: it passes, and merges cleanly.
         self.git("checkout", "-q", "content-rebased")
         self.git("mv", f"{order.MIGRATIONS}/20261109090000_content.sql",
@@ -176,14 +176,14 @@ class InARepository(unittest.TestCase):
         self.assertEqual(self.git("merge-tree", "--write-tree", "main", "content-rebased").returncode, 0)
 
     def test_a_pull_request_without_migrations_never_waits(self):
-        self.branch_with("ledger", "20261109100000_ledger.sql")
+        self.branch_with("accounts", "20261109100000_accounts.sql")
         self.git("checkout", "-q", "-b", "words", "main")
         with open(os.path.join(self.root, "README.md"), "w") as f:
             f.write("words\n")
         self.git("add", "-A")
         self.git("commit", "-q", "-m", "words")
         self.git("checkout", "-q", "main")
-        self.squash_merge("ledger")
+        self.squash_merge("accounts")
         self.assertEqual(self.git("merge-tree", "--write-tree", "main", "words").returncode, 0)
         self.assertEqual(self.run_check("words")[0], 0)
 
