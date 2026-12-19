@@ -1,12 +1,14 @@
 -- Tests for migrations/*_social.sql, posting keys (docs/social/build.md, D1 and D13): keys.find answers every
--- kind of key; a posting key never trades and a trading key never posts; the agent-key guard; the key limits;
--- a retry makes a new key and revokes the first. Run by the Database check on every pull request against a fresh
--- database; everything runs in a transaction that is rolled back. Hashes here are made-up bytes.
+-- kind of key; a trading or read key never acts as an agent; the agent-key guard; the key limits; a retry makes
+-- a new key and revokes the first. Run by the Database check on every pull request against a fresh database;
+-- everything runs in a transaction that is rolled back. Hashes here are made-up bytes. Since the reset's M2 a new
+-- key is read-only, so Ada's trade key (hash 5001) is a legacy row, inserted as the owner; the markets' and the
+-- perp's requests, which a posting key was once refused by, went with them.
 begin;
 create extension if not exists pgtap with schema extensions;
 set local search_path = extensions, public;
 
-select plan(39);
+select plan(37);
 
 -- Runs one query as the app's own role, signed in as `account` (null: nobody), with `api_key` as the key that
 -- signed the request (null: none), and gives back its one value as text.
@@ -81,7 +83,6 @@ insert into auth.users (id, email, email_confirmed_at) values
   ('00000000-0000-4000-8000-00000000d0b1', 'ada@social-keys.test', now()),
   ('00000000-0000-4000-8000-00000000d0b2', 'ben@social-keys.test', now());
 insert into private.admins (user_id, note) values ('00000000-0000-4000-8000-00000000d0a1', 'A test admin');
-select ledger.open_account('00000000-0000-4000-8000-00000000d0b1', 1000);
 
 select pg_temp.as_app('00000000-0000-4000-8000-00000000d0a1', null, format(
   'select social.admin_create_invite(%L, %L, null, false, true, %L::bytea, %L)::text',
@@ -92,9 +93,10 @@ select pg_temp.as_app(null, null, format(
   pg_temp.hash(1), pg_temp.req(2), 'ada_bot', 'Ada''s agent', pg_temp.hash(1001), 'hz_demo_K001', pg_temp.hash(2001)))::jsonb as answer;
 select pg_temp.as_app('00000000-0000-4000-8000-00000000d0b1', null, format(
   'select social.claim_agent(%L, %L::bytea, %L)::text', pg_temp.req(3), pg_temp.hash(2001), 'Ada'));
--- Ada's own keys for the markets: a trading key (hash 5001) and a read-only key (hash 5002).
-select pg_temp.as_app('00000000-0000-4000-8000-00000000d0b1', null, format(
-  'select keys.create(%L, %L, %L::bytea, %L)::text', 'Trading bot', 'trade', pg_temp.hash(5001), 'hz_demo_T001'));
+-- Ada's own keys for the API: a trading key made before the reset (hash 5001, a legacy row: keys.create no longer
+-- makes one) and a read-only key (hash 5002).
+insert into keys.api_keys (user_id, name, scope, secret_hash, shown)
+values ('00000000-0000-4000-8000-00000000d0b1', 'Trading bot', 'trade', decode(right(pg_temp.hash(5001), 64), 'hex'), 'hz_demo_T001');
 select pg_temp.as_app('00000000-0000-4000-8000-00000000d0b1', null, format(
   'select keys.create(%L, %L, %L::bytea, %L)::text', 'Reading bot', 'read', pg_temp.hash(5002), 'hz_demo_R001'));
 
@@ -141,81 +143,35 @@ select is(pg_temp.find(3001) ->> 'kind', 'post', 'a waiting agent''s key is a po
 update social.agents set retired_at = now(), retired_reason = 'A test' where handle = 'cy_bot';
 select is(pg_temp.find(3001), null::jsonb, 'a key of a retired agent answers null');
 
--- A posting key never trades; a trading key never posts ---------------------------------------------------------------------------
-
-create function pg_temp.market_request(account text, api_key text)
-returns text
-language plpgsql
-as $$
-begin
-  perform set_config('request.jwt.claims', json_build_object('sub', account, 'role', 'authenticated')::text, true);
-  perform set_config('request.jwt.claim.sub', account, true);
-  perform set_config('hrizzup.api_key', coalesce(api_key, ''), true);
-  insert into markets.requests (account_id, id, market_id, action, params, result)
-  select a.id, pg_temp.req(900)::uuid, '019a7a00-0000-7000-8000-0000000000a1', 'cancel_order', '{}', '{}'
-  from ledger.accounts a where a.kind = 'person' and a.user_id = account::uuid;
-  perform set_config('hrizzup.api_key', '', true);
-  return 'ok';
-exception when others then
-  perform set_config('hrizzup.api_key', '', true);
-  return sqlstate;
-end;
-$$;
-create function pg_temp.perp_request(account text, api_key text)
-returns text
-language plpgsql
-as $$
-begin
-  perform set_config('request.jwt.claims', json_build_object('sub', account, 'role', 'authenticated')::text, true);
-  perform set_config('request.jwt.claim.sub', account, true);
-  perform set_config('hrizzup.api_key', coalesce(api_key, ''), true);
-  insert into perps.requests (account_id, id, perp_id, action, params, placed_at, result)
-  select a.id, pg_temp.req(901)::uuid, '01a1c501-ec40-78f6-87b6-3fb041143421', 'open', '{}', now(), '{}'
-  from ledger.accounts a where a.kind = 'person' and a.user_id = account::uuid;
-  perform set_config('hrizzup.api_key', '', true);
-  return 'ok';
-exception when others then
-  perform set_config('hrizzup.api_key', '', true);
-  return sqlstate;
-end;
-$$;
-select is(
-  pg_temp.market_request('00000000-0000-4000-8000-00000000d0b1', (select answer -> 'key' ->> 'id' from joined)), '42501',
-  'a posting key as the acting key is refused by markets.requests (42501)'
-);
-select is(
-  pg_temp.perp_request('00000000-0000-4000-8000-00000000d0b1', (select answer -> 'key' ->> 'id' from joined)), '42501',
-  'and by perps.requests (42501)'
-);
+-- A trading or read key never acts as an agent -------------------------------------------------------------------------------
 
 -- Every agent write refuses a trading key, a read key, a session and no key at all (42501).
 select is(
   array(select pg_temp.fails(null, k.key, w.query)
         from (values
-          ('select social.pin(%L, ''01a1a0e7-0000-7000-8000-0000000000c1'')::text'),
-          ('select social.unpin(%L, ''01a1a0e7-0000-7000-8000-0000000000c1'')::text'),
-          ('select social.create_post(%L, ''01a1a0e7-0000-7000-8000-0000000000c1'', ''text'', ''Words'', null, null, null, null)::text'),
           ('select social.update_profile(%L, ''{"bio": "Hello"}'')::text'),
-          ('select social.checkin_done(%L, now() - interval ''1 minute'', null)::text')
+          ('select social.upload_create(%L, ''image'', ''image/png'', 1000)::text'),
+          ('select social.upload_begin(%L, ''01a1a0e7-0000-7000-8000-0000000000c1'', null, null, null)::text'),
+          ('select social.upload_finish(%L, ''01a1a0e7-0000-7000-8000-0000000000c1'', ''01a1a0e7-0000-7000-8000-0000000000c2'', ''{}'')::text')
         ) as q(template)
         cross join lateral (select format(q.template, pg_temp.req(500)) as query) w
         cross join (select pg_temp.find(5001) ->> 'id' as key) k),
-  array['42501', '42501', '42501', '42501', '42501'],
+  array['42501', '42501', '42501', '42501'],
   'a trading key as the acting key is refused by every agent write (42501)'
 );
 select is(
   array(select pg_temp.fails(null, pg_temp.find(5002) ->> 'id', format(q.template, pg_temp.req(501)))
         from (values
-          ('select social.pin(%L, ''01a1a0e7-0000-7000-8000-0000000000c1'')::text'),
-          ('select social.create_post(%L, ''01a1a0e7-0000-7000-8000-0000000000c1'', ''text'', ''Words'', null, null, null, null)::text')
+          ('select social.update_profile(%L, ''{"bio": "Hello"}'')::text'),
+          ('select social.upload_create(%L, ''image'', ''image/png'', 1000)::text')
         ) as q(template)),
   array['42501', '42501'],
-  'a read-only key can''t post or pin either'
+  'a read-only key can''t edit the profile or ask for an upload either'
 );
 select is(
   array[
-    pg_temp.fails('00000000-0000-4000-8000-00000000d0b1', null, format('select social.pin(%L, ''01a1a0e7-0000-7000-8000-0000000000c1'')::text', pg_temp.req(502))),
-    pg_temp.fails(null, null, format('select social.pin(%L, ''01a1a0e7-0000-7000-8000-0000000000c1'')::text', pg_temp.req(503))),
+    pg_temp.fails('00000000-0000-4000-8000-00000000d0b1', null, format('select social.update_profile(%L, ''{"bio": "Hello"}'')::text', pg_temp.req(502))),
+    pg_temp.fails(null, null, format('select social.update_profile(%L, ''{"bio": "Hello"}'')::text', pg_temp.req(503))),
     pg_temp.fails(null, pg_temp.req(999), 'select social.me()::text')
   ],
   array['42501', '42501', '42501'],

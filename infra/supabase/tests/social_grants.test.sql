@@ -1,14 +1,15 @@
 -- Tests for migrations/*_social.sql, who may call what (docs/social/build.md, D11 and section 4): the app's
 -- role may run every function in schema social whose name doesn't start with an underscore, and no helper;
--- Supabase's roles run none and can't see social or intake; nobody but the owner may run an intake function; every
--- granted function runs as its owner, trusts no search path, takes only built-in types and answers jsonb. This
--- is a property, not a list, so a later relay's new function is held to it without editing this test. Run by
--- the Database check on every pull request against a fresh database.
+-- Supabase's roles run none and can't see social; every granted function runs as its owner, trusts no search
+-- path, takes only built-in types and answers jsonb. This is a property, not a list, so a later function is held
+-- to it with no change here but the count of the calls (20 after the reset).
+-- The reset's intake assertions went with the intake schema, and "only job_end answers nothing" with the jobs:
+-- every call answers jsonb now. Run by the Database check on every pull request against a fresh database.
 begin;
 create extension if not exists pgtap with schema extensions;
 set local search_path = extensions, public;
 
-select plan(14);
+select plan(11);
 
 select is_empty(
   $$select p.oid::regprocedure::text || ' can''t be run by the app''s role'
@@ -24,18 +25,19 @@ select is_empty(
       and pg_catalog.has_function_privilege('hrizzup_app', p.oid, 'EXECUTE')$$,
   'and no helper (a name starting with an underscore)'
 );
-select ok(
-  (select count(*) > 30 from pg_catalog.pg_proc p where p.pronamespace = 'social'::regnamespace and p.proname !~ '^_'),
-  'there are calls to hold to it (more than thirty)'
+select is(
+  (select count(*)::int from pg_catalog.pg_proc p where p.pronamespace = 'social'::regnamespace and p.proname !~ '^_'),
+  20,
+  'there are exactly 20 calls to hold to it'
 );
 select is_empty(
   $$select r.rolname || ' may run ' || p.oid::regprocedure::text
     from pg_catalog.pg_proc p
     cross join pg_catalog.pg_roles r
-    where p.pronamespace in ('social'::regnamespace, 'intake'::regnamespace)
+    where p.pronamespace = 'social'::regnamespace
       and r.rolname in ('anon', 'authenticated', 'service_role')
       and pg_catalog.has_function_privilege(r.oid, p.oid, 'EXECUTE')$$,
-  'Supabase''s own roles may run no function in social or intake'
+  'Supabase''s own roles may run no function in social'
 );
 select is_empty(
   $$select r.rolname || ' may run ' || p.oid::regprocedure::text
@@ -49,15 +51,8 @@ select is_empty(
 select is_empty(
   $$select r.rolname from pg_catalog.pg_roles r
     where r.rolname in ('anon', 'authenticated', 'service_role')
-      and (pg_catalog.has_schema_privilege(r.oid, 'social', 'USAGE') or pg_catalog.has_schema_privilege(r.oid, 'intake', 'USAGE'))$$,
-  'and can''t even see social or intake'
-);
-select is_empty(
-  $$select format('%s: %s on %s', a.grantee::regrole, a.privilege_type, p.oid::regprocedure)
-    from pg_catalog.pg_proc p
-    cross join lateral aclexplode(coalesce(p.proacl, acldefault('f', p.proowner))) a
-    where p.pronamespace = 'intake'::regnamespace and a.grantee <> p.proowner$$,
-  'nobody but the owner may run an intake function: not the app''s role, not Supabase''s, not everyone'
+      and pg_catalog.has_schema_privilege(r.oid, 'social', 'USAGE')$$,
+  'and can''t even see social'
 );
 select is_empty(
   $$select format('%s: %s on %s', coalesce(a.grantee::regrole::text, 'everyone'), a.privilege_type, p.oid::regprocedure)
@@ -74,12 +69,6 @@ select is_empty(
   'every granted function in social runs as its owner and trusts no search path'
 );
 select is_empty(
-  $$select p.oid::regprocedure::text
-    from pg_catalog.pg_proc p
-    where p.pronamespace = 'intake'::regnamespace and not (p.prosecdef and p.proconfig @> array['search_path=""'])$$,
-  'and so does every function in intake'
-);
-select is_empty(
   $$select p.oid::regprocedure::text || ' takes ' || t::regtype::text
     from pg_catalog.pg_proc p
     cross join lateral unnest(p.proargtypes::oid[]) t
@@ -92,14 +81,8 @@ select is_empty(
   $$select p.oid::regprocedure::text || ' answers ' || p.prorettype::regtype::text
     from pg_catalog.pg_proc p
     where p.pronamespace = 'social'::regnamespace and p.proname !~ '^_'
-      and p.prorettype not in ('jsonb'::regtype, 'void'::regtype)$$,
-  'and answers jsonb (the one call that answers nothing is job_end)'
-);
-select is(
-  (select array_agg(p.proname::text order by p.proname) from pg_catalog.pg_proc p
-   where p.pronamespace = 'social'::regnamespace and p.proname !~ '^_' and p.prorettype = 'void'::regtype),
-  array['job_end'],
-  'only job_end answers nothing'
+      and p.prorettype <> 'jsonb'::regtype$$,
+  'and answers jsonb'
 );
 select is_empty(
   $$select p.oid::regprocedure::text

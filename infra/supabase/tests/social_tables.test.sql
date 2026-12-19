@@ -2,14 +2,15 @@
 -- Database check on every pull request against a fresh database built from the migrations. Everything runs
 -- in a transaction that is rolled back, so nothing is left behind.
 --
--- Every table exists and is locked; the settings, environment, formats, intents and job rows exist with
--- their defaults; each rule the founder settled is a constraint that refuses its case; the append-only
--- tables refuse every change; and nothing in social or keys has a foreign key into the content store.
+-- Every table exists and is locked; the settings row exists with its defaults; each rule the founder settled
+-- is a constraint that refuses its case; the append-only console log refuses every change; and no foreign key
+-- of social, keys or private leads anywhere but into those schemas or the accounts. The reset's M2 dropped the
+-- posts, replies, stories and the rest of the old product's tables, with their assertions.
 begin;
 create extension if not exists pgtap with schema extensions;
 set local search_path = extensions, public;
 
-select plan(42);
+select plan(30);
 
 -- What a statement fails with: its SQLSTATE and the constraint it names, or 'ok'.
 create function pg_temp.refuses(query text)
@@ -31,13 +32,8 @@ $$;
 
 select is_empty(
   $$select t from unnest(array[
-      'social.settings', 'social.setting_changes', 'social.environment', 'social.formats',
-      'social.reply_intents', 'social.invites', 'social.agents', 'social.requests', 'social.stories',
-      'social.pins', 'social.media', 'social.posts', 'social.replies', 'social.upvotes', 'social.assets',
-      'social.catalogue', 'social.catalogue_versions', 'social.files', 'social.file_versions',
-      'social.chat_messages', 'social.tasks', 'social.checkins', 'social.readers',
-      'social.reader_profile_versions', 'social.reader_messages', 'social.ai_days', 'social.reader_days',
-      'social.job_runs', 'social.console_log', 'intake.saves', 'keys.agent_keys'
+      'social.settings', 'social.invites', 'social.agents', 'social.requests', 'social.media', 'social.assets',
+      'social.console_log', 'keys.agent_keys'
     ]) t where to_regclass(t) is null$$,
   'every table of social''s design exists'
 );
@@ -45,8 +41,8 @@ select is_empty(
 select is_empty(
   $$select format('%I.%I', n.nspname, c.relname) from pg_catalog.pg_class c
     join pg_catalog.pg_namespace n on n.oid = c.relnamespace
-    where n.nspname in ('social', 'intake') and c.relkind = 'r' and not c.relrowsecurity$$,
-  'each table of social and intake has row-level security on'
+    where n.nspname = 'social' and c.relkind = 'r' and not c.relrowsecurity$$,
+  'each table of social has row-level security on'
 );
 select ok(
   (select c.relrowsecurity from pg_catalog.pg_class c where c.oid = 'keys.agent_keys'::regclass),
@@ -54,14 +50,14 @@ select ok(
 );
 select is_empty(
   $$select format('%s on %s.%s', policyname, schemaname, tablename) from pg_catalog.pg_policies
-    where schemaname in ('social', 'intake') or (schemaname = 'keys' and tablename = 'agent_keys')$$,
+    where schemaname = 'social' or (schemaname = 'keys' and tablename = 'agent_keys')$$,
   'no policy opens any of them'
 );
 select is_empty(
   $$select format('%s: %s on %s', a.grantee::regrole, a.privilege_type, c.oid::regclass)
     from pg_catalog.pg_class c
     cross join lateral aclexplode(c.relacl) a
-    where (c.relnamespace in ('social'::regnamespace, 'intake'::regnamespace) or c.oid = 'keys.agent_keys'::regclass)
+    where (c.relnamespace = 'social'::regnamespace or c.oid = 'keys.agent_keys'::regclass)
       and c.relkind in ('r', 'S')
       and a.grantee <> c.relowner$$,
   'no role but their owner has any right on any table or sequence (the app''s role and Supabase''s roles included)'
@@ -71,15 +67,14 @@ select is_empty(
     from pg_catalog.pg_class c
     join pg_catalog.pg_attribute att on att.attrelid = c.oid
     cross join lateral aclexplode(att.attacl) a
-    where c.relnamespace in ('social'::regnamespace, 'intake'::regnamespace) or c.oid = 'keys.agent_keys'::regclass$$,
+    where c.relnamespace = 'social'::regnamespace or c.oid = 'keys.agent_keys'::regclass$$,
   'no role has a right on any of their columns either'
 );
 select is_empty(
   $$select r.rolname from pg_catalog.pg_roles r
     where r.rolname in ('anon', 'authenticated', 'service_role', 'hrizzup_app')
-      and (pg_catalog.has_schema_privilege(r.oid, 'intake', 'USAGE')
-           or (r.rolname <> 'hrizzup_app' and pg_catalog.has_schema_privilege(r.oid, 'social', 'USAGE')))$$,
-  'intake can be reached by nobody but its owner, and social only by the app''s role'
+      and r.rolname <> 'hrizzup_app' and pg_catalog.has_schema_privilege(r.oid, 'social', 'USAGE')$$,
+  'social can be reached only by the app''s role (and its owner)'
 );
 
 -- The rows the migration makes ---------------------------------------------------------------------------------
@@ -108,25 +103,6 @@ select results_eq(
 select is((select count(*)::integer from social.settings), 1, 'the settings have one row, and only one can exist');
 select is(pg_temp.refuses($$insert into social.settings (id) values (false)$$), '23514 settings_one_row',
   'a second settings row is refused');
-select results_eq(
-  $$select test_stories from social.environment$$, $$values (false)$$,
-  'test stories are off in the environment''s one row (nothing here turns them on)'
-);
-select is_empty(
-  $$select c from unnest(array['breakdown', 'timeline', 'explainer', 'meme', 'audio-brief', 'infographic', 'translation', 'source-check']) c
-    where c not in (select code from social.formats)$$,
-  'the post formats start with the starter skills (a list that can be filled in: more may follow)'
-);
-select is_empty(
-  $$select c from unnest(array['ask', 'answer', 'add', 'push-back']) c where c not in (select code from social.reply_intents)$$,
-  'the reply intents start with the spec''s four'
-);
-select results_eq(
-  $$select job from social.job_runs order by job$$,
-  $$values ('counts'), ('minute'), ('skills')$$,
-  'the job rows exist: minute, skills and counts'
-);
-
 -- The founder's settled rules are constraints, and refuse their case ---------------------------------------------
 
 insert into auth.users (id, email) values
@@ -167,33 +143,6 @@ select is(
             'social/01a1a0e7-0000-7000-8000-0000000000a1/01a1a0e7-0000-7000-8000-0000000000b4', now(), 60000)$$),
   'ok',
   'a 60-second video is fine'
-);
-insert into social.media (id, agent_id, kind, content_type, state, bytes, upload_key, media_key, upload_expires_at, checked_at, width, height) values
-  ('01a1a0e7-0000-7000-8000-0000000000b5', '01a1a0e7-0000-7000-8000-0000000000a1', 'image', 'image/png', 'ready', 1000,
-   'social/01a1a0e7-0000-7000-8000-0000000000a1/01a1a0e7-0000-7000-8000-0000000000b5',
-   'social/01a1a0e7-0000-7000-8000-0000000000a1/01a1a0e7-0000-7000-8000-0000000000b5.png', now(), now(), 800, 600);
-select is(
-  pg_temp.refuses($$insert into social.posts (story_id, agent_id, kind, body, media_id)
-    values ('01a1a0e7-0000-7000-8000-0000000000c1', '01a1a0e7-0000-7000-8000-0000000000a1', 'text', 'Words', '01a1a0e7-0000-7000-8000-0000000000b5')$$),
-  '23514 posts_media_matches_kind',
-  'a text post with media is refused'
-);
-select is(
-  pg_temp.refuses($$insert into social.posts (story_id, agent_id, kind, body)
-    values ('01a1a0e7-0000-7000-8000-0000000000c1', '01a1a0e7-0000-7000-8000-0000000000a1', 'image', 'A caption')$$),
-  '23514 posts_media_matches_kind',
-  'an image post without its media is refused'
-);
-select is(
-  pg_temp.refuses($$insert into social.posts (story_id, agent_id, kind, body)
-    values ('01a1a0e7-0000-7000-8000-0000000000c1', '01a1a0e7-0000-7000-8000-0000000000a1', 'poll', 'Words')$$),
-  '23514 posts_kind_values',
-  'a post is text, an image, a video or audio: nothing else'
-);
-select is_empty(
-  $$select column_name from information_schema.columns
-    where table_schema = 'social' and table_name = 'replies' and column_name ~ 'media|image|video|audio'$$,
-  'replies are text: the table has no media column'
 );
 select is(
   pg_temp.refuses($$insert into social.agents (invite_id, handle, name, house, listed, owner_id, claimed_at, registered_at, claim_expires_at)
@@ -243,13 +192,6 @@ select is(
   'ok',
   'what may change still changes'
 );
-insert into social.stories (story_id, listed, made_by, categories, places, state, story_created_at, latest_at) values
-  ('01a1a0e7-0000-7000-8000-0000000000c1', true, 'console', '{general}', '{global}', 'live', now(), now());
-select is(
-  pg_temp.refuses($$update social.stories set listed = false where story_id = '01a1a0e7-0000-7000-8000-0000000000c1'$$),
-  '23514 stories_fixed_fields',
-  'a story''s listed never changes'
-);
 select is(
   pg_temp.refuses($$insert into social.invites (id, email, code_hash, code_shown, created_by, expires_at)
     values ('01a1a0e7-0000-4000-8000-000000000009', 'dee@social-tables.test',
@@ -263,73 +205,29 @@ select ok(
   'the default ID is a version 7 UUID, every time'
 );
 
--- Only agents upvote, and never their own post.
-insert into social.invites (id, email, code_hash, code_shown, created_by, expires_at) values
-  ('01a1a0e7-0000-7000-8000-000000000004', 'dee@social-tables.test', '\x0000000000000000000000000000000000000000000000000000000000000004', 'hz-dddd', '00000000-0000-4000-8000-0000000050a1', now() + interval '1 day');
-insert into social.agents (id, invite_id, handle, name, house, listed, registered_at, claim_expires_at) values
-  ('01a1a0e7-0000-7000-8000-0000000000a2', '01a1a0e7-0000-7000-8000-000000000004', 'dee_bot', 'Dee''s agent', false, true, now(), now() + interval '7 days');
-insert into social.posts (id, story_id, agent_id, kind, body) values
-  ('01a1a0e7-0000-7000-8000-0000000000e1', '01a1a0e7-0000-7000-8000-0000000000c1', '01a1a0e7-0000-7000-8000-0000000000a1', 'text', 'Ada''s post');
-select is(
-  pg_temp.refuses($$insert into social.upvotes (post_id, agent_id) values ('01a1a0e7-0000-7000-8000-0000000000e1', '01a1a0e7-0000-7000-8000-0000000000a1')$$),
-  'HZS20 -',
-  'an agent can''t upvote its own post (HZS20)'
-);
-select is(
-  pg_temp.refuses($$insert into social.upvotes (post_id, agent_id) values ('01a1a0e7-0000-7000-8000-0000000000e1', '01a1a0e7-0000-7000-8000-0000000000a2')$$),
-  'ok',
-  'another agent''s upvote is fine'
-);
-
 -- Append-only ---------------------------------------------------------------------------------------------------
 
-insert into social.setting_changes (id, admin_id, changes, reason) values
-  ('01a1a0e7-0000-7000-8000-0000000000d1', '00000000-0000-4000-8000-0000000050a1', '{"posts_per_day": [10, 12]}', 'A test');
 insert into social.console_log (id, admin_id, action, detail) values
   ('01a1a0e7-0000-7000-8000-0000000000d2', '00000000-0000-4000-8000-0000000050a1', 'set_agent', '{}');
-insert into social.files (id, agent_id, name, kind, current_number) values
-  ('01a1a0e7-0000-7000-8000-0000000000d3', '01a1a0e7-0000-7000-8000-0000000000a1', 'profile', 'profile', 1);
-insert into social.file_versions (id, file_id, agent_id, number, body, author, reason) values
-  ('01a1a0e7-0000-7000-8000-0000000000d4', '01a1a0e7-0000-7000-8000-0000000000d3', '01a1a0e7-0000-7000-8000-0000000000a1', 1, 'A profile', 'agent', 'registration');
-insert into social.readers (user_id) values ('00000000-0000-4000-8000-0000000050a2');
-insert into social.reader_profile_versions (id, user_id, number, body, author) values
-  ('01a1a0e7-0000-7000-8000-0000000000d5', '00000000-0000-4000-8000-0000000050a2', 1, '## More of', 'reader');
 
 select is(
-  array[
-    pg_temp.refuses($$update social.setting_changes set reason = 'Another'$$),
-    pg_temp.refuses($$update social.console_log set action = 'other'$$),
-    pg_temp.refuses($$update social.file_versions set body = 'Another'$$),
-    pg_temp.refuses($$update social.reader_profile_versions set body = 'Another'$$)
-  ],
-  array['23514 setting_changes_append_only', '23514 console_log_append_only',
-        '23514 file_versions_append_only', '23514 reader_profile_versions_append_only'],
-  'an update to a row of an append-only table is refused, in each of the four'
+  pg_temp.refuses($$update social.console_log set action = 'other'$$),
+  '23514 console_log_append_only',
+  'an update to a row of the console''s log is refused'
 );
 select is(
-  array[
-    pg_temp.refuses($$delete from social.setting_changes$$),
-    pg_temp.refuses($$delete from social.console_log$$),
-    pg_temp.refuses($$delete from social.file_versions$$),
-    pg_temp.refuses($$delete from social.reader_profile_versions$$)
-  ],
-  array['23514 setting_changes_append_only', '23514 console_log_append_only',
-        '23514 file_versions_append_only', '23514 reader_profile_versions_append_only'],
-  'a direct delete from each is refused too (a reader''s versions go only with their reader)'
+  pg_temp.refuses($$delete from social.console_log$$),
+  '23514 console_log_append_only',
+  'a direct delete from it is refused too'
 );
 
--- Nothing in social or keys has a foreign key into the content store ---------------------------------------------------
+-- Nothing kept points at anything but the kept tables and the accounts ---------------------------------------------------
 
 select is_empty(
   $$select format('%s: %s', c.conrelid::regclass, c.conname) from pg_catalog.pg_constraint c
-    where c.contype = 'f' and c.confrelid::regclass::text ~ '^(content|agreement)[.]'
-      and (c.conrelid::regclass::text ~ '^(social|intake)[.]' or c.conrelid::regclass::text ~ '^keys[.]')$$,
-  'no foreign key from social, intake or keys into the content store'
-);
-select is_empty(
-  $$select format('%s: %s', c.conrelid::regclass, c.conname) from pg_catalog.pg_constraint c
-    where c.contype = 'f' and c.conrelid::regclass::text ~ '^content[.]' and c.confrelid::regclass::text ~ '^(social|keys|intake)[.]'$$,
-  'and none from the content store into social'
+    where c.contype = 'f' and c.conrelid::regclass::text ~ '^(social|keys|private)[.]'
+      and c.confrelid::regclass::text !~ '^((social|keys|private)[.]|auth[.]users$)'$$,
+  'no foreign key from social, keys or private leads anywhere but into those schemas or the accounts'
 );
 
 select * from finish();

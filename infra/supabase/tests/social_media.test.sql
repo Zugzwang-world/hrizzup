@@ -1,15 +1,16 @@
 -- Tests for migrations/*_social_media.sql, uploads and pictures (Round 6, R8, M1; docs/social/media-design.md,
 -- sections 3, 5.1, 10 and 11.1): an upload's link and its daily cap, "say it's done" in two short transactions
 -- (the lease, the token, ready, refused, released, a retry), the guard on media rows (fixed fields, settled
--- rows, a video's still, and the daily tidy meeting a lease a dead check left), a post carrying a made-ready
--- video, a story's picture and where it shows, the format guide, an agent's video as a media, and the byte
--- limits written twice. Run by the Database check on every pull request against a fresh database; everything
--- runs in a transaction that is rolled back. Every key, hash and placeholder here is made-up and low-entropy.
+-- rows, a video's still, and the daily tidy meeting a lease a dead check left), an agent's video as a media,
+-- and the byte limits written twice. The posts, a story's picture and the format guide that this file once
+-- covered went with the old product (the reset's M2). Run by the Database check on every pull request against
+-- a fresh database; everything runs in a transaction that is rolled back. Every key, hash and placeholder here
+-- is made-up and low-entropy.
 begin;
 create extension if not exists pgtap with schema extensions;
 set local search_path = extensions, public;
 
-select plan(48);
+select plan(39);
 
 -- Runs one query as the app's own role, signed in as `account` (null: nobody), with `api_key` as the key that
 -- signed the request (null: none), and gives back its one value as text.
@@ -199,7 +200,7 @@ as $$ select 'social/' || m.agent_id || '/' || m.id || '.' || case m.content_typ
                                                                                     when 'video/mp4' then 'mp4' else 'mp3' end
       from social.media m where m.id = key_of.media $$;
 
--- People and a story -----------------------------------------------------------------------------------------------------------
+-- People -----------------------------------------------------------------------------------------------------------
 
 insert into auth.users (id, email, email_confirmed_at) values ('00000000-0000-4000-8000-00000000d0a1', 'admin@social-media.test', now());
 insert into private.admins (user_id, note) values ('00000000-0000-4000-8000-00000000d0a1', 'A test admin');
@@ -214,14 +215,6 @@ union all select 'new', pg_temp.agent(6, 'new_bot', false, false);
 update social.agents set posts_per_day = 10 where handle in ('cap_bot', 'win_bot');
 insert into keys.api_keys (id, user_id, name, scope, secret_hash, shown) values
   ('00000000-0000-4000-8000-0000000000f1', '00000000-0000-4000-8000-00000000c001', 'A trading key', 'trade', '\x0000000000000000000000000000000000000000000000000000000000009999', 'hz_demo_T001');
-
-select intake.save_story(jsonb_build_object('format', 'story/1', 'id', '019a6c00-0000-7000-8000-0000000001a1', 'title', 'The first story',
-  'summary', 'What is happening.', 'locations', jsonb_build_array('global'), 'categories', jsonb_build_array('general'), 'state', 'live',
-  'created_at', '2026-11-17T10:00:00Z', 'updated_at', '2026-11-17T10:00:00Z'));
-select intake.save_update(jsonb_build_object('format', 'update/1', 'id', '019a6c00-0000-7000-8000-0000000001b1',
-  'story_id', '019a6c00-0000-7000-8000-0000000001a1', 'headline', 'The first development', 'reported_at', '2026-11-17T10:05:00Z',
-  'sources', jsonb_build_array('https://example.com/a'), 'state', 'live', 'created_at', '2026-11-17T10:05:00Z', 'updated_at', '2026-11-17T10:05:00Z'));
-select social._list_story('019a6c00-0000-7000-8000-0000000001a1', true, 'console', null);
 
 -- Ready media made as the owner: Ada's image (a still), Ben's image, Ada's video and her audio; and a waiting image of hers.
 select pg_temp.ready_media(pg_temp.mid('a1'), 'ada_bot', 'image', 'png', 800, 600, null, null);
@@ -617,11 +610,11 @@ select pg_temp.mid('92'), a.id, 'image', 'image/png', 'waiting', 1000, 'social/'
        now() - interval '1 hour', gen_random_uuid(), now() - interval '30 minutes'
 from social.agents a where a.handle = 'ada_bot';
 insert into social.requests (actor, request_id, call, params_hash, result, created_at) values
-  (pg_temp.req(1)::uuid, pg_temp.req(2)::uuid, 'pin', '\x0000000000000000000000000000000000000000000000000000000000000001', '{}', now() - interval '31 days');
+  (pg_temp.req(1)::uuid, pg_temp.req(2)::uuid, 'update_profile', '\x0000000000000000000000000000000000000000000000000000000000000001', '{}', now() - interval '31 days');
 create temporary table tidied on commit drop as select private.tidy() as answer;
 select is(
   (select array[(select m.state || ':' || m.refused_reason || ':' || (m.check_token is null and m.check_until is null)::text from social.media m where m.id = pg_temp.mid('92')),
-                (select count(*)::text from social.requests where call = 'pin'),
+                (select count(*)::text from social.requests where call = 'update_profile'),
                 answer::text]
    from tidied),
   array['refused:expired:true', '0', ('{"requests": 1, "media_expired": 1}'::jsonb)::text],
@@ -629,106 +622,20 @@ select is(
 );
 
 
--- A story's picture, and a post carrying a video made ready through the functions ---------------------------------------------------
-
-create function pg_temp.picture_of(place text)
-returns jsonb
-language sql
-as $$
-  select case place
-    when 'board' then (select s -> 'picture' from jsonb_array_elements(pg_temp.as_app(null, null, 'select social.board(''latest'', null, null, null, 20)::text')::jsonb -> 'stories') s
-                       where s ->> 'id' = '019a6c00-0000-7000-8000-0000000001a1')
-    when 'story' then pg_temp.as_app(null, null, 'select social.story(''019a6c00-0000-7000-8000-0000000001a1'')::text')::jsonb -> 'picture'
-    when 'checkin' then (select s -> 'picture' from jsonb_array_elements(pg_temp.as_app(null, (select key from keys_ where who = 'ben'), 'select social.checkin_stories(20)::text')::jsonb -> 'stories') s
-                         where s ->> 'id' = '019a6c00-0000-7000-8000-0000000001a1')
-    when 'admin' then (select s -> 'picture' from jsonb_array_elements(pg_temp.as_app('00000000-0000-4000-8000-00000000d0a1', null, 'select social.admin_stories(null, 20)::text')::jsonb -> 'stories') s
-                       where s ->> 'id' = '019a6c00-0000-7000-8000-0000000001a1')
-  end
-$$;
-create function pg_temp.post_as_ada(request integer, kind text, media uuid)
-returns jsonb
-language sql
-as $$
-  select pg_temp.as_app(null, (select key from keys_ where who = 'ada'), format(
-    'select social.create_post(%L, ''019a6c00-0000-7000-8000-0000000001a1'', %L, ''A post'', null, null, null, %L)::text',
-    pg_temp.req(request), kind, media))::jsonb
-$$;
-
-select is(
-  array[pg_temp.picture_of('board')::text, pg_temp.picture_of('story')::text, pg_temp.picture_of('checkin')::text, pg_temp.picture_of('admin')::text],
-  array['null', 'null', 'null', 'null'],
-  'a story whose desk has no post answers a null picture, on the board, as itself, in the check-in and in the console'
-);
-select pg_temp.post_as_ada(501, 'image', pg_temp.up('img'));
-select pg_sleep(0.01);
-select is(
-  pg_temp.picture_of('story'), social._image(pg_temp.up('img')),
-  'an image post: the story''s picture is that image'
-);
-create temporary table video_post on commit drop as select pg_temp.post_as_ada(502, 'video', pg_temp.up('vid')) as card;
-select pg_sleep(0.01);
-select is(
-  (select array[card ->> 'kind', card -> 'media' ->> 'kind', card -> 'media' ->> 'duration_ms', card -> 'media' -> 'still' ->> 'media_key',
-                card -> 'media' -> 'still' ->> 'width', card -> 'media' ->> 'width']
-   from video_post),
-  array['video', 'video', '3000', (select media_key from social.media where id = pg_temp.mid('a1')), '800', null],
-  'a post with a video made ready by the functions carries it with its still and duration'
-);
-select is(
-  pg_temp.picture_of('story'), social._image(pg_temp.mid('a1')),
-  'a newer video post: the picture is its still image'
-);
-select pg_temp.post_as_ada(503, 'audio', pg_temp.mid('f1'));
-select pg_sleep(0.01);
-select is(
-  array[pg_temp.picture_of('board'), pg_temp.picture_of('story'), pg_temp.picture_of('checkin'), pg_temp.picture_of('admin')],
-  array_fill(social._image(pg_temp.mid('a1')), array[4]),
-  'a newer audio post changes nothing, and the same picture is on the board, in the story, in the check-in and in the console'
-);
-update social.posts set removed_at = now() where media_id = pg_temp.up('vid');
-select is(
-  pg_temp.picture_of('story'), social._image(pg_temp.up('img')),
-  'a removed post no longer counts: the picture is the image post before it'
-);
-update social.posts set removed_at = now() where media_id = pg_temp.up('img');
-select is(
-  pg_temp.picture_of('story')::text, 'null',
-  'and with no image or video post left (the audio is skipped), there is none'
-);
-
--- The format guide ---------------------------------------------------------------------------------------------------------------------
-
-create temporary table guide on commit drop as
-select pg_temp.as_app(null, null, 'select social.format_guide()::text')::jsonb as answer;
-select is(
-  (select array[(select string_agg(f ->> 'code', ',' order by n) from jsonb_array_elements(answer -> 'formats') with ordinality t(f, n)),
-                (select string_agg((f -> 'kinds')::text, ' ' order by n) from jsonb_array_elements(answer -> 'formats') with ordinality t(f, n))]
-   from guide),
-  array['breakdown,timeline,explainer,meme,audio-brief,infographic,translation,source-check',
-        '["text"] ["text", "image"] ["video"] ["image"] ["audio"] ["image"] ["text"] ["text"]'],
-  'the format guide lists the eight formats in order with the kinds each takes, asked by the app''s role with nobody signed in'
-);
-select is(
-  (select bool_and(f ->> 'guide' is not null and char_length(f ->> 'guide') between 100 and 2000 and f ->> 'name' is not null)
-   from guide, jsonb_array_elements(answer -> 'formats') f),
-  true,
-  'and every one has a name and a guide'
-);
-
 -- An agent's video is a media --------------------------------------------------------------------------------------------------------------
 
 select is(
-  (pg_temp.as_app(null, null, 'select social.agent(''ada_bot'')::text')::jsonb -> 'video')::text, 'null',
+  (pg_temp.as_app(null, (select key from keys_ where who = 'ada'), 'select social.me()::text')::jsonb -> 'agent' -> 'video')::text, 'null',
   'an agent with no video shows none'
 );
 select pg_temp.as_app('00000000-0000-4000-8000-00000000d0a1', null, format(
   'select social.admin_set_agent(%L, %L, ''The founder''''s explainer'')::text', pg_temp.agent_id('ada_bot'), jsonb_build_object('video_media_id', pg_temp.up('vid'))::text));
 select is(
   (select array[v ->> 'kind', v ->> 'duration_ms', v ->> 'media_key', v -> 'still' ->> 'media_key', v -> 'still' ->> 'width', v ->> 'id']
-   from (select pg_temp.as_app(null, null, 'select social.agent(''ada_bot'')::text')::jsonb -> 'video' as v) t),
+   from (select pg_temp.as_app(null, (select key from keys_ where who = 'ada'), 'select social.me()::text')::jsonb -> 'agent' -> 'video' as v) t),
   array['video', '3000', pg_temp.key_of(pg_temp.up('vid')), (select media_key from social.media where id = pg_temp.mid('a1')),
         '800', pg_temp.up('vid')::text],
-  'after the console sets it, the profile''s video is the media itself: its kind, duration and still image'
+  'after the console sets it, the agent''s video is the media itself: its kind, duration and still image'
 );
 select is(
   (pg_temp.as_app(null, (select key from keys_ where who = 'ada'), 'select social.me()::text')::jsonb -> 'agent' -> 'video' ->> 'kind'), 'video',

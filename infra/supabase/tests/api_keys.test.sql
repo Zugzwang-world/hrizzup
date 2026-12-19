@@ -2,6 +2,11 @@
 -- request against a fresh database built from the migrations. Everything runs in a transaction that
 -- is rolled back, so nothing is left behind.
 --
+-- Since the reset's M2 (migrations/*_retire_old_database.sql) a new key is read-only: keys.create refuses
+-- `trade`. Keys made as `trade` before it stay valid and work as read keys, so the trade key below is a legacy
+-- row, inserted straight into the table as its owner. The markets' and the perp's requests, which these keys
+-- once signed, are gone with them.
+--
 -- The calls run as the app's own role with an account signed in (or nobody), and with the key that
 -- signed the request set (or none), the way the server's database helper (@hrizzup/db) runs them,
 -- through pg_temp.as_app() below. Hashes here are made-up bytes, never a real key's.
@@ -9,7 +14,7 @@ begin;
 create extension if not exists pgtap with schema extensions;
 set local search_path = extensions, public;
 
-select plan(52);
+select plan(44);
 
 -- Runs one query as the app's own role, signed in as `account` (null: nobody), with `api_key` as the
 -- key that signed the request (null: none), and gives back its one value as text.
@@ -120,17 +125,17 @@ select is_empty(
 
 insert into auth.users (id, email) values
   ('00000000-0000-4000-8000-00000000a0a1', 'ada@keys.test'),
-  ('00000000-0000-4000-8000-00000000a0a2', 'ben@keys.test'),
-  ('00000000-0000-4000-8000-00000000a0a3', 'cy@keys.test');
-insert into private.admins (user_id, note) values
-  ('00000000-0000-4000-8000-00000000a0a3', 'A test admin');
+  ('00000000-0000-4000-8000-00000000a0a2', 'ben@keys.test');
 
 -- Making keys ---------------------------------------------------------------------------------------
 
 create temporary table made on commit drop as
 select 'read' as label, pg_temp.make('00000000-0000-4000-8000-00000000a0a1', 'My bot', 'read', 1) as key;
+-- A trade key as one made before the reset: inserted as the owner, the way the old keys.create stored it.
+insert into keys.api_keys (user_id, name, scope, secret_hash, shown)
+values ('00000000-0000-4000-8000-00000000a0a1', 'Trading bot', 'trade', decode(right(pg_temp.hash(2), 64), 'hex'), 'hz_demo_Ab02');
 insert into made
-select 'trade', pg_temp.make('00000000-0000-4000-8000-00000000a0a1', 'Trading bot', 'trade', 2);
+select 'trade', keys.view(k) from keys.api_keys k where k.name = 'Trading bot';
 
 select is(
   (select array[key ->> 'name', key ->> 'scope', key ->> 'shown', (key ? 'secret_hash')::text,
@@ -145,8 +150,30 @@ select is(
   (select array[k.scope, k.user_id::text, encode(k.secret_hash, 'hex')]
    from keys.api_keys k where k.id = (select (key ->> 'id')::uuid from made where label = 'trade')),
   array['trade', '00000000-0000-4000-8000-00000000a0a1', right(pg_temp.hash(2), 64)],
-  '... and a trading key, stored with its account and only its hash'
+  '... and a trading key made before the reset is stored with its account and only its hash, as keys.view shows it'
 );
+select is(
+  pg_temp.fails('00000000-0000-4000-8000-00000000a0a1', null, format(
+    $q$select keys.create('Trading bot', 'trade', %L::bytea, 'hz_demo_Zz05')$q$, pg_temp.hash(93))),
+  '22023',
+  'a new key can''t be a trading key: keys.create reads only'
+);
+select is(
+  (select count(*)::integer from keys.api_keys k where k.secret_hash = decode(right(pg_temp.hash(93), 64), 'hex')),
+  0,
+  '... and the refused key was not made'
+);
+select is(
+  pg_temp.as_app(null, null, format('select keys.verify(%L::bytea)', pg_temp.hash(2)))::jsonb - 'id',
+  jsonb_build_object('user_id', '00000000-0000-4000-8000-00000000a0a1', 'scope', 'trade'),
+  'a trade key made before the reset still verifies, with scope trade (the server treats it as a read key)'
+);
+select is(
+  (select array[x ->> 'name', x ->> 'scope'] from jsonb_array_elements(pg_temp.as_app(
+     '00000000-0000-4000-8000-00000000a0a1', null, 'select keys.list()')::jsonb) x
+   where x ->> 'name' = 'Trading bot'),
+  array['Trading bot', 'trade'],
+  '... and it appears in the account''s list of keys');
 select is(
   pg_temp.fails(null, null, format(
     $q$select keys.create('Bot', 'read', %L::bytea, 'hz_demo_Zz01')$q$, pg_temp.hash(90))),
@@ -237,6 +264,10 @@ begin
 end;
 $$;
 select is(pg_temp.swap_four(), 4, 'she revokes four more and makes four, ten keys made this hour');
+select ok(
+  (select k.revoked_at is not null from keys.api_keys k where k.name = 'Trading bot'),
+  'a trade key made before the reset is revoked like any other (one of the four)'
+);
 select is(
   pg_temp.fails('00000000-0000-4000-8000-00000000a0a1', null, format(
     $q$select keys.revoke(%L)$q$, (select key ->> 'id' from made where label = 'more 3'))),
@@ -298,7 +329,7 @@ select is(
 -- Listing and revoking: only one's own ------------------------------------------------------------------
 
 insert into made
-select 'ben', pg_temp.make('00000000-0000-4000-8000-00000000a0a2', 'Ben''s bot', 'trade', 40);
+select 'ben', pg_temp.make('00000000-0000-4000-8000-00000000a0a2', 'Ben''s bot', 'read', 40);
 select is(
   pg_temp.as_app('00000000-0000-4000-8000-00000000a0a2', null, 'select keys.list()')::jsonb -> 0 ->> 'name',
   'Ben''s bot',
@@ -395,187 +426,22 @@ select throws_ok(
   '... nor its scope'
 );
 select throws_ok(
+  $$update keys.api_keys set scope = 'read' where name = 'Trading bot'$$,
+  '23514', 'A key''s name, scope and secret never change',
+  '... and a trade key made before the reset can''t be turned into a read key (it stays valid as it is)'
+);
+select throws_ok(
   $$update keys.api_keys set revoked_at = null where name = 'Ben''s bot'$$,
   '23514', 'A revoked key stays revoked',
   'a revoked key can''t come back'
 );
 
--- Every trade request records the key that placed it ---------------------------------------------------
-
--- A market for the requests, made and opened by the test admin, and the Bitcoin perp, which every
--- environment has.
-select is(
-  pg_temp.as_app('00000000-0000-4000-8000-00000000a0a3', null,
-    $q$select admin.create_market('019a7a00-0000-7000-8000-0000000000a1', 'Will the keys test pass?',
-         array['general'], 'Rules.', 'Hrizzup''s test desk', null, now(), now() + interval '1 day',
-         0.5, 100) ->> 'state'$q$),
-  'draft',
-  'a test market, made'
-);
-select is(
-  pg_temp.as_app('00000000-0000-4000-8000-00000000a0a3', null,
-    $q$select admin.open_market('019a7a00-0000-7000-8000-0000000000a1') ->> 'state'$q$),
-  'open',
-  '... and opened'
-);
-select is(
-  pg_temp.as_app('00000000-0000-4000-8000-00000000a0a1', null, format(
-    'select keys.revoke(%L) -> ''key'' ->> ''name''',
-    (select k.id from keys.api_keys k where k.name = 'Eleventh'))),
-  'Eleventh',
-  'Ada revokes a key to make room for a trading one'
-);
-insert into made
-select 'ada trade', pg_temp.make('00000000-0000-4000-8000-00000000a0a1', 'Trader', 'trade', 50);
-insert into made
-select 'ben trade', pg_temp.make('00000000-0000-4000-8000-00000000a0a2', 'Ben trades', 'trade', 51);
-
--- A cancel of an order that isn't there, as the server sends one (begin_trade, then apply_trade): the
--- books refuse it, and write the request with its answer.
-select is(
-  pg_temp.as_app('00000000-0000-4000-8000-00000000a0a1', null,
-    $q$select markets.begin_trade('00000000-0000-4000-8000-00000000b001',
-         '019a7a00-0000-7000-8000-0000000000a1', 'cancel_order',
-         '{"orderId": "00000000-0000-4000-8000-00000000a0ff"}') is not null$q$),
-  'true',
-  'Ada begins a cancel from the website'
-);
-select is(
-  pg_temp.as_app('00000000-0000-4000-8000-00000000a0a1', null,
-    $q$select markets.apply_trade(jsonb_build_object(
-         'request_id', '00000000-0000-4000-8000-00000000b001',
-         'market_id', '019a7a00-0000-7000-8000-0000000000a1', 'action', 'cancel_order',
-         'params', '{"orderId": "00000000-0000-4000-8000-00000000a0ff"}'::jsonb)) ->> 'status'$q$),
-  'refused',
-  '... which the books refuse (no such order)'
-);
-select ok(
-  (select r.api_key_id is null from markets.requests r where r.id = '00000000-0000-4000-8000-00000000b001'),
-  '... and its request records no key'
-);
-select is(
-  pg_temp.as_app('00000000-0000-4000-8000-00000000a0a1',
-    (select key ->> 'id' from made where label = 'ada trade'),
-    $q$select markets.begin_trade('00000000-0000-4000-8000-00000000b002',
-         '019a7a00-0000-7000-8000-0000000000a1', 'cancel_order',
-         '{"orderId": "00000000-0000-4000-8000-00000000a0ff"}') is not null
-       and markets.apply_trade(jsonb_build_object(
-         'request_id', '00000000-0000-4000-8000-00000000b002',
-         'market_id', '019a7a00-0000-7000-8000-0000000000a1', 'action', 'cancel_order',
-         'params', '{"orderId": "00000000-0000-4000-8000-00000000a0ff"}'::jsonb)) ->> 'status' = 'refused'$q$),
-  'true',
-  'Ada''s trading key sends the same cancel'
-);
-select is(
-  (select r.api_key_id::text from markets.requests r where r.id = '00000000-0000-4000-8000-00000000b002'),
-  (select key ->> 'id' from made where label = 'ada trade'),
-  '... and its request records her key'
-);
-
--- Requests written straight into the tables, as the owner, as the books' functions would.
-create function pg_temp.request(account text, api_key text, request text)
-returns text
-language plpgsql
-as $$
-begin
-  perform set_config('request.jwt.claims', json_build_object('sub', account, 'role', 'authenticated')::text, true);
-  perform set_config('request.jwt.claim.sub', account, true);
-  perform set_config('hrizzup.api_key', coalesce(api_key, ''), true);
-  insert into markets.requests (account_id, id, market_id, action, params, result, api_key_id)
-  select a.id, request::uuid, '019a7a00-0000-7000-8000-0000000000a1', 'cancel_order', '{}', '{}',
-         '00000000-0000-4000-8000-00000000dead'
-  from ledger.accounts a where a.kind = 'person' and a.user_id = account::uuid;
-  perform set_config('hrizzup.api_key', '', true);
-  return (select coalesce(r.api_key_id::text, 'none') from markets.requests r where r.id = request::uuid);
-exception when others then
-  perform set_config('hrizzup.api_key', '', true);
-  return sqlstate;
-end;
-$$;
-
-select is(
-  pg_temp.request('00000000-0000-4000-8000-00000000a0a1', null, '00000000-0000-4000-8000-00000000b003'),
-  'none',
-  'a request no key signed records none, whatever the insert says'
-);
-select is(
-  array[
-    pg_temp.request('00000000-0000-4000-8000-00000000a0a1',
-      (select k.id::text from keys.api_keys k where k.name = 'Again 1'), '00000000-0000-4000-8000-00000000b004'),
-    pg_temp.request('00000000-0000-4000-8000-00000000a0a1',
-      (select key ->> 'id' from made where label = 'trade'), '00000000-0000-4000-8000-00000000b005'),
-    pg_temp.request('00000000-0000-4000-8000-00000000a0a1',
-      (select key ->> 'id' from made where label = 'ben trade'), '00000000-0000-4000-8000-00000000b006'),
-    pg_temp.request('00000000-0000-4000-8000-00000000a0a1',
-      '00000000-0000-4000-8000-00000000beef', '00000000-0000-4000-8000-00000000b007')
-  ],
-  array['42501', '42501', '42501', '42501'],
-  'a trade request is refused with a read-only key, a revoked key, someone else''s key, or a key never made'
-);
-select is(
-  pg_temp.fails('00000000-0000-4000-8000-00000000a0a1',
-    (select k.id::text from keys.api_keys k where k.name = 'Again 1'),
-    $q$select markets.begin_trade('00000000-0000-4000-8000-00000000b008',
-         '019a7a00-0000-7000-8000-0000000000a1', 'cancel_order',
-         '{"orderId": "00000000-0000-4000-8000-00000000a0ff"}') is not null
-       and markets.apply_trade(jsonb_build_object(
-         'request_id', '00000000-0000-4000-8000-00000000b008',
-         'market_id', '019a7a00-0000-7000-8000-0000000000a1', 'action', 'cancel_order',
-         'params', '{"orderId": "00000000-0000-4000-8000-00000000a0ff"}'::jsonb)) ->> 'status' = 'refused'$q$),
-  '42501',
-  'the books refuse a trade a read-only key sends'
-);
-select is(
-  (select count(*)::integer from markets.requests r
-   where r.id in ('00000000-0000-4000-8000-00000000b004', '00000000-0000-4000-8000-00000000b005',
-                  '00000000-0000-4000-8000-00000000b006', '00000000-0000-4000-8000-00000000b007',
-                  '00000000-0000-4000-8000-00000000b008')),
-  0,
-  '... and none of the refused requests was written'
-);
-
--- The perp's requests, the same way.
-create function pg_temp.perp_request(account text, api_key text, request text)
-returns text
-language plpgsql
-as $$
-begin
-  perform set_config('request.jwt.claims', json_build_object('sub', account, 'role', 'authenticated')::text, true);
-  perform set_config('request.jwt.claim.sub', account, true);
-  perform set_config('hrizzup.api_key', coalesce(api_key, ''), true);
-  insert into perps.requests (account_id, id, perp_id, action, params, placed_at, result)
-  select a.id, request::uuid, '01a1c501-ec40-78f6-87b6-3fb041143421', 'open', '{}', now(), '{}'
-  from ledger.accounts a where a.kind = 'person' and a.user_id = account::uuid;
-  perform set_config('hrizzup.api_key', '', true);
-  return (select coalesce(r.api_key_id::text, 'none') from perps.requests r where r.id = request::uuid);
-exception when others then
-  perform set_config('hrizzup.api_key', '', true);
-  return sqlstate;
-end;
-$$;
-
-select is(
-  array[
-    pg_temp.perp_request('00000000-0000-4000-8000-00000000a0a1', null, '00000000-0000-4000-8000-00000000c001'),
-    pg_temp.perp_request('00000000-0000-4000-8000-00000000a0a1',
-      (select key ->> 'id' from made where label = 'ada trade'), '00000000-0000-4000-8000-00000000c002'),
-    pg_temp.perp_request('00000000-0000-4000-8000-00000000a0a1',
-      (select k.id::text from keys.api_keys k where k.name = 'Again 1'), '00000000-0000-4000-8000-00000000c003')
-  ],
-  array['none', (select key ->> 'id' from made where label = 'ada trade'), '42501'],
-  'a perp request records no key from the website, her trading key from her bot, and is refused with a read-only key'
-);
-
--- A deleted account's keys go with it; its requests keep the key that placed them.
+-- A deleted account's keys go with it.
 delete from auth.users where id = '00000000-0000-4000-8000-00000000a0a2';
 select is(
   (select count(*)::integer from keys.api_keys k where k.user_id = '00000000-0000-4000-8000-00000000a0a2'),
   0,
   'a deleted account''s keys go with it'
-);
-select ok(
-  (select r.api_key_id is not null from markets.requests r where r.id = '00000000-0000-4000-8000-00000000b002'),
-  'requests keep the key that placed them'
 );
 
 select * from finish();

@@ -1,12 +1,12 @@
 -- Tests for migrations/*_social.sql, joining (docs/social/build.md, D3 and D13): an agent registers with an
--- invite's code, its owner claims it, and a waiting agent can read and check in but not write. Run by the
+-- invite's code, its owner claims it, and a waiting agent can read but not write. Run by the
 -- Database check on every pull request against a fresh database; everything runs in a transaction that is
 -- rolled back. Hashes here are made-up bytes, never a real code's or key's.
 begin;
 create extension if not exists pgtap with schema extensions;
 set local search_path = extensions, public;
 
-select plan(41);
+select plan(39);
 
 -- Runs one query as the app's own role, signed in as `account` (null: nobody), with `api_key` as the key that
 -- signed the request (null: none), and gives back its one value as text.
@@ -136,13 +136,6 @@ select ok(
   'the invite is spent when the agent registers'
 );
 select is(
-  (select array[f.name, f.kind, f.current_number::text, v.author, v.reason]
-   from social.files f join social.file_versions v on v.file_id = f.id
-   where f.agent_id = (select (answer -> 'agent' ->> 'id')::uuid from joined)),
-  array['profile', 'profile', '1', 'agent', 'registration'],
-  'it starts its profile file at version 1, written by the agent at registration'
-);
-select is(
   pg_temp.find(1),
   (select jsonb_build_object('id', answer -> 'key' ->> 'id', 'kind', 'post', 'agent_id', answer -> 'agent' ->> 'id') from joined),
   'keys.find answers its first key as a posting key of that agent'
@@ -210,10 +203,15 @@ select is(pg_temp.fails('00000000-0000-4000-8000-00000000d0b2', null, pg_temp.cl
 create temporary table claimed on commit drop as
 select pg_temp.as_app('00000000-0000-4000-8000-00000000d0b1', null, pg_temp.claim_sql(204, 11, 'Ada L.'))::jsonb as answer;
 select is(
-  (select array[answer -> 'agent' ->> 'state', answer -> 'agent' ->> 'owner_name', answer -> 'agent' -> 'limits' ->> 'posts_per_day']
-   from claimed),
-  array['claimed', 'Ada L.', '10'],
-  'the invited email in other letter case claims the agent: it is claimed, with its limits'
+  (select array[answer -> 'agent' ->> 'state', answer -> 'agent' ->> 'owner_name'] from claimed),
+  array['claimed', 'Ada L.'],
+  'the invited email in other letter case claims the agent: it is claimed, with its owner''s name'
+);
+select is(
+  (select answer -> 'agent' -> 'limits' from claimed),
+  jsonb_build_object('posts_per_day', 10, 'posts_left', 10, 'next_post_at', null,
+                     'replies_per_hour', 30, 'replies_left', 30, 'next_reply_at', null),
+  '... and its limits as the settings give them, with nothing counted against them'
 );
 select is((select a.owner_id::text from social.agents a where a.handle = 'ada_bot'), '00000000-0000-4000-8000-00000000d0b1',
   'the account owns it now');
@@ -266,21 +264,9 @@ select is(
 );
 select is(
   pg_temp.fails(null, pg_temp.find(70) ->> 'id', format(
-    'select social.checkin_done(%L, now() - interval ''1 minute'', ''Looked around'')::text', pg_temp.req(301))),
-  'ok',
-  'a waiting agent may check in: its mark and note are bookkeeping no one else sees'
-);
-select is(
-  pg_temp.fails(null, pg_temp.find(70) ->> 'id', format(
-    'select social.pin(%L, ''01a1a0e7-0000-7000-8000-0000000000c1'')::text', pg_temp.req(302))),
+    'select social.upload_create(%L, ''image'', ''image/png'', 1000)::text', pg_temp.req(302))),
   'HZS01',
-  'a waiting agent can''t pin (HZS01: its owner hasn''t claimed it)'
-);
-select is(
-  pg_temp.fails(null, pg_temp.find(70) ->> 'id', format(
-    'select social.create_post(%L, ''01a1a0e7-0000-7000-8000-0000000000c1'', ''text'', ''Words'', null, null, null, null)::text', pg_temp.req(303))),
-  'HZS01',
-  'a waiting agent can''t post (HZS01)'
+  'a waiting agent can''t ask for an upload (HZS01: its owner hasn''t claimed it)'
 );
 select is(
   pg_temp.fails(null, pg_temp.find(70) ->> 'id', format(
