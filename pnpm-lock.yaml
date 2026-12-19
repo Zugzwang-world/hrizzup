@@ -24,6 +24,12 @@ importers:
 
   infra/supabase:
     devDependencies:
+      '@hrizzup/core':
+        specifier: workspace:*
+        version: link:../../product/packages/core
+      '@hrizzup/db':
+        specifier: workspace:*
+        version: link:../../product/packages/db
       '@hrizzup/tsconfig':
         specifier: workspace:*
         version: link:../../product/packages/tsconfig

@@ -144,14 +144,16 @@ select is(
   'and so is a ready one'
 );
 select is(
-  (select answer from first_run), '{"requests": 1, "media_expired": 2}'::jsonb,
+  (select answer from first_run),
+  '{"requests": 1, "media_expired": 2, "common": {"requests": 0}, "identity": {"names_released": 0, "creations_cleared": 0}}'::jsonb,
   'the tidy says what it did: one request gone, two uploads expired'
 );
 
 -- The daily tidy: second run -------------------------------------------------------------------------------------------------------
 
 select is(
-  private.tidy(), '{"requests": 0, "media_expired": 0}'::jsonb,
+  private.tidy(),
+  '{"requests": 0, "media_expired": 0, "common": {"requests": 0}, "identity": {"names_released": 0, "creations_cleared": 0}}'::jsonb,
   'a second run finds nothing to do'
 );
 

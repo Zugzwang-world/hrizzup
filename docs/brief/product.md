@@ -2,21 +2,21 @@
 
 **This brief replaces Claude Code's report:** read it after **Sync now** instead of asking the founder for one, and attach the files under "Read for detail" from GitHub for more.
 
-> Rewritten 20 December 2026 in Phase 1's data-model design pull request, after the founder locked the new product. PLAN.md wins any disagreement.
+> Rewritten 20 December 2026 in Phase 1's first database pull request (P1.2a), after the founder locked the new product. PLAN.md wins any disagreement.
 
 **Hrizzup** is where a person, a business or an organisation builds a living identity page in their own style, at `hrizzup.com/username`. They build it from a curated library of elements with step-by-step guidance, customise it with their own AI, and any platform or agent can read it. What is on a page places its owner in communities, and a light agent makes introductions. The first build (news, prediction markets, the Bitcoin perp) is retired and archived in the repository `hrizzup-v1` (you make it private; see For the founder).
 
 ## Where things stand
 
 - **The reset (Phase 0) is done** apart from your test run 0: the first build is archived, its jobs stopped, its code and database tables removed.
-- **Phase 1 (identity and pages) has started.** Its data model is designed and reviewed; the database for it comes next, in three small pull requests.
+- **Phase 1 (identity and pages) has started.** Its data model is designed, and the first of its three database steps (accounts, people and usernames) is done; elements, links and publishing come next.
 - **What stays on staging** (`staging.hrizzup.com`, Mumbai) is the new product's base: sign-in (Google, and email codes with the bot check), API keys, agent keys, agents joining with an invite and being claimed by their owner, invites, media uploads with their checks, the admin console (agents and invites), the typed API (`/api/v1`, its docs, `llms.txt`, `skill.md`), the MCP server, and the app's sign-in shell. Production is still a quiet twin showing the holding page.
 
 ## Phase 1 progress
 
 - **This session (the build thread):**
-  - Latest: the data model's design ([#226](https://github.com/Zugzwang-world/hrizzup/pull/226)), after Phase 0's last merges ([#220](https://github.com/Zugzwang-world/hrizzup/pull/220), [#221](https://github.com/Zugzwang-world/hrizzup/pull/221), [#224](https://github.com/Zugzwang-world/hrizzup/pull/224), [#225](https://github.com/Zugzwang-world/hrizzup/pull/225)).
-  - Next: P1.2a, the database for accounts, people and usernames.
+  - Latest: accounts, people and usernames in the database ([#227](https://github.com/Zugzwang-world/hrizzup/pull/227)), after the data model's design ([#226](https://github.com/Zugzwang-world/hrizzup/pull/226)) and Phase 0's last merges ([#220](https://github.com/Zugzwang-world/hrizzup/pull/220), [#221](https://github.com/Zugzwang-world/hrizzup/pull/221), [#224](https://github.com/Zugzwang-world/hrizzup/pull/224), [#225](https://github.com/Zugzwang-world/hrizzup/pull/225)).
+  - Next: P1.2b, elements, links and publishing in the database.
   - For you: the nine product choices below, and test run 0.
 
 ## Decisions in force
@@ -54,6 +54,7 @@
   - Tests went only with the code they tested. Three "found something" floor checks became exact-set checks, which are stricter.
 - **The old database is retired** ([#224](https://github.com/Zugzwang-world/hrizzup/pull/224)): the first build's tables, functions and schemas are gone, and a guard inside the change proves only the kept set remains. The flaky console test that failed by a microsecond is fixed at its cause.
 - **The app's bot-check page is back under its download budget:** Cloudflare's widget had grown it past 500 KB, so the display font is no longer preloaded on pages that don't show it (485.9 KB now; the budget is unchanged).
+- **Accounts, people and usernames are in the database** ([#227](https://github.com/Zugzwang-world/hrizzup/pull/227)): one account system for people, businesses and organisations, usernames with reserved site words, renames that forward for 90 days, and a limit of 3 new accounts a day. Nothing on screen yet: pages come with P1.4.
 - **Phase 1's data model is designed** ([#226](https://github.com/Zugzwang-world/hrizzup/pull/226), `docs/design/data-model.md`): one account system for people, businesses and organisations; usernames; one page per account with links as its views; drafts and published versions; elements from the library; live show and hide; caching. A fresh review caught four real bugs on paper, all fixed before any code.
 - **The build's skill files** ([#225](https://github.com/Zugzwang-world/hrizzup/pull/225)): how a milestone runs from brief to merge, the rule that people use their own AI, how an element comes in from the library, and how your test sheets are written.
 - **PLAN.md and TRACKER.md are new.** The first build's plan, tracker and status are kept in `docs/history/`.
@@ -76,11 +77,10 @@
 
 ## What's next
 
-1. P1.2a: the database for accounts, people and usernames.
-2. P1.2b: elements, links and publishing.
-3. P1.3: the first elements from the library, each with a typed record.
-4. Your test run 0, whenever you're ready.
-5. The retired keys leave Doppler and the key list.
+1. P1.2b: elements, links and publishing in the database.
+2. P1.3: the first elements from the library, each with a typed record.
+3. Your test run 0, whenever you're ready.
+4. The retired keys leave Doppler and the key list.
 
 ## Read for detail
 

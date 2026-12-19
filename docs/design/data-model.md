@@ -734,8 +734,8 @@ Constraints:
 7. **`identity._in_directory(account uuid) returns boolean`** (stable): the account is listed and claimed, and its page is live. P1.2a has no live pages, so it answers `false` with a comment saying so; P1.2b redefines it (6.4).
 8. **`identity._account_view(a identity.accounts) returns jsonb`** (stable): `{"id", "kind", "username" (current or null), "display_name", "listed", "claimed": claimed_at is not null, "tribute", "made_by": null | {"username", "display_name"}, "created_at": private.utc(created_at)}`.
 9. **`identity._delete_account(account uuid) returns jsonb`.** In order:
-   1. It collects the account's names, current and held.
-   2. `update identity.usernames set state = 'held', account_id = null, held_until = now + deleted_name_hold_days days where account_id = account`, where `now` is one clock reading. Every name gets the same 30 days from the deletion, a rename's longer hold included.
+   1. With `now` one clock reading, it deletes the account's `held` rows whose `held_until <= now` (a hold that has ended is free from that moment, section 4.4), then collects the names of the rows left, current and held; the freed names are not in the answer.
+   2. `update identity.usernames set state = 'held', account_id = null, held_until = now + deleted_name_hold_days days where account_id = account`. Every name left gets the same 30 days from the deletion, a rename's longer hold included.
    3. `delete from identity.accounts where id = account`.
    4. It answers `{"account_id", "names": [...]}`.
 
