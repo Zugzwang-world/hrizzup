@@ -3,7 +3,7 @@
 -- Supabase's roles run none and can't see identity or common; every call runs as its owner, trusts no search path,
 -- takes only built-in types and answers jsonb; every trigger function is a helper, runs as its owner and may be run by
 -- no one else. These are properties, not lists, so a later function is held to them with no change here but the count of
--- the calls (6 here, 22 after P1.2b, 27 after P1.2c). Run by the Database check on every pull request against a fresh
+-- the calls (22 here since P1.2b, 6 before it, 27 after P1.2c). Run by the Database check on every pull request against a fresh
 -- database.
 begin;
 create extension if not exists pgtap with schema extensions;
@@ -27,8 +27,8 @@ select is_empty(
 );
 select is(
   (select count(*)::int from pg_catalog.pg_proc p where p.pronamespace = 'identity'::regnamespace and p.proname !~ '^_'),
-  6,
-  'there are exactly 6 calls to hold to it (22 after P1.2b, 27 after P1.2c)'
+  22,
+  'there are exactly 22 calls to hold to it (27 after P1.2c)'
 );
 select is_empty(
   $$select p.oid::regprocedure::text || ' can be run by the app''s role'
