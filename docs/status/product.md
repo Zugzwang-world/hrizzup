@@ -6,7 +6,7 @@ The status of the new Hrizzup's build (PLAN.md, locked 19 December 2026). The fi
 
 - **The first build is archived** in the repository `Zugzwang-world/hrizzup-v1` (the founder makes it private): all 214 commits of `main` and `staging`, with files identical to the original (checked 19 December 2026).
 - **P0.2, the retired scheduled jobs stop** ([#220](https://github.com/Zugzwang-world/hrizzup/pull/220)): seven Supabase Cron jobs unscheduled, the five functions only they ran dropped, `private.tidy()` and the two kept daily jobs (`cron-history`, `daily-tidy`).
-- **P0.3, the retired code is removed** (this reset's code-removal pull request): the packages ledger, markets, perps, market-engine, content and agreement; the news, markets, perp, trading and reader code on the website and in the API; the Sourcing, News Desk and examples folders; the retired journeys and tests with the code they tested. The API keeps 28 calls (7 in the public OpenAPI file). New keys are read-only, and old trade keys still work as read keys. The 19 retired v1 calls left once, under the founder's one-time allowance in `api_breaking.py`.
+- **P0.3, the retired code is removed** ([#221](https://github.com/Zugzwang-world/hrizzup/pull/221)): the packages ledger, markets, perps, market-engine, content and agreement; the news, markets, perp, trading and reader code on the website and in the API; the Sourcing, News Desk and examples folders; the retired journeys and tests with the code they tested. The API keeps 28 calls (7 in the public OpenAPI file). New keys are read-only, and old trade keys still work as read keys. The 19 retired v1 calls left once, under the founder's one-time allowance in `api_breaking.py`.
 
 ## Next
 

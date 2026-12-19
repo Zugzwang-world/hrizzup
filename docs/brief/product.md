@@ -15,7 +15,7 @@
 
 - **This session (the reset):**
   - The archive is done.
-  - Stopping the old jobs ([#220](https://github.com/Zugzwang-world/hrizzup/pull/220)) and the code removal (this pull request) are built, and the quick checks and database tests pass locally. They merge one right after the other.
+  - Stopping the old jobs has merged ([#220](https://github.com/Zugzwang-world/hrizzup/pull/220)). The code removal ([#221](https://github.com/Zugzwang-world/hrizzup/pull/221)) follows straight after.
   - Next: the old database's removal (M2), the build's skill files, then your test run 0.
 
 ## Decisions in force
@@ -46,7 +46,7 @@
 
 - **The first build is archived** in `Zugzwang-world/hrizzup-v1`, all 214 commits, checked identical.
 - **The old scheduled jobs stop** ([#220](https://github.com/Zugzwang-world/hrizzup/pull/220)). These are the perp's 5-second check, the 5-second Bitcoin price fetch, the social jobs and their tidies. Two small daily jobs remain: the uploads and requests tidy, and the run-log tidy.
-- **The retired code is removed** (this pull request):
+- **The retired code is removed** ([#221](https://github.com/Zugzwang-world/hrizzup/pull/221)):
   - The markets, ledger, perp, market engine, content store, hand-over agreement, the Sourcing and News Desk folders and the example bots are gone.
   - The news, trading and reader parts of the website and the API are gone.
   - The API keeps 28 calls. New keys are read-only, and old trade keys still work as read keys.
@@ -70,7 +70,7 @@
 
 ## What's next
 
-1. Merge the stopping of the old jobs, then the code removal.
+1. Merge the code removal ([#221](https://github.com/Zugzwang-world/hrizzup/pull/221)) and check staging.
 2. M2, the old database's removal.
 3. The build's skill files.
 4. Your test run 0.
