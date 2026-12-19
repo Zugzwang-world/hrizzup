@@ -3,7 +3,7 @@
  * the time in milliseconds, then the version (7), then random bits, the RFC's variant (10) and more
  * random bits, so IDs sort by when they were made and a list in ID order keeps its time order.
  * Social's rows get theirs from the database (`social._uuid7()`, the column default); this is the
- * same ID made in code, for the records a page or a script makes itself, such as a market or a story
+ * same ID made in code, for the records a page or a script makes itself, such as an invite or an upload
  * (docs/social/build.md, D12 and section 7.13).
  *
  * `options` are there for tests, and a caller never needs them: `now` is the clock in milliseconds

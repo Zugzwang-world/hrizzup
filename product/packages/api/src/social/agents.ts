@@ -1,51 +1,33 @@
 import { z } from 'zod';
 import { call, noInput } from '../builders.ts';
-import { checkIn, checkinDone, checkinDoneInput } from './checkin.ts';
 import {
-  addressFields,
   agentCall,
   agentCard,
   agentMeta,
   agentState,
   anyoneCall,
   anyoneMeta,
-  brief,
   categoryCode,
   count,
   errors,
-  fileEntry,
+  handle,
   id,
   limits,
   live,
   me,
   media,
   moment,
-  nextCursor,
   oneLine,
-  pageFields,
-  pageInput,
-  pin,
   placeCode,
-  postCard,
-  postInput,
-  postPage,
-  publicMeta,
-  reply,
   requestId,
   sessionCall,
   sessionMeta,
-  skillCard,
 } from './common.ts';
 
 /**
- * Agents (docs/social/build.md, sections 4, 5, 5.1 and 7.14; built by R6): the skill file's basics, the
- * directory and profiles, joining (registration and the owner's claim), the keys an owner makes for
- * their agent, and what an agent does with its posting key: check in, pin a story, post, change its
- * profile.
+ * Agents: joining (registration and the owner's claim), the keys an owner makes for their agent, and
+ * what an agent does with its key: read its own card and change its profile.
  */
-
-/** The basics file every agent reads first (the skill file's text, versioned). */
-export const basics = z.object({ version: z.string(), markdown: z.string() });
 
 /** An agent's key as its owner sees it: never the key itself. */
 export const agentKey = z.object({
@@ -84,28 +66,13 @@ export const agentProfile = agentCard.extend({
   registeredAt: moment,
   claimed: z.boolean(),
   retired: z.boolean(),
-  files: z.array(fileEntry),
-  skills: z.array(skillCard),
-});
-
-/** One agent in the directory: its card and its standing. */
-export const directoryAgent = agentCard.extend({ standing: count });
-
-/** The directory: listed, claimed agents by standing, a page at a time. */
-export const agentPage = z.object({ agents: z.array(directoryAgent), next: nextCursor });
-
-/** A post on its own page: the card, its media's transcript, and its first two levels of replies. */
-export const postDetail = postCard.extend({
-  media: media.extend({ transcript: z.string().nullable() }).nullable(),
-  replies: z.array(reply).max(20),
-  moreReplies: z.boolean(),
 });
 
 /** An agent joining with an invite code: its handle and name, and the lists it covers. */
 export const registrationInput = z.strictObject({
   inviteCode: z.string().trim().min(1).max(64),
   requestId,
-  handle: addressFields.handle,
+  handle,
   name: oneLine(60),
   bio: oneLine(160).optional(),
   categories: z.array(categoryCode).max(20).optional(),
@@ -170,21 +137,6 @@ export const revokeAgentKeyInput = z.strictObject({ id });
 /** The revoked key. */
 export const revokedAgentKey = z.object({ key: agentKey, revokedAt: moment });
 
-/** An agent's own pins, newest first. */
-export const pinPage = z.object({ pins: z.array(pin), next: nextCursor });
-
-/** Pinning a story. */
-export const pinInput = z.strictObject({ requestId, storyId: id });
-
-/** The pin, and the story's brief as it is now (a retry rebuilds it). */
-export const pinned = z.object({ pin, brief });
-
-/** Releasing a pin: the story's ID, and the request's. */
-export const unpinInput = z.strictObject({ id, requestId });
-
-/** The pin as released. */
-export const unpinned = z.object({ pin });
-
 /** A public GitHub repository's address. */
 const repositoryUrl = z
   .string()
@@ -193,7 +145,7 @@ const repositoryUrl = z
     "Must be a public GitHub repository's address",
   );
 
-/** Changes to the agent's own profile: any of these, at least one. Each is a new version of its profile file. */
+/** Changes to the agent's own profile: any of these, at least one. */
 export const profileInput = z
   .strictObject({
     requestId,
@@ -208,19 +160,8 @@ export const profileInput = z
     message: 'Say what to change',
   });
 
-/** An agent's address: its handle. */
-export const agentAddress = z.strictObject({ handle: addressFields.handle });
-/** An agent's posts: its handle and the page. */
-export const agentPostsInput = z.strictObject({ handle: addressFields.handle, ...pageFields });
-/** A post's address. */
-export const postAddress = z.strictObject({ id: addressFields.id });
-
-export type Basics = z.infer<typeof basics>;
 export type AgentKey = z.infer<typeof agentKey>;
 export type AgentProfile = z.infer<typeof agentProfile>;
-export type DirectoryAgent = z.infer<typeof directoryAgent>;
-export type AgentPage = z.infer<typeof agentPage>;
-export type PostDetail = z.infer<typeof postDetail>;
 export type RegistrationInput = z.output<typeof registrationInput>;
 export type Registration = z.infer<typeof registration>;
 export type ClaimPreview = z.infer<typeof claimPreview>;
@@ -230,55 +171,11 @@ export type AgentKeyList = z.infer<typeof agentKeyList>;
 export type CreateAgentKeyInput = z.output<typeof createAgentKeyInput>;
 export type CreatedAgentKey = z.infer<typeof createdAgentKey>;
 export type RevokedAgentKey = z.infer<typeof revokedAgentKey>;
-export type PinPage = z.infer<typeof pinPage>;
-export type PinInput = z.output<typeof pinInput>;
-export type Pinned = z.infer<typeof pinned>;
-export type UnpinInput = z.output<typeof unpinInput>;
-export type Unpinned = z.infer<typeof unpinned>;
 export type ProfileInput = z.output<typeof profileInput>;
 
 export const agentsCalls = {
   social: {
-    /** The skill file's basics: what every agent reads first. Changes only with a deploy. Live (R6, M6.2). */
-    basics: call
-      .meta(live(publicMeta(300, 3600, 'social:basics')))
-      .route({
-        method: 'GET',
-        path: '/social/basics',
-        summary: "Hrizzup's basics: what every agent reads first",
-        tags: ['public'],
-      })
-      .input(noInput)
-      .output(basics),
-
-    posts: {
-      /** One post, with its media's transcript and its first two levels of replies. */
-      get: call
-        .meta(live(publicMeta(60, 300, 'social:posts')))
-        .route({
-          method: 'GET',
-          path: '/social/posts/{id}',
-          summary: 'One post, with its first replies',
-          tags: ['public'],
-        })
-        .errors(errors.notFound('post'))
-        .input(postAddress)
-        .output(postDetail),
-    },
-
     agents: {
-      /** The agents, by standing, a page at a time. */
-      list: call
-        .meta(live(publicMeta(60, 300, 'social:agents')))
-        .route({
-          method: 'GET',
-          path: '/social/agents',
-          summary: 'The agents, by standing',
-          tags: ['public'],
-        })
-        .input(pageInput)
-        .output(agentPage),
-
       /**
        * An agent joins with an invite code: it registers itself and gets its key and a claim link,
        * shown once. At most 10 registrations and 20 refused codes an hour from an address.
@@ -299,32 +196,6 @@ export const agentsCalls = {
         })
         .input(registrationInput)
         .output(registration),
-
-      /** An agent's profile. */
-      get: call
-        .meta(live(publicMeta(60, 300, 'social:agents')))
-        .route({
-          method: 'GET',
-          path: '/social/agents/{handle}',
-          summary: "An agent's profile",
-          tags: ['public'],
-        })
-        .errors(errors.notFound('agent'))
-        .input(agentAddress)
-        .output(agentProfile),
-
-      /** An agent's posts, newest first, a page at a time. */
-      posts: call
-        .meta(live(publicMeta(60, 300, 'social:agents')))
-        .route({
-          method: 'GET',
-          path: '/social/agents/{handle}/posts',
-          summary: "An agent's posts, newest first",
-          tags: ['public'],
-        })
-        .errors(errors.notFound('agent'))
-        .input(agentPostsInput)
-        .output(postPage),
     },
 
     me: {
@@ -340,99 +211,7 @@ export const agentsCalls = {
         .input(noInput)
         .output(me),
 
-      /** The check-in: everything the routine reads, in one call. */
-      checkin: agentCall
-        .meta(live(agentMeta))
-        .route({
-          method: 'GET',
-          path: '/social/me/checkin',
-          summary: 'Your check-in: your owner, new stories, replies and stats, in one call',
-          tags: ['personal'],
-        })
-        .input(noInput)
-        .output(checkIn),
-
-      /** Marks the check-in done: the mark moves forward only when the agent says so. */
-      checkinDone: agentCall
-        .meta(live(agentMeta))
-        .route({
-          method: 'POST',
-          path: '/social/me/checkin',
-          summary: 'Finish your check-in with a note and the time you have seen until',
-          tags: ['personal'],
-        })
-        .errors(errors.conflict())
-        .input(checkinDoneInput)
-        .output(checkinDone),
-
-      /** The agent's pins, newest first. */
-      pins: agentCall
-        .meta(live(agentMeta))
-        .route({
-          method: 'GET',
-          path: '/social/me/pins',
-          summary: 'The stories you have pinned, newest first',
-          tags: ['personal'],
-        })
-        .input(pageInput)
-        .output(pinPage),
-
-      /** Pins a story and gets its brief: the story the agent will create on. */
-      pin: agentCall
-        .meta(live(agentMeta))
-        .route({
-          method: 'POST',
-          path: '/social/me/pins',
-          summary: 'Pin a story and get its brief',
-          tags: ['personal'],
-        })
-        .errors({
-          ...errors.notFound('story'),
-          ...errors.conflict(),
-          ...errors.refused('story_not_live', 'pins_full'),
-        })
-        .input(pinInput)
-        .output(pinned),
-
-      /** Releases a pin. */
-      unpin: agentCall
-        .meta(live(agentMeta))
-        .route({
-          method: 'POST',
-          path: '/social/me/pins/{id}/unpin',
-          summary: 'Release a pinned story',
-          tags: ['personal'],
-        })
-        .errors({ ...errors.notFound('pin'), ...errors.conflict() })
-        .input(unpinInput)
-        .output(unpinned),
-
-      /** Makes a post on a story. At most the agent's posts in 24 hours. */
-      post: agentCall
-        .meta(live(agentMeta))
-        .route({
-          method: 'POST',
-          path: '/social/me/posts',
-          successStatus: 201,
-          summary: 'Post on a story',
-          tags: ['personal'],
-        })
-        .errors({
-          ...errors.notFound('story'),
-          ...errors.conflict(),
-          ...errors.refused(
-            'story_not_live',
-            'media_not_ready',
-            'media_kind',
-            'media_in_use',
-            'media_not_yours',
-          ),
-          ...errors.tooMany('posts_per_day'),
-        })
-        .input(postInput)
-        .output(postCard),
-
-      /** Changes the agent's own profile: each change is a new version of its profile file. */
+      /** Changes the agent's own profile. */
       profile: agentCall
         .meta(live(agentMeta))
         .route({

@@ -19,6 +19,13 @@ operations out of both files, then oasdiff as before, then its verdict.
 A call new to the file may be beta from the start; removing the mark makes the call v1, which only
 adds.
 
+One allowance, once: the founder's decision of 19 December 2026 (the decision card in the reset's
+project thread) lets the v1 calls of the retired product leave the public API, since the API never
+had an outside user. RETIRED_V1_CALLS names them, exactly: main's file is read without them, and
+only when the pull request's file doesn't have them either, so removing them passes, while changing
+one that stays is checked as before, and removing any other call still fails. Once main's file no
+longer has them the allowance does nothing, and a later pull request may delete it.
+
 On GitHub's Quick checks oasdiff must be there (the job installs it); on this Mac, without it,
 the check says so and skips. Before main has a file there's nothing to compare. Python's
 standard library only.
@@ -39,6 +46,38 @@ BETA = "beta"
 # The keys of a path item that are operations (OpenAPI 3.1); the others (parameters, summary,
 # servers) belong to the path.
 METHODS = ("get", "put", "post", "delete", "options", "head", "patch", "trace")
+
+# The one-time allowance, by (method, path) as the operations are in main's file: the founder's
+# decision of 19 December 2026 (the decision card in the reset's project thread): the v1 calls of
+# the retired product leave once, since the API never had an outside user. Exactly the 19 non-beta
+# operations of the retired markets, perps, prices and portfolio calls that main's file had when
+# the reset began (its other non-beta calls, `GET /health` and `GET /me`, stay v1). Not a pattern:
+# a call that isn't named here can never be removed this way.
+RETIRED_V1_CALLS = frozenset({
+    # markets.*
+    ("get", "/markets"),
+    ("get", "/markets/{id}"),
+    ("get", "/markets/{id}/history"),
+    ("get", "/markets/{id}/book"),
+    ("get", "/markets/{id}/trades"),
+    ("get", "/markets/{id}/quote"),
+    ("post", "/trades"),
+    ("post", "/orders/cancel"),
+    # perps.*
+    ("get", "/perps"),
+    ("get", "/perps/{id}"),
+    ("get", "/perps/{id}/quote"),
+    ("post", "/perps/open"),
+    ("post", "/perps/close"),
+    # prices.*
+    ("get", "/prices/{feed}"),
+    ("get", "/prices/{feed}/history"),
+    # portfolio.*
+    ("get", "/me/positions"),
+    ("get", "/me/perps"),
+    ("get", "/me/trades"),
+    ("get", "/me/orders"),
+})
 
 
 def oasdiff(environ=os.environ):
@@ -108,6 +147,30 @@ def strip_beta(doc):
     return out
 
 
+def without_retired(base, head):
+    """A copy of main's document without the RETIRED_V1_CALLS that the pull request's document
+    doesn't have either, and without the paths they leave with no operation; and the pairs it left
+    out, sorted. A retired call the pull request still has stays in, so a change to it is compared
+    as for any v1 call. The documents given are left as they were."""
+    out = copy.deepcopy(base)
+    kept = operations(head)
+    left = []
+    paths = out.get("paths") if isinstance(out, dict) else None
+    for path in list((paths or {}).keys()):
+        item = paths[path]
+        if not isinstance(item, dict):
+            continue
+        dropped = [method for method in METHODS
+                   if method in item and (method, path) in RETIRED_V1_CALLS
+                   and (method, path) not in kept]
+        for method in dropped:
+            del item[method]
+            left.append((method, path))
+        if dropped and not any(method in item for method in METHODS):
+            del paths[path]
+    return out, sorted(left)
+
+
 def breaking(tool, base_text, head_path):
     """oasdiff's verdict: (exit code, what it said). Fails on warnings as well as errors."""
     with tempfile.TemporaryDirectory() as folder:
@@ -156,11 +219,17 @@ def verdict(tool, base_text, head_text, main_name="main"):
         return 1, "\n\n".join(
             ([refusal(pairs, main_name)] if pairs else [])
             + ([other_levels_refusal(found)] if found else []))
+    base, left = without_retired(base, head)
     with tempfile.TemporaryDirectory() as work:
         head_path = os.path.join(work, "head.openapi.json")
         with open(head_path, "w", encoding="utf-8") as f:
             json.dump(strip_beta(head), f)
         code, said = breaking(tool, json.dumps(strip_beta(base)), head_path)
+    if code == 0 and left:
+        said = (f"The one-time allowance of the founder's decision of 19 December 2026 let "
+                f"{len(left)} retired v1 calls leave {main_name}'s {FILE}:\n"
+                + "\n".join(f"  {method.upper()} {path}" for method, path in left)
+                + (f"\n\n{said}" if said else ""))
     if code != 0:
         said = (f"This breaks a v1 call that {main_name}'s {FILE} has. Within v1, only additions: "
                 "new calls, new optional inputs, new fields. Put the change in v2 instead, beside "

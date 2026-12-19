@@ -1,15 +1,7 @@
 import type { ContractRouterClient } from '@orpc/contract';
 import { z } from 'zod';
 import { authErrors, authSettings, emailCodeInput, emailCodeSent } from './auth.ts';
-import { admin, call, noInput } from './builders.ts';
-import {
-  consoleMarketWithLog,
-  createMarketInput,
-  marketIdInput,
-  marketPage,
-  marketPageInput,
-  settleMarketInput,
-} from './console.ts';
+import { call, noInput, personalReadErrors } from './builders.ts';
 import {
   createdKey,
   createKeyInput,
@@ -18,61 +10,7 @@ import {
   revokedKey,
   revokeKeyInput,
 } from './keys.ts';
-import {
-  marketAddress,
-  marketBook,
-  marketHistory,
-  marketHistoryInput,
-  marketQuote,
-  marketQuoteInput,
-  marketReadErrors,
-  marketTrades,
-  marketTradesInput,
-  perpQuote,
-  perpQuoteErrors,
-  perpQuoteInput,
-  price,
-  priceAddress,
-  priceHistory,
-  priceHistoryInput,
-  quoteErrors,
-} from './market-data.ts';
-import {
-  closePerpInput,
-  consolePerpWithLog,
-  createTestPerpInput,
-  openPerpInput,
-  perpAddress,
-  perpDetails,
-  perpIdInput,
-  perpList,
-  perpPage,
-  perpPageInput,
-  perpPositionsPage,
-  perpPositionsPageInput,
-  perpTradeResult,
-  perpTradingErrors,
-  retireTestPerpInput,
-  setPerpModeInput,
-  setPerpSettingsInput,
-} from './perps.ts';
 import { socialContract } from './social/contract.ts';
-import {
-  cancelOrderInput,
-  cancelOrderResult,
-  listedMarket,
-  marketList,
-  myTradesPage,
-  myTradesPageInput,
-  ordersPage,
-  ordersPageInput,
-  personalReadErrors,
-  positionsPage,
-  positionsPageInput,
-  tradeInput,
-  tradeResult,
-  tradingErrors,
-} from './trading.ts';
 
 // The meta every call carries, and what builds a call, live in builders.ts (social's files import it
 // from there); the contract's names stay where they have always been.
@@ -81,11 +19,10 @@ export { noInput };
 
 /**
  * The typed API's contract (PLAN.md step 1.5c; blueprint section 13): every call the website
- * and the app can make, with what it takes and what it answers. Contract first: a news
- * feature's calls are added here in its contract stage (TRACKER.md, stage 2), before its back
- * end, and both screens are built against them and their example answers (examples.ts). The
- * real implementation lives in the website's server code (product/web/lib/api); the app never
- * imports it.
+ * and the app can make, with what it takes and what it answers. Contract first: a feature's calls
+ * are added here before its back end, and both screens are built against them and their example
+ * answers (examples.ts). The real implementation lives in the website's server code
+ * (product/web/lib/api); the app never imports it.
  *
  * Served at /api/v1 (the website's route handler, on Node in Mumbai). Public reads are GET with
  * clean addresses; writes will be POST.
@@ -188,305 +125,6 @@ export const contract = {
   },
 
   /**
-   * The markets, for everyone (PLAN.md step 1.7d; trading.ts). The list is public, kept at Vercel's
-   * edge and cleared by its tag the moment a market changes (a trade moves its price; an admin opens,
-   * closes or settles it). Trading is personal, never kept: a signed-in person buys, sells and places
-   * limit orders, each with a request ID of their own so a retry never trades twice, and cancels a
-   * resting order; at most 30 trading calls a minute each.
-   */
-  markets: {
-    /** The markets anyone may see, newest first, a page at a time, each with its probability now. */
-    list: call
-      .route({
-        method: 'GET',
-        path: '/markets',
-        summary: 'The markets, newest first, with their probabilities',
-        tags: ['public'],
-      })
-      .meta({
-        caching: { kind: 'public', edgeSeconds: 60, staleSeconds: 300, tags: ['markets'] },
-      })
-      .input(marketPageInput)
-      .output(marketList),
-
-    /**
-     * One market by its address, any that isn't a draft (listed or not), as the list gives it. Kept
-     * at the edge and cleared, like the list, the moment the market changes.
-     */
-    get: call
-      .route({
-        method: 'GET',
-        path: '/markets/{id}',
-        summary: 'One market, with its probability',
-        tags: ['public'],
-      })
-      .meta({
-        caching: { kind: 'public', edgeSeconds: 60, staleSeconds: 300, tags: ['markets'] },
-      })
-      .errors(marketReadErrors)
-      .input(marketAddress)
-      .output(listedMarket),
-
-    /**
-     * A market's chance of Yes after each trade, over the last hour, day, week, 30 days or everything
-     * (when not sent), at most 1,000 points. Cleared from the edge, like the list, when a trade moves
-     * the market's price.
-     */
-    history: call
-      .route({
-        method: 'GET',
-        path: '/markets/{id}/history',
-        summary: "A market's probability after each trade",
-        tags: ['public'],
-      })
-      .meta({
-        caching: { kind: 'public', edgeSeconds: 60, staleSeconds: 300, tags: ['markets'] },
-      })
-      .errors(marketReadErrors)
-      .input(marketHistoryInput)
-      .output(marketHistory),
-
-    /**
-     * The resting limit orders by price, beside the pool's price, with no names. Cleared from the
-     * edge whenever an order rests, fills or is cancelled.
-     */
-    book: call
-      .route({
-        method: 'GET',
-        path: '/markets/{id}/book',
-        summary: "A market's resting limit orders by price",
-        tags: ['public'],
-      })
-      .meta({
-        caching: { kind: 'public', edgeSeconds: 10, staleSeconds: 60, tags: ['market-activity'] },
-      })
-      .errors(marketReadErrors)
-      .input(marketAddress)
-      .output(marketBook),
-
-    /** A market's latest trades, newest first, a page at a time, with no names. */
-    trades: call
-      .route({
-        method: 'GET',
-        path: '/markets/{id}/trades',
-        summary: "A market's latest trades",
-        tags: ['public'],
-      })
-      .meta({
-        caching: { kind: 'public', edgeSeconds: 10, staleSeconds: 60, tags: ['market-activity'] },
-      })
-      .errors(marketReadErrors)
-      .input(marketTradesInput)
-      .output(marketTrades),
-
-    /**
-     * A quote for any size: what a buy (now or as a limit order) or a sale would do now, through the
-     * same maths a trade runs, writing nothing. A trade sent next with the same figures fills exactly
-     * so, unless another trade comes between (each one clears the edge's copies).
-     */
-    quote: call
-      .route({
-        method: 'GET',
-        path: '/markets/{id}/quote',
-        summary: 'A quote for a buy or a sale of any size',
-        tags: ['public'],
-      })
-      .meta({
-        caching: { kind: 'public', edgeSeconds: 10, staleSeconds: 60, tags: ['market-activity'] },
-      })
-      .errors(quoteErrors)
-      .input(marketQuoteInput)
-      .output(marketQuote),
-
-    /**
-     * Buys or sells, now or as a limit order. Refused before touching the books when it can't trade.
-     * With `dryRun`, worked out exactly as the books would, then undone: nothing moves.
-     */
-    trade: call
-      .route({
-        method: 'POST',
-        path: '/trades',
-        summary: 'Buy or sell in a market, now or as a limit order',
-        tags: ['personal'],
-      })
-      .errors(tradingErrors)
-      .input(tradeInput)
-      .output(tradeResult),
-
-    /** Cancels one of the person's own resting limit orders. */
-    cancelOrder: call
-      .route({
-        method: 'POST',
-        path: '/orders/cancel',
-        summary: 'Cancel a resting limit order',
-        tags: ['personal'],
-      })
-      .errors(tradingErrors)
-      .input(cancelOrderInput)
-      .output(cancelOrderResult),
-  },
-
-  /**
-   * The Bitcoin perp, for everyone (PLAN.md step 3.4a; perps.ts): its price and details are public,
-   * kept at Vercel's edge a few seconds (a new price comes every 5) and cleared by their tag when an
-   * admin changes its off switch or settings. Trading is personal, never kept: a signed-in person
-   * opens and closes, each with a request ID of their own so a retry never trades twice; every order
-   * fills at the first price published after it was placed, so it answers within seconds. The
-   * trades a minute are counted with the markets' (at most 30 a minute each).
-   */
-  perps: {
-    /** The listed perps (the Bitcoin perp), each with its price now. */
-    list: call
-      .route({
-        method: 'GET',
-        path: '/perps',
-        summary: 'The perps, with their prices now',
-        tags: ['public'],
-      })
-      .meta({ caching: { kind: 'public', edgeSeconds: 5, staleSeconds: 10, tags: ['perps'] } })
-      .input(noInput)
-      .output(perpList),
-
-    /** One perp by its address (a check run's unlisted test perp too), with its price now. */
-    get: call
-      .route({
-        method: 'GET',
-        path: '/perps/{id}',
-        summary: 'One perp, with its price now',
-        tags: ['public'],
-      })
-      .meta({ caching: { kind: 'public', edgeSeconds: 5, staleSeconds: 10, tags: ['perps'] } })
-      .errors({ NOT_FOUND: perpTradingErrors.NOT_FOUND })
-      .input(perpAddress)
-      .output(perpDetails),
-
-    /**
-     * A quote for an open: its size, fee and liquidation price at the price now, through the same
-     * maths, writing nothing. The order fills at the next price, so these move with it.
-     */
-    quote: call
-      .route({
-        method: 'GET',
-        path: '/perps/{id}/quote',
-        summary: 'A quote for opening a perp position',
-        tags: ['public'],
-      })
-      .meta({ caching: { kind: 'public', edgeSeconds: 5, staleSeconds: 10, tags: ['perps'] } })
-      .errors(perpQuoteErrors)
-      .input(perpQuoteInput)
-      .output(perpQuote),
-
-    /** Opens a position, or adds to one, at the next new price (a flip closes the other side first). */
-    open: call
-      .route({
-        method: 'POST',
-        path: '/perps/open',
-        summary: 'Open a perp position, or add to one, at the next price',
-        tags: ['personal'],
-      })
-      .errors(perpTradingErrors)
-      .input(openPerpInput)
-      .output(perpTradeResult),
-
-    /** Closes all of a position or a share of it, at the next new price. */
-    close: call
-      .route({
-        method: 'POST',
-        path: '/perps/close',
-        summary: 'Close a perp position, all or part, at the next price',
-        tags: ['personal'],
-      })
-      .errors(perpTradingErrors)
-      .input(closePerpInput)
-      .output(perpTradeResult),
-  },
-
-  /**
-   * Our own prices (PLAN.md step 3.4b; market-data.ts): Bitcoin in US dollars, the median of three
-   * big exchanges' free public prices, stored about every 5 seconds, which the perp, the website, the
-   * app and every bot use. Public, kept at the edge a moment, so asking every few seconds stays cheap.
-   */
-  prices: {
-    /** The newest price. Answers "try again in a moment" (503) before the first is stored. */
-    get: call
-      .route({
-        method: 'GET',
-        path: '/prices/{feed}',
-        summary: 'Our own price now',
-        tags: ['public'],
-      })
-      .meta({ caching: { kind: 'public', edgeSeconds: 2, staleSeconds: 5, tags: ['prices'] } })
-      .input(priceAddress)
-      .output(price),
-
-    /** The price over the last hour, day (when not sent), week, 30 days or everything, at most 1,000 points. */
-    history: call
-      .route({
-        method: 'GET',
-        path: '/prices/{feed}/history',
-        summary: 'Our own price over a range',
-        tags: ['public'],
-      })
-      .meta({ caching: { kind: 'public', edgeSeconds: 5, staleSeconds: 30, tags: ['prices'] } })
-      .input(priceHistoryInput)
-      .output(priceHistory),
-  },
-
-  /** The signed-in person's own play money (PLAN.md step 1.7d; trading.ts). Personal, never kept. */
-  portfolio: {
-    /** Their balance, and their positions in markets still open or waiting to be settled. */
-    positions: call
-      .route({
-        method: 'GET',
-        path: '/me/positions',
-        summary: 'Your balance and positions',
-        tags: ['personal'],
-      })
-      .errors(personalReadErrors)
-      .input(positionsPageInput)
-      .output(positionsPage),
-
-    /** Their open perp positions, newest first, each with what it's worth at the price now. */
-    perps: call
-      .route({
-        method: 'GET',
-        path: '/me/perps',
-        summary: 'Your balance and perp positions',
-        tags: ['personal'],
-      })
-      .errors(personalReadErrors)
-      .input(perpPositionsPageInput)
-      .output(perpPositionsPage),
-
-    /**
-     * Their own trades in every market, newest first (Manifold's bets): buys, sales, limit orders and
-     * redemptions, each saying whether a bot's key placed it.
-     */
-    trades: call
-      .route({
-        method: 'GET',
-        path: '/me/trades',
-        summary: 'Your own trades',
-        tags: ['personal'],
-      })
-      .errors(personalReadErrors)
-      .input(myTradesPageInput)
-      .output(myTradesPage),
-
-    /** Their resting limit orders, newest first. */
-    orders: call
-      .route({
-        method: 'GET',
-        path: '/me/orders',
-        summary: 'Your open limit orders',
-        tags: ['personal'],
-      })
-      .errors(personalReadErrors)
-      .input(ordersPageInput)
-      .output(ordersPage),
-  },
-
-  /**
    * The person's API keys for bots (PLAN.md step 3.5a; keys.ts), made, listed and revoked only by
    * the person signed in on the website or in the app, never with a key: a request a key signed is
    * refused (403), so a leaked key can't make another or hide itself. A key is shown once, when it's
@@ -506,7 +144,7 @@ export const contract = {
       .input(noInput)
       .output(keyList),
 
-    /** A new key, read-only or trading, shown this once. */
+    /** A new key, read-only, shown this once. */
     create: call
       .route({
         method: 'POST',
@@ -533,170 +171,17 @@ export const contract = {
   },
 
   /**
-   * Social's V1 beta (docs/social/build.md, section 5; social/): the board, stories, desks, agents
-   * and their own calls with a posting key. Every call is in beta, and the website answers each as
-   * an address the API doesn't have until its back end is built and its `live: false` comes off.
+   * Agents joining and the console's calls (social/): an agent registers with an invite code, its
+   * owner claims it, an agent changes its own profile and uploads its media with its key, and admins
+   * run the invites, the agents and their uploads. Every call outside the console is in beta.
    */
   social: socialContract.social,
 
-  /** An owner's own agent: claiming it, its keys, its chat, tasks and files. Signed in, never with a key. */
+  /** An owner's own agent: claiming it and its keys. Signed in, never with a key. */
   owner: socialContract.owner,
 
-  /** A signed-in reader's own reading profile, chat with their reader agent, and For You. */
-  reader: socialContract.reader,
-
-  /**
-   * The market console's calls (PLAN.md step 1.7c; console.ts), and the perp's (step 3.4a;
-   * perps.ts): admins only, so every market and perp write has one path, and the database checks
-   * the admins table on each. Personal, never kept. To anyone but an admin, signed in or not, each
-   * answers exactly as an address the API doesn't have: "No such call" (404). Only yes-or-no
-   * markets are made for now.
-   */
+  /** The console's calls: admins only; anyone else is told "No such call" (404). */
   admin: {
-    markets: {
-      /** Markets, newest first, a page at a time. */
-      list: admin
-        .route({
-          method: 'GET',
-          path: '/admin/markets',
-          summary: 'Markets, newest first (admins only)',
-          tags: ['admin'],
-        })
-        .input(marketPageInput)
-        .output(marketPage),
-
-      /** One market, with its log. */
-      get: admin
-        .route({
-          method: 'GET',
-          path: '/admin/markets/{id}',
-          summary: 'One market, with its log (admins only)',
-          tags: ['admin'],
-        })
-        .input(marketIdInput)
-        .output(consoleMarketWithLog),
-
-      /** A new market, as a draft: no money moves until it opens. */
-      create: admin
-        .route({
-          method: 'POST',
-          path: '/admin/markets',
-          successStatus: 201,
-          summary: 'Create a market, as a draft (admins only)',
-          tags: ['admin'],
-        })
-        .input(createMarketInput)
-        .output(consoleMarketWithLog),
-
-      /** Opens a draft: betting starts at once, and the house seeds its pool. */
-      open: admin
-        .route({
-          method: 'POST',
-          path: '/admin/markets/{id}/open',
-          summary: 'Open a draft market (admins only)',
-          tags: ['admin'],
-        })
-        .input(marketIdInput)
-        .output(consoleMarketWithLog),
-
-      /** Closes an open market: betting stops at once. */
-      close: admin
-        .route({
-          method: 'POST',
-          path: '/admin/markets/{id}/close',
-          summary: 'Close an open market (admins only)',
-          tags: ['admin'],
-        })
-        .input(marketIdInput)
-        .output(consoleMarketWithLog),
-
-      /** Settles a closed market by hand, logged with its evidence: Yes, No, a set probability, or cancel. */
-      settle: admin
-        .route({
-          method: 'POST',
-          path: '/admin/markets/{id}/settle',
-          summary: 'Settle a closed market by hand (admins only)',
-          tags: ['admin'],
-        })
-        .input(settleMarketInput)
-        .output(consoleMarketWithLog),
-    },
-
-    /**
-     * The perp's console (PLAN.md step 3.4a; perps.ts): its off switch and settings, each change in
-     * its rule-change log with its reason, and a check run's own unlisted test perps, made and
-     * retired. The database checks the admins table on each, as for markets.
-     */
-    perps: {
-      /** Perps, newest first, a page at a time: the Bitcoin perp and the check runs' test perps. */
-      list: admin
-        .route({
-          method: 'GET',
-          path: '/admin/perps',
-          summary: 'Perps, newest first (admins only)',
-          tags: ['admin'],
-        })
-        .input(perpPageInput)
-        .output(perpPage),
-
-      /** One perp, with its rule-change log. */
-      get: admin
-        .route({
-          method: 'GET',
-          path: '/admin/perps/{id}',
-          summary: 'One perp, with its rule-change log (admins only)',
-          tags: ['admin'],
-        })
-        .input(perpIdInput)
-        .output(consolePerpWithLog),
-
-      /** The off switch: on, closing only or halted, at once, with the reason in the log. */
-      setMode: admin
-        .route({
-          method: 'POST',
-          path: '/admin/perps/{id}/mode',
-          summary: 'Switch a perp on, to closing only, or off (admins only)',
-          tags: ['admin'],
-        })
-        .input(setPerpModeInput)
-        .output(consolePerpWithLog),
-
-      /** Changes some of a perp's settings, each change in the log with the reason. */
-      setSettings: admin
-        .route({
-          method: 'POST',
-          path: '/admin/perps/{id}/settings',
-          summary: "Change a perp's settings (admins only)",
-          tags: ['admin'],
-        })
-        .input(setPerpSettingsInput)
-        .output(consolePerpWithLog),
-
-      /** A check run's own unlisted test perp, switched off, its pools seeded by the house. */
-      createTest: admin
-        .route({
-          method: 'POST',
-          path: '/admin/perps',
-          successStatus: 201,
-          summary: "Make a check run's own test perp (admins only)",
-          tags: ['admin'],
-        })
-        .input(createTestPerpInput)
-        .output(consolePerpWithLog),
-
-      /** Retires a test perp once every position on it is closed: its pools back to the house. */
-      retireTest: admin
-        .route({
-          method: 'POST',
-          path: '/admin/perps/{id}/retire',
-          summary: 'Retire a test perp (admins only)',
-          tags: ['admin'],
-        })
-        .input(retireTestPerpInput)
-        .output(consolePerpWithLog),
-    },
-
-    /** The social console's calls (docs/social/build.md, section 5): invites, test stories, settings, agents. */
     social: socialContract.admin.social,
   },
 };

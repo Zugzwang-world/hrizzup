@@ -17,7 +17,6 @@
     "openapi": "node src/openapi.ts --write"
   },
   "dependencies": {
-    "@hrizzup/agreement": "workspace:*",
     "@orpc/contract": "1.16.1",
     "@orpc/server": "1.16.1",
     "zod": "^4.6.7"

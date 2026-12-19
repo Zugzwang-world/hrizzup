@@ -194,9 +194,6 @@ importers:
 
   product/packages/api:
     dependencies:
-      '@hrizzup/agreement':
-        specifier: workspace:*
-        version: link:../../../agreement
       '@orpc/contract':
         specifier: 1.16.1
         version: 1.16.1(@opentelemetry/api@1.10.0)
@@ -216,28 +213,6 @@ importers:
       '@orpc/zod':
         specifier: 1.16.1
         version: 1.16.1(@opentelemetry/api@1.10.0)(@orpc/contract@1.16.1(@opentelemetry/api@1.10.0))(@orpc/server@1.16.1(@opentelemetry/api@1.10.0)(ws@8.22.1))(ws@8.22.1)(zod@4.6.7)
-      '@types/node':
-        specifier: ^24.10.0
-        version: 24.19.2
-      typescript:
-        specifier: 6.0.3
-        version: 6.0.3
-      vitest:
-        specifier: ^5.0.0
-        version: 5.0.5(@opentelemetry/api@1.10.0)(@types/node@24.19.2)(vite@8.3.5(@types/node@24.19.2)(jiti@2.7.0)(terser@5.51.2))
-
-  product/packages/content:
-    dependencies:
-      '@hrizzup/agreement':
-        specifier: workspace:*
-        version: link:../../../agreement
-    devDependencies:
-      '@hrizzup/db':
-        specifier: workspace:*
-        version: link:../db
-      '@hrizzup/tsconfig':
-        specifier: workspace:*
-        version: link:../tsconfig
       '@types/node':
         specifier: ^24.10.0
         version: 24.19.2
@@ -281,141 +256,8 @@ importers:
         specifier: ^5.0.0
         version: 5.0.5(@opentelemetry/api@1.10.0)(@types/node@24.19.2)(vite@8.3.5(@types/node@24.19.2)(jiti@2.7.0)(terser@5.51.2))
 
-  product/packages/ledger:
-    dependencies:
-      '@hrizzup/db':
-        specifier: workspace:*
-        version: link:../db
-      '@hrizzup/market-engine':
-        specifier: workspace:*
-        version: link:../market-engine
-    devDependencies:
-      '@hrizzup/database':
-        specifier: workspace:*
-        version: link:../../../infra/supabase
-      '@hrizzup/tsconfig':
-        specifier: workspace:*
-        version: link:../tsconfig
-      '@types/node':
-        specifier: ^24.10.0
-        version: 24.19.2
-      '@types/pg':
-        specifier: ^8.15.0
-        version: 8.23.1
-      pg:
-        specifier: ^8.20.0
-        version: 8.23.1
-      typescript:
-        specifier: 6.0.3
-        version: 6.0.3
-      vitest:
-        specifier: ^5.0.0
-        version: 5.0.5(@opentelemetry/api@1.10.0)(@types/node@24.19.2)(vite@8.3.5(@types/node@24.19.2)(jiti@2.7.0)(terser@5.51.2))
-
-  product/packages/market-engine:
-    dependencies:
-      lodash-es:
-        specifier: ^4.18.1
-        version: 4.18.1
-    devDependencies:
-      '@hrizzup/tsconfig':
-        specifier: workspace:*
-        version: link:../tsconfig
-      '@types/lodash':
-        specifier: ^4.17.27
-        version: 4.17.27
-      '@types/lodash-es':
-        specifier: ^4.17.12
-        version: 4.17.12
-      '@types/node':
-        specifier: ^24.10.0
-        version: 24.19.2
-      typescript:
-        specifier: 6.0.3
-        version: 6.0.3
-      vitest:
-        specifier: ^5.0.0
-        version: 5.0.5(@opentelemetry/api@1.10.0)(@types/node@24.19.2)(vite@8.3.5(@types/node@24.19.2)(jiti@2.7.0)(terser@5.51.2))
-
-  product/packages/markets:
-    dependencies:
-      '@hrizzup/api':
-        specifier: workspace:*
-        version: link:../api
-      '@hrizzup/db':
-        specifier: workspace:*
-        version: link:../db
-      '@hrizzup/ledger':
-        specifier: workspace:*
-        version: link:../ledger
-    devDependencies:
-      '@hrizzup/database':
-        specifier: workspace:*
-        version: link:../../../infra/supabase
-      '@hrizzup/tsconfig':
-        specifier: workspace:*
-        version: link:../tsconfig
-      '@types/node':
-        specifier: ^24.10.0
-        version: 24.19.2
-      '@types/pg':
-        specifier: ^8.15.0
-        version: 8.23.1
-      pg:
-        specifier: ^8.20.0
-        version: 8.23.1
-      typescript:
-        specifier: 6.0.3
-        version: 6.0.3
-      vitest:
-        specifier: ^5.0.0
-        version: 5.0.5(@opentelemetry/api@1.10.0)(@types/node@24.19.2)(vite@8.3.5(@types/node@24.19.2)(jiti@2.7.0)(terser@5.51.2))
-
-  product/packages/perps:
-    dependencies:
-      '@hrizzup/api':
-        specifier: workspace:*
-        version: link:../api
-      '@hrizzup/db':
-        specifier: workspace:*
-        version: link:../db
-      '@hrizzup/ledger':
-        specifier: workspace:*
-        version: link:../ledger
-      '@hrizzup/market-engine':
-        specifier: workspace:*
-        version: link:../market-engine
-      '@hrizzup/markets':
-        specifier: workspace:*
-        version: link:../markets
-    devDependencies:
-      '@hrizzup/database':
-        specifier: workspace:*
-        version: link:../../../infra/supabase
-      '@hrizzup/tsconfig':
-        specifier: workspace:*
-        version: link:../tsconfig
-      '@types/node':
-        specifier: ^24.10.0
-        version: 24.19.2
-      '@types/pg':
-        specifier: ^8.15.0
-        version: 8.23.1
-      pg:
-        specifier: ^8.20.0
-        version: 8.23.1
-      typescript:
-        specifier: 6.0.3
-        version: 6.0.3
-      vitest:
-        specifier: ^5.0.0
-        version: 5.0.5(@opentelemetry/api@1.10.0)(@types/node@24.19.2)(vite@8.3.5(@types/node@24.19.2)(jiti@2.7.0)(terser@5.51.2))
-
   product/packages/social:
     dependencies:
-      '@hrizzup/agreement':
-        specifier: workspace:*
-        version: link:../../../agreement
       '@hrizzup/core':
         specifier: workspace:*
         version: link:../core
@@ -443,21 +285,12 @@ importers:
       '@hrizzup/api':
         specifier: workspace:*
         version: link:../packages/api
-      '@hrizzup/content':
-        specifier: workspace:*
-        version: link:../packages/content
       '@hrizzup/core':
         specifier: workspace:*
         version: link:../packages/core
       '@hrizzup/db':
         specifier: workspace:*
         version: link:../packages/db
-      '@hrizzup/markets':
-        specifier: workspace:*
-        version: link:../packages/markets
-      '@hrizzup/perps':
-        specifier: workspace:*
-        version: link:../packages/perps
       '@hrizzup/social':
         specifier: workspace:*
         version: link:../packages/social
@@ -516,9 +349,6 @@ importers:
       '@hrizzup/example-bot':
         specifier: workspace:*
         version: link:../../examples/bot
-      '@hrizzup/ledger':
-        specifier: workspace:*
-        version: link:../packages/ledger
       '@hrizzup/tsconfig':
         specifier: workspace:*
         version: link:../packages/tsconfig
@@ -2440,9 +2270,6 @@ packages:
   '@types/json-schema@7.0.15':
     resolution: {integrity: sha512-5+fP8P8MFNC+AyZCDxrB2pkZFPGzqQWUzpSeuuVLvm8VMcorNYavBqoFcxK8bQz4Qsbn4oUEEem4wDLfcysGHA==}
 
-  '@types/lodash-es@4.17.12':
-    resolution: {integrity: sha512-0NgftHUcV4v34VhXm8QBSftKVXtbkBG3ViCjs6+eJ5a6y6Mi/jiFGPc1sC7QK+9BFhWrURE3EOggmWaSxL9OzQ==}
-
   '@types/lodash@4.17.27':
     resolution: {integrity: sha512-VenMRv/eKNrspX9v3H4dbmjsrnCOYdYBG3kxXKk3dG6X+urBGcj2Prww3xw1U5K4FV/mE4h5GbWd0szEKf+9ew==}
 
@@ -3680,9 +3507,6 @@ packages:
   lightningcss@1.33.0:
     resolution: {integrity: sha512-WkUDrojuJs0xkgGf2udWxa3yGBRxPtxUkB79i6aCZLRgc7PM8fZe9TosfPDcvEpQZbuFASnHYmRLBLUbmLOIIA==}
     engines: {node: '>= 12.0.0'}
-
-  lodash-es@4.18.1:
-    resolution: {integrity: sha512-J8xewKD/Gk22OZbhpOVSwcs60zhd95ESDwezOFuA3/099925PdHJ7OFHNTGtajL3AlZkykD32HykiMo+BIBI8A==}
 
   lodash.debounce@4.0.8:
     resolution: {integrity: sha512-FT1yDzDYEoYWhnSGnpE/4Kj1fLZkDFyqRb7fNt6FdYOSxlUWAtp42Eh6Wb0rGIv/m9Bgo7x4GhQbm5Ys4SG5ow==}
@@ -6879,10 +6703,6 @@ snapshots:
 
   '@types/json-schema@7.0.15': {}
 
-  '@types/lodash-es@4.17.12':
-    dependencies:
-      '@types/lodash': 4.17.27
-
   '@types/lodash@4.17.27': {}
 
   '@types/node@24.19.2':
@@ -8069,8 +7889,6 @@ snapshots:
       lightningcss-linux-x64-musl: 1.33.0
       lightningcss-win32-arm64-msvc: 1.33.0
       lightningcss-win32-x64-msvc: 1.33.0
-
-  lodash-es@4.18.1: {}
 
   lodash.debounce@4.0.8: {}
 
