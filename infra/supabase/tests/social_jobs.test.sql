@@ -1,15 +1,16 @@
 -- Tests for migrations/*_social.sql, the minute job's database steps (docs/social/build.md, D6, D7 and section 7.2):
 -- the lease; the story sync (a pipeline story listed, a merge moving social's rows); the recount (exact, the
 -- same twice, every ID passed in `also`, no window or catch-up for a null `since`); the `counts` lease never
--- touching the minute run's; re-ranking after a weight change; the call to the website (none without Vault);
--- the two schedules; and the daily tidy. Run by the Database check on every pull request against a fresh
--- database; everything runs in a transaction that is rolled back (and Supabase Cron's own runs, in their own
--- transactions, never see what these tests make, nor send the calls they queue).
+-- touching the minute run's; and re-ranking after a weight change. Run by the Database check on every pull
+-- request against a fresh database; everything runs in a transaction that is rolled back (and Supabase Cron's
+-- own runs, in their own transactions, never see what these tests make). The schedules, the call to the
+-- website and the old daily tidy were tested here until the reset's M1 stopped them; the kept daily tidy is
+-- tested in daily_jobs.test.sql (docs/reset/database.md, section 3).
 begin;
 create extension if not exists pgtap with schema extensions;
 set local search_path = extensions, public;
 
-select plan(61);
+select plan(48);
 
 create function pg_temp.as_app(account text, api_key text, query text)
 returns text
@@ -61,11 +62,6 @@ returns text
 language sql
 as $$ select '00000000-0000-4000-8000-' || lpad(n::text, 12, '0') $$;
 
-create function pg_temp.queued()
-returns bigint
-language sql
-as $$ select count(*) from net.http_request_queue $$;
-
 create function pg_temp.agent(n integer, handle text)
 returns uuid
 language plpgsql
@@ -103,16 +99,6 @@ $$;
 
 insert into auth.users (id, email, email_confirmed_at) values ('00000000-0000-4000-8000-00000000d0a1', 'admin@social-jobs.test', now());
 insert into private.admins (user_id, note) values ('00000000-0000-4000-8000-00000000d0a1', 'A test admin');
-
--- The schedules ------------------------------------------------------------------------------------------------------------------
-
-select results_eq(
-  $$select jobname::text, schedule::text, command::text, username::text, active
-    from cron.job where jobname in ('social-minute', 'social-tidy') order by jobname$$,
-  $$values ('social-minute', '* * * * *', 'select social._call_job(''minute'')', 'postgres', true),
-           ('social-tidy', '41 3 * * *', 'select social._tidy()', 'postgres', true)$$,
-  'Supabase Cron runs the minute job every minute and tidies at 03:41 UTC (a later relay''s own schedules are its own to test)'
-);
 
 -- The lease ---------------------------------------------------------------------------------------------------------------------------
 
@@ -393,64 +379,6 @@ select is(
   ],
   array['22023', '22023', '22023', '22023'],
   'an `also` that isn''t lists of IDs for stories, posts and agents is refused (22023)'
-);
-
--- The call to the website -------------------------------------------------------------------------------------------------------------
-
-select is((select pg_temp.queued()), 0::bigint, 'nothing waits to be sent before the runs');
-select is(social._call_job('minute'), null, 'with no address and secret in Vault (a fresh database), a minute run calls nothing');
-select is((select pg_temp.queued()), 0::bigint, 'nothing was queued');
-select vault.create_secret('http://127.0.0.1:9/api/jobs/social', 'social_jobs_url', 'The social jobs tests'' address');
-select vault.create_secret('test-secret-only-for-the-jobs-tests-x', 'social_jobs_secret', 'The social jobs tests'' secret');
-select isnt(social._call_job('minute'), null, 'with both in Vault, a run calls');
-select results_eq(
-  $$select method::text, url, headers ->> 'Authorization', headers ->> 'Content-Type' from net.http_request_queue$$,
-  $$values ('POST', 'http://127.0.0.1:9/api/jobs/social?job=minute', 'Bearer test-secret-only-for-the-jobs-tests-x', 'application/json')$$,
-  'the call goes to the environment''s jobs address, for the minute job, with its secret'
-);
-select is(
-  array[pg_temp.fails(null, null, 'select social._call_job(''minute'')::text'), pg_temp.fails(null, null, 'select social._call_job(''counts'')::text')],
-  array['42501', '42501'],
-  'only the schedule runs a job: the app''s role can''t'
-);
-select throws_ok($$select social._call_job('counts')$$, '22023', null, 'the counts run isn''t scheduled: it is a check run''s own call, not the schedule''s');
-
--- The tidy ------------------------------------------------------------------------------------------------------------------------------
-
-insert into social.requests (actor, request_id, call, params_hash, result, created_at) values
-  (pg_temp.req(1)::uuid, pg_temp.req(2)::uuid, 'pin', '\x0000000000000000000000000000000000000000000000000000000000000001', '{}', now() - interval '31 days'),
-  (pg_temp.req(1)::uuid, pg_temp.req(3)::uuid, 'pin', '\x0000000000000000000000000000000000000000000000000000000000000001', '{}', now() - interval '29 days');
-update intake.saves set saved_at = now() - interval '31 days' where kind = 'story' and story_id = pg_temp.story_id(3)::uuid;
-insert into social.media (id, agent_id, kind, content_type, state, bytes, upload_key, upload_expires_at) values
-  ('01a1a0e7-0000-7000-8000-0000000009b1', (select id from agents_ where who = 'ada'), 'image', 'image/png', 'waiting', 1000,
-   'social/01a1a0e7-0000-7000-8000-0000000000a1/01a1a0e7-0000-7000-8000-0000000009b1', now() - interval '1 hour'),
-  ('01a1a0e7-0000-7000-8000-0000000009b2', (select id from agents_ where who = 'ada'), 'image', 'image/png', 'waiting', 1000,
-   'social/01a1a0e7-0000-7000-8000-0000000000a1/01a1a0e7-0000-7000-8000-0000000009b2', now() + interval '1 hour');
-insert into social.tasks (agent_id, kind, body, state, expires_at) values
-  ((select id from agents_ where who = 'ben'), 'post', 'An old task', 'open', now() - interval '1 hour');
-create temporary table tidy_answer on commit drop as select social._tidy() as answer;
-select is(
-  (select count(*)::integer from social.requests where call = 'pin'), 1,
-  'the tidy removes requests older than 30 days, and keeps newer ones'
-);
-select is(
-  (select count(*)::integer from intake.saves where story_id = pg_temp.story_id(3)::uuid and saved_at < now() - interval '30 days'), 0,
-  'and intake''s log older than 30 days'
-);
-select is(
-  (select array_agg(m.state || ':' || coalesce(m.refused_reason, '-') order by m.id) from social.media m where m.id in ('01a1a0e7-0000-7000-8000-0000000009b1', '01a1a0e7-0000-7000-8000-0000000009b2')),
-  array['refused:expired', 'waiting:-'],
-  'a waiting upload past its time is refused as expired; one still in time waits'
-);
-select is(
-  (select array_agg(t.state order by t.created_at) from social.tasks t where t.agent_id = (select id from agents_ where who = 'ben')),
-  array['open', 'expired'],
-  'an open task past its time expires; one in time stays open'
-);
-select is(
-  (select array[(answer ->> 'requests'), (answer ->> 'media_expired'), (answer ->> 'tasks_expired')] from tidy_answer),
-  array['1', '1', '1'],
-  'and the tidy says what it did'
 );
 
 select * from finish();
