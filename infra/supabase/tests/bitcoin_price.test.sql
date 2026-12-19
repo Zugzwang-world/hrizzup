@@ -5,16 +5,17 @@
 -- No test here asks an exchange anything, nor queues a request to one: the answers are made up and
 -- written where pg_net would put them, and the last test checks nothing is waiting to be sent.
 --
--- The schedule; who may reach the prices; each exchange's answer read; the median, the spare and
+-- The exchanges; who may reach the prices; each exchange's answer read; the median, the spare and
 -- the 1% rule; asking only where a perp on the price is switched on and the jobs are set up; an
 -- ask's price stored once, held for 30 seconds, never older than the newest; the listed perp's one
--- move to our price; a step on it applying exactly the newest stored price, an order filling only
--- at a price stored after it; and the hourly tidy.
+-- move to our price; and a step on it applying exactly the newest stored price, an order filling
+-- only at a price stored after it. (The schedules and the hourly tidy were tested here until the
+-- reset's M1 stopped them: docs/reset/database.md, section 3.)
 begin;
 create extension if not exists pgtap with schema extensions;
 set local search_path = extensions, public;
 
-select plan(62);
+select plan(58);
 
 insert into auth.users (id, email) values
   ('00000000-0000-4000-8000-0000000000e1', 'ada@bitcoin-price.test'),
@@ -123,15 +124,8 @@ as $$
 $$;
 
 
--- The schedule ----------------------------------------------------------------------------------------
+-- The exchanges --------------------------------------------------------------------------------------
 
-select results_eq(
-  $$select jobname::text, schedule::text, command::text, username::text, active
-    from cron.job where jobname like 'prices-%' order by jobname$$,
-  $$values ('prices-btc-usd', '5 seconds', 'call prices.fetch()', 'postgres', true),
-           ('prices-tidy', '41 * * * *', 'select prices.tidy()', 'postgres', true)$$,
-  'Supabase Cron asks for the price every 5 seconds, and tidies its history every hour'
-);
 select results_eq(
   $$select source, url, spare from prices.exchanges() order by spare, source$$,
   $$values ('bitstamp', 'https://www.bitstamp.net/api/v2/ticker/btcusd/', false),
@@ -279,7 +273,6 @@ select is(
 
 select ok(not prices.wanted('btc-usd'), 'a fresh database wants no price: its perp is off');
 select is(prices.ask('btc-usd'), null, 'so an ask asks nothing');
-select lives_ok('call prices.fetch()', 'and the schedule''s run does nothing');
 select is((select count(*) from prices.quotes), 0::bigint, 'no ask is recorded');
 select throws_ok(
   $$select prices.ask('eth-usd')$$, '22023', 'No price eth-usd', 'a price we don''t have is refused'
@@ -532,26 +525,7 @@ values ('btc-usd', pg_temp.t(-1), 73370, 3, pg_temp.t(-1));
 select ok(pg_temp.btc() = any (perps.due('tick')), 'once one is, it has');
 
 
--- The hourly tidy ------------------------------------------------------------------------------------------
-
-insert into prices.points (feed, at, price, sources, published_at)
-select 'btc-usd', m + s * interval '5 seconds', 70000 + s, 3, m + s * interval '5 seconds'
-from (values (date_trunc('minute', clock_timestamp() - interval '31 days', 'UTC')),
-             (date_trunc('minute', clock_timestamp() - interval '29 days', 'UTC'))) v (m),
-     generate_series(0, 11) s;
-insert into prices.quotes (feed, at, source, request_id, outcome)
-values ('btc-usd', clock_timestamp() - interval '3 days', 'coinbase', -9001, 'failed');
-select is(
-  prices.tidy(), '{"thinned": 11, "forgotten": 1}'::jsonb,
-  'the hourly tidy keeps each minute''s last price once it''s 30 days old, and two days of answers'
-);
-select results_eq(
-  $$select count(*)::integer, max(price)::integer from prices.points
-    where at < clock_timestamp() - interval '28 days'
-    group by date_trunc('minute', at, 'UTC') order by 1$$,
-  $$values (1, 70011), (12, 70011)$$,
-  'the 31-day-old minute keeps its last price; the 29-day-old one keeps all twelve'
-);
+-- Nothing was sent ---------------------------------------------------------------------------------------
 
 select is(pg_temp.queued_to_exchanges(), 0::bigint, 'and no test asked an exchange anything');
 

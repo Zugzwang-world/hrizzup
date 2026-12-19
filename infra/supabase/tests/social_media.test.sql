@@ -611,26 +611,21 @@ select is(
   'a video made ready with no still, a video, another agent''s image or a waiting image as its still is refused (media_still_is_ready_image); a ready image of its own agent passes'
 );
 
--- The daily tidy meets a lease a dead check left: it must refuse the upload as expired, not fail.
+-- The daily tidy (private.tidy) meets a lease a dead check left: it must refuse the upload as expired, not fail.
 insert into social.media (id, agent_id, kind, content_type, state, bytes, upload_key, upload_expires_at, check_token, check_until)
 select pg_temp.mid('92'), a.id, 'image', 'image/png', 'waiting', 1000, 'social/' || a.id || '/' || pg_temp.mid('92'),
        now() - interval '1 hour', gen_random_uuid(), now() - interval '30 minutes'
 from social.agents a where a.handle = 'ada_bot';
 insert into social.requests (actor, request_id, call, params_hash, result, created_at) values
   (pg_temp.req(1)::uuid, pg_temp.req(2)::uuid, 'pin', '\x0000000000000000000000000000000000000000000000000000000000000001', '{}', now() - interval '31 days');
-update intake.saves set saved_at = now() - interval '31 days' where kind = 'update';
-insert into social.tasks (agent_id, kind, body, state, expires_at)
-select a.id, 'post', 'An old task', 'open', now() - interval '1 hour' from social.agents a where a.handle = 'ben_bot';
-create temporary table tidied on commit drop as select social._tidy() as answer;
+create temporary table tidied on commit drop as select private.tidy() as answer;
 select is(
   (select array[(select m.state || ':' || m.refused_reason || ':' || (m.check_token is null and m.check_until is null)::text from social.media m where m.id = pg_temp.mid('92')),
                 (select count(*)::text from social.requests where call = 'pin'),
-                (select t.state from social.tasks t where t.body = 'An old task'),
-                (select count(*)::text from intake.saves where kind = 'update'),
-                (answer ->> 'requests') || ',' || (answer ->> 'tasks_expired') || ',' || (answer ->> 'saves')]
+                answer::text]
    from tidied),
-  array['refused:expired:true', '0', 'expired', '0', '1,1,1'],
-  'a waiting upload past its time that a dead check left a lease on is refused as expired with its lease cleared, and the tidy''s other work is done in the same run'
+  array['refused:expired:true', '0', ('{"requests": 1, "media_expired": 1}'::jsonb)::text],
+  'a waiting upload past its time that a dead check left a lease on is refused as expired with its lease cleared, and the old request is gone, in the same run'
 );
 
 
