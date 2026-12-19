@@ -15,6 +15,7 @@ The status of the new Hrizzup's build (PLAN.md, locked 19 December 2026). The fi
 - **P1.1, the data model's design**, by the expert.
 - **The speed allowances and test times** were measured on the first build. Refresh them from the first CI run after the reset (the Screen check's test-times artifact). The new pages fall under the pooled rule until then.
 
+- **The app's bot-check page sits at its download budget** (the Speed check's warning on [#221](https://github.com/Zugzwang-world/hrizzup/pull/221)): `/auth/app/bot-check` measured 500.8 KB against 500 KB, up from 416.5 KB on 19 November with none of its own code changed, so Cloudflare's Turnstile widget, which makes up most of it, grew. #221 stopped preloading the display font, which that page never shows (about 15 KB). The widget can grow past that again. Fix: watch the margin in every Speed check; if it fails again, the Product chat decides between a lighter bot check for the app's web view and counting a bot-check widget apart from the page's own weight (the budget itself stays).
 - **A database test that can fail by a microsecond:** `infra/supabase/tests/social_console.test.sql:273` (an invite "lasts invite_days (30)") failed once locally with 30 days plus 1 microsecond, because the invite's `expires_at` (`20261117194100_social.sql:2766`) and its `created_at` default (`:205`) read the clock separately. It predates the reset. Fix: a later migration that sets both from one clock reading; the test stays as strict.
 
 ## Open questions

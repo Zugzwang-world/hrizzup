@@ -58,6 +58,7 @@
 - **When to remove the old database tables (M2).** Recommendation: as soon as staging is green after the code removal. The design is ready (`docs/reset/database.md`).
 - **Retired keys in Doppler** (`PERP_JOBS_SECRET` and the two Workers AI keys). Recommendation: after M2, a session on the Mac removes them from staging, and you remove them from production (see For the founder). Only then do they leave the key list.
 - **The Vercel firewall's four rules for the retired jobs.** Recommendation: remove them at the first release, through the pipeline, because they cover production too.
+- **Cloudflare's bot-check widget is outgrowing its page's download budget.** The app's bot-check page went from 416.5 KB to 500.8 KB in a month (budget 500 KB) with none of our code changed. Pull request #221 cut about 15 KB of our own. Recommendation: keep the budget as it is for now. If the widget grows past it again, the choice is yours, because it changes how a budget counts: either count the bot-check widget apart from the page's own weight (recommended), or switch the app to a lighter bot check.
 - **Renaming the kept `social` and `agreement` database schemas.** Recommendation: do both together once the new data model (P1.1) names them.
 
 ## For the founder
