@@ -24,7 +24,7 @@ Last updated: 19 December 2026
 | # | Milestone | Done-test | Status |
 |---|---|---|---|
 | P1.1 | The data model's design (the expert): accounts (person, business, organisation) and who may edit them, usernames, pages, element instances, links, show and hide, the machine-readable forms | Design note merged, with its rejected alternatives and the tests that must exist | done: [#226](https://github.com/Zugzwang-world/hrizzup/pull/226) |
-| P1.2 | The database for P1.1 (its own pull request, adding only) | The Database check proves every rule of the design | waiting |
+| P1.2 | The database for P1.1, in three pull requests that only add (design section 11): P1.2a accounts, people and names; P1.2b elements, links and publishing; P1.2c the shared store | The Database check proves every rule of the design | building: P1.2a done ([#227](https://github.com/Zugzwang-world/hrizzup/pull/227)), P1.2b next |
 | P1.3 | Elements in the repository: the indie kit's element contract, plus a first set from its starter collections | Each element renders alone, passes the screen check at every width, and keeps its source link | waiting |
 | P1.4 | Public pages at `hrizzup.com/username`, served from the edge; show and hide; links | A hand-made personal page and a business page are live on staging and fit every screen | waiting |
 | P1.5 | The machine-readable identity: plain text, structured labels, `llms.txt`, MCP read tools | An agent reads a page through MCP and through its text version | waiting |
