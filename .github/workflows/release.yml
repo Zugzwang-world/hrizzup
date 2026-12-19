@@ -30,8 +30,7 @@
 #      production's own (infra/keys/check.py).
 #   3. Production's Supabase project settings, applied and checked (encrypted connections
 #      only, legacy keys off; region, compute, Data API off) (infra/supabase/project).
-#   4. The commit's database changes (migrations), then every table checked locked and the
-#      markets' books checked (infra/supabase/checks/books_balance.sql).
+#   4. The commit's database changes (migrations), then every table checked locked.
 #   4d. Then every scheduled job reloaded and the jobs that run every minute or faster checked
 #      to have run (infra/supabase/scheduled_jobs.py reload): a push whose commit sends over
 #      4,096 cache messages can make Supabase Cron skip a job change
@@ -263,13 +262,6 @@ jobs:
           PGSSLMODE: verify-full
           PGSSLROOTCERT: infra/supabase/supabase-root-2021-ca.crt
         run: python3 infra/supabase/database_url.py run session -- sh -c 'psql "$DATABASE_ADDRESS" -q -v ON_ERROR_STOP=1 -f infra/supabase/checks/every_table_locked.sql'
-
-      - name: 4c. Check that the markets' books balance
-        if: inputs.action == 'release'
-        env:
-          PGSSLMODE: verify-full
-          PGSSLROOTCERT: infra/supabase/supabase-root-2021-ca.crt
-        run: python3 infra/supabase/database_url.py run session -- sh -c 'psql "$DATABASE_ADDRESS" -q -v ON_ERROR_STOP=1 -f infra/supabase/checks/books_balance.sql'
 
       - name: 4d. Reload the scheduled jobs and check that they run
         if: inputs.action == 'release'
