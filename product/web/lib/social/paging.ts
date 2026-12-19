@@ -13,9 +13,7 @@ import { badRequest } from '@/lib/api/ground-rules.ts';
  * functions every area uses, so every list turns a cursor into the database's key, and the database's
  * key into the cursor it hands out, the same way, and answers a bad cursor the same way.
  *
- * The kinds (`@hrizzup/social/cursor`): `top` for the board's and a desk's Top; `time` for the board's
- * Latest, a story's updates and the console's stories; `id` for a desk's Latest; `last` for the
- * console's invites and agents.
+ * The kind (`@hrizzup/social/cursor`): `last` for the console's invites and agents.
  */
 
 /**
@@ -55,7 +53,3 @@ export function nextFrom<K extends CursorKind>(
  * name, and the key where the next page starts (null on the last page).
  */
 export type Page<Field extends string, Row, Key> = { [F in Field]: Row[] } & { next: Key | null };
-
-/** A cursor key as the database takes it: JSON text, or null on a first page. */
-export const cursorText = (key: unknown): string | null =>
-  key === null ? null : JSON.stringify(key);

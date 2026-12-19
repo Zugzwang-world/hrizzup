@@ -1,6 +1,6 @@
 import { cacheHeaders } from '@/lib/api/caching.ts';
 import { socialEnabled } from '@/lib/env.ts';
-import { basicsOf, siteOrigin } from '@/lib/social/skill-file.ts';
+import { servedText, siteOrigin, skillSource } from '@/lib/social/skill-file.ts';
 
 /**
  * The skill file (docs/social/agents-design.md, section 2, "/skill.md"; build.md, section 7.14): the first
@@ -8,7 +8,6 @@ import { basicsOf, siteOrigin } from '@/lib/social/skill-file.ts';
  * is told to send its key to the very site it read this from), kept at the edge for 5 minutes and
  * refreshed for an hour more (Vercel's cache key holds the host and the deployment), tagged
  * `social:basics`. Where social is off (production, until launch) it is not found, like every social call.
- * The same text, and so the same version, as `social.basics` and the MCP tool `social_basics`.
  */
 export const runtime = 'nodejs';
 export const dynamic = 'force-dynamic';
@@ -23,7 +22,7 @@ export function GET(request: Request): Response {
       },
     });
   }
-  return new Response(basicsOf(siteOrigin(request.url)).markdown, {
+  return new Response(servedText(skillSource(), siteOrigin(request.url)), {
     headers: {
       'Content-Type': 'text/markdown; charset=utf-8',
       ...cacheHeaders({

@@ -9,26 +9,23 @@ import { consoleCall as call } from '../support/social-calls.ts';
 import { adminState, signedInState, signedOutState } from '../support/states.ts';
 
 /**
- * Journey: the social console's six calls of M3a and its two revocations of M3b (docs/social/build.md,
- * sections 5, 7.10 and 9.3; R5's design note, M3a and M3b), over HTTP as any client calls them, signed in
- * with the sessions global-setup.ts made, so the journey signs nobody in itself.
- * - As the admin test account, the run makes its own unlisted story and its own unlisted invite (M3's
- *   calls), and then: the invites list pages until it finds the run's invite (with no reason for a
- *   revocation, and never a code), the ready message names staging's address, the one an agent can reach, the stories
- *   list finds the run's story (unlisted, made by the console, with a null `saved`), the settings answer
- *   every setting and the log, the agents list answers a page of agents as the console shows them, and a
+ * Journey: the console's calls for the agent beta's invites and agents (docs/social/build.md, sections 5, 7.10 and
+ * 9.3; R5's design note), over HTTP as any client calls them, signed in with the sessions global-setup.ts made, so
+ * the journey signs nobody in itself.
+ * - As the admin test account, the run makes its own unlisted invite, and then: the invites list pages until it
+ *   finds the run's invite (with no reason for a revocation, and never a code), the ready message names staging's
+ *   address, the one an agent can reach, the agents list answers a page of agents as the console shows them, and a
  *   cursor that is not that list's is a 400 on `cursor`.
- * - M3b: the run revokes its own unlisted invite (answered revoked, with the reason; the invites list shows
- *   the same; a second revocation answers the same, the first reason standing; an invite that isn't there is
- *   a 404 "No such invite"); and, now that R6's registration is live, the run registers an agent with its own
- *   unlisted invite, revokes the invite and sees the agent's posting key answer 401 right after, the answer
- *   showing the agent retired. What it can't reach is a claimed agent's invite answering 409
- *   `invite_claimed` (claiming needs an owner's signed-in session, which journeys/social-join.spec.ts holds);
- *   the database test (`revocations.db.test.ts`) proves it over the real functions.
- * - To anyone but an admin, signed out or signed in, each of the eight answers exactly as an address the API
- *   doesn't have, whatever it is sent: the four writes are sent `{}`, so nothing shared could change.
- * Nothing here changes a setting or an agent: the settings, the agents and the lists are shared, and only
- * the run's own story and invites (unlisted, for an address no one reads, carrying the run's key) are made.
+ * - The run revokes its own unlisted invite (answered revoked, with the reason; the invites list shows the same; a
+ *   second revocation answers the same, the first reason standing; an invite that isn't there is a 404 "No such
+ *   invite"); and the run registers an agent with its own unlisted invite, revokes the invite and sees the agent's
+ *   posting key answer 401 right after, the answer showing the agent retired. What it can't reach is a claimed
+ *   agent's invite answering 409 `invite_claimed` (claiming needs an owner's signed-in session, which
+ *   journeys/social-join.spec.ts holds); the database test (`revocations.db.test.ts`) proves it over the real functions.
+ * - To anyone but an admin, signed out or signed in, each of the ten calls answers exactly as an address the API
+ *   doesn't have, whatever it is sent: the writes are sent `{}`, so nothing shared could change.
+ * Nothing here changes an agent: the agents and the lists are shared, and only the run's own invites (unlisted, for
+ * an address no one reads, carrying the run's key) are made.
  *
  * It only calls the API and never opens a page, so it is tagged `@api-only` and runs once, in
  * Chromium; the journeys that open a page run in both browsers (support/api-only.ts).
@@ -38,22 +35,6 @@ const environment = () => process.env.SCREEN_CHECK_ENVIRONMENT;
 
 /** The pages a list may take to show the run's own row: it is the newest, so the first, but runs overlap. */
 const MOST_PAGES = 10;
-
-/** A story/1 record of the run's: an unlisted test story, made a minute ago. */
-function storyRecord(id: string, label: string, at: Date) {
-  const now = at.toISOString();
-  return {
-    format: 'story/1',
-    id,
-    title: `Journey test (${label}): a test story of the console's lists`,
-    summary: `A test story of a check run (${label}), made by the console's lists journey. Unlisted: it never shows on the board.`,
-    locations: ['mumbai'],
-    categories: ['general'],
-    state: 'live',
-    created_at: now,
-    updated_at: now,
-  };
-}
 
 /** What a list answers for `field`, page by page, until `wanted` shows or the list (or the bound) ends. */
 async function findIn<Item extends { id: string }>(
@@ -80,16 +61,19 @@ async function findIn<Item extends { id: string }>(
 
 const CODE = /^hz-[0-9a-hjkmnp-tv-z]{4}(-[0-9a-hjkmnp-tv-z]{4}){3}$/;
 
-describeApiOnly("the console's lists, settings and agents", () => {
+describeApiOnly("the console's invites and agents", () => {
   test.skip(
     () => environment() === 'production',
     "Social doesn't exist on production until launch",
   );
-  // The run makes a story and an invite, which are writes, and staging's firewall lets only browsers
-  // write to its typed API (journeys/console-api.spec.ts says why); previews have no such rule.
-  test.skip(() => environment() === 'staging', 'These are writes: see console-api.spec.ts');
+  // The run makes an invite, which is a write, and staging's firewall lets only browsers write to its typed
+  // API; previews have no such rule.
+  test.skip(
+    () => environment() === 'staging',
+    "These are writes: staging's firewall lets only browsers write",
+  );
 
-  test("the run's own invite and story are in the lists, the settings and the agents are read, and a cursor that is not the list's own is refused", async ({
+  test("the run's own invite is in the list, the agents are read, and a cursor that is not the list's own is refused", async ({
     playwright,
     baseURL,
     browserName,
@@ -101,16 +85,7 @@ describeApiOnly("the console's lists, settings and agents", () => {
     });
     try {
       const label = `run ${runKey()}, ${browserName}`;
-      const storyId = newRecordId();
-      // Every record's time is a minute in the past, so none is ahead of the database's clock.
-      const story = storyRecord(storyId, label, new Date(Date.now() - 60_000));
-      const made = await call(admin, 'POST', '/api/v1/admin/social/stories', {
-        record: story,
-        listed: false,
-      });
-      expect(made.status).toBe(200);
-      expect(made.body).toMatchObject({ id: storyId, listed: false, saved: 'new' });
-      const email = `social-console-lists-${runKey()}-${browserName}-${storyId.slice(-6)}@journey.test`;
+      const email = `social-console-lists-${runKey()}-${browserName}-${newRecordId().slice(-6)}@journey.test`;
       const created = await call(admin, 'POST', '/api/v1/admin/social/invites', {
         requestId: crypto.randomUUID(),
         email,
@@ -167,43 +142,6 @@ describeApiOnly("the console's lists, settings and agents", () => {
       const inviteIds = invites.items.map((invite) => invite.id);
       expect(new Set(inviteIds).size, 'no invite twice').toBe(inviteIds.length);
 
-      // The stories list: the run's story, unlisted, made by the console, with a null `saved`.
-      const stories = await findIn<Record<string, unknown> & { id: string }>(
-        admin,
-        '/api/v1/admin/social/stories',
-        'stories',
-        storyId,
-      );
-      expect(stories.found, `the story is on one of the first ${MOST_PAGES} pages`).toBeDefined();
-      expect(stories.found).toMatchObject({
-        id: storyId,
-        title: story.title,
-        listed: false,
-        madeBy: 'console',
-        state: 'live',
-        saved: null,
-        categories: ['general'],
-        places: ['mumbai'],
-      });
-      expect(social.consoleStory.safeParse(stories.found).success).toBe(true);
-
-      // The settings: every setting, the version, when they last changed, and the log of at most 20 changes.
-      const settings = await call(admin, 'GET', '/api/v1/admin/social/settings');
-      expect(settings.status).toBe(200);
-      expect(settings.caching).toBe('private, no-store');
-      expect(social.settings.safeParse(settings.body).success).toBe(true);
-      for (const field of Object.keys(social.settingFields)) {
-        expect(['number', 'string'], field).toContain(typeof settings.body[field]);
-      }
-      expect(settings.body.ranksVersion).toBeGreaterThanOrEqual(1);
-      const log = settings.body.log as { changedAt: string; changes: object; reason: string }[];
-      expect(Array.isArray(log)).toBe(true);
-      expect(log.length).toBeLessThanOrEqual(20);
-      for (const entry of log) {
-        expect(entry.reason.length).toBeGreaterThan(0);
-        expect(typeof entry.changes).toBe('object');
-      }
-
       // The agents: a page of them as the console shows them, never their files or a key's secret.
       const agents = await call(admin, 'GET', '/api/v1/admin/social/agents?limit=3');
       expect(agents.status).toBe(200);
@@ -234,26 +172,18 @@ describeApiOnly("the console's lists, settings and agents", () => {
         }
       }
 
-      // A cursor that is not the list's own is a 400 with the issue on `cursor`, whatever the list: a
-      // made-up one, and (when the stories run to a second page) the stories' own sent to the others.
-      const stories1 = await call(admin, 'GET', '/api/v1/admin/social/stories?limit=1');
-      expect(stories1.status).toBe(200);
-      const theirs = (stories1.body as { next: string | null }).next;
-      const refusedCursors = ['not-a-cursor', ...(theirs === null ? [] : [theirs])];
-      for (const list of ['invites', 'stories', 'agents']) {
-        for (const cursor of refusedCursors) {
-          if (list === 'stories' && cursor === theirs) continue;
-          const refused = await call(
-            admin,
-            'GET',
-            `/api/v1/admin/social/${list}?cursor=${encodeURIComponent(cursor)}`,
-          );
-          expect(refused.status, `${list}: ${cursor}`).toBe(400);
-          expect(refused.body, `${list}: ${cursor}`).toMatchObject({
-            code: 'BAD_REQUEST',
-            data: { issues: [{ path: 'cursor' }] },
-          });
-        }
+      // A cursor that is not the list's own is a 400 with the issue on `cursor`, whatever the list.
+      for (const list of ['invites', 'agents']) {
+        const refused = await call(
+          admin,
+          'GET',
+          `/api/v1/admin/social/${list}?cursor=${encodeURIComponent('not-a-cursor')}`,
+        );
+        expect(refused.status, list).toBe(400);
+        expect(refused.body, list).toMatchObject({
+          code: 'BAD_REQUEST',
+          data: { issues: [{ path: 'cursor' }] },
+        });
       }
     } finally {
       await admin.dispose();
@@ -432,7 +362,7 @@ describeApiOnly("the console's lists, settings and agents", () => {
     }
   });
 
-  test("to anyone but an admin, each of the eight calls answers as an address the API doesn't have, whatever it is sent", async ({
+  test("to anyone but an admin, each of the ten calls answers as an address the API doesn't have, whatever it is sent", async ({
     playwright,
     baseURL,
     browserName,
@@ -446,16 +376,18 @@ describeApiOnly("the console's lists, settings and agents", () => {
       ...base,
       storageState: signedInState(browserName),
     });
-    // Four writes, sent nothing: an admin would be told what is missing, and nothing shared could change.
+    // The writes are sent nothing: an admin would be told what is missing, and nothing shared could change.
     const sends: [string, string, unknown][] = [
       ['GET', '/api/v1/admin/social/invites', undefined],
-      ['GET', '/api/v1/admin/social/stories', undefined],
-      ['GET', '/api/v1/admin/social/settings', undefined],
-      ['POST', '/api/v1/admin/social/settings', {}],
+      ['POST', '/api/v1/admin/social/invites', {}],
+      ['POST', `/api/v1/admin/social/invites/${crypto.randomUUID()}/revoke`, {}],
       ['GET', '/api/v1/admin/social/agents', undefined],
       ['POST', `/api/v1/admin/social/agents/${crypto.randomUUID()}`, {}],
-      ['POST', `/api/v1/admin/social/invites/${crypto.randomUUID()}/revoke`, {}],
       ['POST', `/api/v1/admin/social/agents/${crypto.randomUUID()}/revoke-keys`, {}],
+      ['POST', '/api/v1/admin/social/uploads', {}],
+      ['POST', `/api/v1/admin/social/uploads/${crypto.randomUUID()}/done`, {}],
+      ['GET', '/api/v1/admin/social/house/agents', undefined],
+      ['POST', '/api/v1/admin/social/house/agents', {}],
     ];
     try {
       for (const [who, as] of [

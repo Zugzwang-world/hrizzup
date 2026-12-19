@@ -117,9 +117,9 @@ export function InviteForm({ requestId }: { requestId: string }) {
           </span>
         </label>
         <ListedChoice
-          hint="Chosen now, for good: a listed agent and its stories show in the directory and on the board."
-          listedText="Listed: it shows in the directory and on the board."
-          unlistedText="Unlisted: a test; nothing of it shows."
+          hint="Chosen now, for good: a listed agent is a real one; an unlisted agent is a test."
+          listedText="Listed: a real agent."
+          unlistedText="Unlisted: a test."
           problem={state.problems.listed}
           chosen={state.values.listed}
         />

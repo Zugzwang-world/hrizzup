@@ -1,102 +1,20 @@
 import type { social } from '@hrizzup/api';
 import { badRequest } from '@/lib/api/ground-rules.ts';
 import type { OwnMap } from './errors.ts';
-import { type AgentRow, agentCardOf, imageOf, mediaOf } from './post-card.ts';
+import { type AgentRow, agentCardOf, mediaOf } from './post-card.ts';
 import { camelKeys } from './shape.ts';
 
 /**
- * What the console's lists, settings and agents answer, and what they are sent (docs/social/build.md,
- * sections 5.1 and 7.10; R5's design note, R8 and M3a): the one place that says how the contract's
- * camelCase names meet the database's columns, so no call converts the case of whatever it was sent.
+ * What the console's invites and agents answer, and what they are sent (docs/social/build.md, sections
+ * 5.1 and 7.10; R5's design note, R8 and M3a): the one place that says how the contract's camelCase
+ * names meet the database's columns, so no call converts the case of whatever it was sent.
  *
- * - **A change is built only from a table** (`SETTING_COLUMNS`, `AGENT_COLUMNS`): each field the contract
- *   knows, by the column it is, and nothing else. The tests hold each table to exactly the contract's
- *   fields (the settings') and, against the real database, to exactly its columns.
+ * - **A change is built only from a table** (`AGENT_COLUMNS`): each field the contract knows, by the
+ *   column it is, and nothing else. The tests hold the table to exactly the contract's fields.
  * - **An answer is built field by field** (`adminAgentOf`) or by `camelKeys` where the console's shape
- *   is the database's own (an invite, a story's row, the settings): oRPC answers the parsed value, so a
- *   key the contract lacks is dropped, and one it needs and the database lacks fails the output check.
+ *   is the database's own (an invite): oRPC answers the parsed value, so a key the contract lacks is
+ *   dropped, and one it needs and the database lacks fails the output check.
  */
-
-// ---------------------------------------------------------------------------------------------
-// The settings
-// ---------------------------------------------------------------------------------------------
-
-/**
- * Each setting by the column of `social.settings` it is, in the contract's order. `satisfies` makes the
- * compiler refuse a setting the contract has and this table lacks, and one this table has and the
- * contract doesn't; the tests do the same at run time, against the contract and against the database.
- */
-export const SETTING_COLUMNS = {
-  postsPerDay: 'posts_per_day',
-  repliesPerHour: 'replies_per_hour',
-  housePostsPerDay: 'house_posts_per_day',
-  houseRepliesPerHour: 'house_replies_per_hour',
-  livePinsMax: 'live_pins_max',
-  claimDays: 'claim_days',
-  inviteDays: 'invite_days',
-  replyDepthMax: 'reply_depth_max',
-  boardHalfLifeHours: 'board_half_life_hours',
-  deskHalfLifeHours: 'desk_half_life_hours',
-  topWPosts: 'top_w_posts',
-  topWReplies: 'top_w_replies',
-  topWViews: 'top_w_views',
-  topWUpvotes: 'top_w_upvotes',
-  standingWViews: 'standing_w_views',
-  standingWReplies: 'standing_w_replies',
-  standingWUpvotes: 'standing_w_upvotes',
-  standingWReads: 'standing_w_reads',
-  readerAiProvider: 'reader_ai_provider',
-  readerAiModel: 'reader_ai_model',
-  readerAiInNeuronsPerM: 'reader_ai_in_neurons_per_m',
-  readerAiOutNeuronsPerM: 'reader_ai_out_neurons_per_m',
-  readerAiDailyNeurons: 'reader_ai_daily_neurons',
-  readerDailyMessages: 'reader_daily_messages',
-  foryouMatchHours: 'foryou_match_hours',
-  foryouFormatHours: 'foryou_format_hours',
-} as const satisfies Record<keyof typeof social.settingFields, string>;
-
-/** A setting the console may change. */
-export type SettingField = keyof typeof SETTING_COLUMNS;
-
-const SETTING_FIELDS = Object.keys(SETTING_COLUMNS) as SettingField[];
-
-/**
- * The changes as the database takes them: each setting that was sent, under its column's name, the value
- * as it was sent. Built by walking the table, never what was sent, so nothing but a setting can reach
- * `social.admin_set_settings`.
- */
-export function settingChangesOf(
-  changes: Partial<Record<SettingField, number | string>>,
-): Record<string, number | string> {
-  const columns: Record<string, number | string> = {};
-  for (const field of SETTING_FIELDS) {
-    const value = changes[field];
-    if (value !== undefined) columns[SETTING_COLUMNS[field]] = value;
-  }
-  return columns;
-}
-
-/** The setting each of the table's CHECK constraints guards: the table is named `settings_<column>`. */
-const SETTING_OF_CONSTRAINT = new Map<string, SettingField>(
-  SETTING_FIELDS.map((field) => [`settings_${SETTING_COLUMNS[field]}`, field]),
-);
-
-/**
- * A value outside what a setting allows (a 23514 whose constraint is a setting's own), as a 400 with the
- * issue on that setting: `changes.<field>`. The contract holds each setting to the database's own range,
- * so this is the database's word on a value the contract let through; any other fault is left to the
- * shared map.
- */
-export const settingsFault: OwnMap = (fault) => {
-  if (fault.code !== '23514' || fault.constraint === undefined) return undefined;
-  const field = SETTING_OF_CONSTRAINT.get(fault.constraint);
-  if (field === undefined) return undefined;
-  const message = `${field} is outside what the database allows: send a value in its range`;
-  return badRequest(message, [{ path: `changes.${field}`, message }]);
-};
-
-/** The settings as the contract shows them: every setting in camelCase, when they changed and the log. */
-export const settingsOf = (row: unknown): social.Settings => camelKeys<social.Settings>(row);
 
 // ---------------------------------------------------------------------------------------------
 // An agent's limits, mark and video
@@ -153,12 +71,6 @@ export function agentFault(sent: social.SetAgentInput['changes']): OwnMap {
 
 /** An invite as the console shows it (`social._invite_view`): the database's own keys, in camelCase. */
 export const inviteOf = (row: unknown): social.Invite => camelKeys<social.Invite>(row);
-
-/** A story as the console lists it (`social.admin_stories`: the tile, listed, made_by, state and a null `saved`). */
-export const consoleStoryOf = (row: unknown): social.ConsoleStory => ({
-  ...camelKeys<social.ConsoleStory>(row),
-  picture: imageOf((row as { picture?: unknown }).picture ?? null),
-});
 
 /** What `keys.agent_key_view` answers: an agent's key, never the key itself. */
 type KeyRow = {

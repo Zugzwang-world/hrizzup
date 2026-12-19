@@ -47,10 +47,10 @@ export type Document = {
 
 const doc = openapi as unknown as Document;
 
-/** One field a call takes or answers: its name (`position.yes`, `markets[].market`), its kind in words. */
+/** One field a call takes or answers: its name (`agent.state`, `keys[].id`), its kind in words. */
 export type Field = { name: string; kind: string; required: boolean; note?: string };
 
-/** One form a call's input can take: a buy or a sale, say. */
+/** One form a call's input can take, when the call takes a choice of forms. */
 export type Variant = { when?: string; fields: Field[] };
 
 /**
@@ -79,11 +79,6 @@ export type Call = {
   errors: ErrorAnswer[];
 };
 
-const DECIMAL = /^\^-\?\(\?:0\|\[1-9\]\[0-9\]\*\)/;
-const AMOUNT = /^\^\(\?:0\|\[1-9\]\[0-9\]\{0,13\}\)/;
-const PROBABILITY = /^\^0\\\.\[0-9\]\{1,8\}\$$/;
-const RECORD_ID = /7\[0-9a-f\]\{3\}/;
-
 type Schemas = Record<string, Schema>;
 
 function resolve(schema: Schema, schemas: Schemas = doc.components.schemas): Schema {
@@ -94,8 +89,6 @@ function resolve(schema: Schema, schemas: Schemas = doc.components.schemas): Sch
 
 /** A schema's kind, in words. */
 export function kindOf(schema: Schema, schemas: Schemas = doc.components.schemas): string {
-  if (schema.$ref === '#/components/schemas/Market')
-    return 'a market, as the hand-over agreement writes it (market/1)';
   const s = resolve(schema, schemas);
   const options = s.anyOf ?? s.oneOf;
   if (options) {
@@ -110,11 +103,6 @@ export function kindOf(schema: Schema, schemas: Schemas = doc.components.schemas
     case 'string':
       if (s.format === 'date-time') return 'a time (ISO 8601, UTC)';
       if (s.format === 'uuid') return 'a UUID';
-      if (s.pattern && RECORD_ID.test(s.pattern)) return 'an ID';
-      if (s.pattern && AMOUNT.test(s.pattern))
-        return 'an amount, as text, more than 0, to 6 decimal places';
-      if (s.pattern && PROBABILITY.test(s.pattern)) return 'a probability, as text (0.01 to 0.99)';
-      if (s.pattern && DECIMAL.test(s.pattern)) return 'an exact decimal, as text';
       if (s.format === 'email') return 'an email address';
       return s.maxLength ? `text (at most ${s.maxLength} characters)` : 'text';
     case 'integer':
@@ -141,28 +129,21 @@ function plural(kind: string): string {
 /** An object's fields, one level of nesting named with dots, lists of objects with `[]`. */
 function fieldsOf(schema: Schema, schemas: Schemas, prefix = '', depth = 0): Field[] {
   const s = resolve(schema, schemas);
-  if (s.$ref === undefined && schema.$ref === '#/components/schemas/Market') return [];
   const fields: Field[] = [];
   for (const [name, inner] of Object.entries(s.properties ?? {})) {
     const full = `${prefix}${name}`;
     const required = s.required?.includes(name) ?? false;
     const field = resolve(inner, schemas);
     const items = field.type === 'array' && field.items ? resolve(field.items, schemas) : undefined;
-    const nested = inner.$ref === '#/components/schemas/Market' ? undefined : field;
     fields.push({
       name: full,
       kind: kindOf(inner, schemas),
       required,
       ...(inner.description ? { note: inner.description } : {}),
     });
-    if (depth < 2 && nested?.type === 'object' && nested.properties) {
-      fields.push(...fieldsOf(nested, schemas, `${full}.`, depth + 1));
-    } else if (
-      depth < 2 &&
-      items?.type === 'object' &&
-      items.properties &&
-      field.items?.$ref !== '#/components/schemas/Market'
-    ) {
+    if (depth < 2 && field.type === 'object' && field.properties) {
+      fields.push(...fieldsOf(field, schemas, `${full}.`, depth + 1));
+    } else if (depth < 2 && items?.type === 'object' && items.properties) {
       fields.push(...fieldsOf(items, schemas, `${full}[].`, depth + 1));
     }
   }
@@ -178,7 +159,7 @@ function bodyOf(operation: Operation, schemas: Schemas): Variant[] {
     return options.map((option) => {
       const tag = Object.entries(option.properties ?? {}).find(([, v]) => v.const !== undefined);
       return {
-        // A form with a title of its own (Manifold's) says so beside its tag.
+        // A form with a title of its own says so beside its tag.
         ...(tag
           ? {
               when: `${tag[0]} is ${JSON.stringify(tag[1].const)}${option.title ? `, in ${option.title}` : ''}`,

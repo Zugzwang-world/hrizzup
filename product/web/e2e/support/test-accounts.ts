@@ -12,16 +12,15 @@ import projects from '../../../../infra/supabase/project/settings.json' with { t
  * against any project but staging's.
  *
  * Every check run makes its own (support/run.ts): an account for each browser engine's signed-in
- * screens and journeys, and one for each journey that trades, each starting with exactly the
- * starting balance its signup gives it (Ṁ1,000, from the house). The only account runs share is
- * the console's admin test account, below, used only for the run's own markets.
+ * screens and journeys, and one for each journey that makes keys or an agent's owner. The only account
+ * runs share is the console's admin test account, below, used only for the run's own invites and agents.
  */
 export const ENGINES = ['chromium', 'webkit'] as const;
 
 export type Engine = (typeof ENGINES)[number];
 
 /**
- * The market console's test account: an admin on staging (and so on previews), made one by the
+ * The console's test account (its address says "market" for the console it was made for): an admin on staging (and so on previews), made one by the
  * reviewed migration that names its ID (infra/supabase/migrations/*_staging_admins.sql), for the
  * console's journeys. Like the accounts above it has no password and no Google identity, so only
  * a check holding staging's server key can sign in to it. The two accounts above aren't admins,
@@ -106,12 +105,12 @@ function ownRunAddress(email: string) {
 const EMAIL_EXISTS = new Set(['email_exists', 'user_already_exists']);
 
 /**
- * A new account of the run's; its signup gives it its starting balance. Marked as a test account
+ * A new account of the run's. Marked as a test account
  * (what the website and the API then say it signed in with), unless it stands for a real reader:
  * the sign-in journeys' own readers, who sign in by email code like anyone, aren't marked. With
  * `password`, the account gets that password, which nobody can do through the website: only the
  * trial of a password sign-in uses it, with staging's server key. Returns its ID. Runs never
- * delete their accounts: the books keep their history.
+ * delete their accounts.
  *
  * With `existingOk` (the test cast's `make`, which runs again after a crash), Supabase's 422 for an
  * account that already exists counts as done and the answer is null, never an ID: nothing is

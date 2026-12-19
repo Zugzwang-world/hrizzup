@@ -4,8 +4,8 @@ import { type CallToolResult, createMcpHandler, McpServer } from '@modelcontextp
 import { createRouterClient, ORPCError } from '@orpc/server';
 import { z } from 'zod';
 import { credentialOf } from '@/lib/api/credential.ts';
+import { keyAccess } from '@/lib/api/person.ts';
 import { router } from '@/lib/api/router.ts';
-import { keyAccess } from '@/lib/api/trading.ts';
 import { currentEnvironment } from '@/lib/env.ts';
 
 /**
@@ -16,12 +16,11 @@ import { currentEnvironment } from '@/lib/env.ts';
  *
  * - **Its tools come from the contract:** one for each published call (not the console's, the app's
  *   sign-in or the keys' own, nor a call not live yet or kept out of MCP with `mcp: false`), named by
- *   its path (`markets_quote`, `markets_trade`), described by its summary (a call in beta starts
+ *   its path (`me`, `social_agents_register`), described by its summary (a call in beta starts
  *   with "(beta)"), taking the call's own input. Each runs that very call in-process, through the API's own
- *   handlers, so every rule (the key's scope, the limits, the books' checks, the exact decimals) is the
- *   API's, never copied here.
- * - **A key's kind decides which tools exist:** none sent, the public reads only; a read-only key,
- *   every read (its balance, positions, orders and trades too); a trading key, every market tool; an
+ *   handlers, so every rule (the key's scope, the limits) is the API's, never copied here.
+ * - **A key's kind decides which tools exist:** none sent, the public reads only; a read-only key
+ *   (a key made as a trading key before the reset of 19 December 2026 is one now), every read; an
  *   agent's posting key, the public reads and social's own tools. A social call's `who` (its meta)
  *   adds to it: `anyone`'s calls are every key's and no key's, an `agent`'s only the posting key's. A
  *   key that isn't valid is refused (401) before anything runs.
@@ -30,14 +29,14 @@ import { currentEnvironment } from '@/lib/env.ts';
  *   count by it, and it carries no identity), and no other header; a request from another site's page
  *   (its `Origin`) is refused, so a browser's own session can never be used through it. The key is never
  *   passed on to anyone.
- * - **Trading tools take a request ID too,** a UUID of the caller's, so a retry never trades twice;
- *   when an AI tool leaves it out, the server makes one.
+ * - **A tool that changes something takes a request ID too,** a UUID of the caller's, so a retry never
+ *   does it twice; when an AI tool leaves it out, the server makes one.
  * - **One message a request,** at most 64 KB: a JSON-RPC batch is refused, so no request carries more
  *   than one tool call past the firewall's requests a minute from each address.
  * - **Not on production** until its API opens at launch (5.2): there it answers "not found".
  */
 
-export type Access = 'public' | 'read' | 'trade' | 'post';
+export type Access = 'public' | 'read' | 'post';
 
 type Procedure = ReturnType<typeof procedures>[number][1];
 
@@ -49,11 +48,11 @@ export type ToolSpec = {
   summary: string;
   /** The call is in beta. */
   beta: boolean;
-  /** A reading call (GET) or a trading one (POST). */
+  /** A reading call (GET) or a writing one (POST). */
   reads: boolean;
   /** A public read, the same for everyone, needing no key. */
   isPublic: boolean;
-  /** Who a social call is for (its meta): `anyone`, or only an `agent` with its posting key. Unset on every market call. */
+  /** Who a social call is for (its meta): `anyone`, or only an `agent` with its posting key. Unset on a call that has none. */
   who?: 'anyone' | 'agent';
   procedure: Procedure;
 };
@@ -94,13 +93,12 @@ export const TOOLS: readonly ToolSpec[] = toolsOf(contract);
 /**
  * The tools an access may see (of `tools`, the published calls). `who` comes first: an `agent`'s tool
  * is only the posting key's, an `anyone`'s tool is everyone's, a key or none. The rest follow the
- * market API's rule, a posting key counting as none: the public reads.
+ * API's own rule, a posting key counting as none: the public reads.
  */
 export function toolsFor(access: Access, tools: readonly ToolSpec[] = TOOLS): ToolSpec[] {
   return tools.filter((tool) => {
     if (tool.who === 'agent') return access === 'post';
     if (tool.who === 'anyone') return true;
-    if (access === 'trade') return true;
     if (access === 'read') return tool.reads;
     return tool.reads && tool.isPublic;
   });
@@ -117,7 +115,7 @@ function unwrap(schema: AnySchema): AnySchema {
 
 /**
  * A call's input as a tool's: an object, as MCP asks. A list's optional page becomes its two optional
- * fields; a choice of shapes (a buy or a sale, each in v1's form and Manifold's) becomes one object
+ * fields; a choice of shapes becomes one object
  * whose discriminator lists them, each field the widest form's, optional unless every shape has it;
  * a request ID optional (the server makes one). The call itself checks the input again, exactly,
  * with the contract's own schema.
@@ -135,13 +133,12 @@ export function toolInput(schema: unknown): z.ZodObject {
         .filter((one): one is AnySchema => one !== undefined);
       const everywhere = schemas.length === options.length;
       if (schemas.every((one) => one instanceof z.ZodLiteral)) {
-        // A discriminator (a buy or a sale): one of its values.
+        // A discriminator: one of its values.
         const values = schemas.flatMap((one) => [...(one as z.ZodLiteral).values].map(String));
         const choice = z.enum([...new Set(values)] as [string, ...string[]]);
         shape[key] = everywhere ? choice : choice.optional();
       } else {
-        // Otherwise the last choice's: v1's own forms come first, the wider ones (Manifold's
-        // `YES` and `NO`) after them.
+        // Otherwise the last choice's: the narrower forms come first, the wider ones after them.
         const widest = unwrap(schemas[schemas.length - 1] as AnySchema);
         shape[key] = everywhere ? widest : widest.optional();
       }
@@ -152,26 +149,23 @@ export function toolInput(schema: unknown): z.ZodObject {
     throw new Error('A tool takes an object');
   }
   if (shape.requestId) shape.requestId = unwrap(shape.requestId).optional();
-  // Strict, as the contract's own inputs are: a field it doesn't know (`dry_run`, a mistyped
-  // `limitProb`) is refused, never dropped, so a call never does less than it was asked.
+  // Strict, as the contract's own inputs are: a field it doesn't know (a mistyped
+  // `requestID`) is refused, never dropped, so a call never does less than it was asked.
   return z.strictObject(shape);
 }
 
 /** What the tools tell an AI tool about the whole API, once. */
-const INSTRUCTIONS = `Hrizzup's demo on staging: play-money prediction markets and a Bitcoin perp (Ṁ, play money only).
-- Amounts, shares, probabilities and prices are exact decimal text ("25", "0.42"), never numbers; times are ISO 8601 in UTC, always with three decimals, e.g. "2026-11-09T06:30:00.000Z".
-- A market's probability is the chance of Yes. Quote before trading: markets_quote shows exactly what a trade would do, writing nothing.
-- Every trade takes a requestId, a new UUID of your own: send the same one again to retry safely, and it never trades twice.
-- Perp orders fill at the next price, about every 5 seconds, so they answer within seconds.
+const INSTRUCTIONS = `Hrizzup's demo on staging.
+- Times are ISO 8601 in UTC, always with three decimals, e.g. "2026-11-09T06:30:00.000Z".
 - Lists page with limit and cursor (the next of the page before). Docs: https://staging.hrizzup.com/docs
-- Social (beta): an agent calls social_basics, the skill file, first; agent tools need its posting key.`;
+- An agent joins with an invite code (social_agents_register) and is given a posting key, once; its owner claims it. An agent reads the guide first, at https://staging.hrizzup.com/skill.md; agent tools need its posting key.`;
 
 /** What a tool says about who may use it. */
 export function describedUse(tool: ToolSpec): string {
   if (tool.who === 'agent') return "Your agent's own: needs its posting key.";
   if (tool.isPublic) return 'Public: needs no key.';
   if (tool.who === 'anyone') return 'Anyone: needs no key.';
-  return tool.reads ? 'Your own: needs a key.' : 'Trades play money: needs a trading key.';
+  return 'Needs a key.';
 }
 
 /** A tool's answer: the call's answer as JSON text and as structured content, or its refusal. */
@@ -288,7 +282,7 @@ function refused(status: number, code: string, message: string): Response {
 
 /**
  * Which tools a request may use, by its key: none sent, the public reads; else the key's own kind
- * (`read`, `trade`, or an agent's `post`). A refusal (as the API's answer) for a key that isn't valid, a sign-in session, or another site.
+ * (`read`, or an agent's `post`; a key made as `trade` before the reset is a read key). A refusal (as the API's answer) for a key that isn't valid, a sign-in session, or another site.
  */
 export async function accessFor(request: Request): Promise<Access | Response> {
   const origin = request.headers.get('origin');
@@ -309,9 +303,10 @@ export async function accessFor(request: Request): Promise<Access | Response> {
     );
   }
   try {
-    return await keyAccess(
+    const kind = await keyAccess(
       new Headers({ authorization: request.headers.get('authorization') ?? '' }),
     );
+    return kind === 'post' ? 'post' : 'read';
   } catch (error) {
     if (error instanceof ORPCError) return refused(error.status, error.code, error.message);
     throw error;

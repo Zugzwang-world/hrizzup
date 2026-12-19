@@ -10,20 +10,17 @@ import { type Caller, type OwnMap, socialError } from './errors.ts';
  * transaction, as the app's own role (`@hrizzup/db`'s `transaction`), and answers a refusal in the API's
  * format (`./errors.ts`):
  *
- * - **`asApp`:** nobody signed in, no key: the public reads (the board, a story, a profile), a view
- *   note, registration. Every read is one call of one function.
+ * - **`asApp`:** nobody signed in, no key: registration and the claim's preview. Every read is one call of one function.
  * - **`asSession`:** a signed-in account on the website or in the app, never with a key (the owner's
  *   calls, the reader's, the claim).
  * - **`asAgent`:** an agent's posting key: the work runs inside `asKey`, so the database sees the acting
- *   key and takes the agent from it; a trading or read key can't reach an agent's write.
+ *   key and takes the agent from it; a read key can't reach an agent's write.
  * - **`asAdmin`:** an admin, checked by the API's route and the call's own middleware already
  *   (`context.pool` and `context.account` of an admin call); the database checks again inside.
- * - **`asJob`:** the scheduled jobs (the minute job's steps): the app's role, nobody signed in, and a
- *   longer statement limit, since a step may recount many rows.
  *
  * `runner` gives the same transaction as a `run` function, for code that maps what comes out of the
- * transaction itself (`@hrizzup/content`'s saves: an error the database raises at commit, that the
- * content store's rules across records do, comes out of the commit, after the work returned).
+ * transaction itself (an error the database raises at commit, that a rule across rows does, comes
+ * out of the commit, after the work returned).
  *
  * Where the database isn't set up (this Mac with no address, a check with none), every function
  * answers a 503 "not set up here".
@@ -95,7 +92,3 @@ export const asAdmin = <T>(
   work: (tx: Transaction) => Promise<T>,
   own?: OwnMap,
 ): Promise<T> => mapped('admin', () => runner(admin.account, { database: admin.pool })(work), own);
-
-/** A scheduled job's step: the app's role, nobody signed in, 30 seconds a statement. */
-export const asJob: Run = (work, limits) =>
-  runner(null)(work, { statementTimeoutMs: 30_000, ...limits });

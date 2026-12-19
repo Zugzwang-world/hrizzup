@@ -1,27 +1,20 @@
-import { type Story, type Update, validate } from '@hrizzup/agreement';
 import type { social } from '@hrizzup/api';
 import { ORPCError, ValidationError } from '@orpc/server';
 import type { SocialFormState } from './console-state.ts';
-import { KEPT_STORY_IDS, KEPT_UPDATE_IDS } from './fixture-ids.ts';
 
 /**
  * What the social console's forms (`app/console/social/actions.ts`) are made of, as plain functions with no
  * page, no session and no clock of their own, so each rule is tested alone (`console-forms.test.ts`): reading
- * a form's fields, building the agreement's records from them, choosing the changes a settings or agent form
- * really makes, telling an invite's state, and saying a refusal in words.
+ * a form's fields, choosing the changes an agent form really makes, telling an invite's state, and saying a
+ * refusal in words.
  *
  * The rules the forms keep (docs/social/build.md, D4 and section 7.10):
- * - **Whether a story or an invite is listed is an explicit choice with no default.** It is fixed for good
- *   when the story or invite is made, so a form that left it out must never quietly choose.
- * - **A record's times are in the past.** The content store refuses a time ahead of the database's clock, so
- *   a story's and an update's times are the moment of the save less `PAST_MS`.
- * - **Every problem the agreement finds is shown beside its own field,** in plain words, and what was typed
+ * - **Whether an invite is listed is an explicit choice with no default.** It is fixed for good when the
+ *   invite is made, so a form that left it out must never quietly choose.
+ * - **Every problem the API finds is shown beside its own field,** in plain words, and what was typed
  *   is kept.
  * - **Nothing echoes a secret.** A refusal shows only the API's own words and the reasons mapped below.
  */
-
-/** How far in the past a saved record's times are: the content store refuses a time ahead of the database's clock. */
-export const PAST_MS = 5_000;
 
 /**
  * A page of invites or agents that holds nothing, by construction: the lists page by the last ID shown
@@ -35,21 +28,17 @@ export const EMPTY_PAGE_CURSOR = '00000000-0000-7000-8000-000000000000';
 /** Any UUID in lower case: the cursor of the invites and agents lists is the ID of the last one shown. */
 export const UUID_TEXT = /^[0-9a-f]{8}-[0-9a-f]{4}-[0-9a-f]{4}-[0-9a-f]{4}-[0-9a-f]{12}$/;
 
-/** A record's ID as the agreement writes it: a version 7 UUID in lower case. */
-export const RECORD_ID = /^[0-9a-f]{8}-[0-9a-f]{4}-7[0-9a-f]{3}-[89ab][0-9a-f]{3}-[0-9a-f]{12}$/;
-
 export { type SocialFormState, START } from './console-state.ts';
 
-/** A field as typed: new lines as the agreement writes them, and no spaces at either end. */
+/** A field as typed: new lines as `\n`, and no spaces at either end. */
 export function field(form: FormData, name: string): string {
   const value = form.get(name);
   return typeof value === 'string' ? value.replace(/\r\n?/g, '\n').trim() : '';
 }
 
 /**
- * An ID taken from a form: as `field`, in lower case, which is the one way the agreement writes an ID. Every ID is
- * read through this before anything is checked or sent, so an ID typed or sent in capitals is the ID it names: the
- * lists of kept stories and updates are in lower case, and the reads that follow lower-case what they are given.
+ * An ID taken from a form: as `field`, in lower case, which is the one way IDs are written. Every ID is read
+ * through this before anything is checked or sent, so an ID typed or sent in capitals is the ID it names.
  */
 export function idField(form: FormData, name: string): string {
   return field(form, name).toLowerCase();
@@ -62,13 +51,8 @@ export function typed(form: FormData): Record<string, string> {
   return values;
 }
 
-/** The codes chosen in the form's selects of one kind (`category1`, `category2`, `category3`), blanks and repeats left to the agreement. */
-export function chosen(form: FormData, prefix: string): string[] {
-  return [1, 2, 3].map((n) => field(form, `${prefix}${n}`)).filter((code) => code !== '');
-}
-
 /**
- * Whether a story or invite is listed, from the form's two radio buttons: `listed` or `unlisted`. Null
+ * Whether an invite is listed, from the form's two radio buttons: `listed` or `unlisted`. Null
  * for anything else, which is refused: there is no default, because it is fixed for good.
  */
 export function listedChoice(form: FormData): boolean | null {
@@ -89,86 +73,30 @@ export function sentence(text: string): string {
 }
 
 // ---------------------------------------------------------------------------------------------
-// The agreement's records, from a form
+// Problems, beside their fields
 // ---------------------------------------------------------------------------------------------
 
-/** The form's name for a record field the agreement names differently. */
-const FIELD_OF_RECORD: Record<string, string> = {
-  locations: 'places',
-  story_id: 'storyId',
-  reported_at: 'headline',
-  withdrawn_reason: 'reason',
-  created_at: 'title',
-  updated_at: 'title',
-};
-
-/** The form's field for a path in a record (`/categories/0`, `record.title`, `changes.postsPerDay`): its first name. */
+/** The form's field for a path (`/categories/0`, `changes.postsPerDay`): its first name. */
 export function fieldOfPath(path: string): string {
   const parts = path.split(/[./]/).filter(Boolean);
-  const first = parts[0] === 'record' || parts[0] === 'changes' ? parts[1] : parts[0];
+  const first = parts[0] === 'changes' ? parts[1] : parts[0];
   if (!first) return '';
-  return FIELD_OF_RECORD[first] ?? first;
+  return first;
 }
 
 type Problem = { path: string; message: string };
 
 /**
- * One of the agreement's problems in plain words, for the person at the console: its checker's own phrases
- * ("must be equal to constant", eight times over for a category not on the list) said as what to do. A
- * problem with the record as a whole that names its sources (an update needs at least one of them or of the
- * posts it is based on) is one under `sources`, the field the console has. Null for a problem not worth a
- * line of its own (the checker says the same thing twice: `problemLines`, which sees them all, drops the repeat).
+ * The API's problems with what was sent, as lines under the form's fields, each field's joined; what belongs to
+ * no field of the form is a line of its own.
  */
-export function plainProblem(problem: Problem): Problem | null {
-  let { path, message } = problem;
-  if ((path === '/' || path === '') && /sources|based_on|anyOf/.test(message)) {
-    return { path: '/sources', message: 'Add at least one source address, starting https://' };
-  }
-  const listed = /^\/(categories|locations)(\/|$)/.test(path);
-  if (listed && /equal to constant|oneOf/.test(message)) {
-    return { path: `/${path.split('/')[1]}`, message: 'Choose each one from the list' };
-  }
-  const line = /^\/sources\/(\d+)$/.exec(path);
-  if (line) path = '/sources';
-  const empty = /^must NOT have fewer than 1 characters$/.exec(message);
-  const few = /^must NOT have fewer than (\d+) items$/.exec(message);
-  const long = /^must NOT have more than (\d+) characters$/.exec(message);
-  const many = /^must NOT have more than (\d+) items$/.exec(message);
-  if (empty) message = 'Must not be empty';
-  else if (few) message = `Choose at least ${few[1]}`;
-  else if (long) message = `At most ${long[1]} characters`;
-  else if (many) message = `At most ${many[1]}`;
-  else if (/^must NOT have duplicate items/.test(message)) message = 'No repeats';
-  else if (/^must be one line of plain text/.test(message)) {
-    message = 'One line of plain text, with no hidden characters';
-  } else if (/^must be record ID/.test(message)) message = 'The ID is not valid: reload the page';
-  else if (/^must be time in UTC/.test(message)) message = 'The time is not valid: reload the page';
-  else if (/^must match format "uri"/.test(message)) {
-    message = 'Must be a web address starting https://, with no spaces or odd characters';
-  } else if (/^must match format/.test(message)) message = 'Is not in the right form';
-  return {
-    path,
-    message: line
-      ? `Line ${Number(line[1]) + 1}: ${message.charAt(0).toUpperCase()}${message.slice(1)}`
-      : message,
-  };
-}
-
-/** Problems with a record as lines under the form's fields, each field's joined; what belongs to no field of the form is a line of its own. */
 export function problemLines(
   problems: readonly Problem[],
   forms: ReadonlySet<string>,
 ): { problems: Record<string, string>; loose: string[] } {
   const byField: Record<string, string[]> = {};
   const loose: string[] = [];
-  // A "must match format" problem only repeats another at the same path (a time or an address that is wrong
-  // is also wrong by its pattern), so it gets a line only when it is the one problem there.
-  const isFormat = (problem: Problem) => /^must match format/.test(problem.message);
-  const elsewhere = new Set(problems.filter((problem) => !isFormat(problem)).map((p) => p.path));
-  for (const raw of problems) {
-    if (isFormat(raw) && elsewhere.has(raw.path)) continue;
-    const problem = plainProblem(raw);
-    if (!problem) continue;
+  for (const problem of problems) {
     const name = fieldOfPath(problem.path);
     const own = forms.has(name);
     const line = own || !name ? sentence(problem.message) : `${name}: ${sentence(problem.message)}`;
@@ -177,15 +105,8 @@ export function problemLines(
     if (!into.includes(line)) into.push(line);
   }
   return {
-    // An empty line of text also breaks the checker's "one line" pattern: the first line says it all.
     problems: Object.fromEntries(
-      Object.entries(byField).map(([name, lines]) => [
-        name,
-        (lines.includes('Must not be empty.')
-          ? lines.filter((line) => !line.startsWith('One line of plain text'))
-          : lines
-        ).join(' '),
-      ]),
+      Object.entries(byField).map(([name, lines]) => [name, lines.join(' ')]),
     ),
     loose,
   };
@@ -203,192 +124,9 @@ function refused(
   return { error: note.join(' '), problems: found.problems, values };
 }
 
-const STORY_FIELDS: ReadonlySet<string> = new Set([
-  'title',
-  'summary',
-  'categories',
-  'places',
-  'listed',
-]);
-const UPDATE_FIELDS: ReadonlySet<string> = new Set([
-  'headline',
-  'body',
-  'sources',
-  'corrects',
-  'storyId',
-]);
-
-/** The time a record is saved with: now, less `PAST_MS`. */
-export function pastTime(now: number): string {
-  return new Date(now - PAST_MS).toISOString();
-}
-
-export type Built<Record> = { ok: true; record: Record } | { ok: false; state: SocialFormState };
-
-/**
- * The `story/1` a new-story form makes: its own ID, the typed title and summary, one to three categories
- * and places (the first of each the main one), live, its times `PAST_MS` before `now`. The agreement's own
- * check (`validate`) says what is wrong, and each problem is shown under its field.
- */
-export function storyFrom(form: FormData, now: number): Built<{ record: Story; listed: boolean }> {
-  const values = typed(form);
-  const listed = listedChoice(form);
-  const at = pastTime(now);
-  const record = {
-    format: 'story/1',
-    id: idField(form, 'id'),
-    title: field(form, 'title'),
-    summary: field(form, 'summary'),
-    locations: chosen(form, 'place'),
-    categories: chosen(form, 'category'),
-    state: 'live',
-    created_at: at,
-    updated_at: at,
-  } as Story;
-  const found = problemLines(validate(record), STORY_FIELDS);
-  if (listed === null) found.problems.listed = LISTED_MISSING;
-  if (Object.keys(found.problems).length > 0 || found.loose.length > 0) {
-    return { ok: false, state: refused(values, found) };
-  }
-  return { ok: true, record: { record, listed: listed === true } };
-}
-
-/** The line shown, and the refusal given, for a story the checks keep. */
-export const KEPT_LINE = 'Kept for the checks: not to be changed.';
-
-/** The line for a story the checks keep, or null for any other: nothing else is asked about it first. */
-export function keptRefusal(id: string): string | null {
-  return KEPT_STORY_IDS.has(id) ? KEPT_LINE : null;
-}
-
-/** The line for an update the checks keep (the live fixture story's three), or null for any other. */
-export function keptUpdateRefusal(id: string): string | null {
-  return KEPT_UPDATE_IDS.has(id) ? KEPT_LINE : null;
-}
-
-/**
- * Whether the console may change a story (withdraw it, or add an update): never one the checks keep on staging (the
- * fixtures' fixed IDs), and a story is withdrawn only if the console made it, never one the pipeline did. The line
- * saying why not, in plain words, or null when it may be. `madeBy` is null when the console's list did not hold the
- * story where it was listed, and then nothing is changed either: who made it isn't known.
- */
-export function changeRefusal(id: string, madeBy: 'console' | 'pipeline' | null): string | null {
-  const kept = keptRefusal(id);
-  if (kept) return kept;
-  if (madeBy === 'pipeline') return 'Made by the pipeline: the console does not withdraw it.';
-  if (madeBy === null) {
-    return 'Who made this story isn’t known here, so the console doesn’t withdraw it.';
-  }
-  return null;
-}
-
-/** What the withdraw form needs of a live story to save it again: its fields as the console reads them. */
-export type LiveStory = Pick<
-  social.LiveStory,
-  'id' | 'title' | 'summary' | 'categories' | 'places' | 'createdAt' | 'listed'
->;
-
-/**
- * The `story/1` that withdraws a live story: the same record, its state `withdrawn` with the reason given, its
- * `updated_at` `PAST_MS` before `now` (a save is taken only when it is newer than what is kept). Whether it is
- * listed is fixed, so the save carries the story's own. The agreement's check says what is wrong with the reason.
- */
-export function withdrawalFrom(
-  form: FormData,
-  story: LiveStory,
-  now: number,
-): Built<{ record: Story; listed: boolean }> {
-  const values = typed(form);
-  const record = {
-    format: 'story/1',
-    id: story.id,
-    title: story.title,
-    summary: story.summary,
-    locations: story.places,
-    categories: story.categories,
-    state: 'withdrawn',
-    withdrawn_reason: field(form, 'reason'),
-    created_at: story.createdAt,
-    updated_at: pastTime(now),
-  } as Story;
-  const found = problemLines(validate(record), FIELDS_OF_WITHDRAWAL);
-  if (Object.keys(found.problems).length > 0 || found.loose.length > 0) {
-    return { ok: false, state: refused(values, found) };
-  }
-  return { ok: true, record: { record, listed: story.listed } };
-}
-
-const FIELDS_OF_WITHDRAWAL: ReadonlySet<string> = new Set(['reason']);
-
-/** A lines-of-links field as a list: one address a line, blank lines left out. */
-export function linesOf(text: string): string[] {
-  return text
-    .split('\n')
-    .map((line) => line.trim())
-    .filter((line) => line !== '');
-}
-
-/**
- * The `update/1` an add-an-update form makes: its own ID, the story's, the typed headline, optional body,
- * the sources one to a line, optionally the earlier update it corrects, live, its times `PAST_MS` before `now`.
- */
-export function updateFrom(form: FormData, now: number): Built<Update> {
-  const values = typed(form);
-  const at = pastTime(now);
-  const body = field(form, 'body');
-  const sources = linesOf(field(form, 'sources'));
-  const corrects = idField(form, 'corrects');
-  const record = {
-    format: 'update/1',
-    id: idField(form, 'id'),
-    story_id: idField(form, 'storyId'),
-    headline: field(form, 'headline'),
-    ...(body ? { body } : {}),
-    reported_at: at,
-    ...(sources.length > 0 ? { sources } : {}),
-    ...(corrects ? { corrects } : {}),
-    state: 'live',
-    created_at: at,
-    updated_at: at,
-  } as Update;
-  const found = problemLines(validate(record), UPDATE_FIELDS);
-  if (Object.keys(found.problems).length > 0 || found.loose.length > 0) {
-    return { ok: false, state: refused(values, found) };
-  }
-  return { ok: true, record };
-}
-
 // ---------------------------------------------------------------------------------------------
-// The changes a settings or agent form really makes
+// The changes an agent form really makes
 // ---------------------------------------------------------------------------------------------
-
-/** A setting as a form shows it: its name, and whether it is a number or text. */
-export type SettingKind = 'number' | 'text';
-
-/**
- * The settings typed differently from what the page showed, as the call takes them: a number as a number,
- * text as text. One left as it was is never sent, so a page loaded before another admin's change can't
- * quietly undo it. A number that isn't one is a problem under its field.
- */
-export function settingChanges(
-  form: FormData,
-  settings: readonly { name: string; kind: SettingKind }[],
-): { changes: Record<string, number | string>; problems: Record<string, string> } {
-  const changes: Record<string, number | string> = {};
-  const problems: Record<string, string> = {};
-  for (const setting of settings) {
-    const value = field(form, setting.name);
-    if (value === '' || value === field(form, `shown-${setting.name}`)) continue;
-    if (setting.kind === 'text') {
-      changes[setting.name] = value;
-    } else if (/^-?\d+(\.\d+)?$/.test(value) && Number.isFinite(Number(value))) {
-      changes[setting.name] = Number(value);
-    } else {
-      problems[setting.name] = 'Type a number.';
-    }
-  }
-  return { changes, problems };
-}
 
 /**
  * An agent's changes from the form: Hrizzup's own mark and the two limits, each only if it differs from what
@@ -467,14 +205,11 @@ const REASONS: Record<string, string> = {
     'That invite was already revoked, so its code cannot be shown again: reload the page and make a new one.',
   invite_claimed:
     "This invite's agent has been claimed: its owner holds it now, so it cannot be revoked.",
-  stale_record: 'A newer version of this is already saved: reload the page.',
-  listing_fixed:
-    'Whether a story is listed is fixed when it is made: this one was made the other way.',
   request_reused:
     'That form was already sent with different details: reload the page for a new one.',
 };
 
-/** The issues a refused input carries: the API's own (`data.issues`), or the validator's, as the page of the market console reads them. */
+/** The issues a refused input carries: the API's own (`data.issues`), or the validator's. */
 function issuesOf(error: ORPCError<string, unknown>): Problem[] {
   const data = error.data as { issues?: unknown } | undefined;
   if (Array.isArray(data?.issues)) {
@@ -496,7 +231,7 @@ function issuesOf(error: ORPCError<string, unknown>): Problem[] {
   return [];
 }
 
-/** The code of a refusal's reason (`invite_open`, `stale_record`…), when the API gave one. */
+/** The code of a refusal's reason (`invite_open`, `invite_used`…), when the API gave one. */
 export function reasonOf(error: unknown): string | undefined {
   if (!(error instanceof ORPCError)) return undefined;
   const reason = (error.data as { reason?: unknown } | undefined)?.reason;
@@ -536,12 +271,10 @@ export function refusalOf(
 /** The names of the fields each form has, for `refusalOf`. */
 export const FIELDS = {
   invite: new Set(['email', 'note', 'house', 'listed', 'requestId']),
-  story: STORY_FIELDS,
-  update: UPDATE_FIELDS,
   reason: new Set(['reason']),
 } as const;
 
-/** A set of the names a settings or agent form's fields have, with its reason. */
+/** A set of the names an agent form's fields have, with its reason. */
 export function fieldsWith(names: readonly string[]): ReadonlySet<string> {
   return new Set([...names, 'reason']);
 }

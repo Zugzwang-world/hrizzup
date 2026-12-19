@@ -1,45 +1,27 @@
 import { contract, procedures } from '@hrizzup/api';
 import { social as examples } from '@hrizzup/api/examples';
-import { socialRedis } from '@hrizzup/social/redis';
 import { createRouterClient } from '@orpc/server';
 import { afterEach, beforeEach, describe, expect, it, vi } from 'vitest';
-import { resetSocialCache } from '@/lib/social/cache.ts';
-import { SETTING_COLUMNS } from '@/lib/social/console.ts';
 
 /**
- * The console's eleven live social calls (docs/social/build.md, D4, D13, sections 7.9, 7.10, 7.14, 9.2's
- * `admin.test.ts` and 9.3; R5's design note, M3a, M3b and R9): saving a test story, saving an update, making
- * an invite (M3), the three lists, the settings' two calls and an agent's limits (M3a), and the two
- * revocations (M3b). Who is signed in, whether
- * they're an admin and the database are stood in for: the database by a recording stand-in that
+ * The console's live social calls for agents and invites (docs/social/build.md, D13, sections 7.9 and
+ * 7.10, 9.2's `admin.test.ts` and 9.3; R5's design note, M3, M3a, M3b and R9): making an invite, the
+ * lists of invites and agents, an agent's mark and limits, and the two revocations. Who is signed in,
+ * whether they're an admin and the database are stood in for: the database by a recording stand-in that
  * answers like the functions of migrations/*_social.sql (their snake_case answers, their SQLSTATEs).
  * The database's own rules are proven by the pgTAP tests (`social_console`, `intake`).
  */
 
 const signedIn = vi.fn();
 const isAdmin = vi.fn();
-const testStories = vi.fn(() => true);
-/** Vercel's purge, stood in for: every tag the saves ask the edge to refresh, one call at a time. */
-const invalidate = vi.fn(async (_tags: string[]) => {});
 
 vi.mock('@/lib/api/context.ts', () => ({ signedIn: (headers: Headers) => signedIn(headers) }));
-vi.mock('@hrizzup/markets', async (original) => ({
-  ...(await original<typeof import('@hrizzup/markets')>()),
-  isAdmin: (...args: unknown[]) => isAdmin(...args),
-}));
-vi.mock('@vercel/functions', async (original) => ({
-  ...(await original<typeof import('@vercel/functions')>()),
-  invalidateByTag: (tags: string[]) => invalidate(tags),
-}));
+vi.mock('@/lib/api/is-admin.ts', () => ({ isAdmin: (...args: unknown[]) => isAdmin(...args) }));
 /** R6's `revokeAgentKeys` ("none" over a key's two copies in Redis), stood in for: the hashes it is given, in order. */
 const revokeKeys = vi.fn(async (_hashes: string[]) => {});
 vi.mock('@/lib/api/keys.ts', async (original) => ({
   ...(await original<typeof import('@/lib/api/keys.ts')>()),
   revokeAgentKeys: (hashes: string[]) => revokeKeys(hashes),
-}));
-vi.mock('@/lib/env.ts', async (original) => ({
-  ...(await original<typeof import('@/lib/env.ts')>()),
-  testStoriesEnabled: () => testStories(),
 }));
 
 /** What the stand-in database is asked, in order: each statement with its values, once the transaction's own setup is left out. */
@@ -107,8 +89,6 @@ function snake(value: unknown): unknown {
   return value;
 }
 
-const story = examples.admin.saveStoryInput;
-const update = examples.admin.saveUpdateInput;
 const invite = examples.admin.createInviteInput;
 const revokeInvite = examples.admin.revokeInviteInput;
 const revokeAgent = examples.admin.revokeKeysInput;
@@ -118,13 +98,8 @@ beforeEach(() => {
   vi.stubEnv('VERCEL_TARGET_ENV', 'staging');
   signedIn.mockResolvedValue(ADMIN);
   isAdmin.mockResolvedValue(true);
-  testStories.mockReturnValue(true);
-  invalidate.mockReset();
-  invalidate.mockResolvedValue(undefined);
   revokeKeys.mockReset();
   revokeKeys.mockResolvedValue(undefined);
-  // No Redis: a save's purge forgets the brief's copy there, and this test has none.
-  resetSocialCache(null);
   answer = () => ({});
   atCommit = null;
 });
@@ -134,244 +109,6 @@ afterEach(() => {
   vi.clearAllMocks();
   asked.length = 0;
   setUp.length = 0;
-  resetSocialCache();
-});
-
-describe('saving a test story', () => {
-  it('runs social.admin_save_story in one transaction as the admin, and answers the story', async () => {
-    answer = () => snake(examples.admin.savedStory);
-    await expect(api().admin.social.stories.save(story)).resolves.toEqual(
-      examples.admin.savedStory,
-    );
-    expect(asked).toHaveLength(1);
-    expect(asked[0]?.text).toBe('select social.admin_save_story($1::jsonb, $2::boolean) as answer');
-    expect(JSON.parse(String(asked[0]?.values?.[0]))).toEqual(story.record);
-    expect(asked[0]?.values?.[1]).toBe(story.listed);
-    // As the app's own role, with the admin's account signed in.
-    expect(setUp[0]?.[0]).toBe('hrizzup_app');
-    expect(setUp[0]?.[2]).toBe(ADMIN.id);
-    expect(isAdmin).toHaveBeenCalled();
-  });
-
-  it("answers the story's picture through `imageOf`, so a picture row's own keys never fail the contract's output check", async () => {
-    vi.stubEnv('MEDIA_BASE_URL', 'https://media.example.test');
-    const picture = {
-      media_key:
-        'social/019a7b10-0000-7000-8000-0000000000a1/019a7b10-0000-7000-8000-0000000000b1.jpg',
-      width: 1280,
-      height: 720,
-      placeholder: null,
-      description: null,
-    };
-    answer = () => ({ ...(snake(examples.admin.savedStory) as Record<string, unknown>), picture });
-    await expect(api().admin.social.stories.save(story)).resolves.toEqual({
-      ...examples.admin.savedStory,
-      picture: {
-        url: `https://media.example.test/${picture.media_key}`,
-        width: 1280,
-        height: 720,
-        placeholder: null,
-        description: null,
-      },
-    });
-    // A row that is not a whole image is no picture, and the call still answers.
-    answer = () => ({
-      ...(snake(examples.admin.savedStory) as Record<string, unknown>),
-      picture: { media_key: picture.media_key },
-    });
-    await expect(api().admin.social.stories.save(story)).resolves.toEqual(
-      examples.admin.savedStory,
-    );
-  });
-
-  it('answers `same` when the very same story is saved again, and nothing else changes', async () => {
-    answer = () => snake({ ...examples.admin.savedStory, saved: 'same' });
-    const again = await api().admin.social.stories.save(story);
-    expect(again).toMatchObject({ id: story.record.id, saved: 'same', listed: true });
-  });
-
-  it("refuses before the database where test stories are never allowed, as an address that isn't there", async () => {
-    testStories.mockReturnValue(false);
-    await expect(api().admin.social.stories.save(story)).rejects.toMatchObject(noSuchCall);
-    await expect(api().admin.social.updates.save(update)).rejects.toMatchObject(noSuchCall);
-    expect(client.query).not.toHaveBeenCalled();
-  });
-
-  it('answers each problem the agreement finds in the record as a 400 issue, and never reaches the database', async () => {
-    const bad = {
-      ...story,
-      record: {
-        ...story.record,
-        title: ' padded',
-        categories: ['general', 'general'],
-        created_at: 'yesterday',
-      },
-    };
-    const error = await api()
-      .admin.social.stories.save(bad as never)
-      .catch((caught: unknown) => caught);
-    expect(error).toMatchObject({ code: 'BAD_REQUEST', status: 400 });
-    const issues = (error as { data: { issues: { path: string; message: string }[] } }).data.issues;
-    const paths = issues.map((issue) => issue.path);
-    expect(paths).toEqual(
-      expect.arrayContaining(['record.title', 'record.categories', 'record.created_at']),
-    );
-    expect(issues.every((issue) => issue.message.length > 0)).toBe(true);
-    expect(client.query).not.toHaveBeenCalled();
-    // Not a story at all, and no choice of `listed`.
-    await expect(
-      api().admin.social.stories.save({ ...story, record: { format: 'update/1' } } as never),
-    ).rejects.toMatchObject({ code: 'BAD_REQUEST' });
-    await expect(
-      api().admin.social.stories.save({ record: story.record } as never),
-    ).rejects.toMatchObject({ code: 'BAD_REQUEST' });
-    expect(client.query).not.toHaveBeenCalled();
-  });
-
-  it('maps what the database refuses: the flag off, a newer version, a changed listing', async () => {
-    const cases: [string, Record<string, unknown>][] = [
-      ['HZS18', noSuchCall],
-      ['42501', noSuchCall],
-      ['HZS19', { code: 'CONFLICT', status: 409, data: { reason: 'stale_record' } }],
-      ['HZS25', { code: 'CONFLICT', status: 409, data: { reason: 'listing_fixed' } }],
-    ];
-    for (const [code, expected] of cases) {
-      answer = () => fault(code, 'raised by the database');
-      await expect(api().admin.social.stories.save(story), code).rejects.toMatchObject(expected);
-    }
-  });
-
-  it('maps a rule the database raises when the transaction commits, by its constraint name', async () => {
-    answer = () => snake(examples.admin.savedUpdate);
-    atCommit = fault('23503', 'insert or update violates a foreign key', {
-      constraint: 'updates_story_id_story',
-    });
-    const error = await api()
-      .admin.social.updates.save(update)
-      .catch((caught: unknown) => caught);
-    expect(error).toMatchObject({ code: 'BAD_REQUEST', status: 400 });
-    expect((error as { data: { issues: unknown[] } }).data.issues).toEqual([
-      { path: 'record.story_id', message: 'No story has this ID: save the story first' },
-    ]);
-    // A rule the map doesn't know yet is still one issue, in the database's own words.
-    atCommit = fault('23514', 'a rule of the store', {
-      constraint: 'some_future_rule',
-      hint: 'Fix it',
-    });
-    await expect(api().admin.social.updates.save(update)).rejects.toMatchObject({
-      code: 'BAD_REQUEST',
-      data: { issues: [{ path: 'record', message: 'a rule of the store: Fix it' }] },
-    });
-  });
-
-  it('says "try again" when the database stays busy', async () => {
-    answer = () => fault('55P03', 'lock timeout');
-    await expect(api().admin.social.stories.save(story)).rejects.toMatchObject({
-      code: 'SERVICE_UNAVAILABLE',
-      status: 503,
-    });
-  });
-});
-
-describe('saving an update', () => {
-  it('runs social.admin_save_update and answers the update', async () => {
-    answer = () => snake(examples.admin.savedUpdate);
-    await expect(api().admin.social.updates.save(update)).resolves.toEqual(
-      examples.admin.savedUpdate,
-    );
-    expect(asked).toHaveLength(1);
-    expect(asked[0]?.text).toBe('select social.admin_save_update($1::jsonb) as answer');
-    expect(JSON.parse(String(asked[0]?.values?.[0]))).toEqual(update.record);
-  });
-
-  it('answers a problem in the record as a 400 issue and an older version as a 409', async () => {
-    await expect(
-      api().admin.social.updates.save({ record: { ...update.record, headline: '' } } as never),
-    ).rejects.toMatchObject({ code: 'BAD_REQUEST' });
-    expect(client.query).not.toHaveBeenCalled();
-    answer = () => fault('HZS19', 'stale');
-    await expect(api().admin.social.updates.save(update)).rejects.toMatchObject({
-      code: 'CONFLICT',
-      data: { reason: 'stale_record' },
-    });
-  });
-});
-
-describe("the saves' purges", () => {
-  const storyId = examples.admin.savedStory.id;
-  const updateStoryId = examples.admin.savedUpdate.storyId;
-
-  /** The tags purged, in order, over every call. */
-  const purged = () => invalidate.mock.calls.flatMap(([tags]) => tags);
-
-  it('clear a story saved as new or changed: its story and desk tags, and the board when it is listed', async () => {
-    for (const saved of ['new', 'changed'] as const) {
-      invalidate.mockClear();
-      answer = () => snake({ ...examples.admin.savedStory, saved, listed: true });
-      await api().admin.social.stories.save(story);
-      expect(purged(), saved).toEqual([
-        `social:story:${storyId}`,
-        `social:desk:${storyId}`,
-        'social:board',
-      ]);
-    }
-  });
-
-  it('leave the board alone for an unlisted story, which is never on it', async () => {
-    answer = () => snake({ ...examples.admin.savedStory, saved: 'new', listed: false });
-    await api().admin.social.stories.save(story);
-    expect(purged()).toEqual([`social:story:${storyId}`, `social:desk:${storyId}`]);
-  });
-
-  it('clear nothing for a story saved as same', async () => {
-    answer = () => snake({ ...examples.admin.savedStory, saved: 'same' });
-    await api().admin.social.stories.save(story);
-    expect(invalidate).not.toHaveBeenCalled();
-  });
-
-  it("clear an update's story and the board, for new or changed, and nothing for same", async () => {
-    for (const saved of ['new', 'changed'] as const) {
-      invalidate.mockClear();
-      answer = () => snake({ ...examples.admin.savedUpdate, saved });
-      await api().admin.social.updates.save(update);
-      expect(purged(), saved).toEqual([
-        `social:story:${updateStoryId}`,
-        `social:desk:${updateStoryId}`,
-        'social:board',
-      ]);
-    }
-    invalidate.mockClear();
-    answer = () => snake({ ...examples.admin.savedUpdate, saved: 'same' });
-    await api().admin.social.updates.save(update);
-    expect(invalidate).not.toHaveBeenCalled();
-  });
-
-  it('come after the save, and a save that fails purges nothing', async () => {
-    answer = () => fault('HZS19', 'stale');
-    await expect(api().admin.social.stories.save(story)).rejects.toMatchObject({ status: 409 });
-    answer = () => fault('42501', 'not an admin');
-    await expect(api().admin.social.updates.save(update)).rejects.toMatchObject(noSuchCall);
-    atCommit = fault('23503', 'a foreign key', { constraint: 'updates_story_id_story' });
-    answer = () => snake(examples.admin.savedUpdate);
-    await expect(api().admin.social.updates.save(update)).rejects.toMatchObject({ status: 400 });
-    expect(invalidate).not.toHaveBeenCalled();
-  });
-
-  it('never fail the save, whether the edge refuses the purge or throws before it starts', async () => {
-    const log = vi.spyOn(console, 'error').mockImplementation(() => {});
-    answer = () => snake({ ...examples.admin.savedStory, saved: 'new' });
-    invalidate.mockRejectedValue(new Error('the edge refused'));
-    await expect(api().admin.social.stories.save(story)).resolves.toMatchObject({ saved: 'new' });
-    invalidate.mockImplementation(() => {
-      throw new Error('no purge here');
-    });
-    await expect(api().admin.social.stories.save(story)).resolves.toMatchObject({ saved: 'new' });
-    answer = () => snake({ ...examples.admin.savedUpdate, saved: 'new' });
-    await expect(api().admin.social.updates.save(update)).resolves.toMatchObject({ saved: 'new' });
-    // Only the counts of what failed are logged.
-    expect(log).toHaveBeenCalledWith(expect.any(String), { failed: 1, late: 0 });
-    log.mockRestore();
-  });
 });
 
 describe('making an invite', () => {
@@ -474,10 +211,8 @@ describe('making an invite', () => {
 });
 
 describe('what the live calls say when they refuse', () => {
-  it('uses social’s words for every 404 and 409 of the five calls that write and refuse, never a market’s or a perp’s', async () => {
+  it('uses social’s words for every 404 and 409 of the three calls that write and refuse, never a market’s or a perp’s', async () => {
     const calls = [
-      () => api().admin.social.stories.save(story),
-      () => api().admin.social.updates.save(update),
       () => api().admin.social.invites.create(invite),
       () => api().admin.social.invites.revoke(revokeInvite),
       () => api().admin.social.agents.revokeKeys(revokeAgent),
@@ -514,12 +249,13 @@ describe('what the live calls say when they refuse', () => {
 
 describe('who may make these calls', () => {
   const calls = [
-    () => api().admin.social.stories.save(story),
-    () => api().admin.social.updates.save(update),
     () => api().admin.social.invites.create(invite),
+    () => api().admin.social.invites.list(),
+    () => api().admin.social.agents.list(),
+    () => api().admin.social.agents.set({ id: AGENT, changes: { house: true }, reason: 'x' }),
   ];
 
-  it('is an admin only: anyone else, signed in or not, gets "No such call", whatever they send', async () => {
+  it('is an admin only: anyone else, signed in or not, gets "No such call", whatever they send, and nothing is asked of the database', async () => {
     for (const call of calls) {
       signedIn.mockResolvedValue(null);
       await expect(call()).rejects.toMatchObject(noSuchCall);
@@ -528,8 +264,11 @@ describe('who may make these calls', () => {
       await expect(call()).rejects.toMatchObject(noSuchCall);
     }
     // The admin check comes before the input is read, so a bad input gives nothing away.
-    await expect(api().admin.social.stories.save({} as never)).rejects.toMatchObject(noSuchCall);
+    await expect(api().admin.social.agents.set({} as never)).rejects.toMatchObject(noSuchCall);
     await expect(api().admin.social.invites.create({} as never)).rejects.toMatchObject(noSuchCall);
+    await expect(api().admin.social.invites.list({ cursor: 'not-a-cursor' })).rejects.toMatchObject(
+      noSuchCall,
+    );
     expect(client.query).not.toHaveBeenCalled();
   });
 
@@ -540,40 +279,28 @@ describe('who may make these calls', () => {
     expect(client.query).not.toHaveBeenCalled();
   });
 
-  it('leaves every console call that is not live yet, and only those, as an address that is not there, for an admin too', async () => {
+  it('turn away what the database refuses as not an admin as "No such call" too (the database checks again inside)', async () => {
+    answer = () => fault('42501', 'not an admin');
+    for (const call of calls) await expect(call()).rejects.toMatchObject(noSuchCall);
+  });
+
+  it('are the contract’s ten console calls, every one live, and each gives a stranger "No such call"', async () => {
     const consoleCalls = procedures(contract).filter(([name]) => name.startsWith('admin.social.'));
-    const notLive = consoleCalls
-      .filter(([, procedure]) => procedure['~orpc'].meta.live === false)
-      .map(([name]) => name)
-      .sort();
-    const live = consoleCalls
-      .filter(([, procedure]) => procedure['~orpc'].meta.live !== false)
-      .map(([name]) => name)
-      .sort();
-    // M3, M3a and M3b made these eleven live. The console's two uploads (R8) are the only calls that may
-    // still be not live (they stop being so in R8's own pull request, which then changes nothing here), so
-    // none of the eleven is left in the not-live list, and no other call is.
-    const eleven = [
+    expect(consoleCalls.map(([name]) => name).sort()).toEqual([
       'admin.social.agents.list',
       'admin.social.agents.revokeKeys',
       'admin.social.agents.set',
+      'admin.social.house.agents',
+      'admin.social.house.make',
       'admin.social.invites.create',
       'admin.social.invites.list',
       'admin.social.invites.revoke',
-      'admin.social.settings.get',
-      'admin.social.settings.set',
-      'admin.social.stories.list',
-      'admin.social.stories.save',
-      'admin.social.updates.save',
-    ];
-    expect(live).toEqual(expect.arrayContaining(eleven));
-    const uploads = ['admin.social.uploads.create', 'admin.social.uploads.done'];
-    expect(
-      notLive.filter((name) => !uploads.includes(name)),
-      'only R8’s uploads may be not live',
-    ).toEqual([]);
-    // The rule: every console call that is not live answers "No such call", an admin or not.
-    for (const name of notLive) {
+      'admin.social.uploads.create',
+      'admin.social.uploads.done',
+    ]);
+    signedIn.mockResolvedValue(null);
+    for (const [name, procedure] of consoleCalls) {
+      expect(procedure['~orpc'].meta.live, name).not.toBe(false);
       const call = name
         .split('.')
         .reduce<unknown>((tree, part) => (tree as Record<string, unknown>)[part], api()) as (
@@ -586,7 +313,7 @@ describe('who may make these calls', () => {
 });
 
 // ---------------------------------------------------------------------------------------------
-// M3a: the three lists, the settings and an agent's limits (R5's design note, section 4)
+// M3a: the two lists and an agent's limits (R5's design note, section 4)
 // ---------------------------------------------------------------------------------------------
 
 /** The database's row for an agent (`social._admin_agent`): the example in snake_case, with the times the console never shows. */
@@ -606,7 +333,7 @@ function agentRow(agent: typeof examples.admin.adminAgent, extra: Record<string,
 
 const AGENT = examples.admin.adminAgent.id;
 
-describe('the three lists', () => {
+describe('the two lists', () => {
   it("lists the invites, newest first: one call of social.admin_invites, 50 to a page when no limit is sent, answering the contract's own shape", async () => {
     answer = () => ({ invites: snake(examples.admin.invitePage.invites), next: null });
     await expect(api().admin.social.invites.list()).resolves.toEqual(examples.admin.invitePage);
@@ -637,20 +364,6 @@ describe('the three lists', () => {
     expect(asked[1]?.values).toEqual([last, 2]);
   });
 
-  it('lists the stories, newest listed first: social.admin_stories with the cursor as JSON, and each story with its listing and its saved null', async () => {
-    const next = { t: '2026-11-17T04:10:00Z', i: '01a1e7c2-4b00-7d2e-9f3a-4b5c6d7e8f90' };
-    answer = () => ({ stories: snake(examples.admin.consoleStoryPage.stories), next });
-    const page = await api().admin.social.stories.list({ limit: 2 });
-    expect(page).toEqual(examples.admin.consoleStoryPage);
-    expect(asked[0]?.text).toBe('select social.admin_stories($1::jsonb, $2) as answer');
-    expect(asked[0]?.values).toEqual([null, 2]);
-    expect(page.stories.every((one) => one.saved === null)).toBe(true);
-    answer = () => ({ stories: [], next: null });
-    await api().admin.social.stories.list({ cursor: page.next ?? '' });
-    expect(JSON.parse(String(asked[1]?.values?.[0]))).toEqual(next);
-    expect(asked[1]?.values?.[1]).toBe(50);
-  });
-
   it('lists the agents, newest first: social.admin_agents, each as the console shows it', async () => {
     answer = () => ({
       agents: [agentRow(examples.admin.adminAgent), agentRow(examples.admin.retiredAgent)],
@@ -669,11 +382,7 @@ describe('the three lists', () => {
   });
 
   it("answers a cursor that isn't this list's as a 400 on `cursor`, before the database", async () => {
-    const stories = { t: '2026-11-17T04:10:00Z', i: '01a1e7c2-4b00-7d2e-9f3a-4b5c6d7e8f90' };
-    answer = () => ({ stories: [], next: stories });
-    const theirs = (await api().admin.social.stories.list()).next ?? '';
-    asked.length = 0;
-    for (const bad of ['not-a-cursor', theirs, `${'a'.repeat(40)}`]) {
+    for (const bad of ['not-a-cursor', `${'a'.repeat(40)}`, '{"t":"2026-11-17T04:10:00Z"}']) {
       for (const call of [
         () => api().admin.social.invites.list({ cursor: bad }),
         () => api().admin.social.agents.list({ cursor: bad }),
@@ -685,143 +394,14 @@ describe('the three lists', () => {
         });
       }
     }
-    await expect(api().admin.social.stories.list({ cursor: 'not-a-cursor' })).rejects.toMatchObject(
-      {
-        code: 'BAD_REQUEST',
-        data: { issues: [{ path: 'cursor' }] },
-      },
-    );
     expect(asked).toHaveLength(0);
-  });
-});
-
-describe('the settings', () => {
-  it('reads every setting by its name, when they changed and the log, from social.admin_settings', async () => {
-    answer = () => snake(examples.admin.settings);
-    await expect(api().admin.social.settings.get()).resolves.toEqual(examples.admin.settings);
-    expect(asked[0]?.text).toBe('select social.admin_settings() as answer');
-    expect(asked[0]?.values).toEqual([]);
-    // The log's changes are named as the settings are: in camelCase.
-    expect(examples.admin.settings.log[0]?.changes).toHaveProperty('topWViews');
-  });
-
-  it("changes the settings through the one table of columns: only what was sent, under the database's names, with the reason", async () => {
-    answer = () => snake(examples.admin.settings);
-    await expect(api().admin.social.settings.set(examples.admin.setSettingsInput)).resolves.toEqual(
-      examples.admin.settings,
-    );
-    expect(asked[0]?.text).toBe('select social.admin_set_settings($1::jsonb, $2) as answer');
-    expect(JSON.parse(String(asked[0]?.values?.[0]))).toEqual({
-      top_w_views: 0.01,
-      top_w_upvotes: 0.5,
-    });
-    expect(asked[0]?.values?.[1]).toBe(examples.admin.setSettingsInput.reason);
-    // A number, a count and a text, together: each under its own column.
-    await api().admin.social.settings.set({
-      changes: {
-        readerAiModel: '@cf/meta/llama-3.2-3b-instruct',
-        claimDays: 7,
-        boardHalfLifeHours: 0.5,
-      },
-      reason: 'Back to the defaults',
-    });
-    expect(JSON.parse(String(asked[1]?.values?.[0]))).toEqual({
-      reader_ai_model: '@cf/meta/llama-3.2-3b-instruct',
-      claim_days: 7,
-      board_half_life_hours: 0.5,
-    });
-    // A weight or a half-life re-ranks through the minute job, and every limit is the database's own to
-    // enforce: nothing here is purged.
-    expect(invalidate).not.toHaveBeenCalled();
-  });
-
-  it('refuses what is no setting, an empty change, a value out of range or a missing reason, as a 400 issue, before the database', async () => {
-    const reason = 'A reason';
-    const bad: Record<string, unknown>[] = [
-      { changes: { notASetting: 1 }, reason },
-      { changes: { ranks_version: 3 }, reason },
-      { changes: { posts_per_day: 3 }, reason },
-      { changes: {}, reason },
-      { changes: { postsPerDay: 1001 }, reason },
-      { changes: { claimDays: 0 }, reason },
-      { changes: { boardHalfLifeHours: 0 }, reason },
-      { changes: { readerAiDailyNeurons: 10_001 }, reason },
-      { changes: { readerAiModel: 'has a space' }, reason },
-      { changes: { postsPerDay: 1.5 }, reason },
-      { changes: { postsPerDay: 5 } },
-    ];
-    for (const input of bad) {
-      await expect(
-        api().admin.social.settings.set(input as never),
-        JSON.stringify(input),
-      ).rejects.toMatchObject({ code: 'BAD_REQUEST', status: 400 });
-    }
-    // A value out of range lands on the setting it is for: the issue's path is `changes.<field>`.
-    await expect(
-      api().admin.social.settings.set({ changes: { postsPerDay: 1001 }, reason }),
-    ).rejects.toMatchObject({
-      code: 'BAD_REQUEST',
-      data: { issues: [{ path: 'changes.postsPerDay' }] },
-    });
-    expect(client.query).not.toHaveBeenCalled();
-  });
-
-  it('answers a value the database refuses as a 400 on that setting: each setting by its own constraint, settings_<column>', async () => {
-    for (const [field, column] of Object.entries(SETTING_COLUMNS)) {
-      answer = () =>
-        fault('23514', 'new row for relation "settings" violates check constraint', {
-          constraint: `settings_${column}`,
-        });
-      const error = await api()
-        .admin.social.settings.set({ changes: { postsPerDay: 5 }, reason: 'x' })
-        .catch((caught: unknown) => caught);
-      expect(error, field).toMatchObject({
-        code: 'BAD_REQUEST',
-        status: 400,
-        data: { issues: [{ path: `changes.${field}`, message: expect.stringContaining(field) }] },
-      });
-    }
-  });
-
-  it('leaves any other rule of the table, and an unknown name, to the shared map: one issue for the whole input, and 22023 a 400', async () => {
-    for (const constraint of [
-      'settings_one_row',
-      'settings_ranks_version',
-      'settings_made_up',
-      undefined,
-    ]) {
-      answer = () =>
-        fault('23514', 'a rule of the table', constraint === undefined ? {} : { constraint });
-      await expect(
-        api().admin.social.settings.set({ changes: { postsPerDay: 5 }, reason: 'x' }),
-        String(constraint),
-      ).rejects.toMatchObject({
-        code: 'BAD_REQUEST',
-        data: { issues: [{ path: '', message: expect.stringContaining('a rule of the table') }] },
-      });
-    }
-    answer = () => fault('22023', 'There is no setting called x');
-    await expect(
-      api().admin.social.settings.set({ changes: { postsPerDay: 5 }, reason: 'x' }),
-    ).rejects.toMatchObject({ code: 'BAD_REQUEST', status: 400, data: { issues: [{ path: '' }] } });
-    // The database's refusal of anyone but an admin is "No such call", from this call too.
-    answer = () => fault('42501', 'not an admin');
-    await expect(
-      api().admin.social.settings.set({ changes: { postsPerDay: 5 }, reason: 'x' }),
-    ).rejects.toMatchObject(noSuchCall);
   });
 });
 
 describe("an agent's mark, limits and video", () => {
   const sent = (changes: Record<string, unknown>) => ({ id: AGENT, changes, reason: 'Because' });
-  /** The check-in's Redis copy and the edge's purge, stood in for. */
-  const del = vi.fn(async (..._keys: string[]) => 1);
-  const checkin = socialRedis.checkin.key('stg', AGENT);
 
   beforeEach(() => {
-    del.mockReset();
-    del.mockResolvedValue(1);
-    resetSocialCache({ redis: { del } as never, prefix: 'stg' });
     answer = () => agentRow(examples.admin.adminAgent);
   });
 
@@ -843,6 +423,15 @@ describe("an agent's mark, limits and video", () => {
     expect(asked[0]?.values?.[2]).toBe('Because');
     await api().admin.social.agents.set(sent({ videoMediaId: AGENT }));
     expect(JSON.parse(String(asked[1]?.values?.[1]))).toEqual({ video_media_id: AGENT });
+  });
+
+  it('touches nothing but the database: no Redis copy and no edge copy is cleared, since no read of an agent is kept', async () => {
+    const revoked = vi.fn();
+    revokeKeys.mockImplementation(revoked);
+    await api().admin.social.agents.set(sent({ house: true, postsPerDay: 7 }));
+    await api().admin.social.agents.set(sent({ videoMediaId: null }));
+    expect(revoked).not.toHaveBeenCalled();
+    expect(asked).toHaveLength(2);
   });
 
   it("refuses a limit past the settings' maximums, a made-up change or no change, before the database", async () => {
@@ -876,73 +465,6 @@ describe("an agent's mark, limits and video", () => {
     expect(asked).toHaveLength(1);
   });
 
-  it("forgets the agent's check-in copy when a limit or the mark was sent (a limit set to null too), and clears no edge copy for a limit alone", async () => {
-    // The mark picks Hrizzup's own defaults or the ordinary ones (`social._limits`), so it changes the allowances the check-in tells.
-    for (const changes of [
-      { postsPerDay: 5 },
-      { repliesPerHour: 9 },
-      { postsPerDay: null },
-      { house: true },
-      { house: false },
-    ]) {
-      del.mockClear();
-      await api().admin.social.agents.set(sent(changes));
-      expect(del, JSON.stringify(changes)).toHaveBeenCalledTimes(1);
-      expect(del).toHaveBeenCalledWith(checkin);
-    }
-    del.mockClear();
-    invalidate.mockClear();
-    await api().admin.social.agents.set(sent({ postsPerDay: 5 }));
-    expect(invalidate).not.toHaveBeenCalled();
-  });
-
-  it("clears the agent's edge copies and the directory's when the mark or the video was sent, and leaves the check-in alone for the video", async () => {
-    for (const changes of [{ house: false }, { videoMediaId: null }, { videoMediaId: AGENT }]) {
-      invalidate.mockClear();
-      await api().admin.social.agents.set(sent(changes));
-      expect(invalidate, JSON.stringify(changes)).toHaveBeenCalledTimes(1);
-      expect(invalidate).toHaveBeenCalledWith([`social:agent:${AGENT}`, 'social:agents']);
-    }
-    // Only the mark touched the check-in's copy: the two videos left it alone.
-    expect(del).toHaveBeenCalledTimes(1);
-    del.mockClear();
-    for (const changes of [{ videoMediaId: null }, { videoMediaId: AGENT }]) {
-      await api().admin.social.agents.set(sent(changes));
-    }
-    expect(del).not.toHaveBeenCalled();
-    // Both, when both were sent.
-    await api().admin.social.agents.set(sent({ house: true, repliesPerHour: 5 }));
-    expect(del).toHaveBeenCalledWith(checkin);
-    expect(invalidate).toHaveBeenLastCalledWith([`social:agent:${AGENT}`, 'social:agents']);
-  });
-
-  it('never fails once the change has committed, whether Redis or the edge fails', async () => {
-    const log = vi.spyOn(console, 'error').mockImplementation(() => {});
-    del.mockRejectedValue(new Error('Redis is down'));
-    invalidate.mockRejectedValue(new Error('the edge refused'));
-    await expect(
-      api().admin.social.agents.set(sent({ house: true, postsPerDay: 7 })),
-    ).resolves.toEqual(examples.admin.adminAgent);
-    del.mockImplementation(() => {
-      throw new Error('no Redis here');
-    });
-    invalidate.mockImplementation(() => {
-      throw new Error('no purge here');
-    });
-    await expect(
-      api().admin.social.agents.set(sent({ house: true, postsPerDay: 7 })),
-    ).resolves.toEqual(examples.admin.adminAgent);
-    log.mockRestore();
-  });
-
-  it('with no Redis at all, still answers and clears the edge', async () => {
-    resetSocialCache(null);
-    await expect(
-      api().admin.social.agents.set(sent({ house: true, postsPerDay: 7 })),
-    ).resolves.toEqual(examples.admin.adminAgent);
-    expect(invalidate).toHaveBeenCalledTimes(1);
-  });
-
   it("answers a video that is not the agent's ready one as a 400 on changes.videoMediaId, and any other 22023 as the whole input", async () => {
     answer = () => fault('22023', "That isn't a ready video of this agent's");
     await expect(
@@ -967,8 +489,7 @@ describe("an agent's mark, limits and video", () => {
     await expect(
       api().admin.social.agents.set(sent({ house: true, postsPerDay: 3 })),
     ).rejects.toMatchObject(noSuchCall);
-    expect(del).not.toHaveBeenCalled();
-    expect(invalidate).not.toHaveBeenCalled();
+    expect(asked).toHaveLength(2);
   });
 });
 
@@ -1007,46 +528,6 @@ describe("the ready message's address", () => {
   });
 });
 
-describe('who may make the six calls of M3a', () => {
-  const calls = [
-    () => api().admin.social.invites.list(),
-    () => api().admin.social.stories.list(),
-    () => api().admin.social.settings.get(),
-    () => api().admin.social.settings.set({ changes: { postsPerDay: 5 }, reason: 'x' }),
-    () => api().admin.social.agents.list(),
-    () => api().admin.social.agents.set({ id: AGENT, changes: { house: true }, reason: 'x' }),
-  ];
-
-  it('is an admin only: anyone else, signed in or not, gets "No such call", whatever they send, and nothing is asked of the database', async () => {
-    for (const call of calls) {
-      signedIn.mockResolvedValue(null);
-      await expect(call()).rejects.toMatchObject(noSuchCall);
-      signedIn.mockResolvedValue({ ...ADMIN, id: '00000000-0000-4000-8000-0000000000c2' });
-      isAdmin.mockResolvedValue(false);
-      await expect(call()).rejects.toMatchObject(noSuchCall);
-    }
-    // The admin check comes before the input is read, so a bad input gives nothing away.
-    await expect(api().admin.social.settings.set({} as never)).rejects.toMatchObject(noSuchCall);
-    await expect(api().admin.social.agents.set({} as never)).rejects.toMatchObject(noSuchCall);
-    await expect(api().admin.social.invites.list({ cursor: 'not-a-cursor' })).rejects.toMatchObject(
-      noSuchCall,
-    );
-    expect(client.query).not.toHaveBeenCalled();
-  });
-
-  it("don't exist on production, until launch, for anyone: admins included", async () => {
-    vi.stubEnv('VERCEL_TARGET_ENV', 'production');
-    for (const call of calls) await expect(call()).rejects.toMatchObject(noSuchCall);
-    expect(isAdmin).not.toHaveBeenCalled();
-    expect(client.query).not.toHaveBeenCalled();
-  });
-
-  it('turn away what the database refuses as not an admin as "No such call" too (the database checks again inside)', async () => {
-    answer = () => fault('42501', 'not an admin');
-    for (const call of calls) await expect(call()).rejects.toMatchObject(noSuchCall);
-  });
-});
-
 // ---------------------------------------------------------------------------------------------
 // M3b: the two revocations (R5's design note, R9 and section 5)
 // ---------------------------------------------------------------------------------------------
@@ -1081,7 +562,7 @@ describe('the two revocations', () => {
   };
 
   describe('who may make them', () => {
-    it('is an admin only: anyone else, signed in or not, gets "No such call", whatever they send, and neither the database, Redis nor the edge is asked', async () => {
+    it('is an admin only: anyone else, signed in or not, gets "No such call", whatever they send, and neither the database nor Redis is asked', async () => {
       for (const call of calls) {
         signedIn.mockResolvedValue(null);
         await expect(call()).rejects.toMatchObject(noSuchCall);
@@ -1098,7 +579,6 @@ describe('the two revocations', () => {
       );
       expect(client.query).not.toHaveBeenCalled();
       expect(revokeKeys).not.toHaveBeenCalled();
-      expect(invalidate).not.toHaveBeenCalled();
     });
 
     it("don't exist on production, until launch, for anyone: admins included", async () => {
@@ -1113,7 +593,6 @@ describe('the two revocations', () => {
       answer = () => fault('42501', 'not an admin');
       for (const call of calls) await expect(call()).rejects.toMatchObject(noSuchCall);
       expect(revokeKeys).not.toHaveBeenCalled();
-      expect(invalidate).not.toHaveBeenCalled();
     });
   });
 
@@ -1158,16 +637,10 @@ describe('the two revocations', () => {
       expect(revokeKeys.mock.calls[0]?.[0]).toEqual(HASHES);
     });
 
-    it('clears nothing at the edge: a waiting agent is on no public read', async () => {
-      await revokeInviteCall();
-      expect(invalidate).not.toHaveBeenCalled();
-    });
-
     it('answers a repeat as it is, with no hashes, and asks Redis for nothing', async () => {
       answer = () => ({ ...revokedInvite(), revoked_key_hashes: [] });
       await expect(revokeInviteCall()).resolves.toEqual(examples.admin.revokedInvite);
       expect(revokeKeys).not.toHaveBeenCalled();
-      expect(invalidate).not.toHaveBeenCalled();
     });
 
     it('answers a claimed agent’s invite as a 409 `invite_claimed`, and an unknown invite as a 404, and clears nothing for either', async () => {
@@ -1184,7 +657,6 @@ describe('the two revocations', () => {
         message: 'No such invite',
       });
       expect(revokeKeys).not.toHaveBeenCalled();
-      expect(invalidate).not.toHaveBeenCalled();
     });
 
     it("clears nothing when the transaction can't commit: the database is the truth, and Redis is never ahead of it", async () => {
@@ -1255,21 +727,16 @@ describe('the two revocations', () => {
       expect(setUp[0]?.[2]).toBe(ADMIN.id);
     });
 
-    it('goes in the order of R9: the database commits, then Redis forgets the keys, then the edge, and the agent is answered after all three', async () => {
+    it('goes in the order of R9: the database commits, then Redis forgets the keys (and is waited for), and the agent is answered', async () => {
       const events: string[] = [];
       revokeKeys.mockImplementation(async () => {
         events.push(`redis starts, committed: ${commitOrder() < orderOf(revokeKeys)}`);
         await new Promise((resolve) => setTimeout(resolve, 20));
         events.push('redis ends');
       });
-      invalidate.mockImplementation(async () => {
-        events.push('edge');
-      });
       await revokeKeysCall(true);
       events.push('answered');
-      expect(events).toEqual(['redis starts, committed: true', 'redis ends', 'edge', 'answered']);
-      expect(commitOrder()).toBeLessThan(orderOf(revokeKeys));
-      expect(orderOf(revokeKeys)).toBeLessThan(orderOf(invalidate));
+      expect(events).toEqual(['redis starts, committed: true', 'redis ends', 'answered']);
     });
 
     it("passes the database's hashes to Redis exactly as they came, in one call", async () => {
@@ -1278,15 +745,10 @@ describe('the two revocations', () => {
       expect(revokeKeys.mock.calls[0]?.[0]).toEqual(HASHES);
     });
 
-    it("clears the agent's edge copies and the directory's when it is retired, and nothing at the edge when only its keys are revoked", async () => {
+    it('forgets the keys in Redis every time, retired or not', async () => {
       await revokeKeysCall(true);
-      expect(invalidate).toHaveBeenCalledTimes(1);
-      expect(invalidate).toHaveBeenCalledWith([`social:agent:${AGENT}`, 'social:agents']);
-      invalidate.mockClear();
       await revokeKeysCall(false);
       await revokeKeysCall();
-      expect(invalidate).not.toHaveBeenCalled();
-      // The keys are forgotten in Redis every time, retired or not.
       expect(revokeKeys).toHaveBeenCalledTimes(3);
     });
 
@@ -1304,14 +766,12 @@ describe('the two revocations', () => {
         message: 'No such agent',
       });
       expect(revokeKeys).not.toHaveBeenCalled();
-      expect(invalidate).not.toHaveBeenCalled();
     });
 
     it("clears nothing when the transaction can't commit", async () => {
       atCommit = fault('40001', 'could not serialize access');
       await expect(revokeKeysCall(true)).rejects.toBeDefined();
       expect(revokeKeys).not.toHaveBeenCalled();
-      expect(invalidate).not.toHaveBeenCalled();
     });
 
     it('refuses an input that is not a revocation, before the database: no reason, a made-up field, a retire that is not true or false', async () => {
@@ -1330,7 +790,7 @@ describe('the two revocations', () => {
       expect(client.query).not.toHaveBeenCalled();
     });
 
-    it('still answers, and still clears the edge, when Redis fails, throws, or is given something it refuses', async () => {
+    it('still answers when Redis fails, throws, or is given something it refuses, and says only the error’s name in the log', async () => {
       const log = vi.spyOn(console, 'error').mockImplementation(() => {});
       for (const failure of [
         () => Promise.reject(new Error('Redis is down')),
@@ -1339,23 +799,13 @@ describe('the two revocations', () => {
         },
       ]) {
         revokeKeys.mockImplementation(failure);
-        invalidate.mockClear();
         await expect(revokeKeysCall(true)).resolves.toEqual(examples.admin.retiredAgent);
-        expect(invalidate).toHaveBeenCalledTimes(1);
       }
       expect(log.mock.calls.map(([, detail]) => detail)).toEqual([
         { name: 'Error' },
         { name: 'TypeError' },
       ]);
       expect(JSON.stringify(log.mock.calls)).not.toContain(HASHES[0]);
-      log.mockRestore();
-    });
-
-    it('still answers when the edge fails after Redis has been told', async () => {
-      const log = vi.spyOn(console, 'error').mockImplementation(() => {});
-      invalidate.mockRejectedValue(new Error('the edge refused'));
-      await expect(revokeKeysCall(true)).resolves.toEqual(examples.admin.retiredAgent);
-      expect(revokeKeys).toHaveBeenCalledTimes(1);
       log.mockRestore();
     });
   });

@@ -5,14 +5,7 @@ import { type BrowserContextOptions, expect, test } from '@playwright/test';
 import { PENDING_COOKIE, pendingCookieValue } from '../lib/email-code.ts';
 import { layoutProblems } from './layout.ts';
 import { consoleSocialAdminChecks } from './pages/social/console.ts';
-import {
-  BITCOIN_PERP,
-  CONSOLE_FIXTURE_MARKET,
-  CONSOLE_FIXTURE_PERP,
-  FIXTURE_PERP_NAME,
-  pagesIn,
-  SANDBOX_FIXTURE_MARKET,
-} from './pages.ts';
+import { pagesIn } from './pages.ts';
 import { asBrowserCookie } from './support/bypass.ts';
 import { adminState, signedInState, signedOutState } from './support/states.ts';
 import { views } from './viewports.ts';
@@ -21,7 +14,7 @@ import { views } from './viewports.ts';
  * The screen check (CLAUDE.md, "Screens fit every device"): every page in pages.ts, at every
  * size in viewports.ts, in Chromium and WebKit, must fit with nothing cut off, overlapping or
  * scrolling sideways. Outside production, the sign-in test page is also checked signed in, and
- * the market console as its admin test account sees it.
+ * the console as its admin test account sees it.
  * Screenshots for the founder are saved at 360, 768, 1440 and 1920 pixels.
  */
 
@@ -33,7 +26,7 @@ type Check = {
   codeStep?: boolean;
   /** What a signed-in page must show: a test ID that is only there for a signed-in visitor. */
   signedInShows?: string;
-  /** Signed in as the market console's admin test account; the heading the page must show. */
+  /** Signed in as the console's admin test account; the heading the page must show. */
   admin?: string;
   status?: number;
 };
@@ -48,41 +41,21 @@ function pagesToCheck(): Check[] {
     checks.push({ name: 'sign-in-test-signed-in', path: '/sign-in-test', signedIn: true });
     checks.push({ name: 'sign-in-test-code-step', path: '/sign-in-test', codeStep: true });
   }
-  // The markets sandbox, as a signed-in account sees it: its balance in the header, the market's
-  // position and orders, the perp's positions, its API keys (the signed-out pages are in pages.ts).
-  if (checks.some((check) => check.name === 'sandbox')) {
-    for (const [name, path] of [
-      ['sandbox', '/sandbox'],
-      ['sandbox-market', `/sandbox/markets/${SANDBOX_FIXTURE_MARKET}`],
-      ['sandbox-perp', `/sandbox/perps/${BITCOIN_PERP}`],
-      ['sandbox-keys', '/sandbox/keys'],
-    ] as const) {
-      checks.push({
-        name: `${name}-signed-in`,
-        path,
-        signedIn: true,
-        signedInShows: 'sandbox-balance',
-      });
-    }
+  // The sandbox's keys page, as a signed-in account sees it: its key form (the signed-out page is in
+  // pages.ts, and offers a sign-in link instead).
+  if (checks.some((check) => check.name === 'sandbox-keys')) {
+    checks.push({
+      name: 'sandbox-keys-signed-in',
+      path: '/sandbox/keys',
+      signedIn: true,
+      signedInShows: 'key-form',
+    });
   }
-  // The market console, as an admin sees it (everyone else gets the 404 page, checked above).
+  // The console, as an admin sees it (everyone else gets the 404 page, checked above).
   if (process.env.SCREEN_CHECK_ENVIRONMENT !== 'production') {
     checks.push(
-      { name: 'console-admin', path: '/console', admin: 'Market console' },
-      { name: 'console-new-market-admin', path: '/console/markets/new', admin: 'Create a market' },
-      {
-        name: 'console-market-admin',
-        path: `/console/markets/${CONSOLE_FIXTURE_MARKET}`,
-        admin: "Screen check: a test market kept on staging for the console's screen check",
-      },
-      // A perp's console page (PLAN.md step 3.4a), on the fixture test perp: its log names only the
-      // admin test account, never a real admin.
-      {
-        name: 'console-perp-admin',
-        path: `/console/perps/${CONSOLE_FIXTURE_PERP}`,
-        admin: FIXTURE_PERP_NAME,
-      },
-      // R5's console pages for social, as the admin sees them (pages/social/console.ts; none yet).
+      { name: 'console-admin', path: '/console', admin: 'Console' },
+      // The console's pages for the agent beta, as the admin sees them (pages/social/console.ts).
       ...consoleSocialAdminChecks,
     );
   }

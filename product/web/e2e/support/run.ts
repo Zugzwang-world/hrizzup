@@ -7,11 +7,10 @@ import { type Engine, type SessionCookie, type StagingKeys, sessionFor } from '.
 
 /**
  * Each check run on its own (CLAUDE.md, "How checks behave"; Round 4, R2): every run makes its own
- * fresh staging accounts, its own test markets (unlisted, so they stay off staging's public list)
- * and anything else it stores, each carrying the run's key, so two runs at the same moment (checks
- * of two pull requests, or this Mac) never share a balance, a market or a file. Shared things, the
- * console's admin test account and the house account, are used only for the run's own markets. A
- * run's accounts are never deleted: the books keep their history.
+ * fresh staging accounts, its own test invites and agents (unlisted) and anything else it stores,
+ * each carrying the run's key, so two runs at the same moment (checks of two pull requests, or this
+ * Mac) never share an account, an invite or a file. Shared things, the console's admin test account,
+ * are used only for the run's own invites and agents. A run's accounts are never deleted.
  */
 
 /**
@@ -85,7 +84,7 @@ export async function newRunTrader(
   engine: Engine,
   purpose: string,
 ): Promise<{ email: string; as: APIRequestContext }> {
-  // A random part too, so a retried test gets a new account, starting again at the starting balance.
+  // A random part too, so a retried test gets a new account of its own, starting clean.
   const email = runAddress(`${purpose}-${randomUUID().slice(0, 4)}`, engine);
   const session = await sessionFor(keys, email, { create: true });
   return { email, as: await signedInContext(playwright, baseURL, engine, session.cookies) };

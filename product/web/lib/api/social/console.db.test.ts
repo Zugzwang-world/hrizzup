@@ -4,41 +4,32 @@ import { transaction } from '@hrizzup/db';
 import { createRouterClient } from '@orpc/server';
 import pg from 'pg';
 import { afterAll, beforeAll, describe, expect, it, vi } from 'vitest';
-import { newRecordId } from '@/lib/record-id.ts';
-import { resetSocialCache } from '@/lib/social/cache.ts';
 import {
   type AdminAgentRow,
   AGENT_COLUMNS,
   adminAgentOf,
   agentChangesOf,
   agentFault,
-  SETTING_COLUMNS,
-  type SettingField,
-  settingChangesOf,
-  settingsFault,
 } from '@/lib/social/console.ts';
 import { socialError } from '@/lib/social/errors.ts';
 import { localDatabaseOrThrow } from '@/lib/social/local-database.ts';
-import { camelKeys } from '@/lib/social/shape.ts';
 
 /**
- * The console's six M3a calls against a real database (docs/social/build.md, sections 5, 5.1 and 9.1;
+ * The console's invite and agent calls against a real database (docs/social/build.md, sections 5, 5.1 and 9.1;
  * R5's design note, M3a): the real router, handlers, mappers and output checks over the real functions of
  * migrations/*_social.sql, so what `admin.test.ts`'s stand-in can only assume is proven: that the
  * hand-written mappers (`lib/social/console.ts`) match what the SQL emits, that every `next` the database
- * makes comes back as a cursor it takes, that the settings table of columns is exactly the table's
- * columns and every setting's CHECK constraint is named `settings_<column>`, that each setting's
- * out-of-range value comes back on its own field, and that an agent's limits and mark change as asked.
+ * makes comes back as a cursor it takes, and that an agent's limits and mark change as asked.
  *
  * Who is signed in is stood in for (one account, an admin this run made); whether it is an admin is the
- * real `admin.is_admin()` of the real `private.admins`. The run seeds through M2's own functions, as the
- * pgTAP tests and `board.db.test.ts` do, and every ID, handle and email is its own, so a database that
+ * real `admin.is_admin()` of the real `private.admins`. The run seeds through the functions of the kept
+ * calls, as the pgTAP tests do, and every ID, handle and email is its own, so a database that
  * holds the last run's rows (a local one is not rebuilt between runs) changes nothing: a row is looked
  * for by its ID, page by page.
  *
  * Run it on this Mac, on the slot's database (`infra/slots/slot db start` first), beside the other
- * database tests of this folder and the minute job's, one file at a time (they share the database's
- * stories and settings, and a test that lists them must not run beside one that makes them):
+ * database tests of this folder, one file at a time (they share the database's rows, and a test that
+ * lists them must not run beside one that makes them):
  *
  *   SOCIAL_DATABASE_URL="postgresql://postgres:postgres@127.0.0.1:$(infra/slots/slot env | sed -n 's/^export SUPABASE_DB_PORT=//p')/postgres" \
  *     pnpm --filter @hrizzup/web exec vitest run --no-file-parallelism lib/api/social/console.db.test.ts
@@ -58,12 +49,6 @@ const held = vi.hoisted(() => ({
 vi.mock('@/lib/db.ts', () => ({ database: () => held.pool }));
 vi.mock('@/lib/api/context.ts', () => ({
   signedIn: async () => (held.account ? { id: held.account } : null),
-}));
-/** Vercel's purge, stood in for: this Mac has no edge. */
-const invalidate = vi.hoisted(() => vi.fn(async (_tags: string[]) => {}));
-vi.mock('@vercel/functions', async (original) => ({
-  ...(await original<typeof import('@vercel/functions')>()),
-  invalidateByTag: (tags: string[]) => invalidate(tags),
 }));
 
 const { router } = await import('../router.ts');
@@ -87,7 +72,6 @@ let app: pg.Pool;
 const bytes = () => randomBytes(32);
 const letters = (n: number) =>
   Array.from(randomBytes(n), (b) => 'abcdefghijklmnopqrstuvwxyz'[b % 26]).join('');
-const iso = (agoMinutes: number) => new Date(Date.now() - agoMinutes * 60_000).toISOString();
 
 type Tx = Parameters<Parameters<typeof transaction>[1]>[0];
 const asAccount = <T>(account: string | null, work: (tx: Tx) => Promise<T>) =>
@@ -109,8 +93,6 @@ const seeded = {
   /** An agent that was claimed, whose owner's account was then deleted: retired, with no reason. */
   orphanAgent: '',
   revokeReason: 'The console db test revoked this invite',
-  listedStory: '',
-  unlistedStory: '',
   ownerName: 'Console test owner',
   run: '',
 };
@@ -164,7 +146,6 @@ beforeAll(async () => {
   owner.on('error', () => {});
   app.on('error', () => {});
   held.pool = app;
-  resetSocialCache(null);
 
   const run = randomUUID().slice(0, 8);
   seeded.run = run;
@@ -253,40 +234,11 @@ beforeAll(async () => {
 
   // An open invite, unlisted and Hrizzup's own, with no agent.
   seeded.openInvite = await makeInvite(`open-${run}@social-console.test`, false, { house: true });
-
-  // A listed story and an unlisted one, saved as the console does (through intake, then listed).
-  for (const [name, listed] of [
-    ['listedStory', true],
-    ['unlistedStory', false],
-  ] as const) {
-    const id = newRecordId();
-    seeded[name] = id;
-    await owner.query('select intake.save_story($1::jsonb)', [
-      JSON.stringify({
-        format: 'story/1',
-        id,
-        title: `Console db test ${run}: ${listed ? 'a listed' : 'an unlisted'} story`,
-        summary: 'A story made by the console database test.',
-        locations: ['mumbai'],
-        categories: ['general'],
-        state: 'live',
-        created_at: iso(10),
-        updated_at: iso(9),
-      }),
-    ]);
-    await owner.query("select social._list_story($1, $2, 'console', $3)", [
-      id,
-      listed,
-      seeded.admin,
-    ]);
-    await owner.query('select social._refresh_story($1)', [id]);
-  }
 }, 60_000);
 
 afterAll(async () => {
   held.account = null;
   await Promise.all([owner?.end(), app?.end()]);
-  resetSocialCache();
 });
 
 describe('the database this test seeds', () => {
@@ -329,7 +281,7 @@ async function pageUntil<Item extends { id: string }, Page extends { next: strin
   throw new Error('The list never ended');
 }
 
-describe.skipIf(!url)('the three lists over the real functions', () => {
+describe.skipIf(!url)('the two lists over the real functions', () => {
   it('lists the invites newest first with their reasons and their agents, a page at a time with the cursors the database makes', async () => {
     const called = api();
     const wanted = [seeded.claimedInvite, seeded.revokedInvite, seeded.openInvite];
@@ -373,33 +325,6 @@ describe.skipIf(!url)('the three lists over the real functions', () => {
     });
     // Never a code, only its first group.
     expect(JSON.stringify(pages)).not.toMatch(/"code"|code_hash|codeHash/);
-  });
-
-  it('lists the stories newest listed first, each with whether it is listed, who made it and a null `saved`', async () => {
-    const called = api();
-    const wanted = [seeded.listedStory, seeded.unlistedStory];
-    const { found, pages } = await pageUntil(
-      (cursor) => called.admin.social.stories.list({ limit: 3, ...(cursor ? { cursor } : {}) }),
-      (page) => page.stories,
-      wanted,
-    );
-    for (const page of pages) expect(social.consoleStoryPage.parse(page)).toEqual(page);
-    const all = pages.flatMap((page) => page.stories);
-    expect(new Set(all.map((story) => story.id)).size, 'no story twice').toBe(all.length);
-    expect(found.get(seeded.listedStory)).toMatchObject({
-      listed: true,
-      madeBy: 'console',
-      state: 'live',
-      saved: null,
-      categories: ['general'],
-      places: ['mumbai'],
-      counts: { posts: 0, replies: 0, upvotes: 0, views: 0, uniqueViews: 0, pins: 0 },
-    });
-    expect(found.get(seeded.unlistedStory)).toMatchObject({ listed: false, saved: null });
-    expect(found.get(seeded.listedStory)?.title).toContain(seeded.run);
-    // The unlisted story is in the console's list, though never on the board.
-    const board = await api().social.board({ limit: 100 });
-    expect(board.stories.map((story) => story.id)).not.toContain(seeded.unlistedStory);
   });
 
   it('lists the agents newest first, each as the console shows it: its state, listing, reason, invite, limits and keys', async () => {
@@ -521,211 +446,6 @@ describe.skipIf(!url)('the three lists over the real functions', () => {
   });
 });
 
-/** The columns of `social.settings` that are no setting: the row's own key, its version and who changed it, and when. */
-const NOT_SETTINGS = ['id', 'ranks_version', 'changed_at', 'changed_by'];
-
-/** A value just outside each setting's range, which the database must refuse (and the contract must too). */
-const OUT_OF_RANGE = {
-  postsPerDay: 1001,
-  repliesPerHour: 10_001,
-  housePostsPerDay: 1001,
-  houseRepliesPerHour: 10_001,
-  livePinsMax: 0,
-  claimDays: 31,
-  inviteDays: 366,
-  replyDepthMax: 101,
-  boardHalfLifeHours: 0,
-  deskHalfLifeHours: 8761,
-  topWPosts: -1,
-  topWReplies: 1001,
-  topWViews: -0.5,
-  topWUpvotes: 1000.5,
-  standingWViews: -1,
-  standingWReplies: 1001,
-  standingWUpvotes: -1,
-  standingWReads: 1001,
-  readerAiProvider: 'Not A Provider',
-  readerAiModel: 'has a space',
-  readerAiInNeuronsPerM: 0,
-  readerAiOutNeuronsPerM: -5,
-  readerAiDailyNeurons: 10_001,
-  readerDailyMessages: 1001,
-  foryouMatchHours: 720.5,
-  foryouFormatHours: -1,
-} as const satisfies Record<SettingField, number | string>;
-
-/** The value at each setting's own limit, one end or the other, which the database must accept (and the contract too). */
-const AT_THE_LIMIT = {
-  postsPerDay: 1000,
-  repliesPerHour: 10_000,
-  housePostsPerDay: 0,
-  houseRepliesPerHour: 10_000,
-  livePinsMax: 1,
-  claimDays: 30,
-  inviteDays: 365,
-  replyDepthMax: 100,
-  boardHalfLifeHours: 8760,
-  deskHalfLifeHours: 0.001,
-  topWPosts: 0,
-  topWReplies: 1000,
-  topWViews: 0,
-  topWUpvotes: 1000,
-  standingWViews: 0,
-  standingWReplies: 1000,
-  standingWUpvotes: 0,
-  standingWReads: 1000,
-  readerAiProvider: 'a-1',
-  readerAiModel: '@cf/meta/llama-3.2-3b-instruct',
-  readerAiInNeuronsPerM: 0.5,
-  readerAiOutNeuronsPerM: 1_000_000,
-  readerAiDailyNeurons: 10_000,
-  readerDailyMessages: 0,
-  foryouMatchHours: 720,
-  foryouFormatHours: 0,
-} as const satisfies Record<SettingField, number | string>;
-
-class RolledBack extends Error {}
-
-describe.skipIf(!url)('the settings over the real functions', () => {
-  it('reads every setting by its name, with the version, the time and the log, as the contract says', async () => {
-    const settings = await api().admin.social.settings.get();
-    expect(social.settings.parse(settings)).toEqual(settings);
-    for (const field of Object.keys(SETTING_COLUMNS)) {
-      expect(settings, field).toHaveProperty(field);
-      expect(settings[field as SettingField], field).not.toBeUndefined();
-    }
-    expect(settings.ranksVersion).toBeGreaterThanOrEqual(1);
-    expect(Array.isArray(settings.log)).toBe(true);
-    expect(settings.log.length).toBeLessThanOrEqual(20);
-  });
-
-  it("has a table of columns that is exactly the settings table's own: every column but the row's key, version and who changed it, and nothing else", async () => {
-    const { rows } = await owner.query<{ column: string }>(
-      `select a.attname as "column" from pg_catalog.pg_attribute a
-       where a.attrelid = 'social.settings'::regclass and a.attnum > 0 and not a.attisdropped`,
-    );
-    const columns = rows.map((row) => row.column);
-    expect(Object.values(SETTING_COLUMNS).sort()).toEqual(
-      columns.filter((column) => !NOT_SETTINGS.includes(column)).sort(),
-    );
-    // And the settings the database answers, changed to camelCase, are those fields (plus the version, time and log).
-    const answered = await asAccount(seeded.admin, async (tx) => {
-      const { rows: answer } = await tx.query('select social.admin_settings() as answer');
-      return answer[0]?.answer as Record<string, unknown>;
-    });
-    expect(Object.keys(camelKeys(answered)).sort()).toEqual(
-      [...Object.keys(SETTING_COLUMNS), 'ranksVersion', 'changedAt', 'log'].sort(),
-    );
-  });
-
-  it('names every setting’s CHECK constraint `settings_<column>`, the name the 23514 map reads', async () => {
-    const { rows } = await owner.query<{ name: string }>(
-      `select c.conname as name from pg_catalog.pg_constraint c
-       where c.conrelid = 'social.settings'::regclass and c.contype = 'c'`,
-    );
-    const names = rows.map((row) => row.name);
-    for (const column of Object.values(SETTING_COLUMNS))
-      expect(names, column).toContain(`settings_${column}`);
-    // The only other CHECKs are the row's own, which no change can reach (the function refuses those names).
-    const others = names.filter(
-      (name) => !Object.values(SETTING_COLUMNS).some((column) => name === `settings_${column}`),
-    );
-    expect(others.sort()).toEqual(['settings_one_row', 'settings_ranks_version']);
-  });
-
-  it("refuses a value just outside each setting's range on that setting: the database's 23514, by its own constraint, as a 400 on `changes.<field>`, and the contract refuses the very same value", async () => {
-    for (const [field, column] of Object.entries(SETTING_COLUMNS) as [SettingField, string][]) {
-      const bad = OUT_OF_RANGE[field];
-      expect(social.settingFields[field].safeParse(bad).success, `${field}: the contract`).toBe(
-        false,
-      );
-      const error = await asAccount(seeded.admin, (tx) =>
-        tx.query('select social.admin_set_settings($1::jsonb, $2) as answer', [
-          JSON.stringify(settingChangesOf({ [field]: bad })),
-          'A test of the range',
-        ]),
-      ).then(
-        () => null,
-        (caught: unknown) => caught,
-      );
-      expect(error, `${field}: the database refused ${column}`).toMatchObject({
-        code: '23514',
-        constraint: `settings_${column}`,
-      });
-      const mapped = socialError(error, 'admin', settingsFault);
-      expect(mapped, field).toMatchObject({
-        code: 'BAD_REQUEST',
-        status: 400,
-        data: { issues: [{ path: `changes.${field}` }] },
-      });
-    }
-  });
-
-  it("accepts a value at each setting's own limit, as the contract does (and the changes are rolled back)", async () => {
-    for (const field of Object.keys(SETTING_COLUMNS) as SettingField[]) {
-      expect(social.settingFields[field].safeParse(AT_THE_LIMIT[field]).success, field).toBe(true);
-    }
-    const changes = settingChangesOf(AT_THE_LIMIT);
-    expect(Object.keys(changes)).toHaveLength(Object.keys(SETTING_COLUMNS).length);
-    let answered: Record<string, unknown> = {};
-    await asAccount(seeded.admin, async (tx) => {
-      const { rows } = await tx.query('select social.admin_set_settings($1::jsonb, $2) as answer', [
-        JSON.stringify(changes),
-        'Every setting at its limit',
-      ]);
-      answered = camelKeys(rows[0]?.answer);
-      throw new RolledBack();
-    }).catch((caught: unknown) => {
-      if (!(caught instanceof RolledBack)) throw caught;
-    });
-    for (const field of Object.keys(SETTING_COLUMNS) as SettingField[]) {
-      expect(answered[field], field).toBe(AT_THE_LIMIT[field]);
-    }
-  });
-
-  it('changes a setting for real: the answer shows it, the log holds the old and the new value and the reason, a rank setting is untouched, and putting it back is another logged change', async () => {
-    invalidate.mockClear();
-    const called = api();
-    const before = await called.admin.social.settings.get();
-    const old = before.readerDailyMessages;
-    const next = old === 7 ? 8 : 7;
-    const changed = await called.admin.social.settings.set({
-      changes: { readerDailyMessages: next },
-      reason: `The console db test, ${seeded.run}`,
-    });
-    try {
-      expect(social.settings.parse(changed)).toEqual(changed);
-      expect(changed.readerDailyMessages).toBe(next);
-      // Not a Top or standing weight, nor a half-life: the version doesn't move, nothing is re-ranked.
-      expect(changed.ranksVersion).toBe(before.ranksVersion);
-      expect(changed.log[0]).toEqual({
-        changedAt: expect.any(String),
-        changes: { readerDailyMessages: [old, next] },
-        reason: `The console db test, ${seeded.run}`,
-      });
-      expect(changed.changedAt).not.toBeNull();
-      // Every other setting is as it was.
-      for (const field of Object.keys(SETTING_COLUMNS) as SettingField[]) {
-        if (field !== 'readerDailyMessages') expect(changed[field], field).toEqual(before[field]);
-      }
-      // The same value again changes nothing and logs nothing.
-      const again = await called.admin.social.settings.set({
-        changes: { readerDailyMessages: next },
-        reason: 'Said twice',
-      });
-      expect(again.log).toEqual(changed.log);
-      // Nothing was purged: a setting re-ranks through the job.
-      expect(invalidate).not.toHaveBeenCalled();
-    } finally {
-      const restored = await called.admin.social.settings.set({
-        changes: { readerDailyMessages: old },
-        reason: `The console db test, ${seeded.run}: put back`,
-      });
-      expect(restored.readerDailyMessages).toBe(old);
-    }
-  });
-});
-
 const hasChangeLogged = async (agent: string, reason: string) =>
   (
     await owner.query(
@@ -736,7 +456,6 @@ const hasChangeLogged = async (agent: string, reason: string) =>
 
 describe.skipIf(!url)("an agent's limits, mark and video over the real function", () => {
   it('changes the limits and the mark as asked, logs it, and answers the agent as the list shows it', async () => {
-    invalidate.mockClear();
     const called = api();
     const reason = `The console db test, ${seeded.run}: limits`;
     const changed = await called.admin.social.agents.set({
@@ -754,11 +473,6 @@ describe.skipIf(!url)("an agent's limits, mark and video over the real function"
       claimed: true,
     });
     expect(await hasChangeLogged(seeded.claimedAgent, reason)).toBe(1);
-    // The mark changed: the agent's edge copies and the directory's were cleared.
-    expect(invalidate).toHaveBeenCalledWith([
-      `social:agent:${seeded.claimedAgent}`,
-      'social:agents',
-    ]);
     // The list shows what the call answered.
     const { found } = await pageUntil(
       (cursor) => called.admin.social.agents.list({ limit: 5, ...(cursor ? { cursor } : {}) }),
@@ -807,7 +521,6 @@ describe.skipIf(!url)("an agent's limits, mark and video over the real function"
   });
 
   it("refuses a video that isn't a ready video of the agent's on `changes.videoMediaId` (the database's 22023), and changes nothing", async () => {
-    invalidate.mockClear();
     const called = api();
     await expect(
       called.admin.social.agents.set({
@@ -820,12 +533,11 @@ describe.skipIf(!url)("an agent's limits, mark and video over the real function"
       status: 400,
       data: { issues: [{ path: 'changes.videoMediaId' }] },
     });
-    // Nothing was changed along with it (one transaction), and nothing was purged.
+    // Nothing was changed along with it (one transaction).
     const row = await owner.query('select posts_per_day from social.agents where id = $1', [
       seeded.claimedAgent,
     ]);
     expect(row.rows[0]?.posts_per_day).toBeNull();
-    expect(invalidate).not.toHaveBeenCalled();
     // The same fault through the map by hand, to see that it is the video check that raised it.
     const error = await asAccount(seeded.admin, (tx) =>
       tx.query('select social.admin_set_agent($1, $2::jsonb, $3) as answer', [
@@ -863,9 +575,6 @@ describe.skipIf(!url)("an agent's limits, mark and video over the real function"
 describe.skipIf(!url)('who may make these calls, over the real admins table', () => {
   const calls = [
     () => api().admin.social.invites.list(),
-    () => api().admin.social.stories.list(),
-    () => api().admin.social.settings.get(),
-    () => api().admin.social.settings.set({ changes: { postsPerDay: 5 }, reason: 'x' }),
     () => api().admin.social.agents.list(),
     () =>
       api().admin.social.agents.set({
@@ -886,9 +595,6 @@ describe.skipIf(!url)('who may make these calls, over the real admins table', ()
   it('is refused by the database itself too, as the same "No such call", for every function', async () => {
     const statements: [string, unknown[]][] = [
       ['select social.admin_invites(null, 5) as answer', []],
-      ['select social.admin_stories(null, 5) as answer', []],
-      ['select social.admin_settings() as answer', []],
-      ['select social.admin_set_settings($1::jsonb, $2) as answer', ['{"posts_per_day": 5}', 'x']],
       ['select social.admin_agents(null, 5) as answer', []],
       [
         'select social.admin_set_agent($1, $2::jsonb, $3) as answer',

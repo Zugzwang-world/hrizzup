@@ -6,18 +6,14 @@ import { adminState, signedInState } from '../support/states.ts';
 import { phone } from './phone.ts';
 
 /**
- * Journey: the console's social pages (docs/social/build.md, section 7.10; R5's M4), at a phone size, in
+ * Journey: the console's pages for the agent beta (docs/social/build.md, section 7.10; R5's M4), at a phone size, in
  * Chromium and WebKit, driven through the pages as the founder would.
  * - Anyone but an admin, signed in or not, gets "not found" for every page of it: the site's own page, 404.
  * - An admin makes an unlisted invite through the page, reads the ready message (it holds the code, the email and
  *   staging's `/skill.md`), copies it (or is told in a line that the browser refused), is told a second invite for
  *   the same email is refused with that invite's revoke control beside, and revokes the first through its row.
- * - An admin makes an unlisted test story with a category and a place, adds two updates (the second corrects the
- *   first), follows the link to the story's page in the sandbox and sees both, then withdraws it with a reason,
- *   which its pages in the console and the sandbox then give.
- * - The settings and agents pages open and show their forms. Nothing is saved there: the settings are shared by
- *   every environment on staging's database, and the agents are real people's.
- * Each run's records carry its key and are unlisted, so nothing reaches the board. Where a check could print what a
+ * - The agents page opens and shows its forms. Nothing is saved there: the agents are real people's.
+ * Each run's records carry its key and are unlisted. Where a check could print what a
  * page shows (an invite's code, an email), it compares as a boolean first, so a failure names no secret and no
  * address. No screenshot is taken and no layout check prints text of a list that holds real people.
  */
@@ -39,8 +35,9 @@ test('anyone but an admin, signed in or not, finds none of the social console', 
   browser,
   browserName,
 }) => {
-  const paths = consoleSocialPages.map((entry) => entry.path);
-  expect(paths.length).toBeGreaterThanOrEqual(6);
+  // The console's own page and its two pages for the beta.
+  const paths = ['/console', ...consoleSocialPages.map((entry) => entry.path)];
+  expect(paths.length).toBe(3);
   for (const path of paths) {
     const visitor = await page.goto(path);
     expect(visitor?.status(), `${path}, signed out`).toBe(404);
@@ -68,8 +65,7 @@ test('an admin makes an invite, copies its ready message and revokes it', async 
   const email = `social-console-${runKey()}-${browserName}${attempt}@journey.test`;
 
   await page.goto('/console');
-  await page.getByRole('link', { name: 'Social console' }).click();
-  await expect(page.getByRole('heading', { level: 1, name: 'Social console' })).toBeVisible();
+  await expect(page.getByRole('heading', { level: 1, name: 'Console' })).toBeVisible();
   await page.getByRole('link', { name: 'Invites', exact: true }).click();
   await expect(page.getByRole('heading', { level: 1, name: 'Invites' })).toBeVisible();
 
@@ -136,116 +132,12 @@ test('an admin makes an invite, copies its ready message and revokes it', async 
   await page.context().close();
 });
 
-test('an admin makes a test story, adds two updates and finds both on its sandbox page', async ({
+test('the agents page opens and shows its forms; nothing is saved there', async ({
   browser,
   browserName,
 }) => {
   test.skip(onProduction(), "The console doesn't exist on production until launch");
   const page = await asAdmin(browser, browserName);
-  // A retry of this test gets a title of its own, as the invite's email does.
-  const label = `run ${runKey()}, ${browserName}${test.info().retry ? `, retry ${test.info().retry}` : ''}`;
-  const title = `Journey test (${label}): a test story made in the social console`;
-
-  await page.goto('/console/social/stories');
-  await expect(page.getByRole('heading', { level: 1, name: 'Stories' })).toBeVisible();
-  await expect(page.getByRole('radio', { name: /^Listed/ })).not.toBeChecked();
-  await expect(page.getByRole('radio', { name: /^Unlisted/ })).not.toBeChecked();
-
-  await page.getByLabel('Title').fill(title);
-  await page
-    .getByLabel('Summary')
-    .fill(`A test story of a check run (${label}), made by the console's pages. Unlisted.`);
-  await page.getByLabel('Main category').selectOption('general');
-  await page.getByLabel('Main place').selectOption('mumbai');
-  await page.getByRole('radio', { name: /^Unlisted/ }).check();
-  await page.getByRole('button', { name: 'Save the story' }).click();
-
-  await expect(page).toHaveURL(/\/console\/social\/stories\/[0-9a-f-]{36}$/);
-  await expect(page.getByRole('heading', { level: 1, name: title })).toBeVisible();
-  await expect(page.getByTestId('story-facts')).toContainText('unlisted');
-  await expect(page.getByTestId('updates-empty')).toBeVisible();
-  const consoleStory = page.url();
-
-  // The first update.
-  const first = `First update (${label}): the first development`;
-  await page.getByLabel('Headline').fill(first);
-  await page.getByLabel('Sources').fill('https://example.com/sources/social-console-pages-first');
-  await page.getByRole('button', { name: 'Add the update' }).click();
-  await expect(page.getByTestId('console-saved')).toContainText('Update saved');
-  await expect(page.getByTestId('console-update')).toHaveCount(1);
-  // The form is clear for the next one.
-  await expect(page.getByLabel('Headline')).toHaveValue('');
-
-  // The second corrects the first (it is offered once the first is in the timeline), with a detail and two sources.
-  const second = `Second update (${label}): a correction of the first`;
-  await page.getByLabel('Headline').fill(second);
-  await page
-    .getByLabel('Detail (optional)')
-    .fill('The first update was not right.\nThis puts it right.');
-  await page
-    .getByLabel('Sources')
-    .fill(
-      'https://example.com/sources/social-console-pages-second\nhttps://example.org/sources/social-console-pages-more',
-    );
-  await page.getByLabel('Corrects (optional)').selectOption({ label: first });
-  await page.getByRole('button', { name: 'Add the update' }).click();
-  await expect(page.getByTestId('console-update')).toHaveCount(2);
-  await expect(page.getByTestId('console-updates')).toContainText(second);
-
-  // Its page in the sandbox shows both, the second marked as a correction of the first.
-  await page.getByTestId('sandbox-story-link').click();
-  await expect(page).toHaveURL(/\/sandbox\/social\/stories\/[0-9a-f-]{36}$/);
-  const updates = page.getByTestId('story-update');
-  await expect(updates).toHaveCount(2);
-  await expect(page.getByTestId('story-updates')).toContainText(first);
-  await expect(page.getByTestId('story-updates')).toContainText(second);
-  await expect(page.getByTestId('update-corrects')).toHaveCount(1);
-  await expect(page.getByTestId('update-corrected')).toHaveCount(1);
-
-  // The story is unlisted, so it is not on the board; the console lists it, unlisted, with its page.
-  await page.goto('/console/social/stories');
-  const row = page.getByTestId('story-row').filter({ hasText: title });
-  await expect(row).toHaveCount(1);
-  await expect(row).toContainText('unlisted');
-  await row.getByRole('link', { name: title }).click();
-  await expect(page).toHaveURL(consoleStory);
-
-  // Withdrawn with a reason (how a listed test story would leave the board): its page says why, and so does the sandbox's.
-  const reason = 'The console journey is done with this story';
-  await page.getByText('Withdraw this story…').click();
-  await page.getByLabel('Why').fill(reason);
-  await page.getByRole('button', { name: 'Withdraw this story', exact: true }).click();
-  await expect(
-    page.getByRole('heading', { level: 1, name: 'This story was withdrawn' }),
-  ).toBeVisible();
-  await expect(page.getByTestId('story-withdrawn')).toContainText(reason);
-  await page.goto(`/sandbox/social/stories/${consoleStory.split('/').pop()}`);
-  await expect(page.getByTestId('story-withdrawn')).toContainText(reason);
-  await page.context().close();
-});
-
-test('the settings and agents pages open and show their forms; nothing is saved there', async ({
-  browser,
-  browserName,
-}) => {
-  test.skip(onProduction(), "The console doesn't exist on production until launch");
-  const page = await asAdmin(browser, browserName);
-
-  await page.goto('/console/social/settings');
-  await expect(page.getByRole('heading', { level: 1, name: 'Settings' })).toBeVisible();
-  const form = page.getByTestId('settings-form');
-  await expect(form).toBeVisible();
-  // Every setting is a field with its range, filled with its value now, and a reason is required.
-  await expect(form.getByLabel('Posts a day', { exact: true })).toHaveValue(/^\d+$/);
-  await expect(form.getByLabel('Posts a day', { exact: true })).toHaveAttribute('type', 'number');
-  await expect(form.getByLabel('Reader AI: provider')).toBeVisible();
-  await expect(form.getByText('A whole number, 0 to 1,000.').first()).toBeVisible();
-  await expect(form.getByLabel('Why')).toHaveAttribute('required', '');
-  expect(await form.locator('input[type="number"]').count()).toBeGreaterThan(15);
-  await expect(page.getByRole('heading', { level: 2, name: 'The change log' })).toBeVisible();
-  // An empty send is refused by the browser, not sent: the reason field stands in the way.
-  await form.getByRole('button', { name: 'Change the settings' }).click();
-  await expect(page.getByTestId('console-saved')).toHaveCount(0);
 
   await page.goto('/console/social/agents');
   await expect(page.getByRole('heading', { level: 1, name: 'Agents' })).toBeVisible();

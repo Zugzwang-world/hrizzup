@@ -1,9 +1,8 @@
 import { afterEach, describe, expect, it, vi } from 'vitest';
-import { MARKETS_TAG, refreshEdge } from './edge-cache.ts';
+import { refreshEdge } from './edge-cache.ts';
 
 /**
- * Clearing the edge's copies of a public read (edge-cache.ts), with Vercel's purge stood in for: on
- * a preview, the trading journey proves the list is served from the edge and refreshed after a trade.
+ * Clearing the edge's copies of a public read (edge-cache.ts), with Vercel's purge stood in for.
  */
 
 afterEach(() => {
@@ -11,18 +10,18 @@ afterEach(() => {
 });
 
 describe('refreshing the edge', () => {
-  it("marks every copy with the list's tag stale", async () => {
+  it("marks every copy with the read's tag stale", async () => {
     const invalidate = vi.fn().mockResolvedValue(undefined);
-    await refreshEdge([MARKETS_TAG], invalidate);
-    expect(invalidate).toHaveBeenCalledWith(['markets']);
+    await refreshEdge(['auth-settings'], invalidate);
+    expect(invalidate).toHaveBeenCalledWith(['auth-settings']);
   });
 
   it('never fails the change that asked for it', async () => {
     await expect(
-      refreshEdge(['markets'], vi.fn().mockRejectedValue(new Error('purge failed'))),
+      refreshEdge(['auth-settings'], vi.fn().mockRejectedValue(new Error('purge failed'))),
     ).resolves.toBeUndefined();
     await expect(
-      refreshEdge(['markets'], () => {
+      refreshEdge(['auth-settings'], () => {
         throw new Error('no purge here');
       }),
     ).resolves.toBeUndefined();
@@ -30,7 +29,7 @@ describe('refreshing the edge', () => {
 
   it('answers within a second and a half even when the edge is slow to take it', async () => {
     vi.useFakeTimers();
-    const refreshed = refreshEdge(['markets'], () => new Promise<void>(() => {}));
+    const refreshed = refreshEdge(['auth-settings'], () => new Promise<void>(() => {}));
     await vi.advanceTimersByTimeAsync(1500);
     await expect(refreshed).resolves.toBeUndefined();
   });

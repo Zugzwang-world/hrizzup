@@ -1,7 +1,7 @@
 import { afterEach, beforeEach, describe, expect, it, vi } from 'vitest';
 
 /**
- * The typed API's route (route.ts), for the market console's calls: to anyone but an admin, every
+ * The typed API's route (route.ts), for the console's calls (`/api/v1/admin/…`): to anyone but an admin, every
  * request to one of them, whatever it carries (a body that isn't JSON, the wrong content type, a
  * method the call doesn't take), answers exactly as an address the API doesn't have, the same
  * status, body and headers, before the request is read. Who is signed in and whether they're an
@@ -13,8 +13,7 @@ const isAdmin = vi.fn();
 
 vi.mock('@/lib/api/context.ts', () => ({ signedIn: (headers: Headers) => signedIn(headers) }));
 vi.mock('@/lib/db.ts', () => ({ database: () => ({ connect: vi.fn() }) }));
-vi.mock('@hrizzup/markets', async (original) => ({
-  ...(await original<typeof import('@hrizzup/markets')>()),
+vi.mock('@/lib/api/is-admin.ts', () => ({
   isAdmin: (...args: unknown[]) => isAdmin(...args),
 }));
 
@@ -35,31 +34,35 @@ async function answer(method: keyof typeof route, path: string, init: RequestIni
 
 /** Every way to send a console call, sound or not. */
 const attempts: [keyof typeof route, string, RequestInit][] = [
-  ['GET', '/api/v1/admin/markets', {}],
-  ['GET', `/api/v1/admin/markets/${ID}`, {}],
-  ['GET', '/api/v1/admin/markets/not-an-id', {}],
-  ['POST', '/api/v1/admin/markets', { body: '{', headers: { 'content-type': 'application/json' } }],
+  ['GET', '/api/v1/admin/social/invites', {}],
+  ['GET', `/api/v1/admin/social/agents/${ID}`, {}],
+  ['GET', '/api/v1/admin/social/agents/not-an-id', {}],
   [
     'POST',
-    '/api/v1/admin/markets',
+    '/api/v1/admin/social/invites',
+    { body: '{', headers: { 'content-type': 'application/json' } },
+  ],
+  [
+    'POST',
+    '/api/v1/admin/social/invites',
     { body: 'question=x', headers: { 'content-type': 'text/plain' } },
   ],
   [
     'POST',
-    '/api/v1/admin/markets',
+    '/api/v1/admin/social/invites',
     { body: '{}', headers: { 'content-type': 'application/json' } },
   ],
   [
     'POST',
-    `/api/v1/admin/markets/${ID}/settle`,
+    `/api/v1/admin/social/invites/${ID}/revoke`,
     { body: '{', headers: { 'content-type': 'application/json' } },
   ],
-  ['DELETE', `/api/v1/admin/markets/${ID}`, {}],
+  ['DELETE', `/api/v1/admin/social/agents/${ID}`, {}],
   ['GET', '/api/v1/admin', {}],
-  ['GET', '/api/v1//admin/markets', {}],
+  ['GET', '/api/v1//admin/social/invites', {}],
   [
     'POST',
-    '/api/v1//admin//markets',
+    '/api/v1//admin//social/invites',
     { body: '{', headers: { 'content-type': 'application/json' } },
   ],
   ['GET', '/api/v1/admin/no-such-call', {}],
@@ -75,7 +78,7 @@ afterEach(() => {
   vi.clearAllMocks();
 });
 
-describe("the market console's addresses, to anyone but an admin", () => {
+describe("the console's addresses, to anyone but an admin", () => {
   it("answer exactly as an address the API doesn't have, whatever is sent", async () => {
     const unknown = await answer('GET', '/api/v1/no-such-call');
     expect(unknown.status).toBe(404);
@@ -112,7 +115,7 @@ describe("the market console's addresses, to anyone but an admin", () => {
   it('answer an admin as calls: a body that is not JSON is refused as such', async () => {
     signedIn.mockResolvedValue({ id: '00000000-0000-4000-8000-0000000000c1' });
     isAdmin.mockResolvedValue(true);
-    const malformed = await answer('POST', '/api/v1/admin/markets', {
+    const malformed = await answer('POST', '/api/v1/admin/social/invites', {
       body: '{',
       headers: { 'content-type': 'application/json' },
     });
@@ -125,11 +128,11 @@ describe("the market console's addresses, to anyone but an admin", () => {
     signedIn.mockResolvedValue({ id: '00000000-0000-4000-8000-0000000000c1' });
     isAdmin.mockResolvedValue(true);
     const unknown = await answer('GET', '/api/v1/no-such-call');
-    expect(await answer('GET', '/api/v1/admin/markets')).toEqual(unknown);
-    expect(await answer('GET', '/api/v1/admin/perps')).toEqual(unknown);
-    expect(await answer('GET', '/api/v1/admin/perps/01a1c501-ec40-78f6-87b6-3fb041143421')).toEqual(
-      unknown,
-    );
+    expect(await answer('GET', '/api/v1/admin/social/invites')).toEqual(unknown);
+    expect(await answer('GET', '/api/v1/admin/social/agents')).toEqual(unknown);
+    expect(
+      await answer('GET', '/api/v1/admin/social/agents/01a1c501-ec40-78f6-87b6-3fb041143421'),
+    ).toEqual(unknown);
     expect(isAdmin).not.toHaveBeenCalled();
   });
 });

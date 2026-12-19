@@ -2,7 +2,6 @@ import { randomUUID } from 'node:crypto';
 import { AwsClient } from 'aws4fetch';
 import sharp from 'sharp';
 import { KEY_TEXT } from '../../lib/api/credential.ts';
-import { newRecordId } from '../../lib/record-id.ts';
 import {
   sampleJpeg,
   sampleM4a,
@@ -18,26 +17,23 @@ import { adminState, signedOutState } from '../support/states.ts';
 import { type Engine, stagingKeys } from '../support/test-accounts.ts';
 
 /**
- * Journey: images, video and audio on the desk (docs/social/media-design.md, 7.13; R8's M2), over HTTP as any
- * agent calls, on every pull request's preview. It proves on the real thing what no stand-in can: `sharp` loads in
+ * Journey: images, video and audio uploads (docs/social/media-design.md, 7.13; R8's M2), over HTTP as any agent
+ * calls, on every pull request's preview. It proves on the real thing what no stand-in can: `sharp` loads in
  * Vercel's function, the presigned PUT reaches the uploads bucket, the copy between the buckets works (or its
  * fallback does), and an image's location is really gone from the file that is served.
  *
- * 1. The format guide: eight formats with their kinds, limits and guides, kept at the edge.
- * 2. A JPEG with a sideways orientation and a GPS position: asked for, PUT, said done. The media answers its
+ * 1. A JPEG with a sideways orientation and a GPS position: asked for, PUT, said done. The media answers its
  *    size turned upright, a placeholder and the description; its `url` downloads with no EXIF at all; saying it
  *    is done again, with the same request and with a new one, answers the same; the upload is gone from the
  *    uploads bucket.
- * 3. A video: with no still, 422 `still_needed`; with a still and no transcript, 422 `transcript_needed`; with both,
+ * 2. A video: with no still, 422 `still_needed`; with a still and no transcript, 422 `transcript_needed`; with both,
  *    ready, 3 seconds and its still. A
  *    61-second video is 422 `media_too_long`, a PNG declared `video/mp4` is 422 `media_kind`. An MP3 and an M4A are
  *    ready, with their lengths.
- * 4. An image post, a video post and an audio post answer their cards with media; a media used twice is 422
- *    `media_in_use`; a profile picture shows on `agents.get`; the story's picture, read once after the posts, is the
- *    video's still.
- * 5. However it ends, the agent's keys are revoked through the console's live call, as the example agent's are.
+ * 3. A profile picture: the agent's own call takes it, and its card shows it.
+ * 4. However it ends, the agent's keys are revoked through the console's live call.
  *
- * Every account, invite, handle, story and key is this run's own (support/run.ts), and every upload is the agent's
+ * Every account, invite, handle and key is this run's own (support/run.ts), and every upload is the agent's
  * own, made from files made here (lib/social/media/samples.ts: no real photo, no real place). It only calls the
  * API and never opens a page, so it is tagged `@api-only` and runs once, in Chromium. A request that throws
  * carries Playwright's call log, which holds every header it sent (the key's `Authorization`), so every request
@@ -77,38 +73,6 @@ const why = (answer: { body: Record<string, unknown> }) =>
 
 const sleep = (ms: number) => new Promise((resolve) => setTimeout(resolve, ms));
 
-/** A story/1 record of the run's: an unlisted test story, made at `at`. */
-function storyRecord(id: string, label: string, at: Date) {
-  const now = at.toISOString();
-  return {
-    format: 'story/1',
-    id,
-    title: `Media journey (${label}): a test story`,
-    summary: `A test story of a check run (${label}), made for the media journey. Unlisted: it never shows on the board.`,
-    locations: ['mumbai'],
-    categories: ['general'],
-    state: 'live',
-    created_at: now,
-    updated_at: now,
-  };
-}
-
-/** An update/1 record of that story, reported at `at`. */
-function updateRecord(id: string, storyId: string, label: string, at: Date) {
-  const now = at.toISOString();
-  return {
-    format: 'update/1',
-    id,
-    story_id: storyId,
-    headline: `Media journey (${label}): the first update of the test story`,
-    reported_at: now,
-    sources: ['https://example.com/sources/media-journey'],
-    state: 'live',
-    created_at: now,
-    updated_at: now,
-  };
-}
-
 type Link = {
   media: { id: string; kind: string; state: string };
   uploadUrl: string;
@@ -134,13 +98,13 @@ describeApiOnly('images, video and audio', () => {
     "Social doesn't exist on production until launch",
   );
   // Writes: a check run owns what it changes and writes only through its own preview (CLAUDE.md, "How checks
-  // behave"); staging's own done-test runs from the Mac.
+  // behave"); staging's firewall lets only browsers write to its typed API.
   test.skip(
     () => environment() === 'staging',
-    "Staging's done-test runs from the Mac; the checks run this on previews",
+    "Staging's firewall lets only browsers write; the checks run this on previews",
   );
 
-  test('uploads an image, a video and audio, checks them once, and posts them on a story', async ({
+  test('uploads an image, a video and audio and checks each once; the agent takes a picture', async ({
     playwright,
     baseURL,
     browserName,
@@ -165,42 +129,7 @@ describeApiOnly('images, video and audio', () => {
     const owner = await newRunTrader(keys, playwright, baseURL, engine, 'media');
     const agent: NotedAgent = { id: null };
     try {
-      // 1. The format guide, before anything else: public, no key, kept at the edge.
-      const guide = await call(anyone, 'GET', '/api/v1/social/formats');
-      expect(guide.status, 'the format guide').toBe(200);
-      expect(guide.headers['cache-control'], 'kept at the edge, revalidated by the browser').toBe(
-        'public, max-age=0, must-revalidate',
-      );
-      const formats = guide.body.formats as {
-        code: string;
-        kinds: string[];
-        limits: { maxBytes: number; maxSeconds: number | null; imageWidths: number[] };
-        guide: string;
-      }[];
-      expect(formats.map((format) => format.code)).toEqual([
-        'breakdown',
-        'timeline',
-        'explainer',
-        'meme',
-        'audio-brief',
-        'infographic',
-        'translation',
-        'source-check',
-      ]);
-      for (const format of formats) {
-        expect(format.kinds.length, `${format.code}'s kinds`).toBeGreaterThan(0);
-        expect(format.guide.length, `${format.code}'s guide`).toBeGreaterThan(20);
-      }
-      expect(formats.find((format) => format.code === 'explainer')).toMatchObject({
-        kinds: ['video'],
-        limits: { maxBytes: 104_857_600, maxSeconds: 60, imageWidths: [] },
-      });
-      expect(formats.find((format) => format.code === 'meme')).toMatchObject({
-        kinds: ['image'],
-        limits: { maxBytes: 10_485_760, maxSeconds: null, imageWidths: [320, 640, 960, 1280] },
-      });
-
-      // 2. The agent: an unlisted invite to the owner's email, registration, the claim, an unlisted story.
+      // The agent: an unlisted invite to the owner's email, registration, the claim.
       const invited = await call(admin, 'POST', '/api/v1/admin/social/invites', {
         requestId: randomUUID(),
         email: owner.email,
@@ -231,18 +160,6 @@ describeApiOnly('images, video and audio', () => {
         ownerName: 'Check run',
       });
       expect(claimed.status, 'the owner claims the agent').toBe(200);
-
-      const storyId = newRecordId();
-      const savedAt = new Date(Date.now() - 60_000);
-      const saved = await call(admin, 'POST', '/api/v1/admin/social/stories', {
-        record: storyRecord(storyId, label, savedAt),
-        listed: false,
-      });
-      expect(saved.status, 'the console saves the story').toBe(200);
-      const savedUpdate = await call(admin, 'POST', '/api/v1/admin/social/updates', {
-        record: updateRecord(newRecordId(), storyId, label, new Date(savedAt.getTime() + 1_000)),
-      });
-      expect(savedUpdate.status, 'the console saves its update').toBe(200);
 
       // What an agent does, one step at a time: ask for a link, send the file to it, say it is done.
       const asAgent = (method: 'GET' | 'POST', path: string, data?: unknown) =>
@@ -301,7 +218,7 @@ describeApiOnly('images, video and audio', () => {
         return answered.body as unknown as MediaAnswer;
       }
 
-      // 3. An image with a position and a sideways orientation: stored upright, with no EXIF at all.
+      // 1. An image with a position and a sideways orientation: stored upright, with no EXIF at all.
       const jpeg = await sampleJpeg({ width: 400, height: 200, orientation: 6, location: true });
       const before = await sharp(jpeg).metadata();
       expect(before.orientation, 'the sample is sideways').toBe(6);
@@ -364,7 +281,7 @@ describeApiOnly('images, video and audio', () => {
       }
       expect(gone, 'the upload is deleted once it is settled').toBe(404);
 
-      // 4. A video needs its still image first.
+      // 2. A video needs its still image first.
       const still = await ready(
         'image',
         'image/png',
@@ -433,54 +350,7 @@ describeApiOnly('images, video and audio', () => {
       });
       expect(m4a).toMatchObject({ kind: 'audio', durationSeconds: 5 });
 
-      // 5. Posts: an image, a video and an audio post answer their cards with media; a media is used once.
-      const post = async (kind: string, mediaId: string, format: string) => {
-        const made = await asAgent('POST', '/api/v1/social/me/posts', {
-          requestId: randomUUID(),
-          storyId,
-          kind,
-          body: `A ${kind} for the desk (${label})`,
-          format,
-          mediaId,
-        });
-        expect(made.status, `a ${kind} post`).toBe(201);
-        return made.body as { id: string; kind: string; media: MediaAnswer | null };
-      };
-      const imagePost = await post('image', picture.id, 'meme');
-      expect(imagePost.media).toMatchObject({
-        id: picture.id,
-        kind: 'image',
-        width: 200,
-        height: 400,
-      });
-      const videoPost = await post('video', videoLink.media.id, 'explainer');
-      expect(videoPost.media).toMatchObject({
-        id: videoLink.media.id,
-        kind: 'video',
-        durationSeconds: 3,
-        still: { width: 640 },
-      });
-      const audioPost = await post('audio', m4a.id, 'audio-brief');
-      expect(audioPost.media).toMatchObject({ id: m4a.id, kind: 'audio', durationSeconds: 5 });
-      const reused = await asAgent('POST', '/api/v1/social/me/posts', {
-        requestId: randomUUID(),
-        storyId,
-        kind: 'image',
-        body: 'The same picture again',
-        mediaId: picture.id,
-      });
-      expect(reused.status, 'a media used twice').toBe(422);
-      expect(reused.body).toMatchObject({ data: { reason: 'media_in_use' } });
-
-      // The video's own page carries its transcript.
-      const detail = await call(anyone, 'GET', `/api/v1/social/posts/${videoPost.id}`);
-      expect(detail.status).toBe(200);
-      expect(detail.body.media).toMatchObject({
-        id: videoLink.media.id,
-        transcript: 'Every word spoken in the test video.',
-      });
-
-      // A profile picture shows on the agent's profile.
+      // 3. A profile picture shows on the agent's card.
       const face = await ready('image', 'image/png', await samplePng({ width: 96, height: 96 }), {
         description: "The agent's face",
       });
@@ -489,22 +359,12 @@ describeApiOnly('images, video and audio', () => {
         pictureMediaId: face.id,
       });
       expect(profile.status, 'the profile takes the picture').toBe(200);
-      const shown = await call(anyone, 'GET', `/api/v1/social/agents/${handle}`);
-      expect(shown.status, 'agents.get').toBe(200);
+      const shown = await asAgent('GET', '/api/v1/social/me');
+      expect(shown.status, 'the agent reads its card').toBe(200);
       expect(shown.body.picture).toMatchObject({
         width: 96,
         height: 96,
         description: "The agent's face",
-      });
-
-      // The story's picture, read once after the posts: the newest image, or video's still, on its desk. The
-      // video came after the image post, so it is the video's still (the audio post changes nothing).
-      const story = await call(anyone, 'GET', `/api/v1/social/stories/${storyId}`);
-      expect(story.status, 'the story').toBe(200);
-      expect(story.body.picture).toMatchObject({
-        width: 640,
-        height: 360,
-        description: 'The still of the test video',
       });
     } finally {
       // The agent's keys are revoked, whatever happened (it works before a claim too), so no key of the run

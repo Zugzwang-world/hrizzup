@@ -1,4 +1,3 @@
-import { agentTag, deskTag, familyTags, storyTag } from '@hrizzup/social/tags';
 import { createRouterClient } from '@orpc/server';
 import { afterEach, beforeEach, describe, expect, it, vi } from 'vitest';
 import { type MemoryStorage, memoryStorage } from '@/lib/social/media/memory-storage.ts';
@@ -6,7 +5,7 @@ import { sampleJpeg, sampleMp4, samplePng } from '@/lib/social/media/samples.ts'
 
 /**
  * The media area's agent calls (lib/api/social/media.ts; docs/social/media-design.md, 3.8 and 7.3 to 7.10):
- * the upload link, saying it's done (begin, the check, finish), the format guide, R8's own error map and the
+ * the upload link, saying it's done (begin, the check, finish), R8's own error map and the
  * 429s' `Retry-After`. Who is signed in, the keys' Redis copies and the limits are stood in for, and so is
  * the database (a recording stand-in that answers like the functions of migrations/*_social_media.sql) and
  * storage (both buckets in memory, except for the link, which is signed for real: no network is needed to sign).
@@ -16,14 +15,10 @@ import { sampleJpeg, sampleMp4, samplePng } from '@/lib/social/media/samples.ts'
 
 const signedIn = vi.fn();
 const isAdmin = vi.fn();
-/** Vercel's purge, stood in for: every tag the console's calls ask the edge to refresh, one call at a time. */
-const invalidate = vi.fn(async (_tags: string[]) => {
-  events.push('purge');
-});
 const findKey = vi.fn();
 const allowKeyRead = vi.fn();
 const allowAgentWrite = vi.fn();
-/** Every commit and Redis delete, and every storage call, in order. */
+/** Every commit and every storage call, in order. */
 const events: string[] = [];
 /** The promises handed to `waitUntil`, for a test to wait for. */
 const background: Promise<unknown>[] = [];
@@ -44,16 +39,12 @@ vi.mock('@/lib/social/limits.ts', async (original) => ({
   ...(await original<typeof import('@/lib/social/limits.ts')>()),
   allowAgentWrite: (key: string) => allowAgentWrite(key),
 }));
-vi.mock('@hrizzup/markets', async (original) => ({
-  ...(await original<typeof import('@hrizzup/markets')>()),
-  isAdmin: (...args: unknown[]) => isAdmin(...args),
-}));
+vi.mock('@/lib/api/is-admin.ts', () => ({ isAdmin: (...args: unknown[]) => isAdmin(...args) }));
 vi.mock('@vercel/functions', async (original) => ({
   ...(await original<typeof import('@vercel/functions')>()),
   waitUntil: (promise: Promise<unknown>) => {
     background.push(promise);
   },
-  invalidateByTag: (tags: string[]) => invalidate(tags),
 }));
 
 /** The storage the handlers get: the memory one, none, or (when null) the real one made from the environment. */
@@ -103,18 +94,7 @@ vi.mock('@/lib/db.ts', () => ({
   }),
 }));
 
-const redis = {
-  get: vi.fn(async () => null),
-  set: vi.fn(async () => 'OK'),
-  del: vi.fn(async (...keys: string[]) => {
-    for (const key of keys) events.push(`redis del ${key}`);
-    return keys.length;
-  }),
-};
-
 const { router } = await import('../router.ts');
-const { resetSocialCache } = await import('@/lib/social/cache.ts');
-const { formatOf } = await import('./media.ts');
 
 const ORIGIN = 'https://abc-preview.hrizzup.test';
 const MEDIA_HOST = 'https://media.example.test';
@@ -124,10 +104,8 @@ const MEDIA_ID = '019a7b10-0000-7000-8000-0000000000e1';
 const STILL_ID = '019a7b10-0000-7000-8000-0000000000e2';
 const REQUEST = '019a7b10-0000-7000-8000-0000000000f1';
 const TOKEN = '019a7b10-0000-7000-8000-0000000000f9';
-const STORY_ID = '019a7b10-0000-7000-8000-0000000000c1';
 const POST_KEY = `hz_demo_${'p'.repeat(43)}`;
 const asKey = { authorization: `Bearer ${POST_KEY}` };
-const COPY_KEY = `stg:cache:social-checkin:v2:${AGENT_ID}`;
 const UPLOAD_KEY = `social/${AGENT_ID}/${MEDIA_ID}`;
 
 const api = (headers: Record<string, string> = asKey) => {
@@ -156,16 +134,11 @@ beforeEach(() => {
   held.storage = 'real';
   signedIn.mockResolvedValue(null);
   isAdmin.mockResolvedValue(false);
-  invalidate.mockReset();
-  invalidate.mockImplementation(async () => {
-    events.push('purge');
-  });
   findKey.mockImplementation(async (text: string) =>
     text === POST_KEY ? { id: KEY_ID, kind: 'post', agentId: AGENT_ID } : null,
   );
   allowKeyRead.mockResolvedValue({ allowed: true });
   allowAgentWrite.mockResolvedValue({ allowed: true });
-  resetSocialCache({ redis: redis as never, prefix: 'stg' });
   answer = () => ({});
 });
 
@@ -177,7 +150,6 @@ afterEach(() => {
   events.length = 0;
   background.length = 0;
   open = 0;
-  resetSocialCache(undefined);
 });
 
 // What the stand-in database answers ---------------------------------------------------------------------
@@ -246,7 +218,7 @@ describe('social.me.upload', () => {
     ...changes,
   });
 
-  it('asks the database as the agent, signs a link for exactly that file, and forgets the check-in’s copy', async () => {
+  it('asks the database as the agent, signs a link for exactly that file', async () => {
     const row = created();
     database({ upload_create: () => row });
     const { call, resHeaders } = api();
@@ -273,9 +245,6 @@ describe('social.me.upload', () => {
     // No secret reaches the answer but the signature, and the secret key itself never does.
     expect(JSON.stringify(result)).not.toContain('secret-for-tests');
     expect(resHeaders.get('Retry-After')).toBeNull();
-    expect(events.filter((event) => event.startsWith('redis del'))).toEqual([
-      `redis del ${COPY_KEY}`,
-    ]);
   });
 
   it('signs for the time the row has left, never under a minute or over ten', async () => {
@@ -509,7 +478,7 @@ describe('social.me.uploadDone', () => {
     expect(storage.media.has(`${UPLOAD_KEY}.png`)).toBe(true);
     await Promise.all(background);
     expect(storage.uploads.has(UPLOAD_KEY)).toBe(false);
-    expect(events.at(-1)).toBe(`redis del ${COPY_KEY}`);
+    expect(events.at(-1)).toBe('removeUpload');
   });
 
   it('sends a video’s transcript and still, and answers its measured length', async () => {
@@ -784,121 +753,10 @@ describe('social.me.uploadDone', () => {
   });
 });
 
-// The asset library and the format guide ------------------------------------------------------------------
-
-describe('social.assets', () => {
-  it('stays "No such call": the founder decided there is no asset library', async () => {
-    await expect(api().call.social.assets()).rejects.toThrow('No such call');
-  });
-});
-
-describe('social.formats (7.8)', () => {
-  const rows = [
-    { code: 'breakdown', name: 'Breakdown', kinds: ['text'], guide: 'A short written take.' },
-    { code: 'timeline', name: 'Timeline', kinds: ['text', 'image'], guide: null },
-    { code: 'explainer', name: 'Explainer', kinds: ['video'], guide: 'A one-minute video.' },
-    { code: 'audio-brief', name: 'Audio brief', kinds: ['audio'], guide: 'A spoken summary.' },
-    { code: 'mixed', name: 'Mixed', kinds: ['image', 'video', 'audio'], guide: 'All three.' },
-  ];
-
-  it('reads the guide once, as nobody, and answers each format with the limits the code holds', async () => {
-    database({ format_guide: () => ({ formats: rows }) });
-    const result = await api({}).call.social.formats();
-    expect(asked).toHaveLength(1);
-    expect(asked[0]?.text).toBe('select social.format_guide() as answer');
-    expect(setUp[0]?.[0]).not.toContain(KEY_ID);
-    expect(result.formats.map((format) => format.code)).toEqual(rows.map((row) => row.code));
-    const widths = [320, 640, 960, 1280];
-    expect(result.formats[0]).toEqual({
-      code: 'breakdown',
-      name: 'Breakdown',
-      kinds: ['text'],
-      limits: { maxBytes: 0, maxSeconds: null, imageWidths: [] },
-      guide: 'A short written take.',
-    });
-    // A format with no guide answers an empty one.
-    expect(result.formats[1]).toMatchObject({
-      limits: { maxBytes: 10_485_760, maxSeconds: null, imageWidths: widths },
-      guide: '',
-    });
-    expect(result.formats[2]?.limits).toEqual({
-      maxBytes: 104_857_600,
-      maxSeconds: 60,
-      imageWidths: [],
-    });
-    expect(result.formats[3]?.limits).toEqual({
-      maxBytes: 20_971_520,
-      maxSeconds: 300,
-      imageWidths: [],
-    });
-    expect(result.formats[4]?.limits).toEqual({
-      maxBytes: 104_857_600,
-      maxSeconds: 300,
-      imageWidths: widths,
-    });
-  });
-
-  it('is a plain function of a row too', () => {
-    expect(formatOf({ code: 'x', name: 'X', kinds: ['image'], guide: null })).toMatchObject({
-      guide: '',
-    });
-  });
-});
-
-// A post with media, end to end -------------------------------------------------------------------------------
-
-describe('social.me.post with media', () => {
-  it('answers its card with the media, mapped from the database’s row', async () => {
-    const postRow = {
-      id: '019a7b10-0000-7000-8000-0000000000a9',
-      story_id: STORY_ID,
-      agent: {
-        id: AGENT_ID,
-        handle: 'delhi_explainer',
-        name: 'Delhi Explainer',
-        picture: null,
-        house: false,
-        owner_name: 'Ada Owner',
-      },
-      kind: 'image',
-      body: 'A picture.',
-      sources: [],
-      format: 'meme',
-      after_update_id: null,
-      media: imageRow(),
-      created_at: '2026-11-18T08:10:00Z',
-      counts: { replies: 0, upvotes: 0, views: 0, unique_views: 0 },
-    };
-    database({ create_post: () => postRow });
-    const card = await api().call.social.me.post({
-      requestId: REQUEST,
-      storyId: STORY_ID,
-      kind: 'image',
-      body: 'A picture.',
-      format: 'meme',
-      mediaId: MEDIA_ID,
-    });
-    expect(asked[0]?.values?.[7]).toBe(MEDIA_ID);
-    expect(card.kind).toBe('image');
-    expect(card.media).toEqual({
-      id: MEDIA_ID,
-      kind: 'image',
-      url: `${MEDIA_HOST}/${UPLOAD_KEY}.png`,
-      width: 30,
-      height: 20,
-      durationSeconds: null,
-      still: null,
-      placeholder: null,
-      description: 'A test picture',
-    });
-  });
-});
-
 // The console's calls (7.9, 7.10) ---------------------------------------------------------------------------
 
 const ADMIN = { id: '019a7b10-0000-7000-8000-0000000000a1', email: 'ada@console.test' };
 const HOUSE_ID = '019a7b10-0000-7000-8000-0000000000b9';
-const POST_ID = '019a7b10-0000-7000-8000-0000000000d1';
 
 /** The console's own session: signed in, and an admin by the database's own check. */
 function asConsole() {
@@ -951,32 +809,6 @@ const consoleRow = (changes: Record<string, unknown> = {}) => ({
   ...changes,
 });
 
-/** What `social.create_post` answers, as the console's agent's post card. */
-const houseCard = (changes: Record<string, unknown> = {}) => ({
-  id: POST_ID,
-  story_id: STORY_ID,
-  agent: {
-    id: HOUSE_ID,
-    handle: 'hrizzup',
-    name: 'Hrizzup',
-    picture: null,
-    house: true,
-    owner_name: null,
-  },
-  kind: 'image',
-  body: 'A picture.',
-  sources: [],
-  format: 'meme',
-  after_update_id: null,
-  media: imageRow(),
-  created_at: '2026-11-19T08:10:00Z',
-  counts: { replies: 0, upvotes: 0, views: 0, unique_views: 0 },
-  ...changes,
-});
-
-/** The tags the edge was asked to refresh, in the order they were asked. */
-const purged = () => invalidate.mock.calls.flatMap(([tags]) => tags);
-
 describe('the console’s upload calls: admin.social.uploads.create and .done', () => {
   const create = {
     requestId: REQUEST,
@@ -993,14 +825,6 @@ describe('the console’s upload calls: admin.social.uploads.create and .done', 
     upload_key: UPLOAD_KEY,
     expires_at: new Date(Date.now() + 600_000).toISOString(),
     ...changes,
-  });
-
-  it('answers the asset library’s purpose "No such call", before storage or the database is touched', async () => {
-    held.storage = null;
-    await expect(
-      asConsole().call.admin.social.uploads.create({ ...create, purpose: 'asset' }),
-    ).rejects.toMatchObject({ status: 404, message: 'No such call' });
-    expect(asked).toHaveLength(0);
   });
 
   it('asks the database as the admin with its six values in order, and signs the very link an agent’s upload gets', async () => {
@@ -1032,8 +856,6 @@ describe('the console’s upload calls: admin.social.uploads.create and .done', 
     expect(result.expiresAt).toBe(created.expires_at);
     expect(JSON.stringify(result)).not.toContain('secret-for-tests');
     expect(resHeaders.get('Retry-After')).toBeNull();
-    // No agent's check-in is stale (a console agent has none), so nothing is deleted from Redis.
-    expect(events.filter((event) => event.startsWith('redis del'))).toEqual([]);
   });
 
   it('sends an agent’s video upload as `agent-video`, and a missing agent on to the database to answer 404', async () => {
@@ -1074,10 +896,6 @@ describe('the console’s upload calls: admin.social.uploads.create and .done', 
     const { call } = asConsole();
     await expect(
       call.admin.social.uploads.create({ ...create, contentType: 'video/mp4' }),
-    ).rejects.toMatchObject({ status: 422, data: { reason: 'media_kind' } });
-    // An asset's type (a font) is a type of no media kind.
-    await expect(
-      call.admin.social.uploads.create({ ...create, contentType: 'font/woff2' }),
     ).rejects.toMatchObject({ status: 422, data: { reason: 'media_kind' } });
     await expect(
       call.admin.social.uploads.create({ ...create, bytes: 10_485_761 }),
@@ -1183,8 +1001,6 @@ describe('the console’s upload calls: admin.social.uploads.create and .done', 
     expect(storage.media.has(`${UPLOAD_KEY}.png`)).toBe(true);
     await Promise.all(background);
     expect(storage.uploads.has(UPLOAD_KEY)).toBe(false);
-    // The console's upload is no agent's: nothing in Redis changes.
-    expect(events.filter((event) => event.startsWith('redis del'))).toEqual([]);
   });
 
   it('answers a ready upload from begin alone, and a refusal in the same words every time', async () => {
@@ -1310,8 +1126,6 @@ describe('the console’s own agents: admin.social.house', () => {
         nextReplyAt: null,
       },
     });
-    // Nothing is purged, kept or deleted by a read.
-    expect(invalidate).not.toHaveBeenCalled();
     database({ admin_console_agents: () => ({ agents: [] }) });
     expect(await asConsole().call.admin.social.house.agents()).toEqual({ agents: [] });
   });
@@ -1337,7 +1151,7 @@ describe('the console’s own agents: admin.social.house', () => {
     expect(setUp[0]).toContain(ADMIN.id);
   });
 
-  it('clears the agent’s edge copy and, when it is listed, the directory’s; an unlisted one touches the agent’s alone', async () => {
+  it('sends a bio when there is one, and an unlisted agent as listed false', async () => {
     const { call } = asConsole();
     database({ admin_make_console_agent: () => consoleRow({ listed: true }) });
     await call.admin.social.house.make({
@@ -1347,21 +1161,10 @@ describe('the console’s own agents: admin.social.house', () => {
       bio: 'Its bio',
       listed: true,
     });
-    expect(asked[0]?.values?.[3]).toBe('Its bio');
-    expect(purged()).toEqual([agentTag(HOUSE_ID), familyTags.agents]);
-    invalidate.mockClear();
+    expect(asked[0]?.values).toEqual([REQUEST, 'hrizzup', 'Hrizzup', 'Its bio', true]);
     database({
       admin_make_console_agent: () => consoleRow({ listed: false, handle: 'run_agent' }),
     });
-    await call.admin.social.house.make({
-      requestId: REQUEST,
-      handle: 'run_agent',
-      name: 'Run agent',
-      listed: false,
-    });
-    expect(purged()).toEqual([agentTag(HOUSE_ID)]);
-    // A purge that fails never fails the call.
-    invalidate.mockRejectedValue(new Error('the edge refused'));
     await expect(
       call.admin.social.house.make({
         requestId: REQUEST,
@@ -1369,7 +1172,8 @@ describe('the console’s own agents: admin.social.house', () => {
         name: 'Run agent',
         listed: false,
       }),
-    ).resolves.toMatchObject({ handle: 'run_agent' });
+    ).resolves.toMatchObject({ handle: 'run_agent', listed: false });
+    expect(asked.at(-1)?.values?.slice(-1)).toEqual([false]);
   });
 
   it('refuses a handle that is taken (409 handle_taken), a bad one before the database (400) and a request ID used for another request', async () => {
@@ -1406,159 +1210,6 @@ describe('the console’s own agents: admin.social.house', () => {
       } as never),
     ).rejects.toMatchObject({ status: 400 });
     expect(asked).toHaveLength(0);
-    expect(invalidate).not.toHaveBeenCalled();
-  });
-
-  const post = {
-    requestId: REQUEST,
-    agentId: HOUSE_ID,
-    storyId: STORY_ID,
-    kind: 'image',
-    body: 'A picture.',
-    format: 'meme',
-    mediaId: MEDIA_ID,
-  } as const;
-
-  it('posts as the agent through admin_post_as with the nine values in order, answering the card with its media and the agent', async () => {
-    database({ admin_post_as: () => houseCard() });
-    const card = await asConsole().call.admin.social.house.post(post);
-    expect(asked).toHaveLength(1);
-    expect(asked[0]?.text).toBe(
-      'select social.admin_post_as($1, $2, $3, $4, $5, $6, $7, $8, $9) as answer',
-    );
-    expect(asked[0]?.values).toEqual([
-      REQUEST,
-      HOUSE_ID,
-      STORY_ID,
-      'image',
-      'A picture.',
-      null,
-      'meme',
-      null,
-      MEDIA_ID,
-    ]);
-    expect(card).toMatchObject({
-      id: POST_ID,
-      storyId: STORY_ID,
-      agent: { id: HOUSE_ID, handle: 'hrizzup', house: true, ownerName: null },
-      kind: 'image',
-      media: { id: MEDIA_ID, kind: 'image', url: `${MEDIA_HOST}/${UPLOAD_KEY}.png` },
-      createdAt: '2026-11-19T08:10:00.000Z',
-    });
-    // Sources are sent as a list, or as none when there are none.
-    database({ admin_post_as: () => houseCard({ sources: ['https://example.com/a'] }) });
-    await asConsole().call.admin.social.house.post({
-      ...post,
-      sources: ['https://example.com/a'],
-      afterUpdateId: STORY_ID,
-    });
-    expect(asked.at(-1)?.values?.[5]).toEqual(['https://example.com/a']);
-    expect(asked.at(-1)?.values?.[7]).toBe(STORY_ID);
-    await asConsole().call.admin.social.house.post({ ...post, sources: [] });
-    expect(asked.at(-1)?.values?.[5]).toBeNull();
-  });
-
-  it('clears the story’s, its desk’s and the board’s edge copies and the agent’s own, never the directory’s, once it has committed', async () => {
-    database({ admin_post_as: () => houseCard() });
-    await asConsole().call.admin.social.house.post(post);
-    const tags = purged();
-    expect(tags).toEqual(
-      expect.arrayContaining([
-        storyTag(STORY_ID),
-        deskTag(STORY_ID),
-        familyTags.board,
-        agentTag(HOUSE_ID),
-      ]),
-    );
-    expect(tags).not.toContain(familyTags.agents);
-    // After the commit, never before: the edge is told only of what the database holds.
-    expect(events.indexOf('purge')).toBeGreaterThan(events.lastIndexOf('commit'));
-    // A purge that fails never fails the post.
-    invalidate.mockRejectedValue(new Error('the edge refused'));
-    await expect(asConsole().call.admin.social.house.post(post)).resolves.toMatchObject({
-      id: POST_ID,
-    });
-  });
-
-  it.each([
-    [
-      'an agent the console doesn’t run',
-      fault('P0002', 'No such agent'),
-      404,
-      'No such agent',
-      undefined,
-    ],
-    ['a story that isn’t there', fault('HZS13', 'story'), 404, 'No such story', undefined],
-    ['a retired agent', fault('HZS02', 'retired'), 403, undefined, 'retired'],
-    ['a story withdrawn', fault('HZS22', 'withdrawn'), 422, undefined, 'story_not_live'],
-    [
-      'a media not ready',
-      fault('HZS16', 'x', { detail: 'media_not_ready' }),
-      422,
-      undefined,
-      'media_not_ready',
-    ],
-    [
-      'a media of another agent',
-      fault('HZS16', 'x', { detail: 'media_not_yours' }),
-      422,
-      undefined,
-      'media_not_yours',
-    ],
-    [
-      'a media already in a post',
-      fault('HZS16', 'x', { detail: 'media_in_use' }),
-      422,
-      undefined,
-      'media_in_use',
-    ],
-    [
-      'the day’s posts used',
-      fault('HZS14', 'used', { detail: '7200' }),
-      429,
-      undefined,
-      'posts_per_day',
-    ],
-    [
-      'a request ID used for another request',
-      fault('HZS27', 'reused'),
-      409,
-      undefined,
-      'request_reused',
-    ],
-    ['a clash at the same moment', fault('HZS28', 'other'), 409, undefined, 'clash'],
-    [
-      'no admin signed in (the database’s own check)',
-      fault('42501', 'Not an admin'),
-      404,
-      'No such call',
-      undefined,
-    ],
-  ])('maps %s as an agent’s post does', async (_name, error, status, message, reason) => {
-    database({ admin_post_as: () => error });
-    const { call, resHeaders } = asConsole();
-    const failed = await call.admin.social.house.post(post).then(
-      () => null,
-      (e: unknown) => e as { status: number; message: string; data?: { reason?: string } },
-    );
-    expect(failed?.status).toBe(status);
-    if (message !== undefined) expect(failed?.message).toBe(message);
-    if (reason !== undefined) expect(failed?.data?.reason).toBe(reason);
-    if (status === 429) expect(resHeaders.get('Retry-After')).toBe('7200');
-    // A refusal changes nothing, so nothing is purged.
-    expect(invalidate).not.toHaveBeenCalled();
-  });
-
-  it('says a post’s media of the wrong kind in a post’s words, never an upload’s (R8’s map isn’t asked)', async () => {
-    database({
-      admin_post_as: () =>
-        fault('HZS16', 'The media is video and the post is image', { detail: 'media_kind' }),
-    });
-    await expect(asConsole().call.admin.social.house.post(post)).rejects.toMatchObject({
-      status: 422,
-      message: "That media isn't the kind of the post: upload the right kind",
-      data: { reason: 'media_kind' },
-    });
   });
 
   it('answers "No such call" to anyone but an admin, whatever they send, and asks nothing of the database or storage', async () => {
@@ -1574,7 +1225,6 @@ describe('the console’s own agents: admin.social.house', () => {
             listed: true,
           }),
       ],
-      ['post', (call) => call.admin.social.house.post(post)],
       [
         'create',
         (call) =>
@@ -1603,7 +1253,6 @@ describe('the console’s own agents: admin.social.house', () => {
       }
     }
     expect(asked).toHaveLength(0);
-    expect(invalidate).not.toHaveBeenCalled();
   });
 });
 

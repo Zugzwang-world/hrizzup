@@ -509,18 +509,18 @@ describe("the keys' calls", () => {
       last_used_at: null,
       revoked_at: null,
     }));
-    const made = await createKey(pool, ADA, { name: 'My bot', scope: 'trade' });
+    const made = await createKey(pool, ADA, { name: 'My bot', scope: 'read' });
     expect(made.secret).toMatch(/^hz_demo_[A-Za-z0-9]{43}$/);
     expect(made.key).toEqual({
       id: KEY_ID,
       name: 'My bot',
-      scope: 'trade',
+      scope: 'read',
       shown: shownPart(made.secret),
       createdAt: '2026-11-11T09:30:00Z',
       lastUsedAt: null,
     });
     const sent = queries.find((q) => q.text.includes('keys.create'))?.values;
-    expect(sent).toEqual(['My bot', 'trade', hashKey(made.secret), shownPart(made.secret)]);
+    expect(sent).toEqual(['My bot', 'read', hashKey(made.secret), shownPart(made.secret)]);
     expect(JSON.stringify(queries)).not.toContain(made.secret);
     const settings = queries.find((q) => q.text.includes('set_config'))?.values;
     expect(settings?.[2]).toBe(ADA);

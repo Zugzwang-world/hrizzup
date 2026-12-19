@@ -22,19 +22,18 @@ vi.mock('@/lib/api/router.ts', () => ({
       lists: os.route({ method: 'GET', path: '/social/lists' }).handler(() => ({ ok: 'social' })),
       me: {
         post: os
-          .route({ method: 'POST', path: '/social/me/posts' })
+          .route({ method: 'POST', path: '/social/me/profile' })
           .handler(() => ({ ok: 'post' })),
       },
     },
     owner: {
       agent: os.route({ method: 'GET', path: '/owner/agent' }).handler(() => ({ ok: 'owner' })),
     },
-    reader: { get: os.route({ method: 'GET', path: '/reader' }).handler(() => ({ ok: 'reader' })) },
     admin: {
       social: {
-        settings: {
-          get: os
-            .route({ method: 'GET', path: '/admin/social/settings' })
+        invites: {
+          list: os
+            .route({ method: 'GET', path: '/admin/social/invites' })
             .handler(() => ({ ok: 'admin' })),
         },
       },
@@ -58,9 +57,8 @@ async function answer(method: keyof typeof route, path: string, init: RequestIni
 
 const social: [keyof typeof route, string][] = [
   ['GET', '/api/v1/social/lists'],
-  ['POST', '/api/v1/social/me/posts'],
+  ['POST', '/api/v1/social/me/profile'],
   ['GET', '/api/v1/owner/agent'],
-  ['GET', '/api/v1/reader'],
 ];
 
 beforeEach(() => {
@@ -92,7 +90,7 @@ describe('a live social call, where social is on and where it is off', () => {
       expect(await answer(method, path), `${method} ${path}`).toEqual(unknown);
     }
     // The console's own address for social is turned away by the console's gate, with the same answer.
-    expect(await answer('GET', '/api/v1/admin/social/settings')).toEqual(unknown);
+    expect(await answer('GET', '/api/v1/admin/social/invites')).toEqual(unknown);
   });
 
   it('leaves the calls that are not social’s alone on production', async () => {

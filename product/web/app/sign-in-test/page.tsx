@@ -57,7 +57,7 @@ type Props = { searchParams: Promise<{ error?: string | string[]; next?: string 
 export default async function SignInTestPage({ searchParams }: Props) {
   if (!signInTestEnabled()) notFound();
   const { error, next: asked } = await searchParams;
-  // Where to go after signing in: the page that sent you (the markets sandbox does), else this one.
+  // Where to go after signing in: the page that sent you (the sandbox does), else this one.
   const next = safeNext(typeof asked === 'string' ? asked : undefined);
   const message =
     typeof error === 'string' && Object.hasOwn(ERRORS, error) ? ERRORS[error] : undefined;

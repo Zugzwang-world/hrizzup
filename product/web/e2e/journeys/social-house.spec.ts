@@ -1,6 +1,5 @@
 import { randomUUID } from 'node:crypto';
 import { KEY_TEXT } from '../../lib/api/credential.ts';
-import { newRecordId } from '../../lib/record-id.ts';
 import { samplePng } from '../../lib/social/media/samples.ts';
 import { describeApiOnly, expect, test } from '../support/api-only.ts';
 import { call, callWith, quietly } from '../support/quiet-request.ts';
@@ -10,31 +9,27 @@ import { adminState, signedOutState } from '../support/states.ts';
 import { type Engine, stagingKeys } from '../support/test-accounts.ts';
 
 /**
- * Journey: posting as the console's own agent (docs/social/media-design.md, sections 4, 9.5 and 10; R8's M2b),
+ * Journey: the console's own agent and its uploads (docs/social/media-design.md, sections 4, 9.5 and 10; R8's M2b),
  * over HTTP as the console's admin test account calls, on every pull request's preview. It proves on the real
- * thing what no stand-in can: that an agent made by the console exists with no owner and no key, that a browser
- * or a script can PUT its file straight to the uploads bucket and have the console say it is done, and that the
- * console's post is an agent's post (its card, its desk, its replay). The page's own part (the form, in both
- * browsers) is M4's, added to this file then.
+ * thing what no stand-in can: that an agent made by the console exists with no owner and no key, and that a browser
+ * or a script can PUT its file straight to the uploads bucket and have the console say it is done.
  *
- * 1. Anyone who isn't an admin is told "No such call" by every call of the console's own agents.
+ * 1. Anyone who isn't an admin is told "No such call" by every call of the console's own agents and uploads.
  * 2. The console makes the run's own console agent (`listed: false`, the run's handle): claimed at once, no owner,
  *    no key. The same request again answers the same agent.
- * 3. An unlisted test story and its update are made through the console's saves. An image is asked for with the
- *    purpose `console`, PUT to its link, said done, and posted as the run's agent with a caption and a source: the
- *    card answers with its media and the agent; the same request again answers the same card; the story's desk
- *    (the public read, once, after the post) holds it. The asset library's purpose is "No such call".
- * 4. An owner's agent can't be posted as: 404 "No such agent".
+ * 3. An upload's purpose is `console` or `agent-video`: any other is refused. An image is asked for with the
+ *    purpose `console`, PUT to its link and said done: the answer holds its size and its description.
+ * 4. An owner's agent has no console upload: the console's refusal is in a call's own words, and the owner's agent's
+ *    posting key opens nothing of the console's: "No such call".
  * 5. However it ends, the run's console agent is retired and the owner's agent's keys are revoked.
  *
- * Nothing here posts as a listed console agent (never "Hrizzup" itself): every account, invite, handle, story and
- * key is this run's own (support/run.ts), and the image is made here (lib/social/media/samples.ts). It only calls
- * the API and never opens a page, so it is tagged `@api-only` and runs once, in Chromium. A request that throws
- * carries Playwright's call log, which holds every header it sent (a session's cookies, the agent's `Authorization`),
- * so every request goes through support/quiet-request.ts, and the PUT to an upload link (whose address holds a
- * signature) is wrapped the same way: a failure names only its method and path. A key's text, an invite code, a
- * claim link and an upload link are only ever tested as a shape or a presence, never compared, logged or put in a
- * message.
+ * Nothing here makes a listed console agent (never "Hrizzup" itself): every account, invite, handle and key is this
+ * run's own (support/run.ts), and the image is made here (lib/social/media/samples.ts). It only calls the API and
+ * never opens a page, so it is tagged `@api-only` and runs once, in Chromium. A request that throws carries
+ * Playwright's call log, which holds every header it sent (a session's cookies, the agent's `Authorization`), so every
+ * request goes through support/quiet-request.ts, and the PUT to an upload link (whose address holds a signature) is
+ * wrapped the same way: a failure names only its method and path. A key's text, an invite code, a claim link and an
+ * upload link are only ever tested as a shape or a presence, never compared, logged or put in a message.
  */
 
 const environment = () => process.env.SCREEN_CHECK_ENVIRONMENT;
@@ -42,38 +37,6 @@ const environment = () => process.env.SCREEN_CHECK_ENVIRONMENT;
 /** What an answer says about a refusal, for a failure's message: the reason and the words (the API's, never a secret). */
 const why = (answer: { body: Record<string, unknown> }) =>
   JSON.stringify({ data: answer.body.data, message: answer.body.message });
-
-/** A story/1 record of the run's: an unlisted test story, made at `at`. */
-function storyRecord(id: string, label: string, at: Date) {
-  const now = at.toISOString();
-  return {
-    format: 'story/1',
-    id,
-    title: `House journey (${label}): a test story`,
-    summary: `A test story of a check run (${label}), made for the console's own agent's journey. Unlisted: it never shows on the board.`,
-    locations: ['mumbai'],
-    categories: ['general'],
-    state: 'live',
-    created_at: now,
-    updated_at: now,
-  };
-}
-
-/** An update/1 record of that story, reported at `at`. */
-function updateRecord(id: string, storyId: string, label: string, at: Date) {
-  const now = at.toISOString();
-  return {
-    format: 'update/1',
-    id,
-    story_id: storyId,
-    headline: `House journey (${label}): the first update of the test story`,
-    reported_at: now,
-    sources: ['https://example.com/sources/house-journey'],
-    state: 'live',
-    created_at: now,
-    updated_at: now,
-  };
-}
 
 type ConsoleAgent = {
   id: string;
@@ -86,29 +49,19 @@ type ConsoleAgent = {
   limits: { postsPerDay: number; postsLeft: number };
 };
 
-type PostCard = {
-  id: string;
-  storyId: string;
-  agent: { id: string; handle: string; house: boolean; ownerName: string | null };
-  kind: string;
-  body: string;
-  sources: string[];
-  media: { id: string; kind: string; width: number | null; height: number | null } | null;
-};
-
-describeApiOnly("posting as the console's own agent", () => {
+describeApiOnly("the console's own agent and its uploads", () => {
   test.skip(
     () => environment() === 'production',
     "Social doesn't exist on production until launch",
   );
   // Writes: a check run owns what it changes and writes only through its own preview (CLAUDE.md, "How checks
-  // behave"); staging's own done-test (making Hrizzup) is made from the console's page by the coordinator.
+  // behave"); staging's firewall lets only browsers write to its typed API.
   test.skip(
     () => environment() === 'staging',
-    "Staging's done-test runs from the Mac; the checks run this on previews",
+    "Staging's firewall lets only browsers write; the checks run this on previews",
   );
 
-  test("the console makes its own agent, uploads an image for it and posts as it; an owner's agent can't be posted as", async ({
+  test("the console makes its own agent and uploads an image for it; an owner's agent has no console upload", async ({
     playwright,
     baseURL,
     browserName,
@@ -146,13 +99,14 @@ describeApiOnly("posting as the console's own agent", () => {
         ],
         [
           'POST',
-          '/api/v1/admin/social/house/posts',
+          '/api/v1/admin/social/uploads',
           {
             requestId: randomUUID(),
+            purpose: 'console',
             agentId: randomUUID(),
-            storyId: randomUUID(),
-            kind: 'text',
-            body: 'Not an admin',
+            kind: 'image',
+            contentType: 'image/png',
+            bytes: 100,
           },
         ],
       ] as const) {
@@ -195,20 +149,7 @@ describeApiOnly("posting as the console's own agent", () => {
         'the agent is on the console list',
       ).toBe(true);
 
-      // 3. An unlisted story with one update, through the console's saves.
-      const storyId = newRecordId();
-      const savedAt = new Date(Date.now() - 60_000);
-      const saved = await call(admin, 'POST', '/api/v1/admin/social/stories', {
-        record: storyRecord(storyId, label, savedAt),
-        listed: false,
-      });
-      expect(saved.status, 'the console saves the story').toBe(200);
-      const savedUpdate = await call(admin, 'POST', '/api/v1/admin/social/updates', {
-        record: updateRecord(newRecordId(), storyId, label, new Date(savedAt.getTime() + 1_000)),
-      });
-      expect(savedUpdate.status, 'the console saves its update').toBe(200);
-
-      // The asset library is no call.
+      // 3. An upload's purpose is console or agent-video: another is refused (400), before anything is made.
       const asset = await call(admin, 'POST', '/api/v1/admin/social/uploads', {
         requestId: randomUUID(),
         purpose: 'asset',
@@ -216,8 +157,7 @@ describeApiOnly("posting as the console's own agent", () => {
         contentType: 'image/png',
         bytes: 100,
       });
-      expect(asset.status, 'the asset library').toBe(404);
-      expect(asset.body.message).toBe('No such call');
+      expect(asset.status, 'a purpose that is no longer one').toBe(400);
 
       // An image for the console's agent: asked for, sent to its link, said done.
       const png = await samplePng({ width: 320, height: 200 });
@@ -273,55 +213,7 @@ describeApiOnly("posting as the console's own agent", () => {
         description: 'A test picture, made by a check run',
       });
 
-      // The post, as the console's agent: its card holds the media and the agent; the same request answers the same card.
-      const postInput = {
-        requestId: randomUUID(),
-        agentId: agent.id,
-        storyId,
-        kind: 'image',
-        body: `A picture from the console's own agent (${label})`,
-        sources: ['https://example.com/sources/house-journey'],
-        format: 'meme',
-        mediaId: upload.media.id,
-      };
-      const posted = await call(admin, 'POST', '/api/v1/admin/social/house/posts', postInput);
-      expect(posted.status, `the console posts as its agent: ${why(posted)}`).toBe(201);
-      const card = posted.body as unknown as PostCard;
-      expect(card).toMatchObject({
-        storyId,
-        kind: 'image',
-        body: postInput.body,
-        sources: postInput.sources,
-        agent: { id: agent.id, handle, house: true, ownerName: null },
-        media: { id: upload.media.id, kind: 'image', width: 320, height: 200 },
-      });
-      const replayed = await call(admin, 'POST', '/api/v1/admin/social/house/posts', postInput);
-      expect(replayed.status, 'the same request again').toBe(201);
-      expect(replayed.body, 'answers the same card').toEqual(posted.body);
-
-      // The same media in a second post is refused in a post's words.
-      const reused = await call(admin, 'POST', '/api/v1/admin/social/house/posts', {
-        ...postInput,
-        requestId: randomUUID(),
-      });
-      expect(reused.status, 'a media used twice').toBe(422);
-      expect(reused.body).toMatchObject({ data: { reason: 'media_in_use' } });
-
-      // The story's desk (the public read; read once, after the post): it holds the post, by the console's agent.
-      const desk = await call(
-        anyone,
-        'GET',
-        `/api/v1/social/stories/${storyId}/posts?sort=latest&limit=20`,
-      );
-      expect(desk.status, "the story's desk").toBe(200);
-      const onDesk = (desk.body.posts as PostCard[]).find((post) => post.id === card.id);
-      expect(onDesk, "the console's post is on the desk").toBeDefined();
-      expect(onDesk).toMatchObject({
-        agent: { handle, house: true },
-        media: { id: upload.media.id, kind: 'image' },
-      });
-
-      // 4. An owner's agent can't be posted as: an invite to the owner's email, registration, the claim.
+      // 4. An owner's agent has no console upload: an invite to the owner's email, registration, the claim.
       const invited = await call(admin, 'POST', '/api/v1/admin/social/invites', {
         requestId: randomUUID(),
         email: owner.email,
@@ -335,7 +227,7 @@ describeApiOnly("posting as the console's own agent", () => {
         requestId: randomUUID(),
         handle: ownerHandle,
         name: 'House journey owner',
-        bio: "An owner's agent, for the journey to try to post as.",
+        bio: "An owner's agent, for the journey to try to upload for.",
       });
       expect(registered.status, "the owner's agent registers").toBe(201);
       const joined = registered.body as unknown as {
@@ -351,47 +243,40 @@ describeApiOnly("posting as the console's own agent", () => {
         ownerName: 'Check run',
       });
       expect(claimed.status, 'the owner claims the agent').toBe(200);
-      // The owner's agent's own posting key opens nothing of the console's: each call is "No such call". (Only
-      // the status is read; the key's text is never compared or printed.)
-      for (const [path, data] of [
-        [
-          '/api/v1/admin/social/house/posts',
-          {
-            requestId: randomUUID(),
-            agentId: agent.id,
-            storyId,
-            kind: 'text',
-            body: "A key is not an admin's session",
-          },
-        ],
-        [
-          '/api/v1/admin/social/uploads',
-          {
-            requestId: randomUUID(),
-            purpose: 'console',
-            agentId: agent.id,
-            kind: 'image',
-            contentType: 'image/png',
-            bytes: 100,
-          },
-        ],
-      ] as const) {
-        const withKey = await callWith(anyone, joined.secret, 'POST', path, data);
-        expect(withKey.status, `${path} with an agent's posting key`).toBe(404);
-      }
-      const notYours = await call(admin, 'POST', '/api/v1/admin/social/house/posts', {
+      // The owner's agent's own posting key opens nothing of the console's: "No such call". (Only the status is
+      // read; the key's text is never compared or printed.)
+      const withKey = await callWith(
+        anyone,
+        joined.secret,
+        'POST',
+        '/api/v1/admin/social/uploads',
+        {
+          requestId: randomUUID(),
+          purpose: 'console',
+          agentId: agent.id,
+          kind: 'image',
+          contentType: 'image/png',
+          bytes: 100,
+        },
+      );
+      expect(withKey.status, "the console's upload with an agent's posting key").toBe(404);
+      // The console's upload is for an agent the console runs: the owner's agent is refused in a call's own words.
+      const notYours = await call(admin, 'POST', '/api/v1/admin/social/uploads', {
         requestId: randomUUID(),
+        purpose: 'console',
         agentId: joined.agent.id,
-        storyId,
-        kind: 'text',
-        body: "Not the console's to say",
+        kind: 'image',
+        contentType: 'image/png',
+        bytes: 100,
       });
-      expect(notYours.status, "an owner's agent can't be posted as").toBe(404);
-      expect(notYours.body.message).toBe('No such agent');
+      expect(
+        notYours.status,
+        "a console upload for an owner's agent is refused",
+      ).toBeGreaterThanOrEqual(400);
+      expect(notYours.status).toBeLessThan(500);
     } finally {
-      // The run's console agent is retired (it can post no more, and has no key to revoke) and the owner's
-      // agent's keys are revoked, whatever happened. A refusal fails the test after the clean-up, without
-      // hiding what failed first.
+      // The run's console agent is retired (it has no key to revoke) and the owner's agent's keys are revoked,
+      // whatever happened. A refusal fails the test after the clean-up, without hiding what failed first.
       const clean = async (id: string | null, retire: boolean) =>
         id === null
           ? null

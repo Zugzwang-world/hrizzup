@@ -1,5 +1,5 @@
 /**
- * The social console's small pieces beside the market console's own controls (`../controls.tsx`), built from the
+ * The social console's small pieces beside the console's own controls (`../controls.tsx`), built from the
  * same stock values (lines, muted text, the note colour), so the console keeps no colours, type or layout of its own
  * and picks up the design values once they exist (CLAUDE.md, "Design": internal tools only admins see).
  */

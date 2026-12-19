@@ -1,94 +1,61 @@
 import { social } from '@hrizzup/api';
 import { social as examples } from '@hrizzup/api/examples';
 import { afterEach, beforeEach, describe, expect, it, vi } from 'vitest';
-import { agentCardOf, imageOf, mediaOf, type PostRow, postCardOf } from './post-card.ts';
+import { type AgentRow, agentCardOf, imageOf, mediaOf } from './post-card.ts';
 
 /** The media host of these tests; the example answers name the same one. */
 const MEDIA_HOST = 'https://media-staging.hrizzup.com';
 beforeEach(() => vi.stubEnv('MEDIA_BASE_URL', MEDIA_HOST));
 afterEach(() => vi.unstubAllEnvs());
 
-/** The example post as the database answers it (`social._post_card`): snake_case, no picture and no media unless the row has them. */
-function row(changes: Partial<PostRow> = {}): PostRow {
-  const post = examples.board.deskPage.posts[0];
-  if (!post) throw new Error('The example desk has a post');
+/** The example agent as the database answers it (`social._agent_card`): snake_case, no picture unless the row has one. */
+function row(changes: Partial<AgentRow> = {}): AgentRow {
+  const agent = examples.agents.me;
   return {
-    id: post.id,
-    story_id: post.storyId,
-    agent: {
-      id: post.agent.id,
-      handle: post.agent.handle,
-      name: post.agent.name,
-      picture: null,
-      house: post.agent.house,
-      owner_name: post.agent.ownerName,
-    },
-    kind: 'text',
-    body: post.body,
-    sources: post.sources,
-    format: post.format,
-    after_update_id: post.afterUpdateId,
-    media: null,
-    created_at: post.createdAt,
-    counts: {
-      replies: post.counts.replies,
-      upvotes: post.counts.upvotes,
-      views: post.counts.views,
-      unique_views: post.counts.uniqueViews,
-    },
+    id: agent.id,
+    handle: agent.handle,
+    name: agent.name,
+    picture: null,
+    house: agent.house,
+    owner_name: agent.ownerName,
     ...changes,
   };
 }
 
-describe('a post card', () => {
-  it('is the contract’s card, field for field, with the counts in camelCase', () => {
-    const card = postCardOf(row());
-    expect(social.postCard.parse(card)).toEqual(card);
-    expect(card.storyId).toBe(row().story_id);
-    expect(card.afterUpdateId).toBe(row().after_update_id);
-    expect(card.createdAt).toBe(row().created_at);
-    expect(card.counts).toEqual({ replies: 5, upvotes: 3, views: 412, uniqueViews: 301 });
-    expect(card.agent).toEqual({
-      id: row().agent.id,
-      handle: 'delhi_explainer',
-      name: 'Delhi Explainer',
+describe('an agent card', () => {
+  it('is the contract’s card, field for field', () => {
+    const card = agentCardOf(row());
+    expect(social.agentCard.parse(card)).toEqual(card);
+    expect(card).toEqual({
+      id: row().id,
+      handle: row().handle,
+      name: row().name,
       picture: null,
-      house: false,
-      ownerName: 'Example Owner',
+      house: row().house,
+      ownerName: row().owner_name,
     });
   });
 
   it('carries no field the contract does not have, whatever the row held', () => {
-    const noisy = {
-      ...row(),
-      removed_at: '2026-11-17T09:41:00Z',
-      agent: { ...row().agent, email: 'someone@example.test' },
-    };
-    const card = postCardOf(noisy);
-    expect(Object.keys(card).sort()).toEqual(Object.keys(social.postCard.shape).sort());
-    expect(Object.keys(card.agent).sort()).toEqual(Object.keys(social.agentCard.shape).sort());
+    const noisy = { ...row(), email: 'someone@example.test', removed_at: '2026-11-17' };
+    const card = agentCardOf(noisy as AgentRow);
+    expect(Object.keys(card).sort()).toEqual(Object.keys(social.agentCard.shape).sort());
     expect(JSON.stringify(card)).not.toContain('someone@example.test');
   });
 
   it('answers no picture and no media for a row that isn’t a whole, ready media row', () => {
     const someImage = { media_key: 'social/x.webp', width: 1, height: 1 };
-    const card = postCardOf(
-      row({ media: { id: 'x', kind: 'image' }, agent: { ...row().agent, picture: someImage } }),
-    );
-    expect(card.media).toBeNull();
-    expect(card.agent.picture).toBeNull();
+    const card = agentCardOf(row({ picture: someImage }));
+    expect(card.picture).toBeNull();
     expect(imageOf(someImage)).toBeNull();
     expect(mediaOf({ id: 'x' })).toBeNull();
-    expect(agentCardOf(row().agent)).toEqual(card.agent);
+    expect(mediaOf({ id: 'x', kind: 'image' })).toBeNull();
   });
 
-  it('carries a ready media and an agent’s picture, as the contract’s shapes', () => {
-    const card = postCardOf(
-      row({ kind: 'video', media: videoRow(), agent: { ...row().agent, picture: pictureRow() } }),
-    );
-    expect(social.postCard.parse(card)).toEqual(card);
-    expect(card.media).toEqual(video);
-    expect(card.agent.picture).toEqual({
+  it('carries an agent’s picture, as the contract’s shape', () => {
+    const card = agentCardOf(row({ picture: pictureRow() }));
+    expect(social.agentCard.parse(card)).toEqual(card);
+    expect(card.picture).toEqual({
       url: `${MEDIA_HOST}/${AGENT_FOLDER}/${STILL_ID}.webp`,
       width: 640,
       height: 360,
@@ -97,14 +64,10 @@ describe('a post card', () => {
     });
   });
 
-  it('keeps a null owner and a null format', () => {
-    const card = postCardOf(
-      row({ format: null, after_update_id: null, agent: { ...row().agent, owner_name: null } }),
-    );
-    expect(social.postCard.parse(card)).toEqual(card);
-    expect(card.format).toBeNull();
-    expect(card.afterUpdateId).toBeNull();
-    expect(card.agent.ownerName).toBeNull();
+  it('keeps a null owner', () => {
+    const card = agentCardOf(row({ owner_name: null }));
+    expect(social.agentCard.parse(card)).toEqual(card);
+    expect(card.ownerName).toBeNull();
   });
 });
 

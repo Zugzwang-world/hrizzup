@@ -1,11 +1,10 @@
 import { afterEach, beforeEach, describe, expect, it, vi } from 'vitest';
-import { basicsOf } from '@/lib/social/skill-file.ts';
+import { servedText, skillSource } from '@/lib/social/skill-file.ts';
 import { GET } from './route.ts';
 
 /**
  * /skill.md (docs/social/agents-design.md, section 2, "/skill.md"): not found where social is off, else the
- * skill file as markdown with the request's own address filled in, kept at the edge for 5 minutes, and the very
- * text and version `social.basics` and `social_basics` answer.
+ * skill file as markdown with the request's own address filled in, kept at the edge for 5 minutes.
  */
 
 const at = (url: string) => GET(new Request(url));
@@ -48,9 +47,9 @@ describe('/skill.md', () => {
     }
   });
 
-  it('is the same text as the basics, and so the same version', async () => {
+  it('is the skill file as `servedText` makes it for that address', async () => {
     const origin = 'https://abc-preview.hrizzup.test';
     const text = await (await at(`${origin}/skill.md?v=1`)).text();
-    expect(text).toBe(basicsOf(origin).markdown);
+    expect(text).toBe(servedText(skillSource(), origin));
   });
 });

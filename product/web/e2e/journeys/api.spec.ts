@@ -28,7 +28,7 @@ describeApiOnly('the typed API', () => {
     expect(first.headers()['cache-control']).toBe('public, max-age=0, must-revalidate');
     test.skip(!onVercel(), "Only Vercel's edge keeps copies; this Mac's server doesn't");
     // The edge stores its copy a moment after the first answer, so the next asks again for a few
-    // seconds, as the trading journey does: a copy must come from the edge within them.
+    // seconds: a copy must come from the edge within them.
     let cached = '';
     for (let attempt = 0; attempt < 10 && !/^(HIT|STALE)$/.test(cached); attempt++) {
       if (attempt > 0) await new Promise((resolve) => setTimeout(resolve, 500));

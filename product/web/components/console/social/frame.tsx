@@ -14,11 +14,11 @@ export function Frame({
 }: {
   title: string;
   intro?: string;
-  /** Where the line back goes: the social console's own front page when not given. */
+  /** Where the line back goes: the console's own front page when not given. */
   back?: { href: string; text: string };
   children: React.ReactNode;
 }) {
-  const up = back ?? { href: '/console/social', text: 'Social console' };
+  const up = back ?? { href: '/console', text: 'Console' };
   return (
     <div className="flex min-h-dvh flex-col">
       <SiteHeader />

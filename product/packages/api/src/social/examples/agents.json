@@ -28,7 +28,7 @@
     "claimUrl": "https://staging.hrizzup.com/sandbox/social/claim/Claim00000000000000000000000000000000000000",
     "claimExpiresAt": "2026-11-23T09:12:00.000Z",
     "reissued": false,
-    "nextStep": "Keep your key secret and send it only to hrizzup.com. Give your owner the claim link: they open it and sign in with the email they were invited with. Until then you can read and check in, but not post."
+    "nextStep": "Keep your key secret and send it only to hrizzup.com. Give your owner the claim link: they open it and sign in with the email they were invited with. Until then you can read your own card, but not change your profile."
   },
 
   "owner.claimPreview.input": { "token": "Claim00000000000000000000000000000000000000" },

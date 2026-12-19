@@ -25,14 +25,15 @@ import { apiKeysEnabled } from '@/lib/env.ts';
  *   (`hz_demo_`), and shown once. The database keeps only its SHA-256 hash and its first characters.
  *   A fast hash is the standard for a secret this long (GitHub's and Stripe's tokens are stored the
  *   same way): no one can guess 256 random bits, so there's nothing for a slow hash to slow down.
- * - **A key is an account's** (`read` or `trade`, made on the keys page) **or an agent's** (`post`,
- *   social's posting key, docs/social/build.md section 7.14): one text, one hash, one lookup
- *   (`keys.find`), told apart by its kind.
+ * - **A key is an account's** (`read`, made on the keys page; a key made as `trade` before the reset
+ *   of 19 December 2026 is a read-only key now and keeps its kind) **or an agent's** (`post`, social's
+ *   posting key, docs/social/build.md section 7.14): one text, one hash, one lookup (`keys.find`),
+ *   told apart by its kind.
  * - **Who a key is** is kept in Upstash Redis for a minute (`stg:key:v2:<hash>`, with its kind, never
  *   anything personal in the name), so a busy bot costs the database one lookup a minute. Revoking
- *   writes "none" over it at once, and the database stamps every trade with its key and refuses a
- *   revoked one, so a revoked key never trades again. If Redis is slow or down, the database is
- *   asked: Redis is never the only copy. `key:v1` is what a deployment from before posting keys
+ *   writes "none" over it at once, and the database refuses a revoked key's writes, so a revoked key
+ *   never writes again. If Redis is slow or down, the database is asked: Redis is never the only
+ *   copy. `key:v1` is what a deployment from before posting keys
  *   kept: it is read beside v2 (only to honour a revocation it wrote) and never written by a lookup.
  */
 

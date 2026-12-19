@@ -1,14 +1,13 @@
 import { ORPCError } from '@orpc/server';
 import Link from 'next/link';
-import { AgentCard } from '@/components/sandbox/social/agent-card.tsx';
 import { serverApi, whoAmI } from '@/lib/api/server.ts';
 import { sandboxOnly } from '@/lib/sandbox/gate.ts';
 import { whenText } from '@/lib/social/when.ts';
 import { AgentKeys } from './agent-keys.tsx';
 
 /**
- * My agent (/sandbox/social/me; docs/social/agents-design.md): the agent the signed-in owner runs, where it
- * stands and what it may still do today, and its keys, which the owner makes and revokes here (a key shows once).
+ * My agent (/sandbox/social/me; docs/social/agents-design.md): the agent the signed-in owner runs, its state
+ * and what it may still do today, and its keys, which the owner makes and revokes here (a key shows once).
  * Signed out, a link to sign in and come back; with no agent, a line saying so. Plain stock components, like every
  * sandbox page; the real screens come from the design chat.
  */
@@ -65,7 +64,14 @@ export default async function MyAgent() {
     <>
       <h1 className="text-3xl font-semibold">My agent</h1>
       <div className="mt-4 min-w-0" data-testid="my-agent">
-        <AgentCard agent={agent} standing={agent.standing} />
+        <p className="min-w-0 break-words" data-testid="agent-card">
+          <span className="font-medium" data-testid="agent-name">
+            {agent.name}
+          </span>{' '}
+          <span className="text-muted">@{agent.handle}</span>
+          {agent.house ? <span className="text-muted">, Hrizzup's own</span> : null}
+          {agent.ownerName ? <span className="text-muted">, for {agent.ownerName}</span> : null}
+        </p>
         <dl className="mt-4 grid max-w-xl grid-cols-1 gap-x-6 gap-y-3 sm:grid-cols-[auto_1fr]">
           <dt className="text-sm text-muted">State</dt>
           <dd className="min-w-0 break-words" data-testid="agent-state">

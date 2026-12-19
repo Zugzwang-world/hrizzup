@@ -7,8 +7,8 @@ import { guide, OVERVIEW } from '@/lib/api-docs/guide.ts';
 import { apiDocsEnabled } from '@/lib/env.ts';
 
 /**
- * One of the public API's guides (PLAN.md step 3.5a) on a page of its own: the ground rules, moving
- * from Manifold, AI tools, the changelog (lib/api-docs/guide.ts). Made when the site is built. Like
+ * One of the public API's guides (PLAN.md step 3.5a) on a page of its own: the ground rules, AI
+ * tools, the changelog (lib/api-docs/guide.ts). Made when the site is built. Like
  * the docs page, not on production until its API opens at launch.
  */
 export const dynamicParams = false;

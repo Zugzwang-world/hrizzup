@@ -1,14 +1,13 @@
-import { DatabaseBusyError } from '@hrizzup/db';
-import { ConsoleError, isAdmin } from '@hrizzup/markets';
 import { ORPCError, os } from '@orpc/server';
 import type { Pool } from 'pg';
 import { database } from '@/lib/db.ts';
 import { consoleEnabled } from '@/lib/env.ts';
 import { type ApiContext, signedIn } from './context.ts';
+import { isAdmin } from './is-admin.ts';
 
 /**
- * The market console's calls in the typed API (PLAN.md step 1.7c): admins only, through
- * `@hrizzup/markets`, whose database functions check the admins table themselves.
+ * The console's calls in the typed API (PLAN.md step 1.7c, kept for the agents' invites, agents and
+ * uploads): admins only, whose database functions check the admins table themselves.
  *
  * Everyone else gets exactly what an address the API doesn't have gives ("No such call", 404),
  * whether they're signed in or not, and whatever they sent, so the console's calls can't even be
@@ -19,38 +18,6 @@ import { type ApiContext, signedIn } from './context.ts';
 /** What anyone but an admin gets from the console's calls: the API's own "No such call". */
 export function noSuchCall(): ORPCError<'NOT_FOUND', unknown> {
   return new ORPCError('NOT_FOUND', { message: 'No such call' });
-}
-
-/** A refusal from the console's calls (or a busy database) as the API's answer. */
-export function toApiError(error: unknown): unknown {
-  if (error instanceof ConsoleError) {
-    switch (error.kind) {
-      case 'not_admin':
-        return noSuchCall();
-      case 'not_found':
-        // The database's own words: "No such market", or "No such perp".
-        return new ORPCError('NOT_FOUND', {
-          message: /^No such (market|perp)$/.test(error.message) ? error.message : 'No such market',
-        });
-      case 'conflict':
-        return new ORPCError('CONFLICT', { message: error.message });
-      case 'invalid':
-        return new ORPCError('BAD_REQUEST', { message: error.message });
-    }
-  }
-  if (error instanceof DatabaseBusyError) {
-    return new ORPCError('SERVICE_UNAVAILABLE', { message: 'The database is busy: try again' });
-  }
-  return error;
-}
-
-/** Runs one of the console's calls, turning its refusals into the API's answers. */
-export async function consoleCall<T>(work: () => Promise<T>): Promise<T> {
-  try {
-    return await work();
-  } catch (error) {
-    throw toApiError(error);
-  }
 }
 
 /** The admin making a console call: their account, and the database pool to run it on. */

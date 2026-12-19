@@ -47,7 +47,7 @@ export function signInTestEnabled(env: Env = process.env): boolean {
 }
 
 /**
- * The market console (its pages and its calls in the typed API) follows the same production rule
+ * The console (its pages and its calls in the typed API) follows the same production rule
  * as the sign-in routes: it exists everywhere except production until launch, and on production
  * it answers "not found" to everyone, admins included (PLAN.md step 1.7c).
  */
@@ -61,15 +61,6 @@ export function consoleEnabled(env: Env = process.env): boolean {
  * found, as bots' keys and the MCP server already are (production starts clean).
  */
 export function socialEnabled(env: Env = process.env): boolean {
-  return currentEnvironment(env) !== 'production';
-}
-
-/**
- * Test stories (a story and its updates made in the console, D4) are saved only off production, and
- * never on it: a record the code refuses before the database sees it (the database refuses too,
- * until its own switch is on, which only staging's setup script turns on).
- */
-export function testStoriesEnabled(env: Env = process.env): boolean {
   return currentEnvironment(env) !== 'production';
 }
 
