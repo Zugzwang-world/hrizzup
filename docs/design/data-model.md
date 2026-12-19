@@ -1,6 +1,6 @@
 # Phase 1's data model (P1.1)
 
-The expert's design note for TRACKER P1.1, written 19 December 2026 on `main` at `b0671ee` and revised the same day after its review. It designs Hrizzup's accounts (a person, a business, an organisation) and who may run each one, usernames, pages, the elements on them, links, show and hide, publishing, the shared store for elements that hold data, and what the machine-readable forms may use. The builder writes P1.2's migrations and tests from it. Anything it doesn't settle goes back to the expert and is never guessed. Later phases attach where sections 4.14 and 4.15 say, without rewriting what P1 builds.
+The expert's design note for TRACKER P1.1, written 19 December 2026 on `main` at `b0671ee`, revised the same day after its review, and again after P1.2b's timing missed `public_page`'s speed target (6.8; facts 24 to 26). It designs Hrizzup's accounts (a person, a business, an organisation) and who may run each one, usernames, pages, the elements on them, links, show and hide, publishing, the shared store for elements that hold data, and what the machine-readable forms may use. The builder writes P1.2's migrations and tests from it. Anything it doesn't settle goes back to the expert and is never guessed. Later phases attach where sections 4.14 and 4.15 say, without rewriting what P1 builds.
 
 PLAN.md wins any disagreement. Two places where this note reads PLAN.md and the coordinator's brief differently are named in section 13.
 
@@ -113,6 +113,22 @@ PLAN.md wins any disagreement. Two places where this note reads PLAN.md and the 
 21. **Which checks run** (`.github/scripts/affected.py`): a change to the root `turbo.json`, the lockfile, or a package the website or the app ships (both ship `@hrizzup/core`) counts as touching every part, so the Screen, Speed and App journeys checks run in full. **No check reaches staging's database except through the preview:** the Screen check gets no database address or password (`.github/workflows/checks.yml`, the Screen check's keys).
 22. **Public call shapes:** `product/packages/api` holds the one contract the website and the app use, with its `openapi.json`; the breaking-change check (`.github/scripts/api_breaking.py`) allows only additions within v1, against `main`'s file; the MCP server makes one tool from each published call of that contract, unless the call says `mcp: false` (`product/web/lib/mcp/server.ts`).
 23. **Purging from code:** `@vercel/functions` 3.11, a website dependency, exports `waitUntil`, `invalidateByTag` and `dangerouslyDeleteByTag`; the house's public reads use `invalidateByTag` (`product/web/lib/api/edge-cache.ts`).
+
+### Found when timing P1.2b (checked 19 December 2026 on the local database, PostgreSQL 17.11)
+
+24. **A connection's cached plan may work an expression out once per row.**
+    - PL/pgSQL keeps each statement's plan for the life of the connection. Its first five runs get custom plans, which see the variables' values, so an expression on them is worked out once, while planning. From the sixth run it may keep one generic plan, which works every expression out as it runs.
+    - Production's pooler (transaction mode) reuses connections, so real traffic runs the generic plan. `set plan_cache_mode = force_generic_plan` gives a connection that plan from its first call.
+    - In a generic plan, an expression in a per-row position (a select list, a `where`, a join condition, a `lateral` or correlated subquery, an aggregate's arguments) runs once per row. It runs more than once when the planner copies a `lateral` subquery's expression into each place that uses it: `public_page`'s `(ver.snapshot -> 'elements') -> ...` ran five times for each element it drew, once in the `where` and once for each of the four fields it fed.
+25. **A variable that takes a stored `jsonb` column holds a pointer to it, not the value.**
+    - In a function called from a query, `select v.* into ver`, `select v.snapshot into snap` and `snap := ver.snapshot` all keep the stored value's TOAST pointer. PostgreSQL copies the value itself into a variable only where the code may commit (a procedure). So every use of such a variable reads and unpacks the whole stored document again.
+    - A part taken with an operator (`select v.snapshot -> 'elements' into els`) is a value in memory.
+    - Measured: three uses after `select v.snapshot into snap` read the stored snapshot three times; three uses of `els` read it once.
+26. **The miss, measured** on one connection, a call per transaction, after `vacuum analyze`, with a 250-element page whose snapshot is 553 KB, on 3 links. Settings were one repeated letter (the builder's fixture) or hex that barely compresses.
+    - **`public_page` as first built:** 5 to 7 ms with custom plans, 135 to 245 ms with the generic plan. The generic plan read the stored snapshot 1,245 times a call on the root link (3 + 250 + 4 × 248, for 248 shown elements): 6,238 buffers when it compresses, 90,898 when it barely does. On a 120-element link it read it 599 times.
+    - **With 6.5's rule (15.4):** 3 reads a call (1 for a missing link), 2 to 9 ms in every plan mode, and a connection's first call under 16 ms.
+    - **Flat in every plan mode,** first calls included: `draft` 12 to 19 ms, `place_element` 4 to 11 ms, `publish` 18 to 32 ms, `set_shown` on a live element 1 to 8 ms, and `directory` under 1 ms after its first call (3 ms).
+    - **What doesn't fix it:** copying the snapshot into a variable first (`snap := ver.snapshot`) changes nothing (fact 25). Turning JIT off changes nothing. Pinning `force_custom_plan` on the function hides it (about 6.5 ms) by planning every statement on every call, and leaves the per-row work in the statement.
 
 ## 3. The model at a glance
 
@@ -561,7 +577,12 @@ None of these is needed by P1.4 or P1.5, and none forces a rewrite: each is a re
   - every function has `set search_path = ''` and names every object by schema;
   - in PL/pgSQL, a variable never shares a column's name: qualify arguments as `<function>.<argument>`, as the house does;
   - every trigger function, the guards included, is a helper: its name starts with `_` (`identity._accounts_guard()` runs the trigger `accounts_guard`), it is `security definer`, and it is never granted, here and in every later identity migration (fact 20; test 2 proves it);
-  - every `create function` is followed by a `comment on function` in plain words.
+  - every `create function` is followed by a `comment on function` in plain words;
+  - **the same large `jsonb` value is never read in a per-row position,** here and in every later migration (facts 24 and 25):
+    - **What counts.** A large value is a page snapshot, or anything that can be more than a few kilobytes. A per-row position is the select list, the `where`, a join condition, a `lateral` or correlated subquery, or an aggregate's arguments, in any statement over more than one row; rows of `jsonb_array_elements` and `jsonb_each` count. Each row's own columns are read once per row anyway, and are fine.
+    - **What to do.** Take the part a statement needs into a `jsonb` variable before it, with an operator, in the statement that reads the stored row (`select v.snapshot -> 'elements' into els from ...`), and use the variable per row. A set-returning function in the statement's own `from` (`jsonb_array_elements(links_doc)`) works its argument out once per statement, so that argument may read a variable; inside a `lateral` or correlated subquery it is per row.
+    - **What not to do.** Never take the stored column itself into a variable, or its row into a row variable, to read the large value more than once (`select v.* into ver`, `snap := ver.snapshot`). The variable holds a pointer, and every read unpacks the whole stored value again. Reading it once (`publish`'s comparison with the live snapshot) is fine.
+    - **How it is proved.** 6.8's way of timing is used for every call with a speed target, here and in every later milestone. Test 16 counts `public_page`'s reads of the stored snapshot, and every later call that answers rows drawn from a stored snapshot gets the same count.
 
 ### 5.2 `common`
 
@@ -1040,7 +1061,7 @@ Constraints:
 
 ### 6.5 Calls
 
-Each follows 5.5's order: who, replay, lock or resolve, replay again, `P0002` for a missing target, the role, validate, write, remember, answer. Every page write answers `"page": {"draft_revision"}` beside its own answer, and no answer carries settings, layouts or titles (5.5).
+Each follows 5.5's order: who, replay, lock or resolve, replay again, `P0002` for a missing target, the role, validate, write, remember, answer. Every page write answers `"page": {"draft_revision"}` beside its own answer, and no answer carries settings, layouts or titles (5.5). Every write also answers `"purge"` (4.12): written below without a value, it is `{"account": null, "names": [], "directory": false}` (`_no_purge()`), because any draft change leaves what visitors see alone; only `update_element` (a switch between for-you and public), `set_shown`, `publish` and `unpublish` can answer a real one.
 
 **Reads:**
 
@@ -1058,7 +1079,7 @@ Each follows 5.5's order: who, replay, lock or resolve, replay again, `P0002` fo
       - `layout`: an object passing `_layout_ok(_, 4096)`.
    2. A stale `settings_revision` gives `HZI05`.
    3. Update, `settings_revision + 1`, `_bump_draft`.
-   4. Answer `{"page": {"id", "settings_revision", "draft_revision"}}`.
+   4. Answer `{"page": {"id", "settings_revision", "draft_revision"}, "purge"}`.
 
 **Elements:**
 
@@ -1073,7 +1094,7 @@ Each follows 5.5's order: who, replay, lock or resolve, replay again, `P0002` fo
    2. Elements not removed on the page `>= elements_per_page_max` gives `HZI06` `elements`.
    3. `link_id` null means the root link. A link of another page gives `P0002`.
    4. Insert, then `_place(link, element, before_element_id, '{}')`. Bump unless `for_you`.
-   5. Answer `{"element": {"id", "revision"}, "placement": {"link_id", "position"}, "page": {"draft_revision"}}`.
+   5. Answer `{"element": {"id", "revision"}, "placement": {"link_id", "position"}, "page": {"draft_revision"}, "purge"}`.
 4. **`identity.update_element(request_id uuid, element_id uuid, revision integer, changes jsonb)`** (any role):
    1. Lock the page, then the element row (`for update`).
    2. A removed element gives `HZI10` `removed`.
@@ -1087,7 +1108,7 @@ Each follows 5.5's order: who, replay, lock or resolve, replay again, `P0002` fo
    2. Delete its placements, and `_renumber` each link they were on.
    3. If `_live_has`, set `removed_at`: it stays on the live page, can still be hidden at once, and goes at the next Publish or Unpublish. Otherwise delete the element (its entries go with it, P1.2c).
    4. Bump unless `for_you`.
-   5. Answer `{"element": {"id"}, "removed": "deleted" | "at_publish", "page": {"draft_revision"}}`. A retry after the element is gone gets this answer from the first replay.
+   5. Answer `{"element": {"id"}, "removed": "deleted" | "at_publish", "page": {"draft_revision"}, "purge"}`. The purge clears nothing even for a live element: it stays on the live page until the next Publish, and only a hide (`set_shown`) takes it off at once. A retry after the element is gone gets this answer from the first replay.
 6. **`identity.set_shown(request_id uuid, element_id uuid, shown boolean)`** (any role; removed elements too, so a removed element still live can be hidden at once):
    1. Update only when the value changes.
    2. When it changed and `_live_has`, the purge is `{"account": id, "names": [current name], "directory": false}`; otherwise it is empty.
@@ -1102,7 +1123,7 @@ Each follows 5.5's order: who, replay, lock or resolve, replay again, `P0002` fo
    3. The title is one line of at most 60 characters, or null. `listed` defaults to true.
    4. The position is the largest plus 1.
    5. `links_one_slug` gives `HZI08` `taken`. Bump.
-   6. Answer `{"link": {"id", "slug", "listed", "position"}, "page": {"draft_revision"}}`.
+   6. Answer `{"link": {"id", "slug", "listed", "position"}, "page": {"draft_revision"}, "purge"}`.
 8. **`identity.update_link(request_id uuid, link_id uuid, changes jsonb)`** (any role):
    1. `changes` holds one or more of:
       - `slug`, `title` and `listed`, checked as in 7;
@@ -1110,7 +1131,7 @@ Each follows 5.5's order: who, replay, lock or resolve, replay again, `P0002` fo
    2. On the root link, any of these gives `HZI07`.
    3. Renumber the links densely from 1, keeping the root at 0. Bump.
    4. Answer as `add_link`.
-9. **`identity.remove_link(request_id uuid, link_id uuid)`** (any role): the root gives `HZI07`. Delete (its placements go with it), renumber the links, bump. Answer `{"link": {"id"}, "removed": true, "page": {"draft_revision"}}`. A retry after the link is gone gets this answer from the first replay.
+9. **`identity.remove_link(request_id uuid, link_id uuid)`** (any role): the root gives `HZI07`. Delete (its placements go with it), renumber the links, bump. Answer `{"link": {"id"}, "removed": true, "page": {"draft_revision"}, "purge"}`. A retry after the link is gone gets this answer from the first replay.
 
 **Placements:**
 
@@ -1119,9 +1140,9 @@ Each follows 5.5's order: who, replay, lock or resolve, replay again, `P0002` fo
     - a removed element gives `HZI10` `removed`;
     - `before = element` answers as it is;
     - otherwise `_place`, and bump unless `for_you`;
-    - answer `{"link_id", "placements": [element ids in order], "page": {"draft_revision"}}`.
+    - answer `{"link_id", "placements": [element ids in order], "page": {"draft_revision"}, "purge"}`.
 11. **`identity.unplace_element(request_id uuid, link_id uuid, element_id uuid)`** (any role): delete, `_renumber`, bump unless `for_you`. Answer as `place_element`.
-12. **`identity.set_placement_layout(request_id uuid, link_id uuid, element_id uuid, layout jsonb)`** (any role): `_layout_ok(layout, 2048)` else 22023. Update, bump unless `for_you`. Answer `{"link_id", "element_id", "page": {"draft_revision"}}`.
+12. **`identity.set_placement_layout(request_id uuid, link_id uuid, element_id uuid, layout jsonb)`** (any role): `_layout_ok(layout, 2048)` else 22023. Update, bump unless `for_you`. Answer `{"link_id", "element_id", "page": {"draft_revision"}, "purge"}`.
 
 **Publishing:**
 
@@ -1148,15 +1169,19 @@ Each follows 5.5's order: who, replay, lock or resolve, replay again, `P0002` fo
        - none, `reserved`, `held` with no account, or `held` whose `held_until` has passed: `{"found": false, "reason": "no_name"}`;
        - `held` with an account, and still running: `{"found": false, "redirect": {"username": <its current name>, "link": slug}}`, or `no_name` if it has no current name.
     3. **The page:** no live version gives `{"found": false, "reason": "unpublished"}`.
-    4. **The link:** the snapshot's link whose slug `is not distinct from` the requested one, or `{"found": false, "reason": "no_link"}`.
+    4. **The link, reading the stored snapshot once for each part it needs** (5.1; facts 24 and 25):
+       - read the live version's `number`, `published_at` and `snapshot -> 'links'` in one statement, into variables (`ver_number`, `ver_at`, `links_doc`). The link is the one in `links_doc` whose slug `is not distinct from` the requested one, or `{"found": false, "reason": "no_link"}`;
+       - only then read `snapshot -> 'page'` and `snapshot -> 'elements'` in one statement, into `page_doc` and `els`;
+       - every later statement reads these variables, never the stored snapshot, and no variable or row variable holds the stored snapshot itself. So a call reads the stored snapshot three times (once for a missing link), whatever its number of elements;
+       - both statements see the same version: the call is `stable`, so its statements share one snapshot of the database, and a version never changes.
     5. **Withheld elements:** `withheld := array(select id from identity.page_elements where page_id = p.id and (not shown or kind = 'for_you'))`, by `page_elements_withheld`.
     6. **The answer:**
        - `{"found": true, "account": _account_view(a)`, with the current username;
-       - `"page": snapshot.page`;
+       - `"page": page_doc`;
        - `"link": {"slug", "title", "listed"}`;
-       - `"links": [{"slug", "title"} for each listed link in order]`;
-       - `"elements": [{"id", "element", "version", "kind", "settings", "layout"} for each of the link's placements, in order, whose element isn't withheld]`;
-       - `"version": {"number", "published_at"}}`.
+       - `"links": [{"slug", "title"} for each listed link in order]`, from `links_doc`;
+       - `"elements": [{"id", "element", "version", "kind", "settings", "layout"} for each of the link's placements, in order, whose element isn't withheld]`, each element looked up in `els` by its ID;
+       - `"version": {"number", "published_at"}}`, from `ver_number` and `ver_at`.
 16. **`identity.directory(after_account uuid, size integer)`** (stable):
     - `size` is 1 to 100, default 50;
     - it lists accounts with `listed` and `claimed_at is not null` that have a live page, newest account first, after the cursor;
@@ -1189,8 +1214,15 @@ That is 16 new calls, and 22 in `identity`.
 ### 6.8 Before opening
 
 - **Run the checks:** `infra/slots/slot db test` passes, and so does `pnpm check`.
-- **Record timings in the pull request,** on the slot's database with a page of 250 elements, each about 2 KB, on 3 links: `public_page`, `draft`, `publish` and `place_element`, from `explain (analyze, buffers)`.
-- **Targets:** under 20 ms for `public_page` and `place_element`, under 50 ms for `draft`, and under 300 ms for `publish`. A page of 20 elements should be well under a millisecond or two for each read. A miss goes back to the expert; it never loosens a limit.
+- **Record timings in the pull request,** on the slot's database with a page of 250 elements, each about 2 KB, on 3 links: `public_page` (on the root link and on another), `draft`, `publish` and `place_element`, from `explain (analyze, buffers)`.
+- **How to time.** A single call, or a fresh connection for each call, never sees the plan a pooled connection keeps (fact 24), so:
+  1. run `vacuum analyze` on `identity`'s tables first;
+  2. time each call on one connection, each call in its own transaction, in three runs of at least 12 calls: after `set plan_cache_mode = force_custom_plan`, after `set plan_cache_mode = force_generic_plan`, and with the default;
+  3. report, for each call and run, the first call and the worst call, each with its buffers. A generic-plan run far above the custom-plan run means a per-row read of a large value (5.1).
+
+  Every later milestone that records timings does the same.
+- **Targets:** under 20 ms for `public_page` and `place_element`, under 50 ms for `draft`, and under 300 ms for `publish`. Each applies to the worst call of all three runs, the first call included. A page of 20 elements should be well under a millisecond or two for each read.
+- **A miss** goes back to the expert. It never loosens a limit. It is never hidden by pinning a plan mode in a function's definition (`set plan_cache_mode`), which plans every statement on every call and leaves the per-row work in place: the statement is fixed instead (5.1).
 
 ## 7. The rules for P1.2c: the shared store
 
@@ -1362,6 +1394,7 @@ This lands in its own `[risky]` pull request, before the first element that hold
 | 56 | A signed-in visitor with no personal account writes an entry (P1.2c) | They write as an anonymous visitor, with a typed name and their visitor cookie |
 | 57 | An entry of an element whose record says only the page's people may read it (P1.2c) | Never in the public entries read or any form; in `entries_for_people` for the page's people |
 | 58 | A visitor's request names an entry key (P1.2c) | Ignored: the server derives the key from the record and the author |
+| 59 | A pooled connection that has run `public_page` more than five times, so it keeps a generic plan | As fast as its first five calls: each call reads the stored snapshot at most three times, whatever its number of elements (5.1; 6.5's 15.4; test 16) |
 
 ## 10. Tests that must exist
 
@@ -1536,6 +1569,14 @@ All pgTAP files go in `infra/supabase/tests/` in the house style:
     - **Who may call:** nobody signed in, and a key, may call `public_page` and `directory`.
     - **The members-only read:** `draft` gives a stranger 42501, and an editor gets everything, removed elements included.
     - **`directory`:** only listed, claimed and live accounts, newest first; the cursor pages through; the size is capped at 100.
+    - **Reads that don't grow with the page** (facts 24 and 25; edge case 59). These counts come last in the file, after `set local plan_cache_mode = force_generic_plan`, the plan a pooled connection keeps:
+      - **The fixture:** a new business account. It has 40 `for_visitors` elements, all on the root link, and a link `one` holding only the first. Element `i`'s settings are `{"tokens": {}, "slots": {"s": <the 30 values md5(i || '/' || g), g from 1 to 30, joined>}}`: 960 characters of hex, which barely compress. Then publish.
+      - **The count:** `pg_temp.snapshot_reads(query text) returns bigint` answers the blocks the query fetches from `identity.page_versions`' TOAST table: `pg_stat_get_xact_blocks_fetched(<its reltoastrelid>)` after `execute query`, minus before.
+      - **Assertion 1:** one read of the live snapshot (`select v.snapshot -> 'format'` from that page's live version) fetches at least one block. So the fixture's snapshot is stored out of line, and the count can see reads.
+      - **Assertion 2:** `public_page` on the root link (40 elements) fetches exactly as many blocks as on `one` (1 element).
+      - **Assertion 3:** `public_page` on the root link fetches at most three times one read.
+
+      The first version read the stored snapshot 203 times for this fixture (3 + 40 + 4 × 40) and 8 times for `one`, so it fails assertions 2 and 3. The test counts reads, not time, so it can't flake.
 17. **`identity_privacy.test.sql`:** for one page holding a for-you element, a hidden element, a removed element and a shown one, on two links:
     - the for-you element's ID appears in no version's snapshot;
     - the hidden and for-you IDs appear nowhere in `public_page`'s text for any link;
@@ -1607,8 +1648,11 @@ Each is already set to the recommendation; say if you want otherwise.
 - **For the founder's open questions,** each with a recommendation:
   - **Reclaiming dormant usernames:** recommended later, after launch, as a published policy (for example, no published page for a year and no sign-in). It needs the founder's word because it takes something from a person. Until then, one sign-in can block at most 224 names (edge case 52).
   - **A site page that needs a word someone already owns, after launch:** recommended to pick another word; taking a name back from a person is the founder's call, with notice to them.
-- **The local database:** it wasn't reachable in these sessions (the Docker daemon isn't running). The review's two proved findings and their fixes were reproduced on a throwaway local PostgreSQL 16 instead (fact 20; section 6.4, `_place`).
+- **The local database:** it wasn't reachable in these sessions (the Docker daemon isn't running). The review's two proved findings and their fixes were reproduced on a throwaway local PostgreSQL 16 instead (fact 20; section 6.4, `_place`). It was reachable for the timing in facts 24 to 26.
+- **P1.2b's speed miss is ruled** (6.8; facts 24 to 26):
+  - the builder changes `public_page` as 6.5's 15.4 says, adds test 16's read counts, and times as 6.8 says;
+  - nothing else in either identity migration reads the same large value per row. `_live_has` and `publish` read the live snapshot once a call. `_snapshot`, `draft`, `_settings_ok`, the placement and link calls and every P1.2a call read only each row's own values, or inputs a call reads once.
 
 ## 14. Advisor
 
-The advisor (Fable 5.2) wasn't available in this cloud session, for the first version or for this revision (no advisor tool was loaded), so it wasn't consulted and nothing changed because of it. The coordinator's own advisor moments, before committing to this design, cover it.
+The advisor (Fable 5.2) wasn't available in this cloud session, for the first version or for this revision (no advisor tool was loaded), so it wasn't consulted and nothing changed because of it. The coordinator's own advisor moments, before committing to this design, cover it. The same holds for the ruling on P1.2b's speed miss (facts 24 to 26): no advisor tool was loaded in that session either.

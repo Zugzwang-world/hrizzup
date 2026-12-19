@@ -4,7 +4,7 @@ import pg from 'pg';
 import { afterAll, beforeAll, describe, expect, it } from 'vitest';
 
 /**
- * The accounts' calls at the same moment, on the real database (data model, section 10, test 11). Every call goes through
+ * The accounts' and the pages' calls at the same moment, on the real database (data model, section 10, tests 11 and 19). Every call goes through
  * `@hrizzup/db`'s `transaction()`, so each commits for real as the app's role (`hrizzup_app`) with the claims set, the way
  * the server's do: the deferred owner check fires at that commit, as that role. The sign-ins these make are deleted at the
  * end, and with them every account they made (the backstop trigger).
@@ -40,7 +40,12 @@ function username(prefix: string): string {
   return `${prefix}${randomUUID().replaceAll('-', '').slice(0, 12)}`;
 }
 
-type Answer = { account: { id: string; username: string }; purge: { names: string[] } };
+type Answer = {
+  account: { id: string; username: string };
+  page: { id: string };
+  root_link: { id: string };
+  purge: { names: string[] };
+};
 
 /**
  * One `create_account` call in its own transaction. `afterWrite` runs inside that transaction right after the call
@@ -310,5 +315,249 @@ describe("deleting a business owner's sign-in", () => {
       [name],
     );
     expect(held).toEqual([{ state: 'held' }]);
+  });
+});
+
+/** A call of the pages' set, in its own transaction as `who`; `afterWrite` is for `raceTwo`, as for `createAccount`. */
+function callAs<T = unknown>(
+  who: string,
+  call: string,
+  params: unknown[],
+  afterWrite?: () => Promise<void>,
+): Promise<T> {
+  return transaction(
+    pool,
+    async (tx) => {
+      const result = await tx.query<{ answer: T }>(`select ${call} as answer`, params);
+      await afterWrite?.();
+      return result.rows[0]?.answer as T;
+    },
+    { account: who, lockTimeoutMs: 10_000 },
+  );
+}
+
+type Fixture = { who: string; account: string; page: string; root: string };
+
+/** A sign-in with a business account of its own, which has its page and its root link. */
+async function pageOf(label: string): Promise<Fixture> {
+  const who = await signIn(label);
+  const made = await createAccount(who, randomUUID(), 'business', username(label));
+  return { who, account: made.account.id, page: made.page.id, root: made.root_link.id };
+}
+
+const settingsOf = (value: string) => JSON.stringify({ tokens: {}, slots: { a: value, b: value } });
+
+/** Adds an element to the page's root link: its ID. */
+async function addElement(fx: Fixture, key: string, value: string): Promise<string> {
+  const answer = await callAs<{ element: { id: string } }>(
+    fx.who,
+    'identity.add_element($1, $2, $3, 1, $4, $5::jsonb, null, null)',
+    [randomUUID(), fx.page, key, 'for_visitors', settingsOf(value)],
+  );
+  return answer.element.id;
+}
+
+async function draftRevision(page: string): Promise<number> {
+  const { rows } = await admin.query(
+    'select draft_revision as n from identity.pages where id = $1',
+    [page],
+  );
+  return rows[0].n;
+}
+
+const publish = (fx: Fixture, revision: number, afterWrite?: () => Promise<void>) =>
+  callAs(fx.who, 'identity.publish($1, $2, $3)', [randomUUID(), fx.page, revision], afterWrite);
+
+const updateSettings = (
+  fx: Fixture,
+  element: string,
+  revision: number,
+  value: string,
+  afterWrite?: () => Promise<void>,
+) =>
+  callAs(
+    fx.who,
+    'identity.update_element($1, $2, $3, $4::jsonb)',
+    [randomUUID(), element, revision, JSON.stringify({ settings: JSON.parse(settingsOf(value)) })],
+    afterWrite,
+  );
+
+/** The slots of an element in the page's live version: what a visitor would be given. */
+async function liveSlots(page: string, element: string): Promise<Record<string, string> | null> {
+  const { rows } = await admin.query(
+    `select v.snapshot -> 'elements' -> $2 -> 'settings' -> 'slots' as slots
+     from identity.pages p join identity.page_versions v on v.id = p.live_version_id where p.id = $1`,
+    [page, element],
+  );
+  return rows[0]?.slots ?? null;
+}
+
+describe('placing elements at the same moment', () => {
+  it('20 place_element calls on one link: the positions end dense and unique', async () => {
+    const fx = await pageOf('place');
+    const link = await callAs<{ link: { id: string } }>(
+      fx.who,
+      'identity.add_link($1, $2, $3, null, true)',
+      [randomUUID(), fx.page, 'crowd'],
+    );
+    const elements: string[] = [];
+    for (let i = 0; i < 20; i++) {
+      elements.push(await addElement(fx, `audio/place-${i}`, `v${i}`));
+    }
+    const results = await Promise.allSettled(
+      elements.map((element) =>
+        callAs(fx.who, 'identity.place_element($1, $2, $3, null)', [
+          randomUUID(),
+          link.link.id,
+          element,
+        ]),
+      ),
+    );
+    expect(results.map(refusal).filter((r) => r !== null)).toEqual([]);
+    const { rows } = await admin.query(
+      'select element_id, position from identity.placements where link_id = $1 order by position',
+      [link.link.id],
+    );
+    expect(rows.map((row) => row.position)).toEqual(Array.from({ length: 20 }, (_, i) => i));
+    expect(new Set(rows.map((row) => row.element_id))).toEqual(new Set(elements));
+  });
+});
+
+describe('publishing while an element changes', () => {
+  it('the change commits first: the publish, which read the draft before it, gets HZI05 and writes no version', async () => {
+    const fx = await pageOf('pubafter');
+    const element = await addElement(fx, 'audio/pub-a', 'old');
+    const before = await draftRevision(fx.page);
+    const race = raceTwo();
+    const change = updateSettings(fx, element, 1, 'new', () => race.holdOpen());
+    const results = await Promise.allSettled([
+      change,
+      race.startSecond(change, () => publish(fx, before)),
+    ]);
+    expect(race.sawWait()).toBe(true);
+    expect(results[0]?.status).toBe('fulfilled');
+    expect(refusal(results[1] as PromiseSettledResult<unknown>)).toEqual({
+      code: 'HZI05',
+      detail: String(await draftRevision(fx.page)),
+      hint: undefined,
+    });
+    const { rows } = await admin.query(
+      'select count(*)::int as n from identity.page_versions where page_id = $1',
+      [fx.page],
+    );
+    expect(rows[0].n).toBe(0);
+  });
+
+  it('the publish commits first: the version holds the element whole as it was, and the change then applies', async () => {
+    const fx = await pageOf('pubfirst');
+    const element = await addElement(fx, 'audio/pub-b', 'old');
+    const before = await draftRevision(fx.page);
+    const race = raceTwo();
+    const publishing = publish(fx, before, () => race.holdOpen());
+    const results = await Promise.allSettled([
+      publishing,
+      race.startSecond(publishing, () => updateSettings(fx, element, 1, 'new')),
+    ]);
+    expect(race.sawWait()).toBe(true);
+    expect(results.map((r) => r.status)).toEqual(['fulfilled', 'fulfilled']);
+    expect(await liveSlots(fx.page, element)).toEqual({ a: 'old', b: 'old' });
+    const { rows } = await admin.query(
+      "select settings -> 'slots' as slots from identity.page_elements where id = $1",
+      [element],
+    );
+    expect(rows[0].slots).toEqual({ a: 'new', b: 'new' });
+  });
+
+  it('at the same moment, again and again: the version holds the change whole or the publish gets HZI05, never half', async () => {
+    const fx = await pageOf('publoop');
+    const element = await addElement(fx, 'audio/pub-c', 'start');
+    let previous = 'start';
+    let published = 0;
+    let refused = 0;
+    for (let i = 0; i < 8; i++) {
+      const value = `round-${i}`;
+      const revision = i + 1;
+      const before = await draftRevision(fx.page);
+      const [change, publishing] = await Promise.allSettled([
+        updateSettings(fx, element, revision, value),
+        publish(fx, before),
+      ]);
+      expect(change?.status).toBe('fulfilled');
+      if (publishing?.status === 'rejected') {
+        expect(refusal(publishing)?.code).toBe('HZI05');
+        refused += 1;
+      } else {
+        published += 1;
+        const slots = await liveSlots(fx.page, element);
+        expect(slots?.a).toBe(slots?.b);
+        expect([previous, value]).toContain(slots?.a);
+      }
+      previous = value;
+    }
+    expect(published + refused).toBe(8);
+  });
+});
+
+describe('showing and hiding at the same moment', () => {
+  it('two set_shown calls: the last to commit wins, either way round', async () => {
+    const fx = await pageOf('shown');
+    const element = await addElement(fx, 'audio/shown-a', 'x');
+    for (const [first, second] of [
+      [false, true],
+      [true, false],
+    ] as const) {
+      const race = raceTwo();
+      const one = callAs(
+        fx.who,
+        'identity.set_shown($1, $2, $3)',
+        [randomUUID(), element, first],
+        () => race.holdOpen(),
+      );
+      const results = await Promise.allSettled([
+        one,
+        race.startSecond(one, () =>
+          callAs(fx.who, 'identity.set_shown($1, $2, $3)', [randomUUID(), element, second]),
+        ),
+      ]);
+      expect(race.sawWait()).toBe(true);
+      expect(results.map((r) => r.status)).toEqual(['fulfilled', 'fulfilled']);
+      const { rows } = await admin.query('select shown from identity.page_elements where id = $1', [
+        element,
+      ]);
+      expect(rows[0].shown).toBe(second);
+    }
+  });
+});
+
+describe('removing a link at the same moment', () => {
+  it('two copies of one remove_link request: both answer the same, and the link is removed once', async () => {
+    const fx = await pageOf('remove');
+    const link = await callAs<{ link: { id: string } }>(
+      fx.who,
+      'identity.add_link($1, $2, $3, null, true)',
+      [randomUUID(), fx.page, 'gone'],
+    );
+    const requestId = randomUUID();
+    const remove = (afterWrite?: () => Promise<void>) =>
+      callAs(fx.who, 'identity.remove_link($1, $2)', [requestId, link.link.id], afterWrite);
+    const race = raceTwo();
+    const firstCall = remove(() => race.holdOpen());
+    const [first, second] = await Promise.all([
+      firstCall,
+      race.startSecond(firstCall, () => remove()),
+    ]);
+    expect(race.sawWait()).toBe(true);
+    expect(second).toEqual(first);
+    expect(first).toMatchObject({ link: { id: link.link.id }, removed: true });
+    const { rows: gone } = await admin.query(
+      'select count(*)::int as n from identity.links where id = $1',
+      [link.link.id],
+    );
+    expect(gone[0].n).toBe(0);
+    const { rows: stored } = await admin.query(
+      "select count(*)::int as n from common.requests where actor = $1 and request_id = $2 and call = 'identity.remove_link'",
+      [fx.who, requestId],
+    );
+    expect(stored[0].n).toBe(1);
   });
 });

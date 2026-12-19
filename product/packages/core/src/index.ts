@@ -16,3 +16,4 @@ export {
   unreadable,
 } from './readable-text.ts';
 export { reservedNames } from './reserved-names.ts';
+export { reservedSlugs } from './reserved-slugs.ts';
