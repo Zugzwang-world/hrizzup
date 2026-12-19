@@ -2,21 +2,21 @@
 
 **This brief replaces Claude Code's report:** read it after **Sync now** instead of asking the founder for one, and attach the files under "Read for detail" from GitHub for more.
 
-> Rewritten 19 December 2026 in the reset's code-removal pull request, after the founder locked the new product. PLAN.md wins any disagreement.
+> Rewritten 19 December 2026 in the reset's database pull request (M2), after the founder locked the new product. PLAN.md wins any disagreement.
 
 **Hrizzup** is where a person, a business or an organisation builds a living identity page in their own style, at `hrizzup.com/username`. They build it from a curated library of elements with step-by-step guidance, customise it with their own AI, and any platform or agent can read it. What is on a page places its owner in communities, and a light agent makes introductions. The first build (news, prediction markets, the Bitcoin perp) is retired and archived in the repository `hrizzup-v1` (you make it private; see For the founder).
 
 ## Where things stand
 
-- **The reset (Phase 0) is under way.** The first build is archived, its scheduled jobs are stopping, and its code is removed. Its database tables go in one more step.
+- **The reset (Phase 0) is nearly done.** The first build is archived, its scheduled jobs are stopped, and its code and database tables are removed. Left: the build's skill files and your test run 0.
 - **What stays on staging** (`staging.hrizzup.com`, Mumbai) is the new product's base: sign-in (Google, and email codes with the bot check), API keys, agent keys, agents joining with an invite and being claimed by their owner, invites, media uploads with their checks, the admin console (agents and invites), the typed API (`/api/v1`, its docs, `llms.txt`, `skill.md`), the MCP server, and the app's sign-in shell. Production is still a quiet twin showing the holding page.
 
 ## Phase 0 progress
 
 - **This session (the reset):**
   - The archive is done.
-  - Stopping the old jobs has merged ([#220](https://github.com/Zugzwang-world/hrizzup/pull/220)). The code removal ([#221](https://github.com/Zugzwang-world/hrizzup/pull/221)) follows straight after.
-  - Next: the old database's removal (M2), the build's skill files, then your test run 0.
+  - Stopping the old jobs ([#220](https://github.com/Zugzwang-world/hrizzup/pull/220)), the code removal ([#221](https://github.com/Zugzwang-world/hrizzup/pull/221)) and the old database's removal ([#224](https://github.com/Zugzwang-world/hrizzup/pull/224)) have merged.
+  - Next: the build's skill files, then your test run 0.
 
 ## Decisions in force
 
@@ -51,12 +51,13 @@
   - The news, trading and reader parts of the website and the API are gone.
   - The API keeps 28 calls. New keys are read-only, and old trade keys still work as read keys.
   - Tests went only with the code they tested. Three "found something" floor checks became exact-set checks, which are stricter.
+- **The old database is retired** ([#224](https://github.com/Zugzwang-world/hrizzup/pull/224)): the first build's tables, functions and schemas are gone, and a guard inside the change proves only the kept set remains. The flaky console test that failed by a microsecond is fixed at its cause.
+- **The app's bot-check page is back under its download budget:** Cloudflare's widget had grown it past 500 KB, so the display font is no longer preloaded on pages that don't show it (485.9 KB now; the budget is unchanged).
 - **PLAN.md and TRACKER.md are new.** The first build's plan, tracker and status are kept in `docs/history/`.
 
 ## Open questions
 
-- **When to remove the old database tables (M2).** Recommendation: as soon as staging is green after the code removal. The design is ready (`docs/reset/database.md`).
-- **Retired keys in Doppler** (`PERP_JOBS_SECRET` and the two Workers AI keys). Recommendation: after M2, a session on the Mac removes them from staging, and you remove them from production (see For the founder). Only then do they leave the key list.
+- **Retired keys in Doppler** (`PERP_JOBS_SECRET` and the two Workers AI keys). M2 has merged, so: a session on the Mac removes them from staging, and you remove them from production (see For the founder). Only then do they leave the key list.
 - **The Vercel firewall's four rules for the retired jobs.** Recommendation: remove them at the first release, through the pipeline, because they cover production too.
 - **Cloudflare's bot-check widget is outgrowing its page's download budget.** The app's bot-check page went from 416.5 KB to 500.8 KB in a month (budget 500 KB) with none of our code changed. Pull request #221 cut about 15 KB of our own. Recommendation: keep the budget as it is for now. If the widget grows past it again, the choice is yours, because it changes how a budget counts: either count the bot-check widget apart from the page's own weight (recommended), or switch the app to a lighter bot check.
 - **Renaming the kept `social` and `agreement` database schemas.** Recommendation: do both together once the new data model (P1.1) names them.
@@ -66,16 +67,15 @@
 - **Make `hrizzup-v1` private and archive it:** on GitHub, open the repository's Settings, then Danger Zone, then Change visibility, then Make private, and then Archive this repository.
 - **Update this Claude project's instructions.** They still describe the news app. Recommendation: replace "What Hrizzup is" and the three-projects sections with PLAN.md section 1. Claude Code can draft the text.
 - **Retire the Sourcing and News Desk Claude projects,** whose briefs were deleted in this reset.
-- **After M2, delete `PERP_JOBS_SECRET`, `WORKERS_AI_ACCOUNT_ID` and `WORKERS_AI_TOKEN` from Doppler `prd`.**
-- **Your test run 0, once M2 has merged:** `docs/testing/p0.md`, which takes about 20 minutes.
+- **Delete `PERP_JOBS_SECRET`, `WORKERS_AI_ACCOUNT_ID` and `WORKERS_AI_TOKEN` from Doppler `prd`** (M2 has merged): in Doppler, open the project `hrizzup`, then the config `prd`, and delete each of the three.
+- **Your test run 0:** `docs/testing/p0.md`, about 20 minutes on staging.
 
 ## What's next
 
-1. Merge the code removal ([#221](https://github.com/Zugzwang-world/hrizzup/pull/221)) and check staging.
-2. M2, the old database's removal.
-3. The build's skill files.
-4. Your test run 0.
-5. Phase 1 starts with the data model's design: accounts, usernames, pages, elements and links.
+1. The build's skill files.
+2. Your test run 0.
+3. The retired keys leave Doppler and the key list.
+4. Phase 1 starts with the data model's design: accounts, usernames, pages, elements and links.
 
 ## Read for detail
 
