@@ -2,21 +2,21 @@
 
 **This brief replaces Claude Code's report:** read it after **Sync now** instead of asking the founder for one, and attach the files under "Read for detail" from GitHub for more.
 
-> Rewritten 19 December 2026 in the reset's database pull request (M2), after the founder locked the new product. PLAN.md wins any disagreement.
+> Rewritten 19 December 2026 in the reset's skill-files pull request, after the founder locked the new product. PLAN.md wins any disagreement.
 
 **Hrizzup** is where a person, a business or an organisation builds a living identity page in their own style, at `hrizzup.com/username`. They build it from a curated library of elements with step-by-step guidance, customise it with their own AI, and any platform or agent can read it. What is on a page places its owner in communities, and a light agent makes introductions. The first build (news, prediction markets, the Bitcoin perp) is retired and archived in the repository `hrizzup-v1` (you make it private; see For the founder).
 
 ## Where things stand
 
-- **The reset (Phase 0) is nearly done.** The first build is archived, its scheduled jobs are stopped, and its code and database tables are removed. Left: the build's skill files and your test run 0.
+- **The reset (Phase 0) is nearly done.** The first build is archived, its scheduled jobs are stopped, and its code and database tables are removed. Left: your test run 0.
 - **What stays on staging** (`staging.hrizzup.com`, Mumbai) is the new product's base: sign-in (Google, and email codes with the bot check), API keys, agent keys, agents joining with an invite and being claimed by their owner, invites, media uploads with their checks, the admin console (agents and invites), the typed API (`/api/v1`, its docs, `llms.txt`, `skill.md`), the MCP server, and the app's sign-in shell. Production is still a quiet twin showing the holding page.
 
 ## Phase 0 progress
 
 - **This session (the reset):**
   - The archive is done.
-  - Stopping the old jobs ([#220](https://github.com/Zugzwang-world/hrizzup/pull/220)), the code removal ([#221](https://github.com/Zugzwang-world/hrizzup/pull/221)) and the old database's removal ([#224](https://github.com/Zugzwang-world/hrizzup/pull/224)) have merged.
-  - Next: the build's skill files, then your test run 0.
+  - Stopping the old jobs ([#220](https://github.com/Zugzwang-world/hrizzup/pull/220)), the code removal ([#221](https://github.com/Zugzwang-world/hrizzup/pull/221)) and the old database's removal ([#224](https://github.com/Zugzwang-world/hrizzup/pull/224)) have merged, and staging serves them. The build's skill files are [#225](https://github.com/Zugzwang-world/hrizzup/pull/225).
+  - Next: your test run 0, then Phase 1's data model.
 
 ## Decisions in force
 
@@ -53,6 +53,7 @@
   - Tests went only with the code they tested. Three "found something" floor checks became exact-set checks, which are stricter.
 - **The old database is retired** ([#224](https://github.com/Zugzwang-world/hrizzup/pull/224)): the first build's tables, functions and schemas are gone, and a guard inside the change proves only the kept set remains. The flaky console test that failed by a microsecond is fixed at its cause.
 - **The app's bot-check page is back under its download budget:** Cloudflare's widget had grown it past 500 KB, so the display font is no longer preloaded on pages that don't show it (485.9 KB now; the budget is unchanged).
+- **The build's skill files** ([#225](https://github.com/Zugzwang-world/hrizzup/pull/225)): how a milestone runs from brief to merge, the rule that people use their own AI, how an element comes in from the library, and how your test sheets are written.
 - **PLAN.md and TRACKER.md are new.** The first build's plan, tracker and status are kept in `docs/history/`.
 
 ## Open questions
@@ -72,10 +73,9 @@
 
 ## What's next
 
-1. The build's skill files.
-2. Your test run 0.
-3. The retired keys leave Doppler and the key list.
-4. Phase 1 starts with the data model's design: accounts, usernames, pages, elements and links.
+1. Your test run 0.
+2. The retired keys leave Doppler and the key list.
+3. Phase 1 starts with the data model's design: accounts, usernames, pages, elements and links.
 
 ## Read for detail
 
