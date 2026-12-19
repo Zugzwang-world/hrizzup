@@ -23,7 +23,7 @@ select is_empty($$
     select o.fn, m[1] as nsp, m[2] as obj
     from ours o,
          regexp_matches(o.prosrc, '\m(social|keys|admin|private|agreement|auth_hooks|ledger|markets|trading|perps|'
-                                  'prices|market_data|content|intake)\.([a-z_][a-z0-9_]*)', 'g') as m
+                                  'prices|market_data|content|intake|identity|common)\.([a-z_][a-z0-9_]*)', 'g') as m
   )
   select distinct fn || ' names ' || nsp || '.' || obj
   from named
