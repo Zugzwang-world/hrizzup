@@ -10,7 +10,7 @@ begin;
 create extension if not exists pgtap with schema extensions;
 set local search_path = extensions, public;
 
-select plan(30);
+select plan(31);
 
 -- What a statement fails with: its SQLSTATE and the constraint it names, or 'ok'.
 create function pg_temp.refuses(query text)
@@ -203,6 +203,14 @@ select is(
 select ok(
   (select bool_and(uuid_extract_version(i.id) = 7) from (select social._uuid7() as id from generate_series(1, 200)) i),
   'the default ID is a version 7 UUID, every time'
+);
+-- The time is read from the ID's first 48 bits, its milliseconds since 1970 (Postgres 17's uuid_extract_timestamp
+-- answers null for a version 7 UUID; 18's would answer).
+select ok(
+  (select to_timestamp((('x' || left(replace(i.id::text, '-', ''), 12))::bit(48)::bigint) / 1000.0)
+            between clock_timestamp() - interval '1 second' and clock_timestamp() + interval '1 second'
+   from (select social._uuid7() as id) i),
+  'and it carries the time it was made: within a second of now, not before or after'
 );
 
 -- Append-only ---------------------------------------------------------------------------------------------------
