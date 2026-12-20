@@ -142,8 +142,11 @@ async function withinASecond<T>(work: Promise<T>): Promise<T | null> {
   }
 }
 
-/** Counts one call for `id` against `limit`, or lets it through where it can't be counted. */
-async function count(
+/**
+ * Counts one call for `id` against `limit`, or lets it through where it can't be counted. Identity's limits count the
+ * same way (`lib/identity/limits.ts`).
+ */
+export async function count(
   id: string,
   limit: Counter | null,
   now: () => number = Date.now,

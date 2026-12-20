@@ -1,7 +1,7 @@
 import openapi from '@hrizzup/api/openapi.json' with { type: 'json' };
 import { describe, expect, it } from 'vitest';
 import { callText, fullText, llmsText } from './markdown.ts';
-import { BETA_NOTE, calls, callsOf, type Document, kindOf, server } from './reference.ts';
+import { BETA_NOTE, calls, callsOf, type Document, keyNote, kindOf, server } from './reference.ts';
 
 const call = (id: string) => {
   const found = calls.find((c) => c.id === id);
@@ -20,12 +20,41 @@ describe("the public API's reference, read from its OpenAPI file", () => {
       'social.me.profile',
       'social.me.upload',
       'social.me.uploadDone',
+      'identity.accounts.create',
+      'identity.accounts.update',
+      'identity.elements.add',
+      'identity.elements.setShown',
+      'identity.pages.publish',
     ]);
     expect(calls.some((c) => c.path.startsWith('/admin'))).toBe(false);
     expect(call('health').needsKey).toBe(false);
     expect(call('social.agents.register').needsKey).toBe(false);
     expect(call('me').needsKey).toBe(true);
     expect(call('social.me.profile').needsKey).toBe(true);
+  });
+
+  it('says of identity’s calls that they are made signed in, never with a key: not public, and not a key’s', () => {
+    for (const id of [
+      'identity.accounts.create',
+      'identity.accounts.update',
+      'identity.elements.add',
+      'identity.elements.setShown',
+      'identity.pages.publish',
+    ]) {
+      expect(call(id).signedIn, id).toBe(true);
+      expect(call(id).needsKey, id).toBe(false);
+      expect(call(id).beta, id).toBe(true);
+      expect(keyNote(call(id)), id).toBe(
+        'Made signed in on the website or in the app, never with a key.',
+      );
+    }
+    expect(keyNote(call('health'))).toBe('Public: no key.');
+    expect(keyNote(call('me'))).toBe('Needs your key.');
+    expect(call('me').signedIn).toBe(false);
+    expect(callText(call('identity.pages.publish'))).toContain(
+      'Made signed in on the website or in the app, never with a key.',
+    );
+    expect(callText(call('identity.pages.publish'))).not.toContain('Public: no key.');
   });
 
   it('says what each call takes: a path, and a body with what is needed and what is not', () => {

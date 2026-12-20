@@ -5,7 +5,7 @@ import { BetaLabel } from '@/components/docs/beta.ts';
 import { GuideBlock } from '@/components/docs/guide-block.tsx';
 import { SiteFooter, SiteHeader } from '@/components/site-shell.tsx';
 import { guide, OVERVIEW, site } from '@/lib/api-docs/guide.ts';
-import { calls, server, title, version } from '@/lib/api-docs/reference.ts';
+import { calls, keyNote, server, title, version } from '@/lib/api-docs/reference.ts';
 import { apiDocsEnabled } from '@/lib/env.ts';
 
 export const metadata: Metadata = {
@@ -78,7 +78,7 @@ export default function ApiDocs() {
                   </Link>
                   <BetaLabel call={call} />
                   <span className="block text-sm text-muted">
-                    {call.summary}. {call.needsKey ? 'Needs your key.' : 'Public: no key.'}
+                    {call.summary}. {keyNote(call)}
                   </span>
                 </li>
               ))}

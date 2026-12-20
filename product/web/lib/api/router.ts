@@ -8,6 +8,7 @@ import {
 } from '@/lib/health/checks.ts';
 import { appAuthSettings, appEmailCode } from './auth.ts';
 import { api } from './base.ts';
+import { identityRoutes } from './identity.ts';
 import { createKey, keysSetUp, listKeys, revokeKey } from './keys.ts';
 import { databasePool, person, withinReadLimit } from './person.ts';
 import { socialRoutes } from './social/index.ts';
@@ -70,6 +71,9 @@ export const router = api.router({
   // Social's calls: one file to an area (social/index.ts).
   social: socialRoutes.social,
   owner: socialRoutes.owner,
+
+  // Identity's calls: signed in, never with a key (identity.ts).
+  identity: identityRoutes.identity,
 
   // The keys' calls need a signed-in session, never a key (person(…, 'session')).
   keys: {

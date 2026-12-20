@@ -1,4 +1,4 @@
-import type { Call, Field } from '@/lib/api-docs/reference.ts';
+import { type Call, type Field, keyNote } from '@/lib/api-docs/reference.ts';
 import { BetaNote } from './beta.ts';
 
 /** One call of the public API, as its docs page shows it: what it takes, answers and refuses. */
@@ -28,7 +28,7 @@ export function CallEntry({ call }: { call: Call }) {
     <article id={call.id} className="space-y-4">
       <h1 className="font-mono text-3xl font-semibold wrap-anywhere">{`${call.method} ${call.path}`}</h1>
       <p>
-        {call.summary}. <strong>{call.needsKey ? 'Needs your key.' : 'Public: no key.'}</strong>
+        {call.summary}. <strong>{keyNote(call)}</strong>
       </p>
       <BetaNote call={call} />
       <Fields heading="In the address" fields={call.takes.path} />

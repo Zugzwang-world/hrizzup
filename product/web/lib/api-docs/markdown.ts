@@ -5,6 +5,7 @@ import {
   type Call,
   calls,
   type Field,
+  keyNote,
   server,
   title,
   version,
@@ -47,7 +48,7 @@ export function callText(c: Call): string {
   const parts = [
     `### ${c.method} ${c.path}`,
     ...(c.beta ? [`**${BETA_LABEL}.** ${BETA_NOTE}`] : []),
-    `${c.summary}. ${c.needsKey ? 'Needs your key.' : 'Public: no key.'} (\`${c.id}\`)`,
+    `${c.summary}. ${keyNote(c)} (\`${c.id}\`)`,
     fields('Path:', c.takes.path),
     fields('Query:', c.takes.query),
     ...c.takes.body.map((variant) =>

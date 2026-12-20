@@ -327,13 +327,16 @@ describe('social’s calls follow their live marks', () => {
     expect(
       TOOLS.filter((tool) => isSocialCall(tool.path)).map((tool) => tool.path.join('.')),
     ).toEqual(expected);
-    // The tools outside social: published, health apart.
+    // The tools outside social: published, health apart, and none kept out of MCP (`mcp: false`: identity's
+    // calls are made signed in, never with a key, so a tool could only ever be refused).
     const others = all.filter(
       ([name, procedure]) =>
         !/^(admin|auth|keys|owner|health|social)\b/.test(name) &&
-        procedure['~orpc'].meta.live !== false,
+        procedure['~orpc'].meta.live !== false &&
+        procedure['~orpc'].meta.mcp !== false,
     );
     expect(others.map(([name]) => name)).toEqual(['me']);
+    expect(TOOLS.some((tool) => tool.path[0] === 'identity')).toBe(false);
     expect(TOOLS.length).toBe(others.length + expected.length);
     // Never the console's or the owner's, whatever their live mark.
     for (const tool of TOOLS) expect(['admin', 'owner']).not.toContain(tool.path[0]);
