@@ -2,22 +2,22 @@
 
 **This brief replaces Claude Code's report:** read it after **Sync now** instead of asking the founder for one, and attach the files under "Read for detail" from GitHub for more.
 
-> Rewritten 20 December 2026 in P1.4b's pull request (pages at `hrizzup.com/username`), after the founder locked the new product. PLAN.md wins any disagreement.
+> Rewritten 20 December 2026 in P1.5's pull request (pages that AI agents can read), after the founder locked the new product. PLAN.md wins any disagreement.
 
 **Hrizzup** is where a person, a business or an organisation builds a living identity page in their own style, at `hrizzup.com/username`. They build it from a curated library of elements with step-by-step guidance, customise it with their own AI, and any platform or agent can read it. What is on a page places its owner in communities, and a light agent makes introductions. The first build (news, prediction markets, the Bitcoin perp) is retired and archived in the repository `hrizzup-v1` (you make it private; see For the founder).
 
 ## Where things stand
 
 - **The reset (Phase 0) is done** apart from your test run 0: the first build is archived, its jobs stopped, its code and database tables removed.
-- **Phase 1 (identity and pages) has started.** Its data model is designed; accounts, usernames, elements, links and publishing are in the database; the first eight library elements draw safely, checked at every width in both browser engines; and public pages at `hrizzup.com/username` work: staging makes three made-up sample pages for itself, and serves each as a ready-made copy cleared within about 2 seconds of a change. The machine-readable versions (P1.5) come next, then your test run 1.
+- **Phase 1 (identity and pages) has started.** Its data model is designed; accounts, usernames, elements, links and publishing are in the database; the first eight library elements draw safely, checked at every width in both browser engines; and public pages at `hrizzup.com/username` work: staging makes three made-up sample pages for itself, and serves each as a ready-made copy cleared within about 2 seconds of a change. Every page now also has a version AI agents read (P1.5): a text version at `/<name>.md`, labels search engines read, and two keyless MCP tools. Your test run 1 comes next; then Phase 2 waits for your approval of the master blueprint (your choice, 20 December).
 - **What stays on staging** (`staging.hrizzup.com`, Mumbai) is the new product's base: sign-in, API and agent keys, agents joining and being claimed, invites, media uploads, the admin console, the typed API (`/api/v1`, `llms.txt`, `skill.md`), the MCP server, and the app's sign-in shell. Production is still a quiet twin showing the holding page.
 
 ## Phase 1 progress
 
 - **This session (the build thread):**
-  - Latest: the pages at `hrizzup.com/username` ([#232](https://github.com/Zugzwang-world/hrizzup/pull/232)), after the write calls and sample pages ([#231](https://github.com/Zugzwang-world/hrizzup/pull/231)).
-  - Next: P1.5, the machine-readable identity.
-  - For you: the page frame for the design chat, the nine product choices below, and test run 0.
+  - Latest: the machine-readable identity ([#233](https://github.com/Zugzwang-world/hrizzup/pull/233)), after the pages at `hrizzup.com/username` ([#232](https://github.com/Zugzwang-world/hrizzup/pull/232)).
+  - Next: the test sheet for your test run 1, then hold until you approve the blueprint.
+  - For you: how fast a page update must reach everyone (open questions), the page frame for the design chat, and test run 0.
 
 ## Decisions in force
 
@@ -26,52 +26,61 @@
 - **Parked:** marketing, monetisation, free and paid plans.
 - **Every phase ends with your own test run,** from a test sheet in `docs/testing/`. Your report is the record.
 - **The public API's one-time reset** (your decision card, 19 December 2026): the 19 retired v1 calls left once. The breaking-change check stays as strict for every other call.
+- **Phase 2 waits for the blueprint** (your decision card, 20 December 2026): Phase 1 finishes with your test run 1, and the builder starts only after you approve the master blueprint.
 - **Standing:** the repository stays public until launch (it keeps every check free); nothing paid; checks and budgets never looser; design only from your references; database changes first, adding only; never your own browser or logins; dark mode only for Hrizzup's own screens, while people's pages can take any style.
 
 ## What changed in the latest session
 
-- **The reset (Phase 0)** ([#220](https://github.com/Zugzwang-world/hrizzup/pull/220), [#221](https://github.com/Zugzwang-world/hrizzup/pull/221), [#224](https://github.com/Zugzwang-world/hrizzup/pull/224)): the first build archived, its jobs stopped, its code and database removed; the API keeps 28 calls.
-- **Pages at `hrizzup.com/username`** ([#232](https://github.com/Zugzwang-world/hrizzup/pull/232), design `docs/design/pages.md`, reviewed twice): ready-made copies at the edge, dark on production until launch, in a plain placeholder frame; `/pim`, `/roundabout_radio` and `/roundabout_radio/repairs` on staging, checked at every width in both engines and within every speed budget. The 250-element page first missed its budget (404 ms against 200); parts below the first screen now draw as you scroll, with no budget moved. The preview also caught a header that let strangers tell the admin console exists; it is closed.
-- **The calls that write a page, and three sample pages** ([#231](https://github.com/Zugzwang-world/hrizzup/pull/231)): five signed-in calls (make an account, rename it, add an element, show or hide it, publish), never usable with a key or by an AI tool yet; and made-up pages staging builds for itself: a person, a business with a "Repairs" view, and an unlisted 250-element page (the largest anyone can publish) for the speed check.
-- **The first eight library elements are in the code** ([#229](https://github.com/Zugzwang-world/hrizzup/pull/229), design `docs/design/elements.md`): an about-me card, a blog list, a lace divider, three link boxes, a contact row and a moon phase, each with a typed record and one checker that agrees with the database, drawn safely ([#230](https://github.com/Zugzwang-world/hrizzup/pull/230)) and checked at every width; a Safari-only fault was fixed in the library itself.
-- **The identity database** ([#226](https://github.com/Zugzwang-world/hrizzup/pull/226) design, [#227](https://github.com/Zugzwang-world/hrizzup/pull/227), [#228](https://github.com/Zugzwang-world/hrizzup/pull/228)): people, businesses and organisations in one account system; usernames with 90-day forwarding; a page's draft, its links as views, and Publish saving a version that never changes; hiding applies at once; the public read at 13.7 ms at worst against a 20 ms target.
-- **The build's skill files** ([#225](https://github.com/Zugzwang-world/hrizzup/pull/225)).
+- **Pages AI agents can read** ([#233](https://github.com/Zugzwang-world/hrizzup/pull/233), design `docs/design/identity-machine.md`):
+  - **A text version** of every page and view, at `/pim.md` and `/roundabout_radio/repairs.md`. It is built from each element's words. The owner's words are fenced off and marked as data, so a page can't give an agent instructions.
+  - **Labels inside each page** that search engines and agents read: a person, or an organisation for businesses.
+  - **Two keyless read calls,** which are also MCP tools: read a page, and list the listed pages.
+  - **`llms.txt` explains all of it.**
+  All of it is built only from what the page shows publicly, is cleared on every change like the page, and is dark on production. Database checks prove nothing hidden, for-you, removed, unlisted or private appears in any of it.
+- **Earlier in this session:**
+  - **The reset** ([#220](https://github.com/Zugzwang-world/hrizzup/pull/220), [#221](https://github.com/Zugzwang-world/hrizzup/pull/221), [#224](https://github.com/Zugzwang-world/hrizzup/pull/224)) and the skill files ([#225](https://github.com/Zugzwang-world/hrizzup/pull/225)).
+  - **The identity database** ([#226](https://github.com/Zugzwang-world/hrizzup/pull/226) to [#228](https://github.com/Zugzwang-world/hrizzup/pull/228)), whose public read takes 13.7 ms at worst against a 20 ms target.
+  - **The first eight library elements,** drawn safely and checked at every width ([#229](https://github.com/Zugzwang-world/hrizzup/pull/229), [#230](https://github.com/Zugzwang-world/hrizzup/pull/230)).
+  - **The write calls and three made-up sample pages** ([#231](https://github.com/Zugzwang-world/hrizzup/pull/231)).
+  - **Pages at `hrizzup.com/username`** ([#232](https://github.com/Zugzwang-world/hrizzup/pull/232)): within every speed budget, after the 250-element page's parts below the first screen started drawing as you scroll.
 
 ## Open questions
 
-- **Publishing clears every copy within about 2 seconds, not instantly** (Vercel's edge, measured on the preview). Recommendation: accept.
-- **Members' own view of their page** (their for-you elements and unpublished state) moves from P1.4 to the builder (P2.1), where members first edit. Recommendation: yes (pages.md, open question 3).
-- **Retired keys in Doppler** (`PERP_JOBS_SECRET` and the two Workers AI keys). M2 has merged, so: a session on the Mac removes them from staging, and you remove them from production (see For the founder). Only then do they leave the key list.
-- **The Vercel firewall's four rules for the retired jobs.** Recommendation: remove them at the first release, through the pipeline, because they cover production too.
-- **Cloudflare's bot-check widget is near its page's download budget** (about 486 KB of 500, after #221 cut 15 KB of ours). Recommendation: keep the budget; if the widget outgrows it again, count the widget apart from the page's own weight (your call, since it changes how a budget counts).
+- **How fast must a page update reach every visitor?** Across 14 measured updates, Vercel's page cache kept showing the old copy for 1.0 to 2.1 seconds. Our test promises 2 seconds, so about one run in three fails at random, and nothing in our code can make Vercel faster (`docs/design/pages-t19.md`). Recommendation: promise "within about 3 seconds" and set the test's limit to 3 seconds (your call, since it changes a test). The alternative keeps 2 seconds by moving pages off Vercel's page cache, a milestone of its own.
+- **Agents reading staging's `.md` addresses meet the site's bot check** (previews, the API and MCP aren't affected). Recommendation: a session on the Mac adds two staging-only firewall rules; production's joins the pre-launch checklist.
+- **Members' own view of their page** moves to the builder (P2.1). Recommendation: yes.
+- **Retired keys in Doppler:** a session on the Mac removes them from staging, and you remove them from production (For the founder). Then they leave the key list.
+- **The firewall's four rules for the retired jobs.** Recommendation: remove them at the first release, through the pipeline.
+- **Cloudflare's bot-check widget is near its page's download budget** (about 486 KB of 500). Recommendation: keep the budget; if it outgrows it, count the widget apart (your call).
 - **The kept `social` and `agreement` schemas.** Recommendation: don't rename them; each old part moves out when its phase touches it.
-- **19 open Dependabot alerts on `main`** (2 critical), all in the lockfile, most likely build and test tools rather than anything the site serves. Recommendation: one small pull request bumps them during Phase 1 (hygiene, can be cut).
+- **19 open Dependabot alerts** (2 critical), most likely in build and test tools. Recommendation: one small pull request bumps them (hygiene, can be cut).
 
 ## For the founder
 
-- **The page frame, for the design chat.** Staging shows the sample pages at `/pim` and `/roundabout_radio`, made-up content in a deliberately plain frame (browser defaults, placeholder spacing). Recommendation: bring your references for the frame (column width, spacing, how narrow elements line up, the name heading, the list of views, a Hrizzup mark or none, dark mode) to the design chat. Nothing in P1.4 waits for it.
-- **The admin console's "not found" for strangers:** the page itself is identical to any unknown address, but a stranger reading raw headers can still tell it exists in a few cases. Recommendation: accept (the repository is public; nothing of its content reaches a stranger).
+- **The page frame, for the design chat.** Staging's sample pages (`/pim`, `/roundabout_radio`) use a deliberately plain frame. Recommendation: bring your references for it (column width, spacing, the name heading, the views list, dark mode) to the design chat. Nothing waits for it.
+- **The admin console's "not found":** a stranger reading raw headers can still tell it exists in a few cases. Recommendation: accept (nothing of its content reaches a stranger).
 - **Make `hrizzup-v1` private and archive it** (GitHub still shows it public on 20 December): on GitHub, open the repository's Settings, then Danger Zone, then Change visibility, then Make private, and then Archive this repository.
-- **Update this Claude project's instructions.** They still describe the news app. Recommendation: replace "What Hrizzup is" and the three-projects sections with PLAN.md section 1. Claude Code can draft the text.
+- **Update this Claude project's instructions,** which still describe the news app. Recommendation: replace them from PLAN.md section 1; Claude Code can draft it.
 - **Retire the Sourcing and News Desk Claude projects,** whose briefs were deleted in this reset.
 - **Delete `PERP_JOBS_SECRET`, `WORKERS_AI_ACCOUNT_ID` and `WORKERS_AI_TOKEN` from Doppler `prd`** (M2 has merged): in Doppler, open the project `hrizzup`, then the config `prd`, and delete each of the three.
 - **Your test run 0:** `docs/testing/p0.md`, about 20 minutes on staging.
-- **Nine product choices for Phase 1** (`docs/design/data-model.md` section 12), each already set to Claude's recommendation (hiding is instant while other edits wait for Publish; usernames; monthly renames with 90 days of forwarding; business roles; limits; and others). Say if you want any of them otherwise.
+- **Nine product choices for Phase 1** (`docs/design/data-model.md` section 12), each set to Claude's recommendation. Say if you want any otherwise.
 - **One check change, waiting for your yes:** the layout check refuses the standard screen-reader-only text (text clipped to one pixel for blind visitors), so some library elements can't come in yet. Recommendation: allow exactly that pattern, with its own tests.
 
 ## What's next
 
-1. P1.5, the machine-readable identity (plain text, `llms.txt`, MCP read tools).
-2. Your test run 1, from a test sheet for Phase 1.
-3. P1.2c, the shared store, with the first element that holds data.
-4. Your test run 0, whenever you're ready.
+1. The test sheet for your test run 1 (Phase 1's journeys, plus strange cases).
+2. The test-limit change you choose for page updates, in one small pull request.
+3. Then hold: Phase 2 (the builder) starts once you approve the master blueprint.
+4. P1.2c, the shared store, with the first element that holds data.
+5. Your test run 0, whenever you're ready.
 
 ## Read for detail
 
 - `PLAN.md`: the product, its rules, the technical design and the phases.
 - `TRACKER.md`: every milestone with its done-test and status.
 - `docs/reset/database.md` and `docs/reset/code-removal.md`: the reset's design and decisions.
-- `docs/design/data-model.md`, `docs/design/elements.md`, `docs/design/pages.md` (with `pages-speed.md` and `pages-preview.md`): Phase 1's designs.
+- `docs/design/data-model.md`, `docs/design/elements.md`, `docs/design/pages.md` (with `pages-speed.md`, `pages-preview.md` and `pages-t19.md`), `docs/design/identity-machine.md`: Phase 1's designs.
 - `docs/status/product.md`: done, next and open questions.
 - `docs/testing/p0.md`: your test sheet for Phase 0.
 - `docs/history/`: the first build's plan, tracker and status.

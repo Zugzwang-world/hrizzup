@@ -689,6 +689,7 @@ The pinned lists named by the scout are extended, never weakened: `contract.test
    - The house's other public reads keep their edge copies 30 to 300 seconds (`health`, the sign-in settings), and identity's reads keep theirs 3,600, as the pages do. That is safe because every write that changes what they say deletes them (section 9, item 4).
    - The contract test asks only for a life above 0, so its rule stands.
 6. **pages.md 3.1, rule 6, `description: null`,** stands: P1.5 finds no account-level words to give it (open question 6).
+7. **pages.md 3.3 and T6** say the identity rewrites are exactly two unnamed forms. There are now three (added from the review): a three-part `/<not a username>/text/<anything>` also goes to the prebuilt "Page not found". Without it, such an address reached the text route's function and stored an untagged 404 there. T35 covers the third form.
 
 ## 16. Open questions, each with a recommendation
 
