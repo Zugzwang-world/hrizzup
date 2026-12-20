@@ -10,6 +10,10 @@ import {
   displayName,
   elementKind,
   elementRefusals,
+  formElement,
+  pageList,
+  pageRead,
+  pageReadInput,
   publicPage,
   publishInput,
   setShownInput,
@@ -25,6 +29,7 @@ import { identityExamples } from './examples.ts';
 
 const calls = procedures(contract).filter(([name]) => isIdentityCall(name.split('.')));
 const names = calls.map(([name]) => name).sort();
+/** The five writes: signed-in POSTs. */
 const NAMES = [
   'identity.accounts.create',
   'identity.accounts.update',
@@ -32,6 +37,10 @@ const NAMES = [
   'identity.elements.setShown',
   'identity.pages.publish',
 ];
+/** The two public reads (P1.5). */
+const READS = ['identity.pages.get', 'identity.pages.list'];
+const writes = calls.filter(([name]) => NAMES.includes(name));
+const reads = calls.filter(([name]) => READS.includes(name));
 
 type Entry = (typeof calls)[number][1];
 type Standard = {
@@ -39,6 +48,11 @@ type Standard = {
 };
 const schemaOf = (schema: unknown) =>
   (schema as { '~standard': Standard } | undefined)?.['~standard'];
+/** The names of an object schema's fields, through an `.optional()`. */
+const fieldsOf = (schema: unknown): string[] => {
+  const at = (schema as { unwrap?: () => unknown }).unwrap?.() ?? schema;
+  return Object.keys((at as { shape: Record<string, unknown> }).shape);
+};
 const orpc = (name: string): Entry['~orpc'] => {
   const found = calls.find(([called]) => called === name)?.[1];
   if (!found) throw new Error(`No call ${name}`);
@@ -46,13 +60,18 @@ const orpc = (name: string): Entry['~orpc'] => {
 };
 
 describe('identity’s calls', () => {
-  it('are exactly these five', () => {
-    expect(names).toEqual(NAMES);
+  it('are exactly these seven: the five writes and the two public reads', () => {
+    expect(names).toEqual([...NAMES, ...READS].sort());
+  });
+
+  it('are, apart from the writes’ five, only the two reads', () => {
+    expect(writes.map(([name]) => name).sort()).toEqual([...NAMES].sort());
+    expect(reads.map(([name]) => name).sort()).toEqual(READS);
   });
 
   it('are each a POST at a clean address of their own under /identity, whose {parts} are fields of the input', () => {
     const seen = new Set<string>();
-    for (const [name] of calls) {
+    for (const [name] of writes) {
       const { method, path = '' } = orpc(name).route;
       expect(method, name).toBe('POST');
       expect(path, name).toMatch(/^\/identity\/[a-z0-9/{}-]+$/);
@@ -68,7 +87,7 @@ describe('identity’s calls', () => {
   });
 
   it('are all in beta, never an MCP tool, live, and kept by no one', () => {
-    for (const [name] of calls) {
+    for (const [name] of writes) {
       expect(orpc(name).meta, name).toEqual({
         caching: { kind: 'personal' },
         beta: true,
@@ -97,7 +116,7 @@ describe('identity’s calls', () => {
   });
 
   it('declare 401, 403 (a key or a role), 429 and the common errors on every call', () => {
-    for (const [name] of calls) {
+    for (const [name] of writes) {
       const errors = orpc(name).errorMap as Record<
         string,
         { status?: number; data?: { safeParse: (value: unknown) => { success: boolean } } }
@@ -114,7 +133,7 @@ describe('identity’s calls', () => {
   });
 
   it('say 409 `request_reused` and the others’ own reasons', () => {
-    for (const [name] of calls) {
+    for (const [name] of writes) {
       const errors = orpc(name).errorMap as Record<
         string,
         { status?: number; data?: { safeParse: (value: unknown) => { success: boolean } } }
@@ -150,7 +169,7 @@ describe('identity’s calls', () => {
   });
 
   it('take a request ID in every write, and refuse a field no call has', () => {
-    for (const [name] of calls) {
+    for (const [name] of writes) {
       const example = identityExamples[name as keyof typeof identityExamples].input;
       const schema = orpc(name).inputSchema as unknown as {
         safeParse: (value: unknown) => { success: boolean };
@@ -171,7 +190,7 @@ describe('identity’s calls', () => {
 
 describe('identity’s examples', () => {
   it('are there for every call, and for nothing else', () => {
-    expect(Object.keys(identityExamples).sort()).toEqual(NAMES);
+    expect(Object.keys(identityExamples).sort()).toEqual([...NAMES, ...READS].sort());
   });
 
   it('pass the schemas of the call they belong to: the input a caller sends, and the answer it gets', async () => {
@@ -205,6 +224,96 @@ describe('identity’s examples', () => {
     await expect(
       signedOut.identity.pages.publish(identityExamples['identity.pages.publish'].input),
     ).rejects.toMatchObject({ code: 'UNAUTHORIZED', status: 401 });
+  });
+
+  it('are answered by the stand-in for the two reads, signed in or not', async () => {
+    for (const api of [
+      createRouterClient(standIn()),
+      createRouterClient(standIn({ signedIn: false })),
+    ]) {
+      await expect(
+        api.identity.pages.get(identityExamples['identity.pages.get'].input),
+      ).resolves.toEqual(identityExamples['identity.pages.get'].output);
+      await expect(
+        api.identity.pages.list(identityExamples['identity.pages.list'].input),
+      ).resolves.toEqual(identityExamples['identity.pages.list'].output);
+    }
+  });
+});
+
+describe('identity’s two public reads', () => {
+  it('are each a GET, in beta, public with the page’s own hour and no stale window, and a tool (no `mcp` key)', () => {
+    expect(orpc('identity.pages.get').meta).toEqual({
+      caching: { kind: 'public', edgeSeconds: 3600, staleSeconds: 0, tags: ['identity:pages'] },
+      beta: true,
+    });
+    expect(orpc('identity.pages.list').meta).toEqual({
+      caching: { kind: 'public', edgeSeconds: 3600, staleSeconds: 0, tags: ['identity:directory'] },
+      beta: true,
+    });
+    for (const [name] of reads) {
+      expect(orpc(name).route.method, name).toBe('GET');
+      expect(orpc(name).route.tags, name).toEqual(['public']);
+      expect(orpc(name).route.successStatus ?? 200, name).toBe(200);
+      expect('mcp' in orpc(name).meta, name).toBe(false);
+    }
+    expect(orpc('identity.pages.get').route.path).toBe('/identity/pages/{username}');
+    expect(orpc('identity.pages.list').route.path).toBe('/identity/pages');
+  });
+
+  it('take no request ID and no key, and may answer only the common errors, and 404 for a page', () => {
+    for (const [name] of reads) {
+      const errors = orpc(name).errorMap as Record<string, { status?: number }>;
+      expect(errors.BAD_REQUEST?.status, name).toBe(400);
+      expect(errors.SERVICE_UNAVAILABLE?.status, name).toBe(503);
+      expect(errors.UNAUTHORIZED, name).toBeUndefined();
+      expect(errors.FORBIDDEN, name).toBeUndefined();
+      expect(errors.TOO_MANY_REQUESTS, name).toBeUndefined();
+      const fields = fieldsOf(orpc(name).inputSchema);
+      expect(fields, name).not.toContain('requestId');
+    }
+    const notFound = (orpc('identity.pages.get').errorMap as Record<string, { status?: number }>)
+      .NOT_FOUND;
+    expect(notFound?.status).toBe(404);
+    expect((orpc('identity.pages.list').errorMap as Record<string, unknown>).NOT_FOUND).toBe(
+      undefined,
+    );
+  });
+
+  it('take a username of 1 to 64 characters and a view’s link, and refuse a field they do not have', () => {
+    const base = identityExamples['identity.pages.get'].input;
+    expect(pageReadInput.safeParse(base).success).toBe(true);
+    expect(pageReadInput.safeParse({ username: 'pim' }).success).toBe(true);
+    expect(pageReadInput.safeParse({ username: '' }).success).toBe(false);
+    expect(pageReadInput.safeParse({ username: 'a'.repeat(65) }).success).toBe(false);
+    expect(pageReadInput.safeParse({ ...base, link: '' }).success).toBe(false);
+    expect(pageReadInput.safeParse({ ...base, link: 'a'.repeat(65) }).success).toBe(false);
+    expect(pageReadInput.safeParse({ ...base, extra: 1 }).success).toBe(false);
+  });
+
+  it('take the list’s page fields as every list does: a limit of 1 to 100 and a cursor, nothing else', () => {
+    const input = orpc('identity.pages.list').inputSchema as unknown as {
+      safeParse: (value: unknown) => { success: boolean };
+    };
+    expect(input.safeParse(undefined).success).toBe(true);
+    expect(input.safeParse({ limit: '100', cursor: 'abc' }).success).toBe(true);
+    expect(input.safeParse({ limit: '0' }).success).toBe(false);
+    expect(input.safeParse({ limit: '101' }).success).toBe(false);
+    expect(input.safeParse({ after: 'x' }).success).toBe(false);
+  });
+
+  it('answer shapes whose examples parse, with a padded answer refused of nothing it names', () => {
+    const read = identityExamples['identity.pages.get'].output;
+    expect(pageRead.safeParse(read).success).toBe(true);
+    expect(pageRead.safeParse({ ...read, omitted: -1 }).success).toBe(false);
+    expect(pageRead.safeParse({ ...read, noindex: 'no' }).success).toBe(false);
+    expect(formElement.safeParse(read.elements[0]).success).toBe(true);
+    expect(formElement.safeParse({ ...read.elements[0], links: [{ href: 'x' }] }).success).toBe(
+      false,
+    );
+    const list = identityExamples['identity.pages.list'].output;
+    expect(pageList.safeParse(list).success).toBe(true);
+    expect(pageList.safeParse({ ...list, next: 5 }).success).toBe(false);
   });
 });
 

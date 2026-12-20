@@ -4,6 +4,9 @@ import type {
   AddedElement,
   CreateAccountInput,
   CreatedAccount,
+  PageList,
+  PageRead,
+  PageReadInput,
   PublishedPage,
   PublishInput,
   SetShownInput,
@@ -22,6 +25,8 @@ const ACCOUNT_ID = '0196f1c8-7a2b-7c3d-8e4f-5a6b7c8d9e10';
 const PAGE_ID = '0196f1c8-7a2b-7c3d-8e4f-5a6b7c8d9e11';
 const ROOT_LINK_ID = '0196f1c8-7a2b-7c3d-8e4f-5a6b7c8d9e12';
 const ELEMENT_ID = '0196f1c8-7a2b-7c3d-8e4f-5a6b7c8d9e13';
+
+const ORIGIN = 'https://staging.hrizzup.com';
 
 const account = {
   id: ACCOUNT_ID,
@@ -100,10 +105,70 @@ export const publishedPage: PublishedPage = {
   publicPage: 'updated',
 };
 
+/** What a machine asks for one view of a page, and what it reads (docs/design/identity-machine.md, section 7.1). */
+export const pageReadInput: PageReadInput = { username: 'roundabout_radio', link: 'repairs' };
+
+export const pageRead: PageRead = {
+  account,
+  view: {
+    link: 'repairs',
+    title: 'Repairs',
+    listed: true,
+    address: `${ORIGIN}/roundabout_radio/repairs`,
+    text: `${ORIGIN}/roundabout_radio/repairs.md`,
+  },
+  views: [
+    {
+      link: null,
+      title: null,
+      address: `${ORIGIN}/roundabout_radio`,
+      text: `${ORIGIN}/roundabout_radio.md`,
+    },
+    {
+      link: 'repairs',
+      title: 'Repairs',
+      address: `${ORIGIN}/roundabout_radio/repairs`,
+      text: `${ORIGIN}/roundabout_radio/repairs.md`,
+    },
+  ],
+  elements: [
+    {
+      id: ELEMENT_ID,
+      element: 'content/about-me-card',
+      version: 1,
+      name: 'About me card',
+      words: ['Roundabout Radio Repair', 'We mend radios, one dial at a time.'],
+      links: [{ href: 'https://example.com/roundabout', profile: true }],
+    },
+  ],
+  omitted: 0,
+  version: { number: 1, publishedAt: '2026-12-20T09:45:00.000Z' },
+  noindex: false,
+};
+
+/** The listed pages' first page, two to a page. */
+export const pageListInput = { limit: 2 };
+
+export const pageList: PageList = {
+  pages: [
+    {
+      username: 'roundabout_radio',
+      displayName: 'Roundabout Radio Repair',
+      kind: 'business',
+      publishedAt: '2026-12-20T09:45:00.000Z',
+      address: `${ORIGIN}/roundabout_radio`,
+      text: `${ORIGIN}/roundabout_radio.md`,
+    },
+  ],
+  next: null,
+};
+
 export const identityExamples = {
   'identity.accounts.create': { input: createAccountInput, output: createdAccount },
   'identity.accounts.update': { input: updateAccountInput, output: updatedAccount },
   'identity.elements.add': { input: addElementInput, output: addedElement },
   'identity.elements.setShown': { input: setShownInput, output: shownElement },
   'identity.pages.publish': { input: publishInput, output: publishedPage },
+  'identity.pages.get': { input: pageReadInput, output: pageRead },
+  'identity.pages.list': { input: pageListInput, output: pageList },
 } satisfies CallExamples;

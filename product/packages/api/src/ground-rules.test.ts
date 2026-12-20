@@ -40,6 +40,7 @@ describe('the ground rules, for every call', () => {
     expect(everyList.map(([name]) => name).sort()).toEqual([
       'admin.social.agents.list',
       'admin.social.invites.list',
+      'identity.pages.list',
     ]);
     // A list takes the page's two fields and nothing else, the very same schema objects.
     for (const [name, procedure] of everyList) {
