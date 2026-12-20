@@ -10,7 +10,8 @@
     "typecheck": "next typegen && tsc --noEmit",
     "test": "vitest run",
     "test:screens": "playwright test",
-    "test-accounts": "node scripts/test-accounts.ts"
+    "test-accounts": "node scripts/test-accounts.ts",
+    "seed-pages": "node scripts/seed-pages.ts"
   },
   "dependencies": {
     "@hrizzup/api": "workspace:*",
