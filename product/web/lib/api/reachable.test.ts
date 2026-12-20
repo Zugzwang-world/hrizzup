@@ -109,7 +109,8 @@ describe('identity’s calls', () => {
   afterEach(() => vi.unstubAllEnvs());
 
   it('have a handler each, so the pruning is what hides them on production', () => {
-    expect(identity).toHaveLength(5);
+    // The five writes and, since P1.5, the two public reads.
+    expect(identity).toHaveLength(7);
     expect(all(router)).toEqual(expect.arrayContaining(identity));
   });
 
@@ -148,6 +149,43 @@ describe('identity’s calls', () => {
         draftRevision: 1,
       }),
     ).rejects.toMatchObject({ code: 'NOT_FOUND', status: 404, message: 'No such call' });
+  });
+});
+
+describe('identity’s two public reads on production (P1.5)', () => {
+  afterEach(() => vi.unstubAllEnvs());
+
+  it('answer "No such call" in process there, before any input is read, as the writes do', async () => {
+    const { createRouterClient } = await import('@orpc/server');
+    vi.stubEnv('VERCEL', '1');
+    vi.stubEnv('VERCEL_TARGET_ENV', 'production');
+    const client = createRouterClient(router, {
+      context: { headers: new Headers() },
+    }) as unknown as {
+      identity: { pages: Record<'get' | 'list', (input?: unknown) => Promise<unknown>> };
+    };
+    await expect(client.identity.pages.get({ username: 'pim' })).rejects.toMatchObject({
+      code: 'NOT_FOUND',
+      status: 404,
+      message: 'No such call',
+    });
+    await expect(client.identity.pages.list()).rejects.toMatchObject({
+      code: 'NOT_FOUND',
+      status: 404,
+      message: 'No such call',
+    });
+  });
+
+  it('are left out of the served router where identity is off, and served where it is on', () => {
+    const names = (identityIsOn: boolean) =>
+      procedures(reachable(router, (path, one) => isReachable(path, one, true, identityIsOn))).map(
+        ([name]) => name,
+      );
+    expect(names(false)).not.toContain('identity.pages.get');
+    expect(names(false)).not.toContain('identity.pages.list');
+    expect(names(true)).toEqual(
+      expect.arrayContaining(['identity.pages.get', 'identity.pages.list']),
+    );
   });
 });
 

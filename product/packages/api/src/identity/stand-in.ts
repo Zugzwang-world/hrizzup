@@ -6,7 +6,7 @@ const api = implement(identityContract);
 
 /**
  * Identity's stand-in: every call answers with its example, and answers "not signed in" when nobody is
- * (`signedIn: false`), as the real ones do. The real ones also refuse a key (403) and know the account, page and element
+ * (`signedIn: false`), as the real ones do; its two public reads answer anyone. The real ones also refuse a key (403) and know the account, page and element
  * they are asked about; the stand-in takes any ID.
  */
 export function identityStandIn(options: { signedIn: boolean }) {
@@ -40,6 +40,9 @@ export function identityStandIn(options: { signedIn: boolean }) {
           signedIn();
           return examples.publishedPage;
         }),
+        // The two public reads need no one signed in.
+        get: api.identity.pages.get.handler(() => examples.pageRead),
+        list: api.identity.pages.list.handler(() => examples.pageList),
       },
     },
   };

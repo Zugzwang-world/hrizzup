@@ -227,6 +227,8 @@ test('an address that can never be a page gets the site\'s own "Page not found",
       '/a__b',
       '/.git/config',
       '/Pim.json',
+      // A text route's address with a first part that can't be a username: no function runs for it either (the third identity rewrite).
+      '/a.b/text/x',
     ];
     const answers = [];
     for (const address of addresses) {

@@ -4,10 +4,11 @@ import { fileURLToPath } from 'node:url';
 import { describe, expect, it } from 'vitest';
 
 /**
- * The identity routes stay static (docs/design/pages.md, section 3.1, rule 3, and T9): neither route, nor anything it imports, reads
+ * The identity routes stay static (docs/design/pages.md, section 3.1, rule 3, and T9; the two text routes since P1.5, T34): no route, nor anything it imports, reads
  * `cookies()`, `headers()`, `draftMode()`, `connection()` or `searchParams`, since any of them at render time turns an ISR page into
- * one that renders on every request (or an error). Both routes export `revalidate = 3600` and an empty `generateStaticParams`,
- * and set no `dynamic`, `dynamicParams` or `runtime`. And `unstable_cache` appears only in `tagPage`.
+ * one that renders on every request (or an error). Every route exports `revalidate = 3600` and an empty `generateStaticParams`,
+ * and sets no `dynamic`, `dynamicParams` or `runtime`; a text route exports `GET` besides and never touches its request. And
+ * `unstable_cache` appears only in `tagPage`.
  *
  * The walk follows every import the routes make into the website's own files and the workspace packages' source (it stops at
  * `node_modules`), so a helper three imports away is checked as well.
@@ -15,9 +16,14 @@ import { describe, expect, it } from 'vitest';
 
 const WEB = fileURLToPath(new URL('../../', import.meta.url));
 const PACKAGES = resolve(WEB, '../packages');
-const ROUTES = ['app/[username]/page.tsx', 'app/[username]/[link]/page.tsx'].map((file) =>
+const PAGES = ['app/[username]/page.tsx', 'app/[username]/[link]/page.tsx'].map((file) =>
   join(WEB, file),
 );
+/** The two text routes (docs/design/identity-machine.md, T34): route handlers, ISR exactly as the pages are. */
+const TEXT_ROUTES = ['app/[username]/text/route.ts', 'app/[username]/text/[link]/route.ts'].map(
+  (file) => join(WEB, file),
+);
+const ROUTES = [...PAGES, ...TEXT_ROUTES];
 
 /** A file's code without its comments (the words are used in prose, and a comment reads nothing). */
 function withoutComments(source: string): string {
@@ -142,6 +148,10 @@ describe('the identity routes', () => {
       expect.arrayContaining([
         'app/[username]/page.tsx',
         'app/[username]/[link]/page.tsx',
+        'app/[username]/text/route.ts',
+        'app/[username]/text/[link]/route.ts',
+        'lib/identity/text-route.ts',
+        'lib/identity/forms/text.ts',
         'lib/identity/serve.tsx',
         'lib/identity/page.ts',
         'lib/identity/model.ts',
@@ -199,12 +209,22 @@ describe('the identity routes', () => {
       const module = (await import(route)) as Record<string, unknown>;
       expect(module.revalidate, name).toBe(3600);
       expect((module.generateStaticParams as () => unknown)(), name).toEqual([]);
-      expect(Object.keys(module).sort(), name).toEqual([
-        'default',
-        'generateMetadata',
-        'generateStaticParams',
-        'revalidate',
-      ]);
+      expect(Object.keys(module).sort(), name).toEqual(
+        PAGES.includes(route)
+          ? ['default', 'generateMetadata', 'generateStaticParams', 'revalidate']
+          : ['GET', 'generateStaticParams', 'revalidate'],
+      );
+    }
+  });
+
+  it('give a text route nothing of the request: its `_request` is never used, and it reads only its `params`', () => {
+    for (const route of TEXT_ROUTES) {
+      const name = relative(WEB, route);
+      const code = withoutComments(readFileSync(route, 'utf8'));
+      expect(code.match(/\b_request\b/g), name).toHaveLength(1);
+      expect(code, name).not.toMatch(/\brequest\b/);
+      expect(code, name).toMatch(/await params/);
+      expect(code, name).not.toMatch(/\bnew URL\b|\.url\b|nextUrl/);
     }
   });
 
@@ -214,7 +234,8 @@ describe('the identity routes', () => {
       .filter((entry) => entry.isFile())
       .map((entry) => entry.name)
       .sort();
-    expect(files).toEqual(['page.tsx', 'page.tsx']);
+    // The two pages and, since P1.5, the two text routes (docs/design/identity-machine.md, section 15, item 3): nothing else.
+    expect(files).toEqual(['page.tsx', 'page.tsx', 'route.ts', 'route.ts']);
   });
 });
 

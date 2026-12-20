@@ -74,6 +74,31 @@ export function identityEnabled(env: Env = process.env): boolean {
   return currentEnvironment(env) !== 'production';
 }
 
+/**
+ * The origin every address a page's forms write begins with (docs/design/identity-machine.md, section 11.3, rule 6): the text
+ * version, the structured labels, the API's answers and the `<link>`s of a page name their own addresses absolutely, from here and
+ * never from the request, so a page's copy is the same for everyone who asks and an `X-Forwarded-Host` can't change it.
+ *
+ * - production: `https://hrizzup.com`;
+ * - staging: `https://staging.hrizzup.com`;
+ * - a preview: `https://${VERCEL_URL}` (the deployment's own address), or production's when Vercel didn't set it;
+ * - development: `http://localhost:${PORT}` (3000 when `PORT` is unset).
+ *
+ * It never reads a request.
+ */
+export function siteOrigin(env: Env = process.env): string {
+  switch (currentEnvironment(env)) {
+    case 'production':
+      return 'https://hrizzup.com';
+    case 'staging':
+      return 'https://staging.hrizzup.com';
+    case 'preview':
+      return env.VERCEL_URL ? `https://${env.VERCEL_URL}` : 'https://hrizzup.com';
+    default:
+      return `http://localhost:${env.PORT ?? '3000'}`;
+  }
+}
+
 /** The region the function runs in (`bom1` on Vercel), or `local` on this Mac. */
 export function currentRegion(env: Env = process.env): string {
   return env.VERCEL_REGION ?? (env.VERCEL ? 'unknown' : 'local');

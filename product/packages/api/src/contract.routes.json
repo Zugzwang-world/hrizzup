@@ -475,6 +475,54 @@
             ]
           }
         }
+      },
+      "get": {
+        "~orpc": {
+          "errorMap": {},
+          "meta": {
+            "caching": {
+              "kind": "public",
+              "edgeSeconds": 3600,
+              "staleSeconds": 0,
+              "tags": [
+                "identity:pages"
+              ]
+            },
+            "beta": true
+          },
+          "route": {
+            "method": "GET",
+            "path": "/identity/pages/{username}",
+            "summary": "Read a page: who it is, its views and what its elements say",
+            "tags": [
+              "public"
+            ]
+          }
+        }
+      },
+      "list": {
+        "~orpc": {
+          "errorMap": {},
+          "meta": {
+            "caching": {
+              "kind": "public",
+              "edgeSeconds": 3600,
+              "staleSeconds": 0,
+              "tags": [
+                "identity:directory"
+              ]
+            },
+            "beta": true
+          },
+          "route": {
+            "method": "GET",
+            "path": "/identity/pages",
+            "summary": "The listed pages, newest first",
+            "tags": [
+              "public"
+            ]
+          }
+        }
       }
     }
   },

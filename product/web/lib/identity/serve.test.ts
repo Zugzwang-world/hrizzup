@@ -1,3 +1,4 @@
+import { renderToStaticMarkup } from 'react-dom/server';
 import { beforeEach, describe, expect, it, vi } from 'vitest';
 import type { PublicPageAnswer } from './page.ts';
 
@@ -37,7 +38,10 @@ vi.mock('next/navigation', () => ({
     throw new Signal('permanentRedirect', to);
   },
 }));
-vi.mock('@/lib/env.ts', () => ({ identityEnabled: () => enabled() }));
+vi.mock('@/lib/env.ts', () => ({
+  identityEnabled: () => enabled(),
+  siteOrigin: () => 'https://staging.hrizzup.com',
+}));
 vi.mock('./page.ts', async (original) => ({
   ...(await original<typeof import('./page.ts')>()),
   loadPublicPage: (...args: unknown[]) => {
@@ -67,6 +71,7 @@ const found = (
     display_name: 'Roundabout Radio Repair',
     listed: true,
     claimed: true,
+    created_at: '2026-12-19T09:30:00.5Z',
     ...over,
   },
   page: { theme: null, layout: {} },
@@ -182,17 +187,23 @@ describe('the metadata', () => {
     expect(load).not.toHaveBeenCalled();
   });
 
-  it('is the title and no description for a found page, and nothing for any other answer', async () => {
+  it('is the title, no description and where the page’s other forms are for a found page, and nothing for any other answer', async () => {
     load.mockResolvedValue(found());
+    const alternates = {
+      canonical: 'https://staging.hrizzup.com/roundabout_radio',
+      types: { 'text/markdown': 'https://staging.hrizzup.com/roundabout_radio.md' },
+    };
     expect(await serveMetadata('roundabout_radio', null)).toEqual({
       title: 'Roundabout Radio Repair',
       description: null,
+      alternates,
     });
     load.mockResolvedValue(found({ listed: false }));
     expect(await serveMetadata('roundabout_radio', null)).toEqual({
       title: 'Roundabout Radio Repair',
       description: null,
       robots: { index: false },
+      alternates,
     });
     load.mockResolvedValue({ found: false, reason: 'no_name' });
     expect(await serveMetadata('nobody', null)).toEqual({});
@@ -210,5 +221,51 @@ describe('the metadata', () => {
     load.mockResolvedValue(found());
     await serveMetadata('roundabout_radio', null);
     expect(tag).not.toHaveBeenCalled();
+  });
+});
+
+describe('the structured labels (T40)', () => {
+  const LD = /<script type="application\/ld\+json">([^<]*)<\/script>/g;
+
+  /** The page `servePage` returns, drawn to static markup. */
+  async function drawn(username: string, link: string | null): Promise<string> {
+    return renderToStaticMarkup(await servePage(username, link));
+  }
+
+  it('draws one JSON-LD script before the frame for a found page, in the page itself', async () => {
+    load.mockResolvedValue(found());
+    const html = await drawn('roundabout_radio', null);
+    expect([...html.matchAll(LD)]).toHaveLength(1);
+    expect(html.indexOf('application/ld+json')).toBeLessThan(html.indexOf('class="hz-page"'));
+    const [, text] = [...html.matchAll(LD)][0] as RegExpMatchArray;
+    const labels = JSON.parse(text as string) as Record<string, unknown>;
+    expect(labels).toMatchObject({
+      '@type': 'ProfilePage',
+      url: 'https://staging.hrizzup.com/roundabout_radio',
+      mainEntity: {
+        '@type': 'Organization',
+        alternateName: 'roundabout_radio',
+        identifier: ACCOUNT,
+      },
+    });
+  });
+
+  it('draws the labels of the view being read, and for an unlisted view too', async () => {
+    const answer = found() as Extract<PublicPageAnswer, { found: true }>;
+    load.mockResolvedValue({ ...answer, link: { slug: 'secret', title: 'Secret', listed: false } });
+    const html = await drawn('roundabout_radio', 'secret');
+    const [, text] = [...html.matchAll(LD)][0] as RegExpMatchArray;
+    expect(JSON.parse(text as string)).toMatchObject({
+      url: 'https://staging.hrizzup.com/roundabout_radio/secret',
+    });
+  });
+
+  it('draws none for a redirect, a missing page or a bad address: each is a signal, never a page', async () => {
+    load.mockResolvedValue({ found: false, redirect: { username: 'new_name', link: null } });
+    await expect(servePage('old_name', null)).rejects.toBeInstanceOf(Signal);
+    load.mockResolvedValue({ found: false, reason: 'unpublished' });
+    await expect(servePage('nobody', null)).rejects.toBeInstanceOf(Signal);
+    await expect(servePage('a.b', null)).rejects.toBeInstanceOf(Signal);
+    await expect(servePage('Pim', null)).rejects.toBeInstanceOf(Signal);
   });
 });

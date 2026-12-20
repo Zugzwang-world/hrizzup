@@ -46,6 +46,8 @@ describe('the OpenAPI file', () => {
       'identity.accounts.update',
       'identity.elements.add',
       'identity.elements.setShown',
+      'identity.pages.get',
+      'identity.pages.list',
       'identity.pages.publish',
       'me',
       'social.agents.register',

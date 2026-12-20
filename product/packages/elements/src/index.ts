@@ -34,6 +34,7 @@ export {
   normaliseLink,
   schemesOf,
 } from './contract/links.ts';
+export { type ElementLink, linksOf } from './contract/links-of.ts';
 export { type Resolved, resolveSettings } from './contract/resolve.ts';
 export {
   defaultSettings,

@@ -46,6 +46,8 @@ describe('the contract', () => {
         'identity.elements.add',
         'identity.elements.setShown',
         'identity.pages.publish',
+        'identity.pages.get',
+        'identity.pages.list',
       ].sort(),
     );
   });

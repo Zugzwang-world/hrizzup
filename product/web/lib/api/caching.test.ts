@@ -1,5 +1,6 @@
-import type { Caching } from '@hrizzup/api';
+import { type Caching, contract, type Meta, procedures } from '@hrizzup/api';
 import { describe, expect, it } from 'vitest';
+import { DIRECTORY_TAG, PAGE_LIFE_SECONDS } from '../identity/tags.ts';
 import { cacheHeaders, EdgeExpiry, EdgeTags, edgeTags, MAX_TAGS_IN_ALL } from './caching.ts';
 
 /**
@@ -185,5 +186,79 @@ describe('the tags of what an answer shows', () => {
     const headers = cacheHeaders(social, later(31), NOW, [storyTag(STORY)]);
     expect(edge(headers)).toBe('max-age=30, stale-while-revalidate=0');
     expect(tagHeader(headers)).toBe(`social:stories,social:story:${STORY}`);
+  });
+});
+
+/**
+ * T37 (docs/design/identity-machine.md, section 13): a contract that keeps no stale copy (`staleSeconds` 0, identity's two reads, which live exactly
+ * the page's hour) says no `stale-while-revalidate` at all, since a directive of 0 is still a directive; every other rule is unchanged.
+ */
+describe('a call that keeps no stale copy', () => {
+  const pages: Caching = {
+    kind: 'public',
+    edgeSeconds: 3600,
+    staleSeconds: 0,
+    tags: ['identity:pages'],
+  };
+
+  it('says `max-age` alone, with its tags', () => {
+    expect(cacheHeaders(pages, null, NOW, ['identity:name:pim'])).toEqual({
+      'Cache-Control': 'public, max-age=0, must-revalidate',
+      'Vercel-CDN-Cache-Control': 'max-age=3600',
+      'Vercel-Cache-Tag': 'identity:pages,identity:name:pim',
+    });
+  });
+
+  it('still ends with an answer that ends sooner, and still says no `stale-while-revalidate`', () => {
+    expect(edge(cacheHeaders(pages, later(31), NOW))).toBe('max-age=30');
+    expect(edge(cacheHeaders(pages, later(0), NOW))).toBe('max-age=0');
+  });
+
+  it('leaves every rule with a stale time as it was', () => {
+    expect(edge(cacheHeaders(rule, null, NOW))).toBe('max-age=60, stale-while-revalidate=300');
+    expect(edge(cacheHeaders({ ...rule, staleSeconds: 1 }, null, NOW))).toBe(
+      'max-age=60, stale-while-revalidate=1',
+    );
+  });
+
+  it('is never said for a personal answer, which is kept by no one', () => {
+    expect(cacheHeaders({ kind: 'personal' }, null, NOW)).toEqual({
+      'Cache-Control': 'private, no-store',
+    });
+  });
+});
+
+describe("identity's two page reads", () => {
+  const calls = procedures(contract).filter(([name]) =>
+    ['identity.pages.get', 'identity.pages.list'].includes(name),
+  );
+  const cachingOf = ([name, call]: (typeof calls)[number]): Caching => {
+    const meta = (call as { '~orpc': { meta: Meta } })['~orpc'].meta;
+    if (!meta.caching) throw new Error(`${name} has no caching rule`);
+    return meta.caching;
+  };
+
+  it('are both there', () => {
+    expect(calls.map(([name]) => name)).toEqual(['identity.pages.get', 'identity.pages.list']);
+  });
+
+  it('live the page’s hour at the edge and keep no stale copy', () => {
+    for (const call of calls) {
+      expect(cachingOf(call), call[0]).toMatchObject({
+        kind: 'public',
+        edgeSeconds: PAGE_LIFE_SECONDS,
+        staleSeconds: 0,
+      });
+    }
+  });
+
+  it('carry the tag of what they show: the pages, or the list', () => {
+    const [get, list] = calls;
+    const tagsOf = (call: (typeof calls)[number] | undefined) => {
+      const caching = call && cachingOf(call);
+      return caching?.kind === 'public' ? caching.tags : undefined;
+    };
+    expect(tagsOf(get)).toEqual(['identity:pages']);
+    expect(tagsOf(list)).toEqual([DIRECTORY_TAG]);
   });
 });

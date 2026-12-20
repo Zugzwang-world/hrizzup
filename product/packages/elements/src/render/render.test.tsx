@@ -2,9 +2,10 @@ import { readFileSync } from 'node:fs';
 import { dirname, join } from 'node:path';
 import { fileURLToPath } from 'node:url';
 import { isValidElement } from 'react';
-import { renderToString } from 'react-dom/server';
+import { renderToStaticMarkup, renderToString } from 'react-dom/server';
 import { describe, expect, it, vi } from 'vitest';
-import { defaultSettings, longestSettings } from '../contract/samples.ts';
+import { linksOf } from '../contract/links-of.ts';
+import { defaultSettings, longestSettings, randomSettings } from '../contract/samples.ts';
 import { generatedCss } from '../generated/index.ts';
 import { allRecords, versionKey } from '../records/index.ts';
 import { BehaviourHost } from './behaviour-host.tsx';
@@ -288,5 +289,80 @@ describe('a page with many elements', () => {
         keyOf(record),
       ).toBeGreaterThan(0);
     }
+  });
+});
+
+/**
+ * T27, against the markup (docs/design/identity-machine.md, section 13): the addresses `linksOf` gives for an element are exactly the
+ * `href`s its view draws. An address that a view draws from anywhere but a link slot, or a link slot the walk skips, is reported
+ * here, so the text, the labels and the API of a page can never name an address the page doesn't show.
+ */
+describe('linksOf against the rendered markup', () => {
+  const entities: { readonly [entity: string]: string } = {
+    '&amp;': '&',
+    '&quot;': '"',
+    '&#x27;': "'",
+    '&lt;': '<',
+    '&gt;': '>',
+  };
+
+  /** Every `href` the element's markup holds, as written in the address (one that only points inside the markup, `#id`, is not an address). */
+  function hrefsDrawn(record: (typeof allRecords)[number], settings: unknown): string[] {
+    const { elements } = prepareElements([item(record, 'x', settings)]);
+    const [element] = elements;
+    if (!element?.ok) throw new Error(`${keyOf(record)} did not prepare`);
+    const markup = renderToStaticMarkup(<PlacedElement element={element} />);
+    const found = [...markup.matchAll(/\shref="([^"]*)"/g)].map((match) =>
+      (match[1] as string).replace(
+        /&(?:amp|quot|lt|gt|#x27);/g,
+        (entity) => entities[entity] as string,
+      ),
+    );
+    return found.filter((href) => !href.startsWith('#'));
+  }
+
+  function settingsOf(record: (typeof allRecords)[number], seed: number | 'default' | 'longest') {
+    if (seed === 'default') return defaultSettings(record);
+    if (seed === 'longest') return longestSettings(record);
+    return randomSettings(record, seed);
+  }
+
+  for (const record of allRecords) {
+    it(`${keyOf(record)} gives the set of addresses its view draws`, () => {
+      let drawnAtLeastOne = false;
+      for (const seed of ['default', 'longest', 1, 2, 3, 4, 5] as const) {
+        const settings = settingsOf(record, seed);
+        const drawn = new Set(hrefsDrawn(record, settings));
+        const read = new Set(linksOf(record, settings.slots).map((link) => link.href));
+        expect([...read].sort(), `${keyOf(record)} (${seed})`).toEqual([...drawn].sort());
+        if (drawn.size > 0) drawnAtLeastOne = true;
+      }
+      if (record.key === 'decorations/divider-lace-ribbon') {
+        expect(drawnAtLeastOne).toBe(false);
+        expect(linksOf(record, defaultSettings(record).slots)).toEqual([]);
+      }
+    });
+  }
+
+  it('can fail: the markup holds the address a slot was given, so a walk that skipped the slot would differ', () => {
+    const record = allRecords.find((r) => r.key === 'navigation/sidebar-link-boxes');
+    if (!record) throw new Error('the sidebar record');
+    const settings = defaultSettings(record);
+    const slots = settings.slots as { boxes: { links: { label: string; href: string }[] }[] };
+    (slots.boxes[0] as { links: { label: string; href: string }[] }).links[0] = {
+      label: 'x',
+      href: 'https://example.com/seen',
+    };
+    expect(hrefsDrawn(record, settings)).toEqual(['https://example.com/seen']);
+    expect(linksOf(record, settings.slots).map((link) => link.href)).toEqual([
+      'https://example.com/seen',
+    ]);
+    // An empty slot draws a link with no address, and gives none.
+    (slots.boxes[0] as { links: { label: string; href: string }[] }).links[0] = {
+      label: 'x',
+      href: '',
+    };
+    expect(hrefsDrawn(record, settings)).toEqual([]);
+    expect(linksOf(record, settings.slots)).toEqual([]);
   });
 });

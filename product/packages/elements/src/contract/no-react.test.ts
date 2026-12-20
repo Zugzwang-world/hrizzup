@@ -56,6 +56,7 @@ describe('the contract\u2019s entry', () => {
 
   it('does reach the contract and the records, so the walk proves something', () => {
     expect(files).toContain('contract/check.ts');
+    expect(files).toContain('contract/links-of.ts');
     expect(files).toContain('records/content/about-me-card/v1.ts');
     expect(files.length).toBeGreaterThan(20);
   });

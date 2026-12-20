@@ -1,3 +1,6 @@
+// The one definition of the reserved words, by a relative path: `next.config.ts` loads this file as plain TypeScript, where a bare
+// workspace import is unproven. That file imports nothing. `rewrites.test.ts` holds the words used here equal to `@hrizzup/core`'s.
+import { reservedNames } from '../../../packages/core/src/reserved-names.ts';
 import { NO_SUCH_PAGE } from './no-such-page.ts';
 
 /**
@@ -24,7 +27,10 @@ export const NOT_A_USERNAME =
   '(?!(?:_next|_vercel)(?:/|$))(?!(?=[A-Za-z0-9_]*[A-Za-z])(?![A-Za-z0-9_]*__)[A-Za-z0-9][A-Za-z0-9_]{1,28}[A-Za-z0-9](?:/|$))[^/]+';
 
 /**
- * The two rewrites that send an address that can't be a username to `NO_SUCH_PAGE`: one part, and one part followed by a second.
+ * The three rewrites that send an address that can't be a username to `NO_SUCH_PAGE`: one part, one part followed by a second, and
+ * one part followed by `text` and a third, the only three-part address a route answers (`app/[username]/text/[link]`, a function
+ * for any first part, so `/a.b/text/x` would store an untagged ISR 404; docs/design/pages.md, section 3.3). The two-part
+ * `/<not-a-username>/text` is the second rewrite's already. A username's `/pim/text/repairs` is none of them: its first part is a username.
  *
  * No source names a parameter (`/(${NOT_A_USERNAME})`, not `/:name(${NOT_A_USERNAME})`). Vercel's build appends every named source
  * parameter that the destination doesn't use to the destination's query, and sends it back as `x-nextjs-rewritten-query`; an unnamed
@@ -34,10 +40,41 @@ export const NOT_A_USERNAME =
 export const identityRewrites = () => [
   { source: `/(${NOT_A_USERNAME})`, destination: NO_SUCH_PAGE },
   { source: `/(${NOT_A_USERNAME})/([^/]+)`, destination: NO_SUCH_PAGE },
+  { source: `/(${NOT_A_USERNAME})/text/([^/]+)`, destination: NO_SUCH_PAGE },
+];
+
+/** Every reserved word, as one alternation: `admin|api|…`. Each is `[a-z0-9_]`, so none needs escaping. */
+export const RESERVED = reservedNames.join('|');
+
+/** A username in any letter case: its shape (3 to 30 letters, digits and underscores, a letter in it, no `__`, ends not `_`). */
+export const USERNAME_ANY_CASE =
+  '(?=[A-Za-z0-9_]*[A-Za-z])(?![A-Za-z0-9_]*__)[A-Za-z0-9][A-Za-z0-9_]{1,28}[A-Za-z0-9]';
+
+/** A view's link in any letter case: a letter first, letters, digits and single hyphens, no hyphen at either end, 1 to 30 characters. */
+export const SLUG_ANY_CASE = '(?![A-Za-z0-9-]*--)[A-Za-z](?:[A-Za-z0-9-]{0,28}[A-Za-z0-9])?';
+
+/**
+ * The two rewrites that give a page its Markdown text at its own address plus `.md` (docs/design/identity-machine.md, section 3):
+ * `/<username>.md` goes to `/<username>/text` and `/<username>/<link>.md` to `/<username>/text/<link>`, the route handlers under the
+ * reserved word `text`. Both are in `afterFiles`, so the site's own files answer first (`/skill.md`, `/llms.txt`), and a name or
+ * a first part that is a reserved word never matches (`/docs.md`, `/console/x.md`): no text rewrite can send a request into a
+ * folder of the site. A capital in a name still reaches the route, which answers its own 308 to lower case.
+ *
+ * Every named parameter is used by the destination, since Vercel's build appends the ones a destination doesn't use to its query.
+ */
+export const textRewrites = () => [
+  {
+    source: `/:name((?!(?:${RESERVED})\\.)${USERNAME_ANY_CASE})\\.md`,
+    destination: '/:name/text',
+  },
+  {
+    source: `/:name((?!(?:${RESERVED})/)${USERNAME_ANY_CASE})/:link(${SLUG_ANY_CASE})\\.md`,
+    destination: '/:name/text/:link',
+  },
 ];
 
 /**
- * What `next.config.ts` hands Next.js as `afterFiles`: the hand-over first, then the identity rewrites.
+ * What `next.config.ts` hands Next.js as `afterFiles`: the hand-over first, then the text rewrites, then the identity rewrites.
  *
  * The hand-over, `NO_SUCH_PAGE` to itself, has one job: the console's gate (`proxy.ts`) answers a stranger with a rewrite to
  * `NO_SUCH_PAGE`, and on Vercel a request that reaches a config rewrite gets the route header `x-nextjs-rewritten-path` that an unknown
@@ -47,5 +84,6 @@ export const identityRewrites = () => [
  */
 export const afterFilesRewrites = () => [
   { source: NO_SUCH_PAGE, destination: NO_SUCH_PAGE },
+  ...textRewrites(),
   ...identityRewrites(),
 ];
