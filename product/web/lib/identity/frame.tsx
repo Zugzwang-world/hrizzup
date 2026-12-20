@@ -6,6 +6,7 @@ import {
   prepareElements,
 } from '@hrizzup/elements/render';
 import type { ReactElement } from 'react';
+import { FRAME_HREF, FRAME_SHEET } from './frame-sheet.ts';
 import type { PageModel, View } from './model.ts';
 
 /**
@@ -19,27 +20,7 @@ import type { PageModel, View } from './model.ts';
  * Nothing of the members' view is drawn: no draft, no for-you element, no placeholder for an element the code doesn't have.
  */
 
-/** What the frame's sheet is called (`<style href="hz:frame@1" precedence="hz">`): React writes each `href` once. */
-export const FRAME_HREF = 'hz:frame@1';
-
-/**
- * The frame's sheet, its whole text. Every selector is a `.hz-` class or a child chain from one, so nothing reaches inside an
- * `.ik-host` (elements.md, section 9: nothing styles a host from outside). `font-size: 1rem` and `text-size-adjust: 100%` come right
- * after `all: initial`, as in the host sheet, since `all: initial` would otherwise put the text back to 16 px whatever the reader's
- * text size, and at 200% the frame's heading and links wouldn't grow. No `font-family`: the browser's default font, the same one the
- * elements start from. `all: revert` gives the frame's own heading, list and links the browser's defaults, beating Tailwind's
- * preflight, which sits in a layer. `Canvas`, `CanvasText` and `color-scheme: light` are the browser's own light colours, matching
- * the host sheet's pinned light scheme, so a phone in dark mode sees what a phone in light mode does.
- */
-export const FRAME_SHEET = [
-  '.hz-page{all:initial;font-size:1rem;-webkit-text-size-adjust:100%;text-size-adjust:100%;display:block;min-height:100dvh;background:Canvas;color:CanvasText;color-scheme:light}',
-  '.hz-column{display:block;box-sizing:border-box;width:100%;max-width:58rem;margin-inline:auto;padding:1.5rem 1rem}',
-  '@media (min-width:40rem){.hz-column{padding:2rem 1.5rem}}',
-  '.hz-name,.hz-views,.hz-views>ul,.hz-views>ul>li,.hz-views>ul>li>a{all:revert}',
-  '.hz-name,.hz-views>ul>li>a{overflow-wrap:anywhere}',
-  '.hz-elements{display:grid;grid-template-columns:minmax(0,1fr);row-gap:2rem}',
-  '.hz-slot{min-width:0}',
-].join('\n');
+export { FRAME_HREF, FRAME_SHEET };
 
 /** What the frame draws: the parts of a found page's model that it needs. */
 export type FrameProps = Pick<

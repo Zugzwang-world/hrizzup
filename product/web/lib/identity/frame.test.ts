@@ -2,7 +2,14 @@ import { allRecords, defaultSettings, findRecord } from '@hrizzup/elements';
 import { createElement } from 'react';
 import { renderToStaticMarkup } from 'react-dom/server';
 import { afterEach, describe, expect, it, vi } from 'vitest';
-import { drawable, FRAME_SHEET, Frame, type FrameProps } from './frame.tsx';
+import {
+  drawable,
+  FRAME_HREF as FRAME_HREF_REEXPORTED,
+  FRAME_SHEET as FRAME_SHEET_REEXPORTED,
+  Frame,
+  type FrameProps,
+} from './frame.tsx';
+import { FRAME_HREF, FRAME_SHEET } from './frame-sheet.ts';
 
 /**
  * The page's frame (docs/design/pages.md, section 4 and T4): one `h1` with the display name, the elements in the owner's order each
@@ -63,7 +70,7 @@ describe('the frame', () => {
     expect(html).not.toContain('<nav');
     expect(html).not.toContain('ik-host');
     // No stylesheet of an element when nothing is drawn: only the frame's own.
-    expect(sheets(html)).toEqual(['hz:frame@1']);
+    expect(sheets(html)).toEqual(['hz:frame@2']);
   });
 
   it("escapes the display name, whatever's in it", () => {
@@ -96,7 +103,7 @@ describe('the frame', () => {
       html.indexOf('data-ik-instance="third"'),
     );
     expect(sheets(html)).toEqual([
-      'hz:frame@1',
+      'hz:frame@2',
       'ik:host',
       'ik:content/about-me-card@1',
       'ik:decorations/divider-lace-ribbon@1',
@@ -106,7 +113,7 @@ describe('the frame', () => {
 
   it("puts the frame's sheet before the elements' (its own group of styles)", () => {
     const html = draw({ elements: [element('content/about-me-card', 'a')] });
-    expect(sheets(html).slice(0, 2)).toEqual(['hz:frame@1', 'ik:host']);
+    expect(sheets(html).slice(0, 2)).toEqual(['hz:frame@2', 'ik:host']);
   });
 
   it('skips an element the code does not have and one whose settings are refused, reporting each once without its settings', () => {
@@ -225,9 +232,16 @@ describe("the frame's sheet", () => {
         '.hz-name,.hz-views,.hz-views>ul,.hz-views>ul>li,.hz-views>ul>li>a{all:revert}',
         '.hz-name,.hz-views>ul>li>a{overflow-wrap:anywhere}',
         '.hz-elements{display:grid;grid-template-columns:minmax(0,1fr);row-gap:2rem}',
-        '.hz-slot{min-width:0}',
+        '.hz-slot{min-width:0;margin:-1.5rem -1rem;padding:1.5rem 1rem;pointer-events:none;content-visibility:auto;contain-intrinsic-block-size:auto 30rem}',
+        '@media (min-width:40rem){.hz-slot{margin-inline:-1.5rem;padding-inline:1.5rem}}',
       ].join('\n'),
     );
+  });
+
+  it('is named `hz:frame@2` and lives in `frame-sheet.ts`, which the frame re-exports', () => {
+    expect(FRAME_HREF).toBe('hz:frame@2');
+    expect(FRAME_HREF_REEXPORTED).toBe(FRAME_HREF);
+    expect(FRAME_SHEET_REEXPORTED).toBe(FRAME_SHEET);
   });
 
   it('has only selectors that are a `.hz-` class or a child chain from one, so nothing reaches inside an `.ik-host`', () => {
@@ -256,6 +270,99 @@ describe("the frame's sheet", () => {
       '.hz-name,.hz-views,.hz-views>ul,.hz-views>ul>li,.hz-views>ul>li>a{all:revert}',
     );
     expect(FRAME_SHEET).toContain('.hz-name,.hz-views>ul>li>a{overflow-wrap:anywhere}');
+  });
+
+  it('draws each slot later, with a placeholder height, and lets clicks through its room', () => {
+    const slot = FRAME_SHEET.split('\n').find((line) => line.startsWith('.hz-slot{')) as string;
+    expect(slot).toContain('content-visibility:auto');
+    expect(slot).toContain('contain-intrinsic-block-size:auto 30rem');
+    expect(slot).toContain('pointer-events:none');
+  });
+
+  /**
+   * What the sheet gives one class at a window width, read from its text: every rule for the class, in order, the `@media (min-width)`
+   * ones only when the window is at least that wide, with the box shorthands (`margin`, `padding` and their `-inline` and `-block`
+   * forms) spread into the four sides. Only the lengths this sheet writes in `rem` are read; a side set to `auto` or anything else
+   * is kept as written, so a test comparing it fails loudly.
+   */
+  function sidesAt(className: string, windowRem: number): Record<string, string> {
+    const sides: Record<string, string> = {};
+    const spread = (
+      box: 'margin' | 'padding',
+      parts: string[],
+      axis: 'all' | 'inline' | 'block',
+    ) => {
+      const [a = '', b = a, c = a, d = b] = parts;
+      if (axis === 'all') {
+        Object.assign(sides, {
+          [`${box}-top`]: a,
+          [`${box}-right`]: b,
+          [`${box}-bottom`]: c,
+          [`${box}-left`]: d,
+        });
+      } else if (axis === 'inline') {
+        Object.assign(sides, { [`${box}-left`]: a, [`${box}-right`]: b });
+      } else {
+        Object.assign(sides, { [`${box}-top`]: a, [`${box}-bottom`]: b });
+      }
+    };
+    for (const line of FRAME_SHEET.split('\n')) {
+      const media = line.match(/^@media \(min-width:([\d.]+)rem\)\{(.*)\}$/);
+      if (media && windowRem < Number(media[1])) continue;
+      const rule = (media ? (media[2] as string) : line).match(/^([^{]+)\{([^}]*)\}$/);
+      if (!rule || (rule[1] as string).split(',').every((one) => one.trim() !== `.${className}`))
+        continue;
+      for (const declaration of (rule[2] as string).split(';')) {
+        const found = declaration.match(/^(margin|padding)(-inline|-block)?:(.+)$/);
+        if (!found) continue;
+        const axis = found[2] === '-inline' ? 'inline' : found[2] === '-block' ? 'block' : 'all';
+        spread(found[1] as 'margin' | 'padding', (found[3] as string).trim().split(/\s+/), axis);
+      }
+    }
+    return sides;
+  }
+  const rem = (value: string | undefined): number => {
+    expect(value, `a length in rem, not ${value}`).toMatch(/^-?[\d.]+rem$|^0$/);
+    return Number.parseFloat(value as string);
+  };
+
+  it("keeps every host where it was: on each side and at each width the slot's margin is minus its padding", () => {
+    for (const windowRem of [10, 20, 39.99, 40, 58, 100]) {
+      const slot = sidesAt('hz-slot', windowRem);
+      for (const side of ['top', 'right', 'bottom', 'left']) {
+        expect(
+          rem(slot[`margin-${side}`]) + rem(slot[`padding-${side}`]),
+          `${side} at ${windowRem}rem`,
+        ).toBe(0);
+        expect(rem(slot[`padding-${side}`]), `${side} at ${windowRem}rem`).toBeGreaterThan(0);
+      }
+    }
+  });
+
+  it("keeps the room inside the column: its side padding is the column's below 40rem and from 40rem, above and below no more than the column's", () => {
+    for (const windowRem of [10, 20, 39.99, 40, 58, 100]) {
+      const slot = sidesAt('hz-slot', windowRem);
+      const column = sidesAt('hz-column', windowRem);
+      for (const side of ['left', 'right']) {
+        expect(rem(slot[`padding-${side}`]), `${side} at ${windowRem}rem`).toBe(
+          rem(column[`padding-${side}`]),
+        );
+      }
+      for (const side of ['top', 'bottom']) {
+        expect(rem(slot[`padding-${side}`]), `${side} at ${windowRem}rem`).toBeLessThanOrEqual(
+          rem(column[`padding-${side}`]),
+        );
+      }
+    }
+    // The two widths the design note names, as numbers, so reading the sheet is itself checked.
+    expect([sidesAt('hz-slot', 20)['padding-left'], sidesAt('hz-slot', 20)['padding-top']]).toEqual(
+      ['1rem', '1.5rem'],
+    );
+    expect([sidesAt('hz-slot', 40)['padding-left'], sidesAt('hz-slot', 40)['padding-top']]).toEqual(
+      ['1.5rem', '1.5rem'],
+    );
+    expect(sidesAt('hz-column', 40)['padding-top']).toBe('2rem');
+    expect(sidesAt('hz-column', 20)['padding-top']).toBe('1.5rem');
   });
 
   it('holds no fixed width in pixels', () => {
