@@ -1,4 +1,5 @@
 import { type APIRequestContext, type Browser, expect, type Page, test } from '@playwright/test';
+import { NO_SUCH_PAGE } from '../../lib/routing/no-such-page.ts';
 import { layoutProblems } from '../layout.ts';
 import { consoleSocialPages } from '../pages/social/console.ts';
 import { quiet } from '../support/quiet-request.ts';
@@ -147,7 +148,7 @@ test("the console's pages answer anyone but an admin exactly as an address the s
           if (process.env.SCREEN_CHECK_ENVIRONMENT === 'development') {
             // Next.js's own server on this Mac says the proxy handed the request on (Vercel, where
             // the checks run, doesn't): only that, naming nothing but the address with no page.
-            expect(got.headers['x-middleware-rewrite'], what).toBe('/_no-such-page');
+            expect(got.headers['x-middleware-rewrite'], what).toBe(NO_SUCH_PAGE);
             delete got.headers['x-middleware-rewrite'];
           }
           expect(got.headers, what).toEqual(unknown.headers);

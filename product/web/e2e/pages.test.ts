@@ -52,6 +52,18 @@ describe('every page has its checks and a speed budget', () => {
   });
 });
 
+describe('the one page that takes no full-page picture', () => {
+  it('is the 250-element page: `screenshot: false` is allowed there and nowhere else', () => {
+    // WebKit on Linux refuses a screenshot taller than 32,767 pixels (Playwright's own limit), which only that page crosses.
+    expect(
+      pages.filter((page) => Object.hasOwn(page, 'screenshot')).map((page) => page.name),
+    ).toEqual(['identity-elements-250']);
+    for (const page of pages) {
+      if (page.screenshot !== undefined) expect(page.screenshot, page.name).toBe(false);
+    }
+  });
+});
+
 describe('finding pages', () => {
   const folder = mkdtempSync(join(tmpdir(), 'hrizzup-routes-'));
   afterAll(() => rmSync(folder, { recursive: true, force: true }));

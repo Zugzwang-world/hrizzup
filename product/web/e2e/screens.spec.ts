@@ -1,10 +1,11 @@
 import { existsSync } from 'node:fs';
 import { mkdir } from 'node:fs/promises';
 import { join } from 'node:path';
-import { type BrowserContextOptions, expect, test } from '@playwright/test';
+import { type BrowserContextOptions, expect, type Page, test } from '@playwright/test';
 import { PENDING_COOKIE, pendingCookieValue } from '../lib/email-code.ts';
 import { layoutProblems } from './layout.ts';
 import { elementChecks, isElementPage } from './pages/elements.ts';
+import { identityChecks, isIdentityPage } from './pages/identity.ts';
 import { consoleSocialAdminChecks } from './pages/social/console.ts';
 import { pagesIn } from './pages.ts';
 import { asBrowserCookie } from './support/bypass.ts';
@@ -19,8 +20,11 @@ import { views } from './viewports.ts';
  * scrolling sideways. Outside production, the sign-in test page is also checked signed in, and
  * the console as its admin test account sees it, and every element of the library is checked alone on
  * its own sandbox page (pages/elements.ts), once its script, if it has one, has finished (the page waits for
- * `data-ik-ready` and fails on `data-ik-ready="failed"`).
- * Screenshots for the founder are saved at 360, 768, 1440 and 1920 pixels.
+ * `data-ik-ready` and fails on `data-ik-ready="failed"`). The identity pages (pages/identity.ts, docs/design/pages.md, T18) are held to
+ * their frame's rules as well: one visible heading, a title with "Hrizzup", no console error, and a heading that grows with the
+ * reader's text size.
+ * Screenshots for the founder are saved at 360, 768, 1440 and 1920 pixels, except of a page that says it is too tall for one
+ * (`screenshot: false`: the 250-element page, taller than WebKit allows).
  */
 
 type Check = {
@@ -34,6 +38,8 @@ type Check = {
   /** Signed in as the console's admin test account; the heading the page must show. */
   admin?: string;
   status?: number;
+  /** `false` for a page whose full-page picture can't be taken (`Page.screenshot`): it is checked for its fit all the same. */
+  screenshot?: false;
 };
 
 function pagesToCheck(): Check[] {
@@ -41,6 +47,7 @@ function pagesToCheck(): Check[] {
     name: page.name,
     path: page.path,
     ...(page.status ? { status: page.status } : {}),
+    ...(page.screenshot === false ? { screenshot: false as const } : {}),
   }));
   if (checks.some((check) => check.name === 'sign-in-test')) {
     checks.push({ name: 'sign-in-test-signed-in', path: '/sign-in-test', signedIn: true });
@@ -64,6 +71,8 @@ function pagesToCheck(): Check[] {
       ...consoleSocialAdminChecks,
       // The library's elements, each alone on its own page (pages/elements.ts), except the one pages.ts lists.
       ...elementChecks(),
+      // The business page's root view, which the Speed check doesn't measure (pages/identity.ts); the others are in pages.ts.
+      ...identityChecks,
     );
   }
   return checks;
@@ -87,6 +96,36 @@ const LARGE_TEXT = `
 `;
 
 const screenshotsDir = process.env.SCREENSHOTS_DIR ?? 'screenshots';
+
+/**
+ * What an identity page's frame must show at every size (docs/design/pages.md, section 4 and T18), as lines for a failure: exactly one
+ * visible `h1`, a title with "Hrizzup", and text that follows the reader's text size. `all: initial` would put the frame's text back
+ * to 16 px at 200% (section 2, fact 15), so `.hz-page`'s computed font size must equal the root's, and the heading's, which the
+ * browser's own style makes twice its parent's, twice that.
+ */
+async function identityProblems(page: Page): Promise<string[]> {
+  const found: string[] = [];
+  const headings = page.locator('h1');
+  if ((await headings.count()) !== 1) found.push(`${await headings.count()} h1 headings, not 1`);
+  else if (!(await headings.isVisible())) found.push('the h1 is not visible');
+  if (!/Hrizzup/.test(await page.title())) found.push('the title has no "Hrizzup"');
+  const sizes = await page.evaluate(() => {
+    const size = (element: Element | null) =>
+      element ? Number.parseFloat(getComputedStyle(element).fontSize) : Number.NaN;
+    return {
+      root: size(document.documentElement),
+      frame: size(document.querySelector('.hz-page')),
+      heading: size(document.querySelector('.hz-page h1')),
+    };
+  });
+  if (sizes.frame !== sizes.root) {
+    found.push(`the page's text is ${sizes.frame}px where the root's is ${sizes.root}px`);
+  }
+  if (sizes.heading !== 2 * sizes.root) {
+    found.push(`the heading is ${sizes.heading}px, not twice the root's ${sizes.root}px`);
+  }
+  return found;
+}
 
 for (const view of views) {
   test(`fits at ${view.name}`, async ({ browser, browserName }, testInfo) => {
@@ -120,8 +159,8 @@ for (const view of views) {
       if (view.largeText) await context.addInitScript(LARGE_TEXT);
       if (check.codeStep) await context.addCookies([codeStepCookie(base.baseURL ?? '')]);
       const page = await context.newPage();
-      // An element's page also fails on a console error at any size (the milestone's done-test), as the journeys' do.
-      if (isElementPage(check.name)) {
+      // An element's page and an identity page also fail on a console error at any size (the milestones' done-tests), as the journeys' do.
+      if (isElementPage(check.name) || isIdentityPage(check.name)) {
         page.on('console', (message) => {
           const problem = consoleProblem(message);
           if (problem) failures.push(`${check.name}: ${problem}`);
@@ -149,8 +188,12 @@ for (const view of views) {
           'the console, as an admin sees it',
         ).toBeVisible();
       }
+      if (isIdentityPage(check.name)) {
+        for (const problem of await identityProblems(page))
+          failures.push(`${check.name}: ${problem}`);
+      }
       for (const problem of await layoutProblems(page)) failures.push(`${check.name}: ${problem}`);
-      if (view.screenshot && !view.largeText) {
+      if (view.screenshot && !view.largeText && check.screenshot !== false) {
         await mkdir(screenshotsDir, { recursive: true });
         await page.screenshot({
           path: join(screenshotsDir, `${browserName}-${view.width}-${check.name}.png`),

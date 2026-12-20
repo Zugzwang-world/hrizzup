@@ -1,5 +1,6 @@
 import type { NextConfig } from 'next';
 import { currentEnvironment } from './lib/env.ts';
+import { identityRewrites } from './lib/routing/rewrites.ts';
 
 const securityHeaders = [
   { key: 'X-Content-Type-Options', value: 'nosniff' },
@@ -31,6 +32,15 @@ const config: NextConfig = {
   poweredByHeader: false,
   reactStrictMode: true,
   typedRoutes: true,
+  // No cached page outlives an hour (docs/design/pages.md, section 3.1). It changes only the routes that set a numeric
+  // `revalidate`, which today are the identity pages (their `revalidate` is 3600), and it is also the longest any copy may
+  // stay stale after a purge fails.
+  expireTime: 3600,
+  // An address that can't be a username never reaches the identity pages: it gets the site's own prebuilt "Page not found"
+  // (lib/routing/rewrites.ts). `afterFiles` runs after the site's static routes and files, before its dynamic routes.
+  async rewrites() {
+    return { beforeFiles: [], afterFiles: identityRewrites(), fallback: [] };
+  },
   async headers() {
     const headers = searchEnginesStayOut
       ? [...securityHeaders, { key: 'X-Robots-Tag', value: 'noindex, nofollow' }]

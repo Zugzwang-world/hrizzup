@@ -1,0 +1,68 @@
+import type { Metadata } from 'next';
+import { notFound, permanentRedirect, redirect } from 'next/navigation';
+import type { ReactElement } from 'react';
+import { identityEnabled } from '@/lib/env.ts';
+import { Frame } from './frame.tsx';
+import { pageMetadata, pageModel } from './model.ts';
+import { loadPublicPage, parseAddress } from './page.ts';
+import { MISSING_LIFE_SECONDS, nameTag, tagPage } from './tags.ts';
+
+/**
+ * What the two identity routes do (docs/design/pages.md, section 3.1, rules 5 and 6): `app/[username]/page.tsx` serves a root view
+ * (`link` is null) and `app/[username]/[link]/page.tsx` any other, and both are only their route's settings and a call to these.
+ * Neither this nor anything it imports reads cookies, headers, the query or the draft mode: a page is the same for every visitor,
+ * which is what lets Next.js keep it as one cached page (`static.test.ts` holds it to that).
+ */
+
+/**
+ * The page for an address, in this order:
+ *
+ * 1. `identityEnabled()`, else `notFound()`, before anything else: production has no pages until launch, and its empty
+ *    database is never asked.
+ * 2. The address's own shape. Capitals in a name that is otherwise right: 308 to the lower-case address (`permanentRedirect`),
+ *    with no tag and no read. An address that can't be a name or a slug: tagged with the name when the name part fits, for a
+ *    minute, then `notFound()`, with no read.
+ * 3. One read of `identity.public_page`. An exception propagates (a 500, which Vercel doesn't cache; a background refresh keeps
+ *    the old copy): a failed read never becomes a "not found".
+ * 4. A held name: tagged with both names, for a minute, then a 307 to the new name (and link).
+ * 5. No page (`no_name`, `no_link`, `unpublished`): tagged with the name, for a minute, then `notFound()`.
+ * 6. A page: tagged with the name and its account, for an hour, then drawn.
+ */
+export async function servePage(username: string, link: string | null): Promise<ReactElement> {
+  if (!identityEnabled()) notFound();
+  const address = parseAddress(username, link);
+  if ('recase' in address) permanentRedirect(address.recase);
+  if ('bad' in address) {
+    await tagPage(address.bad === null ? [] : [nameTag(address.bad)], MISSING_LIFE_SECONDS);
+    notFound();
+  }
+  const model = pageModel(address.name, await loadPublicPage(address.name, address.link));
+  await tagPage(model.tags, model.life);
+  if (model.kind === 'redirect') redirect(model.target);
+  if (model.kind === 'missing') notFound();
+  return (
+    <Frame
+      displayName={model.displayName}
+      account={model.account}
+      views={model.views}
+      elements={model.elements}
+    />
+  );
+}
+
+/**
+ * A found page's metadata, and `{}` for everything else. It never throws, and it reads nothing unless `identityEnabled()` holds and
+ * the address gives a name as it is (a capital or a bad link is the page's own 308 or 404, which draws no title). The read is the
+ * page's own, shared through React's `cache()`; if it fails, the page's own call fails the same way and the visitor gets the 500.
+ */
+export async function serveMetadata(username: string, link: string | null): Promise<Metadata> {
+  try {
+    if (!identityEnabled()) return {};
+    const address = parseAddress(username, link);
+    if (!('name' in address)) return {};
+    const model = pageModel(address.name, await loadPublicPage(address.name, address.link));
+    return model.kind === 'page' ? pageMetadata(model) : {};
+  } catch {
+    return {};
+  }
+}
