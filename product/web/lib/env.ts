@@ -64,6 +64,16 @@ export function socialEnabled(env: Env = process.env): boolean {
   return currentEnvironment(env) !== 'production';
 }
 
+/**
+ * Identity (accounts, pages and their calls: docs/design/pages.md, section 7) lives on staging, its previews and this Mac, and
+ * not on production until launch: there every identity call answers "No such call" and every page address answers "not found",
+ * before any read. Production has no pages until launch, and its empty database is never asked. At launch this switch changes in
+ * the launch's own change, as social's (D14) and the sandbox's do.
+ */
+export function identityEnabled(env: Env = process.env): boolean {
+  return currentEnvironment(env) !== 'production';
+}
+
 /** The region the function runs in (`bom1` on Vercel), or `local` on this Mac. */
 export function currentRegion(env: Env = process.env): string {
   return env.VERCEL_REGION ?? (env.VERCEL ? 'unknown' : 'local');

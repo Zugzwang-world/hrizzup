@@ -1,6 +1,6 @@
-import { isSocialCall, type Meta } from '@hrizzup/api';
+import { isIdentityCall, isSocialCall, type Meta } from '@hrizzup/api';
 import { type AnyRouter, isProcedure } from '@orpc/server';
-import { socialEnabled } from '@/lib/env.ts';
+import { identityEnabled, socialEnabled } from '@/lib/env.ts';
 
 /** What the route reads of a call: its place in the router, and its meta. */
 type Call = { readonly '~orpc': { readonly meta: Partial<Meta> } };
@@ -31,14 +31,20 @@ export function reachable(
 }
 
 /**
- * Whether a call may be reached: it is live (its back end is built, not `live: false`), and, where
- * social is off (production, until launch, D14), it isn't one of social's. One rule for the route's
- * router, which leaves the others out, and for the calls the website makes in process (base.ts).
+ * Whether a call may be reached: it is live (its back end is built, not `live: false`), where
+ * social is off (production, until launch, D14) it isn't one of social's, and where identity is off
+ * (production too, until launch) it isn't one of identity's. One rule for the route's router, which
+ * leaves the others out, and for the calls the website makes in process (base.ts).
  */
 export function isReachable(
   path: readonly string[],
   call: Call,
   socialIsOn: boolean = socialEnabled(),
+  identityIsOn: boolean = identityEnabled(),
 ): boolean {
-  return call['~orpc'].meta.live !== false && (socialIsOn || !isSocialCall(path));
+  return (
+    call['~orpc'].meta.live !== false &&
+    (socialIsOn || !isSocialCall(path)) &&
+    (identityIsOn || !isIdentityCall(path))
+  );
 }

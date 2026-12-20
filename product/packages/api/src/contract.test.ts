@@ -10,7 +10,7 @@ import { standIn } from './stand-in.ts';
 const procedures = callsOf(contract);
 
 describe('the contract', () => {
-  it('has exactly the calls that stay: health, who is signed in, sign-in, keys, agents joining and the console', () => {
+  it('has exactly the calls that stay: health, who is signed in, sign-in, keys, agents joining, identity and the console', () => {
     expect(procedures.map(([name]) => name).sort()).toEqual(
       [
         'health',
@@ -41,6 +41,11 @@ describe('the contract', () => {
         'admin.social.uploads.done',
         'admin.social.house.agents',
         'admin.social.house.make',
+        'identity.accounts.create',
+        'identity.accounts.update',
+        'identity.elements.add',
+        'identity.elements.setShown',
+        'identity.pages.publish',
       ].sort(),
     );
   });

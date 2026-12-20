@@ -93,11 +93,25 @@ const CODE_CHECKS = [
 ];
 
 /** How many characters the database counts (`char_length`): code points, so an emoji is one. */
-const characters = (text: string): number => {
+export const characters = (text: string): number => {
   let count = 0;
   for (const _ of text) count++;
   return count;
 };
+
+/**
+ * One line of plain text as `oneLine` takes it (trimmed, no control or invisible characters, none at either
+ * end), 1 to `max` characters counted as the database counts them (`characters`: code points, so an emoji is
+ * one), never as zod's `.max` does, which counts UTF-16 units and would refuse the 80 emoji a display name may
+ * hold. For the columns the database keeps as `common.one_line` with a `char_length` check.
+ */
+export const oneLineByCodePoints = (max: number) =>
+  z
+    .string()
+    .trim()
+    .min(1, 'Must not be empty')
+    .refine((text) => characters(text) <= max, { message: `At most ${max} characters` })
+    .regex(ONE_LINE, 'No control or invisible characters');
 
 /** A control character that is neither a tab nor a new line: NUL, escape sequences, a carriage return, C1 controls, DEL. */
 const STRAY_CONTROL = /(?![\t\n])\p{Cc}/u;

@@ -28,7 +28,10 @@
         "tsconfig.json",
         "vitest.config.ts",
         "scheduled_jobs.py",
-        "$TURBO_ROOT$/infra/slots/slots.py"
+        "$TURBO_ROOT$/infra/slots/slots.py",
+        "$TURBO_ROOT$/product/web/scripts/seed/**",
+        "$TURBO_ROOT$/product/web/scripts/pages/**",
+        "$TURBO_ROOT$/product/web/scripts/seed-pages.ts"
       ],
       "outputs": [],
       "passThroughEnv": ["GITHUB_ACTIONS"]

@@ -45,3 +45,11 @@ export function isSocialCall(path: readonly string[]): boolean {
   const [group, next] = path;
   return group === 'social' || group === 'owner' || (group === 'admin' && next === 'social');
 }
+
+/**
+ * Whether a call (by its path, `['identity', 'accounts', 'create']`) is one of identity's: everything under `identity`.
+ * The website answers each of them "No such call" where identity is off (production, until launch).
+ */
+export function isIdentityCall(path: readonly string[]): boolean {
+  return path[0] === 'identity';
+}

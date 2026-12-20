@@ -19,6 +19,8 @@ export {
   me,
   noInput,
 } from './contract.ts';
+// Identity's shapes and types: `identity.createAccountInput`, `identity.PublicPage`…
+export * as identity from './identity/index.ts';
 export {
   type ApiKey,
   type CreatedKey,
@@ -45,7 +47,7 @@ export {
   pageInput,
   pageLimit,
 } from './paging.ts';
-export { isPublished, isSocialCall, procedures } from './procedures.ts';
+export { isIdentityCall, isPublished, isSocialCall, procedures } from './procedures.ts';
 // Social's shapes, types and areas: `social.Invite`, `social.registrationInput`…
 export * as social from './social/index.ts';
 export {

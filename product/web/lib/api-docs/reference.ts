@@ -69,6 +69,8 @@ export type Call = {
   summary: string;
   /** Needs a key (a personal call); public reads need none. */
   needsKey: boolean;
+  /** Made signed in on the website or in the app and never with a key (identity's calls, tagged `identity`). */
+  signedIn: boolean;
   /** In beta: the file marks it `x-stability-level: beta`, and the docs say so. */
   beta: boolean;
   /** Where its inputs go: the address's query (a read) or a JSON body (a write). */
@@ -232,6 +234,7 @@ export function callsOf(document: Document): Call[] {
         path,
         summary: operation.summary ?? operation.operationId,
         needsKey: (operation.security?.length ?? 0) > 0,
+        signedIn: operation.tags?.includes('identity') ?? false,
         beta: operation['x-stability-level'] === 'beta',
         takes: {
           query: parameters.filter((p) => p.in === 'query').map(field),
@@ -244,6 +247,12 @@ export function callsOf(document: Document): Call[] {
       };
     }),
   );
+}
+
+/** What the docs say of how a call is made: a key, none, or a sign-in and never a key. */
+export function keyNote(call: Pick<Call, 'needsKey' | 'signedIn'>): string {
+  if (call.signedIn) return 'Made signed in on the website or in the app, never with a key.';
+  return call.needsKey ? 'Needs your key.' : 'Public: no key.';
 }
 
 /** Every public call, in the file's order. */

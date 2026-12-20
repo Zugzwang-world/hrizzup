@@ -1,5 +1,6 @@
 import {
   contract,
+  isIdentityCall,
   isPublished,
   isSocialCall,
   PRINTED_TIME,
@@ -204,20 +205,36 @@ describe("through the MCP server, a tool's answer prints its times in both forms
 });
 
 describe('the published calls that print a time', () => {
-  it("are social's alone: their real answers are the journeys', and no other published call has a time", () => {
-    // A call outside social that prints a time needs a test with the real database, where the real
+  it("are social's and identity's alone: their real answers are the journeys' and the database tests', and no other published call has a time", () => {
+    // A call outside social and identity that prints a time needs a test with the real database, where the real
     // answers are checked; today there is none (the person's own call and health print no time of a
     // row, and the keys' own calls are never published), so this stays empty. Social's are checked by
-    // the console and media database tests (lib/api/social/*.db.test.ts) and the journeys.
+    // the console and media database tests (lib/api/social/*.db.test.ts) and the journeys; identity's by
+    // lib/identity/calls.db.test.ts (which holds each to the printed form) and its preview journey.
     const published = procedures(contract)
       .filter(
         ([name, call]) =>
           !isSocialCall(name.split('.')) &&
+          !isIdentityCall(name.split('.')) &&
           isPublished(name.split('.'), call) &&
           timePlan(call['~orpc'].outputSchema).paths.length > 0,
       )
       .map(([name]) => name)
       .filter((name) => name !== 'health');
     expect(published).toEqual([]);
+  });
+
+  it("holds identity's three that print a time to the real-database test that checks them", () => {
+    const identity = procedures(contract)
+      .filter(
+        ([name, call]) =>
+          isIdentityCall(name.split('.')) && timePlan(call['~orpc'].outputSchema).paths.length > 0,
+      )
+      .map(([name]) => name);
+    expect(identity).toEqual([
+      'identity.accounts.create',
+      'identity.accounts.update',
+      'identity.pages.publish',
+    ]);
   });
 });

@@ -219,10 +219,11 @@ describe('the journeys that never open a browser run once', () => {
     }
     // Exactly the journeys that never open a page: a new one is added here, and one that left the guard,
     // or was lost from the walk, fails.
-    expect(guarded.sort(), 'exactly these seven journeys are on the guard').toEqual([
+    expect(guarded.sort(), 'exactly these eight journeys are on the guard').toEqual([
       'product/web/e2e/journeys/api-keys.spec.ts',
       'product/web/e2e/journeys/api-only-guard.spec.ts',
       'product/web/e2e/journeys/api.spec.ts',
+      'product/web/e2e/journeys/identity-api.spec.ts',
       'product/web/e2e/journeys/mcp.spec.ts',
       'product/web/e2e/journeys/social-console.spec.ts',
       'product/web/e2e/journeys/social-house.spec.ts',

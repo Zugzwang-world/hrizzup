@@ -435,7 +435,10 @@ class Workflows(unittest.TestCase):
         names = [name for name, _ in found]
         two = next(i for i, name in enumerate(names) if name.startswith("2. "))
         self.assertTrue(names[two + 1].startswith("2c. Reload the scheduled jobs"), names[two + 1])
-        self.assertTrue(names[two + 2].startswith("3. "))
+        # Step 2d, the sample pages' seed (.github/scripts/seed_pages.py; docs/design/pages.md, section 5), comes
+        # between the reload and the move: the staging branch still moves only after both.
+        self.assertTrue(names[two + 2].startswith("2d. Seed the sample pages"), names[two + 2])
+        self.assertTrue(names[two + 3].startswith("3. "), names[two + 3])
         step = found[two + 1][1]
         self.assertIn("PGSSLMODE: verify-full", step)
         self.assertIn("PGSSLROOTCERT: infra/supabase/supabase-root-2021-ca.crt", step)

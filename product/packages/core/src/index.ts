@@ -7,6 +7,7 @@ export {
 export { brand } from './brand.ts';
 export { type Environment, environments, redisKey, redisPrefixFor } from './environments.ts';
 export { uuidv7 } from './ids.ts';
+export { isLinkShape, isUsernameShape } from './name-shapes.ts';
 export {
   contrast,
   type Hex,

@@ -1,6 +1,7 @@
 import { implement, ORPCError } from '@orpc/server';
 import { contract } from './contract.ts';
 import * as examples from './examples.ts';
+import { identityStandIn } from './identity/stand-in.ts';
 import { socialStandIn } from './social/stand-in.ts';
 
 /**
@@ -14,6 +15,7 @@ export function standIn(options: { signedIn?: boolean; admin?: boolean } = {}) {
   const signedIn = options.signedIn !== false;
   const admin = signedIn && options.admin !== false;
   const social = socialStandIn({ signedIn, admin });
+  const identity = identityStandIn({ signedIn });
 
   /** The keys need someone signed in. */
   const asPerson = () => {
@@ -48,6 +50,7 @@ export function standIn(options: { signedIn?: boolean; admin?: boolean } = {}) {
     }),
     social: social.social,
     owner: social.owner,
+    identity: identity.identity,
     keys: {
       list: api.keys.list.handler(() => {
         asPerson();

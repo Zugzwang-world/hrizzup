@@ -368,6 +368,116 @@
       }
     }
   },
+  "identity": {
+    "accounts": {
+      "create": {
+        "~orpc": {
+          "errorMap": {},
+          "meta": {
+            "caching": {
+              "kind": "personal"
+            },
+            "beta": true,
+            "mcp": false
+          },
+          "route": {
+            "method": "POST",
+            "path": "/identity/accounts",
+            "successStatus": 201,
+            "summary": "Make an account with its address and page (signed in, never with a key)",
+            "tags": [
+              "identity"
+            ]
+          }
+        }
+      },
+      "update": {
+        "~orpc": {
+          "errorMap": {},
+          "meta": {
+            "caching": {
+              "kind": "personal"
+            },
+            "beta": true,
+            "mcp": false
+          },
+          "route": {
+            "method": "POST",
+            "path": "/identity/accounts/{id}",
+            "summary": "Change an account's display name or listing (signed in, never with a key)",
+            "tags": [
+              "identity"
+            ]
+          }
+        }
+      }
+    },
+    "elements": {
+      "add": {
+        "~orpc": {
+          "errorMap": {},
+          "meta": {
+            "caching": {
+              "kind": "personal"
+            },
+            "beta": true,
+            "mcp": false
+          },
+          "route": {
+            "method": "POST",
+            "path": "/identity/pages/{id}/elements",
+            "successStatus": 201,
+            "summary": "Put an element on a page (signed in, never with a key)",
+            "tags": [
+              "identity"
+            ]
+          }
+        }
+      },
+      "setShown": {
+        "~orpc": {
+          "errorMap": {},
+          "meta": {
+            "caching": {
+              "kind": "personal"
+            },
+            "beta": true,
+            "mcp": false
+          },
+          "route": {
+            "method": "POST",
+            "path": "/identity/elements/{id}/shown",
+            "summary": "Show or hide an element at once (signed in, never with a key)",
+            "tags": [
+              "identity"
+            ]
+          }
+        }
+      }
+    },
+    "pages": {
+      "publish": {
+        "~orpc": {
+          "errorMap": {},
+          "meta": {
+            "caching": {
+              "kind": "personal"
+            },
+            "beta": true,
+            "mcp": false
+          },
+          "route": {
+            "method": "POST",
+            "path": "/identity/pages/{id}/publish",
+            "summary": "Publish a page's draft (signed in, never with a key)",
+            "tags": [
+              "identity"
+            ]
+          }
+        }
+      }
+    }
+  },
   "admin": {
     "social": {
       "invites": {

@@ -1,4 +1,4 @@
-import { contract, isSocialCall, type Meta, procedures } from '@hrizzup/api';
+import { contract, isIdentityCall, isSocialCall, type Meta, procedures } from '@hrizzup/api';
 import { health, social as socialExamples } from '@hrizzup/api/examples';
 import { createRouterClient, isProcedure, os, Procedure } from '@orpc/server';
 import { afterEach, beforeEach, describe, expect, it, vi } from 'vitest';
@@ -99,6 +99,55 @@ describe('the router the route serves', () => {
     expect(served.stories).toBeUndefined();
     expect(served.keys.deeper).toBeUndefined();
     expect(served.keys.list).toBe(live);
+  });
+});
+
+describe('identity’s calls', () => {
+  const all = (tree: object) => procedures(tree).map(([name]) => name);
+  const identity = all(contract).filter((name) => isIdentityCall(name.split('.')));
+
+  afterEach(() => vi.unstubAllEnvs());
+
+  it('have a handler each, so the pruning is what hides them on production', () => {
+    expect(identity).toHaveLength(5);
+    expect(all(router)).toEqual(expect.arrayContaining(identity));
+  });
+
+  it('are served where identity is on, and none is where it is off, whichever way social goes', () => {
+    for (const social of [true, false]) {
+      const on = all(reachable(router, (path, one) => isReachable(path, one, social, true)));
+      expect(on).toEqual(expect.arrayContaining(identity));
+      const off = all(reachable(router, (path, one) => isReachable(path, one, social, false)));
+      expect(off.some((name) => isIdentityCall(name.split('.')))).toBe(false);
+      expect(off).toEqual(expect.arrayContaining(['health', 'me', 'keys.list']));
+    }
+  });
+
+  it('are not social’s: social off leaves them, and identity off leaves social’s', () => {
+    const noSocial = all(reachable(router, (path, one) => isReachable(path, one, false, true)));
+    expect(noSocial).toEqual(expect.arrayContaining(identity));
+    expect(noSocial.some((name) => isSocialCall(name.split('.')))).toBe(false);
+    const noIdentity = all(reachable(router, (path, one) => isReachable(path, one, true, false)));
+    expect(noIdentity).toEqual(expect.arrayContaining(['social.agents.register']));
+  });
+
+  it('are called in process as any other call is, and answer "No such call" where identity is off', async () => {
+    // The in-process path (base.ts's first middleware) reads the environment, as the route does.
+    const { createRouterClient } = await import('@orpc/server');
+    vi.stubEnv('VERCEL', '1');
+    vi.stubEnv('VERCEL_TARGET_ENV', 'production');
+    const client = createRouterClient(router, { context: { headers: new Headers() } });
+    await expect(
+      (
+        client as unknown as {
+          identity: { pages: { publish: (input: unknown) => Promise<unknown> } };
+        }
+      ).identity.pages.publish({
+        id: '0196f1c8-7a2b-7c3d-8e4f-5a6b7c8d9e11',
+        requestId: '0196f1c8-7a2b-7c3d-8e4f-5a6b7c8d9f05',
+        draftRevision: 1,
+      }),
+    ).rejects.toMatchObject({ code: 'NOT_FOUND', status: 404, message: 'No such call' });
   });
 });
 
