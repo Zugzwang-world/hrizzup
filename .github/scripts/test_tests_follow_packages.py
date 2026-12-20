@@ -112,13 +112,14 @@ class TestsFollowPackages(unittest.TestCase):
     def remove_worktree(self):
         subprocess.run(["git", "worktree", "remove", "--force", self.tree], cwd=ROOT, capture_output=True)
 
-    def hashes(self):
-        """{task id: {"hash", "dependencies", "directory"}} of every `test` task, from a dry run
+    def hashes(self, task="test"):
+        """{task id: {"hash", "dependencies", "directory"}} of every `task` task (`test`, unless
+        another is asked for), from a dry run
         that reads and writes no cache and sends nothing: telemetry off, no update check, the
         cache settings of the Remote Cache step (TURBO_TOKEN and the like) not passed on."""
         env = {key: value for key, value in os.environ.items() if not key.startswith("TURBO_")}
         env.update(TURBO_TELEMETRY_DISABLED="1", DO_NOT_TRACK="1")
-        done = run([TURBO, "run", "test", "--dry=json", "--cache=local:,remote:", "--no-update-notifier"],
+        done = run([TURBO, "run", task, "--dry=json", "--cache=local:,remote:", "--no-update-notifier"],
                    cwd=self.tree, env=env)
         try:
             tasks = json.loads(done.stdout)["tasks"]
@@ -221,6 +222,32 @@ class TestsFollowPackages(unittest.TestCase):
 
     def test_a_change_to_db_re_runs_the_websites_tests(self):
         self.prove("db")
+
+    def test_a_change_to_the_identity_forms_re_runs_the_database_tests(self):
+        """The Database check's identity tests build the forms with the website's own code (P1.5, T42), so
+        `test:db` lists that code by hand in the root `turbo.json`; without it the Remote Cache would replay an
+        old pass for a change to the builders alone. A dry run of `test:db`, nothing run: a change to the text
+        builder, and one to the shared answer types, each move the database package's hash, and a file of the
+        same folder that the tests don't build the forms from (the page's frame) leaves it as it was."""
+        database = "@hrizzup/database#test:db"
+        before = self.hashes("test:db")
+        self.assertIn(database, before, "turbo's dry run has no `test:db` task for the database package")
+        for path in ("product/web/lib/identity/forms/text.ts", "product/web/lib/identity/answer.ts"):
+            self.assertTrue(os.path.exists(os.path.join(self.tree, path)), f"{path} is gone: pick another file")
+            self.change(path)
+            after = self.hashes("test:db")
+            self.assertNotEqual(before[database]["hash"], after[database]["hash"],
+                                f"a change to {path} must re-run the database tests: `test:db`'s hash didn't move "
+                                "(the root turbo.json's `test:db` inputs must list it)")
+            # Back to the committed file, so each file is tried alone.
+            run(["git", "checkout", "--quiet", "--", path], cwd=self.tree)
+        frame = "product/web/lib/identity/frame.tsx"
+        self.assertTrue(os.path.exists(os.path.join(self.tree, frame)), f"{frame} is gone: pick another file")
+        self.change(frame)
+        after = self.hashes("test:db")
+        self.assertEqual(before[database]["hash"], after[database]["hash"],
+                         f"a change to {frame} moved the database tests' hash, so the test can't tell the forms "
+                         "from the rest of the website: the inputs list is too wide")
 
     def test_without_the_dependency_a_change_stays_in_its_own_package(self):
         shared, path, _, _ = PROOFS["core"]
