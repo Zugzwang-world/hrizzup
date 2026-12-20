@@ -24,6 +24,7 @@ The element library is built and catalogued in the private repository `Zugzwang-
 ## Taking it in
 
 1. Copy the element's folder as it is into the place P1.3 defines. Keep the indie kit's commit hash and the element's path in its record, so it can be traced and updated.
+   An element already taken is never edited by hand: when the kit fixes its look, `kit take <kit-folder> <category>/<slug> --refresh` replaces the copy under the same version (docs/design/elements.md, section 5, take rule 5); a change to its contract is a new version instead.
 2. Its parameters (what an owner can change) come from its `--ik-*` tokens and `data-ik-*` attributes. List them in the element's record, which is the builder's source for "what can be changed".
 3. An element that holds data (a guestbook, a shared drawing, scores) uses the one shared store P1.1 designs. It never opens its own network calls.
 4. An element with script runs in the page as our own reviewed code. Code a person or their AI wrote runs only in a sealed frame on the separate address (PLAN.md section 3.3).

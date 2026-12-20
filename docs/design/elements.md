@@ -31,7 +31,7 @@ P1.3b starts from a `main` where P1.3a has merged (CLAUDE.md, "Side by side only
 
 ## 3. The first set
 
-Eight elements, each in at least one of the kit's starter collections, all taken at kit commit `08e5b103c4274ad6b484fb1ab665cbbca6f38b04`:
+Eight elements, each in at least one of the kit's starter collections, all taken at kit commit `08e5b103c4274ad6b484fb1ab665cbbca6f38b04` (`content/about-me-card` since refreshed to `5a9d1d51cc42a4b57631ddfab36861b6f587a9cf`, a look fix under version 1: take rule 5):
 
 | Element | Why it's in | Script |
 |---|---|---|
@@ -87,7 +87,7 @@ Tests sit beside what they test (`*.test.ts`, `*.test.tsx`), as in the other pac
 
 ## 5. Taking an element: `scripts/kit.ts`
 
-`pnpm --filter @hrizzup/elements kit take <kit-folder> <category>/<slug>`, then `kit generate`. `kit check` reports whether the generated files are current (T6 runs the same comparison).
+`pnpm --filter @hrizzup/elements kit take <kit-folder> <category>/<slug>`, then `kit generate`; `kit take <kit-folder> <category>/<slug> --refresh` replaces a taken copy with the kit's newer files (rule 5). `kit check` reports whether the generated files are current (T6 runs the same comparison).
 
 **`take`:**
 
@@ -95,7 +95,14 @@ Tests sit beside what they test (`*.test.ts`, `*.test.tsx`), as in the other pac
 2. Copy `index.html`, `style.css`, `README.md`, `meta.json` and, when present, `script.js` from `<kit-folder>/components/<key>/` into `kit/<key>/v1/`, byte for byte. Never `preview.jpg`: the kit renders it, and the screen check makes our own screenshots.
 3. Write `kit.json`: `{"commit": "<40 hex>", "path": "components/<key>", "files": {"<name>": "<sha256 hex>", ...}}`, keys sorted, two-space indent, final new line.
 4. Run the intake rules below. On any failure, delete the copy and print each reason; the element is refused, and its pull request says why (the element-intake skill).
-5. **Version 1, once:** `take` writes `kit/<key>/v1/` for an element not yet taken, and refuses an element that already has a folder under `kit/`. It has no other options. Taking a later version of an element, or refreshing a taken copy with the kit's newer files, waits for the first time one is needed (open question 1); until then a taken copy never changes, and T5 fails on any edit to its files.
+5. **Version 1, once, and `--refresh`.** `take` writes `kit/<key>/v1/` for an element not yet taken, and refuses one that already has a folder under `kit/`, saying `--refresh` replaces it. `kit take <kit-folder> <category>/<slug> --refresh` is for a look fix the kit made to an element we took, under the same version (the contract stays as it is, and T3, T5 and T21 prove it). It is the only option: taking a later version (`--version N`) waits for the first time one is needed (open question 1). A taken copy changes in no other way, and T5 fails on any edit to its files by hand. `--refresh`:
+   - refuses unless `kit/<key>/v1/` exists ("take it first"), the key is `category/slug`, and the copy's `kit.json` names `components/<key>` and a 40-hex commit (the path stays; a refresh never follows the kit moving an element);
+   - applies `take`'s own checks to the kit (a clean checkout, `HEAD` a 40-hex commit, the four required files tracked at `components/<key>/`) and takes the same set of files;
+   - refuses when the kit's `HEAD` is the copy's commit ("nothing to refresh"), and when the copy's commit is not an ancestor of `HEAD` (`git merge-base --is-ancestor`, which is also false when the checkout doesn't hold the commit): a refresh never goes backwards or sideways;
+   - runs the intake rules on the new files before writing anything, so on a failure the copy is exactly as it was and each reason is printed; a write that fails half way puts the copy and the record back as they were;
+   - replaces the copy's files byte for byte (a file the kit no longer has goes, one it has now comes in) and writes `kit.json` with the new commit and hashes, the same path and the same layout as `take`;
+   - changes the one commit string in the element's record (`src/records/<key>/v1.ts`, `kit.commit`), and refuses unless the copy's old commit occurs in that file exactly once (and the file exists). T3 ties `record.kit` to `kit.json`, so a stale record fails loudly; the tool does the edit so a refresh leaves the tree consistent, never half done, and never needs a hand edit between two commands. Everything else in the record, its contract included, is left to the pull request's reviewer and T3, T5 and T21: a refresh that changed a token or a slot would fail them until a new version is taken instead;
+   - is followed by `kit generate` (the CSS is generated from the copy) and by the pinned commit in `kit/copies.test.ts` (T5), which names each copy's commit and moves with the refresh.
 
 **Intake rules** (checked by `take`, and again on every committed copy by T4):
 
@@ -341,7 +348,7 @@ export const record = {
     { kind: 'seen_on', site: 'koy.fish', url: 'https://koy.fish/', note: 'Short bio of the illustrator.' },
     { kind: 'seen_on', site: 'linwood.neocities.org', url: 'https://linwood.neocities.org/', note: "Welcome heading with 'what's going on here?' subheading and intro paragraph." },
   ],
-  kit: { commit: '08e5b103c4274ad6b484fb1ab665cbbca6f38b04', path: 'components/content/about-me-card' },
+  kit: { commit: '5a9d1d51cc42a4b57631ddfab36861b6f587a9cf', path: 'components/content/about-me-card' },
 } as const satisfies ElementRecord;
 ```
 
@@ -779,8 +786,8 @@ export function BehaviourHost(props: {
 | The blog with more than 8 distinct tags | Refused (`rule`, `distinct_tags`) |
 | A tag twice in one blog post | Refused (`rule`, `repeated_tag`, at the post's `tags`) |
 | The tag `all` on a blog post | Refused (`rule`, `reserved_tag`, at the tag's own place, `slots.posts[i].tags[j]`): the kit's filter row marks its show-everything button `all`, so a tag `all` would make two |
-| A taken copy's files edited | T5 fails (the hashes); a changed token or slot also fails T3 and T21. Changing a taken copy waits for the refresh command (open question 1) |
-| The kit changes after we took an element | Nothing happens: our copy is pinned by commit and hashes until a later pull request takes the change (open question 1) |
+| A taken copy's files edited | T5 fails (the hashes); a changed token or slot also fails T3 and T21. A copy changes only through `kit take --refresh` (rule 5), never by hand |
+| The kit changes after we took an element | Nothing happens: our copy is pinned by commit and hashes until a later pull request refreshes it (`--refresh` for a look fix under the same version) or takes a new version (open question 1) |
 | A kit stylesheet with keyframes | Keyframe selectors (`from`, `to`, percentages) are kept exactly; only the `@keyframes` name gets its version suffix (generate rules 2 and 3) |
 | A kit stylesheet with `@font-face`, `@import`, `@layer`, `@property` or a nested rule | Refused at intake (rules 4 and 5), with the reason in the pull request |
 | An instance repeated or malformed | `prepareElements` throws (our bug) |
@@ -798,7 +805,7 @@ export function BehaviourHost(props: {
 | T2 | same, "every record's defaults pass" | `checkRecordSettings(record, defaultSettings(record))` is ok. So is `{tokens: defaultTokens(record), slots: defaultSettings(record).slots}`, which runs every token's default through its own type's grammar: the record's own defaults must pass it. Choice tokens are the exception: their default passes as an option's name, and their options' values, which the grammar can't take by design, are held to the kit's CSS by T3. The longest and shortest samples pass too |
 | T3 | `records/kit-parity.test.ts` | Each record against its kit copy: key, name, summary, provenance, sources (both kinds, in order) and `meta.json`; token names and labels and `meta.json`; each default and the root rule's declaration (whitespace-normalised), a choice's default option's value included; every choice option's value is a value the kit's CSS declares for that token; `behaviour` set exactly when `meta.json`'s `js` is true; `kit` and `kit.json` |
 | T4 | `kit/intake.test.ts` | The intake rules (section 5) hold for every committed copy. Run on small synthetic copies, the same checks refuse each break: a nested rule, `@font-face`, `@import`, `@layer`, `@property`, a keyframe selector other than `from`, `to` or a percentage, an upper-case at-rule name, a selector without the element's class, an `h1`, an `on*` attribute, a `url(` that isn't `data:image/` |
-| T5 | `kit/copies.test.ts` | Each copy's files hash to `kit.json`'s values; the commit is 40 hex; the path is `components/<key>` |
+| T5 | `kit/copies.test.ts` | Each copy's files hash to `kit.json`'s values; the commit is 40 hex, and is the one pinned for that copy in the test (a refresh moves the pin); the path is `components/<key>` |
 | T6 | `generated/generated.test.ts` | Generating in memory equals the committed `src/generated/**`. Each generated sheet, parsed again with PostCSS, against its kit stylesheet: every style rule's selector starts with its prefix; every keyframe's selectors are the kit's, unprefixed and in the kit's order (`rule.selectors`, trimmed: `50%`, `0%`, `100%`, `to`); every at-rule's name and condition are the kit's, in the kit's order (less any left empty once the demo rules go, and a `@keyframes` name with its `--v<N>` suffix); keyframes renamed and every use rewritten; no comment, demo selector, `</style` or `<!--`. A synthetic sheet holding `@keyframes`, `@media` and `@supports`, nested at-rules and `!important` comes out exactly as expected |
 | T7 | `contract/css-value.test.ts` | `cssValueOk` and `cssBalanced` on `identity_elements.test.sql`'s accepted and refused tables, copied as a fixture (`contract/fixtures/css-values.ts`) |
 | T8 | `contract/envelope.test.ts` | Each envelope clause: 40 tokens accepted and 41 refused, 60 and 61 slots, 200 and 201 characters, the name tables, non-string values, exactly 32,768 bytes accepted and 32,769 refused (built as `pg_temp.sized()` builds them) |
@@ -856,6 +863,7 @@ T28's normalisation:
 | T39 | The screen check | Every element page at every size, sideways and at 200% text, in both engines, with behaviours ready first and no console error (`watch.ts`'s own filter, `consoleProblem`; the other pages are checked as before) |
 | T40 | The Speed check and the pages journey | `/sandbox/elements` and the moon's page within the standard budget, in both schemes' contrast audits; both open with one `h1` and no console error |
 | T41 | "a long word stays in its box" | Each element's `longest` copy (which opens every text with an unbroken word) in a window 800 wide, with its host as the page draws it (752) and squeezed to 480, 320 and 240 wide, as a column of a person's page would: no element's layout box starts left of its host or ends right of it by more than a pixel. The boxes are the layout's own, every transform switched off for the reading, so the about-me card's tilted photo counts where it sits, not where it swings. Without `overflow-wrap: anywhere` on the host this fails in Chromium for four of the eight (the about-me card, the blog list, the named rooms and the contact row), checked by taking the property out. It holds the host sheet's one line against a long word in every engine; it does not look at what a transform paints |
+| T42 | `kit/take.test.ts` | `kit take` and `kit take --refresh` on small synthetic kit repositories. A refresh replaces the files byte for byte (a CRLF and non-ASCII bytes survive), writes `kit.json` with the new commit and hashes, moves the record's one commit string, and follows the kit's file set. It refuses, changing nothing, an element not taken, the same commit, a commit behind or on another line of history or missing from the checkout, a dirty or untracked-file kit, an element gone or moved in the kit, a `kit.json` naming another path, and a record without the old commit exactly once or missing. An intake failure (`@font-face`, a nested rule, a selector that isn't the element's) and a disk that fails while `kit.json` or the record is written both leave the copy and the record byte for byte as they were. `--refresh` is the only option |
 
 T35's procedure:
 - **The two sides.** The kit's own `index.html`, served from the committed copy through `page.route` on an address that never resolves (`https://kit.invalid/`), beside our `default` copy, at 390 and 1280 wide, with reduced motion on both. Once the kit's page has loaded and its script has run:
@@ -894,7 +902,7 @@ T35's procedure:
 - **Moving the text rules to `@hrizzup/core` in P1.3a:** right in the end, but it would run the app's checks for a copy the database test already pins (a follow-up: section 4, package rule 6).
 - **Keeping the kit's files out of this repository** (records only): PLAN.md line 107 and the element-intake skill bring them in, and without them nothing could prove a record, a view or the CSS against what was taken.
 - **`var(...)` in token values in version 1:** needs same-type and cycle rules; it only loosens the validator, so it can come later.
-- **Building `kit take --version` and `--refresh` now:** there is nothing to refresh yet; deferred to the first real refresh (open question 1).
+- **Building `kit take --version` and `--refresh` now:** there was nothing to refresh yet, so both waited for the first real one. `--refresh` was built when about-me-card needed it (open question 1); `--version` still waits.
 - **Prefixing keyframe selectors like style rules:** a prefixed keyframe is invalid and dropped, so every animation stops.
 - **Leaving the host's `color-scheme` at `all: initial`'s `normal`:** one `color-scheme` meta tag on the site would turn every element's defaults dark.
 - **Leaving the host `position: static`:** an absolute part without a positioned ancestor of its own would anchor to P1.4's layout or the page.
@@ -932,9 +940,9 @@ They stay public in the history even after the repository goes private before la
 
 ## 20. Open questions, each with a recommendation
 
-1. **Taking a later version, or refreshing a taken copy** (`kit take --version N` and `--refresh`), deferred by the coordinator until the first real refresh. Recommend building both in the pull request that first needs one:
-   - `--version N` writes `kit/<key>/v<N>/` beside the earlier versions, with its own record, view and behaviour, for a contract or visible design change (data-model.md section 4.7);
-   - `--refresh` replaces a version's copy with the kit's newer files, for a look fix under the same version, after which T3, T5 and T21 prove its contract unchanged.
+1. **Taking a later version, or refreshing a taken copy** (`kit take --version N` and `--refresh`), deferred by the coordinator until the first real refresh.
+   - **`--refresh` is built (P1.3b, [#230](https://github.com/Zugzwang-world/hrizzup/pull/230)):** it replaces a version's copy with the kit's newer files, for a look fix under the same version, after which T3, T5 and T21 prove its contract unchanged (take rule 5 has its rules; T42 its tests). The first use was about-me-card: its tilted photo swung outside its box in WebKit, fixed in indie-kit's pull request #46 (commit `5a9d1d51cc42a4b57631ddfab36861b6f587a9cf`, `align-self: flex-start` on the photo and nothing else), and refreshed here under version 1.
+   - **`--version N` stays deferred.** Recommend building it in the pull request that first needs one: it writes `kit/<key>/v<N>/` beside the earlier versions, with its own record, view and behaviour, for a contract or visible design change (data-model.md section 4.7).
 2. **The layout check and visually hidden text.** The standard screen-reader-only pattern (a 1-pixel box with `overflow: hidden` and `clip-path: inset(50%)` or `clip: rect(0 0 0 0)`) always fails rule 3, so a kit element with one can't be taken (the LCD clock). Recommend teaching the check to treat exactly that pattern as not shown, with tests, in its own pull request. It narrows a false alarm, but it changes a check, so it stays out of P1.3 and waits for the founder's yes.
 3. **Kit fixes, for a kit session:**
    - `h2`, never `h1`, as any component's top heading (two dropped here);
