@@ -232,6 +232,22 @@ describe('the intake rules', () => {
         6,
       ],
       [
+        'image(',
+        ABOUT,
+        changed(ABOUT, {
+          'style.css': css('.ik-about-me-card__bar { background: image("a.png"); }'),
+        }),
+        6,
+      ],
+      [
+        'cross-fade(',
+        ABOUT,
+        changed(ABOUT, {
+          'style.css': css('.ik-about-me-card__bar { background: cross-fade(red, blue); }'),
+        }),
+        6,
+      ],
+      [
         'position: fixed',
         ABOUT,
         changed(ABOUT, { 'style.css': css('.ik-about-me-card__bar { position: fixed; }') }),

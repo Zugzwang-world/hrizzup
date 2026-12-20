@@ -80,16 +80,23 @@ export function linkOk(value: string, field: LinkField = {}): boolean {
 
 /**
  * The canonical form of an address a person typed, for the editor and the API to store: an `https` or `http`
- * address as the URL standard writes it (lower-case host, punycode, no default port), a `mailto:` or `tel:`
- * address with its scheme in lower case; `null` for anything else. Surrounding spaces are removed. It doesn't
- * judge the address: `linkOk` does, on what this returns.
+ * address as the URL standard writes it (lower-case host, punycode, no default port), a `mailto:` address with its
+ * scheme and its host in lower case, a `tel:` address with its scheme in lower case; `null` for anything else.
+ * Surrounding spaces are removed. It doesn't judge the address: `linkOk` does, on what this returns.
  */
 export function normaliseLink(text: string): string | null {
   const trimmed = text.trim();
   const colon = trimmed.indexOf(':');
   if (colon < 1) return null;
   const scheme = trimmed.slice(0, colon).toLowerCase();
-  if (scheme === 'mailto' || scheme === 'tel') return `${scheme}${trimmed.slice(colon)}`;
+  if (scheme === 'tel') return `tel${trimmed.slice(colon)}`;
+  if (scheme === 'mailto') {
+    // What follows the `@` is a host, which is lower case as the URL standard writes one; the local part is the person's own.
+    const at = trimmed.indexOf('@', colon);
+    return at < 0
+      ? `mailto${trimmed.slice(colon)}`
+      : `mailto${trimmed.slice(colon, at + 1)}${trimmed.slice(at + 1).toLowerCase()}`;
+  }
   if (scheme !== 'https' && scheme !== 'http') return null;
   try {
     return new URL(trimmed).href;

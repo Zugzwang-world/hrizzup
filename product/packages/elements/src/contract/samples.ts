@@ -37,6 +37,27 @@ export function defaultTokens(record: ElementRecord): { [name: string]: string }
 // The longest content
 // ---------------------------------------------------------------------------------------------
 
+/**
+ * Where an item stands among every item of its list field across the whole longest sample (design, section 13):
+ * `index` counts them in order (a nested list's items continue from its parent's), `count` is how many there are,
+ * and `cap` keeps at most that many different values. Texts and addresses end in the item's number, nothing else
+ * changes.
+ */
+type Position = { readonly index: number; readonly count: number; readonly cap: number };
+
+/** The item's number as the digits that end its texts: zero-padded to the width the most different values need. */
+function positionDigits(position: Position | undefined): string {
+  if (position === undefined) return '';
+  const different = Math.min(position.count, position.cap);
+  return String(position.index % position.cap).padStart(String(different - 1).length, '0');
+}
+
+/** `text` with its last characters (as many as the digits, but never more than `room`) written as the digits. */
+function endWith(text: string, digits: string, room = text.length): string {
+  const used = Math.min(digits.length, room, text.length);
+  return used === 0 ? text : text.slice(0, text.length - used) + digits.slice(digits.length - used);
+}
+
 /** The widest Latin letter first, then more of the same, cut to exactly `max` and never ending in a space. */
 function longestText(max: number): string {
   if (max <= 0) return '';
@@ -70,8 +91,11 @@ function firstScheme(field: LinkField): LinkScheme {
   );
 }
 
-/** A `mailto:` address of exactly `length` characters (261 is the most: `mailto:` and an address of 254). */
-function longestMailto(length: number): string {
+/**
+ * A `mailto:` address of exactly `length` characters (261 is the most: `mailto:` and an address of 254). The
+ * item's digits, if any, end its local part.
+ */
+function longestMailto(length: number, digits = ''): string {
   const total = Math.min(length, 261);
   const local = Math.min(64, total - 17);
   const domainLetters = total - 16 - local;
@@ -81,29 +105,45 @@ function longestMailto(length: number): string {
   for (let i = 0; i < labels; i++) {
     parts.push('w'.repeat(Math.floor(letters / labels) + (i < letters % labels ? 1 : 0)));
   }
-  return `mailto:${'w'.repeat(local)}@${parts.join('.')}.example`;
+  return `mailto:${endWith('w'.repeat(local), digits)}@${parts.join('.')}.example`;
 }
 
-function longestLink(field: LinkField): string {
+function longestLink(field: LinkField, position?: Position): string {
   const max = field.max ?? LINK_MAX;
+  const digits = positionDigits(position);
   switch (firstScheme(field)) {
     case 'https':
-      return `https://example.com/${'a'.repeat(Math.min(max, 120) - 20)}`;
+      return `https://example.com/${endWith('a'.repeat(Math.min(max, 120) - 20), digits)}`;
     case 'http':
-      return `http://example.com/${'a'.repeat(Math.min(max, 120) - 19)}`;
+      return `http://example.com/${endWith('a'.repeat(Math.min(max, 120) - 19), digits)}`;
     case 'mailto':
-      return longestMailto(max);
+      return longestMailto(max, digits);
     case 'tel':
-      return `tel:+${'1'.repeat(Math.min(max, 37) - 5)}`;
+      return `tel:+${endWith('1'.repeat(Math.min(max, 37) - 5), digits)}`;
   }
 }
 
-function longestValue(field: Field): unknown {
+/** What a list field's items may be capped at, by the field's path (`posts[]`, `posts[].tags[]`). */
+type Caps = ReadonlyMap<string, number>;
+
+/**
+ * `position` is `undefined` outside any list; a list gives each of its items its own, and a group passes its own
+ * on. `path` is the field's own, and `count` how many items the nearest enclosing list field holds in all.
+ */
+function longestValue(
+  field: Field,
+  caps: Caps,
+  path: string,
+  position?: Position,
+  count = 1,
+): unknown {
   switch (field.kind) {
     case 'text':
-      return field.pattern === 'slug' ? longestSlug(field.max) : longestText(field.max);
+      return field.pattern === 'slug'
+        ? endWith(longestSlug(field.max), positionDigits(position))
+        : endWith(longestText(field.max), positionDigits(position));
     case 'long_text':
-      return longestLongText(field.max);
+      return endWith(longestLongText(field.max), positionDigits(position));
     case 'number':
       return field.max;
     case 'boolean':
@@ -114,20 +154,72 @@ function longestValue(field: Field): unknown {
       return '2099-12-31';
     case 'link':
     case 'profile_link':
-      return longestLink(field);
-    case 'list':
-      return Array.from({ length: field.max }, () => longestValue(field.of));
+      return longestLink(field, position);
+    case 'list': {
+      const total = count * field.max;
+      const first = (position?.index ?? 0) * field.max;
+      const cap = caps.get(`${path}[]`) ?? Number.POSITIVE_INFINITY;
+      return Array.from({ length: field.max }, (_, i) =>
+        longestValue(field.of, caps, `${path}[]`, { index: first + i, count: total, cap }, total),
+      );
+    }
     case 'group':
       return Object.fromEntries(
-        Object.entries(field.fields).map(([name, inner]) => [name, longestValue(inner)]),
+        Object.entries(field.fields).map(([name, inner]) => [
+          name,
+          longestValue(inner, caps, `${path}.${name}`, position, count),
+        ]),
       );
   }
 }
 
-/** Tokens `{}`, every field at its most; the longest list loses its last item until the whole fits 32 KB. */
+/** Every list field under `field`, with how many items it holds in all in the longest sample, the deepest first. */
+function listFields(field: Field, path: string, count = 1): { path: string; count: number }[] {
+  const found: { path: string; count: number }[] = [];
+  const walk = (inner: Field, at: string, held: number): void => {
+    if (inner.kind === 'list') {
+      const total = held * inner.max;
+      found.push({ path: `${at}[]`, count: total });
+      walk(inner.of, `${at}[]`, total);
+    } else if (inner.kind === 'group') {
+      for (const [name, one] of Object.entries(inner.fields)) walk(one, `${at}.${name}`, held);
+    }
+  };
+  walk(field, path, count);
+  const depth = (list: { path: string }): number => list.path.split('[]').length;
+  return found.sort((a, b) => depth(b) - depth(a));
+}
+
+/**
+ * Tokens `{}`, every field at its most, and the items of every list all different (each text and address ends in
+ * its item's number, at the same length). A record's own rule over its slots can refuse that many different values
+ * (the blog's "at most 8 distinct tags"): the numbers of the deepest list field that makes it pass then wrap at the
+ * largest count the rule accepts. The longest list loses its last item until the whole fits 32 KB.
+ */
 export function longestSettings(record: ElementRecord): Settings {
-  const slots: { [name: string]: unknown } = {};
-  for (const [name, slot] of Object.entries(record.slots)) slots[name] = longestValue(slot);
+  const caps = new Map<string, number>();
+  const build = (): { [name: string]: unknown } =>
+    Object.fromEntries(
+      Object.entries(record.slots).map(([name, slot]) => [name, longestValue(slot, caps, name)]),
+    );
+  let slots = build();
+  const refused = (): boolean => (record.refine?.(slots).length ?? 0) > 0;
+  if (refused()) {
+    const lists = Object.entries(record.slots).flatMap(([name, slot]) => listFields(slot, name));
+    search: for (const list of lists) {
+      for (let cap = list.count - 1; cap >= 1; cap--) {
+        caps.set(list.path, cap);
+        slots = build();
+        if (!refused()) break search;
+      }
+      caps.delete(list.path);
+    }
+    slots = build();
+    if (refused())
+      throw new Error(
+        `${record.key}@${record.version}: its longest content can't pass its own rule`,
+      );
+  }
   const settings: Settings = { tokens: {}, slots };
   while (jsonbTextBytes(settings) > SETTINGS_MAX_BYTES) {
     let longest: string | undefined;
@@ -272,6 +364,23 @@ function randomSlug(random: Random, min: number, max: number): string {
   return text;
 }
 
+/** `length` slugs, none twice: a slug already drawn is drawn again, up to 20 times (the vocabulary is small, so a repeat is rare). */
+function randomSlugs(
+  random: Random,
+  field: { min: number; max: number },
+  length: number,
+): string[] {
+  const slugs: string[] = [];
+  for (let i = 0; i < length; i++) {
+    let slug = randomSlug(random, field.min, field.max);
+    for (let attempt = 0; attempt < 20 && slugs.includes(slug); attempt++) {
+      slug = randomSlug(random, field.min, field.max);
+    }
+    slugs.push(slug);
+  }
+  return slugs;
+}
+
 /** How long a random text is: sometimes the shortest or the longest the field allows, else anywhere between. */
 function randomLength(random: Random, min: number, max: number): number {
   const roll = random();
@@ -328,10 +437,13 @@ function randomValue(random: Random, field: Field): unknown {
     case 'link':
     case 'profile_link':
       return randomLink(random, field);
-    case 'list':
-      return Array.from({ length: whole(random, field.min, field.max) }, () =>
-        randomValue(random, field.of),
-      );
+    case 'list': {
+      const length = whole(random, field.min, field.max);
+      // A list of slugs is a set of tags: none twice (the blog's rule `repeated_tag`).
+      if (field.of.kind === 'text' && field.of.pattern === 'slug')
+        return randomSlugs(random, field.of, length);
+      return Array.from({ length }, () => randomValue(random, field.of));
+    }
     case 'group':
       return Object.fromEntries(
         Object.entries(field.fields).map(([name, inner]) => [name, randomValue(random, inner)]),

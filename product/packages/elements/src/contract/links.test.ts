@@ -145,7 +145,21 @@ describe('normaliseLink', () => {
     expect(normaliseLink('  https://example.com/a  ')).toBe('https://example.com/a');
     expect(normaliseLink('http://bücher.example/')).toBe('http://xn--bcher-kva.example/');
     expect(normaliseLink('MAILTO:a@b.example')).toBe('mailto:a@b.example');
+    expect(normaliseLink('mailto:a@Example.com')).toBe('mailto:a@example.com');
+    expect(normaliseLink('Mailto:First.Last@EXAMPLE.ORG')).toBe('mailto:First.Last@example.org');
     expect(normaliseLink('TEL:+441234567')).toBe('tel:+441234567');
+  });
+
+  it('gives an address that then passes linkOk, a capital in its host or not', () => {
+    for (const typed of [
+      'mailto:a@Example.com',
+      'MAILTO:a@EXAMPLE.COM',
+      '  mailto:A@b.Example  ',
+    ]) {
+      const normal = normaliseLink(typed) as string;
+      expect(linkOk(normal), `${typed} -> ${normal}`).toBe(true);
+    }
+    expect(linkOk('mailto:a@Example.com')).toBe(false);
   });
 
   it('gives null for anything else, and judges nothing itself', () => {

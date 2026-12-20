@@ -41,6 +41,35 @@ describe('the blog\u2019s distinct_tags rule', () => {
     expect(checkRecordSettings(record, settings)).toEqual({ ok: true });
   });
 
+  it('refuses a tag repeated within one post, naming the rule and the post\u2019s tags', () => {
+    const settings = slotsWith([
+      post(['a', 'b'], 1),
+      post(['a', 'b', 'a'], 2),
+      post(['c', 'c'], 3),
+    ]);
+    expect(checkRecordSettings(record, settings)).toEqual({
+      ok: false,
+      problems: [
+        { path: 'slots.posts[1].tags', code: 'rule', rule: 'repeated_tag' },
+        { path: 'slots.posts[2].tags', code: 'rule', rule: 'repeated_tag' },
+      ],
+    });
+  });
+
+  it('accepts the same tag on different posts, and says both rules when both are broken', () => {
+    expect(
+      checkRecordSettings(record, slotsWith([post(['a', 'b'], 1), post(['a', 'b'], 2)])),
+    ).toEqual({ ok: true });
+    const both = slotsWith([post(['a', 'a'], 1), post(tags(4), 2), post(tags(8).slice(4), 3)]);
+    expect(checkRecordSettings(record, both)).toEqual({
+      ok: false,
+      problems: [
+        { path: 'slots.posts[0].tags', code: 'rule', rule: 'repeated_tag' },
+        { path: 'slots.posts', code: 'rule', rule: 'distinct_tags' },
+      ],
+    });
+  });
+
   it('accepts no posts and posts with no tags', () => {
     expect(checkRecordSettings(record, slotsWith([]))).toEqual({ ok: true });
     expect(checkRecordSettings(record, slotsWith([post([])]))).toEqual({ ok: true });

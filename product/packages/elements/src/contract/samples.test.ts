@@ -11,7 +11,7 @@ import {
   shortestSettings,
 } from './samples.ts';
 import { jsonbTextBytes } from './size.ts';
-import type { ElementRecord, LinkScheme } from './types.ts';
+import type { ElementRecord, Field, LinkScheme } from './types.ts';
 
 const every: readonly ElementRecord[] = [...allRecords, syntheticRecord];
 
@@ -83,18 +83,22 @@ describe('the longest sample', () => {
     expect(excerpt?.excerpt.split('\n')).toHaveLength(2);
   });
 
-  it('holds a slug of wwwwwwwwww- with no hyphen at either end', () => {
+  it('holds a slug of wwwwwwwwww- with no hyphen at either end, ending in its item\u2019s number', () => {
     const tags = (
       (
         longestSettings(records['content/blog-post-list@1']).slots.posts as { tags: string[] }[]
       )[0] as { tags: string[] }
     ).tags;
-    expect(tags).toHaveLength(4);
+    expect(tags).toEqual([
+      'wwwwwwwwww-wwwwwwww0',
+      'wwwwwwwwww-wwwwwwww1',
+      'wwwwwwwwww-wwwwwwww2',
+      'wwwwwwwwww-wwwwwwww3',
+    ]);
     for (const tag of tags) {
       expect(tag).toHaveLength(20);
       expect(tag).toMatch(/^[a-z0-9]+(-[a-z0-9]+)*$/);
     }
-    expect(tags[0]).toBe('wwwwwwwwww-wwwwwwwwww'.slice(0, 20).replace(/-$/, 'w'));
   });
 
   it('holds the most items every list allows, the last option, the last date and a true boolean', () => {
@@ -145,6 +149,147 @@ describe('the longest sample', () => {
         ]),
     );
     expect(() => longestSettings({ ...bulkRecord, slots })).toThrow(/32 KB/);
+  });
+});
+
+/** Every list the field holds in `value`, with the field of its items. */
+function listsIn(field: Field, value: unknown): { of: Field; items: unknown[] }[] {
+  if (field.kind === 'list') {
+    const items = value as unknown[];
+    return [{ of: field.of, items }, ...items.flatMap((item) => listsIn(field.of, item))];
+  }
+  if (field.kind === 'group') {
+    return Object.entries(field.fields).flatMap(([name, inner]) =>
+      listsIn(inner, (value as { [name: string]: unknown })[name]),
+    );
+  }
+  return [];
+}
+
+/** Whether a field's value can differ from item to item with its end changed: a text or an address is somewhere in it. */
+function holdsText(field: Field): boolean {
+  if (field.kind === 'group') return Object.values(field.fields).some(holdsText);
+  if (field.kind === 'list') return holdsText(field.of);
+  return (
+    field.kind === 'text' ||
+    field.kind === 'long_text' ||
+    field.kind === 'link' ||
+    field.kind === 'profile_link'
+  );
+}
+
+describe('the longest sample\u2019s lists', () => {
+  it('gives every item of every list a value of its own, for every record', () => {
+    for (const record of every) {
+      const slots = longestSettings(record).slots;
+      for (const [name, slot] of Object.entries(record.slots)) {
+        for (const { of, items } of listsIn(slot, slots[name])) {
+          if (!holdsText(of) || items.length < 2) continue;
+          const distinct = new Set(items.map((item) => JSON.stringify(item)));
+          expect(distinct.size, `${record.key} ${name}`).toBe(items.length);
+        }
+      }
+    }
+  });
+
+  it('keeps each text at its maximum length, whatever its position', () => {
+    const slots = longestSettings(syntheticRecord).slots;
+    expect(slots.items).toEqual(['WWWW0', 'WWWW1', 'WWWW2']);
+    const people = slots.people as { name: string; tags: string[] }[];
+    expect(people.map((person) => person.name)).toEqual(['WWWWWWWWW0', 'WWWWWWWWW1', 'WWWWWWWWW2']);
+    expect(people.flatMap((person) => person.tags)).toEqual([
+      'WWWW0',
+      'WWWW1',
+      'WWWW2',
+      'WWWW3',
+      'WWWW4',
+      'WWWW5',
+    ]);
+  });
+
+  it('writes the number as wide as the most different values need', () => {
+    const posts = longestSettings(records['content/blog-post-list@1']).slots.posts as {
+      title: string;
+      excerpt: string;
+      href: string;
+    }[];
+    expect(posts).toHaveLength(20);
+    expect(posts[0]?.title.endsWith('00')).toBe(true);
+    expect(posts[19]?.title.endsWith('19')).toBe(true);
+    for (const post of posts) {
+      expect([...post.title]).toHaveLength(120);
+      expect([...post.excerpt]).toHaveLength(300);
+      expect(post.href).toHaveLength(120);
+      expect(post.excerpt.split('\n')).toHaveLength(2);
+    }
+    expect(new Set(posts.map((post) => post.href)).size).toBe(20);
+  });
+
+  it('ends an address of every scheme in its item\u2019s number, at the same length and still passing', () => {
+    for (const schemes of [['https'], ['http'], ['mailto'], ['tel']] as const) {
+      const field: LinkField = { schemes, max: 100 };
+      const list = longestSettings({
+        ...bulkRecord,
+        slots: {
+          l: {
+            kind: 'list',
+            label: 'L',
+            min: 0,
+            max: 12,
+            of: { kind: 'link', label: 'A', schemes, max: 100 },
+            default: [],
+          },
+        },
+      }).slots.l as string[];
+      expect(new Set(list).size, schemes[0]).toBe(12);
+      for (const link of list) {
+        expect(link, schemes[0]).toHaveLength(list[0]?.length as number);
+        expect(linkOk(link, field), link).toBe(true);
+      }
+    }
+  });
+
+  it('gives the blog exactly the 8 distinct tags its rule allows, 4 different ones on every post', () => {
+    const record = records['content/blog-post-list@1'];
+    const posts = longestSettings(record).slots.posts as { tags: string[] }[];
+    expect(posts).toHaveLength(20);
+    for (const post of posts) {
+      expect(post.tags).toHaveLength(4);
+      expect(new Set(post.tags).size).toBe(4);
+    }
+    const distinct = new Set(posts.flatMap((post) => post.tags));
+    expect([...distinct].sort()).toEqual(
+      Array.from({ length: 8 }, (_, n) => `wwwwwwwwww-wwwwwwww${n}`),
+    );
+    expect(posts[0]?.tags[0]).toBe(posts[2]?.tags[0]);
+    expect(posts[0]?.tags[0]).not.toBe(posts[1]?.tags[0]);
+    expect(checkRecordSettings(record, longestSettings(record))).toEqual({ ok: true });
+  });
+
+  it('wraps its numbers at the largest count a record\u2019s own rule accepts, and no lower', () => {
+    const rule = (slots: { readonly [name: string]: unknown }) =>
+      new Set(slots.tags as string[]).size > 5
+        ? [{ path: 'slots.tags', code: 'rule' as const, rule: 'at_most_5' }]
+        : [];
+    const record = {
+      ...bulkRecord,
+      slots: {
+        tags: {
+          kind: 'list',
+          label: 'Tags',
+          min: 0,
+          max: 12,
+          of: { kind: 'text', label: 'Tag', min: 1, max: 6, pattern: 'slug' },
+          default: [],
+        },
+      },
+      refine: rule,
+    } as const satisfies ElementRecord;
+    const tags = longestSettings(record).slots.tags as string[];
+    expect(tags).toHaveLength(12);
+    expect(new Set(tags).size).toBe(5);
+    expect(tags.slice(0, 6)).toEqual(['wwwww0', 'wwwww1', 'wwwww2', 'wwwww3', 'wwwww4', 'wwwww0']);
+    expect(checkRecordSettings(record, longestSettings(record))).toEqual({ ok: true });
   });
 });
 

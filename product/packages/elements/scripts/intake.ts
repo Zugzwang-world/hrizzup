@@ -130,7 +130,11 @@ function cssViolations(key: string, css: string, meta: { tokens?: unknown }): Vi
     urls += (value.match(/url\(/gi) ?? []).length;
     dataUrls += (value.match(/url\(\s*["']?\s*data:image\//gi) ?? []).length;
     const plain = withoutStrings(value);
-    if (/(^|[^a-z0-9-])(-[a-z]+-)?(image-set|src|element|paint|expression)\s*\(/i.test(plain)) {
+    if (
+      /(^|[^a-z0-9-])(-[a-z]+-)?(image|image-set|cross-fade|src|element|paint|expression)\s*\(/i.test(
+        plain,
+      )
+    ) {
       problems.push({
         rule: 6,
         message: `${decl.prop} uses a function that fetches or runs something`,

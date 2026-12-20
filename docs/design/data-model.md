@@ -404,6 +404,7 @@ PLAN.md's "links" are views (section 4.5). Links *to other platforms* (Instagram
 **Decision:**
 - **Where they live:** they are slot values, not a table. An element record marks a slot as `link` (a plain link) or `profile_link` (this person elsewhere).
   - The server accepts only `https:`, `http:`, `mailto:` and `tel:` addresses, at most 2,048 characters, with no user name or password, and with a domain name as the host: no IP address, no `localhost`.
+    - Widened by `elements.md` section 19, item 4: the host rule also refuses `*.localhost`, `local`, `internal` and `arpa` names.
 - **How they are drawn and read:**
   - `profile_link` slots on shown public elements become the page's `sameAs` (fact 18) and are drawn with `rel="me ugc noopener"`;
   - other links get `rel="ugc noopener"`;
@@ -1297,6 +1298,7 @@ This lands in its own `[risky]` pull request, before the first element that hold
   - which slots carry its words for the plain-text form;
   - its source links and the indie kit's commit.
 - **Choice tokens:** a token whose library default or variants can't pass `_css_value_ok` (fact 8: escaped characters, `url("data:...")` shapes, values over 200 characters) is a `choice`. Each option has a `name` (`[a-z0-9]+(-[a-z0-9]+)*`, at most 40 characters, the value settings store), a label and its CSS `value`, copied from the library. The renderer writes the option's `value`, never the stored name, and the default option's value when the stored name isn't one. An escaped character may stay escaped in the value, since the value is our code.
+  - Changed by `elements.md` section 19, item 2: when the stored name isn't an option, the renderer drops the token, so the stylesheet's own value applies (the default option's, unless the person's variant sets its own).
 - **One validator in shared code** checks settings against the exact `(key, version)`. It refuses unknown names, wrong types, unknown choices and over-limit values, and checks link addresses as section 4.9 says. It is at least as strict as `_settings_ok`, so the database's check never fires for a value it passed.
 - **A test proves the records fit the database:** every record's default settings pass `identity._settings_ok` on the slot's database.
 - **No version is removed before launch.**

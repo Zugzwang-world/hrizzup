@@ -25,7 +25,7 @@ describe('resolveSettings', () => {
 
   it('writes nothing for tokens the settings don\u2019t name', () => {
     const result = resolveSettings(syntheticRecord, synthetic());
-    expect(result).toMatchObject({ ok: true, style: {} });
+    expect(result).toEqual({ ok: true, style: {}, slots: defaultSettings(syntheticRecord).slots });
   });
 
   it('drops a bad, unknown or unknown-choice token alone, and keeps the rest', () => {
@@ -41,9 +41,10 @@ describe('resolveSettings', () => {
         s.tokens['--ik-keyword'] = 'dashed';
       }),
     );
-    expect(result).toMatchObject({
+    expect(result).toEqual({
       ok: true,
       style: { '--ik-colour': '#123456', '--ik-keyword': 'dashed' },
+      slots: defaultSettings(syntheticRecord).slots,
     });
   });
 
@@ -54,7 +55,11 @@ describe('resolveSettings', () => {
         s.tokens['--ik-choice'] = 'two';
       }),
     );
-    expect(result).toMatchObject({ ok: true, style: { '--ik-choice': '"\\2605"' } });
+    expect(result).toEqual({
+      ok: true,
+      style: { '--ik-choice': '"\\2605"' },
+      slots: defaultSettings(syntheticRecord).slots,
+    });
   });
 
   it('writes a choice stored as its default\u2019s name, since it is the person\u2019s choice', () => {
@@ -64,7 +69,11 @@ describe('resolveSettings', () => {
         s.tokens['--ik-choice'] = 'one';
       }),
     );
-    expect(result).toMatchObject({ ok: true, style: { '--ik-choice': '"\\2665"' } });
+    expect(result).toEqual({
+      ok: true,
+      style: { '--ik-choice': '"\\2665"' },
+      slots: defaultSettings(syntheticRecord).slots,
+    });
   });
 
   it('gives bad_settings for a bad slot, never drawing defaults in its place', () => {
@@ -144,9 +153,10 @@ describe('resolveSettings', () => {
 
   it('draws every record\u2019s defaults', () => {
     for (const record of allRecords) {
-      expect(resolveSettings(record, defaultSettings(record)), record.key).toMatchObject({
+      expect(resolveSettings(record, defaultSettings(record)), record.key).toEqual({
         ok: true,
         style: {},
+        slots: defaultSettings(record).slots,
       });
     }
   });
@@ -155,9 +165,10 @@ describe('resolveSettings', () => {
     const record = records['navigation/sidebar-link-boxes@1'];
     const settings = defaultSettings(record);
     settings.tokens['--ik-bullet'] = 'star';
-    expect(resolveSettings(record, settings)).toMatchObject({
+    expect(resolveSettings(record, settings)).toEqual({
       ok: true,
       style: { '--ik-bullet': '"\\2605"' },
+      slots: settings.slots,
     });
   });
 });

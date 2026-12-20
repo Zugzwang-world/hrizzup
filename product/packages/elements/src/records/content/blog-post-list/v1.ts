@@ -1,4 +1,4 @@
-import type { ElementRecord } from '../../../contract/types.ts';
+import type { ElementRecord, Problem } from '../../../contract/types.ts';
 
 export const record = {
   key: 'content/blog-post-list',
@@ -166,8 +166,16 @@ export const record = {
     const posts = Array.isArray(slots.posts)
       ? (slots.posts as readonly { tags?: readonly string[] }[])
       : [];
+    const problems: Problem[] = [];
+    posts.forEach((post, i) => {
+      const tags = post.tags ?? [];
+      if (new Set(tags).size < tags.length)
+        problems.push({ path: `slots.posts[${i}].tags`, code: 'rule', rule: 'repeated_tag' });
+    });
     const distinct = new Set(posts.flatMap((post) => post.tags ?? []));
-    return distinct.size > 8 ? [{ path: 'slots.posts', code: 'rule', rule: 'distinct_tags' }] : [];
+    if (distinct.size > 8)
+      problems.push({ path: 'slots.posts', code: 'rule', rule: 'distinct_tags' });
+    return problems;
   },
   provenance: 'common-pattern',
   sources: [
