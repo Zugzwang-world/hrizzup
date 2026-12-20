@@ -4,13 +4,15 @@ import pg from 'pg';
 import { afterAll, beforeAll, describe, expect, it } from 'vitest';
 import { pageFiles } from '../../../../product/web/scripts/pages/index.ts';
 import { pim } from '../../../../product/web/scripts/pages/pim.ts';
+import type { PageFile } from '../../../../product/web/scripts/pages/types.ts';
 import { SeedFailed, seedPages } from '../../../../product/web/scripts/seed/core.ts';
 
 /**
  * The seed's own work on a fresh database (docs/design/pages.md, section 10, T14): `product/web/scripts/seed/core.ts` as the
  * Staging workflow runs it, with the three real page files. The three files publish, `public_page` finds every link of every file
  * with the file's elements in its order, a second run rebuilds and republishes (the 250-element page included, at the database's
- * limit), and a file whose name another account holds fails without writing a thing.
+ * limit), a copy of `pim` with one element hidden publishes without it (`set_shown` and the read-back that skips hidden elements,
+ * which no page file reaches), and a file whose name another account holds fails without writing a thing.
  *
  * Every call goes through `@hrizzup/db`'s `transaction()`, as the app's role with the claims set, the way the seed runs on
  * staging. The sign-ins this makes are deleted at the end, and with them every account they made (the backstop trigger).
@@ -166,9 +168,7 @@ describe('the seed on a fresh database', () => {
     const another = await signIn('seed-refused');
     lines.length = 0;
     await expect(seedPages(pool, another, log, [{ ...pim, username: taken }])).rejects.toThrow(
-      new SeedFailed(
-        `${taken} is taken on staging by another account: choose another name in its page file`,
-      ),
+      new SeedFailed(`${taken} is taken or held on staging: choose another name in its page file`),
     );
     expect(lines).toEqual([]);
     // The sign-in that was refused has no account, and the holder's page is as it was.
@@ -180,6 +180,47 @@ describe('the seed on a fresh database', () => {
     );
     expect(mine.rows[0]?.answer.accounts).toEqual([]);
     expect(await visible(taken, null)).toEqual(before);
+  });
+
+  it('leaves a hidden element off the published page and keeps the others in their order', async () => {
+    const hider = await signIn('seed-hidden');
+    const name = `hidden${randomUUID().replaceAll('-', '').slice(0, 12)}`;
+    names.push(name);
+    const headings = pim.elements.headings;
+    if (!headings) throw new Error("pim's `headings` element is gone: choose another to hide");
+    const file: PageFile = {
+      ...pim,
+      username: name,
+      elements: { ...pim.elements, headings: { ...headings, shown: false } },
+    };
+    const root = file.links[0];
+    expect(root?.elements).toContain('headings');
+    const want = (root?.elements ?? [])
+      .filter((key) => key !== 'headings')
+      .map((key) => file.elements[key]?.element);
+    expect(want).toHaveLength(7);
+
+    lines.length = 0;
+    const seeded = await seedPages(pool, hider, log, [file]);
+    expect(seeded.map((page) => page.username)).toEqual([name]);
+    expect(lines).toEqual([`${name}: published version 1 (8 elements, 1 links)`]);
+
+    // A visitor sees seven: the hidden one is left out and the rest keep the file's order.
+    const seen = await visible(name, null);
+    expect(seen.found).toBe(true);
+    expect(seen.elements?.map((element) => element.element)).toEqual(want);
+    expect(seen.elements?.map((element) => element.element)).not.toContain(headings.element);
+    // The draft keeps all eight, with the one hidden: `set_shown` ran for real.
+    expect(await elementRows(name)).toEqual({ live: 8, removed: 0 });
+    const hidden = await admin.query<{ element_key: string }>(
+      `select e.element_key
+       from identity.page_elements e
+       join identity.pages p on p.id = e.page_id
+       join identity.usernames u on u.account_id = p.account_id and u.state = 'current'
+       where u.name = $1 and e.removed_at is null and not e.shown`,
+      [name],
+    );
+    expect(hidden.rows.map((row) => row.element_key)).toEqual([headings.element]);
   });
 
   it('writes nothing when a file breaks a rule', async () => {

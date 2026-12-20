@@ -18,6 +18,10 @@
     {
       "name": "personal",
       "description": "Your own account: with your API key"
+    },
+    {
+      "name": "identity",
+      "description": "Your accounts and pages: signed in on the website or in the app, never with a key"
     }
   ],
   "components": {

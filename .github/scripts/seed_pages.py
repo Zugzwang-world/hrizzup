@@ -5,27 +5,33 @@
 
 The three sample pages (`pim`, `roundabout_radio`, `elements_250`; docs/design/pages.md, section 5) are rebuilt
 by `product/web/scripts/seed-pages.ts`, which writes only to staging. This script decides whether to run it,
-runs it, and says what a failure means for the job. It reads two values from the environment, both set by the
-workflow step through `env:` and never put inside the script: `EVENT` (the event that started the run) and
-`BEFORE` (the commit the push moved `main` from). Staging's keys are in the job's environment already,
-masked, from the step before.
+runs it, and says what a failure means for the job. It reads one value from the environment, set by the
+workflow step through `env:` and never put inside the script: `EVENT` (the event that started the run). Staging's
+keys are in the job's environment already, masked, from the step before.
+
+What changed is measured from `origin/staging`, the last commit this workflow fully processed: step 3 moves that
+branch only after this step, so a seed file changed in a push whose run was cancelled (GitHub drops queued runs
+when merges come fast) or failed here is still seen by the next run. (`github.event.before` would miss both.)
+The job's checkout has the whole history, `staging` included, as `refs/remotes/origin/staging`.
 
 It seeds when any of these holds:
 
   - the run was started by hand (`EVENT` is `workflow_dispatch`): the way to put the pages back after
     someone deletes them;
-  - `BEFORE` isn't a commit of this checkout, so what changed can't be known;
-  - the push changed a seed file: a path under `product/web/scripts/pages/` or `product/web/scripts/seed/`, or
-    `product/web/scripts/seed-pages.ts`;
+  - `origin/staging` is missing or isn't an ancestor of `HEAD`, so what changed can't be known;
+  - a seed file changed since `origin/staging`: a path under `product/web/scripts/pages/` or
+    `product/web/scripts/seed/`, or `product/web/scripts/seed-pages.ts`;
   - `identity.public_page(<name>, null)->>'found'` isn't `true` for a name in
     `product/web/scripts/pages/usernames.txt` (asked through `infra/supabase/database_url.py run session -- psql`);
     a check that can't be made counts as a page that isn't there.
 
 Otherwise it prints "The sample pages are up to date" and exits 0.
 
-**A failed seed fails the job only when the push changed a seed file** (the merge broke what its files describe, and
-that merge isn't built on staging). Any other failure writes a `::warning::` and a line to the job summary (the
-pages' names and the outcome, nothing else) and exits 0, so one broken sample page never blocks every later merge.
+**A failed seed fails the job when a seed file changed since `origin/staging`, or when that base is unknown** (the
+strict reading: with no base, a seed file may have changed, and the job can't say it didn't). The merge broke what its
+files describe, and that merge isn't built on staging. This holds for a run started by hand too. Any other failure
+writes a `::warning::` and a line to the job summary (the pages' names and the outcome, nothing else) and exits 0, so
+one broken sample page never blocks every later merge.
 
 It prints only names, counts and outcomes. Python's standard library only.
 """
@@ -38,13 +44,15 @@ ROOT = os.path.dirname(os.path.dirname(os.path.dirname(os.path.abspath(__file__)
 USERNAMES = os.path.join(ROOT, "product", "web", "scripts", "pages", "usernames.txt")
 DATABASE_URL = os.path.join(ROOT, "infra", "supabase", "database_url.py")
 
-# What counts as a seed file: a change to any of these makes the push seed, and a failure then fails the job.
+# What counts as a seed file: a change to any of these makes the run seed, and a failure then fails the job.
 SEED_FOLDERS = ("product/web/scripts/pages/", "product/web/scripts/seed/")
 SEED_FILES = ("product/web/scripts/seed-pages.ts",)
 
-COMMIT = re.compile(r"^[0-9a-f]{40}$")
+# The last commit this workflow fully processed: step 3 moves the `staging` branch only after this step. The full name,
+# so a tag or a branch called `staging` can't stand in for it. The job's checkout fetches every branch (`fetch-depth: 0`).
+BASE = "refs/remotes/origin/staging"
+
 NAME = re.compile(r"^[a-z0-9][a-z0-9_]{1,28}[a-z0-9]$")
-NOTHING = "0" * 40  # what GitHub gives as `before` when a branch is new
 
 
 def is_seed_file(path):
@@ -61,15 +69,20 @@ def names():
     return found
 
 
-def changed_files(before):
-    """The paths the push changed, or None when `before` isn't a commit of this checkout."""
-    if not COMMIT.match(before or "") or before == NOTHING:
+def changed_files(base=BASE):
+    """The paths changed from `base` to HEAD, or None when that can't be told: `base` isn't a commit of this checkout, or
+    it isn't an ancestor of HEAD (a run of an older commit, or a staging branch that went another way)."""
+    known = subprocess.run(["git", "rev-parse", "--verify", "--quiet", f"{base}^{{commit}}"], cwd=ROOT,
+                           capture_output=True, text=True)
+    commit = known.stdout.strip()
+    if known.returncode or not commit:
         return None
-    known = subprocess.run(["git", "cat-file", "-e", f"{before}^{{commit}}"], cwd=ROOT,
-                           capture_output=True)
-    if known.returncode:
+    behind = subprocess.run(["git", "merge-base", "--is-ancestor", commit, "HEAD"], cwd=ROOT,
+                            capture_output=True)
+    if behind.returncode:
         return None
-    done = subprocess.run(["git", "diff", "--name-only", before, "HEAD", "--"], cwd=ROOT,
+    # No rename detection, so a file moved out of a seed folder lists its old path too.
+    done = subprocess.run(["git", "diff", "--name-only", "--no-renames", commit, "HEAD", "--"], cwd=ROOT,
                           capture_output=True, text=True)
     if done.returncode:
         return None
@@ -95,15 +108,17 @@ def run_seed():
     return subprocess.run(["pnpm", "--filter", "@hrizzup/web", "seed-pages"], cwd=ROOT).returncode == 0
 
 
-def decide(event, before, pages, changed=changed_files, missing=missing_pages):
-    """(why, push changed a seed file): why is the reason to seed, or None when the pages are up to date."""
+def decide(event, pages, changed=changed_files, missing=missing_pages):
+    """(why, strict): why is the reason to seed, or None when the pages are up to date; strict is True when a failed seed
+    must fail the job: a seed file changed since `origin/staging`, or that base is unknown (the strict reading)."""
+    files = changed()
+    strict = files is None or any(is_seed_file(path) for path in files)
     if event == "workflow_dispatch":
-        return "the run was started by hand", False
-    files = changed(before)
+        return "the run was started by hand", strict
     if files is None:
-        return "the earlier commit isn't known here, so what changed can't be told", False
-    if any(is_seed_file(path) for path in files):
-        return "the push changed a seed file", True
+        return "the last commit staging was updated to isn't known here, so what changed can't be told", True
+    if strict:
+        return "a seed file changed since the last commit staging was updated to", True
     absent = missing(pages)
     if absent is None:
         return "whether the pages exist couldn't be checked", False
@@ -122,9 +137,8 @@ def summary(line, path):
 def main(env=None, seed=run_seed, **hooks):
     env = os.environ if env is None else env
     event = env.get("EVENT", "")
-    before = env.get("BEFORE", "")
     pages = names()
-    why, seed_files_changed = decide(event, before, pages, **hooks)
+    why, strict = decide(event, pages, **hooks)
     if why is None:
         print("The sample pages are up to date")
         return 0
@@ -132,10 +146,11 @@ def main(env=None, seed=run_seed, **hooks):
     if seed():
         return 0
     outcome = "the seed failed"
-    if seed_files_changed:
-        print(f"::error::The sample pages could not be seeded: a seed file changed in this push and {outcome}")
-        summary(f"Sample pages ({', '.join(pages)}): {outcome}; this push changed a seed file, so staging was not updated",
-                env.get("GITHUB_STEP_SUMMARY"))
+    if strict:
+        print(f"::error::The sample pages could not be seeded: a seed file changed since staging was last updated "
+              f"(or that can't be told) and {outcome}")
+        summary(f"Sample pages ({', '.join(pages)}): {outcome}; a seed file changed since staging was last updated "
+                "(or that can't be told), so staging was not updated", env.get("GITHUB_STEP_SUMMARY"))
         return 1
     print(f"::warning::The sample pages could not be seeded ({outcome}); staging is still updated")
     summary(f"Sample pages ({', '.join(pages)}): {outcome}; staging was updated all the same",

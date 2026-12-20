@@ -12,10 +12,12 @@
 #      commit sends over 4,096 cache messages can make the scheduler skip a job change
 #      (docs/research/cron-missed-jobs.md). It fails, naming the job, if one hasn't run.
 #   2d. Seed the sample pages (`pim`, `roundabout_radio`, `elements_250`; docs/design/pages.md,
-#      section 5) when one is missing from staging or the push changed a file that makes them
-#      (.github/scripts/seed_pages.py): it writes only to staging and runs before the build, so
-#      the new deployment, whose edge copies start empty, serves them fresh. A failed seed fails
-#      the job only when the push changed a seed file; otherwise it warns and staging updates.
+#      section 5) when one is missing from staging or a file that makes them changed since
+#      `origin/staging`, the last commit this workflow fully processed (.github/scripts/seed_pages.py):
+#      it writes only to staging and runs before the build, so the new deployment, whose edge
+#      copies start empty, serves them fresh. A failed seed fails the job only when a seed file
+#      changed since `origin/staging` or that commit isn't known here; otherwise it warns and
+#      staging updates.
 #   3. Move the `staging` branch to this commit (only this workflow can: ruleset
 #      "staging"). Vercel's custom environment "staging" follows that branch.
 #   4. Ask Vercel to build it, through the deploy hook "Staging workflow" (it builds the
@@ -117,10 +119,10 @@ jobs:
           PGSSLROOTCERT: infra/supabase/supabase-root-2021-ca.crt
         run: python3 infra/supabase/database_url.py run session -- python3 infra/supabase/scheduled_jobs.py reload staging
 
-      # The outside values reach the script only through env: (docs/design/pages.md, section 5.2).
+      # The one outside value reaches the script only through env: (docs/design/pages.md, section 5.2).
+      # What changed is read from `origin/staging`, which the checkout's full history holds.
       - name: 2d. Seed the sample pages when one is missing or a seed file changed
         env:
-          BEFORE: ${{ github.event.before }}
           EVENT: ${{ github.event_name }}
           PGSSLMODE: verify-full
           PGSSLROOTCERT: infra/supabase/supabase-root-2021-ca.crt

@@ -61,6 +61,16 @@ describe('every page file', () => {
       expect(file.displayName).toBe(file.displayName.trim());
     });
 
+    it('has link titles of at most 60 characters on one line, as the database keeps them', () => {
+      for (const link of file.links) {
+        if (link.title === null) continue;
+        expect([...link.title].length, link.title).toBeGreaterThan(0);
+        expect([...link.title].length, link.title).toBeLessThanOrEqual(60);
+        expect(link.title).not.toMatch(/[\r\n]/);
+        expect(link.title).toBe(link.title.trim());
+      }
+    });
+
     it('has the root link first and once, exactly as create_account makes it', () => {
       const [root, ...others] = file.links;
       expect({ slug: root?.slug, title: root?.title, listed: root?.listed }).toEqual({
@@ -281,6 +291,62 @@ describe('the rules can fail', () => {
       }),
       'display name',
     );
+  });
+
+  it('refuses a display name the database refuses, though it is short and on one line', () => {
+    // `identity.accounts.display_name` is a `common.one_line`: the zero-width space, a soft hyphen and a bidirectional mark are not
+    // allowed in it, and neither is a space at either end.
+    for (const name of [
+      'zero\u200bwidth',
+      'soft\u00adhyphen',
+      'right\u200eto left',
+      ' leading',
+      'trailing ',
+    ]) {
+      a(
+        broken((file) => {
+          file.displayName = name;
+        }),
+        'display name',
+      );
+    }
+  });
+
+  it('counts a display name by characters, as the database does: 80 emoji fit and 81 do not', () => {
+    const named = (count: number) => (file: PageFile) => {
+      file.displayName = '\u{1F600}'.repeat(count);
+    };
+    expect(broken(named(80))).toEqual([]);
+    a(broken(named(81)), 'display name');
+    expect(
+      broken((file) => {
+        file.displayName = 'x'.repeat(80);
+      }),
+    ).toEqual([]);
+  });
+
+  it('refuses a link title over 60 characters, on two lines, empty or with a hidden character', () => {
+    const titled = (title: string) => (file: PageFile) =>
+      void file.links.push({ slug: 'titled', title, listed: true, elements: [] });
+    // The database refuses more than 60 characters (`identity._check_title`), where a file once passed up to 80.
+    a(broken(titled('x'.repeat(61))), 'title of titled');
+    a(broken(titled('x'.repeat(80))), 'title of titled');
+    a(broken(titled('two\nlines')), 'title of titled');
+    a(broken(titled('carriage\rreturn')), 'title of titled');
+    a(broken(titled('')), 'title of titled');
+    a(broken(titled('zero\u200bwidth')), 'title of titled');
+    a(broken(titled(' leading')), 'title of titled');
+    a(broken(titled('trailing ')), 'title of titled');
+  });
+
+  it('counts a link title by characters, as the database does: 60 fit and 61 do not', () => {
+    const titled = (title: string | null) => (file: PageFile) =>
+      void file.links.push({ slug: 'titled', title, listed: true, elements: [] });
+    expect(broken(titled('x'.repeat(60)))).toEqual([]);
+    expect(broken(titled('\u{1F600}'.repeat(60)))).toEqual([]);
+    a(broken(titled('\u{1F600}'.repeat(61))), 'title of titled');
+    expect(broken(titled(null))).toEqual([]);
+    expect(broken(titled('Repairs'))).toEqual([]);
   });
 
   it('refuses a root that is not first and exactly as create_account makes it', () => {

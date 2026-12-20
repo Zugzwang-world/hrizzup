@@ -72,6 +72,11 @@ export async function renderOpenAPI(router: AnyContractRouter = contract): Promi
     tags: [
       { name: 'public', description: 'Reads anyone may make, with no key, kept at the edge' },
       { name: 'personal', description: 'Your own account: with your API key' },
+      {
+        name: 'identity',
+        description:
+          'Your accounts and pages: signed in on the website or in the app, never with a key',
+      },
     ],
     components: {
       securitySchemes: {

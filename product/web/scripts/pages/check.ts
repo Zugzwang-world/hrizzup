@@ -1,5 +1,5 @@
 import { isLinkShape, isUsernameShape, reservedNames, reservedSlugs } from '@hrizzup/core';
-import { checkSettings, findRecord, jsonbTextBytes } from '@hrizzup/elements';
+import { checkSettings, findRecord, jsonbTextBytes, textOk } from '@hrizzup/elements';
 import type { PageFile } from './types.ts';
 
 /**
@@ -15,6 +15,8 @@ export const LIMITS = {
   elementsPerPage: 250,
   linksPerPage: 20,
   displayNameCharacters: 80,
+  /** A link's title (`identity._check_title`): the database refuses more than 60 characters. */
+  linkTitleCharacters: 60,
   /** Half the 1 MB snapshot: what a file's settings may total (design, section 5.4, rule 5). */
   settingsTotalBytes: 512 * 1024,
 } as const;
@@ -26,6 +28,17 @@ const MAIL_DOMAIN = 'example.com';
 /** A string that is an address of its own: a scheme straight after the first word, then something, and no space. */
 const ADDRESS_LIKE = /^[a-z][a-z0-9+.-]*:[^\s]+$/i;
 const MAIL_LIKE = /[^\s@:/]+@[^\s@]+/;
+
+/**
+ * `true` when the text is one line of 1 to `max` characters, as the database keeps a `common.one_line` column: no space at
+ * either end, none of the control or invisible characters the domain refuses, and its code checks (`textOk`, which
+ * `element_records.test.ts` pins to the database's own domain). Characters are counted as `char_length` counts them, by code
+ * point, so an emoji is one and a string of 60 of them fits a 60-character column.
+ */
+export function oneLine(text: string, max: number): boolean {
+  const characters = [...text].length;
+  return characters >= 1 && characters <= max && text.trim() === text && textOk(text, 'one_line');
+}
 
 /** Every string in a value, however deep. */
 function* stringsIn(value: unknown): Generator<string> {
@@ -73,12 +86,7 @@ export function pageProblems(file: PageFile): string[] {
   if (file.username.startsWith('run_'))
     say("the username starts with run_, the checks' own prefix");
   if (!['person', 'business', 'organisation'].includes(file.kind)) say('the kind is unknown');
-  if (
-    file.displayName.trim() !== file.displayName ||
-    file.displayName.length === 0 ||
-    [...file.displayName].length > LIMITS.displayNameCharacters ||
-    /[\p{Cc}\u2028\u2029]/u.test(file.displayName)
-  ) {
+  if (!oneLine(file.displayName, LIMITS.displayNameCharacters)) {
     say('the display name is not one trimmed line of 1 to 80 characters');
   }
 
@@ -98,8 +106,8 @@ export function pageProblems(file: PageFile): string[] {
       say(`the slug ${link.slug} is reserved`);
     if (slugs.has(link.slug)) say(`the slug ${link.slug} comes twice`);
     slugs.add(link.slug);
-    if (link.title !== null && (link.title.length === 0 || [...link.title].length > 80)) {
-      say(`the title of ${link.slug} is not 1 to 80 characters`);
+    if (link.title !== null && !oneLine(link.title, LIMITS.linkTitleCharacters)) {
+      say(`the title of ${link.slug} is not one trimmed line of 1 to 60 characters`);
     }
   }
 

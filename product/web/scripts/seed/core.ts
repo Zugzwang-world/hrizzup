@@ -61,12 +61,15 @@ function refusalText(error: unknown): string {
   return error instanceof Error ? error.name : 'an error';
 }
 
-/** A database refusal as the seed says it, or null when it isn't one the seed knows. */
+/**
+ * A database refusal as the seed says it, or null when it isn't one the seed knows. `HZI01` means another account has the name
+ * or a deleted account's name is still held (30 days), which only staging's `identity.usernames` can clear (design, section 5.2).
+ */
 function refusalOf(file: PageFile, error: unknown): string | null {
   const code = errorCode(error);
   const detail = (error as { detail?: unknown }).detail;
   if (code === 'HZI01') {
-    return `${file.username} is taken on staging by another account: choose another name in its page file`;
+    return `${file.username} is taken or held on staging: choose another name in its page file`;
   }
   if (code === 'HZI03' && detail === 'per_day') {
     return `${file.username}: the seed's sign-in has made its 3 accounts for today: run again tomorrow`;
