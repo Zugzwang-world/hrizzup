@@ -16,6 +16,7 @@
     "@hrizzup/api": "workspace:*",
     "@hrizzup/core": "workspace:*",
     "@hrizzup/db": "workspace:*",
+    "@hrizzup/elements": "workspace:*",
     "@hrizzup/social": "workspace:*",
     "@modelcontextprotocol/server": "2.4.0",
     "@orpc/openapi": "1.16.1",

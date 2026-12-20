@@ -5,6 +5,7 @@
   "type": "module",
   "exports": {
     ".": "./src/index.ts",
+    "./render": "./src/render/index.ts",
     "./fixtures": "./src/contract/fixtures/index.ts"
   },
   "scripts": {
@@ -12,11 +13,18 @@
     "test": "vitest run",
     "kit": "node scripts/kit.ts"
   },
+  "peerDependencies": {
+    "react": "^19.3.0"
+  },
   "devDependencies": {
     "@hrizzup/tsconfig": "workspace:*",
     "@types/node": "^24.10.0",
+    "@types/react": "19.3.0",
+    "@types/react-dom": "19.3.0",
     "happy-dom": "^21.0.4",
     "postcss": "8.5.32",
+    "react": "19.3.0",
+    "react-dom": "19.3.0",
     "typescript": "6.0.3",
     "vitest": "^5.0.0"
   }
