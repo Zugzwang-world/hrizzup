@@ -35,8 +35,8 @@ describe('the host sheet', () => {
     expect(HOST_SHEET).toBe(sheet);
   });
 
-  it('is four rules, each on its own line', () => {
-    expect(HOST_SHEET.split('\n')).toHaveLength(4);
+  it('is five rules, each on its own line', () => {
+    expect(HOST_SHEET.split('\n')).toHaveLength(5);
     expect(HOST_SHEET).toContain('color-scheme:light');
     expect(HOST_SHEET).toContain('position:relative');
   });

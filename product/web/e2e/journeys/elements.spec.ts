@@ -1,0 +1,441 @@
+import { allRecords, type ElementRecord } from '@hrizzup/elements';
+import {
+  type Browser,
+  type BrowserContextOptions,
+  expect,
+  type Page,
+  test,
+} from '@playwright/test';
+import { elementPath } from '../pages/elements.ts';
+import {
+  behavioursReady,
+  differences,
+  focusables,
+  KIT_ADDRESS,
+  kitFile,
+  type Motion,
+  moves,
+  OUTLINE,
+  readFocused,
+  readMotion,
+  readTree,
+  serveKit,
+} from '../support/elements.ts';
+import { quietRoute } from '../support/quiet-request.ts';
+import { signedOutState } from '../support/states.ts';
+import { watch, watchLoading } from '../support/watch.ts';
+import { phone } from './phone.ts';
+
+/**
+ * Journey: the library's elements on their own pages (docs/design/elements.md, section 16, T33 to T38), at a
+ * phone size, in Chromium and WebKit. Each element version opens alone with its own content and its longest, shows
+ * its source links and its kit commit, keeps two copies apart, draws as the kit's own page does, moves and stops
+ * moving as it should, stays in the light scheme whatever the site does, and mounts once however the visitor
+ * moves between pages. The sandbox doesn't exist on production, so nothing here runs there.
+ */
+test.use(phone);
+test.skip(
+  () => process.env.SCREEN_CHECK_ENVIRONMENT === 'production',
+  "The sandbox doesn't exist on production",
+);
+
+const nameOf = (record: ElementRecord) => `${record.key}@${record.version}`;
+const slugOf = (record: ElementRecord) => record.key.split('/')[1] as string;
+const OURS = (instance: string) => `.ik-host[data-ik-instance="${instance}"] > *`;
+const HOST_DECLARATIONS =
+  'all:initial;display:block;position:relative;isolation:isolate;color-scheme:light;font-size:1rem;overflow-wrap:anywhere;-webkit-text-size-adjust:100%;text-size-adjust:100%';
+
+/** A new browser context for a test: the project's own settings (the bypass cookie on a protected preview), then the test's. */
+function contextFor(
+  browser: Browser,
+  browserName: string,
+  baseURL: string | undefined,
+  options: BrowserContextOptions = {},
+) {
+  return browser.newContext({
+    baseURL: baseURL ?? 'http://localhost:3000',
+    storageState: signedOutState(browserName),
+    ...options,
+  });
+}
+
+/** T33: every element opens alone. */
+for (const record of allRecords) {
+  test(`${nameOf(record)} opens alone, with its sources and its kit commit`, async ({
+    page,
+    baseURL,
+  }) => {
+    const address = new URL(
+      elementPath(record.key, record.version),
+      baseURL ?? 'http://localhost:3000',
+    );
+    const problems = watch(page, address.origin);
+    const settled = watchLoading(page);
+    const response = await page.goto(address.pathname);
+    expect(response?.status(), `${address.pathname} answers`).toBe(200);
+    await expect(page.getByRole('heading', { level: 1 })).toHaveCount(1);
+    await expect(page.getByRole('heading', { level: 1 })).toHaveText(record.name);
+    const hosts = page.locator(`.ik-host[data-ik="${nameOf(record)}"]`);
+    await expect(hosts).toHaveCount(2);
+    await expect(hosts.nth(0)).toHaveAttribute('data-ik-instance', 'default');
+    await expect(hosts.nth(1)).toHaveAttribute('data-ik-instance', 'longest');
+    for (const instance of ['default', 'longest']) {
+      await expect(page.locator(`${OURS(instance)}.ik-${slugOf(record)}`)).toHaveCount(1);
+    }
+    expect(await behavioursReady(page), 'scripts that failed').toEqual([]);
+    const hrefs = await page
+      .locator('a')
+      .evaluateAll((links) => links.map((a) => a.getAttribute('href')));
+    for (const source of record.sources) {
+      expect(hrefs, `a link to ${source.url}`).toContain(source.url);
+    }
+    await expect(page.getByTestId('kit-commit')).toHaveText(record.kit.commit);
+    await page.waitForLoadState('load');
+    await settled();
+    expect(problems).toEqual([]);
+  });
+}
+
+/** T34: two copies keep to themselves. */
+for (const record of allRecords) {
+  test(`${nameOf(record)}: two copies keep to themselves`, async ({ page }) => {
+    await page.goto(elementPath(record.key, record.version));
+    expect(await behavioursReady(page), 'scripts that failed').toEqual([]);
+    const problems = await page.evaluate(() => {
+      const found: string[] = [];
+      const ids = [...document.querySelectorAll('[id]')].map((el) => el.id);
+      for (const id of new Set(ids)) {
+        if (ids.filter((other) => other === id).length > 1)
+          found.push(`the ID ${id} is used twice`);
+      }
+      for (const host of document.querySelectorAll('.ik-host')) {
+        const own = new Set([...host.querySelectorAll('[id]')].map((el) => el.id));
+        for (const el of [host, ...host.querySelectorAll('*')]) {
+          const references = [
+            ...['for', 'aria-labelledby', 'aria-describedby', 'aria-controls'].flatMap((name) =>
+              (el.getAttribute(name) ?? '').split(/\s+/).filter(Boolean),
+            ),
+            ...[...el.attributes].flatMap((attribute) =>
+              [...attribute.value.matchAll(/url\(#([^)]+)\)/g)].map((match) => match[1] as string),
+            ),
+          ];
+          const href = el.getAttribute('href');
+          if (href?.startsWith('#') && href.length > 1) references.push(href.slice(1));
+          for (const reference of references) {
+            if (!own.has(reference)) {
+              found.push(
+                `${host.getAttribute('data-ik-instance')}: ${reference} is not in its own copy`,
+              );
+            }
+          }
+        }
+      }
+      return found;
+    });
+    expect(problems).toEqual([]);
+
+    if (record.key === 'content/blog-post-list') {
+      const [first, second] = [OURS('default'), OURS('longest')];
+      const posts = (selector: string) =>
+        page.locator(`${selector} .ik-blog-post-list__post:not([hidden])`);
+      const total = (selector: string) => page.locator(`${selector} .ik-blog-post-list__post`);
+      const before = await posts(second).count();
+      await page.locator(`${first} [data-tag="diy"]`).click();
+      await expect(posts(first)).toHaveCount(2);
+      await expect(posts(second)).toHaveCount(before);
+      expect(await total(first).count()).toBe(5);
+      await expect(page.locator(`${first} [data-tag="diy"]`)).toHaveAttribute(
+        'aria-pressed',
+        'true',
+      );
+      await expect(page.locator(`${second} [data-tag="all"]`)).toHaveAttribute(
+        'aria-pressed',
+        'true',
+      );
+    }
+    if (record.key === 'widgets/moon-phase') {
+      const name = (instance: string) => page.locator(`${OURS(instance)} .ik-moon-phase__name`);
+      const before = await name('longest').textContent();
+      await page.locator(`${OURS('default')} .ik-moon-phase__date`).fill('2000-01-21');
+      await expect(name('default')).toHaveText('Full moon');
+      await expect(name('longest')).toHaveText(before ?? '');
+      expect(await page.locator(`${OURS('longest')} clipPath`).count()).toBe(1);
+    }
+  });
+}
+
+/** T35: it draws like the kit. */
+for (const record of allRecords) {
+  test(`${nameOf(record)} draws like the kit`, async ({ browser, browserName, baseURL }) => {
+    const context = await contextFor(browser, browserName, baseURL, {
+      viewport: { width: 1280, height: 900 },
+      reducedMotion: 'reduce',
+      colorScheme: 'light',
+    });
+    try {
+      // The same day on both sides, so the moon's shape is the same shape.
+      await context.clock.setFixedTime(new Date('2026-12-20T12:00:00'));
+      await serveKit(context, record.key, record.version);
+      const kit = await context.newPage();
+      const ours = await context.newPage();
+      await kit.goto(KIT_ADDRESS);
+      await ours.goto(elementPath(record.key, record.version));
+      expect(await behavioursReady(ours), 'scripts that failed').toEqual([]);
+      for (const page of [kit, ours]) await page.evaluate(() => document.fonts.ready);
+
+      // The kit's element root, taken out of its demo and given the host's own declarations, and none of the
+      // demo's current-page marks (our views leave that state out).
+      await kit.evaluate(
+        ({ slug, declarations }) => {
+          const root = document.querySelector(`.ik-${slug}`);
+          if (!root) throw new Error(`no .ik-${slug} in the kit's page`);
+          const host = document.createElement('div');
+          host.id = 'kit-host';
+          host.style.cssText = declarations;
+          document.body.append(host);
+          host.append(root);
+          for (const el of host.querySelectorAll('[aria-current]'))
+            el.removeAttribute('aria-current');
+        },
+        { slug: slugOf(record), declarations: HOST_DECLARATIONS },
+      );
+
+      const problems: string[] = [];
+      for (const width of [390, 1280]) {
+        for (const page of [kit, ours]) await page.setViewportSize({ width, height: 900 });
+        const kitTree = await readTree(kit, '#kit-host > *');
+        const ourTree = await readTree(ours, OURS('default'));
+        expect(ourTree.length, 'something was read').toBeGreaterThanOrEqual(3);
+        for (const line of differences(kitTree, ourTree)) problems.push(`at ${width}: ${line}`);
+
+        // Focus: the default copy's focusable elements (an unset link isn't one) against the kit's of the same tag
+        // at the same place; the longest copy's first against the kit's first.
+        for (const [tag, index] of await focusables(ours, OURS('default'))) {
+          const one = await readFocused(kit, '#kit-host > *', tag, index);
+          const other = await readFocused(ours, OURS('default'), tag, index);
+          expect(one.focusVisible, `the kit's ${tag} ${index} shows its keyboard focus`).toBe(true);
+          expect(other.focusVisible, `our ${tag} ${index} shows its keyboard focus`).toBe(true);
+          for (const line of differences(one.nodes, other.nodes, [
+            ...Object.keys(one.nodes[0]?.styles ?? {}),
+          ])) {
+            problems.push(`at ${width}, focused ${tag} ${index}: ${line}`);
+          }
+        }
+        const [firstKit] = await focusables(kit, '#kit-host > *');
+        const [firstOurs] = await focusables(ours, OURS('longest'));
+        expect(
+          firstOurs === undefined,
+          'the longest copy has a focusable part exactly when the kit has',
+        ).toBe(firstKit === undefined);
+        if (firstKit && firstOurs) {
+          const one = await readFocused(kit, '#kit-host > *', ...firstKit);
+          const other = await readFocused(ours, OURS('longest'), ...firstOurs);
+          expect(other.focusVisible, 'the longest copy shows its keyboard focus').toBe(true);
+          expect(other.nodes[0]?.tag).toBe(one.nodes[0]?.tag);
+          // Where a choice (a colour, say) sets the part apart from the kit's first, which the longest copy's last
+          // option does, the colours are the choice's own: the outline's style, width and offset are still the kit's.
+          const sameChain = one.chain.join(' > ') === other.chain.join(' > ');
+          const compared = sameChain
+            ? Object.keys(one.nodes[0]?.styles ?? {})
+            : OUTLINE.filter((property) => property !== 'outline-color');
+          for (const line of differences(one.nodes, other.nodes, compared)) {
+            problems.push(`at ${width}, the longest copy's first focus: ${line}`);
+          }
+        }
+      }
+      expect(problems).toEqual([]);
+    } finally {
+      await context.close();
+    }
+  });
+}
+
+/** T36: motion moves, and stops when asked. */
+for (const record of allRecords) {
+  test(`${nameOf(record)}: motion moves, and stops when asked`, async ({
+    browser,
+    browserName,
+    baseURL,
+  }) => {
+    const css = kitFile(record.key, record.version, 'style.css');
+    const animated = css.includes('@keyframes');
+    const open = async (reducedMotion: 'reduce' | 'no-preference') => {
+      const context = await contextFor(browser, browserName, baseURL, { reducedMotion });
+      const page = await context.newPage();
+      await page.goto(elementPath(record.key, record.version));
+      expect(await behavioursReady(page), 'scripts that failed').toEqual([]);
+      return { context, page };
+    };
+
+    const moving = await open('no-preference');
+    let motion: Motion[];
+    try {
+      const animations = await moving.page.evaluate(() =>
+        document
+          .getAnimations()
+          .filter((animation) => {
+            const target = (animation.effect as KeyframeEffect | null)?.target;
+            return target instanceof Element && target.closest('.ik-host') !== null;
+          })
+          .map((animation) => ({
+            name: (animation as CSSAnimation).animationName ?? animation.id,
+            changes: (animation.effect as KeyframeEffect)
+              .getKeyframes()
+              .flatMap((keyframe) => Object.keys(keyframe))
+              .filter((key) => !['offset', 'computedOffset', 'easing', 'composite'].includes(key)),
+          })),
+      );
+      // Every animation changes something: a prefixed, dropped keyframe would leave nothing to change.
+      expect(animations.filter((animation) => animation.changes.length === 0)).toEqual([]);
+      if (animated) expect(animations.length, 'the element animates').toBeGreaterThan(0);
+      motion = [
+        ...(await readMotion(moving.page, OURS('default'))),
+        ...(await readMotion(moving.page, OURS('longest'))),
+      ];
+    } finally {
+      await moving.context.close();
+    }
+
+    const still = await open('reduce');
+    try {
+      const stopped = [
+        ...(await readMotion(still.page, OURS('default'))),
+        ...(await readMotion(still.page, OURS('longest'))),
+      ];
+      expect(stopped.length).toBe(motion.length);
+      const wrong = motion.flatMap((was, index) => {
+        const now = stopped[index] as Motion;
+        if (!moves(was)) return [];
+        return moves(now) ? [`${was.label}: still moves (${now.animation}, ${now.durations})`] : [];
+      });
+      expect(wrong).toEqual([]);
+      // Nothing moves at all once motion is reduced.
+      expect(stopped.filter(moves).map((node) => node.label)).toEqual([]);
+      if (animated) expect(motion.filter(moves).length, 'it moved before').toBeGreaterThan(0);
+    } finally {
+      await still.context.close();
+    }
+  });
+}
+
+/** What T37 compares: the host's scheme and every node's colours. */
+async function colours(page: Page, instance: string) {
+  return page.evaluate((selector) => {
+    const host = document.querySelector(selector)?.parentElement;
+    if (!host) throw new Error('no host');
+    const root = host.firstElementChild as Element;
+    const out: string[] = [`host ${getComputedStyle(host).colorScheme}`];
+    [root, ...root.querySelectorAll('*')].forEach((el, index) => {
+      for (const pseudo of [null, '::before', '::after'] as const) {
+        const c = getComputedStyle(el, pseudo);
+        out.push(
+          `${index}${pseudo ?? ''} ${el.localName} ${c.color} ${c.backgroundColor} ${c.borderTopColor} ${c.borderBottomColor} ${c.accentColor} ${c.colorScheme}`,
+        );
+      }
+    });
+    return out;
+  }, `.ik-host[data-ik-instance="${instance}"] > *`);
+}
+
+/** T37: the site's styles stay out. */
+for (const record of allRecords) {
+  test(`${nameOf(record)}: the site's styles stay out, in the dark and with a color-scheme tag`, async ({
+    browser,
+    browserName,
+    baseURL,
+  }) => {
+    const path = elementPath(record.key, record.version);
+    const draw = async (colorScheme: 'light' | 'dark', meta: boolean) => {
+      const context = await contextFor(browser, browserName, baseURL, { colorScheme });
+      try {
+        const page = await context.newPage();
+        if (meta) {
+          await page.route(`**${path}`, async (route) => {
+            const answer = await quietRoute(route).fetch();
+            const body = (await answer.text()).replace(
+              '</head>',
+              '<meta name="color-scheme" content="light dark"></head>',
+            );
+            // The body's length and encoding are no longer the server's.
+            const {
+              'content-length': _length,
+              'content-encoding': _encoding,
+              ...headers
+            } = answer.headers();
+            await route.fulfill({ status: answer.status(), headers, body });
+          });
+        }
+        await page.goto(path);
+        expect(await behavioursReady(page), 'scripts that failed').toEqual([]);
+        await page.evaluate(() => document.fonts.ready);
+        // With the tag the page does say it may be dark; the site's own text is what shows it.
+        if (meta) await expect(page.locator('meta[name="color-scheme"]')).toHaveCount(1);
+        return { default: await colours(page, 'default'), longest: await colours(page, 'longest') };
+      } finally {
+        await context.close();
+      }
+    };
+    const light = await draw('light', false);
+    for (const copy of ['default', 'longest'] as const) {
+      expect(light[copy][0]).toBe('host light');
+    }
+    expect(await draw('dark', false), 'in the dark scheme').toEqual(light);
+    expect(await draw('dark', true), 'in the dark scheme, with the tag').toEqual(light);
+  });
+}
+
+/** T38: moving between pages mounts once. */
+test('moving between pages mounts a script once: index, an element, back, forward', async ({
+  page,
+  baseURL,
+}) => {
+  const problems = watch(page, new URL(baseURL ?? 'http://localhost:3000').origin);
+  const scripted = allRecords.filter((record) => record.behaviour !== false);
+  expect(scripted.length).toBeGreaterThan(0);
+  await page.goto('/sandbox/elements');
+  for (const record of scripted) {
+    await page.getByRole('link', { name: record.name, exact: true }).click();
+    await expect(page).toHaveURL(new RegExp(`${elementPath(record.key, record.version)}$`));
+    await expect(page.getByRole('heading', { level: 1, name: record.name })).toBeVisible();
+    const check = async (when: string) => {
+      expect(await behavioursReady(page), `${record.name}: scripts that failed, ${when}`).toEqual(
+        [],
+      );
+      for (const instance of ['default', 'longest']) {
+        if (record.key === 'widgets/moon-phase') {
+          expect(
+            await page.locator(`${OURS(instance)} clipPath`).count(),
+            `${instance} clipPaths, ${when}`,
+          ).toBe(1);
+          for (const group of ['dim', 'lit']) {
+            expect(
+              await page
+                .locator(`${OURS(instance)} .ik-moon-phase__craters--${group} circle`)
+                .count(),
+              `${instance} ${group} craters, ${when}`,
+            ).toBe(7);
+          }
+        } else {
+          const count = page.locator(`${OURS(instance)} .ik-blog-post-list__count`);
+          await expect(count, `${instance} count, ${when}`).toHaveText(/^\d+ of \d+ posts$/);
+          expect(await page.locator(`${OURS(instance)} .ik-blog-post-list__count`).count()).toBe(1);
+        }
+      }
+      // Its styles arrived with the navigation, not only with a first load.
+      const style = await page
+        .locator(OURS('default'))
+        .first()
+        .evaluate((el) => getComputedStyle(el).fontFamily);
+      expect(style.length).toBeGreaterThan(0);
+    };
+    await check('after the link');
+    await page.goBack();
+    await expect(page.getByRole('heading', { level: 1, name: 'Elements' })).toBeVisible();
+    await page.goForward();
+    await expect(page.getByRole('heading', { level: 1, name: record.name })).toBeVisible();
+    await check('after back and forward');
+    await page.goBack();
+    await expect(page.getByRole('heading', { level: 1, name: 'Elements' })).toBeVisible();
+  }
+  expect(problems).toEqual([]);
+});

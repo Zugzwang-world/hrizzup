@@ -608,7 +608,8 @@ The database holds settings the write path accepted; drawing checks them again a
 ```css
 .ik-host{all:initial;display:block;position:relative;isolation:isolate;color-scheme:light;font-size:1rem;overflow-wrap:anywhere;-webkit-text-size-adjust:100%;text-size-adjust:100%}
 .ik-host.ik-host :where(:not(svg,svg *)),.ik-host.ik-host :where(:not(svg,svg *))::before,.ik-host.ik-host :where(:not(svg,svg *))::after{all:revert}
-.ik-host.ik-host :where(svg){display:revert;vertical-align:revert;box-sizing:revert;margin:revert;padding:revert;border:revert}
+.ik-host.ik-host :where(svg){display:revert;vertical-align:revert}
+.ik-host.ik-host :where(svg,svg *),.ik-host.ik-host :where(svg,svg *)::before,.ik-host.ik-host :where(svg,svg *)::after{box-sizing:revert;margin:revert;padding:revert;border:revert}
 .ik-host.ik-host :where(a:not([href])){color:LinkText;text-decoration:underline}
 ```
 
@@ -618,7 +619,7 @@ Why each line:
    - **`color-scheme: light`** pins the light scheme. `all: initial` alone leaves `normal`, the browser's default, and HTML now lets a page's `<meta name="color-scheme">` decide what `normal` means for every element reset to it, not just the root. The site has no such tag today, but Next writes one from `viewport.colorScheme`. With one saying `light dark`, a dark-mode visitor would get dark-scheme defaults inside every element: `color`'s initial `CanvasText` turns white, and form controls (the moon's date picker) and the link colour turn dark. The kit draws for the light scheme, so the host keeps it whatever the site sets.
    - **`position: relative`** makes the host the containing block of anything absolutely placed inside it, so no part can anchor itself to P1.4's layout or to the page. It changes nothing for the eight: each places its absolute parts inside a positioned part of its own (the sidebar's links, the divider's root, the animated boxes' tiny friends). On its own, with `z-index: auto`, it makes no new stacking context; `isolation` already does.
 2. **Every element inside reverts to the browser's own styles,** undoing Tailwind's preflight (layered, so it loses to any unlayered rule) and the site's unlayered rules (`a`, `:focus-visible`). Its (0,2,0) beats `:focus-visible` (0,1,0) whatever order the sheets land in, and loses to every kit rule, which the scope prefix makes at least (0,3,0).
-3. **SVG is left out of the reset,** because `all: revert` would roll back SVG's presentation attributes (`fill`, `stroke`, `r`, `d`...) with the rest of the author styles and draw every shape black or empty. On `svg` itself it reverts only what preflight changes (`display: block`, `vertical-align`, the box properties).
+3. **SVG is left out of the reset,** because `all: revert` would roll back SVG's presentation attributes (`fill`, `stroke`, `r`, `d`...) with the rest of the author styles and draw every shape black or empty. Only what preflight changes is reverted: on `svg` itself `display: block` and `vertical-align`, and on `svg`, everything inside it and their pseudo-elements the box properties (`box-sizing`, `margin`, `padding`, `border`). *(Revised in P1.3b: the first version reverted the box properties on `svg` alone, which left preflight's `border: 0 solid` and `box-sizing: border-box` on every shape and on the pseudo-elements, and T35's node-by-node comparison found it.)*
 4. **A link without an address still looks like one** (the browser's link colour and underline, which only real links get by default), so an element draws the same before its addresses are filled in. The kit's own colour rules beat it. It isn't focusable and goes nowhere.
 
 **Rules:**
