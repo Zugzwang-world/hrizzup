@@ -1,0 +1,23 @@
+{
+  "name": "@hrizzup/elements",
+  "private": true,
+  "description": "The library's elements in the repository: the indie kit's files for each element version, copied as they are with the kit's commit; a typed record for each (tokens, slots, kinds, words, source links); the one validator that checks an element's settings; the CSS generated from the kit's stylesheet. See docs/design/elements.md.",
+  "type": "module",
+  "exports": {
+    ".": "./src/index.ts",
+    "./fixtures": "./src/contract/fixtures/index.ts"
+  },
+  "scripts": {
+    "typecheck": "tsc --noEmit",
+    "test": "vitest run",
+    "kit": "node scripts/kit.ts"
+  },
+  "devDependencies": {
+    "@hrizzup/tsconfig": "workspace:*",
+    "@types/node": "^24.10.0",
+    "happy-dom": "^21.0.4",
+    "postcss": "8.5.32",
+    "typescript": "6.0.3",
+    "vitest": "^5.0.0"
+  }
+}

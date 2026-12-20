@@ -1,0 +1,10 @@
+{
+  "commit": "08e5b103c4274ad6b484fb1ab665cbbca6f38b04",
+  "files": {
+    "README.md": "4b8f2bcf58966002331f1c506d5304378e039f9e11e25439534a750232e7eba9",
+    "index.html": "8d377c22d5cc20baa23fe446b8e44cc7cd117206826ce803d76a4c40c9e7c02f",
+    "meta.json": "9f52373a64e2357ff1554472a494d7b68e262066875cacde4a560c5cfab6b268",
+    "style.css": "eba1910efa7c9af87d0e7e5ad14d1a7b083ad68cb96e75aa5b5a186c2cc7ef44"
+  },
+  "path": "components/navigation/named-rooms-link-hub"
+}

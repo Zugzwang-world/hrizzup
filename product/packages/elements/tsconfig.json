@@ -1,0 +1,8 @@
+{
+  "extends": "@hrizzup/tsconfig/library.json",
+  "compilerOptions": {
+    "lib": ["DOM", "DOM.Iterable", "ES2023"],
+    "jsx": "react-jsx"
+  },
+  "include": ["src", "scripts", "kit/*.test.ts", "vitest.config.ts"]
+}

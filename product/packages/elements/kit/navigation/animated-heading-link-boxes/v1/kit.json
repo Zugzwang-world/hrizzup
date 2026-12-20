@@ -1,0 +1,10 @@
+{
+  "commit": "08e5b103c4274ad6b484fb1ab665cbbca6f38b04",
+  "files": {
+    "README.md": "da135a97276b2cecca548facb8dc9b99b6c76ac0904cddf266329418f3ab652f",
+    "index.html": "ea51809d5602d5d68dc296979442511bd94a5e149d9e639b3082fc7dbd3853aa",
+    "meta.json": "2e17061fe9b13c5c5614bd554c58885bebffe6760a3007b763d3ea89439b25ab",
+    "style.css": "bc29e829f2d6aed3232a2f2b2fa22d6080336cc217dd380d8ae3bee779b867de"
+  },
+  "path": "components/navigation/animated-heading-link-boxes"
+}
