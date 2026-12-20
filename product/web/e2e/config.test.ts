@@ -64,10 +64,11 @@ describe('retries', () => {
     // is missing means the walk above found less than the repository has.
     expect(
       configs.map((path) => relative(ROOT, path)).sort(),
-      'exactly the three Vitest configs: the database, the app and the website',
+      'exactly the four Vitest configs: the database, the app, the elements package and the website',
     ).toEqual([
       'infra/supabase/vitest.config.ts',
       'product/app/vitest.config.ts',
+      'product/packages/elements/vitest.config.ts',
       'product/web/vitest.config.ts',
     ]);
     for (const path of configs) {
