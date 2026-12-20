@@ -16,6 +16,7 @@ import {
   kitFile,
   type Motion,
   moves,
+  outsideItsHost,
   readFocused,
   readMotion,
   readTree,
@@ -27,8 +28,8 @@ import { watch, watchLoading } from '../support/watch.ts';
 import { phone } from './phone.ts';
 
 /**
- * Journey: the library's elements on their own pages (docs/design/elements.md, section 16, T33 to T38), at a
- * phone size, in Chromium and WebKit. Each element version opens alone with its own content and its longest, shows
+ * Journey: the library's elements on their own pages (docs/design/elements.md, section 16, T33 to T38 and
+ * T41), at a phone size, in Chromium and WebKit. Each element version opens alone with its own content and its longest, shows
  * its source links and its kit commit, keeps two copies apart, draws as the kit's own page does, moves and stops
  * moving as it should, stays in the light scheme whatever the site does, and mounts once however the visitor
  * moves between pages. The sandbox doesn't exist on production, so nothing here runs there.
@@ -475,3 +476,31 @@ test('moving between pages mounts a script once: index, an element, back, forwar
   }
   expect(problems).toEqual([]);
 });
+
+/**
+ * T41: a long word stays in its box. The longest copy (which starts every text with an unbroken word) in a window 800 wide,
+ * with its host as the page draws it and squeezed to the width of a column on a page, has no element outside its host's
+ * box, measured by layout (the photo's tilt isn't counted). `overflow-wrap: anywhere` on the host is what keeps it so:
+ * without it, four of the eight pass at none of these widths.
+ */
+for (const record of allRecords) {
+  test(`${nameOf(record)}: its longest copy stays inside its host, at every width of a column`, async ({
+    browser,
+    browserName,
+    baseURL,
+  }) => {
+    const context = await contextFor(browser, browserName, baseURL, {
+      viewport: { width: 800, height: 900 },
+      reducedMotion: 'reduce',
+    });
+    try {
+      const page = await context.newPage();
+      await page.goto(elementPath(record.key, record.version));
+      expect(await behavioursReady(page), 'scripts that failed').toEqual([]);
+      await page.evaluate(() => document.fonts.ready);
+      expect(await outsideItsHost(page, 'longest', [null, 480, 320, 240])).toEqual([]);
+    } finally {
+      await context.close();
+    }
+  });
+}

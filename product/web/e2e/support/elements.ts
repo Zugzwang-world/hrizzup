@@ -2,8 +2,9 @@ import { readFileSync } from 'node:fs';
 import type { BrowserContext, Page } from '@playwright/test';
 
 /**
- * What the elements' browser tests share (docs/design/elements.md, section 16, T33 to T39): waiting for the
- * scripts, serving the kit's own page from the committed copy, and reading an element's computed styles.
+ * What the elements' browser tests share (docs/design/elements.md, section 16, T33 to T41): waiting for the
+ * scripts, serving the kit's own page from the committed copy, reading an element's computed styles, and finding
+ * what sticks out of its host.
  */
 
 /** The committed copies of the kit's files (`product/packages/elements/kit/`). */
@@ -156,8 +157,24 @@ export function readTree(page: Page, selector: string): Promise<NodeStyles[]> {
 }
 
 /**
+ * True for a `::before` or `::after` that draws nothing: its `content` is `none` or `normal` (or unread), so it makes no
+ * box and none of its other values mean anything. An engine reports those values by whether a rule matched it, not by
+ * what is drawn: WebKit gives the kit's own pseudo-element, which no rule reaches, the default `display: inline`, and
+ * ours, which the site's own rules (Tailwind's preflight, `*, ::before, ::after`) and the host sheet reach, `display: block`
+ * once its parent is a flex or grid container, though neither makes a box. A node that isn't a pseudo-element, and a
+ * pseudo-element whose `content` wasn't read, always count as drawn, so nothing gets looser by a missing value.
+ */
+export function drawsNothing(node: NodeStyles): boolean {
+  if (!node.tag.includes('::')) return false;
+  const content = node.styles.content;
+  return content === '' || content === 'none' || content === 'normal';
+}
+
+/**
  * What differs between two reads of the same element, as lines for a failure's message: a different number of
- * nodes, a different tag at a place, a value that isn't equal, a shape's box more than 0.1 apart.
+ * nodes, a different tag at a place, a value that isn't equal, a shape's box more than 0.1 apart. A `::before` or `::after`
+ * is compared only when it draws a box on at least one side (`drawsNothing`); when only one side draws one, that is the
+ * difference, and nothing else of it is compared.
  */
 export function differences(
   kit: NodeStyles[],
@@ -175,6 +192,14 @@ export function differences(
       found.push(`node ${index}: the kit has ${one.tag} and we have ${other.tag}`);
       return;
     }
+    const [kitNothing, ourNothing] = [drawsNothing(one), drawsNothing(other)];
+    if (kitNothing !== ourNothing) {
+      found.push(
+        `${other.label}: only ${kitNothing ? 'we draw' : 'the kit draws'} a box (content: the kit ${JSON.stringify(one.styles.content)}, ours ${JSON.stringify(other.styles.content)})`,
+      );
+      return;
+    }
+    if (kitNothing) return;
     for (const property of properties) {
       if (one.styles[property] !== other.styles[property]) {
         found.push(
@@ -292,3 +317,52 @@ export const moves = (motion: Motion): boolean =>
   motion.animation !== 'none' ||
   (motion.properties.trim() !== 'none' &&
     motion.durations.split(',').some((duration) => Number.parseFloat(duration) > 0));
+
+/**
+ * What of an element's copy lies outside its host's box (T41), at each width in `widths` (`null` is the host's own
+ * width, as the page draws it; a number squeezes the host to a column that wide): a line for each element whose layout
+ * box starts left of the host or ends right of it by more than a pixel (each line once, 24 at most). The boxes are the
+ * layout's own: `transform`, `rotate`, `scale` and `translate` are switched off for the reading, so a photo's deliberate
+ * tilt isn't counted, and the page is put back as it was. An SVG's insides are left out (its own box is read).
+ */
+export function outsideItsHost(
+  page: Page,
+  instance: string,
+  widths: readonly (number | null)[],
+): Promise<string[]> {
+  return page.evaluate(
+    async ({ instance, widths }) => {
+      const host = document.querySelector<HTMLElement>(`.ik-host[data-ik-instance="${instance}"]`);
+      if (!host) throw new Error(`no host for the ${instance} copy`);
+      const flat = document.createElement('style');
+      flat.textContent =
+        '.ik-host, .ik-host * { transform: none !important; translate: none !important; rotate: none !important; scale: none !important; }';
+      document.head.append(flat);
+      const found = new Set<string>();
+      try {
+        for (const width of widths) {
+          host.style.width = width === null ? '' : `${width}px`;
+          const box = host.getBoundingClientRect();
+          const where = width === null ? `as drawn, ${Math.round(box.width)}px` : `${width}px`;
+          for (const el of host.querySelectorAll('*')) {
+            if (el.closest('svg') && el.localName !== 'svg') continue;
+            const r = el.getBoundingClientRect();
+            if (r.width === 0 && r.height === 0) continue;
+            if (r.left < box.left - 1 || r.right > box.right + 1) {
+              found.add(
+                `host ${where} wide: ${el.localName}${[...el.classList].map((name) => `.${name}`).join('')} is at ${Math.round(r.left - box.left)} to ${Math.round(r.right - box.left)}px`,
+              );
+            }
+          }
+        }
+      } finally {
+        host.style.width = '';
+        flat.remove();
+      }
+      // Each line once, and no more than a screenful: a host with one long word has dozens of the same.
+      const lines = [...found];
+      return lines.length > 24 ? [...lines.slice(0, 24), `and ${lines.length - 24} more`] : lines;
+    },
+    { instance, widths },
+  );
+}
