@@ -9,6 +9,12 @@ import { identityChecks, isIdentityPage } from './pages/identity.ts';
 import { consoleSocialAdminChecks } from './pages/social/console.ts';
 import { pagesIn } from './pages.ts';
 import { asBrowserCookie } from './support/bypass.ts';
+import {
+  drawnFirstScreen,
+  hitPointProblems,
+  lastSlotSkipped,
+  showAll,
+} from './support/draws-later.ts';
 import { behavioursReady } from './support/elements.ts';
 import { adminState, signedInState, signedOutState } from './support/states.ts';
 import { consoleProblem } from './support/watch.ts';
@@ -22,7 +28,9 @@ import { views } from './viewports.ts';
  * its own sandbox page (pages/elements.ts), once its script, if it has one, has finished (the page waits for
  * `data-ik-ready` and fails on `data-ik-ready="failed"`). The identity pages (pages/identity.ts, docs/design/pages.md, T18) are held to
  * their frame's rules as well: one visible heading, a title with "Hrizzup", no console error, and a heading that grows with the
- * reader's text size.
+ * reader's text size, and, as served, every slot on the first screen is drawn, the 250-element page draws later and a slot's room takes
+ * no click (docs/design/pages-speed.md, T25); then every page's slots are all drawn (support/draws-later.ts) before the layout
+ * checks and the pictures.
  * Screenshots for the founder are saved at 360, 768, 1440 and 1920 pixels, except of a page that says it is too tall for one
  * (`screenshot: false`: the 250-element page, taller than WebKit allows).
  */
@@ -188,6 +196,22 @@ for (const view of views) {
           'the console, as an admin sees it',
         ).toBeVisible();
       }
+      // An identity page is first held to what it draws as served (docs/design/pages-speed.md, section 6.2, T25): every slot on the
+      // first screen drawn, the 250-element page drawing later, and the slots' rooms letting a click through.
+      if (isIdentityPage(check.name)) {
+        for (const problem of await drawnFirstScreen(page))
+          failures.push(`${check.name}: ${problem}`);
+        if (check.name === 'identity-elements-250' && !(await lastSlotSkipped(page))) {
+          failures.push(
+            `${check.name}: drawing later is off (its last slot is drawn at first paint)`,
+          );
+        }
+        for (const problem of await hitPointProblems(page))
+          failures.push(`${check.name}: ${problem}`);
+      }
+      // Then every slot is drawn, as a reader draws them by scrolling, so the checks below and the picture see the whole page. The
+      // checks' sheet is never added before this point, so the lines above see the page as served.
+      await showAll(page);
       if (isIdentityPage(check.name)) {
         for (const problem of await identityProblems(page))
           failures.push(`${check.name}: ${problem}`);
