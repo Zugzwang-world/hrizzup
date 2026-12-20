@@ -312,8 +312,12 @@ export type PageReport = {
   name: string;
   path: string;
   verdicts: Verdict[];
-  /** Text contrast in the light and the dark colour scheme. */
-  contrast: { light: boolean; dark: boolean; problems: string[] };
+  /**
+   * Text contrast in the light and the dark colour scheme. `lightAsServed` is the performance runs' own verdict in the light scheme
+   * (the page as served); `light` is that and, for a page that draws later, the whole-page light run's too
+   * (docs/design/pages-speed.md, section 6.3). A report written before `lightAsServed` existed still reads.
+   */
+  contrast: { light: boolean; lightAsServed?: boolean; dark: boolean; problems: string[] };
   otherSitesBytes: number;
   requests: number;
   /** Single runs over a budget: warnings, which never fail the check. */

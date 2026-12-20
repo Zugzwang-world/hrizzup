@@ -1,5 +1,6 @@
 import type { Environment } from '@hrizzup/core';
 import { elementPages } from './pages/elements.ts';
+import { identityPages } from './pages/identity.ts';
 import { consoleSocialPages } from './pages/social/console.ts';
 import { socialPages } from './pages/social/index.ts';
 
@@ -48,6 +49,11 @@ export type Page = {
   budget: keyof typeof budgets;
   /** Environments where the page doesn't exist and answers 404 instead. */
   absentOn?: readonly Environment[];
+  /**
+   * `false` where the Screen check opens the page but takes no full-page picture for the founder: only a page too tall for
+   * WebKit's limit (32,767 pixels, which Playwright refuses) may say so, and `pages.test.ts` allows it on that page alone.
+   */
+  screenshot?: false;
 };
 
 const sitePages: readonly Page[] = [
@@ -123,9 +129,15 @@ const sitePages: readonly Page[] = [
 /**
  * Every page: the site's own, then the social sandbox's, joined from each area's own file under
  * `pages/social/` (docs/social/build.md, section 8.3), then the library's elements' two, from
- * `pages/elements.ts` (docs/design/elements.md, section 14).
+ * `pages/elements.ts` (docs/design/elements.md, section 14), then the identity pages', from `pages/identity.ts`
+ * (docs/design/pages.md, section 10, T18).
  */
-export const pages: readonly Page[] = [...sitePages, ...socialPages, ...elementPages];
+export const pages: readonly Page[] = [
+  ...sitePages,
+  ...socialPages,
+  ...elementPages,
+  ...identityPages,
+];
 
 /** The pages that exist in an environment (staging, previews and this Mac have them all). */
 export function pagesIn(environment: string | undefined): Page[] {

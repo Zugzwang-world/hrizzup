@@ -33,7 +33,7 @@ PLAN.md wins any disagreement. Two places where this note reads PLAN.md and the 
   - The database checks the envelope: names, sizes and safe CSS values. A token whose library values can't pass that check is offered as a fixed choice (section 4.7).
 - **Caches.**
   - Every cached copy of an identity address is tagged with its account and its name; the lists (the directory, `llms.txt`, sitemaps) carry one tag of their own.
-  - Every change visitors could see *deletes* those copies after its commit, and again about 2 seconds later, so an old copy is never served again.
+  - Every change visitors could see *deletes* those copies after its commit, and again about 2 seconds later, so an old copy stops being served everywhere within about 2 seconds (Vercel documents 300 ms; previews measure it, pages.md section 12). *Changed in P1.4b from the first preview's evidence (pages.md, section 13, change 14); it said "so an old copy is never served again".*
   - No page content goes into Redis.
 - **Light for P1.** What P1.4 and P1.5 don't need waits, each with its place to attach (section 4.15): promoting an heir when the last owner goes, taking back an old name, a bin to restore removed elements, the version-history reads, and a change counter for ETags.
 
@@ -469,7 +469,7 @@ PLAN.md's "links" are views (section 4.5). Links *to other platforms* (Instagram
 | Layer | What it holds | What clears it |
 |---|---|---|
 | Device | Page HTML with `Cache-Control: public, max-age=0, must-revalidate`, so a browser always asks again. Element code and styles under versioned file names, kept a year. Members' answers (`draft`, for-you parts, `entries_for_people`) are `private, no-store` | A new file name; the edge's answer |
-| Edge (Vercel; ISR in P1.4) | Each identity address's rendered page, its forms and its 404, tagged `identity:acct:<account id>` (every address built from the account) and `identity:name:<username>` (every answer for that address, including 404s and redirects). The lists (the directory, `llms.txt`, sitemaps, MCP search), tagged `identity:directory`. Edge life at most one hour as a backstop | Deleted (never served stale) by the tags each write answers in `purge` (below) |
+| Edge (Vercel; ISR in P1.4) | Each identity address's rendered page, its forms and its 404, tagged `identity:acct:<account id>` (every address built from the account) and `identity:name:<username>` (every answer for that address, including 404s and redirects). The lists (the directory, `llms.txt`, sitemaps, MCP search), tagged `identity:directory`. Edge life at most one hour as a backstop | Deleted (gone everywhere within about 2 seconds; never served past its life) by the tags each write answers in `purge` (below). *Changed in P1.4b from the first preview's evidence (pages.md, section 13, change 14); it said "never served stale".* |
 | Server data cache | Nothing in P1. If MCP reads ever need it, Vercel's Runtime Cache (`'use cache: remote'`) with the same tags, which the same purge clears (fact 16) | The same purge |
 | Redis | Rate limits only (section 8, P1.4) | Each key's own expiry |
 | Database | The source of truth: one call per page, by indexes (section 6.1) | — |
@@ -1310,10 +1310,10 @@ This lands in its own `[risky]` pull request, before the first element that hold
   - an element whose `(key, version)` isn't in the code is skipped for visitors and shown as a placeholder to its people, never an error page;
   - a choice token is drawn with its option's value from the record (P1.3);
   - a page with no shown element draws the account's name alone.
-- **Tagging, purging and edge life:** tag as section 4.12 says (the lists with `identity:directory`), purge by each answer's `purge` after the call commits, with its retries, and again about 2 seconds later in `waitUntil`, and give every copy an edge life of at most an hour. The tags must reach the page's ISR output (for example through Next's `cacheTag` or `unstable_cache`'s tags), and P1.4 proves on its preview, with a test, that a publish and a hide each clear the page at once.
+- **Tagging, purging and edge life:** tag as section 4.12 says (the lists with `identity:directory`), purge by each answer's `purge` after the call commits, with its retries, and again about 2 seconds later in `waitUntil`, and give every copy an edge life of at most an hour. The tags must reach the page's ISR output (for example through Next's `cacheTag` or `unstable_cache`'s tags), and P1.4 proves on its preview, with a test, that a publish and a hide each clear the page at once (within about 2 seconds everywhere, by the rules of pages.md section 12; changed in P1.4b from the first preview's evidence).
 - **Answers that aren't a page:**
   - `redirect` answers 307;
-  - `no_name`, `no_link` and `unpublished` answer 404 pages, cached at the edge for 60 seconds and tagged with the name;
+  - `no_name`, `no_link` and `unpublished` answer 404 pages, cached for the edge life, like every identity answer, and tagged with the name (*changed in P1.4b from the first preview's evidence: pages.md, section 13, change 14*);
   - an address in capitals answers 308 to its lower-case form (a fixed rule, never a name's state).
 - **`noindex`:** an unlisted account, an unlisted link and an unclaimed profile are marked `noindex`.
 - **The members' view:** the members' for-you elements and their own unpublished state come from `draft()` in a separate `private, no-store` request after the page loads; nothing of it goes into the page's HTML or any shared cache.

@@ -225,6 +225,30 @@ describe('the table on the pull request', () => {
     expect(markdownTable([faint])).toContain('❌ dark');
     expect(pagePasses(report())).toBe(true);
   });
+
+  it('fails a page that draws later when its whole-page light run fails, though the page as served passed (T26)', () => {
+    const faint = report({
+      contrast: {
+        light: false,
+        lightAsServed: true,
+        dark: true,
+        problems: ['whole page: <p class="faint">'],
+      },
+    });
+    expect(pagePasses(faint)).toBe(false);
+    expect(markdownTable([faint])).toContain('❌ light');
+    expect(markdownWarnings([faint])).not.toContain('whole page');
+    expect(websiteMarkdown([faint], 5, undefined)).toContain(
+      '- `/privacy`: whole page: <p class="faint">',
+    );
+  });
+
+  it('still reads a report written before `lightAsServed` existed', () => {
+    const old = report();
+    expect(old.contrast).not.toHaveProperty('lightAsServed');
+    expect(pagePasses(old)).toBe(true);
+    expect(markdownTable([old])).toContain('✅ light and dark');
+  });
 });
 
 describe('single runs over a budget', () => {

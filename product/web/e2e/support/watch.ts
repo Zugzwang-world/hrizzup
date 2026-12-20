@@ -1,4 +1,4 @@
-import type { ConsoleMessage, Page, Request } from '@playwright/test';
+import type { BrowserContext, ConsoleMessage, Page, Request } from '@playwright/test';
 
 /**
  * What the journeys watch for while a page is open: script errors, console errors and failed requests of
@@ -14,6 +14,26 @@ import type { ConsoleMessage, Page, Request } from '@playwright/test';
  * the site's still counts.
  */
 const PREVIEW_TOOLBAR_HOST = 'vercel.live';
+
+/** Vercel's documented way to ask for a page without the toolbar, for automated tests: sent to the preview itself, whatever the value. */
+const SKIP_TOOLBAR_HEADER = 'x-vercel-skip-toolbar';
+
+/**
+ * Keeps Vercel's preview toolbar off every page of a context, for a test that compares pixels: the toolbar draws a small handle at
+ * the window's right edge once its script has loaded, which is after the page has settled, so a picture can catch it and the
+ * next one not (T24 failed once in WebKit on a pull request's preview, passing on its retry, with 4,380 pixels differing at the
+ * right edge, mid-height, far from the slot under test). Two ways, so one failing alone doesn't bring it back: every request
+ * carries Vercel's skip header (so the page is served without the script), and any request to the toolbar's own host is called
+ * off (so the script can't load if the page has it all the same). Nothing is sent to the toolbar's servers, and nothing on
+ * staging, production or this Mac has the toolbar, so this changes nothing there.
+ */
+export async function keepPreviewToolbarOff(context: BrowserContext): Promise<void> {
+  await context.setExtraHTTPHeaders({ [SKIP_TOOLBAR_HEADER]: '1' });
+  await context.route(
+    (url) => url.host === PREVIEW_TOOLBAR_HOST,
+    (route) => route.abort(),
+  );
+}
 
 /** The host of an address, or nothing when there isn't one (a message from the page itself). */
 const hostOf = (url: string) => {

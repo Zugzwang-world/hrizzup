@@ -1,4 +1,3 @@
-import { readdirSync } from 'node:fs';
 import { NextRequest } from 'next/server';
 import { afterEach, describe, expect, it, vi } from 'vitest';
 
@@ -7,7 +6,8 @@ import { afterEach, describe, expect, it, vi } from 'vitest';
  * page of the market console the site's own "not found" page, as for any address the site
  * doesn't have, before the console's page runs. Who is an admin, and Supabase's session client,
  * are stood in for here; the real answers are compared on every preview by the console's
- * journeys (e2e/journeys/console.spec.ts).
+ * journeys (e2e/journeys/console.spec.ts). The address it hands them is `lib/routing/no-such-page.ts`'s,
+ * and that no route of the site answers it is proved in `lib/routing/no-such-page.test.ts`.
  */
 
 const consoleAdmin = vi.fn();
@@ -34,7 +34,8 @@ vi.mock('./lib/supabase/route.ts', () => ({
   },
 }));
 
-const { config, isConsolePage, NO_SUCH_PAGE, proxy } = await import('./proxy.ts');
+const { config, isConsolePage, proxy } = await import('./proxy.ts');
+const { NO_SUCH_PAGE } = await import('./lib/routing/no-such-page.ts');
 
 const SITE = 'https://preview.example';
 const request = (path: string) => new NextRequest(new URL(path, SITE));
@@ -132,15 +133,5 @@ describe("the console's addresses", () => {
       '/sandbox',
       '/sandbox/:path*',
     ]);
-  });
-});
-
-describe('the address with no page', () => {
-  it('is a private folder, which App Router never routes, and no folder of the site', () => {
-    const [first] = NO_SUCH_PAGE.split('/').filter(Boolean);
-    expect(NO_SUCH_PAGE.split('/').filter(Boolean)).toHaveLength(1);
-    expect(first?.startsWith('_')).toBe(true);
-    expect(first?.startsWith('_next')).toBe(false);
-    expect(readdirSync(new URL('./app', import.meta.url))).not.toContain(first);
   });
 });
