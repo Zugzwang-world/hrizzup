@@ -9,6 +9,7 @@ import {
   longestSettings,
   randomSettings,
   shortestSettings,
+  unreservedSlug,
 } from './samples.ts';
 import { jsonbTextBytes } from './size.ts';
 import type { ElementRecord, Field, LinkScheme } from './types.ts';
@@ -397,6 +398,22 @@ describe('random settings', () => {
         ).toEqual({ ok: true });
       }
     }
+  });
+
+  it('never hold the tag the blog reserves, however the generator draws, nor do the other samples', () => {
+    const blog = records['content/blog-post-list@1'];
+    const tagsOf = (settings: { slots: { [name: string]: unknown } }) =>
+      (settings.slots.posts as { tags: string[] }[]).flatMap((post) => post.tags);
+    for (let seed = 1; seed <= 500; seed++) {
+      expect(tagsOf(randomSettings(blog, seed)), `seed ${seed}`).not.toContain('all');
+    }
+    for (const settings of [defaultSettings(blog), longestSettings(blog), shortestSettings(blog)]) {
+      expect(tagsOf(settings)).not.toContain('all');
+    }
+    // The guard itself: the one slug it changes, changed to another slug, and nothing else touched.
+    expect(unreservedSlug('all')).toBe('al0');
+    expect(unreservedSlug('al1')).toBe('al1');
+    expect(unreservedSlug('allo')).toBe('allo');
   });
 
   it('can pass 32 KB for a record that allows it, and can stay under', () => {

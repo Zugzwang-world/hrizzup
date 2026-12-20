@@ -1,4 +1,4 @@
-import type { Page, Request } from '@playwright/test';
+import type { ConsoleMessage, Page, Request } from '@playwright/test';
 
 /**
  * What the journeys watch for while a page is open: script errors, console errors and failed requests of
@@ -25,6 +25,17 @@ const hostOf = (url: string) => {
 };
 
 /**
+ * What a console message counts as a problem: an error, other than the one address `expected` allows to answer
+ * with an error (the 404 page's own document) and the preview toolbar's own. `undefined` for any other message.
+ * `watch` and the Screen check's element pages use this one rule.
+ */
+export function consoleProblem(message: ConsoleMessage, expected?: string): string | undefined {
+  if (message.type() !== 'error' || message.location().url === expected) return undefined;
+  if (hostOf(message.location().url) === PREVIEW_TOOLBAR_HOST) return undefined;
+  return `console error: ${message.text()}`;
+}
+
+/**
  * Collects what goes wrong while a page is open: script errors, console errors, and requests to
  * our own site that fail or answer with an error. `expected` is the one address allowed to
  * answer with an error: the 404 page's own document.
@@ -34,9 +45,8 @@ export function watch(page: Page, site: string, expected?: string) {
   const ours = (url: string) => new URL(url).origin === site;
   page.on('pageerror', (error) => problems.push(`script error: ${error.message}`));
   page.on('console', (message) => {
-    if (message.type() !== 'error' || message.location().url === expected) return;
-    if (hostOf(message.location().url) === PREVIEW_TOOLBAR_HOST) return;
-    problems.push(`console error: ${message.text()}`);
+    const problem = consoleProblem(message, expected);
+    if (problem) problems.push(problem);
   });
   page.on('requestfailed', (request) => {
     // A request the page itself called off (Next.js drops link prefetches it no longer needs).

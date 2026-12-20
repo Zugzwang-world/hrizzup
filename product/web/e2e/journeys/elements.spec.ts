@@ -1,4 +1,5 @@
 import { allRecords, type ElementRecord } from '@hrizzup/elements';
+import { HOST_HREF, HOST_SHEET } from '@hrizzup/elements/render';
 import {
   type Browser,
   type BrowserContextOptions,
@@ -15,7 +16,6 @@ import {
   kitFile,
   type Motion,
   moves,
-  OUTLINE,
   readFocused,
   readMotion,
   readTree,
@@ -42,8 +42,23 @@ test.skip(
 const nameOf = (record: ElementRecord) => `${record.key}@${record.version}`;
 const slugOf = (record: ElementRecord) => record.key.split('/')[1] as string;
 const OURS = (instance: string) => `.ik-host[data-ik-instance="${instance}"] > *`;
-const HOST_DECLARATIONS =
-  'all:initial;display:block;position:relative;isolation:isolate;color-scheme:light;font-size:1rem;overflow-wrap:anywhere;-webkit-text-size-adjust:100%;text-size-adjust:100%';
+/** The host rule's declarations (`.ik-host{…}`, the host sheet's first rule), as the kit's element is given them in T35. */
+const HOST_DECLARATIONS = (() => {
+  const rule = /^\.ik-host\{([^{}]*)\}$/.exec(HOST_SHEET.split('\n')[0] ?? '');
+  if (!rule) throw new Error("the host sheet's first rule is no longer `.ik-host{…}`");
+  return rule[1] as string;
+})();
+
+/**
+ * The phone's screen for a context made by hand (`test.use(phone)` reaches only the `page` fixture's own): T36 and T37
+ * run at the journeys' phone size, as section 16 says. T35 sets its own two widths.
+ */
+const PHONE_SCREEN: BrowserContextOptions = {
+  ...(phone.viewport ? { viewport: phone.viewport } : {}),
+  ...(phone.deviceScaleFactor ? { deviceScaleFactor: phone.deviceScaleFactor } : {}),
+  ...(phone.hasTouch ? { hasTouch: phone.hasTouch } : {}),
+  ...(phone.isMobile ? { isMobile: phone.isMobile } : {}),
+};
 
 /** A new browser context for a test: the project's own settings (the bypass cookie on a protected preview), then the test's. */
 function contextFor(
@@ -208,38 +223,51 @@ for (const record of allRecords) {
         expect(ourTree.length, 'something was read').toBeGreaterThanOrEqual(3);
         for (const line of differences(kitTree, ourTree)) problems.push(`at ${width}: ${line}`);
 
-        // Focus: the default copy's focusable elements (an unset link isn't one) against the kit's of the same tag
-        // at the same place; the longest copy's first against the kit's first.
-        for (const [tag, index] of await focusables(ours, OURS('default'))) {
+        // Focus, from the keyboard on both sides, with every property T35 compares and the outline's. The default copy's
+        // focusable parts (an unset link isn't one) against the kit's of the same tag at the same index.
+        for (const { tag, index } of await focusables(ours, OURS('default'))) {
           const one = await readFocused(kit, '#kit-host > *', tag, index);
           const other = await readFocused(ours, OURS('default'), tag, index);
           expect(one.focusVisible, `the kit's ${tag} ${index} shows its keyboard focus`).toBe(true);
           expect(other.focusVisible, `our ${tag} ${index} shows its keyboard focus`).toBe(true);
-          for (const line of differences(one.nodes, other.nodes, [
-            ...Object.keys(one.nodes[0]?.styles ?? {}),
-          ])) {
+          for (const line of differences(
+            one.nodes,
+            other.nodes,
+            Object.keys(one.nodes[0]?.styles ?? {}),
+          )) {
             problems.push(`at ${width}, focused ${tag} ${index}: ${line}`);
           }
         }
-        const [firstKit] = await focusables(kit, '#kit-host > *');
+        // The longest copy, where every address is set: its first focusable part against the first of the kit's with
+        // the same chain (the same tag and class list, up through every element above it to the root), so a variant the
+        // longest copy takes by its last option (a colour, a room) is compared with the kit's own part of that variant.
+        // The kit's page holds one in every variant; none to pair with is a failure, never a skipped comparison.
         const [firstOurs] = await focusables(ours, OURS('longest'));
+        const kitParts = await focusables(kit, '#kit-host > *');
         expect(
           firstOurs === undefined,
           'the longest copy has a focusable part exactly when the kit has',
-        ).toBe(firstKit === undefined);
-        if (firstKit && firstOurs) {
-          const one = await readFocused(kit, '#kit-host > *', ...firstKit);
-          const other = await readFocused(ours, OURS('longest'), ...firstOurs);
-          expect(other.focusVisible, 'the longest copy shows its keyboard focus').toBe(true);
-          expect(other.nodes[0]?.tag).toBe(one.nodes[0]?.tag);
-          // Where a choice (a colour, say) sets the part apart from the kit's first, which the longest copy's last
-          // option does, the colours are the choice's own: the outline's style, width and offset are still the kit's.
-          const sameChain = one.chain.join(' > ') === other.chain.join(' > ');
-          const compared = sameChain
-            ? Object.keys(one.nodes[0]?.styles ?? {})
-            : OUTLINE.filter((property) => property !== 'outline-color');
-          for (const line of differences(one.nodes, other.nodes, compared)) {
-            problems.push(`at ${width}, the longest copy's first focus: ${line}`);
+        ).toBe(kitParts.length === 0);
+        if (firstOurs) {
+          const match = kitParts.find((part) => part.chain === firstOurs.chain);
+          expect(
+            match,
+            `the kit has a part like the longest copy's first: ${firstOurs.chain}`,
+          ).toBeDefined();
+          if (match) {
+            const one = await readFocused(kit, '#kit-host > *', match.tag, match.index);
+            const other = await readFocused(ours, OURS('longest'), firstOurs.tag, firstOurs.index);
+            expect(one.focusVisible, `the kit's ${match.chain} shows its keyboard focus`).toBe(
+              true,
+            );
+            expect(other.focusVisible, 'the longest copy shows its keyboard focus').toBe(true);
+            for (const line of differences(
+              one.nodes,
+              other.nodes,
+              Object.keys(one.nodes[0]?.styles ?? {}),
+            )) {
+              problems.push(`at ${width}, the longest copy's first focus: ${line}`);
+            }
           }
         }
       }
@@ -260,7 +288,10 @@ for (const record of allRecords) {
     const css = kitFile(record.key, record.version, 'style.css');
     const animated = css.includes('@keyframes');
     const open = async (reducedMotion: 'reduce' | 'no-preference') => {
-      const context = await contextFor(browser, browserName, baseURL, { reducedMotion });
+      const context = await contextFor(browser, browserName, baseURL, {
+        ...PHONE_SCREEN,
+        reducedMotion,
+      });
       const page = await context.newPage();
       await page.goto(elementPath(record.key, record.version));
       expect(await behavioursReady(page), 'scripts that failed').toEqual([]);
@@ -346,7 +377,10 @@ for (const record of allRecords) {
   }) => {
     const path = elementPath(record.key, record.version);
     const draw = async (colorScheme: 'light' | 'dark', meta: boolean) => {
-      const context = await contextFor(browser, browserName, baseURL, { colorScheme });
+      const context = await contextFor(browser, browserName, baseURL, {
+        ...PHONE_SCREEN,
+        colorScheme,
+      });
       try {
         const page = await context.newPage();
         if (meta) {
@@ -421,12 +455,14 @@ test('moving between pages mounts a script once: index, an element, back, forwar
           expect(await page.locator(`${OURS(instance)} .ik-blog-post-list__count`).count()).toBe(1);
         }
       }
-      // Its styles arrived with the navigation, not only with a first load.
-      const style = await page
-        .locator(OURS('default'))
-        .first()
-        .evaluate((el) => getComputedStyle(el).fontFamily);
-      expect(style.length).toBeGreaterThan(0);
+      // Its styles arrived with the navigation, not only with a first load, and each stays in `head` once, however
+      // many copies and however many navigations: React's `<style href precedence>` is a `style[data-href]`.
+      for (const href of [`ik:${nameOf(record)}`, HOST_HREF]) {
+        await expect(
+          page.locator(`head style[data-href~="${href}"]`),
+          `the style ${href} in head, ${when}`,
+        ).toHaveCount(1);
+      }
     };
     await check('after the link');
     await page.goBack();

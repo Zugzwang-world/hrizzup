@@ -227,20 +227,19 @@ export async function readFocused(page: Page, selector: string, tag: string, ind
     },
     [...COMPARED, ...OUTLINE],
   );
-  const chain = await element.evaluate((el, selector) => {
-    const root = document.querySelector(selector);
-    const names: string[] = [];
-    for (let at: Element | null = el; at; at = at === root ? null : at.parentElement) {
-      names.push(`${at.localName}.${[...at.classList].sort().join('.')}`);
-    }
-    return names;
-  }, selector);
   await element.evaluate((el) => (el as HTMLElement).blur());
-  return { focusVisible, nodes, chain };
+  return { focusVisible, nodes };
 }
 
-/** Which elements of an element's root can take focus, as `[tag, index among the root's elements of that tag]`. */
-export function focusables(page: Page, selector: string): Promise<[string, number][]> {
+/**
+ * A part of an element's root that can take focus: its tag, its index among the root's elements of that tag, and its
+ * chain, the tag and class list (in order) of it and of every element above it up to the root, joined with ` > `. Two
+ * parts with the same chain are the same kind of part in the same variant of the same element.
+ */
+export type Focusable = { tag: string; index: number; chain: string };
+
+/** Which elements of an element's root can take focus (the root counted), in document order. */
+export function focusables(page: Page, selector: string): Promise<Focusable[]> {
   return page.evaluate((selector) => {
     const root = document.querySelector(selector);
     if (!root) return [];
@@ -251,10 +250,17 @@ export function focusables(page: Page, selector: string): Promise<[string, numbe
           'a[href], button:not([disabled]), input:not([disabled]), select:not([disabled]), textarea:not([disabled]), [tabindex]',
         ),
       )
-      .map((el): [string, number] => [
-        el.localName,
-        all.filter((other) => other.localName === el.localName).indexOf(el),
-      ]);
+      .map((el): Focusable => {
+        const names: string[] = [];
+        for (let at: Element | null = el; at; at = at === root ? null : at.parentElement) {
+          names.push(`${at.localName}.${[...at.classList].sort().join('.')}`);
+        }
+        return {
+          tag: el.localName,
+          index: all.filter((other) => other.localName === el.localName).indexOf(el),
+          chain: names.join(' > '),
+        };
+      });
   }, selector);
 }
 

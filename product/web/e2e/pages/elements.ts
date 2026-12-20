@@ -35,6 +35,14 @@ export function elementPath(key: string, version: number): string {
   return `/sandbox/elements/${key}/${version}`;
 }
 
+/**
+ * True for the pages the Screen check holds to "no console error" as well as to a fit: every element's page, the
+ * listed one (`sandbox-element`) and the others (`elementChecks`). The sandbox's index and every page from before
+ * the elements are checked as they were.
+ */
+export const isElementPage = (name: string): boolean =>
+  name === 'sandbox-element' || name.startsWith('element-');
+
 /** What the Screen check opens besides `pages.ts`'s list: every element version's page but the one listed. */
 export type ElementCheck = { readonly name: string; readonly path: string };
 

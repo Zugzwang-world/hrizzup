@@ -19,8 +19,8 @@ const slotsWith = (posts: ReturnType<typeof post>[]) => ({
   slots: { ...defaultSettings(record).slots, posts },
 });
 
-/** T18: the blog's rule, at most 8 distinct tags across its posts. */
-describe('the blog\u2019s distinct_tags rule', () => {
+/** T18: the blog's rules: at most 8 distinct tags across its posts, no tag twice in a post, no tag `all`. */
+describe('the blog\u2019s rules', () => {
   const tags = (n: number): string[] => Array.from({ length: n }, (_, i) => `tag${i + 1}`);
 
   it('accepts 8 distinct tags across posts', () => {
@@ -65,6 +65,38 @@ describe('the blog\u2019s distinct_tags rule', () => {
       ok: false,
       problems: [
         { path: 'slots.posts[0].tags', code: 'rule', rule: 'repeated_tag' },
+        { path: 'slots.posts', code: 'rule', rule: 'distinct_tags' },
+      ],
+    });
+  });
+
+  it('refuses the tag all, which the kit\u2019s own filter row uses for show-everything, at the tag\u2019s own path', () => {
+    const settings = slotsWith([post(['code', 'all'], 1), post(['all'], 2), post(['life'], 3)]);
+    expect(checkRecordSettings(record, settings)).toEqual({
+      ok: false,
+      problems: [
+        { path: 'slots.posts[0].tags[1]', code: 'rule', rule: 'reserved_tag' },
+        { path: 'slots.posts[1].tags[0]', code: 'rule', rule: 'reserved_tag' },
+      ],
+    });
+    // Only the whole word: a tag that merely holds it is a tag like any other.
+    expect(
+      checkRecordSettings(record, slotsWith([post(['all-in', 'small', 'alle', 'al'], 1)])),
+    ).toEqual({ ok: true });
+  });
+
+  it('says repeated_tag for a repeated all too, with reserved_tag at each of its places, and distinct_tags after them', () => {
+    const settings = slotsWith([
+      post(['all', 'all'], 1),
+      post(tags(4), 2),
+      post(tags(8).slice(4), 3),
+    ]);
+    expect(checkRecordSettings(record, settings)).toEqual({
+      ok: false,
+      problems: [
+        { path: 'slots.posts[0].tags', code: 'rule', rule: 'repeated_tag' },
+        { path: 'slots.posts[0].tags[0]', code: 'rule', rule: 'reserved_tag' },
+        { path: 'slots.posts[0].tags[1]', code: 'rule', rule: 'reserved_tag' },
         { path: 'slots.posts', code: 'rule', rule: 'distinct_tags' },
       ],
     });

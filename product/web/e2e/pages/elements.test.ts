@@ -1,7 +1,7 @@
 import { allRecords } from '@hrizzup/elements';
 import { describe, expect, it } from 'vitest';
 import { pages, pagesIn } from '../pages.ts';
-import { elementChecks, elementPages, elementPath } from './elements.ts';
+import { elementChecks, elementPages, elementPath, isElementPage } from './elements.ts';
 
 /**
  * The library's elements for the checks (docs/design/elements.md, section 14): `pages.ts` lists exactly the
@@ -67,5 +67,19 @@ describe('the Screen check’s element pages', () => {
     expect(checks.map((check) => check.name)).toContain('element-content-about-me-card-v1');
     const names = [...pages.map((page) => page.name), ...checks.map((check) => check.name)];
     expect(new Set(names).size).toBe(names.length);
+  });
+});
+
+describe('the pages held to no console error in the Screen check', () => {
+  it('are every element version’s page, the listed one included, and no other page', () => {
+    const named = [
+      ...pages.map((page) => page.name),
+      ...elementChecks().map((check) => check.name),
+    ];
+    const held = named.filter(isElementPage);
+    expect(held).toHaveLength(allRecords.length);
+    expect(held).toContain('sandbox-element');
+    expect(held).not.toContain('sandbox-elements');
+    expect(held).not.toContain('home');
   });
 });

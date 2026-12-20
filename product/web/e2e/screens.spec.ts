@@ -4,12 +4,13 @@ import { join } from 'node:path';
 import { type BrowserContextOptions, expect, test } from '@playwright/test';
 import { PENDING_COOKIE, pendingCookieValue } from '../lib/email-code.ts';
 import { layoutProblems } from './layout.ts';
-import { elementChecks } from './pages/elements.ts';
+import { elementChecks, isElementPage } from './pages/elements.ts';
 import { consoleSocialAdminChecks } from './pages/social/console.ts';
 import { pagesIn } from './pages.ts';
 import { asBrowserCookie } from './support/bypass.ts';
 import { behavioursReady } from './support/elements.ts';
 import { adminState, signedInState, signedOutState } from './support/states.ts';
+import { consoleProblem } from './support/watch.ts';
 import { views } from './viewports.ts';
 
 /**
@@ -119,6 +120,13 @@ for (const view of views) {
       if (view.largeText) await context.addInitScript(LARGE_TEXT);
       if (check.codeStep) await context.addCookies([codeStepCookie(base.baseURL ?? '')]);
       const page = await context.newPage();
+      // An element's page also fails on a console error at any size (the milestone's done-test), as the journeys' do.
+      if (isElementPage(check.name)) {
+        page.on('console', (message) => {
+          const problem = consoleProblem(message);
+          if (problem) failures.push(`${check.name}: ${problem}`);
+        });
+      }
       const response = await page.goto(check.path, { waitUntil: 'load' });
       expect(response?.status(), `${check.path} status`).toBe(check.status ?? 200);
       await page.evaluate(() => document.fonts.ready);
