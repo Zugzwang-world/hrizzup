@@ -26,7 +26,8 @@ import { intakeViolations } from './intake.ts';
  *   pnpm --filter @hrizzup/elements kit generate
  *   pnpm --filter @hrizzup/elements kit check
  *
- * `take` copies version 1 of an element byte for byte, with `kit.json` (the kit's commit, the element's path
+ * `take` copies version 1 of an element byte for byte, as the kit's commit holds it (`git cat-file`, never the
+ * working tree), with `kit.json` (the kit's commit, the element's path
  * there and each file's SHA-256), and runs the intake rules; a failure deletes the copy and says why.
  * `take --refresh` replaces a taken version 1 with the kit's newer files, for a look fix that leaves the
  * contract as it is: the kit's checkout must be clean and ahead of the copy's commit, the intake rules must
@@ -38,6 +39,16 @@ import { intakeViolations } from './intake.ts';
 
 const git = (folder: string, ...args: string[]): string =>
   execFileSync('git', ['-C', folder, ...args], { encoding: 'utf8' });
+
+/**
+ * One file's bytes as the kit's commit holds them (`git cat-file blob <commit>:<path>`), never the working tree's: a
+ * checkout can show a file with other bytes than the commit's (an end-of-line or smudge filter, `skip-worktree`)
+ * and still count as clean, and the copy, `kit.json`'s hashes and the record must name what the commit holds.
+ */
+const blobAt = (folder: string, commit: string, path: string): Buffer =>
+  execFileSync('git', ['-C', folder, 'cat-file', 'blob', `${commit}:${path}`], {
+    maxBuffer: 256 * 1024 * 1024,
+  });
 
 const KEY_PATTERN = /^[a-z0-9]+(-[a-z0-9]+)*\/[a-z0-9]+(-[a-z0-9]+)*$/;
 const REQUIRED_FILES = ['index.html', 'style.css', 'README.md', 'meta.json'] as const;
@@ -110,7 +121,7 @@ export async function take(
   mkdirSync(directory, { recursive: true });
   const files: { [name: string]: string } = {};
   for (const name of names) {
-    const bytes = readFileSync(join(kitFolder, path, name));
+    const bytes = blobAt(kitFolder, commit, `${path}/${name}`);
     writeFileSync(join(directory, name), bytes);
     files[name] = sha256(bytes);
   }
@@ -186,7 +197,7 @@ export async function refresh(
   }
 
   const bytes = new Map<string, Buffer>(
-    found.names.map((name) => [name, readFileSync(join(kitFolder, path, name))]),
+    found.names.map((name) => [name, blobAt(kitFolder, commit, `${path}/${name}`)]),
   );
   const files = Object.fromEntries([...bytes].map(([name, content]) => [name, sha256(content)]));
   const texts = Object.fromEntries(

@@ -104,6 +104,11 @@ function writeKit(files: { [name: string]: string | null }): void {
   }
 }
 
+/** A file's bytes as `commit` holds them (`git cat-file`), never the working tree's. */
+function blob(commit: string, name: string): Buffer {
+  return execFileSync('git', ['-C', kitFolder, 'cat-file', 'blob', `${commit}:${ELEMENT}/${name}`]);
+}
+
 /** Commits what is in the kit checkout; returns the new commit. */
 function commitKit(message: string): string {
   run(kitFolder, 'add', '-A');
@@ -168,6 +173,45 @@ describe('kit take', () => {
     expect(reasons).toHaveLength(1);
     expect(reasons[0]).toContain('--refresh');
   });
+
+  it('copies each file as the commit holds it, whatever the working tree shows', async () => {
+    const other: Roots = { kit: join(work, 'copies-again'), records: join(work, 'records-again') };
+    expect(await take(kitFolder, KEY, other)).toEqual([]);
+    for (const name of Object.keys(FIRST)) {
+      expect(
+        readFileSync(join(other.kit, KEY, 'v1', name)).equals(blob(first, name)),
+        `${name} against the blob`,
+      ).toBe(true);
+    }
+
+    // An end-of-line filter keeps a checkout clean while its file's bytes differ from the commit's: the commit holds
+    // LF, the working tree CRLF, and `git status` calls that clean.
+    run(kitFolder, 'config', 'core.autocrlf', 'true');
+    run(kitFolder, 'config', 'core.safecrlf', 'false');
+    writeKit({ 'README.md': (FIRST['README.md'] as string).replace(/\n/g, '\r\n') });
+    run(kitFolder, 'add', '-A');
+    const [inTree, inCommit] = [
+      readFileSync(join(kitFolder, ELEMENT, 'README.md')),
+      blob(first, 'README.md'),
+    ];
+    expect(run(kitFolder, 'status', '--porcelain')).toBe('');
+    expect(inTree.includes('\r\n')).toBe(true);
+    expect(inCommit.includes('\r\n')).toBe(false);
+
+    const filtered: Roots = {
+      kit: join(work, 'copies-filtered'),
+      records: join(work, 'records-x'),
+    };
+    expect(await take(kitFolder, KEY, filtered)).toEqual([]);
+    const copied = readFileSync(join(filtered.kit, KEY, 'v1', 'README.md'));
+    expect(copied.equals(inCommit)).toBe(true);
+    expect(copied.equals(inTree)).toBe(false);
+    expect(
+      JSON.parse(readFileSync(join(filtered.kit, KEY, 'v1', 'kit.json'), 'utf8')).files[
+        'README.md'
+      ],
+    ).toBe(sha256(inCommit));
+  });
 });
 
 describe('kit take --refresh', () => {
@@ -204,6 +248,42 @@ describe('kit take --refresh', () => {
     expect(
       listCopies(roots.kit).map((copy) => [copy.key, copy.version, copy.kitJson.commit]),
     ).toEqual([[KEY, 1, second]]);
+  });
+
+  it('takes each file as the commit holds it: CRLF bytes as committed, an end-of-line filter ignored', async () => {
+    // Committed with no filter: the copy is the blob's bytes, CRLF and all.
+    run(kitFolder, 'config', 'core.autocrlf', 'false');
+    writeKit({ 'style.css': FIXED_STYLE });
+    const second = commitKit('a look fix with a CRLF');
+    expect(await refresh(kitFolder, KEY, roots)).toEqual([]);
+    const crlf = blob(second, 'style.css');
+    expect(crlf.includes('\r\n')).toBe(true);
+    expect(readFileSync(join(copyDirectory(), 'style.css')).equals(crlf)).toBe(true);
+
+    // With an end-of-line filter on, the working tree can show other bytes than the commit's and still be
+    // clean: the copy, and the hash in kit.json, are the commit's. (A file whose committed blob already holds a
+    // CRLF is never converted, so the readme, which holds none, is the one that changes.)
+    run(kitFolder, 'config', 'core.autocrlf', 'true');
+    run(kitFolder, 'config', 'core.safecrlf', 'false');
+    writeKit({ 'README.md': '# Tiny card\r\n\r\nA plain card, a little changed.\r\n' });
+    const third = commitKit('a filtered readme change');
+    const [inTree, inCommit] = [
+      readFileSync(join(kitFolder, ELEMENT, 'README.md')),
+      blob(third, 'README.md'),
+    ];
+    expect(run(kitFolder, 'status', '--porcelain')).toBe('');
+    expect(inTree.includes('\r\n')).toBe(true);
+    expect(inCommit.includes('\r\n')).toBe(false);
+    expect(await refresh(kitFolder, KEY, roots)).toEqual([]);
+    const copied = readFileSync(join(copyDirectory(), 'README.md'));
+    expect(copied.equals(inCommit)).toBe(true);
+    expect(copied.equals(inTree)).toBe(false);
+    expect(
+      JSON.parse(readFileSync(join(copyDirectory(), 'kit.json'), 'utf8')).files['README.md'],
+    ).toBe(sha256(inCommit));
+    // The stylesheet's CRLF, committed as it is, comes through as it is.
+    expect(readFileSync(join(copyDirectory(), 'style.css')).equals(crlf)).toBe(true);
+    expect(readFileSync(recordFile(), 'utf8')).toBe(recordText(third));
   });
 
   it('has nothing to do on a second run', async () => {

@@ -157,7 +157,7 @@ export function readTree(page: Page, selector: string): Promise<NodeStyles[]> {
 }
 
 /**
- * True for a `::before` or `::after` that draws nothing: its `content` is `none` or `normal` (or unread), so it makes no
+ * True for a `::before` or `::after` that draws nothing: its `content` is `none` or `normal` (or read as empty), so it makes no
  * box and none of its other values mean anything. An engine reports those values by whether a rule matched it, not by
  * what is drawn: WebKit gives the kit's own pseudo-element, which no rule reaches, the default `display: inline`, and
  * ours, which the site's own rules (Tailwind's preflight, `*, ::before, ::after`) and the host sheet reach, `display: block`
@@ -319,50 +319,121 @@ export const moves = (motion: Motion): boolean =>
     motion.durations.split(',').some((duration) => Number.parseFloat(duration) > 0));
 
 /**
+ * How T41 reads an element's boxes (design, section 16):
+ *   - `laid out`: by layout, with `transform`, `rotate`, `scale` and `translate` switched off, so a photo's deliberate tilt
+ *     isn't counted. Every box and every line of text must lie inside the host, and no element that clips sideways
+ *     (`overflow-x: hidden` or `clip`) may hold more than its box shows.
+ *   - `painted`: where the browser paints each box, transforms on (`getBoundingClientRect`), with animations and
+ *     transitions switched off so only a static transform counts. Every box and every line of text must lie inside the
+ *     host, or inside the nearest element between it and the host that clips (`overflow-x` not `visible`), which hides
+ *     whatever of it swings out.
+ */
+export type Reading = 'laid out' | 'painted';
+
+/**
  * What of an element's copy lies outside its host's box (T41), at each width in `widths` (`null` is the host's own
- * width, as the page draws it; a number squeezes the host to a column that wide): a line for each element whose layout
- * box starts left of the host or ends right of it by more than a pixel (each line once, 24 at most). The boxes are the
- * layout's own: `transform`, `rotate`, `scale` and `translate` are switched off for the reading, so a photo's deliberate
- * tilt isn't counted, and the page is put back as it was. An SVG's insides are left out (its own box is read).
+ * width, as the page draws it; a number squeezes the host to a column that wide): a line for each failure, each line once
+ * (24 at most), read as `reading` says. The page is put back as it was. An SVG's insides are left out (its own box is read).
+ *   - Every element's box (both readings) and every non-empty text node's lines of text (`Range.getClientRects()`, as the
+ *     Screen check's overlap test reads them, `layout.ts`) starts no more than a pixel left of its bound, and ends no more
+ *     than a pixel right of it. The bound is the host's box, or, `painted`, the nearest clipping element's between it and
+ *     the host (a text node's own element counts, as its `overflow` clips its text).
+ *   - `laid out` also fails an element (the host included) whose `overflow-x` is `hidden` or `clip` and whose
+ *     `scrollWidth` is more than a pixel past its `clientWidth`: text, or anything, cut off inside a box that itself fits
+ *     (`layout.ts`'s "cuts off its content sideways").
  */
 export function outsideItsHost(
   page: Page,
   instance: string,
   widths: readonly (number | null)[],
+  reading: Reading,
 ): Promise<string[]> {
   return page.evaluate(
-    async ({ instance, widths }) => {
+    async ({ instance, widths, painted }) => {
+      const TOLERANCE = 1;
       const host = document.querySelector<HTMLElement>(`.ik-host[data-ik-instance="${instance}"]`);
       if (!host) throw new Error(`no host for the ${instance} copy`);
-      const flat = document.createElement('style');
-      flat.textContent =
-        '.ik-host, .ik-host * { transform: none !important; translate: none !important; rotate: none !important; scale: none !important; }';
-      document.head.append(flat);
+      const off = document.createElement('style');
+      off.textContent = painted
+        ? '.ik-host, .ik-host *, .ik-host *::before, .ik-host *::after { animation: none !important; transition: none !important; }'
+        : '.ik-host, .ik-host * { transform: none !important; translate: none !important; rotate: none !important; scale: none !important; }';
+      document.head.append(off);
+
+      const name = (el: Element) =>
+        `${el.localName}${[...el.classList].map((className) => `.${className}`).join('')}`;
+      const insideSvg = (el: Element) => el.closest('svg') !== null && el.localName !== 'svg';
+      // The nearest element between `from` and the host (the host itself left out) that clips sideways, if any.
+      const clipper = (from: Element | null): Element | null => {
+        for (let at = from; at && at !== host; at = at.parentElement) {
+          if (getComputedStyle(at).overflowX !== 'visible') return at;
+        }
+        return null;
+      };
+      const shown = (el: Element) => {
+        const style = getComputedStyle(el);
+        return style.visibility !== 'hidden' && style.opacity !== '0';
+      };
+
       const found = new Set<string>();
       try {
         for (const width of widths) {
           host.style.width = width === null ? '' : `${width}px`;
           const box = host.getBoundingClientRect();
           const where = width === null ? `as drawn, ${Math.round(box.width)}px` : `${width}px`;
-          for (const el of host.querySelectorAll('*')) {
-            if (el.closest('svg') && el.localName !== 'svg') continue;
+          const fail = (line: string) => found.add(`host ${where} wide: ${line}`);
+          const at = (r: { left: number; right: number }, origin: DOMRect) =>
+            `${Math.round(r.left - origin.left)} to ${Math.round(r.right - origin.left)}px`;
+          // Whether `r` lies in its bound (the nearest clipping element's box, or the host's); the line if it doesn't.
+          const outside = (r: DOMRect, clips: Element | null): string | null => {
+            const bound = clips ? clips.getBoundingClientRect() : box;
+            if (r.left >= bound.left - TOLERANCE && r.right <= bound.right + TOLERANCE) return null;
+            return `${painted ? 'is painted' : 'is'} at ${at(r, box)}, outside ${clips ? `${name(clips)}, which clips it (${at(bound, box)})` : `the host (0 to ${Math.round(box.width)}px)`}`;
+          };
+
+          const elements: Element[] = [host, ...host.querySelectorAll('*')].filter(
+            (el) => !insideSvg(el),
+          );
+          for (const el of elements) {
             const r = el.getBoundingClientRect();
-            if (r.width === 0 && r.height === 0) continue;
-            if (r.left < box.left - 1 || r.right > box.right + 1) {
-              found.add(
-                `host ${where} wide: ${el.localName}${[...el.classList].map((name) => `.${name}`).join('')} is at ${Math.round(r.left - box.left)} to ${Math.round(r.right - box.left)}px`,
-              );
+            if (el !== host && !(r.width === 0 && r.height === 0)) {
+              const line = outside(r, painted ? clipper(el.parentElement) : null);
+              if (line) fail(`${name(el)} ${line}`);
+            }
+            if (!painted) {
+              const style = getComputedStyle(el);
+              if (
+                ['hidden', 'clip'].includes(style.overflowX) &&
+                el.scrollWidth > el.clientWidth + TOLERANCE
+              ) {
+                fail(
+                  `${name(el)} cuts off its content sideways (${el.scrollWidth}px of content in a box ${el.clientWidth}px wide)`,
+                );
+              }
+            }
+          }
+
+          const walker = document.createTreeWalker(host, NodeFilter.SHOW_TEXT);
+          for (let node = walker.nextNode(); node; node = walker.nextNode()) {
+            const owner = node.parentElement;
+            const text = (node.textContent ?? '').trim();
+            if (!owner || !text || owner.closest('svg') || !shown(owner)) continue;
+            const range = document.createRange();
+            range.selectNodeContents(node);
+            for (const r of range.getClientRects()) {
+              if (r.width === 0 || r.height === 0) continue;
+              const line = outside(r, painted ? clipper(owner) : null);
+              if (line) fail(`the text "${text.slice(0, 24)}" in ${name(owner)} ${line}`);
             }
           }
         }
       } finally {
         host.style.width = '';
-        flat.remove();
+        off.remove();
       }
       // Each line once, and no more than a screenful: a host with one long word has dozens of the same.
       const lines = [...found];
       return lines.length > 24 ? [...lines.slice(0, 24), `and ${lines.length - 24} more`] : lines;
     },
-    { instance, widths },
+    { instance, widths, painted: reading === 'painted' },
   );
 }

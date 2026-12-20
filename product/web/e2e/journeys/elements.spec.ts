@@ -479,28 +479,34 @@ test('moving between pages mounts a script once: index, an element, back, forwar
 
 /**
  * T41: a long word stays in its box. The longest copy (which starts every text with an unbroken word) in a window 800 wide,
- * with its host as the page draws it and squeezed to the width of a column on a page, has no element outside its host's
- * box, measured by layout (the photo's tilt isn't counted). `overflow-wrap: anywhere` on the host is what keeps it so:
- * without it, four of the eight pass at none of these widths.
+ * with its host as the page draws it and squeezed to the width of a column on a page, read twice (`outsideItsHost`):
+ *   - laid out, transforms off: no element's box and no line of text outside the host, and nothing cut off inside an
+ *     element that clips sideways (the photo's tilt isn't counted);
+ *   - painted, transforms on and motion off: no box and no line of text outside the host, or outside the nearest element
+ *     that clips it, so the about-me card's tilted photo is held to where it paints.
+ * `overflow-wrap: anywhere` on the host is what keeps a long word in: without it, four of the eight fail the first.
  */
-for (const record of allRecords) {
-  test(`${nameOf(record)}: its longest copy stays inside its host, at every width of a column`, async ({
-    browser,
-    browserName,
-    baseURL,
-  }) => {
-    const context = await contextFor(browser, browserName, baseURL, {
-      viewport: { width: 800, height: 900 },
-      reducedMotion: 'reduce',
+const WIDTHS = [null, 480, 320, 240] as const;
+for (const reading of ['laid out', 'painted'] as const) {
+  for (const record of allRecords) {
+    test(`${nameOf(record)}: its longest copy, ${reading}, stays inside its host, at every width of a column`, async ({
+      browser,
+      browserName,
+      baseURL,
+    }) => {
+      const context = await contextFor(browser, browserName, baseURL, {
+        viewport: { width: 800, height: 900 },
+        reducedMotion: 'reduce',
+      });
+      try {
+        const page = await context.newPage();
+        await page.goto(elementPath(record.key, record.version));
+        expect(await behavioursReady(page), 'scripts that failed').toEqual([]);
+        await page.evaluate(() => document.fonts.ready);
+        expect(await outsideItsHost(page, 'longest', WIDTHS, reading)).toEqual([]);
+      } finally {
+        await context.close();
+      }
     });
-    try {
-      const page = await context.newPage();
-      await page.goto(elementPath(record.key, record.version));
-      expect(await behavioursReady(page), 'scripts that failed').toEqual([]);
-      await page.evaluate(() => document.fonts.ready);
-      expect(await outsideItsHost(page, 'longest', [null, 480, 320, 240])).toEqual([]);
-    } finally {
-      await context.close();
-    }
-  });
+  }
 }
