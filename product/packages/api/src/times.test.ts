@@ -2,6 +2,7 @@ import { describe, expect, it } from 'vitest';
 import { z } from 'zod';
 import { contract } from './contract.ts';
 import * as examples from './examples.ts';
+import { identityExamples } from './identity/examples.ts';
 import { isSocialCall, procedures } from './procedures.ts';
 import { callExamples } from './social/examples.ts';
 import {
@@ -327,7 +328,23 @@ const SOCIAL_ANSWERS: Record<string, unknown> = Object.fromEntries(
     })
     .map(([name, example]) => [name, withTimesFilled(example.output, FILLED[name] ?? [])]),
 );
-const EXAMPLE_ANSWERS: Record<string, unknown> = { ...ROOT_ANSWERS, ...SOCIAL_ANSWERS };
+/**
+ * Identity's example answers (`identity/examples.ts`), of the calls whose answer holds a time: taken from the examples as
+ * social's are, so a call with a time and no example can't hide.
+ */
+const IDENTITY_ANSWERS: Record<string, unknown> = Object.fromEntries(
+  Object.entries(identityExamples)
+    .filter(([name]) => {
+      const call = calls.find(([called]) => called === name)?.[1];
+      return call !== undefined && timePlan(outputOf(call)).paths.length > 0;
+    })
+    .map(([name, example]) => [name, example.output]),
+);
+const EXAMPLE_ANSWERS: Record<string, unknown> = {
+  ...ROOT_ANSWERS,
+  ...SOCIAL_ANSWERS,
+  ...IDENTITY_ANSWERS,
+};
 
 /** The calls whose answer holds a time, from the contract itself. */
 const PRINTING = calls

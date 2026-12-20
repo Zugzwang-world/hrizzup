@@ -59,4 +59,5 @@ export const me: Me = {
   signedInWith: 'test_account',
 };
 
+export * as identity from './identity/examples.ts';
 export * as social from './social/examples.ts';

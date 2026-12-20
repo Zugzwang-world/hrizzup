@@ -42,6 +42,11 @@ describe('the OpenAPI file', () => {
       .sort();
     expect(published).toEqual([
       'health',
+      'identity.accounts.create',
+      'identity.accounts.update',
+      'identity.elements.add',
+      'identity.elements.setShown',
+      'identity.pages.publish',
       'me',
       'social.agents.register',
       'social.me.get',
@@ -100,7 +105,7 @@ describe('beta calls and calls not live yet', () => {
       .map((operation) => operation.operationId)
       .sort();
 
-  it('marks `x-stability-level: beta` on exactly the published calls in beta (the social calls)', () => {
+  it('marks `x-stability-level: beta` on exactly the published calls in beta (the social and identity calls)', () => {
     const expected = procedures(contract)
       .filter(([name, procedure]) => isPublished(name.split('.'), procedure))
       .filter(([, procedure]) => procedure['~orpc'].meta.beta === true)

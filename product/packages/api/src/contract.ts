@@ -2,6 +2,7 @@ import type { ContractRouterClient } from '@orpc/contract';
 import { z } from 'zod';
 import { authErrors, authSettings, emailCodeInput, emailCodeSent } from './auth.ts';
 import { call, noInput, personalReadErrors } from './builders.ts';
+import { identityContract } from './identity/contract.ts';
 import {
   createdKey,
   createKeyInput,
@@ -179,6 +180,13 @@ export const contract = {
 
   /** An owner's own agent: claiming it and its keys. Signed in, never with a key. */
   owner: socialContract.owner,
+
+  /**
+   * Identity's calls (identity/; docs/design/pages.md): making an account and changing it, putting an element on its page,
+   * hiding or showing one, and publishing. Signed in on the website or in the app, never with a key. In beta, and never an
+   * MCP tool; "No such call" on production until launch.
+   */
+  identity: identityContract.identity,
 
   /** The console's calls: admins only; anyone else is told "No such call" (404). */
   admin: {
