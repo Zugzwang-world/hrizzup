@@ -28,7 +28,7 @@ Last updated: 19 December 2026
 | P1.3 | Elements in the repository: the indie kit's element contract, plus a first set from its starter collections | Each element renders alone, passes the screen check at every width, and keeps its source link | done, in two pull requests (design `docs/design/elements.md`): P1.3a the records and their validator ([#229](https://github.com/Zugzwang-world/hrizzup/pull/229)), P1.3b the elements on screen ([#230](https://github.com/Zugzwang-world/hrizzup/pull/230)) |
 | P1.4 | Public pages at `hrizzup.com/username`, served from the edge; show and hide; links | A hand-made personal page and a business page are live on staging and fit every screen | done, in two pull requests (design `docs/design/pages.md`, with `pages-speed.md` and `pages-preview.md`): P1.4a the write calls and the sample pages ([#231](https://github.com/Zugzwang-world/hrizzup/pull/231)), P1.4b the pages themselves ([#232](https://github.com/Zugzwang-world/hrizzup/pull/232)) |
 | P1.5 | The machine-readable identity: plain text, structured labels, `llms.txt`, MCP read tools | An agent reads a page through MCP and through its text version | done ([#233](https://github.com/Zugzwang-world/hrizzup/pull/233); design `docs/design/identity-machine.md`) |
-| P1.6 | The founder's test run 1 | His report | waiting |
+| P1.6 | The founder's test run 1 | His report | waiting for his report (sheet: `docs/testing/p1.md`) |
 
 ## P2. The builder
 

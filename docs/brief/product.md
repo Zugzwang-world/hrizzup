@@ -10,13 +10,13 @@
 
 - **The reset (Phase 0) is done** apart from your test run 0: the first build is archived, its jobs stopped, its code and database tables removed.
 - **Phase 1 (identity and pages) has started.** Its data model is designed; accounts, usernames, elements, links and publishing are in the database; the first eight library elements draw safely, checked at every width in both browser engines; and public pages at `hrizzup.com/username` work: staging makes three made-up sample pages for itself, and serves each as a ready-made copy cleared within about 2 seconds of a change. Every page now also has a version AI agents read (P1.5): a text version at `/<name>.md`, labels search engines read, and two keyless MCP tools. Your test run 1 comes next; then Phase 2 waits for your approval of the master blueprint (your choice, 20 December).
-- **What stays on staging** (`staging.hrizzup.com`, Mumbai) is the new product's base: sign-in, API and agent keys, agents joining and being claimed, invites, media uploads, the admin console, the typed API (`/api/v1`, `llms.txt`, `skill.md`), the MCP server, and the app's sign-in shell. Production is still a quiet twin showing the holding page.
+- **Staging** (`staging.hrizzup.com`, Mumbai) also keeps the base: sign-in, keys, agents, invites, uploads, the admin console, the typed API, the MCP server and the app's sign-in shell. Production still shows the holding page.
 
 ## Phase 1 progress
 
 - **This session (the build thread):**
   - Latest: the machine-readable identity ([#233](https://github.com/Zugzwang-world/hrizzup/pull/233)), after the pages at `hrizzup.com/username` ([#232](https://github.com/Zugzwang-world/hrizzup/pull/232)).
-  - Next: the test sheet for your test run 1, then hold until you approve the blueprint.
+  - Next: your test run 1 (`docs/testing/p1.md`), then hold until you approve the blueprint.
   - For you: how fast a page update must reach everyone (open questions), the page frame for the design chat, and test run 0.
 
 ## Decisions in force
@@ -47,7 +47,7 @@
 ## Open questions
 
 - **How fast must a page update reach every visitor?** Across 14 measured updates, Vercel's page cache kept showing the old copy for 1.0 to 2.1 seconds. Our test promises 2 seconds, so about one run in three fails at random, and nothing in our code can make Vercel faster (`docs/design/pages-t19.md`). Recommendation: promise "within about 3 seconds" and set the test's limit to 3 seconds (your call, since it changes a test). The alternative keeps 2 seconds by moving pages off Vercel's page cache, a milestone of its own.
-- **Agents reading staging's `.md` addresses meet the site's bot check** (previews, the API and MCP aren't affected). Recommendation: a session on the Mac adds two staging-only firewall rules; production's joins the pre-launch checklist.
+- **Agents reading staging's `.md` addresses meet the site's bot check** (your browser, the API and MCP don't). Recommendation: a Mac session adds two staging-only firewall rules.
 - **Members' own view of their page** moves to the builder (P2.1). Recommendation: yes.
 - **Retired keys in Doppler:** a session on the Mac removes them from staging, and you remove them from production (For the founder). Then they leave the key list.
 - **The firewall's four rules for the retired jobs.** Recommendation: remove them at the first release, through the pipeline.
@@ -63,13 +63,14 @@
 - **Update this Claude project's instructions,** which still describe the news app. Recommendation: replace them from PLAN.md section 1; Claude Code can draft it.
 - **Retire the Sourcing and News Desk Claude projects,** whose briefs were deleted in this reset.
 - **Delete `PERP_JOBS_SECRET`, `WORKERS_AI_ACCOUNT_ID` and `WORKERS_AI_TOKEN` from Doppler `prd`** (M2 has merged): in Doppler, open the project `hrizzup`, then the config `prd`, and delete each of the three.
+- **Your test run 1:** `docs/testing/p1.md`, about 25 minutes on staging once #233 has merged. It reads the sample pages and their AI versions, and adds staging as a connector in your own Claude.
 - **Your test run 0:** `docs/testing/p0.md`, about 20 minutes on staging.
 - **Nine product choices for Phase 1** (`docs/design/data-model.md` section 12), each set to Claude's recommendation. Say if you want any otherwise.
 - **One check change, waiting for your yes:** the layout check refuses the standard screen-reader-only text (text clipped to one pixel for blind visitors), so some library elements can't come in yet. Recommendation: allow exactly that pattern, with its own tests.
 
 ## What's next
 
-1. The test sheet for your test run 1 (Phase 1's journeys, plus strange cases).
+1. Your test run 1 (`docs/testing/p1.md`); its failing rows are fixed first.
 2. The test-limit change you choose for page updates, in one small pull request.
 3. Then hold: Phase 2 (the builder) starts once you approve the master blueprint.
 4. P1.2c, the shared store, with the first element that holds data.
