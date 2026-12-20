@@ -1,7 +1,8 @@
 import type { Metadata } from 'next';
 import { notFound, permanentRedirect, redirect } from 'next/navigation';
 import type { ReactElement } from 'react';
-import { identityEnabled } from '@/lib/env.ts';
+import { identityEnabled, siteOrigin } from '@/lib/env.ts';
+import { jsonLdText, profileJsonLd } from './forms/jsonld.ts';
 import { Frame } from './frame.tsx';
 import { pageMetadata, pageModel } from './model.ts';
 import { loadPublicPage, parseAddress } from './page.ts';
@@ -26,7 +27,8 @@ import { nameTag, tagPage } from './tags.ts';
  *    the old copy): a failed read never becomes a "not found".
  * 4. A held name: tagged with both names, then a 307 to the new name (and link).
  * 5. No page (`no_name`, `no_link`, `unpublished`): tagged with the name, then `notFound()`.
- * 6. A page: tagged with the name and its account, then drawn.
+ * 6. A page: tagged with the name and its account, then drawn, with its structured labels (schema.org's `ProfilePage`, as JSON-LD)
+ *    in a script element before the frame (docs/design/identity-machine.md, section 6).
  *
  * Every tagged answer lives the same edge life (`PAGE_LIFE_SECONDS`, the site's `expireTime`), so none carries `stale-while-revalidate`.
  */
@@ -38,17 +40,25 @@ export async function servePage(username: string, link: string | null): Promise<
     await tagPage(address.bad === null ? [] : [nameTag(address.bad)]);
     notFound();
   }
-  const model = pageModel(address.name, await loadPublicPage(address.name, address.link));
+  const answer = await loadPublicPage(address.name, address.link);
+  const model = pageModel(address.name, answer);
   await tagPage(model.tags);
   if (model.kind === 'redirect') redirect(model.target);
-  if (model.kind === 'missing') notFound();
+  if (model.kind === 'missing' || !answer.found) notFound();
   return (
-    <Frame
-      displayName={model.displayName}
-      account={model.account}
-      views={model.views}
-      elements={model.elements}
-    />
+    <>
+      <script
+        type="application/ld+json"
+        // biome-ignore lint/security/noDangerouslySetInnerHtml: JSON-LD is only ever written as the text of a script, which `jsonLdText` escapes so that no `<`, `>` or `&` (and so no `</script>`) can stand in it (forms/jsonld.test.ts, T30)
+        dangerouslySetInnerHTML={{ __html: jsonLdText(profileJsonLd(answer, siteOrigin())) }}
+      />
+      <Frame
+        displayName={model.displayName}
+        account={model.account}
+        views={model.views}
+        elements={model.elements}
+      />
+    </>
   );
 }
 
@@ -63,7 +73,7 @@ export async function serveMetadata(username: string, link: string | null): Prom
     const address = parseAddress(username, link);
     if (!('name' in address)) return {};
     const model = pageModel(address.name, await loadPublicPage(address.name, address.link));
-    return model.kind === 'page' ? pageMetadata(model) : {};
+    return model.kind === 'page' ? pageMetadata(model, siteOrigin()) : {};
   } catch {
     return {};
   }

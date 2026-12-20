@@ -4,6 +4,7 @@ import {
   currentRegion,
   identityEnabled,
   signInTestEnabled,
+  siteOrigin,
   socialEnabled,
 } from './env.ts';
 
@@ -70,5 +71,40 @@ describe('identityEnabled', () => {
     for (const env of [{ VERCEL: '1' }, { VERCEL: '1', VERCEL_TARGET_ENV: 'qa' }]) {
       expect(identityEnabled(env), JSON.stringify(env)).toBe(false);
     }
+  });
+});
+
+describe('siteOrigin', () => {
+  it('is the site’s own address in production and in staging', () => {
+    expect(siteOrigin({ VERCEL: '1', VERCEL_TARGET_ENV: 'production' })).toBe(
+      'https://hrizzup.com',
+    );
+    expect(siteOrigin({ VERCEL: '1' })).toBe('https://hrizzup.com');
+    expect(siteOrigin({ VERCEL: '1', VERCEL_TARGET_ENV: 'staging' })).toBe(
+      'https://staging.hrizzup.com',
+    );
+  });
+
+  it('is the deployment’s own address in a preview, and production’s when Vercel didn’t say', () => {
+    const preview = { VERCEL: '1', VERCEL_TARGET_ENV: 'preview' };
+    expect(siteOrigin({ ...preview, VERCEL_URL: 'hrizzup-abc123-team.vercel.app' })).toBe(
+      'https://hrizzup-abc123-team.vercel.app',
+    );
+    expect(siteOrigin(preview)).toBe('https://hrizzup.com');
+    expect(siteOrigin({ VERCEL: '1', VERCEL_ENV: 'preview', VERCEL_URL: 'x.vercel.app' })).toBe(
+      'https://x.vercel.app',
+    );
+  });
+
+  it('is localhost on this Mac, at the port it runs on (3000 when none)', () => {
+    expect(siteOrigin({})).toBe('http://localhost:3000');
+    expect(siteOrigin({ PORT: '3207' })).toBe('http://localhost:3207');
+  });
+
+  it('is never the address of a request: a host header changes nothing, as it is never read', () => {
+    expect(siteOrigin({ VERCEL: '1', VERCEL_TARGET_ENV: 'staging', HOST: 'evil.example' })).toBe(
+      'https://staging.hrizzup.com',
+    );
+    expect(siteOrigin.length).toBeLessThanOrEqual(1);
   });
 });

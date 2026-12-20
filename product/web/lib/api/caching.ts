@@ -88,6 +88,9 @@ export const EXPIRY_MARGIN_SECONDS = 1;
  * - **Public reads:** Vercel's edge keeps a copy for `edgeSeconds`, then serves it a little
  *   longer while it fetches a new one in the background (`stale-while-revalidate`), tagged so
  *   a change can clear every copy at once. Browsers and phones always ask again.
+ * - **A public read with no stale time** (`staleSeconds: 0`: identity's two reads, docs/design/identity-machine.md, section 9, item 2):
+ *   `max-age=<fresh>` alone, with no `stale-while-revalidate` directive, so the edge never serves a copy past its life. A call
+ *   that has a stale time keeps writing it, `0` included once a moment shortens it.
  * - **A public read that ends at a moment** (`endsAt`: a market shown as open closes then): the copy
  *   is never kept, fresh or stale, past that moment, however long the contract would keep it. Its
  *   fresh life shrinks to what is left (less the margin), and the stale time to what is left after
@@ -110,9 +113,12 @@ export function cacheHeaders(
     fresh = Math.min(fresh, left);
     stale = Math.min(stale, left - fresh);
   }
+  // A call whose contract keeps no stale copy (identity's two reads, which live exactly the page's hour) says no
+  // `stale-while-revalidate` at all: a directive of 0 is still a directive, and the edge is never told one.
+  const staleness = caching.staleSeconds === 0 ? '' : `, stale-while-revalidate=${stale}`;
   return {
     'Cache-Control': 'public, max-age=0, must-revalidate',
-    'Vercel-CDN-Cache-Control': `max-age=${fresh}, stale-while-revalidate=${stale}`,
+    'Vercel-CDN-Cache-Control': `max-age=${fresh}${staleness}`,
     'Vercel-Cache-Tag': edgeTags(caching.tags, told).join(','),
   };
 }

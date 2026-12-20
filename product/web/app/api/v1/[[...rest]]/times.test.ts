@@ -224,7 +224,7 @@ describe('the published calls that print a time', () => {
     expect(published).toEqual([]);
   });
 
-  it("holds identity's three that print a time to the real-database test that checks them", () => {
+  it("holds identity's five that print a time to the tests that check them (the writes' real-database test, and the two reads' machine_forms test)", () => {
     const identity = procedures(contract)
       .filter(
         ([name, call]) =>
@@ -235,6 +235,8 @@ describe('the published calls that print a time', () => {
       'identity.accounts.create',
       'identity.accounts.update',
       'identity.pages.publish',
+      'identity.pages.get',
+      'identity.pages.list',
     ]);
   });
 });

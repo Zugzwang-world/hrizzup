@@ -7,6 +7,7 @@ import type { PublicPageAnswer } from './page.ts';
  * root and on another view, `noindex`, the tags, the redirect's target, and what the frame is given.
  */
 
+const ORIGIN = 'https://staging.hrizzup.com';
 const ACCOUNT = '019a6b3c-0000-7000-8000-000000000001';
 const ELEMENT = '019a6b3c-0000-7000-8000-0000000000e1';
 
@@ -30,6 +31,7 @@ function found(over: Over = {}): Found {
       display_name: 'Roundabout Radio Repair',
       listed: true,
       claimed: true,
+      created_at: '2026-12-19T09:30:00.5Z',
       ...over.account,
     },
     page: { theme: null, layout: {} },
@@ -100,14 +102,52 @@ describe('a found page', () => {
   });
 
   it('makes its metadata: the title, no description, and `noindex` only when it must', () => {
-    const open = pageMetadata(page(pageModel('x', found())));
+    const open = pageMetadata(page(pageModel('x', found())), ORIGIN);
     expect(open.title).toBe('Roundabout Radio Repair');
     // `null`, not missing: it drops the root layout's own description from this page instead of keeping it.
     expect(open).toHaveProperty('description', null);
     expect(open.robots).toBeUndefined();
-    const hidden = pageMetadata(page(pageModel('x', found({ account: { listed: false } }))));
+    const hidden = pageMetadata(
+      page(pageModel('x', found({ account: { listed: false } }))),
+      ORIGIN,
+    );
     expect(hidden.robots).toEqual({ index: false });
     expect(hidden).toHaveProperty('description', null);
+  });
+
+  it('carries the account’s current username and the view’s link, which the page’s other forms are named by (T40)', () => {
+    const root = page(pageModel('old_or_asked', found()));
+    expect(root.username).toBe('roundabout_radio');
+    expect(root.link).toBeNull();
+    const view = page(
+      pageModel('roundabout_radio', found({ link: { slug: 'repairs', title: 'Repairs' } })),
+    );
+    expect(view.link).toBe('repairs');
+  });
+
+  it('says where the page and its Markdown text are, absolutely, from the origin: for the main view and for another view (T40)', () => {
+    const root = pageMetadata(page(pageModel('x', found())), ORIGIN);
+    expect(root.alternates).toEqual({
+      canonical: 'https://staging.hrizzup.com/roundabout_radio',
+      types: { 'text/markdown': 'https://staging.hrizzup.com/roundabout_radio.md' },
+    });
+    const view = pageMetadata(
+      page(pageModel('x', found({ link: { slug: 'repairs', title: 'Repairs' } }))),
+      'http://localhost:3000',
+    );
+    expect(view.alternates).toEqual({
+      canonical: 'http://localhost:3000/roundabout_radio/repairs',
+      types: { 'text/markdown': 'http://localhost:3000/roundabout_radio/repairs.md' },
+    });
+    // An unlisted view is still told where its own forms are: they are at its own address.
+    const unlisted = pageMetadata(
+      page(pageModel('x', found({ link: { slug: 'secret', title: null, listed: false } }))),
+      ORIGIN,
+    );
+    expect(unlisted.robots).toEqual({ index: false });
+    expect(unlisted.alternates).toMatchObject({
+      canonical: 'https://staging.hrizzup.com/roundabout_radio/secret',
+    });
   });
 
   it('gives the frame the display name, the account, and the views as links: the root labelled with the name, the current one marked', () => {

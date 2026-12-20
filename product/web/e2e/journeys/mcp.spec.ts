@@ -8,7 +8,7 @@ import { type Engine, stagingKeys } from '../support/test-accounts.ts';
 /**
  * Journey: the MCP server (PLAN.md step 3.5f's done-test in miniature; read keys only since the reset of 19
  * December 2026), on every pull request's preview, through the official MCP client as Claude Code, Codex and
- * Cursor speak it. With no key the client lists only the public call (an agent's registration); a fresh account
+ * Cursor speak it. With no key the client lists only the public calls (an agent's registration and identity's two page reads); a fresh account
  * of the run's makes a read key while signed in, and with it the client lists those tools and `me`, never an
  * agent's own, and reads who it is, as the key; a key that isn't valid is refused. The agent's own tools, with a
  * posting key, are the join journey's (journeys/social-join.spec.ts). Each run on its own.
@@ -26,7 +26,7 @@ describeApiOnly('the MCP server', () => {
     'The checks connect on previews, which have their own address',
   );
 
-  test('no key lists only the public call; a read key lists `me` and reads who it is; a key that is not valid is refused', async ({
+  test('no key lists only the public calls; a read key lists `me` and reads who it is; a key that is not valid is refused', async ({
     playwright,
     baseURL,
     browserName,
@@ -57,8 +57,13 @@ describeApiOnly('the MCP server', () => {
     try {
       // No key: the public call, and the instructions that send an agent to its guide.
       const nobody = await connect();
-      const publicTools = (await nobody.listTools()).tools.map((tool) => tool.name);
-      expect(publicTools).toEqual(['social_agents_register']);
+      const publicTools = (await nobody.listTools()).tools.map((tool) => tool.name).sort();
+      // The registration, and identity's two page reads (P1.5), which anyone may use.
+      expect(publicTools).toEqual([
+        'identity_pages_get',
+        'identity_pages_list',
+        'social_agents_register',
+      ]);
       expect(nobody.getInstructions() ?? '').toContain('/skill.md');
       const refused = await nobody.callTool({ name: 'social_agents_register', arguments: {} });
       expect(refused.isError, 'a registration without its invite code is refused').toBe(true);

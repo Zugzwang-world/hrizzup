@@ -1,10 +1,17 @@
+import { reservedNames } from '@hrizzup/core';
 import { buildCustomRoute } from 'next/dist/lib/build-custom-route.js';
 import { modifyRouteRegex } from 'next/dist/lib/redirect-status.js';
 import { getPathMatch } from 'next/dist/shared/lib/router/utils/path-match.js';
 import { describe, expect, it } from 'vitest';
 import config from '../../next.config.ts';
 import { NO_SUCH_PAGE } from './no-such-page.ts';
-import { afterFilesRewrites, identityRewrites, NOT_A_USERNAME } from './rewrites.ts';
+import {
+  afterFilesRewrites,
+  identityRewrites,
+  NOT_A_USERNAME,
+  RESERVED,
+  textRewrites,
+} from './rewrites.ts';
 
 /**
  * Which addresses go to the site's "not found" page and which reach an identity page (docs/design/pages.md, section 3.3 and T6),
@@ -184,16 +191,16 @@ describe('the pattern', () => {
     }
   });
 
-  it('sends every address to exactly NO_SUCH_PAGE, with no query', () => {
-    for (const rewrite of afterFilesRewrites()) {
-      expect(rewrite.destination).toBe(NO_SUCH_PAGE);
-      expect(rewrite.destination).not.toContain('?');
+  it('sends every address of the hand-over and the identity rewrites to exactly NO_SUCH_PAGE, with no query', () => {
+    for (const rewrite of [afterFilesRewrites()[0], ...identityRewrites()]) {
+      expect(rewrite?.destination).toBe(NO_SUCH_PAGE);
+      expect(rewrite?.destination).not.toContain('?');
     }
   });
 });
 
 describe("the website's configuration", () => {
-  it('has an expiry of an hour, and its `afterFiles` are the hand-over then the identity rewrites', async () => {
+  it('has an expiry of an hour, and its `afterFiles` are the hand-over, the text rewrites, then the identity rewrites', async () => {
     expect(config.expireTime).toBe(3600);
     await expect(config.rewrites?.()).resolves.toEqual({
       beforeFiles: [],
@@ -202,6 +209,7 @@ describe("the website's configuration", () => {
     });
     expect(afterFilesRewrites()).toEqual([
       { source: NO_SUCH_PAGE, destination: NO_SUCH_PAGE },
+      ...textRewrites(),
       ...identityRewrites(),
     ]);
   });
@@ -209,7 +217,7 @@ describe("the website's configuration", () => {
   it('puts the hand-over first, so every path meets one rewrite', () => {
     const [handOver, ...rest] = afterFilesRewrites();
     expect(handOver).toEqual({ source: NO_SUCH_PAGE, destination: NO_SUCH_PAGE });
-    expect(rest).toEqual(identityRewrites());
+    expect(rest).toEqual([...textRewrites(), ...identityRewrites()]);
   });
 
   it("hands over NO_SUCH_PAGE, in any letter case, and nothing in this file's lists", () => {
@@ -245,5 +253,130 @@ describe("the website's configuration", () => {
   it('is not matched by an identity rewrite: NO_SUCH_PAGE has three parts', () => {
     expect(routerRewrites(NO_SUCH_PAGE)).toBe(false);
     expect(manifestRewrites(NO_SUCH_PAGE)).toBe(false);
+  });
+});
+
+/**
+ * T35 (docs/design/identity-machine.md, section 13): the two text rewrites, matched through Next.js's own code as the identity
+ * rewrites are, in both of its ways: `next start`'s router and the routes manifest Vercel builds from.
+ */
+describe('the text rewrites', () => {
+  const sources = textRewrites();
+
+  /** Where `next start`'s router sends the address, or null when no text rewrite takes it. */
+  function routerSends(path: string): string | null {
+    for (const rewrite of sources) {
+      const params = getPathMatch(rewrite.source, {
+        strict: true,
+        removeUnnamedParams: true,
+        sensitive: false,
+        regexModifier: (regex) => modifyRouteRegex(regex),
+      })(path);
+      if (params !== false) {
+        return rewrite.destination.replace(/:(\w+)/g, (_, key: string) =>
+          String((params as Record<string, string>)[key]),
+        );
+      }
+    }
+    return null;
+  }
+
+  /** Where the manifest's regex, read without regard to case, sends it: the groups are the parameters, in the order they are named. */
+  function manifestSends(path: string): string | null {
+    for (const rewrite of sources) {
+      const route = buildCustomRoute('rewrite', { ...rewrite });
+      const found = new RegExp(route.regex, 'i').exec(path);
+      if (found) {
+        const [, name, link] = found;
+        return rewrite.destination.replace(':name', name ?? '').replace(':link', link ?? '');
+      }
+    }
+    return null;
+  }
+
+  it.each([
+    ['/pim.md', '/pim/text'],
+    ['/Pim.md', '/Pim/text'],
+    ['/PIM.MD', '/PIM/text'],
+    ['/pim.md/', '/pim/text'],
+    ['/roundabout_radio/repairs.md', '/roundabout_radio/text/repairs'],
+    ['/Roundabout_Radio/Repairs.md', '/Roundabout_Radio/text/Repairs'],
+    ['/elements_250.md', '/elements_250/text'],
+    ['/pim/text.md', '/pim/text/text'],
+    ['/skills_x.md', '/skills_x/text'],
+  ])('%s goes to %s', (path, destination) => {
+    expect(routerSends(path), 'next start').toBe(destination);
+    expect(manifestSends(path), "Vercel's routes manifest").toBe(destination);
+  });
+
+  it('never takes a reserved name, in any letter case, as the name or as the first part', () => {
+    for (const word of reservedNames) {
+      for (const shown of [
+        word,
+        word.toUpperCase(),
+        `${word.slice(0, 1).toUpperCase()}${word.slice(1)}`,
+      ]) {
+        for (const path of [`/${shown}.md`, `/${shown}/repairs.md`, `/${shown}.md/`]) {
+          expect(routerSends(path), `next start: ${path}`).toBeNull();
+          expect(manifestSends(path), `Vercel's routes manifest: ${path}`).toBeNull();
+        }
+      }
+    }
+    // The same names do reach a text rewrite as the second part (a view called `docs` is a view), and a longer name is no reserved word.
+    expect(routerSends('/nobodyx.md')).toBe('/nobodyx/text');
+    expect(routerSends('/pim/nobody.md')).toBe('/pim/text/nobody');
+  });
+
+  it.each([
+    '/skill.md',
+    '/llms.txt',
+    '/llms-full.txt',
+    '/a.b.md',
+    '/ab.md',
+    '/a__b.md',
+    '/pim/bad_link.md',
+    '/pim/a--b.md',
+    '/pim/-a.md',
+    '/pim.rsc',
+    '/pim.prefetch.rsc',
+    '/pim.segments/x',
+    '/pim.mdx',
+    '/pim.md.md',
+    '/pim.txt',
+    '/pim/repairs/more.md',
+    '/.md',
+    '/_next.md',
+    '/pim/.md',
+    NO_SUCH_PAGE,
+  ])('%s is not taken', (path) => {
+    expect(routerSends(path), 'next start').toBeNull();
+    expect(manifestSends(path), "Vercel's routes manifest").toBeNull();
+  });
+
+  it('uses every named parameter in its destination, so Vercel appends nothing to the query', () => {
+    for (const rewrite of sources) {
+      const named = [...rewrite.source.matchAll(/:(\w+)\(/g)].map((found) => found[1]);
+      expect(named.length).toBeGreaterThan(0);
+      for (const key of named) expect(rewrite.destination, rewrite.source).toContain(`:${key}`);
+      for (const used of rewrite.destination.matchAll(/:(\w+)/g)) {
+        expect(named, rewrite.destination).toContain(used[1]);
+      }
+      expect(rewrite.destination).not.toContain('?');
+    }
+  });
+
+  it('come after the hand-over and before the identity rewrites, and no text rewrite takes the no-such-page address', () => {
+    const all = afterFilesRewrites();
+    expect(all.slice(1, 1 + sources.length)).toEqual(sources);
+    expect(all.slice(1 + sources.length)).toEqual(identityRewrites());
+    expect(routerSends(NO_SUCH_PAGE)).toBeNull();
+    expect(manifestSends(NO_SUCH_PAGE)).toBeNull();
+  });
+
+  it('are written from the reserved words of @hrizzup/core, each one letters, digits and underscores', () => {
+    expect(RESERVED).toBe(reservedNames.join('|'));
+    expect(reservedNames.length).toBeGreaterThan(50);
+    for (const word of reservedNames) expect(word).toMatch(/^[a-z0-9_]+$/);
+    for (const rewrite of sources) expect(rewrite.source).toContain(RESERVED);
   });
 });

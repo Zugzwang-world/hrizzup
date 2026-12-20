@@ -1,5 +1,7 @@
 import type { ElementInput } from '@hrizzup/elements/render';
 import type { Metadata } from 'next';
+import { pageAddress, textAddress } from './forms/addresses.ts';
+import { noindexOf } from './forms/elements.ts';
 import type { PublicPageAnswer } from './page.ts';
 import { acctTag, nameTag } from './tags.ts';
 
@@ -36,6 +38,10 @@ export type PageModel =
       readonly noindex: boolean;
       readonly displayName: string;
       readonly account: string;
+      /** The account's current username, which the page's own address and its Markdown text are written with. */
+      readonly username: string;
+      /** The view's link, `null` for the main view. */
+      readonly link: string | null;
       /** The listed views, in order; the frame draws them only when there are two or more. */
       readonly views: readonly View[];
       /** What the renderer is given, in the owner's order. */
@@ -72,9 +78,11 @@ export function pageModel(name: string, answer: PublicPageAnswer): PageModel {
     kind: 'page',
     tags: [nameTag(name), acctTag(account.id)],
     title: root ? account.display_name : `${link.title ?? link.slug} · ${account.display_name}`,
-    noindex: !account.listed || !account.claimed || !link.listed,
+    noindex: noindexOf(answer),
     displayName: account.display_name,
     account: account.id,
+    username: account.username,
+    link: link.slug,
     // The root link has no title (the database refuses to give it one), so it is labelled with the account's name.
     views: answer.links.map((view) => ({
       href: view.slug === null ? base : `${base}/${view.slug}`,
@@ -92,13 +100,23 @@ export function pageModel(name: string, answer: PublicPageAnswer): PageModel {
 
 /**
  * A found page's metadata: the title (the root layout's template adds "· Hrizzup"), no `description` (`null` drops the site's own
- * summary from this page, so a person's page isn't described as Hrizzup; P1.5's structured labels may give it the account's own
- * words), and `noindex` for an unlisted account, an unclaimed one or an unlisted link (data model, section 8).
+ * summary from this page, so a person's page isn't described as Hrizzup; the account has no words of its own yet, open question 6
+ * of docs/design/identity-machine.md), `noindex` for an unlisted account, an unclaimed one or an unlisted link (data model,
+ * section 8), and where the page's other forms are (P1.5): its own canonical address, and its Markdown text as the
+ * `<link rel="alternate" type="text/markdown">` that agents following llmstxt.org's convention look for. Both are absolute, from
+ * `origin` (`siteOrigin()`), never from the request.
  */
-export function pageMetadata(model: Extract<PageModel, { kind: 'page' }>): Metadata {
+export function pageMetadata(
+  model: Extract<PageModel, { kind: 'page' }>,
+  origin: string,
+): Metadata {
   return {
     title: model.title,
     description: null,
     ...(model.noindex ? { robots: { index: false } } : {}),
+    alternates: {
+      canonical: pageAddress(origin, model.username, model.link),
+      types: { 'text/markdown': textAddress(origin, model.username, model.link) },
+    },
   };
 }
