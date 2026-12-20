@@ -211,6 +211,26 @@ async function outsideDifferences(
 }
 
 /**
+ * What the window has at a point, for a report: the element's tag, id and class (a shadow tree's host stands for what is inside it),
+ * or "nothing" when the page has none there. A failure that names what draws where the pictures differ says whether it is the
+ * element under test, the page's own or something that came with the page.
+ */
+const elementAt = (page: Page, point: { x: number; y: number }) =>
+  page.evaluate(({ x, y }) => {
+    const element = document.elementFromPoint(x, y);
+    if (!element) return 'nothing';
+    const id = element.id ? `#${element.id}` : '';
+    const classes = (element.getAttribute('class') ?? '').trim().split(/\s+/).filter(Boolean);
+    return `<${element.localName}${id}${classes.map((name) => `.${name}`).join('')}>`;
+  }, point);
+
+/** The middle of the smallest rectangle holding the differing pixels. */
+const centreOf = (found: { x0: number; y0: number; x1: number; y1: number }) => ({
+  x: Math.round((found.x0 + found.x1) / 2),
+  y: Math.round((found.y0 + found.y1) / 2),
+});
+
+/**
  * A line for each place the slot's clip cuts what the copy draws, at the window's current width: the copy's slot is placed with its top
  * 2.5rem below the window's top, and, when it is taller than the window less 5rem, with its bottom 2.5rem above the window's bottom
  * too. At each place the window is pictured as the page draws it (the slot clips), then with the clip off (`content-visibility:
@@ -232,18 +252,23 @@ export async function clipProblems(page: Page, instance: string, where: string):
     }
     const clipped = await settledPicture(page);
     await clip(page, instance, false);
-    let free: Buffer;
+    let found: Awaited<ReturnType<typeof outsideDifferences>>;
+    let withoutClip = '';
     try {
-      free = await settledPicture(page);
+      const free = await settledPicture(page);
+      found = await outsideDifferences(clipped, free, placed);
+      // While the clip is off, what draws the extra pixels can be found: with it on, the slot would hide it from this read as well.
+      if (found.count > 0) withoutClip = await elementAt(page, centreOf(found));
     } finally {
       await clip(page, instance, true);
     }
-    const found = await outsideDifferences(clipped, free, placed);
     if (found.count > 0) {
+      const centre = centreOf(found);
       problems.push(
         `${at}: the slot's clip cuts what the element draws: ${found.count} pixels outside the slot differ, by up to ${found.most} of 255, ` +
           `within (${found.x0}, ${found.y0}) to (${found.x1}, ${found.y1}) of a window ${placed.window} tall; ` +
-          `the slot is (${Math.round(placed.left)}, ${Math.round(placed.top)}) to (${Math.round(placed.right)}, ${Math.round(placed.bottom)})`,
+          `the slot is (${Math.round(placed.left)}, ${Math.round(placed.top)}) to (${Math.round(placed.right)}, ${Math.round(placed.bottom)}); ` +
+          `at the centre of the differing region, (${centre.x}, ${centre.y}), the page has ${withoutClip} with the clip off and ${await elementAt(page, centre)} with it on`,
       );
     }
   }

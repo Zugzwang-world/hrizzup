@@ -60,6 +60,9 @@ describe('the address that is no page', () => {
     expect(parts).toHaveLength(3);
     expect(parts[0]?.startsWith('_')).toBe(true);
     expect(parts[0]).not.toBe('_next');
+    // The first part is no `_next` anything (the framework's own files), and no top-level folder of app/ has its name.
+    expect(parts[0]?.startsWith('_next')).toBe(false);
+    expect(readdirSync(APP)).not.toContain(parts[0]);
   });
 
   it('is answered by no route of app/, dynamic, catch-all and optional ones included', () => {

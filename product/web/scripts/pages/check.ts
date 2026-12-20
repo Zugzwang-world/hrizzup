@@ -27,7 +27,14 @@ const MAIL_DOMAIN = 'example.com';
 
 /** A string that is an address of its own: a scheme straight after the first word, then something, and no space. */
 const ADDRESS_LIKE = /^[a-z][a-z0-9+.-]*:[^\s]+$/i;
-const MAIL_LIKE = /[^\s@:/]+@[^\s@]+/;
+/**
+ * A mail address inside other text: an `@` with a character before it that isn't a space, `@`, `:` or `/`, and one after it that isn't a
+ * space or `@`. One character each side, not `+` (one or more): the answer is only ever yes or no, and `x+@y+` finds a match
+ * exactly where `x@y` does, since each run can shrink to a single character. The `+` form is unanchored, so on a long string with
+ * no `@` it tries every start and runs along the whole rest of it each time, which grows with the square of the length (a page
+ * file's 250 long strings took 0.9 s, and the Quick checks' 5 s limit was crossed on a slow machine). This one runs once along the text.
+ */
+export const MAIL_LIKE = /[^\s@:/]@[^\s@]/;
 
 /**
  * `true` when the text is one line of 1 to `max` characters, as the database keeps a `common.one_line` column: no space at
@@ -70,9 +77,7 @@ export function addressProblem(text: string): string | null {
     }
     return HOSTS.includes(host) ? null : `holds an address outside ${HOSTS.join(' and ')}`;
   }
-  const mail = MAIL_LIKE.exec(text);
-  if (mail) return `holds a mail address outside @${MAIL_DOMAIN}`;
-  return null;
+  return MAIL_LIKE.test(text) ? `holds a mail address outside @${MAIL_DOMAIN}` : null;
 }
 
 /** Every problem with one page file, in the order the rules are written; empty when it is fine. */

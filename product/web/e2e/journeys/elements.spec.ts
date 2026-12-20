@@ -27,7 +27,7 @@ import {
 import { quietRoute } from '../support/quiet-request.ts';
 import { CLIP_HEIGHT, CLIP_WIDTHS, clipProblems, putCopiesInSlots } from '../support/slot-clip.ts';
 import { signedOutState } from '../support/states.ts';
-import { watch, watchLoading } from '../support/watch.ts';
+import { keepPreviewToolbarOff, watch, watchLoading } from '../support/watch.ts';
 import { phone } from './phone.ts';
 
 /**
@@ -575,6 +575,8 @@ for (const record of allRecords) {
       hasTouch: false,
       reducedMotion: 'reduce',
     });
+    // Pictures are compared here, so nothing may draw later on a preview: Vercel's toolbar handle did (`support/watch.ts`).
+    await keepPreviewToolbarOff(context);
     try {
       const page = await context.newPage();
       await page.goto(elementPath(record.key, record.version));

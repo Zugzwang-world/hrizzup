@@ -5,7 +5,7 @@ The expert's design for the stop in [pages.md](pages.md) section 8, rule 6: in t
 ## 1. The decision
 
 1. **`/elements_250`: each `.hz-slot` draws later.** It uses `content-visibility: auto` with a 30rem placeholder, so the browser skips styling, layout and painting for slots far below the window. The HTML stays whole and in order. Each slot also gets a transparent **room**: padding with an equal negative margin, 1.5rem above and below its host and as wide as the column's own padding at the sides. The room sits where drawing later clips painting, so no element's shadow or glow is ever cut. `pointer-events: none` keeps the room from taking a click. Measured locally against the same control: busy time fell from 488 ms to between 128 and 149 ms (two campaigns), about the control plus 60 ms. `/pim` and `/roundabout_radio/repairs` are unchanged, and so are load time, layout shift and bytes.
-2. **`/nobody`: no change.** Its error shell is within noise of the prebuilt page: 76 against 68.5 ms over 12 interleaved runs, and 60 against 74 ms on the runner. The 60-second tagged 404 rule stays.
+2. **`/nobody`: no change.** Its error shell is within noise of the prebuilt page: 76 against 68.5 ms over 12 interleaved runs, and 60 against 74 ms on the runner. The tagged 404 stays, with the one edge life (pages-preview.md C.2).
 3. **The checks keep their strength.** Drawing later hides skipped slots from two checks, so both now draw every slot before they look:
    - the Screen check, for its layout checks and pictures;
    - the Speed check, for its contrast audits.

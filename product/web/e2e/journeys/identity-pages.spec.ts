@@ -289,7 +289,11 @@ describeApiOnly('identity pages', () => {
       }
       if (onEdge()) {
         // One edge life for every identity answer (`tags.ts`), so none carries `stale-while-revalidate` and none can be served
-        // `STALE`. Vercel keeps `s-maxage` for itself; this proves nothing of the kind reaches a visitor.
+        // `STALE`. Vercel keeps `s-maxage` for itself and rewrites the `Cache-Control` a browser sees for an ISR page, so on
+        // Vercel this check can never fail: it stays as a tripwire, should Vercel ever pass the header on as Next sends it.
+        // The proof that no answer is built with a window is `lib/identity/tags.test.ts`, against Next's own
+        // `getCacheControlHeader`; the evidence on the edge is the purge test's flip-back reports (R3, pages-preview.md C.2),
+        // which should show no `STALE` read.
         for (const { path, headers } of answers) {
           for (const [key, value] of Object.entries(headers)) {
             if (!/cache-control|surrogate-control/i.test(key)) continue;

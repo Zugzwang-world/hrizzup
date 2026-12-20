@@ -2,7 +2,7 @@ import { readFileSync } from 'node:fs';
 import { isLinkShape, isUsernameShape, reservedNames, reservedSlugs } from '@hrizzup/core';
 import { allRecords, checkSettings, findRecord, jsonbTextBytes } from '@hrizzup/elements';
 import { describe, expect, it } from 'vitest';
-import { addressProblem, LIMITS, pageProblems, pageSetProblems } from './check.ts';
+import { addressProblem, LIMITS, MAIL_LIKE, pageProblems, pageSetProblems } from './check.ts';
 import { elements250 } from './elements-250.ts';
 import { pageFiles } from './index.ts';
 import { pim } from './pim.ts';
@@ -441,6 +441,72 @@ describe('the rules can fail', () => {
     expect(addressProblem('virgo (rising: snack)')).toBeNull();
     expect(addressProblem('drop a line:')).toBeNull();
     expect(addressProblem('write to me@elsewhere.test')).toMatch(/mail address/);
+  });
+
+  it('reads a mail address in other text as it always did, with the same verdict on every string', () => {
+    const MAIL = /mail address/;
+    const mailLike = [
+      'write to me@elsewhere.test',
+      'me@elsewhere.test',
+      'a@b',
+      'x@y.z and more',
+      'say hi: me@elsewhere.test',
+      'one@two@three',
+      'a@@b c@d',
+      'ünï@çödé.test',
+      '-@-',
+    ];
+    const notMailLike = [
+      '',
+      '@',
+      'x@',
+      '@x',
+      ' @ ',
+      'x @y',
+      'x@ y',
+      ':@x',
+      '/@x',
+      'b :@x',
+      '@@',
+      'x@@',
+      '@@y',
+      'no address here',
+      'virgo (rising: snack)',
+      'drop a line:',
+    ];
+    for (const text of mailLike) expect(addressProblem(text), text).toMatch(MAIL);
+    for (const text of notMailLike) expect(addressProblem(text), text).toBeNull();
+
+    // Beyond the cases above: the one-character form says yes exactly where the one-or-more form it replaced did, on every
+    // string of up to six characters from an alphabet of the characters the pattern tells apart.
+    const wasMailLike = /[^\s@:/]+@[^\s@]+/;
+    const alphabet = ['a', '@', ' ', ':', '/', '.'];
+    let strings = [''];
+    let compared = 0;
+    for (let length = 0; length <= 6; length++) {
+      for (const text of strings) {
+        expect(MAIL_LIKE.test(text), JSON.stringify(text)).toBe(wasMailLike.test(text));
+        compared++;
+      }
+      strings = strings.flatMap((text) => alphabet.map((character) => text + character));
+    }
+    expect(compared).toBe(1 + 6 + 36 + 216 + 1296 + 7776 + 46656);
+  });
+
+  it('reads a very long string with no address in it in a blink, whatever it ends with', () => {
+    const long = 100_000;
+    for (const text of [
+      'x'.repeat(long),
+      `${'x'.repeat(long)}@`,
+      '@'.repeat(long),
+      'x@'.repeat(long / 2),
+    ]) {
+      const started = performance.now();
+      const verdict = addressProblem(text);
+      const took = performance.now() - started;
+      expect(took, `${text.length} characters took ${took.toFixed(1)} ms`).toBeLessThan(50);
+      expect(verdict === null, `${text.length} characters`).toBe(text !== 'x@'.repeat(long / 2));
+    }
   });
 
   it('refuses an element with a behaviour above one without', () => {
