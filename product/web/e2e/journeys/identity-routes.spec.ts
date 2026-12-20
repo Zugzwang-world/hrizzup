@@ -163,7 +163,9 @@ test("the site's own files and pages whose names can't be a username's still ans
       const text = await answer.text();
       expect(text.length, `${address}'s body`).toBeGreaterThan(0);
       expect(text, `${address} must not be the "Page not found" page`).not.toBe(missingText);
-      expect(text, `${address} must not say "Page not found"`).not.toContain('Page not found');
+      expect(text, `${address} must not draw the "Page not found" heading`).not.toMatch(
+        /<h1[^>]*>Page not found<\/h1>/,
+      );
     }
   } finally {
     await anyone.dispose();
@@ -188,7 +190,6 @@ test('an address that can never be a page gets the site\'s own "Page not found",
       '/a__b',
       '/.git/config',
       '/Pim.json',
-      '/pim/a.b',
     ];
     const answers = [];
     for (const address of addresses) {

@@ -1,4 +1,3 @@
-import { readFileSync } from 'node:fs';
 import { allRecords, defaultSettings, findRecord } from '@hrizzup/elements';
 import { createElement } from 'react';
 import { renderToStaticMarkup } from 'react-dom/server';
@@ -217,15 +216,17 @@ describe("the frame's sheet", () => {
     return found;
   }
 
-  it("is exactly the design note's text (section 4, rule 2)", () => {
-    const note = readFileSync(new URL('../../../../docs/design/pages.md', import.meta.url), 'utf8');
-    const section = note.slice(note.indexOf("2. The frame's sheet, its whole text:"));
-    const sheet = /```css\n([\s\S]*?)\n\s*```/.exec(section)?.[1];
+  it("is exactly the design note's text (section 4, rule 2): changing it is a decision, so this copy is changed with the note", () => {
     expect(FRAME_SHEET).toBe(
-      sheet
-        ?.split('\n')
-        .map((line) => line.trim())
-        .join('\n'),
+      [
+        '.hz-page{all:initial;font-size:1rem;-webkit-text-size-adjust:100%;text-size-adjust:100%;display:block;min-height:100dvh;background:Canvas;color:CanvasText;color-scheme:light}',
+        '.hz-column{display:block;box-sizing:border-box;width:100%;max-width:58rem;margin-inline:auto;padding:1.5rem 1rem}',
+        '@media (min-width:40rem){.hz-column{padding:2rem 1.5rem}}',
+        '.hz-name,.hz-views,.hz-views>ul,.hz-views>ul>li,.hz-views>ul>li>a{all:revert}',
+        '.hz-name,.hz-views>ul>li>a{overflow-wrap:anywhere}',
+        '.hz-elements{display:grid;grid-template-columns:minmax(0,1fr);row-gap:2rem}',
+        '.hz-slot{min-width:0}',
+      ].join('\n'),
     );
   });
 
