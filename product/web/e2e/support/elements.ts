@@ -216,6 +216,38 @@ export function differences(
   return found;
 }
 
+/** Input types WebKit draws as an editable date or time field, whose host input it never grants `:focus-visible` to. */
+const WEBKIT_FIELD_TYPES: ReadonlySet<string> = new Set([
+  'date',
+  'time',
+  'datetime-local',
+  'month',
+  'week',
+]);
+
+/**
+ * Whether T35 requires a part to match `:focus-visible` after the test focuses it from the keyboard: always, bar one
+ * engine rule. WebKit decides `:focus-visible` for a scripted `focus()` by `Element::isTextField()`, which is false for
+ * the date, time, datetime-local, month and week inputs, so their host input never matches (WebKit bug 224967,
+ * https://bugs.webkit.org/show_bug.cgi?id=224967; web-platform-tests `css/selectors/focus-visible-002.html`, whose
+ * WebKit baseline expects those inputs to fail). The kit's own page does the same, so the exception holds for a part
+ * only in WebKit, only for those five input types, and only with the other checks kept: the part must have focus, both
+ * sides must agree on `:focus-visible`, and every compared property, the outline's included, must match. Every other
+ * part, and every part in every other engine, must match `:focus-visible`.
+ */
+export function mustShowFocusVisible(
+  browserName: string,
+  tag: string,
+  type: string | null,
+): boolean {
+  return !(
+    browserName === 'webkit' &&
+    tag === 'input' &&
+    type !== null &&
+    WEBKIT_FIELD_TYPES.has(type)
+  );
+}
+
 /** The element at `index` among the elements of `tag` in the root (the root counted), read as T35 reads a node. */
 export async function readFocused(page: Page, selector: string, tag: string, index: number) {
   // The keyboard's last word, so `:focus-visible` holds whichever engine's Tab skips links (Safari's does).
@@ -233,6 +265,8 @@ export async function readFocused(page: Page, selector: string, tag: string, ind
   if (!element) throw new Error(`no ${tag} number ${index} in ${selector}`);
   await element.focus();
   const focusVisible = await element.evaluate((el) => el.matches(':focus-visible'));
+  const focused = await element.evaluate((el) => el.matches(':focus'));
+  const type = await element.evaluate((el) => (el instanceof HTMLInputElement ? el.type : null));
   const nodes = await element.evaluate(
     (el, properties) => {
       const out: NodeStyles[] = [];
@@ -253,8 +287,11 @@ export async function readFocused(page: Page, selector: string, tag: string, ind
     [...COMPARED, ...OUTLINE],
   );
   await element.evaluate((el) => (el as HTMLElement).blur());
-  return { focusVisible, nodes };
+  return { focusVisible, focused, type, nodes };
 }
+
+/** What `readFocused` reads. */
+export type FocusRead = Awaited<ReturnType<typeof readFocused>>;
 
 /**
  * A part of an element's root that can take focus: its tag, its index among the root's elements of that tag, and its

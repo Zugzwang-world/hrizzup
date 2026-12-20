@@ -11,11 +11,13 @@ import { elementPath } from '../pages/elements.ts';
 import {
   behavioursReady,
   differences,
+  type FocusRead,
   focusables,
   KIT_ADDRESS,
   kitFile,
   type Motion,
   moves,
+  mustShowFocusVisible,
   outsideItsHost,
   readFocused,
   readMotion,
@@ -180,6 +182,35 @@ for (const record of allRecords) {
   });
 }
 
+/**
+ * T35's focus requirement for a pair of parts: each shows its keyboard focus (`:focus-visible`), except where
+ * `mustShowFocusVisible` lets both sides off (WebKit's date and time inputs). Then focus must still have landed on
+ * both, and both must agree on `:focus-visible`, so the engine treats the pair alike. A pair of one kind against
+ * another is held to the strict rule.
+ */
+function expectFocus(
+  browserName: string,
+  tag: string,
+  kit: FocusRead,
+  ours: FocusRead,
+  kitName: string,
+  ourName: string,
+) {
+  const lenient =
+    !mustShowFocusVisible(browserName, tag, kit.type) &&
+    !mustShowFocusVisible(browserName, tag, ours.type);
+  if (!lenient) {
+    expect(kit.focusVisible, `${kitName} shows its keyboard focus`).toBe(true);
+    expect(ours.focusVisible, `${ourName} shows its keyboard focus`).toBe(true);
+    return;
+  }
+  expect(kit.focused, `${kitName} takes focus`).toBe(true);
+  expect(ours.focused, `${ourName} takes focus`).toBe(true);
+  expect(ours.focusVisible, `${ourName} and ${kitName} agree on :focus-visible`).toBe(
+    kit.focusVisible,
+  );
+}
+
 /** T35: it draws like the kit. */
 for (const record of allRecords) {
   test(`${nameOf(record)} draws like the kit`, async ({ browser, browserName, baseURL }) => {
@@ -229,8 +260,14 @@ for (const record of allRecords) {
         for (const { tag, index } of await focusables(ours, OURS('default'))) {
           const one = await readFocused(kit, '#kit-host > *', tag, index);
           const other = await readFocused(ours, OURS('default'), tag, index);
-          expect(one.focusVisible, `the kit's ${tag} ${index} shows its keyboard focus`).toBe(true);
-          expect(other.focusVisible, `our ${tag} ${index} shows its keyboard focus`).toBe(true);
+          expectFocus(
+            browserName,
+            tag,
+            one,
+            other,
+            `the kit's ${tag} ${index}`,
+            `our ${tag} ${index}`,
+          );
           for (const line of differences(
             one.nodes,
             other.nodes,
@@ -258,10 +295,14 @@ for (const record of allRecords) {
           if (match) {
             const one = await readFocused(kit, '#kit-host > *', match.tag, match.index);
             const other = await readFocused(ours, OURS('longest'), firstOurs.tag, firstOurs.index);
-            expect(one.focusVisible, `the kit's ${match.chain} shows its keyboard focus`).toBe(
-              true,
+            expectFocus(
+              browserName,
+              match.tag,
+              one,
+              other,
+              `the kit's ${match.chain}`,
+              'the longest copy',
             );
-            expect(other.focusVisible, 'the longest copy shows its keyboard focus').toBe(true);
             for (const line of differences(
               one.nodes,
               other.nodes,

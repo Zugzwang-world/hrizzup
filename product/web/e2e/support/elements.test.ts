@@ -1,5 +1,5 @@
 import { describe, expect, it } from 'vitest';
-import { differences, drawsNothing, type NodeStyles } from './elements.ts';
+import { differences, drawsNothing, mustShowFocusVisible, type NodeStyles } from './elements.ts';
 
 /**
  * T35's comparison (docs/design/elements.md, section 16): a `::before` or `::after` is compared only when it draws a box
@@ -107,5 +107,37 @@ describe('an element that is not a pseudo-element', () => {
     expect(differences(kit, ours)).toEqual([
       "path (node 1): the shape's box differs (0,0,10,10 against 0,0,10,12)",
     ]);
+  });
+});
+
+describe('which parts must show their keyboard focus', () => {
+  it('lets WebKit off for a date input, which it never grants :focus-visible to', () => {
+    expect(mustShowFocusVisible('webkit', 'input', 'date')).toBe(false);
+  });
+
+  it('lets WebKit off for the other four date and time types, and no others', () => {
+    for (const type of ['time', 'datetime-local', 'month', 'week']) {
+      expect(mustShowFocusVisible('webkit', 'input', type), type).toBe(false);
+    }
+    for (const type of ['text', 'email', 'number', 'checkbox', 'range', 'search', 'color']) {
+      expect(mustShowFocusVisible('webkit', 'input', type), type).toBe(true);
+    }
+  });
+
+  it('holds a WebKit text input, button and link to it', () => {
+    expect(mustShowFocusVisible('webkit', 'input', 'text')).toBe(true);
+    expect(mustShowFocusVisible('webkit', 'button', null)).toBe(true);
+    expect(mustShowFocusVisible('webkit', 'a', null)).toBe(true);
+  });
+
+  it('holds a part that is not an input to it, whatever type it carries', () => {
+    expect(mustShowFocusVisible('webkit', 'button', 'date')).toBe(true);
+    expect(mustShowFocusVisible('webkit', 'a', 'date')).toBe(true);
+  });
+
+  it('holds a date input to it in Chromium, and in every engine but WebKit', () => {
+    expect(mustShowFocusVisible('chromium', 'input', 'date')).toBe(true);
+    expect(mustShowFocusVisible('firefox', 'input', 'date')).toBe(true);
+    expect(mustShowFocusVisible('chromium', 'input', 'datetime-local')).toBe(true);
   });
 });
