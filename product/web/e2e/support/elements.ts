@@ -367,6 +367,10 @@ export const moves = (motion: Motion): boolean =>
  */
 export type Reading = 'laid out' | 'painted';
 
+/** The sheet that switches an element's motion off, so only a static pose is read: T41's `painted` reading's, and T24's. */
+export const MOTION_OFF_CSS =
+  '.ik-host, .ik-host *, .ik-host *::before, .ik-host *::after { animation: none !important; transition: none !important; }';
+
 /**
  * What of an element's copy lies outside its host's box (T41), at each width in `widths` (`null` is the host's own
  * width, as the page draws it; a number squeezes the host to a column that wide): a line for each failure, each line once
@@ -386,13 +390,13 @@ export function outsideItsHost(
   reading: Reading,
 ): Promise<string[]> {
   return page.evaluate(
-    async ({ instance, widths, painted }) => {
+    async ({ instance, widths, painted, motionOff }) => {
       const TOLERANCE = 1;
       const host = document.querySelector<HTMLElement>(`.ik-host[data-ik-instance="${instance}"]`);
       if (!host) throw new Error(`no host for the ${instance} copy`);
       const off = document.createElement('style');
       off.textContent = painted
-        ? '.ik-host, .ik-host *, .ik-host *::before, .ik-host *::after { animation: none !important; transition: none !important; }'
+        ? motionOff
         : '.ik-host, .ik-host * { transform: none !important; translate: none !important; rotate: none !important; scale: none !important; }';
       document.head.append(off);
 
@@ -471,6 +475,6 @@ export function outsideItsHost(
       const lines = [...found];
       return lines.length > 24 ? [...lines.slice(0, 24), `and ${lines.length - 24} more`] : lines;
     },
-    { instance, widths, painted: reading === 'painted' },
+    { instance, widths, painted: reading === 'painted', motionOff: MOTION_OFF_CSS },
   );
 }

@@ -277,6 +277,7 @@ Every number here is a local median, with the field trials off and runs interlea
    - `--disable-field-trial-config`;
    - the self-test's second page.
 5. **The Screen check:** its checks and pictures draw every slot first, and T25 adds its assertions.
+6. **Builder's departures** (section 6.4, T24; section 6.3, rule 8): T24 reads at one device pixel to a pixel and paints only the slot under test (the rest `visibility: hidden`, boxes kept), each picture taken again until two in a row agree, because with the whole sandbox page painted a pixel of the neighbouring copy's corner differed by 6 of 255 whichever way the slot was drawn; `contrastRun` also throws if the tab no longer holds the page it audited.
 
 ## 10. What only the runner proves
 

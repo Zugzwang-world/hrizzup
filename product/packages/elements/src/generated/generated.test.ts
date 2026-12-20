@@ -23,6 +23,39 @@ function outline(css: string): string[] {
   return out;
 }
 
+/**
+ * T23 (docs/design/pages-speed.md, section 6.4; elements.md, section 9, rule 5): no element version's CSS has `position: fixed`. A
+ * page draws each slot later (`content-visibility: auto`), and the containment that comes with it would pin a fixed part to its
+ * slot instead of the window. Both the kit's own sheet and the generated one a page carries are read, so an element can't get a fixed
+ * part past intake or past generating.
+ */
+describe('no element has a fixed part (T23)', () => {
+  const FIXED = /position\s*:\s*fixed/i;
+
+  it('has the copies to read', () => {
+    expect(copies.length).toBeGreaterThanOrEqual(8);
+  });
+
+  it.each(copies.map((copy) => [`${copy.key}@${copy.version}`, copy] as const))(
+    '%s has no `position: fixed` in its kit CSS or its generated CSS',
+    (name, copy) => {
+      expect(copy.files['style.css'] as string).not.toMatch(FIXED);
+      expect(generatedCss[name] as string).not.toMatch(FIXED);
+    },
+  );
+
+  it('would catch one, in any spacing or case', () => {
+    for (const css of [
+      '.ik-x{position:fixed}',
+      '.ik-x { POSITION : Fixed; }',
+      'a{position\n:\tfixed}',
+    ]) {
+      expect(css).toMatch(FIXED);
+    }
+    expect('.ik-x{position:relative;top:fixed-ish}').not.toMatch(FIXED);
+  });
+});
+
 /** T6: the committed generated CSS is what generating gives, and keeps the kit's own rules. */
 describe('the generated CSS', () => {
   it('equals, file for file, what generating in memory gives', () => {

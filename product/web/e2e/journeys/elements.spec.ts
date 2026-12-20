@@ -25,13 +25,14 @@ import {
   serveKit,
 } from '../support/elements.ts';
 import { quietRoute } from '../support/quiet-request.ts';
+import { CLIP_HEIGHT, CLIP_WIDTHS, clipProblems, putCopiesInSlots } from '../support/slot-clip.ts';
 import { signedOutState } from '../support/states.ts';
 import { watch, watchLoading } from '../support/watch.ts';
 import { phone } from './phone.ts';
 
 /**
  * Journey: the library's elements on their own pages (docs/design/elements.md, section 16, T33 to T38 and
- * T41), at a phone size, in Chromium and WebKit. Each element version opens alone with its own content and its longest, shows
+ * T41; T24 at four window widths), at a phone size, in Chromium and WebKit. Each element version opens alone with its own content and its longest, shows
  * its source links and its kit commit, keeps two copies apart, draws as the kit's own page does, moves and stops
  * moving as it should, stays in the light scheme whatever the site does, and mounts once however the visitor
  * moves between pages. The sandbox doesn't exist on production, so nothing here runs there.
@@ -550,4 +551,48 @@ for (const reading of ['laid out', 'painted'] as const) {
       }
     });
   }
+}
+
+/**
+ * T24 (docs/design/pages-speed.md, section 6.4): no element's ink is cut by its page slot. A slot draws later, which clips painting at
+ * the slot's box, the room included (elements.md, section 9, rule 5). Each copy is put alone in a slot, with the frame's own sheet and
+ * motion off, at window widths 320, 412, 768 and 1440 (900 tall) with reduced motion; the window is pictured with the slot's clip on
+ * and off, with the slot's top 2.5rem below the window's top (and, for a slot taller than the window less 5rem, its bottom 2.5rem above
+ * the window's bottom), and no pixel outside the slot's box may differ by more than 2 of 255 in any channel. It holds the library now
+ * and every element added later, at intake. (`support/slot-clip.ts`)
+ */
+for (const record of allRecords) {
+  test(`${nameOf(record)}: its slot's clip cuts none of what it draws, at every width`, async ({
+    browser,
+    browserName,
+    baseURL,
+  }) => {
+    const context = await contextFor(browser, browserName, baseURL, {
+      viewport: { width: CLIP_WIDTHS[0], height: CLIP_HEIGHT },
+      // The journeys' phone settings (`test.use(phone)`) reach this context too: the pictures are read at one device pixel to a pixel.
+      deviceScaleFactor: 1,
+      isMobile: false,
+      hasTouch: false,
+      reducedMotion: 'reduce',
+    });
+    try {
+      const page = await context.newPage();
+      await page.goto(elementPath(record.key, record.version));
+      expect(await behavioursReady(page), 'scripts that failed').toEqual([]);
+      await page.evaluate(() => document.fonts.ready);
+      const instances = await putCopiesInSlots(page);
+      expect(instances, 'the copies on the page').toEqual(['default', 'longest']);
+      const problems: string[] = [];
+      for (const width of CLIP_WIDTHS) {
+        await page.setViewportSize({ width, height: CLIP_HEIGHT });
+        await page.evaluate(() => document.fonts.ready);
+        for (const instance of instances) {
+          problems.push(...(await clipProblems(page, instance, `at ${width}px`)));
+        }
+      }
+      expect(problems).toEqual([]);
+    } finally {
+      await context.close();
+    }
+  });
 }
