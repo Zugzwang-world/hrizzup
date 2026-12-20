@@ -635,6 +635,7 @@ Why each line:
 2. Inline, not linked files: a page with a link-in-bio's traffic is mostly first visits, where an inline sheet saves a render-blocking request; the stylesheets are small (2 to 8 KB each before compression, 45 KB for all eight); and the page's edge copy is what's cached. This refines data-model.md section 4.11's device row ("styles under versioned file names, kept a year"): element code stays in versioned files kept a year; styles travel inside the page. If P1.4's 250-element budget test fails on bytes, `ElementStyles` can switch to versioned files (`<link precedence="ik">`) without changing a view.
 3. A page carries only the CSS of the element versions on it, never the library's.
 4. Nothing styles `.ik-host` from outside. P1.4 places hosts by wrapping them in its own layout elements.
+5. **An element's ink stays within 1.5rem of its host on every side, and no part is `position: fixed`** (P1.4b's speed fix, [pages-speed.md](pages-speed.md)). Each page slot draws later (`content-visibility: auto`), which clips painting at the slot's room: 1.5rem above and below the host, and at the sides the column's own padding (1rem below 40rem, which is the window's edge). A shadow, glow, outline or decoration reaching further would be cut on pages, and a fixed part would be pinned to its slot. Today's eight reach 24 px at most (the blog list's glow). T24 and T23 in pages-speed.md hold every element to it, at intake too.
 
 ## 10. Views (P1.3b)
 
@@ -957,7 +958,7 @@ They stay public in the history even after the repository goes private before la
 7. **A future content security policy** needs `style-src-attr 'unsafe-inline'` (token overrides are inline styles) and `img-src data:` (the kit's masks). Recommend allowing both when the policy lands, with the release checklist.
 8. **Right-to-left pages:** the kit is drawn left to right; decide with the first right-to-left account.
 9. **P1.4's watch items:**
-   - the cost of `all: revert` on the style recalculation of a 250-element page (its speed test will show it; the fallback is scoping the site's global CSS away from hosts);
+   - the cost of `all: revert` on the style recalculation of a 250-element page (its speed test will show it; the fallback is scoping the site's global CSS away from hosts). **Settled in P1.4b ([pages-speed.md](pages-speed.md), section 2.2):** it is 30 to 40% of the style work on `elements_250` and none of the layout, so it isn't the bottleneck. Drawing later skips it below the screen, and the fallback isn't needed;
    - inline CSS bytes against the budget (fallback in rule 9.2);
    - layout shift from behaviours (item 3).
 

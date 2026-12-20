@@ -120,7 +120,7 @@ Everything here is a **placeholder** until the design chat's layout vocabulary. 
      </main>
    </div>
    ```
-   with `<ElementStyles styles={…} />` and the frame's sheet as `<style href="hz:frame@1" precedence="hz">`. The `nav` appears only with two or more views; `hz-elements` only when something is drawn; one `hz-slot` per drawn element, in the answer's order.
+   with `<ElementStyles styles={…} />` and the frame's sheet as `<style href="hz:frame@2" precedence="hz">` (`@2` since P1.4b's speed fix, [pages-speed.md](pages-speed.md)). The `nav` appears only with two or more views; `hz-elements` only when something is drawn; one `hz-slot` per drawn element, in the answer's order.
 2. The frame's sheet, its whole text:
    ```css
    .hz-page{all:initial;font-size:1rem;-webkit-text-size-adjust:100%;text-size-adjust:100%;display:block;min-height:100dvh;background:Canvas;color:CanvasText;color-scheme:light}
@@ -129,8 +129,10 @@ Everything here is a **placeholder** until the design chat's layout vocabulary. 
    .hz-name,.hz-views,.hz-views>ul,.hz-views>ul>li,.hz-views>ul>li>a{all:revert}
    .hz-name,.hz-views>ul>li>a{overflow-wrap:anywhere}
    .hz-elements{display:grid;grid-template-columns:minmax(0,1fr);row-gap:2rem}
-   .hz-slot{min-width:0}
+   .hz-slot{min-width:0;margin:-1.5rem -1rem;padding:1.5rem 1rem;pointer-events:none;content-visibility:auto;contain-intrinsic-block-size:auto 30rem}
+   @media (min-width:40rem){.hz-slot{margin-inline:-1.5rem;padding-inline:1.5rem}}
    ```
+   - the last two lines are P1.4b's speed fix ([pages-speed.md](pages-speed.md), 6.1): slots below the screen draw later, inside a transparent room that lets clicks through, so drawing later's clip never cuts an element's shadow or glow and no host moves. The text lives in `lib/identity/frame-sheet.ts`;
    - every selector is a `.hz-` class or a child chain from one, so nothing reaches inside an `.ik-host` (elements.md section 9: nothing styles a host from outside);
    - `font-size: 1rem` and `text-size-adjust: 100%` come right after `all: initial`, as in the host sheet. `all: initial` would otherwise set the text back to 16 px whatever the reader's text size (fact 15), so at 200% the frame's heading and links wouldn't grow;
    - no `font-family`: the browser's default font, the same one the elements start from (open question 1);
@@ -268,6 +270,8 @@ Rejected: **a production-only rewrite of every username-shaped address:** to spa
    - `content-visibility: auto` with `contain-intrinsic-size: auto <height>` on each `.hz-slot`, which keeps the HTML whole and skips styling and layout below the screen (data-model 4.13's "drawing below-the-screen elements later"; section 13, change 10);
    - for bytes, rule 9.2's versioned `<link precedence="ik">` files;
    - for `all: revert`'s style work, scoping the site's global CSS away from hosts (elements.md open question 9).
+
+   **Taken in P1.4b ([pages-speed.md](pages-speed.md)):** `elements_250` missed. It now draws its slots below the screen later, inside a room that cuts nothing, and measured locally its busy time fell from 488 ms to between 128 and 149 ms. `/nobody` was within noise, so nothing changed there. The Screen check and the Speed check's contrast runs draw every slot before they look.
 7. Tooling: Lighthouse ran here only on a bare lab app (fact 8); the website itself needs staging's keys, which a cloud session doesn't have. The real numbers come from the Speed check on P1.4b's preview.
 8. A cold first visit renders on the server (one read, one render, perhaps a cold function), and Vercel collapses waiting visitors into one render. The Speed check's first measured run of an identity page may be that cold render: the median decides, and a single-run warning is recorded as CLAUDE.md says.
 
@@ -334,6 +338,7 @@ Rejected: **a production-only rewrite of every username-shaped address:** to spa
 | T19 | `product/web/e2e/journeys/identity-pages.spec.ts` (P1.4b; Chromium; skipped on production; the edge parts skipped off Vercel) | Section 12's purge test, from its own fresh sign-in; a for-you element and a hidden one never reach the page's HTML (neither their text nor their IDs); the run's unlisted page's HTML holds a `<meta name="robots">` with `noindex`, and `/pim`'s holds none (every preview answer already sends `X-Robots-Tag`, so only the HTML tells); `/pim/no-such-view` and `/nobody` answer 404 with Next's `noindex` meta; `/this-page-does-not-exist` answers the server-built page; a page reaches the browser with `max-age=0` and no `s-maxage` |
 | T20 | `journeys/social-console-pages.spec.ts` and `journeys/pages.spec.ts`, kept, the hand-over address read from `NO_SUCH_PAGE` | Strangers still get the console's "not found" byte for byte as an unknown address, built on the server |
 | T21 | `product/web/e2e/journeys/identity-routes.spec.ts` (P1.4b; skipped on production; the `location` count and cache headers only on Vercel, since `next start` repeats `location` on a MISS) | A random capitalization of `roundabout_radio`, new each try and with at least one capital, read twice without following redirects: 308 with exactly one `location` value, `/roundabout_radio`, on the first read (`x-vercel-cache: MISS`) and on the second (`HIT`). In each engine, a browser opening another such capitalization lands on `/roundabout_radio` with 200. Every top-level entry of `app/` that isn't username-shaped, found at test time (today `llms.txt`, `llms-full.txt`, `skill.md` and `sign-in-test`, and the files `robots.ts` and `icon.svg` make, `/robots.txt` and `/icon.svg`: at least these six, so an empty walk fails; a top-level file it can't map fails until it is added), answers 200 with a body unlike the "Page not found" page's |
+| T22 to T26 | [pages-speed.md](pages-speed.md), section 8 (T22 is added to T4; T25 to T18) | The speed fix: the slot's room and drawing later (T22); no `position: fixed` in any element (T23); no element's ink cut by its slot (T24); the first screen drawn and the room taking no click, then the Screen check seeing every slot (T25); the Speed check's contrast runs seeing every slot while its performance runs measure the page as served (T26) |
 
 ## 11. Pull requests (part 8)
 
@@ -384,9 +389,14 @@ Not proved in P1.4: a held name's 307 at the edge (it needs the rename call, P2;
 7. **R2's `NO_SUCH_PAGE` ([#93](https://github.com/Zugzwang-world/hrizzup/pull/93)), "a private folder, which App Router never routes":** with `app/[username]`, App Router routes any single part, a leading `_` included, so the address becomes three parts (3.3, rule 1) and its test checks the stronger property (T7).
 8. **data-model.md sections 4.12 and 8, the second purge "about 2 seconds later":** 5 seconds (3.2, rule 5), so it comes after any render that read before the commit has stored its copy: the page read may take 3 seconds.
 9. **data-model.md section 4.12, the server data cache, "Nothing in P1":** `tagPage`'s one `unstable_cache` entry is a server data-cache entry. It holds only `true`, never data, exists only to carry the page's tags and life into Next's ISR entry (fact 4), and carries the same tags, so the same purge clears it.
-10. **data-model.md section 4.13, "P1.4 drawing below-the-screen elements later":** not built unless a page needs it. P1.4 measures the largest page first (`elements_250`, 8.5); drawing later is the first fix the expert would weigh if it misses the budget (8.6).
+10. **data-model.md section 4.13, "P1.4 drawing below-the-screen elements later":** not built unless a page needs it. P1.4 measures the largest page first (`elements_250`, 8.5); drawing later is the first fix the expert would weigh if it misses the budget (8.6). It missed, so drawing later is built (change 13).
 11. **Built in P1.4a, where the code and the design differed (one line each):** `PAGE_READ_TIMEOUT_MS` lives in `lib/identity/timing.ts`, not in P1.4b's `page.ts` (T5 needs it now; P1.4b re-exports it). Identity's calls carry the OpenAPI tag `identity`, not `personal`, so the file never says an API key works on them, and the docs print "Made signed in on the website or in the app, never with a key" for them (`keyNote`). `create` and `add` answer 201, the other three 200 (the house's convention). The seed publishes at the draft revision read from `identity.draft` after its last change, not "the last answer's": `set_shown`'s answer carries none. `seedPages` logs only the pages it published and throws one `SeedFailed` naming each page that failed. T17 is skipped on staging as well as production: its firewall lets only browsers write, so the check runs on previews, as the social journeys do. `infra/supabase/test_scheduled_jobs.py` now expects step 2d between 2c and 3 (2c is still right after the migration checks). T14 deletes the names its accounts leave held, so a local database that isn't rebuilt can run it again. **Changed after the review:** step 2d compares with `origin/staging`, not the push's `github.event.before`, so a seed-file change from a cancelled or failed run is never missed (5.2, rule 2); a link title is held to the database's 60 characters on one line, and a display name to the database's whole one-line rule (`check.ts` uses the contract's `textOk`); the seed's name message says "taken or held" (5.2, rule 5).
 12. **Built in P1.4b, where the code and the design differed (one line each):** T4's file is `frame.test.ts`, not `.test.tsx` (the website's Vitest runs only `*.test.ts`; it draws with `createElement`). The two routes share `lib/identity/serve.tsx` (`servePage`, `serveMetadata`), whose order is held by a test of its own, `serve.test.ts`. `tagPage` is in `lib/identity/tags.ts`, with the two lives as `PAGE_LIFE_SECONDS` and `MISSING_LIFE_SECONDS`. T9 walks the routes' whole import graph (the website's files and the workspace packages' source), not only the folders; a `URL`'s own `searchParams` is allowed outside the routes and `lib/identity/`. T7's walker reads a private folder `_x` as a segment with its own name, stricter than App Router (so a folder `_` holding `no-such/page` fails). Next.js sends `x-next-cache-tags` only in its minimal mode (`NEXT_PRIVATE_MINIMAL_MODE=1`, which Vercel runs), not from a plain `next start`. T19 is `@api-only` (it reads only through request contexts, so it runs once in Chromium) and is skipped on staging as well as production, as T17 is. T21 has a third test, of unknown addresses getting the prebuilt page (section 12, item 3). `Page.screenshot` is typed `false` only.
+13. **The speed fix, P1.4b ([pages-speed.md](pages-speed.md), section 9):** change 10 is reversed, because `elements_250` needed drawing later. Four other things change:
+    - the frame's sheet is `hz:frame@2`, with the slot's room and `pointer-events: none` (section 4, rule 2), and lives in `frame-sheet.ts`;
+    - elements.md section 9 gains rule 5 (ink within 1.5rem of the host, no `position: fixed`), and its open question 9's first watch item is settled;
+    - the Screen check and the Speed check's contrast runs draw every slot before they look, and the Speed check adds a whole-page light contrast run on pages that draw later;
+    - the Speed check starts its browser with `--disable-field-trial-config`.
 
 ## 14. Open questions, each with a recommendation
 
@@ -405,3 +415,5 @@ Not proved in P1.4: a held name's 307 at the edge (it needs the rename call, P2;
 ## 16. Advisor
 
 Advisor: not available in this cloud session; not consulted, for the first design or this revision.
+
+Advisor, for the speed fix ([pages-speed.md](pages-speed.md)): not available in this cloud session; not consulted.
