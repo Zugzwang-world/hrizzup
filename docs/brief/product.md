@@ -2,21 +2,21 @@
 
 **This brief replaces Claude Code's report:** read it after **Sync now** instead of asking the founder for one, and attach the files under "Read for detail" from GitHub for more.
 
-> Rewritten 20 December 2026 in P1.3a's pull request (element records), after the founder locked the new product. PLAN.md wins any disagreement.
+> Rewritten 20 December 2026 in P1.3b's pull request (elements on screen), after the founder locked the new product. PLAN.md wins any disagreement.
 
 **Hrizzup** is where a person, a business or an organisation builds a living identity page in their own style, at `hrizzup.com/username`. They build it from a curated library of elements with step-by-step guidance, customise it with their own AI, and any platform or agent can read it. What is on a page places its owner in communities, and a light agent makes introductions. The first build (news, prediction markets, the Bitcoin perp) is retired and archived in the repository `hrizzup-v1` (you make it private; see For the founder).
 
 ## Where things stand
 
 - **The reset (Phase 0) is done** apart from your test run 0: the first build is archived, its jobs stopped, its code and database tables removed.
-- **Phase 1 (identity and pages) has started.** Its data model is designed; accounts, usernames, elements, links and publishing are in the database; and the first eight library elements are in the code with their typed records. Drawing them on screen comes next.
+- **Phase 1 (identity and pages) has started.** Its data model is designed; accounts, usernames, elements, links and publishing are in the database; and the first eight library elements are in the code and draw safely on hidden test pages, checked at every width. Public pages at `hrizzup.com/username` come next.
 - **What stays on staging** (`staging.hrizzup.com`, Mumbai) is the new product's base: sign-in, API and agent keys, agents joining and being claimed, invites, media uploads, the admin console, the typed API (`/api/v1`, `llms.txt`, `skill.md`), the MCP server, and the app's sign-in shell. Production is still a quiet twin showing the holding page.
 
 ## Phase 1 progress
 
 - **This session (the build thread):**
-  - Latest: the first eight elements' records and their validator ([#229](https://github.com/Zugzwang-world/hrizzup/pull/229)), after elements, links and publishing in the database ([#228](https://github.com/Zugzwang-world/hrizzup/pull/228)), accounts, people and usernames ([#227](https://github.com/Zugzwang-world/hrizzup/pull/227)) and the data model's design ([#226](https://github.com/Zugzwang-world/hrizzup/pull/226)).
-  - Next: P1.3b, the elements on screen, each on its own hidden page and checked at every width.
+  - Latest: the first eight elements on screen ([#230](https://github.com/Zugzwang-world/hrizzup/pull/230)), after their records ([#229](https://github.com/Zugzwang-world/hrizzup/pull/229)) and the identity database ([#227](https://github.com/Zugzwang-world/hrizzup/pull/227), [#228](https://github.com/Zugzwang-world/hrizzup/pull/228)).
+  - Next: P1.4, public pages at `hrizzup.com/username`, starting with the design of how a preview writes a page.
   - For you: the nine product choices below, and test run 0.
 
 ## Decisions in force
@@ -50,9 +50,9 @@
 - **The retired code is removed** ([#221](https://github.com/Zugzwang-world/hrizzup/pull/221)): the markets, ledger, perp, content store, agreement, the Sourcing and News Desk folders, and the news, trading and reader parts of the website and the API. The API keeps 28 calls; tests went only with the code they tested.
 - **The old database is retired** ([#224](https://github.com/Zugzwang-world/hrizzup/pull/224)): the first build's tables, functions and schemas are gone, and a guard inside the change proves only the kept set remains.
 - **The app's bot-check page is back under its download budget** (485.9 KB of 500): the display font is no longer preloaded where it isn't shown.
-- **The first eight library elements are in the code** ([#229](https://github.com/Zugzwang-world/hrizzup/pull/229), design `docs/design/elements.md`): an about-me card, a blog list, a lace divider, three link boxes, a contact row and a moon phase, each with a typed record of what a person can change and one checker that agrees with the database. Nothing on screen yet.
+- **The first eight library elements are in the code** ([#229](https://github.com/Zugzwang-world/hrizzup/pull/229), design `docs/design/elements.md`): an about-me card, a blog list, a lace divider, three link boxes, a contact row and a moon phase, each with a typed record of what a person can change and one checker that agrees with the database. Each now draws safely on its own hidden test page ([#230](https://github.com/Zugzwang-world/hrizzup/pull/230)), matching the library's own page and checked at every width.
 - **Elements, links and publishing are in the database** ([#228](https://github.com/Zugzwang-world/hrizzup/pull/228)): a page's draft, its links as views with their own order, and Publish saving a version that never changes; hiding applies at once. The public page read was too slow on a reused connection (up to 245 ms for 250 elements); it is fixed (13.7 ms at worst, target 20 ms), a test catches it coming back, and the design gained the rule behind it.
-- **Accounts, people and usernames are in the database** ([#227](https://github.com/Zugzwang-world/hrizzup/pull/227)): one account system for people, businesses and organisations, usernames with reserved site words, renames that forward for 90 days, and a limit of 3 new accounts a day.
+- **Accounts, people and usernames are in the database** ([#227](https://github.com/Zugzwang-world/hrizzup/pull/227)): people, businesses and organisations in one account system, usernames, 90-day forwarding, 3 new accounts a day.
 - **Phase 1's data model is designed** ([#226](https://github.com/Zugzwang-world/hrizzup/pull/226), `docs/design/data-model.md`): accounts, usernames, pages and their links, drafts and published versions, elements from the library, and caching. A fresh review caught four real bugs on paper, all fixed before any code.
 - **The build's skill files** ([#225](https://github.com/Zugzwang-world/hrizzup/pull/225)): how a milestone runs from brief to merge, the rule that people use their own AI, how an element comes in from the library, and how your test sheets are written.
 
@@ -76,7 +76,7 @@
 
 ## What's next
 
-1. P1.3b: the eight elements on screen, checked at every width.
+1. P1.4: public pages at `hrizzup.com/username`, with your two hand-made test pages.
 2. P1.2c, the shared store, with the first element that holds data.
 3. Your test run 0, whenever you're ready.
 4. The retired keys leave Doppler and the key list.
