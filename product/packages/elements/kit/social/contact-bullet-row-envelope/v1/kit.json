@@ -1,0 +1,10 @@
+{
+  "commit": "08e5b103c4274ad6b484fb1ab665cbbca6f38b04",
+  "files": {
+    "README.md": "618c3fb66f50a75a9f15a8a7f7f70b81b4feaffd17241cfe5ecde6e4c1266e22",
+    "index.html": "1b6d699ef24dffd649d402e86c6f963a9665dc5f4c3ea74f1a035fc6166a0ca2",
+    "meta.json": "2f7d11961c42569c9ac7bc9fec3091da4e0835092a18d73118bd7b203b4edba5",
+    "style.css": "b24778c77203aa268836aec6302bf89a2e9ef657ee6f760bd216bafde2588b51"
+  },
+  "path": "components/social/contact-bullet-row-envelope"
+}

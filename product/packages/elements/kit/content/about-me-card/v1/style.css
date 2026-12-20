@@ -1,0 +1,158 @@
+/* Demo backdrop: pastel gingham, a bedroom-wallpaper kind of page. */
+.ik-demo { margin: 0; }
+.ik-demo__stage {
+  min-height: 100vh;
+  display: grid;
+  place-items: center;
+  padding: 24px;
+  box-sizing: border-box;
+  background-color: #ffe9f4;
+  background-image:
+    linear-gradient(90deg, rgba(255, 153, 204, 0.35) 50%, transparent 50%),
+    linear-gradient(rgba(255, 153, 204, 0.35) 50%, transparent 50%);
+  background-size: 40px 40px;
+}
+
+/* Component */
+.ik-about-me-card {
+  --ik-font: "Trebuchet MS", Tahoma, sans-serif;
+  --ik-display-font: "Comic Sans MS", "Comic Neue", "Chalkboard SE", cursive;
+  --ik-bg: #fffdf5;
+  --ik-text: #2d2347;
+  --ik-accent: #d6336c;
+  --ik-accent-2: #6a4cc9;
+  --ik-border: #2d2347;
+  --ik-bar-from: #ff8fc2;
+  --ik-bar-to: #7b5cf0;
+  --ik-chip-bg: #e4dcff;
+  --ik-shadow: #2d2347;
+  width: min(860px, 100%);
+  box-sizing: border-box;
+  font-family: var(--ik-font);
+  color: var(--ik-text);
+  background: var(--ik-bg);
+  border: 3px solid var(--ik-border);
+  box-shadow: 8px 8px 0 var(--ik-shadow);
+  border-radius: 14px 14px 6px 6px;
+  overflow: hidden;
+}
+.ik-about-me-card__bar {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  padding: 8px 14px;
+  background: linear-gradient(90deg, var(--ik-bar-from), var(--ik-bar-to));
+  border-bottom: 3px solid var(--ik-border);
+  color: #fff;
+  font-family: var(--ik-display-font);
+  font-weight: bold;
+  letter-spacing: 0.08em;
+  text-shadow: 1px 1px 0 var(--ik-border);
+}
+.ik-about-me-card__bar-dots { display: flex; gap: 6px; }
+.ik-about-me-card__bar-dots i {
+  width: 12px;
+  height: 12px;
+  border-radius: 50%;
+  background: #fff;
+  border: 2px solid var(--ik-border);
+}
+.ik-about-me-card__body {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 22px;
+  padding: 22px;
+}
+.ik-about-me-card__photo {
+  margin: 0 auto;
+  flex: 0 1 240px;
+  text-align: center;
+  transform: rotate(-2.5deg);
+}
+.ik-about-me-card__avatar {
+  display: block;
+  width: 100%;
+  height: auto;
+  background: #fff;
+  padding: 8px 8px 8px;
+  box-sizing: border-box;
+  border: 3px solid var(--ik-border);
+  box-shadow: 4px 4px 0 var(--ik-accent);
+}
+.ik-about-me-card__caption {
+  margin-top: 10px;
+  font-family: var(--ik-display-font);
+  font-size: 13px;
+  color: var(--ik-accent-2);
+}
+.ik-about-me-card__info { flex: 1 1 280px; min-width: 0; }
+.ik-about-me-card__name {
+  margin: 0;
+  font-family: var(--ik-display-font);
+  font-size: clamp(24px, 5vw, 36px);
+  line-height: 1.1;
+  color: var(--ik-accent);
+}
+.ik-about-me-card__tag {
+  display: inline-block;
+  vertical-align: middle;
+  padding: 2px 8px;
+  font-size: 12px;
+  font-family: var(--ik-font);
+  color: #fff;
+  background: var(--ik-accent-2);
+  border-radius: 99px;
+}
+.ik-about-me-card__tagline { margin: 4px 0 12px; font-style: italic; font-size: 17px; }
+.ik-about-me-card__facts {
+  margin: 0 0 12px;
+  padding: 8px 12px;
+  background: repeating-linear-gradient(transparent 0 25px, rgba(106, 76, 201, 0.25) 25px 26px);
+  border: 2px dashed var(--ik-accent-2);
+}
+.ik-about-me-card__facts div { display: flex; gap: 8px; line-height: 26px; font-size: 16px; }
+.ik-about-me-card__facts dt {
+  flex: 0 0 52px;
+  font-weight: bold;
+  text-transform: uppercase;
+  font-size: 12px;
+  letter-spacing: 0.1em;
+  color: var(--ik-accent);
+}
+.ik-about-me-card__facts dd { margin: 0; }
+.ik-about-me-card__blurb { margin: 0 0 14px; line-height: 1.55; font-size: 17px; }
+.ik-about-me-card__chips {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 6px;
+  margin: 0 0 14px;
+  padding: 0;
+  list-style: none;
+}
+.ik-about-me-card__chips li {
+  padding: 3px 10px;
+  font-size: 13px;
+  background: var(--ik-chip-bg);
+  border: 2px solid var(--ik-accent-2);
+  border-radius: 99px;
+}
+.ik-about-me-card__links { margin: 0; display: flex; flex-wrap: wrap; gap: 8px; }
+.ik-about-me-card__links a {
+  padding: 4px 12px;
+  color: #fff;
+  font-weight: bold;
+  text-decoration: none;
+  background: var(--ik-accent);
+  border: 2px solid var(--ik-border);
+  box-shadow: 3px 3px 0 var(--ik-shadow);
+}
+.ik-about-me-card__links a:hover,
+.ik-about-me-card__links a:focus-visible {
+  background: var(--ik-accent-2);
+  outline: 3px solid var(--ik-border);
+  outline-offset: 2px;
+}
+@media (max-width: 420px) {
+  .ik-about-me-card__body { padding: 14px; }
+  .ik-about-me-card__photo { flex-basis: 160px; }
+}

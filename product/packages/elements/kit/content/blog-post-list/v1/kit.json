@@ -1,0 +1,11 @@
+{
+  "commit": "08e5b103c4274ad6b484fb1ab665cbbca6f38b04",
+  "files": {
+    "README.md": "0ffd1da4b882ecb74a43929f828b3203c3496f4f1fe35a830f17f2e16c79d6cd",
+    "index.html": "827c4f0b59f9775c75b1cf04404fbfb6c031a6a4303c20c3b1900e5aef04b837",
+    "meta.json": "1a25f3d4ac6f7bc1d490d215ba5894ce66add0cb459b03b72433abb93adf4ea2",
+    "script.js": "c4e36a04e81e8429664c699af461cb371af1a0e7fea978bebdeb4f66bfb39fb6",
+    "style.css": "165195b465187360af87df1a3cdac87d92928447bb5de4c356ad701934c04aa2"
+  },
+  "path": "components/content/blog-post-list"
+}

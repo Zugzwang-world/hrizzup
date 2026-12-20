@@ -1,0 +1,11 @@
+{
+  "commit": "08e5b103c4274ad6b484fb1ab665cbbca6f38b04",
+  "files": {
+    "README.md": "be56b08997b72f169f2ec91073f67c4d1b6fa5b7fd0ac3c12b63a387cc8e23e6",
+    "index.html": "0f757398d8ec15bdba635eb821735c7cc76937e5b48b9a05e701bbcb12c3042a",
+    "meta.json": "c26238dd1fcf2370b3583e857f21823723ee10fc1193a65ad91bf2741558ca18",
+    "script.js": "f68d2a8fc4e22e0320887dd5ef2e3d2e20f706d10e4d52ca1485b8cf2179188c",
+    "style.css": "7d8cd128f070f481f21c41c317cb501e6957392b67cd36f3ab020de3154e26ed"
+  },
+  "path": "components/widgets/moon-phase"
+}

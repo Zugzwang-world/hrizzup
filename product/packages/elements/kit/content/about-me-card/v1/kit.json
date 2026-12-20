@@ -1,0 +1,10 @@
+{
+  "commit": "08e5b103c4274ad6b484fb1ab665cbbca6f38b04",
+  "files": {
+    "README.md": "ea5f9d654459a97303a1e371bdb1aa412dffc29d462d3cba47ade9cdcf0cebaf",
+    "index.html": "c37b715a76aec66de02eb5e24c673e028e3a7ff7e7a5333ff3c4562ca5ea3d18",
+    "meta.json": "8aa67fbcdf83d4c8308282a41175cf36214b158ffa9ba0883ad4ef7a783627b9",
+    "style.css": "070417bee6187d53817a534a54f4b1bec3b9bcd95073a444f2aa69ecb3df27f1"
+  },
+  "path": "components/content/about-me-card"
+}

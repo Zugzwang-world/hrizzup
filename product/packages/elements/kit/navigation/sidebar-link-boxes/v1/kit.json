@@ -1,0 +1,10 @@
+{
+  "commit": "08e5b103c4274ad6b484fb1ab665cbbca6f38b04",
+  "files": {
+    "README.md": "a8499f962a1b43477be8e0767cc58a05fa28dbbd225dbd65a9c0333d2c951c1f",
+    "index.html": "1ac9f4d5c24bdcd428f3c7c51e17a6c16d31c6b182529331377b25d29b9db839",
+    "meta.json": "405b1f65e660b0d908e43ba68305bce9147903767900327730e3fa9ac6fc2500",
+    "style.css": "7b0117cfca95478b124e35dea7c84d41bcdc6736cfa8a3623829045ef2c5c93f"
+  },
+  "path": "components/navigation/sidebar-link-boxes"
+}

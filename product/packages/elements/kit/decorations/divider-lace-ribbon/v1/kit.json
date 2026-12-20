@@ -1,0 +1,10 @@
+{
+  "commit": "08e5b103c4274ad6b484fb1ab665cbbca6f38b04",
+  "files": {
+    "README.md": "1b12c3ca79584378564ef0f1b76c7416ffbbc0291a40b0916d4122c37421aba6",
+    "index.html": "2994f90eb0b5b9118b1b0e6c0421dd7880d44ffaed915c1e53211982f8a85239",
+    "meta.json": "e86c2876f20e4fa963d52c9efb8b77f4c79df0fbf795bcda7fdc129f4f0aa737",
+    "style.css": "0a831f3858f5bbb880c409b3a34d27d782e89f91c0f15c1b297e792aeaf81db5"
+  },
+  "path": "components/decorations/divider-lace-ribbon"
+}

@@ -1,0 +1,58 @@
+{
+  "id": "navigation/sidebar-link-boxes",
+  "name": "Sidebar link boxes",
+  "category": "navigation",
+  "pattern": "sidebar-link-boxes",
+  "summary": "A stack of titled, colour-coded boxes each holding a short list of links, for a personal-site sidebar.",
+  "tags": ["sidebar", "links", "boxes", "navigation", "list"],
+  "aesthetics": ["kawaii", "handmade", "web1"],
+  "provenance": "common-pattern",
+  "sources": [],
+  "tokens": {
+    "--ik-font": "font",
+    "--ik-box-bg": "box fill",
+    "--ik-box-border": "box border and shadow colour",
+    "--ik-title-bg": "title bar colour",
+    "--ik-title-text": "title text colour",
+    "--ik-link": "link text colour",
+    "--ik-link-hover-bg": "link hover and current fill",
+    "--ik-bullet": "bullet character",
+    "--ik-width": "sidebar width"
+  },
+  "slots": ["box titles", "link labels", "link hrefs"],
+  "js": false,
+  "motion": "none",
+  "a11y": "Each box is a labelled nav landmark with a real list of links, aria-current marks the current page, and focus is visible.",
+  "seen_on": [
+    {
+      "site": "dimden.neocities.org",
+      "url": "https://dimden.neocities.org/",
+      "note": "Navigation titled Stars with a warp-star image and links."
+    },
+    {
+      "site": "freckleskies.neocities.org",
+      "url": "https://freckleskies.neocities.org/home",
+      "note": "Link rows labelled 'local folders:', 'external:' and 'shortcuts:' that read like directory listings."
+    },
+    {
+      "site": "philia995.neocities.org",
+      "url": "https://philia995.neocities.org/",
+      "note": "Nav grouped under three labels: sitely, personal and offsite, with sections such as commonplace, collections and film log."
+    },
+    {
+      "site": "vampirevalentine.neocities.org",
+      "url": "https://vampirevalentine.neocities.org/",
+      "note": "Three groups labelled me, you, links out; site pages split into about-me versus for-visitor pages."
+    },
+    {
+      "site": "14-4ml.net",
+      "url": "https://14-4ml.net/home.html",
+      "note": "Left column of ten items (about, music, updates, files, blog, cool sites, guestbook, contact, home, splash), each with a small icon, a lower-case label and a…"
+    },
+    {
+      "site": "antikrist.lol",
+      "url": "https://antikrist.lol/",
+      "note": "Vertical list of text links to home, about, blog, links, cliques, toybox, shrines, garden, sitemap."
+    }
+  ]
+}
