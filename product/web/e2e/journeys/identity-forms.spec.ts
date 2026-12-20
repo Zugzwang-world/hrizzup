@@ -27,7 +27,7 @@ import { type Engine, stagingKeys } from '../support/test-accounts.ts';
  * there is no edge (this Mac's `next start`) the cache words are skipped and the strict off-edge rule holds.
  *
  * Never present, in any read of either address and in the page's `identity_pages_get` answer after the hide: C's words and C's ID. The
- * text version and the API both say the account is unlisted (`Listed: no`, `X-Robots-Tag: noindex`; `noindex: true`).
+ * text version and the API both say the account is unlisted (`Listed: no`; `noindex: true`).
  *
  * Every name is the run's own (`run_…`), every account kept, as every run account is. Only calls and reads over HTTP, so it is
  * `@api-only` and runs once, in Chromium; it is skipped on production, where identity doesn't exist until launch, and on staging, whose
@@ -85,9 +85,7 @@ const FORMS: readonly Form[] = [
     keepsNotFound: true,
     unlisted: (read) => {
       expect(read.text, 'the text version says the account is unlisted').toContain('Listed: no');
-      expect(read.headers['x-robots-tag'], 'and asks to be kept out of results').toContain(
-        'noindex',
-      );
+      // The `x-robots-tag` isn't checked: every preview answers `noindex` (`next.config.ts`), so T32's unit test proves the route's own.
     },
   },
   {

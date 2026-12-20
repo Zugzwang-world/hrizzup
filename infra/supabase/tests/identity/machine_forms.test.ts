@@ -18,11 +18,14 @@ import { pageText } from '../../../../product/web/lib/identity/forms/text.ts';
  * builders (`forms/text.ts`, `forms/jsonld.ts`, `forms/read.ts`, the ones the text route, the page's JSON-LD and the API's two reads call)
  * run on the real answers of `identity.public_page` and `identity.directory`, for every view of a business account that has a second member.
  *
- * The page: a root view showing element A, with B hidden, C for you only, D removed before the publish; a listed view `work` with G; an
- * unlisted view `secret` with E; and F added after the publish, so it is in the draft and never live. Every word is unique to its element
- * (`A-…`, `B-…`), so a leak is found by its text. A second business account is unlisted and published. Then:
+ * The page: a root view showing element A, with B hidden, C for you only; D and H, both shown in the first publish, then D removed and H
+ * switched to for-you (with `update_element`, the call the app makes) before the second; a listed view `work` with G; an unlisted view
+ * `secret` with E; and F added after the second publish, so it is in the draft and never live. So D is in the version history and was
+ * live, H was live and public in the first version, and neither is live now. Every word is unique to its element (`A-…`, `B-…`), so a
+ * leak is found by its text. A second business account is unlisted and published. Then:
  *
- * - no form of any view holds B's, C's, D's or F's words or IDs, or a member's sign-in ID or email;
+ * - no form of any view holds B's, C's, D's, F's or H's words or IDs, or a member's sign-in ID or email;
+ * - H, switched to for-you, is absent at once, before the publish that follows (data-model 4.11: "since the last Publish");
  * - A's words and ID are in the root view's forms, G's in `work`'s;
  * - E's words and ID, and the name `secret`, are in `secret`'s own forms only: never in the root's, `work`'s or the list's;
  * - the list holds the listed account and never the unlisted one;
@@ -30,8 +33,8 @@ import { pageText } from '../../../../product/web/lib/identity/forms/text.ts';
  *
  * It runs inside `@hrizzup/database#test:db`, after the pgTAP tests, on the same database; files run one after another
  * (vitest.config.ts). Every call goes through `@hrizzup/db`'s `transaction()`, as the app's role with the claims set. The sign-ins this
- * makes are deleted at the end, and with them every account they made (the backstop trigger). The root `turbo.json` lists the builders as
- * inputs of this task, so a change to them runs it again (`.github/scripts/test_tests_follow_packages.py`).
+ * makes are deleted at the end, and with them every account they made (the backstop trigger). The root `turbo.json` lists the builders,
+ * the answer types and `times.ts` as inputs of this task, so a change to them runs it again (`.github/scripts/test_tests_follow_packages.py`).
  */
 
 const address = process.env.TEST_DATABASE_URL;
@@ -126,9 +129,15 @@ function formsOf(answer: PublicPageAnswer): { text: string; jsonld: string; read
 type Fixture = {
   name: string;
   members: { id: string; email: string }[];
-  words: Record<'a' | 'b' | 'c' | 'd' | 'e' | 'f' | 'g', string>;
-  ids: Record<'a' | 'b' | 'c' | 'd' | 'e' | 'f' | 'g', string>;
+  words: Record<'a' | 'b' | 'c' | 'd' | 'e' | 'f' | 'g' | 'h', string>;
+  ids: Record<'a' | 'b' | 'c' | 'd' | 'e' | 'f' | 'g' | 'h', string>;
   other: { name: string; word: string };
+  /** The root view's forms after the first publish, while D and H were live and public: they prove the later absences mean something. */
+  firstPublish: string;
+  /** The root view's forms after H was switched to for-you and before the publish that follows. */
+  switched: string;
+  /** How many published versions of the page hold D's ID, and how many of those the live one is (0 or 1). */
+  history: { holdingD: number; liveHoldsD: boolean };
 };
 
 let fixture: Fixture;
@@ -164,6 +173,7 @@ beforeAll(async () => {
     e: `E-${hex()}`,
     f: `F-${hex()}`,
     g: `G-${hex()}`,
+    h: `H-${hex()}`,
   };
   const link = async (slug: string, title: string, listed: boolean): Promise<string> =>
     (
@@ -191,6 +201,10 @@ beforeAll(async () => {
         ['', '', '', '', '', '::jsonb'],
       )
     ).element.id;
+  const publishNow = async (): Promise<void> => {
+    const draft = await call<{ page: { draft_revision: number } }>(owner.id, 'draft', [pageId]);
+    await call(owner.id, 'publish', [randomUUID(), pageId, draft.page.draft_revision]);
+  };
   const ids = {
     a: await add(ABOUT, 'for_visitors', { name: words.a }, made.root_link.id),
     b: await add(ABOUT, 'for_visitors', { name: words.b }, made.root_link.id),
@@ -198,14 +212,32 @@ beforeAll(async () => {
     d: await add(ABOUT, 'for_visitors', { name: words.d }, made.root_link.id),
     e: await add(ABOUT, 'for_visitors', { name: words.e }, secret),
     g: await add(ABOUT, 'for_visitors', { name: words.g }, work),
+    h: await add(ABOUT, 'for_visitors', { name: words.h }, made.root_link.id),
     f: '',
   };
   await call(owner.id, 'set_shown', [randomUUID(), ids.b, false]);
+  // The first publish: D and H are live and public in it.
+  await publishNow();
+  const firstPublish = JSON.stringify(Object.values(formsOf(await visible(name, null))));
+  // Then D is removed and H is switched to for-you (a new element has revision 1), and the second publish follows.
   await call(owner.id, 'remove_element', [randomUUID(), ids.d]);
-  const draft = await call<{ page: { draft_revision: number } }>(owner.id, 'draft', [pageId]);
-  await call(owner.id, 'publish', [randomUUID(), pageId, draft.page.draft_revision]);
-  // After the publish: in the draft only, never live.
+  await call(
+    owner.id,
+    'update_element',
+    [randomUUID(), ids.h, 1, JSON.stringify({ kind: 'for_you' })],
+    ['', '', '', '::jsonb'],
+  );
+  // A live element switched to for-you is withheld at once, before any publish (data-model 4.11).
+  const switched = JSON.stringify(Object.values(formsOf(await visible(name, null))));
+  await publishNow();
+  // After the second publish: F is in the draft only, never live.
   ids.f = await add(ABOUT, 'for_visitors', { name: words.f }, made.root_link.id);
+  const { rows: held } = await admin.query<{ holding: number; live: boolean }>(
+    `select count(*)::int as holding, coalesce(bool_or(v.id = p.live_version_id), false) as live
+     from identity.page_versions v join identity.pages p on p.id = v.page_id
+     where v.page_id = $1 and v.snapshot::text like '%' || $2 || '%'`,
+    [pageId, ids.d],
+  );
 
   // A second account, unlisted and published: it is in no list.
   const stranger = await signIn('stranger');
@@ -247,6 +279,9 @@ beforeAll(async () => {
     words,
     ids,
     other: { name: otherName, word: otherWord },
+    firstPublish,
+    switched,
+    history: { holdingD: held[0]?.holding ?? 0, liveHoldsD: held[0]?.live ?? false },
   };
 });
 
@@ -283,12 +318,41 @@ describe('the machine forms, built from the database’s own answers', () => {
     expect(work.text, "the root's element is not on another view").not.toContain(fixture.words.a);
   });
 
-  it('never hold what is hidden, for you, removed or not yet published, or who the members are', async () => {
+  it('had D and H live and public in the first publish, and D is in the version history only, so their absence below is earned', () => {
+    for (const shown of ['d', 'h'] as const) {
+      expect(fixture.firstPublish, `${shown}'s words, live in the first version`).toContain(
+        fixture.words[shown],
+      );
+      expect(fixture.firstPublish, `${shown}'s ID, live in the first version`).toContain(
+        fixture.ids[shown],
+      );
+    }
+    expect(fixture.history.holdingD, 'a published version holds D').toBeGreaterThanOrEqual(1);
+    expect(fixture.history.liveHoldsD, 'but the live version does not').toBe(false);
+  });
+
+  it('withhold an element switched to for-you at once, before the next publish, and after it', async () => {
+    expect(fixture.switched, 'H, still in the live version, is withheld').not.toContain(
+      fixture.words.h,
+    );
+    expect(fixture.switched).not.toContain(fixture.ids.h);
+    expect(fixture.switched, "the page itself is still there: A's words").toContain(
+      fixture.words.a,
+    );
+    for (const slug of [null, 'work', 'secret']) {
+      for (const [form, text] of Object.entries(formsOf(await visible(fixture.name, slug)))) {
+        expect(text, `${slug ?? '(root)'} ${form}: H's words`).not.toContain(fixture.words.h);
+        expect(text, `${slug ?? '(root)'} ${form}: H's ID`).not.toContain(fixture.ids.h);
+      }
+    }
+  });
+
+  it('never hold what is hidden, for you, removed or switched since, not yet published, or who the members are', async () => {
     for (const slug of [null, 'work', 'secret']) {
       const forms = formsOf(await visible(fixture.name, slug));
       for (const [form, text] of Object.entries(forms)) {
         const where = `${slug ?? '(root)'} ${form}`;
-        for (const never of ['b', 'c', 'd', 'f'] as const) {
+        for (const never of ['b', 'c', 'd', 'f', 'h'] as const) {
           expect(text, `${where}: ${never} words`).not.toContain(fixture.words[never]);
           expect(text, `${where}: ${never} ID`).not.toContain(fixture.ids[never]);
         }

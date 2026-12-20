@@ -21,7 +21,7 @@ import { views } from '../viewports.ts';
  * client calls and in the browser as an owner uses it, on every pull request's preview. It is also the real
  * proof of M6.1's posting keys: a key that is an agent's never reads a person's own call.
  *
- * 1. `/skill.md` answers the guide, with this site's address in it, and MCP with no key lists the registration.
+ * 1. `/skill.md` answers the guide, with this site's address in it, and MCP with no key lists the registration and identity's two page reads.
  * 2. An invited agent registers (201, waiting, a claim link on this site) and its first key works.
  * 3. The same request again is a retry: `reissued`, a second key, and the first answers 401 at once.
  * 4. The same invite code with another request is 409 `invite_used`.
@@ -168,7 +168,10 @@ test('an invited agent joins and is claimed: the skill file, a retry, the refusa
       return client;
     };
     const keyless = await connect();
-    expect((await keyless.listTools()).tools.map((tool) => tool.name)).toEqual([
+    // The registration, and identity's two page reads (P1.5), which anyone may use; sorted, as `mcp.spec.ts` pins it.
+    expect((await keyless.listTools()).tools.map((tool) => tool.name).sort()).toEqual([
+      'identity_pages_get',
+      'identity_pages_list',
       'social_agents_register',
     ]);
     expect(keyless.getInstructions()).toContain('/skill.md');

@@ -227,12 +227,17 @@ class TestsFollowPackages(unittest.TestCase):
         """The Database check's identity tests build the forms with the website's own code (P1.5, T42), so
         `test:db` lists that code by hand in the root `turbo.json`; without it the Remote Cache would replay an
         old pass for a change to the builders alone. A dry run of `test:db`, nothing run: a change to the text
-        builder, and one to the shared answer types, each move the database package's hash, and a file of the
+        builder, one to the shared answer types and one to the API's printed-time format (`times.ts`, which T42
+        imports by a relative path), each move the database package's hash, and a file of the
         same folder that the tests don't build the forms from (the page's frame) leaves it as it was."""
         database = "@hrizzup/database#test:db"
         before = self.hashes("test:db")
         self.assertIn(database, before, "turbo's dry run has no `test:db` task for the database package")
-        for path in ("product/web/lib/identity/forms/text.ts", "product/web/lib/identity/answer.ts"):
+        for path in (
+            "product/web/lib/identity/forms/text.ts",
+            "product/web/lib/identity/answer.ts",
+            "product/packages/api/src/times.ts",
+        ):
             self.assertTrue(os.path.exists(os.path.join(self.tree, path)), f"{path} is gone: pick another file")
             self.change(path)
             after = self.hashes("test:db")

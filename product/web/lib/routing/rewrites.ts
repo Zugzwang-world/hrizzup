@@ -27,7 +27,10 @@ export const NOT_A_USERNAME =
   '(?!(?:_next|_vercel)(?:/|$))(?!(?=[A-Za-z0-9_]*[A-Za-z])(?![A-Za-z0-9_]*__)[A-Za-z0-9][A-Za-z0-9_]{1,28}[A-Za-z0-9](?:/|$))[^/]+';
 
 /**
- * The two rewrites that send an address that can't be a username to `NO_SUCH_PAGE`: one part, and one part followed by a second.
+ * The three rewrites that send an address that can't be a username to `NO_SUCH_PAGE`: one part, one part followed by a second, and
+ * one part followed by `text` and a third, the only three-part address a route answers (`app/[username]/text/[link]`, a function
+ * for any first part, so `/a.b/text/x` would store an untagged ISR 404; docs/design/pages.md, section 3.3). The two-part
+ * `/<not-a-username>/text` is the second rewrite's already. A username's `/pim/text/repairs` is none of them: its first part is a username.
  *
  * No source names a parameter (`/(${NOT_A_USERNAME})`, not `/:name(${NOT_A_USERNAME})`). Vercel's build appends every named source
  * parameter that the destination doesn't use to the destination's query, and sends it back as `x-nextjs-rewritten-query`; an unnamed
@@ -37,6 +40,7 @@ export const NOT_A_USERNAME =
 export const identityRewrites = () => [
   { source: `/(${NOT_A_USERNAME})`, destination: NO_SUCH_PAGE },
   { source: `/(${NOT_A_USERNAME})/([^/]+)`, destination: NO_SUCH_PAGE },
+  { source: `/(${NOT_A_USERNAME})/text/([^/]+)`, destination: NO_SUCH_PAGE },
 ];
 
 /** Every reserved word, as one alternation: `admin|api|…`. Each is `[a-z0-9_]`, so none needs escaping. */

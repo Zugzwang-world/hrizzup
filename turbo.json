@@ -33,7 +33,8 @@
         "$TURBO_ROOT$/product/web/scripts/pages/**",
         "$TURBO_ROOT$/product/web/scripts/seed-pages.ts",
         "$TURBO_ROOT$/product/web/lib/identity/forms/**",
-        "$TURBO_ROOT$/product/web/lib/identity/answer.ts"
+        "$TURBO_ROOT$/product/web/lib/identity/answer.ts",
+        "$TURBO_ROOT$/product/packages/api/src/times.ts"
       ],
       "outputs": [],
       "passThroughEnv": ["GITHUB_ACTIONS"]

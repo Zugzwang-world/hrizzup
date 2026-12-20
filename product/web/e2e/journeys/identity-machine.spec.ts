@@ -1,3 +1,4 @@
+import { randomUUID } from 'node:crypto';
 import { findRecord, resolveSettings, wordsOf } from '@hrizzup/elements';
 import { Client, StreamableHTTPClientTransport } from '@modelcontextprotocol/client';
 import { pageFiles } from '../../scripts/pages/index.ts';
@@ -19,7 +20,9 @@ import type { Engine } from '../support/test-accounts.ts';
  *    `elements_250`, read by name, asks for no indexing.
  * 2. **The text version, over plain HTTP** (a signed-out request, the preview's bypass only): `/pim.md` and `/pim/text` are the same
  *    Markdown, with the about card's words in a fenced block; `/roundabout_radio/repairs.md` is the view; `/elements_250.md` says it
- *    is not listed and carries `X-Robots-Tag: noindex`; `/nobody.md` is not found; `/Pim.md` is one 308 to `/pim.md`.
+ *    is not listed; `/nobody.md` (a reserved name) is the site's own 404, and a username-shaped name with no page is the text route's
+ *    own (`text/plain`, "No page at this address."); `/Pim.md` is one 308 to `/pim.md`. (The `X-Robots-Tag` is T32's to prove: a
+ *    preview adds `noindex` to everything.)
  * 3. **The page's HTML** names its text version (`<link rel="alternate" type="text/markdown">`) and holds one JSON-LD profile: a
  *    `Person` for `pim`, with the account's own ID from MCP; an `Organization` for `roundabout_radio`.
  *
@@ -228,10 +231,7 @@ describeApiOnly('the identity machine forms', () => {
       expect(text.headers['content-type']).toBe('text/markdown; charset=utf-8');
       expect(text.text.startsWith('# Pim Okonkwo-Reyes\n'), 'it starts with the name').toBe(true);
       expect(text.text).toContain('Listed: yes');
-      expect(
-        text.headers['x-robots-tag'],
-        'a listed, claimed page asks for indexing',
-      ).toBeUndefined();
+      // No `x-robots-tag` check: every preview answers `noindex, nofollow` (`next.config.ts`), so T32's unit test proves the route's own.
       expect(text.headers.link ?? '', 'its canonical page').toMatch(/\/pim>; rel="canonical"/);
       const aboutWords = wordsOfFile(expected[0] as PageElement);
       expect(
@@ -254,11 +254,20 @@ describeApiOnly('the identity machine forms', () => {
       const unlisted = await readOnce('/elements_250.md');
       expect(unlisted.status, '/elements_250.md').toBe(200);
       expect(unlisted.text).toContain('Listed: no');
-      expect(unlisted.headers['x-robots-tag'], 'an unlisted page is noindex').toContain('noindex');
+      // The header isn't checked either: a preview's own `noindex` would hide a missing one (T32 proves it).
 
+      // `nobody` is a reserved name, so it goes to the site's own HTML "Page not found" (design section 12, edge case 5).
       const nobody = await readOnce('/nobody.md');
       expect(nobody.status, '/nobody.md').toBe(404);
-      expect(nobody.headers['content-type']).toContain('text/plain');
+
+      // A username-shaped name with no page, made fresh for each run, reaches the text route's own 404.
+      const noPage = `zz_no_page_${randomUUID().replaceAll('-', '').slice(0, 8)}`;
+      const missing = await readOnce(`/${noPage}.md`);
+      expect(missing.status, `/${noPage}.md`).toBe(404);
+      expect(missing.headers['content-type'], 'the text route answers its own 404').toContain(
+        'text/plain',
+      );
+      expect(missing.text).toContain('No page at this address.');
 
       const capitals = await readOnce('/Pim.md');
       expect(capitals.status, '/Pim.md').toBe(308);
