@@ -171,6 +171,16 @@ export const record = {
       const tags = post.tags ?? [];
       if (new Set(tags).size < tags.length)
         problems.push({ path: `slots.posts[${i}].tags`, code: 'rule', rule: 'repeated_tag' });
+      // The kit's own filter row marks "show everything" with the tag `all`, so a post's tag `all` would draw two
+      // buttons with `data-tag="all"`, one of which shows everything.
+      tags.forEach((tag, j) => {
+        if (tag === 'all')
+          problems.push({
+            path: `slots.posts[${i}].tags[${j}]`,
+            code: 'rule',
+            rule: 'reserved_tag',
+          });
+      });
     });
     const distinct = new Set(posts.flatMap((post) => post.tags ?? []));
     if (distinct.size > 8)

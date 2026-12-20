@@ -13,6 +13,7 @@ import { fileURLToPath } from 'node:url';
 export const PACKAGE_ROOT = join(dirname(fileURLToPath(import.meta.url)), '..');
 export const KIT_ROOT = join(PACKAGE_ROOT, 'kit');
 export const GENERATED_ROOT = join(PACKAGE_ROOT, 'src', 'generated');
+export const RECORDS_ROOT = join(PACKAGE_ROOT, 'src', 'records');
 
 /** The kit's files an element is taken with, in the order they are listed. `preview.jpg` is never copied. */
 export const COPIED_FILES = [

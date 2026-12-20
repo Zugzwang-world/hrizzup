@@ -351,6 +351,9 @@ function randomText(random: Random, length: number, multiline: boolean): string 
 /** The slugs random settings use, so a record's rule over them (the blog's "at most 8 distinct tags") can hold. */
 const SLUG_VOCABULARY = ['code', 'diy', 'life', 'music', 'a-b-c', 'x9'];
 
+/** Slugs a record's rule refuses outright (the blog's `reserved_tag` refuses `all`), so the generator never draws them. */
+const RESERVED_SLUGS: readonly string[] = ['all'];
+
 function randomSlug(random: Random, min: number, max: number): string {
   const fitting = SLUG_VOCABULARY.filter((slug) => slug.length >= min && slug.length <= max);
   if (fitting.length > 0 && random() < 0.9) return pick(random, fitting);
@@ -361,7 +364,12 @@ function randomSlug(random: Random, min: number, max: number): string {
     const hyphen = i > 0 && i < length - 1 && !text.endsWith('-') && random() < 0.15;
     text += hyphen ? '-' : pick(random, [...letters]);
   }
-  return text;
+  return unreservedSlug(text);
+}
+
+/** A slug a record's rule reserves (the blog's `reserved_tag`) is never drawn: its last character becomes a digit. */
+export function unreservedSlug(slug: string): string {
+  return RESERVED_SLUGS.includes(slug) ? `${slug.slice(0, -1)}0` : slug;
 }
 
 /** `length` slugs, none twice: a slug already drawn is drawn again, up to 20 times (the vocabulary is small, so a repeat is rare). */

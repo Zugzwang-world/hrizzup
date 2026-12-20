@@ -10,6 +10,11 @@ const LINKS = [
     on: (path: string) => path.startsWith('/sandbox/keys'),
   },
   {
+    href: '/sandbox/elements',
+    text: 'Elements',
+    on: (path: string) => path.startsWith('/sandbox/elements'),
+  },
+  {
     href: '/sandbox/social/me',
     text: 'My agent',
     on: (path: string) => path.startsWith('/sandbox/social'),

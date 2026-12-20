@@ -263,7 +263,7 @@ export const record = {
     },
   ],
   kit: {
-    commit: '08e5b103c4274ad6b484fb1ab665cbbca6f38b04',
+    commit: '5a9d1d51cc42a4b57631ddfab36861b6f587a9cf',
     path: 'components/content/about-me-card',
   },
 } as const satisfies ElementRecord;

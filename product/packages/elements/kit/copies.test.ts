@@ -60,9 +60,23 @@ describe('the kit copies', () => {
     },
   );
 
-  it('all come from one kit commit, the one the design took them at', () => {
-    expect(new Set(copies.map((copy) => copy.kitJson.commit))).toEqual(
-      new Set(['08e5b103c4274ad6b484fb1ab665cbbca6f38b04']),
-    );
+  // The kit commit each copy was taken at, or last refreshed to (`kit take --refresh`, a look fix under the
+  // same version). A refresh moves one line here, with the copy's kit.json and its record; T3 ties the last two.
+  it('each come from the kit commit it was taken at, or refreshed to', () => {
+    const taken = '08e5b103c4274ad6b484fb1ab665cbbca6f38b04';
+    expect(
+      Object.fromEntries(
+        copies.map((copy) => [versionKey(copy.key, copy.version), copy.kitJson.commit]),
+      ),
+    ).toEqual({
+      'content/about-me-card@1': '5a9d1d51cc42a4b57631ddfab36861b6f587a9cf',
+      'content/blog-post-list@1': taken,
+      'decorations/divider-lace-ribbon@1': taken,
+      'navigation/animated-heading-link-boxes@1': taken,
+      'navigation/named-rooms-link-hub@1': taken,
+      'navigation/sidebar-link-boxes@1': taken,
+      'social/contact-bullet-row-envelope@1': taken,
+      'widgets/moon-phase@1': taken,
+    });
   });
 });

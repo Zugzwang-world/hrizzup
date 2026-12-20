@@ -66,6 +66,9 @@
 .ik-about-me-card__photo {
   margin: 0 auto;
   flex: 0 1 240px;
+  /* Keep the box only as tall as the photo, so the tilt turns about the
+     photo itself, not a box stretched to the text column's height. */
+  align-self: flex-start;
   text-align: center;
   transform: rotate(-2.5deg);
 }
