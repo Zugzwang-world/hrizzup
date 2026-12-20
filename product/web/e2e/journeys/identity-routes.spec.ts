@@ -2,7 +2,7 @@ import { readdirSync } from 'node:fs';
 import { fileURLToPath } from 'node:url';
 import { isUsernameShape } from '@hrizzup/core';
 import { expect, test } from '@playwright/test';
-import { APP_FILES, randomCapitals } from '../support/identity.ts';
+import { APP_FILES, describeRead, randomCapitals } from '../support/identity.ts';
 import { quiet } from '../support/quiet-request.ts';
 import { signedOutState } from '../support/states.ts';
 import { phone } from './phone.ts';
@@ -11,11 +11,13 @@ import { phone } from './phone.ts';
  * Journey: the identity pages' routes (docs/design/pages.md, section 10, T21; P1.4b), in Chromium and WebKit.
  *
  * 1. **Capitals go to the lower-case address with one `location`.** A random capitalisation of `roundabout_radio`, new each try and
- *    with at least one capital, is read twice without following the redirect: 308 to `/roundabout_radio`, on the first read
- *    (`x-vercel-cache: MISS`) and on the second (`HIT`), each with exactly one `location` value. `next start` repeats the header on
- *    a MISS (design, section 2, fact 3), so the count and the cache headers are asked only where Vercel serves the page; if Vercel
- *    passes two through, the fallback is section 3.1, rule 9 (the proxy answers capitals). In each engine, a browser opening another
- *    such capitalisation lands on `/roundabout_radio` with 200.
+ *    with at least one capital, is read without following the redirect: every read is a 308 to `/roundabout_radio`. Off Vercel
+ *    (`next start`) it is read twice. On Vercel it is read until the edge says `HIT`, at most 10 reads, 500 ms apart (as T19 reads
+ *    until a copy is the edge's: Vercel stores the 308 for a later request, which can come a moment after the answer): the first
+ *    read, and every read before the `HIT`, says `MISS`; some read says `HIT`; and every read has exactly one `location` value.
+ *    `next start` repeats the header on a MISS (design, section 2, fact 3), so the count and the cache headers are asked only
+ *    where Vercel serves the page. A failure lists each read's cache word, `x-vercel-id` and `age`. In each engine, a browser opening
+ *    another such capitalisation lands on `/roundabout_radio` with 200.
  * 2. **The site's own files still answer.** Every top-level entry of `app/` whose name can't be a username (found when the test runs:
  *    today `llms.txt`, `llms-full.txt`, `skill.md` and `sign-in-test`, and `/robots.txt` and `/icon.svg`, which the files `robots.ts` and
  *    `icon.svg` make) answers 200 with a body that isn't the "Page not found" page's. The rewrite that sends every address that
@@ -34,6 +36,17 @@ const environment = () => process.env.SCREEN_CHECK_ENVIRONMENT;
 const onVercel = () => environment() !== 'development';
 
 const APP = fileURLToPath(new URL('../../app', import.meta.url));
+const sleep = (ms: number) => new Promise<void>((resolve) => setTimeout(resolve, ms));
+
+/** One read of a capitalised address: its status, its `location` values, and what the edge said about its copy. */
+type CapitalsRead = {
+  n: number;
+  status: number;
+  values: string[];
+  cache: string | undefined;
+  id: string | undefined;
+  age: string | undefined;
+};
 /** The page both the capitals and the browser go to: a sample page that is always there (P1.4a's seed). */
 const PAGE = 'roundabout_radio';
 
@@ -59,41 +72,65 @@ test('capitals in an address go to the lower-case one, with one location, and th
     // A capitalisation of its own each try, so the first read is a MISS and a retry meets no copy of an earlier try's.
     const asked = `/${randomCapitals(PAGE)}`;
     expect(asked).not.toBe(`/${PAGE}`);
-    const reads = [];
-    for (const label of ['first', 'second']) {
+    const reads: CapitalsRead[] = [];
+    // Off Vercel, twice. On Vercel, until the edge says `HIT`, at most 10 times, 500 ms apart.
+    const most = onVercel() ? 10 : 2;
+    for (let n = 1; n <= most; n++) {
+      if (n > 1) await sleep(500);
       const answer = await quiet(anyone).get(asked, { maxRedirects: 0 });
-      const locations = answer
-        .headersArray()
-        .filter((header) => header.name.toLowerCase() === 'location');
+      const headers = answer.headers();
       reads.push({
-        label,
+        n,
         status: answer.status(),
-        values: locations.map((header) => header.value),
-        cache: answer.headers()['x-vercel-cache'],
+        values: answer
+          .headersArray()
+          .filter((header) => header.name.toLowerCase() === 'location')
+          .map((header) => header.value),
+        cache: headers['x-vercel-cache'],
+        id: headers['x-vercel-id'],
+        age: headers.age,
       });
+      if (onVercel() && headers['x-vercel-cache'] === 'HIT') break;
     }
+    const listed = reads
+      .map(
+        (found) =>
+          `${found.n}: ${describeRead(found)} (status ${found.status}, ${found.values.length} location)`,
+      )
+      .join('\n');
     for (const found of reads) {
-      expect(found.status, `${asked}, ${found.label} read`).toBe(308);
+      expect(found.status, `${asked}, read ${found.n}\n${listed}`).toBe(308);
       expect(
         found.values.length,
-        `${asked}, ${found.label} read: its location values`,
+        `${asked}, read ${found.n}: its location values\n${listed}`,
       ).toBeGreaterThan(0);
       for (const value of found.values) {
-        expect(new URL(value, base).pathname, `${asked}, ${found.label} read: location`).toBe(
+        expect(new URL(value, base).pathname, `${asked}, read ${found.n}: location`).toBe(
           `/${PAGE}`,
         );
       }
     }
     if (onVercel()) {
-      // Exactly one `location`, from the edge's copy as from the render that made it (a copy is made on the first read).
+      // Exactly one `location`, from the edge's copy as from the render that made it.
       for (const found of reads) {
         expect(
           found.values,
-          `${asked}, ${found.label} read: exactly one location value`,
+          `${asked}, read ${found.n}: exactly one location value\n${listed}`,
         ).toHaveLength(1);
       }
-      expect(reads[0]?.cache, `${asked}, first read`).toBe('MISS');
-      expect(reads[1]?.cache, `${asked}, second read`).toBe('HIT');
+      // The first read is a MISS (a capitalisation of its own, never read before), and so is every read until the edge has the copy.
+      expect(reads[0]?.cache, `${asked}, read 1 (the first)\n${listed}`).toBe('MISS');
+      const hit = reads.findIndex((found) => found.cache === 'HIT');
+      const before = hit === -1 ? reads : reads.slice(0, hit);
+      for (const found of before) {
+        expect(found.cache, `${asked}, read ${found.n} (before the first HIT)\n${listed}`).toBe(
+          'MISS',
+        );
+      }
+      expect(
+        hit,
+        `${asked}: no read of ${reads.length} said HIT, so the edge didn't keep the 308\n${listed}`,
+      ).toBeGreaterThan(-1);
     }
   } finally {
     await anyone.dispose();

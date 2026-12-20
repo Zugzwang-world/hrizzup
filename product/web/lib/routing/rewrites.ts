@@ -23,8 +23,29 @@ import { NO_SUCH_PAGE } from './no-such-page.ts';
 export const NOT_A_USERNAME =
   '(?!(?:_next|_vercel)(?:/|$))(?!(?=[A-Za-z0-9_]*[A-Za-z])(?![A-Za-z0-9_]*__)[A-Za-z0-9][A-Za-z0-9_]{1,28}[A-Za-z0-9](?:/|$))[^/]+';
 
-/** The two rewrites `next.config.ts` hands Next.js: one part, and one part followed by a second. */
+/**
+ * The two rewrites that send an address that can't be a username to `NO_SUCH_PAGE`: one part, and one part followed by a second.
+ *
+ * No source names a parameter (`/(${NOT_A_USERNAME})`, not `/:name(${NOT_A_USERNAME})`). Vercel's build appends every named source
+ * parameter that the destination doesn't use to the destination's query, and sends it back as `x-nextjs-rewritten-query`; an unnamed
+ * one adds nothing. An unknown address would then carry a header that the console's answer to a stranger can't (docs/design/pages-preview.md,
+ * section A.1). Next.js and Vercel match the two forms the same way, which `rewrites.test.ts` proves.
+ */
 export const identityRewrites = () => [
-  { source: `/:name(${NOT_A_USERNAME})`, destination: NO_SUCH_PAGE },
-  { source: `/:name(${NOT_A_USERNAME})/:link`, destination: NO_SUCH_PAGE },
+  { source: `/(${NOT_A_USERNAME})`, destination: NO_SUCH_PAGE },
+  { source: `/(${NOT_A_USERNAME})/([^/]+)`, destination: NO_SUCH_PAGE },
+];
+
+/**
+ * What `next.config.ts` hands Next.js as `afterFiles`: the hand-over first, then the identity rewrites.
+ *
+ * The hand-over, `NO_SUCH_PAGE` to itself, has one job: the console's gate (`proxy.ts`) answers a stranger with a rewrite to
+ * `NO_SUCH_PAGE`, and on Vercel a request that reaches a config rewrite gets the route header `x-nextjs-rewritten-path` that an unknown
+ * address gets from the identity rewrites. Passing the proxy's target through one rewrite gives it the same header, with the same value,
+ * from the same code, so the console's answer and an unknown address's are the same (docs/design/pages-preview.md, section A.2). It is
+ * first, so each path meets exactly one rewrite: `NO_SUCH_PAGE` has three parts, which no identity rewrite matches.
+ */
+export const afterFilesRewrites = () => [
+  { source: NO_SUCH_PAGE, destination: NO_SUCH_PAGE },
+  ...identityRewrites(),
 ];

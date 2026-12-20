@@ -5,7 +5,7 @@ import type { PublicPageAnswer } from './page.ts';
  * What the identity routes do, in order (docs/design/pages.md, section 3.1, rules 5 and 6, and section 7): production answers "not found"
  * before any read; capitals are a 308 with no read and no tag; an address that can't be a page is tagged with its name (when it has one)
  * and is "not found" with no read; a held name is tagged with both names and is a 307; a missing page is tagged and "not found"; a
- * found page is tagged for an hour and drawn; a failed read is never a "not found"; and the metadata reads nothing it need not.
+ * found page is tagged and drawn (every answer's copy lives the one edge life, which `tags.test.ts` holds, so `tagPage` is given tags only); a failed read is never a "not found"; and the metadata reads nothing it need not.
  * Next.js's own `notFound()`, `redirect()` and `permanentRedirect()` throw, as they do, so each is seen as the thing it throws.
  */
 
@@ -115,22 +115,22 @@ describe('the page', () => {
     expect(tag).not.toHaveBeenCalled();
   });
 
-  it('is "not found" for a link that can never be one, tagged with the name for a minute, with no read', async () => {
+  it('is "not found" for a link that can never be one, tagged with the name for the edge life, with no read', async () => {
     expect(await outcome('pim', 'Bad_Link')).toEqual({ kind: 'notFound' });
-    expect(tag).toHaveBeenCalledWith(['identity:name:pim'], 60);
+    expect(tag).toHaveBeenCalledWith(['identity:name:pim']);
     expect(order).toEqual(['tag', 'notFound']);
     expect(load).not.toHaveBeenCalled();
   });
 
-  it('is "not found" for a name that fits no shape, with a life of a minute and no tag, and no read', async () => {
+  it('is "not found" for a name that fits no shape, with no tag, and no read', async () => {
     expect(await outcome('a.b', null)).toEqual({ kind: 'notFound' });
     expect(await outcome('Pim', 'Bad_Link')).toEqual({ kind: 'notFound' });
-    expect(tag).toHaveBeenNthCalledWith(1, [], 60);
-    expect(tag).toHaveBeenNthCalledWith(2, [], 60);
+    expect(tag).toHaveBeenNthCalledWith(1, []);
+    expect(tag).toHaveBeenNthCalledWith(2, []);
     expect(load).not.toHaveBeenCalled();
   });
 
-  it('is a 307 to the new name (and link) for a held name, tagged with both names for a minute, after one read', async () => {
+  it('is a 307 to the new name (and link) for a held name, tagged with both names for the edge life, after one read', async () => {
     load.mockResolvedValue({ found: false, redirect: { username: 'new_name', link: 'repairs' } });
     expect(await outcome('old_name', 'repairs')).toEqual({
       kind: 'redirect',
@@ -138,28 +138,28 @@ describe('the page', () => {
     });
     expect(load).toHaveBeenCalledOnce();
     expect(load).toHaveBeenCalledWith('old_name', 'repairs');
-    expect(tag).toHaveBeenCalledWith(['identity:name:old_name', 'identity:name:new_name'], 60);
+    expect(tag).toHaveBeenCalledWith(['identity:name:old_name', 'identity:name:new_name']);
     expect(order).toEqual(['read', 'tag', 'redirect']);
   });
 
-  it('is "not found", tagged with the name for a minute, for every reason a page is missing', async () => {
+  it('is "not found", tagged with the name for the edge life, for every reason a page is missing', async () => {
     for (const reason of ['no_name', 'no_link', 'unpublished'] as const) {
       order.length = 0;
       tag.mockClear();
       load.mockResolvedValue({ found: false, reason });
       expect(await outcome('nobody', null), reason).toEqual({ kind: 'notFound' });
-      expect(tag).toHaveBeenCalledWith(['identity:name:nobody'], 60);
+      expect(tag).toHaveBeenCalledWith(['identity:name:nobody']);
       expect(order, reason).toEqual(['read', 'tag', 'notFound']);
     }
   });
 
-  it('is drawn when found, tagged with its name and account for an hour, tagged before it is drawn', async () => {
+  it('is drawn when found, tagged with its name and account for the edge life, tagged before it is drawn', async () => {
     load.mockResolvedValue(found());
     expect(await outcome('roundabout_radio', null)).toEqual({ kind: 'drawn' });
-    expect(tag).toHaveBeenCalledWith(
-      ['identity:name:roundabout_radio', `identity:acct:${ACCOUNT}`],
-      3600,
-    );
+    expect(tag).toHaveBeenCalledWith([
+      'identity:name:roundabout_radio',
+      `identity:acct:${ACCOUNT}`,
+    ]);
     expect(order).toEqual(['read', 'tag']);
   });
 

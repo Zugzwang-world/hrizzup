@@ -4,7 +4,7 @@ import { getPathMatch } from 'next/dist/shared/lib/router/utils/path-match.js';
 import { describe, expect, it } from 'vitest';
 import config from '../../next.config.ts';
 import { NO_SUCH_PAGE } from './no-such-page.ts';
-import { identityRewrites, NOT_A_USERNAME } from './rewrites.ts';
+import { afterFilesRewrites, identityRewrites, NOT_A_USERNAME } from './rewrites.ts';
 
 /**
  * Which addresses go to the site's "not found" page and which reach an identity page (docs/design/pages.md, section 3.3 and T6),
@@ -16,6 +16,11 @@ import { identityRewrites, NOT_A_USERNAME } from './rewrites.ts';
  *   which the manifest says is matched without regard to case (`caseSensitive: false`).
  *
  * Both ignore case and allow a trailing slash, and the two must agree on every address below.
+ *
+ * The sources name no parameter (docs/design/pages-preview.md, section A): Vercel's build appends every named source parameter to a
+ * rewrite's destination as a query, which it sends back as `x-nextjs-rewritten-query`, and the console's answer to a stranger
+ * has none. `the pattern` below proves every key is a number. The one hand-over rewrite, first in `afterFiles`, gives the proxy's
+ * target the route header an unknown address gets.
  */
 
 const rewrites = identityRewrites();
@@ -153,19 +158,92 @@ describe('three or more parts are never rewritten: no identity route answers the
 });
 
 describe('the pattern', () => {
-  it('is the one the rewrites are written from, and both sources use it', () => {
+  it('is the one the rewrites are written from, and both sources use it, with no parameter named', () => {
     expect(rewrites.map((rewrite) => rewrite.source)).toEqual([
-      `/:name(${NOT_A_USERNAME})`,
-      `/:name(${NOT_A_USERNAME})/:link`,
+      `/(${NOT_A_USERNAME})`,
+      `/(${NOT_A_USERNAME})/([^/]+)`,
     ]);
   });
 
-  it("is the website's configuration, with an expiry of an hour", () => {
+  it('names no parameter: every key Next.js reads from a source is a number, so Vercel appends no query', () => {
+    // A stranger's one-part address and two-part address, matched with the unnamed parameters kept.
+    const keysOf = (source: string, path: string): string[] => {
+      const matched = getPathMatch(source, { strict: true, sensitive: false })(path);
+      expect(matched, `${source} matches ${path}`).not.toBe(false);
+      return Object.keys(matched as Record<string, unknown>);
+    };
+    expect(keysOf(rewrites[0]?.source ?? '', '/wp-login.php')).toEqual(['0']);
+    expect(keysOf(rewrites[1]?.source ?? '', '/wp-login.php/x')).toEqual(['0', '1']);
+    // And on every stranger in the file's lists, whichever rewrite takes it: no key is a name.
+    for (const name of NOT_USERNAMES) {
+      for (const [index, path] of [`/${name}`, `/${name}/repairs`].entries()) {
+        const source = rewrites[index]?.source ?? '';
+        for (const key of keysOf(source, path))
+          expect(key, `${source} at ${path}`).toMatch(/^\d+$/);
+      }
+    }
+  });
+
+  it('sends every address to exactly NO_SUCH_PAGE, with no query', () => {
+    for (const rewrite of afterFilesRewrites()) {
+      expect(rewrite.destination).toBe(NO_SUCH_PAGE);
+      expect(rewrite.destination).not.toContain('?');
+    }
+  });
+});
+
+describe("the website's configuration", () => {
+  it('has an expiry of an hour, and its `afterFiles` are the hand-over then the identity rewrites', async () => {
     expect(config.expireTime).toBe(3600);
-    return expect(config.rewrites?.()).resolves.toEqual({
+    await expect(config.rewrites?.()).resolves.toEqual({
       beforeFiles: [],
-      afterFiles: identityRewrites(),
+      afterFiles: afterFilesRewrites(),
       fallback: [],
     });
+    expect(afterFilesRewrites()).toEqual([
+      { source: NO_SUCH_PAGE, destination: NO_SUCH_PAGE },
+      ...identityRewrites(),
+    ]);
+  });
+
+  it('puts the hand-over first, so every path meets one rewrite', () => {
+    const [handOver, ...rest] = afterFilesRewrites();
+    expect(handOver).toEqual({ source: NO_SUCH_PAGE, destination: NO_SUCH_PAGE });
+    expect(rest).toEqual(identityRewrites());
+  });
+
+  it("hands over NO_SUCH_PAGE, in any letter case, and nothing in this file's lists", () => {
+    const handOver = afterFilesRewrites()[0] as { source: string; destination: string };
+    const viaRouter = (path: string) =>
+      getPathMatch(handOver.source, {
+        strict: true,
+        removeUnnamedParams: true,
+        sensitive: false,
+        regexModifier: (regex) => modifyRouteRegex(regex),
+      })(path) !== false;
+    const viaManifest = (path: string) =>
+      new RegExp(buildCustomRoute('rewrite', { ...handOver }).regex, 'i').test(path);
+    for (const path of [NO_SUCH_PAGE, `${NO_SUCH_PAGE}/`, NO_SUCH_PAGE.toUpperCase()]) {
+      expect(viaRouter(path), `next start: ${path}`).toBe(true);
+      expect(viaManifest(path), `Vercel's routes manifest: ${path}`).toBe(true);
+    }
+    const addresses = [
+      ...USERNAMES.flatMap((name) => [`/${name}`, `/${name}/repairs`]),
+      ...NOT_USERNAMES.flatMap((name) => [`/${name}`, `/${name}/repairs`]),
+      '/a.b/x/y',
+      '/pim/repairs/more',
+      '/wp-content/uploads/a.php',
+      '/_/no-such',
+      '/_/no-such/page/more',
+    ];
+    for (const path of addresses) {
+      expect(viaRouter(path), `next start: ${path}`).toBe(false);
+      expect(viaManifest(path), `Vercel's routes manifest: ${path}`).toBe(false);
+    }
+  });
+
+  it('is not matched by an identity rewrite: NO_SUCH_PAGE has three parts', () => {
+    expect(routerRewrites(NO_SUCH_PAGE)).toBe(false);
+    expect(manifestRewrites(NO_SUCH_PAGE)).toBe(false);
   });
 });

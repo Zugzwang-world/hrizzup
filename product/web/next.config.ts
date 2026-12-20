@@ -1,6 +1,6 @@
 import type { NextConfig } from 'next';
 import { currentEnvironment } from './lib/env.ts';
-import { identityRewrites } from './lib/routing/rewrites.ts';
+import { afterFilesRewrites } from './lib/routing/rewrites.ts';
 
 const securityHeaders = [
   { key: 'X-Content-Type-Options', value: 'nosniff' },
@@ -37,9 +37,10 @@ const config: NextConfig = {
   // stay stale after a purge fails.
   expireTime: 3600,
   // An address that can't be a username never reaches the identity pages: it gets the site's own prebuilt "Page not found"
-  // (lib/routing/rewrites.ts). `afterFiles` runs after the site's static routes and files, before its dynamic routes.
+  // (lib/routing/rewrites.ts). `afterFiles` runs after the site's static routes and files, before its dynamic routes. Its first
+  // rewrite hands the console gate's own target on, so a stranger's answer from the gate matches an unknown address's.
   async rewrites() {
-    return { beforeFiles: [], afterFiles: identityRewrites(), fallback: [] };
+    return { beforeFiles: [], afterFiles: afterFilesRewrites(), fallback: [] };
   },
   async headers() {
     const headers = searchEnginesStayOut

@@ -4,7 +4,7 @@ import type { PublicPageAnswer } from './page.ts';
 
 /**
  * What a page's answer comes to (docs/design/pages.md, section 3.1, rule 5, and section 4, rules 5, 6 and 8; T3): the title on the
- * root and on another view, `noindex`, the tags and life, the redirect's target, and what the frame is given.
+ * root and on another view, `noindex`, the tags, the redirect's target, and what the frame is given.
  */
 
 const ACCOUNT = '019a6b3c-0000-7000-8000-000000000001';
@@ -92,10 +92,11 @@ describe('a found page', () => {
     ).toBe(true);
   });
 
-  it('is tagged with the name it was asked at and its account, and lives an hour', () => {
+  it('is tagged with the name it was asked at and its account, and carries no life of its own', () => {
     const model = page(pageModel('roundabout_radio', found()));
     expect(model.tags).toEqual(['identity:name:roundabout_radio', `identity:acct:${ACCOUNT}`]);
-    expect(model.life).toBe(3600);
+    // Every answer's copy lives the one edge life (`tags.test.ts`), so the model names none.
+    expect(model).not.toHaveProperty('life');
   });
 
   it('makes its metadata: the title, no description, and `noindex` only when it must', () => {
@@ -173,25 +174,23 @@ describe('a found page', () => {
 });
 
 describe('a page that is not there', () => {
-  it('is missing for every reason, tagged with the name for a minute', () => {
+  it('is missing for every reason, tagged with the name, for the edge life like every answer', () => {
     for (const reason of ['no_name', 'no_link', 'unpublished'] as const) {
       expect(pageModel('nobody', { found: false, reason }), reason).toEqual({
         kind: 'missing',
         tags: ['identity:name:nobody'],
-        life: 60,
       });
     }
   });
 });
 
 describe('a name a renamed account still holds', () => {
-  it("is a redirect to the account's current name, tagged with both names for a minute", () => {
+  it("is a redirect to the account's current name, tagged with both names, for the edge life", () => {
     expect(
       pageModel('old_name', { found: false, redirect: { username: 'new_name', link: null } }),
     ).toEqual({
       kind: 'redirect',
       tags: ['identity:name:old_name', 'identity:name:new_name'],
-      life: 60,
       target: '/new_name',
     });
   });

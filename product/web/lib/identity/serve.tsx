@@ -5,7 +5,7 @@ import { identityEnabled } from '@/lib/env.ts';
 import { Frame } from './frame.tsx';
 import { pageMetadata, pageModel } from './model.ts';
 import { loadPublicPage, parseAddress } from './page.ts';
-import { MISSING_LIFE_SECONDS, nameTag, tagPage } from './tags.ts';
+import { nameTag, tagPage } from './tags.ts';
 
 /**
  * What the two identity routes do (docs/design/pages.md, section 3.1, rules 5 and 6): `app/[username]/page.tsx` serves a root view
@@ -20,24 +20,26 @@ import { MISSING_LIFE_SECONDS, nameTag, tagPage } from './tags.ts';
  * 1. `identityEnabled()`, else `notFound()`, before anything else: production has no pages until launch, and its empty
  *    database is never asked.
  * 2. The address's own shape. Capitals in a name that is otherwise right: 308 to the lower-case address (`permanentRedirect`),
- *    with no tag and no read. An address that can't be a name or a slug: tagged with the name when the name part fits, for a
- *    minute, then `notFound()`, with no read.
+ *    with no tag and no read. An address that can't be a name or a slug: tagged with the name when the name part fits, then
+ *    `notFound()`, with no read.
  * 3. One read of `identity.public_page`. An exception propagates (a 500, which Vercel doesn't cache; a background refresh keeps
  *    the old copy): a failed read never becomes a "not found".
- * 4. A held name: tagged with both names, for a minute, then a 307 to the new name (and link).
- * 5. No page (`no_name`, `no_link`, `unpublished`): tagged with the name, for a minute, then `notFound()`.
- * 6. A page: tagged with the name and its account, for an hour, then drawn.
+ * 4. A held name: tagged with both names, then a 307 to the new name (and link).
+ * 5. No page (`no_name`, `no_link`, `unpublished`): tagged with the name, then `notFound()`.
+ * 6. A page: tagged with the name and its account, then drawn.
+ *
+ * Every tagged answer lives the same edge life (`PAGE_LIFE_SECONDS`, the site's `expireTime`), so none carries `stale-while-revalidate`.
  */
 export async function servePage(username: string, link: string | null): Promise<ReactElement> {
   if (!identityEnabled()) notFound();
   const address = parseAddress(username, link);
   if ('recase' in address) permanentRedirect(address.recase);
   if ('bad' in address) {
-    await tagPage(address.bad === null ? [] : [nameTag(address.bad)], MISSING_LIFE_SECONDS);
+    await tagPage(address.bad === null ? [] : [nameTag(address.bad)]);
     notFound();
   }
   const model = pageModel(address.name, await loadPublicPage(address.name, address.link));
-  await tagPage(model.tags, model.life);
+  await tagPage(model.tags);
   if (model.kind === 'redirect') redirect(model.target);
   if (model.kind === 'missing') notFound();
   return (
