@@ -4,7 +4,7 @@ The status of the new Hrizzup's build (PLAN.md, locked 19 December 2026). The fi
 
 ## Done
 
-- **The build team runs on the models the founder approved on 22 December 2026** ([#PRNUM](https://github.com/Zugzwang-world/hrizzup/pull/PRNUM)): Opus 5.6 builds, reviews and designs, Sonnet 5.6 scouts, and Fable 5.2 advises only when needed instead of at fixed moments. The check that holds the team as the founder set it (`test_role_team.py`) moved with it.
+- **The build team runs on the models the founder approved on 22 December 2026** ([#235](https://github.com/Zugzwang-world/hrizzup/pull/235)): Opus 5.6 builds, reviews and designs, Sonnet 5.6 scouts, and Fable 5.2 advises only when needed instead of at fixed moments. The check that holds the team as the founder set it (`test_role_team.py`) moved with it.
 - **The plan follows version 1 of the master blueprint** ([#234](https://github.com/Zugzwang-world/hrizzup/pull/234)), which the founder approved on 22 December 2026. PLAN.md section 4 has the new order and dates. TRACKER.md lists the phases in working order, the technical parts that are built ahead, and the new strand of creative works made with AI. The element rule now points to the library's own rules. No code changed.
 - **The first build is archived** in the repository `Zugzwang-world/hrizzup-v1` (the founder makes it private): all 214 commits of `main` and `staging`, with files identical to the original (checked 19 December 2026).
 - **P0.2, the retired scheduled jobs stop** ([#220](https://github.com/Zugzwang-world/hrizzup/pull/220)): seven Supabase Cron jobs unscheduled, the five functions only they ran dropped, `private.tidy()` and the two kept daily jobs (`cron-history`, `daily-tidy`).
