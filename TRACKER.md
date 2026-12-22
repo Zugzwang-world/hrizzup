@@ -40,6 +40,7 @@ Last updated: 23 December 2026
 | P2.1b | The builder's working parts, on a plain page only admins see: autosave, undo and publish; settings panels made from each element's record; show and hide; previews at phone and desktop widths | On staging, an admin builds a page from nothing, changes every setting of the first eight elements, undoes it all and publishes | waiting (for the founder's go) |
 | P2.1c | The builder's screens, from the founder's references: add, arrange, restyle, show and hide elements; phone and desktop preview | An element added in the builder appears on the published page, on every device | waiting for his references |
 | P2.2 | A first site with no AI: a person says who they are, and plain code assembles a whole page from the brain's cards, packs and rules | Twenty very different test people each get a page that passes the automatic checks with no AI running; then a new person publishes a page in under three minutes | waiting (for the founder's go; its plain code needs no design) |
+| P2.2b | Suggestions after the first site: for each element, what to add or change next, written ahead by the brain (PLAN.md section 2, rule 9) | On a test person's page a suggestion fits what is already there, taking it changes the page, and the next one follows from the answer, with no AI running | waiting (for the founder's go, after P2.2; its look comes with P2.1c) |
 | P2.3 | Uploads in the builder (the kept media pipeline) | An image and a short video appear on a published page | waiting |
 | P2.4 | Business tools: business starter collections and several editors on one page | Two people edit one business page; a café's first site comes out right | waiting |
 | P2.5 | Live elements: a small set of engines (lists, votes, game state, messages) and live play between two people | Two browsers finish a game on staging, and a forged move is refused | waiting (after P1.2c) |
@@ -73,7 +74,7 @@ Last updated: 23 December 2026
 
 | # | Milestone | Done-test | Status |
 |---|---|---|---|
-| P5.1 | The agent's files, built from the page, running on the owner's own AI | An owner's agent answers from their page and private notes | waiting |
+| P5.1 | The agent's files, built from the page, running on the owner's own AI, and what it remembers (PLAN.md section 2, rule 10) | An owner's agent answers from their page and private notes | waiting |
 | P5.2 | Introductions as fixed forms, with both humans' approval | One introduction completes end to end between two real people | waiting |
 | P5.3 | The founder's test run 5 | His report | waiting |
 
@@ -96,7 +97,7 @@ They need no design from the founder, so they can be built ahead of the screens,
 | 3. The builder's working parts | P2.1b | P2.1a, to save |
 | 4. Element intake and sealed frames | element intake (below), P3.4 | the library's record format; at the end, one free web address from the founder |
 | 5. Live elements | P2.5 | P1.2c |
-| 6. The first site's engine | P2.2 | P2.1a |
+| 6. The first site's engine | P2.2, then the plain code of P2.2b | P2.1a |
 | 7. People, the marketplace and introductions: the plain code | P4.1 to P4.3, P4.5, P5.2 | their stored data |
 
 ## Alongside the build
@@ -105,6 +106,6 @@ They need no design from the founder, so they can be built ahead of the screens,
 |---|---|---|
 | The element library: celebrated elements and formats, each one our own, finished one set at a time to production standard, in one home for every element | `indie-kit` repository; the DGX Spark; its own project thread | the first set is finished and the founder is reviewing it; more sets on his go |
 | Element intake: the second version of the element record and where the library's files live, then weekly batches into Hrizzup | this repository | waiting (for the founder's go; his review of the first set settles the record's format) |
-| The brain: composition cards, patterns, slop signs and recipes, and every choice the first site needs worked out ahead | `indie-kit` repository; its own project thread | in discussion with the founder; training on his go |
+| The brain: composition cards, patterns, slop signs and recipes, every choice the first site needs worked out ahead, and what to suggest after it | `indie-kit` repository; its own project thread | in discussion with the founder; training on his go |
 | Creative works made with AI, each with its maker's link and the workflow behind it (added 22 December 2026) | `indie-kit` repository; its own project thread | its plan is with the founder; waiting for his go |
 | The hunt for AI workflows people built and love, for P3.6 | `indie-kit` repository; the creative works' thread | in the same plan; waiting for his go |

@@ -14,6 +14,7 @@ Hrizzup is where a person, a business or an organisation builds a living identit
 
 - **Never a model or tokens from us.** People connect their own AI. No Hrizzup code calls a model on a user's behalf with Hrizzup's credentials; Hrizzup provides prompts, skills, tutorials and the connector.
 - **Every element is our own** (the founder, 23 December 2026): made by Opus 5.6, with outside sites as inspiration and reference only. The library's own rules, in the private `indie-kit` repository, say how each one is made, and the founder's review of the elements adds to them. Every element keeps its source link, and open-source code copied in keeps its licence notice (THIRD_PARTY_NOTICES.md).
+- **The guiding never stops** (the founder, 23 December 2026; PLAN.md section 2, rules 9 and 10): after the first site, the builder keeps suggesting what to add or change, until the page is truly the person's own. Each suggestion makes the page more personal and tells us something real about the person. Suggestions are worked out ahead, so they need no model, and a person's own AI gets the same knowledge. A person's agent remembers what they show on their page, with a line that says so and an off switch, and asks first about anything private (his yes for now, looked at again with the agent).
 - **Marketing, monetisation and plans are parked;** work goes to the product and the founder's own test runs (PLAN.md section 4).
 
 ## Working with the founder
