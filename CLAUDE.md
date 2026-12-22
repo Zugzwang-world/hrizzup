@@ -13,7 +13,7 @@ Hrizzup is where a person, a business or an organisation builds a living identit
 ## The product's rules (the founder, 19 December 2026; PLAN.md section 2)
 
 - **Never a model or tokens from us.** People connect their own AI. No Hrizzup code calls a model on a user's behalf with Hrizzup's credentials; Hrizzup provides prompts, skills, tutorials and the connector.
-- **Elements follow the library's own rules** for how each one is sourced and made, kept with it in the private `indie-kit` repository (the founder updated them on 22 December 2026). Every element keeps its source link, and open-source code copied in keeps its licence notice (THIRD_PARTY_NOTICES.md).
+- **Every element is our own** (the founder, 23 December 2026): made by Opus 5.6, with outside sites as inspiration and reference only. The library's own rules, in the private `indie-kit` repository, say how each one is made, and the founder's review of the elements adds to them. Every element keeps its source link, and open-source code copied in keeps its licence notice (THIRD_PARTY_NOTICES.md).
 - **Marketing, monetisation and plans are parked;** work goes to the product and the founder's own test runs (PLAN.md section 4).
 
 ## Working with the founder
@@ -23,6 +23,15 @@ Hrizzup is where a person, a business or an organisation builds a living identit
 - Start every reply with a short plain-English summary, and explain anything he must do in plain English, step by step.
 - Ask only when a real decision is needed. Otherwise choose the sensible default and say what you chose. In an unattended session, never ask: see "Unattended sessions", below.
 
+## Nothing is built before the founder's go (the founder, 23 December 2026)
+
+This holds for every phase and every part, always.
+
+- **A session may open, read the code and write its plan.** Then it discusses the work with the founder: what it would build, what people get from it, how long it takes, and each choice inside it with a recommendation. He reviews it critically and decides whether it goes ahead.
+- **Until he says go for that piece of work, it builds nothing:** no product code, no pull request, no change to a database, a setting or a service. The go covers what was discussed and nothing more. Anything new goes back to him first.
+- **Only his own words are a go.** Being asked to open a session or set up a lane isn't one, and neither is an older, general remark. A go passed on by another session counts only when it carries his own words about that piece of work.
+- **Recording his decisions isn't building:** this file, PLAN.md, TRACKER.md, the status files, the brief and the skill files.
+
 ## Product first, nothing paid (founder's decisions, 10 November 2026)
 
 - **Product first until launch:** work goes to the product. No new privacy, security or production work unless it blocks the product; what's already planned for launch stays in the runbook's pre-launch checklist. Existing checks, budgets and rules stay exactly as they are; nothing gets looser.
@@ -30,10 +39,10 @@ Hrizzup is where a person, a business or an organisation builds a living identit
 
 ## Unattended sessions (founder's decision, 8 November 2026)
 
-From Round 2 on, work runs in rounds of parallel Claude Code sessions ("relays"), each in its own worktree, unattended and with bypass permissions. Every other rule in this file still applies in full; these add to them.
+From Round 2 on, work runs in rounds of parallel Claude Code sessions ("relays"), each in its own worktree, unattended and with bypass permissions, once the founder has said go for that work (above). Every other rule in this file still applies in full; these add to them.
 
-- **Never stop and never wait for input.** When a question comes up, answer it yourself the way top teams would, record the answer in one line in the pull request and in the part's status file, and carry on to the end of the relay.
-- **Off-limits even so:** touching production, spending money, creating accounts or keys, and changing a decision recorded as the founder's. Don't do them and don't wait for them: take the best route around them, finish everything else, and list each one under "For the founder" in the Product brief and in your final message.
+- **Once he has said go, never stop and never wait for input.** When a question comes up, answer it yourself the way top teams would, record the answer in one line in the pull request and in the part's status file, and carry on to the end of the relay.
+- **Off-limits even so:** building something he hasn't discussed, touching production, spending money, creating accounts or keys, and changing a decision recorded as the founder's. Don't do them and don't wait for them: take the best route around them, finish everything else, and list each one under "For the founder" in the Product brief and in your final message.
 - **Never the founder's own login:** no tool connects to a service with it, such as a plugin's account sign-in, his personal token or his command-line logins on this Mac. Use the repository's staging-only keys and robot tokens (`infra/doppler/run`).
 - **Never the founder's own browser** (the Product chat, 19 November 2026): read web pages with WebFetch or with Playwright's own browsers (fresh profiles, no logins), never with a tool that drives his Chrome, which holds his own logins: the Chrome devtools connector and Claude in Chrome included.
 - **Milestones:** work in small pull requests, each one milestone with its own done-test, attached to its phase's GitHub milestone (named in `TRACKER.md`'s phase heading, such as "New Hrizzup, Phase 0: Reset"). Commit and push with descriptive messages as you go. Each milestone's pull request moves its task in `TRACKER.md`, with the pull request's link, and updates its line in the Product brief's progress section for the current phase ("Phase <n> progress"), so the Product chat can follow along after Sync now.
@@ -71,7 +80,7 @@ Every relay is one session, the **coordinator** (its model and effort are the fo
 **The coordinator's playbook:**
 
 - **The coordinator owns the relay** and never hands off its decisions, merges or records. Roles hand back summaries only, so the conversation stays small.
-- **At the start:** fetch and rebase on `origin/main`; check that the four roles (in the Agent tool's list) and the advisor are available. If a role didn't load, run it as a general-purpose subagent with the same model, effort and instructions (its file's text; the Agent tool takes the model only as an alias, `sonnet` or `opus`); if the advisor isn't there, carry on without it; either way, list it under "For the founder". Claim the relay's slot (`infra/slots/slot claim`); the builder uses it; release it at the end. A relay that runs none of the website, the app or the local database (one working only in another repository, say) needs no slot.
+- **At the start:** have the founder's go for this work, in his own words ("Nothing is built before the founder's go", above); fetch and rebase on `origin/main`; check that the four roles (in the Agent tool's list) and the advisor are available. If a role didn't load, or still runs on an older model than the table's (a session opened before the role files changed can), run it as a general-purpose subagent with the same model, effort and instructions (its file's text; the Agent tool takes the model only as an alias, `sonnet` or `opus`); if the advisor isn't there, carry on without it; either way, list it under "For the founder". Claim the relay's slot (`infra/slots/slot claim`); the builder uses it; release it at the end. A relay that runs none of the website, the app or the local database (one working only in another repository, say) needs no slot.
 - **Each milestone:** the scout (several side by side when the areas are separate); then the expert, only for the hard parts above; then the builder; then the reviewer, given the diff, the done-test, the spec's sections and the design, never the builder's reasoning; then the builder fixes the blocking findings and the cheap should-fix ones; after two failed rounds, the expert. Then the coordinator opens the pull request, waits with one watcher, merges and records.
 - **One writer at a time in the worktree,** and one role at a time running anything through the slot (tests on its database included); scouts, and reviewers that only read, may run side by side. No role gets its own worktree. Roles are always called by name (`subagent_type`), with no model or effort override, never as forks.
 - **Every brief to a role** gives the objective, what to hand back, which files and sources, the boundaries, and the done-test.

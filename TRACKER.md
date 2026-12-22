@@ -2,11 +2,11 @@
 
 > This file shows where every milestone of [PLAN.md](PLAN.md) stands. Claude Code keeps it current: each milestone moves to "done" in the pull request that finishes it, with that pull request's link. Every milestone has a done-test, and every phase ends with the founder's own test run. The GitHub milestone for each phase groups its pull requests. The first build's tracker is kept as [docs/history/tracker-v1.md](docs/history/tracker-v1.md).
 
-Last updated: 22 December 2026
+Last updated: 23 December 2026
 
-**Status words:** `waiting` (not started), `building` (a pull request is open or being built), `done` (merged, with its done-test passed), `cut` (dropped, with a one-line reason).
+**Status words:** `waiting` (not started), `building` (a pull request is open or being built), `done` (merged, with its done-test passed), `cut` (dropped, with a one-line reason). Nothing moves to `building` before the founder has discussed it and said go (CLAUDE.md, "Nothing is built before the founder's go").
 
-**Working order** (PLAN.md section 4, approved 22 December 2026): P2, P4, P3, P5, P6. The phases keep the numbers they were locked with, so this page lists P4 before P3. The technical parts of all of them are built ahead, side by side: the table "The technical parts, built ahead" has the list.
+**Working order** (PLAN.md section 4, approved 22 December 2026): P2, P4, P3, P5, P6. The phases keep the numbers they were locked with, so this page lists P4 before P3. The technical parts of all of them can be built ahead, each on the founder's go: the table "The technical parts, built ahead" has the list.
 
 ---
 
@@ -26,7 +26,7 @@ Last updated: 22 December 2026
 | # | Milestone | Done-test | Status |
 |---|---|---|---|
 | P1.1 | The data model's design (the expert): accounts (person, business, organisation) and who may edit them, usernames, pages, element instances, links, show and hide, the machine-readable forms | Design note merged, with its rejected alternatives and the tests that must exist | done: [#226](https://github.com/Zugzwang-world/hrizzup/pull/226) |
-| P1.2 | The database for P1.1, in three pull requests that only add (design section 11): P1.2a accounts, people and names; P1.2b elements, links and publishing; P1.2c the shared store | The Database check proves every rule of the design | building: P1.2a done ([#227](https://github.com/Zugzwang-world/hrizzup/pull/227)), P1.2b done ([#228](https://github.com/Zugzwang-world/hrizzup/pull/228)); P1.2c is next (it can start now) |
+| P1.2 | The database for P1.1, in three pull requests that only add (design section 11): P1.2a accounts, people and names; P1.2b elements, links and publishing; P1.2c the shared store | The Database check proves every rule of the design | building: P1.2a done ([#227](https://github.com/Zugzwang-world/hrizzup/pull/227)), P1.2b done ([#228](https://github.com/Zugzwang-world/hrizzup/pull/228)); P1.2c is next, on the founder's go |
 | P1.3 | Elements in the repository: the indie kit's element contract, plus a first set from its starter collections | Each element renders alone, passes the screen check at every width, and keeps its source link | done, in two pull requests (design `docs/design/elements.md`): P1.3a the records and their validator ([#229](https://github.com/Zugzwang-world/hrizzup/pull/229)), P1.3b the elements on screen ([#230](https://github.com/Zugzwang-world/hrizzup/pull/230)) |
 | P1.4 | Public pages at `hrizzup.com/username`, served from the edge; show and hide; links | A hand-made personal page and a business page are live on staging and fit every screen | done, in two pull requests (design `docs/design/pages.md`, with `pages-speed.md` and `pages-preview.md`): P1.4a the write calls and the sample pages ([#231](https://github.com/Zugzwang-world/hrizzup/pull/231)), P1.4b the pages themselves ([#232](https://github.com/Zugzwang-world/hrizzup/pull/232)) |
 | P1.5 | The machine-readable identity: plain text, structured labels, `llms.txt`, MCP read tools | An agent reads a page through MCP and through its text version | done ([#233](https://github.com/Zugzwang-world/hrizzup/pull/233); design `docs/design/identity-machine.md`) |
@@ -36,10 +36,10 @@ Last updated: 22 December 2026
 
 | # | Milestone | Done-test | Status |
 |---|---|---|---|
-| P2.1a | The page calls: everything the builder does, through the typed API; a whole page written in one checked call; version history and restore | Everything the builder does can be done through the API, and any kept version can be restored | waiting (can start now) |
-| P2.1b | The builder's working parts, on a plain page only admins see: autosave, undo and publish; settings panels made from each element's record; show and hide; previews at phone and desktop widths | On staging, an admin builds a page from nothing, changes every setting of the first eight elements, undoes it all and publishes | waiting (can start now) |
+| P2.1a | The page calls: everything the builder does, through the typed API; a whole page written in one checked call; version history and restore | Everything the builder does can be done through the API, and any kept version can be restored | waiting (for the founder's go) |
+| P2.1b | The builder's working parts, on a plain page only admins see: autosave, undo and publish; settings panels made from each element's record; show and hide; previews at phone and desktop widths | On staging, an admin builds a page from nothing, changes every setting of the first eight elements, undoes it all and publishes | waiting (for the founder's go) |
 | P2.1c | The builder's screens, from the founder's references: add, arrange, restyle, show and hide elements; phone and desktop preview | An element added in the builder appears on the published page, on every device | waiting for his references |
-| P2.2 | A first site with no AI: a person says who they are, and plain code assembles a whole page from the brain's cards, packs and rules | Twenty very different test people each get a page that passes the automatic checks with no AI running; then a new person publishes a page in under three minutes | waiting (its plain code can start now) |
+| P2.2 | A first site with no AI: a person says who they are, and plain code assembles a whole page from the brain's cards, packs and rules | Twenty very different test people each get a page that passes the automatic checks with no AI running; then a new person publishes a page in under three minutes | waiting (for the founder's go; its plain code needs no design) |
 | P2.3 | Uploads in the builder (the kept media pipeline) | An image and a short video appear on a published page | waiting |
 | P2.4 | Business tools: business starter collections and several editors on one page | Two people edit one business page; a café's first site comes out right | waiting |
 | P2.5 | Live elements: a small set of engines (lists, votes, game state, messages) and live play between two people | Two browsers finish a game on staging, and a forged move is refused | waiting (after P1.2c) |
@@ -60,11 +60,11 @@ Last updated: 22 December 2026
 
 | # | Milestone | Done-test | Status |
 |---|---|---|---|
-| P3.1a | The remix engine: about ten named changes to a page, each checked against the element's record, described in plain English and undone in one step | Every change on the sample pages gives a valid page or a clear refusal, and undo gives back the exact page | waiting (can start now) |
+| P3.1a | The remix engine: about ten named changes to a page, each checked against the element's record, described in plain English and undone in one step | Every change on the sample pages gives a valid page or a clear refusal, and undo gives back the exact page | waiting (for the founder's go) |
 | P3.1b | A prompt and a short tutorial for each element (copy and paste) | A pasted result from a free AI lands as a working element | waiting (after P3.1a) |
 | P3.2 | The connector for building (MCP tools to read, preview, change and undo your page, with an MCP Apps panel), and its sign-in | A page is edited by talking to Claude and to ChatGPT | waiting (after P2.1a and P3.1a) |
 | P3.3 | OpenRouter sign-in and the builder's chat on the person's own credits | A chat in the builder changes an element, billed to the person | waiting |
-| P3.4 | Custom elements in sealed frames on a separate address | A hostile element can't reach its page's session or another page | waiting (can start now; the separate address comes at its end) |
+| P3.4 | Custom elements in sealed frames on a separate address | A hostile element can't reach its page's session or another page | waiting (for the founder's go; the separate address comes at its end) |
 | P3.5 | Remix with provenance, and the explore page | | cut: it became the marketplace, P4.5 (where the data model says P3.5, read P4.5) |
 | P3.6 | Workflows that a person's own AI keeps running with their page, each built and shown by us first | A person sets one up from our recipe, and it runs on their own AI without us | waiting |
 | P3.7 | The founder's test run 4 | His report | waiting |
@@ -87,9 +87,9 @@ Last updated: 22 December 2026
 
 ## The technical parts, built ahead
 
-They need no design from the founder, so they're built from 22 December to about 3 January, once he gives the go. Each row is one session. At most four run at once, and only the first changes the database. Each session moves its own milestones above.
+They need no design from the founder, so they can be built ahead of the screens, in about a week. He has set them aside for now, while he works on the elements, the brain and the creative works (23 December 2026). Each row is one session: it opens with a discussion, and it builds only once he has said go for it. At most four run at once, and only the first changes the database, so it's the one to discuss first. Each session moves its own milestones above.
 
-| Session | Builds | Waits for |
+| Session | Builds | Waits for, besides his go |
 |---|---|---|
 | 1. Back end | P2.1a, then P1.2c, then the stored data behind P2.3, P4.5, P4.1 to P4.3 and P5.2 | nothing |
 | 2. Remix engine and connector | P3.1a, P3.1b, P3.2 | P2.1a, for the connector's tools; at the end, one session on the founder's Mac to switch on staging's sign-in server |
@@ -103,8 +103,8 @@ They need no design from the founder, so they're built from 22 December to about
 
 | Strand | Where | Status |
 |---|---|---|
-| The element library: celebrated elements and formats, finished one set at a time to production standard, in one home for every element | `indie-kit` repository; the DGX Spark; its own project thread | running |
-| Element intake: the second version of the element record and where the library's files live, then weekly batches into Hrizzup | this repository | waiting (can start now; it takes its record format from the library) |
-| The brain: composition cards, patterns, slop signs and recipes, and every choice the first site needs worked out ahead | `indie-kit` repository; its own project thread | running |
-| Creative works made with AI, each with its maker's link and the workflow behind it (added 22 December 2026) | `indie-kit` repository; its own project thread | waiting for the founder's go |
-| The hunt for AI workflows people built and love, for P3.6 | `indie-kit` repository; its own project thread | waiting for the founder's go |
+| The element library: celebrated elements and formats, each one our own, finished one set at a time to production standard, in one home for every element | `indie-kit` repository; the DGX Spark; its own project thread | the first set is finished and the founder is reviewing it; more sets on his go |
+| Element intake: the second version of the element record and where the library's files live, then weekly batches into Hrizzup | this repository | waiting (for the founder's go; his review of the first set settles the record's format) |
+| The brain: composition cards, patterns, slop signs and recipes, and every choice the first site needs worked out ahead | `indie-kit` repository; its own project thread | in discussion with the founder; training on his go |
+| Creative works made with AI, each with its maker's link and the workflow behind it (added 22 December 2026) | `indie-kit` repository; its own project thread | its plan is with the founder; waiting for his go |
+| The hunt for AI workflows people built and love, for P3.6 | `indie-kit` repository; the creative works' thread | in the same plan; waiting for his go |

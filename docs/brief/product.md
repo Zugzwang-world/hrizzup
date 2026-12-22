@@ -2,7 +2,7 @@
 
 **This brief replaces Claude Code's report:** read it after **Sync now** instead of asking the founder for one, and attach the files under "Read for detail" from GitHub for more.
 
-> Rewritten 22 December 2026, after the founder approved version 1 of the master blueprint. PLAN.md wins any disagreement.
+> Rewritten 23 December 2026, after the founder's three decisions of that day. PLAN.md wins any disagreement.
 
 **Hrizzup** is where a person, a business or an organisation builds a living identity page in their own style, at `hrizzup.com/username`. They build it from a curated library of elements with step-by-step guidance, customise it with their own AI, and any platform or agent can read it. What is on a page places its owner in communities, and a light agent makes introductions. The first build (news, prediction markets, the Bitcoin perp) is retired and archived in the repository `hrizzup-v1`.
 
@@ -10,26 +10,27 @@
 
 - **The plan is approved.** Version 1 of the product is due by mid-February 2027: the website builder in people's hands, remixing with their own AI working, and the agent in beta.
 - **Phases 0 and 1 are built and on staging:** the reset; one account system for people, businesses and organisations; usernames; the first eight library elements; public pages at `hrizzup.com/username`; and a version of every page that AI agents read. Your test runs 0 and 1 are left.
-- **Phase 2 is open.** The technical parts that need no design from you come first, side by side. The builder's screens wait for your references.
+- **Nothing is being built.** You're discussing the elements, the brain and the creative works first. The technical parts and the builder's design are set aside until you open them, and each one starts only after you've discussed it and said go.
 - **Staging** (`staging.hrizzup.com`, Mumbai) also keeps the base: sign-in, keys, agents, invites, uploads, the admin console, the typed API, the MCP server and the app's sign-in shell. Production still shows the holding page.
 
 ## Phase 2 progress
 
-The technical parts start on your go. Each session keeps its own line here (TRACKER.md, "The technical parts, built ahead", has what each builds).
+All set aside until you open them. Each session then keeps its own line here (TRACKER.md, "The technical parts, built ahead", has what each builds).
 
-- **1. Back end:** ready to start. Next: the page calls (P2.1a), then the shared store (P1.2c).
-- **2. Remix engine and connector:** ready to start. Next: the remix engine (P3.1a). For you, at its end: one Claude Code session on your Mac, to switch on staging's sign-in server.
-- **3. The builder's working parts:** ready to start (P2.1b).
-- **4. Element intake and sealed frames:** ready to start (the element record, then P3.4). For you, at its end: one free web address.
-- **5 to 7. Live elements; the first site's engine; people, the marketplace and introductions:** about a day later, once the back end has what they need.
+- **1. Back end:** the one to discuss first, because the others build on it. The page calls (P2.1a), then the shared store (P1.2c).
+- **2. Remix engine and connector:** first the remix engine (P3.1a). For you, at its end: one Claude Code session on your Mac, to switch on staging's sign-in server.
+- **3. The builder's working parts** (P2.1b).
+- **4. Element intake and sealed frames:** also waits for your review of the first elements, which settles the element record. For you, at its end: one free web address.
+- **5 to 7. Live elements; the first site's engine; people, the marketplace and introductions:** also wait for the back end.
 
 ## Decisions in force
 
+- **Nothing is built before you've discussed it and said go,** always (23 December 2026). Only your own words are a go.
 - **The new product** (locked 19 December 2026) **and its order** (21 and 22 December): the website builder with no AI and the social side around it first, then people's own AI, then agents between people. The phases keep their numbers, so P4 comes before P3.
 - **Two kinds of AI:** remixing whenever a person wants, and workflows each person keeps running on their own AI systems, never ours.
 - **The marketplace:** find elements with their workflows, remix one, and place it on your page in one step, with credit that stays.
 - **Creative works made with AI** are a third strand beside the element library and the brain.
-- **How elements are sourced and made** follows the library's own rules, in the private `indie-kit` repository.
+- **Every element is our own, made by Opus 5.6** (23 December 2026), with outside sites as inspiration and reference only. Each remark from your review becomes a rule for the next ones.
 - **Never a model or tokens from Hrizzup.** People connect their own AI (copy-and-paste prompts, the connector, OpenRouter sign-in).
 - **Parked:** marketing, monetisation, free and paid plans.
 - **Every phase ends with your own test run,** from a test sheet in `docs/testing/`. Your report is the record.
@@ -37,12 +38,13 @@ The technical parts start on your go. Each session keeps its own line here (TRAC
 
 ## What changed in the latest session
 
-- **The plan follows the approved blueprint** ([#234](https://github.com/Zugzwang-world/hrizzup/pull/234)). PLAN.md has the new order and dates. TRACKER.md has milestones for the marketplace, live elements, the remix engine and workflows, and a list of the technical parts that can be built ahead with what each one waits for. No code changed.
-- **The build team moved to the models you approved** ([#235](https://github.com/Zugzwang-world/hrizzup/pull/235)): Opus 5.6 builds, reviews and designs, and Sonnet 5.6 scouts. Fable 5.2 now advises only when needed, where it used to be asked at fixed moments.
+- **Your three decisions of 23 December are in the plan and the working rules** ([#236](https://github.com/Zugzwang-world/hrizzup/pull/236)): your go before anything is built, elements of our own, and what is open for now. No code changed.
+- **The plan follows the approved blueprint** ([#234](https://github.com/Zugzwang-world/hrizzup/pull/234)): the new order and dates, and milestones for the marketplace, live elements, the remix engine and workflows.
+- **The build team moved to the models you approved** ([#235](https://github.com/Zugzwang-world/hrizzup/pull/235)): Opus 5.6 builds, reviews and designs, Sonnet 5.6 scouts, and Fable 5.2 advises only when needed.
 
 ## Open questions
 
-The first one waits for your answer. The build uses the recommendation on the others until you say otherwise.
+The first one waits for your answer. The others come up when we discuss the part they belong to, and nothing is built on them before you decide.
 
 - **How fast must a page update reach every visitor?** Our test promises 2 seconds. Vercel's page cache takes 1.0 to 2.1, so about one full check run in three fails at random, and nothing in our code can make it faster (`docs/design/pages-t19.md`). Recommendation: promise "within about 3 seconds". The alternative keeps 2 seconds by moving pages off that cache, a milestone of its own.
 - **Can visitors play and sign guestbooks without an account?** Recommendation: yes, behind the bot check.
@@ -57,6 +59,7 @@ The first one waits for your answer. The build uses the recommendation on the ot
 
 ## For the founder
 
+- **Open the technical parts when you're ready, the back end first.** Recommendation: by about 27 December. They take about a week, and each day later comes out of the time for the screens that follow.
 - **Bring your references for the builder by about 28 December,** starting with how it looks on a phone. The frame around a page comes next (column width, spacing, the name heading, the views list, dark mode).
 - **Your test runs 0 and 1:** `docs/testing/p0.md` (about 20 minutes) and `docs/testing/p1.md` (about 25), both on staging. What you find is fixed first.
 - **Decide by 20 January whether the first people start about 1 February, by invite.** Recommendation: yes. They need hrizzup.com itself, so it takes your "release" and two paid plans (Vercel Pro and Supabase Pro, about $45 a month in all).
@@ -69,10 +72,11 @@ The first one waits for your answer. The build uses the recommendation on the ot
 
 ## What's next
 
-1. The technical parts, on your go: four sessions first, then three, to about 3 January.
-2. The change to the 2-second test, once you answer.
-3. Your test runs 0 and 1.
-4. The builder's screens, from your references, then the first site with no AI.
+1. Your review of the first elements, with the talks on the brain and the creative works.
+2. The technical parts, once you open them: one discussion each, then building on your go, about a week in all.
+3. The change to the 2-second test, once you answer.
+4. Your test runs 0 and 1.
+5. The builder's screens, from your references, then the first site with no AI.
 
 ## Read for detail
 
