@@ -2,7 +2,7 @@
 
 **This brief replaces Claude Code's report:** read it after **Sync now** instead of asking the founder for one, and attach the files under "Read for detail" from GitHub for more.
 
-> Rewritten 23 December 2026, after the founder's three decisions of that day. PLAN.md wins any disagreement.
+> Rewritten 23 December 2026, after the founder's decisions of that day. PLAN.md wins any disagreement.
 
 **Hrizzup** is where a person, a business or an organisation builds a living identity page in their own style, at `hrizzup.com/username`. They build it from a curated library of elements with step-by-step guidance, customise it with their own AI, and any platform or agent can read it. What is on a page places its owner in communities, and a light agent makes introductions. The first build (news, prediction markets, the Bitcoin perp) is retired and archived in the repository `hrizzup-v1`.
 
@@ -10,18 +10,15 @@
 
 - **The plan is approved.** Version 1 of the product is due by mid-February 2027: the website builder in people's hands, remixing with their own AI working, and the agent in beta.
 - **Phases 0 and 1 are built and on staging:** the reset; one account system for people, businesses and organisations; usernames; the first eight library elements; public pages at `hrizzup.com/username`; and a version of every page that AI agents read. Your test runs 0 and 1 are left.
-- **Nothing is being built.** You're discussing the elements, the brain and the creative works first. The technical parts and the builder's design are set aside until you open them, and each one starts only after you've discussed it and said go.
+- **Nothing is being built.** You're discussing the elements, the brain and the creative works first. The technical parts and the builder's design are set aside until you open them.
 - **Staging** (`staging.hrizzup.com`, Mumbai) also keeps the base: sign-in, keys, agents, invites, uploads, the admin console, the typed API, the MCP server and the app's sign-in shell. Production still shows the holding page.
 
 ## Phase 2 progress
 
-All set aside until you open them. Each session then keeps its own line here (TRACKER.md, "The technical parts, built ahead", has what each builds).
+All seven technical parts are set aside until you open them. Each session then keeps its own line here (TRACKER.md, "The technical parts, built ahead", has what each builds).
 
-- **1. Back end:** the one to discuss first, because the others build on it. The page calls (P2.1a), then the shared store (P1.2c).
-- **2. Remix engine and connector:** first the remix engine (P3.1a). For you, at its end: one Claude Code session on your Mac, to switch on staging's sign-in server.
-- **3. The builder's working parts** (P2.1b).
-- **4. Element intake and sealed frames:** also waits for your review of the first elements, which settles the element record. For you, at its end: one free web address.
-- **5 to 7. Live elements; the first site's engine; people, the marketplace and introductions:** also wait for the back end.
+- **The back end is the one to discuss first,** because the others build on it: the page calls (P2.1a), then the shared store (P1.2c).
+- **Two parts end with a small step from you:** the remix engine and connector (one Claude Code session on your Mac), and element intake with sealed frames (one free web address). Intake also waits for your review of the first elements.
 
 ## Decisions in force
 
@@ -31,6 +28,7 @@ All set aside until you open them. Each session then keeps its own line here (TR
 - **The marketplace:** find elements with their workflows, remix one, and place it on your page in one step, with credit that stays.
 - **Creative works made with AI** are a third strand beside the element library and the brain.
 - **Every element is our own, made by Opus 5.6** (23 December 2026), with outside sites as inspiration and reference only. Each remark from your review becomes a rule for the next ones.
+- **The guiding never stops** (23 December 2026). After the first site, the builder keeps suggesting what to add or change, until the page is truly the person's own. Each suggestion also tells us something real about them, for the next one and, later, for their own agent. That agent remembers what they show on their page, with a line that says so and an off switch, and asks first about anything private (your yes for now; we look at it again with the agent).
 - **Never a model or tokens from Hrizzup.** People connect their own AI (copy-and-paste prompts, the connector, OpenRouter sign-in).
 - **Parked:** marketing, monetisation, free and paid plans.
 - **Every phase ends with your own test run,** from a test sheet in `docs/testing/`. Your report is the record.
@@ -38,24 +36,23 @@ All set aside until you open them. Each session then keeps its own line here (TR
 
 ## What changed in the latest session
 
-- **Your three decisions of 23 December are in the plan and the working rules** ([#236](https://github.com/Zugzwang-world/hrizzup/pull/236)): your go before anything is built, elements of our own, and what is open for now. No code changed.
-- **The plan follows the approved blueprint** ([#234](https://github.com/Zugzwang-world/hrizzup/pull/234)): the new order and dates, and milestones for the marketplace, live elements, the remix engine and workflows.
-- **The build team moved to the models you approved** ([#235](https://github.com/Zugzwang-world/hrizzup/pull/235)): Opus 5.6 builds, reviews and designs, Sonnet 5.6 scouts, and Fable 5.2 advises only when needed.
+- **Your idea that the guiding never stops is now a product rule** ([#237](https://github.com/Zugzwang-world/hrizzup/pull/237)), with what a person's agent remembers and its own milestone, P2.2b.
+- **Your other decisions of 23 December** ([#236](https://github.com/Zugzwang-world/hrizzup/pull/236)): your go before anything is built, elements of our own, and what is open for now.
+
+No code changed in either.
 
 ## Open questions
 
 The first one waits for your answer. The others come up when we discuss the part they belong to, and nothing is built on them before you decide.
 
-- **How fast must a page update reach every visitor?** Our test promises 2 seconds. Vercel's page cache takes 1.0 to 2.1, so about one full check run in three fails at random, and nothing in our code can make it faster (`docs/design/pages-t19.md`). Recommendation: promise "within about 3 seconds". The alternative keeps 2 seconds by moving pages off that cache, a milestone of its own.
+- **How fast must a page update reach every visitor?** Our test promises 2 seconds, but Vercel's page cache takes 1.0 to 2.1, so about one full check run in three fails at random (`docs/design/pages-t19.md`). Recommendation: promise "within about 3 seconds". Keeping 2 means moving pages off that cache, a milestone of its own.
+- **What goes into the first site, and what is only suggested later?** We settle it at the end of your review of the elements. Recommendation: the first site gets what has to impress anyone in the first seconds (surfaces, backgrounds, ordinary objects), few and chosen by hand. Whatever depends on the person is a suggestion.
 - **Can visitors play and sign guestbooks without an account?** Recommendation: yes, behind the bot check.
 - **What does an address look like?** Recommendation: `hrizzup.com/name` for everyone, with the kind of page shown on it.
 - **Which names should be held back?** Recommendation: Claude Code drafts a few hundred, and you add to them.
 - **May AI companies train on public pages by default?** Recommendation: no, and a person can opt in.
 - **What counts as one verified human for an agent?** Recommendation: a claimed page, plus a verified email or passkey, plus rate limits, stated plainly as not proof of personhood.
-- **Agents reading staging's `.md` addresses meet the site's bot check** (your browser, the API and MCP don't). Recommendation: a Mac session adds two staging-only firewall rules.
-- **The firewall's four rules for the retired jobs.** Recommendation: remove them at the first release, through the pipeline.
-- **Cloudflare's bot-check widget is near its page's download budget** (about 486 KB of 500). Recommendation: keep the budget; if the widget outgrows it, count it apart (your call).
-- **20 open Dependabot alerts** (2 critical), most likely in build and test tools. Recommendation: one small pull request bumps them (hygiene, can be cut).
+- **Four upkeep items, each with its recommendation in the status file:** agents reading staging's `.md` addresses meet the bot check; the firewall keeps four rules for the retired jobs; Cloudflare's bot-check widget is near its page's download budget; and 20 Dependabot alerts are open (2 critical, most likely in build and test tools).
 
 ## For the founder
 
