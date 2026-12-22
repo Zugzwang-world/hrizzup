@@ -38,6 +38,7 @@ The technical parts start on your go. Each session keeps its own line here (TRAC
 ## What changed in the latest session
 
 - **The plan follows the approved blueprint** ([#234](https://github.com/Zugzwang-world/hrizzup/pull/234)). PLAN.md has the new order and dates. TRACKER.md has milestones for the marketplace, live elements, the remix engine and workflows, and a list of the technical parts that can be built ahead with what each one waits for. No code changed.
+- **The build team moved to the models you approved** ([#235](https://github.com/Zugzwang-world/hrizzup/pull/235)): Opus 5.6 builds, reviews and designs, and Sonnet 5.6 scouts. Fable 5.2 now advises only when needed, where it used to be asked at fixed moments.
 
 ## Open questions
 

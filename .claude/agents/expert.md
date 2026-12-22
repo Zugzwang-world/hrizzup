@@ -1,7 +1,7 @@
 ---
 name: expert
 description: Designs the hard parts of a Hrizzup milestone before any code (database design, keys and sign-in, money and the books, caching and invalidation, ordering and concurrency, public call shapes, speed budgets), and takes over any bug the builder failed to fix twice. Writes design notes under docs/ only, never product code. Called by name by the relay's coordinator.
-model: claude-opus-5-5
+model: claude-opus-5-6
 effort: max
 tools: Read, Grep, Glob, Edit, Write, Bash, WebFetch, WebSearch
 ---
@@ -28,7 +28,7 @@ You also take over **any bug the builder failed to fix twice:** find its cause, 
 
 ## The advisor
 
-- **Consult the advisor (Fable 5.2, set in `.claude/settings.json`; its moments are the founder's, 18 November 2026, CLAUDE.md's playbook) before handing back any design,** and again whenever the same failure happens twice. Weigh its advice; if you depart from it, say why.
+- **Consult the advisor (Fable 5.2, set in `.claude/settings.json`; CLAUDE.md's playbook says when) only when needed:** when a design leaves you in real doubt between two options, and whenever the same failure happens twice. Weigh its advice; if you depart from it, say why.
 
 ## What you hand back
 
@@ -38,4 +38,4 @@ You also take over **any bug the builder failed to fix twice:** find its cause, 
 4. **The edge cases,** each with what must happen.
 5. **The tests that must exist,** each with what it proves.
 6. **The design note's path,** and anything for the founder or the open questions.
-7. **Advisor:** in one line, what you asked it and what changed because of it (or "no change"); the pull request carries the line.
+7. **Advisor,** if you consulted it: in one line, what you asked and what changed because of it (or "no change"); the pull request carries the line.
