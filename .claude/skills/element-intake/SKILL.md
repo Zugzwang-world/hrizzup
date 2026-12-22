@@ -5,7 +5,9 @@ description: Bring an element from the private indie-kit library into Hrizzup, k
 
 # Bringing an element into Hrizzup
 
-The element library is built and catalogued in the private repository `Zugzwang-world/indie-kit` (PLAN.md section 5). It reaches this repository only through a pull request, like any code. Where elements live here, and the shape of an element instance on a page, are settled by P1.1 (the data model) and P1.3 (elements in the repository). Until then, follow these rules and use the paths P1.3 sets.
+The element library is built and catalogued in the private repository `Zugzwang-world/indie-kit` (PLAN.md section 5). It reaches this repository only through a pull request, like any code. Where elements live here, and the shape of an element instance on a page, are settled by P1.1 (docs/design/data-model.md) and P1.3 (docs/design/elements.md).
+
+**The library's rules changed on 22 December 2026** (PLAN.md section 2, rule 2). The steps below fit elements built to the kit's SPEC.md. Any newer kind waits in the private library until the element intake milestone (TRACKER.md, "Alongside the build") settles the second version of the element record and where the library's files live. That milestone rewrites this skill.
 
 ## Before taking an element
 
@@ -19,7 +21,7 @@ The element library is built and catalogued in the private repository `Zugzwang-
   - no sideways scrolling from 320 px wide;
   - text contrast at least 4.5 to 1.
 - **It passed indie-kit's own reviewer** (REVIEWER.md), and its `meta.json` has its category, mood, era and use.
-- **Its source is honest:** the reference site's link is saved in its README, as given by the crawl or the curated list, never recalled from memory. Outside sites are references only. Nothing is copied: no code, text, images, sprites, logos or brand names.
+- **Its source is honest:** the reference site's link is saved in its README, as given by the crawl or the curated list, never recalled from memory. An element built to SPEC.md copies nothing from its reference: no code, text, images, sprites, logos or brand names.
 
 ## Taking it in
 

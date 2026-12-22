@@ -1,6 +1,6 @@
 # Hrizzup: Plan and order of work
 
-**This is the single source of truth.** If anything disagrees with it, this file wins. The founder locked this plan on 19 December 2026. It replaced the first plan (news, prediction markets and a Bitcoin perp), which is kept as [docs/history/plan-v1.md](docs/history/plan-v1.md). The first build's code lives on in the archive `Zugzwang-world/hrizzup-v1`. Code comments that cite "PLAN.md step N" from before the reset refer to that file; section 7 lists which of its steps still describe the kept base.
+**This is the single source of truth.** If anything disagrees with it, this file wins. The founder locked this plan on 19 December 2026. On 22 December 2026 he approved version 1 of the master blueprint behind it, a private document in his Claude project that says what each part is and why. It set the order of work in section 4, and it keeps changing as the build goes: whenever the order or a rule changes, this file changes with it. This plan replaced the first plan (news, prediction markets and a Bitcoin perp), which is kept as [docs/history/plan-v1.md](docs/history/plan-v1.md). The first build's code lives on in the archive `Zugzwang-world/hrizzup-v1`. Code comments that cite "PLAN.md step N" from before the reset refer to that file; section 7 lists which of its steps still describe the kept base.
 
 ## 1. What we're building
 
@@ -14,7 +14,7 @@ Hrizzup is where a person, a business or an organisation builds a living identit
 ## 2. Product rules (the founder's, 19 December 2026)
 
 1. **Never a model or tokens from us.** People connect their own AI, at their own choice and cost. Hrizzup is the platform, the taste and the guidance: prompts, skills, tutorials, work steps and videos. No Hrizzup code calls a model on a user's behalf with Hrizzup's own credentials.
-2. **Taste is the base layer.** A curated element library, and a studied sense of how good sites are composed (section 5). Outside sites are references only: every element is rebuilt in our own code and art, with its source link saved.
+2. **Taste is the base layer.** A curated element library, and a studied sense of how good sites are composed (section 5). How each element is sourced and made follows the library's own rules, kept with it in the private `indie-kit` repository (the founder updated them on 22 December 2026). Every element keeps its source link.
 3. **Never bound to a template.** Everything can be changed, shown, hidden, remixed and shared.
 4. **Making must feel as good as the result.** It is never one-shot generation.
 5. **Very smooth and guided,** with examples, prompts, tutorials and videos at every step.
@@ -37,8 +37,9 @@ Hrizzup is where a person, a business or an organisation builds a living identit
 
 - **An element** is a small, self-contained package: what it looks like, what can be changed, and its code. It follows the contract in the indie kit (`Zugzwang-world/indie-kit`, SPEC.md), where the library is built and catalogued.
 - **A page** is an ordered set of element instances, a theme, and a show or hide switch on each. It is stored as data, never as one generated file, so nothing is locked to a template.
-- **The first site needs no AI.** A person or a business picks who they are, and plain code assembles a first page from composition recipes (section 5).
-- **Elements that hold data** (a guestbook, a shared drawing, a crossword's scores) use one small shared store with simple rules.
+- **The first site needs no AI.** A person or a business says who they are, often several things at once, and plain code assembles a whole page. Every choice that takes judgement is worked out ahead of time and written down (section 5), so the page is fast to make and costs nothing.
+- **The builder is our own light editor:** an ordered list of elements, a settings panel made from each element's own record, previews that show exactly what Publish makes, autosave, and undo for every step.
+- **Elements that hold data** (a guestbook, a shared drawing, a crossword's scores) use one small shared store with simple rules. Games, votes, lists and messages run on a small set of our own engines, which many looks share.
 
 ### 3.3 Serving pages
 
@@ -47,7 +48,10 @@ Hrizzup is where a person, a business or an organisation builds a living identit
 
 ### 3.4 Using your own AI
 
-In order of reach, as checked on 19 December 2026:
+- **Two kinds of AI** (the founder, 21 December 2026). **Remix** changes how a page or an element looks and works, whenever the person wants. **Workflows** are set up by each person and keep running on their own AI systems, never ours. Hrizzup builds each workflow itself first and shows it, then helps people run it on whichever AI they use.
+- **One remix engine sits under every route.** A person's AI never rewrites a page. It sends small, named changes. Our code checks each one against the element's record, says in plain English what will change, and applies it as a version that one click undoes.
+
+The routes, in order of reach, as checked on 19 December 2026:
 - **No AI at all:** the first site, communities and shared interests run on plain code.
 - **Copy-and-paste prompts:** each element comes with one, and they work with any AI, free ones included.
 - **The connector:** the kept MCP server, extended so a person builds their page by talking to their own AI app. MCP Apps can add a live panel inside the chat.
@@ -56,9 +60,13 @@ In order of reach, as checked on 19 December 2026:
 
 No API keys are pasted into Hrizzup in version one.
 
-### 3.5 Remix and explore
+### 3.5 The marketplace: find, remix and place
 
-A published element or page can be marked open to remix. "Make your own" copies it and records where it came from. An explore page shows the featured ones.
+People find elements, pages and recipes with their attached workflows, remix one directly, and place the result on their own page in one step (the founder, 22 December 2026).
+
+- **Remix by hand in the builder, or with your own AI.** Each element also suggests a few ways a person's own AI could take it further.
+- **Credit stays.** A remix records what it came from and what it changed, in one format for our own variations, hand edits and AI remixes alike. The person who copies can't edit that record.
+- **It starts hand-picked.** People can publish a remix back after a review, and anyone can report a listing. Everything in it is free while monetisation is parked.
 
 ### 3.6 People
 
@@ -83,28 +91,35 @@ Each page also exists in forms machines read: a plain-text version, structured l
 
 ## 4. Order of work
 
-The live status of every milestone is in [TRACKER.md](TRACKER.md). Each phase ends with **the founder's test run**: he tests the phase himself on a preview or on staging, from a test sheet in `docs/testing/` with the normal journeys and deliberately strange cases. His report is the record (CLAUDE.md, "How sessions work"). What he finds is fixed first in the next phase. Estimates are from the day the plan was locked and will move.
+**Version 1 is due by mid-February 2027:** the website builder in people's hands, remixing with their own AI working, and the agent in beta.
 
-| Phase | What gets built | Done when | About |
+The live status of every milestone is in [TRACKER.md](TRACKER.md). Each phase ends with **the founder's test run**: he tests the phase himself on a preview or on staging, from a test sheet in `docs/testing/` with the normal journeys and deliberately strange cases. His report is the record (CLAUDE.md, "How sessions work"). What he finds is fixed first in the next phase.
+
+What people see is built in the order the founder set on 21 December 2026: the website builder with no AI and the social side around it first, then people's own AI, then agents between people. The phases keep the numbers they were locked with, so P4 comes before P3. The dates are estimates and will move.
+
+| Phase | What gets built | Done when | When |
 |---|---|---|---|
-| P0. Reset | Old build archived; retired code, tests, scheduled jobs and tables removed; this plan; the build's skill files | The repository holds only the new product's base, every check is green, and staging still signs in, makes keys, joins and claims agents, and uploads | 2 to 3 days |
-| P1. Identity and pages | Accounts for people, businesses and organisations; usernames; the page and element model; show and hide; links; pages served from the edge; the machine-readable versions | A hand-made personal page and a business page are live on staging and fit every screen | 1 week |
-| P2. The builder | Pick who you are and get a first site; add, arrange and restyle elements; phone and desktop preview; uploads; business tools | A new person or small business publishes a page in under three minutes, with no AI | 1.5 weeks |
-| P3. Your own AI | Prompts and tutorials for each element; the connector for building, with its live panel; OpenRouter sign-in; custom elements in sealed frames; remix and explore | Someone customises an element with their own Claude or ChatGPT, and someone else remixes it | 1 week |
-| P4. People | Communities, shared interests, people I've met, event guest lists, profiles made for others, the printable resume | Two strangers discover what they share, and a made-for profile is claimed | 1 week |
-| P5. Agent beta | The agent's files, and introductions with both approvals | One introduction completes end to end between two real people | 1 week |
-| P6. Polish and release | The design pass (from the founder's references in the design chat, starting alongside P2), hardening, the production release | hrizzup.com serves the product | 1 week |
+| P0. Reset | Old build archived; retired code, tests, scheduled jobs and tables removed; this plan; the build's skill files | The repository holds only the new product's base, every check is green, and staging still signs in, makes keys, joins and claims agents, and uploads | Built; the founder's test run is left |
+| P1. Identity and pages | Accounts for people, businesses and organisations; usernames; the page and element model; show and hide; links; pages served from the edge; the machine-readable versions | A hand-made personal page and a business page are live on staging and fit every screen | Built; the founder's test run is left |
+| P2. The builder | Say who you are and get a first site; add, arrange and restyle elements; phone and desktop preview; uploads; live elements (guestbooks, votes, games); business tools | A new person or small business publishes a page in under three minutes, with no AI | Screens by 17 January, the first site by 24 January |
+| P4. People and the marketplace | Find, remix and place elements, with credit; communities, shared interests, people I've met, event guest lists, profiles made for others, the printable resume | Someone remixes an element and its origin shows, two strangers discover what they share, and a made-for profile is claimed | 18 to 31 January |
+| P3. Your own AI | The remix engine; prompts and tutorials for each element; the connector for building, with its live panel; OpenRouter sign-in; custom elements in sealed frames; workflows | Someone customises an element with their own Claude or ChatGPT | 25 January to 7 February |
+| P5. Agent beta | The agent's files, and introductions with both approvals | One introduction completes end to end between two real people | 1 to 10 February |
+| P6. Polish and release | The design pass (from the founder's references in the design chat, which starts with the builder), hardening, the production release | hrizzup.com serves the product | 8 to 14 February |
 
-That is about seven weeks plus the founder's test runs, roughly mid-February 2027.
+- **The technical parts are built ahead, side by side,** from 22 December to about 3 January, so each screen goes onto something that already works: page calls and stored data, the remix engine and connector, the builder's working parts on a plain page only admins see, live elements, and the records behind people and the marketplace. At most four sessions build at once, and only one of them changes the database. TRACKER.md has the list.
+- **The builder's screens wait for the founder's references,** which are due by about 28 December.
+- **If time runs short, these move past version 1 first** (Claude Code's recommendation; nothing leaves the plan): the builder's chat on OpenRouter credits, several people editing one page, event guest lists, the printable resume, the extras for browsing agents (WebMCP and an agent card), live cursors and shared canvases, and always-on workflows beyond the first few.
 
-## 5. Running alongside: the element library and the composition study
+## 5. Running alongside: the library, the brain and creative works
 
-These two strands run for weeks in parallel with the build, in their own project thread. The work lives in the private `indie-kit` repository, and the DGX Spark does the long-running crawl and cataloguing.
+These strands run for weeks in parallel with the build, in their own project threads. The work lives in the private `indie-kit` repository, and the DGX Spark does the long-running crawl and cataloguing.
 
-1. **Elements:** the most loved and celebrated elements and formats of the last 10 to 20 years, made by niche people on the open web. The rule is quality over volume and breadth over one genre. Each is rebuilt in our own code and art, then polished by Claude.
-2. **Composition:** how people turn a pile of elements into one quirky, coherent site that is clearly theirs. The study writes one composition card per standout site, then derives general patterns, the signs of slop, and named recipes. The recipes drive the first site (P2) and the prompts and skills people give their own AI (P3).
+1. **Elements:** the most loved and celebrated elements and formats of the last 10 to 20 years, made by niche people on the open web. The rule is quality over volume and breadth over one genre. The library is finished one set at a time, to production standard, with one home for every element and suggestions for how a person's own AI could remix each piece (the founder, 22 December 2026). How an element is sourced and made follows the library's own rules (section 2, rule 2).
+2. **The brain, from the composition study:** how people turn a pile of elements into one quirky, coherent site that is clearly theirs. The study writes one composition card per standout site, then derives general patterns, the signs of slop, and named recipes. Every choice that takes judgement becomes a card, a pack or a rule, which plain code uses for the first site (P2). The same knowledge drives the prompts and skills people give their own AI (P3).
+3. **Creative works made with AI** (added by the founder on 22 December 2026, at header level): videos, art, posters, stories, music, games and other works people make with AI, found across the open internet, each with its maker's link and the workflow behind it. A person can show their own work, learn how one was made, and remix it further. The details are worked out with the founder when the build reaches it, and it never holds up the builder.
 
-Elements and recipes join this repository through pull requests, like any code.
+Recipes and element records join this repository through pull requests, like any code. While this repository is public, the library's own files stay in the private one. How they reach a page is settled in the element intake's design (TRACKER.md, "Alongside the build").
 
 ## 6. How we work
 

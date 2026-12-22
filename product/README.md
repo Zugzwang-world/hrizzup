@@ -11,7 +11,7 @@
 ## Rules
 
 - One codebase (decided 3 November 2026, step 1.5 of the first plan): pnpm workspaces with Turborepo. The tools are listed in CLAUDE.md, "Codebase".
-- Outside code and sites are references only. Anything copied in keeps its licence notice (THIRD_PARTY_NOTICES.md).
+- Elements follow the library's own rules (PLAN.md section 2, rule 2). Open-source code copied in keeps its licence notice (THIRD_PARTY_NOTICES.md).
 
 ## The app's builds (step 1.5d of the first plan)
 
