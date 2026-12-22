@@ -57,14 +57,15 @@ WRITERS = {"Edit", "Write", "NotebookEdit"}
 SHELLS = {"Bash", "PowerShell"}
 OWN_WORKTREE = {"EnterWorktree", "ExitWorktree"}
 
-# The founder's team (17 November 2026): each role's model, its effort, and the tools it never
-# has; the READ_ONLY roles name no MCP server's tool either, since none can be proven read-only.
+# The founder's team (17 November 2026; its models, 22 December 2026): each role's model, its
+# effort, and the tools it never has; the READ_ONLY roles name no MCP server's tool either, since
+# none can be proven read-only.
 READ_ONLY = {"scout", "reviewer"}
 TEAM = {
-    "scout": ("claude-sonnet-5-5", "xhigh", WRITERS | SHELLS),
-    "expert": ("claude-opus-5-5", "max", set()),
-    "builder": ("claude-sonnet-5-5", "xhigh", set()),
-    "reviewer": ("claude-opus-5-5", "xhigh", WRITERS),
+    "scout": ("claude-sonnet-5-6", "xhigh", WRITERS | SHELLS),
+    "expert": ("claude-opus-5-6", "max", set()),
+    "builder": ("claude-opus-5-6", "xhigh", set()),
+    "reviewer": ("claude-opus-5-6", "xhigh", WRITERS),
 }
 ADVISOR = "claude-fable-5-2"
 # Settings that would override what the role files say, or stop the coordinator waiting.
@@ -147,7 +148,7 @@ def role(path):
     if fields["name"] != name:
         raise Broken(f"its name {fields['name']!r} isn't its file's name {name!r}")
     if not FULL_MODEL_ID.match(fields["model"]):
-        raise Broken(f"its model {fields['model']!r} isn't pinned by full ID (such as claude-opus-5-5)")
+        raise Broken(f"its model {fields['model']!r} isn't pinned by full ID (such as claude-opus-5-6)")
     if fields["effort"] not in EFFORTS:
         raise Broken(f"its effort {fields['effort']!r} isn't one of {', '.join(sorted(EFFORTS))}")
     if "isolation" in fields:
