@@ -14,7 +14,7 @@ Hrizzup is where a person, a business or an organisation builds a living identit
 ## 2. Product rules (the founder's, 19 December 2026)
 
 1. **Never a model or tokens from us.** People connect their own AI, at their own choice and cost. Hrizzup is the platform, the taste and the guidance: prompts, skills, tutorials, work steps and videos. No Hrizzup code calls a model on a user's behalf with Hrizzup's own credentials.
-2. **Taste is the base layer.** A curated element library, and a studied sense of how good sites are composed (section 5). How each element is sourced and made follows the library's own rules, kept with it in the private `indie-kit` repository (the founder updated them on 22 December 2026). Every element keeps its source link.
+2. **Taste is the base layer.** A curated element library, and a studied sense of how good sites are composed (section 5). Every element is our own, made by Opus 5.6, with outside sites as inspiration and reference only (the founder, 23 December 2026). The library's own rules, in the private `indie-kit` repository, say how each one is made. Every element keeps its source link.
 3. **Never bound to a template.** Everything can be changed, shown, hidden, remixed and shared.
 4. **Making must feel as good as the result.** It is never one-shot generation.
 5. **Very smooth and guided,** with examples, prompts, tutorials and videos at every step.
@@ -107,15 +107,16 @@ What people see is built in the order the founder set on 21 December 2026: the w
 | P5. Agent beta | The agent's files, and introductions with both approvals | One introduction completes end to end between two real people | 1 to 10 February |
 | P6. Polish and release | The design pass (from the founder's references in the design chat, which starts with the builder), hardening, the production release | hrizzup.com serves the product | 8 to 14 February |
 
-- **The technical parts are built ahead, side by side,** from 22 December to about 3 January, so each screen goes onto something that already works: page calls and stored data, the remix engine and connector, the builder's working parts on a plain page only admins see, live elements, and the records behind people and the marketplace. At most four sessions build at once, and only one of them changes the database. TRACKER.md has the list.
-- **The builder's screens wait for the founder's references,** which are due by about 28 December.
+- **Nothing is built before the founder has discussed it and said go,** for every phase and every part, always (the founder, 23 December 2026; CLAUDE.md has the rule).
+- **The technical parts can be built ahead of the screens, side by side,** each on his go, so each screen goes onto something that already works: page calls and stored data, the remix engine and connector, the builder's working parts on a plain page only admins see, live elements, and the records behind people and the marketplace. They take about a week. The dates above assume his go by about 27 December; each day later comes out of the time for the screens that follow. At most four sessions build at once, and only one of them changes the database. TRACKER.md has the list.
+- **The builder's screens wait for the founder's references.** The dates above assume them by about 28 December.
 - **If time runs short, these move past version 1 first** (Claude Code's recommendation; nothing leaves the plan): the builder's chat on OpenRouter credits, several people editing one page, event guest lists, the printable resume, the extras for browsing agents (WebMCP and an agent card), live cursors and shared canvases, and always-on workflows beyond the first few.
 
 ## 5. Running alongside: the library, the brain and creative works
 
 These strands run for weeks in parallel with the build, in their own project threads. The work lives in the private `indie-kit` repository, and the DGX Spark does the long-running crawl and cataloguing.
 
-1. **Elements:** the most loved and celebrated elements and formats of the last 10 to 20 years, made by niche people on the open web. The rule is quality over volume and breadth over one genre. The library is finished one set at a time, to production standard, with one home for every element and suggestions for how a person's own AI could remix each piece (the founder, 22 December 2026). How an element is sourced and made follows the library's own rules (section 2, rule 2).
+1. **Elements:** the most loved and celebrated elements and formats of the last 10 to 20 years, made by niche people on the open web. The rule is quality over volume and breadth over one genre. The library is finished one set at a time, to production standard, with one home for every element and suggestions for how a person's own AI could remix each piece (the founder, 22 December 2026). Each one is our own, made by Opus 5.6 (section 2, rule 2). The founder reviews the elements one at a time, and each remark becomes a rule for every element after it (23 December 2026).
 2. **The brain, from the composition study:** how people turn a pile of elements into one quirky, coherent site that is clearly theirs. The study writes one composition card per standout site, then derives general patterns, the signs of slop, and named recipes. Every choice that takes judgement becomes a card, a pack or a rule, which plain code uses for the first site (P2). The same knowledge drives the prompts and skills people give their own AI (P3).
 3. **Creative works made with AI** (added by the founder on 22 December 2026, at header level): videos, art, posters, stories, music, games and other works people make with AI, found across the open internet, each with its maker's link and the workflow behind it. A person can show their own work, learn how one was made, and remix it further. The details are worked out with the founder when the build reaches it, and it never holds up the builder.
 
@@ -123,7 +124,7 @@ Recipes and element records join this repository through pull requests, like any
 
 ## 6. How we work
 
-CLAUDE.md holds the working rules, and they all stay: staging first, a pull request for every change, checks sized to the change, previews, the role team, slots, and production only through the release pipeline. The repository stays public until launch (the founder's decision, 10 November 2026), and then goes private (runbook, pre-launch checklist).
+CLAUDE.md holds the working rules, and they all stay: the founder's go before anything is built, staging first, a pull request for every change, checks sized to the change, previews, the role team, slots, and production only through the release pipeline. The repository stays public until launch (the founder's decision, 10 November 2026), and then goes private (runbook, pre-launch checklist).
 
 ## 7. Steps from the first plan that still describe the kept base
 
