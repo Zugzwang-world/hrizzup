@@ -37,7 +37,7 @@ The technical parts start on your go. Each session keeps its own line here (TRAC
 
 ## What changed in the latest session
 
-- **The plan follows the approved blueprint** ([#PRNUM](https://github.com/Zugzwang-world/hrizzup/pull/PRNUM)). PLAN.md has the new order and dates. TRACKER.md has milestones for the marketplace, live elements, the remix engine and workflows, and a list of the technical parts that can be built ahead with what each one waits for. No code changed.
+- **The plan follows the approved blueprint** ([#234](https://github.com/Zugzwang-world/hrizzup/pull/234)). PLAN.md has the new order and dates. TRACKER.md has milestones for the marketplace, live elements, the remix engine and workflows, and a list of the technical parts that can be built ahead with what each one waits for. No code changed.
 
 ## Open questions
 
