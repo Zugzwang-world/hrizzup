@@ -38,8 +38,9 @@ All seven technical parts are set aside until you open them. Each session then k
 
 - **Your idea that the guiding never stops is now a product rule** ([#237](https://github.com/Zugzwang-world/hrizzup/pull/237)), with what a person's agent remembers and its own milestone, P2.2b.
 - **Your other decisions of 23 December** ([#236](https://github.com/Zugzwang-world/hrizzup/pull/236)): your go before anything is built, elements of our own, and what is open for now.
+- **An empty folder for your journal** ([#238](https://github.com/Zugzwang-world/hrizzup/pull/238), 25 December). Nothing else goes in it while this repository is public.
 
-No code changed in either.
+No code changed in any of them.
 
 ## Open questions
 
