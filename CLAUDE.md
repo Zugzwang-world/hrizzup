@@ -39,9 +39,9 @@ This holds for every phase and every part, always.
 
 ## How a day runs (the founder, 25 December 2026)
 
-- **By day he talks, documents and shows pictures.** Sessions listen, sort what he says to where it belongs, research it and judge it. They ask him nothing that can wait for the evening.
-- **In the evening he gets one report and talks it through.** That talk is where plans are discussed and where he says go. The rule above stays as it is: work he hasn't said go for doesn't start that night.
-- **Overnight the agreed work runs,** in lanes side by side: elements, first sites, the back end and the builder. TRACKER.md says what each one builds, and "Unattended sessions", below, how.
+- **By day he talks, documents and shows pictures.** Sessions listen, sort what he says to where it belongs, research it and judge it. They ask him nothing that can wait for the nightly talk.
+- **Late at night he gets one report and talks it through.** That talk is where plans are discussed and where he says go, so the night's work may start late. The rule above stays as it is: work he hasn't said go for doesn't start that night.
+- **From then until morning the agreed work runs,** in lanes side by side: elements, first sites, the back end and the builder. TRACKER.md says what each one builds, and "Unattended sessions", below, how.
 - **In the morning a second report** says what was finished, what didn't work and what waits for him.
 - **Each piece of work says which idea or decision of his it serves,** in its brief and its records. In this public repository that is the plain product rule or decision, never his journal's words, people, places or pictures.
 
