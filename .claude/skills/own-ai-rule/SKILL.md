@@ -16,6 +16,7 @@ This is the founder's hard rule (PLAN.md section 2, rule 1; CLAUDE.md, "The prod
   3. **The connector:** the MCP server. The person's own AI app calls our tools, and we never call a model.
   4. **OpenRouter sign-in (OAuth with PKCE):** the model call runs on the person's own credits. The key belongs to them: it never goes into a shared store, a log or Redis, and P3.3's design decides where it lives and for how long.
   5. **Later:** Sign in with ChatGPT with plan usage, and Sign in with Claude (identity only).
+- **Understanding what a person says or shows** (dictation, photos, free text) takes a model, so it runs on their own AI. Without one, Hrizzup asks plain questions and sorts the answers in code (PLAN.md section 2, rule 13).
 - **No pasted API keys** in version one.
 - **Agents** run on their owner's AI through the connector. An agent never acts without its owner's yes, and agents exchange fixed forms, not open chat.
 

@@ -3,6 +3,8 @@
 > This blueprint says how every account and service is set up for Hrizzup. It is built from the Zugzwang World setup inventory (2 November 2026) and PLAN.md.
 > Claude Code commits it to `docs/setup/BLUEPRINT.md`. On the day it sets each value, it also records that value in `docs/setup.md`.
 > Secrets never go in either file.
+>
+> **The first product retired on 19 December 2026.** The parts about the news, Sourcing and the Grok bots, News Desk, the hand-over agreement, the markets and their books, and the perp record the first build: don't follow them. Paid plans and subscriptions are parked. PLAN.md section 3.9 lists what was kept, and "PLAN.md step N" means the first plan, [docs/history/plan-v1.md](../history/plan-v1.md). The accounts, the environments, the keys and the release steps still stand.
 
 Status: proposed, 2 November 2026, and updated with the founder's decisions and the setup as built since (latest 3 November 2026, runbook Part 10), then with Round 2's decisions on 8 November 2026 (Expo in section 2, public staging in sections 3 and 6, tool tokens in section 7, no passwords in section 9, the typed API and the market engine's calls in section 13) and 9 November 2026 (admins, the trade call's limits and the market console in section 13; the app's two pre-launch items in sections 6 and 14), and the founder's decisions of 10 November 2026 (nothing paid for now in section 2; play money at signup and scheduled jobs in migrations in sections 5, 6 and 13; the app's Google sign-in through the phone's browser in section 9; how the checks behave in section 11; budgets that never move and the Speed check's warnings in section 14). Setup closed on 4 November 2026: the close-out at the top of `docs/setup.md` says what exists, and the runbook's pre-launch checklist holds what's parked, starting with production's own values. No **DECIDE** items remain open.
 
@@ -48,7 +50,7 @@ Status: proposed, 2 November 2026, and updated with the founder's decisions and 
 | Apple Developer | Individual account | The iPhone app and Sign in with Apple |
 | Google Play | Personal account | The Android app |
 | Expo (EAS) | The founder's own Expo account owns the app (founder's decision, 8 November 2026). Claude Code uses a **robot user's token with the Developer role** (`EXPO_TOKEN`, a tool token: Doppler `hrizzup-tools`, section 7), never his personal token; the account is `hrizzups-team`, and on 9 November 2026 Expo's API confirmed the token is a robot's, not a person's. The **free** plan until build waits hold up work, then **Starter** ($19 a month plus usage), the founder's call because it costs money | Building the app in Expo's cloud (EAS Build), test builds installed from a link, later code-only updates (EAS Update) |
-| Grok | SuperGrok (existing). Which Grok product and plan run the bots is chosen in the Sourcing project (PLAN.md step 0.8). Hrizzup uses no xAI API (founder's decision, 9 November 2026) | The Grok bots that find news |
+| Grok | Not used by Hrizzup since the reset (19 December 2026). It ran the first build's news bots | — |
 | AWS | Not the production plan. Later, only if a concrete need appears, as its own project (section 12) | — |
 
 ---

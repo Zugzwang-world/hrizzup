@@ -2,7 +2,7 @@
 
 > This file shows where every milestone of [PLAN.md](PLAN.md) stands. Claude Code keeps it current: each milestone moves to "done" in the pull request that finishes it, with that pull request's link. Every milestone has a done-test, and every phase ends with the founder's own test run. The GitHub milestone for each phase groups its pull requests. The first build's tracker is kept as [docs/history/tracker-v1.md](docs/history/tracker-v1.md).
 
-Last updated: 23 December 2026
+Last updated: 25 December 2026
 
 **Status words:** `waiting` (not started), `building` (a pull request is open or being built), `done` (merged, with its done-test passed), `cut` (dropped, with a one-line reason). Nothing moves to `building` before the founder has discussed it and said go (CLAUDE.md, "Nothing is built before the founder's go").
 
@@ -88,7 +88,7 @@ Last updated: 23 December 2026
 
 ## The technical parts, built ahead
 
-They need no design from the founder, so they can be built ahead of the screens, in about a week. He has set them aside for now, while he works on the elements, the brain and the creative works (23 December 2026). Each row is one session: it opens with a discussion, and it builds only once he has said go for it. At most four run at once, and only the first changes the database, so it's the one to discuss first. Each session moves its own milestones above.
+They need no design from the founder, so they can be built ahead of the screens, in about a week. On 23 December 2026 he set them aside. On 25 December he asked for the back end and the builder to run side by side with the elements and the first sites, overnight (CLAUDE.md, "How a day runs"). The plan for that is being put to him, and none of these rows has his go yet. Each row is one session: it opens with a discussion, and it builds only once he has said go for it. At most four run at once, and only the first changes the database, so it's the one to discuss first. Each session moves its own milestones above.
 
 | Session | Builds | Waits for, besides his go |
 |---|---|---|
@@ -104,8 +104,8 @@ They need no design from the founder, so they can be built ahead of the screens,
 
 | Strand | Where | Status |
 |---|---|---|
-| The element library: celebrated elements and formats, each one our own, finished one set at a time to production standard, in one home for every element | `indie-kit` repository; the DGX Spark; its own project thread | the first set is finished and the founder is reviewing it; more sets on his go |
+| The element library: celebrated elements and formats, each one our own, finished one set at a time to production standard, in one home for every element | `indie-kit` repository; the DGX Spark; its own project thread | the first set is finished and reviewed; about a hundred more, made in the one-day run that ended on 24 December 2026, wait for the founder's look; more on his go |
 | Element intake: the second version of the element record and where the library's files live, then weekly batches into Hrizzup | this repository | waiting (for the founder's go; his review of the first set settles the record's format) |
-| The brain: composition cards, patterns, slop signs and recipes, every choice the first site needs worked out ahead, and what to suggest after it | `indie-kit` repository; its own project thread | in discussion with the founder; training on his go |
-| Creative works made with AI, each with its maker's link and the workflow behind it (added 22 December 2026) | `indie-kit` repository; its own project thread | its plan is with the founder; waiting for his go |
-| The hunt for AI workflows people built and love, for P3.6 | `indie-kit` repository; the creative works' thread | in the same plan; waiting for his go |
+| The brain: composition cards, patterns, slop signs and recipes, every choice the first site needs worked out ahead, and what to suggest after it | `indie-kit` repository; its own project thread | waited for the one-day element run, now finished; the discussion with the founder comes next, then training on his go |
+| Creative works made with AI, each with its maker's link and the workflow behind it (added 22 December 2026) | `indie-kit` repository; its own project thread | its plan is with the founder; set aside until after 3 January 2027 |
+| The hunt for AI workflows people built and love, for P3.6 | `indie-kit` repository; the creative works' thread | in the same plan; set aside until after 3 January 2027 |

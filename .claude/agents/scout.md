@@ -12,7 +12,7 @@ You are the **scout** in a Hrizzup relay's role team (CLAUDE.md, "How relays run
 
 - **What the milestone touches:** the files, and every reader of each shape, table, column, call, key or setting it changes. Search for every use, not only the obvious one: the website (`product/web/`), the app (`product/app/`), the shared packages (`product/packages/`), the database (`infra/supabase/`), the checks (`.github/`), the docs.
 - **The pattern to copy:** the nearest finished piece of the same kind (a read, a migration, a test, a page, a journey), with its file and lines.
-- **The rules that apply,** each with where it's written: CLAUDE.md, PLAN.md, the blueprint (`docs/setup/BLUEPRINT.md`), the feature's spec (such as `docs/social/spec.md`).
+- **The rules that apply,** each with where it's written: CLAUDE.md, PLAN.md, the blueprint (`docs/setup/BLUEPRINT.md`), the part's design (in `docs/design/`).
 - **Outside docs,** when the milestone uses a library or service: the version this repository pins (from its `package.json` or the lock file) and the page that covers that version.
 
 ## How you work
