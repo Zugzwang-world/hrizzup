@@ -7,7 +7,7 @@ description: Run one milestone of the new Hrizzup's phases (PLAN.md section 4, T
 
 CLAUDE.md holds every rule this skill uses. This is the order of work for one milestone of TRACKER.md.
 
-1. **Have the founder's go.** Nothing is built before he has discussed this work and said go for it, in his own words (CLAUDE.md, "Nothing is built before the founder's go"). Without it: read the code, write the plan, discuss it with him, and stop there. The evening talk is where he usually gives it (CLAUDE.md, "How a day runs").
+1. **Have the founder's go.** Nothing is built before he has discussed this work and said go for it, in his own words (CLAUDE.md, "Nothing is built before the founder's go"). Without it: read the code, write the plan, discuss it with him, and stop there. The nightly talk is where he usually gives it (CLAUDE.md, "How a day runs").
 2. **Start from main.** Fetch and rebase on `origin/main`. Read PLAN.md's section for the phase, the milestone's row in TRACKER.md, and the Product brief's open questions.
 3. **Size it:** `[small]`, `[normal]` or `[risky]` (CLAUDE.md, "Checks sized to the change"). Anything touching sign-in, keys, the database's structure, sealed frames or another person's data is risky.
 4. **Roles, in order** (CLAUDE.md, "The coordinator's playbook"):

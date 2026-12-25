@@ -23,8 +23,8 @@ None of the seven technical parts has started. Each session keeps its own line h
 
 ## Decisions in force
 
-- **How a day runs** (25 December 2026): you talk and document by day, you talk an evening report through, the agreed work runs overnight in lanes side by side (elements, first sites, the back end, the builder), and a morning report says what came of it.
-- **Nothing is built before you've discussed it and said go,** always (23 December 2026). Only your own words are a go, and the evening talk is where you give it.
+- **How a day runs** (25 December 2026): you talk and document by day, you talk a nightly report through, the agreed work runs until morning in lanes side by side (elements, first sites, the back end, the builder), and a morning report says what came of it.
+- **Nothing is built before you've discussed it and said go,** always (23 December 2026). Only your own words are a go, and the nightly talk is where you give it.
 - **Three product rules of 25 December:** making should feel as raw as pen and paper; people bring the story and we do the hard part; and everyone who builds here gets the experience you have building Hrizzup.
 - **Code before repeated handwork** (25 December 2026): when a job keeps coming back, Claude proposes software for it.
 - **The new product** (locked 19 December 2026) **and its order** (21 and 22 December): the website builder with no AI and the social side around it first, then people's own AI, then agents between people. The phases keep their numbers, so P4 comes before P3.
@@ -38,9 +38,10 @@ None of the seven technical parts has started. Each session keeps its own line h
 
 ## What changed in the latest session
 
-All in [#239](https://github.com/Zugzwang-world/hrizzup/pull/239), with no code changed:
+In [#239](https://github.com/Zugzwang-world/hrizzup/pull/239), with no code changed:
 
 - **The instruction files follow your decisions of 25 December:** how a day runs, the three product rules, and code before repeated handwork.
+- **The report now comes late at night,** so the files say "nightly talk" instead of "evening talk" ([#240](https://github.com/Zugzwang-world/hrizzup/pull/240)).
 - **A wrong line is corrected:** they said every element is made by Opus 5.6.
 - **The first product is out of the working instructions:** the role files, the brief's daily routine, the blueprint and the runbook still told sessions about it.
 
