@@ -7,7 +7,7 @@ description: Run one milestone of the new Hrizzup's phases (PLAN.md section 4, T
 
 CLAUDE.md holds every rule this skill uses. This is the order of work for one milestone of TRACKER.md.
 
-1. **Have the founder's go.** Nothing is built before he has discussed this work and said go for it, in his own words (CLAUDE.md, "Nothing is built before the founder's go"). Without it: read the code, write the plan, discuss it with him, and stop there.
+1. **Have the founder's go.** Nothing is built before he has discussed this work and said go for it, in his own words (CLAUDE.md, "Nothing is built before the founder's go"). Without it: read the code, write the plan, discuss it with him, and stop there. The evening talk is where he usually gives it (CLAUDE.md, "How a day runs").
 2. **Start from main.** Fetch and rebase on `origin/main`. Read PLAN.md's section for the phase, the milestone's row in TRACKER.md, and the Product brief's open questions.
 3. **Size it:** `[small]`, `[normal]` or `[risky]` (CLAUDE.md, "Checks sized to the change"). Anything touching sign-in, keys, the database's structure, sealed frames or another person's data is risky.
 4. **Roles, in order** (CLAUDE.md, "The coordinator's playbook"):
@@ -21,7 +21,7 @@ CLAUDE.md holds every rule this skill uses. This is the order of work for one mi
 6. **The pull request:**
    - The title starts with its size.
    - It is attached to the phase's GitHub milestone, named in TRACKER.md's heading.
-   - The description gives the done-test and its result, and notes anything left for the founder.
+   - The description gives the done-test and its result, says which rule or decision of the founder's it serves (never his journal's words), and notes anything left for him.
    - Risky work opens as a draft and is marked ready after the AI review. Then turn on auto-merge.
 7. **The records go in the same pull request:**
    - the milestone's TRACKER.md row moves, with the pull request's link;

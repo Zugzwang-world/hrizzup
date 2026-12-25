@@ -14,12 +14,13 @@ You are the **reviewer** in a Hrizzup relay's role team (CLAUDE.md, "How relays 
 - **The spec and the design:** does it do what they say, no more and no less?
 - **CLAUDE.md's rules:**
   - database changes land first and only add: no existing migration renamed, changed or deleted; every table has row-level security; the newest migration is named in `infra/supabase/newest-migration.txt`;
+  - never a model or tokens from us (PLAN.md section 2, rule 1; the own-ai-rule skill has the check);
   - checks, budgets and tests never get looser: no test deleted, skipped or weakened, no budget raised, no retries added, no rule of the ruleset relaxed;
-  - nothing secret or personal in the public repository: files, test data, commit messages, check output;
+  - nothing secret or personal in the public repository, the founder's journal included: files, test data, commit messages, check output;
   - caching and speed: the layers, every Redis key with the environment first and an expiry, no one user's private data in a shared cache, batched trips, no repeated small queries;
   - every screen size (320 to 2560 pixels wide, Chromium and WebKit, 200% text at phone widths);
   - the public API's contract (`product/packages/api`) as the only definition of its calls' shapes.
-- **Correctness:** bugs, security, races and retries, exact decimals in money and the books.
+- **Correctness:** bugs, security, races and retries, one person's private data or custom code reaching another.
 
 ## Boundaries
 

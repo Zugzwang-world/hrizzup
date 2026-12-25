@@ -7,7 +7,7 @@ description: Bring an element from the private indie-kit library into Hrizzup, k
 
 The element library is built and catalogued in the private repository `Zugzwang-world/indie-kit` (PLAN.md section 5). It reaches this repository only through a pull request, like any code. Where elements live here, and the shape of an element instance on a page, are settled by P1.1 (docs/design/data-model.md) and P1.3 (docs/design/elements.md).
 
-**The library's rules changed on 22 and 23 December 2026** (PLAN.md section 2, rule 2): every element is our own, made by Opus 5.6, with outside sites as inspiration and reference only. The steps below fit the kit's components, built to the hard rules in its SPEC.md. Any newer kind waits in the private library until the element intake milestone (TRACKER.md, "Alongside the build") settles the second version of the element record and where the library's files live. That milestone starts on the founder's go, and rewrites this skill.
+**The library's rules changed on 22 and 23 December 2026** (PLAN.md section 2, rule 2): every element is our own, made by Claude, with outside sites as inspiration and reference only, and each one does a real job. The steps below fit the kit's components, built to the hard rules in its SPEC.md. Any newer kind waits in the private library until the element intake milestone (TRACKER.md, "Alongside the build") settles the second version of the element record and where the library's files live. That milestone starts on the founder's go, and rewrites this skill.
 
 ## Before taking an element
 
@@ -38,4 +38,4 @@ The element library is built and catalogued in the private repository `Zugzwang-
 - the screen check passing at every width;
 - any element refused, with the reason (it failed a rule above).
 
-Polishing comes before intake: the Spark builds the first cut, and Claude finishes it against the real screenshot in indie-kit (the founder's split, December 2026). Hrizzup takes only finished elements.
+Making and polishing come before intake, in the private library: its `engine/` folder says how each element is made, checked and judged. Hrizzup takes only finished elements.
