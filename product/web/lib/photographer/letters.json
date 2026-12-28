@@ -1,0 +1,56 @@
+[
+  {
+    "name": "NotoColorEmoji.ttf",
+    "pieces": [
+      ["74e0b18eb4ebccdf3e337dba5f359e3f62a1d354a7a307268b7acdd16842bad7", 3900000],
+      ["f2de7dd65fe2923cca63345a8af1958c984402a52426b9e36456e78eb1db4b23", 3900000],
+      ["adb2f18ee9b74e4e7a905e9927717e8fa49a0a0ea957c532af635ac327263f04", 2988068]
+    ]
+  },
+  {
+    "name": "NotoSansArabic.ttf",
+    "pieces": [["252629ca0e87b6233851249b8cbf7b43445211a8caf199f1b306a19202251508", 194176]]
+  },
+  {
+    "name": "NotoSansBengali.ttf",
+    "pieces": [["6826d9667972f0f96e48c46f7a24e70afe97205032e6295cfb1f13fbbb8b90a3", 141064]]
+  },
+  {
+    "name": "NotoSansDevanagari.ttf",
+    "pieces": [["30f20b135b2b7b8c370ea30dd8c88f5174c1209f0373534ad4c814717f375b9e", 217048]]
+  },
+  {
+    "name": "NotoSansHebrew.ttf",
+    "pieces": [["e0ee753f09733337b9236221018d4bf71fd6d06c87dd76bbc83120514bc55911", 48036]]
+  },
+  {
+    "name": "NotoSansJP.ttf",
+    "pieces": [
+      ["802cf0642a450ef54788ae0d93605edb2978e3152ed0e09724f8f672a3cd1cd9", 3900000],
+      ["841910bd61511c743df10f2ce93121cf9e1455cdd316386374f29decaf332bb2", 1831428]
+    ]
+  },
+  {
+    "name": "NotoSansKR.ttf",
+    "pieces": [
+      ["c7a5a4a107ff6b7dca5b3e31e2d9f79ec7f6b0e9d4f44f7706747c61f2f9fbb8", 3900000],
+      ["fd0c6c38ee6f4c8d51f24f4c9f0fba1c30103f39916439495d3847ac68807fb4", 2291364]
+    ]
+  },
+  {
+    "name": "NotoSansSC.ttf",
+    "pieces": [
+      ["7dc6d91b0822d353a159cc88a33349c0aeb4a97314b2f4a98b909315cf10339e", 3900000],
+      ["680c7054ea49b41c2ccf4177f26f594756fb32b4a133c70b9d491d1e7e4046ff", 3900000],
+      ["a5a92acf3036447f1ddbbddea245b9e94cefe1cc0bc6aaad60e2c0dcd1366d20", 2759284]
+    ]
+  },
+  {
+    "name": "NotoSansTamil.ttf",
+    "pieces": [["f26d8b66bf6f38dd9af6326a52188fa1a8a0b9b2905c4bd7e07c865f65a85d79", 78988]]
+  },
+  {
+    "name": "NotoSansThai.ttf",
+    "pieces": [["9acb585d8662ca4ed1b1cf5889dfa1393f8555103b3986e1ea1e3af4faef70bd", 47484]]
+  }
+]

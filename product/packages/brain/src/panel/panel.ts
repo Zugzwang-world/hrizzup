@@ -93,7 +93,12 @@ const NIGHT: LookLike = {
   colours: ['#0d0d10', '#1a1a20', '#f2f2f2', '#ff4d2e', '#3b5bff'],
 };
 
-export const DAYS = (...open: ([string, string] | null)[]): NonNullable<FactsLike['hours']> => ({
+type Day = [string, string] | null;
+
+/** A week has seven days, Monday first, and the page package refuses a page with fewer. */
+export const DAYS = (
+  ...open: [Day, Day, Day, Day, Day, Day, Day]
+): NonNullable<FactsLike['hours']> => ({
   zone: 'Europe/Vienna',
   week: open.map((day) => (day ? [day] : [])),
 });
@@ -110,7 +115,15 @@ function bakery(size: Size): PageLike {
       for: ['bread'],
       loves: ['sourdough'],
       place: { words: 'Hofgasse 7, by the water stairs', city: 'Graz' },
-      hours: DAYS(['06:00', '12:00'], ['06:00', '12:00'], null, ['06:00', '12:00']),
+      hours: DAYS(
+        ['06:00', '12:00'],
+        ['06:00', '12:00'],
+        null,
+        ['06:00', '12:00'],
+        null,
+        null,
+        null,
+      ),
     },
   });
   const breads = make.list('Today’s bread', [

@@ -41,7 +41,7 @@ function start(): {
 }
 
 const told = ({ page, steps }: Diary<PageLike>, more: { mine?: number; only?: string[] } = {}) =>
-  digest(asShown(page), { whole: page, steps, mine: 0, shelf: SHELF, ...more });
+  digest(asShown(page), { whole: page, off: [], steps, mine: 0, shelf: SHELF, ...more });
 const by = (one: Digest) =>
   one.things.map(({ in: put, next }) => (next ? `${put} ${next}` : `${put}`));
 
@@ -165,7 +165,7 @@ describe('what stays outside', () => {
     const { page, steps } = diary;
     const items = page.lists.flatMap((list) => list.items.map((item) => `${list.id}/${item.id}`));
     const tell = (hide: string[]) =>
-      digest(asShown(page, hide), { whole: page, steps, mine: 0, shelf: SHELF });
+      digest(asShown(page, hide), { whole: page, off: hide, steps, mine: 0, shelf: SHELF });
     expect(tell(['t_new00001']).things.map((thing) => thing.is)).not.toContain('object');
     expect(tell([band(1)]).bands).toEqual(['one']);
     // Without its first line the list has a price on every line; its days still come first.
@@ -224,6 +224,7 @@ describe('any page at all', () => {
         const { page, steps } = diary;
         const one = digest(asShown(page), {
           whole: page,
+          off: [],
           steps,
           mine: r.whole(0, 5),
           shelf: SHELF,
@@ -243,14 +244,18 @@ describe('any page at all', () => {
 
   it('a page with nothing on it, and one with more than we count', () => {
     const empty = new Maker('non', { kind: 'person', name: 'Nobody' }).page;
-    const none = digest(empty, { whole: empty, steps: [], mine: 0, shelf: SHELF });
+    const none = digest(empty, { whole: empty, off: [], steps: [], mine: 0, shelf: SHELF });
     expect(none).toMatchObject({ bands: [], things: [], opens: 'other', own: 0, minutes: 0 });
-    const make = new Maker('big', { kind: 'person', name: 'Everything', facts: { hours: DAYS() } });
+    const make = new Maker('big', {
+      kind: 'person',
+      name: 'Everything',
+      facts: { hours: DAYS(null, null, null, null, null, null, null) },
+    });
     const words = { text: 'x' };
     for (let i = 0; i < 60; i += 1)
       make.band({}, ['own/words', words], ['own/words', words], ['own/words', words]);
     const { page } = make;
-    const big = digest(page, { whole: page, steps: [], mine: 0, shelf: SHELF });
+    const big = digest(page, { whole: page, off: [], steps: [], mine: 0, shelf: SHELF });
     expect([big.bands.length, big.things.length]).toEqual([40, 120]);
   });
 });

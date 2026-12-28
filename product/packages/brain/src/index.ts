@@ -29,7 +29,7 @@ export { fits, lifeOf, type PickFor, pick } from './pick.ts';
 export { isAbout, recipeFor } from './pour.ts';
 export { cardOfPage, cardOfThing, type Found, type Seen, see } from './see.ts';
 export { type Changes, type Measured, measure, type Still, sort } from './sort.ts';
-export { type Asked, book, suggest, take } from './suggest.ts';
+export { type Asked, book, ideasFor, suggest, take } from './suggest.ts';
 export { tasteOf } from './taste.ts';
 export type {
   AnswersLike,

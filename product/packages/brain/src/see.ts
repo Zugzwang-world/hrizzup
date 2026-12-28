@@ -54,6 +54,8 @@ export type Sort = (typeof SORTS)[number];
 export const TRAITS = [
   // How much, and where it stands.
   ...['long', 'short', 'many', 'some', 'few', 'first', 'last', 'deep', 'alone', 'together'],
+  // The very first thing the page shows.
+  'starts',
   ...['unseen', 'shown', 'wide', 'plain', 'one', 'side', 'grid', 'strip', 'full', 'free'],
   // On the front page; from another part of life; a list that lies in no piece of the shelf yet.
   ...['front', 'far', 'loose'],
@@ -105,25 +107,30 @@ export type Seen = {
 };
 
 /** Every piece of text in a fill, pours and ids left out. */
-export function textsIn(fill: Json | undefined): string[] {
-  if (typeof fill === 'string') return /^[a-z]+_[a-z0-9]{8,}$/.test(fill) ? [] : [fill];
-  if (Array.isArray(fill)) return fill.flatMap(textsIn);
-  if (fill && typeof fill === 'object') {
-    if ('$from' in fill) return [];
-    return Object.values(fill).flatMap(textsIn);
+export function textsIn(fill: Json | undefined, found: string[] = []): string[] {
+  if (typeof fill === 'string') {
+    if (!/^[a-z]+_[a-z0-9]{8,}$/.test(fill)) found.push(fill);
+  } else if (Array.isArray(fill)) {
+    for (const one of fill) textsIn(one, found);
+  } else if (fill && typeof fill === 'object' && !('$from' in fill)) {
+    for (const one of Object.values(fill)) textsIn(one, found);
   }
-  return [];
+  return found;
 }
 
 /** The lists a fill is poured from. */
-export function poursIn(fill: Json | undefined): string[] {
-  if (Array.isArray(fill)) return fill.flatMap(poursIn);
-  if (fill && typeof fill === 'object') {
+export function poursIn(fill: Json | undefined, found: string[] = []): string[] {
+  if (Array.isArray(fill)) {
+    for (const one of fill) poursIn(one, found);
+  } else if (fill && typeof fill === 'object') {
     const from = fill.$from;
-    if (typeof from === 'string') return from.startsWith('lists/') ? [from.slice(6)] : [];
-    return Object.values(fill).flatMap(poursIn);
+    if (typeof from === 'string') {
+      if (from.startsWith('lists/')) found.push(from.slice(6));
+    } else {
+      for (const one of Object.values(fill)) poursIn(one, found);
+    }
   }
-  return [];
+  return found;
 }
 
 /** What a list is, in one word: what at least half of its lines have. */
@@ -364,6 +371,7 @@ export function see(page: PageLike, shelf?: ShelfLike, today?: string): Seen {
     const with_ = inBand.get(thing.band)?.length ?? 1;
     const traits = new Set<Trait>(textTraits(texts.join(' ')));
     if (at === 0) traits.add('first');
+    if (at === 0 && inBand.get(thing.band)?.[0] === thing) traits.add('starts');
     if (at >= 0) traits.add('front');
     if (at >= 3) traits.add('deep');
     if (i === things.length - 1) traits.add('last');
@@ -557,16 +565,20 @@ export function cardOfPage(
   cards: ReadonlyMap<string, Card>,
   /** What its things are called on it. */
   names: readonly (string | undefined)[] = page.lists.map((list) => list.name),
+  /** Parts of life that count for nothing here, so that they leave no trace, not even a shorter list. */
+  without: readonly Goes[] = [],
 ): Card {
   const goes = new Map<Goes, number>();
   const moods = new Map<Mood, number>();
-  const own = goesOf([...(page.facts.loves ?? []), ...(page.facts.for ?? []), page.line, ...names]);
-  own.forEach((word, i) => {
+  const told = [...(page.facts.loves ?? []), ...(page.facts.for ?? []), page.line, ...names];
+  goesOf(told, without).forEach((word, i) => {
     goes.set(word, 4 - i * 0.5);
   });
   const all = things.map((thing) => cards.get(thing.id)).filter((card) => card !== undefined);
   for (const card of all) {
-    for (const word of card.goes) goes.set(word, (goes.get(word) ?? 0) + 1);
+    for (const word of card.goes) {
+      if (!without.includes(word)) goes.set(word, (goes.get(word) ?? 0) + 1);
+    }
     for (const word of card.mood) moods.set(word, (moods.get(word) ?? 0) + 1);
   }
   const mean = (of: (card: Card) => number) =>

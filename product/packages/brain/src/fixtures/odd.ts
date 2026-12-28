@@ -12,7 +12,15 @@ function bar(): PageLike {
     line: 'Open when the street is not',
     facts: {
       loves: ['cocktails'],
-      hours: DAYS(null, null, ['20:00', '03:00'], ['20:00', '03:00'], ['20:00', '03:00']),
+      hours: DAYS(
+        null,
+        null,
+        ['20:00', '03:00'],
+        ['20:00', '03:00'],
+        ['20:00', '03:00'],
+        ['20:00', '03:00'],
+        ['20:00', '03:00'],
+      ),
       links: ['a.example', 'x.substack.com', 'github.com/x', 'c.example'].map((to, i) => ({
         id: `k_bar0000${i}`,
         to: `https://${to}`,

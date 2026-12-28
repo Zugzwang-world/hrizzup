@@ -77,33 +77,52 @@ function from<T>(all: readonly (readonly [T, number])[], next: Next): T {
   return (all[0] as readonly [T, number])[0];
 }
 
-export type Person = { life?: Goes; hand?: number; habits?: readonly Habit[]; most?: number };
+export type Person = {
+  life?: Goes;
+  hand?: number;
+  habits?: readonly Habit[];
+  /** The most things a page has, and the fewest. */
+  most?: number;
+  least?: number;
+  /** How often each kind comes up on pages, instead of as common as on real ones. */
+  kinds?: readonly (readonly [Kind, number])[];
+  /** How often something starts a part of its own, and how often a kind is swapped for another. */
+  parts?: number;
+  swaps?: number;
+};
 
 export function inventedPage(seed: string, person: Person = {}): Shown {
   const next = chance(seed);
   const life = person.life ?? (LIVES[Math.floor(next() * LIVES.length)] as Goes);
   const byHand = person.hand ?? 0.3 + next() * 0.6;
   const by = (): By => (next() < byHand ? 'hand' : 'other');
-  const many = 4 + Math.floor(next() * ((person.most ?? 18) - 3));
+  const least = person.least ?? 4;
+  const many = least + Math.floor(next() * ((person.most ?? 18) - least + 1));
   const bands: Way[] = [];
   const things: DigestThing[] = [];
   let lies: By = 'other';
   for (let i = 0; i < many; i += 1) {
-    const isNew = i === 0 || next() < 0.55;
+    const isNew = i === 0 || next() < (person.parts ?? 0.55);
     if (isNew) {
       bands.push(from(LIE, next));
       lies = by();
     }
     const isList = next() < 0.2;
     const put = by();
-    things.push({
-      is: isList ? from(HOLD, next) : from(KINDS, next),
+    const thing: DigestThing = {
+      is: isList ? from(HOLD, next) : from(person.kinds ?? KINDS, next),
       band: bands.length - 1,
       far: !isList && next() < 0.1 ? 1 : 0,
       in: put === 'hand' || lies === 'hand' ? 'hand' : 'other',
       ...(isNew ? {} : { next: by() }),
       ...(isList ? { list: from(LISTS, next), pour: by() } : {}),
-    });
+    };
+    // Somebody changed what it is, by whichever hand: a kind it wasn't before.
+    if (person.swaps && !isList && next() < person.swaps) {
+      const was = from(person.kinds ?? KINDS, next);
+      if (was !== thing.is) Object.assign(thing, { was, swap: by() });
+    }
+    things.push(thing);
   }
   const page: Shown = {
     v: 1,

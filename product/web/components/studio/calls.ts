@@ -130,9 +130,13 @@ export type Calls = {
   'page.publish': [{ id: string; name?: string }, { address: string; v: number }];
   'page.versions': [{ id: string }, { versions: Version[] }];
   'page.back': [{ id: string; base: number; v: number }, object];
-  /** A code for the page that is open here. It stays the same as long as somebody is let in with it. */
-  'ai.invite': [{ id: string }, { code: string; until: string }];
-  'ai.let': [{ id: string; yes: boolean }, object];
+  /**
+   * A code for the page that is open here. It stays the same as long as somebody is let in with it. `zone`: the time this browser runs
+   * on, such as Europe/London, which hours an AI writes down are meant in.
+   */
+  'ai.invite': [{ id: string; zone?: string }, { code: string; until: string }];
+  /** `name`: the one that stood on the screen when they tapped. */
+  'ai.let': [{ id: string; yes: boolean; name?: string }, object];
   'ai.rest': [{ id: string; on: boolean }, object];
   'ai.answer': [{ id: string; question: string; answer: string }, object];
   'ai.end': [{ id: string }, object];
@@ -178,7 +182,7 @@ export type Calls = {
   'knows.get': [{ id: string }, { no: string[]; learn: boolean }];
   'knows.set': [{ id: string; no?: readonly string[]; learn?: boolean }, object];
   /** Finds the changes in whatever came back. Nothing is kept by asking. */
-  'ai.paste': [{ id: string; text: string }, Read];
+  'ai.paste': [{ id: string; text: string; zone?: string }, Read];
 };
 
 /** What could be used of an answer, what couldn't, and what it said to the person besides. */

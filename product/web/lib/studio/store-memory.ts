@@ -61,8 +61,6 @@ const DRAFTS_EACH = 20;
 const FILES_WAITING = 40;
 /** Steps answered as steps; after more of them the whole page is shorter. */
 const STEPS_ANSWERED = 200;
-/** A screen that hasn't asked for this long has gone. */
-const HERE_FOR = 15_000;
 
 export function memoryStore(folder: string): Store {
   // The notes for the build: without them it packs every file of the project that could be meant here.
@@ -80,7 +78,6 @@ export function memoryStore(folder: string): Store {
     pages.set(kept.id, kept);
   }
   const accounts = new Map<string, Account>(read(accountsIn));
-  const screens = new Map<string, Map<string, number>>();
   /** Files that came before there was a page, each with the browser that sent it. Gone with a restart. */
   const waiting = new Map<string, { secret: string | null; file: FileRow }>();
 
@@ -511,18 +508,6 @@ export function memoryStore(folder: string): Store {
       async free(names) {
         const had = new Set([...accounts.values()].map((one) => one.name));
         return names.filter((name) => !had.has(name));
-      },
-    },
-
-    presence: {
-      async seen(me, page, screen) {
-        mine(me, page);
-        const here = screens.get(page) ?? new Map<string, number>();
-        screens.set(page, here);
-        const at = Date.now();
-        here.set(screen, at);
-        for (const [one, last] of here) if (at - last > HERE_FOR) here.delete(one);
-        return { screens: here.size };
       },
     },
   };

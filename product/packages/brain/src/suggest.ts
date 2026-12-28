@@ -67,10 +67,12 @@ type Binding = ReadonlyMap<string, Found>;
 /** What a need goes by in the rest of its pattern; nothing when it only says what mustn't be there. */
 const nameOf = (need: Need): string[] => (need.none ? [] : [need.as ?? need.a]);
 
-/** Nothing stands in twice, and a line of a list goes with the list that was found before it. */
-function belongs(one: Found, way: Binding): boolean {
+/** Nothing stands in twice, a line of a list goes with the list that was found before it, and what lies with a thing lies in its part. */
+function belongs(one: Found, way: Binding, need: Need): boolean {
   const found = [...way.values()];
   if (found.includes(one)) return false;
+  if (need.sharing && (!one.thing || one.thing.band !== way.get(need.sharing)?.thing?.band))
+    return false;
   const lists = found.filter((other) => other.sort === 'list');
   return (
     one.sort !== 'item' || !lists.length || lists.some(({ id }) => one.id.startsWith(`${id}/`))
@@ -90,7 +92,7 @@ export function bindings(pattern: Pattern, seen: Seen, most: number): Binding[] 
     ways = ways
       .flatMap((way) =>
         able
-          .filter((one) => belongs(one, way))
+          .filter((one) => belongs(one, way, need))
           .slice(0, most)
           .map((one) => new Map([...way, [name, one]])),
       )
@@ -178,6 +180,8 @@ export type Open = {
   readonly seen: Seen;
   readonly shelf: ShelfLike | undefined;
   readonly moments: WeakMap<Pattern, Moment[]>;
+  /** What the page could be told with what was learnt, for the asks that have no taste of their own. */
+  readonly chanced: WeakMap<Learnt, Chance[]>;
 };
 
 export function open(
@@ -186,10 +190,13 @@ export function open(
   taste?: Taste,
 ): Open {
   const seen = see(heard(page, taste?.never), asked.shelf, asked.today);
-  return { page, seen, shelf: asked.shelf, moments: new WeakMap() };
+  return { page, seen, shelf: asked.shelf, moments: new WeakMap(), chanced: new WeakMap() };
 }
 
 /** Every way one pattern fits a page that is open, at most three. */
+/** What a line of what was done may be, as long as: where a piece's name is still to come, all of it. */
+const shorter = (line: string): string => (line.includes('{piece}') ? line : line.slice(0, 80));
+
 function momentsOf(from: Open, pattern: Pattern, isLearnt: boolean): Moment[] {
   const known = from.moments.get(pattern);
   if (known) return known;
@@ -208,7 +215,7 @@ function momentsOf(from: Open, pattern: Pattern, isLearnt: boolean): Moment[] {
       verb: pattern.verb,
       says: speak(pattern.says, called),
       why: speak(pattern.why, called),
-      done: speak(pattern.done, called).slice(0, 80),
+      done: shorter(speak(pattern.done, called)),
       on,
       far: false,
       bound: Object.fromEntries([...way].map(([name, one]) => [name, one.id])),
@@ -299,7 +306,9 @@ function carryOut(
     return null;
   }
   if (hands.ops.length === 0) return null;
-  return { ops: hands.ops, says: idea.done, ...(hands.chosen ? { piece: hands.chosen } : {}) };
+  const piece = hands.chosen;
+  const says = piece ? shorter(idea.done.replace('{piece}', `“${piece}”`)) : idea.done;
+  return { ops: hands.ops, says, ...(piece ? { piece } : {}) };
 }
 
 /** Carries an idea out: the steps, ready to be put on the page, or null when the page has moved on. */
@@ -326,7 +335,9 @@ function possible({ moment, idea }: Chance, from: Open): Idea | null {
   }
   const { done } = moment;
   if (!done) return null;
-  return done.piece ? { ...idea, says: idea.says.replace('{piece}', `“${done.piece}”`) } : idea;
+  if (!done.piece) return idea;
+  const named = (line: string) => line.replace('{piece}', `“${done.piece}”`);
+  return { ...idea, says: named(idea.says), done: shorter(named(idea.done)) };
 }
 
 function sameSpot(a: Idea, b: Idea): boolean {
@@ -413,7 +424,11 @@ export function choose(from: Open, taste?: Taste, n = 4, asked: Asked = {}): Ide
   const next = chance(asked.seed ?? hash(`${page.name}|${page.things.map((t) => t.id).join()}`));
   const reach = asked.learnt?.reach ?? 1;
   const isAble = (one: Chance) => possible(one, from) !== null;
-  let left = chances(from, taste, asked);
+  // Without a taste or anything shown already, the same page and version give the same chances each time.
+  const plain = !taste && !asked.shown && !asked.about;
+  const learnt = asked.learnt ?? NOTHING_LEARNT;
+  let left = (plain ? from.chanced.get(learnt) : undefined) ?? chances(from, taste, asked);
+  if (plain) from.chanced.set(learnt, left);
   const picked: Chance[] = [];
   /** How many different ideas are left that can be carried out and do this, as far as anybody counts. */
   const count = (most: number, does: (one: Chance) => unknown): number => {
@@ -489,5 +504,5 @@ export function choose(from: Open, taste?: Taste, n = 4, asked: Asked = {}): Ide
     const idea = possible(taken, from);
     if (idea) picked.push({ ...taken, idea });
   }
-  return picked.map(({ idea }) => idea);
+  return picked.map(({ idea }) => ({ ...idea }));
 }

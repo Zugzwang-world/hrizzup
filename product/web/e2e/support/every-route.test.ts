@@ -26,6 +26,9 @@ const NEVER = {
     'files/[id]/[size]/route.ts',
   ],
   'Takes a file from its owner and answers only its id': ['api/studio/put/[file]/route.ts'],
+  'The door for a person’s own AI: shut without the code their owner gave it and their yes': [
+    'api/v1/connect/route.ts',
+  ],
   'Hrizzup’s own words, the same for everybody, and our made-up example pages': [
     '(front)/home/[page]/[link]/page.tsx',
     '(front)/home/[page]/page.tsx',
