@@ -1,5 +1,6 @@
 import { chance, nameOf } from '@hrizzup/letters';
 import { between, colourIn, contrast, hex, lch, least, readable, wordsOn } from './colour.ts';
+import { MIDDLE } from './dials.ts';
 import type { Dials, Five, GroundSort, Look } from './page.ts';
 
 /** What the clock says at the page's owner's, in hours: 21.5 is half past nine in the evening. */
@@ -35,7 +36,6 @@ export type Dressed = {
   readonly wear: number;
 };
 
-const MIDDLE = 50;
 /** What stands in for a colour that isn't one. */
 const PLAIN: Five = ['#f4efe3', '#ffffff', '#23201c', '#c8402a', '#2b5d8a'];
 const clamp = (value: number, low: number, high: number) => Math.min(high, Math.max(low, value));
@@ -165,13 +165,14 @@ export function dress(look: Look, as: { tone?: Partial<Dials>; hour?: Hour } = {
 }
 
 /**
- * How a thing leans. Straight takes the maker's own angle away, loose adds a little, the same for this thing every time.
- * Only for what is fixed by hand (tape, pin, clip) or lies in a loose band: `r` is its own angle there.
+ * How far a thing leans when the page is looser than it was made, in degrees: the same for this thing every time. What lies in a
+ * loose band may lean more than what stands in a row, and nothing ever leans so far that it leaves the page.
  */
-export function lean(dressed: Pick<Dressed, 'messy'>, id: string, r = 0): number {
-  const { messy } = dressed;
-  if (messy <= 0) return r * (1 + messy);
+export function lean(dressed: Pick<Dressed, 'messy'>, id: string, loose = false): number {
+  if (dressed.messy <= 0) return 0;
   const n = Number.parseInt(nameOf(id).slice(1, 6), 36);
   const by = chance(n, 7, 3) * 2 - 1;
-  return r + (Math.sign(by) * 1.2 + by * 6.5) * messy;
+  return (Math.sign(by) + by * 2) * (loose ? 1.6 : 1) * dressed.messy;
 }
+/** What is left of the maker's own angle when the page is straighter than it was made. */
+export const straight = (dressed: Pick<Dressed, 'messy'>): number => 1 + Math.min(0, dressed.messy);

@@ -1,0 +1,197 @@
+/* The dials, and the pickers of the Look drawer. */
+.dials {
+  display: grid;
+  gap: 16px;
+}
+.dials > p {
+  margin: 0;
+  color: var(--faint);
+  font-size: 0.8125rem;
+}
+.dial {
+  position: relative;
+}
+.dial > button {
+  position: absolute;
+  top: -14px;
+  right: 0;
+  min-height: 48px;
+  padding: 0;
+  border: 0;
+  background: none;
+  color: var(--faint);
+  font: inherit;
+  font-size: 0.8125rem;
+  text-decoration: underline;
+  text-underline-offset: 3px;
+  cursor: pointer;
+}
+/* the line grows from the middle, where the maker left it, and a notch marks the place */
+.dial.dial input::-webkit-slider-runnable-track {
+  background:
+    linear-gradient(var(--ink) 0 0) 50% / 2px 100% no-repeat,
+    linear-gradient(
+      90deg,
+      var(--edge) var(--from),
+      var(--ink) var(--from) var(--to),
+      var(--edge) var(--to)
+    );
+}
+.dial.dial input::-moz-range-track {
+  background:
+    linear-gradient(var(--ink) 0 0) 50% / 2px 100% no-repeat,
+    linear-gradient(
+      90deg,
+      var(--edge) var(--from),
+      var(--ink) var(--from) var(--to),
+      var(--edge) var(--to)
+    );
+}
+.dial::after {
+  position: absolute;
+  bottom: 40px;
+  left: 50%;
+  width: 1px;
+  height: 7px;
+  background: var(--faint);
+  content: "";
+  pointer-events: none;
+}
+
+.all {
+  display: grid;
+  gap: 24px;
+  padding: 8px 0 24px;
+}
+
+/* Five colours, side by side as they are on the page */
+.five,
+.strip {
+  min-width: 0;
+  margin: 0;
+  padding: 0;
+  border: 0;
+}
+.five legend,
+.strip legend {
+  padding: 0 0 8px;
+  font-size: 0.9375rem;
+  font-weight: 600;
+}
+.five > div {
+  display: grid;
+  grid-template-columns: repeat(5, 1fr);
+}
+.five label {
+  position: relative;
+  display: grid;
+  gap: 6px;
+  color: var(--faint);
+  font-size: 0.8125rem;
+  line-height: 1.25;
+  cursor: pointer;
+}
+.swatch {
+  height: 56px;
+  border: solid var(--edge);
+  border-width: 1px 0;
+}
+label:first-child > .swatch {
+  border-left-width: 1px;
+}
+label:last-child > .swatch {
+  border-right-width: 1px;
+}
+.swatch + span {
+  padding-right: 6px;
+}
+.five input {
+  position: absolute;
+  width: 100%;
+  height: 100%;
+  opacity: 0;
+  cursor: pointer;
+  inset: 0;
+}
+.five label:focus-within {
+  outline: 2px solid var(--ink);
+  outline-offset: 2px;
+}
+
+/* Colours to take: tapped at once, so they are buttons */
+.strip ul {
+  display: grid;
+  grid-template-columns: repeat(auto-fill, minmax(min(100%, 8.5rem), 1fr));
+  gap: 8px;
+  margin: 0;
+  padding: 0;
+  list-style: none;
+}
+.strip button {
+  display: grid;
+  width: 100%;
+  padding: 0;
+  overflow: clip;
+  border: 1px solid var(--edge);
+  border-radius: 3px;
+  background: none;
+  color: var(--ink);
+  font: inherit;
+  font-size: 0.8125rem;
+  text-align: left;
+  cursor: pointer;
+}
+.strip button > span:last-child {
+  padding: 8px 10px;
+}
+.strip button[aria-pressed="true"] {
+  outline: 2px solid var(--ink);
+  outline-offset: 1px;
+}
+.dots {
+  display: flex;
+  height: 40px;
+}
+.dots > span {
+  flex: 1;
+}
+.dots > :nth-child(1) {
+  flex: 2.4;
+}
+.strip img {
+  display: block;
+  width: 100%;
+  height: 84px;
+  object-fit: cover;
+}
+
+/* What a choice looks like */
+.sample {
+  display: grid;
+  align-items: center;
+  overflow: clip;
+  padding: 10px 12px;
+}
+.sample.words {
+  font-size: 1.125rem;
+  line-height: 1.2;
+}
+.print {
+  display: grid;
+  place-items: center;
+}
+.print > span {
+  display: block;
+  width: 66%;
+  container: thing / inline-size;
+}
+.print > span span {
+  display: block;
+}
+.none {
+  aspect-ratio: 4 / 3;
+}
+.print img {
+  display: block;
+  width: 100%;
+}

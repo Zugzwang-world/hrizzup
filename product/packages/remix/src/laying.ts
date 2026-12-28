@@ -2,10 +2,11 @@ import { SET_NAMES, WAY_NAMES } from '@hrizzup/letters';
 import { isPlainObject } from './apply.ts';
 import { colourIn } from './colour.ts';
 import { type Desk, No } from './desk.ts';
+import { DIALS, dialSays, MIDDLE } from './dials.ts';
 import { GROUNDS, HANDS, isGround, isHand, ownInk, TEXT_FACES, TIES } from './look.ts';
 import { bandOf, type Done, type MovesAs, orSay, short, theirs, thingOf } from './means.ts';
 import { nameOfThing, whatIs } from './names.ts';
-import type { Band, Dials, Ground, Json, Look, Thing } from './page.ts';
+import type { Band, Ground, Json, Look, Thing } from './page.ts';
 import { roles } from './paint.ts';
 import { clean, linkIn, settle, settleAll } from './settle.ts';
 import { noted, whereOf } from './things.ts';
@@ -214,13 +215,6 @@ export function place(desk: Desk, one: MoveOf<'place'>): Done {
   return { says: `${verb} ${called} ${says}`, on: thing.id };
 }
 
-const DIALS = ['night', 'messy', 'loud', 'worn'] as const;
-const DIAL_SAYS: Record<keyof Dials, [down: string, up: string, middle: string]> = {
-  night: ['brighter', 'darker', 'as light as it was made'],
-  messy: ['straighter', 'looser', 'as straight as it was made'],
-  loud: ['quieter', 'louder', 'as loud as it was made'],
-  worn: ['newer', 'more worn', 'as worn as it was made'],
-};
 export function light(desk: Desk, one: MoveOf<'light'>): Done {
   const thing =
     one.on && !/^(the )?(page|whole page|site)$/i.test(one.on.trim())
@@ -241,13 +235,12 @@ export function light(desk: Desk, one: MoveOf<'light'>): Done {
   for (const dial of DIALS) {
     const to = one[dial];
     if (to === undefined) continue;
-    const was = (thing ? thing.tone?.[dial] : undefined) ?? desk.page.look.dials[dial];
+    const was = thing ? (thing.tone?.[dial] ?? MIDDLE) : desk.page.look.dials[dial];
     const n = Math.round(to);
-    const [down, up, middle] = DIAL_SAYS[dial];
     if (thing) desk.set(`things/${thing.id}/tone/${dial}`, n);
     else desk.set(`look/dials/${dial}`, n);
     did.push(
-      `Made ${thing ? nameOfThing(thing, desk.shelf) : 'the page'} ${n === 50 ? middle : n < was ? down : up}`,
+      `Made ${thing ? nameOfThing(thing, desk.shelf) : 'the page'} ${dialSays(dial, was, n)}`,
     );
   }
   if (one.to && thing)

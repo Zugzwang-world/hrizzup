@@ -41,3 +41,30 @@
   color: var(--page-on-accent);
   background: var(--page-accent);
 }
+
+/* The Look drawer beside a small page */
+.try {
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(min(100%, 22rem), 1fr));
+  align-items: start;
+  gap: 1rem;
+  margin-top: 1.5rem;
+}
+.drawer {
+  min-height: 0;
+  padding: 8px 16px 0;
+}
+.prints {
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(min(100%, 9rem), 1fr));
+  gap: 1.75rem 1.5rem;
+  margin: 1rem 0.5rem;
+}
+.prints > div {
+  container: thing / inline-size;
+}
+.crop,
+.crop img {
+  display: block;
+  width: 100%;
+}

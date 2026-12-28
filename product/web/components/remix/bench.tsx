@@ -1,5 +1,6 @@
 import { dress, GROUNDS, HANDS, type Look, paint, TEXT_FACES } from '@hrizzup/remix';
 import styles from './bench.module.css';
+import { Try } from './bench-try.tsx';
 import { groundStyle, lookStyle } from './ground.ts';
 import { Letters, lettersOf } from './letters.tsx';
 
@@ -91,6 +92,7 @@ export function Bench() {
         {Object.keys(TEXT_FACES).length} typefaces, {Object.keys(HANDS).length} hands, and titles in
         eight ways. Every page here is an example.
       </p>
+      <Try />
       <div className={styles.shown}>
         {SHOWN.map(({ from, title, words, ...rest }) => {
           const blank: Look = {
