@@ -30,7 +30,7 @@ describe('what learning reads', () => {
     // The gate's two numbers may still be in there: nothing reads them.
     const more = all.map((one) => ({ ...one, digest: { ...one.digest, own: 9, minutes: 60 } }));
     expect(JSON.stringify(learn(more, ['twice', 'ps']))).toBe(said);
-  });
+  }, 60_000); // three whole learnings, like the charter's
 
   it('hears a remix as its maker, and measures how alike pages are by pages only', () => {
     const both = maps(10).flatMap((one): Read[] => [one, { ...one, kind: 'remix' }]);
