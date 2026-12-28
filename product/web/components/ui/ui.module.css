@@ -519,6 +519,17 @@
   object-fit: cover;
 }
 
+.small.pictures {
+  grid-template-columns: repeat(auto-fill, minmax(min(100%, 6.25rem), 1fr));
+}
+.small .choiceSays {
+  padding: 8px 10px;
+  font-size: 0.8125rem;
+}
+.wide .choicePicture {
+  aspect-ratio: 5 / 2;
+}
+
 @media (hover: hover) {
   .choice:hover:not(:has(input:checked)) {
     background: var(--bench);
