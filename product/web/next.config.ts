@@ -50,6 +50,10 @@ const config: NextConfig = {
   poweredByHeader: false,
   reactStrictMode: true,
   typedRoutes: true,
+  // The camera's browser is packed beside its code, where the build can't see that it is needed (lib/photographer/camera.ts).
+  outputFileTracingIncludes: {
+    '/api/v1/trial': ['./node_modules/@sparticuz/chromium/bin/**'],
+  },
   // No cached page outlives an hour (docs/design/pages.md, section 3.1). It changes only the routes that set a numeric
   // `revalidate`, which today are the identity pages (their `revalidate` is 3600), and it is also the longest any copy may
   // stay stale after a purge fails.
