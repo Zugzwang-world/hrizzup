@@ -243,6 +243,16 @@
   min-height: 6.2rem;
 }
 
+/* One line that wraps when it is long: a name. */
+.field textarea[rows="1"] {
+  min-height: 48px;
+  resize: none;
+}
+
+.big textarea[rows="1"] {
+  min-height: 60px;
+}
+
 .field input::placeholder,
 .field textarea::placeholder {
   color: var(--faint);
@@ -427,6 +437,8 @@
   align-items: center;
   border: 1px solid var(--edge);
   border-radius: 3px;
+  padding: 0;
+  text-align: left;
   cursor: pointer;
   user-select: none;
   -webkit-tap-highlight-color: transparent;
@@ -442,7 +454,8 @@
   cursor: pointer;
 }
 
-.choice:has(input:focus-visible) {
+.choice:has(input:focus-visible),
+.choice:focus-visible {
   outline: 2px solid var(--ink);
   outline-offset: 3px;
 }
@@ -468,19 +481,21 @@
   font-weight: 400;
 }
 
-.choice:has(input:checked) {
+.choice:has(input:checked),
+.choice[aria-pressed="true"] {
   border-color: var(--paper);
   background: var(--paper);
   color: var(--floor);
 }
 
-.choice:has(input:checked) small {
+.choice:has(input:checked) small,
+.choice[aria-pressed="true"] small {
   color: #55524a;
 }
 
 .bigPicks {
   display: grid;
-  grid-template-columns: repeat(auto-fit, minmax(min(100%, 15rem), 1fr));
+  grid-template-columns: minmax(0, 1fr);
 }
 
 .bigPicks .choice {
@@ -491,6 +506,21 @@
   padding: 12px 18px;
   font-size: 1.375rem;
   font-weight: 600;
+}
+
+.halves .choice {
+  min-height: 24dvh;
+  align-items: end;
+}
+
+@media (min-width: 600px) {
+  .halves {
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+  }
+
+  .halves .choice {
+    min-height: 40dvh;
+  }
 }
 
 .pictures {
@@ -509,6 +539,8 @@
   overflow: clip;
   aspect-ratio: 1;
   border-radius: 2px 2px 0 0;
+  /* A drawing without a ground of its own lies on paper. */
+  background: var(--paper);
   pointer-events: none;
 }
 
@@ -517,6 +549,22 @@
   width: 100%;
   height: 100%;
   object-fit: cover;
+}
+
+/* A picture never makes its box taller; something written may, when the letters are set larger. */
+.choicePicture > :is(img, svg) {
+  position: absolute;
+  inset: 0;
+}
+
+.choice:has(input:disabled) {
+  border-color: var(--line);
+  color: var(--faint);
+  cursor: default;
+}
+
+.choice input:disabled {
+  cursor: default;
 }
 
 .small.pictures {
@@ -531,7 +579,7 @@
 }
 
 @media (hover: hover) {
-  .choice:hover:not(:has(input:checked)) {
+  .choice:hover:not(:has(input:checked, input:disabled), [aria-pressed="true"]) {
     background: var(--bench);
   }
 }
@@ -1136,7 +1184,8 @@
 
 /* A phone or laptop that brings its own colours shows a chosen answer by its outline. */
 @media (forced-colors: active) {
-  .choice:has(input:checked) {
+  .choice:has(input:checked),
+  .choice[aria-pressed="true"] {
     outline: 3px solid Highlight;
   }
 }

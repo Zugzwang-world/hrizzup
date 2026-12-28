@@ -17,7 +17,11 @@ export async function SandboxHeader() {
       <EnvironmentNote />
       <header className="border-b border-line">
         <div className="mx-auto flex w-full max-w-6xl flex-wrap items-center gap-x-8 gap-y-1 px-4 py-2 sm:px-6">
-          <Link href="/" className="font-display text-3xl leading-none tracking-tight no-underline">
+          <Link
+            href="/"
+            prefetch={false}
+            className="font-display text-3xl leading-none tracking-tight no-underline"
+          >
             {brand.name}
           </Link>
           <SandboxNav />

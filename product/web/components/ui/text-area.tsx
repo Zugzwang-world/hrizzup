@@ -9,6 +9,7 @@ import styles from './ui.module.css';
  */
 export function TextArea({
   label,
+  hideLabel = false,
   help,
   wrong,
   most,
@@ -21,6 +22,8 @@ export function TextArea({
   ...area
 }: {
   label: string;
+  /** The question stands above already, as the screen's heading. */
+  hideLabel?: boolean;
   help?: React.ReactNode;
   wrong?: React.ReactNode;
   /** The most letters it takes. */
@@ -41,13 +44,16 @@ export function TextArea({
   const under = wrong || help;
   return (
     <div className={[styles.field, big && styles.big, className].filter(Boolean).join(' ')}>
-      <label htmlFor={at} className={styles.question}>
-        {label}
-      </label>
+      {!hideLabel && (
+        <label htmlFor={at} className={styles.question}>
+          {label}
+        </label>
+      )}
       <textarea
         rows={3}
         {...area}
         id={at}
+        aria-label={hideLabel ? label : undefined}
         {...(value === undefined ? { defaultValue } : { value })}
         maxLength={most}
         onChange={(event) => {
@@ -59,7 +65,11 @@ export function TextArea({
       />
       {(under || left !== null) && (
         <p className={styles.under}>
-          <span id={`${at}-under`} className={wrong ? styles.wrong : styles.help}>
+          <span
+            id={`${at}-under`}
+            className={wrong ? styles.wrong : styles.help}
+            role={wrong ? 'alert' : undefined}
+          >
             {under}
           </span>
           {left !== null && (

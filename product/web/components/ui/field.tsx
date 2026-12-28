@@ -7,6 +7,7 @@ import styles from './ui.module.css';
  */
 export function Field({
   label,
+  hideLabel = false,
   help,
   wrong,
   big = false,
@@ -16,6 +17,8 @@ export function Field({
   ...input
 }: {
   label: string;
+  /** The question stands above already, as the screen's heading. */
+  hideLabel?: boolean;
   help?: React.ReactNode;
   wrong?: React.ReactNode;
   /** The one question of a screen. */
@@ -29,21 +32,28 @@ export function Field({
   const under = wrong || help;
   return (
     <div className={[styles.field, big && styles.big, className].filter(Boolean).join(' ')}>
-      <label htmlFor={at} className={styles.question}>
-        {label}
-      </label>
+      {!hideLabel && (
+        <label htmlFor={at} className={styles.question}>
+          {label}
+        </label>
+      )}
       <span className={styles.line}>
         {before && <span className={styles.before}>{before}</span>}
         <input
           autoComplete="off"
           {...input}
           id={at}
+          aria-label={hideLabel ? label : undefined}
           aria-invalid={wrong ? true : undefined}
           aria-describedby={under ? `${at}-under` : undefined}
         />
       </span>
       {under && (
-        <p id={`${at}-under`} className={wrong ? styles.wrong : styles.help} aria-live="polite">
+        <p
+          id={`${at}-under`}
+          className={wrong ? styles.wrong : styles.help}
+          role={wrong ? 'alert' : undefined}
+        >
           {under}
         </p>
       )}

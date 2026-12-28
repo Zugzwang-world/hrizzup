@@ -1,0 +1,559 @@
+/* The front. Our own part of it is words on a dark floor; everything with a colour is somebody's page. */
+
+.brand {
+  font-size: 1.375rem;
+  font-weight: 700;
+}
+
+/* The first screen: words, and one real page beside them (under them on a phone), up to the window's edge */
+
+.first {
+  display: grid;
+  grid-template-columns: minmax(0, 1fr);
+}
+.beside {
+  display: flex;
+  flex-direction: column;
+  gap: 24px;
+  padding: 0 var(--side) 16px;
+}
+.top {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  justify-content: space-between;
+  gap: 0 16px;
+  margin-right: -12px;
+  padding-top: 8px;
+}
+.say {
+  display: grid;
+  gap: 24px;
+  padding-block: 16px 24px;
+}
+.say h1 {
+  max-width: 11ch;
+  font-size: clamp(2.5rem, 13.5vw, 5.75rem);
+  font-stretch: 85%;
+  font-weight: 700;
+  line-height: 0.98;
+  letter-spacing: -0.025em;
+  text-wrap: balance;
+}
+.say p {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 8px 12px;
+}
+.names {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 0 16px;
+  margin: 0;
+  padding: 0;
+  border: 0;
+}
+.names button {
+  position: relative;
+  flex: 1 1 auto;
+  align-self: start;
+  min-height: 56px;
+  padding: 12px 0 0;
+  color: var(--faint);
+  font-size: 0.8125rem;
+  text-align: left;
+  cursor: pointer;
+}
+.names button > * {
+  display: block;
+}
+.names .example {
+  font-size: 0.75rem;
+}
+.names button::before,
+.names button::after {
+  position: absolute;
+  inset: 0 0 auto;
+  height: 1px;
+  background: var(--line);
+  content: "";
+}
+.names button::after {
+  height: 2px;
+  background: var(--ink);
+  scale: 0 1;
+  transform-origin: left;
+}
+.names button:hover,
+.names button[aria-pressed="true"] {
+  color: var(--ink);
+}
+.names button[aria-pressed="true"]::after {
+  scale: 1;
+}
+.names button[data-goes]::after {
+  animation: goes linear both;
+  animation-duration: inherit;
+}
+.names button:focus-visible {
+  outline: 2px solid var(--ink);
+  outline-offset: 2px;
+}
+@keyframes goes {
+  from {
+    scale: 0 1;
+  }
+}
+.stage {
+  display: grid;
+}
+/* on a phone the page beside the words lies under them: its beginning, so the way down stays short */
+@media (max-width: 899px) {
+  .stage :global(.hz-band:nth-child(n + 3)) {
+    display: none;
+  }
+  .stage :global(.hz-sheet .hz-band .hz-cell .hz-crop img) {
+    width: auto;
+    max-height: 92vw;
+    margin-inline: auto;
+  }
+}
+.turn {
+  grid-area: 1 / 1;
+  display: grid;
+  min-width: 0;
+}
+.turn:not([data-shown]) {
+  visibility: hidden;
+}
+.turn[data-shown] {
+  animation: appear 420ms var(--ease) both;
+}
+.turn:first-child[data-shown] {
+  animation-duration: 1ms;
+}
+@keyframes appear {
+  from {
+    opacity: 0;
+  }
+}
+@media (min-width: 900px) {
+  .first {
+    grid-template-columns: minmax(0, 5fr) minmax(0, 8fr);
+    min-height: 100svh;
+  }
+  .beside {
+    position: sticky;
+    top: 0;
+    align-self: start;
+    justify-content: space-between;
+    min-height: 100svh;
+    padding-bottom: 24px;
+  }
+  .top {
+    padding-top: 16px;
+  }
+  .say h1 {
+    font-size: clamp(3rem, 6.1vw, 7rem);
+  }
+}
+
+/* A window onto a page */
+
+.window {
+  position: relative;
+  display: grid;
+  min-width: 0;
+  height: 100%;
+}
+.glass {
+  display: grid;
+  min-width: 0;
+}
+/* Below the first screen a page is drawn when somebody comes near it, and not before: neither its letters nor its pictures load. */
+.glass[data-later] {
+  contain-intrinsic-size: auto 560px;
+  content-visibility: auto;
+}
+.glass :global(.hz-sheet) {
+  --screen: 24rem;
+
+  display: flex;
+  flex-direction: column;
+  min-height: 100%;
+}
+/* a window taller than what it shows: the last band goes on to its lower edge */
+.glass :global(.hz-sheet > main) {
+  display: flex;
+  flex: 1;
+  flex-direction: column;
+}
+.glass :global(.hz-band:last-child) {
+  flex: 1;
+}
+@media (max-width: 47.99rem) {
+  .glass[data-phone="1"] :global(.hz-band:nth-child(n + 2)),
+  .glass[data-phone="2"] :global(.hz-band:nth-child(n + 3)),
+  .glass[data-phone="3"] :global(.hz-band:nth-child(n + 4)) {
+    display: none;
+  }
+}
+.over {
+  position: absolute;
+  inset: 0;
+  z-index: 2;
+  cursor: pointer;
+}
+/* The page itself says what is there; its name is for whoever can't see it. */
+.over span {
+  opacity: 0;
+}
+.over:focus-visible {
+  outline: 3px solid var(--ink);
+  outline-offset: 3px;
+}
+.whose {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 0 12px;
+  align-items: baseline;
+  padding-block: 12px 0;
+  color: var(--soft);
+  font-size: 0.9375rem;
+}
+.whose a {
+  color: var(--ink);
+  font-weight: 600;
+  text-decoration: none;
+}
+.whose a:hover {
+  text-decoration: underline;
+  text-underline-offset: 0.2em;
+}
+.example {
+  color: var(--faint);
+  font-size: 0.8125rem;
+}
+.whose .example {
+  margin-left: auto;
+}
+
+/* The three parts */
+
+.part {
+  padding-block: 72px 0;
+}
+.head {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 4px 24px;
+  align-items: baseline;
+  padding: 0 var(--side) 24px;
+}
+.head h2 {
+  font-size: 2rem;
+  font-stretch: 85%;
+  font-weight: 700;
+  line-height: 1.02;
+  letter-spacing: -0.02em;
+}
+.head p {
+  color: var(--soft);
+}
+.head .headEnd {
+  display: flex;
+  gap: 16px;
+  align-items: baseline;
+}
+.head a {
+  display: inline-block;
+  padding-block: 12px;
+  color: var(--ink);
+  text-underline-offset: 0.25em;
+}
+@media (min-width: 900px) {
+  .part {
+    padding-top: 112px;
+  }
+  .head {
+    padding-bottom: 32px;
+  }
+  .head .headEnd {
+    margin-left: auto;
+  }
+}
+
+/* Part one: days on a line, one under another on a phone, beside each other where there is room */
+
+.days {
+  display: grid;
+  gap: 48px 24px;
+  padding: 0 var(--side);
+}
+.day {
+  position: relative;
+  display: flex;
+  flex-direction: column;
+  gap: 8px;
+  min-width: 0;
+  padding-top: 16px;
+}
+.day::before {
+  position: absolute;
+  inset: 0 0 auto;
+  height: 1px;
+  background: var(--edge);
+  content: "";
+}
+.day:nth-child(n + 4) {
+  display: none;
+}
+@media (min-width: 600px) {
+  .days {
+    grid-template-columns: repeat(3, minmax(0, 1fr));
+  }
+  /* one line through all of them */
+  .day::before {
+    right: -24px;
+  }
+  .day:nth-child(3)::before {
+    right: 0;
+  }
+}
+@media (min-width: 1200px) {
+  .days {
+    grid-template-columns: repeat(4, minmax(0, 1fr));
+  }
+  .day:nth-child(4) {
+    display: flex;
+  }
+  .day:nth-child(3)::before {
+    right: -24px;
+  }
+  .day:nth-child(4)::before {
+    right: 0;
+  }
+}
+@media (min-width: 1800px) {
+  .days {
+    grid-template-columns: repeat(6, minmax(0, 1fr));
+  }
+  .day:nth-child(n) {
+    display: flex;
+  }
+  .day:nth-child(4)::before {
+    right: -24px;
+  }
+  .day:nth-child(6)::before {
+    right: 0;
+  }
+}
+.date {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 8px;
+  align-items: baseline;
+  font-size: 1.375rem;
+  font-weight: 700;
+}
+.date span {
+  color: var(--faint);
+  font-size: 0.8125rem;
+  font-weight: 400;
+}
+.dayPicture {
+  width: 100%;
+  aspect-ratio: 4 / 3;
+  object-fit: cover;
+}
+.day h3 {
+  margin-top: 4px;
+  font-weight: 600;
+  line-height: 1.3;
+}
+.dayText {
+  color: var(--soft);
+  font-size: 0.9375rem;
+}
+.dayWhere {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 0 12px;
+  color: var(--faint);
+  font-size: 0.8125rem;
+}
+
+/* Part two: pages, whole */
+
+.find {
+  flex: 1 1 18rem;
+  max-width: 24rem;
+  margin-left: auto;
+}
+.wall {
+  display: grid;
+  gap: 48px;
+}
+.wall > article {
+  display: grid;
+  grid-template-rows: 1fr auto;
+  min-width: 0;
+}
+.wall .whose {
+  padding-inline: var(--side);
+}
+.none:not(:empty) {
+  display: grid;
+  gap: 16px;
+  justify-items: start;
+  padding: 0 var(--side);
+}
+@media (min-width: 900px) {
+  .wall {
+    grid-template-columns: repeat(12, minmax(0, 1fr));
+    gap: 48px 24px;
+    padding-inline: var(--side);
+  }
+  .wall > article {
+    grid-column: span var(--front-span);
+  }
+  .wall .whose {
+    padding-inline: 0;
+  }
+}
+
+/* Part three: gifts, closed until somebody opens them */
+
+.gifts {
+  display: grid;
+  gap: 48px 24px;
+  padding-inline: var(--side);
+}
+.gift {
+  display: grid;
+  grid-template-rows: 1fr auto;
+  min-width: 0;
+}
+.inside,
+.cover {
+  position: relative;
+  grid-area: 1 / 1;
+  display: grid;
+  min-width: 0;
+}
+.cover > div {
+  grid-area: 1 / 1;
+  display: grid;
+  min-width: 0;
+}
+.cover {
+  min-height: clamp(19rem, 32vw, 30rem);
+}
+.gift:not([data-open]) .inside,
+.gift[data-open] .cover {
+  display: none;
+}
+.gift[data-open] .inside {
+  animation: appear 420ms var(--ease) both;
+}
+.cover {
+  --flap: clamp(8rem, 15vw, 13rem);
+}
+.cover :global(.hz-band.hz-way-full) {
+  display: grid;
+  padding: calc(var(--flap) + 32px) 0 72px;
+}
+.cover :global(.hz-way-full > .hz-lay) {
+  min-height: 0;
+}
+.cover :global(.hz-way-full .hz-cell[data-wordy]:only-child) {
+  align-self: center;
+  padding-block: 0;
+}
+.cover :global(.hz-title) {
+  display: grid;
+  gap: clamp(12px, 1.4vw, 28px);
+}
+.flap {
+  position: absolute;
+  inset: 0 0 auto;
+  z-index: 1;
+  width: 100%;
+  height: var(--flap);
+  pointer-events: none;
+}
+.flap path {
+  fill: none;
+  stroke: currentColor;
+  stroke-width: 1.5;
+  vector-effect: non-scaling-stroke;
+}
+.openIt {
+  grid-area: 1 / 1;
+  z-index: 2;
+  align-self: end;
+  justify-self: center;
+  min-height: 48px;
+  margin-bottom: 12px;
+  padding: 0 16px;
+  color: inherit;
+  font-weight: 600;
+  text-decoration: underline;
+  text-underline-offset: 0.25em;
+  cursor: pointer;
+}
+/* the whole cover answers to a tap */
+.openIt::after {
+  position: absolute;
+  inset: 0;
+  content: "";
+}
+.openIt:focus-visible {
+  outline: 2px solid currentColor;
+  outline-offset: -4px;
+}
+@media (min-width: 900px) {
+  .gifts {
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+  }
+}
+
+/* The way on */
+
+.last {
+  display: grid;
+  gap: 16px;
+  justify-items: start;
+  padding: 112px var(--side);
+}
+.last h2 {
+  max-width: 14ch;
+  font-size: clamp(2.5rem, 7.5vw, 5.75rem);
+  font-stretch: 85%;
+  font-weight: 700;
+  line-height: 1;
+  letter-spacing: -0.025em;
+}
+.last p {
+  max-width: 34rem;
+  padding-bottom: 8px;
+  color: var(--soft);
+}
+.foot {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 0 24px;
+  align-items: baseline;
+  justify-content: space-between;
+  padding: 16px var(--side) 24px;
+  border-top: 1px solid var(--line);
+}
+.foot nav {
+  display: flex;
+  gap: 24px;
+}
+.foot a {
+  padding-block: 12px;
+  color: var(--soft);
+  font-size: 0.9375rem;
+}

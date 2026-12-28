@@ -1,6 +1,7 @@
 // The one definition of the reserved words, by a relative path: `next.config.ts` loads this file as plain TypeScript, where a bare
 // workspace import is unproven. That file imports nothing. `rewrites.test.ts` holds the words used here equal to `@hrizzup/core`'s.
 import { reservedNames } from '../../../packages/core/src/reserved-names.ts';
+import type { currentEnvironment } from '../env.ts';
 import { NO_SUCH_PAGE } from './no-such-page.ts';
 
 /**
@@ -87,3 +88,11 @@ export const afterFilesRewrites = () => [
   ...textRewrites(),
   ...identityRewrites(),
 ];
+
+/**
+ * What `next.config.ts` hands Next.js as `beforeFiles`: everywhere but on production, `/` is the front (`app/(front)/home`). On
+ * production nothing stands before the site's own files, so `/` stays the holding page of `app/page.tsx` until launch, byte for
+ * byte, and `/home` itself answers "not found" there.
+ */
+export const frontRewrites = (environment: ReturnType<typeof currentEnvironment>) =>
+  environment === 'production' ? [] : [{ source: '/', destination: '/home' }];
