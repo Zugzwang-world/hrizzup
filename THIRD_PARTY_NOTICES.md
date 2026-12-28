@@ -14,6 +14,52 @@ Hrizzup is proprietary software (see [LICENSE](LICENSE)). This file lists open-s
 
 Manifold's market and perps maths, copied in for the retired markets, left with that code in the reset (19 December 2026); the history keeps its notice.
 
+### The typefaces of people's pages
+
+- **What:** eight typefaces and six handwritings a person's page can be set in, Latin letters only, renamed and otherwise unchanged.
+- **From:** the npm packages named below (Fontsource).
+- **Where it lives:** `product/web/components/remix/type/*.woff2`, with the licence beside them (`OFL.txt`).
+- **Licence:** SIL Open Font License 1.1, its text below.
+
+| File | Typeface | Package | Notice |
+| --- | --- | --- | --- |
+| `grotesk` | Libre Franklin | `@fontsource-variable/libre-franklin 6.0.1` | Copyright 2020 The Libre Franklin Project Authors (https://github.com/googlefonts/Libre-Franklin) |
+| `serif` | Source Serif 4 | `@fontsource-variable/source-serif-4 6.0.1` | Copyright 2014 The Source Serif 4 Project Authors (https://github.com/adobe-fonts/source-serif) |
+| `slab` | Aleo | `@fontsource-variable/aleo 6.0.1` | Copyright 2018 The Aleo Project Authors (https://github.com/AlessioLaiso/aleo) |
+| `mono` | Red Hat Mono | `@fontsource-variable/red-hat-mono 6.0.0` | Copyright 2024 The Red Hat Project Authors (https://github.com/RedHatOfficial/RedHatFont) |
+| `round, round-heavy` | M PLUS Rounded 1c | `@fontsource/m-plus-rounded-1c 6.0.0` | Copyright 2021 The M+ FONTS Project Authors (https://github.com/coz-m/MPLUS_FONTS) |
+| `narrow` | Archivo Narrow | `@fontsource-variable/archivo-narrow 6.0.1` | Copyright 2019 The Archivo Narrow Project Authors (https://github.com/Omnibus-Type/ArchivoNarrow) |
+| `typewriter, typewriter-heavy` | Courier Prime | `@fontsource/courier-prime 6.0.0` | Copyright 2015 The Courier Prime Project Authors (https://github.com/quoteunquoteapps/CourierPrime). |
+| `news, news-heavy` | Libre Caslon Text | `@fontsource/libre-caslon-text 6.0.0` | Copyright 2018 The Libre Caslon Text Project Authors (https://github.com/thundernixon/Libre-Caslon) |
+| `hand-annie` | Annie Use Your Telescope | `@fontsource/annie-use-your-telescope 6.0.0` | Copyright (c) 2010, Kimberly Geswein (kimberlygeswein.com) |
+| `hand-cedar` | Cedarville Cursive | `@fontsource/cedarville-cursive 6.0.0` | Copyright (c) 2010, Kimberly Geswein (kimberlygeswein.com) |
+| `hand-dawning` | Dawning of a New Day | `@fontsource/dawning-of-a-new-day 6.0.0` | Copyright (c) 2010, Kimberly Geswein (kimberlygeswein.com) |
+| `hand-nextdoor` | The Girl Next Door | `@fontsource/the-girl-next-door 6.0.0` | Copyright (c) 2010, Kimberly Geswein (kimberlygeswein.com) |
+| `hand-zeyada` | Zeyada | `@fontsource/zeyada 6.0.0` | Copyright (c) 2010, Kimberly Geswein (kimberlygeswein.com) |
+| `hand-again` | Just Me Again Down Here | `@fontsource/just-me-again-down-here 6.0.0` | Copyright (c) 2010, Kimberly Geswein (kimberlygeswein.com) |
+
+### The letters titles are made of
+
+- **What:** the outlines of twelve typefaces, Latin letters only, as data (`product/packages/letters/scripts/sets.py` makes them and names each source file by its SHA-256). They carry names of ours, not the typefaces'.
+- **From:** [github.com/google/fonts](https://github.com/google/fonts), folder `ofl`.
+- **Where it lives:** `product/packages/letters/src/sets/*.json`, with the licence beside them (`OFL.txt`).
+- **Licence:** SIL Open Font License 1.1, its text below.
+
+| File | Typeface | Notice |
+| --- | --- | --- |
+| `black` | Pirata One | Copyright (c) 2012, Rodrigo Fuenzalida, Nicolas Massi (www.taip.com.ar / abc.taip.com.ar), with Reserved Font Name 'Pirata' |
+| `brush` | Knewave | Copyright (c) 2011 by Tyler Finck. All rights reserved. |
+| `bubble` | Cherry Bomb One | Copyright 2019 The Cherry Bomb Project Authors (https://github.com/satsuyako/CherryBomb) |
+| `emblem` | Sonsie One | Copyright (c) 2011, Sorkin Type Co (www.sorkintype.com) with Reserved Font Name "Sonsie One". |
+| `fat` | Rammetto One | Copyright 2011 The Rammetto Project Authors (https://github.com/googlefonts/RammettoFont), with Reserved Font Name Rammetto. |
+| `grand` | Chonburi | Copyright (c) 2015, Cadson Demak (info@cadsondemak.com) |
+| `pixel` | Press Start 2P | Copyright 2012 The Press Start 2P Project Authors (cody@zone38.net), with Reserved Font Name "Press Start 2P" |
+| `poster` | League Gothic | Copyright 2020 The League Gothic Project Authors (https://github.com/theleagueof/league-gothic) |
+| `script` | Yesteryear | Copyright (c) 2011 by Brian J. Bonislawsky DBA Astigmatic (AOETI) (astigma@astigmatic.com), with Reserved Font Name "Yesteryear" |
+| `stencil` | Saira Stencil One | Copyright 2019 The Saira Stencil Project Authors (https://github.com/Omnibus-Type/Saira) |
+| `street` | Shrikhand | Copyright (c) 2015 Jonny Pinhorn (jonpinhorn.typedesign@gmail.com) |
+| `toy` | Titan One | Copyright (c) 2011 Rodrigo Fuenzalida (hello@rfuenzalida.com), with Reserved Font Name "Titan One" |
+
 ### Instrument Sans
 
 - **What:** the variable typeface of Hrizzup's own screens (weight and width axes, Latin letters), one file: `instrument-sans-latin-standard-normal.woff2`, renamed and otherwise unchanged.

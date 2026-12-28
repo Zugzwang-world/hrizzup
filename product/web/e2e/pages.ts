@@ -2,6 +2,7 @@ import type { Environment } from '@hrizzup/core';
 import { elementPages } from './pages/elements.ts';
 import { frontPages } from './pages/front.ts';
 import { identityPages } from './pages/identity.ts';
+import { remixPages } from './pages/remix.ts';
 import { consoleSocialPages } from './pages/social/console.ts';
 import { socialPages } from './pages/social/index.ts';
 
@@ -138,6 +139,7 @@ export const pages: readonly Page[] = [
   ...socialPages,
   ...elementPages,
   ...identityPages,
+  ...remixPages,
   ...frontPages,
 ];
 
