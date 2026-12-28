@@ -5,13 +5,14 @@ import { Button } from '@/components/ui/button.tsx';
 import { Empty, Failed, Wait } from '@/components/ui/states.tsx';
 import { toast } from '@/components/ui/toast.ts';
 import { says } from '@/content/words/studio.ts';
+import { goingWords } from '@/content/words/studio-going.ts';
 import { ask, type Version } from '../calls.ts';
 import { dayOf } from '../days.ts';
 import { FirstLook } from '../links/small-page.tsx';
 import type { Standing } from '../open.ts';
 import styles from './publish.module.css';
 
-const words = says.going;
+const words = goingWords.going;
 
 /** The last twenty times the page went live, as small pictures. Bringing one back changes the draft; going live stays a press. */
 export function Versions({ draft, back }: { draft: Standing; back: () => void }) {

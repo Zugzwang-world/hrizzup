@@ -9,6 +9,8 @@ import { Icon } from '@/components/ui/icons.tsx';
 import { Failed } from '@/components/ui/states.tsx';
 import { toast } from '@/components/ui/toast.ts';
 import { says } from '@/content/words/studio.ts';
+import { goingWords } from '@/content/words/studio-going.ts';
+import { linkWords } from '@/content/words/studio-links.ts';
 import { studioAt } from '../addresses.ts';
 import { ask, type Finding } from '../calls.ts';
 import { Learn } from '../ideas/learn.tsx';
@@ -26,7 +28,7 @@ import styles from './publish.module.css';
 import { SignIn } from './sign-in.tsx';
 import { Versions } from './versions.tsx';
 
-const words = says.going;
+const words = goingWords.going;
 
 export type PublishProps = {
   id: string;
@@ -271,10 +273,10 @@ function Live({
         </p>
         <div className={styles.liveActs}>
           <Button kind="main" onClick={() => void sendLink(address, page.name)}>
-            {says.links.send}
+            {linkWords.send}
           </Button>
-          <Button onClick={() => void copyText(address)}>{says.links.copy}</Button>
-          <Button onClick={() => setCode(true)}>{says.links.code}</Button>
+          <Button onClick={() => void copyText(address)}>{linkWords.copy}</Button>
+          <Button onClick={() => setCode(true)}>{linkWords.code}</Button>
         </div>
         <div className={styles.liveMore}>
           <Button href={studioAt(id, '/links')}>{says.share.choose}</Button>

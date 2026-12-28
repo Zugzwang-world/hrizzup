@@ -49,6 +49,8 @@ export function Sheet({
 
   if (!later) fetchFace(faceOf(look.text));
 
+  // Drawn small, there can be many on one screen, and a screen has only one main part.
+  const Main = mode === 'still' ? 'div' : 'main';
   return (
     <div
       className="hz-sheet"
@@ -61,7 +63,7 @@ export function Sheet({
       style={pageStyle(look, now, files)}
     >
       {page.rooms.length > 0 ? <Rooms page={page} room={room} base={base} /> : null}
-      <main>
+      <Main>
         {topTitle ? null : things.length > 0 ? (
           <h1 className="hz-only-read">{name}</h1>
         ) : (
@@ -91,7 +93,7 @@ export function Sheet({
             topTitle={topTitle}
           />
         ))}
-      </main>
+      </Main>
       {foot}
     </div>
   );

@@ -1,6 +1,7 @@
 import { type Band, type Json, type Page, resolve, type Thing, thingsOf } from '@hrizzup/page';
-import { says } from '@/content/words/studio.ts';
-import { called, recordOf } from '../records.ts';
+import { linkWords } from '@/content/words/studio-links.ts';
+import { called } from '../called.ts';
+import { recordOf } from '../records.ts';
 
 const isGroup = (value: unknown): value is { [key: string]: Json } =>
   typeof value === 'object' && value !== null && !Array.isArray(value);
@@ -54,7 +55,7 @@ export function named(page: Page, thing: Thing): Named {
 export function partName(page: Page, band: Band, at: number): string {
   if (band.title) return band.title;
   const title = thingsOf(page, band.id).find((one) => one.is === 'own/title' && !one.hidden);
-  return title ? named(page, title).name : says.links.part(at + 1);
+  return title ? named(page, title).name : linkWords.part(at + 1);
 }
 
 /** The first photo in it, by its file's id. */

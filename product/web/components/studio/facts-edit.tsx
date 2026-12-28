@@ -4,14 +4,14 @@ import type { Facts, Json, Op } from '@hrizzup/page';
 import { useState } from 'react';
 import { Field } from '@/components/ui/field.tsx';
 import { TextArea } from '@/components/ui/text-area.tsx';
-import { says } from '@/content/words/studio.ts';
+import { fieldWords } from '@/content/words/studio-fields.ts';
 import { useDesk } from './desk.ts';
 import styles from './fields.module.css';
 import { useWriter } from './fields.tsx';
 import { HoursEdit } from './hours-edit.tsx';
 import { asLink } from './links.ts';
 
-const words = says.facts;
+const words = fieldWords.facts;
 
 /** Hours, place, phone, mail: what stands behind "Hours and place", and wherever else the page shows them. */
 export function FactsEdit() {
@@ -142,7 +142,7 @@ function Fact({
       maxLength={most}
       {...(type ? { type } : {})}
       {...(check ? { inputMode: 'url' as const } : {})}
-      wrong={wrong ? says.fields.notALink : undefined}
+      wrong={wrong ? fieldWords.fields.notALink : undefined}
     />
   );
 }

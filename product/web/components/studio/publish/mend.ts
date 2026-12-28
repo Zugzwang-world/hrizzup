@@ -1,7 +1,9 @@
 import { land, newId, type Page, resolve, type Thing } from '@hrizzup/page';
-import { type Act, takeOff, thingOf } from '../acts.ts';
+import { type Act, takeOff } from '../acts.ts';
+import { called } from '../called.ts';
 import type { Finding } from '../calls.ts';
-import { called, recordOf } from '../records.ts';
+import { recordOf } from '../records.ts';
+import { thingOf } from '../thing.ts';
 
 /** What a thing still needs before anybody else sees it, by the keys its record names. */
 export function isEmpty(page: Page, thing: Thing): boolean {

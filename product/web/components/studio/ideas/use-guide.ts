@@ -1,7 +1,7 @@
 'use client';
 
 import type { Json, Page } from '@hrizzup/page';
-import { useCallback, useEffect, useRef, useState } from 'react';
+import { useCallback, useEffect, useMemo, useRef, useState } from 'react';
 import { touchedBy } from '../ai/turns.ts';
 import type { Desk } from '../desk.ts';
 import { carryOut, type Idea, ideasOf, meanwhile, type Shown } from './ideas-of.ts';
@@ -32,7 +32,7 @@ const ACTS = ['pointerdown', 'pointerup', 'keydown', 'wheel', 'touchmove', 'scro
  * One idea at a time, on the page itself. It comes when nobody has touched anything for a while, where they are looking, and goes as
  * soon as a finger comes down somewhere else.
  */
-export function useGuide(live: React.RefObject<Desk>, busy: () => boolean): Guide {
+export function useGuide(live: React.RefObject<Desk>, busy: () => boolean, opened: number): Guide {
   const [standing, setStanding] = useState<Standing | null>(null);
   const now = useRef(standing);
   now.current = standing;
@@ -68,8 +68,7 @@ export function useGuide(live: React.RefObject<Desk>, busy: () => boolean): Guid
 
   useEffect(() => {
     const { draft } = live.current;
-    const opened = Date.now();
-    let last = opened;
+    let last = Date.now();
     let timer: ReturnType<typeof setTimeout> | undefined;
     let down = false;
     let steps = draft.steps.length;
@@ -138,9 +137,9 @@ export function useGuide(live: React.RefObject<Desk>, busy: () => boolean): Guid
       for (const name of ACTS) window.removeEventListener(name, act, { capture: true });
       window.removeEventListener('pointercancel', lift, { capture: true });
     };
-  }, [live, busy, stand]);
+  }, [live, busy, opened, stand]);
 
-  return { standing, stand, leave };
+  return useMemo(() => ({ standing, stand, leave }), [standing, stand, leave]);
 }
 
 /** Whether what an idea is about lies where one looks. An idea about the whole page is always at hand. */

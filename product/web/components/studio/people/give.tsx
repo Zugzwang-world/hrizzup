@@ -1,7 +1,7 @@
 'use client';
 
 import { useRouter } from 'next/navigation';
-import { type FormEvent, useEffect, useRef, useState } from 'react';
+import { type FormEvent, lazy, useEffect, useRef, useState } from 'react';
 import { Button, IconButton } from '@/components/ui/button.tsx';
 import { Dialog } from '@/components/ui/dialog.tsx';
 import { Field } from '@/components/ui/field.tsx';
@@ -11,15 +11,18 @@ import { TextArea } from '@/components/ui/text-area.tsx';
 import { toast } from '@/components/ui/toast.ts';
 import { people } from '@/content/words/people.ts';
 import { says } from '@/content/words/studio.ts';
+import { goingWords } from '@/content/words/studio-going.ts';
+import { linkWords } from '@/content/words/studio-links.ts';
 import { studioAt } from '../addresses.ts';
 import { ask, type Mine } from '../calls.ts';
-import { Code } from '../links/code.tsx';
 import { type Start, usePage } from '../open.ts';
+import { Quietly } from '../quietly.tsx';
 import { copyText, sendLink } from '../send.ts';
 import { Closed } from './closed.tsx';
 import styles from './people.module.css';
 
 const words = people.gift;
+const Code = lazy(() => import('../links/code.tsx').then((one) => ({ default: one.Code })));
 
 /** Instead of Publish, when the page is for somebody: a few words, a day, then the link and what became of it. */
 export function Give({
@@ -88,10 +91,10 @@ export function Give({
                 <p className={styles.address}>{link.address.replace(/^https?:\/\//, '')}</p>
                 <div className={styles.acts}>
                   <Button kind="main" onClick={() => void sendLink(link.address, page.name)}>
-                    {says.links.send}
+                    {linkWords.send}
                   </Button>
-                  <Button onClick={() => void copyText(link.address)}>{says.links.copy}</Button>
-                  <Button onClick={() => setCode(true)}>{says.links.code}</Button>
+                  <Button onClick={() => void copyText(link.address)}>{linkWords.copy}</Button>
+                  <Button onClick={() => setCode(true)}>{linkWords.code}</Button>
                   <Button href={studioAt(id, '/print')}>{says.share.print}</Button>
                 </div>
                 <p className={styles.quiet}>
@@ -132,7 +135,7 @@ export function Give({
               value={day}
               onChange={(event) => setDay(event.target.value)}
             />
-            {wrong && <Failed happened={wrong} safe={says.going.safe} />}
+            {wrong && <Failed happened={wrong} safe={goingWords.going.safe} />}
             <Button
               kind="main"
               type="submit"
@@ -145,7 +148,11 @@ export function Give({
           </form>
         )}
       </main>
-      {code && link && <Code url={link.address} name={gift.to} onClose={() => setCode(false)} />}
+      {code && link && (
+        <Quietly>
+          <Code url={link.address} name={gift.to} onClose={() => setCode(false)} />
+        </Quietly>
+      )}
       {sure && (
         <Dialog
           open

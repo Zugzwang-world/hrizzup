@@ -1,3 +1,5 @@
+import { says } from './studio.ts';
+
 /** Every line about other people: writing to a page, answers, gifts, and people who met. */
 export const people = {
   write: {
@@ -26,11 +28,12 @@ export const people = {
   },
 
   pile: {
-    title: 'Messages',
+    title: says.pile.title,
+    fresh: says.pile.fresh,
+    lead: 'You answer when you like. After one message it is always the other’s turn, so nothing piles up.',
     empty: 'Nobody has written yet',
     emptySays: 'Send your page to three people.',
     emptyAct: 'Share my page',
-    fresh: 'new',
     answer: 'Answer',
     answerField: (name: string) => `Your answer to ${name}`,
     send: 'Send the answer',
@@ -100,9 +103,7 @@ export const people = {
 
   gift: {
     make: 'Make one for somebody',
-    ribbon: (to: string, from: string) =>
-      from ? `For ${to}, from ${from}` : `For ${to}, from you`,
-    give: 'Give it',
+    give: says.gift.give,
     title: (to: string) => `A page for ${to}`,
     from: 'From whom?',
     words: 'A few words to go with it',
@@ -141,7 +142,7 @@ export const people = {
   },
 
   pages: {
-    title: 'My pages',
+    title: says.pages,
     make: 'Make a page',
     beginSays:
       'Begin with one of these and change anything on it: the words, the photos, the look. It becomes your own page.',

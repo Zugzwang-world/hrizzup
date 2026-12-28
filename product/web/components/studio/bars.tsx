@@ -5,7 +5,6 @@ import { useEffect, useState, useSyncExternalStore } from 'react';
 import { Button, IconButton } from '@/components/ui/button.tsx';
 import { Icon, type IconName } from '@/components/ui/icons.tsx';
 import { Tabs } from '@/components/ui/tabs.tsx';
-import { people } from '@/content/words/people.ts';
 import { says } from '@/content/words/studio.ts';
 import { studioAt } from './addresses.ts';
 import { ask } from './calls.ts';
@@ -50,7 +49,7 @@ export function Bars({
       <header className={styles.top} data-own="" data-aside="top">
         <div className={styles.topStart}>
           <IconButton
-            label={people.pages.title}
+            label={says.pages}
             icon={<Icon name="back" />}
             onClick={() => router.push(trial ? '/studio/try' : '/studio/pages')}
           />
@@ -87,13 +86,13 @@ export function Bars({
           ) : (
             <>
               <IconButton
-                label={people.pile.title}
+                label={says.pile.title}
                 icon={<Icon name="message" />}
-                {...(news ? { mark: people.pile.fresh } : {})}
+                {...(news ? { mark: says.pile.fresh } : {})}
                 onClick={() => router.push('/studio/messages')}
               />
               <Button kind="main" href={studioAt(draft.id, page.gift ? '/give' : '/publish')}>
-                {page.gift ? people.gift.give : says.publish}
+                {page.gift ? says.gift.give : says.publish}
               </Button>
             </>
           )}

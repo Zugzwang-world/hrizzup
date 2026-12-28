@@ -220,6 +220,12 @@
   gap: 6px;
 }
 
+.lead {
+  max-width: 34rem;
+  margin: 0 0 18px;
+  color: var(--soft);
+}
+
 /* My code: white, because somebody else's phone has to read it */
 
 .code {
@@ -269,6 +275,16 @@
   width: 100%;
   height: auto;
   aspect-ratio: 1;
+}
+
+.square {
+  display: block;
+  width: 100%;
+  background: var(--tray);
+  aspect-ratio: 1;
+}
+.code main > div:has(.square) {
+  width: 100%;
 }
 
 .code p {

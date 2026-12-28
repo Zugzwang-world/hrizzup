@@ -9,11 +9,13 @@ import { Slider } from '@/components/ui/slider.tsx';
 import { Switch } from '@/components/ui/switch.tsx';
 import { TextArea } from '@/components/ui/text-area.tsx';
 import { says } from '@/content/words/studio.ts';
+import { fieldWords } from '@/content/words/studio-fields.ts';
+import { called } from './called.ts';
 import { Crop } from './crop.tsx';
 import { useDesk } from './desk.ts';
 import styles from './fields.module.css';
 import { asLink } from './links.ts';
-import { called, type Field, type Fields, itemFields } from './records.ts';
+import { type Field, type Fields, itemFields } from './records.ts';
 import { Rows } from './rows-edit.tsx';
 import { alsoIn, look, sourceOf } from './source.ts';
 import { useWide } from './use-wide.ts';
@@ -96,7 +98,7 @@ function TextEdit({
     <Line
       {...shared}
       maxLength={field.max}
-      help={left <= field.max * 0.2 ? says.fields.left(left) : undefined}
+      help={left <= field.max * 0.2 ? fieldWords.fields.left(left) : undefined}
       onChange={(event) => {
         setOwn(event.target.value);
         write(event.target.value);
@@ -117,7 +119,7 @@ function LinkEdit({ at, value, ask, line }: EditProps) {
       autoCapitalize="none"
       spellCheck={false}
       placeholder="https://"
-      wrong={wrong ? says.fields.notALink : undefined}
+      wrong={wrong ? fieldWords.fields.notALink : undefined}
       onFocus={() => setOwn(words(value))}
       onChange={(event) => {
         setOwn(event.target.value);
@@ -164,8 +166,8 @@ function NumberEdit({
     return (
       <Slider
         label={field.label}
-        low={says.fields.less}
-        high={says.fields.more}
+        low={fieldWords.fields.less}
+        high={fieldWords.fields.more}
         min={min}
         max={max}
         value={typeof value === 'number' ? value : (field.default ?? min)}
@@ -251,7 +253,11 @@ function FileEdit({
         {/* biome-ignore lint/performance/noImgElement: it comes from the phone's own memory */}
         {file && !sound ? <img src={file.sizes?.[0]?.[1] ?? file.url} alt="" /> : null}
         <Button wait={wait} onClick={() => chooser.current?.click()}>
-          {file ? says.fields.replace : sound ? says.fields.chooseSound : says.fields.choosePhoto}
+          {file
+            ? fieldWords.fields.replace
+            : sound
+              ? fieldWords.fields.chooseSound
+              : fieldWords.fields.choosePhoto}
         </Button>
         {file && !field.need && (
           <Button kind="quiet" onClick={() => step({ ops: [{ do: 'cut', at }], says: line })}>
@@ -305,7 +311,7 @@ function ChoiceEdit({
 
 /** The question a field asks. A field without one of its own is asked for what it is, never by its name in the code. */
 export const askOf = (field: Field): string =>
-  field.ask ?? field.label ?? says.fields.asks[field.kind];
+  field.ask ?? field.label ?? fieldWords.fields.asks[field.kind];
 
 /** One field, asked in its record's own words. `at` is where it writes, `value` what stands there. */
 export function FieldEdit(props: EditProps & { first?: boolean }) {
@@ -431,7 +437,7 @@ export function ThingFields({
           )}
           {others.length > 0 && (
             <p className={styles.also}>
-              {says.fields.also(others.map((one) => called(one)).filter(unique))}
+              {fieldWords.fields.also(others.map((one) => called(one)).filter(unique))}
             </p>
           )}
         </div>

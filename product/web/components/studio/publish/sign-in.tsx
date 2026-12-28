@@ -5,10 +5,11 @@ import { useCheck } from '@/components/sheet/use-check.ts';
 import { Button } from '@/components/ui/button.tsx';
 import { Field } from '@/components/ui/field.tsx';
 import { says } from '@/content/words/studio.ts';
+import { goingWords } from '@/content/words/studio-going.ts';
 import { EMAIL_CODE_ACTION } from '@/lib/turnstile.ts';
 import styles from './publish.module.css';
 
-const words = says.signIn;
+const words = goingWords.signIn;
 
 /**
  * Signing in where one stands: with Google, or with a code by mail. The mail's two steps happen here without leaving the page, so

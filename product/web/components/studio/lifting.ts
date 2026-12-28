@@ -1,14 +1,15 @@
 import type { Landing, Thing } from '@hrizzup/page';
 import { flushSync } from 'react-dom';
 import { says } from '@/content/words/studio.ts';
-import { put, takeOff, thingOf } from './acts.ts';
+import { put, takeOff } from './acts.ts';
+import { called } from './called.ts';
 import { carry, measure, pulls } from './carry.ts';
 import type { Desk } from './desk.ts';
 import type { Lifted, Pinched, Target } from './hand.ts';
 import { boxOn, comesDown, grown, placeLoose, sheetOf } from './loose.ts';
-import { called } from './records.ts';
 import { places, slide } from './slide.ts';
-import { spotAt } from './spots.ts';
+import { type Spot, spotAt } from './spots.ts';
+import { thingOf } from './thing.ts';
 
 /** What happens to the page between lifting a thing and letting it go, whichever part of the page it lies in. */
 type Around = { live: { current: Desk }; line: HTMLElement; off: HTMLElement };
@@ -216,10 +217,9 @@ export function pinch(live: { current: Desk }, id: string | undefined): Pinched 
   };
 }
 
-/** Where something dropped from outside of the page comes down. */
-export function spotFor(desk: Desk, x: number, y: number): Landing | null {
+/** Where something from outside of the page comes down when it is let go here, and the line that shows it. */
+export function spotFor(desk: Desk, x: number, y: number): Spot | null {
   const sheet = desk.sheet();
   if (!sheet) return null;
-  const at = spotAt(measure(sheet), desk.room, x + window.scrollX, y + window.scrollY);
-  return at?.where ?? null;
+  return spotAt(measure(sheet), desk.room, x + window.scrollX, y + window.scrollY);
 }

@@ -10,15 +10,13 @@ import {
   type Thing,
   thingsOf,
 } from '@hrizzup/page';
-import { called } from './records.ts';
+import { called } from './called.ts';
+import { thingOf } from './thing.ts';
 
 /** What the studio's words do to a page: each gives the steps and the line that stands in the history. Nothing here touches a screen. */
 export type Act = { ops: Op[]; says: string };
 
 const one = (value: unknown) => value as { id: string };
-
-export const thingOf = (page: Page, id: string): Thing | undefined =>
-  page.things.find((thing) => thing.id === id);
 
 export function make(is: string, fill: Json = {}, look: Json = {}, ver = 1): Thing {
   return { id: newId('thing'), band: '', is, ver, fill, look };

@@ -5,6 +5,7 @@ import { useEffect, useRef, useState } from 'react';
 import { Button, IconButton } from '@/components/ui/button.tsx';
 import { Icon } from '@/components/ui/icons.tsx';
 import { says } from '@/content/words/studio.ts';
+import { fieldWords } from '@/content/words/studio-fields.ts';
 import { useDesk } from './desk.ts';
 import styles from './fields.module.css';
 import { askOf, Group, useWriter } from './fields.tsx';
@@ -144,7 +145,7 @@ export function Rows({
               icon={<Icon name="photo" />}
               onClick={() => chooser.current?.click()}
             >
-              {rows.length > 0 ? says.fields.morePhotos : says.fields.choosePhotos}
+              {rows.length > 0 ? fieldWords.fields.morePhotos : fieldWords.fields.choosePhotos}
             </Button>
             <input
               ref={chooser}
@@ -178,10 +179,10 @@ export function Rows({
               setFocus(one.id);
             }}
           >
-            {says.fields.nextRow}
+            {fieldWords.fields.nextRow}
           </Button>
         ))}
-      {full && <p className={styles.also}>{says.fields.full(field.max)}</p>}
+      {full && <p className={styles.also}>{fieldWords.fields.full(field.max)}</p>}
     </fieldset>
   );
 }
@@ -248,7 +249,7 @@ function OneRow({
             at={`${at}/${price}`}
             value={String(row[price] ?? '')}
             label={askOf(fields[price] as Field)}
-            hint={says.fields.price}
+            hint={fieldWords.fields.price}
             most={24}
             narrow
             line={line}
@@ -257,7 +258,7 @@ function OneRow({
         )}
         {more && (
           <IconButton
-            label={open ? says.fields.lessAbout(text) : says.fields.moreAbout(text)}
+            label={open ? fieldWords.fields.lessAbout(text) : fieldWords.fields.moreAbout(text)}
             icon={<Icon name={open ? 'up' : 'down'} size={20} />}
             aria-expanded={open}
             onClick={onOpen}
@@ -387,7 +388,7 @@ function Bare({
           if (to.join('\n') !== now) step({ ops: [{ do: 'set', at, to }], says: line });
         }}
       />
-      <small>{says.fields.oneALine}</small>
+      <small>{fieldWords.fields.oneALine}</small>
     </label>
   );
 }

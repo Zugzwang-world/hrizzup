@@ -3,7 +3,7 @@
 import { newId, type Thing } from '@hrizzup/page';
 import { useRef, useState } from 'react';
 import { Slider } from '@/components/ui/slider.tsx';
-import { says } from '@/content/words/studio.ts';
+import { fieldWords } from '@/content/words/studio-fields.ts';
 import styles from './crop.module.css';
 import { useDesk } from './desk.ts';
 
@@ -40,13 +40,13 @@ export function Crop({ thing }: { thing: Thing }) {
 
   return (
     <div className={styles.crop}>
-      <p>{says.crop.title}</p>
+      <p>{fieldWords.crop.title}</p>
       <div
         className={styles.frame}
         data-round={look.shape === 'round' || undefined}
         style={{ aspectRatio: ratio }}
         role="application"
-        aria-label={says.crop.move}
+        aria-label={fieldWords.crop.move}
         // biome-ignore lint/a11y/noNoninteractiveTabindex: its arrows move the photo
         tabIndex={0}
         onPointerDown={(event) => {
@@ -96,9 +96,9 @@ export function Crop({ thing }: { thing: Thing }) {
         />
       </div>
       <Slider
-        label={says.crop.closer}
-        low={says.crop.all}
-        high={says.crop.close}
+        label={fieldWords.crop.closer}
+        low={fieldWords.crop.all}
+        high={fieldWords.crop.close}
         min={100}
         max={400}
         step={5}

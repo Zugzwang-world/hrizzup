@@ -11,6 +11,7 @@ import { Empty, Wait } from '@/components/ui/states.tsx';
 import { toast } from '@/components/ui/toast.ts';
 import { people } from '@/content/words/people.ts';
 import { says } from '@/content/words/studio.ts';
+import { linkWords } from '@/content/words/studio-links.ts';
 import { ask } from '../calls.ts';
 import { Lost } from '../lost.tsx';
 import { sendLink } from '../send.ts';
@@ -19,7 +20,7 @@ import styles from './people.module.css';
 const words = people.met;
 
 /** The code one holds up when two people meet: large, bright, with the name, and nothing else on the screen. */
-export function MyCode() {
+export function MyCode({ name }: { name: string }) {
   const router = useRouter();
   const [mine, setMine] = useState<{
     name: string;
@@ -59,7 +60,13 @@ export function MyCode() {
         {lost && !mine ? (
           <Lost why={lost} again={() => void load()} />
         ) : !mine ? (
-          <Wait says={says.wait} />
+          <>
+            <h1 dir="auto">{words.scan(name)}</h1>
+            <Wait says={says.wait}>
+              <span className={styles.square} />
+            </Wait>
+            <p>{words.says}</p>
+          </>
         ) : !mine.address ? (
           <Empty
             title={words.show}
@@ -73,7 +80,7 @@ export function MyCode() {
             <p>{words.says}</p>
             <div className={styles.acts}>
               <Button onClick={() => void sendLink(mine.address as string, mine.name)}>
-                {says.links.send}
+                {linkWords.send}
               </Button>
               <Button href="/studio/print">{words.print}</Button>
               <Button kind="quiet" onClick={() => setSure(true)}>

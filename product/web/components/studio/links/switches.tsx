@@ -3,7 +3,7 @@
 import { bandsOf, type FileFacts, type Page, thingsOf } from '@hrizzup/page';
 import { useLayoutEffect, useMemo, useState } from 'react';
 import { Icon } from '@/components/ui/icons.tsx';
-import { says } from '@/content/words/studio.ts';
+import { linkWords } from '@/content/words/studio-links.ts';
 import type { Link } from '../calls.ts';
 import styles from './links.module.css';
 import { named, partName } from './names.ts';
@@ -177,11 +177,11 @@ function Over({
             key={one.id}
             type="button"
             className={styles.lines}
-            aria-label={says.links.linesOf(one.name)}
+            aria-label={linkWords.linesOf(one.name)}
             style={{ left: box.left + box.width, top: box.top }}
             onClick={() => openLines(one.id)}
           >
-            <span>{says.links.lines(one.shown, one.lines)}</span>
+            <span>{linkWords.lines(one.shown, one.lines)}</span>
           </button>
         );
       })}
@@ -201,7 +201,7 @@ function Over({
                 if (node) node.indeterminate = one.on === 'mixed';
               }}
               checked={one.on !== false}
-              aria-label={says.links.whole(one.name)}
+              aria-label={linkWords.whole(one.name)}
               onChange={() => whole(one.id, one.on === false)}
             />
           </div>

@@ -32,27 +32,6 @@ const own = ownRecords as unknown as Readonly<Record<string, Rec>>;
 
 export const recordOf = (thing: Pick<Thing, 'is'>): Rec | undefined => own[thing.is];
 
-/** "the photo": how a line in the history names a thing. */
-export function called(thing: Pick<Thing, 'is'>): string {
-  const names: Record<string, string> = {
-    'own/title': 'the title',
-    'own/words': 'the words',
-    'own/picture': 'the photo',
-    'own/pictures': 'the photos',
-    'own/cut': 'the cut-out',
-    'own/ink': 'the drawing',
-    'own/link': 'the link',
-    'own/links': 'the links',
-    'own/list': 'the list',
-    'own/player': 'the song',
-    'own/sound': 'the sound',
-    'own/facts': 'the hours and place',
-    'own/day': 'the day',
-    'own/met': 'the people you met',
-  };
-  return names[thing.is] ?? recordOf(thing)?.name ?? 'it';
-}
-
 /** The fields of one line of a person's list, however the list is shown. */
 export const itemFields: Fields = (() => {
   const items = own['own/list']?.fill.items;

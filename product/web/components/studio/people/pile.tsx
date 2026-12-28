@@ -64,6 +64,7 @@ export function Pile({ id, start }: { id: string; start: Start }) {
         </Button>
       </header>
       <main className={styles.main}>
+        <p className={styles.lead}>{words.lead}</p>
         {lost && talks === null ? (
           <Lost why={lost} again={() => void load()} />
         ) : talks === null ? (

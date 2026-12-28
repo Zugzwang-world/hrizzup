@@ -5,7 +5,7 @@ import { useDeferredValue, useMemo, useState } from 'react';
 import { Field } from '@/components/ui/field.tsx';
 import { Icon } from '@/components/ui/icons.tsx';
 import { Switch } from '@/components/ui/switch.tsx';
-import { says } from '@/content/words/studio.ts';
+import { linkWords } from '@/content/words/studio-links.ts';
 import type { Link } from '../calls.ts';
 import styles from './links.module.css';
 import { hasPicture, hasPrices, hasReach, named, partName } from './names.ts';
@@ -65,7 +65,7 @@ export function AsList({
   return (
     <div className={styles.asList}>
       <Field
-        label={says.links.find}
+        label={linkWords.find}
         type="search"
         value={typed}
         onChange={(event) => setTyped(event.target.value)}
@@ -75,7 +75,7 @@ export function AsList({
         <div className={styles.groups}>
           {pictures.length > 1 && (
             <Switch
-              label={says.links.groups.pictures}
+              label={linkWords.groups.pictures}
               checked={pictures.some(on)}
               onChange={(event) =>
                 change(
@@ -91,21 +91,21 @@ export function AsList({
           )}
           {hasPrices(page) && (
             <Switch
-              label={says.links.groups.prices}
+              label={linkWords.groups.prices}
               checked={isOn(PRICES)}
               onChange={(event) => change(switchWord(PRICES, event.target.checked))}
             />
           )}
           {hasReach(page) && (
             <Switch
-              label={says.links.groups.reach}
+              label={linkWords.groups.reach}
               checked={isOn(REACH)}
               onChange={(event) => change(switchWord(REACH, event.target.checked))}
             />
           )}
         </div>
       )}
-      {parts.length === 0 && <p className={styles.quiet}>{says.links.nothing}</p>}
+      {parts.length === 0 && <p className={styles.quiet}>{linkWords.nothing}</p>}
       {parts.map(({ band, name, things }) => (
         <section key={band.id}>
           {!find && things.length > 1 ? (
@@ -143,10 +143,7 @@ export function AsList({
                   />
                   {lines.length > 1 && shown && (
                     <button type="button" onClick={() => openLines(thing.id)}>
-                      {says.links.lines(
-                        lines.filter((line) => isOn(line.key)).length,
-                        lines.length,
-                      )}
+                      {linkWords.lines(lines.filter((line) => isOn(line.key)).length, lines.length)}
                     </button>
                   )}
                 </li>

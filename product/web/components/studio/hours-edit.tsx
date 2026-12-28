@@ -1,11 +1,11 @@
 'use client';
 
 import { useId } from 'react';
-import { says } from '@/content/words/studio.ts';
+import { fieldWords } from '@/content/words/studio-fields.ts';
 import styles from './facts.module.css';
 import { type Hours, isEmpty, setTime, seven, toggleDay, twice, zoneHere } from './hours.ts';
 
-const words = says.facts;
+const words = fieldWords.facts;
 const DAYS = ['Monday', 'Tuesday', 'Wednesday', 'Thursday', 'Friday', 'Saturday', 'Sunday'];
 
 /** A week of opening hours: a day is opened with a tap and takes the hours of the day before it. */

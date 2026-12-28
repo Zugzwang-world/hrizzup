@@ -2,12 +2,8 @@
 
 import { useEffect } from 'react';
 import { flushSync } from 'react-dom';
-import { photosAsThing, putNew, whereLooked } from './add.tsx';
-import { measure } from './carry.ts';
 import type { Desk } from './desk.ts';
-import { fromText } from './incoming.ts';
-import { landing, spotFor } from './lifting.ts';
-import { spotAt } from './spots.ts';
+import { fetchGrip, grip } from './grip.ts';
 
 const wants = (at: EventTarget | null) =>
   !(at instanceof HTMLElement && at.closest('input, textarea, dialog, [contenteditable]'));
@@ -26,7 +22,13 @@ export function useIncoming(
       const files = Array.from(data.files);
       const text =
         data.getData('text/uri-list').split('\n')[0]?.trim() || data.getData('text/plain');
-      const where = () => (at && spotFor(live.current, at.x, at.y)) ?? whereLooked(live.current);
+      const [{ photosAsThing, putNew, whereLooked }, { fromText }] = await Promise.all([
+        import('./add.tsx'),
+        import('./incoming.ts'),
+        fetchGrip(),
+      ]);
+      const where = () =>
+        (at && grip()?.spotFor(live.current, at.x, at.y)?.where) ?? whereLooked(live.current);
       if (files.length > 0) {
         // Where it was let go is asked now: until the photos are ready somebody may have scrolled on.
         const spot = where();
@@ -41,7 +43,8 @@ export function useIncoming(
       if (!made) return;
       const spot = where();
       const box = at && new DOMRect(at.x - 100, at.y - 20, 200, 60);
-      const thing = box ? landing(live.current, made.thing, spot, box) : made.thing;
+      const lies = box && grip()?.landing(live.current, made.thing, spot, box);
+      const thing = lies ?? made.thing;
       flushSync(() => putNew(live.current, thing, spot, made.first));
     };
 
@@ -55,11 +58,10 @@ export function useIncoming(
       if (!event.dataTransfer) return;
       event.preventDefault();
       event.dataTransfer.dropEffect = 'copy';
-      const sheet = live.current.sheet();
       const node = line.current;
-      if (!sheet || !node) return;
-      const [x, y] = [event.clientX + window.scrollX, event.clientY + window.scrollY];
-      const spot = spotAt(measure(sheet), live.current.room, x, y);
+      if (!node) return;
+      void fetchGrip();
+      const spot = grip()?.spotFor(live.current, event.clientX, event.clientY);
       if (!spot) return hide();
       const zero = root.getBoundingClientRect();
       const { x: left, y: top, w: width, h: height } = spot.line;

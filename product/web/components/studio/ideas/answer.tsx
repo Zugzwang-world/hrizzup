@@ -6,7 +6,7 @@ import { useRef, useState } from 'react';
 import { Button } from '@/components/ui/button.tsx';
 import { Field } from '@/components/ui/field.tsx';
 import { TextArea } from '@/components/ui/text-area.tsx';
-import { says } from '@/content/words/studio.ts';
+import { fieldWords } from '@/content/words/studio-fields.ts';
 import { ideas as words } from '@/content/words/studio-ideas.ts';
 import { useDesk } from '../desk.ts';
 import type { Hours } from '../hours.ts';
@@ -103,7 +103,7 @@ export function Answer({
           spellCheck={false}
           placeholder="https://"
           value={text}
-          wrong={wrong ? says.fields.notALink : undefined}
+          wrong={wrong ? fieldWords.fields.notALink : undefined}
           onChange={(event) => setText(event.target.value)}
           onBlur={() => {
             const link = text.trim() ? asLink(text) : '';

@@ -5,12 +5,13 @@ import { useLayoutEffect, useRef } from 'react';
 import { IconButton } from '@/components/ui/button.tsx';
 import { Icon } from '@/components/ui/icons.tsx';
 import { says } from '@/content/words/studio.ts';
-import { moveBand, takeBandOff, thingOf } from './acts.ts';
+import { moveBand, takeBandOff } from './acts.ts';
 import { useDesk } from './desk.ts';
+import { grip } from './grip.ts';
 import type { Pinched } from './hand.ts';
-import { pinch } from './lifting.ts';
 import { SLIDE } from './slide.ts';
 import styles from './studio.module.css';
+import { thingOf } from './thing.ts';
 import type { Typing } from './typing.ts';
 
 /**
@@ -185,7 +186,7 @@ function Grips({ id }: { id: string }) {
   });
   const down = (sort: 'corner' | 'arm') => (event: React.PointerEvent<HTMLButtonElement>) => {
     const rect = desk.sheet()?.querySelector(`[data-thing="${id}"]`)?.getBoundingClientRect();
-    const on = rect && pinch(live, id);
+    const on = rect && grip()?.pinch(live, id);
     if (!rect || !on) return;
     event.preventDefault();
     event.currentTarget.setPointerCapture(event.pointerId);
@@ -206,7 +207,7 @@ function Grips({ id }: { id: string }) {
   };
   const key = (sort: 'corner' | 'arm') => (event: React.KeyboardEvent) => {
     const by = { ArrowRight: 1, ArrowUp: 1, ArrowLeft: -1, ArrowDown: -1 }[event.key];
-    const on = by && !event.altKey ? pinch(live, id) : null;
+    const on = by && !event.altKey ? grip()?.pinch(live, id) : null;
     if (!by || !on) return;
     event.preventDefault();
     on.move(sort === 'corner' ? 1 + by * 0.06 : 1, sort === 'arm' ? by * 5 : 0);

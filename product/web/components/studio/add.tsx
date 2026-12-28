@@ -13,6 +13,7 @@ import { useRef, useState } from 'react';
 import { Icon, type IconName } from '@/components/ui/icons.tsx';
 import { toast } from '@/components/ui/toast.ts';
 import { says } from '@/content/words/studio.ts';
+import { linkWords } from '@/content/words/studio-links.ts';
 import { make, put } from './acts.ts';
 import { type Desk, useDesk } from './desk.ts';
 import styles from './drawers.module.css';
@@ -62,7 +63,7 @@ export function putNew(desk: Desk, thing: Thing, where: Landing, first: Op[] = [
   const links = linksOf(desk.draft.id).now().links ?? [];
   if (links.some((link) => link.sort === 'private' && !link.off)) {
     toast({
-      says: says.links.added,
+      says: linkWords.added,
       act: { says: says.change, do: () => desk.setOpen({ what: 'who', things: [thing.id] }) },
     });
   }

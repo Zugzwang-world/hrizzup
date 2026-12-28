@@ -5,12 +5,13 @@ import { Button } from '@/components/ui/button.tsx';
 import { Wait } from '@/components/ui/states.tsx';
 import { people } from '@/content/words/people.ts';
 import { says } from '@/content/words/studio.ts';
+import { linkWords } from '@/content/words/studio-links.ts';
 import { studioAt } from './addresses.ts';
 import { useDesk } from './desk.ts';
 import { Code } from './links/code.tsx';
 import styles from './links/links.module.css';
-import { nameOf, stands } from './links/links.tsx';
 import { countOn } from './links/shows.ts';
+import { nameOf, stands } from './links/standing.ts';
 import { linksOf } from './links/store.ts';
 import { Lost } from './lost.tsx';
 import { copyText, sendLink } from './send.ts';
@@ -49,18 +50,18 @@ export function Share() {
                   <div>
                     <b dir="auto">{nameOf(link)}</b>
                     <small>
-                      {says.links.shows(some, all)}. {stands(link, draft.id)}
+                      {linkWords.shows(some, all)}. {stands(link, draft.id)}
                     </small>
                   </div>
                   <div className={styles.shareActs}>
                     <Button onClick={() => void sendLink(link.address, page.name)}>
-                      {says.links.send}
+                      {linkWords.send}
                     </Button>
                     <Button kind="quiet" onClick={() => void copyText(link.address)}>
-                      {says.links.copy}
+                      {linkWords.copy}
                     </Button>
                     <Button kind="quiet" onClick={() => setCode(link.id)}>
-                      {says.links.codeShort}
+                      {linkWords.codeShort}
                     </Button>
                   </div>
                 </li>

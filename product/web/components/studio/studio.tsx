@@ -1,9 +1,8 @@
 'use client';
 
-import { type By, bandsOf, LIMITS, type Thing } from '@hrizzup/page';
+import { type By, bandsOf } from '@hrizzup/page';
 import {
   lazy,
-  Suspense,
   useCallback,
   useEffect,
   useLayoutEffect,
@@ -16,31 +15,38 @@ import { flushSync } from 'react-dom';
 import { Sheet } from '@/components/sheet/sheet.tsx';
 import { Offline } from '@/components/ui/offline.tsx';
 import { toast } from '@/components/ui/toast.ts';
-import { people } from '@/content/words/people.ts';
 import { says } from '@/content/words/studio.ts';
-import { nudge, takeOff, thingOf } from './acts.ts';
+import { useGuest } from './ai/use-guest.ts';
 import { Bars } from './bars.tsx';
 import { type Chosen, type Desk, DeskContext, type Open } from './desk.ts';
-import { Drawers } from './drawers.tsx';
+import { fetchGrip, grip, withGrip } from './grip.ts';
 import { hand, type Target } from './hand.ts';
-import { OnPage } from './ideas/on-page.tsx';
-import { type Guide, useGuide } from './ideas/use-guide.ts';
-import { lift, pinch } from './lifting.ts';
-import { linksOf } from './links/store.ts';
+import type { Guide, Standing as Shown } from './ideas/use-guide.ts';
 import { type Standing, type Start, useDraft } from './open.ts';
-import { recordOf } from './records.ts';
-import { Ring } from './ring.tsx';
+import { Quietly } from './quietly.tsx';
 import { type Places, places, slide } from './slide.ts';
-import { sourceOf } from './source.ts';
 import styles from './studio.module.css';
 import { bringFiles, onTheWay } from './travel.ts';
+import { isTrial } from './try/ids.ts';
 import { useIncoming } from './use-incoming.ts';
+import { useTouched } from './use-touched.ts';
 import './hand.css';
 import './ai/mark.css';
-import { type Typing, type } from './typing.ts';
+import { still } from './still.ts';
+import { thingOf } from './thing.ts';
+import type { Typing } from './typing.ts';
 
+const drawers = () => import('./drawers.tsx');
+const Drawers = lazy(() => drawers().then((one) => ({ default: one.Drawers })));
+const ring = () => import('./ring.tsx');
+const Ring = lazy(() => ring().then((one) => ({ default: one.Ring })));
+const guide = () => import('./ideas/guiding.tsx');
+const Guiding = lazy(() => guide().then((one) => ({ default: one.Guiding })));
 const Here = lazy(() => import('./ai/here.tsx').then((one) => ({ default: one.Here })));
 const Draw = lazy(() => import('./draw.tsx').then((one) => ({ default: one.Draw })));
+
+/** The guide is fetched after this long, or at the first touch. */
+const GUIDED = 30_000;
 
 export type StudioProps = {
   id: string;
@@ -69,23 +75,15 @@ function lookedAt(stage: HTMLElement | null, chosen: Chosen) {
 
 const wrong = (line: string) => toast({ says: line, kind: 'wrong' });
 
-/** The studio opens a draft only in the browser: until then the page stands there as the server drew it. */
+/** The studio opens a draft only in the browser. Until then the page stands there as the server drew it, and rests. */
 export function Studio(props: StudioProps) {
-  const draft = useDraft(props.id, props.start);
-  return draft ? <AtWork {...props} draft={draft} /> : <Waiting {...props} />;
+  const { id, start } = props;
+  const opened = useDraft(id, start);
+  const resting = useMemo(() => still(id, start), [id, start]);
+  return <AtWork {...props} draft={opened ?? resting} isOpen={opened !== null} />;
 }
 
-function Waiting({ start }: StudioProps) {
-  return (
-    <div className={styles.studio} aria-busy="true">
-      <div className={styles.stage} data-stage="">
-        <Sheet page={start.page} files={start.files} mode="edit" awake={false} />
-      </div>
-    </div>
-  );
-}
-
-function AtWork({ draft, openAt, at }: StudioProps & { draft: Standing }) {
+function AtWork({ draft, isOpen, openAt, at }: StudioProps & { draft: Standing; isOpen: boolean }) {
   const page = useSyncExternalStore(
     (changed) => draft.on(changed),
     () => draft.page,
@@ -133,7 +131,7 @@ function AtWork({ draft, openAt, at }: StudioProps & { draft: Standing }) {
   const off = useRef<HTMLDivElement>(null);
   const marks = useRef<HTMLDivElement>(null);
   const typing = useRef<Typing | null>(null);
-  const guiding = useRef<Guide>({ standing: null, stand: async () => false, leave: () => {} });
+  const guiding = useRef<Guide>(null);
   const sheet = useCallback(
     () => stage.current?.querySelector<HTMLElement>('[data-page="sheet"]') ?? null,
     [],
@@ -194,11 +192,6 @@ function AtWork({ draft, openAt, at }: StudioProps & { draft: Standing }) {
     };
     return onTheWay(line);
   }, [sheet]);
-  // Which links there are is asked once the page stands: adding something says what they show of it.
-  useEffect(() => {
-    const later = setTimeout(() => void linksOf(draft.id).load(), 1500);
-    return () => clearTimeout(later);
-  }, [draft]);
 
   const desk = useMemo<Desk>(
     () => ({
@@ -218,7 +211,7 @@ function AtWork({ draft, openAt, at }: StudioProps & { draft: Standing }) {
       step,
       bring,
       sheet,
-      tryOn: (idea) => guiding.current.stand(idea, true),
+      tryOn: async (idea) => (await guiding.current?.stand(idea, true)) ?? false,
     }),
     [draft, page, room, files, now, open, setOpen, step, bring, sheet],
   );
@@ -228,13 +221,34 @@ function AtWork({ draft, openAt, at }: StudioProps & { draft: Standing }) {
     () => Boolean(live.current.open ?? typing.current ?? draft.live.ai),
     [draft],
   );
-  const guide = useGuide(live, busy);
-  guiding.current = guide;
-  const { standing } = guide;
+  // An idea that stands on the page, not put on yet: the page is drawn with it.
+  const [standing, setStanding] = useState<Shown | null>(null);
+  const [opened] = useState(Date.now);
+  const [isTouched, setTouched] = useState(false);
+  const [isGuided, setGuided] = useState(false);
+  useEffect(() => {
+    const later = setTimeout(() => setGuided(true), GUIDED);
+    return () => clearTimeout(later);
+  }, []);
 
   useHand(stage, live, typing, line, off);
   useKeys(live, typing);
   useIncoming(stage, live, line);
+  // What opens in the studio is fetched once somebody touches it: no tap waits, and only looking costs little. Without a connection
+  // each says so itself when it is opened.
+  useTouched(() => {
+    setTouched(true);
+    setGuided(true);
+    void Promise.all([
+      ring(),
+      fetchGrip(),
+      drawers().then((one) => one.fetchDrawers()),
+      isTrial(draft.id) && import('./try/rules.ts'),
+      // Which links there are: whoever adds something is told what they show of it.
+      import('./links/store.ts').then(({ linksOf }) => linksOf(draft.id).load()),
+    ]).catch(() => {});
+  });
+  const isAiHere = useSomebodysAi(draft, open?.what === 'ai' && !isTrial(draft.id));
 
   const empty = bandsOf(page, room).length === 0;
   const drawn = useMemo(
@@ -244,11 +258,11 @@ function AtWork({ draft, openAt, at }: StudioProps & { draft: Standing }) {
         room={room}
         files={files}
         mode="edit"
-        awake
+        awake={isOpen}
         foot={empty ? <Nothing add={() => setOpen({ what: 'add' })} /> : null}
       />
     ),
-    [standing, page, room, files, empty, setOpen],
+    [standing, page, room, files, empty, setOpen, isOpen],
   );
 
   return (
@@ -257,20 +271,27 @@ function AtWork({ draft, openAt, at }: StudioProps & { draft: Standing }) {
         className={styles.studio}
         data-open={open ? open.what : undefined}
         data-panel={hasPanel ? '' : undefined}
+        inert={!isOpen}
+        aria-busy={!isOpen}
       >
         <Offline says={says.offline} />
         <Bars view={view} setView={setView} />
         {page.gift && (
           <p className={styles.ribbon} dir="auto">
-            {people.gift.ribbon(page.gift.to, page.gift.from)}
+            {says.gift.ribbon(page.gift.to, page.gift.from)}
           </p>
         )}
         <div ref={stage} className={styles.stage} data-stage="" data-view={view}>
           {drawn}
-          {standing ? (
-            <OnPage key={standing.idea.id} stage={stage} standing={standing} guide={guide} />
-          ) : (
-            <Ring stage={stage} typing={typing} />
+          {now && !standing && (
+            <Quietly>
+              <Ring stage={stage} typing={typing} />
+            </Quietly>
+          )}
+          {isGuided && (
+            <Quietly>
+              <Guiding {...{ live, busy, opened, stage, standing, guiding }} stands={setStanding} />
+            </Quietly>
           )}
           <div ref={line} className={styles.landing} aria-hidden="true" />
           <div ref={marks} className="hz-marks" aria-hidden="true" />
@@ -278,21 +299,38 @@ function AtWork({ draft, openAt, at }: StudioProps & { draft: Standing }) {
         <div ref={off} className={styles.off} data-aside="off" aria-hidden="true">
           {says.off}
         </div>
-        <Drawers />
-        <Suspense>
-          <Here marks={marks} />
-        </Suspense>
+        {(open || isTouched) && (
+          <Quietly>
+            <Drawers />
+          </Quietly>
+        )}
+        {isAiHere && (
+          <Quietly>
+            <Here marks={marks} />
+          </Quietly>
+        )}
         {open?.what === 'draw' && (
-          <Suspense>
+          <Quietly>
             <Draw
               at={open.at}
               thing={open.id ? page.things.find((one) => one.id === open.id) : undefined}
             />
-          </Suspense>
+          </Quietly>
         )}
       </div>
     </DeskContext>
   );
+}
+
+/** Whether somebody's own AI is on the page, or has been since the studio opened: what it did stays to be looked at after it left. */
+function useSomebodysAi(draft: Standing, asked: boolean): boolean {
+  const guest = useGuest(draft);
+  const [was, setWas] = useState(false);
+  const is = asked || guest !== undefined;
+  useEffect(() => {
+    if (is) setWas(true);
+  }, [is]);
+  return is || was;
 }
 
 /** A page with nothing on it yet says what could come first. */
@@ -308,81 +346,6 @@ function Nothing({ add }: { add: () => void }) {
     </section>
   );
 }
-
-/** Which words of a chosen thing a tap wants to write: the one under the finger, or the only one there is. */
-export function writeAt(
-  desk: Desk,
-  typing: { current: Typing | null },
-  thing: Thing,
-  field: HTMLElement,
-  x?: number,
-  y?: number,
-): void {
-  typing.current?.end(true);
-  const name = field.dataset.field as string;
-  const [side, key = ''] = name.split('/');
-  const spec = side === 'fill' ? recordOf(thing)?.fill[key] : undefined;
-  if (!spec || (spec.kind !== 'text' && spec.kind !== 'long_text')) return;
-  const { at } = sourceOf(desk.page, thing, name);
-  const id = thing.id;
-  desk.setOpen(null);
-  typing.current = type(field, {
-    lines: spec.kind === 'long_text',
-    most: spec.max,
-    x,
-    y,
-    onEnd: (text) => {
-      typing.current = null;
-      field.closest('[data-thing]')?.removeAttribute('data-writing');
-      if (text !== null) {
-        desk.step({ ops: [{ do: 'set', at, to: text }], says: `Wrote “${short(text)}”` });
-        return;
-      }
-      // Something added and left empty again was never meant.
-      const still = thingOf(desk.draft.page, id);
-      if (still && !field.textContent?.trim() && isEmpty(still)) {
-        desk.choose(null);
-        desk.step(takeOff(desk.draft.page, id));
-      }
-    },
-  });
-  field.closest('[data-thing]')?.setAttribute('data-writing', '');
-}
-
-/** The page's own name and its one line, written where they stand like any other words. */
-function writeName(
-  desk: Desk,
-  typing: { current: Typing | null },
-  field: HTMLElement,
-  x: number,
-  y: number,
-): void {
-  const at = field.dataset.field;
-  if (at !== 'name' && at !== 'line') return;
-  desk.setOpen(null);
-  desk.choose(null);
-  typing.current = type(field, {
-    lines: false,
-    most: LIMITS[at],
-    x,
-    y,
-    onEnd: (text) => {
-      typing.current = null;
-      if (text) desk.step({ ops: [{ do: 'set', at, to: text }], says: `Wrote “${short(text)}”` });
-      else if (text === '' && at === 'line' && desk.draft.page?.line) {
-        desk.step({ ops: [{ do: 'cut', at }], says: says.wrote.noLine });
-      }
-    },
-  });
-}
-
-const isEmpty = (thing: Thing) =>
-  Object.values((thing.fill ?? {}) as object).every((value) => value === '' || value === undefined);
-
-const short = (text: string) => {
-  const line = text.replace(/\s+/g, ' ').trim();
-  return line.length > 40 ? `${line.slice(0, 39).trimEnd()}…` : line;
-};
 
 /** The finger on the page. It is put on once and always asks for the page as it is now. */
 function useHand(
@@ -411,22 +374,21 @@ function useHand(
       const thing = id ? thingOf(page, id) : undefined;
       if (thing && id) {
         const again = chosen?.sort === 'thing' && chosen.id === id;
-        const typed = recordOf(thing);
         if (!again) {
           desk.choose({ sort: 'thing', id });
           // Its drawer is open: it goes on with the next thing that was tapped.
           if (desk.open?.what !== 'change') desk.setOpen(null);
           return;
         }
-        if (target.field && typed) writeAt(desk, typing, thing, target.field, x, y);
-        else
-          desk.setOpen({
-            what: 'change',
-            ...(target.item ? { item: target.item.dataset.item as string } : {}),
-          });
+        withGrip(({ writeAt }) => {
+          if (target.field && writeAt(desk, typing, thing, target.field, x, y)) return;
+          const item = target.item?.dataset.item;
+          desk.setOpen({ what: 'change', ...(item ? { item } : {}) });
+        });
         return;
       }
-      if (target.field) return writeName(desk, typing, target.field, x, y);
+      const { field } = target;
+      if (field) return withGrip((one) => one.writeName(desk, typing, field, x, y));
       const band = target.band?.dataset.band;
       desk.setOpen(null);
       desk.choose(band ? { sort: 'band', id: band } : null);
@@ -436,7 +398,7 @@ function useHand(
       if (!target.thing || !line.current || !off.current) return null;
       typing.current?.end(true);
       live.current.setOpen(null);
-      return lift({ live, line: line.current, off: off.current }, target, x, y);
+      return grip()?.lift({ live, line: line.current, off: off.current }, target, x, y) ?? null;
     };
 
     // Something new is written at once: whoever puts it on the page says so here.
@@ -444,7 +406,7 @@ function useHand(
       const field = event.target instanceof HTMLElement ? event.target : null;
       const id = field?.closest<HTMLElement>('[data-thing]')?.dataset.thing;
       const thing = id ? thingOf(live.current.page, id) : undefined;
-      if (field && thing) writeAt(live.current, typing, thing, field);
+      if (field && thing) withGrip((one) => one.writeAt(live.current, typing, thing, field));
     };
     root.addEventListener('hz-write', write);
     const away = hand(root, {
@@ -454,7 +416,7 @@ function useHand(
         typing.current?.end(true);
         const { chosen } = live.current;
         const id = chosen?.sort === 'thing' ? chosen.id : target.thing?.dataset.thing;
-        return pinch(live, id);
+        return grip()?.pinch(live, id) ?? null;
       },
       rest: (target) => {
         if (!target.thing) return Number.POSITIVE_INFINITY;
@@ -477,7 +439,6 @@ function useKeys(live: React.RefObject<Desk>, typing: React.RefObject<Typing | n
       const at = event.target instanceof HTMLElement ? event.target : null;
       if (at?.closest('input, textarea, select, dialog, [contenteditable]')) return;
       const desk = live.current;
-      const { chosen, page } = desk;
       const strong = event.metaKey || event.ctrlKey;
       if (strong && event.key.toLowerCase() === 'z') {
         event.preventDefault();
@@ -490,25 +451,7 @@ function useKeys(live: React.RefObject<Desk>, typing: React.RefObject<Typing | n
         else desk.choose(null);
         return;
       }
-      if (!chosen || chosen.sort !== 'thing') return;
-      const thing = thingOf(page, chosen.id);
-      if (!thing) return;
-      if (event.key === 'Delete' || event.key === 'Backspace') {
-        event.preventDefault();
-        desk.choose(null);
-        desk.step(takeOff(page, thing.id), { glide: true, undo: says.offed });
-      } else if (event.key === 'Enter' && !strong) {
-        const field = desk
-          .sheet()
-          ?.querySelector<HTMLElement>(`[data-thing="${thing.id}"] [data-field]`);
-        event.preventDefault();
-        if (field) writeAt(desk, typing, thing, field);
-        else desk.setOpen({ what: 'change' });
-      } else if (event.altKey && (event.key === 'ArrowUp' || event.key === 'ArrowDown')) {
-        event.preventDefault();
-        const act = nudge(page, thing, event.key === 'ArrowUp' ? -1 : 1);
-        desk.step(act, { glide: true });
-      }
+      grip()?.key(event, desk, typing);
     };
     window.addEventListener('keydown', key);
     return () => window.removeEventListener('keydown', key);

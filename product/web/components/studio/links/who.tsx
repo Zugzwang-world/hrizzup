@@ -5,12 +5,13 @@ import { Button } from '@/components/ui/button.tsx';
 import { Wait } from '@/components/ui/states.tsx';
 import { Switch } from '@/components/ui/switch.tsx';
 import { says } from '@/content/words/studio.ts';
+import { linkWords } from '@/content/words/studio-links.ts';
 import { studioAt } from '../addresses.ts';
 import { useDesk } from '../desk.ts';
 import { Lost } from '../lost.tsx';
 import styles from './links.module.css';
-import { nameOf, stands } from './links.tsx';
 import { seenBy, switchThings } from './shows.ts';
+import { nameOf, stands } from './standing.ts';
 import { linksOf } from './store.ts';
 
 /** The other way round: one or a few things, and a switch for each link. */
@@ -43,7 +44,7 @@ export function Who({ things }: { things: readonly string[] }) {
         />
       ))}
       <p role="status" className={styles.quiet}>
-        {says.links.state[now.state]}
+        {linkWords.state[now.state]}
       </p>
       <Button href={studioAt(draft.id, '/links')}>{says.share.choose}</Button>
     </div>

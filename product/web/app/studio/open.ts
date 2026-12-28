@@ -1,6 +1,7 @@
 import type { Files, Page } from '@hrizzup/page';
 import { headers } from 'next/headers';
 import { notFound, redirect } from 'next/navigation';
+import type { Mine } from '@/components/studio/calls.ts';
 import type { Start } from '@/components/studio/open.ts';
 import { isTrial, trialId } from '@/components/studio/try/ids.ts';
 import { starts } from '@/components/studio/try/starts.ts';
@@ -33,16 +34,8 @@ export async function opened(asked: Asked): Promise<Opened> {
     if (!start) notFound();
     return { id: want, start, address: null, signedIn: false, isGift: false };
   }
-  const set = studio();
-  if (!set) redirect('/studio/pages');
-  const me = await meOf(await headers(), set);
-  const context = {
-    ...set,
-    me,
-    origin: siteOrigin(),
-    // A page can't set a cookie; the next call from the browser keeps the draft for longer.
-    own: () => me.secret ?? '',
-  };
+  const context = await asking();
+  if (!context) redirect('/studio/pages');
   try {
     const id =
       typeof want === 'string' ? want : (await calls['page.mine'].run(context, {})).pages[0]?.id;
@@ -53,13 +46,29 @@ export async function opened(asked: Asked): Promise<Opened> {
       id,
       start: { rev, page: page as Page, steps, files: files as Files },
       address,
-      signedIn: me.account !== null,
+      signedIn: context.me.account !== null,
       isGift: sort === 'gift',
     };
   } catch (error) {
     if (error instanceof Refusal) notFound();
     throw error;
   }
+}
+
+/** Whoever is looking, as the calls want to know it. Null where nothing is kept yet. */
+async function asking() {
+  const set = studio();
+  if (!set) return null;
+  const me = await meOf(await headers(), set);
+  // A page can't set a cookie; the next call from the browser keeps the draft for longer.
+  return { ...set, me, origin: siteOrigin(), own: () => me.secret ?? '' };
+}
+
+/** Everything somebody has made, there with the screen itself. Null when it can't be said here: then the browser asks. */
+export async function mine(): Promise<readonly Mine[] | null> {
+  const context = await asking();
+  const answer = context && (await calls['page.mine'].run(context, {}).catch(() => null));
+  return answer ? (answer.pages as readonly Mine[]) : null;
 }
 
 /** The site's own name in an address people read: `hrizzup.com`. */

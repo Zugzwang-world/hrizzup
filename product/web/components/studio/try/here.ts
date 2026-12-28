@@ -1,23 +1,19 @@
 'use client';
 
-import { type ElementRecord, type Files, isOwn, ownRecords, type Records } from '@hrizzup/page';
+import type { Files } from '@hrizzup/page';
 import { says } from '@/content/words/studio.ts';
 import type { Caller } from '@/lib/studio/call.ts';
 import { type Draft, openDraft } from '@/lib/studio/draft.ts';
 import { browserBox, type Kept } from '@/lib/studio/draft-box.ts';
-import { addSteps } from '@/lib/studio/steps.ts';
-import type { Held, Me, Store } from '@/lib/studio/store.ts';
+import type { Held, Store } from '@/lib/studio/store.ts';
 import type { Start } from '../open.ts';
 import { travelBox } from '../travel-box.ts';
 import { forgetLinks, linksHere } from './links-here.ts';
 
 /**
  * A studio that needs no server: the page to try things on, its changes and its photos stay in this browser. The rules are the
- * server's own (`addSteps`), so what works here works there; only where it is kept differs.
+ * server's own (rules.ts), so what works here works there; only where it is kept differs.
  */
-const nobody: Me = { secret: 'here', account: null };
-const recordsHere: Readonly<Record<string, ElementRecord>> = ownRecords;
-const shelf: Records = { get: (is) => (isOwn(is) ? recordsHere[is] : undefined) };
 const box = browserBox();
 
 /** The page as it was left here the last time, or as it begins. */
@@ -79,13 +75,16 @@ function callHere(id: string, start: Start): Caller {
   });
   const store = {
     pages: {
-      hold: async <T>(_: Me, __: string, work: (one: Held) => Promise<T>) => work(await held()),
+      hold: async <T>(_: unknown, __: string, work: (one: Held) => Promise<T>) =>
+        work(await held()),
     },
   } as unknown as Store;
 
   return (async (name: string, input: { base: number; steps: unknown[] }) => {
     if (name === 'steps.add') {
-      return { ok: true, ...(await addSteps(store, nobody, id, input.base, input.steps, shelf)) };
+      // The rules come with the first change: whoever only looks doesn't wait for them.
+      const { addHere } = await import('./rules.ts');
+      return { ok: true, ...(await addHere(store, id, input.base, input.steps)) };
     }
     if (name === 'steps.since') {
       return { ok: true, rev: now.rev, steps: [], here: { screens: 1 } };

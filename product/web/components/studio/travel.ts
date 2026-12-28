@@ -3,7 +3,7 @@ import { says } from '@/content/words/studio.ts';
 import type { Draft } from '@/lib/studio/draft.ts';
 import { ask, type No } from './calls.ts';
 import type { Standing } from './open.ts';
-import { isPicture, isSound, type Ready, ready } from './photos.ts';
+import type { Ready } from './photos.ts';
 import { travelBox } from './travel-box.ts';
 
 /**
@@ -160,6 +160,7 @@ export async function bringFiles(
   draft: Standing,
   files: readonly File[],
 ): Promise<{ brought: FileFacts[]; no: number }> {
+  const { isPicture, isSound, ready } = await import('./photos.ts');
   const brought: FileFacts[] = [];
   let no = 0;
   // One after another: ten large photos at once are more than a phone's memory holds.

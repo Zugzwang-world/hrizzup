@@ -21,16 +21,25 @@ import styles from './people.module.css';
 const words = people.pages;
 
 /** Everything somebody has made: their own pages, and those for others with what became of them. */
-export function Pages({ here }: { here?: string | null }) {
+export function Pages({
+  here,
+  made,
+}: {
+  here?: string | null;
+  /** What the server knew already when it sent this screen. */
+  made: readonly Mine[] | null;
+}) {
   const router = useRouter();
-  const [pages, setPages] = useState<readonly Mine[] | null>(null);
+  const [pages, setPages] = useState(made);
   const [lost, setLost] = useState('');
   const load = useCallback(async () => {
     const answer = await ask('page.mine', {});
     setLost(answer.ok ? '' : answer.why);
     if (answer.ok) setPages(answer.pages);
   }, []);
-  useEffect(() => void load(), [load]);
+  useEffect(() => {
+    if (!made) void load();
+  }, [made, load]);
   const [begins, setBegins] = useState(false);
   const choosing = begins || pages?.length === 0;
   return (

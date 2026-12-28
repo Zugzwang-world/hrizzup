@@ -3,11 +3,11 @@
 import { useDeferredValue, useEffect, useState } from 'react';
 import { Button } from '@/components/ui/button.tsx';
 import { Field } from '@/components/ui/field.tsx';
-import { says } from '@/content/words/studio.ts';
+import { goingWords } from '@/content/words/studio-going.ts';
 import { ask } from '../calls.ts';
 import styles from './publish.module.css';
 
-const words = says.going;
+const words = goingWords.going;
 
 /** Choosing an address: whether it is free is said while it is typed, and three near ones when it isn't. */
 export function AddressField({

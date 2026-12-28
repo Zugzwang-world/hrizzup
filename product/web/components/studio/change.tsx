@@ -1,0 +1,211 @@
+'use client';
+
+import { type Band, type Thing, thingsOf } from '@hrizzup/page';
+import { ways } from '@/components/sheet/ways.ts';
+import { Pick } from '@/components/ui/pick.tsx';
+import { Switch } from '@/components/ui/switch.tsx';
+import { says } from '@/content/words/studio.ts';
+import { fieldWords } from '@/content/words/studio-fields.ts';
+import { copyBand, lie, setBand, span, takeBandOff } from './acts.ts';
+import { useDesk } from './desk.ts';
+import styles from './drawers.module.css';
+import { FactsEdit } from './facts-edit.tsx';
+import fieldStyles from './fields.module.css';
+import { FieldEdit, ThingFields } from './fields.tsx';
+import { recordOf } from './records.ts';
+import { WayPicture } from './way-picture.tsx';
+
+/** Everything a thing holds, to write and to pick. */
+export function ChangeThing({ thing, field }: { thing: Thing; field: string | undefined }) {
+  const { page, step } = useDesk();
+  const record = recordOf(thing);
+  const band = page.bands.find((one) => one.id === thing.band);
+  if (!record) return null;
+  const looks = Object.keys(record.look).length > 0;
+  const beside = band && ways[band.way].beside;
+  const columns = band ? ways[band.way].columns(thingsOf(page, band.id).length, band.wide) : 1;
+  return (
+    <div className={fieldStyles.all}>
+      <ThingFields thing={thing} side="fill" fields={record.fill} open={field} />
+      {thing.is === 'own/facts' && <FactsEdit />}
+      {(looks || beside) && <h3>{fieldWords.fields.looks}</h3>}
+      {looks && <ThingFields thing={thing} side="look" fields={record.look} open={field} />}
+      {beside && columns > 1 && (
+        <Pick
+          label={says.width}
+          name={`${thing.id}-span`}
+          items={Array.from({ length: columns }, (_, at) => ({
+            id: String(at + 1),
+            says: says.spans(at + 1, columns),
+          }))}
+          value={[String(Math.min(thing.span ?? 1, columns))]}
+          onChange={([to]) =>
+            step(span(page, thing.id, to === '1' ? null : (Number(to) as 2 | 3 | 4)), {
+              glide: true,
+            })
+          }
+        />
+      )}
+    </div>
+  );
+}
+
+const WAYS = Object.keys(ways) as Band['way'][];
+
+/** How a part lies, on what ground, with how much air. */
+export function ChangeBand({ band }: { band: Band }) {
+  const { page, step, setOpen, choose, sheet } = useDesk();
+  const things = thingsOf(page, band.id);
+  const { colours } = page.look;
+  const names = ['ground', 'paper', 'ink', 'accent', 'second'] as const;
+  const stands = band.ground?.sort === 'plain' ? (band.ground.is ?? 'ground') : band.ground?.sort;
+  return (
+    <div className={fieldStyles.all}>
+      <fieldset className={styles.ways}>
+        <legend>{says.band.ways}</legend>
+        <div>
+          {WAYS.map((way) => (
+            <label key={way}>
+              <input
+                type="radio"
+                name={`${band.id}-way`}
+                checked={band.way === way}
+                onChange={() =>
+                  step(
+                    lie(page, band.id, way, way === 'free' ? loose(sheet(), band.id) : undefined),
+                    { glide: way !== 'free' },
+                  )
+                }
+              />
+              <WayPicture way={way} things={things} columns={band.wide} />
+              <span>{ways[way].says}</span>
+            </label>
+          ))}
+        </div>
+      </fieldset>
+      {(band.way === 'side' || band.way === 'grid') && (
+        <Pick
+          label={says.band.columns}
+          name={`${band.id}-wide`}
+          value={[String(ways[band.way].columns(things.length, band.wide))]}
+          items={['2', '3', '4'].map((id) => ({ id, says: id }))}
+          onChange={([to]) =>
+            step(setBand(band.id, 'wide', Number(to) as 2 | 3 | 4), { glide: true })
+          }
+        />
+      )}
+      <fieldset className={fieldStyles.colours}>
+        <legend>{says.band.ground}</legend>
+        <div>
+          <button
+            type="button"
+            className={styles.same}
+            aria-pressed={!band.ground}
+            onClick={() => band.ground && step(setBand(band.id, 'ground', null))}
+          >
+            {says.band.same}
+          </button>
+          {names.map((name, at) => (
+            <button
+              key={name}
+              type="button"
+              style={{ backgroundColor: colours[at] }}
+              aria-label={says.look.five[at]}
+              aria-pressed={stands === name}
+              onClick={() => step(setBand(band.id, 'ground', { sort: 'plain', is: name }))}
+            />
+          ))}
+        </div>
+      </fieldset>
+      <Pick
+        label={says.band.air}
+        name={`${band.id}-air`}
+        value={[band.air ?? 'normal']}
+        items={(['close', 'normal', 'far'] as const).map((id) => ({
+          id,
+          says: says.band.airs[id],
+        }))}
+        onChange={([to]) =>
+          step(setBand(band.id, 'air', to === 'normal' ? null : (to as 'close' | 'far')), {
+            glide: true,
+          })
+        }
+      />
+      {band.way !== 'full' && band.way !== 'strip' && (
+        <Switch
+          label={says.band.edge}
+          checked={band.edge === 'window'}
+          onChange={(event) =>
+            step(setBand(band.id, 'edge', event.target.checked ? 'window' : null), { glide: true })
+          }
+        />
+      )}
+      <FieldEdit
+        at={`bands/${band.id}/title`}
+        value={band.title}
+        field={{ kind: 'text', max: 120 }}
+        ask={says.band.heading}
+        line="Changed the words above a part"
+      />
+      <div className={styles.lines}>
+        <button
+          type="button"
+          onClick={() => {
+            const act = copyBand(page, band.id);
+            step(act, { glide: true });
+            if (act.id) choose({ sort: 'band', id: act.id });
+          }}
+        >
+          {says.band.copy}
+        </button>
+        <button
+          type="button"
+          onClick={() => step(setBand(band.id, 'hidden', band.hidden ? null : true))}
+        >
+          {band.hidden ? says.band.show : says.band.hide}
+        </button>
+        <button
+          type="button"
+          onClick={() => {
+            setOpen(null);
+            choose(null);
+            step(takeBandOff(page, band.id), { glide: true, undo: says.offed });
+          }}
+        >
+          {says.band.off}
+        </button>
+      </div>
+    </div>
+  );
+}
+
+/** Where a part's things lie now, in a loose part's own units: going loose changes nothing until somebody moves something. */
+function loose(sheet: HTMLElement | null, id: string) {
+  const found = new Map<string, { x: number; y: number; w: number; h: number; r: number }>();
+  const band = sheet?.querySelector<HTMLElement>(`[data-band="${id}"]`);
+  if (!band) return found;
+  const all = band.getBoundingClientRect();
+  // A laptop's rows become a phone's column of the same order: its own sheet is only 390 wide.
+  const narrow = all.width < 560;
+  const by = 390 / all.width;
+  let y = 24;
+  for (const node of band.querySelectorAll<HTMLElement>('[data-thing]')) {
+    const rect = node.getBoundingClientRect();
+    const key = node.dataset.thing as string;
+    if (narrow) {
+      found.set(key, {
+        x: Math.round((rect.left - all.left) * by),
+        y: Math.round((rect.top - all.top) * by),
+        w: Math.round(rect.width * by),
+        h: Math.round(rect.height * by),
+        r: 0,
+      });
+      continue;
+    }
+    const w = 300;
+    const h = Math.round(Math.min((rect.height / Math.max(rect.width, 1)) * w, 420));
+    found.set(key, { x: 16 + (found.size % 2) * 58, y, w, h, r: 0 });
+    y += h + 20;
+  }
+  return found;
+}

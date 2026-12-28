@@ -7,9 +7,10 @@ import { Pick } from '@/components/ui/pick.tsx';
 import { Switch } from '@/components/ui/switch.tsx';
 import { toast } from '@/components/ui/toast.ts';
 import { says } from '@/content/words/studio.ts';
+import { linkWords } from '@/content/words/studio-links.ts';
 import type { Link } from '../calls.ts';
 import styles from './links.module.css';
-import { stands } from './links.tsx';
+import { stands } from './standing.ts';
 import { linksOf } from './store.ts';
 
 const DAY = 86_400_000;
@@ -37,19 +38,19 @@ export function About({
   return (
     <div className={styles.about}>
       <p className={styles.address}>
-        {link.address ? link.address.replace(/^https?:\/\//, '') : says.links.notLive}
+        {link.address ? link.address.replace(/^https?:\/\//, '') : linkWords.notLive}
       </p>
       <Switch
-        label={says.links.open}
-        help={link.off && main ? says.links.mainClosed : stands(link, id)}
+        label={linkWords.open}
+        help={link.off && main ? linkWords.mainClosed : stands(link, id)}
         checked={!link.off}
         onChange={(event) => store.change(link.id, { off: !event.target.checked })}
       />
       {!main && (
         <>
           <Field
-            label={says.links.name}
-            help={says.links.whoHelp}
+            label={linkWords.name}
+            help={linkWords.whoHelp}
             defaultValue={link.name}
             maxLength={60}
             onBlur={(event) => {
@@ -59,12 +60,12 @@ export function About({
             }}
           />
           <Pick
-            label={says.links.end}
+            label={linkWords.end}
             name="link-end"
             value={[lasts]}
             items={(['never', 'day', 'week', 'month'] as const).map((one) => ({
               id: one,
-              says: says.links.endAt[one],
+              says: linkWords.endAt[one],
             }))}
             onChange={([to]) =>
               store.change(link.id, {
@@ -77,10 +78,10 @@ export function About({
           />
           <div className={styles.rows}>
             <button type="button" onClick={() => setAsks('renew')}>
-              {says.links.renew}
+              {linkWords.renew}
             </button>
             <button type="button" data-stop="" onClick={() => setAsks('away')}>
-              {says.links.away}
+              {linkWords.away}
             </button>
           </div>
         </>
@@ -88,10 +89,10 @@ export function About({
       <Dialog
         open={asks === 'renew'}
         onClose={() => setAsks(null)}
-        title={says.links.renew}
-        keep={says.links.keepIt}
+        title={linkWords.renew}
+        keep={linkWords.keepIt}
         act={{
-          says: says.links.renewAct,
+          says: linkWords.renewAct,
           kind: 'main',
           wait,
           do: async () => {
@@ -101,21 +102,21 @@ export function About({
             setAsks(null);
             toast(
               answer.ok
-                ? { says: says.links.renewed }
+                ? { says: linkWords.renewed }
                 : { says: answer.says || says.lost, kind: 'wrong' },
             );
           },
         }}
       >
-        {says.links.renewSays}
+        {linkWords.renewSays}
       </Dialog>
       <Dialog
         open={asks === 'away'}
         onClose={() => setAsks(null)}
-        title={says.links.away}
-        keep={says.links.keepIt}
+        title={linkWords.away}
+        keep={linkWords.keepIt}
         act={{
-          says: says.links.awayAct,
+          says: linkWords.awayAct,
           kind: 'stop',
           wait,
           do: async () => {
@@ -126,12 +127,12 @@ export function About({
             if (answer.ok) {
               close();
               gone();
-              toast({ says: says.links.awayed });
+              toast({ says: linkWords.awayed });
             } else toast({ says: answer.says || says.lost, kind: 'wrong' });
           },
         }}
       >
-        {says.links.awaySays}
+        {linkWords.awaySays}
       </Dialog>
     </div>
   );

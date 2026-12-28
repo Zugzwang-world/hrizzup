@@ -1,5 +1,5 @@
 import { toast } from '@/components/ui/toast.ts';
-import { says } from '@/content/words/studio.ts';
+import { linkWords } from '@/content/words/studio-links.ts';
 
 /** Into the phone's own memory for copying. Old browsers and pages without the right to it get the way that always works. */
 export async function copyText(text: string): Promise<void> {
@@ -14,7 +14,7 @@ export async function copyText(text: string): Promise<void> {
     document.execCommand('copy');
     field.remove();
   }
-  toast({ says: says.links.copied });
+  toast({ says: linkWords.copied });
 }
 
 /** The phone's own sheet for sending things; where there is none, it is copied. */
