@@ -1,5 +1,6 @@
 import { renderToStaticMarkup } from 'react-dom/server';
 import { beforeEach, describe, expect, it, vi } from 'vitest';
+import { madeInStudio } from './forms/fixtures.ts';
 import type { PublicPageAnswer } from './page.ts';
 
 /**
@@ -60,6 +61,7 @@ vi.mock('./tags.ts', async (original) => ({
 const { serveMetadata, servePage } = await import('./serve.tsx');
 
 const ACCOUNT = '019a6b3c-0000-7000-8000-000000000001';
+const studioPage = { studio: madeInStudio('Mali', ACCOUNT) };
 const found = (
   over: Partial<Extract<PublicPageAnswer, { found: true }>['account']> = {},
 ): PublicPageAnswer => ({
@@ -173,6 +175,29 @@ describe('the page', () => {
     await expect(servePage('pim', null)).rejects.toThrow('busy');
     expect(order).toEqual(['read']);
     expect(tag).not.toHaveBeenCalled();
+  });
+});
+
+describe('a page made in the studio', () => {
+  it('is tagged with the name and its account, and drawn with its labels', async () => {
+    load.mockResolvedValue(studioPage);
+    const html = renderToStaticMarkup(await servePage('mali', null));
+    expect(html).toContain('<h1');
+    expect(html).toContain('"alternateName":"mali"');
+    expect(tag).toHaveBeenCalledWith(['identity:name:mali', `identity:acct:${ACCOUNT}`]);
+    expect(order).toEqual(['read', 'tag']);
+  });
+
+  it('has its name, its own address and its text in the metadata', async () => {
+    load.mockResolvedValue(studioPage);
+    expect(await serveMetadata('mali', null)).toEqual({
+      title: 'Mali',
+      description: null,
+      alternates: {
+        canonical: 'https://staging.hrizzup.com/mali',
+        types: { 'text/markdown': 'https://staging.hrizzup.com/mali.md' },
+      },
+    });
   });
 });
 

@@ -1,9 +1,10 @@
 import { ORPCError } from '@orpc/server';
 import { afterEach, beforeEach, describe, expect, it, vi } from 'vitest';
 import { EdgeTags } from '@/lib/api/caching.ts';
-import type { DirectoryAnswer, PublicPageAnswer } from './answer.ts';
+import type { DirectoryAnswer } from './answer.ts';
 import { directoryCursor } from './forms/cursor.ts';
-import { ACCOUNT_ID, found, ORIGIN } from './forms/fixtures.ts';
+import { ACCOUNT_ID, found, madeInStudio, ORIGIN } from './forms/fixtures.ts';
+import type { PageAnswer } from './page.ts';
 import { makeReads } from './reads.ts';
 
 /**
@@ -14,7 +15,7 @@ import { makeReads } from './reads.ts';
  * cursor on.
  */
 
-const page = vi.fn<(name: string, link: string | null) => Promise<PublicPageAnswer>>();
+const page = vi.fn<(name: string, link: string | null) => Promise<PageAnswer>>();
 const directory = vi.fn<(after: string | null, size: number) => Promise<DirectoryAnswer>>();
 const { readPage, listPages } = makeReads({ page, directory, origin: () => ORIGIN });
 
@@ -46,6 +47,14 @@ describe('identity.pages.get', () => {
     expect(tags.list).toEqual(['identity:name:pim', `identity:acct:${ACCOUNT_ID}`]);
     expect(answer.account.username).toBe('pim');
     expect(answer.view.address).toBe(`${ORIGIN}/pim`);
+  });
+
+  it('has no shape yet for a page made in the studio, and says there is none', async () => {
+    page.mockResolvedValue({ studio: madeInStudio('Mali', ACCOUNT_ID) });
+    const tags = new EdgeTags();
+    const error = await failure(readPage({ tags }, { username: 'mali' }));
+    expect(error.status).toBe(404);
+    expect(tags.list).toEqual([]);
   });
 
   it('trims and lower-cases the name and the link before it reads', async () => {

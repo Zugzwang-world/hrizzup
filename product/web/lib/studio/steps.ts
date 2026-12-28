@@ -1,24 +1,29 @@
 import {
   apply,
   type By,
+  become,
   bySchema,
   bytesOf,
   chosen,
   cut,
+  docsOf,
   type Files,
   filesOf,
   LIMITS,
   namedIn,
+  nameOf,
   newId,
   newStops,
   type Op,
   opSchema,
   type Page,
   type Records,
+  recordOf,
   refSchema,
   type Step,
   same,
   standing,
+  type Thing,
   takeBack,
 } from '@hrizzup/page';
 import { z } from 'zod';
@@ -83,9 +88,40 @@ export const addSteps = (
   base: number,
   sent: readonly unknown[],
   shelf: Records,
-  /** Steps the server made itself may carry a whole page. */
-  { isOurs = false }: { isOurs?: boolean } = {},
-): Promise<Added> => store.pages.hold(me, id, (held) => add(held, base, sent, shelf, isOurs));
+): Promise<Added> => store.pages.hold(me, id, (held) => add(held, base, sent, shelf, false));
+
+/**
+ * Makes the page what it was in an older version, in one step: all of it or nothing, and one tap takes it back. What can't come back,
+ * an element that left the shelf or a thing whose picture is gone, stays away and is named.
+ */
+export const bringBack = (
+  store: Store,
+  me: Me,
+  id: string,
+  base: number,
+  version: Page,
+  shelf: Records,
+): Promise<Added> =>
+  store.pages.hold(me, id, async (held) => {
+    const files = await held.files([...filesOf(version), ...docsOf(version)]);
+    const isHere = (thing: Thing) => {
+      const alone = { ...version, bands: [], things: [thing], lists: [], facts: {} };
+      const named = [...filesOf(alone), ...docsOf(alone)];
+      return recordOf(thing, shelf) !== undefined && named.every((one) => one in files);
+    };
+    const gone = version.things.filter((thing) => !isHere(thing));
+    const ops = become(held.row.page, { ...version, things: version.things.filter(isHere) });
+    const ref = newId('step');
+    const step = { ref, says: 'Brought back an older version', ops, by: { who: 'hand' } };
+    const added = await add(held, base, ops.length > 0 ? [step] : [], shelf, true);
+    const says = (name: string) => `${name} can't come back: it, or a picture on it, is gone.`;
+    const refused = gone.map((one) => ({
+      ref,
+      why: 'gone' as const,
+      says: says(nameOf(one, shelf)),
+    }));
+    return { ...added, refused: [...added.refused, ...refused] };
+  });
 
 /** Takes back one step, everything that belongs to one `of`, or everything an AI did: each by a new step of its own. */
 export const undoSteps = (

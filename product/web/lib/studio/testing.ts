@@ -5,17 +5,27 @@ import { join } from 'node:path';
 import type { Records } from '@hrizzup/page';
 import { shelf as empty } from '@hrizzup/shelf/all';
 import pg from 'pg';
+import type { Purge } from '@/lib/identity/purge.ts';
 import { localDatabaseOrThrow } from '@/lib/social/local-database.ts';
 import type { Caller, Done } from './call.ts';
 import type { CallName } from './calls/index.ts';
-import { folderPlace, type Place } from './files.ts';
+import { type FileShelf, filesIn } from './files.ts';
 import { handle } from './handle.ts';
 import type { Studio } from './server.ts';
 import type { Me, Store } from './store.ts';
 import { databaseStore } from './store-database.ts';
 import { memoryStore } from './store-memory.ts';
 
-type Tested = Studio & { files: Place };
+type Tested = Studio & {
+  files: FileShelf;
+  /** What visitors' copies were cleared of, in order. */
+  cleared: Purge[];
+};
+/** Clearing, written down instead of done: outside Next.js there is nothing to clear. */
+const clearing = () => {
+  const cleared: Purge[] = [];
+  return { cleared, clear: async (purge: Purge) => cleared.push(purge) > 0 };
+};
 export type StudioTested = {
   folder: string;
   set: Tested;
@@ -86,8 +96,9 @@ export async function studioInDatabase(url: string, shelf: Records = empty): Pro
   };
   const open = (): Tested => ({
     store: real(),
-    files: folderPlace(join(folder, 'files')),
+    files: filesIn(join(folder, 'files')),
     shelf,
+    ...clearing(),
     isStandIn: true,
   });
   return {
@@ -108,8 +119,9 @@ export function studioInFolder(shelf: Records = empty): StudioTested {
   const folder = mkdtempSync(join(tmpdir(), 'hz-studio-'));
   const open = (): Tested => ({
     store: memoryStore(folder),
-    files: folderPlace(join(folder, 'files')),
+    files: filesIn(join(folder, 'files')),
     shelf,
+    ...clearing(),
     isStandIn: true,
   });
   return {

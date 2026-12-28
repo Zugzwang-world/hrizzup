@@ -19,12 +19,14 @@ export type Switches = {
   news: 'show' | 'hide';
 };
 
-/** Every price in every list. */
+/** Every price in every list, and in every element that asks for one. */
 export const PRICES = 'prices';
-/** Phone, mail and street, and every typed link that calls or writes to somebody. */
+/** Phone, mail and street, and every number, mail or chat to reach somebody by, wherever it is typed (`reach.ts`). */
 export const REACH = 'reach';
 export const REACHED: readonly string[] = ['facts/phone', 'facts/mail', 'facts/place'];
 
+/** What the parts of a key are made of; the database holds every key to it. */
+const CAN_BE_KEY = /^[A-Za-z0-9_-]{1,60}$/;
 const rootOf = (key: string) => key.slice(0, key.indexOf('/'));
 
 /** Reads one link's switches once, for many questions about the same page. */
@@ -64,7 +66,8 @@ export function itemsIn(page: Page, fill: Json, thing: string): { key: string; i
     } else if (Array.isArray(value)) {
       for (const one of value) {
         const id = typeof one === 'object' && one !== null && 'id' in one ? one.id : undefined;
-        if (typeof id === 'string') found.set(`${thing}/${id}`, one);
+        // One with a name no key can hold ("Monday morning") goes and stays with its thing.
+        if (typeof id === 'string' && CAN_BE_KEY.test(id)) found.set(`${thing}/${id}`, one);
         else walk(one);
       }
     } else if (typeof value === 'object' && value !== null) Object.values(value).forEach(walk);
@@ -104,7 +107,7 @@ export function showsOf(link: Switches, page: Page): string[] {
   return [PRICES, REACH, ...keysOf(page)].filter((key) => !isOn(key));
 }
 
-/** The link after some switches: what goes to one side leaves the other. */
+/** The link after some switches: what goes to one side leaves the other, and what goes to both is off. */
 export function switched<L extends Switches>(
   link: L,
   to: { show?: readonly string[]; hide?: readonly string[] },
@@ -113,7 +116,7 @@ export function switched<L extends Switches>(
   const hide = new Set(to.hide);
   return {
     ...link,
-    show: [...new Set([...link.show.filter((key) => !hide.has(key)), ...show])],
+    show: [...new Set([...link.show, ...show])].filter((key) => !hide.has(key)),
     hide: [...new Set([...link.hide.filter((key) => !show.has(key)), ...hide])],
   };
 }

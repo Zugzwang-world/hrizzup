@@ -1,6 +1,6 @@
 import { beforeEach, describe, expect, it, vi } from 'vitest';
 import type { PublicPageAnswer } from './answer.ts';
-import { ACCOUNT_ID, found, moon } from './forms/fixtures.ts';
+import { ACCOUNT_ID, found, madeInStudio, moon } from './forms/fixtures.ts';
 
 /**
  * T32 (docs/design/identity-machine.md, section 13): what `serveText` does, in order (section 11.3, rule 16), with the read and `tagPage` stood in:
@@ -167,6 +167,19 @@ describe('a found page', () => {
       );
     },
   );
+
+  it('is the text of a page made in the studio too, with the same tags', async () => {
+    read.mockResolvedValue({ studio: madeInStudio('Mali', ACCOUNT_ID) });
+    const response = await serveText('mali', null);
+    expect(response.status).toBe(200);
+    expect(response.headers.get('Content-Type')).toBe('text/markdown; charset=utf-8');
+    expect(response.headers.get('Link')).toBe(
+      '<https://staging.hrizzup.com/mali>; rel="canonical"',
+    );
+    expect(await response.text()).toMatch(/^# Mali\n/);
+    expect(tag).toHaveBeenCalledWith(['identity:name:mali', `identity:acct:${ACCOUNT_ID}`]);
+    expect(order).toEqual(['read', 'tag']);
+  });
 
   it('reads nothing of a request: it is given a name and a link only', () => {
     expect(serveText.length).toBe(2);

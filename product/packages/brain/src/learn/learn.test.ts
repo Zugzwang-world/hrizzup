@@ -1,4 +1,4 @@
-import { describe, expect, it } from 'vitest';
+import { beforeAll, describe, expect, it } from 'vitest';
 import { LIVES, pageWith, people, reads } from '../fixtures/people.ts';
 import type { LearntWay } from '../ways.ts';
 import { wayId } from '../ways.ts';
@@ -23,13 +23,26 @@ function turned<T>(what: T): T {
 }
 
 describe('what learning reads', () => {
-  it('is the same in whatever order the store hands out rows and keys', () => {
-    const all = people(60, 'order', { hand: 0.9 });
-    const said = JSON.stringify(learn(all, ['ps', 'twice']));
-    expect(JSON.stringify(learn(turned(all).reverse(), ['twice', 'ps']))).toBe(said);
-    // The gate's two numbers may still be in there: nothing reads them.
-    const more = all.map((one) => ({ ...one, digest: { ...one.digest, own: 9, minutes: 60 } }));
-    expect(JSON.stringify(learn(more, ['twice', 'ps']))).toBe(said);
+  describe('is the same', () => {
+    // Learning three times over takes a busy machine longer than one test may take.
+    let [said, inAnotherOrder, withTheGatesNumbers] = ['', '', ''];
+    beforeAll(() => {
+      const all = people(60, 'order', { hand: 0.9 });
+      const told = (from: Read[], struck: string[]) => JSON.stringify(learn(from, struck));
+      said = told(all, ['ps', 'twice']);
+      inAnotherOrder = told(turned(all).reverse(), ['twice', 'ps']);
+      const more = all.map((one) => ({ ...one, digest: { ...one.digest, own: 9, minutes: 60 } }));
+      withTheGatesNumbers = told(more, ['twice', 'ps']);
+    }, 60_000);
+
+    it('in whatever order the store hands out rows and keys', () => {
+      expect(said).toContain('ways');
+      expect(inAnotherOrder).toBe(said);
+    });
+
+    it('with the gate’s two numbers still in there: nothing reads them', () => {
+      expect(withTheGatesNumbers).toBe(said);
+    });
   });
 
   it('hears a remix as its maker, and measures how alike pages are by pages only', () => {

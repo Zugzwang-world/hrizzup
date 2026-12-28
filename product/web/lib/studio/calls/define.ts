@@ -1,8 +1,7 @@
-import type { Records } from '@hrizzup/page';
 import type { z } from 'zod';
-import type { Place } from '../files.ts';
 import { isNotHere } from '../refusal.ts';
-import type { Me, Store } from '../store.ts';
+import type { Studio } from '../server.ts';
+import type { Me } from '../store.ts';
 
 /**
  * Who may make a call:
@@ -15,18 +14,12 @@ import type { Me, Store } from '../store.ts';
 export type May = 'anybody' | 'owner' | 'signed-in' | 'signed-in-owner' | 'admin';
 
 /** What a call works with. */
-export type Context = {
+export type Context = Studio & {
   me: Me;
-  store: Store;
-  /** Where files lie; null where there is no place for them. */
-  files: Place | null;
-  shelf: Records;
   /** This browser's secret as a hash, made now if it has none, with the cookie that holds it. */
   own(): string;
   /** `https://…` of this site, for addresses people copy. */
   origin: string;
-  /** Where the call comes from (`visitor`), for what one place may do only so often. */
-  from: string;
 };
 
 export type Call<I extends z.ZodType, O extends z.ZodType> = {

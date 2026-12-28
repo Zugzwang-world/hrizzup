@@ -1,4 +1,7 @@
 import { defaultSettings, findRecord, type Settings } from '@hrizzup/elements';
+import { emptyPage, shown } from '@hrizzup/page';
+import { shelf } from '@hrizzup/shelf/all';
+import type { Public } from '@/lib/studio/public.ts';
 import type { PublicElement } from '../answer.ts';
 import type { FoundPage } from './elements.ts';
 
@@ -79,4 +82,10 @@ export function found(over: Over = {}): FoundPage {
     elements: over.elements ?? [moon(1)],
     version: { number: 3, published_at: '2026-12-20T05:40:34.19063Z', ...over.version },
   };
+}
+
+/** A page made in the studio, with nothing on it but its name, as `pageByName` answers it. */
+export function madeInStudio(name: string, account: string): Public & { account: string } {
+  const page = shown(emptyPage('person', name), { show: [], hide: [], news: 'show' }, shelf);
+  return { page, room: '', files: {}, base: `/${name.toLowerCase()}`, sort: 'main', account };
 }

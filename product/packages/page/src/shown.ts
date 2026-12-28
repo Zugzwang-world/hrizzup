@@ -1,127 +1,264 @@
+import { keptBackIn, recipeOf } from '@hrizzup/shelf';
 import { clean } from './apply.ts';
-import { isObject, type JsonObject, sorted } from './json.ts';
-import { isOwn } from './limits.ts';
-import { SHOWN_FACTS } from './own.ts';
+import { isEmpty } from './empty.ts';
+import { isObject, type JsonObject } from './json.ts';
 import { partsOf } from './path.ts';
-import type { Records } from './record.ts';
-import { type From, fillIn, fromsIn, isFrom, pouredIn, takeFrom } from './resolve.ts';
-import type { Facts, FileId, Json, Link, List, Op, Page, Thing } from './types.ts';
+import { itemsIn, PRICES, REACH, type Switches, showsOf } from './place/on.ts';
+import { reachless } from './place/reach.ts';
+import type { ElementRecord, Field, Fields, Records } from './record.ts';
+import { fromsIn, isFrom, pouredIn, takeFrom } from './resolve.ts';
+import { roomWord } from './room-word.ts';
+import type { FileId, Json, Op, Page, Thing } from './types.ts';
 import { factsShown, recordOf } from './words.ts';
 
+declare const isShown: unique symbol;
 /**
- * The page as one link shows it. **What is switched off is not in the answer at all,** and neither is anything only it used: a list,
- * a single item, a fact, a file's id. The server calls this before anything else sees a page (HTML, data, text, pictures, the
- * list of files), so hiding happens in this one place.
- *
- * - Bands, things and rooms that are hidden for everybody (`hidden`) or on this link go. So does a band, or a room, that lost
- *   everything it held.
- * - A fact stays only while a thing that is shown shows it: `own/facts` by itself, any other thing by its value, written into it.
- * - A list stays only while a shown thing is filled from it, without the items that thing has switched off. Two things that show
- *   different parts of one list each get their own. A list's name is the owner's note and never leaves.
- * - Given the shelf, every list is poured into the things it fills and no list leaves at all: that is what a visitor gets, since an
- *   element may use only an item's name and its price is nobody's business then.
+ * A page after `shown`: nothing in it was switched off. Whatever draws, writes, prints or reads a page for somebody else takes only
+ * this, so the compiler finds whoever hands on a whole page by mistake.
  */
-export function shown(page: Page, link: Pick<Link, 'shows'>, shelf?: Records): Page {
-  const hide = new Set(link.shows.hide);
-  const open = link.shows.rooms;
-  const isHidden = (one: { id: string; hidden?: true }) => one.hidden === true || hide.has(one.id);
+export type Shown = Page & { readonly [isShown]: true };
 
-  const openRooms = page.rooms.filter(
-    (room) => !hide.has(room.id) && (open === null || open === undefined || open.includes(room.id)),
-  );
-  const inOpenRoom = (room: string) => room === '' || openRooms.some((one) => one.id === room);
-  const openBands = page.bands.filter((band) => !isHidden(band) && inOpenRoom(band.room));
-  const seen = page.things.filter(
-    (thing) => !isHidden(thing) && openBands.some((band) => band.id === thing.band),
-  );
-  const bands = openBands.filter(
-    (band) =>
-      seen.some((thing) => thing.band === band.id) ||
-      !page.things.some((thing) => thing.band === band.id),
-  );
-  const rooms = openRooms.filter(
-    (room) =>
-      bands.some((band) => band.room === room.id) ||
-      !page.bands.some((band) => band.room === room.id),
-  );
-
-  const kept = new Set([...bands, ...seen, ...rooms].map((one) => one.id));
-  const gone = new Set(
-    [...page.bands, ...page.things, ...page.rooms]
-      .map((one) => one.id)
-      .filter((id) => !kept.has(id)),
-  );
-
-  const lists = new ListsOf(page, hide);
-  const facts: Facts = {};
-  const things = seen.map((thing) => {
-    const items = hiddenItems(hide, thing.id);
-    if (thing.is === 'own/facts') {
-      const show = factsShown(thing).filter(
-        (fact) => !items.has(fact) && !hide.has(`facts/${fact}`),
-      );
-      for (const fact of show) if (page.facts[fact] !== undefined) copy(facts, page.facts, fact);
-      const off = SHOWN_FACTS.filter((fact) => !show.includes(fact));
-      const look = {
-        ...asObject(thing.look),
-        ...Object.fromEntries(off.map((fact) => [fact, false])),
-      };
-      return without({ ...thing, look }, gone);
-    }
-    const record = recordOf(thing, shelf);
-    const take = (from: From): Json | undefined => {
-      if (isOff(hide, items, from)) return undefined;
-      const isList = from.$from.startsWith('lists/') && partsOf(from.$from).length === 2;
-      if (!isList) return fillIn(takeFrom(page, from) ?? null, () => undefined);
-      if (shelf || isOwn(thing.is)) return takeFrom(page, from, record);
-      return lists.use(from, items);
-    };
-    const fill = takeOut(pouredIn(thing.fill, record, take), items);
-    return without({ ...thing, fill }, gone);
+/**
+ * The page as one link shows it. **What is switched off is not in the answer at all,** and neither is anything only it used: a list, a
+ * fact, a file's id, a way to a room that is gone. The server calls this before anything else sees a page (HTML, data, text, pictures,
+ * the list of files), so hiding happens in this one place. Which keys are off is `isOn`'s to say (`place/on.ts`).
+ *
+ * - What is off leaves facts and lists first, and only then are they poured into the things they fill: an element that takes five
+ *   lines gets the next five, and one switch takes a number from everywhere it stands.
+ * - A thing without what it needs goes, and one whose lines are all off. So does a band, then a room, that lost everything it held.
+ * - No list leaves with the page, and a fact only while an `own/facts` shows it. Their names and the rest are the owner's notes.
+ * - A gift's words stay with the two it is between: only who gave it can be switched on. Nor does a thing say which page or remix it
+ *   came from, or hold a field its record doesn't name: what nothing draws doesn't leave.
+ * - A number, a mail or a street that is off is taken out of every text it was typed into as well (`place/reach.ts`).
+ */
+export function shown(page: Page, link: Switches, shelf: Records): Shown {
+  const off = new Set(showsOf(link, page));
+  const isOn = (one: { id: string; hidden?: true }) => one.hidden !== true && !off.has(one.id);
+  const { phone, mail, place } = page.facts;
+  const say = reachless({
+    all: off.has(REACH),
+    facts: {
+      ...(phone && off.has('facts/phone') ? { phone } : {}),
+      ...(mail && off.has('facts/mail') ? { mail } : {}),
+      ...(place && off.has('facts/place') ? { place } : {}),
+    },
   });
+  const left = said(withoutOff(page, off), say);
 
-  const { facts: _, lists: __, ...rest } = page;
-  return clean({ ...rest, facts, lists: lists.kept(), rooms, bands, things });
-}
+  const openRooms = new Set(['', ...page.rooms.filter(isOn).map((room) => room.id)]);
+  const openBands = left.bands.filter((band) => isOn(band) && openRooms.has(band.room));
+  let things = page.things
+    .filter((one) => isOn(one) && openBands.some((band) => band.id === one.band))
+    .filter((one) => !lostItsLines(page, one, off))
+    .flatMap((one) => {
+      const record = recordOf(one, shelf);
+      return record ? [poured(left, one, off, record, say)] : [];
+    });
 
-/** Whether a link has switched off one item of a thing. For what isn't in the page itself, such as the people in `own/met`. */
-export const hidesItem = (link: Pick<Link, 'shows'>, thing: string, item: string): boolean =>
-  link.shows.hide.includes(`${thing}/${item}`);
-
-const asObject = (value: Json): JsonObject => (isObject(value) ? value : {});
-
-const hiddenItems = (hide: ReadonlySet<string>, thing: string): Set<string> =>
-  new Set(
-    [...hide]
-      .filter((one) => one.startsWith(`${thing}/`))
-      .map((one) => one.slice(thing.length + 1)),
-  );
-
-function copy<K extends keyof Facts>(to: Facts, from: Facts, fact: K) {
-  to[fact] = from[fact];
-}
-
-/** Whether what a `$from` names is switched off: a fact everywhere, or the one item of a list it reads. */
-function isOff(hide: ReadonlySet<string>, items: ReadonlySet<string>, from: From): boolean {
-  const [root, name, , item] = partsOf(from.$from);
-  if (root === 'facts') return hide.has(`facts/${name}`);
-  return root === 'lists' && item !== undefined && (hide.has(`${name}`) || items.has(item));
-}
-
-/** The value without the items whose id is switched off, however deep they lie. */
-function takeOut(value: Json, items: ReadonlySet<string>): Json {
-  if (items.size === 0 || isFrom(value)) return value;
-  if (Array.isArray(value)) {
-    return value
-      .filter((one) => !(isObject(one) && typeof one.id === 'string' && items.has(one.id)))
-      .map((one) => takeOut(one, items));
+  // What goes can take something else with it: a button to a room, the band it stood in, that band's room.
+  for (;;) {
+    const bands = openBands.filter((band) => isHeld(band.id, things, page.things));
+    const rooms = left.rooms.filter(
+      (room) =>
+        openRooms.has(room.id) &&
+        (bands.some((band) => band.room === room.id) ||
+          !page.bands.some((band) => band.room === room.id)),
+    );
+    const here = new Set([...rooms, ...bands, ...things].map((one) => one.id));
+    const gone = new Set(
+      [...page.rooms, ...page.bands, ...page.things]
+        .map((one) => one.id)
+        .filter((id) => !here.has(id)),
+    );
+    const next = things
+      .map((one) => pointingOnlyAt(one, gone))
+      .filter((one) => !isEmpty(left, one, shelf));
+    if (next.length === things.length) {
+      const { gift, ...rest } = left;
+      return clean({
+        ...rest,
+        ...(gift && !off.has('gift')
+          ? { gift: { to: left.name, from: say(gift.from) ?? '' } }
+          : {}),
+        facts: factsOf(left, next),
+        lists: [],
+        rooms,
+        bands,
+        things: next,
+      }) as Shown;
+    }
+    things = next;
   }
-  if (!isObject(value)) return value;
-  return Object.fromEntries(Object.entries(value).map(([key, one]) => [key, takeOut(one, items)]));
+}
+
+const isHeld = (band: string, things: readonly Thing[], before: readonly Thing[]) =>
+  things.some((one) => one.band === band) || !before.some((one) => one.band === band);
+
+/** The page without the facts, links and items that are off, so nothing can be filled from them. */
+function withoutOff(page: Page, off: ReadonlySet<string>): Page {
+  const { links, ...others } = page.facts;
+  const facts = Object.fromEntries(
+    Object.entries(others).filter(([fact]) => !off.has(`facts/${fact}`)),
+  );
+  return {
+    ...page,
+    facts: {
+      ...facts,
+      ...(links ? { links: links.filter((one) => !off.has(`links/${one.id}`)) } : {}),
+    },
+    lists: page.lists.map((list) => ({
+      ...list,
+      items: list.items
+        .filter((item) => !off.has(`${list.id}/${item.id}`))
+        .map(({ price, ...item }) => ({
+          ...item,
+          ...(price && !off.has(PRICES) ? { price } : {}),
+        })),
+    })),
+  };
+}
+
+/** Whether all of a thing's lines are switched off, so that nothing of it is left to see. */
+function lostItsLines(page: Page, thing: Thing, off: ReadonlySet<string>): boolean {
+  const lines = itemsIn(page, thing.fill, thing.id);
+  return lines.length > 0 && lines.every(({ key }) => off.has(key));
+}
+
+/** A thing with everything it is filled from written into it, and without what is off in it alone or what nothing draws. */
+function poured(
+  left: Page,
+  thing: Thing,
+  off: ReadonlySet<string>,
+  record: ElementRecord,
+  say: Say,
+): Thing {
+  const kept = new Set([
+    ...(off.has(PRICES) ? keptBackIn(record, 'prices') : []),
+    ...(off.has(REACH) ? keptBackIn(record, 'reach') : []),
+  ]);
+  const isGone = (one: Json) =>
+    isObject(one) && typeof one.id === 'string' && off.has(`${thing.id}/${one.id}`);
+  const tidy = (value: Json, at: string): Json | undefined => {
+    if (kept.has(at)) return undefined;
+    if (typeof value === 'string') return say(value) ?? undefined;
+    if (Array.isArray(value)) {
+      return value.flatMap((one) => {
+        const next = isGone(one) ? undefined : tidy(one, `${at}/*`);
+        if (next === undefined) return [];
+        // A line that leads nowhere any more says nothing by itself.
+        return isObject(one) && isObject(next) && one.to && !next.to ? [] : [next];
+      });
+    }
+    if (!isObject(value)) return value;
+    const out: JsonObject = {};
+    for (const [key, one] of Object.entries(value)) {
+      const next = key === 'id' ? one : tidy(one, at === '' ? key : `${at}/${key}`);
+      if (next !== undefined) out[key] = next;
+    }
+    return out;
+  };
+
+  /** Where a `$from` stands: what it names has to fit there, unless a recipe makes it fit. */
+  const places = new Map<unknown, Field>();
+  const typed = named(thing.fill, record.fill, places);
+  const full = pouredIn(typed, record, (one) => {
+    const value = takeFrom(left, one, record);
+    const field = places.get(one);
+    if (value === undefined || (one.as !== undefined && recipeOf(record, one.as))) return value;
+    return field && fitted(value, field, places);
+  });
+  const { from, does, back: _, ...rest } = thing;
+  const by = from?.by === undefined ? null : say(from.by);
+  const open = does?.open === undefined ? null : say(does.open);
+  return {
+    ...rest,
+    ...(by === null ? {} : { from: { by } }),
+    ...(does ? { does: { ...does, open: open ?? undefined } } : {}),
+    fill: tidy(full, '') ?? {},
+    look: named(thing.look, record.look, places),
+  };
+}
+
+/**
+ * Only the fields a record names. Our own things keep the rest in the draft, for when they are changed back into what they were, and
+ * nobody sees there what a visitor would be sent with it.
+ */
+function named(value: Json, fields: Fields, places: Map<unknown, Field>): Json {
+  if (!isObject(value) || isFrom(value)) return value;
+  const out: JsonObject = {};
+  for (const [name, one] of Object.entries(value)) {
+    const field = Object.hasOwn(fields, name) ? fields[name] : undefined;
+    const next = field ? fitted(one, field, places) : name === 'id' ? one : undefined;
+    if (next !== undefined) out[name] = next;
+  }
+  return out;
+}
+
+/** A value as one field can hold it: a list its lines, a group its fields, any other no more than one value. */
+function fitted(value: Json, field: Field, places: Map<unknown, Field>): Json | undefined {
+  if (isFrom(value)) {
+    places.set(value, field);
+    return value;
+  }
+  if (field.kind === 'list') {
+    if (!Array.isArray(value)) return undefined;
+    return value.flatMap((one) => fitted(one, field.of, places) ?? []);
+  }
+  if (field.kind === 'group')
+    return isObject(value) ? named(value, field.fields, places) : undefined;
+  return typeof value === 'object' ? undefined : value;
+}
+
+/** What is left of a text when the ways to reach somebody that are off are out of it; `null` when that is nothing. */
+type Say = (text: string) => string | null;
+
+/** The page's own words, each as `say` leaves it. */
+function said(page: Page, say: Say): Page {
+  const { hours, place } = page.facts;
+  const note = hours?.note === undefined ? null : say(hours.note);
+  return {
+    ...page,
+    name: say(page.name) ?? '',
+    line: say(page.line) ?? '',
+    facts: {
+      ...page.facts,
+      ...(hours ? { hours: { ...hours, note: note ?? undefined } } : {}),
+      ...(place ? { place: { ...place, words: say(place.words) ?? '' } } : {}),
+    },
+    rooms: roomsSaid(page.rooms, say),
+    bands: page.bands.map((band) =>
+      band.title === undefined ? band : { ...band, title: say(band.title) ?? undefined },
+    ),
+  } as Page;
+}
+
+/** The further pages as `say` leaves their names. An address was made from its name, so it changes when its name does. */
+function roomsSaid(rooms: Page['rooms'], say: Say): Page['rooms'] {
+  const taken = rooms.map((room) => room.word);
+  return rooms.map((room, i) => {
+    const name = say(room.name);
+    if (name === room.name && say(room.word) === room.word) return room;
+    const word = roomWord(name ?? `Page ${i + 2}`, taken);
+    taken.push(word);
+    return { ...room, word, name: name ?? `Page ${i + 2}` };
+  });
+}
+
+/** The facts that some `own/facts` still shows. Of a place it draws the words and the map: its city and country are for its owner. */
+function factsOf(left: Page, things: readonly Thing[]): Page['facts'] {
+  const seen = new Set<string>(
+    things.filter((one) => one.is === 'own/facts').flatMap((one) => factsShown(one)),
+  );
+  const { place, ...facts } = Object.fromEntries(
+    Object.entries(left.facts).filter(([fact]) => seen.has(fact)),
+  ) as Page['facts'];
+  if (!place) return facts;
+  const { words, map } = place;
+  return { ...facts, place: { words, ...(map === undefined ? {} : { map }) } };
 }
 
 /** A thing that no longer points at anything that is gone. */
-function without(thing: Thing, gone: ReadonlySet<string>): Thing {
+function pointingOnlyAt(thing: Thing, gone: ReadonlySet<string>): Thing {
   const drop = (value: Json): Json | undefined => {
     if (typeof value === 'string') return gone.has(value) ? undefined : value;
     if (Array.isArray(value)) return value.map(drop).filter((one) => one !== undefined);
@@ -142,41 +279,6 @@ function without(thing: Thing, gone: ReadonlySet<string>): Thing {
     look: drop(thing.look) ?? {},
     ...(does ? { does: { ...other, ...leads } } : {}),
   };
-}
-
-/** The lists shown things are still filled from: one copy for each different part of a list that somebody shows. */
-class ListsOf {
-  private readonly page: Page;
-  private readonly hide: ReadonlySet<string>;
-  private readonly used = new Map<string, List>();
-  constructor(page: Page, hide: ReadonlySet<string>) {
-    this.page = page;
-    this.hide = hide;
-  }
-
-  use(from: From, items: ReadonlySet<string>): Json | undefined {
-    const id = partsOf(from.$from)[1];
-    const list = this.page.lists.find((one) => one.id === id);
-    if (!list || this.hide.has(list.id)) return undefined;
-    const left = list.items.filter((item) => !items.has(item.id));
-    const key = `${list.id} ${left.map((item) => item.id).join(' ')}`;
-    let part = this.used.get(key);
-    if (!part) {
-      const taken = new Set([...this.used.values()].map((one) => one.id));
-      let own = list.id;
-      for (let n = 1; taken.has(own); n++) {
-        const next = `${list.id}x${n}`;
-        if (!this.page.lists.some((one) => one.id === next)) own = next;
-      }
-      part = { id: own, name: '', items: left };
-      this.used.set(key, part);
-    }
-    return { ...from, $from: `lists/${part.id}` };
-  }
-
-  kept(): List[] {
-    return [...this.used.values()];
-  }
 }
 
 /** Every file a page still names, in things, lists, grounds and facts. Only these are served with it. */
@@ -204,40 +306,6 @@ function idsIn(value: unknown, sort: RegExp): string[] {
   };
   walk(value);
   return [...found].sort();
-}
-
-/**
- * Everything on a page that a link can switch off: its rooms, bands, things, and each item inside a thing as `thingId/itemId`. The
- * links screen draws its switches from this, and a new thing is known by it.
- */
-export function parts(page: Page): string[] {
-  const out = [...page.rooms, ...page.bands].map((one) => one.id);
-  for (const thing of page.things) {
-    out.push(thing.id);
-    if (thing.is === 'own/facts') {
-      out.push(
-        ...factsShown(thing)
-          .filter((f) => page.facts[f])
-          .map((f) => `${thing.id}/${f}`),
-      );
-    }
-    for (const item of itemIds(page, thing)) out.push(`${thing.id}/${item}`);
-  }
-  return out;
-}
-
-function itemIds(page: Page, thing: Thing): string[] {
-  const out = new Set<string>();
-  const walk = (value: Json) => {
-    if (Array.isArray(value)) {
-      for (const one of value) {
-        if (isObject(one) && typeof one.id === 'string') out.add(one.id);
-        walk(one);
-      }
-    } else if (isObject(value)) Object.values(value).forEach(walk);
-  };
-  walk(sorted(fillIn(thing.fill, (from) => takeFrom(page, from)) ?? {}));
-  return [...out];
 }
 
 /** The lists a page's things are filled from, each with the things: "This list also shows in the board." */

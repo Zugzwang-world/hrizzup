@@ -2,6 +2,8 @@ import { isLinkShape, isUsernameShape } from '@hrizzup/core';
 import { transaction } from '@hrizzup/db';
 import { cache } from 'react';
 import { database } from '@/lib/db.ts';
+import { type Public, pageByName } from '@/lib/studio/public.ts';
+import { studio } from '@/lib/studio/server.ts';
 import type { DirectoryAnswer, PublicPageAnswer } from './answer.ts';
 import { PAGE_READ_TIMEOUT_MS } from './timing.ts';
 
@@ -40,12 +42,20 @@ export type Address =
 /** `Pim` becomes `pim`; every other character stays as it is. */
 const lowerAscii = (text: string): string => text.replace(/[A-Z]/g, (c) => c.toLowerCase());
 
+/** Where a code follows, which only whoever was given it knows, and in which a capital is a letter of its own (docs/design/studio-links.md). */
+const CODED: readonly string[] = ['link', 'gift', 'meet'];
+
 /** Reads an address's two parts. */
 export function parseAddress(username: string, link?: string | null): Address {
   const second = link ?? null;
   const nameFits = isUsernameShape(username);
   if (nameFits && (second === null || isLinkShape(second))) return { name: username, link: second };
   const name = lowerAscii(username);
+  // `/Link/<code>`, as a phone may type it: the word is put right, and the code left as it is.
+  if (CODED.includes(name)) {
+    const isCode = !nameFits && second !== null && /^[A-Za-z0-9]{1,64}$/.test(second);
+    return isCode ? { recase: `/${name}/${second}` } : { bad: null };
+  }
   const slug = second === null ? null : lowerAscii(second);
   if (isUsernameShape(name) && (slug === null || isLinkShape(slug))) {
     return { recase: slug === null ? `/${name}` : `/${name}/${slug}` };
@@ -53,30 +63,23 @@ export function parseAddress(username: string, link?: string | null): Address {
   return { bad: nameFits ? username : null };
 }
 
+/** What stands at an address: a page made in the studio, as its main link shows it, or identity's own answer. */
+export type PageAnswer = PublicPageAnswer | { readonly studio: Public & { account: string } };
+
 /**
- * One read of `identity.public_page` as nobody (a transaction as the app's role with no account, whose statements may run for
- * `PAGE_READ_TIMEOUT_MS`). No data cache and no Redis: the page's own copy, in Next.js's and Vercel's caches, is the cache.
- * Every form of a page reads through this (the page, its Markdown text, the API's and MCP's reads), so each is one read as
- * nobody with the same limit.
+ * One read as nobody (`studio.public_page`, which answers `identity.public_page`'s own for every page that isn't the studio's: a
+ * transaction as the app's role with no account, whose statements may run for `PAGE_READ_TIMEOUT_MS`). No data cache and no Redis: the
+ * page's own copy, in Next.js's and Vercel's caches, is the cache. Every form of a page reads through this (the page, its Markdown
+ * text, the API's and MCP's reads), so each is one read as nobody with the same limit, and none can say what the others hide.
  *
  * An exception propagates: the page answers 500, which Vercel doesn't cache, and a background refresh keeps the old copy. A read
  * that failed never becomes a "not found".
  */
-export async function readPublicPage(name: string, link: string | null): Promise<PublicPageAnswer> {
-  const pool = database();
-  if (!pool) throw new Error('The database is not set up here');
-  const result = await transaction(
-    pool,
-    (client) =>
-      client.query<{ answer: PublicPageAnswer }>('select identity.public_page($1, $2) as answer', [
-        name,
-        link,
-      ]),
-    { account: null, statementTimeoutMs: PAGE_READ_TIMEOUT_MS },
-  );
-  const row = result.rows[0];
-  if (!row) throw new Error('The database answered nothing for a public page');
-  return row.answer;
+export async function readPublicPage(name: string, link: string | null): Promise<PageAnswer> {
+  const set = studio();
+  if (!set) throw new Error('The database is not set up here');
+  const found = await pageByName(set, name, link);
+  return 'other' in found ? found.other : { studio: found };
 }
 
 /**

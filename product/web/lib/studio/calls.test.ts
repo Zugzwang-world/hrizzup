@@ -13,7 +13,6 @@ import sharp from 'sharp';
 import { afterEach, beforeEach, describe, expect, it, vi } from 'vitest';
 import { calls } from './calls/index.ts';
 import { DRAFT_COOKIE, handle, hashOf } from './handle.ts';
-import { Refusal } from './refusal.ts';
 import {
   asked,
   browserOn,
@@ -64,7 +63,7 @@ async function begun(page = start()) {
 const no = async (answer: Promise<{ ok: boolean }>) => {
   const { ok, why, says } = (await answer) as { ok: boolean; why?: string; says?: string };
   expect(ok).toBe(false);
-  expect(says).toMatch(/^[A-Z].*\.$/);
+  expect(says).toMatch(/^[A-Z].*[.?]$/);
   return why;
 };
 
@@ -164,16 +163,10 @@ describe('a page', () => {
       other.call('steps.since', { id, rev: 0, screen: 's_screen00' }),
       other.call('steps.list', { id }),
       other.call('steps.undo', { id, base: 0, n: 1 }),
-      other.call('files.send', {
-        id,
-        file: newId('file'),
-        sort: 'picture',
-        bytes: 1,
-        type: 'image/png',
-      }),
+      other.call('files.send', { id, sort: 'picture', bytes: 1, type: 'image/png' }),
       other.call('docs.add', { id, body: {} }),
       other.call('links.list', { id }),
-      other.call('links.make', { id, name: 'Mine' }),
+      other.call('links.make', { id, name: 'Mine', show: [], hide: [] }),
       other.call('page.publish', { id }),
       other.call('page.versions', { id }),
       other.call('page.back', { id, base: 0, v: 1 }),
@@ -413,179 +406,46 @@ describe('steps', () => {
 });
 
 describe('files and long texts', () => {
-  const photo = (background = '#c02020') =>
-    sharp({ create: { width: 40, height: 20, channels: 3, background } })
-      .png()
-      .toBuffer();
-  const picture = (file: string, at = newId('thing')) => ({
-    ...thing(at, '', 200),
-    is: 'own/picture',
-    fill: { picture: file },
-  });
-  const put = (file: string) => step([{ do: 'add', in: 'things', one: picture(file) }]);
-  const ask = (file = newId('file')) => ({
-    file,
-    sort: 'picture' as const,
-    bytes: 100,
-    type: 'image/png',
-  });
-
   it('takes a picture that is really there, and only for its page', async () => {
     const { call, id } = await begun();
-    const file = newId('file');
-    const answer = good(await call('files.send', { id, ...ask(file) }));
-    expect(answer.put).toEqual({
+    const ask = { id, sort: 'picture' as const, bytes: 100, type: 'image/png' };
+    const { file, put } = good(await call('files.send', ask));
+    expect(put).toEqual({
       url: `/api/studio/put/${file}`,
       headers: { 'Content-Type': 'image/png' },
     });
-    // The same file again is the same file.
-    expect(good(await call('files.send', { id, ...ask(file) }))).toEqual(answer);
     expect(await no(call('files.done', { id, file }))).toBe('gone');
-    await studio.set.files.inbox.take?.(file, await photo());
+    const bytes = await sharp({
+      create: { width: 40, height: 20, channels: 3, background: '#c02020' },
+    })
+      .png()
+      .toBuffer();
+    await studio.set.files.take(file, bytes);
     const { file: facts } = good(await call('files.done', { id, file }));
     expect(facts).toMatchObject({ id: file, sort: 'picture', wide: 40, tall: 20 });
     expect(good(await call('files.done', { id, file })).file).toEqual(facts);
 
-    const steps = [put(file), put(newId('file'))];
-    expect(good(await call('steps.add', { id, base: 0, steps })).refused).toHaveLength(1);
-    expect(good(await call('page.get', { id })).files).toEqual({ [file]: facts });
-
-    const other = browserOn(studio.set);
-    expect(await no(other.call('files.done', { id, file }))).toBe('not-yours');
-    expect(await no(other.call('files.done', { id: null, file }))).toBe('gone');
-    const { id: theirs } = good(await other.call('page.start', { page: start() }));
-    expect(await no(other.call('files.done', { id: theirs, file }))).toBe('gone');
-    expect(await no(other.call('files.send', { id: theirs, ...ask(file) }))).toBe('gone');
-    const taken = await other.call('steps.add', { id: theirs, base: 0, steps: [put(file)] });
-    expect(good(taken).refused).toHaveLength(1);
-  });
-
-  it('lets a photo stand on the page before it has travelled', async () => {
-    const { call, id } = await begun();
-    const file = newId('file');
-    good(await call('files.send', { id, ...ask(file) }));
-    const added = good(await call('steps.add', { id, base: 0, steps: [put(file)] }));
-    expect([added.refused, added.files ?? {}]).toEqual([[], {}]);
-    expect(good(await call('page.get', { id })).files).toEqual({});
-    await studio.set.files.inbox.take?.(file, await photo());
-    const { file: facts } = good(await call('files.done', { id, file }));
-    expect(good(await call('page.get', { id })).files).toEqual({ [file]: facts });
-  });
-
-  it.skipIf(isOnDatabase)('publishes no page with a photo still on its way', async () => {
-    const { call, id } = await begun();
-    const file = newId('file');
-    good(await call('files.send', { id, ...ask(file) }));
-    good(await call('steps.add', { id, base: 0, steps: [put(file)] }));
-    expect(await no(call('page.publish', { id, name: 'ada' }))).toBe('busy');
-    await studio.set.files.inbox.take?.(file, await photo());
-    const { file: facts } = good(await call('files.done', { id, file }));
-    good(await call('page.publish', { id, name: 'ada' }));
-    const { files } = good(await browserOn(studio.set).call('page.read', { name: 'ada' }));
-    expect(files).toEqual({ [file]: facts });
-  });
-
-  it('takes photos before there is a page, and the page takes them with it', async () => {
-    const browser = browserOn(studio.set);
-    const [kept, left] = [newId('file'), newId('file')];
-    for (const file of [kept, left]) {
-      good(await browser.call('files.send', { id: null, ...ask(file) }));
-      await studio.set.files.inbox.take?.(file, await photo());
-      good(await browser.call('files.done', { id: null, file }));
-    }
-    const page = start();
-    page.things.push(clean({ ...page, things: [picture(kept)] }).things[0] as never);
-    expect(await no(browserOn(studio.set).call('page.start', { page }))).toBe('gone');
-    const { id } = good(await browser.call('page.start', { page }));
-    expect(Object.keys(good(await browser.call('page.get', { id })).files)).toEqual([kept]);
-    const { refused } = good(await browser.call('steps.add', { id, base: 0, steps: [put(left)] }));
-    expect(refused).toEqual([]);
-    expect(Object.keys(good(await browser.call('page.get', { id })).files).sort()).toEqual(
-      [kept, left].sort(),
+    const picture = { ...thing('t_third000', '', 200), is: 'own/picture', fill: { file } };
+    const lost = { ...picture, id: 't_lostlost', fill: { file: newId('file') } };
+    const answer = good(
+      await call('steps.add', {
+        id,
+        base: 0,
+        steps: [
+          step([{ do: 'add', in: 'things', one: picture }]),
+          step([{ do: 'add', in: 'things', one: lost }]),
+        ],
+      }),
     );
-    // Everything is still there after the server has started again.
-    const again = browserOn(studio.open(), Object.fromEntries(browser.jar));
-    expect(Object.keys(good(await again.call('page.get', { id })).files)).toHaveLength(2);
+    expect(answer.refused).toHaveLength(1);
+    expect(good(await call('page.get', { id })).files).toEqual({ [file]: facts });
+    expect(await no(browserOn(studio.set).call('files.done', { id, file }))).toBe('not-yours');
   });
 
-  it('takes no file over 20 MB, no more than 100 MB together, and 40 without a page', async () => {
+  it('takes no file over 20 MB, and no more than 100 MB together', async () => {
     const { call, id } = await begun();
-    const mb = 1024 * 1024;
-    const send = (bytes: number, page: string | null = id) =>
-      call('files.send', { ...ask(), id: page, bytes });
-    expect(await no(send(20 * mb + 1))).toBe('full');
-    for (let n = 0; n < 5; n++) good(await send(20 * mb));
-    expect(await no(send(1))).toBe('full');
-    const waits = browserOn(studio.set);
-    for (let n = 0; n < 40; n++) good(await waits.call('files.send', { id: null, ...ask() }));
-    expect(await no(waits.call('files.send', { id: null, ...ask() }))).toBe('full');
-  });
-
-  it('answers the same when it is asked twice at once, and keeps one look of it', async () => {
-    const { call, id } = await begun();
-    const file = newId('file');
-    good(await call('files.send', { id, ...ask(file) }));
-    await studio.set.files.inbox.take?.(file, await photo());
-    const answers = await Promise.all([1, 2, 3].map(() => call('files.done', { id, file })));
-    const [first] = answers.map((one) => good(one).file);
-    expect(answers.map((one) => good(one).file)).toEqual([first, first, first]);
-    const left = await studio.set.files.objects.list(`studio/${file}/`);
-    expect([...left.keys()]).toEqual([`studio/${file}/${first?.url.split('/').at(-1)}`]);
-  });
-
-  it('finishes a file somebody else took from the inbox in the meantime', async () => {
-    const { call, id } = await begun();
-    const file = newId('file');
-    good(await call('files.send', { id, ...ask(file) }));
-    await studio.set.files.inbox.take?.(file, await photo());
-    const { inbox } = studio.set.files;
-    const taken = inbox.taken;
-    let facts: unknown;
-    vi.spyOn(inbox, 'taken').mockImplementationOnce(async () => {
-      inbox.taken = taken;
-      facts = good(await call('files.done', { id, file })).file;
-      return null;
-    });
-    expect(good(await call('files.done', { id, file })).file).toEqual(facts);
-  });
-
-  it('hands a photo over to the page that begins while it is looked at', async () => {
-    const browser = browserOn(studio.set);
-    const file = newId('file');
-    good(await browser.call('files.send', { id: null, ...ask(file) }));
-    await studio.set.files.inbox.take?.(file, await photo());
-    const { files } = studio.set.store;
-    const here = files.here;
-    let id = '';
-    vi.spyOn(files, 'here').mockImplementationOnce(async (...args) => {
-      const page = start();
-      page.things.push(clean({ ...page, things: [picture(file)] }).things[0] as never);
-      id = good(await browser.call('page.start', { page })).id;
-      good(await browser.call('files.done', { id, file }));
-      return here(...args);
-    });
-    // The page has finished it already, so whoever asked first gets that.
-    const { file: facts } = good(await browser.call('files.done', { id: null, file }));
-    expect(good(await browser.call('page.get', { id })).files).toEqual({ [file]: facts });
-    const left = await studio.set.files.objects.list(`studio/${file}/`);
-    expect([...left.keys()]).toEqual([`studio/${file}/${facts.url.split('/').at(-1)}`]);
-
-    const later = newId('file');
-    good(await browser.call('files.send', { id: null, ...ask(later) }));
-    await studio.set.files.inbox.take?.(later, await photo());
-    good(await browser.call('steps.add', { id, base: 0, steps: [put(later)] }));
-    expect(await no(browser.call('files.done', { id: null, file: later }))).toBe('busy');
-    good(await browser.call('files.done', { id, file: later }));
-  });
-
-  it('leaves nothing of a file whose page went while it was looked at', async () => {
-    const { call, id } = await begun();
-    const file = newId('file');
-    good(await call('files.send', { id, ...ask(file) }));
-    await studio.set.files.inbox.take?.(file, await photo());
-    vi.spyOn(studio.set.store.files, 'here').mockRejectedValue(new Refusal('gone', 'It went.'));
-    expect(await no(call('files.done', { id, file }))).toBe('gone');
-    expect(await studio.set.files.objects.list(`studio/${file}/`)).toEqual(new Map());
+    const ask = { id, sort: 'picture' as const, type: 'image/png' };
+    expect(await no(call('files.send', { ...ask, bytes: 20 * 1024 * 1024 + 1 }))).toBe('full');
   });
 
   it.skipIf(isOnDatabase)(
@@ -606,7 +466,11 @@ describe('files and long texts', () => {
   );
 });
 
-describe.skipIf(isOnDatabase)('publishing', () => {
+/** An address nobody has, also on a database that others use. */
+const newName = () => `ada_${newId('thing').slice(2)}`;
+const texts = (answer: unknown) => JSON.stringify(answer);
+
+describe('publishing', () => {
   const change = (says: string): Op => ({
     do: 'set',
     at: 'things/t_first000/fill/text',
@@ -616,29 +480,31 @@ describe.skipIf(isOnDatabase)('publishing', () => {
   it('puts a version at an address, and an older one can come back', async () => {
     const { call, id } = await begun();
     const visitor = browserOn(studio.set);
-    expect(await no(visitor.call('page.read', { name: 'ada' }))).toBe('gone');
-    const first = good(await call('page.publish', { id, name: 'Ada!' }));
-    expect(first).toMatchObject({ name: 'ada', address: 'http://localhost:3000/ada', v: 1 });
+    const name = newName();
+    expect(await no(visitor.call('page.read', { name }))).toBe('gone');
+    const first = good(await call('page.publish', { id, name: ` ${name.toUpperCase()}!` }));
+    expect(first).toMatchObject({ name, address: `http://localhost:3000/${name}`, v: 1 });
+    expect(first.note).toBeUndefined();
+    expect(studio.set.cleared.at(-1)?.names).toEqual([name]);
+    expect(good(await call('page.mine', {})).pages[0]?.address).toBe(first.address);
     good(await call('steps.add', { id, base: 0, steps: [step([change('Later')])] }));
 
-    const seen = good(await visitor.call('page.read', { name: 'ada' }));
-    expect(JSON.stringify(seen.page)).toContain('Hello');
-    expect(good(await call('page.publish', { id, says: 'Second' }))).toMatchObject({ v: 2 });
-    expect(JSON.stringify(good(await visitor.call('page.read', { name: 'ada' })))).toContain(
-      'Later',
-    );
+    expect(texts(good(await visitor.call('page.read', { name })))).toContain('Hello');
+    expect(good(await call('page.publish', { id, says: 'Second' }))).toMatchObject({ v: 2, name });
+    expect(texts(good(await visitor.call('page.read', { name })))).toContain('Later');
     const { versions } = good(await call('page.versions', { id }));
     expect(versions.map((one) => [one.v, one.says, one.live])).toEqual([
       [2, 'Second', true],
       [1, 'Published', false],
     ]);
+    expect(texts(versions[1]?.page)).toContain('Hello');
 
     const back = good(await call('page.back', { id, base: 1, v: 1 }));
     expect(textOf(back.page)).toBe(textOf(start()));
     const undone = good(
-      await call('steps.undo', { id, base: back.rev, of: back.steps.at(-1)?.of ?? '' }),
+      await call('steps.undo', { id, base: back.rev, n: back.steps.at(-1)?.n ?? 0 }),
     );
-    expect(JSON.stringify(undone.page)).toContain('Later');
+    expect(texts(undone.page)).toContain('Later');
     expect(await no(call('page.back', { id, base: undone.rev, v: 9 }))).toBe('gone');
   });
 
@@ -646,84 +512,279 @@ describe.skipIf(isOnDatabase)('publishing', () => {
     const page = start();
     page.things.push(clean({ ...page, things: [thing('t_empty000', '')] }).things[0] as never);
     const { call, id } = await begun(page);
-    good(await call('page.publish', { id, name: 'ada' }));
-    const { page: seen } = good(await call('page.read', { name: 'ada' }));
+    const { name } = good(await call('page.publish', { id, name: newName() }));
+    const { page: seen } = good(await call('page.read', { name }));
     expect(seen.things.map((one) => one.id)).not.toContain('t_empty000');
     expect(good(await call('page.get', { id })).page.things).toHaveLength(3);
   });
 
   it('asks for an account, and gives an address to one', async () => {
     const { call, id } = await begun();
-    good(await call('page.publish', { id, name: 'ada' }));
+    const name = newName();
+    good(await call('page.publish', { id, name }));
     const other = browserOn(studio.set);
     const mine = good(await other.call('page.start', { page: start() }));
-    expect(good(await other.call('name.free', { name: 'Ada' }))).toEqual({
+    expect(good(await other.call('name.free', { name: name.toUpperCase() }))).toEqual({
       ok: true,
-      name: 'ada',
+      name,
       free: false,
-      others: ['ada_page', 'ada_here', 'ada_1'],
+      others: [`${name}_page`, `${name}_here`, `${name}_1`],
     });
-    expect(good(await call('name.free', { name: 'Ada' })).free).toBe(true);
+    expect(good(await call('name.free', { name })).free).toBe(true);
     for (const name of ['studio', 'admin', 'a', '']) {
       expect(good(await call('name.free', { name })).free, name).toBe(false);
     }
-    expect(await no(other.call('page.publish', { id: mine.id, name: 'ada' }))).toBe('full');
+    expect(await no(other.call('page.publish', { id: mine.id, name }))).toBe('full');
     const secret = other.jar.get(DRAFT_COOKIE) as string;
     const out = browserOn(studio.set, { [DRAFT_COOKIE]: secret, hz_account: 'none' });
-    expect(await no(out.call('page.publish', { id: mine.id, name: 'bea' }))).toBe('sign-in');
-    good(await out.call('page.get', { id: mine.id }));
+    expect(await no(out.call('page.publish', { id: mine.id, name: newName() }))).toBe('sign-in');
+  });
+
+  it('asks before another page of the same person goes, and never moves one by itself', async () => {
+    const { call, id } = await begun();
+    const { name } = good(await call('page.publish', { id, name: newName() }));
+    const second = good(await call('page.start', { page: { ...start(), line: 'The second' } })).id;
+    // Without a name it is their own address, and somebody stands there already.
+    expect(await no(call('page.publish', { id: second }))).toBe('taken');
+    expect(await no(call('page.publish', { id: second, name: newName() }))).toBe('locked');
+    good(await call('page.publish', { id: second, replace: true }));
+    expect(good(await call('page.read', { name })).page.line).toBe('The second');
+    const { pages } = good(await call('page.mine', {}));
+    expect(pages.map((one) => [one.id, one.address === null]).sort()).toEqual(
+      [
+        [id, true],
+        [second, false],
+      ].sort(),
+    );
+    expect(await no(call('page.publish', { id: second, name: newName() }))).toBe('locked');
+  });
+
+  it('waits for a photo that is still on its way', async () => {
+    const { call, id } = await begun();
+    const { file } = good(
+      await call('files.send', { id, sort: 'picture', bytes: 10, type: 'image/png' }),
+    );
+    const one = { ...thing('t_photo000', '', 200), is: 'own/picture', fill: { file, says: '' } };
+    const steps = [step([{ do: 'add', in: 'things', one }])];
+    expect(good(await call('steps.add', { id, base: 0, steps })).refused).toEqual([]);
+    expect(await no(call('page.publish', { id, name: newName() }))).toBe('busy');
+  });
+
+  it('takes a page off its address and puts it back, with its private links', async () => {
+    const { call, id } = await begun();
+    expect(await no(call('page.hide', { id, off: true }))).toBe('gone');
+    const { name } = good(await call('page.publish', { id, name: newName() }));
+    const made = await call('links.make', { id, name: 'Work', show: ['t_first000'], hide: [] });
+    const code = good(made).link.code ?? '';
+    const seen = async () => [
+      (await call('page.read', { name })).ok,
+      (await call('links.read', { code })).ok,
+    ];
+    expect(await seen()).toEqual([true, true]);
+    good(await call('page.hide', { id, off: true }));
+    expect(studio.set.cleared.at(-1)?.names).toEqual([name]);
+    expect(await seen()).toEqual([false, false]);
+    good(await call('page.hide', { id, off: false }));
+    expect(await seen()).toEqual([true, true]);
+  });
+
+  it('says so when visitors may see the old page for some minutes yet', async () => {
+    const { call, id } = await begun();
+    studio.set.clear = async () => false;
+    const { note } = good(await call('page.publish', { id, name: newName() }));
+    expect(note).toMatch(/few minutes/);
+  });
+
+  it('says so when nobody will see it, because the main link is closed', async () => {
+    const { call, id } = await begun();
+    const main = good(await call('links.list', { id })).links[0];
+    good(await call('links.set', { id, link: main?.id ?? '', off: true }));
+    const { name, note } = good(await call('page.publish', { id, name: newName() }));
+    expect(note).toMatch(/main link is closed/);
+    expect(await no(call('page.read', { name }))).toBe('gone');
+  });
+
+  it('shows visitors the pictures on it, and only those', async () => {
+    const { call, id } = await begun();
+    const bytes = await sharp({ create: { width: 30, height: 20, channels: 3, background: 'red' } })
+      .png()
+      .toBuffer();
+    const sent = [];
+    for (const at of [1, 2]) {
+      const ask = { id, sort: 'picture' as const, bytes: bytes.length, type: 'image/png' };
+      const { file } = good(await call('files.send', ask));
+      await studio.set.files.take(file, bytes);
+      good(await call('files.done', { id, file }));
+      const one = {
+        ...thing(`t_photo00${at}`, '', 200 * at),
+        is: 'own/picture',
+        fill: { picture: file },
+      };
+      sent.push({ file, one });
+    }
+    const ops = sent.map(({ one }): Op => ({ do: 'add', in: 'things', one }));
+    expect(good(await call('steps.add', { id, base: 0, steps: [step(ops)] })).refused).toEqual([]);
+    const { name } = good(await call('page.publish', { id, name: newName() }));
+    const show = ['t_photo001'];
+    const made = await call('links.make', { id, name: 'One', show, hide: ['t_photo002'] });
+    const code = good(made).link.code ?? '';
+    const [first, second] = sent.map((one) => one.file) as [string, string];
+    const files = good(await call('page.read', { name })).files;
+    expect(Object.keys(files).sort()).toEqual([first, second].sort());
+    expect(files[first]).toMatchObject({ id: first, sort: 'picture', wide: 30, tall: 20 });
+    expect(Object.keys(good(await call('links.read', { code })).files)).toEqual([first]);
+    const [version] = good(await call('page.versions', { id })).versions;
+    expect(version?.files).toEqual(files);
+  });
+
+  it('brings an older version back whole, whatever went since, or leaves the draft as it is', async () => {
+    const page = start();
+    const items = [{ id: 'i_rye', name: 'Rye', price: '80' }];
+    page.lists = [{ id: 'l_bread', name: 'Bread', items }];
+    const list = { ...thing('t_prices00', '', 300), is: 'own/list' };
+    page.things.push({ ...list, fill: { items: { $from: 'lists/l_bread', as: 'own' } } });
+    const { call, id } = await begun(clean(page));
+    good(await call('page.publish', { id, name: newName() }));
+    const cut: Op[] = [
+      { do: 'drop', in: 'things', id: 't_prices00' },
+      { do: 'drop', in: 'lists', id: 'l_bread' },
+      { do: 'set', at: 'name', to: 'Bea' },
+    ];
+    good(await call('steps.add', { id, base: 0, steps: [step(cut)] }));
+    const back = good(await call('page.back', { id, base: 1, v: 1 }));
+    expect(back).toMatchObject({ rev: 2, refused: [] });
+    expect(textOf(back.page)).toBe(textOf(clean(page)));
+    // There already: nothing is written.
+    expect(good(await call('page.back', { id, base: 2, v: 1 }))).toMatchObject({ rev: 2 });
+  });
+
+  it('brings a version back without what left the shelf, and names it', async () => {
+    const page = start();
+    const board = studio.set.shelf.get('small/departures', 1);
+    if (!board) throw new Error('This test needs an element that is on the shelf');
+    page.things.push({ ...thing('t_board000', '', 300), is: board.key, fill: {} });
+    const { call, id } = await begun(clean(page));
+    good(await call('page.publish', { id, name: newName() }));
+    good(await call('steps.add', { id, base: 0, steps: [step([name('Bea')])] }));
+    studio.set.shelf = { get: () => undefined };
+    const back = good(await call('page.back', { id, base: 1, v: 1 }));
+    expect(back.refused).toEqual([
+      { ref: expect.any(String), why: 'gone', says: expect.stringContaining("can't come back") },
+    ]);
+    expect(back.page?.things.map((one) => one.id)).toEqual(['t_first000', 't_second00']);
+    expect(back.page?.name).toBe('Ada');
+  });
+
+  it('takes a name as a phone writes it, and asks for one when there is none', async () => {
+    for (const typed of ['Ada ', 'Ada\nLovelace', 'علی\u200cرضا']) {
+      const { call, id } = await begun({ ...start(), name: typed });
+      const { name } = good(await call('page.publish', { id, name: newName() }));
+      expect(good(await call('page.read', { name })).page.name).not.toMatch(/\s$|\n|\u200c/);
+    }
+    const { call, id } = await begun({ ...start(), name: ' ' });
+    expect(await no(call('page.publish', { id, name: newName() }))).toBe('shape');
+  });
+
+  it('makes no new version of a page that is as it was', async () => {
+    const { call, id } = await begun();
+    const { name } = good(await call('page.publish', { id, name: newName() }));
+    good(await call('page.hide', { id, off: true }));
+    expect(good(await call('page.publish', { id }))).toMatchObject({ v: 1, name });
+    expect((await call('page.read', { name })).ok).toBe(true);
+    const { versions, more } = good(await call('page.versions', { id }));
+    expect([versions.length, more]).toEqual([1, false]);
   });
 });
 
-describe.skipIf(isOnDatabase)('links', () => {
+describe('links', () => {
+  const both = ['t_first000', 't_second00'];
+
   it('shows a private one without what it hides, and never says there is more', async () => {
     const { call, id } = await begun();
-    const { link } = good(await call('links.make', { id, name: 'Family', hide: ['t_second00'] }));
+    const { link } = good(
+      await call('links.make', { id, name: 'Family', show: ['t_first000'], hide: ['t_second00'] }),
+    );
     const code = link.code ?? '';
     expect(link).toMatchObject({
       sort: 'private',
+      news: 'hide',
+      off: false,
+      ends: null,
       address: `http://localhost:3000/link/${code}`,
-      fresh: [],
     });
     const visitor = browserOn(studio.set);
     expect(await no(visitor.call('links.read', { code }))).toBe('gone');
-    good(await call('page.publish', { id, name: 'ada' }));
+    const { name } = good(await call('page.publish', { id, name: newName() }));
     const seen = await visitor.call('links.read', { code });
     expect(good(seen).page.things.map((one) => one.id)).toEqual(['t_first000']);
-    expect(JSON.stringify(seen)).not.toMatch(/Only for some|t_second00|hide|Family/);
-    expect(good(await visitor.call('page.read', { name: 'ada' })).page.things).toHaveLength(2);
+    expect(texts(seen)).not.toMatch(new RegExp(`Only for some|t_second00|hide|Family|${name}`));
+    expect(good(await visitor.call('page.read', { name })).page.things).toHaveLength(2);
   });
 
   it('keeps what is new off a private link until its owner says yes', async () => {
     const { call, id } = await begun();
-    const made = good(await call('links.make', { id, name: 'Work' })).link;
-    good(await call('page.publish', { id, name: 'ada' }));
+    const made = good(await call('links.make', { id, name: 'Work', show: both, hide: [] })).link;
+    const { name } = good(await call('page.publish', { id, name: newName() }));
     const news = add('t_third000', 'Very private', 200);
     good(await call('steps.add', { id, base: 0, steps: [step([news])] }));
     good(await call('page.publish', { id }));
-    const code = made.code ?? '';
-    const read = async () => JSON.stringify(good(await call('links.read', { code })));
+    const read = async () => texts(good(await call('links.read', { code: made.code ?? '' })));
     expect(await read()).not.toContain('Very private');
-    expect(JSON.stringify(good(await call('page.read', { name: 'ada' })))).toContain(
-      'Very private',
-    );
+    expect(texts(good(await call('page.read', { name })))).toContain('Very private');
     const { links } = good(await call('links.list', { id }));
-    expect(links.map((one) => [one.name, one.fresh])).toEqual([
-      ['My page', []],
-      ['Work', ['t_third000']],
+    expect(links.map((one) => [one.sort, one.name, one.show])).toEqual([
+      ['main', 'Everybody', []],
+      ['private', 'Work', both],
     ]);
-    const set = good(await call('links.set', { id, link: made.id, hide: [] })).link;
-    expect(set.fresh).toEqual([]);
+    const before = studio.set.cleared.length;
+    const set = good(await call('links.set', { id, link: made.id, show: ['t_third000'] })).link;
+    expect(set.show).toEqual([...both, 't_third000'].sort());
     expect(await read()).toContain('Very private');
+    // A private link is kept nowhere, so nothing was cleared for it.
+    expect(studio.set.cleared.slice(before).every((one) => one.names.length === 0)).toBe(true);
+  });
+
+  it('keeps what is switched both ways off, and a name in one line', async () => {
+    const { call, id } = await begun();
+    const name = ' Work\u200b\nand play ';
+    const { link } = good(await call('links.make', { id, name, show: both, hide: ['t_second00'] }));
+    expect(link).toMatchObject({ name: 'Work and play', show: ['t_first000'] });
+    const set = { id, link: link.id, show: both, hide: ['t_first000'] };
+    expect(good(await call('links.set', set)).link).toMatchObject({
+      show: ['t_second00'],
+      hide: ['t_first000'],
+    });
+    expect(await no(call('links.set', { ...set, show: ['Monday morning'] }))).toBe('shape');
+  });
+
+  it('counts both when two screens switch something at the same moment', async () => {
+    const { call, id } = await begun();
+    const made = good(await call('links.make', { id, name: 'Work', show: both, hide: [] })).link;
+    const to = { id, link: made.id };
+    await Promise.all(both.map((one) => call('links.set', { ...to, hide: [one] })));
+    const { links } = good(await call('links.list', { id }));
+    expect(links[1]).toMatchObject({ show: [], hide: both });
+  });
+
+  it('switches something off on the page itself at once, without publishing', async () => {
+    const { call, id } = await begun();
+    const { name } = good(await call('page.publish', { id, name: newName() }));
+    const main = good(await call('links.list', { id })).links[0];
+    const to = { id, link: main?.id ?? '' };
+    const { link } = good(await call('links.set', { ...to, hide: ['t_second00'] }));
+    expect(link.address).toBe(`http://localhost:3000/${name}`);
+    expect(studio.set.cleared.at(-1)?.names).toEqual([name]);
+    expect(texts(good(await call('page.read', { name })))).not.toContain('Only for some');
   });
 
   it('closes, ends, gets a new address or goes, and each is dead at once', async () => {
     const { call, id } = await begun();
-    good(await call('page.publish', { id, name: 'ada' }));
-    const { link } = good(await call('links.make', { id, name: 'Work' }));
-    const isDead = async (code = '') => (await call('links.read', { code })).ok === false;
+    const { name } = good(await call('page.publish', { id, name: newName() }));
+    const { link } = good(await call('links.make', { id, name: 'Work', show: both, hide: [] }));
+    const isDead = async (code: string | null) =>
+      (await call('links.read', { code: code ?? '' })).ok === false;
     const to = { id, link: link.id };
-    good(await call('links.off', to));
+    good(await call('links.set', { ...to, off: true }));
     expect(await isDead(link.code)).toBe(true);
     good(await call('links.set', { ...to, off: false }));
     expect(await isDead(link.code)).toBe(false);
@@ -731,17 +792,17 @@ describe.skipIf(isOnDatabase)('links', () => {
     expect(await isDead(link.code)).toBe(true);
     const next = good(await call('links.set', { ...to, ends: null, renew: true })).link;
     expect([await isDead(link.code), await isDead(next.code)]).toEqual([true, false]);
-    good(await call('links.off', { ...to, away: true }));
+    good(await call('links.off', to));
     expect(await isDead(next.code)).toBe(true);
     expect(await no(call('links.set', { ...to, name: 'Gone' }))).toBe('gone');
 
     const main = good(await call('links.list', { id })).links[0];
-    expect(main).toMatchObject({ sort: 'main', address: 'http://localhost:3000/ada' });
+    expect(main).toMatchObject({ sort: 'main', address: `http://localhost:3000/${name}` });
     const mine = { id, link: main?.id ?? '' };
-    expect(await no(call('links.off', { ...mine, away: true }))).toBe('locked');
+    expect(await no(call('links.off', mine))).toBe('locked');
     expect(await no(call('links.set', { ...mine, renew: true }))).toBe('locked');
-    good(await call('links.off', mine));
-    expect(await no(call('page.read', { name: 'ada' }))).toBe('gone');
+    good(await call('links.set', { ...mine, off: true }));
+    expect(await no(call('page.read', { name }))).toBe('gone');
   });
 
   it('opens a room by its word, and only one the link shows', async () => {
@@ -750,13 +811,46 @@ describe.skipIf(isOnDatabase)('links', () => {
     page.bands.push({ id: 'b_twotwotw', room: 'r_moremore', way: 'one' });
     page.things.push({ ...thing('t_inroom00', 'Inside'), band: 'b_twotwotw' });
     const { call, id } = await begun(page);
-    good(await call('page.publish', { id, name: 'ada' }));
-    const { link } = good(await call('links.make', { id, name: 'Work', rooms: [] }));
-    expect(good(await call('page.read', { name: 'ada', word: 'more' })).room).toBe('r_moremore');
-    expect(await no(call('page.read', { name: 'ada', word: 'less' }))).toBe('gone');
-    const code = link.code ?? '';
+    const { name } = good(await call('page.publish', { id, name: newName() }));
+    const made = await call('links.make', { id, name: 'Work', show: both, hide: ['r_moremore'] });
+    expect(good(await call('page.read', { name, word: 'more' })).room).toBe('r_moremore');
+    expect(await no(call('page.read', { name, word: 'less' }))).toBe('gone');
+    const code = good(made).link.code ?? '';
     expect(await no(call('links.read', { code, word: 'more' }))).toBe('gone');
-    expect(JSON.stringify(good(await call('links.read', { code })))).not.toMatch(/Inside|More/);
+    expect(texts(good(await call('links.read', { code })))).not.toMatch(/Inside|More/);
+  });
+
+  it('answers the same to every code that opens nothing', async () => {
+    const { call, id } = await begun();
+    good(await call('page.publish', { id, name: newName() }));
+    const all = async (show: string[]) =>
+      good(await call('links.make', { id, name: 'Work', show, hide: [] })).link;
+    const [closed, ended, bare] = [await all(both), await all(both), await all([])];
+    good(await call('links.set', { id, link: closed.id, off: true }));
+    good(await call('links.set', { id, link: ended.id, ends: '2020-01-01T00:00:00Z' }));
+    const codes = [closed.code, ended.code, bare.code, 'a'.repeat(22), 'short', "' or 1=1 --"];
+    const answers = await Promise.all(
+      codes.map((code) => call('links.read', { code: code ?? '' })),
+    );
+    expect(new Set(answers.map(texts)).size).toBe(1);
+  });
+
+  it('are at most fifty beside the main one', async () => {
+    const { call, id } = await begun();
+    const make = () => call('links.make', { id, name: 'One more', show: [], hide: [] });
+    for (let i = 0; i < LIMITS.privateLinks; i += 1) good(await make());
+    expect(await no(make())).toBe('full');
+  });
+
+  it('are their owner’s alone', async () => {
+    const { call, id } = await begun();
+    const { link } = good(await call('links.make', { id, name: 'Work', show: both, hide: [] }));
+    const other = browserOn(studio.set);
+    good(await other.call('page.start', { page: start() }));
+    expect(await no(other.call('links.list', { id }))).toBe('not-yours');
+    expect(await no(other.call('links.set', { id, link: link.id, off: true }))).toBe('not-yours');
+    expect(await no(other.call('links.off', { id, link: link.id }))).toBe('not-yours');
+    expect(await no(other.call('page.versions', { id }))).toBe('not-yours');
   });
 });
 

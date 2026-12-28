@@ -6,7 +6,6 @@ import { crossSiteWrite } from '@/lib/api/cross-site.ts';
 import { isAdmin } from '@/lib/api/is-admin.ts';
 import { database } from '@/lib/db.ts';
 import { siteOrigin, studioEnabled } from '@/lib/env.ts';
-import { visitor } from './allow.ts';
 import type { Context, May } from './calls/define.ts';
 import { calls } from './calls/index.ts';
 import { isNotHere, isNotYours, Refusal } from './refusal.ts';
@@ -90,7 +89,6 @@ export async function handle(
       ...set,
       me,
       origin: siteOrigin(),
-      from: visitor(request.headers),
       own() {
         const secret = cookieOf(request.headers, DRAFT_COOKIE);
         const kept = me.secret !== null && secret ? secret : randomBytes(32).toString('base64url');

@@ -1,9 +1,9 @@
 import type { Page } from '@hrizzup/page';
 import { apply, pageSchema, shown } from '@hrizzup/page';
 import { random, randomOp, randomPage } from '@hrizzup/page/testing';
+import { shelf } from '@hrizzup/shelf/all';
 import { describe, expect, it } from 'vitest';
 import { AI, type Carry, Diary, HAND, IDEA } from '../fixtures/diary.ts';
-import { CARDS } from '../knowledge/cards.ts';
 import type { Op, PageLike } from '../page.ts';
 import { DAYS, Maker } from '../panel/panel.ts';
 import { SHELF } from '../panel/shelf.ts';
@@ -11,9 +11,8 @@ import { type Digest, digest } from './digest.ts';
 import { DIGEST_KEYS, DIGEST_WORDS } from './words.ts';
 
 const carry = apply as unknown as Carry;
-const all = { shows: { hide: [], rooms: null } };
 const asShown = (page: PageLike, hide: string[] = []): PageLike =>
-  shown(page as unknown as Page, { shows: { ...all.shows, hide } }) as unknown as PageLike;
+  shown(page as unknown as Page, { show: [], hide, news: 'show' }, shelf) as unknown as PageLike;
 
 /** A page with a title, words and a picture in one part, a map beside nothing, and two lists. */
 function start(): {
@@ -130,25 +129,30 @@ describe('who did what', () => {
       list: 'dated',
       pour: 'other',
     });
-    const clock = [...CARDS.values()].find((card) => card.kind === 'clock or counter');
-    if (!clock) throw new Error('no clock');
-    const fill = { rows: { $from: `lists/${diary.page.lists[0]?.id}`, as: 'rows' } };
+    const before = diary.page.things[3]?.fill ?? {};
+    const board = SHELF.get('small/departures');
+    const how = board?.recipes?.find(({ takes }) => takes === 'list');
+    if (!board || !how) throw new Error('no board that takes a list');
+    const fill = { [how.to]: { $from: `lists/${diary.page.lists[0]?.id}`, as: how.as } };
     diary.do(HAND, [
-      { do: 'set', at: `things/${id(3)}/is`, to: clock.id },
+      { do: 'set', at: `things/${id(3)}/is`, to: board.key },
       { do: 'set', at: `things/${id(3)}/fill`, to: fill },
     ]);
     expect(told(diary).things[3]).toMatchObject({
-      is: 'clock or counter',
+      is: 'machine or screen',
       list: 'dated',
       pour: 'hand',
       was: 'list',
       swap: 'hand',
     });
     // Back to a list again by our idea: the last change is the one that counts.
-    diary.do(IDEA, [{ do: 'set', at: `things/${id(3)}/is`, to: 'own/list' }]);
+    diary.do(IDEA, [
+      { do: 'set', at: `things/${id(3)}/is`, to: 'own/list' },
+      { do: 'set', at: `things/${id(3)}/fill`, to: before },
+    ]);
     expect(told(diary).things[3]).toMatchObject({
       is: 'list',
-      was: 'clock or counter',
+      was: 'machine or screen',
       swap: 'idea',
     });
   });
@@ -159,7 +163,7 @@ describe('what stays outside', () => {
     const { diary, id, band } = start();
     diary.do(HAND, [add('t_new00001', 'own/ink', band(1), id(3))]);
     const { page, steps } = diary;
-    const items = page.lists[0]?.items.map((item) => `${id(3)}/${item.id}`) ?? [];
+    const items = page.lists.flatMap((list) => list.items.map((item) => `${list.id}/${item.id}`));
     const tell = (hide: string[]) =>
       digest(asShown(page, hide), { whole: page, steps, mine: 0, shelf: SHELF });
     expect(tell(['t_new00001']).things.map((thing) => thing.is)).not.toContain('object');

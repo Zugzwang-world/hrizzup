@@ -1,19 +1,23 @@
+import { join } from 'node:path';
 import type { Records } from '@hrizzup/page';
 import { shelf } from '@hrizzup/shelf/all';
 import { database } from '@/lib/db.ts';
 import { currentEnvironment } from '@/lib/env.ts';
-import { filesPlace, folderPlace, type Place } from './files.ts';
-import { folderOf } from './objects.ts';
+import type { Purge } from '@/lib/identity/purge.ts';
+import { clearPages } from './clear.ts';
+import { type FileShelf, filesIn } from './files.ts';
 import { redisPresence } from './presence.ts';
 import type { Store } from './store.ts';
 import { databaseStore } from './store-database.ts';
 import { memoryStore } from './store-memory.ts';
 
-/** What the builder's server side works on. `files` is null where the bucket's keys are missing. */
+/** What the builder's server side works on. `files` is null where there is no place for them yet. */
 export type Studio = {
   store: Store;
-  files: Place | null;
+  files: FileShelf | null;
   shelf: Records;
+  /** Clears what visitors were given before a change; whether they see it now. */
+  clear(purge: Purge): Promise<boolean>;
   isStandIn: boolean;
 };
 
@@ -31,17 +35,24 @@ export function studio(env: Env = process.env): Studio | null {
     if (!pool) return null;
     real ??= {
       store: databaseStore(pool, redisPresence(env)),
-      files: filesPlace(env),
+      files: null,
       shelf,
+      clear: clearPages,
       isStandIn: false,
     };
     return real;
   }
   const folder = env.STUDIO_DIR ?? '/tmp/hz-studio';
-  const files = folderOf(env);
+  const files = env.FILES_DIR ?? join(/* turbopackIgnore: true */ folder, 'files');
   const at = `${folder} ${files}`;
   if (held.hzStudio?.at !== at) {
-    const made = { store: memoryStore(folder), files: folderPlace(files), shelf, isStandIn: true };
+    const made = {
+      store: memoryStore(folder),
+      files: filesIn(files),
+      shelf,
+      clear: clearPages,
+      isStandIn: true,
+    };
     held.hzStudio = { at, studio: made };
   }
   return held.hzStudio.studio;

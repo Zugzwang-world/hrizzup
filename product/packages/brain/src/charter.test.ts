@@ -1,5 +1,6 @@
 import { readdirSync, readFileSync } from 'node:fs';
 import * as pages from '@hrizzup/page';
+import { shelf } from '@hrizzup/shelf/all';
 import { describe, expect, it } from 'vitest';
 import { AI, type Carry, Diary, HAND, IDEA } from './fixtures/diary.ts';
 import { PAGES } from './fixtures/pages.ts';
@@ -60,7 +61,7 @@ const LINES = PATTERNS.flatMap(({ id, says, why, done, asks }) =>
 const carry = pages.apply as unknown as Carry;
 const full = (page: PageLike) => ({ v: 2, open: true, ...page }) as unknown as pages.Page;
 const asShown = (page: PageLike, hide: string[] = []): PageLike =>
-  pages.shown(full(page), { shows: { hide, rooms: null } }) as unknown as PageLike;
+  pages.shown(full(page), { show: [], hide, news: 'show' }, shelf) as unknown as PageLike;
 const told = ({ page, steps }: Diary<PageLike>, mine = 0): Digest =>
   digest(asShown(page), { whole: page, steps, mine, shelf: SHELF });
 
@@ -223,7 +224,11 @@ describe('the charter', { timeout: 60_000 }, () => {
       const steps = privateSteps(page);
       expect(pages.pageSchema.safeParse(page).error, String(i)).toBeUndefined();
       for (const path of pathsIn(page)) filled.add(path);
-      const about = pages.shown(page as unknown as pages.Page, { shows: { hide: [] } });
+      const about = pages.shown(
+        page as unknown as pages.Page,
+        { show: [], hide: [], news: 'show' },
+        shelf,
+      );
       for (const one of [page, about as unknown as PageLike]) {
         const { things } = one;
         for (const only of [undefined, things.slice(0, 9).map((thing) => thing.id)]) {
@@ -900,7 +905,10 @@ function desk() {
     {
       do: 'add',
       in: 'things',
-      one: { id, band: first?.band, is: 'own/link', ver: 1, fill: { says: 'A' }, look: {} },
+      one: {
+        ...{ id, band: first?.band, is: 'own/link', ver: 1, look: {} },
+        fill: { says: 'A', to: 'https://a.example/' },
+      },
     },
   ];
   return { diary: new Diary(make.page, carry), add, first: first?.id ?? '' };
