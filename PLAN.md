@@ -26,6 +26,9 @@ Hrizzup is where a person, a business or an organisation builds a living identit
 11. **As raw as pen and paper** (the founder, 25 December 2026). Making something here should feel as direct as drawing by hand. Pen and paper were a new technology once too, and what feels raw can change again. Hrizzup doesn't replace the human experience: a person's agent brings them customers and helps them meet people, so they are freer to create. People's own creativity, in their elements and their profiles, is what drives the product forward.
 12. **People bring the story and the pictures; we do the hard part** (the founder, 25 December 2026). Hrizzup does the documenting, the sorting, the variations, the ready-made AI workflows and the ideas for how to make something. Our own library is where a first site starts. What people make from their own experiences comes on top of it, and is shared for others to find (section 3.5).
 13. **Everyone gets the experience the founder has** (the founder, 25 December 2026). He talks and shows pictures, and it is understood, sorted and turned into real things. Everyone who builds a profile, a business page, a product or an element here should feel that, while making whatever they want. The sorting and the building are done in code that keeps getting better. Where understanding someone takes a model, it is the person's own (rule 1).
+14. **The brain is an engine of its own, and the most important part** (the founder, 28 December 2026). Anyone can make a website with an AI; what sets Hrizzup apart is that it documents creativity: how people put things together, and what that can give the next person. It keeps learning from what people make, remix and share, and turns it into ideas for others. What goes in is chosen with care, by a written charter (`product/packages/brain/CHARTER.md`): no garbage in, no garbage out. It never judges what is beautiful. People decide that.
+15. **The link is what people share, and they decide what each one shows** (the founder, 28 December 2026). Somebody with a hundred things on their page can make several links, each showing only what they choose. A private link opens only for whoever has it.
+16. **A page is a real website** (the founder, 28 December 2026). Things placed loosely on a surface are one kind of page among many, never the rule.
 
 **Parked for now:** marketing, monetisation, free and paid plans. **Nothing paid** stays in force (CLAUDE.md).
 
@@ -41,7 +44,7 @@ Hrizzup is where a person, a business or an organisation builds a living identit
 ### 3.2 Elements, pages and the builder
 
 - **An element** is a small, self-contained package: what it looks like, what can be changed, and its code. It follows the contract in the indie kit (`Zugzwang-world/indie-kit`, SPEC.md), where the library is built and catalogued.
-- **A page** is an ordered set of element instances, a theme, and a show or hide switch on each. It is stored as data, never as one generated file, so nothing is locked to a template.
+- **A page** is a website made of parts one under another, each laid out its own way (words, side by side, a grid, a list, one thing filling the screen, or things placed loosely), with as many further pages as somebody wants. It is stored as data, never as one generated file, so nothing is locked to a template. Every change is a small step that can be taken back.
 - **The first site needs no AI.** A person or a business says who they are, often several things at once, and plain code assembles a whole page. Every choice that takes judgement is worked out ahead of time and written down (section 5), so the page is fast to make and costs nothing.
 - **Suggestions carry on from there** (section 2, rule 9). They are written ahead for each element, so they need no AI either, and each answer shapes what is suggested next.
 - **The builder is our own light editor:** an ordered list of elements, a settings panel made from each element's own record, previews that show exactly what Publish makes, autosave, and undo for every step.
@@ -66,17 +69,22 @@ The routes, in order of reach, as checked on 19 December 2026:
 
 No API keys are pasted into Hrizzup in version one.
 
+**Claude, ChatGPT and OpenRouter all work completely in the first cut,** and a page explains how to connect an open-source model (the founder, 28 December 2026).
+
 ### 3.5 The marketplace: find, remix and place
 
 People find elements, pages and recipes with their attached workflows, remix one directly, and place the result on their own page in one step (the founder, 22 December 2026).
 
 - **Remix by hand in the builder, or with your own AI.** Each element also suggests a few ways a person's own AI could take it further.
+- **A remix shows what it was remixed from,** and a remix can have remixes of its own. No numbers are shown (the founder, 28 December 2026).
 - **Credit stays.** A remix records what it came from and what it changed, in one format for our own variations, hand edits and AI remixes alike. The person who copies can't edit that record.
 - **It starts hand-picked.** People can publish a remix back after a review, and anyone can report a listing. Everything in it is free while monetisation is parked.
 
 ### 3.6 People
 
 - **Communities** come from what is on a page, using a kept list of interests plus free words. Finding what two people share is plain code.
+- **Create for others** (the founder, 28 December 2026): somebody makes a page for another person exactly as they would make their own, and gives it as a gift.
+- **A visitor can write one text message,** with no account, and the next one after an answer. They are then invited to make a page of their own (the founder, 28 December 2026).
 - **People I've met** and **event guest lists** work from a QR code. The other person can join with no account and claim their profile later.
 
 ### 3.7 The identity any platform can read
@@ -114,6 +122,7 @@ What people see is built in the order the founder set on 21 December 2026: the w
 | P5. Agent beta | The agent's files, and introductions with both approvals | One introduction completes end to end between two real people | 1 to 10 February |
 | P6. Polish and release | The design pass (from the founder's references in the design chat, which starts with the builder), hardening, the production release | hrizzup.com serves the product | 8 to 14 February |
 
+- **The first cut of the builder** (the founder's go, 28 December 2026): a two-day run to 30 December builds the whole path once, so it can be tried: coming in, a first page, changing it, links, remix, the marketplace, three ways to bring an AI, gifts and people met, a flyer and a business card. How a person first comes in stays open, to be worked out with the founder; everything behind it is built. Then the founder tries it, and the refining starts.
 - **Nothing is built before the founder has discussed it and said go,** for every phase and every part, always (the founder, 23 December 2026; CLAUDE.md has the rule).
 - **The lanes run side by side** (the founder, 25 December 2026): elements, first sites, the back end and the builder. The work agreed in the nightly talk runs until morning, with a report in the morning (CLAUDE.md, "How a day runs").
 - **The technical parts can be built ahead of the screens, side by side,** each on his go, so each screen goes onto something that already works: page calls and stored data, the remix engine and connector, the builder's working parts on a plain page only admins see, live elements, and the records behind people and the marketplace. They take about a week. The dates above assume his go by about 27 December; each day later comes out of the time for the screens that follow. At most four sessions build at once, and only one of them changes the database. TRACKER.md has the list.
