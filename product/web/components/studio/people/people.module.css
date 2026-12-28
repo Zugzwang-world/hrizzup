@@ -258,7 +258,8 @@
   align-content: safe center;
   justify-items: center;
   margin: 0 auto;
-  padding-inline: 12px;
+  /* The letters of a large name stand a little above their own line. */
+  padding: 12px 12px 0;
   text-align: center;
   gap: 16px;
 }
