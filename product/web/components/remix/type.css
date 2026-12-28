@@ -1,0 +1,196 @@
+/*
+ * The typefaces of people's pages, and beside each the visitor's own type stretched to the same measure ("else"), which stands
+ * until the file is there. The measures are the ones next/font works out; the files are asked for ahead through `type.ts`.
+ */
+@font-face {
+  font-family: "hz grotesk";
+  src: url("./type/grotesk.woff2") format("woff2");
+  font-weight: 100 900;
+  font-display: swap;
+}
+@font-face {
+  font-family: "hz grotesk else";
+  src: local("Arial");
+  size-adjust: 102.61%;
+  ascent-override: 94.14%;
+  descent-override: 23.97%;
+  line-gap-override: 0%;
+}
+@font-face {
+  font-family: "hz serif";
+  src: url("./type/serif.woff2") format("woff2");
+  font-weight: 200 900;
+  font-display: swap;
+}
+@font-face {
+  font-family: "hz serif else";
+  src: local("Times New Roman");
+  size-adjust: 110.65%;
+  ascent-override: 93.63%;
+  descent-override: 30.28%;
+  line-gap-override: 0%;
+}
+@font-face {
+  font-family: "hz slab";
+  src: url("./type/slab.woff2") format("woff2");
+  font-weight: 100 900;
+  font-display: swap;
+}
+@font-face {
+  font-family: "hz slab else";
+  src: local("Times New Roman");
+  size-adjust: 113.52%;
+  ascent-override: 79.72%;
+  descent-override: 25.99%;
+  line-gap-override: 0%;
+}
+@font-face {
+  font-family: "hz mono";
+  src: url("./type/mono.woff2") format("woff2");
+  font-weight: 300 700;
+  font-display: swap;
+}
+@font-face {
+  font-family: "hz round";
+  src: url("./type/round.woff2") format("woff2");
+  font-weight: 400;
+  font-display: swap;
+}
+@font-face {
+  font-family: "hz round";
+  src: url("./type/round-heavy.woff2") format("woff2");
+  font-weight: 700;
+  font-display: swap;
+}
+@font-face {
+  font-family: "hz round else";
+  src: local("Arial");
+  size-adjust: 106.54%;
+  ascent-override: 100.9%;
+  descent-override: 30.04%;
+  line-gap-override: 8.45%;
+}
+@font-face {
+  font-family: "hz narrow";
+  src: url("./type/narrow.woff2") format("woff2");
+  font-weight: 400 700;
+  font-display: swap;
+}
+@font-face {
+  font-family: "hz narrow else";
+  src: local("Arial");
+  size-adjust: 82.47%;
+  ascent-override: 125.5%;
+  descent-override: 37.83%;
+  line-gap-override: 0%;
+}
+@font-face {
+  font-family: "hz typewriter";
+  src: url("./type/typewriter.woff2") format("woff2");
+  font-weight: 400;
+  font-display: swap;
+}
+@font-face {
+  font-family: "hz typewriter";
+  src: url("./type/typewriter-heavy.woff2") format("woff2");
+  font-weight: 700;
+  font-display: swap;
+}
+@font-face {
+  font-family: "hz news";
+  src: url("./type/news.woff2") format("woff2");
+  font-weight: 400;
+  font-display: swap;
+}
+@font-face {
+  font-family: "hz news";
+  src: url("./type/news-heavy.woff2") format("woff2");
+  font-weight: 700;
+  font-display: swap;
+}
+@font-face {
+  font-family: "hz news else";
+  src: local("Times New Roman");
+  size-adjust: 117.77%;
+  ascent-override: 82.36%;
+  descent-override: 22.08%;
+  line-gap-override: 0%;
+}
+@font-face {
+  font-family: "hz annie";
+  src: url("./type/hand-annie.woff2") format("woff2");
+  font-display: swap;
+}
+@font-face {
+  font-family: "hz annie else";
+  src: local("Arial");
+  size-adjust: 77.82%;
+  ascent-override: 131.64%;
+  descent-override: 52.58%;
+  line-gap-override: 0%;
+}
+@font-face {
+  font-family: "hz cedar";
+  src: url("./type/hand-cedar.woff2") format("woff2");
+  font-display: swap;
+}
+@font-face {
+  font-family: "hz cedar else";
+  src: local("Arial");
+  size-adjust: 101.49%;
+  ascent-override: 123.06%;
+  descent-override: 63.79%;
+  line-gap-override: 0%;
+}
+@font-face {
+  font-family: "hz dawning";
+  src: url("./type/hand-dawning.woff2") format("woff2");
+  font-display: swap;
+}
+@font-face {
+  font-family: "hz dawning else";
+  src: local("Arial");
+  size-adjust: 79.41%;
+  ascent-override: 141.54%;
+  descent-override: 61.49%;
+  line-gap-override: 0%;
+}
+@font-face {
+  font-family: "hz nextdoor";
+  src: url("./type/hand-nextdoor.woff2") format("woff2");
+  font-display: swap;
+}
+@font-face {
+  font-family: "hz nextdoor else";
+  src: local("Arial");
+  size-adjust: 105.34%;
+  ascent-override: 105.6%;
+  descent-override: 69.35%;
+  line-gap-override: 0%;
+}
+@font-face {
+  font-family: "hz zeyada";
+  src: url("./type/hand-zeyada.woff2") format("woff2");
+  font-display: swap;
+}
+@font-face {
+  font-family: "hz zeyada else";
+  src: local("Arial");
+  size-adjust: 76.29%;
+  ascent-override: 119.55%;
+  descent-override: 87.04%;
+  line-gap-override: 0%;
+}
+@font-face {
+  font-family: "hz again";
+  src: url("./type/hand-again.woff2") format("woff2");
+  font-display: swap;
+}
+@font-face {
+  font-family: "hz again else";
+  src: local("Arial");
+  size-adjust: 68.16%;
+  ascent-override: 156.83%;
+  descent-override: 62.94%;
+  line-gap-override: 0%;
+}
