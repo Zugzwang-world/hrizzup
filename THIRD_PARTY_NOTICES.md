@@ -50,17 +50,26 @@ Manifold's market and perps maths, copied in for the retired markets, left with 
 | `black` | Pirata One | Copyright (c) 2012, Rodrigo Fuenzalida, Nicolas Massi (www.taip.com.ar / abc.taip.com.ar), with Reserved Font Name 'Pirata' |
 | `brush` | Knewave | Copyright (c) 2011 by Tyler Finck. All rights reserved. |
 | `bubble` | Cherry Bomb One | Copyright 2019 The Cherry Bomb Project Authors (https://github.com/satsuyako/CherryBomb) |
-| `emblem` | Sonsie One | Copyright (c) 2011, Sorkin Type Co (www.sorkintype.com)with Reserved Font Name "Sonsie One". |
+| `emblem` | Sonsie One | Copyright (c) 2011, Sorkin Type Co (www.sorkintype.com) with Reserved Font Name "Sonsie One". |
 | `fat` | Rammetto One | Copyright 2011 The Rammetto Project Authors (https://github.com/googlefonts/RammettoFont), with Reserved Font Name Rammetto. |
 | `grand` | Chonburi | Copyright (c) 2015, Cadson Demak (info@cadsondemak.com) |
 | `pixel` | Press Start 2P | Copyright 2012 The Press Start 2P Project Authors (cody@zone38.net), with Reserved Font Name "Press Start 2P" |
 | `poster` | League Gothic | Copyright 2020 The League Gothic Project Authors (https://github.com/theleagueof/league-gothic) |
-| `script` | Yesteryear | Copyright (c) 2011 by Brian J. Bonislawsky DBA Astigmatic (AOETI) (astigma@astigmatic.com), with ReservedFont Name "Yesteryear" |
+| `script` | Yesteryear | Copyright (c) 2011 by Brian J. Bonislawsky DBA Astigmatic (AOETI) (astigma@astigmatic.com), with Reserved Font Name "Yesteryear" |
 | `stencil` | Saira Stencil One | Copyright 2019 The Saira Stencil Project Authors (https://github.com/Omnibus-Type/Saira) |
 | `street` | Shrikhand | Copyright (c) 2015 Jonny Pinhorn (jonpinhorn.typedesign@gmail.com) |
 | `toy` | Titan One | Copyright (c) 2011 Rodrigo Fuenzalida (hello@rfuenzalida.com), with Reserved Font Name "Titan One" |
 
+### Instrument Sans
+
+- **What:** the variable typeface of Hrizzup's own screens (weight and width axes, Latin letters), one file: `instrument-sans-latin-standard-normal.woff2`, renamed and otherwise unchanged.
+- **From:** the npm package `@fontsource-variable/instrument-sans` 5.3.1, which packs [github.com/Instrument/instrument-sans](https://github.com/Instrument/instrument-sans).
+- **Where it lives:** `product/web/components/ui/fonts/instrument-sans.woff2`, with its licence beside it (`OFL.txt`).
+- **Licence:** SIL Open Font License 1.1.
+
 ```
+Copyright 2022 The Instrument Sans Project Authors (https://github.com/Instrument/instrument-sans) InstrumentSans-Italic[wdth,wght].ttf: Copyright 2022 The Instrument Sans Project Authors (https://github.com/Instrument/instrument-sans)
+
 This Font Software is licensed under the SIL Open Font License, Version 1.1.
 This license is copied below, and is also available with a FAQ at:
 http://scripts.sil.org/OFL
@@ -79,7 +88,7 @@ with others.
 
 The OFL allows the licensed fonts to be used, studied, modified and
 redistributed freely as long as they are not sold by themselves. The
-fonts, including any derivative works, can be bundled, embedded, 
+fonts, including any derivative works, can be bundled, embedded,
 redistributed and/or sold with any software provided that any reserved
 names are not used by derivative works. The fonts and derivatives,
 however, cannot be released under any other type of license. The

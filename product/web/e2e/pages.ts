@@ -1,5 +1,6 @@
 import type { Environment } from '@hrizzup/core';
 import { elementPages } from './pages/elements.ts';
+import { frontPages } from './pages/front.ts';
 import { identityPages } from './pages/identity.ts';
 import { remixPages } from './pages/remix.ts';
 import { consoleSocialPages } from './pages/social/console.ts';
@@ -131,7 +132,7 @@ const sitePages: readonly Page[] = [
  * Every page: the site's own, then the social sandbox's, joined from each area's own file under
  * `pages/social/` (docs/social/build.md, section 8.3), then the library's elements' two, from
  * `pages/elements.ts` (docs/design/elements.md, section 14), then the identity pages', from `pages/identity.ts`
- * (docs/design/pages.md, section 10, T18).
+ * (docs/design/pages.md, section 10, T18), then the front, coming in and the marketplace, from `pages/front.ts`.
  */
 export const pages: readonly Page[] = [
   ...sitePages,
@@ -139,6 +140,7 @@ export const pages: readonly Page[] = [
   ...elementPages,
   ...identityPages,
   ...remixPages,
+  ...frontPages,
 ];
 
 /** The pages that exist in an environment (staging, previews and this Mac have them all). */
