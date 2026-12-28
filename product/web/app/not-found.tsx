@@ -1,3 +1,4 @@
+import Link from 'next/link';
 import { SiteFooter, SiteHeader } from '@/components/site-shell.tsx';
 
 export default function NotFound() {
@@ -8,9 +9,9 @@ export default function NotFound() {
         <h1 className="font-display text-5xl tracking-tight">Page not found</h1>
         <p className="mt-4 text-lg text-muted">
           There's nothing here yet.{' '}
-          <a href="/" className="underline">
+          <Link href="/" prefetch={false} className="underline">
             Back to the home page
-          </a>
+          </Link>
           .
         </p>
       </main>
