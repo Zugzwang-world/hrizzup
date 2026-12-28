@@ -34,4 +34,5 @@ The builder's two-day run, 28 to 30 December 2026. This lane makes anything on a
 
 ## Open
 
+- The Screen check of 28 December, 12:21 UTC, failed once on `identity-pages.spec.ts` ("a publish and a hide each clear the page at once"): Vercel's edge still served the old page 2.3 seconds after a hide, where the test allows 2. Nothing in this lane touches those pages; it passed on the second try, and the next push runs it again.
 - Lane B's sheet takes the dials, ties, grounds and drawn titles in once its page is on `main`; the change is written and tried on its branch.

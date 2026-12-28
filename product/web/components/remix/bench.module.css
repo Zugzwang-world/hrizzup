@@ -68,3 +68,9 @@
   display: block;
   width: 100%;
 }
+
+.steps {
+  margin: 0;
+  padding: 8px 0 16px;
+  color: var(--faint);
+}

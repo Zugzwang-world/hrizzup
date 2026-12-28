@@ -24,7 +24,7 @@ import {
   type Tie,
   turnRound,
 } from '@hrizzup/remix';
-import { type CSSProperties, useEffect, useState } from 'react';
+import { type CSSProperties, useEffect, useRef, useState } from 'react';
 import { Button } from '@/components/ui/button.tsx';
 import { Pick } from '@/components/ui/pick.tsx';
 import { Tabs } from '@/components/ui/tabs.tsx';
@@ -52,6 +52,10 @@ const set = (at: string, to: Json, says: string): Move => ({
   ops: [{ do: 'set', at, to }],
   says,
 });
+/** Whether a lettering can write it at all: they know the Latin alphabet. */
+const isLatin = (text: string) =>
+  /[\p{Script=Latin}\d]/u.test(text) &&
+  /^[\p{Script=Latin}\p{Script=Common}\p{Script=Inherited}]+$/u.test(text);
 const same = (a: readonly string[], b: readonly string[]) => a.join() === b.join();
 
 /** How the whole page looks, a layer at a time. Every choice is shown as it would be on this very page. */
@@ -80,14 +84,15 @@ function Turn(props: LookPicksProps) {
         name="look-light"
         value={[page.look.light]}
         items={(Object.keys(LIGHTS) as Light[]).map((id) => ({ id, says: LIGHTS[id].label }))}
-        onChange={([to]) => to && step(set('look/light', to, 'Changed the light'))}
+        onChange={([to]) => to && step(set('look/light', to, words.did.light))}
       />
       <Held {...props} />
     </div>
   );
 }
 
-function Colours({ page, pictures, step, show }: LookPicksProps) {
+function Colours(props: LookPicksProps) {
+  const { page, step, show } = props;
   const { colours } = page.look;
   return (
     <div className={styles.all}>
@@ -100,23 +105,10 @@ function Colours({ page, pictures, step, show }: LookPicksProps) {
           ))}
         </div>
       </fieldset>
-      <Button
-        onClick={() =>
-          step(set('look/colours', [...turnRound(colours)], 'Turned light and dark around'))
-        }
-      >
+      <Button onClick={() => step(set('look/colours', [...turnRound(colours)], words.did.round))}>
         {words.colours.round}
       </Button>
-      {pictures.length ? (
-        <fieldset className={styles.strip}>
-          <legend>{words.colours.photo}</legend>
-          <ul>
-            {pictures.map((one) => (
-              <FromPicture key={one.id} one={one} page={page} step={step} />
-            ))}
-          </ul>
-        </fieldset>
-      ) : null}
+      <FromPictures {...props} />
       <fieldset className={styles.strip}>
         <legend>{words.colours.paints}</legend>
         <ul>
@@ -126,7 +118,7 @@ function Colours({ page, pictures, step, show }: LookPicksProps) {
                 five={roles(five)}
                 worn={same(roles(five), colours)}
                 says={label}
-                onTake={() => step(paint(page, five, { says: `Painted it like “${label}”` }))}
+                onTake={() => step(paint(page, five, { says: words.did.paint(label) }))}
               />
             </li>
           ))}
@@ -144,57 +136,89 @@ function One({
   show,
 }: Acts & { at: number; colour: string; colours: Look['colours'] }) {
   const [own, setOwn] = useState<string | null>(null);
+  const input = useRef<HTMLInputElement>(null);
   const withOwn = (to: string) =>
     set(
       'look/colours',
       colours.map((one, i) => (i === at ? to : one)),
-      'Changed one colour of the page',
+      words.did.colour,
     );
-  const keep = () => {
-    if (own === null) return;
-    show?.(null);
-    if (own !== colour) step(withOwn(own));
+  const live = useRef({ own: null as string | null, keep: () => {} });
+  live.current.keep = () => {
+    const to = live.current.own;
+    if (to === null) return;
+    live.current.own = null;
     setOwn(null);
+    show?.(null);
+    if (to !== colour) step(withOwn(to));
   };
+  // React's `onChange` runs at every shade somebody passes. The browser's own `change` comes once, when one is chosen; and a drawer
+  // that is closed over an open palette keeps what was chosen in it.
+  useEffect(() => {
+    const field = input.current;
+    const now = live.current;
+    const chosen = () => now.keep();
+    field?.addEventListener('change', chosen);
+    return () => {
+      field?.removeEventListener('change', chosen);
+      now.keep();
+    };
+  }, []);
   return (
     <label>
       <span className={styles.swatch} style={{ backgroundColor: own ?? colour }} />
       <span>{words.colours.names[at]}</span>
       <input
+        ref={input}
         type="color"
         value={own ?? colour}
         onChange={(event) => {
+          live.current.own = event.target.value;
           setOwn(event.target.value);
           show?.(withOwn(event.target.value));
         }}
-        onBlur={keep}
       />
     </label>
   );
 }
 
-function FromPicture({ one, page, step }: Acts & { one: Seen; page: Page }) {
-  const [five, setFive] = useState<Five | null>(null);
+function FromPictures({ page, pictures, step }: LookPicksProps) {
+  const [found, setFound] = useState<Readonly<Record<string, Five>>>({});
   useEffect(() => {
     let there = true;
-    coloursOfPicture(one.small ?? one.url).then((found) => there && setFive(found));
+    for (const one of pictures) {
+      const from = one.small ?? one.url;
+      coloursOfPicture(from).then(
+        (five) => there && five && setFound((all) => (all[from] ? all : { ...all, [from]: five })),
+      );
+    }
     return () => {
       there = false;
     };
-  }, [one.small, one.url]);
-  if (!five) return null;
-  const own = roles(five);
-  const says = words.colours.from(one.says ? `“${one.says}”` : words.colours.picture);
+  }, [pictures]);
+  // a picture that can't be read is left out, and so is the question when none can
+  const read = pictures.flatMap((one) => {
+    const five = found[one.small ?? one.url];
+    return five ? [{ one, five }] : [];
+  });
+  if (!read.length) return null;
   return (
-    <li>
-      <Take
-        five={own}
-        worn={same(own, page.look.colours)}
-        picture={one.url}
-        says={says}
-        onTake={() => step(paint(page, five, { says: 'Took the colours of a picture' }))}
-      />
-    </li>
+    <fieldset className={styles.strip}>
+      <legend>{words.colours.photo}</legend>
+      <ul>
+        {read.map(({ one, five }) => (
+          <li key={one.id}>
+            <Take
+              five={roles(five)}
+              worn={same(roles(five), page.look.colours)}
+              picture={one.url}
+              says={one.says ? words.colours.from(one.says) : words.colours.fromPicture}
+              onTake={() => step(paint(page, five, { says: words.did.photo }))}
+            />
+          </li>
+        ))}
+      </ul>
+    </fieldset>
   );
 }
 
@@ -251,7 +275,7 @@ function Grounds({ page, step }: LookPicksProps) {
         onChange={([to]) => {
           if (!to) return;
           const next = isGround(to) ? { sort: GROUNDS[to].sort, is: to } : { sort: 'plain' };
-          step(set('look/ground', next, 'Laid another ground under the page'));
+          step(set('look/ground', next, words.did.ground));
         }}
       />
     </div>
@@ -263,6 +287,7 @@ function Titles({ page, step }: LookPicksProps) {
   const { letters } = page.look;
   const ground = { ...groundStyle(page.look.ground, now), color: now.ink };
   const face = faceOf(page.look.text);
+  const can = isLatin(page.name);
   const drawn = (way: string, name: string) => (
     <span
       className={styles.sample}
@@ -272,7 +297,7 @@ function Titles({ page, step }: LookPicksProps) {
         {...lettersOf({ letters: { ...letters, way, set: name } }, now)}
         as="span"
         size="normal"
-        text={page.name}
+        text={can ? page.name : words.titles.sample}
       />
     </span>
   );
@@ -289,8 +314,9 @@ function Titles({ page, step }: LookPicksProps) {
           note: LETTER_WAYS[way].like,
           picture: drawn(way, letters.set),
         }))}
-        onChange={([to]) => to && step(set('look/letters/way', to, 'Changed how titles are made'))}
+        onChange={([to]) => to && step(set('look/letters/way', to, words.did.way))}
       />
+      {page.name && !can ? <p className={styles.note}>{words.titles.cant}</p> : null}
       {/* bulbs bend their own letters, and plain ones are the page's type */}
       {letters.way === 'bulbs' || letters.way === 'plain' ? null : (
         <Pick
@@ -304,9 +330,7 @@ function Titles({ page, step }: LookPicksProps) {
             note: LETTER_SETS[name].like,
             picture: drawn(letters.way, name),
           }))}
-          onChange={([to]) =>
-            to && step(set('look/letters/set', to, 'Changed the letters of titles'))
-          }
+          onChange={([to]) => to && step(set('look/letters/set', to, words.did.set))}
         />
       )}
     </div>
@@ -336,7 +360,7 @@ function Type({ page, step }: LookPicksProps) {
             </span>
           ),
         }))}
-        onChange={([to]) => to && step(set('look/text', to, 'Changed the page’s letters'))}
+        onChange={([to]) => to && step(set('look/text', to, words.did.type))}
       />
       <Pick
         label={words.hand}
@@ -360,7 +384,7 @@ function Type({ page, step }: LookPicksProps) {
             </span>
           ),
         }))}
-        onChange={([to]) => to && step(set('look/hand', to, 'Changed the handwriting'))}
+        onChange={([to]) => to && step(set('look/hand', to, words.did.hand))}
       />
     </div>
   );
@@ -402,7 +426,7 @@ function Held({ page, pictures, step }: LookPicksProps) {
           ),
         };
       })}
-      onChange={([to]) => to && step(set('look/tie', to, 'Changed what holds the pictures'))}
+      onChange={([to]) => to && step(set('look/tie', to, words.did.held))}
     />
   );
 }

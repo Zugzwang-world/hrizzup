@@ -3,20 +3,21 @@
   display: grid;
   gap: 16px;
 }
-.dials > p {
+.dials > p,
+.note {
   margin: 0;
   color: var(--faint);
   font-size: 0.8125rem;
 }
 .dial {
   position: relative;
+  container-type: inline-size;
 }
 .dial > button {
-  position: absolute;
-  top: -14px;
-  right: 0;
+  display: block;
   min-height: 48px;
-  padding: 0;
+  margin: 0 auto;
+  padding: 0 8px;
   border: 0;
   background: none;
   color: var(--faint);
@@ -25,6 +26,12 @@
   text-decoration: underline;
   text-underline-offset: 3px;
   cursor: pointer;
+}
+/* between the two words at the ends, where there is room for it */
+@container (min-width: 17em) {
+  .dial > button {
+    margin: -34px auto -14px;
+  }
 }
 /* the line grows from the middle, where the maker left it, and a notch marks the place */
 .dial.dial input::-webkit-slider-runnable-track {
@@ -49,7 +56,7 @@
 }
 .dial::after {
   position: absolute;
-  bottom: 40px;
+  top: calc(1.45 * 0.9375rem + 32px);
   left: 50%;
   width: 1px;
   height: 7px;
@@ -80,7 +87,7 @@
 }
 .five > div {
   display: grid;
-  grid-template-columns: repeat(5, 1fr);
+  grid-template-columns: repeat(auto-fit, minmax(min(100%, 3.4rem), 1fr));
 }
 .five label {
   position: relative;
@@ -166,10 +173,12 @@ label:last-child > .swatch {
 }
 
 /* What a choice looks like */
-.sample {
+/* it grows with large text instead of cutting it off */
+.sample.sample {
   display: grid;
+  height: auto;
+  min-height: 100%;
   align-items: center;
-  overflow: clip;
   padding: 10px 12px;
 }
 .sample.words {

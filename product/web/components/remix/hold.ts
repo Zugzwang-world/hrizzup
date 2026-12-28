@@ -79,7 +79,10 @@ export function thingDials(
       thing.is.startsWith('own/') &&
       !CUT.has(thing.is),
     torn:
-      thing.is === 'own/picture' && own.messy > 0.55 && tie !== 'frame' && chance(n, 5, 1) < 0.7
+      thing.is === 'own/picture' &&
+      own.messy > 0.55 &&
+      (BY_HAND.has(tie) || loose) &&
+      chance(n, 5, 1) < 0.7
         ? torn(n)
         : undefined,
     data: {
@@ -88,17 +91,24 @@ export function thingDials(
       'data-dials': thing.tone && isTurned(own) ? '' : undefined,
     },
     style: {
-      ...(thing.tone ? turnedTo(own) : {}),
+      ...(thing.tone ? { ...turnedTo(own), '--page-jump': own.jump } : {}),
       ...(angle ? { '--lean': `${round(angle)}deg` } : {}),
       ...(tie === 'bare' || tie === 'frame'
         ? {}
         : {
             '--tape': `url("${TAPE[n % 3]}")`,
             '--tape-too': `url("${TAPE[(n + 1) % 3]}")`,
-            '--tape-turn': `${round((chance(n, 2, 1) * 2 - 1) * 5)}deg`,
+            // a strip somebody put on straight, or in a hurry
+            '--tape-turn': `${round((chance(n, 2, 1) * 2 - 1) * 5 * (1 + own.messy * (own.messy < 0 ? 1 : 0.8)))}deg`,
           }),
     },
   };
+}
+/** For the place a thing has in a loose band: how much of its maker's angle its own dial leaves. */
+export function placeDials(thing: Pick<Thing, 'tone'>, look: Look): Vars {
+  return thing.tone?.messy === undefined
+    ? {}
+    : { '--straight': round(straight(dress(look, { tone: thing.tone }))) };
 }
 /** These have no paper of their own to be fastened by. */
 const CUT = new Set(['own/cut', 'own/ink']);

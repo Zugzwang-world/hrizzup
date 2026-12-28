@@ -13,7 +13,7 @@ vi.mock('next/font/local', () => ({
 
 const { GROUND_ART } = await import('./art.ts');
 const { groundStyle, lookStyle } = await import('./ground.ts');
-const { pageDials, thingDials } = await import('./hold.ts');
+const { pageDials, placeDials, thingDials } = await import('./hold.ts');
 const { LookPicks } = await import('./look-picks.tsx');
 const { Letters, lettersOf } = await import('./letters.tsx');
 const { FACES, HAND_FACES } = await import('./type.ts');
@@ -153,6 +153,31 @@ describe('what holds a thing, and what its dials do to it', () => {
     expect(held(photo, loose, true)).toEqual(held(photo, loose, true));
   });
 
+  it('tears only what somebody’s hand put there, or what lies loose', () => {
+    const torn = (tie: Look['tie'], loose = false) =>
+      Array.from({ length: 60 }, (_, n) =>
+        held({ id: `t_${n}`, is: 'own/picture' }, turned({ messy: 100 }, { tie }), loose),
+      ).filter((one) => one.torn).length;
+    expect([torn('bare'), torn('stitch'), torn('frame')]).toEqual([0, 0, 0]);
+    expect(torn('tape')).toBeGreaterThan(20);
+    expect(torn('bare', true)).toBeGreaterThan(20);
+  });
+
+  it('puts things straight that somebody stuck on crooked', () => {
+    const turn = (messy: number) =>
+      Math.abs(
+        Number.parseFloat(
+          String(held(photo, turned({ messy }, { tie: 'tape' })).style['--tape-turn']),
+        ),
+      );
+    expect(turn(50)).toBeGreaterThan(0);
+    expect(turn(0)).toBe(0);
+    // and one thing in a loose band by itself, whatever the page does
+    expect(placeDials({}, LOOK)).toEqual({});
+    expect(placeDials({ tone: { messy: 0 } }, LOOK)).toEqual({ '--straight': 0 });
+    expect(placeDials({ tone: { messy: 25 } }, LOOK)).toEqual({ '--straight': 0.5 });
+  });
+
   it('gives a thing its own dials on top of the page’s', () => {
     const one = held({ ...photo, tone: { worn: 100 } }, LOOK);
     expect(one.data).toMatchObject({ 'data-worn': '', 'data-dials': '' });
@@ -162,14 +187,13 @@ describe('what holds a thing, and what its dials do to it', () => {
   it('never puts a filter on an element that runs', () => {
     const css = readFileSync(new URL('./hold.css', import.meta.url), 'utf8');
     const filtered = css
+      .replace(/\/\*[\s\S]*?\*\//g, '')
       .split('}')
       .filter((rule) => /\bfilter:/.test(rule))
-      .map((rule) => rule.split('{')[0]?.replace(/\/\*[\s\S]*?\*\//g, ''));
-    expect(filtered.length).toBeGreaterThan(1);
-    for (const selector of filtered) {
-      expect(selector).toMatch(/img|::before|::after/);
-      expect(selector).not.toMatch(/iframe/);
-    }
+      // every single one of a list, and a comma inside `:is(…)` parts nothing
+      .flatMap((rule) => (rule.split('{').at(-2) ?? '').split(/,(?![^(]*\))/));
+    expect(filtered.length).toBeGreaterThan(3);
+    for (const selector of filtered) expect(selector.trim()).toMatch(/(img|::before|::after)$/);
   });
 });
 

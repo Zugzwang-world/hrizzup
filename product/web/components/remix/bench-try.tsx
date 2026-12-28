@@ -50,6 +50,7 @@ const START: Page = {
 export function Try() {
   const [page, setPage] = useState(START);
   const [tried, setTried] = useState<Move | null>(null);
+  const [did, setDid] = useState<readonly string[]>([]);
   const { look, things, name, line } = tried ? applied(page, tried.ops) : page;
   const now = dress(look);
   const dials = pageDials(now);
@@ -84,9 +85,14 @@ export function Try() {
           step={(move) => {
             setTried(null);
             setPage((was) => applied(was, move.ops));
+            setDid((was) => [...was, move.says]);
           }}
           show={setTried}
         />
+        <p className={styles.steps}>
+          Steps kept: <span data-testid="looks-steps">{did.length}</span>{' '}
+          <span data-testid="looks-last">{did.at(-1)}</span>
+        </p>
       </Screen>
     </div>
   );

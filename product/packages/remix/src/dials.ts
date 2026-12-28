@@ -28,17 +28,33 @@ export function leans(page: Page, thing: Thing): boolean {
 /** What the page's own way of holding things holds: pictures. Words stand on the page, unless somebody ties them to it. */
 export const isPrint = (is: string): boolean => is === 'own/picture' || is === 'own/pictures';
 
+/** What each of the page's own things has for a dial to turn. An element takes all of them: inside, or on its photograph. */
+const TAKES: Readonly<Record<string, readonly DialName[]>> = {
+  'own/picture': ['night', 'loud', 'worn'],
+  'own/pictures': ['night', 'loud', 'worn'],
+  'own/cut': ['night', 'loud', 'worn'],
+  'own/player': ['night', 'loud', 'worn'],
+  'own/title': ['loud', 'worn'],
+};
+const ALL: readonly DialName[] = ['night', 'loud', 'worn'];
+
 /** The dials that change something here: nobody is shown one that does nothing. */
 export function dialsOf(page: Page, on?: string): DialName[] {
-  const things = on ? page.things.filter((one) => one.id === on) : page.things;
-  return DIALS.filter((dial) => dial !== 'messy' || things.some((one) => leans(page, one)));
+  if (on === undefined) {
+    const loose = page.things.some((one) => leans(page, one));
+    return DIALS.filter((dial) => dial !== 'messy' || loose);
+  }
+  const thing = page.things.find((one) => one.id === on);
+  if (!thing) return [];
+  const takes = TAKES[thing.is] ?? (thing.is.startsWith('own/') ? [] : ALL);
+  return DIALS.filter((dial) => (dial === 'messy' ? leans(page, thing) : takes.includes(dial)));
 }
 
 /** Turns dials, for the page or for one thing. The numbers are 0 to 100, and 50 is how it was made. */
 export function dials(page: Page, to: Partial<Dials>, on?: string): Move {
   const thing = on ? page.things.find((one) => one.id === on) : undefined;
   if (on && !thing) return { ops: [], says: 'Nothing changed' };
-  const was: Partial<Dials> = thing ? (thing.tone ?? {}) : page.look.dials;
+  const was: Partial<Dials> = thing ? (thing.tone ?? {}) : (page.look.dials ?? {});
   const now: Partial<Dials> = { ...was };
   const did: string[] = [];
   for (const dial of DIALS) {

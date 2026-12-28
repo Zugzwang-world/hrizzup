@@ -28,5 +28,7 @@ async function look(url: string): Promise<Five | null> {
 export function coloursOfPicture(url: string): Promise<Five | null> {
   const found = known.get(url) ?? look(url);
   known.set(url, found);
+  // what couldn't be read just now may be there the next time
+  found.then((five) => five ?? known.delete(url));
   return found;
 }

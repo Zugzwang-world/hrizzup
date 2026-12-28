@@ -68,8 +68,11 @@ describe('turning a dial', () => {
     expect(dialsOf(musician)).toEqual([...DIALS]);
     // words aren't held by the page's tape
     const taped = { ...bakery, look: { ...bakery.look, tie: 'tape' as const } };
-    expect(dialsOf(taped, 't_photo')).toContain('messy');
-    expect(dialsOf(taped, 't_words')).not.toContain('messy');
+    expect(dialsOf(taped, 't_photo')).toEqual([...DIALS]);
+    expect(dialsOf(taped, 't_words')).toEqual([]);
+    expect(dialsOf(taped, 't_title')).toEqual(['loud', 'worn']);
+    expect(dialsOf(taped, 't_menu')).toEqual(['night', 'loud', 'worn']);
+    expect(dialsOf(taped, 't_nobody')).toEqual([]);
   });
 });
 
@@ -135,7 +138,7 @@ describe('the given sets of colours', () => {
   it('differ, and stay readable at both ends of every dial', () => {
     expect(new Set(PAINTS.map((one) => one.five.join())).size).toBe(PAINTS.length);
     for (const { five } of PAINTS) {
-      for (const night of [0, 50, 100]) {
+      for (const night of [0, 15, 30, 50, 65, 75, 85, 100]) {
         for (const loud of [0, 100]) {
           const now = dress({
             ...bakery.look,
@@ -144,6 +147,7 @@ describe('the given sets of colours', () => {
           });
           for (const words of [now.ink, now.soft, now.accentWords, now.secondWords]) {
             expect(contrast(words, now.ground)).toBeGreaterThanOrEqual(4.5);
+            expect(contrast(words, now.paper)).toBeGreaterThanOrEqual(4.5);
           }
         }
       }

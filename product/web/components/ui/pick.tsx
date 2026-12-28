@@ -59,7 +59,12 @@ export function Pick({
                 else onChange?.(value.filter((one) => one !== item.id));
               }}
             />
-            {item.picture && <span className={styles.choicePicture}>{item.picture}</span>}
+            {/* the words beside it say what it is */}
+            {item.picture && (
+              <span className={styles.choicePicture} aria-hidden="true">
+                {item.picture}
+              </span>
+            )}
             <span className={styles.choiceSays}>
               {item.says}
               {item.note && <small>{item.note}</small>}

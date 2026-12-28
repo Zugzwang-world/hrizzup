@@ -118,7 +118,7 @@ export function dress(look: Look, as: { tone?: Partial<Dials>; hour?: Hour } = {
     const own = readable(ink0, on, 5.5);
     if (lch(ink0).l < 0.5 === lch(own).l < 0.5 && least(own, on) >= 4.5) ink = own;
     if (least(ink, on) >= 4.5) break;
-    paper = between(paper, ground, 0.25);
+    paper = i < 9 ? between(paper, ground, 0.25) : ground;
   }
   const on = [ground, paper];
   // small words need more on a cloth or a wall, whose threads and joints are darker than its colour
@@ -140,16 +140,22 @@ export function dress(look: Look, as: { tone?: Partial<Dials>; hour?: Hour } = {
   // quiet is not grey: it is fewer
   const second = loud < 0 ? between(accents(second0), ink, -loud * 0.85) : accents(second0);
 
+  // where a colour of its own can't be read on both, words are in the ink
+  const said = (colour: string) => {
+    const one = readable(colour, on, need);
+    return least(one, on) >= 4.5 ? one : ink;
+  };
+
   return {
     ground,
     paper,
     ink,
     accent,
     second,
-    soft: readable(between(ink, ground, 0.3), on, need),
+    soft: said(between(ink, ground, 0.3)),
     line: between(ink, ground, 0.8),
-    accentWords: readable(accent, on, need),
-    secondWords: readable(second, on, need),
+    accentWords: said(accent),
+    secondWords: said(second),
     onAccent: wordsOn(accent),
     onSecond: wordsOn(second),
     light: night > 0.6 ? 'night' : night > 0.25 && light === 'day' ? 'dusk' : light,
