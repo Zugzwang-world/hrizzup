@@ -1063,6 +1063,7 @@ it('has every call the builder is made of', () => {
       "page.versions",
       "print.make",
       "read.link",
+      "read.text",
       "steps.add",
       "steps.list",
       "steps.since",

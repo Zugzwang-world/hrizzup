@@ -10,6 +10,7 @@ The builder's two-day run, 28 to 30 December 2026. This lane brings the library'
 - **The trial** ([#264](https://github.com/Zugzwang-world/hrizzup/pull/264), closed on purpose): a quiet browser starts inside a Vercel function. The first picture takes 3.0 s, of which 1.8 s are the browser's start, the next ones 0.6 s, six at once 0.7 to 2.3 s, with 110 MB in use beside the browser. It draws three dimensions too, and reaches our own pages behind the previews' login. Its Linux has no letters but Latin ones and no emoji, so the photographer brings typefaces along.
 - **Staging's front gate** (`infra/vercel/firewall.json`): people's own AIs, chat apps that draw a link's preview, elements in their sealed frame (they send no cookies) and an iPhone's media reader can't show that they passed a bot challenge. Each is let through to exactly what it needs, with a limit of its own.
 - **The door for a person's own AI** (`docs/design/ai-door.md`, `product/web/lib/door/`), at `/api/v1/connect`: Claude or any app that speaks the Model Context Protocol comes in with a code and a tap of its person. It can read the page, find things for it, change it, ask and take back, and each change is on the person's screen within a second. It can't publish, read messages or reach another page. Phone numbers and mail addresses it is not told: a few words stand in their place, and the real ones come back where it writes those words. For an AI that can't come in, one text to copy and one place to paste its answer. A journey plays Claude's part on every pull request's preview (`product/web/e2e/journeys/studio-door.spec.ts`).
+- **Reading a link** (`docs/design/reading.md`, `product/web/lib/reader/`): somebody pastes an address, and `read.link` answers what the place says of itself, with up to three pictures that are files of the page already. Nothing is on the page before its owner taps it. `read.text` hands an element what stands at a public address. Only public `https`, every place a name leads to looked up and checked, 6 seconds, 2 MB, 20 an hour a person.
 
 ## Doing
 
@@ -17,7 +18,7 @@ The builder's two-day run, 28 to 30 December 2026. This lane brings the library'
 
 ## Next
 
-- Reading a link; print; trying to break it all.
+- Print; trying to break it all.
 
 ## Decisions
 
