@@ -11,7 +11,7 @@ type Where = { params: Promise<{ id: string; size: string }> };
 async function open(request: Request, { params }: Where, withBody: boolean): Promise<Response> {
   if (!studioEnabled()) return new Response(null, { status: 404 });
   const { id, size } = await params;
-  const file = await studio()?.files.open(id, size);
+  const file = await studio()?.files?.open(id, size);
   return file ? serve(file, request.headers.get('range'), withBody) : noFile();
 }
 

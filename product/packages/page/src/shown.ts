@@ -5,7 +5,7 @@ import { SHOWN_FACTS } from './own.ts';
 import { partsOf } from './path.ts';
 import type { Records } from './record.ts';
 import { type From, fillIn, fromsIn, isFrom, pouredIn, takeFrom } from './resolve.ts';
-import type { Facts, FileId, Json, Link, List, Page, Thing } from './types.ts';
+import type { Facts, FileId, Json, Link, List, Op, Page, Thing } from './types.ts';
 import { factsShown, recordOf } from './words.ts';
 
 /**
@@ -189,13 +189,18 @@ export function docsOf(page: Page): string[] {
   return idsIn(page, /^d_[A-Za-z0-9]{16}$/);
 }
 
+/** Every file and document these changes name. */
+export function namedIn(ops: readonly Op[]): string[] {
+  return idsIn(ops, /^[df]_[A-Za-z0-9]{16}$/);
+}
+
 function idsIn(value: unknown, sort: RegExp): string[] {
   const found = new Set<string>();
   const walk = (one: unknown) => {
     if (typeof one === 'string') {
       if (sort.test(one)) found.add(one);
     } else if (Array.isArray(one)) one.forEach(walk);
-    else if (isObject(one)) Object.values(one).forEach(walk);
+    else if (isObject(one)) Object.entries(one).flat().forEach(walk);
   };
   walk(value);
   return [...found].sort();

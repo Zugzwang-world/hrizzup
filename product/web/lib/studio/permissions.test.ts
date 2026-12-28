@@ -11,7 +11,7 @@ async function policies(env: Record<string, string>) {
       source,
       policy: headers.filter((one) => one.key === 'Permissions-Policy').map((one) => one.value),
     }))
-    .filter(({ policy }) => policy.length > 0); // an entry that sends something else says nothing about these
+    .filter(({ policy }) => policy.length > 0);
 }
 
 afterEach(() => vi.unstubAllEnvs());

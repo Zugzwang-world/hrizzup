@@ -21,6 +21,7 @@ type AnyCall = {
   in: z.ZodType;
   out: z.ZodType;
   may: May;
+  asksFirst?: true;
   run(context: Context, input: unknown): Promise<unknown>;
 };
 
@@ -65,7 +66,7 @@ export async function meOf(
 export async function handle(
   request: Request,
   name: string,
-  set: Studio | null = studio(),
+  given?: Studio | null,
 ): Promise<Response> {
   if (!studioEnabled()) return notFound();
   const found = Object.hasOwn(calls, name)
@@ -78,6 +79,7 @@ export async function handle(
   const body = await readBody(request);
   if (body === 'too-big') return no({ why: 'full', says: 'That is too much at once.' }, 413);
   if (body === 'broken') return no({ why: 'shape', says: "This can't be read." }, 400);
+  const set = given === undefined ? studio() : given;
   if (!set) return no(isNotHere());
 
   let cookie: string | undefined;
@@ -96,7 +98,7 @@ export async function handle(
     };
     const input = found.in.safeParse(body);
     if (!input.success) return no({ why: 'shape', says: sayWhere(input.error.issues[0]) });
-    await mayCall(found.may, context, input.data);
+    await mayCall(found, context, input.data);
     const out = await found.run(context, input.data);
     // A wrong answer is a mistake of ours: found here in development, never by a visitor.
     if (process.env.NODE_ENV !== 'production') found.out.parse(out);
@@ -119,7 +121,7 @@ const sayWhere = (issue: { path: PropertyKey[] } | undefined): string => {
   return at ? `This can't be read: ${at}.` : "This can't be read.";
 };
 
-async function mayCall(may: May, context: Context, input: unknown): Promise<void> {
+async function mayCall({ may, asksFirst }: AnyCall, context: Context, input: unknown) {
   if (may === 'anybody') return;
   const { me, store } = context;
   if (may !== 'owner' && me.account === null) {
@@ -129,8 +131,8 @@ async function mayCall(may: May, context: Context, input: unknown): Promise<void
     const pool = database();
     if (!pool || !(await isAdmin(pool, me.account as string))) throw isNotYours();
   }
-  if (may === 'owner' || may === 'signed-in-owner') {
-    await store.pages.get(me, (input as { id: string }).id);
+  if (!asksFirst && (may === 'owner' || may === 'signed-in-owner')) {
+    await store.pages.owns(me, (input as { id: string }).id);
   }
 }
 

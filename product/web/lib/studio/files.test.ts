@@ -3,9 +3,9 @@ import sharp from 'sharp';
 import { afterAll, beforeAll, describe, expect, it } from 'vitest';
 import { hexOf, labOf, strongest } from './colours.ts';
 import { look, type Opened, pieceOf, realOf, serve } from './files.ts';
-import { studioInFolder } from './testing.ts';
+import { type StudioTested, studioInFolder } from './testing.ts';
 
-let studio: ReturnType<typeof studioInFolder>;
+let studio: StudioTested;
 beforeAll(() => {
   studio = studioInFolder();
 });

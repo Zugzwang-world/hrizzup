@@ -136,7 +136,7 @@ const records: { [is in Own]: Omit<ElementRecord, 'key' | 'plug' | 'remix'> } = 
         options: [
           { name: 'wall', label: 'As a wall' },
           { name: 'two', label: 'Two beside each other' },
-          { name: 'strip', label: 'As a strip to swipe' },
+          { name: 'strip', label: 'In tall rows' },
           { name: 'one', label: 'One under another' },
         ],
         default: 'wall',

@@ -80,7 +80,7 @@ select is(
 );
 select is(identity._tidy(), '{"names_released": 0, "creations_cleared": 0}'::jsonb, 'a second run finds nothing');
 select is(
-  (select count(*)::integer from identity.usernames where state = 'reserved'), 165,
+  (select count(*)::integer from identity.usernames where state = 'reserved'), 169,
   'the reserved words were never touched'
 );
 
@@ -106,7 +106,7 @@ select is(
 );
 select is(
   (select array_agg(k order by k) from through_private, jsonb_object_keys(answer) k),
-  array['common', 'identity', 'media_expired', 'requests'],
+  array['common', 'identity', 'media_expired', 'requests', 'studio'],
   'beside the keys it always had'
 );
 

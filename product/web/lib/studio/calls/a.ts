@@ -5,6 +5,7 @@ import {
   fit as check,
   clean,
   docId,
+  docsOf,
   fileFactsSchema,
   fileId,
   filesOf,
@@ -13,6 +14,7 @@ import {
   type Link,
   linkId,
   linkSchema,
+  mended,
   newCode,
   newId,
   type Page,
@@ -32,15 +34,18 @@ import { FILE_BYTES, look, PERSON_BYTES } from '../files.ts';
 import { change, settle } from '../links.ts';
 import { isNameFree, nameToPublish } from '../names.ts';
 import { pageByCode, pageByName } from '../public.ts';
-import { Refusal, WHYS, type Why } from '../refusal.ts';
+import { isNotHere, Refusal, WHYS, type Why } from '../refusal.ts';
 import { addSteps, undoSteps } from '../steps.ts';
-import type { LinkRow, PageRow } from '../store.ts';
+import { type LinkRow, type PageRow, STEPS_OPENED } from '../store.ts';
+import { guestSchema } from './b.ts';
 import { type Context, define, later } from './define.ts';
 
 const id = pageId;
 const moment = z.string();
 const line = (most: number) => z.string().trim().min(1).max(most);
 const none = z.strictObject({});
+/** How much of the history comes in one piece. */
+const STEPS_LISTED = 200;
 const files = z.record(z.string(), fileFactsSchema);
 /** The page as it came. The check says in plain words what doesn't fit, which a schema can't. */
 const anyPage = z.custom<Page>((value) => typeof value === 'object' && value !== null);
@@ -144,14 +149,9 @@ const meeting = z.object({
   at: moment,
 });
 
-const addressOf = (context: Context, name: string | undefined) =>
-  name === undefined ? null : `${context.origin}/${name}`;
-
-/** Where a page stands, if this account has published it. */
-async function nameAt(context: Context, row: Pick<PageRow, 'id' | 'account'>) {
-  const at = row.account === null ? null : await context.store.live.of(row.account);
-  return at?.page === row.id ? at.name : undefined;
-}
+/** Where a page stands, if it is published. */
+const addressOf = ({ origin }: Context, { live }: Pick<PageRow, 'live'>) =>
+  live ? `${origin}/${live.name}` : null;
 
 /** A page's links with what is new settled in, the main one made the first time somebody asks. */
 async function linksOf(context: Context, row: PageRow, page: Page): Promise<LinkRow[]> {
@@ -172,10 +172,10 @@ async function linksOf(context: Context, row: PageRow, page: Page): Promise<Link
   return [...main, ...kept].map((one) => settle(one, page));
 }
 
-const viewOf = (context: Context, name: string | undefined, row: LinkRow) => {
+const viewOf = (context: Context, page: PageRow, row: LinkRow) => {
   const { known: _, ...link } = row;
   const address =
-    link.sort === 'main' ? addressOf(context, name) : `${context.origin}/link/${link.code}`;
+    link.sort === 'main' ? addressOf(context, page) : `${context.origin}/link/${link.code}`;
   return { ...link, address };
 };
 
@@ -184,13 +184,6 @@ async function linkOf(context: Context, page: string, link: string) {
   const found = (await context.store.links.list(context.me, page)).find((one) => one.id === link);
   if (!found) throw new Refusal('gone', 'This link is gone.');
   return { row, found };
-}
-
-/** Somebody else's steps can bring files the caller hasn't seen. */
-async function withFiles<T extends { page?: Page }>(context: Context, page: string, answer: T) {
-  return answer.page
-    ? { ...answer, files: await context.store.files.of(context.me, page) }
-    : answer;
 }
 
 export const a = {
@@ -203,14 +196,22 @@ export const a = {
     }),
     out: z.object({ id, rev: z.number(), page: pageSchema }),
     async run(context, { page, answers = null, sort = 'mine' }) {
-      const start = clean(page);
-      const known = await context.store.files.facts(filesOf(start));
+      const start = clean(mended(page));
+      const me = { ...context.me, secret: context.own() };
+      const known = await context.store.files.known(me, [
+        ...new Set([...filesOf(start), ...docsOf(start), ...(answers?.files ?? [])]),
+      ]);
       const stop = check(start, context.shelf, { files: { has: (one) => one in known } }).find(
         (one) => one.stop,
       );
       if (stop) throw new Refusal(stop.code as Why, stop.says);
-      const row = { id: newId('page'), page: start, started: answers, sort };
-      await context.store.pages.start({ ...context.me, secret: context.own() }, row);
+      if (docsOf(start).some((one) => !(one in known))) {
+        throw new Refusal('gone', 'A long text on this page is gone.');
+      }
+      // What they gave on the way in and stands nowhere yet is this page's too.
+      const files = (answers?.files ?? []).filter((one) => one in known);
+      const row = { id: newId('page'), page: start, started: mended(answers), sort, files };
+      await context.store.pages.start(me, row);
       return { id: row.id, rev: 0, page: start };
     },
   }),
@@ -220,23 +221,27 @@ export const a = {
     in: none,
     out: z.object({ pages: z.array(card) }),
     async run(context) {
-      const rows = await context.store.pages.list(context.me);
-      const pages = rows.map(async (row) => ({
+      const { store, me } = context;
+      // What this browser began before signing in goes with the person from now on.
+      if (me.account !== null && me.secret !== null) await store.pages.keep(me);
+      const rows = await store.pages.list(me);
+      const pages = rows.map((row) => ({
         id: row.id,
-        name: row.page.name,
-        kind: row.page.kind,
+        name: row.name,
+        kind: row.kind,
         sort: row.sort,
         rev: row.rev,
         touched: row.touched,
-        claimed: row.account !== null,
-        address: addressOf(context, await nameAt(context, row)),
+        claimed: row.isKept,
+        address: addressOf(context, row),
       }));
-      return { pages: await Promise.all(pages) };
+      return { pages };
     },
   }),
 
   'page.get': define({
     may: 'owner',
+    asksFirst: true,
     in: z.strictObject({ id }),
     out: z.object({
       id,
@@ -252,20 +257,20 @@ export const a = {
     }),
     async run(context, input) {
       const { store, me } = context;
-      const row = await store.pages.get(me, input.id);
-      // Whoever opens a draft keeps it for another two weeks.
+      const { row, steps } = await store.pages.open(me, input.id, STEPS_OPENED);
+      // Whoever opens a draft keeps it for as long again, and once they are signed in, on every machine of theirs.
       if (me.secret !== null) context.own();
-      const { steps } = await store.steps.list(me, input.id);
-      const own = await store.files.of(me, input.id);
+      const isTheirs = me.account !== null && me.secret !== null;
+      if (!row.isKept && isTheirs) await store.pages.keep(me);
       return {
         id: row.id,
         page: row.page,
         rev: row.rev,
-        steps: steps.filter((one) => one.n <= row.rev).slice(-100),
-        files: { ...(await store.files.facts(filesOf(row.page))), ...own },
+        steps,
+        files: row.files,
         stills: {},
-        address: addressOf(context, await nameAt(context, row)),
-        claimed: row.account !== null,
+        address: addressOf(context, row),
+        claimed: row.isKept || isTheirs,
         sort: row.sort,
       };
     },
@@ -273,6 +278,7 @@ export const a = {
 
   'steps.add': define({
     may: 'owner',
+    asksFirst: true,
     in: z.strictObject({
       id,
       base: z.number().int().min(0),
@@ -280,14 +286,13 @@ export const a = {
       steps: z.array(z.unknown()).max(500),
     }),
     out: added,
-    async run(context, { id: page, base, steps }) {
-      const { store, me, shelf } = context;
-      return withFiles(context, page, await addSteps(store, me, page, base, steps, shelf));
-    },
+    run: ({ store, me, shelf }, { id: page, base, steps }) =>
+      addSteps(store, me, page, base, steps, shelf),
   }),
 
   'steps.since': define({
     may: 'owner',
+    asksFirst: true,
     in: z.strictObject({ id, rev: z.number().int().min(0), screen: refSchema }),
     out: z.object({
       rev: z.number(),
@@ -296,51 +301,44 @@ export const a = {
       files: files.optional(),
       here: z.object({
         screens: z.number(),
-        ai: z.object({ name: z.string(), doing: z.string() }).optional(),
+        ai: guestSchema.optional(),
       }),
     }),
     async run(context, input) {
       const { store, me } = context;
+      const news = await store.steps.since(me, input.id, input.rev);
       const here = await store.presence.seen(me, input.id, input.screen);
-      const row = await store.pages.get(me, input.id);
-      if (row.rev === input.rev) return { rev: row.rev, steps: [], here };
-      const steps = await store.steps.since(me, input.id, input.rev);
-      const answer = steps
-        ? { rev: steps.at(-1)?.n ?? row.rev, steps }
-        : { rev: row.rev, steps: [], page: row.page };
-      return { ...answer, here, files: await store.files.of(me, input.id) };
+      if (news.rev === input.rev) return { rev: news.rev, steps: [], here };
+      return { ...news, here };
     },
   }),
 
+  /** The history. Any moment of it is the page as it is now, taken back step by step with each one's `back`. */
   'steps.list': define({
     may: 'owner',
+    asksFirst: true,
     in: z.strictObject({ id, before: z.number().int().optional() }),
     out: z.object({
       /** Up to 200, oldest first. */
       steps: z.array(step),
-      /** The page as it was before the first of all, when that one is here. */
-      start: pageSchema.optional(),
+      /** The number of the oldest that is still kept: no more come before it. */
+      oldest: z.number().nullable(),
     }),
-    async run({ store, me }, input) {
-      const { first, steps } = await store.steps.list(me, input.id);
-      const until = steps.filter((one) => input.before === undefined || one.n < input.before);
-      const some = until.slice(-200);
-      return { steps: some, ...(some.length === until.length ? { start: first } : {}) };
-    },
+    run: ({ store, me }, input) =>
+      store.steps.list(me, input.id, input.before ?? null, STEPS_LISTED),
   }),
 
   'steps.undo': define({
     may: 'owner',
+    asksFirst: true,
     in: z.union([
       z.strictObject({ id, base: z.number().int().min(0), n: z.number().int().min(1) }),
       z.strictObject({ id, base: z.number().int().min(0), of: refSchema }),
       z.strictObject({ id, base: z.number().int().min(0), ai: z.literal(true) }),
     ]),
     out: added,
-    async run(context, { id: page, base, ...which }) {
-      const { store, me, shelf } = context;
-      return withFiles(context, page, await undoSteps(store, me, page, base, which, shelf));
-    },
+    run: ({ store, me, shelf }, { id: page, base, ...which }) =>
+      undoSteps(store, me, page, base, which, shelf),
   }),
 
   'files.send': define({
@@ -356,16 +354,17 @@ export const a = {
       /** Where the browser puts the bytes, with exactly these headers. */
       put: z.object({ url: z.string(), headers: z.record(z.string(), z.string()) }),
     }),
-    async run({ store, me }, input) {
+    async run({ store, me, files: shelf }, input) {
+      if (!shelf) throw isNotHere();
       if (input.bytes > FILE_BYTES) throw new Refusal('full', 'A file can weigh 20 MB.');
-      const here = Object.values(await store.files.of(me, input.id));
+      const here = Object.values((await store.pages.get(me, input.id)).files);
       const all = here.reduce((sum, one) => sum + one.bytes, input.bytes);
       if (all > PERSON_BYTES) {
         throw new Refusal('full', 'Your files weigh 100 MB together. Take one off first.');
       }
       const file = newId('file');
       const { id: page, sort, bytes, type } = input;
-      await store.files.add(me, { id: file, page, sort, bytes, type });
+      await store.files.add(me, { id: file, page, sort, bytes });
       return { file, put: { url: `/api/studio/put/${file}`, headers: { 'Content-Type': type } } };
     },
   }),
@@ -375,12 +374,13 @@ export const a = {
     in: z.strictObject({ id, file: fileId }),
     out: z.object({ file: fileFactsSchema }),
     async run({ store, me, files: shelf }, input) {
-      const row = await store.files.get(me, input.file);
-      if (row.page !== input.id) throw new Refusal('gone', 'This file is gone.');
+      if (!shelf) throw isNotHere();
+      const row = (await store.files.known(me, [input.file]))[input.file];
+      if (!row || row.sort === 'doc') throw new Refusal('gone', 'This file is gone.');
       if (row.facts) return { file: row.facts };
       const facts = await look(shelf, row.id, row.sort);
-      await store.files.here(me, row.id, facts);
-      return { file: facts };
+      const at = { id: row.id, page: input.id };
+      return { file: await store.files.here(me, at, facts, [`studio/${row.id}/all`]) };
     },
   }),
 
@@ -435,7 +435,9 @@ export const a = {
       const had = await store.live.of(account);
       const name = await nameToPublish(store, input.name ?? had?.name ?? row.page.name, account);
       const page = withoutEmpty(row.page, shelf);
-      const used = await store.files.facts(filesOf(page));
+      const used = Object.fromEntries(
+        filesOf(page).flatMap((one) => (row.files[one] ? [[one, row.files[one]]] : [])),
+      );
       const stop = check(page, shelf, { files: { has: (one) => one in used } }).find(
         (one) => one.stop,
       );
@@ -470,12 +472,9 @@ export const a = {
     }),
     async run({ store, me }, input) {
       const row = await store.pages.get(me, input.id);
-      const at = row.account === null ? null : await store.live.of(row.account);
       const versions = await store.versions.list(me, input.id);
       return {
-        versions: versions
-          .map((one) => ({ ...one, live: at?.page === row.id && at.v === one.v }))
-          .reverse(),
+        versions: versions.map((one) => ({ ...one, live: row.live?.v === one.v })).reverse(),
       };
     },
   }),
@@ -500,8 +499,7 @@ export const a = {
         ops: [op],
         by: { who: 'hand' },
       }));
-      const done = await addSteps(store, me, input.id, input.base, steps, shelf, { isOurs: true });
-      return withFiles(context, input.id, done);
+      return addSteps(store, me, input.id, input.base, steps, shelf, { isOurs: true });
     },
   }),
 
@@ -651,8 +649,7 @@ export const a = {
       const links = await linksOf(context, row, row.page);
       // From now on the owner has seen what is new, so it is only shown when they say so.
       for (const link of links) await store.links.put(me, input.id, link);
-      const name = await nameAt(context, row);
-      return { links: links.map((link) => viewOf(context, name, link)) };
+      return { links: links.map((link) => viewOf(context, row, link)) };
     },
   }),
 
@@ -685,7 +682,7 @@ export const a = {
         fresh: [],
       };
       await store.links.put(me, input.id, link);
-      return { link: viewOf(context, await nameAt(context, row), link) };
+      return { link: viewOf(context, row, link) };
     },
   }),
 
@@ -711,7 +708,7 @@ export const a = {
       }
       const next = { ...change(found, row.page, to), ...(renew ? { code: newCode() } : {}) };
       await context.store.links.put(context.me, page, next);
-      return { link: viewOf(context, await nameAt(context, row), next) };
+      return { link: viewOf(context, row, next) };
     },
   }),
 
