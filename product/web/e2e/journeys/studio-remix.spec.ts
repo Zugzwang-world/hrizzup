@@ -1,5 +1,6 @@
 import { createHash } from 'node:crypto';
 import { type Locator, type Page, expect as soon, test } from '@playwright/test';
+import { keepPreviewToolbarOff } from '../support/watch.ts';
 import { phone } from './phone.ts';
 
 // A preview that nobody has opened yet takes its time.
@@ -18,6 +19,8 @@ test.skip(
   () => process.env.SCREEN_CHECK_ENVIRONMENT === 'production',
   "The builder doesn't exist on production until launch",
 );
+// On a phone the handle of Vercel's toolbar can lie on a button of ours.
+test.beforeEach(({ context }) => keepPreviewToolbarOff(context));
 
 const sheet = (page: Page) => page.locator('[data-mode="edit"]');
 const drawer = (page: Page) => page.getByRole('dialog');

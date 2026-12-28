@@ -1,5 +1,6 @@
 import { expect, type Page, test } from '@playwright/test';
 import { layoutProblems } from '../layout.ts';
+import { keepPreviewToolbarOff } from '../support/watch.ts';
 import { phone } from './phone.ts';
 
 /**
@@ -11,6 +12,8 @@ test.skip(
   () => process.env.SCREEN_CHECK_ENVIRONMENT === 'production',
   "The sandbox doesn't exist on production",
 );
+// On a phone the handle of Vercel's toolbar can lie on a button of ours.
+test.beforeEach(({ context }) => keepPreviewToolbarOff(context));
 
 const sheet = (page: Page) => page.locator('.hz-sheet[data-mode="edit"]');
 const steps = (page: Page) => page.getByTestId('mix-steps');
