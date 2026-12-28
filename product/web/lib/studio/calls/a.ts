@@ -35,6 +35,7 @@ import { pageByCode, pageByName } from '../public.ts';
 import { Refusal, WHYS, type Why } from '../refusal.ts';
 import { addSteps, undoSteps } from '../steps.ts';
 import type { LinkRow, PageRow } from '../store.ts';
+import { guestSchema } from './b.ts';
 import { type Context, define, later } from './define.ts';
 
 const id = pageId;
@@ -296,7 +297,7 @@ export const a = {
       files: files.optional(),
       here: z.object({
         screens: z.number(),
-        ai: z.object({ name: z.string(), doing: z.string() }).optional(),
+        ai: guestSchema.optional(),
       }),
     }),
     async run(context, input) {
