@@ -9,7 +9,7 @@ import type { Purge } from '@/lib/identity/purge.ts';
 import { localDatabaseOrThrow } from '@/lib/social/local-database.ts';
 import type { Caller, Done } from './call.ts';
 import type { CallName } from './calls/index.ts';
-import { type FileShelf, filesIn } from './files.ts';
+import { folderPlace, type Place } from './files.ts';
 import { handle } from './handle.ts';
 import type { Studio } from './server.ts';
 import type { Me, Store } from './store.ts';
@@ -17,7 +17,7 @@ import { databaseStore } from './store-database.ts';
 import { memoryStore } from './store-memory.ts';
 
 type Tested = Studio & {
-  files: FileShelf;
+  files: Place;
   /** What visitors' copies were cleared of, in order. */
   cleared: Purge[];
 };
@@ -96,7 +96,7 @@ export async function studioInDatabase(url: string, shelf: Records = empty): Pro
   };
   const open = (): Tested => ({
     store: real(),
-    files: filesIn(join(folder, 'files')),
+    files: folderPlace(join(folder, 'files')),
     shelf,
     ...clearing(),
     isStandIn: true,
@@ -119,7 +119,7 @@ export function studioInFolder(shelf: Records = empty): StudioTested {
   const folder = mkdtempSync(join(tmpdir(), 'hz-studio-'));
   const open = (): Tested => ({
     store: memoryStore(folder),
-    files: filesIn(join(folder, 'files')),
+    files: folderPlace(join(folder, 'files')),
     shelf,
     ...clearing(),
     isStandIn: true,

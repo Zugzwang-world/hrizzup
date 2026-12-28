@@ -78,8 +78,10 @@ async function main() {
   })
     .jpeg()
     .toBuffer();
-  const { file, put } = await owner.call('files.send', {
+  const file = newId('file');
+  const { put } = await owner.call('files.send', {
     id,
+    file,
     sort: 'picture',
     bytes: picture.byteLength,
     type: 'image/jpeg',

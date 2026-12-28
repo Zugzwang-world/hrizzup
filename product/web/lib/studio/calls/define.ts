@@ -20,6 +20,8 @@ export type Context = Studio & {
   own(): string;
   /** `https://…` of this site, for addresses people copy. */
   origin: string;
+  /** Where the call comes from (`visitor`), for what one place may do only so often. */
+  from: string;
 };
 
 export type Call<I extends z.ZodType, O extends z.ZodType> = {

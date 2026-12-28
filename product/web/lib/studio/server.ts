@@ -1,20 +1,20 @@
-import { join } from 'node:path';
 import type { Records } from '@hrizzup/page';
 import { shelf } from '@hrizzup/shelf/all';
 import { database } from '@/lib/db.ts';
 import { currentEnvironment } from '@/lib/env.ts';
 import type { Purge } from '@/lib/identity/purge.ts';
 import { clearPages } from './clear.ts';
-import { type FileShelf, filesIn } from './files.ts';
+import { filesPlace, folderPlace, type Place } from './files.ts';
+import { folderOf } from './objects.ts';
 import { redisPresence } from './presence.ts';
 import type { Store } from './store.ts';
 import { databaseStore } from './store-database.ts';
 import { memoryStore } from './store-memory.ts';
 
-/** What the builder's server side works on. `files` is null where there is no place for them yet. */
+/** What the builder's server side works on. `files` is null where the bucket's keys are missing. */
 export type Studio = {
   store: Store;
-  files: FileShelf | null;
+  files: Place | null;
   shelf: Records;
   /** Clears what visitors were given before a change; whether they see it now. */
   clear(purge: Purge): Promise<boolean>;
@@ -35,7 +35,7 @@ export function studio(env: Env = process.env): Studio | null {
     if (!pool) return null;
     real ??= {
       store: databaseStore(pool, redisPresence(env)),
-      files: null,
+      files: filesPlace(env),
       shelf,
       clear: clearPages,
       isStandIn: false,
@@ -43,12 +43,12 @@ export function studio(env: Env = process.env): Studio | null {
     return real;
   }
   const folder = env.STUDIO_DIR ?? '/tmp/hz-studio';
-  const files = env.FILES_DIR ?? join(/* turbopackIgnore: true */ folder, 'files');
+  const files = folderOf(env);
   const at = `${folder} ${files}`;
   if (held.hzStudio?.at !== at) {
     const made = {
       store: memoryStore(folder),
-      files: filesIn(files),
+      files: folderPlace(files),
       shelf,
       clear: clearPages,
       isStandIn: true,

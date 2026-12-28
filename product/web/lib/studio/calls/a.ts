@@ -6,7 +6,6 @@ import {
   docId,
   docsOf,
   fileFactsSchema,
-  fileId,
   filesOf,
   type Json,
   jsonSchema,
@@ -29,11 +28,10 @@ import {
   withoutEmpty,
 } from '@hrizzup/page';
 import { z } from 'zod';
-import { FILE_BYTES, look, PERSON_BYTES } from '../files.ts';
 import { linkSeen } from '../links.ts';
 import { isNameFree, nameToPublish } from '../names.ts';
 import { pageByCode, pageByName } from '../public.ts';
-import { isNotHere, Refusal, WHYS, type Why } from '../refusal.ts';
+import { Refusal, WHYS, type Why } from '../refusal.ts';
 import { addSteps, bringBack, undoSteps } from '../steps.ts';
 import { type PageRow, STEPS_OPENED, type Version } from '../store.ts';
 import { guestSchema } from './b.ts';
@@ -43,6 +41,9 @@ const id = pageId;
 const moment = z.string();
 const line = (most: number) => z.string().transform(oneLine).pipe(z.string().min(1).max(most));
 const none = z.strictObject({});
+/** Nobody opens a page with a hole in it. */
+const ON_ITS_WAY =
+  "A photo or sound on this page hasn't arrived yet. Give it a moment, or send it again.";
 /** How much of the history comes in one piece. */
 const STEPS_LISTED = 200;
 const files = z.record(z.string(), fileFactsSchema);
@@ -173,7 +174,7 @@ async function mayBeSeen({ store, me, shelf }: Context, row: PageRow) {
   if (missing.length > 0) {
     const coming = Object.values(await store.files.known(me, missing));
     if (coming.some((one) => one.state === 'coming')) {
-      throw new Refusal('busy', 'A photo is still on its way. Publish again in a moment.');
+      throw new Refusal('busy', ON_ITS_WAY);
     }
   }
   const page = withoutEmpty(row.page, shelf);
@@ -342,49 +343,6 @@ export const a = {
       undoSteps(store, me, page, base, which, shelf),
   }),
 
-  'files.send': define({
-    may: 'owner',
-    in: z.strictObject({
-      id,
-      sort: z.enum(['picture', 'cut', 'ink', 'sound', 'model']),
-      bytes: z.number().int().min(1),
-      type: z.string().max(100),
-    }),
-    out: z.object({
-      file: fileId,
-      /** Where the browser puts the bytes, with exactly these headers. */
-      put: z.object({ url: z.string(), headers: z.record(z.string(), z.string()) }),
-    }),
-    async run({ store, me, files: shelf }, input) {
-      if (!shelf) throw isNotHere();
-      if (input.bytes > FILE_BYTES) throw new Refusal('full', 'A file can weigh 20 MB.');
-      const here = Object.values((await store.pages.get(me, input.id)).files);
-      const all = here.reduce((sum, one) => sum + one.bytes, input.bytes);
-      if (all > PERSON_BYTES) {
-        throw new Refusal('full', 'Your files weigh 100 MB together. Take one off first.');
-      }
-      const file = newId('file');
-      const { id: page, sort, bytes, type } = input;
-      await store.files.add(me, { id: file, page, sort, bytes });
-      return { file, put: { url: `/api/studio/put/${file}`, headers: { 'Content-Type': type } } };
-    },
-  }),
-
-  'files.done': define({
-    may: 'owner',
-    in: z.strictObject({ id, file: fileId }),
-    out: z.object({ file: fileFactsSchema }),
-    async run({ store, me, files: shelf }, input) {
-      if (!shelf) throw isNotHere();
-      const row = (await store.files.known(me, [input.file]))[input.file];
-      if (!row || row.sort === 'doc') throw new Refusal('gone', 'This file is gone.');
-      if (row.facts) return { file: row.facts };
-      const facts = await look(shelf, row.id, row.sort);
-      const at = { id: row.id, page: input.id };
-      return { file: await store.files.here(me, at, facts, [`studio/${row.id}/all`]) };
-    },
-  }),
-
   'docs.add': define({
     may: 'owner',
     in: z.strictObject({ id, body: jsonSchema }),
@@ -405,25 +363,6 @@ export const a = {
     out: z.object({ body: jsonSchema }),
     run: async ({ store, me }, input) => ({ body: await store.docs.get(me, input.doc) }),
   }),
-
-  'read.link': later(
-    'owner',
-    z.strictObject({ id, to: z.string().max(2000) }),
-    z.object({
-      sort: z.enum(['song', 'film', 'shop', 'place', 'words', 'picture']),
-      title: z.string(),
-      by: z.string().optional(),
-      words: z.string().optional(),
-      pictures: z.array(z.string()),
-      player: z.string().optional(),
-    }),
-  ),
-
-  'stills.want': later(
-    'owner',
-    z.strictObject({ id }),
-    z.object({ stills: z.record(z.string(), z.string()), coming: z.array(thingId) }),
-  ),
 
   'page.publish': define({
     may: 'signed-in-owner',
@@ -575,19 +514,6 @@ export const a = {
     z.object({ code: z.string(), address: z.string(), ends: moment }),
   ),
   'page.take': later('signed-in', z.strictObject({ code }), z.object({ id })),
-
-  'ai.invite': later(
-    'owner',
-    z.strictObject({ id }),
-    z.object({ code: z.string(), ends: moment, door: z.string() }),
-  ),
-  'ai.let': later('owner', z.strictObject({ id, in: z.boolean() }), none),
-  'ai.end': later('owner', z.strictObject({ id }), none),
-  'ai.paste': later(
-    'owner',
-    z.strictObject({ id, base: z.number().int().min(0), text: z.string().max(200_000) }),
-    added.extend({ unread: z.array(z.string()) }),
-  ),
 
   'talk.send': later(
     'anybody',
@@ -806,15 +732,4 @@ export const a = {
     z.object({ meeting }),
   ),
   'meet.away': later('signed-in', z.strictObject({ meeting: z.string().max(80) }), none),
-
-  'print.make': later(
-    'owner',
-    z.strictObject({
-      id,
-      link: linkId.optional(),
-      what: z.enum(['flyer', 'cards', 'share']),
-      turn: z.number().int().optional(),
-    }),
-    z.object({ pdf: z.string().nullable(), picture: z.string() }),
-  ),
 } as const;

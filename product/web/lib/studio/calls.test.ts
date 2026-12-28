@@ -13,6 +13,7 @@ import sharp from 'sharp';
 import { afterEach, beforeEach, describe, expect, it, vi } from 'vitest';
 import { calls } from './calls/index.ts';
 import { DRAFT_COOKIE, handle, hashOf } from './handle.ts';
+import { Refusal } from './refusal.ts';
 import {
   asked,
   browserOn,
@@ -163,7 +164,13 @@ describe('a page', () => {
       other.call('steps.since', { id, rev: 0, screen: 's_screen00' }),
       other.call('steps.list', { id }),
       other.call('steps.undo', { id, base: 0, n: 1 }),
-      other.call('files.send', { id, sort: 'picture', bytes: 1, type: 'image/png' }),
+      other.call('files.send', {
+        id,
+        file: newId('file'),
+        sort: 'picture',
+        bytes: 1,
+        type: 'image/png',
+      }),
       other.call('docs.add', { id, body: {} }),
       other.call('links.list', { id }),
       other.call('links.make', { id, name: 'Mine', show: [], hide: [] }),
@@ -406,46 +413,179 @@ describe('steps', () => {
 });
 
 describe('files and long texts', () => {
+  const photo = (background = '#c02020') =>
+    sharp({ create: { width: 40, height: 20, channels: 3, background } })
+      .png()
+      .toBuffer();
+  const picture = (file: string, at = newId('thing')) => ({
+    ...thing(at, '', 200),
+    is: 'own/picture',
+    fill: { picture: file },
+  });
+  const put = (file: string) => step([{ do: 'add', in: 'things', one: picture(file) }]);
+  const ask = (file = newId('file')) => ({
+    file,
+    sort: 'picture' as const,
+    bytes: 100,
+    type: 'image/png',
+  });
+
   it('takes a picture that is really there, and only for its page', async () => {
     const { call, id } = await begun();
-    const ask = { id, sort: 'picture' as const, bytes: 100, type: 'image/png' };
-    const { file, put } = good(await call('files.send', ask));
-    expect(put).toEqual({
+    const file = newId('file');
+    const answer = good(await call('files.send', { id, ...ask(file) }));
+    expect(answer.put).toEqual({
       url: `/api/studio/put/${file}`,
       headers: { 'Content-Type': 'image/png' },
     });
+    // The same file again is the same file.
+    expect(good(await call('files.send', { id, ...ask(file) }))).toEqual(answer);
     expect(await no(call('files.done', { id, file }))).toBe('gone');
-    const bytes = await sharp({
-      create: { width: 40, height: 20, channels: 3, background: '#c02020' },
-    })
-      .png()
-      .toBuffer();
-    await studio.set.files.take(file, bytes);
+    await studio.set.files.inbox.take?.(file, await photo());
     const { file: facts } = good(await call('files.done', { id, file }));
     expect(facts).toMatchObject({ id: file, sort: 'picture', wide: 40, tall: 20 });
     expect(good(await call('files.done', { id, file })).file).toEqual(facts);
 
-    const picture = { ...thing('t_third000', '', 200), is: 'own/picture', fill: { file } };
-    const lost = { ...picture, id: 't_lostlost', fill: { file: newId('file') } };
-    const answer = good(
-      await call('steps.add', {
-        id,
-        base: 0,
-        steps: [
-          step([{ do: 'add', in: 'things', one: picture }]),
-          step([{ do: 'add', in: 'things', one: lost }]),
-        ],
-      }),
-    );
-    expect(answer.refused).toHaveLength(1);
+    const steps = [put(file), put(newId('file'))];
+    expect(good(await call('steps.add', { id, base: 0, steps })).refused).toHaveLength(1);
     expect(good(await call('page.get', { id })).files).toEqual({ [file]: facts });
-    expect(await no(browserOn(studio.set).call('files.done', { id, file }))).toBe('not-yours');
+
+    const other = browserOn(studio.set);
+    expect(await no(other.call('files.done', { id, file }))).toBe('not-yours');
+    expect(await no(other.call('files.done', { id: null, file }))).toBe('gone');
+    const { id: theirs } = good(await other.call('page.start', { page: start() }));
+    expect(await no(other.call('files.done', { id: theirs, file }))).toBe('gone');
+    expect(await no(other.call('files.send', { id: theirs, ...ask(file) }))).toBe('gone');
+    const taken = await other.call('steps.add', { id: theirs, base: 0, steps: [put(file)] });
+    expect(good(taken).refused).toHaveLength(1);
   });
 
-  it('takes no file over 20 MB, and no more than 100 MB together', async () => {
+  it('lets a photo stand on the page before it has travelled', async () => {
     const { call, id } = await begun();
-    const ask = { id, sort: 'picture' as const, type: 'image/png' };
-    expect(await no(call('files.send', { ...ask, bytes: 20 * 1024 * 1024 + 1 }))).toBe('full');
+    const file = newId('file');
+    good(await call('files.send', { id, ...ask(file) }));
+    const added = good(await call('steps.add', { id, base: 0, steps: [put(file)] }));
+    expect([added.refused, added.files ?? {}]).toEqual([[], {}]);
+    expect(good(await call('page.get', { id })).files).toEqual({});
+    await studio.set.files.inbox.take?.(file, await photo());
+    const { file: facts } = good(await call('files.done', { id, file }));
+    expect(good(await call('page.get', { id })).files).toEqual({ [file]: facts });
+  });
+
+  it.skipIf(isOnDatabase)('publishes no page with a photo still on its way', async () => {
+    const { call, id } = await begun();
+    const file = newId('file');
+    good(await call('files.send', { id, ...ask(file) }));
+    good(await call('steps.add', { id, base: 0, steps: [put(file)] }));
+    expect(await no(call('page.publish', { id, name: 'ada' }))).toBe('busy');
+    await studio.set.files.inbox.take?.(file, await photo());
+    const { file: facts } = good(await call('files.done', { id, file }));
+    good(await call('page.publish', { id, name: 'ada' }));
+    const { files } = good(await browserOn(studio.set).call('page.read', { name: 'ada' }));
+    expect(files).toEqual({ [file]: facts });
+  });
+
+  it('takes photos before there is a page, and the page takes them with it', async () => {
+    const browser = browserOn(studio.set);
+    const [kept, left] = [newId('file'), newId('file')];
+    for (const file of [kept, left]) {
+      good(await browser.call('files.send', { id: null, ...ask(file) }));
+      await studio.set.files.inbox.take?.(file, await photo());
+      good(await browser.call('files.done', { id: null, file }));
+    }
+    const page = start();
+    page.things.push(clean({ ...page, things: [picture(kept)] }).things[0] as never);
+    expect(await no(browserOn(studio.set).call('page.start', { page }))).toBe('gone');
+    const { id } = good(await browser.call('page.start', { page }));
+    expect(Object.keys(good(await browser.call('page.get', { id })).files)).toEqual([kept]);
+    const { refused } = good(await browser.call('steps.add', { id, base: 0, steps: [put(left)] }));
+    expect(refused).toEqual([]);
+    expect(Object.keys(good(await browser.call('page.get', { id })).files).sort()).toEqual(
+      [kept, left].sort(),
+    );
+    // Everything is still there after the server has started again.
+    const again = browserOn(studio.open(), Object.fromEntries(browser.jar));
+    expect(Object.keys(good(await again.call('page.get', { id })).files)).toHaveLength(2);
+  });
+
+  it('takes no file over 20 MB, no more than 100 MB together, and 40 without a page', async () => {
+    const { call, id } = await begun();
+    const mb = 1024 * 1024;
+    const send = (bytes: number, page: string | null = id) =>
+      call('files.send', { ...ask(), id: page, bytes });
+    expect(await no(send(20 * mb + 1))).toBe('full');
+    for (let n = 0; n < 5; n++) good(await send(20 * mb));
+    expect(await no(send(1))).toBe('full');
+    const waits = browserOn(studio.set);
+    for (let n = 0; n < 40; n++) good(await waits.call('files.send', { id: null, ...ask() }));
+    expect(await no(waits.call('files.send', { id: null, ...ask() }))).toBe('full');
+  });
+
+  it('answers the same when it is asked twice at once, and keeps one look of it', async () => {
+    const { call, id } = await begun();
+    const file = newId('file');
+    good(await call('files.send', { id, ...ask(file) }));
+    await studio.set.files.inbox.take?.(file, await photo());
+    const answers = await Promise.all([1, 2, 3].map(() => call('files.done', { id, file })));
+    const [first] = answers.map((one) => good(one).file);
+    expect(answers.map((one) => good(one).file)).toEqual([first, first, first]);
+    const left = await studio.set.files.objects.list(`studio/${file}/`);
+    expect([...left.keys()]).toEqual([`studio/${file}/${first?.url.split('/').at(-1)}`]);
+  });
+
+  it('finishes a file somebody else took from the inbox in the meantime', async () => {
+    const { call, id } = await begun();
+    const file = newId('file');
+    good(await call('files.send', { id, ...ask(file) }));
+    await studio.set.files.inbox.take?.(file, await photo());
+    const { inbox } = studio.set.files;
+    const taken = inbox.taken;
+    let facts: unknown;
+    vi.spyOn(inbox, 'taken').mockImplementationOnce(async () => {
+      inbox.taken = taken;
+      facts = good(await call('files.done', { id, file })).file;
+      return null;
+    });
+    expect(good(await call('files.done', { id, file })).file).toEqual(facts);
+  });
+
+  it('hands a photo over to the page that begins while it is looked at', async () => {
+    const browser = browserOn(studio.set);
+    const file = newId('file');
+    good(await browser.call('files.send', { id: null, ...ask(file) }));
+    await studio.set.files.inbox.take?.(file, await photo());
+    const { files } = studio.set.store;
+    const here = files.here;
+    let id = '';
+    vi.spyOn(files, 'here').mockImplementationOnce(async (...args) => {
+      const page = start();
+      page.things.push(clean({ ...page, things: [picture(file)] }).things[0] as never);
+      id = good(await browser.call('page.start', { page })).id;
+      good(await browser.call('files.done', { id, file }));
+      return here(...args);
+    });
+    // The page has finished it already, so whoever asked first gets that.
+    const { file: facts } = good(await browser.call('files.done', { id: null, file }));
+    expect(good(await browser.call('page.get', { id })).files).toEqual({ [file]: facts });
+    const left = await studio.set.files.objects.list(`studio/${file}/`);
+    expect([...left.keys()]).toEqual([`studio/${file}/${facts.url.split('/').at(-1)}`]);
+
+    const later = newId('file');
+    good(await browser.call('files.send', { id: null, ...ask(later) }));
+    await studio.set.files.inbox.take?.(later, await photo());
+    good(await browser.call('steps.add', { id, base: 0, steps: [put(later)] }));
+    expect(await no(browser.call('files.done', { id: null, file: later }))).toBe('busy');
+    good(await browser.call('files.done', { id, file: later }));
+  });
+
+  it('leaves nothing of a file whose page went while it was looked at', async () => {
+    const { call, id } = await begun();
+    const file = newId('file');
+    good(await call('files.send', { id, ...ask(file) }));
+    await studio.set.files.inbox.take?.(file, await photo());
+    vi.spyOn(studio.set.store.files, 'here').mockRejectedValue(new Refusal('gone', 'It went.'));
+    expect(await no(call('files.done', { id, file }))).toBe('gone');
+    expect(await studio.set.files.objects.list(`studio/${file}/`)).toEqual(new Map());
   });
 
   it.skipIf(isOnDatabase)(
@@ -561,9 +701,8 @@ describe('publishing', () => {
 
   it('waits for a photo that is still on its way', async () => {
     const { call, id } = await begun();
-    const { file } = good(
-      await call('files.send', { id, sort: 'picture', bytes: 10, type: 'image/png' }),
-    );
+    const file = newId('file');
+    good(await call('files.send', { id, file, sort: 'picture', bytes: 10, type: 'image/png' }));
     const one = { ...thing('t_photo000', '', 200), is: 'own/picture', fill: { file, says: '' } };
     const steps = [step([{ do: 'add', in: 'things', one }])];
     expect(good(await call('steps.add', { id, base: 0, steps })).refused).toEqual([]);
@@ -611,9 +750,10 @@ describe('publishing', () => {
       .toBuffer();
     const sent = [];
     for (const at of [1, 2]) {
-      const ask = { id, sort: 'picture' as const, bytes: bytes.length, type: 'image/png' };
-      const { file } = good(await call('files.send', ask));
-      await studio.set.files.take(file, bytes);
+      const file = newId('file');
+      const ask = { id, file, sort: 'picture' as const, bytes: bytes.length, type: 'image/png' };
+      good(await call('files.send', ask));
+      await studio.set.files.inbox.take?.(file, bytes);
       good(await call('files.done', { id, file }));
       const one = {
         ...thing(`t_photo00${at}`, '', 200 * at),
