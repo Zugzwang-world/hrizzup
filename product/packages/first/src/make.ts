@@ -12,10 +12,11 @@ import {
 } from '@hrizzup/page';
 import type { Card } from '@hrizzup/shelf';
 import { type Chance, chanceOf } from './chance.ts';
-import { able, type Chosen, filled, fillers } from './elements.ts';
+import { dressed } from './dress.ts';
+import { able, type Chosen, filled, fillers, showsLarge } from './elements.ts';
 import { LOOKS, painted, type WrittenLook } from './looks.ts';
-import { type Making, PARTS, type Part, type PartName } from './parts.ts';
-import { faults, flows, quiet, wrong } from './rules.ts';
+import { ground, type Making, PARTS, type Part, type PartName } from './parts.ts';
+import { EDGE, faults, flows, quiet, wrong } from './rules.ts';
 import { SHAPES, type Shape } from './shapes.ts';
 import { type Stuff, stuffOf } from './stuff.ts';
 
@@ -36,7 +37,7 @@ export type Made = {
 
 type Plan = { shape: Shape; look: WrittenLook; colours: Look['colours'] };
 
-const TRIES = 60;
+const TRIES = 40;
 
 /** Three plans that differ in shape, in opening, in the side of their colours and in typeface. No look comes back while there is a new one. */
 function plans(stuff: Stuff, person: string, round: number): Plan[] {
@@ -58,12 +59,13 @@ function plans(stuff: Stuff, person: string, round: number): Plan[] {
       // one of the three wears the colours of their own photograph
       const own = paint && i === (at + 1) % 3 ? paint : null;
       const side = own?.side ?? sides[(at + i) % sides.length];
-      const free = looks.filter(
+      const right = looks.filter(
         (one) =>
-          !gone.has(one.id) &&
           !three.some((other) => other.look.text === one.text) &&
           !(made(one) && (three.some((other) => made(other.look)) || !takesLetters(stuff))),
       );
+      const unseen = right.filter((one) => !gone.has(one.id));
+      const free = unseen.length > 0 ? unseen : right;
       const fresh = free.filter((one) => !three.some((other) => other.look.side === one.side));
       const look = (free.find((one) => one.side === side) ?? fresh[0] ?? free[0]) as WrittenLook;
       gone.add(look.id);
@@ -110,18 +112,16 @@ function lay(
   not: ReadonlySet<string>,
   chance: Chance,
 ): Making {
+  const may = able(
+    stuff,
+    cards.filter((card) => !not.has(card.key)),
+  );
   const m: Making = {
     stuff,
     made: made(look),
     lean: Boolean(shape.lean),
-    least: leastFor(
-      shape,
-      stuff,
-      able(
-        stuff,
-        cards.filter((card) => !not.has(card.key)),
-      ),
-    ),
+    able: may,
+    least: leastFor(shape, stuff, may),
     kept: stuff.loves.length > 1 && chance.next() < 0.65,
     chance,
     cards,
@@ -143,6 +143,7 @@ function lay(
   m.kept = false;
   mend(m);
   breathe(m);
+  tint(m);
   return m;
 }
 
@@ -154,6 +155,24 @@ function breathe({ parts }: Making): void {
     .filter((one) => !one.scene && one.weight <= 2)
     .sort((a, b) => a.weight - b.weight);
   if (calmest) calmest.band = { ...calmest.band, air: 'far' };
+}
+
+/** One part alone is a whole window; and where nothing goes from edge to edge, the calm part nearest the end gets a colour of its own from one side to the other. */
+function tint(m: Making): void {
+  const alone = m.parts.length === 1;
+  if (!alone && !faults(m).includes(EDGE)) return;
+  for (let at = m.parts.length - 1; at >= 0; at--) {
+    const part = m.parts[at] as Part;
+    if (part.scene || part.bits.some((bit) => bit.chosen && showsLarge(bit.chosen.card))) continue;
+    const on = m.chance.one<'second' | 'accent' | 'ink'>(['second', 'accent', 'ink']) ?? 'second';
+    const way = alone ? 'full' : part.band.way;
+    // a name that has the window to itself is as large as it goes
+    const bits = alone
+      ? part.bits.map((bit) => (bit.is === 'own/title' ? { ...bit, look: { size: 'huge' } } : bit))
+      : part.bits;
+    m.parts[at] = { ...part, band: { ...part.band, ...ground(on), way }, bits };
+    return;
+  }
 }
 
 /** Puts the first of these parts that can be made and fits there into the page, at its end or in front of the part `at`. */
@@ -277,23 +296,30 @@ export async function* pagesFor(
     const { page, of } = pageOf(m, plan, chance);
     const records = new Map<string, ElementRecord>();
     await Promise.all(
-      [...of].map(async ([id, chosen]) => {
-        const record = await shelf.load(chosen.card.key, chosen.card.version);
-        const thing = page.things.find((one) => one.id === id);
-        if (!record || !thing) return;
-        records.set(`${record.key}@${record.version}`, record);
-        // The line that says who they are stands once: on the first sign that has room for it, if no title said it.
-        const said = m.left.line && (Boolean(answers.line?.trim()) || m.left.loves);
-        thing.fill = filled(chosen, record, page, chance, said) as Json;
-        if (said && JSON.stringify(thing.fill).includes('"line"')) m.left.line = false;
+      [...of.values()].map(async ({ card: { key, version } }) => {
+        const record = await shelf.load(key, version);
+        if (record) records.set(`${key}@${version}`, record);
       }),
     );
+    // Filled one after another once all are here: whichever comes first, the same answers make the same page.
+    for (const thing of page.things) {
+      const chosen = of.get(thing.id);
+      const record = chosen && records.get(`${chosen.card.key}@${chosen.card.version}`);
+      if (!record) continue;
+      // The line that says who they are stands once: on the first sign that has room for it, if no title said it.
+      const said = m.left.line && (Boolean(answers.line?.trim()) || m.left.loves);
+      thing.fill = filled(chosen, record, page, chance, said) as Json;
+      if (said && JSON.stringify(thing.fill).includes('"line"')) m.left.line = false;
+      thing.look = dressed(record.key, page.look, chance) as Json;
+    }
     for (const { card } of of.values()) not.add(card.key);
     const known = { get: (is: string, ver: number) => records.get(`${is}@${ver}`) };
     // Whatever stops a page never reaches anybody: the thing it names goes.
     const stopped = fit(page, known).filter((one) => one.stop && one.id);
-    if (stopped.length > 0)
+    if (stopped.length > 0) {
       page.things = page.things.filter((one) => !stopped.some(({ id }) => id === one.id));
+      page.bands = page.bands.filter(({ id }) => page.things.some((one) => one.band === id));
+    }
     yield {
       page,
       why: whyOf(plan, m),

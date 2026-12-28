@@ -50,6 +50,26 @@ describe('what stands there first', () => {
     expect(html({ page: { ...page, look: dark as Page['look'] } })).toContain('color:#ffffff');
   });
 
+  it('is their own name and photographs in a core element, never the example it was photographed with', () => {
+    const fill = {
+      name: { kind: 'text', ask: 'What is it called?', max: 60, from: 'name' },
+      looks: { kind: 'list', max: 9, of: { kind: 'file', of: 'picture' } },
+    };
+    const core = { ...both, key: 'core/lookbook', small: undefined, fill } as never;
+    const mine = { ...thing, fill: { name: { $from: 'name' }, looks: ['f_1', 'f_gone'] } };
+    const file = { id: 'f_1', sort: 'picture', bytes: 1, wide: 300, tall: 200, url: 'blob:mine' };
+    const said = html({ record: core, thing: mine, files: { f_1: file } as never });
+    const { colours } = page.look;
+    expect(said).toContain(`style="background:${colours[0]};color:${colours[2]}"`);
+    expect(said).toContain('>Mo</p>');
+    expect(said.match(/<img/g)).toHaveLength(1);
+    expect(said).toContain('src="blob:mine"');
+    // where the example itself is shown, whoever shows it says which photograph
+    const example = html({ record: core, thing: mine, still: 'example.webp' });
+    expect(example).toContain('example.webp');
+    expect(example).not.toContain('blob:mine');
+  });
+
   it('is the photograph, and only the one that shows is fetched', () => {
     const late = html({ record: both });
     expect(late).not.toContain('</p>');

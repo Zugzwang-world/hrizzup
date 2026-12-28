@@ -27,7 +27,8 @@ describe.each(all)('%s', (file, record) => {
   });
   it('pours only into fields it has', () => {
     const both = { ...record.look, ...record.fill };
-    for (const at of record.starts) expect(fieldAt(both, at), at).toBeDefined();
+    for (const at of record.starts.flatMap((one) => one.split('|')))
+      expect(fieldAt(both, at), at).toBeDefined();
     const seen = new Set<string>();
     for (const recipe of record.recipes ?? []) {
       expect(seen.has(recipe.as), `two recipes called ${recipe.as}`).toBe(false);

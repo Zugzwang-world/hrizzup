@@ -1,4 +1,12 @@
-import { type Band, bandsOf, type Page, resolve, type Thing, thingsOf } from '@hrizzup/page';
+import {
+  type Band,
+  bandsOf,
+  isFrom,
+  type Page,
+  resolve,
+  type Thing,
+  thingsOf,
+} from '@hrizzup/page';
 import type { CSSProperties } from 'react';
 import { faceOf, fetchFace } from '@/components/remix/type.ts';
 import { Band as DrawnBand } from './band.tsx';
@@ -107,11 +115,15 @@ function firstTitle(page: Page, bands: readonly Band[], things: readonly Thing[]
       if (thing.band !== band.id) continue;
       if (thing.is === 'own/title') {
         if (read(resolve(page, thing), {}).text('text').trim()) return thing.id;
-      } else if (HEADED.has(thing.is)) return undefined;
+      } else if (HEADED.has(thing.is) || carriesName(thing)) return undefined;
     }
   }
   return undefined;
 }
+
+/** An element made to say whose page it is, as large as a title: then no title under it is the page's heading. */
+const carriesName = ({ fill }: Thing) =>
+  Object.values(fill ?? {}).some((value) => isFrom(value) && value.$from === 'name');
 
 /** The page's other pages, in its own look. */
 function Rooms({ page, room, base }: { page: Page; room: string; base: string }) {

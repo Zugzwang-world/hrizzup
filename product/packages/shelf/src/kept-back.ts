@@ -15,9 +15,11 @@ const NAMED: { readonly [name: string]: KeptBack } = {
 };
 
 const TOO: { readonly [key: string]: { readonly [path: string]: KeptBack } } = {
+  'core/window': { address: 'reach', map: 'reach' },
   'small/before-i-came': { 'prices/*/ask': 'prices', 'prices/*/rate': 'prices' },
   'small/bell-plate': { 'ways/*/to': 'reach' },
   'small/everything-on-offer': { 'offers/*/was': 'prices' },
+  'small/order-by-number': { 'words/foot': 'reach' },
   'small/page-of-flat-52': { 'words/place': 'reach', 'words/under': 'reach' },
   'small/set-list': { 'money/*/much': 'prices' },
   'small/what-should-it-say': { 'numbers/third': 'prices', 'words/bring': 'prices' },
