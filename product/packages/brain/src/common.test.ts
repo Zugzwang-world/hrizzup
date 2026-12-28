@@ -1,7 +1,7 @@
 import { expect, it } from 'vitest';
-import { SHELF } from './fixtures/shelf.ts';
 import { PATTERNS } from './knowledge/patterns.ts';
 import { PANEL } from './panel/panel.ts';
+import { SHELF } from './panel/shelf.ts';
 import { see } from './see.ts';
 import { bindings } from './suggest.ts';
 

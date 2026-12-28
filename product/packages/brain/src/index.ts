@@ -24,7 +24,7 @@ export type {
   ThingLike,
   Way,
 } from './page.ts';
-export { type Learnt, NOTHING_LEARNT, type Pattern } from './pattern.ts';
+export { type Learnt, NOTHING_LEARNT, type Pattern, whatItKnows } from './pattern.ts';
 export { fits, lifeOf, type PickFor, pick } from './pick.ts';
 export { cardOfPage, cardOfThing, type Found, type Seen, see } from './see.ts';
 export { type Changes, type Measured, measure, type Still, sort } from './sort.ts';
@@ -44,4 +44,5 @@ export type {
   Taken,
   Taste,
 } from './types.ts';
+export type { LearntWay } from './ways.ts';
 export * as words from './words.ts';

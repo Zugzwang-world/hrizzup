@@ -1,15 +1,17 @@
+import { readFileSync } from 'node:fs';
 import { describe, expect, it } from 'vitest';
 import { apart, stepsApart } from './card.ts';
-import { apply } from './fixtures/apply.ts';
 import { PAGES } from './fixtures/pages.ts';
-import { SHELF } from './fixtures/shelf.ts';
 import {
   brief,
   CARDS,
   concepts,
   fits,
   goesOf,
+  type Learnt,
+  type LearntWay,
   measure,
+  NOTHING_LEARNT,
   near,
   order,
   PATTERNS,
@@ -18,6 +20,10 @@ import {
   sort,
   tasteOf,
 } from './index.ts';
+import { apply } from './learn/apply.ts';
+import { SHELF } from './panel/shelf.ts';
+import { wayId } from './ways.ts';
+import type { Kind } from './words.ts';
 
 describe('the library', () => {
   it('has a card for every element, each saying what it does and what it lives among', () => {
@@ -144,6 +150,56 @@ describe('sorting something new', () => {
     expect(card.dark).toBeGreaterThan(80);
     expect(card.from).toBe(parent.id);
     expect(measure({ wide, tall: wide, data }).warm).toBeLessThan(50);
+  });
+});
+
+describe('what a browser gets', () => {
+  it('is everything a page needs, and none of the learning, its invented pages or its shelf', () => {
+    const reached = new Set<string>();
+    const follow = (url: URL) => {
+      if (reached.has(url.pathname)) return;
+      reached.add(url.pathname);
+      if (!url.pathname.endsWith('.ts')) return;
+      for (const [, from] of readFileSync(url, 'utf8').matchAll(
+        /^(?!import type|export type).*from '(\.[^']+)'/gm,
+      ))
+        follow(new URL(from ?? '', url));
+    };
+    follow(new URL('./index.ts', import.meta.url));
+    const files = [...reached].map((path) => path.split('/brain/src/')[1]);
+    expect(files).toContain('suggest.ts');
+    expect(files).toContain('ways.ts');
+    for (const file of files) expect(file).not.toMatch(/^(learn|panel|fixtures)\//);
+  });
+});
+
+describe('what people make of a thing', () => {
+  it('lifts that kind among the concepts, and nothing else changes', () => {
+    const page = PAGES.choir();
+    const list = page.things.find((one) => one.is === 'own/list');
+    if (!list) throw new Error('no list');
+    const kinds = (learnt: Learnt) => {
+      const all: Record<string, number> = {};
+      for (let seed = 0; seed < 60; seed += 1) {
+        for (const one of concepts(list.id, page, { shelf: SHELF, seed: String(seed), learnt })) {
+          const add = one.ops.flatMap((op) =>
+            op.do === 'set' && op.at.endsWith('/is') ? [op.to] : [],
+          );
+          const kind = CARDS.get(String(add[0]))?.kind ?? 'own';
+          all[kind] = (all[kind] ?? 0) + 1;
+        }
+      }
+      return all;
+    };
+    const plain = kinds(NOTHING_LEARNT);
+    const [kind] = Object.entries(plain)
+      .filter(([one]) => one !== 'own')
+      .sort((a, b) => a[1] - b[1])[0] as [Kind, number];
+    const way: LearntWay = ['swap', 'list', kind, 0, []];
+    const lifted = kinds({ ...NOTHING_LEARNT, ways: [way], dose: { [wayId(way)]: 3 } });
+    expect(lifted[kind]).toBeGreaterThan(plain[kind] ?? 0);
+    // Turned down it is as before: what people do never makes less of what anything else is.
+    expect(kinds({ ...NOTHING_LEARNT, ways: [way], dose: { [wayId(way)]: 0.3 } })).toEqual(plain);
   });
 });
 

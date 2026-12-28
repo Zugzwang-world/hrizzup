@@ -1,4 +1,4 @@
-import { matches } from './card.ts';
+import { isFar, matches } from './card.ts';
 import { chance, newId } from './chance.ts';
 import { FLOORS } from './knowledge/looks.ts';
 import { goesOf } from './lexicon.ts';
@@ -15,7 +15,7 @@ import type {
 } from './page.ts';
 import type { Act, BandLook, Where } from './pattern.ts';
 import { pointer, recipeFor } from './pour.ts';
-import { cardOfThing, field } from './see.ts';
+import { cardOfThing, field, lifeOfPage } from './see.ts';
 import type { Facets } from './types.ts';
 
 /**
@@ -96,7 +96,7 @@ export class Hands {
         this.add(act.is, 1, this.say(act.fill), act.where, act.band, act.look);
         break;
       case 'piece':
-        this.piece(act.wants, act.pour, act.where, act.band);
+        this.piece(act.wants, act.pour, act.where, act.band, act.far);
         break;
       case 'swap':
         this.swap(act.of, act.wants, act.pour);
@@ -505,6 +505,7 @@ export class Hands {
     wants: Facets,
     pour: string | undefined,
     not?: string,
+    isFromAfar = false,
   ): { record: RecordLike; fill: Json } {
     const list =
       pour === undefined ? undefined : this.page.lists.find((l) => l.id === this.id(pour));
@@ -515,6 +516,7 @@ export class Hands {
       ...(this.page.facts.for ?? []),
       this.page.line,
     ]);
+    const afar = isFromAfar ? lifeOfPage(this.page, this.shelf) : undefined;
     let best: { record: RecordLike; fill: Json } | undefined;
     let most = 0.49;
     for (const record of this.shelf?.cards ?? []) {
@@ -525,6 +527,7 @@ export class Hands {
         { id: '', band: '', is: record.key, ver: record.version, fill: {}, look: {} },
         this.shelf,
       );
+      if (afar && !isFar(card.goes, afar)) continue;
       const near = card.goes.some((word) => life.includes(word)) ? 0.4 : 0;
       const suits = matches(wants, card);
       const fit = suits + near + this.next() * 0.2;
@@ -550,18 +553,24 @@ export class Hands {
   }
 
   /** A piece of the shelf. A list that stood there plainly moves into it, so nothing is shown twice. */
-  private piece(wants: Facets, pour: string | undefined, where: Where, look?: BandLook): void {
+  private piece(
+    wants: Facets,
+    pour: string | undefined,
+    where: Where,
+    look?: BandLook,
+    isFromAfar?: true,
+  ): void {
     if (pour !== undefined && this.showing(this.id(pour))?.is === 'own/list') {
-      this.swap(pour, wants, pour);
+      this.swap(pour, wants, pour, isFromAfar);
       return;
     }
-    const { record, fill } = this.suited(wants, pour);
+    const { record, fill } = this.suited(wants, pour, undefined, isFromAfar);
     this.add(record.key, record.version, fill, where, look);
   }
 
-  private swap(name: string, wants: Facets, pour: string | undefined): void {
+  private swap(name: string, wants: Facets, pour: string | undefined, isFromAfar?: true): void {
     const thing = this.thing(name);
-    const { record, fill } = this.suited(wants, pour, thing.is);
+    const { record, fill } = this.suited(wants, pour, thing.is, isFromAfar);
     this.ops.push(
       { do: 'set', at: `things/${thing.id}/is`, to: record.key },
       { do: 'set', at: `things/${thing.id}/ver`, to: record.version },
