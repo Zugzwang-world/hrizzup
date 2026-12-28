@@ -1,0 +1,25 @@
+{
+  "name": "@hrizzup/letters",
+  "private": true,
+  "description": "Titles made of paint, light bulbs, cut paper, glitter: any line of words as a drawing (SVG), worked out by plain code on the server or in the browser, with the outlines of twelve open typefaces.",
+  "type": "module",
+  "exports": {
+    ".": "./src/index.ts"
+  },
+  "imports": {
+    "#files": {
+      "browser": "./src/files.browser.ts",
+      "default": "./src/files.ts"
+    }
+  },
+  "scripts": {
+    "typecheck": "tsc --noEmit",
+    "test": "vitest run"
+  },
+  "devDependencies": {
+    "@hrizzup/tsconfig": "workspace:*",
+    "@types/node": "^24.10.0",
+    "typescript": "6.0.3",
+    "vitest": "^5.0.0"
+  }
+}
