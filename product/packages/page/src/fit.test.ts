@@ -62,7 +62,7 @@ const thing = (id: string, more: Partial<Thing> = {}): Thing => ({
   band: 'b_one',
   is: 'own/words',
   ver: 1,
-  fill: { words: 'Hello' },
+  fill: { text: 'Hello' },
   look: {},
   ...more,
 });
@@ -158,8 +158,8 @@ describe('the check on a page', () => {
     const many = Array.from({ length: 121 }, () => thing(newId('thing')));
     const [found] = check(page({ things: many }), shelf);
     expect(found).toMatchObject({ code: 'full', stop: true, says: 'A page can have 120 things.' });
-    const long = Array.from({ length: 40 }, () =>
-      thing(newId('thing'), { fill: { words: 'x'.repeat(7900) } }),
+    const long = Array.from({ length: 70 }, () =>
+      thing(newId('thing'), { fill: { text: 'x'.repeat(3900) } }),
     );
     expect(codes(page({ things: long }))).toEqual(['full']);
   });
@@ -212,8 +212,6 @@ describe('the check on a page', () => {
     expect(free(50)).toEqual(['covered']);
     expect(free(95)).toEqual([]);
     expect(free(50, 'own/ink')).toEqual([]);
-    const tiny = page({ things: [thing('t_aaaaaaaa', { look: { size: 11 } })] });
-    expect(codes(tiny)).toEqual(['small']);
     expect(
       codes(page({ things: [thing('t_aaaaaaaa')] }), {
         words: [{ id: 't_aaaaaaaa', px: 13, wide: true }],

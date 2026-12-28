@@ -89,7 +89,7 @@ export function randomPage(
   const things: Thing[] = some(0, 14, () => {
     const is = r.chance(0.4) ? r.one(OWN) : r.one(['test/board', 'test/card', 'core/test']);
     const fill: { [key: string]: Json } = {
-      words: say('words'),
+      text: say('words'),
       ...(r.chance(0.5) ? { rows: r.one(froms) } : {}),
       ...(r.chance(0.4)
         ? { own: some(1, 4, () => ({ id: r.id('i_', 8), name: say('inner'), picture: file() })) }
@@ -189,7 +189,7 @@ export function randomOp(r: Random, page: Page): Op {
           band: r.one(bandIds),
           is: 'own/words',
           ver: 1,
-          fill: { words: 'new' },
+          fill: { text: 'new' },
           look: {},
           at: { phone: box(r) },
           ...(r.chance(0.3) ? { tone: {} } : {}),

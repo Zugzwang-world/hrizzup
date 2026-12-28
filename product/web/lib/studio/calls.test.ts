@@ -30,7 +30,7 @@ const thing = (id: string, text: string, y = 40) => ({
   band: 'b_oneoneone',
   is: 'own/words',
   ver: 1,
-  fill: { words: text },
+  fill: { text: text },
   look: {},
   at: { phone: { x: 24, y, w: 300, h: 60, r: 0 } },
 });
@@ -228,8 +228,8 @@ describe('steps', () => {
     const { call, id } = await begun();
     const bad = {
       shape: step([{ do: 'set', at: 'things/t_first000/at/phone/w', to: 'wide' }]),
-      gone: step([{ do: 'set', at: 'things/t_nowhere0/fill/words', to: 'Hi' }]),
-      full: step([{ do: 'set', at: 'things/t_first000/fill/words', to: 'x'.repeat(260 * 1024) }]),
+      gone: step([{ do: 'set', at: 'things/t_nowhere0/fill/text', to: 'Hi' }]),
+      full: step([{ do: 'set', at: 'things/t_first000/fill/text', to: 'x'.repeat(260 * 1024) }]),
     };
     const answer = good(
       await call('steps.add', {
@@ -382,7 +382,7 @@ describe('files and long texts', () => {
 describe('publishing', () => {
   const change = (says: string): Op => ({
     do: 'set',
-    at: 'things/t_first000/fill/words',
+    at: 'things/t_first000/fill/text',
     to: says,
   });
 

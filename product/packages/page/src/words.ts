@@ -1,7 +1,7 @@
 import { isObject } from './json.ts';
 import { isOwn } from './limits.ts';
-import { ownRecords } from './own.ts';
-import { reading } from './place/reading.ts';
+import { ownRecords, SHOWN_FACTS, type ShownFact } from './own.ts';
+import { byBand } from './place/bands.ts';
 import type { ElementRecord, Records } from './record.ts';
 import { resolve } from './resolve.ts';
 import type { Json, Page, Thing } from './types.ts';
@@ -58,11 +58,17 @@ export function wordsOf(page: Page, thing: Thing, shelf?: Records): string[] {
   });
 }
 
+/** The facts an `own/facts` shows: all of them, without those its look switches off. */
+export function factsShown(thing: Pick<Thing, 'look'>): ShownFact[] {
+  const look = isObject(thing.look) ? thing.look : {};
+  return SHOWN_FACTS.filter((fact) => look[fact] !== false);
+}
+
 function factWords(page: Page, thing: Thing): string[] {
   const { place, phone, mail, hours } = page.facts;
-  const show = isObject(thing.fill) && Array.isArray(thing.fill.show) ? thing.fill.show : null;
-  const shows = (fact: string) => show === null || show.includes(fact);
-  const out: (string | undefined)[] = [];
+  const shows = (fact: ShownFact) => factsShown(thing).includes(fact);
+  const { title } = isObject(thing.fill) ? thing.fill : {};
+  const out: (string | undefined)[] = [typeof title === 'string' ? title : undefined];
   if (hours && shows('hours')) {
     const days = ['Monday', 'Tuesday', 'Wednesday', 'Thursday', 'Friday', 'Saturday', 'Sunday'];
     for (const [i, times] of hours.week.entries()) {
@@ -87,7 +93,7 @@ export function words(page: Page, shelf?: Records): Words[] {
   for (const room of ['', ...page.rooms.map((one) => one.id)]) {
     const name = page.rooms.find((one) => one.id === room)?.name;
     if (name !== undefined) out.push({ room, says: name });
-    for (const { band, things } of reading(page, room)) {
+    for (const { band, things } of byBand(page, room)) {
       if (band.hidden) continue;
       if (band.title) out.push({ room, band: band.id, says: band.title });
       for (const thing of things) {

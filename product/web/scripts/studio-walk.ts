@@ -34,7 +34,7 @@ function browser() {
 }
 
 const step = (says: string, ...ops: Op[]) => ({ ref: newId('step'), says, ops });
-const texts = (page: Page) => page.things.map((one) => (one.fill as { words?: string }).words);
+const texts = (page: Page) => page.things.map((one) => (one.fill as { text?: string }).text);
 
 async function main() {
   const owner = browser();
@@ -48,7 +48,7 @@ async function main() {
       band,
       is: 'own/words',
       ver: 1,
-      fill: { words: text },
+      fill: { text: text },
       look: {},
       at: { phone: { x: 24, y, w: 300, h: 60, r: 0 } },
     },

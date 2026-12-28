@@ -54,6 +54,8 @@ type Asked = {
   /** Which answer of the first questions can fill it. */
   from?: string;
   default?: Json;
+  /** The thing says nothing without it. */
+  need?: true;
 };
 
 export type Field = Asked &
@@ -65,7 +67,7 @@ export type Field = Asked &
     | { kind: 'date' }
     | { kind: 'link' }
     | { kind: 'colour'; as?: string }
-    | { kind: 'file'; of: 'picture' | 'sound' | 'model' }
+    | { kind: 'file'; of: 'picture' | 'cut' | 'ink' | 'sound' | 'model' }
     | { kind: 'doc'; max?: number }
     | { kind: 'list'; of: Field; max?: number }
     | { kind: 'group'; fields: Fields }

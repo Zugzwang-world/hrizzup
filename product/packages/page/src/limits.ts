@@ -46,6 +46,7 @@ export const OWN = [
   'own/ink',
   'own/link',
   'own/links',
+  'own/list',
   'own/player',
   'own/sound',
   'own/facts',

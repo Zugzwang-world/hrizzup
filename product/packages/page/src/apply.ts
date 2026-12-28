@@ -229,7 +229,9 @@ function set(page: JsonObject, parts: string[], value: Json): ReturnType<Alter> 
   if (list === 'things' && parts.length === 4 && WHILE_HELD.has(field as string)) {
     return into(page, parts.slice(0, 2), (thing) => {
       if (!isObject(thing)) return null;
-      const done = alter(thing[field as string] ?? {});
+      // Not `??`: a null there is a value somebody set, and the way back has to find it again.
+      const held = thing[field as string];
+      const done = alter(held === undefined ? {} : held);
       return done && { holder: put(thing, field as string, done.holder), back: done.back };
     });
   }

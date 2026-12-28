@@ -16,7 +16,7 @@ const page: Page = clean({
       band: 'b_one',
       is: 'own/title',
       ver: 1,
-      fill: { words: '<b>Hi</b>' },
+      fill: { text: '<b>Hi</b>' },
       look: {},
     },
     {
@@ -32,7 +32,7 @@ const page: Page = clean({
       band: 'b_two',
       is: 'own/words',
       ver: 1,
-      fill: { words: 'secret' },
+      fill: { text: 'secret' },
       look: {},
     },
   ],

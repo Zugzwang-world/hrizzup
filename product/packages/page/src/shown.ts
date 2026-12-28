@@ -1,12 +1,12 @@
 import { clean } from './apply.ts';
 import { isObject, type JsonObject, sorted } from './json.ts';
 import { isOwn } from './limits.ts';
-import { SHOWN_FACTS, type ShownFact } from './own.ts';
+import { SHOWN_FACTS } from './own.ts';
 import { partsOf } from './path.ts';
 import type { Records } from './record.ts';
 import { type From, fillIn, fromsIn, isFrom, takeFrom } from './resolve.ts';
 import type { Facts, FileId, Json, Link, List, Page, Thing } from './types.ts';
-import { recordOf } from './words.ts';
+import { factsShown, recordOf } from './words.ts';
 
 /**
  * The page as one link shows it. **What is switched off is not in the answer at all,** and neither is anything only it used: a list,
@@ -61,7 +61,12 @@ export function shown(page: Page, link: Pick<Link, 'shows'>, shelf?: Records): P
         (fact) => !items.has(fact) && !hide.has(`facts/${fact}`),
       );
       for (const fact of show) if (page.facts[fact] !== undefined) copy(facts, page.facts, fact);
-      return without({ ...thing, fill: { ...asObject(thing.fill), show } }, gone);
+      const off = SHOWN_FACTS.filter((fact) => !show.includes(fact));
+      const look = {
+        ...asObject(thing.look),
+        ...Object.fromEntries(off.map((fact) => [fact, false])),
+      };
+      return without({ ...thing, look }, gone);
     }
     const take = (from: From): Json | undefined => {
       if (isOff(hide, items, from)) return undefined;
@@ -93,12 +98,6 @@ const hiddenItems = (hide: ReadonlySet<string>, thing: string): Set<string> =>
 
 function copy<K extends keyof Facts>(to: Facts, from: Facts, fact: K) {
   to[fact] = from[fact];
-}
-
-/** The facts an `own/facts` shows. */
-export function factsShown(thing: Pick<Thing, 'fill'>): ShownFact[] {
-  const show = asObject(thing.fill).show;
-  return SHOWN_FACTS.filter((fact) => !Array.isArray(show) || show.includes(fact));
 }
 
 /** Whether what a `$from` names is switched off: a fact everywhere, or the one item of a list it reads. */

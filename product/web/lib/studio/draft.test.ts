@@ -45,7 +45,7 @@ const words = (id: string, text: string, y = 40): Op => ({
     band: 'b_oneoneone',
     is: 'own/words',
     ver: 1,
-    fill: { words: text },
+    fill: { text: text },
     look: {},
     at: { phone: { x: 24, y, w: 300, h: 60, r: 0 } },
   },
@@ -56,7 +56,7 @@ const page = () =>
   );
 const thingOn = (draft: Draft, id: string) => draft.page?.things.find((one) => one.id === id);
 const wordsOn = (draft: Draft, id: string) =>
-  (thingOn(draft, id)?.fill as { words?: string } | undefined)?.words;
+  (thingOn(draft, id)?.fill as { text?: string } | undefined)?.text;
 const leftOf = (draft: Draft, id: string) => thingOn(draft, id)?.at?.phone.x;
 
 /** What a hand really does: words put on, moved, changed and taken off. */
@@ -66,7 +66,7 @@ function usualOp(r: Random, { things }: Page): Op {
     return words(r.id('t_', 8), r.id('', 5), r.whole(0, 400));
   }
   return r.one<Op>([
-    { do: 'set', at: `things/${thing}/fill/words`, to: r.id('', 5) },
+    { do: 'set', at: `things/${thing}/fill/text`, to: r.id('', 5) },
     { do: 'set', at: `things/${thing}/at/phone/x`, to: r.whole(0, 60) },
     { do: 'move', in: 'things', id: thing, after: r.chance(0.5) ? null : r.one(things).id },
     { do: 'drop', in: 'things', id: thing },
@@ -86,7 +86,7 @@ describe('one page in two browsers', () => {
     await Promise.all([one.ready, two.ready]);
 
     second.line.isUp = false;
-    one.do([{ do: 'set', at: 'things/t_first000/fill/words', to: 'From one' }], 'Words changed');
+    one.do([{ do: 'set', at: 'things/t_first000/fill/text', to: 'From one' }], 'Words changed');
     one.do([words('t_byone000', 'Mine', 120)], 'Words added');
     two.do([{ do: 'set', at: 'things/t_first000/at/phone/x', to: 60 }], 'Moved');
     two.do([words('t_bytwo000', 'Also mine', 200)], 'Words added');
@@ -154,7 +154,7 @@ describe('one page in two browsers', () => {
     const one = open(browser, id, box);
     await one.ready;
     browser.line.isUp = false;
-    one.do([{ do: 'set', at: 'things/t_first000/fill/words', to: 'On the train' }], 'Words');
+    one.do([{ do: 'set', at: 'things/t_first000/fill/text', to: 'On the train' }], 'Words');
     await one.sync();
     one.close();
 
@@ -175,7 +175,7 @@ describe('one page in two browsers', () => {
     await Promise.all([one.ready, two.ready]);
     one.do([{ do: 'drop', in: 'things', id: 't_first000' }], 'Words taken off');
     await one.sync();
-    two.do([{ do: 'set', at: 'things/t_first000/fill/words', to: 'Too late' }], 'Words changed');
+    two.do([{ do: 'set', at: 'things/t_first000/fill/text', to: 'Too late' }], 'Words changed');
     await level(two, one);
     expect(two.says).toHaveLength(1);
     expect(textOf(two.page)).toBe(textOf(one.page));
@@ -188,7 +188,7 @@ describe('one page in two browsers', () => {
     const two = open(other(browser), id);
     await Promise.all([one.ready, two.ready]);
     two.hold('t_first000');
-    one.do([{ do: 'set', at: 'things/t_first000/fill/words', to: 'New words' }], 'Words');
+    one.do([{ do: 'set', at: 'things/t_first000/fill/text', to: 'New words' }], 'Words');
     one.do([{ do: 'set', at: 'name', to: 'Ada L' }], 'Name');
     await level(one, two);
     expect(wordsOn(two, 't_first000')).toBe('Hello');

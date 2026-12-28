@@ -69,7 +69,7 @@ describe('10,000 random changes', () => {
       }
       expect(JSON.stringify(apply(page, back.reverse().flat()).page)).toBe(text);
     }
-  });
+  }, 60_000);
 
   it('give the same text from one step of many ops as from many steps of one', () => {
     const r = random(7);

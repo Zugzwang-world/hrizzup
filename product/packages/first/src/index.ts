@@ -38,9 +38,9 @@ const COLOURS: [Look['colours'], Look['colours'], Look['colours']] = [
 
 /** Three first pages made from what somebody told us, by plain code. The same seed gives the same three. */
 export function firstPages(answers: Answers, files: Files, seed: number): [Page, Page, Page] {
-  const title = { is: 'own/title', fill: { words: answers.name } };
+  const title = { is: 'own/title', fill: { text: answers.name } };
   const says = answers.words ?? answers.line;
-  const words = says ? [{ is: 'own/words', fill: { words: says } }] : [];
+  const words = says ? [{ is: 'own/words', fill: { text: says } }] : [];
   const pictures = answers.files
     .filter((id) => files[id]?.sort !== 'sound')
     .map((id) => ({ is: 'own/picture', fill: { picture: id } }));
@@ -53,9 +53,7 @@ export function firstPages(answers: Answers, files: Files, seed: number): [Page,
       ]
     : [];
   const loves =
-    answers.loves.length > 0
-      ? [{ is: 'own/words', fill: { words: answers.loves.join(', ') } }]
-      : [];
+    answers.loves.length > 0 ? [{ is: 'own/words', fill: { text: answers.loves.join(', ') } }] : [];
   const shapes: [Part[], Part[], Part[]] = [
     [
       { way: 'one', things: [title, ...words] },

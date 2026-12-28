@@ -81,7 +81,7 @@ function base(): Page {
         },
       }),
       thing('t_links000', 'own/links', { fill: { links: { $from: 'facts/links' } } }),
-      thing('t_faraway0', 'own/words', { band: 'b_far', fill: { words: 'FARAWAY' } }),
+      thing('t_faraway0', 'own/words', { band: 'b_far', fill: { text: 'FARAWAY' } }),
       thing('t_tofar000', 'own/link', { fill: { says: 'go' }, does: { open: 'r_more' } }),
     ],
   });
@@ -195,7 +195,7 @@ describe('300 random pages through random links', () => {
         }
       }
       for (const one of answer.things) {
-        const { words: says } = (one.fill ?? {}) as { words?: string };
+        const { text: says } = (one.fill ?? {}) as { text?: string };
         if (says !== undefined) {
           visible++;
           expect(allowed).toContain(says);

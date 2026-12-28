@@ -54,7 +54,7 @@ export {
   thingId,
   thingSchema,
 } from './schema.ts';
-export { docsOf, factsShown, filesOf, hidesItem, parts, shown, usersOf } from './shown.ts';
+export { docsOf, filesOf, hidesItem, parts, shown, usersOf } from './shown.ts';
 export type {
   Band,
   Box,
@@ -79,4 +79,4 @@ export type {
   Way,
   Who,
 } from './types.ts';
-export { nameOf, recordOf, type Words, words, wordsOf } from './words.ts';
+export { factsShown, nameOf, recordOf, type Words, words, wordsOf } from './words.ts';

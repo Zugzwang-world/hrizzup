@@ -1,11 +1,11 @@
 import {
+  byBand,
   type FileFacts,
   type Files,
   isObject,
   type Json,
   type Page,
   type Records,
-  reading,
   recordOf,
   resolve,
   type Thing,
@@ -45,7 +45,7 @@ export function Sheet({
       data-sheet={room}
       style={{ background: page.look.colours[0], color: page.look.colours[2] }}
     >
-      {reading(page, room).map(({ band, things }) =>
+      {byBand(page, room).map(({ band, things }) =>
         band.hidden && mode !== 'edit' ? null : (
           <section key={band.id} data-band={band.id} style={{ padding: '1.5rem 1rem' }}>
             {band.title ? <h2>{band.title}</h2> : null}

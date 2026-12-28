@@ -64,7 +64,7 @@ function check(page: unknown, shelf: Records, screen: Screen = {}): Fit[] {
       .filter((thing) => isEmpty(good, thing, shelf))
       .map((thing) => emptyFit(thing, shelf)),
     ...covered(good, shelf),
-    ...small(good, screen.words),
+    ...small(screen.words),
   ];
 }
 
@@ -356,15 +356,9 @@ function covered(page: Page, shelf: Records): Fit[] {
   return out;
 }
 
-function small(page: Page, measured: Screen['words'] = []): Fit[] {
+function small(measured: Screen['words'] = []): Fit[] {
   const says = 'These words are too small to read on a phone.';
   const out = new Map<string, Fit>();
-  for (const thing of page.things) {
-    const size = isOwn(thing.is) && isObject(thing.look) ? thing.look.size : undefined;
-    if (typeof size === 'number' && size < LIMITS.wordsPhone) {
-      out.set(thing.id, warns('small', says, thing.id));
-    }
-  }
   for (const { id, px, wide } of measured) {
     if (px < (wide ? LIMITS.wordsLaptop : LIMITS.wordsPhone)) out.set(id, warns('small', says, id));
   }

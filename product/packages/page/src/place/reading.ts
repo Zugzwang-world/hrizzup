@@ -1,20 +1,29 @@
 import type { Band, Page, Thing } from '../types.ts';
 
-/**
- * A room's bands from top to bottom, each with its things in the order they are read. In a 'free' band that is from top to bottom of
- * the phone's sheet; in every other band it is the page's own order. `''` is the front page. Hidden ones are still here: `shown`
- * takes them out of what others see.
- */
-export function reading(page: Page, room = ''): { band: Band; things: Thing[] }[] {
-  return page.bands
-    .filter((band) => band.room === room)
-    .map((band) => {
-      const things = page.things.filter((thing) => thing.band === band.id);
-      if (band.way === 'free') {
-        const top = (thing: Thing) => thing.at?.phone.y ?? Number.POSITIVE_INFINITY;
-        const left = (thing: Thing) => thing.at?.phone.x ?? 0;
-        things.sort((a, b) => (top(a) === top(b) ? left(a) - left(b) : top(a) - top(b)));
-      }
-      return { band, things };
-    });
+/** The bands of a room, in reading order. `''` is the front page. */
+export const bandsOf = (page: Page, room = ''): Band[] =>
+  page.bands.filter((band) => band.room === room);
+
+/** The things of a band, in reading order. */
+export const thingsOf = (page: Page, band: string): Thing[] =>
+  page.things.filter((thing) => thing.band === band);
+
+export const bandOf = (page: Page, thing: string): Band | undefined => {
+  const at = page.things.find((one) => one.id === thing)?.band;
+  return page.bands.find((band) => band.id === at);
+};
+
+/** Everything of a room as it is read, from top to bottom: what Tab follows, and what a machine reads. */
+export const reading = (page: Page, room = ''): Thing[] =>
+  bandsOf(page, room).flatMap((band) => thingsOf(page, band.id));
+
+/** The things that stand right before and after one, over the edge of its band. */
+export function near(page: Page, id: string): { before?: Thing; after?: Thing } {
+  const band = bandOf(page, id);
+  if (!band) return {};
+  const all = reading(page, band.room);
+  const at = all.findIndex((thing) => thing.id === id);
+  const before = all[at - 1];
+  const after = all[at + 1];
+  return { ...(before ? { before } : {}), ...(after ? { after } : {}) };
 }
