@@ -8,6 +8,8 @@ reaches production (CLAUDE.md, "Production is off-limits to Claude Code").
 import contextlib
 import copy
 import io
+import pathlib
+import re
 import sys
 import unittest
 from unittest import mock
@@ -74,18 +76,24 @@ class TheRepoRules(unittest.TestCase):
             "Rate limit: staging's perp jobs",
             "Rate limit: staging's social jobs",
             "Rate limit: staging's API docs",
+            "Rate limit: staging's door for people's own AIs",
+            "Rate limit: staging's well-known addresses",
+            "Rate limit: staging's pages for chat apps",
+            "Rate limit: staging's element files and people's files",
+            "Rate limit: staging's private addresses",
             "Staging's typed API: no bot challenge",
             "Staging's typed API: the app's writes, no bot challenge",
             "Staging's perp jobs: no bot challenge",
             "Staging's social jobs: no bot challenge",
             "Staging's API docs: no bot challenge",
+            "Staging's well-known addresses: no bot challenge",
+            "Staging's pages for chat apps: no bot challenge",
+            "Staging's element files and people's files: no bot challenge",
         ])
 
     def test_the_bypasses_come_last_and_after_their_rate_limits(self):
         actions = [r["action"]["mitigate"]["action"] for r in WANT["rules"]]
-        self.assertEqual(actions, ["rate_limit", "rate_limit", "rate_limit", "bypass",
-                                   "rate_limit", "rate_limit", "rate_limit", "rate_limit", "rate_limit", "bypass",
-                                   "bypass", "bypass", "bypass", "bypass"])
+        self.assertEqual(actions, ["rate_limit"] * 3 + ["bypass"] + ["rate_limit"] * 10 + ["bypass"] * 8)
 
     def test_every_description_fits_vercels_limit(self):
         # Vercel refuses a rule whose description is longer than 256 characters (HTTP 400).
@@ -167,6 +175,96 @@ class TheRepoRules(unittest.TestCase):
         self.assertLess(names.index("Rate limit: staging's API docs"),
                         names.index("Staging's API docs: no bot challenge"))
 
+    def limited(self, name, most):
+        """The rule is on, and answers 429 to one address after `most` requests in a minute."""
+        rule = staging_rule(WANT, name)
+        self.assertIs(rule["active"], True)
+        self.assertEqual(rule["action"], {"mitigate": {"action": "rate_limit", "rateLimit": {
+            "algo": "fixed_window", "window": 60, "limit": most, "keys": ["ip"], "action": "rate_limit"}}})
+        return rule
+
+    def limited_and_let_through(self, limit, bypass, most):
+        """The conditions of a limit and of the bypass after it, one list for each group."""
+        names = [r["name"] for r in WANT["rules"]]
+        self.assertLess(names.index(limit), names.index(bypass))
+        self.limited(limit, most)
+        return [[g["conditions"] for g in staging_rule(WANT, name)["conditionGroup"]] for name in (limit, bypass)]
+
+    def test_the_door_for_peoples_own_ais_has_one_limit_of_its_own(self):
+        # Everybody's Claude comes from the same few addresses, so the typed API's 60 a minute would
+        # shut them out together. Every other typed call keeps that limit.
+        host = {"type": "host", "op": "eq", "value": "staging.hrizzup.com"}
+        door = self.limited("Rate limit: staging's door for people's own AIs", 600)
+        self.assertEqual([g["conditions"] for g in door["conditionGroup"]],
+                         [[host, {"type": "path", "op": "eq", "value": "/api/v1/connect"}]])
+        others = self.limited("Rate limit: staging's typed API", 60)
+        self.assertEqual([g["conditions"] for g in others["conditionGroup"]],
+                         [[host, {"type": "path", "op": "pre", "value": "/api/v1/"},
+                           {"type": "path", "op": "neq", "value": "/api/v1/connect"}]])
+
+    def test_the_well_known_bypass_covers_only_reads(self):
+        limit, bypass = self.limited_and_let_through(
+            "Rate limit: staging's well-known addresses", "Staging's well-known addresses: no bot challenge", 60)
+        [group] = limit
+        # Vercel's own challenge lives under /.well-known/vercel/, and stays as it is.
+        self.assertEqual(group[1:], [{"type": "path", "op": "pre", "value": "/.well-known/"},
+                                     {"type": "path", "op": "pre", "neg": True, "value": "/.well-known/vercel/"}])
+        self.assertEqual(bypass, [group + [{"type": "method", "op": "eq", "value": "GET"}]])
+
+    def test_chat_apps_get_peoples_pages_and_nothing_else(self):
+        # They read a page once to draw its preview. Anybody can claim their name, so it opens only
+        # what any visitor with the link sees anyway: never the studio, a call, sign-in or a file.
+        [limit], [bypass] = self.limited_and_let_through(
+            "Rate limit: staging's pages for chat apps", "Staging's pages for chat apps: no bot challenge", 300)
+        self.assertEqual(bypass, limit + [{"type": "method", "op": "inc", "value": ["GET", "HEAD"]}])
+        _, agent, path = limit
+        # Word for word: one name more, or one word less, lets somebody else in.
+        self.assertEqual(agent, {"type": "user_agent", "op": "re", "value": (
+            "WhatsApp|facebookexternalhit|TelegramBot|Twitterbot|Slackbot|Slack-ImgProxy|Discordbot|LinkedInBot"
+            "|SkypeUriPreview|Viber")})
+        self.assertEqual(path, {"type": "path", "op": "re", "value": (
+            "^/(?!(?:api|auth|connect|console|studio|sandbox|docs|embed|files|print|sign-in-test)(?:/|$))"
+            "[A-Za-z0-9][A-Za-z0-9_-]*(?:/[A-Za-z0-9_-]+){0,2}(?:/share\\.jpg)?/?$")})
+        for name in ("WhatsApp/2.24.6 A", "TelegramBot (like TwitterBot)", "facebookexternalhit/1.1;line-poker/1.0",
+                     "Mozilla/5.0 (Macintosh; Intel Mac OS X 10_11_1) AppleWebKit/601.2.4 (KHTML, like Gecko) "
+                     "Version/9.0.1 Safari/601.2.4 facebookexternalhit/1.1 Facebot Twitterbot/1.0",
+                     "Mozilla/5.0 (compatible; Discordbot/2.0; +https://discordapp.com)",
+                     "Slackbot-LinkExpanding 1.0 (+https://api.slack.com/robots)"):
+            self.assertRegex(name, re.compile(agent["value"], re.I))
+        for name in ("Mozilla/5.0 (iPhone; CPU iPhone OS 26_0 like Mac OS X) AppleWebKit/605.1.15 Mobile/15E148",
+                     "curl/8.5.0", "python-requests/2.32", "GPTBot/1.2", "Googlebot/2.1", ""):
+            self.assertNotRegex(name, re.compile(agent["value"], re.I))
+        for open_to_them in ("/mali", "/mali/", "/mali/recipes", "/mali/share.jpg", "/link/3fQ", "/link/3fQ/recipes",
+                             "/link/3fQ/share.jpg", "/gift/3fQ/share.jpg", "/apiary", "/studio_nine", "/filesystem"):
+            self.assertRegex(open_to_them, re.compile(path["value"], re.I))
+        for shut in ("/", "/api", "/api/v1/connect", "/api/studio/pages", "/auth/callback", "/console/social", "/studio",
+                     "/studio/try/sheet", "/sandbox/remix", "/docs/rules", "/embed/small/a/1/index.html", "/files/f_a/760",
+                     "/print/stage", "/print/flyer", "/connect",
+                     "/sign-in-test", "/API/v1/social", "/mali/../api/v1/x", "/.well-known/x", "/mali/a.json", "//api/v1",
+                     "/_next/image", "/_vercel/image", "/%61pi/v1/x", "/api;/v1"):
+            self.assertNotRegex(shut, re.compile(path["value"], re.I))
+        # A new folder of the site isn't a person's page: whoever adds one decides here whether chat apps may read it.
+        app = pathlib.Path(__file__).parents[2] / "product/web/app"
+        routes = {f.name for f in app.iterdir() if f.is_dir() and not f.name.startswith(("(", "[", "_", "."))}
+        routes |= {f.name for group in app.glob("(*)") for f in group.iterdir() if f.is_dir()}
+        read = {name for name in routes if re.search(path["value"], f"/{name}", re.I)}
+        self.assertLessEqual(read, {"home", "start", "market", "privacy", "terms", "link", "gift", "meet"})
+
+    def test_files_open_to_everybody_need_no_pass(self):
+        # A sealed element sends no cookies, so it can't show the pass its visitor got from a challenge; and
+        # an iPhone's reader for sound and film can't get one. Two folders of files, and only to be read.
+        limit, bypass = self.limited_and_let_through(
+            "Rate limit: staging's element files and people's files",
+            "Staging's element files and people's files: no bot challenge", 3000)
+        host = {"type": "host", "op": "eq", "value": "staging.hrizzup.com"}
+        self.assertEqual(limit, [[host, {"type": "path", "op": "pre", "value": path}] for path in ("/embed/", "/files/")])
+        self.assertEqual(bypass, [group + [{"type": "method", "op": "inc", "value": ["GET", "HEAD"]}] for group in limit])
+
+    def test_private_addresses_are_limited_for_everybody(self):
+        limit = self.limited("Rate limit: staging's private addresses", 1200)
+        self.assertEqual([g["conditions"][1:] for g in limit["conditionGroup"]],
+                         [[{"type": "path", "op": "pre", "value": path}] for path in ("/link/", "/gift/", "/meet/")])
+
     def test_stagings_typed_api_keeps_its_limits_ahead_of_its_bypasses(self):
         names = [r["name"] for r in WANT["rules"]]
         for limit in ("Rate limit: staging's typed API calls that send email", "Rate limit: staging's typed API"):
@@ -213,7 +311,7 @@ class TheChange(unittest.TestCase):
             staging_rule(live, name)["action"]["mitigate"]["rateLimit"]["action"] = None
         self.assertEqual([r["name"] for r in live["rules"] if is_staging(r)],
                          [r["name"] for r in WANT["rules"] if is_staging(r)])
-        self.assertEqual(len([r for r in live["rules"] if is_staging(r)]), 10)
+        self.assertEqual(len([r for r in live["rules"] if is_staging(r)]), 18)
 
     def test_empty_fields_in_vercels_report_are_not_a_change(self):
         live = live_config(with_staging=True)
