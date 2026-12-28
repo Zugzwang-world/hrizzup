@@ -10,6 +10,7 @@ import { Picture } from './picture.tsx';
 import { Player } from './player.tsx';
 import type { Read } from './read.ts';
 import type { Met, Mode } from './types.ts';
+import { widthOf } from './wide.ts';
 
 /**
  * The page's own things (`own/…`; what each holds is `ownRecords` in `@hrizzup/page`). Plain, real text and real links: readable
@@ -63,15 +64,11 @@ function Field({ as: Tag, at, text, ask, mode, className, style }: FieldProps) {
 // Plain type needs none of it, so it comes only with a page whose titles are made.
 const Made = lazy(() => import('./made.tsx'));
 
-const longest = (text: string): number =>
-  Math.max(1, ...text.split(/\s+/).map((word) => [...word].length));
-
 function Title({ thing, page, fill, look, mode, top, dressed }: OwnProps) {
   const text = fill.text('text');
   const size = look.one('size', ['small', 'normal', 'big', 'huge'], 'normal');
-  const all = [...text].length;
   // As big as it goes: a short title fills its width in one line, a longer one by its longest word.
-  const letters = size === 'huge' && all <= 14 ? all : longest(text);
+  const wide = widthOf(text, page.look.text, size === 'huge' && [...text].length <= 14);
   const align = look.one('align', ['left', 'middle', 'right'], 'left');
   const made = text !== '' && (page.look.letters?.way ?? 'plain') !== 'plain';
   const as = top ? 'h1' : 'h2';
@@ -92,7 +89,7 @@ function Title({ thing, page, fill, look, mode, top, dressed }: OwnProps) {
           text={text}
           ask="What should it say?"
           mode={mode}
-          style={{ '--letters': letters } as CSSProperties}
+          style={{ '--words-wide': wide.toFixed(2) } as CSSProperties}
         />
       )}
       {/* In the studio the drawing lies over the words, and gives way while they are typed. */}

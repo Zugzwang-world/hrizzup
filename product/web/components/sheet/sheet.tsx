@@ -5,13 +5,11 @@ import { Band as DrawnBand } from './band.tsx';
 import { busy, dressOf, pageStyle } from './ground.ts';
 import { read } from './read.ts';
 import type { Drawn, SheetProps } from './types.ts';
+import { widthOf } from './wide.ts';
 import './sheet.css';
 
 /** Things with a small heading of their own. */
 const HEADED: ReadonlySet<string> = new Set(['own/list', 'own/day', 'own/met', 'own/facts']);
-
-const longest = (text: string): number =>
-  Math.max(1, ...text.split(/\s+/).map((word) => [...word].length));
 
 /**
  * A whole page, drawn. The same code draws it in the studio, in public, on the front and for the photographer, on the server or in
@@ -71,7 +69,7 @@ export function Sheet({
             <hgroup className="hz-lay hz-title hz-size-big">
               <h1
                 dir="auto"
-                style={{ '--letters': longest(name) } as CSSProperties}
+                style={{ '--words-wide': widthOf(name, look.text).toFixed(2) } as CSSProperties}
                 {...writable('name', 'What is it called?')}
               >
                 {name}

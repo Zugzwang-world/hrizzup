@@ -10,7 +10,6 @@
   --screen: 100svh;
   --wide: 72rem;
   --measure: 38rem;
-  --letter: 0.6;
 
   container: sheet / inline-size;
   position: relative;
@@ -25,21 +24,6 @@
 }
 .hz-sheet[data-letter] {
   --wide: 44rem;
-}
-/* How wide its letters are, on average: what a title is fitted by. */
-.hz-sheet:is([data-text="serif"], [data-text="news"]) {
-  --letter: 0.56;
-}
-.hz-sheet:is(
-  [data-text="slab"],
-  [data-text="mono"],
-  [data-text="round"],
-  [data-text="typewriter"]
-) {
-  --letter: 0.62;
-}
-.hz-sheet[data-text="narrow"] {
-  --letter: 0.5;
 }
 
 .hz-sheet :where(h1, h2, h3, p, ul, dl, dd, figure, blockquote, address, hgroup) {
@@ -64,7 +48,7 @@
   outline: 2px solid var(--words);
   outline-offset: 3px;
 }
-.hz-sheet :where(img) {
+:where(.hz-sheet img) {
   display: block;
   max-width: 100%;
   height: auto;
@@ -359,7 +343,7 @@ html:has(.hz-large[open]) {
   grid-area: 1 / 1;
 }
 .hz-way-full .hz-cell:not([data-wordy]),
-.hz-way-full .hz-cell:not([data-wordy]) .hz-thing {
+.hz-way-full .hz-cell:not([data-wordy]) :is(.hz-thing, .hz-element) {
   height: 100%;
 }
 .hz-way-full .hz-cell[data-wordy] {
@@ -467,10 +451,8 @@ html:has(.hz-large[open]) {
 /* Titles */
 
 .hz-title :is(h1, h2) {
-  font-size: min(
-    calc(var(--size) * var(--page-jump)),
-    calc(97cqi / (var(--letters) * var(--letter)))
-  );
+  /* `--words-wide`: how wide its longest word is, against its size (`wide.ts`). */
+  font-size: min(calc(var(--size) * var(--page-jump)), calc(97cqi / var(--words-wide)));
   font-weight: var(--page-weight);
   line-height: 1.02;
   letter-spacing: -0.02em;
