@@ -1,6 +1,6 @@
 # The studio's database
 
-How the page builder keeps drafts, their steps, files, published versions and links. 28 December 2026. Design first, tried on a real Postgres 17; the migrations are `*_studio_drafts.sql` (drafts, steps, files, stills, trash) and `*_studio_links.sql` (versions, live pages, links). What a link shows, from end to end: [studio-links.md](studio-links.md).
+How the page builder keeps drafts, their steps, files, published versions and links. 28 December 2026. Design first, tried on a real Postgres 17; the migrations are `*_studio_drafts.sql` (drafts, steps, files, stills, trash) and `*_studio_live.sql` (versions, live pages, links). What a link shows, from end to end: [studio-links.md](studio-links.md).
 
 - **The studio's error codes are `HZB…`;** `HZS…` are the social schema's.
 - **Rights go to `hrizzup_app` only,** never to `anon` or `authenticated`, as `identity` does it.
