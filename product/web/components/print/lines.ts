@@ -7,6 +7,32 @@ export type SetLines = {
   tall: number;
 };
 
+/** A word with more letters than this may be broken, when it would be a hairline otherwise. */
+export const LONG = 22;
+
+/** At the end of a piece that belongs to the next one: nobody sees it. */
+const GOES_ON = '\u2060';
+
+/** The words, a very long one in pieces of about the same length. */
+export function inPieces(text: string): string[] {
+  return text
+    .split(/\s+/)
+    .filter(Boolean)
+    .flatMap((word) => {
+      const letters = [...word];
+      if (letters.length <= LONG) return [word];
+      const each = Math.ceil(letters.length / Math.ceil(letters.length / 16));
+      const many = Math.ceil(letters.length / each);
+      return Array.from(
+        { length: many },
+        (_, at) =>
+          letters.slice(at * each, (at + 1) * each).join('') + (at < many - 1 ? GOES_ON : ''),
+      );
+    });
+}
+
+const joined = (words: readonly string[]) => words.join(' ').replaceAll(`${GOES_ON} `, '');
+
 /** The room between two lines, as a share of the sheet's width. */
 const GAP = 0.028;
 
@@ -17,17 +43,17 @@ function breaks(words: readonly string[]): string[][] {
     return [2, 3, 4, 5].map((many) => {
       const each = Math.ceil(words.length / many);
       return Array.from({ length: many }, (_, at) =>
-        words.slice(at * each, (at + 1) * each).join(' '),
+        joined(words.slice(at * each, (at + 1) * each)),
       ).filter(Boolean);
     });
   }
   return Array.from({ length: 2 ** Math.max(0, words.length - 1) }, (_, way) => {
-    const lines: string[] = [];
+    const lines: string[][] = [];
     words.forEach((word, at) => {
-      if (at > 0 && !(way & (1 << (at - 1)))) lines[lines.length - 1] += ` ${word}`;
-      else lines.push(word);
+      if (at > 0 && !(way & (1 << (at - 1)))) lines.at(-1)?.push(word);
+      else lines.push([word]);
     });
-    return lines;
+    return lines.map(joined);
   });
 }
 

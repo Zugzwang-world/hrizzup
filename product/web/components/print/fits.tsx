@@ -8,7 +8,7 @@ import {
   useRef,
   useState,
 } from 'react';
-import { bestLines, type Measured, type SetLines } from './lines.ts';
+import { bestLines, inPieces, LONG, type Measured, type SetLines } from './lines.ts';
 
 /** Said on a sheet when the words around have another size: whoever fills a room measures again. */
 const AGAIN = 'sheet-again';
@@ -127,7 +127,7 @@ export function Fitted({
     const roof = Number.parseFloat(getComputedStyle(box).maxHeight);
     const tall = Number.isFinite(roof) ? roof : box.clientHeight;
     const wide = box.clientWidth;
-    let [least, highest] = [1, Math.min(tall * 1.5, top ? top * unit : Number.POSITIVE_INFINITY)];
+    const roomiest = Math.min(tall * 1.5, top ? top * unit : Number.POSITIVE_INFINITY);
     const fits = (size: number) => {
       element.style.fontSize = `${size}px`;
       if (element.scrollWidth > wide + 0.5 || element.offsetHeight > tall + 0.5) return false;
@@ -135,14 +135,26 @@ export function Fitted({
       const line = Number.parseFloat(getComputedStyle(element).lineHeight);
       return Math.round(element.offsetHeight / line) <= most;
     };
-    if (!fits(highest)) {
+    const largest = () => {
+      if (fits(roomiest)) return roomiest;
+      let [least, highest] = [1, roomiest];
       for (let step = 0; step < 14; step += 1) {
         const middle = (least + highest) / 2;
         if (fits(middle)) least = middle;
         else highest = middle;
       }
-      fits(least);
+      return least;
+    };
+    element.style.overflowWrap = '';
+    let size = largest();
+    // One endless word makes all the others tiny: then it is broken, as a printer would.
+    if (element.textContent?.split(/\s+/).some((word) => [...word].length > LONG)) {
+      element.style.overflowWrap = 'anywhere';
+      const broken = largest();
+      if (size < broken * 0.6) size = broken;
+      else element.style.overflowWrap = '';
     }
+    fits(size);
   });
   return (
     <div ref={room} className={className} style={{ ...style, columnGap: 'var(--u)' }}>
@@ -184,7 +196,7 @@ export function Poster({
     };
     const [across, high] = [box.clientWidth, box.clientHeight];
     const size = turned ? { wide: high, tall: across } : { wide: across, tall: high };
-    setSet({ ...bestLines(text.split(/\s+/).filter(Boolean), size, measure), high });
+    setSet({ ...bestLines(inPieces(text), size, measure), high });
   });
   return (
     <div ref={room} className={className} style={style}>

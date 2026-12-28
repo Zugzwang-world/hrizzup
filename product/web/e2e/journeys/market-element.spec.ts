@@ -1,4 +1,5 @@
 import { expect, test } from '@playwright/test';
+import { quietRoute } from '../support/quiet-request.ts';
 import { phone } from './phone.ts';
 
 /** Journey: somebody with a page of their own looks at one thing in the marketplace, and sees it with their own words in it. */
@@ -50,6 +51,18 @@ test('the marketplace · one thing runs, with the words of whoever looks at it',
     };
     await route.fulfill({ json: answers[name] });
   });
+  // A preview stands behind Vercel's login, and no cookie leaves a sealed frame (docs/design/embed.md): the element's own files are
+  // fetched for it, from the same address, by the browser's context, which has the cookie.
+  await tab.route('**/embed/**', async (route) => {
+    const answer = await quietRoute(route).fetch();
+    // The body's length and encoding are no longer the server's.
+    const {
+      'content-length': _length,
+      'content-encoding': _encoding,
+      ...headers
+    } = answer.headers();
+    await route.fulfill({ status: answer.status(), headers, body: await answer.body() });
+  });
   await tab.goto('/market/element/take-one');
   await expect(tab.getByRole('button', { name: 'Put it on my page' })).toBeInViewport();
   // Somebody scrolls: Safari's engine has no wheel on a phone.
@@ -58,4 +71,6 @@ test('the marketplace · one thing runs, with the words of whoever looks at it',
   await expect(thing.getByText('Kitchen chair').first()).toBeAttached({ timeout: 15_000 });
   // Looking puts nothing anywhere.
   expect(sent).toEqual(['page.mine', 'page.get']);
+  // The element may still be asking for a file.
+  await tab.unrouteAll({ behavior: 'ignoreErrors' });
 });

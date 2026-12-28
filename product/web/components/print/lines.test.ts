@@ -1,5 +1,5 @@
 import { describe, expect, it } from 'vitest';
-import { bestLines } from './lines.ts';
+import { bestLines, inPieces } from './lines.ts';
 
 /** Letters all alike: half as wide as they are tall. */
 const measure = (line: string) => ({ wide: line.length * 0.5, left: 0, up: 0.7, down: 0 });
@@ -33,5 +33,15 @@ describe('letters from edge to edge', () => {
 
   it('has nothing to set without words', () => {
     expect(bestLines([], room, measure).lines).toEqual([]);
+  });
+
+  it('breaks only a word that would be a hairline', () => {
+    expect(inPieces(' The  incomprehensibilities ')).toEqual(['The', 'incomprehensibilities']);
+    const long = 'Siebenhundertsiebenundsiebzigtausend';
+    const pieces = inPieces(`Mika ${long}`);
+    expect(pieces.length).toBeGreaterThan(2);
+    // On one line or on several, nothing comes between its letters.
+    const { lines } = bestLines(pieces, room, measure);
+    expect(lines.map(({ text }) => text.replaceAll('\u2060', '')).join('')).toContain(long);
   });
 });
