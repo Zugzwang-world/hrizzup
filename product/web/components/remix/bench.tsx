@@ -1,6 +1,4 @@
 import { dress, GROUNDS, HANDS, type Look, paint, TEXT_FACES } from '@hrizzup/remix';
-import { preload } from 'react-dom';
-import { GROUND_ART } from './art.ts';
 import styles from './bench.module.css';
 import { More, OpenTry } from './bench-open.tsx';
 import { groundStyle, lookStyle } from './ground.ts';
@@ -8,9 +6,21 @@ import { Letters, lettersOf } from './letters.tsx';
 
 const MIDDLE = { night: 50, messy: 50, loud: 50, worn: 50 };
 
-/** Six looks that have nothing to do with each other. All of them are made up: these are examples, not people. */
+/** Six looks that have nothing to do with each other, the first without a photographed ground: it is there at once. All of them are made up: these are examples, not people. */
 const SHOWN: readonly (Omit<Look, 'colours'> & { from: string[]; title: string; words: string })[] =
   [
+    {
+      title: 'Level Seven',
+      words: 'Example: games made at the kitchen table.',
+      from: ['#0b0b12', '#ff2f92', '#22e0d0', '#f5e642', '#3b1a6b'],
+      ground: { sort: 'plain' },
+      light: 'night',
+      letters: { way: 'pixels', set: 'pixel' },
+      hand: 'annie',
+      text: 'typewriter',
+      tie: 'frame',
+      dials: MIDDLE,
+    },
     {
       title: 'Small Hours',
       words: 'Example: a bakery that sells until the tray is empty.',
@@ -60,18 +70,6 @@ const SHOWN: readonly (Omit<Look, 'colours'> & { from: string[]; title: string; 
       dials: MIDDLE,
     },
     {
-      title: 'Level Seven',
-      words: 'Example: games made at the kitchen table.',
-      from: ['#0b0b12', '#ff2f92', '#22e0d0', '#f5e642', '#3b1a6b'],
-      ground: { sort: 'plain' },
-      light: 'night',
-      letters: { way: 'pixels', set: 'pixel' },
-      hand: 'annie',
-      text: 'typewriter',
-      tie: 'frame',
-      dials: MIDDLE,
-    },
-    {
       title: 'กาแฟ ก่อนเจ็ดโมง',
       words: 'Example: words in another script stand in the page’s ordinary type.',
       from: ['#d9b98b', '#f6efe2', '#6d3d1b', '#a8622a', '#2e1c10'],
@@ -112,8 +110,6 @@ function Example({ from, title, words, ...rest }: (typeof SHOWN)[number]) {
 }
 
 export function Bench() {
-  // the largest thing in the first view
-  preload(GROUND_ART.plaster.src, { as: 'image', fetchPriority: 'high' });
   return (
     <>
       <h1 className="text-3xl font-semibold">Looks</h1>
@@ -124,7 +120,6 @@ export function Bench() {
       </p>
       <OpenTry />
       <div className={styles.shown}>
-        {/* One is what the first view holds; every other brings two or three typefaces and a ground of its own. */}
         {SHOWN.slice(0, 1).map((one) => (
           <Example key={one.title} {...one} />
         ))}
