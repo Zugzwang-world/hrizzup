@@ -10,6 +10,7 @@
 
 .guide > * {
   min-width: 0;
+  overflow-wrap: anywhere;
 }
 
 .guide h1 {

@@ -92,7 +92,9 @@
     position: sticky;
     z-index: 2;
     top: 0;
-    background: var(--on);
+    /* The page's own ground, its grain too. */
+    background: inherit;
+    background-blend-mode: inherit;
   }
 }
 .hz-rooms ul {
