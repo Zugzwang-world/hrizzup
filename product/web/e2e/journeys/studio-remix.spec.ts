@@ -185,7 +185,12 @@ for (const [size, use] of Object.entries(SIZES)) {
       const keep = await drawn(page, was);
       const then = await settled(page);
       // a tap on words only chooses while a drawer goes on with it
-      await press(sheet(page).locator('[data-field]').first());
+      const words = sheet(page).locator('[data-field]').first();
+      // to where a finger would bring it: under the bar at the top, over the drawer
+      await words.evaluate((one) =>
+        window.scrollBy(0, one.getBoundingClientRect().top - window.innerHeight / 4),
+      );
+      await press(words);
       await expect(page.locator('[data-typing]')).toHaveCount(0);
       await press(keep);
       await expect.poll(() => stands(page)).toBe(then);
