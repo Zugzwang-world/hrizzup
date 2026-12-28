@@ -6,7 +6,7 @@ import { firstPages, type Made, makeFirst, whyOf } from './index.ts';
 import { LOOKS } from './looks.ts';
 import { SHAPES } from './shapes.ts';
 import { together } from './stuff.ts';
-import { SUITS } from './suits.ts';
+import { NEVER, SUITS } from './suits.ts';
 
 const picture = (id: string, wide: number, tall: number): FileFacts => ({
   id: `f_${id.padEnd(16, '0')}`,
@@ -124,10 +124,14 @@ describe.each(everybody)('three first pages for somebody who gave: %s', (_id, an
         const all = elements(page);
         for (const { is, fill } of all) {
           expect(SUITS[is]?.of).toContain(answers.kind);
-          if (isOpen(fill)) expect(SUITS[is]?.open, is).toBe(true);
+          if (isOpen(fill)) expect(SUITS[is]?.open?.of, is).toContain(answers.kind);
         }
         const much = answers.loves.length > 0 || answers.words || answers.files.length > 2;
-        expect(all.filter(({ fill }) => isOpen(fill)).length).toBeLessThanOrEqual(much ? 1 : 2);
+        expect(all.filter(({ fill }) => isOpen(fill)).length).toBeLessThanOrEqual(
+          much || answers.kind !== 'person' ? 1 : 2,
+        );
+        const asking = all.filter(({ is }) => SUITS[is]?.like === 'asks');
+        expect(asking.length).toBeLessThanOrEqual(1);
         expect(new Set(all.map(({ is }) => is)).size).toBe(all.length);
       }
     }
@@ -135,6 +139,63 @@ describe.each(everybody)('three first pages for somebody who gave: %s', (_id, an
 });
 
 describe('what stands on a first page', () => {
+  const somebody = (more: Partial<Answers>): Answers => ({
+    kind: 'person',
+    name: 'Ida Lund',
+    for: [],
+    loves: [],
+    told: {},
+    files: [],
+    ...more,
+  });
+  it('never comes twice on the three pages', async () => {
+    for (const answers of Object.values(PEOPLE)) {
+      const all = (await firstPages(answers, FILES)).flatMap((page) => elements(page));
+      expect(new Set(all.map(({ is }) => is)).size).toBe(all.length);
+    }
+  });
+  it('says where they are, once', async () => {
+    const answers = somebody({ city: 'Leeds', loves: ['Baking', 'Football', 'Mornings'] });
+    for (const round of [0, 1, 2]) {
+      for (const page of await firstPages(answers, FILES, round)) {
+        const places = page.things.filter(({ fill }) =>
+          JSON.stringify(fill).includes('facts/place/words'),
+        );
+        expect(places.length).toBeGreaterThan(0);
+      }
+    }
+  });
+  it('puts no single word under the name of a club or a firm', async () => {
+    const answers = somebody({ kind: 'organisation', name: 'Second Home', loves: ['Animals'] });
+    for (const round of [0, 1, 2]) {
+      for (const page of await firstPages(answers, FILES, round)) {
+        expect(page.line).toBe('');
+        expect(JSON.stringify(page.things)).not.toContain('Animals');
+      }
+    }
+  });
+  it('takes a whole sentence somebody loves as their words, never as a name in a list', async () => {
+    const long = 'Seventy-one years of the same mountain, from both sides';
+    const short = ['Walking', 'Bread', 'Snow'];
+    for (const loves of [[...short, long], [long]]) {
+      for (const page of await firstPages(somebody({ loves }), FILES)) {
+        expect(page.lists.flatMap(({ items }) => items.map(({ name }) => name))).not.toContain(
+          long,
+        );
+        expect(page.line).not.toContain(long);
+        expect(JSON.stringify(page.things)).toContain(long);
+      }
+    }
+  });
+  it('writes a name on an element only when its typeface has the letters', async () => {
+    const answers = somebody({ name: 'Zoë Ångström-Nguyễn' });
+    for (const round of [0, 1, 2]) {
+      for (const page of await firstPages(answers, FILES, round)) {
+        for (const { fill } of elements(page)) expect(JSON.stringify(fill)).not.toContain('"name"');
+        expect(JSON.stringify(page.things)).toContain('"name"');
+      }
+    }
+  });
   it('shows a photograph early and by itself, however small it is', async () => {
     for (const answers of [PEOPLE.much, PEOPLE.pictures, PEOPLE.onePicture] as Answers[]) {
       for (const page of await firstPages(answers, FILES)) {
@@ -186,9 +247,11 @@ describe('what stands on a first page', () => {
 });
 
 describe('the written lists', () => {
-  it('names every element of the shelf, with whom it belongs to', () => {
+  it('names every element of the shelf: with whom it belongs to, or why it is never put there unasked', () => {
     const small = shelf.cards.map(({ key }) => key).filter((key) => key.startsWith('small/'));
-    expect(Object.keys(SUITS).sort()).toEqual([...new Set(small)].sort());
+    expect([...Object.keys(SUITS), ...Object.keys(NEVER)].sort()).toEqual(
+      [...new Set(small)].sort(),
+    );
   });
   it('has shapes and looks under names of their own', () => {
     expect(new Set(SHAPES.map(({ id }) => id)).size).toBe(SHAPES.length);

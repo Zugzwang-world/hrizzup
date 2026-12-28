@@ -117,6 +117,9 @@ const IN_A_LINE = 4;
 const lists = (m: Making, least = 3) =>
   !m.kept && m.left.loves && m.left.named && m.stuff.loves.length >= least;
 
+/** One thing a person loves can stand alone in large letters; under a club's name it would say only what the name says. */
+export const leastLoved = ({ stuff: { answers } }: Making) => (answers.kind === 'person' ? 1 : 2);
+
 /** The line under a name, once on a page: in the title, or under a very large one in larger words. */
 function line(m: Making): Json | undefined {
   if (!m.left.line) return undefined;
@@ -206,7 +209,8 @@ function beside(m: Making, card: Card): Bit[] | null {
   const right = (one: Photo) => leans(one) && level(card, one);
   const one = m.chance.next() < 0.5 ? photo(m, right) : null;
   if (one) return [picture(one)];
-  const says = told(m) ?? loves(m);
+  // a poem has a place of its own, never a corner beside something larger
+  const says = (m.stuff.words?.lines ? null : told(m)) ?? loves(m);
   if (says) return says;
   const other = photo(m, right);
   return other && [picture(other)];
@@ -392,7 +396,7 @@ export const PARTS = {
     name: 'name.small',
     weight: 0,
     band: { way: 'one', air: 'close' },
-    bits: [title(NAME, 'normal', {}, line(m))],
+    bits: [title(NAME, 'normal', {}, line(m)), ...city(m)],
   }),
   /** The beginning of a letter: who it is to, and what the giver says, by hand. */
   'gift.letter': (m) => {
@@ -497,7 +501,8 @@ export const PARTS = {
   /** By hand, on paper. */
   'words.hand': (m) => {
     const said = firstWords(m);
-    if (!said || said.all.length > 240) return null;
+    // where somebody is looking for work, every letter has to be read at once
+    if (!said || said.all.length > 240 || m.stuff.wants.has('work')) return null;
     m.left.words = null;
     return {
       name: 'words.hand',
@@ -544,7 +549,7 @@ export const PARTS = {
 
   /** One large sentence on a ground of its own. */
   'loves.sentence': (m) => {
-    if (!lists(m, 2)) return null;
+    if (!lists(m, leastLoved(m))) return null;
     const text = together(m.stuff.loves);
     if (!shouts(m, text, 100)) return null;
     m.left.loves = false;

@@ -115,8 +115,10 @@ export const SHAPES: readonly Shape[] = [
   {
     id: 'scene',
     says: 'A place to walk into',
-    opens: ['name.sign', 'thing.window'],
+    // whoever comes in knows at once whose place it is: the name is on the element, or stands above it
+    opens: ['name.sign', 'name.small'],
     goes: [
+      ['thing.window', 'photos.window'],
       ['name.aside', 'name.plain'],
       ['words.shout', 'words.lead', 'loves.sentence'],
       ['photos.pair', 'photos.one', 'photos.beside'],

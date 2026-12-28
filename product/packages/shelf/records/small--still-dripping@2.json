@@ -1,0 +1,377 @@
+{
+ "key": "small/still-dripping",
+ "version": 2,
+ "plug": 1,
+ "small": true,
+ "name": "Still dripping",
+ "says": "A washing line of pages. What still drips is new; touch a piece to read it and go there.",
+ "group": "links and menus",
+ "suits": [
+  "somebody with friends who make things",
+  "seven small shops",
+  "neighbours",
+  "writers' circle",
+  "band and its friends",
+  "cycling club",
+  "family far apart"
+ ],
+ "job": [
+  "doors to my pages",
+  "what I love"
+ ],
+ "kind": "object",
+ "mood": [
+  "cheerful",
+  "gentle"
+ ],
+ "colour": [
+  "white",
+  "blue",
+  "orange"
+ ],
+ "goes": [
+  "friends",
+  "home and family",
+  "sky and weather"
+ ],
+ "loud": "quiet",
+ "era": "today",
+ "does": "Touch what drips, or turn a corner inside out",
+ "remix": "all",
+ "size": {
+  "narrow": 0.467,
+  "wide": 1.778,
+  "turn": 720,
+  "half": true
+ },
+ "front": {
+  "file": "index.html"
+ },
+ "still": {
+  "narrow": "still-narrow.avif",
+  "wide": "still-wide.avif",
+  "small": "still-small.avif",
+  "big": "still-big.webp"
+ },
+ "fill": {
+  "words": {
+   "kind": "group",
+   "fields": {
+    "wall": {
+     "kind": "text",
+     "ask": "What would you paint on the wall under your washing line?",
+     "from": "line",
+     "max": 44,
+     "line": 18,
+     "rows": 2
+    },
+    "basket": {
+     "kind": "text",
+     "ask": "How do you ask people to hang up theirs too?",
+     "max": 30,
+     "line": 12,
+     "rows": 2
+    },
+    "hold": {
+     "kind": "text",
+     "ask": "For whom do you keep a place?",
+     "max": 18
+    },
+    "miss": {
+     "kind": "text",
+     "ask": "Whose page do you miss?",
+     "max": 60
+    },
+    "sock": {
+     "kind": "text",
+     "ask": "What have you found, and nobody has asked for it?",
+     "max": 40,
+     "line": 20,
+     "rows": 2
+    }
+   }
+  },
+  "friends": {
+   "kind": "list",
+   "ask": "Whose pages hang on your line, your friends' or your own? The newest first",
+   "need": true,
+   "max": 30,
+   "of": {
+    "kind": "group",
+    "fields": {
+     "name": {
+      "kind": "text",
+      "label": "Whose is it, or what is it?",
+      "need": true,
+      "max": 36
+     },
+     "to": {
+      "kind": "link",
+      "label": "Where is it?"
+     },
+     "new": {
+      "kind": "text",
+      "label": "What is new there?",
+      "max": 60
+     },
+     "changed": {
+      "kind": "date",
+      "label": "Since when?"
+     },
+     "inside": {
+      "kind": "text",
+      "label": "What you say about it, on the inside",
+      "max": 44
+     },
+     "when": {
+      "kind": "text",
+      "label": "When?",
+      "max": 20
+     },
+     "price": {
+      "kind": "text",
+      "label": "What does it cost?",
+      "max": 12
+     },
+     "thing": {
+      "kind": "choice",
+      "label": "What hangs there?",
+      "options": [
+       {
+        "name": "t-shirt",
+        "label": "T-shirt"
+       },
+       {
+        "name": "football shirt",
+        "label": "Football shirt"
+       },
+       {
+        "name": "shirt",
+        "label": "Shirt"
+       },
+       {
+        "name": "apron",
+        "label": "Apron"
+       },
+       {
+        "name": "dress",
+        "label": "Dress"
+       },
+       {
+        "name": "pillowcase",
+        "label": "Pillowcase"
+       },
+       {
+        "name": "tea towel",
+        "label": "Tea towel"
+       },
+       {
+        "name": "towel",
+        "label": "Towel"
+       },
+       {
+        "name": "jeans",
+        "label": "Jeans"
+       },
+       {
+        "name": "skirt",
+        "label": "Skirt"
+       },
+       {
+        "name": "jumper",
+        "label": "Jumper"
+       },
+       {
+        "name": "sock",
+        "label": "One sock"
+       },
+       {
+        "name": "oilskin",
+        "label": "Oilskin"
+       }
+      ]
+     },
+     "colour": {
+      "kind": "colour",
+      "label": "Its colour"
+     },
+     "picture": {
+      "kind": "file",
+      "label": "A picture for its card",
+      "of": "picture"
+     },
+     "print": {
+      "kind": "file",
+      "label": "A picture printed on it",
+      "of": "picture"
+     },
+     "off": {
+      "kind": "boolean",
+      "label": "Is it closed just now?"
+     }
+    }
+   }
+  }
+ },
+ "look": {
+  "pictures": {
+   "kind": "group",
+   "fields": {
+    "roof": {
+     "kind": "file",
+     "ask": "A photograph of your roof or your yard, wide, with the sky in it",
+     "label": "Your own yard or roof, with the sky in it",
+     "of": "picture",
+     "shape": "16:9"
+    },
+    "rooftall": {
+     "kind": "file",
+     "ask": "The same place held upright, for phones",
+     "label": "The same place, held upright",
+     "of": "picture",
+     "shape": "3:4"
+    }
+   }
+  },
+  "swaps": {
+   "kind": "group",
+   "fields": {
+    "yard": {
+     "kind": "choice",
+     "ask": "A roof by the sea, or a yard with a fence?",
+     "label": "Where the line hangs",
+     "options": [
+      {
+       "name": "roof",
+       "label": "A roof by the sea"
+      },
+      {
+       "name": "garden",
+       "label": "A yard with a fence"
+      }
+     ],
+     "default": "roof"
+    }
+   }
+  }
+ },
+ "starts": [
+  "friends"
+ ],
+ "about": [
+  "words/wall",
+  "friends"
+ ],
+ "bound": [],
+ "recipes": [
+  {
+   "as": "line",
+   "to": "friends",
+   "takes": "list",
+   "least": 1,
+   "most": 30,
+   "vary": {
+    "thing": [
+     "football shirt",
+     "apron",
+     "dress",
+     "pillowcase",
+     "tea towel",
+     "t-shirt",
+     "skirt",
+     "jumper",
+     "shirt",
+     "towel"
+    ],
+    "colour": [
+     "#f0701f",
+     "#c5352c",
+     "#1f9d8c",
+     "#f3eee2",
+     "#ffe07a",
+     "#41639a",
+     "#8a5aa8",
+     "#4f7a34",
+     "#cfe2f3",
+     "#b8386a"
+    ]
+   },
+   "map": {
+    "name": "name",
+    "new": "note",
+    "when": "when",
+    "price": "price",
+    "to": "link",
+    "picture": "picture",
+    "off": "off"
+   },
+   "long": {
+    "name": 36,
+    "new": 60,
+    "when": 20,
+    "price": 12
+   }
+  },
+  {
+   "as": "links",
+   "to": "friends",
+   "takes": "links",
+   "least": 1,
+   "most": 30,
+   "vary": {
+    "thing": [
+     "football shirt",
+     "apron",
+     "dress",
+     "pillowcase",
+     "tea towel",
+     "t-shirt",
+     "skirt",
+     "jumper",
+     "shirt",
+     "towel"
+    ],
+    "colour": [
+     "#f0701f",
+     "#c5352c",
+     "#1f9d8c",
+     "#f3eee2",
+     "#ffe07a",
+     "#41639a",
+     "#8a5aa8",
+     "#4f7a34",
+     "#cfe2f3",
+     "#b8386a"
+    ]
+   },
+   "map": {
+    "name": "name",
+    "new": "note",
+    "to": "link"
+   },
+   "long": {
+    "name": 36,
+    "new": 60
+   }
+  },
+  {
+   "as": "wall",
+   "to": "words/wall",
+   "takes": "text",
+   "long": {
+    "wall": 44
+   }
+  }
+ ],
+ "adds": [
+  "hung",
+  "wet"
+ ],
+ "ideas": [
+  "A clothes rail in a shop doorway where each jacket is a new release and the sale tags turn when something changes",
+  "Fishing nets on a quay where each friend is a catch, silver while fresh and grey once dried",
+  "A shelf of jam jars on a windowsill, still warm and steaming when the friend has just posted"
+ ],
+ "why": "",
+ "bytes": 1111030
+}

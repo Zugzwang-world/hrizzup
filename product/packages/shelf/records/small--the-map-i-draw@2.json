@@ -1,0 +1,284 @@
+{
+ "key": "small/the-map-i-draw",
+ "version": 2,
+ "plug": 1,
+ "small": true,
+ "name": "The map I draw for everybody",
+ "says": "A small map on the back of an envelope, drawn by hand. Press a place and read what to know about it.",
+ "group": "collections",
+ "suits": [
+  "guest house",
+  "walking guide",
+  "hospital desk",
+  "campsite",
+  "festival",
+  "school",
+  "somebody who gets asked the way"
+ ],
+ "job": [
+  "where I am",
+  "what I love"
+ ],
+ "kind": "map",
+ "mood": [
+  "funny",
+  "romantic"
+ ],
+ "colour": [
+  "blue",
+  "white",
+  "red"
+ ],
+ "goes": [
+  "the city",
+  "food and drink",
+  "travel and roads"
+ ],
+ "loud": "quiet",
+ "era": "today",
+ "does": "Press a place, or how things are, and see where to go",
+ "remix": "all",
+ "size": {
+  "narrow": 0.5,
+  "wide": 1.778,
+  "turn": 820,
+  "half": true
+ },
+ "front": {
+  "file": "index.html"
+ },
+ "still": {
+  "narrow": "still-narrow.avif",
+  "wide": "still-wide.avif",
+  "small": "still-small.avif",
+  "big": "still-big.webp"
+ },
+ "fill": {
+  "words": {
+   "kind": "group",
+   "fields": {
+    "here": {
+     "kind": "text",
+     "ask": "What do you write where you stand?",
+     "max": 10
+    },
+    "hereLine": {
+     "kind": "text",
+     "ask": "Where are you on this map, and who is that?",
+     "from": "name",
+     "max": 34
+    },
+    "river": {
+     "kind": "text",
+     "ask": "Is there a river, a railway, a long road? What do you write along it?",
+     "max": 32
+    },
+    "edge": {
+     "kind": "text",
+     "ask": "What do you write at the bottom edge about the place you leave off?",
+     "max": 70
+    },
+    "asked": {
+     "kind": "text",
+     "ask": "And what do you say when somebody asks for it?",
+     "max": 40
+    },
+    "leaving": {
+     "kind": "text",
+     "ask": "And when they are leaving, what do you tell them?",
+     "max": 60
+    },
+    "hour": {
+     "kind": "text",
+     "ask": "Where do you take somebody who has one hour in your town?",
+     "max": 40
+    }
+   }
+  },
+  "places": {
+   "kind": "list",
+   "ask": "Which places do you tell everybody about?",
+   "need": true,
+   "max": 16,
+   "of": {
+    "kind": "group",
+    "fields": {
+     "name": {
+      "kind": "text",
+      "label": "What do you call it?",
+      "need": true,
+      "max": 32
+     },
+     "line": {
+      "kind": "text",
+      "label": "What should one know?",
+      "max": 60
+     },
+     "when": {
+      "kind": "text",
+      "label": "When is it good?",
+      "max": 28
+     },
+     "way": {
+      "kind": "text",
+      "label": "How do you get there, in your words?",
+      "max": 40
+     },
+     "link": {
+      "kind": "link",
+      "label": "A link to it on a map"
+     }
+    }
+   }
+  },
+  "moments": {
+   "kind": "list",
+   "ask": "If it rains, if somebody has no money, if they are sad: where do you send them?",
+   "max": 6,
+   "of": {
+    "kind": "group",
+    "fields": {
+     "say": {
+      "kind": "text",
+      "label": "If …",
+      "need": true,
+      "max": 16
+     },
+     "line": {
+      "kind": "text",
+      "label": "What do you say then?",
+      "need": true,
+      "max": 60
+     },
+     "to": {
+      "kind": "list",
+      "label": "Which of your places?",
+      "max": 3,
+      "of": {
+       "kind": "text",
+       "max": 32
+      }
+     }
+    }
+   }
+  },
+  "pictures": {
+   "kind": "group",
+   "fields": {
+    "vice": {
+     "kind": "file",
+     "ask": "A tool of your trade",
+     "of": "cut"
+    },
+    "umbrella": {
+     "kind": "file",
+     "ask": "Something you sell, or carry",
+     "of": "cut"
+    }
+   }
+  }
+ },
+ "look": {
+  "hand": {
+   "kind": "choice",
+   "label": "The handwriting",
+   "options": [
+    {
+     "name": "zeyada",
+     "label": "quick"
+    },
+    {
+     "name": "annie",
+     "label": "round"
+    }
+   ]
+  },
+  "ink": {
+   "kind": "colour",
+   "label": "The ink"
+  },
+  "pictures": {
+   "kind": "group",
+   "fields": {
+    "ground": {
+     "kind": "file",
+     "ask": "What do you lean on when you draw it? Your counter, your table",
+     "of": "picture",
+     "shape": "16:9"
+    }
+   }
+  }
+ },
+ "starts": [
+  "places"
+ ],
+ "about": [
+  "words/hereLine",
+  "places"
+ ],
+ "bound": [],
+ "recipes": [
+  {
+   "as": "places",
+   "to": "places",
+   "takes": "list",
+   "least": 1,
+   "most": 16,
+   "map": {
+    "name": {
+     "of": "name",
+     "as": "upper"
+    },
+    "line": "note",
+    "when": "when",
+    "link": "link"
+   },
+   "long": {
+    "name": 34,
+    "line": 60,
+    "when": 28
+   }
+  },
+  {
+   "as": "links",
+   "to": "places",
+   "takes": "links",
+   "least": 1,
+   "most": 16,
+   "map": {
+    "name": {
+     "of": "name",
+     "as": "upper"
+    },
+    "link": "link"
+   },
+   "long": {
+    "name": 34
+   }
+  },
+  {
+   "as": "edge",
+   "to": "words/edge",
+   "takes": "text",
+   "long": {
+    "edge": 70
+   }
+  },
+  {
+   "as": "table",
+   "to": "pictures/ground",
+   "takes": "picture"
+  }
+ ],
+ "adds": [
+  "added",
+  "asked"
+ ],
+ "ideas": [
+  "A bar man draws his regulars' taxi ranks on a beer mat, and the rings are for the time of night.",
+  "A gran draws her village on a cereal box for the postman's stand-in, with which dogs to mind.",
+  "A swimmer's chart of the coves on a tide table, ringed by the hour of the tide."
+ ],
+ "why": "",
+ "bytes": 744974
+}

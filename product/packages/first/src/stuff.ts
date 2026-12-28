@@ -11,10 +11,14 @@ export type Stuff = {
   /** Their own words, and how they are written. */
   words?: Said;
   photos: Photo[];
+  /** The names of what they love. What is a whole sentence stands among their words instead. */
   loves: string[];
   /** What the list of them is called: "What I love". */
   called: string;
-  /** The things they love as one line: "Chess, moss and old maps". Empty when there are none. */
+  /**
+   * The things they love as one line: "Chess, moss and old maps". Empty when there are none, and with a single one: alone under a name
+   * it reads like a label somebody forgot there.
+   */
   line: string;
   wants: ReadonlySet<Want>;
   link?: { to: string; says: string };
@@ -89,11 +93,15 @@ export function together(words: readonly string[]): string {
 const LOSS =
   /\b(died|dead|death|passed away|funeral|grie(f|ve|ving)|in (loving )?memory|memorial|widow(er)?|cancer|suicide|lost (my|our|her|his|their))\b/i;
 
-/** A sentence is told by its end; a text without one is a single sentence. */
+/** A sentence is told by its end, or by the end of its paragraph; a text without one is a single sentence. */
 const SENTENCE = /[\s\S]+?(?:[.!?…]["”’)]?(?=\s)|$)/gu;
 function said(text: string): Said {
   const all = text.trim();
-  const each = (all.match(SENTENCE) ?? [all]).map((one) => one.trim()).filter(Boolean);
+  const each = all
+    .split(/\n\s*\n/)
+    .flatMap((part) => part.match(SENTENCE) ?? [part])
+    .map((one) => one.trim())
+    .filter(Boolean);
   const first = each[0] ?? all;
   return {
     all,
@@ -127,14 +135,22 @@ function calledOf({ kind, gift }: Answers): string {
   return kind === 'person' ? 'What I love' : 'What we’re about';
 }
 
+/** Longer than this it isn't the name of something any more, but a sentence about it: "Seventy-one years of the same mountain". */
+const NAMES = 32;
+
 export function stuffOf(answers: Answers, files: Files): Stuff {
-  const loves = [...new Set(answers.loves.map((one) => one.trim()).filter(Boolean))];
+  const given = [...new Set(answers.loves.map((one) => one.trim()).filter(Boolean))];
+  const loves = given.filter((one) => one.length <= NAMES);
   const wants = new Set(
     (Object.keys(WANTS) as Want[]).filter((want) =>
       answers.for.some((one) => WANTS[want].test(one)),
     ),
   );
-  const words = answers.words?.trim();
+  // a present is there to be played with
+  if (answers.gift || wants.has('feast')) wants.add('play');
+  const words = [answers.words?.trim(), ...given.filter((one) => one.length > NAMES)]
+    .filter(Boolean)
+    .join('\n\n');
   return {
     answers,
     ...(words ? { words: said(words) } : {}),
@@ -144,11 +160,11 @@ export function stuffOf(answers: Answers, files: Files): Stuff {
     }),
     loves,
     called: calledOf(answers),
-    grave: LOSS.test([answers.words, answers.line, answers.gift?.words].join(' ')),
+    grave: LOSS.test([words, answers.line, answers.gift?.words].join(' ')),
     worries:
       answers.kind !== 'person' &&
-      WORRIES.test([answers.name, answers.line, answers.words, ...loves].join(' ')),
-    line: answers.line?.trim() || together(loves.slice(0, 4)),
+      WORRIES.test([answers.name, answers.line, words, ...loves].join(' ')),
+    line: answers.line?.trim() || (loves.length > 1 ? together(loves.slice(0, 4)) : ''),
     wants,
     ...(answers.link ? { link: { to: answers.link, says: saysOf(answers.link) } } : {}),
     ...(answers.city?.trim() ? { city: answers.city.trim() } : {}),
