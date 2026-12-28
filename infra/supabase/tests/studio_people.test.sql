@@ -53,7 +53,7 @@ create function pg_temp.step(ref text, says text default 'Changed the name', ops
   select jsonb_build_object('ref', ref, 'who', 'hand', 'says', says, 'ops', ops, 'back', '[{"do": "set", "at": "name", "to": "y"}]'::jsonb) || more $$;
 create function pg_temp.write_sql(browser integer, page integer, was bigint, doc jsonb, variadic steps jsonb[]) returns text language sql as $$
   select format('studio.steps_write(%L, %s, %s, %L::jsonb, %L::jsonb)', pg_temp.pid(page), pg_temp.hq(browser), was, doc::text, to_jsonb(steps)::text) $$;
-select plan(473);
+select plan(484);
 insert into auth.users (id, email, email_confirmed_at) select pg_temp.uid(n)::uuid, 'person' || n || '@studio.test', now() from generate_series(1, 20) n;
 
 create function pg_temp.pub(who integer, browser integer, page integer, username text, replace boolean default false) returns text language sql as $$
@@ -442,7 +442,22 @@ insert into studio.stills (name, page_id, state, wide, tall, wanted_at) values
 select is(pg_temp.q(null, format('studio.still_here(%L)', array[repeat('a', 32), repeat('b', 32), repeat('c', 32), repeat('d', 32), 'x'])),
   format('{"%s": [640, 480], "%s": [320, 200]}', repeat('a', 32), repeat('b', 32))::jsonb, 'those that are there, whosever page they are on');
 select is((select array_agg(wanted_at > now() - interval '1 minute' order by name) from studio.stills where name in (repeat('a', 32), repeat('b', 32), repeat('c', 32))),
-  array[true, false, false], 'one that is looked at counts as wanted, once a day');
+  array[true, true, false], 'one that is looked at counts as wanted');
+select is((select count(*)::int from studio.stills where seen_at > now() - interval '1 minute' and name in (repeat('a', 32), repeat('b', 32))), 2, 'and as seen');
+update studio.stills set wanted_at = now() - interval '3 hours', seen_at = now() - interval '3 hours' where name = repeat('a', 32);
+update studio.stills set wanted_at = now() - interval '3 days', seen_at = now() - interval '25 hours' where name = repeat('b', 32);
+select pg_temp.q(null, format('studio.still_here(%L)', array[repeat('a', 32), repeat('b', 32)]));
+select is((select array_agg(wanted_at > now() - interval '1 minute' order by name) from studio.stills where name in (repeat('a', 32), repeat('b', 32))), array[false, true], 'once a day');
+-- A draft never pushes out what visitors see.
+update studio.settings set stills_per_page_max = 10;
+create function pg_temp.want(which text) returns jsonb language sql as $$
+  select pg_temp.q(2, format('studio.still_want(%L, null, %L::text[], 20)', pg_temp.pid(2), (select array_agg(md5(which || n)) from generate_series(1, 11) n)::text)) $$;
+select pg_temp.want(which) from unnest(array['green', 'red', 'blue']) which;
+select is((select array[count(*), count(*) filter (where name = repeat('b', 32)), count(*) filter (where name in (select md5('green' || n) from generate_series(1, 11) n))] from studio.stills where page_id = pg_temp.pid(2)), array[12, 1, 0]::bigint[], 'however often it asks for others');
+update studio.stills set seen_at = now() - interval '3 days', wanted_at = now() - interval '3 days' where name = repeat('b', 32);
+select pg_temp.want('white');
+select is((select count(*)::int from studio.stills where name = repeat('b', 32)), 0, 'until nobody has seen it for two days');
+update studio.settings set stills_per_page_max = 400;
 select is(pg_temp.q(null, 'studio.still_here(array[]::text[])'), '{}', 'none asked, none said');
 select is(pg_temp.code(null, format('studio.still_here(%L)', array_fill('a'::text, array[401]))), '22023', 'four hundred at most');
 
@@ -1023,12 +1038,22 @@ create function pg_temp.both_held(who integer, at text) returns void language sq
   select pg_temp.keep(at || n, pg_temp.say(n, null, at, at || ' one')), pg_temp.answer(who, null, pg_temp.t(at || n), 'Yes?'), pg_temp.block(who, null, pg_temp.t(at || n)), pg_temp.answer(n, null, pg_temp.t(at || n), at || ' held ' || n) from (values (109), (110)) v (n) $$;
 select pg_temp.both_held(107, 'af_shop');
 select pg_temp.both_held(108, 'p_108');
+create temp table untouched as select ctid as at, id from studio.talks where id in ((pg_temp.t('af_shop110') ->> 'id')::uuid, (pg_temp.t('p_108110') ->> 'id')::uuid);
 select is(array[pg_temp.hears(who, at || ' held'), pg_temp.block(who, null, pg_temp.t(at || 109), false) is null, pg_temp.hears(who, at || ' held 109'), pg_temp.hears(who, at || ' held 110')], array[false, false, true, false], at || ': one is let in and heard, the other isn''t')
 from (values (107, 'af_shop'), (108, 'p_108')) v (who, at);
+select is((select count(*)::int from studio.talks t join untouched u on u.id = t.id and u.at = t.ctid), 2, 'nor is anything changed of the other');
 select is(array[pg_temp.block(who, null, pg_temp.t(at || 109)) is null, pg_temp.hears(who, at || ' held 109')], array[false, true], 'blocked again, what was read stays') from (values (107, 'af_shop'), (108, 'p_108')) v (who, at);
 select pg_temp.keep('ag' || n, pg_temp.say(103, null, 'p_' || n, 'ag one')), pg_temp.block(103, null, pg_temp.t('ag' || n)), pg_temp.answer(n, null, pg_temp.t('ag' || n), 'ag held ' || n) from (values (104), (108)) v (n);
+insert into untouched select ctid, id from studio.talks where id = (pg_temp.t('ag108') ->> 'id')::uuid;
 select is(array[pg_temp.hears(103, 'ag held'), pg_temp.block(103, null, pg_temp.t('ag104'), false) is null, pg_temp.hears(103, 'ag held 104'), pg_temp.hears(103, 'ag held 108')], array[false, false, true, false], 'and the same for whoever wrote');
+select is((select count(*)::int from studio.talks t join untouched u on u.id = t.id and u.at = t.ctid where t.id = (pg_temp.t('ag108') ->> 'id')::uuid), 1, 'nor is anything changed of their other one');
 select is(array[pg_temp.block(103, null, pg_temp.t('ag104')) is null, pg_temp.hears(103, 'ag held 104')], array[false, true], 'blocked again, what was read stays');
+-- Where each blocks the other, what one lets in is not let in for the other.
+insert into auth.users (id, email, email_confirmed_at) select pg_temp.uid(n)::uuid, 'person' || n || '@studio.test', now() from generate_series(128, 129) n;
+select pg_temp.keep('av' || n, pg_temp.say(n, null, 'p_108', 'av one')), pg_temp.answer(108, null, pg_temp.t('av' || n), 'av two'), pg_temp.block(108, null, pg_temp.t('av' || n)), pg_temp.block(n, null, pg_temp.t('av' || n)) from (values (128), (129)) v (n);
+update studio.talks set owner_blocked = 1, writer_blocked = 1 where id in ((pg_temp.t('av128') ->> 'id')::uuid, (pg_temp.t('av129') ->> 'id')::uuid);
+select pg_temp.block(108, null, pg_temp.t('av128'), false), pg_temp.block(129, null, pg_temp.t('av129'), false);
+select is((select array[owner_blocked, writer_blocked] from studio.talks where id = (pg_temp.t('av' || n) ->> 'id')::uuid), marks, n || ' of two who block each other') from (values (128, array[null, 1]), (129, array[1, null])) v (n, marks);
 -- Whoever wrote as a page that is gone is somebody in that talk alone: not the guest they are elsewhere, nor the page they make next.
 insert into auth.users (id, email, email_confirmed_at) select pg_temp.uid(n)::uuid, 'person' || n || '@studio.test', now() from generate_series(111, 125) n;
 create function pg_temp.page_goes(who integer, at text) returns void language sql as $$
@@ -1093,6 +1118,10 @@ select pg_temp.block(119, null, pg_temp.t('ao'));
 select pg_temp.joins(119, 'al_shop');
 select is((select array_agg(t ->> 'blocked') from jsonb_array_elements(pg_temp.pile(119) -> 'talks') t where t ->> 'id' = pg_temp.t('ao') ->> 'id'), array['false'], 'the same behind a link: they read it as the shop now');
 select pg_temp.leaves(119, 'al_shop');
+select pg_temp.joins(119, 'al_shop');
+select pg_temp.act(119, 'talk_throw', pg_temp.t('ao') ->> 'id');
+select is(pg_temp.flag(119, pg_temp.t('ao')), null, 'and thrown away as the shop, it is gone');
+select pg_temp.leaves(119, 'al_shop');
 -- Whoever wrote throws it away, signed in or not.
 select pg_temp.keep('aq', pg_temp.say(125, null, 'p_119', 'aq one')), pg_temp.keep('aq2', pg_temp.say(null, 89, 'p_119', 'aq two'));
 select pg_temp.act(125, 'talk_throw', pg_temp.t('aq') ->> 'id'), pg_temp.q(null, format('studio.talk_throw(%s, %L)', pg_temp.hq(89), pg_temp.t('aq2') ->> 'id'));
@@ -1137,6 +1166,22 @@ select pg_temp.page_goes(122, 'p_122');
 select pg_temp.q(122, pg_temp.leave_sql(null, 111, 'ap two'));
 select pg_temp.q(111, pg_temp.set_sql(pg_temp.first_met(111), 'kept'));
 select is(pg_temp.pile(111) -> 'talks' @> '[{"notes": [{"says": "ap one"}]}, {"notes": [{"says": "ap two"}]}]', true, 'nor that a page that is gone and somebody without one are the same');
+-- Only the first yes begins a talk, whatever becomes of the page that left the line.
+insert into auth.users (id, email, email_confirmed_at) select pg_temp.uid(n)::uuid, 'person' || n || '@studio.test', now() from generate_series(126, 127) n;
+create function pg_temp.many_yeses(who integer, between_them text) returns bigint language plpgsql as $$
+declare
+  met text;
+begin
+  perform pg_temp.q(who, pg_temp.leave_sql(null, 111, 'au ' || who));
+  met := pg_temp.first_met(111);
+  perform pg_temp.q(111, pg_temp.set_sql(met, 'kept'));
+  execute between_them;
+  perform pg_temp.q(111, pg_temp.set_sql(met, x)) from unnest(array['shown', 'kept', 'shown']) x;
+  return (select count(*) from studio.talks where from_user = pg_temp.uid(who)::uuid);
+end $$;
+select pg_temp.page_for(126);
+select is(pg_temp.many_yeses(126, 'select pg_temp.page_goes(126, ''p_126'')'), 1::bigint, 'one that is gone');
+select is(pg_temp.many_yeses(127, 'select pg_temp.page_for(127)'), 1::bigint, 'or one that came since');
 -- Nor does a refusal tell that they wrote: it is the same before and after.
 select pg_temp.page_for(100);
 select pg_temp.keep('ac', pg_temp.say(101, null, 'p_100', 'ac one'));

@@ -514,8 +514,8 @@ begin
   select array_agg(x.id) into let_in
   from gone g
   left join identity.account_members i on i.user_id = g.by_user and i.account_kind = 'person'
-  join studio.talks x on (x.owner_blocked is not null and x.account_id = coalesce(g.by_account, i.account_id))
-    or (x.writer_blocked is not null and (x.from_user = g.by_user or x.from_hash = g.by_hash));
+  join studio.talks x on (x.owner_blocked is not null and x.account_id = coalesce(g.by_account, i.account_id) and not exists (select 1 from studio._blocks(x, 'owner')))
+    or (x.writer_blocked is not null and (x.from_user = g.by_user or x.from_hash = g.by_hash) and not exists (select 1 from studio._blocks(x, 'writer')));
   perform 1 from studio.talks x where x.id = any (let_in) order by x.id for no key update;
   update studio.talks x
   set owner_blocked = case when exists (select 1 from studio._blocks(x, 'owner')) then x.owner_blocked end,
@@ -995,7 +995,9 @@ begin
   -- Every talk with somebody they block, looked up once from their blocks.
   held := array(
     select (x.t).id from studio.blocks b cross join lateral studio._stands_in(b) x
-    where (b.by_user = who or b.by_hash = talk_pile.owner or b.by_account = any (runs)) and not studio._runs(b.of_account, b.by_user));
+    where (b.by_user = who or b.by_hash = talk_pile.owner or b.by_account = any (runs)) and not studio._runs(b.of_account, b.by_user)
+      -- What they wrote to a page they run now, they read as that page.
+      and (x.side = 'owner' or not (x.t).account_id = any (runs)));
   -- The newest first, from each of the three ways a talk can be somebody's. While nobody is blocked, the last message is the last one heard.
   with ours as (
     select l.t, 'owner' as side from unnest(runs) r (id) cross join lateral (
@@ -1376,8 +1378,9 @@ begin
   if meet_set.what = 'away' then
     update studio.meetings x set state = 'away', name = null, reach = null, line = null, place = null where x.id = m.id;
   elsif is_owner then
-    -- Their line is a first message now, so that it can be answered, unless the two write to each other already, as who they are here.
-    if not exists (select 1 from studio.talks x where x.account_id = m.account_id and x.link_id is null
+    -- With the first yes their line is a first message, so that it can be answered, unless the two write to each other already, as who
+    -- they are here. A yes that is changed later begins nothing.
+    if m.state = 'waits' and not exists (select 1 from studio.talks x where x.account_id = m.account_id and x.link_id is null
                      and (x.from_user = m.by_user or x.from_hash = m.by_hash) and (x.from_account = m.by_account or (m.by_account is null and x.guest = m.guest))) then
       t.account_id := m.account_id;
       t.from_user := m.by_user;
@@ -2038,6 +2041,61 @@ $$;
 comment on function studio.link_page(text) is
   'For the site''s server only, which takes out what the link hides: {found: true, format: 2, page, doc, files, stills, met, link: {id, show, hide, new_things}}, or {found: false} and nothing more, whatever the reason. It never names the account, the link or the version.';
 
+alter table studio.stills add column seen_at timestamptz;
+comment on column studio.stills.seen_at is 'When a visitor''s page last asked for it, to the day; null for one that only its owner has seen.';
+
+create or replace function studio.still_want(page text, owner bytea, names text[], take integer)
+returns jsonb
+language plpgsql
+security definer
+set search_path = ''
+as $$
+declare
+  p studio.pages := studio._page(still_want.page, still_want.owner, false);
+  t timestamptz := pg_catalog.clock_timestamp();
+  make text[];
+begin
+  if cardinality(still_want.names) > 400 or exists (select 1 from unnest(still_want.names) i where i is null or i !~ '^[0-9a-f]{32}$') then
+    raise exception 'At most 400 stills are asked for at once, by name' using errcode = 'invalid_parameter_value';
+  end if;
+  update studio.stills s set wanted_at = t
+  where s.page_id = p.id and s.name = any (still_want.names) and s.wanted_at < t - interval '1 hour';
+
+  -- Claims up to `take` of those nobody is making: never asked for, or asked for more than two minutes ago. One whose old object
+  -- lies in the trash comes back out of it, unless it is just being removed: then it waits.
+  begin
+    with free as (
+      select i.name
+      from unnest(still_want.names) with ordinality as i(name, ord)
+      left join studio.stills s on s.name = i.name
+      where (s.name is null or (s.page_id = p.id and s.state = 'asked' and s.asked_at < t - interval '2 minutes'))
+        and not exists (select 1 from studio.trash g where g.path = studio._still_path(i.name) and g.taken_at is not null)
+      order by i.ord
+      limit least(greatest(coalesce(still_want.take, 0), 0), 20)),
+    claimed as (
+      insert into studio.stills as s (name, page_id, asked_at, wanted_at)
+      select distinct free.name, p.id, t, t from free
+      on conflict on constraint stills_pkey do update set asked_at = t
+        where s.page_id = p.id and s.state = 'asked' and s.asked_at < t - interval '2 minutes'
+      returning s.name)
+    select coalesce(array_agg(claimed.name), '{}') into make from claimed;
+  exception when foreign_key_violation then
+    raise exception 'No such page' using errcode = 'P0002';
+  end;
+  delete from studio.trash g where g.path in (select studio._still_path(i) from unnest(make) i);
+
+  -- What visitors were shown in the last two days outlasts everything a draft asks for, however often its colours change.
+  delete from studio.stills s
+  where s.page_id = p.id and s.name <> all (still_want.names) and s.name in (
+    select x.name from studio.stills x where x.page_id = p.id
+    order by greatest(x.wanted_at, x.seen_at + interval '2 days') desc, x.name offset (studio._settings()).stills_per_page_max);
+
+  return jsonb_build_object('make', to_jsonb(make), 'here', coalesce((
+    select jsonb_object_agg(s.name, jsonb_build_array(s.wide, s.tall))
+    from studio.stills s where s.page_id = p.id and s.state = 'here' and s.name = any (still_want.names)), '{}'::jsonb));
+end;
+$$;
+
 -- The names are the site's own seals over what a still shows (32 letters nobody can guess), so knowing one is reason enough to be told
 -- its size. A still a visitor looks at counts as wanted, once a day; whoever is just making or removing it is passed by.
 create function studio.still_here(names text[])
@@ -2054,9 +2112,9 @@ begin
   end if;
   with old as (
     select s.name from studio.stills s
-    where s.name = any (still_here.names) and s.state = 'here' and s.wanted_at < t - interval '1 day'
+    where s.name = any (still_here.names) and s.state = 'here' and (s.seen_at is null or s.seen_at < t - interval '1 day')
     order by s.name for no key update skip locked)
-  update studio.stills s set wanted_at = t from old where s.name = old.name;
+  update studio.stills s set wanted_at = t, seen_at = t from old where s.name = old.name;
   return coalesce((select jsonb_object_agg(s.name, jsonb_build_array(s.wide, s.tall)) from studio.stills s
                    where s.name = any (still_here.names) and s.state = 'here'), '{}'::jsonb);
 end;
