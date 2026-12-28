@@ -1,5 +1,6 @@
-import { contrast, differ, hex, type Lch, lch, readable } from './colour.ts';
-import type { Five, Move, Op, Page } from './page.ts';
+import { colourIn, contrast, differ, hex, type Lch, lch, readable } from './colour.ts';
+import { ownInk } from './look.ts';
+import type { Five, Move, Page } from './page.ts';
 
 export type PaintAs = {
   /** Which side the page stands on. Left out, the first colour decides: it is the one the picture has most of. */
@@ -16,7 +17,8 @@ const calls = (one: Lch) => one.c * (1 - Math.abs(one.l - 0.64) * 0.9);
  * picture stays dull, and its strongest breath of colour becomes the one accent.
  */
 export function roles(given: readonly string[], as: PaintAs = {}): Five {
-  const seen = given.length ? given : ['#efe9dc', '#23201c'];
+  const clean = given.flatMap((one) => colourIn(one) ?? []);
+  const seen = clean.length ? clean : ['#efe9dc', '#23201c'];
   const all = seen.map((colour, at) => ({ colour, at, ...lch(colour) }));
   const first = all[0] as (typeof all)[number];
 
@@ -107,19 +109,16 @@ function seenOn(colour: string, ground: string, side: 'light' | 'dark'): string 
   return colour;
 }
 
-/**
- * Paints the whole page out of five colours: a photograph's, somebody else's page's, or picked ones. A title that had a
- * colour of its own takes the page's again, or it would stand there in yesterday's.
- */
+/** Paints the whole page out of five colours: a photograph's, somebody else's page's, or picked ones. */
 export function paint(
   page: Pick<Page, 'look'>,
   five: readonly string[],
   as?: PaintAs & { says?: string },
 ): Move {
-  const ops: Op[] = [{ do: 'set', at: 'look/colours', to: [...roles(five, as)] }];
-  if (page.look.letters.ink) ops.push({ do: 'cut', at: 'look/letters/ink' });
-  if (page.look.letters.shade) ops.push({ do: 'cut', at: 'look/letters/shade' });
-  return { ops, says: as?.says ?? 'Painted the page in new colours' };
+  return {
+    ops: [{ do: 'set', at: 'look/colours', to: [...roles(five, as)] }, ...ownInk(page.look)],
+    says: as?.says ?? 'Painted the page in new colours',
+  };
 }
 
 /** The same five, the other way round: what was light is dark. */

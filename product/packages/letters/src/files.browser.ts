@@ -16,5 +16,8 @@ const FILES: Record<SetName, () => Promise<{ default: unknown }>> = {
 };
 
 /** In a browser a set is its own small file, asked for when a title is made of it. */
-export const fetchSet = (name: SetName): PromiseLike<LetterSet> =>
-  FILES[name]().then((file) => file.default as LetterSet);
+export const fetchSet = (name: SetName): PromiseLike<LetterSet | null> =>
+  FILES[name]().then(
+    (file) => file.default as LetterSet,
+    () => null,
+  );

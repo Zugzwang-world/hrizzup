@@ -1,6 +1,6 @@
 import { type Drawing, isSet, isWay, letters, loadSet, type Part } from '@hrizzup/letters';
-import type { Dressed, Look } from '@hrizzup/remix';
-import { type CSSProperties, createElement, type ReactElement, Suspense, use } from 'react';
+import { colourIn, type Dressed, type Look, readable } from '@hrizzup/remix';
+import { type CSSProperties, createElement, type ReactElement, Suspense, use, useId } from 'react';
 import { LETTER_ART } from './art.ts';
 import styles from './letters.module.css';
 
@@ -28,13 +28,25 @@ export type LettersProps = TitleLook & {
   readonly seed?: number;
 };
 
+/**
+ * How far a title's colour must stand off its ground. Print is nothing but its colour; a painted or glued letter has an
+ * edge and a shadow that show it too.
+ */
+const NEEDS: Readonly<Record<string, number>> = {
+  print: 4.5,
+  glitter: 3,
+  paint: 2.4,
+  sticker: 2.4,
+};
+
 /** The title's look from a page's look, with its dials turned (`dress(look)`). */
 export function lettersOf(look: Pick<Look, 'letters'>, dressed: Dressed): TitleLook {
+  const { way, set, ink, shade } = look.letters;
   return {
-    way: look.letters.way,
-    set: look.letters.set,
-    ink: look.letters.ink ?? dressed.accent,
-    shade: look.letters.shade ?? dressed.ink,
+    way,
+    set,
+    ink: readable(colourIn(ink) ?? dressed.accent, [dressed.ground], NEEDS[way] ?? 2),
+    shade: colourIn(shade) ?? dressed.ink,
     second: dressed.second,
     ground: dressed.ground,
     five: [dressed.ground, dressed.paper, dressed.ink, dressed.accent, dressed.second],
@@ -63,14 +75,19 @@ const LINES = { small: [17, 28], normal: [11.4, 16.5], big: [6.8, 8.4] } as cons
 /** These fill every line to the same width, as a poster does. */
 const FILLS = new Set(['paint', 'cut', 'sticker']);
 
+/** On the narrowest phone a capital this share of the title's width would be too small to read. */
+const TINY = 13 / 288;
+
 function Title(props: LettersProps) {
   const { text, size = 'normal', align = 'left', way, photos } = props;
-  const set = use(loadSet(props.set));
+  const id = useId();
+  // bulbs bend their own letters
+  const set = way === 'bulbs' ? null : use(loadSet(props.set));
   const make = (narrow: boolean): Drawing | null => {
     const line = size === 'huge' ? undefined : LINES[size][narrow ? 0 : 1];
     return letters(text, set, {
       ...props,
-      way,
+      id: `${id}${narrow ? 'n' : 'w'}`,
       art: photos ? { ...LETTER_ART, photos } : LETTER_ART,
       room: narrow ? 1.9 : 4.6,
       line,
@@ -80,10 +97,11 @@ function Title(props: LettersProps) {
       seed: props.seed ?? 1,
     });
   };
+  const wide = make(false);
   const narrow = make(true);
-  if (!narrow) return <Plain {...props} />;
-  const wide = make(false) ?? narrow;
-  const one = narrow.rows === wide.rows;
+  if (!narrow || !wide) return <Plain text={text} />;
+  const legible = narrow.cap >= TINY;
+  const one = narrow.rows === wide.rows && legible;
   const show = (drawing: Drawing, className: string | undefined) => (
     <span
       className={className}
@@ -95,8 +113,15 @@ function Title(props: LettersProps) {
   return (
     <>
       <span className={styles.said}>{text}</span>
-      {show(one ? wide : narrow, one ? styles.both : styles.narrow)}
-      {one ? null : show(wide, styles.wide)}
+      {one ? null : legible ? (
+        show(narrow, styles.narrow)
+      ) : (
+        // one endless word: ordinary type breaks it
+        <span className={styles.narrow} aria-hidden="true">
+          <Plain text={text} />
+        </span>
+      )}
+      {show(wide, one ? styles.both : styles.wide)}
     </>
   );
 }
@@ -131,6 +156,6 @@ export function Letters(props: LettersProps) {
 }
 
 /** Fetches a lettering ahead, on a finger's way to it, so the title changes at once. */
-export const readyLetters = (set: string): void => {
+export function readyLetters(set: string): void {
   loadSet(set);
-};
+}

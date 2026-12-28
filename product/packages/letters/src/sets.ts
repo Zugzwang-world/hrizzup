@@ -66,19 +66,22 @@ export function isSet(name: string): name is SetName {
   return Object.hasOwn(LETTER_SETS, name);
 }
 
-const loading = new Map<SetName, PromiseLike<LetterSet>>();
+const loading = new Map<SetName, PromiseLike<LetterSet | null>>();
+const AGAIN = 8000;
 
 /**
  * The same promise for the same set every time, so React's `use` can wait for it; an unknown name gives the first set.
- * On the server every set is already there and `use` never waits, so a title is in the page's first HTML.
+ * On the server every set is already there and `use` never waits, so a title is in the page's first HTML. Null when it can't
+ * be fetched: the title stands in ordinary type, and the next one some seconds later asks again.
  */
-export function loadSet(name: string): PromiseLike<LetterSet> {
+export function loadSet(name: string): PromiseLike<LetterSet | null> {
   const set = isSet(name) ? name : 'street';
   let one = loading.get(set);
   if (!one) {
     one = fetchSet(set);
-    // a dead connection is not kept: the next try asks again
-    one.then(undefined, () => loading.delete(set));
+    one.then((got) => {
+      if (!got) setTimeout(() => loading.delete(set), AGAIN);
+    });
     loading.set(set, one);
   }
   return one;

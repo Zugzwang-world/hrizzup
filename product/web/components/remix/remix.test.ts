@@ -1,5 +1,5 @@
 import { existsSync } from 'node:fs';
-import { dress, GROUND_NAMES, type Look } from '@hrizzup/remix';
+import { contrast, dress, GROUND_NAMES, type Look } from '@hrizzup/remix';
 import { createElement } from 'react';
 import { renderToStaticMarkup } from 'react-dom/server';
 import { describe, expect, it, vi } from 'vitest';
@@ -53,6 +53,24 @@ describe('a title on a page', () => {
     const html = title('<script>a()</script>');
     expect(html).not.toContain('<script');
     expect(html).toContain('&lt;script&gt;');
+  });
+
+  it('keeps its colour readable, and is ordinary type on a phone when one word is endless', () => {
+    const own = (ink: string) =>
+      lettersOf({ letters: { way: 'print', set: 'street', ink } }, now).ink;
+    expect(contrast(own('#f4efe3'), now.ground)).toBeGreaterThanOrEqual(4.5);
+    expect(own('url(//evil.example)')).toMatch(/^#[0-9a-f]{6}$/);
+    const html = title('Donaudampfschifffahrtsgesellschaft', { size: 'big' });
+    expect(html.split('<svg').length - 1).toBe(1);
+    expect(html).toMatch(/aria-hidden="true"><span class="[^"]*plain/);
+  });
+
+  it('gives the phone’s drawing and the laptop’s names of their own', () => {
+    for (const way of ['print', 'paint', 'cut', 'bulbs']) {
+      const html = title('People Songs in What Work Rye', { way });
+      const ids = [...html.matchAll(/ id="([^"]+)"/g)].map(([, id]) => id);
+      expect(new Set(ids).size, way).toBe(ids.length);
+    }
   });
 
   it('draws once where a phone and a laptop break it alike, twice where they don’t', () => {

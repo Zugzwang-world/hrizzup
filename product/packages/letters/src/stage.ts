@@ -1,4 +1,4 @@
-import { chance, nameOf } from './chance.ts';
+import { chance } from './chance.ts';
 import { type Part, part } from './drawing.ts';
 import type { Laid } from './lay.ts';
 import type { LetterSet } from './sets.ts';
@@ -49,6 +49,8 @@ export type Stage = {
 
 export type Way = {
   readonly pad: number;
+  /** With more letters than this it would weigh too much, or be a wall of noise: then it is printed. */
+  readonly most: number;
   /** Letters of its own, whatever lettering was chosen. */
   readonly set?: LetterSet;
   readonly draw: (stage: Stage) => {
@@ -58,10 +60,7 @@ export type Way = {
   };
 };
 
-export function stageOf(from: Omit<Stage, 'id' | 'luck' | 'use'>, says: string): Stage {
-  const id = nameOf(
-    says + from.laid.path.length + JSON.stringify([from.inks, from.worn, from.lit]),
-  );
+export function stageOf(from: Omit<Stage, 'id' | 'luck' | 'use'>, id: string): Stage {
   return {
     ...from,
     id,

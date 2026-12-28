@@ -28,7 +28,7 @@ const FILES: Record<SetName, unknown> = {
 };
 
 /** On the server every set is there from the start. `status` and `value` are how React's `use` sees that it needn't wait. */
-export function fetchSet(name: SetName): PromiseLike<LetterSet> {
+export function fetchSet(name: SetName): PromiseLike<LetterSet | null> {
   const value = FILES[name] as LetterSet;
   return Object.assign(Promise.resolve(value), { status: 'fulfilled' as const, value });
 }

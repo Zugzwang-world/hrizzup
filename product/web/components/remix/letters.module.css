@@ -1,4 +1,5 @@
 .title {
+  position: relative;
   display: block;
   width: 100%;
   margin: 0;
@@ -37,7 +38,8 @@
   display: inline-block;
   vertical-align: top;
   max-width: 100%;
-  width: calc(var(--cap) * var(--page-jump, 1) / var(--share));
+  /* without a share it holds ordinary type, as wide as its room */
+  width: calc(var(--cap) * var(--page-jump, 1) / var(--share, 0.0001));
 }
 .title[data-size="huge"] :is(.both, .narrow, .wide) {
   width: min(100%, calc(76svh * var(--ratio)));

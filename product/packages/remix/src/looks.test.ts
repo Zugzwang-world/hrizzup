@@ -98,6 +98,12 @@ describe('painting a page out of five colours', () => {
     }
   });
 
+  it('reads short colours, leaves out how see-through one is, and drops what is none', () => {
+    expect(roles(['#fff', '#ffffff80', 'red', 'url(x)', '#12345', '#000'])).toEqual(
+      roles(['#ffffff', '#ffffff', '#000000']),
+    );
+  });
+
   it('is one step, and takes back a title’s own colour', () => {
     const own = { ...LOOK, letters: { way: 'paint', set: 'street', ink: '#ff0000' } };
     const { ops, says } = paint({ look: own }, ['#11151f', '#f2a33a']);
@@ -141,6 +147,21 @@ describe('a look with its dials turned', () => {
         }
       }
     }
+  });
+
+  it('never lets anything through that isn’t a colour', () => {
+    const bad = '#000;position:fixed;background:url(//evil.example/x)';
+    for (const dials of [LOOK.dials, { night: 100, messy: 100, loud: 100, worn: 100 }]) {
+      const now = dress({ ...LOOK, colours: [bad, bad, bad, bad, bad], dials });
+      expect(JSON.stringify(now)).not.toContain('evil');
+    }
+  });
+
+  it('asks for more on cloth and walls than on a plain ground', () => {
+    const plain = dress({ ...LOOK, ground: { sort: 'plain' } });
+    const cloth = dress({ ...LOOK, ground: { sort: 'cloth', is: 'gingham' } });
+    expect(contrast(plain.accentWords, plain.ground)).toBeLessThan(5.4);
+    expect(contrast(cloth.accentWords, cloth.ground)).toBeGreaterThanOrEqual(5.6);
   });
 
   it('is the maker’s own in the middle', () => {

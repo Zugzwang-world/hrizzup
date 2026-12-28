@@ -17,6 +17,7 @@ function worn(stage: Stage, name: string): Part[] {
   // the darker the picture, the sooner it goes: a straight line steep enough to have an edge
   const steep = 7;
   const from = -(by * 0.24) * steep;
+  const room = { x: -pad, y: -pad, width: laid.wide + pad * 2, height: laid.high + pad * 2 };
   return [
     part(
       'filter',
@@ -36,16 +37,12 @@ function worn(stage: Stage, name: string): Part[] {
       {
         id: name,
         maskUnits: 'userSpaceOnUse',
-        x: -pad,
-        y: -pad,
-        width: laid.wide + pad * 2,
-        height: laid.high + pad * 2,
+        ...room,
       },
+      // until the picture has come, and if it never comes, the paint is simply new
+      part('rect', { ...room, fill: '#ffffff' }),
       part('rect', {
-        x: -pad,
-        y: -pad,
-        width: laid.wide + pad * 2,
-        height: laid.high + pad * 2,
+        ...room,
         fill: at(`${name}p`),
         filter: at(`${name}f`),
       }),
@@ -58,6 +55,7 @@ const isWorn = (stage: Stage, name: string) =>
 /** One flat colour, as printed. */
 const print: Way = {
   pad: 24,
+  most: 200,
   draw(stage) {
     const w = `${stage.id}w`;
     return {
@@ -70,6 +68,7 @@ const print: Way = {
 /** One coat by somebody with a steady hand: the shadow first, a gap where the wall shows, the face, one stroke of light. */
 const paint: Way = {
   pad: 130,
+  most: 120,
   draw(stage) {
     const { id, inks, laid, pad, luck, use } = stage;
     const deep = 82;
@@ -146,6 +145,7 @@ const paint: Way = {
 /** Chrome looks like chrome because of the place it stands in: the soft picture lies in it, right way up inside, upside down on its edge. */
 const chrome: Way = {
   pad: 70,
+  most: 90,
   draw(stage) {
     const { id, art, inks, laid, use } = stage;
     const sky = tint(inks.five[3] ?? inks.ink, 0.55);
@@ -260,6 +260,7 @@ const chrome: Way = {
 /** Thousands of tiny mirrors, poured on glue. Their brightest jump about, and stand still for whoever asked for less motion. */
 const glitter: Way = {
   pad: 120,
+  most: 90,
   draw(stage) {
     const { id, art, inks, laid, luck, use } = stage;
     const grain = 760;
@@ -325,6 +326,7 @@ const glitter: Way = {
 /** Tin letters with a rim, and a bulb every hand's breadth. They run, and one of them has had enough. */
 const bulbs: Way = {
   pad: 200,
+  most: 48,
   set: STICKS,
   draw(stage) {
     const { inks, laid, lit, luck } = stage;
@@ -458,6 +460,7 @@ function across(all: readonly Stroke[], from: number): number {
 /** Out of pictures, with scissors: straight snips where the letter is round, white paper along the cut, each glued on by itself. */
 const cut: Way = {
   pad: 170,
+  most: 44,
   draw(stage) {
     const { id, art, inks, laid, luck } = stage;
     const photos = art.photos ?? [];
@@ -507,8 +510,8 @@ const cut: Way = {
       }
       const own = `${id}${i}`;
       const size = Math.max(wide, high) * (photos.length ? 2.1 : 1);
-      const photo = photos.length ? photos[(i * 7 + stage.seed) % photos.length] : undefined;
-      const paper = papers.length ? papers[(i * 5 + stage.seed) % papers.length] : undefined;
+      const photo = photos.length ? photos[Math.floor(luck(i, 8) * photos.length)] : undefined;
+      const paper = papers.length ? papers[Math.floor(luck(i, 9) * papers.length)] : undefined;
       const colour = colours[(i * 2 + (i >> 2)) % Math.max(1, colours.length)] ?? inks.ink;
       defs.push(part('path', { id: own, d }));
       if (photo || paper) {
@@ -573,6 +576,7 @@ const cut: Way = {
 /** Printed, cut round in one piece, stuck on in a hurry. */
 const sticker: Way = {
   pad: 170,
+  most: 90,
   draw(stage) {
     const { id, inks, laid, use } = stage;
     const s = 46;
@@ -665,6 +669,7 @@ const sticker: Way = {
 /** The title of a game: a grid of whole squares, three inks, a dark edge and a shadow. */
 const pixels: Way = {
   pad: 260,
+  most: 48,
   draw(stage) {
     const { inks, laid } = stage;
     // the arcade's own letters stand on eight squares; any other lettering is laid on a grid just as coarse

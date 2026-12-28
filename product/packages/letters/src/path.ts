@@ -27,6 +27,8 @@ export function strokes(path: string): readonly Stroke[] {
     if (how === 'm' || how === 'M') start = at;
     all.push({ how: how?.toLowerCase() as Stroke['how'], to });
   }
+  // titles come and go, letters stay few: a full shelf is emptied, and the next title fills it again in a moment
+  if (read.size >= 2000) read.clear();
   read.set(path, all);
   return all;
 }

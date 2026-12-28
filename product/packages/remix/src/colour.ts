@@ -8,7 +8,18 @@ const clamp = (value: number, low: number, high: number) => Math.min(high, Math.
 const toLinear = (c: number) => (c <= 0.04045 ? c / 12.92 : ((c + 0.055) / 1.055) ** 2.4);
 const toGamma = (c: number) => (c <= 0.0031308 ? c * 12.92 : 1.055 * c ** (1 / 2.4) - 0.055);
 
-export const isColour = (text: string): boolean => /^#[0-9a-f]{6}$/i.test(text);
+/**
+ * A colour as this page writes it, '#rrggbb', out of what people and their AI write: '#fff', '#FFCC00', '#ffcc00cc' (how
+ * see-through it is is left out). Anything else is none, and never gets any further.
+ */
+export function colourIn(text: unknown): string | undefined {
+  if (typeof text !== 'string') return undefined;
+  const [, digits] = /^\s*#([0-9a-f]{3,8})\s*$/i.exec(text) ?? [];
+  if (!digits || digits.length === 5 || digits.length === 7) return undefined;
+  const six =
+    digits.length < 6 ? [...digits.slice(0, 3)].map((d) => d + d).join('') : digits.slice(0, 6);
+  return `#${six.toLowerCase()}`;
+}
 
 export function lch(colour: string): Lch {
   const n = Number.parseInt(colour.slice(1), 16);

@@ -22,6 +22,9 @@ export function groundColour(ground: Ground | undefined, dressed: Dressed): stri
   return dressed[name ?? 'ground'];
 }
 
+const scaleOf = ({ scale }: Ground) =>
+  typeof scale === 'number' && scale > 0 ? Math.min(3, Math.max(0.3, scale)) : 1;
+
 /** The same lightness as the ground, so words stay as readable at the top of a sky as at its foot. */
 function sky(colour: string, dressed: Dressed): string {
   const { l, c } = lch(colour);
@@ -54,7 +57,7 @@ export function groundStyle(
       ? {
           backgroundColor: colour,
           backgroundImage: `url(${JSON.stringify(photo)})`,
-          backgroundSize: ground.scale ? `${ground.scale * 100}% auto` : 'cover',
+          backgroundSize: ground.scale ? `${Math.round(scaleOf(ground) * 100)}% auto` : 'cover',
           backgroundPosition: 'center',
         }
       : { backgroundColor: colour };
@@ -66,7 +69,7 @@ export function groundStyle(
   return {
     backgroundColor: colour,
     backgroundImage: `url(${src})`,
-    backgroundSize: `${Math.round(size * Math.min(3, Math.max(0.3, ground.scale ?? 1)))}px auto`,
+    backgroundSize: `${Math.round(size * scaleOf(ground))}px auto`,
     backgroundBlendMode: 'hard-light',
   };
 }

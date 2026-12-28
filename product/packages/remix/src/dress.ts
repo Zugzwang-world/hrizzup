@@ -1,6 +1,6 @@
 import { chance, nameOf } from '@hrizzup/letters';
-import { between, contrast, hex, lch, least, readable, wordsOn } from './colour.ts';
-import type { Dials, Look } from './page.ts';
+import { between, colourIn, contrast, hex, lch, least, readable, wordsOn } from './colour.ts';
+import type { Dials, Five, GroundSort, Look } from './page.ts';
 
 /** What the clock says at the page's owner's, in hours: 21.5 is half past nine in the evening. */
 export type Hour = number;
@@ -36,9 +36,13 @@ export type Dressed = {
 };
 
 const MIDDLE = 50;
+/** What stands in for a colour that isn't one. */
+const PLAIN: Five = ['#f4efe3', '#ffffff', '#23201c', '#c8402a', '#2b5d8a'];
 const clamp = (value: number, low: number, high: number) => Math.min(high, Math.max(low, value));
 const ease = (t: number) => t * t * (3 - 2 * t);
 const mix = (a: number, b: number, t: number) => a + (b - a) * t;
+
+const ROUGH: ReadonlySet<GroundSort> = new Set(['paper', 'cloth', 'wood', 'wall', 'photo']);
 
 /** The page's dials with a thing's own on top: both count from the middle. */
 export function turned(dials: Partial<Dials> | undefined, tone?: Partial<Dials>): Dials {
@@ -76,7 +80,9 @@ function inLight({ ground, paper }: Sides, t: number): Sides {
 }
 
 export function dress(look: Look, as: { tone?: Partial<Dials>; hour?: Hour } = {}): Dressed {
-  const [ground0, paper0, ink0, accent0, second0] = look.colours;
+  const [ground0, paper0, ink0, accent0, second0] = look.colours.map(
+    (one, at) => colourIn(one) ?? PLAIN[at],
+  ) as [string, string, string, string, string];
   const dial = turned(look.dials, as.tone);
   const lightPage = lch(ground0).l > 0.5;
   const light = look.light === 'hour' ? lightAt(as.hour ?? 12) : look.light;
@@ -115,6 +121,8 @@ export function dress(look: Look, as: { tone?: Partial<Dials>; hour?: Hour } = {
     paper = between(paper, ground, 0.25);
   }
   const on = [ground, paper];
+  // small words need more on a cloth or a wall, whose threads and joints are darker than its colour
+  const need = ROUGH.has(look.ground.sort) ? 5.6 : 4.5;
 
   const accents = (colour: string) => {
     const { l, c: strong, h: hue } = lch(aged(colour, 0.8));
@@ -138,10 +146,10 @@ export function dress(look: Look, as: { tone?: Partial<Dials>; hour?: Hour } = {
     ink,
     accent,
     second,
-    soft: readable(between(ink, ground, 0.3), on, 4.6),
+    soft: readable(between(ink, ground, 0.3), on, need),
     line: between(ink, ground, 0.8),
-    accentWords: readable(accent, on),
-    secondWords: readable(second, on),
+    accentWords: readable(accent, on, need),
+    secondWords: readable(second, on, need),
     onAccent: wordsOn(accent),
     onSecond: wordsOn(second),
     light: night > 0.6 ? 'night' : night > 0.25 && light === 'day' ? 'dusk' : light,

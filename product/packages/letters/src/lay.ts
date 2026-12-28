@@ -2,7 +2,12 @@ import { type Box, boxOf, strokes } from './path.ts';
 import { isSet, LETTER_SETS, type LetterSet } from './sets.ts';
 
 /** One letter where it stands. `path` begins at its own place, so all of them joined are one outline. */
-export type Letter = { readonly ch: string; readonly path: string; readonly box: Box };
+export type Letter = {
+  /** The letter of the lettering that stands for it: a straight mark for a curly one. */
+  readonly ch: string;
+  readonly path: string;
+  readonly box: Box;
+};
 export type Laid = {
   readonly letters: readonly Letter[];
   readonly path: string;
@@ -49,13 +54,11 @@ function has(set: LetterSet, ch: string): string | null {
   return null;
 }
 
-/** Can this lettering write it? Thai, Hindi or Greek is written in the page's own type instead. */
+/** Can this lettering write all of it? Thai, Greek or a picture character is written in the page's own type instead. */
 export function writes(set: LetterSet, text: string): boolean {
-  const all = [...text.normalize('NFC')].filter((ch) => !/\s/.test(ch));
-  if (!all.length) return false;
-  return all.every(
-    (ch) => has(set, ch) !== null || /\p{Extended_Pictographic}|\p{Cf}|\p{M}/u.test(ch),
-  );
+  // joiners and accents that stand alone are nothing to see, and nothing to miss
+  const all = [...text.normalize('NFC')].filter((ch) => !/[\s\p{Cf}\p{M}]/u.test(ch));
+  return all.length > 0 && all.every((ch) => has(set, ch) !== null);
 }
 
 /** Moves an outline and makes it larger or smaller, without the small errors of rounding adding up. */
@@ -146,7 +149,7 @@ function rowOf(set: LetterSet, text: string, extra: number): Row {
       at.top = Math.min(at.top, dy + b.top);
       at.low = Math.max(at.low, dy + b.low);
     }
-    marks.push({ ch: raw, parts, box: at });
+    marks.push({ ch, parts, box: at });
     box.left = Math.min(box.left, at.left);
     box.right = Math.max(box.right, at.right);
     box.top = Math.min(box.top, at.top);

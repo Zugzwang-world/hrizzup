@@ -1,7 +1,8 @@
+import { nameOf } from './chance.ts';
 import { type Part, part } from './drawing.ts';
 import { type LayAs, lay, writes } from './lay.ts';
 import type { LetterSet } from './sets.ts';
-import { type Art, type Inks, stageOf } from './stage.ts';
+import { type Art, type Inks, stageOf, type Way } from './stage.ts';
 import { tint } from './tint.ts';
 import { WAYS } from './ways.ts';
 
@@ -41,7 +42,14 @@ export type TitleAs = LayAs & {
   readonly seed?: number;
   readonly worn?: number;
   readonly lit?: number;
+  /** A name of its own on the page, for a page that shows one title twice. Left out: made from the drawing itself. */
+  readonly id?: string;
 };
+
+/** Colours come from people and from their AI. What isn't one is left out, so it can never become anything else. */
+const isColour = (text: string | undefined): text is string =>
+  text !== undefined && /^#[0-9a-f]{6}$/i.test(text);
+const colour = (text: string | undefined, otherwise: string) => (isColour(text) ? text : otherwise);
 
 export type Drawing = {
   readonly svg: Part;
@@ -56,19 +64,22 @@ export type Drawing = {
  * A line of words as a drawing. The same words, set and colours give the same drawing everywhere. Null when this
  * lettering can't write the words: then they are set in the page's own type.
  */
-export function letters(text: string, set: LetterSet, as: TitleAs): Drawing | null {
-  const way = WAYS[as.way as keyof typeof WAYS];
-  if (!way) return null;
+export function letters(text: string, set: LetterSet | null, as: TitleAs): Drawing | null {
+  const asked = Object.hasOwn(WAYS, as.way) ? WAYS[as.way as keyof typeof WAYS] : null;
+  const long = [...text].length;
+  if (!asked || long > WAYS.print.most) return null;
+  const way: Way = long > asked.most ? WAYS.print : asked;
   const own = way.set ?? set;
-  if (!writes(own, text)) return null;
+  if (!own || !writes(own, text)) return null;
   const laid = lay(text, own, as);
+  const ink = colour(as.ink, '#23201c');
   const inks: Inks = {
-    ink: as.ink,
-    shade: as.shade ?? tint(as.ink, -0.6),
-    second: as.second ?? tint(as.ink, -0.3),
-    lamp: as.lamp ?? '#ffcf6b',
-    ground: as.ground ?? '#ffffff',
-    five: as.five ?? [as.ink],
+    ink,
+    shade: colour(as.shade, tint(ink, -0.6)),
+    second: colour(as.second, tint(ink, -0.3)),
+    lamp: colour(as.lamp, '#ffcf6b'),
+    ground: colour(as.ground, '#ffffff'),
+    five: as.five?.every(isColour) && as.five.length ? as.five : [ink],
   };
   const stage = stageOf(
     {
@@ -80,7 +91,10 @@ export function letters(text: string, set: LetterSet, as: TitleAs): Drawing | nu
       lit: as.lit ?? 1,
       pad: way.pad,
     },
-    `${as.way}|${set.name}|${text}`,
+    as.id ??
+      nameOf(
+        `${as.way}|${own.name}|${text}|${laid.path}${JSON.stringify([inks, as.worn, as.lit])}`,
+      ),
   );
   const { defs = [], body, moves = false } = way.draw(stage);
   const wide = laid.wide + way.pad * 2;

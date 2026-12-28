@@ -8,7 +8,7 @@ type Named = {
 
 /**
  * Papers, cloths, woods and walls: photographs of real ones, taken from straight above. They hold only the relief, so each
- * takes any colour of a page and the page's words stay as readable on it as on the plain colour.
+ * takes any colour of a page. Their average is that colour; `dress` asks for more contrast on them than on a plain ground.
  */
 export const GROUNDS = {
   fine: { sort: 'paper', label: 'Writing paper', like: 'smooth paper with a little tooth' },
@@ -98,6 +98,15 @@ const SAID: Record<Layer, string> = {
   tie: 'Changed what holds things',
 };
 
+/** A title that had a colour of its own takes the page's again, or it would stand there in yesterday's. */
+export function ownInk(look: Pick<Look, 'letters'>): Op[] {
+  const { ink, shade } = look.letters;
+  return [
+    ...(ink ? [{ do: 'cut', at: 'look/letters/ink' } as const] : []),
+    ...(shade ? [{ do: 'cut', at: 'look/letters/shade' } as const] : []),
+  ];
+}
+
 /** One layer of a look, by itself. */
 export function lift(look: Look, layer: Layer): Pick<Look, Layer>[Layer] {
   return look[layer];
@@ -115,6 +124,7 @@ export function lay(page: Pick<Page, 'look'>, layer: Layer, from: Look, says?: s
   if (JSON.stringify(to) === JSON.stringify(page.look[layer]))
     return { ops: [], says: says ?? SAID[layer] };
   const ops: Op[] = [{ do: 'set', at: `look/${layer}`, to: structuredClone(to) as Json }];
+  if (layer === 'colours') ops.push(...ownInk(page.look));
   return { ops, says: says ?? SAID[layer] };
 }
 
