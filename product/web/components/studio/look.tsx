@@ -1,17 +1,17 @@
 'use client';
 
-import type { Band, Look as LookType } from '@hrizzup/page';
-import { useEffect, useState } from 'react';
-import { faceOf } from '@/components/remix/type.ts';
-import { Pick } from '@/components/ui/pick.tsx';
+import type { Band } from '@hrizzup/page';
+import { applied } from '@hrizzup/remix';
+import { useCallback, useEffect, useMemo, useState } from 'react';
+import { picturesOf } from '@/components/remix/bits.ts';
+import type { Acts } from '@/components/remix/dials.tsx';
+import { LookPicks } from '@/components/remix/look-picks.tsx';
+import { Button } from '@/components/ui/button.tsx';
 import { says } from '@/content/words/studio.ts';
+import { remix } from '@/content/words/studio-remix.ts';
 import { useDesk } from './desk.ts';
 import fieldStyles from './fields.module.css';
-import { useWriter } from './fields.tsx';
-import styles from './look.module.css';
 import { StandsOn, standsOn } from './stands-on.tsx';
-
-const TEXTS = Object.keys(says.look.texts) as LookType['text'][];
 
 /** The part that was chosen, or else the one that fills most of the screen above the drawer. */
 function useSeen(): Band | undefined {
@@ -35,71 +35,35 @@ function useSeen(): Band | undefined {
   return page.bands.find((one) => one.id === at);
 }
 
-/** How the whole page looks: its five colours and its letters. Lane D's dials and grounds join here. */
+/** How the whole page looks, a layer at a time; first of all what the part one is looking at stands on. */
 export function Look() {
-  const { page, chosen, step } = useDesk();
-  const [ground, , words] = page.look.colours;
+  const { page, files, chosen, choose, step, show, setOpen } = useDesk();
   const seen = useSeen();
   // Whoever looks at a red part and wants another red finds here which of the five that is.
   const own = seen && standsOn(seen);
+  const pictures = useMemo(() => picturesOf(page, files), [page, files]);
+  const tried = useCallback(
+    (move: Parameters<NonNullable<Acts['show']>>[0]) => show(move && applied(page, move.ops)),
+    [show, page],
+  );
   return (
     <div className={fieldStyles.all}>
       {seen && (chosen || seen.ground) && <StandsOn band={seen} label={says.look.here} />}
-      <fieldset className={fieldStyles.colours}>
-        <legend>{says.look.colours}</legend>
-        <div className={styles.five}>
-          {page.look.colours.map((colour, at) => (
-            // biome-ignore lint/suspicious/noArrayIndexKey: always the same five, in their order
-            <Colour key={at} at={at} colour={colour} here={own === at} />
-          ))}
-        </div>
-      </fieldset>
-      <Pick
-        label={says.look.written}
-        name="look-text"
-        value={[page.look.text]}
-        shape="small"
-        items={TEXTS.map((id) => ({
-          id,
-          says: says.look.texts[id],
-          picture: (
-            <span
-              className={styles.face}
-              style={{ fontFamily: faceOf(id).family, backgroundColor: ground, color: words }}
-            >
-              Aa
-            </span>
-          ),
-        }))}
-        onChange={([to]) =>
-          to &&
-          step({ ops: [{ do: 'set', at: 'look/text', to }], says: 'Changed the page’s letters' })
-        }
+      <LookPicks
+        page={page}
+        pictures={pictures}
+        step={step}
+        show={tried}
+        {...(own === undefined || own === null ? {} : { here: own })}
       />
-    </div>
-  );
-}
-
-function Colour({ at, colour, here }: { at: number; colour: string; here: boolean }) {
-  const { page } = useDesk();
-  const { write, done } = useWriter('look/colours', 'Changed the page’s colours');
-  return (
-    <label className={styles.colour}>
-      <span style={{ backgroundColor: colour }} />
-      <b>
-        {says.look.five[at]}
-        {here && <small>{says.look.used}</small>}
-      </b>
-      <input
-        type="color"
-        value={colour}
-        onChange={(event) => {
-          const all = [...page.look.colours];
-          all[at] = event.target.value;
-          write(all, 80);
+      <Button
+        onClick={() => {
+          choose(null);
+          setOpen({ what: 'four' });
         }}
-        onBlur={done}
-      />
-    </label>
+      >
+        {remix.whole}
+      </Button>
+    </div>
   );
 }

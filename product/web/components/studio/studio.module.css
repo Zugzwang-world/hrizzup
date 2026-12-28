@@ -137,7 +137,14 @@
 
 /* With a drawer open the end of the page can still be brought into sight above it. */
 @media (max-width: 899px) {
-  .studio[data-open="change"] {
+  .studio:is(
+    [data-open="change"],
+    [data-open="look"],
+    [data-open="four"],
+    [data-open="ideas"],
+    [data-open="cards"],
+    [data-open="pour"]
+  ) {
     padding-bottom: 70dvh;
   }
 }

@@ -1,15 +1,16 @@
 'use client';
 
-import { lazy, useEffect, useState } from 'react';
+import { lazy, useState } from 'react';
 import { Drawer } from '@/components/ui/drawer.tsx';
 import { says } from '@/content/words/studio.ts';
 import { ideas } from '@/content/words/studio-ideas.ts';
 import { studioAt } from './addresses.ts';
 import { called, calledUp } from './called.ts';
 import { Comes } from './comes.tsx';
-import { useDesk } from './desk.ts';
+import { isWondering, useDesk } from './desk.ts';
 import styles from './drawers.module.css';
 import { NeedsPage } from './needs-page.tsx';
+import { useSight } from './sight.ts';
 import { thingOf } from './thing.ts';
 import { isTrial } from './try/ids.ts';
 import { useWide } from './use-wide.ts';
@@ -19,7 +20,7 @@ const add = () => import('./add.tsx');
 const change = () => import('./change.tsx');
 const lines = () => import('./lines.tsx');
 const look = () => import('./look.tsx');
-const some = () => import('./ideas/ideas.tsx');
+const some = () => import('./wonder.tsx');
 const Add = lazy(() => add().then((one) => ({ default: one.Add })));
 const ChangeThing = lazy(() => change().then((one) => ({ default: one.ChangeThing })));
 const ChangeBand = lazy(() => change().then((one) => ({ default: one.ChangeBand })));
@@ -27,7 +28,10 @@ const More = lazy(() => lines().then((one) => ({ default: one.More })));
 const Steps = lazy(() => lines().then((one) => ({ default: one.Steps })));
 const All = lazy(() => lines().then((one) => ({ default: one.All })));
 const Look = lazy(() => look().then((one) => ({ default: one.Look })));
-const Ideas = lazy(() => some().then((one) => ({ default: one.Ideas })));
+const Wonder = lazy(() => some().then((one) => ({ default: one.Wonder })));
+const MoreLikeThis = lazy(() =>
+  import('./remix.tsx').then((one) => ({ default: one.MoreLikeThis })),
+);
 const YourAi = lazy(() => import('./ai/your-ai.tsx').then((one) => ({ default: one.YourAi })));
 const Share = lazy(() => import('./share.tsx').then((one) => ({ default: one.Share })));
 const Who = lazy(() => import('./links/who.tsx').then((one) => ({ default: one.Who })));
@@ -46,7 +50,7 @@ export function Drawers() {
   const what = open?.what;
   const [talks, setTalks] = useState(false);
 
-  useSight(what === 'change' ? chosen?.id : undefined);
+  useSight(what === 'change' || what === 'four' ? chosen?.id : undefined);
   // On a laptop each of them is a panel beside the page, so nothing on it is ever covered.
   const wide = useWide();
   const trial = isTrial(desk.draft.id);
@@ -89,14 +93,16 @@ export function Drawers() {
         <Comes>{what === 'look' ? <Look /> : null}</Comes>
       </Drawer>
       <Drawer
-        open={what === 'ideas'}
+        open={isWondering(what)}
         onClose={close}
-        beside={wide}
-        title={thing ? ideas.about(called(thing)) : ideas.title}
+        beside
+        tall="half"
+        title={thing && what === 'ideas' ? ideas.about(called(thing)) : ideas.title}
       >
-        <Comes>
-          {what === 'ideas' ? <Ideas {...(chosen ? { about: chosen.id } : {})} /> : null}
-        </Comes>
+        <Comes>{isWondering(what) ? <Wonder what={what} /> : null}</Comes>
+      </Drawer>
+      <Drawer open={what === 'four'} onClose={close} beside tall="half" title={says.four}>
+        <Comes>{what === 'four' ? <MoreLikeThis /> : null}</Comes>
       </Drawer>
       <Drawer open={what === 'share'} onClose={close} beside={wide} title={says.share.title}>
         <Comes>
@@ -134,25 +140,4 @@ export function Drawers() {
       </Drawer>
     </div>
   );
-}
-
-/** What is being changed stays in sight: a phone's drawer covers the lower half, so the page moves up as far as it must. */
-function useSight(id: string | undefined) {
-  const { sheet } = useDesk();
-  useEffect(() => {
-    if (!id) return;
-    const node = sheet()?.querySelector(`[data-thing="${id}"], [data-band="${id}"]`);
-    if (!node) return;
-    const later = setTimeout(() => {
-      const rect = node.getBoundingClientRect();
-      const phone = window.innerWidth < 900;
-      const top = 72;
-      const low = phone ? window.innerHeight * 0.45 : window.innerHeight - 80;
-      if (rect.top >= top && rect.bottom <= low) return;
-      const by = rect.height > low - top || rect.top < top ? rect.top - top : rect.bottom - low;
-      const calm = window.matchMedia('(prefers-reduced-motion: reduce)').matches;
-      window.scrollBy({ top: by, behavior: calm ? 'auto' : 'smooth' });
-    }, 60);
-    return () => clearTimeout(later);
-  }, [id, sheet]);
 }

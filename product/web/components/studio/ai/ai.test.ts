@@ -1,6 +1,7 @@
 import type { Op, Page, Step } from '@hrizzup/page';
 import { afterEach, beforeEach, describe, expect, it, vi } from 'vitest';
-import { guide, ai as says } from '@/content/words/studio-ai.ts';
+import { guide } from '@/content/words/connect-guide.ts';
+import { ai as says } from '@/content/words/studio-ai.ts';
 import type { Shown } from '@/lib/studio/draft.ts';
 import { answerWith, type Read } from '../calls.ts';
 import type { Standing } from '../open.ts';
@@ -270,6 +271,14 @@ describe('the guide', () => {
         expect(way.steps.length).toBeLessThanOrEqual(6);
         for (const one of way.steps) expect(one.do.length).toBeLessThan(130);
       }
+  });
+  it('ends with the last thing to do over there where the studio itself goes on', () => {
+    const steps = guide.find((one) => one.id === 'chatgpt')?.ways[1]?.steps ?? [];
+    const adding = steps.filter((one) => !one.after);
+    // what follows is only on `/connect`, or on the page
+    expect(steps.slice(0, adding.length)).toEqual(adding);
+    expect(adding.at(-1)?.press).toBe('Create as a plugin');
+    for (const { do: line } of adding) expect(line).not.toMatch(/Test it|Let it in/);
   });
   it('leads to our own door, and Claude’s form is filled in with it', () => {
     const form = new URL(places['claude-form']('https://hrizzup.com'));

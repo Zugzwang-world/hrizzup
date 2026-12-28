@@ -20,23 +20,6 @@ export function dressOf(look: Look, hour?: number): Dress {
   };
 }
 
-/** Grounds with joints, checks and folds that small words would get lost in. */
-const DEEP: ReadonlySet<string> = new Set([
-  'boards',
-  'brick',
-  'cracked',
-  'crumpled',
-  'gingham',
-  'shed',
-]);
-
-/** Whether small words standing straight on this ground can't be trusted to be read, and so bring a sheet of the page's paper. */
-export function busy(ground: Look['ground'] | undefined): 'photo' | 'deep' | undefined {
-  if (!ground || ground.sort === 'plain') return undefined;
-  if (ground.sort === 'photo') return 'photo';
-  return DEEP.has(ground.is ?? '') ? 'deep' : undefined;
-}
-
 /** Real paper, cloth, wood or wall: nothing on it is ever set in a paler ink. */
 const isRough = ({ sort }: Look['ground']): boolean => sort !== 'plain' && sort !== 'sky';
 

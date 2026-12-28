@@ -1,6 +1,7 @@
 import type { ElementRecord, Files } from '@hrizzup/page';
 import { at, isPlainObject } from './apply.ts';
 import { carry, fieldsFor, fileWays, listWays, missing } from './carry.ts';
+import { shapesOf } from './desk.ts';
 import { emptied, holds, isSound, lostBetween, onlyUnread } from './holds.ts';
 import type { MovesAs } from './means.ts';
 import { several } from './moves.ts';
@@ -92,6 +93,7 @@ const movesAs = ({ by = 'hand', seed, files }: MixAs): MovesAs => ({
     ? {
         files: Object.keys(files),
         sorts: Object.fromEntries(Object.values(files).map(({ id, sort }) => [id, sort])),
+        shapes: shapesOf(files),
       }
     : {}),
 });

@@ -1,0 +1,10 @@
+/* While something is held: what can take it stands out, the rest of the page steps back */
+.hz-sheet[data-holding] [data-thing] {
+  opacity: 0.35;
+  transition: opacity 160ms;
+}
+.hz-sheet[data-holding] [data-takes] {
+  outline: 2px dashed currentcolor;
+  outline-offset: 5px;
+  opacity: 1;
+}

@@ -1,3 +1,4 @@
+import { readFileSync } from 'node:fs';
 import { contrast } from '@hrizzup/core';
 import type { Page, Thing } from '@hrizzup/page';
 import { createElement } from 'react';
@@ -140,6 +141,22 @@ describe('a page’s colours', () => {
         expect(pair('--mark-words', '--mark')).toBeGreaterThanOrEqual(4.5);
       }
     }
+  });
+});
+
+describe('paper that words bring along', () => {
+  it('changes every colour of what stands on it at once, wherever it is laid', () => {
+    const sheets = ['./sheet.css', '../remix/hold.css'].map((name) =>
+      readFileSync(new URL(name, import.meta.url), 'utf8'),
+    );
+    const papers = sheets
+      .join('\n')
+      .split('}')
+      .filter((rule) => rule.includes('--words: var(--card-words)'));
+    expect(papers.length).toBeGreaterThanOrEqual(2);
+    for (const paper of papers)
+      for (const name of ['soft', 'link'])
+        expect(paper).toContain(`--${name}: var(--card-${name})`);
   });
 });
 

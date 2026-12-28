@@ -3,8 +3,8 @@ import type { ElementRecord } from '@hrizzup/page';
 import { isPlainObject } from './apply.ts';
 import { colourIn } from './colour.ts';
 import { type Desk, No } from './desk.ts';
-import { DIALS, dialSays, MIDDLE } from './dials.ts';
-import { nightOf } from './dress.ts';
+import { DIALS, dialSays } from './dials.ts';
+import { MIDDLE, turnedBy } from './dress.ts';
 import { withValue } from './fill.ts';
 import { GROUNDS, HANDS, isGround, isHand, ownInk, TEXT_FACES, TIES } from './look.ts';
 import { bandOf, type Done, type MovesAs, orSay, short, theirs, thingOf } from './means.ts';
@@ -56,7 +56,7 @@ const WAY_SAYS: Record<Band['way'], string> = {
   one: 'one under another',
   side: 'side by side',
   grid: 'as a grid',
-  strip: 'as a strip',
+  strip: 'in rows',
   list: 'as a plain list',
   full: 'as large as the screen',
   free: 'loose',
@@ -230,8 +230,11 @@ export function light(desk: Desk, one: MoveOf<'light'>): Done {
       : undefined;
   const did: string[] = [];
   if (one.to && !thing) {
+    const { look } = desk.page;
+    // said beside something else, the light it has already is only said again
+    const isMeant = one.to !== look.light || DIALS.every((dial) => one[dial] === undefined);
     desk.set('look/light', one.to);
-    if (one.night === undefined) desk.set('look/dials/night', nightOf(desk.page.look, one.to));
+    if (one.night === undefined && isMeant) desk.set('look/dials/night', turnedBy(look, one.to));
     did.push(
       {
         day: 'Made it day',

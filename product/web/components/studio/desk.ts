@@ -14,8 +14,16 @@ export type Open =
   | { what: 'room'; id?: string }
   | { what: 'who'; things: readonly string[] }
   | { what: 'draw'; at?: Landing | undefined; id?: string }
-  | { what: 'more' | 'look' | 'ideas' | 'ai' | 'share' | 'all' | 'steps' }
+  | { what: 'more' | 'look' | 'four' | Wondering | 'ai' | 'share' | 'all' | 'steps' }
   | null;
+
+/** The three ways to wonder what else a page could be: our ideas, a card from the pile, one thing poured into another. */
+export type Wondering = 'ideas' | 'cards' | 'pour';
+export const isWondering = (what: string | undefined): what is Wondering =>
+  what === 'ideas' || what === 'cards' || what === 'pour';
+/** These go on with whatever is tapped on the page while they are open, and it is only chosen, never written in. */
+export const goesOn = (what: string | undefined): boolean =>
+  what === 'four' || what === 'cards' || what === 'pour';
 
 export type Desk = {
   draft: Standing;
@@ -29,9 +37,11 @@ export type Desk = {
   setOpen: (open: Open) => void;
   /** One step. With `glide`, everything that stands somewhere else afterwards slides there. */
   step: (
-    act: { ops: Op[]; says: string },
+    act: { ops: readonly Op[]; says: string },
     how?: { of?: string; now?: boolean; glide?: boolean; undo?: string; idea?: boolean },
   ) => void;
+  /** Draws the page as it would be; nothing is kept. `null` draws it as it is. */
+  show: (page: Page | null) => void;
   /** Lets one of our ideas stand on the page, faintly, until somebody says yes or no. */
   tryOn: (idea: Idea) => Promise<boolean>;
   /** Photos and sounds: on the page at once, on their way behind it. Gives their ids. */

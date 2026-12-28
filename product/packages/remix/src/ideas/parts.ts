@@ -1,3 +1,4 @@
+import type { FileFacts } from '@hrizzup/page';
 import type { Band, Page, Thing } from '../page.ts';
 import type { SaidMove } from '../vocabulary.ts';
 import type { Idea } from './idea.ts';
@@ -9,12 +10,13 @@ export type AtPart = {
   readonly things: readonly Thing[];
   /** Photos of the page that don't lie in this part. */
   readonly photos: readonly string[];
+  readonly files: Readonly<Record<string, FileFacts>>;
 };
 
 type Part = Omit<Extract<SaidMove, { do: 'band' }>, 'do' | 'on' | 'with'>;
 const lay = ({ band }: AtPart, part: Part): SaidMove => ({ do: 'band', on: band.id, ...part });
 /** A tie holds something with an edge. Words, links and hours would only float in one. */
-const HELD = /^(own\/(picture|pictures|cut|ink|player|link)|small\/|core\/)/;
+const HELD = /^(own\/(picture|pictures|cut|ink|player|link)$|small\/|core\/)/;
 const held = ({ things }: AtPart, tie: string): SaidMove[] =>
   things
     .filter((one) => HELD.test(one.is))
@@ -46,8 +48,8 @@ export const PART_IDEAS: readonly Idea<AtPart>[] = [
   },
   {
     id: 'part/strip',
-    label: 'In one row that runs past',
-    why: 'It goes on, so people go along.',
+    label: 'Shoulder to shoulder',
+    why: 'Every row is filled, and nothing stands alone.',
     like: 'row',
     to: (at) => (few(at, 3) ? [lay(at, { way: 'strip', edge: 'window' })] : undefined),
   },

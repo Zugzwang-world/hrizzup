@@ -4,8 +4,9 @@ import { useState } from 'react';
 import { Button } from '@/components/ui/button.tsx';
 import { Failed, Wait } from '@/components/ui/states.tsx';
 import { TextArea } from '@/components/ui/text-area.tsx';
+import { guide } from '@/content/words/connect-guide.ts';
 import { says as studio } from '@/content/words/studio.ts';
-import { guide, ai as says } from '@/content/words/studio-ai.ts';
+import { ai as says } from '@/content/words/studio-ai.ts';
 import { ask } from '../calls.ts';
 import { useDesk } from '../desk.ts';
 import { copyText } from '../send.ts';
@@ -67,7 +68,9 @@ function ComesIn() {
   const [added, setAdded] = useKept('hz-chatgpt-in');
   const { code, lost, again } = useInvite(draft.id);
   const [wish, setWish] = useState<string | null>(null);
-  const way = guide.find((one) => one.id === 'chatgpt')?.ways[1];
+  const whole = guide.find((one) => one.id === 'chatgpt')?.ways[1];
+  // Only how it gets into ChatGPT. The line to say there, and letting it in, come here by themselves.
+  const way = whole && { ...whole, steps: whole.steps.filter((one) => !one.after) };
   if (!added && way) return <OneByOne way={way} done={() => setAdded('yes')} last={words.withIt} />;
   if (lost) return <Failed happened={studio.lost} act={{ says: says.again, do: again }} />;
   return (

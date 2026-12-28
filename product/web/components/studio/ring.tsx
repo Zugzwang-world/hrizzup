@@ -1,12 +1,12 @@
 'use client';
 
 import { bandsOf, type Landing } from '@hrizzup/page';
-import { useLayoutEffect, useRef } from 'react';
+import { useEffect, useLayoutEffect, useRef } from 'react';
 import { IconButton } from '@/components/ui/button.tsx';
 import { Icon } from '@/components/ui/icons.tsx';
 import { says } from '@/content/words/studio.ts';
 import { moveBand, takeBandOff } from './acts.ts';
-import { useDesk } from './desk.ts';
+import { goesOn, useDesk } from './desk.ts';
 import { grip } from './grip.ts';
 import type { Pinched } from './hand.ts';
 import { SLIDE } from './slide.ts';
@@ -127,6 +127,27 @@ export function Ring({
     };
   });
 
+  // Its words go while a drawer is about this. When they are back, whoever works with keys goes on where they were.
+  const hides = open?.what === 'change' || goesOn(open?.what);
+  const id = chosen?.id;
+  const from = useRef<string | undefined>(undefined);
+  useEffect(() => {
+    if (hides) {
+      from.current = id;
+      return;
+    }
+    const was = from.current;
+    from.current = undefined;
+    if (!was || was !== id) return;
+    const later = requestAnimationFrame(() => {
+      if (document.activeElement === document.body)
+        ring.current
+          ?.querySelector<HTMLElement>('[role="toolbar"] button')
+          ?.focus({ preventScroll: true });
+    });
+    return () => cancelAnimationFrame(later);
+  }, [hides, id]);
+
   if (!chosen) return null;
   const bands = bandsOf(page, desk.room);
   const at = bands.findIndex((one) => one.id === band);
@@ -162,7 +183,7 @@ export function Ring({
         data-loose={loose ? '' : undefined}
       >
         {loose && <Grips key={chosen.id} id={chosen.id} />}
-        {open?.what === 'change' ? null : desk.trying ? (
+        {hides ? null : desk.trying ? (
           <div className={styles.words} data-own="">
             <button type="button" onClick={() => desk.setTrying(false)}>
               {says.tried}
@@ -179,7 +200,7 @@ export function Ring({
             >
               {says.change}
             </button>
-            <button type="button" onClick={() => setOpen({ what: 'ideas' })}>
+            <button type="button" onClick={() => setOpen({ what: 'four' })}>
               {says.four}
             </button>
             {thing && !thing.is.startsWith('own/') && (

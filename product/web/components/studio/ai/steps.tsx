@@ -91,6 +91,7 @@ export function OneByOne({ way, done, last }: { way: GuideWay; done: () => void;
       <div className={styles.step} aria-live="polite">
         <p>{step.do}</p>
         <StepParts step={step} />
+        {step.sees && <p className={styles.quiet}>{step.sees}</p>}
       </div>
       <div className={styles.acts}>
         <Button kind="main" onClick={end ? done : () => setAt(at + 1)}>

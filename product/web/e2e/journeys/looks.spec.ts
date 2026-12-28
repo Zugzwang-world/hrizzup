@@ -1,5 +1,6 @@
 import { expect, type Page, test } from '@playwright/test';
 import { layoutProblems } from '../layout.ts';
+import { keepPreviewToolbarOff } from '../support/watch.ts';
 import { phone } from './phone.ts';
 
 /**
@@ -12,6 +13,8 @@ test.skip(
   () => process.env.SCREEN_CHECK_ENVIRONMENT === 'production',
   "The sandbox doesn't exist on production",
 );
+// On a phone the handle of Vercel's toolbar can lie on a button of ours.
+test.beforeEach(({ context }) => keepPreviewToolbarOff(context));
 
 const sheet = (page: Page) => page.locator('.hz-sheet');
 const ground = (page: Page) => sheet(page).evaluate((one) => getComputedStyle(one).backgroundColor);
@@ -111,7 +114,7 @@ test('looks · every view fits a small phone with large text', async ({ page }) 
   await page.evaluate(() => {
     document.documentElement.style.fontSize = '200%';
   });
-  for (const view of ['Mood', 'Colours', 'Ground', 'Titles', 'Words']) {
+  for (const view of ['Mood', 'Colours', 'Ground', 'Letters']) {
     await page.getByRole('tab', { name: view, exact: true }).click();
     await expect(page.getByRole('tab', { name: view, exact: true })).toHaveAttribute(
       'aria-selected',

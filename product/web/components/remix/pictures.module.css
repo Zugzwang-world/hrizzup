@@ -1,0 +1,106 @@
+/* A page, or a part of one, made small. It is as wide as what it stands in, and shows what fits. */
+.glimpse {
+  position: relative;
+  overflow: clip;
+  aspect-ratio: 4 / 5;
+  background: var(--bench);
+  contain: strict;
+}
+.glimpse > div {
+  position: absolute;
+  top: 0;
+  left: 0;
+  transform: scale(var(--by, 0.4)) translateY(var(--down, 0));
+  transform-origin: 0 0;
+}
+.glimpse [data-page="sheet"] {
+  --screen: var(--seen, 100svh);
+}
+
+.all {
+  display: grid;
+  gap: 16px;
+  container-type: inline-size;
+}
+.all h3 {
+  margin: 0;
+  font-size: 0.9375rem;
+  font-weight: 600;
+}
+.all p {
+  margin: 0;
+  color: var(--faint);
+}
+.pictures {
+  display: grid;
+  margin: 0;
+  padding: 0;
+  gap: 16px 12px;
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+  list-style: none;
+}
+/* Four of them stand two by two, all beside each other where there is room, or one under the other where the letters are very large. */
+@container (min-width: 36rem) {
+  .pictures {
+    grid-template-columns: repeat(4, minmax(0, 1fr));
+  }
+}
+@container (max-width: 14rem) {
+  .pictures {
+    grid-template-columns: minmax(0, 1fr);
+  }
+}
+.pictures li {
+  min-width: 0;
+}
+.pictures button {
+  display: grid;
+  width: 100%;
+  padding: 0;
+  border: 0;
+  background: none;
+  color: var(--ink);
+  font: inherit;
+  text-align: start;
+  gap: 8px;
+  cursor: pointer;
+}
+.pictures .glimpse,
+.wait {
+  border: 1px solid var(--line);
+  border-radius: 3px;
+}
+.pictures[data-wide] .glimpse {
+  aspect-ratio: 5 / 4;
+}
+.wait {
+  display: block;
+  aspect-ratio: 4 / 5;
+}
+.pictures button:hover .glimpse {
+  border-color: var(--edge);
+}
+.pictures button[aria-pressed="true"] .glimpse {
+  outline: 2px solid var(--ink);
+  outline-offset: 2px;
+}
+.pictures b {
+  font-size: 0.875rem;
+  font-weight: 500;
+  line-height: 1.3;
+  overflow-wrap: anywhere;
+}
+.pictures small {
+  color: var(--faint);
+  font-size: 0.8125rem;
+  line-height: 1.35;
+}
+.foot {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 8px;
+}
+.note {
+  margin: 0;
+  color: var(--faint);
+}

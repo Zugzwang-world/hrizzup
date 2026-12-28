@@ -7,14 +7,17 @@ import {
   type Thing,
   thingsOf,
 } from '@hrizzup/page';
+import { busy } from '@hrizzup/remix';
 import type { CSSProperties } from 'react';
+import { pageDials } from '@/components/remix/hold.ts';
 import { faceOf, fetchFace } from '@/components/remix/type.ts';
 import { Band as DrawnBand } from './band.tsx';
-import { busy, dressOf, pageStyle } from './ground.ts';
+import { dressOf, pageStyle } from './ground.ts';
 import { read } from './read.ts';
 import type { Drawn, SheetProps } from './types.ts';
 import { widthOf } from './wide.ts';
 import './sheet.css';
+import '@/components/remix/hold.css';
 
 /** Things with a small heading of their own. */
 const HEADED: ReadonlySet<string> = new Set(['own/list', 'own/day', 'own/met', 'own/facts']);
@@ -53,6 +56,7 @@ export function Sheet({
   /** Without a title of its own the page's name stands at the top, and is written there like any other words. */
   const writable = (at: 'name' | 'line', ask: string) =>
     mode === 'edit' && !room ? { 'data-field': at, 'data-ask': ask } : {};
+  const dials = pageDials(now.dressed);
   const drawn: Drawn = { page, files, stills, mode, awake, met, now };
 
   if (!later) fetchFace(faceOf(look.text));
@@ -68,7 +72,8 @@ export function Sheet({
       data-mode={mode}
       data-letter={letter || undefined}
       data-busy={busy(look.ground)}
-      style={pageStyle(look, now, files)}
+      data-dials={dials['data-dials']}
+      style={{ ...pageStyle(look, now, files), ...dials.style }}
     >
       {page.rooms.length > 0 ? <Rooms page={page} room={room} base={base} /> : null}
       <Main>

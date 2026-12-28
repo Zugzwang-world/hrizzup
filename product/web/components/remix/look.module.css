@@ -112,6 +112,11 @@ label:last-child > .swatch {
 .swatch + span {
   padding-right: 6px;
 }
+.swatch + span small {
+  display: block;
+  color: var(--soft);
+  font-size: 0.75rem;
+}
 .five input {
   position: absolute;
   width: 100%;

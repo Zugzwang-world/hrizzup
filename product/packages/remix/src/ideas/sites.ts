@@ -185,8 +185,8 @@ export const SITES: readonly Site[] = [
   },
   {
     id: 'site/film',
-    label: 'Rows that run past sideways',
-    why: 'Each part goes on for as long as somebody cares.',
+    label: 'Rows from edge to edge',
+    why: 'Pictures and words share a row, like frames of one film.',
     look: {
       text: ['round', 'grotesk'],
       letters: ['plain', 'pixels'],

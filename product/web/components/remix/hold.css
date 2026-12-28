@@ -44,6 +44,14 @@
 :is(.hz-way-one, .hz-way-side, .hz-way-full) .hz-thing[style*="--lean"] {
   rotate: calc(var(--lean) * 0.45);
 }
+/* at the window's edge a corner would be cut off: turned things keep clear of it there */
+.hz-band[data-edge="window"]:not(.hz-way-free, .hz-way-full) .hz-thing[style*="--lean"] {
+  scale: 0.93;
+}
+/* what fills the window stands straight: turned, its corners would show what is behind it */
+.hz-way-full .hz-thing[style*="--lean"]:has(> .hz-filling) {
+  rotate: none;
+}
 
 /* Prints: old ones are creased, and their corners give way first */
 .hz-crop {
@@ -179,6 +187,7 @@
 .hz-slip {
   --words: var(--card-words);
   --soft: var(--card-soft);
+  --link: var(--card-link);
   --on: var(--card);
 
   position: relative;

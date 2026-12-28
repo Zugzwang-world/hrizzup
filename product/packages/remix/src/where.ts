@@ -2,7 +2,7 @@ import { isWordy, keepIn, LAPTOP, PHONE, wideBox } from '@hrizzup/page';
 import { type Desk, No } from './desk.ts';
 import { nameOfThing, whatIs, whatThere } from './names.ts';
 import type { Box, Thing } from './page.ts';
-import { putDown, tallIn } from './strew.ts';
+import { paperOf, putDown, type Sheet, shapeOf, tallIn } from './strew.ts';
 
 /**
  * Where something goes, as people say it: "above the menu", "beside the photo", "first", "full width", "half", and in a
@@ -102,7 +102,8 @@ export const KNOWN_PLACES =
   '“first”, “last”, “above t_…”, “below t_…”, “beside t_…”, “in b_…”, “on t_…” (half lying on it), “full width”, “half”, “a third”, “full screen”, “bigger”, “smaller”, “turned a little”, “straight”';
 
 type At = NonNullable<Thing['at']>;
-type Sheet = 'phone' | 'wide';
+/** Words narrower than this break after every second one. */
+const NOTE = 156;
 const SHEETS = { phone: PHONE, wide: LAPTOP } as const;
 const boxOn = (at: At, sheet: Sheet): Box => (sheet === 'phone' ? at.phone : wideBox(at));
 /** From its highest corner to its lowest, turned as it is, and from its leftmost to its rightmost. */
@@ -133,8 +134,8 @@ function meets(one: Box, other: Box): boolean {
   );
 }
 /** Words may need more room than the box they were given. */
-const drawn = (desk: Desk, one: Thing, box: Box): Box =>
-  isWordy(one) ? { ...box, h: Math.max(box.h, tallIn(desk, one, box.w)) } : box;
+const drawn = (desk: Desk, one: Thing, box: Box, sheet: Sheet): Box =>
+  isWordy(one) ? { ...box, h: Math.max(box.h, tallIn(desk, one, box.w, sheet)) } : box;
 
 type Laying = {
   /** What it may lie on. */
@@ -142,6 +143,19 @@ type Laying = {
   /** Nothing at all may lie under it, not only no words. */
   readonly clear?: boolean;
 };
+
+/** How much of the smaller one lies under or over the other. */
+function shared(one: Box, other: Box): number {
+  const [a, b] = [reaches(one), reaches(other)];
+  const wide = Math.min(a.right, b.right) - Math.max(a.left, b.left);
+  const tall = Math.min(a.low, b.low) - Math.max(a.top, b.top);
+  const all = [a, b].map((box) => (box.right - box.left) * (box.low - box.top));
+  return (Math.max(0, wide) * Math.max(0, tall)) / Math.min(...all);
+}
+/** So much more of it may be covered than before: turning something that lay on something else changes nothing. */
+const MORE = 0.08;
+/** Less than this was nobody's wish. */
+const TOUCH = 0.03;
 
 /**
  * Lays something somewhere in its loose band, on the phone's sheet and the laptop's. What would then cover words, or be covered with
@@ -160,15 +174,18 @@ function lay(
   const moved = new Set([id]);
   for (const sheet of ['phone', 'wide'] as const) {
     const boxes = new Map(others.map((one) => [one.id, boxOn(one.at as At, sheet)]));
-    const seen = new Map(others.map((one) => [one.id, drawn(desk, one, boxes.get(one.id) as Box)]));
-    const box = keepIn(to(boxOn(thing.at, sheet), sheet, seen), SHEETS[sheet]);
-    const own = drawn(desk, thing, box);
-    const inTheWay = others.filter(
-      (one) =>
-        one.id !== on &&
-        (clear || isWordy(one) || isWordy(thing)) &&
-        meets(own, seen.get(one.id) as Box),
+    const seen = new Map(
+      others.map((one) => [one.id, drawn(desk, one, boxes.get(one.id) as Box, sheet)]),
     );
+    const before = drawn(desk, thing, boxOn(thing.at, sheet), sheet);
+    const box = keepIn(to(boxOn(thing.at, sheet), sheet, seen), SHEETS[sheet]);
+    const own = drawn(desk, thing, box, sheet);
+    const inTheWay = others.filter((one) => {
+      if (one.id === on || !(clear || isWordy(one) || isWordy(thing))) return false;
+      const other = seen.get(one.id) as Box;
+      const had = shared(before, other);
+      return meets(own, other) && (clear || had < TOUCH || shared(own, other) > had + MORE);
+    });
     if (inTheWay.length) {
       const from = Math.min(...inTheWay.map((one) => (boxes.get(one.id) as Box).y));
       const tops = inTheWay.map((one) => reaches(seen.get(one.id) as Box).top);
@@ -197,12 +214,13 @@ function placeFor(desk: Desk, thing: Thing, band: string): At {
       24,
       ...there.map(
         (one) =>
-          reaches(drawn(desk, one, boxOn(one.at as At, sheet))).low + (sheet === 'phone' ? 16 : 30),
+          reaches(drawn(desk, one, boxOn(one.at as At, sheet), sheet)).low +
+          (sheet === 'phone' ? 16 : 30),
       ),
     );
     const w = (thing.is.startsWith('own/title') ? 330 : 260) * (sheet === 'phone' ? 1 : 1.6);
     const x = there.length % 2 ? all - w - 24 : 24;
-    return keepIn({ x, y: low, w, h: tallIn(desk, thing, w), r: 0 }, all);
+    return keepIn({ x, y: low, w, h: tallIn(desk, thing, w, sheet), r: 0 }, all);
   };
   return { phone: box('phone'), wide: box('wide') };
 }
@@ -399,7 +417,7 @@ function beside(desk: Desk, id: string, by: string, side?: 'left' | 'right'): vo
         const next = {
           ...own,
           w,
-          h: isWordy(desk.thing(id)) ? tallIn(desk, desk.thing(id), w) : own.h * (w / own.w),
+          h: isWordy(desk.thing(id)) ? tallIn(desk, desk.thing(id), w, sheet) : own.h * (w / own.w),
         };
         const at = { left: box.x - w - 10, right: box.x + box.w + 10 };
         const fits = (one: 'left' | 'right') => at[one] >= 0 && at[one] + w <= all;
@@ -448,6 +466,45 @@ function beside(desk: Desk, id: string, by: string, side?: 'left' | 'right'): vo
   into(desk, id, home, side === 'left' ? null : by);
 }
 
+/** A note can only lie on a photo that is larger than the note. Two that lie there by themselves can have that room. */
+function roomFor(desk: Desk, id: string, under: string): void {
+  const photo = desk.thing(under);
+  if (photo.is !== 'own/picture' || !photo.at || desk.within(photo.band).length > 2) return;
+  const words = isWordy(desk.thing(id));
+  const grown = (sheet: Sheet): Box => {
+    const box = boxOn(photo.at as At, sheet);
+    const w = words ? 338 : SHEETS[sheet] * (sheet === 'phone' ? 0.72 : 0.38);
+    if (box.w >= w) return box;
+    const x = box.x - (w - box.w) / 2;
+    return keepIn({ ...box, x, w, h: Math.round(tallIn(desk, photo, w, sheet)) }, SHEETS[sheet]);
+  };
+  desk.set(`things/${under}/at`, { phone: grown('phone'), wide: grown('wide') });
+}
+
+/** Room above something, for what is going to hang over its upper edge: it goes down with everything that lies no higher. */
+function makeWay(
+  desk: Desk,
+  id: string,
+  under: string,
+  top: (own: Box, sheet: Sheet, box: Box) => number,
+): void {
+  const { at: own, band } = desk.thing(id);
+  const { at } = desk.thing(under);
+  if (!own || !at) return;
+  const by = (sheet: Sheet) =>
+    Math.max(0, Math.ceil(boxOn(at, sheet).y - top(boxOn(own, sheet), sheet, boxOn(at, sheet))));
+  const [phone, wide] = [by('phone'), by('wide')];
+  const from = { phone: at.phone.y, wide: wideBox(at).y };
+  for (const one of desk.within(band)) {
+    if (one.id === id || !one.at) continue;
+    const down = (sheet: Sheet, more: number) => {
+      const box = boxOn(one.at as At, sheet);
+      return box.y < from[sheet] ? box : { ...box, y: box.y + more };
+    };
+    desk.set(`things/${one.id}/at`, { phone: down('phone', phone), wide: down('wide', wide) });
+  }
+}
+
 /** Half lying on something, which only a loose band can hold: if they aren't in one, the two get one. */
 function onTop(desk: Desk, id: string, under: string): void {
   let band = desk.band(desk.thing(under).band);
@@ -460,7 +517,7 @@ function onTop(desk: Desk, id: string, under: string): void {
     const thing = desk.thing(under);
     const w = 320;
     desk.set(`things/${under}/at`, {
-      phone: { x: 20, y: 24, w, h: Math.round(tallIn(desk, thing, w)), r: 0 },
+      phone: { x: 20, y: 24, w, h: Math.round(tallIn(desk, thing, w, 'phone')), r: 0 },
     });
     band = desk.band(free);
   }
@@ -475,21 +532,36 @@ function onTop(desk: Desk, id: string, under: string): void {
   );
   for (const one of [under, id])
     if (!desk.thing(one).at) desk.set(`things/${one}/at`, placeFor(desk, desk.thing(one), band.id));
-  lay(
-    desk,
-    id,
-    (own, sheet, others) => {
-      const box = others.get(under) as Box;
-      const w = Math.min(own.w, box.w * 0.62);
-      const h = own.h * (w / own.w);
-      // on a photo it lies half; of words it touches the last corner, so that they can be read
-      const over = isWordy(desk.thing(under)) ? Math.min(h * 0.55, box.h * 0.2) : h * 0.55;
-      const right = box.x + box.w / 2 <= SHEETS[sheet] / 2 + 20;
-      const x = right ? box.x + box.w - w * 0.8 : box.x - w * 0.2;
-      return { x, y: box.y + box.h - over, w, h, r: right ? 3 : -3 };
-    },
-    { on: under },
-  );
+  // words on a photo are a note that somebody taped to it: they bring their paper
+  const { is, tie } = desk.thing(id);
+  if (is !== 'own/title' && isWordy(desk.thing(id)) && !isWordy(desk.thing(under)) && !tie)
+    desk.set(`things/${id}/tie`, 'tape');
+  roomFor(desk, id, under);
+  const words = isWordy(desk.thing(id));
+  const below = desk.thing(under);
+  const photo = below.is === 'own/picture';
+  const says = photo && Boolean((below.fill as { says?: unknown } | null)?.says);
+  /** Where it comes to lie, for a box to lie on. */
+  const to = (own: Box, sheet: Sheet, box: Box): Box => {
+    const least = NOTE + paperOf(desk.page, desk.thing(id), sheet).beside;
+    const w = words
+      ? Math.min(Math.max(own.w, least), Math.max(least, Math.min(340, box.w * 0.6)))
+      : Math.min(Math.max(own.w, box.w * 0.5), box.w * 0.62);
+    const h = words ? tallIn(desk, desk.thing(id), w, sheet) : own.h * (w / own.w);
+    const right = box.x + box.w / 2 <= SHEETS[sheet] / 2 + 20;
+    const x = right ? box.x + box.w - w * 0.8 : box.x - w * 0.2;
+    const print = photo ? box.w * shapeOf(desk, below) : box.h;
+    // on a photo it lies half; of words it touches the last corner, so that they can be read
+    const over = isWordy(below) ? Math.min(h * 0.55, box.h * 0.2) : h * 0.55;
+    const next = { x, y: box.y + Math.max(0, print - over), w, h, r: right ? 3 : -3 };
+    if (!says) return next;
+    // something is written under this one: it hangs over the upper edge, and stays clear of the foot when it is turned a little more
+    const { top, low } = reaches({ ...next, y: 0, r: 8 });
+    return { ...next, y: Math.min(box.y - h * 0.45, box.y + print - 4 - (low - top + h) / 2) };
+  };
+  if (says)
+    makeWay(desk, id, under, (own, sheet, box) => reaches({ ...to(own, sheet, box), r: 8 }).top);
+  lay(desk, id, (own, sheet, others) => to(own, sheet, others.get(under) as Box), { on: under });
   const low = desk.thing(id).at?.phone as Box;
   if ((band.tall ?? 0) < low.y + low.h + 24)
     desk.set(`bands/${band.id}/tall`, Math.ceil(low.y + low.h + 24));
@@ -500,7 +572,7 @@ const spread = (desk: Desk, id: string, width: (all: number) => number, x?: numb
   lay(desk, id, (own, sheet) => {
     const w = width(SHEETS[sheet]);
     const thing = desk.thing(id);
-    const h = isWordy(thing) ? tallIn(desk, thing, w) : own.h * (w / own.w);
+    const h = isWordy(thing) ? tallIn(desk, thing, w, sheet) : own.h * (w / own.w);
     return { ...own, w, h, ...(x === undefined ? {} : { x, r: 0 }) };
   });
 
@@ -547,7 +619,7 @@ function widen(desk: Desk, id: string, width: NonNullable<Where['width']>): stri
   if (band.way === 'strip') {
     throw new No(
       'shape',
-      `In a strip everything is as wide as it is. Lay it side by side first: {"do":"band","on":"${band.id}","way":"side"}.`,
+      `In rows ("strip") everything is as wide as it is. Lay it side by side first: {"do":"band","on":"${band.id}","way":"side"}.`,
     );
   }
   if (band.way !== 'side' && band.way !== 'grid') {

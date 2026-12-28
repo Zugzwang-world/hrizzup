@@ -8,6 +8,7 @@ import { lch } from './colour.ts';
 import { dress } from './dress.ts';
 import { bakery, empty, musician, shelf } from './fixtures/pages.ts';
 import { unsound } from './fixtures/sound.ts';
+import { TEN } from './fixtures/ten.ts';
 import { weekIn } from './hours.ts';
 import { type MovesAs, moves, several } from './moves.ts';
 import type { Page } from './page.ts';
@@ -988,17 +989,29 @@ describe('looks, light, pieces and drawings', () => {
     expect(says).toBe('Made The board by the door darker');
     expect(thing(page, 't_menu0000')?.tone).toEqual({ night: 90 });
     // the time of day is seen on every ground, also on a page that was made dark
-    for (const [name, one] of Object.entries({ bakery, musician })) {
-      const seen = (page: Page) => lch(dress(page.look).ground).l;
-      const [day, night] = (['day', 'night'] as const).map((to) =>
-        seen(done(one, { do: 'light', to }).page),
-      ) as [number, number];
+    for (const [name, one] of Object.entries(TEN)) {
+      const [day, night] = (['day', 'night'] as const).map((to) => {
+        const answer = moves(one, elements, { do: 'light', to });
+        if (!answer.ok) throw new Error(answer.says);
+        return lch(dress(applied(one, answer.ops).look).ground).l;
+      }) as [number, number];
       expect(day - night, name).toBeGreaterThan(0.3);
     }
     expect(done(bakery, { do: 'light', to: 'night', night: 60 }).page.look.dials.night).toBe(60);
     expect(done(bakery, { do: 'light', to: 'night', worn: 80 }).page.look).toMatchObject({
       light: 'night',
       dials: { worn: 80 },
+    });
+    // where somebody turned it themselves, the light goes on from there, and back again
+    const theirs = done(bakery, { do: 'light', to: 'day', night: 40 }).page;
+    const dusk = done(theirs, { do: 'light', to: 'dusk' }).page;
+    expect(dusk.look.dials.night).toBeGreaterThan(50);
+    expect(done(dusk, { do: 'light', to: 'day' }).page.look.dials.night).toBe(40);
+    expect(done(theirs, { do: 'light', to: 'hour' }).page.look.dials.night).toBe(40);
+    // and said again beside something else it changes nothing
+    expect(done(theirs, { do: 'light', to: 'day', worn: 70 }).page.look.dials).toMatchObject({
+      night: 40,
+      worn: 70,
     });
   });
   it('take one dish off the menu and give it its own place, still joined to the list', () => {
@@ -1307,13 +1320,13 @@ describe('a thousand people at once', () => {
     ])();
   };
 
-  // In five groups, so that none of them nears the time a test may take on a busy machine.
-  it.each([0, 200, 400, 600, 800])(
+  // In ten groups, so that none of them nears the time a test may take on a busy machine.
+  it.each(Array.from({ length: 10 }, (_, group) => group * 100))(
     'never leave a page that can’t be shown, from number %i on',
     (first) => {
       const pages = [bakery, musician, empty];
       let did = 0;
-      for (let chain = first; chain < first + 200; chain++) {
+      for (let chain = first; chain < first + 100; chain++) {
         let page = pages[chain % 3] as Page;
         const lines: string[] = [];
         for (let n = 0; n < 10; n++) {
@@ -1347,7 +1360,7 @@ describe('a thousand people at once', () => {
           for (const id of from) if (thing(page, id)) expect(thing(page, id)?.from).toBeDefined();
         }
       }
-      expect(did).toBeGreaterThan(1200);
+      expect(did).toBeGreaterThan(600);
     },
   );
 });

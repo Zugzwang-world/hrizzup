@@ -1,7 +1,13 @@
 import { chance, nameOf } from '@hrizzup/letters';
 import { between, colourIn, contrast, hex, lch, least, readable, wordsOn } from './colour.ts';
-import { MIDDLE } from './dials.ts';
 import type { Dials, Five, GroundSort, Look } from './page.ts';
+
+// Every page that is shown needs what is in here, so what only changes one stands elsewhere (`dials.ts`, `look.ts`).
+
+/** Where the maker left it. A dial counts from here in both directions. */
+export const MIDDLE = 50;
+/** What the page's own way of holding things holds: pictures. Words stand on the page, unless somebody ties them to it. */
+export const isPrint = (is: string): boolean => is === 'own/picture' || is === 'own/pictures';
 
 /** What the clock says at the page's owner's, in hours: 21.5 is half past nine in the evening. */
 export type Hour = number;
@@ -96,6 +102,16 @@ export function nightOf(look: Look, to: Look['light']): number {
   if (to === 'hour') return 50;
   if (isLight(look)) return Math.round(50 + 50 * CLOCK[to]);
   return to === 'day' ? 10 : 50;
+}
+
+/**
+ * Where that dial goes when the light changes: as far as the light itself goes, from wherever it stands. Whoever had made their page
+ * a little darker finds it a little darker still, and there and back again is where they were.
+ */
+export function turnedBy(look: Look, to: Look['light']): number {
+  const { night } = look.dials;
+  if (night === 50) return nightOf(look, to);
+  return Math.min(100, Math.max(0, night + nightOf(look, to) - nightOf(look, look.light)));
 }
 
 export function dress(look: Look, as: { tone?: Partial<Dials>; hour?: Hour } = {}): Dressed {

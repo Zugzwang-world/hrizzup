@@ -231,7 +231,7 @@ Leave these alone unless they bring them up themselves: illness, money, faith, p
 
   composition: `# How a page is laid out
 
-A page is parts from top to bottom, called bands. Each has one job and its own way of lying: one under another, side by side, a grid, a strip to swipe, a plain list, one thing as large as the screen, or loose, where things lie freely.
+A page is parts from top to bottom, called bands. Each has one job and its own way of lying: one under another, side by side, a grid, tall rows ("strip"), a plain list, one thing as large as the screen, or loose, where things lie freely.
 
 Somebody opens it on a phone with one thumb. What do they see before they move? One thing. Their hands, the bread, the name, the first line of a song. Everything else can wait below.
 
@@ -240,7 +240,7 @@ Rhythm
 - No two parts in a row laid the same way. Two grids after each other read as one long shop shelf.
 - Change the distance too: far around the thing that matters, close inside a list.
 - Let one part run to the edge of the screen, and keep the others inside.
-{"do":"band","on":"b_photos_example","way":"strip","edge":"window","air":"close","says":"Made the photos a strip to swipe"}
+{"do":"band","on":"b_photos_example","way":"strip","edge":"window","air":"close","says":"Laid the photos in rows, out to the edge"}
 {"do":"band","on":"b_menu_example","way":"one","air":"far","says":"Gave the menu room"}
 
 Order
@@ -361,8 +361,8 @@ Laying
 - Never the same photo twice, except on purpose.
 - Round only for a face, and a face doesn't have to be round.
 - Leave the shape as it is unless something at the edge disturbs. If you cut, look whether the head is still there.
-- Three or more: a strip to swipe, a wall, or a pile, if the shelf has one.
-{"do":"look","on":"t_album_example","set":[{"field":"way","to":"strip"}],"says":"The photos run sideways now"}
+- Three or more: tall rows, a wall, or a pile, if the shelf has one.
+{"do":"look","on":"t_album_example","set":[{"field":"way","to":"strip"}],"says":"The photos stand in tall rows now"}
 
 What holds it says what it is: a frame for an old print, tape for something added yesterday, a pin for a wall at work, nothing at all for a picture that should just be there.
 
@@ -434,7 +434,7 @@ The work comes first, and large. The person can wait a screen.
 - Next to each: what it is, how big, how long it took, what went wrong. Not what it "explores".
 - If it is for sale, say so plainly: price, how to get it, sold is sold.
 - Music: one song to press, before the biography. Dates as a list by day.
-- Pictures: let one fill the screen on a dark page, and the next only after a swipe.
+- Pictures: let one fill the screen on a dark page, and the next only further down.
 - Writing: the first page of it, right there. A line about the book is not the book.
 - What they are working on now, even if it is nothing: "waiting for the clay to dry".
 

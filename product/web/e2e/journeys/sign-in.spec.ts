@@ -1,5 +1,5 @@
 import { randomBytes, randomUUID } from 'node:crypto';
-import { expect, test } from '@playwright/test';
+import { expect as soon, test } from '@playwright/test';
 import { createClient } from '@supabase/supabase-js';
 import { PENDING_COOKIE, pendingCookieValue } from '../../lib/email-code.ts';
 import { RESPONSE_FIELD } from '../../lib/turnstile.ts';
@@ -14,6 +14,9 @@ import {
   testSessionCookies,
 } from '../support/test-accounts.ts';
 import { phone } from './phone.ts';
+
+// A preview that nobody has opened yet takes its time.
+const expect = soon.configure({ timeout: 20_000 });
 
 /**
  * Journey: signing in and out, on the sign-in test page (staging, previews and this Mac; it

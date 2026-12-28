@@ -4,9 +4,9 @@ import {
   type Dressed,
   dress,
   type Ground,
+  type GroundName,
   type Hour,
   hex,
-  isGround,
   type Look,
   lch,
 } from '@hrizzup/remix';
@@ -64,8 +64,12 @@ export function groundStyle(
   }
   if (ground.sort === 'sky')
     return { backgroundColor: colour, backgroundImage: sky(colour, dressed) };
-  if (!isGround(ground.is)) return { backgroundColor: colour };
-  const { src, size } = GROUND_ART[ground.is];
+  // Asked of the pictures, not of the words for them (`isGround`): every page that is shown carries this.
+  const art = Object.hasOwn(GROUND_ART, ground.is ?? '')
+    ? GROUND_ART[ground.is as GroundName]
+    : undefined;
+  if (!art) return { backgroundColor: colour };
+  const { src, size } = art;
   return {
     backgroundColor: colour,
     backgroundImage: `url(${src})`,

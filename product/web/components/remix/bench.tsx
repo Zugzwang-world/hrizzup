@@ -1,6 +1,6 @@
 import { dress, GROUNDS, HANDS, type Look, paint, TEXT_FACES } from '@hrizzup/remix';
 import styles from './bench.module.css';
-import { More, OpenTry } from './bench-open.tsx';
+import { More, OpenBench } from './bench-open.tsx';
 import { groundStyle, lookStyle } from './ground.ts';
 import { Letters, lettersOf } from './letters.tsx';
 
@@ -118,7 +118,8 @@ export function Bench() {
         {Object.keys(TEXT_FACES).length} typefaces, {Object.keys(HANDS).length} hands, and titles in
         eight ways. Every page here is an example.
       </p>
-      <OpenTry />
+      <OpenBench is="look" />
+      <OpenBench is="mix" />
       <div className={styles.shown}>
         {SHOWN.slice(0, 1).map((one) => (
           <Example key={one.title} {...one} />
