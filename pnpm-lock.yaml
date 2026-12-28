@@ -179,6 +179,9 @@ importers:
 
   product/packages/brain:
     devDependencies:
+      '@hrizzup/page':
+        specifier: workspace:*
+        version: link:../page
       '@hrizzup/tsconfig':
         specifier: workspace:*
         version: link:../tsconfig

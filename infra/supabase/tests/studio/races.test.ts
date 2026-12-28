@@ -1,11 +1,11 @@
-import { createHash } from 'node:crypto';
+import { createHash, randomUUID } from 'node:crypto';
 import { errorCode, type Transaction, transaction } from '@hrizzup/db';
 import pg from 'pg';
 import { afterAll, beforeAll, describe, expect, it } from 'vitest';
 
 /**
- * The studio's calls at the same moment, on the real database (migrations/*_studio_drafts.sql): no change is lost or doubled,
- * no limit is passed by twenty at once, and a page that is deleted leaves nothing behind. Every call commits for real as the
+ * The studio's calls at the same moment, on the real database (migrations/*_studio_drafts.sql, *_studio_live.sql): no change is
+ * lost or doubled, no limit is passed by twenty at once, and a page that is deleted leaves nothing behind. Every call commits for real as the
  * app's role, through `@hrizzup/db`'s `transaction()`, the way the server's do.
  *
  * It runs inside `@hrizzup/database#test:db`, after the pgTAP tests, on the same database; files run one after another
@@ -25,6 +25,10 @@ const browser = (n: number) => createHash('sha256').update(`studio race ${n}`).d
 const person = (n: number) => `00000000-0000-4000-8000-0000005e${String(n).padStart(4, '0')}`;
 const pageId = (n: number) => `p_r${String(n).padStart(11, '0')}`;
 const fileId = (n: number) => `f_r${String(n).padStart(15, '0')}`;
+
+/** Usernames of this run alone, so a run after a broken one finds them free. */
+const run = randomUUID().slice(0, 8);
+const names = { two: `race_two_${run}`, shared: `race_one_${run}`, five: `race_five_${run}` };
 
 type Doc = { v: 2; kind: 'person'; name: string; line: string; things: string[] };
 const doc = (name = 'A'): Doc => ({ v: 2, kind: 'person', name, line: '', things: [] });
@@ -66,6 +70,11 @@ async function withLimits(limits: Record<string, number>, work: () => Promise<vo
 
 async function clean() {
   await admin.query("delete from auth.users where id::text like '%0000005e%'");
+  // Names are held for a while after their account goes.
+  await admin.query(
+    "delete from identity.usernames where name = any ($1) and state = 'held' and account_id is null",
+    [Object.values(names)],
+  );
   await admin.query("delete from studio.pages where id like 'p\\_r00%'");
   await admin.query("delete from studio.files where id like 'f\\_r00%'");
   await admin.query("delete from studio.trash where path like 'studio/%'");
@@ -553,6 +562,123 @@ describe('an example lends its pictures to everybody', () => {
       await holder.end();
     }
     expect(await isThere('files', id)).toBe(true);
+  });
+});
+
+describe('publishing at the same moment', () => {
+  type Published = { ok: boolean; live: { v: number; rev: number; username: string } };
+  const publish = (who: number, page: string, rev: number, name: string, request = randomUUID()) =>
+    call<Published>(person(who), 'studio.page_publish($1, $2, null, $3, $4, false, null)', [
+      request,
+      page,
+      rev,
+      name,
+    ]);
+  const versionsOf = async (page: string) =>
+    (await admin.query('select v from studio.versions where page_id = $1', [page])).rowCount;
+
+  it('one press that arrives twice makes one version and gets one answer', async () => {
+    const [page, request] = [pageId(800), randomUUID()];
+    await start(person(2), null, page);
+    const answers = await Promise.all([
+      publish(2, page, 0, names.two, request),
+      publish(2, page, 0, names.two, request),
+    ]);
+    expect(answers[0]).toEqual(answers[1]);
+    expect(await versionsOf(page)).toBe(1);
+  });
+
+  it('two people and one free name: one has it, the other hears that it is taken', async () => {
+    await start(person(3), null, pageId(810));
+    await start(person(4), null, pageId(811));
+    const results = await Promise.allSettled([
+      publish(3, pageId(810), 0, names.shared),
+      publish(4, pageId(811), 0, names.shared),
+    ]);
+    expect(refusals(results)).toEqual(['HZI01']);
+  });
+
+  it('two pages of one person at one new address: one stands there, the other asks', async () => {
+    await start(person(5), null, pageId(820));
+    await start(person(5), null, pageId(821));
+    const results = await Promise.allSettled([
+      publish(5, pageId(820), 0, names.five),
+      publish(5, pageId(821), 0, names.five),
+    ]);
+    // It is their own address by then, so they are asked whether to replace what stands there; it isn't "taken".
+    expect(refusals(results)).toEqual(['HZB03']);
+    const { rowCount } = await admin.query('select 1 from studio.live where page_id = any ($1)', [
+      [pageId(820), pageId(821)],
+    ]);
+    expect(rowCount).toBe(1);
+  });
+
+  it('what stands at the address is what was checked, whoever writes meanwhile', async () => {
+    const page = pageId(800);
+    const held = <T>(work: (tx: Transaction, at: Draft) => Promise<T>) =>
+      transaction(
+        pool,
+        async (tx) => work(tx, await ask<Draft>(tx, 'studio.page_get($1, null, true)', [page])),
+        { account: person(2) },
+      );
+    let isWriting = true;
+    const writing = async () => {
+      for (let n = 0; n < 30; n++) {
+        await held((tx, at) =>
+          ask(tx, 'studio.steps_write($1, null, $2, $3, $4)', [
+            page,
+            at.rev,
+            doc(`Name ${at.rev + 1}`),
+            added(`during_${n}`),
+          ]),
+        );
+      }
+      isWriting = false;
+    };
+    const checks: boolean[] = [];
+    const publishing = async () => {
+      while (isWriting) {
+        const [name, answer] = await held(async (tx, at) => [
+          at.doc.name,
+          await ask<Published>(tx, 'studio.page_publish($1, $2, null, $3, $4, false, null)', [
+            randomUUID(),
+            page,
+            at.rev,
+            names.two,
+          ]),
+        ]);
+        const { rows } = await admin.query<{ name: string }>(
+          "select doc ->> 'name' as name from studio.versions where page_id = $1 and v = $2",
+          [page, answer.live.v],
+        );
+        checks.push(answer.ok && rows[0]?.name === name);
+      }
+    };
+    await Promise.all([writing(), publishing()]);
+    expect(checks.length).toBeGreaterThan(3);
+    expect(checks.every(Boolean)).toBe(true);
+  });
+
+  it('two screens that switch different things on one link: both count', async () => {
+    const page = pageId(800);
+    const { rows } = await admin.query<{ id: string }>(
+      "select id from studio.links where page_id = $1 and sort = 'main'",
+      [page],
+    );
+    await Promise.all(
+      Array.from({ length: 12 }, (_, n) =>
+        call(person(2), 'studio.link_set($1, null, $2, $3)', [
+          page,
+          rows[0]?.id,
+          { hide: [`t_thing${n}`] },
+        ]),
+      ),
+    );
+    const { rows: after } = await admin.query<{ n: number }>(
+      'select cardinality(hide) as n from studio.links where id = $1',
+      [rows[0]?.id],
+    );
+    expect(after).toEqual([{ n: 12 }]);
   });
 });
 

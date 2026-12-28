@@ -1,13 +1,13 @@
 import { describe, expect, it } from 'vitest';
-import { apply } from './fixtures/apply.ts';
 import { ODD } from './fixtures/odd.ts';
-import { SHELF } from './fixtures/shelf.ts';
 import { cardFor } from './knowledge/cards.ts';
 import { FLOORS, HANDS, LETTER_WAYS, POWERS, TEXTS, TIES } from './knowledge/looks.ts';
 import { BOOK, PATTERNS } from './knowledge/patterns.ts';
 import { readMoves } from './knowledge/read.ts';
+import { apply } from './learn/apply.ts';
 import type { Json, PageLike } from './page.ts';
 import { PANEL } from './panel/panel.ts';
+import { SHELF } from './panel/shelf.ts';
 import { see } from './see.ts';
 import { bindings, take } from './suggest.ts';
 
