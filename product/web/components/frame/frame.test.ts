@@ -1,5 +1,6 @@
+import { readFileSync } from 'node:fs';
 import { emptyPage, type Page, type Thing } from '@hrizzup/page';
-import type { ElementRecord } from '@hrizzup/shelf';
+import { type ElementRecord, TURNS } from '@hrizzup/shelf';
 import { createElement } from 'react';
 import { renderToStaticMarkup } from 'react-dom/server';
 import { describe, expect, it } from 'vitest';
@@ -64,5 +65,15 @@ describe('what stands there first', () => {
     const own = html({ record: both, still: '/stills/t_1.webp', first: true });
     expect(own.match(/<img/g)).toHaveLength(1);
     expect(own).toContain('loading="eager"');
+  });
+
+  it('turns from its narrow shape to its wide one at every width an element may ask for', () => {
+    const css = readFileSync(new URL('./frame.module.css', import.meta.url), 'utf8');
+    for (const turn of TURNS) {
+      expect(css).toContain(
+        `@container (min-width: ${turn}px) {\n  .turn${turn} {\n    aspect-ratio: var(--wide);`,
+      );
+      expect(css).toContain(`  .turn${turn} .onlyWide {\n    display: block;`);
+    }
   });
 });
