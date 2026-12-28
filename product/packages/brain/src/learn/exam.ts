@@ -13,10 +13,12 @@ import {
   MOST_SHARE,
   rehearse,
   rehearseNeedy,
+  rehearsingNeedy,
   sharesIn,
   stage,
   type Trial,
 } from './rehearse.ts';
+import { atOnce } from './stretches.ts';
 
 /**
  * The exam every new version sits before it goes live (CHARTER.md, 5.4). It is held on invented pages
@@ -124,11 +126,13 @@ export function reachedBy(
 export type Reached = ReturnType<typeof reachedBy>;
 /** What the written book alone reaches with nothing struck: it stays the same until its code changes. */
 const alone = new Map<1 | 2, Reached>();
-function writtenReaches({ reach, struck }: Learnt): Reached {
+function* writtenReaches({ reach, struck }: Learnt): Generator<void, Reached> {
   const known = struck.length === 0 ? alone.get(reach) : undefined;
   if (known) return known;
   const book: Learnt = { ...NOTHING_LEARNT, reach, struck };
-  const reached = reachedBy(rehearse(book, LOOKED_AT), book, rehearseNeedy(book, LOOKED_AT));
+  const visits = yield* rehearsingNeedy(book, LOOKED_AT);
+  const reached = reachedBy(rehearse(book, LOOKED_AT), book, visits);
+  yield;
   if (struck.length === 0) alone.set(reach, reached);
   return reached;
 }
@@ -137,27 +141,39 @@ function writtenReaches({ reach, struck }: Learnt): Reached {
 const plainly = new Map<string, string[]>();
 
 /** Why this version may not go live. Empty when it may. */
-export function exam(
+export const exam = (
   learnt: Learnt,
   trials?: readonly Trial[],
   visits?: readonly Trial[],
-): string[] {
+): string[] => atOnce(examining(learnt, trials, visits));
+
+export function* examining(
+  learnt: Learnt,
+  trials?: readonly Trial[],
+  visits?: readonly Trial[],
+): Generator<void, string[]> {
   // The exam is fixed and the invented pages are always the same: the written book is asked once.
   const isPlain =
     !trials && !visits && learnt.ways.length === 0 && Object.keys(learnt.dose).length === 0;
   const key = `${learnt.reach} ${[...learnt.struck].sort().join()}`;
   const known = isPlain ? plainly.get(key) : undefined;
   if (known) return [...known];
-  const said = examine(
-    learnt,
-    trials ?? rehearse(learnt, LOOKED_AT),
-    visits ?? rehearseNeedy(learnt, LOOKED_AT),
-  );
+  const seen = trials ?? rehearse(learnt, LOOKED_AT);
+  yield;
+  const looked = visits ?? (yield* rehearsingNeedy(learnt, LOOKED_AT));
+  // Beside the written book as far as this version reaches: reaching further is a rule, not a fault.
+  const written = yield* writtenReaches(learnt);
+  const said = examine(learnt, seen, looked, written);
   if (isPlain) plainly.set(key, said);
   return [...said];
 }
 
-function examine(learnt: Learnt, trials: readonly Trial[], visits: readonly Trial[]): string[] {
+function examine(
+  learnt: Learnt,
+  trials: readonly Trial[],
+  visits: readonly Trial[],
+  written: Reached,
+): string[] {
   const why = new Set<string>();
   const struck = new Set(learnt.struck);
   const hasFar = new Map(
@@ -203,8 +219,6 @@ function examine(learnt: Learnt, trials: readonly Trial[], visits: readonly Tria
   for (const line of tooOften(sharesIn(trials))) why.add(line);
   if (asking * 2 < shown) why.add('Fewer than half of the ideas ask for something.');
 
-  // Beside the written book as far as this version reaches: reaching further is a rule, not a fault.
-  const written = writtenReaches(learnt);
   for (const line of reachesLess(reachedBy(trials, learnt, visits, carried), written))
     why.add(line);
   return [...why];

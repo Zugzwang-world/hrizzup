@@ -3,6 +3,14 @@
  * that isn't here is called by its name.
  */
 export const LINES: Readonly<Record<string, string>> = {
+  'core/casestudy': 'One work, from first draft on',
+  'core/lookbook': 'A folded look book, standing open',
+  'core/photostory': 'Photographs told as one story',
+  'core/recipe': 'A recipe you cook along with',
+  'core/release': 'A record with sleeve and songs',
+  'core/set': 'Songs on tape, and why',
+  'core/shelf': 'Backs of books, taken down',
+  'core/window': 'A shop window, lit at night',
   'small/apply-here': 'A form in a typewriter',
   'small/ask-for-the-drawer': 'A wall of small drawers',
   'small/ask-me-who': 'A telephone index that springs open',

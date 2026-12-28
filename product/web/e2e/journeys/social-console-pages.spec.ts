@@ -2,6 +2,7 @@ import { type APIRequestContext, type Browser, expect, type Page, test } from '@
 import { NO_SUCH_PAGE } from '../../lib/routing/no-such-page.ts';
 import { layoutProblems } from '../layout.ts';
 import { consoleSocialPages } from '../pages/social/console.ts';
+import { studioFPages } from '../pages/studio-f.ts';
 import { quiet } from '../support/quiet-request.ts';
 import { runKey } from '../support/run.ts';
 import { adminState, signedInState, signedOutState } from '../support/states.ts';
@@ -39,9 +40,9 @@ test('anyone but an admin, signed in or not, finds none of the social console', 
   browser,
   browserName,
 }) => {
-  // The console's own page and its two pages for the beta.
-  const paths = ['/console', ...consoleSocialPages.map((entry) => entry.path)];
-  expect(paths.length).toBe(3);
+  // The console's own page, its two pages for the beta and the brain's.
+  const paths = ['/console', ...[...consoleSocialPages, ...studioFPages].map(({ path }) => path)];
+  expect(paths.length).toBe(4);
   for (const path of paths) {
     const visitor = await page.goto(path);
     expect(visitor?.status(), `${path}, signed out`).toBe(404);
@@ -125,9 +126,9 @@ test("the console's pages answer anyone but an admin exactly as an address the s
     contexts.push(signedInStranger);
     strangers.push({ who: 'signed in, not an admin', as: signedInStranger });
   }
-  // The console's own page and its two pages for the beta.
-  const pages = ['/console', ...consoleSocialPages.map((entry) => entry.path)];
-  expect(pages.length).toBe(3);
+  // The console's own page, its two pages for the beta and the brain's.
+  const pages = ['/console', ...[...consoleSocialPages, ...studioFPages].map(({ path }) => path)];
+  expect(pages.length).toBe(4);
   try {
     for (const method of ['GET', 'POST'] as const) {
       // Not a page of the site at all: what every stranger must get, to the byte.

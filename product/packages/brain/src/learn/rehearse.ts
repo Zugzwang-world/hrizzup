@@ -6,6 +6,7 @@ import { choose, ideasOn, type Open, open } from '../suggest.ts';
 import type { Idea } from '../types.ts';
 import { apply } from './apply.ts';
 import { digest, type StepLike } from './digest.ts';
+import { atOnce } from './stretches.ts';
 import { type WayKey, waysIn } from './ways.ts';
 
 /**
@@ -76,16 +77,18 @@ export function rehearse(learnt: Learnt, n = AT_ONCE): Trial[] {
  */
 const MANY_SEEDS = Array.from({ length: 64 }, (_, i) => String(i + 1));
 
-export function rehearseNeedy(learnt: Learnt, n = AT_ONCE): Trial[] {
-  return stage()
-    .filter(({ panel }) => panel.needs.length > 0)
-    .flatMap(({ panel, from }) =>
-      MANY_SEEDS.map((seed) => ({
-        panel,
-        seed,
-        ideas: choose(from, undefined, n, { seed, learnt }),
-      })),
-    );
+export const rehearseNeedy = (learnt: Learnt, n = AT_ONCE): Trial[] =>
+  atOnce(rehearsingNeedy(learnt, n));
+
+export function* rehearsingNeedy(learnt: Learnt, n = AT_ONCE): Generator<void, Trial[]> {
+  const trials: Trial[] = [];
+  for (const { panel, from } of stage()) {
+    if (panel.needs.length === 0) continue;
+    for (const seed of MANY_SEEDS)
+      trials.push({ panel, seed, ideas: choose(from, undefined, n, { seed, learnt }) });
+    yield;
+  }
+  return trials;
 }
 
 /** How often each pattern comes up among the ideas seen at once, from 0 to 1. */

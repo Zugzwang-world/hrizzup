@@ -11,10 +11,12 @@ export type Suit = {
   /** A club or a firm gets it only where one of these words is what they are about. */
   groups?: RegExp;
   /**
-   * It may stand on a page before anything of its owner's is in it: its own first words say nothing about them that they didn't say.
-   * And it has to do something they asked for: somebody who wants customers gets a notice to tear off, not a box of presents.
+   * It needs next to nothing: it asks a visitor something, or their name is enough for it (`BARE` in `says.ts`). It has to do
+   * something they asked for. An element that would still be empty is never put there: a visitor wouldn't see it at all.
    */
   open?: { of: Kinds; for: readonly Want[] };
+  /** Only for somebody who wants one of these from their page. */
+  for?: readonly Want[];
   /** It serves a photograph well: whole, and large enough. `wide`: only one that lies, as on a television. */
   photos?: 'whole' | 'wide';
   /** With fewer photographs than this it looks forgotten. */
@@ -23,6 +25,10 @@ export type Suit = {
   loves?: { most?: number; letters?: number; not?: readonly Want[] };
   /** One of a kind on a page: two that ask the visitor for something, or two counters, are one too many. */
   like?: 'asks' | 'shop';
+  /** It carries their name as large as a title, so it opens the page or doesn't stand on it. */
+  opens?: true;
+  /** It says where they are. */
+  place?: true;
   /** What stands in it is too fine to read beside something else. */
   across?: true;
   /** It can stand near a loss. */
@@ -38,41 +44,61 @@ const one = ['person'] as const;
 const some = ['person', 'organisation'] as const;
 const all = ['person', 'organisation', 'business'] as const;
 
-const MUSIC =
-  /\b(music|songs?|sing(ing|er)?|bands?|dj|records?|vinyl|jazz|opera|guitar|piano|dancing|radios?)\b/i;
 const PLANTS = /\b(plants?|garden(s|ing)?|seeds?|flowers?|allotment|vegetables?)\b/i;
 const MOVING =
   /\b(mov(e|ing)|removals?|deliver(y|ies)|furniture|vans?|flea market|house clearance)\b/i;
 const PLACES =
   /\b(travel(ling)?|walk(s|ing)?|maps?|streets?|city|town|neighbou?rhood|mountains?|trams?|cycling)\b/i;
-const OUTDOORS =
-  /\b(garden(s|ing)?|plants?|allotment|farms?|walk(s|ing)?|hik(es|ing)|birds?|woods?|forests?|trees?|parks?|scouts?|camp(ing|site)?|nature|rivers?|dogs?|animals?)\b/i;
+/** What a board, a bell or a card can say of somebody who said no more than what they want from their page. */
+const WISHES: readonly Want[] = [
+  'sell',
+  'meet',
+  'work',
+  'write',
+  'teach',
+  'show',
+  'tell',
+  'news',
+  'play',
+];
 const DRAWN =
   /\b(draw(ing|s)?|tattoos?|illustrat(or|ion|ing)|prints?|printing|stamps?|patterns?)\b/i;
 
 export const SUITS: { readonly [key: string]: Suit } = {
+  // the core ones: big pieces for one kind of work or taste, that stand up from what somebody gave on the first day
+  'core/lookbook': { of: all, photos: 'whole', least: 3, opens: true, still: true, sober: true },
+  'core/shelf': { of: one, loves: { most: 14, letters: 40 }, still: true, sober: true },
+  'core/window': {
+    of: all,
+    photos: 'whole',
+    least: 3,
+    opens: true,
+    // things one can come for: not somebody's holidays, and not a view of the sea
+    for: ['sell', 'show', 'news'],
+    like: 'shop',
+    place: true,
+  },
+  'core/photostory': { of: all, photos: 'whole', least: 3, opens: true, still: true, sober: true },
   'small/apply-here': {
     of: all,
-    open: { of: all, for: ['meet', 'write', 'sell'] },
+    open: { of: all, for: ['meet', 'write', 'sell', 'work', 'teach'] },
     like: 'asks',
   },
   'small/ask-for-the-drawer': {
     of: one,
-    open: { of: one, for: ['meet', 'write', 'teach', 'play', 'tell'] },
     loves: { most: 8 },
     like: 'asks',
     still: true,
   },
   'small/ask-me-who': {
     of: one,
-    open: { of: one, for: ['meet', 'write', 'teach', 'play'] },
     // as many as its strip shows, and as long
     loves: { most: 7, letters: 13 },
     like: 'asks',
   },
   'small/bell-plate': {
     of: one,
-    open: { of: one, for: ['meet', 'write', 'links'] },
+    open: { of: one, for: WISHES },
     loves: { most: 8 },
     like: 'asks',
   },
@@ -80,58 +106,35 @@ export const SUITS: { readonly [key: string]: Suit } = {
   'small/corner-samples': { of: all, photos: 'whole' },
   'small/current-conditions': {
     of: all,
-    groups: OUTDOORS,
-    open: { of: all, for: ['meet', 'write', 'tell', 'news', 'play'] },
+    open: { of: all, for: WISHES },
+    sober: true,
   },
   'small/dear-manager': {
     of: all,
-    open: { of: all, for: ['write', 'teach', 'meet', 'news', 'work', 'sell'] },
+    open: { of: all, for: WISHES },
+    loves: {},
     like: 'asks',
     sober: true,
   },
   'small/departures': {
     of: all,
-    open: { of: all, for: ['news', 'links', 'tell', 'play', 'meet'] },
+    open: { of: all, for: WISHES },
     loves: {},
-  },
-  'small/egg-by-song': {
-    of: one,
-    open: { of: one, for: ['play', 'tell', 'meet', 'links', 'show'] },
-    about: MUSIC,
   },
   'small/everything-on-offer': { of: one, loves: {} },
   'small/fold-it-yourself': { of: all, loves: {}, across: true, sober: true },
-  'small/home-on-the-dial': {
-    of: one,
-    open: { of: one, for: ['play', 'tell', 'meet'] },
-    still: true,
-  },
   'small/key-in-a-sock': {
     of: one,
-    open: { of: one, for: ['meet', 'write', 'play', 'links', 'feast'] },
     loves: {},
   },
   'small/key-rack': {
     of: all,
-    open: { of: one, for: ['links', 'tell', 'play', 'show'] },
     loves: {},
     still: true,
   },
-  'small/look-here-first': { of: all, loves: {} },
-  'small/napkin-for-the-dj': {
-    of: all,
-    open: { of: all, for: ['sell', 'play', 'meet', 'feast', 'news', 'links'] },
-    about: /\b(dj|dancing|part(y|ies)|weddings?|radio)\b/i,
-  },
   'small/not-before': {
     of: one,
-    open: { of: one, for: ['feast', 'thank', 'meet', 'tell', 'play'] },
     loves: {},
-  },
-  'small/not-going-anywhere': {
-    of: some,
-    open: { of: some, for: ['play', 'tell', 'meet', 'links', 'news'] },
-    about: MUSIC,
   },
   'small/on-the-spike': { of: some },
   'small/one-of-each': { of: all, photos: 'whole', about: DRAWN },
@@ -143,14 +146,11 @@ export const SUITS: { readonly [key: string]: Suit } = {
   },
   'small/page-301': {
     of: some,
-    open: { of: one, for: ['news', 'links', 'play', 'tell', 'meet'] },
+    open: { of: some, for: ['meet', 'write', 'teach', 'show', 'tell', 'news', 'play'] },
     // its numbers read like prices beside what somebody sells
     loves: { not: ['work', 'sell'] },
   },
-  'small/press-and-it-lights': {
-    of: some,
-    open: { of: some, for: ['links', 'play', 'show', 'news', 'tell'] },
-  },
+  'small/press-and-it-lights': { of: some, loves: { letters: 30 } },
   'small/press-play': { of: all, photos: 'wide', still: true, sober: true },
   'small/same-tiger': { of: one, photos: 'whole' },
   'small/still-dripping': { of: one, loves: {} },
@@ -159,19 +159,13 @@ export const SUITS: { readonly [key: string]: Suit } = {
   'small/take-one': { of: all, sober: true },
   'small/tear-one-off': {
     of: all,
-    open: { of: all, for: ['write', 'sell', 'meet', 'work', 'teach', 'show'] },
     like: 'asks',
     sober: true,
-  },
-  'small/the-altos-again': {
-    of: ['organisation'],
-    open: { of: ['organisation'], for: ['meet', 'news', 'play', 'tell'] },
-    about: /\b(choirs?|sing(ing|ers?)?)\b/i,
   },
   'small/the-empty-slots': { of: some, photos: 'whole', least: 3, loves: {} },
   'small/the-lift': {
     of: some,
-    open: { of: one, for: ['links', 'play', 'show', 'tell'] },
+    open: { of: some, for: WISHES },
     loves: { most: 12 },
   },
   'small/the-map-i-draw': { of: some, loves: {}, about: PLACES },
@@ -181,17 +175,10 @@ export const SUITS: { readonly [key: string]: Suit } = {
     about: /\b(books?|reading|writing|poe(ms?|try)|novels?)\b/i,
   },
   'small/the-sampler': { of: some, loves: {}, still: true },
-  'small/the-week-ahead': { of: one, open: { of: one, for: ['news', 'meet', 'play'] } },
   'small/trodden-paths': {
     of: one,
-    open: { of: one, for: ['links', 'tell', 'play', 'show'] },
     loves: {},
     still: true,
-  },
-  'small/tune-it-first': {
-    of: some,
-    open: { of: some, for: ['play', 'show', 'tell', 'teach', 'meet'] },
-    about: /\b(guitar|ukulele|songwriting)\b/i,
   },
   'small/twenty-three-kilos': { of: one, loves: {} },
   'small/we-never-caught-a-fish': {
@@ -199,20 +186,14 @@ export const SUITS: { readonly [key: string]: Suit } = {
     open: { of: some, for: ['write', 'meet', 'play'] },
     like: 'asks',
   },
-  'small/what-should-it-say': {
-    of: all,
-    open: { of: all, for: ['sell', 'feast', 'play', 'show', 'write'] },
-    about: /\b(cakes?|bak(ing|ery)|pastr(y|ies))\b/i,
-  },
   'small/what-to-sow-now': { of: some, photos: 'whole', loves: {}, about: PLANTS },
   'small/whats-in-my-bag': { of: one, loves: {} },
   'small/which-box-is-the-kettle-in': { of: one, loves: {} },
   'small/who-is-that': { of: some, photos: 'whole', still: true },
-  'small/whos-home': { of: one, open: { of: one, for: ['news', 'meet', 'play'] } },
+  'small/whos-home': { of: one, open: { of: one, for: ['news', 'meet', 'play', 'tell', 'write'] } },
   'small/will-it-fit': { of: all, photos: 'whole', loves: {}, about: MOVING },
   'small/words-only-we-use': {
     of: some,
-    open: { of: some, for: ['tell', 'teach', 'meet', 'play', 'show'] },
     loves: {},
     still: true,
   },
@@ -220,25 +201,39 @@ export const SUITS: { readonly [key: string]: Suit } = {
 
 /** What we never put on a page unasked, and why. Any of them is a good choice for somebody who knows what they want in it. */
 export const NEVER: { readonly [key: string]: string } = {
+  // the big pieces that are nothing without the work itself: a recipe, a song, the drafts of a finished thing
+  'core/casestudy': 'waits for the drafts of one work',
+  'core/recipe': 'waits for a recipe',
+  'core/release': 'waits for a song',
+  'core/set': 'waits for the songs and why they are in',
   // it says nothing yet: it needs hours, songs, people, prices or answers nobody gave on the first day
   ...because('waits for what nobody said yet', [
     'back-in-ten-minutes',
     'back-of-the-shirt',
+    'egg-by-song',
     'eleven-left',
     'for-how-many',
+    'home-on-the-dial',
     'how-are-we-related',
     'just-as-scared',
+    'look-here-first',
+    'napkin-for-the-dj',
     'node-two-is-free',
+    'not-going-anywhere',
     'not-next-to-uncle',
     'order-by-number',
     'phone-in-a-glass',
     'set-list',
     'ten-small-pictures',
+    'the-altos-again',
     'the-rail',
     'the-songbook',
+    'the-week-ahead',
     'this-weeks-tape',
+    'tune-it-first',
     'visiting-hours',
     'what-day-are-you',
+    'what-should-it-say',
     'what-was-that-song',
     'what-were-out-of',
     'whos-awake',

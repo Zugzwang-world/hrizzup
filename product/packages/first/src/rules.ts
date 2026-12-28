@@ -1,4 +1,4 @@
-import { fillers, mostOpen } from './elements.ts';
+import { fillers, mostOpen, type Source, showsLarge } from './elements.ts';
 import { leastLoved, type Making, type Part, type PartName } from './parts.ts';
 
 /**
@@ -15,7 +15,7 @@ const shift = (one: Part, two: Part) =>
 export const quiet = (part: Part) => part.weight <= 2 && !part.scene && part.band.air === 'far';
 /** The parts that say the name; the one at the end may say it again. */
 const NAMED = new Set(
-  'name.huge name.window name.photo name.beside name.sentence name.index name.album name.aside name.plain name.small'.split(
+  'name.huge name.large name.window name.photo name.beside name.sentence name.index name.album name.aside name.plain name.small name.thing'.split(
     ' ',
   ),
 );
@@ -37,6 +37,8 @@ export function follows(before: readonly Part[], part: Part): boolean {
 /** Whether a whole page keeps that rhythm from top to bottom. */
 export const flows = (parts: readonly Part[]): boolean =>
   parts.every((part, at) => follows(parts.slice(0, at), part));
+
+export const EDGE = 'Nothing goes from edge to edge.';
 
 type Rule = {
   says: string;
@@ -66,14 +68,29 @@ const theirWords =
     (words !== undefined && (bit.fill.text === words.all || bit.fill.text === words.first));
 
 /** There is so little of theirs that a page says it and stops: less is right, and filling up is wrong. */
-const little = ({ stuff }: Making) => fillers(stuff) === 0 && mostOpen(stuff) === 1;
+const little = ({ stuff }: Making) =>
+  [stuff.photos.length > 0, stuff.loves.length > 0, stuff.words, stuff.link].filter(Boolean)
+    .length <= 1 && fillers(stuff) === 0;
+/** Everything they gave stands on it: then it has said it, however short it is. */
+const spent = (m: Making) =>
+  m.left.photos.length === 0 &&
+  m.left.words === null &&
+  !(m.left.loves && m.left.named && m.stuff.loves.length >= leastLoved(m));
 const leastParts = (m: Making): number => {
-  if (little(m)) return 2;
+  if (little(m)) return 1;
+  if (spent(m)) return 2;
+  // a big piece that opens the page holds what two or three parts would
+  if (m.parts[0]?.name === 'name.large') return 3;
   return fillers(m.stuff) > 1 && !m.lean && !m.stuff.answers.gift ? 4 : 3;
 };
-/** What they love stands as a list or a sentence: it can't fill an element too. */
-const listed = ({ left, chosen }: Making) =>
-  !left.loves && !chosen.some((one) => one.source === 'loves');
+/** What stands on the page as words or as a list of its own can't fill an element too. */
+const plain = ({ left, chosen, stuff }: Making) => {
+  const fills = (source: Source) => chosen.some((one) => one.source === source);
+  return (
+    Number(stuff.loves.length > 0 && !left.loves && !fills('loves')) +
+    Number(Boolean(stuff.words) && left.words !== 'all' && !fills('words'))
+  );
+};
 
 export const RULES: readonly Rule[] = [
   {
@@ -88,7 +105,11 @@ export const RULES: readonly Rule[] = [
   {
     says: 'Their photographs come late, or only inside something else.',
     is: (m) => {
-      const first = at(m, (bit) => bit.is === 'own/picture');
+      const first = at(
+        m,
+        ({ is, chosen }) =>
+          is === 'own/picture' || (chosen?.source === 'photos' && showsLarge(chosen.card)),
+      );
       return m.stuff.photos.length > 0 && (first < 0 || first > 2);
     },
     mend: ['photos.window', 'photos.one', 'photos.pair', 'photos.beside'],
@@ -117,15 +138,17 @@ export const RULES: readonly Rule[] = [
   },
   {
     says: 'Too little lives on it.',
-    is: (m) => m.chosen.length < Math.min(m.least, Math.max(1, m.least - (listed(m) ? 1 : 0))),
+    is: (m) => m.chosen.length < Math.min(Math.max(1, m.least - plain(m)), m.able - plain(m)),
     mend: THINGS,
   },
   { says: 'Their link is missing.', is: (m) => m.left.link },
-  { says: 'Where they are is missing.', is: (m) => m.left.city },
+  { says: 'Where they are is missing.', is: (m) => m.left.city, mend: ['name.plain'], early: true },
   {
-    says: 'Nothing goes from edge to edge.',
+    says: EDGE,
     is: (m) =>
-      !m.lean && !little(m) && !m.parts.some((one) => one.scene || one.band.way === 'full'),
+      !m.lean &&
+      !little(m) &&
+      !m.parts.some((one) => one.scene || one.band.way === 'full' || grounded(one)),
     mend: ['photos.window', 'thing.window'],
   },
   { says: 'It has no quiet place.', is: (m) => m.parts.length > 3 && !m.parts.some(quiet) },

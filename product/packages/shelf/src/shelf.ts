@@ -99,12 +99,18 @@ export function cardOf(record: ElementRecord): Card {
     still: record.still,
     bound: record.bound,
     remix: record.remix,
+    example: record.example,
     waits: record.waits,
     bytes: record.bytes,
   };
   const lists = shortOf(record, 'list');
   const pictures = shortOf(record, 'pictures');
-  const words = record.fill.words?.kind === 'group' ? record.fill.words.fields : {};
+  // a small element has its signs together; a core one has a field for each thing it says
+  const words = record.small
+    ? record.fill.words?.kind === 'group'
+      ? record.fill.words.fields
+      : {}
+    : record.fill;
   const sign = Math.max(
     0,
     ...Object.values(words).map((one) => (one.from === 'name' && 'max' in one && one.max) || 0),

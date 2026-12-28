@@ -1,9 +1,10 @@
-import type { Answers, FileFacts, Files, Page } from '@hrizzup/page';
-import { fit } from '@hrizzup/page';
+import type { Answers, FileFacts, Files, Page, Thing } from '@hrizzup/page';
+import { fit, withoutEmpty } from '@hrizzup/page';
 import { shelf } from '@hrizzup/shelf/all';
 import { describe, expect, it } from 'vitest';
 import { firstPages, type Made, makeFirst, whyOf } from './index.ts';
 import { LOOKS } from './looks.ts';
+import { pagesFor, type Shelf } from './make.ts';
 import { SHAPES } from './shapes.ts';
 import { together } from './stuff.ts';
 import { NEVER, SUITS } from './suits.ts';
@@ -49,10 +50,16 @@ const PEOPLE: { [id: string]: Answers } = {
   }),
   pictures: who({ files: shown.map((one) => one.id) }),
   onePicture: who({ files: [small.id] }),
-  loves: who({ loves: ['Chess', 'Moss', 'Trains'] }),
+  loves: who({ for: ['Just be fun', 'Tell my story'], loves: ['Chess', 'Moss', 'Trains'] }),
   name: who({}),
+  wishes: who({ for: ['Show what I make', 'Get messages', 'Help me meet people'] }),
   firm: who({ kind: 'business', name: 'Osei & Bell', words: 'Wills, houses and quarrels.' }),
-  club: who({ kind: 'organisation', name: 'The Thursday Choir', loves: ['Singing', 'Tea'] }),
+  club: who({
+    kind: 'organisation',
+    name: 'The Thursday Choir',
+    for: ['Find new members', 'Say what’s on'],
+    loves: ['Singing', 'Tea'],
+  }),
   loss: who({
     loves: ['Old radios', 'Tea'],
     words: 'Since Grace died I repair radios. People bring them, and they stay for tea.',
@@ -80,6 +87,14 @@ describe.each(everybody)('three first pages for somebody who gave: %s', (_id, an
     for (const round of [0, 1, 2, 3]) {
       for (const page of await firstPages(answers, FILES, round)) {
         expect(fit(page, shelf).filter((one) => one.stop)).toEqual([]);
+      }
+    }
+  });
+
+  it('look the same to a visitor: nothing on them waits for its owner to write in it', async () => {
+    for (const round of [0, 1, 2, 3]) {
+      for (const page of await firstPages(answers, FILES, round)) {
+        expect(withoutEmpty(page, shelf)).toEqual(page);
       }
     }
   });
@@ -196,15 +211,68 @@ describe('what stands on a first page', () => {
       }
     }
   });
-  it('shows a photograph early and by itself, however small it is', async () => {
+  it('shows a photograph early and by itself or in what opens the page, however small it is', async () => {
+    const large = Object.keys(SUITS).filter((key) => SUITS[key]?.opens);
     for (const answers of [PEOPLE.much, PEOPLE.pictures, PEOPLE.onePicture] as Answers[]) {
       for (const page of await firstPages(answers, FILES)) {
-        const top = new Set(page.bands.slice(0, 3).map(({ id }) => id));
-        expect(page.things.some(({ is, band }) => is === 'own/picture' && top.has(band))).toBe(
-          true,
-        );
+        const top = page.bands.slice(0, 3).map(({ id }) => id);
+        const shows = ({ is, band }: Thing) =>
+          is === 'own/picture' ? top.includes(band) : large.includes(is) && top[0] === band;
+        expect(page.things.some(shows)).toBe(true);
       }
     }
+  });
+
+  it('opens some pages with a big piece: their name in it, their photographs, and no title that says the name again', async () => {
+    const large = Object.keys(SUITS).filter((key) => SUITS[key]?.opens);
+    let seen = 0;
+    for (let round = 0; round < 12; round++) {
+      for (const page of await firstPages(PEOPLE.much as Answers, FILES, round)) {
+        const big = page.things.filter(({ is }) => large.includes(is));
+        if (big.length === 0) continue;
+        seen++;
+        expect(big).toHaveLength(1);
+        const [one] = big as [Thing];
+        expect(one.band).toBe(page.bands[0]?.id);
+        expect(one.fill).toMatchObject({ name: { $from: 'name' } });
+        expect(Object.keys(one.look as object)).toContain('letters');
+        const last = page.bands.at(-1)?.id;
+        const titles = page.things.filter(({ is, band }) => is === 'own/title' && band !== last);
+        expect(JSON.stringify(titles)).not.toContain('"$from":"name"');
+        // no photograph stands on a page twice
+        const files = JSON.stringify(page.things).match(/f_[a-z0-9]{16}/g) ?? [];
+        expect(new Set(files).size).toBe(files.length);
+      }
+    }
+    expect(seen).toBeGreaterThan(3);
+  });
+
+  it('is the same page whichever of its elements arrives first', async () => {
+    const pages = async (wait: (key: string) => number) => {
+      const slow: Shelf = {
+        cards: shelf.cards,
+        load: async (key, version) => {
+          await new Promise((done) => setTimeout(done, wait(key)));
+          return shelf.get(key, version) ?? null;
+        },
+      };
+      const out: Page[] = [];
+      for (const answers of [PEOPLE.much, PEOPLE.loves, PEOPLE.pictures] as Answers[])
+        for (const round of [0, 1, 2])
+          for await (const { page } of pagesFor(answers, FILES, round, slow)) out.push(page);
+      return JSON.stringify(out);
+    };
+    const [first, last] = await Promise.all([
+      pages((key) => key.charCodeAt(6) % 7),
+      pages((key) => 7 - (key.charCodeAt(6) % 7)),
+    ]);
+    expect(first).toBe(last);
+  });
+
+  it('never runs out of looks, however often somebody asks for three others', async () => {
+    for (const answers of [PEOPLE.much, PEOPLE.club] as Answers[])
+      for (const round of [7, 14, 25])
+        expect(await firstPages(answers, FILES, round)).toHaveLength(3);
   });
 
   it('begins a gift with whoever gives it: their words and their name', async () => {
@@ -248,10 +316,8 @@ describe('what stands on a first page', () => {
 
 describe('the written lists', () => {
   it('names every element of the shelf: with whom it belongs to, or why it is never put there unasked', () => {
-    const small = shelf.cards.map(({ key }) => key).filter((key) => key.startsWith('small/'));
-    expect([...Object.keys(SUITS), ...Object.keys(NEVER)].sort()).toEqual(
-      [...new Set(small)].sort(),
-    );
+    const all = shelf.cards.map(({ key }) => key).filter((key) => !key.startsWith('own/'));
+    expect([...Object.keys(SUITS), ...Object.keys(NEVER)].sort()).toEqual([...new Set(all)].sort());
   });
   it('has shapes and looks under names of their own', () => {
     expect(new Set(SHAPES.map(({ id }) => id)).size).toBe(SHAPES.length);

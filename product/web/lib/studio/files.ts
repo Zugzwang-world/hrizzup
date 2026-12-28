@@ -148,6 +148,16 @@ export async function look(
   const bytes = await inbox.taken(id);
   if (!bytes)
     throw new Refusal('gone', "That file didn't arrive. Your page is fine. Send it again.");
+  return lookAt(objects, id, bytes, sort);
+}
+
+/** The same, for bytes that are here already. */
+export async function lookAt(
+  objects: Objects,
+  id: string,
+  bytes: Uint8Array,
+  sort: FileFacts['sort'],
+): Promise<Looked> {
   if (bytes.byteLength > FILE_BYTES) throw tooBig();
   const { sizes, facts } = await made(bytes, sort);
   const own = randomBytes(8).toString('hex').slice(0, 8);

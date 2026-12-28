@@ -13,6 +13,8 @@ const TYPES: Readonly<Record<string, string>> = {
   mjs: 'text/javascript; charset=utf-8',
   css: 'text/css; charset=utf-8',
   json: 'application/json; charset=utf-8',
+  // the licences that lie beside typefaces and shared code
+  txt: 'text/plain; charset=utf-8',
   svg: 'image/svg+xml',
   webp: 'image/webp',
   jpg: 'image/jpeg',
