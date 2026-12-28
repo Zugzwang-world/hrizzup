@@ -1,0 +1,221 @@
+{
+ "key": "small/dear-manager",
+ "version": 2,
+ "plug": 1,
+ "small": true,
+ "name": "Dear manager",
+ "says": "A pinboard by the door: cards people ask about, your answers in ink, and a box for the next one.",
+ "group": "messages",
+ "suits": [
+  "shop",
+  "school",
+  "doctor's practice",
+  "landlord or caretaker",
+  "library",
+  "sports club",
+  "campsite",
+  "someone who gets asked a lot"
+ ],
+ "job": [
+  "write to me",
+  "what I make"
+ ],
+ "kind": "wall or shelf",
+ "mood": [
+  "funny",
+  "tender"
+ ],
+ "colour": [
+  "orange",
+  "brown",
+  "white"
+ ],
+ "goes": [
+  "shops and money",
+  "work and trade",
+  "the city"
+ ],
+ "loud": "quiet",
+ "era": "1980s",
+ "does": "Read the answers, or write a card and post it",
+ "remix": "all",
+ "size": {
+  "narrow": 0.5,
+  "wide": 1.778,
+  "turn": 700,
+  "least": 320,
+  "half": true
+ },
+ "front": {
+  "file": "index.html"
+ },
+ "still": {
+  "narrow": "still-narrow.avif",
+  "wide": "still-wide.avif",
+  "small": "still-small.avif",
+  "big": "still-big.webp"
+ },
+ "fill": {
+  "words": {
+   "kind": "group",
+   "fields": {
+    "top": {
+     "kind": "text",
+     "ask": "What would you call out to people at your door?",
+     "max": 24
+    },
+    "hours": {
+     "kind": "text",
+     "ask": "When do you have time to answer?",
+     "max": 30
+    },
+    "topics": {
+     "kind": "text",
+     "ask": "Which words come up again and again? Up to five, with commas between",
+     "max": 50
+    },
+    "hidden": {
+     "kind": "text",
+     "ask": "Which question do you still have no answer to?",
+     "max": 70
+    }
+   }
+  },
+  "pictures": {
+   "kind": "group",
+   "fields": {
+    "face": {
+     "kind": "file",
+     "ask": "Which photograph of you would you pin up?",
+     "from": "photos",
+     "of": "picture",
+     "shape": "4:5"
+    }
+   }
+  },
+  "cards": {
+   "kind": "list",
+   "ask": "What do people always ask you?",
+   "from": "asked",
+   "need": true,
+   "max": 60,
+   "of": {
+    "kind": "group",
+    "fields": {
+     "q": {
+      "kind": "text",
+      "label": "What they ask, or ask about",
+      "need": true,
+      "max": 90
+     },
+     "a": {
+      "kind": "long_text",
+      "label": "What you answer (a question you leave open hangs behind the board)",
+      "max": 140
+     },
+     "price": {
+      "kind": "text",
+      "label": "What does it cost?",
+      "max": 16
+     },
+     "when": {
+      "kind": "text",
+      "label": "When?",
+      "max": 24
+     },
+     "photo": {
+      "kind": "file",
+      "label": "A picture",
+      "of": "picture"
+     }
+    }
+   }
+  }
+ },
+ "look": {
+  "swaps": {
+   "kind": "group",
+   "fields": {
+    "hand": {
+     "kind": "choice",
+     "label": "Your handwriting",
+     "options": [
+      {
+       "name": "cedar fountain #173a86",
+       "label": "joined up, in blue ink"
+      },
+      {
+       "name": "zeyada pencil #1f1f28",
+       "label": "quick, in pencil"
+      },
+      {
+       "name": "annie ball #1d5636",
+       "label": "plain, in green ballpoint"
+      }
+     ],
+     "default": "cedar fountain #173a86"
+    },
+    "room": {
+     "kind": "choice",
+     "label": "The board",
+     "options": [
+      {
+       "name": "board",
+       "label": "cork, printed cards and pins"
+      },
+      {
+       "name": "hall",
+       "label": "a green cupboard door, squared paper and magnets"
+      }
+     ],
+     "default": "board"
+    }
+   }
+  }
+ },
+ "starts": [
+  "cards"
+ ],
+ "about": [
+  "cards"
+ ],
+ "bound": [],
+ "recipes": [
+  {
+   "as": "cards",
+   "to": "cards",
+   "takes": "list",
+   "least": 1,
+   "most": 60,
+   "map": {
+    "q": "name",
+    "a": "note",
+    "price": "price",
+    "when": "when",
+    "photo": "picture"
+   },
+   "long": {
+    "q": 90,
+    "a": 140,
+    "price": 16,
+    "when": 24
+   }
+  },
+  {
+   "as": "face",
+   "to": "pictures/face",
+   "takes": "picture"
+  }
+ ],
+ "adds": [
+  "post",
+  "dots"
+ ],
+ "ideas": [
+  "a doctor's wall of questions nobody dares to ask aloud, answered on prescription slips",
+  "a grandmother's recipe box: ask how she made it and she writes back on old envelopes",
+  "a coach's locker door where players stick complaints on tape and get answers in marker"
+ ],
+ "why": "",
+ "bytes": 943124
+}

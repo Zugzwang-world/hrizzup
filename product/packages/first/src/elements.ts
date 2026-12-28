@@ -4,7 +4,7 @@ import { isFrom } from '@hrizzup/page';
 import { type Card, pourInto, recipeOf, type Sort, shorten } from '@hrizzup/shelf';
 import type { Chance } from './chance.ts';
 import type { Photo, Said, Stuff, Want } from './stuff.ts';
-import { SUITS } from './suits.ts';
+import { SUITS, type Suit } from './suits.ts';
 
 /**
  * Which living things stand on a first page, and what of a person's goes into them. The brain chooses among those that can stand in
@@ -30,9 +30,9 @@ type Line = { name: string; note?: string };
 
 /** What the elements of one page may be together. */
 export const MOST = { elements: 5, loud: 2, heavy: 3 } as const;
-/** How many may still wait for something of theirs: one, and two where there is hardly more yet than a name. */
-export const mostOpen = ({ loves, photos, words }: Stuff): number =>
-  loves.length > 0 || photos.length > 2 || words ? 1 : 2;
+/** How many may still wait for something of theirs: one, and two where there is hardly more yet than a person's name. */
+export const mostOpen = ({ answers, loves, photos, words }: Stuff): number =>
+  loves.length > 0 || photos.length > 2 || words || answers.kind !== 'person' ? 1 : 2;
 /** How many kinds of things there are that an element could be filled with. */
 export const fillers = ({ loves, photos, words }: Stuff): number =>
   [loves.length > 1, photos.length > 3, Boolean(words && words.all.length >= 60)].filter(Boolean)
@@ -57,19 +57,69 @@ const LOVES: Sort = 'loves';
 const nameless = (needs: readonly string[] | undefined) =>
   !needs?.some((need) => need !== 'picture');
 
+const suitOf = ({ key }: Card): Suit | undefined => SUITS[key];
+
+/** Those of their photographs an element serves well: it shows them whole, and a screen as wide as a television's only lying ones. */
+const shownBy = (card: Card, photos: readonly Photo[]): Photo[] => {
+  const how = suitOf(card)?.photos;
+  if (!how) return [];
+  return photos.filter((one) => how === 'whole' || (one.ratio >= 1.25 && one.ratio <= 1.7));
+};
 /** The way their photographs go in, when they look meant there without a name. */
 const byPhotos = (card: Card, many: number) =>
-  card.pictures?.find((one) => nameless(one.needs) && many >= (one.least ?? 1));
-/** The way the names of what they love go in, when bare names look meant there. */
-const byLoves = (card: Card, many: number) =>
-  card.lists?.find(
+  many >= (suitOf(card)?.least ?? 1)
+    ? card.pictures?.find((one) => nameless(one.needs) && many >= (one.least ?? 1))
+    : undefined;
+/** The way the names of what they love go in, when bare names look meant there and are read whole. */
+const byLoves = (card: Card, { loves, wants }: Stuff) => {
+  const suit = suitOf(card)?.loves;
+  if (!suit || loves.length > (suit.most ?? 60) || suit.not?.some((want) => wants.has(want)))
+    return undefined;
+  if (loves.some((name) => name.length > (suit.letters ?? 60))) return undefined;
+  return card.lists?.find(
     (one) =>
       (!one.sorts || one.sorts.includes(LOVES)) &&
       !one.needs?.some((need) => need !== 'name') &&
       // a single thing they love looks forgotten in a place made for many
-      many >= Math.max(one.least ?? 1, 2) &&
-      many <= (one.most ?? 60),
+      loves.length >= Math.max(one.least ?? 1, 2) &&
+      loves.length <= (one.most ?? 60),
   );
+};
+/** It may stand there with nothing of theirs in it yet: it does something they asked for, or they asked for nothing. */
+const waitsFor = (card: Card, { answers: { kind }, wants }: Stuff): boolean => {
+  const open = suitOf(card)?.open;
+  return Boolean(
+    open?.of.includes(kind) && (wants.size === 0 || open.for.some((want) => wants.has(want))),
+  );
+};
+/** On whose page it belongs, whatever goes into it. */
+function belongs(card: Card, { answers, loves, grave, worries }: Stuff): boolean {
+  const suit = suitOf(card);
+  if (!suit?.of.includes(answers.kind)) return false;
+  if ((grave && !suit.still) || (worries && !suit.sober)) return false;
+  // what they wrote may name anything ("a museum or a zoo"): only what they love and call themselves says what they are about
+  const about = [...loves, answers.line ?? '', answers.name];
+  const says = (words: RegExp | undefined) => !words || about.some((one) => words.test(one));
+  return (
+    says(suit.about) &&
+    (answers.kind === 'person' || says(suit.groups)) &&
+    isAbout(card.bound, about)
+  );
+}
+
+/**
+ * How many elements have something to do on their page: each thing they gave fills one, and an open one may wait beside them. Where
+ * that is none, none stands there: a page that says less is right.
+ */
+export function able(stuff: Stuff, cards: readonly Card[]): number {
+  const mine = cards.filter((card) => !card.waits && belongs(card, stuff));
+  const filled = [
+    mine.some((card) => byPhotos(card, shownBy(card, stuff.photos.slice(1)).length)),
+    mine.some((card) => byLoves(card, stuff)),
+    mine.some((card) => linesFor(card, stuff)),
+  ].filter(Boolean).length;
+  return filled + Math.min(mostOpen(stuff), mine.filter((card) => waitsFor(card, stuff)).length);
+}
 
 const bare = (sentence: string) => sentence.replace(/[.]$/, '');
 /**
@@ -147,7 +197,7 @@ export function level(card: Card, one: Photo): boolean {
 
 function stands(card: Card, place: Place): boolean {
   const { page, most, wide = 1.778 } = card.size ?? {};
-  if (place === 'half') return halfOf(card) !== null;
+  if (place === 'half') return halfOf(card) !== null && !suitOf(card)?.across;
   if (place === 'window') return Boolean(page) || (!most && !card.clear && wide > 1.2);
   return !page;
 }
@@ -172,46 +222,38 @@ export function choose(
   chance: Chance,
 ): Chosen | null {
   if (chosen.length >= MOST.elements) return null;
-  // what they wrote may name anything ("a museum or a zoo"): only what they love and call themselves says what they are about
-  const about = [...stuff.loves, stuff.answers.line ?? '', stuff.answers.name];
-  const belongs = ({ key }: Card) => {
-    const suit = SUITS[key];
-    if (!suit?.of.includes(stuff.answers.kind)) return false;
-    if ((stuff.grave && !suit.still) || (stuff.worries && !suit.sober)) return false;
-    return !suit.about || about.some((said) => suit.about?.test(said));
-  };
   // one of their photographs always stands by itself, as large as it can
   const spare = photos.length === stuff.photos.length ? photos.slice(1) : photos;
   const loud = chosen.filter((one) => one.card.loud === 'loud').length;
   const heavy = chosen.filter((one) => one.card.heavy).length;
   const open = chosen.filter((one) => one.source === 'open').length;
   const kinds = new Set(chosen.map((one) => one.card.kind));
+  const likes = new Set(chosen.map((one) => suitOf(one.card)?.like).filter(Boolean));
+  // what stands on one of the three pages never comes again on another
   const right = cards.filter(
     (card) =>
       !card.waits &&
+      !not.has(card.key) &&
       !kinds.has(card.kind) &&
+      !likes.has(suitOf(card)?.like) &&
       !(card.loud === 'loud' && (stuff.grave || stuff.worries || loud >= MOST.loud)) &&
       !(card.heavy && heavy >= MOST.heavy) &&
-      belongs(card) &&
+      belongs(card, stuff) &&
       stands(card, place) &&
-      (!named || stuff.answers.name.length <= (card.sign ?? 0)) &&
-      isAbout(card.bound, about),
+      (!named || (signs(stuff.answers.name) && stuff.answers.name.length <= (card.sign ?? 0))),
   );
-  const fresh = right.filter((card) => !not.has(card.key));
   const jobs = [...stuff.wants].flatMap((want) => JOBS[want]);
   const { goes, mood } = stuff.answers.told;
   const answers = { ...stuff.answers, told: { goes, mood } } as Parameters<typeof pick>[0];
   for (const source of from) {
     if (source === 'open' && open >= mostOpen(stuff)) continue;
     const holds = (card: Card) => {
-      if (source === 'photos') return Boolean(byPhotos(card, spare.length));
-      if (source === 'loves') return Boolean(byLoves(card, stuff.loves.length));
+      if (source === 'photos') return Boolean(byPhotos(card, shownBy(card, spare).length));
+      if (source === 'loves') return Boolean(byLoves(card, stuff));
       if (source === 'words') return Boolean(linesFor(card, stuff));
-      return Boolean(SUITS[card.key]?.open);
+      return waitsFor(card, stuff);
     };
-    // what stands on one of the three pages comes again on another only when nothing else is right
-    const news = fresh.filter(holds);
-    const some = news.length > 0 ? news : right.filter(holds);
+    const some = right.filter(holds);
     const meant = some.filter((card) => card.job?.some((job) => jobs.includes(job)));
     // any of the brain's first few is right; always its very first would put the same one on everybody's page
     const one = chance.one(
@@ -223,11 +265,12 @@ export function choose(
     );
     const card = some.find((other) => other.key === one?.is);
     if (!card || !one) continue;
+    const shown = source === 'photos' ? shownBy(card, spare) : [];
     const recipe =
       source === 'photos'
-        ? byPhotos(card, spare.length)
+        ? byPhotos(card, shown.length)
         : source === 'loves'
-          ? byLoves(card, stuff.loves.length)
+          ? byLoves(card, stuff)
           : undefined;
     const lines = source === 'words' && linesFor(card, stuff);
     return {
@@ -235,7 +278,7 @@ export function choose(
       source,
       ...(recipe ? { as: recipe.as } : {}),
       ...(lines ? { said: lines, as: SAYS[card.key]?.as as string } : {}),
-      photos: source === 'photos' ? spare.slice(0, share(spare.length, recipe?.most)) : [],
+      photos: shown.slice(0, share(shown.length, recipe?.most)),
       why: one.why,
     };
   }
@@ -246,6 +289,10 @@ export function choose(
 const share = (many: number, most = 12) => Math.min(most, many >= 6 ? Math.ceil(many / 2) : many);
 
 type Fill = { [name: string]: Json };
+
+/** The typefaces inside the elements hold the letters of Europe. A name with others stands on the page itself, where every letter is there. */
+const signs = (name: string) =>
+  [...name].every((letter) => letter < '\u0250' || (letter >= '\u2010' && letter <= '\u2027'));
 
 /** What stands in a chosen element: the list or the photographs, and every sign on it that takes a name, a line or a place. */
 export function filled(
@@ -295,7 +342,7 @@ function signFor(field: Field, page: Page, { source }: Chosen): Json | undefined
   const fits = (text: string | undefined) => Boolean(text && text.length <= field.max);
   switch (field.from) {
     case 'name':
-      return fits(page.name) ? { $from: 'name' } : undefined;
+      return fits(page.name) && signs(page.name) ? { $from: 'name' } : undefined;
     case 'line':
       return fits(page.line) ? { $from: 'line' } : undefined;
     case 'place':

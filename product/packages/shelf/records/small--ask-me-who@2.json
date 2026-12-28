@@ -1,0 +1,321 @@
+{
+ "key": "small/ask-me-who",
+ "version": 2,
+ "plug": 1,
+ "small": true,
+ "name": "Ask me who",
+ "says": "A telephone index. Push the pointer to a word, press the bar, and the card with your answer springs up.",
+ "group": "links and menus",
+ "suits": [
+  "somebody everybody asks",
+  "students' council",
+  "parish office",
+  "new neighbours' group",
+  "clinic",
+  "shop with many small answers",
+  "aunt with a good memory"
+ ],
+ "job": [
+  "what I love",
+  "write to me"
+ ],
+ "kind": "machine or screen",
+ "mood": [
+  "proud",
+  "funny"
+ ],
+ "colour": [
+  "green",
+  "white",
+  "black"
+ ],
+ "goes": [
+  "friends",
+  "work and trade",
+  "the city"
+ ],
+ "loud": "in between",
+ "era": "1970s",
+ "does": "Push the pointer to a word and press the bar",
+ "remix": "all",
+ "size": {
+  "narrow": 0.576,
+  "wide": 0.944,
+  "turn": 560,
+  "half": true,
+  "most": 820
+ },
+ "front": {
+  "file": "index.html"
+ },
+ "still": {
+  "narrow": "still-narrow.avif",
+  "wide": "still-wide.avif",
+  "small": "still-small.avif",
+  "big": "still-big.webp"
+ },
+ "fill": {
+  "words": {
+   "kind": "group",
+   "fields": {
+    "title": {
+     "kind": "text",
+     "ask": "What would your friends call this box?",
+     "max": 14
+    },
+    "name": {
+     "kind": "text",
+     "ask": "Whose box is it?",
+     "from": "name",
+     "max": 16
+    },
+    "lead": {
+     "kind": "text",
+     "ask": "What do you write over the card on top?",
+     "max": 30
+    },
+    "anyone": {
+     "kind": "text",
+     "ask": "What is still missing from your box? One word",
+     "max": 16
+    },
+    "anyone_who": {
+     "kind": "text",
+     "ask": "Who would you send your best friend to?",
+     "max": 40
+    },
+    "empty": {
+     "kind": "text",
+     "ask": "What stands on a card nobody has filled in?",
+     "max": 44
+    },
+    "slip": {
+     "kind": "text",
+     "ask": "How do you ask people for a tip?",
+     "max": 24
+    },
+    "thanks": {
+     "kind": "text",
+     "ask": "What do you say to whoever leaves you one?",
+     "max": 40
+    },
+    "hidden": {
+     "kind": "text",
+     "ask": "What do you write where people should ask you first?",
+     "max": 14
+    },
+    "ring": {
+     "kind": "text",
+     "ask": "What do you promise somebody who asks?",
+     "max": 24
+    },
+    "notword": {
+     "kind": "text",
+     "ask": "What do you call the things nobody should believe?",
+     "max": 14
+    },
+    "gone": {
+     "kind": "text",
+     "ask": "What do you pencil under something that stopped being true?",
+     "max": 24
+    }
+   }
+  },
+  "people": {
+   "kind": "list",
+   "ask": "What do people always ask you, and what do you tell them?",
+   "need": true,
+   "max": 60,
+   "of": {
+    "kind": "group",
+    "fields": {
+     "for": {
+      "kind": "text",
+      "label": "The word they look for",
+      "max": 22
+     },
+     "name": {
+      "kind": "text",
+      "label": "Who or what is it?",
+      "need": true,
+      "max": 34
+     },
+     "say": {
+      "kind": "text",
+      "label": "What do you say about it?",
+      "max": 80
+     },
+     "tel": {
+      "kind": "text",
+      "label": "A telephone number",
+      "max": 22
+     },
+     "to": {
+      "kind": "link",
+      "label": "Or a page"
+     },
+     "when": {
+      "kind": "text",
+      "label": "When?",
+      "max": 20
+     },
+     "price": {
+      "kind": "text",
+      "label": "What does it cost?",
+      "max": 12
+     },
+     "picture": {
+      "kind": "file",
+      "label": "A picture for the card",
+      "of": "picture"
+     },
+     "since": {
+      "kind": "number",
+      "label": "Known since which year?",
+      "min": 1900,
+      "max": 2100
+     },
+     "true": {
+      "kind": "date",
+      "label": "When did you last check it?"
+     },
+     "private": {
+      "kind": "boolean",
+      "label": "Should people ask you first?"
+     },
+     "off": {
+      "kind": "boolean",
+      "label": "Is it not so any more?"
+     }
+    }
+   }
+  },
+  "wrong": {
+   "kind": "list",
+   "ask": "What should nobody believe?",
+   "max": 9,
+   "of": {
+    "kind": "group",
+    "fields": {
+     "say": {
+      "kind": "text",
+      "label": "In your words",
+      "need": true,
+      "max": 60
+     }
+    }
+   }
+  }
+ },
+ "look": {
+  "pictures": {
+   "kind": "group",
+   "fields": {
+    "sticker": {
+     "kind": "file",
+     "ask": "What has somebody stuck on your box?",
+     "of": "picture"
+    },
+    "sticker2": {
+     "kind": "file",
+     "ask": "And another one?",
+     "of": "picture"
+    }
+   }
+  },
+  "swaps": {
+   "kind": "group",
+   "fields": {
+    "metal": {
+     "kind": "choice",
+     "ask": "Green, or painted grey and screwed to a wall?",
+     "label": "The box",
+     "options": [
+      {
+       "name": "green",
+       "label": "Green"
+      },
+      {
+       "name": "grey",
+       "label": "Grey, screwed to a wall"
+      }
+     ],
+     "default": "green"
+    }
+   }
+  }
+ },
+ "starts": [
+  "people"
+ ],
+ "about": [
+  "words/name",
+  "people"
+ ],
+ "bound": [],
+ "recipes": [
+  {
+   "as": "cards",
+   "to": "people",
+   "takes": "list",
+   "least": 1,
+   "most": 60,
+   "map": {
+    "name": "name",
+    "say": "note",
+    "when": "when",
+    "price": "price",
+    "to": "link",
+    "picture": "picture",
+    "off": "off"
+   },
+   "long": {
+    "name": 40,
+    "say": 80,
+    "when": 20,
+    "price": 12
+   }
+  },
+  {
+   "as": "links",
+   "to": "people",
+   "takes": "links",
+   "least": 1,
+   "most": 60,
+   "map": {
+    "name": "name",
+    "say": "note",
+    "to": "link"
+   },
+   "long": {
+    "name": 40,
+    "say": 80
+   }
+  },
+  {
+   "as": "title",
+   "to": "words/title",
+   "takes": "text",
+   "long": {
+    "title": 14
+   }
+  },
+  {
+   "as": "sticker",
+   "to": "pictures/sticker",
+   "takes": "cut"
+  }
+ ],
+ "adds": [
+  "slips",
+  "asks",
+  "struck"
+ ],
+ "ideas": [
+  "the same box as a recipe index: each word a dish, the card says whose it is and what goes wrong",
+  "a bus-stop rolodex of who has a van on Saturdays",
+  "a doctor's waiting-room version with tear-off slips"
+ ],
+ "why": "",
+ "bytes": 650511
+}

@@ -62,7 +62,7 @@ export function Frame(props: FrameProps) {
   const filled = resolve(page, thing, record);
   const fill = isObject(filled) ? filled : {};
   const look = isObject(thing.look) ? thing.look : {};
-  const [ground, paper, ink] = page.look.colours;
+  const [ground, , ink] = page.look.colours;
   const zone = page.facts.hours?.zone;
   const now: Now = {
     fill,
