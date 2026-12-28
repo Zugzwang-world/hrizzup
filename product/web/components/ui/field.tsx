@@ -1,48 +1,52 @@
-import { type InputHTMLAttributes, type TextareaHTMLAttributes, useId } from 'react';
+import { useId } from 'react';
+import styles from './ui.module.css';
 
-type Shared = {
+/**
+ * One line to fill in: its question on top, what helps under it, what is wrong in place of the help. `Field` works in a form on the
+ * server as it is, and under a `'use client'` parent with `value` and `onChange`.
+ */
+export function Field({
+  label,
+  help,
+  wrong,
+  big = false,
+  before,
+  className,
+  id,
+  ...input
+}: {
   label: string;
-  /** What went wrong, in plain words. */
-  wrong?: string;
-  hint?: string;
-};
-export type FieldProps = Omit<InputHTMLAttributes<HTMLInputElement>, 'id'> & Shared;
-export type TextAreaProps = Omit<TextareaHTMLAttributes<HTMLTextAreaElement>, 'id'> & Shared;
-
-export function Field({ label, wrong, hint, ...rest }: FieldProps) {
-  const id = useId();
+  help?: React.ReactNode;
+  wrong?: React.ReactNode;
+  /** The one question of a screen. */
+  big?: boolean;
+  /** Fixed words in front of what is typed, such as an address. */
+  before?: string;
+  className?: string;
+} & Omit<React.ComponentPropsWithRef<'input'>, 'className'>) {
+  const made = useId();
+  const at = id ?? made;
+  const under = wrong || help;
   return (
-    <div>
-      <label htmlFor={id}>{label}</label>
-      <input
-        {...rest}
-        id={id}
-        aria-invalid={wrong ? true : undefined}
-        aria-describedby={`${id}-says`}
-      />
-      <p id={`${id}-says`}>{wrong ?? hint}</p>
-    </div>
-  );
-}
-
-/** Words of more than one line. With `maxLength` it says how many letters are left, from 80 per cent on. */
-export function TextArea({ label, wrong, hint, ...rest }: TextAreaProps) {
-  const id = useId();
-  const used = String(rest.value ?? '').length;
-  const left =
-    rest.maxLength !== undefined && used >= rest.maxLength * 0.8
-      ? `${rest.maxLength - used} letters left`
-      : undefined;
-  return (
-    <div>
-      <label htmlFor={id}>{label}</label>
-      <textarea
-        {...rest}
-        id={id}
-        aria-invalid={wrong ? true : undefined}
-        aria-describedby={`${id}-says`}
-      />
-      <p id={`${id}-says`}>{wrong ?? left ?? hint}</p>
+    <div className={[styles.field, big && styles.big, className].filter(Boolean).join(' ')}>
+      <label htmlFor={at} className={styles.question}>
+        {label}
+      </label>
+      <span className={styles.line}>
+        {before && <span className={styles.before}>{before}</span>}
+        <input
+          autoComplete="off"
+          {...input}
+          id={at}
+          aria-invalid={wrong ? true : undefined}
+          aria-describedby={under ? `${at}-under` : undefined}
+        />
+      </span>
+      {under && (
+        <p id={`${at}-under`} className={wrong ? styles.wrong : styles.help} aria-live="polite">
+          {under}
+        </p>
+      )}
     </div>
   );
 }

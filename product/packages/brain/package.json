@@ -1,19 +1,15 @@
 {
   "name": "@hrizzup/brain",
   "private": true,
-  "description": "The brain: what fits what, what to suggest next, and in which order. It has no score for beauty. No import from the website.",
+  "description": "The brain: what we know about how pages are put together, and the plain code that turns it into ideas. It never calls a model, never judges beauty and never holds a person's words or pictures. CHARTER.md says what it may know, how it learns and how that is undone; the tests hold it to every line.",
   "type": "module",
-  "sideEffects": false,
   "exports": {
-    ".": "./src/index.ts"
+    ".": "./src/index.ts",
+    "./learn": "./src/learn/index.ts"
   },
   "scripts": {
     "typecheck": "tsc --noEmit",
     "test": "vitest run"
-  },
-  "dependencies": {
-    "@hrizzup/page": "workspace:*",
-    "zod": "^4.6.7"
   },
   "devDependencies": {
     "@hrizzup/tsconfig": "workspace:*",

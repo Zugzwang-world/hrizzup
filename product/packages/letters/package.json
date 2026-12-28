@@ -1,26 +1,24 @@
 {
   "name": "@hrizzup/letters",
   "private": true,
-  "description": "Titles made of paint, bulbs or cut paper, drawn as a picture with the real text beneath.",
+  "description": "Titles made of paint, light bulbs, cut paper, glitter: any line of words as a drawing (SVG), worked out by plain code on the server or in the browser, with the outlines of twelve open typefaces.",
   "type": "module",
-  "sideEffects": false,
   "exports": {
-    ".": "./src/index.tsx"
+    ".": "./src/index.ts"
+  },
+  "imports": {
+    "#files": {
+      "browser": "./src/files.browser.ts",
+      "default": "./src/files.ts"
+    }
   },
   "scripts": {
     "typecheck": "tsc --noEmit",
     "test": "vitest run"
   },
-  "peerDependencies": {
-    "react": "^19.3.0"
-  },
   "devDependencies": {
     "@hrizzup/tsconfig": "workspace:*",
     "@types/node": "^24.10.0",
-    "@types/react": "19.3.0",
-    "@types/react-dom": "19.3.0",
-    "react": "19.3.0",
-    "react-dom": "19.3.0",
     "typescript": "6.0.3",
     "vitest": "^5.0.0"
   }

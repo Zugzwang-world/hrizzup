@@ -178,13 +178,6 @@ importers:
         version: 5.0.5(@opentelemetry/api@1.10.0)(@types/node@24.19.2)(happy-dom@21.0.4)(vite@8.3.5(@types/node@24.19.2)(jiti@2.7.0)(terser@5.51.2))
 
   product/packages/brain:
-    dependencies:
-      '@hrizzup/page':
-        specifier: workspace:*
-        version: link:../page
-      zod:
-        specifier: ^4.6.7
-        version: 4.6.7
     devDependencies:
       '@hrizzup/tsconfig':
         specifier: workspace:*
@@ -301,18 +294,6 @@ importers:
       '@types/node':
         specifier: ^24.10.0
         version: 24.19.2
-      '@types/react':
-        specifier: 19.3.0
-        version: 19.3.0
-      '@types/react-dom':
-        specifier: 19.3.0
-        version: 19.3.0(@types/react@19.3.0)
-      react:
-        specifier: 19.3.0
-        version: 19.3.0
-      react-dom:
-        specifier: 19.3.0
-        version: 19.3.0(react@19.3.0)
       typescript:
         specifier: 6.0.3
         version: 6.0.3
@@ -366,40 +347,22 @@ importers:
 
   product/packages/remix:
     dependencies:
-      '@hrizzup/brain':
-        specifier: workspace:*
-        version: link:../brain
       '@hrizzup/letters':
         specifier: workspace:*
         version: link:../letters
-      '@hrizzup/page':
-        specifier: workspace:*
-        version: link:../page
-      '@hrizzup/shelf':
-        specifier: workspace:*
-        version: link:../shelf
       zod:
         specifier: ^4.6.7
         version: 4.6.7
     devDependencies:
+      '@hrizzup/core':
+        specifier: workspace:*
+        version: link:../core
       '@hrizzup/tsconfig':
         specifier: workspace:*
         version: link:../tsconfig
       '@types/node':
         specifier: ^24.10.0
         version: 24.19.2
-      '@types/react':
-        specifier: 19.3.0
-        version: 19.3.0
-      '@types/react-dom':
-        specifier: 19.3.0
-        version: 19.3.0(@types/react@19.3.0)
-      react:
-        specifier: 19.3.0
-        version: 19.3.0
-      react-dom:
-        specifier: 19.3.0
-        version: 19.3.0(react@19.3.0)
       typescript:
         specifier: 6.0.3
         version: 6.0.3

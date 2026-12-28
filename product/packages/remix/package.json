@@ -1,9 +1,8 @@
 {
   "name": "@hrizzup/remix",
   "private": true,
-  "description": "Remixing: every move, dial, look and mix as a function from a page to steps.",
+  "description": "Remixing a page with plain code: colours that always stay readable, looks taken apart into layers, the moves, the dials, pouring, four ideas, the deck. Every function gives steps, never a changed page.",
   "type": "module",
-  "sideEffects": false,
   "exports": {
     ".": "./src/index.ts"
   },
@@ -12,22 +11,13 @@
     "test": "vitest run"
   },
   "dependencies": {
-    "@hrizzup/brain": "workspace:*",
     "@hrizzup/letters": "workspace:*",
-    "@hrizzup/page": "workspace:*",
-    "@hrizzup/shelf": "workspace:*",
     "zod": "^4.6.7"
   },
-  "peerDependencies": {
-    "react": "^19.3.0"
-  },
   "devDependencies": {
+    "@hrizzup/core": "workspace:*",
     "@hrizzup/tsconfig": "workspace:*",
     "@types/node": "^24.10.0",
-    "@types/react": "19.3.0",
-    "@types/react-dom": "19.3.0",
-    "react": "19.3.0",
-    "react-dom": "19.3.0",
     "typescript": "6.0.3",
     "vitest": "^5.0.0"
   }

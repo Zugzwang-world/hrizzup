@@ -1,43 +1,67 @@
 'use client';
 
-import { type ReactNode, type SyntheticEvent, useEffect, useRef } from 'react';
+import { useEffect, useId, useLayoutEffect, useRef } from 'react';
+import { Button } from './button.tsx';
+import styles from './ui.module.css';
 
-export type DialogProps = {
+/**
+ * A question that stops everything. Only for throwing away and for handing over: whatever can be taken back is done at once and
+ * says so in a `Toast` with "Undo" instead.
+ */
+export function Dialog({
+  open,
+  onClose,
+  title,
+  act,
+  children,
+  keep = 'Keep it',
+}: {
   open: boolean;
-  title: string;
   onClose: () => void;
-  children?: ReactNode;
-};
-export type DrawerProps = DialogProps;
-
-/** The browser's own dialog: it keeps the focus inside, closes on Escape and gives the focus back. */
-function Box({ open, title, onClose, children, sort }: DialogProps & { sort: string }) {
+  title: string;
+  /** What happens, as the button says it: "Throw it away". */
+  act: { says: string; do: () => void; kind?: 'main' | 'stop'; wait?: boolean };
+  children?: React.ReactNode;
+  /** The word for leaving things as they are. */
+  keep?: string;
+}) {
   const box = useRef<HTMLDialogElement>(null);
+  const name = useId();
+
   useEffect(() => {
-    if (open && !box.current?.open) box.current?.showModal();
-    if (!open && box.current?.open) box.current.close();
+    const dialog = box.current;
+    if (!dialog) return;
+    if (open && !dialog.open) dialog.showModal();
+    if (!open && dialog.open) dialog.close();
   }, [open]);
-  const cancel = (event: SyntheticEvent) => {
-    event.preventDefault();
-    onClose();
-  };
+
+  // One that is taken away while it is open is closed first, so the focus goes back to where it came from.
+  useLayoutEffect(() => {
+    const dialog = box.current;
+    return () => dialog?.close();
+  }, []);
+
   return (
-    <dialog ref={box} data-sort={sort} aria-label={title} onCancel={cancel}>
-      <h2>{title}</h2>
-      {children}
-      <button type="button" onClick={onClose}>
-        Close
-      </button>
+    <dialog
+      ref={box}
+      aria-labelledby={name}
+      className={styles.dialog}
+      onCancel={(event) => {
+        if (event.target !== event.currentTarget) return;
+        event.preventDefault();
+        onClose();
+      }}
+    >
+      <h2 id={name}>{title}</h2>
+      {children && <div className={styles.dialogSays}>{children}</div>}
+      <div className={styles.dialogActs}>
+        <Button kind="plain" onClick={onClose}>
+          {keep}
+        </Button>
+        <Button kind={act.kind ?? 'stop'} onClick={act.do} wait={act.wait ?? false}>
+          {act.says}
+        </Button>
+      </div>
     </dialog>
   );
-}
-
-/** Comes in from below on a phone and from the side on a laptop. */
-export function Drawer(props: DrawerProps) {
-  return <Box {...props} sort="drawer" />;
-}
-
-/** Only for throwing something away or handing it over. */
-export function Dialog(props: DialogProps) {
-  return <Box {...props} sort="dialog" />;
 }

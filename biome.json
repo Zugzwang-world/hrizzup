@@ -13,6 +13,8 @@
       "!product/packages/elements/kit/*/*/v*",
       "!product/packages/elements/src/generated/*/*/*.css.ts",
       "!product/packages/elements/src/generated/index.ts",
+      "!product/packages/letters/src/sets",
+      "!product/packages/brain/src/knowledge/elements.ts",
       "infra/supabase/package.json",
       "infra/supabase/tsconfig.json",
       "infra/supabase/vitest.config.ts",
