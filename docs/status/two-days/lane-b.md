@@ -41,5 +41,5 @@ The builder's two-day run, 28 to 30 December 2026. This lane is what a person bu
 
 ## Open
 
-- The invented page `/sandbox/remix` (lane D's) is close to its load budget; it warned twice today.
+- The invented page `/sandbox/remix` (lane D's) went over its load budget on #267. It begins with one example instead of two now, which saves 60 KB of typefaces and a picture; the others come with "More examples", as before.
 - A page with an element loads about 35 KB more, most of it the frame's rules for messages. They could wait until the element wakes (lane C's).
