@@ -1,6 +1,7 @@
 'use client';
 
 import type { Look as LookType } from '@hrizzup/page';
+import { faceOf } from '@/components/remix/type.ts';
 import { Pick } from '@/components/ui/pick.tsx';
 import { says } from '@/content/words/studio.ts';
 import { useDesk } from './desk.ts';
@@ -13,6 +14,7 @@ const TEXTS = Object.keys(says.look.texts) as LookType['text'][];
 /** How the whole page looks: its five colours and its letters. Lane D's dials and grounds join here. */
 export function Look() {
   const { page, step } = useDesk();
+  const [ground, , words] = page.look.colours;
   return (
     <div className={fieldStyles.all}>
       <fieldset className={fieldStyles.colours}>
@@ -28,7 +30,19 @@ export function Look() {
         label={says.look.written}
         name="look-text"
         value={[page.look.text]}
-        items={TEXTS.map((id) => ({ id, says: says.look.texts[id] }))}
+        shape="small"
+        items={TEXTS.map((id) => ({
+          id,
+          says: says.look.texts[id],
+          picture: (
+            <span
+              className={styles.face}
+              style={{ fontFamily: faceOf(id).family, backgroundColor: ground, color: words }}
+            >
+              Aa
+            </span>
+          ),
+        }))}
         onChange={([to]) =>
           to &&
           step({ ops: [{ do: 'set', at: 'look/text', to }], says: 'Changed the page’s letters' })
