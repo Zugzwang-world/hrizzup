@@ -24,8 +24,8 @@ For the builder and the reviewer. The promises are in [CHARTER.md](../../product
 
 ```ts
 // @hrizzup/brain/learn. Pure, on the server.
-export function digest(page: PageLike, how: { steps: StepLike[]; mine: number; shelf: ShelfLike; only?: string[] }): Digest;
-type StepLike = { n: number; who: 'hand' | 'code' | 'ai'; name: string; ops: Op[]; undoes?: number; at: string };
+export function digest(page: PageLike, how: { whole: PageLike; steps: StepLike[]; mine: number; shelf: ShelfLike; only?: string[] }): Digest;
+type StepLike = { n: number; by: { who: 'hand' | 'code' | 'ai'; name?: string }; ops: Op[]; undoes?: number; at: string };   // the page package's Step
 type By = 'hand' | 'idea' | 'other';
 type Digest = {
   v: 1; life: Goes[];                                       // up to three, the main one first
@@ -38,11 +38,11 @@ type Digest = {
 type Listed = 'dated' | 'priced' | 'counted' | 'sounding' | 'pictured' | 'linked' | 'noted' | 'plain';
 ```
 
-1. `page` is `shown(version, mainLink)`; `steps`, oldest first; `mine`, its present owner's first step (0, or the one after it changed hands); `only`, a remix's things.
-2. **Whose step:** before `mine`, `other`; else `hand` is `hand`, `code` named `idea` is `idea`, the rest is `other`. A step taken back never happened, nor did its undo (read from the newest). What no step tells is `other`.
-3. **`in`:** the later of who put the thing in this band and who gave the band its way. **`next`:** the later of who placed it and who placed the thing before it in the band. **`opens`:** the later of who placed the first thing and who placed its band.
-4. **`list`:** what at least half its items have, the first that holds in the order above. **`was`, `swap`:** the last change to another kind.
-5. **`life`** never holds "love" or "luck and belief". **`far`:** the thing's parts of life, without those two, are two steps or more from `life`; 0 when either is empty.
+1. `page` is `shown(version, mainLink)`, **without the shelf**; `whole`, that version itself, asked for one thing: which list a thing is filled from, since `shown` writes most lists into their things (without it no digest would hold `list` or `pour`). `steps`, oldest first; `mine`, its present owner's first step (0, or the one after it changed hands); `only`, a remix's things.
+2. **Whose step:** before `mine`, `other`; else `hand` is `hand`, `code` named `idea` is `idea`, the rest is `other`. A step taken back never happened, nor did its undo (read from the newest). What no step tells is `other`, and so is what a step changes that sets a whole list at once: a page chosen, or an earlier version brought back, puts nothing beside anything by hand.
+3. **`in`:** the later of who put the thing in this band and who gave the band its way. **`next`:** the later of who placed it and who placed the thing before it in the band. **`opens`:** the later of who placed the first thing and who placed its band. In a remix nobody opened anything, and there is no `next` where something between two things stayed behind.
+4. **`list`:** what at least half of the lines it shows have, the first that holds in the order above. **`pour`:** the later of who poured it in and who made the thing this kind. **`was`, `swap`:** the last change to another kind. Parts with nothing in them are left out; the front page comes first.
+5. **`life`** comes from what a visitor reads: the page's line, its short texts (up to 80 letters) and its elements, never from what somebody told us they love, which stands on no page (2.7). It never holds "love" or "luck and belief". **`far`:** the thing's parts of life, without those two, are two steps or more from `life`; 0 when either is empty.
 6. **`own`:** things, list items and facts on the page that a `hand` step touched. **`minutes`:** from the owner's first step to their last.
 
 ## 3. The store
@@ -59,7 +59,7 @@ create index on brain.records (place) where place is not null;
 create table brain.refusals (day date, why text, times integer not null, primary key (day, why));
 create table brain.versions (number integer primary key, made_at timestamptz not null, passed boolean not null,
   stale boolean not null default false, knowledge jsonb, report jsonb);        -- at most 64 KB and 256 KB
-create table brain.struck (way text primary key check (way ~ '^[a-z0-9-]{3,48}$'), at timestamptz not null);
+create table brain.struck (way text primary key check (way ~ '^[a-z0-9-]{2,48}$'), at timestamptz not null);
 
 -- Granted to hrizzup_app, the site's role inside a transaction that carries the person's claims:
 brain.offer(kind text, who uuid, thing text, digest jsonb, place text) returns jsonb    -- {in: true} or {in: false, why}
@@ -105,12 +105,12 @@ type Word = Kind | Listed;                                  // a thing's word: i
 type LearntWay = [verb: 'beside' | 'first' | 'band' | 'pour' | 'swap', a: Word, b: Word | Way | '', far: 0 | 1, home: Goes[]];
 type Knowledge = { ways: LearntWay[]; dose: Record<string, number>; reach: 1 | 2 };   // loading skips what it doesn't know
 type Report = { records: number; ones: number; ways: { id: string; ones: number; lives: number; days: number; dose: number }[];
-                apart: number[]; reach: 1 | 2; why: string[] };                       // counts in fives, nothing under five ones
-export function toPattern(way: LearntWay): Pattern;         // id: `<verb>-<hash of verb|a|b|far in 8 hex>`, so a strike holds
-// @hrizzup/brain. Pattern loses kept, tried, people, kinds, state, since. Need gains a: 'thing' with kind; a page's Found has its card.
+                apart: number[]; reach: 1 | 2; why: string[] };                       // counts in fives (3 lives as 3), nothing under five ones
+export function toPattern(way: LearntWay): Pattern | null;  // null: never an idea. id: `<verb>-<hash of verb|a|b|far in 8 hex>`, so a strike holds
+// @hrizzup/brain. Pattern loses kept, tried, people, kinds, state, since; it gains far, and or: the same idea in other forms. Need gains a: 'thing' with word.
 type Learnt = { version: number; ways: LearntWay[]; dose: Record<string, number>; reach: 1 | 2; struck: string[] };
-export function open(page: PageLike, shelf?: ShelfLike): Open;                        // suggest() is choose(open(page)), under 50 ms
-export function choose(from: Open, learnt: Learnt, seed: string, n: number): Idea[];
+export function open(page: PageLike, asked?: { shelf?; today? }, taste?: Taste): Open;  // suggest() is choose(open(page)): about 1 ms
+export function choose(from: Open, taste?: Taste, n?: number, asked?: Asked): Idea[];  // asked.learnt, asked.seed
 ```
 
 **4.1 Counting.** O people did a way, E is what chance alone would bring.
@@ -126,11 +126,11 @@ export function choose(from: Open, learnt: Learnt, seed: string, n: number): Ide
 `far` when one of its things is far, never for `band` and `swap`; far and near count apart. Other verbs come from our study only.
 
 1. A page where the way also stands by `idea` or `other` is left out of both sides. For `beside` and `band` the chance is then h ÷ (h + 1 − a): h by hand, a for all places, each at most 1.
-2. **Ones:** records with the same voice or crowd, or copies (eight ways by hand or more on both, 90 per cent shared), are one. It did a way if any record did; its chance is 1 − Π(1 − p). In a share it counts each pair once.
-3. **Weight** is 1. When a page's mean distance to its five nearest is in the top quarter (from 40 pages on), its one weighs `clamp((B + m) ÷ (10 − k), 1, 2)`, 2 from k = 10: m others and k such ones did the way; B is 20 for a written way, else 0. So nobody is above a tenth.
+2. **Ones:** records with the same voice or crowd, or copies (eight ways by hand or more on both, 90 per cent shared), are one. It did a way if any record did; its chance is 1 − Π(1 − p). In a share it counts each pair once. The very same page twice within one is one throw.
+3. **Weight** is 1. When a page's mean distance to its five nearest is in the top quarter (from 40 pages on), its one weighs `clamp((B + m) ÷ (10 − k), 1, 2)`, 2 from k = 10: m others and k such ones did the way; B is 20 for a written way, else 0. So nobody is above a tenth. Each one's newest page speaks for them here and in 4.4 (records of one day in the order of a hash).
 4. **Distance:** half the share of kinds, list words and band ways two pages don't have in common, half the mean difference of their five measures.
 
-**4.2 A new way goes on** with 10 ones, 3 main parts of life and 5 days; `O ≥ 1.5 E` and `O ln(O ÷ E) − (O − E) ≥ ln 1000`, without weights; not struck; made by no written pattern. At most 100, the least likely first. `home`: up to three parts of life with five ones or more each. Tried: chance brings none among 50 to 3,000 people; a habit of four in ten shows at 200 people (common things) to 800 (rare).
+**4.2 A new way goes on** with 10 ones, 3 main parts of life and 5 days; `O ≥ 1.5 E` and `O ln(O ÷ E) − (O − E) ≥ ln 1000`, without weights; not struck; made by no written pattern. At most 100, the least likely first. `home`: up to three parts of life with five ones or more each; none when these are fewer than half of all, since it is at home everywhere then. Tried: chance brings none among 50 to 3,000 people; a habit of four in ten shows at 200 people (common things) to 800 (rare).
 
 **4.3 Dose,** with weights: `clamp((O + 5) ÷ (E + 5) × kept × min(1, keptIdeas), 0.25, 3)`, each kept `(stayed + 17) ÷ (again + 20) ÷ 0.85`.
 
@@ -138,24 +138,27 @@ export function choose(from: Open, learnt: Learnt, seed: string, n: number): Ide
 - 5 is twenty people at a way's usual chance, one in four or five. (Tried, 300 people: ideas gain 33 per cent; with 20 in its place, 19.)
 - A written pattern takes the geometric mean over `waysOf(pattern)`: carried out on the panel, read by `digest`. None: 1. Trust 5: never below 1 before the brake.
 
-**4.4 Reach:** the newest 200 pages in four windows of 50. If the mean distance falls by 1 per cent or more three times running, 2, else 1.
+**4.4 Reach:** the newest 200 pages in four windows of 50. If the mean distance falls by 1 per cent or more three times running, 2, else 1. `why` says so.
 
-**4.5 From a way to an idea,** with one table of nouns ("a map", "a list with days"). Stage 3 with `far`, else 2. The idea is a far one with `far`, or when every `home` is two steps or more from the page.
+**4.5 From a way to an idea,** with one table of nouns ("a map", "something on paper"). Stage 3 with `far`, else 2. The idea is a far one with `far`, or when every `home` is two steps or more from the page.
 
 | Way | When | Does | Says; why |
 |---|---|---|---|
-| `beside` | One alone, the other elsewhere | `next` | "Put {b} next to {a}."; "{a} stands alone." |
-| `beside` | One alone, the other missing | Asks for words, a picture, a list, a link or people; else `piece` | "Give {a} company: a map."; the same |
-| `first` | Not in the first band | `up` | "Let {a} open the page."; "{first} comes first now." |
-| `band` | In a band of another way | `way` | "Show {a} as a strip."; "It stands in a grid now." |
-| `pour` | A list like this, in no such kind | `piece`, `pour` | "Pour {list} into a clock."; "{list} is full of days." |
+| `beside` | One alone, the other elsewhere | `next` | "Put {b} next to {a}."; "Nothing lies beside {a} yet." |
+| `beside` | One alone, the other a list in the drawer | Shows it there | "Put “{list}” next to {a}."; "Nobody can see “{list}” yet, and …" |
+| `beside` | One alone, the other missing | Asks for words, a picture, a list, a link or people; else `piece` | "Give {a} company: a map, {piece}."; the same |
+| `first` | On the front page, not first | `up` | "Let {a} open the page."; "Now the page opens with {now}." |
+| `band` | In a band of another way, never for `free` | `way`; `own` for one thing alone | "Show {a} as a strip."; "That part of the page is a grid now." |
+| `pour` | A list like this, in no piece yet | `piece`, `pour` | "Pour “{list}” into a clock: {piece}."; "“{list}” is full of days." |
 | `swap` | Never an idea | Lifts that kind in `concepts()` | |
 
-**4.6 Choosing:** the weight is dose × fit × rarity, where rarity comes from how many of the panel's pages a move fits (`knowledge/book/common.ts`), so a move that fits everybody comes last. What somebody told us and nobody can see yet comes first, eight to one. Of every four, where the page has them: two ask, one is far (two at reach 2), at most one is learnt, since its line is plainer.
+A whole page and a background are never an idea either.
 
-**4.7 The brake:** the panel is 24 invented pages (eight parts of life, three sizes) × 8 seeds × 4 ideas. A pattern above 8 per cent has its dose multiplied by (0.08 ÷ share)³, up to 12 rounds (tried: five for 40 patterns, none for 120). Without records this gives the doses in `NOTHING_LEARNT`.
+**4.6 Choosing:** the weight is dose × fit × rarity, where rarity comes from how many of the panel's pages a move fits (`knowledge/book/common.ts`), so a move that fits everybody comes last. What somebody told us and nobody can see yet comes first, eight to one. Of every four, where the page has them: two ask, one is far (two at reach 2), at most one is learnt, since its line is plainer. A weight alone doesn't keep that (tried: 31 of the panel's 192 fours missed one), so each choice looks ahead: it is drawn again when the places left couldn't hold what is still missing.
 
-**4.8 The exam,** on the panel, fails when an idea can't be carried out or breaks a page, a line has a gap or a forbidden word, something struck comes up, two of a kind follow each other, a pattern passes 8 per cent, less than half ask, or no far one comes where there is one. It fails too below 95 per cent of what the written book alone reaches (never the last version, or it could slide) in needs met, as each panel page lists them, in different patterns shown, or in the mean distance of the pages after their ideas. The console draws its examples on these pages.
+**4.7 The brake:** the panel is 24 invented pages (eight parts of life, three sizes) × 8 seeds × 4 ideas. A pattern above 8 per cent has its dose multiplied by (0.08 ÷ share)³, up to 12 rounds (tried: five for 40 patterns, none for 120). Without records no written pattern passes 5.3 per cent, so `NOTHING_LEARNT` holds no doses.
+
+**4.8 The exam,** on the panel, fails when an idea can't be carried out or breaks a page, a line has a gap or a forbidden word, something struck comes up, two of a kind follow each other, a pattern passes 8 per cent, less than half ask, or no far one comes where there is one. It fails too below 95 per cent of what the written book alone reaches at the same reach (never the last version, or it could slide) in needs met among the first eight ideas, as each panel page lists them, in different patterns shown, or in the mean distance of the pages after their ideas. The console draws its examples on these pages. The written book meets 63 needs there, so losing four fails: tried, 5 of 28 versions with a single new way did, narrowly, since its ideas take a place. The old version stays, and the next day's sits the exam again.
 
 ## 5. Running it
 
@@ -206,7 +209,7 @@ export function choose(from: Open, learnt: Learnt, seed: string, n: number): Ide
 | 2.4 | D: no id or address in any row or answer; the site's role reads no table |
 | 2.5 | W: only publishing and a remix's yes call `offer` |
 | 2.6 | D: no body names another schema; the site's role runs exactly nine functions |
-| 2.7 | Each line of `tasteOf` names its source; crossed out, ideas change, digests don't |
+| 2.7 | Each line of `tasteOf` names its source; crossed out, ideas change; what somebody loves changes no digest |
 | 3.1 | No field called score, rank, top or best |
 | 3.2 | `fits` answers `fits` and four codes only |
 | 3.3 | Forbidden phrases; no `why` shows where it is false |
@@ -224,7 +227,7 @@ export function choose(from: Open, learnt: Learnt, seed: string, n: number): Ide
 | 5.4 | One spoilt book for each fault fails, and says why. D: `not yet` within a day; a failed version never lives |
 | 5.5 | The report says what each way stands on. D: after somebody leaves, `learn_begin` answers the bytes of a store they never entered |
 | 5.6 | D: held until go on; a stale version is refused |
-| 6.1 | Four different ideas, one far; none for a finished page |
+| 6.1 | Four different ideas, one far; none once everything left was shown or refused (no page we could build empties the book by itself: at least three questions stay) |
 | 6.2 | At most 8 per cent, also after 3,000 who all do the same; never two verbs in a row |
 | 6.3 | Nine people, one unlike, aren't ten; weights follow 4.1 |
 | 6.4 | Three falls reach further; two, or a wobble, don't |

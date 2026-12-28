@@ -1,8 +1,9 @@
 import type { Op, PageLike } from '../page.ts';
 
 /**
- * The smallest thing that can carry steps out, for the tests only: it follows the shared step format to
- * the letter and throws at the first step that doesn't fit the page. The builder has its own.
+ * The smallest thing that can carry steps out: the exam looks at pages after their ideas, and the tests
+ * use it too. It follows the shared step format to the letter and throws at the first step that doesn't
+ * fit the page. The builder has its own, which never throws.
  */
 type Any = Record<string, unknown> | unknown[];
 

@@ -2,9 +2,12 @@ import { apart, stepsApart } from './card.ts';
 import { chance, draw } from './chance.ts';
 import { cardFor } from './knowledge/cards.ts';
 import type { Json, ListLike, Op, PageLike, ShelfLike, Way } from './page.ts';
+import type { Learnt } from './pattern.ts';
 import { pointer, recipeFor } from './pour.ts';
 import { cardOfThing, poursIn, see } from './see.ts';
 import type { Card, Concept } from './types.ts';
+import { wayId } from './ways.ts';
+import type { Kind } from './words.ts';
 
 type Plain = {
   is: string;
@@ -117,7 +120,13 @@ function holdsWhat(fill: Json, page: PageLike): Set<Plain['needs']> {
 export function concepts(
   thingId: string,
   page: PageLike,
-  more: { shelf?: ShelfLike; seed?: string; shown?: readonly string[]; n?: number } = {},
+  more: {
+    shelf?: ShelfLike;
+    seed?: string;
+    shown?: readonly string[];
+    n?: number;
+    learnt?: Learnt;
+  } = {},
 ): Concept[] {
   const thing = page.things.find((one) => one.id === thingId);
   if (!thing) return [];
@@ -193,6 +202,13 @@ export function concepts(
   const n = more.n ?? 4;
   const life = seen.card;
   const isFar = (card: Card) => card.goes.length > 0 && stepsApart(card, life) >= 2;
+  // What people swap this kind of thing for comes up more often, never alone.
+  const lifts = new Map<Kind, number>();
+  for (const way of more.learnt?.ways ?? []) {
+    const [verb, from, to] = way;
+    if (verb !== 'swap' || from !== now.kind || more.learnt?.struck.includes(wayId(way))) continue;
+    lifts.set(to as Kind, Math.max(1, more.learnt?.dose[wayId(way)] ?? 1));
+  }
   const chosen: Able[] = [];
   while (chosen.length < n) {
     const wantsFar = chosen.length === n - 1 && !chosen.some((one) => isFar(one.card));
@@ -203,7 +219,7 @@ export function concepts(
         const sameKind = chosen.some((c) => c.kind === kind) ? 0.02 : 1;
         const steps = card.goes.length ? stepsApart(card, life) : 1;
         const near = wantsFar ? (isFar(card) ? 1 : 0.01) : 3 ** -Math.min(3, steps);
-        return (0.05 + unlike) ** 3 * sameKind * near;
+        return (0.05 + unlike) ** 3 * sameKind * near * (lifts.get(kind) ?? 1);
       },
       next,
     );
