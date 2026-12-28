@@ -45,7 +45,7 @@ export function draw<T>(
 const LETTERS = 'abcdefghijklmnopqrstuvwxyz0123456789';
 
 /** A new id in the builder's shape: 't_' and eight letters or digits. */
-export function newId(sort: 't' | 'b' | 'l' | 'i' | 'r', next: () => number = Math.random): string {
+export function newId(sort: 't' | 'b' | 'l' | 'i' | 'r', next: () => number): string {
   let id = `${sort}_`;
   for (let i = 0; i < 8; i += 1) id += LETTERS[Math.floor(next() * LETTERS.length)];
   return id;
