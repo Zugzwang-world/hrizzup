@@ -1,4 +1,4 @@
-import { type Json, newId, type Op, type Page, type Thing } from '@hrizzup/page';
+import type { Json, Op, Page, Thing } from '@hrizzup/page';
 import { embedAt } from '@hrizzup/shelf';
 import { asLink } from './links.ts';
 import type { Field, Fields, Rec } from './records.ts';
@@ -20,11 +20,14 @@ export const isItsOwn = (value: string): boolean =>
 const plain = (value: unknown): unknown =>
   isGroup(value) ? (value.say ?? value.name ?? value.to ?? value.file) : value;
 
-/** An example's line keeps its name: by it the element knows its own line again, with whatever it has beside the words. */
-const nameOf = (one: unknown, taken: ReadonlySet<string>): string => {
+/**
+ * An example's line keeps its name: by it the element knows its own line again, with whatever it has beside the words. One without
+ * a name is called by its place, so that it is still known as an example the next time the page is opened.
+ */
+const nameOf = (one: unknown, at: number, taken: ReadonlySet<string>): string => {
   const id = isGroup(one) ? one.id : undefined;
   const good = typeof id === 'string' && /^[\w-]{1,24}$/.test(id) && !taken.has(id);
-  return good ? id : newId('item');
+  return good ? id : `example-${at + 1}`;
 };
 
 /** One value as its field would hold it. What doesn't fit, or says nothing, is left out. */
@@ -37,11 +40,11 @@ function read(field: Field, value: unknown): Json | undefined {
   if (field.kind === 'list') {
     if (!Array.isArray(value)) return undefined;
     const names = new Set<string>();
-    const lines = value.slice(0, field.max).flatMap((one): Json[] => {
+    const lines = value.slice(0, field.max).flatMap((one, at): Json[] => {
       const line = read(field.of, one);
       if (line === undefined) return [];
       if (!isGroup(line)) return [line];
-      const id = nameOf(one, names);
+      const id = nameOf(one, at, names);
       names.add(id);
       return [{ ...line, id }];
     });

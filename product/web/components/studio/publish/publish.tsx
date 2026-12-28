@@ -119,6 +119,17 @@ export function Publish({
     if (wrong) why.current?.scrollIntoView({ block: 'center' });
   }, [wrong]);
 
+  // Whoever goes back to the page meanwhile isn't done with it: then nothing goes live behind their back.
+  const left = useRef(false);
+  useEffect(() => {
+    left.current = false;
+    return () => {
+      left.current = true;
+    };
+  }, []);
+  /** They know that a photo hasn't arrived: the next tap goes without it. */
+  const told = useRef(false);
+
   const go = async ({
     known = signed,
     replace = false,
@@ -133,8 +144,16 @@ export function Publish({
     setState('going');
     const draft = await opened();
     // What was changed a moment ago goes live too, and so does a photo that is still on its way.
-    await arrived(id);
+    const all = await arrived(id);
+    if (left.current) return;
+    if (!all && !told.current) {
+      told.current = true;
+      setState('still');
+      setWrong(words.without);
+      return;
+    }
     await draft.sync();
+    if (left.current) return;
     if (draft.live.saved !== 'yes') {
       setState('still');
       setWrong(says.lost);

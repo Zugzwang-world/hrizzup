@@ -90,6 +90,7 @@ export function Links({
             page={page}
             files={files}
             link={open}
+            off={behind?.off ?? false}
             back={() => go(null)}
             code={() => setHeld(open)}
           />

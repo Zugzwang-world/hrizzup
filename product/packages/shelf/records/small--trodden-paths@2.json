@@ -1,0 +1,257 @@
+{
+ "key": "small/trodden-paths",
+ "version": 2,
+ "plug": 1,
+ "small": true,
+ "name": "Where everybody walks",
+ "says": "Little lit houses in the snow, each one a page of yours. The broad path leads to the one everybody goes to.",
+ "group": "links and menus",
+ "suits": [
+  "photographer",
+  "village association",
+  "writer with old and new pages",
+  "school club",
+  "family",
+  "farm",
+  "shop with several doors"
+ ],
+ "job": [
+  "doors to my pages"
+ ],
+ "kind": "map",
+ "mood": [
+  "gentle",
+  "cozy"
+ ],
+ "colour": [
+  "white",
+  "blue"
+ ],
+ "goes": [
+  "sky and weather",
+  "travel and roads",
+  "home and family"
+ ],
+ "loud": "quiet",
+ "era": "today",
+ "does": "Press a house and boots walk there in the snow",
+ "remix": "all",
+ "size": {
+  "narrow": 0.467,
+  "wide": 1.778,
+  "turn": 820
+ },
+ "front": {
+  "file": "index.html"
+ },
+ "still": {
+  "narrow": "still-narrow.avif",
+  "wide": "still-wide.avif",
+  "small": "still-small.avif",
+  "big": "still-big.webp"
+ },
+ "fill": {
+  "pages": {
+   "kind": "list",
+   "ask": "Which pages or places of yours should people walk to? The one most people want comes first",
+   "need": true,
+   "max": 8,
+   "of": {
+    "kind": "group",
+    "fields": {
+     "name": {
+      "kind": "text",
+      "label": "What is on its board?",
+      "need": true,
+      "max": 44
+     },
+     "to": {
+      "kind": "link",
+      "label": "Where does its door lead?"
+     },
+     "say": {
+      "kind": "text",
+      "label": "A small note under it",
+      "max": 44
+     },
+     "when": {
+      "kind": "text",
+      "label": "When?",
+      "max": 20
+     },
+     "house": {
+      "kind": "choice",
+      "label": "Which house?",
+      "options": [
+       {
+        "name": "shed",
+        "label": "Shed"
+       },
+       {
+        "name": "hut",
+        "label": "Hut"
+       },
+       {
+        "name": "caravan",
+        "label": "Caravan"
+       },
+       {
+        "name": "garage",
+        "label": "Garage"
+       },
+       {
+        "name": "booth",
+        "label": "Telephone booth"
+       },
+       {
+        "name": "chapel",
+        "label": "Chapel"
+       },
+       {
+        "name": "cottage",
+        "label": "Cottage"
+       },
+       {
+        "name": "grey",
+        "label": "Grey house"
+       },
+       {
+        "name": "privy",
+        "label": "Privy"
+       }
+      ]
+     },
+     "walked": {
+      "kind": "number",
+      "label": "How many people came this week?",
+      "min": 0,
+      "max": 100000
+     },
+     "changed": {
+      "kind": "date",
+      "label": "When did you last change it?"
+     },
+     "off": {
+      "kind": "boolean",
+      "label": "Is it shut just now?"
+     }
+    }
+   }
+  },
+  "words": {
+   "kind": "group",
+   "fields": {
+    "found": {
+     "kind": "text",
+     "ask": "Where do you stand when nobody is waiting for you?",
+     "max": 40
+    },
+    "slate": {
+     "kind": "text",
+     "ask": "What is chalked on the board in the grass?",
+     "max": 24
+    }
+   }
+  }
+ },
+ "look": {
+  "pictures": {
+   "kind": "group",
+   "fields": {
+    "ground": {
+     "kind": "file",
+     "ask": "The ground your pages stand on",
+     "label": "Your own ground, photographed from above",
+     "of": "picture"
+    },
+    "cart": {
+     "kind": "file",
+     "ask": "What you drive, or what stands at the edge",
+     "label": "What stands at the edge",
+     "of": "picture"
+    }
+   }
+  },
+  "swaps": {
+   "kind": "group",
+   "fields": {
+    "season": {
+     "kind": "choice",
+     "ask": "Snow or grass?",
+     "label": "The ground",
+     "options": [
+      {
+       "name": "snow",
+       "label": "Snow, at night"
+      },
+      {
+       "name": "grass",
+       "label": "Red earth and grass, by day"
+      }
+     ],
+     "default": "snow"
+    }
+   }
+  }
+ },
+ "starts": [
+  "pages"
+ ],
+ "about": [
+  "pages"
+ ],
+ "bound": [],
+ "recipes": [
+  {
+   "as": "houses",
+   "to": "pages",
+   "takes": "list",
+   "least": 1,
+   "most": 8,
+   "map": {
+    "name": "name",
+    "say": "note",
+    "when": "when",
+    "to": "link",
+    "off": "off"
+   },
+   "long": {
+    "name": 44,
+    "say": 44,
+    "when": 20
+   }
+  },
+  {
+   "as": "links",
+   "to": "pages",
+   "takes": "links",
+   "least": 1,
+   "most": 8,
+   "map": {
+    "name": "name",
+    "say": "note",
+    "to": "link"
+   },
+   "long": {
+    "name": 44,
+    "say": 44
+   }
+  },
+  {
+   "as": "paper",
+   "to": "words/found",
+   "takes": "text",
+   "long": {
+    "found": 40
+   }
+  }
+ ],
+ "adds": [],
+ "ideas": [
+  "a night harbour from above: every page a moored boat with its lamp, and the wakes are as broad as the visits",
+  "a student flat's hallway floor: every page a door, and the lino worn pale in front of the ones people knock at",
+  "a meadow in June: every page a beehive, and the flattened grass shows where people went to look"
+ ],
+ "why": "",
+ "bytes": 886112
+}

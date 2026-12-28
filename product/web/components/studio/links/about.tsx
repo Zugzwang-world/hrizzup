@@ -21,11 +21,14 @@ const LASTS = { day: 1, week: 7, month: 30 } as const;
 export function About({
   id,
   link,
+  off,
   gone,
   close,
 }: {
   id: string;
   link: Link;
+  /** The whole page is off already. */
+  off: boolean;
   gone: () => void;
   close: () => void;
 }) {
@@ -88,7 +91,7 @@ export function About({
           </div>
         </>
       )}
-      {main && link.address && (
+      {main && link.address && !off && (
         <div className={styles.rows}>
           <button type="button" data-stop="" onClick={() => setAsks('hide')}>
             {linkWords.hide}
@@ -120,7 +123,11 @@ export function About({
               says: answer.note ?? linkWords.hidden,
               act: {
                 says: says.undo,
-                do: () => void ask('page.hide', { id, off: false }).then(() => router.refresh()),
+                do: () =>
+                  void ask('page.hide', { id, off: false }).then((back) => {
+                    if (!back.ok) toast({ says: back.says || says.lost, kind: 'wrong' });
+                    router.refresh();
+                  }),
               },
             });
           },

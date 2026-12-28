@@ -48,6 +48,7 @@ export const goingWords = {
     own: 'This is your address. The page goes there.',
     there: 'Publish it there',
     note: 'Everybody with the address can see it then. You can close it again at any time.',
+    without: 'One photo hasn’t arrived. Add it again on your page, or publish without it.',
     going: 'Going live',
     again: 'Publish what’s new',
     live: 'It’s live',

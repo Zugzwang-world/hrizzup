@@ -10,7 +10,14 @@ import {
   type Thing,
 } from '@hrizzup/page';
 import { type ElementRecord, stillAt } from '@hrizzup/shelf';
-import { type CSSProperties, type Ref, useEffect, useImperativeHandle, useRef } from 'react';
+import {
+  type CSSProperties,
+  type Ref,
+  useEffect,
+  useImperativeHandle,
+  useRef,
+  useState,
+} from 'react';
 import { preload } from 'react-dom';
 import type { Now, Spot } from './door.ts';
 import css from './frame.module.css';
@@ -217,11 +224,19 @@ type StillProps = {
 };
 
 /**
- * What stands there before the element does, and without any script: its photograph, or, when there is none, its name on the page's
- * own paper. Stills are ours, made in the sizes they are shown in, so the image service has nothing to add.
+ * What stands there before the element does, and without any script: its photograph, or, when there is none or it doesn't come, its
+ * name on the page's own paper. Stills are ours, made in the sizes they are shown in, so the image service has nothing to add.
  */
 function Still({ name, narrow, wide, colours, turn, first }: StillProps) {
-  if (!narrow) {
+  const [lost, setLost] = useState<string>();
+  /** One that doesn't come leaves no torn picture. It may have failed before the page was awake to hear of it. */
+  const hears = {
+    onError: () => setLost(narrow ?? ''),
+    ref: (image: HTMLImageElement | null) => {
+      if (image?.complete && image.currentSrc && image.naturalWidth === 0) setLost(narrow ?? '');
+    },
+  };
+  if (!narrow || lost === narrow) {
     return (
       <p className={css.stand} style={colours}>
         {name}
@@ -238,6 +253,7 @@ function Still({ name, narrow, wide, colours, turn, first }: StillProps) {
         alt={name}
         loading={first ? 'eager' : 'lazy'}
         decoding="async"
+        {...hears}
         {...now}
       />
     );
@@ -258,6 +274,7 @@ function Still({ name, narrow, wide, colours, turn, first }: StillProps) {
       alt={name}
       loading="lazy"
       decoding="async"
+      {...hears}
       {...now}
     />
   ));

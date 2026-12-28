@@ -12,7 +12,7 @@ import {
 } from '@hrizzup/page';
 import type { Card } from '@hrizzup/shelf';
 import { type Chance, chanceOf } from './chance.ts';
-import { type Chosen, filled, fillers } from './elements.ts';
+import { able, type Chosen, filled, fillers } from './elements.ts';
 import { LOOKS, painted, type WrittenLook } from './looks.ts';
 import { type Making, PARTS, type Part, type PartName } from './parts.ts';
 import { faults, flows, quiet, wrong } from './rules.ts';
@@ -98,9 +98,8 @@ function sidesFor({ answers: { told }, grave }: Stuff, chance: Chance): WrittenL
 }
 
 /** How many living things a page wants: the more there is to fill them with, the more; one when it is meant to be lean. */
-function leastFor({ lean }: Shape, stuff: Stuff): number {
-  if (lean) return 1;
-  return [1, 2, 2, 3][fillers(stuff)] ?? 3;
+function leastFor({ lean }: Shape, stuff: Stuff, able: number): number {
+  return Math.min(lean ? 1 : ([1, 2, 2, 3][fillers(stuff)] ?? 3), able);
 }
 
 /** One go at a page: the shape's places filled one after another with what is there. */
@@ -115,7 +114,14 @@ function lay(
     stuff,
     made: made(look),
     lean: Boolean(shape.lean),
-    least: leastFor(shape, stuff),
+    least: leastFor(
+      shape,
+      stuff,
+      able(
+        stuff,
+        cards.filter((card) => !not.has(card.key)),
+      ),
+    ),
     kept: stuff.loves.length > 1 && chance.next() < 0.65,
     chance,
     cards,

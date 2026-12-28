@@ -49,6 +49,13 @@ const file = (theirs: string) =>
 describe('the example an element carries', () => {
   const first = firstOf(file(JSON.stringify(example)), fields);
 
+  it('names a line without a name the same way every time, so it is still known as an example tomorrow', () => {
+    const again = firstOf(file(JSON.stringify(example)), fields);
+    const [one] = again.trains as Json[];
+    expect(isLineOf(first.trains, one as Json)).toBe(true);
+    expect(again).toEqual(first);
+  });
+
   it('is read as its fields would hold it, and nothing more', () => {
     expect(first.words).toEqual({ title: 'DEPARTURES A', loud: true });
     expect(first.lines).toEqual(['one', 'two and more']);

@@ -38,6 +38,7 @@ export function OneLink({
   page,
   files,
   link,
+  off,
   back,
   code,
 }: {
@@ -45,6 +46,8 @@ export function OneLink({
   page: Page;
   files: Files;
   link: Link;
+  /** The whole page is off: no link opens it. */
+  off: boolean;
   back: () => void;
   code: () => void;
 }) {
@@ -71,7 +74,7 @@ export function OneLink({
   const fresh = freshOn(page, link).map((one) => one.id);
   const { shown, all } = countOn(page, link);
   const inside = lines ? page.things.find((one) => one.id === lines) : undefined;
-  const live = Boolean(link.address) && !link.off && !isOver(link);
+  const live = Boolean(link.address) && !off && !link.off && !isOver(link);
 
   return (
     <>
@@ -223,7 +226,7 @@ export function OneLink({
         )}
       </Drawer>
       <Drawer open={about} onClose={() => setAbout(false)} title={linkWords.about}>
-        <About id={id} link={link} gone={back} close={() => setAbout(false)} />
+        <About id={id} link={link} off={off} gone={back} close={() => setAbout(false)} />
       </Drawer>
     </>
   );

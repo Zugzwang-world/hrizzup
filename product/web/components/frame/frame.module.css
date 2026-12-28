@@ -111,7 +111,9 @@
   display: grid;
   place-items: center;
   text-align: center;
-  overflow-wrap: anywhere;
+  text-wrap: balance;
+  font-size: clamp(1.25rem, 7cqi, 3.5rem);
+  line-height: 1.15;
 }
 /* the still for a narrow box and the one for a wide box; the browser fetches only the one that shows */
 .onlyWide {

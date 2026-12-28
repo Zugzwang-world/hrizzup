@@ -13,13 +13,15 @@ The builder's two-day run, 28 to 30 December 2026. This lane puts every finished
 - **C6, three first pages** (`product/packages/first`, [#268](https://github.com/Zugzwang-world/hrizzup/pull/268)): plain code makes three whole pages from somebody's answers, in about a fiftieth of a second here. They differ in shape, colours, typeface and photograph, and every word on them is the person's own. The start screen shows them, their elements awake with the person's own things in them. Fourteen shapes, thirty-five parts and thirty looks are written as data; what makes a page look made by nobody is a list of rules (`rules.ts`), and on whose page an element belongs is a list too (`suits.ts`).
 - **C7, round one:** thirty invented people, ninety pages, looked at by a judge who hadn't written the rules: 30 without a fault. The commonest fault was an element that didn't belong to its owner, then things cut on a phone, then somebody's own photograph served badly. Each kind is a rule now, never a mended page.
 
+- **C7, round two:** the ninety pages again, with five judges: 43 without a fault. What came back most, and what it became: the first-day words of an element that waits sounded wrong under a firm's name (such an element now needs to do something its owner asked for, and jokes stay on a person's page); photographs came out cut or tiny inside an element (only elements that show them whole take them); two things on one page asked for a message (one is enough); an element came back on a second of the three pages (never now); a lone word stood under a name like a label. Ten elements were mended as second versions.
+
 ## Doing
 
-- C7, round two, with the new rules.
+- C8, the core elements join: release, recipe, shop window, case study, set, look book, shelf.
 
 ## Next
 
-- C5, the ways of coming in, as data. C8, the core elements join. C4, more kinds of lists poured into every element. C7, round three.
+- C7, round three, with core elements on the pages. C5, the ways of coming in, as data. C4, more kinds of lists poured into every element. One more packing of all 76, with first-day words of their own for a business.
 
 ## Decisions
 
@@ -30,6 +32,7 @@ The builder's two-day run, 28 to 30 December 2026. This lane puts every finished
 - **Its walls, papers and materials belong to its look; the person's own things to its fill.** An element whose own pictures only suit some subjects says so (`bound`), so that nobody gets loaves under their songs.
 - **The elements' shared scripts are served once** (`kit/small`), not in every element.
 - **An element stands on a first page only where it belongs:** a bag tipped out on a bed is one person's, never a firm's; beside a loss only quiet ones; at most one that still waits for something of its owner's (two where there is only a name). A page that says less is better than one that says something wrong.
+- **A whole sentence somebody loves is their words,** not a name in a list: longer than 32 letters it stands as a sentence of its own.
 - **What a person loves stands on a page once:** in an element, as a list, or in the line under the name.
 - **What has been served stays as it is for a year,** so a changed element gets a new version beside the old one.
 

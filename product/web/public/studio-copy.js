@@ -2,8 +2,12 @@
  * The studio without a connection: this phone keeps the last copy of each of its screens. The network always comes first; the copy
  * is only shown when there is none, and the changes that wait on this phone are put on it as always (lib/studio/draft.ts). It answers
  * nothing else: files, calls and code go their own way. Registered by components/studio/copy-here.ts.
+ *
+ * The copies belong to one person. Each screen says whose it is (app/studio/whose.tsx: a mark that tells nothing), one that doesn't
+ * is never kept, and the first screen of somebody else throws all of them away. So does signing out (components/sign-out.tsx).
  */
-const COPIES = 'studio-copies-1';
+const COPIES = 'studio-copies-2';
+const WHOSE = '/studio-of';
 const MOST = 16;
 
 self.addEventListener('install', () => self.skipWaiting());
@@ -57,11 +61,20 @@ const isHtml = (answer) =>
 
 async function keep(url, answer) {
   if (!isHtml(answer)) return;
-  const copies = await caches.open(COPIES);
+  const copy = answer.clone();
+  const whose = /<meta name="studio-of" content="([\w-]+)"/.exec(await answer.text())?.[1];
+  // The pages to try things on are the same for everybody.
+  if (!whose && !new URL(url).pathname.startsWith('/studio/try')) return;
+  let copies = await caches.open(COPIES);
+  if (whose && whose !== (await (await copies.match(WHOSE))?.text())) {
+    await caches.delete(COPIES);
+    copies = await caches.open(COPIES);
+    await copies.put(WHOSE, new Response(whose));
+  }
   // The newest goes to the end, so the ones nobody opens any more leave first.
   await copies.delete(url);
-  await copies.put(url, answer);
-  const all = await copies.keys();
+  await copies.put(url, copy);
+  const all = (await copies.keys()).filter((one) => new URL(one.url).pathname !== WHOSE);
   for (const old of all.slice(0, Math.max(0, all.length - MOST))) await copies.delete(old);
 }
 

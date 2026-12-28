@@ -121,12 +121,13 @@ async function travel(
   tell(url, 0);
   let answer = await named;
   let end: Awaited<Trip['end']> | undefined;
+  let sent = false;
   for (let tried = 0; answer.ok; tried++) {
-    const sent = await put(answer.put, blob, (share) => tell(url, share * 0.95));
+    sent = await put(answer.put, blob, (share) => tell(url, share * 0.95));
     // Asked too when it couldn't be sent: it may have arrived the last time, and only the answer was lost when the page was left.
     end = await untilAnswered(() => ask('files.done', { id: page, file: id }));
-    // "gone": it never arrived, whatever the first answer said.
-    if (end.ok || end.why !== 'gone' || (sent && tried > 2)) break;
+    // "gone": it never arrived, whatever the first answer said. Whoever hears that has a connection, so it isn't tried for ever.
+    if (end.ok || end.why !== 'gone' || tried > (sent ? 2 : 5)) break;
     await aWhile(tried);
     // An address is only good for a while.
     answer = await again();
@@ -135,7 +136,8 @@ async function travel(
   tell(url, null);
   // A page to try things on keeps its photos in this browser.
   if (!end.ok && end.why === 'stays') return end;
-  await travelBox().drop(page, id);
+  // What couldn't be sent today is sent when the page is opened again.
+  if (sent || end.ok || end.why !== 'gone') await travelBox().drop(page, id);
   setTimeout(() => {
     trips.delete(id);
     URL.revokeObjectURL(url);
@@ -181,7 +183,15 @@ export async function bringFiles(
  * Whatever is still on its way for this page, also from the last time it was open. Done once the server knows all their names: until
  * then no change that speaks of them may go out.
  */
-export async function goOn(draft: Draft): Promise<void> {
+export function goOn(draft: Draft): Promise<void> {
+  const all = takeUp(draft);
+  taken.set(draft.id, all);
+  return all;
+}
+/** By page: until this is over it isn't known what is still on its way. */
+const taken = new Map<string, Promise<void>>();
+
+async function takeUp(draft: Draft): Promise<void> {
   const [left] = await Promise.all([travelBox().all(draft.id), draft.ready]);
   const gone: Trip[] = [];
   for (const { facts, blob } of left) {
@@ -197,7 +207,9 @@ export async function goOn(draft: Draft): Promise<void> {
   await Promise.all(gone.map((one) => one.named));
 }
 
-/** Once nothing of this page is on its way any more, however it ended. */
-export async function arrived(page: string): Promise<void> {
-  await Promise.all([...trips.values()].map((one) => (one.page === page ? one.end : null)));
+/** Once nothing of this page is on its way any more. False when something didn't arrive. */
+export async function arrived(page: string): Promise<boolean> {
+  await taken.get(page);
+  const mine = [...trips.values()].filter((one) => one.page === page);
+  return (await Promise.all(mine.map((one) => one.end))).every((end) => end.ok);
 }

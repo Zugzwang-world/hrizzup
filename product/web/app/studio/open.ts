@@ -1,6 +1,7 @@
 import type { Files, Page } from '@hrizzup/page';
 import { headers } from 'next/headers';
 import { notFound, redirect } from 'next/navigation';
+import { cache } from 'react';
 import type { Mine } from '@/components/studio/calls.ts';
 import { fetchKnown } from '@/components/studio/known.ts';
 import { named } from '@/components/studio/links/names.ts';
@@ -96,15 +97,15 @@ export async function ownAddress(kind: Page['kind']): Promise<string | null> {
   return all.find((one) => one.kind === kind)?.name ?? null;
 }
 
-/** Whoever is looking, as the calls want to know it. Null where nothing is kept yet. */
-async function asking() {
+/** Whoever is looking, as the calls want to know it, asked once for a screen. Null where nothing is kept yet. */
+export const asking = cache(async () => {
   const set = studio();
   if (!set) return null;
   const from = await headers();
   const me = await meOf(from, set);
   // A page can't set a cookie; the next call from the browser keeps the draft for longer.
   return contextOf(set, from, me, () => me.secret ?? '');
-}
+});
 
 /** Everything somebody has made, there with the screen itself. Null when it can't be said here: then the browser asks. */
 export async function mine(): Promise<readonly Mine[] | null> {
