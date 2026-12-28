@@ -223,14 +223,17 @@
 }
 
 .livePage {
+  display: grid;
   min-width: 0;
-  max-width: 390px;
+  align-content: start;
+  gap: 16px;
 }
 
 @media (min-width: 900px) {
   .live {
-    grid-template-columns: minmax(0, 1fr) 390px;
-    gap: 72px;
+    max-width: 1520px;
+    grid-template-columns: minmax(300px, 1fr) minmax(0, 2fr);
+    gap: 48px;
     padding-top: 112px;
   }
 

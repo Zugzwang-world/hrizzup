@@ -61,7 +61,7 @@ function AddToClaude({ done }: { done: () => void }) {
 
 function Talk({ notAdded }: { notAdded: () => void }) {
   const { draft } = useDesk();
-  const { code, lost, again } = useInvite(draft.id);
+  const { code, lost, again } = useInvite(draft.id, draft);
   const guest = useGuest(draft);
   const [sent, setSent] = useState(false);
   if (lost) return <Failed happened={studio.lost} act={{ says: says.again, do: again }} />;

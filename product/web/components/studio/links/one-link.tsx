@@ -25,6 +25,7 @@ import {
   switchThings,
   type Turned,
 } from './shows.ts';
+import { useSize } from './size.tsx';
 import { isOver, nameOf } from './standing.ts';
 import { linksOf } from './store.ts';
 import { GUTTER, Switches } from './switches.tsx';
@@ -69,10 +70,11 @@ export function OneLink({
     return () => watch.disconnect();
   }, []);
 
+  const { size, at, choose } = useSize();
   const change = (turned: Turned) => store.change(link.id, turned);
   const { isOn } = seenBy(page, link);
   const fresh = freshOn(page, link).map((one) => one.id);
-  const { shown, all } = countOn(page, link);
+  const { shown, all, lines: without } = countOn(page, link);
   const inside = lines ? page.things.find((one) => one.id === lines) : undefined;
   const live = Boolean(link.address) && !off && !link.off && !isOver(link);
 
@@ -85,7 +87,7 @@ export function OneLink({
           <p role="status" data-state={state}>
             {(state === 'kept' && link.sort === 'main'
               ? linkWords.keptMain
-              : linkWords.state[state]) || linkWords.shows(shown, all)}
+              : linkWords.state[state]) || linkWords.shows(shown, all, without)}
           </p>
         </div>
       </header>
@@ -132,6 +134,7 @@ export function OneLink({
           <AsList page={page} files={files} link={link} change={change} openLines={setLines} />
         </div>
         <div className={styles.whole}>
+          {choose}
           {page.rooms.length > 0 && (
             <Tabs
               label={linkWords.page}
@@ -146,12 +149,13 @@ export function OneLink({
           <div ref={stage} className={styles.stage}>
             {wide > 0 && (
               <Switches
-                key={room}
+                key={`${room} ${size}`}
                 page={page}
                 room={room}
                 files={files}
                 link={link}
-                width={Math.min(wide - GUTTER, 440)}
+                width={size === 'laptop' ? wide - GUTTER : Math.min(wide - GUTTER, 440)}
+                at={at}
                 change={change}
                 openLines={setLines}
               />

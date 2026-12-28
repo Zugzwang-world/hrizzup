@@ -76,6 +76,15 @@ export type Added = {
 };
 
 /**
+ * Asked for each step while the page is held: may it change what others have changed since `from`? It gets the step's ops and those
+ * others, or null when too much has happened to know, and answers a line that says why not.
+ */
+export type Guard = {
+  from: number;
+  stops(ops: readonly Op[], since: readonly Step[] | null): string | null;
+};
+
+/**
  * Puts steps on the page as it is now, whatever page they were made on: the last change of one field wins and nothing else is lost. A
  * step that is there already (the same `ref`) is answered and not done twice. One whose targets are all gone, or that would leave a
  * page the check stops, is refused alone, with a line saying why; the others go on. The page is held meanwhile, so many who change it
@@ -88,7 +97,9 @@ export const addSteps = (
   base: number,
   sent: readonly unknown[],
   shelf: Records,
-): Promise<Added> => store.pages.hold(me, id, (held) => add(held, base, sent, shelf, false));
+  guard?: Guard,
+): Promise<Added> =>
+  store.pages.hold(me, id, (held) => add(held, base, sent, shelf, { isOurs: false, guard }));
 
 /**
  * Makes the page what it was in an older version, in one step: all of it or nothing, and one tap takes it back. What can't come back,
@@ -113,7 +124,7 @@ export const bringBack = (
     const ops = become(held.row.page, { ...version, things: version.things.filter(isHere) });
     const ref = newId('step');
     const step = { ref, says: 'Brought back an older version', ops, by: { who: 'hand' } };
-    const added = await add(held, base, ops.length > 0 ? [step] : [], shelf, true);
+    const added = await add(held, base, ops.length > 0 ? [step] : [], shelf, { isOurs: true });
     const says = (name: string) => `${name} can't come back: it, or a picture on it, is gone.`;
     const refused = gone.map((one) => ({
       ref,
@@ -141,7 +152,7 @@ export const undoSteps = (
     if (targets.length === 0) throw new Refusal('gone', 'There is nothing left to take back.');
     const of = newId('turn');
     const back = targets.map((step) => ({ ref: newId('step'), of, ...takeBack(step), ops: [] }));
-    return add(held, base, back, shelf, false, lines);
+    return add(held, base, back, shelf, { isOurs: false }, lines);
   });
 
 async function add(
@@ -149,10 +160,11 @@ async function add(
   base: number,
   sent: readonly unknown[],
   shelf: Records,
-  isOurs: boolean,
+  { isOurs, guard }: { isOurs: boolean; guard?: Guard | undefined },
   known?: StepLine[],
 ): Promise<Added> {
   const { row } = held;
+  const stops = guard && (await guarded(held, guard));
   const asked = sent.map((one) => ({ ref: refOf(one), read: stepIn.safeParse(one) }));
   const isTakingBack = asked.some(({ read }) => read.data?.undoes !== undefined);
   const work: Work = {
@@ -192,7 +204,7 @@ async function add(
           next.isAsSent = false;
           continue;
         }
-        const step = await tryStep(held, next, read, shelf, isOurs);
+        const step = await tryStep(held, next, read, shelf, isOurs, stops);
         if ('why' in step) no.push({ ref, ...step });
         else made.push(step);
       }
@@ -224,6 +236,14 @@ async function add(
     steps: since.steps,
     ...(isExpected ? {} : { page: work.page, files: { ...row.files, ...since.files } }),
   };
+}
+
+type Stops = (ops: readonly Op[]) => string | null;
+/** What others did since is read once, on the held page: nobody can come between this look and the writing. */
+async function guarded(held: Held, { from, stops }: Guard): Promise<Stops> {
+  if (from >= held.row.rev) return (ops) => stops(ops, []);
+  const { steps, page } = await held.since(from);
+  return (ops) => stops(ops, page ? null : steps);
 }
 
 /** Asks, all at once, which of these files may stand on this page. */
@@ -266,6 +286,7 @@ async function tryStep(
   read: z.ZodSafeParseResult<StepIn>,
   shelf: Records,
   isOurs: boolean,
+  stops?: Stops,
 ): Promise<StepNew | Omit<Refused, 'ref'>> {
   if (!read.success) return { why: 'shape', says: "This change can't be read." };
   const { undoes, by = { who: 'hand' }, ...step } = read.data;
@@ -277,6 +298,8 @@ async function tryStep(
   if (undoes !== undefined && !back) return { why: 'gone', says: 'That was taken back already.' };
   // What takes a step back is what the server wrote down then, whatever the browser sent.
   const ops = back ?? step.ops;
+  const stopped = stops?.(ops);
+  if (stopped) return { why: 'gone', says: stopped };
   const done = apply(work.page, ops);
   if (ops.length > 0 && done.back.length === 0 && done.left.length > 0) {
     return { why: 'gone', says: 'What this changes is gone already.' };

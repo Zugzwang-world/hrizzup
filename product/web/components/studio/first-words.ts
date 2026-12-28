@@ -61,7 +61,10 @@ function read(field: Field, value: unknown): Json | undefined {
       return typeof text === 'string' && text ? text.slice(0, field.max) : undefined;
     }
     case 'number':
-      return typeof one === 'number' ? one : undefined;
+      // An example may go further than its field lets anybody go.
+      return typeof one === 'number' && one >= (field.min ?? one) && one <= (field.max ?? one)
+        ? one
+        : undefined;
     case 'boolean':
       return typeof one === 'boolean' ? one : undefined;
     case 'choice':

@@ -1,4 +1,4 @@
-import type { FileFacts } from '@hrizzup/page';
+import { type FileFacts, filesOf } from '@hrizzup/page';
 import { says } from '@/content/words/studio.ts';
 import type { Draft } from '@/lib/studio/draft.ts';
 import { ask, type No } from './calls.ts';
@@ -207,9 +207,25 @@ async function takeUp(draft: Draft): Promise<void> {
   await Promise.all(gone.map((one) => one.named));
 }
 
-/** Once nothing of this page is on its way any more. False when something didn't arrive. */
-export async function arrived(page: string): Promise<boolean> {
+/**
+ * What the page speaks of and we never got: this browser was closed too early, or cleaned, or it was another phone's. The server is
+ * asked once more, since that other phone may have sent it meanwhile.
+ */
+export async function neverCame(draft: Standing): Promise<string[]> {
+  const gone = filesOf(draft.page).filter(
+    (one) => !/^(https?:|\/)/.test(draft.files[one]?.url ?? ''),
+  );
+  const asked = gone.map(async (file) => {
+    const answer = await ask('files.done', { id: draft.id, file });
+    if (answer.ok) draft.know({ [file]: answer.file });
+    // Without an answer nobody knows: then publishing itself says what is in the way.
+    return answer.ok || isPassing(answer) ? [] : [file];
+  });
+  return (await Promise.all(asked)).flat();
+}
+
+/** Once nothing of this page is on its way any more, whatever became of it. */
+export async function arrived(page: string): Promise<void> {
   await taken.get(page);
-  const mine = [...trips.values()].filter((one) => one.page === page);
-  return (await Promise.all(mine.map((one) => one.end))).every((end) => end.ok);
+  await Promise.all([...trips.values()].filter((one) => one.page === page).map((one) => one.end));
 }

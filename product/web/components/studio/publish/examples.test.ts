@@ -1,4 +1,4 @@
-import type { Json, Page, Thing } from '@hrizzup/page';
+import { apply, type Json, type Page, type Thing } from '@hrizzup/page';
 import { describe, expect, it, vi } from 'vitest';
 
 const fields = {
@@ -23,7 +23,9 @@ const record = {
   starts: [],
   front: { file: 'index.html' },
 };
-vi.mock('@hrizzup/shelf/load', () => ({ load: async () => record }));
+vi.mock('@hrizzup/shelf/load', () => ({
+  load: async (is: string) => (is === 'small/asks' ? asks : record),
+}));
 vi.stubGlobal('fetch', async () => ({
   ok: true,
   text: async () =>
@@ -31,6 +33,9 @@ vi.stubGlobal('fetch', async () => ({
 }));
 
 const { findExamples } = await import('./examples.ts');
+
+/** The same element, asking for its trains before others see it. */
+const asks = { ...record, starts: ['trains'] };
 
 const pageWith = (fill: Json, hidden = false) =>
   ({
@@ -55,5 +60,30 @@ describe('what a page still has of an element’s example', () => {
     expect(await findExamples(pageWith({ trains: theirs.trains }, true))).toEqual([]);
     const own = { things: [{ id: 't_1', is: 'own/words', ver: 1, fill: {}, look: {} } as Thing] };
     expect(await findExamples(own as unknown as Page)).toEqual([]);
+  });
+});
+
+describe('an element that still shows nothing but its example', () => {
+  const page = (fill: Json) =>
+    ({
+      things: [{ id: 't_board001', is: 'small/asks', ver: 1, fill, look: {} }],
+    }) as unknown as Page;
+
+  it('says that nobody else will see it, and can be kept as it stands', async () => {
+    const [found] = await findExamples(page({ words: { title: 'MY TRAINS' } }));
+    expect(found).toMatchObject({ code: 'empty', id: 't_board001', stop: false });
+    expect(found?.says).toContain('only its example');
+    const ops = found?.keep?.ops ?? [];
+    const after = apply(page({ words: { title: 'MY TRAINS' } }), ops).page;
+    expect(after.things[0]?.fill).toMatchObject({
+      words: { title: 'MY TRAINS' },
+      trains: [{ to: 'The sea' }, { to: 'Home' }],
+    });
+    // From now on it is theirs: nothing is said about it any more.
+    expect(await findExamples(after)).toEqual([]);
+  });
+
+  it('is left alone once its owner has written what it needs', async () => {
+    expect(await findExamples(page({ trains: [{ id: 'mine0001', to: 'Lisbon' }] }))).toEqual([]);
   });
 });

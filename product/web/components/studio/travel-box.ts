@@ -7,6 +7,9 @@ export type TravelBox = {
   drop(page: string, file: string): Promise<void>;
 };
 
+/** Kept as bytes: Safari keeps no `Blob` in a private window, and then whatever hadn't arrived was gone with the screen. */
+type Kept = { facts: Ready['facts']; bytes: ArrayBuffer; type: string };
+
 const nothing: TravelBox = {
   all: async () => [],
   keep: async () => undefined,
@@ -48,18 +51,26 @@ function inBrowser(): TravelBox {
     }
   }
   return {
-    all: (page) =>
-      use(
+    all: async (page) => {
+      const kept = await use(
         'readonly',
-        (store) => done<Ready[]>(store.getAll(IDBKeyRange.bound([page], [page, []]))),
+        (store) => done<(Kept | Ready)[]>(store.getAll(IDBKeyRange.bound([page], [page, []]))),
         [],
-      ),
-    keep: (page, one) =>
-      use(
+      );
+      return kept.map((one) =>
+        'blob' in one ? one : { facts: one.facts, blob: new Blob([one.bytes], { type: one.type }) },
+      );
+    },
+    keep: async (page, { facts, blob }) => {
+      const bytes = await blob.arrayBuffer().catch(() => null);
+      if (!bytes) return;
+      const one: Kept = { facts, bytes, type: blob.type };
+      await use(
         'readwrite',
-        async (store) => void (await done(store.put(one, [page, one.facts.id]))),
+        async (store) => void (await done(store.put(one, [page, facts.id]))),
         undefined,
-      ),
+      );
+    },
     drop: (page, file) =>
       use('readwrite', async (store) => void (await done(store.delete([page, file]))), undefined),
   };

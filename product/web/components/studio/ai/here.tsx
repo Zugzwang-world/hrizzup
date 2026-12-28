@@ -67,7 +67,7 @@ function Knock({ draft, guest }: { draft: Standing; guest: Guest | undefined }) 
   const name = guest?.name ?? '';
   const answer = async (yes: boolean) => {
     setSent(name);
-    await ask('ai.let', { id: draft.id, yes });
+    await ask('ai.let', { id: draft.id, yes, ...(name ? { name } : {}) });
     setSent(null);
   };
   return (

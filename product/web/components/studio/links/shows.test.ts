@@ -1,5 +1,6 @@
 import { emptyPage, type Page, PRICES, REACH, type Switches, switched } from '@hrizzup/page';
 import { describe, expect, it } from 'vitest';
+import { linkWords } from '@/content/words/studio-links.ts';
 import {
   countOn,
   freshOn,
@@ -53,8 +54,8 @@ const none = put(fresh, startWith(page, fresh, 'nothing'));
 
 describe('what a link’s switches do', () => {
   it('begins with everything or with nothing', () => {
-    expect(countOn(page, all)).toEqual({ shown: 4, all: 4 });
-    expect(countOn(page, none)).toEqual({ shown: 0, all: 4 });
+    expect(countOn(page, all)).toEqual({ shown: 4, all: 4, lines: 0 });
+    expect(countOn(page, none)).toEqual({ shown: 0, all: 4, lines: 0 });
     expect(freshOn(page, all)).toEqual([]);
     expect(freshOn(page, fresh)).toHaveLength(4);
   });
@@ -72,6 +73,8 @@ describe('what a link’s switches do', () => {
     const [rye, bun] = linesOf(page, list).map((line) => line.key) as [string, string];
     const less = put(all, switchLine(page, all, list, rye, false));
     expect(shown(less)).toContain('t_list');
+    // A line that is off is told as well: whoever hid it wants to read that it is hidden.
+    expect(countOn(page, less)).toEqual({ shown: 4, all: 4, lines: 1 });
     expect([seenBy(page, less).isOn(rye), seenBy(page, less).isOn(bun)]).toEqual([false, true]);
     const gone = put(less, switchLine(page, less, list, bun, false));
     expect(shown(gone)).not.toContain('t_list');
@@ -101,5 +104,19 @@ describe('what a link’s switches do', () => {
     const off = put(link, switchWord(page, link, PRICES, false));
     expect(shown(off)).toEqual(['t_list']);
     expect(wordOn(page, off, PRICES)).toBe(false);
+  });
+});
+
+describe('what a link says it shows', () => {
+  it('names what is off, things and lines', () => {
+    const says = linkWords.shows;
+    expect([says(4, 4), says(0, 4), says(1, 4)]).toEqual([
+      'Shows everything',
+      'Shows nothing yet',
+      'Shows one thing',
+    ]);
+    expect(says(4, 4, 1)).toBe('Shows everything but one line');
+    expect(says(3, 5, 2)).toBe('Shows everything but 2 things and 2 lines');
+    expect(says(1, 4, 2)).toBe('Shows one thing, without 2 lines');
   });
 });

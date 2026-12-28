@@ -30,6 +30,8 @@ export const goingWords = {
     message: 'How it looks in a message',
     look: 'Worth a look first',
     showMe: 'Show me',
+    write: 'Write in it',
+    keep: 'Show it as it is',
     mend: {
       empty: 'Take it off',
       gone: 'Take it off',
@@ -48,7 +50,12 @@ export const goingWords = {
     own: 'This is your address. The page goes there.',
     there: 'Publish it there',
     note: 'Everybody with the address can see it then. You can close it again at any time.',
-    without: 'One photo hasn’t arrived. Add it again on your page, or publish without it.',
+    without: (many: number) =>
+      many === 1
+        ? 'One photo or sound never arrived here. Add it again on your page, or publish without it.'
+        : `${many} photos or sounds never arrived here. Add them again on your page, or publish without them.`,
+    goWithout: (many: number) => (many === 1 ? 'Publish without it' : 'Publish without them'),
+    wentWithout: 'Took out what never arrived',
     going: 'Going live',
     again: 'Publish what’s new',
     live: 'It’s live',

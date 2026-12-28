@@ -65,7 +65,7 @@ export function ChatGPT() {
 function ComesIn() {
   const { draft } = useDesk();
   const [added, setAdded] = useKept('hz-chatgpt-in');
-  const { code, lost, again } = useInvite(draft.id);
+  const { code, lost, again } = useInvite(draft.id, draft);
   const [wish, setWish] = useState<string | null>(null);
   const way = guide.find((one) => one.id === 'chatgpt')?.ways[1];
   if (!added && way) return <OneByOne way={way} done={() => setAdded('yes')} last={words.withIt} />;

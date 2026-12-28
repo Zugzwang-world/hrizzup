@@ -1,7 +1,6 @@
 import type { Answers, FileFacts, Files, Json, Link, Page, Step, Switches } from '@hrizzup/page';
 import type { PublicPageAnswer } from '@/lib/identity/answer.ts';
 import type { Purge } from '@/lib/identity/purge.ts';
-import type { Guest } from './calls/b.ts';
 
 /**
  * Everything the builder keeps, as one interface: `store-database.ts` is the real one, `store-memory.ts` its stand-in in development.
@@ -210,13 +209,6 @@ export interface Live {
   free(names: readonly string[]): Promise<string[]>;
 }
 
-/** Who is on a page right now. */
-export type Here = { screens: number; ai?: Guest };
-export interface Presence {
-  /** This screen is there. Answers who is. */
-  seen(me: Me, page: string, screen: string): Promise<Here>;
-}
-
 /** The rows of what comes later, so everybody writes against the same shapes. */
 export type Talk = {
   id: string;
@@ -290,7 +282,6 @@ export interface Store {
   links: Links;
   versions: Versions;
   live: Live;
-  presence: Presence;
   /** Not kept anywhere yet: their calls answer `not-here`. */
   stills?: { want(me: Me, page: string, hashes: string[]): Promise<StillRow[]> };
   talks?: { pile(me: Me): Promise<Talk[]> };

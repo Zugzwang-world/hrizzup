@@ -66,7 +66,7 @@ export type StudioProps = {
   id: string;
   start: Start;
   /** The drawer that stands open at first: `/studio/ai` is the studio with "Your AI" open. */
-  openAt?: 'ai' | 'share';
+  openAt?: 'ai' | 'share' | 'change';
   /** What is chosen at first: whoever comes from "Show me" stands before it. */
   at?: string;
 };

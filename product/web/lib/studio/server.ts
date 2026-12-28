@@ -6,7 +6,7 @@ import type { Purge } from '@/lib/identity/purge.ts';
 import { clearPages } from './clear.ts';
 import { filesPlace, folderPlace, type Place } from './files.ts';
 import { folderOf } from './objects.ts';
-import { redisPresence } from './presence.ts';
+import { type Quick, quickHere, quickOf } from './quick.ts';
 import type { Store } from './store.ts';
 import { databaseStore } from './store-database.ts';
 import { memoryStore } from './store-memory.ts';
@@ -15,6 +15,8 @@ import { memoryStore } from './store-memory.ts';
 export type Studio = {
   store: Store;
   files: Place | null;
+  /** Null where a deployed site has no Redis. */
+  quick: Quick | null;
   shelf: Records;
   /** Clears what visitors were given before a change, and has it drawn anew; whether they see it now. */
   clear(purge: Purge, draw: () => Promise<void>): Promise<boolean>;
@@ -34,8 +36,9 @@ export function studio(env: Env = process.env): Studio | null {
     const pool = database();
     if (!pool) return null;
     real ??= {
-      store: databaseStore(pool, redisPresence(env)),
+      store: databaseStore(pool),
       files: filesPlace(env),
+      quick: quickOf(env),
       shelf,
       clear: clearPages,
       isStandIn: false,
@@ -46,14 +49,17 @@ export function studio(env: Env = process.env): Studio | null {
   const files = folderOf(env);
   const at = `${folder} ${files}`;
   if (held.hzStudio?.at !== at) {
-    const made = {
-      store: memoryStore(folder),
-      files: folderPlace(files),
-      shelf,
-      clear: clearPages,
-      isStandIn: true,
+    held.hzStudio = {
+      at,
+      studio: {
+        store: memoryStore(folder),
+        files: folderPlace(files),
+        quick: quickHere(),
+        shelf,
+        clear: clearPages,
+        isStandIn: true,
+      },
     };
-    held.hzStudio = { at, studio: made };
   }
   return held.hzStudio.studio;
 }

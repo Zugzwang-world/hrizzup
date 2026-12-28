@@ -516,6 +516,16 @@ describe('what is put aside', () => {
     expect(done(page, { do: 'room', on: 'r_story' }).page).toEqual(bakery);
     expect(refused(bakery, { do: 'away', on: 'l_bread', keep: true }).says).toContain('list');
   });
+
+  it('gives a further page an address that a site can have, whatever its name', () => {
+    const wordOf = (name: string) => done(bakery, { do: 'room', name }).page.rooms.at(-1)?.word;
+    expect(['The oven', '2026', 'Met', 'ขนมปัง'].map(wordOf)).toEqual([
+      'the-oven',
+      'page-2026',
+      'met-page',
+      'page',
+    ]);
+  });
   it('doesn’t swallow what is put on the page or moved', () => {
     const top = done(bakery, { do: 'away', on: 'b_top', keep: true }).page;
     const first = done(top, { do: 'place', on: 't_photo000', where: 'first' }).page;

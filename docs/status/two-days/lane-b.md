@@ -12,6 +12,9 @@ The builder's two-day run, 28 to 30 December 2026. This lane is what a person bu
 - **Publishing and links on the finished calls:** what still stands empty or is only an example is said before a page goes live, with one tap that takes the examples out; older versions can be looked at and taken back. A journey (`e2e/journeys/studio-share.spec.ts`) publishes a page, makes a second link that shows one thing, closes the main link, and reads both as a visitor.
 - **Changing words shows what stands there now,** in a list's lines as well, quieter until it is changed. "Try it" is said once.
 - **The whole studio by keyboard,** a list of the keys behind `?`, focus that comes back to where it was, and on a laptop the right edge of a thing to pull.
+- **What still shows only its example** has three ways before the page goes live: write in it, show it as it is (the example becomes the owner's own words, one step to undo), take it off.
+- **The page as on a laptop** on the links screen and under "It's live", with the phone beside it to choose; a link says how many things and lines it hides.
+- **A person's own AI** comes in through lane G's door: the code, the knock, what it is doing, its question, pause and end.
 - **Without a connection** the studio says so once, keeps what is written, and goes on when it is back.
 
 ## Next
@@ -43,6 +46,7 @@ The builder's two-day run, 28 to 30 December 2026. This lane is what a person bu
 - **Words being written when a window closes are kept** in the browser at the last instant, and sent when the page is opened again.
 - **An idea that has nothing to show yet has a lamp** in place of an empty picture.
 - **A photograph that had arrived when the page was left is asked for before it is sent again,** so nothing waits for a file that is there.
+- **A photograph waits in the browser as bytes:** Safari keeps no file in a private window, and what hadn't arrived was gone with the screen. One that never came is named before publishing, and the page can go live without it, in one step to undo.
 - **An element's own example words are never mistaken for the person's:** they stand quieter in the fields, and publishing names them.
 - **The checks walk through it once on a phone and once on a laptop** (`e2e/journeys/studio.spec.ts`): choose a start, change words, add a list, undo, reload, open it again.
 

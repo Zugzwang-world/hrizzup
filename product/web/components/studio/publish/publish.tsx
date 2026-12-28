@@ -1,7 +1,7 @@
 'use client';
 
 import type { Files, Page } from '@hrizzup/page';
-import { lazy, useEffect, useRef, useState } from 'react';
+import { lazy, useEffect, useMemo, useRef, useState } from 'react';
 import { Button, IconButton } from '@/components/ui/button.tsx';
 import { Dialog } from '@/components/ui/dialog.tsx';
 import { Drawer } from '@/components/ui/drawer.tsx';
@@ -11,24 +11,27 @@ import { toast } from '@/components/ui/toast.ts';
 import { says } from '@/content/words/studio.ts';
 import { goingWords } from '@/content/words/studio-going.ts';
 import { linkWords } from '@/content/words/studio-links.ts';
+import type { Act } from '../acts.ts';
 import { PRINTS, studioAt } from '../addresses.ts';
 import { ask, type Finding } from '../calls.ts';
 import { Comes } from '../comes.tsx';
 import { useGo } from '../go.ts';
 import { Learn } from '../ideas/learn.tsx';
+import { useSize } from '../links/size.tsx';
 import { FirstLook, SmallPage } from '../links/small-page.tsx';
 import { NeedsPage } from '../needs-page.tsx';
 import type { Start } from '../open.ts';
 import { takeBack, usePage } from '../page-of.ts';
 import { patient } from '../patient.ts';
 import { copyText, sendLink } from '../send.ts';
-import { arrived } from '../travel.ts';
+import { arrived, neverCame } from '../travel.ts';
 import { isTrial } from '../try/ids.ts';
 import { useTouched } from '../use-touched.ts';
 import { AddressField, addressFor } from './address.tsx';
 import type { Found } from './examples.ts';
-import { emptyThings, mend } from './mend.ts';
+import { asSeen, emptyThings, mend } from './mend.ts';
 import styles from './publish.module.css';
+import { takeOut } from './without.ts';
 
 const words = goingWords.going;
 
@@ -98,6 +101,8 @@ export function Publish({
   /** They have an address already: one tap publishes there. */
   const [there, setThere] = useState(false);
   const [wrong, setWrong] = useState('');
+  /** What the page speaks of and never arrived. Only they can say whether it goes live without that. */
+  const [lost, setLost] = useState<readonly string[]>([]);
   const [found, setFound] = useState<readonly Finding[]>([]);
   const [past, setPast] = useState(false);
   const [free, setFree] = useState<boolean | null>(null);
@@ -116,8 +121,8 @@ export function Publish({
   // The button stands at the foot of the screen, so what went wrong comes to where one looks.
   const why = useRef<HTMLDivElement>(null);
   useEffect(() => {
-    if (wrong) why.current?.scrollIntoView({ block: 'center' });
-  }, [wrong]);
+    if (wrong || lost.length > 0) why.current?.scrollIntoView({ block: 'center' });
+  }, [wrong, lost]);
 
   // Whoever goes back to the page meanwhile isn't done with it: then nothing goes live behind their back.
   const left = useRef(false);
@@ -127,9 +132,6 @@ export function Publish({
       left.current = true;
     };
   }, []);
-  /** They know that a photo hasn't arrived: the next tap goes without it. */
-  const told = useRef(false);
-
   const go = async ({
     known = signed,
     replace = false,
@@ -140,16 +142,17 @@ export function Publish({
       return;
     }
     setWrong('');
+    setLost([]);
     setInstead(false);
     setState('going');
     const draft = await opened();
     // What was changed a moment ago goes live too, and so does a photo that is still on its way.
-    const all = await arrived(id);
+    await arrived(id);
+    const gone = await neverCame(draft);
     if (left.current) return;
-    if (!all && !told.current) {
-      told.current = true;
+    if (gone.length > 0) {
+      setLost(gone);
       setState('still');
-      setWrong(words.without);
       return;
     }
     await draft.sync();
@@ -184,6 +187,14 @@ export function Publish({
     setThere(answer.why === 'locked' && !toOwn);
     setFound(answer.findings ?? []);
     setWrong(answer.says || says.lost);
+  };
+
+  const goWithout = async () => {
+    const draft = await opened();
+    const act = takeOut(draft.page, lost);
+    const ref = draft.do(act.ops, act.says);
+    if (ref) toast({ says: act.says, act: { says: says.undo, do: () => takeBack(id, ref) } });
+    void go();
   };
 
   if (isTrial(id)) {
@@ -273,21 +284,27 @@ export function Publish({
             <ul className={styles.findings}>
               {findings.map((one) => {
                 const act = one.act ?? mend(page, one);
+                const put = async (act: Act) => {
+                  const now = await opened();
+                  const ref = now.do(act.ops, act.says);
+                  if (!ref) return;
+                  toast({ says: act.says, act: { says: says.undo, do: () => takeBack(id, ref) } });
+                };
+                const { keep } = one;
                 return (
                   <li key={`${one.code}-${one.id}`} data-stop={one.stop || undefined}>
                     <p>{one.says}</p>
                     <div>
+                      {one.code === 'empty' && one.id && (
+                        <Button href={studioAt(id, '', { at: one.id, write: '1' })}>
+                          {words.write}
+                        </Button>
+                      )}
+                      {keep && <Button onClick={() => put(keep)}>{words.keep}</Button>}
                       {act ? (
                         <Button
-                          onClick={async () => {
-                            const now = await opened();
-                            const ref = now.do(act.ops, act.says);
-                            if (!ref) return;
-                            toast({
-                              says: act.says,
-                              act: { says: says.undo, do: () => takeBack(id, ref) },
-                            });
-                          }}
+                          {...(one.code === 'empty' ? { kind: 'quiet' as const } : {})}
+                          onClick={() => put(act)}
                         >
                           {words.mend[one.code] ?? words.mend.other}
                         </Button>
@@ -323,6 +340,14 @@ export function Publish({
                 }}
               />
             </Comes>
+          </div>
+        )}
+        {lost.length > 0 && (
+          <div ref={why}>
+            <Failed
+              happened={words.without(lost.length)}
+              act={{ says: words.goWithout(lost.length), do: () => void goWithout() }}
+            />
           </div>
         )}
         {wrong && (
@@ -383,12 +408,14 @@ function Live({
   note: string;
 }) {
   const [shown, setShown] = useState(false);
+  const seen = useMemo(() => asSeen(page), [page]);
+  const { size, at, choose } = useSize();
   const box = useRef<HTMLDivElement>(null);
   const [wide, setWide] = useState(0);
   useEffect(() => {
     const node = box.current;
     if (!node) return;
-    const watch = new ResizeObserver(() => setWide(Math.min(node.clientWidth, 390)));
+    const watch = new ResizeObserver(() => setWide(node.clientWidth));
     watch.observe(node);
     return () => watch.disconnect();
   }, []);
@@ -420,7 +447,10 @@ function Live({
         </div>
       </main>
       <div ref={box} className={styles.livePage}>
-        {wide > 0 && <SmallPage page={page} files={files} width={wide} />}
+        {choose}
+        {wide > 0 && (
+          <SmallPage key={size} page={seen} files={files} width={Math.min(wide, at)} at={at} />
+        )}
       </div>
       {shown && (
         <Comes>

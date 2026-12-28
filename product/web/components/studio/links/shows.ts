@@ -246,10 +246,13 @@ function without(value: Json, isGone: (item: string) => boolean): Json {
 }
 
 /** How many of the page's things a link shows, of how many. */
-export function countOn(page: Page, link: Switches): { shown: number; all: number } {
+export function countOn(page: Page, link: Switches): { shown: number; all: number; lines: number } {
   const all = [...reading(page), ...page.rooms.flatMap((room) => reading(page, room.id))].filter(
     (thing) => !thing.hidden,
   );
   const seen = seenBy(page, link);
-  return { shown: all.filter(seen.thing).length, all: all.length };
+  const shown = all.filter(seen.thing);
+  // A telephone number that is off is a line of something that shows.
+  const lines = shown.flatMap((thing) => linesOf(page, thing)).filter((one) => !seen.isOn(one.key));
+  return { shown: shown.length, all: all.length, lines: lines.length };
 }

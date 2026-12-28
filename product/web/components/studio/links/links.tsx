@@ -205,7 +205,7 @@ function Card({
   code: () => void;
   turn: (off: boolean) => void;
 }) {
-  const { shown, all } = countOn(page, link);
+  const { shown, all, lines: without } = countOn(page, link);
   const fresh = freshOn(page, link).length;
   const live = Boolean(link.address) && !off && !link.off && !isOver(link);
   return (
@@ -216,7 +216,7 @@ function Card({
         </span>
         <span className={styles.cardSays}>
           <b dir="auto">{nameOf(link)}</b>
-          <span>{linkWords.shows(shown, all)}</span>
+          <span>{linkWords.shows(shown, all, without)}</span>
           <small>{off ? linkWords.closed : stands(link, id)}</small>
           {fresh > 0 && <em>{linkWords.fresh(fresh)}</em>}
         </span>

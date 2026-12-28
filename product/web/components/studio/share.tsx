@@ -44,13 +44,13 @@ export function Share() {
           {links
             .filter((one) => one.address && !one.off)
             .map((link) => {
-              const { shown: some, all } = countOn(page, link);
+              const { shown: some, all, lines } = countOn(page, link);
               return (
                 <li key={link.id}>
                   <div>
                     <b dir="auto">{nameOf(link)}</b>
                     <small>
-                      {linkWords.shows(some, all)}. {stands(link, draft.id)}
+                      {linkWords.shows(some, all, lines)}. {stands(link, draft.id)}
                     </small>
                   </div>
                   <div className={styles.shareActs}>
