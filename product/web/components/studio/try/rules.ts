@@ -1,3 +1,5 @@
+'use client';
+
 import { type ElementRecord, isOwn, ownRecords, type Records } from '@hrizzup/page';
 import { shelf as elements, withRecords } from '@/components/remix/shelf.ts';
 import { type Added, addSteps } from '@/lib/studio/steps.ts';
