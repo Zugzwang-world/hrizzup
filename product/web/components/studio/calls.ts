@@ -1,5 +1,6 @@
 import type { FileFacts, Files, Op, Page } from '@hrizzup/page';
 import type { Guest } from '@/lib/studio/calls/b.ts';
+import { isTrial } from './try/ids.ts';
 
 export type { Guest };
 
@@ -84,6 +85,7 @@ export type Mine = {
 
 /** What the studio asks the server, by name: what goes in, what comes back. */
 export type Calls = {
+  'page.start': [{ page: Page }, { id: string }];
   'page.mine': [object, { pages: Mine[] }];
   /** The file is named by the browser that has it, so the page can hold it at once. */
   'files.send': [
@@ -96,7 +98,10 @@ export type Calls = {
     { put: { url: string; headers: Record<string, string> } },
   ];
   'files.done': [{ id: string; file: string }, { file: FileFacts }];
-  'steps.since': [{ id: string; rev: number }, { rev: number; ai?: Guest }];
+  'steps.since': [
+    { id: string; rev: number; screen: string },
+    { rev: number; here: { ai?: Guest } },
+  ];
   'links.list': [{ id: string }, { links: Link[] }];
   'links.make': [
     { id: string; name: string; show: readonly string[]; hide: readonly string[] },
@@ -117,7 +122,7 @@ export type Calls = {
     { link: Link },
   ];
   'links.off': [{ id: string; link: string }, object];
-  'name.free': [{ name: string }, { free: boolean; near: string[] }];
+  'name.free': [{ name: string }, { free: boolean; others: string[] }];
   'page.publish': [{ id: string; name: string }, { address: string; v: number }];
   'page.versions': [{ id: string }, { versions: Version[] }];
   'page.back': [{ id: string; base: number; v: number }, object];
@@ -209,7 +214,13 @@ const overTheLine: Asks = async (name, input) => {
 let asks: Asks = overTheLine;
 
 /** Asks the server. It never throws: no connection is an answer too (`why: 'lost'`). */
-export const ask: Asks = (name, input) => asks(name, input);
+export const ask: Asks = async (name, input) => {
+  // A page to try things on is answered in this browser.
+  if ('id' in input && isTrial(input.id)) {
+    return (await import('./try/here.ts')).answerHere(name, { ...input, id: input.id }) as never;
+  }
+  return asks(name, input);
+};
 
 /** Tests and the studio's own example pages answer by themselves. */
 export function answerWith(other: Asks): void {

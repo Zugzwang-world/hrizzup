@@ -1,0 +1,106 @@
+.draw {
+  position: fixed;
+  z-index: 60;
+  display: flex;
+  flex-direction: column;
+  background: var(--floor);
+  inset: 0;
+}
+
+.draw header {
+  display: flex;
+  align-items: center;
+  gap: 8px;
+  padding: calc(env(safe-area-inset-top, 0px) + 4px) 8px 4px;
+}
+
+.draw header > :nth-child(2) {
+  margin-left: auto;
+}
+
+.sheet {
+  position: relative;
+  min-height: 0;
+  flex: 1 1 auto;
+  overflow: hidden;
+  cursor: crosshair;
+  touch-action: none;
+  -webkit-touch-callout: none;
+  -webkit-user-select: none;
+  user-select: none;
+}
+
+.sheet svg {
+  position: absolute;
+  width: 100%;
+  height: 100%;
+  fill: none;
+  inset: 0;
+  stroke-linecap: round;
+  stroke-linejoin: round;
+}
+
+.sheet p {
+  position: absolute;
+  margin: 0;
+  padding: 24px;
+  opacity: 0.6;
+  pointer-events: none;
+  inset: 0;
+  text-align: center;
+}
+
+.draw footer {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  justify-content: center;
+  gap: 4px 24px;
+  padding: 8px 8px calc(env(safe-area-inset-bottom, 0px) + 8px);
+}
+
+.draw fieldset {
+  display: flex;
+  min-width: 0;
+  margin: 0;
+  padding: 0;
+  border: 0;
+}
+
+.draw legend {
+  position: absolute;
+  overflow: hidden;
+  width: 1px;
+  height: 1px;
+  clip-path: inset(50%);
+}
+
+.draw footer button {
+  display: grid;
+  width: 52px;
+  height: 52px;
+  place-items: center;
+  padding: 0;
+  border: 1px solid transparent;
+  border-radius: 3px;
+  background: none;
+  cursor: pointer;
+}
+
+.draw footer button[aria-pressed="true"] {
+  border-color: var(--ink);
+  background: var(--tray);
+}
+
+.draw footer i {
+  display: block;
+  width: 26px;
+  border-radius: 6px;
+  background: var(--ink);
+}
+
+.draw footer [data-colour] i {
+  height: 26px;
+  border: 1px solid var(--edge);
+  border-radius: 50%;
+}

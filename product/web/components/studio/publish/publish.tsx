@@ -1,0 +1,270 @@
+'use client';
+
+import type { Files, Page } from '@hrizzup/page';
+import { useRouter } from 'next/navigation';
+import { useEffect, useRef, useState } from 'react';
+import { Button, IconButton } from '@/components/ui/button.tsx';
+import { Drawer } from '@/components/ui/drawer.tsx';
+import { Icon } from '@/components/ui/icons.tsx';
+import { Failed } from '@/components/ui/states.tsx';
+import { toast } from '@/components/ui/toast.ts';
+import { says } from '@/content/words/studio.ts';
+import { studioAt } from '../addresses.ts';
+import { ask, type Finding } from '../calls.ts';
+import { Learn } from '../ideas/learn.tsx';
+import { Code } from '../links/code.tsx';
+import { FirstLook, SmallPage } from '../links/small-page.tsx';
+import { type Start, usePage } from '../open.ts';
+import { asWord } from '../rooms.tsx';
+import { copyText, sendLink } from '../send.ts';
+import { AddressField } from './address.tsx';
+import { emptyThings, mend } from './mend.ts';
+import styles from './publish.module.css';
+import { SignIn } from './sign-in.tsx';
+import { Versions } from './versions.tsx';
+
+const words = says.going;
+
+export type PublishProps = {
+  id: string;
+  start: Start;
+  /** The page's address when it is live already. */
+  address: string | null;
+  signedIn: boolean;
+  siteKey: string | undefined;
+  /** The site's own name in an address: `hrizzup.com`. */
+  host: string;
+};
+
+/** The last screen before others see the page: its address, how it looks in a message, what is still open, and one button. */
+export function Publish({ id, start, address, signedIn, siteKey, host }: PublishProps) {
+  const router = useRouter();
+  const { draft, page, files } = usePage(id, start);
+
+  const [name, setName] = useState(() => asWord(start.page.name).slice(0, 30));
+  const [signed, setSigned] = useState(signedIn);
+  const [asks, setAsks] = useState(false);
+  const [state, setState] = useState<'still' | 'going' | 'live'>('still');
+  const [at, setAt] = useState(address);
+  const [wrong, setWrong] = useState('');
+  const [found, setFound] = useState<readonly Finding[]>([]);
+  const [older, setOlder] = useState(false);
+  const [free, setFree] = useState<boolean | null>(null);
+  const findings = [
+    ...emptyThings(page),
+    ...found.filter((one) => page.things.some((it) => it.id === one.id)),
+  ];
+
+  const who = useRef<HTMLDivElement>(null);
+  useEffect(() => {
+    if (asks) who.current?.scrollIntoView({ block: 'center' });
+  }, [asks]);
+
+  const go = async (known = signed) => {
+    if (!known) {
+      setAsks(true);
+      return;
+    }
+    setWrong('');
+    setState('going');
+    // What was changed a moment ago goes live too.
+    await draft?.sync();
+    if (draft && draft.live.saved !== 'yes') {
+      setState('still');
+      setWrong(says.lost);
+      return;
+    }
+    const answer = await ask('page.publish', { id, name });
+    if (answer.ok) {
+      setAt(answer.address);
+      setState('live');
+      window.scrollTo(0, 0);
+      return;
+    }
+    setState('still');
+    if (answer.why === 'sign-in') {
+      setSigned(false);
+      setAsks(true);
+      return;
+    }
+    setFound(answer.findings ?? []);
+    setWrong(answer.says || says.lost);
+  };
+
+  if (state === 'live' && at) return <Live id={id} page={page} files={files} address={at} />;
+  const stopped = findings.some((one) => one.stop) || page.things.length === 0;
+
+  return (
+    <div className={styles.all} aria-busy={state === 'going'}>
+      <header className={styles.head}>
+        <IconButton
+          label={says.toPage}
+          icon={<Icon name="back" />}
+          onClick={() => router.push(studioAt(id))}
+        />
+        <h1>{words.title}</h1>
+        <Button kind="quiet" onClick={() => setOlder(true)}>
+          {words.older}
+        </Button>
+      </header>
+      <main className={styles.main}>
+        <section>
+          {address ? (
+            <>
+              <h2>{words.address}</h2>
+              <p className={styles.address}>{address.replace(/^https?:\/\//, '')}</p>
+            </>
+          ) : (
+            <>
+              <AddressField
+                label={words.address}
+                host={host}
+                name={name}
+                setName={setName}
+                say={setFree}
+              />
+            </>
+          )}
+        </section>
+
+        <section>
+          <h2>{words.message}</h2>
+          <div className={styles.message}>
+            <div className={styles.picture} style={{ backgroundColor: page.look.colours[0] }}>
+              <div aria-hidden="true">
+                <FirstLook page={page} files={files} />
+              </div>
+              <b dir="auto" style={{ color: page.look.colours[2] }}>
+                {page.name}
+              </b>
+            </div>
+            <p>
+              <b dir="auto">{page.name}</b>
+              {page.line && <span dir="auto">{page.line}</span>}
+              <small>{at?.replace(/^https?:\/\//, '') ?? `${host}/${name}`}</small>
+            </p>
+          </div>
+        </section>
+        <section>
+          <Learn id={id} />
+        </section>
+
+        {findings.length > 0 && (
+          <section>
+            <h2>{words.look}</h2>
+            <ul className={styles.findings}>
+              {findings.map((one) => {
+                const act = mend(page, one);
+                return (
+                  <li key={`${one.code}-${one.id}`} data-stop={one.stop || undefined}>
+                    <p>{one.says}</p>
+                    {act ? (
+                      <Button
+                        onClick={() => {
+                          draft?.do(act.ops, act.says);
+                          toast({
+                            says: act.says,
+                            act: { says: says.undo, do: () => draft?.undo() },
+                          });
+                        }}
+                      >
+                        {words.mend[one.code] ?? words.mend.other}
+                      </Button>
+                    ) : (
+                      <Button href={studioAt(id, '', { at: one.id ?? '' })}>{words.showMe}</Button>
+                    )}
+                  </li>
+                );
+              })}
+            </ul>
+          </section>
+        )}
+
+        {asks && !signed && (
+          <div ref={who}>
+            <SignIn
+              siteKey={siteKey}
+              next={studioAt(id, '/publish')}
+              why={words.why}
+              done={() => {
+                setSigned(true);
+                setAsks(false);
+                // They pressed Publish already: it goes on from there.
+                void go(true);
+              }}
+            />
+          </div>
+        )}
+        {wrong && <Failed happened={wrong} safe={words.safe} />}
+      </main>
+      <footer className={styles.foot}>
+        <p>{words.note}</p>
+        <Button
+          kind="main"
+          full
+          wait={state === 'going'}
+          disabled={stopped || (!address && (free === false || !name))}
+          onClick={() => void go()}
+        >
+          {state === 'going' ? words.going : address ? words.again : says.publish}
+        </Button>
+      </footer>
+      <Drawer open={older} onClose={() => setOlder(false)} title={words.older}>
+        {older && draft && <Versions draft={draft} back={() => router.push(studioAt(id))} />}
+      </Drawer>
+    </div>
+  );
+}
+
+function Live({
+  id,
+  page,
+  files,
+  address,
+}: {
+  id: string;
+  page: Page;
+  files: Files;
+  address: string;
+}) {
+  const [code, setCode] = useState(false);
+  const box = useRef<HTMLDivElement>(null);
+  const [wide, setWide] = useState(0);
+  useEffect(() => {
+    const node = box.current;
+    if (!node) return;
+    const watch = new ResizeObserver(() => setWide(Math.min(node.clientWidth, 390)));
+    watch.observe(node);
+    return () => watch.disconnect();
+  }, []);
+  return (
+    <div className={styles.live}>
+      <main>
+        <h1 role="status">{words.live}</h1>
+        <p className={styles.address}>
+          <a href={address} target="_blank" rel="noopener">
+            {address.replace(/^https?:\/\//, '')}
+          </a>
+        </p>
+        <div className={styles.liveActs}>
+          <Button kind="main" onClick={() => void sendLink(address, page.name)}>
+            {says.links.send}
+          </Button>
+          <Button onClick={() => void copyText(address)}>{says.links.copy}</Button>
+          <Button onClick={() => setCode(true)}>{says.links.code}</Button>
+        </div>
+        <div className={styles.liveMore}>
+          <Button href={studioAt(id, '/links')}>{says.share.choose}</Button>
+          <Button href={studioAt(id, '/print')}>{says.share.print}</Button>
+          <Button kind="quiet" href={studioAt(id)}>
+            {says.toPage}
+          </Button>
+        </div>
+      </main>
+      <div ref={box} className={styles.livePage}>
+        {wide > 0 && <SmallPage page={page} files={files} width={wide} />}
+      </div>
+      {code && <Code url={address} name="" onClose={() => setCode(false)} />}
+    </div>
+  );
+}

@@ -1,0 +1,90 @@
+/* A gift before it is opened: a sheet folded once, in the page's own colours. */
+
+.hz-closed {
+  position: relative;
+  display: grid;
+  height: 100%;
+  min-height: 100%;
+  box-sizing: border-box;
+  align-content: center;
+  grid-template-columns: minmax(0, 1fr);
+  justify-items: center;
+  padding: 24px min(24px, 4cqi);
+  text-align: center;
+  gap: 12px;
+  overflow-wrap: anywhere;
+}
+:is(.hz-closed, .hz-gift-words) {
+  background-color: var(--on);
+  color: var(--words);
+  font-family: var(--page-text);
+}
+
+/* The fold */
+.hz-closed::before {
+  position: absolute;
+  top: 0;
+  bottom: 0;
+  left: 50%;
+  border-left: 1px solid var(--hair);
+  content: "";
+}
+.hz-closed > * {
+  position: relative;
+  margin: 0;
+  padding-inline: 12px;
+  background: var(--on);
+}
+.hz-closed time::before {
+  content: ", ";
+}
+
+.hz-closed-for {
+  font-size: clamp(1.75rem, 13cqi, 6rem);
+  font-weight: 700;
+  line-height: 1.05;
+  overflow-wrap: anywhere;
+  text-wrap: balance;
+}
+
+.hz-closed button,
+.hz-closed-act {
+  min-width: min(9rem, 100%);
+  box-sizing: border-box;
+  min-height: 56px;
+  margin-top: 24px;
+  padding: 14px 28px;
+  border: 0;
+  background: var(--mark);
+  color: var(--mark-words);
+  font: inherit;
+  font-size: 1.125rem;
+  font-weight: 700;
+}
+.hz-closed button {
+  cursor: pointer;
+}
+
+/* The name grows with the sheet it is on, not with the screen. */
+.hz-closed-room {
+  height: 100%;
+  container-type: inline-size;
+}
+
+.hz-gift-words {
+  /* The same edge as the page below it. */
+  padding: 40px max(clamp(1rem, 4vw, 3rem), calc((100% - 72rem) / 2));
+  border-bottom: 1px solid var(--hair);
+  font-size: 1.25rem;
+  line-height: 1.4;
+}
+.hz-gift-words p {
+  max-width: 40rem;
+  margin: 0;
+  overflow-wrap: anywhere;
+  white-space: pre-line;
+}
+.hz-gift-words p + p {
+  margin-top: 0.6em;
+  color: var(--soft);
+}

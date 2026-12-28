@@ -2,6 +2,7 @@ import {
   apply,
   type By,
   bytesOf,
+  chosen,
   type Files,
   LIMITS,
   lastGesture,
@@ -48,18 +49,24 @@ export type Draft = {
   readonly canRedo: boolean;
   /** Changes the page, on screen at once and sent within 400 ms (`now`: at once). Answers the step's `ref`, or null if nothing was left to change. */
   do(ops: Op[], says: string, more?: { of?: string; now?: boolean; by?: By }): string | null;
-  /** Takes back one step, or without a `ref` the last gesture, whoever made it. */
-  undo(ref?: string): void;
+  /**
+   * Takes back one step, or without a `ref` the last gesture, whoever made it. `whole`: everything that was done together with that
+   * step.
+   */
+  undo(ref?: string, how?: { whole: true }): void;
   redo(): void;
   /** While a finger holds a thing, changes to it from elsewhere wait. */
   hold(thing: string): void;
   release(): void;
   /** Files that came by `files.done`, so they can be drawn before the server names them. */
   know(files: Files): void;
+  /** Something that has to reach the server before the next steps do, such as the names of new files. */
+  before(work: Promise<unknown>): void;
   on(fn: (news: News) => void): () => void;
   /** Sends what waits, and asks for what is new. */
   sync(): Promise<void>;
   close(): void;
+  readonly isClosed: boolean;
 };
 
 /** What a draft works with; a test hands in its own. */
@@ -138,6 +145,7 @@ export function openDraft(id: string, tools: Partial<Tools> = {}): Draft {
   let isClosed = false;
   /** Set when the server says this page isn't ours or is gone: nothing more is sent. */
   let isLost = false;
+  let first = 0;
   let sending: Promise<void> | null = null;
   let asking: Promise<void> | null = null;
   let failed = 0;
@@ -145,7 +153,15 @@ export function openDraft(id: string, tools: Partial<Tools> = {}): Draft {
   let stopSend: (() => void) | null = null;
   let stopAsk: (() => void) | null = null;
 
+  /** The same list and the same files until something changes, so whoever draws them can compare. */
+  let listed: readonly Shown[] | null = null;
+  let filed: Files | null = null;
+
   const tell = (news: News) => {
+    if (news.what === 'page') {
+      listed = null;
+      filed = null;
+    }
     for (const fn of listeners) fn(news);
   };
   const say = (says: string) => tell({ what: 'says', says });
@@ -273,7 +289,7 @@ export function openDraft(id: string, tools: Partial<Tools> = {}): Draft {
   function send(): Promise<void> {
     sending ??= sendNow().finally(() => {
       sending = null;
-      if (queue.length > 0 && !isLost && !isClosed) {
+      if (queue.length > 0 && first === 0 && !isLost && !isClosed) {
         sendIn(failed > 0 ? (TRY_AGAIN[Math.min(failed, TRY_AGAIN.length) - 1] ?? 0) : 0);
       }
     });
@@ -281,7 +297,7 @@ export function openDraft(id: string, tools: Partial<Tools> = {}): Draft {
   }
 
   async function sendNow() {
-    if (!base || queue.length === 0) return;
+    if (!base || queue.length === 0 || first > 0) return;
     const from = base;
     const { sent, steps: out } = batch();
     const answer = await use.call('steps.add', { id, base: from.rev, steps: out });
@@ -425,10 +441,12 @@ export function openDraft(id: string, tools: Partial<Tools> = {}): Draft {
       return base?.rev ?? 0;
     },
     get steps() {
-      return steps();
+      listed ??= steps();
+      return listed;
     },
     get files() {
-      return { ...base?.files, ...known };
+      filed ??= { ...base?.files, ...known };
+      return filed;
     },
     get live() {
       return live;
@@ -443,9 +461,13 @@ export function openDraft(id: string, tools: Partial<Tools> = {}): Draft {
       const line = says.slice(0, LIMITS.says);
       return put({ ref: newId('step'), says: line, ops, by, ...(of ? { of } : {}) }, now);
     },
-    undo(ref) {
+    undo(ref, how) {
       const all = steps();
-      putBack(ref === undefined ? lastGesture(all) : all.filter((step) => step.ref === ref));
+      if (ref === undefined) return putBack(lastGesture(all));
+      const step = all.find((one) => one.ref === ref);
+      if (!step) return;
+      const { n, of } = step;
+      putBack(chosen(all, how?.whole && of !== undefined ? { of } : { n }));
     },
     redo() {
       putBack(lastUndo(steps()));
@@ -463,6 +485,14 @@ export function openDraft(id: string, tools: Partial<Tools> = {}): Draft {
       known = { ...known, ...files };
       tell({ what: 'page' });
     },
+    before(work) {
+      first++;
+      const go = () => {
+        first--;
+        if (first === 0 && queue.length > 0) sendIn(0);
+      };
+      work.then(go, go);
+    },
     on(fn) {
       listeners.add(fn);
       return () => listeners.delete(fn);
@@ -470,8 +500,11 @@ export function openDraft(id: string, tools: Partial<Tools> = {}): Draft {
     async sync() {
       await ready;
       do await send();
-      while (queue.length > 0 && failed === 0 && !isLost && !isClosed);
+      while (queue.length > 0 && first === 0 && failed === 0 && !isLost && !isClosed);
       await ask();
+    },
+    get isClosed() {
+      return isClosed;
     },
     close() {
       isClosed = true;

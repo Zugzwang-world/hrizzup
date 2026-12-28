@@ -187,7 +187,7 @@ export function memoryStore(folder: string): Store {
     files: {
       async add(me, file) {
         const kept = mine(me, file.page);
-        kept.files.push({ ...file, state: 'coming', facts: null });
+        kept.files.push({ ...file, state: 'coming' });
         save(kept);
       },
       async get(me, id) {
@@ -208,18 +208,13 @@ export function memoryStore(folder: string): Store {
       async facts(ids) {
         const out: Files = {};
         for (const id of ids) {
-          const facts = fileOf(id)?.[1].facts;
-          if (facts) out[id] = facts;
+          const file = fileOf(id)?.[1];
+          if (file?.state === 'here') out[id] = file.facts;
         }
         return out;
       },
       async of(me, page) {
-        const here = mine(me, page).files.map((file) => file.facts);
-        return Object.fromEntries(
-          here
-            .filter((facts): facts is FileFacts => facts !== null)
-            .map((facts) => [facts.id, facts]),
-        );
+        return Object.fromEntries(mine(me, page).files.map((file) => [file.id, file.facts]));
       },
     },
 

@@ -45,7 +45,8 @@ export type FileRow = {
   /** What the browser said it is and weighs. Never believed. */
   type: string;
   bytes: number;
-  facts: FileFacts | null;
+  /** While it is coming, only what its owner's own browser said about it, for their eyes alone. */
+  facts: FileFacts;
 };
 
 export interface Pages {
@@ -66,7 +67,7 @@ export interface Steps {
 }
 
 export interface FilesKept {
-  add(me: Me, row: Omit<FileRow, 'facts' | 'state'>): Promise<void>;
+  add(me: Me, row: Omit<FileRow, 'state'>): Promise<void>;
   get(me: Me, id: string): Promise<FileRow>;
   here(me: Me, id: string, facts: FileFacts): Promise<void>;
   /** The facts of those of these files that are here, whoever's they are: an id can't be guessed. */

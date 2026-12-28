@@ -4,6 +4,7 @@ import {
   bySchema,
   bytesOf,
   chosen,
+  type Files,
   filesOf,
   LIMITS,
   newId,
@@ -74,6 +75,7 @@ export async function addSteps(
   for (let tries = 0; tries < TRIES; tries++) {
     const row = await store.pages.get(me, id);
     const { steps: had } = await store.steps.list(me, id);
+    const own = await store.files.of(me, id);
     const numbers = new Map(had.map((step) => [step.ref, step.n]));
     const made: Step[] = [];
     const refused: Refused[] = [];
@@ -85,7 +87,7 @@ export async function addSteps(
         isAsSent = false;
         continue;
       }
-      const done = await tryStep(store, page, one, [...had, ...made], numbers, shelf, isOurs);
+      const done = await tryStep(store, page, one, [...had, ...made], numbers, shelf, isOurs, own);
       if ('why' in done) {
         refused.push({ ref, ...done });
         continue;
@@ -120,6 +122,8 @@ async function tryStep(
   numbers: ReadonlyMap<string, number>,
   shelf: Records,
   isOurs: boolean,
+  /** The page's own files, those that are still coming among them. */
+  own: Files,
 ): Promise<Tried> {
   const read = stepIn.safeParse(sent);
   if (!read.success) return { why: 'shape', says: "This change can't be read." };
@@ -138,7 +142,7 @@ async function tryStep(
   if (ops.length > 0 && done.back.length === 0 && done.left.length > 0) {
     return { why: 'gone', says: 'What this changes is gone already.' };
   }
-  const files = await store.files.facts(filesOf(done.page));
+  const files = { ...(await store.files.facts(filesOf(done.page))), ...own };
   const [stop] = newStops(page, done.page, shelf, { by, files: { has: (id) => id in files } });
   if (stop) return { why: stop.code as Why, says: stop.says };
   return {
