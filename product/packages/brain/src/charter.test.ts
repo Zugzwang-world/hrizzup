@@ -21,14 +21,22 @@ import {
 } from './learn/index.ts';
 import { weightOf } from './learn/learn.ts';
 import { newestOf, onesOf, reachOf, read, unlikeOthers } from './learn/people.ts';
-import { brake, rehearse, sharesIn, stage, type Trial, waysOfBook } from './learn/rehearse.ts';
+import {
+  brake,
+  rehearse,
+  rehearseNeedy,
+  sharesIn,
+  stage,
+  type Trial,
+  waysOfBook,
+} from './learn/rehearse.ts';
 import { waysIn } from './learn/ways.ts';
-import type { Op, PageLike } from './page.ts';
+import type { Json, Op, PageLike } from './page.ts';
 import { Maker, PANEL } from './panel/panel.ts';
 import { SHELF } from './panel/shelf.ts';
 import { type Learnt, NOTHING_LEARNT, whatItKnows } from './pattern.ts';
 import { fits } from './pick.ts';
-import { ideasFor, ideasOn } from './suggest.ts';
+import { ideasFor, ideasOn, open } from './suggest.ts';
 import type { Idea } from './types.ts';
 import { type LearntWay, WAYS, wayId } from './ways.ts';
 import * as words from './words.ts';
@@ -63,7 +71,7 @@ const full = (page: PageLike) => ({ v: 2, open: true, ...page }) as unknown as p
 const asShown = (page: PageLike, hide: string[] = []): PageLike =>
   pages.shown(full(page), { show: [], hide, news: 'show' }, shelf) as unknown as PageLike;
 const told = ({ page, steps }: Diary<PageLike>, mine = 0): Digest =>
-  digest(asShown(page), { whole: page, steps, mine, shelf: SHELF });
+  digest(asShown(page), { whole: page, off: [], steps, mine, shelf: SHELF });
 
 /** A way nobody at Hrizzup wrote down, and somebody who does it. */
 const MAP: Habit['way'] = ['beside', 'map', 'words'];
@@ -202,7 +210,9 @@ describe('the charter', { timeout: 60_000 }, () => {
     for (let i = 0; i < 20; i += 1) {
       const page = privatePage(i);
       expectPlain(told(new Diary(page, carry)));
-      expectPlain(digest(page, { whole: page, steps: privateSteps(page), mine: 0, shelf: SHELF }));
+      expectPlain(
+        digest(page, { whole: page, off: [], steps: privateSteps(page), mine: 0, shelf: SHELF }),
+      );
     }
     // The longest one there can be fits into the store, however it writes its commas.
     const thing = {
@@ -232,7 +242,14 @@ describe('the charter', { timeout: 60_000 }, () => {
       for (const one of [page, about as unknown as PageLike]) {
         const { things } = one;
         for (const only of [undefined, things.slice(0, 9).map((thing) => thing.id)]) {
-          const how = { whole: page, steps, mine: 2, shelf: SHELF, ...(only ? { only } : {}) };
+          const how = {
+            whole: page,
+            off: [],
+            steps,
+            mine: 2,
+            shelf: SHELF,
+            ...(only ? { only } : {}),
+          };
           const written = digest(one, how);
           // It has read them: it knows what part of life the page is about, and says no word of it.
           expect(written.life.length, String(i)).toBeGreaterThan(0);
@@ -337,6 +354,14 @@ describe('the charter', { timeout: 60_000 }, () => {
       for (const count of [ones, days, lives === 3 ? 0 : lives]) expect(count % 5).toBe(0);
     }
     expect([report.records % 5, report.ones % 5]).toEqual([0, 0]);
+    // Where people do it is told by the parts of life with five people or more, and by no fewer.
+    const home = (inGames: number) => {
+      const lives = [...Array(12).fill(0), ...Array(12).fill(1), ...Array(inGames).fill(2)];
+      const all = lives.map((at) => pageWith(MAP, 'hand', LIVES[at] as (typeof LIVES)[number]));
+      return new Set(learn(reads(all), []).knowledge.ways[0]?.[4]);
+    };
+    expect(home(4)).toEqual(new Set([LIVES[0], LIVES[1]]));
+    expect(home(5)).toEqual(new Set([LIVES[0], LIVES[1], LIVES[2]]));
     // Its examples are drawn on pages we made up, and nothing else is ever drawn on.
     expect(stage().map(({ panel }) => panel)).toEqual(PANEL);
   });
@@ -351,10 +376,31 @@ describe('the charter', { timeout: 60_000 }, () => {
     diary.do(HAND, [...add('t_byhand01'), ...add('t_secret01')]);
     const { page, steps } = diary;
     const main = asShown(page, ['t_secret01']);
-    const one = digest(main, { whole: page, steps, mine: 0, shelf: SHELF });
+    const one = digest(main, { whole: page, off: [], steps, mine: 0, shelf: SHELF });
     expect(one.things.filter((thing) => thing.in === 'hand')).toHaveLength(1);
     expect(one.things).toHaveLength(told(diary).things.length - 1);
     expect(one.own).toBe(1);
+    // What an AI or one of our ideas takes away from between two things leaves them side by side, and
+    // that is theirs: only what a hand takes away is the owner's.
+    for (const [who, said] of [
+      [AI, 'other'],
+      [IDEA, 'idea'],
+      [HAND, 'hand'],
+    ] as const) {
+      const between = desk();
+      const { id } = { id: 't_between1' };
+      between.diary.do(HAND, [
+        ...between.add(id),
+        { do: 'move', in: 'things', id, after: between.first },
+      ]);
+      expect(told(between.diary).things[2]?.next).toBe('hand');
+      between.diary.do(who, [{ do: 'drop', in: 'things', id }]);
+      expect(told(between.diary).things.map((thing) => thing.next)).toEqual([
+        undefined,
+        said,
+        'other',
+      ]);
+    }
   });
 
   it('4.2 hears only what somebody did by hand: of a page made for them, what they changed', () => {
@@ -367,12 +413,39 @@ describe('the charter', { timeout: 60_000 }, () => {
     expect(told(diary, mine)).toMatchObject({ own: 0, minutes: 0 });
     diary.do(HAND, [{ do: 'move', in: 'things', id: 't_theirs01', after: first }]);
     const now = told(diary, mine);
-    // Moved between two others, it has two neighbours by hand, and nothing else is theirs.
-    expect(now.things.filter((thing) => thing.next === 'hand')).toHaveLength(2);
+    // Moved between two others, it has two neighbours by hand; the two it left apart are neighbours by
+    // its hand too, since a pair made by taking something away is the taker's. Nothing else is theirs.
+    expect(now.things.filter((thing) => thing.next === 'hand')).toHaveLength(3);
     expect(now.things.filter((thing) => thing.in !== 'other')).toEqual([]);
     expect(now.own).toBe(1);
     const ways = [...waysIn(now)].filter(([, by]) => by.has('hand')).map(([way]) => way);
     expect(ways.every((way) => way.startsWith('beside|'))).toBe(true);
+    // A thing dropped beside the second of seven splits their part and pushes five of them down: what the
+    // hand did is the one thing it dragged, and not the five that are renumbered.
+    const make = new Maker('seven', { kind: 'person', name: 'Ina' });
+    make.band(
+      {},
+      ...Array.from({ length: 7 }, (_, i): [string, Json] => ['own/words', { text: `Line ${i}` }]),
+    );
+    make.band({}, ['own/picture', { picture: make.photo() }]);
+    const column = new Diary(make.page, carry);
+    const [, second, , , , , , picture] = column.page.things;
+    const next = (() => {
+      let n = 0;
+      return () => `b_seven${String(++n).padStart(3, '0')}`;
+    })();
+    const ops = pages.land(
+      full(column.page) as never,
+      picture as never,
+      { beside: second?.id ?? '', on: 'right' } as never,
+      next,
+    );
+    column.do(HAND, ops as Op[]);
+    const dragged = told(column);
+    expect(dragged.own).toBe(1);
+    expect(dragged.things.filter((thing) => thing.in === 'hand')).toHaveLength(2);
+    expect(dragged.things.filter((thing) => thing.next === 'hand')).toHaveLength(1);
+    expect(dragged.opens).toBe('other');
   });
 
   it('4.4 stays as it is, however many bad pages come', () => {
@@ -395,9 +468,15 @@ describe('the charter', { timeout: 60_000 }, () => {
     expect(many(five)).toBe(5);
     expect(many(five.map((one) => ({ ...one, voice: 1 })))).toBe(1);
     expect(many(five.map((one) => ({ ...one, crowd: 1 })))).toBe(1);
-    // Somebody of the crowd who has a second page brings that one along.
+    // Somebody of the crowd who has a second page from another place is one more person than the crowd:
+    // the most pairs of a voice and a crowd that share neither.
     const [a, b, c] = five as [Read, Read, Read];
-    expect(many([a, { ...b, crowd: a.crowd }, { ...c, voice: b.voice }])).toBe(1);
+    expect(many([a, { ...b, crowd: a.crowd }, { ...c, voice: b.voice }])).toBe(2);
+    // Nor can one person hold a way down by publishing from every finder's address: five finders, each
+    // from a place of their own, and one more voice that comes from all five places.
+    const finders = maps(5).map((one, i) => ({ ...one, voice: 100 + i, crowd: 200 + i }));
+    const spoiler = finders.map((one, i) => ({ ...one, voice: 99, crowd: 200 + i, came: 'x' }));
+    expect(many([...finders, ...spoiler])).toBe(5);
     // Two pages with nearly everything alike are a page and its copy; two people who agree once aren't.
     const [page, other] = people(2, 'alike', { hand: 1, most: 90 }) as [Read, Read];
     const [last] = page.digest.things.slice(-1);
@@ -485,6 +564,31 @@ describe('the charter', { timeout: 60_000 }, () => {
       }),
     );
     expect(knows(learn(plenty, []))).toEqual([]);
+    // Done more often than chance brings it, but not half as often again, it is still no way: a map beside
+    // words stands on nine pages in ten where chance would put it on two in three, and on nine in ten
+    // where chance would put it on one in two.
+    const few = (order: readonly ('map' | 'words' | 'link' | 'picture')[], at: number) => {
+      const page = pageWith(null, 'other', LIVES[at % 9]);
+      const things = order.map((is, place) => ({
+        ...{ is, band: 0, far: 0 as const, in: 'hand' as const },
+        ...(place ? { next: 'hand' as const } : {}),
+      }));
+      return { ...page, bands: ['one' as const], things };
+    };
+    const mostly = (together: readonly string[], apart: readonly string[]) =>
+      reads(
+        Array.from({ length: 300 }, (_, i) =>
+          few((i % 10 < 9 ? together : apart) as Parameters<typeof few>[0], i),
+        ),
+      );
+    expect(
+      knows(learn(mostly(['map', 'words', 'link'], ['map', 'link', 'words']), [])),
+    ).not.toContain(MAP_ID);
+    expect(
+      knows(
+        learn(mostly(['map', 'words', 'link', 'picture'], ['map', 'link', 'picture', 'words']), []),
+      ),
+    ).toContain(MAP_ID);
     // Nor does anything come of people who put their things down anywhere.
     for (const [many, seed] of [
       [50, 'a'],
@@ -551,15 +655,21 @@ describe('the charter', { timeout: 60_000 }, () => {
 
   it('5.4 sits a fixed exam first, and says why when it fails', () => {
     const trials = rehearse(NOTHING_LEARNT, 8);
+    const visits = rehearseNeedy(NOTHING_LEARNT, 8);
     const [first, ...others] = trials as [Trial, ...Trial[]];
-    expect(exam(NOTHING_LEARNT, trials)).toEqual([]);
+    expect(exam(NOTHING_LEARNT, trials, visits)).toEqual([]);
     const spoilt = (change: (idea: Idea, i: number) => Idea): Trial[] => [
       { ...first, ideas: first.ideas.map(change) },
       ...others,
     ];
     const one = first.ideas[0] as Idea;
     const isFirst = (i: number, change: Partial<Idea>) => (i === 0 ? change : {});
-    const faults: readonly [says: RegExp, trials: Trial[], learnt?: Partial<Learnt>][] = [
+    const faults: readonly [
+      says: RegExp,
+      trials: Trial[],
+      learnt?: Partial<Learnt>,
+      visits?: Trial[],
+    ][] = [
       [
         /can’t be carried out/,
         spoilt((idea, i) => ({ ...idea, ...isFirst(i, { bound: { page: 't_gone' } }) })),
@@ -597,21 +707,15 @@ describe('the charter', { timeout: 60_000 }, () => {
           ideas: trial.ideas.map((idea) => ({ ...idea, far: false })),
         })),
       ],
-      [
-        /fewer needs/,
-        trials.map((trial) => ({
-          ...trial,
-          ideas: trial.ideas.filter(({ pattern }) => !trial.panel.needs.includes(pattern)),
-        })),
-      ],
+      [/fewer needs/, trials, {}, visits.map((trial) => ({ ...trial, ideas: [] }))],
       [/fewer different ideas/, trials.map((trial) => ({ ...trial, ideas: first.ideas }))],
       [
         /closer together/,
         trials.map((trial) => ({ ...trial, panel: first.panel, ideas: first.ideas })),
       ],
     ];
-    for (const [says, bad, learnt] of faults)
-      expect(exam({ ...NOTHING_LEARNT, ...learnt }, bad).join(' ')).toMatch(says);
+    for (const [says, bad, learnt, more] of faults)
+      expect(exam({ ...NOTHING_LEARNT, ...learnt }, bad, more ?? visits).join(' ')).toMatch(says);
     // What learning says about itself is what the exam said.
     for (const seed of ['a', 'b', 'c']) {
       const { passed, report, knowledge } = learn(
@@ -655,6 +759,20 @@ describe('the charter', { timeout: 60_000 }, () => {
         expect(ideas.some((idea) => idea.far)).toBe(hasFar);
       }
     }
+    // A way found among people from far away is one from far away, and one found nearby is not.
+    const idea = (far: 0 | 1) => {
+      const way = ['beside', 'map', 'words', far, []] as unknown as LearntWay;
+      const learnt = { ...NOTHING_LEARNT, ways: [way] };
+      return PANEL.flatMap(({ page, today }) =>
+        ideasOn(open(page, { shelf: SHELF, today }), { learnt }).filter(
+          ({ idea: one }) => one.pattern === wayId(way),
+        ),
+      ).map(({ idea: one }) => one.far);
+    };
+    expect(idea(1).length).toBeGreaterThan(0);
+    expect(idea(1).every(Boolean)).toBe(true);
+    expect(idea(0).length).toBeGreaterThan(0);
+    expect(idea(0).some(Boolean)).toBe(false);
     // A page with one drawing on it, whose owner said "Never" to the few things left to ask: silence, and
     // no idea out of thin air. The book has a question for every page we could think of until then.
     const make = new Maker('end', { kind: 'person', name: 'Ina' });
@@ -743,6 +861,21 @@ describe('the charter', { timeout: 60_000 }, () => {
       reads([...sides, ...Array(3).fill({ ...pageWith(SIDE), ...change })]);
     const strange = { loud: 100, full: 0, dark: 100, warm: 0, straight: 0 };
     expect(doseOf(three(strange))).toBeGreaterThan(doseOf(three({})));
+    // What a page that is unlike the others did only because chance had it so is no more for being unlike:
+    // its chance counts double as its deed does.
+    const wall = (life: (typeof LIVES)[number], change: object) => ({
+      ...pageWith(null, 'other', life),
+      ...change,
+      bands: ['side' as const],
+      things: Array(3).fill({ is: 'picture', band: 0, far: 0, in: 'hand' }),
+    });
+    const expected = (change: object) =>
+      reads([
+        ...Array.from({ length: 40 }, (_, i) => wall(LIVES[i % 9] as (typeof LIVES)[number], {})),
+        ...Array.from({ length: 3 }, () => wall(LIVES[0] as (typeof LIVES)[number], change)),
+      ]);
+    expect(doseOf(expected({}))).toBe(1);
+    expect(doseOf(expected(strange))).toBe(1);
   });
 
   it('6.4 reaches further when pages have come closer together three times running', () => {

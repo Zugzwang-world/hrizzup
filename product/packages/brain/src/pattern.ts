@@ -24,6 +24,8 @@ export type Need = {
   word?: readonly Word[];
   /** The page has nothing like it. */
   none?: true;
+  /** Lies in the same part of the page as the thing of this name. */
+  sharing?: string;
 };
 
 export type Where =

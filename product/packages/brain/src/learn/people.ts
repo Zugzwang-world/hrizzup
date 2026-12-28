@@ -2,7 +2,7 @@ import { hash } from '../chance.ts';
 import type { Way } from '../page.ts';
 import { WAYS } from '../ways.ts';
 import { KINDS, LISTED } from '../words.ts';
-import { type Shown, type WayKey, waysIn } from './ways.ts';
+import { type Shown, type WayKey, waysIn, wordOf } from './ways.ts';
 
 /**
  * Who counts as one person, and how unlike the others their page is (docs/brain/design.md, 4.1). One
@@ -61,50 +61,163 @@ export function read(records: readonly Read[]): Told[] {
 
 const COPY = { least: 8, shared: 0.9 } as const;
 
-/** Two pages with nearly the same eight or more ways by hand: one was made from the other. */
-function isCopy(a: ReadonlySet<WayKey>, b: ReadonlySet<WayKey>): boolean {
-  const [small, large] = a.size < b.size ? [a, b] : [b, a];
-  if (small.size < COPY.least || small.size < COPY.shared * large.size) return false;
-  let missing = 0;
-  const most = small.size - COPY.shared * large.size;
-  for (const of of small) {
-    if (large.has(of)) continue;
-    missing += 1;
-    if (missing > most) return false;
-  }
-  return true;
+/**
+ * What stands where on a page, as pieces of two things standing next to each other: each with its kind,
+ * how its part lies, who put it there and who made it a neighbour. A copy keeps the pieces, with what was
+ * added in between; two beginners who put similar things down hold almost none of them in common.
+ */
+function piecesOf({ things, bands }: Shown, words: Map<string, number>): number[] {
+  const marks = things.map((thing) =>
+    [wordOf(thing), thing.far, bands[thing.band] ?? '', thing.in, thing.next ?? '']
+      .concat([thing.pour ?? '', thing.was ?? '', thing.swap ?? ''])
+      .join(),
+  );
+  const pieces = marks.map((mark, i) => {
+    const isSame = i > 0 && things[i - 1]?.band === things[i]?.band;
+    const piece = `${isSame ? marks[i - 1] : ''}|${mark}`;
+    const known = words.get(piece);
+    if (known !== undefined) return known;
+    words.set(piece, words.size);
+    return words.size - 1;
+  });
+  return pieces.sort((a, b) => a - b);
 }
 
-export function onesOf(records: readonly Told[]): One[] {
-  const first = records.map((_, i) => i);
-  const rootOf = (i: number): number => {
+/** How many pieces two sorted lists share, each counted as often as both have it. */
+function sharedBy(a: readonly number[], b: readonly number[]): number {
+  let [i, j, both] = [0, 0, 0];
+  while (i < a.length && j < b.length) {
+    const [x, y] = [a[i] as number, b[j] as number];
+    if (x === y) {
+      both += 1;
+      i += 1;
+      j += 1;
+    } else if (x < y) i += 1;
+    else j += 1;
+  }
+  return both;
+}
+
+/** Nine in ten of what stands on the smaller page stands on the larger, and the larger has little more. */
+function isCopy(a: readonly number[], b: readonly number[]): boolean {
+  const [small, large] = a.length < b.length ? [a, b] : [b, a];
+  if (small.length < COPY.shared * large.length) return false;
+  return sharedBy(small, large) >= COPY.shared * small.length;
+}
+
+/**
+ * Which person each record is. Records that share a voice or a crowd belong together, and how many people
+ * they are is the most pairs of a voice and a crowd that can be taken without sharing either: so a
+ * single person can't become many by publishing from everybody's address, nor can many become one.
+ */
+function peopleOf(records: readonly Told[]): number[] {
+  const nodes = new Map<string, number>();
+  const nodeOf = (name: string): number => {
+    const known = nodes.get(name);
+    if (known !== undefined) return known;
+    nodes.set(name, nodes.size);
+    return nodes.size - 1;
+  };
+  const edges = records.map(({ voice, crowd }) => ({
+    v: nodeOf(`v${voice}`),
+    c: nodeOf(`c${crowd}`),
+  }));
+  const group = Array.from({ length: nodes.size }, (_, i) => i);
+  const groupOf = (i: number): number => {
     let at = i;
-    while (first[at] !== at) at = first[at] as number;
-    first[i] = at;
+    while (group[at] !== at) at = group[at] as number;
+    group[i] = at;
     return at;
   };
-  const join = (i: number, j: number) => {
-    const [a, b] = [rootOf(i), rootOf(j)];
-    first[Math.max(a, b)] = Math.min(a, b);
-  };
-  const had = new Map<string, number>();
-  records.forEach(({ voice, crowd }, i) => {
-    for (const name of [`voice ${voice}`, `crowd ${crowd}`]) {
-      const other = had.get(name);
-      if (other === undefined) had.set(name, i);
-      else join(other, i);
-    }
+  for (const { v, c } of edges) {
+    group[Math.max(groupOf(v), groupOf(c))] = Math.min(groupOf(v), groupOf(c));
+  }
+  const clusters = new Map<number, number[]>();
+  edges.forEach(({ v }, i) => {
+    const at = groupOf(v);
+    clusters.set(at, [...(clusters.get(at) ?? []), i]);
   });
-  const large = records.flatMap(({ byHand }, i) => (byHand.size >= COPY.least ? [i] : []));
-  large.forEach((i, at) => {
-    for (const j of large.slice(at + 1)) {
-      const [a, b] = [records[i], records[j]];
-      if (a && b && rootOf(i) !== rootOf(j) && isCopy(a.byHand, b.byHand)) join(i, j);
+  const person = new Array<number>(records.length).fill(0);
+  let many = 0;
+  for (const mine of clusters.values()) {
+    const found = pairsIn(mine.map((i) => edges[i] as (typeof edges)[number]));
+    mine.forEach((i, at) => {
+      person[i] = many + (found[at] as number);
+    });
+    many += Math.max(...found) + 1;
+  }
+  return person;
+}
+
+/**
+ * For each edge of a cluster the person it is: a pair that is taken, or the person whose voice or crowd it
+ * shares. Pairs are taken in the order the records come, and a person is numbered by its first edge.
+ */
+function pairsIn(edges: readonly { v: number; c: number }[]): number[] {
+  const crowdsOf = new Map<number, number[]>();
+  for (const { v, c } of edges) {
+    const held = crowdsOf.get(v) ?? [];
+    if (!held.includes(c)) held.push(c);
+    crowdsOf.set(v, held);
+  }
+  const holder = new Map<number, number>();
+  const find = (v: number, seen: Set<number>): boolean => {
+    for (const c of crowdsOf.get(v) ?? []) {
+      if (seen.has(c)) continue;
+      seen.add(c);
+      const other = holder.get(c);
+      if (other === undefined || find(other, seen)) {
+        holder.set(c, v);
+        return true;
+      }
     }
+    return false;
+  };
+  for (const v of crowdsOf.keys()) find(v, new Set());
+  // Each pair is a person, numbered by the first edge that has both its voice and its crowd.
+  const first = new Map<string, number>();
+  edges.forEach(({ v, c }, i) => {
+    if (holder.get(c) === v && !first.has(`${v}.${c}`)) first.set(`${v}.${c}`, i);
+  });
+  const numbered = new Map(
+    [...first].sort((a, b) => a[1] - b[1]).map(([name], at) => [name, at] as const),
+  );
+  const ofVoice = new Map<number, number>();
+  const ofCrowd = new Map<number, number>();
+  for (const [c, v] of holder) {
+    const at = numbered.get(`${v}.${c}`) as number;
+    ofVoice.set(v, at);
+    ofCrowd.set(c, at);
+  }
+  return edges.map(({ v, c }) => {
+    const own = numbered.get(`${v}.${c}`);
+    if (own !== undefined) return own;
+    return Math.min(
+      ofVoice.get(v) ?? Number.POSITIVE_INFINITY,
+      ofCrowd.get(c) ?? Number.POSITIVE_INFINITY,
+    );
+  });
+}
+
+/** Everything one person made, as one: their voices and crowds, and the pages that copy theirs. */
+export function onesOf(records: readonly Told[]): One[] {
+  const person = peopleOf(records);
+  const words = new Map<string, number>();
+  const lumps = new Map<number, number>();
+  const firsts: { pieces: number[]; lump: number }[] = [];
+  records.forEach((record, i) => {
+    const mine = person[i] as number;
+    if (record.byHand.size < COPY.least || lumps.has(mine)) return;
+    // A page joins the first page of a lump, never a page that only copies another: copies don't chain.
+    const pieces = piecesOf(record.digest, words);
+    const found = firsts.find((one) => isCopy(pieces, one.pieces));
+    lumps.set(mine, found?.lump ?? mine);
+    if (!found) firsts.push({ pieces, lump: mine });
   });
   const ones = new Map<number, One>();
   records.forEach((record, i) => {
-    const root = rootOf(i);
+    const mine = person[i] as number;
+    const root = lumps.get(mine) ?? mine;
     const one = ones.get(root);
     if (one) one.records.push(record);
     else ones.set(root, { records: [record] });
