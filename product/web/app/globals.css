@@ -34,6 +34,23 @@
   --color-note: var(--note);
   --font-display: var(--font-instrument-serif), ui-serif, Georgia, serif;
   --font-sans: ui-sans-serif, system-ui, -apple-system, "Segoe UI", Roboto, "Noto Sans", sans-serif;
+
+  /* Hrizzup's own screens (`.workshop`, below). */
+  --color-floor: var(--floor);
+  --color-bench: var(--bench);
+  --color-tray: var(--tray);
+  --color-edge: var(--edge);
+  --color-soft: var(--soft);
+  --color-faint: var(--faint);
+  --color-new: var(--new);
+  --color-stop: var(--stop);
+  --color-good: var(--good);
+  --text-print: 0.8125rem;
+  --text-label: 0.9375rem;
+  --text-read: 1.0625rem;
+  --text-drawer: 1.375rem;
+  --text-screen: 2rem;
+  --text-front: clamp(2.5rem, 7.5vw, 5.75rem);
 }
 
 html {
@@ -57,4 +74,76 @@ a {
   outline: 2px solid var(--accent);
   outline-offset: 3px;
   border-radius: 2px;
+}
+
+/*
+ * How Hrizzup's own screens look: the front, coming in, the studio, the marketplace. "A workshop at night": dark, calm, and all
+ * colour comes from people's pages. The values live here and nowhere else; `components/ui` is built from them. A route's layout
+ * wraps its pages in `Screen` (components/ui/screen.tsx), which is what puts `.workshop` on the page; every other page of the site
+ * keeps the values above.
+ */
+:root {
+  --floor: #121211; /* the ground */
+  --bench: #1c1b1a; /* drawers, bars, sheets that lie on the floor */
+  --tray: #282725; /* fields, a pressed button, a row under the finger */
+  --edge: #6b685e; /* the outline of a field or a second button */
+  --soft: #c9c6bb; /* second words */
+  --faint: #a29f93; /* small print */
+  --new: #ffc247; /* something new or waiting: a dot, a number */
+  --stop: #ff7d66; /* throwing away, something went wrong */
+  --good: #9fd08a; /* saved, live */
+  --quick: 120ms; /* the answer to a touch */
+  --slide: 220ms; /* a drawer */
+  --ease: cubic-bezier(0.2, 0.8, 0.2, 1);
+  --side: 16px; /* from the window's edge to the words */
+}
+
+@media (min-width: 900px) {
+  :root {
+    --side: 32px;
+  }
+}
+
+@media (min-width: 1440px) {
+  :root {
+    --side: 48px;
+  }
+}
+
+.workshop,
+:root:has(.workshop) {
+  --paper: #f1efe8; /* the one main button of a screen; its words are the floor's colour */
+  --ink: #f1efe8; /* words */
+  --line: #3a3935; /* hairlines that only divide */
+  --muted: var(--faint);
+  --accent: var(--ink);
+  --note: var(--tray);
+  color-scheme: dark;
+}
+
+:root:has(.workshop) body {
+  background: var(--floor);
+}
+
+.workshop {
+  min-height: 100dvh;
+  background: var(--floor);
+  color: var(--ink);
+  font-family:
+    var(--font-instrument-sans), ui-sans-serif, system-ui, -apple-system, "Segoe UI", Roboto,
+    "Noto Sans", sans-serif;
+  font-size: 1.0625rem;
+  line-height: 1.45;
+}
+
+.workshop ::selection {
+  background: var(--ink);
+  color: var(--floor);
+}
+
+@media (prefers-reduced-motion: reduce) {
+  :root {
+    --quick: 0ms;
+    --slide: 0ms;
+  }
 }
