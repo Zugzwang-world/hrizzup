@@ -124,13 +124,14 @@ export function Bench() {
       </p>
       <OpenTry />
       <div className={styles.shown}>
-        {SHOWN.slice(0, 2).map((one) => (
+        {/* One is what the first view holds; every other brings two or three typefaces and a ground of its own. */}
+        {SHOWN.slice(0, 1).map((one) => (
           <Example key={one.title} {...one} />
         ))}
       </div>
       <More>
         <div className={styles.shown}>
-          {SHOWN.slice(2).map((one) => (
+          {SHOWN.slice(1).map((one) => (
             <Example key={one.title} {...one} />
           ))}
         </div>

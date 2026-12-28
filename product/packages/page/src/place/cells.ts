@@ -22,7 +22,7 @@ const WORDY = new Set([
 export const isWordy = (thing: Pick<Thing, 'is'>): boolean => WORDY.has(thing.is);
 
 /**
- * The columns' contents, in reading order. In a band where one thing fills the screen, all its words stand over it together. When there are no more things than columns, each has its own; otherwise words join
+ * The columns' contents, in reading order. In a band where one thing fills the screen, all its words stand over it together. When the things need no more columns than there are, each has its own; otherwise words join
  * the words before them, and a title after other words begins a new column.
  */
 export function cells(band: Pick<Band, 'way' | 'wide'>, things: readonly Thing[]): Thing[][] {
@@ -34,7 +34,8 @@ export function cells(band: Pick<Band, 'way' | 'wide'>, things: readonly Thing[]
     ];
   }
   const columns = band.wide ?? 2;
-  if (band.way !== 'side' || things.length <= columns) return things.map((thing) => [thing]);
+  const needs = things.reduce((all, thing) => all + (thing.span ?? 1), 0);
+  if (band.way !== 'side' || needs <= columns) return things.map((thing) => [thing]);
   const found: Thing[][] = [];
   for (const thing of things) {
     const open = found.at(-1);

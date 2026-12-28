@@ -1,5 +1,5 @@
 import { describe, expect, it } from 'vitest';
-import { asBigAsItGoes, widthOf, widthsOf } from './wide.ts';
+import { ACCENTS, asBigAsItGoes, HANGS, STACKED, widthOf, widthsOf } from './wide.ts';
 
 describe('how wide a title is', () => {
   it('counts what stands there, not how many letters there are', () => {
@@ -33,5 +33,13 @@ describe('how wide a title is', () => {
   it('lets scripts without spaces break where they like, and never answers nothing', () => {
     expect(widthOf('ラジオ修理のお店です', 'grotesk')).toBeLessThan(5);
     expect(widthOf('', 'grotesk')).toBeGreaterThan(0);
+  });
+
+  it('sees letters that reach out of their line', () => {
+    expect(ACCENTS.test('Ångström')).toBe(true);
+    expect(ACCENTS.test('Zoë')).toBe(false);
+    expect(STACKED.test('Nguyễn')).toBe(true);
+    expect(STACKED.test('Zoë')).toBe(false);
+    expect(HANGS.test('Jun')).toBe(true);
   });
 });

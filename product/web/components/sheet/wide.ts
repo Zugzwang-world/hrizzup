@@ -71,13 +71,19 @@ export function widthsOf(text: string, face: TextFace, most: number): number[] {
 
 /**
  * The size of a title that is as big as it goes: on as many lines as let it be largest, with the whole of it on one screen. A short one
- * stays on one line.
+ * stays on one line. `line` is the height of its lines: signs above the letters need more.
  */
-export function asBigAsItGoes(text: string, face: TextFace): string {
+export function asBigAsItGoes(text: string, face: TextFace, line = 0.9): string {
   const lines = widthsOf(text, face, [...text].length <= 14 ? 1 : 8);
   const sizes = lines.map((width, at) => {
-    const high = 0.9 * (at + 1) + 0.38;
+    const high = line * (at + 1) + 0.38;
     return `min(97cqi / ${width.toFixed(2)}, var(--screen) * ${(0.8 / high).toFixed(3)})`;
   });
   return sizes.length > 1 ? `max(${sizes.join(', ')})` : (sizes[0] ?? '');
 }
+
+/** A capital with a sign above it, or a letter with two of them, reaches into the line before. */
+export const ACCENTS = /[À-ÅÇ-ÏÑ-ÖØ-Ýḱ-ỿŠŽČŘŇĎŤĚŮŐŰŻŹĆŃŚ]/u;
+export const STACKED = /[ẤẦẨẪẬẮẰẲẴẶẾỀỂỄỆỐỒỔỖỘỚỜỞỠỢỨỪỬỮỰấầẩẫậắằẳẵặếềểễệốồổỗộớờởỡợứừửữựǕǗǙǛǖǘǚǜ]/u;
+/** Letters that begin left of where they stand. */
+export const HANGS = /^[Jj]/u;

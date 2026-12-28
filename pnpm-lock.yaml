@@ -269,6 +269,9 @@ importers:
       '@hrizzup/page':
         specifier: workspace:*
         version: link:../page
+      '@hrizzup/remix':
+        specifier: workspace:*
+        version: link:../remix
       '@hrizzup/shelf':
         specifier: workspace:*
         version: link:../shelf

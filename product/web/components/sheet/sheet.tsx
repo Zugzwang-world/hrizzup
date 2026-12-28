@@ -37,8 +37,10 @@ export function Sheet({
   const topTitle = firstTitle(page, bands, things);
   const name = page.rooms.find((one) => one.id === room)?.name ?? page.name;
   const { look } = page;
-  // A page that never puts two things beside each other is a letter, not a magazine: it gets a letter's width.
-  const letter = bands.every((band) => band.way === 'one' || band.way === 'list');
+  // A page that never puts two things beside each other, and never fills the window, is a letter: it gets a letter's width.
+  const letter = bands.every(
+    ({ way, edge, ground }) => (way === 'one' || way === 'list') && edge !== 'window' && !ground,
+  );
   const now = dressOf(look, hour);
   /** Without a title of its own the page's name stands at the top, and is written there like any other words. */
   const writable = (at: 'name' | 'line', ask: string) =>

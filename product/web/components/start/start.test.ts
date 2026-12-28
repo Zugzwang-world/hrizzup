@@ -1,10 +1,10 @@
-import { answersSchema, fit as check } from '@hrizzup/page';
+import { firstPages as makePages } from '@hrizzup/first';
+import { answersSchema, fit as check, type Files } from '@hrizzup/page';
 import { shelf } from '@hrizzup/shelf/all';
 import { describe, expect, it } from 'vitest';
 import { allWays } from './all.ts';
-import { address, crossOut, run } from './answers.ts';
+import { type Answers, address, crossOut, run } from './answers.ts';
 import { setAside } from './begin.ts';
-import { firstPages } from './first.ts';
 import {
   type Ask,
   after,
@@ -15,6 +15,9 @@ import {
   settle,
   type Way,
 } from './way.ts';
+
+const firstPages = (answers: Answers, files: Files, round: number) =>
+  makePages({ told: {}, ...answers }, files, round);
 
 const [plain, gift, kinds] = allWays as [Way, Way, Way];
 
@@ -221,8 +224,15 @@ describe('three first pages', () => {
   it('stand with a name and nothing else, and invent nothing', async () => {
     const bare = run(plain, { name: { typed: 'Mira' }, kind: { picked: ['person'] } });
     for (const page of await firstPages(bare.answers, {}, 0)) {
-      expect(page.things.length).toBeGreaterThan(0);
-      for (const { fill } of page.things) expect(fill).toEqual({ text: 'Mira' });
+      const own = page.things.filter(({ is }) => is.startsWith('own/'));
+      expect(own.length).toBeGreaterThan(0);
+      for (const { fill } of own) expect(fill).toEqual({ text: { $from: 'name' } });
+      // An element beside it is still open: no word in it is ours, but for the name on its sign.
+      for (const { is, fill } of page.things)
+        if (!is.startsWith('own/'))
+          expect(JSON.stringify(fill)).toMatch(
+            /^\{("words":\{("\w+":\{"\$from":"name"\},?)+\})?\}$/,
+          );
     }
   });
 });

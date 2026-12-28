@@ -10,7 +10,7 @@ import { Picture } from './picture.tsx';
 import { Player } from './player.tsx';
 import type { Read } from './read.ts';
 import type { Met, Mode } from './types.ts';
-import { asBigAsItGoes, widthOf } from './wide.ts';
+import { ACCENTS, asBigAsItGoes, HANGS, STACKED, widthOf } from './wide.ts';
 
 /**
  * The page's own things (`own/…`; what each holds is `ownRecords` in `@hrizzup/page`). Plain, real text and real links: readable
@@ -70,7 +70,7 @@ function Title({ thing, page, fill, look, mode, top, dressed }: OwnProps) {
   const { text: face } = page.look;
   const fit =
     size === 'huge'
-      ? { '--fit': asBigAsItGoes(text, face) }
+      ? { '--fit': asBigAsItGoes(text, face, STACKED.test(text) ? 1.22 : 0.9) }
       : { '--words-wide': widthOf(text, face).toFixed(2) };
   const align = look.one('align', ['left', 'middle', 'right'], 'left');
   const made = text !== '' && (page.look.letters?.way ?? 'plain') !== 'plain';
@@ -82,7 +82,13 @@ function Title({ thing, page, fill, look, mode, top, dressed }: OwnProps) {
     </Suspense>
   );
   return (
-    <hgroup className={`hz-title hz-size-${size}`} data-align={align} data-made={made || undefined}>
+    <hgroup
+      className={`hz-title hz-size-${size}`}
+      data-align={align}
+      data-made={made || undefined}
+      data-tall={(size !== 'huge' && ACCENTS.test(text)) || STACKED.test(text) || undefined}
+      data-hangs={HANGS.test(text) || undefined}
+    >
       {made && mode !== 'edit' ? (
         draw(as)
       ) : (
@@ -247,6 +253,7 @@ function Filling({
             '--small': `url("${small}")`,
             '--large': `url("${large}")`,
             backgroundPosition: at,
+            ...(file.wide && file.tall ? { '--ratio': (file.wide / file.tall).toFixed(3) } : {}),
           } as CSSProperties
         }
       />
@@ -403,8 +410,9 @@ function Links({ fill, look }: OwnProps) {
 
 function OneList({ fill, look, mode, share }: OwnProps) {
   const as = look.one('as', ['lines', 'pictures', 'days', 'columns'], 'lines');
+  const size = look.one('size', ['small', 'normal', 'big'], 'normal');
   return (
-    <div className={`hz-list hz-as-${as}`}>
+    <div className={`hz-list hz-as-${as} hz-size-${size}`}>
       <Field
         as="h3"
         at="fill/title"

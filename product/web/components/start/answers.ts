@@ -24,7 +24,8 @@ export type Ran = {
   result: Result | null;
 };
 
-const PHOTO = 'f_photo';
+/** What the photo is called while it only lies on this device. */
+export const PHOTO = 'f_photo00000000000';
 /** The letters one choice or one word of somebody's own may have, a few words of theirs, and an address. */
 const ONE = 80;
 const WORDS = 600;

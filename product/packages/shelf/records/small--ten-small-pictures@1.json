@@ -207,7 +207,15 @@
   "nails",
   "words/tag"
  ],
- "bound": [],
+ "bound": [
+  "nails",
+  "nail art",
+  "make-up",
+  "beauty",
+  "jewellery",
+  "stickers",
+  "tiles"
+ ],
  "recipes": [
   {
    "as": "nails",

@@ -175,6 +175,10 @@
        {
         "name": "gone",
         "label": "Gone"
+       },
+       {
+        "name": "",
+        "label": "I don’t know"
        }
       ]
      },
@@ -286,7 +290,7 @@
    "as": "photos",
    "to": "walls",
    "takes": "pictures",
-   "least": 1,
+   "least": 3,
    "most": 48,
    "needs": [
     "picture"
