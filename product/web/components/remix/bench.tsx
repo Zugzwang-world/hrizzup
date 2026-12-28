@@ -1,5 +1,8 @@
 import { dress, GROUNDS, HANDS, type Look, paint, TEXT_FACES } from '@hrizzup/remix';
+import { preload } from 'react-dom';
+import { GROUND_ART } from './art.ts';
 import styles from './bench.module.css';
+import { More, OpenTry } from './bench-open.tsx';
 import { groundStyle, lookStyle } from './ground.ts';
 import { Letters, lettersOf } from './letters.tsx';
 
@@ -82,7 +85,35 @@ const SHOWN: readonly (Omit<Look, 'colours'> & { from: string[]; title: string; 
     },
   ];
 
+function Example({ from, title, words, ...rest }: (typeof SHOWN)[number]) {
+  const blank: Look = {
+    ...rest,
+    colours: ['#ffffff', '#ffffff', '#000000', '#000000', '#000000'],
+  };
+  const op = paint({ look: blank }, from).ops[0];
+  const look = { ...blank, colours: (op?.do === 'set' ? op.to : from) as Look['colours'] };
+  const now = dress(look);
+  return (
+    <section
+      className={styles.one}
+      style={{ ...lookStyle(look), ...groundStyle(look.ground, now) }}
+    >
+      <Letters {...lettersOf(look, now)} text={title} size="big" />
+      <p className={styles.words}>{words}</p>
+      <div className={styles.paper} style={groundStyle({ sort: 'plain', is: 'paper' }, now)}>
+        <p className={styles.hand}>Back at four, or ring.</p>
+        <p className={styles.soft}>
+          Open from half past seven. <b>Find the door</b>
+        </p>
+        <span className={styles.button}>Write to us</span>
+      </div>
+    </section>
+  );
+}
+
 export function Bench() {
+  // the largest thing in the first view
+  preload(GROUND_ART.plaster.src, { as: 'image', fetchPriority: 'high' });
   return (
     <>
       <h1 className="text-3xl font-semibold">Looks</h1>
@@ -91,37 +122,19 @@ export function Bench() {
         {Object.keys(TEXT_FACES).length} typefaces, {Object.keys(HANDS).length} hands, and titles in
         eight ways. Every page here is an example.
       </p>
+      <OpenTry />
       <div className={styles.shown}>
-        {SHOWN.map(({ from, title, words, ...rest }) => {
-          const blank: Look = {
-            ...rest,
-            colours: ['#ffffff', '#ffffff', '#000000', '#000000', '#000000'],
-          };
-          const op = paint({ look: blank }, from).ops[0];
-          const look = { ...blank, colours: (op?.do === 'set' ? op.to : from) as Look['colours'] };
-          const now = dress(look);
-          return (
-            <section
-              key={title}
-              className={styles.one}
-              style={{ ...lookStyle(look), ...groundStyle(look.ground, now) }}
-            >
-              <Letters {...lettersOf(look, now)} text={title} size="big" />
-              <p className={styles.words}>{words}</p>
-              <div
-                className={styles.paper}
-                style={groundStyle({ sort: 'plain', is: 'paper' }, now)}
-              >
-                <p className={styles.hand}>Back at four, or ring.</p>
-                <p className={styles.soft}>
-                  Open from half past seven. <b>Find the door</b>
-                </p>
-                <span className={styles.button}>Write to us</span>
-              </div>
-            </section>
-          );
-        })}
+        {SHOWN.slice(0, 2).map((one) => (
+          <Example key={one.title} {...one} />
+        ))}
       </div>
+      <More>
+        <div className={styles.shown}>
+          {SHOWN.slice(2).map((one) => (
+            <Example key={one.title} {...one} />
+          ))}
+        </div>
+      </More>
     </>
   );
 }

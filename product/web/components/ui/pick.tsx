@@ -17,6 +17,7 @@ export function Pick({
   onChange,
   many = false,
   big = false,
+  shape = 'square',
   className,
 }: {
   label: string;
@@ -27,6 +28,8 @@ export function Pick({
   onChange?: (value: string[]) => void;
   many?: boolean;
   big?: boolean;
+  /** How the pictures are cut: `wide` for something written, `small` when there are many. */
+  shape?: 'square' | 'wide' | 'small';
   className?: string;
 }) {
   const pictures = items.some((item) => item.picture);
@@ -34,7 +37,12 @@ export function Pick({
     <fieldset className={[styles.pick, className].filter(Boolean).join(' ')}>
       <legend className={hideLabel ? 'sr-only' : undefined}>{label}</legend>
       <div
-        className={[styles.picks, pictures && styles.pictures, big && styles.bigPicks]
+        className={[
+          styles.picks,
+          pictures && styles.pictures,
+          pictures && shape !== 'square' && styles[shape],
+          big && styles.bigPicks,
+        ]
           .filter(Boolean)
           .join(' ')}
       >
@@ -51,7 +59,12 @@ export function Pick({
                 else onChange?.(value.filter((one) => one !== item.id));
               }}
             />
-            {item.picture && <span className={styles.choicePicture}>{item.picture}</span>}
+            {/* the words beside it say what it is */}
+            {item.picture && (
+              <span className={styles.choicePicture} aria-hidden="true">
+                {item.picture}
+              </span>
+            )}
             <span className={styles.choiceSays}>
               {item.says}
               {item.note && <small>{item.note}</small>}

@@ -13,10 +13,10 @@ const at = (id: string) => `url(#${id})`;
 function worn(stage: Stage, name: string): Part[] {
   const { art, laid, pad, worn: by } = stage;
   if (!art.worn || by < 0.04) return [];
-  const size = Math.max(700, laid.cap * 2.6);
+  const size = Math.max(420, laid.cap * 1.5);
   // the darker the picture, the sooner it goes: a straight line steep enough to have an edge
   const steep = 7;
-  const from = -(by * 0.24) * steep;
+  const from = -(by * 0.14) * steep;
   const room = { x: -pad, y: -pad, width: laid.wide + pad * 2, height: laid.high + pad * 2 };
   return [
     part(
