@@ -9,6 +9,7 @@ export const front = {
   have: 'I have a page',
   example: 'Example',
   nobody: 'An example. Nobody real.',
+  look: 'Take this look',
   open: (name: string) => `Open the page of ${name}`,
   turning: 'Pages to look at',
   journey: {

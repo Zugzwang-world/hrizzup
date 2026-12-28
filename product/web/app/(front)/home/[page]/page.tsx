@@ -1,6 +1,7 @@
 import type { Metadata } from 'next';
 import Link from 'next/link';
 import { notFound } from 'next/navigation';
+import { getPages } from '@/components/market/market.ts';
 import { Sheet } from '@/components/sheet';
 import '@/components/sheet/write.css';
 import { front } from '@/content/words/front.ts';
@@ -27,6 +28,7 @@ export async function generateMetadata(props: Props): Promise<Metadata> {
 export default async function ExamplePage(props: Props) {
   const one = await find(props);
   if (!one || currentEnvironment() === 'production') notFound();
+  const onShelf = (await getPages()).some(({ id }) => id === one.word);
   return (
     <Sheet
       page={one.page}
@@ -40,6 +42,11 @@ export default async function ExamplePage(props: Props) {
             <Link href="/start" prefetch={false}>
               {front.make}
             </Link>
+            {onShelf && (
+              <Link href={`/market/page/${one.word}`} prefetch={false}>
+                {front.look}
+              </Link>
+            )}
           </p>
         </footer>
       }

@@ -1,0 +1,94 @@
+/* The papers themselves, for the printer and the photographer. */
+
+@page {
+  size: A4;
+  margin: 0;
+}
+@page card {
+  size: 91mm 61mm;
+  margin: 0;
+}
+.sheets {
+  display: flex;
+  flex-direction: column;
+  width: fit-content;
+  background: #fff;
+}
+.sheets[data-what="card"] {
+  page: card;
+}
+.sheets > * {
+  break-after: page;
+  break-inside: avoid;
+}
+.sheets > :last-child {
+  break-after: auto;
+}
+
+/* Ten cards, each edge touching the next: one cut frees two. The marks stand outside, where nobody sees them on a card. */
+.ten {
+  position: relative;
+  display: grid;
+  grid-template-columns: repeat(2, calc(85 * var(--u)));
+  grid-template-rows: repeat(5, calc(55 * var(--u)));
+  align-content: center;
+  justify-content: center;
+  width: calc(210 * var(--u));
+  height: calc(297 * var(--u));
+  background: 0 0 / 100% 100% no-repeat;
+  print-color-adjust: exact;
+}
+/* a hair wider than its page, so rounding never leaves a white line at the edge the knife may miss */
+.sheets[data-what="card"] > section {
+  margin-right: -0.2mm;
+  border-right: 0.2mm solid transparent;
+}
+
+/* The screen that chooses: the sheets lie on it as paper lies on a table */
+
+.choose {
+  display: grid;
+  gap: 16px;
+}
+.desk {
+  display: grid;
+  gap: 16px;
+  justify-items: center;
+  padding: 24px 16px;
+  background: var(--bench);
+}
+.lies {
+  container: paper / inline-size;
+  width: min(100%, 24rem);
+}
+.lies[data-what="card"],
+.lies[data-what="square"] {
+  width: min(100%, 20rem);
+}
+.lies[data-what="share"] {
+  width: min(100%, 36rem);
+}
+.turns,
+.gets {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 8px;
+  align-items: center;
+}
+.turns {
+  justify-content: space-between;
+}
+.try {
+  display: grid;
+  gap: 16px;
+  max-width: 44rem;
+  margin-inline: auto;
+  padding: 16px var(--side) 72px;
+}
+.try h1 {
+  font-size: 2rem;
+  font-stretch: 85%;
+  font-weight: 700;
+  line-height: 1.05;
+  letter-spacing: -0.02em;
+}

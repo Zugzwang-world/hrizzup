@@ -1,0 +1,103 @@
+/* "Let others use this": what they get on one side, what is asked on the other. */
+
+.give {
+  display: grid;
+  gap: 28px;
+  max-width: 76rem;
+  padding: 24px var(--side) 0;
+}
+.give h1 {
+  font-size: 2rem;
+  font-stretch: 85%;
+  font-weight: 700;
+  line-height: 1.05;
+  letter-spacing: -0.02em;
+  text-wrap: balance;
+}
+.give header p {
+  max-width: 34rem;
+  margin-top: 12px;
+  color: var(--soft);
+}
+.offer {
+  display: grid;
+  gap: 32px;
+}
+.offer > * {
+  min-width: 0;
+}
+.offer figcaption {
+  margin-bottom: 12px;
+  color: var(--soft);
+}
+.given {
+  overflow: clip;
+  margin-inline: calc(var(--side) * -1);
+}
+.given :global(.hz-sheet) {
+  --screen: 20rem;
+
+  min-height: 0;
+}
+/* as large as what comes, so nothing jumps */
+.shape {
+  display: block;
+  height: 60svh;
+  background: var(--bench);
+}
+.offer dt {
+  font-weight: 600;
+}
+.offer dd {
+  max-width: 34rem;
+  margin: 0 0 16px;
+  color: var(--soft);
+}
+.offer form {
+  display: grid;
+  gap: 24px;
+  max-width: 34rem;
+  padding-top: 24px;
+  border-top: 1px solid var(--line);
+  margin-top: 8px;
+}
+.offer form > button {
+  justify-self: start;
+}
+.by {
+  color: var(--faint);
+  font-size: 0.8125rem;
+}
+.done {
+  display: grid;
+  gap: 12px;
+  max-width: 34rem;
+}
+.done h2:focus {
+  outline: none;
+}
+.done h2 {
+  font-size: 1.375rem;
+  font-weight: 700;
+}
+.done p {
+  color: var(--soft);
+  overflow-wrap: anywhere;
+}
+.acts {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 12px;
+  margin-top: 12px;
+}
+
+@media (min-width: 60rem) {
+  .offer {
+    grid-template-columns: minmax(0, 3fr) minmax(20rem, 2fr);
+    gap: 48px;
+    align-items: start;
+  }
+  .given {
+    margin-inline: 0;
+  }
+}
