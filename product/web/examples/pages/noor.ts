@@ -1,9 +1,19 @@
+import type { FileFacts } from '@hrizzup/page';
+import { lent } from '../lent.ts';
 import { example, look } from '../make.ts';
+import { pictures } from '../pictures.ts';
 
 const wide = (file: string, says: string, span?: 2) => ({
   is: 'own/picture',
   ...(span ? { span } : {}),
   fill: { picture: file, says, alt: says },
+});
+
+const frame = (picture: FileFacts, title: string, place: string) => ({
+  id: `p_${picture.id.slice(6, 12)}`,
+  pic: lent(picture).id,
+  title,
+  ...(place ? { place } : {}),
 });
 
 export const noor = example(
@@ -136,6 +146,38 @@ export const noor = example(
             look: { size: 'normal' },
           },
           wide('f_roadaway00000000', 'The eleventh.'),
+        ],
+      },
+      {
+        way: 'one',
+        edge: 'window',
+        air: 'close',
+        things: [
+          {
+            is: 'small/contact-sheet',
+            fill: {
+              words: {
+                margin: 'Eleven dinosaurs, one roll.',
+                pencil: 'Ring the one you’d hang. I won’t laugh.',
+                thanks: 'Good eye. I’ll write to you.',
+                missed: 'The twelfth. It was behind a car wash.',
+                offer: 'A print',
+              },
+              frames: [
+                frame(pictures.roadDesert, 'Black wire, white hills', 'Texas'),
+                frame(pictures.roadSmile, 'Pleased to see everybody', 'Rapid City'),
+                frame(pictures.roadTwo, 'Neither of them moved', 'Gila Bend'),
+                frame(pictures.roadWings, 'It would leave if it could', 'Vantage'),
+                frame(pictures.roadDusk, 'Before the car park lights', 'Cabazon'),
+                frame(pictures.roadAsleep, 'She has lost something', 'Rapid City'),
+                frame(pictures.roadTree, 'Eating the only tree', 'Gila Bend'),
+                frame(pictures.roadBones, 'Somebody stopped halfway', 'Arizona'),
+                frame(pictures.roadHead, 'The rest was never built', 'Ruidoso'),
+                frame(pictures.roadSilver, 'Singing, I think', 'Near Velarde'),
+                frame(pictures.roadAway, 'The eleventh', ''),
+              ],
+            },
+          },
         ],
       },
       { way: 'one', things: [{ is: 'own/met', fill: { title: 'Who I met on the way' } }] },

@@ -2,6 +2,7 @@ import type { Page } from '@hrizzup/page';
 import { dress } from '@hrizzup/remix';
 import { Sheet } from '@/components/sheet';
 import { front } from '@/content/words/front.ts';
+import { Glass } from './glass.tsx';
 import { bandsOnPhone } from './opening.ts';
 import styles from './wall.module.css';
 import type { WallPage } from './wall.ts';
@@ -13,7 +14,7 @@ import type { WallPage } from './wall.ts';
 export function PageWindow({
   one,
   page,
-  awake = false,
+  awake = true,
   later = false,
 }: {
   one: WallPage;
@@ -25,14 +26,12 @@ export function PageWindow({
 }) {
   return (
     <div className={styles.window}>
-      <div
+      <Glass
         className={styles.glass}
-        data-later={later || undefined}
+        later={later}
         data-phone={bandsOnPhone(page)}
         // Its own ground is there before the page is drawn: nobody scrolls past black holes.
         style={{ background: dress(page.look).ground }}
-        inert
-        aria-hidden="true"
       >
         <Sheet
           page={page}
@@ -42,7 +41,7 @@ export function PageWindow({
           awake={awake}
           later={later}
         />
-      </div>
+      </Glass>
       <a className={styles.over} href={one.href}>
         <span>{front.open(one.page.name)}</span>
       </a>

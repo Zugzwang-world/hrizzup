@@ -1,7 +1,11 @@
+import { existsSync } from 'node:fs';
 import { fit as check } from '@hrizzup/page';
 import { shelf } from '@hrizzup/shelf/all';
 import { describe, expect, it } from 'vitest';
 import { examples } from '@/examples/index.ts';
+import { lentFile } from '@/examples/lent.ts';
+import { pictures } from '@/examples/pictures.ts';
+import { sounds } from '@/examples/sounds.ts';
 import { bandsOnPhone, cover, opening, spans } from './opening.ts';
 
 describe('the opening of a page', () => {
@@ -91,6 +95,39 @@ describe('the example pages', () => {
       for (const [id, facts] of Object.entries(files)) expect(facts.id).toBe(id);
     },
   );
+
+  it('give their elements only files an element may read, and each of those is there', () => {
+    const all = examples.flatMap(({ page, files }) =>
+      page.things
+        .filter(({ is }) => !is.startsWith('own/'))
+        .flatMap(({ fill }) => JSON.stringify(fill).match(/f_[A-Za-z0-9]{16}/g) ?? [])
+        .map((id) => files[id]),
+    );
+    expect(all.length).toBeGreaterThan(10);
+    const known = [...Object.values(pictures), ...Object.values(sounds)];
+    for (const file of all) {
+      for (const url of [file?.url, ...(file?.sizes ?? []).map(([, at]) => at)]) {
+        expect(url).toMatch(/^\/files\/example\/[^/]+$/);
+        const found = lentFile(url?.split('/').at(-1) ?? '', known);
+        expect(existsSync(new URL(`../../examples/${found?.path}`, import.meta.url))).toBe(true);
+      }
+    }
+    for (const name of ['../make.ts', 'nothing.webp', '', 'riders'])
+      expect(lentFile(name, known)).toBeNull();
+  });
+
+  it('show through a private link what it is for, and hold no word of the rest', () => {
+    const mika = examples.find(({ word }) => word === 'mika');
+    const band = JSON.stringify(mika?.links.find(({ word }) => word === 'band')?.page);
+    expect(band).toContain('a trombonist');
+    expect(band).toContain('I study geology');
+    for (const rest of ['beekeeper', 'octopus', 'essay', 'moped', 'juggler', 'mika@']) {
+      expect(JSON.stringify(mika?.page)).toContain(rest);
+      expect(band).not.toContain(rest);
+    }
+    const all = examples.flatMap(({ links }) => links);
+    expect(all.every(({ page }) => page.things.length > 1)).toBe(true);
+  });
 
   it('are each unlike the others in look', () => {
     const looks = examples.map(({ page }) => page.look.colours.join());

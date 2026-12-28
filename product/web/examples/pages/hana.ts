@@ -1,9 +1,15 @@
+import type { FileFacts } from '@hrizzup/page';
+import { lent } from '../lent.ts';
 import { example, look } from '../make.ts';
 import { pictures } from '../pictures.ts';
 
-const drawing = (picture: { id: string }, says: string) => ({
-  is: 'own/picture',
-  fill: { picture: picture.id, says, alt: says },
+const drawing = (picture: FileFacts, name: string, price: string, hours: number, note: string) => ({
+  id: `d_${picture.id.slice(5, 11)}`,
+  name,
+  pic: lent(picture).id,
+  price,
+  hours,
+  note,
 });
 
 export const hana = example('hana', 'Tattooist in Brno', {
@@ -37,16 +43,40 @@ export const hana = example('hana', 'Tattooist in Brno', {
       ],
     },
     {
-      way: 'grid',
-      wide: 3,
-      title: 'Free to take. Each is drawn on one person, then it’s gone.',
+      way: 'one',
+      edge: 'window',
+      air: 'close',
       things: [
-        drawing(pictures.inkFrog, 'Frog, climbing. A palm wide.'),
-        drawing(pictures.inkMoth, 'Moth with six eyes. Shoulder blade.'),
-        drawing(pictures.inkDragonfly, 'Dragonfly from above. Forearm.'),
-        drawing(pictures.inkCricket, 'Cricket. Goes well round an ankle.'),
-        drawing(pictures.inkSnail, 'Snail. The smallest I do.'),
-        drawing(pictures.inkWasp, 'Wasp. Taken by Marek, who is afraid of them.'),
+        {
+          is: 'small/one-of-each',
+          fill: {
+            money: 'Kč',
+            words: {
+              top: 'Free to take. Each is drawn on one person, then it’s gone.',
+              never: 'Your ex. Not even small.',
+              pad: 'Take it home and look at it for a week.',
+              rule: 'Eat before you come',
+              chair: 'The lamp',
+            },
+            designs: [
+              drawing(pictures.inkFrog, 'Frog, climbing', '3 200', 3, 'A palm wide.'),
+              drawing(
+                pictures.inkMoth,
+                'Moth with six eyes',
+                '4 800',
+                5,
+                'Best on a shoulder blade.',
+              ),
+              drawing(pictures.inkDragonfly, 'Dragonfly', '3 600', 3, 'From above. Forearm.'),
+              drawing(pictures.inkCricket, 'Cricket', '2 900', 2, 'Goes well round an ankle.'),
+              drawing(pictures.inkSnail, 'Snail', '1 800', 1, 'The smallest I do.'),
+              {
+                ...drawing(pictures.inkWasp, 'Wasp', '3 600', 3, 'He’s afraid of them.'),
+                who: 'Marek',
+              },
+            ],
+          },
+        },
       ],
     },
     {

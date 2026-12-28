@@ -68,15 +68,28 @@ export const ines = example('ines', 'Teaches Portuguese in Porto', {
       ],
     },
     {
-      way: 'one',
+      way: 'side',
+      wide: 2,
       ground: { sort: 'plain', is: 'ink' },
-      title: 'Six words for your first week',
       things: [
         {
-          is: 'own/list',
-          fill: { items: { $from: 'lists/l_words', as: 'own' } },
-          look: { as: 'columns' },
-          span: 4,
+          is: 'own/title',
+          fill: {
+            text: 'Six words for your first week',
+            under: 'Look one up, turn it over. If you hear one I forgot, write it down for me.',
+          },
+          look: { size: 'big' },
+        },
+        {
+          is: 'small/words-only-we-use',
+          fill: {
+            words: {
+              label: 'First week',
+              blank: 'Not in here. Ask on the tram.',
+              found: 'The nod you give a neighbour whose name you never caught',
+            },
+            cards: { $from: 'lists/l_words', as: 'cards' },
+          },
         },
       ],
     },

@@ -81,16 +81,33 @@ export const bicycleClinic = example('bicycle-clinic', 'Mends bicycles in Gronin
       ],
     },
     {
-      way: 'side',
-      wide: 2,
+      way: 'one',
       things: [
         {
           is: 'own/list',
           fill: { title: 'What it costs', items: { $from: 'lists/l_prices', as: 'own' } },
+          look: { as: 'columns' },
         },
+      ],
+    },
+    {
+      way: 'one',
+      edge: 'window',
+      air: 'close',
+      things: [
         {
-          is: 'own/list',
-          fill: { title: 'In the ward today', items: { $from: 'lists/l_ward', as: 'own' } },
+          is: 'small/visiting-hours',
+          fill: {
+            words: {
+              title: 'Come and see them any time',
+              under: 'Don’t mention rust',
+              ward: 'In the ward today',
+              quiet: 'No bells, please',
+              offer: 'I have a part',
+              home: 'Rode home',
+            },
+            projects: { $from: 'lists/l_ward', as: 'projects' },
+          },
         },
       ],
     },

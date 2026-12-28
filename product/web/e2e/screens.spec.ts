@@ -138,8 +138,19 @@ async function identityProblems(page: Page): Promise<string[]> {
   return found;
 }
 
-for (const view of views) {
-  test(`fits at ${view.name}`, async ({ browser, browserName }, testInfo) => {
+/**
+ * Every size is checked in shares, each a test of its own with every so-manieth page of the list: the list grows with every new screen,
+ * and one test has 120 seconds, which Safari's engine needed for all of them (28 December 2026). A page is in exactly one share.
+ */
+const SHARES = [1, 2] as const;
+
+for (const [view, share] of views.flatMap((view) =>
+  SHARES.map((share) => [view, share] as const),
+)) {
+  test(`fits at ${view.name}, share ${share} of ${SHARES.length}`, async ({
+    browser,
+    browserName,
+  }, testInfo) => {
     const base = testInfo.project.use;
     const options: BrowserContextOptions = {
       ...(base.baseURL ? { baseURL: base.baseURL } : {}),
@@ -158,7 +169,8 @@ for (const view of views) {
       );
     }
 
-    for (const check of pagesToCheck()) {
+    const mine = pagesToCheck().filter((_, at) => at % SHARES.length === share - 1);
+    for (const check of mine) {
       const context = await browser.newContext({
         ...options,
         storageState: check.admin

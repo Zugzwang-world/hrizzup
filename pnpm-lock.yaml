@@ -337,9 +337,6 @@ importers:
 
   product/packages/print:
     dependencies:
-      '@hrizzup/letters':
-        specifier: workspace:*
-        version: link:../letters
       '@hrizzup/page':
         specifier: workspace:*
         version: link:../page

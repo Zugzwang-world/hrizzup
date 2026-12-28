@@ -61,6 +61,52 @@ export const anders = example('anders', 'Mends radios nobody else will', {
     },
     {
       way: 'one',
+      edge: 'window',
+      air: 'close',
+      things: [
+        {
+          is: 'small/home-on-the-dial',
+          fill: {
+            words: {
+              rule: 'Turn slowly',
+              quiet: 'Take your time. It has.',
+              gapname: 'The garage',
+              gapplace: 'Aarhus, behind the blue door',
+              gaphears: 'A soldering iron, rain on tin, and somebody not saying anything.',
+              cassette: 'Liv, 1994, singing',
+            },
+            stations: [
+              {
+                id: 's_1',
+                name: 'Aunt Else',
+                place: 'Her sitting room, 1962',
+                hears: 'Dance music, and her telling the dog who is singing.',
+              },
+              {
+                id: 's_2',
+                name: 'The kitchen',
+                place: 'Third floor, 1958',
+                hears: 'The news at noon. Nobody was allowed to chew.',
+              },
+              {
+                id: 's_3',
+                name: 'The ship',
+                place: 'North of Skagen, 1961',
+                hears: 'The weather for places they had already left.',
+              },
+              {
+                id: 's_4',
+                name: 'The orange one',
+                place: 'A lake. They say it wasn’t.',
+                hears: 'Football, then water.',
+              },
+            ],
+          },
+        },
+      ],
+    },
+    {
+      way: 'one',
       ground: { sort: 'plain', is: 'accent' },
       things: [
         {

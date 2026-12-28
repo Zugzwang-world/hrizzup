@@ -16,6 +16,7 @@
   display: inline-flex;
   min-height: 48px;
   align-items: center;
+  margin-right: 24px;
   color: inherit;
 }
 

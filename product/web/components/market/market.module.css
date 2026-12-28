@@ -1,0 +1,459 @@
+/* The marketplace: pictures large, words small, no box around anything. The one loud thing is the sentence that asks. */
+
+.market {
+  padding-bottom: 96px;
+}
+
+/* The sentence */
+
+.ask {
+  display: grid;
+  gap: 8px;
+  justify-items: start;
+  padding: 24px var(--side) 40px;
+}
+.sentence {
+  max-width: 30ch;
+  /* its longest word never grows past a small phone's edge */
+  font-size: min(var(--text-front), 20vw);
+  font-stretch: 85%;
+  font-weight: 700;
+  line-height: 1.24;
+  letter-spacing: -0.025em;
+  text-wrap: pretty;
+}
+/* a quiet button's word stands where the sentence begins, not its edge */
+.ask > button {
+  margin-inline-start: -16px;
+}
+.ask > p {
+  color: var(--soft);
+}
+.ask[data-small] {
+  padding-block: 0 24px;
+}
+.ask[data-small] .sentence {
+  max-width: none;
+  font-size: var(--text-drawer);
+  letter-spacing: -0.01em;
+  line-height: 1.6;
+}
+.sentence button {
+  display: inline;
+  padding: 0;
+  border: 0;
+  border-radius: 3px;
+  background: none;
+  color: var(--faint);
+  font: inherit;
+  letter-spacing: inherit;
+  text-align: left;
+  text-decoration: underline;
+  text-decoration-color: var(--edge);
+  text-decoration-thickness: 0.06em;
+  text-underline-offset: 0.12em;
+  cursor: pointer;
+  touch-action: manipulation;
+}
+/* the comma belongs to the word before it, and is no part of what is underlined */
+.sentence button > span {
+  display: inline-block;
+  color: var(--ink);
+}
+.sentence button[data-chosen] {
+  color: var(--ink);
+  text-decoration-color: var(--ink);
+}
+@media (hover: hover) {
+  .sentence button:hover {
+    color: var(--ink);
+  }
+}
+
+/* The words to choose from, in the drawer */
+
+.words button {
+  display: flex;
+  gap: 12px;
+  align-items: center;
+  width: 100%;
+  min-height: 48px;
+  padding: 8px 0;
+  border: 0;
+  border-top: 1px solid var(--line);
+  background: none;
+  color: var(--soft);
+  font: inherit;
+  text-align: left;
+  cursor: pointer;
+}
+.words li:first-child button {
+  border-top: 0;
+}
+.words button[aria-pressed="true"] {
+  color: var(--ink);
+  font-weight: 700;
+}
+@media (hover: hover) {
+  .words button:hover {
+    color: var(--ink);
+  }
+}
+.swatch {
+  flex: none;
+  width: 28px;
+  height: 28px;
+  border: 1px solid var(--edge);
+  border-radius: 50%;
+}
+.swatch[data-colour="any"] {
+  background: linear-gradient(135deg, transparent 48%, var(--edge) 48% 52%, transparent 52%);
+}
+.swatch[data-colour="red"] {
+  background: #d3382c;
+}
+.swatch[data-colour="orange"] {
+  background: #ec7a2a;
+}
+.swatch[data-colour="yellow"] {
+  background: #f0c22f;
+}
+.swatch[data-colour="green"] {
+  background: #3f8f4e;
+}
+.swatch[data-colour="teal"] {
+  background: #2f8f8c;
+}
+.swatch[data-colour="blue"] {
+  background: #2f62c4;
+}
+.swatch[data-colour="purple"] {
+  background: #7b4bb3;
+}
+.swatch[data-colour="pink"] {
+  background: #ee8fb0;
+}
+.swatch[data-colour="brown"] {
+  background: #805435;
+}
+.swatch[data-colour="black"] {
+  background: #050505;
+}
+.swatch[data-colour="white"] {
+  background: #ffffff;
+}
+.swatch[data-colour="grey"] {
+  background: #8d8d8d;
+}
+.swatch[data-colour="many"] {
+  background: conic-gradient(#d3382c, #f0c22f, #3f8f4e, #2f62c4, #ee8fb0, #d3382c);
+}
+
+/* The wall: rows as high as each other that fill the width */
+
+.shelf,
+.found {
+  container: shelf / inline-size;
+  padding-inline: var(--side);
+}
+.shelf + .shelf {
+  margin-top: 72px;
+}
+.shelf header {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 0 16px;
+  align-items: baseline;
+  justify-content: space-between;
+  margin-bottom: 16px;
+}
+.shelf h2 {
+  font-size: 1.375rem;
+  font-weight: 700;
+  line-height: 1.3;
+}
+.shelf h2 + p > a {
+  margin-top: 16px;
+}
+.wall {
+  --gap: 12px;
+
+  display: flex;
+  flex-wrap: wrap;
+  gap: 28px var(--gap);
+}
+/* a hair less than its share, so that rounding never pushes the last one of a row down */
+.wall > li {
+  width: calc(var(--phone) - var(--phone-gaps) * var(--gap) - 0.05px);
+  min-width: 0;
+}
+/* letters turned up large on a small phone: one thing to a row */
+@container shelf (max-width: 15rem) {
+  .wall > li {
+    width: 100%;
+  }
+}
+@container shelf (min-width: 36rem) {
+  .wall {
+    --gap: 20px;
+  }
+  .wall > li {
+    width: calc(var(--tablet) - var(--tablet-gaps) * var(--gap) - 0.05px);
+  }
+}
+@container shelf (min-width: 58rem) {
+  .wall {
+    --gap: 24px;
+  }
+  .wall > li {
+    width: calc(var(--laptop) - var(--laptop-gaps) * var(--gap) - 0.05px);
+  }
+}
+.ware {
+  display: grid;
+  grid-template-columns: minmax(0, 1fr);
+  width: 100%;
+  padding: 0;
+  border: 0;
+  background: none;
+  color: var(--ink);
+  font: inherit;
+  text-align: left;
+  text-decoration: none;
+  cursor: pointer;
+}
+.picture {
+  display: block;
+  margin-bottom: 10px;
+  overflow: clip;
+  background: var(--bench);
+}
+/* A browser fetches pictures several screens ahead of whoever scrolls; these wait until somebody comes near. */
+.picture[data-later] {
+  content-visibility: auto;
+}
+.picture img {
+  display: block;
+  width: 100%;
+  height: 100%;
+  /* a photograph that isn't quite of the shape its element says fills its place all the same */
+  object-fit: cover;
+  transition: scale 600ms var(--ease);
+}
+.picture[data-object] img {
+  object-fit: contain;
+}
+@media (hover: hover) and (prefers-reduced-motion: no-preference) {
+  .ware:hover img {
+    scale: 1.02;
+  }
+}
+.name {
+  font-weight: 600;
+  line-height: 1.3;
+}
+.does {
+  margin-top: 2px;
+  color: var(--faint);
+  font-size: 0.8125rem;
+  line-height: 1.4;
+}
+/* Whole pages: the first bands of each, live, on a wall of their own */
+
+.pages {
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(min(100%, 22rem), 1fr));
+  gap: 28px 24px;
+  align-items: start;
+}
+.pages > li {
+  display: grid;
+  grid-template-rows: minmax(22rem, 1fr) auto auto;
+  min-width: 0;
+}
+.pages .name {
+  display: flex;
+  gap: 12px;
+  justify-content: space-between;
+  margin-top: 10px;
+}
+.example {
+  color: var(--faint);
+  font-weight: 400;
+  font-size: 0.8125rem;
+}
+
+.none {
+  margin-bottom: 16px;
+}
+/* Only for somebody who hears the page. */
+.heard {
+  position: absolute;
+  overflow: hidden;
+  width: 1px;
+  height: 1px;
+  white-space: nowrap;
+  clip-path: inset(50%);
+}
+
+/* One thing */
+
+.one {
+  display: grid;
+  gap: 24px;
+  padding: 8px var(--side) 72px;
+}
+.stage {
+  display: grid;
+  place-items: center;
+  margin-inline: calc(var(--side) * -1);
+  background: var(--bench);
+}
+/* no taller than the window: in its broad shape where that has room, otherwise in its tall one, and never too small to be used */
+.stage:has(.alive) {
+  container-type: inline-size;
+}
+.alive {
+  --broad: min(100cqi, 82svh * var(--wide));
+  --if-broad: clamp(0px, (var(--broad) - var(--turn) + 1px) * 999, var(--broad));
+  width: max(var(--if-broad), min(100cqi, max(20rem, 76svh * var(--narrow))));
+}
+/* a page stands there as wide as it can, and as long as its first screens are; on a phone only so much that the button stays near */
+.stage[data-page] {
+  place-items: stretch;
+}
+@media (max-width: 47.99rem) {
+  .stage[data-page] :global(.hz-band:nth-child(n + 3)) {
+    display: none;
+  }
+}
+.about {
+  display: grid;
+  gap: 16px;
+  align-content: start;
+  justify-items: start;
+}
+.take {
+  display: grid;
+  justify-items: start;
+  gap: 12px;
+}
+/* on a phone the thing fills the window, and right under it stand its name and the button; everything else comes after */
+@media (max-width: 899.98px) {
+  .one:has(.take) {
+    gap: 16px;
+  }
+  .about:has(.take) {
+    display: contents;
+  }
+  .about > * {
+    order: 2;
+  }
+  .about h1,
+  .take {
+    order: 1;
+  }
+  /* before one that is longer than any window */
+  .one[data-long] h1,
+  .one[data-long] .take {
+    order: -1;
+  }
+}
+.about h1 {
+  font-size: 2rem;
+  font-stretch: 85%;
+  font-weight: 700;
+  line-height: 1.05;
+  letter-spacing: -0.02em;
+}
+.about > p {
+  max-width: 38rem;
+  color: var(--soft);
+}
+.about .small,
+.about > p.small {
+  color: var(--faint);
+  font-size: 0.8125rem;
+}
+.about h2,
+.with h2 {
+  margin-top: 16px;
+  font-size: 1.0625rem;
+  font-weight: 700;
+}
+.ideas {
+  width: 100%;
+  max-width: 38rem;
+}
+.ideas li {
+  padding-block: 12px;
+  border-top: 1px solid var(--line);
+  color: var(--soft);
+}
+.way {
+  display: grid;
+  width: 100%;
+  max-width: 26rem;
+}
+.way li {
+  position: relative;
+  display: flex;
+  gap: 16px;
+  align-items: center;
+  min-height: 56px;
+}
+/* the line that leads back: from each to the one it came from */
+.way[data-back] li + li::before {
+  position: absolute;
+  bottom: calc(50% + 17px);
+  left: 39px;
+  width: 2px;
+  height: calc(100% - 34px);
+  background: var(--line);
+  content: "";
+}
+.way a {
+  display: inline-flex;
+  align-items: center;
+  font-weight: 600;
+}
+.way small {
+  display: block;
+  color: var(--faint);
+  font-size: 0.8125rem;
+}
+.stripes {
+  display: flex;
+  overflow: hidden;
+  flex: none;
+  width: 80px;
+  height: 34px;
+  border-radius: 4px;
+}
+.stripes span {
+  flex: 1;
+}
+.stripes span:first-child {
+  flex: 2.4;
+}
+.with {
+  padding-inline: var(--side);
+}
+.with h2 {
+  margin: 0 0 16px;
+  font-size: 1.375rem;
+}
+@media (min-width: 900px) {
+  .one {
+    grid-template-columns: minmax(0, 2fr) minmax(18rem, 1fr);
+    gap: 48px;
+    align-items: start;
+  }
+  .stage {
+    margin-inline: 0;
+  }
+  .about {
+    position: sticky;
+    top: 24px;
+  }
+}

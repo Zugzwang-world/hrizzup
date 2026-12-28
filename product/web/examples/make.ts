@@ -1,4 +1,14 @@
-import type { Band, FileFacts, Json, Page, Thing } from '@hrizzup/page';
+import {
+  type Band,
+  type FileFacts,
+  type Json,
+  type Page,
+  type Shown,
+  shown,
+  type Thing,
+} from '@hrizzup/page';
+import { shelf } from '@hrizzup/shelf/all';
+import { lent } from './lent.ts';
 import { pictures } from './pictures.ts';
 import { sounds } from './sounds.ts';
 
@@ -27,6 +37,8 @@ export type Example = {
   files: Record<string, FileFacts>;
   /** Other examples who scanned this one's code and left a line, by their word. */
   met: readonly { who: string; line: string; day: string; place: string }[];
+  /** The page's private links: whom each is for, and the page as it shows it, with nothing in it of what is switched off. */
+  links: readonly { word: string; name: string; page: Shown }[];
 };
 
 /** Numbers an example's bands and things, always the same way, so a seed run twice changes nothing. */
@@ -35,6 +47,8 @@ export function example(
   what: string,
   { bands, ...draft }: Draft,
   met: Example['met'] = [],
+  /** Which bands each link shows, counted from 1. */
+  links: readonly { word: string; name: string; bands: readonly number[] }[] = [],
 ): Example {
   const mark = word
     .replace(/[^a-z0-9]/g, '')
@@ -67,12 +81,19 @@ export function example(
     things,
   };
   const text = JSON.stringify(page);
+  const all = Object.values<FileFacts>({ ...pictures, ...sounds });
   const files = Object.fromEntries(
-    Object.values<FileFacts>({ ...pictures, ...sounds })
+    [...all, ...all.map(lent)]
       .filter((file) => text.includes(`"${file.id}"`))
       .map((file) => [file.id, file]),
   );
-  return { word, what, page, files, met };
+  const through = links.map(({ bands: open, ...link }) => {
+    const show = open.flatMap((at) => laid[at - 1]?.id ?? []);
+    const inside = things.filter((thing) => show.includes(thing.band)).map(({ id }) => id);
+    const switches = { show: [...show, ...inside], hide: [], news: 'hide' as const };
+    return { ...link, page: shown(page, switches, shelf) };
+  });
+  return { word, what, page, files, met, links: through };
 }
 
 /** The plain look an example starts from; each one says what is different about it. */
