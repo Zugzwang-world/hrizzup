@@ -1,0 +1,354 @@
+{
+ "key": "small/press-play",
+ "version": 1,
+ "plug": 1,
+ "small": true,
+ "name": "Press play",
+ "says": "Your photographs as a film, on an old television with a menu of its own. Press play and it fills the screen.",
+ "group": "showing work",
+ "suits": [
+  "film-maker",
+  "wedding couple",
+  "school play",
+  "travel club",
+  "band on tour",
+  "bakery at five in the morning",
+  "museum",
+  "family archive"
+ ],
+ "job": [
+  "what I make",
+  "my pictures"
+ ],
+ "kind": "player",
+ "mood": [
+  "melancholy",
+  "gentle"
+ ],
+ "colour": [
+  "blue",
+  "black"
+ ],
+ "goes": [
+  "film and television",
+  "sea and water",
+  "travel and roads"
+ ],
+ "loud": "in between",
+ "era": "2000s",
+ "does": "Press play and watch, or jump to a chapter",
+ "remix": "all",
+ "size": {
+  "narrow": 0.4667,
+  "wide": 1.778,
+  "turn": 640
+ },
+ "front": {
+  "file": "index.html"
+ },
+ "still": {},
+ "fill": {
+  "lang": {
+   "kind": "text",
+   "max": 12
+  },
+  "words": {
+   "kind": "group",
+   "fields": {
+    "title": {
+     "kind": "text",
+     "ask": "If your days were a film, what would it be called?",
+     "label": "The title",
+     "max": 34
+    },
+    "disc": {
+     "kind": "text",
+     "ask": "Who is it for?",
+     "label": "Written on the disc",
+     "max": 28
+    },
+    "end": {
+     "kind": "text",
+     "ask": "What do you say to somebody who watched to the end?",
+     "label": "The last words",
+     "from": "line",
+     "max": 64
+    },
+    "cut": {
+     "kind": "text",
+     "ask": "What was left out, though it was the best bit?",
+     "label": "What was cut",
+     "max": 60
+    }
+   }
+  },
+  "film": {
+   "kind": "list",
+   "ask": "Which pictures tell it, one after the other?",
+   "label": "The film",
+   "from": "photos",
+   "need": true,
+   "max": 40,
+   "of": {
+    "kind": "group",
+    "fields": {
+     "pic": {
+      "kind": "file",
+      "label": "The picture",
+      "need": true,
+      "of": "picture"
+     },
+     "name": {
+      "kind": "text",
+      "label": "What is it called?",
+      "max": 40
+     },
+     "sub": {
+      "kind": "text",
+      "label": "What do you say while one looks at it?",
+      "max": 90
+     },
+     "when": {
+      "kind": "text",
+      "label": "When is it?",
+      "max": 20
+     },
+     "price": {
+      "kind": "text",
+      "label": "What does it cost, if anything?",
+      "max": 10
+     },
+     "s": {
+      "kind": "number",
+      "label": "For how many seconds?",
+      "min": 3,
+      "max": 30
+     }
+    }
+   }
+  },
+  "extras": {
+   "kind": "list",
+   "ask": "What happened while you made it?",
+   "label": "The extras",
+   "max": 12,
+   "of": {
+    "kind": "group",
+    "fields": {
+     "name": {
+      "kind": "text",
+      "label": "What is it called?",
+      "need": true,
+      "max": 34
+     },
+     "text": {
+      "kind": "long_text",
+      "label": "Tell it, a line at a time",
+      "max": 400
+     },
+     "pic": {
+      "kind": "file",
+      "label": "A picture of it",
+      "of": "picture"
+     }
+    }
+   }
+  }
+ },
+ "look": {
+  "pictures": {
+   "kind": "group",
+   "fields": {
+    "menu": {
+     "kind": "file",
+     "ask": "Which of your pictures moves behind the menu?",
+     "of": "picture",
+     "shape": "4:3"
+    },
+    "pointer": {
+     "kind": "file",
+     "ask": "What little thing points at the menu?",
+     "of": "picture"
+    },
+    "room": {
+     "kind": "file",
+     "ask": "Where does your set stand on the floor?",
+     "of": "picture",
+     "shape": "16:9"
+    },
+    "beside": {
+     "kind": "file",
+     "ask": "What did you put down beside it when you came in?",
+     "of": "picture"
+    },
+    "other": {
+     "kind": "file",
+     "ask": "And what kept you warm while you filmed?",
+     "of": "picture"
+    },
+    "book": {
+     "kind": "file",
+     "ask": "What else lies on the floor?",
+     "of": "picture"
+    }
+   }
+  }
+ },
+ "starts": [
+  "film"
+ ],
+ "about": [
+  "words/title",
+  "film",
+  "extras"
+ ],
+ "bound": [],
+ "recipes": [
+  {
+   "as": "list",
+   "to": "film",
+   "takes": "list",
+   "least": 1,
+   "most": 40,
+   "needs": [
+    "picture"
+   ],
+   "map": {
+    "pic": "picture",
+    "name": "name",
+    "sub": "note",
+    "when": "when",
+    "price": "price"
+   },
+   "set": {
+    "s": 7
+   },
+   "vary": {
+    "a": [
+     [
+      0.5,
+      0.5,
+      1.02
+     ],
+     [
+      0.35,
+      0.5,
+      1.25
+     ],
+     [
+      0.5,
+      0.6,
+      1.3
+     ],
+     [
+      0.6,
+      0.5,
+      1.2
+     ]
+    ],
+    "b": [
+     [
+      0.52,
+      0.48,
+      1.22
+     ],
+     [
+      0.62,
+      0.5,
+      1.2
+     ],
+     [
+      0.5,
+      0.45,
+      1.04
+     ],
+     [
+      0.4,
+      0.52,
+      1.24
+     ]
+    ]
+   },
+   "long": {
+    "name": 40,
+    "sub": 90,
+    "when": 20,
+    "price": 10
+   }
+  },
+  {
+   "as": "photos",
+   "to": "film",
+   "takes": "pictures",
+   "least": 1,
+   "most": 40,
+   "needs": [
+    "picture"
+   ],
+   "map": {
+    "pic": "picture",
+    "name": "name"
+   },
+   "set": {
+    "s": 6
+   },
+   "vary": {
+    "a": [
+     [
+      0.5,
+      0.5,
+      1.02
+     ],
+     [
+      0.35,
+      0.5,
+      1.25
+     ],
+     [
+      0.5,
+      0.6,
+      1.3
+     ],
+     [
+      0.6,
+      0.5,
+      1.2
+     ]
+    ],
+    "b": [
+     [
+      0.52,
+      0.48,
+      1.22
+     ],
+     [
+      0.62,
+      0.5,
+      1.2
+     ],
+     [
+      0.5,
+      0.45,
+      1.04
+     ],
+     [
+      0.4,
+      0.52,
+      1.24
+     ]
+    ]
+   },
+   "long": {
+    "name": 40
+   }
+  }
+ ],
+ "adds": [],
+ "ideas": [
+  "a shop's answering machine whose menu plays the day's recordings",
+  "a cassette inlay where each track is a chapter of one long walk",
+  "a slide projector that shows the film one slide to a press"
+ ],
+ "why": "",
+ "bytes": 526180
+}

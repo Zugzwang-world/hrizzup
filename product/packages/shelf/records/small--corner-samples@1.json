@@ -1,0 +1,292 @@
+{
+ "key": "small/corner-samples",
+ "version": 1,
+ "plug": 1,
+ "small": true,
+ "name": "Corner samples",
+ "says": "A wall of frame corners and a bench. Lay one to a picture, and the whole frame runs round it.",
+ "group": "selling",
+ "suits": [
+  "framer",
+  "painter",
+  "photographer",
+  "printmaker",
+  "children's art club",
+  "tattoo artist with flash",
+  "record sleeve collector",
+  "village museum"
+ ],
+ "job": [
+  "what I make"
+ ],
+ "kind": "wall or shelf",
+ "mood": [
+  "tidy",
+  "proud"
+ ],
+ "colour": [
+  "yellow",
+  "brown",
+  "white"
+ ],
+ "goes": [
+  "work and trade",
+  "pictures and drawing",
+  "shops and money"
+ ],
+ "loud": "quiet",
+ "era": "before 1900",
+ "does": "Try frames on a picture, and ask for it like that",
+ "remix": "all",
+ "size": {
+  "narrow": 0.5,
+  "wide": 1.778,
+  "turn": 600,
+  "half": true
+ },
+ "front": {
+  "file": "index.html"
+ },
+ "still": {},
+ "fill": {
+  "corners": {
+   "kind": "list",
+   "ask": "Which frames do you have, and what do they cost a metre?",
+   "max": 18,
+   "of": {
+    "kind": "group",
+    "fields": {
+     "name": {
+      "kind": "text",
+      "label": "What do you call it?",
+      "need": true,
+      "max": 18
+     },
+     "price": {
+      "kind": "number",
+      "label": "Price for a metre",
+      "min": 0,
+      "max": 9999
+     },
+     "cm": {
+      "kind": "number",
+      "label": "How wide is it, in cm?",
+      "min": 1,
+      "max": 14
+     },
+     "line": {
+      "kind": "text",
+      "label": "One line about it",
+      "max": 60
+     }
+    }
+   }
+  },
+  "prints": {
+   "kind": "list",
+   "ask": "Which of your pictures should people see in a frame?",
+   "from": "photos",
+   "max": 24,
+   "of": {
+    "kind": "group",
+    "fields": {
+     "pic": {
+      "kind": "file",
+      "label": "The picture",
+      "need": true,
+      "of": "picture"
+     },
+     "name": {
+      "kind": "text",
+      "label": "What is it called?",
+      "max": 28
+     },
+     "line": {
+      "kind": "text",
+      "label": "One line about it",
+      "max": 44
+     },
+     "price": {
+      "kind": "text",
+      "label": "What does it cost?",
+      "max": 9
+     },
+     "w": {
+      "kind": "number",
+      "label": "How wide, in cm?",
+      "min": 5,
+      "max": 250
+     },
+     "h": {
+      "kind": "number",
+      "label": "How high, in cm?",
+      "min": 5,
+      "max": 250
+     }
+    }
+   }
+  },
+  "words": {
+   "kind": "group",
+   "fields": {
+    "sign": {
+     "kind": "text",
+     "ask": "What do you say to people at your door?",
+     "from": "line",
+     "max": 34,
+     "line": 16,
+     "rows": 2
+    },
+    "sub": {
+     "kind": "text",
+     "ask": "And under it, smaller?",
+     "max": 46,
+     "line": 24,
+     "rows": 2
+    },
+    "money": {
+     "kind": "text",
+     "ask": "How do you write your money? {n} is the number",
+     "max": 8
+    },
+    "make": {
+     "kind": "text",
+     "ask": "What does the button say?",
+     "max": 9
+    },
+    "empty": {
+     "kind": "text",
+     "ask": "One frame at the end of the wall is still empty. Who is it for?",
+     "max": 34
+    }
+   }
+  },
+  "pictures": {
+   "kind": "group",
+   "fields": {
+    "bench": {
+     "kind": "file",
+     "ask": "Which picture lies on the bench first?",
+     "of": "picture",
+     "shape": "3:2"
+    }
+   }
+  }
+ },
+ "look": {},
+ "starts": [
+  "prints"
+ ],
+ "about": [
+  "words/sign",
+  "prints"
+ ],
+ "bound": [
+  "framing",
+  "pictures",
+  "painting",
+  "photography",
+  "print"
+ ],
+ "recipes": [
+  {
+   "as": "prints",
+   "to": "prints",
+   "takes": "list",
+   "least": 1,
+   "most": 24,
+   "needs": [
+    "picture"
+   ],
+   "map": {
+    "name": "name",
+    "line": "note",
+    "price": "price",
+    "pic": "picture"
+   },
+   "long": {
+    "name": 32,
+    "line": 48,
+    "price": 10
+   }
+  },
+  {
+   "as": "photos",
+   "to": "prints",
+   "takes": "pictures",
+   "least": 1,
+   "most": 24,
+   "map": {
+    "name": "name",
+    "pic": "picture"
+   },
+   "long": {
+    "name": 32
+   }
+  },
+  {
+   "as": "bench",
+   "to": "pictures/bench",
+   "takes": "picture"
+  },
+  {
+   "as": "corners",
+   "to": "corners",
+   "takes": "list",
+   "least": 3,
+   "most": 18,
+   "map": {
+    "name": "name",
+    "line": "note",
+    "price": {
+     "of": "price",
+     "as": "number",
+     "else": 0
+    }
+   },
+   "vary": {
+    "pic": [
+     "pic/s_gilt.webp",
+     "pic/s_black.webp",
+     "pic/s_walnut.webp",
+     "pic/s_mahog.webp",
+     "pic/s_bamboo.webp",
+     "pic/s_grey.webp",
+     "pic/s_nickel.webp",
+     "pic/s_church.webp",
+     "pic/s_tramp.webp",
+     "pic/s_lily.webp"
+    ],
+    "cm": [
+     4,
+     2.5,
+     3,
+     3.5,
+     3.5,
+     3.5,
+     2,
+     6,
+     5,
+     1.4
+    ]
+   },
+   "long": {
+    "name": 18,
+    "line": 60
+   },
+   "needs": [
+    "price"
+   ]
+  }
+ ],
+ "adds": [
+  "orders"
+ ],
+ "ideas": [
+  "a shoemaker's lasts on a shelf: draw round your own foot on paper and lay leathers over it until the price of the pair is chalked on the bench",
+  "a binder's table of spine cloths: slide your own book into one, choose the gold letters, hear the press close, collect it on Thursday",
+  "a printer's drawer of papers: put your line of text under the hand press, feel each paper take it, order fifty"
+ ],
+ "why": "",
+ "bytes": 495734
+}

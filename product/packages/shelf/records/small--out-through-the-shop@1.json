@@ -1,0 +1,281 @@
+{
+ "key": "small/out-through-the-shop",
+ "version": 1,
+ "plug": 1,
+ "small": true,
+ "name": "Out through the shop",
+ "says": "The postcard stand by the way out. Spin it, take a card, turn it over, write on it and post it.",
+ "group": "links and menus",
+ "suits": [
+  "photographer",
+  "museum shop",
+  "illustrator",
+  "travel club",
+  "guest house",
+  "band with old tour photos",
+  "somebody with many pages"
+ ],
+ "job": [
+  "doors to my pages",
+  "the way in"
+ ],
+ "kind": "object",
+ "mood": [
+  "cheerful",
+  "romantic"
+ ],
+ "colour": [
+  "white",
+  "many"
+ ],
+ "goes": [
+  "letters and post",
+  "shops and money",
+  "travel and roads",
+  "pictures and drawing"
+ ],
+ "loud": "in between",
+ "era": "today",
+ "does": "Spin the stand, take a card and post it back",
+ "remix": "all",
+ "size": {
+  "narrow": 0.467,
+  "wide": 1.778,
+  "turn": 560
+ },
+ "front": {
+  "file": "index.html"
+ },
+ "still": {},
+ "fill": {
+  "words": {
+   "kind": "group",
+   "fields": {
+    "sign": {
+     "kind": "text",
+     "ask": "What does the cardboard sign by your stand say?",
+     "from": "line",
+     "max": 44,
+     "line": 23,
+     "rows": 2
+    },
+    "empty": {
+     "kind": "text",
+     "ask": "What do you write when one has run out?",
+     "max": 10
+    },
+    "shop": {
+     "kind": "text",
+     "ask": "What is printed small on the back of each card?",
+     "from": "name",
+     "max": 30
+    },
+    "postmark": {
+     "kind": "text",
+     "ask": "Which place stamps your cards?",
+     "from": "place",
+     "max": 9
+    },
+    "last_title": {
+     "kind": "text",
+     "ask": "What should people find last? Its title",
+     "max": 18
+    },
+    "last_line": {
+     "kind": "text",
+     "ask": "And what do you write on the back of that one?",
+     "max": 80
+    },
+    "found_title": {
+     "kind": "text",
+     "ask": "Which card would you never sell? Where is it from?",
+     "max": 28
+    },
+    "found_line": {
+     "kind": "text",
+     "ask": "What does it say on its back?",
+     "max": 60
+    }
+   }
+  },
+  "pictures": {
+   "kind": "group",
+   "fields": {
+    "found": {
+     "kind": "file",
+     "ask": "A picture you keep behind the others",
+     "of": "picture",
+     "shape": "3:2"
+    },
+    "last": {
+     "kind": "file",
+     "ask": "And its picture",
+     "of": "picture",
+     "shape": "3:2"
+    }
+   }
+  },
+  "links": {
+   "kind": "group",
+   "fields": {
+    "last": {
+     "kind": "link",
+     "ask": "Where does that last card lead?"
+    }
+   }
+  },
+  "cards": {
+   "kind": "list",
+   "ask": "What would you print on postcards: places, works, pages of yours?",
+   "need": true,
+   "max": 31,
+   "of": {
+    "kind": "group",
+    "fields": {
+     "title": {
+      "kind": "text",
+      "label": "What is on it?",
+      "need": true,
+      "max": 24
+     },
+     "picture": {
+      "kind": "file",
+      "label": "The picture",
+      "of": "picture"
+     },
+     "line": {
+      "kind": "text",
+      "label": "What you wrote on the back",
+      "max": 90
+     },
+     "when": {
+      "kind": "text",
+      "label": "When?",
+      "max": 20
+     },
+     "price": {
+      "kind": "text",
+      "label": "What does it cost?",
+      "max": 12
+     },
+     "to": {
+      "kind": "link",
+      "label": "Where does the stamp take people?"
+     },
+     "changed": {
+      "kind": "date",
+      "label": "The day it was new"
+     },
+     "off": {
+      "kind": "boolean",
+      "label": "Is it gone?"
+     }
+    }
+   }
+  }
+ },
+ "look": {
+  "pictures": {
+   "kind": "group",
+   "fields": {
+    "room": {
+     "kind": "file",
+     "ask": "The place your stand is in",
+     "of": "picture",
+     "shape": "16:9"
+    },
+    "stamp": {
+     "kind": "file",
+     "ask": "A small picture that would make a good stamp",
+     "of": "picture",
+     "shape": "1:1"
+    }
+   }
+  }
+ },
+ "starts": [
+  "cards"
+ ],
+ "about": [
+  "words/sign",
+  "cards"
+ ],
+ "bound": [],
+ "recipes": [
+  {
+   "as": "cards",
+   "to": "cards",
+   "takes": "list",
+   "least": 1,
+   "most": 31,
+   "map": {
+    "title": "name",
+    "line": "note",
+    "when": "when",
+    "price": "price",
+    "picture": "picture",
+    "to": "link",
+    "off": "off"
+   },
+   "long": {
+    "title": 32,
+    "line": 90,
+    "when": 20,
+    "price": 12
+   }
+  },
+  {
+   "as": "photos",
+   "to": "cards",
+   "takes": "pictures",
+   "least": 1,
+   "most": 31,
+   "map": {
+    "picture": "picture",
+    "title": "name"
+   },
+   "long": {
+    "title": 32
+   }
+  },
+  {
+   "as": "links",
+   "to": "cards",
+   "takes": "links",
+   "least": 1,
+   "most": 31,
+   "map": {
+    "title": "name",
+    "line": "note",
+    "to": "link"
+   },
+   "long": {
+    "title": 32,
+    "line": 90
+   }
+  },
+  {
+   "as": "sign",
+   "to": "words/sign",
+   "takes": "text",
+   "long": {
+    "sign": 44
+   }
+  },
+  {
+   "as": "behind",
+   "to": "pictures/found",
+   "takes": "picture"
+  }
+ ],
+ "adds": [
+  "posted"
+ ],
+ "ideas": [
+  "a jukebox rack of single sleeves, pull one and it plays",
+  "a seed packet stand: each packet is a project, torn open to see it",
+  "a key rack behind a reception desk, each key opens a page"
+ ],
+ "why": "",
+ "bytes": 456305
+}

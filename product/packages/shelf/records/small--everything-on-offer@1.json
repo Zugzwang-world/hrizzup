@@ -1,0 +1,275 @@
+{
+ "key": "small/everything-on-offer",
+ "version": 1,
+ "plug": 1,
+ "small": true,
+ "name": "Everything on offer",
+ "says": "A loud paper leaflet of coupons. Drag the scissors to one, cut it out, write your name, and it leaves a hole.",
+ "group": "selling",
+ "suits": [
+  "somebody moving out",
+  "greengrocer",
+  "band with a merch box",
+  "youth club",
+  "bakery",
+  "language school",
+  "flea market stall",
+  "car repair shop"
+ ],
+ "job": [
+  "what I love",
+  "who I am",
+  "doors to my pages",
+  "what I make"
+ ],
+ "kind": "whole page",
+ "mood": [
+  "loud",
+  "cheerful"
+ ],
+ "colour": [
+  "red",
+  "yellow"
+ ],
+ "goes": [
+  "shops and money",
+  "food and drink",
+  "home and family",
+  "work and trade"
+ ],
+ "loud": "loud",
+ "era": "1990s",
+ "does": "Cut out a coupon and write your name on it",
+ "remix": "all",
+ "size": {
+  "page": true
+ },
+ "front": {
+  "file": "index.html"
+ },
+ "still": {},
+ "fill": {
+  "words": {
+   "kind": "group",
+   "fields": {
+    "headline": {
+     "kind": "text",
+     "ask": "What does your leaflet shout across the top?",
+     "max": 18
+    },
+    "under": {
+     "kind": "text",
+     "ask": "One line under it: why now, and until when?",
+     "from": "line",
+     "max": 46
+    },
+    "footer": {
+     "kind": "text",
+     "ask": "The smallest line, at the bottom: what is the catch?",
+     "max": 60
+    },
+    "wanted": {
+     "kind": "text",
+     "ask": "The smallest ad, in a box: what turned up, and whose is it?",
+     "max": 130
+    },
+    "shopping": {
+     "kind": "text",
+     "ask": "Three things you are out of, one to a line",
+     "max": 50,
+     "line": 13,
+     "rows": 3
+    },
+    "toomuch": {
+     "kind": "text",
+     "ask": "What have you got too much of?",
+     "max": 14
+    },
+    "want": {
+     "kind": "text",
+     "ask": "What would you want for it?",
+     "max": 16
+    }
+   }
+  },
+  "offers": {
+   "kind": "list",
+   "ask": "What can people get from you?",
+   "need": true,
+   "max": 40,
+   "of": {
+    "kind": "group",
+    "fields": {
+     "name": {
+      "kind": "text",
+      "label": "What is it?",
+      "need": true,
+      "max": 28
+     },
+     "price": {
+      "kind": "text",
+      "label": "What does it cost? free is a price too",
+      "max": 12
+     },
+     "was": {
+      "kind": "text",
+      "label": "What did it cost before?",
+      "max": 10
+     },
+     "small": {
+      "kind": "text",
+      "label": "The small print",
+      "max": 70
+     },
+     "pic": {
+      "kind": "file",
+      "label": "A photograph of it",
+      "of": "picture"
+     },
+     "many": {
+      "kind": "number",
+      "label": "How many are there?",
+      "min": 0,
+      "max": 999
+     },
+     "when": {
+      "kind": "text",
+      "label": "When?",
+      "max": 20
+     },
+     "gone": {
+      "kind": "text",
+      "label": "Who has it already? Then there is a hole with their name",
+      "max": 16
+     }
+    }
+   }
+  },
+  "doors": {
+   "kind": "list",
+   "ask": "Four small coupons that lead somewhere. Where to?",
+   "max": 4,
+   "of": {
+    "kind": "group",
+    "fields": {
+     "say": {
+      "kind": "text",
+      "label": "1 what?",
+      "need": true,
+      "max": 36
+     },
+     "to": {
+      "kind": "link",
+      "label": "Where does it lead?"
+     }
+    }
+   }
+  },
+  "ads": {
+   "kind": "list",
+   "ask": "What would you put in the small ads?",
+   "max": 6,
+   "of": {
+    "kind": "text",
+    "max": 110
+   }
+  },
+  "numbers": {
+   "kind": "group",
+   "fields": {
+    "weekly": {
+     "kind": "number",
+     "ask": "Does everything on it end on Sunday? 1 for yes, 0 for no",
+     "min": 0,
+     "max": 1
+    }
+   }
+  }
+ },
+ "look": {
+  "swaps": {
+   "kind": "group",
+   "fields": {
+    "colours": {
+     "kind": "choice",
+     "label": "The two colours",
+     "options": [
+      {
+       "name": "red",
+       "label": "red and yellow"
+      },
+      {
+       "name": "green",
+       "label": "green and orange"
+      },
+      {
+       "name": "blue",
+       "label": "blue and pink"
+      }
+     ],
+     "default": "red"
+    }
+   }
+  }
+ },
+ "starts": [
+  "offers"
+ ],
+ "about": [
+  "words/headline",
+  "words/under",
+  "offers"
+ ],
+ "bound": [],
+ "recipes": [
+  {
+   "as": "offers",
+   "to": "offers",
+   "takes": "list",
+   "least": 1,
+   "most": 40,
+   "map": {
+    "name": {
+     "of": "name",
+     "as": "upper"
+    },
+    "price": "price",
+    "small": "note",
+    "when": "when",
+    "many": "count",
+    "pic": "picture",
+    "off": "off"
+   },
+   "long": {
+    "name": 40,
+    "price": 14,
+    "small": 100,
+    "when": 20
+   }
+  },
+  {
+   "as": "doors",
+   "to": "doors",
+   "takes": "links",
+   "least": 1,
+   "most": 4,
+   "map": {
+    "say": {
+     "of": "name",
+     "as": "upper"
+    },
+    "to": "link"
+   }
+  }
+ ],
+ "adds": [
+  "reach"
+ ],
+ "ideas": [
+  "a garage-sale flyer stapled to a post, with tear-off phone numbers",
+  "a school bake-sale sheet where each cake is crossed off",
+  "a seed swap list where every packet cut out leaves a hole"
+ ],
+ "why": "",
+ "bytes": 368257
+}

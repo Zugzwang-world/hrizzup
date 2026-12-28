@@ -2,84 +2,74 @@ import { cardOf, OWN } from './card.ts';
 import { cardFor } from './knowledge/cards.ts';
 import { goesOf } from './lexicon.ts';
 import type { BandLike, Json, ListLike, PageLike, ShelfLike, ThingLike } from './page.ts';
-import type { Card } from './types.ts';
+import { onShelf } from './pour.ts';
+import { spotsOf } from './spots.ts';
+import type { Ask, Card } from './types.ts';
 import type { Goes, Mood } from './words.ts';
 
 /** What a pattern can look for on a page. */
-export type Sort =
+export const SORTS = [
   // Things.
-  | 'title'
-  | 'words'
-  | 'picture'
-  | 'pictures'
-  | 'cut'
-  | 'ink'
-  | 'link'
-  | 'links'
-  | 'listed'
-  | 'player'
-  | 'sound'
-  | 'facts'
-  | 'day'
-  | 'met'
-  | 'element'
-  // What the page knows.
-  | 'list'
-  | 'item'
-  | 'hours'
-  | 'place'
-  | 'phone'
-  | 'song'
-  | 'love'
-  | 'purpose'
-  | 'elsewhere'
-  | 'line'
+  'title',
+  'words',
+  'picture',
+  'pictures',
+  'cut',
+  'ink',
+  'link',
+  'links',
+  'listed',
+  'player',
+  'sound',
+  'facts',
+  'day',
+  'met',
+  'element',
+  // A place inside an element that asks its owner something and is still empty.
+  'spot',
+  // What the page knows. `away` is one of the owner's other places.
+  'list',
+  'item',
+  'hours',
+  'place',
+  'phone',
+  'mail',
+  'song',
+  'love',
+  'purpose',
+  'elsewhere',
+  'away',
+  'line',
   // The page itself.
-  | 'band'
-  | 'room'
-  | 'gift'
-  | 'page';
+  'band',
+  'room',
+  'gift',
+  'page',
+] as const;
+export type Sort = (typeof SORTS)[number];
 
 /** What can be true of one of them. */
-export type Trait =
-  | 'long'
-  | 'short'
-  | 'many'
-  | 'some'
-  | 'few'
-  | 'first'
-  | 'last'
-  | 'deep'
-  | 'alone'
-  | 'together'
-  | 'unseen'
-  | 'shown'
-  | 'priced'
-  | 'dated'
-  | 'counted'
-  | 'pictured'
-  | 'linked'
-  | 'noted'
-  | 'crossed'
-  | 'sounding'
-  | 'quiet'
-  | 'loud'
-  | 'wide'
-  | 'plain'
-  | 'backed'
-  | 'dark'
-  | 'light'
-  | 'samey'
-  | 'still'
-  | 'person'
-  | 'business'
-  | 'organisation'
-  | 'one'
-  | 'side'
-  | 'grid'
-  | 'strip'
-  | 'full'
-  | 'free';
+export const TRAITS = [
+  // How much, and where it stands.
+  ...['long', 'short', 'many', 'some', 'few', 'first', 'last', 'deep', 'alone', 'together'],
+  ...['unseen', 'shown', 'wide', 'plain', 'one', 'side', 'grid', 'strip', 'full', 'free'],
+  // What the lines of a list have, or one of them.
+  ...['priced', 'dated', 'counted', 'pictured', 'linked', 'noted', 'crossed', 'sounding'],
+  ...['placed', 'peopled'],
+  ...['missing', 'dearest', 'cheapest'],
+  // How it looks and feels.
+  ...['quiet', 'loud', 'dark', 'light', 'backed', 'tied', 'big', 'lettered', 'bare', 'lit'],
+  // What a text does.
+  ...['asking', 'counting', 'quoted', 'said', 'opening'],
+  // When.
+  ...['past', 'soon', 'next', 'over', 'again', 'early', 'late', 'closed'],
+  // The whole page.
+  ...['samey', 'still', 'silent', 'wordless', 'faceless', 'roomless', 'new', 'heavy'],
+  ...['person', 'business', 'organisation'],
+  // Where one of the owner's other places is.
+  ...['filmed', 'written', 'coded'],
+] as const;
+export type Trait = (typeof TRAITS)[number];
 
 /** One thing found: what it is called for an idea's bookkeeping, what it's called for people, what holds. */
 export type Found = {
@@ -90,9 +80,11 @@ export type Found = {
   called: string;
   traits: ReadonlySet<Trait>;
   thing?: ThingLike;
-  card?: Card;
+  card?: Card | undefined;
   band?: BandLike;
   list?: ListLike;
+  /** What an open place asks, and what an answer would tell. */
+  spot?: Ask;
 };
 
 export type Seen = {
@@ -175,8 +167,23 @@ export function cardOfThing(thing: ThingLike, shelf?: ShelfLike): Card {
   if (own) return own;
   const known = cardFor(thing.is);
   if (known) return known;
-  const record = shelf?.get(thing.is, thing.ver);
+  const record = onShelf(shelf, thing.is, thing.ver);
   return record ? cardOf(record) : cardOf({ key: thing.is, version: thing.ver });
+}
+
+/** One plain text field of a fill or a look, when it stands there as it is. */
+export function field(of: Json | undefined, name: string): string | undefined {
+  if (!of || typeof of !== 'object' || Array.isArray(of)) return undefined;
+  const value = of[name];
+  return typeof value === 'string' && value !== '' ? value : undefined;
+}
+
+const said = (list: ListLike) => [list.name, ...list.items.flatMap((i) => [i.name, i.note ?? ''])];
+
+/** A card that knows one thing only: which parts of life some words belong to. */
+function about(texts: readonly string[]): Card | undefined {
+  const goes = goesOf(texts);
+  return goes.length > 0 ? { ...(OWN['own/words'] as Card), id: 'said', goes } : undefined;
 }
 
 function most<W extends string>(counts: Map<W, number>, n: number): W[] {
@@ -186,7 +193,26 @@ function most<W extends string>(counts: Map<W, number>, n: number): W[] {
     .map(([word]) => word);
 }
 
-function listTraits(list: ListLike, shown: boolean): Set<Trait> {
+/** What a price is worth, when it is only a number with a sign: enough to know the dearest from the cheapest. */
+function worth(price: string | undefined): number | undefined {
+  const found = price?.replace(/(\d)[\s.’'](?=\d{3}\b)/g, '$1').match(/\d+(?:[.,]\d{1,2})?/);
+  return found ? Number(found[0].replace(',', '.')) : undefined;
+}
+
+/** Where a date stands beside today; nothing when it isn't a date, or when nobody said what day it is. */
+function whenIs(day: string | undefined, today: string | undefined): Trait[] {
+  if (!day || !today || !/^\d{4}-\d{2}-\d{2}/.test(day)) return [];
+  const date = day.slice(0, 10);
+  const days = Math.round((Date.parse(date) - Date.parse(today)) / 86_400_000);
+  if (Number.isNaN(days)) return [];
+  if (days >= 0) return days <= 21 ? ['soon'] : [];
+  // The same day of the year, give or take three.
+  const turn = Math.abs(days) % 365.25;
+  const round = -days > 300 && (turn <= 3 || turn >= 362.25);
+  return round ? ['past', 'again'] : ['past'];
+}
+
+function listTraits(list: ListLike, shown: boolean, today?: string): Set<Trait> {
   const on = list.items.length;
   const half = (test: (item: ListLike['items'][number]) => boolean) =>
     on > 0 && list.items.filter(test).length * 2 >= on;
@@ -203,11 +229,94 @@ function listTraits(list: ListLike, shown: boolean): Set<Trait> {
   if (half((item) => Boolean(item.sound))) traits.add('sounding');
   if (list.items.some((item) => item.off)) traits.add('crossed');
   if (traits.size === 2) traits.add('plain');
+  if (on >= 24) traits.add('heavy');
+  const days = list.items.map((item) => whenIs(item.when, today));
+  if (days.some((day) => day.includes('past'))) traits.add('past');
+  if (days.some((day) => day.includes('soon'))) traits.add('soon');
+  const dated = list.items.filter((item) => item.when).length;
+  if (dated > 0 && days.filter((day) => day.includes('past')).length === dated) traits.add('over');
   return traits;
 }
 
-/** Reads a page: what stands on it, what it knows, and what holds of each. Nothing here leaves the page. */
-export function see(page: PageLike, shelf?: ShelfLike): Seen {
+function itemTraits(list: ListLike, of: ReadonlySet<Trait>, today?: string): Set<Trait>[] {
+  const prices = list.items.map((item) => worth(item.price)).filter((one) => one !== undefined);
+  const lacking = (has: (item: ListLike['items'][number]) => boolean) =>
+    list.items.length >= 3 && list.items.filter((item) => !has(item)).length === 1;
+  const onlyOne = {
+    picture: of.has('pictured') && lacking((item) => Boolean(item.picture)),
+    note: of.has('noted') && lacking((item) => Boolean(item.note)),
+  };
+  // The first date that is still to come, wherever it stands in the list.
+  const ahead = list.items
+    .map((item) => item.when)
+    .filter((day): day is string => Boolean(day && today && day >= today))
+    .sort()[0];
+  return list.items.map((item, i) => {
+    const traits = new Set<Trait>(whenIs(item.when, today));
+    if (ahead && item.when === ahead) traits.add('next');
+    if (item.price) traits.add('priced');
+    if (item.when) traits.add('dated');
+    if (item.count !== undefined) traits.add('counted');
+    if (item.count !== undefined && item.count > 0 && item.count <= 6) traits.add('few');
+    if (item.picture) traits.add('pictured');
+    if (item.link) traits.add('linked');
+    if (item.note) traits.add('noted');
+    if ((item.note?.length ?? 0) >= 80) traits.add('long');
+    if (item.sound) traits.add('sounding');
+    if (item.off) traits.add('crossed');
+    if (i === 0) traits.add('first');
+    if (i > 0 && i === list.items.length - 1) traits.add('last');
+    if ((onlyOne.picture && !item.picture) || (onlyOne.note && !item.note)) traits.add('missing');
+    const price = worth(item.price);
+    if (price !== undefined && prices.length >= 3) {
+      if (price === Math.max(...prices)) traits.add('dearest');
+      if (price === Math.min(...prices)) traits.add('cheapest');
+    }
+    return traits;
+  });
+}
+
+function hoursTraits(hours: NonNullable<PageLike['facts']['hours']>): Trait[] {
+  const spans = hours.week.flat();
+  const open = hours.week.filter((day) => day.length > 0).length;
+  const traits: Trait[] = [];
+  if (spans.some(([from]) => from < '08:00' && from >= '03:00')) traits.push('early');
+  if (spans.some(([from, to]) => to > '21:30' || to <= from)) traits.push('late');
+  if (open <= 3) traits.push('few');
+  if (open < 7) traits.push('closed');
+  if (hours.note) traits.push('noted');
+  return traits;
+}
+
+/** What somebody's other place is good for, told by its address alone. */
+const PLACES: readonly [Trait, RegExp][] = [
+  ['sounding', /spotify|soundcloud|bandcamp|mixcloud|music\.|deezer|tidal|audius/],
+  ['filmed', /youtube|youtu\.be|vimeo|tiktok|twitch/],
+  ['pictured', /instagram|flickr|pinterest|behance|dribbble|unsplash|500px|vsco/],
+  ['priced', /etsy|shop|depop|vinted|gumroad|ebay|bigcartel|square\.site/],
+  ['coded', /github|gitlab|codeberg|npmjs|huggingface/],
+  ['written', /substack|medium\.com|wordpress|blog|ghost\.io|goodreads|letterboxd|tumblr/],
+];
+function hostTraits(to: string): Trait[] {
+  const host = to.replace(/^https?:\/\//, '').split('/')[0] ?? '';
+  return PLACES.filter(([, names]) => names.test(host)).map(([trait]) => trait);
+}
+
+function textTraits(text: string): Trait[] {
+  const traits: Trait[] = [];
+  if (text.length >= 280) traits.push('long');
+  if (text.length > 0 && text.length <= 60) traits.push('short');
+  if (/\?/.test(text)) traits.push('asking');
+  if (/\d/.test(text)) traits.push('counting');
+  if (/[“”"«»„]/.test(text)) traits.push('quoted');
+  return traits;
+}
+
+/**
+ * Reads a page: what stands on it, what it knows, and what holds of each. Nothing here leaves the page.
+ * `today` ('2027-01-31') lets it see what has passed; without it, nothing has.
+ */
+export function see(page: PageLike, shelf?: ShelfLike, today?: string): Seen {
   const bands = page.bands.filter((band) => !band.hidden);
   const front = bands.filter((band) => band.room === '');
   const order = new Map(bands.map((band, i) => [band.id, i]));
@@ -225,11 +334,9 @@ export function see(page: PageLike, shelf?: ShelfLike): Seen {
     const card = cards.get(thing.id) as Card;
     const band = bands[order.get(thing.band) ?? 0] as BandLike;
     const at = front.findIndex((one) => one.id === thing.band);
-    const letters = textsIn(thing.fill).join(' ').length;
+    const texts = textsIn(thing.fill);
     const with_ = inBand.get(thing.band)?.length ?? 1;
-    const traits = new Set<Trait>();
-    if (letters >= 280) traits.add('long');
-    if (letters > 0 && letters <= 60) traits.add('short');
+    const traits = new Set<Trait>(textTraits(texts.join(' ')));
     if (at === 0) traits.add('first');
     if (at >= 3) traits.add('deep');
     if (i === things.length - 1) traits.add('last');
@@ -239,61 +346,88 @@ export function see(page: PageLike, shelf?: ShelfLike): Seen {
     if (thing.back) traits.add('backed');
     if (band.edge === 'window' || band.way === 'full') traits.add('wide');
     traits.add(band.way === 'list' ? 'plain' : band.way);
-    const text = textsIn(thing.fill)[0];
+    if (thing.does?.open || field(thing.fill, 'to')) traits.add('linked');
+    if (thing.tie && thing.tie !== 'bare') traits.add('tied');
+    const as = field(thing.look, 'as');
+    if (as === 'hand') traits.add('said');
+    if (as === 'lead') traits.add('opening');
+    if (['big', 'huge'].includes(field(thing.look, 'size') ?? '')) traits.add('big');
+    if (['says', 'under', 'why'].some((name) => field(thing.fill, name))) traits.add('noted');
+    if (field(thing.fill, 'place')) traits.add('placed');
+    if (field(thing.fill, 'people')) traits.add('peopled');
+    for (const when of whenIs(field(thing.fill, 'day'), today)) traits.add(when);
     const sort = SORT_OF[thing.is] ?? 'element';
+    const text =
+      sort === 'day' ? field(thing.fill, 'title') : (field(thing.fill, 'says') ?? texts[0]);
     const called =
       sort === 'element'
-        ? (shelf?.get(thing.is, thing.ver)?.name ?? 'the piece')
-        : text && (sort === 'title' || sort === 'words' || sort === 'link')
+        ? `“${onShelf(shelf, thing.is, thing.ver)?.name ?? 'the piece'}”`
+        : text && ['title', 'words', 'link', 'day'].includes(sort)
           ? `“${quote(text)}”`
           : (CALLED[sort] ?? 'it');
     found.push({ sort, id: thing.id, called, traits, thing, card, band });
+    for (const spot of spotsOf(thing, card, shelf)) {
+      const id = `${thing.id}/${spot.at}`;
+      found.push({ sort: 'spot', id, called, traits: new Set(), thing, card, band, spot });
+    }
   });
 
   for (const list of page.lists) {
     if (list.items.length === 0) continue;
-    const traits = listTraits(list, poured.has(list.id));
-    found.push({ sort: 'list', id: list.id, called: list.name, traits, list });
-    for (const item of list.items) {
-      const of = new Set<Trait>();
-      if (item.price) of.add('priced');
-      if (item.when) of.add('dated');
-      if (item.count !== undefined) of.add('counted');
-      if (item.picture) of.add('pictured');
-      if (item.link) of.add('linked');
-      if (item.note) of.add('noted');
-      if (item.sound) of.add('sounding');
-      if (item.off) of.add('crossed');
-      found.push({
-        sort: 'item',
-        id: `${list.id}/${item.id}`,
-        called: item.name,
-        traits: of,
-        list,
-      });
-    }
+    const traits = listTraits(list, poured.has(list.id), today);
+    const card = about([list.name, ...list.items.map((item) => item.name)]);
+    found.push({ sort: 'list', id: list.id, called: list.name, traits, list, card });
+    itemTraits(list, traits, today).forEach((of, i) => {
+      const item = list.items[i];
+      if (!item) return;
+      const id = `${list.id}/${item.id}`;
+      found.push({ sort: 'item', id, called: item.name, traits: of, list, card });
+    });
   }
 
   const facts = page.facts;
-  const fact = (sort: Sort, called: string | undefined, traits: Trait[] = []) => {
-    if (called) found.push({ sort, id: '', called, traits: new Set(traits) });
+  const fact = (
+    sort: Sort,
+    called: string | undefined,
+    traits: Trait[] = [],
+    more: { says?: string; id?: string } = {},
+  ) => {
+    if (!called) return;
+    const card = more.says ? about([more.says]) : undefined;
+    const id = more.id ?? '';
+    found.push({ sort, id, called, traits: new Set(traits), ...(card ? { card } : {}) });
   };
+  // What somebody loves and what they come for have no id: they are their own.
+  const told = things
+    .flatMap((thing) => textsIn(thing.fill))
+    .concat(page.lists.flatMap(said), page.line);
+  const spoken = told.join(' ').toLowerCase();
+  const own = (sort: Sort, word: string) =>
+    fact(sort, word, [spoken.includes(word.toLowerCase()) ? 'shown' : 'unseen'], {
+      says: word,
+      id: `=${word}`,
+    });
   const factsShown = things.some((thing) => thing.is === 'own/facts');
   const seenOr: Trait = factsShown ? 'shown' : 'unseen';
-  if (facts.hours?.week.some((day) => day.length > 0)) fact('hours', 'your hours', [seenOr]);
+  if (facts.hours?.week.some((day) => day.length > 0))
+    fact('hours', 'your hours', [seenOr, ...hoursTraits(facts.hours)]);
   fact('place', facts.place?.city ?? facts.place?.words, [seenOr]);
   fact('phone', facts.phone ? 'your number' : undefined, [seenOr]);
+  fact('mail', facts.mail ? 'your address for letters' : undefined, [seenOr]);
   fact('song', facts.song?.title, [things.some((t) => t.is === 'own/player') ? 'shown' : 'unseen']);
-  for (const love of facts.loves ?? []) fact('love', love);
-  for (const purpose of facts.for ?? []) fact('purpose', purpose);
+  for (const love of facts.loves ?? []) own('love', love);
+  for (const purpose of facts.for ?? []) own('purpose', purpose);
   if (facts.links?.length) {
     const linksShown = things.some((thing) => thing.is === 'own/links');
     fact('elsewhere', 'your other places', [
       linksShown ? 'shown' : 'unseen',
       facts.links.length >= 4 ? 'many' : 'few',
     ]);
+    for (const { id, to, says } of facts.links) fact('away', says, hostTraits(to), { id });
   }
-  fact('line', page.line ? `“${quote(page.line)}”` : undefined);
+  fact('line', page.line ? `“${quote(page.line, 60)}”` : undefined, textTraits(page.line), {
+    says: page.line,
+  });
 
   bands.forEach((band, i) => {
     const inside = inBand.get(band.id) ?? [];
@@ -315,7 +449,8 @@ export function see(page: PageLike, shelf?: ShelfLike): Seen {
       traits: new Set([holds ? 'shown' : 'unseen']),
     });
   }
-  if (page.gift) found.push({ sort: 'gift', id: '', called: page.gift.to, traits: new Set() });
+  if (page.gift)
+    found.push({ sort: 'gift', id: `=${page.gift.to}`, called: page.gift.to, traits: new Set() });
 
   const card = cardOfPage(page, things, cards);
   const traits = new Set<Trait>([page.kind]);
@@ -323,7 +458,7 @@ export function see(page: PageLike, shelf?: ShelfLike): Seen {
   if (front.length >= 8) traits.add('long');
   if (card.dark >= 60) traits.add('dark');
   if (card.dark <= 30) traits.add('light');
-  if (card.loud >= 60) traits.add('loud');
+  if (card.loud >= 50) traits.add('loud');
   if (card.loud <= 25) traits.add('quiet');
   if (
     front.some(
@@ -339,7 +474,21 @@ export function see(page: PageLike, shelf?: ShelfLike): Seen {
     ) ||
     page.lists.some((list) => list.items.some((item) => item.when || item.off));
   if (!changes) traits.add('still');
-  found.push({ sort: 'page', id: '', called: page.name, traits });
+  const has = (...sorts: Sort[]) => found.some((one) => one.thing && sorts.includes(one.sort));
+  if (!has('player', 'sound') && !things.some((t) => cards.get(t.id)?.job.includes('my music')))
+    traits.add('silent');
+  if (!has('picture', 'pictures', 'cut', 'ink')) traits.add('faceless');
+  const written = things.filter((thing) => thing.is === 'own/words');
+  if (written.flatMap((thing) => textsIn(thing.fill)).join('').length < 80) traits.add('wordless');
+  if (page.rooms.length === 0) traits.add('roomless');
+  if (things.length <= 4) traits.add('new');
+  if (things.length >= 14) traits.add('many');
+  const { look } = page;
+  if (look.ground.sort === 'plain') traits.add('bare');
+  if (look.letters.way !== 'plain') traits.add('lettered');
+  if (look.tie !== 'bare') traits.add('tied');
+  if (look.light === 'night' || look.light === 'dusk') traits.add('lit');
+  found.push({ sort: 'page', id: '', called: page.name, traits, card });
   return { page, bands, things, found, card, cards };
 }
 

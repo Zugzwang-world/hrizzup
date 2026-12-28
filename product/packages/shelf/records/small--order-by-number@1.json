@@ -1,0 +1,347 @@
+{
+ "key": "small/order-by-number",
+ "version": 1,
+ "plug": 1,
+ "small": true,
+ "name": "Order by number",
+ "says": "A takeaway leaflet on a fridge door. Whatever you offer has a number; people ring the ones they want.",
+ "group": "links and menus",
+ "suits": [
+  "takeaway kitchen",
+  "tattoo studio",
+  "evening school",
+  "farm box",
+  "band with a songbook",
+  "repair workshop",
+  "library of things"
+ ],
+ "job": [
+  "doors to my pages",
+  "what I make"
+ ],
+ "kind": "paper",
+ "mood": [
+  "funny",
+  "loud"
+ ],
+ "colour": [
+  "yellow",
+  "red",
+  "green"
+ ],
+ "goes": [
+  "food and drink",
+  "film and television",
+  "books and writing"
+ ],
+ "loud": "in between",
+ "era": "1990s",
+ "does": "Ring your numbers and send the slip",
+ "remix": "all",
+ "size": {
+  "narrow": 0.457,
+  "wide": 1.5,
+  "turn": 600
+ },
+ "front": {
+  "file": "index.html"
+ },
+ "still": {},
+ "fill": {
+  "dishes": {
+   "kind": "list",
+   "ask": "What can people have from you?",
+   "need": true,
+   "max": 40,
+   "of": {
+    "kind": "group",
+    "fields": {
+     "name": {
+      "kind": "text",
+      "label": "What is it?",
+      "need": true,
+      "max": 34
+     },
+     "in": {
+      "kind": "text",
+      "label": "What is in it, in a few words",
+      "max": 44
+     },
+     "price": {
+      "kind": "text",
+      "label": "What does it cost?",
+      "max": 10
+     },
+     "when": {
+      "kind": "text",
+      "label": "When?",
+      "max": 16
+     },
+     "pic": {
+      "kind": "file",
+      "label": "A picture of it",
+      "of": "picture"
+     },
+     "link": {
+      "kind": "link",
+      "label": "Where does it go?"
+     },
+     "part": {
+      "kind": "choice",
+      "label": "Where on the leaflet?",
+      "options": [
+       {
+        "name": "starters",
+        "label": "With the small ones"
+       },
+       {
+        "name": "mains",
+        "label": "With the big ones"
+       },
+       {
+        "name": "sweet",
+        "label": "To finish"
+       }
+      ]
+     },
+     "hot": {
+      "kind": "number",
+      "label": "How hot? In chillies",
+      "min": 0,
+      "max": 3
+     },
+     "state": {
+      "kind": "choice",
+      "label": "Today it is",
+      "options": [
+       {
+        "name": "",
+        "label": "There"
+       },
+       {
+        "name": "new",
+        "label": "New"
+       },
+       {
+        "name": "sold out",
+        "label": "Sold out"
+       }
+      ]
+     }
+    }
+   }
+  },
+  "words": {
+   "kind": "group",
+   "fields": {
+    "title": {
+     "kind": "text",
+     "ask": "What stands on your leaflet in big letters?",
+     "from": "name",
+     "max": 18
+    },
+    "top": {
+     "kind": "text",
+     "ask": "One line under your name",
+     "from": "line",
+     "max": 34
+    },
+    "band": {
+     "kind": "text",
+     "ask": "What do you offer, in three words?",
+     "max": 30
+    },
+    "all": {
+     "kind": "text",
+     "ask": "What do you call all of it together?",
+     "max": 16
+    },
+    "chef": {
+     "kind": "text",
+     "ask": "What do you tell people who can't decide?",
+     "max": 42
+    },
+    "again": {
+     "kind": "text",
+     "ask": "What did somebody write next to it?",
+     "max": 10
+    },
+    "coupon": {
+     "kind": "text",
+     "ask": "What would you give away for nothing?",
+     "max": 34
+    },
+    "valid": {
+     "kind": "text",
+     "ask": "Until when?",
+     "max": 30
+    },
+    "foot": {
+     "kind": "text",
+     "ask": "Where are you, and how does one get in?",
+     "from": "place",
+     "max": 40
+    },
+    "cookhead": {
+     "kind": "text",
+     "ask": "And what stands above that?",
+     "max": 16
+    },
+    "cook": {
+     "kind": "text",
+     "ask": "Who does the work, and how?",
+     "max": 90
+    },
+    "deliver": {
+     "kind": "text",
+     "ask": "How do people get it from you?",
+     "max": 60
+    },
+    "back": {
+     "kind": "text",
+     "ask": "What is your small print, honestly?",
+     "max": 60,
+     "line": 18,
+     "rows": 2
+    },
+    "begin": {
+     "kind": "text",
+     "ask": "What do you write where people send it? Two words",
+     "max": 10
+    },
+    "fortyone": {
+     "kind": "text",
+     "ask": "What isn't on your list yet, but should be?",
+     "max": 36
+    },
+    "ps": {
+     "kind": "text",
+     "ask": "What do you add in pen, for the one who reads to the end?",
+     "max": 44
+    }
+   }
+  },
+  "pictures": {
+   "kind": "group",
+   "fields": {
+    "dish": {
+     "kind": "file",
+     "ask": "A picture of one thing you make, cut out",
+     "of": "cut",
+     "shape": "3:2"
+    }
+   }
+  },
+  "numbers": {
+   "kind": "group",
+   "fields": {
+    "ringed": {
+     "kind": "number",
+     "ask": "Which number does everybody take?",
+     "min": 0,
+     "max": 99
+    }
+   }
+  }
+ },
+ "look": {
+  "swaps": {
+   "kind": "group",
+   "fields": {
+    "goes": {
+     "kind": "choice",
+     "ask": "Does picking one open it (open), or make an order (order)?",
+     "label": "What a ringed number does",
+     "options": [
+      {
+       "name": "",
+       "label": "What suits the list"
+      },
+      {
+       "name": "order",
+       "label": "It is asked for in a message"
+      },
+      {
+       "name": "open",
+       "label": "It opens its link"
+      }
+     ],
+     "default": ""
+    }
+   }
+  }
+ },
+ "starts": [
+  "dishes"
+ ],
+ "about": [
+  "words/title",
+  "words/top",
+  "dishes"
+ ],
+ "bound": [],
+ "recipes": [
+  {
+   "as": "dishes",
+   "to": "dishes",
+   "takes": "list",
+   "least": 1,
+   "most": 40,
+   "map": {
+    "name": "name",
+    "in": "note",
+    "price": "price",
+    "when": "when",
+    "pic": "picture",
+    "link": "link",
+    "off": "off"
+   },
+   "long": {
+    "name": 34,
+    "in": 44,
+    "price": 10,
+    "when": 16
+   }
+  },
+  {
+   "as": "links",
+   "to": "dishes",
+   "takes": "links",
+   "least": 2,
+   "most": 40,
+   "map": {
+    "name": "name",
+    "in": "note",
+    "link": "link"
+   },
+   "long": {
+    "name": 34,
+    "in": 44
+   }
+  },
+  {
+   "as": "title",
+   "to": "words/title",
+   "takes": "text",
+   "long": {
+    "title": 18
+   }
+  },
+  {
+   "as": "dish",
+   "to": "pictures/dish",
+   "takes": "cut"
+  }
+ ],
+ "adds": [
+  "orders",
+  "wishes"
+ ],
+ "ideas": [
+  "a video rental shelf list: each film has a number and a due date",
+  "a barber's price board: tick what you want, get a time",
+  "a florist's card: stems by number, the slip makes the bouquet"
+ ],
+ "why": "",
+ "bytes": 357930
+}

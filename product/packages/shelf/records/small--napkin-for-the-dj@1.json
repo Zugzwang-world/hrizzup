@@ -1,0 +1,357 @@
+{
+ "key": "small/napkin-for-the-dj",
+ "version": 1,
+ "plug": 1,
+ "small": true,
+ "name": "Ask for a song",
+ "says": "Whoever wants to hear something writes it on a napkin. The answer comes back in red ink.",
+ "group": "music",
+ "suits": [
+  "dj",
+  "wedding couple",
+  "radio show",
+  "busker",
+  "wedding band",
+  "dance school",
+  "choir",
+  "café with a record player"
+ ],
+ "job": [
+  "my music",
+  "write to me"
+ ],
+ "kind": "paper",
+ "mood": [
+  "restless",
+  "funny"
+ ],
+ "colour": [
+  "red",
+  "purple"
+ ],
+ "goes": [
+  "music",
+  "night and sleep",
+  "holidays and parties"
+ ],
+ "loud": "loud",
+ "era": "today",
+ "does": "Ask for a song on a napkin",
+ "remix": "all",
+ "size": {
+  "narrow": 0.467,
+  "wide": 1.778,
+  "turn": 560
+ },
+ "front": {
+  "file": "index.html"
+ },
+ "still": {},
+ "fill": {
+  "night": {
+   "kind": "group",
+   "ask": "When do you play next?",
+   "fields": {
+    "weekday": {
+     "kind": "choice",
+     "label": "Every week on",
+     "options": [
+      {
+       "name": "1",
+       "label": "Monday"
+      },
+      {
+       "name": "2",
+       "label": "Tuesday"
+      },
+      {
+       "name": "3",
+       "label": "Wednesday"
+      },
+      {
+       "name": "4",
+       "label": "Thursday"
+      },
+      {
+       "name": "5",
+       "label": "Friday"
+      },
+      {
+       "name": "6",
+       "label": "Saturday"
+      },
+      {
+       "name": "0",
+       "label": "Sunday"
+      }
+     ]
+    },
+    "date": {
+     "kind": "date",
+     "label": "Or only once, on"
+    },
+    "from": {
+     "kind": "number",
+     "label": "From what hour?",
+     "min": 0,
+     "max": 23
+    },
+    "till": {
+     "kind": "number",
+     "label": "Until what hour?",
+     "min": 0,
+     "max": 23
+    }
+   }
+  },
+  "words": {
+   "kind": "group",
+   "fields": {
+    "sign": {
+     "kind": "text",
+     "ask": "How do you tell people that they may ask you for one?",
+     "max": 26
+    },
+    "send": {
+     "kind": "text",
+     "ask": "How do they get it to you?",
+     "max": 18
+    },
+    "next": {
+     "kind": "text",
+     "ask": "How would you say when your next night is?",
+     "max": 30
+    },
+    "first": {
+     "kind": "text",
+     "ask": "What do you promise the ones who ask early?",
+     "max": 36
+    },
+    "tonight": {
+     "kind": "text",
+     "ask": "What do you tell people while you are playing?",
+     "max": 26
+    },
+    "entrance": {
+     "kind": "text",
+     "ask": "What should be on when you walk through a door?",
+     "max": 34
+    },
+    "nobody": {
+     "kind": "text",
+     "ask": "What do you say when nobody asks?",
+     "max": 14
+    },
+    "after": {
+     "kind": "text",
+     "ask": "What do you say when the night is over?",
+     "max": 30
+    }
+   }
+  },
+  "requests": {
+   "kind": "list",
+   "ask": "What do people always ask you to play, and what do you say?",
+   "need": true,
+   "max": 40,
+   "of": {
+    "kind": "group",
+    "fields": {
+     "song": {
+      "kind": "text",
+      "label": "What they ask for",
+      "need": true,
+      "max": 70
+     },
+     "answer": {
+      "kind": "text",
+      "label": "What you say to that",
+      "max": 44
+     },
+     "who": {
+      "kind": "text",
+      "label": "Who asked?",
+      "max": 28
+     },
+     "played": {
+      "kind": "text",
+      "label": "Played already? At what time, 22:20",
+      "max": 5
+     },
+     "sound": {
+      "kind": "file",
+      "label": "Half a minute of it",
+      "of": "sound"
+     },
+     "link": {
+      "kind": "link",
+      "label": "Where one can hear it"
+     }
+    }
+   }
+  }
+ },
+ "look": {
+  "light": {
+   "kind": "choice",
+   "label": "The light",
+   "options": [
+    {
+     "name": "party",
+     "label": "A party"
+    },
+    {
+     "name": "day",
+     "label": "Daylight"
+    }
+   ],
+   "default": "party"
+  },
+  "inks": {
+   "kind": "list",
+   "max": 12,
+   "of": {
+    "kind": "text",
+    "max": 12
+   }
+  },
+  "pictures": {
+   "kind": "group",
+   "fields": {
+    "ground": {
+     "kind": "file",
+     "ask": "A table of yours, from above",
+     "of": "picture"
+    },
+    "napkin1": {
+     "kind": "file",
+     "ask": "A napkin of your house, from above",
+     "of": "picture"
+    },
+    "napkin2": {
+     "kind": "file",
+     "of": "picture"
+    },
+    "napkin3": {
+     "kind": "file",
+     "of": "picture"
+    },
+    "napkin4": {
+     "kind": "file",
+     "of": "picture"
+    },
+    "lined": {
+     "kind": "file",
+     "ask": "A torn slip of paper",
+     "of": "picture"
+    },
+    "holder": {
+     "kind": "file",
+     "ask": "Where the blank napkins wait",
+     "of": "picture"
+    },
+    "spikething": {
+     "kind": "file",
+     "ask": "What holds the played ones down? Something from your work",
+     "of": "picture"
+    },
+    "desk": {
+     "kind": "file",
+     "ask": "A corner of what you play on",
+     "of": "picture"
+    },
+    "record": {
+     "kind": "file",
+     "ask": "Something round that lies about",
+     "of": "picture"
+    },
+    "phones": {
+     "kind": "file",
+     "ask": "Something of yours that lies about",
+     "of": "picture"
+    },
+    "lamp": {
+     "kind": "file",
+     "ask": "The lamp that is on when you are not playing",
+     "of": "picture"
+    },
+    "pen": {
+     "kind": "file",
+     "ask": "The pen you answer with",
+     "of": "picture"
+    },
+    "glass": {
+     "kind": "file",
+     "ask": "Your glass",
+     "of": "picture"
+    },
+    "glassless": {
+     "kind": "file",
+     "of": "picture"
+    }
+   }
+  }
+ },
+ "starts": [
+  "requests"
+ ],
+ "about": [
+  "words/sign",
+  "requests"
+ ],
+ "bound": [
+  "music",
+  "songs",
+  "dancing",
+  "a party",
+  "a wedding",
+  "radio"
+ ],
+ "recipes": [
+  {
+   "as": "requests",
+   "to": "requests",
+   "takes": "list",
+   "least": 1,
+   "most": 40,
+   "map": {
+    "song": "name",
+    "answer": "note",
+    "link": "link",
+    "sound": "sound"
+   },
+   "long": {
+    "song": 70,
+    "answer": 44
+   }
+  },
+  {
+   "as": "sign",
+   "to": "words/sign",
+   "takes": "text",
+   "long": {
+    "sign": 26
+   }
+  },
+  {
+   "as": "table",
+   "to": "pictures/ground",
+   "takes": "picture"
+  },
+  {
+   "as": "thing",
+   "to": "pictures/phones",
+   "takes": "cut"
+  }
+ ],
+ "adds": [
+  "requests"
+ ],
+ "ideas": [
+  "A night bakery: orders on paper bags, the baker writes back in pencil the hour the loaf comes out.",
+  "A barber's queue on torn calendar days, crossed off with the time each head was done.",
+  "A library's asking slips in the returns box, stamped with the shelf where it was found, or never had it."
+ ],
+ "why": "",
+ "bytes": 447419
+}

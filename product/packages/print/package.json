@@ -1,0 +1,24 @@
+{
+  "name": "@hrizzup/print",
+  "private": true,
+  "description": "What is printed from a page: the flyer, the business card and the share picture, laid out by rules.",
+  "type": "module",
+  "sideEffects": false,
+  "exports": {
+    ".": "./src/index.ts"
+  },
+  "scripts": {
+    "typecheck": "tsc --noEmit",
+    "test": "vitest run"
+  },
+  "dependencies": {
+    "@hrizzup/letters": "workspace:*",
+    "@hrizzup/page": "workspace:*"
+  },
+  "devDependencies": {
+    "@hrizzup/tsconfig": "workspace:*",
+    "@types/node": "^24.10.0",
+    "typescript": "6.0.3",
+    "vitest": "^5.0.0"
+  }
+}

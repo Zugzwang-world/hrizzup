@@ -14,7 +14,7 @@ const NAMES: Readonly<Record<Goes, string>> = {
   'books and writing':
     'book books novel novels poem poems poetry writing writer author essay essays library reading zine zines comic comics manga language languages blog translation translator journalism',
   'food and drink':
-    'food bread bakery baker baking sourdough cake cakes coffee tea wine beer cocktail cocktails cooking cook chef kitchen restaurant cafe bar noodles ramen pizza cheese chocolate fermentation honey spice spices breakfast dinner lunch brunch barbecue ice',
+    'food soup stew bread bakery baker baking sourdough cake cakes coffee tea wine beer cocktail cocktails cooking cook chef kitchen restaurant cafe bar noodles ramen pizza cheese chocolate fermentation honey spice spices breakfast dinner lunch brunch barbecue ice',
   animals:
     'animal animals dog dogs cat cats horse horses bird birds fish bees bee hens chicken snake insects wildlife vet pet pets rabbit rabbits',
   'plants and gardens':

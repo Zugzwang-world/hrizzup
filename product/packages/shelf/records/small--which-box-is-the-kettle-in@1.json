@@ -1,0 +1,293 @@
+{
+ "key": "small/which-box-is-the-kettle-in",
+ "version": 1,
+ "plug": 1,
+ "small": true,
+ "name": "Which box is the kettle in?",
+ "says": "A wall of boxes. Say what you are looking for, and the right one slides out and opens with it on top.",
+ "group": "collections",
+ "suits": [
+  "somebody moving house",
+  "second-hand shop",
+  "theatre props",
+  "school lost and found",
+  "spare parts shop",
+  "club with a store room",
+  "market stall"
+ ],
+ "job": [
+  "what I love",
+  "right now"
+ ],
+ "kind": "box or drawer",
+ "mood": [
+  "funny",
+  "cozy"
+ ],
+ "colour": [
+  "brown",
+  "black",
+  "white",
+  "red"
+ ],
+ "goes": [
+  "home and family",
+  "friends",
+  "work and trade"
+ ],
+ "loud": "in between",
+ "era": "today",
+ "does": "Type what you need, or press a box, and see what is in it",
+ "remix": "all",
+ "size": {
+  "narrow": 0.467,
+  "wide": 1.778,
+  "turn": 700,
+  "half": true
+ },
+ "front": {
+  "file": "index.html"
+ },
+ "still": {},
+ "fill": {
+  "words": {
+   "kind": "group",
+   "fields": {
+    "ask": {
+     "kind": "text",
+     "ask": "What do you say to somebody who is looking for something?",
+     "max": 30
+    },
+    "nothing": {
+     "kind": "text",
+     "ask": "What do you say when it isn't in any box?",
+     "max": 34
+    },
+    "mystery": {
+     "kind": "text",
+     "ask": "One box has nothing written on it. What have you moved every time without opening it?",
+     "max": 22
+    },
+    "mine": {
+     "kind": "text",
+     "ask": "And somebody whose it is?",
+     "max": 16
+    },
+    "want": {
+     "kind": "text",
+     "ask": "What does somebody press who wants it?",
+     "max": 18
+    },
+    "list": {
+     "kind": "text",
+     "ask": "What do you write on top of your list?",
+     "max": 20
+    }
+   }
+  },
+  "boxes": {
+   "kind": "list",
+   "ask": "What is written on your boxes?",
+   "max": 40,
+   "of": {
+    "kind": "group",
+    "fields": {
+     "no": {
+      "kind": "number",
+      "label": "Its number",
+      "need": true
+     },
+     "say": {
+      "kind": "text",
+      "label": "What does it say?",
+      "max": 26
+     },
+     "size": {
+      "kind": "choice",
+      "label": "How big is it?",
+      "options": [
+       {
+        "name": "s",
+        "label": "small"
+       },
+       {
+        "name": "m",
+        "label": "middling"
+       },
+       {
+        "name": "l",
+        "label": "large"
+       }
+      ]
+     },
+     "down": {
+      "kind": "boolean",
+      "label": "Is it empty already?"
+     }
+    }
+   }
+  },
+  "things": {
+   "kind": "list",
+   "ask": "What do people ask you for? Put it in, one by one",
+   "need": true,
+   "max": 90,
+   "of": {
+    "kind": "group",
+    "fields": {
+     "name": {
+      "kind": "text",
+      "label": "What is it?",
+      "need": true,
+      "max": 32
+     },
+     "line": {
+      "kind": "text",
+      "label": "What should somebody know about it?",
+      "max": 70
+     },
+     "pic": {
+      "kind": "file",
+      "label": "A photograph of it",
+      "of": "picture"
+     },
+     "box": {
+      "kind": "number",
+      "label": "In which box? Leave it open and it gets one of its own"
+     },
+     "price": {
+      "kind": "text",
+      "label": "What does it cost, if it does?",
+      "max": 14
+     },
+     "whose": {
+      "kind": "text",
+      "label": "Whose is it, if not yours?",
+      "max": 16
+     },
+     "state": {
+      "kind": "choice",
+      "label": "What about it?",
+      "options": [
+       {
+        "name": "",
+        "label": "nothing special"
+       },
+       {
+        "name": "needed",
+        "label": "needed now"
+       },
+       {
+        "name": "lent",
+        "label": "lent out"
+       },
+       {
+        "name": "give",
+        "label": "to give away"
+       }
+      ]
+     },
+     "link": {
+      "kind": "link",
+      "label": "Where is there more about it?"
+     }
+    }
+   }
+  }
+ },
+ "look": {
+  "pictures": {
+   "kind": "group",
+   "fields": {
+    "room": {
+     "kind": "file",
+     "ask": "The wall and floor where your boxes stand",
+     "of": "picture",
+     "shape": "16:9"
+    }
+   }
+  },
+  "theme": {
+   "kind": "choice",
+   "label": "The boxes",
+   "options": [
+    {
+     "name": "card",
+     "label": "cardboard"
+    },
+    {
+     "name": "wood",
+     "label": "wooden crates"
+    }
+   ]
+  }
+ },
+ "starts": [
+  "things"
+ ],
+ "about": [
+  "words/ask",
+  "things"
+ ],
+ "bound": [],
+ "recipes": [
+  {
+   "as": "things",
+   "to": "things",
+   "takes": "list",
+   "least": 1,
+   "most": 60,
+   "map": {
+    "name": "name",
+    "line": "note",
+    "pic": "picture",
+    "when": "when",
+    "price": "price",
+    "link": "link"
+   },
+   "long": {
+    "name": 32,
+    "line": 70
+   }
+  },
+  {
+   "as": "photographs",
+   "to": "things",
+   "takes": "pictures",
+   "least": 1,
+   "most": 45,
+   "map": {
+    "name": "name",
+    "line": "note",
+    "pic": "picture"
+   },
+   "long": {
+    "name": 32
+   }
+  },
+  {
+   "as": "ask",
+   "to": "words/ask",
+   "takes": "text",
+   "long": {
+    "ask": 30
+   }
+  },
+  {
+   "as": "room",
+   "to": "pictures/room",
+   "takes": "picture"
+  }
+ ],
+ "adds": [
+  "claims",
+  "missed"
+ ],
+ "ideas": [
+  "a freezer drawer: every tub with a date, say what you want for dinner",
+  "a sewing cabinet: which drawer the zip is in",
+  "a lending library in a van: who has the pressure washer"
+ ],
+ "why": "",
+ "bytes": 822030
+}

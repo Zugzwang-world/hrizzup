@@ -18,6 +18,7 @@ export type BandLike = {
   air?: 'close' | 'normal' | 'far';
   edge?: 'page' | 'window';
   title?: string;
+  ground?: LookLike['ground'];
   hidden?: true;
 };
 
@@ -29,6 +30,8 @@ export type ThingLike = {
   fill: Json;
   look: Json;
   span?: 1 | 2 | 3 | 4;
+  tie?: string;
+  tone?: Partial<LookLike['dials']>;
   does?: { open?: string; power?: string };
   back?: { words?: string; picture?: string };
   from?: { page?: string; remix?: string; by?: string };
@@ -93,7 +96,32 @@ export type Op =
   | { do: 'drop'; in: string; id: string }
   | { do: 'move'; in: string; id: string; after: string | null };
 
-/** One element of the shelf, as far as the brain reads it. */
+/** How a person's list, words or picture go into a piece: the shelf's own shape, as far as we read it. */
+export type RecipeLike = {
+  as: string;
+  /** Which field it fills: `board`, `words/title`. */
+  to: string;
+  takes: string;
+  least?: number;
+  most?: number;
+  /** What the lines must have for it to look meant. */
+  needs?: readonly ('name' | 'note' | 'price' | 'when' | 'count' | 'picture' | 'sound' | 'link')[];
+};
+
+/** One place of an element that a person can fill, as its record describes it. */
+export type FieldLike = {
+  kind: string;
+  /** The question a person hears. */
+  ask?: string;
+  label?: string;
+  /** Which of the first answers fills it by itself. */
+  from?: string;
+  /** What sort of file: a picture, a sound. For a list, what its lines are. */
+  of?: string | FieldLike;
+  fields?: { readonly [name: string]: FieldLike };
+};
+
+/** One element of the shelf, as far as the brain reads it: its short card or its whole record. */
 export type RecordLike = {
   key: string;
   version: number;
@@ -105,14 +133,24 @@ export type RecordLike = {
   goes?: readonly string[];
   colour?: readonly string[];
   loud?: string;
-  size?: string;
+  size?: string | { half?: boolean; page?: boolean };
   waits?: boolean;
-  /** How a list, a name or a picture pours into it: each has a name that a page's fill can point to. */
-  recipes?: readonly { as: string; from: string; into?: string; least?: number; most?: number }[];
+  /** Who it could be for, in our own words: "repair shop", "teacher". */
+  suits?: readonly string[];
+  /** What goes into it, by name: `list:board`, `picture:wall`. */
+  pours?: readonly string[];
+  recipes?: readonly RecipeLike[];
+  /** Only in the whole record: every place a person can fill. */
+  fill?: { readonly [name: string]: FieldLike };
+  /** On a short card: only the recipes that take a list. */
+  lists?: readonly Omit<RecipeLike, 'takes'>[];
+  /** Without the person's own pictures it is only right for these: bread, records, a dog. */
+  bound?: readonly string[];
 };
 
 /** The shelf, as far as the brain asks it. */
 export type ShelfLike = {
-  all(): readonly RecordLike[];
+  readonly cards: readonly RecordLike[];
+  /** The whole record. In a browser only those of the page that is open are there. */
   get(is: string, ver?: number): RecordLike | undefined;
 };

@@ -1,0 +1,223 @@
+{
+ "key": "small/node-two-is-free",
+ "version": 1,
+ "plug": 1,
+ "small": true,
+ "name": "Node two is free",
+ "says": "An old computer on a workbench with your things in it. One letter each, and green writing.",
+ "group": "messages",
+ "suits": [
+  "allotment club",
+  "neighbours' group",
+  "repair cafe",
+  "small shop",
+  "band",
+  "sports team",
+  "school",
+  "somebody who misses old computers"
+ ],
+ "job": [
+  "right now",
+  "write to me"
+ ],
+ "kind": "machine or screen",
+ "mood": [
+  "tidy",
+  "nostalgic"
+ ],
+ "colour": [
+  "green",
+  "black"
+ ],
+ "goes": [
+  "machines and computers",
+  "friends",
+  "plants and gardens"
+ ],
+ "loud": "in between",
+ "era": "1980s",
+ "does": "Press a letter and read, or leave a line",
+ "remix": "all",
+ "size": {
+  "narrow": 0.5,
+  "wide": 1.778,
+  "turn": 700,
+  "least": 320,
+  "half": true
+ },
+ "front": {
+  "file": "index.html"
+ },
+ "still": {},
+ "fill": {
+  "words": {
+   "kind": "group",
+   "fields": {
+    "name": {
+     "kind": "text",
+     "ask": "What do you call yourselves?",
+     "from": "name",
+     "max": 40
+    },
+    "label": {
+     "kind": "text",
+     "ask": "And what do your friends call you for short?",
+     "max": 18
+    },
+    "seeds": {
+     "kind": "text",
+     "ask": "What do you always keep within reach?",
+     "max": 18,
+     "line": 8,
+     "rows": 2
+    },
+    "secret": {
+     "kind": "text",
+     "ask": "What would you only tell somebody who asks three times?",
+     "max": 160
+    }
+   }
+  },
+  "notes": {
+   "kind": "list",
+   "ask": "What should people be able to look up about you?",
+   "from": "asked",
+   "need": true,
+   "max": 40,
+   "of": {
+    "kind": "group",
+    "fields": {
+     "name": {
+      "kind": "text",
+      "label": "What it is",
+      "need": true,
+      "max": 34
+     },
+     "say": {
+      "kind": "long_text",
+      "label": "What there is to say",
+      "max": 220
+     },
+     "when": {
+      "kind": "text",
+      "label": "When?",
+      "max": 24
+     },
+     "price": {
+      "kind": "text",
+      "label": "What does it cost?",
+      "max": 16
+     },
+     "photo": {
+      "kind": "file",
+      "label": "A picture",
+      "of": "picture"
+     },
+     "link": {
+      "kind": "link",
+      "label": "Where is there more?"
+     }
+    }
+   }
+  }
+ },
+ "look": {
+  "pictures": {
+   "kind": "group",
+   "fields": {
+    "room": {
+     "kind": "choice",
+     "ask": "A photograph of the corner where the machine stands",
+     "label": "The room",
+     "options": [
+      {
+       "name": "pic/room-assam.webp",
+       "label": "a painted wall"
+      },
+      {
+       "name": "pic/room.webp",
+       "label": "a cellar full of things"
+      }
+     ]
+    },
+    "top": {
+     "kind": "choice",
+     "ask": "What stands on top of your machine?",
+     "label": "On top of it",
+     "options": [
+      {
+       "name": "pic/tomato.webp",
+       "label": "a tomato plant"
+      },
+      {
+       "name": "pic/tin.webp",
+       "label": "a painted tin of biscuits"
+      }
+     ]
+    }
+   }
+  },
+  "swaps": {
+   "kind": "group",
+   "fields": {
+    "screen": {
+     "kind": "choice",
+     "ask": "A green or an amber screen?",
+     "label": "The screen",
+     "options": [
+      {
+       "name": "green",
+       "label": "green writing"
+      },
+      {
+       "name": "amber",
+       "label": "amber writing"
+      }
+     ],
+     "default": "green"
+    }
+   }
+  }
+ },
+ "starts": [
+  "notes"
+ ],
+ "about": [
+  "words/name",
+  "notes"
+ ],
+ "bound": [],
+ "recipes": [
+  {
+   "as": "notes",
+   "to": "notes",
+   "takes": "list",
+   "least": 1,
+   "most": 40,
+   "map": {
+    "name": "name",
+    "say": "note",
+    "when": "when",
+    "price": "price",
+    "photo": "picture",
+    "link": "link"
+   },
+   "long": {
+    "name": 34,
+    "say": 220,
+    "when": 24,
+    "price": 16
+   }
+  }
+ ],
+ "adds": [
+  "board"
+ ],
+ "ideas": [
+  "a shop's board on a till screen: opening times, what came in today, what to put by",
+  "a band's board on a tour bus: where we sleep tonight, who drives, what broke",
+  "a street's board on a school computer in a hallway: lost cats, lent ladders, who has a parcel"
+ ],
+ "why": "",
+ "bytes": 680717
+}

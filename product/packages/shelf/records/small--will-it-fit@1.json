@@ -1,0 +1,424 @@
+{
+ "key": "small/will-it-fit",
+ "version": 1,
+ "plug": 1,
+ "small": true,
+ "name": "Will it fit?",
+ "says": "The open back of a van. Push things in until it is full, shut the doors and send me the load.",
+ "group": "selling",
+ "suits": [
+  "movers",
+  "band on tour",
+  "market stall",
+  "furniture restorer",
+  "caterer",
+  "van rental",
+  "flea market",
+  "farm that delivers"
+ ],
+ "job": [
+  "what I make",
+  "right now"
+ ],
+ "kind": "box or drawer",
+ "mood": [
+  "funny",
+  "restless"
+ ],
+ "colour": [
+  "white",
+  "yellow"
+ ],
+ "goes": [
+  "home and family",
+  "travel and roads",
+  "work and trade"
+ ],
+ "loud": "in between",
+ "era": "today",
+ "does": "Load the van, shut the doors, send it",
+ "remix": "all",
+ "size": {
+  "narrow": 0.4667,
+  "wide": 1.778,
+  "turn": 600,
+  "half": true
+ },
+ "front": {
+  "file": "index.html"
+ },
+ "still": {},
+ "fill": {
+  "words": {
+   "kind": "group",
+   "fields": {
+    "lead": {
+     "kind": "text",
+     "ask": "What do you chalk above everything else?",
+     "max": 18
+    },
+    "come": {
+     "kind": "text",
+     "ask": "What do you say to an empty van?",
+     "max": 16
+    },
+    "after": {
+     "kind": "text",
+     "ask": "What do you say when somebody has chosen?",
+     "max": 18
+    },
+    "names": {
+     "kind": "text",
+     "ask": "Who does what when something is heavy?",
+     "max": 34,
+     "line": 15,
+     "rows": 2
+    },
+    "ceiling": {
+     "kind": "text",
+     "ask": "What did you learn the hard way and wrote up so nobody forgets?",
+     "max": 20,
+     "line": 8,
+     "rows": 2
+    },
+    "when": {
+     "kind": "text",
+     "ask": "When was that?",
+     "max": 14
+    },
+    "nofit": {
+     "kind": "text",
+     "ask": "What do you say when it does not all fit?",
+     "max": 44
+    },
+    "eat": {
+     "kind": "text",
+     "ask": "What do you tell whoever has booked you?",
+     "max": 24
+    },
+    "money": {
+     "kind": "text",
+     "ask": "In which money do you count?",
+     "max": 4
+    },
+    "phone": {
+     "kind": "text",
+     "ask": "Which number may people ring?",
+     "max": 16
+    },
+    "reach": {
+     "kind": "text",
+     "ask": "What do you need to know from whoever writes to you?",
+     "max": 34
+    }
+   }
+  },
+  "numbers": {
+   "kind": "group",
+   "fields": {
+    "rate": {
+     "kind": "number",
+     "ask": "If you are paid by the hour, what does one cost?"
+    },
+    "petrol": {
+     "kind": "number",
+     "ask": "What does the petrol for one trip cost?"
+    },
+    "split": {
+     "kind": "number",
+     "ask": "Into how many shares do you cut what a trip costs?"
+    },
+    "time": {
+     "kind": "text",
+     "ask": "When do you start in the morning?",
+     "max": 20
+    }
+   }
+  },
+  "freeDays": {
+   "kind": "list",
+   "ask": "On which days could you come?",
+   "max": 7,
+   "of": {
+    "kind": "choice",
+    "options": [
+     {
+      "name": "1",
+      "label": "Monday"
+     },
+     {
+      "name": "2",
+      "label": "Tuesday"
+     },
+     {
+      "name": "3",
+      "label": "Wednesday"
+     },
+     {
+      "name": "4",
+      "label": "Thursday"
+     },
+     {
+      "name": "5",
+      "label": "Friday"
+     },
+     {
+      "name": "6",
+      "label": "Saturday"
+     },
+     {
+      "name": "0",
+      "label": "Sunday"
+     }
+    ]
+   }
+  },
+  "things": {
+   "kind": "list",
+   "ask": "What could people load into your van?",
+   "need": true,
+   "max": 24,
+   "of": {
+    "kind": "group",
+    "fields": {
+     "name": {
+      "kind": "text",
+      "label": "What is it?",
+      "need": true,
+      "max": 24
+     },
+     "file": {
+      "kind": "file",
+      "label": "A picture, to tape on its box",
+      "of": "picture"
+     },
+     "price": {
+      "kind": "text",
+      "label": "What does it cost?",
+      "max": 10
+     },
+     "pic": {
+      "kind": "choice",
+      "label": "What it looks like",
+      "options": [
+       {
+        "name": "box",
+        "label": "a cardboard box"
+       },
+       {
+        "name": "sofa",
+        "label": "sofa"
+       },
+       {
+        "name": "armchair",
+        "label": "armchair"
+       },
+       {
+        "name": "chair",
+        "label": "chair"
+       },
+       {
+        "name": "table",
+        "label": "table"
+       },
+       {
+        "name": "longtable",
+        "label": "long table"
+       },
+       {
+        "name": "wardrobe",
+        "label": "wardrobe"
+       },
+       {
+        "name": "drawers",
+        "label": "chest of drawers"
+       },
+       {
+        "name": "bookshelf",
+        "label": "bookshelf"
+       },
+       {
+        "name": "bed",
+        "label": "bed"
+       },
+       {
+        "name": "lamp",
+        "label": "lamp"
+       },
+       {
+        "name": "mirror",
+        "label": "mirror"
+       },
+       {
+        "name": "plant",
+        "label": "plant"
+       },
+       {
+        "name": "fridge",
+        "label": "fridge"
+       },
+       {
+        "name": "washer",
+        "label": "washing machine"
+       },
+       {
+        "name": "tv",
+        "label": "television"
+       },
+       {
+        "name": "suitcase",
+        "label": "suitcase"
+       },
+       {
+        "name": "crate",
+        "label": "crate"
+       },
+       {
+        "name": "basket",
+        "label": "basket"
+       },
+       {
+        "name": "ladder",
+        "label": "ladder"
+       },
+       {
+        "name": "guitar",
+        "label": "guitar"
+       },
+       {
+        "name": "drum",
+        "label": "drum"
+       },
+       {
+        "name": "amp",
+        "label": "amplifier"
+       },
+       {
+        "name": "exbike",
+        "label": "exercise bike"
+       }
+      ]
+     },
+     "w": {
+      "kind": "number",
+      "label": "How wide is it, in centimetres?",
+      "min": 5,
+      "max": 300
+     },
+     "h": {
+      "kind": "number",
+      "label": "How high?",
+      "min": 5,
+      "max": 190
+     },
+     "d": {
+      "kind": "number",
+      "label": "How deep?",
+      "min": 5,
+      "max": 290
+     },
+     "kg": {
+      "kind": "number",
+      "label": "How heavy, in kilos?",
+      "min": 1,
+      "max": 300
+     }
+    }
+   }
+  }
+ },
+ "look": {
+  "pictures": {
+   "kind": "group",
+   "fields": {
+    "door": {
+     "kind": "file",
+     "ask": "Which place do you like to drive to?",
+     "of": "picture",
+     "shape": "3:2"
+    }
+   }
+  },
+  "swaps": {
+   "kind": "group",
+   "fields": {
+    "hand": {
+     "kind": "choice",
+     "label": "The chalk hand",
+     "options": [
+      {
+       "name": "cedar",
+       "label": "tidy"
+      },
+      {
+       "name": "annie",
+       "label": "round"
+      },
+      {
+       "name": "again",
+       "label": "quick"
+      }
+     ],
+     "default": "cedar"
+    }
+   }
+  }
+ },
+ "starts": [
+  "things"
+ ],
+ "about": [
+  "things",
+  "words/names",
+  "words/after"
+ ],
+ "bound": [],
+ "recipes": [
+  {
+   "as": "things",
+   "to": "things",
+   "takes": "list",
+   "least": 1,
+   "most": 24,
+   "map": {
+    "name": "name",
+    "price": "price",
+    "file": "picture",
+    "note": "note",
+    "off": "off"
+   },
+   "long": {
+    "name": 34,
+    "price": 10,
+    "note": 80
+   }
+  },
+  {
+   "as": "photos",
+   "to": "things",
+   "takes": "pictures",
+   "least": 1,
+   "most": 24,
+   "map": {
+    "file": "picture",
+    "name": "name"
+   }
+  },
+  {
+   "as": "door",
+   "to": "pictures/door",
+   "takes": "picture"
+  }
+ ],
+ "adds": [
+  "reach",
+  "days"
+ ],
+ "ideas": [
+  "the fridge of a shared flat: whose shelf, what still fits, what has to go today",
+  "a market stall's trestle table seen from above: lay your wares out and see what there is room for",
+  "one suitcase on a bed and a scale under it: pack until the airline says no"
+ ],
+ "why": "",
+ "bytes": 828590
+}

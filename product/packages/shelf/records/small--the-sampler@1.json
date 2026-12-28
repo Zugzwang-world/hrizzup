@@ -1,0 +1,380 @@
+{
+ "key": "small/the-sampler",
+ "version": 1,
+ "plug": 1,
+ "small": true,
+ "name": "The sampler",
+ "says": "What you have done, sewn on linen in cross-stitch. Turned over, the back tells how it really was.",
+ "group": "showing work",
+ "suits": [
+  "somebody looking for work",
+  "grandmother",
+  "sewing circle",
+  "repair café",
+  "theatre group",
+  "small school",
+  "family business",
+  "retired sailor"
+ ],
+ "job": [
+  "who I am",
+  "what I make"
+ ],
+ "kind": "wall or shelf",
+ "mood": [
+  "proud",
+  "funny"
+ ],
+ "colour": [
+  "red",
+  "white",
+  "blue"
+ ],
+ "goes": [
+  "work and trade",
+  "making things",
+  "school"
+ ],
+ "loud": "quiet",
+ "era": "before 1900",
+ "does": "Read the cloth, then turn it over for the other side",
+ "remix": "all",
+ "size": {
+  "narrow": 0.4667,
+  "wide": 0.95,
+  "turn": 560,
+  "most": 760,
+  "half": true
+ },
+ "clear": true,
+ "front": {
+  "file": "index.html"
+ },
+ "still": {},
+ "fill": {
+  "born": {
+   "kind": "number",
+   "ask": "What year were you born, or begun?",
+   "label": "Since what year",
+   "min": 1800,
+   "max": 2030
+  },
+  "words": {
+   "kind": "group",
+   "fields": {
+    "name": {
+     "kind": "text",
+     "ask": "What do people call you?",
+     "label": "Signed",
+     "from": "name",
+     "max": 24
+    },
+    "town": {
+     "kind": "text",
+     "ask": "Where are you from?",
+     "label": "From where",
+     "from": "place",
+     "max": 16
+    },
+    "alphabet": {
+     "kind": "text",
+     "ask": "What did they always say in your family?",
+     "label": "The top row",
+     "max": 40
+    },
+    "needle": {
+     "kind": "text",
+     "ask": "What are you learning right now?",
+     "label": "What you are learning",
+     "max": 12
+    },
+    "far": {
+     "kind": "text",
+     "ask": "How far have you got with it?",
+     "label": "How far you are",
+     "max": 48
+    },
+    "unpaid": {
+     "kind": "text",
+     "ask": "What can you do that you have never been paid for?",
+     "label": "Never paid for",
+     "max": 44
+    },
+    "there": {
+     "kind": "text",
+     "ask": "What would you ask somebody who knows it too?",
+     "label": "What you ask people",
+     "max": 48
+    }
+   }
+  },
+  "lines": {
+   "kind": "list",
+   "ask": "What have you done so far, in a few words each?",
+   "label": "What is sewn on it",
+   "from": "facts",
+   "need": true,
+   "max": 40,
+   "of": {
+    "kind": "group",
+    "fields": {
+     "what": {
+      "kind": "text",
+      "label": "What did you do?",
+      "need": true,
+      "max": 44
+     },
+     "years": {
+      "kind": "text",
+      "label": "When was it?",
+      "max": 24
+     },
+     "back": {
+      "kind": "text",
+      "label": "How was it really? (on the back)",
+      "max": 70
+     },
+     "where": {
+      "kind": "text",
+      "label": "Where, or with whom?",
+      "max": 50
+     },
+     "note": {
+      "kind": "text",
+      "label": "What should people ask you about it?",
+      "max": 70
+     },
+     "pic": {
+      "kind": "file",
+      "label": "A photograph of it",
+      "of": "picture"
+     },
+     "motif": {
+      "kind": "choice",
+      "label": "The little picture beside it",
+      "options": [
+       {
+        "name": "flower",
+        "label": "Flower"
+       },
+       {
+        "name": "star",
+        "label": "Star"
+       },
+       {
+        "name": "bird",
+        "label": "Bird"
+       },
+       {
+        "name": "heart",
+        "label": "Heart"
+       },
+       {
+        "name": "key",
+        "label": "Key"
+       },
+       {
+        "name": "crown",
+        "label": "Crown"
+       },
+       {
+        "name": "apple",
+        "label": "Apple"
+       },
+       {
+        "name": "cat",
+        "label": "Cat"
+       },
+       {
+        "name": "dog",
+        "label": "Dog"
+       },
+       {
+        "name": "anchor",
+        "label": "Anchor"
+       },
+       {
+        "name": "book",
+        "label": "Book"
+       },
+       {
+        "name": "bike",
+        "label": "Bicycle"
+       },
+       {
+        "name": "ship",
+        "label": "Ship"
+       },
+       {
+        "name": "bus",
+        "label": "Bus"
+       },
+       {
+        "name": "dress",
+        "label": "Dress"
+       },
+       {
+        "name": "scissors",
+        "label": "Scissors"
+       },
+       {
+        "name": "machine",
+        "label": "Sewing machine"
+       },
+       {
+        "name": "monitor",
+        "label": "Screen"
+       },
+       {
+        "name": "radio",
+        "label": "Radio"
+       },
+       {
+        "name": "clock",
+        "label": "Clock"
+       },
+       {
+        "name": "lamp",
+        "label": "Lamp"
+       },
+       {
+        "name": "kettle",
+        "label": "Kettle"
+       },
+       {
+        "name": "cup",
+        "label": "Hot cup"
+       },
+       {
+        "name": "chair",
+        "label": "Chair"
+       },
+       {
+        "name": "umbrella",
+        "label": "Umbrella"
+       },
+       {
+        "name": "toaster",
+        "label": "Toaster"
+       },
+       {
+        "name": "bear",
+        "label": "Bear"
+       }
+      ]
+     },
+     "link": {
+      "kind": "link",
+      "label": "Where can one see it?"
+     },
+     "white": {
+      "kind": "boolean",
+      "label": "Sew it in white on white, for a gap"
+     }
+    }
+   }
+  }
+ },
+ "look": {
+  "cloth": {
+   "kind": "choice",
+   "label": "The cloth",
+   "options": [
+    {
+     "name": "linen",
+     "label": "Linen"
+    },
+    {
+     "name": "tea",
+     "label": "A checked tea towel"
+    }
+   ]
+  },
+  "thread": {
+   "kind": "choice",
+   "label": "The thread",
+   "options": [
+    {
+     "name": "red",
+     "label": "Red"
+    },
+    {
+     "name": "blue",
+     "label": "Blue"
+    },
+    {
+     "name": "green",
+     "label": "Green"
+    },
+    {
+     "name": "brown",
+     "label": "Brown"
+    },
+    {
+     "name": "violet",
+     "label": "Violet"
+    }
+   ]
+  }
+ },
+ "starts": [
+  "lines"
+ ],
+ "about": [
+  "words/name",
+  "words/needle",
+  "words/unpaid",
+  "lines"
+ ],
+ "bound": [],
+ "recipes": [
+  {
+   "as": "list",
+   "to": "lines",
+   "takes": "list",
+   "least": 1,
+   "most": 40,
+   "map": {
+    "what": "name",
+    "years": "when",
+    "who": "price",
+    "back": "note",
+    "note": "note",
+    "pic": "picture",
+    "link": "link"
+   },
+   "set": {
+    "photo": true
+   },
+   "vary": {
+    "motif": [
+     "flower",
+     "star",
+     "bird",
+     "heart",
+     "key",
+     "crown",
+     "apple",
+     "cat"
+    ]
+   },
+   "long": {
+    "what": 44,
+    "years": 24,
+    "who": 12,
+    "back": 70,
+    "note": 70
+   }
+  }
+ ],
+ "adds": [
+  "stitches"
+ ],
+ "ideas": [
+  "a knitted scarf where each stripe is a year and the dropped stitches are the gaps",
+  "a cobbler's board of worn soles, one for each job, with the mileage chalked under",
+  "a tattoo-flash sheet of a career, the reverse showing what was painted over"
+ ],
+ "why": "",
+ "bytes": 539287
+}

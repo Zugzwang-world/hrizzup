@@ -1,0 +1,332 @@
+{
+ "key": "small/the-songbook",
+ "version": 1,
+ "plug": 1,
+ "small": true,
+ "name": "The songbook",
+ "says": "Your songs in a blue binder, words and chords. Sing it lower or higher, and the page turns itself.",
+ "group": "music",
+ "suits": [
+  "band",
+  "choir",
+  "scout group",
+  "campfire evening",
+  "guitar teacher",
+  "congregation",
+  "family",
+  "nursery"
+ ],
+ "job": [
+  "my music",
+  "what I love"
+ ],
+ "kind": "whole page",
+ "mood": [
+  "cheerful",
+  "cozy"
+ ],
+ "colour": [
+  "white",
+  "blue",
+  "brown"
+ ],
+ "goes": [
+  "music",
+  "friends",
+  "holidays and parties"
+ ],
+ "loud": "quiet",
+ "era": "today",
+ "does": "Play and sing along, as high or low as suits them",
+ "remix": "all",
+ "size": {
+  "narrow": 0.467,
+  "wide": 1.778,
+  "turn": 560
+ },
+ "front": {
+  "file": "index.html"
+ },
+ "still": {},
+ "fill": {
+  "words": {
+   "kind": "group",
+   "fields": {
+    "slip": {
+     "kind": "text",
+     "ask": "What do you write over the songs for the next evening?",
+     "max": 14
+    },
+    "day": {
+     "kind": "text",
+     "ask": "On which day do people come and play?",
+     "max": 10
+    },
+    "wait": {
+     "kind": "text",
+     "ask": "What do you scribble where everybody should hold on?",
+     "max": 10
+    },
+    "everybody": {
+     "kind": "text",
+     "ask": "What do you scribble at the part everybody sings?",
+     "max": 14
+    },
+    "aside": {
+     "kind": "text",
+     "ask": "What do you tell people before they start playing?",
+     "max": 36
+    },
+    "want": {
+     "kind": "text",
+     "ask": "What does your unfinished song still need?",
+     "max": 60
+    },
+    "unwritten": {
+     "kind": "text",
+     "ask": "Which song do you know that nobody has ever written down?",
+     "max": 70
+    }
+   }
+  },
+  "numbers": {
+   "kind": "group",
+   "fields": {
+    "from": {
+     "kind": "number",
+     "ask": "And from what hour?",
+     "min": 0,
+     "max": 23
+    }
+   }
+  },
+  "songs": {
+   "kind": "list",
+   "ask": "Which songs do you play, with their words and chords?",
+   "need": true,
+   "max": 60,
+   "of": {
+    "kind": "group",
+    "fields": {
+     "title": {
+      "kind": "text",
+      "label": "What is it called?",
+      "need": true,
+      "max": 44
+     },
+     "text": {
+      "kind": "long_text",
+      "label": "The words, a chord in brackets where it changes: [C]like [G]this",
+      "need": true,
+      "max": 1800
+     },
+     "mood": {
+      "kind": "text",
+      "label": "How does it go?",
+      "max": 28
+     },
+     "starts": {
+      "kind": "text",
+      "label": "Who starts?",
+      "max": 24
+     },
+     "link": {
+      "kind": "link",
+      "label": "Where can it be heard?"
+     }
+    }
+   }
+  },
+  "tonight": {
+   "kind": "list",
+   "ask": "Which numbers do you play next, in which order?",
+   "max": 12,
+   "of": {
+    "kind": "number",
+    "min": 1,
+    "max": 60
+   }
+  },
+  "unfinished": {
+   "kind": "group",
+   "ask": "Which song of yours isn't finished?",
+   "fields": {
+    "title": {
+     "kind": "text",
+     "label": "What do you call it so far?",
+     "max": 28
+    },
+    "text": {
+     "kind": "long_text",
+     "label": "What there is of it",
+     "max": 400
+    }
+   }
+  }
+ },
+ "look": {
+  "pictures": {
+   "kind": "group",
+   "fields": {
+    "ground": {
+     "kind": "choice",
+     "ask": "What floor do you sit on to play?",
+     "label": "It lies on",
+     "options": [
+      {
+       "name": "pic/roof.webp",
+       "label": "A warm red floor"
+      },
+      {
+       "name": "pic/cupboard.webp",
+       "label": "Green boards"
+      }
+     ],
+     "default": "pic/roof.webp"
+    },
+    "weight": {
+     "kind": "choice",
+     "ask": "What do you put on the page when the wind gets up?",
+     "label": "What holds the page",
+     "options": [
+      {
+       "name": "pic/shell.webp",
+       "label": "A shell"
+      },
+      {
+       "name": "pic/spoon.webp",
+       "label": "A wooden spoon"
+      }
+     ],
+     "default": "pic/shell.webp"
+    },
+    "foot": {
+     "kind": "choice",
+     "ask": "Whose shoe keeps the time?",
+     "label": "What keeps time",
+     "options": [
+      {
+       "name": "pic/sandal.webp",
+       "label": "A sandal"
+      },
+      {
+       "name": "pic/boot.webp",
+       "label": "A red boot"
+      }
+     ],
+     "default": "pic/sandal.webp"
+    }
+   }
+  },
+  "swaps": {
+   "kind": "group",
+   "fields": {
+    "hand": {
+     "kind": "choice",
+     "label": "Handwriting",
+     "options": [
+      {
+       "name": "zeyada",
+       "label": "Quick"
+      },
+      {
+       "name": "annie",
+       "label": "Upright"
+      },
+      {
+       "name": "nextdoor",
+       "label": "Round"
+      },
+      {
+       "name": "dawning",
+       "label": "Joined up"
+      }
+     ],
+     "default": "zeyada"
+    },
+    "naming": {
+     "kind": "choice",
+     "label": "Names of the notes",
+     "options": [
+      {
+       "name": "abc",
+       "label": "C D E"
+      },
+      {
+       "name": "doremi",
+       "label": "Do Re Mi"
+      },
+      {
+       "name": "german",
+       "label": "C D H"
+      }
+     ],
+     "default": "abc"
+    }
+   }
+  }
+ },
+ "starts": [
+  "songs"
+ ],
+ "about": [
+  "songs",
+  "words/aside"
+ ],
+ "bound": [
+  "music",
+  "songs",
+  "singing",
+  "poems",
+  "prayers"
+ ],
+ "recipes": [
+  {
+   "as": "songs",
+   "to": "songs",
+   "takes": "list",
+   "least": 1,
+   "most": 40,
+   "needs": [
+    "note"
+   ],
+   "map": {
+    "title": "name",
+    "text": "note",
+    "mood": "when",
+    "link": "link"
+   },
+   "vary": {
+    "face": [
+     1,
+     2
+    ]
+   },
+   "long": {
+    "title": 44,
+    "text": 1800,
+    "mood": 28
+   }
+  },
+  {
+   "as": "aside",
+   "to": "words/aside",
+   "takes": "text",
+   "long": {
+    "aside": 36
+   }
+  }
+ ],
+ "adds": [
+  "slip",
+  "verse",
+  "unwritten"
+ ],
+ "ideas": [
+  "a recipe binder that reads itself aloud step by step at the pace of the cook's spoon",
+  "a crew's book of knots, each drawn step turned by a tap of the boot",
+  "a play with parts: each actor's lines in their own colour, and the page follows whoever speaks"
+ ],
+ "why": "",
+ "bytes": 729546
+}

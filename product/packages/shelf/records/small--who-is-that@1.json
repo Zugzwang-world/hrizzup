@@ -1,0 +1,200 @@
+{
+ "key": "small/who-is-that",
+ "version": 1,
+ "plug": 1,
+ "small": true,
+ "name": "Who is on the left?",
+ "says": "An evening of slides in a dark room. Press for the next one, or put a finger on somebody and ask who it is.",
+ "group": "showing work",
+ "suits": [
+  "family with a box of old pictures",
+  "village history society",
+  "photographer",
+  "travel club",
+  "school reunion",
+  "sports club",
+  "small museum",
+  "retired teacher"
+ ],
+ "job": [
+  "my pictures",
+  "who I am"
+ ],
+ "kind": "machine or screen",
+ "mood": [
+  "nostalgic",
+  "gentle"
+ ],
+ "colour": [
+  "brown",
+  "orange"
+ ],
+ "goes": [
+  "pictures and drawing",
+  "home and family",
+  "travel and roads"
+ ],
+ "loud": "in between",
+ "era": "1970s",
+ "does": "Press the button for the next one, or ask who that is",
+ "remix": "all",
+ "size": {
+  "narrow": 0.4667,
+  "wide": 1.778,
+  "turn": 640
+ },
+ "front": {
+  "file": "index.html"
+ },
+ "still": {},
+ "fill": {
+  "words": {
+   "kind": "group",
+   "fields": {
+    "lid": {
+     "kind": "text",
+     "ask": "Whose pictures are they, and what would that person say about them?",
+     "label": "Written on the lid",
+     "max": 30
+    },
+    "label": {
+     "kind": "text",
+     "ask": "What do you call them all together?",
+     "label": "The label on the box",
+     "max": 32
+    },
+    "next": {
+     "kind": "text",
+     "ask": "Which pictures come after these?",
+     "label": "On the box that waits",
+     "max": 24
+    },
+    "dark": {
+     "kind": "text",
+     "ask": "Which picture do you wish somebody had taken?",
+     "label": "The one that was never taken",
+     "max": 90
+    }
+   }
+  },
+  "slides": {
+   "kind": "list",
+   "ask": "Which pictures would you show on one evening?",
+   "label": "In the tray",
+   "from": "photos",
+   "need": true,
+   "max": 36,
+   "of": {
+    "kind": "group",
+    "fields": {
+     "file": {
+      "kind": "file",
+      "label": "The picture",
+      "of": "picture"
+     },
+     "line": {
+      "kind": "text",
+      "label": "What is on it?",
+      "max": 60
+     },
+     "more": {
+      "kind": "text",
+      "label": "What happened that day?",
+      "max": 90
+     },
+     "year": {
+      "kind": "text",
+      "label": "When was it?",
+      "max": 20
+     },
+     "price": {
+      "kind": "text",
+      "label": "What does it cost, if it is for sale?",
+      "max": 10
+     },
+     "wonder": {
+      "kind": "text",
+      "label": "What would you like to find out about it?",
+      "max": 60
+     }
+    }
+   }
+  }
+ },
+ "look": {
+  "pictures": {
+   "kind": "group",
+   "fields": {
+    "room": {
+     "kind": "file",
+     "ask": "Your own sitting room, lamps off",
+     "label": "Your own room, lamps off",
+     "of": "picture",
+     "shape": "16:9"
+    }
+   }
+  }
+ },
+ "starts": [
+  "slides"
+ ],
+ "about": [
+  "words/lid",
+  "words/label",
+  "slides"
+ ],
+ "bound": [],
+ "recipes": [
+  {
+   "as": "list",
+   "to": "slides",
+   "takes": "list",
+   "least": 1,
+   "most": 36,
+   "map": {
+    "line": "name",
+    "more": "note",
+    "file": "picture",
+    "year": "when",
+    "price": "price"
+   },
+   "set": {
+    "asks": "tell me more about this one",
+    "hand": "annie"
+   },
+   "long": {
+    "line": 60,
+    "more": 90,
+    "year": 20,
+    "price": 10
+   }
+  },
+  {
+   "as": "photos",
+   "to": "slides",
+   "takes": "pictures",
+   "least": 1,
+   "most": 36,
+   "needs": [
+    "picture"
+   ],
+   "map": {
+    "line": "name",
+    "file": "picture"
+   },
+   "long": {
+    "line": 60
+   }
+  }
+ ],
+ "adds": [
+  "frames"
+ ],
+ "ideas": [
+  "a photo album on a kitchen table where names are written under the corners",
+  "a light table with loose slides to sort into piles by who is in them",
+  "a shop window of postcards where passers-by say which street it is"
+ ],
+ "why": "",
+ "bytes": 668898
+}

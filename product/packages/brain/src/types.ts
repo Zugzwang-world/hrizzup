@@ -38,6 +38,7 @@ export type Card = {
   /** What can be poured in, what can be lifted off, what stands open for somebody's own things. */
   takes: readonly string[];
   gives: readonly string[];
+  /** Its open places, and what an answer tells: 'words/sixth|what they touch every day'. */
   opens: readonly string[];
   /** The card it was made from. */
   from?: string;

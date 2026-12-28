@@ -1,0 +1,304 @@
+{
+ "key": "small/what-were-out-of",
+ "version": 1,
+ "plug": 1,
+ "small": true,
+ "name": "What we're out of",
+ "says": "A till roll on a nail with what is missing. Write what else is needed, or tear the list off and go.",
+ "group": "right now",
+ "suits": [
+  "shared flat",
+  "club",
+  "food bank",
+  "animal shelter",
+  "school kitchen",
+  "festival crew",
+  "community garden",
+  "family"
+ ],
+ "job": [
+  "right now",
+  "write to me"
+ ],
+ "kind": "paper",
+ "mood": [
+  "funny",
+  "tidy"
+ ],
+ "colour": [
+  "white",
+  "blue",
+  "black"
+ ],
+ "goes": [
+  "food and drink",
+  "home and family",
+  "shops and money"
+ ],
+ "loud": "quiet",
+ "era": "today",
+ "does": "See what's needed, and bring it",
+ "remix": "all",
+ "size": {
+  "narrow": 0.641,
+  "wide": 0.641,
+  "turn": 560,
+  "most": 560,
+  "half": true
+ },
+ "clear": true,
+ "front": {
+  "file": "index.html"
+ },
+ "still": {},
+ "fill": {
+  "words": {
+   "kind": "group",
+   "fields": {
+    "head": {
+     "kind": "text",
+     "ask": "What stands over your list?",
+     "max": 18
+    },
+    "going": {
+     "kind": "text",
+     "ask": "What do you say when you're off to the shop?",
+     "max": 12
+    },
+    "always": {
+     "kind": "text",
+     "ask": "What was always in the house where you grew up?",
+     "max": 40
+    },
+    "end": {
+     "kind": "text",
+     "ask": "What should somebody find who pulls the roll to its very end?",
+     "max": 90,
+     "line": 54,
+     "rows": 2
+    },
+    "more": {
+     "kind": "text",
+     "ask": "How do you ask whether anything else is missing?",
+     "max": 16
+    },
+    "unwritten": {
+     "kind": "text",
+     "ask": "How would you say that nobody ever had to write that down?",
+     "max": 44
+    }
+   }
+  },
+  "people": {
+   "kind": "list",
+   "ask": "Who shares this list?",
+   "max": 11,
+   "of": {
+    "kind": "group",
+    "fields": {
+     "name": {
+      "kind": "text",
+      "label": "Their name",
+      "need": true,
+      "max": 12
+     },
+     "hand": {
+      "kind": "choice",
+      "label": "Their handwriting",
+      "options": [
+       {
+        "name": "annie",
+        "label": "Round"
+       },
+       {
+        "name": "again",
+        "label": "Heavy"
+       },
+       {
+        "name": "nextdoor",
+        "label": "Quick"
+       },
+       {
+        "name": "zeyada",
+        "label": "Slanted"
+       },
+       {
+        "name": "dawning",
+        "label": "Fine"
+       }
+      ]
+     },
+     "pen": {
+      "kind": "choice",
+      "label": "Their pen",
+      "options": [
+       {
+        "name": "pencil",
+        "label": "Pencil"
+       },
+       {
+        "name": "ball",
+        "label": "Ballpoint"
+       },
+       {
+        "name": "felt",
+        "label": "Felt pen"
+       },
+       {
+        "name": "crayon",
+        "label": "Crayon"
+       },
+       {
+        "name": "marker",
+        "label": "Marker"
+       }
+      ]
+     }
+    }
+   }
+  },
+  "missing": {
+   "kind": "list",
+   "ask": "What do you need at the moment?",
+   "need": true,
+   "max": 30,
+   "of": {
+    "kind": "group",
+    "fields": {
+     "say": {
+      "kind": "text",
+      "label": "What is missing?",
+      "need": true,
+      "max": 44
+     },
+     "note": {
+      "kind": "text",
+      "label": "Anything scribbled under it?",
+      "max": 40
+     },
+     "times": {
+      "kind": "number",
+      "label": "How many times was it written down?",
+      "min": 1,
+      "max": 9
+     },
+     "by": {
+      "kind": "text",
+      "label": "Who wrote it?",
+      "max": 14
+     }
+    }
+   }
+  },
+  "rhythm": {
+   "kind": "list",
+   "ask": "What runs out again and again?",
+   "max": 8,
+   "of": {
+    "kind": "group",
+    "fields": {
+     "say": {
+      "kind": "text",
+      "label": "What is it?",
+      "need": true,
+      "max": 24
+     },
+     "every": {
+      "kind": "number",
+      "label": "After how many days?",
+      "min": 1,
+      "max": 365
+     },
+     "ago": {
+      "kind": "number",
+      "label": "How many days ago did you buy it?",
+      "min": 0,
+      "max": 365
+     }
+    }
+   }
+  }
+ },
+ "look": {
+  "pictures": {
+   "kind": "group",
+   "fields": {
+    "wall": {
+     "kind": "choice",
+     "ask": "A photograph of your kitchen wall, straight on",
+     "label": "The wall",
+     "options": [
+      {
+       "name": "pic/wall.webp",
+       "label": "Kitchen tiles"
+      },
+      {
+       "name": "pic/brick.webp",
+       "label": "Red brick"
+      }
+     ],
+     "default": "pic/wall.webp"
+    }
+   }
+  }
+ },
+ "starts": [
+  "missing"
+ ],
+ "about": [
+  "words/head",
+  "missing"
+ ],
+ "bound": [
+  "shopping",
+  "groceries",
+  "household",
+  "supplies",
+  "donations",
+  "wishes"
+ ],
+ "recipes": [
+  {
+   "as": "missing",
+   "to": "missing",
+   "takes": "list",
+   "least": 1,
+   "most": 30,
+   "map": {
+    "say": "name",
+    "note": "note"
+   },
+   "vary": {
+    "hand": [
+     "annie pencil",
+     "again felt #22242b",
+     "nextdoor crayon #b3163b",
+     "dawning pencil",
+     "zeyada ball"
+    ]
+   },
+   "long": {
+    "say": 44,
+    "note": 40
+   }
+  },
+  {
+   "as": "head",
+   "to": "words/head",
+   "takes": "text",
+   "long": {
+    "head": 18
+   }
+  }
+ ],
+ "adds": [
+  "roll"
+ ],
+ "ideas": [
+  "a boot room whiteboard at a rowing club: who has which oar, rubbed out with a sleeve",
+  "the back of an envelope taped inside a van door: what the next job needs from the yard",
+  "a chalk list on the inside of a shed door in a school garden, washed by rain and written again"
+ ],
+ "why": "",
+ "bytes": 221632
+}
