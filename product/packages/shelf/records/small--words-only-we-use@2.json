@@ -1,0 +1,218 @@
+{
+ "key": "small/words-only-we-use",
+ "version": 2,
+ "plug": 1,
+ "small": true,
+ "name": "Words only we use",
+ "says": "A library drawer with one card for each thing. Look one up, turn it over, or file one yourself.",
+ "group": "collections",
+ "suits": [
+  "family",
+  "small museum",
+  "club",
+  "dialect society",
+  "school class",
+  "trade with its own words"
+ ],
+ "job": [
+  "my words",
+  "who I am"
+ ],
+ "kind": "box or drawer",
+ "mood": [
+  "funny",
+  "tender"
+ ],
+ "colour": [
+  "brown",
+  "white",
+  "red"
+ ],
+ "goes": [
+  "home and family",
+  "books and writing",
+  "childhood"
+ ],
+ "loud": "quiet",
+ "era": "1960s",
+ "does": "Look a card up, sign its back, or file a new one",
+ "remix": "all",
+ "size": {
+  "narrow": 0.537,
+  "wide": 1.04,
+  "turn": 720,
+  "most": 900,
+  "half": true
+ },
+ "clear": true,
+ "front": {
+  "file": "index.html"
+ },
+ "still": {
+  "narrow": "still-narrow.avif",
+  "wide": "still-wide.avif",
+  "small": "still-small.avif",
+  "big": "still-big.webp"
+ },
+ "fill": {
+  "words": {
+   "kind": "group",
+   "fields": {
+    "label": {
+     "kind": "text",
+     "ask": "What is written on the front of the drawer?",
+     "from": "title",
+     "max": 14
+    },
+    "yours": {
+     "kind": "text",
+     "ask": "Which word do only you and one other person know? The word, a colon, what it means",
+     "max": 70
+    },
+    "blank": {
+     "kind": "text",
+     "ask": "Somebody looks for something you don't have. What do you say?",
+     "max": 36
+    },
+    "found": {
+     "kind": "text",
+     "ask": "What do you all know that has no word at all?",
+     "max": 60
+    }
+   }
+  },
+  "cards": {
+   "kind": "list",
+   "ask": "Which words mean something only where you are?",
+   "need": true,
+   "max": 120,
+   "of": {
+    "kind": "group",
+    "fields": {
+     "word": {
+      "kind": "text",
+      "label": "The word",
+      "need": true,
+      "max": 40
+     },
+     "means": {
+      "kind": "text",
+      "label": "What it means",
+      "max": 90
+     },
+     "kind": {
+      "kind": "text",
+      "label": "Noun, verb, food, noise?",
+      "max": 10
+     },
+     "say": {
+      "kind": "text",
+      "label": "How somebody says it",
+      "max": 44
+     },
+     "red": {
+      "kind": "text",
+      "label": "A note in red pencil",
+      "max": 28
+     },
+     "first": {
+      "kind": "text",
+      "label": "Who said it first?",
+      "max": 20
+     },
+     "year": {
+      "kind": "text",
+      "label": "When?",
+      "max": 14
+     },
+     "group": {
+      "kind": "text",
+      "label": "Its section",
+      "max": 10
+     },
+     "pic": {
+      "kind": "file",
+      "label": "A photograph",
+      "of": "picture"
+     }
+    }
+   }
+  }
+ },
+ "look": {
+  "swaps": {
+   "kind": "group",
+   "fields": {
+    "box": {
+     "kind": "choice",
+     "ask": "A library drawer, or a fish box?",
+     "label": "What the cards stand in",
+     "options": [
+      {
+       "name": "drawer",
+       "label": "a library drawer"
+      },
+      {
+       "name": "fishbox",
+       "label": "an old wooden box"
+      }
+     ],
+     "default": "drawer"
+    }
+   }
+  }
+ },
+ "starts": [
+  "cards",
+  "words/label"
+ ],
+ "about": [
+  "words/label",
+  "cards"
+ ],
+ "bound": [],
+ "recipes": [
+  {
+   "as": "cards",
+   "to": "cards",
+   "takes": "list",
+   "sorts": [
+    "words",
+    "loves"
+   ],
+   "least": 1,
+   "most": 120,
+   "map": {
+    "word": "name",
+    "means": "note",
+    "year": "when",
+    "pic": "picture",
+    "off": "off"
+   },
+   "long": {
+    "word": 40,
+    "means": 90,
+    "year": 18
+   }
+  },
+  {
+   "as": "label",
+   "to": "words/label",
+   "takes": "text",
+   "long": {
+    "label": 14
+   }
+  }
+ ],
+ "adds": [
+  "added",
+  "marks"
+ ],
+ "ideas": [
+  "A ward's drawer of nicknames for patients' pillows and machines, filed by shift",
+  "A band's flight case of words for bad sounds, each with a recording",
+  "A kitchen's recipe box of words for how much: a knob, a glug, a Nana spoon"
+ ],
+ "why": "",
+ "bytes": 533065
+}

@@ -1,0 +1,363 @@
+{
+ "key": "small/bell-plate",
+ "version": 2,
+ "plug": 1,
+ "small": true,
+ "name": "Ring the right one",
+ "says": "A plate of doorbells. Behind each one is a different way to reach you: a letter, a number, a page.",
+ "group": "links and menus",
+ "suits": [
+  "small office",
+  "plumber with a night number",
+  "band",
+  "neighbours' club",
+  "doctor's practice",
+  "family in one house",
+  "somebody who hates the telephone"
+ ],
+ "job": [
+  "write to me",
+  "doors to my pages"
+ ],
+ "kind": "object",
+ "mood": [
+  "funny",
+  "loud"
+ ],
+ "colour": [
+  "pink",
+  "grey"
+ ],
+ "goes": [
+  "music",
+  "home and family",
+  "the city"
+ ],
+ "loud": "in between",
+ "era": "1970s",
+ "does": "Ring a bell, read the paper and write back",
+ "remix": "all",
+ "size": {
+  "narrow": 0.489,
+  "wide": 0.489,
+  "turn": 620,
+  "half": true,
+  "most": 480
+ },
+ "clear": true,
+ "front": {
+  "file": "index.html"
+ },
+ "still": {
+  "narrow": "still-narrow.avif",
+  "wide": "still-wide.avif",
+  "small": "still-small.avif",
+  "big": "still-big.webp"
+ },
+ "fill": {
+  "words": {
+   "kind": "group",
+   "fields": {
+    "name": {
+     "kind": "text",
+     "ask": "Whose bells are these, and on which floor?",
+     "from": "name",
+     "max": 22,
+     "line": 9,
+     "rows": 2
+    },
+    "wall": {
+     "kind": "text",
+     "ask": "What has somebody pencilled on your wall?",
+     "max": 24
+    },
+    "odd": {
+     "kind": "text",
+     "ask": "How would you like to be reached, and nobody ever does it?",
+     "max": 34
+    },
+    "empty": {
+     "kind": "text",
+     "ask": "What do you say to somebody who rings for nobody?",
+     "max": 32
+    },
+    "quiet": {
+     "kind": "text",
+     "ask": "How do you ask for quiet? One short word",
+     "max": 6
+    }
+   }
+  },
+  "ways": {
+   "kind": "list",
+   "ask": "What do people ring you for? One bell for each",
+   "need": true,
+   "max": 32,
+   "of": {
+    "kind": "group",
+    "fields": {
+     "name": {
+      "kind": "text",
+      "label": "What is on the bell?",
+      "need": true,
+      "max": 30
+     },
+     "line": {
+      "kind": "text",
+      "label": "A word under it",
+      "max": 60
+     },
+     "when": {
+      "kind": "text",
+      "label": "When?",
+      "max": 24
+     },
+     "price": {
+      "kind": "text",
+      "label": "What does it cost?",
+      "max": 12
+     },
+     "kind": {
+      "kind": "choice",
+      "label": "What happens when it is rung?",
+      "options": [
+       {
+        "name": "lines",
+        "label": "They write you a letter"
+       },
+       {
+        "name": "link",
+        "label": "A page opens"
+       },
+       {
+        "name": "number",
+        "label": "They get a number"
+       },
+       {
+        "name": "mail",
+        "label": "They get an address"
+       },
+       {
+        "name": "note",
+        "label": "They read your words, no more"
+       },
+       {
+        "name": "knock",
+        "label": "Somebody knocks back"
+       }
+      ]
+     },
+     "to": {
+      "kind": "text",
+      "label": "The page, number or address",
+      "max": 200
+     },
+     "days": {
+      "kind": "text",
+      "label": "On which days? mon tue wed",
+      "max": 40
+     },
+     "from": {
+      "kind": "text",
+      "label": "From what time? 10:00",
+      "max": 5
+     },
+     "till": {
+      "kind": "text",
+      "label": "Till what time? 22:00",
+      "max": 5
+     },
+     "big": {
+      "kind": "boolean",
+      "label": "Is it the most important one?"
+     },
+     "off": {
+      "kind": "boolean",
+      "label": "Is it out of order just now?"
+     }
+    }
+   }
+  },
+  "away": {
+   "kind": "list",
+   "ask": "When are you away?",
+   "max": 12,
+   "of": {
+    "kind": "group",
+    "fields": {
+     "from": {
+      "kind": "date",
+      "label": "From",
+      "need": true
+     },
+     "till": {
+      "kind": "date",
+      "label": "Until"
+     },
+     "say": {
+      "kind": "text",
+      "label": "What do you tell people?",
+      "max": 40
+     }
+    }
+   }
+  },
+  "numbers": {
+   "kind": "group",
+   "fields": {
+    "gone": {
+     "kind": "number",
+     "ask": "Which number has somebody unscrewed and kept? 0 for none",
+     "min": 0,
+     "max": 10
+    }
+   }
+  },
+  "sounds": {
+   "kind": "group",
+   "fields": {
+    "stairs": {
+     "kind": "file",
+     "ask": "What does one hear on your stairs?",
+     "of": "sound"
+    },
+    "upstairs": {
+     "kind": "file",
+     "ask": "And what comes down from your floor?",
+     "of": "sound"
+    },
+    "bell": {
+     "kind": "file",
+     "ask": "The sound of your own doorbell",
+     "of": "sound"
+    }
+   }
+  }
+ },
+ "look": {
+  "pictures": {
+   "kind": "group",
+   "fields": {
+    "wall": {
+     "kind": "file",
+     "ask": "A photograph of the wall or door your bells are on",
+     "label": "Your own wall, photographed flat",
+     "of": "picture"
+    },
+    "plate": {
+     "kind": "choice",
+     "ask": "What your bell plate is made of, photographed flat",
+     "label": "The plate",
+     "options": [
+      {
+       "name": "pic/alu.webp",
+       "label": "Grey metal"
+      },
+      {
+       "name": "pic/brass.webp",
+       "label": "Brass"
+      }
+     ],
+     "default": "pic/alu.webp"
+    }
+   }
+  },
+  "swaps": {
+   "kind": "group",
+   "fields": {
+    "shape": {
+     "kind": "choice",
+     "ask": "Is it a broken wall or a door?",
+     "label": "What it is screwed to",
+     "options": [
+      {
+       "name": "plaster",
+       "label": "An old wall"
+      },
+      {
+       "name": "door",
+       "label": "A wooden door"
+      }
+     ],
+     "default": "plaster"
+    }
+   }
+  }
+ },
+ "starts": [
+  "ways"
+ ],
+ "about": [
+  "words/name",
+  "ways"
+ ],
+ "bound": [],
+ "recipes": [
+  {
+   "as": "bells",
+   "to": "ways",
+   "takes": "list",
+   "least": 1,
+   "most": 32,
+   "map": {
+    "name": "name",
+    "line": "note",
+    "when": "when",
+    "price": "price",
+    "to": "link",
+    "off": "off"
+   },
+   "long": {
+    "name": 30,
+    "line": 60,
+    "when": 24,
+    "price": 12
+   }
+  },
+  {
+   "as": "links",
+   "to": "ways",
+   "takes": "links",
+   "least": 1,
+   "most": 32,
+   "map": {
+    "name": "name",
+    "line": "note",
+    "to": "link"
+   },
+   "set": {
+    "kind": "link"
+   },
+   "long": {
+    "name": 30,
+    "line": 60
+   }
+  },
+  {
+   "as": "name",
+   "to": "words/name",
+   "takes": "text",
+   "long": {
+    "name": 22
+   }
+  },
+  {
+   "as": "wall",
+   "to": "words/wall",
+   "takes": "text",
+   "long": {
+    "wall": 24
+   }
+  }
+ ],
+ "adds": [
+  "letters"
+ ],
+ "ideas": [
+  "a village well with a slip of paper for each neighbour who lends a ladder, a van or a key",
+  "the row of hooks in a surgery, one for each doctor, with their hours on a card",
+  "a tin box of shop bells for a market stall, one for each thing to be ordered"
+ ],
+ "why": "",
+ "bytes": 832673
+}

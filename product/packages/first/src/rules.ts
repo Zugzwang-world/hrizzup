@@ -1,5 +1,5 @@
 import { fillers, mostOpen } from './elements.ts';
-import type { Making, Part, PartName } from './parts.ts';
+import { leastLoved, type Making, type Part, type PartName } from './parts.ts';
 
 /**
  * What makes a page look made by nobody, written down as rules. Each fault a judge found in the ninety pages of the invented people
@@ -112,15 +112,16 @@ export const RULES: readonly Rule[] = [
   },
   {
     says: 'What they love is missing.',
-    is: (m) => m.left.loves && m.left.named,
+    is: (m) => m.left.loves && m.left.named && m.stuff.loves.length >= leastLoved(m),
     mend: ['loves.list', 'loves.sentence'],
   },
   {
     says: 'Too little lives on it.',
-    is: (m) => m.chosen.length < Math.max(1, m.least - (listed(m) ? 1 : 0)),
+    is: (m) => m.chosen.length < Math.min(m.least, Math.max(1, m.least - (listed(m) ? 1 : 0))),
     mend: THINGS,
   },
   { says: 'Their link is missing.', is: (m) => m.left.link },
+  { says: 'Where they are is missing.', is: (m) => m.left.city },
   {
     says: 'Nothing goes from edge to edge.',
     is: (m) =>
