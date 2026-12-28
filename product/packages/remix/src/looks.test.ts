@@ -121,30 +121,29 @@ describe('painting a page out of five colours', () => {
 describe('a look with its dials turned', () => {
   const spots = [0, 20, 40, 50, 55, 60, 65, 70, 75, 80, 90, 100];
 
-  it('stays readable wherever they stand', () => {
+  // One test for each pair, so that none of them nears the time a test may take on a busy machine.
+  it.each([
+    [50, 50],
+    [100, 100],
+    [0, 0],
+    [100, 0],
+    [0, 100],
+  ])('stays readable wherever they stand, loud %i and worn %i', (loud, worn) => {
     const looks = fives(40).map((five) => ({
       ...LOOK,
       colours: [...roles(five)] as Look['colours'],
     }));
     for (const look of looks) {
       for (const night of spots) {
-        for (const [loud, worn] of [
-          [50, 50],
-          [100, 100],
-          [0, 0],
-          [100, 0],
-          [0, 100],
-        ] as const) {
-          const now = dress({ ...look, dials: { night, messy: 50, loud, worn } });
-          const on = [now.ground, now.paper];
-          const where = `${look.colours} night ${night} loud ${loud} worn ${worn}`;
-          expect(least(now.ink, on), where).toBeGreaterThanOrEqual(4.5);
-          expect(least(now.soft, on), where).toBeGreaterThanOrEqual(4.5);
-          expect(least(now.accentWords, on), where).toBeGreaterThanOrEqual(4.5);
-          expect(least(now.secondWords, on), where).toBeGreaterThanOrEqual(4.5);
-          expect(contrast(now.onAccent, now.accent), where).toBeGreaterThanOrEqual(4.5);
-          expect(contrast(now.onSecond, now.second), where).toBeGreaterThanOrEqual(4.5);
-        }
+        const now = dress({ ...look, dials: { night, messy: 50, loud, worn } });
+        const on = [now.ground, now.paper];
+        const where = `${look.colours} night ${night} loud ${loud} worn ${worn}`;
+        expect(least(now.ink, on), where).toBeGreaterThanOrEqual(4.5);
+        expect(least(now.soft, on), where).toBeGreaterThanOrEqual(4.5);
+        expect(least(now.accentWords, on), where).toBeGreaterThanOrEqual(4.5);
+        expect(least(now.secondWords, on), where).toBeGreaterThanOrEqual(4.5);
+        expect(contrast(now.onAccent, now.accent), where).toBeGreaterThanOrEqual(4.5);
+        expect(contrast(now.onSecond, now.second), where).toBeGreaterThanOrEqual(4.5);
       }
     }
   });

@@ -618,7 +618,7 @@ select is(
                 answer::text]
    from tidied),
   array['refused:expired:true', '0',
-        ('{"requests": 1, "media_expired": 1, "common": {"requests": 0}, "identity": {"names_released": 0, "creations_cleared": 0}}'::jsonb)::text],
+        ('{"requests": 1, "media_expired": 1, "common": {"requests": 0}, "identity": {"names_released": 0, "creations_cleared": 0}, "studio": {"drafts": 0, "files": 0}}'::jsonb)::text],
   'a waiting upload past its time that a dead check left a lease on is refused as expired with its lease cleared, and the old request is gone, in the same run'
 );
 
