@@ -16,8 +16,8 @@ export type Studio = {
   store: Store;
   files: Place | null;
   shelf: Records;
-  /** Clears what visitors were given before a change; whether they see it now. */
-  clear(purge: Purge): Promise<boolean>;
+  /** Clears what visitors were given before a change, and has it drawn anew; whether they see it now. */
+  clear(purge: Purge, draw: () => Promise<void>): Promise<boolean>;
   isStandIn: boolean;
 };
 

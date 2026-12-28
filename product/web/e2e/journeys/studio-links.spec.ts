@@ -125,6 +125,15 @@ describeApiOnly('what a link shows', () => {
         .poll(() => text(`/${name}${query}`), { timeout: SETTLED_MS, message: query })
         .not.toContain('Now and then');
     }
+    // However many come at once, and however long after: the old copy isn't kept for any of them.
+    const crowd = ['', '?a=1', '?b=2', '?c=3', '?d=4', '?e=5'];
+    for (const hide of [false, true]) {
+      const which = hide ? { hide: ['t_switched'] } : { show: ['t_switched'] };
+      await ask('links.set', { id, link: links[0]?.id ?? '', ...which });
+      await new Promise((resolve) => setTimeout(resolve, 2 * SETTLED_MS));
+      const seen = await Promise.all(crowd.map((query) => text(`/${name}${query}`)));
+      expect(seen.map((one) => one.includes('Now and then'))).toEqual(crowd.map(() => !hide));
+    }
     await ask('links.set', { id, link: link.id, off: true });
     expect(await text(`/link/${link.code}`)).not.toContain('Always here');
     await ask('page.hide', { id, off: true });

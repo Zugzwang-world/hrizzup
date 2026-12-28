@@ -401,13 +401,15 @@ describe('steps', () => {
 
   it('writes the rest when some of a long sending were there already', async () => {
     const { call, id } = await begun();
+    // More than are written at once. Those that add a thing stand at both ends and where the second sending goes on.
+    const isAdding = (i: number) => i < 5 || (i >= 195 && i < 215) || i >= 225;
     const steps = Array.from({ length: 230 }, (_, i) =>
-      step([add(`t_${String(i).padStart(8, '0')}`, `${i}`, 200)].slice(0, i < 100 ? 1 : 0)),
+      step(isAdding(i) ? [add(`t_${String(i).padStart(8, '0')}`, `${i}`, 200)] : []),
     );
     good(await call('steps.add', { id, base: 0, steps: steps.slice(0, 210) }));
     const answer = good(await call('steps.add', { id, base: 0, steps }));
     expect([answer.rev, answer.refused]).toEqual([230, []]);
-    expect(answer.page?.things).toHaveLength(102);
+    expect(answer.page?.things).toHaveLength(32);
     expect(good(await call('steps.add', { id, base: 230, steps })).rev).toBe(230);
   });
 });

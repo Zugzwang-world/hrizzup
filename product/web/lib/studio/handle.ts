@@ -9,6 +9,7 @@ import { siteOrigin, studioEnabled } from '@/lib/env.ts';
 import { visitor } from './allow.ts';
 import type { Context, May } from './calls/define.ts';
 import { calls } from './calls/index.ts';
+import { drawAnew } from './redraw.ts';
 import { isNotHere, isNotYours, Refusal } from './refusal.ts';
 import { type Studio, studio } from './server.ts';
 import type { Me } from './store.ts';
@@ -89,6 +90,8 @@ export async function handle(
     const context: Context = {
       ...set,
       me,
+      clear: (purge, before) =>
+        set.clear(purge, () => drawAnew(set, request.headers, before, purge.names)),
       origin: siteOrigin(),
       from: visitor(request.headers),
       own() {

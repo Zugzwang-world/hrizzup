@@ -23,7 +23,15 @@ export type Asks = {
 export const SETTLED_MS = 3000;
 type Made = Switches & { id: string; code: string | null; name: string; sort: string };
 /** An address that is asked, and what has to come: a status, a sort of answer, the shown words of its room. */
-type Asked = { at: string; init?: Init; status?: number; type?: string; has?: 'room' };
+type Asked = {
+  at: string;
+  init?: Init;
+  status?: number;
+  type?: string;
+  has?: 'room';
+  /** "Not found" will do as well, with nothing of the page in it. */
+  orNone?: boolean;
+};
 
 /** `secrets`: what no answer may ever hold, whatever the link: the owner's mail, their account. */
 export async function everyByte(
@@ -43,8 +51,9 @@ export async function everyByte(
   const { links: own } = (await owner('links.list', { id })) as { links: Made[] };
   const main = own[0] as Made;
   await owner('page.publish', { id, name });
-  // Looked at before the switch, so what follows also shows that no older copy is handed out.
-  await get(`/${name}`);
+  // Every room is looked at before the switch, so what follows also shows that no older copy is handed out.
+  const atFirst = [`/${name}`, ...page.rooms.map(({ word }) => `/${name}/${word}`)];
+  await Promise.all(atFirst.flatMap((at) => [get(at), get(`${at}.md`)]));
   const links: Made[] = [
     ((await owner('links.set', { id, link: main.id, hide: pick(0.3) })) as { link: Made }).link,
   ];
@@ -121,13 +130,21 @@ export async function everyByte(
       const path = word ? `${base}/${word}` : base;
       const flight = 'text/x-component';
       const early = { RSC: '1', 'Next-Router-Prefetch': '1' };
+      // On Vercel a page's data at `/<name>` is "not found" (docs/design/pages-preview.md, section F). Nothing of ours asks for it.
+      const orNone = isMain && !word;
       const segment = { ...early, 'Next-Router-Segment-Prefetch': '/_tree' };
       const asked: Asked[] = [
         { at: path, status: isMain && !isThere ? 404 : 200, type: 'text/html', has: 'room' },
         { at: `${path}/` },
         { at: path, init: { method: 'HEAD' } },
-        { at: `${path}?_rsc=1`, init: { headers: { RSC: '1' } }, type: flight, has: 'room' },
-        { at: `${path}?_rsc=1`, init: { headers: early }, type: flight },
+        {
+          at: `${path}?_rsc=1`,
+          init: { headers: { RSC: '1' } },
+          type: flight,
+          has: 'room',
+          orNone,
+        },
+        { at: `${path}?_rsc=1`, init: { headers: early }, type: flight, orNone },
         { at: `${path}?_rsc=1`, init: { headers: segment } },
         { at: `${path}?everything=1` },
         isMain
@@ -144,7 +161,7 @@ export async function everyByte(
     const flat = addresses.flatMap(({ room, isThere, asked }) =>
       asked.map((one) => ({ room, isThere, ...one })),
     );
-    await inTurns(flat, 8, async ({ room, isThere, at, init, status, type, has }) => {
+    await inTurns(flat, 8, async ({ room, isThere, at, init, status, type, has, orNone }) => {
       let got = await get(at, init);
       // Next.js sends a request for a page's data on to the address that fits its headers.
       const next = got.headers.location;
@@ -152,13 +169,19 @@ export async function everyByte(
         look(at, got, { isEmpty: !isThere });
         got = await get(next.replace(/^https?:\/\/[^/]+/, ''), init);
       }
-      const says = has === 'room' && isThere ? wordsIn([room]) : [];
+      const isNone = orNone === true && got.status === 404;
+      const says = has === 'room' && isThere && !isNone ? wordsIn([room]) : [];
       // Where there is nothing, nothing is said.
       const isEmpty = !isThere || got.status === 404;
       look(`${at} ${JSON.stringify(init ?? '')}`, got, { isEmpty, says });
       if (status !== undefined && got.status !== status) wrong.push(`${at} answered ${got.status}`);
       const sort = got.headers['content-type'] ?? '';
-      if (type !== undefined && isThere && !(got.status === 200 && sort.startsWith(type)))
+      if (
+        type !== undefined &&
+        isThere &&
+        !isNone &&
+        !(got.status === 200 && sort.startsWith(type))
+      )
         wrong.push(`${at} ${JSON.stringify(init ?? '')} answered ${got.status} ${sort}`);
       // Whatever answers for a private link is kept nowhere and names it to nobody. An address put right holds nothing.
       if (isMain || got.status === 308) return;

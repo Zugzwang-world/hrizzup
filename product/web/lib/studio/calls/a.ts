@@ -30,7 +30,7 @@ import {
 import { z } from 'zod';
 import { linkSeen } from '../links.ts';
 import { isNameFree, nameToPublish } from '../names.ts';
-import { pageByCode, pageByName } from '../public.ts';
+import { addressesOf, pageByCode, pageByName } from '../public.ts';
 import { Refusal, WHYS, type Why } from '../refusal.ts';
 import { addSteps, bringBack, undoSteps } from '../steps.ts';
 import { type PageRow, STEPS_OPENED, type Version } from '../store.ts';
@@ -162,6 +162,12 @@ const meeting = z.object({
 /** Where a page stands, if it is published. */
 const addressOf = ({ origin }: Context, { live }: Pick<PageRow, 'live'>) =>
   live ? `${origin}/${live.name}` : null;
+
+/** Where visitors find what is about to change: every address under these names, as it is until then. */
+const addressesAt = async (context: Context, names: readonly (string | undefined)[]) => {
+  const own = [...new Set(names)].filter((name) => name !== undefined);
+  return (await Promise.all(own.map((name) => addressesOf(context, name)))).flat();
+};
 
 /** The main link is the page's own address: some things can only be done to a private one. */
 function mustBePrivate(links: readonly Link[], id: string, says: string) {
@@ -394,9 +400,10 @@ export const a = {
         await mayBeSeen(context, row);
         const name = await nameToPublish(store, me, input.name, row);
         const what = { rev: row.rev, name, replace, says: input.says ?? null };
+        const before = await addressesAt(context, [row.live?.name, name]);
         const placed = await store.versions.publish(me, page, what);
         if (!placed?.live) continue;
-        const isClear = await context.clear(placed.purge);
+        const isClear = await context.clear(placed.purge, before);
         const { v, at } = placed.live;
         return {
           name: placed.live.name,
@@ -465,9 +472,12 @@ export const a = {
     may: 'signed-in-owner',
     in: z.strictObject({ id, off: z.boolean() }),
     out: z.object({ note }),
-    async run({ store, me, clear }, input) {
+    async run(context, input) {
+      const { store, me } = context;
+      const { live } = await store.links.list(me, input.id);
+      const before = await addressesAt(context, [live?.name]);
       const { purge } = await store.versions.hide(me, input.id, input.off);
-      const isClear = await clear(purge);
+      const isClear = await context.clear(purge, before);
       const says = input.off
         ? `It is off. ${SLOW} nobody sees it.`
         : `It is back. ${SLOW} all see it.`;
@@ -658,11 +668,13 @@ export const a = {
         const says = 'Your main link keeps its address. You can close it instead.';
         mustBePrivate(links, which, says);
       }
+      const isMain = links.some((one) => one.id === which && one.sort === 'main');
+      const before = await addressesAt(context, isMain ? [live?.name] : []);
       const { link, purge } = await store.links.set(me, page, which, {
         ...change,
         ...(renew ? { code: newCode() } : {}),
       });
-      const isClear = await context.clear(purge);
+      const isClear = await context.clear(purge, before);
       const name = live?.name ?? null;
       return {
         link: linkSeen(link, origin, name),

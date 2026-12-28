@@ -55,6 +55,16 @@ export async function pageByCode(
   return { ...seen(at, page, room), base: `/link/${code}`, sort: 'private' };
 }
 
+/**
+ * Every address a page has under its name: its front page and each room, by its own word and by the one its main link gives it, hidden
+ * ones too. Only to clear and draw what stands there (`redraw.ts`), never for an answer.
+ */
+export async function addressesOf({ store, shelf }: From, name: string): Promise<string[]> {
+  const at = await store.live.at(name, null);
+  const rooms = 'other' in at ? [] : [...at.page.rooms, ...shown(at.page, at.link, shelf).rooms];
+  return [...new Set([`/${name}`, ...rooms.map(({ word }) => `/${name}/${word}`)])];
+}
+
 const roomAt = (page: Page, word: string | null): string | null =>
   word === null ? '' : (page.rooms.find((one) => one.word === word)?.id ?? null);
 
