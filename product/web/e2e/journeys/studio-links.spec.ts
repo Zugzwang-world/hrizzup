@@ -1,7 +1,7 @@
 import { emptyPage, newId, type Page } from '@hrizzup/page';
 import type { APIRequestContext } from '@playwright/test';
 import { describeApiOnly, expect, test } from '../support/api-only.ts';
-import { everyByte } from '../support/every-byte.ts';
+import { everyByte, SETTLED_MS } from '../support/every-byte.ts';
 import { call, quiet } from '../support/quiet-request.ts';
 import { newRunTrader } from '../support/run.ts';
 import { signedOutState } from '../support/states.ts';
@@ -58,6 +58,7 @@ describeApiOnly('what a link shows', () => {
           const got = { status: response.status(), headers: response.headers() };
           return { ...got, body: await response.text() };
         },
+        settle: () => new Promise((resolve) => setTimeout(resolve, SETTLED_MS)),
       },
       newName(),
       seed,
@@ -116,6 +117,13 @@ describeApiOnly('what a link shows', () => {
         expect(await text(path)).toContain('Always here');
         await ask('links.set', { id, link: which, show: ['t_switched'] });
       }
+    }
+    // The same page with a query nobody asked for before keeps the same promise.
+    await ask('links.set', { id, link: links[0]?.id ?? '', hide: ['t_switched'] });
+    for (const query of ['?from=a_friend', '?from=another']) {
+      await expect
+        .poll(() => text(`/${name}${query}`), { timeout: SETTLED_MS, message: query })
+        .not.toContain('Now and then');
     }
     await ask('links.set', { id, link: link.id, off: true });
     expect(await text(`/link/${link.code}`)).not.toContain('Always here');

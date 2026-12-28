@@ -16,14 +16,18 @@ export type Asks = {
   owner(name: string, input: object): Promise<Record<string, unknown>>;
   /** Any request, as somebody who isn't signed in. Follows no redirect. */
   get(path: string, init?: Init): Promise<Got>;
+  /** Waits as long as the site has promised to need (`SETTLED_MS`). */
+  settle?(): Promise<void>;
 };
+/** The promise: three seconds after a change nobody is handed anything older, whatever the address. */
+export const SETTLED_MS = 3000;
 type Made = Switches & { id: string; code: string | null; name: string; sort: string };
 /** An address that is asked, and what has to come: a status, a sort of answer, the shown words of its room. */
 type Asked = { at: string; init?: Init; status?: number; type?: string; has?: 'room' };
 
 /** `secrets`: what no answer may ever hold, whatever the link: the owner's mail, their account. */
 export async function everyByte(
-  { owner, get }: Asks,
+  { owner, get, settle }: Asks,
   name: string,
   seed: number,
   secrets: readonly string[] = [],
@@ -57,6 +61,7 @@ export async function everyByte(
     .map((one) => one.id)
     .concat(keys.filter((key) => key.includes('/')).map((key) => key.split('/')[1] as string))
     .filter((one) => /_[a-z0-9]{8}$/.test(one));
+  await settle?.();
   const wrong: string[] = [];
   let answers = 0;
   let found = 0;
@@ -81,15 +86,20 @@ export async function everyByte(
       { isEmpty = false, says = [] as readonly string[] } = {},
     ) => {
       answers += 1;
+      const edge = got.headers['x-vercel-cache'];
+      const from = edge ? ` (${edge}, ${got.headers.age ?? 0} s old)` : '';
       const readable = readings(`${JSON.stringify(got.headers)}\n${got.body}`);
       for (const one of new Set(isEmpty ? [...never, ...tokens] : never)) {
         // A room somebody asks for by a word of their own may say that word back.
         if (at.toLowerCase().includes(one.toLowerCase())) continue;
-        if (readable.some((reading) => reading.includes(one))) wrong.push(`${at} has ${one}`);
+        if (readable.some((reading) => reading.includes(one)))
+          wrong.push(`${at}${from} has ${one}`);
       }
       const lost = says.filter((one) => !readable.some((reading) => reading.includes(one)));
       found += says.length - lost.length;
-      if (lost.length > 0) wrong.push(`${at} (${got.status}) lacks ${lost.slice(0, 3).join(', ')}`);
+      if (lost.length > 0) {
+        wrong.push(`${at}${from} (${got.status}) lacks ${lost.slice(0, 3).join(', ')}`);
+      }
     };
     const wordsIn = (rooms: readonly string[]) => {
       const says = words(seen, shelf).filter((one) => rooms.includes(one.room));
@@ -143,7 +153,9 @@ export async function everyByte(
         got = await get(next.replace(/^https?:\/\/[^/]+/, ''), init);
       }
       const says = has === 'room' && isThere ? wordsIn([room]) : [];
-      look(`${at} ${JSON.stringify(init ?? '')}`, got, { isEmpty: !isThere, says });
+      // Where there is nothing, nothing is said.
+      const isEmpty = !isThere || got.status === 404;
+      look(`${at} ${JSON.stringify(init ?? '')}`, got, { isEmpty, says });
       if (status !== undefined && got.status !== status) wrong.push(`${at} answered ${got.status}`);
       const sort = got.headers['content-type'] ?? '';
       if (type !== undefined && isThere && !(got.status === 200 && sort.startsWith(type)))

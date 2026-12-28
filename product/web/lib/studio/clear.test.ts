@@ -26,11 +26,21 @@ function edge(refusesFor: number) {
 }
 
 describe('clearing a page', () => {
-  it('is done at once when the edge takes it, and nothing more is tried', async () => {
-    const { deps, after } = edge(0);
+  it('is done at once when the edge takes it', async () => {
+    const { deps, tries } = edge(0);
     expect(await clearPages(purge, deps)).toBe(true);
-    // The second purge every change gets.
-    expect(after).toHaveLength(1);
+    expect(tries[0]).toBe(0);
+  });
+
+  it('is done again for a copy drawn before the change and put away after it, inside the three seconds', async () => {
+    const waits: number[] = [];
+    const { deps, after } = edge(0);
+    const real = { ...deps, sleep: async (ms: number) => void waits.push(ms) };
+    await clearPages(purge, real);
+    for (const work of after) await work;
+    // Two seconds are the longest an answer may take; the longest wait is the one every change of a public page gets.
+    expect(waits.filter((ms) => ms !== 2000)).toEqual([5000, 1500]);
+    expect(deps.deleteByTag).toHaveBeenCalledTimes(3);
   });
 
   it('goes on behind the answer when the edge refuses, until it takes it', async () => {
