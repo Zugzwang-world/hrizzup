@@ -35,7 +35,7 @@ function site() {
     if (url.startsWith('data:')) return real(url);
     if (!way.sends) throw new TypeError('no connection');
     const bytes = new Uint8Array(await new Response(init?.body).arrayBuffer());
-    await studio.set.files.take(url.split('/').at(-1) ?? '', bytes);
+    await studio.set.files.inbox.take?.(url.split('/').at(-1) ?? '', bytes);
     return new Response(null, { status: 200 });
   });
   return { call, line: way, away: studio.away };
@@ -109,6 +109,8 @@ describe('photos that only lie on this device', () => {
       'things/t_1/fill/picture',
       'things/t_1/fill/pictures/i_1/picture',
     ]);
+    // One photo in two places travels once.
+    expect(new Set(places.map(({ file }) => file)).size).toBe(1);
     expect(JSON.stringify(bare)).not.toContain('"f_photo"');
     expect((bare as unknown as { name: string }).name).toBe('f_photo is my name');
   });
