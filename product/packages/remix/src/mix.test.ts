@@ -108,22 +108,28 @@ describe('one thing laid on another', () => {
     expect(mix(full, shelf, 'facts/mail', 'page')).toEqual([]);
   });
 
-  it('whatever meets whatever: a page that can be shown, and one step back', () => {
-    const whats = (page: Page) => [
-      PHOTO,
-      CUT,
-      SOUND,
-      INK,
-      ...page.lists.map((one) => one.id),
-      ...['name', 'line', 'facts/song', 'facts/links', 'facts/phone', 'facts/place/words'],
-      ...['ground/linen', 'ground/sky', 'paint/cinema'],
-      ...['small/press-play', 'small/the-rail', 'example/frame', 'core/release', 'own/words'],
-      ...page.things.map((one) => one.id),
-    ];
-    let met = 0;
-    for (const page of [full, musician]) {
+  let met = 0;
+  // Every pair, in groups, so that none of them nears the time a test may take on a busy machine.
+  it.each(
+    [full, musician].flatMap((page) =>
+      Array.from({ length: 6 }, (_, group) => [page.name, group, page] as const),
+    ),
+  )(
+    'whatever meets whatever: a page that can be shown, and one step back (%s, %i)',
+    (_, group, page) => {
+      const whats = [
+        PHOTO,
+        CUT,
+        SOUND,
+        INK,
+        ...page.lists.map((one) => one.id),
+        ...['name', 'line', 'facts/song', 'facts/links', 'facts/phone', 'facts/place/words'],
+        ...['ground/linen', 'ground/sky', 'paint/cinema'],
+        ...['small/press-play', 'small/the-rail', 'example/frame', 'core/release', 'own/words'],
+        ...page.things.map((one) => one.id),
+      ];
       const tos = ['page', ...page.bands.map((one) => one.id), ...page.things.map((one) => one.id)];
-      for (const what of whats(page)) {
+      for (const what of whats.filter((_, n) => n % 6 === group)) {
         for (const to of tos) {
           const all = mix(page, shelf, what, to, { files, seed: 's' });
           expect(all.length).toBeLessThanOrEqual(4);
@@ -144,7 +150,9 @@ describe('one thing laid on another', () => {
           }
         }
       }
-    }
+    },
+  );
+  it('and those are many hundred', () => {
     expect(met).toBeGreaterThan(600);
   });
 });
