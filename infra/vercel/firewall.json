@@ -281,7 +281,7 @@
             {
               "type": "path",
               "op": "re",
-              "value": "^/(?!(?:api|auth|console|studio|sandbox|docs|embed|files|sign-in-test)(?:/|$))[A-Za-z0-9][A-Za-z0-9_-]*(?:/[A-Za-z0-9_-]+){0,2}(?:/share\\.jpg)?/?$"
+              "value": "^/(?!(?:api|auth|connect|console|studio|sandbox|docs|embed|files|print|sign-in-test)(?:/|$))[A-Za-z0-9][A-Za-z0-9_-]*(?:/[A-Za-z0-9_-]+){0,2}(?:/share\\.jpg)?/?$"
             }
           ]
         }
@@ -300,21 +300,19 @@
       }
     },
     {
-      "name": "Rate limit: staging's sound and film for iPhones",
-      "description": "At most 3,000 requests a minute per IP from an iPhone's media reader to /embed/ and /files/ on staging.hrizzup.com: it asks for sound and film piece by piece. Staging only.",
+      "name": "Rate limit: staging's element files and people's files",
+      "description": "At most 3,000 requests a minute per IP to /embed/ and /files/ on staging.hrizzup.com: a page with many elements asks for a hundred, and an iPhone reads sound and film piece by piece. Staging only.",
       "active": true,
       "conditionGroup": [
         {
           "conditions": [
             { "type": "host", "op": "eq", "value": "staging.hrizzup.com" },
-            { "type": "user_agent", "op": "pre", "value": "AppleCoreMedia/" },
             { "type": "path", "op": "pre", "value": "/embed/" }
           ]
         },
         {
           "conditions": [
             { "type": "host", "op": "eq", "value": "staging.hrizzup.com" },
-            { "type": "user_agent", "op": "pre", "value": "AppleCoreMedia/" },
             { "type": "path", "op": "pre", "value": "/files/" }
           ]
         }
@@ -497,7 +495,7 @@
             {
               "type": "path",
               "op": "re",
-              "value": "^/(?!(?:api|auth|console|studio|sandbox|docs|embed|files|sign-in-test)(?:/|$))[A-Za-z0-9][A-Za-z0-9_-]*(?:/[A-Za-z0-9_-]+){0,2}(?:/share\\.jpg)?/?$"
+              "value": "^/(?!(?:api|auth|connect|console|studio|sandbox|docs|embed|files|print|sign-in-test)(?:/|$))[A-Za-z0-9][A-Za-z0-9_-]*(?:/[A-Za-z0-9_-]+){0,2}(?:/share\\.jpg)?/?$"
             },
             { "type": "method", "op": "inc", "value": ["GET", "HEAD"] }
           ]
@@ -506,14 +504,13 @@
       "action": { "mitigate": { "action": "bypass" } }
     },
     {
-      "name": "Staging's sound and film for iPhones: no bot challenge",
-      "description": "An iPhone plays sound and film through a reader of its own, without the browser's pass. Reads of files that are open to every visitor anyway, rate-limited above. Staging only. Keep bypasses last.",
+      "name": "Staging's element files and people's files: no bot challenge",
+      "description": "A sealed element sends no cookies, so it can't show the pass its visitor got, and an iPhone's reader of sound and film can't get one. Reads of files open to every visitor, rate-limited above. Staging only. Keep bypasses last.",
       "active": true,
       "conditionGroup": [
         {
           "conditions": [
             { "type": "host", "op": "eq", "value": "staging.hrizzup.com" },
-            { "type": "user_agent", "op": "pre", "value": "AppleCoreMedia/" },
             { "type": "path", "op": "pre", "value": "/embed/" },
             { "type": "method", "op": "inc", "value": ["GET", "HEAD"] }
           ]
@@ -521,7 +518,6 @@
         {
           "conditions": [
             { "type": "host", "op": "eq", "value": "staging.hrizzup.com" },
-            { "type": "user_agent", "op": "pre", "value": "AppleCoreMedia/" },
             { "type": "path", "op": "pre", "value": "/files/" },
             { "type": "method", "op": "inc", "value": ["GET", "HEAD"] }
           ]

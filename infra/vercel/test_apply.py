@@ -79,7 +79,7 @@ class TheRepoRules(unittest.TestCase):
             "Rate limit: staging's door for people's own AIs",
             "Rate limit: staging's well-known addresses",
             "Rate limit: staging's pages for chat apps",
-            "Rate limit: staging's sound and film for iPhones",
+            "Rate limit: staging's element files and people's files",
             "Rate limit: staging's private addresses",
             "Staging's typed API: no bot challenge",
             "Staging's typed API: the app's writes, no bot challenge",
@@ -88,7 +88,7 @@ class TheRepoRules(unittest.TestCase):
             "Staging's API docs: no bot challenge",
             "Staging's well-known addresses: no bot challenge",
             "Staging's pages for chat apps: no bot challenge",
-            "Staging's sound and film for iPhones: no bot challenge",
+            "Staging's element files and people's files: no bot challenge",
         ])
 
     def test_the_bypasses_come_last_and_after_their_rate_limits(self):
@@ -223,7 +223,7 @@ class TheRepoRules(unittest.TestCase):
             "WhatsApp|facebookexternalhit|TelegramBot|Twitterbot|Slackbot|Slack-ImgProxy|Discordbot|LinkedInBot"
             "|SkypeUriPreview|Viber")})
         self.assertEqual(path, {"type": "path", "op": "re", "value": (
-            "^/(?!(?:api|auth|console|studio|sandbox|docs|embed|files|sign-in-test)(?:/|$))"
+            "^/(?!(?:api|auth|connect|console|studio|sandbox|docs|embed|files|print|sign-in-test)(?:/|$))"
             "[A-Za-z0-9][A-Za-z0-9_-]*(?:/[A-Za-z0-9_-]+){0,2}(?:/share\\.jpg)?/?$")})
         for name in ("WhatsApp/2.24.6 A", "TelegramBot (like TwitterBot)", "facebookexternalhit/1.1;line-poker/1.0",
                      "Mozilla/5.0 (Macintosh; Intel Mac OS X 10_11_1) AppleWebKit/601.2.4 (KHTML, like Gecko) "
@@ -239,6 +239,7 @@ class TheRepoRules(unittest.TestCase):
             self.assertRegex(open_to_them, re.compile(path["value"], re.I))
         for shut in ("/", "/api", "/api/v1/connect", "/api/studio/pages", "/auth/callback", "/console/social", "/studio",
                      "/studio/try/sheet", "/sandbox/remix", "/docs/rules", "/embed/small/a/1/index.html", "/files/f_a/760",
+                     "/print/stage", "/print/flyer", "/connect",
                      "/sign-in-test", "/API/v1/social", "/mali/../api/v1/x", "/.well-known/x", "/mali/a.json", "//api/v1",
                      "/_next/image", "/_vercel/image", "/%61pi/v1/x", "/api;/v1"):
             self.assertNotRegex(shut, re.compile(path["value"], re.I))
@@ -247,15 +248,16 @@ class TheRepoRules(unittest.TestCase):
         routes = {f.name for f in app.iterdir() if f.is_dir() and not f.name.startswith(("(", "[", "_", "."))}
         routes |= {f.name for group in app.glob("(*)") for f in group.iterdir() if f.is_dir()}
         read = {name for name in routes if re.search(path["value"], f"/{name}", re.I)}
-        self.assertLessEqual(read, {"privacy", "terms", "link", "gift", "meet"})
+        self.assertLessEqual(read, {"home", "start", "market", "privacy", "terms", "link", "gift", "meet"})
 
-    def test_an_iphones_media_reader_gets_sound_and_film_and_nothing_else(self):
+    def test_files_open_to_everybody_need_no_pass(self):
+        # A sealed element sends no cookies, so it can't show the pass its visitor got from a challenge; and
+        # an iPhone's reader for sound and film can't get one. Two folders of files, and only to be read.
         limit, bypass = self.limited_and_let_through(
-            "Rate limit: staging's sound and film for iPhones",
-            "Staging's sound and film for iPhones: no bot challenge", 3000)
-        self.assertEqual([group[1:] for group in limit],
-                         [[{"type": "user_agent", "op": "pre", "value": "AppleCoreMedia/"},
-                           {"type": "path", "op": "pre", "value": path}] for path in ("/embed/", "/files/")])
+            "Rate limit: staging's element files and people's files",
+            "Staging's element files and people's files: no bot challenge", 3000)
+        host = {"type": "host", "op": "eq", "value": "staging.hrizzup.com"}
+        self.assertEqual(limit, [[host, {"type": "path", "op": "pre", "value": path}] for path in ("/embed/", "/files/")])
         self.assertEqual(bypass, [group + [{"type": "method", "op": "inc", "value": ["GET", "HEAD"]}] for group in limit])
 
     def test_private_addresses_are_limited_for_everybody(self):

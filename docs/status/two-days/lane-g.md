@@ -7,9 +7,8 @@ The builder's two-day run, 28 to 30 December 2026. This lane brings the library'
 - **The gate and the sealed address** (`docs/design/embed.md`): files of merged elements are accepted by their SHA-256 alone, with no key, and served from `/embed/…` under a policy that lets an element have all it needs and send nothing out. A hostile element tries 37 ways out in both engines on every Screen check (`product/web/e2e/journeys/sealed.spec.ts`).
 - Every page now says which frames it may hold, and `/link`, `/gift` and `/meet` send no referrer and stay out of search engines (`product/web/next.config.ts`).
 - **People's own files** (`product/web/lib/studio/files.ts`): the browser names a photo, a cut-out, a sound or a 3D file and it may stand on the draft before it has travelled. The bytes go straight to the private bucket; the server reads what really came and makes what is served from it (400, 760 and 1200 wide as AVIF, the largest up to 2000 as WebP, upright, without what the camera wrote). A page is never published with a file still on its way. What no page names any more is swept away after each new file.
-
 - **The trial** ([#264](https://github.com/Zugzwang-world/hrizzup/pull/264), closed on purpose): a quiet browser starts inside a Vercel function. The first picture takes 3.0 s, of which 1.8 s are the browser's start, the next ones 0.6 s, six at once 0.7 to 2.3 s, with 110 MB in use beside the browser. It draws three dimensions too, and reaches our own pages behind the previews' login. Its Linux has no letters but Latin ones and no emoji, so the photographer brings typefaces along.
-- **Staging's front gate** (`infra/vercel/firewall.json`): people's own AIs, chat apps that draw a link's preview, and an iPhone's media reader can't solve a bot challenge and are let through to exactly what they need, each with a limit of its own.
+- **Staging's front gate** (`infra/vercel/firewall.json`): people's own AIs, chat apps that draw a link's preview, elements in their sealed frame (they send no cookies) and an iPhone's media reader can't show that they passed a bot challenge. Each is let through to exactly what it needs, with a limit of its own.
 
 ## Doing
 
@@ -26,7 +25,6 @@ The builder's two-day run, 28 to 30 December 2026. This lane brings the library'
 - What a preview's own branch names in its records can be sent there before the merge, since both use staging's bucket.
 - Every look at a file writes under names of its own, so two at the same time never touch each other's pictures.
 - Apple's own photo format isn't read on the server; the browser draws such a photo smaller before it is sent.
-
 - The camera gets a function of its own, so its browser is packed with nothing else and stays warm for whoever needs a picture.
 
 ## Open
