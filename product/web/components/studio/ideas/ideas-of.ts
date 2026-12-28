@@ -1,5 +1,5 @@
 import type { Idea, PageLike, Taste } from '@hrizzup/brain';
-import { apply, type Json, type Op, type Page } from '@hrizzup/page';
+import { apply, type Json, type Op, type Page, resolve, type Thing } from '@hrizzup/page';
 
 export type { Idea };
 
@@ -58,6 +58,17 @@ export function meanwhile(idea: Idea): Json | undefined {
     default:
       return undefined;
   }
+}
+
+/** Whether there is anything of this thing to see yet: a word, a number, a picture. Without them it is an empty square. */
+export function isSeen(page: Page, thing: Thing): boolean {
+  if (thing.is === 'own/facts') return Object.keys(page.facts).length > 0;
+  if (!thing.is.startsWith('own/') || thing.is === 'own/ink') return true;
+  const says = (value: Json | undefined): boolean =>
+    typeof value === 'string'
+      ? /[\p{L}\p{N}]{2}/u.test(value)
+      : value !== null && typeof value === 'object' && Object.values(value).some(says);
+  return says(resolve(page, thing));
 }
 
 const week = (open: [string, string]): Json =>
