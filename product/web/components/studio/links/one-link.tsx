@@ -29,6 +29,9 @@ import { isOver, nameOf } from './standing.ts';
 import { linksOf } from './store.ts';
 import { GUTTER, Switches } from './switches.tsx';
 
+/** How they looked at the last link: the next one opens the same way. */
+let looked: 'page' | 'list' = 'page';
+
 /** Behind one link: the page itself with a switch on every part. */
 export function OneLink({
   id,
@@ -47,7 +50,7 @@ export function OneLink({
 }) {
   const store = linksOf(id);
   const { state } = useSyncExternalStore(store.listen, store.now, store.now);
-  const [view, setView] = useState<'page' | 'list'>('page');
+  const [view, setView] = useState(looked);
   const [room, setRoom] = useState('');
   const [lines, setLines] = useState<string | null>(null);
   const [about, setAbout] = useState(false);
@@ -102,7 +105,10 @@ export function OneLink({
               className={styles.views as string}
               label={says.views}
               value={view}
-              onChange={(to) => setView(to as typeof view)}
+              onChange={(to) => {
+                looked = to as typeof view;
+                setView(looked);
+              }}
               items={[
                 { id: 'page', says: linkWords.page },
                 { id: 'list', says: linkWords.list },

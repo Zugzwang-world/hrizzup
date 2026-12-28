@@ -116,6 +116,18 @@
   text-align: right;
 }
 
+/* Only an example: what the element says until somebody writes their own. */
+.all input[data-example],
+.all textarea[data-example] {
+  color: var(--faint);
+}
+
+.examples {
+  margin: 0;
+  color: var(--soft);
+  font-size: 0.9375rem;
+}
+
 .inside {
   display: grid;
   gap: 16px;
@@ -249,4 +261,11 @@
 
 .pieces > div + div {
   margin-top: 24px;
+}
+
+/* What the page knows already, one tap away */
+.offers {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 8px;
 }

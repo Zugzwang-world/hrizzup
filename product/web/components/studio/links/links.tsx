@@ -14,9 +14,11 @@ import { linkWords } from '@/content/words/studio-links.ts';
 import { studioAt } from '../addresses.ts';
 import type { Link } from '../calls.ts';
 import { Comes } from '../comes.tsx';
+import { useGo } from '../go.ts';
 import { Lost } from '../lost.tsx';
 import type { Start } from '../open.ts';
 import { usePage } from '../page-of.ts';
+import { patient } from '../patient.ts';
 import { copyText, sendLink } from '../send.ts';
 import { useTouched } from '../use-touched.ts';
 import styles from './links.module.css';
@@ -25,9 +27,9 @@ import { FirstLook } from './small-page.tsx';
 import { isOver, nameOf, stands } from './standing.ts';
 import { linksOf } from './store.ts';
 
-const one = () => import('./one-link.tsx');
-const make = () => import('./make.tsx');
-const code = () => import('./code.tsx');
+const one = () => patient(() => import('./one-link.tsx'));
+const make = () => patient(() => import('./make.tsx'));
+const code = () => patient(() => import('./code.tsx'));
 const OneLink = lazy(() => one().then((it) => ({ default: it.OneLink })));
 const Make = lazy(() => make().then((it) => ({ default: it.Make })));
 const Code = lazy(() => code().then((it) => ({ default: it.Code })));
@@ -43,8 +45,8 @@ export function Links({
 }: {
   id: string;
   start: Start;
-  /** Visitors see an older page than this one, and these are the names of what its owner has taken off since. */
-  behind?: { gone: readonly string[] } | null;
+  /** How the page others see differs from this one. */
+  behind?: { off: boolean; gone: readonly string[] } | null;
 }) {
   const { page, files } = usePage(id, start);
 
@@ -65,7 +67,7 @@ export function Links({
   // What a tap opens here is fetched as soon as somebody touches the screen: a code is often held up where there is no connection.
   useTouched(() => void Promise.all([one(), make(), code()]).catch(() => {}));
 
-  const router = useRouter();
+  const visit = useGo();
   const search = useSearchParams();
   const open = now.links?.find((one) => one.id === search.get('link'));
   const [making, setMaking] = useState(false);
@@ -98,7 +100,7 @@ export function Links({
             <IconButton
               label={says.toPage}
               icon={<Icon name="back" />}
-              onClick={() => router.push(studioAt(id))}
+              onClick={() => visit(studioAt(id))}
             />
             <h1>{linkWords.title}</h1>
           </header>
@@ -107,11 +109,13 @@ export function Links({
             {behind && (
               <div className={styles.fresh}>
                 <p>
-                  {linkWords.behind}{' '}
+                  {behind.off ? linkWords.allClosed : linkWords.behind}{' '}
                   {behind.gone.length > 0 &&
                     linkWords.still(behind.gone.slice(0, 3), behind.gone.length - 3)}
                 </p>
-                <Button href={studioAt(id, '/publish')}>{linkWords.again}</Button>
+                <Button href={studioAt(id, '/publish')}>
+                  {behind.off ? linkWords.putBack : linkWords.again}
+                </Button>
               </div>
             )}
             {now.links ? (
@@ -123,6 +127,7 @@ export function Links({
                     page={page}
                     files={files}
                     link={link}
+                    off={behind?.off ?? false}
                     open={() => go(link.id)}
                     code={() => setHeld(link)}
                     turn={(off) => store.change(link.id, { off })}
@@ -184,6 +189,7 @@ function Card({
   page,
   files,
   link,
+  off,
   open,
   code,
   turn,
@@ -192,13 +198,15 @@ function Card({
   page: Page;
   files: Files;
   link: Link;
+  /** The whole page is off, so this link opens nothing either. */
+  off: boolean;
   open: () => void;
   code: () => void;
   turn: (off: boolean) => void;
 }) {
   const { shown, all } = countOn(page, link);
   const fresh = freshOn(page, link).length;
-  const live = Boolean(link.address) && !link.off && !isOver(link);
+  const live = Boolean(link.address) && !off && !link.off && !isOver(link);
   return (
     <li className={styles.card} data-off={live ? undefined : ''}>
       <button type="button" className={styles.cardOpen} onClick={open}>
@@ -208,7 +216,7 @@ function Card({
         <span className={styles.cardSays}>
           <b dir="auto">{nameOf(link)}</b>
           <span>{linkWords.shows(shown, all)}</span>
-          <small>{stands(link, id)}</small>
+          <small>{off ? linkWords.closed : stands(link, id)}</small>
           {fresh > 0 && <em>{linkWords.fresh(fresh)}</em>}
         </span>
         <Icon name="next" size={20} />

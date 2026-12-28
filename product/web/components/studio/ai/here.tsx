@@ -18,9 +18,11 @@ import { ai as says } from '@/content/words/studio-ai.ts';
 import type { Shown } from '@/lib/studio/draft.ts';
 import { called } from '../called.ts';
 import { ask, type Guest } from '../calls.ts';
+import { roomOf } from '../clear.ts';
 import { useDesk } from '../desk.ts';
 import type { Standing } from '../open.ts';
 import { places, slide } from '../slide.ts';
+import { useWide } from '../use-wide.ts';
 import { leftOver } from './answers.ts';
 import styles from './here.module.css';
 import { markOn } from './mark.ts';
@@ -34,6 +36,7 @@ import { useGuest } from './use-guest.ts';
 export function Here({ marks }: { marks: RefObject<HTMLDivElement | null> }) {
   const { draft } = useDesk();
   const guest = useGuest(draft);
+  useMakesRoom(guest);
   return (
     <>
       <Knock draft={draft} guest={guest} />
@@ -41,6 +44,21 @@ export function Here({ marks }: { marks: RefObject<HTMLDivElement | null> }) {
       <Turn guest={guest} marks={marks} />
     </>
   );
+}
+
+/** On a phone the drawer lies over the page: it goes when the AI is let in, and when it asks something, so that both are seen. */
+function useMakesRoom(guest: Guest | undefined) {
+  const { open, setOpen } = useDesk();
+  const wide = useWide();
+  const was = useRef(guest);
+  useEffect(() => {
+    const before = was.current;
+    was.current = guest;
+    if (wide || open?.what !== 'ai' || !guest || guest.state === 'asks') return;
+    const isLetIn = before?.state === 'asks';
+    const isAsked = guest.question !== undefined && guest.question.id !== before?.question?.id;
+    if (isLetIn || (before && isAsked)) setOpen(null);
+  }, [guest, open, setOpen, wide]);
 }
 
 function Knock({ draft, guest }: { draft: Standing; guest: Guest | undefined }) {
@@ -168,9 +186,12 @@ function firstOf(page: Page, step: Shown): { id: string; name: string; room: str
 const nodeOf = (sheet: HTMLElement | null, id: string) =>
   sheet?.querySelector<HTMLElement>(`[data-thing="${id}"], [data-band="${id}"]`) ?? null;
 
-const TOP = 110;
-const LOW = 90;
-const inSight = (rect: DOMRect) => rect.bottom > TOP && rect.top < window.innerHeight - LOW;
+/** Enough of it to be seen for what it is. */
+const SOME = 16;
+const inSight = (rect: DOMRect) => {
+  const { bar, floor } = roomOf();
+  return rect.bottom > bar + SOME && rect.top < floor - SOME;
+};
 
 function Turn({
   guest,
@@ -243,7 +264,8 @@ function Turn({
         const first = seen ? null : firstOf(draft.page, newest);
         if (!first) return setAway(null);
         const rect = nodeOf(at, first.id)?.getBoundingClientRect();
-        const way = first.room !== room.current || !rect ? 'room' : rect.top < TOP ? 'up' : 'down';
+        const way =
+          first.room !== room.current || !rect ? 'room' : rect.top < roomOf().bar ? 'up' : 'down';
         setAway({ ...first, way });
       });
     });

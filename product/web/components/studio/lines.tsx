@@ -1,13 +1,15 @@
 'use client';
 
 import { bandsOf, type Thing, thingsOf } from '@hrizzup/page';
-import { Button } from '@/components/ui/button.tsx';
+import { Button, IconButton } from '@/components/ui/button.tsx';
+import { Icon } from '@/components/ui/icons.tsx';
 import { says } from '@/content/words/studio.ts';
+import { keyWords } from '@/content/words/studio-keys.ts';
 import { linkWords } from '@/content/words/studio-links.ts';
-import { copy, hide, stack, takeOff, toRoom } from './acts.ts';
-import { calledUp } from './called.ts';
+import { copy, hide, nudge, stack, takeOff, toRoom } from './acts.ts';
 import { useDesk } from './desk.ts';
 import styles from './drawers.module.css';
+import { named } from './links/names.ts';
 
 /** What can be done with a thing besides changing it. */
 export function More({ thing }: { thing: Thing }) {
@@ -66,6 +68,9 @@ export function More({ thing }: { thing: Thing }) {
       <button type="button" onClick={done(() => choose({ sort: 'band', id: thing.band }))}>
         {says.band.choose}
       </button>
+      <button type="button" onClick={() => setOpen({ what: 'all' })}>
+        {says.all}
+      </button>
       <button
         type="button"
         onClick={done(() => {
@@ -108,14 +113,16 @@ export function Steps() {
   );
 }
 
-/** Every thing by name, for whoever can't or doesn't want to look for it with a finger. */
+/** Every thing by name, for whoever can't or doesn't want to look for it with a finger. Two arrows move it instead of a hand. */
 export function All() {
-  const { page, room, choose, setOpen } = useDesk();
+  const { page, room, choose, setOpen, step } = useDesk();
+  const all = bandsOf(page, room).flatMap((band) => thingsOf(page, band.id));
   return (
     <ol className={styles.all}>
-      {bandsOf(page, room).flatMap((band) =>
-        thingsOf(page, band.id).map((thing) => (
-          <li key={thing.id}>
+      {all.map((thing, at) => {
+        const { name, sort } = named(page, thing);
+        return (
+          <li key={thing.id} data-hidden={thing.hidden || undefined}>
             <button
               type="button"
               onClick={() => {
@@ -123,11 +130,26 @@ export function All() {
                 setOpen({ what: 'change' });
               }}
             >
-              {calledUp(thing)}
+              {name}
+              {sort !== name && <small>{sort}</small>}
             </button>
+            {(['up', 'down'] as const).map((way) => {
+              const ends = at === (way === 'up' ? 0 : all.length - 1);
+              return (
+                <IconButton
+                  key={way}
+                  label={keyWords[way](name)}
+                  icon={<Icon name={way} size={20} />}
+                  aria-disabled={ends}
+                  onClick={() => {
+                    if (!ends) step(nudge(page, thing, way === 'up' ? -1 : 1), { glide: true });
+                  }}
+                />
+              );
+            })}
           </li>
-        )),
-      )}
+        );
+      })}
     </ol>
   );
 }

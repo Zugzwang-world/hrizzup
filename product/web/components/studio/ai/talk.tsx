@@ -18,14 +18,17 @@ import {
   models,
   signedIn,
   wayIn,
+  wentFrom,
 } from './openrouter.ts';
 import { Quiet } from './steps.tsx';
 import { WISH } from './wishes.tsx';
 
 const words = says.openrouter;
+const aiOf = (page: string) => `/studio/ai?page=${encodeURIComponent(page)}`;
 
 /** An AI for somebody without any: signing in is one tap, and what is said here changes the page beside it. */
 export function OpenRouter({ half }: { half: (on: boolean) => void }) {
+  const { draft } = useDesk();
   const [state, setState] = useState<'out' | 'coming' | 'failed' | 'in'>(() =>
     signedIn() ? 'in' : 'out',
   );
@@ -40,8 +43,12 @@ export function OpenRouter({ half }: { half: (on: boolean) => void }) {
     for (const name of ['code', 'state']) here.searchParams.delete(name);
     window.history.replaceState(window.history.state, '', here);
     setState('coming');
-    void comeBack(code, proof).then((ok) => setState(ok ? 'in' : 'failed'));
-  }, []);
+    const from = wentFrom();
+    void comeBack(code, proof).then((ok) => {
+      if (ok && from && from !== draft.id) window.location.replace(aiOf(from));
+      else setState(ok ? 'in' : 'failed');
+    });
+  }, [draft]);
 
   // While somebody talks, a phone shows half of the drawer and the page above it.
   useEffect(() => {
@@ -58,7 +65,9 @@ export function OpenRouter({ half }: { half: (on: boolean) => void }) {
       <Button
         kind="main"
         onClick={() =>
-          void wayIn(`${window.location.origin}/studio/ai`).then((to) => window.location.assign(to))
+          void wayIn(`${window.location.origin}/studio/ai`, draft.id).then((to) =>
+            window.location.assign(to),
+          )
         }
       >
         {words.signIn}

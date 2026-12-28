@@ -1,15 +1,35 @@
 import type { Files, Page } from '@hrizzup/page';
 import { useCallback, useEffect, useRef, useState, useSyncExternalStore } from 'react';
 import { toast } from '@/components/ui/toast.ts';
+import { OFFLINE } from '@/lib/studio/call.ts';
 import type { Standing, Start } from './open.ts';
 import { isTrial } from './try/ids.ts';
 import { useKnown } from './use-known.ts';
 import { useTouched } from './use-touched.ts';
 
+/** The page that is open right now, on whichever screen. */
+const standing = new Map<string, Standing>();
+
+/** Takes a step back from a line that outlives the screen it was made on: "It's back", said on the publish screen, read in the studio. */
+export const takeBack = (id: string, ref: string) => standing.get(id)?.undo(ref);
+
 /** What a draft has to say itself: a change that couldn't be kept, a photo that didn't arrive. */
 export function useNews(draft: Standing | null): void {
+  useEffect(() => {
+    if (!draft) return;
+    const { id } = draft;
+    standing.set(id, draft);
+    return () => {
+      if (standing.get(id) === draft) standing.delete(id);
+    };
+  }, [draft]);
   useEffect(
-    () => draft?.on((news) => news.what === 'says' && toast({ says: news.says, kind: 'wrong' })),
+    () =>
+      draft?.on((news) => {
+        // Without a connection the line at the top says it already, for as long as it lasts.
+        if (news.what !== 'says' || (news.says === OFFLINE.says && !navigator.onLine)) return;
+        toast({ says: news.says, kind: 'wrong' });
+      }),
     [draft],
   );
 }

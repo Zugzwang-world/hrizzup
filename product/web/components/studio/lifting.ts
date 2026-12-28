@@ -1,5 +1,6 @@
 import type { Landing, Thing } from '@hrizzup/page';
 import { flushSync } from 'react-dom';
+import { forgetTip } from '@/components/ui/tips.ts';
 import { says } from '@/content/words/studio.ts';
 import { put, takeOff } from './acts.ts';
 import { called } from './called.ts';
@@ -24,6 +25,8 @@ export function lift(around: Around, target: Target, x: number, y: number): Lift
   const thing = id ? thingOf(desk.page, id) : undefined;
   const band = desk.page.bands.find((one) => one.id === thing?.band);
   if (!target.thing || !thing) return null;
+  // Whoever lifts something knows it.
+  forgetTip('move');
   return band?.way === 'free'
     ? liftLoose(around, thing, target.thing, x, y)
     : liftAny(around, thing, target.thing, x, y);

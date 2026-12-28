@@ -54,6 +54,18 @@ export function AddressField({
   );
 }
 
+/** The first address offered for a name: what can be typed of it, without its accents. Empty when that is too little. */
+export function addressFor(name: string): string {
+  const plain = asTyped(
+    name
+      .normalize('NFKD')
+      .replace(/\p{M}/gu, '')
+      .replace(/[^a-z0-9]+/gi, ' '),
+  );
+  const cut = plain.slice(0, 30).replace(/_+$/, '');
+  return cut.length < 3 ? '' : cut;
+}
+
 /** An address has small letters, digits and single underscores, nothing else. */
 const asTyped = (text: string) =>
   text

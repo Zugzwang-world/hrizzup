@@ -1,8 +1,6 @@
-import { type Locator, type Page, expect as soon, test } from '@playwright/test';
+import { type Page, test } from '@playwright/test';
+import { begin, expect, isKept, isOpen, press, sheet } from '../support/studio.ts';
 import { phone } from './phone.ts';
-
-// A preview that nobody has opened yet takes its time.
-const expect = soon.configure({ timeout: 20_000 });
 
 /**
  * Journey: somebody makes a page. They choose a good start, write their own title, add a list, take one change back, close the
@@ -24,19 +22,9 @@ test.skip(
   'It writes, so the checks run it on previews',
 );
 
-const sheet = (page: Page) => page.locator('[data-mode="edit"]');
 const title = (page: Page) => sheet(page).locator('.hz-title').first();
 const tool = (page: Page, name: string) =>
   page.getByRole('navigation', { name: 'Tools' }).getByRole('button', { name, exact: true });
-const press = (what: Locator, isPhone: boolean, timeout = 20_000) =>
-  isPhone ? what.tap({ timeout }) : what.click({ timeout });
-
-/** The studio rests until its script answers; after that a change can be made. */
-const isOpen = async (page: Page) => {
-  await expect(page.locator('[data-stage]').locator('..')).toHaveAttribute('aria-busy', 'false');
-};
-/** Everything is with the server, so another screen would see it too. */
-const isKept = (page: Page) => expect(page.locator('[data-saved="yes"]')).toHaveCount(1);
 
 for (const [size, use] of Object.entries(SIZES)) {
   test.describe(size, () => {
@@ -44,20 +32,7 @@ for (const [size, use] of Object.entries(SIZES)) {
 
     test(`a page of one's own · ${size}`, async ({ page }) => {
       const isPhone = 'hasTouch' in use;
-      await page.goto('/studio');
-      // Whoever has no page yet is shown where one can begin.
-      await expect(page).toHaveURL(/\/studio\/pages$/);
-      await expect(page.getByRole('heading', { name: 'Make a page' })).toBeVisible();
-      const start = page.getByRole('listitem').filter({ hasText: 'Radio Bench' });
-      // Tapped before the screen's script answers, nothing happens: then once more.
-      await expect(async () => {
-        await press(start.getByRole('button'), isPhone, 1_000);
-        const begins = page.locator('li[aria-busy="true"]').or(sheet(page));
-        await expect(begins.first()).toBeVisible({ timeout: 1_000 });
-      }).toPass();
-      await expect(page).toHaveURL(/\/studio\?page=p_/, { timeout: 40_000 });
-      await isOpen(page);
-      const address = page.url();
+      const address = await begin(page, 'Radio Bench', isPhone);
 
       // The first tap chooses, the second one writes.
       await press(title(page), isPhone);
@@ -97,3 +72,40 @@ for (const [size, use] of Object.entries(SIZES)) {
     });
   });
 }
+
+/** The same work without a finger or a mouse, on an example page that stays in the browser. */
+test('a page changed with the keyboard alone', async ({ page }) => {
+  await page.setViewportSize(SIZES['on a laptop'].viewport);
+  await page.goto('/studio/try/radio');
+  await isOpen(page);
+  // The first key brings what listens to the others.
+  await page.keyboard.press('Tab');
+  const first = sheet(page).getByRole('group').first();
+  const id = await first.getAttribute('data-thing');
+  const thing = sheet(page).locator(`[data-thing="${id}"]`);
+  await thing.focus();
+
+  await page.keyboard.press('Enter');
+  await expect(sheet(page).locator('[data-typing]')).toBeFocused();
+  await page.keyboard.press('ControlOrMeta+a');
+  await page.keyboard.type('Written with keys');
+  await page.keyboard.press('Enter');
+  await expect(thing).toBeFocused();
+  await expect(thing).toContainText('Written with keys');
+
+  await page.keyboard.press('Alt+ArrowDown');
+  await expect(page.getByText('It is number 2 of', { exact: false })).toBeAttached();
+  await expect(thing).toBeFocused();
+
+  // Its few words are one key away, and Escape goes back.
+  await page.keyboard.press('Space');
+  await expect(page.getByRole('button', { name: 'Change', exact: true })).toBeFocused();
+  await page.keyboard.press('Escape');
+  await expect(thing).toBeFocused();
+
+  await page.keyboard.press('Delete');
+  await expect(thing).toHaveCount(0);
+  await expect(sheet(page).locator('[data-thing]:focus')).toHaveCount(1);
+  await page.keyboard.press('ControlOrMeta+z');
+  await expect(thing).toContainText('Written with keys');
+});

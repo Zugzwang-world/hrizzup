@@ -1,6 +1,5 @@
 'use client';
 
-import { useRouter } from 'next/navigation';
 import { type FormEvent, lazy, useEffect, useRef, useState } from 'react';
 import { Button, IconButton } from '@/components/ui/button.tsx';
 import { Dialog } from '@/components/ui/dialog.tsx';
@@ -13,17 +12,21 @@ import { people } from '@/content/words/people.ts';
 import { says } from '@/content/words/studio.ts';
 import { goingWords } from '@/content/words/studio-going.ts';
 import { linkWords } from '@/content/words/studio-links.ts';
-import { studioAt } from '../addresses.ts';
+import { PRINTS, studioAt } from '../addresses.ts';
 import { ask, type Mine } from '../calls.ts';
+import { useGo } from '../go.ts';
 import type { Start } from '../open.ts';
 import { usePage } from '../page-of.ts';
+import { patient } from '../patient.ts';
 import { Quietly } from '../quietly.tsx';
 import { copyText, sendLink } from '../send.ts';
 import { Closed } from './closed.tsx';
 import styles from './people.module.css';
 
 const words = people.gift;
-const Code = lazy(() => import('../links/code.tsx').then((one) => ({ default: one.Code })));
+const Code = lazy(() =>
+  patient(() => import('../links/code.tsx')).then((one) => ({ default: one.Code })),
+);
 
 /** Instead of Publish, when the page is for somebody: a few words, a day, then the link and what became of it. */
 export function Give({
@@ -36,7 +39,7 @@ export function Give({
   /** It has a link already. */
   given: Mine['gift'] | null;
 }) {
-  const router = useRouter();
+  const go = useGo();
   const { opened, page, files } = usePage(id, start);
 
   const gift = page.gift ?? { to: '', from: '' };
@@ -74,7 +77,7 @@ export function Give({
         <IconButton
           label={says.toPage}
           icon={<Icon name="back" />}
-          onClick={() => router.push(studioAt(id))}
+          onClick={() => go(studioAt(id))}
         />
         <h1 dir="auto">{words.title(gift.to)}</h1>
       </header>
@@ -97,7 +100,7 @@ export function Give({
                   </Button>
                   <Button onClick={() => void copyText(link.address)}>{linkWords.copy}</Button>
                   <Button onClick={() => setCode(true)}>{linkWords.code}</Button>
-                  <Button href={studioAt(id, '/print')}>{says.share.print}</Button>
+                  {PRINTS && <Button href={studioAt(id, '/print')}>{says.share.print}</Button>}
                 </div>
                 <p className={styles.quiet}>
                   {link.state === 'made' ? words.states.made(gift.to) : words.late}

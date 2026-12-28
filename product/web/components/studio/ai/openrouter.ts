@@ -38,11 +38,17 @@ const letters = (bytes: Uint8Array) =>
     .replace(/=+$/, '');
 const chance = () => letters(crypto.getRandomValues(new Uint8Array(32)));
 
+type OnTheWay = { secret: string; state: string; page?: string };
+
+/** The page somebody went there from: they come back to it, however many they have. */
+export const wentFrom = (): string | undefined => read<OnTheWay>(sessionStorage, ON_THE_WAY)?.page;
+
 /** The address to sign in at. It comes back to `back` with a code that only this browser can use. */
-export async function wayIn(back: string): Promise<string> {
+export async function wayIn(back: string, page?: string): Promise<string> {
   const secret = chance();
   const state = chance();
-  sessionStorage.setItem(ON_THE_WAY, JSON.stringify({ secret, state }));
+  const way: OnTheWay = page ? { secret, state, page } : { secret, state };
+  sessionStorage.setItem(ON_THE_WAY, JSON.stringify(way));
   const hash = await crypto.subtle.digest('SHA-256', new TextEncoder().encode(secret));
   return `${HOME}/auth?${new URLSearchParams({
     callback_url: back,
@@ -55,7 +61,7 @@ export async function wayIn(back: string): Promise<string> {
 
 /** Back from there: the code becomes a key. False when it wasn't this browser that asked, or it took too long. */
 export async function comeBack(code: string, state: string | null): Promise<boolean> {
-  const asked = read<{ secret: string; state: string }>(sessionStorage, ON_THE_WAY);
+  const asked = read<OnTheWay>(sessionStorage, ON_THE_WAY);
   sessionStorage.removeItem(ON_THE_WAY);
   if (!asked || asked.state !== state) return false;
   try {

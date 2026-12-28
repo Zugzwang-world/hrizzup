@@ -166,8 +166,14 @@
   opacity: 0.72;
 }
 
-.iconButton:disabled {
+.iconButton:disabled,
+.iconButton[aria-disabled="true"] {
   cursor: default;
+}
+
+/* Only the icon: the line round it still says where the keyboard is. */
+.iconButton:disabled > *,
+.iconButton[aria-disabled="true"] > * {
   opacity: 0.35;
 }
 
@@ -177,7 +183,7 @@
 }
 
 @media (hover: hover) {
-  .iconButton:hover:not(:disabled) {
+  .iconButton:hover:not(:disabled, [aria-disabled="true"]) {
     background: var(--tray);
     color: var(--ink);
   }
@@ -932,6 +938,12 @@
   line-height: 1.35;
 }
 
+/* Its one word is never broken, however long the line beside it */
+.toast button {
+  flex: none;
+  white-space: nowrap;
+}
+
 .toast .quiet,
 .toast .quiet:hover:not(:disabled),
 .toast .iconButton,
@@ -1094,6 +1106,13 @@
 .failed strong {
   color: var(--ink);
   font-weight: 600;
+}
+
+/* It stays in sight however far one has scrolled; a screen with a bar of its own that stays says how tall that is. */
+.net {
+  position: sticky;
+  z-index: 29;
+  top: var(--net-top, 0px);
 }
 
 .offline {

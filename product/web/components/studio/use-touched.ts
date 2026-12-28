@@ -1,18 +1,27 @@
 import { useEffect, useRef } from 'react';
 
-/** Runs once, as soon as somebody touches the screen, points at it or uses a key. */
-export function useTouched(does: () => void): void {
+/**
+ * Runs once, as soon as somebody touches the screen, points at it, or uses a key or a screen reader. Whoever only reads for a while
+ * gets it after `after` milliseconds, so a phone that loses its connection later on has everything already.
+ */
+export function useTouched(does: (byHand: boolean) => void, after?: number): void {
   const latest = useRef(does);
   latest.current = does;
   useEffect(() => {
     const over = new AbortController();
-    const touched = () => {
+    const runs = (byHand: boolean) => () => {
       over.abort();
-      latest.current();
+      clearTimeout(later);
+      latest.current(byHand);
     };
-    for (const name of ['pointermove', 'pointerdown', 'keydown']) {
+    const touched = runs(true);
+    const later = after === undefined ? undefined : setTimeout(runs(false), after);
+    for (const name of ['pointermove', 'pointerdown', 'keydown', 'focusin']) {
       window.addEventListener(name, touched, { passive: true, signal: over.signal });
     }
-    return () => over.abort();
-  }, []);
+    return () => {
+      over.abort();
+      clearTimeout(later);
+    };
+  }, [after]);
 }

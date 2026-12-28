@@ -1,4 +1,5 @@
 import { switched } from '@hrizzup/page';
+import { toast } from '@/components/ui/toast.ts';
 import { type Answer, ask, type Link } from '../calls.ts';
 import { both, type Turned } from './shows.ts';
 
@@ -80,6 +81,7 @@ function makeStore(id: string) {
     if (answer.ok) {
       // Switched again meanwhile: what the finger said last stands.
       swap(put(answer.link, waiting.get(link)));
+      if (answer.note) toast({ says: answer.note });
       if (busy === 0 && waiting.size === 0) tell({ state: 'kept' });
       return;
     }
@@ -140,13 +142,13 @@ function makeStore(id: string) {
       if (answer.ok) tell({ links: [...(now.links ?? []), answer.link] });
       return answer;
     },
-    async renew(link: string): Promise<Answer<{ link: Link }>> {
+    async renew(link: string): Promise<Answer<{ link: Link; note?: string }>> {
       const answer = await ask('links.set', { id, link, renew: true });
       if (answer.ok) swap(put(answer.link, waiting.get(link)));
       return answer;
     },
     async throwAway(link: string) {
-      const answer = await ask('links.off', { id, link, away: true });
+      const answer = await ask('links.off', { id, link });
       if (answer.ok) {
         waiting.delete(link);
         tell({ links: (now.links ?? []).filter((one) => one.id !== link) });

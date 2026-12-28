@@ -1,7 +1,6 @@
 'use client';
 
 import type { Page } from '@hrizzup/page';
-import { useRouter } from 'next/navigation';
 import { useState } from 'react';
 import { Button } from '@/components/ui/button.tsx';
 import { toast } from '@/components/ui/toast.ts';
@@ -9,6 +8,7 @@ import { people } from '@/content/words/people.ts';
 import { says } from '@/content/words/studio.ts';
 import { ask, type Meeting } from '../calls.ts';
 import { dayOf } from '../days.ts';
+import { useGo } from '../go.ts';
 import styles from './people.module.css';
 
 const words = people.met;
@@ -28,7 +28,7 @@ export function Met({
   /** Makes room on the page for whoever got a yes. */
   stands: () => void;
 }) {
-  const router = useRouter();
+  const go = useGo();
   const [all, setAll] = useState(false);
   const waits = meetings.filter((one) => one.state === 'waits');
   const rest = meetings.filter((one) => one.state !== 'waits');
@@ -48,7 +48,7 @@ export function Met({
     if (to === 'shown') stands();
     toast(
       to === 'shown'
-        ? { says: words.shown, act: { says: words.see, do: () => router.push('/studio') } }
+        ? { says: words.shown, act: { says: words.see, do: () => go('/studio') } }
         : { says: to === 'kept' ? words.kept : words.thrown },
     );
     // The other side is offered the same now, and theirs may be waiting here.

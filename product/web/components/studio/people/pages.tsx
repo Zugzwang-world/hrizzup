@@ -1,6 +1,5 @@
 'use client';
 
-import { useRouter } from 'next/navigation';
 import { useCallback, useEffect, useState } from 'react';
 import { Button, IconButton } from '@/components/ui/button.tsx';
 import { Icon } from '@/components/ui/icons.tsx';
@@ -11,6 +10,7 @@ import { says } from '@/content/words/studio.ts';
 import { studioAt } from '../addresses.ts';
 import { ask, type Mine } from '../calls.ts';
 import { whenOf } from '../days.ts';
+import { useGo } from '../go.ts';
 import { Lost } from '../lost.tsx';
 import { Poster } from '../try/poster.tsx';
 import { starts } from '../try/starts.ts';
@@ -29,7 +29,7 @@ export function Pages({
   /** What the server knew already when it sent this screen. */
   made: readonly Mine[] | null;
 }) {
-  const router = useRouter();
+  const go = useGo();
   const [pages, setPages] = useState(made);
   const [lost, setLost] = useState('');
   const load = useCallback(async () => {
@@ -48,7 +48,7 @@ export function Pages({
         <IconButton
           label={says.toPage}
           icon={<Icon name="back" />}
-          onClick={() => (begins ? setBegins(false) : router.push('/studio'))}
+          onClick={() => (begins ? setBegins(false) : go('/studio'))}
         />
         <h1>{choosing ? words.make : words.title}</h1>
       </header>
@@ -90,14 +90,14 @@ export function Pages({
 
 /** A few good beginnings, each a real page. The one that is tapped becomes this person's own. */
 function Begin() {
-  const router = useRouter();
+  const go = useGo();
   const [wait, setWait] = useState<string | null>(null);
   const make = async (which: string) => {
     const start = starts[which];
     if (!start || wait) return;
     setWait(which);
     const answer = await begin(start);
-    if (answer.ok) return router.push(studioAt(answer.id));
+    if (answer.ok) return go(studioAt(answer.id));
     setWait(null);
     toast({ says: answer.says || says.lost, kind: 'wrong' });
   };

@@ -10,16 +10,17 @@ import { Comes } from './comes.tsx';
 import { useDesk } from './desk.ts';
 import styles from './drawers.module.css';
 import { NeedsPage } from './needs-page.tsx';
+import { patient } from './patient.ts';
 import { thingOf } from './thing.ts';
 import { isTrial } from './try/ids.ts';
 import { useWide } from './use-wide.ts';
 
 // Each comes when it is opened: the studio itself starts with the hand alone.
-const add = () => import('./add.tsx');
-const change = () => import('./change.tsx');
-const lines = () => import('./lines.tsx');
-const look = () => import('./look.tsx');
-const some = () => import('./ideas/ideas.tsx');
+const add = () => patient(() => import('./add.tsx'));
+const change = () => patient(() => import('./change.tsx'));
+const lines = () => patient(() => import('./lines.tsx'));
+const look = () => patient(() => import('./look.tsx'));
+const some = () => patient(() => import('./ideas/ideas.tsx'));
 const Add = lazy(() => add().then((one) => ({ default: one.Add })));
 const ChangeThing = lazy(() => change().then((one) => ({ default: one.ChangeThing })));
 const ChangeBand = lazy(() => change().then((one) => ({ default: one.ChangeBand })));
@@ -28,10 +29,18 @@ const Steps = lazy(() => lines().then((one) => ({ default: one.Steps })));
 const All = lazy(() => lines().then((one) => ({ default: one.All })));
 const Look = lazy(() => look().then((one) => ({ default: one.Look })));
 const Ideas = lazy(() => some().then((one) => ({ default: one.Ideas })));
-const YourAi = lazy(() => import('./ai/your-ai.tsx').then((one) => ({ default: one.YourAi })));
-const Share = lazy(() => import('./share.tsx').then((one) => ({ default: one.Share })));
-const Who = lazy(() => import('./links/who.tsx').then((one) => ({ default: one.Who })));
-const RoomForm = lazy(() => import('./rooms.tsx').then((one) => ({ default: one.RoomForm })));
+const YourAi = lazy(() =>
+  patient(() => import('./ai/your-ai.tsx')).then((one) => ({ default: one.YourAi })),
+);
+const Share = lazy(() =>
+  patient(() => import('./share.tsx')).then((one) => ({ default: one.Share })),
+);
+const Who = lazy(() =>
+  patient(() => import('./links/who.tsx')).then((one) => ({ default: one.Who })),
+);
+const RoomForm = lazy(() =>
+  patient(() => import('./rooms.tsx')).then((one) => ({ default: one.RoomForm })),
+);
 
 /** Those that are opened all the time, fetched ahead so the first tap on one doesn't wait. */
 export const fetchDrawers = () => Promise.all([change(), add(), lines(), look(), some()]);

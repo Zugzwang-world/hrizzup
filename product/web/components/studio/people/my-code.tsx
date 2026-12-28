@@ -1,7 +1,6 @@
 'use client';
 
 import type { Page } from '@hrizzup/page';
-import { useRouter } from 'next/navigation';
 import { useCallback, useEffect, useState } from 'react';
 import { Button, IconButton } from '@/components/ui/button.tsx';
 import { Dialog } from '@/components/ui/dialog.tsx';
@@ -12,7 +11,9 @@ import { toast } from '@/components/ui/toast.ts';
 import { people } from '@/content/words/people.ts';
 import { says } from '@/content/words/studio.ts';
 import { linkWords } from '@/content/words/studio-links.ts';
+import { PRINTS } from '../addresses.ts';
 import { ask } from '../calls.ts';
+import { useGo } from '../go.ts';
 import { Lost } from '../lost.tsx';
 import { sendLink } from '../send.ts';
 import styles from './people.module.css';
@@ -21,7 +22,7 @@ const words = people.met;
 
 /** The code one holds up when two people meet: large, bright, with the name, and nothing else on the screen. */
 export function MyCode({ name }: { name: string }) {
-  const router = useRouter();
+  const go = useGo();
   const [mine, setMine] = useState<{
     name: string;
     kind: Page['kind'];
@@ -51,11 +52,7 @@ export function MyCode({ name }: { name: string }) {
 
   return (
     <div className={styles.code}>
-      <IconButton
-        label={says.toPage}
-        icon={<Icon name="back" />}
-        onClick={() => router.push('/studio')}
-      />
+      <IconButton label={says.toPage} icon={<Icon name="back" />} onClick={() => go('/studio')} />
       <main>
         {lost && !mine ? (
           <Lost why={lost} again={() => void load()} />
@@ -82,7 +79,7 @@ export function MyCode({ name }: { name: string }) {
               <Button onClick={() => void sendLink(mine.address as string, mine.name)}>
                 {linkWords.send}
               </Button>
-              <Button href="/studio/print">{words.print}</Button>
+              {PRINTS && <Button href="/studio/print">{words.print}</Button>}
               <Button kind="quiet" onClick={() => setSure(true)}>
                 {words.renew}
               </Button>

@@ -136,8 +136,19 @@
   margin: 0;
 }
 
+.findings li > div {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 4px;
+}
+
 .findings [data-stop] p {
   color: var(--stop);
+}
+
+/* What is said for a moment stands above the button, never on it. */
+:root:has(.foot) {
+  --toast-up: 108px;
 }
 
 .foot {
@@ -257,4 +268,10 @@
 
 .versions span {
   color: var(--soft);
+}
+
+.newest {
+  padding: 4px 16px 16px;
+  color: var(--soft);
+  font-size: 14px;
 }

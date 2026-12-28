@@ -122,11 +122,11 @@ async function travel(
   let answer = await named;
   let end: Awaited<Trip['end']> | undefined;
   for (let tried = 0; answer.ok; tried++) {
-    if (await put(answer.put, blob, (share) => tell(url, share * 0.95))) {
-      end = await untilAnswered(() => ask('files.done', { id: page, file: id }));
-      // "gone": it never arrived, whatever the first answer said.
-      if (end.ok || end.why !== 'gone' || tried > 2) break;
-    }
+    const sent = await put(answer.put, blob, (share) => tell(url, share * 0.95));
+    // Asked too when it couldn't be sent: it may have arrived the last time, and only the answer was lost when the page was left.
+    end = await untilAnswered(() => ask('files.done', { id: page, file: id }));
+    // "gone": it never arrived, whatever the first answer said.
+    if (end.ok || end.why !== 'gone' || (sent && tried > 2)) break;
     await aWhile(tried);
     // An address is only good for a while.
     answer = await again();

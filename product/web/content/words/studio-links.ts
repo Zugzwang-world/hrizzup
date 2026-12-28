@@ -14,6 +14,13 @@ export const linkWords = {
   again: 'Publish what’s new',
   still: (names: readonly string[], more: number) =>
     `They still see ${names.map((name) => `“${name}”`).join(', ')}${more > 0 ? ` and ${more === 1 ? 'one more thing' : `${more} more things`}` : ''}, which you took off.`,
+  allClosed: 'Your page is off. None of your links opens it.',
+  putBack: 'Put it back',
+  hide: 'Take the whole page off',
+  hideSays:
+    'Nobody can open it any more, with any of your links. It stays here as it is, and publishing it puts it back.',
+  hideAct: 'Take it off',
+  hidden: 'Your page is off. Nobody can open it.',
   make: 'Make a link',
   who: 'Who is it for?',
   whoHelp: 'Only you see this name.',

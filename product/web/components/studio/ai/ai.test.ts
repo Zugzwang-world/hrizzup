@@ -18,6 +18,7 @@ import {
   say,
   signedIn,
   wayIn,
+  wentFrom,
 } from './openrouter.ts';
 import { changes, touchedBy, turnOf } from './turns.ts';
 
@@ -120,6 +121,13 @@ describe('signing in at OpenRouter', () => {
     );
     expect(Buffer.from(hash).toString('base64url')).toBe(to.searchParams.get('code_challenge'));
     expect(signedIn()?.key).toBe('sk-or-1');
+  });
+  it('remembers which page somebody went from, and tells OpenRouter nothing of it', async () => {
+    const to = new URL(await wayIn('https://hrizzup.com/studio/ai', 'p_aaaaaaaaaaaa'));
+    expect(to.href).not.toContain('p_aaaaaaaaaaaa');
+    expect(wentFrom()).toBe('p_aaaaaaaaaaaa');
+    await comeBack('code-1', 'somebody-else');
+    expect(wentFrom()).toBeUndefined();
   });
   it('takes no code that this browser didn’t ask for, and none twice', async () => {
     const to = new URL(await wayIn('https://hrizzup.com/studio/ai'));
