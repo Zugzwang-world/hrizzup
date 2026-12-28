@@ -1,7 +1,7 @@
 import type { NextConfig } from 'next';
 import { currentEnvironment, studioEnabled } from './lib/env.ts';
 import { framesFrom, framesOnPreview } from './lib/players.ts';
-import { afterFilesRewrites } from './lib/routing/rewrites.ts';
+import { afterFilesRewrites, frontRewrites } from './lib/routing/rewrites.ts';
 
 const securityHeaders = [
   { key: 'X-Content-Type-Options', value: 'nosniff' },
@@ -57,8 +57,13 @@ const config: NextConfig = {
   // An address that can't be a username never reaches the identity pages: it gets the site's own prebuilt "Page not found"
   // (lib/routing/rewrites.ts). `afterFiles` runs after the site's static routes and files, before its dynamic routes. Its first
   // rewrite hands the console gate's own target on, so a stranger's answer from the gate matches an unknown address's.
+  // `beforeFiles` puts the front at `/` everywhere but on production, which keeps its holding page until launch.
   async rewrites() {
-    return { beforeFiles: [], afterFiles: afterFilesRewrites(), fallback: [] };
+    return {
+      beforeFiles: frontRewrites(currentEnvironment()),
+      afterFiles: afterFilesRewrites(),
+      fallback: [],
+    };
   },
   async headers() {
     const headers = searchEnginesStayOut

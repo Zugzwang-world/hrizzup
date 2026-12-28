@@ -34,9 +34,12 @@ for (const sitePage of pages) {
 }
 
 test('a visitor moves between the pages through their links', async ({ page }) => {
+  // `/` is the front everywhere but on production, which keeps its holding page until launch.
+  const production = process.env.SCREEN_CHECK_ENVIRONMENT === 'production';
+  const home = page.locator(`[data-page="${production ? 'holding' : 'front'}"]`);
   const settled = watchLoading(page);
   await page.goto('/');
-  await expect(page.locator('[data-page="holding"]')).toBeVisible();
+  await expect(home).toBeVisible();
 
   await page
     .getByRole('navigation', { name: 'Legal' })
@@ -54,7 +57,7 @@ test('a visitor moves between the pages through their links', async ({ page }) =
 
   await page.getByRole('link', { name: 'Hrizzup', exact: true }).click();
   await expect(page).toHaveURL(/\/$/);
-  await expect(page.locator('[data-page="holding"]')).toBeVisible();
+  await expect(home).toBeVisible();
 
   // As a visitor would, let the page finish loading before going to another address: Next.js
   // turns a page fetch cut off by leaving (one still in flight from an earlier click) into a full
@@ -63,5 +66,5 @@ test('a visitor moves between the pages through their links', async ({ page }) =
   const missing = await page.goto('/this-page-does-not-exist');
   expect(missing?.status()).toBe(404);
   await page.getByRole('link', { name: 'Back to the home page' }).click();
-  await expect(page.locator('[data-page="holding"]')).toBeVisible();
+  await expect(home).toBeVisible();
 });

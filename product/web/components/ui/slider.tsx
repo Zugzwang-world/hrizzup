@@ -6,6 +6,7 @@ import styles from './ui.module.css';
 /** One thumb between two words. 48 px high to the finger, moved by the arrow keys too, and it says where it stands. */
 export function Slider({
   label,
+  hideLabel = false,
   low,
   high,
   min = 0,
@@ -19,6 +20,8 @@ export function Slider({
   className,
 }: {
   label: string;
+  /** The question stands above already, as the screen's heading. */
+  hideLabel?: boolean;
   /** The words at its two ends: "Quiet", "Loud". */
   low: string;
   high: string;
@@ -54,12 +57,15 @@ export function Slider({
 
   return (
     <div className={[styles.slider, className].filter(Boolean).join(' ')}>
-      <label htmlFor={id} className={styles.question}>
-        {label}
-      </label>
+      {!hideLabel && (
+        <label htmlFor={id} className={styles.question}>
+          {label}
+        </label>
+      )}
       <input
         ref={input}
         id={id}
+        aria-label={hideLabel ? label : undefined}
         type="range"
         min={min}
         max={max}

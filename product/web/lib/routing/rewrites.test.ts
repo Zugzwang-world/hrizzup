@@ -7,6 +7,7 @@ import config from '../../next.config.ts';
 import { NO_SUCH_PAGE } from './no-such-page.ts';
 import {
   afterFilesRewrites,
+  frontRewrites,
   identityRewrites,
   NOT_A_USERNAME,
   RESERVED,
@@ -213,7 +214,7 @@ describe("the website's configuration", () => {
   it('has an expiry of an hour, and its `afterFiles` are the hand-over, the text rewrites, then the identity rewrites', async () => {
     expect(config.expireTime).toBe(3600);
     await expect(config.rewrites?.()).resolves.toEqual({
-      beforeFiles: [],
+      beforeFiles: frontRewrites('development'),
       afterFiles: afterFilesRewrites(),
       fallback: [],
     });
@@ -222,6 +223,13 @@ describe("the website's configuration", () => {
       ...textRewrites(),
       ...identityRewrites(),
     ]);
+  });
+
+  it('shows the front at `/` everywhere but on production, which keeps its holding page', () => {
+    expect(frontRewrites('production')).toEqual([]);
+    for (const environment of ['staging', 'preview', 'development'] as const) {
+      expect(frontRewrites(environment)).toEqual([{ source: '/', destination: '/home' }]);
+    }
   });
 
   it('puts the hand-over first, so every path meets one rewrite', () => {
