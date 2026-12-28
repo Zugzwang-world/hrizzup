@@ -1,3 +1,4 @@
+import type { Lifted } from './hand.ts';
 import type * as Lifting from './lifting.ts';
 import type * as Writing from './writing.ts';
 
@@ -25,4 +26,29 @@ export function withGrip(does: (grip: Grip) => void): void {
       () => there && does(there),
       () => {},
     );
+}
+
+/** Lifts now, or as soon as it is there: a hand that is quicker than the first fetch goes on holding what it took. */
+export function liftWithGrip(lift: (grip: Grip) => Lifted | null): Lifted | null {
+  if (there) return lift(there);
+  let held: Lifted | null = null;
+  let last: Parameters<Lifted['move']> | undefined;
+  let isOver = false;
+  withGrip((one) => {
+    if (isOver) return;
+    held = lift(one);
+    if (last) held?.move(...last);
+  });
+  const end = (how: 'drop' | 'cancel') => () => {
+    isOver = true;
+    held?.[how]();
+  };
+  return {
+    move: (...at) => {
+      last = at;
+      held?.move(...at);
+    },
+    drop: end('drop'),
+    cancel: end('cancel'),
+  };
 }

@@ -19,7 +19,7 @@ import { says } from '@/content/words/studio.ts';
 import { useGuest } from './ai/use-guest.ts';
 import { Bars } from './bars.tsx';
 import { type Chosen, type Desk, DeskContext, type Open } from './desk.ts';
-import { fetchGrip, grip, withGrip } from './grip.ts';
+import { fetchGrip, grip, liftWithGrip, withGrip } from './grip.ts';
 import { hand, type Target } from './hand.ts';
 import type { Guide, Standing as Shown } from './ideas/use-guide.ts';
 import { type Standing, type Start, useDraft } from './open.ts';
@@ -398,7 +398,8 @@ function useHand(
       if (!target.thing || !line.current || !off.current) return null;
       typing.current?.end(true);
       live.current.setOpen(null);
-      return grip()?.lift({ live, line: line.current, off: off.current }, target, x, y) ?? null;
+      const around = { live, line: line.current, off: off.current };
+      return liftWithGrip((one) => one.lift(around, target, x, y));
     };
 
     // Something new is written at once: whoever puts it on the page says so here.
