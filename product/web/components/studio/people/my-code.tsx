@@ -7,11 +7,12 @@ import { Button, IconButton } from '@/components/ui/button.tsx';
 import { Dialog } from '@/components/ui/dialog.tsx';
 import { Icon } from '@/components/ui/icons.tsx';
 import { Qr } from '@/components/ui/qr.tsx';
-import { Empty, Failed, Wait } from '@/components/ui/states.tsx';
+import { Empty, Wait } from '@/components/ui/states.tsx';
 import { toast } from '@/components/ui/toast.ts';
 import { people } from '@/content/words/people.ts';
 import { says } from '@/content/words/studio.ts';
 import { ask } from '../calls.ts';
+import { Lost } from '../lost.tsx';
 import { sendLink } from '../send.ts';
 import styles from './people.module.css';
 
@@ -25,11 +26,11 @@ export function MyCode() {
     kind: Page['kind'];
     address: string | null;
   } | null>(null);
-  const [lost, setLost] = useState(false);
+  const [lost, setLost] = useState('');
   const [sure, setSure] = useState(false);
   const load = useCallback(async (renew = false) => {
     const answer = await ask('meet.code', renew ? { renew: true } : {});
-    setLost(!answer.ok);
+    setLost(answer.ok ? '' : answer.why);
     if (answer.ok) setMine(answer);
     return answer.ok;
   }, []);
@@ -56,7 +57,7 @@ export function MyCode() {
       />
       <main>
         {lost && !mine ? (
-          <Failed happened={says.lost} act={{ says: people.pages.open, do: () => void load() }} />
+          <Lost why={lost} again={() => void load()} />
         ) : !mine ? (
           <Wait says={says.wait} />
         ) : !mine.address ? (

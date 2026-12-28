@@ -1,10 +1,14 @@
-.all {
+.all,
+.choice {
   display: grid;
+  gap: 32px;
+  justify-items: start;
+}
+
+.all {
   max-width: 64rem;
   margin-inline: auto;
   padding: 48px var(--side) 64px;
-  gap: 32px;
-  justify-items: start;
 }
 
 .all h1 {
@@ -13,13 +17,13 @@
   line-height: 1.1;
 }
 
-.all p {
+:is(.all, .choice) p {
   max-width: 34rem;
   margin: 0;
   color: var(--soft);
 }
 
-.all ul {
+:is(.all, .choice) ul {
   display: grid;
   width: 100%;
   margin: 0;
@@ -29,21 +33,21 @@
   list-style: none;
 }
 
-.all li {
+:is(.all, .choice) li {
   position: relative;
   display: grid;
   align-content: start;
   gap: 4px;
 }
 
-.all li a {
+:is(.all, .choice) li :is(a, button) {
   color: inherit;
   font-weight: 700;
   text-decoration: none;
 }
 
 /* All of it leads there, the picture too. */
-.all li a::after {
+:is(.all, .choice) li :is(a, button)::after {
   position: absolute;
   z-index: 1;
   content: "";
@@ -58,7 +62,27 @@
   outline: 1px solid var(--line);
 }
 
-.all small {
+:is(.all, .choice) small {
   color: var(--soft);
   font-size: 0.9375rem;
+}
+
+.choice button {
+  padding: 0;
+  border: 0;
+  background: none;
+  cursor: pointer;
+  font: inherit;
+  font-weight: 700;
+  text-align: start;
+}
+
+.choice li[aria-busy="true"] .look {
+  animation: comes 1.4s ease-in-out infinite alternate;
+}
+
+@keyframes comes {
+  to {
+    opacity: 0.45;
+  }
 }

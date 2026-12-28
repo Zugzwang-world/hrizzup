@@ -1,20 +1,12 @@
 'use client';
 
-import {
-  type ElementRecord,
-  type Files,
-  isOwn,
-  ownRecords,
-  type Page,
-  type Records,
-  type Step,
-} from '@hrizzup/page';
+import { type ElementRecord, type Files, isOwn, ownRecords, type Records } from '@hrizzup/page';
 import { says } from '@/content/words/studio.ts';
 import type { Caller } from '@/lib/studio/call.ts';
 import { type Draft, openDraft } from '@/lib/studio/draft.ts';
 import { browserBox, type Kept } from '@/lib/studio/draft-box.ts';
 import { addSteps } from '@/lib/studio/steps.ts';
-import type { Me, Store } from '@/lib/studio/store.ts';
+import type { Held, Me, Store } from '@/lib/studio/store.ts';
 import type { Start } from '../open.ts';
 import { travelBox } from '../travel-box.ts';
 import { forgetLinks, linksHere } from './links-here.ts';
@@ -52,17 +44,42 @@ function callHere(id: string, start: Start): Caller {
     const brought = (await travelBox().all(id)).map(({ facts }) => [facts.id, facts]);
     return { ...now.files, ...Object.fromEntries(brought) };
   };
+  const held = async (): Promise<Held> => ({
+    row: {
+      ...{ id, sort: 'mine', rev: now.rev, page: now.page, files: await files() },
+      ...{ isKept: false, live: null, started: null, made: '', touched: '' },
+    },
+    files: async (ids) =>
+      Object.fromEntries(
+        Object.values(await files())
+          .filter((one) => ids.includes(one.id))
+          .map((facts) => [
+            facts.id,
+            { id: facts.id, sort: facts.sort, state: 'here', bytes: facts.bytes, facts },
+          ]),
+      ),
+    lines: async () => now.steps,
+    steps: async (numbers) => now.steps.filter((step) => numbers.includes(step.n)),
+    write: async (page, steps) => {
+      const at = new Date().toISOString();
+      const made = steps.map((step, i) => ({ ...step, n: now.rev + i + 1, at }));
+      now = {
+        ...now,
+        page,
+        rev: now.rev + made.length,
+        steps: [...now.steps, ...made].slice(-300),
+      };
+      return null;
+    },
+    since: async (rev) => ({
+      rev: now.rev,
+      files: {},
+      steps: now.steps.filter((step) => step.n > rev),
+    }),
+  });
   const store = {
-    pages: { get: async () => ({ id, page: now.page, rev: now.rev }) },
-    files: { of: files, facts: files },
-    steps: {
-      list: async () => ({ first: start.page, steps: now.steps }),
-      since: async (_: Me, __: string, rev: number) => now.steps.filter((step) => step.n > rev),
-      write: async (_: Me, __: string, rev: number, page: Page, made: Step[]) => {
-        if (rev !== now.rev) return false;
-        now = { ...now, page, rev: rev + made.length, steps: [...now.steps, ...made].slice(-300) };
-        return true;
-      },
+    pages: {
+      hold: async <T>(_: Me, __: string, work: (one: Held) => Promise<T>) => work(await held()),
     },
   } as unknown as Store;
 

@@ -14,9 +14,12 @@ import { ask, type Finding } from '../calls.ts';
 import { Learn } from '../ideas/learn.tsx';
 import { Code } from '../links/code.tsx';
 import { FirstLook, SmallPage } from '../links/small-page.tsx';
+import { NeedsPage } from '../needs-page.tsx';
 import { type Start, usePage } from '../open.ts';
 import { asWord } from '../rooms.tsx';
 import { copyText, sendLink } from '../send.ts';
+import { arrived } from '../travel.ts';
+import { isTrial } from '../try/ids.ts';
 import { AddressField } from './address.tsx';
 import { emptyThings, mend } from './mend.ts';
 import styles from './publish.module.css';
@@ -41,7 +44,7 @@ export function Publish({ id, start, address, signedIn, siteKey, host }: Publish
   const router = useRouter();
   const { draft, page, files } = usePage(id, start);
 
-  const [name, setName] = useState(() => asWord(start.page.name).slice(0, 30));
+  const [name, setName] = useState(() => asWord(start.page.name).replaceAll('-', '_').slice(0, 30));
   const [signed, setSigned] = useState(signedIn);
   const [asks, setAsks] = useState(false);
   const [state, setState] = useState<'still' | 'going' | 'live'>('still');
@@ -65,16 +68,18 @@ export function Publish({ id, start, address, signedIn, siteKey, host }: Publish
       setAsks(true);
       return;
     }
+    if (!draft) return;
     setWrong('');
     setState('going');
-    // What was changed a moment ago goes live too.
-    await draft?.sync();
-    if (draft && draft.live.saved !== 'yes') {
+    // What was changed a moment ago goes live too, and so does a photo that is still on its way.
+    await arrived(id);
+    await draft.sync();
+    if (draft.live.saved !== 'yes') {
       setState('still');
       setWrong(says.lost);
       return;
     }
-    const answer = await ask('page.publish', { id, name });
+    const answer = await ask('page.publish', address ? { id } : { id, name });
     if (answer.ok) {
       setAt(answer.address);
       setState('live');
@@ -91,6 +96,23 @@ export function Publish({ id, start, address, signedIn, siteKey, host }: Publish
     setWrong(answer.says || says.lost);
   };
 
+  if (isTrial(id)) {
+    return (
+      <div className={styles.all}>
+        <header className={styles.head}>
+          <IconButton
+            label={says.toPage}
+            icon={<Icon name="back" />}
+            onClick={() => router.push(studioAt(id))}
+          />
+          <h1>{words.title}</h1>
+        </header>
+        <main className={styles.main}>
+          <NeedsPage />
+        </main>
+      </div>
+    );
+  }
   if (state === 'live' && at) return <Live id={id} page={page} files={files} address={at} />;
   const stopped = findings.some((one) => one.stop) || page.things.length === 0;
 
@@ -161,10 +183,11 @@ export function Publish({ id, start, address, signedIn, siteKey, host }: Publish
                     {act ? (
                       <Button
                         onClick={() => {
-                          draft?.do(act.ops, act.says);
+                          const ref = draft?.do(act.ops, act.says);
+                          if (!ref) return;
                           toast({
                             says: act.says,
-                            act: { says: says.undo, do: () => draft?.undo() },
+                            act: { says: says.undo, do: () => draft?.undo(ref) },
                           });
                         }}
                       >
@@ -203,7 +226,7 @@ export function Publish({ id, start, address, signedIn, siteKey, host }: Publish
           kind="main"
           full
           wait={state === 'going'}
-          disabled={stopped || (!address && (free === false || !name))}
+          disabled={!draft || stopped || (!address && (free === false || !name))}
           onClick={() => void go()}
         >
           {state === 'going' ? words.going : address ? words.again : says.publish}

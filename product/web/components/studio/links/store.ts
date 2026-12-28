@@ -8,8 +8,9 @@ import type { Turned } from './shows.ts';
  */
 export type LinksNow = {
   links: readonly Link[] | null;
-  /** `sending`: on its way. `kept`: the last change stands for everybody. `waits`: no connection, tried again by itself. */
-  state: 'still' | 'sending' | 'kept' | 'waits' | 'wrong';
+  /** `sending`: on its way. `kept`: the last change stands for everybody. `waits`: no connection, tried again by itself. `later`: links
+   * aren't there yet. */
+  state: 'still' | 'sending' | 'kept' | 'waits' | 'wrong' | 'later';
 };
 
 /** `show` and `hide` hold only what was just switched. */
@@ -60,7 +61,13 @@ function makeStore(id: string) {
   const swap = (link: Link) =>
     tell({ links: (now.links ?? []).map((one) => (one.id === link.id ? link : one)) });
 
-  const send = async (link: string) => {
+  const going = new Set<Promise<void>>();
+  const send = (link: string) => {
+    const one = sendNow(link).finally(() => going.delete(one));
+    going.add(one);
+    return one;
+  };
+  const sendNow = async (link: string) => {
     clearTimeout(later.get(link));
     later.delete(link);
     const change = waiting.get(link);
@@ -95,8 +102,13 @@ function makeStore(id: string) {
     const answer = await ask('links.list', { id });
     // Until the server's links speak of what they show and hide, there are none here.
     if (answer.ok && answer.links.every((one) => one.show)) {
-      tell({ links: answer.links.map((link) => put(link, waiting.get(link.id))) });
-    } else if (!now.links) tell({ state: 'waits' });
+      tell({
+        links: answer.links.map((link) => put(link, waiting.get(link.id))),
+        ...(now.links ? {} : { state: 'still' }),
+      });
+    } else if (!now.links) {
+      tell({ state: answer.ok || answer.why === 'not-here' ? 'later' : 'waits' });
+    }
   };
 
   return {
@@ -118,9 +130,10 @@ function makeStore(id: string) {
       );
       if (now.state !== 'sending') tell({ state: 'sending' });
     },
-    /** What still waits goes now: the screen is being left. */
-    hurry() {
+    /** What still waits goes now: the screen is being left, or somebody wants to see what a link really shows. */
+    async hurry(): Promise<void> {
       for (const link of [...waiting.keys()]) void send(link);
+      await Promise.all(going);
     },
     async make(one: { name: string } & Turned) {
       const answer = await ask('links.make', { id, ...one });
@@ -133,7 +146,7 @@ function makeStore(id: string) {
       return answer;
     },
     async throwAway(link: string) {
-      const answer = await ask('links.off', { id, link });
+      const answer = await ask('links.off', { id, link, away: true });
       if (answer.ok) {
         waiting.delete(link);
         tell({ links: (now.links ?? []).filter((one) => one.id !== link) });

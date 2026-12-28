@@ -343,8 +343,10 @@ export const a = {
 
   'files.send': define({
     may: 'owner',
+    asksFirst: true,
     in: z.strictObject({
-      id,
+      /** Null while there is no page yet: the page that is begun next with this file on it takes it. */
+      id: id.nullable(),
       sort: z.enum(['picture', 'cut', 'ink', 'sound', 'model']),
       bytes: z.number().int().min(1),
       type: z.string().max(100),
@@ -363,17 +365,20 @@ export const a = {
       /** Where the browser puts the bytes, with exactly these headers. */
       put: z.object({ url: z.string(), headers: z.record(z.string(), z.string()) }),
     }),
-    async run({ store, me, files: shelf }, input) {
+    async run(context, input) {
+      const { store, files: shelf } = context;
+      const { id: page, sort, bytes, type, file = newId('file') } = input;
+      const { me } = context;
+      const here = page === null ? [] : Object.values((await store.pages.get(me, page)).files);
       if (!shelf) throw isNotHere();
-      if (input.bytes > FILE_BYTES) throw new Refusal('full', 'A file can weigh 20 MB.');
-      const here = Object.values((await store.pages.get(me, input.id)).files);
-      const all = here.reduce((sum, one) => sum + one.bytes, input.bytes);
-      if (all > PERSON_BYTES) {
+      if (bytes > FILE_BYTES) throw new Refusal('full', 'A file can weigh 20 MB.');
+      if (here.reduce((sum, one) => sum + one.bytes, bytes) > PERSON_BYTES) {
         throw new Refusal('full', 'Your files weigh 100 MB together. Take one off first.');
       }
+      // Without a page it belongs to this browser, which gets its secret here if it has none.
+      const whose = page === null ? { ...me, secret: context.own() } : me;
       // Said twice under one name, it is one: the first answer got lost on the way.
-      const { id: page, sort, bytes, type, file = newId('file') } = input;
-      await store.files.add(me, { id: file, page, sort, bytes });
+      await store.files.add(whose, { id: file, page, sort, bytes });
       return { file, put: { url: `/api/studio/put/${file}`, headers: { 'Content-Type': type } } };
     },
   }),

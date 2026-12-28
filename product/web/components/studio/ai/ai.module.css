@@ -188,6 +188,10 @@
   font-size: 0.9375rem;
 }
 
+.different:not([open]) > :not(summary) {
+  display: none;
+}
+
 .different summary {
   min-height: 48px;
   padding-block: 12px;
@@ -195,7 +199,7 @@
   cursor: pointer;
 }
 
-.different ul:not(.wishes) {
+.different[open] > ul:not(.wishes) {
   display: grid;
   margin: 0 0 12px;
   padding: 0 0 0 1.2em;

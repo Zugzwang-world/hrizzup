@@ -158,8 +158,35 @@
 }
 
 .nothing {
-  padding: 48px 24px;
-  text-align: center;
+  max-width: 34rem;
+  padding-bottom: 48px;
+}
+
+/* In a low window, or with very large text, the tools are all there is room for, and "Add" is one of them. */
+@media (max-height: 460px) {
+  .nothing {
+    display: none;
+  }
+}
+@container band (max-width: 10rem) {
+  .nothing {
+    display: none;
+  }
+}
+
+.nothing p {
+  margin: 0 0 16px;
+}
+
+.nothing button {
+  min-height: 48px;
+  padding: 0 20px;
+  border: 1.5px solid currentcolor;
+  background: none;
+  color: inherit;
+  cursor: pointer;
+  font: inherit;
+  font-weight: 600;
 }
 
 /* What is chosen */

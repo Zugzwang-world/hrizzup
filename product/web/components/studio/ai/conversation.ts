@@ -31,12 +31,17 @@ export type Conversation = {
   count: () => Promise<void>;
 };
 
-const all = new Map<string, Conversation>();
+const all = new Map<string, { with: Conversation; on: { draft: Draft } }>();
 
 /** What is said with the free AI, one for each page. It goes on while its drawer is closed. */
 export function conversationOf(draft: Draft): Conversation {
   const there = all.get(draft.id);
-  if (there) return there;
+  // The page was closed and opened again meanwhile: what is said goes on with the draft that is open now.
+  if (there) {
+    there.on.draft = draft;
+    return there.with;
+  }
+  const on = { draft };
   let talk: Talk = { entries: [], busy: null, left: null };
   let id = 0;
   let stop: AbortController | null = null;
@@ -87,7 +92,7 @@ export function conversationOf(draft: Draft): Conversation {
       if (!answer.ok)
         return fault(faultLine(answer.why), answer.why === 'key' ? { signIn: true } : {});
       set({ busy: 'working' });
-      const back = await bringBack(draft, answer.text, words.names.openrouter);
+      const back = await bringBack(on.draft, answer.text, words.names.openrouter);
       if (!back.ok) return fault(studio.lost);
       if (back.steps.length > 0 || back.words) {
         add({
@@ -139,6 +144,6 @@ export function conversationOf(draft: Draft): Conversation {
       set({ left });
     },
   };
-  all.set(draft.id, conversation);
+  all.set(draft.id, { with: conversation, on });
   return conversation;
 }

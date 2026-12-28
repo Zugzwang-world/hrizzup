@@ -8,7 +8,7 @@ import { Drawer } from '@/components/ui/drawer.tsx';
 import { Field } from '@/components/ui/field.tsx';
 import { Icon } from '@/components/ui/icons.tsx';
 import { Pick } from '@/components/ui/pick.tsx';
-import { Failed, Wait } from '@/components/ui/states.tsx';
+import { Wait } from '@/components/ui/states.tsx';
 import { Switch } from '@/components/ui/switch.tsx';
 import { Tabs } from '@/components/ui/tabs.tsx';
 import { toast } from '@/components/ui/toast.ts';
@@ -16,6 +16,7 @@ import { says } from '@/content/words/studio.ts';
 import { studioAt } from '../addresses.ts';
 import type { Link } from '../calls.ts';
 import { dayOf } from '../days.ts';
+import { Lost } from '../lost.tsx';
 import { type Start, usePage } from '../open.ts';
 import { copyText, sendLink } from '../send.ts';
 import { isTrial } from '../try/ids.ts';
@@ -61,7 +62,7 @@ export function Links({ id, start }: { id: string; start: Start }) {
   const now = useSyncExternalStore(store.listen, store.now, store.now);
   useEffect(() => {
     void store.load();
-    const leave = () => store.hurry();
+    const leave = () => void store.hurry();
     window.addEventListener('pagehide', leave);
     window.addEventListener('online', leave);
     return () => {
@@ -123,24 +124,26 @@ export function Links({ id, start }: { id: string; start: Start }) {
                   />
                 ))}
               </ul>
-            ) : now.state === 'waits' ? (
-              <Failed
-                happened={says.lost}
-                act={{ says: says.again, do: () => void store.load() }}
+            ) : now.state !== 'still' ? (
+              <Lost
+                why={now.state === 'later' ? 'not-here' : 'lost'}
+                again={() => void store.load()}
               />
             ) : (
               <Wait says={says.wait} />
             )}
-            <div className={styles.make}>
-              <Button
-                kind="main"
-                full
-                icon={<Icon name="add" size={20} />}
-                onClick={() => setMaking(true)}
-              >
-                {says.links.make}
-              </Button>
-            </div>
+            {now.links && (
+              <div className={styles.make}>
+                <Button
+                  kind="main"
+                  full
+                  icon={<Icon name="add" size={20} />}
+                  onClick={() => setMaking(true)}
+                >
+                  {says.links.make}
+                </Button>
+              </div>
+            )}
           </main>
         </>
       )}
@@ -437,10 +440,13 @@ function OneLink({
           label={says.links.seeShort}
           icon={<Icon name="see" />}
           disabled={!live}
-          onClick={() => {
-            // What the server gives, not what this screen thinks it gives.
-            store.hurry();
-            window.open(link.address, '_blank', 'noopener');
+          onClick={async () => {
+            // What the server gives, not what this screen thinks it gives: the last switch has to be there first.
+            const there = window.open('', '_blank');
+            await store.hurry();
+            if (!there) return window.location.assign(link.address);
+            there.opener = null;
+            there.location.replace(link.address);
           }}
         />
         <IconButton

@@ -7,6 +7,8 @@ export const says = {
   again: 'Try again',
   cantOpen: 'This didn’t open.',
   safe: 'Your page is safe.',
+  later: 'This opens in the next days.',
+  laterSays: 'Your page keeps everything until then.',
   bar: { add: 'Add', look: 'Look', ideas: 'Ideas', ai: 'Your AI', share: 'Share' },
   back: 'Back to Hrizzup',
   undo: 'Undo',
@@ -73,6 +75,7 @@ export const says = {
     links: 'Try how links work',
     noAddress: 'Only to try: this link leads nowhere',
   },
+  wrote: { noLine: 'Took the line off' },
   empty: {
     title: 'An empty page',
     says: 'Put the first thing on it: a photo, a line, a list.',
@@ -172,6 +175,7 @@ export const says = {
     ground: 'What it stands on',
   },
   photo: {
+    lost: 'One photo didn’t arrive. Add it once more.',
     cant: (no: number, others: number) => {
       const which =
         no === 1
@@ -298,6 +302,7 @@ export const says = {
       kept: 'Changed for everybody who has this link',
       waits: 'Not changed yet: no connection. We keep trying.',
       wrong: 'That didn’t work. This is what the link shows now.',
+      later: '',
     },
     whoSees: 'Who sees this?',
     added: 'Shows on your main link. Your private links don’t show it yet.',

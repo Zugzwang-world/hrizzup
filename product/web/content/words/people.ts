@@ -142,11 +142,10 @@ export const people = {
 
   pages: {
     title: 'My pages',
-    none: 'No page yet',
-    noneSays: 'Bring one thing of your own: a photo, a list, a line.',
     make: 'Make a page',
-    /** What a page is called until it has a name. */
-    first: 'My page',
+    beginSays:
+      'Begin with one of these and change anything on it: the words, the photos, the look. It becomes your own page.',
+    making: 'Making it yours',
     live: 'Live',
     notLive: 'Not live yet',
     open: 'Open',

@@ -64,6 +64,8 @@ export type Draft = {
   know(files: Files): void;
   /** Something that has to reach the server before the next steps do, such as the names of new files. */
   before(work: Promise<unknown>): void;
+  /** Something its owner has to hear about this page: it goes where the draft's own lines go. */
+  say(says: string): void;
   on(fn: (news: News) => void): () => void;
   /** Sends what waits, and asks for what is new. */
   sync(): Promise<void>;
@@ -500,6 +502,7 @@ export function openDraft(id: string, tools: Partial<Tools> = {}): Draft {
       known = { ...known, ...files };
       tell({ what: 'page' });
     },
+    say,
     before(work) {
       first++;
       const go = () => {

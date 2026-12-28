@@ -282,6 +282,10 @@ export function memoryStore(folder: string): Store {
       async add(me, { id, page, sort, bytes }) {
         const had = known(me, [id])[id];
         if (had) return had.state;
+        const isTaken = [...pages.values()].some((kept) => kept.files.some((one) => one.id === id));
+        if (isTaken || waiting.has(id)) {
+          throw new Refusal('gone', 'This file is gone. Send it again.');
+        }
         const file: FileRow = { id, sort, bytes, state: 'coming', facts: null };
         if (page === null) {
           waiting.set(id, { secret: me.secret, file });

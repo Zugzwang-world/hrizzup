@@ -2,7 +2,7 @@
 
 import { useEffect, useState, useSyncExternalStore } from 'react';
 import { Button } from '@/components/ui/button.tsx';
-import { Failed, Wait } from '@/components/ui/states.tsx';
+import { Wait } from '@/components/ui/states.tsx';
 import { people } from '@/content/words/people.ts';
 import { says } from '@/content/words/studio.ts';
 import { studioAt } from './addresses.ts';
@@ -12,6 +12,7 @@ import styles from './links/links.module.css';
 import { nameOf, stands } from './links/links.tsx';
 import { countOn } from './links/shows.ts';
 import { linksOf } from './links/store.ts';
+import { Lost } from './lost.tsx';
 import { copyText, sendLink } from './send.ts';
 
 /** "Share": the page's links as they stand, and the way to who sees what. */
@@ -21,8 +22,8 @@ export function Share() {
   const { links, state } = useSyncExternalStore(store.listen, store.now, store.now);
   const [code, setCode] = useState<string | null>(null);
   useEffect(() => void store.load(), [store]);
-  if (!links && state === 'waits') {
-    return <Failed happened={says.lost} act={{ says: says.again, do: () => void store.load() }} />;
+  if (!links && state !== 'still') {
+    return <Lost why={state === 'later' ? 'not-here' : 'lost'} again={() => void store.load()} />;
   }
   if (!links) return <Wait says={says.wait} />;
   const shown = links.find((one) => one.id === code);

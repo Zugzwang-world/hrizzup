@@ -2,11 +2,12 @@
 
 import { useEffect, useSyncExternalStore } from 'react';
 import { Button } from '@/components/ui/button.tsx';
-import { Failed, Wait } from '@/components/ui/states.tsx';
+import { Wait } from '@/components/ui/states.tsx';
 import { Switch } from '@/components/ui/switch.tsx';
 import { says } from '@/content/words/studio.ts';
 import { studioAt } from '../addresses.ts';
 import { useDesk } from '../desk.ts';
+import { Lost } from '../lost.tsx';
 import styles from './links.module.css';
 import { nameOf, stands } from './links.tsx';
 import { seenBy, switchThings } from './shows.ts';
@@ -19,11 +20,13 @@ export function Who({ things }: { things: readonly string[] }) {
   const now = useSyncExternalStore(store.listen, store.now, store.now);
   useEffect(() => {
     void store.load();
-    return () => store.hurry();
+    return () => void store.hurry();
   }, [store]);
   const all = page.things.filter((one) => things.includes(one.id));
-  if (!now.links && now.state === 'waits') {
-    return <Failed happened={says.lost} act={{ says: says.again, do: () => void store.load() }} />;
+  if (!now.links && now.state !== 'still') {
+    return (
+      <Lost why={now.state === 'later' ? 'not-here' : 'lost'} again={() => void store.load()} />
+    );
   }
   if (!now.links) return <Wait says={says.wait} />;
   return (

@@ -72,6 +72,8 @@ export function type(
     node.removeEventListener('blur', blur);
     node.removeEventListener('keydown', key);
     node.removeEventListener('beforeinput', limit);
+    document.removeEventListener('visibilitychange', away);
+    window.removeEventListener('pagehide', away);
     const text = typed(node, lines);
     node.removeAttribute('contenteditable');
     node.removeAttribute('role');
@@ -86,6 +88,10 @@ export function type(
   const blur = () => {
     // The window going to the back takes the focus for a moment and gives it back: that is no end.
     if (document.hasFocus()) end(true);
+  };
+  // A phone may never come back to a page it has put away: what stands there is kept.
+  const away = (event: Event) => {
+    if (event.type === 'pagehide' || document.hidden) end(true);
   };
   const key = (event: KeyboardEvent) => {
     event.stopPropagation();
@@ -110,6 +116,8 @@ export function type(
   node.addEventListener('blur', blur);
   node.addEventListener('keydown', key);
   node.addEventListener('beforeinput', limit);
+  document.addEventListener('visibilitychange', away);
+  window.addEventListener('pagehide', away);
   node.focus({ preventScroll: true });
   caret(node, x, y);
   return { node, end };

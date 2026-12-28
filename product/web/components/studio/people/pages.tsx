@@ -1,17 +1,21 @@
 'use client';
 
-import { emptyPage } from '@hrizzup/page';
 import { useRouter } from 'next/navigation';
 import { useCallback, useEffect, useState } from 'react';
 import { Button, IconButton } from '@/components/ui/button.tsx';
 import { Icon } from '@/components/ui/icons.tsx';
-import { Empty, Failed, Wait } from '@/components/ui/states.tsx';
+import { Wait } from '@/components/ui/states.tsx';
 import { toast } from '@/components/ui/toast.ts';
 import { people } from '@/content/words/people.ts';
 import { says } from '@/content/words/studio.ts';
 import { studioAt } from '../addresses.ts';
 import { ask, type Mine } from '../calls.ts';
 import { whenOf } from '../days.ts';
+import { Lost } from '../lost.tsx';
+import { Poster } from '../try/poster.tsx';
+import { starts } from '../try/starts.ts';
+import tryStyles from '../try/try.module.css';
+import { begin } from './begin.ts';
 import styles from './people.module.css';
 
 const words = people.pages;
@@ -20,42 +24,32 @@ const words = people.pages;
 export function Pages({ here }: { here?: string | null }) {
   const router = useRouter();
   const [pages, setPages] = useState<readonly Mine[] | null>(null);
-  const [lost, setLost] = useState(false);
+  const [lost, setLost] = useState('');
   const load = useCallback(async () => {
     const answer = await ask('page.mine', {});
-    setLost(!answer.ok);
+    setLost(answer.ok ? '' : answer.why);
     if (answer.ok) setPages(answer.pages);
   }, []);
   useEffect(() => void load(), [load]);
-  const [wait, setWait] = useState(false);
-  const make = async () => {
-    setWait(true);
-    const answer = await ask('page.start', { page: emptyPage('person', words.first) });
-    if (answer.ok) return router.push(studioAt(answer.id));
-    setWait(false);
-    toast({ says: answer.says || says.lost, kind: 'wrong' });
-  };
+  const [begins, setBegins] = useState(false);
+  const choosing = begins || pages?.length === 0;
   return (
     <div className={styles.all}>
       <header className={styles.head}>
         <IconButton
           label={says.toPage}
           icon={<Icon name="back" />}
-          onClick={() => router.push('/studio')}
+          onClick={() => (begins ? setBegins(false) : router.push('/studio'))}
         />
-        <h1>{words.title}</h1>
+        <h1>{choosing ? words.make : words.title}</h1>
       </header>
-      <main className={styles.main}>
+      <main className={styles.main} data-wide={choosing || undefined}>
         {lost && !pages ? (
-          <Failed happened={says.lost} act={{ says: words.open, do: () => void load() }} />
+          <Lost why={lost} again={() => void load()} />
         ) : !pages ? (
           <Wait says={says.wait} />
-        ) : pages.length === 0 ? (
-          <Empty
-            title={words.none}
-            says={words.noneSays}
-            act={{ says: words.make, do: () => void make() }}
-          />
+        ) : choosing ? (
+          <Begin />
         ) : (
           <ul className={styles.pages}>
             {pages.map((one) => (
@@ -75,14 +69,48 @@ export function Pages({ here }: { here?: string | null }) {
             ))}
           </ul>
         )}
-        {pages && pages.length > 0 && (
+        {pages && !choosing && (
           <div className={styles.acts}>
-            <Button wait={wait} onClick={() => void make()}>
-              {words.make}
-            </Button>
+            <Button onClick={() => setBegins(true)}>{words.make}</Button>
           </div>
         )}
       </main>
+    </div>
+  );
+}
+
+/** A few good beginnings, each a real page. The one that is tapped becomes this person's own. */
+function Begin() {
+  const router = useRouter();
+  const [wait, setWait] = useState<string | null>(null);
+  const make = async (which: string) => {
+    const start = starts[which];
+    if (!start || wait) return;
+    setWait(which);
+    const answer = await begin(start);
+    if (answer.ok) return router.push(studioAt(answer.id));
+    setWait(null);
+    toast({ says: answer.says || says.lost, kind: 'wrong' });
+  };
+  return (
+    <div className={tryStyles.choice}>
+      <p>{words.beginSays}</p>
+      <ul>
+        {Object.entries(starts).map(([which, { page, files }]) => (
+          <li key={which} aria-busy={wait === which}>
+            <Poster page={page} files={files} />
+            <button
+              type="button"
+              dir="auto"
+              disabled={wait !== null}
+              onClick={() => void make(which)}
+            >
+              {page.things.length > 0 ? page.name : says.trial.empty}
+            </button>
+            <small>{wait === which ? words.making : page.line || says.trial.emptySays}</small>
+          </li>
+        ))}
+      </ul>
     </div>
   );
 }

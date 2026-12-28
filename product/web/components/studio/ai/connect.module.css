@@ -106,6 +106,7 @@
 
 .way li > div {
   display: grid;
+  grid-template-columns: minmax(0, 1fr);
   min-width: 0;
   justify-items: start;
   gap: 12px;

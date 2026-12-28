@@ -39,7 +39,7 @@ export function AddressField({
         spellCheck={false}
         help={free === null ? words.addressHelp : free ? words.free : undefined}
         wrong={free === false ? words.taken : undefined}
-        onChange={(event) => setName(event.target.value.toLowerCase().replace(/[^a-z0-9-]/g, ''))}
+        onChange={(event) => setName(asTyped(event.target.value))}
       />
       {near.length > 0 && (
         <div className={styles.near}>
@@ -53,6 +53,14 @@ export function AddressField({
     </>
   );
 }
+
+/** An address has small letters, digits and single underscores, nothing else. */
+const asTyped = (text: string) =>
+  text
+    .toLowerCase()
+    .replace(/[\s_-]+/g, '_')
+    .replace(/[^a-z0-9_]/g, '')
+    .replace(/^_/, '');
 
 /** Asked a moment after the last letter. */
 function useFree(name: string): { free: boolean | null; near: readonly string[] } {

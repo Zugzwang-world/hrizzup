@@ -1,4 +1,6 @@
-import type { FileFacts, Files } from '@hrizzup/page';
+import type { FileFacts } from '@hrizzup/page';
+import { says } from '@/content/words/studio.ts';
+import type { Draft } from '@/lib/studio/draft.ts';
 import { ask, type No } from './calls.ts';
 import type { Standing } from './open.ts';
 import { isPicture, isSound, type Ready, ready } from './photos.ts';
@@ -40,14 +42,12 @@ const isPassing = (answer: No) => ['lost', 'busy', 'broken'].includes(answer.why
 
 async function untilAnswered<T extends { ok: true }>(
   asking: () => Promise<T | No>,
-  isOver: () => boolean,
-): Promise<T | No | null> {
-  for (let tried = 0; !isOver(); tried++) {
+): Promise<T | No> {
+  for (let tried = 0; ; tried++) {
     const answer = await asking();
     if (answer.ok || !isPassing(answer)) return answer;
     await aWhile(tried);
   }
-  return null;
 }
 
 /** A request that can say how far it has come: `fetch` can't, for what it sends. */
@@ -78,58 +78,87 @@ async function fetched(facts: FileFacts): Promise<void> {
   await image.decode().catch(() => undefined);
 }
 
-async function travel(draft: Standing, { facts, blob }: Ready, say: (line: string) => void) {
-  const { id, small, wide, tall, sort, url } = facts;
-  const box = travelBox();
-  const isOver = () => draft.isClosed;
-  const names = () =>
-    untilAnswered(
-      () =>
-        ask('files.send', {
-          id: draft.id,
-          ...{ file: id, sort, bytes: blob.size, type: blob.type },
-          ...(wide && tall ? { wide, tall } : {}),
-          ...(small ? { small } : {}),
-        }),
-      isOver,
-    );
+type Named = { ok: true; put: { url: string; headers: Record<string, string> } };
 
+type Trip = {
+  /** What the page shows of it until it has arrived. */
+  facts: FileFacts;
+  page: string;
+  /** From here on the server knows its name, so a change may speak of it. */
+  named: Promise<unknown>;
+  end: Promise<{ ok: true; file: FileFacts } | No>;
+};
+
+/** Every file on its way, by its id. A trip belongs to the browser and not to a screen: it goes on whichever screen is open. */
+const trips = new Map<string, Trip>();
+
+function tripOf(page: string, one: Ready): Trip {
+  const there = trips.get(one.facts.id);
+  if (there) return there;
+  const names = () => {
+    const { id, small, wide, tall, sort } = one.facts;
+    return untilAnswered(() =>
+      ask('files.send', {
+        id: page,
+        ...{ file: id, sort, bytes: one.blob.size, type: one.blob.type },
+        ...(wide && tall ? { wide, tall } : {}),
+        ...(small ? { small } : {}),
+      }),
+    );
+  };
   const named = names();
-  draft.before(named);
-  let answer = await named;
-  let done: { ok: true; file: FileFacts } | No | null = null;
+  const trip = { facts: one.facts, page, named, end: travel(page, one, named, names) };
+  trips.set(one.facts.id, trip);
+  return trip;
+}
+
+async function travel(
+  page: string,
+  { facts: { id, url }, blob }: Ready,
+  named: Promise<Named | No>,
+  again: () => Promise<Named | No>,
+): Trip['end'] {
   tell(url, 0);
-  for (let tried = 0; answer?.ok && !isOver(); tried++) {
-    const { put: to } = answer;
-    if (await put(to, blob, (share) => tell(url, share * 0.95))) {
-      done = await untilAnswered(() => ask('files.done', { id: draft.id, file: id }), isOver);
+  let answer = await named;
+  let end: Awaited<Trip['end']> | undefined;
+  for (let tried = 0; answer.ok; tried++) {
+    if (await put(answer.put, blob, (share) => tell(url, share * 0.95))) {
+      end = await untilAnswered(() => ask('files.done', { id: page, file: id }));
       // "gone": it never arrived, whatever the first answer said.
-      if (!done || done.ok || done.why !== 'gone' || tried > 2) break;
+      if (end.ok || end.why !== 'gone' || tried > 2) break;
     }
-    if (isOver()) return;
     await aWhile(tried);
     // An address is only good for a while.
-    answer = await names();
+    answer = await again();
   }
-  if (answer && !answer.ok) done = answer;
-  // The studio was closed: it goes on when it is opened again.
-  if (!done) return;
+  end = answer.ok ? (end as No) : answer;
   tell(url, null);
   // A page to try things on keeps its photos in this browser.
-  if (!done.ok && done.why === 'stays') return;
-  await box.drop(draft.id, id);
-  if (!done.ok) return say(done.says);
-  await fetched(done.file);
-  if (isOver()) return;
-  draft.know({ [id]: done.file });
-  setTimeout(() => URL.revokeObjectURL(url), 10_000);
+  if (!end.ok && end.why === 'stays') return end;
+  await travelBox().drop(page, id);
+  setTimeout(() => {
+    trips.delete(id);
+    URL.revokeObjectURL(url);
+  }, 20_000);
+  return end;
+}
+
+/** The page shows a file while it is on its way, and what became of it once it has arrived. */
+function follow(draft: Standing, { facts, named, end }: Trip): void {
+  draft.know({ [facts.id]: facts });
+  draft.before(named);
+  void end.then(async (done) => {
+    if (done.ok) {
+      await fetched(done.file);
+      draft.know({ [facts.id]: done.file });
+    } else if (done.why !== 'stays') draft.say(done.says || says.photo.lost);
+  });
 }
 
 /** Puts photos and sounds on their way. Gives what the page can show of them right now. `no`: what can't be opened here. */
 export async function bringFiles(
   draft: Standing,
   files: readonly File[],
-  say: (line: string) => void,
 ): Promise<{ brought: FileFacts[]; no: number }> {
   const brought: FileFacts[] = [];
   let no = 0;
@@ -140,24 +169,34 @@ export async function bringFiles(
       no++;
       continue;
     }
-    draft.know({ [one.facts.id]: one.facts });
     await travelBox().keep(draft.id, one);
-    void travel(draft, one, say);
+    follow(draft, tripOf(draft.id, one));
     brought.push(one.facts);
   }
   return { brought, no };
 }
 
-/** Whatever was still on its way when the studio was closed the last time. */
-export async function goOn(draft: Standing, say: (line: string) => void): Promise<void> {
-  const left = await travelBox().all(draft.id);
-  const there: Files = draft.files;
-  const mine: Ready[] = [];
+/**
+ * Whatever is still on its way for this page, also from the last time it was open. Done once the server knows all their names: until
+ * then no change that speaks of them may go out.
+ */
+export async function goOn(draft: Draft): Promise<void> {
+  const [left] = await Promise.all([travelBox().all(draft.id), draft.ready]);
+  const gone: Trip[] = [];
   for (const { facts, blob } of left) {
-    if (there[facts.id]?.url) void travelBox().drop(draft.id, facts.id);
-    else mine.push({ facts: { ...facts, url: URL.createObjectURL(blob) }, blob });
+    const there = trips.get(facts.id);
+    if (!there && draft.files[facts.id]?.url) void travelBox().drop(draft.id, facts.id);
+    else {
+      gone.push(
+        there ?? tripOf(draft.id, { facts: { ...facts, url: URL.createObjectURL(blob) }, blob }),
+      );
+    }
   }
-  if (mine.length === 0) return;
-  draft.know(Object.fromEntries(mine.map(({ facts }) => [facts.id, facts])));
-  for (const one of mine) void travel(draft, one, say);
+  for (const one of gone) follow(draft as Standing, one);
+  await Promise.all(gone.map((one) => one.named));
+}
+
+/** Once nothing of this page is on its way any more, however it ended. */
+export async function arrived(page: string): Promise<void> {
+  await Promise.all([...trips.values()].map((one) => (one.page === page ? one.end : null)));
 }

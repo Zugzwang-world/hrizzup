@@ -14,6 +14,7 @@ import { people } from '@/content/words/people.ts';
 import { says } from '@/content/words/studio.ts';
 import { ask, type Meeting, type Talk } from '../calls.ts';
 import { whenOf } from '../days.ts';
+import { Lost } from '../lost.tsx';
 import type { Start } from '../open.ts';
 import { Met } from './met.tsx';
 import styles from './people.module.css';
@@ -27,11 +28,11 @@ export function Pile({ id, start }: { id: string; start: Start }) {
   const router = useRouter();
   const [talks, setTalks] = useState<readonly Talk[] | null>(null);
   const [meetings, setMeetings] = useState<readonly Meeting[]>([]);
-  const [lost, setLost] = useState(false);
+  const [lost, setLost] = useState('');
 
   const load = useCallback(async () => {
     const answer = await ask('talk.pile', {});
-    setLost(!answer.ok);
+    setLost(answer.ok ? '' : answer.why);
     if (!answer.ok) return;
     setTalks(answer.talks);
     setMeetings(answer.meetings);
@@ -64,7 +65,7 @@ export function Pile({ id, start }: { id: string; start: Start }) {
       </header>
       <main className={styles.main}>
         {lost && talks === null ? (
-          <Failed happened={says.lost} act={{ says: people.pages.open, do: () => void load() }} />
+          <Lost why={lost} again={() => void load()} />
         ) : talks === null ? (
           <Wait says={says.wait} />
         ) : (
@@ -257,7 +258,13 @@ function Words({ text }: { text: string }) {
       </p>
       {to && (
         <>
-          <a ref={away} href={to.href} target="_blank" rel="noopener noreferrer nofollow" hidden>
+          <a
+            ref={away}
+            href={to.href}
+            target="_blank"
+            rel="noopener noreferrer nofollow ugc"
+            hidden
+          >
             {to.host}
           </a>
           <Dialog

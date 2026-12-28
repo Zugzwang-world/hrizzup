@@ -1,6 +1,6 @@
 'use client';
 
-import { type By, bandsOf, type Thing } from '@hrizzup/page';
+import { type By, bandsOf, LIMITS, type Thing } from '@hrizzup/page';
 import {
   lazy,
   Suspense,
@@ -33,7 +33,7 @@ import { Ring } from './ring.tsx';
 import { type Places, places, slide } from './slide.ts';
 import { sourceOf } from './source.ts';
 import styles from './studio.module.css';
-import { bringFiles, goOn, onTheWay } from './travel.ts';
+import { bringFiles, onTheWay } from './travel.ts';
 import { useIncoming } from './use-incoming.ts';
 import './hand.css';
 import './ai/mark.css';
@@ -152,32 +152,35 @@ function AtWork({ draft, openAt, at }: StudioProps & { draft: Standing }) {
       if (act.ops.length === 0) return;
       const at = how.glide ? sheet() : null;
       const before: Places | null = at ? places(at) : null;
+      let ref: string | null = null;
       const does = () => {
         const more: { of?: string; now?: boolean; by?: By } = {};
         if (how.of) more.of = how.of;
         if (how.now) more.now = how.now;
         // What was our idea is never taken for theirs, whoever pressed the button.
         if (how.idea) more.by = { who: 'code', name: 'idea' };
-        draft.do(act.ops, act.says, more);
+        ref = draft.do(act.ops, act.says, more);
       };
       if (at && before) {
         flushSync(does);
         slide(at, before);
       } else does();
-      if (how.undo) toast({ says: how.undo, act: { says: says.undo, do: () => draft.undo() } });
+      const made = ref ?? undefined;
+      if (how.undo && made) {
+        toast({ says: how.undo, act: { says: says.undo, do: () => draft.undo(made) } });
+      }
     },
     [draft, sheet],
   );
 
   const bring = useCallback<Desk['bring']>(
     async (files) => {
-      const { brought, no } = await bringFiles(draft, files, wrong);
+      const { brought, no } = await bringFiles(draft, files);
       if (no > 0) wrong(says.photo.cant(no, brought.length));
       return brought;
     },
     [draft],
   );
-  useEffect(() => void goOn(draft, wrong), [draft]);
   useEffect(() => {
     const line = (url: string, share: number | null) => {
       for (const image of sheet()?.querySelectorAll('img') ?? []) {
@@ -191,9 +194,6 @@ function AtWork({ draft, openAt, at }: StudioProps & { draft: Standing }) {
     };
     return onTheWay(line);
   }, [sheet]);
-  // What the draft has to say itself: a change that couldn't be kept, a page that is gone.
-  useEffect(() => draft.on((news) => news.what === 'says' && wrong(news.says)), [draft]);
-
   // Which links there are is asked once the page stands: adding something says what they show of it.
   useEffect(() => {
     const later = setTimeout(() => void linksOf(draft.id).load(), 1500);
@@ -236,11 +236,20 @@ function AtWork({ draft, openAt, at }: StudioProps & { draft: Standing }) {
   useKeys(live, typing);
   useIncoming(stage, live, line);
 
+  const empty = bandsOf(page, room).length === 0;
   const drawn = useMemo(
-    () => <Sheet page={standing?.page ?? page} room={room} files={files} mode="edit" awake />,
-    [standing, page, room, files],
+    () => (
+      <Sheet
+        page={standing?.page ?? page}
+        room={room}
+        files={files}
+        mode="edit"
+        awake
+        foot={empty ? <Nothing add={() => setOpen({ what: 'add' })} /> : null}
+      />
+    ),
+    [standing, page, room, files, empty, setOpen],
   );
-  const bands = bandsOf(page, room);
 
   return (
     <DeskContext value={desk}>
@@ -258,7 +267,6 @@ function AtWork({ draft, openAt, at }: StudioProps & { draft: Standing }) {
         )}
         <div ref={stage} className={styles.stage} data-stage="" data-view={view}>
           {drawn}
-          {bands.length === 0 && <Nothing />}
           {standing ? (
             <OnPage key={standing.idea.id} stage={stage} standing={standing} guide={guide} />
           ) : (
@@ -287,11 +295,17 @@ function AtWork({ draft, openAt, at }: StudioProps & { draft: Standing }) {
   );
 }
 
-function Nothing() {
+/** A page with nothing on it yet says what could come first. */
+function Nothing({ add }: { add: () => void }) {
   return (
-    <div className={styles.nothing}>
-      <p>{says.empty.says}</p>
-    </div>
+    <section className="hz-band hz-way-one" data-own="">
+      <div className={styles.nothing}>
+        <p>{says.empty.says}</p>
+        <button type="button" onClick={add}>
+          {says.empty.act}
+        </button>
+      </div>
+    </section>
   );
 }
 
@@ -333,6 +347,33 @@ export function writeAt(
     },
   });
   field.closest('[data-thing]')?.setAttribute('data-writing', '');
+}
+
+/** The page's own name and its one line, written where they stand like any other words. */
+function writeName(
+  desk: Desk,
+  typing: { current: Typing | null },
+  field: HTMLElement,
+  x: number,
+  y: number,
+): void {
+  const at = field.dataset.field;
+  if (at !== 'name' && at !== 'line') return;
+  desk.setOpen(null);
+  desk.choose(null);
+  typing.current = type(field, {
+    lines: false,
+    most: LIMITS[at],
+    x,
+    y,
+    onEnd: (text) => {
+      typing.current = null;
+      if (text) desk.step({ ops: [{ do: 'set', at, to: text }], says: `Wrote “${short(text)}”` });
+      else if (text === '' && at === 'line' && desk.draft.page?.line) {
+        desk.step({ ops: [{ do: 'cut', at }], says: says.wrote.noLine });
+      }
+    },
+  });
 }
 
 const isEmpty = (thing: Thing) =>
@@ -385,6 +426,7 @@ function useHand(
           });
         return;
       }
+      if (target.field) return writeName(desk, typing, target.field, x, y);
       const band = target.band?.dataset.band;
       desk.setOpen(null);
       desk.choose(band ? { sort: 'band', id: band } : null);

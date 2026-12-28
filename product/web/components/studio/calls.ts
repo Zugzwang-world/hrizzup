@@ -1,4 +1,5 @@
 import type { FileFacts, Files, Op, Page } from '@hrizzup/page';
+import { says } from '@/content/words/studio.ts';
 import type { Guest } from '@/lib/studio/calls/b.ts';
 import { isTrial } from './try/ids.ts';
 
@@ -91,7 +92,8 @@ export type Calls = {
   'files.send': [
     Pick<FileFacts, 'sort' | 'bytes'> &
       Partial<Pick<FileFacts, 'wide' | 'tall' | 'small'>> & {
-        id: string;
+        /** Null while there is no page yet: the page that is begun next takes it. */
+        id: string | null;
         file: string;
         type: string;
       },
@@ -121,9 +123,11 @@ export type Calls = {
     },
     { link: Link },
   ];
-  'links.off': [{ id: string; link: string }, object];
+  /** With `away` it is gone for good; without, only closed. */
+  'links.off': [{ id: string; link: string; away: true }, object];
   'name.free': [{ name: string }, { free: boolean; others: string[] }];
-  'page.publish': [{ id: string; name: string }, { address: string; v: number }];
+  /** The name is only chosen the first time. */
+  'page.publish': [{ id: string; name?: string }, { address: string; v: number }];
   'page.versions': [{ id: string }, { versions: Version[] }];
   'page.back': [{ id: string; base: number; v: number }, object];
   /** A code for the page that is open here. It stays the same as long as somebody is let in with it. */
@@ -193,6 +197,7 @@ type Asks = <Name extends keyof Calls>(
 ) => Promise<Answer<Calls[Name][1]>>;
 
 const lost: No = { ok: false, why: 'lost', says: '' };
+const later: No = { ok: false, why: 'not-here', says: `${says.later} ${says.laterSays}` };
 
 const overTheLine: Asks = async (name, input) => {
   const body = JSON.stringify(input);
@@ -205,7 +210,10 @@ const overTheLine: Asks = async (name, input) => {
       keepalive: body.length < 60_000,
     });
     const said: unknown = await answer.json();
-    return said && typeof said === 'object' && 'ok' in said ? (said as never) : lost;
+    if (!said || typeof said !== 'object' || !('ok' in said)) return lost;
+    // A part of the builder that isn't there yet says so, and never that the connection is gone.
+    if ('why' in said && said.why === 'not-here') return { ...later };
+    return said as never;
   } catch {
     return lost;
   }

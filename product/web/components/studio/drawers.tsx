@@ -6,7 +6,6 @@ import { ways } from '@/components/sheet/ways.ts';
 import { Button } from '@/components/ui/button.tsx';
 import { Drawer } from '@/components/ui/drawer.tsx';
 import { Pick } from '@/components/ui/pick.tsx';
-import { Empty } from '@/components/ui/states.tsx';
 import { Switch } from '@/components/ui/switch.tsx';
 import { says } from '@/content/words/studio.ts';
 import { ideas } from '@/content/words/studio-ideas.ts';
@@ -30,6 +29,7 @@ import styles from './drawers.module.css';
 import { FactsEdit } from './facts-edit.tsx';
 import fieldStyles from './fields.module.css';
 import { FieldEdit, ThingFields } from './fields.tsx';
+import { NeedsPage } from './needs-page.tsx';
 import { called, recordOf } from './records.ts';
 import { isTrial } from './try/ids.ts';
 import { useWide } from './use-wide.ts';
@@ -150,24 +150,6 @@ export function Drawers() {
 }
 
 /** On a page that is only to try things on: what goes to other people needs one of one's own. */
-/** A page to try things on goes nowhere. How links are made can be tried all the same. */
-function NeedsPage({ links }: { links?: string }) {
-  return (
-    <>
-      <Empty
-        title={says.trial.needs}
-        says={says.trial.needsSays}
-        act={{ says: says.trial.make, href: '/studio/pages' }}
-      />
-      {links && (
-        <Button kind="quiet" full href={links}>
-          {says.trial.links}
-        </Button>
-      )}
-    </>
-  );
-}
-
 /** What is being changed stays in sight: a phone's drawer covers the lower half, so the page moves up as far as it must. */
 function useSight(id: string | undefined) {
   const { sheet } = useDesk();

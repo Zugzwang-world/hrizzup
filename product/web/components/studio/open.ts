@@ -2,8 +2,10 @@
 
 import type { Files, Page } from '@hrizzup/page';
 import { useEffect, useState, useSyncExternalStore } from 'react';
+import { toast } from '@/components/ui/toast.ts';
 import { type Draft, openDraft } from '@/lib/studio/draft.ts';
 import type { Kept } from '@/lib/studio/draft-box.ts';
+import { goOn } from './travel.ts';
 import { isTrial } from './try/ids.ts';
 
 /** What the server hands a screen, so the page stands there at once. */
@@ -17,6 +19,8 @@ export async function open(id: string, start: Start): Promise<Standing> {
   const draft = isTrial(id)
     ? await (await import('./try/here.ts')).openHere(id, start)
     : openDraft(id, { start });
+  // Photos that were still on their way when this page was closed go on first: the changes that wait here may speak of them.
+  draft.before(goOn(draft));
   await draft.ready;
   return draft as Standing;
 }
@@ -36,6 +40,11 @@ export function useDraft(id: string, start: Start): Standing | null {
       });
     };
   }, [id, start]);
+  // What the draft has to say itself: a change that couldn't be kept, a photo that didn't arrive.
+  useEffect(
+    () => draft?.on((news) => news.what === 'says' && toast({ says: news.says, kind: 'wrong' })),
+    [draft],
+  );
   return draft;
 }
 

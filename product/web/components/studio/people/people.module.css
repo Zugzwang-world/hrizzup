@@ -40,6 +40,10 @@
   gap: 32px;
 }
 
+.main[data-wide] {
+  max-width: 64rem;
+}
+
 .main > * {
   min-width: 0;
 }

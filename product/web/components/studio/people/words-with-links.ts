@@ -11,7 +11,7 @@ export function pieces(text: string): Piece[] {
     const said = hit[0].replace(/[.,;:!?)\]]+$/, '');
     let url: URL;
     try {
-      url = new URL(/^https?:/i.test(said) ? said : `https://${said}`);
+      url = new URL(`https://${said.replace(/^https?:\/\//i, '')}`);
     } catch {
       continue;
     }
