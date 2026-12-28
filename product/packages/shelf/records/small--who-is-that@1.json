@@ -154,6 +154,11 @@
    "as": "list",
    "to": "slides",
    "takes": "list",
+   "sorts": [
+    "people",
+    "places",
+    "works"
+   ],
    "least": 1,
    "most": 36,
    "map": {

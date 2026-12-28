@@ -298,6 +298,9 @@
    "as": "photos",
    "to": "people",
    "takes": "pictures",
+   "needs": [
+    "name"
+   ],
    "least": 1,
    "most": 24,
    "map": {

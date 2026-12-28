@@ -247,4 +247,10 @@ export type Card = Pick<
   readonly pours: readonly string[];
   /** How a person's list goes in, as far as choosing needs it. Left out when no list does. */
   readonly lists?: readonly Pick<Recipe, 'as' | 'to' | 'least' | 'most' | 'needs' | 'sorts'>[];
+  /** The same for several of a person's photographs, which have no names yet when they come in. */
+  readonly pictures?: readonly Pick<Recipe, 'as' | 'to' | 'least' | 'most' | 'needs'>[];
+  /** It looks finished with nothing of theirs in it. */
+  readonly whole?: true;
+  /** It has a sign for the owner's name, for so many letters. */
+  readonly sign?: number;
 };

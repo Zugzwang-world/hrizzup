@@ -206,6 +206,9 @@
    "as": "photos",
    "to": "things",
    "takes": "pictures",
+   "needs": [
+    "name"
+   ],
    "least": 2,
    "most": 24,
    "map": {

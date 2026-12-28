@@ -304,6 +304,9 @@
    "as": "photos",
    "to": "floors",
    "takes": "pictures",
+   "needs": [
+    "name"
+   ],
    "least": 2,
    "most": 10,
    "map": {

@@ -182,6 +182,10 @@
    "as": "notes",
    "to": "notes",
    "takes": "list",
+   "sorts": [
+    "wanted",
+    "words"
+   ],
    "least": 1,
    "most": 60,
    "map": {

@@ -168,6 +168,13 @@
    "as": "notes",
    "to": "notes",
    "takes": "list",
+   "sorts": [
+    "wanted",
+    "sale",
+    "works",
+    "days",
+    "places"
+   ],
    "least": 1,
    "most": 10,
    "map": {

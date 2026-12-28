@@ -289,6 +289,11 @@
    "as": "plain",
    "to": "texts",
    "takes": "list",
+   "sorts": [
+    "words",
+    "works",
+    "songs"
+   ],
    "least": 1,
    "most": 40,
    "map": {
@@ -320,6 +325,7 @@
    "least": 2,
    "most": 40,
    "needs": [
+    "name",
     "picture"
    ],
    "map": {

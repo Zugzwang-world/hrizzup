@@ -197,6 +197,12 @@
    "as": "notes",
    "to": "notes",
    "takes": "list",
+   "sorts": [
+    "wanted",
+    "days",
+    "sale",
+    "words"
+   ],
    "least": 1,
    "most": 40,
    "map": {

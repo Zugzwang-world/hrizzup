@@ -205,6 +205,10 @@
    "as": "days",
    "to": "birthdays",
    "takes": "list",
+   "sorts": [
+    "days",
+    "people"
+   ],
    "least": 1,
    "most": 60,
    "map": {
@@ -225,6 +229,9 @@
    "as": "photographs",
    "to": "birthdays",
    "takes": "pictures",
+   "needs": [
+    "name"
+   ],
    "least": 1,
    "most": 24,
    "map": {

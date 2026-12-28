@@ -289,6 +289,9 @@
    "as": "letters",
    "to": "letters",
    "takes": "list",
+   "needs": [
+    "note"
+   ],
    "least": 1,
    "most": 60,
    "map": {

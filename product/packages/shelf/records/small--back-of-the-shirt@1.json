@@ -297,6 +297,9 @@
    "as": "photographs",
    "to": "dates",
    "takes": "pictures",
+   "needs": [
+    "name"
+   ],
    "least": 1,
    "most": 40,
    "map": {

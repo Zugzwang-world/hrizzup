@@ -259,6 +259,10 @@
    "as": "list",
    "to": "walls",
    "takes": "list",
+   "sorts": [
+    "places",
+    "works"
+   ],
    "least": 1,
    "most": 48,
    "map": {

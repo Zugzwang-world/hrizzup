@@ -275,6 +275,9 @@
    "as": "covers",
    "to": "books",
    "takes": "pictures",
+   "needs": [
+    "name"
+   ],
    "least": 1,
    "most": 40,
    "map": {

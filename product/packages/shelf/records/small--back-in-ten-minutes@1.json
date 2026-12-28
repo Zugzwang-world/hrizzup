@@ -318,6 +318,12 @@
    "as": "cards",
    "to": "cards",
    "takes": "list",
+   "sorts": [
+    "sale",
+    "days",
+    "words",
+    "wanted"
+   ],
    "least": 1,
    "most": 12,
    "map": {

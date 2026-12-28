@@ -171,6 +171,9 @@
    "as": "answers",
    "to": "answers",
    "takes": "list",
+   "needs": [
+    "note"
+   ],
    "least": 1,
    "most": 40,
    "map": {

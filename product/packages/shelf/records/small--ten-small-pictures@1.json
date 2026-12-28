@@ -247,6 +247,7 @@
    "least": 5,
    "most": 60,
    "needs": [
+    "name",
     "picture"
    ],
    "map": {

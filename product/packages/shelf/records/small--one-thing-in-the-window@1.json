@@ -184,6 +184,11 @@
    "as": "things",
    "to": "things",
    "takes": "list",
+   "sorts": [
+    "sale",
+    "works",
+    "loves"
+   ],
    "least": 1,
    "most": 31,
    "map": {
