@@ -2,6 +2,7 @@ import { describe, expect, it } from 'vitest';
 import { apart, stepsApart } from './card.ts';
 import { apply } from './fixtures/apply.ts';
 import { PAGES } from './fixtures/pages.ts';
+import { SHELF } from './fixtures/shelf.ts';
 import {
   brief,
   CARDS,
@@ -13,28 +14,10 @@ import {
   order,
   PATTERNS,
   pick,
-  type RecordLike,
-  type ShelfLike,
   see,
   sort,
   tasteOf,
 } from './index.ts';
-
-/** A shelf as lane C's will be: every element, each able to hold a list. */
-const RECORDS: RecordLike[] = [...CARDS.values()].map((card) => ({
-  key: card.id,
-  version: 1,
-  name: card.id.split('/')[1] ?? card.id,
-  says: '',
-  waits: card.waits ?? false,
-  recipes: card.takes.includes('list')
-    ? [{ as: 'rows', from: 'list', into: 'list', least: 1 }]
-    : [],
-}));
-const SHELF: ShelfLike = {
-  all: () => RECORDS,
-  get: (is) => RECORDS.find((record) => record.key === is),
-};
 
 describe('the library', () => {
   it('has a card for every element, each saying what it does and what it lives among', () => {
@@ -57,6 +40,16 @@ describe('picking for a first page', () => {
     expect(music).toBeGreaterThanOrEqual(4);
     expect(a.map((one) => one.is)).not.toEqual(b.map((one) => one.is));
     for (const one of a) expect(CARDS.get(one.is)?.waits).toBeUndefined();
+  });
+
+  it('keeps a piece with bread of its own for somebody with bread, or with pictures', () => {
+    const all = (more: object) =>
+      pick({ kind: 'business', name: 'Bruno', ...more }, SHELF, { n: 99 }).map(({ is }) => is);
+    expect(all({ loves: ['bicycles'] })).not.toContain('small/eleven-left');
+    expect(all({ for: ['fresh bread'] })).toContain('small/eleven-left');
+    const four = ['f_1', 'f_2', 'f_3', 'f_4'];
+    const own = all({ loves: ['bicycles'], files: four });
+    expect(own.length).toBeGreaterThan(all({ loves: ['bicycles'] }).length);
   });
 
   it('knows everyday words', () => {
