@@ -1320,13 +1320,13 @@ describe('a thousand people at once', () => {
     ])();
   };
 
-  // In five groups, so that none of them nears the time a test may take on a busy machine.
-  it.each([0, 200, 400, 600, 800])(
+  // In ten groups, so that none of them nears the time a test may take on a busy machine.
+  it.each(Array.from({ length: 10 }, (_, group) => group * 100))(
     'never leave a page that can’t be shown, from number %i on',
     (first) => {
       const pages = [bakery, musician, empty];
       let did = 0;
-      for (let chain = first; chain < first + 200; chain++) {
+      for (let chain = first; chain < first + 100; chain++) {
         let page = pages[chain % 3] as Page;
         const lines: string[] = [];
         for (let n = 0; n < 10; n++) {
@@ -1360,7 +1360,7 @@ describe('a thousand people at once', () => {
           for (const id of from) if (thing(page, id)) expect(thing(page, id)?.from).toBeDefined();
         }
       }
-      expect(did).toBeGreaterThan(1200);
+      expect(did).toBeGreaterThan(600);
     },
   );
 });
