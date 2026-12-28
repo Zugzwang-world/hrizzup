@@ -34,6 +34,8 @@ function tones(colours: Colours, tone: Tone) {
     : coloursOn([ground, paper, ink, accent, second], tone);
 }
 
+const HAIR = 0.2;
+
 const u = (many: number) => `calc(${many} * var(--u))`;
 /** The size of words: smaller, all together, on a sheet that is very full. */
 const w = (many: number) => `calc(${many} * var(--u) * var(--s, 1))`;
@@ -195,6 +197,8 @@ export function Paper({
           />
         );
       case 'address':
+        // A picture that is only looked at has no code beside it: without an address to read there is nothing to say.
+        if (!link.says && (what === 'share' || what === 'square')) return null;
         return (
           <p key={at} className={styles.address} style={{ ...box, fontSize: w(part.size) }}>
             {part.scan && <span>{print.scan}</span>}
@@ -258,7 +262,9 @@ export function Paper({
         {
           '--u': unit,
           fontFamily: face.family,
-          width: u(size.wide + bleed * 2),
+          // For the knife, a hair wider than its page: rounding never leaves a white line at the edge it may miss.
+          width: bleed > 0 ? `calc(${size.wide + bleed * 2} * var(--u) + ${HAIR}mm)` : u(size.wide),
+          marginRight: bleed > 0 ? `-${HAIR}mm` : undefined,
           height: u(size.tall + bleed * 2),
           padding: u(sheet.edge),
         } as CSSProperties
@@ -311,6 +317,8 @@ function Photo({
       <img
         src={file.sizes?.at(-1)?.[1] ?? file.url}
         alt={shot.alt}
+        // Stands with the first words, on the screen and when the printer asks for the sheet.
+        decoding="sync"
         style={{ maxWidth: u(shot.most) }}
       />
     </div>

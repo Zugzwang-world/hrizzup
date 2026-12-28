@@ -83,13 +83,56 @@ export const samira = example('samira', 'Is looking for a kitchen to run', {
       ],
     },
     {
-      way: 'one',
+      way: 'side',
+      wide: 2,
       ground: { sort: 'plain', is: 'paper' },
       things: [
         {
           is: 'own/list',
           fill: { title: 'Where I’ve been', items: { $from: 'lists/l_was', as: 'own' } },
           look: { as: 'days' },
+        },
+        {
+          is: 'small/the-sampler',
+          fill: {
+            words: {
+              name: 'Samira',
+              alphabet: 'Nobody leaves hungry',
+              needle: 'Bread',
+              far: 'It rises. It doesn’t always stay up.',
+              unpaid: 'Unblocking a sink',
+              there: 'What do you do with yesterday’s rice?',
+            },
+            lines: [
+              {
+                id: 'n_1',
+                what: 'Head cook, a primary school',
+                years: '2019 to now',
+                back: 'The first week I cried in the cold room. Nobody knows, except you.',
+                where: '240 lunches a day',
+                note: 'Ask me about the wall with 41 allergies.',
+                motif: 'apple',
+              },
+              {
+                id: 'n_2',
+                what: 'Second cook, a hospital',
+                years: '2014 to 2019',
+                back: 'Nobody is pleased to be there. You can still make the soup good.',
+                where: 'Without salt',
+                note: 'Ask me what to do instead of salt.',
+                motif: 'heart',
+              },
+              {
+                id: 'n_3',
+                what: 'Everything, my uncle’s café',
+                years: '2009 to 2014',
+                back: 'He paid me in lunch for the first year.',
+                where: 'Where I learned to cook',
+                note: 'Ask me about the sink.',
+                motif: 'cup',
+              },
+            ],
+          },
         },
       ],
     },

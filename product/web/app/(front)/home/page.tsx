@@ -7,6 +7,7 @@ import { Screen } from '@/components/ui/screen.tsx';
 import { Find } from '@/components/wall/find.tsx';
 import { Gift } from '@/components/wall/gift.tsx';
 import { Journey } from '@/components/wall/journey.tsx';
+import { Links } from '@/components/wall/links.tsx';
 import { cover, opening, spans } from '@/components/wall/opening.ts';
 import { Turning } from '@/components/wall/turning.tsx';
 import styles from '@/components/wall/wall.module.css';
@@ -23,7 +24,7 @@ export const metadata: Metadata = { title: { absolute: front.name }, description
  */
 export default async function Home() {
   if (currentEnvironment() === 'production') notFound();
-  const { journey, here, others } = await getWall();
+  const { journey, here, others, links } = await getWall();
   // The first screen turns between three. Below, they come after the others, and not at all once there are enough others.
   const first = here.slice(0, 3);
   const rest = here.slice(3);
@@ -38,9 +39,14 @@ export default async function Home() {
             <>
               <header className={styles.top}>
                 <span className={styles.brand}>{front.name}</span>
-                <Button kind="quiet" href="/studio" prefetch={false}>
-                  {front.have}
-                </Button>
+                <nav className={styles.ways} aria-label={front.name}>
+                  <Button kind="quiet" href="/market" prefetch={false}>
+                    {front.market}
+                  </Button>
+                  <Button kind="quiet" href="/studio" prefetch={false}>
+                    {front.have}
+                  </Button>
+                </nav>
               </header>
               <div className={styles.say}>
                 <h1>{front.title}</h1>
@@ -59,9 +65,7 @@ export default async function Home() {
             id: one.id,
             name: one.page.name,
             example: one.example,
-            window: (
-              <PageWindow one={one} page={opening(one.page, 4)} awake={at === 0} later={at > 0} />
-            ),
+            window: <PageWindow one={one} page={opening(one.page, 4)} later={at > 0} />,
           }))}
         />
 
@@ -99,6 +103,20 @@ export default async function Home() {
                 ),
               }))}
             />
+          </section>
+        )}
+
+        {links && (
+          <section className={styles.part} aria-labelledby="links">
+            <header className={styles.head}>
+              <h2 id="links">{front.links.title}</h2>
+              <p>{front.links.says}</p>
+              <p className={styles.headEnd}>
+                {links.example && <span className={styles.example}>{front.example}</span>}
+                <a href={links.href}>{front.open(links.page.name)}</a>
+              </p>
+            </header>
+            <Links one={links} />
           </section>
         )}
 

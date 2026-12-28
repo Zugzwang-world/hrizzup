@@ -1,5 +1,6 @@
 'use client';
 
+import { LIMITS } from '@hrizzup/page';
 import { type ChangeEvent, useEffect, useId, useRef, useState } from 'react';
 import { Button } from '@/components/ui/button.tsx';
 import { Field } from '@/components/ui/field.tsx';
@@ -190,7 +191,7 @@ function Some({
   const single = ask.most === 1;
   const full = !single && ask.most !== undefined && picked.length + own.length >= ask.most;
   const add = () => {
-    const word = typed.trim();
+    const word = typed.trim().replace(/\s+/g, ' ');
     setTyped('');
     if (!word || full) return;
     // Typing what stands there already chooses it.
@@ -229,18 +230,21 @@ function Some({
       />
       {ask.own && !full && (
         <div className={styles.add}>
-          <Field
+          <TextArea
             label={start.own}
             name={`${ask.id}-own`}
-            maxLength={40}
+            // One word or a whole sentence: the field grows with it, and says when there is little room left.
+            rows={1}
+            most={LIMITS.said}
             enterKeyHint="done"
             value={typed}
             onChange={(event) => setTyped(event.target.value)}
             onKeyDown={(event) => {
-              // Enter adds the word; on an empty field it goes on, as everywhere else.
-              if (event.key !== 'Enter' || event.nativeEvent.isComposing || !typed.trim()) return;
+              // Enter adds it; on an empty field it goes on, as everywhere else.
+              if (event.key !== 'Enter' || event.nativeEvent.isComposing) return;
               event.preventDefault();
-              add();
+              if (typed.trim()) add();
+              else event.currentTarget.form?.requestSubmit();
             }}
             onFocus={() => {
               typing.current = true;

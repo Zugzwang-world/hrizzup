@@ -1,7 +1,7 @@
 'use client';
 
 import { useSearchParams } from 'next/navigation';
-import { type ReactNode, Suspense, useMemo } from 'react';
+import { type ReactNode, Suspense, useLayoutEffect, useMemo, useState } from 'react';
 import { lists, market, phrase } from '@/content/words/market.ts';
 import styles from './market.module.css';
 import { Sentence } from './sentence.tsx';
@@ -18,7 +18,7 @@ import {
 } from './ware.ts';
 
 /** What the address asks for, as far as the shelves know the words. */
-function readWish(asked: URLSearchParams | ReturnType<typeof useSearchParams>): Wish {
+function readWish(asked: URLSearchParams): Wish {
   const wish: Wish = {};
   for (const part of PARTS) {
     const word = asked.get(part);
@@ -45,17 +45,27 @@ type Props = {
  * stand there as they were put (`children`). What is chosen stands in the address, so Back works and a shelf can be sent to a friend.
  */
 export function Shelves(props: Props) {
+  const [asked, setAsked] = useState('');
+  const wish = useMemo(() => readWish(new URLSearchParams(asked)), [asked]);
+  const change = (next: Wish) => window.history.pushState(null, '', addressOf(next));
   return (
-    <Suspense fallback={<Shown {...props} wish={{}} onChange={() => undefined} />}>
-      <InTheAddress {...props} />
-    </Suspense>
+    <>
+      <Shown {...props} wish={wish} onChange={change} />
+      <Suspense>
+        <Address onAsk={setAsked} />
+      </Suspense>
+    </>
   );
 }
 
-function InTheAddress(props: Props) {
-  const wish = readWish(useSearchParams());
-  const change = (next: Wish) => window.history.pushState(null, '', addressOf(next));
-  return <Shown {...props} wish={wish} onChange={change} />;
+/**
+ * Listens to the address. It stands beside the shelves and not round them: the server doesn't know what the address asks, so
+ * whatever reads it is drawn anew in the browser, and that would be every picture on the page.
+ */
+function Address({ onAsk }: { onAsk: (asked: string) => void }) {
+  const asked = useSearchParams().toString();
+  useLayoutEffect(() => onAsk(asked), [asked, onAsk]);
+  return null;
 }
 
 /** The sentence, and under it what it found. */

@@ -496,6 +496,10 @@ html:has(.hz-large[open]) {
   letter-spacing: -0.02em;
   text-wrap: balance;
 }
+/* The letters reach below their line, the larger the further: a line of small words stays clear of them. */
+.hz-title :is(h1, h2):not(:last-child) {
+  margin-bottom: 0.24em;
+}
 .hz-title p {
   max-width: 34rem;
   margin-top: 0.7em;

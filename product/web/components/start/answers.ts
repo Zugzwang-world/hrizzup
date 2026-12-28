@@ -26,9 +26,10 @@ export type Ran = {
 
 /** What the photo is called while it only lies on this device. */
 export const PHOTO = 'f_photo00000000000';
-/** The letters one choice or one word of somebody's own may have, a few words of theirs, and an address. */
-const ONE = 80;
+/** The letters a few words of theirs may have, and an address. */
 const WORDS = 600;
+/** The letters a thing somebody loves may have. Longer, they wrote a sentence, and it is read as one instead of standing in a list. */
+const THING = 60;
 const LINK = 2000;
 
 /** What somebody typed as a page can hold it: no broken letters, no longer than there is room for, never cut inside a letter. */
@@ -52,7 +53,7 @@ function lines(way: Way, id: string, given: Given | undefined): Omit<Told, 'ask'
       return choice ? [{ line: choice.says, choice: one }] : [];
     }),
     ...(given?.own ?? []).flatMap((own) => {
-      const line = tidy(own, ONE);
+      const line = tidy(own, LIMITS.said);
       return line ? [{ line, own }] : [];
     }),
   ];
@@ -103,6 +104,18 @@ function outcome(way: Way, givens: Givens, passed: readonly string[]): Result | 
   return best && near(best) > 0 ? best : null;
 }
 
+/** Whoever answers "What do you love?" with a sentence has told us something in their own words: there it goes, as long as there is room. */
+function asWords(answers: Answers): Pick<Answers, 'loves' | 'words'> {
+  const loves: string[] = [];
+  let { words } = answers;
+  for (const love of answers.loves) {
+    const more = words ? `${words}\n\n${love}` : love;
+    if (love.length > THING && more.length <= WORDS) words = more;
+    else loves.push(love);
+  }
+  return words ? { loves, words } : { loves };
+}
+
 /** What a way's answers come to. Only the questions somebody passed count: an answer on a road not taken stays asleep. */
 export function run(way: Way, givens: Givens): Ran {
   const passed = route(way, givens);
@@ -140,7 +153,12 @@ export function run(way: Way, givens: Givens): Ran {
     }
   }
   if (from) answers.gift = { to: answers.name, from };
-  return { answers, files, told, result: outcome(way, givens, passed) };
+  return {
+    answers: { ...answers, ...asWords(answers) },
+    files,
+    told,
+    result: outcome(way, givens, passed),
+  };
 }
 
 /** Takes back one thing we understood. */

@@ -32,6 +32,7 @@ export function ToPrint({
   link,
   meet,
   shelf,
+  sorts = SORTS,
   onMake,
 }: {
   /** The page as this link shows it. */
@@ -42,6 +43,8 @@ export function ToPrint({
   meet?: Printed;
   /** The records of its elements, so what is listed in them can be printed too. */
   shelf?: Records;
+  /** Which there are to choose from. */
+  sorts?: readonly Sort[];
   onMake: (wanted: Wanted, as: 'pdf' | 'picture') => Promise<void> | void;
 }) {
   const [sort, setSort] = useState<Sort>('flyer');
@@ -78,7 +81,7 @@ export function ToPrint({
     <div className={styles.choose}>
       <Tabs
         label={print.title}
-        items={SORTS.map((id) => ({ id, says: print.sorts[id] }))}
+        items={sorts.map((id) => ({ id, says: print.sorts[id] }))}
         value={sort}
         onChange={(id) => setSort(id as Sort)}
       />
@@ -96,6 +99,7 @@ export function ToPrint({
             <Lies {...drawn} sheet={share(matter, 'square', n)} what="square" />
           </>
         )}
+        <p className={styles.long}>{print.long}</p>
       </div>
       <div className={styles.turns}>
         <Button kind="quiet" onClick={() => turn(-1)} disabled={n === 0}>

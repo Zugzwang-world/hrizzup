@@ -8,6 +8,20 @@
   size: 91mm 61mm;
   margin: 0;
 }
+/* The name of the sheet for whoever hears the screen: no part of the paper. */
+.says {
+  position: absolute;
+  width: 1px;
+  height: 1px;
+  overflow: hidden;
+  clip-path: inset(50%);
+  white-space: nowrap;
+}
+@media print {
+  .says {
+    display: none;
+  }
+}
 .sheets {
   display: flex;
   flex-direction: column;
@@ -38,11 +52,6 @@
   background: 0 0 / 100% 100% no-repeat;
   print-color-adjust: exact;
 }
-/* a hair wider than its page, so rounding never leaves a white line at the edge the knife may miss */
-.sheets[data-what="card"] > section {
-  margin-right: -0.2mm;
-  border-right: 0.2mm solid transparent;
-}
 
 /* The screen that chooses: the sheets lie on it as paper lies on a table */
 
@@ -67,6 +76,13 @@
 }
 .lies[data-what="share"] {
   width: min(100%, 36rem);
+}
+.long {
+  display: none;
+  max-width: 24rem;
+}
+.lies:has([data-over]) ~ .long {
+  display: block;
 }
 .turns,
 .gets {

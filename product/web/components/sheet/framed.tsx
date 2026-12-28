@@ -1,13 +1,14 @@
 'use client';
 
-import { useContext } from 'react';
-import { FrameOf, type FrameOfProps, Frames } from '@/components/frame/index.ts';
-import { AroundElements } from './around.ts';
+import { lazy } from 'react';
+import type { FrameOfProps } from '@/components/frame/index.ts';
 
-/** One element in its frame. It comes only with a page that has an element on it. */
+/**
+ * The browser fetches the frame, its door and the shelf only once an element is there to run. Asked for from here and not from the
+ * server's side, because whatever a page's server code can reach is sent with the page, used or not.
+ */
+const InFrame = lazy(() => import('./in-frame.tsx'));
+
 export default function Framed(props: FrameOfProps) {
-  const around = useContext(AroundElements);
-  const frame = <FrameOf {...props} />;
-  // Whoever shows a page to visitors has laid their own `Frames` round it already.
-  return around ? <Frames {...around}>{frame}</Frames> : frame;
+  return <InFrame {...props} />;
 }

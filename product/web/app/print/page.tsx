@@ -1,4 +1,5 @@
 import { shown } from '@hrizzup/page';
+import { shelf } from '@hrizzup/shelf/all';
 import type { Metadata } from 'next';
 import { notFound } from 'next/navigation';
 import { found } from '@/components/print/find.ts';
@@ -29,7 +30,7 @@ export default async function Prints({
         <p>{print.example(one.page.name)}</p>
         <Try
           word={one.word}
-          page={shown(one.page, { shows: { hide: [], rooms: null } })}
+          page={shown(one.page, { show: [], hide: [], news: 'show' }, shelf)}
           files={one.files}
         />
       </main>

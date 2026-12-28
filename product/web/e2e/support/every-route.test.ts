@@ -27,6 +27,7 @@ const NEVER = {
   ],
   'Takes a file from its owner and answers only its id': ['api/studio/put/[file]/route.ts'],
   'Hrizzup’s own words, the same for everybody, and our made-up example pages': [
+    '(front)/home/[page]/[link]/page.tsx',
     '(front)/home/[page]/page.tsx',
     '(front)/home/page.tsx',
     '(front)/sandbox/ui/page.tsx',
@@ -38,9 +39,14 @@ const NEVER = {
     'docs/[guide]/page.tsx',
     'docs/calls/[id]/page.tsx',
     'docs/page.tsx',
+    'files/example/[name]/route.ts',
     'icon.svg',
     'llms.txt/route.ts',
+    'market/[kind]/[slug]/page.tsx',
+    'market/page.tsx',
     'page.tsx',
+    'print/[what]/page.tsx',
+    'print/page.tsx',
     'privacy/page.tsx',
     'robots.ts',
     'sandbox/elements/[category]/[slug]/[version]/page.tsx',
@@ -68,6 +74,7 @@ const NEVER = {
   ],
   'The studio, where everybody works on what is theirs: it asks the calls, which refuse everybody else':
     [
+      'market/give/page.tsx',
       'studio/ai/page.tsx',
       'studio/code/page.tsx',
       'studio/give/page.tsx',

@@ -14,6 +14,7 @@ export function Pages({ pages }: { pages: readonly WallPage[] }) {
           <PageWindow
             one={{ ...one, href: hrefOf({ kind: 'page', slug: one.id }) }}
             page={opening(one.page, 2)}
+            awake={false}
             later
           />
           <span className={styles.name}>

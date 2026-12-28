@@ -52,7 +52,8 @@ test('the marketplace · one thing runs, with the words of whoever looks at it',
   });
   await tab.goto('/market/element/take-one');
   await expect(tab.getByRole('button', { name: 'Put it on my page' })).toBeInViewport();
-  await tab.mouse.wheel(0, 40);
+  // Somebody scrolls: Safari's engine has no wheel on a phone.
+  await tab.evaluate(() => window.scrollBy(0, 40));
   const thing = tab.locator('[data-is="small/take-one"] iframe').contentFrame();
   await expect(thing.getByText('Kitchen chair').first()).toBeAttached({ timeout: 15_000 });
   // Looking puts nothing anywhere.

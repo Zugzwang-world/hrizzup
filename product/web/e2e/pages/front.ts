@@ -15,6 +15,14 @@ export const frontPages: readonly Page[] = [
     budget: 'standard',
     absentOn: ['production'],
   },
+  // One page through one of its links.
+  {
+    route: '/home/[page]/[link]',
+    name: 'front-example-link',
+    path: '/home/mika/band',
+    budget: 'standard',
+    absentOn: ['production'],
+  },
   { route: '/start', name: 'start', path: '/start', budget: 'standard', absentOn: ['production'] },
   {
     route: '/start/[way]',

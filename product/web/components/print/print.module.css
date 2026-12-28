@@ -53,6 +53,11 @@
 .columns[data-across="start"] {
   align-items: flex-start;
 }
+/* Beside something else a name of one long word breaks, before it pushes the address off the sheet. */
+.columns > p:not(.address) {
+  min-width: 0;
+  overflow-wrap: anywhere;
+}
 
 .rows[data-tone],
 .columns[data-tone] {

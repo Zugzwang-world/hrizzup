@@ -1,6 +1,5 @@
 'use client';
 
-import { contrast, type Hex, READABLE } from '@hrizzup/core';
 import {
   type FileFacts,
   type Files,
@@ -9,12 +8,12 @@ import {
   resolve,
   type Thing,
 } from '@hrizzup/page';
-import { type ElementRecord, stillAt } from '@hrizzup/shelf';
-import { type CSSProperties, type Ref, useEffect, useImperativeHandle, useRef } from 'react';
-import { preload } from 'react-dom';
+import type { ElementRecord } from '@hrizzup/shelf';
+import { type Ref, useEffect, useImperativeHandle, useRef } from 'react';
 import type { Now, Spot } from './door.ts';
 import css from './frame.module.css';
 import { type LiveTo, live } from './live.ts';
+import { Standing } from './still.tsx';
 import { handOver } from './take.ts';
 
 export type FrameHandle = {
@@ -50,10 +49,6 @@ export type FrameProps = Omit<LiveTo, 'onTake'> & {
   base?: string;
   ref?: Ref<FrameHandle>;
 };
-
-const NARROW = 0.6;
-const WIDE = 1.778;
-const TURN = 640;
 
 /** One element on a page: its still first, then itself, in a sealed frame. */
 export function Frame(props: FrameProps) {
@@ -164,40 +159,10 @@ export function Frame(props: FrameProps) {
     first: (on) => running.current?.eager(on),
   }));
 
-  const { size = {}, front } = record;
-  const turn = size.turn ?? TURN;
-  const fills = props.fills || view === 'full';
-  /** It says how tall it is, unless it fills its band or the whole window. */
-  const says = !fills && (!record.small || size.page === true);
-  const classes = [
-    css.holder,
-    says && css.says,
-    record.clear && css.clear,
-    fills && css.fills,
-    touch && css.touch,
-  ];
-  const style = {
-    '--narrow': size.narrow ?? NARROW,
-    '--wide': size.wide ?? WIDE,
-    ...(size.most ? { '--most': `${size.most}px` } : {}),
-    ...(front?.tall
-      ? { '--tall-phone': `${front.tall.phone}px`, '--tall-laptop': `${front.tall.laptop}px` }
-      : {}),
-  } as CSSProperties;
-
   return (
-    <div className={classes.filter(Boolean).join(' ')} style={style} data-is={record.key}>
-      <div className={`${css.box} ${css[`turn${turn}`] ?? ''}`} ref={box}>
-        <Still
-          name={record.name}
-          narrow={view === 'full' ? null : (still ?? stillAt(record, 0, base))}
-          wide={view === 'full' ? null : (still ?? stillAt(record, turn, base))}
-          colours={{ background: paper, color: readableOn(paper, ink) }}
-          {...{ turn, first }}
-        />
-        <div className={css.host} ref={host} />
-      </div>
-    </div>
+    <Standing {...{ record, page, view, still, first, touch, base, box }} fills={props.fills}>
+      <div className={css.host} ref={host} />
+    </Standing>
   );
 }
 
@@ -205,70 +170,6 @@ export function Frame(props: FrameProps) {
 function asStill(box: HTMLElement | null) {
   box?.removeAttribute('data-live');
   box?.style.removeProperty('--tall-now');
-}
-
-type StillProps = {
-  name: string;
-  narrow: string | null;
-  wide: string | null;
-  colours: { background: string; color: string };
-  turn: number;
-  first?: boolean | undefined;
-};
-
-/**
- * What stands there before the element does, and without any script: its photograph, or, when there is none, its name on the page's
- * own paper. Stills are ours, made in the sizes they are shown in, so the image service has nothing to add.
- */
-function Still({ name, narrow, wide, colours, turn, first }: StillProps) {
-  if (!narrow) {
-    return (
-      <p className={css.stand} style={colours}>
-        {name}
-      </p>
-    );
-  }
-  const now = first ? { fetchPriority: 'high' as const } : {};
-  if (!wide || wide === narrow) {
-    return (
-      // biome-ignore lint/performance/noImgElement: see above
-      <img
-        className={css.still}
-        src={narrow}
-        alt={name}
-        loading={first ? 'eager' : 'lazy'}
-        decoding="async"
-        {...now}
-      />
-    );
-  }
-  // Which of the two shows hangs on the box, which only the styles know, and a browser fetches a lazy one only when it shows. On the
-  // first screen the window's width tells it early enough.
-  if (first) {
-    const early = { as: 'image', fetchPriority: 'high' } as const;
-    preload(narrow, { ...early, media: `(max-width: ${turn - 0.02}px)` });
-    preload(wide, { ...early, media: `(min-width: ${turn}px)` });
-  }
-  return [[narrow, css.onlyNarrow] as const, [wide, css.onlyWide] as const].map(([src, only]) => (
-    // biome-ignore lint/performance/noImgElement: see above
-    <img
-      key={src}
-      className={`${css.still} ${only}`}
-      src={src}
-      alt={name}
-      loading="lazy"
-      decoding="async"
-      {...now}
-    />
-  ));
-}
-
-/** The page's own ink where it can be read on this paper, otherwise black or white. */
-function readableOn(paper: string, ink: string): string {
-  // a colour nobody can work with is no reason to lose the page
-  if (![paper, ink].every((one) => /^#[0-9a-f]{6}$/i.test(one))) return ink;
-  const reads = (colour: string) => contrast(colour as Hex, paper as Hex) >= READABLE;
-  return reads(ink) ? ink : reads('#000000') ? '#000000' : '#ffffff';
 }
 
 /** Only the files this one element shows: it never learns of the others. */

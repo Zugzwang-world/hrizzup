@@ -5,6 +5,8 @@ export const LIMITS = {
   line: 200,
   says: 80,
   title: 120,
+  /** One answer in somebody's own words: what they love, what their page is for. Room for a sentence. */
+  said: 120,
   /** How many. */
   for: 3,
   loves: 12,

@@ -179,6 +179,24 @@ describe('three first pages', () => {
     }
   });
 
+  it('say a whole sentence of theirs whole, once, and as words, not as one more thing in a list', async () => {
+    const said =
+      'I mend bicycles in a small yard, and I love old maps and the people who drew them';
+    const theirs = run(plain, {
+      kind: { picked: ['person'] },
+      name: { typed: 'Mira' },
+      loves: { picked: ['chess'], own: [said] },
+      thing: { picked: ['nothing'] },
+    });
+    expect(theirs.told.map(({ line }) => line)).toContain(said);
+    expect(theirs.answers).toMatchObject({ loves: ['Chess'], words: said });
+    for (const page of await firstPages(theirs.answers, {}, 0)) {
+      const whole = JSON.stringify([page.lists, page.line, page.things.map(({ fill }) => fill)]);
+      expect(whole.split(said)).toHaveLength(2);
+      expect(check(page, shelf).filter(({ stop }) => stop)).toEqual([]);
+    }
+  });
+
   // Everything that can be tapped, and the longest and oddest that can be typed.
   const long = `${'Mira \u{1F41D}'.repeat(40)}\u0000\uD83D`;
   const most: Given = {
@@ -208,7 +226,11 @@ describe('three first pages', () => {
       );
       const ran = run(way, givens);
       const asked = route(way, givens).some((id) => id === 'loves' || id === 'about');
-      expect(ran.answers.loves).toHaveLength(asked ? 12 : 0);
+      // A sentence among what they love is read as their own words, while there is room.
+      const spoken = ran.told
+        .filter(({ ask }) => ask === 'loves' || ask === 'about')
+        .filter(({ line }) => ran.answers.words?.includes(line));
+      expect(ran.answers.loves).toHaveLength(asked ? 12 - spoken.length : 0);
       expect(ran.answers.name).toMatch(/^Mira/);
       expect(answersSchema.safeParse({ told: {}, ...ran.answers, files: [] }).error).toBe(
         undefined,

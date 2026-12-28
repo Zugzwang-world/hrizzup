@@ -89,8 +89,8 @@ export const lookSchema = z.strictObject({
 }) satisfies z.ZodType<Look>;
 
 export const factsSchema = z.strictObject({
-  for: z.array(words(80, 1)).max(LIMITS.for).optional(),
-  loves: z.array(words(80, 1)).max(LIMITS.loves).optional(),
+  for: z.array(words(LIMITS.said, 1)).max(LIMITS.for).optional(),
+  loves: z.array(words(LIMITS.said, 1)).max(LIMITS.loves).optional(),
   hours: z
     .strictObject({
       zone: words(60, 1),

@@ -75,16 +75,36 @@ export const behindTheStation = example('behind-the-station', 'A football club t
       ground: { sort: 'plain', is: 'accent' },
       things: [
         {
-          is: 'own/title',
-          fill: { text: 'We’re looking for a goalkeeper.' },
-          look: { size: 'big' },
-        },
-        {
           is: 'own/words',
           fill: {
             text: 'You need two hands. We have gloves.\n\nOurs moved to Portugal in September. He sends a card after every game. He says he isn’t reading the scores, but he is.',
           },
           look: { as: 'lead' },
+        },
+        {
+          is: 'small/tear-one-off',
+          fill: {
+            notes: [
+              {
+                id: 'n_1',
+                head: 'GOALKEEPER WANTED',
+                text: 'Two hands are enough. We have gloves. Tuesdays at seven, Saturdays till it’s over.',
+                strip: 'Goalkeeper, Tuesday, 7 pm',
+              },
+              {
+                id: 'n_2',
+                head: 'ORANGES',
+                text: 'Somebody who cuts them at half time. You needn’t like football.',
+                strip: 'Oranges, Saturday',
+              },
+            ],
+            back: {
+              head: 'STILL READING?',
+              text: 'Then you have patience. That’s most of goalkeeping.',
+              strip: 'I have patience',
+            },
+            words: { hello: 'Hello. I have two hands.' },
+          },
         },
       ],
     },

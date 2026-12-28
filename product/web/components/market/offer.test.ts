@@ -1,9 +1,10 @@
 import { emptyPage, type Page, shown } from '@hrizzup/page';
+import { shelf } from '@hrizzup/shelf/all';
 import { describe, expect, it } from 'vitest';
 import { examples } from '@/examples/index.ts';
 import { lookAlone, onNobody, ownPages } from './offer.ts';
 
-const all = { shows: { hide: [], rooms: null } };
+const all = { show: [], hide: [], news: 'show' } as const;
 
 describe('what goes along when a look is given away', () => {
   it('shows the look, and not one word or picture of its owner’s', () => {
@@ -13,7 +14,7 @@ describe('what goes along when a look is given away', () => {
       expect(given.look.colours).toEqual(page.look.colours);
       expect(said).not.toContain(page.name);
       expect(said).not.toContain('f_');
-      expect(shown(given, all).things).toHaveLength(3);
+      expect(shown(given, all, shelf).things).toHaveLength(3);
     }
   });
 
