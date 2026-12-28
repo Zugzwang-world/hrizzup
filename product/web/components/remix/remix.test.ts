@@ -1,20 +1,17 @@
-import { existsSync } from 'node:fs';
+import { existsSync, readFileSync } from 'node:fs';
 import { contrast, dress, GROUND_NAMES, type Look } from '@hrizzup/remix';
 import { createElement } from 'react';
 import { renderToStaticMarkup } from 'react-dom/server';
-import { describe, expect, it, vi } from 'vitest';
+import { describe, expect, it } from 'vitest';
+import { GROUND_ART } from './art.ts';
+import { groundStyle, lookStyle } from './ground.ts';
+import { Letters, lettersOf } from './letters.tsx';
+import { FACES, fetchFace, HAND_FACES } from './type.ts';
 
-// next/font is a compiler's job; outside of Next.js its name is enough
-vi.mock('next/font/local', () => ({
-  default: (from: { src: string | { path: string }[] }) => ({
-    style: { fontFamily: typeof from.src === 'string' ? from.src : from.src[0]?.path },
-  }),
-}));
-
-const { GROUND_ART } = await import('./art.ts');
-const { groundStyle, lookStyle } = await import('./ground.ts');
-const { Letters, lettersOf } = await import('./letters.tsx');
-const { FACES, HAND_FACES } = await import('./type.ts');
+function SetInRound() {
+  fetchFace(FACES.round);
+  return createElement('p', null, 'Hello');
+}
 
 const LOOK: Look = {
   ground: { sort: 'paper', is: 'fine' },
@@ -81,10 +78,33 @@ describe('a title on a page', () => {
 });
 
 describe('grounds and typefaces', () => {
-  it('has a picture for every ground, and a file for every face', () => {
+  it('has a picture for every ground', () => {
     expect(Object.keys(GROUND_ART).sort()).toEqual([...GROUND_NAMES].sort());
-    for (const { family } of [...Object.values(FACES), ...Object.values(HAND_FACES)])
-      expect(existsSync(new URL(family, import.meta.url)), family).toBe(true);
+  });
+
+  it('has the files of every face, each declared under the name it is used by', () => {
+    const declared = readFileSync(new URL('./type.css', import.meta.url), 'utf8');
+    const blocks = declared.split('@font-face').slice(1);
+    for (const { family, files } of [...Object.values(FACES), ...Object.values(HAND_FACES)]) {
+      const [own, next] = [...family.matchAll(/'(hz [^']+)'/g)].map(([, name]) => name);
+      const mine = blocks.filter((block) => block.includes(`font-family: "${own}";`));
+      expect(mine, family).toHaveLength(files.length);
+      for (const file of files) {
+        expect(existsSync(new URL(file)), file).toBe(true);
+        const name = file.split('/').at(-1);
+        expect(
+          mine.some((block) => block.includes(`url("./type/${name}")`)),
+          file,
+        ).toBe(true);
+      }
+      if (next) expect(declared).toContain(`font-family: "${next}";`);
+    }
+  });
+
+  it('asks for a face’s files ahead, so a page’s first paint has its own letters', () => {
+    const drawn = renderToStaticMarkup(createElement(SetInRound));
+    expect(drawn.match(/<link rel="preload"[^>]*as="font"[^>]*>/g)).toHaveLength(2);
+    expect(drawn).toMatch(/round-heavy\.woff2[^>]*crossorigin/i);
   });
 
   it('keeps the colour the words were checked against under every ground', () => {
