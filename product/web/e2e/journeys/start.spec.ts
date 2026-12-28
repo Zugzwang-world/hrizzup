@@ -19,7 +19,7 @@ const check = (page: Page, name: string) =>
   page.getByRole('checkbox', { name, exact: true }).check();
 
 /** From the first question to the name, once the page's script answers. `before` runs when the first question stands there. */
-async function comeIn(page: Page, before?: () => Promise<unknown>) {
+async function comeIn(page: Page, before?: () => Promise<void>) {
   await page.goto('/start');
   await before?.();
   await expect(async () => {
@@ -118,8 +118,7 @@ test('coming in · everything but the name can be left out', async ({ page }) =>
 });
 
 test('coming in · a connection that breaks on the way loses nothing', async ({ page }) => {
-  const code = '**/_next/static/chunks/**';
-  await comeIn(page, () => page.route(code, (route) => route.abort()));
+  await comeIn(page, () => page.context().setOffline(true));
   await page.getByRole('textbox', { name: 'What’s your name?' }).fill('Mira');
   await next(page);
   await page.getByRole('button', { name: 'Skip this' }).click();
@@ -128,7 +127,7 @@ test('coming in · a connection that breaks on the way loses nothing', async ({ 
   await expect(
     page.getByRole('alert').filter({ hasText: 'Everything you told us is still here.' }),
   ).toBeVisible();
-  await page.unroute(code);
+  await page.context().setOffline(false);
   await page.getByRole('button', { name: 'Try again' }).click();
   await expect(question(page, 'Three beginnings')).toBeVisible();
 });
