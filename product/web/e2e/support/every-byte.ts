@@ -26,7 +26,7 @@ type Made = Switches & { id: string; code: string | null; name: string; sort: st
 type Asked = {
   at: string;
   init?: Init;
-  status?: number;
+  status?: number | readonly number[];
   type?: string;
   has?: 'room';
   /** "Not found" will do as well, with nothing of the page in it. */
@@ -154,7 +154,13 @@ export async function everyByte(
         { at: word ? `${base}/text/${word}` : `${base}/text` },
         ...(isMain
           ? [{ at: path.toUpperCase() }]
-          : [{ at: path.replace('/link/', '/Link/'), ...(word ? {} : { status: 308 }) }]),
+          : [
+              // Next.js puts this address right; Vercel's own routing takes the capital and opens the same page.
+              {
+                at: path.replace('/link/', '/Link/'),
+                ...(word ? {} : { status: [200, 308], has: 'room' as const }),
+              },
+            ]),
       ];
       return { room, word, isThere, asked };
     });
@@ -170,11 +176,13 @@ export async function everyByte(
         got = await get(next.replace(/^https?:\/\/[^/]+/, ''), init);
       }
       const isNone = orNone === true && got.status === 404;
-      const says = has === 'room' && isThere && !isNone ? wordsIn([room]) : [];
+      const isElsewhere = got.status === 308 || isNone;
+      const says = has === 'room' && isThere && !isElsewhere ? wordsIn([room]) : [];
       // Where there is nothing, nothing is said.
       const isEmpty = !isThere || got.status === 404;
       look(`${at} ${JSON.stringify(init ?? '')}`, got, { isEmpty, says });
-      if (status !== undefined && got.status !== status) wrong.push(`${at} answered ${got.status}`);
+      if (status !== undefined && ![status].flat().includes(got.status))
+        wrong.push(`${at} answered ${got.status}`);
       const sort = got.headers['content-type'] ?? '';
       if (
         type !== undefined &&
