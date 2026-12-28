@@ -8,18 +8,22 @@ import {
   filesOf,
   type Json,
   LIMITS,
+  type Link,
+  newId,
   type Step,
+  same,
+  switched,
 } from '@hrizzup/page';
 import { PERSON_BYTES } from './files.ts';
-import { isGone, isNotYours, Refusal } from './refusal.ts';
+import { isGone, isNotYours, isTaken, Refusal, standsAt } from './refusal.ts';
 import {
   type FileRow,
   type FileRows,
   type Held,
-  type LinkRow,
   type LiveAt,
   type Me,
   type PageRow,
+  type Placed,
   type Since,
   STEPS_OPENED,
   type Standing,
@@ -39,11 +43,18 @@ type Kept = Omit<PageRow, 'files' | 'live' | 'isKept'> & {
   secret: string | null;
   steps: Step[];
   versions: Version[];
-  links: LinkRow[];
+  links: Link[];
   files: FileRow[];
   docs: { id: string; body: Json }[];
 };
-type Account = { name: string; page: string; v: number };
+type Account = {
+  name: string;
+  kind: PageRow['page']['kind'];
+  page: string;
+  v: number;
+  off: boolean;
+};
+const NOTHING_OLD = { account: null, names: [], directory: false };
 
 const VERSIONS_KEPT = 20;
 const DRAFTS_EACH = 20;
@@ -100,7 +111,7 @@ export function memoryStore(folder: string): Store {
   }
   const liveAt = (page: string): LiveAt | null => {
     const at = liveOf(page);
-    return at ? { name: at.name, v: at.v, off: false } : null;
+    return at ? { name: at.name, v: at.v, off: at.off } : null;
   };
   const here = (files: readonly FileRow[]): Files =>
     Object.fromEntries(
@@ -142,9 +153,25 @@ export function memoryStore(folder: string): Store {
     if (isWhole && steps.length <= STEPS_ANSWERED) return { ...answer, steps };
     return { ...answer, page: kept.page, steps: kept.steps.slice(-STEPS_OPENED) };
   };
-  const standing = (kept: Kept, name: string, link: LinkRow, v: number): Standing | null => {
+  const standing = (kept: Kept, link: Link, v: number): Standing | null => {
     const version = kept.versions.find((one) => one.v === v);
-    return version ? { id: kept.id, name, version, link } : null;
+    return version ? { page: version.page, files: version.files, link } : null;
+  };
+  const isOpen = (link: Link) =>
+    link.off !== true && (link.ends === undefined || new Date(link.ends) > new Date());
+  const linkIn = (kept: Kept, id: string) => {
+    const link = kept.links.find((one) => one.id === id);
+    if (!link) throw new Refusal('gone', 'This link is gone.');
+    return link;
+  };
+  /** Which copies of a page are old, by the name it stands at. */
+  const placed = (page: string): Placed => {
+    const at = liveOf(page);
+    const version = pages.get(page)?.versions.find((one) => one.v === at?.v);
+    return {
+      live: at && version ? { name: at.name, v: at.v, off: at.off, at: version.at } : null,
+      purge: at ? { account: null, names: [at.name], directory: false } : NOTHING_OLD,
+    };
   };
   /** The name and version at which a page stands, if it does. */
   const liveOf = (page: string): Account | undefined =>
@@ -219,7 +246,17 @@ export function memoryStore(folder: string): Store {
           touched: at,
           steps: [],
           versions: [],
-          links: [],
+          links: [
+            {
+              id: newId('link'),
+              name: 'Everybody',
+              sort: 'main',
+              show: [],
+              hide: [],
+              news: 'show',
+              made: at,
+            },
+          ],
           files: [],
           docs: [],
         };
@@ -355,67 +392,125 @@ export function memoryStore(folder: string): Store {
 
     links: {
       async list(me, page) {
-        return [...mine(me, page).links];
+        return { links: [...mine(me, page).links], live: row(mine(me, page)).live };
       },
-      async put(me, page, link) {
+      async make(me, page, link) {
         const kept = mine(me, page);
-        const at = kept.links.findIndex((one) => one.id === link.id);
-        if (at < 0) kept.links.push(link);
-        else kept.links[at] = link;
-        save(kept);
-      },
-      async drop(me, page, link) {
-        const kept = mine(me, page);
-        kept.links = kept.links.filter((one) => one.id !== link);
-        save(kept);
-      },
-      async byCode(code) {
-        for (const kept of pages.values()) {
-          const link = kept.links.find((one) => one.sort === 'private' && one.code === code);
-          const at = link && liveOf(kept.id);
-          if (at) return standing(kept, at.name, link, at.v);
+        const had = kept.links.find((one) => one.id === link.id);
+        if (had) return had;
+        if (link.show.some((key) => link.hide.includes(key))) {
+          throw new Refusal('shape', "This can't be kept as it is.");
         }
-        return null;
+        if (kept.links.length > LIMITS.privateLinks) {
+          throw new Refusal('full', 'A page can have 50 links. Throw one away first.');
+        }
+        const made: Link = { ...link, sort: 'private', news: 'hide', made: now() };
+        kept.links.push(made);
+        save(kept);
+        return made;
+      },
+      async set(me, page, id, { show, hide, ends, ...rest }) {
+        const kept = mine(me, page);
+        const { ends: until, ...was } = linkIn(kept, id);
+        const end = ends === undefined ? until : (ends ?? undefined);
+        const link: Link = {
+          ...switched({ ...was, ...rest }, { show, hide }),
+          ...(end === undefined ? {} : { ends: end }),
+        };
+        kept.links = kept.links.map((one) => (one.id === id ? link : one));
+        save(kept);
+        return { link, purge: link.sort === 'main' ? placed(page).purge : NOTHING_OLD };
+      },
+      async drop(me, page, id) {
+        const kept = mine(me, page);
+        if (linkIn(kept, id).sort === 'main') throw new Refusal('gone', 'This link is gone.');
+        kept.links = kept.links.filter((one) => one.id !== id);
+        save(kept);
       },
     },
 
     versions: {
-      async publish(me, id, { name, page, files, says, links }) {
+      async publish(me, id, { rev, name, replace, says }) {
         const kept = mine(me, id);
-        if (me.account === null) throw new Refusal('sign-in', 'Sign in to publish your page.');
-        const had = accounts.get(me.account);
-        const taken = [...accounts].some(([who, one]) => one.name === name && who !== me.account);
-        if (taken) throw new Refusal('full', 'Somebody has that name already.');
-        if (had && had.name !== name) {
-          throw new Refusal('locked', `Your page stands at ${had.name}. Publish it there.`);
+        const who = me.account;
+        if (who === null) throw new Refusal('sign-in', 'Sign in to publish your page.');
+        if (rev !== kept.rev) return null;
+        // One account has one address here, which is as much as a stand-in needs.
+        const had = accounts.get(who);
+        if ([...accounts].some(([other, one]) => one.name === name && other !== who)) {
+          throw new Refusal('full', "That name can't be used. Somebody has it.");
         }
-        const version = { v: (kept.versions.at(-1)?.v ?? 0) + 1, page, files, says, at: now() };
+        if (had?.page === id && had.name !== name) throw standsAt(had.name);
+        if (had && had.name !== name) {
+          throw new Refusal('locked', 'You have an address already. Publish your page there.');
+        }
+        if (had && had.page !== id && pages.has(had.page) && !replace) throw isTaken();
+        const last = kept.versions.at(-1);
+        const v = (last?.v ?? 0) + 1;
+        const files = here(kept.files.filter((file) => filesOf(kept.page).includes(file.id)));
+        if (
+          had?.page === id &&
+          last?.v === had.v &&
+          same([last.page, last.files], [kept.page, files])
+        ) {
+          // As it stands already: it is only put back on its address.
+          had.off = false;
+          write(accountsIn, [...accounts]);
+          return placed(id);
+        }
+        const version = { v, rev, page: kept.page, files, says, at: now() };
         kept.versions = [...kept.versions, version].slice(-VERSIONS_KEPT);
-        kept.links = links;
-        kept.account = me.account;
+        kept.account = who;
         kept.secret = null;
-        accounts.set(me.account, { name, page: id, v: version.v });
+        accounts.set(who, { name, kind: kept.page.kind, page: id, v, off: false });
         save(kept);
         write(accountsIn, [...accounts]);
-        return { v: version.v, at: version.at };
+        return placed(id);
       },
       async list(me, id) {
-        return [...mine(me, id).versions];
+        return mine(me, id)
+          .versions.map(({ page: _, files: __, ...line }) => line)
+          .reverse();
+      },
+      async get(me, id, v) {
+        const version = mine(me, id).versions.find((one) => one.v === v);
+        if (!version) throw new Refusal('gone', 'This version is gone.');
+        return version;
+      },
+      async hide(me, id, off) {
+        mine(me, id);
+        const at = liveOf(id);
+        if (!at) throw new Refusal('gone', "This page isn't published.");
+        at.off = off;
+        write(accountsIn, [...accounts]);
+        return placed(id);
       },
     },
 
     live: {
-      async byName(name) {
+      async at(name) {
         const at = [...accounts.values()].find((one) => one.name === name);
         const kept = at && pages.get(at.page);
         const link = kept?.links.find((one) => one.sort === 'main');
-        return at && kept && link ? standing(kept, at.name, link, at.v) : null;
+        if (!at || !kept || !link) return { other: { found: false, reason: 'no_name' } };
+        const found = at.off || !isOpen(link) ? null : standing(kept, link, at.v);
+        return found ?? { other: { found: false, reason: 'unpublished' } };
       },
-      async of(account) {
-        return accounts.get(account) ?? null;
+      async behind(code) {
+        for (const kept of pages.values()) {
+          const link = kept.links.find((one) => one.sort === 'private' && one.code === code);
+          const at = link && liveOf(kept.id);
+          if (at) return at.off || !isOpen(link) ? null : standing(kept, link, at.v);
+        }
+        return null;
       },
-      async isFree(name, account) {
-        return ![...accounts].some(([who, one]) => one.name === name && who !== account);
+      async mine(me) {
+        const own = me.account === null ? undefined : accounts.get(me.account);
+        return own ? [{ name: own.name, kind: own.kind }] : [];
+      },
+      async free(names) {
+        const had = new Set([...accounts.values()].map((one) => one.name));
+        return names.filter((name) => !had.has(name));
       },
     },
 

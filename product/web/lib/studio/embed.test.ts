@@ -239,6 +239,15 @@ describe('the headers every address gets', () => {
     }
     expect(headersOf('/mali').get('Referrer-Policy')).toBe('strict-origin-when-cross-origin');
   });
+
+  it('whatever answers at a private address is kept by nobody; elsewhere each answer says for itself', () => {
+    for (const path of [...NAMED, '/link/abc/recipes/share.jpg', '/link/abc/text/recipes']) {
+      expect(headersOf(path).get('Cache-Control'), path).toBe('private, no-store');
+    }
+    for (const path of [...FILES, '/mali', '/studio', '/linked']) {
+      expect(headersOf(path).has('Cache-Control'), path).toBe(false);
+    }
+  });
 });
 
 it('the policy keeps one element from another', () => {

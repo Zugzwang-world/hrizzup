@@ -97,13 +97,14 @@
     },
     {
       "name": "Rate limit: staging's typed API",
-      "description": "At most 60 requests a minute per IP to staging's typed API (/api/v1/ on staging.hrizzup.com). Staging only.",
+      "description": "At most 60 requests a minute per IP to staging's typed API (/api/v1/ on staging.hrizzup.com). The door for people's own AIs (/api/v1/connect) has its own limit below. Staging only.",
       "active": true,
       "conditionGroup": [
         {
           "conditions": [
             { "type": "host", "op": "eq", "value": "staging.hrizzup.com" },
-            { "type": "path", "op": "pre", "value": "/api/v1/" }
+            { "type": "path", "op": "pre", "value": "/api/v1/" },
+            { "type": "path", "op": "neq", "value": "/api/v1/connect" }
           ]
         }
       ],
@@ -214,6 +215,159 @@
       }
     },
     {
+      "name": "Rate limit: staging's door for people's own AIs",
+      "description": "At most 600 requests a minute per IP to /api/v1/connect on staging.hrizzup.com: everybody's Claude comes from the same few addresses. A code and its owner's tap let an AI in, and the door counts each one's calls itself. Staging only.",
+      "active": true,
+      "conditionGroup": [
+        {
+          "conditions": [
+            { "type": "host", "op": "eq", "value": "staging.hrizzup.com" },
+            { "type": "path", "op": "eq", "value": "/api/v1/connect" }
+          ]
+        }
+      ],
+      "action": {
+        "mitigate": {
+          "action": "rate_limit",
+          "rateLimit": {
+            "algo": "fixed_window",
+            "window": 60,
+            "limit": 600,
+            "keys": ["ip"],
+            "action": "rate_limit"
+          }
+        }
+      }
+    },
+    {
+      "name": "Rate limit: staging's well-known addresses",
+      "description": "At most 60 requests a minute per IP to /.well-known/ on staging.hrizzup.com, where apps ask how to sign in. Staging only.",
+      "active": true,
+      "conditionGroup": [
+        {
+          "conditions": [
+            { "type": "host", "op": "eq", "value": "staging.hrizzup.com" },
+            { "type": "path", "op": "pre", "value": "/.well-known/" },
+            { "type": "path", "op": "pre", "neg": true, "value": "/.well-known/vercel/" }
+          ]
+        }
+      ],
+      "action": {
+        "mitigate": {
+          "action": "rate_limit",
+          "rateLimit": {
+            "algo": "fixed_window",
+            "window": 60,
+            "limit": 60,
+            "keys": ["ip"],
+            "action": "rate_limit"
+          }
+        }
+      }
+    },
+    {
+      "name": "Rate limit: staging's pages for chat apps",
+      "description": "At most 300 requests a minute per IP from chat apps that draw a link's preview, to people's pages and their share picture on staging.hrizzup.com. Staging only.",
+      "active": true,
+      "conditionGroup": [
+        {
+          "conditions": [
+            { "type": "host", "op": "eq", "value": "staging.hrizzup.com" },
+            {
+              "type": "user_agent",
+              "op": "re",
+              "value": "WhatsApp|facebookexternalhit|TelegramBot|Twitterbot|Slackbot|Slack-ImgProxy|Discordbot|LinkedInBot|SkypeUriPreview|Viber"
+            },
+            {
+              "type": "path",
+              "op": "re",
+              "value": "^/(?!(?:api|auth|connect|console|studio|sandbox|docs|embed|files|print|sign-in-test)(?:/|$))[A-Za-z0-9][A-Za-z0-9_-]*(?:/[A-Za-z0-9_-]+){0,2}(?:/share\\.jpg)?/?$"
+            }
+          ]
+        }
+      ],
+      "action": {
+        "mitigate": {
+          "action": "rate_limit",
+          "rateLimit": {
+            "algo": "fixed_window",
+            "window": 60,
+            "limit": 300,
+            "keys": ["ip"],
+            "action": "rate_limit"
+          }
+        }
+      }
+    },
+    {
+      "name": "Rate limit: staging's element files and people's files",
+      "description": "At most 3,000 requests a minute per IP to /embed/ and /files/ on staging.hrizzup.com: a page with many elements asks for a hundred, and an iPhone reads sound and film piece by piece. Staging only.",
+      "active": true,
+      "conditionGroup": [
+        {
+          "conditions": [
+            { "type": "host", "op": "eq", "value": "staging.hrizzup.com" },
+            { "type": "path", "op": "pre", "value": "/embed/" }
+          ]
+        },
+        {
+          "conditions": [
+            { "type": "host", "op": "eq", "value": "staging.hrizzup.com" },
+            { "type": "path", "op": "pre", "value": "/files/" }
+          ]
+        }
+      ],
+      "action": {
+        "mitigate": {
+          "action": "rate_limit",
+          "rateLimit": {
+            "algo": "fixed_window",
+            "window": 60,
+            "limit": 3000,
+            "keys": ["ip"],
+            "action": "rate_limit"
+          }
+        }
+      }
+    },
+    {
+      "name": "Rate limit: staging's private addresses",
+      "description": "At most 1,200 requests a minute per IP to /link/, /gift/ and /meet/ on staging.hrizzup.com, whatever the codes: a whole room may open one flyer on one Wi-Fi. Staging only.",
+      "active": true,
+      "conditionGroup": [
+        {
+          "conditions": [
+            { "type": "host", "op": "eq", "value": "staging.hrizzup.com" },
+            { "type": "path", "op": "pre", "value": "/link/" }
+          ]
+        },
+        {
+          "conditions": [
+            { "type": "host", "op": "eq", "value": "staging.hrizzup.com" },
+            { "type": "path", "op": "pre", "value": "/gift/" }
+          ]
+        },
+        {
+          "conditions": [
+            { "type": "host", "op": "eq", "value": "staging.hrizzup.com" },
+            { "type": "path", "op": "pre", "value": "/meet/" }
+          ]
+        }
+      ],
+      "action": {
+        "mitigate": {
+          "action": "rate_limit",
+          "rateLimit": {
+            "algo": "fixed_window",
+            "window": 60,
+            "limit": 1200,
+            "keys": ["ip"],
+            "action": "rate_limit"
+          }
+        }
+      }
+    },
+    {
       "name": "Staging's typed API: no bot challenge",
       "description": "The app reads staging's typed API without a browser, so it can't pass the bot challenge (PLAN.md step 1.5d). Reads only (GET), rate-limited by the rules above; the app's writes have the rule below. Staging only. Keep bypasses last.",
       "active": true,
@@ -304,6 +458,68 @@
             { "type": "host", "op": "eq", "value": "staging.hrizzup.com" },
             { "type": "path", "op": "eq", "value": "/skill.md" },
             { "type": "method", "op": "eq", "value": "GET" }
+          ]
+        }
+      ],
+      "action": { "mitigate": { "action": "bypass" } }
+    },
+    {
+      "name": "Staging's well-known addresses: no bot challenge",
+      "description": "Apps ask here how to sign in before they use /api/v1/connect, and take a challenge for a broken server; the site answers 404. Reads only (GET), rate-limited by the rule above. Staging only. Keep bypasses last.",
+      "active": true,
+      "conditionGroup": [
+        {
+          "conditions": [
+            { "type": "host", "op": "eq", "value": "staging.hrizzup.com" },
+            { "type": "path", "op": "pre", "value": "/.well-known/" },
+            { "type": "path", "op": "pre", "neg": true, "value": "/.well-known/vercel/" },
+            { "type": "method", "op": "eq", "value": "GET" }
+          ]
+        }
+      ],
+      "action": { "mitigate": { "action": "bypass" } }
+    },
+    {
+      "name": "Staging's pages for chat apps: no bot challenge",
+      "description": "WhatsApp, iMessage, Telegram and others read a page once to draw its preview, and can't pass a challenge. Reads of pages only; they get what any visitor with that link gets. Rate-limited above. Staging only. Keep bypasses last.",
+      "active": true,
+      "conditionGroup": [
+        {
+          "conditions": [
+            { "type": "host", "op": "eq", "value": "staging.hrizzup.com" },
+            {
+              "type": "user_agent",
+              "op": "re",
+              "value": "WhatsApp|facebookexternalhit|TelegramBot|Twitterbot|Slackbot|Slack-ImgProxy|Discordbot|LinkedInBot|SkypeUriPreview|Viber"
+            },
+            {
+              "type": "path",
+              "op": "re",
+              "value": "^/(?!(?:api|auth|connect|console|studio|sandbox|docs|embed|files|print|sign-in-test)(?:/|$))[A-Za-z0-9][A-Za-z0-9_-]*(?:/[A-Za-z0-9_-]+){0,2}(?:/share\\.jpg)?/?$"
+            },
+            { "type": "method", "op": "inc", "value": ["GET", "HEAD"] }
+          ]
+        }
+      ],
+      "action": { "mitigate": { "action": "bypass" } }
+    },
+    {
+      "name": "Staging's element files and people's files: no bot challenge",
+      "description": "A sealed element sends no cookies, so it can't show the pass its visitor got, and an iPhone's reader of sound and film can't get one. Reads of files open to every visitor, rate-limited above. Staging only. Keep bypasses last.",
+      "active": true,
+      "conditionGroup": [
+        {
+          "conditions": [
+            { "type": "host", "op": "eq", "value": "staging.hrizzup.com" },
+            { "type": "path", "op": "pre", "value": "/embed/" },
+            { "type": "method", "op": "inc", "value": ["GET", "HEAD"] }
+          ]
+        },
+        {
+          "conditions": [
+            { "type": "host", "op": "eq", "value": "staging.hrizzup.com" },
+            { "type": "path", "op": "pre", "value": "/files/" },
+            { "type": "method", "op": "inc", "value": ["GET", "HEAD"] }
           ]
         }
       ],

@@ -41,30 +41,45 @@ export function keepBothIn<T extends Json | undefined>(at: T): T {
   return out as T;
 }
 
-/** Whether a point lies on a box, turned as it is. */
-export function isOn(box: Box, x: number, y: number): boolean {
+/** A question to ask of many points: whether they lie on this box, turned as it is. */
+function onBox(box: Box): (x: number, y: number) => boolean {
   const turn = (-box.r * Math.PI) / 180;
-  const dx = x - (box.x + box.w / 2);
-  const dy = y - (box.y + box.h / 2);
-  return (
-    Math.abs(dx * Math.cos(turn) - dy * Math.sin(turn)) <= box.w / 2 &&
-    Math.abs(dx * Math.sin(turn) + dy * Math.cos(turn)) <= box.h / 2
-  );
+  const cos = Math.cos(turn);
+  const sin = Math.sin(turn);
+  return (x, y) => {
+    const dx = x - (box.x + box.w / 2);
+    const dy = y - (box.y + box.h / 2);
+    return Math.abs(dx * cos - dy * sin) <= box.w / 2 && Math.abs(dx * sin + dy * cos) <= box.h / 2;
+  };
 }
+
+/** Whether a point lies on a box, turned as it is. */
+export const isOn = (box: Box, x: number, y: number): boolean => onBox(box)(x, y);
+
+/** Whether two boxes come near enough to touch, however they are turned. */
+const isNear = (one: Box, other: Box): boolean =>
+  Math.hypot(
+    one.x + one.w / 2 - other.x - other.w / 2,
+    one.y + one.h / 2 - other.y - other.h / 2,
+  ) <=
+  (Math.hypot(one.w, one.h) + Math.hypot(other.w, other.h)) / 2;
 
 /** The share of a box, 0 to 1, that lies under any of the others. */
 export function underShare(box: Box, over: readonly Box[]): number {
-  if (over.length === 0) return 0;
+  const above = over.filter((one) => isNear(box, one)).map(onBox);
+  if (above.length === 0) return 0;
   const steps = 24;
   const turn = (box.r * Math.PI) / 180;
+  const cos = Math.cos(turn);
+  const sin = Math.sin(turn);
   let under = 0;
   for (let i = 0; i < steps; i++) {
     for (let j = 0; j < steps; j++) {
       const dx = ((i + 0.5) / steps - 0.5) * box.w;
       const dy = ((j + 0.5) / steps - 0.5) * box.h;
-      const x = box.x + box.w / 2 + dx * Math.cos(turn) - dy * Math.sin(turn);
-      const y = box.y + box.h / 2 + dx * Math.sin(turn) + dy * Math.cos(turn);
-      if (over.some((one) => isOn(one, x, y))) under++;
+      const x = box.x + box.w / 2 + dx * cos - dy * sin;
+      const y = box.y + box.h / 2 + dx * sin + dy * cos;
+      if (above.some((isOver) => isOver(x, y))) under++;
     }
   }
   return under / (steps * steps);

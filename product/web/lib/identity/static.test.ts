@@ -1,7 +1,7 @@
 import { existsSync, readdirSync, readFileSync, statSync } from 'node:fs';
 import { dirname, join, relative, resolve } from 'node:path';
 import { fileURLToPath } from 'node:url';
-import { describe, expect, it } from 'vitest';
+import { beforeAll, describe, expect, it } from 'vitest';
 
 /**
  * The identity routes stay static (docs/design/pages.md, section 3.1, rule 3, and T9; the two text routes since P1.5, T34): no route, nor anything it imports, reads
@@ -187,7 +187,13 @@ describe('the identity routes', () => {
     expect(found).toEqual([]);
   });
 
-  it('export `revalidate = 3600` and an empty `generateStaticParams`, and set no `dynamic`, `dynamicParams` or `runtime`', async () => {
+  // The whole site's code, read for the first time: on a busy machine that alone takes seconds.
+  const modules = new Map<string, unknown>();
+  beforeAll(async () => {
+    for (const route of ROUTES) modules.set(route, await import(route));
+  }, 60_000);
+
+  it('export `revalidate = 3600` and an empty `generateStaticParams`, and set no `dynamic`, `dynamicParams` or `runtime`', () => {
     for (const route of ROUTES) {
       const name = relative(WEB, route);
       const code = withoutComments(readFileSync(route, 'utf8'));
@@ -206,7 +212,7 @@ describe('the identity routes', () => {
           new RegExp(`export\\s+(const|let|var)\\s+${setting}\\b`),
         );
       }
-      const module = (await import(route)) as Record<string, unknown>;
+      const module = modules.get(route) as Record<string, unknown>;
       expect(module.revalidate, name).toBe(3600);
       expect((module.generateStaticParams as () => unknown)(), name).toEqual([]);
       expect(Object.keys(module).sort(), name).toEqual(

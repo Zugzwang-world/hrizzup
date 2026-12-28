@@ -1,14 +1,15 @@
 import { contrast, type Hex } from '@hrizzup/core';
+import { isEmpty } from './empty.ts';
 import { bytesOf, isObject, same } from './json.ts';
 import { isCore, isOwn, LIMITS } from './limits.ts';
 import { partsOf } from './path.ts';
 import { underShare } from './place/boxes.ts';
-import type { Field, Fields, Records } from './record.ts';
-import { fromsIn, isFrom, resolve } from './resolve.ts';
+import type { ElementRecord, Field, Fields, Records } from './record.ts';
+import { fromsIn, isFrom } from './resolve.ts';
 import { fileId, linkTo, pageSchema } from './schema.ts';
 import { filesOf } from './shown.ts';
 import type { By, Json, Page, Thing } from './types.ts';
-import { every, nameOf, partsIn, recordOf } from './words.ts';
+import { nameOf, recordOf } from './words.ts';
 
 export type FitCode =
   | 'shape'
@@ -51,6 +52,21 @@ const warns = (code: FitCode, says: string, id?: string): Fit => ({
  * for `faint` and `heavy`, which need a picture or a scale, call the functions of the same name with what was measured.
  */
 function check(page: unknown, shelf: Records, screen: Screen = {}): Fit[] {
+  const found = faults(page, shelf, screen);
+  if (!pageSchema.safeParse(page).success) return found;
+  const good = page as Page;
+  return [
+    ...found,
+    ...good.things
+      .filter((thing) => isEmpty(good, thing, shelf))
+      .map((thing) => emptyFit(thing, shelf)),
+    ...covered(good, shelf),
+    ...small(screen.words),
+  ];
+}
+
+/** The part of the check where something can stop a step. It runs with every step, so nothing slow belongs here. */
+function faults(page: unknown, shelf: Records, screen: Screen): Fit[] {
   const read = pageSchema.safeParse(page);
   if (!read.success) return shapeOf(page, read.error.issues);
   const good = page as Page;
@@ -60,19 +76,14 @@ function check(page: unknown, shelf: Records, screen: Screen = {}): Fit[] {
     ...gone(good, shelf, screen),
     ...good.things.flatMap((thing) => fields(thing, shelf)),
     ...(screen.was ? locked(screen.was, good, screen.by) : []),
-    ...good.things
-      .filter((thing) => isEmpty(good, thing, shelf))
-      .map((thing) => emptyFit(thing, shelf)),
-    ...covered(good, shelf),
-    ...small(screen.words),
   ];
 }
 
 /** Only what stops, and only what the change brought: a page that already had a fault can still be worked on. */
 export function newStops(was: Page, now: unknown, shelf: Records, screen: Screen = {}): Fit[] {
-  const found = check(now, shelf, { ...screen, was }).filter((one) => one.stop);
+  const found = faults(now, shelf, { ...screen, was }).filter((one) => one.stop);
   if (found.length === 0) return [];
-  const had = check(was, shelf, { files: screen.files }).filter((one) => one.stop);
+  const had = faults(was, shelf, { files: screen.files }).filter((one) => one.stop);
   return found.filter((one) => !had.some((old) => old.code === one.code && old.says === one.says));
 }
 
@@ -205,7 +216,7 @@ function fields(thing: Thing, shelf: Records): Fit[] {
         );
         continue;
       }
-      const problem = wrong(field, one);
+      const problem = wrong(field, one, part === 'fill' ? broughtTo(record, name) : NOTHING, name);
       if (problem) {
         const asked = field.ask ?? field.label ?? name;
         out.push(stops(problem.code, `${record.name}, "${asked}": ${problem.says}`, thing.id));
@@ -218,7 +229,24 @@ function fields(thing: Thing, shelf: Records): Fit[] {
 type Wrong = { code: 'shape' | 'full'; says: string } | null;
 const not = (says: string): Wrong => ({ code: 'shape', says });
 
-function wrong(field: Field, value: Json): Wrong {
+/** What an element's own recipes write into the entries of a list besides what is the person's: where it lies ("in the list/name"). */
+type Brought = ReadonlySet<string>;
+const NOTHING: Brought = new Set();
+const mark = (at: string, name: string, value: unknown) => `${at}/${name} ${JSON.stringify(value)}`;
+function broughtTo({ recipes = [] }: ElementRecord, first: string): Brought {
+  return new Set(
+    recipes
+      .filter(({ to }) => partsOf(to)[0] === first)
+      .flatMap(({ to, set = {}, vary = {} }) => [
+        ...Object.entries(set).map(([name, value]) => mark(to, name, value)),
+        ...Object.entries(vary).flatMap(([name, some]) =>
+          some.map((value) => mark(to, name, value)),
+        ),
+      ]),
+  );
+}
+
+function wrong(field: Field, value: Json, brought: Brought, at: string): Wrong {
   if (value === null || isFrom(value)) return null;
   switch (field.kind) {
     case 'text':
@@ -259,19 +287,24 @@ function wrong(field: Field, value: Json): Wrong {
       if (field.max !== undefined && value.length > field.max) {
         return { code: 'full', says: `it can have ${field.max} lines.` };
       }
-      return value.map((one) => wrong(field.of, one)).find((one) => one !== null) ?? null;
+      return value.map((one) => wrong(field.of, one, brought, at)).find(Boolean) ?? null;
     case 'group':
-      return isObject(value) ? wrongIn(field.fields, value) : not('this is not whole.');
+      return isObject(value)
+        ? wrongIn(field.fields, value, brought, at)
+        : not('this is not whole.');
     default:
       return null;
   }
 }
 
-function wrongIn(of: Fields, value: { [key: string]: Json }): Wrong {
+function wrongIn(of: Fields, value: { [key: string]: Json }, brought: Brought, at: string): Wrong {
   for (const [name, one] of Object.entries(value)) {
     if (name === 'id' && typeof one === 'string') continue;
+    if (brought.has(mark(at, name, one))) continue;
     const field = Object.hasOwn(of, name) ? of[name] : undefined;
-    const problem = field ? wrong(field, one) : not(`there is no place for "${name}".`);
+    const problem = field
+      ? wrong(field, one, brought, `${at}/${name}`)
+      : not(`there is no place for "${name}".`);
     if (problem) return problem;
   }
   return null;
@@ -300,27 +333,8 @@ function locked(was: Page, now: Page, by?: By): Fit[] {
   return out;
 }
 
-const holdsNothing = (value: Json | undefined): boolean =>
-  value === undefined ||
-  value === null ||
-  (typeof value === 'string' && value.trim() === '') ||
-  (Array.isArray(value) && value.length === 0);
-
-/** Whether a thing is still without what it needs to look finished. */
-export function isEmpty(page: Page, thing: Thing, shelf: Records): boolean {
-  const record = recordOf(thing, shelf);
-  if (!record?.starts?.length) return false;
-  const fill = resolve(page, thing, record);
-  return record.starts.some((path) => every(fill, partsIn(path)).every(holdsNothing));
-}
-
 const emptyFit = (thing: Thing, shelf: Records): Fit =>
   warns('empty', `${nameOf(thing, shelf)} is still empty, so visitors don't see it yet.`, thing.id);
-
-/** The page as it can be published: without the things that are still empty. */
-export function withoutEmpty(page: Page, shelf: Records): Page {
-  return { ...page, things: page.things.filter((thing) => !isEmpty(page, thing, shelf)) };
-}
 
 /** Our own words, facts and links: what must never lie hidden under something. */
 const READ = new Set(['own/title', 'own/words', 'own/link', 'own/links', 'own/facts', 'own/day']);

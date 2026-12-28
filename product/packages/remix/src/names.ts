@@ -1,6 +1,6 @@
 import { at } from './apply.ts';
 import type { Band, List, Page, Thing } from './page.ts';
-import type { Shelf } from './shelf.ts';
+import { recordAt, type Shelf } from './record.ts';
 
 /** What people call our own things, besides their names. */
 const CALLED: Readonly<Record<string, string>> = {
@@ -88,7 +88,7 @@ const SPOKEN: Readonly<Record<string, readonly [the: string, a: string]>> = {
 export function nameOfThing(thing: Pick<Thing, 'is' | 'ver'>, shelf: Shelf, any = false): string {
   const spoken = Object.hasOwn(SPOKEN, thing.is) ? SPOKEN[thing.is] : undefined;
   if (spoken) return spoken[any ? 1 : 0];
-  return (shelf.get(thing.is, thing.ver) ?? shelf.get(thing.is))?.name ?? 'a thing';
+  return recordAt(shelf, thing.is, thing.ver)?.name ?? 'a thing';
 }
 
 export type Found =
@@ -137,7 +137,7 @@ export function whatIs(
   if (want.includes('list')) for (const one of page.lists) weigh({ list: one }, one.name);
   if (want.includes('thing')) {
     for (const one of page.things) {
-      const record = shelf.get(one.is, one.ver) ?? shelf.get(one.is);
+      const record = recordAt(shelf, one.is, one.ver);
       const lists = page.lists.filter((l) =>
         JSON.stringify(one.fill ?? {}).includes(`"lists/${l.id}"`),
       );

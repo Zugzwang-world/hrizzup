@@ -1,4 +1,5 @@
-import { isPlainObject, part } from './apply.ts';
+import { pathOf } from '@hrizzup/page';
+import { isPlainObject } from './apply.ts';
 import type { Json, Obj, Op, Page } from './page.ts';
 
 /**
@@ -10,7 +11,7 @@ export function between(was: Page, is: Page): Op[] {
   const ops: Op[] = [];
   const drops: Op[] = [];
   walk(was as unknown as Json, is as unknown as Json, '', ops, drops);
-  return [...ops, ...drops];
+  return [...ops, ...drops.reverse()];
 }
 
 const same = (a: unknown, b: unknown): boolean => {
@@ -37,6 +38,12 @@ const byId = (list: unknown): list is readonly Named[] =>
 /** These always are lists of named things, also while they are empty. */
 const LISTS = new Set(['bands', 'things', 'rooms', 'lists']);
 
+/** What something stands in comes before it: a further page, then its bands, then what stands in them. */
+const inTurn = (names: ReadonlySet<string>): string[] => {
+  const first = ['rooms', 'lists', 'bands', 'things'].filter((name) => names.has(name));
+  return [...first, ...[...names].filter((name) => !first.includes(name))];
+};
+
 function walk(was: Json, is: Json, path: string, ops: Op[], drops: Op[]): void {
   if (same(was, is)) return;
   if (isPlainObject(was) && isPlainObject(is)) {
@@ -55,8 +62,9 @@ function walk(was: Json, is: Json, path: string, ops: Op[], drops: Op[]): void {
       );
       return;
     }
-    for (const name of new Set([...Object.keys(is), ...Object.keys(was)])) {
-      const at = path ? `${path}/${part(name)}` : part(name);
+    const names = new Set([...Object.keys(is), ...Object.keys(was)]);
+    for (const name of path ? names : inTurn(names)) {
+      const at = path ? `${path}/${pathOf(name)}` : pathOf(name);
       const [a, b] = [was[name], is[name]];
       if (b === undefined) {
         if (a !== undefined) ops.push({ do: 'cut', at });
@@ -93,7 +101,7 @@ function entries(
   }
   for (const one of is) {
     const had = before.get(one.id);
-    if (had) walk(had, one, `${path}/${part(one.id)}`, ops, drops);
+    if (had) walk(had, one, `${path}/${pathOf(one.id)}`, ops, drops);
   }
 }
 

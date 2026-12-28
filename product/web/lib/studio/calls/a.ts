@@ -1,6 +1,5 @@
 import {
   answersSchema,
-  become,
   bytesOf,
   fit as check,
   clean,
@@ -8,6 +7,7 @@ import {
   docsOf,
   fileFactsSchema,
   filesOf,
+  type Json,
   jsonSchema,
   LIMITS,
   type Link,
@@ -16,12 +16,11 @@ import {
   mended,
   newCode,
   newId,
+  oneLine,
   type Page,
   pageId,
   pageSchema,
-  parts,
   refSchema,
-  roomId,
   type Step,
   sorted,
   stepSchema,
@@ -29,18 +28,18 @@ import {
   withoutEmpty,
 } from '@hrizzup/page';
 import { z } from 'zod';
-import { change, settle } from '../links.ts';
+import { linkSeen } from '../links.ts';
 import { isNameFree, nameToPublish } from '../names.ts';
-import { pageByCode, pageByName } from '../public.ts';
+import { addressesOf, pageByCode, pageByName } from '../public.ts';
 import { Refusal, WHYS, type Why } from '../refusal.ts';
-import { addSteps, undoSteps } from '../steps.ts';
-import { type LinkRow, type PageRow, STEPS_OPENED } from '../store.ts';
+import { addSteps, bringBack, undoSteps } from '../steps.ts';
+import { type PageRow, STEPS_OPENED, type Version } from '../store.ts';
 import { guestSchema } from './b.ts';
 import { type Context, define, later } from './define.ts';
 
 const id = pageId;
 const moment = z.string();
-const line = (most: number) => z.string().trim().min(1).max(most);
+const line = (most: number) => z.string().transform(oneLine).pipe(z.string().min(1).max(most));
 const none = z.strictObject({});
 /** Nobody opens a page with a hole in it. */
 const ON_ITS_WAY =
@@ -75,20 +74,30 @@ const card = z.object({
   address: z.string().nullable(),
 });
 
+/** A link as its owner sees it. `isOn` in `@hrizzup/page` reads `show`, `hide` and `news`. */
 const linkView = linkSchema.extend({
-  /** Where it leads, whole. Null for the main link of a page that isn't published yet. */
-  address: z.string().nullable(),
-  /** What came to the page since, and isn't on this link for that reason alone. */
-  fresh: z.array(z.string()),
+  code: linkSchema.shape.code.unwrap().nullable(),
+  ends: linkSchema.shape.ends.unwrap().nullable(),
+  off: z.boolean(),
+  /** The whole address, ready to be copied; empty for the main link of a page that isn't published. */
+  address: z.string(),
 });
+const switches = linkSchema.shape.show;
+/** What the edge doesn't clear by itself in minutes ends within an hour. */
+const SLOW = 'It can take a few minutes, and at most an hour, until';
+/** A line for the person when it is done and yet not as they would expect: visitors may see the old page for a while, say. */
+const note = z.string().optional();
+const noteOf = (...lines: (string | false)[]) => {
+  const said = lines.filter((one) => one !== false).join(' ');
+  return said === '' ? {} : { note: said };
+};
 
 const publicPage = z.object({
   page: pageSchema,
   files,
   room: z.string(),
-  name: z.string(),
+  base: z.string(),
   sort: z.enum(['main', 'private']),
-  at: moment,
 });
 
 const talk = z.object({
@@ -154,38 +163,36 @@ const meeting = z.object({
 const addressOf = ({ origin }: Context, { live }: Pick<PageRow, 'live'>) =>
   live ? `${origin}/${live.name}` : null;
 
-/** A page's links with what is new settled in, the main one made the first time somebody asks. */
-async function linksOf(context: Context, row: PageRow, page: Page): Promise<LinkRow[]> {
-  const kept = await context.store.links.list(context.me, row.id);
-  const main: LinkRow[] = kept.some((one) => one.sort === 'main')
-    ? []
-    : [
-        {
-          id: newId('link'),
-          name: 'My page',
-          sort: 'main',
-          shows: { hide: [], rooms: null },
-          made: new Date().toISOString(),
-          known: parts(page),
-          fresh: [],
-        },
-      ];
-  return [...main, ...kept].map((one) => settle(one, page));
-}
-
-const viewOf = (context: Context, page: PageRow, row: LinkRow) => {
-  const { known: _, ...link } = row;
-  const address =
-    link.sort === 'main' ? addressOf(context, page) : `${context.origin}/link/${link.code}`;
-  return { ...link, address };
+/** Where visitors find what is about to change: every address under these names, as it is until then. */
+const addressesAt = async (context: Context, names: readonly (string | undefined)[]) => {
+  const own = [...new Set(names)].filter((name) => name !== undefined);
+  return (await Promise.all(own.map((name) => addressesOf(context, name)))).flat();
 };
 
-async function linkOf(context: Context, page: string, link: string) {
-  const row = await context.store.pages.get(context.me, page);
-  const found = (await context.store.links.list(context.me, page)).find((one) => one.id === link);
-  if (!found) throw new Refusal('gone', 'This link is gone.');
-  return { row, found };
+/** The main link is the page's own address: some things can only be done to a private one. */
+function mustBePrivate(links: readonly Link[], id: string, says: string) {
+  if (links.find((one) => one.id === id)?.sort === 'main') throw new Refusal('locked', says);
 }
+
+/** Refuses a page that can't be seen by others yet, with the first thing that is in the way. */
+async function mayBeSeen({ store, me, shelf }: Context, row: PageRow) {
+  const missing = filesOf(row.page).filter((one) => !Object.hasOwn(row.files, one));
+  if (missing.length > 0) {
+    const coming = Object.values(await store.files.known(me, missing));
+    if (coming.some((one) => one.state === 'coming')) {
+      throw new Refusal('busy', ON_ITS_WAY);
+    }
+  }
+  const page = withoutEmpty(row.page, shelf);
+  const has = (one: string) => Object.hasOwn(row.files, one);
+  const stop = check(page, shelf, { files: { has } }).find((one) => one.stop);
+  if (stop) throw new Refusal(stop.code as Why, stop.says);
+}
+
+/** A page others are changing while it is published is looked at again, so often. */
+const TURNS = 4;
+/** What one answer holds of older versions, in bytes: the newest that fit. */
+const VERSIONS_BYTES = 3_000_000;
 
 export const a = {
   'page.start': define({
@@ -365,39 +372,55 @@ export const a = {
 
   'page.publish': define({
     may: 'signed-in-owner',
-    in: z.strictObject({ id, name: z.string().max(80).optional(), says: line(80).optional() }),
-    out: z.object({ name: z.string(), address: z.string(), v: z.number(), at: moment }),
-    async run(context, input) {
+    in: z.strictObject({
+      id,
+      /** Its address. Left out: where it stands, or the person's own. */
+      name: z.string().max(80).optional(),
+      /** The person said yes to taking down the other page that stands there (`why: 'taken'`). */
+      replace: z.boolean().optional(),
+      says: line(80).optional(),
+    }),
+    out: z.object({ name: z.string(), address: z.string(), v: z.number(), at: moment, note }),
+    async run(context, { id: page, replace = false, ...input }) {
       const { store, me, shelf } = context;
-      const row = await store.pages.get(me, input.id);
-      const account = me.account as string;
-      const had = await store.live.of(account);
-      const name = await nameToPublish(store, input.name ?? had?.name ?? row.page.name, account);
-      const page = withoutEmpty(row.page, shelf);
-      const used = Object.fromEntries(
-        filesOf(page).flatMap((one) => (row.files[one] ? [[one, row.files[one]]] : [])),
-      );
-      const missing = filesOf(page).filter((one) => !(one in used));
-      if (missing.length > 0 && Object.keys(await store.files.known(me, missing)).length > 0) {
-        throw new Refusal('busy', ON_ITS_WAY);
+      const { links } = await store.links.list(me, page);
+      const isClosed = links.some((one) => one.sort === 'main' && one.off);
+      for (let turn = 0; turn < TURNS; turn += 1) {
+        const row = await store.pages.get(me, page);
+        if (!row.isKept) await store.pages.keep(me);
+        // The page's name becomes the name of the address too, which the database keeps in one tidy line.
+        const title = oneLine(row.page.name);
+        if (title === '') throw new Refusal('shape', 'Your page needs a name first.');
+        if (title !== row.page.name) {
+          const ops = [{ do: 'set', at: 'name', to: title }];
+          const step = { ref: newId('step'), says: 'Tidied the name', ops, by: { who: 'code' } };
+          await addSteps(store, me, page, row.rev, [step], shelf);
+          continue;
+        }
+        await mayBeSeen(context, row);
+        const name = await nameToPublish(store, me, input.name, row);
+        const what = { rev: row.rev, name, replace, says: input.says ?? null };
+        const before = await addressesAt(context, [row.live?.name, name]);
+        const placed = await store.versions.publish(me, page, what);
+        if (!placed?.live) continue;
+        const isClear = await context.clear(placed.purge, before);
+        const { v, at } = placed.live;
+        return {
+          name: placed.live.name,
+          address: `${context.origin}/${placed.live.name}`,
+          v,
+          at,
+          ...noteOf(
+            isClosed && 'Your main link is closed, so nobody sees it there until you open it.',
+            !isClear && `It is live. ${SLOW} everybody sees it.`,
+          ),
+        };
       }
-      const stop = check(page, shelf, { files: { has: (one) => one in used } }).find(
-        (one) => one.stop,
-      );
-      if (stop) throw new Refusal(stop.code as Why, stop.says);
-      const links = await linksOf(context, row, row.page);
-      const says = input.says ?? 'Published';
-      const { v, at } = await store.versions.publish(me, row.id, {
-        name,
-        page,
-        files: used,
-        says,
-        links,
-      });
-      return { name, address: `${context.origin}/${name}`, v, at };
+      throw new Refusal('busy', 'Somebody is changing this page right now. Publish it once more.');
     },
   }),
 
+  /** What was published, newest first: as many as one answer holds, and whether there are older ones. */
   'page.versions': define({
     may: 'owner',
     in: z.strictObject({ id }),
@@ -412,13 +435,25 @@ export const a = {
           files,
         }),
       ),
+      more: z.boolean(),
     }),
     async run({ store, me }, input) {
-      const row = await store.pages.get(me, input.id);
-      const versions = await store.versions.list(me, input.id);
-      return {
-        versions: versions.map((one) => ({ ...one, live: row.live?.v === one.v })).reverse(),
-      };
+      const { live } = await store.pages.get(me, input.id);
+      const versions: (Omit<Version, 'says' | 'rev'> & { says: string; live: boolean })[] = [];
+      let bytes = 0;
+      for (const { v } of await store.versions.list(me, input.id)) {
+        const version = await store.versions.get(me, input.id, v).catch((error: unknown) => {
+          // Somebody published meanwhile, and the oldest made room.
+          if (error instanceof Refusal && error.why === 'gone') return null;
+          throw error;
+        });
+        if (!version) continue;
+        const { page, files, at, says } = version;
+        bytes += bytesOf(page) + bytesOf(files as unknown as Json);
+        if (versions.length > 0 && bytes > VERSIONS_BYTES) return { versions, more: true };
+        versions.push({ v, at, says: says ?? 'Published', live: live?.v === v, page, files });
+      }
+      return { versions, more: false };
     },
   }),
 
@@ -426,33 +461,35 @@ export const a = {
     may: 'owner',
     in: z.strictObject({ id, base: z.number().int().min(0), v: z.number().int() }),
     out: added,
-    async run(context, input) {
-      const { store, me, shelf } = context;
-      const version = (await store.versions.list(me, input.id)).find((one) => one.v === input.v);
-      if (!version) throw new Refusal('gone', 'This version is gone.');
-      const row = await store.pages.get(me, input.id);
-      const ops = become(row.page, version.page);
-      // One step for each op: a whole page is more than one step may carry.
-      const of = newId('turn');
-      const says = 'Brought back an older version';
-      const steps = ops.map((op) => ({
-        ref: newId('step'),
-        of,
-        says,
-        ops: [op],
-        by: { who: 'hand' },
-      }));
-      return addSteps(store, me, input.id, input.base, steps, shelf, { isOurs: true });
+    async run({ store, me, shelf }, input) {
+      const { page } = await store.versions.get(me, input.id, input.v);
+      return bringBack(store, me, input.id, input.base, page, shelf);
     },
   }),
 
-  'page.hide': later('signed-in-owner', z.strictObject({ id }), none),
+  /** Takes a page off its address, and with it everything its private links open; or puts it back as it was. */
+  'page.hide': define({
+    may: 'signed-in-owner',
+    in: z.strictObject({ id, off: z.boolean() }),
+    out: z.object({ note }),
+    async run(context, input) {
+      const { store, me } = context;
+      const { live } = await store.links.list(me, input.id);
+      const before = await addressesAt(context, [live?.name]);
+      const { purge } = await store.versions.hide(me, input.id, input.off);
+      const isClear = await context.clear(purge, before);
+      const says = input.off
+        ? `It is off. ${SLOW} nobody sees it.`
+        : `It is back. ${SLOW} all see it.`;
+      return noteOf(!isClear && says);
+    },
+  }),
 
   'name.free': define({
     may: 'anybody',
     in: z.strictObject({ name: z.string().max(80) }),
     out: z.object({ name: z.string(), free: z.boolean(), others: z.array(z.string()) }),
-    run: ({ store, me }, input) => isNameFree(store, input.name, me.account),
+    run: ({ store, me }, input) => isNameFree(store, input.name, me),
   }),
 
   /** What stands at `/<name>`, exactly as a visitor gets it. */
@@ -460,10 +497,11 @@ export const a = {
     may: 'anybody',
     in: z.strictObject({ name: z.string().max(40), word }),
     out: publicPage,
-    async run({ store, shelf }, input) {
-      const found = await pageByName(store, shelf, input.name, input.word);
-      if (!found) throw new Refusal('gone', "There's no page here.");
-      return found;
+    async run(context, input) {
+      const found = await pageByName(context, input.name, input.word ?? null);
+      if ('other' in found) throw new Refusal('gone', "There's no page here.");
+      const { account: _, ...seen } = found;
+      return seen;
     },
   }),
 
@@ -472,9 +510,10 @@ export const a = {
     may: 'anybody',
     in: z.strictObject({ code, word }),
     out: publicPage,
-    async run({ store, shelf }, input) {
-      const found = await pageByCode(store, shelf, input.code, input.word);
-      if (!found) throw new Refusal('gone', "This link isn't open.");
+    async run(context, input) {
+      const found = await pageByCode(context, input.code, input.word ?? null);
+      if (found === 'closed') throw new Refusal('gone', "This link isn't open.");
+      if (found === 'no-room') throw new Refusal('gone', "This page isn't here.");
       return found;
     },
   }),
@@ -569,93 +608,91 @@ export const a = {
     none,
   ),
 
+  /** The main one first. */
   'links.list': define({
     may: 'owner',
+    asksFirst: true,
     in: z.strictObject({ id }),
     out: z.object({ links: z.array(linkView) }),
-    async run(context, input) {
-      const { store, me } = context;
-      const row = await store.pages.get(me, input.id);
-      const links = await linksOf(context, row, row.page);
-      // From now on the owner has seen what is new, so it is only shown when they say so.
-      for (const link of links) await store.links.put(me, input.id, link);
-      return { links: links.map((link) => viewOf(context, row, link)) };
+    async run({ store, me, origin }, input) {
+      const { links, live } = await store.links.list(me, input.id);
+      return { links: links.map((link) => linkSeen(link, origin, live?.name ?? null)) };
     },
   }),
 
   'links.make': define({
     may: 'owner',
+    asksFirst: true,
     in: z.strictObject({
       id,
       name: line(60),
-      hide: z.array(z.string().max(120)).max(8000).optional(),
-      rooms: z.array(roomId).nullable().optional(),
+      /** Both sides as they stood on the screen: what is in neither isn't shown. */
+      show: switches,
+      hide: switches,
       ends: z.iso.datetime({ offset: true }).optional(),
     }),
     out: z.object({ link: linkView }),
-    async run(context, input) {
-      const { store, me } = context;
-      const row = await store.pages.get(me, input.id);
-      const kept = await store.links.list(me, input.id);
-      if (kept.filter((one) => one.sort === 'private').length >= LIMITS.privateLinks) {
-        throw new Refusal('full', 'A page can have 50 links. Throw one away first.');
-      }
-      const link: LinkRow = {
+    async run({ store, me, origin }, { id: page, ends, ...input }) {
+      const link = await store.links.make(me, page, {
+        ...input,
+        show: input.show.filter((key) => !input.hide.includes(key)),
         id: newId('link'),
-        name: input.name,
-        sort: 'private',
         code: newCode(),
-        shows: { hide: [...new Set(input.hide ?? [])], rooms: input.rooms ?? null },
-        ...(input.ends === undefined ? {} : { ends: input.ends }),
-        made: new Date().toISOString(),
-        known: parts(row.page),
-        fresh: [],
-      };
-      await store.links.put(me, input.id, link);
-      return { link: viewOf(context, row, link) };
+        ...(ends === undefined ? {} : { ends }),
+      });
+      return { link: linkSeen(link, origin, null) };
     },
   }),
 
+  /** Holds for visitors at once, without publishing. */
   'links.set': define({
     may: 'owner',
+    asksFirst: true,
     in: z.strictObject({
       id,
       link: linkId,
       name: line(60).optional(),
-      /** Everything this link hides from now on. */
-      hide: z.array(z.string().max(120)).max(8000).optional(),
-      rooms: z.array(roomId).nullable().optional(),
+      /** Only what was just switched, so two people at it at once lose nothing. */
+      show: switches.optional(),
+      hide: switches.optional(),
       ends: z.iso.datetime({ offset: true }).nullable().optional(),
       off: z.boolean().optional(),
-      /** A new address. The old one is dead at once. */
+      /** A new address. The old one opens nothing from then on. */
       renew: z.literal(true).optional(),
     }),
-    out: z.object({ link: linkView }),
-    async run(context, { id: page, link, renew, ...to }) {
-      const { row, found } = await linkOf(context, page, link);
-      if (found.sort === 'main' && (renew || to.ends)) {
-        throw new Refusal('locked', 'Your main link keeps its address. You can close it instead.');
+    out: z.object({ link: linkView, note }),
+    async run(context, { id: page, link: which, renew, ...change }) {
+      const { store, me, origin } = context;
+      const { links, live } = await store.links.list(me, page);
+      if (renew || change.ends) {
+        const says = 'Your main link keeps its address. You can close it instead.';
+        mustBePrivate(links, which, says);
       }
-      const next = { ...change(found, row.page, to), ...(renew ? { code: newCode() } : {}) };
-      await context.store.links.put(context.me, page, next);
-      return { link: viewOf(context, row, next) };
+      const isMain = links.some((one) => one.id === which && one.sort === 'main');
+      const before = await addressesAt(context, isMain ? [live?.name] : []);
+      const { link, purge } = await store.links.set(me, page, which, {
+        ...change,
+        ...(renew ? { code: newCode() } : {}),
+      });
+      const isClear = await context.clear(purge, before);
+      const name = live?.name ?? null;
+      return {
+        link: linkSeen(link, origin, name),
+        ...noteOf(!isClear && `Done. ${SLOW} everybody sees it.`),
+      };
     },
   }),
 
-  /** Closes a link, or throws a private one away for good. */
+  /** Throws a private link away for good. The main one can only be closed (`links.set`, `off`). */
   'links.off': define({
     may: 'owner',
-    in: z.strictObject({ id, link: linkId, away: z.boolean().optional() }),
+    asksFirst: true,
+    in: z.strictObject({ id, link: linkId }),
     out: none,
-    async run(context, { id: page, link, away }) {
-      const { found } = await linkOf(context, page, link);
-      if (away && found.sort === 'main') {
-        throw new Refusal('locked', "Your main link can be closed, but it can't be thrown away.");
-      }
-      if (away) await context.store.links.drop(context.me, page, link);
-      else
-        await context.store.links.put(context.me, page, { ...found, off: true } satisfies Link &
-          LinkRow);
+    async run({ store, me }, { id: page, link }) {
+      const says = "Your main link can be closed, but it can't be thrown away.";
+      mustBePrivate((await store.links.list(me, page)).links, link, says);
+      await store.links.drop(me, page, link);
       return {};
     },
   }),

@@ -1,9 +1,9 @@
 import type { Page } from '@hrizzup/page';
 import { apply, pageSchema, shown } from '@hrizzup/page';
 import { random, randomOp, randomPage } from '@hrizzup/page/testing';
+import { shelf } from '@hrizzup/shelf/all';
 import { describe, expect, it } from 'vitest';
 import { AI, type Carry, Diary, HAND, IDEA } from '../fixtures/diary.ts';
-import { CARDS } from '../knowledge/cards.ts';
 import type { Op, PageLike } from '../page.ts';
 import { DAYS, Maker } from '../panel/panel.ts';
 import { SHELF } from '../panel/shelf.ts';
@@ -11,9 +11,8 @@ import { type Digest, digest } from './digest.ts';
 import { DIGEST_KEYS, DIGEST_WORDS } from './words.ts';
 
 const carry = apply as unknown as Carry;
-const all = { shows: { hide: [], rooms: null } };
 const asShown = (page: PageLike, hide: string[] = []): PageLike =>
-  shown(page as unknown as Page, { shows: { ...all.shows, hide } }) as unknown as PageLike;
+  shown(page as unknown as Page, { show: [], hide, news: 'show' }, shelf) as unknown as PageLike;
 
 /** A page with a title, words and a picture in one part, a map beside nothing, and two lists. */
 function start(): {
@@ -130,25 +129,30 @@ describe('who did what', () => {
       list: 'dated',
       pour: 'other',
     });
-    const clock = [...CARDS.values()].find((card) => card.kind === 'clock or counter');
-    if (!clock) throw new Error('no clock');
-    const fill = { rows: { $from: `lists/${diary.page.lists[0]?.id}`, as: 'rows' } };
+    const before = diary.page.things[3]?.fill ?? {};
+    const board = SHELF.get('small/departures');
+    const how = board?.recipes?.find(({ takes }) => takes === 'list');
+    if (!board || !how) throw new Error('no board that takes a list');
+    const fill = { [how.to]: { $from: `lists/${diary.page.lists[0]?.id}`, as: how.as } };
     diary.do(HAND, [
-      { do: 'set', at: `things/${id(3)}/is`, to: clock.id },
+      { do: 'set', at: `things/${id(3)}/is`, to: board.key },
       { do: 'set', at: `things/${id(3)}/fill`, to: fill },
     ]);
     expect(told(diary).things[3]).toMatchObject({
-      is: 'clock or counter',
+      is: 'machine or screen',
       list: 'dated',
       pour: 'hand',
       was: 'list',
       swap: 'hand',
     });
     // Back to a list again by our idea: the last change is the one that counts.
-    diary.do(IDEA, [{ do: 'set', at: `things/${id(3)}/is`, to: 'own/list' }]);
+    diary.do(IDEA, [
+      { do: 'set', at: `things/${id(3)}/is`, to: 'own/list' },
+      { do: 'set', at: `things/${id(3)}/fill`, to: before },
+    ]);
     expect(told(diary).things[3]).toMatchObject({
       is: 'list',
-      was: 'clock or counter',
+      was: 'machine or screen',
       swap: 'idea',
     });
   });
@@ -159,7 +163,7 @@ describe('what stays outside', () => {
     const { diary, id, band } = start();
     diary.do(HAND, [add('t_new00001', 'own/ink', band(1), id(3))]);
     const { page, steps } = diary;
-    const items = page.lists[0]?.items.map((item) => `${id(3)}/${item.id}`) ?? [];
+    const items = page.lists.flatMap((list) => list.items.map((item) => `${list.id}/${item.id}`));
     const tell = (hide: string[]) =>
       digest(asShown(page, hide), { whole: page, steps, mine: 0, shelf: SHELF });
     expect(tell(['t_new00001']).things.map((thing) => thing.is)).not.toContain('object');
@@ -198,35 +202,44 @@ describe('any page at all', () => {
         ])
       : [];
 
-  it('two hundred strange pages, changed at random, give fixed words and small numbers', () => {
-    let changes = 0;
-    for (let seed = 0; seed < 200; seed += 1) {
-      const r = random(seed);
-      const first = randomPage(r);
-      const diary = new Diary(first as unknown as PageLike, carry);
-      const who = [HAND, IDEA, AI];
-      for (let i = 0; i < 12; i += 1) {
-        const op = randomOp(r, diary.page as unknown as Page);
-        // The builder keeps no page that isn't one.
-        const { page } = apply(diary.page as unknown as Page, [op]);
-        if (!pageSchema.safeParse(page).success) continue;
-        changes += 1;
-        diary.do(r.one(who), [op as Op]);
-        if (i % 4 === 3) diary.undo(r.whole(2, diary.steps.length));
+  // Two hundred of them, in five groups, so that none nears the time a test may take on a busy machine.
+  it.each([0, 40, 80, 120, 160])(
+    'strange pages, changed at random, give fixed words and small numbers, from number %i on',
+    (from) => {
+      let changes = 0;
+      for (let seed = from; seed < from + 40; seed += 1) {
+        const r = random(seed);
+        const first = randomPage(r);
+        const diary = new Diary(first as unknown as PageLike, carry);
+        const who = [HAND, IDEA, AI];
+        for (let i = 0; i < 12; i += 1) {
+          const op = randomOp(r, diary.page as unknown as Page);
+          // The builder keeps no page that isn't one.
+          const { page } = apply(diary.page as unknown as Page, [op]);
+          if (!pageSchema.safeParse(page).success) continue;
+          changes += 1;
+          diary.do(r.one(who), [op as Op]);
+          if (i % 4 === 3) diary.undo(r.whole(2, diary.steps.length));
+        }
+        const { page, steps } = diary;
+        const one = digest(asShown(page), {
+          whole: page,
+          steps,
+          mine: r.whole(0, 5),
+          shelf: SHELF,
+        });
+        for (const word of wordsIn(one)) {
+          if (typeof word === 'string') expect(DIGEST_WORDS).toContain(word);
+          else expect(Number.isInteger(word) && word >= 0 && word <= 999, String(word)).toBe(true);
+        }
+        for (const key of keysIn(one)) expect(DIGEST_KEYS).toContain(key);
+        expect(one.bands.length).toBeGreaterThan(Math.max(-1, ...one.things.map((t) => t.band)));
+        for (const lies of one.bands.keys())
+          expect(one.things.some((thing) => thing.band === lies)).toBe(true);
       }
-      const { page, steps } = diary;
-      const one = digest(asShown(page), { whole: page, steps, mine: r.whole(0, 5), shelf: SHELF });
-      for (const word of wordsIn(one)) {
-        if (typeof word === 'string') expect(DIGEST_WORDS).toContain(word);
-        else expect(Number.isInteger(word) && word >= 0 && word <= 999, String(word)).toBe(true);
-      }
-      for (const key of keysIn(one)) expect(DIGEST_KEYS).toContain(key);
-      expect(one.bands.length).toBeGreaterThan(Math.max(-1, ...one.things.map((t) => t.band)));
-      for (const lies of one.bands.keys())
-        expect(one.things.some((thing) => thing.band === lies)).toBe(true);
-    }
-    expect(changes).toBeGreaterThan(500);
-  });
+      expect(changes).toBeGreaterThan(100);
+    },
+  );
 
   it('a page with nothing on it, and one with more than we count', () => {
     const empty = new Maker('non', { kind: 'person', name: 'Nobody' }).page;

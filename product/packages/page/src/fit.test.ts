@@ -1,17 +1,8 @@
 import { describe, expect, expectTypeOf, it } from 'vitest';
 import type { z } from 'zod';
 import { apply, clean } from './apply.ts';
-import { emptyPage } from './empty.ts';
-import {
-  fit as check,
-  type FitCode,
-  faint,
-  heavy,
-  isEmpty,
-  newStops,
-  type Screen,
-  withoutEmpty,
-} from './fit.ts';
+import { emptyPage, isEmpty, withoutEmpty } from './empty.ts';
+import { fit as check, type FitCode, faint, heavy, newStops, type Screen } from './fit.ts';
 import { chosen, lastGesture, lastUndo, takeBack } from './history.ts';
 import { newCode, newId } from './ids.ts';
 import { LIMITS } from './limits.ts';
@@ -145,6 +136,36 @@ describe('the check on a page', () => {
     expect(at({ title: 'ok' }, 'test/board', { paper: 'silk' })).toEqual(['shape']);
     const twice = [thing('t_aaaaaaaa'), thing('t_aaaaaaaa')];
     expect(codes({ ...page(), things: twice })).toEqual(['shape']);
+  });
+
+  it("lets an entry keep what the element's own recipe wrote into it, and nothing else", () => {
+    const records: Records = {
+      get: () => ({
+        ...board,
+        recipes: [
+          {
+            as: 'board',
+            to: 'rows',
+            takes: 'list',
+            map: { what: 'name' },
+            set: { tilt: 2 },
+            vary: { cost: ['free', 'whatever you like'] },
+          },
+        ],
+      }),
+    };
+    const has = (row: { [name: string]: Json }) =>
+      check(
+        page({ things: [thing('t_aaaaaaaa', { is: 'test/board', fill: { rows: [row] } })] }),
+        records,
+      )
+        .filter((one) => one.stop)
+        .map((one) => one.says);
+    expect(has({ id: 'i_aaaaaaaa', what: 'Bread', tilt: 2, cost: 'whatever you like' })).toEqual(
+      [],
+    );
+    expect(has({ id: 'i_aaaaaaaa', tilt: 3 })).toHaveLength(1);
+    expect(has({ id: 'i_aaaaaaaa', cost: 'more than ten letters' })).toHaveLength(1);
   });
 
   it('stops what is gone', () => {

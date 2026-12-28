@@ -9,6 +9,7 @@ import { siteOrigin, studioEnabled } from '@/lib/env.ts';
 import { visitor } from './allow.ts';
 import type { Context, May } from './calls/define.ts';
 import { calls } from './calls/index.ts';
+import { drawAnew } from './redraw.ts';
 import { isNotHere, isNotYours, Refusal } from './refusal.ts';
 import { type Studio, studio } from './server.ts';
 import type { Me } from './store.ts';
@@ -59,6 +60,16 @@ export async function meOf(
   return { secret, account: secret && `browser ${secret}` };
 }
 
+/** What a call works with, for whoever asks with these headers. */
+export const contextOf = (set: Studio, headers: Headers, me: Me, own: Context['own']): Context => ({
+  ...set,
+  me,
+  own,
+  clear: (purge, before) => set.clear(purge, () => drawAnew(set, headers, before, purge.names)),
+  origin: siteOrigin(),
+  from: visitor(headers),
+});
+
 /**
  * `POST /api/studio/<name>`: one call of the builder. On production it answers "not found" before anything is read. A write from
  * another site is refused, a body holds at most 1 MB, and no answer is ever kept. What a person did wrong or can't do is a 200 with
@@ -86,18 +97,12 @@ export async function handle(
   let cookie: string | undefined;
   try {
     const me = await meOf(request.headers, set);
-    const context: Context = {
-      ...set,
-      me,
-      origin: siteOrigin(),
-      from: visitor(request.headers),
-      own() {
-        const secret = cookieOf(request.headers, DRAFT_COOKIE);
-        const kept = me.secret !== null && secret ? secret : randomBytes(32).toString('base64url');
-        cookie = draftCookie(kept);
-        return hashOf(kept);
-      },
-    };
+    const context = contextOf(set, request.headers, me, () => {
+      const secret = cookieOf(request.headers, DRAFT_COOKIE);
+      const kept = me.secret !== null && secret ? secret : randomBytes(32).toString('base64url');
+      cookie = draftCookie(kept);
+      return hashOf(kept);
+    });
     const input = found.in.safeParse(body);
     if (!input.success) return no({ why: 'shape', says: sayWhere(input.error.issues[0]) });
     await mayCall(found, context, input.data);

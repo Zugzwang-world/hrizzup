@@ -19,6 +19,8 @@ const FACT_SAYS: Record<MoveOf<'fact'>['fact'], string> = {
   song: 'Wrote down the song',
 };
 
+const linkOf = (said: unknown) => (typeof said === 'string' ? linkIn(said) : undefined);
+
 export function fact(desk: Desk, one: MoveOf<'fact'>, as: MovesAs): Done {
   if (!told(one.said, as)) {
     throw new No(
@@ -110,7 +112,7 @@ export function fact(desk: Desk, one: MoveOf<'fact'>, as: MovesAs): Done {
       return { says };
     }
     case 'link': {
-      const to = linkIn(String(raw.to ?? raw.link ?? raw.url ?? one.to));
+      const to = linkOf(raw.to ?? raw.link ?? raw.url ?? one.to);
       if (!to)
         throw new No(
           'shape',
@@ -126,7 +128,7 @@ export function fact(desk: Desk, one: MoveOf<'fact'>, as: MovesAs): Done {
       return { says };
     }
     case 'song': {
-      const link = linkIn(String(raw.link ?? raw.to ?? raw.url ?? one.to));
+      const link = linkOf(raw.link ?? raw.to ?? raw.url ?? one.to);
       if (!link)
         throw new No('shape', 'A song needs its link: {"link":"https://…","title":"…","by":"…"}.');
       const title = needed(raw.title ?? 'A song', 120, 'title');

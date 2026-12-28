@@ -42,7 +42,13 @@ Turned down:
 | band, room | off | on | on if `news` is `show`, or if something in it is on |
 | `gift` | off | on: only `from` leaves | off. At `/gift/<code>`, until it is kept, the whole card shows |
 
-`showsOf(link, page)` gives every key that is off, and that goes into `shown`.
+A key that stands in both lists is off. `showsOf(link, page)` gives every key that is off, and that goes into `shown`.
+
+**What goes with a switch** (from the reviews of 28 December 2026):
+
+- A phone number, a mail or a street that is off is also taken out of every text it was typed into, as people type it: with other spaces or dashes, with or without the country, in Thai digits, right behind a word, "at" for `@` (`place/reach.test.ts` has the list). A further page whose name held it gets another address too. Seven digits of a number are enough to find it; a number written in words is not found.
+- `prices` and `reach` are two switches over the whole page. `prices` takes out each field an element's record says is a price (`keptBackIn` in `@hrizzup/shelf`). `reach` takes out the fields that are a way to reach somebody, the facts phone, mail and place, and numbers, mails and chat addresses in texts. What reads as a number to call: a country, a leading nought, the American way, ten digits in a row, or any number behind "call" and the like. Dates, hours and prices stay; so does an eight-digit number that says nothing of what it is.
+- Whatever the switches say, these never leave: the owner's list names, hidden things, the back of a thing, a field its element's record doesn't name, the IDs a remix came from, a thing without a record, what the gift says (only `from` can), and the facts nothing on a page draws (what somebody loves, for whom, city, country, the song).
 
 **3. The calls.** `links.make { name, show, hide, ends }`: both lists as they stood on the screen. `links.set { show, hide, … }`: only what was just switched. `links.list` adds `fresh`: what is on the page and in neither list ("3 new things are off here"). The screen lists the draft's things and those of the version people see now, and says "still on your live page until you publish" where they differ. It also says that name, line and background show on every link.
 
@@ -77,7 +83,7 @@ The exact rules for `next.config.ts` are in the note on sealed frames (it comes 
 
 **9. A still's name** is the first 32 hex letters of an HMAC (its key derived from an existing server secret) over the page's ID, the thing **as `shown` left it**, and the look. A bare hash would let somebody check a guess. If there is none yet: the element's own still from the shelf, never the one made for another link.
 
-**10. Clearing.** Publish, `links.set` on the main link, taking a page off, `meet.yes`, `meet.away` and a new share picture hand the database's `purge` to `purgePublicPages`. If it answers `within_an_hour`: again 5 s, 30 s, 2 and 4 minutes later in `waitUntil` (the route's `maxDuration` is 300), and say "Switched off. It can take a few minutes until nobody sees it." A page that draws other people's pages (front, market) carries each one's account tag.
+**10. Clearing.** Publish, `links.set` on the main link, taking a page off, `meet.yes`, `meet.away` and a new share picture hand the database's `purge` to `purgePublicPages`. If it answers `within_an_hour`: again at once, and 30 seconds, 2 minutes and 3 minutes 40 seconds after, in `waitUntil` (the route's `maxDuration` is 300; one question to the edge waits 2 seconds at most, so the last one still fits), and the call answers a `note` for the person: it can take a few minutes until nobody sees it. A page that draws other people's pages (front, market) carries each one's account tag. A copy drawn just before the change can be put away just after the clearing, so a change that was cleared is cleared once more after 1.5 seconds (seen on a preview, 28 December: the page asked for with a query kept the old copy until the purge at 5 seconds). **After each clearing the site asks for the page itself** (`lib/studio/redraw.ts`): every address under the name, the ones it had before the change and the ones it has now, and the text beside each. A cleared copy lies at Vercel until somebody asks; that first visitor waits for the new page, and whoever comes in the same moment is handed the old copy once more (`STALE`), however long ago it was cleared (seen on two previews, 28 December: 5 and 6 seconds old, long after both clearings). So the first visitor is always the site. It passes Vercel's login with the cookie of whoever made the change, to the same address only; it holds no key of its own. If it doesn't get through, the copies are cleared all the same and only that moment stays.
 
 **11. What a visitor of a private link gets**
 
@@ -109,6 +115,7 @@ The exact rules for `next.config.ts` are in the note on sealed frames (it comes 
 | Previews in chats | A chat keeps the picture it fetched |
 | Steps, the making-of, notes, answers | Never leave the draft. A public making-of plays only what is on the page now |
 | The person's own AI | Works on the draft; is never told a link's code |
+| `/Link/<code>`, as a phone may type it | Sent on to `/link/<code>` with the code as it was typed: in a code a capital is a letter of its own |
 | Timing | A closed code takes 0.1 ms longer than a wrong one. Who could measure that already holds the code |
 | "Scratch it off", "opens on her birthday" | The words are in the page from the start. The element's own text says so to its owner |
 
@@ -131,8 +138,8 @@ The exact rules for `next.config.ts` are in the note on sealed frames (it comes 
 
 ## 5. Tests that must exist
 
-1. **Every byte.** A page with 100 things in every way of a band; in each word, item, fact, title, room, alt text, gift card, file ID and still a word nobody else uses. Six links with random switches. A production build and a real database. For each link ask every address: the page, each room, `?_rsc=` with and without the prefetch headers, `/text`, `.md`, API, MCP, `page.read`, `links.read`, the share picture's source, print, and the same with a slash, capitals and `HEAD`. In headers and body, after undoing HTML, JSON, URL and base64 writing: no hidden word, ID or still. On private ones also no username, page ID, account, other code or link name. **And each shown word is found,** or the test would pass on an empty page.
-2. **No address forgotten.** The build's own list of routes is read; each stands in the test above or in a short list of those that never show a person's page. A lane that adds one has to choose.
+1. **Every byte.** A page with 100 things in every way of a band; in each word, item, fact, title, room, alt text, gift card, file ID and still a word nobody else uses. Six links with random switches. A production build and a real database. For each link ask every address: the page, each room, `?_rsc=` with and without the prefetch headers, `/text`, `.md`, API, MCP, `page.read`, `links.read`, the share picture's source, print, and the same with a slash, capitals and `HEAD`. In headers and body, after undoing HTML, JSON, URL and base64 writing: no hidden word, ID or still. On private ones also no username, page ID, account, other code or link name. **And each shown word is found,** or the test would pass on an empty page. What has to be missing is read off the switches alone, not off `shown`, which is what is being tested.
+2. **No address forgotten.** The folders of `app/` are read (`e2e/support/every-route.test.ts`); each stands in the test above or in a short list of those that never show a person's page. A lane that adds one has to choose.
 3. `isOn`: the table, line by line. With 300 random pages and links, nothing that is in neither list shows on a private link, whole lists' items apart.
 4. The same bytes for all wrong codes (tried: equal apart from the code). The database gives one answer to ten kinds: `studio_links.test.sql`.
 5. Three seconds: switched off on the main link and on a private one, watched from a second browser on staging, 20 of 20.

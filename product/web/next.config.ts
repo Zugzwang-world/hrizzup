@@ -93,6 +93,11 @@ const config: NextConfig = {
           { key: 'X-Robots-Tag', value: 'noindex, nofollow' },
         ],
       })),
+      // Nothing under these addresses is kept by anybody, the site's "Page not found" for an address there included.
+      ...['/link', '/gift', '/meet'].map((at) => ({
+        source: `${at}/:path*`,
+        headers: [{ key: 'Cache-Control', value: 'private, no-store' }],
+      })),
       ...(studioEnabled() ? [{ source: '/studio/:path*', headers: [studioPermissions] }] : []),
     ];
   },

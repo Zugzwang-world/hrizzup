@@ -4,7 +4,10 @@ import { partsOf, valueAt } from './path.ts';
 import type { ElementRecord } from './record.ts';
 import type { Json, List, Page, Thing } from './types.ts';
 
-/** `{ "$from": "lists/l_x1", "as": "board" }`: this value is filled from the page. */
+/**
+ * `{ "$from": "lists/l_x1", "as": "board" }`: this value is filled from the page. A phone number or a mail address `as` a `link` is
+ * the address that calls or writes: a "Call me" that follows the number wherever it is changed.
+ */
 export type From = { $from: string; as?: string };
 
 export const isFrom = (value: unknown): value is From =>
@@ -26,12 +29,22 @@ function poured(
   return list.items.map((item) => ({ ...item }));
 }
 
+const reaching = (fact: string, value: string): string =>
+  fact === 'facts/phone'
+    ? `tel:${value.replace(/[^+\d]/g, '')}`
+    : fact === 'facts/mail'
+      ? `mailto:${value.trim()}`
+      : value;
+
 /** What a `$from` names: the page's name or line, a fact, a list poured, or one value of a list's item. */
 export function takeFrom(page: Page, from: From, record?: ElementRecord): Json | undefined {
   const parts = partsOf(from.$from);
   const [root, id, items] = parts;
   if ((root === 'name' || root === 'line') && parts.length === 1) return page[root];
-  if (root === 'facts' && parts.length > 1) return valueAt(page, parts);
+  if (root === 'facts' && parts.length > 1) {
+    const value = valueAt(page, parts);
+    return from.as === 'link' && typeof value === 'string' ? reaching(from.$from, value) : value;
+  }
   if (root !== 'lists') return undefined;
   if (parts.length === 2) {
     const list = page.lists.find((one) => one.id === id);

@@ -1,7 +1,6 @@
 import type { Facts, FileFacts, Page, Thing } from '@hrizzup/page';
 import type { Dressed } from '@hrizzup/remix';
-import type { CSSProperties, ReactNode } from 'react';
-import { Letters, lettersOf } from '@/components/remix/letters.tsx';
+import { type CSSProperties, lazy, type ReactNode, Suspense } from 'react';
 import { dayLine, weekLines } from './hours.ts';
 import { curve, PEN } from './ink.ts';
 import { Large } from './large.tsx';
@@ -11,6 +10,7 @@ import { Picture } from './picture.tsx';
 import { Player } from './player.tsx';
 import type { Read } from './read.ts';
 import type { Met, Mode } from './types.ts';
+import { ACCENTS, asBigAsItGoes, HANGS, STACKED, widthOf } from './wide.ts';
 
 /**
  * The page's own things (`own/…`; what each holds is `ownRecords` in `@hrizzup/page`). Plain, real text and real links: readable
@@ -61,24 +61,36 @@ function Field({ as: Tag, at, text, ask, mode, className, style }: FieldProps) {
   );
 }
 
-const longest = (text: string): number =>
-  Math.max(1, ...text.split(/\s+/).map((word) => [...word].length));
+// Plain type needs none of it, so it comes only with a page whose titles are made.
+const Made = lazy(() => import('./made.tsx'));
 
 function Title({ thing, page, fill, look, mode, top, dressed }: OwnProps) {
   const text = fill.text('text');
   const size = look.one('size', ['small', 'normal', 'big', 'huge'], 'normal');
-  const all = [...text].length;
-  // As big as it goes: a short title fills its width in one line, a longer one by its longest word.
-  const letters = size === 'huge' && all <= 14 ? all : longest(text);
+  const { text: face } = page.look;
+  const fit =
+    size === 'huge'
+      ? { '--fit': asBigAsItGoes(text, face, STACKED.test(text) ? 1.22 : 0.9) }
+      : { '--words-wide': widthOf(text, face).toFixed(2) };
   const align = look.one('align', ['left', 'middle', 'right'], 'left');
   const made = text !== '' && (page.look.letters?.way ?? 'plain') !== 'plain';
   const as = top ? 'h1' : 'h2';
   const seed = [...thing.id].reduce((sum, letter) => (sum * 31 + letter.charCodeAt(0)) % 9973, 7);
-  const drawing = made ? { ...lettersOf(page.look, dressed), text, size, align, seed } : null;
+  const draw = (Tag: 'h1' | 'h2' | 'span') => (
+    <Suspense fallback={<Tag dir="auto">{text}</Tag>}>
+      <Made look={page.look} {...{ dressed, text, size, align, seed }} as={Tag} />
+    </Suspense>
+  );
   return (
-    <hgroup className={`hz-title hz-size-${size}`} data-align={align} data-made={made || undefined}>
-      {drawing && mode !== 'edit' ? (
-        <Letters {...drawing} as={as} />
+    <hgroup
+      className={`hz-title hz-size-${size}`}
+      data-align={align}
+      data-made={made || undefined}
+      data-tall={(size !== 'huge' && ACCENTS.test(text)) || STACKED.test(text) || undefined}
+      data-hangs={HANGS.test(text) || undefined}
+    >
+      {made && mode !== 'edit' ? (
+        draw(as)
       ) : (
         <Field
           as={as}
@@ -86,13 +98,13 @@ function Title({ thing, page, fill, look, mode, top, dressed }: OwnProps) {
           text={text}
           ask="What should it say?"
           mode={mode}
-          style={{ '--letters': letters } as CSSProperties}
+          style={fit as CSSProperties}
         />
       )}
       {/* In the studio the drawing lies over the words, and gives way while they are typed. */}
-      {drawing && mode === 'edit' ? (
+      {made && mode === 'edit' ? (
         <div className="hz-drawn" aria-hidden="true">
-          <Letters {...drawing} as="span" />
+          {draw('span')}
         </div>
       ) : null}
       {fill.text('under') ? (
@@ -241,6 +253,7 @@ function Filling({
             '--small': `url("${small}")`,
             '--large': `url("${large}")`,
             backgroundPosition: at,
+            ...(file.wide && file.tall ? { '--ratio': (file.wide / file.tall).toFixed(3) } : {}),
           } as CSSProperties
         }
       />
@@ -397,8 +410,9 @@ function Links({ fill, look }: OwnProps) {
 
 function OneList({ fill, look, mode, share }: OwnProps) {
   const as = look.one('as', ['lines', 'pictures', 'days', 'columns'], 'lines');
+  const size = look.one('size', ['small', 'normal', 'big'], 'normal');
   return (
-    <div className={`hz-list hz-as-${as}`}>
+    <div className={`hz-list hz-as-${as} hz-size-${size}`}>
       <Field
         as="h3"
         at="fill/title"

@@ -1,14 +1,16 @@
 import { nameOf } from '@hrizzup/letters';
+import { type ElementRecord, type Field, type Fields, fileId } from '@hrizzup/page';
 import { at } from './apply.ts';
 import { colourIn } from './colour.ts';
 import type { Json, Page } from './page.ts';
-import { type Field, type Fields, isOwn, type Made } from './shelf.ts';
+import { isOwn } from './record.ts';
 
 /** A value made to fit its field, or the plain sentence that says what is wrong with it. */
 export type Settled = { readonly ok: Json } | { readonly no: string };
 const no = (says: string): Settled => ({ no: says });
 
-const letters = (text: string) => [...text].length;
+/** Counted as the page counts them. */
+const letters = (text: string) => text.length;
 /** Several lines as one. */
 export const oneLine = (text: string): string =>
   text
@@ -63,7 +65,7 @@ export type Sources = (
  * What may be poured into what: the place is there, it holds the right kind of thing, and a list comes through a recipe.
  * `grown`: what is joined already may have become longer since, which is told but breaks nothing.
  */
-export function sourcesOf(page: Page, record: Made, grown = false): Sources {
+export function sourcesOf(page: Page, record: ElementRecord, grown = false): Sources {
   return ({ $from, as }, field, path) => {
     const whence = `${named(path)} points at “${$from.slice(0, 40)}”`;
     if (
@@ -92,7 +94,13 @@ export function sourcesOf(page: Page, record: Made, grown = false): Sources {
     const got =
       Array.isArray(there) || (typeof there === 'object' && there !== null)
         ? { no: '' }
-        : settle(grown && field.max ? { ...field, max: LONGEST } : field, there, path);
+        : settle(
+            grown && (field.kind === 'text' || field.kind === 'long_text')
+              ? { ...field, max: LONGEST }
+              : field,
+            there,
+            path,
+          );
     if ('no' in got) return `${whence}, which doesn’t fit: ${got.no || 'that isn’t one value.'}`;
     // it is shown as it stands there, so it has to stand there as it may be shown
     return field.kind === 'link' && got.ok !== there
@@ -154,17 +162,20 @@ export function settle(field: Field, value: unknown, path = '', from?: Sources):
     }
     case 'choice': {
       const options = field.options ?? [];
-      const asked = String(value).trim().toLowerCase();
+      const asked =
+        typeof value === 'string' || typeof value === 'number'
+          ? String(value).trim().toLowerCase()
+          : undefined;
       const one = options.find(
-        (o) => o.name.toLowerCase() === asked || o.label.toLowerCase() === asked,
+        (o) => String(o.name).toLowerCase() === asked || o.label.toLowerCase() === asked,
       );
       return one
         ? { ok: one.name }
         : no(`${named(path)} is one of: ${options.map((o) => o.name).join(', ')}.`);
     }
     case 'file':
-      return typeof value === 'string' && /^f_[a-z0-9]{8,32}$/i.test(value)
-        ? { ok: value }
+      return fileId.safeParse(value).success
+        ? { ok: value as string }
         : no(`${named(path)} takes one of the person’s own files, like f_…. Ask them for it.`);
     case 'list': {
       if (!Array.isArray(value)) return no(`${named(path)} takes a list.`);

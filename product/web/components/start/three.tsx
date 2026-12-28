@@ -1,15 +1,16 @@
 'use client';
 
+import { firstPages } from '@hrizzup/first';
 import type { FileFacts, Page } from '@hrizzup/page';
 import { useEffect, useRef, useState } from 'react';
 import { Sheet } from '@/components/sheet';
 import { Button, IconButton } from '@/components/ui/button.tsx';
 import { Icon } from '@/components/ui/icons.tsx';
+import { Failed, Wait } from '@/components/ui/states.tsx';
 import { Tag } from '@/components/ui/tag.tsx';
 import { start } from '@/content/words/start.ts';
 import type { Answers, Told } from './answers.ts';
 import { type Begun, begin } from './begin.ts';
-import { firstPages } from './first.ts';
 import styles from './start.module.css';
 
 const PLACES = [0, 1, 2] as const;
@@ -41,22 +42,30 @@ export function Three({
   const [taken, setTaken] = useState<number | null>(null);
   // What went wrong with one of them: it couldn't be kept, or it is kept and a photo is missing.
   const [wrong, setWrong] = useState<{ place: number; says: string; begun?: Begun } | null>(null);
+  // What the pages are made of comes over the line, and that can break.
+  const [lost, setLost] = useState(false);
+  const [tries, setTries] = useState(0);
   const finger = useRef<{ x: number; y: number } | null>(null);
   const head = useRef<HTMLHeadingElement>(null);
   const words = start.three;
 
   // The answers are made anew at every change of the screen, so what they say decides, not the object.
   const asked = JSON.stringify([answers, round]);
-  // biome-ignore lint/correctness/useExhaustiveDependencies: `asked` stands for the answers, their photos and the round.
+  // biome-ignore lint/correctness/useExhaustiveDependencies: `asked` stands for the answers, their photos and the round, `tries` for asking once more.
   useEffect(() => {
     let wanted = true;
-    firstPages(answers, files, round).then((three) => {
-      if (wanted) setPages(three);
-    });
+    firstPages({ told: {}, ...answers }, files, round).then(
+      (three) => {
+        if (!wanted) return;
+        setPages(three);
+        setLost(false);
+      },
+      () => wanted && setLost(true),
+    );
     return () => {
       wanted = false;
     };
-  }, [asked]);
+  }, [asked, tries]);
 
   // It may come later than the screen it stands on: then its title is read out now.
   useEffect(() => head.current?.focus({ preventScroll: true }), []);
@@ -91,6 +100,14 @@ export function Three({
         </h1>
         <p>{words.says}</p>
       </header>
+
+      {lost && (
+        <Failed
+          happened={words.missed}
+          safe={words.safe}
+          act={{ says: words.again, do: () => setTries((now) => now + 1) }}
+        />
+      )}
 
       <div className={styles.turn}>
         <IconButton
@@ -154,7 +171,7 @@ export function Three({
                 )}
               </div>
               <div className={styles.paper} inert aria-hidden="true">
-                {page && <Sheet page={page} files={files} mode="still" awake={false} />}
+                {page && <Sheet page={page} files={files} mode="still" />}
               </div>
             </article>
           );

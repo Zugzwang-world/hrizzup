@@ -1,0 +1,175 @@
+/* An AI on the page: the line under the bar, the pointer at the edge, its question, its changes. */
+
+.line {
+  position: fixed;
+  z-index: 29;
+  top: calc(var(--bar) + env(safe-area-inset-top, 0px));
+  right: 0;
+  left: 0;
+  display: flex;
+  height: var(--guest);
+  align-items: center;
+  gap: 4px;
+  padding: 0 8px 0 16px;
+  border-bottom: 1px solid var(--line);
+  background: var(--tray);
+  transition: transform var(--slide) var(--ease);
+}
+
+.line p {
+  min-width: 0;
+  flex: 1 1 auto;
+  margin: 0;
+  overflow: hidden;
+  font-size: 0.9375rem;
+  font-weight: 600;
+  text-overflow: ellipsis;
+  white-space: nowrap;
+}
+
+/* While it works a dot goes in and out in front of its name. */
+.line p::before {
+  display: inline-block;
+  width: 8px;
+  height: 8px;
+  margin-right: 10px;
+  border-radius: 50%;
+  background: var(--good);
+  content: "";
+}
+
+.line p[data-works]::before {
+  animation: works 1.4s ease-in-out infinite alternate;
+}
+
+@keyframes works {
+  to {
+    opacity: 0.25;
+  }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .line p[data-works]::before {
+    animation: none;
+  }
+}
+
+.line > button {
+  flex: none;
+  white-space: nowrap;
+}
+
+/* What stands above the tools: the pointer, and under it one card. */
+.low {
+  position: fixed;
+  z-index: 26;
+  right: 8px;
+  bottom: var(--low);
+  left: 8px;
+  display: grid;
+  justify-items: center;
+  gap: 8px;
+  pointer-events: none;
+}
+
+.low > * {
+  pointer-events: auto;
+}
+
+.arrow {
+  display: flex;
+  max-width: 100%;
+  min-height: 48px;
+  align-items: center;
+  gap: 8px;
+  padding: 0 16px 0 12px;
+  border: 1px solid var(--edge);
+  border-radius: 3px;
+  background: var(--bench);
+  color: var(--ink);
+  font: inherit;
+  font-size: 0.9375rem;
+  font-weight: 600;
+  cursor: pointer;
+}
+
+.arrow span {
+  min-width: 0;
+  overflow: hidden;
+  text-overflow: ellipsis;
+  white-space: nowrap;
+}
+
+.arrow svg {
+  flex: none;
+}
+
+.arrow[data-way="up"] {
+  position: fixed;
+  z-index: 25;
+  top: calc(var(--bar) + var(--guest) + 12px + env(safe-area-inset-top, 0px));
+  left: 50%;
+  max-width: calc(100vw - 32px);
+  translate: -50% 0;
+}
+
+.card {
+  width: 100%;
+  padding: 12px 8px 12px 16px;
+  border: 1px solid var(--line);
+  border-radius: 3px;
+  background: var(--bench);
+  box-shadow: 0 8px 24px #00000066;
+}
+
+.card p {
+  margin: 0;
+  font-weight: 600;
+  overflow-wrap: anywhere;
+}
+
+.card .left {
+  color: var(--soft);
+  font-size: 0.9375rem;
+  font-weight: 400;
+}
+
+.card ul {
+  max-height: 40dvh;
+  margin: 0;
+  padding: 0;
+  overflow-y: auto;
+  list-style: none;
+}
+
+.card li {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 12px;
+}
+
+.card li span {
+  min-width: 0;
+  font-size: 0.9375rem;
+  overflow-wrap: anywhere;
+}
+
+.card li > button {
+  flex: none;
+}
+
+.acts {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 8px;
+  margin-top: 12px;
+}
+
+@media (min-width: 900px) {
+  .low {
+    right: 16px;
+    left: auto;
+    width: 25rem;
+  }
+}

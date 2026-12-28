@@ -1,17 +1,15 @@
 export { type Answers, answersSchema, type Facets, facetsSchema } from './answers.ts';
 export { type Applied, apply, clean } from './apply.ts';
 export { become } from './become.ts';
-export { emptyPage, PLAIN_LOOK } from './empty.ts';
+export { emptyPage, isEmpty, PLAIN_LOOK, withoutEmpty } from './empty.ts';
 export {
   type Fit,
   type FitCode,
   faint,
   fit,
   heavy,
-  isEmpty,
   newStops,
   type Screen,
-  withoutEmpty,
 } from './fit.ts';
 export { chosen, lastGesture, lastUndo, standing, type Taken, takeBack } from './history.ts';
 export { type IdKind, newCode, newId } from './ids.ts';
@@ -27,11 +25,13 @@ export {
   textOf,
 } from './json.ts';
 export { isCore, isOwn, LIMITS, OWN, type Own, SHEET } from './limits.ts';
+export { oneLine } from './one-line.ts';
 export { ownRecords, SHOWN_FACTS, type ShownFact } from './own.ts';
 export { hasIds, partsOf, pathOf, placeIn, valueAt } from './path.ts';
 export * from './place/index.ts';
 export type { Choice, ElementRecord, Field, Fields, Recipe, Records } from './record.ts';
 export { type From, fromsIn, isFrom, resolve } from './resolve.ts';
+export { isRoomWord, roomWord } from './room-word.ts';
 export {
   bandId,
   bandSchema,
@@ -59,12 +59,12 @@ export {
   refSchema,
   roomId,
   roomSchema,
-  showsSchema,
   stepSchema,
+  switchesSchema,
   thingId,
   thingSchema,
 } from './schema.ts';
-export { docsOf, filesOf, hidesItem, namedIn, parts, shown, usersOf } from './shown.ts';
+export { docsOf, filesOf, namedIn, type Shown, shown, usersOf } from './shown.ts';
 export type {
   Band,
   Box,
@@ -83,10 +83,17 @@ export type {
   Op,
   Page,
   Room,
-  Shows,
   Step,
   Thing,
   Way,
   Who,
 } from './types.ts';
-export { factsShown, nameOf, recordOf, type Words, words, wordsOf } from './words.ts';
+export {
+  addressesOf,
+  factsShown,
+  nameOf,
+  recordOf,
+  type Words,
+  words,
+  wordsOf,
+} from './words.ts';

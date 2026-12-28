@@ -45,9 +45,37 @@ const done = <T>(request: IDBRequest<T>): Promise<T> =>
     request.onerror = () => reject(request.error);
   });
 
+/**
+ * A window that closes has no moment left for the browser's database. What is changed in its last instant (somebody was still writing)
+ * is written down here first, which is done at once, and found again when the page is opened next.
+ */
+const left = (id: string) => `hz-left ${id}`;
+function leftHere(id: string): Unsent[] {
+  try {
+    const kept: unknown = JSON.parse(localStorage.getItem(left(id)) ?? '[]');
+    return Array.isArray(kept) ? (kept as Unsent[]) : [];
+  } catch {
+    return [];
+  }
+}
+function leave(id: string, steps: readonly Unsent[]): void {
+  try {
+    if (steps.length > 0) localStorage.setItem(left(id), JSON.stringify(steps));
+    else localStorage.removeItem(left(id));
+  } catch {
+    // Too much, or a browser that keeps nothing: the database may still make it.
+  }
+}
+
 /** The browser's own database. Where it can't be opened (a private window can refuse), memory takes its place. */
 export function browserBox(): DraftBox {
   const instead = memoryBox();
+  let closes = false;
+  if (typeof window !== 'undefined') {
+    // Before anybody else hears of it, so what they still write down then is caught.
+    window.addEventListener('pagehide', () => (closes = true), { capture: true });
+    window.addEventListener('pageshow', () => (closes = false), { capture: true });
+  }
   let opened: Promise<IDBDatabase | null> | undefined;
   const open = () => {
     opened ??= (async () => {
@@ -80,6 +108,13 @@ export function browserBox(): DraftBox {
   }
   // Keys are `[page, order, ref]`, so one page's steps come back together and in their order.
   const key = (id: string, step: Unsent) => [id, step.order, step.ref];
+  const put = (id: string, step: Unsent) =>
+    use(
+      'steps',
+      'readwrite',
+      async (store) => void (await done(store.put(step, key(id, step)))),
+      () => instead.add(id, step),
+    );
   return {
     page: (id) =>
       use(
@@ -95,20 +130,28 @@ export function browserBox(): DraftBox {
         async (store) => void (await done(store.put(kept, id))),
         () => instead.keep(id, kept),
       ),
-    unsent: (id) =>
-      use(
+    unsent: async (id) => {
+      const kept = await use<Unsent[]>(
         'steps',
         'readonly',
         (store) => done(store.getAll(IDBKeyRange.bound([id], [id, []]))),
         () => instead.unsent(id),
-      ),
-    add: (id, step) =>
-      use(
-        'steps',
-        'readwrite',
-        async (store) => void (await done(store.put(step, key(id, step)))),
-        () => instead.add(id, step),
-      ),
+      );
+      const late = leftHere(id).filter((one) => !kept.some((it) => it.ref === one.ref));
+      await Promise.all(late.map((step) => put(id, step)));
+      leave(id, []);
+      return [...kept, ...late].sort((a, b) => a.order - b.order);
+    },
+    add: async (id, step) => {
+      const isLast = closes || (typeof document !== 'undefined' && document.hidden);
+      if (isLast) leave(id, [...leftHere(id), step]);
+      await put(id, step);
+      if (isLast)
+        leave(
+          id,
+          leftHere(id).filter((one) => one.ref !== step.ref),
+        );
+    },
     drop: (id, gone) =>
       use(
         'steps',

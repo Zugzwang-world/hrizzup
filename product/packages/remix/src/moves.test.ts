@@ -1,12 +1,17 @@
 import { chance } from '@hrizzup/letters';
+import { apply, newStops, same } from '@hrizzup/page';
+import { shelf as elements } from '@hrizzup/shelf/all';
 import { describe, expect, it } from 'vitest';
 import { applied } from './apply.ts';
 import { between } from './between.ts';
+import { lch } from './colour.ts';
+import { dress } from './dress.ts';
 import { bakery, empty, musician, shelf } from './fixtures/pages.ts';
 import { unsound } from './fixtures/sound.ts';
 import { weekIn } from './hours.ts';
 import { type MovesAs, moves, several } from './moves.ts';
 import type { Page } from './page.ts';
+import type { Shelf } from './record.ts';
 import { flatSchema, moveSchema, readMove, type SaidMove, tidy, WORDS } from './vocabulary.ts';
 import { whereIn } from './where.ts';
 
@@ -68,7 +73,7 @@ describe('between', () => {
       if (n % 4 === 0)
         next.things.splice(n % 6, 0, {
           ...(musician.things[0] as Page['things'][number]),
-          id: `t_new${n}`,
+          id: `t_new00000${n}`,
         });
       const ops = between(musician, next);
       expect(applied(musician, ops)).toEqual(next);
@@ -79,9 +84,9 @@ describe('between', () => {
 describe('what people say about places', () => {
   it('is understood', () => {
     expect(whereIn('above the menu')).toEqual({ by: 'above', what: 'the menu' });
-    expect(whereIn('Beside t_photo, on the left')).toEqual({
+    expect(whereIn('Beside t_photo000, on the left')).toEqual({
       by: 'beside',
-      what: 't_photo',
+      what: 't_photo000',
       side: 'left',
     });
     expect(whereIn('at the top, full width')).toEqual({
@@ -104,61 +109,65 @@ describe('what people say about places', () => {
 describe('place', () => {
   it('puts something above another thing', () => {
     const { page, says } = done(bakery, { do: 'place', on: 'the photo', where: 'above the words' });
-    expect(order(page)[0]).toEqual(['t_title', 't_photo', 't_words']);
+    expect(order(page)[0]).toEqual(['t_title000', 't_photo000', 't_words000']);
     expect(says).toBe('Moved the picture above the words');
   });
 
   it('gives two things that stood under each other a part of their own when one goes beside the other', () => {
-    const { page } = done(bakery, { do: 'place', on: 't_menu', where: 'beside t_words' });
-    expect(order(page)).toEqual([['t_title'], ['t_words', 't_menu'], ['t_photo', 't_hours']]);
-    const band = page.bands.find((one) => one.id === thing(page, 't_menu')?.band);
+    const { page } = done(bakery, { do: 'place', on: 't_menu0000', where: 'beside t_words000' });
+    expect(order(page)).toEqual([
+      ['t_title000'],
+      ['t_words000', 't_menu0000'],
+      ['t_photo000', 't_hours000'],
+    ]);
+    const band = page.bands.find((one) => one.id === thing(page, 't_menu0000')?.band);
     expect(band).toMatchObject({ way: 'side', wide: 2 });
   });
 
   it('knows left, first, last, full width and half', () => {
     expect(
-      order(done(bakery, { do: 'place', on: 't_hours', where: 'left of t_photo' }).page)[2],
-    ).toEqual(['t_hours', 't_photo']);
-    expect(order(done(bakery, { do: 'place', on: 't_menu', where: 'first' }).page)[0]?.[0]).toBe(
-      't_menu',
-    );
-    expect(order(done(bakery, { do: 'place', on: 't_title', where: 'last' }).page).at(-1)).toEqual([
-      't_title',
-    ]);
-    const wide = done(bakery, { do: 'place', on: 't_photo', where: 'full width' }).page;
-    expect(wide.bands.find((one) => one.id === thing(wide, 't_photo')?.band)).toMatchObject({
+      order(done(bakery, { do: 'place', on: 't_hours000', where: 'left of t_photo000' }).page)[2],
+    ).toEqual(['t_hours000', 't_photo000']);
+    expect(
+      order(done(bakery, { do: 'place', on: 't_menu0000', where: 'first' }).page)[0]?.[0],
+    ).toBe('t_menu0000');
+    expect(
+      order(done(bakery, { do: 'place', on: 't_title000', where: 'last' }).page).at(-1),
+    ).toEqual(['t_title000']);
+    const wide = done(bakery, { do: 'place', on: 't_photo000', where: 'full width' }).page;
+    expect(wide.bands.find((one) => one.id === thing(wide, 't_photo000')?.band)).toMatchObject({
       way: 'one',
       edge: 'window',
     });
-    const half = done(bakery, { do: 'place', on: 't_title', where: 'half' }).page;
-    expect(half.bands.find((one) => one.id === thing(half, 't_title')?.band)?.way).toBe('side');
+    const half = done(bakery, { do: 'place', on: 't_title000', where: 'half' }).page;
+    expect(half.bands.find((one) => one.id === thing(half, 't_title000')?.band)?.way).toBe('side');
   });
 
   it('lets things lie on each other, in a loose part of their own', () => {
-    const { page } = done(bakery, { do: 'place', on: 't_words', where: 'half on the photo' });
-    const words = thing(page, 't_words');
+    const { page } = done(bakery, { do: 'place', on: 't_words000', where: 'half on the photo' });
+    const words = thing(page, 't_words000');
     expect(page.bands.find((one) => one.id === words?.band)?.way).toBe('free');
-    expect(words?.band).toBe(thing(page, 't_photo')?.band);
+    expect(words?.band).toBe(thing(page, 't_photo000')?.band);
     expect(words?.at?.phone.r).not.toBe(0);
   });
 
   it('turns and grows only what lies loose', () => {
     const turned = done(musician, {
       do: 'place',
-      on: 't_cut',
+      on: 't_cut00000',
       where: 'bigger, turned a little',
     }).page;
-    expect(thing(turned, 't_cut')?.at?.phone.w).toBeGreaterThan(300);
-    expect(thing(turned, 't_cut')?.at?.phone.r).toBe(8);
+    expect(thing(turned, 't_cut00000')?.at?.phone.w).toBeGreaterThan(300);
+    expect(thing(turned, 't_cut00000')?.at?.phone.r).toBe(8);
     expect(
-      refused(bakery, { do: 'place', on: 't_photo', where: 'turned a little' }).says,
+      refused(bakery, { do: 'place', on: 't_photo000', where: 'turned a little' }).says,
     ).toContain('loose');
   });
 
   it('says what there is when it can’t find something', () => {
     const { why, says } = refused(bakery, { do: 'place', on: 'the piano', where: 'first' });
     expect(why).toBe('gone');
-    expect(says).toContain('t_title');
+    expect(says).toContain('t_title000');
   });
 });
 
@@ -168,7 +177,7 @@ describe('put, own, swap and pour', () => {
       do: 'put',
       what: 'example/frame',
       where: 'beside the menu',
-      fill: { photo: 'f_ovendoor22', under: 'Four in the morning' },
+      fill: { photo: 'f_ovendoor22000000', under: 'Four in the morning' },
     });
     const one = thing(page, made[0] as string);
     expect(one).toMatchObject({
@@ -176,13 +185,18 @@ describe('put, own, swap and pour', () => {
       ver: 1,
       fill: { under: 'Four in the morning' },
     });
-    expect(one?.band).toBe(thing(page, 't_menu')?.band);
+    expect(one?.band).toBe(thing(page, 't_menu0000')?.band);
   });
 
   it('leaves no trace of the way it took', () => {
-    const { ops } = done(bakery, { do: 'own', what: 'title', text: 'Rye', where: 'above t_words' });
+    const { ops } = done(bakery, {
+      do: 'own',
+      what: 'title',
+      text: 'Rye',
+      where: 'above t_words000',
+    });
     expect(ops).toHaveLength(1);
-    expect(ops[0]).toMatchObject({ do: 'add', in: 'things', after: 't_title' });
+    expect(ops[0]).toMatchObject({ do: 'add', in: 'things', after: 't_title000' });
   });
 
   it('starts an empty page', () => {
@@ -192,37 +206,39 @@ describe('put, own, swap and pour', () => {
 
   it('keeps list, words and pictures when something becomes something else', () => {
     const list = done(bakery, { do: 'swap', on: 'the menu', what: 'list' });
-    expect(thing(list.page, 't_menu')).toMatchObject({
+    expect(thing(list.page, 't_menu0000')).toMatchObject({
       is: 'own/list',
       fill: { items: { $from: 'lists/l_bread', as: 'own' }, title: 'Today' },
       from: { by: 'example' },
     });
-    const back = done(list.page, { do: 'swap', on: 't_menu', what: 'example/board' });
-    expect(thing(back.page, 't_menu')?.fill).toEqual(thing(bakery, 't_menu')?.fill);
-    const frame = done(bakery, { do: 'swap', on: 't_photo', what: 'example/frame' });
-    expect(thing(frame.page, 't_photo')?.fill).toEqual({
-      photo: 'f_ovendoor22',
+    const back = done(list.page, { do: 'swap', on: 't_menu0000', what: 'example/board' });
+    expect(thing(back.page, 't_menu0000')?.fill).toEqual(thing(bakery, 't_menu0000')?.fill);
+    const frame = done(bakery, { do: 'swap', on: 't_photo000', what: 'example/frame' });
+    expect(thing(frame.page, 't_photo000')?.fill).toEqual({
+      photo: 'f_ovendoor22000000',
       under: 'The oven door',
     });
   });
 
   it('says what found no place', () => {
-    const { note } = done(bakery, { do: 'swap', on: 't_words', what: 'example/board' });
+    const { note } = done(bakery, { do: 'swap', on: 't_words000', what: 'example/board' });
     expect(note).toContain('We bake what we would eat');
     expect(note).toContain('words/slate');
   });
 
   it('pours only what fits', () => {
-    expect(done(bakery, { do: 'pour', from: 'Bread', on: 't_menu' }).note).toContain('already');
-    expect(refused(bakery, { do: 'pour', from: 'l_bread', on: 't_photo' }).says).toContain(
+    expect(done(bakery, { do: 'pour', from: 'Bread', on: 't_menu0000' }).note).toContain('already');
+    expect(refused(bakery, { do: 'pour', from: 'l_bread', on: 't_photo000' }).says).toContain(
       'no place for a list',
     );
-    const dates = done(musician, { do: 'swap', on: 't_dates', what: 'list' }).page;
-    expect(done(dates, { do: 'swap', on: 't_dates', what: 'example/dates' }).note).toBeUndefined();
-    const photo = done(bakery, { do: 'pour', from: 'f_whiteloaf1', on: 't_photo' }).page;
-    expect(thing(photo, 't_photo')?.fill).toMatchObject({ picture: 'f_whiteloaf1' });
-    const name = done(bakery, { do: 'pour', from: 'line', on: 't_words' }).page;
-    expect(thing(name, 't_words')?.fill).toEqual({ text: { $from: 'line' } });
+    const dates = done(musician, { do: 'swap', on: 't_dates000', what: 'list' }).page;
+    expect(
+      done(dates, { do: 'swap', on: 't_dates000', what: 'example/dates' }).note,
+    ).toBeUndefined();
+    const photo = done(bakery, { do: 'pour', from: 'f_whiteloaf1000000', on: 't_photo000' }).page;
+    expect(thing(photo, 't_photo000')?.fill).toMatchObject({ picture: 'f_whiteloaf1000000' });
+    const name = done(bakery, { do: 'pour', from: 'line', on: 't_words000' }).page;
+    expect(thing(name, 't_words000')?.fill).toEqual({ text: { $from: 'line' } });
   });
 
   it('takes no element that waits, none that isn’t there, and no file that isn’t theirs', () => {
@@ -231,8 +247,8 @@ describe('put, own, swap and pour', () => {
     expect(
       refused(
         bakery,
-        { do: 'own', what: 'picture', from: 'f_somebodys' },
-        { files: ['f_ovendoor22'] },
+        { do: 'own', what: 'picture', from: 'f_somebodys0000000' },
+        { files: ['f_ovendoor22000000'] },
       ).why,
     ).toBe('gone');
     expect(
@@ -244,8 +260,10 @@ describe('put, own, swap and pour', () => {
 describe('words', () => {
   it('go into the place that matters most', () => {
     expect(
-      thing(done(bakery, { do: 'words', on: 't_menu', to: 'Out of the oven' }).page, 't_menu')
-        ?.fill,
+      thing(
+        done(bakery, { do: 'words', on: 't_menu0000', to: 'Out of the oven' }).page,
+        't_menu0000',
+      )?.fill,
     ).toMatchObject({ words: { slate: 'Out of the oven' } });
   });
   it('change the name when a title shows the name', () => {
@@ -260,30 +278,34 @@ describe('words', () => {
   it('stand on the back, and go away again', () => {
     const { page } = done(bakery, {
       do: 'words',
-      on: 't_photo',
+      on: 't_photo000',
       field: 'back',
       to: 'Built in 1962',
     });
-    expect(thing(page, 't_photo')?.back).toEqual({ words: 'Built in 1962' });
+    expect(thing(page, 't_photo000')?.back).toEqual({ words: 'Built in 1962' });
     expect(
-      thing(done(page, { do: 'words', on: 't_photo', field: 'back', to: ' ' }).page, 't_photo')
-        ?.back,
+      thing(
+        done(page, { do: 'words', on: 't_photo000', field: 'back', to: ' ' }).page,
+        't_photo000',
+      )?.back,
     ).toBeUndefined();
   });
   it('are told when they are too long, or when a list has them', () => {
-    expect(refused(bakery, { do: 'words', on: 't_menu', to: 'x'.repeat(50) }).says).toContain('34');
+    expect(refused(bakery, { do: 'words', on: 't_menu0000', to: 'x'.repeat(50) }).says).toContain(
+      '34',
+    );
     expect(
-      refused(bakery, { do: 'words', on: 't_menu', field: 'board', to: 'Rye' }).says,
+      refused(bakery, { do: 'words', on: 't_menu0000', field: 'board', to: 'Rye' }).says,
     ).toBeTruthy();
   });
   it('change one word of a song that came from the facts', () => {
     const { page } = done(musician, {
       do: 'words',
-      on: 't_song',
+      on: 't_song0000',
       field: 'why',
       to: 'The first I wrote',
     });
-    expect(thing(page, 't_song')?.fill).toStrictEqual({
+    expect(thing(page, 't_song0000')?.fill).toStrictEqual({
       link: { $from: 'facts/song/link' },
       title: { $from: 'facts/song/title' },
       by: { $from: 'facts/song/by' },
@@ -296,7 +318,7 @@ describe('words', () => {
       to: { link: 'https://example.com/b', title: 'B' },
       said: 'B now',
     });
-    expect(thing(other.page, 't_song')?.fill).toStrictEqual({
+    expect(thing(other.page, 't_song0000')?.fill).toStrictEqual({
       link: { $from: 'facts/song/link' },
       title: { $from: 'facts/song/title' },
       why: 'The first I wrote',
@@ -311,6 +333,7 @@ describe('what could be sent to it', () => {
       on: 'page',
       field: 'line',
       to: 'javascript:alert(1)',
+      said: 'write this under my name',
     }).page;
     expect(
       refused(bad, { do: 'own', what: 'link', fill: { to: { $from: 'line' }, says: 'Menu' } }).ok,
@@ -325,10 +348,11 @@ describe('what could be sent to it', () => {
       false,
     );
     expect(
-      refused(bakery, { do: 'words', on: 't_photo', field: 'picture', to: { $from: 'name' } }).ok,
+      refused(bakery, { do: 'words', on: 't_photo000', field: 'picture', to: { $from: 'name' } })
+        .ok,
     ).toBe(false);
     expect(
-      refused(bakery, { do: 'look', on: 't_menu', set: { chalk: { $from: 'line' } } }).ok,
+      refused(bakery, { do: 'look', on: 't_menu0000', set: { chalk: { $from: 'line' } } }).ok,
     ).toBe(false);
     for (const from of [
       'lists/l_nothing',
@@ -338,13 +362,15 @@ describe('what could be sent to it', () => {
       'facts/place',
     ]) {
       expect(
-        refused(bakery, { do: 'words', on: 't_title', to: { $from: from, as: 'zzz' } }).ok,
+        refused(bakery, { do: 'words', on: 't_title000', to: { $from: from, as: 'zzz' } }).ok,
       ).toBe(false);
-      expect(refused(bakery, { do: 'words', on: 't_words', to: { $from: from } }).ok).toBe(false);
+      expect(refused(bakery, { do: 'words', on: 't_words000', to: { $from: from } }).ok).toBe(
+        false,
+      );
     }
     // an entry of a list that isn't there
-    const day = done(bakery, { do: 'swap', on: 't_title', what: 'day' }).page;
-    const into = { do: 'pour', on: 't_title', from: 'name', as: 'pictures/p1/says' };
+    const day = done(bakery, { do: 'swap', on: 't_title000', what: 'day' }).page;
+    const into = { do: 'pour', on: 't_title000', from: 'name', as: 'pictures/p1/says' };
     expect(refused(day, into).why).toBe('gone');
     expect(
       refused(bakery, { do: 'own', what: 'words', fill: { __proto__: null, constructor: 'x' } }).ok,
@@ -354,34 +380,35 @@ describe('what could be sent to it', () => {
     expect(
       done(musician, {
         do: 'pour',
-        on: 't_pics',
+        on: 't_pics0000',
         from: 'name',
         as: 'pictures/p1/says',
-      }).page.things.find((one) => one.id === 't_pics')?.fill,
+      }).page.things.find((one) => one.id === 't_pics0000')?.fill,
     ).toStrictEqual({
       pictures: [
-        { id: 'p1', picture: 'f_stageone1', says: { $from: 'name' } },
-        { id: 'p2', picture: 'f_stagetwo2' },
+        { id: 'p1', picture: 'f_stageone10000000', says: { $from: 'name' } },
+        { id: 'p2', picture: 'f_stagetwo20000000' },
       ],
     });
     expect(
-      refused(bakery, { do: 'words', on: 't_menu', field: 'board/i_rye/name', to: 'Rye bread' })
+      refused(bakery, { do: 'words', on: 't_menu0000', field: 'board/i_rye/name', to: 'Rye bread' })
         .says,
     ).toContain('"on":"i_rye"');
     expect(
-      refused(musician, { do: 'words', on: 't_links', field: 'links/k_1/says', to: 'Here' }).says,
+      refused(musician, { do: 'words', on: 't_links000', field: 'links/k_1/says', to: 'Here' })
+        .says,
     ).toContain('fact');
     expect(
-      refused(musician, { do: 'words', on: 't_pics', field: 'pictures/p9/says', to: 'Hi' }).why,
+      refused(musician, { do: 'words', on: 't_pics0000', field: 'pictures/p9/says', to: 'Hi' }).why,
     ).toBe('gone');
     const quiet = done(musician, {
       do: 'words',
-      on: 't_pics',
+      on: 't_pics0000',
       field: 'pictures/p1/says',
       to: '',
     }).page;
-    expect(thing(quiet, 't_pics')?.fill).toMatchObject({
-      pictures: [{ id: 'p1', picture: 'f_stageone1' }, { id: 'p2' }],
+    expect(thing(quiet, 't_pics0000')?.fill).toMatchObject({
+      pictures: [{ id: 'p1', picture: 'f_stageone10000000' }, { id: 'p2' }],
     });
   });
   it('is never too much for one step or one page', () => {
@@ -403,7 +430,7 @@ describe('what could be sent to it', () => {
   it('is answered at once, however strange', () => {
     const start = performance.now();
     weekIn(`mon${'totue'.repeat(50)}1`);
-    go(bakery, { do: 'words', on: 't_words', to: ' '.repeat(60_000) });
+    go(bakery, { do: 'words', on: 't_words000', to: ' '.repeat(60_000) });
     go(bakery, { do: 'fact', fact: 'loves', to: ' '.repeat(60_000), said: 'much' });
     whereIn(`beside ${'a '.repeat(80)}`);
     expect(performance.now() - start).toBeLessThan(200);
@@ -412,7 +439,7 @@ describe('what could be sent to it', () => {
 
 describe('what is lost', () => {
   it('is told, whatever it was', () => {
-    expect(done(bakery, { do: 'swap', on: 't_words', what: 'pictures' }).note).toContain(
+    expect(done(bakery, { do: 'swap', on: 't_words000', what: 'pictures' }).note).toContain(
       'We bake what we would eat',
     );
     const link = done(bakery, {
@@ -428,12 +455,12 @@ describe('what is lost', () => {
     const words = done(draw.page, { do: 'swap', on: draw.made[0], what: 'words' });
     expect(thing(words.page, draw.made[0] as string)?.fill).toEqual({ text: 'a loaf' });
     expect(words.note).toContain('the drawing');
-    expect(done(musician, { do: 'swap', on: 't_dates', what: 'words' }).note).toContain('Dates');
+    expect(done(musician, { do: 'swap', on: 't_dates000', what: 'words' }).note).toContain('Dates');
   });
   it('counts what doesn’t fit into the sentence', () => {
     const fill = {
       pictures: Array.from({ length: 12 }, (_, n) => ({
-        picture: `f_photo${100 + n}`,
+        picture: `f_photo${String(n).padStart(11, '0')}`,
         says: `Line number ${n}`,
       })),
     };
@@ -446,19 +473,19 @@ describe('what is lost', () => {
     );
   });
   it('takes the words above a part along with its only thing, or says that they went', () => {
-    const last = done(musician, { do: 'place', on: 't_dates', where: 'last' });
+    const last = done(musician, { do: 'place', on: 't_dates000', where: 'last' });
     expect(last.page.bands.at(-1)?.title).toBe('Soon');
     expect(
-      done(musician, { do: 'place', on: 't_dates', where: 'below t_links' }).page.bands.some(
+      done(musician, { do: 'place', on: 't_dates000', where: 'below t_links000' }).page.bands.some(
         (one) => one.title === 'Soon',
       ),
     ).toBe(true);
-    expect(done(musician, { do: 'place', on: 't_dates', where: 'beside t_links' }).note).toContain(
-      'Soon',
-    );
+    expect(
+      done(musician, { do: 'place', on: 't_dates000', where: 'beside t_links000' }).note,
+    ).toContain('Soon');
   });
   it('leaves an entry in its list while it stands somewhere by itself', () => {
-    const { page } = done(bakery, { do: 'piece', on: 't_menu', take: 'White loaf' });
+    const { page } = done(bakery, { do: 'piece', on: 't_menu0000', take: 'White loaf' });
     expect(refused(page, { do: 'list', on: 'l_bread', drop: ['White loaf'] }).says).toContain(
       'White loaf',
     );
@@ -491,8 +518,8 @@ describe('what is put aside', () => {
   });
   it('doesn’t swallow what is put on the page or moved', () => {
     const top = done(bakery, { do: 'away', on: 'b_top', keep: true }).page;
-    const first = done(top, { do: 'place', on: 't_photo', where: 'first' }).page;
-    const home = first.bands.find((one) => one.id === thing(first, 't_photo')?.band);
+    const first = done(top, { do: 'place', on: 't_photo000', where: 'first' }).page;
+    const home = first.bands.find((one) => one.id === thing(first, 't_photo000')?.band);
     expect(home?.hidden).toBeUndefined();
     const foot = bakery.bands.filter((one) => one.room === '').at(-1)?.id;
     const last = done(bakery, { do: 'away', on: foot, keep: true }).page;
@@ -500,49 +527,51 @@ describe('what is put aside', () => {
     const at = thing(own.page, own.made[0] as string)?.band;
     expect(own.page.bands.find((one) => one.id === at)?.hidden).toBeUndefined();
     const aside = done(musician, { do: 'away', on: 'b_dates', keep: true }).page;
-    expect(refused(aside, { do: 'place', on: 't_core', where: 'in b_dates' }).says).toContain(
+    expect(refused(aside, { do: 'place', on: 't_core0000', where: 'in b_dates' }).says).toContain(
       'aside',
     );
-    expect(refused(aside, { do: 'band', on: 'b_dates', with: ['t_core'] }).says).toContain('aside');
-    const menu = done(bakery, { do: 'away', on: 't_menu', keep: true }).page;
-    const again = done(menu, { do: 'place', on: 't_menu', where: 'half' }).page;
-    expect(thing(again, 't_menu')?.hidden).toBeUndefined();
+    expect(refused(aside, { do: 'band', on: 'b_dates', with: ['t_core0000'] }).says).toContain(
+      'aside',
+    );
+    const menu = done(bakery, { do: 'away', on: 't_menu0000', keep: true }).page;
+    const again = done(menu, { do: 'place', on: 't_menu0000', where: 'half' }).page;
+    expect(thing(again, 't_menu0000')?.hidden).toBeUndefined();
   });
 });
 
 describe('what shows a fact', () => {
   const said = 'as they told me';
   it('is empty when the fact goes, and that is told', () => {
-    const city = done(bakery, { do: 'words', on: 't_words', to: { $from: 'facts/place/city' } });
+    const city = done(bakery, { do: 'words', on: 't_words000', to: { $from: 'facts/place/city' } });
     const moved = done(city.page, { do: 'fact', fact: 'place', to: 'Other Street 1', said });
-    expect(thing(moved.page, 't_words')?.fill).toEqual({});
+    expect(thing(moved.page, 't_words000')?.fill).toEqual({});
     expect(moved.note).toContain('The words showed the city');
     const loves = done(bakery, { do: 'fact', fact: 'loves', to: 'chess, tea', said }).page;
-    const tea = done(loves, { do: 'words', on: 't_words', to: { $from: 'facts/loves/1' } }).page;
+    const tea = done(loves, { do: 'words', on: 't_words000', to: { $from: 'facts/loves/1' } }).page;
     expect(done(tea, { do: 'fact', fact: 'loves', to: 'chess', said }).note).toContain('any more');
   });
   it('stays joined when it grows, and that is told', () => {
-    const joined = done(bakery, { do: 'pour', from: 'name', on: 't_menu' }).page;
+    const joined = done(bakery, { do: 'pour', from: 'name', on: 't_menu0000' }).page;
     const to = 'The Example Bakery and Coffee House';
     const { page, note } = done(joined, { do: 'fact', fact: 'name', to, said });
-    expect(JSON.stringify(thing(page, 't_menu')?.fill)).toContain('"$from":"name"');
+    expect(JSON.stringify(thing(page, 't_menu0000')?.fill)).toContain('"$from":"name"');
     expect(note).toContain('at most 34 letters');
   });
   it('takes along only what there is room for', () => {
     const change = [{ on: 'i_seeds', note: 'Seven '.repeat(41).trim() }];
     const long = done(bakery, { do: 'list', on: 'l_bread', change, said }).page;
-    const own = done(long, { do: 'piece', on: 't_menu', take: 'Seven' });
+    const own = done(long, { do: 'piece', on: 't_menu0000', take: 'Seven' });
     expect(Object.keys(thing(own.page, own.made[0] as string)?.fill as object)).toEqual(['text']);
     expect(own.note).toContain('too long');
   });
   it('keeps the song when something is written beside it', () => {
-    const { page } = done(musician, { do: 'pour', from: 'name', on: 't_song', as: 'why' });
-    expect(thing(page, 't_song')?.fill).toMatchObject({
+    const { page } = done(musician, { do: 'pour', from: 'name', on: 't_song0000', as: 'why' });
+    expect(thing(page, 't_song0000')?.fill).toMatchObject({
       link: { $from: 'facts/song/link' },
       title: { $from: 'facts/song/title' },
       why: { $from: 'name' },
     });
-    const other = { do: 'swap', on: 't_song', what: 'own/player', fill: { title: 'zz' } };
+    const other = { do: 'swap', on: 't_song0000', what: 'own/player', fill: { title: 'zz' } };
     expect(refused(musician, other).says).toContain('facts/song');
   });
 });
@@ -556,13 +585,15 @@ describe('what a part looks like afterwards', () => {
     expect(gone.on).toBeUndefined();
   });
   it('keeps strips whole and loose sheets tall enough', () => {
-    const strip = done(musician, { do: 'band', on: 't_pics', way: 'strip' }).page;
-    if (strip.things.filter((one) => one.band === thing(strip, 't_pics')?.band).length > 1)
-      expect(refused(strip, { do: 'place', on: 't_pics', where: 'half' }).says).toContain('strip');
+    const strip = done(musician, { do: 'band', on: 't_pics0000', way: 'strip' }).page;
+    if (strip.things.filter((one) => one.band === thing(strip, 't_pics0000')?.band).length > 1)
+      expect(refused(strip, { do: 'place', on: 't_pics0000', where: 'half' }).says).toContain(
+        'strip',
+      );
     const wall = done(musician, {
       do: 'band',
       on: 'b_wall',
-      with: ['t_links', 't_pics', 't_dates'],
+      with: ['t_links000', 't_pics0000', 't_dates000'],
     });
     const low = wall.page.things
       .filter((one) => one.band === 'b_wall')
@@ -574,60 +605,110 @@ describe('what a part looks like afterwards', () => {
   it('is where they said, by any name', () => {
     const story = done(bakery, {
       do: 'place',
-      on: 't_story',
+      on: 't_story000',
       where: 'at the top of the menu',
     }).page;
-    expect(thing(story, 't_story')?.band).toBe(thing(story, 't_menu')?.band);
-    const it = done(bakery, { do: 'place', on: 't_photo', where: 'above it' }, { it: 't_menu' });
+    expect(thing(story, 't_story000')?.band).toBe(thing(story, 't_menu0000')?.band);
+    const it = done(
+      bakery,
+      { do: 'place', on: 't_photo000', where: 'above it' },
+      { it: 't_menu0000' },
+    );
     expect(it.says).toContain('above The board');
   });
   it('has no columns left over, no loose places, no height', () => {
-    const one = done(musician, { do: 'band', with: ['t_links'], way: 'free' });
-    const screen = done(one.page, { do: 'place', on: 't_links', where: 'full screen' }).page;
-    expect(thing(screen, 't_links')?.at).toBeUndefined();
-    const third = done(bakery, { do: 'place', on: 't_photo', where: 'a third' }).page;
-    expect([thing(third, 't_photo')?.span, thing(third, 't_hours')?.span]).toEqual([1, 2]);
+    const one = done(musician, { do: 'band', with: ['t_links000'], way: 'free' });
+    const screen = done(one.page, { do: 'place', on: 't_links000', where: 'full screen' }).page;
+    expect(thing(screen, 't_links000')?.at).toBeUndefined();
+    const third = done(bakery, { do: 'place', on: 't_photo000', where: 'a third' }).page;
+    expect([thing(third, 't_photo000')?.span, thing(third, 't_hours000')?.span]).toEqual([1, 2]);
     expect(refused(bakery, { do: 'band', on: 'b_foot', way: 'strip', wide: 3 }).ok).toBe(false);
-    const alone = done(bakery, { do: 'place', on: 't_photo', where: 'last, full width' }).page;
+    const alone = done(bakery, { do: 'place', on: 't_photo000', where: 'last, full width' }).page;
     expect(alone.bands.find((band) => band.id === 'b_foot')).toMatchObject({ way: 'one' });
   });
   it('is no smaller than can be touched, and no larger than the sheet', () => {
     let page = musician;
     for (let n = 0; n < 30; n++)
-      page = go(page, { do: 'place', on: 't_cut', where: 'smaller' }).page;
-    expect(thing(page, 't_cut')?.at?.phone.w).toBeGreaterThan(23);
+      page = go(page, { do: 'place', on: 't_cut00000', where: 'smaller' }).page;
+    expect(thing(page, 't_cut00000')?.at?.phone.w).toBeGreaterThan(23);
     for (let n = 0; n < 40; n++)
-      page = go(page, { do: 'place', on: 't_cut', where: 'bigger' }).page;
-    expect(refused(page, { do: 'place', on: 't_cut', where: 'bigger' }).says).toContain('large');
+      page = go(page, { do: 'place', on: 't_cut00000', where: 'bigger' }).page;
+    expect(refused(page, { do: 'place', on: 't_cut00000', where: 'bigger' }).says).toContain(
+      'large',
+    );
   });
   it('comes back when it is given a place', () => {
-    const { page } = done(bakery, { do: 'away', on: 't_menu', keep: true });
+    const { page } = done(bakery, { do: 'away', on: 't_menu0000', keep: true });
     expect(
-      thing(done(page, { do: 'place', on: 't_menu', where: 'first' }).page, 't_menu')?.hidden,
+      thing(done(page, { do: 'place', on: 't_menu0000', where: 'first' }).page, 't_menu0000')
+        ?.hidden,
     ).toBeUndefined();
   });
   it('goes where they said, and leads where they said', () => {
     expect(
       order(
-        done(bakery, { do: 'place', on: 't_hours', where: 'on the left of the photo' }).page,
+        done(bakery, { do: 'place', on: 't_hours000', where: 'on the left of the photo' }).page,
       )[2],
-    ).toEqual(['t_hours', 't_photo']);
+    ).toEqual(['t_hours000', 't_photo000']);
     expect(
       done(bakery, { do: 'place', on: 'b_menu', where: 'at the top of our story' }).page.bands.find(
         (one) => one.id === 'b_menu',
       )?.room,
     ).toBe('r_story');
     expect(
-      thing(done(bakery, { do: 'look', on: 't_photo', opens: 'story.com' }).page, 't_photo')?.does
-        ?.open,
+      thing(done(bakery, { do: 'look', on: 't_photo000', opens: 'story.com' }).page, 't_photo000')
+        ?.does?.open,
     ).toBe('https://story.com/');
-    expect(done(bakery, { do: 'look', on: 't_menu', tie: 'pin', ground: 'linen' }).note).toContain(
-      'ground',
-    );
+    expect(
+      done(bakery, { do: 'look', on: 't_menu0000', tie: 'pin', ground: 'linen' }).note,
+    ).toContain('ground');
   });
 });
 
 describe('what is theirs', () => {
+  it('and is asked about where an AI wrote it into words of its own', () => {
+    const line = { do: 'own', what: 'words', text: 'Here since 1962, on Tuesdays too' };
+    expect(done(bakery, line).note).toContain('“1962”, “Tuesdays”');
+    expect(done(bakery, { ...line, said: 'since 62, tuesdays as well' }).note).toBeUndefined();
+    expect(done(bakery, line, { by: 'hand' }).note).toBeUndefined();
+  });
+  it('and shown by a tap is the photo they tapped', () => {
+    const files = ['f_first00000000000', 'f_second0000000000', 'f_third00000000000'];
+    const pictures = files.map((picture, n) => ({ id: `p${n}`, picture, says: `Number ${n + 1}` }));
+    const album = done(bakery, { do: 'own', what: 'pictures', fill: { pictures } }, { by: 'hand' });
+    const out = done(album.page, { do: 'piece', on: album.made[0], take: files[2] });
+    expect(thing(out.page, out.made[0] as string)?.fill).toEqual({
+      picture: files[2],
+      says: 'Number 3',
+    });
+    expect(
+      refused(album.page, { do: 'piece', on: album.made[0], take: 'f_other00000000000' }).why,
+    ).toBe('gone');
+    const loaf = done(bakery, { do: 'piece', on: 'l_bread', take: 'f_whiteloaf1000000' });
+    expect(thing(loaf.page, loaf.made[0] as string)?.fill).toMatchObject({
+      picture: 'f_whiteloaf1000000',
+    });
+  });
+  it('and strange answers are answered, never thrown', () => {
+    const odd = { toString: 1, valueOf: 1 };
+    for (const move of [
+      { do: 'fact', fact: 'link', to: odd, said: 'my page' },
+      { do: 'fact', fact: 'link', to: { to: odd }, said: 'my page' },
+      { do: 'fact', fact: 'song', to: { link: odd }, said: 'my song' },
+      { do: 'look', on: 't_title000', set: { size: odd } },
+      { do: 'look', on: 't_photo000', opens: 'tel:+49301234567' },
+      { do: 'look', on: 't_photo000', opens: 'mailto:a@example.com' },
+    ])
+      expect(refused(bakery, move).ok, JSON.stringify(move)).toBe(false);
+    const cut = { id: 't_cut00001', band: 'b_top', is: 'own/cut', ver: 1, look: null, fill: {} };
+    const bare = { ...bakery, things: [...bakery.things, cut] } as Page;
+    expect(moves(bare, shelf, { do: 'place', on: 't_cut00001', where: 'turned a little' }).ok).toBe(
+      true,
+    );
+    const pairs = { do: 'look', on: 't_title000', set: [{ field: 'size', value: 'small' }] };
+    expect(done(bakery, pairs).ops.length).toBeGreaterThan(0);
+  });
+
   it('is an entry they typed, too', () => {
     const fill = { items: [{ name: 'Tea', price: '40' }] };
     const typed = done(bakery, { do: 'own', what: 'list', fill }, { by: 'hand' });
@@ -645,6 +726,30 @@ describe('what is theirs', () => {
     ])
       expect(refused(typed.page, { do: 'words', on, field, to }).ok, String(field)).toBe(false);
   });
+  it('is whatever only they can know, wherever it would stand', () => {
+    const with_ = (fill: object, what = 'small/what-should-it-say') => ({ do: 'put', what, fill });
+    for (const move of [
+      with_({ sizes: [{ for: 'a family', price: 35 }] }),
+      with_({ prices: [{ what: 'Frame', rate: 90 }] }, 'small/before-i-came'),
+      with_({ birthdays: [{ name: 'Mia', born: '1990-04-02' }] }, 'small/page-301'),
+      with_({ day: '2026-05-01', title: 'Lisbon' }, 'own/day'),
+      with_({ title: 'The day we met', place: 'Lisbon' }, 'own/day'),
+      { do: 'words', on: 'page', field: 'line', to: 'Baker of the year' },
+      with_({ open: { mon: '9 to 5' } }, 'small/page-of-flat-52'),
+      with_({ bookings: '+49 170 1234567' }, 'small/page-of-flat-52'),
+      with_({ words: { place: 'Main Street 5' } }, 'small/page-of-flat-52'),
+    ]) {
+      const all = {
+        ...shelf,
+        get: (key: string, version?: number) => shelf.get(key) ?? elements.get(key, version),
+      };
+      const answer = (said?: string) =>
+        moves(bakery, all, { ...move, ...(said ? { said } : {}) } as never, { by: 'ai' });
+      expect(answer().says, JSON.stringify(move)).toContain('"said"');
+      expect(answer('that is what I told you').ok, JSON.stringify(move)).toBe(true);
+      expect(moves(bakery, all, move as never, { by: 'hand' }).ok).toBe(true);
+    }
+  });
   it('is never a name with nothing in it', () => {
     const said = 'as they told me';
     for (const move of [
@@ -660,7 +765,7 @@ describe('what is theirs', () => {
   });
   it('is told when other words take its place', () => {
     const fill = { text: 'Hello' };
-    const { note } = done(bakery, { do: 'swap', on: 't_words', what: 'own/title', fill });
+    const { note } = done(bakery, { do: 'swap', on: 't_words000', what: 'own/title', fill });
     expect(note).toContain('We bake what we would eat');
   });
   it('needs their words', () => {
@@ -727,7 +832,7 @@ describe('what is theirs', () => {
     expect(refused(bakery, { do: 'words', on: 'page', to: 'Invented' }).says).toContain(
       '"fact":"name"',
     );
-    expect(refused(bakery, { do: 'words', on: 't_title', to: 'Invented' }).says).toContain(
+    expect(refused(bakery, { do: 'words', on: 't_title000', to: 'Invented' }).says).toContain(
       '"fact":"name"',
     );
     done(
@@ -759,18 +864,20 @@ describe('what is theirs', () => {
   });
   it('stays out of reach where a core element works', () => {
     expect(refused(bakery, { do: 'put', what: 'core/release', from: 'line' }).why).toBe('locked');
-    expect(refused(bakery, { do: 'swap', on: 't_words', what: 'core/release' }).why).toBe('locked');
-    const own = done(musician, { do: 'band', with: ['t_core'], where: 'last' });
+    expect(refused(bakery, { do: 'swap', on: 't_words000', what: 'core/release' }).why).toBe(
+      'locked',
+    );
+    const own = done(musician, { do: 'band', with: ['t_core0000'], where: 'last' });
     expect(refused(own.page, { do: 'away', on: own.made[0], keep: true }).why).toBe('locked');
-    expect(refused(musician, { do: 'words', on: 't_core', to: 'Other' }, { by: 'ai' }).why).toBe(
-      'locked',
-    );
-    expect(refused(musician, { do: 'swap', on: 't_core', what: 'title' }, { by: 'ai' }).why).toBe(
-      'locked',
-    );
-    expect(refused(musician, { do: 'away', on: 't_core' }).why).toBe('locked');
-    done(musician, { do: 'look', on: 't_core', set: { sleeve: '#c8402a' } }, { by: 'ai' });
-    done(musician, { do: 'words', on: 't_core', to: 'Other' }, { by: 'hand' });
+    expect(
+      refused(musician, { do: 'words', on: 't_core0000', to: 'Other' }, { by: 'ai' }).why,
+    ).toBe('locked');
+    expect(
+      refused(musician, { do: 'swap', on: 't_core0000', what: 'title' }, { by: 'ai' }).why,
+    ).toBe('locked');
+    expect(refused(musician, { do: 'away', on: 't_core0000' }).why).toBe('locked');
+    done(musician, { do: 'look', on: 't_core0000', set: { sleeve: '#c8402a' } }, { by: 'ai' });
+    done(musician, { do: 'words', on: 't_core0000', to: 'Other' }, { by: 'hand' });
   });
 });
 
@@ -804,7 +911,7 @@ describe('lists', () => {
     expect(thing(page, made[1] as string)?.is).toBe('own/list');
   });
   it('don’t go while something shows them', () => {
-    expect(refused(bakery, { do: 'away', on: 'l_bread' }).says).toContain('t_menu');
+    expect(refused(bakery, { do: 'away', on: 'l_bread' }).says).toContain('t_menu0000');
   });
 });
 
@@ -812,15 +919,15 @@ describe('bands and rooms', () => {
   it('are made, laid out and moved', () => {
     const { page, made } = done(bakery, {
       do: 'band',
-      with: ['t_photo', 't_words'],
+      with: ['t_photo000', 't_words000'],
       way: 'side',
       where: 'first',
     });
-    expect(order(page)[0]).toEqual(['t_photo', 't_words']);
+    expect(order(page)[0]).toEqual(['t_photo000', 't_words000']);
     expect(made).toHaveLength(1);
     const grid = done(bakery, {
       do: 'band',
-      on: 't_photo',
+      on: 't_photo000',
       way: 'grid',
       wide: 4,
       air: 'close',
@@ -837,18 +944,18 @@ describe('bands and rooms', () => {
   });
   it('get loose and straight again without losing anything', () => {
     const loose = done(bakery, { do: 'band', on: 'b_foot', way: 'free' }).page;
-    expect(thing(loose, 't_hours')?.at).toBeDefined();
+    expect(thing(loose, 't_hours000')?.at).toBeDefined();
     const back = done(loose, { do: 'band', on: 'b_foot', way: 'side' }).page;
-    expect(thing(back, 't_hours')?.at).toBeUndefined();
+    expect(thing(back, 't_hours000')?.at).toBeUndefined();
   });
   it('make further pages, and nothing leads to one that went', () => {
-    const { page, made } = done(bakery, { do: 'room', name: 'Our Story', with: ['t_hours'] });
+    const { page, made } = done(bakery, { do: 'room', name: 'Our Story', with: ['t_hours000'] });
     expect(page.rooms[1]).toMatchObject({ word: 'our-story', name: 'Our Story' });
-    expect(order(page, made[0])).toEqual([['t_hours']]);
-    const leads = done(page, { do: 'look', on: 't_photo', opens: made[0] }).page;
-    expect(thing(leads, 't_photo')?.does?.open).toBe(made[0]);
+    expect(order(page, made[0])).toEqual([['t_hours000']]);
+    const leads = done(page, { do: 'look', on: 't_photo000', opens: made[0] }).page;
+    expect(thing(leads, 't_photo000')?.does?.open).toBe(made[0]);
     const gone = done(leads, { do: 'away', on: made[0] }).page;
-    expect(thing(gone, 't_photo')?.does).toBeUndefined();
+    expect(thing(gone, 't_photo000')?.does).toBeUndefined();
   });
 });
 
@@ -869,7 +976,16 @@ describe('looks, light, pieces and drawings', () => {
   it('turn the dials, for the page or one thing', () => {
     const { page, says } = done(bakery, { do: 'light', night: 90, on: 'the menu' });
     expect(says).toBe('Made The board by the door darker');
-    expect(thing(page, 't_menu')?.tone).toEqual({ night: 90 });
+    expect(thing(page, 't_menu0000')?.tone).toEqual({ night: 90 });
+    // the time of day is seen on every ground, also on a page that was made dark
+    for (const [name, one] of Object.entries({ bakery, musician })) {
+      const seen = (page: Page) => lch(dress(page.look).ground).l;
+      const [day, night] = (['day', 'night'] as const).map((to) =>
+        seen(done(one, { do: 'light', to }).page),
+      ) as [number, number];
+      expect(day - night, name).toBeGreaterThan(0.3);
+    }
+    expect(done(bakery, { do: 'light', to: 'night', night: 60 }).page.look.dials.night).toBe(60);
     expect(done(bakery, { do: 'light', to: 'night', worn: 80 }).page.look).toMatchObject({
       light: 'night',
       dials: { worn: 80 },
@@ -879,7 +995,7 @@ describe('looks, light, pieces and drawings', () => {
     const { page, made } = done(bakery, { do: 'piece', on: 'the menu', take: 'White loaf' });
     expect(thing(page, made[0] as string)).toMatchObject({
       is: 'own/picture',
-      fill: { picture: 'f_whiteloaf1', says: { $from: 'lists/l_bread/items/i_white/name' } },
+      fill: { picture: 'f_whiteloaf1000000', says: { $from: 'lists/l_bread/items/i_white/name' } },
       from: { by: 'example' },
     });
     const seeds = done(bakery, { do: 'piece', on: 'l_bread', take: 'seeds' });
@@ -901,7 +1017,7 @@ describe('looks, light, pieces and drawings', () => {
     const { page } = done(bakery, { do: 'away', on: 'the menu' });
     expect(page.bands.map((one) => one.id)).not.toContain('b_menu');
     expect(
-      thing(done(bakery, { do: 'away', on: 'the menu', keep: true }).page, 't_menu')?.hidden,
+      thing(done(bakery, { do: 'away', on: 'the menu', keep: true }).page, 't_menu0000')?.hidden,
     ).toBe(true);
   });
 });
@@ -1032,6 +1148,9 @@ describe('hours', () => {
 });
 
 describe('a thousand people at once', () => {
+  /** The elements as they are on the shelf, beside the few made up for the tests. */
+  const real = elements.cards.filter((card) => !card.waits).map((card) => card.key);
+  const both: Shelf = { get: (key, version) => shelf.get(key) ?? elements.get(key, version) };
   const places = [
     'first',
     'last',
@@ -1062,6 +1181,7 @@ describe('a thousand people at once', () => {
         .replace('X', some())
         .replace('Y', page.bands.length ? one(page.bands).id : 'b_none');
     const keys = [
+      ...real,
       'example/board',
       'example/frame',
       'example/dates',
@@ -1093,7 +1213,14 @@ describe('a thousand people at once', () => {
       () => ({
         do: 'pour',
         on: some(),
-        from: one([list ?? 'name', 'name', 'line', 'f_ovendoor22', 'facts/phone', 'facts/song']),
+        from: one([
+          list ?? 'name',
+          'name',
+          'line',
+          'f_ovendoor22000000',
+          'facts/phone',
+          'facts/song',
+        ]),
       }),
       () => ({ do: 'place', on: some(), where: spot() }),
       () => ({ do: 'place', on: some(), where: spot() }),
@@ -1170,34 +1297,47 @@ describe('a thousand people at once', () => {
     ])();
   };
 
-  it('never leave a page that can’t be shown', () => {
-    const pages = [bakery, musician, empty];
-    let did = 0;
-    for (let chain = 0; chain < 1000; chain++) {
-      let page = pages[chain % 3] as Page;
-      const lines: string[] = [];
-      for (let n = 0; n < 10; n++) {
-        const said = random(chain * 10 + n, page);
-        const read = readMove(said);
-        if ('no' in read) throw new Error(`${read.no} ${JSON.stringify(said)}`);
-        const answer = moves(page, shelf, read.ok, {
-          seed: `${chain}/${n}`,
-          by: chain % 2 ? 'ai' : 'hand',
-        });
-        lines.push(`${JSON.stringify(said)} → ${answer.says}`);
-        if (!answer.ok) continue;
-        did++;
-        const { facts, from } = {
-          facts: page.facts,
-          from: page.things.flatMap((t) => (t.from ? [t.id] : [])),
-        };
-        page = applied(page, answer.ops);
-        const bad = unsound(page, shelf);
-        if (bad.length) throw new Error(`${bad.join(' | ')}\n${lines.join('\n')}`);
-        expect(page.facts).toEqual(facts);
-        for (const id of from) if (thing(page, id)) expect(thing(page, id)?.from).toBeDefined();
+  // In five groups, so that none of them nears the time a test may take on a busy machine.
+  it.each([0, 200, 400, 600, 800])(
+    'never leave a page that can’t be shown, from number %i on',
+    (first) => {
+      const pages = [bakery, musician, empty];
+      let did = 0;
+      for (let chain = first; chain < first + 200; chain++) {
+        let page = pages[chain % 3] as Page;
+        const lines: string[] = [];
+        for (let n = 0; n < 10; n++) {
+          const said = random(chain * 10 + n, page);
+          const read = readMove(said);
+          if ('no' in read) throw new Error(`${read.no} ${JSON.stringify(said)}`);
+          const answer = moves(page, both, read.ok, {
+            seed: `${chain}/${n}`,
+            by: chain % 2 ? 'ai' : 'hand',
+          });
+          lines.push(`${JSON.stringify(said)} → ${answer.says}`);
+          if (!answer.ok) continue;
+          did++;
+          const { facts, from } = {
+            facts: page.facts,
+            from: page.things.flatMap((t) => (t.from ? [t.id] : [])),
+          };
+          const was = page;
+          const step = apply(page, answer.ops);
+          page = step.page;
+          const bad = [
+            ...unsound(page, both),
+            ...newStops(was, page, both, { by: { who: chain % 2 ? 'ai' : 'hand' } }).map(
+              (one) => one.says,
+            ),
+            ...step.left.map((op) => `couldn’t: ${JSON.stringify(op)}`),
+            ...(same(apply(page, step.back).page, was) ? [] : ['it doesn’t come back as it was']),
+          ];
+          if (bad.length) throw new Error(`${bad.join(' | ')}\n${lines.join('\n')}`);
+          expect(page.facts).toEqual(facts);
+          for (const id of from) if (thing(page, id)) expect(thing(page, id)?.from).toBeDefined();
+        }
       }
-    }
-    expect(did).toBeGreaterThan(6000);
-  });
+      expect(did).toBeGreaterThan(1200);
+    },
+  );
 });

@@ -79,15 +79,33 @@ function inLight({ ground, paper }: Sides, t: number): Sides {
   return { ground: one(ground, 0), paper: one(paper, t > 0 ? 0.055 : 0.045) };
 }
 
+/** How much larger than usual its titles are, for how loud it is, -1 to 1. */
+export function jumpOf({ loud }: Pick<Dials, 'loud'>): number {
+  return 1 + (loud > 0 ? 0.45 : 0.28) * loud;
+}
+
+/** How far the light goes down at that time of day, of what the dial can do. */
+const CLOCK = { day: 0, dusk: 0.42, night: 0.9 } as const;
+const isLight = (look: Look): boolean => lch(colourIn(look.colours[0]) ?? PLAIN[0]).l > 0.5;
+
+/**
+ * Where the dial for light belongs when somebody says what time it is on their page, so that it is seen on every ground, also on one
+ * without a sky. The middle is as it was made: a page that was made dark is at its night already, and there it is day that turns it.
+ */
+export function nightOf(look: Look, to: Look['light']): number {
+  if (to === 'hour') return 50;
+  if (isLight(look)) return Math.round(50 + 50 * CLOCK[to]);
+  return to === 'day' ? 10 : 50;
+}
+
 export function dress(look: Look, as: { tone?: Partial<Dials>; hour?: Hour } = {}): Dressed {
   const [ground0, paper0, ink0, accent0, second0] = look.colours.map(
     (one, at) => colourIn(one) ?? PLAIN[at],
   ) as [string, string, string, string, string];
   const dial = turned(look.dials, as.tone);
-  const lightPage = lch(ground0).l > 0.5;
   const light = look.light === 'hour' ? lightAt(as.hour ?? 12) : look.light;
   // a page that follows the clock turns by itself; one its maker made dark is dark already
-  const clock = look.light === 'hour' && lightPage ? { day: 0, dusk: 0.42, night: 0.9 }[light] : 0;
+  const clock = look.light === 'hour' && isLight(look) ? CLOCK[light] : 0;
   const night = clamp(dial.night + clock, -1, 1);
   const { messy, loud, worn } = dial;
 
@@ -164,7 +182,7 @@ export function dress(look: Look, as: { tone?: Partial<Dials>; hour?: Hour } = {
     messy,
     loud,
     worn,
-    jump: loud > 0 ? 1 + 0.45 * loud : 1 + 0.28 * loud,
+    jump: jumpOf(dial),
     weight: Math.round((700 + (loud > 0 ? 150 : 200) * loud) / 10) * 10,
     wear: clamp(worn, 0, 1),
   };

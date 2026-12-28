@@ -10,13 +10,16 @@ The builder's two-day run, 28 to 30 December 2026. This lane puts every finished
 
 - **Their final records:** new photographs of all 76 as AVIF, half the weight (about 38 KB on a phone). A list of what somebody loves and five photographs without names were poured into every element that takes them and looked at: recipes now say which lists and which photographs look meant. 21 elements turned from their narrow shape to their wide one at a width the frame had no rule for, and stood far too tall on a laptop: each width has its rule now, and a test holds them together.
 
+- **C6, three first pages** (`product/packages/first`, [#268](https://github.com/Zugzwang-world/hrizzup/pull/268)): plain code makes three whole pages from somebody's answers, in about a fiftieth of a second here. They differ in shape, colours, typeface and photograph, and every word on them is the person's own. The start screen shows them, their elements awake with the person's own things in them. Fourteen shapes, thirty-five parts and thirty looks are written as data; what makes a page look made by nobody is a list of rules (`rules.ts`), and on whose page an element belongs is a list too (`suits.ts`).
+- **C7, round one:** thirty invented people, ninety pages, looked at by a judge who hadn't written the rules: 30 without a fault. The commonest fault was an element that didn't belong to its owner, then things cut on a phone, then somebody's own photograph served badly. Each kind is a rule now, never a mended page.
+
 ## Doing
 
-- C6, the first-page maker: it makes three pages in about a tenth of a second; now its faults, on thirty invented people.
+- C7, round two, with the new rules.
 
 ## Next
 
-- C4, what fits what. C5, the ways of coming in, as data. C7, thirty people, ninety pages, three rounds. C8, the core elements join.
+- C5, the ways of coming in, as data. C8, the core elements join. C4, more kinds of lists poured into every element. C7, round three.
 
 ## Decisions
 
@@ -26,6 +29,8 @@ The builder's two-day run, 28 to 30 December 2026. This lane puts every finished
 - **A small element can't redraw while it runs,** so a change loads it anew behind itself and swaps when it is ready, at most twice a second. Core elements are told what changed.
 - **Its walls, papers and materials belong to its look; the person's own things to its fill.** An element whose own pictures only suit some subjects says so (`bound`), so that nobody gets loaves under their songs.
 - **The elements' shared scripts are served once** (`kit/small`), not in every element.
+- **An element stands on a first page only where it belongs:** a bag tipped out on a bed is one person's, never a firm's; beside a loss only quiet ones; at most one that still waits for something of its owner's (two where there is only a name). A page that says less is better than one that says something wrong.
+- **What a person loves stands on a page once:** in an element, as a list, or in the line under the name.
 - **What has been served stays as it is for a year,** so a changed element gets a new version beside the old one.
 
 ## Open

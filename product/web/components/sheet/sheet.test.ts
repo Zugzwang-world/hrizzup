@@ -25,7 +25,7 @@ const drawn = (page: Page, more: Partial<SheetProps> = {}) =>
 
 const withThing = (is: string, fill: Thing['fill']): Page => ({
   ...tryPages.letter,
-  things: [{ id: 'x1', band: 'c1', is, ver: 1, fill, look: {} }],
+  things: [{ id: 'x1', band: 'b_letter01', is, ver: 1, fill, look: {} }],
 });
 
 describe('a page in its first HTML', () => {
@@ -50,14 +50,14 @@ describe('a page in its first HTML', () => {
         ...tryPages.letter.things,
         {
           id: 'h1',
-          band: 'c2',
+          band: 'b_letter02',
           is: 'own/words',
           ver: 1,
           fill: { text: 'not yet' },
           look: {},
           hidden: true,
         },
-        { id: 'h2', band: 'c2', is: 'own/words', ver: 1, fill: {}, look: {} },
+        { id: 'h2', band: 'b_letter02', is: 'own/words', ver: 1, fill: {}, look: {} },
       ],
     };
     const [seen, own] = [drawn(page), drawn(page, { mode: 'edit' })];

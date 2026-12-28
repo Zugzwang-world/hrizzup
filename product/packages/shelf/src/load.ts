@@ -3,11 +3,15 @@ import { nameOf } from './shelf.ts';
 import type { Card, ElementRecord } from './types.ts';
 
 const held = new Map<string, Promise<ElementRecord | null>>();
+const none = Promise.resolve(null);
 
-/** One element's record, fetched once. Without a version: the newest. */
-export async function load(key: string, version?: number): Promise<ElementRecord | null> {
+/**
+ * One element's record, fetched once. Without a version: the newest. The same element is always the same promise, so whoever waits for
+ * it while drawing (React's `use`) waits once.
+ */
+export function load(key: string, version?: number): Promise<ElementRecord | null> {
   const name = version === undefined ? newestOf(key) : nameOf(key, version);
-  if (!name || !Object.hasOwn(loads, name)) return null;
+  if (!name || !Object.hasOwn(loads, name)) return none;
   const waiting = held.get(name);
   if (waiting) return waiting;
   const coming = (loads[name]?.() ?? Promise.resolve(null)).then(

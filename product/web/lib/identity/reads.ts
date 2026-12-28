@@ -4,12 +4,12 @@ import { ORPCError } from '@orpc/server';
 import type { EdgeTags } from '@/lib/api/caching.ts';
 import { badRequest } from '@/lib/api/ground-rules.ts';
 import { siteOrigin } from '@/lib/env.ts';
-import type { DirectoryAnswer, PublicPageAnswer } from './answer.ts';
+import type { DirectoryAnswer } from './answer.ts';
 import { normaliseUsername } from './calls.ts';
 import { identityError } from './errors.ts';
 import { directoryAfter } from './forms/cursor.ts';
 import { pageListOf, pageReadOf } from './forms/read.ts';
-import { readDirectory, readPublicPage } from './page.ts';
+import { type PageAnswer, readDirectory, readPublicPage } from './page.ts';
 import { acctTag, nameTag } from './tags.ts';
 
 /**
@@ -25,7 +25,8 @@ import { acctTag, nameTag } from './tags.ts';
  *    link the same way, by the slug shape (400 on `link`);
  * 2. one read of `identity.public_page` as nobody (`readPublicPage`, the page's own, 3 seconds at most);
  * 3. a name a renamed account still holds is followed once, by one more read of the new name (and the same link);
- * 4. no page is 404 "No such page", which the API never keeps;
+ * 4. no page is 404 "No such page", which the API never keeps. So is a page made in the studio, until this call has a shape for one;
+ *    its Markdown text is there for every reader;
  * 5. a page is tagged (`context.tags`): the name asked, the current name when a held one was followed, and the account; then
  *    `pageReadOf` builds the answer field by field.
  *
@@ -37,7 +38,7 @@ import { acctTag, nameTag } from './tags.ts';
 
 /** What the reads reach out to. */
 export type ReadDeps = {
-  page: (name: string, link: string | null) => Promise<PublicPageAnswer>;
+  page: (name: string, link: string | null) => Promise<PageAnswer>;
   directory: (after: string | null, size: number) => Promise<DirectoryAnswer>;
   origin: () => string;
 };
@@ -115,12 +116,12 @@ export function makeReads(deps: ReadDeps = realReadDeps) {
       const link = input.link === undefined ? null : checkedLink(input.link);
       let answer = await attempt(() => deps.page(asked, link));
       let followed = false;
-      if (!answer.found && 'redirect' in answer) {
+      if ('redirect' in answer) {
         const { username, link: target } = answer.redirect;
         followed = true;
         answer = await attempt(() => deps.page(username, target));
       }
-      if (!answer.found) {
+      if ('studio' in answer || !answer.found) {
         throw new ORPCError('NOT_FOUND', { status: 404, message: 'No such page' });
       }
       context.tags.add(nameTag(asked));

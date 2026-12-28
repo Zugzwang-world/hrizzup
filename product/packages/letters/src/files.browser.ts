@@ -1,23 +1,24 @@
 import type { LetterSet, SetName } from './sets.ts';
 
-const FILES: Record<SetName, () => Promise<{ default: unknown }>> = {
-  street: () => import('./sets/street.json', { with: { type: 'json' } }),
-  emblem: () => import('./sets/emblem.json', { with: { type: 'json' } }),
-  bubble: () => import('./sets/bubble.json', { with: { type: 'json' } }),
-  fat: () => import('./sets/fat.json', { with: { type: 'json' } }),
-  toy: () => import('./sets/toy.json', { with: { type: 'json' } }),
-  pixel: () => import('./sets/pixel.json', { with: { type: 'json' } }),
-  poster: () => import('./sets/poster.json', { with: { type: 'json' } }),
-  black: () => import('./sets/black.json', { with: { type: 'json' } }),
-  stencil: () => import('./sets/stencil.json', { with: { type: 'json' } }),
-  brush: () => import('./sets/brush.json', { with: { type: 'json' } }),
-  grand: () => import('./sets/grand.json', { with: { type: 'json' } }),
-  script: () => import('./sets/script.json', { with: { type: 'json' } }),
+/** Outlines are data and no code: fetched as such, a browser reads them faster and a page's code stays small. */
+const FILES: Record<SetName, string> = {
+  street: new URL('./sets/street.json', import.meta.url).href,
+  emblem: new URL('./sets/emblem.json', import.meta.url).href,
+  bubble: new URL('./sets/bubble.json', import.meta.url).href,
+  fat: new URL('./sets/fat.json', import.meta.url).href,
+  toy: new URL('./sets/toy.json', import.meta.url).href,
+  pixel: new URL('./sets/pixel.json', import.meta.url).href,
+  poster: new URL('./sets/poster.json', import.meta.url).href,
+  black: new URL('./sets/black.json', import.meta.url).href,
+  stencil: new URL('./sets/stencil.json', import.meta.url).href,
+  brush: new URL('./sets/brush.json', import.meta.url).href,
+  grand: new URL('./sets/grand.json', import.meta.url).href,
+  script: new URL('./sets/script.json', import.meta.url).href,
 };
 
 /** In a browser a set is its own small file, asked for when a title is made of it. */
 export const fetchSet = (name: SetName): PromiseLike<LetterSet | null> =>
-  FILES[name]().then(
-    (file) => file.default as LetterSet,
+  fetch(FILES[name]).then(
+    (file) => (file.ok ? (file.json() as Promise<LetterSet>) : null),
     () => null,
   );

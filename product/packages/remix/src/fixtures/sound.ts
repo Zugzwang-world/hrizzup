@@ -2,8 +2,8 @@ import { at } from '../apply.ts';
 import { colourIn, contrast } from '../colour.ts';
 import { isGround } from '../look.ts';
 import type { Box, Page } from '../page.ts';
+import { recordAt, type Shelf } from '../record.ts';
 import { settleAll, sourcesOf } from '../settle.ts';
-import type { Shelf } from '../shelf.ts';
 
 /** What would make a page unfit to be shown: the shape of `fit`'s stops, for the tests of this package. */
 export function unsound(page: Page, shelf: Shelf): string[] {
@@ -52,7 +52,7 @@ export function unsound(page: Page, shelf: Shelf): string[] {
   };
   for (const thing of page.things) {
     const band = page.bands.find((one) => one.id === thing.band);
-    const record = shelf.get(thing.is, thing.ver);
+    const record = recordAt(shelf, thing.is, thing.ver);
     if (!band) bad.push(`${thing.id} stands nowhere`);
     if (!record) {
       bad.push(`${thing.id} is nothing`);

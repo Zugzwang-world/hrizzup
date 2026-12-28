@@ -6,7 +6,7 @@ import { list } from './lists.ts';
 import { bytes, type Done, line, type MovesAs } from './means.ts';
 import type { Op, Page } from './page.ts';
 import { away, draw, piece, room } from './parts.ts';
-import type { Shelf } from './shelf.ts';
+import type { Shelf } from './record.ts';
 import { pour, put, swap, words } from './things.ts';
 import type { SaidMove } from './vocabulary.ts';
 
@@ -34,10 +34,19 @@ export type Answer =
     };
 
 /** One move, as steps and a line. Nothing here changes the page it is given. */
-export function moves(page: Page, shelf: Shelf, move: SaidMove, as: MovesAs = {}): Answer {
+export const moves = (page: Page, shelf: Shelf, move: SaidMove, as: MovesAs = {}): Answer =>
+  together(page, shelf, [move], as);
+
+/** Several moves that are one change: one line in the history, and one step back. All of them or none. */
+export function together(
+  page: Page,
+  shelf: Shelf,
+  all: readonly SaidMove[],
+  as: MovesAs & { readonly says?: string } = {},
+): Answer {
   const desk = new Desk(page, shelf, namer(as.seed));
   try {
-    const { says, note: more, made = [], on } = act(desk, move, as);
+    const did = all.map((move) => act(desk, move, as));
     desk.tidy();
     rejoin(desk);
     const there = (id: string) =>
@@ -49,14 +58,15 @@ export function moves(page: Page, shelf: Shelf, move: SaidMove, as: MovesAs = {}
       throw new No('full', 'That is too much at once. Do it in two or three moves.');
     if (ops.length && bytes(desk.page) > 256 * 1024)
       throw new No('full', 'The page is full. Take something away first.');
-    const note = [more, ...desk.notes].filter(Boolean).join(' ');
-    const own = move.says ? line(move.says) : '';
+    const note = [...did.map((one) => one.note), ...desk.notes].filter(Boolean).join(' ');
+    const said = as.says ?? all[0]?.says;
+    const on = did.find((one) => one.on && there(one.on))?.on;
     return {
       ok: true,
       ops,
-      says: own || line(says),
-      made: made.filter(there),
-      ...(on && there(on) ? { on } : {}),
+      says: line(said || (did[0]?.says ?? 'Nothing')),
+      made: did.flatMap((one) => one.made ?? []).filter(there),
+      ...(on ? { on } : {}),
       ...(ops.length === 0
         ? { note: 'Nothing changed: that is how it already is.' }
         : note

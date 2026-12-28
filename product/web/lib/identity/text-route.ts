@@ -1,6 +1,8 @@
+import { shelf } from '@hrizzup/shelf/all';
 import { identityEnabled, siteOrigin } from '@/lib/env.ts';
 import { pageAddress } from './forms/addresses.ts';
 import { noindexOf } from './forms/elements.ts';
+import { sheetText } from './forms/sheet.ts';
 import { pageText } from './forms/text.ts';
 import { parseAddress, readPublicPage } from './page.ts';
 import { acctTag, nameTag, tagPage } from './tags.ts';
@@ -56,6 +58,17 @@ export async function serveText(username: string, link: string | null): Promise<
     return notFound();
   }
   const answer = await readPublicPage(address.name, address.link);
+  if ('studio' in answer) {
+    await tagPage([nameTag(address.name), acctTag(answer.studio.account)]);
+    const origin = siteOrigin();
+    return new Response(sheetText(answer.studio, address.name, origin, shelf), {
+      status: 200,
+      headers: {
+        'Content-Type': TEXT_TYPE,
+        Link: `<${pageAddress(origin, address.name, address.link)}>; rel="canonical"`,
+      },
+    });
+  }
   if (!answer.found) {
     if ('redirect' in answer) {
       const { username: current, link: target } = answer.redirect;
