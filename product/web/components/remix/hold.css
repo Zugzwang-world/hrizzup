@@ -1,0 +1,207 @@
+/*
+ * What holds a thing to the page (tape, pins, a frame, clips, thread), and what the dials do to it: light, wear, and how it leans.
+ * Real things, drawn once: `ties/`. The numbers come from `hold.ts`; at the middle of every dial nothing here changes anything.
+ */
+
+/* A torn edge, on a looser page: the picture stops first, then the white of its paper */
+.hz-crop[data-torn] {
+  background: #f6f2e8;
+  box-shadow: none;
+  clip-path: var(--torn-paper);
+}
+.hz-crop[data-torn] img {
+  clip-path: var(--torn-print);
+}
+
+/* Pictures take part in the light and in wear. Never an element that runs: it has its own. */
+.hz-sheet[data-dials]
+  :is(.hz-crop, .hz-pictures, .hz-cut, .hz-song, .hz-list, .hz-met, .hz-link)
+  img,
+.hz-sheet[data-dials] .hz-element > img,
+.hz-thing[data-dials]
+  :is(.hz-crop, .hz-pictures, .hz-cut, .hz-song, .hz-list, .hz-met, .hz-link)
+  img,
+.hz-thing[data-dials] .hz-element > img {
+  filter: brightness(calc(1 - 0.17 * var(--dark, 0) + 0.06 * var(--wear, 0)))
+    contrast(calc(1 - 0.2 * var(--wear, 0)))
+    saturate(calc(1 - 0.12 * var(--dark, 0) - 0.4 * var(--wear, 0) + 0.3 * var(--strong, 0)))
+    sepia(calc(0.38 * var(--wear, 0)));
+}
+
+/* Looser and straighter. Only what somebody taped, pinned or clipped, and what lies in a loose band. */
+.hz-way-free .hz-cell {
+  rotate: calc(var(--pr) * var(--straight, 1));
+}
+@container band (min-width: 56rem) {
+  .hz-way-free .hz-cell {
+    rotate: calc(var(--wr) * var(--straight, 1));
+  }
+}
+.hz-thing[style*="--lean"] {
+  rotate: var(--lean);
+}
+/* the larger it is, the less it takes to look crooked */
+:is(.hz-way-one, .hz-way-side, .hz-way-full) .hz-thing[style*="--lean"] {
+  rotate: calc(var(--lean) * 0.45);
+}
+
+/* Prints: old ones are creased, and their corners give way first */
+.hz-crop {
+  position: relative;
+  isolation: isolate;
+}
+.hz-thing[data-worn] .hz-crop:not([data-shape="round"]) {
+  border-radius: calc(var(--wear) * 5px) calc(var(--wear) * 13px) calc(var(--wear) * 4px)
+    calc(var(--wear) * 9px);
+}
+.hz-thing[data-worn] .hz-crop::after {
+  position: absolute;
+  inset: 0;
+  background: url("./grounds/creased.webp") 38% 61% / 34rem auto;
+  content: "";
+  mix-blend-mode: hard-light;
+  opacity: min(1, calc(var(--wear) * 1.15));
+  pointer-events: none;
+}
+
+/* What holds it */
+.hz-thing:is([data-tie="tape"], [data-tie="pin"], [data-tie="clip"], [data-tie="stitch"])
+  :is(.hz-picture, .hz-pictures > li, .hz-element) {
+  position: relative;
+}
+:is(.hz-way-one, .hz-way-list)
+  .hz-thing:is([data-tie="tape"], [data-tie="pin"], [data-tie="clip"])
+  .hz-picture:has(.hz-crop[data-shape="own"]) {
+  width: fit-content;
+  max-width: 100%;
+}
+.hz-thing:is([data-tie="tape"], [data-tie="pin"], [data-tie="clip"])
+  :is(.hz-picture, .hz-pictures > li, .hz-element, .hz-slip)::before,
+.hz-thing[data-tie="tape"] :is(.hz-picture, .hz-element, .hz-slip)::after {
+  position: absolute;
+  z-index: 2;
+  background: center / contain no-repeat;
+  content: "";
+  filter: brightness(calc(1 - 0.35 * var(--dark, 0)));
+  pointer-events: none;
+}
+
+/* One strip at the top of something small, one across each corner of something large */
+.hz-thing[data-tie="tape"] :is(.hz-picture, .hz-pictures > li, .hz-element, .hz-slip)::before {
+  top: 0;
+  left: 50%;
+  width: clamp(2.75rem, 42cqi, 6.5rem);
+  aspect-ratio: 320 / 88;
+  background-image: var(--tape);
+  rotate: var(--tape-turn, -3deg);
+  translate: -50% -56%;
+}
+.hz-thing[data-tie="tape"] .hz-pictures > li::before {
+  width: 4.25rem;
+}
+.hz-thing[data-tie="tape"] :is(.hz-picture, .hz-element, .hz-slip)::after {
+  display: none;
+}
+@container thing (min-width: 24rem) {
+  /* a strip as long as its picture asks for, and never out over the page's edge */
+  .hz-thing[data-tie="tape"] :is(.hz-picture, .hz-element) {
+    --strip: clamp(4rem, 15cqi, 6.5rem);
+  }
+  .hz-thing[data-tie="tape"] :is(.hz-picture, .hz-element):not(:has([data-shape="round"]))::before {
+    top: calc(0.27 * var(--strip));
+    left: calc(0.32 * var(--strip));
+    width: var(--strip);
+    rotate: calc(-42deg + var(--tape-turn, 0deg));
+    translate: -50% -50%;
+  }
+  .hz-thing[data-tie="tape"] :is(.hz-picture, .hz-element):not(:has([data-shape="round"]))::after {
+    top: calc(0.27 * var(--strip));
+    right: calc(0.32 * var(--strip));
+    display: block;
+    width: var(--strip);
+    aspect-ratio: 320 / 88;
+    background-image: var(--tape-too, var(--tape));
+    rotate: calc(40deg - var(--tape-turn, 0deg));
+    translate: 50% -50%;
+  }
+}
+
+.hz-thing[data-tie="pin"] :is(.hz-picture, .hz-pictures > li, .hz-element, .hz-slip)::before {
+  top: 0.35rem;
+  left: 50%;
+  width: 2.1rem;
+  height: 2.1rem;
+  background-image: url("./ties/pin.webp");
+  translate: calc(-50% + var(--tape-turn, 0deg) / 1deg * 0.1rem) 0;
+}
+
+.hz-thing[data-tie="clip"] :is(.hz-picture, .hz-pictures > li, .hz-element, .hz-slip)::before {
+  top: -0.85rem;
+  left: 12%;
+  width: 1.9rem;
+  height: 4.94rem;
+  background-image: url("./ties/clip.webp");
+  rotate: var(--tape-turn, 2deg);
+}
+
+.hz-thing[data-tie="stitch"] :is(.hz-crop, .hz-element, .hz-slip)::before {
+  position: absolute;
+  z-index: 2;
+  inset: 0;
+  border: 26px solid transparent;
+  border-image: url("./ties/stitch.webp") 52 / 26px / 0 round;
+  content: "";
+  pointer-events: none;
+}
+.hz-thing[data-tie="stitch"] .hz-pictures img {
+  outline: 2px dashed rgb(240 232 214 / 92%);
+  outline-offset: -9px;
+}
+
+/* A white edge, like a print from a shop */
+.hz-thing[data-tie="frame"] .hz-crop {
+  padding: clamp(0.4rem, 2.4cqi, 0.9rem);
+  background: var(--card);
+  box-shadow:
+    0 1px 2px rgb(0 0 0 / 25%),
+    0 6px 18px rgb(0 0 0 / 14%);
+}
+
+/* Something fastened lies a little above the page */
+.hz-thing:is([data-tie="tape"], [data-tie="pin"], [data-tie="clip"], [data-tie="stitch"])
+  :is(.hz-crop, .hz-pictures img) {
+  box-shadow:
+    0 1px 2px rgb(0 0 0 / 28%),
+    0 5px 14px rgb(0 0 0 / 14%);
+}
+
+/* Words that somebody ties to the page stand on a piece of paper */
+.hz-slip {
+  --words: var(--card-words);
+  --soft: var(--card-soft);
+  --on: var(--card);
+
+  position: relative;
+  padding: 1.6rem 1.35rem 1.35rem;
+  background: var(--card);
+  box-shadow:
+    0 1px 2px rgb(0 0 0 / 24%),
+    0 5px 14px rgb(0 0 0 / 13%);
+  color: var(--card-words);
+}
+/* and what holds that paper keeps clear of them */
+.hz-thing[data-tie="pin"] .hz-slip {
+  padding-top: 2.7rem;
+}
+.hz-thing[data-tie="clip"] .hz-slip {
+  padding-right: 3.6rem;
+}
+.hz-thing[data-tie="clip"] div.hz-slip::before {
+  right: 1.1rem;
+  left: auto;
+  width: 1.5rem;
+  height: 3.9rem;
+}
+.hz-thing[data-tie="stitch"] .hz-slip {
+  padding: 2rem 1.9rem;
+}

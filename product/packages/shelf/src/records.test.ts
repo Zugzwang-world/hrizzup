@@ -6,7 +6,7 @@ import { shelf } from './all.ts';
 import { filesOf, names } from './files.ts';
 import { load, loadCards } from './load.ts';
 import { FileLines, RecordShape } from './shape.ts';
-import { find } from './shelf.ts';
+import { cardOf, find } from './shelf.ts';
 import type { ElementRecord, Field, Fields } from './types.ts';
 
 const root = join(import.meta.dirname, '..');
@@ -36,6 +36,8 @@ describe.each(all)('%s', (file, record) => {
       expect(field, recipe.to).toBeDefined();
       if (['list', 'links', 'pictures'].includes(recipe.takes)) expect(field?.kind).toBe('list');
       expect(recipe.most ?? 60).toBeGreaterThanOrEqual(recipe.least ?? 1);
+      for (const at of Object.keys(recipe.also ?? {}))
+        expect(fieldAt(record.fill, at), `also: ${at}`).toBeDefined();
     }
   });
   it('has its files on the gate’s list', async () => {
@@ -49,6 +51,7 @@ describe.each(all)('%s', (file, record) => {
       print?.file,
       still?.narrow,
       still?.wide,
+      still?.small,
       still?.big,
     ])
       if (file) expect(paths.has(file), file).toBe(true);
@@ -69,6 +72,26 @@ describe('the shelf', () => {
     expect((await loadCards()).length).toBe(shelf.cards.length);
     expect(await filesOf('toString')).toBeNull();
     expect(names()).toContain('kit/small@1');
+  });
+  it('says on a card how a list goes in, so that choosing needs no records', () => {
+    for (const card of shelf.cards) {
+      const lists = (shelf.get(card.key)?.recipes ?? []).filter((one) => one.takes === 'list');
+      expect((card.lists ?? []).map((one) => one.as)).toEqual(lists.map((one) => one.as));
+      expect(card.lists).not.toEqual([]);
+    }
+    expect(shelf.cards.find((card) => card.key === 'small/eleven-left')?.lists).toEqual([
+      { as: 'board', to: 'board', least: expect.any(Number), most: expect.any(Number) },
+    ]);
+    const record = shelf.get('small/eleven-left') as ElementRecord;
+    const recipe = { as: 'a', to: 'b', takes: 'list', sorts: ['songs'], needs: ['sound'] } as const;
+    expect(cardOf({ ...record, heavy: true, recipes: [recipe] })).toMatchObject({
+      heavy: true,
+      lists: [{ as: 'a', to: 'b', needs: ['sound'], sorts: ['songs'] }],
+    });
+    const more = { ...record, heavy: true, still: { small: 'still.small.webp' } };
+    expect(RecordShape.safeParse({ ...more, recipes: [recipe] }).success).toBe(true);
+    const wrong = { ...recipe, sorts: ['cakes'] };
+    expect(RecordShape.safeParse({ ...record, recipes: [wrong] }).success).toBe(false);
   });
   it('looks through the cards', () => {
     expect(find(shelf.cards, { takes: 'list' }).length).toBeGreaterThan(40);

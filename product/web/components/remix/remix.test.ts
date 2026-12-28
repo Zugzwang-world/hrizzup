@@ -5,7 +5,9 @@ import { renderToStaticMarkup } from 'react-dom/server';
 import { describe, expect, it } from 'vitest';
 import { GROUND_ART } from './art.ts';
 import { groundStyle, lookStyle } from './ground.ts';
+import { pageDials, placeDials, thingDials } from './hold.ts';
 import { Letters, lettersOf } from './letters.tsx';
+import { LookPicks } from './look-picks.tsx';
 import { FACES, fetchFace, HAND_FACES } from './type.ts';
 
 function SetInRound() {
@@ -125,5 +127,116 @@ describe('grounds and typefaces', () => {
 
   it('gives a look as variables', () => {
     expect(lookStyle(LOOK)['--page-ink']).toBe('#23201c');
+  });
+});
+
+describe('what holds a thing, and what its dials do to it', () => {
+  const photo = { id: 't_photo', is: 'own/picture' };
+  const words = { id: 't_words', is: 'own/words' };
+  const turned = (dials: Partial<Look['dials']>, more: Partial<Look> = {}): Look => ({
+    ...LOOK,
+    ...more,
+    dials: { ...LOOK.dials, ...dials },
+  });
+  const held = (thing: Parameters<typeof thingDials>[0], look: Look, loose = false) =>
+    thingDials(thing, look, dress(look), loose);
+
+  it('is nothing at all in the middle', () => {
+    expect(pageDials(now)['data-dials']).toBeUndefined();
+    expect(held(photo, LOOK)).toEqual({
+      tie: 'bare',
+      note: false,
+      torn: undefined,
+      data: { 'data-tie': 'bare', 'data-worn': undefined, 'data-dials': undefined },
+      style: {},
+    });
+  });
+
+  it('tapes pictures when the page does, and words only when somebody says so', () => {
+    const look = turned({}, { tie: 'tape' });
+    expect(held(photo, look).tie).toBe('tape');
+    expect(held(words, look)).toMatchObject({ tie: 'bare', note: false });
+    expect(held({ ...words, tie: 'pin' }, look)).toMatchObject({ tie: 'pin', note: true });
+    // something cut out has no paper of its own
+    expect(held({ id: 't_cut', is: 'own/cut', tie: 'tape' }, look).note).toBe(false);
+  });
+
+  it('leans what is taped or lies loose, and nothing else', () => {
+    const loose = turned({ messy: 100 });
+    expect(held(photo, loose).style).not.toHaveProperty('--lean');
+    expect(held(photo, loose, true).style).toHaveProperty('--lean');
+    expect(held(photo, turned({ messy: 100 }, { tie: 'tape' })).style).toHaveProperty('--lean');
+    expect(held(photo, turned({ messy: 100 }, { tie: 'frame' })).style).not.toHaveProperty(
+      '--lean',
+    );
+    // the same every time it is drawn
+    expect(held(photo, loose, true)).toEqual(held(photo, loose, true));
+  });
+
+  it('tears only what somebody’s hand put there, or what lies loose', () => {
+    const torn = (tie: Look['tie'], loose = false) =>
+      Array.from({ length: 60 }, (_, n) =>
+        held({ id: `t_${n}`, is: 'own/picture' }, turned({ messy: 100 }, { tie }), loose),
+      ).filter((one) => one.torn).length;
+    expect([torn('bare'), torn('stitch'), torn('frame')]).toEqual([0, 0, 0]);
+    expect(torn('tape')).toBeGreaterThan(20);
+    expect(torn('bare', true)).toBeGreaterThan(20);
+  });
+
+  it('puts things straight that somebody stuck on crooked', () => {
+    const turn = (messy: number) =>
+      Math.abs(
+        Number.parseFloat(
+          String(held(photo, turned({ messy }, { tie: 'tape' })).style['--tape-turn']),
+        ),
+      );
+    expect(turn(50)).toBeGreaterThan(0);
+    expect(turn(0)).toBe(0);
+    // and one thing in a loose band by itself, whatever the page does
+    expect(placeDials({}, LOOK)).toEqual({});
+    expect(placeDials({ tone: { messy: 0 } }, LOOK)).toEqual({ '--straight': 0 });
+    expect(placeDials({ tone: { messy: 25 } }, LOOK)).toEqual({ '--straight': 0.5 });
+  });
+
+  it('gives a thing its own dials on top of the page’s', () => {
+    const one = held({ ...photo, tone: { worn: 100 } }, LOOK);
+    expect(one.data).toMatchObject({ 'data-worn': '', 'data-dials': '' });
+    expect(one.style).toMatchObject({ '--wear': 1 });
+  });
+
+  it('never puts a filter on an element that runs', () => {
+    const css = readFileSync(new URL('./hold.css', import.meta.url), 'utf8');
+    const filtered = css
+      .replace(/\/\*[\s\S]*?\*\//g, '')
+      .split('}')
+      .filter((rule) => /\bfilter:/.test(rule))
+      // every single one of a list, and a comma inside `:is(…)` parts nothing
+      .flatMap((rule) => (rule.split('{').at(-2) ?? '').split(/,(?![^(]*\))/));
+    expect(filtered.length).toBeGreaterThan(3);
+    for (const selector of filtered) expect(selector.trim()).toMatch(/(img|::before|::after)$/);
+  });
+});
+
+describe('the pickers of the Look drawer', () => {
+  it('are in the first HTML, with every dial named and only those that do something', () => {
+    const page = {
+      v: 2 as const,
+      kind: 'person' as const,
+      name: 'Example',
+      line: '',
+      facts: {},
+      lists: [],
+      look: LOOK,
+      rooms: [],
+      bands: [],
+      things: [],
+      open: false,
+    };
+    const html = renderToStaticMarkup(
+      createElement(LookPicks, { page, pictures: [], step: () => {} }),
+    );
+    expect(html.match(/type="range"/g)).toHaveLength(3);
+    expect(html).toContain('aria-valuetext="As it was made"');
+    expect(html).not.toContain('Loose');
   });
 });

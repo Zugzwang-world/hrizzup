@@ -1,11 +1,11 @@
-import { cardOf, OWN } from './card.ts';
+import { cardOf, isFar, OWN } from './card.ts';
 import { cardFor } from './knowledge/cards.ts';
 import { goesOf } from './lexicon.ts';
 import type { BandLike, Json, ListLike, PageLike, ShelfLike, ThingLike } from './page.ts';
 import { onShelf } from './pour.ts';
 import { spotsOf } from './spots.ts';
 import type { Ask, Card } from './types.ts';
-import type { Goes, Mood } from './words.ts';
+import type { Goes, Listed, Mood, Word } from './words.ts';
 
 /** What a pattern can look for on a page. */
 export const SORTS = [
@@ -45,6 +45,8 @@ export const SORTS = [
   'room',
   'gift',
   'page',
+  // Any thing at all, whatever it is: learnt ways say which by `word`.
+  'thing',
 ] as const;
 export type Sort = (typeof SORTS)[number];
 
@@ -53,6 +55,8 @@ export const TRAITS = [
   // How much, and where it stands.
   ...['long', 'short', 'many', 'some', 'few', 'first', 'last', 'deep', 'alone', 'together'],
   ...['unseen', 'shown', 'wide', 'plain', 'one', 'side', 'grid', 'strip', 'full', 'free'],
+  // On the front page; from another part of life; a list that lies in no piece of the shelf yet.
+  ...['front', 'far', 'loose'],
   // What the lines of a list have, or one of them.
   ...['priced', 'dated', 'counted', 'pictured', 'linked', 'noted', 'crossed', 'sounding'],
   ...['placed', 'peopled'],
@@ -83,6 +87,9 @@ export type Found = {
   card?: Card | undefined;
   band?: BandLike;
   list?: ListLike;
+  /** What a thing or a list is in a learnt way, and the list a thing holds. */
+  word?: Word;
+  holds?: ListLike;
   /** What an open place asks, and what an answer would tell. */
   spot?: Ask;
 };
@@ -117,6 +124,25 @@ export function poursIn(fill: Json | undefined): string[] {
     return Object.values(fill).flatMap(poursIn);
   }
   return [];
+}
+
+/** What a list is, in one word: what at least half of its lines have. */
+export function listedOf({ items }: ListLike): Listed {
+  const half = (test: (item: ListLike['items'][number]) => unknown) =>
+    items.length > 0 && items.filter(test).length * 2 >= items.length;
+  if (half((item) => item.when)) return 'dated';
+  if (half((item) => item.price)) return 'priced';
+  if (half((item) => item.count !== undefined)) return 'counted';
+  if (half((item) => item.sound)) return 'sounding';
+  if (half((item) => item.picture)) return 'pictured';
+  if (half((item) => item.link)) return 'linked';
+  return half((item) => item.note) ? 'noted' : 'plain';
+}
+
+/** The first of the page's lists that a thing is filled from. */
+export function holdsList(thing: ThingLike, page: PageLike): ListLike | undefined {
+  const ids = poursIn(thing.fill).map((path) => path.split('/')[0]);
+  return ids.length > 0 ? page.lists.find((list) => ids.includes(list.id)) : undefined;
 }
 
 /** The first few words of a text, to say which one is meant. */
@@ -338,6 +364,7 @@ export function see(page: PageLike, shelf?: ShelfLike, today?: string): Seen {
     const with_ = inBand.get(thing.band)?.length ?? 1;
     const traits = new Set<Trait>(textTraits(texts.join(' ')));
     if (at === 0) traits.add('first');
+    if (at >= 0) traits.add('front');
     if (at >= 3) traits.add('deep');
     if (i === things.length - 1) traits.add('last');
     traits.add(with_ === 1 ? 'alone' : 'together');
@@ -365,7 +392,12 @@ export function see(page: PageLike, shelf?: ShelfLike, today?: string): Seen {
         : text && ['title', 'words', 'link', 'day'].includes(sort)
           ? `“${quote(text)}”`
           : (CALLED[sort] ?? 'it');
-    found.push({ sort, id: thing.id, called, traits, thing, card, band });
+    const holds = holdsList(thing, page);
+    const word = holds ? listedOf(holds) : card.kind;
+    found.push({
+      ...{ sort, id: thing.id, called, traits, thing, card, band, word },
+      ...(holds ? { holds } : {}),
+    });
     for (const spot of spotsOf(thing, card, shelf)) {
       const id = `${thing.id}/${spot.at}`;
       found.push({ sort: 'spot', id, called, traits: new Set(), thing, card, band, spot });
@@ -376,7 +408,10 @@ export function see(page: PageLike, shelf?: ShelfLike, today?: string): Seen {
     if (list.items.length === 0) continue;
     const traits = listTraits(list, poured.has(list.id), today);
     const card = about([list.name, ...list.items.map((item) => item.name)]);
-    found.push({ sort: 'list', id: list.id, called: list.name, traits, list, card });
+    if (things.every((thing) => thing.is === 'own/list' || !poursIn(thing.fill).includes(list.id)))
+      traits.add('loose');
+    const word = listedOf(list);
+    found.push({ sort: 'list', id: list.id, called: list.name, traits, list, card, word });
     itemTraits(list, traits, today).forEach((of, i) => {
       const item = list.items[i];
       if (!item) return;
@@ -453,6 +488,10 @@ export function see(page: PageLike, shelf?: ShelfLike, today?: string): Seen {
     found.push({ sort: 'gift', id: `=${page.gift.to}`, called: page.gift.to, traits: new Set() });
 
   const card = cardOfPage(page, things, cards);
+  const far = new Set(things.filter(({ id }) => isFar(cards.get(id)?.goes ?? [], card.goes)));
+  for (const one of found) {
+    if (one.thing && far.has(one.thing)) (one.traits as Set<Trait>).add('far');
+  }
   const traits = new Set<Trait>([page.kind]);
   if (front.length <= 3) traits.add('short');
   if (front.length >= 8) traits.add('long');
@@ -492,6 +531,13 @@ export function see(page: PageLike, shelf?: ShelfLike, today?: string): Seen {
   return { page, bands, things, found, card, cards };
 }
 
+/** What a page is about, main thing first, read from its lists, its facts and what stands on it. */
+export function lifeOfPage(page: PageLike, shelf?: ShelfLike): readonly Goes[] {
+  const things = page.things.filter((thing) => !thing.hidden);
+  const cards = new Map(things.map((thing) => [thing.id, cardOfThing(thing, shelf)]));
+  return cardOfPage(page, things, cards).goes;
+}
+
 function luminance(hex: string): number {
   const n = Number.parseInt(hex.slice(1), 16);
   if (Number.isNaN(n)) return 0.5;
@@ -509,15 +555,12 @@ export function cardOfPage(
   page: PageLike,
   things: readonly ThingLike[],
   cards: ReadonlyMap<string, Card>,
+  /** What its things are called on it. */
+  names: readonly (string | undefined)[] = page.lists.map((list) => list.name),
 ): Card {
   const goes = new Map<Goes, number>();
   const moods = new Map<Mood, number>();
-  const own = goesOf([
-    ...(page.facts.loves ?? []),
-    ...(page.facts.for ?? []),
-    page.line,
-    ...page.lists.map((list) => list.name),
-  ]);
+  const own = goesOf([...(page.facts.loves ?? []), ...(page.facts.for ?? []), page.line, ...names]);
   own.forEach((word, i) => {
     goes.set(word, 4 - i * 0.5);
   });

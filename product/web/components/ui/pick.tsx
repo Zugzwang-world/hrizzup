@@ -20,6 +20,7 @@ export function Pick({
   most,
   big = false,
   halves = false,
+  shape = 'square',
   className,
 }: {
   label: string;
@@ -36,6 +37,8 @@ export function Pick({
   big?: boolean;
   /** Two answers, each half of the screen: this or that. */
   halves?: boolean;
+  /** How the pictures are cut: `wide` for something written, `small` when there are many. */
+  shape?: 'square' | 'wide' | 'small';
   className?: string;
 }) {
   const full = many && most !== undefined && value.length >= most;
@@ -50,6 +53,7 @@ export function Pick({
         className={[
           styles.picks,
           pictures && styles.pictures,
+          pictures && shape !== 'square' && styles[shape],
           big && styles.bigPicks,
           halves && styles.halves,
         ]
@@ -59,7 +63,12 @@ export function Pick({
         {items.map((item) => {
           const inside = (
             <>
-              {item.picture && <span className={styles.choicePicture}>{item.picture}</span>}
+              {/* the words beside it say what it is */}
+              {item.picture && (
+                <span className={styles.choicePicture} aria-hidden="true">
+                  {item.picture}
+                </span>
+              )}
               <span className={styles.choiceSays}>
                 {item.says}
                 {item.note && <small>{item.note}</small>}

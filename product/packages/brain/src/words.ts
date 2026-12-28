@@ -180,6 +180,18 @@ export const VERBS = [
   'band',
 ] as const;
 
+/** What a list is, told by what at least half of its lines have: the first of these that holds. */
+export const LISTED = [
+  'dated',
+  'priced',
+  'counted',
+  'sounding',
+  'pictured',
+  'linked',
+  'noted',
+  'plain',
+] as const;
+
 /** Descriptions from 0 to 100, measured or worked out. None of them is a mark. */
 export const MEASURES = ['loud', 'full', 'dark', 'warm', 'moves', 'straight'] as const;
 
@@ -193,6 +205,9 @@ export type Colour = (typeof COLOURS)[number];
 export type Doing = (typeof DOINGS)[number];
 export type Verb = (typeof VERBS)[number];
 export type Measure = (typeof MEASURES)[number];
+export type Listed = (typeof LISTED)[number];
+/** What a thing on a page is called in a learnt way: what its list is, else what it is itself. */
+export type Word = Kind | Listed;
 
 /** Every list a word can come from, by the name facets use for it. */
 export const LISTS = {

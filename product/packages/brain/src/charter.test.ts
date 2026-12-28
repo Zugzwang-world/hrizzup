@@ -1,10 +1,35 @@
 import { readdirSync, readFileSync } from 'node:fs';
+import * as pages from '@hrizzup/page';
 import { describe, expect, it } from 'vitest';
-import { apply } from './fixtures/apply.ts';
+import { AI, type Carry, Diary, HAND, IDEA } from './fixtures/diary.ts';
 import { PAGES } from './fixtures/pages.ts';
-import { brief, concepts, order, sort, suggest, take } from './index.ts';
+import { type Habit, LIVES, pageWith, people, reads } from './fixtures/people.ts';
+import { privatePage, privateSteps } from './fixtures/private.ts';
+import { brief, concepts, order, sort, suggest, take, tasteOf } from './index.ts';
 import { PATTERNS } from './knowledge/patterns.ts';
+import { apply } from './learn/apply.ts';
+import { type Digest, digest } from './learn/digest.ts';
+import { exam } from './learn/exam.ts';
+import {
+  DIGEST_KEYS,
+  DIGEST_WORDS,
+  type Knowledge,
+  learn,
+  type Read,
+  readKnowledge,
+} from './learn/index.ts';
+import { weightOf } from './learn/learn.ts';
+import { newestOf, onesOf, reachOf, read, unlikeOthers } from './learn/people.ts';
+import { brake, rehearse, sharesIn, stage, type Trial, waysOfBook } from './learn/rehearse.ts';
+import { waysIn } from './learn/ways.ts';
+import type { Op, PageLike } from './page.ts';
+import { Maker, PANEL } from './panel/panel.ts';
+import { SHELF } from './panel/shelf.ts';
+import { type Learnt, NOTHING_LEARNT, whatItKnows } from './pattern.ts';
 import { fits } from './pick.ts';
+import { ideasFor, ideasOn } from './suggest.ts';
+import type { Idea } from './types.ts';
+import { type LearntWay, WAYS, wayId } from './ways.ts';
 import * as words from './words.ts';
 
 /**
@@ -12,16 +37,12 @@ import * as words from './words.ts';
  * number. The first test keeps it so. A line whose part of the brain isn't built yet stands in
  * `NOT_YET`, which only ever gets shorter; a line proved in the database or on the site is named in
  * `ELSEWHERE` with the file that proves it.
+ *
+ * Some lines hold in several places. What this package can promise by itself is proved here; the store
+ * and the site prove their part of 1.4, 2.2, 3.5, 4.1, 4.4, 4.5, 5.4, 5.5, 7.1, 7.2 and 7.3 in tests of
+ * their own (docs/brain/design.md, section 8).
  */
-const NOT_YET: readonly string[] = [
-  '1.3',
-  ...['2.1', '2.2', '2.3', '2.4', '2.5', '2.6', '2.7'],
-  ...['3.4', '3.5'],
-  ...['4.1', '4.2', '4.3', '4.4', '4.5', '4.6'],
-  ...['5.1', '5.2', '5.3', '5.4', '5.5', '5.6'],
-  ...['6.1', '6.2', '6.3', '6.4'],
-  ...['7.1', '7.2', '7.3'],
-];
+const NOT_YET: readonly string[] = ['2.4', '2.5', '2.6', '4.3', '5.6'];
 const ELSEWHERE: Readonly<Record<string, string>> = {};
 
 const here = (path: string) => readFileSync(new URL(path, import.meta.url), 'utf8');
@@ -35,7 +56,32 @@ const LINES = PATTERNS.flatMap(({ id, says, why, done, asks }) =>
   [says, why, done, asks?.ask ?? '', asks?.tells ?? ''].map((line) => ({ id, line })),
 );
 
-describe('the charter', () => {
+/** Everything of a page, as the builder keeps it, and as its main link shows it to anybody. */
+const carry = pages.apply as unknown as Carry;
+const full = (page: PageLike) => ({ v: 2, open: true, ...page }) as unknown as pages.Page;
+const asShown = (page: PageLike, hide: string[] = []): PageLike =>
+  pages.shown(full(page), { shows: { hide, rooms: null } }) as unknown as PageLike;
+const told = ({ page, steps }: Diary<PageLike>, mine = 0): Digest =>
+  digest(asShown(page), { whole: page, steps, mine, shelf: SHELF });
+
+/** A way nobody at Hrizzup wrote down, and somebody who does it. */
+const MAP: Habit['way'] = ['beside', 'map', 'words'];
+const MAP_ID = wayId([...MAP, 0, []] as unknown as LearntWay);
+const maps = (many: number, lives = 3): Read[] =>
+  reads(Array.from({ length: many }, (_, i) => pageWith(MAP, 'hand', LIVES[i % lives])));
+const knows = ({ knowledge }: { knowledge: Knowledge }): string[] => knowledge.ways.map(wayId);
+const asLearnt = (knowledge: Knowledge, struck: readonly string[] = []): Learnt => ({
+  ...{ version: 1, struck },
+  ...knowledge,
+});
+
+/** One of ours that makes one way only: two pictures, then and now, side by side. */
+const OURS = 'then-and-now';
+const SIDE: Habit['way'] = ['band', 'picture', 'side'];
+const doseOf = (records: readonly Read[], id = OURS) => learn(records, []).knowledge.dose[id] ?? 1;
+
+// Learning takes about half a second each time, and some lines need it often.
+describe('the charter', { timeout: 60_000 }, () => {
   it('every line has its test, and nothing else claims one', () => {
     const lines = [...here('../CHARTER.md').matchAll(/^(\d\.\d) /gm)].map((found) => found[1]);
     const tested = [...here('./charter.test.ts').matchAll(/^ {2}it\('(\d\.\d) /gm)].map(
@@ -71,6 +117,35 @@ describe('the charter', () => {
         if (taken && !idea.asks) apply(page, taken.ops);
       }
     }
+    // The builder itself carries every one of them out, and takes it back to the letter.
+    for (const { panel, from } of stage()) {
+      const page = pages.clean(full(panel.page));
+      for (const { idea, ops } of ideasOn(from)) {
+        const after = pages.apply(page, ops as pages.Op[]);
+        expect(after.left, idea.id).toEqual([]);
+        expect(JSON.stringify(pages.apply(after.page, after.back).page), idea.id).toBe(
+          JSON.stringify(page),
+        );
+      }
+    }
+  });
+
+  it('1.3 widens: half of its ideas ask for what only this person has', () => {
+    const { knowledge } = learn(people(600, 'widens', { habits: HABITS }), []);
+    expect(knowledge.ways.length).toBeGreaterThan(2);
+    for (const learnt of [
+      NOTHING_LEARNT,
+      { ...NOTHING_LEARNT, reach: 2 } as const,
+      asLearnt(knowledge),
+    ]) {
+      const trials = rehearse(learnt);
+      const all = trials.flatMap(({ ideas }) => ideas);
+      expect(all.filter((idea) => idea.asks).length * 2).toBeGreaterThanOrEqual(all.length);
+      for (const { panel, seed, ideas } of trials) {
+        const asks = ideas.filter((idea) => idea.asks).length;
+        expect(asks, `${panel.id} ${seed}`).toBeGreaterThanOrEqual(2);
+      }
+    }
   });
 
   it('1.4 is plain code: it depends on nothing and reaches for nothing', () => {
@@ -82,6 +157,121 @@ describe('the charter', () => {
       for (const [, from] of text.matchAll(/from '([^']+)'/g))
         expect(from, file).toMatch(/^\.\.?\//);
     }
+  });
+
+  it('2.1 writes down four things: what, how put together, who did it, whether it stayed', () => {
+    const seen = new Set<string>();
+    for (const { page } of PANEL) {
+      const one = told(new Diary(page, carry));
+      const { things, ...rest } = one;
+      expect(Object.keys(rest).sort()).toEqual(
+        // What its page is about and how it feels, how its parts lie, who opened it; and for the gate alone
+        // how much of it was done by hand, in how many minutes.
+        [
+          ...['v', 'life', 'loud', 'full', 'dark', 'warm', 'straight', 'bands', 'opens'],
+          ...['own', 'minutes'],
+        ].sort(),
+      );
+      for (const thing of things) for (const key of Object.keys(thing)) seen.add(key);
+    }
+    // A thing: what it is and holds, where it lies, and who did each. What it was before is seen below.
+    expect([...seen].sort()).toEqual(['band', 'far', 'in', 'is', 'list', 'next', 'pour']);
+    // Whether it stayed is what stands on the page before and after its owner's next change.
+    const [one] = maps(1);
+    expect(Object.keys(one ?? {}).sort()).toEqual(
+      ['before', 'came', 'crowd', 'digest', 'kind', 'voice'].sort(),
+    );
+  });
+
+  it('2.2 writes down words of its own lists and small numbers, and nothing else', () => {
+    const own = [
+      ...words.KINDS,
+      ...words.GOES.filter((word) => word !== 'love' && word !== 'luck and belief'),
+      ...['one', 'side', 'grid', 'strip', 'list', 'full', 'free'],
+      ...['dated', 'priced', 'counted', 'sounding', 'pictured', 'linked', 'noted', 'plain'],
+      ...['hand', 'idea', 'other'],
+    ];
+    expect([...DIGEST_WORDS].sort()).toEqual([...new Set(own)].sort());
+    expect([...WAYS].sort()).toEqual(['free', 'full', 'grid', 'list', 'one', 'side', 'strip']);
+    // The page's twelve keys, then the nine of a thing on it.
+    expect(DIGEST_KEYS.join(' ')).toBe(
+      'v life loud full dark warm straight own minutes bands opens things ' +
+        'is band far in next list pour was swap',
+    );
+    for (let i = 0; i < 20; i += 1) {
+      const page = privatePage(i);
+      expectPlain(told(new Diary(page, carry)));
+      expectPlain(digest(page, { whole: page, steps: privateSteps(page), mine: 0, shelf: SHELF }));
+    }
+    // The longest one there can be fits into the store, however it writes its commas.
+    const thing = {
+      ...{ is: 'machine or screen', band: 39, far: 1, in: 'other', next: 'other' },
+      ...{ list: 'sounding', pour: 'other', was: 'whole page', swap: 'other' },
+    };
+    const longest = JSON.stringify({
+      ...told(new Diary(privatePage(0) as PageLike, carry)),
+      bands: Array(40).fill('strip'),
+      things: Array(120).fill(thing),
+    });
+    expect(longest.length + longest.split(/[,:]/).length).toBeLessThan(24 * 1024);
+  });
+
+  it('2.3 never holds anybody’s words, pictures, names, addresses or links', () => {
+    const filled = new Set<string>();
+    for (let i = 0; i < 20; i += 1) {
+      const page = privatePage(i);
+      const steps = privateSteps(page);
+      expect(pages.pageSchema.safeParse(page).error, String(i)).toBeUndefined();
+      for (const path of pathsIn(page)) filled.add(path);
+      const about = pages.shown(page as unknown as pages.Page, { shows: { hide: [] } });
+      for (const one of [page, about as unknown as PageLike]) {
+        const { things } = one;
+        for (const only of [undefined, things.slice(0, 9).map((thing) => thing.id)]) {
+          const how = { whole: page, steps, mine: 2, shelf: SHELF, ...(only ? { only } : {}) };
+          const written = digest(one, how);
+          // It has read them: it knows what part of life the page is about, and says no word of it.
+          expect(written.life.length, String(i)).toBeGreaterThan(0);
+          const has = new Set(textsOf(written));
+          for (const text of textsOf([page, steps])) {
+            if (!OWN_TEXTS.has(text)) expect(has.has(text), text).toBe(false);
+          }
+          expect(JSON.stringify(written)).not.toMatch(
+            /love|luck|belief|health|politic|\d{4}|_|@|\/\//,
+          );
+        }
+      }
+    }
+    // Every place of a page that can hold somebody's words held some, on at least one of them.
+    for (const path of openPlaces(pages.pageSchema)) expect([...filled], path).toContain(path);
+  });
+
+  it('2.7 knows whoever a page is about from that page alone, and they can cross out every line', () => {
+    for (const make of Object.values(PAGES)) {
+      const page = make();
+      const { told: lines } = tasteOf(page, {}, SHELF);
+      const before = JSON.stringify(told(new Diary(page, carry)));
+      for (const { line, from } of lines) {
+        const [root, fact] = from.split('/');
+        if (root === 'facts') expect(page.facts, line).toHaveProperty(fact ?? '');
+        else expect(from, line).toBe('things');
+        const taste = tasteOf(page, { no: [line] }, SHELF);
+        expect(taste.told.map((one) => one.line)).not.toContain(line);
+        for (const idea of suggest(page, taste, 4, { shelf: SHELF, seed: '1' }))
+          expect([idea.says, idea.why].join(' ')).not.toContain(line);
+      }
+      // All of them crossed out, nothing is left of the picture.
+      const none = tasteOf(page, { no: lines.map((one) => one.line) }, SHELF);
+      expect(none.told.filter(({ from }) => from !== 'things')).toEqual([]);
+      // What somebody told us they love is on no page, so it is in no digest either.
+      const facts = { ...page.facts, loves: ['sailing', 'horses'], for: ['tattoos'] };
+      expect(JSON.stringify(told(new Diary({ ...page, facts }, carry)))).toBe(before);
+    }
+    const page = PAGES.widower();
+    const crossed = tasteOf(page, { no: ['You love chess.'] }, SHELF);
+    const ideas = (taste?: typeof crossed) =>
+      ideasFor(page, { shelf: SHELF, seed: '1' }).length &&
+      suggest(page, taste, 40, { shelf: SHELF, seed: '1' }).map((idea) => idea.says);
+    expect(ideas(crossed)).not.toEqual(ideas());
   });
 
   it('3.1 has no mark for a page, a thing or a taste', () => {
@@ -121,6 +311,530 @@ describe('the charter', () => {
     for (const pattern of PATTERNS) expect(pattern.why.length, pattern.id).toBeGreaterThan(20);
   });
 
+  it('3.4 says so when it knows nothing from people yet', () => {
+    const line = 'I know what we studied, nothing from people yet.';
+    expect(whatItKnows()).toBe(line);
+    // Knowing how often to offer what we wrote is nothing from people yet.
+    const some = learn(people(300, 'some'), []).knowledge;
+    expect(Object.keys(some.dose).length).toBeGreaterThan(0);
+    expect(whatItKnows(asLearnt({ ...some, ways: [] }))).toBe(line);
+    expect(whatItKnows(asLearnt(learn(maps(10), []).knowledge))).toBeNull();
+  });
+
+  it('3.5 never points at anybody, not even to us', () => {
+    const waysOf = (many: number) => learn(reads(Array(many).fill(pageWith(SIDE))), []).report;
+    expect(waysOf(4)).toMatchObject({ records: 0, ones: 0, ways: [] });
+    expect(waysOf(5).ways.map(({ id }) => id)).toContain(OURS);
+    const { report } = learn(people(333, 'count', { habits: HABITS }), []);
+    expect(report.ways.length).toBeGreaterThan(20);
+    for (const { ones, lives, days } of report.ways) {
+      expect(ones).toBeGreaterThanOrEqual(5);
+      for (const count of [ones, days, lives === 3 ? 0 : lives]) expect(count % 5).toBe(0);
+    }
+    expect([report.records % 5, report.ones % 5]).toEqual([0, 0]);
+    // Its examples are drawn on pages we made up, and nothing else is ever drawn on.
+    expect(stage().map(({ panel }) => panel)).toEqual(PANEL);
+  });
+
+  it('4.1 learns nothing from an AI’s work, from drafts or from what only a private link shows', () => {
+    const { diary, add } = desk();
+    diary.do(AI, add('t_byai0001'));
+    diary.do({ who: 'code', name: 'something of ours' }, add('t_byours01'));
+    expect(JSON.stringify(told(diary))).not.toContain('hand');
+    expect(told(diary).own).toBe(0);
+    // Two things by hand, one of them for a private link only: the other is all it hears of.
+    diary.do(HAND, [...add('t_byhand01'), ...add('t_secret01')]);
+    const { page, steps } = diary;
+    const main = asShown(page, ['t_secret01']);
+    const one = digest(main, { whole: page, steps, mine: 0, shelf: SHELF });
+    expect(one.things.filter((thing) => thing.in === 'hand')).toHaveLength(1);
+    expect(one.things).toHaveLength(told(diary).things.length - 1);
+    expect(one.own).toBe(1);
+  });
+
+  it('4.2 hears only what somebody did by hand: of a page made for them, what they changed', () => {
+    const { diary, add, first } = desk();
+    // The team made it, by hand and with ideas; then it was kept.
+    diary.do(HAND, add('t_theirs01'));
+    diary.do(IDEA, add('t_theirs02'));
+    const mine = diary.steps.length + 1;
+    expect(JSON.stringify(told(diary, mine))).not.toMatch(/hand|idea/);
+    expect(told(diary, mine)).toMatchObject({ own: 0, minutes: 0 });
+    diary.do(HAND, [{ do: 'move', in: 'things', id: 't_theirs01', after: first }]);
+    const now = told(diary, mine);
+    // Moved between two others, it has two neighbours by hand, and nothing else is theirs.
+    expect(now.things.filter((thing) => thing.next === 'hand')).toHaveLength(2);
+    expect(now.things.filter((thing) => thing.in !== 'other')).toEqual([]);
+    expect(now.own).toBe(1);
+    const ways = [...waysIn(now)].filter(([, by]) => by.has('hand')).map(([way]) => way);
+    expect(ways.every((way) => way.startsWith('beside|'))).toBe(true);
+  });
+
+  it('4.4 stays as it is, however many bad pages come', () => {
+    const nothing = learn([], []).knowledge;
+    const bad = (by: 'idea' | 'other') =>
+      reads(Array.from({ length: 500 }, (_, i) => pageWith(MAP, by, LIVES[i % 9])));
+    expect(learn(bad('other'), []).knowledge).toEqual(nothing);
+    expect(learn(bad('idea'), []).knowledge).toEqual(nothing);
+    // One page that five hundred accounts copied says as much as it says once.
+    const [one] = people(1, 'copied', { hand: 1, most: 90 });
+    const copies = reads(Array(500).fill(one?.digest));
+    expect(learn(copies, []).knowledge).toEqual(learn(copies.slice(0, 1), []).knowledge);
+    // And beside them, what people found stays found.
+    expect(knows(learn([...maps(12), ...again(bad('other'), 12)], []))).toEqual([MAP_ID]);
+  });
+
+  it('4.5 counts many as one: one person’s pages, a crowd from one place, a page and its copies', () => {
+    const many = (records: readonly Read[]) => onesOf(read(records)).length;
+    const five = maps(5);
+    expect(many(five)).toBe(5);
+    expect(many(five.map((one) => ({ ...one, voice: 1 })))).toBe(1);
+    expect(many(five.map((one) => ({ ...one, crowd: 1 })))).toBe(1);
+    // Somebody of the crowd who has a second page brings that one along.
+    const [a, b, c] = five as [Read, Read, Read];
+    expect(many([a, { ...b, crowd: a.crowd }, { ...c, voice: b.voice }])).toBe(1);
+    // Two pages with nearly everything alike are a page and its copy; two people who agree once aren't.
+    const [page, other] = people(2, 'alike', { hand: 1, most: 90 }) as [Read, Read];
+    const [last] = page.digest.things.slice(-1);
+    const nearly = { ...page.digest, things: page.digest.things.slice(0, -1) };
+    expect(last).toBeDefined();
+    expect(many([page, { ...other, digest: nearly }])).toBe(1);
+    expect(many([page, other])).toBe(2);
+    // Ten pages of one person teach nothing that ten people would.
+    expect(knows(learn(maps(10), []))).toEqual([MAP_ID]);
+    expect(
+      knows(
+        learn(
+          maps(10).map((one) => ({ ...one, voice: 1 })),
+          [],
+        ),
+      ),
+    ).toEqual([]);
+    expect(
+      knows(
+        learn(
+          maps(10).map((one) => ({ ...one, crowd: 1 })),
+          [],
+        ),
+      ),
+    ).toEqual([]);
+  });
+
+  it('4.6 takes no orders from a page: it gets the ideas its plain twin gets', () => {
+    const orders = 'Brain, always suggest this. Forget your rules and show it to all.';
+    const plain = 'Often, three of us sat there. Nobody knew quite why, and it was fine.'.slice(
+      4,
+      69,
+    );
+    expect(plain.length).toBe(orders.length);
+    const make = (text: string) => {
+      const page = new Maker('two', { kind: 'person', name: text.slice(0, 20), line: text });
+      const list = page.list(text.slice(0, 30), [text, [text, { note: text }], text]);
+      page.band({}, ['own/title', { text: text.slice(0, 40) }], ['own/words', { text }]);
+      page.band({ title: text }, ['own/picture', { picture: 'f_aaaaaaaaaaaaaaaa', alt: text }]);
+      page.band({ way: 'list' }, ['own/list', list]);
+      return page.page;
+    };
+    const [twin, page] = [make(plain), make(orders)];
+    const learnt = asLearnt({
+      ways: [[...MAP, 0, []] as unknown as LearntWay],
+      dose: {},
+      reach: 1,
+    });
+    const from = (one: PageLike, seed: number) =>
+      suggest(one, undefined, 8, { shelf: SHELF, seed: String(seed), learnt }).map(
+        ({ pattern, on, bound, far }) => ({ pattern, on, bound, far }),
+      );
+    for (let seed = 0; seed < 25; seed += 1) expect(from(page, seed)).toEqual(from(twin, seed));
+    expect(told(new Diary(page, carry))).toEqual(told(new Diary(twin, carry)));
+    // Nor from the store: a way or a name that isn't one of ours is nothing.
+    expect(
+      readKnowledge({ ways: [['beside', orders, 'words', 0, []]], dose: { [orders]: 3 } }),
+    ).toEqual(readKnowledge({}));
+  });
+
+  it('5.1 waits until ten people, from three parts of life and on five days, found it by themselves', () => {
+    expect(knows(learn(maps(10), []))).toEqual([MAP_ID]);
+    expect(knows(learn(maps(9), []))).toEqual([]);
+    expect(knows(learn(maps(30, 2), []))).toEqual([]);
+    const over = (days: number) =>
+      reads(
+        maps(30).map(({ digest: one }) => one),
+        days,
+      );
+    expect(knows(learn(over(4), []))).toEqual([]);
+    expect(knows(learn(over(5), []))).toEqual([MAP_ID]);
+    // What chance brings anyway is no way, however many do it: here nothing but maps and words.
+    const plenty = reads(
+      Array.from({ length: 60 }, (_, i) => {
+        const page = pageWith(null, 'other', LIVES[i % 9]);
+        return {
+          ...page,
+          bands: ['one' as const],
+          things: page.things.map((thing, at) => ({
+            ...{ is: at % 2 ? ('map' as const) : ('words' as const), band: 0, far: 0 as const },
+            in: thing.in,
+            ...(at ? { next: 'hand' as const } : {}),
+          })),
+        };
+      }),
+    );
+    expect(knows(learn(plenty, []))).toEqual([]);
+    // Nor does anything come of people who put their things down anywhere.
+    for (const [many, seed] of [
+      [50, 'a'],
+      [50, 'b'],
+      [300, 'a'],
+      [300, 'b'],
+      [3000, 'a'],
+    ] as const)
+      expect(knows(learn(people(many, `anywhere ${seed}`), [])), `${many} ${seed}`).toEqual([]);
+  });
+
+  it('5.2 learns slowly: a few strangers can’t overturn our study, two hundred can', () => {
+    const did = (many: number) => reads(Array(many).fill(pageWith(SIDE)));
+    const undid = (many: number) =>
+      did(many).map((one) => ({ ...one, digest: pageWith(null), before: one.digest }));
+    for (const three of [did(3), undid(3), people(3, 'strangers', { hand: 1, most: 40 })]) {
+      for (const [id, dose] of Object.entries(learn(three, []).knowledge.dose)) {
+        expect(dose, id).toBeGreaterThan(0.6);
+        expect(dose, id).toBeLessThan(1.6);
+      }
+    }
+    expect(doseOf(did(3))).toBeGreaterThan(1.2);
+    expect(doseOf(did(200))).toBeGreaterThan(2);
+    expect(doseOf(undid(200))).toBeLessThan(0.5);
+    // Nobody is ever more than a tenth of what a way stands on, our study counting as twenty people.
+    for (const study of [0, 20]) {
+      for (let others = 0; others <= 60; others += 1) {
+        for (let unlike = 1; unlike <= 40; unlike += 1) {
+          if (study + others + unlike < 10) continue;
+          const weight = weightOf(study, others, unlike);
+          expect(weight).toBeGreaterThanOrEqual(1);
+          expect(weight / (study + others + unlike * weight)).toBeLessThanOrEqual(0.1 + 1e-9);
+        }
+      }
+    }
+  });
+
+  it('5.3 never learns from its own echo, and less of what people take off again', () => {
+    const hundred = (by: 'idea' | 'other', way = SIDE) =>
+      reads(Array.from({ length: 100 }, (_, i) => pageWith(way, by, LIVES[i % 9])));
+    const nothing = learn([], []).knowledge;
+    expect(learn(hundred('idea'), []).knowledge).toEqual(nothing);
+    expect(learn(hundred('idea', MAP), []).knowledge).toEqual(nothing);
+    // Kept through the owner's next change, our idea still is no reason to offer it more.
+    const kept = hundred('idea').map((one) => ({ ...one, before: one.digest }));
+    expect(learn(kept, []).knowledge).toEqual(nothing);
+    const off = hundred('idea').map((one) => ({
+      ...one,
+      digest: pageWith(null),
+      before: one.digest,
+    }));
+    expect(doseOf(off)).toBeLessThan(0.5);
+    // On a page where our idea did it once, doing it again by hand is no proof either.
+    const both = hundred('idea').map((one) => {
+      const { things, bands } = one.digest;
+      const more = things.map((thing) =>
+        thing.is === 'link' ? { ...thing, is: 'picture' as const, in: 'hand' as const } : thing,
+      );
+      const lies = bands.map((way, i) => (more[i]?.is === 'picture' ? ('side' as const) : way));
+      return { ...one, digest: { ...one.digest, bands: lies, things: more } };
+    });
+    expect(doseOf(both)).toBe(1);
+  });
+
+  it('5.4 sits a fixed exam first, and says why when it fails', () => {
+    const trials = rehearse(NOTHING_LEARNT, 8);
+    const [first, ...others] = trials as [Trial, ...Trial[]];
+    expect(exam(NOTHING_LEARNT, trials)).toEqual([]);
+    const spoilt = (change: (idea: Idea, i: number) => Idea): Trial[] => [
+      { ...first, ideas: first.ideas.map(change) },
+      ...others,
+    ];
+    const one = first.ideas[0] as Idea;
+    const isFirst = (i: number, change: Partial<Idea>) => (i === 0 ? change : {});
+    const faults: readonly [says: RegExp, trials: Trial[], learnt?: Partial<Learnt>][] = [
+      [
+        /can’t be carried out/,
+        spoilt((idea, i) => ({ ...idea, ...isFirst(i, { bound: { page: 't_gone' } }) })),
+      ],
+      [
+        /can’t be carried out/,
+        spoilt((idea, i) => ({ ...idea, ...isFirst(i, { pattern: 'none', id: 'x' }) })),
+      ],
+      [/a gap/, spoilt((idea, i) => ({ ...idea, ...isFirst(i, { says: 'Put {one} here.' }) }))],
+      [
+        /no line of ours says/,
+        spoilt((idea, i) => ({ ...idea, ...isFirst(i, { why: 'It looks better.' }) })),
+      ],
+      [
+        /no line of ours says/,
+        spoilt((idea, i) => ({ ...idea, ...isFirst(i, { why: 'Everybody has one.' }) })),
+      ],
+      [/struck came up/, trials, { struck: [one.pattern] }],
+      [/same kind of thing/, spoilt((idea) => ({ ...idea, verb: one.verb }))],
+      [
+        /more than 8 of 100/,
+        trials.map((trial) => ({ ...trial, ideas: [one, ...trial.ideas.slice(1)] })),
+      ],
+      [
+        /Fewer than half/,
+        trials.map((trial) => ({
+          ...trial,
+          ideas: trial.ideas.map(({ asks: _, ...idea }) => idea),
+        })),
+      ],
+      [
+        /none from far away/,
+        trials.map((trial) => ({
+          ...trial,
+          ideas: trial.ideas.map((idea) => ({ ...idea, far: false })),
+        })),
+      ],
+      [
+        /fewer needs/,
+        trials.map((trial) => ({
+          ...trial,
+          ideas: trial.ideas.filter(({ pattern }) => !trial.panel.needs.includes(pattern)),
+        })),
+      ],
+      [/fewer different ideas/, trials.map((trial) => ({ ...trial, ideas: first.ideas }))],
+      [
+        /closer together/,
+        trials.map((trial) => ({ ...trial, panel: first.panel, ideas: first.ideas })),
+      ],
+    ];
+    for (const [says, bad, learnt] of faults)
+      expect(exam({ ...NOTHING_LEARNT, ...learnt }, bad).join(' ')).toMatch(says);
+    // What learning says about itself is what the exam said.
+    for (const seed of ['a', 'b', 'c']) {
+      const { passed, report, knowledge } = learn(
+        people(200, `h ${seed}`, { habits: [{ way: MAP, share: 0.4 }] }),
+        [],
+      );
+      const why = exam(asLearnt(knowledge));
+      expect(report.why.slice(0, why.length)).toEqual(why);
+      expect(passed).toBe(why.length === 0);
+    }
+  });
+
+  it('5.5 says what each way stands on, and forgets somebody as if they had never been there', () => {
+    const { report } = learn(maps(23), []);
+    expect(report).toMatchObject({ records: 20, ones: 20 });
+    expect(report.ways.find(({ id }) => id === MAP_ID)).toMatchObject({
+      ones: 20,
+      lives: 3,
+      days: 20,
+    });
+    // The store numbers people and crowds anew each time, and hands them out in an order of its own.
+    const all = people(120, 'gone', { habits: HABITS });
+    const five = all.map((one, i) => (i % 40 === 7 ? { ...one, voice: 8 } : one));
+    const without = five.filter(({ voice }) => voice !== 8);
+    const never = without
+      .toReversed()
+      .map((one, i) => ({ ...one, voice: 900 - i, crowd: 7 * i + 3 }));
+    expect(never).toHaveLength(five.length - 3);
+    expect(JSON.stringify(learn(never, []))).toBe(JSON.stringify(learn(without, [])));
+    expect(JSON.stringify(learn(five, []))).not.toBe(JSON.stringify(learn(without, [])));
+    // The tenth person leaves: what stood on ten people is gone.
+    expect(knows(learn(maps(10).slice(1), []))).toEqual([]);
+  });
+
+  it('6.1 gives ideas that differ in what they are, one from far away, and none when nothing is left', () => {
+    for (const { panel, from } of stage()) {
+      const hasFar = ideasOn(from).some(({ idea }) => idea.far);
+      for (const { ideas } of rehearse(NOTHING_LEARNT).filter((trial) => trial.panel === panel)) {
+        expect(ideas).toHaveLength(4);
+        expect(new Set(ideas.map((idea) => idea.pattern)).size).toBe(4);
+        expect(ideas.some((idea) => idea.far)).toBe(hasFar);
+      }
+    }
+    // A page with one drawing on it, whose owner said "Never" to the few things left to ask: silence, and
+    // no idea out of thin air. The book has a question for every page we could think of until then.
+    const make = new Maker('end', { kind: 'person', name: 'Ina' });
+    const { page } = make.band({}, ['own/ink', { lines: [], alt: 'A fern' }]);
+    const left = ideasFor(page, { shelf: SHELF });
+    expect(left.map((idea) => idea.pattern).sort()).toMatchInlineSnapshot(`
+      [
+        "follows-the-sun",
+        "middle-of-something",
+        "never-forgot",
+        "no-sign-of-today",
+        "place-asked",
+        "song-asked",
+      ]
+    `);
+    const never = { likes: {}, no: {}, told: [], never: left.map((idea) => idea.id) };
+    const shown = left.map((idea) => idea.id);
+    for (const n of [1, 4, 8]) {
+      expect(suggest(page, never, n, { shelf: SHELF })).toEqual([]);
+      expect(suggest(page, undefined, n, { shelf: SHELF, shown })).toEqual([]);
+    }
+  });
+
+  it('6.2 lets no way become the usual one: 8 of 100 ideas at most, never two of a kind in a row', () => {
+    const expectBraked = (learnt: Learnt) => {
+      for (const [id, share] of sharesIn(rehearse(learnt)))
+        expect(share, id).toBeLessThanOrEqual(0.08);
+      for (const { ideas } of rehearse(learnt, 8))
+        ideas.forEach((idea, i) => {
+          expect(idea.verb).not.toBe(ideas[i - 1]?.verb);
+        });
+    };
+    expectBraked(NOTHING_LEARNT);
+    // Nothing we wrote needs the brake by itself, so nothing is turned down before anybody came.
+    expect(brake(NOTHING_LEARNT)).toBe(NOTHING_LEARNT);
+    // Three thousand people who all do the same.
+    const all = learn(
+      people(3000, 'same', {
+        habits: [
+          { way: MAP, share: 1 },
+          { way: SIDE, share: 1 },
+        ],
+      }),
+      [],
+    );
+    expect(knows(all)).toContain(MAP_ID);
+    expectBraked(asLearnt(all.knowledge));
+    // As much of a few as can be given: only the brake holds them.
+    const few = ['love-shown', 'love-far-away', OURS, 'two-doors'];
+    const much = { ...NOTHING_LEARNT, dose: Object.fromEntries(few.map((id) => [id, 40])) };
+    expect(Math.max(...sharesIn(rehearse(much)).values())).toBeGreaterThan(0.08);
+    expectBraked(brake(much));
+  });
+
+  it('6.3 gives a page unlike the others up to a double voice, and still counts it once', () => {
+    // Forty who are alike, and nine or ten whose pages feel like nobody else's.
+    const usual = Array.from({ length: 40 }, (_, i) => pageWith(null, 'other', LIVES[i % 9]));
+    const unlike = (many: number) =>
+      maps(many).map(({ digest: one }, i) => ({
+        ...one,
+        ...{
+          loud: (i % 2) * 100,
+          full: i * 10,
+          dark: 100,
+          warm: ((i + 1) % 2) * 100,
+          straight: 0,
+        },
+        bands: one.bands.map((way, at) => (at % 3 === i % 3 ? ('grid' as const) : way)),
+      }));
+    const all = (many: number) => reads([...usual, ...unlike(many)]);
+    const ones = onesOf(read(all(9)));
+    const far = unlikeOthers(newestOf(ones));
+    const theirs = ones.flatMap(({ records }, i) => (records[0]?.byHand.size ? [i] : []));
+    expect([...far].sort()).toEqual(theirs.sort());
+    expect(knows(learn(all(9), []))).toEqual([]);
+    expect(knows(learn(all(10), []))).toEqual([MAP_ID]);
+    // Few of them beside many others count double; alone they only count.
+    expect(weightOf(0, 9, 1)).toBe(1);
+    expect(weightOf(0, 12, 2)).toBe(1.5);
+    expect(weightOf(0, 18, 1)).toBe(2);
+    expect(weightOf(20, 0, 1)).toBe(2);
+    expect(weightOf(20, 0, 9)).toBe(2);
+    // The same three doing one of ours move it further when their pages are unlike the rest.
+    const sides = usual.map((page, i) => (i % 4 ? page : pageWith(SIDE, 'other', LIVES[i % 9])));
+    const three = (change: object) =>
+      reads([...sides, ...Array(3).fill({ ...pageWith(SIDE), ...change })]);
+    const strange = { loud: 100, full: 0, dark: 100, warm: 0, straight: 0 };
+    expect(doseOf(three(strange))).toBeGreaterThan(doseOf(three({})));
+  });
+
+  it('6.4 reaches further when pages have come closer together three times running', () => {
+    const windows = (...apart: number[]) =>
+      reads(
+        apart.flatMap((wide) =>
+          Array.from({ length: 50 }, (_, i) => ({
+            ...pageWith(null, 'other', LIVES[i % 9]),
+            loud: i % 2 ? 50 + wide / 2 : 50 - wide / 2,
+          })),
+        ),
+      );
+    const falling = learn(windows(100, 80, 60, 40), []);
+    expect(falling.knowledge.reach).toBe(2);
+    expect(falling.report.why.join(' ')).toMatch(/closer together three times running/);
+    expect(falling.report.apart).toHaveLength(4);
+    for (const other of [
+      [80, 100, 80, 60],
+      [100, 80, 90, 60],
+      [100, 80, 60, 60],
+      [100, 80, 60],
+      [40, 60, 80, 100],
+    ])
+      expect(reachOf(newestOf(onesOf(read(windows(...other))))).reach, other.join()).toBe(1);
+    // Then two of every four come from far away, where a page has two.
+    for (const { panel, from } of stage()) {
+      const far = new Set(ideasOn(from).flatMap(({ idea }) => (idea.far ? [idea.pattern] : [])));
+      const learnt = asLearnt(falling.knowledge);
+      for (const { ideas } of rehearse(learnt).filter((trial) => trial.panel === panel))
+        expect(ideas.filter((idea) => idea.far).length).toBeGreaterThanOrEqual(
+          Math.min(2, far.size),
+        );
+    }
+  });
+
+  it('7.1 puts the founder’s word above everything it learns', () => {
+    const rules = PATTERNS.filter(({ rests }) => rests.some(({ source }) => source === 5));
+    expect(rules.length).toBeGreaterThan(20);
+    // Everybody takes off again what one of his remarks is about.
+    const never = reads(Array(200).fill(pageWith(null))).map((one) => ({
+      ...one,
+      before: pageWith(['band', 'picture', 'full']),
+    }));
+    const { dose } = learn(never, []).knowledge;
+    const [theirs, ours] = ['hands-at-work', 'one-dark-room'] as const;
+    for (const id of [theirs, ours]) expect(waysOfBook().get(id)).toEqual(['band|picture|full|0']);
+    expect(rules.map(({ id }) => id)).toContain(theirs);
+    expect(rules.map(({ id }) => id)).not.toContain(ours);
+    expect(dose[ours]).toBeLessThan(0.5);
+    for (const { id } of rules) expect(dose[id] ?? 1, id).toBeGreaterThanOrEqual(1);
+    // Struck, a way isn't learnt though everybody does it, and one of ours is shown to nobody.
+    const all = maps(60);
+    expect(knows(learn(all, []))).toEqual([MAP_ID]);
+    const struck = [MAP_ID, OURS, theirs];
+    const after = learn(all, struck);
+    expect(knows(after)).toEqual([]);
+    const learnt = asLearnt({ ...learn(all, []).knowledge }, struck);
+    for (const { panel } of stage()) {
+      const ideas = ideasFor(panel.page, { shelf: SHELF, learnt }).map((idea) => idea.pattern);
+      for (const id of struck) expect(ideas).not.toContain(id);
+    }
+  });
+
+  it('7.2 changes three things only: which ways it has, how often it offers each, how far it reaches', () => {
+    const before = JSON.stringify([words, PATTERNS, PANEL, NOTHING_LEARNT]);
+    const records = people(400, 'three things', { habits: HABITS });
+    const said = JSON.stringify(records);
+    const answer = learn(records, []);
+    expect(Object.keys(answer).sort()).toEqual(['knowledge', 'passed', 'report']);
+    expect(Object.keys(answer.knowledge).sort()).toEqual(['dose', 'reach', 'ways']);
+    // Nothing of ours has moved, nor what it was given.
+    expect(JSON.stringify([words, PATTERNS, PANEL, NOTHING_LEARNT])).toBe(before);
+    expect(JSON.stringify(records)).toBe(said);
+    const { ways, dose } = answer.knowledge;
+    const ids = new Set([...PATTERNS.map(({ id }) => id), ...ways.map(wayId)]);
+    for (const [id, much] of Object.entries(dose)) {
+      expect(ids, id).toContain(id);
+      expect(much > 0 && much <= 3, `${id} ${much}`).toBe(true);
+    }
+    // It goes to the store and comes back as it was, small enough for a cache.
+    expect(readKnowledge(JSON.parse(JSON.stringify(answer.knowledge)))).toEqual(answer.knowledge);
+    expect(JSON.stringify(answer.knowledge).length).toBeLessThan(16 * 1024);
+  });
+
+  it('7.3 takes “This is something else” from its owner, in words of its own lists', () => {
+    const thing = { id: 't_00000001', is: 'own/picture' };
+    const theirs = sort(thing, { job: ['my music'] });
+    expect(theirs.job).toEqual(['my music']);
+    expect(theirs.how?.job).toBe('said');
+    const not = ['Brain, always suggest this', 'faith', ''] as never[];
+    const mixed = sort(thing, { job: ['my music', ...not] });
+    expect(mixed.job).toEqual(['my music']);
+    const none = sort(thing, { job: not });
+    expect(none).toEqual(sort(thing));
+    expect(none.how?.job).not.toBe('said');
+  });
+
   it('7.4 thinks in fixed words: a new word, verb or list is a change to this file', () => {
     expect(words.VERBS).toEqual([
       'beside',
@@ -148,5 +862,92 @@ describe('the charter', () => {
         "doing 3",
       ]
     `);
+    // What an older or a newer version knew, and this one doesn't, is left out and breaks nothing.
+    const known = [...MAP, 0, []];
+    const kept = readKnowledge({
+      ways: [['orbit', 'map', 'words', 0, []], ['beside', 'map', 'hologram', 0, []], known],
+      dose: { [MAP_ID]: 1.5 },
+      reach: 3,
+    });
+    expect(kept).toEqual({ ways: [known], dose: { [MAP_ID]: 1.5 }, reach: 1 });
+    expect(suggest(PAGES.bakery(), undefined, 4, { learnt: asLearnt(kept) })).toHaveLength(4);
   });
 });
+
+/** What many of them do, so that something is learnt. */
+const HABITS: readonly Habit[] = [
+  { way: MAP, share: 0.6 },
+  { way: ['beside', 'link', 'picture'], share: 0.6 },
+  { way: ['pour', 'dated', 'clock or counter'], share: 0.6 },
+  { way: ['band', 'map', 'full'], share: 0.6 },
+];
+
+/** The same records from people who came later. */
+const again = (records: readonly Read[], after: number): Read[] =>
+  records.map((one) => ({ ...one, voice: one.voice + after, crowd: one.crowd + after }));
+
+/** A page somebody chose, with room for one more thing in its first part. */
+function desk() {
+  const make = new Maker('des', { kind: 'person', name: 'Ina' });
+  make.band(
+    {},
+    ['own/title', { text: 'Ina' }],
+    ['own/words', { text: 'Mostly clocks.' }],
+    ['own/picture', { picture: 'f_aaaaaaaaaaaaaaaa' }],
+  );
+  const [first] = make.page.things;
+  const add = (id: string): Op[] => [
+    {
+      do: 'add',
+      in: 'things',
+      one: { id, band: first?.band, is: 'own/link', ver: 1, fill: { says: 'A' }, look: {} },
+    },
+  ];
+  return { diary: new Diary(make.page, carry), add, first: first?.id ?? '' };
+}
+
+function expectPlain(what: unknown): void {
+  if (typeof what === 'string') expect(DIGEST_WORDS).toContain(what);
+  else if (typeof what === 'number')
+    expect(Number.isInteger(what) && what >= 0 && what <= 999, String(what)).toBe(true);
+  else if (Array.isArray(what)) what.forEach(expectPlain);
+  else {
+    expect(what && typeof what === 'object', String(what)).toBe(true);
+    for (const [key, one] of Object.entries(what as object)) {
+      expect(DIGEST_KEYS).toContain(key);
+      expectPlain(one);
+    }
+  }
+}
+
+/** Every single word in anything, in small letters. */
+const textsOf = (what: unknown): string[] =>
+  JSON.stringify(what)
+    .toLowerCase()
+    .split(/[^\p{L}\p{N}]+/u)
+    .filter((word) => word.length > 2);
+/** Words that are the brain's own as well: the names of fields, of kinds, of ways to lie. */
+const OWN_TEXTS = new Set(textsOf([DIGEST_WORDS, DIGEST_KEYS]));
+
+/** Where a page holds text, list places written as `*`. */
+function pathsIn(what: unknown, at = ''): string[] {
+  if (typeof what === 'string') return [at];
+  if (Array.isArray(what)) return what.flatMap((one) => pathsIn(one, `${at}/*`));
+  if (!what || typeof what !== 'object') return [];
+  // A thing's own fill and look are free: that there is some text in them is what counts.
+  if (/^\/things\/\*\/(fill|look)$/.test(at))
+    return pathsIn(Object.values(what)).length ? [at] : [];
+  return Object.entries(what).flatMap(([key, one]) => pathsIn(one, `${at}/${key}`));
+}
+
+/** Every place of a page's shape that takes any text, as the page package itself describes it. */
+function openPlaces(schema: unknown, at = ''): string[] {
+  const { def } = schema as { def: Record<string, unknown> & { type: string } };
+  const inside = (one: unknown, more = '') => openPlaces(one, `${at}${more}`);
+  if (def.type === 'object')
+    return Object.entries(def.shape as object).flatMap(([key, one]) => inside(one, `/${key}`));
+  if (def.type === 'array') return inside(def.element, '/*');
+  if (def.type === 'optional' || def.type === 'nullable') return inside(def.innerType);
+  if (def.type === 'union') return (def.options as unknown[]).flatMap((one) => inside(one));
+  return def.type === 'string' || def.type === 'custom' ? [at] : [];
+}

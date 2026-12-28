@@ -165,6 +165,16 @@ export function stepsApart(a: Life, b: Life): number {
   return least((a.goes ?? []).flatMap((x) => (b.goes ?? []).map((y) => stepsBetweenGoes(x, y))));
 }
 
+/** The parts of life the brain writes down: all but the two that are nobody's business (CHARTER.md, 2.3). */
+export const toldLife = (goes: readonly Goes[]): Goes[] =>
+  goes.filter((word) => word !== 'love' && word !== 'luck and belief');
+
+/** Whether a thing comes from another part of life than the page it stands on. Nobody knows when one says nothing. */
+export function isFar(thing: readonly Goes[], page: readonly Goes[]): boolean {
+  const [a, b] = [toldLife(thing), toldLife(page).slice(0, 3)];
+  return a.length > 0 && b.length > 0 && stepsApart({ goes: a }, { goes: b }) >= 2;
+}
+
 /**
  * How different two cards are, from 0 (the same) to 1. What a thing is and what it's made of count
  * most, the colour hardly at all: four shades of one thing are one thing.

@@ -156,8 +156,8 @@ select is(
   'the daily-tidy job is unchanged'
 );
 select is(
-  (select count(*)::integer from cron.job where jobname not in ('daily-tidy', 'cron-history')), 0,
-  'and it is still one of two scheduled jobs'
+  (select count(*)::integer from cron.job where jobname not in ('daily-tidy', 'cron-history', 'brain-tidy')), 0,
+  'and it is still one of three scheduled jobs'
 );
 
 select * from finish();
