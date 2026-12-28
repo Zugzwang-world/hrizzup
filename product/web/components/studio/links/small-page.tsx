@@ -2,6 +2,7 @@
 
 import type { FileFacts, Page, Switches } from '@hrizzup/page';
 import { useLayoutEffect, useMemo, useRef, useState } from 'react';
+import { flushSync } from 'react-dom';
 import { Sheet } from '@/components/sheet/sheet.tsx';
 import styles from './links.module.css';
 import { seenPage } from './shows.ts';
@@ -38,7 +39,8 @@ export function SmallPage({
     const node = box.current;
     if (!node) return;
     setInner(node);
-    const watch = new ResizeObserver(() => setHigh(node.offsetHeight));
+    // In the same frame: letters and pictures that come later make the page taller, and it must never stand over its neighbours.
+    const watch = new ResizeObserver(() => flushSync(() => setHigh(node.offsetHeight)));
     watch.observe(node);
     setHigh(node.offsetHeight);
     return () => watch.disconnect();
@@ -61,8 +63,14 @@ export function SmallPage({
     [page, room, files],
   );
   return (
-    <div className={styles.small} style={{ width: 390 * by, height: high * by || undefined }}>
-      <div ref={box} className={styles.inner} style={{ scale: String(by) }} inert>
+    <div className={styles.small} style={{ width: 390 * by, height: high * by || tall }}>
+      <div
+        ref={box}
+        className={styles.inner}
+        // Until it is known how tall it is, it isn't seen: it would lie over what stands beside it.
+        style={{ scale: String(by), ...(high ? {} : { visibility: 'hidden' }) }}
+        inert
+      >
         {drawn}
       </div>
       {inner && high > 0 && children?.(inner, by)}

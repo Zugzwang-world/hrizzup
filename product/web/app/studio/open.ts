@@ -2,8 +2,6 @@ import type { Files, Page } from '@hrizzup/page';
 import { headers } from 'next/headers';
 import { notFound, redirect } from 'next/navigation';
 import type { Mine } from '@/components/studio/calls.ts';
-import { fetchKnown } from '@/components/studio/known.ts';
-import { named } from '@/components/studio/links/names.ts';
 import type { Start } from '@/components/studio/open.ts';
 import { isTrial, trialId } from '@/components/studio/try/ids.ts';
 import { starts } from '@/components/studio/try/starts.ts';
@@ -53,32 +51,6 @@ export async function opened(asked: Asked): Promise<Opened> {
     };
   } catch (error) {
     if (error instanceof Refusal) notFound();
-    throw error;
-  }
-}
-
-/** What was changed since the page went live, for the screens that speak of what others see. */
-export type Behind = { gone: string[] };
-
-/**
- * Whether visitors see an older page than its owner, and what they still see that the owner has taken off: somebody who took it off
- * believes that it is gone. Null while there is nothing to say.
- */
-export async function behind(id: string): Promise<Behind | null> {
-  const context = isTrial(id) ? null : await asking();
-  if (!context) return null;
-  const { store, me } = context;
-  try {
-    const { page, rev, live } = await store.pages.get(me, id);
-    if (!live) return null;
-    const seen = await store.versions.get(me, id, live.v);
-    if (seen.rev === rev) return null;
-    const here = new Set(page.things.filter((one) => !one.hidden).map((one) => one.id));
-    const gone = seen.page.things.filter((one) => !one.hidden && !here.has(one.id));
-    await fetchKnown(gone);
-    return { gone: gone.map((one) => named(seen.page, one).name) };
-  } catch (error) {
-    if (error instanceof Refusal) return null;
     throw error;
   }
 }
