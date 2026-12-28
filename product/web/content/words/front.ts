@@ -7,8 +7,10 @@ export const front = {
   make: 'Make your page',
   makeFor: 'Make one for somebody',
   have: 'I have a page',
+  market: 'Marketplace',
   example: 'Example',
   nobody: 'An example. Nobody real.',
+  look: 'Take this look',
   open: (name: string) => `Open the page of ${name}`,
   turning: 'Pages to look at',
   journey: {
@@ -23,6 +25,12 @@ export const front = {
     find: 'Find a name, a trade or a town',
     none: 'Nobody like that here yet.',
     first: 'Make the first one',
+  },
+  links: {
+    title: 'One page, many links',
+    says: 'Each link shows what you want those people to see. The rest isn’t there at all.',
+    all: 'For everybody',
+    here: (name: string) => `${name}’s page, through one of its links:`,
   },
   others: {
     title: 'Made for somebody else',

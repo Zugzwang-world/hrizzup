@@ -47,6 +47,10 @@ const config: NextConfig = {
     '@hrizzup/brain',
     '@hrizzup/print',
   ],
+  // Read from the disk when somebody asks for one, so the build has to be told that they belong to it.
+  outputFileTracingIncludes: {
+    '/files/example/[name]': ['./examples/pictures/**', './examples/sounds/**'],
+  },
   poweredByHeader: false,
   reactStrictMode: true,
   typedRoutes: true,

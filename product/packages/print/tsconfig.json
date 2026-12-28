@@ -1,4 +1,1 @@
-{
-  "extends": "@hrizzup/tsconfig/library.json",
-  "include": ["src"]
-}
+{ "extends": "@hrizzup/tsconfig/library.json", "include": ["src"] }

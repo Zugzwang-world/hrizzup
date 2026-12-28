@@ -1,4 +1,6 @@
+import { lent } from '../lent.ts';
 import { example, items, type Lines, look } from '../make.ts';
+import { sounds } from '../sounds.ts';
 
 const verse = (first: string, rest: string): Lines => ({
   way: 'one',
@@ -48,11 +50,24 @@ export const lou = example('lou', 'Has one song', {
           look: { size: 'huge' },
         },
         {
-          is: 'own/sound',
-          span: 1,
+          is: 'small/phone-in-a-glass',
           fill: {
-            sound: 'f_onesong000000000',
-            says: 'Without the words. Those are yours to sing.',
+            words: {
+              boot: 'My good boots',
+              box: 'Not a loudspeaker',
+              under: 'A guitar pick. Mine.',
+            },
+            songs: [
+              {
+                id: 's_1',
+                title: 'One song',
+                who: 'Lou',
+                sound: lent(sounds.oneSong).id,
+                say: 'Without the words. Those are yours to sing.',
+                when: 'Since 2017',
+                place: 'glass',
+              },
+            ],
           },
         },
       ],
