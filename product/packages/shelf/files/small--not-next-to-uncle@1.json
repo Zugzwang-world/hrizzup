@@ -1,6 +1,6 @@
 [
   ["font/courier-prime.woff2", 18640, "f09844e1f4fe9e67df2cc77474519e68756d559b4648278b9dd4f03c8ac9c31f"],
-  ["index.html", 62212, "b55c535a8b1c6d42a141f72d35c84ba29a1e0bd07f38648a9c9bb8399a342e36"],
+  ["index.html", 63711, "21d4cd5754cced5a0e7be54f968343d361c67cc40b523634cf8aeaeb86fc62d4"],
   ["pic/board-tall.webp", 41288, "08c266d8ffa5265a1352336032d62107d0d57738d792f0f4b956a78dc7f8b9cf"],
   ["pic/board-wide.webp", 16852, "da095d2ce38a6e214beb527114743b3d2bd29f7b20f0f10a2a313d20229a0cc2"],
   ["pic/bun.webp", 4698, "524fd42c9b12fd4d56c731dcbd5e31af2a976797eaeacdd34c20ec13d867c8e3"],
@@ -48,5 +48,9 @@
   ["pic/tag.webp", 5964, "522f4319859e2f2174f58e78a1b2a9dfd5f082313cc494751c15cd384dd7b0cb"],
   ["pic/thimble.webp", 15036, "23ba0109db70bad6c62b06d34ce9882d12d4016e345a985d83fbb47ecede8b55"],
   ["pic/thumb.webp", 5936, "50be5b909eebd9f4267b1d4247af6a14b27b470b2077759445a5d8936abb5732"],
-  ["pic/whistle.webp", 5748, "9f8ce6a6bcb48bf4d9bfdba28be747ee8b1c0a975baeb47456827eadc59e45f1"]
+  ["pic/whistle.webp", 5748, "9f8ce6a6bcb48bf4d9bfdba28be747ee8b1c0a975baeb47456827eadc59e45f1"],
+  ["still-big.webp", 735710, "945b3afacb71c9efc92f4d87204600a7fd8cf6c2176d8eabac58fd26fa56492d"],
+  ["still-narrow.avif", 38180, "ca46f24d920929ff7b92748a509a21f2f2cd5b022ea9288a72b9eb18487fdb83"],
+  ["still-small.avif", 22381, "f8627a1f9f2aa81400278cff66f5dfd3f6d3f16088337d5c36d4aaf2493224ff"],
+  ["still-wide.avif", 68333, "89098fb40e439f57e3447fd17c24ead462e0f17dfe47286dc1db9e0a7da81e71"]
 ]

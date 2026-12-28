@@ -51,7 +51,12 @@
  "front": {
   "file": "index.html"
  },
- "still": {},
+ "still": {
+  "narrow": "still-narrow.avif",
+  "wide": "still-wide.avif",
+  "small": "still-small.avif",
+  "big": "still-big.webp"
+ },
  "fill": {
   "notes": {
    "kind": "list",
@@ -174,19 +179,10 @@
     "picture": "picture"
    },
    "set": {
-    "count": 10,
+    "count": 8,
+    "taken": 0,
     "strip": "",
     "phone": ""
-   },
-   "vary": {
-    "taken": [
-     2,
-     1,
-     0,
-     1,
-     2,
-     0
-    ]
    },
    "long": {
     "head": 40,
@@ -204,5 +200,5 @@
   "a room to let on a shop window, the strips take a viewing time"
  ],
  "why": "",
- "bytes": 450063
+ "bytes": 566814
 }

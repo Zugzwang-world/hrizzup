@@ -45,7 +45,12 @@
  "front": {
   "file": "index.html"
  },
- "still": {},
+ "still": {
+  "narrow": "still-narrow.avif",
+  "wide": "still-wide.avif",
+  "small": "still-small.avif",
+  "big": "still-big.webp"
+ },
  "fill": {
   "words": {
    "kind": "group",
@@ -95,7 +100,7 @@
       "kind": "text",
       "label": "What is it?",
       "need": true,
-      "max": 18
+      "max": 30
      },
      "left": {
       "kind": "number",
@@ -206,19 +211,8 @@
     "name": "name",
     "line": "note",
     "price": "price",
-    "left": {
-     "of": "count",
-     "else": 2
-    },
-    "out": {
-     "of": "count",
-     "else": 2
-    },
-    "at": {
-     "of": "when",
-     "as": "time",
-     "else": "07:00"
-    }
+    "left": "count",
+    "out": "count"
    },
    "vary": {
     "pics": [
@@ -267,10 +261,13 @@
     ]
    },
    "long": {
-    "name": 18,
+    "name": 30,
     "line": 28,
     "price": 8
-   }
+   },
+   "sorts": [
+    "sale"
+   ]
   }
  ],
  "adds": [
@@ -282,5 +279,5 @@
   "haircuts today: combs standing in a barber's glass, take one out and it has your hour"
  ],
  "why": "",
- "bytes": 775976
+ "bytes": 889192
 }

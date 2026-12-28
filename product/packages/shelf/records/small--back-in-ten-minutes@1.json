@@ -49,7 +49,12 @@
  "front": {
   "file": "index.html"
  },
- "still": {},
+ "still": {
+  "narrow": "still-narrow.avif",
+  "wide": "still-wide.avif",
+  "small": "still-small.avif",
+  "big": "still-big.webp"
+ },
  "fill": {
   "days": {
    "kind": "list",
@@ -341,5 +346,5 @@
   "a boat hire shed where the tide decides"
  ],
  "why": "",
- "bytes": 600865
+ "bytes": 717335
 }

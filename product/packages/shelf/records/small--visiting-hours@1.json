@@ -4,7 +4,7 @@
  "plug": 1,
  "small": true,
  "name": "Visiting hours",
- "says": "Everything begun and not finished lies in its own bed, with a chart. Whoever comes by can help.",
+ "says": "Whatever you have begun and not finished gets its own bed, with a chart. Whoever comes by can help.",
  "group": "right now",
  "suits": [
   "maker",
@@ -41,13 +41,18 @@
  "size": {
   "narrow": 0.467,
   "wide": 1.778,
-  "turn": 640,
+  "turn": 820,
   "half": true
  },
  "front": {
   "file": "index.html"
  },
- "still": {},
+ "still": {
+  "narrow": "still-narrow.avif",
+  "wide": "still-wide.avif",
+  "small": "still-small.avif",
+  "big": "still-big.webp"
+ },
  "fill": {
   "words": {
    "kind": "group",
@@ -213,6 +218,9 @@
    "as": "projects",
    "to": "projects",
    "takes": "list",
+   "sorts": [
+    "wanted"
+   ],
    "least": 1,
    "most": 28,
    "map": {
@@ -249,5 +257,5 @@
   "a lost property office where every dropped thing has a tag and a date"
  ],
  "why": "",
- "bytes": 676975
+ "bytes": 784342
 }

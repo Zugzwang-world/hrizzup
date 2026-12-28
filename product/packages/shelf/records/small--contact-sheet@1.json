@@ -47,7 +47,12 @@
  "front": {
   "file": "index.html"
  },
- "still": {},
+ "still": {
+  "narrow": "still-narrow.avif",
+  "wide": "still-wide.avif",
+  "small": "still-small.avif",
+  "big": "still-big.webp"
+ },
  "fill": {
   "words": {
    "kind": "group",
@@ -202,5 +207,5 @@
   "snapshots of flats seen while house hunting: friends ring the one to take"
  ],
  "why": "",
- "bytes": 2207180
+ "bytes": 2312712
 }

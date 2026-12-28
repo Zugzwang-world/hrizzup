@@ -40,14 +40,19 @@
  "size": {
   "narrow": 0.5,
   "wide": 1.778,
-  "turn": 560,
+  "turn": 760,
   "least": 320,
   "half": true
  },
  "front": {
   "file": "index.html"
  },
- "still": {},
+ "still": {
+  "narrow": "still-narrow.avif",
+  "wide": "still-wide.avif",
+  "small": "still-small.avif",
+  "big": "still-big.webp"
+ },
  "fill": {
   "words": {
    "kind": "group",
@@ -325,5 +330,5 @@
   "a hallway board of who is home, with flaps for in, out and asleep"
  ],
  "why": "",
- "bytes": 269669
+ "bytes": 376446
 }

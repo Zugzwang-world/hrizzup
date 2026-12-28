@@ -48,7 +48,12 @@
  "front": {
   "file": "index.html"
  },
- "still": {},
+ "still": {
+  "narrow": "still-narrow.avif",
+  "wide": "still-wide.avif",
+  "small": "still-small.avif",
+  "big": "still-big.webp"
+ },
  "fill": {
   "words": {
    "kind": "group",
@@ -193,5 +198,5 @@
   "a dumbwaiter in a flat: put a note in, hear it go, and a saucer comes back with an answer under it"
  ],
  "why": "",
- "bytes": 818715
+ "bytes": 954164
 }

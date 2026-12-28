@@ -41,14 +41,19 @@
  "size": {
   "narrow": 0.5,
   "wide": 1.778,
-  "turn": 700,
+  "turn": 720,
   "least": 320,
   "half": true
  },
  "front": {
   "file": "index.html"
  },
- "still": {},
+ "still": {
+  "narrow": "still-narrow.avif",
+  "wide": "still-wide.avif",
+  "small": "still-small.avif",
+  "big": "still-big.webp"
+ },
  "fill": {
   "words": {
    "kind": "group",
@@ -219,5 +224,5 @@
   "a street's board on a school computer in a hallway: lost cats, lent ladders, who has a parcel"
  ],
  "why": "",
- "bytes": 680717
+ "bytes": 783281
 }

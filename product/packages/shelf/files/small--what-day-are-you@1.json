@@ -1,6 +1,6 @@
 [
   ["font/oswald.woff2", 12704, "541b12882301dc44b73eaaed9e230709df1d299379c3594695870fc2f9e3ff0a"],
-  ["index.html", 58020, "0d8bbfca4d6ad6f1be9a65c3ed1dd3fc77c4ee72837325831a3076012c5c8ac1"],
+  ["index.html", 58329, "92de165d8277df9df89d93504bf32c8018f85cedcae1f879a36ecc414a2df5d7"],
   ["pic/door.webp", 22822, "1767bc696ab26cb05980544bc1823e8658e388813b1267f7331037b2dded80b2"],
   ["pic/hinge.webp", 3304, "4ed6e5744c83ca010915de0f9523c053b1407828fd0060cf17f06a8c7d7a0830"],
   ["pic/hook-arm.webp", 5132, "55c71757824a02868cf228e1fa0f2bac38f7d00a07ffac3d7d732db22f456d0d"],
@@ -21,5 +21,9 @@
   ["pic/strip9.webp", 4548, "727d38e43d2b23f80a7ced7eb6c3b3ea62e7753c41181913f24e7f6a496deaf3"],
   ["pic/tab1.webp", 1584, "a92c4ffb4f47b3bac6206ecab1665a270eda8474f1de9ad7325cf145fa10d9a9"],
   ["pic/tape-red.webp", 938, "da3ca7b80587c8896d386c1e4fd0a222f9d8d28f995f200ed9ea1157c0ab555e"],
-  ["pic/tape.webp", 886, "87fd2ad45296f2890d8bbad1e6bc1bb810f5f77ba71aeee3780d0a2144775f0b"]
+  ["pic/tape.webp", 886, "87fd2ad45296f2890d8bbad1e6bc1bb810f5f77ba71aeee3780d0a2144775f0b"],
+  ["still-big.webp", 558362, "e3797894b810eb33c70a2fe5434bdc5d8f04673416d857ef9463727a46d002d4"],
+  ["still-narrow.avif", 45933, "25c107305d27f553f239b14311be7b9f8559bcedb646afbe3ecf5fc8e88d4987"],
+  ["still-small.avif", 25143, "20a6422221b90362f534d8486fb56dac4bb57569dcd4c5bf0fa78bba477bec6f"],
+  ["still-wide.avif", 61963, "13189a65938cfafa45754739d16429d8cff9a8d3a5efcce9167b32c5ca12de3b"]
 ]

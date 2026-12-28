@@ -42,14 +42,19 @@
   "wide": 1.513,
   "turn": 700,
   "least": 320,
-  "most": 1100,
+  "most": 1280,
   "half": true
  },
  "clear": true,
  "front": {
   "file": "index.html"
  },
- "still": {},
+ "still": {
+  "narrow": "still-narrow.avif",
+  "wide": "still-wide.avif",
+  "small": "still-small.avif",
+  "big": "still-big.webp"
+ },
  "fill": {
   "words": {
    "kind": "group",
@@ -215,11 +220,18 @@
    "as": "songs",
    "to": "songs",
    "takes": "list",
+   "sorts": [
+    "songs"
+   ],
    "least": 1,
    "most": 30,
+   "needs": [
+    "sound"
+   ],
    "map": {
     "title": "name",
     "say": "note",
+    "sound": "sound",
     "when": "when",
     "price": "price",
     "photo": "picture",
@@ -240,5 +252,5 @@
   "a shoebox of shoes: each pair walks the song to the rhythm of its owner"
  ],
  "why": "",
- "bytes": 1109086
+ "bytes": 1234061
 }

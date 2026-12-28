@@ -41,13 +41,18 @@
  "size": {
   "narrow": 0.48,
   "wide": 1.778,
-  "turn": 600,
+  "turn": 820,
   "half": true
  },
  "front": {
   "file": "index.html"
  },
- "still": {},
+ "still": {
+  "narrow": "still-narrow.avif",
+  "wide": "still-wide.avif",
+  "small": "still-small.avif",
+  "big": "still-big.webp"
+ },
  "fill": {
   "words": {
    "kind": "group",
@@ -71,7 +76,6 @@
     "title": {
      "kind": "text",
      "ask": "What is this house called?",
-     "from": "name",
      "max": 34
     }
    }
@@ -127,6 +131,9 @@
      }
     }
    }
+  },
+  "allnamed": {
+   "kind": "boolean"
   }
  },
  "look": {
@@ -266,6 +273,9 @@
    "as": "people",
    "to": "people",
    "takes": "list",
+   "sorts": [
+    "people"
+   ],
    "least": 1,
    "most": 24,
    "map": {
@@ -274,7 +284,8 @@
     "when": "when",
     "price": "price",
     "link": "link",
-    "picture": "picture"
+    "picture": "picture",
+    "off": "off"
    },
    "long": {
     "name": 34,
@@ -309,5 +320,5 @@
   "A choir's pigeonholes where each cubby is warm or cold by when its owner can practise."
  ],
  "why": "",
- "bytes": 567140
+ "bytes": 684776
 }

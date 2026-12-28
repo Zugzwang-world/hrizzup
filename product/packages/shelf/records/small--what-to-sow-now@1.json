@@ -48,7 +48,12 @@
  "front": {
   "file": "index.html"
  },
- "still": {},
+ "still": {
+  "narrow": "still-narrow.avif",
+  "wide": "still-wide.avif",
+  "small": "still-small.avif",
+  "big": "still-big.webp"
+ },
  "fill": {
   "words": {
    "kind": "group",
@@ -252,7 +257,8 @@
     "line": "note",
     "pic": "picture",
     "price": "price",
-    "left": "count"
+    "left": "count",
+    "off": "off"
    },
    "long": {
     "name": 32,
@@ -306,5 +312,5 @@
   "a tackle box where the flies for this month's water are lifted out"
  ],
  "why": "",
- "bytes": 1147592
+ "bytes": 1250227
 }

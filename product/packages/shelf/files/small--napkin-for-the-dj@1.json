@@ -1,5 +1,5 @@
 [
-  ["index.html", 45615, "d5525d3b643bd085892654879cc8f22ffc74c75acf22cb8ca1cc4ad0e910b6a3"],
+  ["index.html", 46308, "1ec4d799a756a001437ac4cc5404d2d73271da99cdac3267135df9ec5592a409"],
   ["pic/amp.webp", 9838, "d9d8b7f4462c451620e73bafc8e2714a25c087f1a28a4dbfced948e40dc0a057"],
   ["pic/driver.webp", 15794, "ec73e3900989a5269fe604a036c6ce9add20a085d05bef24e2a462174dd82346"],
   ["pic/glass.webp", 23422, "a5e04103608c820d6b4db19d74ecd1ef151cd70146dd48ebd0826a7e0a11927a"],
@@ -16,5 +16,9 @@
   ["pic/record.webp", 25734, "8911995e5cc2fea875527c39f88c7ba604a80e3f5986eb045bcbb9cb1bfe64c7"],
   ["pic/table.webp", 127906, "aec5cbe9c3d9a60bef00408d33c62a8221c5a22c499741121a7e9f545fe6170b"],
   ["pic/tape2.webp", 9854, "69a44af1b9df45823569db4243bd65c96f52cef6ad078e600ca7b833729fe78f"],
-  ["pic/wet.webp", 4010, "0347f435fc42d9cd558c3158a9a6ea1e313acb9c24e154ab5a44e04d66f0f074"]
+  ["pic/wet.webp", 4010, "0347f435fc42d9cd558c3158a9a6ea1e313acb9c24e154ab5a44e04d66f0f074"],
+  ["still-big.webp", 452160, "bfb3b5f1b5897413ca4013d4aef8f9cc288b64c9a1fb7c6e8c2bf5d699f6de74"],
+  ["still-narrow.avif", 35868, "83bc4a316854b4bed98f15f5b0ccab583b1ebd332c7b9657b5b99fadeb3ebf99"],
+  ["still-small.avif", 18831, "406228089c8ca3df43eb7938887c911b1f216665aa293aa06be0f05df9659385"],
+  ["still-wide.avif", 53967, "af6fc2f13512e4fd06373e6a48f5dbab038db4e5c80e710035eaeeee0ab7289c"]
 ]

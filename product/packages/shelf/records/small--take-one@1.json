@@ -51,7 +51,12 @@
  "front": {
   "file": "index.html"
  },
- "still": {},
+ "still": {
+  "narrow": "still-narrow.avif",
+  "wide": "still-wide.avif",
+  "small": "still-small.avif",
+  "big": "still-big.webp"
+ },
  "fill": {
   "words": {
    "kind": "group",
@@ -131,11 +136,6 @@
      "date": {
       "kind": "date",
       "label": "When was it written?"
-     },
-     "price": {
-      "kind": "text",
-      "label": "What does it cost, if anything?",
-      "max": 10
      },
      "aside": {
       "kind": "text",
@@ -264,7 +264,6 @@
     "title": "name",
     "text": "note",
     "pic": "picture",
-    "price": "price",
     "date": "when"
    },
    "set": {
@@ -283,8 +282,7 @@
     ]
    },
    "long": {
-    "title": 60,
-    "price": 10
+    "title": 60
    }
   },
   {
@@ -297,7 +295,6 @@
     "title": "name",
     "text": "note",
     "pic": "picture",
-    "price": "price",
     "date": "when"
    },
    "vary": {
@@ -313,8 +310,7 @@
     ]
    },
    "long": {
-    "title": 60,
-    "price": 10
+    "title": 60
    }
   },
   {
@@ -360,5 +356,5 @@
   "a bakery's paper bags, each with a recipe printed inside"
  ],
  "why": "",
- "bytes": 410167
+ "bytes": 574756
 }

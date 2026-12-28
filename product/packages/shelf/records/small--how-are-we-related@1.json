@@ -47,7 +47,12 @@
  "front": {
   "file": "index.html"
  },
- "still": {},
+ "still": {
+  "narrow": "still-narrow.avif",
+  "wide": "still-wide.avif",
+  "small": "still-small.avif",
+  "big": "still-big.webp"
+ },
  "fill": {
   "words": {
    "kind": "group",
@@ -117,7 +122,12 @@
       "kind": "text",
       "label": "Name",
       "need": true,
-      "max": 24
+      "max": 28
+     },
+     "pic": {
+      "kind": "file",
+      "label": "A photograph, in place of a hat",
+      "of": "picture"
      },
      "s": {
       "kind": "choice",
@@ -325,14 +335,10 @@
    "map": {
     "name": "name",
     "line": "note",
-    "born": {
-     "of": "when",
-     "as": "number"
-    },
-    "hat": "picture"
+    "pic": "picture"
    },
    "long": {
-    "name": 24,
+    "name": 28,
     "line": 60
    },
    "vary": {
@@ -356,7 +362,10 @@
      "pombeanie",
      "crown"
     ]
-   }
+   },
+   "sorts": [
+    "people"
+   ]
   },
   {
    "as": "title",
@@ -390,5 +399,5 @@
   "a bike shed where each bicycle has its owner's bell, and the thread shows who lent what to whom"
  ],
  "why": "",
- "bytes": 781563
+ "bytes": 887529
 }

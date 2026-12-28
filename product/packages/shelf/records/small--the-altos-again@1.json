@@ -13,7 +13,7 @@
   "congregation",
   "barbershop quartet",
   "theatre group",
-  "band"
+  "vocal group"
  ],
  "job": [
   "my music",
@@ -46,7 +46,12 @@
  "front": {
   "file": "index.html"
  },
- "still": {},
+ "still": {
+  "narrow": "still-narrow.avif",
+  "wide": "still-wide.avif",
+  "small": "still-small.avif",
+  "big": "still-big.webp"
+ },
  "fill": {
   "words": {
    "kind": "group",
@@ -308,5 +313,5 @@
   "a language class: a tape deck with a button for each role in the dialogue, your own lines muted"
  ],
  "why": "",
- "bytes": 446224
+ "bytes": 543926
 }

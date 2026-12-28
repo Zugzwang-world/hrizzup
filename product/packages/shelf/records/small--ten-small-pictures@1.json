@@ -48,7 +48,12 @@
  "front": {
   "file": "index.html"
  },
- "still": {},
+ "still": {
+  "narrow": "still-narrow.avif",
+  "wide": "still-wide.avif",
+  "small": "still-small.avif",
+  "big": "still-big.webp"
+ },
  "fill": {
   "nails": {
    "kind": "list",
@@ -208,8 +213,11 @@
    "as": "nails",
    "to": "nails",
    "takes": "list",
-   "least": 2,
+   "least": 5,
    "most": 60,
+   "needs": [
+    "picture"
+   ],
    "map": {
     "name": "name",
     "file": "picture",
@@ -236,8 +244,11 @@
    "as": "photos",
    "to": "nails",
    "takes": "pictures",
-   "least": 2,
+   "least": 5,
    "most": 60,
+   "needs": [
+    "picture"
+   ],
    "map": {
     "file": "picture",
     "name": "name"
@@ -267,5 +278,5 @@
   "a button tin: choose six for a coat somebody has drawn, and it says which day the coat is ready"
  ],
  "why": "",
- "bytes": 589307
+ "bytes": 689935
 }

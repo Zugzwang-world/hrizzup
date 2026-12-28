@@ -42,14 +42,19 @@
  "size": {
   "narrow": 0.5,
   "wide": 1.778,
-  "turn": 700,
+  "turn": 720,
   "least": 320,
   "half": true
  },
  "front": {
   "file": "index.html"
  },
- "still": {},
+ "still": {
+  "narrow": "still-narrow.avif",
+  "wide": "still-wide.avif",
+  "small": "still-small.avif",
+  "big": "still-big.webp"
+ },
  "fill": {
   "words": {
    "kind": "group",
@@ -244,7 +249,10 @@
     "say": 90,
     "when": 20,
     "price": 14
-   }
+   },
+   "sorts": [
+    "songs"
+   ]
   },
   {
    "as": "visor",
@@ -261,5 +269,5 @@
   "a bathroom radio with shower songs, applause in steam on the mirror"
  ],
  "why": "",
- "bytes": 949682
+ "bytes": 1033785
 }

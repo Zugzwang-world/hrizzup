@@ -80,7 +80,7 @@ describe('the shelf', () => {
       expect(card.lists).not.toEqual([]);
     }
     expect(shelf.cards.find((card) => card.key === 'small/eleven-left')?.lists).toEqual([
-      { as: 'board', to: 'board', least: expect.any(Number), most: expect.any(Number) },
+      { as: 'board', to: 'board', least: 2, most: 5, sorts: ['sale'] },
     ]);
     const record = shelf.get('small/eleven-left') as ElementRecord;
     const recipe = { as: 'a', to: 'b', takes: 'list', sorts: ['songs'], needs: ['sound'] } as const;

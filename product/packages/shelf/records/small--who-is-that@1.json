@@ -41,12 +41,17 @@
  "size": {
   "narrow": 0.4667,
   "wide": 1.778,
-  "turn": 640
+  "turn": 820
  },
  "front": {
   "file": "index.html"
  },
- "still": {},
+ "still": {
+  "narrow": "still-narrow.avif",
+  "wide": "still-wide.avif",
+  "small": "still-small.avif",
+  "big": "still-big.webp"
+ },
  "fill": {
   "words": {
    "kind": "group",
@@ -196,5 +201,5 @@
   "a shop window of postcards where passers-by say which street it is"
  ],
  "why": "",
- "bytes": 668898
+ "bytes": 656247
 }
