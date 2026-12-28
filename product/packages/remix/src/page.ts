@@ -2,14 +2,8 @@
  * The page document as this package reads it (format 2, `@hrizzup/page`). Only its shape: what it says about a page is
  * `@hrizzup/page`'s to say.
  */
-export type Json =
-  | null
-  | boolean
-  | number
-  | string
-  | readonly Json[]
-  | { readonly [name: string]: Json | undefined };
-export type Obj = { readonly [name: string]: Json | undefined };
+export type Json = null | boolean | number | string | Json[] | { [name: string]: Json | undefined };
+export type Obj = { [name: string]: Json | undefined };
 
 export type Dials = { night: number; messy: number; loud: number; worn: number };
 export type Five = readonly [string, string, string, string, string];

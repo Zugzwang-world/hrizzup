@@ -14,6 +14,7 @@ import {
   paint,
   readable,
   roles,
+  straight,
   turnRound,
   wordsOn,
 } from './index.ts';
@@ -167,7 +168,7 @@ describe('a look with its dials turned', () => {
     const now = dress(LOOK);
     expect([now.ground, now.paper, now.ink, now.accent, now.second]).toEqual(LOOK.colours);
     expect([now.jump, now.wear, now.night]).toEqual([1, 0, 0]);
-    expect(lean(now, 't_abc', 4)).toBe(4);
+    expect([lean(now, 't_abc'), straight(now)]).toEqual([0, 1]);
   });
 
   it('gets darker with the clock only where the page was light', () => {
@@ -182,8 +183,20 @@ describe('a look with its dials turned', () => {
   it('adds a thing’s own dials to the page’s', () => {
     const loose = { ...LOOK, dials: { ...LOOK.dials, messy: 100 } };
     expect(Math.abs(lean(dress(loose), 't_abc'))).toBeGreaterThan(1);
-    expect(lean(dress(loose, { tone: { messy: 0 } }), 't_abc', 3)).toBe(3);
-    expect(lean(dress({ ...LOOK, dials: { ...LOOK.dials, messy: 0 } }), 't_abc', 3)).toBe(0);
+    // the page is loose and this one thing straight: together that is as it was made
+    const both = dress(loose, { tone: { messy: 0 } });
+    expect([lean(both, 't_abc'), straight(both)]).toEqual([0, 1]);
+    // straight takes the maker's own angle away
+    const stiff = dress({ ...LOOK, dials: { ...LOOK.dials, messy: 0 } });
+    expect([lean(stiff, 't_abc'), straight(stiff)]).toEqual([0, 0]);
+  });
+
+  it('never leans so far that it leaves the page', () => {
+    const loose = dress({ ...LOOK, dials: { ...LOOK.dials, messy: 100 } });
+    for (let n = 0; n < 400; n++) {
+      expect(Math.abs(lean(loose, `t_${n}`))).toBeLessThanOrEqual(3);
+      expect(Math.abs(lean(loose, `t_${n}`, true))).toBeLessThanOrEqual(4.8);
+    }
   });
 });
 
