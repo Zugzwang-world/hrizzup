@@ -108,8 +108,12 @@ describe('one thing laid on another', () => {
     expect(mix(full, shelf, 'facts/mail', 'page')).toEqual([]);
   });
 
-  it('whatever meets whatever: a page that can be shown, and one step back', () => {
-    const whats = (page: Page) => [
+  // one page each: together they need more than a test's five seconds on a busy machine
+  it.each([
+    ['a café’s', full, 450],
+    ['a musician’s', musician, 250],
+  ])('whatever meets whatever on %s page: it can be shown, and one step back', (_, page, least) => {
+    const whats = [
       PHOTO,
       CUT,
       SOUND,
@@ -120,32 +124,30 @@ describe('one thing laid on another', () => {
       ...['small/press-play', 'small/the-rail', 'example/frame', 'core/release', 'own/words'],
       ...page.things.map((one) => one.id),
     ];
+    const tos = ['page', ...page.bands.map((one) => one.id), ...page.things.map((one) => one.id)];
     let met = 0;
-    for (const page of [full, musician]) {
-      const tos = ['page', ...page.bands.map((one) => one.id), ...page.things.map((one) => one.id)];
-      for (const what of whats(page)) {
-        for (const to of tos) {
-          const all = mix(page, shelf, what, to, { files, seed: 's' });
-          expect(all.length).toBeLessThanOrEqual(4);
-          expect(new Set(labels(all)).size).toBe(all.length);
-          for (const way of all) {
-            met++;
-            const step = apply(page, way.ops);
-            const told = `${what} on ${to}, ${way.label}`;
-            expect(
-              newStops(page, step.page, shelf).map((one) => one.says),
-              told,
-            ).toEqual([]);
-            expect(unsound(step.page, shelf), told).toEqual([]);
-            expect(step.left, told).toEqual([]);
-            expect(same(apply(step.page, step.back).page, page), told).toBe(true);
-            expect(same(step.page.facts, page.facts), told).toBe(true);
-            expect(way.label.length, told).toBeLessThanOrEqual(24);
-          }
+    for (const what of whats) {
+      for (const to of tos) {
+        const all = mix(page, shelf, what, to, { files, seed: 's' });
+        expect(all.length).toBeLessThanOrEqual(4);
+        expect(new Set(labels(all)).size).toBe(all.length);
+        for (const way of all) {
+          met++;
+          const step = apply(page, way.ops);
+          const told = `${what} on ${to}, ${way.label}`;
+          expect(
+            newStops(page, step.page, shelf).map((one) => one.says),
+            told,
+          ).toEqual([]);
+          expect(unsound(step.page, shelf), told).toEqual([]);
+          expect(step.left, told).toEqual([]);
+          expect(same(apply(step.page, step.back).page, page), told).toBe(true);
+          expect(same(step.page.facts, page.facts), told).toBe(true);
+          expect(way.label.length, told).toBeLessThanOrEqual(24);
         }
       }
     }
-    expect(met).toBeGreaterThan(600);
+    expect(met).toBeGreaterThan(least);
   });
 });
 
