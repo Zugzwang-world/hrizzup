@@ -194,8 +194,8 @@ select is(identity._normal_name('  MiXed_1 '), 'mixed_1', 'normalising trims and
 -- Reserved words ---------------------------------------------------------------------------------------------------------------
 
 select is(
-  (select count(*)::integer from identity.usernames where state = 'reserved'), 165,
-  'the migration seeds 165 reserved words'
+  (select count(*)::integer from identity.usernames where state = 'reserved'), 169,
+  'the migrations seed 169 reserved words'
 );
 select is_empty(
   $$select u.name from identity.usernames u
