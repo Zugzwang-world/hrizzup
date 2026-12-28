@@ -1,4 +1,5 @@
 import { AwsClient } from 'aws4fetch';
+import type { MediaRead } from './piece.ts';
 
 /**
  * Where uploads are signed, read and kept (docs/social/media-design.md, 7.2 and 7.3): the website's two R2
@@ -79,8 +80,12 @@ export type Storage = {
   ): Promise<CopyResult>;
   /** Deletes an upload once it is settled. Never rejects: the bucket's own one-day rule clears what a failure leaves. */
   removeUpload(key: string): Promise<void>;
-  /** Deletes a file from the media bucket (a copy that turned out not to be the one checked). Never rejects. */
-  removeMedia(key: string): Promise<void>;
+  /** Deletes a file from the media bucket. Never rejects: it answers whether the file is gone, so a caller that keeps a list of them tries again. */
+  removeMedia(key: string): Promise<boolean>;
+  /** A file of the media bucket, or the piece of it that `range` (one simple `bytes=a-b`) asks for; null when it isn't there. */
+  openMedia(key: string, options?: { range?: string } & Signal): Promise<MediaRead | null>;
+  /** Every file of the media bucket whose key begins with `prefix`, with its size. */
+  listMedia(prefix: string, options?: Signal): Promise<Map<string, number>>;
 };
 
 type Env = Readonly<Record<string, string | undefined>>;
@@ -101,6 +106,19 @@ const RETRY_WAITS = [50, 150];
 
 /** A stored ETag without its quotes (a weak mark too), to compare two. */
 export const plainEtag = (etag: string) => etag.replace(/^W\//, '').replaceAll('"', '');
+
+const XML_MARKS: Readonly<Record<string, string>> = {
+  amp: '&',
+  lt: '<',
+  gt: '>',
+  quot: '"',
+  apos: "'",
+};
+/** The text of the first `<name>` in a bucket's answer. */
+const inXml = (text: string, name: string): string | undefined =>
+  new RegExp(`<${name}>([^<]*)</${name}>`)
+    .exec(text)?.[1]
+    ?.replace(/&(\w+);/g, (all, mark: string) => XML_MARKS[mark] ?? all);
 
 /** The storage for this environment, or null when any of its five names isn't set. */
 export function mediaStorage(env: Env = process.env): Storage | null {
@@ -295,9 +313,71 @@ export function mediaStorage(env: Env = process.env): Storage | null {
     },
 
     async removeMedia(key) {
-      await send(address(media, key), { method: 'DELETE' })
-        .then((response) => response.body?.cancel())
-        .catch(() => undefined);
+      try {
+        const response = await send(address(media, key), { method: 'DELETE' });
+        await response.body?.cancel().catch(() => undefined);
+        return response.ok || response.status === 404;
+      } catch {
+        return false;
+      }
+    },
+
+    async openMedia(key, options) {
+      const response = await send(address(media, key), {
+        method: 'GET',
+        ...(options?.range === undefined ? {} : { headers: { Range: options.range } }),
+        ...(options?.signal ? { signal: options.signal } : {}),
+      });
+      if (response.status === 404) {
+        await response.body?.cancel().catch(() => undefined);
+        return null;
+      }
+      await unlessOk(response, 200, 206, 416);
+      const status = response.status as MediaRead['status'];
+      const range = response.headers.get('content-range');
+      if (status === 416) {
+        await response.body?.cancel().catch(() => undefined);
+        return { status, type: '', length: 0, ...(range ? { range } : {}), body: null };
+      }
+      const length = Number(response.headers.get('content-length') ?? Number.NaN);
+      if (!Number.isSafeInteger(length) || (status === 206 && range === null)) {
+        await response.body?.cancel().catch(() => undefined);
+        throw new StorageUnavailable('a file with no size, or a piece without its place');
+      }
+      return {
+        status,
+        type: response.headers.get('content-type') ?? 'application/octet-stream',
+        length,
+        ...(range ? { range } : {}),
+        body: response.body,
+      };
+    },
+
+    async listMedia(prefix, options) {
+      const found = new Map<string, number>();
+      let next: string | undefined;
+      do {
+        const target = new URL(`${endpoint}/${media}`);
+        target.searchParams.set('list-type', '2');
+        target.searchParams.set('prefix', prefix);
+        if (next !== undefined) target.searchParams.set('continuation-token', next);
+        const response = await unlessOk(
+          await send(target.href, {
+            method: 'GET',
+            ...(options?.signal ? { signal: options.signal } : {}),
+          }),
+          200,
+        );
+        const text = await response.text().catch(() => '');
+        if (!text.includes('</ListBucketResult>')) throw new StorageUnavailable('a cut-off list');
+        for (const [, one = ''] of text.matchAll(/<Contents>([\s\S]*?)<\/Contents>/g)) {
+          const key = inXml(one, 'Key');
+          if (key !== undefined) found.set(key, Number(inXml(one, 'Size')));
+        }
+        next =
+          inXml(text, 'IsTruncated') === 'true' ? inXml(text, 'NextContinuationToken') : undefined;
+      } while (next !== undefined);
+      return found;
     },
   };
 }

@@ -15,6 +15,7 @@ import {
   takeBack,
 } from '@hrizzup/page';
 import { type Caller, call } from './call.ts';
+import type { Guest } from './calls/b.ts';
 import { browserBox, type DraftBox, type Kept, type Unsent } from './draft-box.ts';
 
 /** A step as this screen shows it: those that haven't reached the server yet carry the number they will most likely get. */
@@ -24,7 +25,7 @@ export type Shown = Pick<Step, 'n' | 'ref' | 'by' | 'says' | 'ops' | 'back' | 'o
 
 export type Live = {
   /** The person's own AI, while it is there, and what it says it is doing. */
-  ai?: { name: string; doing: string };
+  ai?: Guest;
   /** How many screens have this page open, this one included. */
   screens: number;
   saved: 'yes' | 'sending' | 'offline';

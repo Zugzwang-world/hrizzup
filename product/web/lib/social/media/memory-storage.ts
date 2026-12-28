@@ -1,4 +1,5 @@
 import { createHash } from 'node:crypto';
+import { pieceFrom } from './piece.ts';
 import {
   type CopyResult,
   type ObjectHead,
@@ -121,8 +122,29 @@ export function memoryStorage(): MemoryStorage {
     },
 
     async removeMedia(key) {
-      await enter('removeMedia', key);
+      store.log.push(`removeMedia ${key}`);
+      store.onCall?.('removeMedia');
+      if (store.fail.has('removeMedia')) return false;
       store.media.delete(key);
+      return true;
+    },
+
+    async openMedia(key, options) {
+      await enter('openMedia', key);
+      const file = store.media.get(key);
+      if (file === undefined) return null;
+      return pieceFrom(file.bytes.length, file.contentType, options?.range ?? null, (from, to) =>
+        new Blob([file.bytes.slice(from, to + 1)]).stream(),
+      );
+    },
+
+    async listMedia(prefix) {
+      await enter('listMedia', prefix);
+      return new Map(
+        [...store.media]
+          .filter(([key]) => key.startsWith(prefix))
+          .map(([key, file]) => [key, file.bytes.length]),
+      );
     },
   };
 

@@ -1,0 +1,1096 @@
+/*
+ * How a page lies. Phone first; every width is worked out from the width a page or a band really has (container queries), so the
+ * same page is right on a phone, on a laptop and in the studio's small view. Sizes that depend on the screen's height use
+ * `--screen`, which the studio sets to the phone it shows.
+ *
+ * Colours come from `colours.ts` as variables and are readable on whatever stands behind them.
+ */
+
+.hz-sheet {
+  --screen: 100svh;
+  --wide: 72rem;
+  --measure: 38rem;
+  --letter: 0.6;
+
+  container: sheet / inline-size;
+  position: relative;
+  min-height: var(--screen);
+  background-color: var(--on);
+  color: var(--words);
+  font-family: var(--page-text);
+  font-size: calc(1.0625rem * var(--page-text-size));
+  line-height: var(--page-text-lines);
+  overflow-wrap: anywhere;
+  overflow-x: clip;
+}
+.hz-sheet[data-letter] {
+  --wide: 44rem;
+}
+/* How wide its letters are, on average: what a title is fitted by. */
+.hz-sheet:is([data-text="serif"], [data-text="news"]) {
+  --letter: 0.56;
+}
+.hz-sheet:is(
+  [data-text="slab"],
+  [data-text="mono"],
+  [data-text="round"],
+  [data-text="typewriter"]
+) {
+  --letter: 0.62;
+}
+.hz-sheet[data-text="narrow"] {
+  --letter: 0.5;
+}
+
+.hz-sheet :where(h1, h2, h3, p, ul, dl, dd, figure, blockquote, address, hgroup) {
+  margin: 0;
+  padding: 0;
+}
+.hz-sheet :where(ul) {
+  list-style: none;
+}
+.hz-sheet :where(address) {
+  font-style: normal;
+}
+.hz-sheet :where(a) {
+  color: var(--link);
+  text-decoration-thickness: 1px;
+  text-underline-offset: 0.2em;
+}
+.hz-sheet :where(a:hover) {
+  text-decoration-thickness: 2px;
+}
+.hz-sheet :where(:focus-visible) {
+  outline: 2px solid var(--words);
+  outline-offset: 3px;
+}
+.hz-sheet :where(img) {
+  display: block;
+  max-width: 100%;
+  height: auto;
+}
+.hz-only-read {
+  position: absolute;
+  width: 1px;
+  height: 1px;
+  overflow: hidden;
+  clip-path: inset(50%);
+  white-space: nowrap;
+}
+
+/* The page's other pages */
+
+.hz-rooms {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 0.25rem 1.5rem;
+  align-items: baseline;
+  padding: 1rem max(clamp(1rem, 4cqi, 3rem), calc((100cqi - var(--wide)) / 2));
+}
+@container sheet (min-width: 56rem) {
+  .hz-rooms {
+    position: sticky;
+    z-index: 2;
+    top: 0;
+    background: var(--on);
+  }
+}
+.hz-rooms ul {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 0.25rem 1.25rem;
+}
+.hz-rooms a {
+  display: inline-block;
+  padding-block: 0.6rem;
+  color: var(--words);
+  text-decoration: none;
+}
+.hz-rooms > a {
+  font-weight: 700;
+}
+/* The name has a line of its own on a phone, so nothing below moves when the page's typeface comes and is a little wider. */
+@container sheet (max-width: 40rem) {
+  .hz-rooms > a {
+    flex-basis: 100%;
+  }
+}
+.hz-rooms a:hover,
+.hz-rooms a[aria-current] {
+  text-decoration: underline;
+  text-decoration-color: var(--mark);
+  text-decoration-thickness: 2px;
+}
+
+/* Bands */
+
+.hz-band {
+  container: band / inline-size;
+  position: relative;
+  padding-inline: max(clamp(1rem, 4cqi, 3rem), calc((100cqi - var(--wide)) / 2));
+  background-color: transparent;
+  color: var(--words);
+}
+.hz-band[data-edge="window"] {
+  padding-inline: 0;
+}
+.hz-band[data-air="close"] {
+  padding-block: clamp(0.75rem, 1.6cqi, 1.25rem);
+}
+.hz-band[data-air="normal"] {
+  padding-block: clamp(1.75rem, 4cqi, 3.5rem);
+}
+.hz-band[data-air="far"] {
+  padding-block: clamp(4rem, 11cqi, 9rem);
+}
+/* a change of ground is a change of room */
+.hz-band[data-ground][data-air="normal"] {
+  padding-block: clamp(3rem, 7cqi, 6rem);
+}
+.hz-band-title {
+  margin-bottom: 1.5rem;
+  font-size: 1.0625rem;
+  font-weight: 700;
+  line-height: 1.3;
+}
+.hz-band[data-edge="window"] > .hz-band-title {
+  padding-inline: clamp(1rem, 4cqi, 3rem);
+}
+
+.hz-cell {
+  display: flex;
+  flex-direction: column;
+  gap: 1.25rem;
+  min-width: 0;
+}
+.hz-thing {
+  container: thing / inline-size;
+  position: relative;
+  min-width: 0;
+}
+.hz-thing[data-hidden],
+.hz-band[data-hidden] {
+  opacity: 0.35;
+}
+
+.hz-way-one > .hz-lay {
+  display: flex;
+  flex-direction: column;
+  gap: 1.5rem;
+}
+.hz-way-one .hz-cell[data-span="1"] {
+  max-width: var(--measure);
+}
+.hz-way-one .hz-cell[data-span="2"] {
+  max-width: 56rem;
+}
+
+.hz-way-side > .hz-lay,
+.hz-way-grid > .hz-lay {
+  display: grid;
+  grid-template-columns: minmax(0, 1fr);
+  gap: clamp(1.75rem, 5cqi, 4rem);
+}
+.hz-way-grid > .hz-lay {
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+  gap: clamp(0.75rem, 2.4cqi, 2rem);
+}
+.hz-way-grid .hz-cell:not([data-half]) {
+  grid-column: 1 / -1;
+}
+@container band (min-width: 42rem) {
+  .hz-way-side > .hz-lay,
+  .hz-way-grid > .hz-lay {
+    grid-template-columns: repeat(var(--columns), minmax(0, 1fr));
+  }
+  .hz-way-side .hz-cell,
+  .hz-way-grid .hz-cell,
+  .hz-way-grid .hz-cell:not([data-half]) {
+    grid-column: span var(--span, 1);
+  }
+  /* words beside a picture stand at its middle; beside other words at the top */
+  .hz-way-side .hz-cell[data-wordy]:has(+ .hz-cell:not([data-wordy])),
+  .hz-way-side .hz-cell:not([data-wordy]) + .hz-cell[data-wordy] {
+    align-self: center;
+  }
+}
+
+/* Rows, each as tall as its tallest and as full as the one above; a tap opens a picture large, and there they are swiped */
+.hz-way-strip .hz-lay {
+  display: flex;
+  flex-wrap: wrap;
+  gap: clamp(0.5rem, 1.6cqi, 1.25rem);
+}
+.hz-way-strip .hz-lay::after {
+  flex: 1000 1 0;
+  content: "";
+}
+.hz-way-strip .hz-cell {
+  flex: var(--span, 1) 1 min(100%, calc(17rem * var(--span, 1)));
+}
+.hz-way-strip .hz-cell[style*="--ratio"] {
+  flex: calc(var(--ratio) * var(--span, 1)) 1
+    calc(var(--ratio) * var(--span, 1) * clamp(8.5rem, 26cqi, 19rem));
+}
+
+/* Pictures opened large */
+.hz-together {
+  position: relative;
+}
+/* For a keyboard: there when it is reached. */
+.hz-together > button {
+  position: absolute;
+  z-index: 1;
+  top: 0.5rem;
+  left: 0.5rem;
+  padding: 0.6rem 1rem;
+  border: 0;
+  background: var(--words);
+  color: var(--on);
+  font: inherit;
+  opacity: 0;
+  pointer-events: none;
+}
+.hz-together > button:focus-visible {
+  opacity: 1;
+}
+.hz-together img {
+  cursor: zoom-in;
+}
+.hz-large {
+  width: 100%;
+  max-width: none;
+  height: 100%;
+  max-height: none;
+  padding: 0;
+  border: 0;
+  background: var(--on);
+  color: var(--words);
+}
+.hz-large ul {
+  display: flex;
+  height: 100%;
+  overflow-x: auto;
+  overscroll-behavior: contain;
+  scroll-snap-type: x mandatory;
+  scrollbar-width: none;
+}
+.hz-large li {
+  display: flex;
+  flex: 0 0 100%;
+  box-sizing: border-box;
+  align-items: center;
+  flex-direction: column;
+  justify-content: center;
+  gap: 1rem;
+  padding: 4.25rem clamp(0.75rem, 4vw, 5rem);
+  scroll-snap-align: center;
+  scroll-snap-stop: always;
+}
+.hz-large img {
+  width: auto;
+  max-width: 100%;
+  min-height: 0;
+  max-height: 100%;
+  object-fit: contain;
+}
+.hz-large p {
+  max-width: var(--measure);
+  text-align: center;
+}
+.hz-large button {
+  width: 3rem;
+  height: 3rem;
+  padding: 0.75rem;
+  border: 0;
+  background: var(--on);
+  color: inherit;
+  cursor: pointer;
+}
+.hz-large svg {
+  display: block;
+  fill: none;
+  stroke: currentColor;
+  stroke-linecap: round;
+  stroke-width: 1.75;
+}
+.hz-large form {
+  position: absolute;
+  top: 0.5rem;
+  right: 0.5rem;
+}
+.hz-arrows {
+  display: none;
+}
+@media (hover: hover) and (pointer: fine) {
+  .hz-arrows {
+    position: absolute;
+    right: 0.5rem;
+    bottom: 0.5rem;
+    display: flex;
+    gap: 0.25rem;
+  }
+}
+html:has(.hz-large[open]) {
+  overflow: hidden;
+}
+.hz-way-list > .hz-lay {
+  border-bottom: 1px solid var(--hair);
+}
+.hz-way-list .hz-cell {
+  padding-block: 1.1rem;
+  border-top: 1px solid var(--hair);
+}
+.hz-way-list .hz-song.hz-as-line .hz-play {
+  padding-block: 0;
+  border: 0;
+}
+
+.hz-way-full.hz-band {
+  padding: 0;
+}
+.hz-way-full > .hz-lay {
+  display: grid;
+  min-height: var(--screen);
+}
+.hz-way-full .hz-cell {
+  grid-area: 1 / 1;
+}
+.hz-way-full .hz-cell:not([data-wordy]),
+.hz-way-full .hz-cell:not([data-wordy]) .hz-thing {
+  height: 100%;
+}
+.hz-way-full .hz-cell[data-wordy] {
+  z-index: 1;
+  align-self: end;
+  justify-self: start;
+  width: min(100%, 46rem);
+  padding: clamp(1.25rem, 4cqi, 2.5rem) clamp(1rem, 4cqi, 3rem);
+  background: var(--on);
+}
+.hz-way-full .hz-cell[data-wordy]:only-child {
+  align-self: center;
+  width: 100%;
+  max-width: var(--wide);
+  margin-inline: auto;
+  background: none;
+}
+.hz-filling {
+  display: block;
+  height: 100%;
+  min-height: var(--screen);
+  background-image: var(--small);
+  background-size: cover;
+}
+/* One further down is fetched when somebody comes near it. */
+.hz-thing:has(> .hz-filling[data-later]) {
+  content-visibility: auto;
+}
+@container band (min-width: 56rem) {
+  .hz-filling {
+    background-image: var(--large);
+  }
+}
+
+.hz-way-free > .hz-lay {
+  --u: calc(100cqi / 390);
+
+  position: relative;
+  height: calc(var(--tall) * var(--u));
+  /* Words keep their size beside the things they lie among, as on a poster. */
+  font-size: max(0.875rem, calc(var(--u) * 17 * var(--page-text-size)));
+}
+.hz-way-free .hz-cell {
+  position: absolute;
+  top: calc(var(--py) * var(--u));
+  left: calc(var(--px) * var(--u));
+  width: calc(var(--pw) * var(--u));
+  min-height: calc(var(--ph) * var(--u));
+  rotate: var(--pr);
+}
+@container band (min-width: 56rem) {
+  .hz-way-free > .hz-lay {
+    --u: calc(100cqi / 1280);
+
+    height: calc(var(--tall-wide) * var(--u));
+  }
+  .hz-way-free .hz-cell {
+    top: calc(var(--wy) * var(--u));
+    left: calc(var(--wx) * var(--u));
+    width: calc(var(--ww) * var(--u));
+    min-height: calc(var(--wh) * var(--u));
+    rotate: var(--wr);
+  }
+}
+
+/* With very large text on a phone nothing loose could stay clear of anything else: there it stands one under another. */
+@container band (max-width: 17.9rem) {
+  .hz-sheet:not([data-mode="edit"]) .hz-way-free > .hz-lay {
+    display: flex;
+    height: auto;
+    flex-direction: column;
+    gap: 1.5rem;
+  }
+  .hz-sheet:not([data-mode="edit"]) .hz-way-free .hz-cell {
+    position: static;
+    width: auto;
+    min-height: 0;
+    rotate: none;
+  }
+}
+
+/* On a photograph, a wall or a floor small words bring their own paper to stand on; a title in made letters is fixed straight to it */
+
+.hz-sheet[data-busy] .hz-rooms,
+.hz-band[data-busy] .hz-thing[data-wordy],
+.hz-band[data-busy] :is(.hz-title p, figcaption, .hz-band-title),
+.hz-band[data-busy="photo"] .hz-title:not([data-made]) :is(h1, h2) {
+  --words: var(--card-words);
+  --soft: var(--card-soft);
+  --link: var(--card-link);
+  --on: var(--card);
+
+  background: var(--card);
+  color: var(--card-words);
+}
+.hz-band[data-busy] .hz-thing[data-wordy] {
+  padding: clamp(1rem, 3cqi, 1.75rem);
+}
+.hz-band[data-busy] :is(.hz-title p, figcaption, .hz-band-title),
+.hz-band[data-busy="photo"] .hz-title:not([data-made]) :is(h1, h2) {
+  width: fit-content;
+  padding: 0.35em 0.6em;
+}
+
+/* Titles */
+
+.hz-title :is(h1, h2) {
+  font-size: min(
+    calc(var(--size) * var(--page-jump)),
+    calc(97cqi / (var(--letters) * var(--letter)))
+  );
+  font-weight: var(--page-weight);
+  line-height: 1.02;
+  letter-spacing: -0.02em;
+  text-wrap: balance;
+}
+.hz-title p {
+  max-width: 34rem;
+  margin-top: 0.7em;
+  color: var(--soft);
+  font-size: 1.1em;
+  line-height: 1.4;
+  text-wrap: pretty;
+}
+.hz-title.hz-size-small {
+  --size: 1.4375rem;
+}
+.hz-title.hz-size-small :is(h1, h2) {
+  line-height: 1.2;
+  letter-spacing: -0.01em;
+}
+.hz-title.hz-size-normal {
+  --size: clamp(1.875rem, 1.1rem + 3.6cqi, 3.25rem);
+}
+.hz-title.hz-size-big {
+  --size: clamp(2.75rem, 1.3rem + 8.5cqi, 6.5rem);
+}
+.hz-title.hz-size-huge {
+  --size: min(calc(var(--screen) * 0.62), 36rem);
+}
+.hz-title.hz-size-huge :is(h1, h2) {
+  margin-left: -0.06em;
+  /* The letters stand taller than their line: this is the room they take from what lies above and below. */
+  padding-block: 0.16em 0.22em;
+  line-height: 0.9;
+  letter-spacing: -0.035em;
+}
+.hz-sheet[data-text="mono"] .hz-title :is(h1, h2),
+.hz-sheet[data-text="typewriter"] .hz-title :is(h1, h2) {
+  letter-spacing: -0.04em;
+}
+.hz-sheet[data-text="serif"] .hz-title :is(h1, h2) {
+  font-weight: calc(var(--page-weight) - 180);
+}
+/* Its letters stand taller than the line they are set in, so the line below needs that much more room. */
+.hz-sheet[data-text="round"] .hz-title:not(.hz-size-huge) :is(h1, h2) {
+  padding-bottom: 0.17em;
+}
+[data-align="middle"] {
+  text-align: center;
+}
+[data-align="right"] {
+  text-align: right;
+}
+[data-align="middle"] > * {
+  margin-inline: auto;
+}
+[data-align="right"] > * {
+  margin-left: auto;
+}
+
+/* A title in letters that are made of something */
+.hz-title[data-made] {
+  position: relative;
+}
+.hz-title[data-made] > [data-field]:not([contenteditable]) {
+  position: absolute;
+  inset: 0;
+  opacity: 0;
+}
+.hz-title[data-made]:has(> [contenteditable]) > .hz-drawn {
+  display: none;
+}
+
+/* Words */
+
+.hz-words {
+  max-width: var(--measure);
+}
+.hz-words[data-align="middle"] {
+  margin-inline: auto;
+}
+.hz-words[data-align="right"] {
+  margin-left: auto;
+}
+.hz-words p,
+.hz-typed {
+  white-space: pre-wrap;
+  text-wrap: pretty;
+}
+.hz-words p + p {
+  margin-top: 1lh;
+}
+.hz-words.hz-size-small {
+  font-size: 0.875em;
+}
+.hz-words.hz-size-big {
+  font-size: 1.3em;
+  line-height: 1.4;
+}
+.hz-as-lead {
+  max-width: 46rem;
+  font-size: clamp(1.3em, 1em + 1.6cqi, 1.8em);
+  line-height: 1.3;
+}
+.hz-words.hz-as-quote {
+  font-size: clamp(1.25em, 1em + 1.4cqi, 1.65em);
+  line-height: 1.32;
+}
+.hz-words.hz-as-quote::before {
+  display: block;
+  height: 0.42em;
+  color: var(--link);
+  content: "\201C" / "";
+  font-size: 2.6em;
+  line-height: 1;
+}
+.hz-words.hz-as-hand {
+  font-family: var(--page-hand);
+  line-height: var(--page-hand-lines);
+}
+.hz-words.hz-as-hand > * {
+  font-size: calc(1em * var(--page-hand-size));
+}
+
+/* Pictures */
+
+.hz-gone {
+  display: block;
+  width: 100%;
+  aspect-ratio: 4 / 3;
+  background: var(--hair);
+}
+.hz-crop {
+  display: block;
+  overflow: clip;
+}
+.hz-crop img {
+  width: 100%;
+}
+.hz-crop[data-shape="own"] {
+  width: fit-content;
+  max-width: 100%;
+}
+.hz-crop[data-shape="own"] img {
+  width: auto;
+  max-height: min(calc(var(--screen) * 0.92), 64rem);
+}
+.hz-crop:not([data-shape="own"]) img {
+  height: 100%;
+  object-fit: cover;
+}
+.hz-crop[data-shape="square"] {
+  aspect-ratio: 1;
+}
+.hz-crop[data-shape="tall"] {
+  aspect-ratio: 4 / 5;
+}
+.hz-crop[data-shape="wide"] {
+  aspect-ratio: 16 / 9;
+}
+.hz-crop[data-shape="round"] {
+  aspect-ratio: 1;
+  border-radius: 50%;
+}
+.hz-way-side .hz-crop[data-shape="own"],
+.hz-way-grid .hz-crop[data-shape="own"],
+.hz-way-strip .hz-crop[data-shape="own"],
+.hz-way-free .hz-crop[data-shape="own"] {
+  width: 100%;
+}
+.hz-way-side .hz-crop[data-shape="own"] img,
+.hz-way-grid .hz-crop[data-shape="own"] img,
+.hz-way-strip .hz-crop[data-shape="own"] img,
+.hz-way-free .hz-crop[data-shape="own"] img {
+  width: 100%;
+  max-height: none;
+}
+.hz-picture figcaption,
+.hz-pictures p,
+.hz-sound figcaption {
+  margin-top: 0.6rem;
+  color: var(--soft);
+  font-size: 0.875rem;
+  line-height: 1.4;
+}
+.hz-thing[data-tie="frame"] .hz-crop {
+  padding: clamp(0.4rem, 2.4cqi, 0.9rem);
+  background: var(--card);
+  box-shadow:
+    0 1px 2px rgb(0 0 0 / 25%),
+    0 6px 18px rgb(0 0 0 / 14%);
+}
+
+.hz-pictures {
+  display: flex;
+  flex-wrap: wrap;
+  gap: clamp(0.4rem, 1.4cqi, 1rem);
+}
+:is(.hz-lie-wall, .hz-lie-strip)::after {
+  flex: 1000 1 0;
+  content: "";
+}
+.hz-lie-wall > li {
+  flex: var(--ratio) 1 calc(var(--ratio) * clamp(8.5rem, 24cqi, 17rem));
+}
+.hz-lie-strip > li {
+  flex: var(--ratio) 1 calc(var(--ratio) * clamp(12rem, 36cqi, 24rem));
+}
+:is(.hz-lie-wall, .hz-lie-strip) img {
+  width: 100%;
+  aspect-ratio: var(--ratio);
+  object-fit: cover;
+}
+.hz-lie-two > li {
+  flex: 1 1 calc(50% - 1rem);
+  max-width: calc(50% - clamp(0.2rem, 0.7cqi, 0.5rem));
+}
+.hz-lie-two > li:only-child {
+  max-width: 100%;
+}
+.hz-lie-one {
+  flex-direction: column;
+}
+.hz-lie-one > li {
+  width: 100%;
+}
+.hz-lie-one img,
+.hz-lie-two img {
+  width: 100%;
+}
+.hz-cut,
+.hz-cut img {
+  margin-inline: auto;
+}
+.hz-ink {
+  display: block;
+  width: 100%;
+  height: auto;
+}
+.hz-ink path {
+  fill: none;
+  stroke-linecap: round;
+  stroke-linejoin: round;
+}
+.hz-ink-dyed {
+  display: block;
+  background: var(--words);
+  mask-size: 100% 100%;
+}
+
+/* Links */
+
+.hz-link > * {
+  display: inline-flex;
+  max-width: 100%;
+  min-height: 2.75rem;
+  align-items: center;
+  gap: 1rem;
+  text-align: left;
+}
+.hz-link-words {
+  display: grid;
+  gap: 0.15rem;
+  min-width: 0;
+}
+.hz-link-says {
+  font-weight: 600;
+}
+.hz-link-note,
+.hz-link-place {
+  color: var(--soft);
+  font-size: 0.875rem;
+}
+.hz-link.hz-as-button > * {
+  padding: 0.85rem 1.4rem;
+  background: var(--mark);
+  color: var(--mark-words);
+  text-decoration: none;
+}
+.hz-link.hz-as-button .hz-link-note {
+  color: inherit;
+}
+.hz-link.hz-as-button > a:hover {
+  text-decoration: underline;
+}
+.hz-link.hz-as-card > * {
+  display: flex;
+  align-items: stretch;
+  padding: 0;
+  background: var(--card);
+  color: var(--card-words);
+  text-decoration: none;
+}
+.hz-link.hz-as-card img {
+  width: 36%;
+  max-width: 12rem;
+  object-fit: cover;
+}
+.hz-link.hz-as-card .hz-link-words {
+  align-content: center;
+  padding: 1rem 1.1rem;
+}
+.hz-link.hz-as-card :is(.hz-link-note, .hz-link-place) {
+  color: var(--card-soft);
+}
+.hz-links a {
+  color: var(--words);
+}
+.hz-links.hz-as-lines {
+  border-bottom: 1px solid var(--hair);
+}
+.hz-links.hz-as-lines a {
+  display: block;
+  padding-block: 0.9rem;
+  border-top: 1px solid var(--hair);
+  font-weight: 600;
+  text-decoration: none;
+}
+.hz-links.hz-as-lines a:hover {
+  text-decoration: underline;
+}
+.hz-links:is(.hz-as-buttons, .hz-as-words) {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 0.6rem;
+}
+.hz-links.hz-as-words {
+  gap: 0.2rem 1.4rem;
+}
+.hz-links.hz-as-words a {
+  display: inline-block;
+  padding-block: 0.6rem;
+}
+.hz-links.hz-as-buttons a {
+  display: block;
+  padding: 0.75rem 1.1rem;
+  border: 1px solid var(--words);
+  text-decoration: none;
+}
+.hz-links.hz-as-buttons a:hover {
+  background: var(--words);
+  color: var(--on);
+}
+
+/* A list */
+
+.hz-list h3,
+.hz-facts h3,
+.hz-met h3 {
+  margin-bottom: 0.9rem;
+  font-size: 1.375rem;
+  font-weight: 700;
+  line-height: 1.2;
+}
+.hz-list li {
+  display: flex;
+  gap: 0.25rem 1rem;
+  align-items: baseline;
+  padding-block: 0.7rem;
+  border-top: 1px solid var(--hair);
+}
+.hz-list ul {
+  border-bottom: 1px solid var(--hair);
+}
+.hz-name {
+  flex: 1;
+  min-width: 0;
+}
+.hz-name a {
+  color: inherit;
+}
+.hz-note {
+  display: block;
+  color: var(--soft);
+  font-size: 0.875rem;
+}
+.hz-price {
+  flex: none;
+  max-width: 45%;
+  font-weight: 600;
+}
+.hz-list .hz-when {
+  flex: none;
+  width: 6.5rem;
+  max-width: 34%;
+  color: var(--soft);
+}
+.hz-list li[data-off] .hz-name > :first-child {
+  text-decoration: line-through;
+}
+.hz-list li[data-off] {
+  color: var(--soft);
+}
+.hz-list.hz-as-pictures ul {
+  display: grid;
+  grid-template-columns: repeat(auto-fill, minmax(min(100%, 9.5rem), 1fr));
+  gap: 1.25rem 1rem;
+  border: 0;
+}
+.hz-list.hz-as-pictures li {
+  flex-wrap: wrap;
+  align-content: start;
+  padding: 0;
+  border: 0;
+}
+.hz-list.hz-as-pictures img {
+  width: 100%;
+  aspect-ratio: 1;
+  object-fit: cover;
+}
+@container thing (min-width: 40rem) {
+  .hz-list.hz-as-columns ul {
+    columns: 2;
+    column-gap: 3rem;
+    border: 0;
+  }
+  .hz-list.hz-as-columns li {
+    break-inside: avoid;
+  }
+}
+
+/* Songs and films */
+
+.hz-play {
+  display: block;
+  width: 100%;
+  padding: 0;
+  border: 0;
+  background: none;
+  color: inherit;
+  font: inherit;
+  text-align: left;
+  text-decoration: none;
+  cursor: pointer;
+}
+.hz-song-words {
+  display: grid;
+  gap: 0.1rem;
+}
+.hz-song-words span,
+.hz-play-says {
+  color: var(--soft);
+}
+.hz-play-says {
+  font-size: 0.875rem;
+  text-decoration: underline;
+  text-underline-offset: 0.2em;
+}
+.hz-song > p {
+  margin-top: 0.75rem;
+}
+.hz-song.hz-as-sleeve .hz-play {
+  display: grid;
+  max-width: 24rem;
+  gap: 0.6rem;
+}
+.hz-song.hz-as-sleeve .hz-play :is(img, .hz-gone) {
+  width: 100%;
+  aspect-ratio: 1;
+  object-fit: cover;
+}
+.hz-song.hz-as-wide .hz-play {
+  display: grid;
+  gap: 0.6rem;
+}
+.hz-song.hz-as-wide .hz-play :is(img, .hz-gone) {
+  width: 100%;
+  aspect-ratio: 16 / 9;
+  object-fit: cover;
+}
+.hz-song.hz-as-line .hz-play {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 0.25rem 1rem;
+  align-items: baseline;
+  justify-content: space-between;
+  padding-block: 0.9rem;
+  border-block: 1px solid var(--hair);
+}
+.hz-outside {
+  display: block;
+  width: 100%;
+  border: 0;
+}
+.hz-sound audio {
+  display: block;
+  width: 100%;
+}
+
+/* Hours and place */
+
+.hz-facts {
+  display: grid;
+  gap: 1rem;
+  justify-items: start;
+}
+.hz-facts h3 {
+  margin: 0;
+}
+.hz-facts address {
+  display: grid;
+  gap: 0.25rem;
+  white-space: pre-line;
+}
+.hz-facts > a,
+.hz-facts address a {
+  padding-block: 0.4rem;
+}
+.hz-hours {
+  width: 100%;
+  max-width: 26rem;
+}
+.hz-open {
+  font-weight: 700;
+}
+.hz-hours dl > div {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 0 1rem;
+  justify-content: space-between;
+  padding-block: 0.3rem;
+}
+.hz-hours > p:last-child {
+  color: var(--soft);
+}
+
+/* A day */
+
+.hz-day {
+  display: grid;
+  gap: 0.75rem;
+}
+.hz-day h3 {
+  font-size: clamp(1.375rem, 1rem + 2cqi, 2rem);
+  line-height: 1.15;
+  text-wrap: balance;
+}
+.hz-day > .hz-typed {
+  max-width: var(--measure);
+}
+.hz-day .hz-when,
+.hz-met .hz-when {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 0 0.9rem;
+  color: var(--soft);
+  font-size: 0.875rem;
+}
+@container thing (min-width: 48rem) {
+  .hz-day {
+    grid-template-columns: 12rem minmax(0, 1fr);
+    gap: 0.75rem 3rem;
+  }
+  .hz-day > * {
+    grid-column: 2;
+  }
+  .hz-day > .hz-when {
+    display: grid;
+    grid-row: 1 / span 9;
+    grid-column: 1;
+    align-content: start;
+  }
+}
+
+/* People met */
+
+.hz-met ul {
+  display: grid;
+  gap: 1rem;
+}
+.hz-met li {
+  display: grid;
+  gap: 0.5rem;
+  align-content: start;
+}
+.hz-met li > :first-child {
+  display: flex;
+  gap: 0.75rem;
+  align-items: center;
+  color: inherit;
+}
+.hz-face {
+  display: grid;
+  flex: none;
+  overflow: clip;
+  width: 3rem;
+  height: 3rem;
+  place-items: center;
+  border-radius: 50%;
+  background: var(--mark);
+  color: var(--mark-words);
+  font-weight: 700;
+}
+.hz-face img {
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+}
+.hz-met.hz-as-cards ul {
+  grid-template-columns: repeat(auto-fill, minmax(min(100%, 16rem), 1fr));
+}
+.hz-met.hz-as-cards li {
+  --soft: var(--card-soft);
+
+  padding: 1.1rem;
+  background: var(--card);
+  color: var(--card-words);
+}
+.hz-met.hz-as-lines li {
+  padding-block: 1rem;
+  border-top: 1px solid var(--hair);
+}
+.hz-open-spot {
+  color: var(--soft);
+}
+
+/* While somebody builds */
+
+.hz-sheet[data-mode="edit"] [data-field]:empty::before {
+  color: var(--soft);
+  content: attr(data-ask);
+}
+.hz-sheet[data-mode="edit"] [data-field] {
+  min-height: 1lh;
+}
