@@ -35,7 +35,7 @@ export const studioBPages: readonly Page[] = [
   {
     route: '/studio/ai',
     name: 'studio-ai',
-    // With a page it is the studio with a drawer over it, which the check would take for an overlap: this leads to where a page begins.
+    // With a page it is the studio with a drawer over it, which the check would take for an overlap: without one, a page begins here.
     path: '/studio/ai',
     budget: 'standard',
     absentOn: ['production'],

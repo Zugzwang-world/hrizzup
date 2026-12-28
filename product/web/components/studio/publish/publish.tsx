@@ -17,7 +17,8 @@ import { Comes } from '../comes.tsx';
 import { Learn } from '../ideas/learn.tsx';
 import { FirstLook, SmallPage } from '../links/small-page.tsx';
 import { NeedsPage } from '../needs-page.tsx';
-import { type Start, usePage } from '../open.ts';
+import type { Start } from '../open.ts';
+import { usePage } from '../page-of.ts';
 import { asWord } from '../rooms.tsx';
 import { copyText, sendLink } from '../send.ts';
 import { arrived } from '../travel.ts';
@@ -50,7 +51,7 @@ export type PublishProps = {
 /** The last screen before others see the page: its address, how it looks in a message, what is still open, and one button. */
 export function Publish({ id, start, address, signedIn, siteKey, host }: PublishProps) {
   const router = useRouter();
-  const { draft, page, files } = usePage(id, start);
+  const { draft, opened, page, files } = usePage(id, start);
   useTouched(() => void Promise.all([signing(), older(), code()]).catch(() => {}));
 
   const [name, setName] = useState(() => asWord(start.page.name).replaceAll('-', '_').slice(0, 30));
@@ -83,9 +84,9 @@ export function Publish({ id, start, address, signedIn, siteKey, host }: Publish
       setAsks(true);
       return;
     }
-    if (!draft) return;
     setWrong('');
     setState('going');
+    const draft = await opened();
     // What was changed a moment ago goes live too, and so does a photo that is still on its way.
     await arrived(id);
     await draft.sync();
@@ -197,12 +198,13 @@ export function Publish({ id, start, address, signedIn, siteKey, host }: Publish
                     <p>{one.says}</p>
                     {act ? (
                       <Button
-                        onClick={() => {
-                          const ref = draft?.do(act.ops, act.says);
+                        onClick={async () => {
+                          const now = await opened();
+                          const ref = now.do(act.ops, act.says);
                           if (!ref) return;
                           toast({
                             says: act.says,
-                            act: { says: says.undo, do: () => draft?.undo(ref) },
+                            act: { says: says.undo, do: () => now.undo(ref) },
                           });
                         }}
                       >
@@ -247,7 +249,7 @@ export function Publish({ id, start, address, signedIn, siteKey, host }: Publish
           kind="main"
           full
           wait={state === 'going'}
-          disabled={!draft || stopped || (!address && (free === false || !name))}
+          disabled={stopped || (!address && (free === false || !name))}
           onClick={() => void go()}
         >
           {state === 'going' ? words.going : address ? words.again : says.publish}

@@ -95,6 +95,8 @@ export function FirstLook({
     const first = seen.bands.find((band) => band.room === '');
     return {
       ...seen,
+      // At this size nobody sees how its letters are made, so what makes them isn't fetched for it.
+      look: { ...seen.look, letters: { ...seen.look.letters, way: 'plain' } },
       rooms: [],
       bands: first ? [first] : [],
       things: seen.things.filter((one) => one.band === first?.id),

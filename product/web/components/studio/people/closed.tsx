@@ -13,16 +13,23 @@ const words = people.gift;
 export function Closed({
   page,
   files,
+  small = false,
   onOpen,
 }: {
   page: Page;
   files: Readonly<Record<string, FileFacts>>;
+  /** Drawn small beside other things: its colour is enough, and its paper isn't fetched. */
+  small?: boolean;
   onOpen?: () => void;
 }) {
   const { gift } = page;
   return (
     <div className="hz-closed-room">
-      <div className="hz-closed" data-text={page.look.text} style={own(page, files)}>
+      <div
+        className="hz-closed"
+        data-text={page.look.text}
+        style={{ ...own(page, files), ...(small ? { backgroundImage: 'none' } : {}) }}
+      >
         <p className="hz-closed-for" dir="auto">
           {words.for(gift?.to ?? '')}
         </p>

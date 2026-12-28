@@ -10,13 +10,13 @@ import { Wait } from '@/components/ui/states.tsx';
 import { Switch } from '@/components/ui/switch.tsx';
 import { toast } from '@/components/ui/toast.ts';
 import { says } from '@/content/words/studio.ts';
-import { goingWords } from '@/content/words/studio-going.ts';
 import { linkWords } from '@/content/words/studio-links.ts';
 import { studioAt } from '../addresses.ts';
 import type { Link } from '../calls.ts';
 import { Comes } from '../comes.tsx';
 import { Lost } from '../lost.tsx';
-import { type Start, usePage } from '../open.ts';
+import type { Start } from '../open.ts';
+import { usePage } from '../page-of.ts';
 import { copyText, sendLink } from '../send.ts';
 import { useTouched } from '../use-touched.ts';
 import styles from './links.module.css';
@@ -111,7 +111,7 @@ export function Links({
                   {behind.gone.length > 0 &&
                     linkWords.still(behind.gone.slice(0, 3), behind.gone.length - 3)}
                 </p>
-                <Button href={studioAt(id, '/publish')}>{goingWords.going.again}</Button>
+                <Button href={studioAt(id, '/publish')}>{linkWords.again}</Button>
               </div>
             )}
             {now.links ? (

@@ -11,6 +11,7 @@ export const linkWords = {
   ends: (day: string) => `Open until ${day}.`,
   notLive: 'It opens as soon as your page is live.',
   behind: 'What you changed since you last published isn’t on any link yet.',
+  again: 'Publish what’s new',
   still: (names: readonly string[], more: number) =>
     `They still see ${names.map((name) => `“${name}”`).join(', ')}${more > 0 ? ` and ${more === 1 ? 'one more thing' : `${more} more things`}` : ''}, which you took off.`,
   make: 'Make a link',

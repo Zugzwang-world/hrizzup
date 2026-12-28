@@ -1,13 +1,12 @@
 'use client';
 
 import type { Files, Page } from '@hrizzup/page';
-import { useEffect, useState, useSyncExternalStore } from 'react';
-import { toast } from '@/components/ui/toast.ts';
+import { useEffect, useState } from 'react';
 import { type Draft, openDraft } from '@/lib/studio/draft.ts';
 import type { Kept } from '@/lib/studio/draft-box.ts';
+import { useNews } from './page-of.ts';
 import { goOn } from './travel.ts';
 import { isTrial } from './try/ids.ts';
-import { useKnown } from './use-known.ts';
 
 /** What the server hands a screen, so the page stands there at once. */
 export type Start = Kept;
@@ -41,33 +40,6 @@ export function useDraft(id: string, start: Start): Standing | null {
       });
     };
   }, [id, start]);
-  // What the draft has to say itself: a change that couldn't be kept, a photo that didn't arrive.
-  useEffect(
-    () => draft?.on((news) => news.what === 'says' && toast({ says: news.says, kind: 'wrong' })),
-    [draft],
-  );
+  useNews(draft);
   return draft;
-}
-
-const nothing = () => () => {};
-
-/** The page as it is now, for the screens beside the studio. */
-export function usePage(
-  id: string,
-  start: Start,
-): { draft: Standing | null; page: Page; files: Files } {
-  const draft = useDraft(id, start);
-  const listen = draft?.on ?? nothing;
-  const page = useSyncExternalStore(
-    listen,
-    () => draft?.page ?? start.page,
-    () => start.page,
-  );
-  const files = useSyncExternalStore(
-    listen,
-    () => draft?.files ?? start.files,
-    () => start.files,
-  );
-  useKnown(page);
-  return { draft, page, files };
 }

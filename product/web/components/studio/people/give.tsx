@@ -15,7 +15,8 @@ import { goingWords } from '@/content/words/studio-going.ts';
 import { linkWords } from '@/content/words/studio-links.ts';
 import { studioAt } from '../addresses.ts';
 import { ask, type Mine } from '../calls.ts';
-import { type Start, usePage } from '../open.ts';
+import type { Start } from '../open.ts';
+import { usePage } from '../page-of.ts';
 import { Quietly } from '../quietly.tsx';
 import { copyText, sendLink } from '../send.ts';
 import { Closed } from './closed.tsx';
@@ -36,7 +37,7 @@ export function Give({
   given: Mine['gift'] | null;
 }) {
   const router = useRouter();
-  const { draft, page, files } = usePage(id, start);
+  const { opened, page, files } = usePage(id, start);
 
   const gift = page.gift ?? { to: '', from: '' };
   const [from, setFrom] = useState(gift.from);
@@ -56,8 +57,9 @@ export function Give({
     setWrong('');
     const more = { ...(text.trim() ? { words: text.trim() } : {}), ...(day ? { day } : {}) };
     const now = { to: gift.to, from: from.trim(), ...more };
-    draft?.do([{ do: 'set', at: 'gift', to: now }], 'Wrote the words for the gift');
-    await draft?.sync();
+    const draft = await opened();
+    draft.do([{ do: 'set', at: 'gift', to: now }], 'Wrote the words for the gift');
+    await draft.sync();
     const answer = await ask('gift.make', { id, from: from.trim(), ...more });
     setWait(false);
     if (!answer.ok) return setWrong(answer.says || says.lost);
@@ -78,7 +80,7 @@ export function Give({
       </header>
       <main className={styles.main}>
         <div className={styles.closedSmall} aria-hidden="true">
-          <Closed page={{ ...page, gift: { ...gift, from } }} files={files} />
+          <Closed page={{ ...page, gift: { ...gift, from } }} files={files} small />
         </div>
         {link && !edits ? (
           <section className={styles.ready}>
