@@ -1,11 +1,11 @@
 import type { NextConfig } from 'next';
 import { currentEnvironment, studioEnabled } from './lib/env.ts';
+import { framesFrom } from './lib/players.ts';
 import { afterFilesRewrites } from './lib/routing/rewrites.ts';
 
 const securityHeaders = [
   { key: 'X-Content-Type-Options', value: 'nosniff' },
   { key: 'Referrer-Policy', value: 'strict-origin-when-cross-origin' },
-  { key: 'X-Frame-Options', value: 'DENY' },
   {
     key: 'Permissions-Policy',
     value: 'camera=(), microphone=(), geolocation=(), browsing-topics=()',
@@ -66,6 +66,23 @@ const config: NextConfig = {
       : securityHeaders;
     return [
       { source: '/:path*', headers },
+      // A later rule replaces an earlier one's header and a route can't take one away, so what elements and files must not have is
+      // never given to them (docs/design/embed.md, rule 7). No page of ours stands in a frame; elements do, sealed by their own policy.
+      {
+        source: '/((?!embed/).*)',
+        headers: [{ key: 'X-Frame-Options', value: 'DENY' }],
+      },
+      {
+        source: '/((?!embed/|files/).*)',
+        headers: [{ key: 'Content-Security-Policy', value: framesFrom }],
+      },
+      ...['/embed', '/files', '/link', '/gift', '/meet'].map((at) => ({
+        source: `${at}/:path*`,
+        headers: [
+          { key: 'Referrer-Policy', value: 'no-referrer' },
+          { key: 'X-Robots-Tag', value: 'noindex, nofollow' },
+        ],
+      })),
       ...(studioEnabled() ? [{ source: '/studio/:path*', headers: [studioPermissions] }] : []),
     ];
   },
