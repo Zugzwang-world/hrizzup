@@ -84,6 +84,15 @@ export function studioEnabled(env: Env = process.env): boolean {
 }
 
 /**
+ * Where the brain takes pages in and learns (docs/brain/design.md, section 5): on staging, and on production once the builder is there.
+ * A preview and this Mac work on staging's database with code nobody has merged yet, so there it only answers what it knows, and
+ * forgets.
+ */
+export function brainLearns(env: Env = process.env): boolean {
+  return studioEnabled(env) && ['staging', 'production'].includes(currentEnvironment(env));
+}
+
+/**
  * The origin every address a page's forms write begins with (docs/design/identity-machine.md, section 11.3, rule 6): the text
  * version, the structured labels, the API's answers and the `<link>`s of a page name their own addresses absolutely, from here and
  * never from the request, so a page's copy is the same for everyone who asks and an `X-Forwarded-Host` can't change it.

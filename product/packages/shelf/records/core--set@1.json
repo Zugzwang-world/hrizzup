@@ -1,0 +1,396 @@
+{
+ "key": "core/set",
+ "version": 1,
+ "plug": 1,
+ "name": "Set",
+ "says": "A mix, a radio programme or a playlist told as a story: the next song keeps coming nearer, each with the reason it is in.",
+ "group": "music",
+ "suits": [
+  "DJs",
+  "radio people",
+  "makers of playlists",
+  "record shops",
+  "bars and cafes"
+ ],
+ "job": [
+  "my music",
+  "what I love"
+ ],
+ "kind": "machine or screen",
+ "mood": [
+  "nostalgic",
+  "restless"
+ ],
+ "colour": [
+  "many"
+ ],
+ "goes": [
+  "music",
+  "night and sleep",
+  "friends"
+ ],
+ "loud": "loud",
+ "does": "Turn the dial, stop at a song and read why it is in",
+ "remix": "look",
+ "size": {
+  "narrow": 0.72,
+  "wide": 2.3,
+  "turn": 760,
+  "half": true
+ },
+ "front": {
+  "file": "front.html",
+  "tall": {
+   "phone": 860,
+   "laptop": 620
+  },
+  "least": 280
+ },
+ "full": {
+  "file": "full.html"
+ },
+ "still": {
+  "narrow": "still-narrow.avif",
+  "wide": "still-wide.avif",
+  "small": "still-small.avif",
+  "big": "still-big.webp"
+ },
+ "fill": {
+  "link": {
+   "kind": "link",
+   "ask": "Where is it? A link from Mixcloud, SoundCloud, YouTube or Spotify"
+  },
+  "sound": {
+   "kind": "file",
+   "ask": "Or put the recording in itself",
+   "of": "sound"
+  },
+  "songs": {
+   "kind": "list",
+   "ask": "The songs. Paste your tracklist the way it is, with times or without",
+   "max": 60,
+   "of": {
+    "kind": "group",
+    "fields": {
+     "word": {
+      "kind": "text",
+      "ask": "One word to find it by: a town, a person, a year. Left empty, the song’s own name stands there",
+      "max": 40
+     },
+     "name": {
+      "kind": "text",
+      "ask": "What is it called? Left empty, visitors can tell you",
+      "max": 120
+     },
+     "by": {
+      "kind": "text",
+      "ask": "Who is it by?",
+      "max": 120
+     },
+     "why": {
+      "kind": "long_text",
+      "ask": "Why is it in? Where did you first hear it, who is it for?",
+      "max": 900
+     },
+     "at": {
+      "kind": "text",
+      "ask": "When does it begin? Like 12:40, or set it by ear",
+      "max": 10
+     },
+     "picture": {
+      "kind": "file",
+      "ask": "Its cover, or any picture that belongs to it",
+      "of": "picture",
+      "from": "photos"
+     },
+     "colour": {
+      "kind": "colour",
+      "ask": "A colour of its own"
+     },
+     "link": {
+      "kind": "link",
+      "ask": "Its own link, if every song has one"
+     },
+     "long": {
+      "kind": "number",
+      "ask": "How long is it, in seconds? The player says it by itself",
+      "min": 0,
+      "max": 36000
+     }
+    }
+   }
+  },
+  "title": {
+   "kind": "text",
+   "ask": "What is it called?",
+   "max": 80
+  },
+  "when": {
+   "kind": "text",
+   "ask": "When or where is it on?",
+   "max": 80
+  },
+  "about": {
+   "kind": "long_text",
+   "ask": "Two or three lines about it",
+   "max": 600
+  },
+  "long": {
+   "kind": "number",
+   "ask": "How long is all of it, in seconds? The player says it by itself",
+   "min": 0,
+   "max": 86400
+  },
+  "marks": {
+   "kind": "long_text",
+   "ask": "Where each song begins. This keeps itself, so that a song hidden on a link is left out of the listening too",
+   "max": 2400
+  }
+ },
+ "look": {
+  "form": {
+   "kind": "choice",
+   "label": "What it is",
+   "options": [
+    {
+     "name": "dial",
+     "label": "A radio dial"
+    },
+    {
+     "name": "row",
+     "label": "Records in a row"
+    },
+    {
+     "name": "list",
+     "label": "A plain list"
+    }
+   ],
+   "default": "dial"
+  },
+  "letters": {
+   "kind": "choice",
+   "label": "Letters",
+   "options": [
+    {
+     "name": "dial",
+     "label": "Tall, from a radio"
+    },
+    {
+     "name": "swing",
+     "label": "With a swing"
+    },
+    {
+     "name": "wide",
+     "label": "Wide and heavy"
+    },
+    {
+     "name": "book",
+     "label": "From a book"
+    },
+    {
+     "name": "plain",
+     "label": "Plain"
+    }
+   ],
+   "default": "dial"
+  },
+  "big": {
+   "kind": "choice",
+   "label": "Written large",
+   "options": [
+    {
+     "name": "word",
+     "label": "Your word for it"
+    },
+    {
+     "name": "name",
+     "label": "The song"
+    },
+    {
+     "name": "by",
+     "label": "Who plays"
+    }
+   ],
+   "default": "word"
+  },
+  "caps": {
+   "kind": "boolean",
+   "label": "All capitals",
+   "default": false
+  },
+  "times": {
+   "kind": "boolean",
+   "label": "Show the times",
+   "default": true
+  },
+  "ground": {
+   "kind": "colour",
+   "label": "Behind it",
+   "default": "page",
+   "as": "ground"
+  },
+  "ink": {
+   "kind": "colour",
+   "label": "Words",
+   "default": "page",
+   "as": "ink"
+  },
+  "loud": {
+   "kind": "colour",
+   "label": "Needle and play",
+   "default": "page",
+   "as": "colour1"
+  },
+  "light": {
+   "kind": "choice",
+   "label": "Light in the dial",
+   "options": [
+    {
+     "name": "lit",
+     "label": "Bright"
+    },
+    {
+     "name": "soft",
+     "label": "Low"
+    },
+    {
+     "name": "none",
+     "label": "Off"
+    }
+   ],
+   "default": "lit"
+  },
+  "crackle": {
+   "kind": "boolean",
+   "label": "Crackle between stations",
+   "default": true
+  },
+  "cards": {
+   "kind": "choice",
+   "label": "Sleeves",
+   "options": [
+    {
+     "name": "each",
+     "label": "Each its own colour"
+    },
+    {
+     "name": "one",
+     "label": "All alike"
+    }
+   ],
+   "default": "each"
+  },
+  "card": {
+   "kind": "colour",
+   "label": "Colour of the sleeves",
+   "default": "page",
+   "as": "colour2"
+  },
+  "surface": {
+   "kind": "choice",
+   "label": "Sleeves are",
+   "options": [
+    {
+     "name": "card",
+     "label": "Card"
+    },
+    {
+     "name": "lacquer",
+     "label": "Lacquer"
+    }
+   ],
+   "default": "card"
+  },
+  "seen": {
+   "kind": "number",
+   "label": "Records you see",
+   "min": 3,
+   "max": 12,
+   "default": 9
+  }
+ },
+ "starts": [
+  "songs"
+ ],
+ "about": [
+  "fill.title",
+  "fill.when",
+  "fill.about",
+  "fill.songs.*.word",
+  "fill.songs.*.name",
+  "fill.songs.*.by",
+  "fill.songs.*.why"
+ ],
+ "players": [
+  "youtube",
+  "soundcloud",
+  "mixcloud",
+  "spotify"
+ ],
+ "recipes": [
+  {
+   "as": "songs",
+   "to": "songs",
+   "takes": "list",
+   "sorts": [
+    "songs"
+   ],
+   "least": 3,
+   "most": 60,
+   "map": {
+    "name": "name",
+    "why": "note",
+    "at": "when",
+    "picture": "picture",
+    "link": "link"
+   },
+   "long": {
+    "name": 120
+   }
+  },
+  {
+   "as": "sound",
+   "to": "sound",
+   "takes": "sound"
+  },
+  {
+   "as": "link",
+   "to": "link",
+   "takes": "link"
+  },
+  {
+   "as": "title",
+   "to": "title",
+   "takes": "text"
+  }
+ ],
+ "ideas": [
+  "Green glass with black print and a red needle, the light turned low",
+  "Every sleeve the same white card, the songs in heavy, wide letters",
+  "A plain list, black on yellow, all capitals",
+  "A wedding band lists the dances of the evening and what happened at each",
+  "A swimming teacher keeps the hour’s music, and which exercise goes with what",
+  "A grandson puts his grandfather’s ten songs in order of the years, with the towns"
+ ],
+ "why": "A playlist says what you like. This says why: people hear a song with your reason beside it, and the next one is already coming.",
+ "samples": [
+  "samples/one.json",
+  "samples/two.json"
+ ],
+ "example": "An example. The records were made between 1916 and 1924, and come from the Library of Congress. The tram driver is invented.",
+ "credits": [
+  {
+   "who": "National Jukebox, Library of Congress",
+   "url": "https://www.loc.gov/collections/national-jukebox/",
+   "note": "Ten recordings of 1916 to 1924 and the photographs of their labels, taken from the Internet Archive (loc-jukebox-16369, 25843, 30571, 18416, 17954, 20794, 63079, 64094, 66966, 70593). Cleaned a little, shortened and laid one after another by us",
+   "licence": "public domain"
+  },
+  {
+   "who": "Big Shoulders, Jost, Shrikhand, Bricolage Grotesque, Dela Gothic One, Literata",
+   "url": "https://fontsource.org/",
+   "note": "The letters",
+   "licence": "OFL 1.1"
+  }
+ ],
+ "bytes": 394640
+}

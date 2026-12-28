@@ -19,9 +19,11 @@ The independent engine that knows how pages are put together and offers the next
 
 - **The database's own schema `brain`:** one gate, one record a page under scrambled numbers, versions, strikes, and exact forgetting: after somebody leaves, the learner is handed the same bytes as if they had never been there. Attacked by a second reader and mended; 337 tests, seven of them with two sessions at once.
 
+- **The site's side:** `tellBrain` hands a published page's digest over inside the very transaction that publishes it; the learning runs in the background of ordinary reads, a stretch at a time; the builder asks for the living version through `brain.live`; `/console/brain` shows admins what was learnt, on what, with a switch, a strike and a way back. Nothing is learnt until publishing calls `tellBrain` (lane A).
+
 ## Doing
 
-- The site's side with the daily run and the console page (built), sorting something new (built): next pull requests.
+- Sorting something new (built), better ideas and the proof: next pull requests.
 
 ## Next
 
@@ -49,6 +51,10 @@ The independent engine that knows how pages are put together and offers the next
 
 - A publish, a takedown and a deletion never wait more than about half a second for the brain, and never fail because of it. What it couldn't do at once it writes down and does first next time.
 - The brain's tidy is its own hourly job, so nothing of somebody who left stays longer than a day.
+
+- Only staging and production learn. A preview shares staging's database and may only make the brain forget, never teach it.
+- A page taken off the web leaves a mark that it was cleared, so a publish that arrives late can't bring it back.
+- The learning goes in stretches of a few seconds and picks up where it stopped, so no request ever waits for a whole run.
 
 ## Open
 

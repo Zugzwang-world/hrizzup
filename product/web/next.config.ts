@@ -54,6 +54,8 @@ const config: NextConfig = {
   poweredByHeader: false,
   reactStrictMode: true,
   typedRoutes: true,
+  // `import text from '….md?raw'`: the file's text, put into the build (Vitest reads the same line the same way).
+  turbopack: { rules: { '*.md': { condition: { query: '?raw' }, type: 'text' } } },
   // No cached page outlives an hour (docs/design/pages.md, section 3.1). It changes only the routes that set a numeric
   // `revalidate`, which today are the identity pages (their `revalidate` is 3600), and it is also the longest any copy may
   // stay stale after a purge fails.

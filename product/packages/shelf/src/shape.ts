@@ -6,6 +6,11 @@ import { type ElementRecord, type Field, SORTS, TURNS } from './types.ts';
 const word = z.string().max(80);
 const name = z.string().regex(/^[a-zA-Z][\w-]{0,40}$/);
 const at = z.string().regex(/^[a-zA-Z][\w-]*(\/[a-zA-Z][\w-]*)?$/);
+/** One path, or several with a bar between them where any of them is enough. */
+const start = z
+  .string()
+  .max(200)
+  .refine((some) => some.split('|').every((one) => at.safeParse(one).success));
 const json = z.json();
 const value = z.union([z.string().max(80), z.number(), z.boolean()]);
 
@@ -111,7 +116,7 @@ export const RecordShape = z.strictObject({
   says: z.string().min(1).max(160),
   fill: z.record(name, FieldShape),
   look: z.record(name, FieldShape),
-  starts: z.array(at),
+  starts: z.array(start),
   about: z.array(z.string().max(120)),
   plug: z.literal(1).optional(),
   small: z.literal(true).optional(),
@@ -164,6 +169,17 @@ export const RecordShape = z.strictObject({
   ideas: z.array(z.string().max(300)).optional(),
   why: z.string().max(400).optional(),
   samples: z.array(word).optional(),
+  example: z.string().max(160).optional(),
+  credits: z
+    .array(
+      z.strictObject({
+        who: z.string().min(1).max(200),
+        url: z.url(),
+        note: z.string().max(1200).optional(),
+        licence: z.string().min(1).max(120),
+      }),
+    )
+    .optional(),
   bytes: z.number().int().positive().optional(),
 });
 

@@ -2,6 +2,14 @@
 type Load = () => Promise<{ default: unknown }>;
 
 export const loads: { readonly [name: string]: Load } = {
+  'core/casestudy@1': () => import('../../records/core--casestudy@1.json'),
+  'core/lookbook@1': () => import('../../records/core--lookbook@1.json'),
+  'core/photostory@1': () => import('../../records/core--photostory@1.json'),
+  'core/recipe@1': () => import('../../records/core--recipe@1.json'),
+  'core/release@1': () => import('../../records/core--release@1.json'),
+  'core/set@1': () => import('../../records/core--set@1.json'),
+  'core/shelf@1': () => import('../../records/core--shelf@1.json'),
+  'core/window@1': () => import('../../records/core--window@1.json'),
   'small/apply-here@1': () => import('../../records/small--apply-here@1.json'),
   'small/ask-for-the-drawer@1': () => import('../../records/small--ask-for-the-drawer@1.json'),
   'small/ask-me-who@1': () => import('../../records/small--ask-me-who@1.json'),

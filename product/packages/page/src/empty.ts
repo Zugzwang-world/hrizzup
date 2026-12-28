@@ -48,7 +48,10 @@ export function isEmpty(page: Page, thing: Thing, shelf: Records): boolean {
   const record = recordOf(thing, shelf);
   if (!record?.starts?.length) return false;
   const fill = resolve(page, thing, record);
-  return record.starts.some((path) => every(fill, partsIn(path)).every(holdsNothing));
+  // "titles|items": either of them is enough
+  return record.starts.some((either) =>
+    either.split('|').every((path) => every(fill, partsIn(path)).every(holdsNothing)),
+  );
 }
 
 /** The page as it can be published: without the things that are still empty. */

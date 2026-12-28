@@ -1,5 +1,13 @@
 import { randomBytes } from 'node:crypto';
-import { fileFactsSchema, fileId, linkId, type Op, pageId, thingId } from '@hrizzup/page';
+import {
+  factsSchema,
+  fileFactsSchema,
+  fileId,
+  linkId,
+  type Op,
+  pageId,
+  thingId,
+} from '@hrizzup/page';
 import { waitUntil } from '@vercel/functions';
 import { z } from 'zod';
 import {
@@ -14,10 +22,14 @@ import {
 } from '../../door/invite.ts';
 import { readBack, textFor } from '../../door/paste.ts';
 import { byOwner, changed, ended } from '../../door/record.ts';
+import { LASTS_MS, readLink, readText } from '../../reader/read.ts';
 import { allow, type Often } from '../allow.ts';
 import { FILE_BYTES, type Looked, look, type Place } from '../files.ts';
 import { codeAt, type Quick } from '../quick.ts';
+import { asRefusal, keepPictures } from '../reading.ts';
 import { isNotHere, Refusal } from '../refusal.ts';
+import { signature } from '../secret.ts';
+import type { Me } from '../store.ts';
 import { sweep } from '../sweep.ts';
 import { define, later } from './define.ts';
 
@@ -28,16 +40,24 @@ const moment = z.string();
 const none = z.strictObject({});
 /** The time their browser runs on, such as Europe/London: what their AI writes down as opening hours is meant in it. */
 const zone = z.string().max(60).optional();
+const address = z.string().min(1).max(2000);
 /** The page a file is for, or null while there is none yet: photographs come before the page on the way in. */
 const forPage = pageId.nullable();
 
 /** Far more than anybody sends by hand; a machine that sends files without end stops here. */
 const FILES_OFTEN = { most: 300, seconds: 600 };
+/** Somebody else's server answers each one. */
+const READS_OFTEN = { most: 20, seconds: 3600, mustCount: true } as const;
 async function notTooOften(purpose: string, from: string, often: Often) {
-  const { allowed } = await allow(purpose, from, often);
-  if (!allowed)
-    throw new Refusal('slow-down', 'That was a lot at once. Try again in a few minutes.');
+  const answer = await allow(purpose, from, often);
+  if (answer.allowed) return;
+  const minutes = Math.ceil(answer.retryAfterSeconds / 60);
+  const when = minutes > 1 ? `${minutes} minutes` : 'a minute';
+  throw new Refusal('slow-down', `That was a lot at once. Try again in ${when}.`);
 }
+/** Whoever is signed in counts for themselves: in a café, or on a phone's network, hundreds share one address. */
+const whoAsks = ({ me, from }: { me: Me; from: string }): string =>
+  me.account ? signature('person', me.account).toString('base64url').slice(0, 32) : from;
 
 /** Without Redis nobody can come in. */
 function needed(quick: Quick | null): Quick {
@@ -45,6 +65,7 @@ function needed(quick: Quick | null): Quick {
   return quick;
 }
 
+const NO_PICTURE = "We couldn't fetch this picture. Save it, then add it like a photo of yours.";
 const ITS_PAGE_BEGAN = 'Your photo is nearly there. One more moment.';
 const away = ({ objects }: Place, looked: Looked) =>
   Promise.all(looked.objects.map((object) => objects.remove(object)));
@@ -122,18 +143,53 @@ export const g = {
     },
   }),
 
-  'read.link': later(
-    'owner',
-    z.strictObject({ id, to: z.string().max(2000) }),
-    z.object({
+  /**
+   * A public address, read for its owner: a song, a film, something for sale, a place. They see all of it and tap what is right; until
+   * then nothing of it is on the page. Its pictures are files already, ready to be named by a step.
+   */
+  'read.link': define({
+    may: 'owner',
+    in: z.strictObject({ id, to: address }),
+    out: z.object({
       sort: z.enum(['song', 'film', 'shop', 'place', 'words', 'picture']),
+      /** The address to keep. */
+      to: z.string(),
       title: z.string(),
       by: z.string().optional(),
       words: z.string().optional(),
-      pictures: z.array(z.string()),
+      /** Who plays it on the page, after a tap: "Spotify". */
       player: z.string().optional(),
+      price: z.string().optional(),
+      place: factsSchema.shape.place,
+      phone: factsSchema.shape.phone,
+      /** Seven days from Monday, as `facts.hours.week`. Whose clock it is, the page doesn't say. */
+      week: z.array(z.array(z.tuple([z.string(), z.string()]))).optional(),
+      pictures: z.array(fileFactsSchema),
     }),
-  ),
+    async run({ store, me, files, from }, { id: page, to }) {
+      await notTooOften('studio-reads', whoAsks({ me, from }), READS_OFTEN);
+      const ends = Date.now() + LASTS_MS;
+      const read = await readLink(to, ends).catch((error) => {
+        throw asRefusal(error);
+      });
+      const pictures = files ? await keepPictures({ store, me, files }, page, read, ends) : [];
+      if (read.sort === 'picture' && pictures.length === 0) throw new Refusal('locked', NO_PICTURE);
+      return { ...read, pictures };
+    },
+  }),
+
+  /** What stands at a public address, as it was written there: for an element that makes something of it. */
+  'read.text': define({
+    may: 'owner',
+    in: z.strictObject({ id, to: address }),
+    out: z.object({ to: z.string(), sort: z.enum(['page', 'data', 'words']), body: z.string() }),
+    async run({ me, from }, { to }) {
+      await notTooOften('studio-reads', whoAsks({ me, from }), READS_OFTEN);
+      return readText(to).catch((error) => {
+        throw asRefusal(error);
+      });
+    },
+  }),
 
   'stills.want': later(
     'owner',

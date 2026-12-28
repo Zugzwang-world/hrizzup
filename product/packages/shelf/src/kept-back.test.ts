@@ -10,13 +10,17 @@ const all = records as readonly ElementRecord[];
 const ASKS = {
   prices: /\b(?:costs?|prices?|paid|how much)\b/i,
   reach:
-    /\b(?:tele)?phone number\b|\btelephone\b|\bring\?|\bmay ring\b|\bto call\b|\bwrite to them\b|\bnumber or address\b|\bfind you\?|\bwhatsapp\b|\be-?mail\b/i,
+    /\b(?:tele)?phone number\b|\btelephone\b|\bring\?|\bmay ring\b|\bto call\b|\bwrite to them\b|\bnumber or address\b|\bfind you\?|\bwhatsapp\b|\be-?mail\b|\bwhere is it\?$|\bon a map\b|\bhow does one get in\b/i,
 };
 /** Sounds like one and isn't. */
 const ISNT: readonly string[] = [
+  'core/lookbook sizes/*/is',
   'small/eleven-left words/free',
   'small/for-how-many needs/*/much',
   'small/for-how-many recipes/*/needs/*/much',
+  // other people's places, not the owner's own
+  'small/still-dripping friends/*/to',
+  'small/the-map-i-draw places/*/link',
   'small/the-sampler words/unpaid',
   'small/will-it-fit numbers/split',
 ];

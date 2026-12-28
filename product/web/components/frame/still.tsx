@@ -16,6 +16,8 @@ export type StandingProps = {
   view?: 'front' | 'full';
   /** The photograph of this very thing. Without one, the element's own still from the shelf stands in. */
   still?: string | null | undefined;
+  /** What stands there in place of a photograph (`aheadOf`). */
+  ahead?: ReactNode;
   /** On the first screen: its still is asked for at once. */
   first?: boolean | undefined;
   /** It fills its band instead of bringing its own height. */
@@ -32,7 +34,7 @@ export type StandingProps = {
  * script, so a page seen through a window can be drawn by the server alone. What runs lies over it, as `children`.
  */
 export function Standing(props: StandingProps) {
-  const { record, page, view = 'front', still, first, touch, base, box, children } = props;
+  const { record, page, view = 'front', still, first, touch, base, box, children, ahead } = props;
   const [, paper, ink] = page.look.colours;
   const { size = {}, front } = record;
   const turn = size.turn ?? TURN;
@@ -55,16 +57,20 @@ export function Standing(props: StandingProps) {
       : {}),
   } as CSSProperties;
 
+  const photo = (turn: number) => (view === 'full' ? null : (still ?? stillAt(record, turn, base)));
+
   return (
     <div className={classes.filter(Boolean).join(' ')} style={style} data-is={record.key}>
       <div className={`${css.box} ${css[`turn${turn}`] ?? ''}`} ref={box}>
-        <Still
-          name={record.name}
-          narrow={view === 'full' ? null : (still ?? stillAt(record, 0, base))}
-          wide={view === 'full' ? null : (still ?? stillAt(record, turn, base))}
-          colours={{ background: paper, color: readableOn(paper, ink) }}
-          {...{ turn, first }}
-        />
+        {ahead ?? (
+          <Still
+            name={record.name}
+            narrow={photo(0)}
+            wide={photo(turn)}
+            colours={{ background: paper, color: readableOn(paper, ink) }}
+            {...{ turn, first }}
+          />
+        )}
         {children}
       </div>
     </div>
@@ -72,7 +78,7 @@ export function Standing(props: StandingProps) {
 }
 
 /** The page's own ink where it can be read on this paper, otherwise black or white. */
-function readableOn(paper: string, ink: string): string {
+export function readableOn(paper: string, ink: string): string {
   // a colour nobody can work with is no reason to lose the page
   if (![paper, ink].every((one) => /^#[0-9a-f]{6}$/i.test(one))) return ink;
   const reads = (colour: string) => contrast(colour as Hex, paper as Hex) >= READABLE;

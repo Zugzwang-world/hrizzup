@@ -65,7 +65,7 @@ export function Alive({ record, page }: { record: ElementRecord; page: Page }) {
         } as CSSProperties
       }
     >
-      <Frame record={record} onReady={ask} {...(mine ?? { page, thing })} />
+      <Frame example record={record} onReady={ask} {...(mine ?? { page, thing })} />
     </div>
   );
 }

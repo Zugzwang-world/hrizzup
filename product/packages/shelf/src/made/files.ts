@@ -2,6 +2,15 @@
 type Load = () => Promise<{ default: unknown }>;
 
 export const files: { readonly [name: string]: Load } = {
+  'core/casestudy@1': () => import('../../files/core--casestudy@1.json'),
+  'core/lookbook@1': () => import('../../files/core--lookbook@1.json'),
+  'core/photostory@1': () => import('../../files/core--photostory@1.json'),
+  'core/recipe@1': () => import('../../files/core--recipe@1.json'),
+  'core/release@1': () => import('../../files/core--release@1.json'),
+  'core/set@1': () => import('../../files/core--set@1.json'),
+  'core/shelf@1': () => import('../../files/core--shelf@1.json'),
+  'core/window@1': () => import('../../files/core--window@1.json'),
+  'kit/core@1': () => import('../../files/kit--core@1.json'),
   'kit/small@1': () => import('../../files/kit--small@1.json'),
   'small/apply-here@1': () => import('../../files/small--apply-here@1.json'),
   'small/ask-for-the-drawer@1': () => import('../../files/small--ask-for-the-drawer@1.json'),

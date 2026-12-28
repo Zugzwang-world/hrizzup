@@ -10,9 +10,11 @@ import {
 } from '@hrizzup/page';
 import type { ElementRecord } from '@hrizzup/shelf';
 import { type Ref, useEffect, useImperativeHandle, useRef } from 'react';
+import { aheadOf } from './ahead.tsx';
 import type { Now, Spot } from './door.ts';
 import css from './frame.module.css';
 import { type LiveTo, live } from './live.ts';
+import { lookOf } from './look.ts';
 import { Standing } from './still.tsx';
 import { handOver } from './take.ts';
 
@@ -37,6 +39,8 @@ export type FrameProps = Omit<LiveTo, 'onTake'> & {
   awake?: boolean;
   /** The photograph of this very thing. Without one, the element's own still from the shelf stands in. */
   still?: string | null;
+  /** In the marketplace: it stands there with its own photograph, though a core element's shows an invented owner's things. */
+  example?: boolean;
   /** On the first screen: its still is asked for at once. */
   first?: boolean;
   /** It fills its band instead of bringing its own height. */
@@ -61,7 +65,8 @@ export function Frame(props: FrameProps) {
 
   const filled = resolve(page, thing, record);
   const fill = isObject(filled) ? filled : {};
-  const look = isObject(thing.look) ? thing.look : {};
+  const chosen = isObject(thing.look) ? thing.look : {};
+  const look = lookOf(record, chosen);
   const [ground, , ink] = page.look.colours;
   const zone = page.facts.hours?.zone;
   const now: Now = {
@@ -159,8 +164,12 @@ export function Frame(props: FrameProps) {
     first: (on) => running.current?.eager(on),
   }));
 
+  const ahead = props.example ? undefined : aheadOf({ record, page, fill, files, still, first });
   return (
-    <Standing {...{ record, page, view, still, first, touch, base, box }} fills={props.fills}>
+    <Standing
+      {...{ record, page, view, still, first, touch, base, box, ahead }}
+      fills={props.fills}
+    >
       <div className={css.host} ref={host} />
     </Standing>
   );
