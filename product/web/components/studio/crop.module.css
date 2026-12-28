@@ -1,0 +1,41 @@
+.crop {
+  display: grid;
+  gap: 16px;
+}
+
+.crop p {
+  margin: 0 0 -8px;
+  font-size: 0.9375rem;
+  font-weight: 600;
+}
+
+.frame {
+  width: min(100%, 15rem);
+  overflow: hidden;
+  background: var(--tray);
+  cursor: grab;
+  touch-action: none;
+  -webkit-user-select: none;
+  user-select: none;
+}
+
+.frame[data-round] {
+  border-radius: 50%;
+}
+
+.frame:active {
+  cursor: grabbing;
+}
+
+.frame:focus-visible {
+  outline: 2px solid var(--ink);
+  outline-offset: 3px;
+}
+
+.frame img {
+  display: block;
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+  pointer-events: none;
+}

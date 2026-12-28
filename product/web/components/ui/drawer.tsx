@@ -40,7 +40,9 @@ export function Drawer({
   const pull = useRef<{ y: number; at: number } | null>(null);
   const pressedOutside = useRef(false);
 
-  // Its insides stay until it has slid away.
+  // Its insides stay as they were until it has slid away.
+  const inside = useRef({ title, children });
+  if (open) inside.current = { title, children };
   useEffect(() => {
     if (open) {
       setKept(true);
@@ -163,10 +165,10 @@ export function Drawer({
             onPointerUp={letGo}
             onPointerCancel={letGo}
           >
-            <h2 id={heading}>{title}</h2>
+            <h2 id={heading}>{inside.current.title}</h2>
             <IconButton label="Close" icon={<Icon name="close" />} onClick={onClose} />
           </header>
-          <div className={styles.drawerBody}>{children}</div>
+          <div className={styles.drawerBody}>{inside.current.children}</div>
           {foot && <footer className={styles.drawerFoot}>{foot}</footer>}
         </div>
       )}

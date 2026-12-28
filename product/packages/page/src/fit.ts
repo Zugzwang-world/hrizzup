@@ -51,6 +51,21 @@ const warns = (code: FitCode, says: string, id?: string): Fit => ({
  * for `faint` and `heavy`, which need a picture or a scale, call the functions of the same name with what was measured.
  */
 function check(page: unknown, shelf: Records, screen: Screen = {}): Fit[] {
+  const found = faults(page, shelf, screen);
+  if (!pageSchema.safeParse(page).success) return found;
+  const good = page as Page;
+  return [
+    ...found,
+    ...good.things
+      .filter((thing) => isEmpty(good, thing, shelf))
+      .map((thing) => emptyFit(thing, shelf)),
+    ...covered(good, shelf),
+    ...small(screen.words),
+  ];
+}
+
+/** The part of the check where something can stop a step. It runs with every step, so nothing slow belongs here. */
+function faults(page: unknown, shelf: Records, screen: Screen): Fit[] {
   const read = pageSchema.safeParse(page);
   if (!read.success) return shapeOf(page, read.error.issues);
   const good = page as Page;
@@ -60,19 +75,14 @@ function check(page: unknown, shelf: Records, screen: Screen = {}): Fit[] {
     ...gone(good, shelf, screen),
     ...good.things.flatMap((thing) => fields(thing, shelf)),
     ...(screen.was ? locked(screen.was, good, screen.by) : []),
-    ...good.things
-      .filter((thing) => isEmpty(good, thing, shelf))
-      .map((thing) => emptyFit(thing, shelf)),
-    ...covered(good, shelf),
-    ...small(screen.words),
   ];
 }
 
 /** Only what stops, and only what the change brought: a page that already had a fault can still be worked on. */
 export function newStops(was: Page, now: unknown, shelf: Records, screen: Screen = {}): Fit[] {
-  const found = check(now, shelf, { ...screen, was }).filter((one) => one.stop);
+  const found = faults(now, shelf, { ...screen, was }).filter((one) => one.stop);
   if (found.length === 0) return [];
-  const had = check(was, shelf, { files: screen.files }).filter((one) => one.stop);
+  const had = faults(was, shelf, { files: screen.files }).filter((one) => one.stop);
   return found.filter((one) => !had.some((old) => old.code === one.code && old.says === one.says));
 }
 

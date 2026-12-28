@@ -92,7 +92,9 @@
     position: sticky;
     z-index: 2;
     top: 0;
-    background: var(--on);
+    /* The page's own ground, its grain too. */
+    background: inherit;
+    background-blend-mode: inherit;
   }
 }
 .hz-rooms ul {
@@ -533,12 +535,12 @@ html:has(.hz-large[open]) {
 .hz-title[data-made] {
   position: relative;
 }
-.hz-title[data-made] > [data-field]:not([contenteditable]) {
+.hz-title[data-made] > :is(h1, h2)[data-field]:not([contenteditable]) {
   position: absolute;
   inset: 0;
   opacity: 0;
 }
-.hz-title[data-made]:has(> [contenteditable]) > .hz-drawn {
+.hz-title[data-made]:has(> :is(h1, h2)[contenteditable]) > .hz-drawn {
   display: none;
 }
 
