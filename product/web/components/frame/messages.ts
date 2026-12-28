@@ -9,9 +9,20 @@ const ref = z.optional(z.union([z.string().check(z.maxLength(80)), z.number()]))
 const short = (most: number) => z.string().check(z.maxLength(most));
 const box = z.tuple([z.number(), z.number(), z.number(), z.number()]);
 
+/** A further page of this page, by its word. */
+const room = z.string().check(z.regex(/^[a-z0-9-]{1,40}$/));
+/**
+ * A place inside the element, such as `track/3`: it becomes the end of the page's own address, so nothing that could lead out of
+ * there (`..`, `//`, a scheme, a question mark, anything escaped).
+ */
+const place = short(200).check(
+  z.regex(/^(?!\/)(?![a-z][a-z0-9+.-]*:)(?!.*(?:\.\.|\/\/))[^\\%?#\p{Cc}]*$/iu),
+);
+
 export const About = z.object({
   id: z.optional(z.union([short(120), z.number()])),
   title: z.optional(short(200)),
+  /** The id of one of the person's files, or a picture in the element's own folder; the door lets no other through. */
   picture: z.optional(short(2000)),
   /** A first draft of the message, from what the visitor did ("One white, for Amina"). The visitor reads and sends it. */
   words: z.optional(short(500)),
@@ -22,9 +33,9 @@ export const FromElement = z.discriminatedUnion('do', [
   z.object({ do: z.literal('ready') }),
   z.object({ do: z.literal('broken'), why: z.optional(short(200)) }),
   z.object({ do: z.literal('size'), tall: z.number() }),
-  z.object({ do: z.literal('open'), at: z.optional(short(200)) }),
-  z.object({ do: z.literal('at'), at: short(200), title: z.optional(short(200)) }),
-  z.object({ do: z.literal('go'), to: short(200) }),
+  z.object({ do: z.literal('open'), at: z.optional(place) }),
+  z.object({ do: z.literal('at'), at: place, title: z.optional(short(200)) }),
+  z.object({ do: z.literal('go'), to: room }),
   z.object({ do: z.literal('ask'), about: About }),
   z.object({ do: z.literal('doc'), ref, id: short(40) }),
   z.object({ do: z.literal('sound'), on: z.boolean() }),
@@ -66,6 +77,5 @@ export const Hello = z.object({ hz: z.literal(1), do: z.literal('hello') });
 /** Why something was refused, for an element to say in its own voice. */
 export type Why = 'too-big' | 'not-allowed' | 'not-found' | 'busy' | 'full';
 
-/** What a visitor may be handed by a page: never something that runs. */
-export const HANDED = /\.(pdf|png|jpe?g|webp|mp3|wav|gpx|json|txt|csv|ics|glb|svg)$/i;
+/** The most one file may weigh, given or taken. */
 export const HAND_LIMIT = 20 * 1024 * 1024;

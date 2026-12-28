@@ -1,32 +1,36 @@
 'use client';
 
-import { type ElementRecord, type Json, stillAt } from '@hrizzup/shelf';
+import { contrast, type Hex, READABLE } from '@hrizzup/core';
+import {
+  type FileFacts,
+  type Files,
+  isObject,
+  type Page,
+  resolve,
+  type Thing,
+} from '@hrizzup/page';
+import { type ElementRecord, stillAt } from '@hrizzup/shelf';
 import { type CSSProperties, type Ref, useEffect, useImperativeHandle, useRef } from 'react';
-import type { FrameFile, Now, Spot } from './door.ts';
-import { type FramePage, finished } from './finished.ts';
+import { preload } from 'react-dom';
+import type { Now, Spot } from './door.ts';
 import css from './frame.module.css';
 import { type LiveTo, live } from './live.ts';
 import { handOver } from './take.ts';
 
-export type FrameThing = {
-  readonly id: string;
-  readonly fill?: Json;
-  readonly look?: Json;
-};
-
 export type FrameHandle = {
   /** Which of the person's things lies under this point (in the frame's own pixels)? */
   spot(x: number, y: number): Promise<Spot | null>;
-  /** Wake this one before the others. */
+  /** Wake this one before the others, as soon as it is near. */
   first(on: boolean): void;
 };
 
 export type FrameProps = Omit<LiveTo, 'onTake'> & {
-  thing: FrameThing;
-  page: FramePage;
+  thing: Thing;
+  page: Page;
   record: ElementRecord;
-  files?: { readonly [id: string]: FrameFile };
-  docs?: { readonly [id: string]: { readonly bytes: number } };
+  files?: Files;
+  docs?: Now['docs'];
+  /** Whose page it is: `hrizzup.com/<handle>`. */
   handle?: string;
   mode?: 'show' | 'edit' | 'still';
   view?: 'front' | 'full';
@@ -40,6 +44,7 @@ export type FrameProps = Omit<LiveTo, 'onTake'> & {
   fills?: boolean;
   /** May it be touched? In the studio a touch usually means the page, not the element. */
   touch?: boolean;
+  /** In the full view: the place in it that the address names. */
   at?: string;
   /** Where elements are served; only a test bench says so. */
   base?: string;
@@ -48,6 +53,7 @@ export type FrameProps = Omit<LiveTo, 'onTake'> & {
 
 const NARROW = 0.6;
 const WIDE = 1.778;
+const TURN = 640;
 
 /** One element on a page: its still first, then itself, in a sealed frame. */
 export function Frame(props: FrameProps) {
@@ -58,26 +64,35 @@ export function Frame(props: FrameProps) {
   const latest = useRef(props);
   latest.current = props;
 
-  const fill = finished(page, thing.fill, record);
-  const [ground = '#ffffff', , ink = '#111111'] = page.look.colours;
-  const used = filesIn([fill, thing.look], files);
+  const filled = resolve(page, thing, record);
+  const fill = isObject(filled) ? filled : {};
+  const look = isObject(thing.look) ? thing.look : {};
+  const [ground, paper, ink] = page.look.colours;
+  const zone = page.facts.hours?.zone;
   const now: Now = {
     fill,
-    look: (thing.look ?? {}) as Now['look'],
-    files: used,
+    look,
+    files: filesIn([fill, look], files),
     page: {
       light: page.look.light,
       ground,
       ink,
       colours: page.look.colours,
-      hand: page.look.hand ?? '',
+      hand: page.look.hand,
     },
+    who: {
+      name: page.name,
+      ...(props.handle ? { handle: props.handle } : {}),
+      ...(zone ? { zone } : {}),
+    },
+    docs: props.docs ?? {},
   };
   const sign = JSON.stringify(now);
   const shown = useRef(sign);
   const awake = props.awake !== false;
+  const touch = props.touch ?? mode === 'show';
 
-  // biome-ignore lint/correctness/useExhaustiveDependencies: what changes while it runs goes in through `now`, below
+  // biome-ignore lint/correctness/useExhaustiveDependencies: only another element, or another way of showing it, starts it anew; what changes while it runs goes in below
   useEffect(() => {
     if (!awake || !host.current) return;
     const call = () => latest.current;
@@ -85,16 +100,11 @@ export function Frame(props: FrameProps) {
       host.current,
       JSON.parse(sign) as Now,
       {
-        thing: thing.id,
         record,
         mode,
         view,
-        who: {
-          name: page.name,
-          ...(props.handle ? { handle: props.handle } : {}),
-          ...(page.facts?.hours?.zone ? { zone: page.facts.hours.zone } : {}),
-        },
-        ...(props.docs ? { docs: props.docs } : {}),
+        touch,
+        kept: { page: props.handle ?? page.name, thing: thing.id, element: record.key },
         ...(props.at ? { at: props.at } : {}),
         ...(base ? { base } : {}),
         look: { frame: css.live ?? '' },
@@ -103,7 +113,7 @@ export function Frame(props: FrameProps) {
         onReady: () => call().onReady?.(),
         onLive: (on) => {
           if (on) box.current?.setAttribute('data-live', '');
-          else box.current?.removeAttribute('data-live');
+          else asStill(box.current);
           call().onLive?.(on);
         },
         onSize: (tall) => {
@@ -133,18 +143,21 @@ export function Frame(props: FrameProps) {
     );
     shown.current = sign;
     running.current = one;
+    const stood = box.current;
     return () => {
       running.current = null;
       one.end();
-      box.current?.removeAttribute('data-live');
+      asStill(stood);
     };
-  }, [awake, record, mode, view, thing.id, base]);
+  }, [awake, record.key, record.version, mode, view, thing.id, base]);
 
   useEffect(() => {
     if (shown.current === sign) return;
     shown.current = sign;
     running.current?.now(JSON.parse(sign) as Now);
   }, [sign]);
+  useEffect(() => running.current?.at(props.at ?? ''), [props.at]);
+  useEffect(() => running.current?.touch(touch), [touch]);
 
   useImperativeHandle(props.ref, () => ({
     spot: (x, y) => running.current?.spot(x, y) ?? Promise.resolve(null),
@@ -152,14 +165,16 @@ export function Frame(props: FrameProps) {
   }));
 
   const { size = {}, front } = record;
-  const turn = `turn${size.turn ?? 640}` as keyof typeof css;
-  const says = !record.small || size.page === true;
+  const turn = size.turn ?? TURN;
+  const fills = props.fills || view === 'full';
+  /** It says how tall it is, unless it fills its band or the whole window. */
+  const says = !fills && (!record.small || size.page === true);
   const classes = [
     css.holder,
     says && css.says,
     record.clear && css.clear,
-    (props.fills || view === 'full') && css.fills,
-    (props.touch ?? mode === 'show') && css.touch,
+    fills && css.fills,
+    touch && css.touch,
   ];
   const style = {
     '--narrow': size.narrow ?? NARROW,
@@ -169,45 +184,97 @@ export function Frame(props: FrameProps) {
       ? { '--tall-phone': `${front.tall.phone}px`, '--tall-laptop': `${front.tall.laptop}px` }
       : {}),
   } as CSSProperties;
-  const narrow = still ?? stillAt(record, 0, base);
-  const wide = still ? null : stillAt(record, 4000, base);
-  const loading = first ? 'eager' : 'lazy';
 
   return (
     <div className={classes.filter(Boolean).join(' ')} style={style} data-is={record.key}>
-      <div className={`${css.box} ${css[turn] ?? ''}`} ref={box}>
-        {narrow && view === 'front' ? (
-          // The still is one of ours, made in the sizes it is shown in, so the image service has nothing to add.
-          // biome-ignore lint/performance/noImgElement: see above
-          <img
-            className={`${css.still} ${wide && wide !== narrow ? css.onlyNarrow : ''}`}
-            src={narrow}
-            alt={record.name}
-            loading={loading}
-            decoding="async"
-            {...(first ? { fetchPriority: 'high' as const } : {})}
-          />
-        ) : null}
-        {wide && wide !== narrow && view === 'front' ? (
-          // biome-ignore lint/performance/noImgElement: see above
-          <img
-            className={`${css.still} ${css.onlyWide}`}
-            src={wide}
-            alt={record.name}
-            loading="lazy"
-            decoding="async"
-          />
-        ) : null}
+      <div className={`${css.box} ${css[`turn${turn}`] ?? ''}`} ref={box}>
+        <Still
+          name={record.name}
+          narrow={view === 'full' ? null : (still ?? stillAt(record, 0, base))}
+          wide={view === 'full' ? null : (still ?? stillAt(record, turn, base))}
+          colours={{ background: paper, color: readableOn(paper, ink) }}
+          {...{ turn, first }}
+        />
         <div className={css.host} ref={host} />
       </div>
     </div>
   );
 }
 
+/** Back to the still: nothing of the element is left, not even the height it asked for. */
+function asStill(box: HTMLElement | null) {
+  box?.removeAttribute('data-live');
+  box?.style.removeProperty('--tall-now');
+}
+
+type StillProps = {
+  name: string;
+  narrow: string | null;
+  wide: string | null;
+  colours: { background: string; color: string };
+  turn: number;
+  first?: boolean | undefined;
+};
+
+/**
+ * What stands there before the element does, and without any script: its photograph, or, when there is none, its name on the page's
+ * own paper. Stills are ours, made in the sizes they are shown in, so the image service has nothing to add.
+ */
+function Still({ name, narrow, wide, colours, turn, first }: StillProps) {
+  if (!narrow) {
+    return (
+      <p className={css.stand} style={colours}>
+        {name}
+      </p>
+    );
+  }
+  const now = first ? { fetchPriority: 'high' as const } : {};
+  if (!wide || wide === narrow) {
+    return (
+      // biome-ignore lint/performance/noImgElement: see above
+      <img
+        className={css.still}
+        src={narrow}
+        alt={name}
+        loading={first ? 'eager' : 'lazy'}
+        decoding="async"
+        {...now}
+      />
+    );
+  }
+  // Which of the two shows hangs on the box, which only the styles know, and a browser fetches a lazy one only when it shows. On the
+  // first screen the window's width tells it early enough.
+  if (first) {
+    const early = { as: 'image', fetchPriority: 'high' } as const;
+    preload(narrow, { ...early, media: `(max-width: ${turn - 0.02}px)` });
+    preload(wide, { ...early, media: `(min-width: ${turn}px)` });
+  }
+  return [[narrow, css.onlyNarrow] as const, [wide, css.onlyWide] as const].map(([src, only]) => (
+    // biome-ignore lint/performance/noImgElement: see above
+    <img
+      key={src}
+      className={`${css.still} ${only}`}
+      src={src}
+      alt={name}
+      loading="lazy"
+      decoding="async"
+      {...now}
+    />
+  ));
+}
+
+/** The page's own ink where it can be read on this paper, otherwise black or white. */
+function readableOn(paper: string, ink: string): string {
+  // a colour nobody can work with is no reason to lose the page
+  if (![paper, ink].every((one) => /^#[0-9a-f]{6}$/i.test(one))) return ink;
+  const reads = (colour: string) => contrast(colour as Hex, paper as Hex) >= READABLE;
+  return reads(ink) ? ink : reads('#000000') ? '#000000' : '#ffffff';
+}
+
 /** Only the files this one element shows: it never learns of the others. */
-function filesIn(things: readonly unknown[], files: FrameProps['files']): Now['files'] {
+function filesIn(things: readonly unknown[], files: Files | undefined): Files {
   if (!files) return {};
-  const found: { [id: string]: FrameFile } = {};
+  const found: Files = {};
   const look = (value: unknown): void => {
     if (typeof value === 'string') {
       const file = Object.hasOwn(files, value) ? files[value] : undefined;
@@ -220,12 +287,12 @@ function filesIn(things: readonly unknown[], files: FrameProps['files']): Now['f
 }
 
 /** Inside a sealed frame an address without a host means the frame's own folder. */
-function absolute(file: FrameFile): FrameFile {
+function absolute(file: FileFacts): FileFacts {
   if (typeof location === 'undefined') return file;
   const whole = (at: string) => new URL(at, location.origin).href;
   return {
     ...file,
     url: whole(file.url),
-    ...(file.sizes ? { sizes: file.sizes.map(([wide, at]) => [wide, whole(at)] as const) } : {}),
+    ...(file.sizes ? { sizes: file.sizes.map(([wide, at]) => [wide, whole(at)]) } : {}),
   };
 }

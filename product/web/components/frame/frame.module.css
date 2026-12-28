@@ -76,6 +76,17 @@
 .clear .still {
   object-fit: contain;
 }
+/* Without a photograph: the element's name on the page's own paper. */
+.stand {
+  position: absolute;
+  inset: 0;
+  margin: 0;
+  padding: 1rem;
+  display: grid;
+  place-items: center;
+  text-align: center;
+  overflow-wrap: anywhere;
+}
 /* the still for a narrow box and the one for a wide box; the browser fetches only the one that shows */
 .onlyWide {
   display: none;
@@ -141,6 +152,6 @@
 .touch .live[data-on] {
   pointer-events: auto;
 }
-.box[data-live] .still {
+.box[data-live] :is(.still, .stand) {
   visibility: hidden;
 }

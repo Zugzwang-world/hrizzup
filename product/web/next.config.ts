@@ -1,5 +1,6 @@
 import type { NextConfig } from 'next';
 import { currentEnvironment, studioEnabled } from './lib/env.ts';
+import { framePolicy, PAGES_ONLY } from './lib/routing/frames.ts';
 import { afterFilesRewrites } from './lib/routing/rewrites.ts';
 
 const securityHeaders = [
@@ -41,10 +42,7 @@ const config: NextConfig = {
     '@hrizzup/shelf',
     '@hrizzup/social',
     '@hrizzup/page',
-    '@hrizzup/shelf',
     '@hrizzup/first',
-    '@hrizzup/remix',
-    '@hrizzup/letters',
     '@hrizzup/brain',
     '@hrizzup/print',
   ],
@@ -67,6 +65,7 @@ const config: NextConfig = {
       : securityHeaders;
     return [
       { source: '/:path*', headers },
+      { source: PAGES_ONLY, headers: [framePolicy()] },
       ...(studioEnabled() ? [{ source: '/studio/:path*', headers: [studioPermissions] }] : []),
     ];
   },

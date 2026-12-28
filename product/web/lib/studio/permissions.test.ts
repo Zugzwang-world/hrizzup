@@ -6,10 +6,12 @@ async function policies(env: Record<string, string>) {
   for (const [name, value] of Object.entries(env)) vi.stubEnv(name, value);
   const { default: config } = await import('../../next.config.ts');
   const all = (await config.headers?.()) ?? [];
-  return all.map(({ source, headers }) => ({
-    source,
-    policy: headers.filter((one) => one.key === 'Permissions-Policy').map((one) => one.value),
-  }));
+  return all
+    .map(({ source, headers }) => ({
+      source,
+      policy: headers.filter((one) => one.key === 'Permissions-Policy').map((one) => one.value),
+    }))
+    .filter(({ policy }) => policy.length > 0); // an entry that sends something else says nothing about these
 }
 
 afterEach(() => vi.unstubAllEnvs());

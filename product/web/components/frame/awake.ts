@@ -1,25 +1,38 @@
 /**
- * Which elements are awake. A page may hold twenty; a phone runs three at a time, a laptop six. The nearest to the middle of the
- * screen come first. Nothing wakes while the page is still loading: a person has to have moved, scrolled or touched, or nothing
- * has happened for a while. One manager for the whole window, however many pages are drawn in it.
+ * Which elements are awake. A page may hold twenty; a phone runs three at a time, a laptop six. What can be seen goes before what
+ * only lies near, then the nearest to the middle of the screen come first. Nothing wakes while the page is still loading: a person
+ * has to have moved, scrolled or touched, or nothing has happened for a while. One manager for the whole window, however many pages
+ * are drawn in it.
  */
 
 export type Sleeper = {
   readonly el: Element;
-  /** Bring it to life, or bring it back. */
-  wake(): void;
+  /** It draws in three dimensions: only one of these starts at a time, and fewer are awake together. */
+  readonly heavy?: boolean;
+  /** Bring it back, or start it. `true`: it is starting, and `ready` or `failed` will follow. */
+  wake(): boolean;
   /** Out of sight: stop everything, keep the frame. */
   sleep(): void;
   /** Long out of sight, or its place is needed: only the still is left. */
   rest(): void;
-  /** Sounding, or somebody is holding it: it isn't put to sleep for others. */
+  /** Sounding: it isn't put to sleep for others. */
   busy(): boolean;
 };
 
 export const LONG_GONE = 20_000;
 export const QUIET = 8_000;
 
-type Held = { state: 'still' | 'awake' | 'asleep'; seen: number; near: boolean; eager: number };
+type Held = {
+  state: 'still' | 'awake' | 'asleep';
+  seen: number;
+  /** On the screen or right beside it, as the browser says and nobody else. */
+  near: boolean;
+  /** Before the others that are as visible, until it is there. */
+  eager: boolean;
+  starting: boolean;
+  /** It failed. It stays a still until somebody changes it. */
+  out: boolean;
+};
 
 const held = new Map<Sleeper, Held>();
 let stirred = false;
@@ -28,55 +41,87 @@ let looking = 0;
 let timer: ReturnType<typeof setTimeout> | undefined;
 let watcher: IntersectionObserver | undefined;
 
+const isPhone = () => window.innerWidth < 900 || matchMedia('(pointer: coarse)').matches;
+
 const most = () => {
   const { deviceMemory, connection } = navigator as Navigator & {
     deviceMemory?: number;
     connection?: { saveData?: boolean };
   };
   if (connection?.saveData) return 1;
-  if (window.innerWidth < 900 || matchMedia('(pointer: coarse)').matches)
-    return deviceMemory && deviceMemory <= 2 ? 1 : 3;
+  if (isPhone()) return deviceMemory && deviceMemory <= 2 ? 1 : 3;
   return 6;
 };
 
-const far = (el: Element) => {
-  const r = el.getBoundingClientRect();
+const placeOf = (el: Element) => {
+  const { top, bottom, left, right } = el.getBoundingClientRect();
   const middle = window.innerHeight / 2;
-  // a tall one counts as near as soon as any of it lies over the middle
-  return middle < r.top ? r.top - middle : middle > r.bottom ? middle - r.bottom : 0;
+  return {
+    visible: bottom > 0 && top < window.innerHeight && right > 0 && left < window.innerWidth,
+    // a tall one counts as near as soon as any of it lies over the middle
+    far: middle < top ? top - middle : middle > bottom ? middle - bottom : 0,
+  };
 };
+
+/** Which ones should be awake now, the most wanted first. */
+function choose(): Set<Sleeper> {
+  // what sounds stays awake wherever it is, and takes no place from what can be seen
+  const chosen = new Set<Sleeper>();
+  for (const [sleeper, { state }] of held)
+    if (state === 'awake' && sleeper.busy()) chosen.add(sleeper);
+  let heavy = [...chosen].filter((one) => one.heavy).length;
+  let places = most();
+  const wanted = [...held]
+    .filter(([, state]) => state.near && !state.out)
+    .map(([sleeper, state]) => ({ sleeper, eager: state.eager, ...placeOf(sleeper.el) }))
+    .sort(
+      (a, b) =>
+        Number(b.visible) - Number(a.visible) || Number(b.eager) - Number(a.eager) || a.far - b.far,
+    );
+  for (const { sleeper } of wanted) {
+    if (places === 0) break;
+    if (sleeper.heavy && !chosen.has(sleeper)) {
+      if (heavy >= (isPhone() ? 1 : 2)) continue;
+      heavy += 1;
+    }
+    chosen.add(sleeper);
+    places -= 1;
+  }
+  return chosen;
+}
 
 function settle() {
   looking = 0;
   if (!stirred || document.hidden) return;
   const now = performance.now();
-  const room = most();
-  const wanted = [...held]
-    .filter(([, state]) => state.near)
-    .map(([sleeper, state]) => ({ sleeper, state, far: far(sleeper.el) - state.eager * 1e6 }))
-    .sort((a, b) => Number(b.sleeper.busy()) - Number(a.sleeper.busy()) || a.far - b.far)
-    .slice(0, room);
-  const chosen = new Set(wanted.map((one) => one.sleeper));
+  const chosen = choose();
+  const kept = () => [...held.values()].filter((one) => one.state !== 'still').length;
+  const rest = (sleeper: Sleeper, state: Held) => {
+    Object.assign(state, { state: 'still', starting: false });
+    sleeper.rest();
+  };
   let soon = false;
   for (const [sleeper, state] of held) {
-    if (chosen.has(sleeper)) {
-      state.seen = now;
-      if (state.state !== 'awake') {
-        state.state = 'awake';
-        sleeper.wake();
-      }
-    } else if (state.state === 'awake' && !sleeper.busy()) {
+    if (chosen.has(sleeper) || state.state === 'still') continue;
+    if (state.state === 'awake') {
       state.state = 'asleep';
       sleeper.sleep();
     }
-    if (state.state === 'asleep') {
-      // its place is needed at once when too many frames are kept, otherwise after a while
-      const kept = [...held.values()].filter((one) => one.state !== 'still').length;
-      if (kept > room + 1 || now - state.seen > LONG_GONE) {
-        state.state = 'still';
-        sleeper.rest();
-      } else soon = true;
-    }
+    // its place is needed at once when too many frames are kept, or when it would hold up the next heavy one
+    const inTheWay = kept() > most() + 1 || (sleeper.heavy && state.starting);
+    if (inTheWay || now - state.seen > LONG_GONE) rest(sleeper, state);
+    else soon = true;
+  }
+  for (const sleeper of chosen) {
+    const state = held.get(sleeper);
+    if (!state) continue;
+    state.seen = now;
+    if (state.state === 'awake') continue;
+    // two at once would stop everything else on the screen; `ready` and `failed` look again
+    const other = [...held].some(([one, { starting }]) => one !== sleeper && one.heavy && starting);
+    if (sleeper.heavy && other) continue;
+    state.state = 'awake';
+    state.starting = sleeper.wake();
   }
   clearTimeout(timer);
   if (soon) timer = setTimeout(look, 5000);
@@ -130,27 +175,37 @@ function listen() {
   );
 }
 
-/** Puts one element under the manager's care. `eager`: wake this one before others (it was just changed, or just touched). */
+/** Puts one element under the manager's care. */
 export function enrol(sleeper: Sleeper) {
   listen();
-  const state: Held = { state: 'still', seen: 0, near: false, eager: 0 };
+  const state: Held = {
+    state: 'still',
+    seen: 0,
+    near: false,
+    eager: false,
+    starting: false,
+    out: false,
+  };
   held.set(sleeper, state);
   watcher?.observe(sleeper.el);
   return {
+    /** It was just changed, or just touched: it goes before others that are as visible as it is, until it is there. */
     eager(on: boolean) {
-      state.eager = on ? 1 : 0;
+      state.eager = on && (state.state !== 'awake' || state.starting);
       if (on) {
         stirred = true;
-        state.near = true;
+        state.out = false;
       }
       look();
     },
-    /** It didn't come to life. Somebody else may have its place. */
-    failed() {
-      state.state = 'still';
-      state.near = false;
-      state.eager = 0;
-      watcher?.unobserve(sleeper.el);
+    ready() {
+      state.starting = false;
+      state.eager = false;
+      look();
+    },
+    /** It didn't come to life. Somebody else may have its place. `again`: it had no fair chance, so it may try once more. */
+    failed(again = false) {
+      Object.assign(state, { state: 'still', starting: false, eager: false, out: !again });
       look();
     },
     again: look,
@@ -169,7 +224,8 @@ export function sounds(who: object, hush: (() => void) | null) {
     sounding.delete(who);
     return;
   }
-  for (const [other, quiet] of sounding) if (other !== who) quiet();
+  const others = [...sounding].filter(([other]) => other !== who);
   sounding.clear();
   sounding.set(who, hush);
+  for (const [, quiet] of others) quiet();
 }
