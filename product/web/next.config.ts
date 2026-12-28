@@ -29,6 +29,7 @@ const config: NextConfig = {
     '@hrizzup/elements',
     '@hrizzup/letters',
     '@hrizzup/remix',
+    '@hrizzup/shelf',
     '@hrizzup/social',
   ],
   poweredByHeader: false,

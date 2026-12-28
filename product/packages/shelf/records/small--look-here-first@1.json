@@ -1,0 +1,227 @@
+{
+ "key": "small/look-here-first",
+ "version": 1,
+ "plug": 1,
+ "small": true,
+ "name": "Look here first",
+ "says": "One large picture of your work, with numbered tags on the places people should see, and a magnifying glass.",
+ "group": "showing work",
+ "suits": [
+  "quilt group",
+  "painter",
+  "model railway club",
+  "tattooer",
+  "gardener",
+  "school class",
+  "restorer",
+  "village museum"
+ ],
+ "job": [
+  "what I make",
+  "my pictures"
+ ],
+ "kind": "object",
+ "mood": [
+  "proud",
+  "tender"
+ ],
+ "colour": [
+  "purple",
+  "yellow",
+  "black"
+ ],
+ "goes": [
+  "making things",
+  "clothes and beauty",
+  "home and family"
+ ],
+ "loud": "quiet",
+ "era": "before 1900",
+ "does": "Go over it with a magnifying glass, tag by tag",
+ "remix": "all",
+ "size": {
+  "narrow": 0.5,
+  "wide": 1.778,
+  "turn": 640
+ },
+ "front": {
+  "file": "index.html"
+ },
+ "still": {},
+ "fill": {
+  "words": {
+   "kind": "group",
+   "fields": {
+    "title": {
+     "kind": "text",
+     "ask": "What do you call it?",
+     "label": "Its name",
+     "from": "name",
+     "max": 20
+    },
+    "since": {
+     "kind": "text",
+     "ask": "Since when have you been at it?",
+     "label": "Since when",
+     "max": 32
+    },
+    "card": {
+     "kind": "text",
+     "ask": "Where should somebody start?",
+     "label": "Where to start",
+     "max": 34,
+     "line": 17,
+     "rows": 2
+    },
+    "question": {
+     "kind": "text",
+     "ask": "What do people always ask about it? Your answer goes on a second line",
+     "label": "What people ask",
+     "max": 46,
+     "line": 21,
+     "rows": 2
+    },
+    "unseen": {
+     "kind": "text",
+     "ask": "What on it would nobody notice if you did not say it?",
+     "label": "What nobody notices",
+     "max": 70
+    },
+    "signs": {
+     "kind": "text",
+     "ask": "Who made it with you? One name on a line",
+     "label": "Who signed the back",
+     "max": 80,
+     "line": 9,
+     "rows": 6
+    }
+   }
+  },
+  "places": {
+   "kind": "list",
+   "ask": "What should people not miss in it?",
+   "label": "The places",
+   "max": 24,
+   "of": {
+    "kind": "group",
+    "fields": {
+     "line": {
+      "kind": "text",
+      "label": "What is there?",
+      "need": true,
+      "max": 90
+     },
+     "by": {
+      "kind": "text",
+      "label": "Who says it?",
+      "max": 20
+     },
+     "x": {
+      "kind": "number",
+      "label": "How far across (0 left, 1 right)",
+      "min": 0,
+      "max": 1
+     },
+     "y": {
+      "kind": "number",
+      "label": "How far down (0 top, 1 bottom)",
+      "min": 0,
+      "max": 1
+     },
+     "n": {
+      "kind": "number",
+      "label": "The number on its tag",
+      "min": 1,
+      "max": 99
+     }
+    }
+   }
+  },
+  "pictures": {
+   "kind": "group",
+   "fields": {
+    "work": {
+     "kind": "file",
+     "ask": "Which one picture should people see slowly?",
+     "label": "The large picture",
+     "from": "photos",
+     "need": true,
+     "of": "picture",
+     "shape": "1:1"
+    }
+   }
+  }
+ },
+ "look": {
+  "pictures": {
+   "kind": "group",
+   "fields": {
+    "back": {
+     "kind": "file",
+     "ask": "What is on the back of it?",
+     "label": "The back of it",
+     "of": "picture",
+     "shape": "1:1"
+    },
+    "shelf": {
+     "kind": "file",
+     "ask": "What lies about while you work?",
+     "label": "What lies on the shelf",
+     "of": "picture",
+     "shape": "3:1"
+    },
+    "hush": {
+     "kind": "file",
+     "ask": "One small thing off your table: pressing it makes the page quiet",
+     "label": "The small thing that makes it quiet",
+     "of": "picture",
+     "shape": "4:5"
+    }
+   }
+  }
+ },
+ "starts": [
+  "pictures/work",
+  "places"
+ ],
+ "about": [
+  "words/title",
+  "places",
+  "words/question"
+ ],
+ "bound": [],
+ "recipes": [
+  {
+   "as": "list",
+   "to": "places",
+   "takes": "list",
+   "least": 1,
+   "most": 24,
+   "map": {
+    "line": "name",
+    "more": "note",
+    "on": "when"
+   },
+   "long": {
+    "line": 90,
+    "more": 40,
+    "on": 24
+   }
+  },
+  {
+   "as": "picture",
+   "to": "pictures/work",
+   "takes": "picture"
+  }
+ ],
+ "adds": [
+  "asks"
+ ],
+ "ideas": [
+  "a painted wall, with the places where the painter changed their mind",
+  "a model railway, with a pin in every house somebody lives in",
+  "a wedding cake seen from above, where each family member says which flower is theirs"
+ ],
+ "why": "",
+ "bytes": 1118184
+}

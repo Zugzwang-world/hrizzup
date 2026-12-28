@@ -1,0 +1,321 @@
+{
+ "key": "small/apply-here",
+ "version": 1,
+ "plug": 1,
+ "small": true,
+ "name": "Apply here",
+ "says": "A form in a typewriter. People tick, type, pull the lever and keep the copy, and you get real answers.",
+ "group": "messages",
+ "suits": [
+  "shared flat",
+  "animal rescue",
+  "choir or band looking for one more",
+  "tattoo artist",
+  "evening class",
+  "baker taking orders",
+  "sports club",
+  "photographer"
+ ],
+ "job": [
+  "write to me",
+  "who I am"
+ ],
+ "kind": "paper",
+ "mood": [
+  "funny",
+  "gentle"
+ ],
+ "colour": [
+  "green",
+  "white",
+  "red"
+ ],
+ "goes": [
+  "friends",
+  "home and family",
+  "work and trade"
+ ],
+ "loud": "in between",
+ "era": "1970s",
+ "does": "Fill in the form and pull the lever",
+ "remix": "all",
+ "size": {
+  "narrow": 0.513,
+  "wide": 0.82,
+  "turn": 540,
+  "least": 320,
+  "most": 640,
+  "half": true
+ },
+ "clear": true,
+ "front": {
+  "file": "index.html"
+ },
+ "still": {},
+ "fill": {
+  "words": {
+   "kind": "group",
+   "fields": {
+    "house": {
+     "kind": "text",
+     "ask": "Where are you? Say it as you would to a friend",
+     "from": "name",
+     "max": 44
+    },
+    "title": {
+     "kind": "text",
+     "ask": "What are people applying for?",
+     "max": 48
+    },
+    "sub": {
+     "kind": "text",
+     "ask": "One true thing about it?",
+     "max": 40
+    },
+    "stamp": {
+     "kind": "text",
+     "ask": "What do you say while there is still room?",
+     "max": 14
+    },
+    "approves": {
+     "kind": "text",
+     "ask": "Who else has a say?",
+     "max": 24
+    },
+    "back": {
+     "kind": "text",
+     "ask": "What did somebody once write to you that you still laugh about?",
+     "max": 60
+    },
+    "send": {
+     "kind": "text",
+     "ask": "What do you say to somebody who hesitates?",
+     "max": 18
+    }
+   }
+  },
+  "questions": {
+   "kind": "list",
+   "ask": "What do you want to know from somebody before you say yes?",
+   "from": "asked",
+   "max": 14,
+   "of": {
+    "kind": "group",
+    "fields": {
+     "q": {
+      "kind": "text",
+      "label": "The question",
+      "need": true,
+      "max": 90
+     },
+     "kind": {
+      "kind": "choice",
+      "label": "How do they answer?",
+      "options": [
+       {
+        "name": "line",
+        "label": "in a few words"
+       },
+       {
+        "name": "lines",
+        "label": "at length"
+       },
+       {
+        "name": "number",
+        "label": "with a number"
+       },
+       {
+        "name": "choose",
+        "label": "by ticking one"
+       }
+      ]
+     },
+     "opts": {
+      "kind": "text",
+      "label": "To tick, with commas between",
+      "max": 90
+     },
+     "skip": {
+      "kind": "boolean",
+      "label": "May be skipped"
+     },
+     "mine": {
+      "kind": "text",
+      "label": "And your own answer?",
+      "max": 90
+     }
+    }
+   }
+  },
+  "pictures": {
+   "kind": "group",
+   "fields": {
+    "stamp": {
+     "kind": "file",
+     "ask": "Is there a picture that stands for you?",
+     "of": "picture",
+     "shape": "2:1"
+    }
+   }
+  },
+  "numbers": {
+   "kind": "group",
+   "fields": {
+    "sofar": {
+     "kind": "number",
+     "ask": "How many people have asked already?",
+     "min": 0,
+     "max": 99999
+    }
+   }
+  },
+  "things": {
+   "kind": "list",
+   "ask": "What can people ask you for?",
+   "from": "asked",
+   "max": 30,
+   "of": {
+    "kind": "group",
+    "fields": {
+     "what": {
+      "kind": "text",
+      "label": "What it is",
+      "need": true,
+      "max": 48
+     },
+     "say": {
+      "kind": "text",
+      "label": "One true thing about it",
+      "max": 90
+     },
+     "when": {
+      "kind": "text",
+      "label": "When?",
+      "max": 30
+     },
+     "price": {
+      "kind": "text",
+      "label": "What does it cost?",
+      "max": 14
+     },
+     "photo": {
+      "kind": "file",
+      "label": "A picture",
+      "of": "picture"
+     }
+    }
+   }
+  }
+ },
+ "look": {
+  "swaps": {
+   "kind": "group",
+   "fields": {
+    "paper": {
+     "kind": "colour",
+     "ask": "What colour is your form?",
+     "label": "The form",
+     "default": "#f4f0e6"
+    },
+    "print": {
+     "kind": "colour",
+     "ask": "What colour is it printed in?",
+     "label": "What is printed on it",
+     "default": "#1e3f8f"
+    },
+    "copy": {
+     "kind": "colour",
+     "ask": "And the copy they keep?",
+     "label": "The copy they keep",
+     "default": "#f3b3bd"
+    },
+    "ink": {
+     "kind": "colour",
+     "ask": "What colour is your stamp pad?",
+     "label": "The stamp",
+     "default": "#b9271e"
+    },
+    "plate": {
+     "kind": "choice",
+     "ask": "What colour is the plate by the lever: red, blue, green, black, white, brass or steel?",
+     "label": "The plate by the lever",
+     "options": [
+      {
+       "name": "red",
+       "label": "red"
+      },
+      {
+       "name": "blue",
+       "label": "blue"
+      },
+      {
+       "name": "green",
+       "label": "green"
+      },
+      {
+       "name": "black",
+       "label": "black"
+      },
+      {
+       "name": "white",
+       "label": "white"
+      },
+      {
+       "name": "brass",
+       "label": "brass"
+      },
+      {
+       "name": "steel",
+       "label": "steel"
+      }
+     ],
+     "default": "red"
+    }
+   }
+  }
+ },
+ "starts": [],
+ "about": [
+  "words/title",
+  "things",
+  "questions"
+ ],
+ "bound": [],
+ "recipes": [
+  {
+   "as": "things",
+   "to": "things",
+   "takes": "list",
+   "least": 1,
+   "most": 30,
+   "map": {
+    "what": "name",
+    "say": "note",
+    "when": "when",
+    "price": "price",
+    "photo": "picture"
+   },
+   "long": {
+    "what": 48,
+    "say": 90,
+    "when": 30,
+    "price": 14
+   }
+  },
+  {
+   "as": "stamp",
+   "to": "pictures/stamp",
+   "takes": "picture"
+  }
+ ],
+ "adds": [
+  "applications"
+ ],
+ "ideas": [
+  "a lost-property form for a lost mitten, the typewriter in a station office",
+  "a form to borrow the neighbourhood's ladder, filled in on the same machine",
+  "a godmother wanted: questions from a two-year-old, typed by the parents"
+ ],
+ "why": "",
+ "bytes": 285460
+}

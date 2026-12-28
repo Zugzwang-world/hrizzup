@@ -1,0 +1,345 @@
+{
+ "key": "small/back-in-ten-minutes",
+ "version": 1,
+ "plug": 1,
+ "small": true,
+ "name": "Back in ten minutes",
+ "says": "A sign on a door that knows your hours. Turn it round for the week, or push a note under the door.",
+ "group": "right now",
+ "suits": [
+  "key cutter",
+  "village library",
+  "hairdresser",
+  "language school",
+  "music teacher",
+  "food bank",
+  "allotment club",
+  "artist's studio"
+ ],
+ "job": [
+  "right now",
+  "the way in"
+ ],
+ "kind": "sign or title",
+ "mood": [
+  "funny",
+  "gentle"
+ ],
+ "colour": [
+  "yellow",
+  "brown"
+ ],
+ "goes": [
+  "work and trade",
+  "shops and money",
+  "the city"
+ ],
+ "loud": "quiet",
+ "era": "2010s",
+ "does": "See whether you are there, until when, and leave a note",
+ "remix": "all",
+ "size": {
+  "narrow": 0.8235,
+  "wide": 0.8235,
+  "turn": 640,
+  "most": 640,
+  "half": true
+ },
+ "clear": true,
+ "front": {
+  "file": "index.html"
+ },
+ "still": {},
+ "fill": {
+  "days": {
+   "kind": "list",
+   "ask": "Which days are you there, and from when until when?",
+   "need": true,
+   "max": 7,
+   "of": {
+    "kind": "group",
+    "fields": {
+     "on": {
+      "kind": "text",
+      "label": "Which days? mon-fri",
+      "need": true,
+      "max": 20
+     },
+     "from": {
+      "kind": "text",
+      "label": "From? 10:00",
+      "need": true,
+      "max": 5
+     },
+     "until": {
+      "kind": "text",
+      "label": "Until? 19:00",
+      "need": true,
+      "max": 5
+     },
+     "break": {
+      "kind": "text",
+      "label": "Your break? 13:00-14:00",
+      "max": 11
+     },
+     "for": {
+      "kind": "text",
+      "label": "What is the break for?",
+      "max": 14
+     },
+     "last": {
+      "kind": "text",
+      "label": "Last call? 18:30",
+      "max": 5
+     }
+    }
+   }
+  },
+  "other": {
+   "kind": "list",
+   "ask": "Which days are you away, and why?",
+   "max": 12,
+   "of": {
+    "kind": "group",
+    "fields": {
+     "date": {
+      "kind": "date",
+      "label": "Which day?",
+      "need": true
+     },
+     "days": {
+      "kind": "number",
+      "label": "How many days?",
+      "min": 1,
+      "max": 60
+     },
+     "why": {
+      "kind": "text",
+      "label": "What do you tell people?",
+      "max": 46
+     },
+     "from": {
+      "kind": "text",
+      "label": "There after all from? 16:00",
+      "max": 5
+     },
+     "until": {
+      "kind": "text",
+      "label": "And until? 19:00",
+      "max": 5
+     }
+    }
+   }
+  },
+  "cards": {
+   "kind": "list",
+   "ask": "What else should people at your door know?",
+   "max": 12,
+   "of": {
+    "kind": "group",
+    "fields": {
+     "name": {
+      "kind": "text",
+      "label": "What is it?",
+      "need": true,
+      "max": 34
+     },
+     "when": {
+      "kind": "text",
+      "label": "When?",
+      "max": 14
+     },
+     "line": {
+      "kind": "text",
+      "label": "One line about it",
+      "max": 34
+     }
+    }
+   }
+  },
+  "words": {
+   "kind": "group",
+   "fields": {
+    "name": {
+     "kind": "text",
+     "ask": "What is your place called?",
+     "from": "name",
+     "max": 26
+    },
+    "open": {
+     "kind": "text",
+     "ask": "The big word while you are there",
+     "max": 12
+    },
+    "closed": {
+     "kind": "text",
+     "ask": "The big word while you are away",
+     "max": 12
+    },
+    "always": {
+     "kind": "text",
+     "ask": "And if you never shut, what stands under it?",
+     "from": "line",
+     "max": 30
+    },
+    "lastly": {
+     "kind": "text",
+     "ask": "What is too late in your last hour? {t} is the time",
+     "max": 30
+    },
+    "extra": {
+     "kind": "text",
+     "ask": "One more line under your week",
+     "max": 28
+    },
+    "really": {
+     "kind": "text",
+     "ask": "What do you really do when you say you will be back in ten minutes?",
+     "max": 34
+    },
+    "behind": {
+     "kind": "text",
+     "ask": "What stands on a slip that isn't meant for customers?",
+     "max": 44,
+     "line": 20,
+     "rows": 2
+    }
+   }
+  },
+  "pictures": {
+   "kind": "group",
+   "fields": {
+    "inside": {
+     "kind": "file",
+     "ask": "A photograph from your door, looking in",
+     "of": "picture",
+     "shape": "9:10"
+    },
+    "empty": {
+     "kind": "file",
+     "ask": "The same view when you are away",
+     "of": "picture",
+     "shape": "9:10"
+    }
+   }
+  }
+ },
+ "look": {
+  "numbers": {
+   "kind": "group",
+   "fields": {
+    "hours": {
+     "kind": "number",
+     "ask": "Do you write 7 or 19 on the back of the sign? (12 or 24)"
+    }
+   }
+  },
+  "pictures": {
+   "kind": "group",
+   "fields": {
+    "sticker": {
+     "kind": "file",
+     "ask": "A label or a sticker that ended up on your door",
+     "of": "picture"
+    }
+   }
+  },
+  "swaps": {
+   "kind": "group",
+   "fields": {
+    "door": {
+     "kind": "choice",
+     "ask": "What is your door made of?",
+     "label": "The door",
+     "options": [
+      {
+       "name": "pic/door.webp",
+       "label": "red wood, with a window"
+      },
+      {
+       "name": "pic/door-blue.webp",
+       "label": "blue planks"
+      }
+     ],
+     "default": "pic/door.webp"
+    },
+    "sign": {
+     "kind": "choice",
+     "ask": "What is your sign?",
+     "label": "The sign",
+     "options": [
+      {
+       "name": "pic/sign.webp",
+       "label": "yellow card"
+      },
+      {
+       "name": "pic/shingle.webp",
+       "label": "painted wood"
+      }
+     ],
+     "default": "pic/sign.webp"
+    },
+    "hook": {
+     "kind": "choice",
+     "ask": "What does the sign hang on?",
+     "label": "What it hangs on",
+     "options": [
+      {
+       "name": "pic/hook.webp",
+       "label": "a hook"
+      },
+      {
+       "name": "pic/nail.webp",
+       "label": "a nail"
+      }
+     ],
+     "default": "pic/hook.webp"
+    }
+   }
+  }
+ },
+ "starts": [
+  "days"
+ ],
+ "about": [
+  "words/name",
+  "days",
+  "other",
+  "cards"
+ ],
+ "bound": [],
+ "recipes": [
+  {
+   "as": "cards",
+   "to": "cards",
+   "takes": "list",
+   "least": 1,
+   "most": 12,
+   "map": {
+    "name": "name",
+    "when": "when",
+    "line": "note"
+   },
+   "long": {
+    "name": 40,
+    "when": 14,
+    "line": 40
+   }
+  },
+  {
+   "as": "inside",
+   "to": "pictures/inside",
+   "takes": "picture"
+  }
+ ],
+ "adds": [
+  "notes"
+ ],
+ "ideas": [
+  "a lift with its out of order card and the date somebody promised",
+  "a bakery hatch with a chalk board of what is left",
+  "a boat hire shed where the tide decides"
+ ],
+ "why": "",
+ "bytes": 600865
+}

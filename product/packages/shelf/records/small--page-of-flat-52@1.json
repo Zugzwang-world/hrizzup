@@ -1,0 +1,449 @@
+{
+ "key": "small/page-of-flat-52",
+ "version": 1,
+ "plug": 1,
+ "small": true,
+ "name": "The page with the arches",
+ "says": "A whole page cut from a painted book: prices on a counter, a week of small windows, and a parrot who comments.",
+ "group": "selling",
+ "suits": [
+  "hairdresser",
+  "music teacher",
+  "repair workshop",
+  "dog groomer",
+  "allotment club",
+  "tattoo studio",
+  "baker who takes orders",
+  "somebody who gives advice"
+ ],
+ "job": [
+  "who I am",
+  "what I make",
+  "doors to my pages",
+  "right now"
+ ],
+ "kind": "whole page",
+ "mood": [
+  "proud",
+  "cheerful"
+ ],
+ "colour": [
+  "orange",
+  "blue"
+ ],
+ "goes": [
+  "clothes and beauty",
+  "work and trade",
+  "animals",
+  "the city"
+ ],
+ "loud": "in between",
+ "era": "before 1900",
+ "does": "Pick something, open an hour, write your name",
+ "remix": "all",
+ "size": {
+  "page": true
+ },
+ "front": {
+  "file": "index.html"
+ },
+ "still": {},
+ "fill": {
+  "words": {
+   "kind": "group",
+   "fields": {
+    "name": {
+     "kind": "text",
+     "ask": "Your name, or your shop's, as big as it goes",
+     "from": "name",
+     "max": 9
+    },
+    "under": {
+     "kind": "text",
+     "ask": "What do you do, and where do people find you?",
+     "from": "line",
+     "max": 90,
+     "line": 49,
+     "rows": 2
+    },
+    "today": {
+     "kind": "long_text",
+     "ask": "What happened today?",
+     "max": 420,
+     "line": 139,
+     "rows": 3
+    },
+    "hours": {
+     "kind": "text",
+     "ask": "When are you in, in your own words?",
+     "max": 90,
+     "line": 30,
+     "rows": 2
+    },
+    "place": {
+     "kind": "text",
+     "ask": "Which address does somebody need to find you?",
+     "max": 90
+    },
+    "shut": {
+     "kind": "text",
+     "ask": "What do you do on a day you never work?",
+     "max": 16
+    },
+    "away": {
+     "kind": "text",
+     "ask": "Anything people should know this week?",
+     "max": 70
+    },
+    "first": {
+     "kind": "text",
+     "ask": "What do you want people to see first?",
+     "max": 60
+    },
+    "foot": {
+     "kind": "text",
+     "ask": "A note on your last door",
+     "max": 60
+    },
+    "night": {
+     "kind": "text",
+     "ask": "And what does that door say after nine at night?",
+     "max": 40
+    },
+    "gossip": {
+     "kind": "text",
+     "ask": "What are the neighbours saying?",
+     "max": 60
+    }
+   }
+  },
+  "pictures": {
+   "kind": "group",
+   "fields": {
+    "first": {
+     "kind": "file",
+     "ask": "A photograph of what people should see first",
+     "of": "picture"
+    }
+   }
+  },
+  "prices": {
+   "kind": "list",
+   "ask": "What can people get from you, and what does it cost?",
+   "need": true,
+   "max": 30,
+   "of": {
+    "kind": "group",
+    "fields": {
+     "what": {
+      "kind": "text",
+      "label": "What?",
+      "need": true,
+      "max": 36
+     },
+     "price": {
+      "kind": "text",
+      "label": "What does it cost? tea is a price too",
+      "max": 12
+     },
+     "hours": {
+      "kind": "number",
+      "label": "How many hours does it take? 0 if nobody has to come",
+      "min": 0,
+      "max": 8
+     },
+     "note": {
+      "kind": "text",
+      "label": "What should people know about it?",
+      "max": 90
+     },
+     "line": {
+      "kind": "text",
+      "label": "What does the parrot say to it?",
+      "max": 60
+     },
+     "picture": {
+      "kind": "file",
+      "label": "A photograph, in place of the bowl",
+      "of": "picture"
+     }
+    }
+   }
+  },
+  "open": {
+   "kind": "group",
+   "ask": "From when to when can people come? 10-18, or nothing for a day off",
+   "fields": {
+    "mon": {
+     "kind": "text",
+     "label": "Monday",
+     "max": 7
+    },
+    "tue": {
+     "kind": "text",
+     "label": "Tuesday",
+     "max": 7
+    },
+    "wed": {
+     "kind": "text",
+     "label": "Wednesday",
+     "max": 7
+    },
+    "thu": {
+     "kind": "text",
+     "label": "Thursday",
+     "max": 7
+    },
+    "fri": {
+     "kind": "text",
+     "label": "Friday",
+     "max": 7
+    },
+    "sat": {
+     "kind": "text",
+     "label": "Saturday",
+     "max": 7
+    },
+    "sun": {
+     "kind": "text",
+     "label": "Sunday",
+     "max": 7
+    }
+   }
+  },
+  "bookings": {
+   "kind": "text",
+   "ask": "Which number do you really look at?",
+   "max": 20
+  },
+  "holidays": {
+   "kind": "list",
+   "ask": "Which days of the year are you shut?",
+   "max": 20,
+   "of": {
+    "kind": "group",
+    "fields": {
+     "on": {
+      "kind": "text",
+      "label": "Which day? Month and day, 12-25",
+      "need": true,
+      "max": 10
+     },
+     "say": {
+      "kind": "text",
+      "label": "And why?",
+      "need": true,
+      "max": 40
+     }
+    }
+   }
+  },
+  "arches": {
+   "kind": "list",
+   "ask": "What have you made, or kept, that people should see?",
+   "max": 12,
+   "of": {
+    "kind": "group",
+    "fields": {
+     "pic": {
+      "kind": "file",
+      "label": "A photograph",
+      "need": true,
+      "of": "picture"
+     },
+     "say": {
+      "kind": "text",
+      "label": "A few words under it",
+      "max": 70
+     },
+     "line": {
+      "kind": "text",
+      "label": "What does the parrot say to it?",
+      "max": 60
+     }
+    }
+   }
+  },
+  "doors": {
+   "kind": "list",
+   "ask": "Which other pages do you want to send people to?",
+   "max": 10,
+   "of": {
+    "kind": "group",
+    "fields": {
+     "name": {
+      "kind": "text",
+      "label": "What stands on the door?",
+      "need": true,
+      "max": 44
+     },
+     "to": {
+      "kind": "link",
+      "label": "Where does it lead?"
+     },
+     "line": {
+      "kind": "text",
+      "label": "What does the parrot say to it?",
+      "max": 60
+     }
+    }
+   }
+  }
+ },
+ "look": {
+  "swaps": {
+   "kind": "group",
+   "fields": {
+    "creature": {
+     "kind": "choice",
+     "ask": "Who comments on your page?",
+     "label": "Who comments",
+     "options": [
+      {
+       "name": "parrot",
+       "label": "a parrot"
+      },
+      {
+       "name": "monkey",
+       "label": "a monkey"
+      }
+     ],
+     "default": "parrot"
+    },
+    "roof": {
+     "kind": "choice",
+     "ask": "Which roof?",
+     "label": "The roof",
+     "options": [
+      {
+       "name": "domes",
+       "label": "domes"
+      },
+      {
+       "name": "green",
+       "label": "green tiles"
+      }
+     ],
+     "default": "domes"
+    },
+    "wall": {
+     "kind": "choice",
+     "ask": "Which wall?",
+     "label": "The wall",
+     "options": [
+      {
+       "name": "plaster",
+       "label": "plaster"
+      },
+      {
+       "name": "garden",
+       "label": "a garden at night"
+      }
+     ],
+     "default": "plaster"
+    }
+   }
+  }
+ },
+ "starts": [
+  "prices"
+ ],
+ "about": [
+  "words/name",
+  "words/under",
+  "prices"
+ ],
+ "bound": [],
+ "recipes": [
+  {
+   "as": "prices",
+   "to": "prices",
+   "takes": "list",
+   "least": 1,
+   "most": 30,
+   "map": {
+    "what": "name",
+    "price": "price",
+    "note": "note",
+    "when": "when",
+    "picture": "picture"
+   },
+   "long": {
+    "what": 44,
+    "price": 14,
+    "note": 110,
+    "when": 20
+   }
+  },
+  {
+   "as": "arches",
+   "to": "arches",
+   "takes": "list",
+   "least": 1,
+   "most": 12,
+   "needs": [
+    "picture"
+   ],
+   "map": {
+    "pic": "picture",
+    "say": "name",
+    "line": "note"
+   },
+   "vary": {
+    "frame": [
+     "b",
+     "c",
+     "a"
+    ]
+   },
+   "long": {
+    "say": 70,
+    "line": 90
+   }
+  },
+  {
+   "as": "photos",
+   "to": "arches",
+   "takes": "pictures",
+   "least": 1,
+   "most": 12,
+   "map": {
+    "pic": "picture",
+    "say": "name"
+   },
+   "vary": {
+    "frame": [
+     "b",
+     "c",
+     "a"
+    ]
+   }
+  },
+  {
+   "as": "doors",
+   "to": "doors",
+   "takes": "links",
+   "least": 1,
+   "most": 10,
+   "map": {
+    "name": "name",
+    "to": "link"
+   }
+  },
+  {
+   "as": "first",
+   "to": "pictures/first",
+   "takes": "picture"
+  }
+ ],
+ "adds": [
+  "book"
+ ],
+ "ideas": [
+  "the same painted page as a music teacher's: lessons in the bowls, the lute players behind the arches, a peacock who comments",
+  "a tailor in gold and blue flowers, the week as lengths of cloth, a lion who says little",
+  "a village library: books to borrow under the arches, the monkey keeps the fines"
+ ],
+ "why": "",
+ "bytes": 721381
+}

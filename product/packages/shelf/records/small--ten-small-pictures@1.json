@@ -1,0 +1,271 @@
+{
+ "key": "small/ten-small-pictures",
+ "version": 1,
+ "plug": 1,
+ "small": true,
+ "name": "Ten small pictures",
+ "says": "A ring of pictures as small as fingernails. Try them on a drawn hand, five at a time, and send the hand.",
+ "group": "selling",
+ "suits": [
+  "nail studio",
+  "tattooist",
+  "tile layer",
+  "fabric shop",
+  "jeweller",
+  "sticker maker",
+  "photographer",
+  "ceramics class"
+ ],
+ "job": [
+  "what I make",
+  "my pictures"
+ ],
+ "kind": "object",
+ "mood": [
+  "loud",
+  "proud"
+ ],
+ "colour": [
+  "pink",
+  "many"
+ ],
+ "goes": [
+  "clothes and beauty",
+  "making things",
+  "shops and money"
+ ],
+ "loud": "quiet",
+ "era": "2010s",
+ "does": "Lay five small pictures on a hand and send it",
+ "remix": "all",
+ "size": {
+  "narrow": 0.4773,
+  "wide": 1.07,
+  "turn": 560,
+  "most": 920,
+  "half": true
+ },
+ "front": {
+  "file": "index.html"
+ },
+ "still": {},
+ "fill": {
+  "nails": {
+   "kind": "list",
+   "ask": "Which of your things look good very small?",
+   "need": true,
+   "max": 60,
+   "of": {
+    "kind": "group",
+    "fields": {
+     "name": {
+      "kind": "text",
+      "label": "What is it called?",
+      "need": true,
+      "max": 24
+     },
+     "file": {
+      "kind": "file",
+      "label": "A picture of it. Without one it gets its first letter",
+      "of": "picture"
+     },
+     "price": {
+      "kind": "text",
+      "label": "What does one cost?",
+      "max": 10
+     },
+     "min": {
+      "kind": "number",
+      "label": "How many minutes does one take? Only if somebody sits for it",
+      "min": 0,
+      "max": 600
+     },
+     "words": {
+      "kind": "text",
+      "label": "Which colours are in it? People can ask for them",
+      "max": 60
+     },
+     "shape": {
+      "kind": "choice",
+      "label": "Its shape",
+      "options": [
+       {
+        "name": "oval",
+        "label": "oval"
+       },
+       {
+        "name": "almond",
+        "label": "almond"
+       },
+       {
+        "name": "square",
+        "label": "square"
+       },
+       {
+        "name": "coffin",
+        "label": "long"
+       },
+       {
+        "name": "short",
+        "label": "short"
+       }
+      ]
+     }
+    }
+   }
+  },
+  "free": {
+   "kind": "list",
+   "ask": "Which hours are free in your week? Sat 11:00",
+   "max": 20,
+   "of": {
+    "kind": "text",
+    "max": 12
+   }
+  },
+  "words": {
+   "kind": "group",
+   "fields": {
+    "tag": {
+     "kind": "text",
+     "ask": "What does the tag on your ring say?",
+     "max": 36
+    },
+    "many": {
+     "kind": "text",
+     "ask": "What do you say to people who want everything?",
+     "max": 40,
+     "line": 18,
+     "rows": 2
+    },
+    "till": {
+     "kind": "text",
+     "ask": "What do you say when a job takes all day?",
+     "max": 40
+    },
+    "toe": {
+     "kind": "text",
+     "ask": "What does the smallest one show?",
+     "max": 34
+    },
+    "money": {
+     "kind": "text",
+     "ask": "In which money do you count?",
+     "max": 8
+    }
+   }
+  },
+  "pictures": {
+   "kind": "group",
+   "fields": {
+    "near": {
+     "kind": "file",
+     "ask": "A photograph of your own room, for the smallest one",
+     "of": "picture",
+     "shape": "1:1"
+    },
+    "yours": {
+     "kind": "file",
+     "ask": "Which picture would you like to carry on your fingernail?",
+     "of": "picture",
+     "shape": "3:4"
+    }
+   }
+  }
+ },
+ "look": {
+  "swaps": {
+   "kind": "group",
+   "fields": {
+    "surface": {
+     "kind": "choice",
+     "label": "What they are tried on",
+     "options": [
+      {
+       "name": "hand",
+       "label": "a hand"
+      },
+      {
+       "name": "wall",
+       "label": "a wall"
+      }
+     ],
+     "default": "hand"
+    }
+   }
+  }
+ },
+ "starts": [
+  "nails"
+ ],
+ "about": [
+  "nails",
+  "words/tag"
+ ],
+ "bound": [],
+ "recipes": [
+  {
+   "as": "nails",
+   "to": "nails",
+   "takes": "list",
+   "least": 2,
+   "most": 60,
+   "map": {
+    "name": "name",
+    "file": "picture",
+    "price": "price",
+    "words": "note",
+    "off": "off"
+   },
+   "vary": {
+    "shape": [
+     "almond",
+     "oval",
+     "square",
+     "coffin",
+     "short"
+    ]
+   },
+   "long": {
+    "name": 30,
+    "price": 10,
+    "words": 90
+   }
+  },
+  {
+   "as": "photos",
+   "to": "nails",
+   "takes": "pictures",
+   "least": 2,
+   "most": 60,
+   "map": {
+    "file": "picture",
+    "name": "name"
+   },
+   "vary": {
+    "shape": [
+     "almond",
+     "oval",
+     "square",
+     "coffin",
+     "short"
+    ]
+   }
+  },
+  {
+   "as": "room",
+   "to": "pictures/near",
+   "takes": "picture"
+  }
+ ],
+ "adds": [
+  "chair"
+ ],
+ "ideas": [
+  "a seed stall: forty packets on a string, lay them on a pencil window box and it says what will be up by June",
+  "a tattooist's sheet of small flash stuck to a traced forearm, with the hours at the elbow",
+  "a button tin: choose six for a coat somebody has drawn, and it says which day the coat is ready"
+ ],
+ "why": "",
+ "bytes": 589307
+}

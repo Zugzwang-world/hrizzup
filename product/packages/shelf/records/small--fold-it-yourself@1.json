@@ -1,0 +1,311 @@
+{
+ "key": "small/fold-it-yourself",
+ "version": 1,
+ "plug": 1,
+ "small": true,
+ "name": "Fold it yourself",
+ "says": "A little booklet out of one sheet of paper: a cover, six pages, a back. Turn it, pull it open, ask for one.",
+ "group": "showing work",
+ "suits": [
+  "zine maker",
+  "poet",
+  "school class with a newsletter",
+  "café with six recipes",
+  "band with lyrics to hand out",
+  "small museum",
+  "walking club",
+  "wedding"
+ ],
+ "job": [
+  "what I make",
+  "my words"
+ ],
+ "kind": "paper",
+ "mood": [
+  "cheerful",
+  "restless"
+ ],
+ "colour": [
+  "white",
+  "black",
+  "green"
+ ],
+ "goes": [
+  "books and writing",
+  "making things",
+  "travel and roads"
+ ],
+ "loud": "quiet",
+ "era": "1990s",
+ "does": "Turn the pages, or pull it until it opens into one sheet",
+ "remix": "all",
+ "size": {
+  "narrow": 0.4667,
+  "wide": 1.778,
+  "turn": 640
+ },
+ "front": {
+  "file": "index.html"
+ },
+ "still": {},
+ "fill": {
+  "words": {
+   "kind": "group",
+   "fields": {
+    "number": {
+     "kind": "text",
+     "ask": "How many have you made before this one?",
+     "label": "Its number",
+     "max": 4
+    },
+    "nine": {
+     "kind": "text",
+     "ask": "What would you tell a stranger on a bus?",
+     "label": "The little extra page",
+     "max": 60
+    },
+    "poster": {
+     "kind": "text",
+     "ask": "What would you put on a big poster?",
+     "label": "The big words behind it",
+     "max": 16
+    },
+    "line": {
+     "kind": "text",
+     "ask": "And small, underneath?",
+     "label": "The small words behind it",
+     "max": 36,
+     "line": 12,
+     "rows": 2
+    },
+    "title": {
+     "kind": "text",
+     "ask": "If you had one small booklet to give away, what would it be called?",
+     "label": "On the cover",
+     "need": true,
+     "max": 34
+    },
+    "last": {
+     "kind": "text",
+     "ask": "What do you say to somebody who has read it to the end?",
+     "label": "On the back",
+     "max": 40
+    }
+   }
+  },
+  "pages": {
+   "kind": "list",
+   "ask": "What would you put in somebody's pocket, page by page?",
+   "label": "The pages",
+   "need": true,
+   "max": 24,
+   "of": {
+    "kind": "group",
+    "fields": {
+     "name": {
+      "kind": "text",
+      "label": "What is it called?",
+      "max": 44
+     },
+     "say": {
+      "kind": "long_text",
+      "label": "What does it say?",
+      "max": 140
+     },
+     "pic": {
+      "kind": "file",
+      "label": "A picture, it comes out as a photocopy",
+      "of": "picture"
+     },
+     "when": {
+      "kind": "text",
+      "label": "When is it?",
+      "max": 20
+     },
+     "price": {
+      "kind": "text",
+      "label": "What does it cost, if anything?",
+      "max": 10
+     }
+    }
+   }
+  },
+  "older": {
+   "kind": "list",
+   "ask": "What did you make before this one?",
+   "label": "In the tin box",
+   "max": 24,
+   "of": {
+    "kind": "group",
+    "fields": {
+     "say": {
+      "kind": "text",
+      "label": "What was it called?",
+      "need": true,
+      "max": 34
+     },
+     "text": {
+      "kind": "long_text",
+      "label": "What did it say? (one line for each page)",
+      "max": 600
+     },
+     "no": {
+      "kind": "number",
+      "label": "Which number was it?",
+      "min": 1,
+      "max": 9999
+     }
+    }
+   }
+  },
+  "stops": {
+   "kind": "list",
+   "ask": "Where do people come across the things you make?",
+   "label": "Where copies turn up",
+   "max": 9,
+   "of": {
+    "kind": "text",
+    "max": 20
+   }
+  },
+  "pictures": {
+   "kind": "group",
+   "fields": {
+    "cover": {
+     "kind": "file",
+     "label": "The picture on the cover",
+     "of": "picture"
+    }
+   }
+  }
+ },
+ "look": {
+  "pictures": {
+   "kind": "group",
+   "fields": {
+    "going": {
+     "kind": "file",
+     "ask": "A big picture for the back of the sheet",
+     "label": "The big picture behind it",
+     "of": "picture",
+     "shape": "1:2"
+    }
+   }
+  },
+  "swaps": {
+   "kind": "group",
+   "fields": {
+    "writer": {
+     "kind": "choice",
+     "label": "How it is written",
+     "options": [
+      {
+       "name": "typewriter",
+       "label": "On a typewriter"
+      },
+      {
+       "name": "nextdoor",
+       "label": "With a pencil"
+      }
+     ],
+     "default": "typewriter"
+    },
+    "paper": {
+     "kind": "choice",
+     "label": "The paper",
+     "options": [
+      {
+       "name": "white",
+       "label": "White"
+      },
+      {
+       "name": "yellow",
+       "label": "Yellow"
+      }
+     ],
+     "default": "white"
+    },
+    "mat": {
+     "kind": "choice",
+     "ask": "What does it all lie on?",
+     "label": "What it lies on",
+     "options": [
+      {
+       "name": "pic/mat.webp",
+       "label": "A cutting mat"
+      },
+      {
+       "name": "pic/desk.webp",
+       "label": "An old school desk"
+      }
+     ],
+     "default": "pic/mat.webp"
+    }
+   }
+  }
+ },
+ "starts": [
+  "pages"
+ ],
+ "about": [
+  "words/title",
+  "pages"
+ ],
+ "bound": [],
+ "recipes": [
+  {
+   "as": "list",
+   "to": "pages",
+   "takes": "list",
+   "least": 1,
+   "most": 24,
+   "map": {
+    "name": "name",
+    "say": "note",
+    "pic": "picture",
+    "when": "when",
+    "price": "price"
+   },
+   "long": {
+    "name": 44,
+    "say": 140,
+    "when": 20,
+    "price": 10
+   }
+  },
+  {
+   "as": "photos",
+   "to": "pages",
+   "takes": "pictures",
+   "least": 1,
+   "most": 24,
+   "needs": [
+    "picture"
+   ],
+   "map": {
+    "name": "name",
+    "pic": "picture"
+   },
+   "long": {
+    "name": 44
+   }
+  },
+  {
+   "as": "cover",
+   "to": "pictures/cover",
+   "takes": "picture"
+  }
+ ],
+ "adds": [
+  "printed",
+  "next",
+  "found"
+ ],
+ "ideas": [
+  "a recipe folded into eight, passed round a shared house, with stains for reviews",
+  "a band's set list zine handed out at the door, the back a poster with next gig",
+  "a neighbourhood walk on one sheet, each field one bench, found benches ticked off"
+ ],
+ "why": "",
+ "bytes": 1256500
+}

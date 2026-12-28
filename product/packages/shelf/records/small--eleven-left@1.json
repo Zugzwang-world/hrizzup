@@ -1,0 +1,286 @@
+{
+ "key": "small/eleven-left",
+ "version": 1,
+ "plug": 1,
+ "small": true,
+ "name": "Eleven left",
+ "says": "What is still there lies on the board. Take one, write your name on the bag, and it is kept for you.",
+ "group": "selling",
+ "suits": [
+  "baker",
+  "farm gate",
+  "cook who sells lunch",
+  "school club",
+  "brewery",
+  "potter"
+ ],
+ "job": [
+  "what I make",
+  "right now"
+ ],
+ "kind": "object",
+ "mood": [
+  "gentle",
+  "tidy"
+ ],
+ "colour": [
+  "brown",
+  "white",
+  "orange"
+ ],
+ "goes": [
+  "food and drink",
+  "shops and money",
+  "the city"
+ ],
+ "loud": "quiet",
+ "era": "today",
+ "does": "See what is left today, and have one kept",
+ "remix": "all",
+ "size": {
+  "narrow": 0.6,
+  "wide": 1.778,
+  "turn": 640
+ },
+ "front": {
+  "file": "index.html"
+ },
+ "still": {},
+ "fill": {
+  "words": {
+   "kind": "group",
+   "fields": {
+    "slate": {
+     "kind": "text",
+     "ask": "When does more come out? Say it as you would chalk it",
+     "from": "line",
+     "max": 32
+    },
+    "fell": {
+     "kind": "text",
+     "ask": "One came out wrong. What do you write beside it?",
+     "max": 40
+    },
+    "empty": {
+     "kind": "text",
+     "ask": "What stands on the board when everything is gone?",
+     "max": 40
+    },
+    "paper": {
+     "kind": "text",
+     "ask": "What should somebody know when they come to fetch it?",
+     "max": 48
+    },
+    "free": {
+     "kind": "text",
+     "ask": "One costs nothing. What is written under it?",
+     "max": 34
+    },
+    "ring": {
+     "kind": "text",
+     "ask": "What does the strip under the bell say?",
+     "max": 10
+    }
+   }
+  },
+  "board": {
+   "kind": "list",
+   "ask": "What do you make, and how many are there today?",
+   "need": true,
+   "max": 5,
+   "of": {
+    "kind": "group",
+    "fields": {
+     "name": {
+      "kind": "text",
+      "label": "What is it?",
+      "need": true,
+      "max": 18
+     },
+     "left": {
+      "kind": "number",
+      "label": "How many are left?",
+      "min": 0,
+      "max": 8
+     },
+     "price": {
+      "kind": "text",
+      "label": "What does it cost?",
+      "max": 8
+     },
+     "line": {
+      "kind": "text",
+      "label": "One line about it",
+      "max": 28
+     }
+    }
+   }
+  }
+ },
+ "look": {
+  "pictures": {
+   "kind": "group",
+   "fields": {
+    "wall": {
+     "kind": "file",
+     "ask": "The wall your window is in",
+     "of": "picture",
+     "shape": "1:1"
+    },
+    "window": {
+     "kind": "file",
+     "ask": "Your window, or your gate, or your stall",
+     "of": "picture",
+     "shape": "2:1"
+    },
+    "windowtall": {
+     "kind": "file",
+     "ask": "The same, for a phone",
+     "of": "picture",
+     "shape": "3:2"
+    },
+    "sill": {
+     "kind": "file",
+     "ask": "What the board stands on",
+     "of": "picture",
+     "shape": "3:1"
+    },
+    "board": {
+     "kind": "file",
+     "ask": "What the things lie on",
+     "of": "picture",
+     "shape": "2:1"
+    },
+    "boardtall": {
+     "kind": "file",
+     "ask": "The same, for a phone",
+     "of": "picture",
+     "shape": "6:5"
+    },
+    "heap": {
+     "kind": "file",
+     "ask": "Where the number is written",
+     "of": "picture",
+     "shape": "16:9"
+    },
+    "slate": {
+     "kind": "file",
+     "ask": "Your slate",
+     "of": "picture",
+     "shape": "5:4"
+    },
+    "basket": {
+     "kind": "file",
+     "ask": "What the next batch waits in",
+     "of": "picture",
+     "shape": "4:3"
+    },
+    "bell": {
+     "kind": "file",
+     "ask": "What people ring",
+     "of": "picture",
+     "shape": "3:5"
+    }
+   }
+  }
+ },
+ "starts": [
+  "board"
+ ],
+ "about": [
+  "words/slate",
+  "board"
+ ],
+ "bound": [
+  "bread",
+  "baking"
+ ],
+ "recipes": [
+  {
+   "as": "board",
+   "to": "board",
+   "takes": "list",
+   "least": 2,
+   "most": 5,
+   "map": {
+    "name": "name",
+    "line": "note",
+    "price": "price",
+    "left": {
+     "of": "count",
+     "else": 2
+    },
+    "out": {
+     "of": "count",
+     "else": 2
+    },
+    "at": {
+     "of": "when",
+     "as": "time",
+     "else": "07:00"
+    }
+   },
+   "vary": {
+    "pics": [
+     [
+      "pic/r1.webp",
+      "pic/r3.webp",
+      "pic/r2.webp",
+      "pic/r4.webp",
+      "pic/r5.webp",
+      "pic/r6.webp"
+     ],
+     [
+      "pic/b1.webp",
+      "pic/b2.webp"
+     ],
+     [
+      "pic/l1.webp",
+      "pic/l2.webp"
+     ],
+     [
+      "pic/r2.webp",
+      "pic/r6.webp"
+     ],
+     [
+      "pic/r5.webp",
+      "pic/r4.webp"
+     ]
+    ],
+    "half": [
+     [
+      "pic/h1.webp",
+      "pic/h3.webp"
+     ],
+     [
+      "pic/hb.webp"
+     ],
+     [
+      "pic/hl.webp"
+     ],
+     [
+      "pic/h3.webp"
+     ],
+     [
+      "pic/h1.webp"
+     ]
+    ]
+   },
+   "long": {
+    "name": 18,
+    "line": 28,
+    "price": 8
+   }
+  }
+ ],
+ "adds": [
+  "taken"
+ ],
+ "ideas": [
+  "eggs on straw at a gate, in boxes with names, money in a tin",
+  "six seats at a counter for tonight, a coat thrown over the one you keep",
+  "haircuts today: combs standing in a barber's glass, take one out and it has your hour"
+ ],
+ "why": "",
+ "bytes": 775976
+}

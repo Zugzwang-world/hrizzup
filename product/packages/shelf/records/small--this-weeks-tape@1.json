@@ -1,0 +1,305 @@
+{
+ "key": "small/this-weeks-tape",
+ "version": 1,
+ "plug": 1,
+ "small": true,
+ "name": "This week's tape",
+ "says": "A cassette with your songs on it. Press the pink key; write a song into the minutes that are left.",
+ "group": "music",
+ "suits": [
+  "musician",
+  "radio show",
+  "podcast",
+  "record shop",
+  "choir",
+  "somebody who makes mixtapes",
+  "running club",
+  "wedding couple"
+ ],
+ "job": [
+  "my music",
+  "right now"
+ ],
+ "kind": "player",
+ "mood": [
+  "nostalgic",
+  "gentle"
+ ],
+ "colour": [
+  "pink",
+  "black",
+  "white"
+ ],
+ "goes": [
+  "music",
+  "friends",
+  "night and sleep"
+ ],
+ "loud": "in between",
+ "era": "1990s",
+ "does": "Hear what is on the tape, and put a song on it",
+ "remix": "all",
+ "size": {
+  "narrow": 0.465,
+  "wide": 1.24,
+  "turn": 560,
+  "most": 1000,
+  "half": true
+ },
+ "front": {
+  "file": "index.html"
+ },
+ "still": {},
+ "fill": {
+  "words": {
+   "kind": "group",
+   "fields": {
+    "name": {
+     "kind": "text",
+     "ask": "Whose tape is it?",
+     "from": "name",
+     "max": 18
+    },
+    "strip": {
+     "kind": "text",
+     "ask": "What would you stick on your player, so that nobody walks off with it?",
+     "max": 22
+    },
+    "unit": {
+     "kind": "text",
+     "ask": "What is one of them: a tape, a week, a chapter?",
+     "max": 10
+    },
+    "note": {
+     "kind": "text",
+     "ask": "This one in three or four words",
+     "max": 22
+    },
+    "free": {
+     "kind": "text",
+     "ask": "What do you ask somebody who may add a song?",
+     "max": 34
+    },
+    "day": {
+     "kind": "text",
+     "ask": "When is the next one made?",
+     "max": 24
+    },
+    "next": {
+     "kind": "text",
+     "ask": "What did you hear most when you were fourteen?",
+     "max": 34
+    }
+   }
+  },
+  "numbers": {
+   "kind": "group",
+   "fields": {
+    "latest": {
+     "kind": "number",
+     "ask": "Which number is this one?",
+     "min": 0,
+     "max": 999
+    }
+   }
+  },
+  "sounds": {
+   "kind": "group",
+   "fields": {
+    "nolabel": {
+     "kind": "file",
+     "ask": "A sound with no name on it: a street, a kitchen, somebody humming",
+     "of": "sound"
+    }
+   }
+  },
+  "songs": {
+   "kind": "list",
+   "ask": "What are you listening to, or what have you recorded?",
+   "need": true,
+   "max": 60,
+   "of": {
+    "kind": "group",
+    "fields": {
+     "title": {
+      "kind": "text",
+      "label": "What is it called?",
+      "need": true,
+      "max": 44
+     },
+     "line": {
+      "kind": "text",
+      "label": "One line about it",
+      "max": 48
+     },
+     "file": {
+      "kind": "file",
+      "label": "The sound itself",
+      "of": "sound"
+     },
+     "link": {
+      "kind": "link",
+      "label": "Where can it be heard?"
+     },
+     "len": {
+      "kind": "text",
+      "label": "How long? 3:20",
+      "max": 5
+     },
+     "by": {
+      "kind": "text",
+      "label": "By whom?",
+      "max": 40
+     },
+     "ago": {
+      "kind": "number",
+      "label": "How many tapes ago? 0 is this one",
+      "min": 0,
+      "max": 60
+     }
+    }
+   }
+  }
+ },
+ "look": {
+  "pictures": {
+   "kind": "group",
+   "fields": {
+    "player": {
+     "kind": "choice",
+     "ask": "A photograph of your own player, seen from above",
+     "label": "The player",
+     "options": [
+      {
+       "name": "pic/body.webp",
+       "label": "Black"
+      },
+      {
+       "name": "pic/body-grey.webp",
+       "label": "Grey"
+      }
+     ],
+     "default": "pic/body.webp"
+    },
+    "playkey": {
+     "kind": "choice",
+     "ask": "The play button of your own player",
+     "label": "The play key",
+     "options": [
+      {
+       "name": "pic/key3.webp",
+       "label": "Pink"
+      },
+      {
+       "name": "pic/key3-plain.webp",
+       "label": "Like the others"
+      }
+     ],
+     "default": "pic/key3.webp"
+    }
+   }
+  },
+  "swaps": {
+   "kind": "group",
+   "fields": {
+    "hand": {
+     "kind": "choice",
+     "ask": "Whose handwriting?",
+     "label": "Handwriting",
+     "options": [
+      {
+       "name": "annie",
+       "label": "Clear, upright"
+      },
+      {
+       "name": "cedar",
+       "label": "Joined up"
+      }
+     ],
+     "default": "annie"
+    },
+    "pen": {
+     "kind": "choice",
+     "ask": "What do you write with?",
+     "label": "Pen",
+     "options": [
+      {
+       "name": "ball",
+       "label": "Ballpoint"
+      },
+      {
+       "name": "felt",
+       "label": "Felt pen"
+      },
+      {
+       "name": "pencil",
+       "label": "Pencil"
+      }
+     ],
+     "default": "ball"
+    }
+   }
+  }
+ },
+ "starts": [
+  "songs"
+ ],
+ "about": [
+  "words/name",
+  "words/note",
+  "songs"
+ ],
+ "bound": [
+  "music",
+  "songs",
+  "radio",
+  "podcast",
+  "stories read aloud",
+  "recordings"
+ ],
+ "recipes": [
+  {
+   "as": "songs",
+   "to": "songs",
+   "takes": "list",
+   "least": 1,
+   "most": 15,
+   "map": {
+    "title": "name",
+    "line": "note",
+    "file": "sound",
+    "link": "link"
+   },
+   "set": {
+    "ago": 0
+   },
+   "long": {
+    "title": 44,
+    "line": 48
+   }
+  },
+  {
+   "as": "nolabel",
+   "to": "sounds/nolabel",
+   "takes": "sound"
+  },
+  {
+   "as": "note",
+   "to": "words/note",
+   "takes": "text",
+   "long": {
+    "note": 22
+   }
+  }
+ ],
+ "adds": [
+  "tape"
+ ],
+ "ideas": [
+  "the same tape for bedtime stories, one side a week, a child's question in the free minutes",
+  "a tape of voice messages from a grandfather, each crossed off when somebody has answered",
+  "bird calls heard from one window, the card saying at what hour"
+ ],
+ "why": "",
+ "bytes": 737066
+}

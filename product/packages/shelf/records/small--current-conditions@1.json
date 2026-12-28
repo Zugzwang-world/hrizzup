@@ -1,0 +1,253 @@
+{
+ "key": "small/current-conditions",
+ "version": 1,
+ "plug": 1,
+ "small": true,
+ "name": "Current conditions",
+ "says": "A park's wooden board that says how things stand with you today. Slats turn round, cards hang on hooks.",
+ "group": "right now",
+ "suits": [
+  "somebody ill at home",
+  "parents of a newborn",
+  "swimming club",
+  "small museum",
+  "bakery",
+  "language school",
+  "band",
+  "allotment office"
+ ],
+ "job": [
+  "right now",
+  "who I am"
+ ],
+ "kind": "sign or title",
+ "mood": [
+  "gentle",
+  "funny"
+ ],
+ "colour": [
+  "brown",
+  "green",
+  "yellow"
+ ],
+ "goes": [
+  "friends",
+  "home and family",
+  "sky and weather"
+ ],
+ "loud": "quiet",
+ "era": "1970s",
+ "does": "Read how things stand, and hang up a card",
+ "remix": "all",
+ "size": {
+  "narrow": 0.48,
+  "wide": 1.778,
+  "turn": 600,
+  "half": true
+ },
+ "front": {
+  "file": "index.html"
+ },
+ "still": {},
+ "fill": {
+  "words": {
+   "kind": "group",
+   "fields": {
+    "title": {
+     "kind": "text",
+     "ask": "Whose board is it?",
+     "from": "name",
+     "max": 34
+    },
+    "dial": {
+     "kind": "text",
+     "ask": "What does the arrow measure at your place?",
+     "max": 18
+    },
+    "note": {
+     "kind": "text",
+     "ask": "A note you would pin up for whoever looks in",
+     "from": "line",
+     "max": 60,
+     "line": 20,
+     "rows": 3
+    },
+    "blank": {
+     "kind": "text",
+     "ask": "And one thing nobody asks about?",
+     "max": 40
+    },
+    "book": {
+     "kind": "text",
+     "ask": "Who came yesterday? One line for the visitors' book",
+     "max": 80,
+     "line": 25,
+     "rows": 3
+    },
+    "ranger": {
+     "kind": "text",
+     "ask": "How do you sign the visitors' book?",
+     "max": 18
+    }
+   }
+  },
+  "signs": {
+   "kind": "list",
+   "ask": "What should people know today without having to ask?",
+   "need": true,
+   "max": 21,
+   "of": {
+    "kind": "group",
+    "fields": {
+     "what": {
+      "kind": "text",
+      "label": "What? STAIRS",
+      "need": true,
+      "max": 24
+     },
+     "state": {
+      "kind": "text",
+      "label": "And how is it? CLOSED",
+      "need": true,
+      "max": 20
+     },
+     "colour": {
+      "kind": "choice",
+      "label": "Its colour",
+      "options": [
+       {
+        "name": "green",
+        "label": "green, yes"
+       },
+       {
+        "name": "yellow",
+        "label": "yellow"
+       },
+       {
+        "name": "red",
+        "label": "red, no"
+       },
+       {
+        "name": "white",
+        "label": "white"
+       }
+      ]
+     },
+     "back": {
+      "kind": "text",
+      "label": "What stands on the back?",
+      "max": 38
+     }
+    }
+   }
+  },
+  "fire": {
+   "kind": "list",
+   "ask": "Say it in five steps, from calm to too much",
+   "max": 5,
+   "of": {
+    "kind": "text",
+    "max": 26
+   }
+  },
+  "numbers": {
+   "kind": "group",
+   "fields": {
+    "fire": {
+     "kind": "number",
+     "ask": "Where does the arrow stand today? 0 is calm, 4 is too much",
+     "min": 0,
+     "max": 4
+    }
+   }
+  },
+  "pictures": {
+   "kind": "group",
+   "fields": {
+    "ground": {
+     "kind": "file",
+     "ask": "What do you see from your own door?",
+     "of": "picture",
+     "shape": "16:9"
+    }
+   }
+  }
+ },
+ "look": {
+  "swaps": {
+   "kind": "group",
+   "fields": {
+    "paint": {
+     "kind": "choice",
+     "ask": "Dark park wood, or painted white and green?",
+     "label": "The board",
+     "options": [
+      {
+       "name": "park",
+       "label": "dark wood"
+      },
+      {
+       "name": "tide",
+       "label": "white and green"
+      }
+     ],
+     "default": "park"
+    }
+   }
+  }
+ },
+ "starts": [
+  "signs"
+ ],
+ "about": [
+  "words/title",
+  "signs"
+ ],
+ "bound": [],
+ "recipes": [
+  {
+   "as": "signs",
+   "to": "signs",
+   "takes": "list",
+   "least": 1,
+   "most": 21,
+   "map": {
+    "what": {
+     "of": "name",
+     "as": "upper"
+    },
+    "when": "when",
+    "price": "price",
+    "back": "note"
+   },
+   "vary": {
+    "colour": [
+     "yellow",
+     "green",
+     "white"
+    ]
+   },
+   "long": {
+    "what": 34,
+    "when": 18,
+    "price": 12,
+    "back": 44
+   }
+  },
+  {
+   "as": "ground",
+   "to": "pictures/ground",
+   "takes": "picture"
+  }
+ ],
+ "adds": [
+  "cards"
+ ],
+ "ideas": [
+  "a shop door: the slats are the opening hours, the dial is how busy it is, the cards are orders to pick up",
+  "a band's van: which song is rehearsed, who drives, what to bring to the gig",
+  "an allotment gate: what needs water, what is ripe, who has the key"
+ ],
+ "why": "",
+ "bytes": 934949
+}

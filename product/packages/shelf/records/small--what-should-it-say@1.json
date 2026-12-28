@@ -1,0 +1,384 @@
+{
+ "key": "small/what-should-it-say",
+ "version": 1,
+ "plug": 1,
+ "small": true,
+ "name": "What should it say?",
+ "says": "A white heart of a cake asks what it should say. Type, and it is piped on in red.",
+ "group": "selling",
+ "suits": [
+  "baker",
+  "wedding planner",
+  "band with new songs",
+  "florist",
+  "birthday page",
+  "café",
+  "school club",
+  "letter writer"
+ ],
+ "job": [
+  "what I make"
+ ],
+ "kind": "object",
+ "mood": [
+  "funny",
+  "tender"
+ ],
+ "colour": [
+  "white",
+  "pink",
+  "red"
+ ],
+ "goes": [
+  "food and drink",
+  "love",
+  "holidays and parties"
+ ],
+ "loud": "quiet",
+ "era": "today",
+ "does": "Type the words on a cake and send it",
+ "remix": "all",
+ "size": {
+  "narrow": 0.4651,
+  "wide": 1.475,
+  "turn": 600,
+  "half": true
+ },
+ "front": {
+  "file": "index.html"
+ },
+ "still": {},
+ "fill": {
+  "place": {
+   "kind": "text",
+   "ask": "Where are you?",
+   "max": 16
+  },
+  "words": {
+   "kind": "group",
+   "fields": {
+    "cake": {
+     "kind": "text",
+     "ask": "What would you pipe for somebody who has it coming?",
+     "max": 48,
+     "line": 14,
+     "rows": 2
+    },
+    "question": {
+     "kind": "text",
+     "ask": "What do you ask somebody who writes to you?",
+     "max": 30
+    },
+    "toolong": {
+     "kind": "text",
+     "ask": "What do you say when it's far too long?",
+     "max": 36
+    },
+    "wont": {
+     "kind": "text",
+     "ask": "Which words would you never write for anybody? With commas between",
+     "max": 160
+    },
+    "refuse": {
+     "kind": "text",
+     "ask": "What do you say to those?",
+     "max": 36
+    },
+    "unsaid": {
+     "kind": "text",
+     "ask": "What would you have to have written on a cake so as not to have to say it?",
+     "max": 48
+    },
+    "whichday": {
+     "kind": "text",
+     "ask": "What do you ask when they pick a day?",
+     "max": 14
+    },
+    "week": {
+     "kind": "text",
+     "ask": "What do you call your week?",
+     "max": 16
+    },
+    "note": {
+     "kind": "text",
+     "ask": "Who is your cake for?",
+     "max": 44
+    },
+    "others": {
+     "kind": "text",
+     "ask": "What do you call the ones to choose from?",
+     "max": 30
+    },
+    "bring": {
+     "kind": "text",
+     "ask": "How do you get it to them, and what does that cost?",
+     "max": 24
+    },
+    "send": {
+     "kind": "text",
+     "ask": "What does the button say that sends it to you?",
+     "max": 14
+    },
+    "thanks": {
+     "kind": "text",
+     "ask": "What do you tell people who have written to you?",
+     "max": 60
+    }
+   }
+  },
+  "numbers": {
+   "kind": "group",
+   "fields": {
+    "third": {
+     "kind": "number",
+     "ask": "What does a third layer cost on top?"
+    }
+   }
+  },
+  "pictures": {
+   "kind": "group",
+   "fields": {
+    "card": {
+     "kind": "file",
+     "ask": "Which picture belongs over your week?",
+     "of": "picture",
+     "shape": "4:7"
+    },
+    "ask": {
+     "kind": "file",
+     "ask": "Which small picture makes you smile?",
+     "of": "picture",
+     "shape": "5:6"
+    }
+   }
+  },
+  "links": {
+   "kind": "group",
+   "fields": {
+    "pay": {
+     "kind": "link",
+     "ask": "Where can they pay you?"
+    }
+   }
+  },
+  "money": {
+   "kind": "text",
+   "ask": "In which money do you count?",
+   "max": 4
+  },
+  "sizes": {
+   "kind": "list",
+   "ask": "If you sell them: how many people does one feed, and what does it cost?",
+   "max": 4,
+   "of": {
+    "kind": "group",
+    "fields": {
+     "for": {
+      "kind": "text",
+      "label": "For how many?",
+      "need": true,
+      "max": 8
+     },
+     "price": {
+      "kind": "number",
+      "label": "What does it cost?",
+      "min": 0,
+      "max": 100000
+     }
+    }
+   }
+  },
+  "inside": {
+   "kind": "list",
+   "ask": "What do you like best inside a cake?",
+   "max": 5,
+   "of": {
+    "kind": "group",
+    "fields": {
+     "say": {
+      "kind": "text",
+      "label": "What is it?",
+      "need": true,
+      "max": 16
+     },
+     "ink": {
+      "kind": "colour",
+      "label": "Its colour"
+     }
+    }
+   }
+  },
+  "days": {
+   "kind": "group",
+   "ask": "If you make things to order: how many can you manage on each day of the week?",
+   "fields": {
+    "Mon": {
+     "kind": "number",
+     "label": "Monday",
+     "min": 0,
+     "max": 99
+    },
+    "Tue": {
+     "kind": "number",
+     "label": "Tuesday",
+     "min": 0,
+     "max": 99
+    },
+    "Wed": {
+     "kind": "number",
+     "label": "Wednesday",
+     "min": 0,
+     "max": 99
+    },
+    "Thu": {
+     "kind": "number",
+     "label": "Thursday",
+     "min": 0,
+     "max": 99
+    },
+    "Fri": {
+     "kind": "number",
+     "label": "Friday",
+     "min": 0,
+     "max": 99
+    },
+    "Sat": {
+     "kind": "number",
+     "label": "Saturday",
+     "min": 0,
+     "max": 99
+    },
+    "Sun": {
+     "kind": "number",
+     "label": "Sunday",
+     "min": 0,
+     "max": 99
+    }
+   }
+  },
+  "said": {
+   "kind": "list",
+   "ask": "What could stand on your cakes? Your songs, your breads, or what people say to each other",
+   "need": true,
+   "max": 24,
+   "of": {
+    "kind": "group",
+    "fields": {
+     "say": {
+      "kind": "text",
+      "label": "What does it say?",
+      "need": true,
+      "max": 40
+     },
+     "by": {
+      "kind": "text",
+      "label": "A few words about it",
+      "max": 60
+     },
+     "when": {
+      "kind": "text",
+      "label": "When?",
+      "max": 16
+     },
+     "price": {
+      "kind": "text",
+      "label": "What does it cost?",
+      "max": 10
+     }
+    }
+   }
+  }
+ },
+ "look": {
+  "swaps": {
+   "kind": "group",
+   "fields": {
+    "body": {
+     "kind": "choice",
+     "ask": "A heart cake, or a gingerbread heart?",
+     "label": "What is written on",
+     "options": [
+      {
+       "name": "cake",
+       "label": "a heart cake"
+      },
+      {
+       "name": "gingerbread",
+       "label": "a gingerbread heart"
+      }
+     ],
+     "default": "cake"
+    }
+   }
+  },
+  "icing": {
+   "kind": "colour",
+   "label": "The icing"
+  }
+ },
+ "starts": [
+  "said"
+ ],
+ "about": [
+  "said",
+  "words/cake",
+  "words/question"
+ ],
+ "bound": [],
+ "recipes": [
+  {
+   "as": "said",
+   "to": "said",
+   "takes": "list",
+   "least": 1,
+   "most": 24,
+   "map": {
+    "say": {
+     "of": "name",
+     "as": "upper"
+    },
+    "name": "name",
+    "by": "note",
+    "when": "when",
+    "price": "price",
+    "off": "off"
+   },
+   "set": {
+    "thing": true
+   },
+   "vary": {
+    "layers": [
+     2,
+     2,
+     3,
+     2,
+     3,
+     2,
+     3
+    ]
+   },
+   "long": {
+    "say": 34,
+    "name": 60,
+    "by": 60,
+    "when": 16,
+    "price": 10
+   }
+  },
+  {
+   "as": "ask",
+   "to": "pictures/ask",
+   "takes": "picture"
+  }
+ ],
+ "adds": [
+  "orders"
+ ],
+ "ideas": [
+  "a tattooist's banner: type it, it curls onto an arm in blue-black",
+  "a sign painter's shop window: it is brushed onto the glass from inside, seen from the street",
+  "a sash for the bride's aunt, embroidered letter by letter, with the fitting day to choose"
+ ],
+ "why": "",
+ "bytes": 795758
+}

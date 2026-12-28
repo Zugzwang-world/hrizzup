@@ -1,0 +1,282 @@
+{
+ "key": "small/whats-in-my-bag",
+ "version": 1,
+ "plug": 1,
+ "small": true,
+ "name": "What's in my bag",
+ "says": "A bag tipped out on the bed. Each thing in it leads to one thing of yours, and the receipt lists them all.",
+ "group": "links and menus",
+ "suits": [
+  "singer who also sells earrings",
+  "taxi driver",
+  "district nurse",
+  "market stall",
+  "teacher with odd jobs",
+  "scout group",
+  "somebody who does nine things"
+ ],
+ "job": [
+  "doors to my pages",
+  "who I am",
+  "what I make"
+ ],
+ "kind": "object",
+ "mood": [
+  "loud",
+  "cheerful"
+ ],
+ "colour": [
+  "pink",
+  "green"
+ ],
+ "goes": [
+  "clothes and beauty",
+  "music",
+  "making things"
+ ],
+ "loud": "in between",
+ "era": "today",
+ "does": "Pick a thing up, or read the receipt",
+ "remix": "all",
+ "size": {
+  "narrow": 0.467,
+  "wide": 1.778,
+  "turn": 620
+ },
+ "front": {
+  "file": "index.html"
+ },
+ "still": {},
+ "fill": {
+  "words": {
+   "kind": "group",
+   "fields": {
+    "name": {
+     "kind": "text",
+     "ask": "What name goes at the top of your receipt?",
+     "from": "name",
+     "max": 16
+    },
+    "greet": {
+     "kind": "text",
+     "ask": "What does the receipt say under your name?",
+     "from": "line",
+     "max": 60
+    },
+    "change": {
+     "kind": "text",
+     "ask": "And under the total?",
+     "max": 24
+    },
+    "hold": {
+     "kind": "text",
+     "ask": "What is at the very bottom of your bag that you never mention?",
+     "max": 52
+    },
+    "label": {
+     "kind": "text",
+     "ask": "What do you write on the side pocket, where people put things in?",
+     "max": 18
+    },
+    "pocket": {
+     "kind": "text",
+     "ask": "What have you had with you every day for years?",
+     "max": 70
+    }
+   }
+  },
+  "things": {
+   "kind": "list",
+   "ask": "What do you do, make or carry about? One thing in the bag for each",
+   "need": true,
+   "max": 24,
+   "of": {
+    "kind": "group",
+    "fields": {
+     "name": {
+      "kind": "text",
+      "label": "What is it?",
+      "need": true,
+      "max": 34
+     },
+     "value": {
+      "kind": "text",
+      "label": "What stands behind it on the receipt? A price, a word",
+      "max": 14
+     },
+     "say": {
+      "kind": "text",
+      "label": "What do you say about it?",
+      "max": 90
+     },
+     "to": {
+      "kind": "link",
+      "label": "Where does it lead?"
+     },
+     "door": {
+      "kind": "text",
+      "label": "And what do people do there?",
+      "max": 18
+     },
+     "when": {
+      "kind": "text",
+      "label": "When? Tue 18:00",
+      "max": 24
+     },
+     "pic": {
+      "kind": "file",
+      "label": "The thing itself, cut out",
+      "of": "cut"
+     },
+     "picture": {
+      "kind": "file",
+      "label": "Or a photograph of it",
+      "of": "picture"
+     },
+     "since": {
+      "kind": "date",
+      "label": "Since when is it in there?"
+     },
+     "off": {
+      "kind": "boolean",
+      "label": "Is it gone just now?"
+     }
+    }
+   }
+  },
+  "bits": {
+   "kind": "list",
+   "ask": "What else is always in your bag, and leads nowhere?",
+   "max": 10,
+   "of": {
+    "kind": "group",
+    "fields": {
+     "name": {
+      "kind": "text",
+      "label": "What is it?",
+      "need": true,
+      "max": 24
+     },
+     "say": {
+      "kind": "text",
+      "label": "And why?",
+      "max": 70
+     },
+     "pic": {
+      "kind": "file",
+      "label": "The thing, cut out",
+      "need": true,
+      "of": "cut"
+     }
+    }
+   }
+  }
+ },
+ "look": {
+  "pictures": {
+   "kind": "group",
+   "fields": {
+    "ground": {
+     "kind": "file",
+     "ask": "What do you tip your bag out on?",
+     "label": "Your own bed, table or floor",
+     "of": "picture",
+     "shape": "4:3"
+    }
+   }
+  },
+  "swaps": {
+   "kind": "group",
+   "fields": {
+    "place": {
+     "kind": "choice",
+     "ask": "Where is it tipped out: on a bed, or in a car?",
+     "label": "Where it is tipped out",
+     "options": [
+      {
+       "name": "bed",
+       "label": "A bag on a bed"
+      },
+      {
+       "name": "car",
+       "label": "The seat of a car"
+      }
+     ],
+     "default": "bed"
+    }
+   }
+  }
+ },
+ "starts": [
+  "things"
+ ],
+ "about": [
+  "words/name",
+  "words/greet",
+  "things"
+ ],
+ "bound": [],
+ "recipes": [
+  {
+   "as": "things",
+   "to": "things",
+   "takes": "list",
+   "least": 1,
+   "most": 24,
+   "map": {
+    "name": "name",
+    "value": "price",
+    "say": "note",
+    "when": "when",
+    "picture": "picture",
+    "to": "link",
+    "off": "off"
+   },
+   "long": {
+    "name": 34,
+    "value": 14,
+    "say": 90,
+    "when": 24
+   }
+  },
+  {
+   "as": "links",
+   "to": "things",
+   "takes": "links",
+   "least": 1,
+   "most": 24,
+   "map": {
+    "name": "name",
+    "say": "note",
+    "to": "link"
+   },
+   "long": {
+    "name": 34,
+    "say": 90
+   }
+  },
+  {
+   "as": "ground",
+   "to": "pictures/ground",
+   "takes": "picture"
+  },
+  {
+   "as": "pocket",
+   "to": "words/pocket",
+   "takes": "text",
+   "long": {
+    "pocket": 70
+   }
+  }
+ ],
+ "adds": [
+  "pocketed"
+ ],
+ "ideas": [
+  "a coat pocket turned out on a kitchen table after a long trip",
+  "a fisherman's tackle box emptied on the jetty",
+  "a school satchel on a gym bench, everything with a name tag"
+ ],
+ "why": "",
+ "bytes": 706726
+}

@@ -1,0 +1,313 @@
+{
+ "key": "small/not-next-to-uncle",
+ "version": 1,
+ "plug": 1,
+ "small": true,
+ "name": "Who sits where",
+ "says": "A laid table with a card for everybody. Red wool shows who can't sit together, and anyone may try to fix it.",
+ "group": "events and invitations",
+ "suits": [
+  "wedding couple",
+  "school class",
+  "choir",
+  "office that moves house",
+  "board game club",
+  "family with a long table",
+  "restaurant"
+ ],
+ "job": [
+  "what lies behind",
+  "write to me"
+ ],
+ "kind": "object",
+ "mood": [
+  "funny",
+  "restless"
+ ],
+ "colour": [
+  "white",
+  "red",
+  "green"
+ ],
+ "goes": [
+  "holidays and parties",
+  "home and family",
+  "food and drink"
+ ],
+ "loud": "in between",
+ "era": "today",
+ "does": "Move the cards until everybody is happy, and send your plan",
+ "remix": "all",
+ "size": {
+  "narrow": 0.467,
+  "wide": 1.778,
+  "turn": 600
+ },
+ "front": {
+  "file": "index.html"
+ },
+ "still": {},
+ "fill": {
+  "words": {
+   "kind": "group",
+   "fields": {
+    "wedding": {
+     "kind": "text",
+     "ask": "What is the occasion, and when?",
+     "from": "line",
+     "max": 24
+    },
+    "unhappy": {
+     "kind": "text",
+     "ask": "What do you call somebody who would rather sit elsewhere?",
+     "max": 12
+    },
+    "quiet": {
+     "kind": "text",
+     "ask": "What do you say when at last nobody minds anybody?",
+     "max": 36
+    },
+    "spare": {
+     "kind": "text",
+     "ask": "For whom would you lay a plate, just in case?",
+     "max": 44
+    },
+    "envelope": {
+     "kind": "text",
+     "ask": "What would people write on an envelope with their plan in it?",
+     "max": 20
+    }
+   }
+  },
+  "pictures": {
+   "kind": "group",
+   "fields": {
+    "snap": {
+     "kind": "file",
+     "ask": "A picture of somebody who isn't invited",
+     "from": "photos",
+     "of": "picture",
+     "shape": "5:4"
+    }
+   }
+  },
+  "tables": {
+   "kind": "list",
+   "ask": "How many tables are there, and how many chairs?",
+   "max": 12,
+   "of": {
+    "kind": "group",
+    "fields": {
+     "shape": {
+      "kind": "choice",
+      "label": "Shape",
+      "options": [
+       {
+        "name": "long",
+        "label": "Long"
+       },
+       {
+        "name": "round",
+        "label": "Round"
+       },
+       {
+        "name": "desk",
+        "label": "School desk"
+       }
+      ]
+     },
+     "seats": {
+      "kind": "number",
+      "label": "Chairs",
+      "min": 2,
+      "max": 18
+     },
+     "near": {
+      "kind": "choice",
+      "label": "It stands",
+      "options": [
+       {
+        "name": "",
+        "label": "Anywhere"
+       },
+       {
+        "name": "door",
+        "label": "Near the door"
+       },
+       {
+        "name": "window",
+        "label": "In the sun"
+       },
+       {
+        "name": "front",
+        "label": "In front"
+       }
+      ]
+     }
+    }
+   }
+  },
+  "guests": {
+   "kind": "list",
+   "ask": "Who is coming, and what does one have to know about them?",
+   "need": true,
+   "max": 60,
+   "of": {
+    "kind": "group",
+    "fields": {
+     "name": {
+      "kind": "text",
+      "label": "Who?",
+      "need": true,
+      "max": 22
+     },
+     "note": {
+      "kind": "text",
+      "label": "What one has to know",
+      "max": 60
+     },
+     "not": {
+      "kind": "text",
+      "label": "Not next to",
+      "max": 22
+     },
+     "with": {
+      "kind": "text",
+      "label": "Comes with",
+      "max": 22
+     },
+     "wants": {
+      "kind": "choice",
+      "label": "Would like",
+      "options": [
+       {
+        "name": "",
+        "label": "Any chair"
+       },
+       {
+        "name": "door",
+        "label": "Near the door"
+       },
+       {
+        "name": "wall",
+        "label": "A wall behind them"
+       },
+       {
+        "name": "shade",
+        "label": "No sun"
+       },
+       {
+        "name": "end",
+        "label": "The end of the table"
+       }
+      ]
+     },
+     "eats": {
+      "kind": "text",
+      "label": "Eats",
+      "max": 20
+     },
+     "back": {
+      "kind": "text",
+      "label": "On the back of the card",
+      "max": 90
+     }
+    }
+   }
+  },
+  "private": {
+   "kind": "boolean",
+   "label": "People may only look, not move the cards"
+  }
+ },
+ "look": {},
+ "starts": [
+  "guests"
+ ],
+ "about": [
+  "words/wedding",
+  "guests"
+ ],
+ "bound": [
+  "people",
+  "guests",
+  "team",
+  "class",
+  "band",
+  "family",
+  "dinner"
+ ],
+ "recipes": [
+  {
+   "as": "guests",
+   "to": "guests",
+   "takes": "list",
+   "least": 3,
+   "most": 24,
+   "map": {
+    "name": "name",
+    "note": "note",
+    "when": "when",
+    "price": "price",
+    "off": "off"
+   },
+   "vary": {
+    "at": [
+     "1.3",
+     "1.10",
+     "1.5",
+     "1.12",
+     "1.14",
+     "1.8",
+     "1.1",
+     "1.7",
+     "1.13",
+     "1.4",
+     "1.9",
+     "1.2",
+     "1.6",
+     "2.1",
+     "2.4",
+     "2.6",
+     "3.2",
+     "3.5",
+     "3.7",
+     "2.3",
+     "2.8",
+     "3.1",
+     "3.4",
+     "3.8"
+    ]
+   },
+   "long": {
+    "name": 34,
+    "note": 60,
+    "when": 20,
+    "price": 12
+   }
+  },
+  {
+   "as": "occasion",
+   "to": "words/wedding",
+   "takes": "text",
+   "long": {
+    "wedding": 24
+   }
+  },
+  {
+   "as": "snap",
+   "to": "pictures/snap",
+   "takes": "picture"
+  }
+ ],
+ "adds": [
+  "plans"
+ ],
+ "ideas": [
+  "a car boot seen from above: who sits where on the long drive, and who gets car sick",
+  "a band's tour van with the bunks and the one who snores",
+  "a shared allotment: whose bed lies beside whose, and whose hedge shades whom"
+ ],
+ "why": "",
+ "bytes": 915020
+}
