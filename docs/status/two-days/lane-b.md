@@ -30,7 +30,12 @@ The builder's two-day run, 28 to 30 December 2026. This lane is what a person bu
 - **The pages to try things on run the server's own rules in the browser** and never ask the server. Publishing, sending and an AI need a page of one's own, and say so.
 - **With a keyboard the first field is ready to type in; on a phone it isn't,** since the phone's keyboard would cover what is being changed.
 - **Publishing waits until every change has been sent.**
+- **Making a page begins with a choice of good starts,** each a whole page to change, and an empty one beside them.
+- **The studio stands in the server's first answer, bars and all,** and rests until the page is open in the browser. What a hand needs is fetched with the first touch, a drawer when it opens, and an element's frame only with a page that has an element. A piece that doesn't arrive says so and never takes the page with it.
+- **Made letters are fetched as data, not as code** (lane D's package; the outlines were the largest piece of every page).
+- **The checks walk through it once on a phone and once on a laptop** (`e2e/journeys/studio.spec.ts`): choose a start, change words, add a list, undo, reload, open it again.
 
 ## Open
 
 - The invented page `/sandbox/remix` (lane D's) is close to its load budget; it warned twice today.
+- A page with an element loads about 35 KB more, most of it the frame's rules for messages. They could wait until the element wakes (lane C's).

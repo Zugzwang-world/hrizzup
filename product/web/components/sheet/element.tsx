@@ -1,7 +1,11 @@
 import type { Thing } from '@hrizzup/page';
-import { Suspense } from 'react';
-import { FrameOf } from '@/components/frame/index.ts';
+import { lazy, Suspense } from 'react';
 import type { Drawn } from './types.ts';
+
+/** The frame and its door come only with a page that has an element on it. The server draws the photograph either way. */
+const FrameOf = lazy(async () => ({
+  default: (await import('@/components/frame/index.ts')).FrameOf,
+}));
 
 type ElementProps = Pick<Drawn, 'page' | 'files' | 'mode' | 'awake'> & {
   thing: Thing;
