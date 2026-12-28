@@ -41,7 +41,7 @@ export function waysMadeBy(ops: StepLike['ops'], page: PageLike): WayKey[] {
     { n: 2, by: { who: 'code', name: 'idea' }, ops, at },
   ];
   const after = apply(page, ops);
-  const told = digest(after, { whole: after, steps, mine: 0, shelf: SHELF });
+  const told = digest(after, { whole: after, off: [], steps, mine: 0, shelf: SHELF });
   return [...waysIn(told)].filter(([, by]) => by.has('idea')).map(([of]) => of);
 }
 
@@ -68,6 +68,24 @@ export function rehearse(learnt: Learnt, n = AT_ONCE): Trial[] {
   return stage().flatMap(({ panel, from }) =>
     SEEDS.map((seed) => ({ panel, seed, ideas: choose(from, undefined, n, { seed, learnt }) })),
   );
+}
+
+/**
+ * The pages with something missing, tried with many more seeds: a need is met or not by chance of the
+ * draw, and eight seeds measure it no closer than a few in a hundred of a hundred.
+ */
+const MANY_SEEDS = Array.from({ length: 64 }, (_, i) => String(i + 1));
+
+export function rehearseNeedy(learnt: Learnt, n = AT_ONCE): Trial[] {
+  return stage()
+    .filter(({ panel }) => panel.needs.length > 0)
+    .flatMap(({ panel, from }) =>
+      MANY_SEEDS.map((seed) => ({
+        panel,
+        seed,
+        ideas: choose(from, undefined, n, { seed, learnt }),
+      })),
+    );
 }
 
 /** How often each pattern comes up among the ideas seen at once, from 0 to 1. */

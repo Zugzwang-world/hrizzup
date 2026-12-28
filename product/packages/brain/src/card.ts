@@ -165,9 +165,12 @@ export function stepsApart(a: Life, b: Life): number {
   return least((a.goes ?? []).flatMap((x) => (b.goes ?? []).map((y) => stepsBetweenGoes(x, y))));
 }
 
-/** The parts of life the brain writes down: all but the two that are nobody's business (CHARTER.md, 2.3). */
+/** The two parts of life that are nobody's business (CHARTER.md, 2.3). */
+export const UNTOLD: readonly Goes[] = ['love', 'luck and belief'];
+
+/** The parts of life the brain writes down: all but those two. */
 export const toldLife = (goes: readonly Goes[]): Goes[] =>
-  goes.filter((word) => word !== 'love' && word !== 'luck and belief');
+  goes.filter((word) => !UNTOLD.includes(word));
 
 /** Whether a thing comes from another part of life than the page it stands on. Nobody knows when one says nothing. */
 export function isFar(thing: readonly Goes[], page: readonly Goes[]): boolean {

@@ -62,19 +62,33 @@ for (const [goes, names] of Object.entries(NAMES) as [Goes, string][]) {
   for (const name of names.split(' ')) BY_NAME.set(name, [...(BY_NAME.get(name) ?? []), goes]);
 }
 
+const NOTHING: readonly Goes[] = [];
+/** What each word named last time, so the same word is looked up once; it forgets when it grows. */
+const NAMED = new Map<string, readonly Goes[]>();
+const stem = (word: string): string =>
+  word.replace(/(ies|es|s)$/u, (end) => (end === 'ies' ? 'y' : ''));
+function named(word: string): readonly Goes[] {
+  const known = NAMED.get(word);
+  if (known) return known;
+  const found = BY_NAME.get(word) ?? BY_NAME.get(stem(word)) ?? NOTHING;
+  if (NAMED.size >= 5000) NAMED.clear();
+  NAMED.set(word, found);
+  return found;
+}
+
 /** What parts of life some everyday words belong to, the most often named first. At most four. */
-export function goesOf(texts: readonly (string | undefined)[]): Goes[] {
+export function goesOf(texts: readonly (string | undefined)[], skip: readonly Goes[] = []): Goes[] {
   const found = new Map<Goes, number>();
   for (const text of texts) {
     if (!text) continue;
     const seen = new Set<Goes>();
     for (const word of text.toLowerCase().split(/[^\p{L}\p{N}]+/u)) {
-      const one = word.replace(/(ies|es|s)$/u, (end) => (end === 'ies' ? 'y' : ''));
-      for (const goes of BY_NAME.get(word) ?? BY_NAME.get(one) ?? []) seen.add(goes);
+      for (const goes of named(word)) seen.add(goes);
     }
     for (const goes of seen) found.set(goes, (found.get(goes) ?? 0) + 1);
   }
   return [...found.entries()]
+    .filter(([goes]) => !skip.includes(goes))
     .sort((a, b) => b[1] - a[1])
     .slice(0, 4)
     .map(([goes]) => goes);
