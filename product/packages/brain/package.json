@@ -12,6 +12,7 @@
     "test": "vitest run"
   },
   "devDependencies": {
+    "@hrizzup/page": "workspace:*",
     "@hrizzup/tsconfig": "workspace:*",
     "@types/node": "^24.10.0",
     "typescript": "6.0.3",

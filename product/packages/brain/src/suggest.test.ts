@@ -1,8 +1,12 @@
 import { describe, expect, it } from 'vitest';
-import { apply } from './fixtures/apply.ts';
 import { PAGES } from './fixtures/pages.ts';
 import { PATTERNS } from './knowledge/patterns.ts';
+import { apply } from './learn/apply.ts';
+import { PANEL } from './panel/panel.ts';
+import { SHELF } from './panel/shelf.ts';
+import { NOTHING_LEARNT } from './pattern.ts';
 import { suggest, take } from './suggest.ts';
+import { type LearntWay, wayId } from './ways.ts';
 
 const VALUES: Record<string, unknown> = {
   list: ['Blue bowl', 'Red bowl'],
@@ -68,7 +72,7 @@ describe('ideas', () => {
 
   it('gives nothing that was struck', () => {
     const page = PAGES.bakery();
-    const learnt = { version: 1, patterns: [], dose: {}, struck: PATTERNS.map((one) => one.id) };
+    const learnt = { ...NOTHING_LEARNT, version: 1, struck: PATTERNS.map((one) => one.id) };
     expect(suggest(page, undefined, 4, { learnt })).toEqual([]);
   });
 
@@ -79,5 +83,31 @@ describe('ideas', () => {
     if (!idea) throw new Error('no idea about the list');
     expect(take(idea, page, 'x')).not.toBeNull();
     expect(take(idea, { ...page, lists: [] }, 'x')).toBeNull();
+  });
+
+  it('of every four at most one was learnt, however often it is to be offered', () => {
+    const ways: LearntWay[] = [
+      ['beside', 'map', 'words', 0, []],
+      ['beside', 'picture', 'player', 0, ['music']],
+      ['beside', 'link', 'object', 1, []],
+      ['first', 'words', '', 0, []],
+      ['band', 'picture', 'strip', 0, []],
+      ['pour', 'dated', 'clock or counter', 0, []],
+    ];
+    const ids = ways.map(wayId);
+    const dose = Object.fromEntries(ids.map((id) => [id, 3]));
+    const learnt = { ...NOTHING_LEARNT, version: 1, ways, dose };
+    const met = new Set<string>();
+    for (const { page, today } of PANEL) {
+      for (const seed of ['1', '2', '3']) {
+        const eight = suggest(page, undefined, 8, { shelf: SHELF, today, seed, learnt });
+        for (const four of [eight.slice(0, 4), eight.slice(4)]) {
+          const theirs = four.filter((idea) => ids.includes(idea.pattern));
+          expect(theirs.length).toBeLessThanOrEqual(1);
+          for (const idea of theirs) met.add(idea.pattern);
+        }
+      }
+    }
+    expect(met.size).toBeGreaterThanOrEqual(4);
   });
 });

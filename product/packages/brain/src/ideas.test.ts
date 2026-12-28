@@ -1,8 +1,8 @@
 import { describe, expect, it } from 'vitest';
-import { apply } from './fixtures/apply.ts';
-import { SHELF } from './fixtures/shelf.ts';
+import { apply } from './learn/apply.ts';
 import type { ListLike, PageLike } from './page.ts';
 import { PANEL } from './panel/panel.ts';
+import { SHELF } from './panel/shelf.ts';
 import { recipeFor } from './pour.ts';
 import { ideasFor, suggest, take } from './suggest.ts';
 
@@ -55,6 +55,26 @@ describe('ideas for one page', () => {
       const shown = suggest(page, never, 8, { ...asked, seed }).map((one) => one.id);
       expect(shown).not.toContain(idea.id);
     }
+  });
+});
+
+describe('the same answer twice', () => {
+  it('adds two lines, each with an id of its own', () => {
+    let tried = 0;
+    for (const { page, today } of PANEL) {
+      const about = { shelf: SHELF, today };
+      for (const idea of ideasFor(page, about)) {
+        if (!['list-open-end', 'list-forgotten'].includes(idea.pattern)) continue;
+        const once = apply(page, take(idea, page, 'One more', about)?.ops ?? []);
+        const twice = apply(once, take(idea, once, 'One more', about)?.ops ?? []);
+        for (const list of twice.lists) {
+          const ids = list.items.map((item) => item.id);
+          expect(new Set(ids).size, idea.id).toBe(ids.length);
+        }
+        tried += 1;
+      }
+    }
+    expect(tried).toBeGreaterThan(0);
   });
 });
 

@@ -1,6 +1,7 @@
 import type { PageLike } from './page.ts';
 import { see } from './see.ts';
 import { type Asked, suggest } from './suggest.ts';
+import { asToldOf } from './taste.ts';
 import type { Taste } from './types.ts';
 
 /**
@@ -11,7 +12,7 @@ import type { Taste } from './types.ts';
 export function brief(page: PageLike, taste?: Taste, asked: Asked = {}): string {
   const seen = see(page, asked.shelf);
   const lines: string[] = [];
-  const { goes, mood, loud, full } = seen.card;
+  const { goes, mood, loud, full } = asToldOf(seen.card, taste);
   if (goes.length) lines.push(`This page lives around ${goes.slice(0, 3).join(', ')}.`);
   if (mood.length) lines.push(`Its things feel ${mood.join(', ')}.`);
   lines.push(

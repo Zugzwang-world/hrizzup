@@ -1,7 +1,8 @@
 import type { Json, Way } from './page.ts';
 import type { Sort, Trait } from './see.ts';
 import type { Ask, Facets } from './types.ts';
-import type { Doing, Goes, Job, Kind, Verb } from './words.ts';
+import type { LearntWay } from './ways.ts';
+import type { Doing, Goes, Job, Kind, Verb, Word } from './words.ts';
 
 /**
  * A pattern is one thing people do with things, said in general (CHARTER.md, "The book of moves"). It is
@@ -19,6 +20,8 @@ export type Need = {
   job?: readonly Job[];
   kind?: readonly Kind[];
   doing?: readonly Doing[];
+  /** What learnt ways call it: a kind of thing, or what its list is. */
+  word?: readonly Word[];
   /** The page has nothing like it. */
   none?: true;
 };
@@ -48,7 +51,7 @@ export type Act =
   | { act: 'hide'; of: string }
   // What comes to stand there.
   | ({ act: 'add'; is: string; fill: Json; look?: Json; where: Where } & { band?: BandLook })
-  | ({ act: 'piece'; wants: Facets; pour?: string; where: Where } & { band?: BandLook })
+  | ({ act: 'piece'; wants: Facets; pour?: string; where: Where; far?: true } & { band?: BandLook })
   | { act: 'swap'; of: string; wants: Facets; pour?: string }
   /** The first sentence of a text becomes a thing of its own, above it. */
   | { act: 'split'; of: string }
@@ -102,23 +105,32 @@ export type Pattern = {
   asks?: Ask;
   /** The part of life this way of doing things comes from, so we know when it has travelled far. */
   home?: readonly Goes[];
+  /** It puts something from another part of life on the page, whatever the page is about. */
+  far?: true;
+  /** The same idea where the page holds something else, with other steps and other words. */
+  or?: readonly Form[];
   rests: readonly Rest[];
-  /** Counted from published pages only: pages where it stayed, pages that did it, people, sorts of page. */
-  kept?: number;
-  tried?: number;
-  people?: number;
-  kinds?: number;
-  state?: 'waiting' | 'on' | 'resting' | 'struck';
-  since?: number;
 };
+
+export type Form = Pick<Pattern, 'when' | 'do' | 'says' | 'why' | 'done' | 'asks'>;
 
 /** What learning adds to what we wrote. Without it, the written book is all there is. */
 export type Learnt = {
   version: number;
-  patterns: readonly Pattern[];
-  /** How much of each pattern to give, 1 being as written. The brake against sameness turns this. */
+  /** What people found by themselves, in fixed words only. */
+  ways: readonly LearntWay[];
+  /** How much of each pattern to give, 1 being as written. The brake against sameness turns this too. */
   dose: Readonly<Record<string, number>>;
+  /** How many of every four ideas come from another part of life. */
+  reach: 1 | 2;
+  /** What the founder struck: ids of patterns and of learnt ways. */
   struck: readonly string[];
 };
 
-export const NOTHING_LEARNT: Learnt = { version: 0, patterns: [], dose: {}, struck: [] };
+/** Before anybody has taught it anything. No written pattern needs the brake; a test counts them. */
+export const NOTHING_LEARNT: Learnt = { version: 0, ways: [], dose: {}, reach: 1, struck: [] };
+
+/** What the brain says of itself as long as nobody has taught it a way (CHARTER.md, 3.4). */
+export function whatItKnows(learnt: Learnt = NOTHING_LEARNT): string | null {
+  return learnt.ways.length === 0 ? 'I know what we studied, nothing from people yet.' : null;
+}

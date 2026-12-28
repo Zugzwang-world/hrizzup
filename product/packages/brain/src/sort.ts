@@ -2,7 +2,7 @@ import { cardOf, OWN } from './card.ts';
 import { cardFor } from './knowledge/cards.ts';
 import type { RecordLike } from './page.ts';
 import type { Card, How } from './types.ts';
-import type { Colour } from './words.ts';
+import { type Colour, isWord } from './words.ts';
 
 /** A small picture of a thing: 4 numbers a point (red, green, blue, see-through), row after row. */
 export type Still = { wide: number; tall: number; data: ArrayLike<number> };
@@ -113,15 +113,17 @@ export function sort(
     record?: RecordLike;
     changes?: Changes;
     still?: Still;
+    /** “This is something else”: what its owner says it is. Only our own words for that count. */
     job?: Card['job'];
   } = {},
 ): Card {
+  const said = more.job?.filter((job) => isWord('job', job)) ?? [];
   const parent =
     more.parent ?? OWN[thing.is] ?? cardFor(thing.is) ?? (more.record && cardOf(more.record));
   const base = parent ?? cardOf({ key: thing.is, version: 1 });
   const seen = more.still ? measure(more.still) : undefined;
   const how: Record<string, How> = {
-    job: more.job ? 'said' : parent ? 'inherited' : 'guessed',
+    job: said.length > 0 ? 'said' : parent ? 'inherited' : 'guessed',
     mood: 'inherited',
     goes: 'inherited',
     ...(seen
@@ -137,7 +139,7 @@ export function sort(
   return {
     ...base,
     ...(seen ? { ...seen, loud: Math.round((seen.loud + base.loud) / 2) } : {}),
-    ...(more.job ? { job: more.job } : {}),
+    ...(said.length > 0 ? { job: said } : {}),
     id: thing.id,
     sort: 'remix',
     from: base.id,
