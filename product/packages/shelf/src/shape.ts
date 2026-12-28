@@ -1,5 +1,5 @@
 import { z } from 'zod';
-import type { ElementRecord, Field } from './types.ts';
+import { type ElementRecord, type Field, SORTS } from './types.ts';
 
 /** The shape every record must have, small elements' and core elements' alike. Checked by a test, never on a page. */
 
@@ -101,6 +101,7 @@ const RecipeShape = z.strictObject({
     .array(z.enum(['name', 'note', 'price', 'when', 'count', 'picture', 'sound', 'link']))
     .optional(),
   long: z.record(name, z.number().int().positive()).optional(),
+  sorts: z.array(z.enum(SORTS)).min(1).optional(),
 });
 
 export const RecordShape = z.strictObject({
@@ -137,6 +138,7 @@ export const RecordShape = z.strictObject({
     })
     .optional(),
   clear: z.literal(true).optional(),
+  heavy: z.literal(true).optional(),
   front: z
     .strictObject({
       file: word,
@@ -147,7 +149,12 @@ export const RecordShape = z.strictObject({
   full: z.strictObject({ file: word }).optional(),
   print: z.strictObject({ file: word, size: word.optional() }).optional(),
   still: z
-    .strictObject({ narrow: word.optional(), wide: word.optional(), big: word.optional() })
+    .strictObject({
+      narrow: word.optional(),
+      wide: word.optional(),
+      small: word.optional(),
+      big: word.optional(),
+    })
     .optional(),
   players: z.array(word).optional(),
   bound: z.array(word).optional(),

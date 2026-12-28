@@ -83,12 +83,23 @@ export function cardOf(record: ElementRecord): Card {
     does: record.does,
     size: record.size,
     clear: record.clear,
+    heavy: record.heavy,
     still: record.still,
     bound: record.bound,
     remix: record.remix,
     waits: record.waits,
     bytes: record.bytes,
   };
+  const lists = (record.recipes ?? [])
+    .filter((recipe) => recipe.takes === 'list')
+    .map(({ as, to, least, most, needs, sorts }) => ({
+      as,
+      to,
+      ...(least === undefined ? {} : { least }),
+      ...(most === undefined ? {} : { most }),
+      ...(needs?.length ? { needs } : {}),
+      ...(sorts?.length ? { sorts } : {}),
+    }));
   return {
     key,
     version,
@@ -98,6 +109,7 @@ export function cardOf(record: ElementRecord): Card {
       Object.entries(kept).filter(([, value]) => value !== undefined),
     ) as typeof kept),
     pours: (record.recipes ?? []).map((recipe) => `${recipe.takes}:${recipe.as}`),
+    ...(lists.length > 0 ? { lists } : {}),
   };
 }
 

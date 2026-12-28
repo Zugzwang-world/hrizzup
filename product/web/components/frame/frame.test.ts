@@ -1,0 +1,68 @@
+import { emptyPage, type Page, type Thing } from '@hrizzup/page';
+import type { ElementRecord } from '@hrizzup/shelf';
+import { createElement } from 'react';
+import { renderToStaticMarkup } from 'react-dom/server';
+import { describe, expect, it } from 'vitest';
+import { Frame, type FrameProps } from './index.ts';
+
+const page: Page = emptyPage('person', 'Mo');
+const thing: Thing = {
+  id: 't_1',
+  band: 'b_1',
+  is: 'small/eleven-left',
+  ver: 1,
+  fill: {},
+  look: {},
+};
+const record: ElementRecord = {
+  key: 'small/eleven-left',
+  version: 1,
+  name: 'Eleven left',
+  says: 'A board',
+  fill: {},
+  look: {},
+  starts: [],
+  about: [],
+  small: true,
+};
+const html = (more: Partial<FrameProps> = {}) =>
+  renderToStaticMarkup(createElement(Frame, { thing, page, record, ...more }));
+const both = {
+  ...record,
+  still: { narrow: 'n.webp', wide: 'w.webp' },
+  size: { turn: 720 },
+} as const;
+
+/** What a visitor sees before any script has run. */
+describe('what stands there first', () => {
+  it('is the element’s name on the page’s own paper when it has no photograph', () => {
+    const [, paper, ink] = page.look.colours;
+    expect(html()).toMatch(
+      new RegExp(`<p [^>]*style="background:${paper};color:${ink}">Eleven left</p>`),
+    );
+    expect(html()).not.toContain('<img');
+    expect(html({ record: both, view: 'full' })).toContain('Eleven left</p>');
+  });
+
+  it('can be read whatever the page’s colours are', () => {
+    const dark = { ...page.look, colours: ['#000000', '#101010', '#202020', '#aa0000', '#00aa00'] };
+    expect(html({ page: { ...page, look: dark as Page['look'] } })).toContain('color:#ffffff');
+  });
+
+  it('is the photograph, and only the one that shows is fetched', () => {
+    const late = html({ record: both });
+    expect(late).not.toContain('</p>');
+    expect(late).not.toContain('preload');
+    expect(late.match(/loading="lazy"/g)).toHaveLength(2);
+    const first = html({ record: both, first: true });
+    expect(first.match(/loading="lazy"/g)).toHaveLength(2);
+    expect(first).toMatch(/<link rel="preload"[^>]*n\.webp"[^>]*media="\(max-width: 719\.98px\)"/);
+    expect(first).toMatch(/<link rel="preload"[^>]*w\.webp"[^>]*media="\(min-width: 720px\)"/);
+  });
+
+  it('is the photograph of this very thing when there is one', () => {
+    const own = html({ record: both, still: '/stills/t_1.webp', first: true });
+    expect(own.match(/<img/g)).toHaveLength(1);
+    expect(own).toContain('loading="eager"');
+  });
+});

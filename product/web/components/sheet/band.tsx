@@ -161,7 +161,11 @@ function OneThing({ thing, first, top, share, phone, fills, dressed, ...drawn }:
           dressed={dressed}
         />
       ) : (
-        <Element {...drawn} thing={thing} still={stills[thing.id]} fills={fills} />
+        <Element
+          {...{ thing, page, files, mode, first, fills }}
+          awake={drawn.awake}
+          still={stills[thing.id]}
+        />
       )}
     </div>
   );
