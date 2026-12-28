@@ -67,7 +67,9 @@ test('the marketplace · one thing runs, with the words of whoever looks at it',
   await expect(tab.getByRole('button', { name: 'Put it on my page' })).toBeInViewport();
   // Somebody scrolls: Safari's engine has no wheel on a phone.
   await tab.evaluate(() => window.scrollBy(0, 40));
-  const thing = tab.locator('[data-is="small/take-one"] iframe').contentFrame();
+  // A small element takes new words by starting a fresh frame behind the one that shows, so for a moment there are two. The one that
+  // shows is marked, and the newest is last.
+  const thing = tab.locator('[data-is="small/take-one"] iframe[data-on]').last().contentFrame();
   await expect(thing.getByText('Kitchen chair').first()).toBeAttached({ timeout: 15_000 });
   // Looking puts nothing anywhere.
   expect(sent).toEqual(['page.mine', 'page.get']);
