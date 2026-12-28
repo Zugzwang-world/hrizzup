@@ -18,6 +18,7 @@ const element = (recipes?: Recipe[]): ElementRecord => ({
   about: [],
   ...(recipes ? { recipes } : {}),
 });
+const text = { kind: 'text', max: 80 } as const;
 const thing = (fill: Json): Thing => ({
   id: 't_1',
   band: 'b_1',
@@ -86,12 +87,13 @@ describe('what makes way for a list', () => {
   });
 
   it('is gone from what a visitor gets too, where the list is poured already', () => {
-    const shelf = { get: () => element([makesWay]) };
+    const words = { kind: 'group', fields: { tag: text, title: text } } as const;
+    const list = { kind: 'list', max: 9, of: { kind: 'group', fields: { town: text } } } as const;
+    const fill = { trains: list, spike: list, words };
+    const shelf = { get: () => ({ ...element([makesWay]), fill }) };
     const whole = { ...page, things: [thing({ trains })] };
-    const [one] = shown(whole, { shows: { hide: [] } }, shelf).things;
+    const [one] = shown(whole, { show: [], hide: [], news: 'show' }, shelf).things;
     expect(one?.fill).toEqual({ trains: poured, spike: [], words: { tag: '', title: 'Trains' } });
-    const [kept] = shown(whole, { shows: { hide: [] } }).things;
-    expect(kept?.fill).toEqual({ trains });
   });
 
   it('never changes the shelf’s own record', () => {

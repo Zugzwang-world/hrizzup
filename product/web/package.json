@@ -12,6 +12,7 @@
     "test:screens": "playwright test",
     "test-accounts": "node scripts/test-accounts.ts",
     "seed-pages": "node scripts/seed-pages.ts",
+    "studio-bytes": "node scripts/studio-bytes.ts",
     "studio-walk": "node scripts/studio-walk.ts"
   },
   "dependencies": {

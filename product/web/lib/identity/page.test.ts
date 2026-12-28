@@ -55,6 +55,16 @@ describe('capitals in an address that is otherwise right', () => {
     });
     expect(parseAddress('PIM', 'No-Such-View')).toEqual({ recase: '/pim/no-such-view' });
   });
+
+  it('never changes a code behind one of the words a code follows', () => {
+    const code = 'aB3dE5fG7hI9jK1lM2nO4p';
+    for (const word of ['link', 'gift', 'meet']) {
+      const typed = `${word[0]?.toUpperCase()}${word.slice(1)}`;
+      expect(parseAddress(typed, code)).toEqual({ recase: `/${word}/${code}` });
+      expect(parseAddress(typed)).toEqual({ bad: null });
+      expect(parseAddress(typed, '//elsewhere.example')).toEqual({ bad: null });
+    }
+  });
 });
 
 describe('anything else is bad', () => {
@@ -114,7 +124,7 @@ describe('anything else is bad', () => {
 });
 
 describe('the read', () => {
-  it('is one `identity.public_page` as nobody, for at most the read timeout', async () => {
+  it('is one `studio.public_page` as nobody, for at most the read timeout', async () => {
     const pool = { connect: vi.fn() };
     database.mockReturnValue(pool);
     const query = vi
@@ -124,7 +134,7 @@ describe('the read', () => {
     const answer = await loadPublicPage('nobody', null);
     expect(answer).toEqual({ found: false, reason: 'no_name' });
     expect(query).toHaveBeenCalledTimes(1);
-    expect(query).toHaveBeenCalledWith('select identity.public_page($1, $2) as answer', [
+    expect(query).toHaveBeenCalledWith('select studio.public_page($1, $2) as answer', [
       'nobody',
       null,
     ]);

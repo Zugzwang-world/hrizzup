@@ -1,14 +1,15 @@
 import { contrast, type Hex } from '@hrizzup/core';
+import { isEmpty } from './empty.ts';
 import { bytesOf, isObject, same } from './json.ts';
 import { isCore, isOwn, LIMITS } from './limits.ts';
 import { partsOf } from './path.ts';
 import { underShare } from './place/boxes.ts';
 import type { ElementRecord, Field, Fields, Records } from './record.ts';
-import { fromsIn, isFrom, resolve } from './resolve.ts';
+import { fromsIn, isFrom } from './resolve.ts';
 import { fileId, linkTo, pageSchema } from './schema.ts';
 import { filesOf } from './shown.ts';
 import type { By, Json, Page, Thing } from './types.ts';
-import { every, nameOf, partsIn, recordOf } from './words.ts';
+import { nameOf, recordOf } from './words.ts';
 
 export type FitCode =
   | 'shape'
@@ -332,27 +333,8 @@ function locked(was: Page, now: Page, by?: By): Fit[] {
   return out;
 }
 
-const holdsNothing = (value: Json | undefined): boolean =>
-  value === undefined ||
-  value === null ||
-  (typeof value === 'string' && value.trim() === '') ||
-  (Array.isArray(value) && value.length === 0);
-
-/** Whether a thing is still without what it needs to look finished. */
-export function isEmpty(page: Page, thing: Thing, shelf: Records): boolean {
-  const record = recordOf(thing, shelf);
-  if (!record?.starts?.length) return false;
-  const fill = resolve(page, thing, record);
-  return record.starts.some((path) => every(fill, partsIn(path)).every(holdsNothing));
-}
-
 const emptyFit = (thing: Thing, shelf: Records): Fit =>
   warns('empty', `${nameOf(thing, shelf)} is still empty, so visitors don't see it yet.`, thing.id);
-
-/** The page as it can be published: without the things that are still empty. */
-export function withoutEmpty(page: Page, shelf: Records): Page {
-  return { ...page, things: page.things.filter((thing) => !isEmpty(page, thing, shelf)) };
-}
 
 /** Our own words, facts and links: what must never lie hidden under something. */
 const READ = new Set(['own/title', 'own/words', 'own/link', 'own/links', 'own/facts', 'own/day']);

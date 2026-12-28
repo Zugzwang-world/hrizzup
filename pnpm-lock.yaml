@@ -182,6 +182,9 @@ importers:
       '@hrizzup/page':
         specifier: workspace:*
         version: link:../page
+      '@hrizzup/shelf':
+        specifier: workspace:*
+        version: link:../shelf
       '@hrizzup/tsconfig':
         specifier: workspace:*
         version: link:../tsconfig

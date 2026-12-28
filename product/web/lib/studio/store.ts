@@ -1,4 +1,6 @@
-import type { Answers, FileFacts, Files, Json, Link, Page, Step } from '@hrizzup/page';
+import type { Answers, FileFacts, Files, Json, Link, Page, Step, Switches } from '@hrizzup/page';
+import type { PublicPageAnswer } from '@/lib/identity/answer.ts';
+import type { Purge } from '@/lib/identity/purge.ts';
 import type { Guest } from './calls/b.ts';
 
 /**
@@ -35,17 +37,25 @@ export type PageRow = {
 export type PageLine = Pick<PageRow, 'id' | 'sort' | 'rev' | 'isKept' | 'live' | 'touched'> &
   Pick<Page, 'kind' | 'name'>;
 
-/** A page as it was published. It never changes. */
-export type Version = { v: number; page: Page; files: Files; says: string; at: string };
+/** A page as it was published. It never changes. `rev` is the draft's it was made from. */
+export type Version = {
+  v: number;
+  rev: number;
+  page: Page;
+  files: Files;
+  says: string | null;
+  at: string;
+};
+export type VersionLine = Omit<Version, 'page' | 'files'>;
+
+/** After something changed for visitors: where the page stands now, and which copies of it are old. */
+export type Placed = { live: (LiveAt & { at: string }) | null; purge: Purge };
 
 /**
- * A link as it is kept. `known` is everything on the page its owner has seen with it, `fresh` what came since and is hidden for that
- * reason alone (`links.ts`).
+ * What a public page is made from, whole: `shown` hasn't taken out yet what the link hides. Only `public.ts` may read it, and what a
+ * private link must never say (whose page it is) isn't in it.
  */
-export type LinkRow = Link & { known: string[]; fresh: string[] };
-
-/** What stands at a public address before `shown` has taken out what the link hides. Never hand this on. */
-export type Standing = { id: string; name: string; version: Version; link: LinkRow };
+export type Standing = { page: Page; files: Files; link: Switches; account?: string };
 
 export type FileRow = {
   id: string;
@@ -147,31 +157,57 @@ export interface Docs {
   get(me: Me, id: string): Promise<Json>;
 }
 
+/** What is changed about a link. `show` and `hide` are only what was just switched: what goes to one side leaves the other. */
+export type LinkChange = Partial<Pick<Link, 'name' | 'show' | 'hide' | 'news' | 'off' | 'code'>> & {
+  ends?: string | null;
+};
+export type LinkNew = Pick<Link, 'id' | 'name' | 'show' | 'hide' | 'ends'> & { code: string };
+
 export interface Links {
-  list(me: Me, page: string): Promise<LinkRow[]>;
-  put(me: Me, page: string, link: LinkRow): Promise<void>;
+  /** The main one first, which every page has from the start; and where the page stands. */
+  list(me: Me, page: string): Promise<{ links: Link[]; live: LiveAt | null }>;
+  /** Makes a private one. Said twice, it is one. */
+  make(me: Me, page: string, link: LinkNew): Promise<Link>;
+  /** Holds for visitors at once, without publishing. */
+  set(
+    me: Me,
+    page: string,
+    link: string,
+    change: LinkChange,
+  ): Promise<{ link: Link; purge: Purge }>;
+  /** Throws a private one away; its address opens nothing from then on. */
   drop(me: Me, page: string, link: string): Promise<void>;
-  /** What a private code opens, whatever its state: `public.ts` decides whether it is open. */
-  byCode(code: string): Promise<Standing | null>;
 }
 
 export interface Versions {
-  /** The new version, the address and what it changes on every link, all at once or not at all. */
+  /**
+   * Publishes the draft as it stands at `rev`, at one of the person's addresses or at a new one; null when the draft has moved on.
+   * Another page that stands there is only taken down with `replace`.
+   */
   publish(
     me: Me,
     id: string,
-    what: { name: string; page: Page; files: Files; says: string; links: LinkRow[] },
-  ): Promise<{ v: number; at: string }>;
-  list(me: Me, id: string): Promise<Version[]>;
+    what: { rev: number; name: string; replace: boolean; says: string | null },
+  ): Promise<Placed | null>;
+  /** The newest first. */
+  list(me: Me, id: string): Promise<VersionLine[]>;
+  get(me: Me, id: string, v: number): Promise<Version>;
+  /** Takes the page off its address, its private links with it, or puts it back. */
+  hide(me: Me, id: string, off: boolean): Promise<Placed>;
 }
 
+/** An address somebody runs. */
+export type Address = { name: string; kind: Page['kind'] };
+
 export interface Live {
-  /** What stands at a name. */
-  byName(name: string): Promise<Standing | null>;
-  /** The name an account has, and which page and version stand there. */
-  of(account: string): Promise<{ name: string; page: string; v: number } | null>;
-  /** Whether a name is free for this account. */
-  isFree(name: string, account: string | null): Promise<boolean>;
+  /** What stands at an address; `other` is a page of the first kind, a name that moved, or why there is nothing. */
+  at(name: string, word: string | null): Promise<Standing | { other: PublicPageAnswer }>;
+  /** What a private code opens; null for every other, whatever the reason. */
+  behind(code: string): Promise<Standing | null>;
+  /** The addresses of whoever is signed in. */
+  mine(me: Me): Promise<Address[]>;
+  /** Those of these addresses that nobody has and anybody could, in the same order. */
+  free(names: readonly string[]): Promise<string[]>;
 }
 
 /** Who is on a page right now. */

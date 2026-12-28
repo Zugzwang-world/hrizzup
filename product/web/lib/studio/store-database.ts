@@ -1,20 +1,37 @@
+import { randomUUID } from 'node:crypto';
 import { DatabaseBusyError, errorCode, type Transaction, transaction } from '@hrizzup/db';
-import type { Answers, FileFacts, Files, Page, Step } from '@hrizzup/page';
+import type { Answers, FileFacts, Files, Link, Page, Step, Switches } from '@hrizzup/page';
 import type { Pool } from 'pg';
-import { isGone, isNotHere, isNotYours, Refusal } from './refusal.ts';
+import type { PublicPageAnswer } from '@/lib/identity/answer.ts';
+import type { Purge } from '@/lib/identity/purge.ts';
+import { PAGE_READ_TIMEOUT_MS } from '@/lib/identity/timing.ts';
+import {
+  isGone,
+  isNotHere,
+  isNotTheirAddress,
+  isNotYours,
+  isTaken,
+  Refusal,
+  standsAt,
+  type Why,
+} from './refusal.ts';
 import {
   type FileRow,
   type FileRows,
   type Held,
+  type LinkChange,
   type LiveAt,
   type Me,
   type PageRow,
   type PageSort,
+  type Placed,
   type Presence,
   type Since,
   STEPS_OPENED,
+  type Standing,
   type StepLine,
   type Store,
+  type VersionLine,
 } from './store.ts';
 
 /**
@@ -24,13 +41,24 @@ import {
  */
 export function databaseStore(pool: Pick<Pool, 'connect'>, presence: Presence): Store {
   /** One transaction as whoever asks. */
-  async function as<T>(me: Me, work: (ask: Ask, owner: Buffer | null) => Promise<T>): Promise<T> {
+  async function as<T>(
+    me: Me,
+    work: (ask: Ask, owner: Buffer | null) => Promise<T>,
+    busy = "Many changes at once, so this didn't go through. Try again.",
+  ): Promise<T> {
     try {
       return await transaction(pool, (tx) => work(asker(tx), ownerOf(me)), { account: me.account });
     } catch (error) {
+      if (error instanceof DatabaseBusyError) throw new Refusal('busy', busy);
       throw refusalOf(error) ?? error;
     }
   }
+  /** What a visitor's page is made from, read as nobody. It says nothing in time or it fails: a failure is never "not found". */
+  const asVisitor = <T>(call: string, values: unknown[]): Promise<T> =>
+    transaction(pool, (tx) => asker(tx)<T>(call, values), {
+      account: null,
+      statementTimeoutMs: PAGE_READ_TIMEOUT_MS,
+    });
 
   return {
     pages: {
@@ -71,10 +99,15 @@ export function databaseStore(pool: Pick<Pool, 'connect'>, presence: Presence): 
           return (await ask<{ kept: string[] }>('studio.page_keep($1)', [owner])).kept;
         }),
       hold: (me, id, work) =>
-        as(me, async (ask, owner) => {
-          const row = rowOf(await ask('studio.page_get($1, $2, true)', [id, owner]));
-          return work(heldOf(ask, owner, row));
-        }),
+        as(
+          me,
+          async (ask, owner) => {
+            const row = rowOf(await ask('studio.page_get($1, $2, true)', [id, owner]));
+            return work(heldOf(ask, owner, row));
+          },
+          // The studio sends steps again by itself.
+          'Many changes at once. Yours is kept, and tried again.',
+        ),
     },
 
     steps: {
@@ -125,11 +158,107 @@ export function databaseStore(pool: Pick<Pool, 'connect'>, presence: Presence): 
         }),
     },
 
-    // What follows comes with the next change to the database: published versions, what stands at an address, and links.
+    // Long texts of elements come with their place in storage.
     docs: { add: notYet, get: notYet },
-    links: { list: notYet, put: notYet, drop: notYet, byCode: notYet },
-    versions: { publish: notYet, list: notYet },
-    live: { byName: notYet, of: notYet, isFree: notYet },
+
+    links: {
+      list: (me, page) =>
+        as(me, async (ask, owner) => {
+          const call = 'studio.links_list($1, $2)';
+          const answer = await ask<{ links: LinkAnswer[]; live: LiveAnswer }>(call, [page, owner]);
+          return { links: answer.links.map(linkOf), live: liveOf(answer.live) };
+        }),
+      make: (me, page, { id, name, code, show, hide, ends = null }) =>
+        as(me, async (ask, owner) => {
+          const values = [page, owner, id, name, code, show, hide, ends];
+          const call = 'studio.link_make($1, $2, $3, $4, $5, $6, $7, $8)';
+          return linkOf((await ask<{ link: LinkAnswer }>(call, values)).link);
+        }),
+      set: (me, page, link, change) =>
+        ofAddress(
+          as(me, async (ask, owner) => {
+            const values = [page, owner, link, json(changeOf(change))];
+            const call = 'studio.link_set($1, $2, $3, $4)';
+            const answer = await ask<{ link: LinkAnswer; purge: Purge }>(call, values);
+            return { link: linkOf(answer.link), purge: answer.purge };
+          }),
+        ),
+      drop: (me, page, link) =>
+        as(me, async (ask, owner) => {
+          await ask('studio.link_drop($1, $2, $3)', [page, owner, link]);
+        }),
+    },
+
+    versions: {
+      async publish(me, id, { rev, name, replace, says }) {
+        // One name for this asking, so a connection that breaks after it was written doesn't publish twice.
+        const request = randomUUID();
+        return ofAddress(
+          as(me, async (ask, owner) => {
+            const values = [request, id, owner, rev, name, replace, says];
+            const call = 'studio.page_publish($1, $2, $3, $4, $5, $6, $7)';
+            const answer = await ask<PlacedAnswer & { ok: boolean }>(call, values);
+            return answer.ok ? placedOf(answer) : null;
+          }),
+        );
+      },
+      list: (me, id) =>
+        as(me, async (ask, owner) => {
+          const call = 'studio.page_versions($1, $2)';
+          return (await ask<{ versions: VersionLine[] }>(call, [id, owner])).versions;
+        }),
+      get: (me, id, v) =>
+        as(me, async (ask, owner) => {
+          const call = 'studio.page_version($1, $2, $3)';
+          const answer = await ask<VersionLine & Whole>(call, [id, owner, v]);
+          const { doc, files, ...line } = answer;
+          return { ...line, page: doc, files: filesOf(files) };
+        }),
+      hide: (me, id, off) =>
+        ofAddress(
+          as(me, async (ask, owner) =>
+            placedOf(await ask<PlacedAnswer>('studio.page_hide($1, $2, $3)', [id, owner, off])),
+          ),
+        ),
+    },
+
+    live: {
+      async at(name, word) {
+        const answer = await asVisitor<PublicPageAnswer | (StandingAnswer & AtName)>(
+          'studio.public_page($1, $2)',
+          [name, word],
+        );
+        if (!answer) throw new Error('The database answered nothing for a public page');
+        return 'format' in answer
+          ? { ...standingOf(answer), account: answer.account.id }
+          : { other: answer };
+      },
+      async behind(code) {
+        const answer = await asVisitor<{ found: false } | StandingAnswer>('studio.link_page($1)', [
+          code,
+        ]);
+        return answer.found ? standingOf(answer) : null;
+      },
+      mine: (me) =>
+        me.account === null
+          ? Promise.resolve([])
+          : as(me, async (ask) => {
+              const { accounts } = await ask<{ accounts: AccountAnswer[] }>(
+                'identity.my_accounts()',
+                [],
+              );
+              return accounts
+                .filter(({ role }) => role !== 'editor')
+                .map(({ account: { username, kind } }) => ({ name: username, kind }));
+            }),
+      free: (names) =>
+        as(NOBODY, async (ask) => {
+          const call = `(select coalesce(jsonb_agg(n) filter (where (identity.username_available(n) ->> 'available')::boolean), '[]')
+                         from unnest($1::text[]) n)`;
+          const free = await ask<string[]>(call, [names]);
+          return names.filter((name) => free.includes(name));
+        }),
+    },
     presence,
   };
 }
@@ -139,6 +268,15 @@ const ofFile = <T>(work: Promise<T>): Promise<T> =>
   work.catch((error: unknown) => {
     const isFile = error instanceof Refusal && ['gone', 'shape'].includes(error.why);
     throw isFile ? new Refusal('gone', 'This file is gone. Send it again.') : error;
+  });
+
+/**
+ * A change to what stands at an address. Whose the page is was asked before the call, so what is refused now is the address: they were
+ * taken off the shop or organisation that has it.
+ */
+const ofAddress = <T>(work: Promise<T>): Promise<T> =>
+  work.catch((error: unknown) => {
+    throw error instanceof Refusal && error.why === 'not-yours' ? isNotTheirAddress() : error;
   });
 
 const NOBODY: Me = { secret: null, account: null };
@@ -185,6 +323,26 @@ type LineOfStep = Pick<Step, 'n' | 'ref' | 'says' | 'at'> & {
 type StepAnswer = LineOfStep & Pick<Step, 'ops' | 'back'>;
 type Listed = { steps: StepAnswer[]; oldest: number | null };
 type SinceAnswer = { rev: number; files?: FilesAnswer } & ({ steps: StepAnswer[] } | { doc: Page });
+/** A version holds only files that had arrived, each as it was then. */
+type Whole = { doc: Page; files: { [id: string]: Facts & Pick<FileFacts, 'sort' | 'bytes'> } };
+type LinkAnswer = Pick<Link, 'id' | 'sort' | 'name' | 'show' | 'hide'> & {
+  code: string | null;
+  new_things: Link['news'];
+  ends_at: string | null;
+  off: boolean;
+  made_at: string;
+};
+type PlacedAnswer = { live: (NonNullable<LiveAnswer> & { at: string }) | null; purge: Purge };
+type StandingAnswer = Whole & {
+  found: true;
+  format: 2;
+  link: Pick<LinkAnswer, 'show' | 'hide' | 'new_things'>;
+};
+type AtName = { account: { id: string } };
+type AccountAnswer = {
+  role: 'owner' | 'admin' | 'editor';
+  account: { username: string; kind: Page['kind'] };
+};
 type Written = { ok: boolean; rev: number; refs: { [ref: string]: number } };
 
 const fileOf = (id: string, { sort, state, bytes, ...facts }: FileAnswer): FileRow => ({
@@ -200,8 +358,39 @@ const filesHere = (files: FilesAnswer = {}): Files =>
   Object.fromEntries(
     Object.values(rowsOf(files)).flatMap(({ id, facts }) => (facts ? [[id, facts]] : [])),
   );
+const filesOf = (files: Whole['files']): Files =>
+  Object.fromEntries(Object.entries(files).map(([id, facts]) => [id, { ...facts, id }]));
 const liveOf = (live: LiveAnswer): LiveAt | null =>
   live && { name: live.username, v: live.v, off: live.off };
+
+const linkOf = ({ code, new_things, ends_at, off, made_at, ...link }: LinkAnswer): Link => ({
+  ...link,
+  news: new_things,
+  made: made_at,
+  ...(code === null ? {} : { code }),
+  ...(ends_at === null ? {} : { ends: ends_at }),
+  ...(off ? { off } : {}),
+});
+/** What isn't there is left as it was. */
+const changeOf = ({ news, ends, ...change }: LinkChange) => ({
+  ...change,
+  new_things: news,
+  ends_at: ends,
+});
+const placedOf = ({ live, purge }: PlacedAnswer): Placed => ({
+  live: live && { name: live.username, v: live.v, off: live.off, at: live.at },
+  purge,
+});
+const switchesOf = ({ show, hide, new_things }: StandingAnswer['link']): Switches => ({
+  show,
+  hide,
+  news: new_things,
+});
+const standingOf = ({ doc, files, link }: StandingAnswer): Standing => ({
+  page: doc,
+  files: filesOf(files),
+  link: switchesOf(link),
+});
 
 const rowOf = (page: PageAnswer): PageRow => ({
   id: page.id,
@@ -309,26 +498,46 @@ const FULL: { [limit: string]: string } = {
   page_bytes: 'Your page is full. Take something off, or put less in.',
   step_bytes: 'That is too much for one change.',
   beside_bytes: 'There is no more room for that.',
+  links: 'A page can have 50 links. Throw one away first.',
 };
+/** What went while somebody was looking at it. */
+const GONE: { [what: string]: readonly [Why, string] } = {
+  // Whether a file may stand there was asked just before, so it went in between: asked again, that is seen.
+  file: ['busy', 'A photo here has just gone. Try again.'],
+  link: ['gone', 'This link is gone.'],
+  version: ['gone', 'This version is gone.'],
+  live: ['gone', "This page isn't published."],
+};
+/** Why somebody can't have an address, or one more. */
+const NO_ADDRESS: { [reason: string]: readonly [Why, string] } = {
+  reserved: ['full', "That name can't be used. Hrizzup keeps it for itself."],
+  person_account: ['locked', 'You have an address already. Publish your page there.'],
+  owned_accounts: ['full', 'You have as many addresses as one person can have.'],
+  per_day: ['slow-down', 'That is a lot of new addresses for one day. Try again tomorrow.'],
+};
+const TAKEN = ['full', "That name can't be used. Somebody has it."] as const;
 
 /** What the database refused, as the person reads it; null for anything else, which is a mistake of ours. */
 function refusalOf(error: unknown): Refusal | null {
   if (error instanceof Refusal) return error;
-  if (error instanceof DatabaseBusyError) {
-    return new Refusal('busy', 'Many changes at once. Yours is kept, and tried again.');
-  }
   const { detail = '' } = error as { detail?: string };
   const code = errorCode(error) ?? '';
   switch (code) {
     case 'P0002':
-      // Whether a file may stand there was asked just before, so it went in between: asked again, that is seen.
-      return detail === 'file'
-        ? new Refusal('busy', 'A photo here has just gone. Try again.')
-        : isGone();
+      return GONE[detail] ? new Refusal(...GONE[detail]) : isGone();
     case '42501':
       return isNotYours();
     case 'HZB01':
       return new Refusal('full', FULL[detail] ?? 'There is no more room for that.');
+    case 'HZB03':
+      return isTaken();
+    case 'HZB04':
+      return standsAt(detail);
+    case 'HZI01':
+    case 'HZI03':
+      return new Refusal(...(NO_ADDRESS[detail] ?? TAKEN));
+    case 'HZI04':
+      return new Refusal('locked', 'Confirm your mail address first. Then publish.');
     case 'HZB02':
       return new Refusal('slow-down', 'Many people are starting right now. Try again in a minute.');
     default:

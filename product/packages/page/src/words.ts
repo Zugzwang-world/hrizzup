@@ -60,6 +60,18 @@ export function wordsOf(page: Page, thing: Thing, shelf?: Records): string[] {
   });
 }
 
+/** Where one thing leads: every address in it, each once. */
+export function addressesOf(page: Page, thing: Thing, shelf?: Records): string[] {
+  const inside = (value: Json | undefined): string[] => {
+    if (typeof value === 'string')
+      return /^(?:https:\/\/|mailto:|tel:)\S+$/.test(value) ? [value] : [];
+    if (Array.isArray(value)) return value.flatMap(inside);
+    return isObject(value) ? Object.values(value).flatMap(inside) : [];
+  };
+  const fill = resolve(page, thing, recordOf(thing, shelf));
+  return [...new Set([...inside(fill), ...inside(thing.does?.open)])];
+}
+
 /** The facts an `own/facts` shows: all of them, without those its look switches off. */
 export function factsShown(thing: Pick<Thing, 'look'>): ShownFact[] {
   const look = isObject(thing.look) ? thing.look : {};
@@ -79,7 +91,7 @@ function factWords(page: Page, thing: Thing): string[] {
     }
     out.push(hours.note);
   }
-  if (place && shows('place')) out.push(place.words, place.city, place.country);
+  if (place && shows('place')) out.push(place.words);
   if (shows('phone')) out.push(phone);
   if (shows('mail')) out.push(mail);
   return out.filter((one) => one !== undefined && one !== '') as string[];

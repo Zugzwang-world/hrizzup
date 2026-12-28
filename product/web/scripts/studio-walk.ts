@@ -57,13 +57,13 @@ async function main() {
   const { id } = await owner.call('page.start', { page: emptyPage('person', 'Ada') });
   console.log('Started a page');
 
-  const secret = newId('thing');
+  const [open, secret] = [newId('thing'), newId('thing')];
   const added = await owner.call('steps.add', {
     id,
     base: 0,
     steps: [
       step('Band added', { do: 'add', in: 'bands', one: { id: band, room: '', way: 'free' } }),
-      step('Words added', words(newId('thing'), 'Hello', 40)),
+      step('Words added', words(open, 'Hello', 40)),
       step('Words added', words(secret, 'Only for some', 120)),
       step('Name changed', { do: 'set', at: 'name', to: 'Somebody' }),
     ],
@@ -100,7 +100,12 @@ async function main() {
 
   const name = `walk_${Date.now().toString(36)}`;
   const { address } = await owner.call('page.publish', { id, name });
-  const { link } = await owner.call('links.make', { id, name: 'Work', hide: [secret] });
+  const { link } = await owner.call('links.make', {
+    id,
+    name: 'Work',
+    show: [open],
+    hide: [secret],
+  });
   console.log(`Published at ${address}, with a private link beside it`);
 
   const main = await visitor.call('page.read', { name });

@@ -144,21 +144,20 @@ export type FileFacts = {
 };
 export type Files = { [id: FileId]: FileFacts };
 
-/** One of a page's links: what it shows, and who can open it. */
+/**
+ * One of a page's links, and what is switched on and off for it: `isOn` (`place/on.ts`) reads `show`, `hide` and `news`, and says
+ * which keys there are. The main one is the page's address; a private one opens by its code alone.
+ */
 export type Link = {
   id: string;
   name: string;
   sort: 'main' | 'private';
   code?: string;
-  shows: Shows;
+  show: string[];
+  hide: string[];
+  /** What nobody has decided about yet. */
+  news: 'show' | 'hide';
   ends?: string;
   off?: boolean;
   made: string;
 };
-
-/**
- * What a link takes out. `hide` holds band ids, thing ids, `thingId/itemId` for one item inside a thing (for `own/facts` the item is
- * the fact's name, as in `t_8k2m1p9q/phone`), and `facts/<name>` for one fact wherever it stands. `rooms` names the further pages it
- * shows; null or left out shows them all. The front page is always there.
- */
-export type Shows = { hide: string[]; rooms?: string[] | null };

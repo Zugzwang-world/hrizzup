@@ -2,6 +2,8 @@ import type { Records } from '@hrizzup/page';
 import { shelf } from '@hrizzup/shelf/all';
 import { database } from '@/lib/db.ts';
 import { currentEnvironment } from '@/lib/env.ts';
+import type { Purge } from '@/lib/identity/purge.ts';
+import { clearPages } from './clear.ts';
 import { filesPlace, folderPlace, type Place } from './files.ts';
 import { folderOf } from './objects.ts';
 import { redisPresence } from './presence.ts';
@@ -14,6 +16,8 @@ export type Studio = {
   store: Store;
   files: Place | null;
   shelf: Records;
+  /** Clears what visitors were given before a change, and has it drawn anew; whether they see it now. */
+  clear(purge: Purge, draw: () => Promise<void>): Promise<boolean>;
   isStandIn: boolean;
 };
 
@@ -33,6 +37,7 @@ export function studio(env: Env = process.env): Studio | null {
       store: databaseStore(pool, redisPresence(env)),
       files: filesPlace(env),
       shelf,
+      clear: clearPages,
       isStandIn: false,
     };
     return real;
@@ -41,7 +46,13 @@ export function studio(env: Env = process.env): Studio | null {
   const files = folderOf(env);
   const at = `${folder} ${files}`;
   if (held.hzStudio?.at !== at) {
-    const made = { store: memoryStore(folder), files: folderPlace(files), shelf, isStandIn: true };
+    const made = {
+      store: memoryStore(folder),
+      files: folderPlace(files),
+      shelf,
+      clear: clearPages,
+      isStandIn: true,
+    };
     held.hzStudio = { at, studio: made };
   }
   return held.hzStudio.studio;

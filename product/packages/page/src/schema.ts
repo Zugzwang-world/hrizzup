@@ -1,6 +1,7 @@
 import { z } from 'zod';
 import { isJson } from './json.ts';
 import { LIMITS, OWN } from './limits.ts';
+import { isRoomWord } from './room-word.ts';
 import type {
   Band,
   Box,
@@ -142,7 +143,7 @@ export const listSchema = z.strictObject({
 
 export const roomSchema = z.strictObject({
   id: roomId,
-  word: z.string().regex(/^(?=.{1,30}$)[a-z0-9]+(?:-[a-z0-9]+)*$/),
+  word: z.string().max(30).refine(isRoomWord),
   name: words(LIMITS.name, 1),
 }) satisfies z.ZodType<Room>;
 
@@ -259,10 +260,10 @@ export const stepSchema = z.strictObject({
   at: moment,
 }) satisfies z.ZodType<Step>;
 
-export const showsSchema = z.strictObject({
-  hide: z.array(z.string().min(1).max(120)).max(8000),
-  rooms: z.array(roomId).max(LIMITS.rooms).nullable().optional(),
-});
+/** Things a link switches, each by its key (`place/on.ts`). */
+export const switchesSchema = z
+  .array(z.string().regex(/^[A-Za-z0-9_-]{1,60}(?:\/[A-Za-z0-9_-]{1,60})?$/))
+  .max(2000);
 
 export const linkSchema = z.strictObject({
   id: linkId,
@@ -272,7 +273,9 @@ export const linkSchema = z.strictObject({
     .string()
     .regex(/^[A-Za-z0-9]{22}$/)
     .optional(),
-  shows: showsSchema,
+  show: switchesSchema,
+  hide: switchesSchema,
+  news: z.enum(['show', 'hide']),
   ends: moment.optional(),
   off: z.boolean().optional(),
   made: moment,

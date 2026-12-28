@@ -1,17 +1,8 @@
 import { describe, expect, expectTypeOf, it } from 'vitest';
 import type { z } from 'zod';
 import { apply, clean } from './apply.ts';
-import { emptyPage } from './empty.ts';
-import {
-  fit as check,
-  type FitCode,
-  faint,
-  heavy,
-  isEmpty,
-  newStops,
-  type Screen,
-  withoutEmpty,
-} from './fit.ts';
+import { emptyPage, isEmpty, withoutEmpty } from './empty.ts';
+import { fit as check, type FitCode, faint, heavy, newStops, type Screen } from './fit.ts';
 import { chosen, lastGesture, lastUndo, takeBack } from './history.ts';
 import { newCode, newId } from './ids.ts';
 import { LIMITS } from './limits.ts';
