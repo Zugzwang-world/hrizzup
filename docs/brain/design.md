@@ -151,7 +151,7 @@ export function choose(from: Open, learnt: Learnt, seed: string, n: number): Ide
 | `pour` | A list like this, in no such kind | `piece`, `pour` | "Pour {list} into a clock."; "{list} is full of days." |
 | `swap` | Never an idea | Lifts that kind in `concepts()` | |
 
-**4.6 Choosing:** the weight stays dose × fit × exactness. Of every four, where the page has them: two ask, one is far (two at reach 2), at most one is learnt, since its line is plainer.
+**4.6 Choosing:** the weight is dose × fit × rarity, where rarity comes from how many of the panel's pages a move fits (`knowledge/book/common.ts`), so a move that fits everybody comes last. What somebody told us and nobody can see yet comes first, eight to one. Of every four, where the page has them: two ask, one is far (two at reach 2), at most one is learnt, since its line is plainer.
 
 **4.7 The brake:** the panel is 24 invented pages (eight parts of life, three sizes) × 8 seeds × 4 ideas. A pattern above 8 per cent has its dose multiplied by (0.08 ÷ share)³, up to 12 rounds (tried: five for 40 patterns, none for 120). Without records this gives the doses in `NOTHING_LEARNT`.
 

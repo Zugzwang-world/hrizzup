@@ -8,13 +8,17 @@ The independent engine that knows how pages are put together and offers the next
 - The design of the gate, the store and the learning (`docs/brain/design.md`).
 - The package with a working version of every call: `suggest` and `take` (ideas, carried out as the builder's own steps), `pick` and `fits` (first pages), `concepts` (four varied ones), `order` and `near` (marketplace), `sort` (something new gets its card at once), `brief` (for a person's own AI), `tasteOf` (what we believe about a page's owner, every line shown). A card for every finished element.
 
+- **The book of moves** (`src/knowledge/book/`): 269 moves in 18 themes, each with its reason, written as one line of plain rules and read by a second person against the 24 invented pages it is tried on. More than half ask something real. Tests hold it: every move can be carried out somewhere, no line is empty or false, no word like "best" or "beautiful".
+- **Ideas from the elements themselves:** an open place inside an element that asks its owner something becomes an idea.
+- **What fits whom:** a list pours into a finished element when enough of its lines have what the element shows; an element whose pictures show one subject is offered to nobody else without pictures of their own.
+
 ## Doing
 
-- The book of moves, each read by a second pair of eyes.
+- The gate, the digest and the database's own schema.
 
 ## Next
 
-- The gate and the database's own schema, sorting compared with our written cards, learning in versions, the console page, the proof.
+- Sorting compared with our written cards, learning in versions, the console page, the proof.
 
 ## Decisions
 
@@ -22,7 +26,10 @@ The independent engine that knows how pages are put together and offers the next
 - An idea is data; `take` turns it into finished steps at the moment it is tapped, because the page may have moved on by then.
 - Chance is repeatable: the same page and seed give the same ideas, so nothing changes under a finger and a remark can be traced.
 - A pattern is data too, written or learnt, and always names what it stands on.
-
+- A move that fits every page comes up least: an idea should feel meant for this one.
+- What somebody told us and no visitor can see yet comes before everything else.
+- Elements are named by our own element names alone, without the site that inspired them.
+- The brain reads the shelf as lane C keeps it (`{ cards, get }`).
 - The brain learns from published pages alone, so "tried and thrown away" is not something it can know. A way that people take off again is offered less; a way they find by themselves is offered more.
 - One person's single idea is never handed on. A way needs ten people from three parts of life who found it on their own.
 - An idea of ours that somebody takes never counts as somebody finding it, so the brain can't learn from its own echo.

@@ -6,6 +6,7 @@ import {
   signInTestEnabled,
   siteOrigin,
   socialEnabled,
+  studioEnabled,
 } from './env.ts';
 
 describe('currentEnvironment', () => {
@@ -70,6 +71,26 @@ describe('identityEnabled', () => {
   it('is off on anything unexpected on Vercel, as production is the safest reading', () => {
     for (const env of [{ VERCEL: '1' }, { VERCEL: '1', VERCEL_TARGET_ENV: 'qa' }]) {
       expect(identityEnabled(env), JSON.stringify(env)).toBe(false);
+    }
+  });
+});
+
+describe('studioEnabled', () => {
+  it('is on in staging, its previews and development, and off on production', () => {
+    for (const env of [
+      { VERCEL: '1', VERCEL_TARGET_ENV: 'staging' },
+      { VERCEL: '1', VERCEL_TARGET_ENV: 'preview' },
+      { VERCEL: '1', VERCEL_ENV: 'preview' },
+      {},
+    ]) {
+      expect(studioEnabled(env), JSON.stringify(env)).toBe(true);
+    }
+    expect(studioEnabled({ VERCEL: '1', VERCEL_TARGET_ENV: 'production' })).toBe(false);
+  });
+
+  it('is off on anything unexpected on Vercel, as production is the safest reading', () => {
+    for (const env of [{ VERCEL: '1' }, { VERCEL: '1', VERCEL_TARGET_ENV: 'qa' }]) {
+      expect(studioEnabled(env), JSON.stringify(env)).toBe(false);
     }
   });
 });

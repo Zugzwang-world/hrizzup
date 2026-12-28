@@ -2,7 +2,7 @@
 
 > This file shows where every milestone of [PLAN.md](PLAN.md) stands. Claude Code keeps it current: each milestone moves to "done" in the pull request that finishes it, with that pull request's link. Every milestone has a done-test, and every phase ends with the founder's own test run. The GitHub milestone for each phase groups its pull requests. The first build's tracker is kept as [docs/history/tracker-v1.md](docs/history/tracker-v1.md).
 
-Last updated: 25 December 2026
+Last updated: 28 December 2026
 
 **Status words:** `waiting` (not started), `building` (a pull request is open or being built), `done` (merged, with its done-test passed), `cut` (dropped, with a one-line reason). Nothing moves to `building` before the founder has discussed it and said go (CLAUDE.md, "Nothing is built before the founder's go").
 
@@ -36,12 +36,12 @@ Last updated: 25 December 2026
 
 | # | Milestone | Done-test | Status |
 |---|---|---|---|
-| P2.1a | The page calls: everything the builder does, through the typed API; a whole page written in one checked call; version history and restore | Everything the builder does can be done through the API, and any kept version can be restored | waiting (for the founder's go) |
-| P2.1b | The builder's working parts, on a plain page only admins see: autosave, undo and publish; settings panels made from each element's record; show and hide; previews at phone and desktop widths | On staging, an admin builds a page from nothing, changes every setting of the first eight elements, undoes it all and publishes | waiting (for the founder's go) |
-| P2.1c | The builder's screens, from the founder's references: add, arrange, restyle, show and hide elements; phone and desktop preview | An element added in the builder appears on the published page, on every device | waiting for his references |
-| P2.2 | A first site with no AI: a person says who they are, and plain code assembles a whole page from the brain's cards, packs and rules | Twenty very different test people each get a page that passes the automatic checks with no AI running; then a new person publishes a page in under three minutes | waiting (for the founder's go; its plain code needs no design) |
-| P2.2b | Suggestions after the first site: for each element, what to add or change next, written ahead by the brain (PLAN.md section 2, rule 9) | On a test person's page a suggestion fits what is already there, taking it changes the page, and the next one follows from the answer, with no AI running | waiting (for the founder's go, after P2.2; its look comes with P2.1c) |
-| P2.3 | Uploads in the builder (the kept media pipeline) | An image and a short video appear on a published page | waiting |
+| P2.1a | The page calls: everything the builder does, through the typed API; a whole page written in one checked call; version history and restore | Everything the builder does can be done through the API, and any kept version can be restored | building (his go, 28 Dec 2026; the page's format and the calls: [#250](https://github.com/Zugzwang-world/hrizzup/pull/250); the database: [#248](https://github.com/Zugzwang-world/hrizzup/pull/248)) |
+| P2.1b | The builder's working parts, on a plain page only admins see: autosave, undo and publish; settings panels made from each element's record; show and hide; previews at phone and desktop widths | On staging, an admin builds a page from nothing, changes every setting of the first eight elements, undoes it all and publishes | building (his go, 28 Dec 2026; built into the real screens, P2.1c, instead of a plain page) |
+| P2.1c | The builder's screens, from the founder's references: add, arrange, restyle, show and hide elements; phone and desktop preview | An element added in the builder appears on the published page, on every device | building (his go, 28 Dec 2026; he asked Claude to design the first cut's screens; the design from his references comes later: [#241](https://github.com/Zugzwang-world/hrizzup/pull/241), [#247](https://github.com/Zugzwang-world/hrizzup/pull/247)) |
+| P2.2 | A first site with no AI: a person says who they are, and plain code assembles a whole page from the brain's cards, packs and rules | Twenty very different test people each get a page that passes the automatic checks with no AI running; then a new person publishes a page in under three minutes | building (his go, 28 Dec 2026; the ways of coming in stay open with him; everything behind them is built) |
+| P2.2b | Suggestions after the first site: for each element, what to add or change next, written ahead by the brain (PLAN.md section 2, rule 9) | On a test person's page a suggestion fits what is already there, taking it changes the page, and the next one follows from the answer, with no AI running | building (his go, 28 Dec 2026; the brain: [#242](https://github.com/Zugzwang-world/hrizzup/pull/242), [#244](https://github.com/Zugzwang-world/hrizzup/pull/244), [#249](https://github.com/Zugzwang-world/hrizzup/pull/249)) |
+| P2.3 | Uploads in the builder (the kept media pipeline) | An image and a short video appear on a published page | building (his go, 28 Dec 2026; photographs and sound; video is a link for now) |
 | P2.4 | Business tools: business starter collections and several editors on one page | Two people edit one business page; a café's first site comes out right | waiting |
 | P2.5 | Live elements: a small set of engines (lists, votes, game state, messages) and live play between two people | Two browsers finish a game on staging, and a forged move is refused | waiting (after P1.2c) |
 | P2.6 | The founder's test run 2 | His report | waiting |
@@ -51,21 +51,21 @@ Last updated: 25 December 2026
 | # | Milestone | Done-test | Status |
 |---|---|---|---|
 | P4.1 | Communities from page content, and shared interests | Two strangers see what they share | waiting |
-| P4.2 | QR: people I've met, and event guest lists, joining with no account | A guest joins from a QR code and claims their profile later | waiting |
-| P4.3 | Profiles made for others: unlisted until claimed, tributes labelled | A made-for profile is claimed by the right person only | waiting |
+| P4.2 | QR: people I've met, and event guest lists, joining with no account | A guest joins from a QR code and claims their profile later | building (his go, 28 Dec 2026; people I've met; event guest lists wait) |
+| P4.3 | Profiles made for others: unlisted until claimed, tributes labelled | A made-for profile is claimed by the right person only | building (his go, 28 Dec 2026; as gifts) |
 | P4.4 | The printable resume, the first export | A page prints as a clean resume | waiting |
-| P4.5 | The marketplace: find elements, pages and recipes with their workflows; remix one; place it on your page in one step; credit that can't be edited away | Someone remixes an element and places it on their page in one step, and its origin shows | waiting |
+| P4.5 | The marketplace: find elements, pages and recipes with their workflows; remix one; place it on your page in one step; credit that can't be edited away | Someone remixes an element and places it on their page in one step, and its origin shows | building (his go, 28 Dec 2026; first cut) |
 | P4.6 | The founder's test run 3 | His report | waiting |
 
 ## P3. Your own AI (GitHub milestone "New Hrizzup, Phase 3: Your own AI")
 
 | # | Milestone | Done-test | Status |
 |---|---|---|---|
-| P3.1a | The remix engine: about ten named changes to a page, each checked against the element's record, described in plain English and undone in one step | Every change on the sample pages gives a valid page or a clear refusal, and undo gives back the exact page | waiting (for the founder's go) |
-| P3.1b | A prompt and a short tutorial for each element (copy and paste) | A pasted result from a free AI lands as a working element | waiting (after P3.1a) |
-| P3.2 | The connector for building (MCP tools to read, preview, change and undo your page, with an MCP Apps panel), and its sign-in | A page is edited by talking to Claude and to ChatGPT | waiting (after P2.1a and P3.1a) |
-| P3.3 | OpenRouter sign-in and the builder's chat on the person's own credits | A chat in the builder changes an element, billed to the person | waiting |
-| P3.4 | Custom elements in sealed frames on a separate address | A hostile element can't reach its page's session or another page | waiting (for the founder's go; the separate address comes at its end) |
+| P3.1a | The remix engine: about ten named changes to a page, each checked against the element's record, described in plain English and undone in one step | Every change on the sample pages gives a valid page or a clear refusal, and undo gives back the exact page | building (his go, 28 Dec 2026; [#243](https://github.com/Zugzwang-world/hrizzup/pull/243), [#245](https://github.com/Zugzwang-world/hrizzup/pull/245)) |
+| P3.1b | A prompt and a short tutorial for each element (copy and paste) | A pasted result from a free AI lands as a working element | building (his go, 28 Dec 2026; copy and paste both ways) |
+| P3.2 | The connector for building (MCP tools to read, preview, change and undo your page, with an MCP Apps panel), and its sign-in | A page is edited by talking to Claude and to ChatGPT | building (his go, 28 Dec 2026; Claude and ChatGPT) |
+| P3.3 | OpenRouter sign-in and the builder's chat on the person's own credits | A chat in the builder changes an element, billed to the person | building (his go, 28 Dec 2026; with free models too) |
+| P3.4 | Custom elements in sealed frames on a separate address | A hostile element can't reach its page's session or another page | building (his go, 28 Dec 2026; [#246](https://github.com/Zugzwang-world/hrizzup/pull/246); the separate address comes later) |
 | P3.5 | Remix with provenance, and the explore page | | cut: it became the marketplace, P4.5 (where the data model says P3.5, read P4.5) |
 | P3.6 | Workflows that a person's own AI keeps running with their page, each built and shown by us first | A person sets one up from our recipe, and it runs on their own AI without us | waiting |
 | P3.7 | The founder's test run 4 | His report | waiting |

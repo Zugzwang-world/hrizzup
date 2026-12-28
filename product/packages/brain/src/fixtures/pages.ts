@@ -76,11 +76,10 @@ function bakery(): PageLike {
     ],
     bands: [top, shot, words],
     things: [
-      thing('own/title', top, { words: 'Ofen 7' }),
+      thing('own/title', top, { text: 'Ofen 7' }),
       thing('own/picture', shot, { picture: PHOTO(1) }),
       thing('own/words', words, {
-        words:
-          'We light the oven at one and sell from the window until the shelves are bare. Nothing is frozen, nothing waits for tomorrow. On Fridays there is plait, and on the last Saturday of the month we open the back door and anybody may push their own loaf in, as long as it fits the peel and they stay to see it come out again.',
+        text: 'We light the oven at one and sell from the window until the shelves are bare. Nothing is frozen, nothing waits for tomorrow. On Fridays there is plait, and on the last Saturday of the month we open the back door and anybody may push their own loaf in, as long as it fits the peel and they stay to see it come out again.',
       }),
     ],
   });
@@ -120,9 +119,15 @@ function dj(): PageLike {
     },
     bands: [top, more, last],
     things: [
-      thing('own/title', top, { words: 'Nur Halim' }),
+      thing('own/title', top, { text: 'Nur Halim' }),
       thing('own/picture', more, { picture: PHOTO(2) }),
-      thing('own/pictures', last, { pictures: [PHOTO(3), PHOTO(4), PHOTO(5)] }),
+      thing('own/pictures', last, {
+        pictures: [
+          { id: 'i_pic00003', picture: PHOTO(3) },
+          { id: 'i_pic00004', picture: PHOTO(4) },
+          { id: 'i_pic00005', picture: PHOTO(5) },
+        ],
+      }),
     ],
   });
 }
@@ -149,8 +154,8 @@ function widower(): PageLike {
     ],
     bands: [top, next],
     things: [
-      thing('own/title', top, { words: 'Albrecht repairs' }),
-      thing('own/words', next, { words: 'Bring it even if somebody told you it is dead.' }),
+      thing('own/title', top, { text: 'Albrecht repairs' }),
+      thing('own/words', next, { text: 'Bring it even if somebody told you it is dead.' }),
       thing('own/picture', next, { picture: PHOTO(6) }),
     ],
   });
@@ -164,7 +169,7 @@ function poet(): PageLike {
     line: '',
     facts: { loves: ['poems'] },
     bands: [top],
-    things: [thing('own/words', top, { words: 'the stairs know which of us is late' })],
+    things: [thing('own/words', top, { text: 'the stairs know which of us is late' })],
   });
 }
 
@@ -191,11 +196,20 @@ function choir(): PageLike {
     ],
     bands: [top, dates, faces, lines],
     things: [
-      thing('own/title', top, { words: 'The Tuesday Choir' }),
-      thing('own/list', dates, { from: { $from: 'lists/l_dates0001' } }),
-      thing('own/pictures', faces, { pictures: [PHOTO(10), PHOTO(11), PHOTO(12)] }),
-      thing('own/words', lines, { words: 'Nobody has to read music. Everybody has to come back.' }),
-      thing('own/facts', lines, { show: ['place'] }),
+      thing('own/title', top, { text: 'The Tuesday Choir' }),
+      thing('own/list', dates, {
+        title: 'Evenings',
+        items: { $from: 'lists/l_dates0001', as: 'own' },
+      }),
+      thing('own/pictures', faces, {
+        pictures: [
+          { id: 'i_pic00010', picture: PHOTO(10) },
+          { id: 'i_pic00011', picture: PHOTO(11) },
+          { id: 'i_pic00012', picture: PHOTO(12) },
+        ],
+      }),
+      thing('own/words', lines, { text: 'Nobody has to read music. Everybody has to come back.' }),
+      thing('own/facts', lines, {}),
     ],
   });
 }

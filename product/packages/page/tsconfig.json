@@ -1,0 +1,5 @@
+{
+  "extends": "@hrizzup/tsconfig/library.json",
+  "compilerOptions": { "erasableSyntaxOnly": true },
+  "include": ["src"]
+}

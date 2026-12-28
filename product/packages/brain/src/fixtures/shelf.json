@@ -1,0 +1,2251 @@
+[
+  {
+    "key": "small/apply-here",
+    "version": 1,
+    "name": "Apply here",
+    "recipes": [
+      {
+        "as": "things",
+        "to": "things",
+        "takes": "list",
+        "least": 1,
+        "most": 30
+      },
+      {
+        "as": "stamp",
+        "to": "pictures/stamp",
+        "takes": "picture"
+      }
+    ],
+    "fill": {
+      "words": {
+        "kind": "group",
+        "fields": {
+          "house": {
+            "kind": "text",
+            "ask": "Where are you? Say it as you would to a friend",
+            "from": "name"
+          },
+          "title": {
+            "kind": "text",
+            "ask": "What are people applying for?"
+          },
+          "sub": {
+            "kind": "text",
+            "ask": "One true thing about it?"
+          },
+          "stamp": {
+            "kind": "text",
+            "ask": "What do you say while there is still room?"
+          },
+          "approves": {
+            "kind": "text",
+            "ask": "Who else has a say?"
+          },
+          "back": {
+            "kind": "text",
+            "ask": "What did somebody once write to you that you still laugh about?"
+          },
+          "send": {
+            "kind": "text",
+            "ask": "What do you say to somebody who hesitates?"
+          }
+        }
+      },
+      "questions": {
+        "kind": "list",
+        "ask": "What do you want to know from somebody before you say yes?",
+        "from": "asked"
+      },
+      "pictures": {
+        "kind": "group",
+        "fields": {
+          "stamp": {
+            "kind": "file",
+            "ask": "Is there a picture that stands for you?",
+            "of": "picture"
+          }
+        }
+      },
+      "numbers": {
+        "kind": "group",
+        "fields": {
+          "sofar": {
+            "kind": "number",
+            "ask": "How many people have asked already?"
+          }
+        }
+      },
+      "things": {
+        "kind": "list",
+        "ask": "What can people ask you for?",
+        "from": "asked"
+      }
+    }
+  },
+  {
+    "key": "small/ask-for-the-drawer",
+    "version": 1,
+    "name": "Ask for the drawer",
+    "recipes": [
+      {
+        "as": "drawers",
+        "to": "drawers",
+        "takes": "list",
+        "least": 1,
+        "most": 60
+      }
+    ]
+  },
+  {
+    "key": "small/ask-me-who",
+    "version": 1,
+    "name": "Ask me who",
+    "recipes": [
+      {
+        "as": "cards",
+        "to": "people",
+        "takes": "list",
+        "least": 1,
+        "most": 60
+      },
+      {
+        "as": "links",
+        "to": "people",
+        "takes": "links",
+        "least": 1,
+        "most": 60
+      },
+      {
+        "as": "title",
+        "to": "words/title",
+        "takes": "text"
+      },
+      {
+        "as": "sticker",
+        "to": "pictures/sticker",
+        "takes": "cut"
+      }
+    ]
+  },
+  {
+    "key": "small/back-in-ten-minutes",
+    "version": 1,
+    "name": "Back in ten minutes",
+    "recipes": [
+      {
+        "as": "cards",
+        "to": "cards",
+        "takes": "list",
+        "least": 1,
+        "most": 12
+      },
+      {
+        "as": "inside",
+        "to": "pictures/inside",
+        "takes": "picture"
+      }
+    ]
+  },
+  {
+    "key": "small/back-of-the-shirt",
+    "version": 1,
+    "name": "Back of the shirt",
+    "recipes": [
+      {
+        "as": "lines",
+        "to": "dates",
+        "takes": "list",
+        "least": 1,
+        "most": 60
+      },
+      {
+        "as": "photographs",
+        "to": "dates",
+        "takes": "pictures",
+        "least": 1,
+        "most": 40
+      },
+      {
+        "as": "links",
+        "to": "dates",
+        "takes": "links",
+        "least": 1,
+        "most": 40
+      },
+      {
+        "as": "title",
+        "to": "words/title",
+        "takes": "text"
+      }
+    ]
+  },
+  {
+    "key": "small/before-i-came",
+    "version": 1,
+    "name": "Before I came",
+    "recipes": [
+      {
+        "as": "photos",
+        "to": "jobs",
+        "takes": "pictures",
+        "least": 1,
+        "most": 24,
+        "needs": ["picture"]
+      },
+      {
+        "as": "list",
+        "to": "jobs",
+        "takes": "list",
+        "least": 1,
+        "most": 24,
+        "needs": ["picture"]
+      }
+    ],
+    "bound": ["cleaning", "restoring", "painting houses"]
+  },
+  {
+    "key": "small/bell-plate",
+    "version": 1,
+    "name": "Ring the right one",
+    "recipes": [
+      {
+        "as": "bells",
+        "to": "ways",
+        "takes": "list",
+        "least": 1,
+        "most": 32
+      },
+      {
+        "as": "links",
+        "to": "ways",
+        "takes": "links",
+        "least": 1,
+        "most": 32
+      },
+      {
+        "as": "name",
+        "to": "words/name",
+        "takes": "text"
+      },
+      {
+        "as": "wall",
+        "to": "words/wall",
+        "takes": "text"
+      }
+    ]
+  },
+  {
+    "key": "small/contact-sheet",
+    "version": 1,
+    "name": "Which one shall I hang?",
+    "recipes": [
+      {
+        "as": "list",
+        "to": "frames",
+        "takes": "list",
+        "least": 1,
+        "most": 72,
+        "needs": ["picture"]
+      },
+      {
+        "as": "photos",
+        "to": "frames",
+        "takes": "pictures",
+        "least": 1,
+        "most": 72,
+        "needs": ["picture"]
+      }
+    ]
+  },
+  {
+    "key": "small/corner-samples",
+    "version": 1,
+    "name": "Corner samples",
+    "recipes": [
+      {
+        "as": "prints",
+        "to": "prints",
+        "takes": "list",
+        "least": 1,
+        "most": 24,
+        "needs": ["picture"]
+      },
+      {
+        "as": "photos",
+        "to": "prints",
+        "takes": "pictures",
+        "least": 1,
+        "most": 24
+      },
+      {
+        "as": "bench",
+        "to": "pictures/bench",
+        "takes": "picture"
+      },
+      {
+        "as": "corners",
+        "to": "corners",
+        "takes": "list",
+        "least": 3,
+        "most": 18,
+        "needs": ["price"]
+      }
+    ],
+    "bound": ["framing", "pictures", "painting", "photography", "print"]
+  },
+  {
+    "key": "small/current-conditions",
+    "version": 1,
+    "name": "Current conditions",
+    "recipes": [
+      {
+        "as": "signs",
+        "to": "signs",
+        "takes": "list",
+        "least": 1,
+        "most": 21
+      },
+      {
+        "as": "ground",
+        "to": "pictures/ground",
+        "takes": "picture"
+      }
+    ]
+  },
+  {
+    "key": "small/dear-manager",
+    "version": 1,
+    "name": "Dear manager",
+    "recipes": [
+      {
+        "as": "cards",
+        "to": "cards",
+        "takes": "list",
+        "least": 1,
+        "most": 60
+      },
+      {
+        "as": "face",
+        "to": "pictures/face",
+        "takes": "picture"
+      }
+    ]
+  },
+  {
+    "key": "small/departures",
+    "version": 1,
+    "name": "Late, but it runs",
+    "recipes": [
+      {
+        "as": "trains",
+        "to": "trains",
+        "takes": "list",
+        "least": 1,
+        "most": 36
+      },
+      {
+        "as": "links",
+        "to": "trains",
+        "takes": "links",
+        "least": 1,
+        "most": 36
+      },
+      {
+        "as": "title",
+        "to": "words/title",
+        "takes": "text"
+      }
+    ]
+  },
+  {
+    "key": "small/egg-by-song",
+    "version": 1,
+    "name": "The egg you listened to",
+    "recipes": [
+      {
+        "as": "songs",
+        "to": "songs",
+        "takes": "list",
+        "least": 1,
+        "most": 40
+      },
+      {
+        "as": "tape",
+        "to": "words/where",
+        "takes": "text"
+      },
+      {
+        "as": "table",
+        "to": "pictures/ground",
+        "takes": "picture"
+      }
+    ],
+    "bound": ["music", "songs", "breakfast", "eggs"]
+  },
+  {
+    "key": "small/eleven-left",
+    "version": 1,
+    "name": "Eleven left",
+    "recipes": [
+      {
+        "as": "board",
+        "to": "board",
+        "takes": "list",
+        "least": 2,
+        "most": 5
+      }
+    ],
+    "bound": ["bread", "baking"]
+  },
+  {
+    "key": "small/everything-on-offer",
+    "version": 1,
+    "name": "Everything on offer",
+    "recipes": [
+      {
+        "as": "offers",
+        "to": "offers",
+        "takes": "list",
+        "least": 1,
+        "most": 40
+      },
+      {
+        "as": "doors",
+        "to": "doors",
+        "takes": "links",
+        "least": 1,
+        "most": 4
+      }
+    ],
+    "fill": {
+      "words": {
+        "kind": "group",
+        "fields": {
+          "headline": {
+            "kind": "text",
+            "ask": "What does your leaflet shout across the top?"
+          },
+          "under": {
+            "kind": "text",
+            "ask": "One line under it: why now, and until when?",
+            "from": "line"
+          },
+          "footer": {
+            "kind": "text",
+            "ask": "The smallest line, at the bottom: what is the catch?"
+          },
+          "wanted": {
+            "kind": "text",
+            "ask": "The smallest ad, in a box: what turned up, and whose is it?"
+          },
+          "shopping": {
+            "kind": "text",
+            "ask": "Three things you are out of, one to a line"
+          },
+          "toomuch": {
+            "kind": "text",
+            "ask": "What have you got too much of?"
+          },
+          "want": {
+            "kind": "text",
+            "ask": "What would you want for it?"
+          }
+        }
+      },
+      "offers": {
+        "kind": "list",
+        "ask": "What can people get from you?"
+      },
+      "doors": {
+        "kind": "list",
+        "ask": "Four small coupons that lead somewhere. Where to?"
+      },
+      "ads": {
+        "kind": "list",
+        "ask": "What would you put in the small ads?"
+      },
+      "numbers": {
+        "kind": "group",
+        "fields": {
+          "weekly": {
+            "kind": "number",
+            "ask": "Does everything on it end on Sunday? 1 for yes, 0 for no"
+          }
+        }
+      }
+    }
+  },
+  {
+    "key": "small/fold-it-yourself",
+    "version": 1,
+    "name": "Fold it yourself",
+    "recipes": [
+      {
+        "as": "list",
+        "to": "pages",
+        "takes": "list",
+        "least": 1,
+        "most": 24
+      },
+      {
+        "as": "photos",
+        "to": "pages",
+        "takes": "pictures",
+        "least": 1,
+        "most": 24,
+        "needs": ["picture"]
+      },
+      {
+        "as": "cover",
+        "to": "pictures/cover",
+        "takes": "picture"
+      }
+    ]
+  },
+  {
+    "key": "small/for-how-many",
+    "version": 1,
+    "name": "For how many?",
+    "recipes": [
+      {
+        "as": "needs",
+        "to": "needs",
+        "takes": "list",
+        "least": 1,
+        "most": 14,
+        "needs": ["count"]
+      },
+      {
+        "as": "ingredients",
+        "to": "needs",
+        "takes": "list",
+        "least": 1,
+        "most": 14
+      },
+      {
+        "as": "steps",
+        "to": "steps",
+        "takes": "list",
+        "least": 1,
+        "most": 12
+      },
+      {
+        "as": "title",
+        "to": "words/title",
+        "takes": "text"
+      },
+      {
+        "as": "table",
+        "to": "pictures/table",
+        "takes": "picture"
+      }
+    ],
+    "bound": ["cooking", "food", "recipes", "hosting"]
+  },
+  {
+    "key": "small/for-ritual-use",
+    "version": 1,
+    "name": "For ritual use",
+    "recipes": [
+      {
+        "as": "finds",
+        "to": "finds",
+        "takes": "list",
+        "least": 1,
+        "most": 30
+      },
+      {
+        "as": "photographs",
+        "to": "finds",
+        "takes": "pictures",
+        "least": 1,
+        "most": 30
+      },
+      {
+        "as": "missing",
+        "to": "missing",
+        "takes": "list",
+        "least": 1,
+        "most": 3
+      },
+      {
+        "as": "plate",
+        "to": "words/plate",
+        "takes": "text"
+      }
+    ]
+  },
+  {
+    "key": "small/home-on-the-dial",
+    "version": 1,
+    "name": "One minute from everybody",
+    "recipes": [
+      {
+        "as": "stations",
+        "to": "stations",
+        "takes": "list",
+        "least": 1,
+        "most": 12,
+        "needs": ["sound"]
+      },
+      {
+        "as": "room",
+        "to": "pictures/room",
+        "takes": "picture"
+      }
+    ],
+    "bound": ["music", "songs", "sounds", "voices", "radio", "podcast", "field recordings"]
+  },
+  {
+    "key": "small/how-are-we-related",
+    "version": 1,
+    "name": "How are we related?",
+    "recipes": [
+      {
+        "as": "people",
+        "to": "people",
+        "takes": "list",
+        "least": 2,
+        "most": 60
+      },
+      {
+        "as": "title",
+        "to": "words/title",
+        "takes": "text"
+      },
+      {
+        "as": "meeting",
+        "to": "words/sub",
+        "takes": "text"
+      },
+      {
+        "as": "wall",
+        "to": "pictures/wall",
+        "takes": "picture"
+      }
+    ],
+    "bound": ["family", "family history", "breeding and pedigrees"],
+    "fill": {
+      "words": {
+        "kind": "group",
+        "fields": {
+          "title": {
+            "kind": "text",
+            "ask": "What is your family called?",
+            "from": "name"
+          },
+          "sub": {
+            "kind": "text",
+            "ask": "Where do you all meet, and when?",
+            "from": "line"
+          },
+          "marks": {
+            "kind": "text",
+            "ask": "Whose heights are pencilled on the wall? One on each line"
+          },
+          "dance": {
+            "kind": "text",
+            "ask": "What do you say when two are only distantly related?"
+          },
+          "close": {
+            "kind": "text",
+            "ask": "And when they are very close?"
+          },
+          "married": {
+            "kind": "text",
+            "ask": "And when they are married?"
+          },
+          "twice": {
+            "kind": "text",
+            "ask": "And when two are related twice?"
+          },
+          "none": {
+            "kind": "text",
+            "ask": "And when they are not related at all?"
+          },
+          "guest": {
+            "kind": "text",
+            "ask": "Who counts as family without being related at all?"
+          }
+        }
+      },
+      "people": {
+        "kind": "list",
+        "ask": "Who belongs to the family?"
+      }
+    }
+  },
+  {
+    "key": "small/just-as-scared",
+    "version": 1,
+    "name": "Just as scared",
+    "recipes": [
+      {
+        "as": "notes",
+        "to": "notes",
+        "takes": "list",
+        "least": 1,
+        "most": 60
+      }
+    ]
+  },
+  {
+    "key": "small/key-in-a-sock",
+    "version": 1,
+    "name": "A key in a sock",
+    "recipes": [
+      {
+        "as": "windows",
+        "to": "windows",
+        "takes": "list",
+        "least": 1,
+        "most": 16
+      },
+      {
+        "as": "links",
+        "to": "windows",
+        "takes": "links",
+        "least": 1,
+        "most": 16
+      },
+      {
+        "as": "sign",
+        "to": "words/sign",
+        "takes": "text"
+      },
+      {
+        "as": "sock",
+        "to": "pictures/sock",
+        "takes": "cut"
+      }
+    ]
+  },
+  {
+    "key": "small/key-rack",
+    "version": 1,
+    "name": "Take a key",
+    "recipes": [
+      {
+        "as": "rooms",
+        "to": "rooms",
+        "takes": "list",
+        "least": 1,
+        "most": 40
+      },
+      {
+        "as": "links",
+        "to": "rooms",
+        "takes": "links",
+        "least": 1,
+        "most": 40
+      },
+      {
+        "as": "photo",
+        "to": "pictures/photo",
+        "takes": "picture"
+      },
+      {
+        "as": "note",
+        "to": "words/note",
+        "takes": "text"
+      },
+      {
+        "as": "sign",
+        "to": "words/sign",
+        "takes": "text"
+      }
+    ]
+  },
+  {
+    "key": "small/look-here-first",
+    "version": 1,
+    "name": "Look here first",
+    "recipes": [
+      {
+        "as": "list",
+        "to": "places",
+        "takes": "list",
+        "least": 1,
+        "most": 24
+      },
+      {
+        "as": "picture",
+        "to": "pictures/work",
+        "takes": "picture"
+      }
+    ]
+  },
+  {
+    "key": "small/napkin-for-the-dj",
+    "version": 1,
+    "name": "Ask for a song",
+    "recipes": [
+      {
+        "as": "requests",
+        "to": "requests",
+        "takes": "list",
+        "least": 1,
+        "most": 40
+      },
+      {
+        "as": "sign",
+        "to": "words/sign",
+        "takes": "text"
+      },
+      {
+        "as": "table",
+        "to": "pictures/ground",
+        "takes": "picture"
+      },
+      {
+        "as": "thing",
+        "to": "pictures/phones",
+        "takes": "cut"
+      }
+    ],
+    "bound": ["music", "songs", "dancing", "a party", "a wedding", "radio"]
+  },
+  {
+    "key": "small/node-two-is-free",
+    "version": 1,
+    "name": "Node two is free",
+    "recipes": [
+      {
+        "as": "notes",
+        "to": "notes",
+        "takes": "list",
+        "least": 1,
+        "most": 40
+      }
+    ]
+  },
+  {
+    "key": "small/not-before",
+    "version": 1,
+    "name": "Not before",
+    "recipes": [
+      {
+        "as": "parcels",
+        "to": "parcels",
+        "takes": "list",
+        "least": 1,
+        "most": 36
+      },
+      {
+        "as": "days",
+        "to": "parcels",
+        "takes": "list",
+        "least": 2,
+        "most": 36,
+        "needs": ["when"]
+      },
+      {
+        "as": "photographs",
+        "to": "parcels",
+        "takes": "pictures",
+        "least": 1,
+        "most": 36
+      },
+      {
+        "as": "links",
+        "to": "parcels",
+        "takes": "links",
+        "least": 1,
+        "most": 36
+      },
+      {
+        "as": "title",
+        "to": "words/tape",
+        "takes": "text"
+      },
+      {
+        "as": "floor",
+        "to": "pictures/wall",
+        "takes": "picture"
+      }
+    ]
+  },
+  {
+    "key": "small/not-going-anywhere",
+    "version": 1,
+    "name": "Not going anywhere",
+    "recipes": [
+      {
+        "as": "discs",
+        "to": "discs",
+        "takes": "list",
+        "least": 1,
+        "most": 40
+      },
+      {
+        "as": "visor",
+        "to": "pictures/visor",
+        "takes": "picture"
+      }
+    ],
+    "bound": [
+      "music",
+      "song",
+      "singing",
+      "band",
+      "choir",
+      "DJ",
+      "mixtape",
+      "podcast",
+      "radio",
+      "audio lesson",
+      "story to listen to"
+    ]
+  },
+  {
+    "key": "small/not-next-to-uncle",
+    "version": 1,
+    "name": "Who sits where",
+    "recipes": [
+      {
+        "as": "guests",
+        "to": "guests",
+        "takes": "list",
+        "least": 3,
+        "most": 24
+      },
+      {
+        "as": "occasion",
+        "to": "words/wedding",
+        "takes": "text"
+      },
+      {
+        "as": "snap",
+        "to": "pictures/snap",
+        "takes": "picture"
+      }
+    ],
+    "bound": ["people", "guests", "team", "class", "band", "family", "dinner"]
+  },
+  {
+    "key": "small/on-the-spike",
+    "version": 1,
+    "name": "On the spike",
+    "recipes": [
+      {
+        "as": "cuttings",
+        "to": "cuttings",
+        "takes": "list",
+        "least": 1,
+        "most": 40
+      },
+      {
+        "as": "spike",
+        "to": "spike",
+        "takes": "list",
+        "least": 1,
+        "most": 12
+      }
+    ]
+  },
+  {
+    "key": "small/one-of-each",
+    "version": 1,
+    "name": "One of each",
+    "recipes": [
+      {
+        "as": "list",
+        "to": "designs",
+        "takes": "list",
+        "least": 1,
+        "most": 47
+      },
+      {
+        "as": "photos",
+        "to": "designs",
+        "takes": "pictures",
+        "least": 1,
+        "most": 47,
+        "needs": ["picture"]
+      }
+    ],
+    "bound": ["tattooing", "henna", "drawing", "illustration", "print making"]
+  },
+  {
+    "key": "small/one-thing-in-the-window",
+    "version": 1,
+    "name": "One thing in the window",
+    "recipes": [
+      {
+        "as": "things",
+        "to": "things",
+        "takes": "list",
+        "least": 1,
+        "most": 31
+      },
+      {
+        "as": "photos",
+        "to": "things",
+        "takes": "pictures",
+        "least": 1,
+        "most": 31
+      }
+    ]
+  },
+  {
+    "key": "small/order-by-number",
+    "version": 1,
+    "name": "Order by number",
+    "recipes": [
+      {
+        "as": "dishes",
+        "to": "dishes",
+        "takes": "list",
+        "least": 1,
+        "most": 40
+      },
+      {
+        "as": "links",
+        "to": "dishes",
+        "takes": "links",
+        "least": 2,
+        "most": 40
+      },
+      {
+        "as": "title",
+        "to": "words/title",
+        "takes": "text"
+      },
+      {
+        "as": "dish",
+        "to": "pictures/dish",
+        "takes": "cut"
+      }
+    ]
+  },
+  {
+    "key": "small/out-through-the-shop",
+    "version": 1,
+    "name": "Out through the shop",
+    "recipes": [
+      {
+        "as": "cards",
+        "to": "cards",
+        "takes": "list",
+        "least": 1,
+        "most": 31
+      },
+      {
+        "as": "photos",
+        "to": "cards",
+        "takes": "pictures",
+        "least": 1,
+        "most": 31
+      },
+      {
+        "as": "links",
+        "to": "cards",
+        "takes": "links",
+        "least": 1,
+        "most": 31
+      },
+      {
+        "as": "sign",
+        "to": "words/sign",
+        "takes": "text"
+      },
+      {
+        "as": "behind",
+        "to": "pictures/found",
+        "takes": "picture"
+      }
+    ]
+  },
+  {
+    "key": "small/page-301",
+    "version": 1,
+    "name": "Page 301",
+    "recipes": [
+      {
+        "as": "pages",
+        "to": "pages",
+        "takes": "list",
+        "least": 1,
+        "most": 40
+      },
+      {
+        "as": "art",
+        "to": "pictures/art",
+        "takes": "picture"
+      }
+    ]
+  },
+  {
+    "key": "small/page-of-flat-52",
+    "version": 1,
+    "name": "The page with the arches",
+    "recipes": [
+      {
+        "as": "prices",
+        "to": "prices",
+        "takes": "list",
+        "least": 1,
+        "most": 30
+      },
+      {
+        "as": "arches",
+        "to": "arches",
+        "takes": "list",
+        "least": 1,
+        "most": 12,
+        "needs": ["picture"]
+      },
+      {
+        "as": "photos",
+        "to": "arches",
+        "takes": "pictures",
+        "least": 1,
+        "most": 12
+      },
+      {
+        "as": "doors",
+        "to": "doors",
+        "takes": "links",
+        "least": 1,
+        "most": 10
+      },
+      {
+        "as": "first",
+        "to": "pictures/first",
+        "takes": "picture"
+      }
+    ]
+  },
+  {
+    "key": "small/phone-in-a-glass",
+    "version": 1,
+    "name": "The phone in a glass",
+    "recipes": [
+      {
+        "as": "songs",
+        "to": "songs",
+        "takes": "list",
+        "least": 1,
+        "most": 30
+      }
+    ]
+  },
+  {
+    "key": "small/postcards-from-you",
+    "version": 1,
+    "name": "Postcards from you",
+    "recipes": [
+      {
+        "as": "cards",
+        "to": "cards",
+        "takes": "list",
+        "least": 1,
+        "most": 25
+      },
+      {
+        "as": "rack",
+        "to": "rack",
+        "takes": "pictures",
+        "least": 4,
+        "most": 23
+      },
+      {
+        "as": "street",
+        "to": "pictures/street",
+        "takes": "picture"
+      }
+    ]
+  },
+  {
+    "key": "small/press-and-it-lights",
+    "version": 1,
+    "name": "Press, and it lights up",
+    "recipes": [
+      {
+        "as": "stations",
+        "to": "stations",
+        "takes": "list",
+        "least": 1,
+        "most": 60
+      },
+      {
+        "as": "links",
+        "to": "stations",
+        "takes": "links",
+        "least": 1,
+        "most": 60
+      },
+      {
+        "as": "title",
+        "to": "words/title",
+        "takes": "text"
+      },
+      {
+        "as": "new",
+        "to": "words/new",
+        "takes": "text"
+      }
+    ]
+  },
+  {
+    "key": "small/press-play",
+    "version": 1,
+    "name": "Press play",
+    "recipes": [
+      {
+        "as": "list",
+        "to": "film",
+        "takes": "list",
+        "least": 1,
+        "most": 40,
+        "needs": ["picture"]
+      },
+      {
+        "as": "photos",
+        "to": "film",
+        "takes": "pictures",
+        "least": 1,
+        "most": 40,
+        "needs": ["picture"]
+      }
+    ]
+  },
+  {
+    "key": "small/same-tiger",
+    "version": 1,
+    "name": "The same one, every day",
+    "recipes": [
+      {
+        "as": "photos",
+        "to": "days",
+        "takes": "pictures",
+        "least": 2,
+        "most": 366,
+        "needs": ["picture"]
+      },
+      {
+        "as": "list",
+        "to": "days",
+        "takes": "list",
+        "least": 2,
+        "most": 366,
+        "needs": ["picture"]
+      }
+    ],
+    "bound": ["tattooing", "drawing", "practice"]
+  },
+  {
+    "key": "small/set-list",
+    "version": 1,
+    "name": "The band's set list binder",
+    "recipes": [
+      {
+        "as": "songs",
+        "to": "songs",
+        "takes": "list",
+        "least": 1,
+        "most": 14
+      },
+      {
+        "as": "place",
+        "to": "pictures/venue",
+        "takes": "picture"
+      }
+    ],
+    "bound": ["music", "songs", "singing", "a show", "dancing"]
+  },
+  {
+    "key": "small/staff-on-wires",
+    "version": 1,
+    "name": "The staff on wires",
+    "recipes": [
+      {
+        "as": "staff",
+        "to": "staff",
+        "takes": "list",
+        "least": 1,
+        "most": 26
+      },
+      {
+        "as": "board",
+        "to": "words/title",
+        "takes": "text"
+      }
+    ],
+    "bound": ["people", "team", "staff", "members", "family", "band", "cast"]
+  },
+  {
+    "key": "small/still-dripping",
+    "version": 1,
+    "name": "Still dripping",
+    "recipes": [
+      {
+        "as": "line",
+        "to": "friends",
+        "takes": "list",
+        "least": 1,
+        "most": 30
+      },
+      {
+        "as": "links",
+        "to": "friends",
+        "takes": "links",
+        "least": 1,
+        "most": 30
+      },
+      {
+        "as": "wall",
+        "to": "words/wall",
+        "takes": "text"
+      }
+    ]
+  },
+  {
+    "key": "small/still-there",
+    "version": 1,
+    "name": "Still there?",
+    "recipes": [
+      {
+        "as": "list",
+        "to": "walls",
+        "takes": "list",
+        "least": 1,
+        "most": 48
+      },
+      {
+        "as": "photos",
+        "to": "walls",
+        "takes": "pictures",
+        "least": 1,
+        "most": 48,
+        "needs": ["picture"]
+      }
+    ]
+  },
+  {
+    "key": "small/sunday-letter",
+    "version": 1,
+    "name": "The Sunday letter",
+    "recipes": [
+      {
+        "as": "letters",
+        "to": "letters",
+        "takes": "list",
+        "least": 1,
+        "most": 60
+      }
+    ]
+  },
+  {
+    "key": "small/take-one",
+    "version": 1,
+    "name": "Take one",
+    "recipes": [
+      {
+        "as": "list",
+        "to": "texts",
+        "takes": "list",
+        "least": 1,
+        "most": 40,
+        "needs": ["note"]
+      },
+      {
+        "as": "plain",
+        "to": "texts",
+        "takes": "list",
+        "least": 1,
+        "most": 40
+      },
+      {
+        "as": "photos",
+        "to": "texts",
+        "takes": "pictures",
+        "least": 2,
+        "most": 40,
+        "needs": ["picture"]
+      }
+    ]
+  },
+  {
+    "key": "small/tear-one-off",
+    "version": 1,
+    "name": "Tear one off",
+    "recipes": [
+      {
+        "as": "notes",
+        "to": "notes",
+        "takes": "list",
+        "least": 1,
+        "most": 10
+      }
+    ]
+  },
+  {
+    "key": "small/ten-small-pictures",
+    "version": 1,
+    "name": "Ten small pictures",
+    "recipes": [
+      {
+        "as": "nails",
+        "to": "nails",
+        "takes": "list",
+        "least": 2,
+        "most": 60
+      },
+      {
+        "as": "photos",
+        "to": "nails",
+        "takes": "pictures",
+        "least": 2,
+        "most": 60
+      },
+      {
+        "as": "room",
+        "to": "pictures/near",
+        "takes": "picture"
+      }
+    ]
+  },
+  {
+    "key": "small/the-altos-again",
+    "version": 1,
+    "name": "The altos again",
+    "recipes": [
+      {
+        "as": "room",
+        "to": "pictures/behind",
+        "takes": "picture"
+      },
+      {
+        "as": "board",
+        "to": "words/board",
+        "takes": "text"
+      }
+    ],
+    "bound": ["choir", "singing", "music", "practice"],
+    "fill": {
+      "words": {
+        "kind": "group",
+        "fields": {
+          "board": {
+            "kind": "text",
+            "ask": "What do you call your practice night?"
+          },
+          "missing": {
+            "kind": "text",
+            "ask": "Whose voice is missing in the song?"
+          }
+        }
+      },
+      "pictures": {
+        "kind": "group",
+        "fields": {
+          "behind": {
+            "kind": "file",
+            "ask": "The room you practise in",
+            "from": "photos",
+            "of": "picture"
+          }
+        }
+      },
+      "days": {
+        "kind": "list",
+        "ask": "When do you meet to practise?"
+      },
+      "pieces": {
+        "kind": "list",
+        "ask": "What are you practising, and who sings what?"
+      },
+      "marks": {
+        "kind": "list",
+        "ask": "What do you keep telling them, and at which bar?"
+      }
+    }
+  },
+  {
+    "key": "small/the-empty-slots",
+    "version": 1,
+    "name": "The empty slots",
+    "recipes": [
+      {
+        "as": "things",
+        "to": "things",
+        "takes": "list",
+        "least": 1,
+        "most": 60
+      },
+      {
+        "as": "photographs",
+        "to": "things",
+        "takes": "pictures",
+        "least": 1,
+        "most": 60
+      },
+      {
+        "as": "wanted",
+        "to": "wanted",
+        "takes": "list",
+        "least": 1,
+        "most": 12
+      },
+      {
+        "as": "title",
+        "to": "words/lid",
+        "takes": "text"
+      },
+      {
+        "as": "table",
+        "to": "pictures/table",
+        "takes": "picture"
+      }
+    ]
+  },
+  {
+    "key": "small/the-lift",
+    "version": 1,
+    "name": "The old lift",
+    "recipes": [
+      {
+        "as": "floors",
+        "to": "floors",
+        "takes": "list",
+        "least": 1,
+        "most": 20
+      },
+      {
+        "as": "links",
+        "to": "floors",
+        "takes": "links",
+        "least": 1,
+        "most": 20
+      },
+      {
+        "as": "photos",
+        "to": "floors",
+        "takes": "pictures",
+        "least": 2,
+        "most": 10
+      },
+      {
+        "as": "sign",
+        "to": "words/sign",
+        "takes": "text"
+      }
+    ],
+    "fill": {
+      "words": {
+        "kind": "group",
+        "fields": {
+          "sign": {
+            "kind": "text",
+            "ask": "What would a sign at your door say?"
+          },
+          "persons": {
+            "kind": "text",
+            "ask": "How many people fit in at your place?"
+          },
+          "bride": {
+            "kind": "text",
+            "ask": "And what else would fill it?"
+          },
+          "story": {
+            "kind": "long_text",
+            "ask": "What does one hear through your wall? One line for each time"
+          },
+          "oh": {
+            "kind": "text",
+            "ask": "What do people say when it finally works?"
+          },
+          "find": {
+            "kind": "text",
+            "ask": "How do you ask somebody what they are looking for?"
+          }
+        }
+      },
+      "numbers": {
+        "kind": "group",
+        "fields": {
+          "stop": {
+            "kind": "number",
+            "ask": "At which floor does everybody get stuck? Count from 0"
+          }
+        }
+      },
+      "floors": {
+        "kind": "list",
+        "ask": "What would you show somebody, floor by floor? Start with the street"
+      },
+      "pictures": {
+        "kind": "group",
+        "fields": {
+          "stuck": {
+            "kind": "file",
+            "ask": "What is always lying in your way? A picture, cut out",
+            "of": "cut"
+          }
+        }
+      }
+    }
+  },
+  {
+    "key": "small/the-map-i-draw",
+    "version": 1,
+    "name": "The map I draw for everybody",
+    "recipes": [
+      {
+        "as": "places",
+        "to": "places",
+        "takes": "list",
+        "least": 1,
+        "most": 16
+      },
+      {
+        "as": "links",
+        "to": "places",
+        "takes": "links",
+        "least": 1,
+        "most": 16
+      },
+      {
+        "as": "edge",
+        "to": "words/edge",
+        "takes": "text"
+      },
+      {
+        "as": "table",
+        "to": "pictures/ground",
+        "takes": "picture"
+      }
+    ]
+  },
+  {
+    "key": "small/the-pile-by-the-bed",
+    "version": 1,
+    "name": "The pile by the bed",
+    "recipes": [
+      {
+        "as": "books",
+        "to": "books",
+        "takes": "list",
+        "least": 1,
+        "most": 40
+      },
+      {
+        "as": "covers",
+        "to": "books",
+        "takes": "pictures",
+        "least": 1,
+        "most": 40
+      },
+      {
+        "as": "title",
+        "to": "words/title",
+        "takes": "text"
+      },
+      {
+        "as": "wall",
+        "to": "pictures/wall",
+        "takes": "picture"
+      }
+    ],
+    "bound": ["books", "reading", "writing"]
+  },
+  {
+    "key": "small/the-rail",
+    "version": 1,
+    "name": "Push them along",
+    "recipes": [
+      {
+        "as": "photos",
+        "to": "pieces",
+        "takes": "list",
+        "least": 1,
+        "most": 24,
+        "needs": ["picture"]
+      },
+      {
+        "as": "garments",
+        "to": "pieces",
+        "takes": "list",
+        "least": 1,
+        "most": 24
+      }
+    ],
+    "bound": ["clothes", "sewing", "knitting", "costumes", "textiles"]
+  },
+  {
+    "key": "small/the-sampler",
+    "version": 1,
+    "name": "The sampler",
+    "recipes": [
+      {
+        "as": "list",
+        "to": "lines",
+        "takes": "list",
+        "least": 1,
+        "most": 40
+      }
+    ]
+  },
+  {
+    "key": "small/the-songbook",
+    "version": 1,
+    "name": "The songbook",
+    "recipes": [
+      {
+        "as": "songs",
+        "to": "songs",
+        "takes": "list",
+        "least": 1,
+        "most": 40,
+        "needs": ["note"]
+      },
+      {
+        "as": "aside",
+        "to": "words/aside",
+        "takes": "text"
+      }
+    ],
+    "bound": ["music", "songs", "singing", "poems", "prayers"]
+  },
+  {
+    "key": "small/the-week-ahead",
+    "version": 1,
+    "name": "The week ahead",
+    "recipes": [
+      {
+        "as": "days",
+        "to": "days",
+        "takes": "list",
+        "least": 1,
+        "most": 30,
+        "needs": ["when"]
+      }
+    ]
+  },
+  {
+    "key": "small/this-weeks-tape",
+    "version": 1,
+    "name": "This week's tape",
+    "recipes": [
+      {
+        "as": "songs",
+        "to": "songs",
+        "takes": "list",
+        "least": 1,
+        "most": 15
+      },
+      {
+        "as": "nolabel",
+        "to": "sounds/nolabel",
+        "takes": "sound"
+      },
+      {
+        "as": "note",
+        "to": "words/note",
+        "takes": "text"
+      }
+    ],
+    "bound": ["music", "songs", "radio", "podcast", "stories read aloud", "recordings"]
+  },
+  {
+    "key": "small/trodden-paths",
+    "version": 1,
+    "name": "Where everybody walks",
+    "recipes": [
+      {
+        "as": "houses",
+        "to": "pages",
+        "takes": "list",
+        "least": 1,
+        "most": 8
+      },
+      {
+        "as": "links",
+        "to": "pages",
+        "takes": "links",
+        "least": 1,
+        "most": 8
+      },
+      {
+        "as": "paper",
+        "to": "words/found",
+        "takes": "text"
+      }
+    ]
+  },
+  {
+    "key": "small/tune-it-first",
+    "version": 1,
+    "name": "Tune it first",
+    "recipes": [
+      {
+        "as": "songs",
+        "to": "songs",
+        "takes": "list",
+        "least": 1,
+        "most": 40
+      },
+      {
+        "as": "strap",
+        "to": "words/sign",
+        "takes": "text"
+      },
+      {
+        "as": "thing",
+        "to": "pictures/friend",
+        "takes": "cut"
+      }
+    ],
+    "bound": ["music", "songs", "singing", "guitar"]
+  },
+  {
+    "key": "small/twenty-three-kilos",
+    "version": 1,
+    "name": "Twenty-three kilos",
+    "recipes": [
+      {
+        "as": "things",
+        "to": "things",
+        "takes": "list",
+        "least": 2,
+        "most": 30
+      },
+      {
+        "as": "photos",
+        "to": "things",
+        "takes": "pictures",
+        "least": 2,
+        "most": 24
+      }
+    ]
+  },
+  {
+    "key": "small/visiting-hours",
+    "version": 1,
+    "name": "Visiting hours",
+    "recipes": [
+      {
+        "as": "projects",
+        "to": "projects",
+        "takes": "list",
+        "least": 1,
+        "most": 28
+      },
+      {
+        "as": "ward",
+        "to": "words/ward",
+        "takes": "text"
+      }
+    ],
+    "bound": [
+      "projects",
+      "unfinished things",
+      "works in progress",
+      "repairs",
+      "restoration",
+      "plants",
+      "animals"
+    ]
+  },
+  {
+    "key": "small/we-never-caught-a-fish",
+    "version": 1,
+    "name": "Ask us, through the ice",
+    "recipes": [
+      {
+        "as": "answers",
+        "to": "answers",
+        "takes": "list",
+        "least": 1,
+        "most": 40
+      }
+    ]
+  },
+  {
+    "key": "small/what-day-are-you",
+    "version": 1,
+    "name": "Whose birthday is next",
+    "recipes": [
+      {
+        "as": "days",
+        "to": "birthdays",
+        "takes": "list",
+        "least": 1,
+        "most": 60
+      },
+      {
+        "as": "photographs",
+        "to": "birthdays",
+        "takes": "pictures",
+        "least": 1,
+        "most": 24
+      },
+      {
+        "as": "links",
+        "to": "birthdays",
+        "takes": "links",
+        "least": 1,
+        "most": 40
+      },
+      {
+        "as": "door",
+        "to": "pictures/door",
+        "takes": "picture"
+      },
+      {
+        "as": "friend",
+        "to": "pictures/friend",
+        "takes": "cut"
+      }
+    ]
+  },
+  {
+    "key": "small/what-should-it-say",
+    "version": 1,
+    "name": "What should it say?",
+    "recipes": [
+      {
+        "as": "said",
+        "to": "said",
+        "takes": "list",
+        "least": 1,
+        "most": 24
+      },
+      {
+        "as": "ask",
+        "to": "pictures/ask",
+        "takes": "picture"
+      }
+    ]
+  },
+  {
+    "key": "small/what-to-sow-now",
+    "version": 1,
+    "name": "What to sow now",
+    "recipes": [
+      {
+        "as": "packets",
+        "to": "seeds",
+        "takes": "list",
+        "least": 1,
+        "most": 40
+      },
+      {
+        "as": "photographs",
+        "to": "seeds",
+        "takes": "pictures",
+        "least": 1,
+        "most": 40
+      },
+      {
+        "as": "title",
+        "to": "words/title",
+        "takes": "text"
+      },
+      {
+        "as": "lid",
+        "to": "pictures/vignette",
+        "takes": "picture"
+      },
+      {
+        "as": "cloth",
+        "to": "pictures/ground",
+        "takes": "picture"
+      }
+    ],
+    "fill": {
+      "words": {
+        "kind": "group",
+        "fields": {
+          "title": {
+            "kind": "text",
+            "ask": "What do you call your tin?",
+            "from": "title"
+          },
+          "front": {
+            "kind": "text",
+            "ask": "What stands on the card in front of what has its time?"
+          },
+          "ten": {
+            "kind": "text",
+            "ask": "What does somebody press who wants one?"
+          },
+          "longed": {
+            "kind": "text",
+            "ask": "What did somebody make or grow for you that you have never had since?"
+          },
+          "have": {
+            "kind": "text",
+            "ask": "And who has what you miss?"
+          }
+        }
+      },
+      "numbers": {
+        "kind": "group",
+        "fields": {
+          "tonight": {
+            "kind": "text",
+            "ask": "How cold will it be tonight where you are? Below zero a cloth lies over the tin"
+          },
+          "each": {
+            "kind": "number",
+            "ask": "How many does somebody get at once?"
+          }
+        }
+      },
+      "days": {
+        "kind": "list",
+        "ask": "Which days do you count from? The first frost, a birthday, the start of term"
+      },
+      "seeds": {
+        "kind": "list",
+        "ask": "What do you have that has its own time: a season, a month, a day of the week?"
+      }
+    }
+  },
+  {
+    "key": "small/what-was-that-song",
+    "version": 1,
+    "name": "What was that song?",
+    "recipes": [
+      {
+        "as": "played",
+        "to": "played",
+        "takes": "list",
+        "least": 1,
+        "most": 120
+      },
+      {
+        "as": "board",
+        "to": "words/station",
+        "takes": "text"
+      },
+      {
+        "as": "room",
+        "to": "pictures/wall",
+        "takes": "picture"
+      }
+    ],
+    "bound": ["music", "songs", "radio", "a concert", "dancing", "bells"]
+  },
+  {
+    "key": "small/what-were-out-of",
+    "version": 1,
+    "name": "What we're out of",
+    "recipes": [
+      {
+        "as": "missing",
+        "to": "missing",
+        "takes": "list",
+        "least": 1,
+        "most": 30
+      },
+      {
+        "as": "head",
+        "to": "words/head",
+        "takes": "text"
+      }
+    ],
+    "bound": ["shopping", "groceries", "household", "supplies", "donations", "wishes"]
+  },
+  {
+    "key": "small/whats-in-my-bag",
+    "version": 1,
+    "name": "What's in my bag",
+    "recipes": [
+      {
+        "as": "things",
+        "to": "things",
+        "takes": "list",
+        "least": 1,
+        "most": 24
+      },
+      {
+        "as": "links",
+        "to": "things",
+        "takes": "links",
+        "least": 1,
+        "most": 24
+      },
+      {
+        "as": "ground",
+        "to": "pictures/ground",
+        "takes": "picture"
+      },
+      {
+        "as": "pocket",
+        "to": "words/pocket",
+        "takes": "text"
+      }
+    ]
+  },
+  {
+    "key": "small/which-box-is-the-kettle-in",
+    "version": 1,
+    "name": "Which box is the kettle in?",
+    "recipes": [
+      {
+        "as": "things",
+        "to": "things",
+        "takes": "list",
+        "least": 1,
+        "most": 60
+      },
+      {
+        "as": "photographs",
+        "to": "things",
+        "takes": "pictures",
+        "least": 1,
+        "most": 45
+      },
+      {
+        "as": "ask",
+        "to": "words/ask",
+        "takes": "text"
+      },
+      {
+        "as": "room",
+        "to": "pictures/room",
+        "takes": "picture"
+      }
+    ]
+  },
+  {
+    "key": "small/who-is-that",
+    "version": 1,
+    "name": "Who is on the left?",
+    "recipes": [
+      {
+        "as": "list",
+        "to": "slides",
+        "takes": "list",
+        "least": 1,
+        "most": 36
+      },
+      {
+        "as": "photos",
+        "to": "slides",
+        "takes": "pictures",
+        "least": 1,
+        "most": 36,
+        "needs": ["picture"]
+      }
+    ]
+  },
+  {
+    "key": "small/whos-awake",
+    "version": 1,
+    "name": "Who is awake?",
+    "recipes": [
+      {
+        "as": "people",
+        "to": "people",
+        "takes": "list",
+        "least": 1,
+        "most": 24
+      },
+      {
+        "as": "photos",
+        "to": "people",
+        "takes": "pictures",
+        "least": 1,
+        "most": 24
+      },
+      {
+        "as": "wall",
+        "to": "pictures/wall",
+        "takes": "picture"
+      }
+    ]
+  },
+  {
+    "key": "small/whos-home",
+    "version": 1,
+    "name": "Who's home",
+    "recipes": [
+      {
+        "as": "people",
+        "to": "people",
+        "takes": "list",
+        "least": 1,
+        "most": 18
+      }
+    ],
+    "bound": ["people", "family", "household", "team", "staff", "members", "guests"]
+  },
+  {
+    "key": "small/will-it-fit",
+    "version": 1,
+    "name": "Will it fit?",
+    "recipes": [
+      {
+        "as": "things",
+        "to": "things",
+        "takes": "list",
+        "least": 1,
+        "most": 24
+      },
+      {
+        "as": "photos",
+        "to": "things",
+        "takes": "pictures",
+        "least": 1,
+        "most": 24
+      },
+      {
+        "as": "door",
+        "to": "pictures/door",
+        "takes": "picture"
+      }
+    ]
+  },
+  {
+    "key": "small/words-only-we-use",
+    "version": 1,
+    "name": "Words only we use",
+    "recipes": [
+      {
+        "as": "cards",
+        "to": "cards",
+        "takes": "list",
+        "least": 1,
+        "most": 120
+      },
+      {
+        "as": "label",
+        "to": "words/label",
+        "takes": "text"
+      }
+    ],
+    "fill": {
+      "words": {
+        "kind": "group",
+        "fields": {
+          "label": {
+            "kind": "text",
+            "ask": "What is written on the front of the drawer?",
+            "from": "name"
+          },
+          "yours": {
+            "kind": "text",
+            "ask": "Which word do only you and one other person know? The word, a colon, what it means"
+          },
+          "blank": {
+            "kind": "text",
+            "ask": "Somebody looks for something you don't have. What do you say?"
+          },
+          "found": {
+            "kind": "text",
+            "ask": "What do you all know that has no word at all?"
+          }
+        }
+      },
+      "cards": {
+        "kind": "list",
+        "ask": "Which words mean something only where you are?"
+      }
+    }
+  }
+]

@@ -167,6 +167,8 @@ Each leaves the old content past the 6,000 ms window, or fails R1, so a later st
 
 ## 6. For the founder: an open question, with a recommendation
 
+> **Decided on 28 December 2026: 3 seconds.** Set B (section 8) is applied.
+
 **When an owner publishes or hides something, the first visitor gets the new page within about 1.5 seconds. For up to about 2 seconds, a visitor who reaches another of Vercel's copies in the same city can still get the old page once.**
 
 - **Vercel says its caches update within 0.3 seconds.** On every test run so far, one of them took up to 2.1 seconds and showed the old page while it refreshed.
