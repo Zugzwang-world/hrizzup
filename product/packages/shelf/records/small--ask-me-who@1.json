@@ -39,8 +39,8 @@
  "does": "Push the pointer to a word and press the bar",
  "remix": "all",
  "size": {
-  "narrow": 0.505,
-  "wide": 0.81,
+  "narrow": 0.576,
+  "wide": 0.944,
   "turn": 560,
   "half": true,
   "most": 820
@@ -48,7 +48,12 @@
  "front": {
   "file": "index.html"
  },
- "still": {},
+ "still": {
+  "narrow": "still-narrow.avif",
+  "wide": "still-wide.avif",
+  "small": "still-small.avif",
+  "big": "still-big.webp"
+ },
  "fill": {
   "words": {
    "kind": "group",
@@ -312,5 +317,5 @@
   "a doctor's waiting-room version with tear-off slips"
  ],
  "why": "",
- "bytes": 549486
+ "bytes": 650207
 }

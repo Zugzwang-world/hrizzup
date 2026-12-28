@@ -43,12 +43,17 @@
  "size": {
   "narrow": 0.467,
   "wide": 1.778,
-  "turn": 620
+  "turn": 720
  },
  "front": {
   "file": "index.html"
  },
- "still": {},
+ "still": {
+  "narrow": "still-narrow.avif",
+  "wide": "still-wide.avif",
+  "small": "still-small.avif",
+  "big": "still-big.webp"
+ },
  "fill": {
   "words": {
    "kind": "group",
@@ -199,7 +204,7 @@
    "to": "windows",
    "takes": "list",
    "least": 1,
-   "most": 16,
+   "most": 14,
    "map": {
     "who": "name",
     "what": "note",
@@ -221,7 +226,7 @@
    "to": "windows",
    "takes": "links",
    "least": 1,
-   "most": 16,
+   "most": 14,
    "map": {
     "who": "name",
     "what": "note",
@@ -255,5 +260,5 @@
   "a night ferry: you flash a torch at the portholes until one answers"
  ],
  "why": "",
- "bytes": 1242293
+ "bytes": 1348135
 }

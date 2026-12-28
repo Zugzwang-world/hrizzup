@@ -8,13 +8,15 @@ The builder's two-day run, 28 to 30 December 2026. This lane puts every finished
 - **C2, the shelf** (`product/packages/shelf`): one record for each element (what a person can put in, how it can look, how a list is poured into it, what it needs), its cards for looking through, and the list of its files with their hashes for the gate. Written by the private library's packer.
 - **C3, the words:** records for 76 elements, each with neutral first-day words, questions, sizes, and recipes for pouring a list in. A second reader looked at all 76 side by side: 62 were mended, none is held back.
 
+- **Their final records:** new photographs of all 76 as AVIF, half the weight (about 38 KB on a phone). A list of what somebody loves and five photographs without names were poured into every element that takes them and looked at: recipes now say which lists and which photographs look meant. 21 elements turned from their narrow shape to their wide one at a width the frame had no rule for, and stood far too tall on a laptop: each width has its rule now, and a test holds them together.
+
 ## Doing
 
-- New photographs of all 76, then their final records and files.
+- C6, the first-page maker: it makes three pages in about a tenth of a second; now its faults, on thirty invented people.
 
 ## Next
 
-- C4, what fits what. C5, the ways of coming in, as data. C6, the first-page maker. C7, thirty people, ninety pages, three rounds. C8, the core elements join.
+- C4, what fits what. C5, the ways of coming in, as data. C7, thirty people, ninety pages, three rounds. C8, the core elements join.
 
 ## Decisions
 

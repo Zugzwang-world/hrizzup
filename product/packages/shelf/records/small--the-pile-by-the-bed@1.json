@@ -39,15 +39,20 @@
  "does": "Pull a book out, take one home, or put one on top",
  "remix": "all",
  "size": {
-  "narrow": 0.5,
+  "narrow": 0.467,
   "wide": 1.778,
-  "turn": 700,
+  "turn": 820,
   "half": true
  },
  "front": {
   "file": "index.html"
  },
- "still": {},
+ "still": {
+  "narrow": "still-narrow.avif",
+  "wide": "still-wide.avif",
+  "small": "still-small.avif",
+  "big": "still-big.webp"
+ },
  "fill": {
   "words": {
    "kind": "group",
@@ -270,6 +275,9 @@
    "as": "covers",
    "to": "books",
    "takes": "pictures",
+   "needs": [
+    "name"
+   ],
    "least": 1,
    "most": 40,
    "map": {
@@ -306,5 +314,5 @@
   "a mechanic's bench with manuals, a greasy finger marking the page of the current job"
  ],
  "why": "",
- "bytes": 543296
+ "bytes": 653983
 }

@@ -1,6 +1,6 @@
 [
   ["font/old-standard-tt.woff2", 5488, "9e2003b171e6454a5f94b46e1bbedcd9fcb36ad7ad174b0e166e48586363446a"],
-  ["index.html", 41430, "933eaeb615be93b9c04b2c2d46dbc43f055ac33d74e6282ed07d17af4d4df599"],
+  ["index.html", 41518, "10c19680d6311dc10ac9e3118750b9959fd20a30d3549cad3039a15b8418d908"],
   ["pic/bell.webp", 11660, "49b2797f67c5f3b5d7935da5851175cbbebe25f669758e1c33baad946b037bd5"],
   ["pic/book.webp", 15810, "cc8f68ed0610c172fdc018b8f1cdd0f703698fcd48251eff4ce49e804cf5ba7a"],
   ["pic/card.webp", 11340, "d0b0b7743d1766faf5217aa06476e21739a5d613fcd52a1dfc19057dbbe2af71"],
@@ -59,5 +59,9 @@
   ["pic/tag-plastic-6.webp", 6190, "b18b48f9bcd9f22de61443c945f48c7e46c103e45c64492112f654cf86884281"],
   ["pic/tape-1.webp", 1186, "9e9c2abfdf6c89ff6744da48868ce67bebf329ba3222cf912e802b76cda2c18b"],
   ["pic/wall-stair.webp", 80844, "0c3ef00df7a47b4c4d70c89aa6ca2a2fbf269b1a4d9094cc5dea66758397cf64"],
-  ["pic/wall-tiles.webp", 111698, "932211f6b81859402af70a2c6fd309c05574554bba5d789f4667d7b4e97843b3"]
+  ["pic/wall-tiles.webp", 111698, "932211f6b81859402af70a2c6fd309c05574554bba5d789f4667d7b4e97843b3"],
+  ["still-big.webp", 653526, "0c2e3ef11308e647bedd71563c128327f49a8a27a9385b4d18894c81e6861dab"],
+  ["still-narrow.avif", 36835, "9e9833dbf7d8e84112e7e0aadfa8d649a77a473b17a3f6a6a6ca272e3ed37968"],
+  ["still-small.avif", 24076, "8f3b7123a16b8b4166edf1caa9e1ec21fa8a8b8de3d7e795142b78940053fd6b"],
+  ["still-wide.avif", 66878, "7c99d4a4cc500d42aba8017e4631b29d3c48f7addd8a24b353388cb4b94f4af7"]
 ]

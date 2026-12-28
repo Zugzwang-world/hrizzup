@@ -1,5 +1,5 @@
 import { z } from 'zod';
-import { type ElementRecord, type Field, SORTS } from './types.ts';
+import { type ElementRecord, type Field, SORTS, TURNS } from './types.ts';
 
 /** The shape every record must have, small elements' and core elements' alike. Checked by a test, never on a page. */
 
@@ -131,7 +131,7 @@ export const RecordShape = z.strictObject({
       least: z.number().positive().optional(),
       narrow: z.number().positive().optional(),
       wide: z.number().positive().optional(),
-      turn: z.number().positive().optional(),
+      turn: z.literal(TURNS).optional(),
       most: z.number().positive().optional(),
       page: z.literal(true).optional(),
       half: z.boolean().optional(),

@@ -1,6 +1,6 @@
 [
   ["font/courier-prime.woff2", 18640, "f09844e1f4fe9e67df2cc77474519e68756d559b4648278b9dd4f03c8ac9c31f"],
-  ["index.html", 55897, "5ba7d55ec5d798a9eea14835131f44c254b5610e2228c9eefa60c436d7d0a77e"],
+  ["index.html", 56974, "8a57e3c6429be12f2af37a8a1b6414f2904506be30b0c8e1b9ee42ee7bbabb47"],
   ["pic/bear.webp", 28826, "84cbfac445cb1784a1e21ba4afa3abc34e813e4c0a49bb2b3ce7e1df3c00d8b2"],
   ["pic/chart.webp", 12518, "cfa4b02b6991d654e37139c80703c46e478ea1b2b56848d73242e4d0ca813450"],
   ["pic/clock.webp", 20644, "b6adcc32d1aa9c51c24db9d28c2a24bba5ba3afd130ae8774810c8a9a306ad49"],
@@ -19,5 +19,9 @@
   ["pic/stripe.webp", 2256, "264596e8401a1c00d4900acde3f643ae55014c26b537898e8a0d691f810689aa"],
   ["pic/thermos.webp", 20706, "beb460f73be8f0a5908f2b77ef38f0bcb23fdfe76cbbe2d4b60f5da4b6deb486"],
   ["pic/toaster.webp", 9680, "a6f021ce3c2c7e2127c814428d3f220a419c22afd7ae85764d56c8f845c94a05"],
+  ["still-big.webp", 796198, "fbf703fe63c415366b242d34477b804eba85ada411ca094471423efa44db7eab"],
+  ["still-narrow.avif", 52234, "8a395125f8dbaab43a73b0b842ee5fd2f88cc334e882dee0912abbeead55434f"],
+  ["still-small.avif", 30324, "b9826069029d6fd6834aaed5800fa7a85f8cb04dffcf04e22712ac868b7e9088"],
+  ["still-wide.avif", 85283, "e51eed60654341bfbc61ebe22202fdfa3def4a0daea180c0dda74d50bfa89d0d"],
   ["stitch.js", 14086, "179c958b763a9b1106e7d93fa7db22b3aaa3201515bb2f91711d5ca1d4970cbc"]
 ]

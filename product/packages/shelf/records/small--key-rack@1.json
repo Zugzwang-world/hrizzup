@@ -41,12 +41,17 @@
  "size": {
   "narrow": 0.47,
   "wide": 1.778,
-  "turn": 560
+  "turn": 720
  },
  "front": {
   "file": "index.html"
  },
- "still": {},
+ "still": {
+  "narrow": "still-narrow.avif",
+  "wide": "still-wide.avif",
+  "small": "still-small.avif",
+  "big": "still-big.webp"
+ },
  "fill": {
   "words": {
    "kind": "group",
@@ -343,5 +348,5 @@
   "a bus station board with luggage tickets: you take a ticket to a page and the stub stays behind to show who went"
  ],
  "why": "",
- "bytes": 786240
+ "bytes": 914117
 }

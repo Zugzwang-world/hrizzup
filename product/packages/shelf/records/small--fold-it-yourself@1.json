@@ -47,7 +47,12 @@
  "front": {
   "file": "index.html"
  },
- "still": {},
+ "still": {
+  "narrow": "still-narrow.avif",
+  "wide": "still-wide.avif",
+  "small": "still-small.avif",
+  "big": "still-big.webp"
+ },
  "fill": {
   "words": {
    "kind": "group",
@@ -82,6 +87,7 @@
      "kind": "text",
      "ask": "If you had one small booklet to give away, what would it be called?",
      "label": "On the cover",
+     "from": "title",
      "need": true,
      "max": 34
     },
@@ -307,5 +313,5 @@
   "a neighbourhood walk on one sheet, each field one bench, found benches ticked off"
  ],
  "why": "",
- "bytes": 1256500
+ "bytes": 1383202
 }

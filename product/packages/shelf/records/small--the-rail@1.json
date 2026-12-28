@@ -41,12 +41,17 @@
  "size": {
   "narrow": 0.55,
   "wide": 1.778,
-  "turn": 640
+  "turn": 820
  },
  "front": {
   "file": "index.html"
  },
- "still": {},
+ "still": {
+  "narrow": "still-narrow.avif",
+  "wide": "still-wide.avif",
+  "small": "still-small.avif",
+  "big": "still-big.webp"
+ },
  "fill": {
   "words": {
    "kind": "group",
@@ -432,8 +437,7 @@
     "name": "name",
     "photo": "picture",
     "price": "price",
-    "line": "note",
-    "when": "when"
+    "line": "note"
    },
    "set": {
     "state": "for sale"
@@ -441,92 +445,7 @@
    "long": {
     "name": 28,
     "price": 8,
-    "line": 56,
-    "when": 24
-   }
-  },
-  {
-   "as": "garments",
-   "to": "pieces",
-   "takes": "list",
-   "least": 1,
-   "most": 24,
-   "map": {
-    "name": "name",
-    "price": "price",
-    "line": "note",
-    "when": "when"
-   },
-   "set": {
-    "state": "for sale"
-   },
-   "vary": {
-    "shape": [
-     "dress",
-     "coat",
-     "shirt",
-     "gown",
-     "smock",
-     "trousers",
-     "skirt",
-     "frock",
-     "tee",
-     "jumper"
-    ],
-    "cloth": [
-     "orangewax",
-     "indigo",
-     "linen",
-     "birds",
-     "smock",
-     "linen",
-     "kente",
-     "satin",
-     "rosette",
-     "redwax"
-    ],
-    "wide": [
-     36,
-     34,
-     30,
-     46,
-     34,
-     30,
-     22,
-     22,
-     30,
-     40
-    ],
-    "pic": [
-     "pic/r-orange.webp",
-     "pic/r-coat.webp",
-     "pic/r-white.webp",
-     "pic/r-birds.webp",
-     "pic/r-smock.webp",
-     "pic/r-trousers.webp",
-     "pic/r-kente.webp",
-     "pic/r-small.webp",
-     "pic/r-blouse.webp",
-     "pic/r-red.webp"
-    ],
-    "dye": [
-     "",
-     "",
-     "#f4f0e6",
-     "",
-     "",
-     "#c58a2c",
-     "",
-     "#f6e9e2",
-     "",
-     ""
-    ]
-   },
-   "long": {
-    "name": 28,
-    "price": 8,
-    "line": 56,
-    "when": 24
+    "line": 56
    }
   }
  ],
@@ -539,5 +458,5 @@
   "a plant swap: pots on a ladder shelf, pull one to the front, its label says what it wants in return"
  ],
  "why": "",
- "bytes": 971916
+ "bytes": 1093234
 }

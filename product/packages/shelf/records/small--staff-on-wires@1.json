@@ -42,12 +42,17 @@
  "size": {
   "narrow": 0.467,
   "wide": 1.778,
-  "turn": 560
+  "turn": 720
  },
  "front": {
   "file": "index.html"
  },
- "still": {},
+ "still": {
+  "narrow": "still-narrow.avif",
+  "wide": "still-wide.avif",
+  "small": "still-small.avif",
+  "big": "still-big.webp"
+ },
  "fill": {
   "words": {
    "kind": "group",
@@ -198,6 +203,9 @@
    "as": "staff",
    "to": "staff",
    "takes": "list",
+   "sorts": [
+    "people"
+   ],
    "least": 1,
    "most": 26,
    "map": {
@@ -229,5 +237,5 @@
   "a fishing line over a canal: each pull brings up one colleague's own thing"
  ],
  "why": "",
- "bytes": 529308
+ "bytes": 639984
 }

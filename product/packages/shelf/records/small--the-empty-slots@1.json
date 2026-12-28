@@ -46,7 +46,12 @@
  "front": {
   "file": "index.html"
  },
- "still": {},
+ "still": {
+  "narrow": "still-narrow.avif",
+  "wide": "still-wide.avif",
+  "small": "still-small.avif",
+  "big": "still-big.webp"
+ },
  "fill": {
   "words": {
    "kind": "group",
@@ -273,6 +278,15 @@
    "as": "things",
    "to": "things",
    "takes": "list",
+   "sorts": [
+    "loves",
+    "works",
+    "sale",
+    "people",
+    "songs",
+    "places",
+    "words"
+   ],
    "least": 1,
    "most": 60,
    "map": {
@@ -308,6 +322,9 @@
    "as": "wanted",
    "to": "wanted",
    "takes": "list",
+   "sorts": [
+    "wanted"
+   ],
    "least": 1,
    "most": 12,
    "map": {
@@ -342,5 +359,5 @@
   "a sticker album page with the numbered gaps that two friends fill from each other's doubles"
  ],
  "why": "",
- "bytes": 864381
+ "bytes": 953357
 }

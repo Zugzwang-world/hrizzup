@@ -47,7 +47,12 @@
  "front": {
   "file": "index.html"
  },
- "still": {},
+ "still": {
+  "narrow": "still-narrow.avif",
+  "wide": "still-wide.avif",
+  "small": "still-small.avif",
+  "big": "still-big.webp"
+ },
  "fill": {
   "people": {
    "kind": "number",
@@ -61,7 +66,7 @@
     "title": {
      "kind": "text",
      "ask": "What do you cook when people are coming?",
-     "from": "name",
+     "from": "title",
      "max": 24
     },
     "how": {
@@ -284,7 +289,8 @@
  },
  "starts": [
   "words/title",
-  "needs"
+  "needs",
+  "people"
  ],
  "about": [
   "words/title",
@@ -320,7 +326,11 @@
    "long": {
     "what": 26,
     "note": 34
-   }
+   },
+   "sorts": [
+    "sale",
+    "wanted"
+   ]
   },
   {
    "as": "ingredients",
@@ -334,9 +344,13 @@
     "pic": "picture"
    },
    "long": {
-    "what": 30,
+    "what": 26,
     "note": 34
-   }
+   },
+   "sorts": [
+    "sale",
+    "wanted"
+   ]
   },
   {
    "as": "steps",
@@ -349,7 +363,10 @@
    },
    "long": {
     "say": 90
-   }
+   },
+   "sorts": [
+    "words"
+   ]
   },
   {
    "as": "title",
@@ -375,5 +392,5 @@
   "a seed bed seen from above: say how long the row is, and the packets and stakes lie ready, month by month"
  ],
  "why": "",
- "bytes": 890917
+ "bytes": 1007243
 }

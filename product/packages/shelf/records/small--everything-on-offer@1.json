@@ -45,9 +45,18 @@
   "page": true
  },
  "front": {
-  "file": "index.html"
+  "file": "index.html",
+  "tall": {
+   "phone": 1701,
+   "laptop": 950
+  }
  },
- "still": {},
+ "still": {
+  "narrow": "still-narrow.avif",
+  "wide": "still-wide.avif",
+  "small": "still-small.avif",
+  "big": "still-big.webp"
+ },
  "fill": {
   "words": {
    "kind": "group",
@@ -271,5 +280,5 @@
   "a seed swap list where every packet cut out leaves a hole"
  ],
  "why": "",
- "bytes": 368257
+ "bytes": 528315
 }

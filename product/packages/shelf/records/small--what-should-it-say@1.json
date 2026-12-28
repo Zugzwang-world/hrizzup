@@ -7,14 +7,12 @@
  "says": "A white heart of a cake asks what it should say. Type, and it is piped on in red.",
  "group": "selling",
  "suits": [
-  "baker",
-  "wedding planner",
-  "band with new songs",
-  "florist",
-  "birthday page",
-  "café",
-  "school club",
-  "letter writer"
+  "cake maker",
+  "bakery",
+  "home baker",
+  "pastry chef",
+  "café that bakes",
+  "baking class"
  ],
  "job": [
   "what I make"
@@ -41,13 +39,18 @@
  "size": {
   "narrow": 0.4651,
   "wide": 1.475,
-  "turn": 600,
+  "turn": 720,
   "half": true
  },
  "front": {
   "file": "index.html"
  },
- "still": {},
+ "still": {
+  "narrow": "still-narrow.avif",
+  "wide": "still-wide.avif",
+  "small": "still-small.avif",
+  "big": "still-big.webp"
+ },
  "fill": {
   "place": {
    "kind": "text",
@@ -324,12 +327,21 @@
   "words/cake",
   "words/question"
  ],
- "bound": [],
+ "bound": [
+  "cakes",
+  "baking",
+  "bakery",
+  "pastry",
+  "confectionery"
+ ],
  "recipes": [
   {
    "as": "said",
    "to": "said",
    "takes": "list",
+   "sorts": [
+    "words"
+   ],
    "least": 1,
    "most": 24,
    "map": {
@@ -380,5 +392,5 @@
   "a sash for the bride's aunt, embroidered letter by letter, with the fitting day to choose"
  ],
  "why": "",
- "bytes": 795758
+ "bytes": 888087
 }

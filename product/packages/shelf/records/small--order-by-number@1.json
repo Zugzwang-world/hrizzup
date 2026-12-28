@@ -41,12 +41,17 @@
  "size": {
   "narrow": 0.457,
   "wide": 1.5,
-  "turn": 600
+  "turn": 760
  },
  "front": {
   "file": "index.html"
  },
- "still": {},
+ "still": {
+  "narrow": "still-narrow.avif",
+  "wide": "still-wide.avif",
+  "small": "still-small.avif",
+  "big": "still-big.webp"
+ },
  "fill": {
   "dishes": {
    "kind": "list",
@@ -285,6 +290,9 @@
    "as": "dishes",
    "to": "dishes",
    "takes": "list",
+   "sorts": [
+    "sale"
+   ],
    "least": 1,
    "most": 40,
    "map": {
@@ -343,5 +351,5 @@
   "a florist's card: stems by number, the slip makes the bouquet"
  ],
  "why": "",
- "bytes": 357930
+ "bytes": 440204
 }

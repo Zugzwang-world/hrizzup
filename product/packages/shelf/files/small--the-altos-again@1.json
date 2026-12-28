@@ -1,7 +1,7 @@
 [
   ["font/noto-music.woff2", 3240, "50525b11e7e581cba8065408a1b9a8bc5f75c169d04a76e4e1368672eabd82e6"],
   ["font/old-standard-tt.woff2", 23676, "52d24e5960257c67b198c2e9098fc9663dbced0e0e2fc3f305987cdfa350caaf"],
-  ["index.html", 56786, "b900a19f8e358484d6850eb48b700477fc5be1296c9860e5b02da8a8706b60c7"],
+  ["index.html", 57422, "3109c83f5ee2df54b7ef5484cc5ee44fad925e669751d4ba4c7fc8abff283028"],
   ["pic/board.webp", 3496, "0be735adfd1936639cdb868aa6474299d7f86ce4307041b6fe6b10e934105e42"],
   ["pic/bucket-blue.webp", 10952, "2192737c35f0bc8656e3d5c1bf574c9d36f3f6f3f40d58dece7c3764c65f6d8a"],
   ["pic/bucket-green.webp", 10748, "fe3a91c7aede6da245ff802949fee2f884590df10261de9e19466c522a32461d"],
@@ -24,5 +24,9 @@
   ["pic/pencil.webp", 1756, "a01fa8738b46dddf2a1951a12756e802dc7c88920f779a19d7823c11d50a9012"],
   ["pic/slip.webp", 6200, "4f3bd10e6dba9b56cb605494683b47834870dedc90a59eee02e126fa92331bc4"],
   ["pic/stick.webp", 3684, "ffe9f0b9f3162679ca2c7f64f1cf9a6b7d205cc088ceb81887a61a919d692db1"],
-  ["pic/sweets.webp", 14234, "f15d5e6c3ec4dfcddd431a03c60608a81d47b1ed944b70103fce52bd2f188a24"]
+  ["pic/sweets.webp", 14234, "f15d5e6c3ec4dfcddd431a03c60608a81d47b1ed944b70103fce52bd2f188a24"],
+  ["still-big.webp", 424864, "d49491f2d44aa75f5fbf08ac4a46b2f638f72ebf2d7281fc4e6336dab05bf878"],
+  ["still-narrow.avif", 40832, "9b67692f9fe8a852b532ce3e66a2d91ca6453c473d6287e8ba9c6a8fb7b909a1"],
+  ["still-small.avif", 16189, "311c6c6db1b7c95ef3b5de95bca234af1bb03b567d022051dfd0a4c324dd0a07"],
+  ["still-wide.avif", 40045, "b3a5168b2eba80481a0accbd43690636dd8d1e1c33c38114ac4faa3e3dc1bd83"]
 ]

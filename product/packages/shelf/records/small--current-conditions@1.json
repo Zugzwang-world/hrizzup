@@ -42,13 +42,18 @@
  "size": {
   "narrow": 0.48,
   "wide": 1.778,
-  "turn": 600,
+  "turn": 720,
   "half": true
  },
  "front": {
   "file": "index.html"
  },
- "still": {},
+ "still": {
+  "narrow": "still-narrow.avif",
+  "wide": "still-wide.avif",
+  "small": "still-small.avif",
+  "big": "still-big.webp"
+ },
  "fill": {
   "words": {
    "kind": "group",
@@ -232,7 +237,11 @@
     "when": 18,
     "price": 12,
     "back": 44
-   }
+   },
+   "sorts": [
+    "days",
+    "places"
+   ]
   },
   {
    "as": "ground",
@@ -249,5 +258,5 @@
   "an allotment gate: what needs water, what is ripe, who has the key"
  ],
  "why": "",
- "bytes": 934949
+ "bytes": 1033786
 }
