@@ -1,0 +1,428 @@
+{
+ "key": "core/photostory",
+ "version": 1,
+ "plug": 1,
+ "name": "Photo story",
+ "says": "Photographs told as one story, on a wall, a page, in a book or as slides, with every frame that was not chosen running under it.",
+ "group": "showing work",
+ "suits": [
+  "photographer",
+  "photojournalist",
+  "documentary maker",
+  "traveller",
+  "guest house",
+  "wedding photographer",
+  "climber",
+  "sailor",
+  "cyclist",
+  "expedition",
+  "architect",
+  "street photographer",
+  "family with an archive"
+ ],
+ "job": [
+  "what I make",
+  "my pictures",
+  "keeping"
+ ],
+ "kind": "paper",
+ "mood": [
+  "quiet",
+  "proud"
+ ],
+ "colour": [
+  "many"
+ ],
+ "goes": [
+  "pictures and drawing",
+  "places and travel",
+  "work and trade"
+ ],
+ "loud": "quiet",
+ "does": "Walk along the pictures, and pull back until the whole contact sheet lies there",
+ "remix": "look",
+ "size": {
+  "narrow": 0.75,
+  "wide": 2.7,
+  "turn": 700
+ },
+ "front": {
+  "file": "front.html",
+  "tall": {
+   "phone": 520,
+   "laptop": 500
+  },
+  "least": 420
+ },
+ "full": {
+  "file": "full.html"
+ },
+ "still": {
+  "narrow": "still-narrow.avif",
+  "wide": "still-wide.avif",
+  "small": "still-small.avif",
+  "big": "still-big.webp"
+ },
+ "fill": {
+  "name": {
+   "kind": "text",
+   "ask": "What is this story called?",
+   "max": 70,
+   "from": "name"
+  },
+  "line": {
+   "kind": "text",
+   "ask": "What is it about, in one line?",
+   "max": 140,
+   "from": "line"
+  },
+  "pictures": {
+   "kind": "list",
+   "ask": "The pictures of the story. Bring the whole folder in, we choose a first row and you change it",
+   "max": 60,
+   "from": "photos",
+   "of": {
+    "kind": "group",
+    "fields": {
+     "picture": {
+      "kind": "file",
+      "of": "picture",
+      "ask": "A photograph"
+     },
+     "says": {
+      "kind": "text",
+      "ask": "What does it show? It stands under the picture",
+      "max": 120
+     },
+     "how": {
+      "kind": "choice",
+      "ask": "How does it stand?",
+      "options": [
+       {
+        "name": "auto",
+        "label": "As the rhythm wants it"
+       },
+       {
+        "name": "whole",
+        "label": "The whole wall"
+       },
+       {
+        "name": "alone",
+        "label": "Alone"
+       },
+       {
+        "name": "pair",
+        "label": "With the next one"
+       },
+       {
+        "name": "small",
+        "label": "Small, in silence"
+       }
+      ],
+      "default": "auto"
+     },
+     "words": {
+      "kind": "long_text",
+      "ask": "A line of words after it?",
+      "max": 220
+     },
+     "wait": {
+      "kind": "boolean",
+      "ask": "A silence after it?"
+     },
+     "frame": {
+      "kind": "text",
+      "ask": "Which frame of the roll it is. We fill this in",
+      "max": 80
+     }
+    }
+   }
+  },
+  "sheets": {
+   "kind": "list",
+   "ask": "The contact sheets. We make them from the folder. They show every frame: on a link that hides a picture, hide these as well",
+   "max": 12,
+   "of": {
+    "kind": "file",
+    "of": "picture",
+    "ask": "A contact sheet"
+   }
+  },
+  "roll": {
+   "kind": "doc",
+   "ask": "Clock, lens and light of every frame, out of the files. We make this from the folder, and no place goes into it unless you write it down"
+  },
+  "small": {
+   "kind": "long_text",
+   "ask": "Anything in small letters at the end? Who printed them, whose rights they are",
+   "max": 300
+  }
+ },
+ "look": {
+  "style": {
+   "kind": "choice",
+   "label": "The story is",
+   "options": [
+    {
+     "name": "wall",
+     "label": "A wall one walks along"
+    },
+    {
+     "name": "page",
+     "label": "A page that runs down"
+    },
+    {
+     "name": "book",
+     "label": "A book"
+    },
+    {
+     "name": "slides",
+     "label": "Slides in the dark"
+    }
+   ],
+   "default": "wall"
+  },
+  "ground": {
+   "kind": "colour",
+   "label": "Ground",
+   "default": "page",
+   "as": "ground"
+  },
+  "ink": {
+   "kind": "colour",
+   "label": "Writing",
+   "default": "page",
+   "as": "ink"
+  },
+  "mark": {
+   "kind": "colour",
+   "label": "The pencil on the contact sheet",
+   "default": "#d9301f"
+  },
+  "edge": {
+   "kind": "choice",
+   "label": "Round the pictures",
+   "options": [
+    {
+     "name": "none",
+     "label": "Nothing"
+    },
+    {
+     "name": "white",
+     "label": "White paper"
+    },
+    {
+     "name": "black",
+     "label": "The black edge of the film"
+    }
+   ],
+   "default": "none"
+  },
+  "room": {
+   "kind": "choice",
+   "label": "Between the pictures",
+   "options": [
+    {
+     "name": "tight",
+     "label": "Little room"
+    },
+    {
+     "name": "normal",
+     "label": "Room"
+    },
+    {
+     "name": "wide",
+     "label": "Much room"
+    }
+   ],
+   "default": "normal"
+  },
+  "tone": {
+   "kind": "choice",
+   "label": "The pictures are",
+   "options": [
+    {
+     "name": "as",
+     "label": "As they were taken"
+    },
+    {
+     "name": "grey",
+     "label": "Black and white"
+    },
+    {
+     "name": "faded",
+     "label": "Faded"
+    }
+   ],
+   "default": "as"
+  },
+  "letters": {
+   "kind": "choice",
+   "label": "Letters",
+   "options": [
+    {
+     "name": "plain",
+     "label": "Of a newspaper"
+    },
+    {
+     "name": "book",
+     "label": "Of a book"
+    },
+    {
+     "name": "typed",
+     "label": "Typed"
+    }
+   ],
+   "default": "plain"
+  },
+  "size": {
+   "kind": "choice",
+   "label": "The name is",
+   "options": [
+    {
+     "name": "large",
+     "label": "Very large"
+    },
+    {
+     "name": "normal",
+     "label": "Large"
+    },
+    {
+     "name": "small",
+     "label": "Small"
+    }
+   ],
+   "default": "normal"
+  },
+  "captions": {
+   "kind": "choice",
+   "label": "Under each picture",
+   "options": [
+    {
+     "name": "clock",
+     "label": "When it was taken"
+    },
+    {
+     "name": "camera",
+     "label": "Lens and light"
+    },
+    {
+     "name": "none",
+     "label": "Nothing, unless you wrote something"
+    }
+   ],
+   "default": "clock"
+  },
+  "sheet": {
+   "kind": "choice",
+   "label": "The contact sheet is",
+   "options": [
+    {
+     "name": "film",
+     "label": "Black film"
+    },
+    {
+     "name": "paper",
+     "label": "White paper"
+    }
+   ],
+   "default": "film"
+  },
+  "rhythm": {
+   "kind": "number",
+   "label": "Another rhythm",
+   "min": 0,
+   "max": 9,
+   "default": 0
+  }
+ },
+ "starts": [
+  "name",
+  "pictures"
+ ],
+ "about": [
+  "fill.name",
+  "fill.line",
+  "fill.pictures.*.says",
+  "fill.pictures.*.words"
+ ],
+ "players": [],
+ "recipes": [
+  {
+   "as": "pictures",
+   "to": "pictures",
+   "takes": "list",
+   "sorts": [
+    "works",
+    "places",
+    "days"
+   ],
+   "needs": [
+    "picture"
+   ],
+   "least": 3,
+   "most": 40,
+   "map": {
+    "says": "name",
+    "words": "note",
+    "picture": "picture"
+   },
+   "long": {
+    "says": 120,
+    "words": 300
+   }
+  },
+  {
+   "as": "roll",
+   "to": "pictures",
+   "takes": "pictures",
+   "least": 4,
+   "most": 40,
+   "map": {
+    "picture": "picture"
+   }
+  }
+ ],
+ "ideas": [
+  "A wedding as a book with much room, black and white, a line of words after the vows",
+  "Slides in the dark: a grandfather’s two boxes of 1974, faded, with who is who under each one",
+  "A page that runs down, white paper round every picture, typed letters: a report from one street",
+  "One day at a building site from seven to seven, the clock under every picture",
+  "A climber’s ascent on a black wall, lens and light under each picture, the summit as the whole wall",
+  "The contact sheet on white paper and nothing else but five small pictures with much room: a student’s first exhibition",
+  "A dog’s walk: forty frames from knee height, chosen by the clock, very large name"
+ ],
+ "why": "Anybody can post one good picture. Whoever shows how it was found, and what was left out, is asked for the next job.",
+ "samples": [
+  "samples/one.json",
+  "samples/two.json"
+ ],
+ "example": "An example. The photographs are by Greg Zaal and Rico Cilliers for Poly Haven (CC0), the photographer is invented.",
+ "credits": [
+  {
+   "who": "Poly Haven, backplates by Greg Zaal and Rico Cilliers",
+   "url": "https://polyhaven.com/hdris",
+   "note": "All photographs of both examples with their own clock, lens and light, CC0. Shown as they are, only smaller.",
+   "licence": "CC0"
+  },
+  {
+   "who": "Poly Haven, painted plaster wall",
+   "url": "https://polyhaven.com/a/painted_plaster_wall",
+   "note": "The plaster of the wall, CC0",
+   "licence": "CC0"
+  },
+  {
+   "who": "Poly Haven, Rough Linen by colormass and Rico Cilliers",
+   "url": "https://polyhaven.com/a/rough_linen",
+   "note": "The cloth on the cover of the book, CC0",
+   "licence": "CC0"
+  },
+  {
+   "who": "Libre Franklin, EB Garamond, Courier Prime",
+   "url": "https://fontsource.org",
+   "note": "The letters, SIL Open Font License",
+   "licence": "SIL Open Font License"
+  }
+ ],
+ "bytes": 449324
+}

@@ -71,10 +71,11 @@ export function widthsOf(text: string, face: TextFace, most: number): number[] {
 
 /**
  * The size of a title that is as big as it goes: on as many lines as let it be largest, with the whole of it on one screen. A short one
- * stays on one line. `line` is the height of its lines: signs above the letters need more.
+ * stays on one line, unless it shares its band and has only a `narrow` part of the page. `line` is the height of its lines: signs above
+ * the letters need more.
  */
-export function asBigAsItGoes(text: string, face: TextFace, line = 0.9): string {
-  const lines = widthsOf(text, face, [...text].length <= 14 ? 1 : 8);
+export function asBigAsItGoes(text: string, face: TextFace, line = 0.9, narrow = false): string {
+  const lines = widthsOf(text, face, [...text].length <= 14 && !narrow ? 1 : 8);
   const sizes = lines.map((width, at) => {
     const high = line * (at + 1) + 0.38;
     return `min(97cqi / ${width.toFixed(2)}, var(--screen) * ${(0.8 / high).toFixed(3)})`;

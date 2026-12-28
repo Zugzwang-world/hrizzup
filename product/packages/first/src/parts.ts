@@ -10,6 +10,7 @@ import {
   level,
   type Place,
   type Source,
+  suitOf,
 } from './elements.ts';
 import type { Photo, Stuff } from './stuff.ts';
 import { together } from './stuff.ts';
@@ -53,6 +54,8 @@ export type Making = {
   lean: boolean;
   /** How many living things it wants. */
   least: number;
+  /** And how many could have something to do on it. */
+  able: number;
   /** What they love is kept for an element: no list and no line takes it first. */
   kept: boolean;
   chosen: Chosen[];
@@ -94,7 +97,7 @@ const picture = (photo: Photo, shape = 'own', more: Partial<Bit> = {}): Bit => (
   look: { shape },
   ...more,
 });
-const ground = (is: 'accent' | 'ink' | 'paper' | 'second'): Pick<Band, 'ground'> => ({
+export const ground = (is: 'accent' | 'ink' | 'paper' | 'second'): Pick<Band, 'ground'> => ({
   ground: { sort: 'plain', is },
 });
 
@@ -278,7 +281,10 @@ export const PARTS = {
   'name.beside': (m) => {
     const one = photo(m, (some) => some.good && some.ratio <= 1.6) ?? photo(m, small);
     if (!one) return null;
-    const says = title(NAME, longestIn(m.stuff.answers.name) > 9 ? 'normal' : 'big', {}, line(m));
+    const { name } = m.stuff.answers;
+    // as large as the page's own width allows it beside the photograph
+    const size = name.length <= 28 ? 'huge' : 'big';
+    const says = title(NAME, size, {}, line(m));
     const shows = picture(one, 'own', one.good ? { span: 2 } : {});
     const first = m.chance.next() < 0.5;
     return {
@@ -304,18 +310,42 @@ export const PARTS = {
   'name.sign': (m) => {
     const one = element(m, {
       place: 'window',
-      from: m.left.loves ? ['loves', 'open'] : ['open'],
+      from: [
+        ...(m.left.photos.length >= 3 ? (['photos'] as const) : []),
+        ...(m.left.loves ? (['loves'] as const) : []),
+        'open',
+      ],
       named: true,
     });
+    const large = one?.chosen && suitOf(one.chosen.card);
+    if (large?.place) m.left.city = false;
     return (
       one && {
-        name: 'name.sign',
+        // where it stands as large as a title, no title says it again
+        name: large?.opens ? 'name.large' : 'name.sign',
         weight: 3,
         band: { way: 'one', air: 'close', edge: 'window' },
         scene: true,
         bits: [one],
       }
     );
+  },
+  /** The name with something alive beside it, filled with their own things. */
+  'name.thing': (m) => {
+    const one = element(m, { place: 'half', from: sources(m) });
+    if (!one?.chosen) return null;
+    const { name } = m.stuff.answers;
+    const wide = halfOf(one.chosen.card) === 2;
+    if (wide) one.span = 2;
+    // beside something wide its column is narrow: there it is as large as that column takes
+    const size = wide ? 'huge' : longestIn(name) > 9 ? 'normal' : 'big';
+    const says = [title(NAME, size, {}, line(m)), ...city(m)];
+    return {
+      name: 'name.thing',
+      weight: 2,
+      band: { way: 'side', air: 'normal', ...(wide ? { wide: 3 as const } : {}) },
+      bits: m.chance.next() < 0.3 ? [one, ...says] : [...says, one],
+    };
   },
   /** The name beside what they love, as in the front of a book. */
   'name.index': (m) => {
@@ -350,21 +380,34 @@ export const PARTS = {
       bits: some.map((one) => picture(one)),
     };
   },
-  /** The name in ordinary size, under something that already filled the window. */
-  'name.plain': (m) => ({
-    name: 'name.plain',
-    weight: 1,
-    band: { way: 'one', air: 'normal' },
-    bits: [title(NAME, 'big', {}, line(m)), ...city(m)],
-  }),
+  /** The name in ordinary size, under something that already filled the window. Where that said it, who they are and where. */
+  'name.plain': (m) => {
+    const band = { way: 'one', air: 'normal' } as const;
+    if (!m.parts.some((one) => one.name === 'name.large'))
+      return {
+        name: 'name.plain',
+        weight: 1,
+        band,
+        bits: [title(NAME, 'big', {}, line(m)), ...city(m)],
+      };
+    const says = lead(m);
+    const all = says.length > 0 ? says : (told(m) ?? []);
+    if (all.length > 0) return { name: 'words.after', weight: 1, band, bits: [...all, ...city(m)] };
+    // somebody who gave no words says where they are, as large as a line
+    if (!m.left.city) return null;
+    m.left.city = false;
+    const where = words({ $from: 'facts/place/words' }, { as: 'lead' });
+    return { name: 'words.after', weight: 1, band, bits: [where] };
+  },
   /** The same with a photograph beside it, when there is one that wants company. */
   'name.aside': (m) => {
     const one = photo(m, leans);
     if (!one) return null;
-    const says = [
-      title(NAME, longestIn(m.stuff.answers.name) > 9 ? 'normal' : 'big', {}, line(m)),
-      ...city(m),
-    ];
+    const { name } = m.stuff.answers;
+    // where the page opens with it, it is as large as it goes
+    const size =
+      m.parts.length === 0 && name.length <= 28 ? 'huge' : longestIn(name) > 9 ? 'normal' : 'big';
+    const says = [title(NAME, size, {}, line(m)), ...city(m)];
     return {
       name: 'name.aside',
       weight: 1,

@@ -1,0 +1,463 @@
+{
+ "key": "core/lookbook",
+ "version": 1,
+ "plug": 1,
+ "name": "Look book",
+ "says": "Looks on one long folded strip of prints that opens where the hand is, with the name of everybody who made each one.",
+ "group": "showing work",
+ "suits": [
+  "model",
+  "stylist",
+  "fashion maker",
+  "make-up artist",
+  "hairdresser",
+  "fashion photographer",
+  "costume maker",
+  "tailor",
+  "dancer",
+  "actor",
+  "jeweller",
+  "tattoo artist",
+  "fashion school"
+ ],
+ "job": [
+  "what I make",
+  "my pictures",
+  "who I am"
+ ],
+ "kind": "paper",
+ "mood": [
+  "proud",
+  "restless"
+ ],
+ "colour": [
+  "many"
+ ],
+ "goes": [
+  "clothes and beauty",
+  "pictures and drawing",
+  "work and trade"
+ ],
+ "loud": "in between",
+ "does": "Pull the strip along, open one print, turn it over and take one page along",
+ "remix": "look",
+ "size": {
+  "narrow": 0.84,
+  "wide": 2,
+  "turn": 760
+ },
+ "heavy": true,
+ "front": {
+  "file": "front.html",
+  "tall": {
+   "phone": 640,
+   "laptop": 680
+  },
+  "least": 520
+ },
+ "full": {
+  "file": "full.html"
+ },
+ "still": {
+  "narrow": "still-narrow.avif",
+  "wide": "still-wide.avif",
+  "small": "still-small.avif",
+  "big": "still-big.webp"
+ },
+ "fill": {
+  "name": {
+   "kind": "text",
+   "ask": "Whose looks are these, or what is the collection called?",
+   "max": 60,
+   "from": "name"
+  },
+  "line": {
+   "kind": "text",
+   "ask": "What is it, in one line?",
+   "max": 120,
+   "from": "line"
+  },
+  "looks": {
+   "kind": "list",
+   "ask": "The looks. Ten photographs are plenty",
+   "max": 40,
+   "from": "photos",
+   "of": {
+    "kind": "group",
+    "fields": {
+     "photos": {
+      "kind": "list",
+      "ask": "Photographs of this look, the best one first",
+      "max": 6,
+      "of": {
+       "kind": "file",
+       "of": "picture",
+       "ask": "A photograph"
+      }
+     },
+     "name": {
+      "kind": "text",
+      "ask": "What do you call it?",
+      "max": 70
+     },
+     "words": {
+      "kind": "long_text",
+      "ask": "Anything to say about it?",
+      "max": 300
+     },
+     "people": {
+      "kind": "list",
+      "ask": "Who made this one, if it was somebody else than for the others?",
+      "max": 8,
+      "of": {
+       "kind": "group",
+       "fields": {
+        "did": {
+         "kind": "text",
+         "ask": "What did they do? Photographs, hair, make-up, styling, the shoes",
+         "max": 40
+        },
+        "name": {
+         "kind": "text",
+         "ask": "Who?",
+         "max": 80
+        }
+       }
+      }
+     }
+    }
+   }
+  },
+  "people": {
+   "kind": "list",
+   "ask": "Who made these pictures with you?",
+   "max": 12,
+   "of": {
+    "kind": "group",
+    "fields": {
+     "did": {
+      "kind": "text",
+      "ask": "What did they do? Photographs, hair, make-up, styling, the shoes",
+      "max": 40
+     },
+     "name": {
+      "kind": "text",
+      "ask": "Who?",
+      "max": 80
+     }
+    }
+   }
+  },
+  "other": {
+   "kind": "text",
+   "ask": "What is on the other side? Plain photographs, or what happened behind the camera",
+   "max": 40
+  },
+  "plain": {
+   "kind": "list",
+   "ask": "Plain photographs for whoever casts: from the front, from the side, from behind, hands. No make-up, daylight",
+   "max": 14,
+   "of": {
+    "kind": "file",
+    "of": "picture",
+    "ask": "A plain photograph"
+   }
+  },
+  "sheet": {
+   "kind": "text",
+   "ask": "What stands over the measurements, or over whatever else they have to know?",
+   "max": 40,
+   "from": "facts"
+  },
+  "sizes": {
+   "kind": "list",
+   "ask": "Measurements, or whatever else somebody has to know before they write",
+   "max": 14,
+   "from": "facts",
+   "of": {
+    "kind": "group",
+    "fields": {
+     "what": {
+      "kind": "text",
+      "ask": "What? Height, shoes, hair, from when to when",
+      "max": 30
+     },
+     "is": {
+      "kind": "text",
+      "ask": "How much, or which?",
+      "max": 60
+     }
+    }
+   }
+  },
+  "small": {
+   "kind": "long_text",
+   "ask": "Anything in small letters at the end? Who lent the clothes, whose rights they are",
+   "max": 300
+  },
+  "walk": {
+   "kind": "group",
+   "ask": "A short walk, or a turn on the spot. Any phone will do, we make it small and silent",
+   "fields": {
+    "name": {
+     "kind": "text",
+     "ask": "What is it called?",
+     "max": 40
+    },
+    "sheet": {
+     "kind": "file",
+     "of": "picture",
+     "ask": "Its pictures side by side on one sheet. We make this from the film"
+    },
+    "across": {
+     "kind": "number",
+     "ask": "How many side by side"
+    },
+    "many": {
+     "kind": "number",
+     "ask": "How many in all"
+    },
+    "seconds": {
+     "kind": "number",
+     "ask": "How long it lasts"
+    }
+   }
+  }
+ },
+ "look": {
+  "ground": {
+   "kind": "colour",
+   "label": "Ground",
+   "default": "page",
+   "as": "ground"
+  },
+  "ink": {
+   "kind": "colour",
+   "label": "Writing",
+   "default": "page",
+   "as": "ink"
+  },
+  "mark": {
+   "kind": "colour",
+   "label": "What can be touched",
+   "default": "page",
+   "as": "colour1"
+  },
+  "paper": {
+   "kind": "colour",
+   "label": "Paper of the prints",
+   "default": "#f7f6f2"
+  },
+  "border": {
+   "kind": "choice",
+   "label": "White round the pictures",
+   "options": [
+    {
+     "name": "none",
+     "label": "None"
+    },
+    {
+     "name": "thin",
+     "label": "A thin line"
+    },
+    {
+     "name": "wide",
+     "label": "Wide"
+    },
+    {
+     "name": "foot",
+     "label": "Wide at the foot"
+    }
+   ],
+   "default": "thin"
+  },
+  "finish": {
+   "kind": "choice",
+   "label": "The paper is",
+   "options": [
+    {
+     "name": "matt",
+     "label": "Matt"
+    },
+    {
+     "name": "gloss",
+     "label": "Glossy"
+    }
+   ],
+   "default": "gloss"
+  },
+  "folds": {
+   "kind": "choice",
+   "label": "It is folded",
+   "options": [
+    {
+     "name": "tight",
+     "label": "Tightly"
+    },
+    {
+     "name": "loose",
+     "label": "Loosely"
+    }
+   ],
+   "default": "tight"
+  },
+  "floor": {
+   "kind": "choice",
+   "label": "It stands on",
+   "options": [
+    {
+     "name": "shadow",
+     "label": "A matt floor"
+    },
+    {
+     "name": "mirror",
+     "label": "A runway that shines"
+    },
+    {
+     "name": "none",
+     "label": "Nothing"
+    }
+   ],
+   "default": "shadow"
+  },
+  "letters": {
+   "kind": "choice",
+   "label": "Letters",
+   "options": [
+    {
+     "name": "wide",
+     "label": "Wide"
+    },
+    {
+     "name": "narrow",
+     "label": "Tall and narrow"
+    },
+    {
+     "name": "didone",
+     "label": "Thick and thin"
+    },
+    {
+     "name": "typed",
+     "label": "Typed"
+    }
+   ],
+   "default": "wide"
+  },
+  "title": {
+   "kind": "choice",
+   "label": "The name is",
+   "options": [
+    {
+     "name": "huge",
+     "label": "As wide as the page"
+    },
+    {
+     "name": "large",
+     "label": "Large"
+    },
+    {
+     "name": "small",
+     "label": "Small"
+    }
+   ],
+   "default": "huge"
+  },
+  "numbers": {
+   "kind": "boolean",
+   "label": "Number the looks",
+   "default": true
+  }
+ },
+ "starts": [
+  "name",
+  "looks"
+ ],
+ "about": [
+  "fill.name",
+  "fill.line",
+  "fill.looks.*.name",
+  "fill.looks.*.words",
+  "fill.looks.*.people.*.name",
+  "fill.people.*.did",
+  "fill.people.*.name",
+  "fill.sizes.*.what",
+  "fill.sizes.*.is"
+ ],
+ "players": [],
+ "recipes": [
+  {
+   "as": "looks",
+   "to": "looks",
+   "takes": "list",
+   "sorts": [
+    "works",
+    "sale"
+   ],
+   "needs": [
+    "picture"
+   ],
+   "least": 1,
+   "most": 40,
+   "map": {
+    "name": "name",
+    "words": "note",
+    "photos": {
+     "of": "picture",
+     "as": "one"
+    }
+   },
+   "long": {
+    "name": 70,
+    "words": 300
+   }
+  },
+  {
+   "as": "prints",
+   "to": "looks",
+   "takes": "pictures",
+   "least": 3,
+   "most": 24,
+   "map": {
+    "photos": {
+     "of": "picture",
+     "as": "one"
+    }
+   }
+  }
+ ],
+ "ideas": [
+  "A runway: black ground, no white round the pictures, a floor that shines, the name as wide as the page",
+  "A casting card: typed letters, white paper with a wide foot, small name, numbers on",
+  "A magazine: thick and thin letters in red, glossy paper, the name across the whole page",
+  "Twelve haircuts instead of looks, each from the front, the side and behind, with who cut and who coloured",
+  "A dressmaker’s six coats on friends, and on the other side the cloth, the lengths and the prices of a fitting",
+  "A dancer’s season: every costume, who made it, and a turn on the spot"
+ ],
+ "why": "Whoever books you sees the looks, the people behind them and every number they need in one minute, and takes one page along to show the others.",
+ "samples": [
+  "samples/one.json",
+  "samples/two.json"
+ ],
+ "example": "An example. The photographs are by Parker Knight (CC BY 2.0), the stylist is invented.",
+ "credits": [
+  {
+   "who": "Flickr, Parker Knight",
+   "url": "https://www.flickr.com/people/rocketboom/",
+   "note": "All photographs of the first sample, CC BY 2.0, through the Open Images list. Shown as they are.",
+   "licence": "CC BY 2.0"
+  },
+  {
+   "who": "Flickr, See-ming Lee",
+   "url": "https://www.flickr.com/people/seeminglee/",
+   "note": "All photographs of the second sample: PolyU Fashion Show 2013, CC BY 2.0, through the Open Images list. Shown as they are.",
+   "licence": "CC BY 2.0"
+  },
+  {
+   "who": "Archivo, Bodoni Moda, Courier Prime",
+   "url": "https://fontsource.org",
+   "note": "The letters, SIL Open Font License",
+   "licence": "SIL Open Font License"
+  }
+ ],
+ "bytes": 398216
+}

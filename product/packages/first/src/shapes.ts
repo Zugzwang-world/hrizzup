@@ -23,6 +23,12 @@ export type Shape = {
 const pictures = (least: number) => (stuff: Stuff) =>
   stuff.photos.filter((one) => one.good).length >= least;
 const talks = (stuff: Stuff) => Boolean(stuff.words);
+/** A small photograph needs something to stand beside. */
+const beside = (stuff: Stuff) =>
+  stuff.photos.length === 0 || pictures(1)(stuff) || talks(stuff) || stuff.loves.length >= 3;
+/** Something to go on with after the name. */
+const gave = (stuff: Stuff) =>
+  talks(stuff) || Boolean(stuff.link) || stuff.photos.length > 0 || stuff.loves.length > 0;
 
 /** Enough for a page that goes on. */
 const much = (stuff: Stuff) => pictures(3)(stuff) && talks(stuff);
@@ -37,6 +43,7 @@ export const SHAPES: readonly Shape[] = [
   {
     id: 'long',
     says: 'One long page',
+    needs: gave,
     opens: ['name.huge', 'name.beside', 'name.photo'],
     goes: [
       ['photos.window', 'thing.window'],
@@ -51,9 +58,9 @@ export const SHAPES: readonly Shape[] = [
     id: 'works',
     says: 'The work first',
     needs: pictures(3),
-    opens: ['name.small'],
+    opens: ['name.small', 'name.sign'],
     goes: [
-      ['photos.window', 'photos.one', 'photos.pair'],
+      ['photos.window', 'photos.one', 'photos.pair', 'name.plain'],
       ['words.lead', 'words.split', 'loves.list'],
       ['thing.page', 'thing.window'],
       ['photos.pair', 'photos.beside'],
@@ -68,12 +75,10 @@ export const SHAPES: readonly Shape[] = [
     id: 'poster',
     says: 'A poster, and little more',
     lean: true,
-    // a small photograph needs something to stand beside
-    needs: (stuff) =>
-      stuff.photos.length === 0 || pictures(1)(stuff) || talks(stuff) || stuff.loves.length >= 3,
+    needs: beside,
     opens: ['name.window'],
     goes: [
-      ['photos.beside', 'words.lead', 'loves.list'],
+      ['photos.beside', 'words.lead', 'loves.list', 'photos.one', 'photos.pair'],
       ['thing.window', 'thing.page'],
       ['photos.pair', 'thing.beside', 'words.plain'],
       ['end.ground', 'end.plain'],
@@ -115,6 +120,7 @@ export const SHAPES: readonly Shape[] = [
   {
     id: 'scene',
     says: 'A place to walk into',
+    needs: beside,
     // whoever comes in knows at once whose place it is: the name is on the element, or stands above it
     opens: ['name.sign', 'name.small'],
     goes: [
@@ -132,7 +138,7 @@ export const SHAPES: readonly Shape[] = [
     id: 'row',
     says: 'Pictures from edge to edge, then you',
     needs: pictures(3),
-    opens: ['name.under'],
+    opens: ['name.under', 'name.sign'],
     goes: [
       ['name.plain'],
       ['words.shout', 'words.hand', 'loves.sentence'],
@@ -163,8 +169,20 @@ export const SHAPES: readonly Shape[] = [
     needs: (stuff) => !much(stuff),
     opens: ['name.beside', 'name.plain'],
     goes: [
-      ['thing.beside', 'thing.open'],
+      ['thing.beside', 'thing.page', 'thing.open'],
       ['photos.beside', 'words.lead', 'words.plain'],
+      ['end.photo', 'end.ground', 'end.plain'],
+    ],
+  },
+  {
+    id: 'front',
+    says: 'Your name, and something alive beside it',
+    opens: ['name.thing', 'name.aside', 'name.huge'],
+    goes: [
+      ['words.shout', 'words.lead', 'loves.sentence'],
+      ['photos.window', 'photos.pair', 'photos.one'],
+      ['thing.page', 'loves.list'],
+      ['photos.beside', 'words.plain'],
       ['end.photo', 'end.ground', 'end.plain'],
     ],
   },

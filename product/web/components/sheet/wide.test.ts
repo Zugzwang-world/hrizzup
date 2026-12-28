@@ -21,6 +21,7 @@ describe('how wide a title is', () => {
     expect(asBigAsItGoes('Our shop', 'serif')).toMatch(
       /^min\(97cqi \/ [\d.]+, var\(--screen\) \* [\d.]+\)$/,
     );
+    expect(asBigAsItGoes('Our shop', 'serif', 0.9, true).match(/min/g)).toHaveLength(2);
     expect(asBigAsItGoes('', 'serif')).toMatch(/^min/);
   });
 

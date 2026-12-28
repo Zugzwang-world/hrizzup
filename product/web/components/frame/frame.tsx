@@ -19,9 +19,11 @@ import {
   useState,
 } from 'react';
 import { preload } from 'react-dom';
+import { Ahead } from './ahead.tsx';
 import type { Now, Spot } from './door.ts';
 import css from './frame.module.css';
 import { type LiveTo, live } from './live.ts';
+import { holdsOf, lookOf } from './look.ts';
 import { handOver } from './take.ts';
 
 export type FrameHandle = {
@@ -73,7 +75,8 @@ export function Frame(props: FrameProps) {
 
   const filled = resolve(page, thing, record);
   const fill = isObject(filled) ? filled : {};
-  const look = isObject(thing.look) ? thing.look : {};
+  const chosen = isObject(thing.look) ? thing.look : {};
+  const look = lookOf(record, chosen);
   const [ground, paper, ink] = page.look.colours;
   const zone = page.facts.hours?.zone;
   const now: Now = {
@@ -192,16 +195,28 @@ export function Frame(props: FrameProps) {
       : {}),
   } as CSSProperties;
 
+  const photo = (turn: number) => (view === 'full' ? null : (still ?? stillAt(record, turn, base)));
+
   return (
     <div className={classes.filter(Boolean).join(' ')} style={style} data-is={record.key}>
       <div className={`${css.box} ${css[`turn${turn}`] ?? ''}`} ref={box}>
-        <Still
-          name={record.name}
-          narrow={view === 'full' ? null : (still ?? stillAt(record, 0, base))}
-          wide={view === 'full' ? null : (still ?? stillAt(record, turn, base))}
-          colours={{ background: paper, color: readableOn(paper, ink) }}
-          {...{ turn, first }}
-        />
+        {record.small || still ? (
+          <Still
+            name={record.name}
+            narrow={photo(0)}
+            wide={photo(turn)}
+            colours={{ background: paper, color: readableOn(paper, ink) }}
+            {...{ turn, first }}
+          />
+        ) : (
+          // its photograph shows an invented owner's things: right in the marketplace, never on a person's page
+          <Ahead
+            holds={holdsOf(record, fill)}
+            files={files}
+            first={first}
+            style={{ background: ground, color: readableOn(ground, ink) }}
+          />
+        )}
         <div className={css.host} ref={host} />
       </div>
     </div>

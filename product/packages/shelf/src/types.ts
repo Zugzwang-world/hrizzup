@@ -164,7 +164,7 @@ export type ElementRecord = {
   readonly says: string;
   readonly fill: Fields;
   readonly look: Fields;
-  /** The least that must be there for it to look good. */
+  /** The least that must be there for it to look good; `titles|items` where either of them is enough. */
   readonly starts: readonly string[];
   /** The words a machine may read as its plain text. */
   readonly about: readonly string[];
@@ -214,7 +214,17 @@ export type ElementRecord = {
   readonly waits?: true;
   readonly ideas?: readonly string[];
   readonly why?: string;
+  /** Two examples, whole: invented people with their words, pictures and look (`{ who, fill, look, files, docs }`), in its folder. */
   readonly samples?: readonly string[];
+  /** A core element's photograph shows an invented owner's things: this line stands wherever it, or an example, is shown. */
+  readonly example?: string;
+  /** Whose photographs, recordings and letters its examples and its own surfaces are made of, where a name has to be named. */
+  readonly credits?: readonly {
+    readonly who: string;
+    readonly url: string;
+    readonly note?: string;
+    readonly licence: string;
+  }[];
   readonly bytes?: number;
 };
 
@@ -240,6 +250,7 @@ export type Card = Pick<
   | 'still'
   | 'bound'
   | 'remix'
+  | 'example'
   | 'waits'
   | 'bytes'
 > & {
