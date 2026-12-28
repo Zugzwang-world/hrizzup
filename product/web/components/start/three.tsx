@@ -8,7 +8,7 @@ import { Icon } from '@/components/ui/icons.tsx';
 import { Tag } from '@/components/ui/tag.tsx';
 import { start } from '@/content/words/start.ts';
 import type { Answers, Told } from './answers.ts';
-import type { Begun } from './begin.ts';
+import { type Begun, begin } from './begin.ts';
 import { firstPages } from './first.ts';
 import styles from './start.module.css';
 
@@ -26,7 +26,6 @@ export function Three({
   files,
   told,
   round,
-  onTake,
   onOthers,
   onCross,
 }: {
@@ -34,8 +33,6 @@ export function Three({
   files: Readonly<Record<string, FileFacts>>;
   told: readonly Told[];
   round: number;
-  /** Somebody chose this one. Rejects, with the line to show, when it couldn't be kept. */
-  onTake: (page: Page) => Promise<Begun>;
   onOthers: () => void;
   onCross: (one: Told) => void;
 }) {
@@ -45,6 +42,7 @@ export function Three({
   // What went wrong with one of them: it couldn't be kept, or it is kept and a photo is missing.
   const [wrong, setWrong] = useState<{ place: number; says: string; begun?: Begun } | null>(null);
   const finger = useRef<{ x: number; y: number } | null>(null);
+  const head = useRef<HTMLHeadingElement>(null);
   const words = start.three;
 
   // The answers are made anew at every change of the screen, so what they say decides, not the object.
@@ -60,6 +58,9 @@ export function Three({
     };
   }, [asked]);
 
+  // It may come later than the screen it stands on: then its title is read out now.
+  useEffect(() => head.current?.focus({ preventScroll: true }), []);
+
   // Back from the studio with the browser's own button, this screen stands as it was left: it is asked anew.
   useEffect(() => {
     const back = ({ persisted }: PageTransitionEvent) => persisted && setTaken(null);
@@ -67,12 +68,12 @@ export function Three({
     return () => window.removeEventListener('pageshow', back);
   }, []);
 
-  const take = async (place: number, begin: () => Promise<Begun>) => {
+  const take = async (place: number, keep: () => Promise<Begun>) => {
     if (taken !== null) return;
     setTaken(place);
     setWrong(null);
     try {
-      const begun = await begin();
+      const begun = await keep();
       if (!begun.again) return window.location.assign(begun.to);
       setWrong({ place, says: words.lost, begun });
     } catch (error) {
@@ -85,7 +86,9 @@ export function Three({
   return (
     <div className={styles.three}>
       <header>
-        <h1 tabIndex={-1}>{answers.gift ? words.gift(answers.gift.to) : words.title}</h1>
+        <h1 ref={head} tabIndex={-1}>
+          {answers.gift ? words.gift(answers.gift.to) : words.title}
+        </h1>
         <p>{words.says}</p>
       </header>
 
@@ -140,7 +143,7 @@ export function Three({
                   full
                   wait={taken === place}
                   aria-disabled={!page || taken !== null}
-                  onClick={() => page && take(place, again ?? (() => onTake(page)))}
+                  onClick={() => page && take(place, again ?? (() => begin(page, answers, files)))}
                 >
                   {again ? words.again : words.this}
                 </Button>

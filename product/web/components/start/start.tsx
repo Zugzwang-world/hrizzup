@@ -3,14 +3,29 @@
 import { useCallback, useEffect, useLayoutEffect, useRef, useState } from 'react';
 import { Button, IconButton } from '@/components/ui/button.tsx';
 import { Icon } from '@/components/ui/icons.tsx';
+import { Failed, Wait } from '@/components/ui/states.tsx';
 import { start } from '@/content/words/start.ts';
 import { crossOut, run, type Told } from './answers.ts';
-import { begin } from './begin.ts';
 import { type Kept, keep, kept } from './keep.ts';
 import { Question } from './question.tsx';
 import styles from './start.module.css';
-import { Three } from './three.tsx';
 import { type Given, isAnswered, route, settle, type Way } from './way.ts';
+
+/** Whole pages are drawn only at the end, so what draws them comes while the questions are answered, not before the first one stands there. */
+function useThree() {
+  const [Three, setThree] = useState<typeof import('./three.tsx').Three>();
+  const [missed, setMissed] = useState(false);
+  const fetchThree = useCallback(async () => {
+    setMissed(false);
+    try {
+      const { Three: come } = await import('./three.tsx');
+      setThree(() => come);
+    } catch {
+      setMissed(true);
+    }
+  }, []);
+  return { Three, missed, fetchThree };
+}
 
 /** The two screens that aren't questions. */
 const RESULT = 'you';
@@ -30,6 +45,8 @@ export function Start({ way, home }: { way: Way; home: string }) {
   // The first question stands there at once; only the ones after it come in.
   const [comes, setComes] = useState(false);
   const [keeps, setKeeps] = useState<ReturnType<typeof keep>>('all');
+
+  const { Three, missed, fetchThree } = useThree();
 
   const save = useCallback(
     (next: Kept) => {
@@ -69,6 +86,11 @@ export function Start({ way, home }: { way: Way; home: string }) {
     (field ?? screen.current?.querySelector<HTMLElement>('h1'))?.focus({ preventScroll: true });
   }, [at]);
 
+  // Whoever comes straight here, or got no answer before, asks for it now.
+  useEffect(() => {
+    if (at === PAGES && !Three) void fetchThree();
+  }, [at, Three, fetchThree]);
+
   const go = (to: string) => {
     if (to === at) return;
     moved.current = true;
@@ -90,6 +112,7 @@ export function Start({ way, home }: { way: Way; home: string }) {
   };
 
   const next = (given?: Given) => {
+    if (!Three) void fetchThree();
     const givens = given ? { ...now.current.givens, [at]: given } : now.current.givens;
     if (given) save({ ...now.current, givens });
     const on = route(way, givens);
@@ -167,19 +190,29 @@ export function Start({ way, home }: { way: Way; home: string }) {
         </section>
       )}
 
-      {at === PAGES && isAnswered({ typed: answers.name }) && (
+      {at === PAGES && Three && isAnswered({ typed: answers.name }) && (
         <Three
           answers={answers}
           files={files}
           told={told}
           round={has.round}
-          onTake={(page) => begin(page, answers, files)}
           onOthers={() => save({ ...now.current, round: now.current.round + 1 })}
           onCross={(one: Told) =>
             save({ ...now.current, givens: crossOut(now.current.givens, one) })
           }
         />
       )}
+      {at === PAGES &&
+        !Three &&
+        (missed ? (
+          <Failed
+            happened={start.three.missed}
+            safe={start.three.safe}
+            act={{ says: start.three.again, do: fetchThree }}
+          />
+        ) : (
+          <Wait says={start.three.coming} />
+        ))}
     </main>
   );
 }

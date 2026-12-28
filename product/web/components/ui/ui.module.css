@@ -545,11 +545,16 @@
 }
 
 .choicePicture > * {
-  position: absolute;
-  inset: 0;
+  display: block;
   width: 100%;
   height: 100%;
   object-fit: cover;
+}
+
+/* A picture never makes its box taller; something written may, when the letters are set larger. */
+.choicePicture > :is(img, svg) {
+  position: absolute;
+  inset: 0;
 }
 
 .choice:has(input:disabled) {

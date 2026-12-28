@@ -18,9 +18,10 @@ const next = (page: Page) => page.getByRole('button', { name: 'Next', exact: tru
 const check = (page: Page, name: string) =>
   page.getByRole('checkbox', { name, exact: true }).check();
 
-/** From the first question to the name, once the page's script answers. */
-async function comeIn(page: Page) {
+/** From the first question to the name, once the page's script answers. `before` runs when the first question stands there. */
+async function comeIn(page: Page, before?: () => Promise<unknown>) {
   await page.goto('/start');
+  await before?.();
   await expect(async () => {
     const me = page.getByRole('button', { name: /^For me/ });
     if (await me.isVisible()) await me.click();
@@ -114,6 +115,22 @@ test('coming in · everything but the name can be left out', async ({ page }) =>
   await expect(take).toBeEnabled();
   await take.click();
   await expect(page).toHaveURL(new RegExp(`/studio\\?page=${id}$`));
+});
+
+test('coming in · a connection that breaks on the way loses nothing', async ({ page }) => {
+  const code = '**/_next/static/chunks/**';
+  await comeIn(page, () => page.route(code, (route) => route.abort()));
+  await page.getByRole('textbox', { name: 'What’s your name?' }).fill('Mira');
+  await next(page);
+  await page.getByRole('button', { name: 'Skip this' }).click();
+  await page.getByRole('button', { name: 'Skip this' }).click();
+  await page.getByRole('button', { name: 'Nothing yet' }).click();
+  await expect(
+    page.getByRole('alert').filter({ hasText: 'Everything you told us is still here.' }),
+  ).toBeVisible();
+  await page.unroute(code);
+  await page.getByRole('button', { name: 'Try again' }).click();
+  await expect(question(page, 'Three beginnings')).toBeVisible();
 });
 
 test('coming in · an address nobody can go to is said so, and a wrong file too', async ({
