@@ -9,7 +9,7 @@ export default function NotFound() {
         <h1 className="font-display text-5xl tracking-tight">Page not found</h1>
         <p className="mt-4 text-lg text-muted">
           There's nothing here yet.{' '}
-          <Link href="/" className="underline">
+          <Link href="/" prefetch={false} className="underline">
             Back to the home page
           </Link>
           .

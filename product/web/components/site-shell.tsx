@@ -27,7 +27,11 @@ export function SiteHeader() {
     <>
       <EnvironmentNote />
       <header className="mx-auto flex w-full max-w-5xl items-center px-4 pt-6 sm:px-6 sm:pt-8">
-        <Link href="/" className="font-display text-3xl leading-none tracking-tight no-underline">
+        <Link
+          href="/"
+          prefetch={false}
+          className="font-display text-3xl leading-none tracking-tight no-underline"
+        >
           {brand.name}
         </Link>
       </header>

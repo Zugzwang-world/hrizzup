@@ -17,7 +17,7 @@ export function TopBar({
 }) {
   return (
     <header className={styles.topBar}>
-      <Link href="/" className={styles.name}>
+      <Link href="/" prefetch={false} className={styles.name}>
         Hrizzup
       </Link>
       {links.length > 0 && (
