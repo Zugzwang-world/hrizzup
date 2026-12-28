@@ -21,14 +21,13 @@
   text-align: right;
 }
 
-/* the words themselves: read aloud, found and copied, not seen */
+/* the words themselves lie over their drawing: read aloud, found and copied, not seen */
 .said {
   position: absolute;
-  width: 1px;
-  height: 1px;
+  inset: 0;
   overflow: hidden;
-  clip-path: inset(50%);
-  white-space: nowrap;
+  opacity: 0;
+  pointer-events: none;
 }
 
 /* a drawing is as wide as its capitals ask for, and never wider than its room */
