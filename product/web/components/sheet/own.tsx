@@ -10,6 +10,7 @@ import { Picture } from './picture.tsx';
 import { Player } from './player.tsx';
 import type { Read } from './read.ts';
 import type { Met, Mode } from './types.ts';
+import { ACCENTS, HANGS, STACKED, wide, widest } from './wide.ts';
 
 /**
  * The page's own things (`own/…`; what each holds is `ownRecords` in `@hrizzup/page`). Plain, real text and real links: readable
@@ -63,15 +64,11 @@ function Field({ as: Tag, at, text, ask, mode, className, style }: FieldProps) {
 // Plain type needs none of it, so it comes only with a page whose titles are made.
 const Made = lazy(() => import('./made.tsx'));
 
-const longest = (text: string): number =>
-  Math.max(1, ...text.split(/\s+/).map((word) => [...word].length));
-
 function Title({ thing, page, fill, look, mode, top, dressed }: OwnProps) {
   const text = fill.text('text');
   const size = look.one('size', ['small', 'normal', 'big', 'huge'], 'normal');
-  const all = [...text].length;
   // As big as it goes: a short title fills its width in one line, a longer one by its longest word.
-  const letters = size === 'huge' && all <= 14 ? all : longest(text);
+  const letters = size === 'huge' && [...text].length <= 14 ? wide(text) : widest(text);
   const align = look.one('align', ['left', 'middle', 'right'], 'left');
   const made = text !== '' && (page.look.letters?.way ?? 'plain') !== 'plain';
   const as = top ? 'h1' : 'h2';
@@ -82,7 +79,13 @@ function Title({ thing, page, fill, look, mode, top, dressed }: OwnProps) {
     </Suspense>
   );
   return (
-    <hgroup className={`hz-title hz-size-${size}`} data-align={align} data-made={made || undefined}>
+    <hgroup
+      className={`hz-title hz-size-${size}`}
+      data-align={align}
+      data-made={made || undefined}
+      data-tall={(size !== 'huge' && ACCENTS.test(text)) || STACKED.test(text) || undefined}
+      data-hangs={HANGS.test(text) || undefined}
+    >
       {made && mode !== 'edit' ? (
         draw(as)
       ) : (
@@ -247,6 +250,7 @@ function Filling({
             '--small': `url("${small}")`,
             '--large': `url("${large}")`,
             backgroundPosition: at,
+            ...(file.wide && file.tall ? { '--ratio': (file.wide / file.tall).toFixed(3) } : {}),
           } as CSSProperties
         }
       />
@@ -403,8 +407,9 @@ function Links({ fill, look }: OwnProps) {
 
 function OneList({ fill, look, mode, share }: OwnProps) {
   const as = look.one('as', ['lines', 'pictures', 'days', 'columns'], 'lines');
+  const size = look.one('size', ['small', 'normal', 'big'], 'normal');
   return (
-    <div className={`hz-list hz-as-${as}`}>
+    <div className={`hz-list hz-as-${as} hz-size-${size}`}>
       <Field
         as="h3"
         at="fill/title"
