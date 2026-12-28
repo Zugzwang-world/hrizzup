@@ -14,9 +14,13 @@
 - **The test over every byte** (`e2e/support/every-byte.ts`): a page with a hundred things, its main link and six private ones with random switches, and every address and call that shows them, about 450 answers for each page. It runs on every preview (`e2e/journeys/studio-links.spec.ts`) and by hand with any number of random pages (`scripts/studio-bytes.ts`).
 - **Three reviews of it** found eleven things to stop for, all mended: a hidden phone number typed into a sentence, prices and phone numbers inside elements of the shelf, fields left over from another kind of thing, pictures missing from an older version, bringing a version back in many steps instead of one, a clearing that could run out of time, a capital in `/Link/<code>` that broke the code, a byte test that trusted the function it tests, and then a hidden number that still got out in some spellings or in a further page's address, and a text that could keep the server busy for seconds.
 
+- **An old copy that stayed too long:** the first check on a preview found a page, asked for with a query, that still held what its owner had just hidden, for five seconds. A change is now cleared a second time after 1.5 seconds, and the test asks for three on every address.
+- **Database 3:** messages, gifts and people met (same design note, section 3), with 435 tests of its own and 28 with many people at the same moment. A page that is taken off lets go of its address, an account's owner can empty their address whoever's page stands there, and all versions come in one trip.
+- **Its five reviews found seventeen things to stop for, all mended.** The last four found one after another in how somebody is blocked. It is a list of its own now, which every message is held against, and somebody is only ever known by what they showed themselves to be: a page, a guest or a private link. Then each of its rules was broken on purpose, one at a time, 65 in all, and so was each lock, to see that a test notices.
+
 ## Doing
 
-- Database 3: messages, gifts, people met.
+- The calls for messages, gifts and people met, on both stores.
 
 ## Next
 
@@ -32,14 +36,15 @@
 - Somebody who is signed in and knows a page's ID can tell that it is somebody else's. IDs can't be guessed, so that stays.
 
 - The brain's longest test and the one that loads the whole site's code do that work before the test itself: on GitHub's machines they stood within a second of a test's time limit. What they check is unchanged.
+- **Messages:** whoever threw a talk away or blocked somebody is the only one who knows. A line from somebody who is blocked goes nowhere, and nobody is told.
+- **People met:** a line stands on the other one's page only after both said yes, and either of the two takes it off both pages at once.
+- **Gifts:** what opens is the page as it is now, since its maker may change it until it is kept. A wrapped page stands at no address until then, so nobody sits on somebody's name.
 
 ## Open
 
-- **For Database 3:** a page that is taken off lets go of its address; the list of versions comes with their pages in one call; the database itself cleans the name it gives an account, and keeps the joining letters some names need; what the public page's call answers beside the page (account facts, dates) shrinks to what is used.
 - **For the lane with the files:** pictures are not in the byte test until they have their place on staging.
 - **The API and MCP** answer "not found" for a page made in the studio, until the studio's calls are described there.
 - **The firewall** needs its rule for `/link`, `/gift` and `/meet`: 1,200 a minute from one address. It is a setting of the whole project, so it goes with the next change to `infra/vercel/`.
 - **Links sent in a chat** stand bare on staging: its bot check turns away the readers of WhatsApp and iMessage (studio-links.md, section 6, has the recommendation).
 
 - The builder's tests also run on a real database (`lib/studio/testing.ts` has the command), but only by hand: the website has no database tests in GitHub, as `docs/reset/database.md` says. The journey `e2e/journeys/studio-store.spec.ts` covers the way there on every preview. Recommendation: a small checks pull request after the two days.
-- A page that somebody published for a shop or an organisation stays theirs after they leave its team. Its owner can replace it at the address by publishing another page, but can't yet just take it down. Recommendation: one more call in Database 3.
