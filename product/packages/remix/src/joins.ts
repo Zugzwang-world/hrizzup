@@ -1,3 +1,4 @@
+import { same } from '@hrizzup/page';
 import { at, isPlainObject } from './apply.ts';
 import type { Desk } from './desk.ts';
 import { allFrom, unjoin } from './fill.ts';
@@ -16,11 +17,10 @@ const called = (from: string): string => {
  * that leads there. Where what stands there now is longer than an element was made for, it stays joined and that is told.
  */
 export function rejoin(desk: Desk): void {
-  const same = (from: string) =>
-    JSON.stringify(at(desk.was, from)) === JSON.stringify(at(desk.page, from));
+  const stayed = (from: string) => same(at(desk.was, from), at(desk.page, from));
   for (const { id } of [...desk.page.things]) {
     const thing = desk.thing(id);
-    const moved = allFrom(thing.fill).filter((from) => !same(from));
+    const moved = allFrom(thing.fill).filter((from) => !stayed(from));
     if (!moved.length) continue;
     const name = nameOfThing(thing, desk.shelf);
     const gone = moved.filter((from) => at(desk.page, from) === undefined);

@@ -274,7 +274,7 @@ function Grounds({ page, step }: LookPicksProps) {
         ]}
         onChange={([to]) => {
           if (!to) return;
-          const next = isGround(to) ? { sort: GROUNDS[to].sort, is: to } : { sort: 'plain' };
+          const next: Json = isGround(to) ? { sort: GROUNDS[to].sort, is: to } : { sort: 'plain' };
           step(set('look/ground', next, words.did.ground));
         }}
       />

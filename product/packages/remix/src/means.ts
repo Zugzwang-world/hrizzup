@@ -1,11 +1,12 @@
+import { type ElementRecord, fileId } from '@hrizzup/page';
 import { at } from './apply.ts';
-import { listInto, missing, pictureInto } from './carry.ts';
+import { type FileSort, fileWays, linksInto, listWays, missing } from './carry.ts';
 import { type Desk, No } from './desk.ts';
 import { pouredFrom, without, withValue } from './fill.ts';
 import { whatIs, whatThere } from './names.ts';
-import type { Band, Json, List, Thing } from './page.ts';
+import type { Band, Json, List, Page, Thing } from './page.ts';
+import { isOwn, recordAt } from './record.ts';
 import { clean, fieldAt, firstWords, isFrom, settle, sourcesOf } from './settle.ts';
-import { isOwn, type Made } from './shelf.ts';
 
 export type MovesAs = {
   /** Who does it. A person's AI may not touch the working part of a core element, and says where facts come from. */
@@ -16,6 +17,8 @@ export type MovesAs = {
   readonly zone?: string;
   /** Their files, if known: then nothing else gets in. */
   readonly files?: readonly string[];
+  /** What those files are. Unknown ones are taken for photos. */
+  readonly sorts?: { readonly [file: string]: FileSort };
   /** What "it" is: the last thing made or changed. */
   readonly it?: string;
 };
@@ -87,7 +90,7 @@ export const needed = (value: unknown, max: number, what: string): string => {
 };
 
 /** Core elements work the way their maker built them: a person's AI may dress them, not rebuild them. */
-export function mayRebuild(record: Made, as: MovesAs): void {
+export function mayRebuild(record: ElementRecord, as: MovesAs): void {
   if (isAi(as) && record.remix === 'look') {
     throw new No(
       'locked',
@@ -96,9 +99,9 @@ export function mayRebuild(record: Made, as: MovesAs): void {
   }
 }
 
-export function recordFor(desk: Desk, key: string): Made {
+export function recordFor(desk: Desk, key: string): ElementRecord {
   const whole = key.trim().toLowerCase();
-  const record = desk.shelf.get(whole) ?? desk.shelf.get(`own/${whole}`);
+  const record = recordAt(desk.shelf, whole) ?? recordAt(desk.shelf, `own/${whole}`);
   if (!record) {
     throw new No(
       'gone',
@@ -121,7 +124,7 @@ export const orSay = <T>(got: { readonly ok: T } | { readonly no: string }, help
 
 export function theirs(file: string, as: MovesAs): string {
   const id = file.trim().replace(/^files\//, '');
-  if (!/^f_[a-z0-9]{8,32}$/i.test(id)) {
+  if (!fileId.safeParse(id).success) {
     throw new No(
       'shape',
       `“${short(file)}” isn’t one of their files. Those look like f_…. Ask them for the picture.`,
@@ -135,15 +138,18 @@ export function theirs(file: string, as: MovesAs): string {
 /** Every file inside a value has to be one of theirs. */
 export function onlyTheirs(value: Json, as: MovesAs): void {
   if (as.files)
-    for (const [file] of JSON.stringify(value ?? null).matchAll(/f_[a-z0-9]{8,32}(?=")/gi))
+    for (const [file] of JSON.stringify(value ?? null).matchAll(/f_[A-Za-z0-9]{16}(?=")/g))
       theirs(file, as);
 }
 
 /** What can be poured, whatever it is called. */
-type Source = { list: List } | { file: string } | { path: string };
+type Source = { list: List } | { file: string; sort?: FileSort | undefined } | { path: string };
 export function sourceOf(desk: Desk, said: string, as: MovesAs): Source {
   const id = said.trim();
-  if (/^(files\/)?f_/i.test(id)) return { file: theirs(id, as) };
+  if (/^(files\/)?f_/i.test(id)) {
+    const file = theirs(id, as);
+    return { file, sort: as.sorts?.[file] };
+  }
   if (/^(name|line)$/i.test(id)) return { path: id.toLowerCase() };
   const fact = /^(?:facts\/)?(phone|mail|song|links|place)$/i.exec(id)?.[1]?.toLowerCase();
   if (
@@ -159,8 +165,14 @@ export function sourceOf(desk: Desk, said: string, as: MovesAs): Source {
 }
 
 /** Where it goes in and what stands there then, looked at as strictly as anything that is typed. */
-export function pourInto(desk: Desk, record: Made, fill: Json, source: Source, as_?: string): Json {
-  const { path, value } = placeFor(record, fill, source, as_);
+export function pourInto(
+  desk: Desk,
+  record: ElementRecord,
+  fill: Json,
+  source: Source,
+  as_?: string,
+): Json {
+  const { path, value } = placeFor(desk.page, record, fill, source, as_);
   if (!path) return value;
   if (isFrom(value)) {
     const field = fieldAt(record.fill, path);
@@ -185,7 +197,8 @@ export function pourInto(desk: Desk, record: Made, fill: Json, source: Source, a
 }
 
 function placeFor(
-  record: Made,
+  page: Page,
+  record: ElementRecord,
   fill: Json,
   source: Source,
   as_?: string,
@@ -193,7 +206,7 @@ function placeFor(
   const nowhere = (what: string) =>
     new No('shape', `“${record.name}” has no place for ${what}. ${takesWhat(record)}`);
   if ('list' in source) {
-    const to = listInto(record, source.list, as_);
+    const [to] = listWays(record, source.list, as_);
     if (!to) {
       const recipe = record.recipes?.find((one) => one.takes === 'list');
       const { least = 1 } = recipe ?? {};
@@ -214,15 +227,17 @@ function placeFor(
     return to;
   }
   if ('file' in source) {
-    const to = pictureInto(record, source.file, fill, as_);
-    if (!to) throw nowhere('a photo');
+    const [to] = fileWays(record, source.file, fill, { as: as_, sort: source.sort });
+    if (!to) throw nowhere(source.sort === 'sound' ? 'a sound' : 'a photo');
     return to;
   }
   if (source.path === 'facts/song' && isOwn(record, 'player'))
     return { path: '', value: { $from: 'facts/song' } };
   if (source.path === 'facts/links') {
-    if (!isOwn(record, 'links')) throw nowhere('links');
-    return { path: 'links', value: { $from: 'facts/links' } };
+    if (isOwn(record, 'links')) return { path: 'links', value: { $from: 'facts/links' } };
+    const to = linksInto(record, page.facts.links);
+    if (!to) throw nowhere('links');
+    return to;
   }
   const recipe = record.recipes?.find(
     (one) => one.takes === 'text' && (!as_ || one.as === as_ || one.to === as_),
@@ -233,12 +248,12 @@ function placeFor(
   return { path, value: { $from: source.path } };
 }
 
-export function takesWhat(record: Made): string {
+export function takesWhat(record: ElementRecord): string {
   const names = Object.keys(record.fill);
   return names.length ? `It has: ${names.join(', ')}.` : 'It takes nothing.';
 }
 
-export function stillEmpty(record: Made, fill: Json): string | undefined {
+export function stillEmpty(record: ElementRecord, fill: Json): string | undefined {
   const all = missing(record, fill);
   if (!all.length) return undefined;
   return `Visitors don’t see it until it has: ${all.map(({ path, ask }) => `${path} (${ask})`).join(', ')}.`;

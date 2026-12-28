@@ -1,8 +1,8 @@
+import type { Field, Fields } from '@hrizzup/page';
 import { isPlainObject } from './apply.ts';
 import { No } from './desk.ts';
 import type { Json, Obj } from './page.ts';
 import { isFrom } from './settle.ts';
-import type { Field, Fields } from './shelf.ts';
 
 const entryIn = (list: readonly Json[], id: string): number =>
   list.findIndex((one) => isPlainObject(one) && one.id === id);
@@ -18,13 +18,14 @@ export function withValue(fields: Fields, fill: Json, path: string, value: Json)
     if (name === undefined) return value;
     if (Array.isArray(here) || field?.kind === 'list') {
       const all = Array.isArray(here) ? (here as readonly Json[]) : [];
+      const entry = field?.kind === 'list' ? field.of : undefined;
       const n = entryIn(all, name);
       if (n < 0) throw new No('gone', `There is no entry “${name.slice(0, 24)}” in it.`);
-      return all.map((one, i) => (i === n ? into(field?.of as Field | undefined, one, rest) : one));
+      return all.map((one, i) => (i === n ? into(entry, one, rest) : one));
     }
     const had: Obj = isPlainObject(here) && !isFrom(here) ? here : {};
     const below =
-      field?.fields && Object.hasOwn(field.fields, name) ? field.fields[name] : undefined;
+      field?.kind === 'group' && Object.hasOwn(field.fields, name) ? field.fields[name] : undefined;
     return { ...had, [name]: into(below, had[name], rest) };
   };
   return into({ kind: 'group', fields } as Field, fill, path ? path.split('/') : []);

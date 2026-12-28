@@ -1,9 +1,9 @@
+import { clean, type ElementRecord, ownRecords } from '@hrizzup/page';
 import type { Band, Look, Page, Thing } from '../page.ts';
-import type { Made, Shelf } from '../shelf.ts';
-import { ownRecords } from './own.ts';
+import type { Shelf } from '../record.ts';
 
 /** A few records in the shape `@hrizzup/shelf` gives, made up for the tests. */
-const made: readonly Made[] = [
+const made: readonly ElementRecord[] = [
   {
     key: 'example/board',
     version: 3,
@@ -46,6 +46,7 @@ const made: readonly Made[] = [
     recipes: [
       {
         as: 'board',
+        map: { name: 'name', left: 'count' },
         to: 'board',
         takes: 'list',
         least: 2,
@@ -70,7 +71,6 @@ const made: readonly Made[] = [
     about: ['fill.under'],
     remix: 'all',
     kind: 'picture',
-    tone: ['messy', 'night'],
     size: { half: true, narrow: 1.1 },
   },
   {
@@ -91,7 +91,12 @@ const made: readonly Made[] = [
     look: {},
     starts: ['tickets'],
     about: ['fill.tickets.*.who'],
-    recipes: [{ as: 'tickets', to: 'tickets', takes: 'list', least: 2, most: 12, needs: ['when'] }],
+    recipes: [
+      {
+        ...{ as: 'tickets', to: 'tickets', takes: 'list', least: 2, most: 12, needs: ['when'] },
+        map: { who: 'name', day: 'when' },
+      },
+    ],
     remix: 'all',
     size: { page: true, narrow: 0.6 },
   },
@@ -120,12 +125,12 @@ const made: readonly Made[] = [
   },
 ];
 
-const all = new Map<string, Made>([
-  ...Object.entries(ownRecords as unknown as Record<string, Made>),
+const all = new Map<string, ElementRecord>([
+  ...Object.entries(ownRecords),
   ...made.map((one) => [one.key, one] as const),
 ]);
-export const shelf: Shelf & { all(): Made[] } = {
-  get: (key) => all.get(key),
+export const shelf: Shelf & { all(): ElementRecord[] } = {
+  get: (key) => made.find((one) => one.key === key),
   all: () => made.slice(),
 };
 
@@ -163,7 +168,7 @@ const thing = (
 });
 
 /** An example bakery: a title, some words, the menu on a slate, a photo, hours. */
-export const bakery: Page = {
+export const bakery: Page = clean({
   v: 2,
   kind: 'business',
   name: 'Example Bakery',
@@ -179,7 +184,13 @@ export const bakery: Page = {
       name: 'Bread',
       items: [
         { id: 'i_rye', name: 'Rye', price: '90', count: 6 },
-        { id: 'i_white', name: 'White loaf', price: '70', count: 11, picture: 'f_whiteloaf1' },
+        {
+          id: 'i_white',
+          name: 'White loaf',
+          price: '70',
+          count: 11,
+          picture: 'f_whiteloaf1000000',
+        },
         { id: 'i_seeds', name: 'Seven seeds', price: '110', note: 'Saturdays only' },
       ],
     },
@@ -193,12 +204,15 @@ export const bakery: Page = {
     band('b_story', { room: 'r_story' }),
   ],
   things: [
-    thing('t_title', 'b_top', 'own/title', { text: { $from: 'name' }, under: { $from: 'line' } }),
-    thing('t_words', 'b_top', 'own/words', {
+    thing('t_title000', 'b_top', 'own/title', {
+      text: { $from: 'name' },
+      under: { $from: 'line' },
+    }),
+    thing('t_words000', 'b_top', 'own/words', {
       text: 'We bake what we would eat ourselves, and we stop when it is gone.',
     }),
     thing(
-      't_menu',
+      't_menu0000',
       'b_menu',
       'example/board',
       {
@@ -207,15 +221,18 @@ export const bakery: Page = {
       },
       { from: { by: 'example' } },
     ),
-    thing('t_photo', 'b_foot', 'own/picture', { picture: 'f_ovendoor22', says: 'The oven door' }),
-    thing('t_hours', 'b_foot', 'own/facts', {}),
-    thing('t_story', 'b_story', 'own/words', { text: 'It began with one oven.' }),
+    thing('t_photo000', 'b_foot', 'own/picture', {
+      picture: 'f_ovendoor22000000',
+      says: 'The oven door',
+    }),
+    thing('t_hours000', 'b_foot', 'own/facts', {}),
+    thing('t_story000', 'b_story', 'own/words', { text: 'It began with one oven.' }),
   ],
   open: true,
-};
+});
 
 /** An example musician: things lie loose, dates, a song, a drawing. */
-export const musician: Page = {
+export const musician: Page = clean({
   v: 2,
   kind: 'person',
   name: 'Example Player',
@@ -227,7 +244,7 @@ export const musician: Page = {
       link: 'https://example.com/song',
       title: 'Example Song',
       by: 'Example Player',
-      cover: 'f_coverone1',
+      cover: 'f_coverone10000000',
     },
   },
   lists: [
@@ -255,17 +272,17 @@ export const musician: Page = {
   ],
   things: [
     thing(
-      't_name',
+      't_name0000',
       'b_wall',
       'own/title',
       { text: { $from: 'name' } },
       { at: { phone: { x: 24, y: 20, w: 330, h: 97, r: -2 } } },
     ),
     thing(
-      't_cut',
+      't_cut00000',
       'b_wall',
       'own/cut',
-      { picture: 'f_guitarcut' },
+      { picture: 'f_guitarcut0000000' },
       {
         at: {
           phone: { x: 60, y: 140, w: 270, h: 270, r: 4 },
@@ -274,29 +291,29 @@ export const musician: Page = {
       },
     ),
     thing(
-      't_song',
+      't_song0000',
       'b_wall',
       'own/player',
       { $from: 'facts/song' },
       { at: { phone: { x: 30, y: 430, w: 300, h: 150, r: 0 } } },
     ),
-    thing('t_dates', 'b_dates', 'example/dates', {
+    thing('t_dates000', 'b_dates', 'example/dates', {
       tickets: { $from: 'lists/l_dates', as: 'tickets' },
     }),
-    thing('t_links', 'b_more', 'own/links', { links: { $from: 'facts/links' } }),
-    thing('t_pics', 'b_more', 'own/pictures', {
+    thing('t_links000', 'b_more', 'own/links', { links: { $from: 'facts/links' } }),
+    thing('t_pics0000', 'b_more', 'own/pictures', {
       pictures: [
-        { id: 'p1', picture: 'f_stageone1', says: 'Loud' },
-        { id: 'p2', picture: 'f_stagetwo2' },
+        { id: 'p1', picture: 'f_stageone10000000', says: 'Loud' },
+        { id: 'p2', picture: 'f_stagetwo20000000' },
       ],
     }),
-    thing('t_core', 'b_more', 'core/release', { title: 'Example Song' }),
+    thing('t_core0000', 'b_more', 'core/release', { title: 'Example Song' }),
   ],
   open: true,
-};
+});
 
 /** A page that has only just begun. */
-export const empty: Page = {
+export const empty: Page = clean({
   v: 2,
   kind: 'person',
   name: 'Example',
@@ -308,4 +325,4 @@ export const empty: Page = {
   bands: [],
   things: [],
   open: false,
-};
+});

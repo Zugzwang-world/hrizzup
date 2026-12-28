@@ -168,7 +168,7 @@ describe('a look with its dials turned', () => {
     const now = dress(LOOK);
     expect([now.ground, now.paper, now.ink, now.accent, now.second]).toEqual(LOOK.colours);
     expect([now.jump, now.wear, now.night]).toEqual([1, 0, 0]);
-    expect([lean(now, 't_abc'), straight(now)]).toEqual([0, 1]);
+    expect([lean(now, 't_abc00000'), straight(now)]).toEqual([0, 1]);
   });
 
   it('gets darker with the clock only where the page was light', () => {
@@ -182,13 +182,13 @@ describe('a look with its dials turned', () => {
 
   it('adds a thing’s own dials to the page’s', () => {
     const loose = { ...LOOK, dials: { ...LOOK.dials, messy: 100 } };
-    expect(Math.abs(lean(dress(loose), 't_abc'))).toBeGreaterThan(1);
+    expect(Math.abs(lean(dress(loose), 't_abc00000'))).toBeGreaterThan(1);
     // the page is loose and this one thing straight: together that is as it was made
     const both = dress(loose, { tone: { messy: 0 } });
-    expect([lean(both, 't_abc'), straight(both)]).toEqual([0, 1]);
+    expect([lean(both, 't_abc00000'), straight(both)]).toEqual([0, 1]);
     // straight takes the maker's own angle away
     const stiff = dress({ ...LOOK, dials: { ...LOOK.dials, messy: 0 } });
-    expect([lean(stiff, 't_abc'), straight(stiff)]).toEqual([0, 0]);
+    expect([lean(stiff, 't_abc00000'), straight(stiff)]).toEqual([0, 0]);
   });
 
   it('never leans so far that it leaves the page', () => {
@@ -216,6 +216,14 @@ describe('one layer of somebody’s look', () => {
       for (const op of ops) expect(op).toMatchObject({ do: 'set', at: `look/${layer}` });
     }
     expect(lay({ look: LOOK } satisfies Pick<Page, 'look'>, 'hand', theirs).ops).toEqual([]);
+  });
+
+  it('is the same layer when a database gives its keys back in another order', () => {
+    const ground = { sort: 'wood', is: 'oak', scale: 120 } as const;
+    const back = { scale: 120, is: 'oak', sort: 'wood' } as const;
+    expect(lay({ look: { ...theirs, ground } }, 'ground', { ...theirs, ground: back }).ops).toEqual(
+      [],
+    );
   });
 
   it('never takes their photograph: only its colours', () => {

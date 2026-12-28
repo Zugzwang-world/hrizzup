@@ -26,6 +26,11 @@ const said = z
   .min(2)
   .max(600)
   .describe('The person’s own words this comes from, copied as they said them. Never made up.');
+const known = said
+  .optional()
+  .describe(
+    'For what only they know (a day, a number, an entry, the page’s line): their own words',
+  );
 const says = z
   .string()
   .max(80)
@@ -88,7 +93,7 @@ export const SHAPES = {
         .string()
         .min(3)
         .max(80)
-        .describe('An element from the shelf, like "breadys-bakery/eleven-left"'),
+        .describe('An element from the shelf, like "small/eleven-left"'),
       where: where.optional(),
       fill: named.optional().describe('Its words, pictures and lists, by the names in its record'),
       look: named.optional().describe('Its own settings, by the names in its record'),
@@ -97,6 +102,7 @@ export const SHAPES = {
         .max(80)
         .optional()
         .describe('What to pour into it: a list (l_…) or a photo (f_…)'),
+      said: known,
       says,
     })
     .describe('Puts an element from the shelf on the page'),
@@ -117,6 +123,7 @@ export const SHAPES = {
         .max(80)
         .optional()
         .describe('For a list: which one (l_…). For a picture: f_…'),
+      said: known,
       says,
     })
     .describe(
@@ -132,7 +139,7 @@ export const SHAPES = {
         .optional()
         .describe('Which of its fields. Left out: its main words. "back" is what stands behind it'),
       to: value.describe('The new words, or for another field its new value'),
-      said: said.optional().describe('Only for a price or a name in an entry: their own words'),
+      said: known,
       says,
     })
     .describe('Changes words, or any other field of one thing'),
@@ -147,6 +154,7 @@ export const SHAPES = {
         .describe('What it becomes: an element’s key or one of the own things'),
       fill: named.optional(),
       look: named.optional(),
+      said: known,
       says,
     })
     .describe('Makes it something else and keeps what it holds: words, pictures, list'),
@@ -208,7 +216,7 @@ export const SHAPES = {
       wide: z.number().int().min(2).max(4).optional().describe('Columns on a laptop'),
       air: z.enum(['close', 'normal', 'far']).optional().describe('Room around things'),
       edge: z.enum(['page', 'window']).optional().describe('window: out to the edge of the screen'),
-      ground: ground.optional(),
+      ground: ground.optional().describe('What this part lies on, or "none" for the page’s own'),
       title: z.string().max(120).optional(),
       where: where.optional(),
       with: z
@@ -428,6 +436,14 @@ const FIELDS_TOO: Readonly<Record<string, string>> = {
 const isObject = (one: unknown): one is Record<string, unknown> =>
   typeof one === 'object' && one !== null && !Array.isArray(one);
 
+const readJson = (text: string): unknown => {
+  try {
+    return JSON.parse(text);
+  } catch {
+    return undefined;
+  }
+};
+
 /** Rights the small things people's AIs get wrong, before anything is checked. What it can't make out stays as it is. */
 export function tidy(raw: unknown): unknown {
   if (!isObject(raw)) return raw;
@@ -468,6 +484,18 @@ export function tidy(raw: unknown): unknown {
     else one.what = one.what.replace(/^own\//, '');
   }
   if (one.do === 'words' && one.to === undefined && one.text !== undefined) one.to = one.text;
+  // apps that can't take free names send [{"field":"size","to":"big"}] for {"size":"big"}
+  for (const name of ['fill', 'look', 'set']) {
+    const pairs = one[name];
+    if (!Array.isArray(pairs) || !pairs.length) continue;
+    if (!pairs.every((pair) => isObject(pair) && typeof pair.field === 'string')) continue;
+    one[name] = Object.fromEntries(
+      pairs.map((pair) => [pair.field, 'to' in pair ? pair.to : pair.value]),
+    );
+  }
+  // … and an object as words: "{\"to\":\"https://…\"}"
+  if (one.do === 'fact' && typeof one.to === 'string' && one.to.trim().startsWith('{'))
+    one.to = readJson(one.to) ?? one.to;
   if (one.do === 'light' && typeof one.light === 'string' && one.to === undefined)
     one.to = one.light;
   for (const name of ['night', 'messy', 'loud', 'worn', 'wide', 'tall']) {

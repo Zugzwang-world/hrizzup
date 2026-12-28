@@ -1,5 +1,5 @@
-import { holds } from './carry.ts';
 import { type Desk, MOST, No } from './desk.ts';
+import { holds } from './holds.ts';
 import { type Done, type MovesAs, mayRebuild, needed, recordFor, short, thingOf } from './means.ts';
 import { nameOfThing, whatIs, whatThere } from './names.ts';
 import type { Json, Thing } from './page.ts';
@@ -27,7 +27,7 @@ export function piece(desk: Desk, one: MoveOf<'piece'>): Done {
     'list' in found
       ? [found.list]
       : desk.page.lists.filter((l) => has.some((bit) => bit.sort === 'list' && bit.value === l.id));
-  const take = one.take?.trim() ?? '';
+  const take = one.take?.trim().replace(/^files\//, '') ?? '';
   const place = (id: string) => {
     const where =
       whereOf(one.where) ?? (thing ? { by: 'below' as const, what: thing.id } : undefined);
@@ -38,11 +38,39 @@ export function piece(desk: Desk, one: MoveOf<'piece'>): Done {
     const record = recordFor(desk, is);
     return place(newThing(desk, record, fill, {}, from?.from ? { from: from.from } : {}));
   };
+  // one certain photo, by itself, by its entry or by the line under it: with that line, out of the album or the list it lies in
+  const isPhoto = /^f_\w+$/.test(take);
+  const photos = has.filter((bit) => bit.sort === 'picture');
+  const entryOf = (path: string) => path.replace(/[^/]+$/, '');
+  const like = take.toLowerCase();
+  const nth = /^(?:the )?(?:photo|picture) (?:number )?(\d{1,2})$/.exec(like)?.[1];
+  const line =
+    photos.length > 1 && like.length > 1
+      ? has.find(
+          (bit) =>
+            bit.sort === 'words' &&
+            bit.path.includes('/') &&
+            bit.value.toLowerCase().includes(like),
+        )
+      : undefined;
+  const photo = take
+    ? (photos.find((bit) => bit.value === take || entryOf(bit.path).endsWith(`/${take}/`)) ??
+      (nth ? photos[Number(nth) - 1] : undefined) ??
+      (line && photos.find((bit) => entryOf(bit.path) === entryOf(line.path))))
+    : undefined;
+  if (photo) {
+    const entry = entryOf(photo.path);
+    const beside = (name: string) =>
+      has.find((bit) => entry !== '' && bit.path === entry + name && bit.sort === 'words')?.value;
+    const [says, alt] = [beside('says'), beside('alt')];
+    const fill = { picture: photo.value, ...(says ? { says } : {}), ...(alt ? { alt } : {}) };
+    const id = own('own/picture', fill, thing);
+    return { says: 'Gave the photo a place of its own', made: [id], on: id };
+  }
   for (const l of lists) {
-    const like = take.toLowerCase();
     if (!take || /^(picture|photo|words)$/.test(like)) continue;
     const item =
-      l.items.find((i) => i.id === take) ??
+      l.items.find((i) => i.id === take || (isPhoto && i.picture === take)) ??
       l.items.find((i) => i.name.toLowerCase() === like) ??
       l.items.find((i) => i.name.toLowerCase().includes(like));
     if (!item) continue;
@@ -79,6 +107,8 @@ export function piece(desk: Desk, one: MoveOf<'piece'>): Done {
         .join(', ')}.`,
     );
   }
+  if (isPhoto || nth)
+    throw new No('gone', 'That photo isn’t in it. Leave "take" out, or say "picture".');
   const picture =
     has.find((bit) => bit.sort === 'picture')?.value ??
     lists.flatMap((l) => l.items.flatMap((i) => i.picture ?? []))[0];
@@ -90,7 +120,7 @@ export function piece(desk: Desk, one: MoveOf<'piece'>): Done {
         bit.path === take ||
         bit.value.toLowerCase().includes(take.toLowerCase())),
   );
-  if (picture && !/^words$/i.test(take) && !(take && text && !/^(picture|photo)$/i.test(take))) {
+  if (picture && (!take || /^(the )?(picture|photo)$/i.test(take))) {
     const id = own('own/picture', { picture }, thing);
     return { says: 'Gave the photo a place of its own', made: [id], on: id };
   }

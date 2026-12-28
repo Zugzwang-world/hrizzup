@@ -1,14 +1,14 @@
+import type { ElementRecord } from '@hrizzup/page';
 import { type Desk, MOST, No } from './desk.ts';
 import { allFrom } from './fill.ts';
 import { type Done, listOf, type MovesAs, needed, orSay, short, theirs, told } from './means.ts';
 import type { Item, Json, List } from './page.ts';
 import { settleAll } from './settle.ts';
-import type { Made } from './shelf.ts';
 import { put } from './things.ts';
 import type { MoveOf } from './vocabulary.ts';
 
 type Entry = NonNullable<MoveOf<'list'>['add']>[number];
-const ENTRY: Record<keyof Omit<Item, 'id' | 'sound'>, Made['fill'][string]> = {
+const ENTRY: Record<keyof Omit<Item, 'id' | 'sound'>, ElementRecord['fill'][string]> = {
   name: { kind: 'text', max: 120 },
   note: { kind: 'text', max: 300 },
   price: { kind: 'text', max: 24 },

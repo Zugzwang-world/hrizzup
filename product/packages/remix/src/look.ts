@@ -1,3 +1,4 @@
+import { same } from '@hrizzup/page';
 import type { Five, GroundSort, Json, Light, Look, Move, Op, Page, TextFace, Tie } from './page.ts';
 
 type Named = {
@@ -121,8 +122,7 @@ export function lay(page: Pick<Page, 'look'>, layer: Layer, from: Look, says?: s
     return lay(page, 'colours', from, says);
   }
   const to = from[layer];
-  if (JSON.stringify(to) === JSON.stringify(page.look[layer]))
-    return { ops: [], says: says ?? SAID[layer] };
+  if (same(to, page.look[layer])) return { ops: [], says: says ?? SAID[layer] };
   const ops: Op[] = [{ do: 'set', at: `look/${layer}`, to: structuredClone(to) as Json }];
   if (layer === 'colours') ops.push(...ownInk(page.look));
   return { ops, says: says ?? SAID[layer] };
