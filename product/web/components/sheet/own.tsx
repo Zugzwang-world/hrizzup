@@ -1,7 +1,6 @@
 import type { Facts, FileFacts, Page, Thing } from '@hrizzup/page';
 import type { Dressed } from '@hrizzup/remix';
-import type { CSSProperties, ReactNode } from 'react';
-import { Letters, lettersOf } from '@/components/remix/letters.tsx';
+import { type CSSProperties, lazy, type ReactNode, Suspense } from 'react';
 import { dayLine, weekLines } from './hours.ts';
 import { curve, PEN } from './ink.ts';
 import { Large } from './large.tsx';
@@ -61,6 +60,9 @@ function Field({ as: Tag, at, text, ask, mode, className, style }: FieldProps) {
   );
 }
 
+// Plain type needs none of it, so it comes only with a page whose titles are made.
+const Made = lazy(() => import('./made.tsx'));
+
 const longest = (text: string): number =>
   Math.max(1, ...text.split(/\s+/).map((word) => [...word].length));
 
@@ -74,11 +76,15 @@ function Title({ thing, page, fill, look, mode, top, dressed }: OwnProps) {
   const made = text !== '' && (page.look.letters?.way ?? 'plain') !== 'plain';
   const as = top ? 'h1' : 'h2';
   const seed = [...thing.id].reduce((sum, letter) => (sum * 31 + letter.charCodeAt(0)) % 9973, 7);
-  const drawing = made ? { ...lettersOf(page.look, dressed), text, size, align, seed } : null;
+  const draw = (Tag: 'h1' | 'h2' | 'span') => (
+    <Suspense fallback={<Tag dir="auto">{text}</Tag>}>
+      <Made look={page.look} {...{ dressed, text, size, align, seed }} as={Tag} />
+    </Suspense>
+  );
   return (
     <hgroup className={`hz-title hz-size-${size}`} data-align={align} data-made={made || undefined}>
-      {drawing && mode !== 'edit' ? (
-        <Letters {...drawing} as={as} />
+      {made && mode !== 'edit' ? (
+        draw(as)
       ) : (
         <Field
           as={as}
@@ -90,9 +96,9 @@ function Title({ thing, page, fill, look, mode, top, dressed }: OwnProps) {
         />
       )}
       {/* In the studio the drawing lies over the words, and gives way while they are typed. */}
-      {drawing && mode === 'edit' ? (
+      {made && mode === 'edit' ? (
         <div className="hz-drawn" aria-hidden="true">
-          <Letters {...drawing} as="span" />
+          {draw('span')}
         </div>
       ) : null}
       {fill.text('under') ? (

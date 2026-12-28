@@ -198,35 +198,44 @@ describe('any page at all', () => {
         ])
       : [];
 
-  it('two hundred strange pages, changed at random, give fixed words and small numbers', () => {
-    let changes = 0;
-    for (let seed = 0; seed < 200; seed += 1) {
-      const r = random(seed);
-      const first = randomPage(r);
-      const diary = new Diary(first as unknown as PageLike, carry);
-      const who = [HAND, IDEA, AI];
-      for (let i = 0; i < 12; i += 1) {
-        const op = randomOp(r, diary.page as unknown as Page);
-        // The builder keeps no page that isn't one.
-        const { page } = apply(diary.page as unknown as Page, [op]);
-        if (!pageSchema.safeParse(page).success) continue;
-        changes += 1;
-        diary.do(r.one(who), [op as Op]);
-        if (i % 4 === 3) diary.undo(r.whole(2, diary.steps.length));
+  // Two hundred of them, in five groups, so that none nears the time a test may take on a busy machine.
+  it.each([0, 40, 80, 120, 160])(
+    'strange pages, changed at random, give fixed words and small numbers, from number %i on',
+    (from) => {
+      let changes = 0;
+      for (let seed = from; seed < from + 40; seed += 1) {
+        const r = random(seed);
+        const first = randomPage(r);
+        const diary = new Diary(first as unknown as PageLike, carry);
+        const who = [HAND, IDEA, AI];
+        for (let i = 0; i < 12; i += 1) {
+          const op = randomOp(r, diary.page as unknown as Page);
+          // The builder keeps no page that isn't one.
+          const { page } = apply(diary.page as unknown as Page, [op]);
+          if (!pageSchema.safeParse(page).success) continue;
+          changes += 1;
+          diary.do(r.one(who), [op as Op]);
+          if (i % 4 === 3) diary.undo(r.whole(2, diary.steps.length));
+        }
+        const { page, steps } = diary;
+        const one = digest(asShown(page), {
+          whole: page,
+          steps,
+          mine: r.whole(0, 5),
+          shelf: SHELF,
+        });
+        for (const word of wordsIn(one)) {
+          if (typeof word === 'string') expect(DIGEST_WORDS).toContain(word);
+          else expect(Number.isInteger(word) && word >= 0 && word <= 999, String(word)).toBe(true);
+        }
+        for (const key of keysIn(one)) expect(DIGEST_KEYS).toContain(key);
+        expect(one.bands.length).toBeGreaterThan(Math.max(-1, ...one.things.map((t) => t.band)));
+        for (const lies of one.bands.keys())
+          expect(one.things.some((thing) => thing.band === lies)).toBe(true);
       }
-      const { page, steps } = diary;
-      const one = digest(asShown(page), { whole: page, steps, mine: r.whole(0, 5), shelf: SHELF });
-      for (const word of wordsIn(one)) {
-        if (typeof word === 'string') expect(DIGEST_WORDS).toContain(word);
-        else expect(Number.isInteger(word) && word >= 0 && word <= 999, String(word)).toBe(true);
-      }
-      for (const key of keysIn(one)) expect(DIGEST_KEYS).toContain(key);
-      expect(one.bands.length).toBeGreaterThan(Math.max(-1, ...one.things.map((t) => t.band)));
-      for (const lies of one.bands.keys())
-        expect(one.things.some((thing) => thing.band === lies)).toBe(true);
-    }
-    expect(changes).toBeGreaterThan(500);
-  });
+      expect(changes).toBeGreaterThan(100);
+    },
+  );
 
   it('a page with nothing on it, and one with more than we count', () => {
     const empty = new Maker('non', { kind: 'person', name: 'Nobody' }).page;

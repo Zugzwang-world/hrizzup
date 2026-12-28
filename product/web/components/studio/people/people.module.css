@@ -1,0 +1,450 @@
+/* Messages, people met, gifts, my pages: calm columns, one thing under another. */
+
+.all {
+  display: flex;
+  min-height: 100dvh;
+  flex-direction: column;
+}
+
+.head {
+  position: sticky;
+  z-index: 30;
+  top: 0;
+  display: flex;
+  min-height: 56px;
+  align-items: center;
+  gap: 4px;
+  padding: calc(env(safe-area-inset-top, 0px) + 4px) 4px 4px;
+  border-bottom: 1px solid var(--line);
+  background: var(--floor);
+}
+
+.head h1 {
+  min-width: 0;
+  flex: 1 1 auto;
+  margin: 0;
+  font-size: 1.0625rem;
+  font-weight: 600;
+  line-height: 1.3;
+  overflow-wrap: anywhere;
+}
+
+.main {
+  display: grid;
+  width: 100%;
+  max-width: 560px;
+  flex: 1 0 auto;
+  align-content: start;
+  margin: 0 auto;
+  padding: 32px var(--side) 72px;
+  gap: 32px;
+}
+
+.main[data-wide] {
+  max-width: 64rem;
+}
+
+.main > * {
+  min-width: 0;
+}
+
+.main form,
+.ready,
+.keep {
+  display: grid;
+  gap: 24px;
+}
+
+.ready h2,
+.ready p,
+.keep h3,
+.keep p {
+  margin: 0;
+}
+
+.ready h2,
+.keep h3 {
+  font-size: 1.375rem;
+  line-height: 1.2;
+}
+
+.address {
+  overflow-wrap: anywhere;
+  font-size: 1.0625rem;
+  font-weight: 600;
+}
+
+.acts {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: 8px;
+}
+
+.quiet.quiet {
+  margin: 0;
+  color: var(--soft);
+  font-size: 0.9375rem;
+}
+
+/* Messages */
+
+.pile,
+.pages,
+.met ul {
+  margin: 0;
+  padding: 0;
+  list-style: none;
+}
+
+.pile > li + li {
+  margin-top: 40px;
+  padding-top: 40px;
+  border-top: 1px solid var(--line);
+}
+
+.card {
+  display: grid;
+  min-width: 0;
+  gap: 16px;
+}
+
+.card header {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: baseline;
+  gap: 4px 12px;
+}
+
+.card h2 {
+  min-width: 0;
+  margin: 0;
+  overflow-wrap: anywhere;
+  font-size: 1.375rem;
+  font-weight: 700;
+  line-height: 1.2;
+}
+
+.card header > small {
+  margin-left: auto;
+}
+
+.card small,
+.met small,
+.pages small {
+  color: var(--faint);
+  font-size: 0.875rem;
+}
+
+.card p,
+.met p {
+  margin: 0;
+  overflow-wrap: anywhere;
+}
+
+.card ol {
+  display: grid;
+  margin: 0;
+  padding: 0;
+  gap: 16px;
+  list-style: none;
+}
+
+.card ol li {
+  display: grid;
+  gap: 2px;
+}
+
+.card ol li[data-mine] {
+  padding-left: 16px;
+  border-left: 2px solid var(--line);
+  color: var(--soft);
+}
+
+.words {
+  white-space: pre-line;
+}
+
+.words button {
+  display: inline;
+  padding: 0;
+  border: 0;
+  background: none;
+  color: inherit;
+  font: inherit;
+  text-align: left;
+  text-decoration: underline;
+  text-underline-offset: 0.2em;
+  overflow-wrap: anywhere;
+  cursor: pointer;
+}
+
+.ways {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  column-gap: 20px;
+}
+
+.ways a {
+  display: inline-flex;
+  min-height: 48px;
+  align-items: center;
+  overflow-wrap: anywhere;
+  text-underline-offset: 0.2em;
+}
+
+/* People met */
+
+.met {
+  display: grid;
+  gap: 40px;
+}
+
+.met article {
+  padding-bottom: 32px;
+  border-bottom: 1px solid var(--line);
+}
+
+.met summary {
+  min-height: 48px;
+  padding-block: 12px;
+  font-weight: 600;
+  cursor: pointer;
+}
+
+.met li {
+  display: grid;
+  padding: 16px 0;
+  border-top: 1px solid var(--line);
+  gap: 6px;
+}
+
+.lead {
+  max-width: 34rem;
+  margin: 0 0 18px;
+  color: var(--soft);
+}
+
+/* My code: white, because somebody else's phone has to read it */
+
+.code {
+  display: flex;
+  min-height: 100dvh;
+  flex-direction: column;
+  padding: calc(env(safe-area-inset-top, 0px) + 4px) 4px 24px;
+  background: #ffffff;
+  color: #121211;
+
+  --ink: #121211;
+  --floor: #ffffff;
+  --bench: #ffffff;
+  --tray: #f1efe8;
+  --paper: #121211;
+  --soft: #4a4840;
+  --faint: #6b685e;
+  --line: #d9d6cb;
+}
+
+.code > button {
+  align-self: start;
+}
+
+.code main {
+  display: grid;
+  width: min(100%, 27rem, 100dvh - 18rem);
+  min-width: min(100%, 17rem);
+  flex: 1 0 auto;
+  align-content: safe center;
+  justify-items: center;
+  margin: 0 auto;
+  /* The letters of a large name stand a little above their own line. */
+  padding: 12px 12px 0;
+  text-align: center;
+  gap: 16px;
+}
+
+.code h1 {
+  margin: 0;
+  overflow-wrap: anywhere;
+  font-size: 2rem;
+  font-weight: 700;
+  line-height: 1.1;
+}
+
+.code main svg[role="img"] {
+  width: 100%;
+  height: auto;
+  aspect-ratio: 1;
+}
+
+.square {
+  display: block;
+  width: 100%;
+  background: var(--tray);
+  aspect-ratio: 1;
+}
+.code main > div:has(.square) {
+  width: 100%;
+}
+
+.code p {
+  max-width: 24rem;
+  margin: 0;
+}
+
+.code .acts {
+  justify-content: center;
+}
+
+/* After scanning a code */
+
+.meet {
+  display: grid;
+  max-width: 34rem;
+  align-content: start;
+  margin: 0 auto;
+  padding: 24px var(--side) 72px;
+  gap: 32px;
+}
+
+.meet h1 {
+  margin: 0;
+  overflow-wrap: anywhere;
+  font-size: 2rem;
+  font-weight: 700;
+  line-height: 1.1;
+}
+
+.meet form,
+.left {
+  display: grid;
+  gap: 24px;
+}
+
+.left {
+  justify-items: start;
+}
+
+.left p {
+  margin: 0;
+}
+
+.whose {
+  display: flex;
+  align-items: center;
+  color: var(--ink);
+  text-decoration: none;
+  gap: 16px;
+}
+
+.whose > span:first-child {
+  flex: none;
+}
+
+.whose > span:last-child {
+  display: grid;
+  min-width: 0;
+  overflow-wrap: anywhere;
+}
+
+.whose strong {
+  font-size: 1.375rem;
+  line-height: 1.2;
+}
+
+.whose small {
+  color: var(--soft);
+  font-size: 0.9375rem;
+}
+
+.two {
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(min(100%, 11rem), 1fr));
+  gap: 24px 16px;
+}
+
+/* A gift */
+
+.closedSmall {
+  width: min(100%, 15rem);
+  aspect-ratio: 3 / 4;
+  justify-self: center;
+  overflow: hidden;
+  font-size: 0.8125rem;
+}
+
+.gift {
+  position: relative;
+  min-height: 100dvh;
+}
+
+.whole,
+.halves {
+  position: fixed;
+  z-index: 40;
+  overflow: hidden;
+  inset: 0;
+}
+
+.whole {
+  overflow: auto;
+}
+
+.halves > div {
+  position: absolute;
+  inset: 0;
+}
+
+.halves > div:first-child {
+  clip-path: inset(0 50% 0 0);
+}
+
+.halves > div:last-child {
+  clip-path: inset(0 0 0 50%);
+}
+
+.giftActs {
+  position: sticky;
+  z-index: 20;
+  bottom: 0;
+  display: flex;
+  justify-content: center;
+  padding: 12px var(--side) calc(12px + env(safe-area-inset-bottom, 0px));
+  border-top: 1px solid var(--line);
+  background: var(--floor);
+  gap: 8px;
+}
+
+/* My pages */
+
+.pages a {
+  display: grid;
+  min-height: 72px;
+  align-content: center;
+  padding: 12px 8px;
+  border-bottom: 1px solid var(--line);
+  color: var(--ink);
+  text-decoration: none;
+  gap: 2px;
+}
+
+.pages li:first-child a {
+  border-top: 1px solid var(--line);
+}
+
+.pages span {
+  color: var(--soft);
+  font-size: 0.9375rem;
+  overflow-wrap: anywhere;
+}
+
+.pages b {
+  overflow-wrap: anywhere;
+}
+
+@media (hover: hover) {
+  .pages a:hover {
+    background: var(--tray);
+  }
+}

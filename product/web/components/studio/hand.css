@@ -1,0 +1,132 @@
+/* The thing in the hand: a print of it, right under the finger. It hangs on the document itself, outside of the studio. */
+
+/* It covers the window and cuts at its edge: a fixed thing that reaches over the edge makes a phone zoom out. */
+.hz-hand {
+  position: fixed;
+  z-index: 50;
+  overflow: hidden;
+  contain: strict;
+  pointer-events: none;
+  inset: 0;
+}
+
+.hz-hand-sheet.hz-hand-sheet {
+  min-height: 0;
+  overflow: visible;
+  background: none;
+  will-change: transform;
+}
+
+.hz-hand-band.hz-hand-band {
+  padding: 0;
+  background: none;
+}
+
+.hz-hand-band > * {
+  transition: scale 140ms cubic-bezier(0.2, 0.8, 0.2, 1);
+}
+
+/* Bare words bring the page's own ground along, so they can be read over whatever they pass. */
+.hz-hand-band > [data-bare] {
+  background: var(--on);
+  box-shadow: 0 0 0 10px var(--on);
+  outline: 1px solid var(--hair);
+  outline-offset: 10px;
+}
+
+.hz-hand[data-off] {
+  opacity: 0.5;
+}
+
+:root[data-holding] {
+  cursor: grabbing;
+}
+
+/* While a finger holds something, the studio's own parts go away. */
+:root[data-holding=""] [data-aside="top"] {
+  transform: translateY(-101%);
+}
+
+:root[data-holding=""] [data-aside="tools"] {
+  transform: translateY(101%);
+}
+
+@media (min-width: 900px) {
+  :root[data-holding=""] [data-aside="tools"] {
+    transform: translateX(-101%);
+  }
+}
+
+:root[data-holding] [data-aside="ring"] {
+  visibility: hidden;
+}
+
+:root[data-holding=""] [data-aside="off"] {
+  transform: none;
+}
+
+/* The page while it is being built */
+
+[data-stage] [data-typing] {
+  -webkit-user-select: text;
+  user-select: text;
+  outline: none;
+  cursor: text;
+}
+
+[data-stage] iframe {
+  pointer-events: none;
+}
+
+/* Safari pulls links and pictures out of a page by itself, and the finger's own moves stop. */
+[data-stage] a,
+[data-stage] img {
+  -webkit-user-drag: none;
+}
+
+[data-stage] [data-thing] {
+  cursor: grab;
+}
+
+[data-stage] [data-lifted] {
+  opacity: 0.22;
+}
+
+/* An empty spot says what could stand there. */
+[data-stage] [data-field][data-ask]:empty::before {
+  opacity: 0.55;
+  content: attr(data-ask);
+}
+
+[data-stage] [data-field][data-ask]:empty {
+  min-width: 1ch;
+}
+
+@media (min-width: 900px) {
+  [data-stage][data-view="phone"] .hz-sheet {
+    --screen: 780px;
+  }
+}
+
+/* A photo on its way to us: a thin line along its lower edge, as long as it has come. */
+[data-comes] {
+  position: relative;
+}
+[data-comes]::after {
+  position: absolute;
+  right: 0;
+  bottom: 0;
+  left: 0;
+  height: 3px;
+  background: #fff;
+  box-shadow: 0 0 0 1px rgb(0 0 0 / 0.35);
+  content: "";
+  transform: scaleX(var(--hz-comes, 0));
+  transform-origin: left;
+  transition: transform 200ms linear;
+}
+@media (prefers-reduced-motion: reduce) {
+  [data-comes]::after {
+    transition: none;
+  }
+}
