@@ -370,6 +370,8 @@ Never use both mechanisms together, or Vercel may send the header twice.
 
 ## G. Open questions and the founder
 
+> Superseded by [pages-t19.md](pages-t19.md): within about 3 seconds, the founder's decision of 28 December 2026.
+
 1. **"Never served stale" becomes "gone everywhere within about 2 seconds".**
    - When an owner publishes or hides something, the first visitor gets the new page within 1.5 s.
    - For up to about 2 s, a visitor reaching another part of Vercel's edge may still get the old copy once.

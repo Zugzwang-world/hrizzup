@@ -1,0 +1,27 @@
+{
+  "name": "@hrizzup/shelf",
+  "private": true,
+  "description": "The shelf: one record for every element (what a person can put in, how it can look, what it needs, every file with its hash), and how a list is poured into one. The elements' files never lie here: the server takes a file only if its hash stands in a record.",
+  "type": "module",
+  "exports": {
+    ".": "./src/index.ts",
+    "./all": "./src/all.ts",
+    "./load": "./src/load.ts",
+    "./files": "./src/files.ts",
+    "./shape": "./src/shape.ts"
+  },
+  "scripts": {
+    "typecheck": "tsc --noEmit",
+    "test": "vitest run",
+    "index": "node scripts/index.ts"
+  },
+  "dependencies": {
+    "zod": "^4.6.7"
+  },
+  "devDependencies": {
+    "@hrizzup/tsconfig": "workspace:*",
+    "@types/node": "^24.10.0",
+    "typescript": "6.0.3",
+    "vitest": "^5.0.0"
+  }
+}

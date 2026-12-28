@@ -1,0 +1,206 @@
+{
+ "key": "small/contact-sheet",
+ "version": 1,
+ "plug": 1,
+ "small": true,
+ "name": "Which one shall I hang?",
+ "says": "Your pictures as one sheet on a light box. People look through the glass and ring the one they would hang.",
+ "group": "showing work",
+ "suits": [
+  "photographer",
+  "ceramicist",
+  "wedding couple",
+  "tattooer",
+  "school art class",
+  "estate agent",
+  "village archive",
+  "dog shelter"
+ ],
+ "job": [
+  "my pictures",
+  "what I make"
+ ],
+ "kind": "paper",
+ "mood": [
+  "tidy",
+  "melancholy"
+ ],
+ "colour": [
+  "black",
+  "white",
+  "red"
+ ],
+ "goes": [
+  "pictures and drawing",
+  "sea and water",
+  "making things"
+ ],
+ "loud": "quiet",
+ "era": "1970s",
+ "does": "Look through the glass and ring the one you would hang",
+ "remix": "all",
+ "size": {
+  "narrow": 0.5,
+  "wide": 1.778,
+  "turn": 640
+ },
+ "front": {
+  "file": "index.html"
+ },
+ "still": {},
+ "fill": {
+  "words": {
+   "kind": "group",
+   "fields": {
+    "margin": {
+     "kind": "text",
+     "ask": "What would you write above your pictures?",
+     "label": "Above the pictures",
+     "from": "line",
+     "max": 30
+    },
+    "pencil": {
+     "kind": "text",
+     "ask": "What do you say to somebody who gets to choose one?",
+     "label": "To whoever chooses",
+     "max": 56,
+     "line": 24,
+     "rows": 2
+    },
+    "thanks": {
+     "kind": "text",
+     "ask": "What do you say when somebody asks for one?",
+     "label": "Your thanks",
+     "max": 48
+    },
+    "missed": {
+     "kind": "text",
+     "ask": "What did you want to photograph and didn't?",
+     "label": "The one you missed",
+     "max": 48
+    },
+    "offer": {
+     "kind": "text",
+     "ask": "What can people ask you for?",
+     "label": "What you offer",
+     "max": 18
+    }
+   }
+  },
+  "frames": {
+   "kind": "list",
+   "ask": "Which pictures would you put side by side?",
+   "label": "Your pictures",
+   "from": "photos",
+   "need": true,
+   "max": 72,
+   "of": {
+    "kind": "group",
+    "fields": {
+     "pic": {
+      "kind": "file",
+      "label": "The picture",
+      "need": true,
+      "of": "picture"
+     },
+     "title": {
+      "kind": "text",
+      "label": "A few words about it",
+      "max": 44
+     },
+     "place": {
+      "kind": "text",
+      "label": "Where was it?",
+      "max": 22
+     },
+     "date": {
+      "kind": "date",
+      "label": "When was it?"
+     }
+    }
+   }
+  }
+ },
+ "look": {
+  "swaps": {
+   "kind": "group",
+   "fields": {
+    "ink": {
+     "kind": "choice",
+     "label": "The pencil",
+     "options": [
+      {
+       "name": "red",
+       "label": "Red"
+      },
+      {
+       "name": "gold",
+       "label": "Gold"
+      }
+     ],
+     "default": "red"
+    }
+   }
+  }
+ },
+ "starts": [
+  "frames"
+ ],
+ "about": [
+  "words/margin",
+  "frames",
+  "words/missed"
+ ],
+ "bound": [],
+ "recipes": [
+  {
+   "as": "list",
+   "to": "frames",
+   "takes": "list",
+   "least": 1,
+   "most": 72,
+   "needs": [
+    "picture"
+   ],
+   "map": {
+    "pic": "picture",
+    "title": "name",
+    "place": "note",
+    "time": "when"
+   },
+   "long": {
+    "title": 44,
+    "place": 24,
+    "time": 14
+   }
+  },
+  {
+   "as": "photos",
+   "to": "frames",
+   "takes": "pictures",
+   "least": 1,
+   "most": 72,
+   "needs": [
+    "picture"
+   ],
+   "map": {
+    "pic": "picture",
+    "title": "name"
+   },
+   "long": {
+    "title": 44
+   }
+  }
+ ],
+ "adds": [
+  "rings",
+  "asks"
+ ],
+ "ideas": [
+  "a florist's week of bouquets: regulars ring the one for the shop window",
+  "a choir's concert photographs: ring yourself to be sent a copy",
+  "snapshots of flats seen while house hunting: friends ring the one to take"
+ ],
+ "why": "",
+ "bytes": 2207180
+}

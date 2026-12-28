@@ -1,0 +1,190 @@
+{
+ "key": "small/same-tiger",
+ "version": 1,
+ "plug": 1,
+ "small": true,
+ "name": "The same one, every day",
+ "says": "The same thing done again and again, one picture each time. Run a finger along the row and watch it get good.",
+ "group": "showing work",
+ "suits": [
+  "tattoo apprentice",
+  "ceramicist",
+  "gardener",
+  "house being rebuilt",
+  "figure skating club",
+  "baker",
+  "allotment society",
+  "parent"
+ ],
+ "job": [
+  "what I make",
+  "who I am"
+ ],
+ "kind": "paper",
+ "mood": [
+  "funny",
+  "proud"
+ ],
+ "colour": [
+  "yellow",
+  "blue",
+  "red"
+ ],
+ "goes": [
+  "making things",
+  "pictures and drawing",
+  "work and trade",
+  "animals"
+ ],
+ "loud": "quiet",
+ "era": "today",
+ "does": "Run along the row, from the first try to the newest",
+ "remix": "all",
+ "size": {
+  "narrow": 0.5,
+  "wide": 1.778,
+  "turn": 640
+ },
+ "front": {
+  "file": "index.html"
+ },
+ "still": {},
+ "fill": {
+  "words": {
+   "kind": "group",
+   "fields": {
+    "what": {
+     "kind": "text",
+     "ask": "What did you do again and again until you could do it?",
+     "label": "What you practised",
+     "from": "line",
+     "max": 30
+    },
+    "said": {
+     "kind": "text",
+     "ask": "What did somebody say about your newest one?",
+     "label": "Said about the newest",
+     "max": 22
+    }
+   }
+  },
+  "pictures": {
+   "kind": "group",
+   "fields": {
+    "ref": {
+     "kind": "file",
+     "ask": "What are you trying to get it to look like?",
+     "label": "What it should look like",
+     "of": "picture",
+     "shape": "3:2"
+    },
+    "next": {
+     "kind": "file",
+     "ask": "Your newest one, taken from the same spot",
+     "label": "The newest",
+     "of": "picture",
+     "shape": "3:2"
+    }
+   }
+  },
+  "days": {
+   "kind": "list",
+   "ask": "Do you have pictures of it from the first time until now?",
+   "label": "One picture each time",
+   "from": "photos",
+   "need": true,
+   "max": 366,
+   "of": {
+    "kind": "group",
+    "fields": {
+     "pic": {
+      "kind": "file",
+      "label": "The picture",
+      "need": true,
+      "of": "picture"
+     },
+     "say": {
+      "kind": "text",
+      "label": "What stands under it",
+      "max": 42
+     },
+     "line": {
+      "kind": "text",
+      "label": "What somebody said about it",
+      "max": 28
+     },
+     "back": {
+      "kind": "text",
+      "label": "What stands on the back",
+      "max": 90
+     },
+     "date": {
+      "kind": "date",
+      "label": "When was it?"
+     }
+    }
+   }
+  }
+ },
+ "look": {},
+ "starts": [
+  "days"
+ ],
+ "about": [
+  "words/what",
+  "days"
+ ],
+ "bound": [
+  "tattooing",
+  "drawing",
+  "practice"
+ ],
+ "recipes": [
+  {
+   "as": "photos",
+   "to": "days",
+   "takes": "pictures",
+   "least": 2,
+   "most": 366,
+   "needs": [
+    "picture"
+   ],
+   "map": {
+    "pic": "picture",
+    "say": "name"
+   },
+   "long": {
+    "say": 42
+   }
+  },
+  {
+   "as": "list",
+   "to": "days",
+   "takes": "list",
+   "least": 2,
+   "most": 366,
+   "needs": [
+    "picture"
+   ],
+   "map": {
+    "pic": "picture",
+    "say": "name",
+    "back": "note",
+    "when": "when"
+   },
+   "long": {
+    "say": 42,
+    "back": 90,
+    "when": 18
+   }
+  }
+ ],
+ "adds": [],
+ "ideas": [
+  "A baker's 100 loaves on the same board, the crust cut open, the teacher writing in flour.",
+  "A violinist's 90 recordings of the same four bars, drawn along to hear them improve.",
+  "A garden bed photographed from one window every week for two years."
+ ],
+ "why": "",
+ "bytes": 588593
+}

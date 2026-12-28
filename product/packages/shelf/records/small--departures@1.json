@@ -1,0 +1,329 @@
+{
+ "key": "small/departures",
+ "version": 1,
+ "plug": 1,
+ "small": true,
+ "name": "Late, but it runs",
+ "says": "A station board with flaps that turn. Whatever you have coming up stands on it, and a pressed row leaves.",
+ "group": "links and menus",
+ "suits": [
+  "band on tour",
+  "evening school",
+  "walking club",
+  "ferry office",
+  "somebody with ten links",
+  "cinema",
+  "parish with a full week"
+ ],
+ "job": [
+  "doors to my pages",
+  "right now"
+ ],
+ "kind": "machine or screen",
+ "mood": [
+  "restless",
+  "tidy"
+ ],
+ "colour": [
+  "black",
+  "yellow"
+ ],
+ "goes": [
+  "travel and roads",
+  "friends",
+  "machines and computers"
+ ],
+ "loud": "in between",
+ "era": "1970s",
+ "does": "See what is next, press a row and go there",
+ "remix": "all",
+ "size": {
+  "narrow": 0.5,
+  "wide": 1.778,
+  "turn": 560,
+  "least": 320,
+  "half": true
+ },
+ "front": {
+  "file": "index.html"
+ },
+ "still": {},
+ "fill": {
+  "words": {
+   "kind": "group",
+   "fields": {
+    "title": {
+     "kind": "text",
+     "ask": "What is painted over your board: your name, or what leaves from here?",
+     "from": "name",
+     "max": 40
+    },
+    "city": {
+     "kind": "text",
+     "ask": "Which town are you in?",
+     "from": "place",
+     "max": 16
+    },
+    "p1": {
+     "kind": "text",
+     "ask": "If your things come in three kinds, what is the first? Keep the number: 1 mine",
+     "max": 18
+    },
+    "p2": {
+     "kind": "text",
+     "ask": "And the second? 2 friends",
+     "max": 18
+    },
+    "p3": {
+     "kind": "text",
+     "ask": "And the third? 3 things I like",
+     "max": 18
+    },
+    "tape": {
+     "kind": "text",
+     "ask": "Did something change today? Two words, as you would write them on tape",
+     "max": 10
+    },
+    "note": {
+     "kind": "text",
+     "ask": "What does somebody close to you say about all this?",
+     "max": 40
+    },
+    "slip": {
+     "kind": "text",
+     "ask": "What would you tell only somebody who looks behind things?",
+     "max": 48,
+     "line": 16,
+     "rows": 3
+    },
+    "last": {
+     "kind": "text",
+     "ask": "Whose page do you look at when you should be working?",
+     "max": 40
+    },
+    "lastnote": {
+     "kind": "text",
+     "ask": "And what would you say about that one?",
+     "max": 16
+    },
+    "h_name": {
+     "kind": "text",
+     "ask": "What are they: destinations, songs, classes?",
+     "max": 14
+    },
+    "r_gone": {
+     "kind": "text",
+     "ask": "What do you say when one is over?",
+     "max": 17
+    }
+   }
+  },
+  "links": {
+   "kind": "group",
+   "fields": {
+    "last": {
+     "kind": "link",
+     "ask": "Where is that page?"
+    }
+   }
+  },
+  "trains": {
+   "kind": "list",
+   "ask": "What do you have coming up, and when?",
+   "need": true,
+   "max": 36,
+   "of": {
+    "kind": "group",
+    "fields": {
+     "name": {
+      "kind": "text",
+      "label": "What is it?",
+      "need": true,
+      "max": 60
+     },
+     "when": {
+      "kind": "text",
+      "label": "When? A time, a day, a year",
+      "max": 14
+     },
+     "reason": {
+      "kind": "text",
+      "label": "A few words about it",
+      "max": 50
+     },
+     "price": {
+      "kind": "text",
+      "label": "What does it cost?",
+      "max": 12
+     },
+     "to": {
+      "kind": "link",
+      "label": "Where does it go?"
+     },
+     "whose": {
+      "kind": "choice",
+      "label": "Which platform?",
+      "options": [
+       {
+        "name": 1,
+        "label": "1"
+       },
+       {
+        "name": 2,
+        "label": "2"
+       },
+       {
+        "name": 3,
+        "label": "3"
+       }
+      ]
+     },
+     "changed": {
+      "kind": "date",
+      "label": "Or the day it last changed"
+     },
+     "gone": {
+      "kind": "boolean",
+      "label": "Is it over?"
+     }
+    }
+   }
+  }
+ },
+ "look": {
+  "pictures": {
+   "kind": "group",
+   "fields": {
+    "board": {
+     "kind": "choice",
+     "ask": "What is your board made of?",
+     "label": "The board",
+     "options": [
+      {
+       "name": "pic/steel.webp",
+       "label": "Steel"
+      },
+      {
+       "name": "pic/planks.webp",
+       "label": "Painted planks"
+      }
+     ],
+     "default": "pic/steel.webp"
+    }
+   }
+  },
+  "swaps": {
+   "kind": "group",
+   "fields": {
+    "signs": {
+     "kind": "choice",
+     "ask": "What are the platform signs made of?",
+     "label": "The platform signs",
+     "options": [
+      {
+       "name": "pic/plate.webp",
+       "label": "Yellow enamel"
+      },
+      {
+       "name": "pic/plate-white.webp",
+       "label": "White enamel"
+      }
+     ],
+     "default": "pic/plate.webp"
+    }
+   }
+  }
+ },
+ "starts": [
+  "trains"
+ ],
+ "about": [
+  "words/title",
+  "trains"
+ ],
+ "bound": [],
+ "recipes": [
+  {
+   "as": "trains",
+   "to": "trains",
+   "takes": "list",
+   "least": 1,
+   "most": 36,
+   "map": {
+    "name": "name",
+    "when": "when",
+    "reason": "note",
+    "price": "price",
+    "to": {
+     "of": "link",
+     "else": "#"
+    },
+    "gone": "off"
+   },
+   "vary": {
+    "whose": [
+     1,
+     2,
+     3,
+     2,
+     1,
+     3
+    ]
+   },
+   "long": {
+    "name": 60,
+    "when": 14,
+    "reason": 50,
+    "price": 12
+   }
+  },
+  {
+   "as": "links",
+   "to": "trains",
+   "takes": "links",
+   "least": 1,
+   "most": 36,
+   "map": {
+    "name": "name",
+    "reason": "note",
+    "to": {
+     "of": "link",
+     "else": "#"
+    }
+   },
+   "vary": {
+    "whose": [
+     1,
+     2,
+     3,
+     2,
+     1,
+     3
+    ]
+   },
+   "set": {
+    "when": "NOW"
+   },
+   "long": {
+    "name": 60,
+    "reason": 50
+   }
+  },
+  {
+   "as": "title",
+   "to": "words/title",
+   "takes": "text",
+   "long": {
+    "title": 40
+   }
+  }
+ ],
+ "adds": [],
+ "ideas": [
+  "a flap board for a band: songs as trains, the newest one boarding",
+  "a bakery's flap board of what comes out of the oven and when",
+  "a hallway board of who is home, with flaps for in, out and asleep"
+ ],
+ "why": "",
+ "bytes": 269669
+}

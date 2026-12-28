@@ -1,0 +1,223 @@
+{
+ "key": "small/twenty-three-kilos",
+ "version": 1,
+ "plug": 1,
+ "small": true,
+ "name": "Twenty-three kilos",
+ "says": "An open suitcase on a scale. Take things out until it closes, and hang your name on the handle.",
+ "group": "right now",
+ "suits": [
+  "somebody moving abroad",
+  "hiking club",
+  "band on tour",
+  "photographer",
+  "scout group",
+  "second-hand shop",
+  "baker with a market case",
+  "midwife"
+ ],
+ "job": [
+  "what I love",
+  "right now"
+ ],
+ "kind": "box or drawer",
+ "mood": [
+  "restless",
+  "funny"
+ ],
+ "colour": [
+  "yellow",
+  "green"
+ ],
+ "goes": [
+  "travel and roads",
+  "home and family",
+  "work and trade",
+  "collecting"
+ ],
+ "loud": "in between",
+ "era": "today",
+ "does": "Take things out until the case closes",
+ "remix": "all",
+ "size": {
+  "narrow": 0.48,
+  "wide": 1.778,
+  "turn": 600,
+  "half": true
+ },
+ "front": {
+  "file": "index.html"
+ },
+ "still": {},
+ "fill": {
+  "words": {
+   "kind": "group",
+   "fields": {
+    "route": {
+     "kind": "text",
+     "ask": "Where is it going?",
+     "max": 20
+    },
+    "flight": {
+     "kind": "text",
+     "ask": "Which day do you leave? A weekday, or a date like 2027-01-05",
+     "max": 12
+    },
+    "missed": {
+     "kind": "text",
+     "ask": "What did you take out at the last minute, and still think of?",
+     "max": 34
+    },
+    "tagline": {
+     "kind": "text",
+     "ask": "One line for the tag on the handle",
+     "from": "line",
+     "max": 28
+    }
+   }
+  },
+  "numbers": {
+   "kind": "group",
+   "fields": {
+    "limit": {
+     "kind": "number",
+     "ask": "How many kilos may it weigh? Or how many things fit?",
+     "min": 1,
+     "max": 200
+    },
+    "empty": {
+     "kind": "number",
+     "ask": "What does the empty case weigh?",
+     "min": 0,
+     "max": 30
+    }
+   }
+  },
+  "things": {
+   "kind": "list",
+   "ask": "What would you take along?",
+   "need": true,
+   "max": 30,
+   "of": {
+    "kind": "group",
+    "fields": {
+     "name": {
+      "kind": "text",
+      "label": "What is it?",
+      "need": true,
+      "max": 24
+     },
+     "line": {
+      "kind": "text",
+      "label": "Why does it come along?",
+      "max": 60
+     },
+     "kg": {
+      "kind": "number",
+      "label": "How many kilos? Leave it out and things are counted",
+      "min": 0,
+      "max": 100
+     },
+     "pic": {
+      "kind": "file",
+      "label": "A photograph of it",
+      "of": "picture"
+     },
+     "at": {
+      "kind": "choice",
+      "label": "Where is it now?",
+      "options": [
+       {
+        "name": "case",
+        "label": "in the case"
+       },
+       {
+        "name": "bed",
+        "label": "it stays here"
+       },
+       {
+        "name": "buy",
+        "label": "still to buy"
+       }
+      ]
+     }
+    }
+   }
+  }
+ },
+ "look": {
+  "pictures": {
+   "kind": "group",
+   "fields": {
+    "ground": {
+     "kind": "file",
+     "ask": "A picture of your own bed, or table, from straight above",
+     "of": "picture",
+     "shape": "3:2"
+    },
+    "jacket": {
+     "kind": "file",
+     "ask": "What you will wear on the way",
+     "of": "picture"
+    },
+    "bulge": {
+     "kind": "file",
+     "ask": "The same coat with something heavy inside",
+     "of": "picture"
+    }
+   }
+  }
+ },
+ "starts": [
+  "things"
+ ],
+ "about": [
+  "words/route",
+  "things"
+ ],
+ "bound": [],
+ "recipes": [
+  {
+   "as": "things",
+   "to": "things",
+   "takes": "list",
+   "least": 2,
+   "most": 30,
+   "map": {
+    "name": "name",
+    "line": "note",
+    "price": "price",
+    "when": "when",
+    "pic": "picture"
+   },
+   "long": {
+    "name": 30,
+    "line": 70,
+    "price": 12,
+    "when": 18
+   }
+  },
+  {
+   "as": "photos",
+   "to": "things",
+   "takes": "pictures",
+   "least": 2,
+   "most": 24,
+   "map": {
+    "pic": "picture",
+    "name": "name"
+   }
+  }
+ ],
+ "adds": [
+  "tags",
+  "moves"
+ ],
+ "ideas": [
+  "a school trunk packed against the matron's list, seen from above on a dormitory floor",
+  "a camping pack emptied onto the grass before a walk, each thing weighed by the one who carries it",
+  "a box of ingredients for one cake: what goes in, what is left out, and why"
+ ],
+ "why": "",
+ "bytes": 810082
+}

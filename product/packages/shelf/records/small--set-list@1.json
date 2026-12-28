@@ -1,0 +1,363 @@
+{
+ "key": "small/set-list",
+ "version": 1,
+ "plug": 1,
+ "small": true,
+ "name": "The band's set list binder",
+ "says": "Tonight's songs on strips of paper in an old binder. Press one and it plays from there; pull one up or down.",
+ "group": "music",
+ "suits": [
+  "band",
+  "choir",
+  "radio show",
+  "wedding singer",
+  "street musician",
+  "school orchestra",
+  "theatre group",
+  "dance night"
+ ],
+ "job": [
+  "my music",
+  "who I am"
+ ],
+ "kind": "paper",
+ "mood": [
+  "wild",
+  "funny"
+ ],
+ "colour": [
+  "brown",
+  "red",
+  "blue"
+ ],
+ "goes": [
+  "music",
+  "friends",
+  "work and trade"
+ ],
+ "loud": "loud",
+ "era": "today",
+ "does": "Hear the set in its order, and say what should come first",
+ "remix": "all",
+ "size": {
+  "narrow": 0.4,
+  "wide": 1.74,
+  "turn": 560,
+  "least": 320
+ },
+ "front": {
+  "file": "index.html"
+ },
+ "still": {},
+ "fill": {
+  "people": {
+   "kind": "list",
+   "ask": "Who decides the order with you, and what do they say about it?",
+   "max": 3,
+   "of": {
+    "kind": "group",
+    "fields": {
+     "name": {
+      "kind": "text",
+      "label": "Who is it?",
+      "max": 20
+     },
+     "fresh": {
+      "kind": "text",
+      "label": "What do they say about the first song?",
+      "max": 26
+     },
+     "end": {
+      "kind": "text",
+      "label": "And about the last?",
+      "max": 26
+     },
+     "by": {
+      "kind": "choice",
+      "label": "How do they write?",
+      "options": [
+       {
+        "name": "annie ball",
+        "label": "Upright, ballpoint"
+       },
+       {
+        "name": "again marker",
+        "label": "In a hurry, marker"
+       },
+       {
+        "name": "zeyada pencil",
+        "label": "Quick, pencil"
+       },
+       {
+        "name": "dawning ball",
+        "label": "Joined up, ballpoint"
+       }
+      ]
+     },
+     "ink": {
+      "kind": "colour",
+      "label": "In which colour?",
+      "default": "#1b3796"
+     }
+    }
+   }
+  },
+  "songs": {
+   "kind": "list",
+   "ask": "What do you play, and in which order?",
+   "need": true,
+   "max": 21,
+   "of": {
+    "kind": "group",
+    "fields": {
+     "t": {
+      "kind": "text",
+      "label": "Which song?",
+      "need": true,
+      "max": 32
+     },
+     "by": {
+      "kind": "text",
+      "label": "Whose is it, or how does it go?",
+      "max": 30
+     },
+     "min": {
+      "kind": "number",
+      "label": "How many minutes?",
+      "min": 1,
+      "max": 90
+     },
+     "snd": {
+      "kind": "file",
+      "label": "A recording of it",
+      "of": "sound"
+     },
+     "link": {
+      "kind": "link",
+      "label": "Where can it be heard?"
+     }
+    }
+   }
+  },
+  "out": {
+   "kind": "list",
+   "ask": "Which songs did you throw out?",
+   "max": 5,
+   "of": {
+    "kind": "group",
+    "fields": {
+     "t": {
+      "kind": "text",
+      "label": "Which song?",
+      "need": true,
+      "max": 26
+     }
+    }
+   }
+  },
+  "concert": {
+   "kind": "list",
+   "ask": "Where do you play next?",
+   "max": 20,
+   "of": {
+    "kind": "group",
+    "fields": {
+     "date": {
+      "kind": "date",
+      "label": "Which day?",
+      "need": true
+     },
+     "time": {
+      "kind": "text",
+      "label": "When does it start? 20:00",
+      "max": 5
+     },
+     "place": {
+      "kind": "text",
+      "label": "Where?",
+      "max": 24
+     },
+     "min": {
+      "kind": "number",
+      "label": "How many minutes do you have?",
+      "min": 1,
+      "max": 600
+     },
+     "note": {
+      "kind": "text",
+      "label": "Two words about it",
+      "max": 14
+     }
+    }
+   }
+  },
+  "money": {
+   "kind": "list",
+   "ask": "What came in and what went out?",
+   "max": 8,
+   "of": {
+    "kind": "group",
+    "fields": {
+     "what": {
+      "kind": "text",
+      "label": "What was it for?",
+      "max": 18
+     },
+     "much": {
+      "kind": "number",
+      "label": "How much? With a minus if you paid it"
+     }
+    }
+   }
+  },
+  "names": {
+   "kind": "list",
+   "ask": "What else did you nearly call yourselves?",
+   "max": 8,
+   "of": {
+    "kind": "text",
+    "max": 28
+   }
+  },
+  "never": {
+   "kind": "list",
+   "ask": "Where will you never play again?",
+   "max": 8,
+   "of": {
+    "kind": "text",
+    "max": 28
+   }
+  },
+  "words": {
+   "kind": "group",
+   "fields": {
+    "label": {
+     "kind": "text",
+     "ask": "Whose binder is it?",
+     "from": "name",
+     "max": 26
+    },
+    "rule": {
+     "kind": "text",
+     "ask": "What should somebody know who wants another order?",
+     "max": 30
+    },
+    "caption": {
+     "kind": "text",
+     "ask": "What is on that photo?",
+     "max": 26
+    },
+    "bill": {
+     "kind": "text",
+     "ask": "What must never be left at home? A few short lines",
+     "max": 44,
+     "line": 9,
+     "rows": 4
+    },
+    "ticket": {
+     "kind": "text",
+     "ask": "A ticket you kept: what was it for?",
+     "max": 22,
+     "line": 9,
+     "rows": 2
+    },
+    "disputed": {
+     "kind": "text",
+     "ask": "Which song did you never manage to agree on?",
+     "max": 32
+    }
+   }
+  },
+  "pictures": {
+   "kind": "group",
+   "fields": {
+    "venue": {
+     "kind": "file",
+     "ask": "A photo of a place where you play",
+     "from": "photos",
+     "of": "picture",
+     "shape": "4:3"
+    }
+   }
+  }
+ },
+ "look": {
+  "swaps": {
+   "kind": "group",
+   "fields": {
+    "cover": {
+     "kind": "choice",
+     "ask": "What colour is your binder: brown, green, blue or red?",
+     "label": "The binder",
+     "options": [
+      {
+       "name": "brown",
+       "label": "Brown"
+      },
+      {
+       "name": "green",
+       "label": "Green"
+      },
+      {
+       "name": "blue",
+       "label": "Blue"
+      },
+      {
+       "name": "red",
+       "label": "Red"
+      }
+     ],
+     "default": "brown"
+    }
+   }
+  }
+ },
+ "starts": [
+  "songs"
+ ],
+ "about": [
+  "songs",
+  "concert"
+ ],
+ "bound": [
+  "music",
+  "songs",
+  "singing",
+  "a show",
+  "dancing"
+ ],
+ "recipes": [
+  {
+   "as": "songs",
+   "to": "songs",
+   "takes": "list",
+   "least": 1,
+   "most": 14,
+   "map": {
+    "t": "name",
+    "by": "note",
+    "snd": "sound",
+    "link": "link"
+   },
+   "long": {
+    "t": 32,
+    "by": 30
+   }
+  },
+  {
+   "as": "place",
+   "to": "pictures/venue",
+   "takes": "picture"
+  }
+ ],
+ "adds": [
+  "set"
+ ],
+ "ideas": [
+  "a football coach's team sheet on magnets, with two assistants arguing in the margin",
+  "a wedding seating plan on a tray of place cards, where both mothers comment on who sits together",
+  "a baker's order of ovens through the night, written over by the early and the late shift"
+ ],
+ "why": "",
+ "bytes": 467544
+}

@@ -1,0 +1,364 @@
+{
+ "key": "small/take-one",
+ "version": 1,
+ "plug": 1,
+ "small": true,
+ "name": "Take one",
+ "says": "A wire rack of thin booklets. A visitor says how long they have, and the one that fits stands up to be read.",
+ "group": "showing work",
+ "suits": [
+  "short story writer",
+  "waiting room",
+  "poetry class",
+  "parish or club newsletter",
+  "museum",
+  "tour guide",
+  "allotment society",
+  "bakery with a story to each loaf"
+ ],
+ "job": [
+  "my words",
+  "what I make"
+ ],
+ "kind": "paper",
+ "mood": [
+  "tidy",
+  "secretive"
+ ],
+ "colour": [
+  "white",
+  "purple",
+  "grey"
+ ],
+ "goes": [
+  "books and writing",
+  "sea and water",
+  "the city"
+ ],
+ "loud": "quiet",
+ "era": "1960s",
+ "does": "Take a booklet out of the rack and read it",
+ "remix": "all",
+ "size": {
+  "narrow": 0.54,
+  "wide": 0.54,
+  "turn": 640,
+  "least": 300,
+  "most": 500,
+  "half": true
+ },
+ "clear": true,
+ "front": {
+  "file": "index.html"
+ },
+ "still": {},
+ "fill": {
+  "words": {
+   "kind": "group",
+   "fields": {
+    "card": {
+     "kind": "text",
+     "ask": "What do you say to somebody who picks something up?",
+     "label": "The card on top",
+     "max": 30,
+     "line": 9,
+     "rows": 2
+    },
+    "seen": {
+     "kind": "text",
+     "ask": "What have you seen lately that nobody else noticed?",
+     "label": "Something you noticed",
+     "max": 60
+    },
+    "tell": {
+     "kind": "text",
+     "ask": "What would you like to ask a reader?",
+     "label": "Your question to a reader",
+     "from": "asked",
+     "max": 70
+    },
+    "colophon": {
+     "kind": "text",
+     "ask": "Who makes these, and where could one find them?",
+     "label": "On the last page",
+     "from": "line",
+     "max": 60
+    },
+    "ticket": {
+     "kind": "text",
+     "ask": "When do people have time for you?",
+     "label": "On the ticket",
+     "max": 26
+    },
+    "note": {
+     "kind": "text",
+     "ask": "What do you say about something somebody else made?",
+     "label": "Written on the one at the back",
+     "max": 22
+    }
+   }
+  },
+  "texts": {
+   "kind": "list",
+   "ask": "What short pieces have you written, or could you tell?",
+   "label": "What stands in the rack",
+   "need": true,
+   "max": 40,
+   "of": {
+    "kind": "group",
+    "fields": {
+     "title": {
+      "kind": "text",
+      "label": "What is it called?",
+      "need": true,
+      "max": 60
+     },
+     "text": {
+      "kind": "long_text",
+      "label": "All of it",
+      "max": 6000
+     },
+     "pic": {
+      "kind": "file",
+      "label": "A picture for the front",
+      "of": "picture"
+     },
+     "first": {
+      "kind": "text",
+      "label": "The line on the front",
+      "max": 70
+     },
+     "date": {
+      "kind": "date",
+      "label": "When was it written?"
+     },
+     "price": {
+      "kind": "text",
+      "label": "What does it cost, if anything?",
+      "max": 10
+     },
+     "aside": {
+      "kind": "text",
+      "label": "A pencilled word about it",
+      "max": 20
+     },
+     "later": {
+      "kind": "text",
+      "label": "Not finished? When will it be?",
+      "max": 22
+     }
+    }
+   }
+  },
+  "found": {
+   "kind": "group",
+   "ask": "What has somebody else written that you would pass on?",
+   "label": "The one at the back",
+   "fields": {
+    "title": {
+     "kind": "text",
+     "label": "What is it called?",
+     "max": 40
+    },
+    "text": {
+     "kind": "long_text",
+     "label": "All of it",
+     "max": 3000
+    },
+    "pic": {
+     "kind": "file",
+     "label": "A picture for the front",
+     "of": "picture"
+    }
+   }
+  }
+ },
+ "look": {
+  "ink": {
+   "kind": "text",
+   "max": 12
+  },
+  "pictures": {
+   "kind": "group",
+   "fields": {
+    "fish": {
+     "kind": "file",
+     "ask": "A small picture for your newest piece",
+     "of": "picture",
+     "shape": "3:1"
+    },
+    "glove": {
+     "kind": "file",
+     "ask": "A small picture for the second one",
+     "of": "picture",
+     "shape": "3:1"
+    },
+    "kettle": {
+     "kind": "file",
+     "ask": "A small picture for the third",
+     "of": "picture",
+     "shape": "2:3"
+    },
+    "anchor": {
+     "kind": "file",
+     "ask": "A small picture for the fourth",
+     "of": "picture",
+     "shape": "4:5"
+    },
+    "whistle": {
+     "kind": "file",
+     "ask": "A small picture for the fifth",
+     "of": "picture",
+     "shape": "3:5"
+    },
+    "spoon": {
+     "kind": "file",
+     "ask": "A picture for the one that somebody else left",
+     "of": "picture",
+     "shape": "1:4"
+    }
+   }
+  },
+  "swaps": {
+   "kind": "group",
+   "fields": {
+    "holder": {
+     "kind": "choice",
+     "ask": "A wire rack (rack) or a holder on a canteen tray (tray)?",
+     "label": "Where they stand",
+     "options": [
+      {
+       "name": "rack",
+       "label": "A wire rack"
+      },
+      {
+       "name": "tray",
+       "label": "A holder on a tray"
+      }
+     ],
+     "default": "rack"
+    }
+   }
+  }
+ },
+ "starts": [
+  "texts"
+ ],
+ "about": [
+  "words/card",
+  "words/colophon",
+  "texts"
+ ],
+ "bound": [],
+ "recipes": [
+  {
+   "as": "list",
+   "to": "texts",
+   "takes": "list",
+   "least": 1,
+   "most": 40,
+   "needs": [
+    "note"
+   ],
+   "map": {
+    "title": "name",
+    "text": "note",
+    "pic": "picture",
+    "price": "price",
+    "date": "when"
+   },
+   "set": {
+    "copies": 3
+   },
+   "vary": {
+    "paper": [
+     "white",
+     "lilac",
+     "grey"
+    ],
+    "copies": [
+     3,
+     4,
+     2
+    ]
+   },
+   "long": {
+    "title": 60,
+    "price": 10
+   }
+  },
+  {
+   "as": "plain",
+   "to": "texts",
+   "takes": "list",
+   "least": 1,
+   "most": 40,
+   "map": {
+    "title": "name",
+    "text": "note",
+    "pic": "picture",
+    "price": "price",
+    "date": "when"
+   },
+   "vary": {
+    "paper": [
+     "white",
+     "lilac",
+     "grey"
+    ],
+    "copies": [
+     3,
+     4,
+     2
+    ]
+   },
+   "long": {
+    "title": 60,
+    "price": 10
+   }
+  },
+  {
+   "as": "photos",
+   "to": "texts",
+   "takes": "pictures",
+   "least": 2,
+   "most": 40,
+   "needs": [
+    "picture"
+   ],
+   "map": {
+    "title": {
+     "of": "name",
+     "else": "Untitled"
+    },
+    "text": "note",
+    "pic": "picture"
+   },
+   "vary": {
+    "paper": [
+     "white",
+     "lilac",
+     "grey"
+    ],
+    "copies": [
+     3,
+     4,
+     2
+    ]
+   },
+   "long": {
+    "title": 60
+   }
+  }
+ ],
+ "adds": [
+  "slips"
+ ],
+ "ideas": [
+  "a seed rack at a garden club: each packet opens to a sowing note",
+  "a row of cassette inlays that play a two-minute story each",
+  "a bakery's paper bags, each with a recipe printed inside"
+ ],
+ "why": "",
+ "bytes": 410167
+}

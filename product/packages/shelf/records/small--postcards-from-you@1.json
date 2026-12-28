@@ -1,0 +1,329 @@
+{
+ "key": "small/postcards-from-you",
+ "version": 1,
+ "plug": 1,
+ "small": true,
+ "name": "Postcards from you",
+ "says": "Postcards hang on strings in your kitchen. Visitors pick an old one, write three lines and stamp it for you.",
+ "group": "messages",
+ "suits": [
+  "guest house",
+  "language school",
+  "travel club",
+  "a family spread over the world",
+  "small museum",
+  "touring band",
+  "somebody who moved away",
+  "restaurant with regulars"
+ ],
+ "job": [
+  "write to me",
+  "what I love"
+ ],
+ "kind": "wall or shelf",
+ "mood": [
+  "nostalgic",
+  "cheerful"
+ ],
+ "colour": [
+  "yellow",
+  "blue",
+  "many"
+ ],
+ "goes": [
+  "letters and post",
+  "travel and roads",
+  "food and drink"
+ ],
+ "loud": "quiet",
+ "era": "1950s",
+ "does": "Pick an old postcard and write to them",
+ "remix": "all",
+ "size": {
+  "narrow": 0.5,
+  "wide": 1.778,
+  "turn": 700,
+  "least": 320
+ },
+ "front": {
+  "file": "index.html"
+ },
+ "still": {},
+ "fill": {
+  "words": {
+   "kind": "group",
+   "fields": {
+    "wall": {
+     "kind": "text",
+     "ask": "What would you ask somebody who is far away?",
+     "from": "line",
+     "max": 44
+    },
+    "town": {
+     "kind": "text",
+     "ask": "Which town are you in?",
+     "from": "place",
+     "max": 16
+    },
+    "to": {
+     "kind": "text",
+     "ask": "How should a card to you be addressed? No real address, please",
+     "from": "name",
+     "max": 60,
+     "line": 17,
+     "rows": 3
+    }
+   }
+  },
+  "pictures": {
+   "kind": "group",
+   "fields": {
+    "street": {
+     "kind": "file",
+     "ask": "A picture of your own street",
+     "from": "photos",
+     "of": "picture",
+     "shape": "3:2"
+    }
+   }
+  },
+  "rack": {
+   "kind": "list",
+   "ask": "Which of your pictures may people write on?",
+   "from": "photos",
+   "max": 23,
+   "of": {
+    "kind": "group",
+    "fields": {
+     "pic": {
+      "kind": "file",
+      "label": "A picture",
+      "need": true,
+      "of": "picture"
+     }
+    }
+   }
+  },
+  "cards": {
+   "kind": "list",
+   "ask": "Which places, days or things would you send home on a postcard?",
+   "from": "photos",
+   "max": 25,
+   "of": {
+    "kind": "group",
+    "fields": {
+     "place": {
+      "kind": "text",
+      "label": "Where, or what",
+      "need": true,
+      "max": 26
+     },
+     "text": {
+      "kind": "long_text",
+      "label": "Three lines about it",
+      "max": 120
+     },
+     "pic": {
+      "kind": "file",
+      "label": "The picture on it",
+      "of": "picture"
+     },
+     "answer": {
+      "kind": "text",
+      "label": "A line in pencil under it",
+      "max": 40
+     },
+     "when": {
+      "kind": "text",
+      "label": "When was it?",
+      "max": 12
+     }
+    }
+   }
+  }
+ },
+ "look": {
+  "pictures": {
+   "kind": "group",
+   "fields": {
+    "wall": {
+     "kind": "choice",
+     "ask": "A photograph of your own wall",
+     "label": "The wall",
+     "options": [
+      {
+       "name": "pic/wall.webp",
+       "label": "yellow bricks"
+      },
+      {
+       "name": "pic/tin.webp",
+       "label": "riveted tin"
+      }
+     ]
+    },
+    "hung": {
+     "kind": "choice",
+     "ask": "Something that hangs by your wall, cut out: chiles, a lamp, a hat",
+     "label": "What hangs on the nail",
+     "options": [
+      {
+       "name": "pic/chiles.webp",
+       "label": "a string of chillies"
+      },
+      {
+       "name": "pic/lantern.webp",
+       "label": "a lantern"
+      }
+     ]
+    },
+    "counter": {
+     "kind": "choice",
+     "label": "The counter",
+     "options": [
+      {
+       "name": "pic/counter.webp",
+       "label": "blue and white tiles"
+      },
+      {
+       "name": "pic/counter-tin.webp",
+       "label": "tin"
+      }
+     ]
+    }
+   }
+  },
+  "swaps": {
+   "kind": "group",
+   "fields": {
+    "strings": {
+     "kind": "choice",
+     "ask": "Sort the strings: by how far, by country or by month?",
+     "label": "How the cards hang",
+     "options": [
+      {
+       "name": "auto",
+       "label": "by country if there are any"
+      },
+      {
+       "name": "rows",
+       "label": "in your order"
+      }
+     ],
+     "default": "auto"
+    },
+    "peg": {
+     "kind": "choice",
+     "ask": "What holds them up: clips or magnets?",
+     "label": "What holds them",
+     "options": [
+      {
+       "name": "clip",
+       "label": "clips"
+      },
+      {
+       "name": "magnet",
+       "label": "magnets"
+      }
+     ],
+     "default": "clip"
+    },
+    "mark": {
+     "kind": "choice",
+     "ask": "A round postmark, or a punched ticket?",
+     "label": "The postmark",
+     "options": [
+      {
+       "name": "round",
+       "label": "round"
+      },
+      {
+       "name": "punch",
+       "label": "a punched ticket"
+      }
+     ],
+     "default": "round"
+    },
+    "paint": {
+     "kind": "colour",
+     "ask": "Which colour is the writing on your wall?",
+     "label": "The writing on the wall",
+     "default": "#173f8a"
+    }
+   }
+  }
+ },
+ "starts": [],
+ "about": [
+  "words/wall",
+  "cards"
+ ],
+ "bound": [],
+ "recipes": [
+  {
+   "as": "cards",
+   "to": "cards",
+   "takes": "list",
+   "least": 1,
+   "most": 25,
+   "map": {
+    "place": "name",
+    "name": "name",
+    "text": "note",
+    "answer": "price",
+    "when": {
+     "of": "when",
+     "else": ""
+    },
+    "pic": "picture"
+   },
+   "vary": {
+    "hand": [
+     "annie",
+     "again",
+     "zeyada",
+     "nextdoor",
+     "dawning"
+    ],
+    "stamp": [
+     "fish",
+     "bird",
+     "pears",
+     "comb",
+     "chick"
+    ]
+   },
+   "long": {
+    "place": 40,
+    "name": 40,
+    "text": 120,
+    "answer": 24,
+    "when": 12
+   }
+  },
+  {
+   "as": "rack",
+   "to": "rack",
+   "takes": "pictures",
+   "least": 4,
+   "most": 23,
+   "map": {
+    "pic": "picture"
+   }
+  },
+  {
+   "as": "street",
+   "to": "pictures/street",
+   "takes": "picture"
+  }
+ ],
+ "adds": [
+  "postcards"
+ ],
+ "ideas": [
+  "a fridge door under magnets where each friend's postcard stays until you write back",
+  "a ferry hut's pegboard where passengers post what they left on the island",
+  "a barber's mirror with cards tucked into the frame by those who moved away"
+ ],
+ "why": "",
+ "bytes": 946743
+}

@@ -1,0 +1,197 @@
+{
+ "key": "small/we-never-caught-a-fish",
+ "version": 1,
+ "plug": 1,
+ "small": true,
+ "name": "Ask us, through the ice",
+ "says": "A hole in the ice, a line and a bucket of notes. Pull the line, or let a question down in a jar.",
+ "group": "messages",
+ "suits": [
+  "anybody who gets asked the same things",
+  "teacher",
+  "swimming or fishing club",
+  "bakery",
+  "family",
+  "band",
+  "museum or nature centre",
+  "second-hand shop"
+ ],
+ "job": [
+  "write to me",
+  "just to play with"
+ ],
+ "kind": "toy or game",
+ "mood": [
+  "gentle",
+  "strange"
+ ],
+ "colour": [
+  "white",
+  "red"
+ ],
+ "goes": [
+  "sea and water",
+  "friends",
+  "sky and weather"
+ ],
+ "loud": "quiet",
+ "era": "today",
+ "does": "Pull the line and see what comes up",
+ "remix": "all",
+ "size": {
+  "narrow": 0.467,
+  "wide": 1.778,
+  "turn": 700,
+  "least": 320,
+  "half": true
+ },
+ "front": {
+  "file": "index.html"
+ },
+ "still": {},
+ "fill": {
+  "words": {
+   "kind": "group",
+   "fields": {
+    "sign": {
+     "kind": "text",
+     "ask": "What do you want people to do here?",
+     "max": 22,
+     "line": 8,
+     "rows": 2
+    },
+    "sub": {
+     "kind": "text",
+     "ask": "When do you answer?",
+     "max": 22
+    },
+    "bucket": {
+     "kind": "text",
+     "ask": "One word for a bucket full of your things?",
+     "max": 6
+    },
+    "rules": {
+     "kind": "text",
+     "ask": "What is your one rule, and who breaks it?",
+     "max": 60
+    },
+    "tug": {
+     "kind": "text",
+     "ask": "What would a stranger at the other end shout at you?",
+     "max": 30
+    },
+    "lost": {
+     "kind": "text",
+     "ask": "What did you once lose and never find again?",
+     "max": 56
+    }
+   }
+  },
+  "answers": {
+   "kind": "list",
+   "ask": "What do people always ask you, and what do you say?",
+   "from": "asked",
+   "need": true,
+   "max": 40,
+   "of": {
+    "kind": "group",
+    "fields": {
+     "title": {
+      "kind": "text",
+      "label": "The question, or the thing",
+      "need": true,
+      "max": 90
+     },
+     "say": {
+      "kind": "long_text",
+      "label": "What you say to it",
+      "max": 160
+     },
+     "when": {
+      "kind": "text",
+      "label": "When?",
+      "max": 28
+     },
+     "price": {
+      "kind": "text",
+      "label": "What does it cost?",
+      "max": 16
+     },
+     "photo": {
+      "kind": "file",
+      "label": "A picture",
+      "of": "picture"
+     },
+     "link": {
+      "kind": "link",
+      "label": "Where is there more?"
+     }
+    }
+   }
+  }
+ },
+ "look": {
+  "swaps": {
+   "kind": "group",
+   "fields": {
+    "place": {
+     "kind": "choice",
+     "ask": "A hole in the ice, or water under a bridge? (ice or canal)",
+     "label": "Where the line hangs",
+     "options": [
+      {
+       "name": "ice",
+       "label": "a hole in the ice"
+      },
+      {
+       "name": "canal",
+       "label": "water under a bridge"
+      }
+     ],
+     "default": "ice"
+    }
+   }
+  }
+ },
+ "starts": [
+  "answers"
+ ],
+ "about": [
+  "words/sign",
+  "answers"
+ ],
+ "bound": [],
+ "recipes": [
+  {
+   "as": "answers",
+   "to": "answers",
+   "takes": "list",
+   "least": 1,
+   "most": 40,
+   "map": {
+    "title": "name",
+    "say": "note",
+    "when": "when",
+    "price": "price",
+    "photo": "picture",
+    "link": "link"
+   },
+   "long": {
+    "title": 90,
+    "say": 160,
+    "when": 28,
+    "price": 16
+   }
+  }
+ ],
+ "adds": [
+  "asked"
+ ],
+ "ideas": [
+  "a well in a village square: let a bucket down with a question, pull it up answered in chalk",
+  "a mail tube in a lighthouse: send a slip up, it comes down stamped with the night keeper's answer",
+  "a dumbwaiter in a flat: put a note in, hear it go, and a saucer comes back with an answer under it"
+ ],
+ "why": "",
+ "bytes": 818715
+}

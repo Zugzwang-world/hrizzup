@@ -1,0 +1,310 @@
+{
+ "key": "small/what-to-sow-now",
+ "version": 1,
+ "plug": 1,
+ "small": true,
+ "name": "What to sow now",
+ "says": "A tin of packets, each with its time of year. What has its time now stands at the front by itself.",
+ "group": "collections",
+ "suits": [
+  "gardener",
+  "seed library",
+  "kitchen that cooks by season",
+  "bakery with other loaves each day",
+  "evening school",
+  "tour guide",
+  "choir with a year's programme"
+ ],
+ "job": [
+  "what I love",
+  "right now"
+ ],
+ "kind": "box or drawer",
+ "mood": [
+  "gentle",
+  "tidy"
+ ],
+ "colour": [
+  "green",
+  "orange",
+  "yellow"
+ ],
+ "goes": [
+  "animals",
+  "plants and gardens",
+  "home and family",
+  "collecting"
+ ],
+ "loud": "quiet",
+ "era": "before 1900",
+ "does": "Pull out what has its time now, and ask for it",
+ "remix": "all",
+ "size": {
+  "narrow": 0.467,
+  "wide": 1.778,
+  "turn": 700,
+  "half": true
+ },
+ "front": {
+  "file": "index.html"
+ },
+ "still": {},
+ "fill": {
+  "words": {
+   "kind": "group",
+   "fields": {
+    "title": {
+     "kind": "text",
+     "ask": "What do you call your tin?",
+     "from": "title",
+     "max": 18
+    },
+    "front": {
+     "kind": "text",
+     "ask": "What stands on the card in front of what has its time?",
+     "max": 9
+    },
+    "ten": {
+     "kind": "text",
+     "ask": "What does somebody press who wants one?",
+     "max": 14
+    },
+    "longed": {
+     "kind": "text",
+     "ask": "What did somebody make or grow for you that you have never had since?",
+     "max": 46
+    },
+    "have": {
+     "kind": "text",
+     "ask": "And who has what you miss?",
+     "max": 14
+    }
+   }
+  },
+  "numbers": {
+   "kind": "group",
+   "fields": {
+    "tonight": {
+     "kind": "text",
+     "ask": "How cold will it be tonight where you are? Below zero a cloth lies over the tin",
+     "max": 20
+    },
+    "each": {
+     "kind": "number",
+     "ask": "How many does somebody get at once?"
+    }
+   }
+  },
+  "days": {
+   "kind": "list",
+   "ask": "Which days do you count from? The first frost, a birthday, the start of term",
+   "max": 8,
+   "of": {
+    "kind": "group",
+    "fields": {
+     "name": {
+      "kind": "text",
+      "label": "What do you call that day?",
+      "need": true,
+      "max": 20
+     },
+     "on": {
+      "kind": "text",
+      "label": "Month and day, like 05-15",
+      "need": true,
+      "max": 5
+     }
+    }
+   }
+  },
+  "seeds": {
+   "kind": "list",
+   "ask": "What do you have that has its own time: a season, a month, a day of the week?",
+   "need": true,
+   "max": 40,
+   "of": {
+    "kind": "group",
+    "fields": {
+     "name": {
+      "kind": "text",
+      "label": "What is it?",
+      "need": true,
+      "max": 32
+     },
+     "sow": {
+      "kind": "text",
+      "label": "When does its time begin? 1 March, June, every Friday",
+      "max": 24
+     },
+     "until": {
+      "kind": "text",
+      "label": "And until when?",
+      "max": 24
+     },
+     "pic": {
+      "kind": "file",
+      "label": "A photograph of it",
+      "of": "picture"
+     },
+     "where": {
+      "kind": "text",
+      "label": "Where does it belong?",
+      "max": 40
+     },
+     "line": {
+      "kind": "text",
+      "label": "What do you say about it?",
+      "max": 60
+     },
+     "price": {
+      "kind": "text",
+      "label": "What does it cost, if it does?",
+      "max": 16
+     },
+     "left": {
+      "kind": "number",
+      "label": "How many are there?"
+     },
+     "from": {
+      "kind": "text",
+      "label": "Where did you get it from?",
+      "max": 28
+     },
+     "deep": {
+      "kind": "text",
+      "label": "If it is a seed: how deep?",
+      "max": 18
+     },
+     "apart": {
+      "kind": "text",
+      "label": "If it is a seed: how far apart?",
+      "max": 18
+     },
+     "up": {
+      "kind": "number",
+      "label": "If it is a seed: up after how many days?"
+     }
+    }
+   }
+  }
+ },
+ "look": {
+  "hand": {
+   "kind": "choice",
+   "label": "The handwriting",
+   "options": [
+    {
+     "name": "zeyada",
+     "label": "quick"
+    },
+    {
+     "name": "annie",
+     "label": "round"
+    },
+    {
+     "name": "dawning",
+     "label": "thin"
+    },
+    {
+     "name": "nextdoor",
+     "label": "plain"
+    }
+   ]
+  },
+  "pictures": {
+   "kind": "group",
+   "fields": {
+    "ground": {
+     "kind": "file",
+     "ask": "What does the tin stand on?",
+     "of": "picture"
+    },
+    "vignette": {
+     "kind": "file",
+     "ask": "What picture is stuck inside the lid?",
+     "of": "picture"
+    }
+   }
+  }
+ },
+ "starts": [
+  "seeds",
+  "words/title"
+ ],
+ "about": [
+  "words/title",
+  "seeds"
+ ],
+ "bound": [],
+ "recipes": [
+  {
+   "as": "packets",
+   "to": "seeds",
+   "takes": "list",
+   "least": 1,
+   "most": 40,
+   "map": {
+    "name": {
+     "of": "name",
+     "as": "upper"
+    },
+    "sow": "when",
+    "line": "note",
+    "pic": "picture",
+    "price": "price",
+    "left": "count"
+   },
+   "long": {
+    "name": 32,
+    "line": 60,
+    "sow": 24
+   }
+  },
+  {
+   "as": "photographs",
+   "to": "seeds",
+   "takes": "pictures",
+   "least": 1,
+   "most": 40,
+   "map": {
+    "name": {
+     "of": "name",
+     "as": "upper"
+    },
+    "pic": "picture",
+    "line": "note"
+   },
+   "long": {
+    "name": 32
+   }
+  },
+  {
+   "as": "title",
+   "to": "words/title",
+   "takes": "text",
+   "long": {
+    "title": 18
+   }
+  },
+  {
+   "as": "lid",
+   "to": "pictures/vignette",
+   "takes": "picture"
+  },
+  {
+   "as": "cloth",
+   "to": "pictures/ground",
+   "takes": "picture"
+  }
+ ],
+ "adds": [
+  "where"
+ ],
+ "ideas": [
+  "a button tin where the buttons of this season's coat lie on top",
+  "a shoebox of recipe cards where this week's market brings some forward",
+  "a tackle box where the flies for this month's water are lifted out"
+ ],
+ "why": "",
+ "bytes": 1147592
+}

@@ -1,0 +1,233 @@
+{
+ "key": "small/staff-on-wires",
+ "version": 1,
+ "plug": 1,
+ "small": true,
+ "name": "The staff on wires",
+ "says": "Everybody hangs on a wire. Pull one down, read the card round their neck, and leave them a line.",
+ "group": "right now",
+ "suits": [
+  "shop with a small team",
+  "theatre group",
+  "dentist",
+  "school",
+  "band",
+  "volunteer fire brigade",
+  "family",
+  "football team"
+ ],
+ "job": [
+  "who I am",
+  "write to me"
+ ],
+ "kind": "toy or game",
+ "mood": [
+  "funny",
+  "proud"
+ ],
+ "colour": [
+  "red",
+  "grey",
+  "black"
+ ],
+ "goes": [
+  "work and trade",
+  "making things",
+  "the city"
+ ],
+ "loud": "in between",
+ "era": "before 1900",
+ "does": "Find the right person and leave them a line",
+ "remix": "all",
+ "size": {
+  "narrow": 0.467,
+  "wide": 1.778,
+  "turn": 560
+ },
+ "front": {
+  "file": "index.html"
+ },
+ "still": {},
+ "fill": {
+  "words": {
+   "kind": "group",
+   "fields": {
+    "title": {
+     "kind": "text",
+     "ask": "What would you paint over the stage they all stand on?",
+     "from": "line",
+     "max": 36
+    },
+    "wanted": {
+     "kind": "text",
+     "ask": "Who are you still looking for?",
+     "max": 60
+    },
+    "note": {
+     "kind": "text",
+     "ask": "And what should somebody know who reads that?",
+     "max": 30
+    },
+    "hello": {
+     "kind": "text",
+     "ask": "What do two of yours say when they have nothing to say?",
+     "max": 20
+    },
+    "hello2": {
+     "kind": "text",
+     "ask": "And what does the other one say?",
+     "max": 20
+    }
+   }
+  },
+  "staff": {
+   "kind": "list",
+   "ask": "Who is there, and what does each of them do?",
+   "need": true,
+   "max": 26,
+   "of": {
+    "kind": "group",
+    "fields": {
+     "name": {
+      "kind": "text",
+      "label": "Their name",
+      "need": true,
+      "max": 28
+     },
+     "does": {
+      "kind": "text",
+      "label": "What do they do, in a word or two?",
+      "max": 14
+     },
+     "says": {
+      "kind": "text",
+      "label": "What is said about them?",
+      "max": 44
+     },
+     "since": {
+      "kind": "text",
+      "label": "Since when? since 2019",
+      "max": 16
+     },
+     "days": {
+      "kind": "text",
+      "label": "On which days are they in? mon-fri, or tue sat",
+      "max": 28
+     },
+     "back": {
+      "kind": "text",
+      "label": "What should one ask them for?",
+      "max": 60
+     },
+     "extra": {
+      "kind": "text",
+      "label": "What do they do without being asked?",
+      "max": 70
+     },
+     "look": {
+      "kind": "choice",
+      "label": "Which puppet?",
+      "options": [
+       {
+        "name": "ricci",
+        "label": "Red dress, black cape"
+       },
+       {
+        "name": "salvo",
+        "label": "Red cape"
+       },
+       {
+        "name": "nunzia",
+        "label": "Yellow trousers"
+       },
+       {
+        "name": "peppe",
+        "label": "Flowered suit"
+       },
+       {
+        "name": "teo",
+        "label": "Green coat, straw hat"
+       },
+       {
+        "name": "spare",
+        "label": "The sixth one"
+       }
+      ]
+     },
+     "pic": {
+      "kind": "file",
+      "label": "Something else on the wire",
+      "of": "cut"
+     }
+    }
+   }
+  },
+  "pairs": {
+   "kind": "list",
+   "label": "What two of them say when they meet",
+   "max": 40,
+   "of": {
+    "kind": "list",
+    "max": 4,
+    "of": {
+     "kind": "text",
+     "max": 20
+    }
+   }
+  }
+ },
+ "look": {},
+ "starts": [
+  "staff"
+ ],
+ "about": [
+  "words/title",
+  "staff"
+ ],
+ "bound": [
+  "people",
+  "team",
+  "staff",
+  "members",
+  "family",
+  "band",
+  "cast"
+ ],
+ "recipes": [
+  {
+   "as": "staff",
+   "to": "staff",
+   "takes": "list",
+   "least": 1,
+   "most": 26,
+   "map": {
+    "name": "name",
+    "says": "note",
+    "days": "when"
+   },
+   "long": {
+    "name": 28,
+    "says": 44,
+    "days": 28
+   }
+  },
+  {
+   "as": "board",
+   "to": "words/title",
+   "takes": "text",
+   "long": {
+    "title": 36
+   }
+  }
+ ],
+ "adds": [
+  "lines"
+ ],
+ "ideas": [
+  "coats on a row of hooks: whoever is in has their coat up, lift a coat to see whose it is",
+  "a shop's pigeonholes where each person's shoes stand when they are in",
+  "a fishing line over a canal: each pull brings up one colleague's own thing"
+ ],
+ "why": "",
+ "bytes": 529308
+}

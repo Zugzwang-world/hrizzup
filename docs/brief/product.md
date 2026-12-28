@@ -2,27 +2,36 @@
 
 **This brief replaces Claude Code's report:** read it instead of asking the founder for one. The files under "Read for detail" have more.
 
-> Rewritten 25 December 2026, after the founder's decisions of that day. PLAN.md wins any disagreement.
+> Rewritten 28 December 2026, at the start of the builder's two-day run. PLAN.md wins any disagreement.
 
 **Hrizzup** is where a person, a business or an organisation builds a living identity page in their own style, at `hrizzup.com/username`. They build it from a curated library of elements with step-by-step guidance and their own AI, and any platform or agent can read it. What is on a page places its owner in communities, and a light agent makes introductions. The first build (news and prediction markets) is retired and archived in `hrizzup-v1`.
 
 ## Where things stand
 
-- **The plan is approved.** Version 1 of the product is due by mid-February 2027: the website builder in people's hands, remixing with their own AI working, and the agent in beta.
-- **Phases 0 and 1 are built and on staging:** the reset; one account system for people, businesses and organisations; usernames; the first eight library elements; public pages at `hrizzup.com/username`; and a version of every page that AI agents read. Your test runs 0 and 1 are left.
-- **The elements:** about a hundred working ones were made in the one-day run that ended on 24 December. They wait for your look.
-- **Nothing is being built in this repository.** You asked on 25 December for the lanes to run side by side overnight. The plan for them is being put to you, and each lane starts on your go.
-- **Staging** (`staging.hrizzup.com`) also keeps the base: sign-in, keys, agents, uploads, the admin console, the API and the MCP server. Production still shows the holding page.
+- **The builder is being built, on your go of 28 December:** a two-day run to 30 December, about 5:20 PM your time, builds the whole path once so you can try it: coming in, a first page, changing it, links, remix, the marketplace, three ways to bring an AI, gifts, people met, a flyer and a business card.
+- **Phases 0 and 1 are on staging:** accounts for people, businesses and organisations, usernames, public pages at `hrizzup.com/username`, and a version of every page that AI agents read. Your test runs 0 and 1 are left.
+- **The elements:** 76 of the library's small ones have joined this repository as records; their files stay in the private library until lane G's gate brings them to staging. Core elements are built beside this run.
+- **Version 1 is due by mid-February 2027.** Production still shows the holding page.
 
 ## Phase 2 progress
 
-None of the seven technical parts has started. Each session keeps its own line here once you've said go for it (TRACKER.md lists what each builds).
+Seven lanes build side by side. Each keeps its own file in `docs/status/two-days/`.
 
-- **The back end is the one to discuss first,** because the others build on it: the page calls (P2.1a), then the shared store (P1.2c).
-- **Two parts end with a small step from you:** the remix engine and connector (one session on your Mac), and element intake with sealed frames (one free web address).
+- **The lead:** the page's format, its changes with a way back, and the builder's calls ([#250](https://github.com/Zugzwang-world/hrizzup/pull/250)). Next: joining the lanes and playing the whole path.
+- **A, database:** drafts, publishing and links ([#248](https://github.com/Zugzwang-world/hrizzup/pull/248), in review).
+- **B, the builder's screens:** the page itself, drawn once for everybody ([#247](https://github.com/Zugzwang-world/hrizzup/pull/247)). Next: the studio.
+- **C, elements and first pages:** each element runs sealed on a page ([#246](https://github.com/Zugzwang-world/hrizzup/pull/246), in review).
+- **D, remix:** looks as layers ([#243](https://github.com/Zugzwang-world/hrizzup/pull/243)); one vocabulary for hands, code and a person's AI ([#245](https://github.com/Zugzwang-world/hrizzup/pull/245)).
+- **E, front, marketplace, print:** the parts of our screens ([#241](https://github.com/Zugzwang-world/hrizzup/pull/241)). Next: the front in three parts.
+- **F, the brain:** its charter and 269 ideas, each with its reason ([#242](https://github.com/Zugzwang-world/hrizzup/pull/242), [#244](https://github.com/Zugzwang-world/hrizzup/pull/244), [#249](https://github.com/Zugzwang-world/hrizzup/pull/249)). Next: how it learns.
+- **G, files and AI:** the gate for elements' files. Next: photographs, then Claude, ChatGPT and OpenRouter.
 
 ## Decisions in force
 
+- **The first cut of the builder** (28 December 2026): test the whole product first, refine after. A page is a real website, and loose placing is one kind among many. Claude, ChatGPT and OpenRouter all work, with a guide for open-source models. No numbers beside remixes, only what each was remixed from. Print is the A4 flyer and the business card. Claude designs these first screens: elegant, simple, calm. How a person first comes in stays open with you.
+- **The link is what people share** (28 December 2026): each person decides what every link shows, and a private link opens only for whoever has it.
+- **The brain is an engine of its own, and the most important part** (28 December 2026), by its written charter. People decide what is beautiful.
+- **A visitor writes one text message,** with no account, and is then invited to make a page (28 December 2026).
 - **How a day runs** (25 December 2026): you talk and document by day, you talk a nightly report through, the agreed work runs until morning in lanes side by side (elements, first sites, the back end, the builder), and a morning report says what came of it.
 - **Nothing is built before you've discussed it and said go,** always (23 December 2026). Only your own words are a go, and the nightly talk is where you give it.
 - **Three product rules of 25 December:** making should feel as raw as pen and paper; people bring the story and we do the hard part; and everyone who builds here gets the experience you have building Hrizzup.
@@ -38,18 +47,14 @@ None of the seven technical parts has started. Each session keeps its own line h
 
 ## What changed in the latest session
 
-In [#239](https://github.com/Zugzwang-world/hrizzup/pull/239), with no code changed:
-
-- **The instruction files follow your decisions of 25 December:** how a day runs, the three product rules, and code before repeated handwork.
-- **The report now comes late at night,** so the files say "nightly talk" instead of "evening talk" ([#240](https://github.com/Zugzwang-world/hrizzup/pull/240)).
-- **A wrong line is corrected:** they said every element is made by Opus 5.6.
-- **The first product is out of the working instructions:** the role files, the brief's daily routine, the blueprint and the runbook still told sessions about it.
+- **The page as one document** and the builder's calls ([#250](https://github.com/Zugzwang-world/hrizzup/pull/250)). Every change is a small step that can be taken back, by a hand, our code or a person's AI alike.
+- **A change reaches every visitor within about 3 seconds,** your decision; the test that failed one check in three follows it.
+- **Your decisions of 28 December** are in PLAN.md (section 2, rules 14 to 16) and CLAUDE.md.
 
 ## Open questions
 
-The first two wait for your answer. The others come up when we discuss the part they belong to, and nothing is built on them before you decide.
+The first one waits for your answer. The others come up when we discuss the part they belong to, and nothing is built on them before you decide.
 
-- **How fast must a page update reach every visitor?** Our test promises 2 seconds, but Vercel's page cache takes 1.0 to 2.1, so about one full check run in three fails at random (`docs/design/pages-t19.md`). Recommendation: promise "within about 3 seconds". Keeping 2 means moving pages off that cache, a milestone of its own.
 - **How much of "talk, show pictures, and it's sorted" works for someone with no AI of their own?** Understanding speech and pictures takes a model, and we never provide one. Recommendation: free talk and pictures for people who connect their AI, and a few plain questions, sorted by our code, for everyone else.
 - **What goes into the first site, and what is only suggested later?** We settle it at the end of your review of the elements. Recommendation: the first site gets what has to impress anyone in the first seconds (surfaces, backgrounds, ordinary objects), few and chosen by hand. The rest is a suggestion.
 - **Five smaller ones, each with its recommendation:** visitors play and sign guestbooks without an account (yes, behind the bot check); one kind of address, `hrizzup.com/name`, for everyone (yes); names held back (Claude Code drafts a few hundred, you add); AI companies training on public pages (no, unless a person opts in); what counts as one verified human for an agent (a claimed page, a verified email or passkey, and rate limits, stated plainly as not proof).
@@ -57,8 +62,8 @@ The first two wait for your answer. The others come up when we discuss the part 
 
 ## For the founder
 
-- **Say go for each lane once its plan has been discussed, the back end first.** Recommendation: by about 27 December. They take about a week, and each day later comes out of the time for the screens.
-- **Bring your references for the builder by about 28 December,** starting with how it looks on a phone. The frame around a page comes next.
+- **Try the first cut** on 30 December, from its test sheet.
+- **Bring your references for the builder's look** after that; this first cut stands in for it.
 - **Your test runs 0 and 1:** `docs/testing/p0.md` (about 20 minutes) and `docs/testing/p1.md` (about 25), both on staging. What you find is fixed first.
 - **Decide by 20 January whether the first people start about 1 February, by invite.** Recommendation: yes. They need hrizzup.com itself, so it takes your "release" and two paid plans (Vercel Pro and Supabase Pro, about $45 a month in all).
 - **Two small yeses:** let the layout check allow text meant only for screen readers, with its own tests (it keeps some library elements out today); and accept that raw headers can still give away that the admin console exists, since nothing of its content reaches a stranger. Recommendation: yes to both.
@@ -70,11 +75,10 @@ The first two wait for your answer. The others come up when we discuss the part 
 
 ## What's next
 
-1. Your look at the elements from the one-day run, then the talk on the brain.
-2. The plan for the lanes, talked through with you. Each then builds overnight on your go.
-3. The change to the 2-second test, once you answer.
+1. The run to 30 December: drafts and links on staging, then remix, the marketplace and the three ways to bring an AI, then the front, gifts, people met and print, then everything played through on a phone and a laptop.
+2. Your try of it, and the refining.
+3. The ways of coming in, and the personal feed of what people make, worked out with you.
 4. Your test runs 0 and 1.
-5. The builder's screens, from your references, then the first site with no AI.
 
 ## Read for detail
 

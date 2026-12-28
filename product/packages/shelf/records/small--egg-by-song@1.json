@@ -1,0 +1,352 @@
+{
+ "key": "small/egg-by-song",
+ "version": 1,
+ "plug": 1,
+ "small": true,
+ "name": "The egg you listened to",
+ "says": "Put a record on and an egg goes into the water. When the song is over it is done, runny or hard.",
+ "group": "music",
+ "suits": [
+  "band with a new record",
+  "breakfast café",
+  "radio show",
+  "flat share",
+  "guest house",
+  "songwriter",
+  "cooking class"
+ ],
+ "job": [
+  "my music",
+  "right now"
+ ],
+ "kind": "player",
+ "mood": [
+  "cheerful",
+  "tidy"
+ ],
+ "colour": [
+  "orange",
+  "white",
+  "black"
+ ],
+ "goes": [
+  "music",
+  "food and drink",
+  "work and trade",
+  "friends"
+ ],
+ "loud": "loud",
+ "era": "no time",
+ "does": "Boil an egg to a song",
+ "remix": "all",
+ "size": {
+  "narrow": 0.467,
+  "wide": 1.778,
+  "turn": 560
+ },
+ "front": {
+  "file": "index.html"
+ },
+ "still": {},
+ "fill": {
+  "words": {
+   "kind": "group",
+   "fields": {
+    "where": {
+     "kind": "text",
+     "ask": "What do you call your breakfast, or your kitchen?",
+     "from": "name",
+     "max": 26
+    },
+    "egg0": {
+     "kind": "text",
+     "ask": "Who gets the first egg?",
+     "max": 10
+    },
+    "egg1": {
+     "kind": "text",
+     "ask": "And the second?",
+     "max": 10
+    },
+    "egg2": {
+     "kind": "text",
+     "ask": "And the third?",
+     "max": 10
+    },
+    "egg3": {
+     "kind": "text",
+     "ask": "Is there a fourth at your table?",
+     "max": 10
+    },
+    "stopped": {
+     "kind": "text",
+     "ask": "And when somebody stops too early?",
+     "max": 30
+    },
+    "ready": {
+     "kind": "text",
+     "ask": "What do you call out when it is done?",
+     "max": 26
+    },
+    "inside": {
+     "kind": "text",
+     "ask": "What would you say about the shortest song?",
+     "max": 44,
+     "line": 23,
+     "rows": 2
+    },
+    "newone": {
+     "kind": "text",
+     "ask": "How do you ask people for a song of theirs?",
+     "max": 22
+    },
+    "newsmall": {
+     "kind": "text",
+     "ask": "And what do they get for it?",
+     "max": 30
+    }
+   }
+  },
+  "songs": {
+   "kind": "list",
+   "ask": "Which songs should people put on?",
+   "need": true,
+   "max": 40,
+   "of": {
+    "kind": "group",
+    "fields": {
+     "title": {
+      "kind": "text",
+      "label": "What is it called?",
+      "need": true,
+      "max": 34
+     },
+     "len": {
+      "kind": "text",
+      "label": "How long is it? 3:31",
+      "max": 5
+     },
+     "line": {
+      "kind": "text",
+      "label": "What do you say about it?",
+      "max": 44
+     },
+     "sound": {
+      "kind": "file",
+      "label": "The song itself",
+      "of": "sound"
+     },
+     "who": {
+      "kind": "text",
+      "label": "Whose egg is it for?",
+      "max": 10
+     },
+     "times": {
+      "kind": "number",
+      "label": "How many times over?",
+      "min": 1,
+      "max": 8
+     }
+    }
+   }
+  }
+ },
+ "look": {
+  "swaps": {
+   "kind": "group",
+   "fields": {
+    "light": {
+     "kind": "choice",
+     "ask": "morning or night",
+     "label": "The time of day",
+     "options": [
+      {
+       "name": "morning",
+       "label": "Morning"
+      },
+      {
+       "name": "night",
+       "label": "Late at night"
+      }
+     ],
+     "default": "morning"
+    }
+   }
+  },
+  "pictures": {
+   "kind": "group",
+   "fields": {
+    "ground": {
+     "kind": "file",
+     "ask": "Your table, from above",
+     "of": "picture"
+    },
+    "pot": {
+     "kind": "file",
+     "ask": "Your pot",
+     "of": "picture"
+    },
+    "lid": {
+     "kind": "file",
+     "ask": "Its lid",
+     "of": "picture"
+    },
+    "platter": {
+     "kind": "file",
+     "of": "picture"
+    },
+    "arm": {
+     "kind": "file",
+     "of": "picture"
+    },
+    "disc": {
+     "kind": "file",
+     "of": "picture"
+    },
+    "plate": {
+     "kind": "file",
+     "of": "picture"
+    },
+    "spoon": {
+     "kind": "file",
+     "of": "picture"
+    },
+    "glass": {
+     "kind": "file",
+     "of": "picture"
+    },
+    "tape": {
+     "kind": "file",
+     "of": "picture"
+    },
+    "sleeve": {
+     "kind": "file",
+     "of": "picture"
+    },
+    "yolk": {
+     "kind": "file",
+     "of": "picture"
+    },
+    "knob": {
+     "kind": "file",
+     "of": "picture"
+    },
+    "egg0": {
+     "kind": "file",
+     "of": "picture"
+    },
+    "egg1": {
+     "kind": "file",
+     "of": "picture"
+    },
+    "egg2": {
+     "kind": "file",
+     "of": "picture"
+    },
+    "egg3": {
+     "kind": "file",
+     "of": "picture"
+    },
+    "done0": {
+     "kind": "file",
+     "of": "picture"
+    },
+    "done1": {
+     "kind": "file",
+     "of": "picture"
+    },
+    "done2": {
+     "kind": "file",
+     "of": "picture"
+    },
+    "done3": {
+     "kind": "file",
+     "of": "picture"
+    },
+    "done4": {
+     "kind": "file",
+     "of": "picture"
+    },
+    "done5": {
+     "kind": "file",
+     "of": "picture"
+    },
+    "done6": {
+     "kind": "file",
+     "of": "picture"
+    }
+   }
+  }
+ },
+ "starts": [
+  "songs"
+ ],
+ "about": [
+  "words/where",
+  "songs"
+ ],
+ "bound": [
+  "music",
+  "songs",
+  "breakfast",
+  "eggs"
+ ],
+ "recipes": [
+  {
+   "as": "songs",
+   "to": "songs",
+   "takes": "list",
+   "least": 1,
+   "most": 40,
+   "map": {
+    "title": "name",
+    "line": "note",
+    "sound": "sound"
+   },
+   "set": {
+    "times": 1
+   },
+   "long": {
+    "title": 34,
+    "line": 44
+   },
+   "vary": {
+    "hand": [
+     "annie",
+     "zeyada",
+     "again"
+    ],
+    "tint": [
+     "hue-rotate(140deg) saturate(.28) brightness(1.05)",
+     "hue-rotate(-20deg) saturate(.9) brightness(1)",
+     "hue-rotate(40deg) saturate(.45) brightness(1.02)",
+     "saturate(.95) brightness(1.06)",
+     "hue-rotate(-30deg) saturate(.75) brightness(1.05)"
+    ]
+   }
+  },
+  {
+   "as": "tape",
+   "to": "words/where",
+   "takes": "text",
+   "long": {
+    "where": 26
+   }
+  },
+  {
+   "as": "table",
+   "to": "pictures/ground",
+   "takes": "picture"
+  }
+ ],
+ "adds": [
+  "sleeves"
+ ],
+ "ideas": [
+  "a kettle that boils to a voice message from home",
+  "a bread that proves for as long as a whole album side",
+  "a parking meter that runs out when the last song of a mixtape does"
+ ],
+ "why": "",
+ "bytes": 1069439
+}

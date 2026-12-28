@@ -1,0 +1,253 @@
+{
+ "key": "small/visiting-hours",
+ "version": 1,
+ "plug": 1,
+ "small": true,
+ "name": "Visiting hours",
+ "says": "Everything begun and not finished lies in its own bed, with a chart. Whoever comes by can help.",
+ "group": "right now",
+ "suits": [
+  "maker",
+  "repair café",
+  "restoration workshop",
+  "community garden",
+  "animal rescue",
+  "hackspace",
+  "school project",
+  "band"
+ ],
+ "job": [
+  "right now",
+  "what I make"
+ ],
+ "kind": "room",
+ "mood": [
+  "funny",
+  "tender"
+ ],
+ "colour": [
+  "green",
+  "white"
+ ],
+ "goes": [
+  "making things",
+  "games",
+  "machines and computers"
+ ],
+ "loud": "quiet",
+ "era": "1950s",
+ "does": "See how the unfinished things are, and offer to help",
+ "remix": "all",
+ "size": {
+  "narrow": 0.467,
+  "wide": 1.778,
+  "turn": 640,
+  "half": true
+ },
+ "front": {
+  "file": "index.html"
+ },
+ "still": {},
+ "fill": {
+  "words": {
+   "kind": "group",
+   "fields": {
+    "title": {
+     "kind": "text",
+     "ask": "When may people come and see what you haven't finished?",
+     "max": 40
+    },
+    "under": {
+     "kind": "text",
+     "ask": "What must nobody ask you about it?",
+     "max": 28
+    },
+    "ward": {
+     "kind": "text",
+     "ask": "What do you call all the things you've begun?",
+     "max": 18
+    },
+    "quiet": {
+     "kind": "text",
+     "ask": "What would you ask of anybody who comes in?",
+     "max": 16
+    },
+    "free": {
+     "kind": "text",
+     "ask": "What did you begin and never say that it is over?",
+     "max": 28
+    },
+    "offer": {
+     "kind": "text",
+     "ask": "What would you love to hear from somebody who comes by?",
+     "max": 16
+    },
+    "home": {
+     "kind": "text",
+     "ask": "What do you say when one is finished?",
+     "max": 12
+    }
+   }
+  },
+  "projects": {
+   "kind": "list",
+   "ask": "What have you begun and not finished?",
+   "need": true,
+   "max": 28,
+   "of": {
+    "kind": "group",
+    "fields": {
+     "name": {
+      "kind": "text",
+      "label": "What is it?",
+      "need": true,
+      "max": 28
+     },
+     "says": {
+      "kind": "text",
+      "label": "How is it doing?",
+      "max": 80
+     },
+     "needs": {
+      "kind": "text",
+      "label": "What would help it?",
+      "max": 70
+     },
+     "wants": {
+      "kind": "text",
+      "label": "The same in one or two words",
+      "max": 12
+     },
+     "state": {
+      "kind": "choice",
+      "label": "Its state",
+      "options": [
+       {
+        "name": "stable",
+        "label": "Stable"
+       },
+       {
+        "name": "better",
+        "label": "Better"
+       },
+       {
+        "name": "critical",
+        "label": "Critical"
+       },
+       {
+        "name": "asleep",
+        "label": "Asleep"
+       },
+       {
+        "name": "discharged",
+        "label": "Finished, gone home"
+       },
+       {
+        "name": "passed",
+        "label": "Over for good"
+       }
+      ]
+     },
+     "on": {
+      "kind": "text",
+      "label": "When was it finished?",
+      "max": 14
+     },
+     "since": {
+      "kind": "text",
+      "label": "Since when?",
+      "max": 18
+     },
+     "there": {
+      "kind": "text",
+      "label": "What is there of it so far?",
+      "max": 110
+     },
+     "photo": {
+      "kind": "file",
+      "label": "A photo of it",
+      "of": "picture"
+     },
+     "pic": {
+      "kind": "file",
+      "label": "Or the thing itself, cut out",
+      "of": "cut"
+     },
+     "link": {
+      "kind": "link",
+      "label": "Where can one see it?"
+     },
+     "hours": {
+      "kind": "list",
+      "label": "Hours you gave it in each of the last twelve weeks",
+      "max": 12,
+      "of": {
+       "kind": "number",
+       "min": 0,
+       "max": 99
+      }
+     }
+    }
+   }
+  }
+ },
+ "look": {},
+ "starts": [
+  "projects"
+ ],
+ "about": [
+  "words/ward",
+  "projects"
+ ],
+ "bound": [
+  "projects",
+  "unfinished things",
+  "works in progress",
+  "repairs",
+  "restoration",
+  "plants",
+  "animals"
+ ],
+ "recipes": [
+  {
+   "as": "projects",
+   "to": "projects",
+   "takes": "list",
+   "least": 1,
+   "most": 28,
+   "map": {
+    "name": "name",
+    "says": "note",
+    "photo": "picture",
+    "link": "link",
+    "foot": {
+     "of": "when"
+    }
+   },
+   "long": {
+    "name": 28,
+    "says": 80,
+    "foot": 16
+   }
+  },
+  {
+   "as": "ward",
+   "to": "words/ward",
+   "takes": "text",
+   "long": {
+    "ward": 18
+   }
+  }
+ ],
+ "adds": [
+  "helpers",
+  "bedside"
+ ],
+ "ideas": [
+  "a greenhouse where each project is a seedling in a pot and the hours are water",
+  "a library returns desk where abandoned books wait with their slips",
+  "a lost property office where every dropped thing has a tag and a date"
+ ],
+ "why": "",
+ "bytes": 676975
+}

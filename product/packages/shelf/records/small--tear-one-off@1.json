@@ -1,0 +1,208 @@
+{
+ "key": "small/tear-one-off",
+ "version": 1,
+ "plug": 1,
+ "small": true,
+ "name": "Tear one off",
+ "says": "A paper taped to a post in the street. Whoever is interested tears off a strip and writes to you.",
+ "group": "messages",
+ "suits": [
+  "choir or band",
+  "flat share",
+  "language teacher",
+  "repair workshop",
+  "sports club short of a player",
+  "charity looking for helpers",
+  "somebody new in town",
+  "research study"
+ ],
+ "job": [
+  "write to me",
+  "what I make"
+ ],
+ "kind": "paper",
+ "mood": [
+  "funny",
+  "restless"
+ ],
+ "colour": [
+  "white",
+  "grey",
+  "red"
+ ],
+ "goes": [
+  "the city",
+  "music",
+  "home and family"
+ ],
+ "loud": "quiet",
+ "era": "1990s",
+ "does": "Tear off a strip and write about it",
+ "remix": "all",
+ "size": {
+  "narrow": 0.54,
+  "wide": 0.54,
+  "turn": 640,
+  "least": 300,
+  "most": 520,
+  "half": true
+ },
+ "clear": true,
+ "front": {
+  "file": "index.html"
+ },
+ "still": {},
+ "fill": {
+  "notes": {
+   "kind": "list",
+   "ask": "What are you looking for, or what do you offer?",
+   "from": "asked",
+   "need": true,
+   "max": 10,
+   "of": {
+    "kind": "group",
+    "fields": {
+     "head": {
+      "kind": "text",
+      "label": "In two or three words",
+      "need": true,
+      "max": 40
+     },
+     "text": {
+      "kind": "long_text",
+      "label": "A few short lines about it",
+      "max": 110
+     },
+     "picture": {
+      "kind": "file",
+      "label": "A picture",
+      "of": "picture"
+     },
+     "phone": {
+      "kind": "text",
+      "label": "A number to call, if you want one",
+      "max": 16
+     },
+     "strip": {
+      "kind": "text",
+      "label": "What people take home",
+      "max": 40
+     },
+     "found": {
+      "kind": "text",
+      "label": "Found already? Say so",
+      "max": 24
+     }
+    }
+   }
+  },
+  "back": {
+   "kind": "group",
+   "ask": "Is there something else you want to say, for those who look twice?",
+   "fields": {
+    "head": {
+     "kind": "text",
+     "label": "In two or three words",
+     "max": 40
+    },
+    "text": {
+     "kind": "text",
+     "label": "One line about it",
+     "max": 60
+    },
+    "strip": {
+     "kind": "text",
+     "label": "What people take home",
+     "max": 32
+    }
+   }
+  },
+  "words": {
+   "kind": "group",
+   "fields": {
+    "hello": {
+     "kind": "text",
+     "ask": "How does a message to you begin?",
+     "max": 60
+    }
+   }
+  }
+ },
+ "look": {
+  "swaps": {
+   "kind": "group",
+   "fields": {
+    "support": {
+     "kind": "choice",
+     "ask": "Where is it stuck: a post, or the glass of a shelter?",
+     "label": "Where it is taped",
+     "options": [
+      {
+       "name": "post",
+       "label": "a post in the street"
+      },
+      {
+       "name": "pane",
+       "label": "the glass of a bus shelter"
+      }
+     ],
+     "default": "post"
+    }
+   }
+  }
+ },
+ "starts": [
+  "notes"
+ ],
+ "about": [
+  "notes"
+ ],
+ "bound": [],
+ "recipes": [
+  {
+   "as": "notes",
+   "to": "notes",
+   "takes": "list",
+   "least": 1,
+   "most": 10,
+   "map": {
+    "head": {
+     "of": "name",
+     "as": "upper"
+    },
+    "text": "note",
+    "picture": "picture"
+   },
+   "set": {
+    "count": 10,
+    "strip": "",
+    "phone": ""
+   },
+   "vary": {
+    "taken": [
+     2,
+     1,
+     0,
+     1,
+     2,
+     0
+    ]
+   },
+   "long": {
+    "head": 40,
+    "text": 110
+   }
+  }
+ ],
+ "adds": [
+  "letters",
+  "writing"
+ ],
+ "ideas": [
+  "a lost cat with strips that say where to ring if you see it",
+  "a shelf of lessons, one sheet each, strips that book an hour",
+  "a room to let on a shop window, the strips take a viewing time"
+ ],
+ "why": "",
+ "bytes": 450063
+}

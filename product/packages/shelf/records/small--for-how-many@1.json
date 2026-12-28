@@ -1,0 +1,379 @@
+{
+ "key": "small/for-how-many",
+ "version": 1,
+ "plug": 1,
+ "small": true,
+ "name": "For how many?",
+ "says": "A recipe laid out on the table. Say how many are coming, and everything on it is counted again.",
+ "group": "collections",
+ "suits": [
+  "home cook",
+  "supper club",
+  "caterer",
+  "youth camp",
+  "community kitchen",
+  "cooking class",
+  "food writer"
+ ],
+ "job": [
+  "what I love",
+  "my words"
+ ],
+ "kind": "object",
+ "mood": [
+  "cozy",
+  "loud"
+ ],
+ "colour": [
+  "white",
+  "orange",
+  "green"
+ ],
+ "goes": [
+  "food and drink",
+  "home and family",
+  "holidays and parties"
+ ],
+ "loud": "in between",
+ "era": "today",
+ "does": "Say how many are coming, and cook for exactly that many",
+ "remix": "all",
+ "size": {
+  "narrow": 0.5,
+  "wide": 1.778,
+  "turn": 700,
+  "half": true
+ },
+ "front": {
+  "file": "index.html"
+ },
+ "still": {},
+ "fill": {
+  "people": {
+   "kind": "number",
+   "ask": "For how many people is it, the way you make it?",
+   "min": 1,
+   "max": 100
+  },
+  "words": {
+   "kind": "group",
+   "fields": {
+    "title": {
+     "kind": "text",
+     "ask": "What do you cook when people are coming?",
+     "from": "name",
+     "max": 24
+    },
+    "how": {
+     "kind": "text",
+     "ask": "Whose way of making it is that?",
+     "from": "line",
+     "max": 40
+    },
+    "back": {
+     "kind": "text",
+     "ask": "Where do you have it from? The story goes on the back",
+     "max": 120
+    },
+    "pencil": {
+     "kind": "text",
+     "ask": "What did you change last time you made it?",
+     "max": 50
+    },
+    "pot": {
+     "kind": "text",
+     "ask": "What happens when a whole crowd is coming?",
+     "max": 44
+    },
+    "lost": {
+     "kind": "text",
+     "ask": "Is there a dish that left with somebody?",
+     "max": 70
+    }
+   }
+  },
+  "needs": {
+   "kind": "list",
+   "ask": "What goes into it, and how much?",
+   "need": true,
+   "max": 14,
+   "of": {
+    "kind": "group",
+    "fields": {
+     "what": {
+      "kind": "text",
+      "label": "What is it?",
+      "need": true,
+      "max": 26
+     },
+     "much": {
+      "kind": "number",
+      "label": "How much?",
+      "min": 0,
+      "max": 20000
+     },
+     "unit": {
+      "kind": "choice",
+      "label": "Counted in",
+      "options": [
+       {
+        "name": "",
+        "label": "pieces"
+       },
+       {
+        "name": "g",
+        "label": "grams"
+       },
+       {
+        "name": "tsp",
+        "label": "teaspoons"
+       },
+       {
+        "name": "hand",
+        "label": "handfuls"
+       }
+      ]
+     },
+     "note": {
+      "kind": "text",
+      "label": "What do you say about it?",
+      "max": 34
+     },
+     "instead": {
+      "kind": "text",
+      "label": "What else would do?",
+      "max": 34
+     },
+     "pic": {
+      "kind": "file",
+      "label": "A photograph of it",
+      "of": "cut"
+     }
+    }
+   }
+  },
+  "steps": {
+   "kind": "list",
+   "ask": "How do you make it, one thing after the other?",
+   "max": 12,
+   "of": {
+    "kind": "group",
+    "fields": {
+     "say": {
+      "kind": "text",
+      "label": "What do you do?",
+      "need": true,
+      "max": 90
+     },
+     "min": {
+      "kind": "number",
+      "label": "How many minutes?",
+      "min": 0,
+      "max": 600
+     },
+     "tag": {
+      "kind": "text",
+      "label": "One word for the clock",
+      "max": 14
+     }
+    }
+   }
+  },
+  "recipes": {
+   "kind": "list",
+   "ask": "What else do you cook for a full table?",
+   "max": 3,
+   "of": {
+    "kind": "group",
+    "fields": {
+     "name": {
+      "kind": "text",
+      "label": "What is it called?",
+      "need": true,
+      "max": 24
+     },
+     "how": {
+      "kind": "text",
+      "label": "In one line",
+      "max": 40
+     },
+     "needs": {
+      "kind": "list",
+      "max": 14,
+      "of": {
+       "kind": "group",
+       "fields": {
+        "what": {
+         "kind": "text",
+         "label": "What is it?",
+         "need": true,
+         "max": 26
+        },
+        "much": {
+         "kind": "number",
+         "label": "How much?",
+         "min": 0,
+         "max": 20000
+        },
+        "unit": {
+         "kind": "choice",
+         "label": "Counted in",
+         "options": [
+          {
+           "name": "",
+           "label": "pieces"
+          },
+          {
+           "name": "g",
+           "label": "grams"
+          },
+          {
+           "name": "tsp",
+           "label": "teaspoons"
+          },
+          {
+           "name": "hand",
+           "label": "handfuls"
+          }
+         ]
+        },
+        "note": {
+         "kind": "text",
+         "label": "What do you say about it?",
+         "max": 34
+        }
+       }
+      }
+     },
+     "steps": {
+      "kind": "list",
+      "max": 12,
+      "of": {
+       "kind": "group",
+       "fields": {
+        "say": {
+         "kind": "text",
+         "label": "What do you do?",
+         "need": true,
+         "max": 90
+        },
+        "min": {
+         "kind": "number",
+         "label": "How many minutes?",
+         "min": 0,
+         "max": 600
+        }
+       }
+      }
+     }
+    }
+   }
+  }
+ },
+ "look": {
+  "pictures": {
+   "kind": "group",
+   "fields": {
+    "table": {
+     "kind": "file",
+     "ask": "Your own table, from above",
+     "of": "picture"
+    }
+   }
+  }
+ },
+ "starts": [
+  "words/title",
+  "needs"
+ ],
+ "about": [
+  "words/title",
+  "words/how",
+  "needs",
+  "steps"
+ ],
+ "bound": [
+  "cooking",
+  "food",
+  "recipes",
+  "hosting"
+ ],
+ "recipes": [
+  {
+   "as": "needs",
+   "to": "needs",
+   "takes": "list",
+   "least": 1,
+   "most": 14,
+   "needs": [
+    "count"
+   ],
+   "map": {
+    "what": "name",
+    "much": "count",
+    "note": "note",
+    "pic": "picture"
+   },
+   "set": {
+    "unit": ""
+   },
+   "long": {
+    "what": 26,
+    "note": 34
+   }
+  },
+  {
+   "as": "ingredients",
+   "to": "needs",
+   "takes": "list",
+   "least": 1,
+   "most": 14,
+   "map": {
+    "what": "name",
+    "note": "note",
+    "pic": "picture"
+   },
+   "long": {
+    "what": 30,
+    "note": 34
+   }
+  },
+  {
+   "as": "steps",
+   "to": "steps",
+   "takes": "list",
+   "least": 1,
+   "most": 12,
+   "map": {
+    "say": "name"
+   },
+   "long": {
+    "say": 90
+   }
+  },
+  {
+   "as": "title",
+   "to": "words/title",
+   "takes": "text",
+   "long": {
+    "title": 24
+   }
+  },
+  {
+   "as": "table",
+   "to": "pictures/table",
+   "takes": "picture"
+  }
+ ],
+ "adds": [
+  "pencil",
+  "lost"
+ ],
+ "ideas": [
+  "a packing table: say how many nights, and the socks and shirts lay themselves out beside the open bag",
+  "a potter's shelf: say how many cups somebody orders, and the clay balls, glaze and kiln hours are laid out",
+  "a seed bed seen from above: say how long the row is, and the packets and stakes lie ready, month by month"
+ ],
+ "why": "",
+ "bytes": 890917
+}
