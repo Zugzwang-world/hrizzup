@@ -44,5 +44,15 @@ export function cells(band: Pick<Band, 'way' | 'wide'>, things: readonly Thing[]
     if (joins) open.push(thing);
     else found.push([thing]);
   }
-  return found;
+  return found.length === 1 ? columnsOfWords(things, columns) : found;
+}
+
+/** Nothing but words, side by side: the title has the first column, and what follows is shared out over the others in its order. */
+function columnsOfWords(things: readonly Thing[], columns: number): Thing[][] {
+  const titled = things[0]?.is === 'own/title';
+  const rest = titled ? things.slice(1) : things;
+  const room = titled ? columns - 1 : columns;
+  const each = Math.ceil(rest.length / room);
+  const shared = Array.from({ length: room }, (_, at) => rest.slice(at * each, (at + 1) * each));
+  return [...(titled ? [things.slice(0, 1)] : []), ...shared].filter((one) => one.length > 0);
 }

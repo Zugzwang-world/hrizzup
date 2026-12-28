@@ -1,4 +1,5 @@
 import type { Answers, FileFacts, Files, Json, Link, Page, Step } from '@hrizzup/page';
+import type { Guest } from './calls/b.ts';
 
 /**
  * Everything the builder keeps, as one interface: `store-memory.ts` is the stand-in in development, the database comes in its place
@@ -108,7 +109,7 @@ export interface Live {
 }
 
 /** Who is on a page right now. */
-export type Here = { screens: number; ai?: { name: string; doing: string } };
+export type Here = { screens: number; ai?: Guest };
 export interface Presence {
   /** This screen is there. Answers who is. */
   seen(me: Me, page: string, screen: string): Promise<Here>;

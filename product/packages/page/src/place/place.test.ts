@@ -149,6 +149,16 @@ describe('what stands in one column', () => {
   it('gives each of two things its own column, words or not', () => {
     expect(cells(side, [thing('a', 's'), thing('b', 's')])).toHaveLength(2);
   });
+  it('gives a title over nothing but words the first column, and shares the words out', () => {
+    const all = [
+      thing('a', 's', 'own/title'),
+      ...['b', 'c', 'd'].map((id) => thing(id, 's', 'own/words')),
+    ];
+    const ids = (wide?: 3) =>
+      cells(wide ? { ...side, wide } : side, all).map((one) => one.map((it) => it.id));
+    expect(ids()).toEqual([['a'], ['b', 'c', 'd']]);
+    expect(ids(3)).toEqual([['a'], ['b', 'c'], ['d']]);
+  });
   it('lays all words over the one that fills the screen', () => {
     const all = [thing('a', 'f', 'own/title'), thing('b', 'f', 'own/picture'), thing('c', 'f')];
     expect(cells(band('f', 'full'), all).map((one) => one.map((it) => it.id))).toEqual([
