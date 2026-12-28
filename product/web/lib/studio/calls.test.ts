@@ -1028,6 +1028,7 @@ it('has every call the builder is made of', () => {
       "ai.paste",
       "ai.rest",
       "ai.text",
+      "brain.live",
       "docs.add",
       "docs.get",
       "files.done",

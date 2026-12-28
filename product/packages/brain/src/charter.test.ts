@@ -51,8 +51,15 @@ import * as words from './words.ts';
  * and the site prove their part of 1.4, 2.2, 3.5, 4.1, 4.4, 4.5, 5.4, 5.5, 7.1, 7.2 and 7.3 in tests of
  * their own (docs/brain/design.md, section 8).
  */
-const NOT_YET: readonly string[] = ['2.4', '2.5', '2.6', '4.3', '5.6'];
-const ELSEWHERE: Readonly<Record<string, string>> = {};
+const NOT_YET: readonly string[] = [];
+const STORE = 'infra/supabase/tests/brain.test.sql';
+const ELSEWHERE: Readonly<Record<string, string>> = {
+  '2.4': STORE,
+  '2.5': 'product/web/lib/brain/gate.test.ts',
+  '2.6': STORE,
+  '4.3': STORE,
+  '5.6': STORE,
+};
 
 const here = (path: string) => readFileSync(new URL(path, import.meta.url), 'utf8');
 
@@ -99,6 +106,9 @@ describe('the charter', { timeout: 60_000 }, () => {
     expect(new Set(lines).size).toBe(lines.length);
     expect(lines.length).toBeGreaterThan(30);
     expect([...tested, ...NOT_YET, ...Object.keys(ELSEWHERE)].sort()).toEqual([...lines].sort());
+    for (const [line, file] of Object.entries(ELSEWHERE)) {
+      expect(here(`../../../../${file}`), `${line} in ${file}`).toContain(`'${line} `);
+    }
   });
 
   it('1.1 shows a possibility, never the best one', () => {

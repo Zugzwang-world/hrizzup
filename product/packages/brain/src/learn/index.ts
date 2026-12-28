@@ -12,6 +12,6 @@ export { type Learnt, NOTHING_LEARNT, whatItKnows } from '../pattern.ts';
 export { ideasFor } from '../suggest.ts';
 export { type LearntWay, readKnowledge, toPattern, wayId } from '../ways.ts';
 export { type By, type Digest, type DigestThing, digest, type StepLike } from './digest.ts';
-export { type Knowledge, learn, type Report } from './learn.ts';
+export { type Knowledge, type Learned, learn, learning, type Report } from './learn.ts';
 export type { Read } from './people.ts';
 export { BY, DIGEST_KEYS, DIGEST_WORDS } from './words.ts';

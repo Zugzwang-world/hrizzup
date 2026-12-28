@@ -7,6 +7,7 @@ import { layoutProblems } from './layout.ts';
 import { elementChecks, isElementPage } from './pages/elements.ts';
 import { identityChecks, isIdentityPage } from './pages/identity.ts';
 import { consoleSocialAdminChecks } from './pages/social/console.ts';
+import { brainAdminChecks } from './pages/studio-f.ts';
 import { pagesIn } from './pages.ts';
 import { asBrowserCookie } from './support/bypass.ts';
 import {
@@ -77,6 +78,8 @@ function pagesToCheck(): Check[] {
       { name: 'console-admin', path: '/console', admin: 'Console' },
       // The console's pages for the agent beta, as the admin sees them (pages/social/console.ts).
       ...consoleSocialAdminChecks,
+      // The brain's console page, as the admin sees it (pages/studio-f.ts).
+      ...brainAdminChecks,
       // The library's elements, each alone on its own page (pages/elements.ts), except the one pages.ts lists.
       ...elementChecks(),
       // The business page's root view, which the Speed check doesn't measure (pages/identity.ts); the others are in pages.ts.
