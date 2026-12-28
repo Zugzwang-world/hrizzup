@@ -1,4 +1,4 @@
-import { pourList, recipeOf } from '@hrizzup/shelf';
+import { laidUnder, pourList, recipeOf } from '@hrizzup/shelf';
 import { isObject, type JsonObject } from './json.ts';
 import { partsOf, valueAt } from './path.ts';
 import type { ElementRecord } from './record.ts';
@@ -10,13 +10,20 @@ export type From = { $from: string; as?: string };
 export const isFrom = (value: unknown): value is From =>
   isObject(value) && typeof value.$from === 'string';
 
-/** A list as an element's own list, by the shelf's recipe. Without one, the items as they are. */
-function poured(list: List, record: ElementRecord | undefined, as: string | undefined): Json[] {
+/**
+ * A list as an element's own list, by the shelf's recipe. An element that has recipes, asked by a name it doesn't know, gets nothing:
+ * never the items as they are, which hold more than it may show. Without recipes, or without a name, they go as they are.
+ */
+function poured(
+  list: List,
+  record: ElementRecord | undefined,
+  as: string | undefined,
+): Json[] | undefined {
   const recipe = as === undefined ? undefined : recipeOf(record ?? {}, as);
   // The shelf hands out what nobody may change; what it pours is made fresh.
-  return recipe
-    ? (pourList(list.items, recipe) as Json[])
-    : list.items.map((item) => ({ ...item }));
+  if (recipe) return pourList(list.items, recipe) as Json[];
+  if (as !== undefined && record?.recipes?.length) return undefined;
+  return list.items.map((item) => ({ ...item }));
 }
 
 /** What a `$from` names: the page's name or line, a fact, a list poured, or one value of a list's item. */
@@ -48,9 +55,28 @@ export function fillIn(value: Json, take: (from: From) => Json | undefined): Jso
   return out;
 }
 
+/**
+ * A fill with every `$from` answered by `take`, and with what makes way for what was poured (a recipe's `also`): the element's own
+ * samples beside the person's list go. What the person put there themselves always stays.
+ */
+export function pouredIn(
+  fill: Json,
+  record: ElementRecord | undefined,
+  take: (from: From) => Json | undefined,
+): Json {
+  const also: JsonObject[] = [];
+  const filled = fillIn(fill, (from) => {
+    const value = take(from);
+    const recipe = value === undefined || !from.as ? undefined : recipeOf(record ?? {}, from.as);
+    if (recipe?.also) also.push(recipe.also as JsonObject);
+    return value;
+  });
+  return also.reduce<Json>((over, under) => laidUnder(under, over) as Json, filled ?? {});
+}
+
 /** A thing's finished fill: everything poured in from the page's lists, names and facts. */
 export function resolve(page: Page, thing: Thing, record?: ElementRecord): Json {
-  return fillIn(thing.fill, (from) => takeFrom(page, from, record)) ?? {};
+  return pouredIn(thing.fill, record, (from) => takeFrom(page, from, record));
 }
 
 /** Every `$from` in a value. */

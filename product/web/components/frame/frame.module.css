@@ -1,0 +1,157 @@
+/* One element on a page. The box has its height before anything loads, from the element's own shape, so nothing shifts. */
+.holder {
+  container-type: inline-size;
+  width: 100%;
+  max-width: var(--most, none);
+  margin-inline: auto;
+}
+.box {
+  position: relative;
+  width: 100%;
+  overflow: clip;
+  aspect-ratio: var(--narrow);
+}
+.says .box {
+  aspect-ratio: auto;
+  height: var(--tall-now, var(--tall-phone, 480px));
+}
+.fills,
+.fills .box {
+  height: 100%;
+  max-width: none;
+  aspect-ratio: auto;
+}
+.clear .box {
+  overflow: visible;
+}
+@container (min-width: 480px) {
+  .turn480 {
+    aspect-ratio: var(--wide);
+  }
+}
+@container (min-width: 560px) {
+  .turn560 {
+    aspect-ratio: var(--wide);
+  }
+  .says .box {
+    height: var(--tall-now, var(--tall-laptop, 420px));
+  }
+}
+@container (min-width: 640px) {
+  .turn640 {
+    aspect-ratio: var(--wide);
+  }
+}
+@container (min-width: 720px) {
+  .turn720 {
+    aspect-ratio: var(--wide);
+  }
+}
+@container (min-width: 820px) {
+  .turn820 {
+    aspect-ratio: var(--wide);
+  }
+}
+@container (min-width: 960px) {
+  .turn960 {
+    aspect-ratio: var(--wide);
+  }
+}
+.still,
+.live {
+  position: absolute;
+  inset: 0;
+  width: 100%;
+  height: 100%;
+  border: 0;
+  display: block;
+}
+.host {
+  position: absolute;
+  inset: 0;
+}
+.still {
+  object-fit: cover;
+}
+.clear .still {
+  object-fit: contain;
+}
+/* Without a photograph: the element's name on the page's own paper. */
+.stand {
+  position: absolute;
+  inset: 0;
+  margin: 0;
+  padding: 1rem;
+  display: grid;
+  place-items: center;
+  text-align: center;
+  overflow-wrap: anywhere;
+}
+/* the still for a narrow box and the one for a wide box; the browser fetches only the one that shows */
+.onlyWide {
+  display: none;
+}
+@container (min-width: 480px) {
+  .turn480 .onlyNarrow {
+    display: none;
+  }
+  .turn480 .onlyWide {
+    display: block;
+  }
+}
+@container (min-width: 560px) {
+  .turn560 .onlyNarrow {
+    display: none;
+  }
+  .turn560 .onlyWide {
+    display: block;
+  }
+}
+@container (min-width: 640px) {
+  .turn640 .onlyNarrow {
+    display: none;
+  }
+  .turn640 .onlyWide {
+    display: block;
+  }
+}
+@container (min-width: 720px) {
+  .turn720 .onlyNarrow {
+    display: none;
+  }
+  .turn720 .onlyWide {
+    display: block;
+  }
+}
+@container (min-width: 820px) {
+  .turn820 .onlyNarrow {
+    display: none;
+  }
+  .turn820 .onlyWide {
+    display: block;
+  }
+}
+@container (min-width: 960px) {
+  .turn960 .onlyNarrow {
+    display: none;
+  }
+  .turn960 .onlyWide {
+    display: block;
+  }
+}
+/* An element's page has no colours of its own to declare. Without this, a dark page would put a white sheet behind it. */
+.live {
+  color-scheme: light;
+  background: transparent;
+  opacity: 0;
+  pointer-events: none;
+}
+.live[data-on] {
+  opacity: 1;
+}
+.touch .live[data-on] {
+  pointer-events: auto;
+}
+.box[data-live] :is(.still, .stand) {
+  visibility: hidden;
+}

@@ -75,6 +75,20 @@ export type From =
       readonly else?: Json;
     };
 
+/** What a list is about, as far as an element cares (`sortOf` guesses it): what was made, what is loved, what is still missing. */
+export const SORTS = [
+  'songs',
+  'people',
+  'sale',
+  'places',
+  'days',
+  'works',
+  'loves',
+  'words',
+  'wanted',
+] as const;
+export type Sort = (typeof SORTS)[number];
+
 /** How a person's list becomes this element's list, with no AI. */
 export type Recipe = {
   /** Its name: `{ "$from": "lists/l_x1", "as": "board" }`. */
@@ -95,11 +109,16 @@ export type Recipe = {
   readonly least?: number;
   readonly most?: number;
   readonly map?: { readonly [field: string]: From };
-  /** What else of the element makes way once this is poured in: `{ "spike": [] }`. */
+  /** Only these sorts of list look meant in it. Left out: any list does. */
+  readonly sorts?: readonly Sort[];
+  /** What else of the element makes way once this is poured in: `{ "spike": [] }`. What a person put there themselves stays. */
   readonly also?: { readonly [field: string]: Json };
   /** The same for every item. */
   readonly set?: { readonly [field: string]: Json };
-  /** Goes round: the third item gets the third. The element's own pictures, places, leans. */
+  /**
+   * The element's own pictures, places, leans. Which one an item gets hangs on its `id`, so it keeps it when others come and go;
+   * lists of the same length go together. None is used twice before all are used.
+   */
   readonly vary?: { readonly [field: string]: readonly Json[] };
   /** What the person's items must have for it to look meant. */
   readonly needs?: readonly (
@@ -135,7 +154,7 @@ export type Size = {
 export type FileLine = readonly [path: string, bytes: number, sha256: string];
 
 export type ElementRecord = {
-  /** `breadys-bakery/eleven-left`, `core/release`, `own/words`. */
+  /** `small/eleven-left`, `core/release`, `own/words`. */
   readonly key: string;
   readonly version: number;
   readonly name: string;
@@ -166,6 +185,8 @@ export type ElementRecord = {
   readonly size?: Size;
   /** Its ground is see-through: an object, not a scene. */
   readonly clear?: true;
+  /** It draws in three dimensions: only one of these starts at a time, and few are awake together. */
+  readonly heavy?: true;
   readonly front?: {
     readonly file: string;
     readonly tall?: { readonly phone: number; readonly laptop: number };
@@ -173,8 +194,13 @@ export type ElementRecord = {
   };
   readonly full?: { readonly file: string };
   readonly print?: { readonly file: string; readonly size?: string };
-  /** Its photographs: for a narrow box, for a wide one, and a big one for print. */
-  readonly still?: { readonly narrow?: string; readonly wide?: string; readonly big?: string };
+  /** Its photographs: for a narrow box, for a wide one, the wide one again for a phone's list, and a big one for print. */
+  readonly still?: {
+    readonly narrow?: string;
+    readonly wide?: string;
+    readonly small?: string;
+    readonly big?: string;
+  };
   readonly players?: readonly string[];
   /** Without the person's own pictures it is only right for these: bread, records, a dog. */
   readonly bound?: readonly string[];
@@ -207,6 +233,7 @@ export type Card = Pick<
   | 'does'
   | 'size'
   | 'clear'
+  | 'heavy'
   | 'still'
   | 'bound'
   | 'remix'
@@ -215,4 +242,6 @@ export type Card = Pick<
 > & {
   /** What can be poured into it: `["list:board", "picture:pictures/wall"]`. */
   readonly pours: readonly string[];
+  /** How a person's list goes in, as far as choosing needs it. Left out when no list does. */
+  readonly lists?: readonly Pick<Recipe, 'as' | 'to' | 'least' | 'most' | 'needs' | 'sorts'>[];
 };
