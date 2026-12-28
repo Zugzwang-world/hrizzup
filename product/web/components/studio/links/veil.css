@@ -1,0 +1,5 @@
+/* What a link doesn't show: still there, so its owner can bring it back, and plainly gone for everybody else. */
+[data-veil] {
+  opacity: 0.13;
+  filter: grayscale(1);
+}

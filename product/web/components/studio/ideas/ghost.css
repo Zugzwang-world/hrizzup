@@ -1,0 +1,17 @@
+/* A thing that isn't there yet. */
+[data-ghost] {
+  opacity: 0.55;
+  animation: hz-ghost 500ms ease-out;
+}
+
+@keyframes hz-ghost {
+  from {
+    opacity: 0;
+  }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  [data-ghost] {
+    animation: none;
+  }
+}

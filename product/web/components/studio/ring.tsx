@@ -1,0 +1,282 @@
+'use client';
+
+import { bandsOf, type Landing } from '@hrizzup/page';
+import { useLayoutEffect, useRef } from 'react';
+import { IconButton } from '@/components/ui/button.tsx';
+import { Icon } from '@/components/ui/icons.tsx';
+import { says } from '@/content/words/studio.ts';
+import { moveBand, takeBandOff } from './acts.ts';
+import { useDesk } from './desk.ts';
+import { grip } from './grip.ts';
+import type { Pinched } from './hand.ts';
+import { SLIDE } from './slide.ts';
+import styles from './studio.module.css';
+import { thingOf } from './thing.ts';
+import type { Typing } from './typing.ts';
+
+/** How much room its few words take, with some air. */
+const WORDS = 66;
+const EDGE = 8;
+/** The round plus between two parts stands at the page's right edge. */
+const PLUS = 44;
+
+/** Where the page shows between the studio's bars, from the top of the window. */
+function roomOf(): { bar: number; floor: number } {
+  const edge = (name: string) =>
+    document.querySelector(`[data-aside="${name}"]`)?.getBoundingClientRect();
+  const low = edge('tools');
+  return {
+    bar: edge('top')?.bottom ?? 0,
+    // On a laptop the tools stand at the side.
+    floor: low && low.width > low.height ? low.top : window.innerHeight,
+  };
+}
+
+/**
+ * What is chosen has a thin double line round it, light and dark, so it shows on any ground, and a few words under it. It lies over
+ * the page and is measured from it: the page itself knows nothing of being chosen.
+ */
+export function Ring({
+  stage,
+  typing,
+}: {
+  stage: React.RefObject<HTMLDivElement | null>;
+  typing: React.RefObject<Typing | null>;
+}) {
+  const desk = useDesk();
+  const { chosen, page, open, setOpen, step, choose } = desk;
+  const ring = useRef<HTMLDivElement>(null);
+  const seams = useRef<HTMLDivElement>(null);
+  const thing = chosen?.sort === 'thing' ? thingOf(page, chosen.id) : undefined;
+  const band = chosen?.sort === 'band' ? chosen.id : thing?.band;
+  const loose =
+    Boolean(thing?.at) && page.bands.some((one) => one.id === band && one.way === 'free');
+
+  useLayoutEffect(() => {
+    const root = stage.current;
+    const node = ring.current;
+    if (!root || !node || !chosen) return;
+    let over = false;
+    const lay = () => {
+      if (over) return;
+      // Something still slides to its place: it is measured when it stands there.
+      const slides = root
+        .getAnimations({ subtree: true })
+        .filter((one) => one.id === SLIDE && one.playState === 'running');
+      if (slides.length > 0) {
+        void Promise.allSettled(slides.map((one) => one.finished)).then(lay);
+        return;
+      }
+      const zero = root.getBoundingClientRect();
+      const put = (one: HTMLElement | null, css: string) => {
+        const found = one && root.querySelector(css);
+        if (!one || !found) return;
+        const rect = found.getBoundingClientRect();
+        // By `left` and `top`, not by a transform: what sticks to the screen's edge inside of it is worked out without transforms.
+        one.style.left = `${rect.left - zero.left}px`;
+        one.style.top = `${rect.top - zero.top}px`;
+        one.style.width = `${rect.width}px`;
+        one.style.height = `${rect.height}px`;
+        one.toggleAttribute('data-top', rect.top - zero.top < 8);
+        if (one !== node || !(found instanceof HTMLElement)) return;
+        const turn = loose ? getComputedStyle(found.closest('.hz-cell') ?? found).rotate : 'none';
+        one.style.setProperty('--own-w', `${found.offsetWidth}px`);
+        one.style.setProperty('--own-h', `${found.offsetHeight}px`);
+        one.style.setProperty('--own-r', turn === 'none' ? '0deg' : turn);
+      };
+      put(node, `[data-${chosen.sort}="${chosen.id}"]`);
+      put(seams.current, `[data-band="${band}"]`);
+      side();
+    };
+    // Low on the screen its few words stand above it: below there is no room, and they would lie on what they speak of.
+    const side = () => {
+      const rect = node.getBoundingClientRect();
+      const { bar, floor } = roomOf();
+      node.toggleAttribute('data-above', rect.bottom + WORDS > floor && rect.top - WORDS > bar);
+      const words = node.querySelector<HTMLElement>('[role="toolbar"]');
+      if (!words) return;
+      // In the middle under the thing, but never off the screen, and beside the round plus where there is room for both.
+      const wide = words.offsetWidth;
+      const left = rect.left + (rect.width - wide) / 2;
+      const most = window.innerWidth - wide - EDGE;
+      const free = most - PLUS >= EDGE ? most - PLUS : most;
+      words.style.translate = `${Math.max(Math.min(left, free), EDGE) - left}px 0`;
+    };
+    lay();
+    window.addEventListener('scroll', side, { passive: true });
+    // Pictures arrive, words grow, the window turns: the line goes along.
+    const watch = new ResizeObserver(lay);
+    watch.observe(root);
+    const found = root.querySelector(`[data-${chosen.sort}="${chosen.id}"]`);
+    if (found) watch.observe(found);
+    return () => {
+      over = true;
+      watch.disconnect();
+      window.removeEventListener('scroll', side);
+    };
+  });
+
+  if (!chosen) return null;
+  const bands = bandsOf(page, desk.room);
+  const at = bands.findIndex((one) => one.id === band);
+  const add = (where: Landing) => setOpen({ what: 'add', at: where });
+
+  return (
+    <>
+      <div ref={seams} className={styles.seams} data-own="" data-aside="ring">
+        <button
+          type="button"
+          className={styles.seam}
+          aria-label={says.seam}
+          title={says.seam}
+          onClick={() => add({ below: bands[at - 1]?.id ?? null, room: desk.room })}
+        >
+          <Icon name="add" size={18} />
+        </button>
+        <button
+          type="button"
+          className={styles.seam}
+          aria-label={says.seam}
+          title={says.seam}
+          onClick={() => add({ below: band ?? null, room: desk.room })}
+        >
+          <Icon name="add" size={18} />
+        </button>
+      </div>
+      <div
+        ref={ring}
+        className={styles.ring}
+        data-aside="ring"
+        data-sort={chosen.sort}
+        data-loose={loose ? '' : undefined}
+      >
+        {loose && <Grips key={chosen.id} id={chosen.id} />}
+        {open?.what === 'change' ? null : desk.trying ? (
+          <div className={styles.words} data-own="">
+            <button type="button" onClick={() => desk.setTrying(false)}>
+              {says.tried}
+            </button>
+          </div>
+        ) : chosen.sort === 'thing' ? (
+          <div className={styles.words} data-own="" role="toolbar" aria-label={says.change}>
+            <button
+              type="button"
+              onClick={() => {
+                typing.current?.end(true);
+                setOpen({ what: 'change' });
+              }}
+            >
+              {says.change}
+            </button>
+            <button type="button" onClick={() => setOpen({ what: 'ideas' })}>
+              {says.four}
+            </button>
+            {thing && !thing.is.startsWith('own/') && (
+              <button type="button" onClick={() => desk.setTrying(true)}>
+                {says.tryIt}
+              </button>
+            )}
+            <button type="button" onClick={() => setOpen({ what: 'more' })}>
+              {says.more}
+            </button>
+          </div>
+        ) : (
+          <div className={styles.words} data-own="" role="toolbar" aria-label={says.band.title}>
+            <button type="button" onClick={() => setOpen({ what: 'change' })}>
+              {says.change}
+            </button>
+            <IconButton
+              label={says.band.up}
+              icon={<Icon name="up" size={20} />}
+              disabled={at <= 0}
+              onClick={() => step(moveBand(page, chosen.id, -1), { glide: true })}
+            />
+            <IconButton
+              label={says.band.down}
+              icon={<Icon name="down" size={20} />}
+              disabled={at === bands.length - 1}
+              onClick={() => step(moveBand(page, chosen.id, 1), { glide: true })}
+            />
+            <button
+              type="button"
+              onClick={() => {
+                choose(null);
+                step(takeBandOff(page, chosen.id), { glide: true, undo: says.offed });
+              }}
+            >
+              {says.off}
+            </button>
+          </div>
+        )}
+      </div>
+    </>
+  );
+}
+
+/** A mouse has one finger: it pulls the corner to make a loose thing larger, and the arm above to turn it. */
+function Grips({ id }: { id: string }) {
+  const desk = useDesk();
+  const live = useRef(desk);
+  live.current = desk;
+  const held = useRef<{
+    on: Pinched;
+    sort: 'corner' | 'arm';
+    x: number;
+    y: number;
+    far: number;
+    angle: number;
+  } | null>(null);
+  const at = (event: React.PointerEvent, x: number, y: number) => ({
+    far: Math.max(Math.hypot(event.clientX - x, event.clientY - y), 1),
+    angle: (Math.atan2(event.clientY - y, event.clientX - x) * 180) / Math.PI,
+  });
+  const down = (sort: 'corner' | 'arm') => (event: React.PointerEvent<HTMLButtonElement>) => {
+    const rect = desk.sheet()?.querySelector(`[data-thing="${id}"]`)?.getBoundingClientRect();
+    const on = rect && grip()?.pinch(live, id);
+    if (!rect || !on) return;
+    event.preventDefault();
+    event.currentTarget.setPointerCapture(event.pointerId);
+    const [x, y] = [rect.left + rect.width / 2, rect.top + rect.height / 2];
+    held.current = { on, sort, x, y, ...at(event, x, y) };
+  };
+  const move = (event: React.PointerEvent) => {
+    const one = held.current;
+    if (!one) return;
+    const now = at(event, one.x, one.y);
+    if (one.sort === 'corner') one.on.move(now.far / one.far, 0);
+    else one.on.move(1, now.angle - one.angle);
+  };
+  const end = (kept: boolean) => () => {
+    if (kept) held.current?.on.drop();
+    else held.current?.on.cancel();
+    held.current = null;
+  };
+  const key = (sort: 'corner' | 'arm') => (event: React.KeyboardEvent) => {
+    const by = { ArrowRight: 1, ArrowUp: 1, ArrowLeft: -1, ArrowDown: -1 }[event.key];
+    const on = by && !event.altKey ? grip()?.pinch(live, id) : null;
+    if (!by || !on) return;
+    event.preventDefault();
+    on.move(sort === 'corner' ? 1 + by * 0.06 : 1, sort === 'arm' ? by * 5 : 0);
+    on.drop();
+  };
+  return (
+    <div className={styles.grips} data-own="">
+      {(['corner', 'arm'] as const).map((sort) => (
+        <button
+          key={sort}
+          type="button"
+          className={styles.grip}
+          data-corner={sort === 'corner' ? '' : undefined}
+          data-arm={sort === 'arm' ? '' : undefined}
+          aria-label={says.loose[sort]}
+          title={says.loose[sort]}
+          onPointerDown={down(sort)}
+          onPointerMove={move}
+          onPointerUp={end(true)}
+          onPointerCancel={end(false)}
+          onKeyDown={key(sort)}
+        />
+      ))}
+    </div>
+  );
+}

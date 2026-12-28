@@ -6,13 +6,12 @@ The builder's two-day run, 28 to 30 December 2026. This lane is what a person bu
 
 - **The page, drawn once for everywhere** (`product/web/components/sheet`, shown on `/studio/try/sheet` with an invented page): seven ways a part can lie, the page's fourteen own things, lane D's looks under them, a box to write to the owner. The same code draws it for visitors, in the studio and for the photographer.
 
-## Doing
-
-- The studio: tap a thing and change it where it stands, move it, undo; Add, Look, Ideas, Your AI, Share; publishing; the links screen. Built and walked through on two phones; it comes in the next pull request.
+- **The studio** (`product/web/components/studio`): tap a thing and change it where it stands, move it, take it back; Add, Look, Ideas, Your AI, Share; photos that travel by themselves and go on after a lost connection; publishing; messages, gifts, people met. It opens at `/studio` with lane A's drafts, and at `/studio/try` with pages to try things on, which stay in the browser and need no account and no store.
+- **The links screen** (`/studio/links`): one page, as many links as somebody likes, each with a switch on every part, on the page itself or as a list. It can be tried on the pages under `/studio/try` too.
 
 ## Next
 
-- The studio on the shared draft with real saving, then the links screen on lane A's calls. The marketplace, flyer and card from lane E inside the studio. Paper to page, scissors, colours out of a photograph, a song, a sound. Keyboard, screen reader, every state.
+- Lane D's looks and dials, lane E's shelf, flyer and card, lane C's elements, each inside the studio. The visitor's side of a gift, a code to scan and a private link, with lane A's calls. Paper to page, scissors, colours out of a photograph, a song, a sound. Keyboard, screen reader, every state.
 
 ## Decisions
 
@@ -25,6 +24,18 @@ The builder's two-day run, 28 to 30 December 2026. This lane is what a person bu
 - **A player is a real link that plays in place,** so it still leads somewhere with no code.
 - **Nothing but words side by side:** the title has the first column, the rest is shared out over the others.
 
+- **On a laptop every drawer is a panel beside the page,** always at the same place next to the tools, and the page takes the rest: nothing on it is ever covered while it is changed.
+- **A screen of the studio names its page in its address,** so two pages can be open beside each other; with none named, the one touched last opens.
+- **A photograph is drawn at 2,000 pixels in the browser before it travels,** and kept there until it has arrived.
+- **The pages to try things on run the server's own rules in the browser** and never ask the server. Publishing, sending and an AI need a page of one's own, and say so.
+- **With a keyboard the first field is ready to type in; on a phone it isn't,** since the phone's keyboard would cover what is being changed.
+- **Publishing waits until every change has been sent.**
+- **Making a page begins with a choice of good starts,** each a whole page to change, and an empty one beside them.
+- **The studio stands in the server's first answer, bars and all,** and rests until the page is open in the browser. What a hand needs is fetched with the first touch, a drawer when it opens, and an element's frame only with a page that has an element. A piece that doesn't arrive says so and never takes the page with it.
+- **Made letters are fetched as data, not as code** (lane D's package; the outlines were the largest piece of every page).
+- **The checks walk through it once on a phone and once on a laptop** (`e2e/journeys/studio.spec.ts`): choose a start, change words, add a list, undo, reload, open it again.
+
 ## Open
 
 - The invented page `/sandbox/remix` (lane D's) is close to its load budget; it warned twice today.
+- A page with an element loads about 35 KB more, most of it the frame's rules for messages. They could wait until the element wakes (lane C's).

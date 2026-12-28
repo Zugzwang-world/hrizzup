@@ -1170,34 +1170,38 @@ describe('a thousand people at once', () => {
     ])();
   };
 
-  it('never leave a page that can’t be shown', () => {
-    const pages = [bakery, musician, empty];
-    let did = 0;
-    for (let chain = 0; chain < 1000; chain++) {
-      let page = pages[chain % 3] as Page;
-      const lines: string[] = [];
-      for (let n = 0; n < 10; n++) {
-        const said = random(chain * 10 + n, page);
-        const read = readMove(said);
-        if ('no' in read) throw new Error(`${read.no} ${JSON.stringify(said)}`);
-        const answer = moves(page, shelf, read.ok, {
-          seed: `${chain}/${n}`,
-          by: chain % 2 ? 'ai' : 'hand',
-        });
-        lines.push(`${JSON.stringify(said)} → ${answer.says}`);
-        if (!answer.ok) continue;
-        did++;
-        const { facts, from } = {
-          facts: page.facts,
-          from: page.things.flatMap((t) => (t.from ? [t.id] : [])),
-        };
-        page = applied(page, answer.ops);
-        const bad = unsound(page, shelf);
-        if (bad.length) throw new Error(`${bad.join(' | ')}\n${lines.join('\n')}`);
-        expect(page.facts).toEqual(facts);
-        for (const id of from) if (thing(page, id)) expect(thing(page, id)?.from).toBeDefined();
+  // In five groups, so that none of them nears the time a test may take on a busy machine.
+  it.each([0, 200, 400, 600, 800])(
+    'never leave a page that can’t be shown, from number %i on',
+    (first) => {
+      const pages = [bakery, musician, empty];
+      let did = 0;
+      for (let chain = first; chain < first + 200; chain++) {
+        let page = pages[chain % 3] as Page;
+        const lines: string[] = [];
+        for (let n = 0; n < 10; n++) {
+          const said = random(chain * 10 + n, page);
+          const read = readMove(said);
+          if ('no' in read) throw new Error(`${read.no} ${JSON.stringify(said)}`);
+          const answer = moves(page, shelf, read.ok, {
+            seed: `${chain}/${n}`,
+            by: chain % 2 ? 'ai' : 'hand',
+          });
+          lines.push(`${JSON.stringify(said)} → ${answer.says}`);
+          if (!answer.ok) continue;
+          did++;
+          const { facts, from } = {
+            facts: page.facts,
+            from: page.things.flatMap((t) => (t.from ? [t.id] : [])),
+          };
+          page = applied(page, answer.ops);
+          const bad = unsound(page, shelf);
+          if (bad.length) throw new Error(`${bad.join(' | ')}\n${lines.join('\n')}`);
+          expect(page.facts).toEqual(facts);
+          for (const id of from) if (thing(page, id)) expect(thing(page, id)?.from).toBeDefined();
+        }
       }
-    }
-    expect(did).toBeGreaterThan(6000);
-  });
+      expect(did).toBeGreaterThan(1200);
+    },
+  );
 });

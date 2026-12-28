@@ -1,0 +1,441 @@
+/* The studio round the page: a bar on top, the tools below on a phone and at the left on a laptop. The page keeps its own look. */
+
+.studio {
+  --bar: 56px;
+  --tools: 72px;
+  --guest: 0px;
+  /* Above the tools: where a line about the page stands. */
+  --low: calc(var(--tools) + env(safe-area-inset-bottom, 0px) + 8px);
+
+  min-height: 100dvh;
+  padding-top: calc(var(--bar) + var(--guest) + env(safe-area-inset-top, 0px));
+  padding-bottom: calc(var(--tools) + env(safe-area-inset-bottom, 0px));
+}
+
+.studio[data-guest] {
+  --guest: 48px;
+}
+
+.top {
+  position: fixed;
+  z-index: 30;
+  top: 0;
+  right: 0;
+  left: 0;
+  display: flex;
+  height: calc(var(--bar) + env(safe-area-inset-top, 0px));
+  align-items: center;
+  justify-content: space-between;
+  gap: 8px;
+  padding: env(safe-area-inset-top, 0px) 8px 0;
+  border-bottom: 1px solid var(--line);
+  background: var(--floor);
+  transition: transform var(--slide) var(--ease);
+}
+
+.topStart,
+.topEnd {
+  display: flex;
+  min-width: 0;
+  align-items: center;
+  gap: 4px;
+}
+
+.saved {
+  color: var(--faint);
+  font-size: 0.8125rem;
+}
+
+.views {
+  display: none;
+}
+
+.tools {
+  position: fixed;
+  z-index: 30;
+  right: 0;
+  bottom: 0;
+  left: 0;
+  display: flex;
+  height: calc(var(--tools) + env(safe-area-inset-bottom, 0px));
+  align-items: center;
+  justify-content: space-around;
+  padding: 0 4px env(safe-area-inset-bottom, 0px);
+  border-top: 1px solid var(--line);
+  background: var(--floor);
+  transition: transform var(--slide) var(--ease);
+}
+
+/* Five words beside each other grow with a phone's text size as far as they fit. */
+.tools button {
+  min-width: 0;
+  flex: 1 1 0;
+  padding-inline: 0;
+  font-size: min(0.8125rem, 4.06vw);
+}
+
+@media (min-width: 900px) {
+  .studio {
+    --tools: 72px;
+    --panel: clamp(19.5rem, 25vw, 26rem);
+    --low: 16px;
+
+    padding-bottom: 0;
+    padding-left: var(--tools);
+  }
+
+  .tools {
+    top: calc(var(--bar) + var(--guest) + env(safe-area-inset-top, 0px));
+    right: auto;
+    width: var(--tools);
+    height: auto;
+    flex-direction: column;
+    justify-content: flex-start;
+    gap: 8px;
+    padding: 12px 4px;
+    border-top: 0;
+
+    border-right: 1px solid var(--line);
+  }
+
+  .tools button {
+    width: 100%;
+    flex: none;
+    font-size: 0.8125rem;
+  }
+
+  .views {
+    position: absolute;
+    left: 50%;
+    display: block;
+    transform: translateX(-50%);
+  }
+}
+
+/* The page */
+
+/* The line on a page for somebody else, in the bar's own calm: it stays on top of the page, not over it. */
+.ribbon {
+  margin: 0;
+  padding: 10px var(--side);
+  background: var(--tray);
+  color: var(--soft);
+  font-size: 0.9375rem;
+  overflow-wrap: anywhere;
+  text-align: center;
+}
+
+.stage {
+  position: relative;
+  margin-inline: auto;
+  overflow-x: clip;
+  -webkit-touch-callout: none;
+  -webkit-user-select: none;
+  user-select: none;
+  -webkit-tap-highlight-color: transparent;
+}
+
+/* With a drawer open the end of the page can still be brought into sight above it. */
+@media (max-width: 899px) {
+  .studio[data-open="change"] {
+    padding-bottom: 70dvh;
+  }
+}
+
+/* On a laptop a drawer is a panel beside the page, never over it: what changes has to be seen. */
+@media (min-width: 900px) {
+  .studio[data-panel] {
+    padding-left: calc(var(--tools) + var(--panel));
+  }
+}
+
+@media (min-width: 900px) {
+  .stage[data-view="phone"] {
+    width: 390px;
+    margin-block: 32px;
+    outline: 1px solid var(--line);
+  }
+}
+
+.nothing {
+  max-width: 34rem;
+  padding-bottom: 48px;
+}
+
+/* In a low window, or with very large text, the tools are all there is room for, and "Add" is one of them. */
+@media (max-height: 460px) {
+  .nothing {
+    display: none;
+  }
+}
+@container band (max-width: 10rem) {
+  .nothing {
+    display: none;
+  }
+}
+
+.nothing p {
+  margin: 0 0 16px;
+}
+
+.nothing button {
+  min-height: 48px;
+  padding: 0 20px;
+  border: 1.5px solid currentcolor;
+  background: none;
+  color: inherit;
+  cursor: pointer;
+  font: inherit;
+  font-weight: 600;
+}
+
+/* What is chosen */
+
+.ring {
+  position: absolute;
+  z-index: 10;
+  top: 0;
+  left: 0;
+  pointer-events: none;
+}
+
+.ring::before {
+  position: absolute;
+  border: 2px solid #ffffff;
+  outline: 2px solid #121211;
+  content: "";
+}
+
+.ring:not([data-loose])::before {
+  inset: -5px;
+}
+
+.ring[data-sort="band"]:not([data-loose])::before {
+  inset: 2px;
+}
+
+/* A loose thing can lie turned: its line turns with it, its words don't. */
+.ring[data-loose]::before {
+  top: calc(50% - var(--own-h) / 2 - 5px);
+  left: calc(50% - var(--own-w) / 2 - 5px);
+  width: calc(var(--own-w) + 10px);
+  height: calc(var(--own-h) + 10px);
+  box-sizing: border-box;
+  rotate: var(--own-r);
+}
+
+.grips {
+  position: absolute;
+  top: calc(50% - var(--own-h) / 2 - 5px);
+  left: calc(50% - var(--own-w) / 2 - 5px);
+  width: calc(var(--own-w) + 10px);
+  height: calc(var(--own-h) + 10px);
+  rotate: var(--own-r);
+}
+
+.grip {
+  position: absolute;
+  display: grid;
+  width: 44px;
+  height: 44px;
+  place-items: center;
+  padding: 0;
+  border: 0;
+  background: none;
+  cursor: nwse-resize;
+  pointer-events: auto;
+  touch-action: none;
+}
+
+.grip::after {
+  width: 14px;
+  height: 14px;
+  border: 1px solid #121211;
+  background: #f1efe8;
+  content: "";
+}
+
+.grip[data-corner] {
+  right: -22px;
+  bottom: -22px;
+}
+
+/* The small arm above it turns it. */
+.grip[data-arm] {
+  top: -50px;
+  left: calc(50% - 22px);
+  cursor: grab;
+}
+
+.grip[data-arm]::before {
+  position: absolute;
+  top: 29px;
+  left: 21px;
+  width: 2px;
+  height: 21px;
+  background: #121211;
+  box-shadow: 1px 0 0 #f1efe8;
+  content: "";
+}
+
+.grip[data-arm]::after {
+  border-radius: 50%;
+}
+
+/* The words stand under the thing and stay in sight, however tall it is. */
+.ring {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  /* Not `margin-top: auto` on the words: what sticks can't move into a margin. */
+  justify-content: flex-end;
+}
+
+.words {
+  position: sticky;
+  z-index: 1;
+  bottom: calc(var(--tools) + env(safe-area-inset-bottom, 0px) + 12px);
+  display: flex;
+  width: max-content;
+  max-width: calc(100vw - 16px);
+  flex: none;
+  align-items: center;
+  margin-bottom: -62px;
+  border: 1px solid var(--line);
+  border-radius: 3px;
+  background: var(--bench);
+  color: var(--ink);
+  pointer-events: auto;
+}
+
+.ring[data-above]:not([data-sort="band"], [data-loose]) {
+  justify-content: flex-start;
+}
+
+.ring[data-above]:not([data-sort="band"], [data-loose]) .words {
+  position: static;
+  margin-top: -62px;
+  margin-bottom: 0;
+}
+
+.ring[data-sort="band"] .words {
+  margin-bottom: 12px;
+}
+
+@media (min-width: 900px) {
+  .words {
+    bottom: 16px;
+  }
+}
+
+/* While words are typed nothing lies in their way. */
+.stage:has([data-typing]) .words,
+.stage:has([data-typing]) .seams {
+  display: none;
+}
+
+.words > button:not([title]) {
+  min-height: 48px;
+  padding: 0 14px;
+  border: 0;
+  background: none;
+  color: inherit;
+  font: inherit;
+  font-size: 0.9375rem;
+  font-weight: 600;
+  white-space: nowrap;
+  cursor: pointer;
+}
+
+@media (hover: hover) {
+  .words > button:not([title]):hover {
+    background: var(--tray);
+  }
+}
+
+/* Add here: above and below the part that is chosen, or that holds what is chosen. */
+.seams {
+  position: absolute;
+  z-index: 11;
+  top: 0;
+  left: 0;
+  display: flex;
+  flex-direction: column;
+  /* At the side: the words stand in the middle. */
+  align-items: flex-end;
+  justify-content: space-between;
+  pointer-events: none;
+}
+
+.seam {
+  display: grid;
+  width: 48px;
+  height: 48px;
+  margin-block: -24px;
+  place-items: center;
+  padding: 0;
+  border: 0;
+  background: none;
+  color: var(--floor);
+  cursor: pointer;
+  pointer-events: auto;
+}
+
+.seam svg {
+  box-sizing: content-box;
+  padding: 5px;
+  border: 1px solid #121211;
+  border-radius: 50%;
+  background: #f1efe8;
+}
+
+.seams[data-top] .seam:first-child {
+  margin-top: 0;
+}
+
+/* Where it will land */
+
+.landing {
+  position: absolute;
+  z-index: 20;
+  top: 0;
+  left: 0;
+  background: #121211;
+  outline: 2px solid #f1efe8;
+  opacity: 0;
+  pointer-events: none;
+}
+
+.landing[data-on] {
+  opacity: 1;
+}
+
+.landing[data-whole] {
+  border: 3px solid #121211;
+  background: none;
+}
+
+.off {
+  position: fixed;
+  z-index: 40;
+  right: 0;
+  bottom: 0;
+  left: 0;
+  display: grid;
+  height: calc(80px + env(safe-area-inset-bottom, 0px));
+  place-items: center;
+  padding-bottom: env(safe-area-inset-bottom, 0px);
+  border-top: 1px solid var(--stop);
+  background: var(--floor);
+  color: var(--stop);
+  font-size: 0.9375rem;
+  font-weight: 600;
+  pointer-events: none;
+  transform: translateY(101%);
+  transition: transform var(--slide) var(--ease);
+}
+
+.off[data-over] {
+  background: var(--stop);
+  color: var(--floor);
+}
