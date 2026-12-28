@@ -1,8 +1,21 @@
 import { matches } from './card.ts';
 import { chance, newId } from './chance.ts';
-import type { BandLike, Json, Op, PageLike, RecordLike, ShelfLike, ThingLike } from './page.ts';
+import { FLOORS } from './knowledge/looks.ts';
+import { goesOf } from './lexicon.ts';
+import type {
+  BandLike,
+  ItemLike,
+  Json,
+  ListLike,
+  Op,
+  PageLike,
+  RecordLike,
+  ShelfLike,
+  ThingLike,
+} from './page.ts';
 import type { Act, BandLook, Where } from './pattern.ts';
-import { cardOfThing } from './see.ts';
+import { pointer, recipeFor } from './pour.ts';
+import { cardOfThing, field } from './see.ts';
 import type { Facets } from './types.ts';
 
 /**
@@ -26,6 +39,9 @@ export class Hands {
   private readonly shelf: ShelfLike | undefined;
   /** What a name stands for when it was only made on the way: a new list, a new room. */
   private readonly made = new Map<string, string>();
+  private readonly lists: ListLike[] = [];
+  /** The name of the piece of the shelf that was chosen, for the line somebody reads. */
+  chosen: string | undefined;
 
   constructor(
     page: PageLike,
@@ -60,8 +76,24 @@ export class Hands {
       case 'next':
         this.beside(act.of, act.to, act.side ?? 'after');
         break;
+      case 'span':
+        this.onThing(act.of, 'span', act.to);
+        break;
+      case 'gather':
+        if (act.of === 'day') this.gatherDays();
+        else this.gather(act.way);
+        break;
+      case 'title':
+        this.set(`bands/${this.bandOf(act.of).id}/title`, this.fill('{value}'), undefined);
+        break;
+      case 'name':
+        this.set(`lists/${this.id(act.of)}/name`, this.fill('{value}'), undefined);
+        break;
+      case 'hide':
+        this.hide(act.of);
+        break;
       case 'add':
-        this.add(act.is, 1, this.say(act.fill), act.where, act.band);
+        this.add(act.is, 1, this.say(act.fill), act.where, act.band, act.look);
         break;
       case 'piece':
         this.piece(act.wants, act.pour, act.where, act.band);
@@ -69,39 +101,60 @@ export class Hands {
       case 'swap':
         this.swap(act.of, act.wants, act.pour);
         break;
-      case 'hide':
-        this.hide(act.of);
+      case 'split':
+        this.split(act.of);
+        break;
+      case 'write':
+        this.write(act.of, act.field, this.say(act.to));
+        break;
+      case 'answer':
+        this.answer(act.of);
+        break;
+      case 'dress':
+        this.onThing(act.of, `look/${act.field}`, act.to);
+        break;
+      case 'back':
+        this.onThing(act.of, 'back', { words: this.fill(act.words) });
+        break;
+      case 'opens':
+        this.onThing(act.of, 'does', { ...this.thing(act.of).does, open: this.fill(act.to) });
+        break;
+      case 'power':
+        this.onThing(act.of, 'does', { ...this.thing(act.of).does, power: act.to });
         break;
       case 'light':
         this.set('look/light', act.to, this.page.look.light);
         break;
       case 'dial': {
         const now = this.page.look.dials[act.which];
-        this.set(`look/dials/${act.which}`, Math.max(0, Math.min(100, now + act.by)), now);
+        const own = act.of ? this.thing(act.of) : undefined;
+        const from = own?.tone?.[act.which] ?? now;
+        const to = Math.max(0, Math.min(100, from + act.by));
+        if (own) this.onThing(act.of as string, 'tone', { ...own.tone, [act.which]: to });
+        else this.set(`look/dials/${act.which}`, to, now);
         break;
       }
       case 'text':
         this.set('look/text', act.to, this.page.look.text);
         break;
-      case 'letters':
-        this.set('look/letters/way', act.way, this.page.look.letters.way);
+      case 'hand':
+        this.set('look/hand', act.to, this.page.look.hand);
         break;
+      case 'letters': {
+        const { way, set } = this.page.look.letters;
+        this.set('look/letters/way', act.way, way);
+        if (act.set) this.set('look/letters/set', act.set, set);
+        break;
+      }
       case 'tie':
-        if (act.of) this.set(`things/${this.thing(act.of).id}/tie`, act.to, undefined);
+        if (act.of) this.onThing(act.of, 'tie', act.to);
         else this.set('look/tie', act.to, this.page.look.tie);
         break;
       case 'ground':
         this.ground(act.of);
         break;
-      case 'back':
-        this.set(
-          `things/${this.thing(act.of).id}/back`,
-          { words: this.fill(act.words) },
-          undefined,
-        );
-        break;
-      case 'opens':
-        this.set(`things/${this.thing(act.of).id}/does`, { open: this.fill(act.to) }, undefined);
+      case 'floor':
+        this.floor(act.to, act.of);
         break;
       case 'room':
         this.room(this.fill(act.called), act.takes);
@@ -115,10 +168,21 @@ export class Hands {
       case 'item':
         this.item(act.of, act.set);
         break;
+      case 'row': {
+        const [list] = this.line(act.of);
+        if (list.items.length >= 60) throw new CantDo('the list is full');
+        const one = { id: newId('i', this.next), name: this.fill(act.says) };
+        this.ops.push({ do: 'add', in: `lists/${list.id}/items`, one });
+        break;
+      }
+      case 'link':
+        this.set(`facts/links/${this.id(act.of)}/says`, this.fill(act.says), undefined);
+        break;
     }
   }
 
   private id(name: string): string {
+    if (name.startsWith('#')) return name.slice(1);
     const id = this.made.get(name) ?? this.bound[name];
     if (id === undefined) throw new CantDo(`nothing is called ${name}`);
     return id;
@@ -129,7 +193,7 @@ export class Hands {
     const thing =
       this.things.find((one) => one.id === id) ??
       // A list stands on the page through whatever shows it.
-      this.things.find((one) => !one.hidden && JSON.stringify(one.fill).includes(`lists/${id}"`));
+      this.showing(id);
     if (!thing) throw new CantDo(`${name} isn't on the page`);
     return thing;
   }
@@ -143,14 +207,35 @@ export class Hands {
     return band;
   }
 
-  /** Fills '{value}', '{name#}' (an id) and leaves everything else as it is. */
+  /** Fills '{value}', '{list#}' (an id), '{list*}' (a name) and '{item.note}' (a field of a line). */
   private fill(text: string): string {
     return text
+      .replace(/\{([a-z]+)\*\}/g, (_, name: string) => {
+        const fact = this.id(name);
+        if (fact.startsWith('=')) return fact.slice(1);
+        const [list, item] = this.line(name);
+        return (item ?? list).name;
+      })
+      .replace(/\{([a-z]+)\.([a-z]+)\}/g, (_, name: string, of: string) => {
+        const [list, item] = this.line(name);
+        if (of === 'n') return String(list.items.length);
+        const value = item?.[of as 'name' | 'note' | 'picture' | 'price' | 'when'];
+        if (!value) throw new CantDo(`${name} has no ${of}`);
+        return value;
+      })
       .replace(/\{value\}/g, () => {
         if (typeof this.value !== 'string') throw new CantDo('an answer is missing');
         return this.value;
       })
       .replace(/\{([a-z]+)#\}/g, (_, name: string) => this.id(name));
+  }
+
+  /** The list, and the line of it, that a name stands for. */
+  private line(name: string): [ListLike, ItemLike | undefined] {
+    const [id, row] = this.id(name).split('/');
+    const list = [...this.page.lists, ...this.lists].find((one) => one.id === id);
+    if (!list) throw new CantDo(`${name} is no list`);
+    return [list, list.items.find((one) => one.id === row)];
   }
 
   private say(fill: Json): Json {
@@ -168,6 +253,106 @@ export class Hands {
 
   private set(at: string, to: Json, was: Json | undefined): void {
     if (to !== was) this.ops.push({ do: 'set', at, to });
+  }
+
+  /** Sets one field of a thing, unless it holds that already. */
+  private onThing(name: string, at: string, to: Json): void {
+    const thing = this.thing(name);
+    const now = at
+      .split('/')
+      .reduce<unknown>(
+        (value, part) => (value as Record<string, unknown> | undefined)?.[part],
+        thing,
+      );
+    if (JSON.stringify(now) === JSON.stringify(to)) return;
+    this.ops.push({ do: 'set', at: `things/${thing.id}/${at}`, to });
+  }
+
+  /** Writes a text into a thing. A text that is poured in from elsewhere on the page isn't overwritten. */
+  private write(name: string, at: string, to: Json): void {
+    const fill = this.thing(name).fill;
+    if (!fill || typeof fill !== 'object' || Array.isArray(fill)) throw new CantDo('no fill');
+    const now = fill[at];
+    if (now !== undefined && typeof now !== 'string') throw new CantDo('that is poured in');
+    this.onThing(name, `fill/${at}`, to);
+  }
+
+  /** An answer goes where the element asked for it, and brings the group it lies in when that isn't there. */
+  private answer(name: string): void {
+    const [id, group = '', part] = this.id(name).split('/');
+    const thing = this.things.find((one) => one.id === id);
+    if (!thing || this.value === undefined) throw new CantDo('there is nothing to answer');
+    const now = (thing.fill as Record<string, Json> | null)?.[group];
+    const at = `things/${thing.id}/fill/${group}`;
+    if (part === undefined) this.ops.push({ do: 'set', at, to: this.value });
+    else if (now) this.ops.push({ do: 'set', at: `${at}/${part}`, to: this.value });
+    else this.ops.push({ do: 'set', at, to: { [part]: this.value } });
+  }
+
+  /** The first sentence of a text goes above it, larger; the rest stays where it is, word for word. */
+  private split(name: string): void {
+    const thing = this.thing(name);
+    const text = field(thing.fill, 'text') ?? '';
+    const end = text.match(/^.{12,160}?[.!?…](?=\s)/su)?.[0].length ?? 0;
+    const rest = text.slice(end).trim();
+    if (end === 0 || rest.length < 40) throw new CantDo('there is no first sentence to lift out');
+    const band = this.bandOf(name);
+    const first: ThingLike = {
+      id: newId('t', this.next),
+      band: band.id,
+      is: 'own/words',
+      ver: 1,
+      fill: { text: text.slice(0, end) },
+      look: { as: 'lead', size: 'big' },
+    };
+    const at = this.things.indexOf(thing);
+    this.ops.push(
+      { do: 'add', in: 'things', one: first, after: this.things[at - 1]?.id ?? null },
+      { do: 'set', at: `things/${thing.id}/fill/text`, to: rest },
+    );
+    this.things.splice(at, 0, first);
+  }
+
+  /** Every single picture below the first part of the page goes into one thing, in the order they stand. */
+  private gather(way: 'wall' | 'two' | 'strip'): void {
+    const front = this.bands.filter((band) => band.room === '');
+    const singles = this.things.filter((thing) => {
+      const at = front.findIndex((band) => band.id === thing.band);
+      return thing.is === 'own/picture' && !thing.hidden && at > 0;
+    });
+    const pictures = singles.flatMap((thing) => {
+      const picture = field(thing.fill, 'picture');
+      const says = field(thing.fill, 'says');
+      return picture ? [{ id: newId('i', this.next), picture, ...(says ? { says } : {}) }] : [];
+    });
+    const [first] = singles;
+    if (!first || pictures.length < 3) throw new CantDo('there are too few pictures');
+    this.add('own/pictures', 1, { pictures }, { at: 'before', of: `#${first.id}` }, {}, { way });
+    for (const { id } of singles) {
+      this.ops.push({ do: 'drop', in: 'things', id });
+      this.things.splice(
+        this.things.findIndex((thing) => thing.id === id),
+        1,
+      );
+    }
+    for (const id of new Set(singles.map((thing) => thing.band))) {
+      if (this.things.some((thing) => thing.band === id)) continue;
+      this.ops.push({ do: 'drop', in: 'bands', id });
+      this.bands.splice(
+        this.bands.findIndex((band) => band.id === id),
+        1,
+      );
+    }
+  }
+
+  /** Days that stand under each other go into one part of the page, side by side, in their order. */
+  private gatherDays(): void {
+    const days = this.things.filter((thing) => thing.is === 'own/day' && !thing.hidden);
+    const [first] = days;
+    if (!first || days.length < 3) throw new CantDo('there are too few days');
+    const from = this.bands.find((band) => band.id === first.band) as BandLike;
+    const band = this.newBand(from.room, from.id, { way: 'strip', edge: 'window' });
+    for (const day of days) this.put(day, band, undefined);
   }
 
   private look(band: BandLike, look: BandLook): void {
@@ -262,8 +447,9 @@ export class Hands {
     } else {
       this.look(band, { way: 'side', wide: 2 });
     }
-    const at = this.things.indexOf(other);
-    this.put(thing, band, side === 'after' ? other.id : (this.things[at - 1]?.id ?? null));
+    const rest = this.things.filter((one) => one !== thing);
+    const before = rest[rest.indexOf(other) - 1]?.id ?? null;
+    this.put(thing, band, side === 'after' ? other.id : before);
   }
 
   private place(where: Where, look: BandLook | undefined): { band: BandLike; after?: string } {
@@ -271,7 +457,18 @@ export class Hands {
       const band = this.bandOf(where.of);
       return { band, after: this.thing(where.of).id };
     }
-    if (where.at === 'after' || where.at === 'before') {
+    if (where.at === 'in') {
+      const room = this.id(where.of);
+      const inside = this.bands.filter((one) => one.room === room).at(-1);
+      const last = inside ?? this.bands.at(-1);
+      const empty = inside && !this.things.some((thing) => thing.band === inside.id);
+      if (empty) {
+        if (look) this.look(inside, look);
+        return { band: inside };
+      }
+      return { band: this.newBand(room, last?.id ?? null, look) };
+    }
+    if ((where.at === 'after' || where.at === 'before') && this.stands(where.of)) {
       const band = this.bandOf(where.of);
       return {
         band: this.newBand(band.room, where.at === 'after' ? band.id : this.before(band), look),
@@ -287,9 +484,16 @@ export class Hands {
     return { band: this.newBand('', after, look) };
   }
 
-  private add(is: string, ver: number, fill: Json, where: Where, look?: BandLook): ThingLike {
-    const { band, after } = this.place(where, look);
-    const thing: ThingLike = { id: newId('t', this.next), band: band.id, is, ver, fill, look: {} };
+  private add(
+    is: string,
+    ver: number,
+    fill: Json,
+    where: Where,
+    on?: BandLook,
+    look: Json = {},
+  ): ThingLike {
+    const { band, after } = this.place(where, on);
+    const thing: ThingLike = { id: newId('t', this.next), band: band.id, is, ver, fill, look };
     this.ops.push({ do: 'add', in: 'things', one: thing, ...(after ? { after } : {}) });
     const at = after ? this.things.findIndex((one) => one.id === after) + 1 : this.things.length;
     this.things.splice(at, 0, thing);
@@ -304,33 +508,53 @@ export class Hands {
   ): { record: RecordLike; fill: Json } {
     const list =
       pour === undefined ? undefined : this.page.lists.find((l) => l.id === this.id(pour));
-    const many = list?.items.length ?? 0;
+    // A piece from the same part of life as what it holds comes before one that only has the right kind.
+    const life = goesOf([
+      ...(list ? [list.name, ...list.items.map((item) => item.name)] : []),
+      ...(this.page.facts.loves ?? []),
+      ...(this.page.facts.for ?? []),
+      this.page.line,
+    ]);
     let best: { record: RecordLike; fill: Json } | undefined;
     let most = 0.49;
-    for (const record of this.shelf?.all() ?? []) {
+    for (const record of this.shelf?.cards ?? []) {
       if (record.waits || record.key === not) continue;
-      const recipe = record.recipes?.find(
-        (one) => one.from === 'list' && many >= (one.least ?? 1) && many <= (one.most ?? 60),
-      );
+      const recipe = list && recipeFor(record, list, this.shelf);
       if (list && !recipe) continue;
       const card = cardOfThing(
         { id: '', band: '', is: record.key, ver: record.version, fill: {}, look: {} },
         this.shelf,
       );
-      const fit = matches(wants, card) + this.next() * 0.2;
-      if (fit <= most) continue;
+      const near = card.goes.some((word) => life.includes(word)) ? 0.4 : 0;
+      const suits = matches(wants, card);
+      const fit = suits + near + this.next() * 0.2;
+      if (suits < 0.5 || fit <= most) continue;
       most = fit;
-      const into = recipe?.into ?? 'list';
-      best = {
-        record,
-        fill: list && recipe ? { [into]: { $from: `lists/${list.id}`, as: recipe.as } } : {},
-      };
+      best = { record, fill: list && recipe ? pointer(list, recipe) : {} };
     }
     if (!best) throw new CantDo('nothing on the shelf suits');
+    this.chosen = best.record.name ?? 'a piece from the shelf';
     return best;
   }
 
+  /** False for a list that nothing on the page shows yet. */
+  private stands(name: string): boolean {
+    const id = this.id(name);
+    return !this.page.lists.some((one) => one.id === id) || this.showing(id) !== undefined;
+  }
+
+  private showing(list: string): ThingLike | undefined {
+    return this.things.find(
+      (one) => !one.hidden && JSON.stringify(one.fill).includes(`lists/${list}"`),
+    );
+  }
+
+  /** A piece of the shelf. A list that stood there plainly moves into it, so nothing is shown twice. */
   private piece(wants: Facets, pour: string | undefined, where: Where, look?: BandLook): void {
+    if (pour !== undefined && this.showing(this.id(pour))?.is === 'own/list') {
+      this.swap(pour, wants, pour);
+      return;
+    }
     const { record, fill } = this.suited(wants, pour);
     this.add(record.key, record.version, fill, where, look);
   }
@@ -366,6 +590,15 @@ export class Hands {
     this.set('look/ground', { sort: 'photo', file }, undefined);
   }
 
+  /** A real paper, cloth, wood or wall under one part of the page, or under all of it. */
+  private floor(to: string, name: string | undefined): void {
+    const sort = FLOORS[to];
+    if (!sort) throw new CantDo(`there is no ground called ${to}`);
+    const ground = { sort, is: to };
+    if (name) this.ops.push({ do: 'set', at: `bands/${this.bandOf(name).id}/ground`, to: ground });
+    else this.set('look/ground', ground, undefined);
+  }
+
   private room(called: string, takes: readonly string[]): void {
     const word =
       called
@@ -385,7 +618,7 @@ export class Hands {
     for (const name of takes) this.put(this.thing(name), band, undefined);
   }
 
-  private fact(which: 'hours' | 'place' | 'phone' | 'song' | 'loves' | 'for'): void {
+  private fact(which: 'hours' | 'place' | 'phone' | 'song' | 'loves' | 'for' | 'line'): void {
     const value = this.value;
     if (value === undefined) throw new CantDo('an answer is missing');
     if (which === 'loves' || which === 'for') {
@@ -396,6 +629,8 @@ export class Hands {
       this.set('facts/place', { words: value }, undefined);
     } else if (which === 'song' && typeof value === 'string') {
       this.set('facts/song', { link: value, title: value }, undefined);
+    } else if (which === 'line') {
+      this.set('line', value, this.page.line);
     } else {
       this.set(`facts/${which}`, value, undefined);
     }
@@ -410,10 +645,11 @@ export class Hands {
     if (items.length === 0) throw new CantDo('an answer is missing');
     const id = newId('l', this.next);
     this.ops.push({ do: 'add', in: 'lists', one: { id, name: called, items } });
+    this.lists.push({ id, name: called, items });
     this.made.set(as, id);
   }
 
-  private item(name: string, set: 'note' | 'when' | 'price' | 'off'): void {
+  private item(name: string, set: 'note' | 'when' | 'price' | 'picture' | 'off'): void {
     const [list, item] = this.id(name).split('/');
     if (set === 'off') {
       this.set(`lists/${list}/items/${item}/off`, true, undefined);

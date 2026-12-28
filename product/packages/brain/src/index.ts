@@ -18,6 +18,7 @@ export type {
   LookLike,
   Op,
   PageLike,
+  RecipeLike,
   RecordLike,
   ShelfLike,
   ThingLike,

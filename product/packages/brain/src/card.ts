@@ -89,6 +89,17 @@ function words<L extends ListName, W>(list: L, from: readonly string[] | undefin
   return (from ?? []).filter((word) => isWord(list, word)) as W[];
 }
 
+function fullOf(size: RecordLike['size']): number {
+  if (typeof size === 'string') return FULL[size] ?? 50;
+  return size?.page ? 80 : size?.half ? 45 : 60;
+}
+
+/** What can be put into a piece: a list, a picture, a song. */
+export function takesOf(record: RecordLike): string[] {
+  const pours = record.pours?.map((pour) => pour.split(':')[0] ?? '') ?? [];
+  return [...new Set([...pours, ...(record.recipes ?? []).map((recipe) => recipe.takes)])];
+}
+
 /** A card for anything on the shelf we haven't described ourselves: said by its record, nothing more. */
 export function cardOf(record: RecordLike): Card {
   const kind = isWord('kind', record.kind) ? (record.kind as Kind) : 'object';
@@ -104,8 +115,8 @@ export function cardOf(record: RecordLike): Card {
     colours: words<'colour', Colour>('colour', record.colour),
     doing: 'to use',
     loud: LOUD[record.loud ?? ''] ?? 50,
-    full: FULL[record.size ?? ''] ?? 50,
-    takes: [...new Set((record.recipes ?? []).map((recipe) => recipe.from))],
+    full: fullOf(record.size),
+    takes: takesOf(record),
     how: { job: 'written', mood: 'written', goes: 'written', loud: 'written' },
     ...(record.waits ? { waits: true as const } : {}),
   };

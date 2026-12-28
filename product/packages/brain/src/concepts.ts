@@ -1,7 +1,8 @@
 import { apart, stepsApart } from './card.ts';
 import { chance, draw } from './chance.ts';
 import { cardFor } from './knowledge/cards.ts';
-import type { Json, Op, PageLike, RecordLike, ShelfLike, Way } from './page.ts';
+import type { Json, ListLike, Op, PageLike, ShelfLike, Way } from './page.ts';
+import { pointer, recipeFor } from './pour.ts';
 import { cardOfThing, poursIn, see } from './see.ts';
 import type { Card, Concept } from './types.ts';
 
@@ -86,6 +87,12 @@ const PLAIN: readonly Plain[] = [
   },
 ];
 
+/** One of the page's lists, as our own plain things hold it. */
+function plainFill(is: string, list: ListLike): Json {
+  const from = { $from: `lists/${list.id}`, as: 'own' };
+  return is === 'own/pictures' ? { pictures: from } : { title: list.name, items: from };
+}
+
 function holdsWhat(fill: Json, page: PageLike): Set<Plain['needs']> {
   const holds = new Set<Plain['needs']>();
   const text = JSON.stringify(fill);
@@ -132,8 +139,7 @@ export function concepts(
     const ops: Op[] = [];
     if (plain.is !== thing.is) {
       ops.push({ do: 'set', at: `${at}/is`, to: plain.is }, { do: 'set', at: `${at}/ver`, to: 1 });
-      if (list)
-        ops.push({ do: 'set', at: `${at}/fill`, to: { from: { $from: `lists/${list.id}` } } });
+      if (list) ops.push({ do: 'set', at: `${at}/fill`, to: plainFill(plain.is, list) });
     }
     if (alone && band) {
       ops.push({ do: 'set', at: `bands/${band.id}/way`, to: plain.way });
@@ -155,13 +161,13 @@ export function concepts(
       card,
     });
   }
-  for (const record of more.shelf?.all() ?? []) {
+  for (const record of more.shelf?.cards ?? []) {
     if (record.waits || record.key === thing.is || shown.has(record.key)) continue;
     const card =
       cardFor(record.key) ??
       cardOfThing({ ...thing, is: record.key, ver: record.version }, more.shelf);
     if (!card.job.some((job) => now.job.includes(job))) continue;
-    const recipe = recipeFor(record, list?.items.length);
+    const recipe = list && recipeFor(record, list, more.shelf);
     if (list && !recipe) continue;
     able.push({
       id: record.key,
@@ -177,10 +183,7 @@ export function concepts(
         {
           do: 'set',
           at: `${at}/fill`,
-          to:
-            list && recipe
-              ? { [recipe.into ?? 'list']: { $from: `lists/${list.id}`, as: recipe.as } }
-              : {},
+          to: list && recipe ? pointer(list, recipe) : {},
         },
         { do: 'set', at: `${at}/look`, to: {} },
       ],
@@ -208,11 +211,4 @@ export function concepts(
     chosen.push(one);
   }
   return chosen.map(({ card, ...concept }) => ({ ...concept, far: isFar(card) }));
-}
-
-function recipeFor(record: RecordLike, many: number | undefined) {
-  if (many === undefined) return undefined;
-  return record.recipes?.find(
-    (one) => one.from === 'list' && many >= (one.least ?? 1) && many <= (one.most ?? 60),
-  );
 }
