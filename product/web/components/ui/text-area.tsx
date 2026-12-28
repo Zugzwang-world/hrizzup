@@ -38,7 +38,7 @@ export function TextArea({
   const [own, setOwn] = useState(defaultValue ?? '');
   const used = (value ?? own).length;
   const left = most !== undefined && used >= most * 0.8 ? most - used : null;
-  const under = wrong ?? help;
+  const under = wrong || help;
   return (
     <div className={[styles.field, big && styles.big, className].filter(Boolean).join(' ')}>
       <label htmlFor={at} className={styles.question}>

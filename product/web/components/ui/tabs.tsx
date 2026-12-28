@@ -22,7 +22,7 @@ export function Tabs({
   const base = useId();
   const row = useRef<HTMLDivElement>(null);
   const [own, setOwn] = useState(items[0]?.id ?? '');
-  const now = value ?? own;
+  const now = value ?? (items.some((item) => item.id === own) ? own : (items[0]?.id ?? ''));
   const body = items.find((item) => item.id === now)?.body;
 
   const go = (id: string) => {

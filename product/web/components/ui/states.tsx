@@ -47,8 +47,8 @@ export function Empty({
  */
 export function Wait({ says, children }: { says: string; children?: React.ReactNode }) {
   return (
-    <div className={styles.wait} aria-busy="true">
-      {children ?? <span className={styles.waitShape} />}
+    <div className={styles.wait}>
+      <div aria-busy="true">{children ?? <span className={styles.waitShape} />}</div>
       <p role="status">{says}</p>
     </div>
   );

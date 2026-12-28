@@ -45,7 +45,7 @@ describe("the colours of Hrizzup's own screens", () => {
 });
 
 describe('Button', () => {
-  it('keeps its word and its place in the keyboard order while it waits, and does nothing twice', () => {
+  it('keeps its word and its place in the keyboard order while it waits', () => {
     const html = renderToStaticMarkup(Button({ wait: true, children: 'Going live' }));
     expect(html).toContain('Going live');
     expect(html).toContain('aria-busy="true"');

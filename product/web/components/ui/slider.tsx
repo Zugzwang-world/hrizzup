@@ -1,6 +1,6 @@
 'use client';
 
-import { useId, useState } from 'react';
+import { useEffect, useId, useRef, useState } from 'react';
 import styles from './ui.module.css';
 
 /** One thumb between two words. 48 px high to the finger, moved by the arrow keys too, and it says where it stands. */
@@ -28,7 +28,7 @@ export function Slider({
   value?: number;
   defaultValue?: number;
   onChange?: (value: number) => void;
-  /** Once, when the finger lets go or a key comes up: the moment to keep it. */
+  /** Once, when it has been moved and let go, by finger, key or a screen reader: the moment to keep it. */
   onDone?: (value: number) => void;
   /** Where it stands, in words. */
   says?: (value: number) => string;
@@ -38,13 +38,27 @@ export function Slider({
   const [own, setOwn] = useState(defaultValue ?? value ?? min);
   const now = value ?? own;
   const part = max === min ? 0 : ((now - min) / (max - min)) * 100;
-  const done = () => onDone?.(now);
+
+  // React's `onChange` runs at every step. The browser's own `change` comes once, when the thumb has been let go.
+  const input = useRef<HTMLInputElement>(null);
+  const done = useRef(onDone);
+  useEffect(() => {
+    done.current = onDone;
+  });
+  useEffect(() => {
+    const thumb = input.current;
+    const kept = () => thumb && done.current?.(Number(thumb.value));
+    thumb?.addEventListener('change', kept);
+    return () => thumb?.removeEventListener('change', kept);
+  }, []);
+
   return (
     <div className={[styles.slider, className].filter(Boolean).join(' ')}>
       <label htmlFor={id} className={styles.question}>
         {label}
       </label>
       <input
+        ref={input}
         id={id}
         type="range"
         min={min}
@@ -58,8 +72,6 @@ export function Slider({
           setOwn(next);
           onChange?.(next);
         }}
-        onPointerUp={done}
-        onKeyUp={done}
       />
       <span aria-hidden="true">{low}</span>
       <span aria-hidden="true">{high}</span>

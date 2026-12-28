@@ -535,6 +535,7 @@
 }
 
 .tabs button {
+  min-width: 48px;
   min-height: 48px;
   padding: 8px 0;
   border: 0;
@@ -639,9 +640,10 @@
     display var(--slide) allow-discrete;
 }
 
+/* `none`, not `0 0`: a moved box would hold on to what is fixed inside it, such as a toast. */
 .drawer[open] {
   bottom: var(--keys);
-  translate: 0 0;
+  translate: none;
 }
 
 @starting-style {
@@ -740,7 +742,7 @@
   .drawer {
     inset: 0 0 0 auto;
     width: min(27rem, 60vw);
-    height: 100dvh;
+    height: calc(100dvh - var(--keys));
     max-height: none;
     border-top: 0;
     border-left: 1px solid var(--line);
@@ -748,7 +750,7 @@
   }
 
   .drawer[open] {
-    bottom: 0;
+    bottom: var(--keys);
   }
 
   .fromLeft {
@@ -840,6 +842,12 @@
   justify-content: center;
   padding: 0 16px;
   pointer-events: none;
+}
+
+/* Over a drawer or a question it comes from the top: the buttons there are at the lower edge. */
+.toasts[data-over] {
+  top: calc(16px + env(safe-area-inset-top));
+  bottom: auto;
 }
 
 .toast {
@@ -941,7 +949,7 @@
 }
 
 .tag button {
-  width: 44px;
+  width: 48px;
   height: 48px;
 }
 
@@ -1081,8 +1089,10 @@
 
 .topBar nav a {
   display: inline-flex;
+  min-width: 48px;
   min-height: 48px;
   align-items: center;
+  justify-content: center;
   color: var(--soft);
   font-size: 0.9375rem;
   font-weight: 500;
@@ -1110,6 +1120,13 @@
   .tag button {
     width: 36px;
     height: 36px;
+  }
+}
+
+/* A phone or laptop that brings its own colours shows a chosen answer by its outline. */
+@media (forced-colors: active) {
+  .choice:has(input:checked) {
+    outline: 3px solid Highlight;
   }
 }
 

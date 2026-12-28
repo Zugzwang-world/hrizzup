@@ -1,6 +1,6 @@
 'use client';
 
-import { useEffect, useId, useRef } from 'react';
+import { useEffect, useId, useLayoutEffect, useRef } from 'react';
 import { Button } from './button.tsx';
 import styles from './ui.module.css';
 
@@ -35,12 +35,19 @@ export function Dialog({
     if (!open && dialog.open) dialog.close();
   }, [open]);
 
+  // One that is taken away while it is open is closed first, so the focus goes back to where it came from.
+  useLayoutEffect(() => {
+    const dialog = box.current;
+    return () => dialog?.close();
+  }, []);
+
   return (
     <dialog
       ref={box}
       aria-labelledby={name}
       className={styles.dialog}
       onCancel={(event) => {
+        if (event.target !== event.currentTarget) return;
         event.preventDefault();
         onClose();
       }}

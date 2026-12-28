@@ -1,6 +1,6 @@
 'use client';
 
-import { useEffect, useId, useRef, useState } from 'react';
+import { useEffect, useId, useLayoutEffect, useRef, useState } from 'react';
 import { IconButton } from './button.tsx';
 import { Icon } from './icons.tsx';
 import styles from './ui.module.css';
@@ -38,6 +38,7 @@ export function Drawer({
   const heading = useId();
   const [kept, setKept] = useState(open);
   const pull = useRef<{ y: number; at: number } | null>(null);
+  const pressedOutside = useRef(false);
 
   // Its insides stay until it has slid away.
   useEffect(() => {
@@ -60,12 +61,21 @@ export function Drawer({
       // A field that should be ready to type in carries `data-first`.
       (dialog.querySelector<HTMLElement>('[data-first]') ?? dialog).focus();
       return () => {
-        if (beside && before instanceof HTMLElement && before.isConnected) before.focus();
+        // The browser gives the focus back itself when a drawer that stopped everything closes. One that lay beside the page gives
+        // it back only if it still had it: somebody may be writing on the page by now.
+        const had = dialog.contains(document.activeElement);
+        if (beside && had && before instanceof HTMLElement && before.isConnected) before.focus();
       };
     }
     if (!open && dialog.open) dialog.close();
     return undefined;
   }, [open, beside]);
+
+  // A drawer that is taken away while it is open is closed first, or the focus would fall to the top of the page.
+  useLayoutEffect(() => {
+    const dialog = box.current;
+    return () => dialog?.close();
+  }, []);
 
   // A phone's keyboard lies over what is fixed to the lower edge: the drawer steps up by as much as it covers.
   useEffect(() => {
@@ -73,7 +83,9 @@ export function Drawer({
     const dialog = box.current;
     if (!open || !seen || !dialog) return;
     const stepUp = () => {
-      const covered = Math.max(0, window.innerHeight - seen.height - seen.offsetTop);
+      // Somebody who has zoomed in to read sees less of the window too, but nothing covers it.
+      const zoomed = seen.scale > 1.01;
+      const covered = zoomed ? 0 : Math.max(0, window.innerHeight - seen.height - seen.offsetTop);
       dialog.style.setProperty('--keys', `${Math.round(covered)}px`);
     };
     stepUp();
@@ -111,25 +123,33 @@ export function Drawer({
         .filter(Boolean)
         .join(' ')}
       onCancel={(event) => {
+        // Backing out of the phone's photo picker, or of a question on top of this drawer, is a "cancel" too.
+        if (event.target !== event.currentTarget) return;
         event.preventDefault();
         onClose();
       }}
       onKeyDown={(event) => {
-        if (beside && event.key === 'Escape') {
+        const mine = (event.target as Element).closest('dialog') === event.currentTarget;
+        if (beside && mine && event.key === 'Escape') {
           event.stopPropagation();
           onClose();
         }
       }}
+      // A tap outside closes it, but not a press that began inside: marking words in a field often ends outside.
+      onPointerDown={(event) => {
+        pressedOutside.current = event.target === event.currentTarget;
+      }}
       onClick={(event) => {
-        if (!beside && event.target === event.currentTarget) onClose();
+        if (!beside && pressedOutside.current && event.target === event.currentTarget) onClose();
       }}
     >
-      {kept && (
+      {(open || kept) && (
         <div className={styles.drawerIn}>
           <header
             className={styles.drawerTop}
             onPointerDown={(event) => {
-              if (event.pointerType === 'mouse') return;
+              if (event.pointerType === 'mouse' || window.matchMedia('(min-width: 900px)').matches)
+                return;
               if ((event.target as Element).closest('button')) return;
               pull.current = { y: event.clientY, at: event.timeStamp };
               event.currentTarget.setPointerCapture(event.pointerId);

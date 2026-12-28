@@ -26,7 +26,7 @@ export function Field({
 } & Omit<React.ComponentPropsWithRef<'input'>, 'className'>) {
   const made = useId();
   const at = id ?? made;
-  const under = wrong ?? help;
+  const under = wrong || help;
   return (
     <div className={[styles.field, big && styles.big, className].filter(Boolean).join(' ')}>
       <label htmlFor={at} className={styles.question}>

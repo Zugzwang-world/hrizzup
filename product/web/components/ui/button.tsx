@@ -61,7 +61,8 @@ export function Button(props: AsButton | AsLink) {
       className={look}
       aria-busy={wait || undefined}
       aria-disabled={wait || button['aria-disabled']}
-      onClick={wait ? undefined : onClick}
+      // A waiting button is still there for the keyboard, but sends no form and does nothing twice.
+      onClick={wait ? (event) => event.preventDefault() : onClick}
     >
       {inside}
     </button>

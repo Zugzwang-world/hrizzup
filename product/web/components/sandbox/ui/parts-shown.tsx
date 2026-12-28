@@ -23,6 +23,13 @@ import { TopBar } from '@/components/ui/top-bar.tsx';
 const LONG =
   'Wilhelmina-Alexandra van der Schaaf-Oyelaran & the Sunday Accordion Society of Thessaloniki';
 
+const LIGHTS = [
+  ['morning', 'Morning', '#d9c7a3'],
+  ['noon', 'Noon', '#9db7c4'],
+  ['dusk', 'Dusk', '#8a5a4a'],
+  ['night', 'Night', '#22304a'],
+] as const;
+
 function Part({ name, children }: { name: string; children: React.ReactNode }) {
   return (
     <section className="grid gap-[24px] border-line border-t py-[32px] lg:grid-cols-[14rem_minmax(0,1fr)]">
@@ -38,8 +45,10 @@ const Row = ({ children }: { children: React.ReactNode }) => (
 
 /** Every part with its kinds and states. Plain on purpose: it is a bench to look at them, not a page for visitors. */
 export function PartsShown() {
-  const [drawer, setDrawer] = useState<'fit' | 'half' | 'full' | 'beside' | null>(null);
-  const [asking, setAsking] = useState(false);
+  const [drawer, setDrawer] = useState<'fit' | 'half' | 'full' | 'beside' | 'left' | null>(null);
+  const [asking, setAsking] = useState<'no' | 'waits' | null>(null);
+  const [gone, setGone] = useState(0);
+  const [feel, setFeel] = useState<string[]>(['night']);
   const [one, setOne] = useState<string[]>(['person']);
   const [some, setSome] = useState<string[]>(['bread']);
   const [tags, setTags] = useState(['chess', 'sourdough', LONG]);
@@ -141,6 +150,11 @@ export function PartsShown() {
             most={40}
             defaultValue="Do you still have the heavy rye?"
           />
+          <TextArea
+            label="Write to Mali"
+            defaultValue="And the buns?"
+            wrong="That didn't go out. Your words are still here."
+          />
         </Part>
 
         <Part name="Pick">
@@ -165,6 +179,20 @@ export function PartsShown() {
             items={['bread', 'songs', 'stories', 'to ask something', LONG].map((says) => ({
               id: says,
               says,
+            }))}
+          />
+        </Part>
+
+        <Part name="Pick, with pictures">
+          <Pick
+            label="Which light is yours?"
+            name="feel"
+            value={feel}
+            onChange={setFeel}
+            items={LIGHTS.map(([id, says, colour]) => ({
+              id,
+              says,
+              picture: <span style={{ background: colour }} />,
             }))}
           />
         </Part>
@@ -210,7 +238,9 @@ export function PartsShown() {
             <Button onClick={() => setDrawer('half')}>Half</Button>
             <Button onClick={() => setDrawer('full')}>Full</Button>
             <Button onClick={() => setDrawer('beside')}>Beside the page</Button>
-            <Button onClick={() => setAsking(true)}>Question</Button>
+            <Button onClick={() => setDrawer('left')}>From the left</Button>
+            <Button onClick={() => setAsking('no')}>Question</Button>
+            <Button onClick={() => setAsking('waits')}>Question, waiting</Button>
             <Button
               onClick={() =>
                 toast({ says: 'The bread is off the page.', act: { says: 'Undo', do: () => {} } })
@@ -263,6 +293,7 @@ export function PartsShown() {
         title="The board"
         tall={drawer === 'half' || drawer === 'full' ? drawer : 'fit'}
         beside={drawer === 'beside'}
+        from={drawer === 'left' ? 'left' : 'right'}
         foot={
           <Button kind="main" onClick={() => setDrawer(null)}>
             Done
@@ -270,16 +301,27 @@ export function PartsShown() {
         }
       >
         <div className="grid gap-[24px]">
-          <Field label="What is just out of the oven?" defaultValue="Heavy rye" />
+          <Field label="What is just out of the oven?" defaultValue="Heavy rye" data-first="" />
           <TextArea label="And what does it say under it?" most={80} />
           <Switch label="Show the price" defaultChecked />
+          <Button
+            onClick={() =>
+              toast({
+                says: 'The price is off.',
+                act: { says: 'Undo', do: () => setGone((times) => times + 1) },
+              })
+            }
+          >
+            Take the price off
+          </Button>
+          <p className="text-label text-soft">Taken back: {gone}</p>
         </div>
       </Drawer>
       <Dialog
-        open={asking}
-        onClose={() => setAsking(false)}
+        open={asking !== null}
+        onClose={() => setAsking(null)}
         title="Throw this link away?"
-        act={{ says: 'Throw it away', do: () => setAsking(false) }}
+        act={{ says: 'Throw it away', do: () => setAsking(null), wait: asking === 'waits' }}
       >
         Whoever has it sees nothing any more. Your page stays as it is.
       </Dialog>
